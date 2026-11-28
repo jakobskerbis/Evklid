@@ -31,7 +31,9 @@ test("zadetki v markdownu lista: vrstica z vsemi besedami ali vsaka vrstica razd
   assert.equal(mdHits(md, ["pitagor"]), 1);
   assert.equal(mdHits(md, ["kotne"]), 2);
   assert.equal(mdHits(md, ["obseg", "kroga"]), 1);
-  assert.equal(mdHits(md, ["ime"]), 1); // glava tabele šteje kot vrstica, ločilo |---| ne
+  assert.equal(mdHits(md, ["ime"]), 0); // glava tabele ne šteje (iskanje po listu je ne pokaže)
+  assert.equal(mdHits("## Ioni\n| Kationi | Anioni |\n|---|---|\n| Na+ | Cl- |", ["kationi"]), 0); // le v glavi tabele: ni zadetka (pregled 28. 11.)
+  assert.equal(mdHits("## Telesa\n| Telo | V | P |\n|---|---|---|\n| kocka | a^3 | 6a^2 |\n| kvader | abc | 2(ab+bc+ca) |", ["telesa"]), 1); // tabela z več stolpci enkrat
   assert.equal(mdHits(md, []), 0);
 });
 

@@ -771,6 +771,9 @@ export function createFormulas(root, opts) {
     none.hidden = !words.length || !!shown || !body.querySelector(".fm-sec");
     tocBar.hidden = !!words.length || body.querySelectorAll(".fm-sec[id]").length < 2;
     if (!words.length) spy();
+    // drugi listi nad zadetki le, ko jih na tem listu ni; sicer pod njimi (ne potisnejo zadetkov z zaslona)
+    if (shown) body.after(elseBox);
+    else body.before(elseBox);
     others(words, q.value);
   }
   // Zadetki na drugih listih (j 28. 11.: iskanje »za lažjo navigacijo«): ob prvem iskanju se prenesejo vsi listi
@@ -778,10 +781,10 @@ export function createFormulas(root, opts) {
   let allLoad = null;
   const loadAll = () =>
     (allLoad ||= Promise.all(
-      BOOKS.filter((k) => !(k in cache)).map(async (k) => {
+      BOOKS.filter((k) => !cache[k]).map(async (k) => {
         try {
           const r = await opts.api(`/api/formulas?book=${k}`);
-          if (!(k in cache)) cache[k] = r?.md ? r : null;
+          if (!cache[k]) cache[k] = r?.md ? r : null;
         } catch {} // brez povezave: list ostane neprenesen, naslednje iskanje poskusi znova
       }),
     ).finally(() => (allLoad = null)));
@@ -796,7 +799,7 @@ export function createFormulas(root, opts) {
     const list = BOOKS.filter((k) => k !== book && cache[k])
       .map((k) => [k, mdHits(cache[k].md, words)])
       .filter(([, n]) => n)
-      .sort((a, b) => (a[0].startsWith(cur) ? 0 : 1) - (b[0].startsWith(cur) ? 0 : 1));
+      .sort((a, b) => (a[0].startsWith(cur) ? 0 : 1) - (b[0].startsWith(cur) ? 0 : 1) || b[1] - a[1]);
     elseBox.hidden = !list.length;
     elseBox.innerHTML = list.length
       ? `<span class="muted">${esc(t("sc.fmElse"))}</span><div class="chip-row">${list
@@ -982,6 +985,7 @@ export function createFormulas(root, opts) {
       if (book !== key || my !== gen) return; // med nalaganjem je učenec izbral drug list
     }
     if (!cache[book]) {
+      elseBox.hidden = true;
       body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
       tocBar.hidden = true;
       return;

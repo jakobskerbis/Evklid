@@ -32,23 +32,44 @@ export function toolPlace(k, prefer = "MAT") {
 }
 
 /**
- * Število zadetkov iskanja v markdownu lista formul (za »Zadetki na drugih listih«): vrstica, v kateri so vse besede,
- * ali vsaka vrstica razdelka, katerega naslov (## …) jih ima. Kot iskanje po odprtem listu, le na besedilu .md.
+ * Število zadetkov iskanja v markdownu lista formul (za »Zadetki na drugih listih«), tako kot jih pokaže iskanje po
+ * odprtem listu: vrstica dvostolpčne tabele z vsemi besedami (ali vsaka, če jih ima naslov razdelka ## …), glava tabele
+ * ne (pregled 28. 11.: »kationi« je bil le v glavi), tabela z več stolpci ali odstavek šteje enkrat.
  */
 export function mdHits(md, words) {
   if (!words.length) return 0;
+  const lines = String(md || "").split("\n");
+  const sepRe = /^\s*\|?\s*:?-{3,}/;
   let head = "";
   let n = 0;
-  for (const line of String(md || "").split("\n")) {
+  let table = null; // { wide, hit } trenutne tabele
+  const has = (x) => words.every((w) => x.includes(w));
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     const h = /^##\s+(.*)/.exec(line);
     if (h) {
       head = fold(h[1]);
+      table = null;
       continue;
     }
-    if (!line.trim() || /^\s*\|?\s*:?-{3,}/.test(line) || /^\s*:::/.test(line)) continue;
-    const all = words.every((w) => head.includes(w));
-    const l = fold(line);
-    if (all || words.every((w) => l.includes(w))) n++;
+    if (!line.trim() || sepRe.test(line) || /^\s*:::/.test(line)) continue;
+    const cells = /^\s*\|/.test(line) ? line.trim().replace(/^\||\|$/g, "").split("|") : null;
+    if (!cells) {
+      table = null;
+      if (has(head) || has(fold(line))) n++;
+      continue;
+    }
+    if (sepRe.test(lines[i + 1] || "")) {
+      table = { wide: cells.length > 2, hit: false }; // glava tabele
+      continue;
+    }
+    table ||= { wide: cells.length > 2, hit: false };
+    if (!cells.join("").trim()) continue;
+    if (!(has(head) || has(fold(line)))) continue;
+    if (table.wide) {
+      if (!table.hit) n++;
+      table.hit = true;
+    } else n++;
   }
   return n;
 }
