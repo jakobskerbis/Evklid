@@ -30,3 +30,25 @@ export function toolPlace(k, prefer = "MAT") {
   }
   return null;
 }
+
+/**
+ * Število zadetkov iskanja v markdownu lista formul (za »Zadetki na drugih listih«): vrstica, v kateri so vse besede,
+ * ali vsaka vrstica razdelka, katerega naslov (## …) jih ima. Kot iskanje po odprtem listu, le na besedilu .md.
+ */
+export function mdHits(md, words) {
+  if (!words.length) return 0;
+  let head = "";
+  let n = 0;
+  for (const line of String(md || "").split("\n")) {
+    const h = /^##\s+(.*)/.exec(line);
+    if (h) {
+      head = fold(h[1]);
+      continue;
+    }
+    if (!line.trim() || /^\s*\|?\s*:?-{3,}/.test(line) || /^\s*:::/.test(line)) continue;
+    const all = words.every((w) => head.includes(w));
+    const l = fold(line);
+    if (all || words.every((w) => l.includes(w))) n++;
+  }
+  return n;
+}
