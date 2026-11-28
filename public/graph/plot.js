@@ -572,7 +572,9 @@ export class GraphView {
       const all = [];
       const fs = this.branches(o.fn, swap ? (v.ymin + v.ymax) / 2 : (v.xmin + v.xmax) / 2);
       // asimptote (graf v odgovoru inštruktorja, hooks.asimptote): črtkano pod krivuljo, črta se ob polu prekine
-      const asym = this.hooks.asimptote && !swap && fs.length === 1 ? this.asymptotes(o, fs[0]) : null;
+      // (hooks.asimptote je lahko funkcija: Grafični kalkulator jih kaže po nastavitvi »Asimptote«, privzeto vklopljeno)
+      const on = typeof this.hooks.asimptote === "function" ? this.hooks.asimptote() : this.hooks.asimptote;
+      const asym = on && !swap && fs.length === 1 ? this.asymptotes(o, fs[0]) : null;
       if (asym) this.drawAsymptotes(ctx, asym, C);
       for (const f of fs) {
         const paths = this.sampleExplicit(f, swap, asym?.poles);

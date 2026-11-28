@@ -295,7 +295,10 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
     else if (!trig && !step && topic !== "log") one("sc.infoExtrema", extremaTex(f, roots, dom?.excl || [], nt, sep));
     const y0 = f(0);
     if (Number.isFinite(y0)) one("sc.infoY0", `f(0) = ${nt(y0)}`);
-    if (!trig) one("sc.infoAsym", asymptotesTex(f, dom, holes, nt, num));
+    // asimptote: v vrstici in črtkano na malem grafu (j 28. 11.), iste vrednosti (»pravilno ali nič«)
+    const asym = trig ? null : asymptotesOf(f, dom, holes);
+    if (asym) one("sc.infoAsym", asymptotesTex(asym, nt, num));
+    let vpoles = []; // navpične asimptote periodične funkcije na eni periodi (za mali graf)
     if (trig) {
       if (P) one("sc.infoPeriod", angleTex(P, env, nt, num));
       if (!/tan|cot/.test(s) && P) {
@@ -306,6 +309,7 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
       // cos x · tan x nima nobene); odstranljive prekinitve so prazne točke grafa
       const vp = P ? safe(() => polesPeriodic(s, f, P, env)) : null;
       if (vp?.poles.length) {
+        vpoles = vp.poles;
         // enakomerno razmaknjeni poli v enem zapisu: 1/sin x → x = kπ (ne x₁ = 2kπ, x₂ = π + 2kπ)
         const m = vp.poles.length;
         const even = m > 1 && vp.poles.every((a, i) => Math.abs(a - vp.poles[0] - (i * P) / m) < 1e-9 * Math.max(1, P));
@@ -352,6 +356,8 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
       rows.splice(Math.min(1, rows.length), 0, ...tx);
     }
     const plot = { fn: s, roots: roots.filter((x) => Math.abs(x) < 1e6), holes, period: P };
+    // asimptote za mali graf: navpične (pri periodični funkciji na eni periodi, graf jih ponovi) in vodoravne
+    if (asym?.xs.length || asym?.ys.length || vpoles.length) plot.asym = { xs: asym?.xs || vpoles, ys: (asym?.ys || []).map((h) => h.y) };
     if (moved) Object.assign(plot, { ghost: tr.ghost, shift: [tr.p, tr.q] });
     return rows.length ? { rows, plot } : null;
   }
@@ -709,20 +715,23 @@ function polesPeriodic(s, f, P, env) {
   return { poles, holes, excl: cand };
 }
 
-/** Asimptote: navpične pri polih (izključene točke brez prazne točke, rob logaritma), vodoravne pri ±∞. */
-function asymptotesTex(f, dom, holes, nt, num = nt) {
-  const out = [];
+/** Asimptote: navpične pri polih (izključene točke brez prazne točke, rob logaritma), vodoravne pri ±∞. { xs, ys } */
+function asymptotesOf(f, dom, holes) {
+  const xs = [];
   // izključena točka ali rob območja je navpična asimptota le, če gre f vsaj z ene strani proti ±∞ (revizija 28. 11.:
   // |x|/x pri 0 ima skok, ne asimptote); prazne točke so že izločene, ker je tam limita končna
-  for (const a of dom?.excl || []) if (!holes.some((h) => h[0] === a) && divergesAt(f, a)) out.push(`x = ${nt(a)}`);
+  for (const a of dom?.excl || []) if (!holes.some((h) => h[0] === a) && divergesAt(f, a)) xs.push(a);
   for (const c of dom?.cond || [])
-    for (const i of c.intervals) for (const e of [i.lo, i.hi]) if (e != null && Number.isFinite(e) && divergesAt(f, e)) out.push(`x = ${nt(e)}`);
-  const ys = new Set();
+    for (const i of c.intervals) for (const e of [i.lo, i.hi]) if (e != null && Number.isFinite(e) && divergesAt(f, e)) xs.push(e);
+  const ys = [];
   for (const s of [-1, 1]) {
     const h = horizontalAsymptote(f, s);
-    if (h) ys.add(`y = ${h.exact ? nt(h.y) : num(h.y)}`);
+    if (h && !ys.some((g) => g.y === h.y)) ys.push(h);
   }
-  out.push(...ys);
+  return { xs: [...new Set(xs)], ys };
+}
+function asymptotesTex({ xs, ys }, nt, num = nt) {
+  const out = [...xs.map((a) => `x = ${nt(a)}`), ...ys.map((h) => `y = ${h.exact ? nt(h.y) : num(h.y)}`)];
   return out.length ? [...new Set(out)].join(",\\ ") : null;
 }
 
@@ -856,7 +865,7 @@ export function transformOf(text, env, f = fnOf(text, env)) {
 }
 
 /** Mali graf funkcije (SVG niz): okno okoli ničel, vsaj [−5, 5]; y po vzorcih, brez skokov čez pole; prazne točke. */
-export function plotSvg(fn, roots = [], { w = 280, h = 130, env = {}, holes = [], period = 0, ghost = null, shift = null } = {}) {
+export function plotSvg(fn, roots = [], { w = 280, h = 130, env = {}, holes = [], period = 0, ghost = null, shift = null, asym = null } = {}) {
   // periodična (kotna) funkcija: dve periodi okoli 0 (j, 28. 11.: sin x v DEG je bil na [−5°; 5°] ravna črta)
   const per = Number.isFinite(period) && period > 0;
   // premaknjena funkcija: okno zajame tudi izhodišče osnovne in premik (√(x − 8) ni le rob okna)
@@ -921,6 +930,11 @@ export function plotSvg(fn, roots = [], { w = 280, h = 130, env = {}, holes = []
   // (x najprej v [−P/2; P/2], nato −P, 0, P: vse kopije v oknu [−P; P], tudi za ničlo daleč od 0)
   const copies = (x) => (per ? [-1, 0, 1].map((k) => x - period * Math.round(x / period) + k * period) : [x]);
   const inWin = (x) => x >= lo - 1e-9 * (hi - lo) && x <= hi + 1e-9 * (hi - lo);
+  // asimptote črtkano (j 28. 11.: »pole/asimptote, kjer je smisel«): navpične (pri periodični na vsaki periodi), vodoravne
+  const vx = [...new Set((asym?.xs || []).filter(Number.isFinite).flatMap(copies).filter(inWin).map((x) => X(x).toFixed(1)))];
+  const hy = (asym?.ys || []).filter((y) => Number.isFinite(y) && y >= y0 && y <= y1).map((y) => Y(y).toFixed(1));
+  const asy = [...vx.map((px) => `M${px} 0V${h}`), ...hy.map((py) => `M0 ${py}H${w}`)].join("");
+  if (asy) under = `<path class="asym" d="${asy}"/>` + under;
   const dots = [...new Set(roots.flatMap(copies).filter(inWin).map((x) => dot(x, 0, "dot")))].join("");
   const empty = [...new Set(holes.flatMap(([x, y]) => copies(x).map((c) => [c, y])).filter(([x]) => inWin(x)).map(([x, y]) => dot(x, y, "hole") + dot(x, y, "hole-in")))].join("");
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${ax}${ay}${under}<path d="${d}"/>${dots}${empty}</svg>`;

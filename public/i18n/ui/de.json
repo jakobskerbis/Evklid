@@ -1029,6 +1029,7 @@
   "gc.numbers": "Zahlen an den Achsen",
   "gc.arrows": "Pfeile an den Achsen",
   "gc.square": "Gleicher Maßstab auf beiden Achsen",
+  "gc.asym": "Asymptoten",
   "gc.piX": "x-Achse in π-Schritten",
   "gc.angles": "Winkel",
   "gc.rad": "Bogenmaß",
