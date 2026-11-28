@@ -4,6 +4,7 @@
 import { toNum, specialPoints, intersections } from "./model.js";
 import { integrateInfo, withIntegralBudget, niceNumber } from "./math.js";
 import { verticalAsymptotes, endAsymptotes, asymptoteLabel } from "./okno.js";
+import { divergesAt } from "./divergenca.js";
 
 // barve krivulj (kot CSS spremenljivke v graph.css, da delujejo v temnem načinu)
 export const PALETTE = ["--g-red", "--g-blue", "--g-green", "--g-purple", "--g-orange", "--g-black", "--g-teal", "--g-pink"];
@@ -189,6 +190,7 @@ export class GraphView {
   render(ctx, W, H, { exporting = false } = {}) {
     const C = this.colors();
     this.C = C;
+    this.asymPlaced = null; // oznake asimptot te sličice (skupne vsem funkcijam)
     const state = this.hooks.getState();
     const model = this.hooks.getModel();
     const st = state.settings || {};
@@ -575,7 +577,7 @@ export class GraphView {
       // (hooks.asimptote je lahko funkcija: Grafični kalkulator jih kaže po nastavitvi »Asimptote«, privzeto vklopljeno)
       const on = typeof this.hooks.asimptote === "function" ? this.hooks.asimptote() : this.hooks.asimptote;
       const asym = on && !swap && fs.length === 1 ? this.asymptotes(o, fs[0]) : null;
-      if (asym) this.drawAsymptotes(ctx, asym, C);
+      if (asym) this.drawAsymptotes(ctx, asym, C, this.hooks.asimptote === true ? C.poi : color);
       for (const f of fs) {
         const paths = this.sampleExplicit(f, swap, asym?.poles);
         all.push(...paths);
@@ -721,19 +723,31 @@ export class GraphView {
     const v = this.view;
     const key = `${v.xmin}|${v.xmax}|${this.W}`;
     if (c.key !== key) {
-      c.key = key;
-      c.poles = verticalAsymptotes(g, v.xmin, v.xmax, Math.max(200, Math.round(this.W)), { fine: false });
+      // med premikanjem največ vsakih 150 ms (prejšnji poli so v koordinatah grafa, ostanejo pravilni), nato še enkrat
+      const now = performance.now();
+      if (c.poles && now - c.t < 150) {
+        clearTimeout(this.asymTimer);
+        this.asymTimer = setTimeout(() => this.draw(), 160);
+      } else {
+        c.key = key;
+        c.t = now;
+        // le, kjer gre f res proti ±∞ (pregled 28. 11.: x · sin x ob oddaljenem pogledu ni imel polov pri vrhovih);
+        // preveč polov v oknu (tan x pri ±300) bi bila le šrafura: takrat nobenega
+        const poles = verticalAsymptotes(g, v.xmin, v.xmax, Math.max(200, Math.round(this.W)), { fine: false }).filter((x) => divergesAt(g, x));
+        c.poles = poles.length > 40 ? [] : poles;
+      }
     }
     return c;
   }
 
-  drawAsymptotes(ctx, { poles, ends }, C) {
+  drawAsymptotes(ctx, { poles, ends }, C, color = C.poi) {
     const v = this.view;
     const W = this.W;
     const H = this.H;
     const labels = [];
     ctx.save();
-    ctx.strokeStyle = C.poi;
+    ctx.strokeStyle = color; // v Grafičnem v barvi funkcije (več funkcij), v odgovoru inštruktorja enotno
+    ctx.globalAlpha = color === C.poi ? 1 : 0.75;
     ctx.lineWidth = 1.5;
     ctx.setLineDash([6, 5]);
     ctx.beginPath();
@@ -773,8 +787,9 @@ export class GraphView {
     ctx.save();
     ctx.font = "600 12px 'Nunito Variable', Nunito, system-ui, sans-serif";
     ctx.lineJoin = "round";
-    const placed = []; // oznake, ki bi se prekrivale (tan x), izpustimo; oznaka osi »y« je že tam
-    if (v.xmin < 0 && v.xmax > 0) placed.push([this.X(0) - 2, 0, 16, 20]);
+    // oznake, ki bi se prekrivale (tan x, tudi med različnimi funkcijami iste sličice), izpustimo; oznaka osi »y« je že tam
+    const placed = this.asymPlaced || (this.asymPlaced = []);
+    if (!placed.length && v.xmin < 0 && v.xmax > 0) placed.push([this.X(0) - 2, 0, 16, 20]);
     for (const l of labels) {
       ctx.textAlign = l.align;
       ctx.textBaseline = l.base;
@@ -787,7 +802,7 @@ export class GraphView {
       ctx.lineWidth = 4;
       ctx.strokeStyle = C.bg;
       ctx.strokeText(l.text, l.px, py);
-      ctx.fillStyle = C.poi;
+      ctx.fillStyle = color;
       ctx.fillText(l.text, l.px, py);
     }
     ctx.restore();
