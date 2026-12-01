@@ -555,6 +555,7 @@ test("AUDIT-106: nasprotje motorjev v drugo smer: SymPy »ni rešitev«, lokalni
   assert.equal((await verifyAiFull("x=1000", enacba106(["1 000"]), { cas: false })).status, "verified");
   if (!(await casAvailable())) return;
   // SymPy »1 000« prebere drugače in javi »1 000 ni rešitev«: motorja se ne strinjata, koda ne sodi
+  // (če bo worker kdaj »1 000« bral kot tisoč, bo tu »verified«: takrat izberi drug primer nasprotja)
   for (const [t, sols] of [["x=1000", ["1 000"]], ["(x-1000)*(x-2)=0", ["1 000", "2"]], ["x^3=1000000000", ["1 000"]]]) {
     const r = await verifyAiFull(t, enacba106(sols));
     assert.equal(r.status, "unverified", `${t} ${sols}`);
@@ -566,9 +567,9 @@ test("AUDIT-106: nasprotje motorjev v drugo smer: SymPy »ni rešitev«, lokalni
   assert.equal(manjka.reason, "missing");
   // ne velja, kadar točna lokalna algebra trditev ovrže
   assert.equal((await verifyAiFull("(x-1000)*(x-2)=0", enacba106(["1 000", "3"]))).status, "wrong");
-  // ne velja za numerično lokalno potrditev: 10³ ≠ 1000,000001, lokalna numerika ga sprejme, SymPy ovrže
-  assert.equal(verifyAi("10^x=1000.000001", enacba106(["3"])).status, "numeric");
-  assert.equal((await verifyAiFull("10^x=1000.000001", enacba106(["3"]))).status, "wrong");
+  // ne velja za numerično lokalno potrditev: 10³ ≠ 1000,0000000001, lokalna numerika ga sprejme, SymPy ovrže
+  assert.equal(verifyAi("10^x=1000.0000000001", enacba106(["3"])).status, "numeric");
+  assert.equal((await verifyAiFull("10^x=1000.0000000001", enacba106(["3"]))).status, "wrong");
 });
 
 test("AUDIT-106: račun z besedo, ki je koda ne razume (»15 % od 240«), ni »Napačno«", async () => {
