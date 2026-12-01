@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-147
+**Naslednji prosti ID:** AUDIT-148
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -154,6 +154,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-144 | P3 | Vrata s skupnim geslom, preusmeritev | `server/gate.js` po pravilnem `/?geslo=` preusmeri na `url.pathname + url.search` brez preverbe poti: surova zahteva `GET /.//drug.example?geslo=<pravo geslo>` vrne `Location: //drug.example` (in Set-Cookie). Brskalniki `/./` normalizirajo, zato po povezavi verjetno ni izkoristljivo; potrebna sta vklopljena vrata (EVKLID_PASSWORD brez računov) in pravo geslo. Predlog: cilj kot v #1265 (relativen ali `safeNext`). Lastnik: koordinacijska nit profila B. | NOVO | `443fe3b` | Claude (koordinacijska nit profila B, drugi neodvisni pregledovalec #1265, surov net.Socket), 1. 12. | – |
 | AUDIT-145 | P3 | Blok RACUN, čas preverbe | `visibleIssue` (`server/racun.js`) raste kvadratno pri ponovljenem »<<RACUN a«: 6 000 znakov 1,0 ms, 30 000 17,7 ms, 60 000 53,9 ms, 120 000 230 ms (meritev seje kalkulatorja pri popravku testa linearnosti, #1267 9389c284). Odgovor modela je običajno precej krajši, zato je tveganje majhno. Test v `test/live-check.test.js` za ta primer obdrži absolutno mejo 200 ms. Lastnik: koordinacijska nit profila B (`server/racun.js`, skupaj z AUDIT-118). | NOVO | `9e2724b` | Claude (seja kalkulatorja, meritev pri #1267), 1. 12. | – |
 | AUDIT-146 | P3 | Testi, nestabilen preizkus potrditve | `test/potrditev-po-nalogi.test.js:264` (»#747 splet: registracija → … opomnik za potrditev«) je na CI (#1267, testi 3/8) padel s »page.click('#p-skip'): element is not enabled« po 30 s in ob ponovitvi uspel. PR tega področja ne spreminja. Vsaka ponovitev ustavi zaporedno združevanje in zahteva pojasnilo v PR. Lastnik: koordinacijska nit profila B (računi, #747). | NOVO | `9e2724b` | Claude (seja kalkulatorja, CI #1267), 1. 12. | – |
+| AUDIT-147 | P3 | Testi, laboratorij Ohm | `test/laboratorij-racun.test.js:142` »lab-ohm: R from the slope …« je na CI (#1272, testi 8/8, job 142831946983) enkrat padel: »expected 'lab-why ok', actual 'lab-why bad'« pri `vpisi(p, (R * 1.02).toFixed(1))`. Verjeten vzrok: 2 % odmika je na robu tolerance, R iz zaokroženih odčitkov v tabeli se razlikuje od notranjega izračuna (lahko tudi prava napaka tolerance za učenca). Ob ponovitvi uspel. Lastnik: koordinacijska nit profila B (do določitve lastnika laboratorija). | NOVO | `main` | Claude (seja kalkulatorja, CI #1272), 1. 12. | – |
 
 ## Zgodovina statusov
 
@@ -262,3 +263,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 1. 12. 2026: AUDIT-144 NOVO (gate.js, preusmeritev po /?geslo=; najdba pregledovalca #1265).
 - 1. 12. 2026: AUDIT-145 (racun.js visibleIssue, kvadratno) in AUDIT-146 (nestabilen test potrditve) NOVO po prijavi seje kalkulatorja.
 - 1. 12. 2026: #1266 in #1268 združena (j kartica): AUDIT-120 in AUDIT-122 → PRIPRAVLJENO ZA PONOVNI PREGLED. AUDIT-124 → V IZVEDBI (PR #1269), AUDIT-134 → V IZVEDBI (seja kalkulatorja, PR #1272; »3²« in »2^(10)« sta z math že »izračunaj do konca«). Nova najdba za lastnika server/racun.js: visibleIssue raste kvadratno pri ponovljenem »<<RACUN a« (sporočeno koordinacijski seji).
+- 1. 12. 2026: AUDIT-147 NOVO (nestabilen test laboratorija Ohm).
