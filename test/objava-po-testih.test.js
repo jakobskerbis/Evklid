@@ -70,7 +70,7 @@ test("testi.yml ima vse posle, ki jih zahteva objava, tudi preverjanje tipov mob
   assert.deepEqual(posli.filter((p) => !p.endsWith("-del") && !["predhodno", "potrdilo"].includes(p)).sort(), [...POTREBNI_TESTI].sort());
   const pdel = wf.split(/^  preveri-del:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
   assert.match(pdel, /fail-fast: false/);
-  assert.match(pdel, /del: \[racunalnik, telefon, racuni\]/);
+  assert.match(pdel, /del: \[racunalnik-1, racunalnik-2, telefon, racuni\]/);
   assert.match(pdel, /preveri-aplikacijo\.cjs --samo \$\{\{ matrix\.del \}\}/);
   const pzdruzi = wf.split(/^  preveri:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
   assert.match(pzdruzi, /needs: \[predhodno, preveri-del\]\n\s+if: always\(\)/);
