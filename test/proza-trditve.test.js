@@ -1,0 +1,52 @@
+// AUDIT-123: trditve s funkcijami (log, ln, sin s stopinjami) in koren z besedami (»$81$ je kvadratni koren iz $729$«)
+// se preverijo kot račun; prej je codeFindings dal checked 0.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { checkArithmetic, proseRoots } from "../server/lesson-math.js";
+import { codeFindings } from "../server/live-check.js";
+
+const napaka = (t) => checkArithmetic(t).mismatches.map((m) => `${m.left}≠${m.right}`).join() || null;
+const preverjeno = (t) => checkArithmetic(t).checked;
+
+test("AUDIT-123: funkcije v računu – napačne trditve ujame", () => {
+  assert.equal(napaka("$\\log 100 = 3$"), "2≠3");
+  assert.equal(napaka("$-\\log(0{,}01) = 3$"), "2≠3");
+  assert.equal(napaka("$\\sin 30^\\circ = 0{,}6$"), "0,5≠0,6");
+  assert.equal(napaka("$\\log_{2} 8 = 4$"), "3≠4");
+  assert.equal(napaka("$\\log_{10} 1000 = 2$"), "3≠2");
+  assert.equal(napaka("$\\sin\\frac{\\pi}{6} = 0{,}7$"), "0,5≠0,7");
+});
+
+test("AUDIT-123: pravilne trditve s funkcijami so preverjene in brez napake", () => {
+  for (const t of ["$\\log 100 = 2$", "$-\\log(0{,}01) = 2$", "$\\sin 30^\\circ = 0{,}5$", "$\\sin(30°) = \\frac{1}{2}$", "$\\cos 60° = 0{,}5$", "$\\tan 45^\\circ = 1$", "$\\sin 40^\\circ \\approx 0{,}64$", "$\\log_2 8 = 3$", "$\\log_2(8) = 3$", "$2 \\cdot \\log_2 8 = 6$", "$\\ln 1 = 0$", "$\\sin\\frac{\\pi}{6} = 0{,}5$", "$-\\log(10^{-3}) = 3$"]) {
+    assert.equal(preverjeno(t), 1, t);
+    assert.equal(napaka(t), null, t);
+  }
+  // »\log« brez osnove: tudi naravni logaritem (univerza)
+  assert.equal(napaka("$\\log 2 \\approx 0{,}69$"), null);
+});
+
+test("AUDIT-123: dvoumno ostane brez sodbe", () => {
+  // kot brez stopinj in brez π, potenca za funkcijo ali argumentom, funkcija ob »enoti« (pH, \operatorname)
+  for (const t of ["$\\sin 30 = 0{,}5$", "$\\sin^2 30^\\circ = 0{,}25$", "$\\log 10^3 = 3$", "$\\mathrm{pH} - \\log\\dfrac{1{,}000}{1{,}500} = 4{,}2$", "$\\operatorname{arsh}\\frac{3}{4} = \\ln 2$", "$\\log x = 2$"])
+    assert.equal(napaka(t), null, t);
+});
+
+test("AUDIT-123: koren z besedami", () => {
+  assert.deepEqual(proseRoots("Torej je $81$ kvadratni koren iz $729$."), [{ tex: "\\sqrt{729} = 81" }]);
+  assert.deepEqual(proseRoots("$9$ je tretji koren iz $729$."), [{ tex: "\\sqrt[3]{729} = 9" }]);
+  assert.deepEqual(proseRoots("The cube root of $27$ is $3$."), [{ tex: "\\sqrt[3]{27} = 3" }]);
+  for (const t of ["Torej je $81$ kvadratni koren iz $729$.", "$81$ je kvadratni koren iz $729$.", "Kvadratni koren iz $729$ je $81$.", "Koren števila $49$ je $8$.", "So $3$ is the square root of $16$.", "$1{,}5$ je kvadratni koren iz $2$."])
+    assert.match(codeFindings(t).issue || "", /does not hold/, t);
+  for (const t of ["Torej je $27$ kvadratni koren iz $729$.", "$9$ je tretji koren iz $729$.", "$1{,}41$ je kvadratni koren iz $2$.", "The cube root of $27$ is $3$."]) {
+    const r = codeFindings(t);
+    assert.equal(r.checked, 1, t);
+    assert.ok(!r.issue, t);
+  }
+  // vprašanje, preizkus, zanikanje: ni trditev
+  for (const t of ["Ali je $81$ kvadratni koren iz $729$?", "Preveri, ali je $81$ kvadratni koren iz $729$.", "$81$ ni kvadratni koren iz $729$.", "Is $81$ the square root of $729$?"]) assert.equal(codeFindings(t).checked, 0, t);
+});
+
+test("AUDIT-123: primeri iz prijave v codeFindings", () => {
+  for (const t of ["Velja $\\log 100 = 3$.", "Velja $-\\log(0{,}01) = 3$.", "Velja $\\sin 30^\\circ = 0{,}6$.", "Torej je $81$ kvadratni koren iz $729$."]) assert.match(codeFindings(t).issue || "", /does not hold/, t);
+});
