@@ -542,6 +542,8 @@ html[data-tutor-ic] .msg.assistant::after {
 .msg.assistant ol, .msg.assistant ul { padding-inline-start: 1.3em; margin: 0.45em 0; }
 .msg.assistant pre { background: var(--surface-2); padding: 10px; border-radius: 10px; overflow-x: auto; }
 .msg .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0 6px; }
+/* AUDIT-122: prečrtana trditev s formulo (text-decoration ne seže v inline-block KaTeX) */
+.msg del .katex { background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1.5px no-repeat; }
 /* Formula je vedno LTR (ui.css): v RTL okvirju bi se njen preširoki desni del odrezal brez možnosti pomika (in brez oznake drsne vrstice). */
 [dir="rtl"] .katex-display { direction: ltr; }
 .msg .katex-display:has(.mfrac [data-fx]) { padding-top: 9px; margin-top: calc(1em - 5px); }

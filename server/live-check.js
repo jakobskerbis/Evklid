@@ -18,6 +18,7 @@ import { joinThousands, digitGap } from "../public/graph/math.js";
 import { parse, compile, calcText } from "../public/graph/math.js";
 import { verifyAi } from "../public/scan/verify.js";
 import { checkArithmetic } from "./lesson-math.js";
+import { diagnose } from "./practice/check.js";
 import { askModel, checkerUser, SYSTEM as CHECKER_SYSTEM } from "./verify.js";
 import { MODEL_MID, addUsage } from "./claude.js";
 import { SKIP_LINE, notClaimAt, TEX_SHORT, EXERCISE_RE, hasExercise, calcFact, plainToTex, numTex, ambiguousCalc, noteAmbiguousCalc, noteLine, valueTex, OTHER_SYSTEM, LABELLED_REPLY, presentedAsResult, lastFormula, segmentOf, statesNumber, prevLine, wordAfter } from "./besedilo-trditev.js";
@@ -44,6 +45,8 @@ const LEAD = new Set(
 );
 const DERIV_WORD = /^(odvajaj|odvajajte|odvod|odvoda|derivative|differentiate)$/i;
 // Beseda, ki pove, da je sporočilo nova naloga (ne učenčev korak, npr. »2x = 12« med vodenjem).
+// Glagol naloge (AUDIT-124: uvodni stavek): samostalnik »odvod« ali »koliko« sam ne zadošča.
+const TASK_VERB = /^(reši|rešite|izračunaj|izračunajte|poenostavi|odvajaj|odvajajte|določi|poišči|solve|calculate|compute|evaluate|find|differentiate|simplify)$/i;
 const TASK_WORD = /^(prosim|pomagaj|reši|rešite|rešiti|izračunaj|izračunajte|izračunati|poenostavi|koliko|kaj|odvajaj|odvajajte|odvod|odvoda|določi|poišči|solve|calculate|compute|evaluate|find|what|derivative|differentiate)$/i;
 const FUNCS = /\b(sin|cos|tan|cot|ln|log|exp|sqrt)\b/g;
 const KEYS = {
@@ -161,10 +164,30 @@ export function presolve(text, { first = true, narrow = true } = {}) {
   // »\frac14«, »\sqrt4« brez oklepajev texToText bere narobe (»14«): tak zapis ni naloga (pregled prevzema 3)
   const segs = [...src.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g)].map((m) => (TEX_SHORT.test(m[1] ?? m[2]) ? "?" : texToText(m[1] ?? m[2])));
   if (segs.length) {
-    const { deriv, task } = stripLead(src);
+    let { deriv, task } = stripLead(src);
+    // AUDIT-124: uvodni stavek (»Pomagaj mi pri tej nalogi, rada bi jo rešila sama.\n\nIzračunaj odvod …«): besede
+    // naloge so na začetku stavka z zapisom, ne sporočila. Sporočilo zato ni »samo naloga« (whole ostane false).
+    const sent = src.split(/\n\s*\n|(?<=[.!?])\s+(?=\p{Lu})/u).find((x) => x.includes("$"));
+    // Le stavek »<besede naloge> $zapis$«: en zapis takoj za besedami naloge. »Odvod mi je prišel $6x + 2$« ali
+    // »Odvod $a$ je $b$« je učenčev rezultat, ne naloga (pregled #1269).
+    // Strožje (ponovni pregled #1269): pred zapisom glagol naloge (»Odvod $3x^2 + 2$ sem dobil« ni naloga), za njim le
+    // ločilo, in reši se samo ta zapis (»Odvajaj $x^4$. Dobil sem $4x^3$.«: drugi zapis je učenčev rezultat).
+    let only = null;
+    if (sent && sent.trim() !== src.trim() && (sent.match(/\$+[^$]+\$+/g) || []).length === 1) {
+      const l = stripLead(sent);
+      const lead = sent.slice(0, sent.indexOf("$")).match(/\p{L}+/gu) || [];
+      const m = /^(\$\$?)([^$]+)\1[\s.?!:,]*$/.exec(l.rest);
+      if (m && lead.some((w) => TASK_VERB.test(w))) {
+        deriv ||= l.deriv;
+        task ||= l.task;
+        only = TEX_SHORT.test(m[2]) ? "?" : texToText(m[2]);
+      }
+    }
+    if (only !== null) segs.splice(0, segs.length, only);
     // Zunaj zapisa le besede naloge (LEAD) in ločila: sporočilo je samo ta naloga (glej trySolve, ask).
     const outside = src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, " ");
-    const whole = segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
+    // po skrajšanju na zapis iz stavka (only) sporočilo ni »samo naloga« (ponovni pregled #1269)
+    const whole = only === null && segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
     for (const s of segs.slice(0, 4)) {
       const p = trySolve(s, deriv, whole && task);
       if (p && (narrow || !p.narrow)) problems.push({ ...p, whole });
@@ -1416,6 +1439,29 @@ export function noSolution(p) {
  * Sodba kode o učenčevem rezultatu, če je naloga iz prvega sporočila znana (presolve) in učenec navede
  * vrednost. Vrne opombo za model (pravilno ali napačno z rešitvijo) ali null, če koda ne more soditi.
  */
+// Gol napačen rezultat (AUDIT-120, usklajeno z vrstico poziva o golem rezultatu): inštruktor vpraša po koraku, ki
+// najverjetneje da učenčevo število, ne po vsem postopku. Kadar koda pozna obe vrednosti, opomba imenuje vzorec.
+export const RESULT_ONLY =
+  "if the student sent only a result without working, ask one short question about the step that most likely gives their number (for example a sign, a factor 2, a reciprocal, a unit conversion or the order of operations) instead of asking for all the working; if no step plausibly gives their number, ask how they got it";
+const SLIP_EN = {
+  "chk.sign": "the right value with the opposite sign",
+  "chk.magnitudeBig": "the right value times a power of ten (a unit conversion or the decimal point)",
+  "chk.magnitudeSmall": "the right value divided by a power of ten (a unit conversion or the decimal point)",
+  "chk.reciprocal": "the reciprocal of the right value (a division in the wrong order)",
+  "chk.factor2Big": "twice the right value (a factor 2 too many, such as ½ left out or a diameter for a radius)",
+  "chk.factor2Small": "half the right value (a factor 2 missing)",
+  "chk.inverseOp": "what multiplying instead of dividing, or the other way round, gives (such as a conversion factor applied in the wrong direction)",
+};
+/** Vrstica za opombo: učenčevo število ustreza tipičnemu zdrsu glede na pravo vrednost, ali "". */
+// Učenčevo število je v vrstici, da je jasno, na katero od več napak se nanaša (pregled #1266).
+export function slipNote(student, right, shown = String(student)) {
+  if (!Number.isFinite(student) || !Number.isFinite(right)) return "";
+  const c = diagnose({ value: right }, { value: student, decimals: 6, unit: "" }).mistake?.code;
+  // obratna operacija le pri vsaj treh veljavnih mestih zapisa (»13« za 1 je naključje; kot v Vadnici, pregled #1266)
+  if (c === "chk.inverseOp" && String(shown).replace(/\D/g, "").replace(/^0+/, "").length < 3) return "";
+  return c && SLIP_EN[c] ? `The student's number ${shown} is ${SLIP_EN[c]}: if they sent no working, ask about that step; do not state the right value or the ratio.\n` : "";
+}
+
 export function claimNote(text, pre) {
   const problems = (pre?.problems || []).filter((p) => p.type === "equation" || (p.type === "arith" && !p.narrow));
   if (problems.length !== 1) return null;
@@ -1433,6 +1479,7 @@ export function claimNote(text, pre) {
   const claims = claimValues(text, vars);
   if (!claims.length) return null;
   let wrong = null;
+  let slip = "";
   for (const c of claims) {
     // »1.250« je lahko 1250 (pika za tisočice) ali 1,25 (decimalna pika): pravilno, če je pravilno katero koli
     // branje; če ni nobeno, koda ne sodi (raje brez sodbe kot napačna sodba).
@@ -1458,6 +1505,7 @@ export function claimNote(text, pre) {
       if (!right) {
         if (vals.length > 1) return null;
         wrong = `${c.v} = ${c.shown || c.val}`;
+        if (sols.length === 1) slip = slipNote(num(vals[0]), sols[0].x, c.shown || c.val);
       }
     }
   }
@@ -1465,7 +1513,8 @@ export function claimNote(text, pre) {
   const finding = wrong ? `the student's result ${wrong} is WRONG; the exact result of the task is ${task}` : `the student's result is CORRECT (exact result of the task: ${task})`;
   return (
     `<${NOTE_TAG}>\nAn exact check compared the student's last message with the task: ${finding}.\n` +
-    "Your reply must agree with this check: never confirm a wrong result and never reject a correct one. For a wrong result: if the student sent no working, ask for it; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check or this note.\n" +
+    slip +
+    `Your reply must agree with this check: never confirm a wrong result and never reject a correct one. For a wrong result: ${RESULT_ONLY}; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check or this note.\n` +
     `</${NOTE_TAG}>`
   );
 }
@@ -1514,7 +1563,7 @@ export async function reviewVerdict({ context, student, answer, createFn = null,
 // Opomba za ponovni odgovor po napačni sodbi.
 export const verdictNote = (reason) =>
   `<${NOTE_TAG}>\nAn independent check of the student's last message found: ${String(reason).slice(0, 600)}\n` +
-  "Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ask for the working if the student sent none, otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n" +
+  `Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ${RESULT_ONLY}; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n` +
   `</${NOTE_TAG}>`;
 
 // Navodila preverjevalca iz server/verify.js in dodatek za vaje in trditve (meritev 10. 11.: bakterija 300 μm,
@@ -1592,16 +1641,25 @@ const FIX_SYSTEM = `You fix the mistakes in an AI tutor's answer to a student. Y
 If the problem is real (the answer states something wrong as true), write a correction of 1 to 4 short sentences addressed to the student, in the language of the answer, that starts with the word for "Correction" in that language followed by a colon (Slovenian: "Popravek:"). Give the correct value or fact. If the answer leaves later steps to the student, correct only the wrong part and do not solve the rest. Write maths as $…$. Do not mention a program, a check or a reviewer, and do not repeat the answer.
 Except for corrected data or a replacement practice exercise, the correction fixes only the statements named in the problem (every one of them, briefly), adds nothing else and must be certainly right: no new facts, rules, exceptions, examples, organisms, substances or numbers that are not in the answer or the problem. Use only a correct value or fact given in the problem or computed in the answer, or textbook knowledge at the student's level that you are sure of. If the wrong statement is a side remark the task does not need and you cannot state the correct fact with certainty, withdraw it instead (Slovenian: "Popravek: trditve »…« ne upoštevaj; za to nalogo ni potrebna.").
 If the problem is in a practice exercise, write the whole corrected or replacement exercise again, with every given it needs, no hints or intermediate results and the same difficulty; it must not be the task that the answer has already solved; never give the exercise's solution. If only some of the named problems are real, correct only those and ignore the rest.
-If the answer does not really claim the wrong thing (for example it shows the student's mistake, a clearly hypothetical case (»če bi …«, »predpostavimo«), an exercise that on purpose contains a flawed experiment or wrong claim for the student to find, judge or improve, or the check misread it, such as a correct unit conversion like 1 B = 8 bit or a value computed from unrounded intermediate results), or the problem only says that a correctly applied textbook rule of the student's level lacks a rare exception, reply exactly OK (do not name or fix its flaw). A rule applied where it does not hold (for example comparing a quantity with a unit with 1) is a real mistake.`;
+If the answer does not really claim the wrong thing (for example it shows the student's mistake, a clearly hypothetical case (»če bi …«, »predpostavimo«), an exercise that on purpose contains a flawed experiment or wrong claim for the student to find, judge or improve, or the check misread it, such as a correct unit conversion like 1 B = 8 bit or a value computed from unrounded intermediate results), or the problem only says that a correctly applied textbook rule of the student's level lacks a rare exception, reply exactly OK (do not name or fix its flaw). A rule applied where it does not hold (for example comparing a quantity with a unit with 1) is a real mistake.
+When you write a correction, put before it one line per wrong statement: "WRONG: " followed by the shortest part of the answer that states the wrong thing, copied exactly character for character (at most one sentence, never from a line that starts with <<). If you cannot copy it exactly, leave the WRONG line out. Write the word WRONG in English in every language; WRONG lines are not shown to the student and are not part of the correction.`;
+
+// AUDIT-122: vrstice »WRONG: …« pred popravkom so dobesedni citati napačnih trditev iz odgovora (applyFix).
+// Tudi »Wrong:«, »- WRONG:«, »1. WRONG:«, »WRONG 2:« (pregled #1268).
+const WRONG_LINE = /^[ \t>*_-]*(?:\(?\d+[.)][ \t]*)?WRONG(?:[ \t]*\d+)?[*_ \t]*:[*_ \t]*(.*)$/gimu;
+/** Citati napačnih trditev iz odgovora modela popravka (AUDIT-122). */
+export function fixQuotes(text) {
+  return [...String(text || "").matchAll(WRONG_LINE)].map((m) => m[1].trim().replace(/^[»«"“”„']+|[»«"“”„']+$/g, "")).filter((q) => q.length >= 6 && q.length <= 400);
+}
 
 // Odgovor modela → blok za prikaz (»> **Popravek:** …«) ali null.
 export function fixBlock(text) {
-  const t = String(text || "").trim();
+  const t = String(text || "").replace(WRONG_LINE, "").trim();
   // »OK« z razlago (»OK – odgovor kaže učenčevo napako.«) ali besedilo brez naslova »Popravek:« ni popravek.
   if (!t || /^[*`_\s]*OK(?![\p{L}])/iu.test(t) || t.length > 1600) return null; // do 4 stavki za več navedenih trditev
   // Naslov v vseh pisavah (hindijščina in tajščina imata znake \p{M}, kitajščina »更正：«, vietnamščina »Sửa lỗi:«).
   const m = /^[*_\s]*([\p{L}\p{M}]{2,20}(?: [\p{L}\p{M}]{2,20})?)[*_\s]*[:：][*_\s]*/u.exec(t);
-  if (!m) return null;
+  if (!m || /^wrong$/i.test(m[1])) return null;
   const body = `**${m[1]}:** ${t.slice(m[0].length)}`;
   return "\n\n" + body.split("\n").map((l) => `> ${l}`.trimEnd()).join("\n");
 }
@@ -1616,7 +1674,72 @@ export async function correction({ streamFn, mode, answer, issue, language = "sl
   const fixMode = fixModeFor(mode);
   const user = `${levelLine(stopnja)}Student's language code: ${language}\n\nANSWER:\n${String(answer).slice(0, 8000)}\n\nPROBLEM FOUND:\n${String(issue).slice(0, 800)}`;
   const r = await streamFn({ system: FIX_SYSTEM, messages: [{ role: "user", content: [{ type: "text", text: user }] }], mode: fixMode, deep: fixMode === "deep" || fixMode === "mid", onText: () => {}, signal });
-  return { block: r?.stopReason === "refusal" ? null : fixBlock(r?.text), usage: r?.usage, model: r?.model, mode: fixMode };
+  const block = r?.stopReason === "refusal" ? null : fixBlock(r?.text);
+  return { block, quotes: block ? fixQuotes(r?.text) : [], usage: r?.usage, model: r?.model, mode: fixMode };
+}
+
+// AUDIT-122 (j, 1. 12.: »Prečrtaj + popravek«): napačne trditve v odgovoru prečrta (~~…~~) in popravek postavi takoj
+// za odstavek prve od njih. Vsak citat mora biti v besedilu natanko enkrat, zunaj strojnih blokov (<<…), formul in
+// krepkega zapisa; sicer null in velja stari način (popravek na koncu).
+export function applyFix(text, block, quotes) {
+  const s = String(text || "");
+  if (!block || !quotes?.length) return null;
+  const machine = s.search(/\n?<<(?:META|KARTICA|IZBIRE|RA[CČ]UN)\b/);
+  const body = machine < 0 ? s : s.slice(0, machine);
+  const at = [];
+  const ranges = protectedRanges(body);
+  for (const raw of quotes) {
+    const q = raw.trim();
+    const i = body.indexOf(q);
+    const j = i + q.length;
+    if (!q || i < 0 || body.indexOf(q, i + 1) >= 0 || q.includes("\n") || q.includes("~~")) return null;
+    // formula, koda, povezava: citat jih zajame cele (le vrstična formula $…$) ali se jih ne dotika (pregled #1268)
+    if (ranges.some(([a, b, inline]) => a < j && i < b && !(inline && i <= a && b <= j))) return null;
+    // krepko in ležeče v paru; meja besede (»je 12« v »je 125«, »a(b …«)
+    const odd = (re) => ((q.replace(/\$[^$]*\$/g, "").match(re) || []).length % 2) === 1;
+    if (odd(/\*\*/g) || odd(/(?<!\*)\*(?!\*)/g) || odd(/_/g)) return null;
+    if (/[\p{L}\p{N}]/u.test(body[i - 1] || "") || /[\p{L}\p{N}]/u.test(body[j] || "")) return null;
+    if (/^\s*(?:#|\||>)/.test(body.slice(body.lastIndexOf("\n", i) + 1, i + 1))) return null; // naslov, tabela, citat
+    if (at.some((a) => i < a.i + a.q.length && a.i < j)) return null;
+    at.push({ i, q });
+  }
+  at.sort((a, b) => a.i - b.i);
+  let out = body;
+  for (const { i, q } of [...at].reverse()) out = out.slice(0, i) + "~~" + q + "~~" + out.slice(i + q.length);
+  // konec odstavka prve napačne trditve (prazna vrstica ali konec besedila), ne sredi formule ali kode
+  const para = out.slice(at[0].i).search(/\n[ \t]*\n/);
+  const end = para < 0 ? out.length : at[0].i + para;
+  if (protectedRanges(out).some(([a, b]) => a < end && end < b)) return null;
+  const head = out.slice(0, end).replace(/\s+$/, "");
+  const rest = out.slice(end).replace(/^\s+/, "");
+  return head + block + (rest ? "\n\n" + rest : "") + (machine < 0 ? "" : s.slice(machine));
+}
+
+// Obsegi, ki jih citat ne sme presekati: formule ($$…$$, \[…\], \(…\), $…$), koda (```…```, `…`) in povezave.
+// Tretji element: vrstična formula $…$, ki jo citat sme zajeti celo.
+function protectedRanges(t) {
+  const out = [];
+  const add = (re, inline = false) => {
+    for (const m of t.matchAll(re)) out.push([m.index, m.index + m[0].length, inline]);
+  };
+  add(/```[\s\S]*?(?:```|$)/g);
+  add(/`[^`\n]*`/g);
+  add(/\$\$[\s\S]+?\$\$/g);
+  add(/\\\[[\s\S]+?\\\]/g);
+  add(/\\\([\s\S]+?\\\)/g);
+  add(/(?<![\\$])\$(?!\$)[^$\n]+?(?<!\\)\$(?!\$)/g, true);
+  add(/\[[^\]\n]*\]\([^)\n]*\)/g);
+  return out;
+}
+
+// Gumbi IZBIRE ostanejo ob prečrtani trditvi le, če napaka ni v zadnjem odstavku (vprašanje, na katero odgovarjajo)
+// in nobena izbira nima števila ali formule (lahko je zgrajena na napačni vrednosti: »x = 3« → »9«; pregled #1268).
+export function fixKeepsChoices(text, quotes, choices) {
+  const s = String(text || "");
+  const machine = s.search(/\n?<<(?:META|KARTICA|IZBIRE|RA[CČ]UN)\b/);
+  const last = (machine < 0 ? s : s.slice(0, machine)).trim().split(/\n[ \t]*\n/).at(-1) || "";
+  if (quotes.some((q) => last.includes(q.trim()))) return false;
+  return !(choices || []).some((c) => /[\d$\\]/.test(String(c)));
 }
 
 // Popravek vstavi pred vrstico META (in kartice), da ostane zgodovina v pričakovani obliki.

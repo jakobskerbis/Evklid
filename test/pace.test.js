@@ -51,3 +51,17 @@ test("pacer izpiše vse, skip pokaže takoj", async () => {
   assert.equal(painted, "Ena dva tri.");
   await p.done;
 });
+
+test("AUDIT-122: sprememba v že izpisanem delu se pokaže takoj, ne znova od začetka (pregled #1268)", async () => {
+  const timers = [];
+  const paints = [];
+  const p = createPacer(PACES.pocasi, (t) => paints.push(t), { setTimer: (f) => timers.push(f), clearTimer: () => {} });
+  p.push("Torej je x = 5. Kaj zdaj? ");
+  while (timers.length) timers.shift()();
+  const before = paints.length;
+  p.finish("~~Torej je x = 5.~~\n\n> **Popravek:** x = 4.\n\nKaj zdaj?");
+  assert.equal(paints.at(-1), "~~Torej je x = 5.~~\n\n> **Popravek:** x = 4.\n\nKaj zdaj?");
+  assert.ok(!paints.slice(before).some((t) => t === "" || t === "~~Torej"), "ni ponovnega izpisa od začetka");
+  while (timers.length) timers.shift()();
+  await p.done;
+});
