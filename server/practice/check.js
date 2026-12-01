@@ -448,7 +448,10 @@ const MISTAKE_TEXT = {
 const mk = (code, params = {}) => ({
   mistake: { code, params, message: MISTAKE_TEXT[code].replace(/\{(\w+)\}/g, (_, k) => params[k]) },
 });
-const INVERSE_FACTORS = [2, 3.6, 60, 3600];
+// Pretvorbeni faktorji (km/h ↔ m/s, min, h): razmerje f² pomeni množenje namesto deljenja. Faktor 2 ne (4 = premer
+// namesto polmera v r²); le 1 % relativno, da celo število ne ujame naključnega para (pregled #1266).
+const INVERSE_FACTORS = [3.6, 60, 3600];
+const nearRel = (v, t) => Math.abs(v - t) <= 0.01 * Math.abs(t);
 export function diagnose(ans, p) {
   const v = p.value;
   for (const m of ans.mistakes || []) {
@@ -468,9 +471,10 @@ export function diagnose(ans, p) {
       }
       if (near(v, 2 * e, p)) return mk("chk.factor2Big");
       if (near(v, e / 2, p)) return mk("chk.factor2Small");
-      // Operacija v napačno smer (AUDIT-120): 72 · 3,6 namesto 72 : 3,6 (razmerje 3,6²), 6 · ½ namesto 6 : ½ (2²),
-      // 5 · 60 namesto 5 : 60 (min ↔ s). Faktor 10 ni na seznamu: 10² je velikostni red (zgoraj).
-      for (const f of INVERSE_FACTORS) if (near(v, e * f * f, p) || near(v, e / (f * f), p)) return mk("chk.inverseOp");
+      // Operacija v napačno smer (AUDIT-120): 72 · 3,6 namesto 72 : 3,6 (razmerje 3,6²), 5 · 60 namesto 5 : 60
+      // (min ↔ s). Faktor 10 ni na seznamu: 10² je velikostni red (zgoraj). Odgovor mora imeti vsaj tri veljavna
+      // mesta (»13« za 1 je naključje, »259,2« za 20 ne).
+      if (Math.abs(v) >= 100 * 10 ** -Math.max(p.decimals, 0)) for (const f of INVERSE_FACTORS) if (nearRel(v, e * f * f) || nearRel(v, e / (f * f))) return mk("chk.inverseOp");
     }
   }
   return {};

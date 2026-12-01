@@ -1420,7 +1420,7 @@ export function noSolution(p) {
 // Gol napačen rezultat (AUDIT-120, usklajeno z vrstico poziva o golem rezultatu): inštruktor vpraša po koraku, ki
 // najverjetneje da učenčevo število, ne po vsem postopku. Kadar koda pozna obe vrednosti, opomba imenuje vzorec.
 export const RESULT_ONLY =
-  "if the student sent only a result without working, ask one short question about the step that most likely gives their number (for example a sign, a factor 2, a reciprocal, a unit conversion or the order of operations) instead of asking for all the working";
+  "if the student sent only a result without working, ask one short question about the step that most likely gives their number (for example a sign, a factor 2, a reciprocal, a unit conversion or the order of operations) instead of asking for all the working; if no step plausibly gives their number, ask how they got it";
 const SLIP_EN = {
   "chk.sign": "the right value with the opposite sign",
   "chk.magnitudeBig": "the right value times a power of ten (a unit conversion or the decimal point)",
@@ -1431,10 +1431,11 @@ const SLIP_EN = {
   "chk.inverseOp": "what multiplying instead of dividing, or the other way round, gives (such as a conversion factor applied in the wrong direction)",
 };
 /** Vrstica za opombo: učenčevo število ustreza tipičnemu zdrsu glede na pravo vrednost, ali "". */
-export function slipNote(student, right) {
+// Učenčevo število je v vrstici, da je jasno, na katero od več napak se nanaša (pregled #1266).
+export function slipNote(student, right, shown = String(student)) {
   if (!Number.isFinite(student) || !Number.isFinite(right)) return "";
   const c = diagnose({ value: right }, { value: student, decimals: 6, unit: "" }).mistake?.code;
-  return c && SLIP_EN[c] ? `The student's number is ${SLIP_EN[c]}: if they sent no working, ask about that step; do not state the right value.\n` : "";
+  return c && SLIP_EN[c] ? `The student's number ${shown} is ${SLIP_EN[c]}: if they sent no working, ask about that step; do not state the right value or the ratio.\n` : "";
 }
 
 export function claimNote(text, pre) {
@@ -1480,7 +1481,7 @@ export function claimNote(text, pre) {
       if (!right) {
         if (vals.length > 1) return null;
         wrong = `${c.v} = ${c.shown || c.val}`;
-        if (sols.length === 1) slip = slipNote(num(vals[0]), sols[0].x);
+        if (sols.length === 1) slip = slipNote(num(vals[0]), sols[0].x, c.shown || c.val);
       }
     }
   }
@@ -1538,7 +1539,7 @@ export async function reviewVerdict({ context, student, answer, createFn = null,
 // Opomba za ponovni odgovor po napačni sodbi.
 export const verdictNote = (reason) =>
   `<${NOTE_TAG}>\nAn independent check of the student's last message found: ${String(reason).slice(0, 600)}\n` +
-  `Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ${RESULT_ONLY}, otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n` +
+  `Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ${RESULT_ONLY}; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n` +
   `</${NOTE_TAG}>`;
 
 // Navodila preverjevalca iz server/verify.js in dodatek za vaje in trditve (meritev 10. 11.: bakterija 300 μm,

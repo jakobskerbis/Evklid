@@ -174,7 +174,7 @@ function arithmeticFindings(text) {
         const unsure = [parts[i], parts[i + 1]].some((p) => AMBIGUOUS_NUM.test(p) || NOTE_AMBIGUOUS_NUM.test(p)) || wordProblemResult({ lhs: show(parts[i]), rhs: show(parts[i + 1]), lv: vals[i], rv: vals[i + 1] }) || otherMeaning(parts[i], parts[i + 1], vals[i + 1]);
         out.push({
           text: `the student's calculation $${show(parts[i])} = ${show(parts[i + 1])}$ is wrong: $${right}$`,
-          slip: slipNote(vals[i + 1], vals[i]),
+          slip: unsure ? "" : slipNote(vals[i + 1], vals[i], show(parts[i + 1])),
           fact: unsure ? null : { kind: "calc", wrong: plainToTex(`${show(parts[i])} = ${show(parts[i + 1])}`), right: plainToTex(right) },
           ...(unsure ? { quiet: true } : {}),
         });
@@ -550,9 +550,10 @@ function guessVerdict(core, { prevTutor = "" } = {}) {
   }
   const right = `${tex} ${rel(y, true)} ${fmt(y).replace(",", "{,}")}`;
   const finding = `the student's result ${c} for $${tex}$ is wrong: $${right}$`;
-  const note = `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${slipNote(x, y)}${WRONG_RULES}\n</${NOTE_TAG}>`;
-  if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note };
-  return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note };
+  const note = (slip) => `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${slip}${WRONG_RULES}\n</${NOTE_TAG}>`;
+  // negotovo branje (quiet): brez vrstice o zdrsu, ki bi dodala lažno gotovost (pregled #1266)
+  if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note: note("") };
+  return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note: note(slipNote(x, y, c)) };
 }
 function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
   const wrong = [];
@@ -584,7 +585,8 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     const finding = [...new Set(wrong)].slice(0, 3).join("; ");
     const quiet = !facts.some(Boolean) && ar.some((f) => f.quiet);
     // AUDIT-120: tipičen zdrs (predznak, faktor 2, obratna vrednost, pretvorba) pri prvi napaki, ki ga koda prepozna
-    const slip = (claim && !otherTask && /^The student's number is .*\n/m.exec(claim)?.[0]) || ar.find((f) => f.slip)?.slip || "";
+    // le vzorec prve navedene napake (vrstica nosi učenčevo število, pregled #1266)
+    const slip = claim && !otherTask && /is WRONG/.test(claim) ? /^The student's number .*\n/m.exec(claim)?.[0] || "" : ar[0]?.slip || "";
     return { wrong: true, finding, fact: facts.find(Boolean) || null, ...(quiet ? { quiet: true } : {}), note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${slip}${WRONG_RULES}\n</${NOTE_TAG}>` };
   }
   if (claim && !otherTask) {
