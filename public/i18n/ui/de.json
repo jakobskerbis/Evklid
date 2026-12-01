@@ -1084,6 +1084,8 @@
   "sc.second": "Zweitfunktionen (2nd)",
   "sc.left": "Cursor nach links",
   "sc.right": "Cursor nach rechts",
+  "sc.up": "Cursor nach oben",
+  "sc.down": "Cursor nach unten",
   "sc.del": "Zeichen löschen",
   "sc.say.words": "plus|minus|mal|geteilt durch|gleich|ungleich|kleiner als|größer als|kleiner oder gleich|größer oder gleich|ungefähr|gegen|unendlich|pi|Komma|leer|Cursor|Integral|Summe|Produkt|Limes|Determinante|Sinus|Kosinus|Tangens|Kotangens|natürlicher Logarithmus|Logarithmus|Fakultät|Prozent|Grad|plus minus",
   "sc.say.range": "{op} von {a} bis {b}",

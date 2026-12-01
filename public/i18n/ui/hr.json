@@ -1090,6 +1090,8 @@
   "sc.second": "Druge funkcije (2nd)",
   "sc.left": "Pokazivač lijevo",
   "sc.right": "Pokazivač desno",
+  "sc.up": "Pokazivač gore",
+  "sc.down": "Pokazivač dolje",
   "sc.del": "Obriši znak",
   "sc.say.words": "plus|minus|puta|podijeljeno s|jednako|nije jednako|manje od|veće od|manje ili jednako|veće ili jednako|približno|teži prema|beskonačno|pi|cijela|prazno|pokazivač|integral|zbroj|umnožak|limes|determinanta|sinus|kosinus|tangens|kotangens|prirodni logaritam|logaritam|faktorijel|posto|stupnjeva|plus minus",
   "sc.say.range": "{op} od {a} do {b}",

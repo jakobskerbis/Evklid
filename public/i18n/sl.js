@@ -1380,6 +1380,8 @@ export default {
   "sc.second": "Druge funkcije (2nd)",
   "sc.left": "Kazalec levo",
   "sc.right": "Kazalec desno",
+  "sc.up": "Kazalec gor",
+  "sc.down": "Kazalec dol",
   "sc.del": "Briši znak",
   "sc.say.words": "plus|minus|krat|deljeno|je enako|ni enako|manj kot|več kot|manj ali enako|več ali enako|približno|proti|neskončno|pi|cela|prazno|kazalec|integral|vsota|produkt|limita|determinanta|sinus|kosinus|tangens|kotangens|naravni logaritem|logaritem|fakulteta|odstotkov|stopinj|plus minus",
   "sc.say.range": "{op} od {a} do {b}",
