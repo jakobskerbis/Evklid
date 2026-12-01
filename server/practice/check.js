@@ -197,7 +197,8 @@ function checkNumber(ans, input, opts = {}) {
   if (sci) return checkParsed(ans, sci, opts);
   // Mešano število (»4 1/2«, tudi iz »4½«) pri decimalnem odgovoru: prava vrednost je zapis kot pri količniku
   // (»format«, ne poskus), napačna pa napaka (AUDIT-109; prej je bil »4 1/2« za 4,5 »napačno«).
-  const mix = /^([-−]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(s);
+  // števec največ dvomesten: »1 000/4« je tisoč z razmikom, ne mešano število (pregled #1253)
+  const mix = /^([-−]?)(\d+)\s+(\d{1,2})\s*\/\s*(\d+)$/.exec(s);
   if (mix && Number(mix[3]) < Number(mix[4]) && !ans.unit) {
     const v = (mix[1] ? -1 : 1) * (Number(mix[2]) + Number(mix[3]) / Number(mix[4]));
     if (sameValue(ans, v)) return { kind: "format", code: "chk.calcFully", message: "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število." };
@@ -355,13 +356,14 @@ export function unitFactor(from, to) {
 // Zahteva besedilo naloge točno to enoto? Previdno: da, če je enota v besedilu za »v«, »na«, »kot«, »in« (angl.),
 // »enotah«, »= ?«, »?«, ali v zahtevi »izrazi/zapiši/podaj/pretvori … v«. Številka z enoto (»5 kN«) ni zahteva.
 const escRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CONVERT_TASK = /(?<!\p{L})(?:pretvori\p{L}*|izrazi\p{L}*|convert\p{L}*|express\p{L}*)(?!\p{L})/iu;
 export function unitRequired(text, unit) {
   if (!text || !unit) return false;
   const t = String(text).replace(/\\(?:mathrm|text|rm|mbox)\s*\{\s*([^{}]*?)\s*\}/g, "$1").replace(/\\[,;:! ]|~|\$/g, " ").replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³");
   const forms = new Set([unit, String(unit).replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³")]);
   return [...forms].some((u) => {
     const U = escRe(u.replace(/\s+/g, " ")).replace(/ /g, "\\s*");
-    return new RegExp(`(?:^|[\\s(])(?:v|na|kot|in|enotah?|enoti)\\s+(?:enot[aio]?\\s+)?${U}(?![\\p{L}\\d])|[=?]\\s*\\??\\s*(?:\\\\square|_+|\\.\\.\\.|…)?\\s*${U}(?![\\p{L}\\d])`, "u").test(t);
+    return new RegExp(`(?:^|[\\s(])(?:v|na|kot|in|enotah?|enoti|[Kk]oliko|[Hh]ow\\s+many)\\s+(?:enot[aio]?\\s+)?${U}(?![\\p{L}\\d])|[=?]\\s*\\??\\s*(?:\\\\square|_+|\\.\\.\\.|…)?\\s*${U}(?![\\p{L}\\d])`, "u").test(t);
   });
 }
 
@@ -369,7 +371,8 @@ function checkParsed(ans, p, opts = {}) {
 
   // Enota: pravilno pretvorjen rezultat (druga predpona iste osnove) se pretvori v enoto naloge in preveri naprej.
   let unit = unitIssue(ans, p.unit);
-  if (unit && unit.code === "chk.unit" && opts.convert && !unitRequired(opts.text, ans.unit)) {
+  // Naloga za pretvorbo (»Pretvori …«, »Izrazi …«, »Koliko m/s je …«): prepisana dana vrednost ni odgovor (pregled #1253).
+  if (unit && unit.code === "chk.unit" && opts.convert && !unitRequired(opts.text, ans.unit) && !CONVERT_TASK.test(String(opts.text || ""))) {
     const f = unitFactor(p.unit, ans.unit);
     if (f !== null) return checkConverted(ans, { value: p.value * f, decimals: effDecimals(p.value * f), unit: ans.unit, converted: true });
   }
@@ -816,8 +819,8 @@ export function checkAnswer(answer, input, opts = {}) {
       const r = checkNumber(answer, input, opts);
       // »1.000« za 1: pika loči tisočice (prebrano 1000). »1000-krat prevelik« je zavajal, ko je učenec mislil decimalke
       // (AUDIT-109); namig pokrije obe branji – decimalno vejico in pozabljeno pretvorbo (2500 m za 2,5 km, pregled #454).
-      if (r.kind === "wrong" && r.mistake?.code === "chk.magnitudeBig" && !answer.dot && DOT_THOUSANDS.test(westernDigits(String(input).trim()))) {
-        return { kind: "wrong", mistake: { code: "chk.dotThousands", params: {}, message: "Pika tu loči tisočice, zato je vpisano število tisočkrat preveliko. Če si mislil decimalno število, ga zapiši z vejico (npr. 2,5), sicer preveri pretvorbo enot." } };
+      if (r.kind === "wrong" && r.mistake?.code === "chk.magnitudeBig" && r.mistake.params?.times === "1000" && !answer.dot && DOT_THOUSANDS.test(westernDigits(String(input).trim()))) {
+        return { kind: "wrong", mistake: { code: "chk.dotThousands", params: {}, message: "Pika tu loči tisočice, zato je vpisano število tisočkrat preveliko. Če si mislil decimalno število, ga zapiši z vejico (npr. 3,7), sicer preveri pretvorbo enot." } };
       }
       return r;
     }

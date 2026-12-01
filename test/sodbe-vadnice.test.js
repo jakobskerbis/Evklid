@@ -19,6 +19,11 @@ test("AUDIT-108: sestavljene enote se pretvorijo (72 km/h = 20 m/s), če naloga 
   assert.equal(checkAnswer(v, "70 km/h", { convert: true }).kind, "wrong");
   // naloga zahteva enoto: pretvorba ni dovolj
   assert.equal(sodba(checkAnswer(v, "72 km/h", { convert: true, text: "Hitrost izrazi v m/s." })), "unit:chk.unit");
+  // naloga za pretvorbo: prepisana dana vrednost ni odgovor (pregled #1253)
+  assert.equal(sodba(checkAnswer(v, "72 km/h", { convert: true, text: "Koliko m/s je 72 km/h?" })), "unit:chk.unit");
+  assert.equal(sodba(checkAnswer(v, "72 km/h", { convert: true, text: "Pretvori 72 km/h." })), "unit:chk.unit");
+  assert.equal(sodba(checkAnswer({ type: "number", value: 72, unit: "km/h" }, "20 m/s", { convert: true, text: "Hitrost izrazi v kilometrih na uro." })), "unit:chk.unit");
+  assert.equal(sodba(checkAnswer(v, "20 m/s", { convert: true, text: "Pretvori 72 km/h." })), "correct");
 });
 
 test("AUDIT-109: »1.000« za 1 pove, da pika loči tisočice (ne »1000-krat prevelik«)", () => {
@@ -27,6 +32,11 @@ test("AUDIT-109: »1.000« za 1 pove, da pika loči tisočice (ne »1000-krat pr
   // tisočice so prav, kjer je rezultat res tisoč; brez pike ostane prejšnji namig
   assert.equal(sodba(checkAnswer({ type: "number", value: 1000 }, "1.000")), "correct");
   assert.equal(sodba(checkAnswer({ type: "number", value: 1 }, "1000")), "wrong:chk.magnitudeBig");
+  // drug faktor kot 1000: ostane namig o velikostnem redu s pravim faktorjem (pregled #1253)
+  assert.equal(sodba(checkAnswer({ type: "number", value: 25 }, "2.500")), "wrong:chk.magnitudeBig");
+  assert.equal(sodba(checkAnswer({ type: "number", value: 0.1 }, "1.000")), "wrong:chk.magnitudeBig");
+  // zgled v namigu ni rezultat naloge
+  assert.doesNotMatch(checkAnswer({ type: "number", value: 2.5 }, "2.500").mistake.message, /2,5/);
   assert.equal(sodba(checkAnswer({ type: "number", value: 2.5 }, "2,500")), "correct");
 });
 
@@ -35,6 +45,8 @@ test("AUDIT-109: »4½« in »4 1/2« sta mešano število, ne napačen odgovor"
   assert.equal(sodba(checkAnswer(v, "4 1/2")), "format:chk.calcFully");
   assert.equal(sodba(checkAnswer(v, "4½")), "format:chk.calcFully");
   assert.equal(checkAnswer(v, "4¼").kind, "wrong");
+  // »1 000/4« je tisoč z razmikom, ne mešano število (pregled #1253)
+  assert.equal(sodba(checkAnswer({ type: "number", value: 250 }, "1 000/4")), "format:chk.quotient");
   assert.equal(sodba(checkAnswer({ type: "fraction", num: 9, den: 2 }, "4½")), "correct");
   assert.equal(sodba(checkAnswer({ type: "fraction", num: 3, den: 4 }, "¾")), "correct");
 });

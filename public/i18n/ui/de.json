@@ -875,7 +875,7 @@
   "chk.oneNumber": "Gib nur eine Zahl ein (Komma oder Punkt gehen beide).",
   "chk.fractionForm": "Der Wert stimmt, schreib ihn jetzt als Bruch a/b oder als Verhältnis a : b.",
   "chk.fractionExact": "Eine Dezimalzahl ist nur ein Näherungswert. Schreib den genauen Wert als Bruch a/b.",
-  "chk.dotThousands": "Der Punkt trennt hier die Tausender, deshalb ist die eingegebene Zahl tausendmal zu groß. Wenn du eine Dezimalzahl gemeint hast, schreib sie mit Komma (z. B. 2,5), sonst prüfe die Umrechnung der Einheiten.",
+  "chk.dotThousands": "Der Punkt trennt hier die Tausender, deshalb ist die eingegebene Zahl tausendmal zu groß. Wenn du eine Dezimalzahl gemeint hast, schreib sie mit Komma (z. B. 3,7), sonst prüfe die Umrechnung der Einheiten.",
   "chk.simplifyRatio": "Der Wert stimmt, aber kürze das Verhältnis vollständig.",
   "chk.partOnly": "Der ganze Ausdruck stimmt, aber gefragt ist nur {sym}. Gib nur diese Zahl ein.",
   "chk.partOnlyAsk": "Gefragt ist nur {sym}, nicht der ganze Ausdruck. Gib nur diese Zahl ein.",

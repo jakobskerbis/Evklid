@@ -881,7 +881,7 @@
   "chk.oneNumber": "Upiši samo jedan broj (možeš koristiti zarez ili točku).",
   "chk.fractionForm": "Vrijednost je točna, sada je zapiši kao razlomak a/b ili omjer a : b.",
   "chk.fractionExact": "Decimalni broj je samo približna vrijednost. Točnu vrijednost zapiši kao razlomak a/b.",
-  "chk.dotThousands": "Točka ovdje odvaja tisućice, pa je upisani broj tisuću puta prevelik. Ako si mislio decimalni broj, zapiši ga sa zarezom (npr. 2,5), inače provjeri pretvorbu jedinica.",
+  "chk.dotThousands": "Točka ovdje odvaja tisućice, pa je upisani broj tisuću puta prevelik. Ako si mislio decimalni broj, zapiši ga sa zarezom (npr. 3,7), inače provjeri pretvorbu jedinica.",
   "chk.simplifyRatio": "Vrijednost je točna, ali omjer skrati do kraja.",
   "chk.partOnly": "Cijeli zapis je točan, ali zadatak traži samo {sym}. Upiši samo taj broj.",
   "chk.partOnlyAsk": "Zadatak traži samo {sym}, a ne cijeli zapis. Upiši samo taj broj.",
