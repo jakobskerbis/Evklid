@@ -864,6 +864,11 @@ const WORDS = [...new Set([...BUILTINS, ...COMMAND_NAMES, "Ans"])].filter((w) =>
 const OPENER = new RegExp(`(?:×10\\^\\(|[∑∏]_\\(|d\\/dx\\(|[√∛∫]\\(|\\^\\(|_\\(|(?:${WORDS.map(esc).join("|")})\\s*\\()$`, "u");
 const OPENER_AT = new RegExp(`^(?:×10\\^\\(|[∑∏]_\\(|d\\/dx\\(|[√∛∫]\\(|(?:${WORDS.map(esc).join("|")})\\s*\\()`, "u");
 const WORD_CHAR = /[A-Za-zčšž]/;
+/** Dolžina odpirala (»limita(«, »sin(«, »∫(« …) na mestu o v besedilu vnosa ali 0 (AUDIT-115: dotik na ime). */
+export function openerLen(raw, o) {
+  const m = OPENER_AT.exec(String(raw ?? "").slice(o));
+  return m ? m[0].length : 0;
+}
 // mesta, kjer kazalec ne sme stati (sredi imena ali odpirala). »×10^(« iz tipke ×10ˣ je enota kot ime: kazalec v »10« bi
 // tiho spremenil število (2×1|0^(5) + ⌫ → 2×0^(5) = 0; AUDIT-048)
 const OPENERS_ALL = new RegExp(`×10\\^\\(|[∑∏]_\\(|d\\/dx\\(|[√∛∫]\\(|(?:${WORDS.map(esc).join("|")})\\s*\\(`, "gu");

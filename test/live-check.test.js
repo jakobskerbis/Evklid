@@ -1488,20 +1488,31 @@ test("pregled prevzema 3 (AUDIT-063): pomožni, delni in zunanji odvod niso odgo
 test("pregled prevzema 3 (AUDIT-059, AUDIT-066, AUDIT-069): linearno pri 60 000 znakih", async () => {
   const { visibleIssue } = await import("../server/racun.js");
   const { notClaimAt } = await import("../server/live-check.js");
-  const ms = (f) => {
+  // Linearnost kot razmerje časov pri 60 000 in 6 000 znakih (najboljši od treh), ne absolutna meja: na obremenjenem
+  // CI je 200 ms padlo pri linearni kodi (PR #1256, testi 3/8). Kvadratna rast da ~100-krat, linearna ~10-krat.
+  const best = (f) => Math.min(...[0, 1, 2].map(() => {
     const s = performance.now();
     f();
     return performance.now() - s;
+  }));
+  const rep = (u, n) => u.repeat(Math.ceil(n / u.length)).slice(0, n);
+  const linear = (f, what) => {
+    const small = best(() => f(6000));
+    const big = best(() => f(60000));
+    assert.ok(big < Math.max(25 * small, 60) && big < 3000, `${what}: ${small.toFixed(1)} ms pri 6 000, ${big.toFixed(1)} ms pri 60 000`);
   };
-  const rep = (u) => u.repeat(Math.ceil(60000 / u.length)).slice(0, 60000);
   const claims = [{ op: "solve", args: ["2*x+3=11", "x", "4"] }];
-  for (const u of ["$x = 1$ in ", "$", "$x = 5$, ", "če $x = 1$ ", "<<META ", "<<RACUN a"]) assert.ok(ms(() => visibleIssue(rep(u), claims)) < 200, `visibleIssue ${u}`);
-  for (const u of ["če ", "$x = 1$, če ", ". "]) {
-    const l = rep(u);
-    assert.ok(ms(() => { for (let i = 0; i < l.length; i += 97) notClaimAt(l, i); }) < 200, `notClaimAt ${u}`);
-  }
+  for (const u of ["$x = 1$ in ", "$", "$x = 5$, ", "če $x = 1$ ", "<<META "]) linear((n) => visibleIssue(rep(u, n), claims), `visibleIssue ${u}`);
+  // »<<RACUN a« ponovljen raste kvadratno (server/racun.js, prijavljeno koordinacijski seji 1. 12.): do popravka velja
+  // prejšnja absolutna meja (najboljši od treh).
+  assert.ok(best(() => visibleIssue(rep("<<RACUN a", 60000), claims)) < 200, "visibleIssue <<RACUN a");
+  for (const u of ["če ", "$x = 1$, če ", ". "])
+    linear((n) => {
+      const l = rep(u, n);
+      for (let k = 0; k < 60; k++) notClaimAt(l, Math.floor((k * l.length) / 60)); // 60 mest: en klic je linearen
+    }, `notClaimAt ${u}`);
   const D = R`Odvajaj $f(x) = \sin(2x)$.`;
-  assert.ok(ms(() => codeFindings("$f'(x) = 2x" + " ".repeat(60000) + " za x$", presolve(D), D)) < 1000, "cutCondition brez kvadratnega \\s*");
+  linear((n) => codeFindings("$f'(x) = 2x" + " ".repeat(n) + " za x$", presolve(D), D), "cutCondition brez kvadratnega \\s*");
 });
 
 // Pregled prevzema 4 (26. 11.): odvod le »f'(x) = …« z x na desni; pravilo, člen, vrednost v točki in »\tfrac12« ne.
