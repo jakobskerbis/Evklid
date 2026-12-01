@@ -30,7 +30,7 @@
   "xp.r.helped": "Correct with help",
   "xp.r.fix": "Mistake fixed",
   "xp.r.mastery": "Topic mastered",
-  "xp.r.placement": "Knowledge check",
+  "xp.r.placement": "Unit test",
   "xp.r.streak": {
     "one": "{n} day in a row",
     "other": "{n} days in a row"
@@ -142,8 +142,8 @@
   "unit.aheadNote": "We recommend mastering the unit “{unit}” first.",
   "unit.progress": "{done} of {total} mastered",
   "unit.practice": "Practise unit",
-  "unit.skipTest": "Skip with a placement test",
-  "unit.test": "Placement test",
+  "unit.skipTest": "Skip the unit with a test",
+  "unit.test": "Unit test",
   "suggest.title": "5 minutes of review first?",
   "suggest.text": "You have <b>{n}</b> tasks waiting for review. A short review keeps what you've learned from fading. Or you can go straight on to new material.",
   "suggest.yes": "Yes, 5 minutes of review",
@@ -230,7 +230,7 @@
   "session.review": "Review",
   "session.reviewIntro": "Mixed tasks from topics that are due for review, so the knowledge sticks.",
   "session.reviewEmpty": "Nothing to review right now. Review tasks appear a few days after new material.",
-  "session.placement": "Placement test",
+  "session.placement": "Unit test",
   "session.placementIntro": "No hints. With at least 80% the unit counts as mastered.",
   "session.daily": "Today's workout",
   "session.dailyIntro": "About 15 minutes: new material with review in between.",
