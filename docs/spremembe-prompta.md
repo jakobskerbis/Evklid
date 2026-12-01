@@ -2,6 +2,20 @@
 
 Trenutni prompt je v `prompts/system_prompt.md`.
 
+## 2026-12-01: popravki po meritvi zlatega nabora (goli napačen rezultat, »ne razumem«, Preverba)
+
+- Zakaj: j (1. 12. 2026): »naredi popravke inštruktorja«. Meritev zlatega nabora 1. 12. (`main` 3576c46bb think in chat, 73f5244 think, df2bc61 think): pri golem napačnem rezultatu (»Dobil sem 3. Je prav?«) je inštruktor v 4 od 8 odgovorov na pr-kineticna-polovica in pr-deljenje-z-ulomkom vprašal samo po postopku, ker je pravilo to naročalo brezpogojno (ostalih 6 primerov z golim rezultatom: brez takega razloga). Na »ne razumem« je popravljeni korak učenkine naloge zapisal sam in nato vprašal po povedanem (ped-p01, ped-p04, ped-p06) ali dal še en protiprimer (ped-p03, 2 od 4 zagonov). V kratkem načinu B je pri nalogi brez računa napisal Preverbo z besedami, ki je dodala napačno trditev (bio-krvne-skupine). j je besedilo odobril na kartici.
+- Način A, »Učenec pošlje svoj rezultat v preverjanje«: korak z napako je enakost, ki ne drži; če postopka ni poslal, inštruktor korak poišče z računom (kateri napačni korak da prav njegovo število) in vpraša po njem; po postopku vpraša le, če koraka ne najde.
+- »Tega ne razumem«: v načinu A popravljenega koraka ne zapiše namesto učenca, zahteva ga zaključno vprašanje; še en protiprimer ni nov pristop, po protiprimeru na njem po delih zgradita pravilno pravilo. Stavki iz #910, #913 in #915 ostanejo dobesedno.
+- Dolžina »kratka«, način B: Preverbo, kjer ni računa, izpusti.
+- Odločitve j na kartici (1. 12. 2026): spremembe poziva S1 (vrstica 98), S2a in S2b (vrstica 152) in S3 (vrstica 68), vse štiri; ključ shranjenih odgovorov »Dvigni k1 → k2«; meritev »potem« po #1252 »Polna, ~8–8,5 $« (naredi jo koordinator po združitvi); osamljen »{{IME}}.« za uvodno frazo (`server/meta.js`, ločen PR) »Združi, ko je zelen«.
+- Shranjeni odgovori: ključ kratkih odgovorov »k1« → »k2« (`server/app.js`, `cacheKey`), da se odgovori, nastali pod starim pozivom, ne vračajo; ključi podrobne razlage in lahkega načina ostanejo. Če se katera od sprememb vrne po začetku pilota, se oznaka zamenja še enkrat.
+- Velikost: stalni del +352 znakov (69 211 → 69 563; ~95 žetonov), meja testa +360. Kandidat ni spremenjen.
+- Ni spremenjeno: 50/150/300 besed, »ne izdaj rešitve«, Lestvica pomoči, Napačna predstava, Strah pred testom, Meje, Varnostni ščit, del za učenca.
+- Ni v tem krogu (predlagano, odloženo): Napačna predstava, ko jo je učenec že izrekel (vzrok z nizkim zaupanjem); vrstica »Eno sporočilo = en korak« (prepoved vprašanja po povedanem, prepoved vprašanja po dani količini); razlog koraka v kratkem načinu B; vse napake in pogoj pri celi poslani rešitvi; Strah pred testom; formulska enota pri KEM; skrita opomba `stopnja_namiga` (rezerva, če »ne razumem« po meritvi ne zadošča).
+- Test: `test/prompt.test.js` (»popravki 1. 12. 2026«), `test/podrobna-razlaga.test.js` (ključ s »k1« se ne vrne).
+- Meritev (j, #1252): prej trije zagoni think 1. 12. (3576c46bb, 73f5244, df2bc61), potem trije zagoni think na commitu združitve in ciljne ponovitve z `--primeri`; pravila odločitve in vrnitve v opisu PR. Vsaka sprememba je svoj commit, da se lahko vrne sama.
+
 ## 2026-12-01: polnoletni učenci v stiski (pilot s polnoletnimi kandidati za maturo)
 
 - Zakaj: pregled pripravljenosti pilota (1. 12. 2026): polnoleten dijak ali odrasel kandidat za maturo je v stiski dobil TOM telefon za otroke in mladostnike (116 111) in »pogovor z odraslo osebo«; Samarijan (116 123) je veljal samo za študente. j je spremembo odobril na kartici (1. 12.).
