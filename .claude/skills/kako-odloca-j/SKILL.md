@@ -5,14 +5,22 @@ description: "Kako j (lastnik Evklida) odloča in kaj pričakuje. Uporabi pred v
 
 # Kako odloča j
 
-Napoved iz 204 dokazov v `dokazi.md` (D001–D204, 29. 10.–1. 12. 2026). Številke D… kažejo tja.
+Napoved iz 205 dokazov v `dokazi.md` (D001–D205, 29. 10.–1. 12. 2026). Številke D… kažejo tja.
 »Sklep« pomeni, da j tega ni izrekel; to je razlaga iz dokazov.
 
 ## a) Kako uporabljati
 
+**Kontrolni seznam pred kartico ali odločitvijo, po vrsti:**
+- K1 Ali stvar že odloča stalno pravilo (§b; novejše na #539, v CLAUDE.md ali `docs/`)? Ravnaj po njem in ga na kartici imenuj.
+- K2 Ali jo mora potrditi j (§a.1)? Potem kartica. Napoved, odločitev, ki jo prenese druga nit, ali kratek »ja« tega ne nadomestijo (c2, c8, c11).
+- K3 Priporočilo po §a.3. Preden kartico pošlješ, si zapiši napoved, katero možnost bo j izbral (§e).
+- K4 Oblika po §d (1–7).
+- K5 Po odgovoru primerjaj z napovedjo; ob razliki ali novem pravilu posodobi skill (§e).
+
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
-   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089);
+   »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
+   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -21,17 +29,19 @@ Napoved iz 204 dokazov v `dokazi.md` (D001–D204, 29. 10.–1. 12. 2026). Štev
    - ključi in skrivnosti (vpiše jih j sam), nastavitve v Renderju in GitHubu (D071, D047, D131, D189);
    - odpiranje zamrznjenih področij, večje nove funkcije, množično refaktoriranje, sprememba arhitekture (D181, D171, D082);
    - začetek kode, kjer je j naročil »najprej načrt« ali »najprej poročilo« (D134, D171, D103);
-   - kalkulator: spreminja ga samo njegova seja, združitev na j-jevi kartici (CLAUDE.md).
+   - kalkulator: spreminja ga samo njegova seja, združitev na j-jevi kartici (CLAUDE.md); izjema B1a le ob enakih izidih na referenčnih naborih.
 2. **Najprej stalna pravila (§b).** Če pravilo že odloča (število pregledov, zagonov meritve, jezik …), ga
    uporabi in ga na kartici imenuj (»3 zagoni na stran, tvoje pravilo 1. 12.«). Kar je j že potrdil, dokončaj
    brez ponovnega spraševanja (D047). Pravilo, ki zahteva j (točka 1), še vedno potrebuje kartico.
 3. **Priporočilo.** »(Recommended)« dobi možnost, ki jo strokovno zagovarjaš in ki ne krši stalnega pravila.
    j izbere priporočeno v 46 od 55 odgovorov (84 %); sklep: predvsem zato, ker so priporočila upoštevala njegova
    pravila. To ni razlog, da priporočilo prirejaš napovedi. Iz §c vzemi dvoje: (a) česar j ne izbere, ne priporočaj (združi zdaj in
-   popravi pozneje, brez meritve, ceneje na račun pravilnosti); (b) pri pravilnosti in zanesljivosti j pogosto
-   izbere temeljitejšo možnost od priporočene (6 od 9 odstopanj), zato jo vedno ponudi s ceno in časom
-   (sklep: priporoči jo, kadar je strošek znotraj pravil B14).
-4. Če j odloči drugače od napovedi, posodobi skill (§e). CLAUDE.md in `docs/` imajo prednost, kadar so novejši.
+   popravi pozneje, brez meritve, ceneje na račun pravilnosti); (b) temeljitejšo možnost vedno ponudi s ceno in časom.
+   j jo je namesto priporočene izbral v 6 od 55 odgovorov (D142, D180, D186, D194 ×2, D198), ponujeno temeljitejšo
+   pa je vsaj dvakrat zavrnil in izbral priporočeno (D123: cel nabor 8–12 $, v mejah B14; D146: najprej navedki SS-1).
+   Pogoja, ki primere loči, dokazi ne dajo; temeljitejše zato ne priporočaj samo zato, ker je v mejah B14.
+4. Če j odloči drugače od napovedi, posodobi skill (§e). CLAUDE.md, `docs/` in objave »Novo stalno pravilo j« na #539
+   imajo prednost, kadar so novejši (B1a je prišlo na #539 po prvi različici tega skilla).
 
 ## b) Stalna pravila j
 
@@ -39,7 +49,12 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 
 **Odločanje in kartice**
 - B1 Odločitve so j-jeve (glej §a.1) (25. 11. D117; 26. 11. D154; 23. 11. D089). Prej (10. 11., D047) je smela nit navaden PR po 1 pregledu in zelenem CI združiti sama; ne velja več.
-- B2 Odločitev pošlji takoj, ko obstaja: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
+- B1a Izboljšave hitrosti in učinkovitosti (1. 12. 2026, D205). j: »Sporoci vsem nitim da za izboljsave v efficenciju in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti« (na #539 issuecomment-7309255848 kot »Za izboljšave v efficienci in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti.«). Meje je zapisala koordinacijska nit kot svojo razlago (»če j reče drugače, velja j«); j je objavo tega besedila odobril na kartici, mej pa sam ni izrekel:
+  - brez kartice sme nit narediti in združiti spremembo, ki samo pospeši ali poceni (testi, CI, zagon, nalaganje, odziv strežnika, manj računanja ali prenosa, manjši svežnji, manj žetonov agentov);
+  - ostanejo pregledi po `docs/pregled.md`, popolnoma zelen CI, meritev prej in potem v opisu PR in lastništvo datotek (B34);
+  - kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
+  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): brez kartice le ob enakih izidih na referenčnih naborih, zapis za zapisom; če se kateri izid spremeni, je to sprememba funkcionalnosti. CLAUDE.md (25. 11.) za kalkulator še zahteva kartico; B1a je novejše in ga je j naročil sporočiti »vsem nitim«, nit ga je poslala tudi kalkulatorju (D205), zato velja izjema s tem pogojem (sklep); ob dvomu kartica.
+- B2 Odločitev pošlji takoj, ko obstaja: združitve vedno na kartici (izjema B1a), ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
 - B3 Kartica: namen, obseg, tveganje, možnosti, priporočilo; ena tema na vprašanje; največ 4 vprašanja; priporočeno prvo (25. 11. D117; 10. 11. D047).
 - B4 Vsak PR, ki ga odpreš, takoj spremljaj (CI, komentarji) in sproti popravljaj, brez vprašanja (1. 12. »vedno«, D178).
 - B5 Ko čakaš na j, končaj potezo; stanja ne preverjaj v zanki (D118).
@@ -56,7 +71,7 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 **Denar in stroški AI**
 - B13 Marža ≥ 75 % (AI največ 25 % plačila brez DDV); cene samo na kartici; brez mikrotransakcij (D030, D021, D077, D022).
 - B14 Brez j se ne porabi noben denar. Plačane meritve skupaj največ 60 $ na mesec; vsaka ima trdo mejo (max_usd); poročilo navede klice in ceno (10. 11. D047; 26. 11. D156).
-- B15 Zunaj lekcij največ 2 agenta na nit in brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo; effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (3. 11. D020; 10. 11. D042, omejeno 11. 11. D051). Model niti izbere j (D169, D199).
+- B15 Zunaj lekcij največ 2 agenta na nit in brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo (npr. D148: štirje pisci); effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (3. 11. D020; 10. 11. D042, omejeno 11. 11. D051). Model niti izbere j (D169, D199).
 
 **Poziv inštruktorja**
 - B16 Sprememba poziva: 2 pregleda + j in meritev s tremi zagoni zlatega nabora pred in tremi po, ~12 $ (1. 12. D198, `docs/zlati-nabor.md`; prej en zagon in »primerjavo vidi, preden gre v produkcijo«, 21. 11. D086).
@@ -86,22 +101,22 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 - B32 UX: nič se ne pomika vstran, brez malih drsnikov (D024); klik odpre takoj (D058); kar zna splet, zna aplikacija (D018); obstoječi vmesnik izboljšaj, novega ne dodajaj (D133). Prevodi samo v 6 živih jezikih (CLAUDE.md, D092).
 
 **Organizacija**
-- B33 Ena koordinacijska nit na profil, vse odločitve profila tam (25. 11. D114, D116).
+- B33 Koordinacijska nit na profil (25. 11. D114: »kjer bom sprejemal in dobival vse odlocitve glede tega profila«; D116). Od 1. 12. v tej obliki v praksi ne velja več (sklep; j ga z besedami ni preklical): j je ustanovil lastniške niti (D170, D174), odloča na njihovih karticah in v njihovem besedilu (D181, D182, D186, D189, D191, D194, D202), kartico je zahteval v treh nitih (D179), koordinator pa je zapisal »Odločitev dobiš v teh dveh nitih; jaz v to ne posegam« (D183). Torej: o delu lastniške niti vpraša ta nit na svoji kartici; koordinator odloča o svojem delu in daje pregled (c8). j-jevo besedilo, ki stvar imenuje, velja v kateri koli niti (D183: »zdruzi #1243« v koordinatorju).
 - B34 Eno področje, en lastnik: kalkulator (CLAUDE.md; lastnik 24. 11. B → 26. 11. A → 1. 12. seja »Kalkulator (profil B)«: D091, D163, D174) in UI/UX (nit »UI in UX izboljšave«, 1. 12. D170). Drugi pošljejo najdbo lastniku; za kalkulator v register AUDIT.
-- B35 Kodo piše en agent zaporedno, ena veja naenkrat; vzporedno samo pregledovalci (D118).
+- B35 Kodo piše en agent zaporedno, ena veja naenkrat; vzporedno samo pregledovalci (25. 11. D118). Razen kadar j izrecno naroči več piscev (26. 11. D148: »Naj stirje agenti vpisujejo na vejo« → štirje pisci, vsak na svojih datotekah, v svojem worktreeju in na svoji podveji, nato ena združitev).
 - B36 Na #539 samo vsebina, ki jo je j potrdil, z nogo »Generated by Claude Code«; pred novo nalogo preberi zadnje komentarje; v datoteke drugega profila ne posegaj brez komentarja tam (D118, D034).
 - B37 Revizija ChatGPT: vhod so samo komentarji z j-jevega računa, ki se začnejo z [ChatGPT]; varnostne P0/P1 se v PR ne opisujejo; register usklajen z GitHubom (D089, D155).
 - B38 Nad ~200k žetonov konteksta nit napiše predajo (D019).
 
 **Poročanje**
 - B39 Slovensko, kratko, preprosto; j ni programer (D116, D047).
-- B40 Dokazi, ne domneve; povej, česa nisi preveril; ne izmišljuj nalog; povej, ko je področje dovolj dobro; svojega dela ne ocenjuj nekritično; načrtovano ni dokončano (1. 12. D171; 26. 11. D154).
+- B40 Dokazi, ne domneve; povej, česa nisi preveril; ne izmišljuj nalog; povej, ko je področje dovolj dobro; svojega dela ne ocenjuj nekritično; načrtovano ni dokončano (1. 12. D171; 26. 11. D154). Pred nalogo ugotovi, na čem delajo druge aktivne niti, in ne podvajaj opravljenega dela ne obstoječih funkcij (1. 12. D171: »Ugotovi, na čem delajo druge aktivne razvojne niti.«, »Ne podvajaj že opravljenega dela.«; 26. 11. D134: »Ne implementiraj funkcionalnosti, ki že obstajajo.«).
 - B41 Meritve z n, imenovalcem in 95-% intervalom (26. 11. D156).
 - B42 Predlog spremembe ima 9 polj: stanje, pomanjkljivost, rešitev, datoteke, vrednost, zahtevnost, merljivi kriteriji, regresijski testi, prednost (D134). Prvo poročilo nove niti: prevzeto / končano / odprto in oštevilčene odločitve z 2–3 možnostmi in priporočilom (D116).
 
 ## c) Vzorci po situacijah
 
-Vzorec je napoved, ne pravilo. Vsak ima vsaj dva neodvisna primera.
+Vzorec je napoved, ne pravilo. Vsak ima vsaj dva neodvisna primera; šteje odločitve, ne kartic (ista odločitev v dveh nitih je en primer).
 
 **c1 Kartica s priporočilom.** Ko pošlješ kartico → j izbere priporočeno v 46 od 55 odgovorov (tabela na koncu `dokazi.md`).
 Odstopanja (9): 4× druga ponujena možnost, vse temeljitejše ali dražje: »Ročni pregled vseh« 3187 navedkov namesto
@@ -109,39 +124,43 @@ oznake »nepreverjeno« (D142), »3 zagoni na stran« namesto 2 (D198), »Najpre
 3× svoje besedilo: »popravi zdaj« namesto začasnega varovala (D180), »popravi zdaj, preglej mesta kjer bi se lahko
 ponovilo« (D186), »Vse« (D197); 2× brez odločitve: »kaj to pomeni« in ».« na tehnični kartici (D141).
 Nikoli ni izbral cenejše ali hitrejše možnosti namesto priporočene, nikoli »združi zdaj, popravi pozneje« (D136, D142),
-nikoli »brez meritve« (8 kartic: D122, D123, D128, D140, D145, D180, D195, D196).
+nikoli »brez meritve« (8 kartic, 6 odločitev: D122 in D123 sta ista meritev, D180 in D195 ista meritev v dveh nitih; D128, D140, D145, D196).
+Obratno je ponujeno temeljitejšo ali dražjo možnost vsaj dvakrat zavrnil in izbral priporočeno (D123, D146; §a.3).
 Ne velja: kartica ob napačnem trenutku ali o temi, ki ni na vrsti, ostane brez odgovora (D046). 17. 11. je j plačano
 meritev opustil in preizkusil sam (D065; priporočilo ni znano).
 
 **c2 Združevanje in pregledi.**
 - Ko ima PR znano napako ali predlog pregledovalca → j izbere »popravi oz. dopolni, nato združi« (D121, D136, D142; D057 »dopolni, nato združi«, »Popravi, združi, ponovi«, »Dodaj in združi«; D162 »Dokončaj pred pilotom«). Izjema: tuj dolg, ki ga PR ni povzročil, gre na seznam, ki se sme samo krčiti (D146).
-- Ko j združitev naroči z besedilom (»združi PR ko bo zelen« D189, »zdruzi #1243« D183) ali možnost na kartici izrecno pove »ko je zelen, združim brez nove kartice« (D121, D180) → to je j-jeva odločitev. Pogoje (zelen CI, zahtevani pregledi) izpolni najprej; če pregled najde oviro, ne združi in pošlji kartico (D183). Ne velja za »ja« na vprašanje, ki združitve ni imenovalo.
-- Ko je sprememba vidna (kalkulator, videz, 3D) → j hoče dokaz pred združitvijo: posnetek, tabela pred/po (D194 → D202; D047 »posnetki za j«; D043, D044). Pri pozivu pa ni izbral »Najprej želim videti poziv« (D124), ampak meritev (c4).
+- Ko j združitev naroči z lastnim besedilom, ki PR imenuje (»združi PR ko bo zelen« D189, »zdruzi #1243« D183), ali izbere možnost na kartici, ki združitev izrecno pove (»Dopolni, nato združi«, »Ko je zelen, združim brez nove kartice« D121; »Združi oba« D180) → to je j-jeva odločitev. Pogoje (zelen CI, zahtevani pregledi) izpolni najprej; če pregled najde oviro, ne združi in pošlji kartico (D183).
+- Kratek splošen odgovor (»ja«, »Ok«, »Nadaljuj«, »Vse«, »zdaj«) ni potrditev združitve, tudi če je predlog združitev omenil: zanjo pošlji svojo kartico (B2, D179: »za vse zdruzitve itd mi vedno poslji kartico«). Enako za poziv, plačano meritev, denar in kar gre ljudem (§a.1). Tako je delovalo: »ja« → PR odprt, združitev na kartici (D174 → D181); »Ok« → popravek, združitev na kartici (D200). Skoraj napaka: na kartico z možnostmi »Posnetki za #1249«, »AUDIT-116 načrt«, »AUDIT-108 in 109« in »Združi brez preizkusa« je j napisal »Vse«; nit je to razumela kot združitev in jo poskusila, do nje ni prišlo, ker je samodejni način ni dovolil, j pa jo je potrdil šele na ločeni kartici (D197 → D202). »Vse« je zajel nasprotujoči si možnosti (najprej posnetki za preizkus; združitev brez preizkusa), j pa je 39 minut prej pri obeh PR izbral »Najprej preizkus« (D194).
+- Tudi dotik na kartici je lahko pomota (D166: »1215 sem po pomoti kliknil« → takojšnja razveljavitev in nova kartica). Kartica za združitev zato v vprašanju imenuje PR in v enem stavku pove, kaj se spremeni (§d.1).
+- Vidna sprememba (kalkulator, videz): na kartico za združitev priloži posnetek ali tabelo pred/po, ki se odpre na telefonu (§d.6). Zanesljivega vzorca, kdaj j zahteva preizkus, ni: pri #1246 in #1249 (popravka napak, ki ju je prijavil oz. naročil sam: D184, D180) je izbral »Najprej preizkus« in združil po posnetku in tabeli (D194 → D202); vidne spremembe je odobril tudi brez posnetka (#1243: D182, D183; #1248 »ročno preverjeno na telefonu«: D191; #1253: D202). Pri 3D je naročil »popravi napake, nato pokaži« (D044). Pri pozivu ni izbral »Najprej želim videti poziv« (D124), ampak meritev (c4).
 - Ko orodje zavrne združitev ali nastavitev → j dovoli ukaz ali naredi sam po točni povezavi; nit ne obide (D202, D189, D047).
 
 **c3 Denar, stroški AI, plačane meritve.**
-- Ko kartica ponudi plačano meritev z oceno v $ in mejo → j odobri (9×: D122, D123, D128, D140, D145, D180, D195, D196, D198). Ko se ocena bistveno spremeni, nova kartica (D123).
-- Ko je del dela plačljiv in del ne → j najprej izbere neplačljivi del oziroma plačilo odloži (D079 »Začni s točkami brez stroška«, D105 »Vzorec zdaj, plačilo po 1. plačilu«).
+- Ko kartica ponudi plačano meritev AI z oceno v $, v mejah B14 (trda meja na zagon) → j odobri. Neodvisnih odločitev s ceno na kartici je 6: D122 (ponovljeno s popravljeno ceno D123), D128, D140, D145, D180 in D195 (ista meritev zlatega nabora v dveh nitih, plačana dvakrat, D200), D196; poleg tega D085 »z meritvijo prej/potem« (cena v viru ni navedena). Za prihodnje meritve poziva je izbral dražjo »3 zagoni na stran« (D198). Ko se ocena bistveno spremeni, nova kartica (D123).
+- Ko je strošek zunaj tega (plačilo ljudem: učitelji 500–1.050 €, D105 »Vzorec zdaj, plačilo po 1. plačilu«; točke zunanjega pregleda s stroškom, vrsta stroška v viru ni navedena, D079 »Začni s točkami brez stroška«) → j je začel z brezplačnim delom in plačilo odložil. Sklep: ločnica je meja B14, ne pravilo »najprej brezplačno«; pri D140 je j izbral seznam s plačanim zlatim naborom, ne »Potrdim brez zlatega nabora (prihranek ~10 $)«.
 - Ko gre za cenejši model ali dražji pregled → najprej meritev, nato odločitev (D011, D038, D049).
 - Ko j sam preklopi model (D169, D199) → novi agenti na novem modelu; dolgo tekočih ni treba ustaviti (tako je delovalo D199).
 - Izjema: D065 (brez plačane meritve, j preizkusi sam).
 
 **c4 Poziv inštruktorja.**
 - Ko j popravek poziva naroči z besedilom (»naredi popravke inštruktorja« D193, »Izboljšaj vse kar lahko« D084) → začni delo; vklop in združitev ostaneta na kartici (D195 → D196; D084 kandidat za stikalom; D085 vklop za vse na posebni kartici).
-- Ko je poziv pripravljen → j izbere »združi in izmeri« (D196, D122, D128, D085 »z meritvijo prej/potem«).
+- Ko je poziv pripravljen → j izbere »združi in izmeri« (D196, D122, D128, D085 »z meritvijo prej/potem«). Izjeme brez plačane meritve, ki jih je j odobril: 17. 11. #797 in #799 (»j 17. 11.: po objavi preizkusi sam«, D065, `docs/spremembe-prompta.md`) in 27. 11. #1215/#1218 (kratki odgovori, stalni del poziva; meritev v PR ni omenjena; kartica 1. 12.: »ni bil nikoli izmerjen«, D180). Od 1. 12. meritev zahteva pravilo B16 (D198), zato napoved »z meritvijo« zdaj izhaja iz pravila, ne iz vzorca.
 - Ko je funkcija tvegana ali plačljiva → za stikalom, privzeto izklopljena, vklop v Renderju naredi j (D072, D120, D122, D124, D157).
 
 **c5 Vsebina in pravilnost.**
 - Ko gre za pravilnost, ki jo bo učenec videl kot »preverjeno« ali »dokazano« → točnost pred stroškom in rokom (D142, D109, D014, D001).
-- Ko je napaka v sodbi pravilnosti → pravi popravek takoj, ne začasno varovalo (D180, D182), in ves razred napak (D186, D025, D168).
+- Ko je napaka v sodbi pravilnosti → pravi popravek takoj, ne začasno varovalo ali oznaka (D180 in D182, ista odločitev o AUDIT-105 v dveh nitih; D142 ročni pregled namesto oznake »nepreverjeno«; D136 »Popravi, nato združi«, ne »Združi zdaj, popravi pozneje«), in ves razred napak (D186, D025, D168).
 
 **c6 Zasebnost, računi, otroci.** V vseh zapisanih odločitvah o tem, kaj gre ven ali kdo izve, je j izbral ožjo
 možnost: ime otroka ne k ponudniku AI (D069), shranjevanje le na izrecno izbiro (D038), glas brez zunanjega
 ponudnika in s starševim dovoljenjem (D037), starši le pri otroku pod 15 (D107), pilot le polnoletni (D106),
 obvestilo v aplikaciji namesto e-pošte (D056), noindex (D061). Napoved: ožja možnost. Vedno kartica (§a.1).
 
-**c7 Pilot.** Ko izbiraš datum ali obseg pilota → j izbere možnost, ki omogoči izmeriti učni učinek (D175, D181:
-31. 1. 2027 v dveh nitih; D181 začetni preizkus; D132, D158). Odprta P1 se popravi pred začetkom (D180, D162).
+**c7 Pilot.** Ko izbiraš datum ali obseg pilota → j izbere možnost, ki omogoči izmeriti učni učinek: 31. 1. 2027, ker
+»pokrije meritev po 30 dneh« (D175; isto vprašanje znova v drugi niti D181, ena odločitev), začetni preizkus kot prvi
+korak (D181), preizkus brez pomoči (D158), meritve napredka (D132). Odprta P1 se popravi pred začetkom (D180, D162).
 
 **c8 Organizacija niti in lastništvo.**
 - Ko najdeš napako v tujem področju → pošlji jo lastniški niti kot obvestilo z dokazi; sam je ne popravljaj (D098, D177, D180 »Pošlji obema«, D184).
@@ -149,17 +168,18 @@ obvestilo v aplikaciji namesto e-pošte (D056), noindex (D061). Napoved: ožja m
 - Ko nastane novo področje → ločena nit z enim lastnikom (D114, D170, D174 »2, nova seja«).
 - Ko potrebuješ nekaj od druge niti → napiši poziv, ki ga j prilepi tja (D139, D173, D045).
 - Odločitev, ki jo prenese druga nit, ni j-jeva potrditev; prejemna nit vpraša s svojo kartico (splošno načelo, ne j-jev vzorec; primer D180 → D182).
-- Lekcija 1. 12. (ni pravilo): delo se je podvajalo (#1243 in #1245, meritev plačana dvakrat; D176, D182, D200). Predlogi niti (pregled aktivnih niti pred nalogo, največ tri skupine agentov) j ni potrdil.
+- Lekcija 1. 12.: delo se je podvajalo (#1243 in #1245, meritev plačana dvakrat; D176, D182, D200). Pregled aktivnih niti pred nalogo in prepoved podvajanja sta j-jevo pravilo (B40: D171, D134). Ostalih predlogov niti iz ocene dneva (en stavek cilja zjutraj, največ tri skupine agentov, plačane meritve in poziv prek ene niti) j ni potrdil (D200).
 
 **c9 Prednostni red.**
 - Vidno za uporabnika naprej (D120 »učenci dobijo korist takoj«, D192, D203).
-- »Zdaj«: j hoče začetek takoj (D087, D099, D130, D150, D180, D186, D193) → začni brez kartice za začetek; združitev ostane na kartici.
-- Več popravkov naenkrat → j izbere vse (D057 »Vse ja«, »Uvedi oba«; D085, D088, D100, D111, D161, D162, D180, D197). Izjemi: točke s stroškom (D079); zunanji pregled s pregledovalčevimi napakami (D063).
+- »Zdaj«: j hoče začetek takoj (D087, D099, D130, D150, D180, D186, D193) → začni brez kartice za začetek; združitev in vse drugo s seznama §a.1 ostane na kartici.
+- Več popravkov naenkrat → j izbere vse (D057 »Vse ja«, »Uvedi oba«; D085, D088, D100, D111, D161, D162, D180, D197). Za dele s seznama §a.1 (združitev, poziv, plačilo) še vedno kartica (c2). Izjemi: točke s stroškom zunaj B14 (D079, c3); zunanji pregled s pregledovalčevimi napakami (D063).
 - Pravilnosti ne ustavi zaradi roka (D136 ne »Zaustavi PV-09 do bete«, D142 ne »Ustavi do 10. 12.«). Pozor: od 1. 12. je Lean zamrznjen (B30).
 
 **c10 Zunanji pregledi.** j projekt redno daje v zunanji pregled (Gemini D063, točka 42 D073, revizija ChatGPT D089,
-poročilo za ChatGPT D150). Pričakuje celotno zgodovino, iskrene slabosti in ocene, brez osebnih podatkov in ključev
-(D150). Iz pregleda izbere točke, napak pregledovalca ne prepišeš (D063); točka lahko postane stalno pravilo (D073);
+poročilo za ChatGPT D150). j je zahteval celotno zgodovino (»od prvega dneva do zdaj«, »vse spremembe«), kompleten
+audit in oceno projekta in napredka (D150). Iskreno opisane slabosti je predlagala nit in j ni ugovarjal (sklep);
+osebni podatki in ključi ne gredo ven po B22. Iz pregleda izbere točke, napak pregledovalca ne prepišeš (D063); točka lahko postane stalno pravilo (D073);
 najdba AUDIT: neodvisna ponovitev, načrt, kartica (D089).
 
 **c11 Kratka sporočila j in poročanje.** j piše in odgovarja večinoma s telefona (oznake android/ios v nitih; D153, D189, D194), pogosto s tipkarskimi napakami.
@@ -172,14 +192,15 @@ Vprašanja sredi besedila ostanejo brez odgovora (D149, D173, D200, D203), zato 
 | »kako hitro«, »kako dolg«, »koliko časa« | številka | čas in strošek; loči izmerjeno od ocene | D127, D143, D189 |
 | »kaj to pomeni«, »kaj pomeni …«, »wtf« | preveč tehnično | razloži brez žargona, nato isto kartico znova, preprosteje | D048, D141 |
 | ».« | tvoja poteza (na kartici: ni odločitve; po tišini: dreganje) | kartico ponovi preprosteje; po tišini takoj odgovori | D141, D174 |
-| »ja«, »Ok«, »Nadaljuj«, »Da, začni« | potrditev celotnega zadnjega predloga | izvedi vse dele; združitev le, če jo je predlog izrecno imenoval | D057, D170, D174, D200 |
+| »ja«, »Ok«, »Nadaljuj«, »Da, začni« | potrditev zadnjega predloga | izvedi dele, ki niso na seznamu §a.1; za združitev, poziv, plačano meritev, denar in kar gre ljudem pošlji svojo kartico, tudi če jih je predlog imenoval (B2, D179) | D057, D170, D174 (»ja« → PR odprt, združitev na kartici D181), D200 (»Ok« → združitev na kartici) |
+| »Vse« na kartici | izberi vse možnosti | izvedi tiste, ki niso na seznamu §a.1 in si ne nasprotujejo; za združitev in za možnosti, ki si nasprotujejo, pošlji kartico | D197 → D202 (poskus združitve brez kartice, c2), D057 »Vse ja«, D162 |
 | »vedno« ob potrditvi | stalno pravilo | zapiši ga in odslej ravnaj tako brez vprašanja | D178, D179 |
 | »Kje je …«, »Kam pošljem …«, »pošlji link«, »404« | ne najde | neposredna povezava ali pot s kliki; izdelek pošlji tako, da se odpre na telefonu | D131, D149, D153, D189 |
 | »preglej 539«, »preberi komentarje v 539« | drug profil je objavil | preberi od zadnjega branja, poišči vprašanja za ta profil; »ni novega« je dovolj | D138 (4×) |
 | »pošlji prompt«, »daj mi prompt« | j bo prenesel v drugo nit | pripravljen poziv za kopiranje | D139, D173 |
 | kratek opis napake, lahko s posnetkom | prijava napake | poišči vzrok; popravi, če si lastnik, sicer predaj lastniku; preveri ves razred | D053, D184, D168 |
 | »sem«, »je nastavljena« | ročni korak opravljen | preveri, kjer lahko (API); sicer daj preprost preizkus | D135, D189 |
-| »zdaj«, »čimprej«, »takoj« | začni brez kartice za začetek | združitev ostane na kartici | c9 |
+| »zdaj«, »čimprej«, »takoj« | začni brez kartice za začetek | združitev, poziv, plačana meritev in drugo s seznama §a.1 ostanejo na kartici | c9 |
 
 ## d) Kako pisati kartico, da j odloči hitro
 
@@ -199,7 +220,7 @@ Iz kartic, ki jih je j odgovoril brez dodatnih vprašanj (npr. D121, D128, D145,
 - Pred kartico si zapiši napoved (katero možnost bo j izbral). Po odgovoru primerjaj.
 - Ko j odloči drugače ali postavi novo pravilo: v `dokazi.md` dodaj zapis (naslednja številka D…, datum, situacija, dobesedno j, vir) in tu popravi vzorec ali dodaj izjemo z datumom. Spremenjeno stalno pravilo: novo zgoraj, staro v oklepaju z datumom in D-številko.
 - Dokazov ne briši. Vzorec, ki mu nasprotuje novejši dokaz, dobi pogoj, ki primera loči, ali gre ven.
-- V SKILL.md gre samo izrecno pravilo j ali vzorec z vsaj dvema neodvisnima primeroma; enkratno ostane v `dokazi.md`.
+- V SKILL.md gre samo izrecno pravilo j ali vzorec z vsaj dvema neodvisnima primeroma (šteje odločitve, ne kartic); enkratno ostane v `dokazi.md`.
 - Brez osebnih ali čustvenih opisov j in brez e-naslova; samo delovno vedenje.
 - Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici.
 - Odprto (j še ni odločil): D078 (marža 75 % v slabšem scenariju), D023 (tveganje garancije pred vklopom plačil).
