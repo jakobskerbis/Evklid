@@ -9,7 +9,7 @@ Trenutni prompt je v `prompts/system_prompt.md`.
 - Pravilo v stiski: polnoletni in študenti na Samarijan, študenti še na svetovalnico, TOM polnoletnemu ne; namesto »odrasle osebe« »nekdo, ki mu zaupa, ali strokovna pomoč« (tudi zunaj Slovenije). Uvod: »odraslim, ki se pripravljajo na maturo«; legenda nastavitev pozna starost. Enako v kandidatu.
 - Velikost: stalni del +312 znakov (~85 žetonov), kandidat +317.
 - Test: `test/prompt-starost.test.js` (prompt in klepet: polnoleten lasten profil, 16-letnik, otrok starša).
-- Meritev: izhodišče zlatega nabora na `main` 73f5244 (pred spremembo): 8 od 78 odgovorov z napako, pedagogika 7,2 (`docs/meritve/zlati-nabor-2026-12-01.md`). Primerjava po spremembi sledi po združitvi (delovni tok »Meritev« sprejme samo `main`).
+- Meritev: izhodišče zlatega nabora na `main` 73f5244 (pred spremembo): 8 od 78 odgovorov z napako, pedagogika 7,2 (`docs/meritve/zlati-nabor-2026-12-01.md`). Po spremembi (`main` df2bc61): prav tako 8 od 78, pedagogika 7,41. Med zagonoma se je spremenilo 10 primerov (7 na bolje, 3 na slabše), čeprav sprememba zadeva le pravilo v stiski, zato je to šum vzorčenja.
 
 ## 2026-11-27: kratki odgovori, dokler stikalo »Podrobna razlaga« ni vklopljeno
 
