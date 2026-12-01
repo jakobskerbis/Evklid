@@ -151,7 +151,8 @@ function arithmeticFindings(text) {
   const t = plain(text);
   if (t.length > 1500 || DOUBT_RE.test(t)) return [];
   const out = [];
-  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√π!=`)) {
+  // ∛ in ∜ (tipkovnica) sta del računa: brez njiju je »∛729 = 9« postal »729 = 9« in lažen WRONG (AUDIT-117)
+  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√∛∜π!=`)) {
     // Decimalna pika in vejica v istem zapisu (»8.30 = 8,5«: ura?): nejasno.
     if (/==/.test(core) || (/\d\.\d/.test(core) && /\d,\d/.test(core))) continue;
     const parts = core.split("=");
@@ -165,7 +166,7 @@ function arithmeticFindings(text) {
       if (head && value(head[1]) !== null && same(parts[i], vals[i], head[1], value(head[1]))) continue;
       // veriga za neznanko (runs: after): le, če se napačna vrednost pojavi v nadaljevanju (»… = 9, zato … − 9 = 0«)
       // in levi del para je račun, ne golo število (»x + 3 = 7 = 4, x = 4« je površen zapis, ne napačen račun)
-      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|√|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
+      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|[√∛∜]|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
       if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1]) && used) {
         const right = `${show(parts[i])} ${rel(vals[i], true)} ${fmt(vals[i]).replace(",", "{,}")}`;
         // Ura s piko, angleška vejica za tisočice, periodični zapis ali rezultat besedilne naloge (zaokroženo deljenje,
