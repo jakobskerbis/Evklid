@@ -73,7 +73,7 @@
         <p class="land-lead">Za gimnazijo in maturo, vse šolsko leto. Evklid ne reši naloge namesto tebe: vpraša, kako bi začel, in te vodi z namigi.</p>
         <p class="land-nojs">Za registracijo in prijavo vklopi JavaScript v brskalniku.</p>
         <p class="land-trial"><span>7 dni brezplačno, brez kartice.</span></p>
-        <p class="land-price">Nato naročnina za srednjo šolo 13,99 € na mesec ali 99,00 € na leto (za osnovno šolo od 9,99 € na mesec) ali brezplačni paket z omejenim številom vprašanj. <a href="/o-evklidu#cene">Cene</a></p>
+        <p class="land-price">Nato naročnina za srednjo šolo 13,99 € na mesec ali 129,00 € na leto (za osnovno šolo od 9,99 € na mesec) ali brezplačni paket z omejenim številom vprašanj. <a href="/o-evklidu#cene">Cene</a></p>
         <p class="land-age">Za mlajše od 15 let račun ustvari starš.</p>
       </div>
       <figure class="land-demo" aria-label="Primer pogovora z inštruktorjem">
@@ -303,7 +303,7 @@
 
   <!-- GRAFIČNI KALKULATOR (public/graph/) -->
   <main id="view-graph" class="view" hidden>
-    <div class="calc-top"><button type="button" class="ghost back me-back"><i data-icon="arrow-left"></i><span data-i18n="nav.me">Jaz</span></button><div class="seg calc-modes" role="tablist" aria-label="Vrsta kalkulatorja" data-i18n-aria="sc.modes"><button type="button" role="tab" data-calc-mode="sci"><i data-icon="calculator"></i><span data-i18n="sc.modeSci">Znanstveni</span></button><button type="button" role="tab" data-calc-mode="graph"><i data-icon="chart-spline"></i><span data-i18n="sc.modeGraph">Grafični</span></button><button type="button" role="tab" data-calc-mode="tools"><i data-icon="ruler"></i><span data-i18n="sc.toolsMode">Orodja</span></button><button type="button" role="tab" data-calc-mode="pse" title="Periodni sistem elementov" data-i18n-title="sc.pseTitle"><i data-icon="atom"></i><span data-i18n="sc.pseMode">PSE</span></button><button type="button" role="tab" data-calc-mode="formulas"><i data-icon="sigma"></i><span data-i18n="sc.formMode">Formule</span></button></div></div>
+    <div class="calc-top"><button type="button" class="ghost back me-back" aria-label="Jaz" data-i18n-aria="nav.me"><i data-icon="arrow-left"></i><span data-i18n="nav.me">Jaz</span></button><div class="seg calc-modes" role="tablist" aria-label="Vrsta kalkulatorja" data-i18n-aria="sc.modes"><button type="button" role="tab" data-calc-mode="sci"><i data-icon="calculator"></i><span data-i18n="sc.modeSci">Znanstveni</span></button><button type="button" role="tab" data-calc-mode="graph"><i data-icon="chart-spline"></i><span data-i18n="sc.modeGraph">Grafični</span></button><button type="button" role="tab" data-calc-mode="tools"><i data-icon="ruler"></i><span data-i18n="sc.toolsMode">Orodja</span></button><button type="button" role="tab" data-calc-mode="pse" title="Periodni sistem elementov" data-i18n-title="sc.pseTitle"><i data-icon="atom"></i><span data-i18n="sc.pseMode">PSE</span></button><button type="button" role="tab" data-calc-mode="formulas"><i data-icon="sigma"></i><span data-i18n="sc.formMode">Formule</span></button></div></div>
     <div id="graph-slot" class="graph-slot"></div>
   </main>
 
@@ -356,6 +356,11 @@
       <label class="check-row"><input type="checkbox" name="games">
         <span><b data-i18n="set.hideGames">Skrij igre</b><small class="muted" data-i18n="set.hideGamesNote">Razdelek Igre se skrije. Napredek, kovanci in avatar ostanejo.</small></span>
       </label>
+      <div class="goal-reminder-row set-detailed-row">
+        <span class="gr-text"><b id="set-detailed-label" data-i18n="set.detailed">Podrobna razlaga</b><small class="muted" data-i18n="set.detailedNote">Izklopljeno: inštruktor odgovarja na kratko. Vklopljeno: daljše in podrobnejše razlage.</small></span>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="set-detailed-label" data-detailed></button>
+        <input type="hidden" name="detailed" value="0">
+      </div>
       <details class="set-sub" data-skupina="instruktor">
         <summary class="set-sub-head"><span data-i18n="set.grpTutor">Inštruktor in prenos podatkov</span><i data-icon="chevron-down"></i></summary>
         <div class="set-sub-body">

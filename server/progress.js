@@ -23,7 +23,7 @@ const isPrepPath = (key) => isCompetitionPath(key) || isExamPath(key);
 const pretestTier = (known) => (known >= 3 ? "višja" : known === 2 ? "srednja" : "osnovna");
 
 // Naloge z enim poskusom in brez namigov (preizkusi, tekmovanja, test predznanja).
-const ONE_SHOT = ["placement", "contest", "pretest"];
+export const ONE_SHOT = ["placement", "contest", "pretest"];
 
 export const RULES = {
   levelUpStreak: 3, // 3 pravilni zapored -> težje
@@ -1005,9 +1005,11 @@ export class Progress {
     const firstTry = row.attempts === 0;
     this.db
       .prepare(
-        `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?) WHERE id = ?`,
+        `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?),
+         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END WHERE id = ?`,
       )
-      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, taskId);
+      // Čas prvega odgovora (N-09) samo ob prvem odgovoru: naloga, začeta pred to različico, ga ne dobi ob drugem.
+      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, taskId);
 
     const topic = getTopic(row.topic_id);
     // Analitika za šibke točke (enako kot META iz klepeta); test predznanja ne šteje,
@@ -1129,6 +1131,12 @@ export class Progress {
       if (out.next.finished && row.mode === "pretest") out.pretest = this.pretestScore(studentId, row.session_id);
     }
     return out;
+  }
+
+  // Pomoč inštruktorja pri nalogi iz Vadnice (»Vprašaj inštruktorja«, tudi pred prvim odgovorom): naloga ni več
+  // samostojna, kot pri namigu. Rešene naloge ne spremeni.
+  markHelped(studentId, taskId) {
+    this.db.prepare("UPDATE tasks SET hint_used = 1 WHERE id = ? AND student_id = ? AND solved = 0").run(taskId, studentId);
   }
 
   // Lestev namigov pred odgovorom (practice/index.js hintSteps); uporaba namiga zmanjša XP.

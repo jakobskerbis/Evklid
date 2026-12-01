@@ -9,7 +9,6 @@ import {
   ProgaBench, PadBench, NihaloBench, NIHALO, PROGA, VOZICEK, SKRIPEC, PREDMETI, PAD, KROGLICE, G_SOLA, naklonSkoziIzhodisce, premica, koncnaHitrost, zastira, POENOSTAVITVE_GIBANJE,
 } from "./lab-model-gibanje.js";
 
-const seme = () => (Math.random() * 2 ** 31) | 0;
 const nb = " ";
 const grp = (title, ...kids) => h("fieldset", { class: "lab-tit-grp" }, h("legend", {}, title), ...kids);
 const buttons = (...k) => h("div", { class: "demo-buttons" }, ...k);

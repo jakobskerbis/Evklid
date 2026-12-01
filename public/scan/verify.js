@@ -4,8 +4,8 @@
 // izraze primerjamo v naključnih točkah, odvode z numeričnim odvodom, nedoločene integrale z odvajanjem.
 // Vsak izid ima status iz public/scan/status.js; numerična potrditev nikoli ni »Preverjeno« (AUDIT-001).
 import { parse, compile, integrate } from "../graph/math.js";
-import { prep, splitSystem, satisfies, equalNumerically, bigLiteral } from "./solvecore.js";
-import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, P, Q } from "./algebra.js";
+import { prep, splitSystem, satisfies, equalNumerically, bigLiteral, kombinatorika, argumentiKlica } from "./solvecore.js";
+import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, constQ, P, Q } from "./algebra.js";
 import { statusOf } from "./status.js";
 
 const fin = Number.isFinite;
@@ -38,9 +38,97 @@ function values(expr) {
   return [...new Set(out)];
 }
 
+const brezSpremenljivke = (s) => String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "");
+const K_MEJA = 400;
+const OKNO_MAX = 2000;
+/**
+ * Navedene rešitve kot družine x(k), k celo (»π/3 + 2kπ«, »(−1)^k·π/6 + kπ«; rešitev brez k je konstantna družina):
+ * [{ vrednosti: x(k) za k ∈ [−400, 400], tol }] ali null, če katere ni mogoče prebrati. tol je pol zadnjega mesta
+ * zaokrožene decimalke (1.585), kot pri neperiodičnih rešitvah.
+ */
+function druzineResitev(solutions) {
+  const out = [];
+  for (const s of solutions) {
+    const raw = brezSpremenljivke(s);
+    const f = fnOf(stevilo(raw));
+    if (!f) return null;
+    const vrednosti = [];
+    for (let k = -K_MEJA; k <= K_MEJA; k++) {
+      const x = f({ k });
+      if (fin(x)) vrednosti.push(x);
+    }
+    if (!vrednosti.length) return null;
+    // linearna družina a + b·k: k izračunamo neposredno (kπ/100 ima na [−20, 20] več kot 800 vrednosti)
+    const [f0, f1, f2] = [0, 1, 2].map((k) => f({ k }));
+    const linearna = [f0, f1, f2].every(fin) && Math.abs(f2 - 2 * f1 + f0) <= 1e-9 * Math.max(1, Math.abs(f0), Math.abs(f2));
+    out.push({ f, vrednosti, linearna: linearna && Math.abs(f1 - f0) > 1e-12 ? { a: f0, b: f1 - f0 } : null, tol: decimalTol(raw) || 0, konst: vrednosti.every((x) => Math.abs(x - vrednosti[0]) < 1e-12 * Math.max(1, Math.abs(x))) });
+  }
+  return out;
+}
+
+/** Imenovalci enačbe (deli z »/«) kot funkcije: ničla L − D, kjer je imenovalec 0, je vrzel, ne rešitev. */
+function imenovalci(problemText) {
+  const out = [];
+  const isci = (n) => {
+    if (!n || typeof n !== "object") return;
+    if (n.k === "/" && n.b) {
+      try {
+        out.push(compile(n.b));
+      } catch {
+        /* neprevedljiv imenovalec: ne izločamo */
+      }
+    }
+    for (const c of Object.values(n)) {
+      if (Array.isArray(c)) c.forEach(isci);
+      else if (c && typeof c === "object") isci(c);
+    }
+  };
+  try {
+    isci(parse(prep(problemText)));
+  } catch {
+    /* brez imenovalcev */
+  }
+  return out;
+}
+
+/**
+ * Periodične rešitve: ničle L − D na oknu, ki jih ne zajame nobena navedena družina. Okno je vsaj [−20, 20] (kot
+ * SymPy, worker.py solve_one) in zajame vsaj dve periodi najdaljše družine (gosta mreža scanRoots se razširi), največ ±2000.
+ * Vrne seznam manjkajočih ničel, najbližje 0 najprej ([] = na oknu nič ne manjka: ni dokaz za vse k, zato pravilen
+ * odgovor ostane »delno«).
+ */
+function manjkajoceDruzine(problemText, v, druzine) {
+  let okno = 20;
+  for (const d of druzine) {
+    const sredina = d.vrednosti[K_MEJA] ?? d.vrednosti[0];
+    const korak = d.vrednosti.length > K_MEJA + 1 ? Math.abs(d.vrednosti[K_MEJA + 1] - sredina) : 0;
+    if (fin(korak) && fin(sredina)) okno = Math.max(okno, 2 * korak + Math.abs(sredina));
+  }
+  okno = Math.min(okno, OKNO_MAX); // perioda daljša od ~1000: preverimo vsaj ±2000 (manj ničel, nikoli lažni alarm)
+  const ims = imenovalci(problemText);
+  const vrzel = (r) => ims.some((d) => {
+    const y = d({ [v]: r });
+    return fin(y) && Math.abs(y) < 1e-6 * Math.max(1, Math.abs(r)); // ničla je najdena na ~10⁻⁸
+  });
+  const pokrita = (r) => druzine.some(({ f, vrednosti, linearna, tol }) => {
+    const meja = Math.max(1e-6 * Math.max(1, Math.abs(r)), tol * 1.0001);
+    if (linearna) {
+      const k = Math.round((r - linearna.a) / linearna.b);
+      return Math.abs(f({ k }) - r) <= meja;
+    }
+    return vrednosti.some((x) => Math.abs(x - r) <= meja);
+  });
+  const nicle = scanRoots(problemText, v, Math.max(50, okno)).filter((r) => Math.abs(r) <= okno);
+  const manjka = nicle.filter((r) => !vrzel(r) && !pokrita(r));
+  // Manjkajoče ničle, ki se kopičijo (sin(1/x) = 0 pri x → 0, k zunaj [−400, 400]): popolnosti ne moremo oceniti,
+  // ostane »delno«. Ena pokrita soseda (cos x = 0,9999999: ±0,00045) ni kopičenje.
+  if (manjka.some((r) => manjka.some((q) => q !== r && Math.abs(q - r) < 1e-3))) return [];
+  return manjka.sort((x, y) => Math.abs(x) - Math.abs(y) || x - y); // najbližje 0 najprej (−π/3 pred 5π/3)
+}
+
 // Ničle L − D (za rešitve, ki jih AI morda ni našel): gosta mreža na [−50, 50], redkejša (geometrijska) do ±10⁶,
 // predznak se zamenja → bisekcija; dotikalne ničle (|L − D| ima lokalni minimum ≈ 0, npr. |x − 1,1| = 0) → zlati rez.
-function scanRoots(eqText, v) {
+function scanRoots(eqText, v, meja = 50) {
   let ast;
   try {
     ast = parse(prep(eqText));
@@ -53,15 +141,32 @@ function scanRoots(eqText, v) {
   const g = (x) => L({ [v]: x }) - R({ [v]: x });
   const tol = (x) => 1e-9 * Math.max(1, Math.abs(L({ [v]: x })), Math.abs(R({ [v]: x })));
   const xs = [];
-  for (let i = 0; i <= 4000; i++) xs.push(-50 + i / 40);
+  // gosta mreža s korakom 1/40 (pri širšem oknu periodičnih družin največ 80 000 točk)
+  const n = Math.min(80000, Math.ceil(80 * meja));
+  for (let i = 0; i <= n; i++) xs.push(-meja + (2 * meja * i) / n);
   for (let i = 1; i <= 400; i++) {
-    const x = 50 * Math.pow(2e4, i / 400);
+    const x = meja * Math.pow(1e6 / meja, i / 400);
     xs.push(x, -x);
   }
+  // Pol točno na mreži (1/(x − 1) = 1000 pri x = 1): ničla 1,001 leži v istem koraku kot pol in bi ostala skrita.
+  // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁰.
+  xs.sort((a, b) => a - b);
+  const fx = xs.map((t) => fin(g(t)));
+  const poli = xs.filter((t, i) => !fx[i] && fx[i - 1] !== false && fx[i + 1] !== false);
+  for (const x of poli) for (let k = 2; k <= 10; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
   xs.sort((a, b) => a - b);
   const ys = xs.map(g);
   const roots = [];
+  // Odpravljiva vrzel ((x² − 1)/(x + 1) = −2 pri x = −1): iskanje najde »ničlo« tik ob točki, kjer enačba ni
+  // definirana, L − D pa je okoli nje zvezna in majhna (pri polu bi bila ogromna). Taka točka ni rešitev (N-01, luknja-009).
+  const hole = (r) =>
+    [1, 2, 3, 4, 5, 6, 8, 10, 12].some((k) => {
+      const s = Math.round(r * k) / k;
+      const h = 1e-6 * Math.max(1, Math.abs(s));
+      return Math.abs(r - s) <= 1e-6 * Math.max(1, Math.abs(s)) && !fin(g(s)) && [s - h, s + h].every((t) => fin(g(t)) && Math.abs(g(t)) <= 1e-3);
+    });
   const add = (r) => {
+    if (hole(r)) return;
     if (fin(g(r)) && Math.abs(g(r)) <= tol(r) && !roots.some((q) => Math.abs(q - r) < 1e-6 * Math.max(1, Math.abs(r)))) roots.push(r);
   };
   for (let i = 1; i < xs.length; i++) {
@@ -138,6 +243,43 @@ function decimalTol(text) {
   const m = /^[+-]?\d*\.(\d+)$/.exec(t);
   if (m) return 0.5 * 10 ** -m[1].length * 1.0001;
   return /\d\.\d/.test(t) ? 1e-12 : 0;
+}
+
+// Račun brez neznank z zaokroženim decimalnim rezultatom (1/3 → 0.33, √2 → 1.414): dovoljeno odstopanje (pol zadnjega
+// mesta) ali 0, kadar zaokrožitve ne smemo sprejeti (pregled N-01 popravka):
+//  - vsaj dve veljavni števki (»0.0« za 1/30000 in »0.3« za 1/3 nista preverljiva zaokrožitev);
+//  - točna vrednost nima kratkega decimalnega zapisa: 1/2 + 1/4 = 0.75 ni »0.8« (naloga ne pove, da zaokrožimo);
+//  - toleranca je velika v primerjavi s 53-bitno natančnostjo (15240740602.07 ni preverljiv s plavajočo vejico).
+export function zaokrozenRacun(problemText, value) {
+  const t = stevilo(String(value)).trim();
+  const m = /^[+-]?(\d*)[.,](\d+)$/.exec(t);
+  if (!m || (m[1] + m[2]).replace(/^0+/, "").length < 2) return 0;
+  const tol = 0.5 * 10 ** -m[2].length;
+  let v;
+  try {
+    v = compile(parse(prep(problemText)))({});
+  } catch {
+    return 0;
+  }
+  if (!fin(v) || tol < 1e-9 * Math.abs(v)) return 0;
+  // Racionalna vrednost: točno, imenovalec le s 2 in 5 pomeni končen decimalni zapis (1/2^13 = 0.0001220703125).
+  let q = null;
+  try {
+    q = withLimit(POLY_LIMIT, () => constQ(parse(prep(problemText))));
+  } catch {
+    q = null;
+  }
+  if (q) {
+    let d = q.d;
+    for (const p of [2n, 5n]) while (d % p === 0n) d /= p;
+    return d === 1n ? 0 : tol;
+  }
+  // Sicer (√, π, ln …) številsko: le dokler v · 10ᵏ ostane v natančnosti plavajoče vejice (√6.25 = 2.5).
+  for (let k = 0; k <= 12 && Math.abs(v * 10 ** k) <= 1e8; k++) {
+    const w = v * 10 ** k;
+    if (Math.abs(w - Math.round(w)) <= 1e-7) return 0; // kratek decimalni zapis
+  }
+  return tol;
 }
 
 // »2«, »-1/3«, »(1+sqrt(5))/2« → točno (Surd); sicer null
@@ -232,7 +374,58 @@ function compileValue(e) {
  * ne manjka (lahko le numerično); partial: true = popolnosti (ni drugih rešitev) nismo preverili (sistem,
  * periodične rešitve). status: public/scan/status.js.
  */
-export function verifyAi(problemText, ai) {
+// Lokalno ni mogoče izračunati (»Nepreverjeno«, ne »Napačno«; meritev brez SymPy 26. 11.):
+// - funkcija, ki je razčlenjevalnik ne pozna (»gamma(5)« bi bil g·a·m·m·a·5); seznam, ker je »ab(a+b)« ali
+//   »d/dx(x^2)« veljaven zapis;
+// - log z več kot dvema argumentoma, ostanek C(…)/V(…), ki ni kombinatorika s celimi števili;
+// - kombinatorika s spremenljivko (n!, nCr(n, 2)): kalkulator jo izračuna tudi za n = −4 ali n = 2,5 (gama).
+const NEZNANE = /(?<![A-Za-z_])(?:factorial|atan2|gamma|Gamma|digamma|perm|comb|choose|fact|erf|beta|zeta|Sum|summation|product|integrate|diff|limit|Matrix|det|rank|Mod|arg|re|im|conjugate|Abs|Max|Min|Rational)\s*\(/;
+const ENOMESTNE = /^(?:a?(?:sin|cos|tan|tg|ctg|cot)h?|arc(?:sin|cos|tan|tg|ctg|cot)|ln|lg|sqrt|exp|abs)$/;
+function neizracunljivo(t, { identiteta = false, resitev = false } = {}) {
+  if (t === undefined || t === null || t === "") return false;
+  const s = prep(String(t));
+  if (NEZNANE.test(s) || /(?<![A-Za-z_])[CV]\s*\(/.test(s)) return true;
+  // Decimalna vejica v oklepaju (»arcsin(0,5)«, »(2,5+1)·2«, »sin²(0,5)«, »log(0,5)«): ni jasno, ali je to 0,5 ali
+  // dva argumenta (točka). Lokalno bi »arcsin(0,5)« = 30° razglasili za napačno (AUDIT-101). Kombinatorika ima vedno
+  // cela števila; funkcija z enim argumentom pa dveh ne sprejme, tudi s presledkom (»arcsin(0, 5)«).
+  // Gleda prvotni zapis: prep iz »log(0,5)« naredi »logb(0, 5)«.
+  const z = String(t);
+  for (let i = z.indexOf("("); i >= 0; i = z.indexOf("(", i + 1)) {
+    const k = argumentiKlica(z, i + 1);
+    if (!k || k.args.length < 2) continue;
+    const ime = /([A-Za-z_]\w*)\s*(?:\^\s*\d+|[²³])?\s*$/.exec(z.slice(0, i))?.[1] || "";
+    // rešitev neenačbe je interval »(0,1)« (brez imena funkcije)
+    if (/^(?:nCr|nPr|C|V|binomial)$/.test(ime) || (resitev && !ime)) continue;
+    if (/\d,\d/.test(z.slice(i, k.end)) || ENOMESTNE.test(ime)) return true;
+  }
+  for (const m of s.matchAll(/(?<![A-Za-z_])(log|nCr|nPr)\s*\(/g)) {
+    const k = argumentiKlica(s, m.index + m[0].length);
+    if (!k) return true;
+    if (m[1] === "log" ? k.args.length > 2 : !identiteta && k.args.some((a) => /[A-Za-z]/.test(a))) return true;
+  }
+  // Pri istovetnosti izrazov (n!/(n−2)! = n(n−1)) je razširitev z gama pravilna tudi za realne n: primerjava v
+  // točkah velja. Pri enačbi bi dala tuje rešitve (nCr(n, 2) = 10 tudi pri n = −4).
+  if (identiteta) return false;
+  for (let i = s.indexOf("!"); i >= 0; i = s.indexOf("!", i + 1)) {
+    if (s[i + 1] === "=") continue;
+    if (/[A-Za-z]/.test(s[i - 1] || "")) return true;
+    if (s[i - 1] === ")") {
+      let d = 0;
+      let j = i - 1;
+      for (; j >= 0; j--) if ((d += s[j] === ")" ? 1 : s[j] === "(" ? -1 : 0) === 0) break;
+      if (/[A-Za-z]/.test(s.slice(j, i))) return true;
+    }
+  }
+  return false;
+}
+
+export function verifyAi(problemText0, ai0) {
+  const problemText = kombinatorika(problemText0);
+  const ai = ai0 && { ...ai0, value: kombinatorika(ai0.value), ...(Array.isArray(ai0.solutions) ? { solutions: ai0.solutions.map(kombinatorika) } : {}) };
+  const identiteta = ai?.kind === "expression" || ai?.kind === "arith";
+  // rešitev (in vrednost pri neenačbi) je lahko interval »(0,1)«
+  const resitve = [...(ai?.kind === "inequality" ? [ai?.value] : []), ...(Array.isArray(ai?.solutions) ? ai.solutions : [])];
+  if (neizracunljivo(problemText, { identiteta }) || (ai?.kind !== "inequality" && neizracunljivo(ai?.value, { identiteta })) || resitve.some((t) => neizracunljivo(t, { identiteta, resitev: true }))) return { verified: false, reason: "parse", status: "unverified" };
   // prevelika števila: prebrana vrednost ni vrednost iz naloge, odloči SymPy (status »unverified«)
   if (bigLiteral(problemText) || [...(ai?.solutions || []), ai?.value].some((x) => bigLiteral(x))) return { verified: false, reason: "big", status: "unverified" };
   const r = check(problemText, ai);
@@ -251,8 +444,77 @@ export function verifyAi(problemText, ai) {
 // odvod polinoma po spremenljivki v (druge črke so konstante)
 const polyDiff = (p, v) => new P(p.terms().filter(({ m }) => m[v]).map(({ m, c }) => ({ m: { ...m, [v]: m[v] - 1 }, c: c.mul(Q.of(m[v])) })));
 
+// Vrsta naloge iz zapisa: integral in limito prepoznamo po zapisu, ne po tem, kako ju je AI poimenoval (meritev 26. 11.:
+// integral z odgovorom 0 namesto 6 je ostal nepreverjen, ker AI ni rekel »integral«, in se ni ponovil). Le, ko zapis
+// z njima začne: »2∫…«, »d/dx ∫…« in enačbe z integralom ali limito odloči vrsta, ki jo je dal AI (pregled).
+export function kindOfText(text) {
+  const s = String(text ?? "").replace(/\\int/g, "∫");
+  if (/[=<>≤≥]/.test(s.replace(/->/g, "→"))) return null;
+  if (parseIntegral(s)) return "integral";
+  if (parseLimit(s)) return "limit";
+  return null;
+}
+// meja integrala ali točka limite: {…}, (…) ali eno število ali ime (»10«, »-1«, »pi«, »oo«, »a«)
+function bound(s, i) {
+  const open = s[i];
+  if (open === "{" || open === "(") {
+    const close = open === "{" ? "}" : ")";
+    let d = 0;
+    for (let j = i; j < s.length; j++) {
+      if (s[j] === open) d++;
+      else if (s[j] === close && --d === 0) return { v: s.slice(i + 1, j).trim(), end: j + 1 };
+    }
+    return null;
+  }
+  const m = /^[-−]?(?:\d+(?:[.,]\d+)?|\\infty|[a-zA-Zπ∞]+)/.exec(s.slice(i));
+  return m ? { v: m[0], end: i + m[0].length } : null;
+}
+// ∫_a^b f dx, ∫ f dx (zapis se začne z ∫) → { a, b, f, x } (a, b le pri določenem integralu)
+export function parseIntegral(text) {
+  const s = String(text ?? "").replace(/\\int/g, "∫").trim();
+  if (!s.startsWith("∫")) return null;
+  let i = 1;
+  let a;
+  let b;
+  if (s[i] === "_") {
+    const lo = bound(s, i + 1);
+    if (!lo || s[lo.end] !== "^") return null;
+    const hi = bound(s, lo.end + 1);
+    if (!hi) return null;
+    [a, b, i] = [lo.v, hi.v, hi.end];
+  }
+  const m = /^\s*(.+?)\s*(?:[*·]\s*)?(?:\\,\s*)?d([a-z])\s*$/.exec(s.slice(i));
+  if (!m || /[∫]/.test(m[1])) return null;
+  const meja = (v) => v?.replace(/\\pi/g, "pi").replace(/\\infty|∞/g, "oo");
+  return { a: meja(a), b: meja(b), f: m[1], x: m[2] };
+}
+// Nedoločeni integral: »F + C« → »F« (konstanta je poljubna); null, če je C (ali K) še kje drugje (x^2 + C*x ni
+// pravilen odgovor, SymPy pa bi C nadomestil z 0).
+export function bezKonstante(value) {
+  const v = String(value ?? "").replace(/\s*\+\s*[CK]\s*$/, "");
+  return /(?<![A-Za-z])[CK](?![A-Za-z])/.test(v) ? null : v;
+}
+// lim_(x->a) f, lim_{x\to a} f (zapis se začne z lim) → { x, point, f }; točka za SymPy (oo, 0+, 0-)
+export function parseLimit(text) {
+  const m = /^\s*\\?lim\s*_\s*([({])\s*([a-z])\s*(?:->|→|\\to)\s*/.exec(String(text ?? ""));
+  if (!m) return null;
+  const s = String(text);
+  const close = m[1] === "{" ? "}" : ")";
+  let d = 1;
+  let j = m[0].length;
+  for (; j < s.length && d; j++) d += s[j] === m[1] ? 1 : s[j] === close ? -1 : 0;
+  if (d) return null;
+  const point = s
+    .slice(m[0].length, j - 1)
+    .replace(/\\infty|∞/g, "oo")
+    .replace(/\^\s*\{?\s*([+-])\s*\}?\s*$/, "$1")
+    .replace(/\s+/g, "");
+  const f = s.slice(j).trim();
+  return point && f ? { x: m[2], point, f } : null;
+}
+
 function check(problemText, ai) {
-  const kind = ai?.kind;
+  const kind = kindOfText(problemText) ?? ai?.kind;
   const v = /^[a-zA-Z]$/.test(ai?.variable || "") ? ai.variable : "x";
   try {
     if (kind === "system") {
@@ -264,6 +526,9 @@ function check(problemText, ai) {
           if (val === undefined) return { verified: false, reason: "parse" };
           vals.set(m[1], val);
         }
+        // rešitev brez vseh imen (»(2,1)«, »x=2« pri dveh neznankah) ni dokaz napake (pregled AUDIT-101)
+        const neznanke = new Set(parts.join(" ").match(/(?<![A-Za-z_])[a-df-hj-zA-DF-HJ-Z](?![A-Za-z_(])/g) || []);
+        if ([...neznanke].some((x) => !vals.has(x))) return { verified: false, reason: "parse" };
         const env = Object.fromEntries(vals);
         if (!parts.length || parts.some((p) => satisfies(p, env) !== true)) return { verified: false, reason: "wrong" };
       }
@@ -275,7 +540,10 @@ function check(problemText, ai) {
       if (!isEquation(problemText)) return { verified: false, reason: "kind" };
       // »x = 2« ali »x_1 = 2« → »2«
       const sols = (ai.solutions || []).flatMap((s) => values(String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "")));
-      const periodic = (ai.solutions || []).some((s) => /\bk\b/.test(s));
+      // »2kπ« (k ob števki) je periodična rešitev kot »2*k*pi«; isti vzorec kot periodicClaim v server/scan.js. Zapis s k,
+      // ki ne da periode (»30 + 0k«), gre po neperiodični poti (iskanje do ±10⁶ in Sturm).
+      const druzine = (ai.solutions || []).some((s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(s)) ? druzineResitev(ai.solutions) : null;
+      const periodic = (ai.solutions || []).some((s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(s)) && !(druzine && druzine.every((d) => d.konst));
       // Polinomska enačba: točen preizkus in Sturmov izrek (popolnost na vsej realni osi, ne le do ±10⁶; AUDIT-001).
       // Veriga a = b = c: rešitve so skupne ničle vseh parov, torej ničle njihovega največjega skupnega delitelja.
       const ast = parse(prep(problemText));
@@ -322,8 +590,14 @@ function check(problemText, ai) {
         const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001)));
         if (missing.length) return { verified: false, reason: "missing", missing };
       }
-      // Pri periodičnih rešitvah (k) popolnosti numerično ne preverimo: manjkajoča družina ali »2+0·k«
-      // namesto dveh rešitev bi sicer veljala za preverjeno (AUDIT-001).
+      // Periodične rešitve (k): manjkajoča veja (cos x = 1/2 le z π/3 + 2kπ, brez −π/3 + 2kπ) ali predolga perioda je
+      // napaka »manjka« s seznamom ničel, ki jih nobena družina ne zajame (revizija 26. 11.: prej »delno preverjeno«).
+      if (periodic) {
+        const manjka = druzine ? manjkajoceDruzine(problemText, v, druzine) : [];
+        if (manjka.length) return { verified: false, reason: "missing", missing: manjka };
+      }
+      // Sicer pri periodičnih rešitvah popolnosti numerično ne preverimo (le okno [−20, 20]): manjkajoča družina ali
+      // »2+0·k« namesto dveh rešitev bi sicer veljala za preverjeno (AUDIT-001).
       // Brez periodičnih rešitev je popolnost preverjena numerično (iskanje ničel do ±10⁶); verige a = b = c
       // iskanje ne zajame, zato je tam popolnost nepreverjena.
       return periodic || ast.terms.length > 2 ? { verified: true, partial: true } : { verified: true };
@@ -338,6 +612,15 @@ function check(problemText, ai) {
         const pb = tryPoly(b);
         return pa && pb ? pa.eq(pb) : null;
       });
+      // Zaokroženo decimalno število kot vrednost števila (1/3 → 0.33, √2 → 1.414; pogoji v zaokrozenRacun): drži numerično,
+      // če je razlika največ pol zadnjega mesta. Točna primerjava (ostane, kadar drži: 1.2·0.3 = 0.36) bi ga označila kot
+      // napačnega (N-01, skoraj-016/018/022).
+      const tol = kind === "arith" && ok !== true ? zaokrozenRacun(problemText, ai.value) : 0;
+      if (tol) {
+        const d = Math.abs(compile(a)({}) - compile(b)({}));
+        const drzi = d <= tol + 1e-12 * Math.abs(compile(a)({}));
+        if (fin(d)) return { verified: drzi, reason: "wrong", evidence: { holds: drzi, how: "numeric", complete: "na" } };
+      }
       if (ok !== null) return { verified: ok, reason: "wrong", evidence: { holds: ok, how: "exact", complete: "na" } };
       return { verified: equalNumerically(a, b), reason: "wrong" };
     }
@@ -359,23 +642,25 @@ function check(problemText, ai) {
         return pf && pg ? polyDiff(pf, v).eq(pg) : null;
       });
       if (ok !== null) return { verified: ok, reason: "wrong", evidence: { holds: ok, how: "exact", complete: "na" } };
-      return { verified: compareFns((x) => (f({ [v]: x + 1e-5 }) - f({ [v]: x - 1e-5 })) / 2e-5, (x) => g({ [v]: x })), reason: "wrong" };
+      return { verified: compareFns((x) => odvodV((t) => f({ [v]: t }), x), (x) => g({ [v]: x })), reason: "wrong" };
     }
     if (kind === "integral") {
-      const m = /∫\s*(?:_\(?([^\s^]+?)\)?\^\(?([^\s]+?)\)?)?\s*(.+?)\s*d([a-z])\s*$/.exec(String(problemText).replace(/\\int/g, "∫"));
-      const g = fnOf(ai.value);
+      const m = parseIntegral(problemText);
+      const g = fnOf(m?.a !== undefined ? ai.value : (bezKonstante(ai.value) ?? ""));
       if (!m || !g) return { verified: false, reason: "parse" };
-      const f = fnOf(m[3]);
-      const x = m[4];
+      const f = fnOf(m.f);
+      const x = m.x;
       if (!f) return { verified: false, reason: "parse" };
-      if (m[1] !== undefined) {
-        const a = values(m[1])[0];
-        const b = values(m[2])[0];
-        const exact = integrate((t) => f({ [x]: t }), a, b);
+      // Map namesto pisanja v objekt z imenom iz besedila (CodeQL js/remote-property-injection), kot pri sistemih
+      const env = (t) => Object.fromEntries(new Map([[x, t]]));
+      if (m.a !== undefined) {
+        const a = values(m.a)[0];
+        const b = values(m.b)[0];
+        const exact = integrate((t) => f(env(t)), a, b);
         const val = g({});
         return { verified: fin(exact) && fin(val) && Math.abs(exact - val) < 1e-6 * Math.max(1, Math.abs(exact)), reason: "wrong" };
       }
-      return { verified: compareFns((t) => f({ [x]: t }), (t) => (g({ [x]: t + 1e-5 }) - g({ [x]: t - 1e-5 })) / 2e-5), reason: "wrong" };
+      return { verified: compareFns((t) => f(env(t)), (t) => odvodV((u) => g(env(u)), t)), reason: "wrong" };
     }
   } catch {
     return { verified: false, reason: "error" };
@@ -501,6 +786,14 @@ function qFromFloatSafe(x) {
   } catch {
     return null;
   }
+}
+
+// Odvod v točki s petimi točkami: pri hitro nihajočih funkcijah (cos(x⁵) pri x = 5,3) je simetrična
+// razlika s tremi točkami netočna za ~10⁻³ in je sprožila lažni alarm (N-01, odvod2-027/043).
+function odvodV(f, x) {
+  const d = (h) => (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
+  // Richardsonova ekstrapolacija (napaka ~h⁶): cos(x⁶) pri x = 5,3 niha prehitro tudi za pet točk s h = 10⁻⁵.
+  return (16 * d(5e-6) - d(1e-5)) / 15;
 }
 
 function compareFns(f, g) {

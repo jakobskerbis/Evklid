@@ -6,7 +6,6 @@ import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label,
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez, shramba, racun } from "./lab.js";
 import { ElektromagnetBench, TULJAVE, JEDRA, NAVITJE, GRETJE, TESLA_RANGES, AM_RANGES, NAPAJALNIK_EM, KOMPAS, HALL, TehtnicaBench, MAGNETI, VODNIKI, IndukcijaBench, MAGNET_IND, CEV, SENZOR, GALVANOMETER, G_SOLA, naklonSkoziIzhodisce, POENOSTAVITVE_MAGNETIZEM } from "./lab-model-magnetizem.js";
 
-const seme = () => (Math.random() * 2 ** 31) | 0;
 const nb = " "; // nedeljiv presledek (število in enota v isti vrstici)
 const grp = (title, ...kids) => h("fieldset", { class: "lab-tit-grp" }, h("legend", {}, title), ...kids);
 const buttons = (...k) => h("div", { class: "demo-buttons" }, ...k);

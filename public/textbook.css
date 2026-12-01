@@ -58,9 +58,21 @@
 .tb-crumb { margin: 2px 0 2px; }
 .tb-title { font-size: 1.7rem; margin-bottom: 6px; }
 .tb-goals { margin-top: 0; }
-.tb-draft { background: color-mix(in srgb, #e0a100 14%, transparent); border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; }
-/* »preverjeno«: račune sta preverila program in AI, učitelj še ne – mirnejša barva kot osnutek */
-.tb-draft.tb-checked { background: color-mix(in srgb, var(--accent, #2f6fde) 10%, transparent); }
+/* Poštene oznake vsebine (N-03, public/oznake-vsebine.js): kdo ali kaj je vsebino res preveril. Učbenik in naše pole. */
+.oz-vrstica { margin: 4px 0 10px; font-size: 0.88rem; }
+.oz-vrstica > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+.oz-vrstica > summary::-webkit-details-marker { display: none; }
+.oz-cipi { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.oz { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-weight: 600; line-height: 1.3;
+  background: color-mix(in srgb, var(--accent, #2f6fde) 12%, transparent); }
+.oz svg { width: 15px; height: 15px; flex: none; }
+.oz-osnutek { background: color-mix(in srgb, #e0a100 18%, transparent); }
+.oz-ai { background: var(--surface-2); }
+.oz-ni { background: transparent; border: 1px solid var(--border); font-weight: 500; color: var(--muted); }
+.oz-strokovno, .oz-formalno { background: color-mix(in srgb, #1f9d55 16%, transparent); }
+.oz-kaj { color: var(--muted, inherit); text-decoration: underline; text-underline-offset: 2px; }
+.oz-razlage { margin: 6px 0 0; padding-left: 1.2em; line-height: 1.5; }
+.oz-razlage li + li { margin-top: 3px; }
 .tb-section .explanation { line-height: 1.65; }
 .tb-section .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0 6px; } /* 6px: osvetlitev klikljive oznake v imenovalcu ni odrezana */
 /* Formula v besedilu se nikoli ne prelomi v dve vrstici (j 2026-10-31: »(p + | q)√b«); preširoko ureja sirina.js. */
@@ -263,7 +275,6 @@
 
 /* ---------- lastne simulacije (public/sim) ---------- */
 .demo { --demo-soft: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-.demo-canvas { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; border-radius: 12px; background: var(--surface-2); touch-action: none; }
 .demo-svg { max-width: 460px; user-select: none; -webkit-user-select: none; }
 .demo-svg text { font-family: inherit; }
 .demo-seg-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 6px; }
@@ -525,6 +536,8 @@ a.ref-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
 .demo .demo-check { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
 .demo .demo-check input { width: 20px; height: 20px; }
 .demo .demo-reset { display: block; margin: 8px 0 0 auto; }
+.sim-napaka { padding: 16px 0; color: var(--muted); } /* public/sim/index.js karticaNapake: datoteka simulacije se ni naložila */
+.sim-napaka p { margin: 0 0 10px; }
 .demo .drag:focus { outline: none; }
 .demo .drag:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .demo .drag:focus-visible .pt, .demo .drag:focus-visible circle:not(.hit) { stroke: var(--accent); stroke-width: 3; }

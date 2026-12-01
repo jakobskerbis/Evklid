@@ -191,7 +191,7 @@ async function startSession(kind, body = {}) {
   // Izpiti (zunaj Slovenije): isti mehanizem, a z izpitnimi naslovi.
   if (examMode() && kind === "tek") cfg = { ...cfg, icon: "target", title: t("exam.train"), intro: t("exam.trainText") };
   if (examMode() && kind === "contest") cfg = { ...cfg, title: t("exam.mock"), intro: t("exam.mockIntro") };
-  setActiveMode({ review: "review", daily: "daily", "test-prep": "test" }[kind] || null);
+  setActiveMode({ review: "review", daily: "daily", "test-prep": "test", "priprava-kviz": "test" }[kind] || null);
   if (kind === "review" && state.pathKey) body = { path: state.pathKey, ...body }; // le izbrani predmet
   let out;
   try {
@@ -239,7 +239,7 @@ function rewardHtml(mode, n, xp) {
 // Slike pri nalogah (graf premice, številska premica): public/slike-nalog.js.
 
 // Na širokem zaslonu je med serijo nalog desno razlaga teme trenutne naloge (ne pri preizkusu znanja in tekmovanju).
-const SIDE_MODES = ["review", "daily", "unit", "test", "tek", "list"];
+const SIDE_MODES = ["review", "daily", "unit", "test", "tek", "list", "priprava"];
 async function showSideExplanation(task, ctx) {
   const side = $("#session-side");
   if (!side) return;
@@ -1057,7 +1057,7 @@ async function openOurs(entry, subjectName, focus = null) {
       focus,
       // Vrnitev iz klepeta (← ali Nazaj) odpre isto polo pri isti nalogi (UX maturanta 5; app.js chatReturnBack).
       onTutor: (task, part) => oursTutor(entry, title, task, part, { view: currentView, open: () => poPaperBusy(() => openOurs(entry, subjectName, paper.tasks.indexOf(task))) }),
-      // Šibke točke: deli z odprto rešitvijo ali oznako »Imam prav« (strežnik vsak del šteje enkrat).
+      // Šibke točke: deli, preverjeni ob koncu pole (»Imam prav«, izbirni odgovor); strežnik vsak del šteje enkrat.
       onChecked: (parts) => api(`/api/students/${state.student.id}/paper-check`, { method: "POST", body: { paper: entry.id, parts } }).catch(() => {}),
     });
   } catch (err) {

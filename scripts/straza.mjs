@@ -22,7 +22,18 @@ async function dobi(pot) {
 // so napaka samo eno uro po dogodku, nato samo opozorilo (docs/spremljanje.md). GitHub urnik zažene le na ~5–10 ur,
 // zato to uro običajno ujame samo zagon po objavi. Strežnik sam pošlje skrbniku e-pošto za strošek AI in preizkus kopije.
 export const SVEZE_MS = 60 * 60 * 1000;
-export function presojaStanja(j, now = Date.now()) {
+// Konec pilota (/healthz/stanje → pilot, server/zdravje.js): toliko dni pred zadnjim dnem (0 = zadnji dan) je napaka,
+// vmes od PILOT_OPOZORILO_DNI naprej samo opozorilo. Napaka ni vsak dan: Straža, ki bi bila rdeča teden dni zapored,
+// bi lastnika navadila na rdečo in skrila druge napake.
+// Tudi na dan napake je to napaka samo ob zagonu po urniku (v praksi 3 na dan), ob ročnem zagonu in lokalno. Pregled
+// po teku delovnega toka Render (dogodek »workflow_run«; Render teče ob vsaki združitvi, po testih in vsako uro, to je
+// 3–195 zagonov Straže na dan, izmerjeno 25.–30. 11. 2026) ga samo izpiše kot opozorilo: sicer bi tisti dan prišlo
+// toliko e-pošt, rdeč pregled po objavi pa ne bi več povedal, ali je objava kaj pokvarila.
+export const PILOT_NAPAKA_DNI = [7, 3, 1, 0];
+export const PILOT_OPOZORILO_DNI = 14;
+// dogodek: kaj je zagnalo Stražo (GitHub sam nastavi GITHUB_EVENT_NAME: schedule, workflow_dispatch ali workflow_run;
+// lokalno ga ni).
+export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_EVENT_NAME) {
   const napake = [];
   const opozorila = [];
   const sveze = (iso) => !iso || now - Date.parse(iso) < SVEZE_MS;
@@ -59,6 +70,21 @@ export function presojaStanja(j, now = Date.now()) {
   // SymPy (server/cas.js) se ni zagnal: skener in inštruktor preverjata samo numerično, nobena AI rešitev ne more
   // dobiti statusa »Preverjeno« (skener P3-3). Ob zagonu strežnika je deluje še null (se šele zaganja).
   if (j.cas?.vklopljen && j.cas.deluje === false) napake.push("SymPy (točno preverjanje rešitev) na strežniku ne teče: skener lahko pokaže največ »Numerično preverjeno«");
+  // Varnostni pregled sporočil (server/nujno.js): enako pravilo kot koda »varnost« v /healthz/alarm (server/zdravje.js).
+  const vp = j.varnostniPregled;
+  if (vp?.vklopljen === false) napake.push("varnostni pregled sporočil z AI ne teče (preizkusni način ali EVKLID_VARNOST_VSAKO=0): ostane samo lokalni zaznavalnik");
+  if (vp?.nepregledanoZadnjoUro === true) napake.push("v zadnji uri je vsaj eno sporočilo ostalo brez varnostnega pregleda z AI (ponudnik ni odgovoril niti ob ponovitvi ali ni dobroimetja)");
+  // Konec pilota: samo, ko je v pilotu kdo. Po koncu (negativno) nič: kode vabil so že izbrisane, podaljšati ni česa.
+  // Podaljšanje velja šele, ko strežnik pokaže novi datum (pilot.do): vrednost iz render.yaml prenese sinhronizacija
+  // Blueprinta v Renderju, ne objava kode, ta pa med pilotom teče samo ponoči, zadnji dan torej po izbrisu kod.
+  const pi = j.pilot;
+  if (pi?.clani === true && Number.isInteger(pi.dniDoKonca) && pi.dniDoKonca >= 0 && pi.dniDoKonca <= PILOT_OPOZORILO_DNI) {
+    const kdaj = pi.dniDoKonca === 0 ? "danes" : pi.dniDoKonca === 1 ? "jutri" : `čez ${pi.dniDoKonca} dni`;
+    const dan = String(pi.do).replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, l, m, d) => `${+d}. ${+m}. ${l}`);
+    const takoj = pi.dniDoKonca <= 1 ? "; ne čakaj na nočno objavo: če pilot.do nekaj minut po združitvi še kaže stari datum, vpiši novega v Render → evklid → Environment (Save and deploy)" : "";
+    const besedilo = `zadnji dan pilota je ${dan} (${kdaj}): po njem člani preidejo na običajni paket, kode vabil pa se nepovratno izbrišejo; če pilota ne podaljšaš, ni treba narediti nič; podaljšaš ga z novim datumom EVKLID_PILOT_DO v render.yaml (PR), velja pa šele, ko /healthz/stanje → pilot.do pokaže novi datum, in to pred polnočjo na koncu zadnjega dne (preveri takoj po združitvi; docs/spremljanje.md → Konec pilota)${takoj}`;
+    (PILOT_NAPAKA_DNI.includes(pi.dniDoKonca) && dogodek !== "workflow_run" ? napake : opozorila).push(besedilo);
+  }
   if (j.pdfUcbenika?.napaka) opozorila.push(`PDF učbenika: ${j.pdfUcbenika.napaka} (aplikacija ponudi tiskanje)`);
   if (j.kopije && !j.kopijeZunaj) opozorila.push("kopija baze zunaj Renderja (R2) ni nastavljena");
   return { napake, opozorila };

@@ -196,13 +196,72 @@ export const ENGINES = {
 const TRI_D = /^3d-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 export const hasEngine = (id) => Object.hasOwn(ENGINES, id) || TRI_D.test(id);
 
-// Nariše simulacijo v el. Vrne true, če je uspelo.
-export async function mountSim(id, el, opts = {}) {
+// Uvoz datoteke simulacije (j 28. 11. 2026, Android, Laboratorij »Hookov zakon«: prazen poskus in »Failed to fetch
+// dynamically imported module …/sim/lab-sile.js«). Med objavo nove različice strežnik približno minuto vrača 502 in
+// uvoz spodleti; brskalnik si neuspel modul lahko zapomni (seznam modulov; Safari, starejši Chromium), zato je ostal prazen vsak poskus do osvežitve
+// strani. Zdaj: en hiter nov poskus z drugim naslovom (?r=, service worker ga hrani pod istim ključem, sw.js appFileKey),
+// nato kartica »Povezava je prekinjena« z gumbom »Poskusi znova« namesto praznega okvirja in obvestila z napako.
+let uvozN = 0; // vsak nov poskus ima svoj naslov, ker brskalnik neuspelega ne prenese znova
+const nalozeni = new Map(); // pot → naložen modul (po uspelem novem poskusu naslednje odprtje ne čaka in ne prenaša znova)
+export async function uvoziPogon(pot, { uvozi = (u) => import(u), cakaj = 1000, spi = (ms) => new Promise((r) => setTimeout(r, ms)), prvic = true } = {}) {
+  if (nalozeni.has(pot)) return nalozeni.get(pot);
+  const url = new URL(pot, import.meta.url).href;
+  let mod;
+  try {
+    mod = await uvozi(prvic ? url : `${url}?r=${++uvozN}`);
+  } catch (err) {
+    if (!prvic || err?.name === "SyntaxError") throw err; // SyntaxError: datoteka je prišla, nov prenos ne pomaga
+    await spi(cakaj);
+    mod = await uvozi(`${url}?r=${++uvozN}`);
+  }
+  nalozeni.set(pot, mod);
+  return mod;
+}
+
+// Kartica ob neuspelem uvozu. »Poskusi znova« naloži znova z drugim naslovom; če uvoz spet spodleti, strežnik pa
+// odgovarja (/healthz), je spodletela skupna odvisnost (kit.js, lab.js), ki ostane v seznamu modulov pod istim
+// naslovom, zato stran osvežimo mimo starih kopij (3d/napake.js osveziMimoStarih, kot 3D prikaz).
+async function karticaNapake(el, znova, ziv) {
+  const t = await import("../i18n.js").then((m) => m.t, () => null);
+  if (!ziv()) return;
+  const besedilo = (k, sl) => {
+    const v = t?.(k);
+    return v && v !== k ? v : sl;
+  };
+  const p = Object.assign(document.createElement("p"), { className: "muted", textContent: besedilo("a3.noConnection", "Povezava je prekinjena. Poskusi znova čez nekaj sekund.") });
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "secondary", textContent: besedilo("a3.retry", "Poskusi znova") });
+  b.addEventListener("click", () => ((b.disabled = true), znova()), { once: true });
+  const box = Object.assign(document.createElement("div"), { className: "sim-napaka" });
+  box.setAttribute("role", "alert");
+  box.append(p, b);
+  el.replaceChildren(box);
+}
+const streznikDeluje = () => fetch("/healthz", { cache: "no-store" }).then((r) => (r.body?.cancel().catch(() => {}), r.ok), () => false);
+const osvezi = () => import("../3d/napake.js").then((m) => m.osveziMimoStarih(), () => location.reload());
+
+// Nariše simulacijo v el. Vrne true, če je uspelo. naslov: ime risbe za bralnik zaslona (ni del opts, ker so opts
+// del ključa shranjenih meritev laboratorija). Če se datoteka simulacije ne naloži, el pokaže kartico z gumbom
+// »Poskusi znova« (.sim-napaka); mountSim tedaj ne vrže napake, ampak počaka na uspešen nov poskus in šele nato vrne true
+// (laboratorij.js nato priključi vodeni način, odpri.js nastavi vrednosti).
+export async function mountSim(id, el, opts = {}, naslov = "", { prvic = true } = {}) {
   const m3 = TRI_D.exec(id);
   if (m3) opts = { ...(opts || {}), model: m3[1], noReset: true }; // pregledovalnik ima svoj »Ponastavi«
   const e = ENGINES[m3 ? "3d" : id];
   if (!e) return false;
-  const mod = await import(new URL(e[0], import.meta.url).href);
+  // Zadnji klic za ta el: med čakanjem na uvoz (nov poskus, kartica) je lahko v istem okvirju že druga simulacija
+  // (zbirka, gradiva »znova«), ki je pozni uvoz ne sme prepisati.
+  const zeton = (el._simZeton = {});
+  let mod;
+  try {
+    mod = await uvoziPogon(e[0], { prvic });
+  } catch (err) {
+    console.error(`Simulacija ${id}:`, err);
+    if (el._simZeton !== zeton) return false;
+    if (!prvic && (await streznikDeluje())) return osvezi().then(() => false);
+    if (el._simZeton !== zeton) return false;
+    return new Promise((konec) => karticaNapake(el, () => mountSim(id, el, opts, naslov, { prvic: false }).then(konec), () => el._simZeton === zeton));
+  }
+  if (el._simZeton !== zeton) return false;
   const fn = mod[e[1]] || mod.DEMOS?.[e[1]];
   if (typeof fn !== "function") return false;
   el.replaceChildren();
@@ -218,9 +277,9 @@ export async function mountSim(id, el, opts = {}) {
     // »Začni znova« (obnovljene meritve) in »Ponastavi«: shranjene meritve pozabi in poskus postavi znova.
     if (el.classList.contains("lab") && labId) {
       const { pozabiMeritve } = await import("./lab.js");
-      el._labZnova = () => (pozabiMeritve(labId, el._labKljuc), mountSim(id, el, opts));
+      el._labZnova = () => (pozabiMeritve(labId, el._labKljuc), mountSim(id, el, opts, naslov));
     } else el._labZnova = null;
-    focusableTargets(el);
+    focusableTargets(el, naslov);
     // Ponastavi: simulacijo postavi znova v začetno stanje (ne pri zbirki, ki ima svoje podsimulacije).
     if (id !== "zbirka" && !opts?.noReset) {
       const b = document.createElement("button");
@@ -228,7 +287,7 @@ export async function mountSim(id, el, opts = {}) {
       b.className = "ghost small demo-reset";
       b.textContent = "↺ Ponastavi";
       b.setAttribute("aria-label", "Ponastavi simulacijo na začetek");
-      b.addEventListener("click", () => (el._labZnova && el.dataset.labId === labId ? el._labZnova() : mountSim(id, el, opts)));
+      b.addEventListener("click", () => (el._labZnova && el.dataset.labId === labId ? el._labZnova() : mountSim(id, el, opts, naslov)));
       el.append(b);
     }
     // Prikaz na grafu: gumbi za vklop in izklop krivulj, točk, oznak in mreže (public/sim/prikaz.js).
@@ -248,13 +307,19 @@ export async function mountSim(id, el, opts = {}) {
 
 // Elementi, ki se jih da klikniti ali vleči (.drag), so dosegljivi s tipko Tab; Enter ali preslednica
 // jih klikne (vlečenje s puščicami doda kit.draggable). Simulacije pogosto rišejo znova, zato opazujemo spremembe.
-function focusableTargets(el) {
-  const mark = () =>
+// Risba (svg role="img") brez opisa dobi ime (WCAG 1.1.1, axe svg-img-alt): naslov simulacije, če ga poznamo.
+function focusableTargets(el, naslov) {
+  const mark = () => {
     el.querySelectorAll(".drag:not([tabindex])").forEach((t) => {
       t.setAttribute("tabindex", "0");
       if (!t.getAttribute("role")) t.setAttribute("role", "button");
       if (!t.getAttribute("aria-label")) t.setAttribute("aria-label", (t.textContent || "").trim() || "Izberi");
     });
+    el.querySelectorAll('svg[role="img"]:not([aria-label]):not([aria-labelledby])').forEach((svg) => {
+      const ime = svg.querySelector(":scope > title")?.textContent?.trim();
+      svg.setAttribute("aria-label", ime || (naslov ? `Slika simulacije: ${naslov}` : "Slika simulacije"));
+    });
+  };
   mark();
   if (el.dataset.kbd) return;
   el.dataset.kbd = "1";
@@ -283,7 +348,7 @@ export function zbirka(el, { items = [] } = {}) {
     const inner = mk("div");
     box.replaceChildren(inner);
     const d = list[Number(sel.value)];
-    mountSim(d.id, inner, d.opts);
+    mountSim(d.id, inner, d.opts, d.title);
   };
   sel.addEventListener("change", show);
   el.append(lab, box);

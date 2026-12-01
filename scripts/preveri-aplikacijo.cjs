@@ -5,11 +5,11 @@
 // tekmovalni trening, nastavitve, meni profila, urnik in izpite; z računi še registracijo,
 // prijavo, Račun in stran za starše. Beleži napake strani in konzole, neuspele zahteve in odgovore
 // ≥ 400, vodoravno drsenje in vidne neprevedene ključe (npr. »nav.path«).
-// Zagon: node scripts/preveri-aplikacijo.cjs [--posnetki <mapa>] [--brez-racunov] [--samo racunalnik|telefon|racuni]
-//   [--brskalnik chromium|webkit] [--jezik sl|en|de|it|hu]
+// Zagon: node scripts/preveri-aplikacijo.cjs [--posnetki <mapa>] [--brez-racunov] [--samo racunalnik|racunalnik-1|racunalnik-2|telefon|racuni]
+//   [--brskalnik chromium|webkit|firefox] [--jezik sl|en|de|it|hu]
 //   [--zaslon ŠxV] [--dotik] [--mobilno] [--tema temna] [--meritve] (druge naprave)
 //   [--naprave [seznam]] (vse naprave in legi naenkrat, s kazalom: scripts/posnetki-naprave.cjs)
-// (--samo: en del, CI jih zažene tri hkrati; računi tečejo samo brez --samo ali z --samo racuni).
+// (--samo: en del, CI hkrati zažene racunalnik-1, racunalnik-2, telefon in racuni; računi tečejo samo brez --samo ali z --samo racuni).
 // --brskalnik webkit (#11): Safarijev pogon, telefon s profilom iPhone 13 (390×664, dotik); v CI vsako noč
 // (.github/workflows/matrika-nocna.yml), ne ob vsakem PR.
 // --jezik en (#11): namesto slovenskega obhoda (ta išče slovenska besedila) nov profil v tem jeziku in tuji državi
@@ -45,6 +45,9 @@ const ONLY = arg("--samo");
 const ACCOUNTS = !args.includes("--brez-racunov");
 const BRSKALNIK = arg("--brskalnik") || "chromium";
 const WEBKIT = BRSKALNIK === "webkit";
+// Firefox (K-12, matrika naprav): Playwright v Firefoxu ne pozna isMobile (mobilni pogled), zato samo računalnik ali
+// zaslon na dotik brez mobilnega pogleda.
+const FIREFOX = BRSKALNIK === "firefox";
 const JEZIK = arg("--jezik") || "sl";
 // Jezik → nastavitve naprave (navigator.languages, časovni pas): aplikacija iz njih izbere jezik in šolski sistem.
 // Samo živi jeziki brez č, š, ž (public/i18n/languages.js LIVE_UI_LANGUAGES; hrvaščina jih ima, zato je tu ni).
@@ -107,6 +110,7 @@ async function startServer(extraEnv = {}) {
     ...process.env,
     PORT: String(port),
     EVKLID_MOCK: "1",
+    EVKLID_SKRCI: "1", // skrčene datoteke JS kot na produkciji (server/skrci.js)
     EVKLID_MOCK_DELAY_MS: "0",
     EVKLID_NEWS: "0",
     EVKLID_DB: path.join(dir, "t.db"),
@@ -193,11 +197,13 @@ async function newPage(browser, phone, label, base) {
   const ctx = await browser.newContext({
     viewport: ZASLON || (phone ? { width: 360, height: 740 } : { width: 1280, height: 800 }),
     hasTouch: phone || DOTIK,
-    isMobile: phone || MOBILNO,
+    ...(FIREFOX ? {} : { isMobile: phone || MOBILNO }),
     colorScheme: TEMNA ? "dark" : "light",
     deviceScaleFactor: 1,
     // WebKit na telefonu: iPhone 13 (zaslon, dotik, uporabniški niz Safarija); posnetki ostanejo v merilu 1.
-    ...(phone && WEBKIT ? { ...playwright.devices["iPhone 13"], deviceScaleFactor: 1 } : {}),
+    // Z --zaslon (matrika naprav, K-12) pa velja izbrani zaslon; iPhonov uporabniški niz samo z --mobilno (iPad je brez).
+    ...(phone && WEBKIT && !ZASLON ? { ...playwright.devices["iPhone 13"], deviceScaleFactor: 1 } : {}),
+    ...(WEBKIT && ZASLON && MOBILNO ? { userAgent: playwright.devices["iPhone 13"].userAgent } : {}),
     ...NAPRAVA[JEZIK],
     reducedMotion: "reduce",
     serviceWorkers: "block",
@@ -401,7 +407,15 @@ async function meritve(p, posnetek) {
       .evaluate(async (src) => {
         if (!window.axe) (0, eval)(src);
         const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag21a", "wcag2aa", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        return r.violations.map((v) => ({ id: v.id, vpliv: v.impact, n: v.nodes.length, primer: v.nodes[0]?.target?.join(" ") }));
+        // K-11 (WCAG 2.2 AA): vsa mesta (do 10) in pri kontrastu barvi in razmerje, da poročilo pove, kaj popraviti.
+        return r.violations.map((v) => ({
+          id: v.id,
+          vpliv: v.impact,
+          n: v.nodes.length,
+          primer: v.nodes[0]?.target?.join(" "),
+          mesta: v.nodes.slice(0, 10).map((x) => x.target?.join(" ")),
+          ...(v.id === "color-contrast" ? { kontrast: v.nodes.slice(0, 10).map((x) => { const d = x.any?.[0]?.data; return d ? `${d.fgColor} na ${d.bgColor}: ${d.contrastRatio} (potrebno ${d.expectedContrastRatio})` : null; }) } : {}),
+        }));
       }, AXE)
       .catch((e) => [{ id: "axe-napaka", primer: e.message.slice(0, 120) }]);
   }
@@ -472,8 +486,11 @@ async function settle(p, ms = 150) {
 }
 
 // Korak: napaka v enem koraku ne ustavi pregleda, zabeleži se z imenom koraka.
+// Trajanje korakov (izpis na koncu): za razdelitev CI na dele, ki trajajo približno enako dolgo.
+const casiKorakov = [];
 async function step(p, name, fn) {
   p.where = name;
+  const t0 = Date.now();
   try {
     await fn();
   } catch (e) {
@@ -483,6 +500,8 @@ async function step(p, name, fn) {
     problem(`${p.label} ${name}`, `korak ni uspel: ${String(e.message).split("\n")[0].slice(0, 200)} [${at}]`);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `NAPAKA-${p.label}-${name}.png`.replace(/[^\w.\-]+/g, "_")) }).catch(() => {});
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, `NAPAKA-${p.label}-${name}.html`.replace(/[^\w.\-]+/g, "_")), await p.content().catch(() => ""));
+  } finally {
+    casiKorakov.push([`${p.label} ${name}`, Date.now() - t0]);
   }
 }
 const visible = (p, sel) => p.locator(sel).filter({ visible: true }).first();
@@ -666,11 +685,23 @@ async function intro(p, name, { interests = false, tour = "preskoci", away = fal
 
 // Odgovor na nalogo prek vmesnika: izbira ali vpis.
 async function answerTask(p, db, value) {
-  const choice = p.locator("#practice .task .choices .choice");
-  if (await choice.count()) await choice.nth(Number(value)).click();
-  else {
-    await p.fill("#answer", value);
-    await p.locator("#practice .answer-row button.primary").click();
+  // Čestitka za novo raven po prejšnjem odgovoru (xp-fx.js, z zamikom zvezdic) lahko pride šele zdaj: v Safariju
+  // (WebKit) pozneje kot v Chromu. Učenec jo zapre z »Naprej«; brez tega klik na izbiro čaka 30 s (K-12, Mac 1440).
+  const odgovori = async () => {
+    const choice = p.locator("#practice .task .choices .choice");
+    if (await choice.count()) await choice.nth(Number(value)).click({ timeout: 5000 });
+    else {
+      await p.fill("#answer", value, { timeout: 5000 });
+      await p.locator("#practice .answer-row button.primary").click({ timeout: 5000 });
+    }
+  };
+  await closeLevelUp(p);
+  try {
+    await odgovori();
+  } catch (e) {
+    // Čestitka se je odprla med odgovarjanjem (kot v click()): zapri in odgovori znova.
+    if (!(await closeLevelUp(p))) throw e;
+    await odgovori();
   }
   await p.locator("#feedback .fb:not(.info), #feedback .fb.info:not(:has-text('Preverjam'))").first().waitFor({ timeout: 5000 });
   await settle(p);
@@ -1288,6 +1319,21 @@ async function examsView(p, label) {
   await p.waitForTimeout(300);
   if (await p.locator(".pv").count()) throw new Error("Esc ne zapre poskusnega izpita");
   await expectVisible(p, "#exams-content .exam-sims .sim-list li", "Tvoje poskusne pole", 8000);
+  // Naša pola (public/our-paper.js openOurPaper): izbirni odgovor z dotikom, rešitve samo na koncu (»Preveri rešitve«).
+  await click(p, "#exam-papers .pp-ours", { wait: 500 });
+  await expectVisible(p, ".pv.op [data-op-finish]", "naša pola: Preveri rešitve", 8000);
+  if (await p.locator(".pv.op .op-sol, .pv.op [data-op-show]").count()) throw new Error("naša pola: rešitve so vidne pred koncem");
+  if (await p.locator(".pv.op [data-op-ch]").count()) {
+    await click(p, ".pv.op [data-op-ch]", { wait: 100 });
+    if ((await p.locator(".pv.op [data-op-ch]").first().getAttribute("aria-pressed")) !== "true") throw new Error("naša pola: dotik ne izbere odgovora");
+  }
+  await screen(p, `nasa-pola-izbira-${label}`);
+  await click(p, ".pv.op [data-op-finish]", { wait: 300 });
+  await expectVisible(p, ".pv.op .op-sol", "naša pola: rešitve na koncu");
+  await screen(p, `nasa-pola-resitve-${label}`);
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(300);
+  if (await p.locator(".pv").count()) throw new Error("Esc ne zapre naše pole");
   await click(p, "#exams-content [data-er-practice]", { wait: 500 });
   await expectVisible(p, "#view-topic #practice .task", "vaja šibke teme");
   await click(p, "#back-to-path", { wait: 300 });
@@ -1717,11 +1763,19 @@ async function feedback(p, label) {
 
 // ---------- scenariji ----------
 
-async function desktop(browser, app) {
+// Računalnik: »racunalnik« = vse (lokalno, matrika naprav, posnetki); CI teče hkrati »racunalnik-1« (profil Ana, OŠ)
+// in »racunalnik-2« (Ana samo z uvodom, nato profila SŠ in fakulteta, meni profila, izpiti), vsak s svojim strežnikom.
+async function desktop(browser, app, del = 0) {
   const p = await newPage(browser, false, "pc", app.base);
   p.db = app.db;
   await p.goto(app.base + "/");
   await step(p, "uvod-OS", () => onboard(p, "Ana", ["OSNOVNA_SOLA", "8. razred"]));
+  if (del !== 2) await desktopOS(p, app);
+  if (del !== 1) await desktopProfili(p);
+  await p.context().close();
+}
+
+async function desktopOS(p, app) {
   await step(p, "naloga", () => practiceTopic(p, app.db));
   // away: vodič počaka na vrnitev na Učno pot (SŠ uvoda nima več, zato to preveri osnovnošolka).
   await step(p, "zanimanja-vodic", () => intro(p, "Ana", { interests: true, tour: "vse", away: true }));
@@ -1779,6 +1833,9 @@ async function desktop(browser, app) {
     if ((await currentView(p)) !== "view-settings") throw new Error("»Prekliči« ne vodi nazaj v Nastavitve");
     if (!(await p.locator(".topbar .tabs").isVisible())) throw new Error("po preklicu so zavihki še skriti");
   });
+}
+
+async function desktopProfili(p) {
   // Drugi in tretji profil: »Dodaj profil« iz menija profila.
   for (const [name, levels, lbl, opts] of [
     // SŠ (j, 20. 11. 2026): brez vprašalnika zanimanj in vodiča tudi po prvi nalogi; vodič iz Nastavitev se zapre z Esc.
@@ -1868,7 +1925,6 @@ async function desktop(browser, app) {
         await fetch(`/api/students/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings }) });
       }, [p.prejsnjiId, p.prejsnjiSistem])
       .catch((e) => problem("pc izpiti", `nastavitev šolskega sistema ni vrnjena: ${e.message.slice(0, 100)}`));
-  await p.context().close();
 }
 
 // Uči se na telefonu: trije zavihki, zadnji ostane izbran, 3D svet odpre model čez cel zaslon in Nazaj ga zapre.
@@ -2519,20 +2575,24 @@ async function tujJezik(browser, app, phone) {
   KEYS = Object.keys((await import(pathToFileURL(path.join(ROOT, "public/i18n/sl.js")))).default);
   NEIZRISANO = (await import(pathToFileURL(path.join(ROOT, "scripts/popis-formul.js")))).neizrisanoVDom;
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  if (!["chromium", "webkit"].includes(BRSKALNIK)) throw new Error(`--brskalnik: chromium ali webkit (ne »${BRSKALNIK}«)`);
+  if (!["chromium", "webkit", "firefox"].includes(BRSKALNIK)) throw new Error(`--brskalnik: chromium, webkit ali firefox (ne »${BRSKALNIK}«)`);
+  // Firefox v Playwrightu nima mobilnega pogleda: brez --zaslon le del za računalnik (sicer bi telefon tekel brez isMobile).
+  if (FIREFOX && (MOBILNO || (!ZASLON && ONLY !== "racunalnik"))) throw new Error("--brskalnik firefox: brez mobilnega pogleda (--mobilno, telefon brez --zaslon); uporabi --samo racunalnik ali --zaslon");
   if (!NAPRAVA[JEZIK]) throw new Error(`--jezik: ${Object.keys(NAPRAVA).join(", ")} (ne »${JEZIK}«)`);
   if (JEZIK !== "sl" && ONLY === "racuni") throw new Error("--jezik: računi se preverjajo samo v slovenščini");
   // Z --zaslon (scripts/posnetki-naprave.cjs) teče Chromium v slovenščini: sicer polje za datum kaže mm/dd/llll
   // in zunanji recenzent to prijavi kot napako lokalizacije (pregled 3, PR #1079). Brez --zaslon kot prej.
-  const browser = await playwright[BRSKALNIK].launch(ZASLON && !WEBKIT ? { args: ["--lang=sl-SI"] } : {});
+  const browser = await playwright[BRSKALNIK].launch(ZASLON && BRSKALNIK === "chromium" ? { args: ["--lang=sl-SI"] } : {});
   try {
-    if (ONLY && !["racunalnik", "telefon", "racuni"].includes(ONLY)) throw new Error(`--samo: racunalnik, telefon ali racuni (ne »${ONLY}«)`);
+    if (ONLY && !["racunalnik", "racunalnik-1", "racunalnik-2", "telefon", "racuni"].includes(ONLY)) throw new Error(`--samo: racunalnik, racunalnik-1, racunalnik-2, telefon ali racuni (ne »${ONLY}«)`);
     const app = ONLY === "racuni" ? null : await startServer(); // del »racuni« ima samo svoj strežnik
     if (JEZIK !== "sl") {
       if (!ONLY || ONLY === "racunalnik") await tujJezik(browser, app, false);
       if (!ONLY || ONLY === "telefon") await tujJezik(browser, app, true);
     }
     if (JEZIK === "sl" && (!ONLY || ONLY === "racunalnik")) await desktop(browser, app);
+    if (JEZIK === "sl" && ONLY === "racunalnik-1") await desktop(browser, app, 1);
+    if (JEZIK === "sl" && ONLY === "racunalnik-2") await desktop(browser, app, 2);
     if (JEZIK === "sl" && ONLY === "telefon") {
       // Samo telefon (CI ga zažene hkrati z računalnikom): prvi profil, ki ga sicer ustvari del »računalnik«.
       const p = await newPage(browser, false, "pc", app.base);
@@ -2555,6 +2615,8 @@ async function tujJezik(browser, app, phone) {
     stopServers();
   }
   for (const n of notes) console.log(`opomba: ${n}`);
+  const vsota = casiKorakov.reduce((a, [, ms]) => a + ms, 0);
+  console.log(`Najdaljši koraki (skupaj ${Math.round(vsota / 1000)} s v korakih): ${casiKorakov.sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, ms]) => `${k} ${(ms / 1000).toFixed(1)} s`).join(", ")}`);
   for (const { where, what } of opozorila) {
     console.log(`OPOZORILO ${where}: ${what}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::warning::${where}: ${what}`);

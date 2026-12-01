@@ -8,13 +8,15 @@
 // opomnikov največ NAJVEC_OPOMNIKOV, da prva e-pošta novega izpada vedno pride. Čas e-pošte se zapiše šele, ko meja
 // dopušča pošiljanje: zavrnjena prva e-pošta se poskusi ob naslednji napaki. Časi so v kv, zato veljajo čez ponovni zagon.
 // Na javnih poteh so samo časi, vrste in zaokrožena števila: brez vsebine, naslovov, poti in ključev.
+// Konec pilota (/healthz/stanje → pilot): samo zadnji dan, dnevi do njega in ali je v pilotu sploh kdo; pred koncem
+// opozori Straža (scripts/straza.mjs), e-pošte in kode alarma tu ni (razlogiAlarma spodaj).
 // Nov modul: zbira zdravje, ki ga drugi moduli (opozorilo-ai.js strošek, kopije*.js, pomnilnik.js) nimajo; opozorilo-ai.js
 // ostane ločen, ker teče po urniku in šteje znesek, tu pa se odziva na dogodke.
 import fs from "node:fs";
 import path from "node:path";
 import { BRAND } from "./brand.js";
 import { Mailer, layout, esc } from "./accounts/email.js";
-import { emailList } from "./accounts/pilot-meja.js";
+import { emailList, isPilotParent, pilotLastDay, pilotDaysLeft } from "./accounts/pilot-meja.js";
 
 const KV_KEY = "zdravje";
 const MIN = 60_000;
@@ -117,12 +119,18 @@ export function razlogiAlarma(j, { bazaOk = true, now = Date.now() } = {}) {
   const pm = j.pomnilnik;
   if (pm && pm.najvecDelez > (pm.opozorilo ?? 85)) r.push("pomnilnik");
   if (j.zagoni?.zadnji && now - Date.parse(j.zagoni.zadnji) < SVEZ_ZAGON_MS) r.push("zagon");
+  // Varnostni pregled sporočil (server/nujno.js varnostStanje): ne teče, ali je v zadnji uri vsaj eno sporočilo
+  // ostalo brez pregleda z AI (ponudnik ni odgovoril niti ob ponovitvi, ni dobroimetja).
+  const vp = j.varnostniPregled;
+  if (vp && (vp.vklopljen === false || vp.nepregledanoZadnjoUro === true)) r.push("varnost");
+  // Bližnji konec pilota (j.pilot) namenoma NI koda alarma: UptimeRobot javi samo spremembo stanja (»Down«, »Up«),
+  // zato bi večdnevni alarm pred koncem pilota skril pravi izpad. Opozori Straža (scripts/straza.mjs presojaStanja).
   return r;
 }
 
 /**
  * db: baza (kv), dbFile: datoteka baze (disk in oznaka teka ob njej; brez nje ali ":memory:" ni diska ne oznake).
- * Vrne { aiIzid, ai, zagon, sesutje, cistaZaustavitev, zagoni, disk, preveriDisk }.
+ * Vrne { aiIzid, ai, zagon, sesutje, cistaZaustavitev, zagoni, disk, preveriDisk, pilot }.
  */
 export function createZdravje(db, { dbFile = null, mailer = null, fetchFn, env = process.env, log = console, now = () => new Date(), statfs = (p) => fs.statfsSync(p), scheduler = true } = {}) {
   const naDisku = !!dbFile && dbFile !== ":memory:";
@@ -332,5 +340,27 @@ export function createZdravje(db, { dbFile = null, mailer = null, fetchFn, env =
     setInterval(preveriDisk, 10 * MIN).unref?.();
   }
 
-  return { aiIzid, ai: aiStanje, zagon, sesutje, cistaZaustavitev, zagoni, disk, preveriDisk };
+  // --- konec pilota ---
+  // Javno: zadnji dan pilota, koledarski dnevi do njega po slovenskem času (zadnji dan 0, po koncu negativno) in ali
+  // je v pilotu vsaj en račun (da/ne). Brez števila članov in brez naslovov. Kdo je član, odloči isPilotParent
+  // (server/accounts/pilot-meja.js); poizvedba samo zoži kandidate na račune s porabljeno kodo vabila in na naslove
+  // iz EVKLID_PILOT_EMAILS (e-naslovi so v bazi z malimi črkami, stolpec je COLLATE NOCASE).
+  function pilot() {
+    const t = now().getTime();
+    const seznam = emailList(env.EVKLID_PILOT_EMAILS);
+    let clani = false;
+    try {
+      const kandidati = db
+        .prepare(`SELECT email, email_verified_at, is_guest, pilot_invite_at, pilot_at, pilot_invite_hash FROM parents WHERE pilot_invite_at IS NOT NULL${seznam.length ? ` OR email IN (${seznam.map(() => "?").join(",")})` : ""}`)
+        .all(...seznam);
+      clani = kandidati.some((p) => isPilotParent(p, t, env));
+    } catch (e) {
+      // Brez računov (EVKLID_ACCOUNTS ni vklopljen) tabele parents ni: članov ni. Druga napaka gre v dnevnik, ker
+      // Straža brez članov konca pilota ne javi.
+      if (!/no such table/.test(String(e?.message))) log.warn?.(`[evklid] zdravje: članov pilota ni mogoče prebrati (${e?.message})`);
+    }
+    return { do: pilotLastDay(env, t), dniDoKonca: pilotDaysLeft(env, t), clani };
+  }
+
+  return { aiIzid, ai: aiStanje, zagon, sesutje, cistaZaustavitev, zagoni, disk, preveriDisk, pilot };
 }
