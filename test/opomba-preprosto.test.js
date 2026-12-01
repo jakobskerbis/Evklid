@@ -1,0 +1,16 @@
+// AUDIT-125: opomba preverjenega računa je pri »Koliko je 0,1 + 0,2 · 3?« prepovedala razkritje rezultata v načinu A,
+// poziv (Preprosto vprašanje, prompts/system_prompt.md) pa za isti zgled zahteva takojšen rezultat.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { presolve } from "../server/live-check.js";
+
+test("AUDIT-125: opomba preverjenega računa pozna izjemi poziva (Samo rezultat, Preprosto vprašanje)", () => {
+  const p = presolve("Koliko je $0{,}1 + 0{,}2 \\cdot 3$?", { first: true });
+  assert.ok(p, "presolve reši zgled iz poziva");
+  assert.match(p.note, /Samo rezultat pri eni nalogi/);
+  assert.match(p.note, /Preprosto vprašanje/);
+  // imeni izjem se ujemata s pozivom
+  const prompt = fs.readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8");
+  for (const ime of ["Samo rezultat pri eni nalogi", "Preprosto vprašanje"]) assert.ok(prompt.includes(ime), ime);
+});
