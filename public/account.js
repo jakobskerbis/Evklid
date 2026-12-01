@@ -584,12 +584,19 @@ const renderAuthMode = (mode) => {
   return r;
 };
 
+// Nov zaslon računa na vrh. Na telefonu in tablici drsi #view-auth sam (ne okno), zato oba (pilot 1. 12.).
+function naVrh() {
+  scrollTo(0, 0);
+  const v = $("#view-auth");
+  if (v) v.scrollTop = 0;
+}
+
 // Pristajalna stran ↔ prijava ↔ registracija, z zapisom v zgodovini (#prijava, #registracija), da Nazaj deluje.
 function goAuth(mode) {
   const hash = hashOf(mode);
   if (location.hash !== hash) history.pushState(null, "", hash || location.pathname + location.search);
   const shown = mode ? renderAuthMode(mode) : renderLanding();
-  scrollTo(0, 0);
+  naVrh();
   // Fokus na naslov novega zaslona (tipkovnica, bralnik zaslona); brez odpiranja tipkovnice na telefonu.
   Promise.resolve(shown).then(() => {
     const h = $("#view-auth h1");
@@ -1343,6 +1350,14 @@ async function renderAddChild() {
     <p class="auth-links"><a href="#" id="add-child-logout">Odjava</a></p>`);
   $("#add-child-logout").addEventListener("click", (e) => (e.preventDefault(), logout()));
   bindChildForm(continueFlow);
+  // Nov zaslon se odpre na vrhu, ne na višini oddanega obrazca za registracijo (pilot 1. 12.: viden je bil šele izbor
+  // šole in soglasje starša). Fokus na prvo obvezno izbiro »Za koga je profil?« (bralnik zaslona prebere vprašanje);
+  // brez nje (mladoletni imetnik) na naslov. preventScroll: polje za ime bi na telefonu odprlo tipkovnico.
+  naVrh();
+  const izbira = $('#child-form input[name="whose"]');
+  const naslov = $("#view-auth h1");
+  if (!izbira && naslov) naslov.tabIndex = -1;
+  (izbira || naslov)?.focus({ preventScroll: true });
 }
 
 // ---------- zavihek Račun ----------
