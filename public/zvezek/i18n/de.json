@@ -37,6 +37,7 @@
   "zv.tools": "Werkzeuge",
   "zv.saved": "Gespeichert",
   "zv.saving": "Speichere …",
+  "zv.notSaved": "Nicht gespeichert",
   "zv.offline": "Keine Verbindung – auf dem Gerät gespeichert",
   "zv.loading": "Heft wird geöffnet …",
   "zv.conflict": "Diese Seite wurde inzwischen auf einem anderen Gerät geändert. Deine Version ist jetzt eine neue Seite dahinter.",

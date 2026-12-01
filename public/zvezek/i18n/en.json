@@ -37,6 +37,7 @@
   "zv.tools": "Tools",
   "zv.saved": "Saved",
   "zv.saving": "Saving …",
+  "zv.notSaved": "Not saved",
   "zv.offline": "No connection – saved on this device",
   "zv.loading": "Opening notebook …",
   "zv.conflict": "This page was changed on another device in the meantime. Your version is now a new page after it.",

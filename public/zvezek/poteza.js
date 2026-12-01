@@ -10,6 +10,18 @@ export const PERO_BARVE = { modra: "#23408E", grafit: "#3A3D42", rdeca: "#C62828
 export const UCENCEVE_BARVE = ["modra", "grafit", "rdeca"];
 export const OZN_BARVA = "#F2C53D";
 export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22] };
+// Meje strežnika (server/zvezek.js): točk na potezo, potez na stran, znakov zapisa strani.
+export const MAX_TOCK = 4000;
+export const MAX_POTEZ = 6000;
+export const STRAN_B = 512_000;
+
+// Dolga poteza (strežnik sprejme največ MAX_TOCK točk) postane več zaporednih potez, ki se stikajo v isti točki.
+export function razdeli(s, n = MAX_TOCK - 100) {
+  if (s.pts.length <= n) return [s];
+  const deli = [];
+  for (let i = 0; i < s.pts.length - 1; i += n - 1) deli.push({ ...s, pts: s.pts.slice(i, i + n) });
+  return deli;
+}
 
 export function kodiraj(pts) {
   const t = [];

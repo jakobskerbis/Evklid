@@ -294,6 +294,26 @@ export function clearProfile(sid) {
     for (const k of ["evklid.zadnji-zaslon", "evklid.zadnji-posnetek"]) if (String(read(k, null)?.s) === id) localStorage.removeItem(k);
   } catch {}
   dropDrafts(new RegExp(`^evklid\\.(osnutek|odgovor)\\.${id}\\.`));
+  pozabiZvezekProfila(id);
+}
+// Zvezek (public/zvezek/shramba.js): strani profila, ki še čakajo na strežnik (ključi »<profil>:<zvezek>:<stran>«).
+// Baze, ki je ni, ne ustvarimo (nadgradnjo prekinemo).
+function pozabiZvezekProfila(id) {
+  try {
+    const r = indexedDB.open("evklid-zvezek");
+    r.onupgradeneeded = () => r.transaction.abort();
+    r.onerror = (e) => e.preventDefault?.();
+    r.onsuccess = () => {
+      const db = r.result;
+      try {
+        const tr = db.transaction("vrsta", "readwrite");
+        tr.objectStore("vrsta").delete(IDBKeyRange.bound(`${id}:`, `${id}:\uffff`));
+        tr.oncomplete = tr.onerror = tr.onabort = () => db.close();
+      } catch {
+        db.close();
+      }
+    };
+  } catch {}
 }
 
 // Ali so na napravi osebni podatki (brez zapisa o lastniku).

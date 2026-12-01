@@ -2,7 +2,7 @@
 // »zadrži za ravno« s pripenjanjem na karo, pravokotnik na karo, ravnilo. Brez brskalnika.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir } from "../public/zvezek/poteza.js";
+import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK } from "../public/zvezek/poteza.js";
 import { KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
@@ -96,4 +96,16 @@ test("ravnilo: poteza ob robu postane daljica vzdolž roba; vrtenje pripne na 15
   assert.equal(naRavnilu([400, 340], rv), false);
   assert.ok(Math.abs(pripniKotRavnila((44 * Math.PI) / 180) - Math.PI / 4) < 1e-12);
   assert.equal(pripniKotRavnila(0.4), 0.4);
+});
+
+test("razdeli: poteza z več kot 4000 točkami postane zaporedne poteze, ki jih strežnik sprejme (pregled PR #1280)", () => {
+  const s = { o: "pero", b: "modra", d: 0, pts: Array.from({ length: 9000 }, (_, i) => [100 + (i % 600) / 2, 100 + i / 20, 0.5]) };
+  const deli = razdeli(s);
+  assert.equal(deli.length, 3);
+  assert.ok(deli.every((d) => d.pts.length <= MAX_TOCK));
+  for (let k = 1; k < deli.length; k++) assert.deepEqual(deli[k].pts[0], deli[k - 1].pts.at(-1), "deli se stikajo");
+  assert.equal(deli.reduce((n, d) => n + d.pts.length, 0) - (deli.length - 1), 9000, "nobena točka ne manjka");
+  assert.ok(cistaVsebina({ v: 1, poteze: deli.map(vZapis), predmeti: [] }).json);
+  assert.ok(cistaVsebina({ v: 1, poteze: [vZapis(s)], predmeti: [] }).napaka, "cela poteza bi bila zavrnjena");
+  assert.deepEqual(razdeli({ ...s, pts: s.pts.slice(0, 50) }).length, 1);
 });

@@ -66,7 +66,12 @@ export async function showZvezek(deps) {
   if (!sid) return D.back();
   if (shrambaZa !== sid) {
     shramba?.zapri();
-    shramba = ustvariShrambo(sid, { obStanju: (s) => urejevalnik?.stanje(s), obSporu: (...a) => urejevalnik?.spor(...a), obNapaki: (e) => D.toast(napakaBesedilo(e)) });
+    shramba = ustvariShrambo(sid, {
+      obStanju: (s, koda) => urejevalnik?.stanje(s, koda),
+      obSporu: async (...a) => (urejevalnik ? urejevalnik.spor(...a) : false),
+      obNapaki: (e) => D.toast(napakaBesedilo(e)),
+      obPolno: (...a) => urejevalnik?.polno(...a),
+    });
     shrambaZa = sid;
   }
   await knjiznica();
@@ -109,11 +114,11 @@ async function odpriZvezek(zid) {
   for (const st of strani) {
     const l = lokalno[st.id];
     if (!l) continue;
+    // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
     if (l.razlicica === st.razlicica) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.izNaprave = true;
     } else spori.push({ st, vsebina: l.vsebina });
-    await shramba.pozabiNaNapravi(zid, st.id);
   }
   const samoBranje = c.samoBranje;
   box.innerHTML = `<div class="zv-urejevalnik">
@@ -229,22 +234,41 @@ async function odpriZvezek(zid) {
   };
   document.addEventListener("keydown", tipke);
   const odhod = () => shramba.izprazni();
+  const ponujeno = new WeakSet();
   addEventListener("pagehide", odhod);
 
   urejevalnik = {
-    stanje(s) {
-      stanjeEl.textContent = samoBranje ? "" : t(s === "offline" ? "zv.offline" : s === "saving" ? "zv.saving" : "zv.saved");
+    stanje(s, koda) {
+      stanjeEl.textContent = samoBranje ? "" : t(s === "error" ? "zv.notSaved" : s === "offline" ? "zv.offline" : s === "saving" ? "zv.saving" : "zv.saved");
       stanjeEl.dataset.stanje = s;
+      stanjeEl.title = s === "error" && koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "";
     },
     // Strežnik ima novejšo različico strani: njegova ostane, učenčeva postane nova stran za njo (obe kopiji).
+    // Kopija na napravi se pozabi šele, ko je nova stran ustvarjena in njena vsebina zapisana (strežnik ali naprava).
     async spor(z, st, vsebina) {
-      if (z !== zid) return;
-      const sveze = (await shramba.odpri(zid)).strani.find((s) => s.id === st.id);
+      if (z !== zid) return false;
       const i = strani.indexOf(st);
-      if (i < 0) return;
-      if (sveze) pogon.zamenjajStran(i, stranIzStreznika(sveze));
+      if (i < 0) return false;
       await novaStranZa(i, vsebina.poteze.map(izZapisa));
+      await shramba.pozabiNaNapravi(zid, st.id);
+      const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
+      if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
+      izrisiSlicice();
+      steviloPotez();
       D.toast(t("zv.conflict"));
+      return true;
+    },
+    // Stran je polna (meja strežnika): ponudi novo stran (enkrat na stran, dokler je zvezek odprt).
+    async polno(z, st) {
+      if (z !== zid || ponujeno.has(st) || strani.indexOf(st) < 0) return;
+      ponujeno.add(st);
+      if (!(await okence(`<p>${esc(t("zv.err.zvezek_stran_velika"))}</p>`, { t, esc, potrdi: t("zv.addPage") }))) return;
+      try {
+        await novaStranZa(strani.indexOf(st));
+        pogon.pojdiNaStran(strani.indexOf(st) + 1);
+      } catch (e) {
+        c.napaka(e);
+      }
     },
     async zapri() {
       document.removeEventListener("keydown", tipke);

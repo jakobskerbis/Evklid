@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, ROB_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
 
 const PEN_KEY = "evklid.pisalo";
@@ -393,11 +393,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         return;
       }
     }
-    st.poteze.push(s);
-    zapisi({ stran: st, dodane: [s], odstranjene: [] });
+    // Zelo dolga poteza (več kot ~4000 točk) gre na strežnik kot več zaporednih potez (meja strežnika).
+    const deli = razdeli(s);
+    for (const d of deli) {
+      pozabiPot(d);
+      st.poteze.push(d);
+    }
+    zapisi({ stran: st, dodane: deli, odstranjene: [] });
     risiSvezo();
     if (s.o === "oznacevalec") narisi();
-    else dorisi(a.i, s);
+    else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
   }
   // Kretnja: en prst premika, dva premikata in povečujeta okoli sredine.

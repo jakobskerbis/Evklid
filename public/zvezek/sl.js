@@ -39,6 +39,7 @@ export default {
   "zv.tools": "Orodja",
   "zv.saved": "Shranjeno",
   "zv.saving": "Shranjujem …",
+  "zv.notSaved": "Ni shranjeno",
   "zv.offline": "Ni povezave – shranjeno na napravi",
   "zv.loading": "Odpiram zvezek …",
   "zv.conflict": "Stran je bila medtem spremenjena na drugi napravi. Tvoja različica je zdaj nova stran za njo.",

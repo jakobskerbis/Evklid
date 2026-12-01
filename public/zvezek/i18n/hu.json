@@ -37,6 +37,7 @@
   "zv.tools": "Eszközök",
   "zv.saved": "Mentve",
   "zv.saving": "Mentés …",
+  "zv.notSaved": "Nincs mentve",
   "zv.offline": "Nincs kapcsolat – az eszközön mentve",
   "zv.loading": "Füzet megnyitása …",
   "zv.conflict": "Ezt az oldalt közben egy másik eszközön módosították. A te változatod most egy új oldal utána.",

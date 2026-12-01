@@ -88,9 +88,9 @@ async function naJaz(p) {
 }
 
 // Poteza s sintetičnimi dogodki kazalca (pisalo, prst ali miška) v točkah strani 1 (pretvorba s kamero pogona).
-async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb = 0 } = {}) {
+async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb = 0, pauza = 4 } = {}) {
   await p.evaluate(
-    async ({ tocke, tip, id, zadrzi, gumb }) => {
+    async ({ tocke, tip, id, zadrzi, gumb, pauza }) => {
       const oder = document.querySelector(".zv-oder");
       const r = oder.getBoundingClientRect();
       const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
@@ -99,7 +99,7 @@ async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb = 0 } = 
       ev("pointerdown", tocke[0]);
       for (const t of tocke.slice(1)) {
         ev("pointermove", t);
-        await new Promise((ok) => setTimeout(ok, 4));
+        if (pauza) await new Promise((ok) => setTimeout(ok, pauza));
       }
       if (zadrzi) {
         await new Promise((ok) => setTimeout(ok, zadrzi));
@@ -107,7 +107,7 @@ async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb = 0 } = 
       }
       ev("pointerup", tocke[tocke.length - 1]);
     },
-    { tocke, tip, id, zadrzi, gumb },
+    { tocke, tip, id, zadrzi, gumb, pauza },
   );
 }
 const crta = (a, b, n = 24, amp = 0) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n + amp * Math.sin(i * 1.7), a[1] + ((b[1] - a[1]) * i) / n + amp * Math.cos(i * 2.3)]);
@@ -300,6 +300,114 @@ test("telefon brez pisala: prst piše, dva prsta ne; računalnik z miško samo g
       assert.deepEqual(pc.napake, []);
     } finally {
       await pc.ctx.close();
+    }
+  });
+});
+
+// Pregled PR #1280 (točke 1, 2, 4): stran, ki je strežnik ne sprejme, ne izgine; poteza čez mejo točk se razdeli;
+// brisanje baze ni blokirano, izbris profila pobriše njegove strani z naprave.
+const vrstaNaNapravi = (p) =>
+  p.evaluate(
+    () =>
+      new Promise((ok) => {
+        const r = indexedDB.open("evklid-zvezek");
+        r.onsuccess = () => {
+          try {
+            const q = r.result.transaction("vrsta").objectStore("vrsta").getAllKeys();
+            q.onsuccess = () => (r.result.close(), ok(q.result));
+          } catch {
+            r.result.close();
+            ok([]);
+          }
+        };
+      }),
+  );
+test("zavrnjen zapis in dolga poteza: nič se ne izgubi, stanje ni »Shranjeno«; brisanje baze ni blokirano", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Meje" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // Poteza s 4800 točkami (strežnik sprejme največ 4000 na potezo): razdeli se na dve, obe se shranita.
+      const kaca = [];
+      for (let r = 0; r < 4; r++) for (let k = 0; k <= 1200; k++) kaca.push([r % 2 ? 700 - k * 0.5 : 100 + k * 0.5, 500 + r * 20 + (k === 1200 ? 10 : 0)]);
+      await poteza(p, kaca, { pauza: 0 });
+      assert.equal(await poteze(p), 2);
+      let s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.poteze.length, 2);
+      assert.ok(s.strani[0].vsebina.poteze.every((q) => q.t.length <= 3 * 4000));
+
+      // Strežnik enkrat zavrne zapis (400): kopija ostane na napravi, stanje »Ni shranjeno«; naslednja poteza shrani vse.
+      let zavrni = true;
+      await p.route(/\/zvezek\/\d+\/strani\/\d+$/, (r) => (r.request().method() === "PUT" && zavrni ? ((zavrni = false), r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "Poteza ni v pravilni obliki." }) })) : r.continue()));
+      await poteza(p, crta([100, 200], [300, 260], 20, 4));
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "error", null, { timeout: 15000 });
+      assert.equal((await p.locator(".zv-stanje").innerText()).trim(), SL["zv.notSaved"]);
+      assert.equal((await vrstaNaNapravi(p)).length, 1, "kopija ostane na napravi");
+      await poteza(p, crta([100, 300], [300, 360], 20, 4));
+      s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.poteze.length, 4);
+      assert.deepEqual(await vrstaNaNapravi(p), [], "po uspehu ni več kopije");
+
+      // Strežnik ne odgovori (502): stanje brez povezave, kopija ostane, ob »online« gre na strežnik.
+      await p.unroute(/\/zvezek\/\d+\/strani\/\d+$/);
+      let padec = true;
+      await p.route(/\/zvezek\/\d+\/strani\/\d+$/, (r) => (r.request().method() === "PUT" && padec ? r.fulfill({ status: 502, body: "" }) : r.continue()));
+      await poteza(p, crta([100, 400], [300, 460], 20, 4));
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
+      assert.equal((await vrstaNaNapravi(p)).length, 1);
+      padec = false;
+      await p.evaluate(() => dispatchEvent(new Event("online")));
+      s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.poteze.length, 5);
+
+      // Ponovno nalaganje: vse ostane.
+      await p.reload();
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await poteze(p), 5);
+
+      // Odprt zvezek drži povezavo z bazo: brisanje (clearPrivate ob odjavi) ni blokirano.
+      await poteza(p, crta([100, 600], [300, 660], 20, 4));
+      await streznik(p, a.sid, z.id);
+      const izbris = await p.evaluate(
+        () =>
+          new Promise((ok) => {
+            const r = indexedDB.deleteDatabase("evklid-zvezek");
+            r.onsuccess = () => ok("izbrisano");
+            r.onblocked = () => setTimeout(() => ok("blokirano"), 1500);
+          }),
+      );
+      assert.equal(izbris, "izbrisano");
+      // Izbris profila (offline.js clearProfile) pobriše njegove strani z naprave, tuje ostanejo.
+      padec = true;
+      await poteza(p, crta([100, 700], [300, 760], 20, 4));
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
+      await p.evaluate(
+        () =>
+          new Promise((ok) => {
+            const r = indexedDB.open("evklid-zvezek");
+            r.onsuccess = () => {
+              const tr = r.result.transaction("vrsta", "readwrite");
+              tr.objectStore("vrsta").put({ x: 1 }, "999:1:1");
+              tr.oncomplete = () => (r.result.close(), ok());
+            };
+          }),
+      );
+      assert.equal((await vrstaNaNapravi(p)).length, 2);
+      await p.evaluate(async (sid) => (await import("/offline.js")).clearProfile(sid), a.sid);
+      await p.waitForFunction(async () => true);
+      await p.waitForTimeout(300);
+      assert.deepEqual(await vrstaNaNapravi(p), ["999:1:1"]);
+      assert.deepEqual(napake.filter((m) => !/502|400|Bad Gateway|Bad Request/.test(m)), []);
+    } finally {
+      await ctx.close();
     }
   });
 });
