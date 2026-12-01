@@ -2352,7 +2352,8 @@ export function createApp(store, opts = {}) {
     if (!s) return;
     const sess = progress.getSession(String(req.body?.sessionId || ""));
     if (!sess || sess.student_id !== s.id || sess.kind !== "contest") return res.status(404).json({ error: "Tekmovanje ne obstaja." });
-    res.json({ contest: progress.finishContest(sess) });
+    // Natipkan, še neoddan odgovor trenutne naloge (taskId, answer) se zapiše pred koncem (AUDIT-136, public/vadnica.js).
+    res.json({ contest: progress.finishContestWithAnswer(sess, Number(req.body?.taskId), req.body?.answer) });
   });
 
   app.get("/api/students/:id/test-plan", (req, res) => {

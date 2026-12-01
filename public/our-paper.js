@@ -119,6 +119,8 @@ function oznaciIzbiro(li, sel) {
 
 let current = null;
 export const ourPaperOpen = () => !!current;
+// Odprta pola na čas v fazi pisanja (AUDIT-139): nova različica aplikacije takrat strani ne osveži (app.js reloadIfNewer).
+export const simWriting = () => !!current?.writing?.();
 export function closeOurPaper() {
   if (!current) return false;
   current.close();
@@ -316,10 +318,11 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
 // tudi, ko je pola zaprta), nato ocenjevanje po točkovniku (0 … točke dela), nato rezultat po temah z gumbom Vadi.
 // paper, title, rich kot zgoraj (izpitne pole za uvod: simPolas, public/our-paper-key.js); store: { get() → stanje
 // | null, set(stanje), clear() } (naprava); onSave({ pola, points, seconds }) → Promise<{ points, maxPoints, percent,
-// topics, weak }>; onPractice(topicId); fokusPo() → element za fokus po zaprtju, če gumba, ki je polo odprl, ni več.
+// topics, weak }>; onPractice(topicId); fokusPo() → element za fokus po zaprtju, če gumba, ki je polo odprl, ni več;
+// onClose(): pola je zaprta (×, Esc, Nazaj, druga pola), ne ob osvežitvi strani.
 // Stanje: { pola, start (ms), phase: "write" | "grade", pts: { ključ: točke }, izb: { ključ: [izbrani odgovori] },
 // spent (s, ob koncu pisanja) }.
-export function openExamSim(paper, { title, rich, store, onSave, onPractice, fokusPo = null }) {
+export function openExamSim(paper, { title, rich, store, onSave, onPractice, fokusPo = null, onClose = null }) {
   closeOurPaper();
   const polas = simPolas(paper).map((x) => ({ ...x, points: x.maxPoints }));
   const back = document.activeElement;
@@ -543,8 +546,9 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     el.remove();
     document.documentElement.classList.remove("pv-open");
     (back?.isConnected ? back : fokusPo?.())?.focus?.();
+    onClose?.();
   };
-  current = { close, el };
+  current = { close, el, writing: () => st?.phase === "write" };
   document.body.append(el);
   document.documentElement.classList.add("pv-open");
   if (!st) intro();
