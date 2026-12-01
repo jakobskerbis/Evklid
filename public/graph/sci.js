@@ -544,19 +544,20 @@ export function createScientific(root, opts) {
 
   // ▲ ▼: mesto kazalca nad/pod trenutnim v izrisu (števec ↔ imenovalec, osnova ↔ eksponent, meje ∫ ∑, vrstice
   // matrike); kjer ga ni (ali v prazni vrstici), prejšnji vnosi kot na pravem kalkulatorju
-  function vert(d) {
-    const p = d && input.value && entry.base?.ok ? vertStop(d) : null;
+  function vert(d, quiet) {
+    // med listanjem po prejšnjih računih ▲ ▼ listata naprej (ne v ulomek priklicanega vnosa); urejanje recall ponastavi
+    const p = d && recall < 0 && input.value && entry.base?.ok ? vertStop(d) : null;
     if (p != null) {
       input.setSelectionRange(p, p);
       return showEntry();
     }
-    recallStep(d);
+    recallStep(d, quiet);
   }
   // začeti vnos se ne izgubi: ▼ za zadnjim prejšnjim vnosom ga vrne
   let draft = "";
-  function recallStep(d) {
+  function recallStep(d, quiet) {
     const n = st.history.length;
-    if (!n || (d > 0 && recall < 0)) return input.value && refused();
+    if (!n || (d > 0 && recall < 0)) return input.value && !quiet && refused(); // strojna tipka brez tresljaja
     if (recall < 0) draft = input.value;
     recall = d < 0 ? (recall < 0 ? n - 1 : Math.max(0, recall - 1)) : recall + 1;
     if (recall >= n) recall = -1;
@@ -1539,10 +1540,10 @@ export function createScientific(root, opts) {
         input.value = "";
         update();
       }
-    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.isComposing && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
       // ↑ ↓ kot ▲ ▼: gor/dol v zapisu (ulomek, potenca, meje), sicer prejšnji vnosi (kot na pravem kalkulatorju)
       e.preventDefault();
-      vert(e.key === "ArrowUp" ? -1 : 1);
+      vert(e.key === "ArrowUp" ? -1 : 1, true);
     } else if (!input.value && e.key.length === 1 && "+*/^!%".includes(e.key) && st.history.length) {
       // tipkovnica: operator na začetku nadaljuje z rezultatom
       e.preventDefault();
