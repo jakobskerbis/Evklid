@@ -2,7 +2,7 @@
 // (»Izračunaj odvod«), zato presolve ni rešil odvoda in je napačen korak sodil le model (ped-p03).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { presolve } from "../server/live-check.js";
+import { presolve, looksLikeTask } from "../server/live-check.js";
 
 const UVOD = "Pomagaj mi pri tej nalogi, rada bi jo rešila sama.\n\n";
 const vrste = (t) => presolve(t, { first: true })?.problems.map((p) => `${p.type}:${p.answer}`) ?? null;
@@ -34,4 +34,13 @@ test("AUDIT-124: učenčev poročani rezultat za uvodom ni naloga, enačbe ostan
     assert.equal(presolve(t, { first: true }), null, t);
   assert.match(vrste("Zdravo! Odvod sem že razumel, zdaj imam enačbo $x^2 - 5x + 6 = 0$.")?.[0] ?? "", /^equation:/);
   assert.match(vrste("Pozdrav. Odvod $f(x) = x^2$ je $2x$. Kje ima $f$ minimum, pri $2x = 0$?")?.[0] ?? "", /^equation:x = 0/);
+});
+
+test("AUDIT-124: za uvodom le glagol naloge, za zapisom le ločilo, reši se samo ta zapis (ponovni pregled #1269)", () => {
+  for (const t of ["Živjo. Odvod $3x^2 + 2$ sem dobil. Je prav?", "Pozdravljeni.\n\nOdvod $3x^2 + 2$ mi je prišel, je to prav?", "Hi. Odvod $3x^2+2$ — ali je to pravilno?", "Hvala! Odvod: $2x e^x + x^2 e^x$.", "Ok. Odvod $6x+2$. Je prav?"]) {
+    assert.equal(presolve(t, { first: true }), null, t);
+    assert.equal(looksLikeTask(t), false, t);
+  }
+  assert.deepEqual(vrste("Živjo. Odvajaj $f(x) = x^4$. Dobil sem $4x^3$."), ["derivative:f'(x) = 4x^{3}"]);
+  assert.match(vrste("Živjo. Odvajaj $\\cos(2x)$.")?.[0] ?? "", /^derivative:/);
 });

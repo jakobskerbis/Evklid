@@ -44,6 +44,8 @@ const LEAD = new Set(
 );
 const DERIV_WORD = /^(odvajaj|odvajajte|odvod|odvoda|derivative|differentiate)$/i;
 // Beseda, ki pove, da je sporočilo nova naloga (ne učenčev korak, npr. »2x = 12« med vodenjem).
+// Glagol naloge (AUDIT-124: uvodni stavek): samostalnik »odvod« ali »koliko« sam ne zadošča.
+const TASK_VERB = /^(reši|rešite|izračunaj|izračunajte|poenostavi|odvajaj|odvajajte|določi|poišči|solve|calculate|compute|evaluate|find|differentiate|simplify)$/i;
 const TASK_WORD = /^(prosim|pomagaj|reši|rešite|rešiti|izračunaj|izračunajte|izračunati|poenostavi|koliko|kaj|odvajaj|odvajajte|odvod|odvoda|določi|poišči|solve|calculate|compute|evaluate|find|what|derivative|differentiate)$/i;
 const FUNCS = /\b(sin|cos|tan|cot|ln|log|exp|sqrt)\b/g;
 const KEYS = {
@@ -167,13 +169,20 @@ export function presolve(text, { first = true, narrow = true } = {}) {
     const sent = src.split(/\n\s*\n|(?<=[.!?])\s+(?=\p{Lu})/u).find((x) => x.includes("$"));
     // Le stavek »<besede naloge> $zapis$«: en zapis takoj za besedami naloge. »Odvod mi je prišel $6x + 2$« ali
     // »Odvod $a$ je $b$« je učenčev rezultat, ne naloga (pregled #1269).
+    // Strožje (ponovni pregled #1269): pred zapisom glagol naloge (»Odvod $3x^2 + 2$ sem dobil« ni naloga), za njim le
+    // ločilo, in reši se samo ta zapis (»Odvajaj $x^4$. Dobil sem $4x^3$.«: drugi zapis je učenčev rezultat).
+    let only = null;
     if (sent && sent.trim() !== src.trim() && (sent.match(/\$+[^$]+\$+/g) || []).length === 1) {
       const l = stripLead(sent);
-      if (/^\$/.test(l.rest)) {
+      const lead = sent.slice(0, sent.indexOf("$")).match(/\p{L}+/gu) || [];
+      const m = /^(\$\$?)([^$]+)\1[\s.?!:,]*$/.exec(l.rest);
+      if (m && lead.some((w) => TASK_VERB.test(w))) {
         deriv ||= l.deriv;
         task ||= l.task;
+        only = TEX_SHORT.test(m[2]) ? "?" : texToText(m[2]);
       }
     }
+    if (only !== null) segs.splice(0, segs.length, only);
     // Zunaj zapisa le besede naloge (LEAD) in ločila: sporočilo je samo ta naloga (glej trySolve, ask).
     const outside = src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, " ");
     const whole = segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
