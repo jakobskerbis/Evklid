@@ -1581,7 +1581,9 @@ async function nastavitveTelefon(p) {
     const s = document.querySelector("#safety-card");
     const glave = [...v.querySelectorAll(".set-grp > summary")].filter((x) => x.getClientRects().length);
     return {
-      zasloni: v.scrollHeight / innerHeight,
+      // Merilo je zaslon pokončno (j 25. 11.: 8,9 → 3,1 zaslona na telefonu pokončno). Ležeče je zaslon 390 px nizek,
+      // zato se šteje v višinah pokončnega zaslona (daljša stranica), sicer bi isto besedilo štelo dvakrat več zaslonov.
+      zasloni: v.scrollHeight / Math.max(innerHeight, innerWidth),
       varnost: !!s && s.getClientRects().length > 0 && !s.closest("details") && !!s.textContent.trim(),
       glave: glave.length,
       nizke: glave.filter((x) => x.getBoundingClientRect().height < 44).length,

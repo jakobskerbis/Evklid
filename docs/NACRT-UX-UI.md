@@ -37,6 +37,23 @@ Ukaz: `node scripts/posnetki-naprave.cjs --naprave tel-390 --teme temna`. Na 2 j
 
 Odpravljenega še ni nič. Commita na `main` po `fe998f2` (#1076, #1068) se UX-ugotovitev ne dotikata.
 
+## 2a. Stanje 1. 12. 2026 (seja UI/UX)
+
+Od 1. 12. 2026 ima UI/UX eno sejo (`CLAUDE.md`). Združeno od priprave načrta:
+- **PR 1** #1127: plasti `--z-*`, `data-ne-prekrij`, mehurček in obvestilo ne prekrijeta kontrolnikov (UX-022, UX-023, UX-101, UX-104, UX-105).
+- **PR 2** #1128: ležeč telefon, stanje ob obratu, Evklidova tipkovnica ob strani (UX-100 klepet, UX-101, UX-102, UX-106 postavitev).
+- **PR 3** večinoma #1163 (K-11): axe 19/20 glavnih zaslonov, ostanki spodaj. #1196: klikljive črke v formulah ≥ 24 px.
+
+Dimni test `--naprave tel-390,ipad-820 --teme temna` na `cfc2239`: **5 težav**, po popravkih te seje **0**.
+- **UX-103 potrjena napaka, ne lažni alarm:** `.form input:focus { outline: none }` skrije obrobo, `.goal-date input[type=date]` v `ui.css` pa vrne sivi rob, zato fokus datuma v uvodu ni bil viden. Popravek: `ui.css` (rob in obroba v barvi `--accent`).
+- **UX-108 (nova, P2):** ležeč telefon, pasici »Preizkusni način« in »Testna različica« z dolgim besedilom sta vzeli 130 px od 390 px; uvodu je ostalo 201 px. Popravek: `touch.css`, pasici v eni vrstici kot pokončno (uvod ima zdaj 263 px).
+- **Nastavitve ležeče 5,0 zaslona (meja 3,5):** merilo je bilo zasnovano za pokončno lego. Preverjanje zdaj šteje v višinah pokončnega zaslona (ležeče 2,3).
+
+Odprto:
+- PR 3 ostanek: gumbi z izbiro odgovora, ki so samo formula (Vadba za izpit), nimajo imena (`button-name`); potreben je izgovor formul v slovenščini.
+- PR 4 iPad: tablica na dotik do 1240 px dobi telefonsko postavitev (tudi iPad 1180 × 820 ležeče). Predlog: postavitev po prostoru, ne po vrsti naprave.
+- PR 6 videz, PR 7 končna validacija na vseh 8 napravah v obeh temah.
+
 ## 3. Register ugotovitev
 
 Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je nedostopno, P3 = videz.
