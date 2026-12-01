@@ -3703,6 +3703,8 @@ export default {
   "pn.introText": "Si med prvimi, ki preizkušajo Evklid. Pripravili smo nekaj kratkih nalog: skeniraj nekaj nalog, preizkusi dele aplikacije in nam povej, kaj ne deluje.",
   "pn.introFree": "Sodelovanje je prostovoljno. Za vsako opravljeno nalogo dobiš XP, za prvo še značko »Pilot«.",
   "pn.introWhere": "Naloge so vedno v zavihku Jaz.",
+  // Dokler prvi preizkus ni oddan, je na vrhu Učne poti njegova kartica (app.js pilotCard).
+  "pn.introWhereQuiz": "Preizkus te čaka na vrhu Učne poti, vse naloge pa so vedno v zavihku Jaz.",
   "pn.introQuizFirst": "Prosimo, preden začneš vaditi, reši preizkus znanja (12 kratkih nalog). Samo tako bomo čez 14 dni lahko izmerili, koliko ti je Evklid pomagal.",
   "pn.open": "Poglej naloge",
   "pn.later": "Pozneje",
@@ -3773,6 +3775,8 @@ export default {
   "pn.quizText": "Dvanajst kratkih nalog iz snovi mature (matematika, osnovna raven). Reši jih sam: brez inštruktorja in skenerja, brez drugih aplikacij in umetne inteligence (npr. Photomath, ChatGPT), brez interneta, zapiskov in pomoči drugih ljudi. Računalo lahko uporabiš, razen kjer naloga pravi drugače. Čez 14 dni še enkrat, s podobnimi nalogami in drugimi števili, da vidimo, koliko napreduješ. Ni ocene in nič ni narobe, če česa ne znaš. Rezultat shranimo, skrbnik pa vidi samo skupna povprečja brez imen.",
   "pn.quizStart": "Začni preizkus",
   "pn.quizContinue": "Nadaljuj preizkus",
+  // Kartica na Učni poti: naslednja naloga i od n.
+  "pn.quizContinueAt": "Nadaljuj preizkus · {i} od {n}",
   "pn.quizPost": "Začni drugi preizkus",
   "pn.quizWait": "Drugi preizkus se odpre {date}, 14 dni po prvem.",
   "pn.quizPreDone": "Prvi preizkus je opravljen: pravilno {score} od {total}.",

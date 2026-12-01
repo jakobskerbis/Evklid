@@ -21,14 +21,18 @@ test("preizkus je prvi, dokler prvi preizkus ni končan", () => {
 test("številke kartic sledijo vrstnemu redu prikaza", () => {
   assert.deepEqual(cardOrder(member()), { quiz: 1, scan: 2, feature: 3, flag: 4, survey: 5 });
   assert.deepEqual(cardOrder(member({ done: true })), { scan: 1, feature: 2, flag: 3, survey: 4, quiz: 5 });
+  // Pravkar oddan prvi preizkus: kartica ostane na vrhu do naslednjega odprtja zaslona (UX-167), številke ji sledijo.
+  assert.deepEqual(cardOrder(member({ done: true }), true), { quiz: 1, scan: 2, feature: 3, flag: 4, survey: 5 });
 });
 
 test("zaslon pilota, obvestilo in vabilo uporabijo vrstni red", () => {
   const src = fs.readFileSync(new URL("../public/pilot-naloge.js", import.meta.url), "utf8");
-  assert.match(src, /quizFirst\(s\) \? \[quizCard, scanCard/, "kartica preizkusa na vrhu");
+  assert.match(src, /const top = \(quizTop \|\|= quizFirst\(s\)\);[\s\S]*?top \? \[quizCard, scanCard/, "kartica preizkusa na vrhu (in tam ostane po oddaji)");
   assert.match(src, /first \? "pn\.quizStart"/, "gumb uvodnega obvestila začne preizkus");
   assert.doesNotMatch(src, /head\([1-5], "/, "številke kartic niso več stalne");
-  assert.match(src, /first \? '#pn-quiz \[data-pn="quiz-start"\]'/, "po »Začni preizkus« pomik do gumba (telefon)");
+  // Po »Začni preizkus« vrh kartice pod glavo, fokus na gumbu (UX-141; v brskalniku test/pilot-preizkus-pot.test.js).
+  assert.match(src, /if \(dlg\.dataset\.first\) return openQuiz\(\);/);
+  assert.match(src, /card\.scrollIntoView\(\{ block: "start"/);
   const vab = fs.readFileSync(new URL("../public/vabilo.js", import.meta.url), "utf8");
   assert.ok(vab.indexOf('t("vab.ask0")') > 0 && vab.indexOf('t("vab.ask0")') < vab.indexOf('t("vab.ask1")'), "vabilo: preizkus je prva prošnja");
 });
@@ -37,7 +41,8 @@ test("nova besedila so v vseh živih jezikih", async () => {
   const { default: sl } = await import("../public/i18n/sl.js");
   for (const lang of LIVE_UI_LANGUAGES) {
     const dict = lang === "sl" ? sl : JSON.parse(fs.readFileSync(new URL(`../public/i18n/ui/${lang}.json`, import.meta.url), "utf8"));
-    for (const k of ["pn.introQuizFirst", "vab.ask0"]) assert.ok(String(dict[k] || "").length > 40, `${lang}: ${k}`);
+    for (const k of ["pn.introQuizFirst", "vab.ask0", "pn.introWhereQuiz"]) assert.ok(String(dict[k] || "").length > 40, `${lang}: ${k}`);
+    assert.match(String(dict["pn.quizContinueAt"] || ""), /\{i\}.*\{n\}/, `${lang}: pn.quizContinueAt`);
   }
 });
 

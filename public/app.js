@@ -252,6 +252,34 @@ const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pilot-card, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
+// UX-118): dokler prvi preizkus ni oddan. Trening ostane dosegljiv, a z obrobljenim gumbom (#view-path.pilot-prvi,
+// feedback.css). Stanje pilota pride šele po prvem izrisu (pilot-naloge.js loadPilot → pilotCard(q)); do takrat velja
+// zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
+// kartica ob odprtju ne skoči in ne utripne pod posnetkom zadnjega zaslona. q: { i, n } (začet), {} (ni začet) ali null.
+const PILOT_KARTICA = "evklid.offline.pilot";
+let pilotQ = null;
+try {
+  pilotQ = JSON.parse(localStorageGet(PILOT_KARTICA) || "null");
+} catch {}
+function pilotCard(q) {
+  const sid = state.student?.id;
+  if (q !== undefined) {
+    if (q) pilotQ = { ...q, s: sid };
+    else if (pilotQ?.s === sid) pilotQ = null; // zapis drugega profila na napravi ostane
+    if (pilotQ) localStorageSet(PILOT_KARTICA, JSON.stringify(pilotQ));
+    else localStorageRemove(PILOT_KARTICA);
+  }
+  const on = !!pilotQ && sid != null && pilotQ.s === sid;
+  const el = $("#pilot-card");
+  if (!el) return;
+  el.hidden = !on;
+  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
+  $("#view-path").classList.toggle("pilot-prvi", on);
+}
+document.getElementById("pilot-card")?.addEventListener("click", (e) => {
+  if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
+});
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
 const openMod = lenModul("./odpri.js", (m) => openDeps && m.initOpen(openDeps));
 let openDeps = null;
@@ -3923,6 +3951,7 @@ async function loadPath(key = state.pathKey) {
     uni ? loadPrograms(api) : null,
     pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list)),
   ]);
+  pilotCard(); // član pilota: kartica preizkusa znanja nad treningom, v istem izrisu (zgoraj)
   const content = $("#path-content");
   const pathName = (x) => escapeHtml(x.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""));
   const opt = (x) => `<option value="${x.key}" ${x.key === p.key ? "selected" : ""}>${pathName(x)}${uni && x.key === p.defaultKey ? t("path.mySubject") : ""}</option>`;
@@ -4562,6 +4591,7 @@ initPilot({
   refreshXp,
   getStudent: () => state.student,
   showView,
+  pilotCard,
   hasExams: () => siExams(),
   startScan: (cond) => {
     startPilotScan(pilotMod.now().scanTask(cond));
