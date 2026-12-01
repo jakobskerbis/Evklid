@@ -578,7 +578,11 @@ const SEEN = "evklid.racun";
 const AUTH_HASH = { "#prijava": "login", "#registracija": "register", "#pozabljeno-geslo": "forgot" };
 const hashMode = () => AUTH_HASH[location.hash] || null;
 const hashOf = (mode) => Object.keys(AUTH_HASH).find((h) => AUTH_HASH[h] === mode) || "";
+// Samo zasloni prijave (login, register, forgot); karkoli drugega (npr. data-go="account" vrstic strani Jaz) se prezre.
+// Prej je renderLogin vsak neznan način izrisal kot okrnjen obrazec »Nov račun« (UX-119, revizija 1. 12. 2026).
+const AUTH_MODES = new Set(Object.values(AUTH_HASH));
 const renderAuthMode = (mode) => {
+  if (!AUTH_MODES.has(mode)) return;
   const r = mode === "forgot" ? renderForgot() : renderLogin(mode);
   prikazan = mode;
   return r;
@@ -593,6 +597,7 @@ function naVrh() {
 
 // Pristajalna stran ↔ prijava ↔ registracija, z zapisom v zgodovini (#prijava, #registracija), da Nazaj deluje.
 function goAuth(mode) {
+  if (mode != null && !AUTH_MODES.has(mode)) return; // UX-119: ni zaslon prijave
   const hash = hashOf(mode);
   if (location.hash !== hash) history.pushState(null, "", hash || location.pathname + location.search);
   const shown = mode ? renderAuthMode(mode) : renderLanding();
@@ -927,14 +932,19 @@ function renderAskParent(minAge) {
   });
 }
 
+// Povezave med zasloni prijave (data-go: login, register, forgot, landing): en poslušalec na #view-auth, vezan enkrat.
+// Prej je vsak izris vezal goAuth na vse [data-go] v dokumentu, tudi na vrstice strani Jaz (index.html, veže jih app.js):
+// po odjavi in prijavi v istem zavihku sta Račun in Nastavitve odprla okrnjen obrazec »Nov račun« (UX-119, 1. 12. 2026).
+let linksOn = false;
 function bindLinks() {
-  document.querySelectorAll("[data-go]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      const go = a.dataset.go;
-      goAuth(go === "landing" ? null : go);
-    }),
-  );
+  if (linksOn) return;
+  linksOn = true;
+  $("#view-auth").addEventListener("click", (e) => {
+    const a = e.target.closest("#view-auth [data-go]");
+    if (!a) return;
+    e.preventDefault();
+    goAuth(a.dataset.go === "landing" ? null : a.dataset.go);
+  });
 }
 
 function renderForgot() {
