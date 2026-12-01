@@ -225,52 +225,83 @@ function meja(h = board.offsetHeight) {
 
 // Besedilo naloge lahko zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje, počasna povezava): polje bi
 // zdrsnilo pod tipkovnico (pregled profila B 1. 12.: 4 od 10 pri pisavah z zamikom 1,5 s). Zato do 10 s ob vsaki
-// spremembi velikosti kartice postavitev ponovimo, dokler je tipkovnica odprta za to polje in se učenec ni sam pomaknil.
+// spremembi velikosti kartice pogled po potrebi dvignemo (samo navzdol), dokler je tipkovnica odprta za to polje.
+// Sledenje se konča, ko učenec odda odgovor (»Preveri«: aplikacija tedaj pokaže povratno informacijo) ali se pomakne
+// sam, tudi z drsnikom ali tipkami (pregled #1243: po »Preveri« je sledenje pogled vleklo nazaj do polja, povratna
+// informacija je ostala pod tipkovnico).
 let nehajSlediti = null;
 function slediNalogi(field) {
   nehajSlediti?.();
   const card = field.closest(".card.task");
   if (!card || typeof ResizeObserver !== "function") return;
+  const sc = drsnik(field);
+  const poz = () => (sc ? sc.scrollTop : scrollY);
+  let zadnja = poz();
   const rocno = () => konec();
+  // Pomik navzgor, ki ga ni naredil pokaziNalogo (ta pogled le dviguje), je učenčev.
+  const pomik = (e) => {
+    if (e.target !== (sc || document)) return;
+    const p = poz();
+    if (p < zadnja - 1) return konec();
+    zadnja = p;
+  };
   const ro = new ResizeObserver(() => {
     if (!S.open || S.field !== field || !field.isConnected) return konec();
-    pokaziNalogo(field, field.getBoundingClientRect(), meja());
+    pokaziNalogo(field, field.getBoundingClientRect(), meja(), true);
+    zadnja = poz();
   });
-  const cas = setTimeout(() => konec(), 10000);
+  const cas = setTimeout(konec, 10000);
+  const form = field.form;
   function konec() {
     ro.disconnect();
     clearTimeout(cas);
     removeEventListener("wheel", rocno, true);
     removeEventListener("touchmove", rocno, true);
+    removeEventListener("scroll", pomik, true);
+    form?.removeEventListener("submit", rocno, true);
     if (nehajSlediti === konec) nehajSlediti = null;
   }
   addEventListener("wheel", rocno, { capture: true, passive: true });
   addEventListener("touchmove", rocno, { capture: true, passive: true });
+  addEventListener("scroll", pomik, { capture: true, passive: true });
+  form?.addEventListener("submit", rocno, true);
   ro.observe(card);
   nehajSlediti = konec;
 }
 
-// Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
-// je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Zato čim
-// manjši premik: polje tik nad tipkovnico, kartica naloge od vrha, če gre cela na zaslon; sicer polje vidno in nad njim
-// čim več besedila. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView, le da ležeče
-// (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
-function pokaziNalogo(field, r, bottom) {
-  const card = field.closest(".card.task");
-  if (!card) return false;
+// Drsni pogled, v katerem je polje (npr. #view-auth na telefonu), ali null, če drsi okno.
+function drsnik(field) {
   let sc = field.parentElement;
   while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
-  if (sc === document.body) sc = null;
+  return sc === document.body ? null : sc;
+}
+
+// Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
+// je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Kartica, ki
+// gre cela med glavo in tipkovnico, je cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«; pregled
+// profila B 1. 12.), z najmanjšim premikom. Rob okoli nje je 8 px ali manj, če gre ravno še na zaslon (pregled #1243:
+// kartica 440 px v prostoru 448 px je pustila gumb pod tipkovnico). Daljša kartica gre na vrh, če je polje tedaj nad
+// tipkovnico; sicer je polje tik nad tipkovnico in nad njim čim več besedila. samoNavzdol (slediNalogi): pogled se le
+// dvigne, nazaj navzgor ga ne vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
+// le da ležeče (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
+function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
+  const card = field.closest(".card.task");
+  if (!card) return false;
+  const sc = drsnik(field);
   // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
   const glava = document.querySelector("body > .topbar");
   const zgoraj = sc ? sc.getBoundingClientRect().top : glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0;
   const k = card.getBoundingClientRect();
-  const vrh = k.top - zgoraj - 8; // premik, ki postavi kartico na vrh
-  // Kartica gre cela med glavo in tipkovnico: cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«;
-  // pregled profila B 1. 12.). Sicer polje tik nad tipkovnico in nad njim čim več besedila.
-  const cela = k.height <= bottom - zgoraj - 8;
-  const spodaj = cela ? k.bottom - bottom : r.bottom - bottom; // najmanjši premik, da je kartica ali polje nad tipkovnico
-  const d = spodaj > 0 ? (cela ? Math.min(spodaj, vrh) : spodaj) : vrh < 0 ? Math.max(vrh, spodaj) : 0;
+  const tk = bottom + 8; // zgornji rob tipkovnice (ležeče spodnji rob zaslona)
+  const rob = Math.max(0, Math.min(8, (tk - zgoraj - k.height) / 2));
+  const vrh = k.top - zgoraj - rob; // premik, ki postavi kartico na vrh
+  let d;
+  if (k.height <= tk - zgoraj) d = Math.min(Math.max(0, k.bottom - tk + rob), vrh);
+  else {
+    const spodaj = r.bottom - bottom; // premik, ki postavi polje tik nad tipkovnico
+    d = spodaj > 0 ? Math.max(spodaj, vrh) : vrh < 0 ? Math.max(vrh, spodaj) : 0;
+  }
+  if (samoNavzdol) d = Math.max(0, d);
   if (Math.abs(d) >= 1) (sc || window).scrollBy({ top: d, behavior: "instant" });
   return true;
 }

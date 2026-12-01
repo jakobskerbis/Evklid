@@ -21,8 +21,9 @@ const DOLGO =
 
 // Prva naloga Vadnice (odrasli maturant: srednja šola, 4. letnik) z dolgim besedilom kot pri pilotu. Naloge so naključne,
 // zato besedilo zamenjamo in tipkovnico odpremo znova (prvo odprtje za polje). Kartica je ob spodnjem robu zaslona, kot
-// ko je naloga pod lekcijo; spodaj: prostor pod kartico, da se pogled lahko pomakne tudi navzdol.
-async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO) {
+// ko je naloga pod lekcijo; spodaj: prostor pod kartico, da se pogled lahko pomakne tudi navzdol. vrzel: kartica je
+// toliko px nižja od prostora med glavo in tipkovnico (višino doda prazen blok v besedilu, gumb ostane ob dnu kartice).
+async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -51,6 +52,17 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO) {
     });
     await p.goto(base + "/");
     await p.waitForFunction(() => window.evklid && window.evklid.showView, null, { timeout: 60000 });
+    // Zgornji rob vidnega dela kot v public/tipkovnica.js (pokaziNalogo): drsni pogled polja (v Vadnici #view-topic pod
+    // glavo) ali pritrjena glava; sc: drsni pogled ali null, če drsi okno.
+    await p.evaluate(() => {
+      window.vrhTest = () => {
+        let sc = document.querySelector("#answer")?.parentElement;
+        while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+        if (sc && sc !== document.body) return { zgoraj: sc.getBoundingClientRect().top, sc };
+        const glava = document.querySelector("body > .topbar");
+        return { zgoraj: glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0, sc: null };
+      };
+    });
     // Glavni gumb Učne poti (»Vadi«): prva tema, kot pri pilotu.
     await p.waitForSelector("#view-path #xp-card .hero button.primary", { timeout: 60000 });
     await p.click("#xp-card .hero button.primary");
@@ -67,17 +79,24 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO) {
     if (!(await p.locator(".tk:not([hidden])").count())) await p.locator("#answer").tap();
     await p.waitForSelector(".tk:not([hidden])");
     await p.waitForTimeout(300);
+    // Višina tipkovnice in zgornji rob vidnega dela ob odprti tipkovnici (tedaj sta pasici skriti, pogled je višje).
+    const [tkVisina, zgorajOdprta] = await p.evaluate(() => [document.querySelector(".tk:not([hidden])").getBoundingClientRect().height, window.vrhTest().zgoraj]);
     await p.locator(".tk .tk-hide").click();
     await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
     await p.evaluate(
-      ([besedilo, spodaj]) => {
+      ([besedilo, spodaj, vrzel, tkVisina, zgorajOdprta]) => {
         const card = document.querySelector("#view-topic .card.task");
         if (besedilo) card.querySelector(".task-text").textContent = besedilo;
         card.querySelectorAll("figure.fig").forEach((f) => f.remove()); // naključna naloga s sliko ne gre na zaslon
+        if (vrzel != null) {
+          const prostor = (window.visualViewport?.height || innerHeight) - tkVisina - zgorajOdprta;
+          const dodaj = Math.round(prostor - vrzel - card.getBoundingClientRect().height);
+          card.querySelector(".task-text").insertAdjacentHTML("beforeend", `<span class="test-visina" style="display:block;height:${dodaj}px"></span>`);
+        }
         if (spodaj) card.insertAdjacentHTML("afterend", `<div style="height:${spodaj}px"></div>`);
         card.scrollIntoView({ block: "end" });
       },
-      [besedilo, spodaj],
+      [besedilo, spodaj, vrzel, tkVisina, zgorajOdprta],
     );
     await p.locator("#answer").tap();
     await p.waitForSelector(".tk:not([hidden])");
@@ -175,4 +194,90 @@ test("telefon 360 × 740: besedilo naloge zraste po odprtju tipkovnice, polje os
     0,
     "Izračunaj 3 + 4.",
   );
+});
+
+// Preverba #1243 (koordinacijska nit profila B, 1. 12.): kartica, ki gre ravno še med glavo in tipkovnico (manj kot 16 px
+// rezerve), je šla po poti »ne gre cela«: polje tik nad tipkovnico, gumb pod njim pod tipkovnico, nad kartico prazno
+// (390 × 844: kartica 440 px v prostoru 448 px; iPad: 715 px v 724 px). Zdaj je cela nad tipkovnico z manjšim robom.
+// Kartica, ki je malo višja od prostora (iPad ležeče: 370 px v 364 px), gre na vrh in ne pusti praznega prostora nad sabo.
+for (const [ime, viewport, vrzel] of [
+  ["telefon 390 × 844, kartica 8 px nižja od prostora", { width: 390, height: 844 }, 8],
+  ["telefon 390 × 844, kartica 2 px nižja od prostora", { width: 390, height: 844 }, 2],
+  ["iPad 820 × 1180, kartica 9 px nižja od prostora", { width: 820, height: 1180 }, 9],
+  ["iPad 1180 × 820 ležeče, kartica 6 px višja od prostora", { width: 1180, height: 820 }, -6],
+])
+  test(`${ime}: kartica je na vrhu, gumb pod poljem nad tipkovnico`, opts, async () => {
+    await odpri(
+      async (p) => {
+        const m = await p.evaluate(() => {
+          const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect().top;
+          const card = document.querySelector("#view-topic .card.task").getBoundingClientRect();
+          const gumb = document.querySelector("#hint-btn, #p-skip")?.getBoundingClientRect();
+          const polje = document.querySelector("#answer").getBoundingClientRect();
+          return { tk: Math.round(tk), zgoraj: Math.round(window.vrhTest().zgoraj), kartica: [Math.round(card.top), Math.round(card.bottom)], polje: Math.round(polje.bottom), gumb: gumb && [Math.round(gumb.top), Math.round(gumb.bottom)] };
+        });
+        const s = JSON.stringify(m);
+        if (m.kartica[1] - m.kartica[0] <= m.tk - m.zgoraj) assert.ok(m.kartica[0] >= m.zgoraj - 1 && m.kartica[1] <= m.tk + 1, `kartica je cela med glavo in tipkovnico: ${s}`);
+        else assert.ok(Math.abs(m.kartica[0] - m.zgoraj) <= 1 && m.polje <= m.tk, `višja kartica je na vrhu, polje nad tipkovnico: ${s}`);
+        if (m.gumb) assert.ok(m.gumb[1] <= m.tk, `gumb pod poljem je nad tipkovnico: ${s}`);
+      },
+      viewport,
+      0,
+      "Izračunaj 3 + 4.",
+      vrzel,
+    );
+  });
+
+// Preverba #1243: po »Preveri« na Evklidovi tipkovnici (tipkovnica ostane odprta) je sledenje kartici ob njeni rasti
+// (pozne pisave, KaTeX, povratna informacija zraste) pogled vleklo nazaj do polja; povratna informacija je zdrsnila pod
+// tipkovnico (390 × 844: »Ni še pravilno …« [475,598] pod 509). Oddaja sledenje konča. Odgovor strežnika je stalen
+// (»retry«), da je izid enak pri vsaki nalogi.
+test("telefon 390 × 844: po »Preveri« na tipkovnici ostane povratna informacija vidna, ko zraste", opts, async () => {
+  await odpri(async (p) => {
+    await p.route(/\/tasks\/\d+\/answer$/, (route) => route.fulfill({ json: { retry: true, message: "Zapiši rezultat kot okrajšan ulomek." } }));
+    await p.fill("#answer", "5");
+    await p.locator(".tk:not([hidden]) .go").click();
+    await p.waitForFunction(() => document.querySelector("#feedback")?.textContent.includes("okrajšan"));
+    await p.waitForTimeout(800); // gladek pomik do povratne informacije
+    const meri = () =>
+      p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])")?.getBoundingClientRect().top ?? innerHeight;
+        const fb = document.querySelector("#feedback .fb").getBoundingClientRect();
+        const { zgoraj, sc } = window.vrhTest();
+        return { tk: Math.round(tk), zgoraj: Math.round(zgoraj), fb: [Math.round(fb.top), Math.round(fb.bottom)], st: Math.round(sc ? sc.scrollTop : scrollY) };
+      });
+    const pred = await meri();
+    // Prva vrstica povratne informacije: vsaj 20 px nad tipkovnico in pod glavo.
+    const vidna = (m) => m.fb[0] >= m.zgoraj && m.fb[0] + 20 <= m.tk;
+    assert.ok(vidna(pred), `po »Preveri« je povratna informacija vidna: ${JSON.stringify(pred)}`);
+    // Povratna informacija zraste (kot razlaga, ki pride pozneje): kartica naloge zraste pod poljem.
+    await p.evaluate(() => document.querySelector("#feedback").insertAdjacentHTML("beforeend", '<div class="fb info">Pomagaj si z razširitvijo ulomka in ga nato okrajšaj.</div>'));
+    await p.waitForTimeout(500);
+    const po = await meri();
+    assert.ok(vidna(po), `povratna informacija je še vidna nad tipkovnico: ${JSON.stringify({ pred, po })}`);
+    assert.ok(po.st >= pred.st - 1, `pogled se ni pomaknil nazaj navzgor: ${JSON.stringify({ pred, po })}`);
+  }, { width: 390, height: 844 });
+});
+
+// Sledenje (slediNalogi) pogled le dvigne, da polje ne zdrsne pod tipkovnico; nazaj navzgor ga ne vleče nikoli, tudi ko
+// je pogled pomaknila aplikacija (npr. do povratne informacije) in kartica nato zraste.
+test("telefon 390 × 844: rast kartice po pomiku aplikacije navzdol pogleda ne vleče nazaj navzgor", opts, async () => {
+  await odpri(async (p) => {
+    const pred = await p.evaluate(async () => {
+      const { sc } = window.vrhTest();
+      (sc || window).scrollBy({ top: 200, behavior: "instant" });
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return Math.round(sc ? sc.scrollTop : scrollY);
+    });
+    await p.evaluate(() => {
+      const tx = document.querySelector("#view-topic .card.task .task-text");
+      tx.textContent += " Nato zapiši še vse vmesne korake in rezultat preveri s preizkusom.".repeat(2);
+    });
+    await p.waitForTimeout(500);
+    const po = await p.evaluate(() => {
+      const { sc } = window.vrhTest();
+      return Math.round(sc ? sc.scrollTop : scrollY);
+    });
+    assert.ok(po >= pred - 1, `pogled ostane (ali se dvigne), ne gre nazaj navzgor: pred ${pred}, po ${po}`);
+  }, { width: 390, height: 844 }, 600);
 });
