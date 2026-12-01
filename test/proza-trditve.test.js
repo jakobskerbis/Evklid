@@ -75,3 +75,9 @@ test("AUDIT-123: pravilni zapisi iz pregleda #1267 nimajo lažne napake", () => 
   assert.equal(proseRoots("Tretji koren iz $8$ je $2$ in je $2$ tretji koren iz $8$.").length, 1);
   assert.equal(proseRoots("$4$ je kvadratni koren iz $16$ je $4$.").length, 1);
 });
+
+test("AUDIT-123: tisočice v prozi niso decimalke (pregled #1267)", () => {
+  for (const t of ["The square root of $10,000$ is $100$.", "$100$ is the square root of $10,000$.", "Koren iz $10.000$ je $100$.", "The square root of $1,600$ is $40$."]) assert.ok(!codeFindings(t).issue, t);
+  assert.match(codeFindings("$1{,}5$ je kvadratni koren iz $2{,}25$ in to je vse.").issue ?? "x", /^x$/);
+  assert.match(codeFindings("$1{,}6$ je kvadratni koren iz $2{,}25$.").issue || "", /does not hold/);
+});

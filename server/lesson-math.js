@@ -586,7 +586,8 @@ export function checkArithmetic(body) {
   return { checked, mismatches };
 }
 
-const NUM_TEX = String.raw`\$\s*(\d+(?:(?:\{,\}|[.,])\d+)?)\s*\$`;
+// »$10,000$«, »$10.000$«: tisočice ali decimalke? (pregled #1267) Tri števke za ločilom: brez sodbe.
+const NUM_TEX = String.raw`\$\s*(\d+(?:(?:\{,\}|[.,])(?!\d{3}(?!\d))\d+)?)\s*\$`;
 const ROOT_DEG = { kvadratni: 2, drugi: 2, tretji: 3, kubični: 3, četrti: 4, square: 2, cube: 3, fourth: 4 };
 const ROOT_SL = String.raw`(?:(kvadratni|drugi|tretji|kubični|četrti)\s+)?koren\s+(?:iz|števila)\s+`;
 const ROOT_EN = String.raw`the\s+(square|cube|fourth)\s+root\s+of\s+`;
