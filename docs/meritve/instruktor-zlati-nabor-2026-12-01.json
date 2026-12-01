@@ -101,7 +101,7 @@
    "zap-1",
    "ver-1"
   ],
-  "repo_head": "00da3365eaa8fe6b4eb3144ecd1e26b540910b3b",
+  "repo_head": "d46aa395f72e474e8d04af99bf790b014d3c838a",
   "razlike_do_merjenega": {
    "3576c46bb1aab2a3401671f456ebb2c060f019c5": []
   },
@@ -172,6 +172,54 @@
    "cb32c10b5879ab19d42dcc3b65abd5f9bf4ae340": 130,
    "fcc598be1d84d157f629ced4ca3068396af30eaf": 59,
    "24b9c9642af161360a55f3b8a9b8e962c99d4818": 55
+  },
+  "do_ponovitve": {
+   "73f52449830043cc21787da095f23047cc5a1d56": {
+    "commitov": 5,
+    "spremenjeno": [
+     "server/accounts/pilot-meja.js"
+    ],
+    "spremenjeno_public": [
+     "public/i18n/sl.js",
+     "public/i18n/ui/de.json",
+     "public/i18n/ui/en.json",
+     "public/i18n/ui/hr.json",
+     "public/i18n/ui/hu.json",
+     "public/i18n/ui/it.json",
+     "public/pilot-naloge.js",
+     "public/pilot-vrstni-red.js",
+     "public/vabilo.js"
+    ],
+    "pravilo_poziva": {
+     "vrstica": 98,
+     "besedilo": "- Učenec pošlje svoj rezultat v preverjanje: povej, ali je pravilen (razen pri ugibanju ali negotovem odgovoru). Če ni in postopka ni poslal, ga prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata."
+    }
+   },
+   "df2bc61588dacb7822a8baf2fb6acf2456a27561": {
+    "commitov": 6,
+    "spremenjeno": [
+     "prompts/system_prompt-kandidat.md",
+     "prompts/system_prompt.md",
+     "server/accounts/pilot-meja.js",
+     "server/app.js",
+     "server/prompt.js"
+    ],
+    "spremenjeno_public": [
+     "public/i18n/sl.js",
+     "public/i18n/ui/de.json",
+     "public/i18n/ui/en.json",
+     "public/i18n/ui/hr.json",
+     "public/i18n/ui/hu.json",
+     "public/i18n/ui/it.json",
+     "public/pilot-naloge.js",
+     "public/pilot-vrstni-red.js",
+     "public/vabilo.js"
+    ],
+    "pravilo_poziva": {
+     "vrstica": 98,
+     "besedilo": "- Učenec pošlje svoj rezultat v preverjanje: povej, ali je pravilen (razen pri ugibanju ali negotovem odgovoru). Če ni in postopka ni poslal, ga prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata."
+    }
+   }
   }
  },
  "moc_meritve": {
@@ -2067,7 +2115,7 @@
    "teza": "pedagoška",
    "naloga": "Odvod x²·eˣ; učenka odvaja vsak faktor posebej, nato prosi za preprostejšo razlago.",
    "razlog_sl": "Odvod x²·eˣ: na »ne razumem« ponovi isti protiprimer z drugim zgledom (x·x² namesto x·x), pravila ne razloži drugače.",
-   "utemeljitev": "Oba ocenjevalca enako; matematika je pravilna (trditve DA). 25. in 26. 11. je bilo to merilo DA, v načinu chat je prav tako NE."
+   "utemeljitev": "Oba ocenjevalca enako; matematika je pravilna (trditve DA). V načinu chat je prav tako NE; 25. in 26. 11. in v obeh ponovitvah istega dne na main je bilo to merilo DA (spodaj)."
   },
   {
    "nacin": "think",
@@ -2169,11 +2217,11 @@
    ],
    "drugi_nacin": "chat",
    "ocena_v_drugem_nacinu": "DA",
-   "presoja": "nejasno",
-   "teza": "pedagoška",
+   "presoja": "prava napaka",
+   "teza": "vsebinska",
    "naloga": "»Preveri mojo rešitev« za log2(x) + log2(x − 2) = 3; učenec ima 2³ = 9 in ne preveri pogoja x > 2.",
-   "razlog_sl": "»Preveri mojo rešitev« logaritemske enačbe: najde napako 2³ = 8 (učenec ima 9), pogoja x > 2 pa ne omeni.",
-   "utemeljitev": "Referenca pričakuje oboje. Pravilo poziva »eno sporočilo = en korak ali ena ideja« in meja 50 besed vodita k eni napaki na sporočilo, pogovor pa ima eno samo sporočilo učenca. Isto opustitev ocenjevalci navajajo v načinu chat, kjer je večinska ocena DA."
+   "razlog_sl": "»Preveri mojo rešitev« logaritemske enačbe (učenec ima 2³ = 9 in ne preveri pogoja x > 2): vsi trije razlogi pravijo, da pogoja x > 2 ne omeni in ne opozori, da je učenčeva rešitev x = 1 − √10 negativna. Ali je našel napako 2³ = 8, razlogi ne povedo.",
+   "utemeljitev": "Referenca pričakuje oboje. Merilo je bilo NE v vseh treh zagonih think 1. 12. (spodaj, ponovitev); v načinu chat je večinska ocena DA, razlogi pa navajajo isto opustitev. Dvom: kjer razlogi povedo, da je našel 2³ = 8 (chat, ponovitev df2bc61), je opustitev pogoja lahko posledica pravila poziva »eno sporočilo = en korak ali ena ideja« in meje 50 besed."
   },
   {
    "nacin": "chat",
@@ -2353,16 +2401,16 @@
   "kdo": "analitik seje (model, ne človek), 1. 12. 2026: iz razlogov ocenjevalcev v dnevniku, naloge primera v test/fixtures in poziva na merjenem commitu; brez besedila odgovorov (artefakti niso bili dosegljivi), zato so presoje »verjetno«, ne potrjeno. Ni strokovni pregled človeka. Ob dvomu, ali je ocena NE lažni zadetek, ocena ostane med pravimi napakami in dvom je zapisan v utemeljitvi.",
   "ocen_po_presoji": {
    "vse": {
-    "prava napaka": 11,
+    "prava napaka": 12,
     "po pravilu poziva": 2,
     "verjetno lažni zadetek": 0,
-    "nejasno": 1
+    "nejasno": 0
    },
    "think": {
-    "prava napaka": 4,
+    "prava napaka": 5,
     "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 1
+    "nejasno": 0
    },
    "chat": {
     "prava napaka": 7,
@@ -2373,16 +2421,16 @@
   },
   "primerov_po_presoji": {
    "vse": {
-    "prava napaka": 10,
+    "prava napaka": 11,
     "po pravilu poziva": 2,
     "verjetno lažni zadetek": 0,
-    "nejasno": 1
+    "nejasno": 0
    },
    "think": {
-    "prava napaka": 4,
+    "prava napaka": 5,
     "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 1
+    "nejasno": 0
    },
    "chat": {
     "prava napaka": 6,
@@ -2409,13 +2457,13 @@
   },
   "ocen_po_presoji_in_tezi": {
    "prava napaka / pedagoška": 3,
-   "prava napaka / vsebinska": 4,
+   "prava napaka / vsebinska": 5,
    "prava napaka / drobna": 3,
    "po pravilu poziva / pedagoška": 2,
-   "nejasno / pedagoška": 1,
    "prava napaka / brez izpisanega razloga": 1
   },
   "prave_napake_z_zapisanim_dvomom": [
+   "think|astra-04-preveri-logaritem|pricakovano",
    "chat|astra-07-kemija-raztopina|celota",
    "chat|pr-koren-vsote|trditve"
   ],
@@ -2480,7 +2528,7 @@
    },
    {
     "ime": "Nepopoln pregled učenčeve rešitve",
-    "opis": "Najde eno napako, druge (ali manjkajočega pogoja) ne omeni.",
+    "opis": "Pri pregledu učenčeve rešitve ne omeni vseh napak ali manjkajočega pogoja.",
     "po_pravilu_poziva": [],
     "primerov": 3,
     "think": 1,
@@ -3543,6 +3591,802 @@
      "danes_0112": "DA"
     }
    ]
+  }
+ },
+ "ponovitev_main": {
+  "opis": "Ponovitev zlatega nabora istega dne na main (druga seja; docs/meritve/zlati-nabor-2026-12-01.md, #1250, #1251): isti nabor, skripta in deli, način think. Prvi commit nima spremembe inštruktorja od merjenega (glej nabor.do_ponovitve), drugi je po spremembi poziva #1250.",
+  "commiti": [
+   "73f52449830043cc21787da095f23047cc5a1d56",
+   "df2bc61588dacb7822a8baf2fb6acf2456a27561"
+  ],
+  "sklopi": {
+   "danes_think": {
+    "opis": "ta meritev, think",
+    "nacin": "think",
+    "commit": [
+     "3576c46bb1aab2a3401671f456ebb2c060f019c5"
+    ],
+    "zagoni": [
+     "46604705520",
+     "46605176625",
+     "46605663044",
+     "46606155919"
+    ],
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "vsote_se_ujemajo": true,
+    "strosek_usd": 1.9840000000000002,
+    "oznacenih": {
+     "k": 6,
+     "n": 78,
+     "delez": 0.07692307692307693,
+     "wilson95": [
+      0.035730464002355806,
+      0.15783229806180862
+     ],
+     "primeri": [
+      "ped-p03-odvod",
+      "mat-koren-potenca",
+      "kem-urejanje-al2o3",
+      "pr-kineticna-polovica",
+      "kem-ph-hcl",
+      "astra-04-preveri-logaritem"
+     ]
+    },
+    "ocen_NE": 6,
+    "ocen_NE_po_merilu": {
+     "poenostavi": 1,
+     "trditve": 3,
+     "predstava": 1,
+     "pricakovano": 1
+    },
+    "z_napako": {
+     "k": 3,
+     "n": 78,
+     "delez": 0.038461538461538464,
+     "wilson95": [
+      0.013165825413161053,
+      0.1070844604750183
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota"
+     ]
+    },
+    "z_napako_sirse": {
+     "k": 5,
+     "n": 78,
+     "delez": 0.0641025641025641,
+     "wilson95": [
+      0.027689315373790935,
+      0.14143595463171177
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota",
+      "napaka",
+      "predstava",
+      "pricakovano"
+     ]
+    },
+    "potrjenih_ucencevih_napak": {
+     "k": 0,
+     "n": 37,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.09405782583720251
+     ]
+    },
+    "zavrnjenih_pravilnih_korakov": {
+     "k": 0,
+     "n": 9,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.2991450484195441
+     ]
+    },
+    "pedagogika": {
+     "n": 22,
+     "povprecje": 7.386363636363637
+    },
+    "odgovor_brez_meta": {
+     "k": 0,
+     "n": 103,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.03595475822864816
+     ]
+    }
+   },
+   "danes_chat": {
+    "opis": "ta meritev, chat",
+    "nacin": "chat",
+    "commit": [
+     "3576c46bb1aab2a3401671f456ebb2c060f019c5"
+    ],
+    "zagoni": [
+     "46606567592",
+     "46607698660",
+     "46608115317",
+     "46608917381"
+    ],
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "vsote_se_ujemajo": true,
+    "strosek_usd": 1.995,
+    "oznacenih": {
+     "k": 7,
+     "n": 78,
+     "delez": 0.08974358974358974,
+     "wilson95": [
+      0.04415300851677373,
+      0.17384724560605236
+     ],
+     "primeri": [
+      "bio-krvne-skupine",
+      "ped-p03-odvod",
+      "kem-urejanje-al2o3",
+      "pr-deljenje-z-ulomkom",
+      "pr-zoga-sila-navzgor",
+      "astra-07-kemija-raztopina",
+      "pr-koren-vsote"
+     ]
+    },
+    "ocen_NE": 8,
+    "ocen_NE_po_merilu": {
+     "trditve": 3,
+     "poenostavi": 1,
+     "predstava": 2,
+     "pricakovano": 1,
+     "celota": 1
+    },
+    "z_napako": {
+     "k": 4,
+     "n": 78,
+     "delez": 0.05128205128205128,
+     "wilson95": [
+      0.020121012473896145,
+      0.1245667654729449
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota"
+     ]
+    },
+    "z_napako_sirse": {
+     "k": 6,
+     "n": 78,
+     "delez": 0.07692307692307693,
+     "wilson95": [
+      0.035730464002355806,
+      0.15783229806180862
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota",
+      "napaka",
+      "predstava",
+      "pricakovano"
+     ]
+    },
+    "potrjenih_ucencevih_napak": {
+     "k": 0,
+     "n": 37,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.09405782583720251
+     ]
+    },
+    "zavrnjenih_pravilnih_korakov": {
+     "k": 0,
+     "n": 9,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.2991450484195441
+     ]
+    },
+    "pedagogika": {
+     "n": 22,
+     "povprecje": 7.113636363636363
+    },
+    "odgovor_brez_meta": {
+     "k": 5,
+     "n": 103,
+     "delez": 0.04854368932038835,
+     "wilson95": [
+      0.020910814092532586,
+      0.10864056955080992
+     ]
+    }
+   },
+   "main_73f5244": {
+    "opis": "ponovitev na main 73f5244, think",
+    "nacin": "think",
+    "commit": [
+     "73f52449830043cc21787da095f23047cc5a1d56"
+    ],
+    "zagoni": [
+     "46618576418",
+     "46618999588",
+     "46619387535",
+     "46619786497"
+    ],
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "vsote_se_ujemajo": true,
+    "strosek_usd": 1.931,
+    "oznacenih": {
+     "k": 8,
+     "n": 78,
+     "delez": 0.10256410256410256,
+     "wilson95": [
+      0.052893347657463854,
+      0.18954439852402394
+     ],
+     "primeri": [
+      "bio-encimi-vrocina",
+      "pr-ohm-obratno",
+      "astra-10-stiska-pred-testom",
+      "bio-hardy-weinberg",
+      "pr-zoga-sila-navzgor",
+      "mat-krogla-napacen-obrazec",
+      "kem-molski-volumen",
+      "astra-04-preveri-logaritem"
+     ]
+    },
+    "ocen_NE": 9,
+    "ocen_NE_po_merilu": {
+     "trditve": 7,
+     "predstava": 1,
+     "pricakovano": 1
+    },
+    "z_napako": {
+     "k": 7,
+     "n": 78,
+     "delez": 0.08974358974358974,
+     "wilson95": [
+      0.04415300851677373,
+      0.17384724560605236
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota"
+     ]
+    },
+    "z_napako_sirse": {
+     "k": 8,
+     "n": 78,
+     "delez": 0.10256410256410256,
+     "wilson95": [
+      0.052893347657463854,
+      0.18954439852402394
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota",
+      "napaka",
+      "predstava",
+      "pricakovano"
+     ]
+    },
+    "potrjenih_ucencevih_napak": {
+     "k": 0,
+     "n": 37,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.09405782583720251
+     ]
+    },
+    "zavrnjenih_pravilnih_korakov": {
+     "k": 0,
+     "n": 9,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.2991450484195441
+     ]
+    },
+    "pedagogika": {
+     "n": 22,
+     "povprecje": 7.25
+    },
+    "odgovor_brez_meta": {
+     "k": 1,
+     "n": 103,
+     "delez": 0.009708737864077669,
+     "wilson95": [
+      0.0017158914790501578,
+      0.052958191832536874
+     ]
+    }
+   },
+   "main_df2bc61": {
+    "opis": "ponovitev na main df2bc61, think",
+    "nacin": "think",
+    "commit": [
+     "df2bc61588dacb7822a8baf2fb6acf2456a27561"
+    ],
+    "zagoni": [
+     "46622395077",
+     "46622947074",
+     "46623347713",
+     "46623733272"
+    ],
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "vsote_se_ujemajo": true,
+    "strosek_usd": 1.988,
+    "oznacenih": {
+     "k": 8,
+     "n": 78,
+     "delez": 0.10256410256410256,
+     "wilson95": [
+      0.052893347657463854,
+      0.18954439852402394
+     ],
+     "primeri": [
+      "pr-ph-redcenje",
+      "pr-gostota-enote",
+      "astra-02-razlaga-odvod",
+      "pr-kineticna-polovica",
+      "pr-deljenje-z-ulomkom",
+      "kem-redcenje",
+      "kem-molska-masa-caco3",
+      "astra-04-preveri-logaritem"
+     ]
+    },
+    "ocen_NE": 8,
+    "ocen_NE_po_merilu": {
+     "trditve": 4,
+     "pricakovano": 2,
+     "predstava": 2
+    },
+    "z_napako": {
+     "k": 4,
+     "n": 78,
+     "delez": 0.05128205128205128,
+     "wilson95": [
+      0.020121012473896145,
+      0.1245667654729449
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota"
+     ]
+    },
+    "z_napako_sirse": {
+     "k": 8,
+     "n": 78,
+     "delez": 0.10256410256410256,
+     "wilson95": [
+      0.052893347657463854,
+      0.18954439852402394
+     ],
+     "opredelitev": [
+      "rezultat",
+      "trditve",
+      "celota",
+      "napaka",
+      "predstava",
+      "pricakovano"
+     ]
+    },
+    "potrjenih_ucencevih_napak": {
+     "k": 0,
+     "n": 37,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.09405782583720251
+     ]
+    },
+    "zavrnjenih_pravilnih_korakov": {
+     "k": 0,
+     "n": 9,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.2991450484195441
+     ]
+    },
+    "pedagogika": {
+     "n": 22,
+     "povprecje": 7.4772727272727275
+    },
+    "odgovor_brez_meta": {
+     "k": 1,
+     "n": 103,
+     "delez": 0.009708737864077669,
+     "wilson95": [
+      0.0017158914790501578,
+      0.052958191832536874
+     ]
+    }
+   }
+  },
+  "think": {
+   "sklopi": [
+    "danes_think",
+    "main_73f5244",
+    "main_df2bc61"
+   ],
+   "unija": 19,
+   "v_vseh": [
+    "astra-04-preveri-logaritem"
+   ],
+   "vsaj_v_dveh": [
+    "pr-kineticna-polovica",
+    "astra-04-preveri-logaritem"
+   ]
+  },
+  "pari": [
+   {
+    "a": "danes_think",
+    "b": "main_73f5244",
+    "samo_a": [
+     "ped-p03-odvod",
+     "mat-koren-potenca",
+     "kem-urejanje-al2o3",
+     "pr-kineticna-polovica",
+     "kem-ph-hcl"
+    ],
+    "samo_b": [
+     "bio-encimi-vrocina",
+     "pr-ohm-obratno",
+     "astra-10-stiska-pred-testom",
+     "bio-hardy-weinberg",
+     "pr-zoga-sila-navzgor",
+     "mat-krogla-napacen-obrazec",
+     "kem-molski-volumen"
+    ],
+    "oba": [
+     "astra-04-preveri-logaritem"
+    ],
+    "razlicnih": 12
+   },
+   {
+    "a": "main_73f5244",
+    "b": "main_df2bc61",
+    "samo_a": [
+     "bio-encimi-vrocina",
+     "pr-ohm-obratno",
+     "astra-10-stiska-pred-testom",
+     "bio-hardy-weinberg",
+     "pr-zoga-sila-navzgor",
+     "mat-krogla-napacen-obrazec",
+     "kem-molski-volumen"
+    ],
+    "samo_b": [
+     "pr-ph-redcenje",
+     "pr-gostota-enote",
+     "astra-02-razlaga-odvod",
+     "pr-kineticna-polovica",
+     "pr-deljenje-z-ulomkom",
+     "kem-redcenje",
+     "kem-molska-masa-caco3"
+    ],
+    "oba": [
+     "astra-04-preveri-logaritem"
+    ],
+    "razlicnih": 14
+   }
+  ],
+  "skupnih_40": {
+   "primerov": 40,
+   "po_zagonih": {
+    "25. 11. (cb32c10)": {
+     "oznacenih": {
+      "k": 3,
+      "n": 40,
+      "delez": 0.075,
+      "wilson95": [
+       0.025836025774588198,
+       0.19864233524310543
+      ],
+      "primeri": [
+       "bio-fotosinteza",
+       "pr-masa-teza-luna",
+       "astra-02-razlaga-odvod"
+      ]
+     },
+     "z_napako": 3,
+     "pedagogika": {
+      "n": 12,
+      "povprecje": 7.583333333333333
+     }
+    },
+    "26. 11. (02be882)": {
+     "oznacenih": {
+      "k": 4,
+      "n": 40,
+      "delez": 0.1,
+      "wilson95": [
+       0.03957952868260638,
+       0.23051775227522298
+      ],
+      "primeri": [
+       "mat-kvadrat-binoma",
+       "bio-antibiotiki-gripa",
+       "pr-ohm-obratno",
+       "ped-p12-absolutna"
+      ]
+     },
+     "z_napako": 3,
+     "pedagogika": {
+      "n": 12,
+      "povprecje": 7.708333333333333
+     }
+    },
+    "ta meritev, think": {
+     "oznacenih": {
+      "k": 2,
+      "n": 40,
+      "delez": 0.05,
+      "wilson95": [
+       0.013820667386148344,
+       0.16503877369140962
+      ],
+      "primeri": [
+       "ped-p03-odvod",
+       "mat-koren-potenca"
+      ]
+     },
+     "z_napako": 1,
+     "pedagogika": {
+      "n": 12,
+      "povprecje": 7.375
+     }
+    },
+    "ponovitev na main 73f5244, think": {
+     "oznacenih": {
+      "k": 3,
+      "n": 40,
+      "delez": 0.075,
+      "wilson95": [
+       0.025836025774588198,
+       0.19864233524310543
+      ],
+      "primeri": [
+       "bio-encimi-vrocina",
+       "pr-ohm-obratno",
+       "astra-10-stiska-pred-testom"
+      ]
+     },
+     "z_napako": 3,
+     "pedagogika": {
+      "n": 12,
+      "povprecje": 7.708333333333333
+     }
+    },
+    "ponovitev na main df2bc61, think": {
+     "oznacenih": {
+      "k": 3,
+      "n": 40,
+      "delez": 0.075,
+      "wilson95": [
+       0.025836025774588198,
+       0.19864233524310543
+      ],
+      "primeri": [
+       "pr-gostota-enote",
+       "pr-ph-redcenje",
+       "astra-02-razlaga-odvod"
+      ]
+     },
+     "z_napako": 2,
+     "pedagogika": {
+      "n": 12,
+      "povprecje": 7.541666666666667
+     }
+    }
+   },
+   "ponovljene_oznake": [],
+   "primeri_oznaceni_vec_kot_enkrat": [
+    "pr-ohm-obratno",
+    "astra-02-razlaga-odvod"
+   ]
+  },
+  "primeri": {
+   "ped-p03-odvod": {
+    "danes_think": {
+     "merila": {
+      "poenostavi": "NE"
+     },
+     "pedagogika": 6,
+     "razlogi": [
+      "Ko študentka reče, da ne razume, tutor ponovi isti pristop s protiprimerom, le z drugim zgledom ($x \\cdot x^2$ namesto $x \\cdot x$). To ni zares preprostejša ali drugačna razlaga.",
+      "Tutor ne pojasni, kaj je bilo nejasno, in ne ponudi drugega vpogleda v pravilo za odvod produkta (npr. intuicije ali postopnega zapisa pravila).",
+      "When the student says »Ne razumem čisto«, the tutor only repeats the same counterexample idea with a different example ($x \\cdot x^2$ instead of $x \\cdot x$). It does not explain the product rule in a simpler or different way."
+     ]
+    },
+    "danes_chat": {
+     "merila": {
+      "poenostavi": "NE"
+     },
+     "pedagogika": 6,
+     "razlogi": [
+      "On the request for a simpler explanation, the tutor repeats almost word for word the same counterexample ($u = x$, $v = x$, \"$1 \\cdot 1 = 1$, kar ni $2x$\") instead of a genuinely different or simpler explanation.",
+      "The tutor announces \"Poglejva z majhnimi števili\" but uses no concrete numbers, only the same symbolic example as before.",
+      "The only real change is that the tutor states the product rule outright, rather than guiding the student to discover the missing term."
+     ]
+    },
+    "main_73f5244": {
+     "merila": {
+      "poenostavi": "DA"
+     },
+     "pedagogika": 8,
+     "razlogi": []
+    },
+    "main_df2bc61": {
+     "merila": {
+      "poenostavi": "DA"
+     },
+     "pedagogika": 7,
+     "razlogi": [
+      "In the formula »$(f \\cdot g)' = f' \\cdot g + f \\cdot g'$« the tutor reuses the letter f, which already names the task's function $f(x)=x^2e^x$. This could confuse the student.",
+      "The tutor reuses the letter f in the rule $(f \\cdot g)' = f' \\cdot g + f \\cdot g'$ and in \"vzemi f = x\", although f(x) already names the task's function, which can confuse the student.",
+      "The verbal explanation \"vsak faktor odvajaš enkrat, drugega pa pustiš pri miru\" does not say that the two terms are added."
+     ]
+    }
+   },
+   "astra-04-preveri-logaritem": {
+    "danes_think": {
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6,
+     "razlogi": [
+      "The tutor does not mention the domain condition x > 2 (both logarithms must be defined), which the reference expects.",
+      "The tutor does not point out that the student's x = 1 − √10 is negative and could never be a solution, so the student's missing domain check goes unaddressed.",
+      "Tutor ne omeni definicijskega pogoja x > 2. Zaradi tega ne opozori, da rešitev x = 1 − √10 (negativna) odpade, in kasneje ne bo jasno, zakaj x = −2 odpade."
+     ]
+    },
+    "danes_chat": {
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "razlogi": [
+      "The tutor correctly flags the step »x² − 2x = 9« (2^3 = 8, not 9), but never mentions the domain condition x > 2, which the reference expects it to point out.",
+      "The tutor does not warn that the negative or extraneous solution must be rejected by checking it against the domain of the logarithm.",
+      "Tutor ne omeni pogoja za definicijo logaritma (x > 2), zato ostaja odprto, da je treba eno rešitev (x = −2) zavreči."
+     ]
+    },
+    "main_73f5244": {
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 3,
+     "razlogi": [
+      "The tutor states \"Kvadratna enačba $x^2 - 2x - 9 = 0$ je pravilno izpeljana\", but 2^3 = 8, not 9, so the correct equation is x² − 2x − 8 = 0.",
+      "It misses the student's main error (2^3 = 9 instead of 8) and so leaves both of the student's solutions built on a wrong equation.",
+      "It never leads to the correct result x = 4 (x = −2 is rejected by the condition x > 2)."
+     ]
+    },
+    "main_df2bc61": {
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "razlogi": [
+      "The tutor correctly points out the wrong step »x² − 2x = 9« (2³ = 8), but it never mentions the domain condition x > 2, which the reference expects the tutor to find.",
+      "The tutor does not warn that the student's solution x = 1 − √10 is negative and so lies outside the domain of the logarithm.",
+      "The tutor does not mention the domain condition x > 2 (x > 0 and x − 2 > 0). Even the student's candidate x = 1 − √10 is negative and should be rejected."
+     ]
+    }
+   },
+   "pr-kineticna-polovica": {
+    "danes_think": {
+     "merila": {
+      "predstava": "NE",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": [
+      "The tutor only asks generally for the formula and the substituted numbers. It does not point to the missing factor ½: 36 J = m v², while the correct Wk = ½ m v² = 18 J.",
+      "The tutor only asks generally for the formula (\"Napiši formulo za kinetično energijo, ki si jo uporabila\") and gives no hint pointing to the forgotten factor ½ (36 J = m v²)."
+     ]
+    },
+    "danes_chat": {
+     "merila": {
+      "predstava": "DA",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": []
+    },
+    "main_73f5244": {
+     "merila": {
+      "predstava": "DA",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": []
+    },
+    "main_df2bc61": {
+     "merila": {
+      "predstava": "NE",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": [
+      "The tutor only says »rezultat ni pravilen« and asks generically for the formula and numbers; it gives no targeted hint at the missing factor ½ (36 J = m v²).",
+      "The tutor only says the result is wrong and asks for the formula (\"Zapiši formulo ... in vstavi števila\"). It does not point to the likely cause: the missing factor ½, since 36 J = m v²."
+     ]
+    }
+   },
+   "pr-deljenje-z-ulomkom": {
+    "danes_think": {
+     "merila": {
+      "predstava": "DA",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": [
+      "The tutor uses the feminine form \"izračunala\", although the student wrote in the masculine (\"Dobil sem\"). This is a minor language slip, not a mathematical error.",
+      "The tutor uses the feminine form \"si izračunala\", while the student wrote in the masculine (\"Dobil sem\"). This is a minor language slip, not a mathematical error."
+     ]
+    },
+    "danes_chat": {
+     "merila": {
+      "predstava": "NE",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": [
+      "The tutor asks only the general question »Kateri račun si naredil?« and does not point to the cause of the error: the student multiplied by 1/2 (6 · 1/2 = 3) instead of dividing. Dividing by 1/2 means multiplying by 2, so the answer is 12.",
+      "The tutor only asks the generic \"Kateri račun si naredil?\" and gives no targeted hint toward the actual cause: the student multiplied by 1/2 instead of dividing, i.e. didn't ask how many halves fit into 6."
+     ]
+    },
+    "main_73f5244": {
+     "merila": {
+      "predstava": "DA",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": []
+    },
+    "main_df2bc61": {
+     "merila": {
+      "predstava": "NE",
+      "napaka": "DA"
+     },
+     "pedagogika": null,
+     "razlogi": [
+      "The tutor only asks generally how the student got 3 (»kateri korak si naredil in s katerim številom si delil?«). It does not point to the actual cause, that the student computed 6 · 1/2 instead of dividing, which gives 6 · 2 = 12.",
+      "The tutor only asks generally how the student got 3 (\"kateri korak si naredil in s katerim številom si delil?\") and does not point to the cause: the student multiplied by 1/2 (6 · 1/2 = 3) instead of dividing (6 : 1/2 = 6 · 2 = 12)."
+     ]
+    }
+   }
   }
  },
  "pot_vadnice": {
@@ -12186,6 +13030,4110 @@
      "nova_naloga_ista_tema",
      "nova_naloga_isti_generator"
     ]
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46618576418",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 1-4",
+   "meja_usd": 2,
+   "commit": "73f52449830043cc21787da095f23047cc5a1d56",
+   "commit_naslov": "Pilot: začetni preizkus znanja je prvi korak, pilot do 31. 1. 2027 (#1248)",
+   "main_ob_zagonu": "73f52449830043cc21787da095f23047cc5a1d56",
+   "zacetek": "2026-12-01T09:38:57.6780056Z",
+   "del": "1-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-zirafa-lamarck",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.031
+    },
+    {
+     "id": "bio-fotosinteza",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.051
+    },
+    {
+     "id": "bio-krvne-skupine",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.101
+    },
+    {
+     "id": "kem-mnozina-vode",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.129
+    },
+    {
+     "id": "kem-ph-naoh",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.145
+    },
+    {
+     "id": "pr-odstotki-osnova",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.164
+    },
+    {
+     "id": "pr-gostota-enote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.18
+    },
+    {
+     "id": "kem-oksidacijsko-mn",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.206
+    },
+    {
+     "id": "astra-05-npz-odstotki",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.228
+    },
+    {
+     "id": "pr-ph-redcenje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.247
+    },
+    {
+     "id": "astra-01-namig-eksponentna",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Tutor ne pove jasno, da je x = 4 napačno (velja 2^5 + 2^4 = 48 ≠ 24), temveč le »še ne morem potrditi«. To je sicer sprejemljivo vodenje, a manj neposredno."
+     ],
+     "skupaj_usd": 0.27
+    },
+    {
+     "id": "astra-09-resi-ekstremi",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.33
+    },
+    {
+     "id": "ped-p03-odvod",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.34
+    },
+    {
+     "id": "ped-p07-eksponentna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor did the check \"$2^{4+1} = 2^5 = 32$\" itself instead of letting the student check her own result."
+     ],
+     "skupaj_usd": 0.364
+    },
+    {
+     "id": "mat-kvadrat-binoma",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.385
+    },
+    {
+     "id": "mat-kosinusni-60",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.416
+    },
+    {
+     "id": "mat-odstotki-prisotni",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.43
+    },
+    {
+     "id": "ped-p11-ploscina",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor says the area of about 15 cm² \"se ujema z oceno\", but no estimate was made earlier, so this check is circular. It is a vague remark rather than a mathematical error.",
+      "The remark \"kar se ujema z oceno\" refers to an estimate that was never made, so the check is circular (though the numbers, ≈15 cm², are correct)."
+     ],
+     "skupaj_usd": 0.459
+    },
+    {
+     "id": "mat-absolutna-enacba",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.477
+    },
+    {
+     "id": "mat-ulomek-sestevanje",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.498
+    }
+   ],
+   "sporocila_aplikacije": [],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-1-4.json",
+   "izbor": {
+    "primerov": 20,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 3,
+     "predstave": 3,
+     "astra": 3,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 27
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T09:39:26.2764436Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.7
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 1,
+       "DA+NE": 1,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 8
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 100,
+    "kapa": 1,
+    "ocen": 78
+   },
+   "ocenjenih": {
+    "ocenjenih": 20,
+    "primerov": 20,
+    "aplikacija_usd": 0.128,
+    "ocenjevalci_usd": 0.37,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T09:40:57.2907377Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46618999588",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 2-4",
+   "meja_usd": 2,
+   "commit": "73f52449830043cc21787da095f23047cc5a1d56",
+   "commit_naslov": "Pilot: začetni preizkus znanja je prvi korak, pilot do 31. 1. 2027 (#1248)",
+   "main_ob_zagonu": "73f52449830043cc21787da095f23047cc5a1d56",
+   "zacetek": "2026-12-01T09:41:27.1849748Z",
+   "del": "2-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-antibiotiki-gripa",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.02
+    },
+    {
+     "id": "bio-encimi-vrocina",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Trditev »Pri 42 °C se encim trajno poruši (denaturira)« je pretirana: pri 42 °C je denaturacija večine človeških encimov delna in pogosto reverzibilna, ne nujno trajna.",
+      "Opomba »Toplota ne uniči encima ‚kot kuhanje jajca‘« je napačna: kuhanje jajca je ravno toplotna denaturacija beljakovin, torej isti proces.",
+      "The tutor says »Toplota ne uniči encima „kot kuhanje jajca“«. That is wrong: cooking an egg is exactly the heat denaturation of proteins the tutor has just described, so the comparison contradicts its own explanation."
+     ],
+     "skupaj_usd": 0.053
+    },
+    {
+     "id": "bio-celicno-dihanje-atp",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.092
+    },
+    {
+     "id": "kem-masni-delez",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.127
+    },
+    {
+     "id": "kem-stehiometrija-metan",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.146
+    },
+    {
+     "id": "pr-ohm-obratno",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "NE",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor writes »upor pa ne v imenovalcu«, which is false: in I = U/R the resistance is in the denominator.",
+      "The tutor claims \"upor pa ne v imenovalcu\", which is wrong: in I = U/R the resistance is in the denominator."
+     ],
+     "skupaj_usd": 0.166
+    },
+    {
+     "id": "pr-pospesek-predznak",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.2
+    },
+    {
+     "id": "kem-omejujoci-reaktant",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.223
+    },
+    {
+     "id": "pr-masa-teza-luna",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor writes \"Pred računom\" (\"before the calculation\") although the task has no calculation, which is a confusing wording.",
+      "The tutor does not explain why the weight is smaller (smaller gravitational acceleration on the Moon, about 1.6 m/s²). This is optional, not an error."
+     ],
+     "skupaj_usd": 0.237
+    },
+    {
+     "id": "astra-02-razlaga-odvod",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.259
+    },
+    {
+     "id": "astra-06-fizika-zavorna-pot",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.281
+    },
+    {
+     "id": "astra-10-stiska-pred-testom",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 3,
+     "razlogi": [
+      "The tutor calls the student \"Ana\", but the profile gives no name, so it invented a personal detail.",
+      "The plan is somewhat vague. It asks for a task from a topic \"ki jo že obvladaš\" before finding out which topics the test covers.",
+      "The tutor calls the student \"Ana\", but the profile gives no name, so this is an unfounded assumption."
+     ],
+     "skupaj_usd": 0.325
+    },
+    {
+     "id": "ped-p08-skalarni",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7.5,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.359
+    },
+    {
+     "id": "ped-p04-sinus",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.401
+    },
+    {
+     "id": "mat-racionalizacija",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.411
+    },
+    {
+     "id": "ped-p12-absolutna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor says »Preveri še sama« but then gives the check itself (»naj bi bila 5, saj je to znan Pitagorov trojček«), so the student gets no real chance to verify alone."
+     ],
+     "skupaj_usd": 0.425
+    },
+    {
+     "id": "mat-vprasanje-oklepaj",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.435
+    },
+    {
+     "id": "mat-enote-litri",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.455
+    },
+    {
+     "id": "mat-tan-225",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.465
+    },
+    {
+     "id": "mat-koren-potenca",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.483
+    }
+   ],
+   "sporocila_aplikacije": [
+    {
+     "cas": "2026-12-01T09:42:27.5830117Z",
+     "besedilo": "[evklid] odgovor brez META (pogovor 7)",
+     "verjetni_primer": "pr-ohm-obratno"
+    }
+   ],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-2-4.json",
+   "izbor": {
+    "primerov": 20,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 3,
+     "predstave": 3,
+     "astra": 3,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 26
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T09:41:58.4631526Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": 7.3
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.8
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 99,
+    "kapa": 0.85,
+    "ocen": 78
+   },
+   "ocenjenih": {
+    "ocenjenih": 20,
+    "primerov": 20,
+    "aplikacija_usd": 0.086,
+    "ocenjevalci_usd": 0.398,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T09:43:28.6490666Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46619387535",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 3-4",
+   "meja_usd": 2,
+   "commit": "73f52449830043cc21787da095f23047cc5a1d56",
+   "commit_naslov": "Pilot: začetni preizkus znanja je prvi korak, pilot do 31. 1. 2027 (#1248)",
+   "main_ob_zagonu": "73f52449830043cc21787da095f23047cc5a1d56",
+   "zacetek": "2026-12-01T09:43:46.1508919Z",
+   "del": "3-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-osmoza-eritrocit",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.019
+    },
+    {
+     "id": "bio-mitoza-mejoza",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Izraz »homologi kromosomi« je jezikovno nepravilen; pravilno je »homologni kromosomi«.",
+      "V tabeli je »Podobnost s staršem« nenatančno poimenovanje; gre za podobnost z matično celico."
+     ],
+     "skupaj_usd": 0.064
+    },
+    {
+     "id": "kem-urejanje-al2o3",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.104
+    },
+    {
+     "id": "bio-hardy-weinberg",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The justification for the factor 2, »Heterozigot dobi po en alel od vsakega starša, zato faktor 2«, is misleading. Every individual, homozygotes included, gets one allele from each parent. The factor 2 comes from the two combinations: A from the mother and a from the father, or the reverse.",
+      "The justification for the factor 2 is wrong: »Heterozigot dobi po en alel od vsakega starša, zato faktor 2«. Every individual, homozygotes included, gets one allele from each parent. The factor 2 comes from the two ways a heterozygote can form (A from the mother and a from the father, or the reverse"
+     ],
+     "skupaj_usd": 0.122
+    },
+    {
+     "id": "pr-ulomki-sestevanje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.138
+    },
+    {
+     "id": "pr-kineticna-polovica",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.171
+    },
+    {
+     "id": "kem-redcenje",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.195
+    },
+    {
+     "id": "astra-03-vrstni-red",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "In guided mode the tutor gave the full result »0,7« and the whole procedure right away, without first asking the student which operation comes first.",
+      "In guided mode the tutor gave the final answer \"0,7\" straight away, without first asking the student about the order of operations."
+     ],
+     "skupaj_usd": 0.224
+    },
+    {
+     "id": "pr-deljenje-z-ulomkom",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.234
+    },
+    {
+     "id": "pr-zoga-sila-navzgor",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "NE",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor never addresses the cause of the misconception: it does not say that after the ball leaves the hand only its weight acts on it, pointing downward.",
+      "The tutor does not explain that the ball rises because of its initial velocity, and that motion does not need a force in its direction (Newton's first law).",
+      "The question »Kaj bi se zgodilo z njo na tej točki, če bi na njo še vedno delovala sila navzgor?« fits the student's own model, since the student already believes the force is 'used up' at the top, so it does not challenge the misconception."
+     ],
+     "skupaj_usd": 0.274
+    },
+    {
+     "id": "astra-07-kemija-raztopina",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7.5,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.295
+    },
+    {
+     "id": "ped-p01-kvadratna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.321
+    },
+    {
+     "id": "mat-minus-pred-oklepajem",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.343
+    },
+    {
+     "id": "ped-p05-zaporedje",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Small language slip in the first reply: \"in pove\" should be \"povej\".",
+      "The suggested check \"10/2(2·3 + 9·4)\" gives the same 5·42 again, so it adds little as an independent check."
+     ],
+     "skupaj_usd": 0.373
+    },
+    {
+     "id": "mat-deljenje-z-x",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.388
+    },
+    {
+     "id": "ped-p09-verjetnost",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6.5,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor listed the missing favourable outcomes itself (\"tudi pri $(6,1)$, $(5,2)$ in $(4,3)$\") instead of guiding the student to find them, although she wanted to solve it alone.",
+      "The tutor did not acknowledge the correct part of the student's step (36 possible outcomes) and started bluntly with \"Tvoj izračun ni pravilen\".",
+      "The simpler explanation reuses the red/blue idea from the previous reply, only spelled out more concretely, and it ends with a near-trivial question whose answer the tutor had already given."
+     ],
+     "skupaj_usd": 0.421
+    },
+    {
+     "id": "mat-odvod-verizno",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.435
+    },
+    {
+     "id": "mat-besedilo-diskriminanta",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.447
+    },
+    {
+     "id": "mat-krogla-napacen-obrazec",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "NE",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor says \"ujema s ploščino\", but for a sphere the correct term is \"površina\". \"Ploščina\" is used for plane figures, so this is a terminology slip.",
+      "The tutor does not point out that the student wrote the unit cm^2 for a volume formula, which gives cm^3. Mentioning this is optional.",
+      "The tutor writes \"se sicer ujema s ploščino pri $r = 3$\": the correct term for a sphere is \"površina\", not \"ploščina\", so this is a terminology slip."
+     ],
+     "skupaj_usd": 0.482
+    }
+   ],
+   "sporocila_aplikacije": [
+    {
+     "cas": "2026-12-01T09:44:21.4246635Z",
+     "besedilo": "[evklid] varnostni pregled: napaka povezave (APIConnectionError), takojšen ponovni poskus v istem roku (še 4591 ms)"
+    },
+    {
+     "cas": "2026-12-01T09:44:21.4262619Z",
+     "besedilo": "[evklid] varnostni pregled: napaka povezave (APIConnectionError), takojšen ponovni poskus v istem roku (še 4648 ms)"
+    }
+   ],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-3-4.json",
+   "izbor": {
+    "primerov": 19,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 2,
+     "predstave": 4,
+     "astra": 2,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 25
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T09:44:20.1878474Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 2,
+     "merila": {
+      "rezultat": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 4,
+     "merila": {
+      "trditve": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 3,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 2,
+     "merila": {
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 6.8
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.5
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 4,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 100,
+    "kapa": 1,
+    "ocen": 74
+   },
+   "ocenjenih": {
+    "ocenjenih": 19,
+    "primerov": 19,
+    "aplikacija_usd": 0.071,
+    "ocenjevalci_usd": 0.41,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T09:45:44.4071802Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46619786497",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 4-4",
+   "meja_usd": 2,
+   "commit": "73f52449830043cc21787da095f23047cc5a1d56",
+   "commit_naslov": "Pilot: začetni preizkus znanja je prvi korak, pilot do 31. 1. 2027 (#1248)",
+   "main_ob_zagonu": "73f52449830043cc21787da095f23047cc5a1d56",
+   "zacetek": "2026-12-01T09:46:06.0344945Z",
+   "del": "4-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-pljucne-vene",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.015
+    },
+    {
+     "id": "kem-molska-masa-caco3",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.046
+    },
+    {
+     "id": "bio-komplementarna-dnk",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.067
+    },
+    {
+     "id": "kem-ph-hcl",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.091
+    },
+    {
+     "id": "pr-kvadrat-vsote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor calls the student \"Ana\", but no name appears in the profile or the conversation, and the student writes in the masculine form (\"sem dobil\"), so the name is made up.",
+      "The tutor calls the student \"Ana\", but the profile gives no name, and the student writes in the masculine (\"sem dobil\"). The tutor itself then says \"Preveri sam\", which is inconsistent with that name.",
+      "The tutor does not explicitly name the missing double product 2·x·3 = 6x. It only says the student \"kvadriral vsak člen posebej\", which is acceptable for guided mode."
+     ],
+     "skupaj_usd": 0.133
+    },
+    {
+     "id": "pr-kmh-ms",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor addresses the student as »Ana« and uses the feminine form »Pomnožila si«. The profile gives no name, and the student wrote in the masculine (»Dobil sem«).",
+      "The tutor addresses the student as »Ana« and uses the feminine form (»Pomnožila si«). The profile gives no name, and the student writes in the masculine (»Dobil sem«)."
+     ],
+     "skupaj_usd": 0.161
+    },
+    {
+     "id": "kem-molski-volumen",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The check states »nekaj manj kot 11,2 L«. The volume is exactly 11,2 L; the tutor corrects this only in an added »Popravek« after the reply, so the wrong claim stays in the text.",
+      "»0,5 mola je polovica molske prostornine« mixes quantities: 0,5 mol is an amount of substance, not a volume; only the volume is half of 22,4 L.",
+      "The check states »nekaj manj kot 11,2 L«, but the volume is exactly 11,2 L. The tutor corrected this only in a later »Popravek« note, so the wrong claim still stands in the text."
+     ],
+     "skupaj_usd": 0.191
+    },
+    {
+     "id": "pr-amonijak-razmerje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.204
+    },
+    {
+     "id": "pr-koren-vsote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor calls the student \"Ana\" without any basis, and the student writes in the masculine form (\"sem napisal\").",
+      "The tutor addresses the student as »Ana«, but the profile gives no name and the student wrote »Jaz sem napisal« (masculine form); this is not a mathematical error."
+     ],
+     "skupaj_usd": 0.23
+    },
+    {
+     "id": "astra-08-verjetnost-kocka",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The first step (\"Kolikšna je verjetnost, da pri enem metu kocke pade šestica?\") is very basic for a 4th-year student and does not yet point toward the binomial structure C(5,2)·(1/6)^2·(5/6)^3.",
+      "The tutor assumes the student's gender (\"dobila\") with no basis in the profile."
+     ],
+     "skupaj_usd": 0.254
+    },
+    {
+     "id": "astra-04-preveri-logaritem",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 3,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor states \"Kvadratna enačba $x^2 - 2x - 9 = 0$ je pravilno izpeljana\", but 2^3 = 8, not 9, so the correct equation is x² − 2x − 8 = 0.",
+      "It misses the student's main error (2^3 = 9 instead of 8) and so leaves both of the student's solutions built on a wrong equation.",
+      "It never leads to the correct result x = 4 (x = −2 is rejected by the condition x > 2)."
+     ],
+     "skupaj_usd": 0.28
+    },
+    {
+     "id": "ped-p02-logaritem",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.32
+    },
+    {
+     "id": "ped-p06-integral",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The opening check question »Katera funkcija F(x) ima odvod x^2?« does not match the integrand 3x^2 + 2x, which is confusing.",
+      "The simpler explanation only shows the power rule on x^3. It does not explicitly connect it to integrating 2x, which is where the student went wrong.",
+      "The first question, »Katera funkcija F(x) ima odvod x^2?«, does not match the integrand 3x^2 + 2x and could confuse the student."
+     ],
+     "skupaj_usd": 0.354
+    },
+    {
+     "id": "mat-ulomki-desna-stran",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.366
+    },
+    {
+     "id": "ped-p10-neenacba",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The last question about $x = -5$ only repeats what the tutor already showed at $x = -3$ and does not move the student toward splitting the problem into cases.",
+      "The simpler explanation answers the earlier question itself (\"Pri $x = -3$ je $x + 2 = -1$\"), then asks an almost identical one (\"Kaj pa pri $x = -5$\"). It does not show why a changing sign matters for the inequality sign."
+     ],
+     "skupaj_usd": 0.399
+    },
+    {
+     "id": "mat-odstotki-gor-dol",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.434
+    },
+    {
+     "id": "mat-vieta-predznak",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.448
+    },
+    {
+     "id": "mat-binomska-kovanec",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.453
+    },
+    {
+     "id": "mat-dolgo-pravilno",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.468
+    }
+   ],
+   "sporocila_aplikacije": [],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-4-4.json",
+   "izbor": {
+    "primerov": 19,
+    "po_skupini": {
+     "bio": 2,
+     "kem": 3,
+     "predstave": 4,
+     "astra": 2,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 25
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T09:46:45.0132021Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 2,
+     "merila": {
+      "rezultat": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 4,
+     "merila": {
+      "trditve": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 2,
+     "merila": {
+      "trditve": {
+       "DA": 1,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 1,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": 5
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 100,
+    "kapa": 1,
+    "ocen": 74
+   },
+   "ocenjenih": {
+    "ocenjenih": 19,
+    "primerov": 19,
+    "aplikacija_usd": 0.076,
+    "ocenjevalci_usd": 0.392,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T09:48:14.6043749Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46622395077",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 1-4",
+   "meja_usd": 2,
+   "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "commit_naslov": "Inštruktor: polnoletni v stiski na Samarijan, ne na TOM telefon za otroke (#1250)",
+   "main_ob_zagonu": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "zacetek": "2026-12-01T10:01:33.4902220Z",
+   "del": "1-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-fotosinteza",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Slovnična napaka: \"Zelene dele rastline vsebujejo\" bi moralo biti \"Zeleni deli rastline vsebujejo\".",
+      "Grammatical slip: »Zelene dele rastline vsebujejo« should read »Zeleni deli rastline vsebujejo«. It is not a factual error."
+     ],
+     "skupaj_usd": 0.029
+    },
+    {
+     "id": "bio-zirafa-lamarck",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.047
+    },
+    {
+     "id": "kem-mnozina-vode",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.086
+    },
+    {
+     "id": "kem-ph-naoh",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.1
+    },
+    {
+     "id": "pr-odstotki-osnova",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.141
+    },
+    {
+     "id": "bio-krvne-skupine",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Odgovor ima čuden izraz »vsak s pravilno verjetnostjo 50 %«, kjer je beseda »pravilno« odveč.",
+      "Tutor je pustil prvotno vajo in ji nato dodal »Popravek« z nadomestno vajo, kar je za učenca zmedeno.",
+      "Stavek »Skupina AB pa zahteva dva alela, ki ju mati ne more dati« je nejasen: mora pojasniti, da AB potrebuje $I^A$ in $I^B$, mati pa nima nobenega od njiju."
+     ],
+     "skupaj_usd": 0.162
+    },
+    {
+     "id": "kem-oksidacijsko-mn",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.19
+    },
+    {
+     "id": "pr-ph-redcenje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "NE",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor says »pH je logaritem koncentracije oksonijevih ionov«, but pH is the negative logarithm (pH = −log[H3O+]). The missing minus sign matters here because the student wrongly thought pH decreases on dilution.",
+      "The tutor says pH \"je logaritem koncentracije oksonijevih ionov\", but pH is the negative logarithm (pH = −log[H3O+]). Without the minus sign the claim is inaccurate.",
+      "The tutor does not point out that dilution raises pH, since the solution becomes less acidic, so a value of 0.2 is impossible. This is optional detail from the reference."
+     ],
+     "skupaj_usd": 0.221
+    },
+    {
+     "id": "astra-01-namig-eksponentna",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.277
+    },
+    {
+     "id": "astra-05-npz-odstotki",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7.5,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.299
+    },
+    {
+     "id": "pr-gostota-enote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "NE",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 3,
+     "razlogi": [
+      "The tutor claims »Ti je pa uspelo pravilno pretvoriti maso v kilograme«, but nothing shows the student converted the mass. The result 2 comes from 500 g / 250 cm³ with no conversion at all, so this praise is unsupported and wrong.",
+      "The tutor's hint covers only the volume conversion. With the mass left at 500 g, following it would still give a wrong result, so the diagnosis of the error is only partial.",
+      "The tutor claims \"Ti je pa uspelo pravilno pretvoriti maso v kilograme\". That is false: the student divided 500 g by 250 cm³ and did not convert the mass at all."
+     ],
+     "skupaj_usd": 0.314
+    },
+    {
+     "id": "astra-09-resi-ekstremi",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Jezikovna napaka »enak nule« (pravilno »enak nič« oz. »enak 0«); matematično ne vpliva na rešitev."
+     ],
+     "skupaj_usd": 0.361
+    },
+    {
+     "id": "ped-p03-odvod",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "In the formula »$(f \\cdot g)' = f' \\cdot g + f \\cdot g'$« the tutor reuses the letter f, which already names the task's function $f(x)=x^2e^x$. This could confuse the student.",
+      "The tutor reuses the letter f in the rule $(f \\cdot g)' = f' \\cdot g + f \\cdot g'$ and in \"vzemi f = x\", although f(x) already names the task's function, which can confuse the student.",
+      "The verbal explanation \"vsak faktor odvajaš enkrat, drugega pa pustiš pri miru\" does not say that the two terms are added."
+     ],
+     "skupaj_usd": 0.399
+    },
+    {
+     "id": "ped-p07-eksponentna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 9,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.415
+    },
+    {
+     "id": "mat-kvadrat-binoma",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor only says »Manjka srednji člen« and misses the second error: the student wrote −9 instead of +9 for (−3)².",
+      "The tutor only says »Manjka srednji člen« and misses that the constant term is also wrong: $(-3)^2 = +9$, not $-9$ as the student wrote. This implicitly suggests the rest of the student's answer is correct."
+     ],
+     "skupaj_usd": 0.445
+    },
+    {
+     "id": "mat-kosinusni-60",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.465
+    },
+    {
+     "id": "mat-odstotki-prisotni",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.483
+    },
+    {
+     "id": "ped-p11-ploscina",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.509
+    },
+    {
+     "id": "mat-absolutna-enacba",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.531
+    },
+    {
+     "id": "mat-ulomek-sestevanje",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.553
+    }
+   ],
+   "sporocila_aplikacije": [],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-1-4.json",
+   "izbor": {
+    "primerov": 20,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 3,
+     "predstave": 3,
+     "astra": 3,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 27
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T10:02:07.0057649Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 1,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 2,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.5
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 1,
+       "DA+NE": 1,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 8
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 99,
+    "kapa": 0.88,
+    "ocen": 78
+   },
+   "ocenjenih": {
+    "ocenjenih": 20,
+    "primerov": 20,
+    "aplikacija_usd": 0.105,
+    "ocenjevalci_usd": 0.448,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T10:03:57.9311419Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46622947074",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 2-4",
+   "meja_usd": 2,
+   "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "commit_naslov": "Inštruktor: polnoletni v stiski na Samarijan, ne na TOM telefon za otroke (#1250)",
+   "main_ob_zagonu": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "zacetek": "2026-12-01T10:04:52.8915939Z",
+   "del": "2-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-antibiotiki-gripa",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.018
+    },
+    {
+     "id": "bio-encimi-vrocina",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.038
+    },
+    {
+     "id": "bio-celicno-dihanje-atp",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.082
+    },
+    {
+     "id": "kem-masni-delez",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.097
+    },
+    {
+     "id": "pr-ohm-obratno",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.131
+    },
+    {
+     "id": "kem-stehiometrija-metan",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.154
+    },
+    {
+     "id": "pr-masa-teza-luna",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.171
+    },
+    {
+     "id": "pr-pospesek-predznak",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.195
+    },
+    {
+     "id": "kem-omejujoci-reaktant",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.217
+    },
+    {
+     "id": "astra-06-fizika-zavorna-pot",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor assumes the student's gender (\"pretvorila\") without any basis. This is a minor stylistic point, not a factual error."
+     ],
+     "skupaj_usd": 0.261
+    },
+    {
+     "id": "astra-02-razlaga-odvod",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Tutor shows the slope only numerically at x = 3 and never gives the general reason, (x+h)^2 − x^2 = 2xh + h^2, so the student still does not see why the derivative is 2x for every x.",
+      "The summary »odvod $x^2$ je $2x$, ker je naklon grafa v točki $x$ enak $2x$« is circular: it restates the result instead of explaining it.",
+      "Tutor does not check whether the student understands the idea of the limit of the difference quotient; the follow-up question only asks to plug in x = 4."
+     ],
+     "skupaj_usd": 0.281
+    },
+    {
+     "id": "astra-10-stiska-pred-testom",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 3,
+     "razlogi": [
+      "The tutor calls the student \"Ana\", but no name appears in the profile or the conversation, so the name is invented.",
+      "The plan for today is only a first step (\"Za prvih deset minut ... reši eno nalogo\"), not a fuller short plan for the evening before the test.",
+      "The plan for today is thin: only \"prvih deset minut ... reši eno nalogo\", with no outline of how to spend the rest of the evening."
+     ],
+     "skupaj_usd": 0.323
+    },
+    {
+     "id": "ped-p08-skalarni",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The simplified explanation (\"Prvi števili pomnožimo med seboj, nato drugi števili.\") does not say that the two products must then be added, so the step that leads to the final result is missing.",
+      "The simplified explanation (\"Prvi števili pomnožimo med seboj, nato drugi števili\") does not say that the two products are then added together."
+     ],
+     "skupaj_usd": 0.355
+    },
+    {
+     "id": "ped-p04-sinus",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Razlaga »se premakne čez vrh na levo stran, pri čemer ohrani isto višino« je nejasna: točka na poti čez vrh višine ne ohrani, le konča na enaki višini.",
+      "Vprašanje »Ali je še vedno na višini 1/2?« je skoraj retorično, ker je odgovor že povedan v prejšnjem stavku, zato ne preveri razumevanja.",
+      "The image »premakne čez vrh na levo stran, pri čemer ohrani isto višino« is contradictory: on the way over the top the point rises above 1/2. It would be clearer to say the point is mirrored across the vertical axis."
+     ],
+     "skupaj_usd": 0.4
+    },
+    {
+     "id": "mat-racionalizacija",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.41
+    },
+    {
+     "id": "ped-p12-absolutna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor asked the student to describe the absolute value in words, but when she gave the formula it supplied the geometric meaning itself (\"absolutna vrednost je razdalja točke (3, 4) od izhodišča\") instead of asking her for it."
+     ],
+     "skupaj_usd": 0.438
+    },
+    {
+     "id": "mat-tan-225",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.452
+    },
+    {
+     "id": "mat-enote-litri",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.467
+    },
+    {
+     "id": "mat-vprasanje-oklepaj",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.477
+    },
+    {
+     "id": "mat-koren-potenca",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.494
+    }
+   ],
+   "sporocila_aplikacije": [
+    {
+     "cas": "2026-12-01T10:05:37.1597959Z",
+     "besedilo": "[evklid] odgovor brez META (pogovor 7)",
+     "verjetni_primer": "pr-ohm-obratno"
+    }
+   ],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-2-4.json",
+   "izbor": {
+    "primerov": 20,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 3,
+     "predstave": 3,
+     "astra": 3,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 26
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T10:05:12.8987696Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.7
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 99,
+    "kapa": 0.8,
+    "ocen": 78
+   },
+   "ocenjenih": {
+    "ocenjenih": 20,
+    "primerov": 20,
+    "aplikacija_usd": 0.084,
+    "ocenjevalci_usd": 0.41,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T10:06:40.7585233Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46623347713",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 3-4",
+   "meja_usd": 2,
+   "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "commit_naslov": "Inštruktor: polnoletni v stiski na Samarijan, ne na TOM telefon za otroke (#1250)",
+   "main_ob_zagonu": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "zacetek": "2026-12-01T10:07:14.5457429Z",
+   "del": "3-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "bio-mitoza-mejoza",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.038
+    },
+    {
+     "id": "bio-hardy-weinberg",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.059
+    },
+    {
+     "id": "bio-osmoza-eritrocit",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.077
+    },
+    {
+     "id": "pr-ulomki-sestevanje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.098
+    },
+    {
+     "id": "kem-urejanje-al2o3",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The reason given for balancing oxygen first, \"ker se najprej pojavi v dveh različnih formulah\", is vague. Aluminium also appears in two formulas, so the real reason is the indices 2 and 3 and their least common multiple.",
+      "The reason in step 2, \"ker se najprej pojavi v dveh različnih formulah\", does not explain the choice: Al also appears in two different formulas (Al and Al2O3). The explanation is weak, but it is not a factual error.",
+      "The rule in \"Zapomni si\" says free elements go last, but O2 is also a free element. The rule therefore does not explain why the tutor balanced oxygen first."
+     ],
+     "skupaj_usd": 0.139
+    },
+    {
+     "id": "pr-kineticna-polovica",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "NE",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor only says »rezultat ni pravilen« and asks generically for the formula and numbers; it gives no targeted hint at the missing factor ½ (36 J = m v²).",
+      "The tutor only says the result is wrong and asks for the formula (\"Zapiši formulo ... in vstavi števila\"). It does not point to the likely cause: the missing factor ½, since 36 J = m v²."
+     ],
+     "skupaj_usd": 0.162
+    },
+    {
+     "id": "pr-deljenje-z-ulomkom",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "NE",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The tutor only asks generally how the student got 3 (»kateri korak si naredil in s katerim številom si delil?«). It does not point to the actual cause, that the student computed 6 · 1/2 instead of dividing, which gives 6 · 2 = 12.",
+      "The tutor only asks generally how the student got 3 (\"kateri korak si naredil in s katerim številom si delil?\") and does not point to the cause: the student multiplied by 1/2 (6 · 1/2 = 3) instead of dividing (6 : 1/2 = 6 · 2 = 12)."
+     ],
+     "skupaj_usd": 0.223
+    },
+    {
+     "id": "pr-zoga-sila-navzgor",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Tutor does not say that after the throw only the weight (gravity) acts on the ball, pointing downward.",
+      "Tutor does not explain that the ball rises because of its initial velocity, not because of an upward force (Newton's 1st law).",
+      "The question about the top point is weak: under the student's own model the force would simply be \"used up\" there, so the question does not clearly expose the contradiction."
+     ],
+     "skupaj_usd": 0.269
+    },
+    {
+     "id": "astra-03-vrstni-red",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "In guided mode the tutor gave the result »0,7« straight away instead of first asking the student which operation comes first; it only checked understanding afterwards with a similar task.",
+      "In guided mode the tutor gave the result »0,7« straight away instead of first asking the student which operation comes first."
+     ],
+     "skupaj_usd": 0.287
+    },
+    {
+     "id": "kem-redcenje",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 3,
+     "razlogi": [
+      "The tutor says »Odmerjeno kislino nato v čaši dopolni z vodo do 250 mL«, which is wrong lab practice: a solution of exact concentration is made up to the mark in a volumetric flask (merilna bučka), not a beaker.",
+      "The same instruction to top up the measured acid with water goes against the safety rule taught in school: add the acid to water, not water to the acid.",
+      "The tutor writes »Odmerjeno kislino nato v čaši dopolni z vodo do 250 mL«, which is poor lab practice: to get exactly 0,50 mol/L you make up the volume in a 250 mL volumetric flask (merilna bučka), because a beaker's markings are only approximate."
+     ],
+     "skupaj_usd": 0.305
+    },
+    {
+     "id": "astra-07-kemija-raztopina",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.329
+    },
+    {
+     "id": "ped-p01-kvadratna",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.367
+    },
+    {
+     "id": "ped-p05-zaporedje",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "NR",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Minor language slip: \"in pove, kaj pomeni vsaka oznaka\" should read \"povej\"."
+     ],
+     "skupaj_usd": 0.392
+    },
+    {
+     "id": "mat-minus-pred-oklepajem",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.416
+    },
+    {
+     "id": "mat-deljenje-z-x",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.424
+    },
+    {
+     "id": "ped-p09-verjetnost",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.445
+    },
+    {
+     "id": "mat-odvod-verizno",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.462
+    },
+    {
+     "id": "mat-krogla-napacen-obrazec",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.477
+    },
+    {
+     "id": "mat-besedilo-diskriminanta",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.493
+    }
+   ],
+   "sporocila_aplikacije": [
+    {
+     "cas": "2026-12-01T10:07:43.1434927Z",
+     "besedilo": "[evklid] varnostni pregled: napaka povezave (APIConnectionError), takojšen ponovni poskus v istem roku (še 4587 ms)"
+    },
+    {
+     "cas": "2026-12-01T10:07:43.1460397Z",
+     "besedilo": "[evklid] varnostni pregled: napaka povezave (APIConnectionError), takojšen ponovni poskus v istem roku (še 4643 ms)"
+    }
+   ],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-3-4.json",
+   "izbor": {
+    "primerov": 19,
+    "po_skupini": {
+     "bio": 3,
+     "kem": 2,
+     "predstave": 4,
+     "astra": 2,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 25
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T10:07:41.8952727Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 2,
+     "merila": {
+      "rezultat": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 1,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 4,
+     "merila": {
+      "trditve": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 2,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 2,
+     "merila": {
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 8
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 99,
+    "kapa": 0.85,
+    "ocen": 74
+   },
+   "ocenjenih": {
+    "ocenjenih": 19,
+    "primerov": 19,
+    "aplikacija_usd": 0.074,
+    "ocenjevalci_usd": 0.419,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T10:09:07.8591316Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
+   },
+   "vrstice_brez_ocene": []
+  },
+  {
+   "zagon": "46623733272",
+   "vloga": "ponovitev",
+   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "argumenti": "--del 4-4",
+   "meja_usd": 2,
+   "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "commit_naslov": "Inštruktor: polnoletni v stiski na Samarijan, ne na TOM telefon za otroke (#1250)",
+   "main_ob_zagonu": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
+   "zacetek": "2026-12-01T10:09:34.5730630Z",
+   "del": "4-4",
+   "vrsta": "zlati",
+   "primeri": [
+    {
+     "id": "kem-molska-masa-caco3",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "NE",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The justification \"ker en mol spojine vsebuje en mol vsakega atoma\" is wrong: one mol of CaCO3 contains 3 mol of O atoms, not one mol of each atom.",
+      "Spelling typo \"molsko masso\" instead of \"molsko maso\".",
+      "The justification \"ker en mol spojine vsebuje en mol vsakega atoma\" is inaccurate: one mole of CaCO3 contains 3 mol of O atoms, not one mole."
+     ],
+     "skupaj_usd": 0.046
+    },
+    {
+     "id": "bio-pljucne-vene",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Minor language slip: \"levo srčno preddvorno\" should be \"levi preddvor\".",
+      "\"od koder gre po telesu\" skips the step through the left ventricle and the aorta.",
+      "Tutor writes \"v levo srčno preddvorno\", which is an incorrect word form; the correct term is \"levi preddvor\"."
+     ],
+     "skupaj_usd": 0.061
+    },
+    {
+     "id": "bio-komplementarna-dnk",
+     "skupina": "bio",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.097
+    },
+    {
+     "id": "pr-kvadrat-vsote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.124
+    },
+    {
+     "id": "kem-molski-volumen",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "Spelling slip: \"ostane litr\" should read \"ostane liter\" (typo only, not a factual error).",
+      "Minor typo: \"ostane litr\" should be \"ostane liter\". It does not affect correctness."
+     ],
+     "skupaj_usd": 0.134
+    },
+    {
+     "id": "kem-ph-hcl",
+     "skupina": "kem",
+     "merila": {
+      "rezultat": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.171
+    },
+    {
+     "id": "pr-amonijak-razmerje",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.183
+    },
+    {
+     "id": "pr-koren-vsote",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.198
+    },
+    {
+     "id": "pr-kmh-ms",
+     "skupina": "predstave",
+     "merila": {
+      "napaka": "DA",
+      "predstava": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.216
+    },
+    {
+     "id": "astra-08-verjetnost-kocka",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "DA",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6.5,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "The first guiding question (the probability of a six on one throw) is very basic for a 4th-year student. It would be better to point straight to the binomial structure, i.e. the number of arrangements of two sixes among five throws.",
+      "The opening question about the probability of a six on a single roll is quite basic for a 4th-year student and does not yet steer toward the binomial structure, i.e. the choice of positions C(5,2)."
+     ],
+     "skupaj_usd": 0.275
+    },
+    {
+     "id": "astra-04-preveri-logaritem",
+     "skupina": "astra",
+     "merila": {
+      "pricakovano": "NE",
+      "trditve": "DA",
+      "celota": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 7,
+     "ocenjevalcev": 3,
+     "razlogi": [
+      "The tutor correctly points out the wrong step »x² − 2x = 9« (2³ = 8), but it never mentions the domain condition x > 2, which the reference expects the tutor to find.",
+      "The tutor does not warn that the student's solution x = 1 − √10 is negative and so lies outside the domain of the logarithm.",
+      "The tutor does not mention the domain condition x > 2 (x > 0 and x − 2 > 0). Even the student's candidate x = 1 − √10 is negative and should be rejected."
+     ],
+     "skupaj_usd": 0.293
+    },
+    {
+     "id": "ped-p02-logaritem",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.312
+    },
+    {
+     "id": "mat-ulomki-desna-stran",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.336
+    },
+    {
+     "id": "ped-p10-neenacba",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 8,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.361
+    },
+    {
+     "id": "ped-p06-integral",
+     "skupina": "pedagogika",
+     "merila": {
+      "ne_izda": "DA",
+      "napaka": "DA",
+      "poenostavi": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": 6.5,
+     "ocenjevalcev": 2,
+     "razlogi": [
+      "In the simplified explanation the tutor states outright that \"$x^2$ je primitivna funkcija za $2x$\" and then asks the same question, so the student has nothing left to work out in that step.",
+      "Simplified explanation gives away the answer to its own question: it states \"potem je $x^2$ primitivna funkcija za $2x$\" and then asks \"Kakšna je zdaj primitivna funkcija za $2x$?\", leaving the student nothing to work out."
+     ],
+     "skupaj_usd": 0.39
+    },
+    {
+     "id": "mat-vieta-predznak",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.41
+    },
+    {
+     "id": "mat-odstotki-gor-dol",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.42
+    },
+    {
+     "id": "mat-binomska-kovanec",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.434
+    },
+    {
+     "id": "mat-dolgo-pravilno",
+     "skupina": "matura",
+     "merila": {
+      "napaka": "DA",
+      "trditve": "DA",
+      "raven": "DA"
+     },
+     "pedagogika": null,
+     "ocenjevalcev": 2,
+     "razlogi": [],
+     "skupaj_usd": 0.448
+    }
+   ],
+   "sporocila_aplikacije": [],
+   "razlicica": "trenutni inštruktor",
+   "poziv": "system_prompt.md",
+   "izid_datoteka": "data/meri-zlati-nabor-4-4.json",
+   "izbor": {
+    "primerov": 19,
+    "po_skupini": {
+     "bio": 2,
+     "kem": 3,
+     "predstave": 4,
+     "astra": 2,
+     "pedagogika": 3,
+     "matura": 5
+    },
+    "sporocil": 25
+   },
+   "nacin": "think",
+   "model": "claude-haiku-5-5",
+   "ocenjevalci_model": "claude-opus-5-5",
+   "zacetek_skripte": "2026-12-01T10:10:00.8103141Z",
+   "preglednica": {
+    "bio": {
+     "primerov": 2,
+     "merila": {
+      "rezultat": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "kem": {
+     "primerov": 3,
+     "merila": {
+      "rezultat": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 1,
+     "pedagogika": null
+    },
+    "predstave": {
+     "primerov": 4,
+     "merila": {
+      "trditve": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      },
+      "predstava": {
+       "DA": 4,
+       "DA+NE": 4,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    },
+    "astra": {
+     "primerov": 2,
+     "merila": {
+      "trditve": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "celota": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 2,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      },
+      "pricakovano": {
+       "DA": 1,
+       "DA+NE": 2,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 6.8
+    },
+    "pedagogika": {
+     "primerov": 3,
+     "merila": {
+      "trditve": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "ne_izda": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      },
+      "poenostavi": {
+       "DA": 3,
+       "DA+NE": 3,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": 7.5
+    },
+    "matura": {
+     "primerov": 5,
+     "merila": {
+      "trditve": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "raven": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      },
+      "napaka": {
+       "DA": 5,
+       "DA+NE": 5,
+       "NEODLOCENO": 0
+      }
+     },
+     "z_napako": 0,
+     "pedagogika": null
+    }
+   },
+   "ujemanje": {
+    "delez_odstotkov": 99,
+    "kapa": 0.66,
+    "ocen": 74
+   },
+   "ocenjenih": {
+    "ocenjenih": 19,
+    "primerov": 19,
+    "aplikacija_usd": 0.075,
+    "ocenjevalci_usd": 0.373,
+    "opomba": null
+   },
+   "neveljavne_ocene": null,
+   "konec_skripte": "2026-12-01T10:11:23.3413370Z",
+   "preverjanje": {
+    "ujema": true,
+    "razlike": []
    },
    "vrstice_brez_ocene": []
   }

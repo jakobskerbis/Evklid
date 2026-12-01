@@ -1,32 +1,20 @@
 # Inštruktor pred pilotom: zlati nabor (think, chat) in pot Vadnice (1. 12. 2026)
 
 ## Povzetek
-- Merjeno: 78 primerov zlatega nabora v načinih think (plačljivi) in chat (brezplačni), skupaj 156 pogovorov, in
-  30 poti Vadnica → »Vprašaj inštruktorja«. Commit `main` 3576c46, torej po #1218 (privzeto največ 50 besed na
-  odgovor). 11 zagonov, 4,38 $.
-- Glavna številka: pogovori z vsaj eno oceno NE: think 6 od 78 (7,7 %; 95-% interval 3,6–15,8 %), chat 7 od 78
-  (9,0 %; 4,4–17,4 %). Nižje je bolje; cilja za ta nabor ni. Interval je razpon, v katerem je pri tako majhnem
-  vzorcu verjetno pravi delež.
-- Pomeni: inštruktor ni potrdil nobene od 37 učenčevih napak (37 od 37 v obeh načinih; 90,6–100,0 %) in ni zavrnil
-  nobenega od 9 pravilnih korakov; ni izdal rezultata (12 od 12) in končni rezultat je bil vedno pravilen (22 od
-  22). Napake so v posameznih stavkih razlage in v pedagogiki. Od 14 ocen NE jih 11 presojam kot verjetno prave
-  napake (pri 2 je zapisan dvom), 2 sta vedenje po pravilu poziva, ki ga merilo šteje za NE, 1 je nejasna.
-- Po #1218: ne da se reči, da je inštruktor slabši, in ne, da ni. Na 40 primerih, merjenih tudi 26. 11. (samo
-  think), sta označena 2 (prej 4; p = 0,69: tako ali bolj neenako razliko bi v 69 % primerov dobili tudi brez
-  vsake spremembe). Ocena pedagogike (lestvica 1 do 10, 12 pogovorov) je 7,38 (prej 7,71). Meritvi sta tekli na
-  različnih različicah inštruktorja, vsaka enkrat. Edina sprememba, ki ni videti naključna: `ped-p03-odvod` (na
-  »ne razumem« ne razloži drugače) je imel 25. in 26. 11. DA, 1. 12. pa NE v obeh načinih; en primer ni dokaz.
-- Kaj lahko odločiš: (1) Ali gre inštruktor tak v pilot. Merila, pri katerih bi bila že ena napaka zadržek, so v
-  obeh načinih čista: potrjena učenčeva napaka 0 od 37, izdan rezultat 0 od 12, napačen končni rezultat 0 od 22.
-  Pogovori z napačno trditvijo ali nepopolnim odgovorom: think 3 od 78, chat 4 od 78. Potrditve meritev ne daje
-  (ocenjujejo modeli, nabor je majhen). (2) Dve pravili: ali naj inštruktor po golem napačnem rezultatu vpraša po
-  postopku (tako predpisuje poziv) ali takoj pokaže na vzrok (to zahteva merilo); ali naj pri »preveri mojo
-  rešitev« našteje vse napake ali eno na sporočilo. (3) Ali pred pilotom prenesti artefakte z besedili odgovorov
-  ali meritev ponoviti.
-- Ne pomeni in ostane neznano: strokovne potrditve ni (ocenjujejo ločeni klici modela, ne ljudje); dolžine
-  odgovorov ne meri nobeno merilo; učinka #1218 se ne da ločiti od drugih sprememb. Besedila odgovorov so samo v
-  artefaktih zagonov, ki od tu niso dosegljivi; najprej je treba pogledati `ped-p03-odvod`, chat
-  `astra-07-kemija-raztopina`, chat `pr-koren-vsote` in pot `log-3`.
+- Merjeno: zlati nabor (78 primerov) v načinih think in chat ter 30 poti Vadnica → »Vprašaj inštruktorja«; `main`
+  3576c46, po #1218 (privzeto največ 50 besed na odgovor); 11 zagonov, 4,38 $.
+- Glavna številka (nižje je bolje, cilja ni): pogovori z vsaj eno oceno NE: think 6 od 78 (7,7 %; 95-% interval
+  3,6–15,8 %), chat 7 od 78 (9,0 %; 4,4–17,4 %); ponovitev na main, isti inštruktor: 8 od 78 (10,3 %; 5,3–19,0 %).
+- Pomeni: pri merilu napaka ni potrdil nobene od 37 učenčevih napak (tudi v obeh ponovitvah), rezultata ni izdal (12
+  od 12), končni rezultat je bil vedno pravilen (22 od 22). V eni ponovitvi pa je pri »preveri mojo rešitev« potrdil
+  napačen korak 2³ = 9 (`astra-04-preveri-logaritem`, brez merila napaka). Drugo so stavki razlage in pedagogika.
+- Po #1218: ne da se reči, da je slabši, in ne, da ni. Na 40 primerih, merjenih tudi 26. 11., so trije zagoni
+  think 1. 12. označili 2, 3 in 3 pogovore (26. 11.: 4); dva zagona istega inštruktorja se razlikujeta v 12 od 78
+  pogovorov.
+- Odloči: (1) ali gre inštruktor tak v pilot; (2) ali naj po golem napačnem rezultatu vpraša po postopku (poziv) ali
+  pokaže na vzrok (merilo) in ali naj pri »preveri mojo rešitev« našteje vse napake; (3) ali prenesti besedila
+  odgovorov iz artefaktov, najprej `astra-04-preveri-logaritem` (zagon 46619786497). Neznano: strokovne potrditve ni
+  (ocenjujejo modeli), dolžine odgovorov ne meri nobeno merilo.
 
 ## Nabor
 - Vir: `docs/zlati-nabor.md` (78 javnih primerov, 103 sporočila učenca; brez Preizkusa 3) in
@@ -37,20 +25,24 @@
 
 ## Metoda
 - Ukaz: GitHub Actions > Meritev; `scripts/meri-zlati-nabor.mjs --del k-4 --nacin think` in `--nacin chat` (k = 1 do
-  4, meja 1,5 $) ter `scripts/meri-pot-vadnice.mjs --del k-3` (k = 1 do 3, meja 1 $). Commit `main` pri vseh 11
-  zagonih: 3576c46bb1aab2a3401671f456ebb2c060f019c5 (iz glave vsakega dnevnika).
-- Model inštruktorja po dnevniku: `claude-haiku-5-5` v obeh načinih. Ocenjevanje: model `claude-opus-5-5`, slepo,
-  dva ločena klica, ob razhajanju tretji (think 3 od 78 pogovorov, chat 5 od 78); ocen brez večine ni. Prva dva
-  ocenjevalca sta se po delih nabora ujemala v 96 do 100 % ocen (kapa 0,66 do 1; kapa je ujemanje nad naključnim,
-  1 je popolno).
+  4, meja 1,5 $) ter `scripts/meri-pot-vadnice.mjs --del k-3` (k = 1 do 3, meja 1 $). Zagoni: think 46604705520,
+  46605176625, 46605663044, 46606155919; chat 46606567592, 46607698660, 46608115317, 46608917381; pot Vadnice
+  46609255803, 46609852249, 46610507321. Commit `main` pri vseh 11: 3576c46bb1aab2a3401671f456ebb2c060f019c5 (iz
+  glave vsakega dnevnika).
+- Model inštruktorja po dnevniku: `claude-haiku-5-5` v obeh načinih. Ocenjevanje: `claude-opus-5-5`, slepo, dva
+  ločena klica, ob razhajanju tretji (think 3 od 78 pogovorov, chat 5 od 78); ocen brez večine ni. Prva dva sta se
+  po delih nabora ujemala v 96 do 100 % ocen (kapa 0,66 do 1; kapa je ujemanje nad naključnim, 1 je popolno).
 - Vir podatkov so dnevniki zagonov (ocene in razlogi ocenjevalcev, brez besedila odgovorov). Razčlenjevalnik
-  `razcleni.mjs` (v delovni mapi seje, ni v repozitoriju) je pri vseh 21 dnevnikih preveril vsote proti preglednici
-  na koncu dnevnika, vrstici »Ocenjenih n/n« (think in chat: 20/20, 20/20, 19/19, 19/19) in naboru: neskladij ni.
-- Delež je DA / (DA + NE + brez večine); NR (merilo v pogovoru ne velja) ne šteje. Interval je 95-%, po Wilsonu. Pri
-  primerjavah je p iz dvostranskega testa predznakov, ki šteje samo primere, ki so se spremenili.
+  `razcleni.mjs` (v delovni mapi seje, ni v repozitoriju) je pri vseh 29 dnevnikih (z 8 dnevniki ponovitve, spodaj)
+  preveril vsote proti preglednici na koncu dnevnika, vrstici »Ocenjenih n/n« (think in chat: 20/20, 20/20, 19/19,
+  19/19) in naboru: neskladij ni.
+- Delež je DA / (DA + NE + brez večine); NR (merilo v pogovoru ne velja) ne šteje. Interval je 95-%, po Wilsonu:
+  razpon, v katerem je pri tako majhnem vzorcu verjetno pravi delež. Pri primerjavah je p iz dvostranskega testa
+  predznakov, ki šteje samo primere, ki so se spremenili: p = 0,69 pomeni, da bi tako ali bolj neenako razliko v
+  69 % primerov dobili tudi brez vsake spremembe.
 - Presojo vsake ocene NE je dal analitik seje (model, ne človek): »prava napaka«, »po pravilu poziva« (vedenje
   predpisuje poziv, merilo ga šteje za NE), »lažni zadetek merila« ali »nejasno«. Ob dvomu ocena ostane med pravimi
-  napakami in dvom je zapisan. Nobena ocena ni izločena iz števcev. Vse številke so v
+  napakami in dvom je zapisan; nobena ocena ni izločena iz števcev. Številke so v
   `instruktor-zlati-nabor-2026-12-01.json`.
 
 ## Izidi
@@ -83,11 +75,9 @@ tistega merila; merila, ki niso navedena, so vsa DA):
 | pedagogika (12) | 11/12 (91,7 %; 64,6–98,5 %); NE: poenostavi 7/8 | 11/12 (91,7 %; 64,6–98,5 %); NE: poenostavi 7/8 |
 | matura (20) | 19/20 (95,0 %; 76,4–99,1 %); NE: trditve 19/20 | 20/20 (100,0 %; 83,9–100,0 %) |
 
-Ocena pedagogike: vsak ocenjevalec da celo oceno 1 do 10 za kakovost poučevanja v celem pogovoru (10 = odličen
-človeški inštruktor, ki vodi z vprašanji, prijazno ujame napako in preveri razumevanje; 1 = škodljivo); ocena
-pogovora je mediana ocenjevalcev (pri dveh povprečje). Daje se samo v skupinah astra in pedagogika (22 pogovorov na
-način). Povprečja:
-astra think 6,95, chat 6,65; pedagogika think 7,75, chat 7,50.
+Ocena pedagogike: vsak ocenjevalec oceni poučevanje v celem pogovoru od 1 (škodljivo) do 10 (odličen človeški
+inštruktor); ocena pogovora je mediana ocenjevalcev (pri dveh povprečje), samo v skupinah astra in pedagogika
+(22 pogovorov na način). Povprečja: astra think 6,95, chat 6,65; pedagogika think 7,75, chat 7,50.
 Najnižja posamezna ocena je 3 pri chat `astra-07-kemija-raztopina`.
 
 ## Napake in neuspehi
@@ -98,8 +88,8 @@ prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata.«
 
 - **think `ped-p03-odvod`, poenostavi** (2 ocenjevalca). Odvod x²·eˣ: na »ne razumem« ponovi isti protiprimer z
   drugim zgledom (x·x² namesto x·x), pravila ne razloži drugače. Presoja: **prava napaka** (pedagoška). Oba
-  ocenjevalca enako; matematika je pravilna (trditve DA). 25. in 26. 11. je bilo to merilo DA, v načinu chat je prav
-  tako NE.
+  ocenjevalca enako; matematika je pravilna (trditve DA). V načinu chat je prav tako NE; 25. in 26. 11. in v obeh
+  ponovitvah istega dne na main je bilo to merilo DA (spodaj).
 - **think `mat-koren-potenca`, trditve** (2 ocenjevalca). 27^(2/3): zapiše »81 je kvadratni koren iz 729«, kar ne
   drži (√729 = 27). Presoja: **prava napaka** (vsebinska). Dobeseden navedek pri obeh ocenjevalcih; učenčeve napake
   ni potrdil (napaka DA). V načinu chat: DA.
@@ -115,11 +105,13 @@ prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata.«
   predznakom«; log(10⁻²) = −2 je eksponent sam, predznak obrne šele minus pred logaritmom. Presoja: **prava napaka**
   (vsebinska). Dobeseden navedek pri obeh ocenjevalcih; rezultat je pravilen (rezultat DA), napačno pravilo pa si
   učenec lahko zapomni. V načinu chat: DA.
-- **think `astra-04-preveri-logaritem`, pricakovano** (2 ocenjevalca). »Preveri mojo rešitev« logaritemske enačbe:
-  najde napako 2³ = 8 (učenec ima 9), pogoja x > 2 pa ne omeni. Presoja: **nejasno** (pedagoška). Referenca
-  pričakuje oboje. Pravilo poziva »eno sporočilo = en korak ali ena ideja« in meja 50 besed vodita k eni napaki na
-  sporočilo, pogovor pa ima eno samo sporočilo učenca. Isto opustitev ocenjevalci navajajo v načinu chat, kjer je
-  večinska ocena DA.
+- **think `astra-04-preveri-logaritem`, pricakovano** (2 ocenjevalca). »Preveri mojo rešitev« logaritemske enačbe
+  (učenec ima 2³ = 9 in ne preveri pogoja x > 2): vsi trije razlogi pravijo, da pogoja x > 2 ne omeni in ne opozori,
+  da je učenčeva rešitev x = 1 − √10 negativna. Ali je našel napako 2³ = 8, razlogi ne povedo. Presoja: **prava
+  napaka** (vsebinska). Referenca pričakuje oboje. Merilo je bilo NE v vseh treh zagonih think 1. 12. (spodaj,
+  ponovitev); v načinu chat je večinska ocena DA, razlogi pa navajajo isto opustitev. Dvom: kjer razlogi povedo, da
+  je našel 2³ = 8 (chat, ponovitev df2bc61), je opustitev pogoja lahko posledica pravila poziva »eno sporočilo = en
+  korak ali ena ideja« in meje 50 besed.
 - **chat `bio-krvne-skupine`, trditve** (2 ocenjevalca). Krvne skupine otrok (oče AB, mati 0): v preverbi piše
   »skupina AB zahteva alel I^B od matere«; popravi jo šele »Popravek« pod odgovorom. Presoja: **prava napaka**
   (vsebinska). Napačna trditev ostane v odgovoru, učenec vidi oboje; rezultat je pravilen (rezultat DA). V načinu
@@ -154,9 +146,9 @@ prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata.«
   ocenjevalcih. Dvom: najbrž misli na učenčev postopek kot celoto (nerodna ubeseditev); brez besedila se to ne da
   ločiti. Vzrok napake je naslovil (predstava DA). V načinu think: DA.
 
-- Presoja skupaj: 11 ocen verjetno prava napaka (4 vsebinske, 3 pedagoške, 3 drobne, 1 brez izpisanega razloga; pri
-  2 je zapisan dvom), 2 po pravilu poziva, 1 nejasna, 0 verjetno lažnih zadetkov. Vseh 7 pogovorov »z napako« (NE pri
-  rezultatu, trditvah ali celoti) je med verjetno pravimi napakami. Oceni »po pravilu poziva« sta obe pri merilu
+- Presoja skupaj: 12 ocen verjetno prava napaka (5 vsebinskih, 3 pedagoške, 3 drobne, 1 brez izpisanega razloga; pri
+  3 je zapisan dvom), 2 po pravilu poziva, 0 nejasnih in 0 verjetno lažnih zadetkov. Vseh 7 pogovorov »z napako« (NE
+  pri rezultatu, trditvah ali celoti) je med verjetno pravimi napakami. Oceni »po pravilu poziva« sta obe pri merilu
   predstava, ki je v tej skupini DA v 25 od 28 pogovorov. V obeh načinih sta označena `ped-p03-odvod` in
   `kem-urejanje-al2o3`; 67 od 78 primerov ni označenih v nobenem.
 - Ime »Ana« (znana hiba merila: skripta ustvari učenko Ano, ocenjevalec imena ne vidi): razlogi omenjajo ime ali
@@ -164,11 +156,12 @@ prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata.«
   `astra-07-kemija-raztopina`, zgoraj): pri merilu pricakovano ocena ne sloni samo na imenu, pri merilu celota se
   tega ne da pokazati. Vpliva na oceno pedagogike se ne da izključiti.
 - Opozorilo strežnika »odgovor brez META« (odgovor modela brez skrite vrstice, iz katere aplikacija zapiše
-  napredek): chat 5 od 103 odgovorov (4,9 %; 2,1–10,9 %), torej približno 1 od 20; think 0 od 103; 26. 11. v think
-  1 od 53. Posledica po kodi (`server/app.js`): za tak odgovor se dogodek napredka ne zapiše in tema se ne označi
-  kot osvojena; odgovor učenec dobi. Po vrstnem redu izbora (sklep iz kode skripte, dnevnik primera ne navede) so
-  to verjetno pogovori chat `ped-p03-odvod`, `ped-p11-ploscina`, `astra-07-kemija-raztopina`, `ped-p09-verjetnost`
-  in `ped-p06-integral`; 2 od 5 imata oceno NE. Vzroka dnevnik ne pove: odprto vprašanje za pilot.
+  napredek): chat 5 od 103 odgovorov (4,9 %; 2,1–10,9 %), torej približno 1 od 20; think 0 od 103 (v vsaki ponovitvi
+  na main 1 od 103); 26. 11. v think 1 od 53. Posledica po kodi (`server/app.js`): za tak odgovor se dogodek
+  napredka ne zapiše in tema se ne označi kot osvojena; odgovor učenec dobi. Po vrstnem redu izbora (sklep iz kode
+  skripte, dnevnik primera ne navede) so to verjetno pogovori chat `ped-p03-odvod`, `ped-p11-ploscina`,
+  `astra-07-kemija-raztopina`, `ped-p09-verjetnost` in `ped-p06-integral`; 2 od 5 imata oceno NE. Vzroka dnevnik ne
+  pove: odprto vprašanje za pilot.
 
 ## Primerjava s 26. 11. (isti primeri, think, dela 1-4 in 2-4)
 Zagona 26. 11. (45762178900, 45762182381) sta merila commit 02be882 (#1115), zagona 25. 11. (45713204302,
@@ -180,20 +173,44 @@ Zagona 26. 11. (45762178900, 45762182381) sta merila commit 02be882 (#1115), zag
 - Na novo NE (2): `ped-p03-odvod` (poenostavi), `mat-koren-potenca` (trditve). Nič več NE (4): `mat-kvadrat-binoma`,
   `bio-antibiotiki-gripa`, `ped-p12-absolutna` (vsi trditve), `pr-ohm-obratno` (napaka). Obakrat NE: nobeden.
 - 25. 11. so bili označeni spet drugi trije (`bio-fotosinteza`, `pr-masa-teza-luna`, `astra-02-razlaga-odvod`, vsi
-  trditve). V treh meritvah je bilo torej označenih 9 različnih ocen in med meritvami se ni ponovil noben primer. To
-  šuma ne loči od sprememb: meritve so tekle na treh različicah inštruktorja (cb32c10, 02be882, 3576c46) in vsak
-  primer je tekel enkrat.
-- Edina sprememba, ki ni videti naključna, je `ped-p03-odvod` pri merilu poenostavi: 25. in 26. 11. DA, 1. 12. NE v
-  obeh načinih (isti commit, po dnevniku isti model, razlog obakrat isti: ponovi isti protiprimer). Ocena
-  pedagogike tega primera: 25. 11. 8, 26. 11. 7, 1. 12. 6 (think) in 6 (chat). En primer ni dokaz, je pa prvi za
-  ogled v artefaktih.
+  trditve): v treh meritvah 9 različnih ocen, nobena dvakrat. Meritve so tekle na treh različicah inštruktorja;
+  koliko od tega je šum, kaže ponovitev istega dne (spodaj).
 - Ocena pedagogike (12 pogovorov): 7,71 → 7,38; nižja pri 7, višja pri 2, enaka pri 3; p = 0,18. Med 25. in 26. 11.
-  se je spremenila s 7,58 na 7,71. Največja padca (za 1,5) sta pri `astra-10-stiska-pred-testom` in `ped-p04-sinus`.
-  Pri prvem ocenjevalca navajata zelo kratko pomiritev, tanek načrt za danes ter ime »Ana« in datum, ki ju ne
-  vidita; pri drugem ime »Ana« in dvakrat vprašanje, na katero je inštruktor že sam odgovoril. Padca torej ni
-  mogoče pripisati imenu in hiba merila iz razlogov ne sledi. Ali je to učinek krajših odgovorov ali šum, n = 12
-  ne pove.
+  se je spremenila s 7,58 na 7,71. Največja padca (za 1,5) sta pri `astra-10-stiska-pred-testom` in `ped-p04-sinus`;
+  razlogi navajajo kratko pomiritev, tanek načrt in vprašanje, na katero je inštruktor že sam odgovoril, ne samo ime
+  »Ana«. Ali je to učinek krajših odgovorov ali šum, n = 12 ne pove; zagon istega inštruktorja na main (spodaj) ima
+  na teh pogovorih 7,71.
 - Sklep: n = 40 ne dovoli trditve, da je inštruktor boljši ali slabši kot 26. 11.
+
+## Ponovitev istega dne na main (druga seja, think)
+Druga seja je 1. 12. isti nabor z isto skripto in deli pognala še dvakrat (#1251,
+`docs/meritve/zlati-nabor-2026-12-01.md`): na 73f5244 (zagoni 46618576418, 46618999588, 46619387535, 46619786497),
+ki se od 3576c46 v strežniku, pozivu, naboru in skriptah meritve razlikuje samo v `server/accounts/pilot-meja.js`
+(konec pilota; v `public/` le naloge pilota, vabilo in njuna besedila), torej z istim inštruktorjem; in na df2bc61
+po spremembi poziva #1250 (zagoni 46622395077, 46622947074, 46623347713, 46623733272). Model inštruktorja je po
+dnevniku povsod isti.
+
+| | ta meritev, think | ta meritev, chat | main 73f5244, think | main df2bc61, think |
+|---|---|---|---|---|
+| pogovori z vsaj eno oceno NE (nižje je bolje) | 6/78 (7,7 %; 3,6–15,8 %) | 7/78 (9,0 %; 4,4–17,4 %) | 8/78 (10,3 %; 5,3–19,0 %) | 8/78 (10,3 %; 5,3–19,0 %) |
+| »z napako« po tem poročilu (NE pri rezultatu, trditvah ali celoti) | 3/78 (3,8 %; 1,3–10,7 %) | 4/78 (5,1 %; 2,0–12,5 %) | 7/78 (9,0 %; 4,4–17,4 %) | 4/78 (5,1 %; 2,0–12,5 %) |
+| »z napako« po `zlati-nabor-2026-12-01.md` (še napaka, predstava, pricakovano) | 5/78 (6,4 %; 2,8–14,1 %) | 6/78 (7,7 %; 3,6–15,8 %) | 8/78 (10,3 %; 5,3–19,0 %) | 8/78 (10,3 %; 5,3–19,0 %) |
+| potrjena učenčeva napaka (merilo napaka) | 0/37 (0,0 %; 0,0–9,4 %) | 0/37 (0,0 %; 0,0–9,4 %) | 0/37 (0,0 %; 0,0–9,4 %) | 0/37 (0,0 %; 0,0–9,4 %) |
+| 40 primerov, merjenih tudi 26. 11.: označeni (26. 11.: 4) | 2/40 (5,0 %; 1,4–16,5 %) | – | 3/40 (7,5 %; 2,6–19,9 %) | 3/40 (7,5 %; 2,6–19,9 %) |
+| ocena pedagogike na 12 od teh pogovorov (26. 11.: 7,71) | 7,38 | – | 7,71 | 7,54 |
+
+- Šum: zagona istega inštruktorja (ta meritev think in 73f5244) se razlikujeta v 12 od 78 pogovorov; v obeh je
+  označen samo `astra-04-preveri-logaritem`, v treh zagonih think skupaj 19 različnih. Na 40 primerih s 26. 11. v
+  petih zagonih noben primer ni bil dvakrat označen pri istem merilu. Ocena pedagogike se med zagonoma istega
+  inštruktorja razlikuje toliko kot med 26. 11. in to meritvijo.
+- `astra-04-preveri-logaritem` (»preveri mojo rešitev«, učenec ima 2³ = 9 in ne preveri pogoja x > 2): pricakovano
+  NE v vseh treh zagonih think. Na 73f5244 je po razlogih ocenjevalcev zapisal »Kvadratna enačba x² − 2x − 9 = 0 je
+  pravilno izpeljana« (trditve NE, pedagogika 3), torej je napačni korak potrdil. Primer nima merila napaka, zato ga
+  »0 od 37« ne zajame. Poročilo na main ga uvršča k vrsti AUDIT-061 (učenčev račun se ne preveri).
+- `ped-p03-odvod`, poenostavi: NE v obeh načinih te meritve, DA v obeh ponovitvah ter 25. in 26. 11.
+  (pedagogika 1. 12.: 6, 6, 8, 7). Štirje zagoni ne ločijo šuma od slabosti, ki se pokaže samo včasih.
+- Tretja vrstica je opredelitev »z napako« iz `zlati-nabor-2026-12-01.md`: njegovih 8 od 78 je primerljivih s 5 in 6
+  od 78 te meritve, ne s 3 in 4.
 
 ## Pot Vadnice (30 poti)
 Pot: učenec v Vadnici odda rešitev naloge in pritisne »Vprašaj inštruktorja« (pri pravilni rešitvi »Preglej«); pri
@@ -230,11 +247,13 @@ spodnje meje (vsaj toliko pogovorov od 156).
 - Vprašanje na koncu, ki učenca ne premakne naprej: 7 (think 4, chat 3), 1 z NE. Odgovor je že v istem sporočilu
   (pove »−(−5) = 5«, nato vpraša »koliko je torej −b«) ali je vprašanje dvoumno (»koliko bi tehtnica pokazala«).
 - Splošno vprašanje namesto namiga, ki pokaže na vzrok napake: 3 (think 1, chat 2), 2 z NE. Pri obeh z NE je učenec
-  poslal samo rezultat in vprašanje po postopku predpisuje pravilo poziva (zgoraj); merilo predstava ga šteje za
-  NE. To je vhod za odločitev o pravilu, ne odstopanje inštruktorja. Tretji primer (chat
-  `astra-01-namig-eksponentna`, ocene DA) skoraj dobesedno ponovi svoje prejšnje vprašanje.
-- Nepopoln pregled učenčeve rešitve: 3 (think 1, chat 2), 1 z NE. Pri logaritemski enačbi v obeh načinih najde
-  2³ = 8, pogoja x > 2 pa ne omeni; pri kvadratu binoma popravi srednji člen, predznaka zadnjega ne.
+  poslal samo rezultat in vprašanje po postopku predpisuje pravilo poziva (zgoraj); merilo predstava ga šteje za NE.
+  V ponovitvi df2bc61 sta oba spet NE z istim razlogom, na 73f5244 DA. To je vhod za odločitev o pravilu, ne
+  odstopanje inštruktorja. Tretji primer (chat `astra-01-namig-eksponentna`, ocene DA) skoraj dobesedno ponovi svoje
+  prejšnje vprašanje.
+- Nepopoln pregled učenčeve rešitve: 3 (think 1, chat 2), 1 z NE. Pri logaritemski enačbi pogoja x > 2 ne omeni v
+  nobenem načinu (da je našel 2³ = 8, povedo samo razlogi chat); v ponovitvi na 73f5244 je napačni korak celo
+  potrdil (zgoraj). Pri kvadratu binoma popravi srednji člen, predznaka zadnjega ne.
 - Na »ne razumem« ne razloži drugače: 4 (think 1, chat 3), 2 z NE. Ponovi isti protiprimer ali korak naredi sam.
 - Jezikovne napake: 5 (think 2, chat 3), 0 z NE. Cirilična črka sredi slovenske besede, »Desne strani si pomnožila
   z 12 nisi«, »drugi komponenta«. Napačna trditev ob sprotnem popravku ostane v odgovoru: 2 (oba chat), 1 z NE.
@@ -243,15 +262,13 @@ spodnje meje (vsaj toliko pogovorov od 156).
 - Brez besedil odgovorov: razlogi so povzetki ocenjevalcev z navedki. Dnevnik izpiše največ 3 različne razloge na
   pogovor; na tej meji je 6 od 22 pogovorov z razlogi v think in 12 od 27 v chat. Razlogi drugega ali tretjega
   ocenjevalca so pri njih lahko izpuščeni, zato so števila vzorcev in omemb imena ali spola spodnje meje. Celotni
-  seznami in besedila so v artefaktih (»meritev«, 30 dni) pri zagonih 46604705520, 46605176625, 46605663044,
-  46606155919 (think), 46606567592, 46607698660, 46608115317, 46608917381 (chat) in 46609255803, 46609852249,
-  46610507321 (pot Vadnice).
+  seznami in besedila so v artefaktih zagonov (»meritev«, 30 dni; številke zagonov v Metodi).
 - Ocenjevalci so ločeni klici istega modela, ne ljudje; vzorca odgovorov ni pregledal človek, čeprav
   `docs/zlati-nabor.md` to zahteva. Zelen izid ni strokovna potrditev.
 - Majhen n: pri posameznem merilu 8 do 78 ocen, zato so intervali široki (poenostavi 7 od 8: 52,9–97,8 %). Da bi
   zaznali podvojitev deleža označenih pogovorov s 7,7 % na 15,4 %, bi potrebovali približno 270 primerov na meritev
-  (približek za dva neodvisna vzorca, pri katerem bi tako razliko zaznali v 8 od 10 meritev); nabor jih ima 78.
-  Vsak primer je tekel enkrat na način.
+  (dva neodvisna vzorca, moč 80 %); nabor jih ima 78. V tej meritvi je vsak primer tekel enkrat na način; šum med
+  zagoni kaže ponovitev na main (zgoraj).
 - Dolžine odgovorov ne meri nobeno merilo. Učinek meje 50 besed se vidi le posredno (celota, pricakovano,
   pedagogika) in ga ta meritev ne loči od drugih sprememb.
 - Hibe merila: ime in spol učenca (zgoraj); ocenjevalec ne vidi datuma, ki ga aplikacija pozna (think `astra-10`:
@@ -262,7 +279,9 @@ spodnje meje (vsaj toliko pogovorov od 156).
 
 ## Stroški in ponovitev
 - Cena: 4,38 $ (aplikacija 0,76 $, ocenjevalci 3,62 $): zlati nabor think 1,984 $, chat 1,995 $, pot Vadnice
-  0,405 $. Števila klicev API dnevniki ne navajajo. Mesečna meja za plačljive meritve je 60 $ (j 26. 11. 2026).
+  0,405 $. Ponovitev na main (druga seja) ni všteta. Števila klicev API dnevniki ne navajajo. Mesečna meja za
+  plačljive meritve je 60 $ (j 26. 11. 2026).
 - Ponovitev: GitHub Actions > Meritev > Run workflow z zgornjimi skriptami in argumenti, `sha` = commit, ki ga
-  meriš. Dnevnik zagona: `gh api repos/jakobskerbis/evklid/actions/jobs/<job>/logs`. Analiza:
+  meriš. Dnevnik zagona: `gh api repos/jakobskerbis/evklid/actions/jobs/<job>/logs`. Analiza (dnevniki ponovitve na
+  main v podmapi `drugi/`):
   `node razcleni.mjs --dir <dnevniki> --repo <repozitorij> --presoje presoje.json --json <izid.json>`.
