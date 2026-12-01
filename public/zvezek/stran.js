@@ -85,26 +85,28 @@ function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
   c.fillStyle = "#fffefb";
   c.fillRect(0, 0, W, H);
   const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
-  c.lineWidth = lw;
+  // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
+  const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
+  c.lineWidth = okno.lwMreza || lw;
   if (predloga === "karo" && KARO / lw >= 3) {
     c.strokeStyle = "rgba(70, 110, 170, 0.28)";
     c.beginPath();
-    for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO) (c.moveTo(x, y0), c.lineTo(x, y1));
-    for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) (c.moveTo(x0, y), c.lineTo(x1, y));
+    for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
+    for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "crte") {
     c.strokeStyle = "rgba(70, 110, 170, 0.38)";
     c.beginPath();
-    for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, y), c.lineTo(x1, y));
+    for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga !== "prazno" && ROB_X >= x0 && ROB_X <= x1) {
     c.strokeStyle = "rgba(210, 55, 55, 0.6)";
     c.lineWidth = Math.max(lw, 1.2 * lw);
     c.beginPath();
-    c.moveTo(ROB_X, y0);
-    c.lineTo(ROB_X, y1);
+    c.moveTo(px(ROB_X), y0);
+    c.lineTo(px(ROB_X), y1);
     c.stroke();
   }
 }
@@ -212,7 +214,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       // senca pod stranjo
       co.fillStyle = "rgba(15, 23, 42, 0.10)";
       co.fillRect(2 * lw, 3 * lw, W, H);
-      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i) });
+      // Ena (pri dpr ≥ 2 dve) slikovni točki naprave; liha širina gre na sredino točke (+0,5).
+      const k = kam.s * dpr;
+      const sir = Math.max(1, Math.round(dpr * 0.75));
+      const pol = sir % 2 ? 0.5 : 0;
+      const px = (x) => (Math.round((x - kam.x) * k - pol) + pol) / k + kam.x;
+      const py = (y) => (Math.round((y + oy(i) - kam.y) * k - pol) + pol) / k - oy(i) + kam.y;
+      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k });
     }
     risiSvezo();
     postaviRavnilo();
@@ -460,7 +468,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const w = RAVNILO.dolzina * s, h = RAVNILO.sirina * s;
     const cx = (ravnilo.x - kam.x) * s, cy = (ravnilo.y - kam.y) * s;
     Object.assign(ravniloEl.style, { width: `${w}px`, height: `${h}px`, transform: `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${ravnilo.kot}rad)` });
-    ravniloEl.style.setProperty("--zv-mm", `${(KARO / 5) * s}px`); // 1 mm na zaslonu (oznake na ravnilu)
+    const mm = (KARO / 5) * s;
+    ravniloEl.style.setProperty("--zv-mm", `${mm}px`); // 1 mm na zaslonu (oznake na ravnilu)
+    ravniloEl.style.setProperty("--zv-mal", `${mm < 3 ? mm * 5 : mm}px`); // pri majhni povečavi samo pol centimetra
+
   }
 
   function dol(e) {

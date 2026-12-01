@@ -158,6 +158,8 @@ test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za 
       await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
       assert.equal(await p.locator(".zv-naslov").innerText(), "Matematika");
       assert.equal(await p.locator(".tabbar").isVisible(), false, "brez spodnje vrstice");
+      assert.equal(await p.locator("[data-slog]").isVisible(), false, "tablica: barve in debeline v vrstici, brez gumba za okence");
+      assert.equal(await p.locator('[data-debelina="1"]').isVisible(), true);
       const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
 
       // Pisalo riše; razveljavi in ponovi.
@@ -264,7 +266,7 @@ test("telefon brez pisala: prst piše, dva prsta ne; računalnik z miško samo g
       await tel.ctx.setOffline(true);
       await poteza(tel.p, crta([120, 500], [400, 560], 20, 5), { tip: "touch", id: 4 });
       await tel.p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
-      assert.equal((await tel.p.locator(".zv-stanje").innerText()).trim(), SL["zv.offline"]);
+      assert.equal(await tel.p.locator(".zv-stanje").getAttribute("aria-label"), SL["zv.offline"]);
       const naNapravi = await tel.p.evaluate(
         () =>
           new Promise((ok) => {
@@ -346,7 +348,11 @@ test("zavrnjen zapis in dolga poteza: nič se ne izgubi, stanje ni »Shranjeno«
       await p.route(/\/zvezek\/\d+\/strani\/\d+$/, (r) => (r.request().method() === "PUT" && zavrni ? ((zavrni = false), r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "Poteza ni v pravilni obliki." }) })) : r.continue()));
       await poteza(p, crta([100, 200], [300, 260], 20, 4));
       await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "error", null, { timeout: 15000 });
-      assert.equal((await p.locator(".zv-stanje").innerText()).trim(), SL["zv.notSaved"]);
+      assert.equal((await p.locator(".zv-stanje").innerText()).trim(), SL["zv.notSaved"], "na tablici z besedilom");
+      // Dotik stanja pove razlog in ponudi »Poskusi znova«.
+      await p.locator(".zv-stanje").click();
+      assert.match(await p.locator(".zv-okence").innerText(), new RegExp(SL["zv.why.error"].slice(0, 30)));
+      await p.locator(".zv-okence [data-zv-preklici]").click();
       assert.equal((await vrstaNaNapravi(p)).length, 1, "kopija ostane na napravi");
       await poteza(p, crta([100, 300], [300, 360], 20, 4));
       s = await streznik(p, a.sid, z.id);
@@ -405,6 +411,64 @@ test("zavrnjen zapis in dolga poteza: nič se ne izgubi, stanje ni »Shranjeno«
       await p.waitForFunction(async () => true);
       await p.waitForTimeout(300);
       assert.deepEqual(await vrstaNaNapravi(p), ["999:1:1"]);
+      assert.deepEqual(napake.filter((m) => !/502|400|Bad Gateway|Bad Request/.test(m)), []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+// Pregled PR #1280, 3. prehod: telefon 360 × 740 — glava (Nazaj, naslov, stanje, razveljavi in ponovi) in vsa orodja so
+// v zaslonu v vsakem stanju shranjevanja; barva in debelina sta v okencu.
+test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina v okencu", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Geometrija in trigonometrija" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const vZaslonu = (sel) =>
+        p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent).map((e) => {
+          const r = e.getBoundingClientRect();
+          return { sel: e.getAttribute("aria-label") || e.className, ok: r.left >= 0 && r.right <= innerWidth && r.width > 0, w: Math.round(r.width) };
+        }), sel);
+      const glava = async (stanje) => {
+        const g = await vZaslonu(".zv-glava > button, .zv-zgodovina button, .zv-glava h1");
+        assert.ok(g.length >= 5, stanje);
+        for (const x of g) assert.ok(x.ok, `${stanje}: ${x.sel} izven zaslona`);
+        const naslov = g.find((x) => x.sel === "zv-naslov");
+        assert.ok(naslov.w >= 80, `${stanje}: naslov ${naslov.w} px`);
+        const nazaj = g.find((x) => x.sel === SL["zv.library"]);
+        assert.ok(nazaj.w <= 48, `${stanje}: Nazaj ${nazaj.w} px`);
+      };
+      await glava("saved");
+      for (const x of await vZaslonu(".zv-orodja button")) assert.ok(x.ok, `orodje ${x.sel} izven zaslona`);
+      // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
+      await p.locator("[data-slog]").click();
+      const okno = await vZaslonu(".zv-slog button");
+      assert.equal(okno.length, 5);
+      for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
+      await p.locator('[data-debelina="1"]').click();
+      assert.equal(await p.locator(".zv-slog").isVisible(), false);
+      assert.equal(await p.locator('[data-debelina="1"]').getAttribute("aria-pressed"), "true");
+      // Brez povezave (502) in zavrnjeno (400).
+      let odgovor = 502;
+      await p.route(/\/zvezek\/\d+\/strani\/\d+$/, (r) => (r.request().method() === "PUT" && odgovor ? r.fulfill({ status: odgovor, contentType: "application/json", body: "{}" }) : r.continue()));
+      await poteza(p, crta([100, 200], [300, 260], 20, 4), { tip: "touch", id: 3 });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
+      await glava("offline");
+      odgovor = 400;
+      await poteza(p, crta([100, 300], [300, 360], 20, 4), { tip: "touch", id: 4 });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "error", null, { timeout: 15000 });
+      await glava("error");
+      odgovor = 0;
+      await p.locator(".zv-stanje").click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await streznik(p, a.sid, z.id);
+      await glava("saved po »Poskusi znova«");
       assert.deepEqual(napake.filter((m) => !/502|400|Bad Gateway|Bad Request/.test(m)), []);
     } finally {
       await ctx.close();

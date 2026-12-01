@@ -4,11 +4,11 @@ import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc).
-export function okence(html, { t, esc, potrdi, nevarno = false }) {
+export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null }) {
   return new Promise((ok) => {
     const d = document.createElement("dialog");
     d.className = "zv-okence";
-    d.innerHTML = `<form method="dialog">${html}<div class="zv-okence-gumbi"><button type="button" class="ghost" data-zv-preklici>${esc(t("zv.cancel"))}</button><button type="submit" class="${nevarno ? "danger" : "primary"}" value="ok">${esc(potrdi)}</button></div></form>`;
+    d.innerHTML = `<form method="dialog">${html}<div class="zv-okence-gumbi"><button type="button" class="ghost" data-zv-preklici>${esc(preklici || t("zv.cancel"))}</button><button type="submit" class="${nevarno ? "danger" : "primary"}" value="ok">${esc(potrdi)}</button></div></form>`;
     document.body.appendChild(d);
     const form = d.querySelector("form");
     let vrednost = null;
@@ -38,7 +38,7 @@ export async function prikaziKnjiznico(ctx) {
       <button type="button" class="ghost back" data-zv-nazaj>${icon("arrow-left")}<span>${esc(t("nav.me"))}</span></button>
       <h1 class="with-icon" tabindex="-1">${icon("notebook-pen")} <span>${esc(t("zv.title"))}</span></h1>
     </div>
-    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><p class="zv-opomba">${icon("lightbulb")} ${esc(t("zv.hint"))}</p>`}
+    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
     <ul class="zv-seznam" aria-busy="true"></ul>
   </div>`;
   box.querySelector("[data-zv-nazaj]").addEventListener("click", nazaj);
@@ -55,7 +55,7 @@ export async function prikaziKnjiznico(ctx) {
         (z) => `<li class="card zv-zvezek" data-id="${z.id}">
           <button type="button" class="zv-odpri" data-zv-odpri="${z.id}">
             <span class="zv-ovitek zv-p-${esc(z.predloga)}" aria-hidden="true"></span>
-            <span class="zv-opis"><b>${esc(z.naslov)}</b><small class="muted">${esc(t("zv.pages", { n: z.strani }))} · ${esc(t("zv.updated", { date: dateText(String(z.posodobljen).replace(" ", "T") + "Z", currentLang(), { day: "numeric", month: "short" }) }))}</small></span>
+            <span class="zv-opis"><b dir="auto">${esc(z.naslov)}</b><small class="muted"><bdi>${esc(t("zv.pages", { n: z.strani }))}</bdi> · <bdi>${esc(t("zv.updated", { date: dateText(String(z.posodobljen).replace(" ", "T") + "Z", currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0") }))}</bdi></small></span>
           </button>
           ${
             samoBranje

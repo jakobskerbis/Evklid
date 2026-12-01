@@ -123,9 +123,9 @@ async function odpriZvezek(zid) {
   const samoBranje = c.samoBranje;
   box.innerHTML = `<div class="zv-urejevalnik">
     <header class="zv-glava">
-      <button type="button" class="ghost back" data-zv-nazaj>${icon("arrow-left")}<span>${esc(t("zv.library"))}</span></button>
+      <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
-      <span class="zv-stanje muted" role="status" aria-live="polite"></span>
+      ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button><span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>`}
       <span class="zv-zgodovina"></span>
     </header>
     <div class="zv-orodja"></div>
@@ -139,6 +139,8 @@ async function odpriZvezek(zid) {
   </div>`;
   const koren = box.querySelector(".zv-urejevalnik");
   const stanjeEl = koren.querySelector(".zv-stanje");
+  const zivoEl = koren.querySelector("[data-zv-zivo]");
+  let stanjeZdaj = { s: "saved", koda: null };
   const slicice = koren.querySelector(".zv-slicice");
   let pogon = null;
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
@@ -207,6 +209,13 @@ async function odpriZvezek(zid) {
     if (!b) return;
     try {
       if (b.hasAttribute("data-zv-nazaj")) return await knjiznica();
+      if (b.hasAttribute("data-zv-stanje")) {
+        const { s: st, koda } = stanjeZdaj;
+        if (st !== "error" && st !== "offline") return;
+        const zakaj = st === "offline" ? t("zv.why.offline") : koda === "taken" ? t("zv.why.taken") : [koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "", t("zv.why.error")].filter(Boolean).join(" ");
+        if (await okence(`<h2>${esc(t(st === "offline" ? "zv.offline" : "zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.retry"), preklici: t("zv.close") })) shramba.poskusiZnova();
+        return;
+      }
       if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
       if (b.hasAttribute("data-zv-nova")) {
         await novaStranZa(pogon.tekoca);
@@ -238,10 +247,17 @@ async function odpriZvezek(zid) {
   addEventListener("pagehide", odhod);
 
   urejevalnik = {
+    // Stanje v glavi: ikona (na telefonu samo ikona) in kratko besedilo; ob »Ni shranjeno« in »Na napravi« dotik pove
+    // razlog in ponudi »Poskusi znova«.
     stanje(s, koda) {
-      stanjeEl.textContent = samoBranje ? "" : t(s === "error" ? "zv.notSaved" : s === "offline" ? "zv.offline" : s === "saving" ? "zv.saving" : "zv.saved");
+      if (!stanjeEl) return;
+      stanjeZdaj = { s, koda };
+      const besedilo = t(s === "error" ? "zv.notSaved" : s === "offline" ? "zv.offline" : s === "saving" ? "zv.saving" : "zv.saved");
       stanjeEl.dataset.stanje = s;
-      stanjeEl.title = s === "error" && koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "";
+      stanjeEl.querySelector(".zv-stanje-ikona").innerHTML = icon(s === "error" ? "info" : s === "offline" ? "wifi-off" : s === "saving" ? "refresh-cw" : "circle-check");
+      stanjeEl.querySelector(".zv-stanje-txt").textContent = besedilo;
+      stanjeEl.setAttribute("aria-label", besedilo);
+      if (zivoEl.textContent !== besedilo) zivoEl.textContent = besedilo;
     },
     // Strežnik ima novejšo različico strani: njegova ostane, učenčeva postane nova stran za njo (obe kopiji).
     // Kopija na napravi se pozabi šele, ko je nova stran ustvarjena in njena vsebina zapisana (strežnik ali naprava).
@@ -274,6 +290,7 @@ async function odpriZvezek(zid) {
       document.removeEventListener("keydown", tipke);
       removeEventListener("pagehide", odhod);
       pogon.unici();
+      orodja.unici();
       await shramba.izprazni();
       shramba.pozabiOdprte();
     },
