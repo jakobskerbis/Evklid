@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-145
+**Naslednji prosti ID:** AUDIT-147
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -152,6 +152,8 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-142 | P3 | Vaja, ponovitev zgleda | Rešen zgled (vprašanje z izbiro) se pri indukciji kmalu vrne kot naloga z že pokazanim odgovorom (simulacija: med prvimi tremi nalogami ravni 1 v 8–10 %); vprašanja z izbiro imajo psevdo-podatke (»indukcija = baza in korak«, »pravilen odgovor = ?«) in rešitev z dvojnim dvopičjem. `server/progress.js`, `server/practice/generators/dodatne-vrzeli-mat.js`. Lastnik: koordinacijska nit profila B. | V IZVEDBI | `f70f895` | Claude (seja UI/UX, revizija poti člana pilota 1. 12.: najdba in neodvisna preverba v brskalniku) | veja `claude/b-ucna-pot` |
 | AUDIT-143 | P3 | Pilot, član samo prek seznama | Potrjen naslov samo v EVKLID_PILOT_EMAILS (brez kode, brez skrbnikovega »Dodaj«) dobi `member:false`: brez uvodnega obvestila, vrstice »Pomagaj izboljšati Evklid« in preizkusa znanja (`server/pilot-naloge.js` pilotMember bere le parents.pilot_at; `server/accounts/pilot-meja.js` isPilotParent pa ga šteje za člana pri meji inštruktorja). Delno: razdelitev je dokumentirana (vstop s kodo vabila), a neskladna. Lastnik: koordinacijska nit profila B; odloči j. Odločitev j (kartica 1. 12.): »Seznam = polno članstvo« (naslov s seznama EVKLID_PILOT_EMAILS je član povsod). | ODOBRENO | `f70f895` | Claude (seja UI/UX, revizija poti člana pilota 1. 12.: najdba in neodvisna preverba v brskalniku) | veja `claude/b-pilot-racun` |
 | AUDIT-144 | P3 | Vrata s skupnim geslom, preusmeritev | `server/gate.js` po pravilnem `/?geslo=` preusmeri na `url.pathname + url.search` brez preverbe poti: surova zahteva `GET /.//drug.example?geslo=<pravo geslo>` vrne `Location: //drug.example` (in Set-Cookie). Brskalniki `/./` normalizirajo, zato po povezavi verjetno ni izkoristljivo; potrebna sta vklopljena vrata (EVKLID_PASSWORD brez računov) in pravo geslo. Predlog: cilj kot v #1265 (relativen ali `safeNext`). Lastnik: koordinacijska nit profila B. | NOVO | `443fe3b` | Claude (koordinacijska nit profila B, drugi neodvisni pregledovalec #1265, surov net.Socket), 1. 12. | – |
+| AUDIT-145 | P3 | Blok RACUN, čas preverbe | `visibleIssue` (`server/racun.js`) raste kvadratno pri ponovljenem »<<RACUN a«: 6 000 znakov 1,0 ms, 30 000 17,7 ms, 60 000 53,9 ms, 120 000 230 ms (meritev seje kalkulatorja pri popravku testa linearnosti, #1267 9389c284). Odgovor modela je običajno precej krajši, zato je tveganje majhno. Test v `test/live-check.test.js` za ta primer obdrži absolutno mejo 200 ms. Lastnik: koordinacijska nit profila B (`server/racun.js`, skupaj z AUDIT-118). | NOVO | `9e2724b` | Claude (seja kalkulatorja, meritev pri #1267), 1. 12. | – |
+| AUDIT-146 | P3 | Testi, nestabilen preizkus potrditve | `test/potrditev-po-nalogi.test.js:264` (»#747 splet: registracija → … opomnik za potrditev«) je na CI (#1267, testi 3/8) padel s »page.click('#p-skip'): element is not enabled« po 30 s in ob ponovitvi uspel. PR tega področja ne spreminja. Vsaka ponovitev ustavi zaporedno združevanje in zahteva pojasnilo v PR. Lastnik: koordinacijska nit profila B (računi, #747). | NOVO | `9e2724b` | Claude (seja kalkulatorja, CI #1267), 1. 12. | – |
 
 ## Zgodovina statusov
 
@@ -258,3 +260,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 1. 12. 2026: AUDIT-134 do AUDIT-143 NOVO (seja UI/UX, revizija poti člana pilota z neodvisno preverbo; P1: 134 seja kalkulatorja, 135 in 136 koordinacijska nit profila B). Ugotovitve UI/UX iz iste revizije so v `docs/NACRT-UX-UI.md` §3.
 - 1. 12. 2026: AUDIT-135, 138, 143 ODOBRENO po kartici j (odločitve v vrsticah), v izvedbi na veji `claude/b-pilot-racun`. AUDIT-136, 137, 139–142 V IZVEDBI (koordinacijska nit profila B; veje `claude/b-izpit-pola`, `claude/b-ucna-pot`, `claude/b-naslov-limita`).
 - 1. 12. 2026: AUDIT-144 NOVO (gate.js, preusmeritev po /?geslo=; najdba pregledovalca #1265).
+- 1. 12. 2026: AUDIT-145 (racun.js visibleIssue, kvadratno) in AUDIT-146 (nestabilen test potrditve) NOVO po prijavi seje kalkulatorja.
