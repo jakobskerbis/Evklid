@@ -1084,6 +1084,8 @@
   "sc.second": "Második funkciók (2nd)",
   "sc.left": "Kurzor balra",
   "sc.right": "Kurzor jobbra",
+  "sc.up": "Kurzor fel",
+  "sc.down": "Kurzor le",
   "sc.del": "Karakter törlése",
   "sc.say.words": "plusz|mínusz|szorozva|osztva|egyenlő|nem egyenlő|kisebb, mint|nagyobb, mint|kisebb vagy egyenlő|nagyobb vagy egyenlő|körülbelül|tart|végtelen|pí|egész|üres|kurzor|integrál|összeg|szorzat|határérték|determináns|szinusz|koszinusz|tangens|kotangens|természetes alapú logaritmus|logaritmus|faktoriális|százalék|fok|plusz-mínusz",
   "sc.say.range": "{op}, alsó határ: {a}, felső határ: {b}",

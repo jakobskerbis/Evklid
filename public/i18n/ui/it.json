@@ -1084,6 +1084,8 @@
   "sc.second": "Seconde funzioni (2nd)",
   "sc.left": "Cursore a sinistra",
   "sc.right": "Cursore a destra",
+  "sc.up": "Cursore in alto",
+  "sc.down": "Cursore in basso",
   "sc.del": "Cancella carattere",
   "sc.say.words": "più|meno|per|diviso|uguale a|diverso da|minore di|maggiore di|minore o uguale a|maggiore o uguale a|circa|tende a|infinito|pi greco|virgola|vuoto|cursore|integrale|somma|prodotto|limite|determinante|seno|coseno|tangente|cotangente|logaritmo naturale|logaritmo|fattoriale|per cento|gradi|più o meno",
   "sc.say.range": "{op} da {a} a {b}",
