@@ -121,8 +121,14 @@ export function createPacer(pace, paint, { setTimer = setTimeout, clearTimer = c
     // Končno besedilo (brez META); če se razlikuje od pretočenega, ga zamenja.
     finish(text) {
       if (typeof text === "string" && text !== raw) {
-        if (!text.startsWith(raw.slice(0, shown))) shown = 0;
+        // Sprememba v že izpisanem delu (AUDIT-122: prečrtana trditev in popravek ob njej): učenec je to že bral, zato
+        // končno besedilo pokažemo takoj, ne znova od začetka (pregled #1268).
+        const changed = !text.startsWith(raw.slice(0, shown));
         raw = text;
+        if (changed) {
+          shown = raw.length;
+          paint(raw);
+        }
       }
       final = true;
       kick();
