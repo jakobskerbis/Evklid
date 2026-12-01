@@ -874,6 +874,8 @@
   "chk.divZero": "You can't divide by 0. Enter a number.",
   "chk.oneNumber": "Enter a single number (a decimal point or comma both work).",
   "chk.fractionForm": "The value is right, now write it as a fraction a/b or a ratio a : b.",
+  "chk.fractionExact": "A decimal number is only an approximation. Write the exact value as a fraction a/b.",
+  "chk.dotThousands": "Here the dot separates thousands, so the number you entered is a thousand times too big. If you meant a decimal number, write it with a comma (e.g. 3,7); otherwise check the unit conversion.",
   "chk.simplifyRatio": "The value is right, but simplify the ratio fully.",
   "chk.partOnly": "The whole expression is correct, but the task only asks for {sym}. Enter just that number.",
   "chk.partOnlyAsk": "The task only asks for {sym}, not the whole expression. Enter just that number.",

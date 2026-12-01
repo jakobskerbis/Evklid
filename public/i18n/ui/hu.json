@@ -874,6 +874,8 @@
   "chk.divZero": "0-val nem lehet osztani. Írj be egy számot.",
   "chk.oneNumber": "Csak egy számot írj be (vessző és pont is jó).",
   "chk.fractionForm": "Az érték jó, most írd fel a/b törtként vagy a : b arányként.",
+  "chk.fractionExact": "A tizedes tört csak közelítés. A pontos értéket a/b törtként írd fel.",
+  "chk.dotThousands": "A pont itt az ezreseket választja el, ezért a beírt szám ezerszer túl nagy. Ha tizedes törtet akartál írni, vesszővel írd (pl. 3,7), különben ellenőrizd a mértékegység-átváltást.",
   "chk.simplifyRatio": "Az érték jó, de egyszerűsítsd az arányt a végéig.",
   "chk.partOnly": "A teljes kifejezés helyes, de a feladat csak a(z) {sym} értékét kérdezi. Csak ezt a számot írd be.",
   "chk.partOnlyAsk": "A feladat csak a(z) {sym} értékét kérdezi, nem a teljes kifejezést. Csak ezt a számot írd be.",

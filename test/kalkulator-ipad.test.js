@@ -81,7 +81,28 @@ test("znanstveni kalkulator: postavitev na tablici in računalniku (izbira C)", 
       await page.waitForFunction(() => window.ready);
       if (okno) {
         await page.evaluate((c) => document.getElementById("ovoj").classList.add(c), okno);
-        await page.waitForTimeout(100);
+        // Postavitev se po razredu okna preračuna (ResizeObserver): počakaj, da je velikost »=« in tipk ista tri sličice
+        // zapored. Fiksnih 100 ms na počasnem WebKitu v CI ni bilo dovolj (»=« 28,08 namesto 22,4; CI #1246, 1. 12.).
+        await page.evaluate(
+          () =>
+            new Promise((done) => {
+              const meri = () => {
+                const k = document.querySelector('.sc-key[data-ins="#eq"]');
+                return `${getComputedStyle(k).fontSize} ${document.querySelector(".sc-keys").getBoundingClientRect().height}`;
+              };
+              let prej = "";
+              let enako = 0;
+              const t0 = performance.now();
+              const korak = () => {
+                const zdaj = meri();
+                enako = zdaj === prej ? enako + 1 : 0;
+                prej = zdaj;
+                if ((enako >= 3 && performance.now() - t0 >= 100) || performance.now() - t0 > 5000) done();
+                else requestAnimationFrame(korak);
+              };
+              requestAnimationFrame(korak);
+            }),
+        );
       }
       const m = await page.evaluate(() => {
         const r = (q) => document.querySelector(q).getBoundingClientRect().toJSON();
