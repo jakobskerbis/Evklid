@@ -10,6 +10,9 @@ test("AUDIT-125: opomba preverjenega računa pozna izjemi poziva (Samo rezultat,
   assert.ok(p, "presolve reši zgled iz poziva");
   assert.match(p.note, /Samo rezultat pri eni nalogi/);
   assert.match(p.note, /Preprosto vprašanje/);
+  // izjema se nasloni na definicijo v pozivu in našteje izključitve (pregled #1274)
+  assert.match(p.note, /Preprosto vprašanje as your rules define it \(not for OŠ 1\.–5\./);
+  assert.match(p.note, /tasks Evklid gave/);
   // imeni izjem se ujemata s pozivom
   const prompt = fs.readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8");
   for (const ime of ["Samo rezultat pri eni nalogi", "Preprosto vprašanje"]) assert.ok(prompt.includes(ime), ime);
