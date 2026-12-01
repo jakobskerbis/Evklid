@@ -582,7 +582,7 @@ export function paintAccountPilot(list, children, { api, toast, hasPassword = tr
       el.innerHTML = `${r.member ? `<span class="pill">${icon("sparkles")}${esc(t("pn.accIn"))}</span>` : ""}
         ${photos ? `<span class="muted small">${esc(t("pn.accPhotos", { n: photos }))}</span>
         <button type="button" class="secondary" data-pn-acc-del>${icon("trash-2")}<span>${esc(t("pn.deleteAll"))}</span></button>
-        <form class="form pn-acc-proof" hidden novalidate>${proofHtml(`pn-acc-pw-${c.id}`, hasPassword)}<p class="form-error" role="alert" hidden></p>
+        <form method="post" class="form pn-acc-proof" hidden novalidate>${proofHtml(`pn-acc-pw-${c.id}`, hasPassword)}<p class="form-error" role="alert" hidden></p>
           <button type="submit" class="primary">${icon("trash-2")}<span>${esc(t("pn.deleteAll"))}</span></button></form>` : ""}`;
       // Izbris z geslom računa (ali kodo): prvi klik odpre polje, oddaja izbriše (A4 P1-1).
       const form = el.querySelector(".pn-acc-proof");
@@ -762,7 +762,7 @@ export function paintAccountWtp(el, wtp, { api, toast, hasPassword = true }) {
       <fieldset class="pn-q"><legend>${esc(t("starsi.wtpQ"))}</legend><div class="pn-choices">${WTP_PAY.map((k) => `<button type="button" data-wtp-pay="${k}" aria-pressed="${pick.pay === k}">${esc(t(WTP_KEY[k]))}</button>`).join("")}</div></fieldset>
       ${amount ? `<fieldset class="pn-q"><legend>${esc(t("starsi.wtpAmountQ"))}</legend><div class="pn-choices">${WTP_AMOUNT.map((k) => `<button type="button" data-wtp-amount="${k}" aria-pressed="${pick.amount === k}">${esc(t(WTP_KEY[k]))}</button>`).join("")}</div></fieldset>` : ""}
       <p class="muted small">${esc(t("starsi.wtpNote"))}</p>
-      <form class="form pn-wtp-pw" novalidate>${proofHtml("pn-wtp-pw", hasPassword)}${hasPassword ? `<p class="muted small">${esc(t("starsi.wtpPwNote"))}</p>` : ""}</form>
+      <form method="post" class="form pn-wtp-pw" novalidate>${proofHtml("pn-wtp-pw", hasPassword)}${hasPassword ? `<p class="muted small">${esc(t("starsi.wtpPwNote"))}</p>` : ""}</form>
       <p class="pn-err" role="alert" hidden></p>
       <button type="button" class="primary" data-wtp-send>${esc(t("starsi.wtpSend"))}</button>`;
   };

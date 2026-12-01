@@ -10,7 +10,7 @@
 //    jih preskoči samo z izrecno izbiro »brez_testov«). Padli testi: ta različica se ne objavi nikoli.
 // Render Deploy Hook objavi vrh veje, zato tik pred sprožitvijo še enkrat preveri, da je vrh main še preverjeni commit,
 // in ga pošlje kot ?ref=<sha>.
-// Po pilotu (po 15. 12. 2026) se baza preseli izven Renderja; potem izpada ob objavi ni več in to okno ni potrebno.
+// Po pilotu (po 31. 1. 2027) se baza preseli izven Renderja; potem izpada ob objavi ni več in to okno ni potrebno.
 // Okolje: HOOK (Render Deploy Hook), GH_TOKEN (bere teste: actions: read), REPO, URL (privzeto https://<domena>),
 // ROCNO=1 (takoj, ko so testi zeleni), BREZ_TESTOV=1 (samo z ROCNO: objavi tudi brez zelenih testov),
 // VRNI_NA=<sha> (K-17, j 26. 11. 2026 »možnost hitre vrnitve na prejšnjo različico«): objavi starejši commit iz main.

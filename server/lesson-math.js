@@ -12,7 +12,9 @@ const SKIP_LINE = /napačn|narobe|ne velja|ni enako|nepravil|ni res|neresnič|pr
 const LOOSE_LINE = /ocen|približ|zaokrož/i; // ocenjevanje: 48² ≈ 50² = 2500
 const SKIP_TEX = /\\(pm|mp|le|ge|leq|geq|neq|ne|lt|gt|in|to|rightarrow|Rightarrow|longrightarrow|iff|implies|infty|ldots|cdots|dots|equiv|sim|propto)\b|[<>≤≥≠→]/;
 const SEP = /(=|\\approx|\\doteq)/;
-const WORDS = /\b(sqrt|root|abs|pi)\b/g;
+const WORDS = /\b(sqrt|root|abs|pi|sind|cosd|tand|sin|cos|tan|logb|log|ln|lg)\b/g;
+// AUDIT-123: funkcije v računu (sin 30° = 0,5, log 100 = 2, ln, log₂ 8). sind/cosd/tand: argument v stopinjah.
+const FUNCS = new Set(["sind", "cosd", "tand", "sin", "cos", "tan", "logb", "log", "ln", "lg"]);
 
 // Količniki pri pretvorbah enot (×10ⁿ): 1 (10, 100, …), 3,6 (km/h ↔ m/s, kWh ↔ J, 360°), 6 (60 s),
 // 2,4 (24 h), 1,44 (1440 min), 8,64 (86400 s), 2,7778 (1/3,6), 1,6667 (1/60); konstante
@@ -255,6 +257,12 @@ export function normalizeTex(tex, pct = "div", { unitSub = null, colon = true } 
     return sub(unit);
   });
   s = s.replace(/\\(Omega|degree)\b/g, (_, u) => (units.push(u === "degree" ? "°" : u), u === "degree" ? " " : sub("Ω")));
+  // AUDIT-123: »\sin 30^\circ«, »\cos(60°)«: kot v stopinjah je argument, ne enota rezultata
+  s = s.replace(/\\(sin|cos|tan)\s*(\()?\s*([-−]?\d+(?:(?:\{,\}|[.,])\d+)?)\s*(?:\^\s*(?:\{\\circ\}|\\circ)|°)\s*(\))?/g, (cel, f, o, x, c) =>
+    !o === !c ? ` ${f}d(${x.replace("−", "-").replace(/\{,\}|,/, ".")}) ` : cel,
+  );
+  s = s.replace(/\\log_\s*(?:\{\s*(\d+(?:[.,]\d+)?)\s*\}|(\d))/g, (_, a, b) => ` logb(${(a ?? b).replace(",", ".")}) `);
+  s = s.replace(/\\(sin|cos|tan|ln|lg|log)\b/g, " $1 ");
   s = s.replace(/\^\s*(?:\{\\circ\}|\\circ)|°/g, () => (units.push("°"), " "));
   s = s.replace(/\\[dt]?frac\s*\{\s*\}\s*\{\s*\}/g, " "); // ostanek enote m/s
   // Decimalna vejica, ločila stavka, odstotki, operatorji
@@ -278,9 +286,14 @@ export function normalizeTex(tex, pct = "div", { unitSub = null, colon = true } 
   s = s.replace(/[{]/g, "(").replace(/[}]/g, ")").replace(/\^/g, "**");
   // Zapis a · 10ⁿ je eno število: 3,97 · 10⁻¹⁹ / 1,602 · 10⁻¹⁹ pomeni (3,97 · 10⁻¹⁹) / (1,602 · 10⁻¹⁹).
   // AUDIT-087: ne, ko je mantisa sama eksponent (10**4 * 10**1 je 10⁵, ne 10**(4·10))
+  // »\log 2 \cdot 10^3«: log(2000) ali (log 2)·10³? brez sodbe (pregled #1267)
+  if (/\b(?:sin|cos|tan|ln|lg|log|logb\([^()]*\))\s+\d+\.?\d*\s*\*\s*10\s*\*\*/.test(s)) return null;
   s = s.replace(/(?<!\*\*\s*\(?\s*|[\d.])(\d+\.?\d*)\s*\*\s*10\s*\*\*\s*(\(\s*[-+]?\d+\s*\)|[-+]?\d+)/g, "($1*10**$2)");
   s = s.replace(/[*/]\s*$/, "").replace(/\(\s*\)/g, "").trim(); // ostanek po odstranjeni enoti
   if (label || !/\d/.test(s)) return null;
+  // AUDIT-123: funkcija ob »enoti« (\mathrm{pH} - \log …, \operatorname{arsh}) je oznaka ali druga funkcija: brez sodbe
+  if (units.length && /\b(?:sind|cosd|tand|sin|cos|tan|logb|log|ln|lg)\b/.test(s)) return null;
+  // (enako, ko je funkcija na eni strani enačaja, »enota« na drugi: \operatorname{arsh}\frac{3}{4} = \ln 2; checkChain)
   if (/[^\d\s.+\-*/(),]/.test(s.replace(WORDS, ""))) return null;
   // Golo število: 6,5 | -36 | (1.602*10**(-19))
   const lit = s.match(/^-?\(?(-?\d+(?:\.\d+)?)(?:\*10\*\*\(?([-+]?\d+)\)?)?\)?$/);
@@ -293,12 +306,14 @@ export function normalizeTex(tex, pct = "div", { unitSub = null, colon = true } 
   const maxLiteral = Math.max(0, ...(s.match(/\d+\.?\d*/g) || []).map(Number));
   // razmerje količin z enotama (50 cm : 2 m = 1 : 4) ni deljenje števil
   if (colons && units.length >= 2) return null;
-  return { expr: s, units, bare, ulp, exp, trailingZeros, maxLiteral, tex, pct, unitFail };
+  const fn = /\b(?:sind|cosd|tand|sin|cos|tan|logb|log|ln|lg)\b/.test(s);
+  return { expr: s, units, bare, ulp, exp, trailingZeros, maxLiteral, tex, pct, unitFail, fn };
 }
 
 // Majhen razčlenjevalnik: števila, + - * / **, oklepaji, sqrt/root/abs/pi, implicitno množenje (2 pi, 2(3+4)).
 // Dve števili zapored (»1 30« iz »1 h 30 min«) nista izraz → NaN.
-export function evaluate(expr) {
+// logE: »log« brez osnove je naravni logaritem (univerza, angleščina); privzeto desetiški (srednja šola).
+export function evaluate(expr, { logE = false } = {}) {
   const toks = [];
   const re = /\s*(\d+\.?\d*|\.\d+|\*\*|[+\-*/(),]|[a-z]+)/gy;
   let m;
@@ -314,10 +329,10 @@ export function evaluate(expr) {
     const t = m[1];
     const last = toks[toks.length - 1];
     const isNum = /^[\d.]/.test(t);
-    const isValueStart = isNum || t === "(" || t === "pi" || t === "sqrt" || t === "root" || t === "abs";
+    const isValueStart = isNum || t === "(" || t === "pi" || t === "sqrt" || t === "root" || t === "abs" || FUNCS.has(t);
     const prevIsValueEnd = last && (/^[\d.]/.test(last) || last === ")" || last === "pi");
     if (isNum && last && /^[\d.]/.test(last)) return NaN;
-    if (isValueStart && prevIsValueEnd) toks.push("*");
+    if (isValueStart && prevIsValueEnd) toks.push("×"); // vrinjeno množenje (funkcije ločijo od zapisanega)
     toks.push(t);
   }
   let i = 0;
@@ -335,6 +350,36 @@ export function evaluate(expr) {
       return v;
     }
     if (t === "pi") return Math.PI;
+    if (FUNCS.has(t)) {
+      const base = t === "logb" ? (expect("("), sum()) : null;
+      if (base !== null) {
+        expect(")");
+        if (peek() === "×") next(); // »logb(2) 8«: razčlenjevalnik vrine množenje pred argument
+      }
+      const from = i;
+      let a;
+      if (peek() === "(") {
+        next();
+        a = sum();
+        expect(")");
+      } else if (/^[\d.]/.test(peek() ?? "")) {
+        a = Number(next());
+        // »\ln 2\pi«, »\log 25 \cdot 4«: je to ln(2π) ali ln(2)·π? Brez oklepaja dvoumno (pregled #1267).
+        if (["*", "/", "×"].includes(peek())) throw new Error("ambiguous");
+      }
+      else throw new Error("arg");
+      // »\log 10^3«, »\sin^2«: dvoumno, brez sodbe
+      if (peek() === "**") throw new Error("ambiguous");
+      // Kotna funkcija brez stopinj le z π v argumentu (sin(π/6)); »\sin 30« je lahko 30° ali 30 rad.
+      if (/^(sin|cos|tan)$/.test(t) && !toks.slice(from, i).includes("pi")) throw new Error("unit");
+      const rad = (x) => (x * Math.PI) / 180;
+      if (t === "sin" || t === "sind") return Math.sin(t === "sind" ? rad(a) : a);
+      if (t === "cos" || t === "cosd") return Math.cos(t === "cosd" ? rad(a) : a);
+      if (t === "tan" || t === "tand") return Math.tan(t === "tand" ? rad(a) : a);
+      if (t === "ln" || (t === "log" && logE)) return Math.log(a);
+      if (t === "log" || t === "lg") return Math.log10(a);
+      return Math.log(a) / Math.log(base);
+    }
     if (t === "sqrt" || t === "abs" || t === "root") {
       expect("(");
       const a = sum();
@@ -366,7 +411,7 @@ export function evaluate(expr) {
   }
   function product() {
     let v = unary();
-    while (peek() === "*" || peek() === "/") v = next() === "*" ? v * unary() : v / unary();
+    while (peek() === "*" || peek() === "/" || peek() === "×") v = next() === "/" ? v / unary() : v * unary();
     return v;
   }
   function sum() {
@@ -454,7 +499,7 @@ function compare(a, b, approx, loose, afterData = false, chainUnits = []) {
 
 const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 
-function checkChain(tex, pct, loose, colon = true) {
+function checkChain(tex, pct, loose, colon = true, logE = false) {
   const parts = tex.split(SEP); // del, ločilo, del, …
   let prev = null;
   let checked = 0;
@@ -468,13 +513,18 @@ function checkChain(tex, pct, loose, colon = true) {
   }
   for (let k = 0; k < parts.length; k += 2) {
     const n = normalizeTex(parts[k], pct, { colon });
-    const value = n ? evaluate(n.expr) : NaN;
+    const value = n ? evaluate(n.expr, { logE }) : NaN;
     if (!Number.isFinite(value)) {
       prev = null;
       afterData = false;
       continue;
     }
     const cur = { ...n, value };
+    // AUDIT-123: funkcija na eni strani, »enota« na drugi (\operatorname{arsh}\frac{3}{4} = \ln 2): ni primerljivo
+    if (prev && (prev.fn || cur.fn) && (prev.units.length || cur.units.length)) {
+      prev = cur;
+      continue;
+    }
     if (prev) {
       const r = compare(prev, cur, parts[k - 1] !== "=", loose, afterData, chainUnits);
       afterData = r === "data";
@@ -512,6 +562,11 @@ export function checkArithmetic(body) {
     // enota pa le, kadar je % na koncu dela (»= 10 %«, »· 100 %«), ne sredi računa (»20 % · 60 = 3« je 20 % od 60; AUDIT-062).
     const colon = !/ostan|ostal|ostanek|remainder|razmerj/i.test(lines[line] || "");
     let r = checkChain(tex, "div", loose, colon);
+    // »\log« brez osnove: desetiški ali naravni, napaka le, če ne drži nobeno branje (AUDIT-123)
+    if (r.mismatches.length && /\\log(?!_)/.test(tex)) {
+      const e = checkChain(tex, "div", loose, colon, true);
+      if (e.mismatches.length < r.mismatches.length) r = e;
+    }
     if (r.mismatches.length && tex.includes("\\%") && tex.split(SEP).every((p) => !p.includes("\\%") || /\\%(?:\s|\\[ ,;!]|\\(?:mathrm|text)\s*\{[^{}]*\})*[.,;]*$/.test(p))) {
       const u = checkChain(tex, "unit", loose, colon);
       if (u.mismatches.length < r.mismatches.length) r = u;
@@ -519,5 +574,58 @@ export function checkArithmetic(body) {
     checked += r.checked;
     for (const x of r.mismatches) mismatches.push({ line: line + 1, tex: tex.trim().slice(0, 80), ...x });
   }
+  // AUDIT-123: koren z besedami (»$81$ je kvadratni koren iz $729$«) se preveri kot »$\sqrt{729} = 81$«
+  lines.forEach((l, i) => {
+    if (skipLine[i]) return;
+    for (const { tex } of proseRoots(l)) {
+      const r = checkChain(tex, "div", LOOSE_LINE.test(l));
+      checked += r.checked;
+      for (const x of r.mismatches) mismatches.push({ line: i + 1, tex, ...x });
+    }
+  });
   return { checked, mismatches };
+}
+
+// »$10,000$«, »$10.000$«: tisočice ali decimalke? (pregled #1267) Tri števke za ločilom: brez sodbe.
+const NUM_TEX = String.raw`\$\s*(\d+(?:(?:\{,\}|[.,])(?!\d{3}(?!\d))\d+)?)\s*\$`;
+const ROOT_DEG = { kvadratni: 2, drugi: 2, tretji: 3, kubični: 3, četrti: 4, square: 2, cube: 3, fourth: 4 };
+const ROOT_SL = String.raw`(?:(kvadratni|drugi|tretji|kubični|četrti)\s+)?koren\s+(?:iz|števila)\s+`;
+const ROOT_EN = String.raw`the\s+(square|cube|fourth)\s+root\s+of\s+`;
+const PROSE_ROOT = [
+  // »$A$ je (kvadratni) koren iz $B$«, »$A$ is the square root of $B$«
+  [new RegExp(`${NUM_TEX}\\s+(?:je|is)\\s+(?:${ROOT_SL}|${ROOT_EN})${NUM_TEX}`, "giu"), (m) => ({ deg: m[2] || m[3], a: m[1], b: m[4] })],
+  // »Torej je $A$ kvadratni koren iz $B$« (»je« pred številom)
+  [new RegExp(`(?<!\\p{L})je\\s+${NUM_TEX}\\s+${ROOT_SL}${NUM_TEX}`, "giu"), (m) => ({ deg: m[2], a: m[1], b: m[3] })],
+  // »(kvadratni) koren iz $B$ je $A$«, »the square root of $B$ is $A$«
+  [new RegExp(`(?:${ROOT_SL}|${ROOT_EN})${NUM_TEX}\\s+(?:je|is)\\s+(?:enak\\s+|equal\\s+to\\s+)?${NUM_TEX}`, "giu"), (m) => ({ deg: m[1] || m[2], a: m[4], b: m[3] })],
+];
+// Vprašanje, pogoj ali preizkus (»Ali je $9$ koren iz $81$?«, »če je …«, »preveri, ali …«) ni trditev.
+const NOT_CLAIM = /(?<!\p{L})(?:ali|če|whether|if|is it|preveri|check|recimo|denimo|predpostavimo|misli\p{L}*|pravi\p{L}*|piše|piši|reci|učen\p{L}*|says?|suppose)(?!\p{L})/iu;
+// Za številom A se trditev konča (»$3$ koren iz $2$«, »$2$ krat«, »$5$-kratnik« so del izraza, pregled #1267).
+const CLAIM_END = /^\s*(?:[.,;:!»«")]|$|(?:in|and|ter|zato|ker|torej|so)(?!\p{L}))/u;
+// Pred »koren« neznan red (peti, šesti, n-ti) ali računska operacija (»… krat koren iz«): brez sodbe.
+const ROOT_BEFORE_BAD = /(?:(?<!\p{L})(?:\p{L}+i|n-ti)|krat|times|plus|minus|deljeno|[·+\-−])\s*$/iu;
+
+export function proseRoots(line) {
+  const out = [];
+  const seen = []; // prekrivajoči se zadetki vzorcev štejejo enkrat
+  for (const [re, get] of PROSE_ROOT) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(line))) {
+      const before = line.slice(Math.max(0, m.index - 200), m.index).split(/[.!?;]\s/).pop();
+      const rest = line.slice(m.index + m[0].length, m.index + m[0].length + 300);
+      const after = rest.split(/[.!;]\s|[.!;]$/)[0];
+      if (NOT_CLAIM.test(before) || after.includes("?") || !CLAIM_END.test(rest)) continue;
+      // »Koren iz $18$ je $3$ koren iz $2$«: že prej v stavku koren; »peti koren«, »… krat koren iz«
+      const rootAt = m[0].search(/koren|root/i);
+      if (/koren|root/i.test(before) || ROOT_BEFORE_BAD.test(before + m[0].slice(0, rootAt).replace(/(?:kvadratni|drugi|tretji|kubični|četrti|the\s+(?:square|cube|fourth))\s+$/iu, ""))) continue;
+      if (seen.some(([a, b]) => m.index < b && a < m.index + m[0].length)) continue;
+      seen.push([m.index, m.index + m[0].length]);
+      const { deg, a, b } = get(m);
+      const n = ROOT_DEG[(deg || "kvadratni").toLowerCase()];
+      out.push({ tex: `${n === 2 ? "\\sqrt" : `\\sqrt[${n}]`}{${b}} = ${a}` });
+    }
+  }
+  return out;
 }
