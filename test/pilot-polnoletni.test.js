@@ -170,14 +170,22 @@ test("N-11: v pilotnem računu je član samo polnoleten profil; otrok, 17-letni 
     };
     const kid = await add("Lan", y - 13);
     const adult = await add("Tim", y - 19);
-    // Tretji profil neposredno (brezplačni paket ima dve mesti): letos dopolni 18, morda je še 17 (previdno).
+    // Tretji profil neposredno (brezplačni paket ima dve mesti): letos dopolni 17, torej vse leto zanesljivo ni polnoleten.
     const seventeen = Number(
-      db.prepare("INSERT INTO students (name, settings, parent_id, birth_year) VALUES ('Eva', '{}', ?, ?)").run(parent("stars@primer.si").id, y - 18).lastInsertRowid,
+      db.prepare("INSERT INTO students (name, settings, parent_id, birth_year) VALUES ('Eva', '{}', ?, ?)").run(parent("stars@primer.si").id, y - 17).lastInsertRowid,
     );
     assert.ok(kid && seventeen && adult);
     assert.equal(pilotMember(db, kid), null);
     assert.equal(pilotMember(db, seventeen), null);
     assert.equal(pilotMember(db, adult), "account");
+    // Profil, ki letos dopolni 18: previdno (rojen 31. 12.) do 30. 12. še ne, 31. 12. po slovenskem času pa je polnoleten
+    // vsak, rojen tisto leto. Čas je vbrizgan: z današnjim datumom bi ta trditev 31. 12. padla.
+    db.prepare("UPDATE students SET birth_year = 2008 WHERE id = ?").run(seventeen);
+    assert.equal(pilotAdult(db, seventeen, new Date("2026-06-15T12:00:00Z")), false, "v letu 18. rojstnega dne še ne");
+    assert.equal(pilotAdult(db, seventeen, new Date("2026-12-30T22:59:59Z")), false, "30. 12. ob 23:59:59 v Ljubljani");
+    assert.equal(pilotAdult(db, seventeen, new Date("2026-12-30T23:00:00Z")), true, "31. 12. ob 00:00 v Ljubljani");
+    assert.equal(pilotAdult(db, seventeen, new Date("2027-01-01T12:00:00Z")), true);
+    db.prepare("UPDATE students SET birth_year = ? WHERE id = ?").run(y - 17, seventeen);
     db.prepare("UPDATE students SET birth_year = NULL WHERE id = ?").run(adult);
     assert.equal(pilotMember(db, adult), null, "brez letnice ne vemo");
     // API: otrok ne dobi nalog pilota ne preizkusa znanja.
