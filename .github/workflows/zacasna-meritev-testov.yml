@@ -1,0 +1,37 @@
+# ZAČASNO (meritev trajanja posameznih testnih datotek za razdelitev CI). Odstrani pred združitvijo.
+name: Zacasna meritev testov
+on:
+  push:
+    branches: [ccr-de7198cd-n86gmx]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  EVKLID_MOCK: "1"
+  PLAYWRIGHT_VERSION: "1.63.0"
+jobs:
+  meri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        del: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+      - run: timeout 15m npx playwright install --with-deps chromium webkit
+      - name: Meritev
+        run: |
+          ls test/*.test.js | awk -v d=${{ matrix.del }} 'NR % 10 == d' > moje.txt
+          cat moje.txt | xargs -P 3 -I{} sh -c 's=$(date +%s.%N); node --disable-warning=ExperimentalWarning --test --test-timeout=600000 --test-force-exit {} >/dev/null 2>&1; r=$?; e=$(date +%s.%N); echo "$(echo "$e - $s" | bc) $r {}"' | tee cas.txt
+          echo "==SORTED=="; sort -rn cas.txt | head -20
