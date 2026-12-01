@@ -316,7 +316,6 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 /* Ime in opis modela sta slovenska tudi v RTL: smer po besedilu (pika in … na pravem koncu), poravnava kot kartica. */
 .k3-kartica b, .k3-kartica-opis { unicode-bidi: plaintext; text-align: match-parent; }
 .k3-kartica-opis { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.84rem; }
-.k3-prazno { color: var(--k3-muted); }
 .k3-zvezda-slika { position: absolute; top: 18px; inset-inline-end: 22px; height: 104px; width: auto; pointer-events: none; }
 .k3-model { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--k3-bg); }
 .k3-model-vrh { display: flex; align-items: center; gap: 12px; padding: max(12px, var(--varno-zg, env(safe-area-inset-top, 0px))) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); }
@@ -417,9 +416,6 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .a3-k-vrh .a3-krog { position: absolute; top: 10px; inset-inline-end: 10px; }
 .a3-k-vrh h2 { margin: 0; padding-inline-end: 36px; font-size: 1.3rem; line-height: 1.2; }
 .a3-latinsko { margin: 2px 0 0; font-style: italic; color: var(--k3-muted); }
-.a3-oznake { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.a3-oznaka { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
-.a3-oznaka::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--barva); }
 .a3-opis { margin: 10px 0 0; line-height: 1.5; }
 .a3-vec { margin: 6px 0 0; }
 .a3-vec summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: var(--k3-accent); font-weight: 600; }

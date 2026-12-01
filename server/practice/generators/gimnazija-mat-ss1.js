@@ -30,8 +30,6 @@ function poly(cs, v = "x") {
 }
 // ax + by (oba koeficienta različna od 0).
 const lin2 = (a, b) => `${mono(a, "x")} ${b < 0 ? "-" : "+"} ${mono(Math.abs(b), "y")}`;
-// x - a kot dvočlenik (a ≠ 0).
-const xm = (a) => (a === 0 ? "x" : `x ${sg(-a)}`);
 const dfr = (a, b) => `\\dfrac{${a}}{${b}}`;
 const T = (o) => ({ ...o, solution: Array.isArray(o.solution) ? o.solution.filter(Boolean).join("\n") : o.solution });
 const lcm = (a, b) => (a / gcd(a, b)) * b;

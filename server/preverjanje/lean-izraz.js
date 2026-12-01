@@ -520,13 +520,6 @@ export function vrednost(e, tocka) {
   return r(e);
 }
 
-/** Ali sta vrednosti (s skalo 10^80) enaki do relativne napake 1e-40. */
-export function enakaVrednost(a, b) {
-  if (a == null || b == null) return false;
-  const m = babs(a) > babs(b) ? babs(a) : babs(b);
-  const meja = (m > SKALA ? m : SKALA) / 10n ** 40n;
-  return babs(a - b) <= meja;
-}
 export const jeNic = (a) => a != null && babs(a) <= SKALA / 10n ** 40n;
 export const predznak = (a) => (jeNic(a) ? 0 : a > 0n ? 1 : -1);
 

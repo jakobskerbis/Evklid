@@ -278,7 +278,6 @@ export function oblikaIzRacuna(racun) {
 // ---------- predloge dokazov ----------
 const sub = (a, b) => ({ t: "sub", a, b });
 const num = (q) => ({ t: "num", v: q });
-const vr = (n) => ({ t: "var", n });
 
 /** Polinom (koeficienti Q) v spremenljivki x kot izraz Lean. */
 function polinomLean(p, x) {

@@ -377,7 +377,6 @@ export function obratno(izrek, imena) {
 
 // ---------- primerjava pomena ----------
 const razlika = (a) => ({ t: "sub", a: a.a, b: a.b });
-const NIC = { t: "num", v: new Q(0n) };
 
 /** Isti izraz: enak zapis ali točno ista racionalna funkcija (kjer sta definirana). */
 function enakIzraz(a, b, imena) {

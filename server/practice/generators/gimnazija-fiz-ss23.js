@@ -56,7 +56,6 @@ const withConsts = (text, given) => {
 };
 const T = (text, answer, hint, given, find, formula, steps) => ({ text: withConsts(text, given), answer, hint, data: { given, find }, formula, solution: steps.join("\n") });
 const ime = (r) => r.pick(NAMES);
-const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : d === 3 ? "na tri decimalke" : `na ${d} decimalke`);
 const KT = (t) => t + 273;
 
 export const GIMNAZIJA_FIZ_SS23 = wrapGens([

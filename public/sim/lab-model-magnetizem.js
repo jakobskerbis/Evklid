@@ -439,7 +439,6 @@ export const TISKANINA = { R: 0.03, Rth: 40, tau: 60 };
 // Sosednja magneta se stikata, zato je polje v sredini enakomerno.
 const LNCOSH = (y) => Math.abs(y) + Math.log1p(Math.exp(-2 * Math.abs(y))) - Math.LN2;
 const F_TANH = (u, lam) => lam * LNCOSH(u / lam); // ∫ tanh(u/λ) du
-export const poljeReze = (magneti, x, lam = MAGNETI.rob) => magneti.reduce((s, m) => s + (m.B / 2) * (Math.tanh((x - m.x1) / lam) - Math.tanh((x - m.x2) / lam)), 0);
 export function integralPolja(magneti, a, b, lam = MAGNETI.rob) {
   let s = 0;
   for (const { x1, x2, B } of magneti) s += (B / 2) * (F_TANH(b - x1, lam) - F_TANH(a - x1, lam) - F_TANH(b - x2, lam) + F_TANH(a - x2, lam));
