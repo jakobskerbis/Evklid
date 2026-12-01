@@ -596,6 +596,7 @@ function nazaj({ entries = [null], view = "path" } = {}) {
     gamesBack: () => false,
     scanBack: () => false,
     meView: (v) => ["me", "settings", "progress", "graph"].includes(v),
+    tabbarFourth: () => null, // četrto mesto po cilju (app.js, zunaj izreza); brez profila Tekmovanja kot na računalniku doslej (UX-111)
   };
   vm.runInNewContext(
     `${src}
