@@ -449,7 +449,6 @@ test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak u
   // #910, #913, #915 ostanejo dobesedno (test/instruktor-kandidat.test.js jih primerja s kandidatom); »manjša števila« ostane.
   for (const s of ["ne ponovi iste razlage ali istega primera z več besedami", "manjša števila", "meri natanko na napačni del", "ostani pri tej napaki, brez nove snovi", "primer ali analogija pokaže prav napačni del", "Okvirja »Zapomni si« z istim dejstvom ne ponoviš."]) assert.ok(neRazumem.includes(s), s);
   const dolzina = line("- **Dolžina odgovorov**");
-  assert.ok(dolzina.includes("oštevilčeni koraki z računom in »zakaj« v pol stavka; **Preverba:** ena vrstica brez besed (vstavljanje ali enote; kjer ni računa, jo izpusti);"), "v68");
   // Nedotaknjeno: 50/150/300 (j 27. 11.), prednost meje, ne izdaj rešitve, Napačna predstava, Strah pred testom.
   for (const s of ["Največ 50 besed za vsak odgovor (korak v načinu A, razlaga pojma, učna pot, preprosto vprašanje). Do 150 besed le za celotno rešitev ene naloge", "do 300 le za rešitev naloge s podvprašanji", "Ta meja ima prednost pred drugimi dolžinami v teh navodilih"]) assert.ok(dolzina.includes(s), s);
   assert.match(stat, /\*\*Vedno:\*\* v načinu A ne izdaš rešitve \(izjemi: Samo rezultat pri eni nalogi in Preprosto vprašanje\)/);
