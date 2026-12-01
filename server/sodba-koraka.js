@@ -29,9 +29,12 @@ const OPS_EDGE = /^[*/^·×÷:]|[+\-−–*/^·×÷:=]$/;
 const VAR_OK = /^[xyztnmpqbcdfghrw]$/;
 
 // Besedilo za iskanje: LaTeX v $…$ v navaden zapis (»\frac{1}{2}« → »((1)/(2))«), »·« in podobno ostane.
+// Nadpisana števila za števko ali zaklepajem (»2³«, »(x-1)²«) so potenca: »2³ = 9« je račun (AUDIT-116).
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 function plain(text) {
   return String(text || "")
     .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => ` ${texToText(a ?? b)} `)
+    .replace(/(?<=[\d)])[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => SUP[c]).join("")}`)
     .replace(/[   ]/g, " ");
 }
 
@@ -61,11 +64,19 @@ function runs(text, chars) {
     if (!core.includes("=")) continue;
     // Levi rob: brez ločila pred zapisom ne sme stati črka, števka ali indeks (»x2 = 3«, »f(2) = 5«, »log_2 8«);
     // beseda pred presledkom ne sme biti en sam znak (druga neznanka) ali del računa (»2 na 3 = 8«, »sin 30 = 0,5«).
+    // Znak tik pred zapisom (za vodilnim presledkom je to presledek: »Torej 2^3 = 9« ni »j2^3«, AUDIT-116).
+    // Veriga za izrazom z neznanko (»x(x-2) = 2^3 = 9«): levi del ni račun, številska veriga za prvim »=« je lahko.
+    // Ker je konec take verige lahko tudi površno zapisan naslednji korak (»x + 1 = 2·3 = 7«), se sodi le, če učenec
+    // isto število potem uporabi naprej (arithmeticFindings: after).
+    let varChain = false;
     if (!named && !SENT_END.test(lead)) {
-      const prev = t[start - 1];
-      if (prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) continue;
-      const w = wordBefore(t, start);
-      if (w && (w.length === 1 || OP_WORD.test(w))) continue;
+      const prev = t[start + lead.length - 1];
+      const w = wordBefore(t, start + lead.length);
+      if ((prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) || (w && (w.length === 1 || OP_WORD.test(w)))) {
+        if (core.split("=").length < 3) continue;
+        core = core.slice(core.indexOf("=") + 1).trim();
+        varChain = true;
+      }
     }
     // Desni rob: črka takoj za zapisom (»2x = 5y«) ali enota oz. beseda računa za presledkom (»= 54 cm«, »= 6 krat«).
     if (!SENT_END.test(trail)) {
@@ -78,7 +89,7 @@ function runs(text, chars) {
     // Deljenje z ostankom (»7 : 2 = 3, ostanek 1«, »7 : 2 = 3 ost. 1«).
     if (/^[\s,;:(]*(?:ost\p{L}*|rem\p{L}*|r\s*\d)/iu.test(t.slice(end, end + 30))) continue;
     if (OPS_EDGE.test(core.replace(/\s+/g, ""))) continue;
-    out.push({ core });
+    out.push({ core, ...(varChain ? { after: t.slice(end) } : {}) });
   }
   return out;
 }
@@ -123,6 +134,7 @@ const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 // »=« za točno vrednost, »≈« za zaokroženo (»1/2 + 1/3 ≈ 0,833333«, »x_1 ≈ 0,697224«): zaokrožena ni enakost.
 const rel = (v, tex = false) => (Math.abs(Number(v.toPrecision(6)) - v) <= 1e-12 * Math.max(1, Math.abs(v)) ? "=" : tex ? "\\approx" : "≈");
 const show = (s) => s.replace(/\s+/g, " ").trim();
+const escNum = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Napačni računi brez neznank v učenčevem sporočilu: [»a = b« z izračunano vrednostjo]. */
 export function arithmeticErrors(text) {
@@ -133,7 +145,7 @@ function arithmeticFindings(text) {
   const t = plain(text);
   if (t.length > 1500 || DOUBT_RE.test(t)) return [];
   const out = [];
-  for (const { core } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√π!=`)) {
+  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√π!=`)) {
     // Decimalna pika in vejica v istem zapisu (»8.30 = 8,5«: ura?): nejasno.
     if (/==/.test(core) || (/\d\.\d/.test(core) && /\d,\d/.test(core))) continue;
     const parts = core.split("=");
@@ -145,7 +157,9 @@ function arithmeticFindings(text) {
       // račun pa pravilen, zato koda ne sodi.
       const head = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(parts[i + 1]);
       if (head && value(head[1]) !== null && same(parts[i], vals[i], head[1], value(head[1]))) continue;
-      if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1])) {
+      // veriga za neznanko (runs: after): le, če se napačna vrednost pojavi v nadaljevanju (»… = 9, zato … − 9 = 0«)
+      const used = after === undefined || new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after);
+      if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1]) && used) {
         const right = `${show(parts[i])} ${rel(vals[i], true)} ${fmt(vals[i]).replace(",", "{,}")}`;
         // Ura s piko, angleška vejica za tisočice, periodični zapis ali rezultat besedilne naloge (zaokroženo deljenje,
         // pretvorba enot): sodba kot main, opombe brez modela pa ne (pregled B, b984798b3).
