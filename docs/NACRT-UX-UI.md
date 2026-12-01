@@ -65,11 +65,17 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-100 | P2 | Ležeči telefon | Mali navpični drsniki ▲▼ (6×, 3 elementi) | `div.messages`, `div.sc-history`, `main.view.narrow` | 844 × 390, klepet, kalkulator, naloga | PR 2. `sc-history` je kalkulator, zato gre v register AUDIT | Dimni test: 0 opozoril »mali navpični drsnik« |
 | UX-101 | P1 | Ležeči telefon | Stran je za 18–40 px višja od zaslona, zato drsi stran in ne pogled | `klepet-prijava-tel`, `klepet-funkcija-tel` | 844 × 390, klepet z odprtim vnosom | PR 2: višina pogleda (`dvh`, `visualViewport`, varna območja) | 0 opozoril »cela stran je višja« |
 | UX-102 | za preverbo | Ležeči telefon | Klik `[view-chat]` ne uspe v 5 s. Na posnetku je klepet že odprt, zato je to lahko napaka testa | korak `tel-klepet` | 844 × 390, spodnja vrstica | PR 2 | korak uspe; vsi gumbi menija so vidni in klikljivi |
-| UX-103 | za preverbo | Fokus | Fokus na datumskem polju ni viden. Verjetno lažni alarm: Chromium pri `type=date` označi notranji del polja | `input#onb-goal-date`, obe legi | Tab skozi uvodni ogled | PR 3 | Tipkovnica: 0 težav |
+| UX-103 | rešeno 1. 12. | Fokus | Fokus na datumskem polju ni viden. Potrjena napaka (§2a), ne lažni alarm | `input#onb-goal-date`, obe legi | Tab skozi uvodni ogled | PR 3 | Tipkovnica: 0 težav |
 | UX-104 | P1 | Prekrivanje | Mehurček prekrije polje »Kaj je narobe…« pri prijavi napake | `lekcija-prijava-tel`, 390 pokončno | Lekcija → prijavi napako | PR 1 | kot UX-022 |
 | UX-105 | P2 | Prekrivanje | Obvestila in plavajoči elementi prekrijejo odgovore, lekcije in simulacije | Zunanji pregled | Obvestilo med lekcijo ali simulacijo | PR 1 | Nov test prekrivanja: obvestilo ne prekrije nobenega kontrolnika |
 | UX-106 | P1 | Ležeči telefon, vnos | Tipkovnica za vnos (123/ABC/f(x)) zasede ves zaslon 844 × 390, besedila naloge se ne vidi | `tel-390-lezece-temna/024-tel-naloga.png` | Naloga, odpri vnos | `vnos-formul.js` je kalkulator, zato gre v register AUDIT; postavitev okoli tipkovnice reši PR 2 | Naloga in vnos sta hkrati vidna |
 | UX-107 | P2 | Prekrivanje | Števec korakov »1/11« prekrije besedilo »Cilji: …« | `tel-390-pokoncno-temna/036-lekcija-prijava-tel.png` | Lekcija po korakih, 390 pokončno | Najprej preveriti #1050 (profil A), sicer PR 1 | Števec ne prekrije besedila |
+| UX-108 | rešeno | Ležeči telefon | Pasici z dolgim besedilom vzameta 130 px od 390 px | dimni test 1. 12. | 844 × 390, uvod | ta seja, `touch.css` | Pasica v eni vrstici |
+| UX-109 | P1, pilot | Račun | Zaslon »Ustvari profil« se po registraciji odpre na sredini (drsi `#view-auth`, ne okno); »Za koga je profil?« ni viden | pregled pilota 1. 12. | EVKLID_ACCOUNTS=1, nov račun | ta seja, `account.js` `naVrh()` | `test/profil-na-vrhu.test.js` (telefon, iPad, 1440) |
+| UX-110 | P1, pilot | Telefon pokončno, vnos | Evklidova tipkovnica dvigne polje na sredino, besedilo naloge zdrsne pod glavo | pregled pilota 1. 12. | Vadnica, prva naloga, 390 × 844 | ta seja, `tipkovnica.js` `pokaziNalogo()` | `test/tipkovnica-naloga.test.js` |
+| UX-111 | P2, po pilotu | Navigacija | Na računalniku ni zavihka Matura (je Tekmovanja), čeprav je cilj matura | pregled pilota 1. 12. | 1440, cilj matura | – | Zavihek sledi cilju |
+| UX-112 | P2, po pilotu | Besedila | Trije podobni »testi«: Test predznanja, Preizkus znanja, Preskoči s preizkusom znanja | pregled pilota 1. 12. | Učna pot | – | En izraz za en pojem |
+| UX-113 | P3, po pilotu | Glava | Učencu je prikazan strošek »0,00 €« | pregled pilota 1. 12. | glava, profil učenca | – | Strošek vidi samo skrbnik |
 
 ### axe-core (PR 3)
 
