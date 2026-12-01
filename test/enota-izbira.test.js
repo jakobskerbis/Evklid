@@ -318,7 +318,8 @@ test("pregled 786-2, A: pravilno pretvorjen rezultat (druga predpona) je pravile
   // °C ↔ K in min ↔ s ostaneta napačna enota.
   assert.equal(conv({ type: "number", value: 20, unit: "°C" }, "293,15 K"), "unit");
   assert.equal(conv({ type: "number", value: 2, unit: "min" }, "120 s"), "unit");
-  assert.equal(unitFactor("km/h", "m/s"), null);
+  // sestavljene enote od 1. 12. 2026 (j kartica, AUDIT-108): test/sodbe-vadnice.test.js
+  assert.ok(Math.abs(unitFactor("km/h", "m/s") - 1 / 3.6) < 1e-12);
   assert.equal(unitFactor("mN", "N"), 1e-3);
   assert.equal(unitFactor("cm²", "m²"), 1e-4);
   // Pravilo »besedilo zahteva enoto«.
