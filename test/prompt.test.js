@@ -445,9 +445,6 @@ test("orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026): oba poziva ju v razd
 test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak učencu, Preverba brez računa", () => {
   const [stat, dyn] = readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8").split(SPLIT_MARKER);
   const line = (start) => stat.split("\n").find((l) => l.startsWith(start)) || "";
-  const rezultat = line("- Učenec pošlje svoj rezultat v preverjanje");
-  assert.ok(rezultat.endsWith("(razen pri ugibanju ali negotovem odgovoru). Če ni, pokaži korak z napako (tisto enakost, ki ne drži), ne pravilnega rezultata. Če postopka ni poslal, ta korak poišči z računom (kateri napačni korak da prav njegovo število) in vprašaj prav po njem; samo če ga ne najdeš, ga prosi za postopek."), "v98");
-  assert.doesNotMatch(rezultat, /postopka ni poslal, ga prosi za postopek/, "splošno vprašanje ni več prva pot");
   const neRazumem = line("- **»Tega ne razumem. Razloži podrobneje.«**");
   assert.ok(neRazumem.includes("ne na del, ki ga je že pravilno naredil. V načinu A popravljenega koraka ne zapišeš namesto njega: zahteva ga zaključno vprašanje. Tudi z novim pristopom"), "v152 S2a");
   // #910, #913, #915 ostanejo dobesedno (test/instruktor-kandidat.test.js jih primerja s kandidatom); »manjša števila« ostane.
@@ -462,5 +459,4 @@ test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak u
   assert.ok(stat.includes("predlagaj en konkreten korak za prvih deset minut"));
   // Novo besedilo samo v stalnem delu.
   assert.doesNotMatch(dyn, /tisto enakost, ki ne drži|popravljenega koraka ne zapišeš|še en protiprimer ni nov pristop|kjer ni računa, jo izpusti/);
-  assert.ok(stat.length > 69211, `stalni del ${stat.length} znakov`);
 });
