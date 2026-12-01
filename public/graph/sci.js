@@ -7,7 +7,7 @@ import { analyze, solutionTex, intervalsTex, systemTex, ANGLE_SUP, integralError
 import { commandName } from "./cas.js";
 import { chapterProfile, adaptKeys } from "./tipke-poglavja.js";
 import { graphable } from "./v-graf.js";
-import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX } from "./sci-vnos.js";
+import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX, openerLen } from "./sci-vnos.js";
 import { chemSub, chemNumbers } from "./molska.js";
 import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, OFFSET_TEMP } from "./enote.js";
 import { pomanjsaj, prilagodiSirini } from "../sirina.js";
@@ -977,6 +977,22 @@ export function createScientific(root, opts) {
       const from = glyphBoxes(prev);
       prev.innerHTML = entryHtml(stopsTex(entry.base));
       x = mapX(x, from, glyphBoxes(prev));
+      // AUDIT-115: dotik na ime operatorja (lim, sin, log): leva polovica pred ime, desna za odpiralo v telo. Brez tega je
+      // pri »lim« zmagala točka v spodnji meji (x→|0), ki je skoraj točno pod črko »m«.
+      const word = opWordAt(prev, x, y);
+      if (word) {
+        const left = [...prev.querySelectorAll("[data-evk-p]")]
+          .map((el) => ({ p: Number(el.dataset.evkP), b: (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect() }))
+          .filter((c) => c.b.left <= word.left + 2 && c.b.bottom >= word.top && c.b.top <= word.bottom)
+          // v vrstici imena (navpično najbližje sredini imena), ne v meji pod njim (x→0 pri lim), nato najbolj desno
+          .sort((a, b) => Math.abs(cy(a.b) - cy(word)) - Math.abs(cy(b.b) - cy(word)) || b.b.left - a.b.left)[0];
+        if (left) {
+          const after = left.p + openerLen(entry.base.raw, left.p);
+          const inBody = x > (word.left + word.right) / 2 && after > left.p && prev.querySelector(`[data-evk-p="${after}"]`);
+          prev.innerHTML = shown;
+          return inBody ? after : left.p;
+        }
+      }
       for (const el of prev.querySelectorAll("[data-evk-p]")) {
         // okvir same merilne črte (0,4 em nad osnovnico), ne vrstice okoli nje: vrstici števca in imenovalca se prekrivata
         const b = (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect();
@@ -989,6 +1005,19 @@ export function createScientific(root, opts) {
     } catch {}
     prev.innerHTML = shown;
     return best && Number.isFinite(best.p) ? best.p : input.value.length;
+  }
+  const cy = (b) => (b.top + b.bottom) / 2;
+  // okvir imena operatorja (\lim, \sin, \log …: besedilo v .mop) pod točko (x, y) ali null
+  function opWordAt(root, x, y) {
+    const w = document.createTreeWalker(root.querySelector(".katex-html") || root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode()); ) {
+      if (!/^[A-Za-z]{2,}$/.test(n.data) || !n.parentElement.closest(".mop")) continue;
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      const b = r.getBoundingClientRect();
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return b;
+    }
+    return null;
   }
   // Dotik: Chromium (Android) klik premakne proti sredini polja (prilagoditev dotika, ~8 px); kazalec postavimo po
   // točki, kjer se je prst res dotaknil (pointerdown), ne po kliku (AUDIT-003: dotik na števec ni v imenovalcu).

@@ -83,7 +83,10 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       let checked = 0;
       for (const ex of EXPR) {
         const base = appBase(ex);
-        await set(ex, ex.length);
+        // AUDIT-115: znake izmeri z enakim kazalcem kot ob dotiku (na začetku); narisan kazalec ima širino in premakne
+        // znake za njim, zato je meritev s kazalcem na koncu na WebKitu zadela sosednji znak (»1« v (4+5)/(6−1) → @1)
+        await set(ex, 0);
+        await settle();
         const glyphs = await page.evaluate(() => {
           const root = document.querySelector(".sc-preview .katex-html");
           const out = [];
