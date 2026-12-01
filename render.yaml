@@ -61,6 +61,11 @@ services:
       # Člani pilota (docs/stroski-ai.md »Pilot in lastnik«): e-naslovi z vejicami, zadnji dan pilota.
       - key: EVKLID_PILOT_EMAILS
         sync: false
+      # Zadnji dan pilota (j 1. 12. 2026): po njem člani preidejo na običajni paket, kode vabil se nepovratno izbrišejo.
+      # Podaljšanje: nov datum tukaj (PR); ne sme biti pred PILOT_DO_DEFAULT (server/accounts/pilot-meja.js,
+      # test/pilot-konec.test.js). Velja šele, ko /healthz/stanje → pilot.do pokaže novi datum (prenese ga sinhronizacija
+      # Blueprinta, ne objava kode), in to pred polnočjo na koncu zadnjega dne. Straža pošlje e-pošto 7, 3 in 1 dan prej
+      # ter zadnji dan; od 14 dni prej je samo vrstica v dnevniku zagona (docs/spremljanje.md → Konec pilota).
       - key: EVKLID_PILOT_DO
         value: "2027-01-31"
       # Ključ za tedenski izvoz kozmetike (GET /api/kozmetika/export, docs/kozmetika-posodobitve.md).

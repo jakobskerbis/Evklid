@@ -43,7 +43,8 @@
 
 /* ---------- telefon: posamezni glavni gumbi čez celo širino, kot v .actions ---------- */
 @media (max-width: 760px) {
-  .form-actions > button.primary { flex: 1; }
+  /* flex: 1 1 auto: glavni gumb se raje prelomi v svojo vrsto, kot da bi se mu lomil napis (pregled #1270). */
+  .form-actions > button.primary { flex: 1 1 auto; }
   .contest-card > button.primary { width: 100%; }
   .back { min-height: 44px; }
   /* Dolg namig v polju klepeta naj ne gre v drugo vrstico. */
