@@ -193,7 +193,12 @@ function closeNotice(dlg, go) {
     // Prvi preizkus (pilot-vrstni-red.js): pomakni do gumba »Začni preizkus«, da je na telefonu viden pod navodilom.
     const first = !!dlg.dataset.first;
     const to = { survey: "#pn-survey", quiz: "#pn-quiz" }[what] || (first ? '#pn-quiz [data-pn="quiz-start"]' : null);
-    if (to) setTimeout(() => $(to)?.scrollIntoView({ block: first ? "center" : "start", behavior: "smooth" }), 50);
+    if (to)
+      setTimeout(() => {
+        const el = $(to);
+        el?.scrollIntoView({ block: first ? "center" : "start", behavior: "smooth" });
+        if (first) el?.focus({ preventScroll: true }); // fokus ne ostane na <body> (pregled 3, #1248)
+      }, 50);
   }
 }
 
