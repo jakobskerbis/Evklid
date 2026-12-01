@@ -4485,6 +4485,9 @@ initOkna({
     };
   },
   toast: (m) => toast(m, "check"),
+  // »Ponastavi postavitev« vrne zavihke v red iz index.html, kjer so Tekmovanja pred Jaz: pri cilju NPZ ali matura
+  // gre tja spet zavihek Matura (UX-111).
+  afterReset: syncCompetitionTab,
 });
 
 // Ločnice med deli strani (public/razdelilnik.js, docs/oblikovanje.md »Spreminjanje velikosti delov«):

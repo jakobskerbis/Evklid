@@ -821,6 +821,7 @@ export function resetLayout() {
   bstate = {};
   ls.del(BUBBLE_KEY);
   refreshBubble();
+  ctx.afterReset?.(); // privzeti red je iz index.html: aplikacija postavi zavihke, ki sledijo profilu (UX-111)
 }
 
 function setOn(on) {
@@ -859,7 +860,7 @@ export function restoreWindows() {
 
 /**
  * ctx: { showView(name), initView(name), leaveView(name), leaveMain(name), mainView(),
- *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg) }
+ *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg), afterReset() }
  */
 export function initOkna(opts) {
   ctx = opts;

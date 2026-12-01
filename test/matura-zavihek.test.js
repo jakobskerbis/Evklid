@@ -22,6 +22,15 @@ test("računalnik: pri cilju matura zavihek Matura namesto Tekmovanj, Tekmovanja
   const store = openDb(":memory:");
   const app = createApp(store, { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
+  // Strežnik se zapre tudi, ko pade trditev v delu za računalnik (sicer test obvisi do časovne meje).
+  try {
+    await preveri(store, server);
+  } finally {
+    server.close();
+  }
+});
+
+async function preveri(store, server) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const add = (name, s) => Number(store.db.prepare("INSERT INTO students (name, settings) VALUES (?, ?)").run(name, JSON.stringify(s)).lastInsertRowid);
   const ana = add("Ana", settings("matura"));
@@ -64,6 +73,13 @@ test("računalnik: pri cilju matura zavihek Matura namesto Tekmovanj, Tekmovanja
     await p.waitForSelector('.okno[data-view="competition"] #view-competition');
     assert.equal(await p.locator("#me-tab-top.floating").count(), 1, "pika na Jaz za okno Tekmovanj");
     await p.evaluate(() => window.evklid.closeWindow("competition"));
+
+    // 1b) »Ponastavi postavitev« v Nastavitvah: Matura ostane pred Jaz (privzeti red iz index.html ima Tekmovanja tam).
+    await p.evaluate(() => window.evklid.showView("settings"));
+    await p.click('details[data-skupina="videz"] > summary');
+    await p.click("#okna-card .okna-reset");
+    assert.deepEqual(await topTabs(p), ["path", "uci", "chat", "scan", "graph", "exams", "me"]);
+    await p.click('.topbar .tab[data-view="path"]'); // ob ponovnem nalaganju se odpre zadnji pogled
 
     // 2) Shranjeni red zavihkov: Matura dobi mesto, ki ga ima v redu prvi od obeh (tu Tekmovanja čisto spredaj).
     await p.evaluate(() => localStorage.setItem("evklid.vrsta.tabs", JSON.stringify(["competition", "path", "uci", "chat", "scan", "graph", "me", "exams"])));
@@ -109,8 +125,7 @@ test("računalnik: pri cilju matura zavihek Matura namesto Tekmovanj, Tekmovanja
     assert.deepEqual(napake, []);
   } finally {
     await tel.close();
-    server.close();
   }
-});
+}
 
 test.after(() => chromium?.close());
