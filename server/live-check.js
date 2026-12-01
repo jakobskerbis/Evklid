@@ -13,7 +13,7 @@
 //      odgovori še enkrat s skrito ugotovitvijo preverjevalca.
 // Vse izklopi EVKLID_LIVE_CHECK=0. Stroški: docs/stroski-ai.md, kakovost: docs/kakovost.md.
 import "./env.js";
-import { solve, texToText, prep } from "../public/scan/solvecore.js";
+import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { joinThousands, digitGap } from "../public/graph/math.js";
 import { parse, compile, calcText } from "../public/graph/math.js";
 import { verifyAi } from "../public/scan/verify.js";
@@ -78,7 +78,10 @@ function mathOnly(c) {
 
 const opsCount = (c) => (c.replace(/^\s*[-+]/, "").match(/[+\-*/^·×÷:]/g) || []).length;
 // Že rešena oblika (»x = 5«, »-3 = y«) ni naloga: tako bi »potrdili« učenčev odgovor.
-const solvedForm = (c) => /^\s*[a-z]\s*=\s*[-+]?\s*[\d.,]+\s*$|^\s*[-+]?\s*[\d.,]+\s*=\s*[a-z]\s*$/i.test(c);
+// Mešano število po mesanaStevila (»x = 2 1/2« → »x = (2+1/2)«, TeX »(2+((1)/(2)))«) je tudi število (AUDIT-105).
+const SOLVED_NUM = String.raw`[-+]?\s*(?:[\d.,]+|\(\d+\+\(*\d+\)*\/\(*\d+\)*\))`;
+const SOLVED = new RegExp(`^\\s*[a-z]\\s*=\\s*${SOLVED_NUM}\\s*$|^\\s*${SOLVED_NUM}\\s*=\\s*[a-z]\\s*$`, "i");
+const solvedForm = (c) => SOLVED.test(c);
 
 function answerText(r, type) {
   const a = r.answer || {};
@@ -150,7 +153,8 @@ export const looksLikeTask = (text) => stripLead(text).task || !!presolve(text, 
  */
 // »\frac14«, »\frac12 x«, »\sqrt4« brez oklepajev: texToText jih bere narobe, zato koda o njih ne sodi.
 export function presolve(text, { first = true, narrow = true } = {}) {
-  const src = String(text || "");
+  // »x + 1\frac{1}{2} = 4«, »x + 2 1/2 = 4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
+  const src = mesanaStevila(String(text || ""));
   if (!src.trim() || src.length > 600) return null;
   if (!first && !stripLead(src).task) return null;
   const problems = [];

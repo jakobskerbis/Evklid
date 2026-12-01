@@ -1,7 +1,7 @@
 # E-pošta: vabilo v pilot (gimnazijci)
 
 Pošlje j sam, vsakemu posebej. Pred pošiljanjem zamenjaj `KODA` (koda te osebe iz `EVKLID_VABILA`, `server/vabila.js`),
-`[IME]` in `[KONTAKT]` (npr. e-naslov ali telefon). Datum je zadnji dan pilota (`EVKLID_PILOT_DO`, privzeto 31. 1. 2027);
+`[IME]` in `[KONTAKT]` (npr. e-naslov ali telefon). Datum je zadnji dan pilota (`EVKLID_PILOT_DO`, privzeto 31. 1. 2027, j 1. 12. 2026);
 če ga spremeniš, popravi tudi tukaj. Članstvo je samodejno (#751): registracija iz povezave s kodo in potrditev e-naslova
 porabita kodo in račun je v pilotu. Koda velja za en račun. Za izključitev kodo umakneš iz `EVKLID_VABILA` (najpozneje v
 30 min odpadejo meja, naloge in »Povej mnenje«, fotografije pilota se izbrišejo; koda na seznamu nazaj članstva ne vrne;
@@ -22,7 +22,7 @@ V pilotu lahko do vključno 31. januarja 2027 inštruktorju brezplačno postavi�
 Kako začneš:
 1. Odpri https://evklid.app/vabilo?koda=KODA
 2. Ustvari račun in potrdi e-naslov (s tem si v pilotu).
-3. Reši prvo nalogo na učni poti.
+3. Najprej reši preizkus znanja (12 nalog), nato vadi.
 
 Prosim te samo za iskreno mnenje: kaj ti pomaga in kaj te moti. Vsaka pripomba šteje.
 

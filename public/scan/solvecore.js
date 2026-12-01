@@ -1930,6 +1930,19 @@ function factorRest(p, steps) {
   return null;
 }
 
+// Mešano število v besedilu NALOGE je vsota (AUDIT-105): »1\frac{1}{2}«, »2\tfrac{1}{2}« (tako ga piše tudi Q.tex
+// { mixed: true }, algebra.js) in »2 1/2« so 1 + 1/2 oziroma 2 + 1/2, ne zmnožek (texToText da »1((1)/(2))«, prep »2 (1/2)«).
+// Samo celo število tik pred številskim pravim ulomkom; ne za eksponent ali indeks (x^2\frac{1}{2}), decimalno število,
+// črko, zaklepaj ali »1 000/…« (tisočice). Učenčeva vrstica ostane nejasna (sodba-koraka.js value, pregled #976).
+const MESANO_TEX = /(?<![\w.,^_}\])\\])(\d+)\s*\\[dt]?frac\s*\{\s*([1-9]\d*)\s*\}\s*\{\s*(\d+)\s*\}/g;
+const MESANO = /(?<![\w.,^_)\]}*/])(\d+) +([1-9]\d{0,1})\s*\/\s*(\d+)(?![\d.,/^!(])/g;
+export function mesanaStevila(s) {
+  const prav = (b, c) => Number(b) < Number(c);
+  return String(s ?? "")
+    .replace(MESANO_TEX, (m, a, b, c) => (prav(b, c) ? `(${a}+\\frac{${b}}{${c}})` : m))
+    .replace(MESANO, (m, a, b, c) => (prav(b, c) ? `(${a}+${b}/${c})` : m));
+}
+
 // TeX razcepa → besedilo za preverjanje
 export function texToText(s) {
   let out = String(s)

@@ -99,7 +99,6 @@ async function withServer(fn) {
 }
 
 const mails = (stripe) => stripe.calls.filter((c) => c.host === "api.resend.com").map((c) => c.body);
-const lastSession = (stripe) => stripe.calls.filter((c) => c.path === "/v1/checkout/sessions" && c.method === "POST").at(-1);
 
 async function account({ client, stripe }, email, extra = {}) {
   const a = client();

@@ -1,6 +1,6 @@
 // Meja inštruktorja za pilot in lastnika (j 2026-11-06 12:14).
 // - Član pilota: potrjen e-naslov v EVKLID_PILOT_EMAILS ali porabljena koda vabila, ki je še na seznamu EVKLID_VABILA
-//   (#751, server/vabila.js; koda se porabi šele ob potrditvi e-naslova), do vključno EVKLID_PILOT_DO (privzeto 2027-01-31, po
+//   (#751, server/vabila.js; koda se porabi šele ob potrditvi e-naslova), do vključno EVKLID_PILOT_DO (privzeto 2027-01-31, j 1. 12. 2026; po
 //   slovenskem času). Do konca pilota ima VSAK profil računa (j 2026-11-06 17:0x) brezplačno mejo PLAČANEGA paketa
 //   svoje stopnje (stopnja na začetku meseca, strošek AI krije j), potem samodejno spet svoj običajni paket.
 // - Lastnik: potrjen e-naslov v EVKLID_ADMIN_EMAILS. Inštruktor brez meje (brez zaustavitve), poraba se še vedno

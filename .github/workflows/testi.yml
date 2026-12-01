@@ -1,5 +1,5 @@
 # Testi ob vsakem PR in vsaki združitvi v main (j 2026-11-06: »Da, nastavi«).
-# Pet poslov za objavo: »testi« (npm test v 4 delih hkrati), »preveri« (v 3 delih hkrati) (scripts/preveri-aplikacijo.cjs, klik skozi
+# Pet poslov za objavo: »testi« (npm test v 8 delih hkrati, razdeljen po trajanju), »preveri« (v 4 delih hkrati) (scripts/preveri-aplikacijo.cjs, klik skozi
 # vso aplikacijo na računalniku in telefonu), »hrosci« (scripts/najdi-hrosce.mjs, brez strežnika), »tipi« (TypeScript mobilne aplikacije)
 # in »lekcije« (scripts/check-lesson.js --strogo, samo ob spremembi lekcij ali preverjevalnika). Vsi v preizkusnem načinu (EVKLID_MOCK=1): brez pravih
 # ključev, brez klicev AI, Stripe ali e-pošte, brez .env. Ob napaki se naložijo dnevniki in posnetki
@@ -36,17 +36,72 @@ env:
   # --test-force-exit pa konča proces, ki ga odprt brskalnik sicer drži živega.
   TEST_ZASTAVICE: "--test-timeout=600000 --test-force-exit"
 jobs:
-  # npm test v štirih delih hkrati (--test-shard, razdelitev po datotekah; j 21. 11. 2026: »hitrejše testiranje«):
-  # ~12–17 min zaporedno → ~5 min (več delov ni hitreje: priprava ~1 min na del, najdaljša datoteka ~2,3 min, preveri ~6 min; 20 hkratnih poslov je meja računa). Vsak del ima svojo ponovitev nestabilnih in svoj dnevnik. Posel »testi«
-  # spodaj združi izid delov pod starim imenom (render-objava.js, ota.yml in agenti berejo »testi«).
+  # Main brez ponovnega testiranja iste kode (j 1. 12. 2026: »skrajšaj čas testov pred objavo za vsaj 75 %«).
+  # Združitev PR (squash) ima na main isto drevo datotek (git tree SHA) kot združitveni commit, ki ga je preizkusil PR,
+  # če se main vmes ni premaknil (~55 % združitev, merjeno 27. 11.–1. 12. 2026). Zelen PR za to drevo naloži artefakt
+  # »preizkuseno-<tree>« (posel potrdilo spodaj). Ob pushu v main ga ta posel poišče; če ga najde (isti repozitorij,
+  # zagon testi.yml, posla testi in preveri zelena), težka dela (testi-del, preveri-del) preskočita, »testi« in
+  # »preveri« pa sta zelena z razlogom v dnevniku; lekcije enako, če jih je PR preveril v celoti. Drevo vsebuje tudi
+  # ta testi.yml, zato je bil preizkus narejen z istimi pravili. hrosci in tipi (~30 s) tečejo vedno.
+  # Ob kakršni koli dvomljivi ali napaki API: preizkuseno=false, torej poln zagon kot prej.
+  predhodno:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      preizkuseno: ${{ steps.isci.outputs.preizkuseno }}
+      lekcije: ${{ steps.isci.outputs.lekcije }}
+    steps:
+      # continue-on-error: zatikajoč se API (časovna omejitev) ne sme podreti zagona, ki bi sicer ves uspel
+      # (render-objava.js in ota.yml zahtevata uspešen zagon); brez izhoda = poln zagon.
+      - id: isci
+        if: github.event_name == 'push'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_ID: ${{ github.repository_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          set +e
+          tree=$(gh api "repos/$REPO/git/commits/$SHA" --jq .tree.sha)
+          if ! [[ "$tree" =~ ^[0-9a-f]{40}$ ]]; then echo "Drevesa ni mogoče prebrati: poln zagon."; exit 0; fi
+          echo "Drevo $tree"
+          runs=$(gh api "repos/$REPO/actions/artifacts?name=preizkuseno-$tree&per_page=30" \
+            --jq ".artifacts[] | select(.expired | not) | select(.workflow_run.head_repository_id == $REPO_ID) | .workflow_run.id" | sort -u)
+          for run in $runs; do
+            pot=$(gh api "repos/$REPO/actions/runs/$run" --jq '.path + " " + .event')
+            [ "$pot" = ".github/workflows/testi.yml pull_request" ] || { echo "Zagon $run: $pot, ne upoštevam."; continue; }
+            posli=$(gh api "repos/$REPO/actions/runs/$run/jobs?filter=latest&per_page=100" \
+              --jq '[.jobs[] | select((.name == "testi" or .name == "preveri") and .conclusion == "success")] | length')
+            [ "$posli" = "2" ] || { echo "Zagon $run: testi/preveri nista oba zelena, ne upoštevam."; continue; }
+            lek=$(gh api "repos/$REPO/actions/runs/$run/jobs?filter=latest&per_page=100" \
+              --jq '[.jobs[] | select(.name == "lekcije" and .conclusion == "success") | .steps[] | select(.name == "Vse lekcije (check-lesson --strogo)" and .conclusion == "success")] | length')
+            echo "Isto drevo je zeleno preizkusil PR: https://github.com/$REPO/actions/runs/$run (lekcije v celoti: $([ "$lek" = 1 ] && echo da || echo ne))"
+            echo "**Isto drevo kot zeleni PR** ([zagon $run](https://github.com/$REPO/actions/runs/$run)): npm test in preverjanje aplikacije se ne ponovita." >> "$GITHUB_STEP_SUMMARY"
+            echo "preizkuseno=true" >> "$GITHUB_OUTPUT"
+            [ "$lek" = 1 ] && echo "lekcije=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          done
+          echo "Nobenega zelenega PR z istim drevesom: poln zagon."
+
+  # npm test v osmih delih hkrati, razdeljen po izmerjenem trajanju datotek (scripts/razdeli-teste.mjs, test/trajanja.json;
+  # j 21. 11. 2026: »hitrejše testiranje«, j 1. 12. 2026: »vsaj 75 %«). Prej 4 deli s --test-shard (enako datotek na del):
+  # ~5–6,5 min; zdaj ocena ~2,3 min na del. Vsak del ima svojo ponovitev nestabilnih in svoj dnevnik. Posel »testi«
+  # spodaj združi izid delov pod starim imenom (render-objava.js, ota.yml in agenti berejo »testi«). Poslov hkrati: 8 + 4 + 4 ≤ 20 (meja računa).
   testi-del:
-    name: testi (${{ matrix.del }}/4)
+    name: testi (${{ matrix.del }}/8)
+    needs: predhodno
+    if: ${{ !cancelled() && needs.predhodno.outputs.preizkuseno != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        del: [1, 2, 3, 4]
+        del: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5
@@ -122,13 +177,16 @@ jobs:
       # Nestabilni testi: največ 1 ponovitev, samo za datoteke, ki so padle (največ 2 v delu, prej 3 v celem npm test). Ponovitev je vidna:
       # opozorilo (annotations_count > 0 v check-runs), vrstica v povzetku zagona, izhod ponovljeno=true in
       # naložen dnevnik. Več padlih datotek = prava napaka, brez ponovitve.
-      # Ukaz mora ustrezati package.json scripts.test (+ $TEST_ZASTAVICE in --test-shard).
+      # Ukaz mora ustrezati package.json scripts.test (+ $TEST_ZASTAVICE in datoteke tega dela namesto test/*.test.js).
       - name: Testi (kot npm test)
         id: npmtest
         timeout-minutes: 30
         run: |
           set +e
-          node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE --test-shard=${{ matrix.del }}/4 test/*.test.js 2>&1 | tee test.log
+          datoteke=$(node scripts/razdeli-teste.mjs ${{ matrix.del }} 8) || exit 1
+          [ -n "$datoteke" ] || { echo "::error::Del ${{ matrix.del }}/8 je prazen"; exit 1; } # brez datotek bi node --test pognal vse
+          echo "Del ${{ matrix.del }}/8: $(echo $datoteke | wc -w) datotek"
+          node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE $datoteke 2>&1 | tee test.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             # »not ok … # TODO« ni napaka (node:test ga izpiše, a ne šteje): brez tega je bila datoteka lažno »nestabilna«
@@ -138,7 +196,8 @@ jobs:
               echo "::warning::Ponovitev (1x) padlih testov: $(echo $files)"
               echo "ponovljeno=true" >> "$GITHUB_OUTPUT"
               echo "**Nestabilno – ponovljeno 1x:** $(echo $files). Dnevnik: artefakt testi-dnevnik-${{ matrix.del }}." >> "$GITHUB_STEP_SUMMARY"
-              node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE $files 2>&1 | tee -a test.log
+              # Ena za drugo: padci so bili skoraj vedno časovni (merjenje časa, WebGL) ob polnem CPU.
+              node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE --test-concurrency=1 $files 2>&1 | tee -a test.log
               status=${PIPESTATUS[0]}
             fi
           fi
@@ -152,8 +211,9 @@ jobs:
           retention-days: 7
 
   # Zelen samo, če so vsi štirje deli uspeli (tudi preklican ali preskočen del = napaka).
+  # Preskočeni deli štejejo kot zeleni samo, ko je isto drevo že zeleno preizkusil PR (posel predhodno).
   testi:
-    needs: testi-del
+    needs: [predhodno, testi-del]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -161,20 +221,24 @@ jobs:
       - name: Vsi deli npm test
         env:
           IZID: ${{ needs.testi-del.result }}
+          PREIZKUSENO: ${{ needs.predhodno.outputs.preizkuseno }}
         run: |
           echo "Deli npm test: $IZID"
+          if [ "$PREIZKUSENO" = "true" ] && [ "$IZID" = "skipped" ]; then echo "Isto drevo je zeleno preizkusil PR (posel predhodno)."; exit 0; fi
           [ "$IZID" = "success" ]
 
-  # Klik skozi aplikacijo v treh delih hkrati (računalnik, telefon, računi; ~6 min zaporedno). Posel »preveri«
+  # Klik skozi aplikacijo v štirih delih hkrati (računalnik v dveh delih po ~2 min, telefon, računi; ~6 min zaporedno). Posel »preveri«
   # spodaj združi izid pod starim imenom.
   preveri-del:
     name: preveri (${{ matrix.del }})
+    needs: predhodno
+    if: ${{ !cancelled() && needs.predhodno.outputs.preizkuseno != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        del: [racunalnik, telefon, racuni]
+        del: [racunalnik-1, racunalnik-2, telefon, racuni]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5
@@ -261,7 +325,7 @@ jobs:
           if-no-files-found: ignore
 
   preveri:
-    needs: preveri-del
+    needs: [predhodno, preveri-del]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -269,8 +333,10 @@ jobs:
       - name: Vsi deli preverjanja aplikacije
         env:
           IZID: ${{ needs.preveri-del.result }}
+          PREIZKUSENO: ${{ needs.predhodno.outputs.preizkuseno }}
         run: |
           echo "Deli preveri: $IZID"
+          if [ "$PREIZKUSENO" = "true" ] && [ "$IZID" = "skipped" ]; then echo "Isto drevo je zeleno preizkusil PR (posel predhodno)."; exit 0; fi
           [ "$IZID" = "success" ]
 
   # Tretji posel (j 2026-11-15): iskalnik hroščev brez AI, scripts/najdi-hrosce.mjs. Podvojeni ključi v kodi
@@ -324,6 +390,8 @@ jobs:
   # nepreverjene lekcije pred objavo. PR: samo, ko spremeni lekcije, preverjevalnik ali njegove neposredne uvoze; sicer
   # posel samo prevzame kodo in izračuna razliko (~15 s), da je vedno prisoten (objava ga bere). Ves korpus tudi vsako noč.
   lekcije:
+    needs: predhodno
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -338,7 +406,11 @@ jobs:
         timeout-minutes: 3
         env:
           DOGODEK: ${{ github.event_name }}
+          PREIZKUSENO: ${{ needs.predhodno.outputs.lekcije }}
         run: |
+          if [ "$PREIZKUSENO" = "true" ]; then
+            echo "Isto drevo je PR že v celoti preveril (posel predhodno): preverjanje preskočeno."; echo "da=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$DOGODEK" != "pull_request" ]; then
             echo "$DOGODEK: preverim vse lekcije."; echo "da=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -376,3 +448,31 @@ jobs:
         if: steps.spremembe.outputs.da == 'true'
         timeout-minutes: 10
         run: node scripts/check-lesson.js -q --strogo
+
+  # Potrdilo za main (posel predhodno): zelen PR zapiše, katero drevo je preizkusil (združitveni commit github.sha).
+  # Samo ime artefakta šteje; vsebina je za človeka. 14 dni zadošča za vsak PR, ki se združi brez novega pusha.
+  potrdilo:
+    needs: [testi, preveri]
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - id: drevo
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN: ${{ github.run_id }}
+        run: |
+          tree=$(gh api "repos/$REPO/git/commits/$SHA" --jq .tree.sha)
+          [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
+          echo "commit $SHA, drevo $tree, zagon $RUN" | tee potrdilo.txt
+          echo "ime=preizkuseno-$tree" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 3
+        with:
+          name: ${{ steps.drevo.outputs.ime }}
+          path: potrdilo.txt
+          retention-days: 14
+          overwrite: true
