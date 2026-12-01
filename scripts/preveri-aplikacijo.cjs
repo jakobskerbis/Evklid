@@ -486,8 +486,11 @@ async function settle(p, ms = 150) {
 }
 
 // Korak: napaka v enem koraku ne ustavi pregleda, zabeleži se z imenom koraka.
+// Trajanje korakov (izpis na koncu): za razdelitev CI na dele, ki trajajo približno enako dolgo.
+const casiKorakov = [];
 async function step(p, name, fn) {
   p.where = name;
+  const t0 = Date.now();
   try {
     await fn();
   } catch (e) {
@@ -497,6 +500,8 @@ async function step(p, name, fn) {
     problem(`${p.label} ${name}`, `korak ni uspel: ${String(e.message).split("\n")[0].slice(0, 200)} [${at}]`);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `NAPAKA-${p.label}-${name}.png`.replace(/[^\w.\-]+/g, "_")) }).catch(() => {});
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, `NAPAKA-${p.label}-${name}.html`.replace(/[^\w.\-]+/g, "_")), await p.content().catch(() => ""));
+  } finally {
+    casiKorakov.push([`${p.label} ${name}`, Date.now() - t0]);
   }
 }
 const visible = (p, sel) => p.locator(sel).filter({ visible: true }).first();
@@ -2598,6 +2603,8 @@ async function tujJezik(browser, app, phone) {
     stopServers();
   }
   for (const n of notes) console.log(`opomba: ${n}`);
+  const vsota = casiKorakov.reduce((a, [, ms]) => a + ms, 0);
+  console.log(`Najdaljši koraki (skupaj ${Math.round(vsota / 1000)} s v korakih): ${casiKorakov.sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, ms]) => `${k} ${(ms / 1000).toFixed(1)} s`).join(", ")}`);
   for (const { where, what } of opozorila) {
     console.log(`OPOZORILO ${where}: ${what}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::warning::${where}: ${what}`);

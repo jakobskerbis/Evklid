@@ -612,19 +612,26 @@ for (const f of fs.existsSync(MAT_DIR) ? fs.readdirSync(MAT_DIR).filter((x) => /
 }
 const { default: matPomoc } = await import(new URL("matura/_pomoc.js", import.meta.url));
 
-test("in a browser: matura tasks from test/matura, real measurements, then the result from them scores", { timeout: 300000 }, async (t) => {
-  if (!browser) return t.skip("Playwright ni nameščen");
-  const server = await serve();
-  t.after(() => server.close());
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: "sl-SI" });
+// Naloge tečejo v simuliranem realnem času: vsaka v svoji strani, do 4 hkrati (prej zaporedno v eni strani; CI ~1 min na test).
+async function stranMature(t, server, viewport, napake, key) {
+  const page = await browser.newPage({ viewport, locale: "sl-SI" });
   t.after(() => page.close());
-  const napake = [];
-  page.on("pageerror", (e) => napake.push(e.message));
+  page.on("pageerror", (e) => napake.push(`${key}: ${e.message}`));
   await page.goto(`http://127.0.0.1:${server.address().port}/t-mat.html`);
   await page.waitForFunction(() => window.ready);
   await page.evaluate(`(${matPomoc.toString()})()`);
+  return page;
+}
+
+test("in a browser: matura tasks from test/matura, real measurements, then the result from them scores", { timeout: 300000, concurrency: 4 }, async (t) => {
+  if (!browser) return t.skip("Playwright ni nameščen");
+  const server = await serve();
+  t.after(() => server.close());
+  const napake = [];
+  const naloge = [];
   for (const [key, { igra, znano }] of Object.entries(MAT_IGRE)) {
-    await t.test(key, async () => {
+    naloge.push(t.test(key, async (tt) => {
+      const page = await stranMature(tt, server, { width: 1280, height: 800 }, napake, key);
       const def = MATURA[key];
       await page.evaluate((k) => mount(k, "vodeno"), key);
       await page.evaluate(() => [...m.querySelectorAll(".lab-vod-nacin .seg-btn")].find((b) => txt(b) === "Matura").click());
@@ -656,8 +663,9 @@ test("in a browser: matura tasks from test/matura, real measurements, then the r
       if (z.dalec) assert.equal(z.li, "Rezultat: 0/4 Rezultat se ne ujema s tvojimi meritvami.", `${key}: iz meritev ${z.mer}`);
       // Meritve igre so se tokrat po naključju ujemale z znano vrednostjo (do 2·tol): točke po odmiku od prave vrednosti.
       else assert.match(z.li, new RegExp(`^Rezultat: ${z.pricakovano}/4 Odmik`), `${key}: iz meritev ${z.mer}`);
-    });
+    }));
   }
+  await Promise.all(naloge);
   assert.deepEqual(napake, []);
 });
 
@@ -673,20 +681,16 @@ for (const f of fs.existsSync(IGRE_OBJ_DIR) ? fs.readdirSync(IGRE_OBJ_DIR).filte
   if (d && typeof d === "object" && typeof d.igra === "function") IGRE_OBJ[path.basename(f, ".js")] = d;
 }
 
-test("in a browser: other matura tasks hide the result and score the result from the play's measurements", { timeout: 300000 }, async (t) => {
+test("in a browser: other matura tasks hide the result and score the result from the play's measurements", { timeout: 300000, concurrency: 4 }, async (t) => {
   if (!browser) return t.skip("Playwright ni nameščen");
   const server = await serve();
   t.after(() => server.close());
-  const page = await browser.newPage({ viewport: { width: 360, height: 740 }, locale: "sl-SI" });
-  t.after(() => page.close());
   const napake = [];
-  page.on("pageerror", (e) => napake.push(e.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/t-mat.html`);
-  await page.waitForFunction(() => window.ready);
-  await page.evaluate(`(${matPomoc.toString()})()`);
-  const resnica = (k) => page.evaluate((k) => import(`/sim/matura/${k}.js`).then((d) => d.default.resnica(m._labBench)), k);
+  const naloge = [];
   for (const [key, igra] of Object.entries(IGRE_OBJ)) {
-    await t.test(key, async () => {
+    naloge.push(t.test(key, async (tt) => {
+      const page = await stranMature(tt, server, { width: 360, height: 740 }, napake, key);
+      const resnica = (k) => page.evaluate((k) => import(`/sim/matura/${k}.js`).then((d) => d.default.resnica(m._labBench)), k);
       const def = MATURA[key];
       await page.evaluate(async (k) => (window.vod?.stop(), await mount(k, "matura")), key);
       assert.equal(await page.evaluate(() => txt(m.querySelector(".lab-mat h3"))), def.naslov);
@@ -715,7 +719,8 @@ test("in a browser: other matura tasks hide the result and score the result from
       const y = await resnica(key);
       if (igra.novaNeznanka) assert.notEqual(y, x, `${key}: nova naloga ima nov vzorec`);
       else assert.equal(y, x);
-    });
+    }));
   }
+  await Promise.all(naloge);
   assert.deepEqual(napake, []);
 });
