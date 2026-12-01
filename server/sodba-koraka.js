@@ -9,7 +9,7 @@
 //   3. Končna vrednost (»x = 7«) proti nalogi: claimNote iz live-check.js.
 // Po odgovoru: če inštruktor sodbi kode ne sledi (potrdi napačen korak ali zavrne pravilnega), odgovori še enkrat s
 // skrito ugotovitvijo (brez modela za pregled). Ob dvomu koda ne sodi: raje brez sodbe kot napačna sodba.
-import { solve, texToText, prep } from "../public/scan/solvecore.js";
+import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, compile, calcText, joinThousands, digitGap } from "../public/graph/math.js";
 import { NOTE_TAG, claimNote, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
 import { plainToTex, AMBIGUOUS_NUM, NOTE_AMBIGUOUS_NUM, OTHER_SYSTEM, noteLine } from "./besedilo-trditev.js";
@@ -23,15 +23,21 @@ const DOUBT_RE = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|zmot\p{L}*|ampak
 const OP_WORD = /^(?:na|krat|deljeno|plus|minus|od|times|over|divided|sin|cos|tan|tg|ctg|cot|log|ln|lg|exp|sqrt|koren\p{L}*|kvadrat\p{L}*|potenc\p{L}*|ulom\p{L}*|odstot\p{L}*|procent\p{L}*|stopin\p{L}*)$/iu;
 const UNIT_WORD = /^(?:[kcmdµμn]?(?:m|g|s|l|N|J|W|V|A|Pa|Hz|mol|bit|B)|h|min|t|a|ha|eur\p{L}*|evr\p{L}*|cent\p{L}*|°\p{L}*)(?:[²³]|\^\d|\/\p{L}*)?$/u;
 const SENT_END = /[.,;:!]/;
+const TIME_WORD = /^(?:ura|uri|ob|zdaj|sedaj|čas|time|clock|at|now)$/iu;
+// Stavčne besede pred računom (»Torej 2^3 = 9«, »Ker je 7 · 8 = 54«): zapis za njimi je račun (AUDIT-116).
+const SENT_WORD = /^(?:torej|zato|potem|nato|tako|ker|je|so|sta|sledi|velja|dobim\p{L}*|dobiš|dobi|izračuna\p{L}*|imam\p{L}*|ima|tudi|ampak|then|thus|hence|since|because|is|are|get|gives|so)$/iu;
 // Zapis se ne začne z operatorjem (razen predznaka) in se z njim ne konča: »+ 1 = 7« je konec daljšega izraza.
 const OPS_EDGE = /^[*/^·×÷:]|[+\-−–*/^·×÷:=]$/;
 // Neznanke, ki niso slovenski enočrkovni predlogi ali vezniki (»v«, »s«, »z«, »k«, »o«, »a«, »i«, »u«).
 const VAR_OK = /^[xyztnmpqbcdfghrw]$/;
 
 // Besedilo za iskanje: LaTeX v $…$ v navaden zapis (»\frac{1}{2}« → »((1)/(2))«), »·« in podobno ostane.
+// Nadpisana števila za števko ali zaklepajem (»2³«, »(x-1)²«) so potenca: »2³ = 9« je račun (AUDIT-116).
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 function plain(text) {
   return String(text || "")
     .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => ` ${texToText(a ?? b)} `)
+    .replace(/(?<=[\d)])[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => SUP[c]).join("")}`)
     .replace(/[   ]/g, " ");
 }
 
@@ -61,11 +67,22 @@ function runs(text, chars) {
     if (!core.includes("=")) continue;
     // Levi rob: brez ločila pred zapisom ne sme stati črka, števka ali indeks (»x2 = 3«, »f(2) = 5«, »log_2 8«);
     // beseda pred presledkom ne sme biti en sam znak (druga neznanka) ali del računa (»2 na 3 = 8«, »sin 30 = 0,5«).
+    // Beseda pred presledkom izloči zapis (»Korak 2: 3 · 4«, »dvakrat 3 = 6«, »pol 10 = 5«), razen stavčne besede s
+    // seznama SENT_WORD (»Torej 2^3 = 9«, »Ker je 2^3 = 9«; AUDIT-116, pregled #1255).
+    // Veriga za izrazom z neznanko (»x(x-2) = 2^3 = 9«): levi del ni račun, številska veriga za prvim »=« je lahko.
+    // Ker je konec take verige lahko tudi površno zapisan naslednji korak (»x + 1 = 2·3 = 7«), se sodi le, če učenec
+    // isto število potem uporabi naprej (arithmeticFindings: after).
+    let varChain = false;
     if (!named && !SENT_END.test(lead)) {
-      const prev = t[start - 1];
-      if (prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) continue;
-      const w = wordBefore(t, start);
-      if (w && (w.length === 1 || OP_WORD.test(w))) continue;
+      const w = wordBefore(t, start + lead.length);
+      // ura (»Ura je 23 + 2 = 1«, »Zdaj je 15:30 + 2«) je računanje po modulu ali čas, ne račun (pregled #1255)
+      const sentence = lead && SENT_WORD.test(w) && !/\d:\d\d/.test(core) && !TIME_WORD.test(wordBefore(t, t.lastIndexOf(w, start + lead.length)));
+      const prev = sentence ? " " : t[start - 1];
+      if ((prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) || (w && (w.length === 1 || OP_WORD.test(w)))) {
+        if (core.split("=").length < 3) continue;
+        core = core.slice(core.indexOf("=") + 1).trim();
+        varChain = true;
+      }
     }
     // Desni rob: črka takoj za zapisom (»2x = 5y«) ali enota oz. beseda računa za presledkom (»= 54 cm«, »= 6 krat«).
     if (!SENT_END.test(trail)) {
@@ -78,7 +95,7 @@ function runs(text, chars) {
     // Deljenje z ostankom (»7 : 2 = 3, ostanek 1«, »7 : 2 = 3 ost. 1«).
     if (/^[\s,;:(]*(?:ost\p{L}*|rem\p{L}*|r\s*\d)/iu.test(t.slice(end, end + 30))) continue;
     if (OPS_EDGE.test(core.replace(/\s+/g, ""))) continue;
-    out.push({ core });
+    out.push({ core, ...(varChain ? { after: t.slice(end) } : {}) });
   }
   return out;
 }
@@ -123,6 +140,7 @@ const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 // »=« za točno vrednost, »≈« za zaokroženo (»1/2 + 1/3 ≈ 0,833333«, »x_1 ≈ 0,697224«): zaokrožena ni enakost.
 const rel = (v, tex = false) => (Math.abs(Number(v.toPrecision(6)) - v) <= 1e-12 * Math.max(1, Math.abs(v)) ? "=" : tex ? "\\approx" : "≈");
 const show = (s) => s.replace(/\s+/g, " ").trim();
+const escNum = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Napačni računi brez neznank v učenčevem sporočilu: [»a = b« z izračunano vrednostjo]. */
 export function arithmeticErrors(text) {
@@ -133,7 +151,8 @@ function arithmeticFindings(text) {
   const t = plain(text);
   if (t.length > 1500 || DOUBT_RE.test(t)) return [];
   const out = [];
-  for (const { core } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√π!=`)) {
+  // ∛ in ∜ (tipkovnica) sta del računa: brez njiju je »∛729 = 9« postal »729 = 9« in lažen WRONG (AUDIT-117)
+  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√∛∜π!=`)) {
     // Decimalna pika in vejica v istem zapisu (»8.30 = 8,5«: ura?): nejasno.
     if (/==/.test(core) || (/\d\.\d/.test(core) && /\d,\d/.test(core))) continue;
     const parts = core.split("=");
@@ -145,7 +164,10 @@ function arithmeticFindings(text) {
       // račun pa pravilen, zato koda ne sodi.
       const head = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(parts[i + 1]);
       if (head && value(head[1]) !== null && same(parts[i], vals[i], head[1], value(head[1]))) continue;
-      if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1])) {
+      // veriga za neznanko (runs: after): le, če se napačna vrednost pojavi v nadaljevanju (»… = 9, zato … − 9 = 0«)
+      // in levi del para je račun, ne golo število (»x + 3 = 7 = 4, x = 4« je površen zapis, ne napačen račun)
+      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|[√∛∜]|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
+      if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1]) && used) {
         const right = `${show(parts[i])} ${rel(vals[i], true)} ${fmt(vals[i]).replace(",", "{,}")}`;
         // Ura s piko, angleška vejica za tisočice, periodični zapis ali rezultat besedilne naloge (zaokroženo deljenje,
         // pretvorba enot): sodba kot main, opombe brez modela pa ne (pregled B, b984798b3).
@@ -347,6 +369,10 @@ export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
   // verdictIgnored ga šteje za prezrtega le ob izrecni potrditvi (pregled prevzema 5).
   const t = String(text || "");
+  // Mešano število v UČENČEVI vrstici (»x = 2 1/2«, »$x = 4 - 1\frac{1}{2}$«) je nejasno (1 + ½ ali 1 · ½?, pregled #976):
+  // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
+  // Tudi s TeX presledkom ali za ukazom (»1\,\frac{1}{2}«, »\cdot1\frac{1}{2}«), kot value() (pregled #1246).
+  if (mesanaStevila(t) !== t || /\d\s*(?:\\[,;:! ]\s*)*\\[dt]?frac/.test(t)) return null;
   // vprašanje-predlog je kratek (isClaim: največ 120 znakov); daljše besedilo z »?« se ne razčlenjuje
   if (!/\?\s*$/.test(t) || t.length > 300) return tagClaim(calcContext(explicitCalc(t, judgeStep(t, opts)), t, opts), t, opts);
   let core = t
@@ -570,7 +596,7 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     // brezplačni paket, (x - 2)^2 = 9 → »x = 5«). Opomba zato pove, da je odgovor nepopoln.
     // rootList bere le oštevilčene rešitve (x1 = …, x2 = …): »x = 5 ali x = -1« je zanj tudi partial. Opomba
     // »INCOMPLETE« bi tedaj zavrnila popoln odgovor, zato le, ko kakšne rešitve ni nikjer med števili v sporočilu.
-    const nums = [...plain(text).matchAll(/(?<![\d.,])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
+    const nums = [...plain(text).matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
     const incomplete = partial && sols.some((s) => !nums.some((n) => has([n.x], s.x, n.tol)));
     if (incomplete) {
       const finding = `the student's value is one of the solutions, but the answer is INCOMPLETE: the task has ${sols.length} solutions (exact result of the task: ${/is CORRECT \(exact result of the task: (.+?)\)\.\n/.exec(claim)?.[1] || "several values"})`;

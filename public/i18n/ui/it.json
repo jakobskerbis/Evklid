@@ -874,6 +874,8 @@
   "chk.divZero": "Non si può dividere per 0. Scrivi un numero.",
   "chk.oneNumber": "Scrivi un solo numero (vanno bene sia la virgola sia il punto).",
   "chk.fractionForm": "Il valore è giusto, ora scrivilo come frazione a/b o come rapporto a : b.",
+  "chk.fractionExact": "Un numero decimale è solo un'approssimazione. Scrivi il valore esatto come frazione a/b.",
+  "chk.dotThousands": "Qui il punto separa le migliaia, quindi il numero inserito è mille volte troppo grande. Se intendevi un numero decimale, scrivilo con la virgola (ad es. 3,7), altrimenti controlla la conversione delle unità.",
   "chk.simplifyRatio": "Il valore è giusto, ma semplifica del tutto il rapporto.",
   "chk.partOnly": "L'espressione completa è corretta, ma il compito chiede solo {sym}. Inserisci solo quel numero.",
   "chk.partOnlyAsk": "Il compito chiede solo {sym}, non l'espressione completa. Inserisci solo quel numero.",
