@@ -27,3 +27,9 @@ test("AUDIT-134: potenca pri številskem odgovoru je »izračunaj do konca« (ne
   assert.equal(sodba({ type: "number", value: 9 }, "3²"), "format:chk.calcFully");
   assert.equal(sodba({ type: "number", value: 1024 }, "2^(10)"), "format:chk.calcFully");
 });
+
+test("AUDIT-134: oklepaj ob števki je množenje, ne del števila", () => {
+  // »2(3)/4« je 6/4, ne 23/4; »(2)(3)/(6)« je 1
+  assert.notEqual(sodba(U(23, 4), "2(3)/4"), "correct");
+  assert.notEqual(sodba(U(23, 6), "(2)(3)/(6)"), "correct");
+});
