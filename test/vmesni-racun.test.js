@@ -5,6 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { arithmeticErrors, stepVerdict } from "../server/sodba-koraka.js";
+import { presolve } from "../server/live-check.js";
 
 test("AUDIT-116: vmesni račun v izpeljavi dobi sodbo (2³ = 9, sredi stavka, v verigi za neznanko)", () => {
   for (const s of ["2³ = 9", "Ker je $2^3 = 9$.", "Torej 2^3 = 9.", "Torej $x(x-2) = 2^3 = 9$, zato $x^2 - 2x - 9 = 0$."]) {
@@ -20,4 +21,23 @@ test("AUDIT-116: veriga za izrazom z neznanko se sodi le, ko učenec napačno vr
   for (const s of ["x + 1 = 2·3 = 7", "x(x-2) = 2^3 = 9", "f(2) = 5", "x2 = 3", "a 2 + 2 = 5"]) assert.deepEqual(arithmeticErrors(s), [], s);
   // enote in potence v enotah niso računi
   for (const s of ["5 m² = 50000 cm²", "Ploščina je 3 · 4 = 12 cm²."]) assert.deepEqual(arithmeticErrors(s), [], s);
+});
+
+test("AUDIT-116: beseda pred računom ga izloči, razen stavčne besede (pregled #1255: brez lažnih »napačno«)", () => {
+  for (const s of ["Korak 2: 3 · 4 = 12", "naloga 3: 2 + 2 = 4", "Primer 1: 2 + 3 = 5", "Step 2: 3 · 4 = 12", "dvakrat 3 = 6", "trikrat 4 = 12", "pol 10 = 5", "polovica 10 = 5", "četrtina 12 = 3", "kub 2 = 8", "koren iz 16 = 4", "half of 10 = 5", "the square of 3 = 9", "Imam 3 jabolka + 2 = 5", "ostanek 7 : 2 = 1"]) assert.equal(stepVerdict(s, {}), null, s);
+  // površna veriga z gol številom (»x + 3 = 7 = 4«), tudi ko se vrednost ponovi
+  for (const s of ["x + 3 = 7 = 4, x = 4", "x - 2 = 5 = 7, x = 7", "x/2 = 3 = 6, x = 6"]) assert.equal(stepVerdict(s, {}), null, s);
+  // stavčna beseda pred napačnim računom: sodba ostane
+  assert.equal(stepVerdict("dobim 7 · 8 = 54", {})?.wrong, true);
+});
+
+test("AUDIT-116: funkcije, oznake in koraki enačbe po pregledu #1255", () => {
+  // funkcija ali oznaka pred računom (ni na seznamu stavčnih besed): brez sodbe kot na main
+  for (const s of ["arcsin 1 = 2", "sinh 0 = 1", "sgn 5 = 2", "korak 1 = 2", "točka 1 = 2", "mod 7 = 3", "ura 23 + 2 = 1", "binarno 1 + 1 = 10"]) assert.equal(stepVerdict(s, {}), null, s);
+  const pre = presolve("Reši enačbo $x^2 = 9$", { first: true });
+  // nov primer z oznako ni korak te enačbe; korak za stavčno besedo se sodi kot brez nje (kot na main »x + 1 = 3«)
+  assert.equal(stepVerdict("Primer 2x + 3 = 12", { pre, prevTutor: "Kaj dobiš?" }), null);
+  assert.equal(stepVerdict("Potem x + 1 = 3", { pre, prevTutor: "Kaj dobiš?" })?.wrong, stepVerdict("x + 1 = 3", { pre, prevTutor: "Kaj dobiš?" })?.wrong);
+  // »3²« pri preizkusu ni še eno število 2 ali 3: manjkajoča rešitev −3 ostane zaznana
+  assert.equal(stepVerdict("x = 3, preverim 3² = 9", { pre, prevTutor: "Kaj dobiš?" })?.partial, true);
 });

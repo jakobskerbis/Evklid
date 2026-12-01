@@ -23,6 +23,8 @@ const DOUBT_RE = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|zmot\p{L}*|ampak
 const OP_WORD = /^(?:na|krat|deljeno|plus|minus|od|times|over|divided|sin|cos|tan|tg|ctg|cot|log|ln|lg|exp|sqrt|koren\p{L}*|kvadrat\p{L}*|potenc\p{L}*|ulom\p{L}*|odstot\p{L}*|procent\p{L}*|stopin\p{L}*)$/iu;
 const UNIT_WORD = /^(?:[kcmdµμn]?(?:m|g|s|l|N|J|W|V|A|Pa|Hz|mol|bit|B)|h|min|t|a|ha|eur\p{L}*|evr\p{L}*|cent\p{L}*|°\p{L}*)(?:[²³]|\^\d|\/\p{L}*)?$/u;
 const SENT_END = /[.,;:!]/;
+// Stavčne besede pred računom (»Torej 2^3 = 9«, »Ker je 7 · 8 = 54«): zapis za njimi je račun (AUDIT-116).
+const SENT_WORD = /^(?:torej|zato|potem|nato|tako|ker|je|so|sta|sledi|velja|dobim\p{L}*|dobiš|dobi|izračuna\p{L}*|imam\p{L}*|ima|in|tudi|ampak|so|then|thus|hence|since|because|is|are|get|gives|so)$/iu;
 // Zapis se ne začne z operatorjem (razen predznaka) in se z njim ne konča: »+ 1 = 7« je konec daljšega izraza.
 const OPS_EDGE = /^[*/^·×÷:]|[+\-−–*/^·×÷:=]$/;
 // Neznanke, ki niso slovenski enočrkovni predlogi ali vezniki (»v«, »s«, »z«, »k«, »o«, »a«, »i«, »u«).
@@ -64,14 +66,15 @@ function runs(text, chars) {
     if (!core.includes("=")) continue;
     // Levi rob: brez ločila pred zapisom ne sme stati črka, števka ali indeks (»x2 = 3«, »f(2) = 5«, »log_2 8«);
     // beseda pred presledkom ne sme biti en sam znak (druga neznanka) ali del računa (»2 na 3 = 8«, »sin 30 = 0,5«).
-    // Znak tik pred zapisom (za vodilnim presledkom je to presledek: »Torej 2^3 = 9« ni »j2^3«, AUDIT-116).
+    // Beseda pred presledkom izloči zapis (»Korak 2: 3 · 4«, »dvakrat 3 = 6«, »pol 10 = 5«), razen stavčne besede s
+    // seznama SENT_WORD (»Torej 2^3 = 9«, »Ker je 2^3 = 9«; AUDIT-116, pregled #1255).
     // Veriga za izrazom z neznanko (»x(x-2) = 2^3 = 9«): levi del ni račun, številska veriga za prvim »=« je lahko.
     // Ker je konec take verige lahko tudi površno zapisan naslednji korak (»x + 1 = 2·3 = 7«), se sodi le, če učenec
     // isto število potem uporabi naprej (arithmeticFindings: after).
     let varChain = false;
     if (!named && !SENT_END.test(lead)) {
-      const prev = t[start + lead.length - 1];
       const w = wordBefore(t, start + lead.length);
+      const prev = lead && SENT_WORD.test(w) ? " " : t[start - 1];
       if ((prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) || (w && (w.length === 1 || OP_WORD.test(w)))) {
         if (core.split("=").length < 3) continue;
         core = core.slice(core.indexOf("=") + 1).trim();
@@ -158,7 +161,8 @@ function arithmeticFindings(text) {
       const head = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(parts[i + 1]);
       if (head && value(head[1]) !== null && same(parts[i], vals[i], head[1], value(head[1]))) continue;
       // veriga za neznanko (runs: after): le, če se napačna vrednost pojavi v nadaljevanju (»… = 9, zato … − 9 = 0«)
-      const used = after === undefined || new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after);
+      // in levi del para je račun, ne golo število (»x + 3 = 7 = 4, x = 4« je površen zapis, ne napačen račun)
+      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|√|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
       if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1]) && used) {
         const right = `${show(parts[i])} ${rel(vals[i], true)} ${fmt(vals[i]).replace(",", "{,}")}`;
         // Ura s piko, angleška vejica za tisočice, periodični zapis ali rezultat besedilne naloge (zaokroženo deljenje,
@@ -588,7 +592,7 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     // brezplačni paket, (x - 2)^2 = 9 → »x = 5«). Opomba zato pove, da je odgovor nepopoln.
     // rootList bere le oštevilčene rešitve (x1 = …, x2 = …): »x = 5 ali x = -1« je zanj tudi partial. Opomba
     // »INCOMPLETE« bi tedaj zavrnila popoln odgovor, zato le, ko kakšne rešitve ni nikjer med števili v sporočilu.
-    const nums = [...plain(text).matchAll(/(?<![\d.,])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
+    const nums = [...plain(text).matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
     const incomplete = partial && sols.some((s) => !nums.some((n) => has([n.x], s.x, n.tol)));
     if (incomplete) {
       const finding = `the student's value is one of the solutions, but the answer is INCOMPLETE: the task has ${sols.length} solutions (exact result of the task: ${/is CORRECT \(exact result of the task: (.+?)\)\.\n/.exec(claim)?.[1] || "several values"})`;
