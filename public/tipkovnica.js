@@ -209,7 +209,28 @@ function lift(field, first) {
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
   const bottom = (window.visualViewport?.height || innerHeight) - h - 8;
+  if (first && pokaziNalogo(field, r, bottom)) return;
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+}
+
+// Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
+// je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Zato čim
+// manjši premik: polje tik nad tipkovnico, kartica naloge od vrha, če gre cela na zaslon; sicer polje vidno in nad njim
+// čim več besedila. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane prejšnje vedenje.
+function pokaziNalogo(field, r, bottom) {
+  const card = field.closest(".card.task");
+  if (!card) return false;
+  let sc = field.parentElement;
+  while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  if (sc === document.body) sc = null;
+  // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
+  const glava = document.querySelector("body > .topbar");
+  const zgoraj = sc ? sc.getBoundingClientRect().top : glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0;
+  const vrh = card.getBoundingClientRect().top - zgoraj - 8; // premik, ki postavi kartico na vrh
+  const nujno = r.bottom - bottom; // najmanjši premik, da je polje nad tipkovnico
+  const d = nujno > 0 ? nujno : vrh < 0 ? Math.max(vrh, nujno) : 0;
+  if (Math.abs(d) >= 1) (sc || window).scrollBy({ top: d, behavior: "instant" });
+  return true;
 }
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne
