@@ -377,9 +377,11 @@ export function noteClaimStats(db, { hadBlock, res }, now = Date.now()) {
 // Števec izidov popravka (polje »popravki« dneva; docs/spremljanje.md): za vsako ugotovitev kode, pri kateri strežnik
 // popravek poskusi (server/app.js), natanko en izid, po stopnji in vrsti ugotovitve:
 //   popravki: { "SS": { "trdna": { "popravljeno": 2, "zavrnjeno_ok": 1 }, "blaga": { "zavrnjeno_ok": 4 } } }
-// Vrste: trdna (koda ima dejstvo za opombo), trdna_brez_dejstva (kemija, °C, blok RACUN brez vidne napake, vrstica z uro
-// ali enoto: opombe brez modela zanjo ni), blaga (AUDIT-066). Izidi: popravljeno, zavrnjeno_ok (model popravka je
-// odgovoril brez bloka popravka, praviloma z »OK«), brez_popravka_meja, napaka_klica, prekinjeno.
+// Vrste: trdna (koda ima dejstvo za opombo), trdna_brez_dejstva (opombe brez modela zanjo ni: napačen račun ali vrednost
+// v vmesnem koraku, ki ni podan kot rezultat, trditev iz bloka RACUN, vrstica z uro, ostankom ali enoto, spremenjena
+// naloga, kemija, °C), blaga (AUDIT-066). Izidi: popravljeno, zavrnjeno_ok (model popravka je odgovoril brez bloka
+// popravka, praviloma z »OK«), brez_popravka_meja, napaka_klica, prekinjeno. Dokaz kode model z »OK« zavrne v trdna in
+// v trdna_brez_dejstva (docs/spremljanje.md).
 export const FIX_KINDS = ["trdna", "trdna_brez_dejstva", "blaga"];
 export const FIX_OUTCOMES = ["popravljeno", "zavrnjeno_ok", "brez_popravka_meja", "napaka_klica", "prekinjeno"];
 export function noteFixOutcome(db, { stopnja, vrsta, izid }, now = Date.now()) {

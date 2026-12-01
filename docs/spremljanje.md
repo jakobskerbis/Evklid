@@ -113,26 +113,35 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
   meritev.
 - **Vrsta ugotovitve** (`popravki` → stopnja → vrsta → izid):
   - `trdna`: koda ima dokaz in dejstvo za opombo (napačen račun kot rezultat, odvod, gol rezultat, vrednost neznanke).
-  - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni (kemija, °C, trditev iz bloka RACUN,
-    vrstica z uro ali enoto, spremenjena naloga).
-  - `blaga`: napačen račun v vrstici s »če«, »ali« ali »?« (lahko je namerno naveden kot primer napake).
+  - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni. Sem sodijo računsko dokazane napake,
+    ki niso podane kot rezultat (napačen račun ali vrednost v vmesnem koraku, npr. »$7 \cdot 8 = 54$. Zdaj prištej še
+    $2$.«), napačna trditev iz bloka RACUN, vrstica z uro, ostankom ali enoto in spremenjena naloga, pa tudi
+    ugotovitve hevrističnih preverb (kemija, °C).
+  - `blaga`: napačen račun v pogojni vrstici (»če«, »ali«, »bi«, »if« ali »?«; lahko je namerno naveden kot primer
+    napake).
 - **Izid:**
   - `popravljeno`: model je vrnil popravek, učenec ga vidi.
   - `zavrnjeno_ok`: model popravka je odgovoril brez popravka, praviloma z »OK« (po njegovem napake ni). Pri `trdna` in
-    `trdna_brez_dejstva` učenec takrat ne dobi ne popravka ne opombe, pri `blaga` dobi blago opombo. **`trdna` →
-    `zavrnjeno_ok` pove, kolikokrat je model zavrnil dokaz kode;** od tega števila je odvisna odločitev, ali naj učenec
-    ob »OK« vseeno dobi opombo. Sem štejejo tudi redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev
-    modela, odgovor brez naslova »Popravek:«, daljši od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
+    `trdna_brez_dejstva` učenec takrat ne dobi ne popravka ne opombe kode (če je v istem odgovoru še blaga ugotovitev,
+    dobi blago opombo kot pri `blaga`). Pri `blaga` dobi blago opombo, razen kadar jo koda izpusti (npr. prava vrednost
+    je že v odgovoru ali gre za uro, ostanke ali drug številski sistem). **Za odločitev, ali naj učenec ob »OK« vseeno
+    dobi opombo, je merilo `trdna` → `zavrnjeno_ok`:** to so primeri, kjer bi bila opomba kode mogoča. Dokaz kode model
+    z »OK« zavrne tudi v `trdna_brez_dejstva` → `zavrnjeno_ok` (vmesni račun, blok RACUN), kjer pa so zraven hevristike
+    (kemija, °C). Kolikokrat je model z »OK« povozil ugotovitev kode, pove šele vsota obeh vrstic. Sem štejejo tudi
+    redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev modela, odgovor brez naslova »Popravek:«, daljši
+    od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
   - `brez_popravka_meja`: klica ni bilo, ker učenec pod mejo AI nima več prostora.
   - `napaka_klica`: klic popravka je padel.
   - `prekinjeno`: učenec je zahtevo prekinil (zaprl aplikacijo), preden je model popravka odgovoril. Če je model
     odgovoril kljub prekinitvi, šteje njegov odgovor (`popravljeno` ali `zavrnjeno_ok`).
-- **Delež zavrnitev:** `zavrnjeno_ok / (popravljeno + zavrnjeno_ok)` pri `trdna`, iz `vsota`.
+- **Delež zavrnitev:** `zavrnjeno_ok / (popravljeno + zavrnjeno_ok)` iz `vsota`, posebej pri `trdna` in pri
+  `trdna_brez_dejstva`.
 - **Ne šteje se:** ugotovitev modela za pregled (ni ugotovitev kode; blaga ugotovitev kode ob njej svojega popravka ne
   dobi), odgovor brez ugotovitve in preizkusni način brez ključa AI (popravka ne poskusi).
 - **Zveza s `pregledi_preskoceni`:** vzrok `meja-popravek` tam šteje trdne ugotovitve, ki so namesto popravka dobile
-  opombo kode, in meje ne loči od napake klica. Za dneve s poljem `popravki` velja `meja-popravek` =
-  `trdna.brez_popravka_meja` + `trdna.napaka_klica`.
+  opombo kode, in meje ne loči od napake klica. Od prvega celega dneva po objavi (na dan objave `meja-popravek` šteje
+  tudi dogodke pred njo) in dokler je `neberljivo` prazen velja `meja-popravek` = `trdna.brez_popravka_meja` +
+  `trdna.napaka_klica`.
 
 ## Kaj narediš ročno (enkrat)
 

@@ -9,7 +9,8 @@ import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { modeParams } from "../server/claude.js";
 import { Usage } from "../server/usage.js";
-import { SKIP_KV, noteReviewSkip } from "../server/live-check.js";
+import { SKIP_KV, noteReviewSkip, codeFindings, presolve } from "../server/live-check.js";
+import { stripMeta } from "../server/meta.js";
 import { STATS_KV, FIX_KINDS, FIX_OUTCOMES, noteClaimStats, noteFixOutcome, countersReport } from "../server/racun.js";
 import { casAvailable } from "../server/cas.js";
 
@@ -452,6 +453,27 @@ test("klepet: ugotovitev iz bloka RACUN šteje kot ugotovitev kode (z dejstvom a
     assert.doesNotMatch(r.posnetek.display, /Opomba:/, "brez dejstva ni opombe (kot main)");
     assert.deepEqual((await run({ ...blok, ...pot, kv: "{" })).posnetek, r.posnetek, `${izid}: enako brez štetja`);
   }
+  // Napačna trditev v bloku ob blagi vidni ugotovitvi: izid dobi ugotovitev iz bloka (trdna_brez_dejstva); ob »OK«
+  // učenec dobi blago opombo vidne vrstice (kot main; docs/spremljanje.md, »zavrnjeno_ok«).
+  const zBlago = { answers: [UGOTOVITVE.blaga.answers[0] + "\n<<RACUN\nresi: 2*x+3=11 | x | 5\n>>"], msgs: ["Koliko je 7 krat 8 plus 2?"], fix: "OK" };
+  const zb = await run(zBlago);
+  assert.deepEqual(zb.posnetek.calls, ["chat", "fix"]);
+  assert.deepEqual(popravkiOf(zb), { OS: { trdna_brez_dejstva: { zavrnjeno_ok: 1 } } });
+  assert.match(zb.posnetek.display, SOFT);
+  assert.doesNotMatch(zb.posnetek.display, HARD);
+  assert.deepEqual((await run({ ...zBlago, kv: "{" })).posnetek, zb.posnetek, "blok ob blagi: enako brez štetja");
+});
+
+// Blaga ugotovitev, pri kateri je prava vrednost že v odgovoru (quiet): popravek se poskusi in izid šteje, ob »OK« pa
+// učenec opombe ne dobi (kot main; docs/spremljanje.md, »zavrnjeno_ok«).
+test("klepet: blaga ugotovitev s pravo vrednostjo v odgovoru ob »OK« šteje kot blaga, opombe ni", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: T0 });
+  const tiha = { answers: [R`Ali je $7 \cdot 8 = 54$? Ne, prav je $56$.`], msgs: ["Koliko je 7 krat 8 plus 2?"], fix: "OK" };
+  const r = await run(tiha);
+  assert.deepEqual(r.posnetek.calls, ["chat", "fix"]);
+  assert.deepEqual(popravkiOf(r), { OS: { blaga: { zavrnjeno_ok: 1 } } });
+  assert.doesNotMatch(r.posnetek.display, /Popravek|Opomba:/);
+  assert.deepEqual((await run({ ...tiha, kv: "{" })).posnetek, r.posnetek, "enako brez štetja");
 });
 
 test("klepet: odgovor brez ugotovitve kode ne dobi izida", async (t) => {
@@ -462,6 +484,34 @@ test("klepet: odgovor brez ugotovitve kode ne dobi izida", async (t) => {
       assert.deepEqual(r.posnetek.calls, ["chat"]);
       assert.deepEqual(JSON.parse(r.racun), { [DAN]: { ...PRAZEN, odgovori: 1 } });
     }
+  }
+});
+
+// Preizkusni način (EVKLID_MOCK=1, brez streamFn): popravek je izklopljen (liveFixOn), zato izida ni, čeprav koda
+// v pripravljenem odgovoru najde napako (»tukaj $x = 2$« ob učenčevi enačbi $x + 3 = 6$).
+test("klepet: preizkusni način brez ključa AI ne dobi izida, tudi ko koda v pripravljenem odgovoru najde napako", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: T0 });
+  const old = { mock: process.env.EVKLID_MOCK, delay: process.env.EVKLID_MOCK_DELAY_MS };
+  process.env.EVKLID_MOCK = "1";
+  process.env.EVKLID_MOCK_DELAY_MS = "0";
+  const store = openDb(":memory:");
+  const server = createApp(store, { scheduler: false }).listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const post = async (p, b) => (await fetch(base + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) })).text();
+  const q = R`Kaj je rešitev enačbe $x + 3 = 6$?`;
+  try {
+    const s = JSON.parse(await post("/api/students", { name: "Ana", settings: {} }));
+    const c = JSON.parse(await post(`/api/students/${s.id}/conversations`, {}));
+    const sse = await post(`/api/conversations/${c.id}/messages`, { text: q });
+    assert.match(sse, /Preizkusni način/);
+    assert.match(sse, /event: done\n/);
+    // pripravljen odgovor ima res ugotovitev kode (sicer test ne bi preveril pogoja liveFixOn pri štetju)
+    const odgovor = store.listMessages(c.id).at(-1).api_content.map((b) => b.text || "").join("\n");
+    assert.match(codeFindings(stripMeta(odgovor), presolve(q, { first: true }), q).issue || "", /gives x = 2 .* solution is x = 3/);
+    assert.deepEqual(statsOf(store.db), { [DAN]: { ...PRAZEN, odgovori: 1 } }, "odgovor je preverjen, izida popravka ni");
+  } finally {
+    server.close();
+    for (const [k, v] of [["EVKLID_MOCK", old.mock], ["EVKLID_MOCK_DELAY_MS", old.delay]]) v === undefined ? delete process.env[k] : (process.env[k] = v);
   }
 });
 
