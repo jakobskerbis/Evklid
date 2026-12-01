@@ -55,7 +55,7 @@ Register `2a99da69e`: 116 ugotovitev, 61 zaključenih. Od 23 P1 je 17 zaključen
 | AUDIT-058 | Napačna pretvorba enot ni bila ujeta (72 km/h = 200 m/s) | Enako. Popravek #1179, `test/lesson-math.test.js` 16 od 16 | Samo preizkus (C) | enako |
 | AUDIT-092 | Pri nalogi brez realne rešitve koda ni presodila napačnega odgovora (x⁶ = −64, »x = ±2«) | Enako. Popravek #1190, `test/sodba-koraka.test.js` 18 od 18 | Samo preizkus (D) | enako |
 | AUDIT-105 | Mešano število v nalogi (1 ½) se bere kot zmnožek. Pravilen odgovor dobi »napačno«, napačen »pravilno« | PRIPRAVLJENO ZA PONOVNI PREGLED. #1246 združen 1. 12. ob 11.38 (tvoja kartica), `test/mesana-stevila.test.js` 5 od 5 | Samo preizkus (E). Po registru še mešana števila v naboru (pogoj 1) | j; vrstico zapre koordinacijska nit profila B; nabor seja »Kalkulator (profil B)« |
-| AUDIT-107 | Na telefonu tipkovnica ob prvi nalogi v Vadnici prekrije besedilo naloge | V IZVEDBI. Popravek je v odprtem PR #1243; testi so bili 1. 12. ob 10.50 zeleni (`d6e0221b9`). PR se še spreminja: do 11.36 so dodani popravki po pregledu; testi zadnjega commita `bd7b67aee` so zeleni (zagon 46628282521). PR #1245 je zaprt brez združitve (tvoja kartica 1. 12.) | Tvoja odločitev o združitvi #1243 (korak 15) in preizkus na pravem iPhonu. #1243 popravi nalogo, ki gre cela na zaslon. Pri dolgi nalogi na nižjem zaslonu (390 × 664) prvi vrstici še ostaneta pod glavo; to pride kot ločen dodatek po združitvi #1243 | seja »UI in UX izboljšave«; dodatek seja »Kalkulator (profil B)« |
+| AUDIT-107 | Na telefonu tipkovnica ob prvi nalogi v Vadnici prekrije besedilo naloge | V IZVEDBI. Popravek je v odprtem PR #1243. PR se še spreminja: do 11.36 so dodani popravki po pregledu; testi zadnjega commita `bd7b67aee` so zeleni (zagon 46628282521). PR #1245 je zaprt brez združitve (tvoja kartica 1. 12.) | Tvoja odločitev o združitvi #1243 (korak 15) in preizkus na pravem iPhonu. #1243 popravi nalogo, ki gre cela na zaslon. Pri dolgi nalogi na nižjem zaslonu (390 × 664) prvi vrstici še ostaneta pod glavo; to pride kot ločen dodatek po združitvi #1243 | seja »UI in UX izboljšave«; dodatek seja »Kalkulator (profil B)« |
 
 Niso P1, so pa nove in na istem področju (preverjanje odgovorov): AUDIT-106 in 116 (V IZVEDBI), 113 in 114 (NOVO).
 AUDIT-108 je popravljena (#1253, čaka ponovni pregled). AUDIT-116 je iz meritve inštruktorja: napačen vmesni račun učenca sredi izpeljave ostane brez sodbe (razdelek 6). Nova je
@@ -153,8 +153,8 @@ Zadnji stolpec izpolniš ti. Koraki 1–17 so pred 10. 12. 2026, korak 18 je za�
 ## 6. Znana tveganja, ki niso pogoj faze 1
 
 - **Pred koncem pilota te nič ne opozori.** Opozorila Straže o bližnjem koncu na `main` ni (`scripts/straza.mjs`). Je
-  na veji `claude/b-konec-pilota`, ki še nima PR in ima po #1248 spore z `main` v 5 datotekah. Ista veja popravi stari
-  datum v `.env.example` (vrstica 68). Lastnik: koordinacijska nit profila B.
+  v odprtem PR #1256 (spori z `main` po #1248 so rešeni, CI zelen), ki doda še varovalo za `render.yaml`, testi pilota
+  pa ne padejo več 31. 12. in 1.–14. 1. Čaka tvojo odločitev o združitvi. Lastnik: koordinacijska nit profila B.
 - **Nočna matrika je rdeča (telefon v Safariju).** 5 od 5 noči, 26.–30. 11. (zadnji zagon 46411027286). Vzrok niso
   prekrivanja, ampak dve vrsti sporočil v konzoli: »Viewport argument key "interactive-widget" not recognized« (iz
   `public/index.html`, vrstica 5) in »ResizeObserver loop completed with undelivered notifications«. #1243 tega ne
@@ -168,8 +168,9 @@ Zadnji stolpec izpolniš ti. Koraki 1–17 so pred 10. 12. 2026, korak 18 je za�
   zelenih šele po ponovitvi padlega testa, od 20 zelenih 1. 12. med 9.23 in 11.28 pa 13 (lastna meritev opozoril
   »Ponovitev (1x) padlih testov«). #1247 (združen 1. 12.) zagon skrajša, ponovitev padlih testov pa ostane
   (`.github/workflows/testi.yml`). Lastnik: seja »Skrajšaj čas testov«; kalkulatorski testi seja »Kalkulator (profil B)«.
-- **Testi, odvisni od datuma.** `test/pilot-naloge.test.js` veže rojstni dan na 15. 1.: z uro, premaknjeno na 10. 1. 2027,
-  pade 5 od 12 testov (danes 12 od 12). Rdeč `main` ustavi objave. Lastnik: seja »Skrajšaj čas testov«.
+- **Testi, odvisni od datuma.** `test/pilot-naloge.test.js` in `test/pilot-naloge-napad.test.js` vežeta rojstni dan na
+  15. 1., zato od 1. do 14. 1. 2027 padeta; `test/pilot-polnoletni.test.js` pade 31. 12. (natančnega števila padlih
+  testov meritev s premaknjeno uro ne da zanesljivo). Rdeč `main` ustavi objave. Popravek je v PR #1256.
 - **Inštruktor ima izhodišče, ne pa še zanesljive primerjave.** Zlati nabor 1. 12. na `73f524498`
   (`docs/meritve/zlati-nabor-2026-12-01.md`, #1250 in #1251; zagoni »Meritev« 46618576418 do 46619786497): 8 od 78
   odgovorov z napako, pedagogika povprečno 7,2 (22 primerov, najnižja 3). Ocenjuje model, ne človek; meri samo način
