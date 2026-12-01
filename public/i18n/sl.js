@@ -347,6 +347,8 @@ export default {
   "chk.divZero": "Z 0 ne moreš deliti. Vpiši število.",
   "chk.oneNumber": "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko).",
   "chk.fractionForm": "Vrednost je prava, zapiši jo še kot ulomek a/b ali razmerje a : b.",
+  "chk.fractionExact": "Decimalno število je le približek. Zapiši točno vrednost kot ulomek a/b.",
+  "chk.dotThousands": "Pika tu loči tisočice, zato je vpisano število tisočkrat preveliko. Če si mislil decimalno število, ga zapiši z vejico (npr. 3,7), sicer preveri pretvorbo enot.",
   "chk.simplifyRatio": "Vrednost je pravilna, a razmerje še okrajšaj do konca.",
   "chk.partOnly": "Celoten zapis je pravilen, naloga pa sprašuje samo po {sym}. Vpiši le to število.",
   "chk.partOnlyAsk": "Naloga sprašuje samo po {sym}, ne po celem zapisu. Vpiši le to število.",
