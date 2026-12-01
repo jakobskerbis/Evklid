@@ -371,6 +371,7 @@ export default {
   "chk.reciprocal": "Dobil si obratno vrednost. Si morda delil v napačnem vrstnem redu?",
   "chk.factor2Big": "Rezultat je natanko 2-krat prevelik. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
   "chk.factor2Small": "Rezultat je natanko 2-krat premajhen. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
+  "chk.inverseOp": "Si morda množil namesto delil ali obratno? Preveri smer pretvorbe ali računske operacije.",
   "pad.label": "Vnos odgovora",
   "pad.keys": "Tipke",
   "pad.close": "Zapri",

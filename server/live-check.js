@@ -18,6 +18,7 @@ import { joinThousands, digitGap } from "../public/graph/math.js";
 import { parse, compile, calcText } from "../public/graph/math.js";
 import { verifyAi } from "../public/scan/verify.js";
 import { checkArithmetic } from "./lesson-math.js";
+import { diagnose } from "./practice/check.js";
 import { askModel, checkerUser, SYSTEM as CHECKER_SYSTEM } from "./verify.js";
 import { MODEL_MID, addUsage } from "./claude.js";
 import { SKIP_LINE, notClaimAt, TEX_SHORT, EXERCISE_RE, hasExercise, calcFact, plainToTex, numTex, ambiguousCalc, noteAmbiguousCalc, noteLine, valueTex, OTHER_SYSTEM, LABELLED_REPLY, presentedAsResult, lastFormula, segmentOf, statesNumber, prevLine, wordAfter } from "./besedilo-trditev.js";
@@ -1416,6 +1417,26 @@ export function noSolution(p) {
  * Sodba kode o učenčevem rezultatu, če je naloga iz prvega sporočila znana (presolve) in učenec navede
  * vrednost. Vrne opombo za model (pravilno ali napačno z rešitvijo) ali null, če koda ne more soditi.
  */
+// Gol napačen rezultat (AUDIT-120, usklajeno z vrstico poziva o golem rezultatu): inštruktor vpraša po koraku, ki
+// najverjetneje da učenčevo število, ne po vsem postopku. Kadar koda pozna obe vrednosti, opomba imenuje vzorec.
+export const RESULT_ONLY =
+  "if the student sent only a result without working, ask one short question about the step that most likely gives their number (for example a sign, a factor 2, a reciprocal, a unit conversion or the order of operations) instead of asking for all the working";
+const SLIP_EN = {
+  "chk.sign": "the right value with the opposite sign",
+  "chk.magnitudeBig": "the right value times a power of ten (a unit conversion or the decimal point)",
+  "chk.magnitudeSmall": "the right value divided by a power of ten (a unit conversion or the decimal point)",
+  "chk.reciprocal": "the reciprocal of the right value (a division in the wrong order)",
+  "chk.factor2Big": "twice the right value (a factor 2 too many, such as ½ left out or a diameter for a radius)",
+  "chk.factor2Small": "half the right value (a factor 2 missing)",
+  "chk.inverseOp": "what multiplying instead of dividing, or the other way round, gives (such as a conversion factor applied in the wrong direction)",
+};
+/** Vrstica za opombo: učenčevo število ustreza tipičnemu zdrsu glede na pravo vrednost, ali "". */
+export function slipNote(student, right) {
+  if (!Number.isFinite(student) || !Number.isFinite(right)) return "";
+  const c = diagnose({ value: right }, { value: student, decimals: 6, unit: "" }).mistake?.code;
+  return c && SLIP_EN[c] ? `The student's number is ${SLIP_EN[c]}: if they sent no working, ask about that step; do not state the right value.\n` : "";
+}
+
 export function claimNote(text, pre) {
   const problems = (pre?.problems || []).filter((p) => p.type === "equation" || (p.type === "arith" && !p.narrow));
   if (problems.length !== 1) return null;
@@ -1433,6 +1454,7 @@ export function claimNote(text, pre) {
   const claims = claimValues(text, vars);
   if (!claims.length) return null;
   let wrong = null;
+  let slip = "";
   for (const c of claims) {
     // »1.250« je lahko 1250 (pika za tisočice) ali 1,25 (decimalna pika): pravilno, če je pravilno katero koli
     // branje; če ni nobeno, koda ne sodi (raje brez sodbe kot napačna sodba).
@@ -1458,6 +1480,7 @@ export function claimNote(text, pre) {
       if (!right) {
         if (vals.length > 1) return null;
         wrong = `${c.v} = ${c.shown || c.val}`;
+        if (sols.length === 1) slip = slipNote(num(vals[0]), sols[0].x);
       }
     }
   }
@@ -1465,7 +1488,8 @@ export function claimNote(text, pre) {
   const finding = wrong ? `the student's result ${wrong} is WRONG; the exact result of the task is ${task}` : `the student's result is CORRECT (exact result of the task: ${task})`;
   return (
     `<${NOTE_TAG}>\nAn exact check compared the student's last message with the task: ${finding}.\n` +
-    "Your reply must agree with this check: never confirm a wrong result and never reject a correct one. For a wrong result: if the student sent no working, ask for it; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check or this note.\n" +
+    slip +
+    `Your reply must agree with this check: never confirm a wrong result and never reject a correct one. For a wrong result: ${RESULT_ONLY}; otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check or this note.\n` +
     `</${NOTE_TAG}>`
   );
 }
@@ -1514,7 +1538,7 @@ export async function reviewVerdict({ context, student, answer, createFn = null,
 // Opomba za ponovni odgovor po napačni sodbi.
 export const verdictNote = (reason) =>
   `<${NOTE_TAG}>\nAn independent check of the student's last message found: ${String(reason).slice(0, 600)}\n` +
-  "Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ask for the working if the student sent none, otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n" +
+  `Your previous reply judged the student's message wrongly, so answer again from scratch, in agreement with this check: confirm what is right; for what is wrong, ${RESULT_ONLY}, otherwise show the step where it fails. In način A never state the final result or the full solution. Never mention a program, a check, a reviewer or this note.\n` +
   `</${NOTE_TAG}>`;
 
 // Navodila preverjevalca iz server/verify.js in dodatek za vaje in trditve (meritev 10. 11.: bakterija 300 μm,

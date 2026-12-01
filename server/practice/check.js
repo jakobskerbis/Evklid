@@ -443,10 +443,12 @@ const MISTAKE_TEXT = {
   "chk.reciprocal": "Dobil si obratno vrednost. Si morda delil v napačnem vrstnem redu?",
   "chk.factor2Big": "Rezultat je natanko 2-krat prevelik. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
   "chk.factor2Small": "Rezultat je natanko 2-krat premajhen. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
+  "chk.inverseOp": "Si morda množil namesto delil ali obratno? Preveri smer pretvorbe ali računske operacije.",
 };
 const mk = (code, params = {}) => ({
   mistake: { code, params, message: MISTAKE_TEXT[code].replace(/\{(\w+)\}/g, (_, k) => params[k]) },
 });
+const INVERSE_FACTORS = [2, 3.6, 60, 3600];
 export function diagnose(ans, p) {
   const v = p.value;
   for (const m of ans.mistakes || []) {
@@ -466,6 +468,9 @@ export function diagnose(ans, p) {
       }
       if (near(v, 2 * e, p)) return mk("chk.factor2Big");
       if (near(v, e / 2, p)) return mk("chk.factor2Small");
+      // Operacija v napačno smer (AUDIT-120): 72 · 3,6 namesto 72 : 3,6 (razmerje 3,6²), 6 · ½ namesto 6 : ½ (2²),
+      // 5 · 60 namesto 5 : 60 (min ↔ s). Faktor 10 ni na seznamu: 10² je velikostni red (zgoraj).
+      for (const f of INVERSE_FACTORS) if (near(v, e * f * f, p) || near(v, e / (f * f), p)) return mk("chk.inverseOp");
     }
   }
   return {};
