@@ -118,7 +118,7 @@ function startLayer(opt) {
 // ---------- odpiranje in zapiranje ----------
 
 /** Odpri tipkovnico za polje (tudi na računalniku). opts.layer: začetna plast. */
-export function openKeyboard(field, { layer } = {}) {
+export function openKeyboard(field, { layer, samodejno = false } = {}) {
   if (!field || !field.isConnected) return;
   initKeyboard();
   const cfg = configFor(field);
@@ -163,7 +163,7 @@ export function openKeyboard(field, { layer } = {}) {
   document.body.classList.add("tk-open");
   render();
   if (prefs.words) loadWords();
-  requestAnimationFrame(() => lift(field, !was));
+  requestAnimationFrame(() => lift(field, !was, samodejno));
   emit();
 }
 
@@ -202,14 +202,47 @@ function emit() {
   window.dispatchEvent(new CustomEvent("evklid:tipkovnica", { detail: { open: S.open, field: S.field, layer: S.layer } }));
 }
 
-// Vsebina se enkrat dvigne: polje mora biti vidno nad tipkovnico.
-function lift(field, first) {
+// Vsebina se enkrat dvigne: polje mora biti vidno nad tipkovnico. Ob prvem ali samodejnem odprtju naj bo vidno tudi
+// sidro (cfg.sidro, v Vadnici besedilo naloge, pad.js): njegov vrh pod zgornjim robom, če gre polje tako še nad
+// tipkovnico, sicer polje tik nad njo. samodejno (tipkovnica se je odprla sama, ne na dotik): če sidro do polja ne gre
+// nad tipkovnico, se ta zapre (še pred izrisom, lift teče v requestAnimationFrame) in naloga ostane cela na vrhu; odpre
+// se ob dotiku polja. Prej je scrollIntoView({ block: "center" }) polje sredinil v celem oknu, ne v delu nad tipkovnico:
+// na telefonu (390 × 664) je bilo polje napol pod tipkovnico, od besedila naloge pa vidna le zadnja vrstica (AUDIT-105).
+function lift(field, first, samodejno = false) {
   if (!S.open || !board) return;
   const h = board.offsetHeight;
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
-  const bottom = (window.visualViewport?.height || innerHeight) - h - 8;
-  if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+  const b = board.getBoundingClientRect();
+  const vh = window.visualViewport?.height || innerHeight;
+  // Tipkovnica ob strani (ležeč telefon) ne prekrije ničesar pod poljem.
+  const side = b.left > 1 || b.width < innerWidth - 2;
+  const bottom = (side ? vh : Math.min(b.top, vh - h)) - 8;
+  const sc = scrollerOf(field);
+  const top = (sc === document.scrollingElement ? 0 : Math.max(0, sc.getBoundingClientRect().top)) + 8;
+  const sidro = first || samodejno ? val(S.cfg?.sidro, field) : null;
+  const c = sidro?.isConnected ? sidro.getBoundingClientRect() : null;
+  if (r.bottom <= bottom && r.top >= top && (!c || c.top >= top - 8)) return;
+  if (c && samodejno && r.bottom - c.top > bottom - top) {
+    hideKeyboard({ blur: true });
+    sc.scrollBy(0, Math.round(c.top - top));
+    return;
+  }
+  // d > 0: vsebina gre gor. Polje nad tipkovnico je nujno, vrh kartice pod zgornjim robom zaželen.
+  let d;
+  if (c) d = c.top - top;
+  else if (first) d = r.top + r.height / 2 - (top + bottom) / 2;
+  else d = r.bottom > bottom ? r.bottom - bottom : r.top - top;
+  d = Math.min(Math.max(d, r.bottom - bottom), r.top - top);
+  if (Math.abs(d) >= 1) sc.scrollBy(0, Math.round(d));
+}
+// Najbližji prednik, ki se pomika (Vadnica: .narrow), sicer dokument.
+function scrollerOf(el) {
+  for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 1) return p;
+  }
+  return document.scrollingElement || document.documentElement;
 }
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne

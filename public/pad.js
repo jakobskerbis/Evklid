@@ -239,6 +239,8 @@ export function attachPad(opts) {
     start: startLayer(opts.task, opts.subject),
     enter: "check",
     ctx: units.map((u) => ({ label: u, ins: u, unit: true })),
+    // Ob odprtju tipkovnice ostane vidno besedilo naloge od prve vrstice (tipkovnica.js lift), ne le polje za odgovor.
+    sidro: () => opts.form.closest(".task")?.querySelector(".task-text") || opts.form.closest(".task"),
   });
   opts.input.addEventListener("input", syncValue);
   opts.opener?.addEventListener("click", () => {
@@ -254,7 +256,7 @@ export function attachPad(opts) {
   else {
     hideDraw();
     // Tipkovnica (tipkovnica-lena.js) je navadno že naložena; sicer se odpre, ko pride, če je naloga še ista.
-    if (auto && isTouch()) naloziTipkovnico().then((k) => cur === opts && k.keyboardPrefs().mode !== "never" && openKeyboard(opts.input), () => {});
+    if (auto && isTouch()) naloziTipkovnico().then((k) => cur === opts && k.keyboardPrefs().mode !== "never" && openKeyboard(opts.input, { samodejno: true }), () => {});
   }
 }
 
