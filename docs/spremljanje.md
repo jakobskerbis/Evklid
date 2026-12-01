@@ -34,6 +34,7 @@ Tri poti, neodvisne ena od druge:
 | Vse e-pošte zgornjih treh vrstic skupaj (`server/zdravje.js`) | – | največ 12 pošiljk na dan (prejemnik × e-mail), od tega opomniki (isti izpad AI, disk ali zagon v 24 h) največ 8, da prvi e-mail nove okvare vedno pride; da ne porabijo kvote Resend za potrditve in gesla učencev. Čez mejo samo vrstica v dnevniku, e-mail pa ni zapisan kot poslan: poskusi se ob naslednji napaki |
 | Inštruktor v preizkusnem načinu (`mock: true`) | da, dokler traja | – (v produkciji se strežnik brez `ANTHROPIC_API_KEY` ne zažene, razen z izrecnim `EVKLID_MOCK=1`) |
 | Varnostni pregled sporočil z AI ne teče ali je v zadnji uri vsaj eno sporočilo ostalo nepregledano (`varnostniPregled`) | da, dokler traja (nepregledano: prvo uro) | – (koda `varnost` v `/healthz/alarm`) |
+| Bliža se konec pilota (`pilot`: v pilotu je vsaj en član in do zadnjega dne `EVKLID_PILOT_DO` je 14 dni ali manj) | da, a samo 7, 3 in 1 dan prej ter zadnji dan (ob vsakem zagonu Straže tisti dan); druge dni od 14 dni prej samo vrstica »Opozorilo« v dnevniku Straže | – (namenoma tudi brez kode v `/healthz/alarm`; »Konec pilota« spodaj) |
 | PDF učbenika se ne prenese; kopija v R2 ni nastavljena | samo vrstica »Opozorilo« v dnevniku Straže | – |
 
 Stanja, ki trajajo ves dan (strošek AI nad mejo, neuspel preizkus kopije, e-pošta), Stražo podrejo samo eno uro po
@@ -99,6 +100,31 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - Ko `nepregledano` raste: v Anthropic Console preveri dobroimetje in omejitve ključa. Ko zmanjka dobroimetja za
   inštruktorja, strežnik pošlje e-pošto (`ai.deluje: false`, zgoraj).
 
+## Konec pilota
+
+- **Kaj se zgodi:** zadnji dan pilota je `EVKLID_PILOT_DO` (`render.yaml`; brez nastavitve velja `PILOT_DO_DEFAULT` v
+  `server/accounts/pilot-meja.js`; oba 31. 1. 2027, j 1. 12. 2026). Ob polnoči po slovenskem času na koncu tega dne
+  člani pilota preidejo na svoj običajni paket, registracija s kodo vabila vrne »ended«, strežnik pa ob naslednjem
+  zagonu ali najpozneje v 30 min **nepovratno izbriše** porabljene kode vabil in kode na računih (`purgePilotKv`,
+  `server/accounts/index.js`). Če datum podaljšaš šele po tem, se članstvo iz kod vabil ne vrne (vrne se samo
+  naslovom iz `EVKLID_PILOT_EMAILS`).
+- **Kje to vidiš:** https://evklid.app/healthz/stanje → `pilot`: `do` (zadnji dan, ki ga strežnik res upošteva),
+  `dniDoKonca` (koledarski dnevi po slovenskem času do zadnjega dne; zadnji dan 0, po koncu negativno) in `clani`
+  (ali je v pilotu vsaj en račun). Javno je samo to: brez števila članov in brez naslovov.
+- **Straža** (`scripts/straza.mjs`, samo kadar je `clani: true`): 7, 3 in 1 dan pred zadnjim dnem ter zadnji dan je
+  to **napaka** (delovni tok pade, GitHub pošlje e-pošto), druge dni od 14 dni prej samo vrstica »Opozorilo« v
+  dnevniku zagona. Napaka namenoma ni vsak dan: Straža, ki bi bila rdeča teden dni zapored, bi te navadila na rdečo
+  in skrila druge napake. Po koncu pilota ne javi ničesar več. Straža teče po vsaki objavi in po urniku na ~5–10 ur,
+  zato na dan napake pride ena ali več e-pošt.
+- **UptimeRobot (`/healthz/alarm`) konca pilota ne javi** in kode zanj ni (`server/zdravje.js` `razlogiAlarma`):
+  UptimeRobot pošlje e-pošto samo ob spremembi stanja (»Down«, »Up«), zato bi alarm, ki traja več dni, skril pravi
+  izpad v tem času. Tudi strežnik sam za konec pilota ne pošlje e-pošte.
+- **Podaljšanje:** PR, ki v `render.yaml` spremeni `EVKLID_PILOT_DO` (in `PILOT_DO_DEFAULT`, da privzeti datum ne
+  zaostane; `test/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom), združen in objavljen,
+  preden zadnji dan mine. Datum sme biti največ eno leto naprej. Po objavi preveri `pilot.do` na zgornjem naslovu:
+  če še kaže stari datum, Render nove vrednosti ni prevzel (Render → Blueprints → evklid → Manual Sync,
+  `docs/objava.md`).
+
 ## Kaj narediš ročno (enkrat)
 
 1. **Nastavitve e-pošte GitHuba.** GitHub → Settings → Notifications → System → Actions: »Email« vklopljen in
@@ -118,7 +144,8 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
    odgovori), `ai` (inštruktor ne dela), `posta` (Resend ne sprejema), `kopije` (dnevna kopija, kopija v R2 ali nočni
    preizkus), `disk`, `pomnilnik`, `zagon` (nepričakovan ponovni zagon v zadnji uri), `varnost` (varnostni pregled
    sporočil ne teče ali je v zadnji uri ostalo sporočilo nepregledano; »Varnostni pregled sporočil« zgoraj). Podrobnosti so v
-   `/healthz/stanje`. Tudi drugi monitor ob vsaki objavi javi »Down« in v nekaj minutah »Up« (ponovni zagon). Po
+   `/healthz/stanje`. Bližnji konec pilota ni med kodami (»Konec pilota« zgoraj). Tudi drugi monitor ob vsaki objavi
+   javi »Down« in v nekaj minutah »Up« (ponovni zagon). Po
    nepričakovanem ponovnem zagonu ostane namenoma eno uro na 503 `zagon`: to ni nov izpad, e-mail o zagonu je že
    prišel. `posta` velja pri prehodni napaki Resenda (omrežje, 429, 5xx) eno uro, pri napačnem ključu (401, 403) do
    prvega uspešnega e-maila.

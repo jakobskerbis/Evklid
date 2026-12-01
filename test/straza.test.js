@@ -31,6 +31,34 @@ test("straža: SymPy ne teče → napaka (skener P3-3); izklopljen ali še v zag
   assert.deepEqual(presojaStanja({ ...osnova, cas: { vklopljen: false, deluje: null } }).napake, []);
 });
 
+test("straža: konec pilota je napaka 7, 3, 1 in 0 dni prej, sicer od 14 dni prej opozorilo; brez članov in po koncu nič", async () => {
+  const { presojaStanja, PILOT_NAPAKA_DNI, PILOT_OPOZORILO_DNI } = await import("../scripts/straza.mjs");
+  assert.deepEqual([PILOT_NAPAKA_DNI, PILOT_OPOZORILO_DNI], [[7, 3, 1, 0], 14]);
+  const osnova = { id: "x", razlicica: "1" };
+  const izid = (dniDoKonca, clani = true) => presojaStanja({ ...osnova, pilot: { do: "2027-01-31", dniDoKonca, clani } });
+  const vrsta = (r) => (r.napake.length ? "napaka" : r.opozorila.length ? "opozorilo" : "nic");
+  const pricakovano = { 15: "nic", 14: "opozorilo", 8: "opozorilo", 7: "napaka", 6: "opozorilo", 4: "opozorilo", 3: "napaka", 2: "opozorilo", 1: "napaka", 0: "napaka", "-1": "nic", "-30": "nic" };
+  for (const [dni, kaj] of Object.entries(pricakovano)) {
+    const r = izid(Number(dni));
+    assert.equal(vrsta(r), kaj, `${dni} dni do konca`);
+    assert.equal(r.napake.length + r.opozorila.length, kaj === "nic" ? 0 : 1, `${dni}: eno sporočilo, ne v obeh seznamih`);
+    assert.deepEqual(izid(Number(dni), false), { napake: [], opozorila: [] }, `${dni} dni, v pilotu ni nikogar`);
+  }
+  // Besedilo pove zadnji dan, kaj se zgodi po koncu in kako pilot podaljšati.
+  for (const besedilo of [izid(7).napake[0], izid(10).opozorila[0]]) {
+    assert.match(besedilo, /zadnji dan pilota je 31\. 1\. 2027/);
+    assert.match(besedilo, /običajni paket/);
+    assert.match(besedilo, /kode vabil pa se nepovratno izbrišejo/);
+    assert.match(besedilo, /EVKLID_PILOT_DO v render\.yaml \(PR\)/);
+  }
+  assert.match(izid(7).napake[0], /čez 7 dni/);
+  assert.match(izid(1).napake[0], /\(jutri\)/);
+  assert.match(izid(0).napake[0], /\(danes\)/);
+  // Stanje brez polja (starejši strežnik, strežnik brez računov) ali z nepopolnim poljem ni napaka.
+  for (const pilot of [undefined, null, {}, { do: "2027-01-31", clani: true }, { do: "2027-01-31", dniDoKonca: "7", clani: true }, { do: "2027-01-31", dniDoKonca: 7, clani: "da" }])
+    assert.deepEqual(presojaStanja({ ...osnova, pilot }), { napake: [], opozorila: [] }, JSON.stringify(pilot));
+});
+
 test("/healthz/stanje: polje cas pove, ali SymPy teče", async () => {
   const { casStanje } = await import("../server/cas.js");
   const s = casStanje();

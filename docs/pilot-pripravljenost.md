@@ -1,6 +1,7 @@
 # Pripravljeno za pilot: seznam z dokazi (16. 11. 2026)
 
-Zaprt pilot z 10–20 uporabniki (15. 11.–15. 12. 2026). Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in
+Zaprt pilot z 10–20 uporabniki (15. 11. 2026–31. 1. 2027; zadnji dan je j 1. 12. 2026 prestavil s 15. 12. 2026).
+Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in
 plačila, brez novih funkcij. Vsak korak ima svoj PR, teste, ki tečejo v CI ob vsaki spremembi, in dva pregleda.
 
 **Povzetek:** vseh 6 tehničnih korakov je narejenih in združenih v `main`. Odprto ostane to, kar mora j narediti ročno

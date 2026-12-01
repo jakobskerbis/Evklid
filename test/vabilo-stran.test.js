@@ -39,7 +39,9 @@ test.after(() => chromium?.close());
 
 test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna koda", opts, async () => {
   const old = process.env.EVKLID_VABILA;
+  const oldDo = process.env.EVKLID_PILOT_DO;
   process.env.EVKLID_VABILA = "Gim-Test1";
+  process.env.EVKLID_PILOT_DO = "2026-12-15"; // datum na strani je iz okolja testa, ne privzeti (PILOT_DO_DEFAULT se s podaljšanjem pilota spreminja)
   const store = openDb(":memory:");
   const app = createApp(store, { accounts: true, scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
@@ -98,5 +100,6 @@ test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna 
     await ctx.close();
     server.close();
     old === undefined ? delete process.env.EVKLID_VABILA : (process.env.EVKLID_VABILA = old);
+    oldDo === undefined ? delete process.env.EVKLID_PILOT_DO : (process.env.EVKLID_PILOT_DO = oldDo);
   }
 });

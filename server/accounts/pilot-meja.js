@@ -1,6 +1,6 @@
 // Meja inštruktorja za pilot in lastnika (j 2026-11-06 12:14).
 // - Član pilota: potrjen e-naslov v EVKLID_PILOT_EMAILS ali porabljena koda vabila, ki je še na seznamu EVKLID_VABILA
-//   (#751, server/vabila.js; koda se porabi šele ob potrditvi e-naslova), do vključno EVKLID_PILOT_DO (privzeto 2026-12-15, po
+//   (#751, server/vabila.js; koda se porabi šele ob potrditvi e-naslova), do vključno EVKLID_PILOT_DO (privzeto 2027-01-31, po
 //   slovenskem času). Do konca pilota ima VSAK profil računa (j 2026-11-06 17:0x) brezplačno mejo PLAČANEGA paketa
 //   svoje stopnje (stopnja na začetku meseca, strošek AI krije j), potem samodejno spet svoj običajni paket.
 // - Lastnik: potrjen e-naslov v EVKLID_ADMIN_EMAILS. Inštruktor brez meje (brez zaustavitve), poraba se še vedno
@@ -9,7 +9,9 @@
 
 import { inviteHashValid } from "../vabila-kode.js";
 
-export const PILOT_DO_DEFAULT = "2026-12-15";
+// Zadnji dan pilota (j 1. 12. 2026: 31. 1. 2027; prej 15. 12. 2026). Velja, kadar EVKLID_PILOT_DO ni nastavljen ali ni
+// veljaven. render.yaml ne sme imeti zgodnejšega datuma (test/pilot-konec.test.js): ob podaljšanju spremeni oba.
+export const PILOT_DO_DEFAULT = "2027-01-31";
 // Največ profilov na računu člana pilota, dokler pilot traja (j 2026-11-06 18:3x). Po koncu pilota obstoječi profili
 // ostanejo (nič se ne izbriše), novih pa ni več kot po paketu.
 export const PILOT_PROFILES = 4;
@@ -74,6 +76,13 @@ export function pilotLastDay(env = process.env, now = Date.now()) {
     }
   }
   return day;
+}
+// Koliko koledarskih dni po slovenskem času je od danes do zadnjega dne pilota: zadnji dan 0, dan prej 1, po koncu
+// negativno (za /healthz/stanje → pilot in Stražo, server/zdravje.js). Razlika dveh koledarskih datumov, ne ur, zato je
+// dan s 25 ali 23 urami (prehod na zimski ali poletni čas) ne zamakne.
+export function pilotDaysLeft(env = process.env, now = Date.now()) {
+  const today = new Date(now + ljubljanaOffsetMs(now)).toISOString().slice(0, 10);
+  return (Date.parse(`${pilotLastDay(env, now)}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000;
 }
 
 // Ali je e-naslov na seznamu pilota ali skrbnikov (ne glede na potrditev ali datum): za takšne naslove strežnik

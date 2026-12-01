@@ -22,6 +22,11 @@ async function dobi(pot) {
 // so napaka samo eno uro po dogodku, nato samo opozorilo (docs/spremljanje.md). GitHub urnik zažene le na ~5–10 ur,
 // zato to uro običajno ujame samo zagon po objavi. Strežnik sam pošlje skrbniku e-pošto za strošek AI in preizkus kopije.
 export const SVEZE_MS = 60 * 60 * 1000;
+// Konec pilota (/healthz/stanje → pilot, server/zdravje.js): toliko dni pred zadnjim dnem (0 = zadnji dan) je napaka,
+// vmes od PILOT_OPOZORILO_DNI naprej samo opozorilo. Napaka ni vsak dan: Straža, ki bi bila rdeča teden dni zapored,
+// bi lastnika navadila na rdečo in skrila druge napake.
+export const PILOT_NAPAKA_DNI = [7, 3, 1, 0];
+export const PILOT_OPOZORILO_DNI = 14;
 export function presojaStanja(j, now = Date.now()) {
   const napake = [];
   const opozorila = [];
@@ -63,6 +68,14 @@ export function presojaStanja(j, now = Date.now()) {
   const vp = j.varnostniPregled;
   if (vp?.vklopljen === false) napake.push("varnostni pregled sporočil z AI ne teče (preizkusni način ali EVKLID_VARNOST_VSAKO=0): ostane samo lokalni zaznavalnik");
   if (vp?.nepregledanoZadnjoUro === true) napake.push("v zadnji uri je vsaj eno sporočilo ostalo brez varnostnega pregleda z AI (ponudnik ni odgovoril niti ob ponovitvi ali ni dobroimetja)");
+  // Konec pilota: samo, ko je v pilotu kdo. Po koncu (negativno) nič: kode vabil so že izbrisane, podaljšati ni česa.
+  const pi = j.pilot;
+  if (pi?.clani === true && Number.isInteger(pi.dniDoKonca) && pi.dniDoKonca >= 0 && pi.dniDoKonca <= PILOT_OPOZORILO_DNI) {
+    const kdaj = pi.dniDoKonca === 0 ? "danes" : pi.dniDoKonca === 1 ? "jutri" : `čez ${pi.dniDoKonca} dni`;
+    const dan = String(pi.do).replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, l, m, d) => `${+d}. ${+m}. ${l}`);
+    const besedilo = `zadnji dan pilota je ${dan} (${kdaj}): po njem člani preidejo na običajni paket, kode vabil pa se nepovratno izbrišejo; podaljšaš ga z novim datumom EVKLID_PILOT_DO v render.yaml (PR), preden ta dan mine`;
+    (PILOT_NAPAKA_DNI.includes(pi.dniDoKonca) ? napake : opozorila).push(besedilo);
+  }
   if (j.pdfUcbenika?.napaka) opozorila.push(`PDF učbenika: ${j.pdfUcbenika.napaka} (aplikacija ponudi tiskanje)`);
   if (j.kopije && !j.kopijeZunaj) opozorila.push("kopija baze zunaj Renderja (R2) ni nastavljena");
   return { napake, opozorila };
