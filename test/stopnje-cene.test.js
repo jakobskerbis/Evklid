@@ -215,8 +215,9 @@ test("poraba AI: zajamčeni deleži naročnikov imajo prednost pred brezplačnim
   assert.ok(Math.abs(u.studentBudget(free1).allowance - (20 - 5.19) / 2) < 0.01);
   // Naročnika skupni proračun ne ustavi; nad deležem odgovarja hitri model (Haiku), nad mejo brezplačni rep po dnevih:
   // 0,19 $ repa v enem dnevu je več od današnjega dela (server/usage.js tailToday), zato »jutri spet«, ne konec obdobja.
-  // Tudi zadnji dan meseca (1 preostali dan): današnji del je tedaj ves rep brez rezerve za en klic (tailKeepUsd,
-  // ~0,19 $), zato je test pri 0,11 $ 30. 11. padel. Pod 0,2 $ ostane, sicer je ves rep porabljen (overFreeTail).
+  // Tudi zadnji dan meseca (1 preostali dan): današnji del je tedaj ves rep brez rezerve za en klic (tailKeepUsd),
+  // 0,2 − 0,0135 = 0,1865 $, zato je test pri 0,11 $ 30. 11. padel. Pod 0,2 $ ostane, sicer je ves rep porabljen
+  // (overFreeTail). Rob je majhen: če rezerva pade pod 0,01 $ (cenejši MODEL), je treba znesek spet uskladiti.
   assert.match(u.blockInfo(sub).code, /^block\.tailDay/);
   assert.equal(u.overFreeTail(sub), false);
   assert.equal(u.overShare(sub), false);
