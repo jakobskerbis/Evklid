@@ -799,7 +799,8 @@ function checkForm(answer, input, opts) {
 
 const DOT_THOUSANDS = /^[-−]?\d{1,3}(?:\.\d{3})+(?:\s*\S+)?$/;
 const VULGAR = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8" };
-const VULGAR_RE = new RegExp(`(\\d)?\\s*([${Object.keys(VULGAR).join("")}])`, "g");
+// Največ dva presledka med števko in ulomkom: »\s*« je bil na dolgem nizu presledkov kvadraten (CI #1255, cel-zapis).
+const VULGAR_RE = new RegExp(`(\\d)?[ \\t]{0,2}([${Object.keys(VULGAR).join("")}])`, "g");
 
 export function checkAnswer(answer, input, opts = {}) {
   if (input === undefined || input === null || String(input).trim() === "") {
