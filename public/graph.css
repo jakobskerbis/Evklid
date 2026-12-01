@@ -280,6 +280,11 @@ body.graph-open { overflow: hidden; }
   .gc-zoom { top: 8px; right: 8px; gap: 5px; flex-direction: row; }
   .gc .gc-fab { width: 38px; height: 38px; }
   .gc.kp-open .gc-help { display: none; }
+  /* Odprta tipkovnica (j, 1. 12.): nad njo je prostora le za eno vrstico, zato se vidi samo vrstica, ki jo urejaš;
+     ostale se vrnejo, ko tipkovnico zapreš. Brez vrstice v urejanju ostane cel seznam. */
+  .gc.kp-open .gc-list:has(> .gc-row.editing) > .gc-row:not(.editing) { display: none; }
+  /* drsnik ne ujame navpičnega poteza: s prstom čez drsnike se seznam drsa */
+  .gc-range { touch-action: pan-y; }
   .gc-pop { max-height: 60vh; }
   .gc-row:not(.editing) .gc-math { min-height: 40px; }
 }
