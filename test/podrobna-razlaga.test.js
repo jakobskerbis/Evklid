@@ -36,13 +36,14 @@ test("shranjeni dolgi odgovori se ne vrnejo kratkemu načinu", () => {
   assert.notEqual(cacheKey(t, { ...s, detailed: false }, "chat"), cacheKey(t, { ...s, detailed: true }, "chat"));
 });
 
-test("popravki poziva 1. 12. 2026: kratki odgovori s ključem »k1« se ne vrnejo, podrobna razlaga in lahki način obdržita ključ", () => {
+test("popravki poziva 1. 12. 2026 in vrnitev (PR A′): kratki odgovori s ključem »k1« in »k2« se ne vrnejo, podrobna razlaga in lahki način obdržita ključ", () => {
   const t = "Kaj je množina snovi in kako jo izračunam?";
   const s = { subject: "KEM", track: "REGULAR", educational_track: "SREDNJA_SOLA", study_program: "", study_course: "", curriculum_level: "1. letnik", solving_mode: "A", personality_setting: "nevtralna", language: "sl" };
   // Ključ, kot ga računa server/app.js cacheKey (z oznako po izbiri).
   const prej = (...extra) => createHash("sha256").update([t.toLowerCase().replace(/\s+/g, " ").replace(/[\s.!?]+$/, "").trim(), s.subject, s.track, s.educational_track, s.study_program, s.study_course, s.curriculum_level, s.solving_mode, s.personality_setting, 0, ...extra].join("|")).digest("hex");
   assert.notEqual(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k1"), "kratka: odgovor s »k1« se ne vrne");
-  assert.equal(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k2"));
+  assert.notEqual(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k2"), "kratka: odgovor s »k2« (vrnjeno besedilo) se ne vrne");
+  assert.equal(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k3"));
   assert.equal(cacheKey(t, { ...s, detailed: true }, "chat"), prej(), "podrobna: ključ kot doslej");
   assert.equal(cacheKey(t, { ...s, detailed: false }, "chat", true), prej("lite"), "lahki način: ključ kot doslej");
 });

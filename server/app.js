@@ -169,7 +169,9 @@ export function cacheKey(text, settings, mode, lite = false, pathTopic = null, w
   // kartici: »Dvigni k1 → k2«): odgovori s »k1« so nastali pod starim pozivom in se ne vrnejo. Ključi podrobne
   // razlage in lahkega načina ostanejo. Če se katera od teh sprememb poziva vrne po začetku pilota, oznako zamenjaj
   // še enkrat, sicer se do 30 dni vračajo odgovori vrnjene različice.
-  else if (settings.detailed === false) parts.push("k2"); // normalizeSettings: privzeto false
+  // »k3« (PR A′, vrnitev dela sprememb 1. 12. po meritvi po #1252): odgovori s »k2« so nastali pod vrnjenim
+  // besedilom in se ne vrnejo; »k1« tudi ne, ker poziv ni nujno spet tak kot pred 1. 12.
+  else if (settings.detailed === false) parts.push("k3"); // normalizeSettings: privzeto false
   // Način B v krajši obliki (rezultat v prvem stavku, 17. 11.): shranjeni dolgi odgovori se ne vrnejo več, tudi ne ob
   // prošnji za celo rešitev v načinu A; ključi običajnih vprašanj v načinu A ostanejo.
   // »b3« (17. 11., Preizkus 3): vsi deli naloge v enem odgovoru, krajše za OŠ 1.–4., graf narisan; odgovori z »b2« se ne vrnejo.
