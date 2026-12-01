@@ -192,7 +192,8 @@ jobs:
               echo "::warning::Ponovitev (1x) padlih testov: $(echo $files)"
               echo "ponovljeno=true" >> "$GITHUB_OUTPUT"
               echo "**Nestabilno – ponovljeno 1x:** $(echo $files). Dnevnik: artefakt testi-dnevnik-${{ matrix.del }}." >> "$GITHUB_STEP_SUMMARY"
-              node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE $files 2>&1 | tee -a test.log
+              # Ena za drugo: padci so bili skoraj vedno časovni (merjenje časa, WebGL) ob polnem CPU.
+              node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE --test-concurrency=1 $files 2>&1 | tee -a test.log
               status=${PIPESTATUS[0]}
             fi
           fi
