@@ -77,7 +77,7 @@ import { checkAnswerClaims, hasClaimBlock, noteClaimStats } from "./racun.js";
 import { continueCut, cutNote } from "./odrezan-odgovor.js";
 import { checkNoteFor } from "./opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
-import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "./live-check.js";
+import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { mountGraphs } from "./graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./games.js";
@@ -1716,6 +1716,8 @@ export function createApp(store, opts = {}) {
       // Ob napaki en kratek »Popravek:«, ki se pripne odgovoru (prikaz in zgodovina).
       const answerModel = result.model || answerModelOf(mode, deep);
       let fix = "";
+      let fixQ = []; // AUDIT-122: dobesedni citati napačnih trditev (applyFix)
+      let placed = false; // popravek je ob napačni trditvi (prečrtani), ne na koncu
       let claimFailed = false; // koda je ovrgla trditev iz bloka RACUN: odgovor in kartice se ne shranijo za ponovno uporabo
       if (liveCheckOn() && !cached && result.text && result.stopReason !== "refusal" && !result.toolCalls && !settingsTools.state.used) {
         const plain = stripMeta(result.text);
@@ -1799,6 +1801,7 @@ export function createApp(store, opts = {}) {
             fixTried = true;
             if (c.block) {
               fix = c.block;
+              fixQ = c.quotes || [];
               send("delta", { text: fix });
             }
           } catch (e) {
@@ -1826,11 +1829,17 @@ export function createApp(store, opts = {}) {
       // Fotografija, ki ni učno gradivo (obraz, oseba, osebni dokument …): inštruktor jo zavrne z flag=photo,
       // slika pa se takoj odstrani iz shranjenega sporočila (j, 2026-10-30).
       if (image && meta?.flag === "photo") store.setMessageContent(userMsgId, withoutImages(userContent, PHOTO_REJECTED_TEXT), 2);
-      let display = (note || "") + replyText(result.text, { language: jezik }) + odrezano + stepNote + fix + checkNote;
+      // AUDIT-122 (j, 1. 12.): napačna trditev prečrtana, popravek takoj za njenim odstavkom; v prikazu in zgodovini
+      // hkrati ali nikjer (sicer popravek na koncu kot prej).
+      const shownText = replyText(result.text, { language: jezik });
+      const placedRaw = fix ? applyFix(result.text, fix, fixQ) : null;
+      const placedShown = placedRaw ? applyFix(shownText, fix, fixQ) : null;
+      placed = !!(placedRaw && placedShown);
+      let display = (note || "") + (placed ? placedShown : shownText) + odrezano + stepNote + (placed ? "" : fix) + checkNote;
       // V zgodovino shranimo samo besedilo (brez blokov razmišljanja): manj žetonov
       // pri naslednjih klicih in nobenih težav ob krajšanju zgodovine.
-      // Popravek preverjanja zamenja konec odgovora: gumbi z izbirami ne veljajo več (ne ob ponovnem odprtju).
-      let content = [{ type: "text", text: (fix ? insertFix(stripChoices(result.text), fix) : result.text) || "…" }];
+      // Popravek na koncu zamenja konec odgovora (gumbi ne veljajo); ob napačni trditvi gumbi ostanejo (AUDIT-122).
+      let content = [{ type: "text", text: (placed ? placedRaw : fix ? insertFix(stripChoices(result.text), fix) : result.text) || "…" }];
       if (stepNote || checkNote) content[0].text = insertFix(content[0].text, stepNote + checkNote); // opomba ne odstrani gumbov in kartic
       // Tudi zgodovina za model brez »s osnovo« in oznak (sicer jih model iz nje ponavlja); strojni bloki ostanejo.
       content[0].text = polishReply(content[0].text, { language: jezik });
@@ -1995,7 +2004,7 @@ export function createApp(store, opts = {}) {
         full_offer: (meta?.mode === "A" && meta.flag === "none" && !meta.done && !settingsTools.state.used && fullOffer(conv.id)) || undefined,
         // Gumbi z izbirami (<<IZBIRE [...]>>): učenec tapne, odgovor se pošlje. Ne pri opozorilih in zavrnitvi.
         // Brez gumbov ob predlogu nastavitev: aplikacija pokaže svoj gumb za potrditev.
-        choices: choicesOf(result.stopReason !== "refusal" && !fix && !settingsTools.state.proposal && (!meta || meta.flag === "none") ? result.text : "", student.name),
+        choices: choicesOf(result.stopReason !== "refusal" && (!fix || placed) && !settingsTools.state.proposal && (!meta || meta.flag === "none") ? result.text : "", student.name),
         // Gumbi za orodja aplikacije (<<ODPRI …>>, <<GRAF …>>, <<SKICA …>>; server/odpri.js).
         open: toolsOk ? withLesson(await openOf(result.text, student, kontekstNote && req.body?.kontekst?.sourceType === "lab" ? String(req.body.kontekst.sourceId || "") : ""), lessonOpen) : undefined,
         cost_usd: Math.round(cost * 10000) / 10000,
