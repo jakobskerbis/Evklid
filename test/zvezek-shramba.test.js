@@ -22,10 +22,14 @@ function streznik(odgovori) {
   return klici;
 }
 const stran = (id, n = 1) => ({ id, razlicica: 1, poteze: Array.from({ length: n }, (_, i) => ({ o: "pero", b: "modra", d: 0, pts: [[10 + i, 10, 0.5], [20 + i, 12, 0.5]] })) });
+// Vse shrambe se zaprejo tudi ob padlem testu (sicer bi časovnik ponovnega poskusa držal proces pri življenju).
+const odprte = [];
+test.after(() => odprte.forEach((s) => s.zapri()));
 function shramba(dodatno = {}) {
   const stanja = [];
   const napake = [];
   const s = ustvariShrambo(7, { obStanju: (x, k) => stanja.push([x, k]), obNapaki: (e) => napake.push(e.code || e.status), ...dodatno });
+  odprte.push(s);
   return { s, stanja, napake, zadnje: () => stanja.at(-1)?.[0] };
 }
 
@@ -85,7 +89,7 @@ test("spor različic: kopija ostane, če nove strani ni bilo mogoče narediti; o
   });
   await neuspeh.s.shraniZdaj(1, stran(11));
   assert.equal(neuspeh.zadnje(), "error");
-  assert.deepEqual(neuspeh.napake, ["zvezek_strani"]);
+  assert.equal(neuspeh.stanja.at(-1)[1], "zvezek_strani", "razlog je v stanju (ne obvestilo brez gumba)");
   assert.ok((await neuspeh.s.naNapravi(1))[11], "kopija ostane");
   neuspeh.s.zapri();
   const uspeh = shramba({ obSporu: async (zid, st) => (await uspeh.s.pozabiNaNapravi(zid, st.id), true) });
@@ -93,6 +97,41 @@ test("spor različic: kopija ostane, če nove strani ni bilo mogoče narediti; o
   assert.equal(uspeh.zadnje(), "saved");
   assert.equal((await uspeh.s.naNapravi(1))[12], undefined);
   uspeh.s.zapri();
+});
+
+test("zapis med shranjevanjem: kopija na napravi dobi novo različico (zaprt zavihek ne podvoji strani)", async () => {
+  let spusti;
+  const klici = [];
+  globalThis.fetch = async (url, o = {}) => {
+    klici.push(JSON.parse(o.body));
+    if (klici.length === 1) await new Promise((ok) => (spusti = ok));
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ razlicica: 1 + klici.length }) };
+  };
+  const { s } = shramba();
+  const st = stran(41);
+  const prvi = s.shraniZdaj(1, st);
+  while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
+  // Med zapisom nova poteza (čaka na zamik); nato strežnik sprejme prvi zapis in zavihek se zapre.
+  st.poteze.push(stran(0).poteze[0]);
+  s.shraniKasneje(1, st);
+  spusti();
+  await prvi;
+  const n = (await s.naNapravi(1))[41];
+  assert.equal(n.razlicica, 2, "kopija z različico, ki jo ima strežnik");
+  assert.equal(n.vsebina.poteze.length, 2, "z novo potezo");
+  s.zapri();
+});
+
+test("poskusiZnova: zavrnjena odprta stran gre takoj znova", async () => {
+  const klici = streznik([[400, { error: "x" }], [200, { razlicica: 2 }]]);
+  const { s, zadnje } = shramba();
+  await s.shraniZdaj(1, stran(51));
+  assert.equal(zadnje(), "error");
+  s.poskusiZnova();
+  await s.izprazni();
+  assert.equal(zadnje(), "saved");
+  assert.equal(klici.length, 2);
+  s.zapri();
 });
 
 test("ponovni poskus zaprtega zvezka: 409 ali 400 kopije ne izbriše", async () => {

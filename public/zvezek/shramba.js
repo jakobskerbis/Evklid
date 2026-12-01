@@ -146,8 +146,10 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       stran.razlicica = r.razlicica;
       caka.delete(stran.id);
       zavrnjene.delete(stran.id);
-      // Medtem nova sprememba: zapis na napravi ostane za naslednje shranjevanje.
+      // Medtem nova sprememba: zapis na napravi ostane za naslednje shranjevanje, a z novo različico (sicer bi ga
+      // ob naslednjem odprtju, npr. po zaprtem zavihku, šteli za spor in podvojili stran).
       if (!cakajo.has(stran.id)) await vrstaBrisi(k);
+      else await vrstaZapisi(k, { vsebina: zapis(stran), razlicica: r.razlicica, zid, sid: stran.id });
     } catch (e) {
       if (zaPonovno(e)) caka.set(stran.id, zid);
       else if (e.status === 409 && e.code === "zvezek_razlicica") {
@@ -157,14 +159,13 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
           else zavrnjene.delete(stran.id);
         } catch (e2) {
           if (zaPonovno(e2)) caka.set(stran.id, zid);
-          else (zavrnjene.set(stran.id, e2.code || "other"), obNapaki(e2));
+          else zavrnjene.set(stran.id, e2.code || "other");
         }
       } else {
         caka.delete(stran.id);
         zavrnjene.set(stran.id, e.body?.taken ? "taken" : e.code || "other");
-        // Profil drugje, seja, zaklep: okno pokaže public/account.js; vsebina: sporočilo učencu.
+        // Razlog pove stanje (gumb v glavi); profil drugje, seja in zaklep imajo še svoje okno (public/account.js).
         if (e.code === "zvezek_stran_velika") obPolno(zid, stran);
-        else if (![401, 403, 409, 423].includes(e.status)) obNapaki(e);
       }
     } finally {
       vTeku--;
@@ -250,6 +251,14 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     izprazni,
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
+    // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.
+    poskusiZnova() {
+      for (const sid of [...zavrnjene.keys(), ...caka.keys()]) {
+        const z = zive.get(sid);
+        if (z && !cakajo.has(sid)) (zavrnjene.delete(sid), shraniZdaj(z.zid, z.stran));
+      }
+      poskusi();
+    },
     pozabiOdprte: () => {
       zive.clear();
       // Zavrnjene strani zaprtega zvezka ostanejo na napravi; ob naslednjem odprtju se poskusijo znova.
