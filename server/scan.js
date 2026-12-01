@@ -28,23 +28,37 @@ const ROUNDED = /\d\.\d|≈|~|approx|\d\s*[eE][+-]?\d|[*·×]\s*10\s*\^|·\s*10[
 const periodicClaim = (sol) => (sol?.solutions || []).some((s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(String(s)));
 // AUDIT-106: decimalna vejica v rešitvi enačbe. Seznam rešitev gre v SymPy ločen z vejicami, zato je worker »1,5« bral
 // kot rešitvi 1 in 5 (lažno »Napačno«); lokalno preverjanje pa pri vejici ne pozna tolerance zaokrožitve (»0,33« za 1/3).
-// Niz, ki ga razčlenjevalnik lokalnega preverjanja (parse(prep(…)), kot fnOf v public/scan/verify.js) prebere kot eno
-// samo število (»1,5«, »- 0,25«, »1.234,5«), dobi za oba motorja decimalno piko; null, če niz ni tak.
+// Niz z eno samo vejico, ki je na vrhnji ravni in tik med števkama (»1,5«, »- 0,25«, »1.234,5«, »1,5·10^3«,
+// »0,5*sqrt(2)«, »1,5π«), dobi za oba motorja decimalno piko, kadar ga razčlenjevalnik lokalnega preverjanja (parse(prep(…)),
+// kot fnOf v public/scan/verify.js) s piko prebere kot izraz brez neznank; null, če niz ni tak. Z neznanko (»0,5+2k«,
+// »1,5 cm«, »1,5x«) ostane dvoumen: pri periodičnih rešitvah s piko (»0.17+2k«) koda že zdaj ne sodi zanesljivo.
 const brezPredpone = (x) => String(x).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "").trim(); // »x = 2«, »x_1 = 2« → »2«
 function decimalnaPika(s) {
   const t = prep(s); // »1.234,5« → »1234,5«
-  if (!/\d,\d/.test(t)) return null;
+  // ena vejica, na vrhnji ravni, med števkama in brez drugega števila tik ob tem (»1,5.2«, »1,5 2«)
+  if (t.split(",").length !== 2 || !/(?<![\d.]\s*)\d+,\d+(?!\s*[\d.])/.test(t) || splitTop(t, ",").length !== 2) return null;
+  const d = t.replace(",", ".");
   try {
-    const n = parse(t);
-    return (n.k === "neg" ? n.a : n).k === "num" ? t.replace(",", ".") : null;
+    const n = parse(d);
+    return n.k !== "cmp" && freeVars(n).size === 0 ? d : null;
   } catch {
     return null;
   }
 }
-// Vsaka druga vejica ob števki je lahko decimalna ali ločilo: tik za števko brez presledka (»1,5,2«, »0,5+2k«, »0,(3)«,
-// »sqrt(2,25)«, »log(8,2)«) in med števkama na vrhnji ravni (»1, 5«). Vejica s presledkom v oklepaju loči argumenta
-// (»log(7, 5)«), na vrhnji ravni pred ne-števko rešitvi (»3, -2«, »x_1=2, x_2=3«): to ostane, kot je bilo.
-const dvoumnaVejica = (s) => /\d,\S/.test(s) || splitTop(s, ",").some((p, i, a) => i > 0 && /\d\s*$/.test(a[i - 1]) && /^\s*\d/.test(p));
+// Vsaka druga vejica ob števki je lahko decimalna ali ločilo: tik med števkama ali pred periodo (»1,5,2«, »0,5+2k«,
+// »0,(3)«, »sqrt(2,25)«, »log(8,2)«, »1,234.5«, »2,0.5«: lokalno preverjanje take vejice bere kot decimalne) in s presledkom
+// na vrhnji ravni, kadar bi števili ob njej skupaj lahko bili eno število (»1, 5«, »-2, 3«, »1.234, 5«). Koda ne sodi.
+// Ločilo je vejica pred predznakom, črko ali izrazom v oklepaju (»3,-2«, »x_1=2,x_2=3«, »1,pi«, »1/2,(3-sqrt(5))/2«:
+// decimalni del je iz števk), vejica s presledkom ob decimalni piki (»1.5, 2.5«) in vejica s presledkom v oklepaju
+// (argumenta, »log(7, 5)«): ostane, kot je bilo.
+const enoStevilo = (s) => /^\d+,\d+$/.test(prep(s)); // »1,5«, »1.234,5« (prep: »1234,5«), ne »1.5,2.5«
+function dvoumnaVejica(s) {
+  if (/\d,(?:\d|\(\d+\))/.test(s)) return true;
+  return splitTop(s, ",").some((p, i, a) => {
+    const [l, d] = [i > 0 && a[i - 1].match(/([\d.]*\d)\s*$/), p.match(/^\s*(\d[\d.]*)/)];
+    return l && d && enoStevilo(`${l[1]},${d[1]}`);
+  });
+}
 const neSodi = () => ({ verified: false, reason: "parse", status: "unverified" });
 // Neznanke, kot jih vidi lokalno preverjanje (brez konstant in imen funkcij); prazno, če zapisa ne prebere.
 function neznanke(t) {
@@ -76,7 +90,10 @@ export async function verifyAiFull(text, sol, opts = {}) {
   if (r.status === "wrong" && kind === "arith") {
     const v = neznanke(sol.value);
     const tuje = [...neznanke(text)].filter((x) => /^[A-Za-z]$/.test(x) && !v.has(x)).join("");
-    if (tuje && new RegExp(`[${tuje}]{2}`).test(String(text))) return neSodi();
+    // beseda: vsaj dve taki črki, ločeni s presledkom od števil ali drugih besed, ne ob računski operaciji. Ime funkcije
+    // (»Abs(-3)«, »ceiling(2.1)«: SymPy ga razume) in zmnožek neznank (»2ab - 2ab«, »ab - ab«) nista beseda.
+    const beseda = new RegExp(`(?<![-+*/^=(·×]\\s*)(?<!\\S)[${tuje}]{2,}(?!\\S)(?!\\s*[-+*/^=)·×])`);
+    if (tuje && beseda.test(String(text))) return neSodi();
   }
   return r;
 }
