@@ -322,8 +322,7 @@ export function createApp(store, opts = {}) {
     if (/^\/api(\/|$)/i.test(pot) && (absolutna || !/^\/api(\/|$)/.test(pot) || /.\/$/.test(pot) || pot.includes("//"))) req.nekanonicnaApi = true;
     next();
   });
-  // Obrazec z geslom ali podatki profila (public/account.js, public/racun.js), ki ga je brskalnik oddal sam (GET, brez
-  // poslušalca; star predpomnjen odjemalec): na isto pot brez poizvedbe, preden kar koli drugega vidi zahtevo, in brez zapisa.
+  // Polja obrazcev računa (POLJA_OBRAZCA) v poizvedbi strani: 303 na isto pot brez poizvedbe, pred vsemi potmi.
   app.use((req, res, next) => {
     if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
     res.set("Cache-Control", "no-store");
