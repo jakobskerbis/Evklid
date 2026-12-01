@@ -62,3 +62,10 @@ test("AUDIT-109: »0,33« pri ulomku 1/3 dobi namig, da je decimalno število le
   // točna decimalna vrednost ostane »zapiši kot ulomek«
   assert.equal(sodba(checkAnswer({ type: "fraction", num: 1, den: 4 }, "0,25")), "format:chk.fractionForm");
 });
+
+test("AUDIT-109: zapis ulomka (½) na dolgem nizu presledkov ni kvadraten (CI #1255)", () => {
+  const t = performance.now();
+  checkAnswer({ type: "number", value: 3 }, "0*10^(" + " ".repeat(40000));
+  assert.ok(performance.now() - t < 150, `${(performance.now() - t).toFixed(0)} ms`);
+  assert.equal(checkAnswer({ type: "number", value: 4.5 }, "4 ½").code, "chk.calcFully");
+});
