@@ -275,7 +275,6 @@
 
 /* ---------- lastne simulacije (public/sim) ---------- */
 .demo { --demo-soft: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-.demo-canvas { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; border-radius: 12px; background: var(--surface-2); touch-action: none; }
 .demo-svg { max-width: 460px; user-select: none; -webkit-user-select: none; }
 .demo-svg text { font-family: inherit; }
 .demo-seg-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 6px; }
