@@ -46,9 +46,14 @@ const GENDER_LINE = {
   "": "Spola učenca ne poznaš; dokler ga ne razbereš iz njegovih sporočil, se izogibaj spolno zaznamovanim oblikam v 2. osebi (namesto »si rešil« piši »rešitev je pravilna«, »odlično ti gre«); nikoli »rešil/a«.",
 };
 
+// Starost za pravila v stiski (j, 1. 12. 2026, pilot s polnoletnimi kandidati za maturo): polnoleten samo, ko je to iz
+// datuma rojstva gotovo (accounts.ageOfStudent, spodnja meja); sicer velja kot doslej (mladoletni in neznani).
+const AGE_LINE = { true: "polnoleten (18 let ali več)", false: "mladoleten ali ni znana" };
+
 const PLACEHOLDERS = [
   "student_name",
   "student_gender",
+  "student_age",
   "subject",
   "track",
   "educational_track",
@@ -70,7 +75,7 @@ const PLACEHOLDERS = [
 // settings: normalizirane nastavitve; weaknesses: seznam nizov.
 // lite: lahki način (kratki odgovori za drag ali počasen prenos podatkov).
 // results: besedilo iz studentResults() (server/results.js) za zahtevnost primerov in nalog.
-export function buildSystemPrompt({ settings, weaknesses = [], studentName = "", learningPath = "", lite = false, results = "", schedule = "" }, template = loadTemplate()) {
+export function buildSystemPrompt({ settings, weaknesses = [], studentName = "", learningPath = "", lite = false, results = "", schedule = "", adult = false }, template = loadTemplate()) {
   const values = {
     learning_path: learningPath || "(Prost pogovor: ni izbrane teme učne poti.)",
     ...settings,
@@ -78,6 +83,7 @@ export function buildSystemPrompt({ settings, weaknesses = [], studentName = "",
     // Ime ne gre k ponudniku AI (server/ime-oznaka.js): model dobi oznako, strežnik jo v odgovoru zamenja z imenom.
     student_name: cleanText(studentName, 40) ? NAME_LINE : "(ni podano)",
     student_gender: GENDER_LINE[pupilGender(settings, cleanText(studentName, 40))] ?? GENDER_LINE[""],
+    student_age: AGE_LINE[adult === true],
     personality_setting: settings.personality_setting || "nevtralna",
     weaknesses: weaknesses.length ? weaknesses.join(", ") : "(še ni podatkov)",
     student_results: results || "še ni podatkov. Predlagana začetna zahtevnost: osnovna.",

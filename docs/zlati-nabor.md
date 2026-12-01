@@ -51,6 +51,12 @@ Drugi argumenti: `--skupine bio,kem` (izbor skupin; `preizkus3` samo izrecno), `
 
 ## Primerjava pred in po (0 $)
 
+**Trije zagoni na stran (j, 1. 12. 2026).** Dva zagona istega modela na istem commitu se razlikujeta v približno 10 od 78
+primerov (`docs/meritve/zlati-nabor-2026-12-01.md`), zato en zagon ne loči majhne spremembe od šuma. Vsaka sprememba
+poziva se meri s tremi zagoni pred spremembo in tremi po njej (vsak zagon so štirje deli, ~2 $; skupaj ~12 $). Dele
+pošiljaj enega za drugim, ker čakajoči zagoni v isti skupini `concurrency` drug drugega prekličejo. Primerjaj primere
+po merilih čez vse zagone: »slabše« šteje šele razlika, ki je večja od razlike med zagoni na isti strani.
+
 ```
 node scripts/zlati-nabor-ocena.mjs --primerjaj data/meri-zlati-nabor-1-3.json data/meri-zlati-nabor-kandidat-1-3.json
 ```

@@ -129,7 +129,8 @@ for (const t of TEMPLATES) {
     let p = 0;
     for (let k = 0; k < 200 && p < t.length; k++) {
       const q = stepCaret(b, t, p, 1);
-      assert.ok(q > p, `▶ z @${p}`);
+      // naprej v zapisu (∫ in limita: meje pred telesom, AUDIT-112), ne nujno v besedilu
+      assert.ok(q !== p && b.place(q).at >= b.place(p).at, `▶ z @${p}`);
       p = q;
     }
     assert.equal(p, t.length, "▶ do konca");
