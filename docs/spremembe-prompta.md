@@ -14,7 +14,7 @@ Trenutni prompt je v `prompts/system_prompt.md`.
 - Ni spremenjeno: 50/150/300 besed, »ne izdaj rešitve«, Lestvica pomoči, Napačna predstava, Strah pred testom, Meje, Varnostni ščit, del za učenca.
 - Ni v tem krogu (predlagano, odloženo): Napačna predstava, ko jo je učenec že izrekel (vzrok z nizkim zaupanjem); vrstica »Eno sporočilo = en korak« (prepoved vprašanja po povedanem, prepoved vprašanja po dani količini); razlog koraka v kratkem načinu B; vse napake in pogoj pri celi poslani rešitvi; Strah pred testom; formulska enota pri KEM; skrita opomba `stopnja_namiga` (rezerva, če »ne razumem« po meritvi ne zadošča).
 - Test: `test/prompt.test.js` (»popravki 1. 12. 2026«), `test/podrobna-razlaga.test.js` (ključ s »k1« se ne vrne).
-- Meritev (j, #1252): prej trije zagoni think 1. 12. (3576c46bb, 73f5244, df2bc61), potem trije zagoni think na commitu združitve in ciljne ponovitve z `--primeri`; pravila odločitve in vrnitve v opisu PR. Vsaka sprememba je svoj commit, da se lahko vrne sama.
+- Meritev (j, #1252): prej trije zagoni think 1. 12. (3576c46bb, 73f5244, df2bc61), potem trije zagoni think na commitu združitve in ciljne ponovitve z `--primeri`; pravila odločitve in vrnitve v opisu PR. Vsaka sprememba je svoj commit, da se lahko vrne sama. S1, S2b in S3 se vrnejo z navadnim `git revert`. S2a je v isti vrstici kot S2b (152), zato se vrne z razrešenim revertom: iz vrstice se odstrani le poved »V načinu A popravljenega koraka ne zapišeš namesto njega: zahteva ga zaključno vprašanje.«, oklepaj S2b ostane. Z vrnjeno spremembo gre iz testa »popravki 1. 12. 2026« tudi njena trditev (»v98«, »v152 S2a«, »v152 S2b«, »v68«).
 
 ## 2026-12-01: polnoletni učenci v stiski (pilot s polnoletnimi kandidati za maturo)
 
