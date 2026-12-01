@@ -36,7 +36,7 @@ import { mountSolePage, mountSchoolOrders } from "./sole.js";
 import { mountShortLinks, notFound } from "./ni-strani.js";
 import { logCasi, casiPovzetek } from "./casi-odgovora.js";
 import { hitriKorak } from "./hitri-korak.js";
-import { mountInviteApi, mountInvitePage } from "./vabila.js";
+import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./vabila.js";
 import { mountVidnost } from "./vidnost.js";
 import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./curriculum.js";
 import { uiLanguage } from "../public/i18n/languages.js";
@@ -370,8 +370,11 @@ export function createApp(store, opts = {}) {
   });
   app.use(mobileClient); // mobilna aplikacija: seja v glavi namesto piškotka (server/mobile)
   app.use(blockStoreAppPurchases); // aplikacija iz trgovine: brez nakupa s kartico (server/mobile/trgovina.js)
-  mountInviteApi(app, { db: store.db }); // koda vabila v pilot (javno, pred prijavo; server/vabila.js; porabljene kode #751)
-  const accounts = mountAccounts(app, store, opts); // starševski računi in plačila (EVKLID_ACCOUNTS=1)
+  // Koda vabila v pilot (javno, pred prijavo; server/vabila.js; porabljene kode #751). Isti omejevalnik ugibanja velja
+  // tudi za kodo vabila v Računu (/api/account/promo, AUDIT-138).
+  const inviteLimiter = createInviteLimiter();
+  mountInviteApi(app, { db: store.db, limiter: inviteLimiter });
+  const accounts = mountAccounts(app, store, { ...opts, inviteLimiter }); // starševski računi in plačila (EVKLID_ACCOUNTS=1)
   // Polnoleten učenec (prompt »Starost«, pravila v stiski; j 1. 12. 2026): samo, ko je to iz datuma rojstva gotovo.
   const isAdult = (id) => (accounts?.ageOfStudent?.(id) ?? -1) >= ADULT_AGE;
   app.use((req, res, next) => (req.nekanonicnaApi ? res.status(404).json({ error: "Pot ne obstaja." }) : next())); // točka A1

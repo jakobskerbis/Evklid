@@ -199,7 +199,7 @@ function promoBox(acc, paid) {
   if (paid) return admin;
   return `<details class="promo-code"${store.get("evklid_koda") ? " open" : ""}><summary>${esc(t("gift.codeSummary"))}</summary>
       <form id="promo-form" class="inline form">
-        <input name="code" maxlength="40" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
+        <input name="code" maxlength="64" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
         <button class="primary" type="submit">${esc(t("acct.activate"))}</button>
         <p class="form-error" hidden></p>
       </form></details>${admin}`;
@@ -990,7 +990,9 @@ async function renderAccount() {
     try {
       const r = await api("/api/account/promo", { method: "POST", body: { code: e.target.code.value } });
       store.set("evklid_koda", null);
-      toast(r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
+      // Koda vabila v pilot (AUDIT-138): član takoj, ob potrditvi e-naslova ali ob vpisu datuma rojstva; član je že.
+      const invite = { joined: "vab.joinedText", member: "vab.memberText", pending: "vab.regPending", birth: "vab.joinBirth" }[r.invite];
+      toast(invite ? t(invite, { date: date(`${r.do}T12:00:00Z`) }) : r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
       await onReadyCb?.({ keepView: true });
       renderAccount();
     } catch (err) {

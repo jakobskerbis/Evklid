@@ -51,7 +51,8 @@ import { mountPodari } from "../placila/podari.js";
 import { Schedules, nowParts } from "../schedule.js";
 import { setSource } from "../rast.js";
 import { parentFromMeta, unmatchedRecorder } from "./ponoven-id.js";
-import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, ensureInviteUses, claimInvite } from "../vabila.js";
+import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, ensureInviteUses, claimInvite, createInviteLimiter, MIN_CODE, MAX_CODE } from "../vabila.js";
+import { norm as normInvite } from "../vabila-kode.js";
 import { setInviteSecret } from "../vabila-kode.js";
 import { appMark } from "../mobile/trgovina.js";
 import { simplePage } from "../ni-strani.js";
@@ -119,6 +120,9 @@ export function mountAccounts(app, store, opts = {}) {
   const sessions = new Sessions(db);
   const devices = new Devices(db);
   const throttle = new Throttle();
+  // Ugibanje kod vabila (AUDIT-138): isti omejevalnik kot stran /api/vabilo (server/app.js ga da obema; IP 10 / 15 min,
+  // vse napačne kode skupaj 200 / uro). Brez njega (samostojni testi računov) svoj.
+  const inviteLimiter = opts.inviteLimiter || createInviteLimiter();
   // Brez skupnega gesla je registracija odprta spletu: največ 5 novih računov z enega naslova IP na dan.
   const signupThrottle = new Throttle(Number(env.EVKLID_SIGNUPS_PER_DAY) || 5, 24 * 3600000);
   // Veljavna, še neporabljena koda vabila v pilot obide to mejo (šesti maturant na istem šolskem Wi-Fi ali za istim
@@ -1128,7 +1132,7 @@ export function mountAccounts(app, store, opts = {}) {
   // liga), šola, prenos profila, skupina prijateljev in kviz v živo.
   const UNVERIFIED_BLOCKED = [
     /^\/billing\//i,
-    /^\/account\/(export|profile-password|promo|weekly-report\/send)\/?$/i,
+    /^\/account\/(export|profile-password|weekly-report\/send)\/?$/i, // promo: aktivacijska koda šele po potrditvi, koda vabila se shrani (spodaj, AUDIT-138)
     /^\/students\/\d+\/(class|classes|transfer|friend-groups)\/?$/i,
     /^\/students\/\d+\/kviz\/[^/]+\/join\/?$/i,
     /^\/schools\/join\/?$/i,
@@ -1487,8 +1491,7 @@ export function mountAccounts(app, store, opts = {}) {
   // Koda vabila v pilot (#751, j 2026-11-15: koda za vsako osebo, velja enkrat). Registracija z veljavno, še neporabljeno
   // kodo (polje invite, public/vabilo.js jo hrani v brskalniku) shrani samo zgoščeno kodo; brez potrjenega e-naslova
   // ne velja nič. Vrne "pending", "invalid", "ended" (pilot je končan) ali null (brez kode). Ugibanje kod tu omejuje meja registracij na omrežje.
-  function pendInvite(req, parentId) {
-    const code = typeof req.body?.invite === "string" ? req.body.invite.trim() : "";
+  function pendInvite(req, parentId, code = typeof req.body?.invite === "string" ? req.body.invite.trim() : "") {
     if (!code) return null;
     // Po koncu pilota koda ne velja več (claimPilotInvite je ne bi porabil): ne obljubimo »čaka«.
     if (Date.now() >= pilotEndMs()) {
@@ -2127,11 +2130,55 @@ export function mountAccounts(app, store, opts = {}) {
   };
   app.get("/api/account/prices", (req, res) => res.json(pricesFor(req, req.query.country)));
 
+  // Koda vabila v pilot v Računu in na strani /vabilo (AUDIT-138, j 1. 12. 2026 »Dovoli v Računu«): prijavljen račun brez
+  // pilota se vključi s kodo po istih pravilih kot registracija s kodo (pendInvite, claimPilotInvite; dnevnik
+  // pilot_invite_*). Potrjen in polnoleten račun je član takoj, nepotrjen ob potrditvi, star račun brez datuma rojstva,
+  // ko ga vpiše. Član pilota kode ne porabi; račun, ki ga je skrbnik odstranil ali mu je bila koda umaknjena, se s kodo
+  // ne vrne. Napačna koda šteje v omejevalnik /api/vabilo (inviteLimiter) in v mejo računa (throttle, spodaj).
+  // Vrne null, če koda ni koda vabila (naprej kot aktivacijska koda).
+  function joinPilotByCode(req, res, code, key) {
+    const p = req.parent;
+    const stop = inviteLimiter.blocked(req.ip);
+    if (stop === "ip") return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut.", tooMany: true });
+    if (stop === "global") return res.status(429).json({ error: "Kode zdaj ne moremo preveriti. Poskusi znova pozneje.", busy: true });
+    if (!isInviteCode(code)) {
+      inviteLimiter.fail(req.ip);
+      return null;
+    }
+    const view = (invite, fresh = getParent(p.id)) => res.json({ ...accountView(req, fresh), invite, do: pilotLastDay() });
+    if (isPilotParent(p)) return view("member", p);
+    if (p.pilot_invite_at) {
+      audit(db, { req, parentId: p.id, action: "pilot_invite_removed", ok: false });
+      return res.status(409).json({ error: "Ta račun ni več v pilotu, zato se s kodo ne more vključiti znova.", invite: "removed" });
+    }
+    const r = pendInvite(req, p.id, code);
+    if (r === "ended") return res.status(400).json({ error: "Pilot je že končan, zato koda vabila ne velja več.", invite: "ended" });
+    if (r === "minor") return res.status(400).json({ error: "Pilot je samo za polnoletne (od 18 let).", invite: "minor" });
+    if (r !== "pending") {
+      throttle.fail(key);
+      return res.status(400).json({ error: "Ta koda vabila je že porabljena.", invite: "used" });
+    }
+    claimPilotInvite(p.id, req);
+    const fresh = getParent(p.id);
+    if (fresh.pilot_invite_at) return view("joined", fresh);
+    // Koda je medtem odpadla (porabil jo je drug račun, umaknjena): kot porabljena.
+    if (!fresh.pilot_invite_hash) return res.status(400).json({ error: "Ta koda vabila je že porabljena.", invite: "used" });
+    return view(fresh.email_verified_at ? "birth" : "pending", fresh);
+  }
+
   app.post("/api/account/promo", json, (req, res) => {
     if (req.parent.is_guest) return res.status(403).json({ error: "Najprej ustvari račun." });
-    if (req.parent.guest_net && !req.parent.email_verified_at) return res.status(403).json({ error: "Najprej potrdi e-naslov." });
     const key = `promo|${req.parent.id}`;
     if (throttle.blocked(key)) return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut." });
+    const code = typeof req.body?.code === "string" ? req.body.code.trim() : "";
+    // Koda vabila (8–64 znakov, ni darilna ne veljavna aktivacijska koda; oblike se prekrivajo kot pri signupCodeKind).
+    const len = normInvite(code).length;
+    if (len >= MIN_CODE && len <= MAX_CODE && !gifts?.isGift(code) && !promo.exists(code)) {
+      const sent = joinPilotByCode(req, res, code, key);
+      if (sent) return sent;
+    }
+    // Aktivacijska in darilna koda šele po potrditvi e-naslova (#747; prej UNVERIFIED_BLOCKED).
+    if (!req.parent.email_verified_at) return res.status(403).json({ error: "Najprej potrdi e-naslov (povezava je v e-pošti).", verify: true });
     // Darilna koda (DAR-XXXX-XXXX) ima svoja pravila (server/placila/darila.js).
     const r = gifts?.isGift(req.body?.code) ? gifts.redeem(req.parent, req.body?.code) : promo.redeem(req.parent, req.body?.code);
     if (r.error) {
