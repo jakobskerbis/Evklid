@@ -224,3 +224,19 @@ test("/healthz/stanje → pilot: brez računov članov ni; druga napaka branja g
   assert.equal(opozorila.length, 1, JSON.stringify(opozorila));
   assert.match(opozorila[0], /članov pilota ni mogoče prebrati \(database is locked\)/);
 });
+
+test("/healthz/stanje → pilot.do je zadnji dan, ki ga strežnik res upošteva: neveljaven ali prazen EVKLID_PILOT_DO pokaže privzeti datum", (t) => {
+  t.mock.method(console, "warn", () => {}); // pilotLastDay ob neveljavnem datumu zapiše opozorilo v dnevnik
+  // Po podaljšanju se preverja prav to polje (docs/spremljanje.md »Podaljšanje«): surova vrednost iz okolja bi ob
+  // tipkarski napaki pokazala datum, ki ga strežnik ne upošteva.
+  const privzeti = at(`${PILOT_DO_DEFAULT}T12:00:00Z`);
+  const dan = (d) => new Date(privzeti + d * DAY).toISOString().slice(0, 10);
+  const pilot = (EVKLID_PILOT_DO) => createZdravje(openDb(":memory:").db, { env: { EVKLID_PILOT_DO }, now: () => new Date(privzeti - 7 * DAY), log: TIHO, scheduler: false }).pilot();
+  const cezLeto = `${Number(PILOT_DO_DEFAULT.slice(0, 4)) + 2}-01-31`;
+  for (const slabo of ["2026-11-31", "2027-02-30", "31. 1. 2027", "2027-1-31", cezLeto, "", "   ", undefined])
+    assert.deepEqual(pilot(slabo), { do: PILOT_DO_DEFAULT, dniDoKonca: 7, clani: false }, `EVKLID_PILOT_DO=${JSON.stringify(slabo)}`);
+  // Veljaven datum (tudi drugačen od privzetega) se pokaže in dnevi se štejejo do njega.
+  assert.deepEqual(pilot(dan(10)), { do: dan(10), dniDoKonca: 17, clani: false });
+  assert.deepEqual(pilot(dan(-3)), { do: dan(-3), dniDoKonca: 4, clani: false });
+  assert.deepEqual(pilot(` ${dan(10)} `), { do: dan(10), dniDoKonca: 17, clani: false }, "presledki okoli datuma");
+});

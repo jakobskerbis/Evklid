@@ -34,7 +34,7 @@ Tri poti, neodvisne ena od druge:
 | Vse e-pošte zgornjih treh vrstic skupaj (`server/zdravje.js`) | – | največ 12 pošiljk na dan (prejemnik × e-mail), od tega opomniki (isti izpad AI, disk ali zagon v 24 h) največ 8, da prvi e-mail nove okvare vedno pride; da ne porabijo kvote Resend za potrditve in gesla učencev. Čez mejo samo vrstica v dnevniku, e-mail pa ni zapisan kot poslan: poskusi se ob naslednji napaki |
 | Inštruktor v preizkusnem načinu (`mock: true`) | da, dokler traja | – (v produkciji se strežnik brez `ANTHROPIC_API_KEY` ne zažene, razen z izrecnim `EVKLID_MOCK=1`) |
 | Varnostni pregled sporočil z AI ne teče ali je v zadnji uri vsaj eno sporočilo ostalo nepregledano (`varnostniPregled`) | da, dokler traja (nepregledano: prvo uro) | – (koda `varnost` v `/healthz/alarm`) |
-| Bliža se konec pilota (`pilot`: v pilotu je vsaj en član in do zadnjega dne `EVKLID_PILOT_DO` je 14 dni ali manj) | da, a samo 7, 3 in 1 dan prej ter zadnji dan (ob vsakem zagonu Straže tisti dan); druge dni od 14 dni prej samo vrstica »Opozorilo« v dnevniku Straže | – (namenoma tudi brez kode v `/healthz/alarm`; »Konec pilota« spodaj) |
+| Bliža se konec pilota (`pilot`: v pilotu je vsaj en član in do zadnjega dne `EVKLID_PILOT_DO` je 14 dni ali manj) | da, a samo 7, 3 in 1 dan prej ter zadnji dan, in tisti dan samo ob zagonu po urniku (v praksi 3 na dan) ali ročnem zagonu; pregled po teku delovnega toka Render in druge dni od 14 dni prej samo vrstica »Opozorilo« v dnevniku Straže | – (namenoma tudi brez kode v `/healthz/alarm`; »Konec pilota« spodaj) |
 | PDF učbenika se ne prenese; kopija v R2 ni nastavljena | samo vrstica »Opozorilo« v dnevniku Straže | – |
 
 Stanja, ki trajajo ves dan (strošek AI nad mejo, neuspel preizkus kopije, e-pošta), Stražo podrejo samo eno uro po
@@ -114,16 +114,33 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - **Straža** (`scripts/straza.mjs`, samo kadar je `clani: true`): 7, 3 in 1 dan pred zadnjim dnem ter zadnji dan je
   to **napaka** (delovni tok pade, GitHub pošlje e-pošto), druge dni od 14 dni prej samo vrstica »Opozorilo« v
   dnevniku zagona. Napaka namenoma ni vsak dan: Straža, ki bi bila rdeča teden dni zapored, bi te navadila na rdečo
-  in skrila druge napake. Po koncu pilota ne javi ničesar več. Straža teče po vsaki objavi in po urniku na ~5–10 ur,
-  zato na dan napake pride ena ali več e-pošt.
+  in skrila druge napake. Po koncu pilota ne javi ničesar več. Če pilota ne podaljšaš, ni treba narediti nič.
+- **Koliko e-pošt:** na dan napake Straža pade samo ob zagonu po urniku (GitHub ga v praksi zažene 3-krat na dan,
+  izmerjeno 25.–30. 11. 2026) in ob ročnem zagonu, torej prideta približno 3 e-pošte na tak dan. Pregled po teku
+  delovnega toka Render konec pilota samo izpiše kot »Opozorilo«: Render teče ob vsaki združitvi, po koncu testov in
+  vsako uro, Straža pa po vsakem takem teku (3–195 zagonov na dan, izmerjeno 25.–30. 11. 2026), zato bi sicer tisti
+  dan prišlo toliko e-pošt, rdeč pregled po objavi pa ne bi več povedal, ali je objava kaj pokvarila. Če GitHub tisti
+  dan urnika ne zažene, e-pošte ni (vrstica »Opozorilo« v dnevniku ostane); zato so dnevi napake štirje.
 - **UptimeRobot (`/healthz/alarm`) konca pilota ne javi** in kode zanj ni (`server/zdravje.js` `razlogiAlarma`):
   UptimeRobot pošlje e-pošto samo ob spremembi stanja (»Down«, »Up«), zato bi alarm, ki traja več dni, skril pravi
   izpad v tem času. Tudi strežnik sam za konec pilota ne pošlje e-pošte.
-- **Podaljšanje:** PR, ki v `render.yaml` spremeni `EVKLID_PILOT_DO` (in `PILOT_DO_DEFAULT`, da privzeti datum ne
-  zaostane; `test/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom), združen in objavljen,
-  preden zadnji dan mine. Datum sme biti največ eno leto naprej. Po objavi preveri `pilot.do` na zgornjem naslovu:
-  če še kaže stari datum, Render nove vrednosti ni prevzel (Render → Blueprints → evklid → Manual Sync,
-  `docs/objava.md`).
+- **Podaljšanje:**
+  1. PR, ki v `render.yaml` spremeni `EVKLID_PILOT_DO` (in `PILOT_DO_DEFAULT`, da privzeti datum ne zaostane;
+     `test/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom). Datum sme biti največ eno leto
+     naprej.
+  2. Podaljšanje velja šele, ko `pilot.do` na zgornjem naslovu pokaže novi datum, in to mora biti pred polnočjo na
+     koncu zadnjega dne. Vrednost iz `render.yaml` na strežnik prenese sinhronizacija Blueprinta v Renderju
+     (`docs/objava.md`), ne objava kode; lahko takoj znova zažene strežnik (~1 minuta izpada). `pilot.do` zato preveri
+     nekaj minut po združitvi, ne šele po nočni objavi.
+  3. Če `pilot.do` še kaže stari datum: Render → Blueprints → evklid → **Manual Sync**, ali isti datum vpiši ročno v
+     Render → evklid → Environment → `EVKLID_PILOT_DO` (Save and deploy). Datum v `render.yaml` naj bo enak, sicer ga
+     naslednja sinhronizacija lahko prepiše nazaj.
+  4. Ne odlašaj na zadnji dan. Med pilotom se koda objavlja samo ponoči med 3. in 5. uro (`docs/posodobitve.md`),
+     kode vabil pa se izbrišejo že ob polnoči: kar zadnji dan čaka na nočno objavo, pride po izbrisu. Zadnji dan in
+     dan prej zato ne čakaj na noč, ampak takoj naredi 2. in 3. korak. `PILOT_DO_DEFAULT` pride na strežnik s kodo
+     (ponoči; z `[nujno]` na začetku naslova PR ali z ročnim zagonom delovnega toka Render takoj po zelenih testih),
+     velja pa samo, kadar `EVKLID_PILOT_DO` na strežniku ni nastavljen: nastavljena vrednost ima prednost, zato sama
+     objava kode pilota ne podaljša.
 
 ## Kaj narediš ročno (enkrat)
 
