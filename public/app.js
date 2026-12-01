@@ -1132,7 +1132,7 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 // APK (mobile/src/app/web.tsx) gre nazaj po isti zgodovini (goBack), zato tam ni treba ničesar spreminjati.
 let currentView = "path";
 let prevView = "path"; // za gumb Nazaj v glavi klepeta (telefon)
-const BACK_ORIGIN = ["schedule", "exams", "competition", "scan"]; // »←« na teh podstraneh: meBackTarget (skener se odpre tudi z Učne poti)
+const BACK_ORIGIN = ["schedule", "exams", "competition", "scan", "pilot"]; // »←« na teh podstraneh: meBackTarget (skener in pilot (kartica preizkusa) se odpreta tudi z Učne poti)
 const meBackFrom = {};
 let fromBack = false;
 let skipPop = 0;

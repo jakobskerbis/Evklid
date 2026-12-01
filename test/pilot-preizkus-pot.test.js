@@ -6,6 +6,8 @@
 // - UX-143: polje preizkusa se je odprlo na črkah (ABC brez a/b), na 360 × 740 je tipkovnica prekrila »Tega še ne znam«.
 // - UX-144: osvežitev sredi preizkusa je odprla Učno pot brez omembe nedokončanega preizkusa.
 // - UX-167: po zadnjem odgovoru je kartica skočila na dno, rezultat ni imel poti naprej.
+// Pregled 3: Nazaj z zaslona pilota, odprtega s kartice, je vodil v Jaz; obvestilo se je po osvežitvi odprlo čez začet
+// preizkus (izbrisalo vpis) z »Začni preizkus«; gumb s fokusom je bil na ležečem telefonu pod spodnjo vrstico.
 // Polnoleten član pilota z lastnim profilom (maturant), telefon na dotik.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -79,8 +81,10 @@ const kartica = (p) =>
     return { vidna: !!el && !el.hidden && el.getClientRects().length > 0, gumb: el?.querySelector("[data-pn-pot]")?.textContent.trim() || "", treningPoln: !!hero && getComputedStyle(hero).backgroundColor !== "rgba(0, 0, 0, 0)" };
   });
 
-// Po »Začni preizkus«: naslov kartice preizkusa in začetek navodila sta vidna pod glavo in pasicami, fokus na gumbu.
-async function navodiloVidno(p, ime) {
+// Po »Začni preizkus«: gumb s fokusom je ves viden nad spodnjo vrstico (WCAG 2.4.11); naslov kartice preizkusa in začetek
+// navodila sta vidna pod glavo in pasicami, kadar je kartica do gumba cela na zaslonu (pokončen telefon; na 360 × 740 s
+// pasicama testnega okolja gre naslov nekaj px pod glavo, da je gumb ves viden).
+async function navodiloVidno(p, ime, { naslov = true, navodilo = true } = {}) {
   await p.waitForSelector('#pn-quiz [data-pn="quiz-start"]');
   await mirno(p);
   const m = await p.evaluate(() => {
@@ -90,7 +94,10 @@ async function navodiloVidno(p, ime) {
     const h2 = document.querySelector("#pn-quiz .pn-head h2").getBoundingClientRect();
     const nav = document.querySelector("#pn-quiz .pn-head p").getBoundingClientRect();
     const tocka = document.elementFromPoint(nav.left + 4, nav.top + 6);
+    const g = document.querySelector('#pn-quiz [data-pn="quiz-start"]').getBoundingClientRect();
     return {
+      gumbPodGlavo: Math.round(g.top - v.top),
+      gumbNadDnom: Math.round(spodaj - g.bottom),
       naslovPodGlavo: Math.round(h2.top - v.top),
       navodiloPodGlavo: Math.round(nav.top - v.top),
       navodiloNadDnom: Math.round(spodaj - (nav.top + 40)),
@@ -98,7 +105,9 @@ async function navodiloVidno(p, ime) {
       fokus: document.activeElement?.dataset?.pn || document.activeElement?.tagName,
     };
   });
-  assert.ok(m.naslovPodGlavo >= 0 && m.navodiloPodGlavo >= 0 && m.navodiloNadDnom >= 0 && m.navodiloNiPrekrito, `${ime}: naslov in navodilo »Reši jih sam …« sta vidna: ${JSON.stringify(m)}`);
+  assert.ok(m.gumbPodGlavo >= 0 && m.gumbNadDnom >= 0, `${ime}: »Začni preizkus« je ves nad spodnjo vrstico: ${JSON.stringify(m)}`);
+  if (naslov) assert.ok(m.naslovPodGlavo >= 0, `${ime}: naslov kartice je viden: ${JSON.stringify(m)}`);
+  if (navodilo) assert.ok(m.navodiloPodGlavo >= 0 && m.navodiloNadDnom >= 0 && m.navodiloNiPrekrito, `${ime}: navodilo »Reši jih sam …« je vidno: ${JSON.stringify(m)}`);
   assert.equal(m.fokus, "quiz-start", `${ime}: fokus na »Začni preizkus«`);
 }
 
@@ -138,6 +147,16 @@ test("390 × 844: dotik ob listu in Nazaj obvestila ne zapreta za vedno; kartica
     // »Začni preizkus« na kartici: zaslon pilota, kartica preizkusa pod glavo.
     await p.locator("#pilot-card [data-pn-pot]").tap();
     await navodiloVidno(p, "kartica na Učni poti");
+    // »←« in Nazaj vodita nazaj na Učno pot (od tam je član prišel), ne v Jaz.
+    assert.equal((await p.locator("#view-pilot .me-back").textContent()).trim(), "Učna pot", "»←« nosi ime Učne poti");
+    await p.evaluate(() => history.back());
+    await p.waitForFunction(() => !document.querySelector("#view-path").hidden && document.querySelector("#view-me").hidden, null, { timeout: 5000 });
+    // Iz Jaz: »←« vodi v Jaz.
+    await p.evaluate(() => window.evklid.showView("me"));
+    await p.evaluate(() => window.evklid.showView("pilot"));
+    assert.equal((await p.locator("#view-pilot .me-back").textContent()).trim(), "Jaz");
+    await p.locator("#view-pilot .me-back").click();
+    await p.waitForFunction(() => !document.querySelector("#view-me").hidden);
     assert.deepEqual(errors, []);
   } finally {
     await ctx.close();
@@ -149,12 +168,12 @@ const DOLGO =
   "Temperaturo v stopinjah Fahrenheita izračunamo po obrazcu F = 1,8 C + 32, kjer je C temperatura v stopinjah Celzija. Iz obrazca izrazi C in izračunaj, koliko stopinj Celzija je −22 °F.";
 for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }]) {
   const ime = `${viewport.width} × ${viewport.height}`;
-  test(`${ime}: po »Začni preizkus« sta naslov in navodilo pod glavo; tipkovnica na številkah z a/b, naloga, polje in »Tega še ne znam« nad njo`, opts, async () => {
+  test(`${ime}: po »Začni preizkus« je gumb ves viden, navodilo pod glavo; tipkovnica na številkah z a/b, naloga, polje in »Tega še ne znam« nad njo`, opts, async () => {
     const { ctx, p, errors } = await clan(viewport);
     try {
       await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
       await p.locator('[data-pn-notice="go"]').tap();
-      await navodiloVidno(p, `${ime}, obvestilo`);
+      await navodiloVidno(p, `${ime}, obvestilo`, { naslov: viewport.width > 360 });
       await p.locator('#pn-quiz [data-pn="quiz-start"]').tap();
       await p.waitForSelector("#pn-quiz-in");
       // Najdaljša naloga preizkusa, polje ob spodnjem robu (kot ko učenec pomakne pogled do polja).
@@ -190,6 +209,62 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }
     }
   });
 }
+
+test("844 × 390 (ležeč telefon): po »Začni preizkus« v obvestilu je gumb s fokusom ves nad spodnjo vrstico", opts, async () => {
+  const { ctx, p, errors } = await clan({ width: 844, height: 390 });
+  try {
+    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
+    await p.locator('[data-pn-notice="go"]').tap();
+    await navodiloVidno(p, "844 × 390, obvestilo", { naslov: false, navodilo: false });
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez začet preizkus in ne izbriše vpisa; gumb pravi »Nadaljuj«", opts, async () => {
+  const { ctx, p, errors, seen } = await clan({ width: 390, height: 844 });
+  const naloga = (n) => p.waitForFunction((n) => document.querySelector("#pn-quiz .pn-quiz-task p")?.textContent === `Naloga ${n} od 12`, n);
+  try {
+    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
+    const box = await p.locator("#pilot-notice .is-box").boundingBox();
+    await p.touchscreen.tap(195, Math.round(box.y / 2));
+    await p.waitForFunction(() => !document.querySelector("dialog#pilot-notice[open]"));
+    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator('#pn-quiz [data-pn="quiz-start"]').tap();
+    for (let i = 1; i <= 2; i++) {
+      await naloga(i);
+      await p.locator('#pn-quiz [data-pn="quiz-skip"]').click();
+    }
+    await naloga(3);
+
+    // Osvežitev brez dotika: obvestilo pride spet, gumb pa je kot na kartici.
+    await odpri(p, true);
+    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
+    assert.equal((await p.locator('#pilot-notice [data-pn-notice="go"]').textContent()).trim(), "Nadaljuj preizkus · 3 od 12");
+    await p.evaluate(() => history.back());
+    await p.waitForFunction(() => !document.querySelector("dialog#pilot-notice[open]"));
+
+    // Osvežitev in takoj »Nadaljuj« na kartici, vpis v polje: obvestilo se ne odpre čez nalogo.
+    await odpri(p, true);
+    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await naloga(3);
+    await p.locator("#pn-quiz-in").tap();
+    await p.keyboard.type("12");
+    await p.waitForTimeout(2500);
+    const r = await p.evaluate(() => ({ obvestilo: !!document.querySelector("dialog#pilot-notice[open]"), vpis: document.querySelector("#pn-quiz-in")?.value }));
+    assert.deepEqual(r, { obvestilo: false, vpis: "12" });
+    // Tudi po vrnitvi na Učno pot ne pride več na tem nalaganju (zaslon pilota je član že odprl).
+    await p.evaluate(() => window.evklid.showView("path"));
+    await p.waitForFunction(() => !document.querySelector("#view-path").hidden);
+    await p.waitForTimeout(1500);
+    assert.equal(await p.locator("dialog#pilot-notice[open]").count(), 0);
+    assert.deepEqual(seen, [], "nič ni zapisano kot »videno«");
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+  }
+});
 
 test("390 × 844: osvežitev sredi preizkusa → »Nadaljuj preizkus · 3 od 12«; po zadnjem odgovoru kartica ostane na vrhu z »Na učno pot«, na Učni poti je ni več", opts, async () => {
   const { ctx, p, errors, seen } = await clan({ width: 390, height: 844 });

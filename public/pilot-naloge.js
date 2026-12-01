@@ -144,11 +144,27 @@ function toQuizCard() {
 
 // Vrh kartice preizkusa tik pod glavo in pasicami (scroll-margin-top v feedback.css), fokus brez pomika (UX-141: gumb na
 // sredini je na telefonu potisnil naslov in navodilo »Reši jih sam …« pod glavo, 390 × 844: 121 px).
+// Gumb s fokusom mora biti ves nad spodnjo vrstico (WCAG 2.4.11; pregled 3: 844 × 390 ves pod njo, 360 × 740 skoraj ves):
+// kadar kartica do gumba ni cela na zaslonu, gre njen vrh pod glavo le toliko, da je gumb ves viden.
 function showQuizCard() {
   const card = $("#pn-quiz");
   if (!card) return;
-  card.scrollIntoView({ block: "start", behavior: "smooth" });
-  $('[data-pn="quiz-start"], #pn-quiz-in, .choice, #pn-quiz-help-no', card)?.focus({ preventScroll: true });
+  const el = $('[data-pn="quiz-start"], #pn-quiz-in, .choice, #pn-quiz-help-no', card);
+  const sc = scroller(card);
+  const port = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const tab = $("#tabbar")?.getBoundingClientRect();
+  const dno = Math.min(port.bottom, innerHeight, tab?.height && tab.top > port.top ? tab.top : Infinity) - 4;
+  let d = card.getBoundingClientRect().top - port.top - (parseFloat(getComputedStyle(card).scrollMarginTop) || 0);
+  const b = el?.getBoundingClientRect();
+  if (b?.height && b.bottom - d > dno) d = b.bottom - dno;
+  (sc || window).scrollBy({ top: d, behavior: "smooth" });
+  el?.focus({ preventScroll: true });
+}
+
+// Najbližji prednik, ki se pomika (pogled .narrow ali okno), sicer stran.
+function scroller(el) {
+  for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n;
+  return null;
 }
 
 async function deleteAllPhotos() {
@@ -166,8 +182,13 @@ async function deleteAllPhotos() {
 
 // ---------- obvestila (enkrat) ----------
 
+// Tudi ne čez zaslon pilota (tja obvestila vodijo) in ne čez odprto Evklidovo tipkovnico (vpis v polje, tudi v preizkusu).
 const busy = () =>
-  document.body.classList.contains("onboarding") || !$("#tour")?.hidden || !!document.querySelector("dialog[open]") || !!document.querySelector(".lock-card, .iq, .xp-cele-card");
+  document.body.classList.contains("onboarding") ||
+  !$("#tour")?.hidden ||
+  !$("#view-pilot")?.hidden ||
+  !!document.querySelector("dialog[open]") ||
+  !!document.querySelector(".lock-card, .iq, .xp-cele-card, .tk:not([hidden])");
 
 let noticeTimer = null;
 let noticeShown = false; // največ eno obvestilo na nalaganje strani (ostala počakajo na naslednje)
@@ -212,6 +233,9 @@ function showNotice(what) {
   const intro = what === "intro";
   const first = intro && quizFirst(st);
   dlg.dataset.first = first ? "1" : "";
+  // Začet prvi preizkus (s kartice na Učni poti): gumb kot na kartici, »Nadaljuj preizkus · 3 od 12«.
+  const pre = first && st.quiz?.pre?.started && st.quiz.pre.total ? st.quiz.pre : null;
+  const goText = pre ? t("pn.quizContinueAt", { i: Math.min((pre.index || 0) + 1, pre.total), n: pre.total }) : t(first ? "pn.quizStart" : intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo");
   const head = { intro: ["sparkles", "pn.title"], survey: ["clipboard-check", "pn.surveyTitle"], quiz: ["target", "pn.quizTitle"] }[what];
   dlg.innerHTML = `<div class="is-box" role="document">
     <div class="is-head"><span class="pn-notice-ic">${icon(head[0])}</span><h2 id="pn-notice-title">${esc(t(head[1]))}</h2>
@@ -219,7 +243,7 @@ function showNotice(what) {
     ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t(first ? "pn.introWhereQuiz" : "pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
     <div class="pn-notice-actions">
       <button type="button" class="secondary" data-pn-notice="later">${esc(t("pn.later"))}</button>
-      <button type="button" class="primary" data-pn-notice="go">${esc(t(first ? "pn.quizStart" : intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo"))}</button>
+      <button type="button" class="primary" data-pn-notice="go">${esc(goText)}</button>
     </div>
   </div>`;
   dlg.showModal();
@@ -249,6 +273,10 @@ function closeNotice(dlg, go, forNow = false) {
 
 export function showPilot() {
   quizTop = false;
+  // Član je zaslon pilota na tem nalaganju že odprl (kartica na Učni poti, Jaz): obvestilo, ki vodi sem, ne pride več čez
+  // nalogo preizkusa (pregled 3: 1,2 s po osvežitvi se je odprlo čez »Nadaljuj preizkus« in izbrisalo vpis).
+  clearTimeout(noticeTimer);
+  noticeShown = true;
   render();
   loadPilot({ notices: false });
 }

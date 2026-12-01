@@ -32,7 +32,8 @@ test("zaslon pilota, obvestilo in vabilo uporabijo vrstni red", () => {
   assert.doesNotMatch(src, /head\([1-5], "/, "številke kartic niso več stalne");
   // Po »Začni preizkus« vrh kartice pod glavo, fokus na gumbu (UX-141; v brskalniku test/pilot-preizkus-pot.test.js).
   assert.match(src, /if \(dlg\.dataset\.first\) return openQuiz\(\);/);
-  assert.match(src, /card\.scrollIntoView\(\{ block: "start"/);
+  // Vrh kartice pod glavo, gumb s fokusom pa ves nad spodnjo vrstico (showQuizCard; test/pilot-preizkus-pot.test.js).
+  assert.match(src, /if \(b\?\.height && b\.bottom - d > dno\) d = b\.bottom - dno;\s*\(sc \|\| window\)\.scrollBy\(\{ top: d/);
   const vab = fs.readFileSync(new URL("../public/vabilo.js", import.meta.url), "utf8");
   assert.ok(vab.indexOf('t("vab.ask0")') > 0 && vab.indexOf('t("vab.ask0")') < vab.indexOf('t("vab.ask1")'), "vabilo: preizkus je prva prošnja");
 });
