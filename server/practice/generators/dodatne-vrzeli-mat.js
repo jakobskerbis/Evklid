@@ -1092,12 +1092,12 @@ export const DODATNE_VRZELI_MAT = [
           ["Trditev velja za n = 1 in iz veljavnosti za n sledi veljavnost za n + 2. Za katera naravna števila je dokazana?", "za vsa liha naravna števila", [["za vsa naravna števila", "Koraki po 2 preskočijo soda števila."], ["samo za n = 1", "Korak nas vodi od 1 k 3, 5, 7 …"], ["za vsa soda naravna števila", "Začnemo pri lihem številu 1."]]],
           ["Indukcijski korak je dokazan, baze pa nismo preverili. Kaj lahko sklepamo?", "nič: trditev je lahko nepravilna za vsa naravna števila", [["trditev velja za vsa naravna števila", "Brez baze veriga sklepov nima začetka (primer: n = n + 1 ima pravilen korak)."], ["trditev velja za vsa n razen 1", "Korak sam ne zagotovi nobenega primera."], ["trditev velja za n = 1", "Baze nismo preverili."]]],
         ]);
-        return T(
-          Q[0], choice(r, Q[1], Q[2]),
-          "Dokaz z indukcijo ima dva dela: bazo (začetni primer) in indukcijski korak (iz n sledi n + 1).",
-          [`${tt("indukcija")} = ${tt("baza in korak")}`], [tt("pravilen odgovor")], false,
-          [`Pravilno: ${Q[1]}.`],
-        );
+        // Pojmovno vprašanje: v besedilu ni podatkov (data: false), zato ne »indukcija = baza in korak« in »pravilen
+        // odgovor = ?«; rešitev brez »Pravilno:« pred možnostjo, ki ima sama dvopičje (»nič: …«) (AUDIT-142).
+        return {
+          ...T(Q[0], choice(r, Q[1], Q[2]), "Dokaz z indukcijo ima dva dela: bazo (začetni primer) in indukcijski korak (iz n sledi n + 1).", [], [], false, [`Pravilen odgovor je »${Q[1]}«.`]),
+          data: false,
+        };
       }
       if (level === 2 && k === 0) {
         const D = r.pick([

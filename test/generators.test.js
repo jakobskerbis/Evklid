@@ -179,3 +179,18 @@ test("pogojna verjetnost: podatki pri »neodvisna ali nezdružljiva« so mogoči
   }
   assert.ok(n > 100);
 });
+
+// AUDIT-142 (1. 12. 2026): vprašanja z izbiro pri indukciji so imela psevdo-podatke (»indukcija = baza in korak«,
+// »pravilen odgovor = ?«) in rešitev z dvojnim dvopičjem (»Pravilno: nič: trditev …«).
+test("indukcija: vprašanja z izbiro brez psevdo-podatkov in brez dvojnega dvopičja v rešitvi (AUDIT-142)", () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 400; seed++) {
+    const t = generateTask("MAT-SS-4/matematicna-indukcija", 1, seed, "en", null, "vrz-indukcija");
+    if (t.answer.type !== "choice") continue;
+    seen.add(t.text);
+    assert.equal(t.data, false, `${t.text}: ${JSON.stringify(t.data)}`);
+    for (const line of t.solution.split("\n")) assert.ok((line.match(/:/g) || []).length < 2, `dvojno dvopičje: ${line}`);
+    assert.ok(t.solution.includes(t.answer.options[t.answer.index]), `rešitev navede pravilno možnost: ${t.solution}`);
+  }
+  assert.equal(seen.size, 4, "vsa štiri vprašanja");
+});
