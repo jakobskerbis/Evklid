@@ -822,7 +822,10 @@ async function textbook(p, label) {
   await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
   await expectVisible(p, "#view-textbook .report-box .rep-err", "opozorilo, da je treba izbrati razlog");
   await click(p, "#view-textbook .report-box .rep-reasons button >> nth=1", { wait: 50 });
-  await click(p, "#view-textbook .report-box .rep-send", { wait: 400 });
+  await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
+  // Okvir izgine šele, ko strežnik prijavo sprejme (prijave.js onSend): čakamo na to, ne na stalnih 400 ms (CI #1243:
+  // na počasnem stroju je bil okvir po 400 ms še odprt, prijava pa je uspela).
+  await p.locator("#view-textbook .report-box").waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   if (await p.locator("#view-textbook .report-box").count()) throw new Error("prijava napake v lekciji se ni poslala");
   if (!(await p.locator("#tb-report").isDisabled())) throw new Error("gumb »Prijavi napako« po prijavi ni označen kot prijavljeno");
   // Lekcija po korakih (privzeto): Naprej do konca, enkrat Nazaj; »Preveri se« in »Razloži drugače«
