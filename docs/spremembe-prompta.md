@@ -6,8 +6,8 @@ Trenutni prompt je v `prompts/system_prompt.md`.
 
 - Zakaj: pregled pripravljenosti pilota (1. 12. 2026): polnoleten dijak ali odrasel kandidat za maturo je v stiski dobil TOM telefon za otroke in mladostnike (116 111) in »pogovor z odraslo osebo«; Samarijan (116 123) je veljal samo za študente. j je spremembo odobril na kartici (1. 12.).
 - Nova vrstica v Aktivnih nastavitvah `- Starost: {student_age}`: »polnoleten (18 let ali več)« samo, ko je to iz datuma rojstva gotovo (`accounts.ageOfStudent`, spodnja meja; lasten profil imetnika iz datuma rojstva), sicer »mladoleten ali ni znana« (vedenje kot doslej). Vrstica je v delu za učenca, zato se predpomnjeni stalni del ne razlikuje med učenci.
-- Pravilo v stiski: polnoletni in študenti na Samarijan, študenti še na svetovalnico, TOM polnoletnemu ne; namesto »odrasle osebe« »nekdo, ki mu zaupa, ali strokovna pomoč«. Uvod: »odraslim, ki se pripravljajo na maturo«. Enako v kandidatu.
-- Velikost: stalni del +303 znake (~85 žetonov), kandidat +220.
+- Pravilo v stiski: polnoletni in študenti na Samarijan, študenti še na svetovalnico, TOM polnoletnemu ne; namesto »odrasle osebe« »nekdo, ki mu zaupa, ali strokovna pomoč« (tudi zunaj Slovenije). Uvod: »odraslim, ki se pripravljajo na maturo«; legenda nastavitev pozna starost. Enako v kandidatu.
+- Velikost: stalni del +312 znakov (~85 žetonov), kandidat +317.
 - Test: `test/prompt-starost.test.js` (prompt in klepet: polnoleten lasten profil, 16-letnik, otrok starša).
 - Meritev: izhodišče zlatega nabora na `main` 73f5244 (pred spremembo) in primerjava po spremembi (`scripts/zlati-nabor-ocena.mjs --primerjaj`).
 
