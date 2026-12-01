@@ -161,6 +161,7 @@ test("testi.yml: main preskoči npm test in preveri samo za drevo, ki ga je zele
   const pred = posel("predhodno");
   assert.match(pred, /if: github\.event_name == 'push'/, "iskanje samo ob pushu v main");
   assert.match(pred, /actions: read/);
+  assert.match(pred, /continue-on-error: true/, "napaka iskanja ne podre zagona, sicer objava ne gre ven");
   assert.match(pred, /name=preizkuseno-\$tree/);
   assert.match(pred, /\.workflow_run\.head_repository_id == \$REPO_ID/, "samo artefakti zagonov iz tega repozitorija");
   assert.match(pred, /"\.github\/workflows\/testi\.yml pull_request"/);

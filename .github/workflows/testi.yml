@@ -54,8 +54,11 @@ jobs:
       preizkuseno: ${{ steps.isci.outputs.preizkuseno }}
       lekcije: ${{ steps.isci.outputs.lekcije }}
     steps:
+      # continue-on-error: zatikajoč se API (časovna omejitev) ne sme podreti zagona, ki bi sicer ves uspel
+      # (render-objava.js in ota.yml zahtevata uspešen zagon); brez izhoda = poln zagon.
       - id: isci
         if: github.event_name == 'push'
+        continue-on-error: true
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -181,6 +184,7 @@ jobs:
         run: |
           set +e
           datoteke=$(node scripts/razdeli-teste.mjs ${{ matrix.del }} 8) || exit 1
+          [ -n "$datoteke" ] || { echo "::error::Del ${{ matrix.del }}/8 je prazen"; exit 1; } # brez datotek bi node --test pognal vse
           echo "Del ${{ matrix.del }}/8: $(echo $datoteke | wc -w) datotek"
           node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE $datoteke 2>&1 | tee test.log
           status=${PIPESTATUS[0]}
