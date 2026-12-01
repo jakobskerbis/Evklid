@@ -4548,6 +4548,18 @@
   "verify.laterNoteChild": "You can add a profile for a child once your email is confirmed.",
   "verify.back": "Back to learning",
   "verify.open": "Confirm email",
+  "reset.lossTitle": "The email address of this account is not confirmed yet.",
+  "reset.lossSave": "When you save the new password, we delete:",
+  "reset.lossNotMine": "We will also delete:",
+  "reset.lossProfiles": {
+    "one": "{n} profile with all its progress",
+    "other": "{n} profiles with all their progress"
+  },
+  "reset.lossCode": "the saved code (pilot invitation or activation code)",
+  "reset.lossWhy": "This protects the owner of the email address if someone else created the account.",
+  "reset.lossKeep": "If you created the account and remember the password, cancel and confirm your email with the link in the “Confirm your email” message. Then everything stays.",
+  "reset.saveDelete": "Delete and save password",
+  "reset.cancel": "Cancel",
   "birth.missing": "Enter your date of birth. We use it to check whether you can create the account yourself or a parent should create it.",
   "birth.enter": "Enter a valid date of birth.",
   "birth.underAge": "Thank you. Because you are younger than {age}, payments now go through a parent or guardian. Show them the page for parents, which explains what this app is and what data we keep.",

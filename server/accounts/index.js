@@ -283,6 +283,17 @@ export function mountAccounts(app, store, opts = {}) {
     return n;
   }
 
+  // Kaj bi prevzem nepotrjenega računa (novo geslo prek povezave, »Računa nisem ustvaril jaz«) izbrisal: dropPreConfirm
+  // (profili, shranjena aktivacijska koda) in dropPilotInvite (koda vabila). AUDIT-135 (j 1. 12. 2026 »Izbriši, a
+  // opozori«): zaslon to pove pred shranjevanjem (public/account.js renderReset, renderVerifyLink), pravilo izbrisa ostane.
+  // Samo da/ne in število profilov, brez imen; potrjen račun ali nič za izbris: null. Kliče se samo z veljavnim žetonom.
+  function preConfirmLoss(p) {
+    if (!p || p.is_guest || p.email_verified_at) return null;
+    const profiles = childIds(p.id).length;
+    const code = !!(p.pilot_invite_hash || p.promo_pending);
+    return profiles || code ? { profiles, code } : null;
+  }
+
   // Skrbnik po e-naslovu (EVKLID_ADMIN_EMAILS) šele po potrditvi e-naslova: sicer bi se kdorkoli registriral z njim.
   const isAdminEmail = (p) => !!p?.email_verified_at && adminEmails.includes(String(p.email).toLowerCase());
   // Točka A9: skrbniške pravice šele po kodi na e-pošto (glej skrbnik_potrditve spodaj).
@@ -1585,6 +1596,8 @@ export function mountAccounts(app, store, opts = {}) {
     const token = String(req.body?.token || "");
     const p = byVerifyToken(token);
     if (!p) return res.status(400).json({ error: "Povezava za potrditev ni veljavna ali je že uporabljena." });
+    // { token, check: true }: ob odprtju povezave samo, kaj bi »Računa nisem ustvaril jaz« izbrisal (AUDIT-135); nič se ne spremeni.
+    if (req.body?.check === true) return res.json({ ok: true, drop: preConfirmLoss(p) });
     if (p.email_verified_at) {
       update(p.id, { verify_token_hash: null, verify_expires_at: null });
       return res.json({ ok: true });
@@ -1743,9 +1756,12 @@ export function mountAccounts(app, store, opts = {}) {
   app.post("/api/auth/reset", json, async (req, res) => {
     const token = String(req.body?.token || "");
     const password = String(req.body?.password || "");
-    if (password.length < 8) return res.status(400).json({ error: "Geslo mora imeti vsaj 8 znakov." });
+    const check = req.body?.check === true;
+    if (!check && password.length < 8) return res.status(400).json({ error: "Geslo mora imeti vsaj 8 znakov." });
     const p = token && db.prepare("SELECT * FROM parents WHERE reset_token_hash = ?").get(sha256(token));
     if (!p || Date.parse(p.reset_expires_at) < Date.now()) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo." });
+    // { token, check: true }: ob odprtju povezave samo, kaj bi novo geslo izbrisalo (AUDIT-135); nič se ne spremeni.
+    if (check) return res.json({ ok: true, drop: preConfirmLoss(p) });
     const hash = await hashPassword(password);
     // Povezava velja enkrat: ob hkratnih zahtevah z istim žetonom uspe le prva.
     if (!db.prepare("SELECT 1 FROM parents WHERE id = ? AND reset_token_hash = ?").get(p.id, p.reset_token_hash)) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo." });

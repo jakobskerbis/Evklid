@@ -4549,6 +4549,18 @@
   "verify.laterNoteChild": "Il profilo per un figlio lo aggiunge dopo aver confermato l'email.",
   "verify.back": "Torna a studiare",
   "verify.open": "Conferma l'email",
+  "reset.lossTitle": "L'indirizzo email di questo account non è ancora confermato.",
+  "reset.lossSave": "Quando salvi la nuova password, eliminiamo:",
+  "reset.lossNotMine": "Eliminiamo anche:",
+  "reset.lossProfiles": {
+    "one": "{n} profilo con tutti i progressi",
+    "other": "{n} profili con tutti i progressi"
+  },
+  "reset.lossCode": "il codice salvato (invito al pilota o codice di attivazione)",
+  "reset.lossWhy": "Così proteggiamo il proprietario dell'indirizzo email, se l'account l'ha creato qualcun altro.",
+  "reset.lossKeep": "Se hai creato tu l'account e ricordi la password, annulla e conferma l'email con il link del messaggio «Conferma l'email». Così resta tutto.",
+  "reset.saveDelete": "Elimina e salva la password",
+  "reset.cancel": "Annulla",
   "birth.missing": "Inserisci la tua data di nascita. Serve per verificare se puoi creare l'account da solo o se deve crearlo un genitore.",
   "birth.enter": "Inserisci una data di nascita valida.",
   "birth.underAge": "Grazie. Poiché hai meno di {age} anni, i pagamenti ora passano da un genitore o tutore. Mostragli la pagina per i genitori, dove si spiega cos'è questa app e quali dati conserviamo.",

@@ -4546,6 +4546,18 @@
   "verify.laterNoteChild": "Gyermekprofilt az e-mail-cím megerősítése után adhat hozzá.",
   "verify.back": "Vissza a tanuláshoz",
   "verify.open": "E-mail-cím megerősítése",
+  "reset.lossTitle": "A fiók e-mail-címe még nincs megerősítve.",
+  "reset.lossSave": "Ha elmented az új jelszót, töröljük:",
+  "reset.lossNotMine": "Emellett töröljük:",
+  "reset.lossProfiles": {
+    "one": "{n} profilt a teljes haladással",
+    "other": "{n} profilt a teljes haladással"
+  },
+  "reset.lossCode": "az elmentett kódot (pilotmeghívó vagy aktiváló kód)",
+  "reset.lossWhy": "Így védjük az e-mail-cím tulajdonosát, ha a fiókot valaki más hozta létre.",
+  "reset.lossKeep": "Ha te hoztad létre a fiókot, és emlékszel a jelszóra, szakítsd meg, és erősítsd meg az e-mail-címedet az „E-mail-cím megerősítése” üzenetben lévő linkkel. Így minden megmarad.",
+  "reset.saveDelete": "Törlés és jelszó mentése",
+  "reset.cancel": "Mégse",
   "birth.missing": "Add meg a születési dátumodat. Ebből ellenőrizzük, hogy magad hozhatod-e létre a fiókot, vagy egy szülőnek kell létrehoznia.",
   "birth.enter": "Adj meg egy érvényes születési dátumot.",
   "birth.underAge": "Köszönjük. Mivel {age} évesnél fiatalabb vagy, a fizetések mostantól a szülőn vagy gondviselőn keresztül történnek. Mutasd meg neki a szülőknek szóló oldalt, ahol le van írva, mi ez az alkalmazás és milyen adatokat őrzünk.",
