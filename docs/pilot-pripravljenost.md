@@ -1,6 +1,7 @@
 # Pripravljeno za pilot: seznam z dokazi (16. 11. 2026)
 
-Zaprt pilot z 10–20 uporabniki (15. 11.–15. 12. 2026). Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in
+Zaprt pilot z 10–20 uporabniki (od 15. 11. 2026 do vključno 31. 1. 2027; konec podaljšan z odločitvijo j 1. 12. 2026,
+da se 14-dnevna meritev pred in po izide; `EVKLID_PILOT_DO` v `render.yaml`). Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in
 plačila, brez novih funkcij. Vsak korak ima svoj PR, teste, ki tečejo v CI ob vsaki spremembi, in dva pregleda.
 
 **Povzetek:** vseh 6 tehničnih korakov je narejenih in združenih v `main`. Odprto ostane to, kar mora j narediti ročno
@@ -35,6 +36,14 @@ Straža (Actions → Straža) je v zadnjih zagonih uspešna, tudi po objavi #767
 
 Kako preveriš sam: odpri https://evklid.app/healthz/stanje v brskalniku ali poglej zadnji zagon Straže na GitHubu
 (korak »Preveri živo spletišče« na koncu izpiše povzetek po slovensko).
+
+## Prvi korak člana: preizkus znanja (1. 12. 2026)
+
+Prvi preizkus znanja (`server/pilot-ucinek.js`, 12 nalog iz kataloga mature) je edina meritev učnega učinka, zato ga
+član reši, preden začne vaditi (odločitev j 1. 12. 2026). Stran vabila ga navede kot prvo prošnjo, uvodno obvestilo
+po potrditvi e-naslova vodi naravnost k njemu (»Začni preizkus«), na zaslonu »Pomagaj izboljšati Evklid« pa je
+njegova kartica na vrhu, dokler ni končan (`public/pilot-vrstni-red.js`, `test/pilot-vrstni-red.test.js`).
+Članom, ki so uvodno obvestilo že zaprli, se obvestilo ne pokaže znova; prvi preizkus vidijo na vrhu zaslona v Jaz.
 
 ## Kaj narediš ročno (pred prvim povabilom ali v prvem tednu)
 
