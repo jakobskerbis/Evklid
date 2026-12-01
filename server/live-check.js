@@ -165,10 +165,14 @@ export function presolve(text, { first = true, narrow = true } = {}) {
     // AUDIT-124: uvodni stavek (»Pomagaj mi pri tej nalogi, rada bi jo rešila sama.\n\nIzračunaj odvod …«): besede
     // naloge so na začetku stavka z zapisom, ne sporočila. Sporočilo zato ni »samo naloga« (whole ostane false).
     const sent = src.split(/\n\s*\n|(?<=[.!?])\s+(?=\p{Lu})/u).find((x) => x.includes("$"));
-    if (sent && sent.trim() !== src.trim()) {
+    // Le stavek »<besede naloge> $zapis$«: en zapis takoj za besedami naloge. »Odvod mi je prišel $6x + 2$« ali
+    // »Odvod $a$ je $b$« je učenčev rezultat, ne naloga (pregled #1269).
+    if (sent && sent.trim() !== src.trim() && (sent.match(/\$+[^$]+\$+/g) || []).length === 1) {
       const l = stripLead(sent);
-      deriv ||= l.deriv;
-      task ||= l.task;
+      if (/^\$/.test(l.rest)) {
+        deriv ||= l.deriv;
+        task ||= l.task;
+      }
     }
     // Zunaj zapisa le besede naloge (LEAD) in ločila: sporočilo je samo ta naloga (glej trySolve, ask).
     const outside = src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, " ");
