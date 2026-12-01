@@ -476,6 +476,31 @@ test("klepet: blaga ugotovitev s pravo vrednostjo v odgovoru ob »OK« šteje ko
   assert.deepEqual((await run({ ...tiha, kv: "{" })).posnetek, r.posnetek, "enako brez štetja");
 });
 
+// Trdne ugotovitve, pri katerih koda sama dvomi, ali gre za napako (server/live-check.js calcNote: quiet, LABELLED_REPLY,
+// noteLine): štejejo v trdna_brez_dejstva, ob »OK« učenec opombe ne dobi (kot main; docs/spremljanje.md, vrsta
+// »trdna_brez_dejstva« in izid »zavrnjeno_ok«). Zato vsota trdna + trdna_brez_dejstva → zavrnjeno_ok ni število
+// povoženih dokazov.
+test("klepet: ugotovitve, pri katerih koda sama dvomi, štejejo kot trdna_brez_dejstva; ob »OK« opombe ni", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: T0 });
+  for (const [kaj, a, q] of [
+    ["prava vrednost drugje v odgovoru", R`Prav je $56$. Najprej pomnožimo. Torej $7 \cdot 8 = 54$.`, "Koliko je 7 krat 8?"],
+    ["zaokrožen rezultat besedilne naloge", R`Potrebujemo $25 : 6 = 5$ avtobusov.`, "Koliko avtobusov rabimo za 25 otrok, 6 na avtobus?"],
+    ["pretvorba enot", R`Skupaj je $3 \cdot 500 = 1{,}5$ kg.`, "Koliko kg je 3 vreč po 500 g?"],
+    ["zgled", R`Zgled: $7 \cdot 8 = 54$.`, "Koliko je 7 krat 8?"],
+    ["»namesto«", R`Napiši $7 \cdot 8 = 54$ namesto pravega rezultata.`, "Koliko je 7 krat 8?"],
+  ]) {
+    const u = { answers: [a], msgs: [q], fix: "OK" };
+    const r = await run(u);
+    assert.deepEqual(r.posnetek.calls, ["chat", "fix"], kaj);
+    assert.deepEqual(popravkiOf(r), { OS: { trdna_brez_dejstva: { zavrnjeno_ok: 1 } } }, kaj);
+    assert.doesNotMatch(r.posnetek.display, /Popravek|Opomba:/, kaj);
+    assert.deepEqual((await run({ ...u, kv: "{" })).posnetek, r.posnetek, `${kaj}: enako brez štetja`);
+  }
+  // za primerjavo: isti račun kot gol rezultat ima dejstvo za opombo (trdna)
+  const gol = await run({ answers: [R`Odgovor: $7 \cdot 8 = 54$.`], msgs: ["Koliko je 7 krat 8?"], fix: "OK" });
+  assert.deepEqual(popravkiOf(gol), { OS: { trdna: { zavrnjeno_ok: 1 } } });
+});
+
 test("klepet: odgovor brez ugotovitve kode ne dobi izida", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: T0 });
   for (const [a, q] of [["Ulomke seštejemo tako, da jih razširimo na skupni imenovalec.", "Kako seštejem ulomke?"], [R`Izračunajmo: $7 \cdot 8 = 56$. Zdaj prištej še $2$.`, "Koliko je 7 krat 8 plus 2?"]]) {

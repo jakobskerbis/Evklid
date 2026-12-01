@@ -115,8 +115,10 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
   - `trdna`: koda ima dokaz in dejstvo za opombo (napačen račun kot rezultat, odvod, gol rezultat, vrednost neznanke).
   - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni. Sem sodijo računsko dokazane napake,
     ki niso podane kot rezultat (napačen račun ali vrednost v vmesnem koraku, npr. »$7 \cdot 8 = 54$. Zdaj prištej še
-    $2$.«), napačna trditev iz bloka RACUN, vrstica z uro, ostankom ali enoto in spremenjena naloga, pa tudi
-    ugotovitve hevrističnih preverb (kemija, °C).
+    $2$.«), napačna trditev iz bloka RACUN, vrstica z uro, ostankom, zgledom ali enoto in spremenjena naloga, pa tudi
+    ugotovitve hevrističnih preverb (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako (prava vrednost je
+    drugje v odgovoru, zaokrožen rezultat besedilne naloge, npr. »$25 : 6 = 5$ avtobusov«, pretvorba enot, npr.
+    »$3 \cdot 500 = 1{,}5$ kg«, odgovor z »namesto«).
   - `blaga`: napačen račun v pogojni vrstici (»če«, »ali«, »bi«, »if« ali »?«; lahko je namerno naveden kot primer
     napake).
 - **Izid:**
@@ -127,7 +129,8 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
     je že v odgovoru ali gre za uro, ostanke ali drug številski sistem). **Za odločitev, ali naj učenec ob »OK« vseeno
     dobi opombo, je merilo `trdna` → `zavrnjeno_ok`:** to so primeri, kjer bi bila opomba kode mogoča. Dokaz kode model
     z »OK« zavrne tudi v `trdna_brez_dejstva` → `zavrnjeno_ok` (vmesni račun, blok RACUN), kjer pa so zraven hevristike
-    (kemija, °C). Kolikokrat je model z »OK« povozil ugotovitev kode, pove šele vsota obeh vrstic. Sem štejejo tudi
+    (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako; tam je »OK« pogosto upravičen. Vsota obeh vrstic
+    zato pove, kolikokrat je model z »OK« zavrnil ugotovitev kode, ne kolikokrat je povozil dokaz. Sem štejejo tudi
     redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev modela, odgovor brez naslova »Popravek:«, daljši
     od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
   - `brez_popravka_meja`: klica ni bilo, ker učenec pod mejo AI nima več prostora.
