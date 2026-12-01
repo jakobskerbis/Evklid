@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-151
+**Naslednji prosti ID:** AUDIT-152
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +158,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-148 | P3 | Lekcije, log brez osnove | Lekciji MAT-SS-2/logaritem.md (5 trditev, npr. `log(20) | 3.00`, `exp(2*log(3)) | 9`) in MAT-SS-4/odvod.md (`odvod: 2^x | x | 2^x*log(2)`) v bloku računa pišeta `log(x)` kot naravni logaritem, besedilo pa ima \ln. Inštruktor in kalkulator `log` bereta desetiško (AUDIT-118, #1277), zato je zapis dvojen. Predlog: trditve na `ln(…)`, nato `kalkulator: true` tudi za check-lesson. Lastnik: lekcije (Opus), koordinacijska nit profila B. | NOVO | `9a7c4ac` | Claude (koordinacijska nit profila B, pregledovalca #1277), 1. 12. | – |
 | AUDIT-149 | P3 | Kalkulator, log10, log2 in vejica | Kalkulator (`public/graph/math.js`) `log10(100)` prebere kot log(10·100) = 3 in `log2(8)` kot log 16; vejico v `log(2,5)` bere kot decimalno število, worker pa kot osnovo. Worker in inštruktor ju bereta drugače. Lastnik: seja kalkulatorja. | NOVO | `9a7c4ac` | Claude (koordinacijska nit profila B, pregledovalca #1277), 1. 12. | – |
 | AUDIT-150 | P3 | Testi, klepet zgodovina | `test/klepet-zgodovina.test.js:61` (»dolg pogovor: zadnjih 20 takoj in na dnu …«) na CI pade enkrat in uspe ob ponovitvi: »vidni del se ni premaknil (348,9 → 346,8)«, premik 2 px pri drsenju. Dvakrat zapored na #1261 (6c66121cf, 23f9d98de), ki strani klepeta ne spreminja. Vsaka ponovitev ustavi zaporedno združevanje. Lastnik: seja UI/UX (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1261), 1. 12. | – |
+| AUDIT-151 | P3 | Testi, 3D WebGL | `test/3d-webgl.test.js:19` (»scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet slika modela«) je na CI (#1264, testi 8/8) enkrat padel in ob ponovitvi uspel; PR 3D ne spreminja. Lastnik: 3D (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1264), 1. 12. | – |
 
 ## Zgodovina statusov
 
@@ -272,3 +273,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 1. 12. 2026: AUDIT-118 v PR #1277 (j: združi, ko je zelen). AUDIT-148, AUDIT-149 NOVO (najdbe pregledovalcev #1277).
 - 1. 12. 2026: #1274, #1275, #1276, #1278 združeni (j kartica): AUDIT-125, AUDIT-133 (seja kalkulatorja prevzela lastništvo: vzrok v public/graph/math.js, ime ceiling), AUDIT-115 (dotik na ime operatorja, npr. »m« v lim, je šel v spodnjo mejo; test dotik-znaki meri po ustaljeni postavitvi) → PRIPRAVLJENO ZA PONOVNI PREGLED. Nestabilna testa rtl-oznake-grafa (i18n prepiše dir) in enota-izbira (naključna naloga je lahko zahtevala enoto) odpravljena v #1278; opomba-preverjanja (časovna meja) v #1273.
 - 1. 12. 2026: AUDIT-150 NOVO (nestabilen test klepet-zgodovina).
+- 1. 12. 2026: AUDIT-151 NOVO (nestabilen test 3d-webgl).
