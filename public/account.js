@@ -1353,8 +1353,7 @@ async function renderAddChild() {
   bindChildForm(continueFlow);
   // Nov zaslon se odpre na vrhu, ne na višini oddanega obrazca za registracijo (pilot 1. 12.: viden je bil šele izbor
   // šole in soglasje starša). Fokus na prvo obvezno izbiro »Za koga je profil?« (bralnik zaslona prebere vprašanje);
-  // brez nje (mladoletni imetnik) na naslov. preventScroll: polje za ime bi na telefonu odprlo tipkovnico.
-  naVrh();
+  // brez nje (mladoletni imetnik) na naslov. preventScroll: polje za ime bi na telefonu odprlo tipkovnico (na vrh: shell).
   const izbira = $('#child-form input[name="whose"]');
   const naslov = $("#view-auth h1");
   if (!izbira && naslov) naslov.tabIndex = -1;
