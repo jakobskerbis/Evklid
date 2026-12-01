@@ -50,3 +50,28 @@ test("AUDIT-123: koren z besedami", () => {
 test("AUDIT-123: primeri iz prijave v codeFindings", () => {
   for (const t of ["Velja $\\log 100 = 3$.", "Velja $-\\log(0{,}01) = 3$.", "Velja $\\sin 30^\\circ = 0{,}6$.", "Torej je $81$ kvadratni koren iz $729$."]) assert.match(codeFindings(t).issue || "", /does not hold/, t);
 });
+
+// Pregled #1267: pravilna vsebina, ki je dala lažno napako (delno korenjenje, neznan red, operacija, dvoumen argument).
+test("AUDIT-123: pravilni zapisi iz pregleda #1267 nimajo lažne napake", () => {
+  for (const t of [
+    "Koren iz $18$ je $3$ koren iz $2$.",
+    "Koren iz $12$ je $2$ krat koren iz $3$.",
+    "Koren iz $50$ je $5$-kratnik korena iz $2$.",
+    "Koren iz $8$ je $2$ korena iz $2$.",
+    "Koren iz $16$ je $2$-krat manjši od $8$.",
+    "The square root of $18$ is $3$ times the square root of $2$.",
+    "The square root of $8$ is $2$ root $2$.",
+    "Peti koren iz $32$ je $2$.",
+    "n-ti koren iz $32$ je $2$ za $n = 5$.",
+    "Kvadratni koren iz $64$ je $8$, tretji koren iz $64$ je $4$, šesti koren iz $64$ je $2$.",
+    "Kvadratni koren iz $2$ krat kvadratni koren iz $8$ je $4$.",
+    "Recimo, da je $5$ koren iz $15$.",
+    "$\\ln 2\\pi \\approx 1{,}84$",
+    "$\\log 2 \\cdot 10^3 = 301$",
+    "$\\log 25 \\cdot 4 = 2$",
+    "$\\log 2 + \\log 5 = \\log 2 \\cdot 5 = \\log 10 = 1$",
+  ])
+    assert.ok(!codeFindings(t).issue, t);
+  assert.equal(proseRoots("Tretji koren iz $8$ je $2$ in je $2$ tretji koren iz $8$.").length, 1);
+  assert.equal(proseRoots("$4$ je kvadratni koren iz $16$ je $4$.").length, 1);
+});
