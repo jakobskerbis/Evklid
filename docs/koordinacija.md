@@ -1,15 +1,14 @@
 # Koordinacija: nadzorna plošča
 
 Ta plošča pove, kdo kaj dela, kdo je lastnik katerih datotek in po katerih pravilih delamo.
-Velja za vse niti obeh profilov (A in B). Naročil jo je j 1. 12. 2026.
+Velja za vse niti obeh profilov (A in B). Naročil jo je j (j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B).
 
 Plošča ima dva dela:
 - **STALNI del** je ta datoteka na `main`. Spreminja se s PR, redko.
 - **ŽIVI del** je [`docs/koordinacija-stanje.md`](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-stanje.md)
-  na veji `review/chatgpt-audit`. Tam so naloge, odprti PR, blokade, odločitve, ki čakajo j, štetja P0–P3, pilot in meritve.
+  na veji `review/chatgpt-audit`. Tam so najave, naloge, odločitve j, blokade in ukazi za sveže stanje PR, CI in P0–P3.
 
 Komentarji v [#539](https://github.com/jakobskerbis/Evklid/issues/539) so dnevnik in prostor za predajo, ne vir stanja.
-Kadar se #539 in plošča razlikujeta, velja novejši zapis; koordinator ploščo popravi.
 
 ---
 
@@ -19,14 +18,16 @@ Kadar se #539 in plošča razlikujeta, velja novejši zapis; koordinator plošč
 
 1. Preberi to ploščo, živi del in zadnjih 5 komentarjev #539.
 2. Preveri lastništvo datotek, ki jih boš spremenil (razdelek 3).
-3. Preveri odprte PR za isto področje:
-   `gh api "repos/jakobskerbis/evklid/pulls?state=open&per_page=100" -q '.[]|"\(.number) \(.head.ref) \(.title)"'`.
-4. Če je možen spor, najavi prevzem v #539 (katere datoteke, veja, PR). Pisanje na #539 potrdi j (skill `kako-odloca-j`, B36).
+3. Preveri odprte PR za isto področje (ukaz v živem delu).
+4. Če je možen spor, najavi prevzem v živem delu, v razdelku svojega profila (datoteke, veja, PR).
 5. Delaj na svoji veji in v svojem worktree. Ena veja naenkrat na pisca.
 
 Brez uskladitve nobena nit ne spreminja datotek druge aktivne niti. Najdbo pošlji lastniku:
 za kalkulator in preverjanje v register (`docs/revizija/register.md`, naslednji prosti AUDIT ID), za UI v
-`docs/NACRT-UX-UI.md` §3 (UX-1xx), drugače v #539.
+`docs/NACRT-UX-UI.md` §3 (UX-1xx), drugače v živi del.
+
+**Commit v živi del ali register ni objava.** Objava je komentar na #539 in vse, kar gre ljudem; to potrdi j
+(skill `kako-odloca-j` §a.1).
 
 ## 2. Niti
 
@@ -38,54 +39,61 @@ Profil je račun Claude, nit je seja. »potrdi« pomeni, da zapis ni preverjen i
 | B | Kalkulator (profil B) | kalkulator in preverjanje odgovorov (CLAUDE.md), ugotovitve AUDIT kalkulatorja, AUDIT-105 tudi v `public/scan/solvecore.js` |
 | B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost, `docs/NACRT-UX-UI.md` |
 | B | Evklid razvoja in stabilizacija | proces meritev poziva (#1252, `docs/zlati-nabor.md`), pravila starost in stiska v pozivu |
-| B | Skrajšaj čas testov | hitrost CI; končana 1. 12. (#1247). Nestabilni testi gredo zdaj lastniku testa |
+| B | Skrajšaj čas testov | hitrost CI; končana 1. 12. (#1247). Nestabilni testi gredo lastniku testa |
 | A | Prevzemi delo profila B (koordinator A) | potrdi |
-| A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`); potrdi, glej živi del »čaka j« |
-| A | Matematično preverjanje (PV-*) | `server/cas.js`, `server/cas/worker.py`, `docs/preverjanje.md`, nabor trditev; potrdi |
+| A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`); 1. 12. ga je delal koordinator B; potrdi |
+| A | Matematično preverjanje (PV-*) | `server/cas.js`, `docs/preverjanje.md`, nabor trditev; potrdi |
 | A | Lean (L2, L3, L5) | zamrznjeno 1. 12. (skill B30); osnutki #1172, #1195, #1198 |
 
 Nova nit se vpiše sem s PR. Končana nit ostane v tabeli do naslednjega čiščenja plošče.
 
 ## 3. Lastništvo datotek
 
-Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v #539 in odgovoru lastnika.
+Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v živem delu in odgovoru lastnika.
 
 | Datoteke | Lastnik | Vir |
 |---|---|---|
 | `public/graph/*`, `public/vnos-formul.js`, `public/predogled-vnosa.js`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` | Kalkulator (profil B) | CLAUDE.md (#1244) |
-| `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, `public/tipkovnica*.js`, navigacija, `scripts/posnetki-naprave.cjs`, `docs/NACRT-UX-UI.md` | UI in UX izboljšave | #539 (7309255848), PR #1243 (vrstica v CLAUDE.md, čaka j) |
-| `prompts/system_prompt.md` | en odprt PR naenkrat, za vse niti; meritev po `docs/zlati-nabor.md` | j 1. 12. (#1252) |
+| postavitev, `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, navigacija, dostopnost, `scripts/posnetki-naprave.cjs` | UI in UX izboljšave | vrstica za CLAUDE.md v PR #1243 (čaka j) |
+| `public/tipkovnica*.js`, `docs/NACRT-UX-UI.md` | UI in UX izboljšave; potrdi | #1243 ju spreminja; v vrstici za CLAUDE.md nista |
 | `server/racun.js` (blok RACUN) | koordinator B | register AUDIT-118 (kartica j 1. 12.) |
-| `public/scan/*`, `server/scan.js` | profil A (skener); 1. 12. izjemoma B | register AUDIT-127–129; #539 (7305023510); potrdi |
-| `server/cas.js`, `server/cas/worker.py` | profil A (preverjanje) | #539 (7186210981, 7223952316); potrdi |
-| `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih | CLAUDE.md |
-| `docs/revizija/register.md` | koordinator B; vsak sme dodati vrstico | register README |
+| `public/scan/*`, `server/scan.js` | nit A »Naredi skener zanesljiv«; 1. 12. koordinator B | register AUDIT-127–129; potrdi |
+| `server/cas.js` | profil A (preverjanje); potrdi | iz najav v #539, ne iz odločitve |
+| `docs/revizija/register.md` | koordinator B zapira vrstice; vsak sme dodati vrstico | `docs/pilot-pripravljenost.md` §2; CLAUDE.md (kalkulator) |
 | `docs/pilot-pripravljenost.md` | koordinator B | #1258 |
+| `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih | CLAUDE.md |
+
+**`prompts/system_prompt.md`:** vsaka sprememba se meri s tremi zagoni zlatega nabora pred njo in tremi po njej
+(j, #1252, `docs/zlati-nabor.md`). Predlog niti (j ga ni potrdil): naenkrat je odprt en sam PR na poziv.
 
 **Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/account.js`, `public/scan/solvecore.js`,
-`server/cas/worker.py`, `.github/workflows/*`): pred spremembo napoved v #539 z imeni funkcij. Manjše spremembe na
-koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
+`server/cas/worker.py`, `.github/workflows/*`): pred spremembo najava v živem delu z imeni funkcij. Manjše spremembe
+na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 
 ## 4. Kaj nit sme sama in kaj potrebuje j
 
-**Sama (pravilo j 1. 12. 2026, B1a, [#539](https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7309255848)):**
-izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni. Primeri: hitrejši testi in CI, zagon,
-nalaganje, manj računanja ali prenosa, manjši svežnji, manj žetonov. Pogoji ostanejo:
-- neodvisni pregledi po `docs/pregled.md`;
-- popolnoma zelen CI;
-- meritev prej in potem v opisu PR (čas, velikost, število klicev);
-- pokritost s testi ostane enaka ali boljša;
-- vedenje ostane enako. Pri kalkulatorju, preverjanju odgovorov in skenerju: enaki izidi na referenčnih naborih, zapis za zapisom.
+**Pravilo j (B1a).** j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B, dobesedno:
+»Izboljšave učinkovitosti in hitrosti ne potrebujejo dodatne odobritve j, če ne spreminjajo funkcionalnosti.
+Še vedno so obvezni: ustrezni neodvisni pregledi, popolnoma zelen CI, dokazljiva meritev pred spremembo in po njej,
+ohranjena ali izboljšana pokritost testov, nespremenjeno vedenje aplikacije. Odobritev j ostane obvezna za
+spremembe funkcionalnosti, matematičnih sodb, sistemskega poziva inštruktorja, uporabniške izkušnje, cen, plačil,
+računov, osebnih podatkov in varnosti. Ob dvomu zahtevaj odobritev.«
+Prej, istega dne, na [#539](https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7309255848):
+»Za izboljšave v efficienci in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti.«
 
-**Odobritev j (kartica) ostane obvezna za:**
-- funkcionalnost in matematične sodbe (»pravilno«, »napačno«, »preverjeno«);
-- sistemski poziv inštruktorja in vse, kar gre modelu;
-- uporabniško izkušnjo (besedilo, postavitev, vrstni red, kar uporabnik vidi);
-- cene, plačila, stroške AI, račune in osebne podatke;
-- varnost in mladoletne;
-- vsako združitev, ki ni B1a, in vsako objavo besedila na GitHubu.
+Primeri: hitrejši testi in CI, zagon, nalaganje, manj računanja ali prenosa, manjši svežnji, manj žetonov.
+Meritev prej in potem (čas, velikost, število klicev) je v opisu PR.
 
-Ob dvomu: kartica. Podrobnosti in dokazi: skill `.claude/skills/kako-odloca-j/` (PR #1259).
+**Predlogi niti, ki jih j ni izrekel** (ob dvomu kartica):
+- »nespremenjeno vedenje« pri kalkulatorju, preverjanju odgovorov in skenerju pomeni enake izide na referenčnih
+  naborih (`test/fixtures/preverjanje/` in obstoječi testi), zapis za zapisom;
+- lastništvo datotek velja tudi za B1a (to sicer zahteva CLAUDE.md).
+
+**Kalkulator:** CLAUDE.md zanj zahteva kartico j za vsako združitev. Ta ostane, dokler j ne potrdi, da je čista
+pospešitev z enakimi izidi na referenčnih naborih ne potrebuje (živi del, »Čaka j«).
+
+**Kartica j** ostane obvezna tudi za vsako združitev, ki ni B1a, in za vsako objavo (razdelek 1).
+Podrobnosti in dokazi: skill `.claude/skills/kako-odloca-j/` (PR #1259).
 
 ## 5. Kartice za j
 
@@ -93,9 +101,11 @@ Ob dvomu: kartica. Podrobnosti in dokazi: skill `.claude/skills/kako-odloca-j/` 
 - Vsaka kartica pove: problem; zakaj je pomemben; možnosti; priporočilo (prvo); tveganja; kaj se zgodi ob odobritvi in kaj ob zavrnitvi.
 - Od j ne zahtevaj podatkov, ki jih dobiš sam (GitHub, register, testi, meritve, dnevniki delovnih tokov).
   Vprašaj samo za tisto, kar vidi samo j (Render, Stripe, prave naprave, zasebna poročila).
-- Kartica, ki čaka, je v živem delu (»Čaka j«). Ko j odloči, jo nit odstrani in odločitev zapiše v PR ali #539.
+- Kartica, ki čaka, je v živem delu (»Čaka j«). Ko j odloči, jo nit odstrani in odločitev zapiše v PR ali živi del.
 
 ## 6. Prioritete do pilota (10. 12. 2026)
+
+Vir: j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B.
 
 1. varnost, izguba podatkov, kritične napake;
 2. ugotovitve P0 in P1;
@@ -107,8 +117,8 @@ Ob dvomu: kartica. Podrobnosti in dokazi: skill `.claude/skills/kako-odloca-j/` 
 8. drobnarije.
 
 Brez novih večjih funkcij brez j. Zamrznjena področja (skill B30) ostanejo zamrznjena. Neizpolnjenih pogojev ne
-prikrivaj in prioritet ne znižuj zaradi datuma. Pilot se ne začne, dokler je odprta P0 ali P1 (pravilo g10,
-`docs/pilot-pripravljenost.md`).
+prikrivaj in prioritet ne znižuj zaradi datuma. Pilot se ne začne, dokler je odprta resna napaka P0 ali P1
+(skill B27, j 26. 11.); pogoji pilota so v `docs/pilot-pripravljenost.md`.
 
 ## 7. Rast kode
 
@@ -143,9 +153,9 @@ Na dokazih, ne na številu commitov. Vsebina:
 
 ## 10. Nedosegljiva nit
 
-Če nit ne odgovori v #539 ali je ustavljena, koordinator njenega profila pripravi predajo v #539 ali v
-`/mnt/project-files/predaja/` (`docs/token-rules.md` §4): opravljeno; odprti PR; nedokončano; tveganja.
-Prevzem tuje datoteke ali PR potrdi j.
+Če nit ne odgovori ali je njen razdelek v živem delu starejši od 24 ur, koordinator njenega profila (ali drugega
+profila, če tudi ta ne odgovori) pripravi predajo v živem delu ali v `/mnt/project-files/predaja/`
+(`docs/token-rules.md` §4): opravljeno; odprti PR; nedokončano; tveganja. Prevzem tuje datoteke ali PR potrdi j.
 
 ## 11. Veljavne odločitve in pravila
 
@@ -154,9 +164,9 @@ Prevzem tuje datoteke ali PR potrdi j.
 | Trije pregledi, majhen popravek 1 + 1 | `docs/pregled.md` |
 | Kakovost pred žetoni, model, predaja niti | `docs/token-rules.md` |
 | Kalkulator: ena seja; prevodi: 6 živih jezikov | `CLAUDE.md` |
-| B1a: hitrost in učinkovitost brez odobritve | [#539, 1. 12.](https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7309255848) |
+| B1a, prioritete do pilota, merila zaključka, poročilo, rast kode | j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B; [#539](https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7309255848) |
 | Kako odloča j (B1–B42) | `.claude/skills/kako-odloca-j/` (PR #1259) |
-| Pogoji pilota, g10, ročni koraki j | `docs/pilot-pripravljenost.md` |
+| Pogoji pilota, ročni koraki j | `docs/pilot-pripravljenost.md` |
 | Revizija ChatGPT: vloge in statusi | `docs/revizija/README.md` na `review/chatgpt-audit` |
 | Merjenje poziva: 3 zagoni pred, 3 po | `docs/zlati-nabor.md` (#1252) |
 | Objave: od 10. 12. ponoči 3–5 h | `docs/posodobitve.md` |
@@ -167,24 +177,20 @@ Prevzem tuje datoteke ali PR potrdi j.
 # ŽIVI DEL
 
 Živi del je **ena datoteka** [`docs/koordinacija-stanje.md`](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-stanje.md)
-na veji `review/chatgpt-audit`, kjer živi tudi register. Vsebuje:
-- naloge v teku in vrsto združevanja;
-- odprte PR s stanjem pregledov in CI;
+na veji `review/chatgpt-audit`, kjer živi tudi register. Vsebuje samo, česar GitHub sam ne pove:
+- najave prevzema in skupnih datotek;
+- naloge v teku, vrsto združevanja in odvisnosti;
+- odločitve, ki čakajo j, in odločitve j po PR;
 - blokade z razlogi;
-- odločitve, ki čakajo j;
-- štetja P0–P3 iz registra (samo števila in ID, brez opisov);
-- pripravljenost na pilot;
-- zadnje meritve kakovosti.
+- odprte P1 po ID, pilot in zadnje meritve kakovosti.
+
+Stanja PR, CI in štetij P0–P3 ne prepisuj ročno: zastari v manj kot uri. Živi del ima ukaze, ki ga dajo sveže.
 
 **Kako se posodablja brez sporov:**
-- Vsak profil ima v datoteki svoj razdelek in ureja samo svojega. Skupni razdelek (štetja, pilot) ureja koordinator B.
+- Vsak profil ima svoj razdelek in ureja samo svojega. Skupni razdelek (P1, pilot, meritve) ureja koordinator B.
+- Vsak razdelek ima vrstico »Posodobljeno: datum, ura«. Razdelek, starejši od 24 ur, ne velja kot stanje (razdelek 10).
 - Koordinator profila posodobi svoj razdelek ob vsakem večjem dogodku: združitev, nov PR, kartica j, nova P0 ali P1, meritev.
 - Commit gre neposredno na `review/chatgpt-audit` z `[skip ci]`, kot pri registru:
   `git fetch origin review/chatgpt-audit && git rebase origin/review/chatgpt-audit` pred `git push`.
   Ker profila urejata različne vrstice, git spoji sam.
 - Na `main` ne gre commit za vsako spremembo stanja.
-- Štetja iz registra:
-  ```
-  git show origin/review/chatgpt-audit:docs/revizija/register.md | node -e 'const c={};for(const l of require("fs").readFileSync(0,"utf8").split("\n")){if(!/^\| AUDIT-\d/.test(l))continue;const f=l.split(/(?<!\\)\|/).map(s=>s.trim());const k=f[2]+" "+f[f.length-5];c[k]=(c[k]||0)+1}console.log(c)'
-  ```
-  Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
