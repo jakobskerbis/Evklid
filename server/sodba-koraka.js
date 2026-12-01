@@ -9,7 +9,7 @@
 //   3. Končna vrednost (»x = 7«) proti nalogi: claimNote iz live-check.js.
 // Po odgovoru: če inštruktor sodbi kode ne sledi (potrdi napačen korak ali zavrne pravilnega), odgovori še enkrat s
 // skrito ugotovitvijo (brez modela za pregled). Ob dvomu koda ne sodi: raje brez sodbe kot napačna sodba.
-import { solve, texToText, prep } from "../public/scan/solvecore.js";
+import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, compile, calcText, joinThousands, digitGap } from "../public/graph/math.js";
 import { NOTE_TAG, claimNote, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
 import { plainToTex, AMBIGUOUS_NUM, NOTE_AMBIGUOUS_NUM, OTHER_SYSTEM, noteLine } from "./besedilo-trditev.js";
@@ -347,6 +347,9 @@ export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
   // verdictIgnored ga šteje za prezrtega le ob izrecni potrditvi (pregled prevzema 5).
   const t = String(text || "");
+  // Mešano število v UČENČEVI vrstici (»x = 2 1/2«, »$x = 4 - 1\frac{1}{2}$«) je nejasno (1 + ½ ali 1 · ½?, pregled #976):
+  // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
+  if (mesanaStevila(t) !== t) return null;
   // vprašanje-predlog je kratek (isClaim: največ 120 znakov); daljše besedilo z »?« se ne razčlenjuje
   if (!/\?\s*$/.test(t) || t.length > 300) return tagClaim(calcContext(explicitCalc(t, judgeStep(t, opts)), t, opts), t, opts);
   let core = t

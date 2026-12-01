@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mesanaStevila } from "../public/scan/solvecore.js";
-import { presolve } from "../server/live-check.js";
+import { presolve, looksLikeTask } from "../server/live-check.js";
 import { stepVerdict } from "../server/sodba-koraka.js";
 import { verifyAiFull } from "../server/scan.js";
 
@@ -62,8 +62,18 @@ test("AUDIT-105: sodba koraka pri mešanem številu v nalogi nikoli ne sodi po b
   assert.equal(stepVerdict("x = 3,5", { pre, prevTutor: "Kaj dobiš?" })?.wrong, true);
 });
 
-test("AUDIT-105: učenčeva vrstica z mešanim številom ostane nejasna (pregled #976)", () => {
+test("AUDIT-105: učenčeva vrstica z mešanim številom ostane nejasna (pregled #976), tudi ob nalogi z mešanim številom", () => {
   for (const m of ["1 1/2 + 1 = 2 1/2", "$1\\frac{1}{2} + 1 = 2\\frac{1}{2}$", "$2\\frac{1}{2} \\cdot 2 = 5$"]) assert.equal(stepVerdict(m, {}), null, m);
+  // Pregled #1246: naloga se bere kot vsota, učenčeva vrstica kot zmnožek bi dala lažen WRONG.
+  const pre = presolve("Reši enačbo $x + 1\\frac{1}{2} = 4$", { first: true });
+  for (const m of ["$x = 4 - 1\\frac{1}{2}$", "$x+1\\frac{1}{2}=4$", "$x = 2\\frac{1}{2}$", "x = 2 1/2"]) assert.equal(stepVerdict(m, { pre, prevTutor: "Kaj dobiš?" }), null, m);
+  const pre2 = presolve("Reši enačbo $2\\frac{1}{2}x = 10$", { first: true });
+  assert.equal(stepVerdict("$2\\frac{1}{2}x = 10$", { pre: pre2, prevTutor: "Kaj dobiš?" }), null);
+});
+
+test("AUDIT-105: gol odgovor z mešanim številom ni nova naloga (looksLikeTask, live-check.js solvedForm)", () => {
+  for (const m of ["x = 2 1/2", "$x = 2\\frac{1}{2}$", "x = 5", "-3 = y"]) assert.equal(looksLikeTask(m), false, m);
+  assert.equal(looksLikeTask("Reši x + 2 1/2 = 4"), true);
 });
 
 test("AUDIT-105: skener bere mešano število v nalogi kot vsoto (lokalno, brez SymPy)", async () => {

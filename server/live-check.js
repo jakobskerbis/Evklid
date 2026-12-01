@@ -78,7 +78,10 @@ function mathOnly(c) {
 
 const opsCount = (c) => (c.replace(/^\s*[-+]/, "").match(/[+\-*/^·×÷:]/g) || []).length;
 // Že rešena oblika (»x = 5«, »-3 = y«) ni naloga: tako bi »potrdili« učenčev odgovor.
-const solvedForm = (c) => /^\s*[a-z]\s*=\s*[-+]?\s*[\d.,]+\s*$|^\s*[-+]?\s*[\d.,]+\s*=\s*[a-z]\s*$/i.test(c);
+// Mešano število po mesanaStevila (»x = 2 1/2« → »x = (2+1/2)«, TeX »(2+((1)/(2)))«) je tudi število (AUDIT-105).
+const SOLVED_NUM = String.raw`[-+]?\s*(?:[\d.,]+|\(\d+\+\(*\d+\)*\/\(*\d+\)*\))`;
+const SOLVED = new RegExp(`^\\s*[a-z]\\s*=\\s*${SOLVED_NUM}\\s*$|^\\s*${SOLVED_NUM}\\s*=\\s*[a-z]\\s*$`, "i");
+const solvedForm = (c) => SOLVED.test(c);
 
 function answerText(r, type) {
   const a = r.answer || {};
