@@ -1170,4 +1170,13 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 /* ◀ ▲ ▼ ▶: nizka vrstica nad števkami (j, 1. 12. 2026), v vseh postavitvah del bloka s števkami */
 .sc .sc-num { grid-template-rows: auto; }
 .sc .sc-arrows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: inherit; }
-.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; font-size: 1rem; }
+.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 40px; font-size: 1rem; } /* najmanj 40 px za prst (kalkulator-ipad, kalkulator-lezece) */
+@media (orientation: landscape) and (max-height: 340px) { .sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; } }
+/* ležeče (tipke v vrsti: funkcije | števke) in široko .sc-c: puščice kot stolpec levo od števk, brez dodatne vrstice,
+   da ostane prostor za zapis in izid (kalkulator-lezece, kalkulator-ipad) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .sc:not(.sc-pisi-on) .sc-num { grid-template-columns: repeat(6, 1fr); grid-template-rows: none; flex: 6 1 0; }
+  .sc:not(.sc-pisi-on) .sc-arrows { grid-column: 1; grid-row: 1 / span 4; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
+}
+.sc.sc-c:not(.sc-pisi-on) .sc-num { grid-template-columns: repeat(6, 1fr); grid-template-rows: none; flex: 5.3 1 0; }
+.sc.sc-c:not(.sc-pisi-on) .sc-arrows { grid-column: 1; grid-row: 1 / span 4; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
