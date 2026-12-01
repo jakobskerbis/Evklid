@@ -1,0 +1,120 @@
+// Zvezek: čiste funkcije za poteze (brez platna, testi v test/zvezek-geometrija.test.js).
+// Poteza v pomnilniku: { o: "pero" | "oznacevalec", b: barva, d: 0 | 1, r?: 1, pts: [[x, y, p], …] }
+// (x, y v točkah strani 800 × 1120, p = pritisk 0–1). Na strežnik gre kodirana (server/zvezek.js): t = cela števila
+// [x0·4, y0·4, p0·100, dx·4, dy·4, dp·100, …].
+
+export const STRAN_W = 800;
+export const STRAN_H = 1120;
+export const PERO_BARVE = { modra: "#23408E", grafit: "#3A3D42", rdeca: "#C62828", zelena: "#1E7F4F" };
+// Barve, ki jih izbere učenec; zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js).
+export const UCENCEVE_BARVE = ["modra", "grafit", "rdeca"];
+export const OZN_BARVA = "#F2C53D";
+export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22] };
+
+export function kodiraj(pts) {
+  const t = [];
+  let px = 0, py = 0, pp = 0;
+  pts.forEach(([x, y, p], i) => {
+    // Na strani z robom (strežnik zavrne prvo točko daleč zunaj strani).
+    x = Math.max(-90, Math.min(STRAN_W + 90, x));
+    y = Math.max(-90, Math.min(STRAN_H + 90, y));
+    const X = Math.round(x * 4), Y = Math.round(y * 4), P = Math.round(Math.max(0, Math.min(1, p ?? 0.5)) * 100);
+    if (i === 0) t.push(X, Y, P);
+    else t.push(X - px, Y - py, P - pp);
+    px = X;
+    py = Y;
+    pp = P;
+  });
+  return t;
+}
+export function dekodiraj(t) {
+  const pts = [];
+  let x = 0, y = 0, p = 0;
+  for (let i = 0; i + 2 < t.length; i += 3) {
+    x += t[i];
+    y += t[i + 1];
+    p += t[i + 2];
+    pts.push([x / 4, y / 4, p / 100]);
+  }
+  return pts;
+}
+export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
+export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
+
+export function okvir(pts) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of pts) {
+    if (x < x0) x0 = x;
+    if (y < y0) y0 = y;
+    if (x > x1) x1 = x;
+    if (y > y1) y1 = y;
+  }
+  return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+}
+export const dolzina = (pts) => pts.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+
+// Razdalja točke do daljice ab.
+export function doDaljice(x, y, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const l2 = dx * dx + dy * dy;
+  const k = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0;
+  return Math.hypot(x - a[0] - k * dx, y - a[1] - k * dy);
+}
+// Ali je točka (x, y) največ r od poteze (radirka za cele poteze).
+export function zadene(s, x, y, r) {
+  const pol = polmer(s, 1) + r;
+  const b = s.okvir || okvir(s.pts);
+  if (x < b.x0 - pol || x > b.x1 + pol || y < b.y0 - pol || y > b.y1 + pol) return false;
+  if (s.pts.length === 1) return Math.hypot(x - s.pts[0][0], y - s.pts[0][1]) <= pol;
+  for (let i = 1; i < s.pts.length; i++) if (doDaljice(x, y, s.pts[i - 1], s.pts[i]) <= pol) return true;
+  return false;
+}
+
+// Polmer poteze v točki s pritiskom p (pero: tanjše ob rahlem pritisku; poravnana oblika in označevalec enakomerno).
+export function polmer(s, p = 0.5) {
+  const w = DEBELINE[s.o]?.[s.d] ?? 2.2;
+  if (s.o !== "pero" || s.r) return w / 2;
+  return (w / 2) * (0.55 + 0.9 * Math.max(0, Math.min(1, p)));
+}
+
+// Gladenje vhoda (drseče povprečje s prejšnjo zglajeno točko): manj tresenja roke, brez zamika na koncu poteze.
+export function zgladi(prej, x, y, k = 0.45) {
+  if (!prej) return [x, y];
+  return [prej[0] + (x - prej[0]) * (1 - k), prej[1] + (y - prej[1]) * (1 - k)];
+}
+
+// Obris poteze s spremenljivo debelino: mnogokotnik (levi rob naprej, okrogel konec, desni rob nazaj, okrogel
+// začetek). Risar ga zapolni s krivuljami skozi razpolovišča (stran.js), zato je rob gladek.
+export function obris(s) {
+  const pts = s.pts;
+  const rs = pts.map((p) => polmer(s, p[2]));
+  if (pts.length === 1 || dolzina(pts) < 0.5) return krog(pts[0][0], pts[0][1], rs[0]);
+  // Zelo goste točke (pisalo poroča do 240 Hz) redčimo: normala iz sosednjih točk je takrat stabilnejša.
+  const P = [pts[0]], R = [rs[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const q = P[P.length - 1];
+    if (Math.hypot(pts[i][0] - q[0], pts[i][1] - q[1]) >= 0.8 || i === pts.length - 1) {
+      P.push(pts[i]);
+      R.push(rs[i]);
+    }
+  }
+  const L = [], D = [];
+  for (let i = 0; i < P.length; i++) {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    let tx = b[0] - a[0], ty = b[1] - a[1];
+    const l = Math.hypot(tx, ty) || 1;
+    tx /= l;
+    ty /= l;
+    L.push([P[i][0] - ty * R[i], P[i][1] + tx * R[i]]);
+    D.push([P[i][0] + ty * R[i], P[i][1] - tx * R[i]]);
+  }
+  const n = P.length - 1;
+  const kot = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const lok = (c, r, od) => Array.from({ length: 7 }, (_, k) => [c[0] + r * Math.cos(od - ((k + 1) * Math.PI) / 8), c[1] + r * Math.sin(od - ((k + 1) * Math.PI) / 8)]);
+  const konec = lok(P[n], R[n], kot(P[n], L[n]));
+  const zacetek = lok(P[0], R[0], kot(P[0], D[0]));
+  return [...L, ...konec, ...D.reverse(), ...zacetek];
+}
+export function krog(x, y, r, n = 12) {
+  return Array.from({ length: n }, (_, k) => [x + r * Math.cos((2 * Math.PI * k) / n), y + r * Math.sin((2 * Math.PI * k) / n)]);
+}
