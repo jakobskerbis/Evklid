@@ -1593,10 +1593,11 @@ If the problem is real (the answer states something wrong as true), write a corr
 Except for corrected data or a replacement practice exercise, the correction fixes only the statements named in the problem (every one of them, briefly), adds nothing else and must be certainly right: no new facts, rules, exceptions, examples, organisms, substances or numbers that are not in the answer or the problem. Use only a correct value or fact given in the problem or computed in the answer, or textbook knowledge at the student's level that you are sure of. If the wrong statement is a side remark the task does not need and you cannot state the correct fact with certainty, withdraw it instead (Slovenian: "Popravek: trditve »…« ne upoštevaj; za to nalogo ni potrebna.").
 If the problem is in a practice exercise, write the whole corrected or replacement exercise again, with every given it needs, no hints or intermediate results and the same difficulty; it must not be the task that the answer has already solved; never give the exercise's solution. If only some of the named problems are real, correct only those and ignore the rest.
 If the answer does not really claim the wrong thing (for example it shows the student's mistake, a clearly hypothetical case (»če bi …«, »predpostavimo«), an exercise that on purpose contains a flawed experiment or wrong claim for the student to find, judge or improve, or the check misread it, such as a correct unit conversion like 1 B = 8 bit or a value computed from unrounded intermediate results), or the problem only says that a correctly applied textbook rule of the student's level lacks a rare exception, reply exactly OK (do not name or fix its flaw). A rule applied where it does not hold (for example comparing a quantity with a unit with 1) is a real mistake.
-When you write a correction, put before it one line per wrong statement: "WRONG: " followed by the shortest part of the answer that states the wrong thing, copied exactly character for character (at most one sentence, never from a line that starts with <<). If you cannot copy it exactly, leave the WRONG line out.`;
+When you write a correction, put before it one line per wrong statement: "WRONG: " followed by the shortest part of the answer that states the wrong thing, copied exactly character for character (at most one sentence, never from a line that starts with <<). If you cannot copy it exactly, leave the WRONG line out. Write the word WRONG in English in every language; WRONG lines are not shown to the student and are not part of the correction.`;
 
 // AUDIT-122: vrstice »WRONG: …« pred popravkom so dobesedni citati napačnih trditev iz odgovora (applyFix).
-const WRONG_LINE = /^[*_ \t]*WRONG[*_ \t]*:[*_ \t]*(.*)$/gmu;
+// Tudi »Wrong:«, »- WRONG:«, »1. WRONG:«, »WRONG 2:« (pregled #1268).
+const WRONG_LINE = /^[ \t>*_-]*(?:\(?\d+[.)][ \t]*)?WRONG(?:[ \t]*\d+)?[*_ \t]*:[*_ \t]*(.*)$/gimu;
 /** Citati napačnih trditev iz odgovora modela popravka (AUDIT-122). */
 export function fixQuotes(text) {
   return [...String(text || "").matchAll(WRONG_LINE)].map((m) => m[1].trim().replace(/^[»«"“”„']+|[»«"“”„']+$/g, "")).filter((q) => q.length >= 6 && q.length <= 400);
@@ -1609,7 +1610,7 @@ export function fixBlock(text) {
   if (!t || /^[*`_\s]*OK(?![\p{L}])/iu.test(t) || t.length > 1600) return null; // do 4 stavki za več navedenih trditev
   // Naslov v vseh pisavah (hindijščina in tajščina imata znake \p{M}, kitajščina »更正：«, vietnamščina »Sửa lỗi:«).
   const m = /^[*_\s]*([\p{L}\p{M}]{2,20}(?: [\p{L}\p{M}]{2,20})?)[*_\s]*[:：][*_\s]*/u.exec(t);
-  if (!m) return null;
+  if (!m || /^wrong$/i.test(m[1])) return null;
   const body = `**${m[1]}:** ${t.slice(m[0].length)}`;
   return "\n\n" + body.split("\n").map((l) => `> ${l}`.trimEnd()).join("\n");
 }
@@ -1637,29 +1638,59 @@ export function applyFix(text, block, quotes) {
   const machine = s.search(/\n?<<(?:META|KARTICA|IZBIRE|RA[CČ]UN)\b/);
   const body = machine < 0 ? s : s.slice(0, machine);
   const at = [];
-  for (const q of quotes) {
+  const ranges = protectedRanges(body);
+  for (const raw of quotes) {
+    const q = raw.trim();
     const i = body.indexOf(q);
-    if (i < 0 || body.indexOf(q, i + 1) >= 0 || q.includes("\n") || q.includes("~~")) return null;
-    // citat ne sme odpreti ali zapreti formule ali krepkega zapisa
-    const dollars = (x) => (x.match(/(?<!\\)\$/g) || []).length;
-    if (dollars(q) % 2 || dollars(body.slice(0, i)) % 2 || (q.match(/\*\*/g) || []).length % 2) return null;
+    const j = i + q.length;
+    if (!q || i < 0 || body.indexOf(q, i + 1) >= 0 || q.includes("\n") || q.includes("~~")) return null;
+    // formula, koda, povezava: citat jih zajame cele (le vrstična formula $…$) ali se jih ne dotika (pregled #1268)
+    if (ranges.some(([a, b, inline]) => a < j && i < b && !(inline && i <= a && b <= j))) return null;
+    // krepko in ležeče v paru; meja besede (»je 12« v »je 125«, »a(b …«)
+    const odd = (re) => ((q.replace(/\$[^$]*\$/g, "").match(re) || []).length % 2) === 1;
+    if (odd(/\*\*/g) || odd(/(?<!\*)\*(?!\*)/g) || odd(/_/g)) return null;
+    if (/[\p{L}\p{N}]/u.test(body[i - 1] || "") || /[\p{L}\p{N}]/u.test(body[j] || "")) return null;
     if (/^\s*(?:#|\||>)/.test(body.slice(body.lastIndexOf("\n", i) + 1, i + 1))) return null; // naslov, tabela, citat
-    if (at.some((a) => i < a.i + a.q.length && a.i < i + q.length)) return null;
+    if (at.some((a) => i < a.i + a.q.length && a.i < j)) return null;
     at.push({ i, q });
   }
   at.sort((a, b) => a.i - b.i);
   let out = body;
-  for (const { i, q } of [...at].reverse()) {
-    const lead = q.match(/^\s*/)[0].length;
-    const tail = q.match(/\s*$/)[0].length;
-    out = out.slice(0, i + lead) + "~~" + q.slice(lead, q.length - tail) + "~~" + out.slice(i + q.length - tail);
-  }
-  // konec odstavka prve napačne trditve (prazna vrstica ali konec besedila); pri seznamu za celim seznamom
+  for (const { i, q } of [...at].reverse()) out = out.slice(0, i) + "~~" + q + "~~" + out.slice(i + q.length);
+  // konec odstavka prve napačne trditve (prazna vrstica ali konec besedila), ne sredi formule ali kode
   const para = out.slice(at[0].i).search(/\n[ \t]*\n/);
   const end = para < 0 ? out.length : at[0].i + para;
+  if (protectedRanges(out).some(([a, b]) => a < end && end < b)) return null;
   const head = out.slice(0, end).replace(/\s+$/, "");
   const rest = out.slice(end).replace(/^\s+/, "");
   return head + block + (rest ? "\n\n" + rest : "") + (machine < 0 ? "" : s.slice(machine));
+}
+
+// Obsegi, ki jih citat ne sme presekati: formule ($$…$$, \[…\], \(…\), $…$), koda (```…```, `…`) in povezave.
+// Tretji element: vrstična formula $…$, ki jo citat sme zajeti celo.
+function protectedRanges(t) {
+  const out = [];
+  const add = (re, inline = false) => {
+    for (const m of t.matchAll(re)) out.push([m.index, m.index + m[0].length, inline]);
+  };
+  add(/```[\s\S]*?(?:```|$)/g);
+  add(/`[^`\n]*`/g);
+  add(/\$\$[\s\S]+?\$\$/g);
+  add(/\\\[[\s\S]+?\\\]/g);
+  add(/\\\([\s\S]+?\\\)/g);
+  add(/(?<![\\$])\$(?!\$)[^$\n]+?(?<!\\)\$(?!\$)/g, true);
+  add(/\[[^\]\n]*\]\([^)\n]*\)/g);
+  return out;
+}
+
+// Gumbi IZBIRE ostanejo ob prečrtani trditvi le, če napaka ni v zadnjem odstavku (vprašanje, na katero odgovarjajo)
+// in nobena izbira nima števila ali formule (lahko je zgrajena na napačni vrednosti: »x = 3« → »9«; pregled #1268).
+export function fixKeepsChoices(text, quotes, choices) {
+  const s = String(text || "");
+  const machine = s.search(/\n?<<(?:META|KARTICA|IZBIRE|RA[CČ]UN)\b/);
+  const last = (machine < 0 ? s : s.slice(0, machine)).trim().split(/\n[ \t]*\n/).at(-1) || "";
+  if (quotes.some((q) => last.includes(q.trim()))) return false;
+  return !(choices || []).some((c) => /[\d$\\]/.test(String(c)));
 }
 
 // Popravek vstavi pred vrstico META (in kartice), da ostane zgodovina v pričakovani obliki.

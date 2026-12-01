@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { modeParams } from "../server/claude.js";
-import { applyFix, fixBlock, fixQuotes, correction } from "../server/live-check.js";
+import { applyFix, fixBlock, fixQuotes, fixKeepsChoices, correction } from "../server/live-check.js";
 
 const R = String.raw;
 const META = '\n<<META subject=MAT topic="x" error=0 mode=B flag=none done=0>>';
@@ -83,12 +83,17 @@ async function run(answer, fixText) {
 }
 
 test("AUDIT-122: v aplikaciji je napačna trditev prečrtana v prikazu in zgodovini, gumbi ostanejo", async () => {
-  const answer = R`Najprej pomnožimo. Torej $7 \cdot 8 = 54$.` + '\n\nKaj narediš zdaj?\n<<IZBIRE ["Prištejem 2", "Ne vem"]>>';
+  const answer = R`Najprej pomnožimo. Torej $7 \cdot 8 = 54$.` + '\n\nKaj narediš zdaj?\n<<IZBIRE ["Prištejem", "Ne vem"]>>';
   const r = await run(answer, R`WRONG: Torej $7 \cdot 8 = 54$.` + "\n" + R`Popravek: $7 \cdot 8 = 56$.`);
   assert.match(r.display, /~~Torej \$7 \\cdot 8 = 54\$\.~~\n\n> \*\*Popravek:\*\* \$7 \\cdot 8 = 56\$\.\n\nKaj narediš zdaj\?/);
   assert.match(r.content, /~~Torej \$7 \\\\cdot 8 = 54\$\.~~/);
   assert.match(r.content, /IZBIRE/);
-  assert.deepEqual(r.done?.choices, ["Prištejem 2", "Ne vem"]);
+  assert.deepEqual(r.done?.choices, ["Prištejem", "Ne vem"]);
+  // izbira s številom je lahko zgrajena na napačni vrednosti: gumbov ni, tudi v zgodovini ne (pregled #1268)
+  const num = await run(R`Najprej pomnožimo. Torej $7 \cdot 8 = 54$.` + '\n\nKaj narediš zdaj?\n<<IZBIRE ["Prištejem 2", "Ne vem"]>>', R`WRONG: Torej $7 \cdot 8 = 54$.` + "\n" + R`Popravek: $7 \cdot 8 = 56$.`);
+  assert.match(num.display, /~~Torej/);
+  assert.doesNotMatch(num.content, /IZBIRE/);
+  assert.ok(!num.done?.choices?.length);
 });
 
 test("AUDIT-122: brez citata ostane stari način (popravek na koncu, brez gumbov)", async () => {
@@ -98,4 +103,32 @@ test("AUDIT-122: brez citata ostane stari način (popravek na koncu, brez gumbov
   assert.match(r.display, /Kaj narediš zdaj\?[\s\S]*> \*\*Popravek:\*\*/);
   assert.doesNotMatch(r.content, /IZBIRE/);
   assert.ok(!r.done?.choices?.length);
+});
+
+test("AUDIT-122: pregled #1268 – formule, koda, povezave, meje besed in oblike vrstice WRONG", () => {
+  for (const [t, q] of [
+    ["Koda:\n```python\nx = 10  # napacno\n\nprint(x)\n```", "x = 10  # napacno"],
+    ["Torej:\n\n$$x^2 = 16$$\n\nKonec.", "x^2 = 16"],
+    ["Velja $$a = 5$$ in b je 7.", "5$$ in b je 7"],
+    ["Torej \\(x = 3\\) velja.", "x = 3"],
+    ["Rezultat je 125 kg.", "je 12"],
+    ["To je *res pomembno* in x je 5.", "pomembno* in x je 5"],
+    ["a(b je 5) ok", "(b je 5)"],
+    ["Glej [zakon gravitacije](u) ki pravi 5.", "gravitacije](u) ki pravi 5"],
+    ["Uporabi `print(x je 5)` zdaj.", "print(x je 5)"],
+  ])
+    assert.equal(applyFix(t, BLOK, [q]), null, q);
+  assert.equal(applyFix("Zato je $x = 3$ in konec.", BLOK, ["Zato je $x = 3$"]), "~~Zato je $x = 3$~~ in konec." + BLOK);
+  for (const f of ["Wrong: x je 5\nPopravek: y", "- WRONG: x je 5\nPopravek: y", "WRONG 1: x je 5\nPopravek: y", "1. WRONG: x je 5\nPopravek: y"]) {
+    assert.deepEqual(fixQuotes(f), ["x je 5"], f);
+    assert.equal(fixBlock(f), "\n\n> **Popravek:** y", f);
+  }
+  assert.equal(fixBlock("WRONG: x je 5"), null);
+});
+
+test("AUDIT-122: gumbi ostanejo le, ko napaka ni v vprašanju in izbire nimajo števil ali formul", () => {
+  assert.equal(fixKeepsChoices("A je 5.\n\nKaj zdaj?", ["A je 5."], ["Seštejem", "Ne vem"]), true);
+  assert.equal(fixKeepsChoices("Zato je $x = 3$.\n\nKoliko je $x^2$?", ["Zato je $x = 3$."], ["9", "16"]), false);
+  assert.equal(fixKeepsChoices("Uvod.\n\nKaj je A? A je 5.", ["A je 5."], ["Ne vem"]), false);
+  assert.equal(fixKeepsChoices("A je 5.\n\nKaj zdaj?", ["A je 5."], ["$x$ prenesem"]), false);
 });
