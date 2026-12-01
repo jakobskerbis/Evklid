@@ -534,7 +534,7 @@ export function createScientific(root, opts) {
     const s = input.selectionStart ?? input.value.length;
     // ▶ na koncu, ko je oklepaj še odprt (sin(x| – zaklepaj je le narisan): kazalec gre čez zaklepaj, ta pride v vnos
     const g = d > 0 && s === input.value.length && input.selectionEnd === s ? openGroup(input.value, s) : null;
-    if (g?.ch === "(" && !g.closed) return insert(")");
+    if (g?.ch === "(" && !g.closed && s > g.o + 1) return insert(")"); // prazen oklepaj (√(|) ostane odprt
     const p = stepCaret(entry.base, input.value, s, d);
     input.setSelectionRange(p, p);
     showEntry();
