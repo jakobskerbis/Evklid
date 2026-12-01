@@ -13,7 +13,7 @@ try {
 } catch {}
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 
-test("telefon 390: vsi gumbi na »Potrdi e-naslov« so v celoti na zaslonu in klikljivi", { skip: !playwright && "Playwright ni nameščen", timeout: 120_000 }, async () => {
+test("telefon 360 in 390: vsi gumbi na »Potrdi e-naslov« so v celoti v vrstici gumbov in jih je mogoče zadeti", { skip: !playwright && "Playwright ni nameščen", timeout: 120_000 }, async () => {
   const server = createApp(openDb(":memory:"), { accounts: true, scheduler: false, log: quiet }).listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await playwright.chromium.launch();
@@ -38,11 +38,14 @@ test("telefon 390: vsi gumbi na »Potrdi e-naslov« so v celoti na zaslonu in kl
       await p.waitForSelector("#verify-logout");
       const gumbi = await p.evaluate(() =>
         ["verify-done", "verify-resend", "verify-back", "verify-logout"].map((id) => {
-          const r = document.getElementById(id).getBoundingClientRect();
-          return { id, levo: Math.round(r.left), desno: Math.round(r.right), sirina: innerWidth };
+          const el = document.getElementById(id);
+          const r = el.getBoundingClientRect();
+          const vrsta = el.closest(".form-actions").getBoundingClientRect();
+          const zadetek = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest("#" + id);
+          return { id, levo: Math.round(r.left), desno: Math.round(r.right), vrsta: [Math.round(vrsta.left), Math.round(vrsta.right)], sirina: innerWidth, zadetek: !!zadetek };
         }),
       );
-      for (const g of gumbi) assert.ok(g.levo >= 0 && g.desno <= g.sirina, `${w} px: ${JSON.stringify(g)}`);
+      for (const g of gumbi) assert.ok(g.levo >= 0 && g.desno <= g.sirina && g.levo >= g.vrsta[0] - 1 && g.desno <= g.vrsta[1] + 1 && g.zadetek, `${w} px: ${JSON.stringify(g)}`);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${w} px: brez vodoravnega drsenja`);
       assert.deepEqual(errors, []);
       await ctx.close();
