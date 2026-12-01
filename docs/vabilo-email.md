@@ -22,8 +22,7 @@ V pilotu lahko do vključno 31. januarja 2027 inštruktorju brezplačno postavi�
 Kako začneš:
 1. Odpri https://evklid.app/vabilo?koda=KODA
 2. Ustvari račun in potrdi e-naslov (s tem si v pilotu).
-3. Najprej reši kratek preizkus znanja (12 nalog), še preden začneš vaditi: Evklid te pelje do njega. Čez 14 dni ga ponoviš, da vidimo, koliko si napredoval/-a.
-4. Nato vadi na učni poti, kot ti ustreza.
+3. Najprej reši preizkus znanja (12 nalog), nato vadi.
 
 Prosim te samo za iskreno mnenje: kaj ti pomaga in kaj te moti. Vsaka pripomba šteje.
 
