@@ -440,6 +440,8 @@ test("orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026): oba poziva ju v razd
 
 // Popravki po meritvi zlatega nabora 1. 12. 2026 (j: »naredi popravke inštruktorja«; docs/spremembe-prompta.md):
 // ciljano vprašanje ob golem napačnem rezultatu, »ne razumem« pusti popravljeni korak učencu, Preverba brez računa.
+// Vsaka sprememba ima svojo trditev, med dvema trditvama je vsaj ena nespremenjena vrstica: PR A′ (vrnitev) vsako
+// odstrani skupaj s svojo spremembo, v katerikoli izbiri, tudi S2b brez S2a.
 test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak učencu, Preverba brez računa", () => {
   const [stat, dyn] = readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8").split(SPLIT_MARKER);
   const line = (start) => stat.split("\n").find((l) => l.startsWith(start)) || "";
@@ -448,9 +450,9 @@ test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak u
   assert.doesNotMatch(rezultat, /postopka ni poslal, ga prosi za postopek/, "splošno vprašanje ni več prva pot");
   const neRazumem = line("- **»Tega ne razumem. Razloži podrobneje.«**");
   assert.ok(neRazumem.includes("ne na del, ki ga je že pravilno naredil. V načinu A popravljenega koraka ne zapišeš namesto njega: zahteva ga zaključno vprašanje. Tudi z novim pristopom"), "v152 S2a");
-  assert.ok(neRazumem.includes("še nisi uporabil (še en protiprimer ni nov pristop; po protiprimeru na njem po delih zgradita pravilno pravilo); ob ponovni prošnji zapored"), "v152 S2b");
   // #910, #913, #915 ostanejo dobesedno (test/instruktor-kandidat.test.js jih primerja s kandidatom); »manjša števila« ostane.
   for (const s of ["ne ponovi iste razlage ali istega primera z več besedami", "manjša števila", "meri natanko na napačni del", "ostani pri tej napaki, brez nove snovi", "primer ali analogija pokaže prav napačni del", "Okvirja »Zapomni si« z istim dejstvom ne ponoviš."]) assert.ok(neRazumem.includes(s), s);
+  assert.ok(neRazumem.includes("še nisi uporabil (še en protiprimer ni nov pristop; po protiprimeru na njem po delih zgradita pravilno pravilo); ob ponovni prošnji zapored"), "v152 S2b");
   const dolzina = line("- **Dolžina odgovorov**");
   assert.ok(dolzina.includes("oštevilčeni koraki z računom in »zakaj« v pol stavka; **Preverba:** ena vrstica brez besed (vstavljanje ali enote; kjer ni računa, jo izpusti);"), "v68");
   // Nedotaknjeno: 50/150/300 (j 27. 11.), prednost meje, ne izdaj rešitve, Napačna predstava, Strah pred testom.
