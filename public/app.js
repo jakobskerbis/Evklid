@@ -72,7 +72,7 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/pot-takoj.js)
@@ -1092,7 +1092,13 @@ $("#chat-return").addEventListener("click", () => chatReturnBack({ okno: true })
 $("#chat-back").addEventListener("click", () => chatReturnBack() || showView(!["chat", "onboard", "auth"].includes(prevView) && !isFloating(prevView) ? prevView : "path"));
 
 // Zavihek pogleda v premičnem oknu okno le prinese v ospredje (branje, vnos in drsenje v njem ostanejo).
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => (isFloating(t.dataset.view) ? focusWindow(t.dataset.view) : showView(t.dataset.view))));
+document.querySelectorAll(".tab").forEach((t) =>
+  t.addEventListener("click", () => {
+    if (isFloating(t.dataset.view)) return focusWindow(t.dataset.view);
+    if (t.dataset.view === "uci" && currentView !== "uci") odpriUci(); // Uči se iz drugega pogleda: Učbenik (uci-se.js, j 1. 12. 2026)
+    showView(t.dataset.view);
+  }),
+);
 
 // Tipka Nazaj (Android, aplikacija na začetnem zaslonu, APK, brskalnik) gre po plasteh (j 2026-11-10):
 // okno ali tipkovnica → podstran (lekcija, poskus, igra) → seznam → … → Učna pot; na Učni poti sta za izhod
