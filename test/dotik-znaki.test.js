@@ -47,7 +47,7 @@ function appBase(t) {
   return entryBase(t, env, (s) => (s === t && r && !r.error && r.tex ? r.tex : liveTex(s, env)));
 }
 // ulomki (števec/imenovalec), potence, indeksi, meje ∫ in ∑, lim, gnezdeno
-const EXPR = ["(4+5)/(6−1)", "3/(4+√(9))", "1/(1/2+3)", "2^(10)+7", "x_(5)+2", "∫(x²;0;2)", "∫(x;−1;π)", "∑_(n=1)^(5) n", "limita(sin(x)/x; x; 0)", "d/dx(x³;2)", "√(x²+7)", "2+abs(x−1)", "abs(abs(x)−1)+7"];
+const EXPR = ["(4+5)/(6−1)", "3/(4+√(9))", "1/(1/2+3)", "2^(10)+7", "x_(5)+2", "∫(x²;0;2)", "∫(x;−1;π)", "∑_(n=1)^(5) n", "limita(sin(x)/x; x; 0)", "d/dx(x³;2)", "√(x²+7)", "2+abs(x−1)", "abs(abs(x)−1)+7", "2×sin(x)", "tan(x)·cot(5)"];
 
 for (const engine of ["chromium", "webkit", "firefox"]) {
   for (const [vw, opt] of [

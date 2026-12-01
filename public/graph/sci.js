@@ -986,7 +986,8 @@ export function createScientific(root, opts) {
           .filter((c) => c.b.left <= word.left + 2 && c.b.bottom >= word.top && c.b.top <= word.bottom)
           // v vrstici imena (navpično najbližje sredini imena), ne v meji pod njim (x→0 pri lim), nato najbolj desno
           .sort((a, b) => Math.abs(cy(a.b) - cy(word)) - Math.abs(cy(b.b) - cy(word)) || b.b.left - a.b.left)[0];
-        if (left) {
+        // le, ko je točka res na začetku imena (»2·sin(x)«: pred · ni točke ob imenu; tedaj stara pot, pregled #1276)
+        if (left && openerLen(entry.base.raw, left.p) > 0) {
           const after = left.p + openerLen(entry.base.raw, left.p);
           const inBody = x > (word.left + word.right) / 2 && after > left.p && prev.querySelector(`[data-evk-p="${after}"]`);
           prev.innerHTML = shown;
