@@ -207,7 +207,7 @@ function emit() {
 // tipkovnico, sicer polje tik nad njo. samodejno (tipkovnica se je odprla sama, ne na dotik): če sidro do polja ne gre
 // nad tipkovnico, se ta zapre (še pred izrisom, lift teče v requestAnimationFrame) in naloga ostane cela na vrhu; odpre
 // se ob dotiku polja. Prej je scrollIntoView({ block: "center" }) polje sredinil v celem oknu, ne v delu nad tipkovnico:
-// na telefonu (390 × 664) je bilo polje napol pod tipkovnico, od besedila naloge pa vidna le zadnja vrstica (AUDIT-105).
+// na telefonu (390 × 664) je bilo polje napol pod tipkovnico, od besedila naloge pa vidna le zadnja vrstica (AUDIT-107).
 function lift(field, first, samodejno = false) {
   if (!S.open || !board) return;
   const h = board.offsetHeight;

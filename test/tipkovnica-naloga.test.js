@@ -1,4 +1,4 @@
-// AUDIT-105. Telefon pokončno (iPhone 13 v Safariju, 390 × 664): Evklidova tipkovnica se ob prvi nalogi v Vadnici odpre sama.
+// AUDIT-107. Telefon pokončno (iPhone 13 v Safariju, 390 × 664): Evklidova tipkovnica se ob prvi nalogi v Vadnici odpre sama.
 // Prej je tipkovnica.js lift() polje sredinil v celem oknu (scrollIntoView center), zato je pri daljšem besedilu
 // naloge nad tipkovnico ostala vidna samo zadnja vrstica (»ulomek).«), polje pa je bilo pol pod tipkovnico
 // (ovira za pilot, pregled 1. 12. 2026, main cfc2239). Zdaj: prva vrstica naloge pod zgornjim robom, polje nad
@@ -96,7 +96,7 @@ for (const [viewport, dolgo, sama] of [
   [{ width: 390, height: 844 }, "dolga", true],
   [{ width: 390, height: 664 }, "dolga", false],
 ]) {
-  test(`AUDIT-105: telefon ${viewport.width} × ${viewport.height}, ${dolgo} naloga: tipkovnica ${sama ? "se odpre sama in ne prekrije" : "se ne odpre sama, ker bi prekrila"} besedila prve naloge`, opts, async () => {
+  test(`AUDIT-107: telefon ${viewport.width} × ${viewport.height}, ${dolgo} naloga: tipkovnica ${sama ? "se odpre sama in ne prekrije" : "se ne odpre sama, ker bi prekrila"} besedila prve naloge`, opts, async () => {
     await withApp(async (base) => {
       const { ctx, p, errors } = await prvaNaloga(base, viewport, dolgo);
       await p.waitForTimeout(1200);
