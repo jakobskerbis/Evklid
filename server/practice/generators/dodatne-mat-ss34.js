@@ -1972,7 +1972,7 @@ const GENS = [
           hint: `Števec in imenovalec deli z najvišjo potenco $n${deg2 ? "^2" : ""}$.`,
           data: { given: [`a_n = ${tex}`], find: ["\\lim_{n \\to \\infty} a_n"] },
           formula: "\\lim_{n \\to \\infty} \\dfrac{1}{n} = 0",
-          solution: `Delimo z $n${deg2 ? "^2" : ""}$: členi z $\\frac{1}{n}${deg2 ? " in \\frac{1}{n^2}" : ""}$ gredo proti 0.\n$\\lim_{n \\to \\infty} a_n = ${gcd2(p, u) > 1 || u === 1 ? `\\dfrac{${p}}{${u}} = ` : ""}${ft(p, u)}$`,
+          solution: `Delimo z $n${deg2 ? "^2" : ""}$: členi z $\\frac{1}{n}$${deg2 ? " in $\\frac{1}{n^2}$" : ""} gredo proti 0.\n$\\lim_{n \\to \\infty} a_n = ${gcd2(p, u) > 1 || u === 1 ? `\\dfrac{${p}}{${u}} = ` : ""}${ft(p, u)}$`,
         };
       }
       if (level === 2) {
