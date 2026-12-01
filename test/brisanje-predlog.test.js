@@ -235,6 +235,12 @@ test("zaslonska ⌫, strojni Backspace/Delete in puščice v brskalniku: brez os
     for (let k = 0; k < 3; k++) await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("Delete");
     assert.equal(await clean("∫ Delete"), "", `${engine}: Delete pred praznim ∫`);
+    // nezaprt ∫(x;0;1|: ▶ gre v integrand in nato čez narisan zaklepaj (pregled #1249: prej je obstal v integrandu)
+    await start("∫(x;0;1@");
+    for (let k = 0; k < 6; k++) await page.keyboard.press("ArrowRight");
+    const zaprt = await page.evaluate(() => { const i = document.querySelector(".sc-input"); return { v: i.value, p: i.selectionStart }; });
+    assert.equal(zaprt.v, "∫(x;0;1)", `${engine}: ▶ zapre nezaprt ∫`);
+    assert.equal(zaprt.p, zaprt.v.length, `${engine}: kazalec za zaklepajem`);
     // puščica levo z začetka integranda ne gre v ime, ⌫ ne pusti pol imena
     await start("integriraj(@)");
     await page.keyboard.type("x");
