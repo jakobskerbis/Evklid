@@ -17,6 +17,7 @@ import { MASSES } from "../public/graph/pse-data.js";
 import { texToText } from "../public/scan/solvecore.js";
 import { parse, compile, calcText } from "../public/graph/math.js";
 import { notClaimAt, hasExercise, TEX_SHORT, numTex, calcToTex, noteLine, presentedAsResult, prevLine } from "./besedilo-trditev.js";
+import { STOPNJE } from "../public/stopnja.js";
 
 // Tudi »RAČUN« (model piše slovensko); bloka učenec v nobeni obliki ne vidi (server/meta.js).
 const BLOCK_RE = /<<\s*RA[CČ]UN\b([\s\S]*?)>>/g;
@@ -372,22 +373,103 @@ export async function checkAnswerClaims(text) {
   return { ...r, issue: own || seen?.issue || null, fact: seen?.fact || null, claims: claims.length };
 }
 
-// Števec (kv »racun_statistika«): { "2026-11-11": { odgovori, z_blokom, potrjene, napake, nepreverjene } },
-// zadnjih 60 dni; pove, kolikšen del odgovorov je koda res preverila. Napaka pri zapisu ne ustavi odgovora.
+// Števec (kv »racun_statistika«): { "2026-11-11": { odgovori, z_blokom, potrjene, napake, nepreverjene, popravki } },
+// zadnjih 60 dni; pove, kolikšen del odgovorov je koda res preverila in kako se je končal popravek njenih ugotovitev.
+// Samo števila po dnevu (UTC). Napaka pri zapisu ne ustavi odgovora.
 export const STATS_KV = "racun_statistika";
-export function noteClaimStats(db, { hadBlock, res }) {
+// Današnji zapis prebere, spremeni in shrani (oba števca spodaj): ista oblika dneva, istih zadnjih 60 dni.
+function noteDay(db, now, change) {
   try {
-    const day = new Date().toISOString().slice(0, 10);
+    const day = new Date(now).toISOString().slice(0, 10);
     const cur = JSON.parse(db.prepare("SELECT value FROM kv WHERE key = ?").get(STATS_KV)?.value || "{}");
-    const d = (cur[day] ||= { odgovori: 0, z_blokom: 0, potrjene: 0, napake: 0, nepreverjene: 0 });
+    change((cur[day] ||= { odgovori: 0, z_blokom: 0, potrjene: 0, napake: 0, nepreverjene: 0 }));
+    for (const k of Object.keys(cur).sort().slice(0, -60)) delete cur[k];
+    db.prepare("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)").run(STATS_KV, JSON.stringify(cur));
+  } catch {
+    // brez tabele kv (stara baza v testu) ali neberljiv zapis: števec ostane, kot je
+  }
+}
+export function noteClaimStats(db, { hadBlock, res }, now = Date.now()) {
+  noteDay(db, now, (d) => {
     d.odgovori++;
     if (hadBlock) d.z_blokom++;
     d.potrjene += (res?.checked || 0) - (res?.failed?.length || 0);
     d.napake += res?.failed?.length || 0;
     d.nepreverjene += res?.unsure?.length || 0;
-    for (const k of Object.keys(cur).sort().slice(0, -60)) delete cur[k];
-    db.prepare("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)").run(STATS_KV, JSON.stringify(cur));
-  } catch {
-    // brez tabele kv (stara baza v testu)
+  });
+}
+
+// Števec izidov popravka (polje »popravki« dneva; docs/spremljanje.md): za vsako ugotovitev kode, pri kateri strežnik
+// popravek poskusi (server/app.js), natanko en izid, po stopnji in vrsti ugotovitve:
+//   popravki: { "SS": { "trdna": { "popravljeno": 2, "zavrnjeno_ok": 1 }, "blaga": { "zavrnjeno_ok": 4 } } }
+// Vrste: trdna (koda ima dejstvo za opombo), trdna_brez_dejstva (opombe brez modela zanjo ni: napačen račun ali vrednost
+// v vmesnem koraku, ki ni podan kot rezultat, trditev iz bloka RACUN, vrstica z uro, ostankom, zgledom ali enoto,
+// spremenjena naloga, kemija, °C in primeri, ko koda sama dvomi: prava vrednost drugje v odgovoru, zaokrožen rezultat
+// besedilne naloge, pretvorba enot, »namesto«), blaga (AUDIT-066). Izidi: popravljeno, zavrnjeno_ok (model popravka je
+// odgovoril brez bloka popravka, praviloma z »OK«), brez_popravka_meja, napaka_klica, prekinjeno. Dokaz kode model z
+// »OK« zavrne v trdna in v trdna_brez_dejstva (docs/spremljanje.md).
+export const FIX_KINDS = ["trdna", "trdna_brez_dejstva", "blaga"];
+export const FIX_OUTCOMES = ["popravljeno", "zavrnjeno_ok", "brez_popravka_meja", "napaka_klica", "prekinjeno"];
+export function noteFixOutcome(db, { stopnja, vrsta, izid }, now = Date.now()) {
+  if (!STOPNJE.includes(stopnja) || !FIX_KINDS.includes(vrsta) || !FIX_OUTCOMES.includes(izid)) return;
+  noteDay(db, now, (d) => {
+    const v = (((d.popravki ||= {})[stopnja] ||= {})[vrsta] ||= {});
+    v[izid] = (v[izid] || 0) + 1;
+  });
+}
+
+// Seštevek števil po poljih, poljubno globoko. Zbiralnik je brez prototipa (ime polja iz baze ne more zadeti
+// podedovane lastnosti); vrednost druge oblike, kot jo ima polje že od prej, se preskoči.
+function addCounts(acc, v) {
+  for (const [k, x] of Object.entries(v)) {
+    if (typeof x === "number") {
+      if (Number.isFinite(x) && typeof (acc[k] ?? 0) === "number") acc[k] = (acc[k] ?? 0) + x;
+    } else if (x && typeof x === "object" && !Array.isArray(x) && typeof (acc[k] ??= Object.create(null)) === "object") addCounts(acc[k], x);
   }
+  return acc;
+}
+/**
+ * Števci iz kv (»racun_statistika«, »pregledi_preskoceni«) za zadnjih `days` dni (UTC, z današnjim; 1–60) in vsote:
+ * { days, od, do, neberljivo: [ključ …], <ključ>: { dnevi: { "2026-12-10": {…} }, vsota: {…} } }. Neberljiv zapis
+ * (pokvarjen JSON, baza brez tabele kv) je prazen in naveden v »neberljivo«, da ničle niso videti kot meritev.
+ */
+export function countersReport(db, keys, { days = 30, now = Date.now() } = {}) {
+  const n = days >= 1 ? Math.min(60, Math.trunc(days)) : 30;
+  const to = new Date(now).toISOString().slice(0, 10);
+  const from = new Date(Date.parse(to) - (n - 1) * 86400000).toISOString().slice(0, 10);
+  const out = { days: n, od: from, do: to, neberljivo: [] };
+  for (const key of keys) {
+    let all = null;
+    try {
+      all = JSON.parse(db.prepare("SELECT value FROM kv WHERE key = ?").get(key)?.value || "{}");
+    } catch {
+      // neberljivo (spodaj)
+    }
+    if (!all || typeof all !== "object" || Array.isArray(all)) {
+      out.neberljivo.push(key);
+      all = {};
+    }
+    const dnevi = {};
+    const vsota = Object.create(null);
+    for (const d of Object.keys(all).sort()) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < from || d > to || !all[d] || typeof all[d] !== "object" || Array.isArray(all[d])) continue;
+      dnevi[d] = all[d];
+      addCounts(vsota, all[d]);
+    }
+    out[key] = { dnevi, vsota };
+  }
+  return out;
+}
+
+// Skrbnik (z računi) ali računalnik s strežnikom (brez računov), kot GET /api/admin/rast (server/rast.js):
+// GET /api/admin/racun-statistika?days=30 (največ 60). Samo števila po dnevu in stopnji, nič o učencih.
+// skipKv: ključ števca preskočenih pregledov (SKIP_KV iz server/live-check.js; poda ga server/app.js, ker to datoteko
+// uvaža tudi scripts/check-lesson.js in preverjanja odgovorov ne potrebuje).
+export function mountRacunStatistika(app, store, { accounts, isLocalRequest, skipKv }) {
+  app.get("/api/admin/racun-statistika", (req, res) => {
+    const ok = accounts ? !!req.parent?.is_admin : isLocalRequest(req);
+    if (!ok) return res.status(403).json({ error: "Samo za skrbnika." });
+    const days = typeof req.query.days === "string" && /^[1-9]\d{0,8}$/.test(req.query.days) ? Number(req.query.days) : 30;
+    res.json(countersReport(store.db, [STATS_KV, skipKv].filter(Boolean), { days }));
+  });
 }

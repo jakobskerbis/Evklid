@@ -125,29 +125,36 @@ test("opombe v vseh živih jezikih, pomožni zapisi", () => {
   assert.equal(numTex(Infinity), null);
 });
 
-test("časovna meja: nova koda na 60 000 znakih pod 200 ms", () => {
-  const ms = (fn) => {
+test("časovna meja: nova koda na 60 000 znakih je linearna", () => {
+  // Razmerje časov pri 60 000 in 6 000 znakih (najboljši od treh) namesto absolutnih 200 ms, ki so na obremenjenem CI
+  // padli pri linearni kodi (#1265, testi). Kvadratna rast da ~100-krat, linearna ~10-krat.
+  const best = (fn) => Math.min(...[0, 1, 2].map(() => {
     const s = performance.now();
     fn();
     return performance.now() - s;
+  }));
+  const linear = (f, what) => {
+    const small = best(() => f(6000));
+    const big = best(() => f(60000));
+    assert.ok(big < Math.max(25 * small, 60) && big < 3000, `${what}: ${small.toFixed(1)} ms pri 6 000, ${big.toFixed(1)} ms pri 60 000`);
   };
   const many = R`Torej $7 \cdot 8 = 54$.` + "\n";
-  const long = many.repeat(Math.ceil(60000 / many.length)).slice(0, 60000);
   const pre = presolve("Koliko je 7 krat 8 plus 2?");
   // checkArithmetic sam je kot na main; nova je le ugotovitev prvega neujemanja in opomba
-  const f = codeFindings(long, pre, "");
-  assert.ok(f.fact);
-  assert.ok(ms(() => checkNoteFor(f.fact)) < 200);
-  for (const q of [" ".repeat(60000) + "?", "7 · 8 = 54" + " ,ne".repeat(15000) + "?", "1".repeat(59999) + "?"]) {
-    assert.ok(ms(() => stepVerdict(q, { prevTutor: R`Koliko je $7 \cdot 8$?` + " ".repeat(60000) })) < 200, q.slice(0, 20));
-  }
-  const prev = "Koliko je " + "1 + ".repeat(15000) + "1?";
-  assert.ok(ms(() => stepVerdict("54?", { prevTutor: prev })) < 200);
-  const blk = "Rešitev je $x = 5$.\n".repeat(3000) + "<<RACUN\nresi: 2*x+3=11 | x | 4\n>>";
-  assert.ok(ms(() => visibleFinding(blk, parseClaims(blk))) < 200);
-  assert.ok(ms(() => factText({ kind: "calc", wrong: "{".repeat(60000) })) < 200);
-  assert.ok(ms(() => plainToTex("1,1 ".repeat(15000))) < 200);
-  assert.ok(ms(() => calcToTex("1*".repeat(30000))) < 200);
+  const fact = (n) => codeFindings(many.repeat(Math.ceil(n / many.length)).slice(0, n), pre, "").fact;
+  const facts = { 6000: fact(6000), 60000: fact(60000) };
+  assert.ok(facts[60000]);
+  linear((n) => checkNoteFor(facts[n]), "checkNoteFor");
+  for (const [q, name] of [[(n) => " ".repeat(n) + "?", "presledki"], [(n) => "7 · 8 = 54" + " ,ne".repeat(n / 4) + "?", "ne"], [(n) => "1".repeat(n - 1) + "?", "enice"]])
+    linear((n) => stepVerdict(q(n), { prevTutor: R`Koliko je $7 \cdot 8$?` + " ".repeat(n) }), `stepVerdict ${name}`);
+  linear((n) => stepVerdict("54?", { prevTutor: "Koliko je " + "1 + ".repeat(n / 4) + "1?" }), "stepVerdict prevTutor");
+  linear((n) => {
+    const blk = "Rešitev je $x = 5$.\n".repeat(n / 20) + "<<RACUN\nresi: 2*x+3=11 | x | 4\n>>";
+    visibleFinding(blk, parseClaims(blk));
+  }, "visibleFinding");
+  linear((n) => factText({ kind: "calc", wrong: "{".repeat(n) }), "factText");
+  linear((n) => plainToTex("1,1 ".repeat(n / 4)), "plainToTex");
+  linear((n) => calcToTex("1*".repeat(n / 2)), "calcToTex");
 });
 
 test("AUDIT-059: »Kaj dobiš na koncu?« brez sodbe, potrditev s ponovljeno vrednostjo, zavrnitev pravilnega", () => {

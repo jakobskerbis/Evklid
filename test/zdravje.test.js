@@ -267,6 +267,8 @@ test("alarm: kratke kode za vsako okvaro, prazno ko je vse v redu", () => {
   assert.deepEqual(razlogiAlarma({ ...ok, varnostniPregled: vp({ nepregledanoZadnjoUro: true, zadnjeNepregledano: "2026-11-21" }) }, { now }), ["varnost"]);
   assert.deepEqual(razlogiAlarma({ ...ok, varnostniPregled: vp({ zadnjeNepregledano: "2026-11-21", danes: { rok: 0, napaka: 2, nepregledano: 1 } }) }, { now }), [], "nepregledano pred več kot uro ne drži alarma");
   assert.deepEqual(razlogiAlarma({ ...ok, varnostniPregled: null }, { now }), [], "stanje brez števca (napaka) ni alarm");
+  // Bližnji konec pilota namenoma ni koda alarma (UptimeRobot javi samo spremembo stanja); opozori Straža.
+  for (const dniDoKonca of [14, 7, 3, 1, 0, -1]) assert.deepEqual(razlogiAlarma({ ...ok, pilot: { do: "2027-01-31", dniDoKonca, clani: true } }, { now }), [], `pilot ${dniDoKonca}`);
 });
 
 test("straža: AI ne dela, poln disk in svež nepričakovan zagon jo podrejo", () => {
@@ -293,6 +295,11 @@ test("/healthz/stanje ima mock, ai, zagoni in disk; /healthz/alarm 200 ali 503 s
     assert.equal(st.ai.deluje, true);
     assert.deepEqual(st.zagoni, { nepricakovani: 0, zadnji: null, razlog: null });
     assert.equal(st.disk, null); // baza v pomnilniku
+    // Konec pilota: brez računov (tabele parents ni) članov ni; javno samo ta tri polja.
+    assert.deepEqual(Object.keys(st.pilot).sort(), ["clani", "dniDoKonca", "do"]);
+    assert.match(st.pilot.do, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(Number.isInteger(st.pilot.dniDoKonca));
+    assert.equal(st.pilot.clani, false);
     assert.equal(st.varnostniPregled.vklopljen, false); // brez ključa API varnostnega pregleda z AI ni
     assert.equal(st.varnostniPregled.nepregledanoZadnjoUro, false);
     let r = await fetch(base + "/healthz/alarm");
