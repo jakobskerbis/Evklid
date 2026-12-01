@@ -7,7 +7,7 @@ import { analyze, solutionTex, intervalsTex, systemTex, ANGLE_SUP, integralError
 import { commandName } from "./cas.js";
 import { chapterProfile, adaptKeys } from "./tipke-poglavja.js";
 import { graphable } from "./v-graf.js";
-import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX } from "./sci-vnos.js";
+import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX } from "./sci-vnos.js";
 import { chemSub, chemNumbers } from "./molska.js";
 import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, OFFSET_TEMP } from "./enote.js";
 import { pomanjsaj, prilagodiSirini } from "../sirina.js";
@@ -463,6 +463,8 @@ export function createScientific(root, opts) {
     // zunanje predloge (∫(|;0;1) + xʸ), se ne zgodi (AUDIT-067)
     // varovalo velja za tipke kalkulatorja; besedilo od zunaj (formula iz zbirke, »Uporabi v računu« z grafa) gre noter
     // kot prej, le odprt oklepaj se zapre pred ločilom
+    // »)« brez odprtega oklepaja (2+3 nato »)«): zapis bi bil le besedilo in Izračunaj napaka, zato tipka ne gre
+    if (ins === ")" && !o.ext && !o.replace && cur[s] !== ")" && !openGroup(cur, s)) return refused();
     const r = o.ext || o.replace ? insertKey(cur, s, ins) : pressKey(cur, s, ins, env(), {
       check: (tex) => {
         try {
@@ -529,7 +531,11 @@ export function createScientific(root, opts) {
   // ◀ ▶: na naslednje mesto kazalca v zapisu (iz integranda v mejo, čez ime funkcije), ne za en znak
   function move(d) {
     if (entry.text !== input.value) showEntry();
-    const p = stepCaret(entry.base, input.value, input.selectionStart ?? input.value.length, d);
+    const s = input.selectionStart ?? input.value.length;
+    // ▶ na koncu, ko je oklepaj še odprt (sin(x| – zaklepaj je le narisan): kazalec gre čez zaklepaj, ta pride v vnos
+    const g = d > 0 && s === input.value.length && input.selectionEnd === s ? openGroup(input.value, s) : null;
+    if (g?.ch === "(" && !g.closed) return insert(")");
+    const p = stepCaret(entry.base, input.value, s, d);
     input.setSelectionRange(p, p);
     showEntry();
   }
@@ -1375,9 +1381,9 @@ export function createScientific(root, opts) {
     const b = e.target.closest(".sc-mk");
     if (!b) return;
     if (b.dataset.ins === "#units") return showPanel("units");
+    showPanel(null); // pred vstavljanjem: sporočilo zavrnjene tipke (→ brez enote) ostane vidno
     if (MEM_LABEL[b.dataset.ins]) memory(b.dataset.ins);
     else insert(b.dataset.ins);
-    showPanel(null);
     if (!touch) input.focus({ preventScroll: true });
   });
   varsBar.addEventListener("click", (e) => {

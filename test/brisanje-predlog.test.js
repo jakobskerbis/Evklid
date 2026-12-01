@@ -280,3 +280,14 @@ test("zaslonska ⌫, strojni Backspace/Delete in puščice v brskalniku: brez os
     await page.close();
   }
 });
+
+// ▶ na koncu vnosa z odprtim oklepajem (sin(x| – zaklepaj je le narisan) gre čez zaklepaj; »)« brez oklepaja ne gre (j, 1. 12.)
+test("openGroup: odprt oklepaj na koncu za ▶ in »)« brez oklepaja", async () => {
+  const { openGroup } = await import("../public/graph/sci-vnos.js");
+  assert.deepEqual(openGroup("sin(x", 5), { o: 3, ch: "(", closed: false });
+  assert.deepEqual(openGroup("sin(cos(x", 9), { o: 7, ch: "(", closed: false });
+  assert.deepEqual(openGroup("sin(cos(x)", 10), { o: 3, ch: "(", closed: false });
+  assert.equal(openGroup("sin(x)", 6), null);
+  assert.equal(openGroup("2+3", 3), null);
+  assert.equal(openGroup("√(2)", 3).closed, true);
+});
