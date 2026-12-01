@@ -472,7 +472,8 @@ export function diagnose(ans, p) {
 }
 
 function parseFraction(input) {
-  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ");
+  // AUDIT-134: tipka a/b Evklidove tipkovnice vpiše »(5)/(12)«; oklepaj okoli celega števila ne spremeni ulomka
+  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ").replace(/\(\s*([+-]?\d+)\s*\)/g, "$1");
   // predznak lahko stoji tudi v imenovalcu: 3/-4 = -3/4
   // Ulomek a/b ali razmerje / količnik a : b, a ÷ b, a ∶ b (razmerje 5 : 4 je ulomek 5/4).
   // Pri razmerju sta lahko člena zapisana s presledkom med tisočicami (»1 : 100 000«); pri »/« ne, ker je »1 100/200«
