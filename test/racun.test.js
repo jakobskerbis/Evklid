@@ -424,9 +424,23 @@ test("pregled prevzema 4 (AUDIT-064): pravilna vrednost v preskočeni vrstici, d
   ];
   for (const [cl, t] of none) assert.equal(visibleIssue(t, cl), null, t);
   assert.ok(visibleIssue(R`Rešitev je $x = 5$.`, A));
-  const s = performance.now();
-  visibleIssue(R`$x = 1$, `.repeat(7000), A);
-  assert.ok(performance.now() - s < 200, "7000 vrednosti");
+  // Hitrost branja vrednosti, najkrajši od treh poskusov po ogrevanju, z različnimi vrednostmi (»$x = 0$, $x = 1$, …«):
+  // razmerje 8000 : 1000 ujame rast hitrejšo od linearne (linearno ≈ 5–8, kvadratno ≈ 60), meja 500 ms za 8000 vrednosti
+  // pa več kot ~12-krat počasnejše branje (lokalno ~40 ms, pri 8 hkratnih zagonih do ~105 ms; ostrejša meja bi bila v CI
+  // spet nestabilna, 6-krat počasnejše branje ~220 ms ostane neopaženo). Prej en hladen poskus z mejo
+  // 200 ms: v CI z 8 vzporednimi deli je občasno padel (ponovitev na #1250–#1252, 1. 12. 2026).
+  const time = (n) => {
+    const t = Array.from({ length: n }, (_, i) => `$x = ${i % 97}$, `).join("");
+    return Math.min(...[0, 1, 2].map(() => {
+      const s = performance.now();
+      visibleIssue(t, A);
+      return performance.now() - s;
+    }));
+  };
+  time(1000);
+  const [small, big] = [time(1000), time(8000)];
+  assert.ok(big / Math.max(small, 1) < 25, `8000 vrednosti ${big.toFixed(0)} ms, 1000 vrednosti ${small.toFixed(0)} ms`);
+  assert.ok(big < 500, `8000 vrednosti ${big.toFixed(0)} ms`);
 });
 
 // Pregled prevzema 6 (AUDIT-064): zapisi, ki jih branje vrednosti ne razume zanesljivo, in logaritemske enačbe brez sodbe.
