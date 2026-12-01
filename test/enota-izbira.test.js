@@ -170,7 +170,9 @@ function unitTask(p, s, mode) {
     n = p.nextPractice(s.id, "MAT-OS-8/pitagorov-izrek");
   }
   const row = p.getTask(n.task.id);
-  const payload = { ...row.payload, answer: { type: "number", value: 2.5, decimals: 1, unit: "V" } };
+  // Besedilo nevtralno: naključna naloga (npr. »… izrazi v A«) bi zahtevala enoto in pretvorba »2500 mV« ne bi veljala
+  // (unitRequired, CONVERT_TASK, AUDIT-108); test je bil zato odvisen od naključne naloge (CI #1278, testi 5/8).
+  const payload = { ...row.payload, text: "Izračunaj napetost na uporniku.", answer: { type: "number", value: 2.5, decimals: 1, unit: "V" } };
   p.db.prepare("UPDATE tasks SET payload = ? WHERE id = ?").run(JSON.stringify(payload), n.task.id);
   void store;
   return n.task.id;

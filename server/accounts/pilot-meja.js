@@ -9,6 +9,8 @@
 
 import { inviteHashValid } from "../vabila-kode.js";
 
+// Zadnji dan pilota (j 1. 12. 2026: 31. 1. 2027; prej 15. 12. 2026). Velja, kadar EVKLID_PILOT_DO ni nastavljen ali ni
+// veljaven. render.yaml ne sme imeti zgodnejšega datuma (test/pilot-konec.test.js): ob podaljšanju spremeni oba.
 export const PILOT_DO_DEFAULT = "2027-01-31";
 // Največ profilov na računu člana pilota, dokler pilot traja (j 2026-11-06 18:3x). Po koncu pilota obstoječi profili
 // ostanejo (nič se ne izbriše), novih pa ni več kot po paketu.
@@ -74,6 +76,13 @@ export function pilotLastDay(env = process.env, now = Date.now()) {
     }
   }
   return day;
+}
+// Koliko koledarskih dni po slovenskem času je od danes do zadnjega dne pilota: zadnji dan 0, dan prej 1, po koncu
+// negativno (za /healthz/stanje → pilot in Stražo, server/zdravje.js). Razlika dveh koledarskih datumov, ne ur, zato je
+// dan s 25 ali 23 urami (prehod na zimski ali poletni čas) ne zamakne.
+export function pilotDaysLeft(env = process.env, now = Date.now()) {
+  const today = new Date(now + ljubljanaOffsetMs(now)).toISOString().slice(0, 10);
+  return (Date.parse(`${pilotLastDay(env, now)}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000;
 }
 
 // Ali je e-naslov na seznamu pilota ali skrbnikov (ne glede na potrditev ali datum): za takšne naslove strežnik

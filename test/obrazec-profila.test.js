@@ -59,12 +59,19 @@ test("strežnik: polja obrazca z geslom ali profilom v poizvedbi strani → 303 
       for (const p of ["/?profile_password=x", "/?whose=child&name=Miha&birth_year=2014&profile_password=skrito1&other_pw_7=skrito2&consent=on", "/?password=skrito3", "/index.html?birth_date=2000-01-01", "/?name=Miha&parent_email=x"]) {
         const r = await get(p);
         assert.equal(r.status, 303, p);
-        assert.equal(r.headers.get("location"), p.split("?")[0], p);
+        // Relativni cilj (»./…«), ki ga brskalnik razreši na isto pot brez poizvedbe in na istem gostitelju.
+        assert.match(r.headers.get("location"), /^\.\//, p);
+        const cilj = new URL(r.headers.get("location"), base + p);
+        assert.equal(cilj.origin + cilj.pathname + cilj.search, base + p.split("?")[0], p);
         assert.equal(r.headers.get("cache-control"), "no-store", p);
       }
       assert.equal((await get("/?password=x", { method: "HEAD" })).status, 303, "HEAD");
       // Brez odprte preusmeritve: cilj je vedno pot na istem gostitelju.
-      assert.equal((await get("//drug.example/?password=x")).headers.get("location"), "/drug.example/");
+      for (const p of ["//drug.example/?password=x", "//drug.example?password=x", "/a//drug.example?password=x", "/%2F%2Fdrug.example?password=x", "/%5Cdrug.example?password=x"]) {
+        const loc = (await get(p)).headers.get("location");
+        assert.match(loc, /^\.\/[^/\\]*$/, p);
+        assert.equal(new URL(loc, base + p).origin, new URL(base).origin, p);
+      }
       for (const p of ["/vabilo?koda=abc", "/?days=7", "/?utm_source=splet&vir=pilot", "/starsi.html?ime=Miha&prosnja=1", "/?geslo=abc"]) {
         const r = await get(p);
         assert.equal(r.status, 200, p);
