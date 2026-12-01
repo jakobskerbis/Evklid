@@ -12,7 +12,7 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
@@ -281,7 +281,7 @@ const loadLeague = (id) => {
 // Liga vnaprej (odprt »Jaz«, dotik vrstice Lige).
 const prefetchLeague = () => {
   const id = state.student?.id;
-  if (id) leagueMod.load().then((m) => m.prefetchLeague?.(id, apiGen)).catch(() => {});
+  if (id && !odjavaTece) leagueMod.load().then((m) => !odjavaTece && m.prefetchLeague?.(id, apiGen)).catch(() => {});
 };
 let pozneje = false;
 // Delo, ki ni za prvi izris Učne poti (moduli, ki jih ta ne rabi): po njem (zasloniPozneje), sicer takoj.
