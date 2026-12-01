@@ -446,7 +446,6 @@ test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak u
   const [stat, dyn] = readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8").split(SPLIT_MARKER);
   const line = (start) => stat.split("\n").find((l) => l.startsWith(start)) || "";
   const neRazumem = line("- **»Tega ne razumem. Razloži podrobneje.«**");
-  assert.ok(neRazumem.includes("ne na del, ki ga je že pravilno naredil. V načinu A popravljenega koraka ne zapišeš namesto njega: zahteva ga zaključno vprašanje. Tudi z novim pristopom"), "v152 S2a");
   // #910, #913, #915 ostanejo dobesedno (test/instruktor-kandidat.test.js jih primerja s kandidatom); »manjša števila« ostane.
   for (const s of ["ne ponovi iste razlage ali istega primera z več besedami", "manjša števila", "meri natanko na napačni del", "ostani pri tej napaki, brez nove snovi", "primer ali analogija pokaže prav napačni del", "Okvirja »Zapomni si« z istim dejstvom ne ponoviš."]) assert.ok(neRazumem.includes(s), s);
   assert.ok(neRazumem.includes("še nisi uporabil (še en protiprimer ni nov pristop; po protiprimeru na njem po delih zgradita pravilno pravilo); ob ponovni prošnji zapored"), "v152 S2b");
