@@ -221,7 +221,8 @@ function lift(field, first) {
 // Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
 // je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Zato čim
 // manjši premik: polje tik nad tipkovnico, kartica naloge od vrha, če gre cela na zaslon; sicer polje vidno in nad njim
-// čim več besedila. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane prejšnje vedenje.
+// čim več besedila. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView, le da ležeče
+// (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
 function pokaziNalogo(field, r, bottom) {
   const card = field.closest(".card.task");
   if (!card) return false;

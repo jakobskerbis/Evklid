@@ -38,6 +38,18 @@ async function odpri(fn, viewport, spodaj = 0) {
         .then((s) => s.id),
     );
     await p.evaluate((id) => (localStorage.setItem("studentId", String(id)), localStorage.setItem("evklid.tour", "1")), id);
+    // Prva naloga teme je včasih z izbirami (npr. matematična indukcija), brez polja #answer: pregled profila B
+    // 1. 12. je izmeril 1 od 30 (pod obremenitvijo pogosteje). Pravi odgovor strežnika zato zahtevamo znova, dokler
+    // naloga ni s poljem za odgovor (naloge ostanejo prave, le izbirne so izločene).
+    await p.route(/\/practice\/next$/, async (route) => {
+      let res;
+      for (let i = 0; i < 12; i++) {
+        res = await route.fetch();
+        const body = await res.json().catch(() => null);
+        if (!body?.task || body.task.answerType !== "choice") break;
+      }
+      await route.fulfill({ response: res });
+    });
     await p.goto(base + "/");
     await p.waitForFunction(() => window.evklid && window.evklid.showView, null, { timeout: 60000 });
     // Glavni gumb Učne poti (»Vadi«): prva tema, kot pri pilotu.
