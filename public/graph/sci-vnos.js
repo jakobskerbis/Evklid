@@ -1207,10 +1207,16 @@ export function stepCaret(base, text, p, d) {
     const c = closeAt(t, m.index + m[0].length - 1);
     if (c >= 0 && c + 1 < t.length) after.push(c + 1);
   }
-  const stops = base?.ok ? [...new Set([0, ...caretStops(base).map((x) => fix(x.p)), ...after, t.length])].filter((x) => !wordAround(t, x)).sort((x, y) => x - y) : [];
+  // Mesta po vrstnem redu v ZAPISU (base.place(x).at), ne v besedilu: ∫(f; a; b) je na zaslonu a → b → f → dx,
+  // limita(f; x; a) x → a → f, root(x; n) n → x, sin(x)² ² → x. Po besedilu je ▶ iz meje preskočil integrand
+  // (AUDIT-112). Enako mesto v zapisu (telo limite in za njo) loči položaj v besedilu.
+  const key = (x) => [base.place(x).at, x];
+  const cmp = (a, b) => a[0] - b[0] || a[1] - b[1];
+  const stops = base?.ok ? [...new Set([0, ...caretStops(base).map((x) => fix(x.p)), ...after, t.length])].filter((x) => !wordAround(t, x)).map(key).sort(cmp) : [];
   if (stops.length) {
-    const next = d > 0 ? stops.find((x) => x > p) : [...stops].reverse().find((x) => x < p);
-    return next ?? (d > 0 ? Math.max(p, stops.at(-1)) : Math.min(p, stops[0]));
+    const cur = key(p);
+    const next = d > 0 ? stops.find((x) => cmp(x, cur) > 0) : [...stops].reverse().find((x) => cmp(x, cur) < 0);
+    return next ? next[1] : p;
   }
   let q = Math.max(0, Math.min(t.length, p + d));
   const w = wordAround(t, q);

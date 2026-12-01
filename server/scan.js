@@ -8,7 +8,7 @@
 import { AI_JSON } from "./ai-oznaka.js";
 import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./claude.js";
 import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante } from "../public/scan/verify.js";
-import { prep, splitSystem, kombinatorika, argumentiKlica } from "../public/scan/solvecore.js";
+import { prep, splitSystem, kombinatorika, argumentiKlica, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, splitTop, freeVars } from "../public/graph/math.js";
 import { cleanUnclear, unclearCount, hasUnclear, normalizeUnclear } from "../public/scan/nejasno.js";
 import { casCheck } from "./cas.js";
@@ -55,6 +55,7 @@ function neznanke(t) {
   }
 }
 export async function verifyAiFull(text, sol, opts = {}) {
+  text = mesanaStevila(text); // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
   const kind = kindOfText(text) ?? sol?.kind;
   if (kind === "equation" && Array.isArray(sol.solutions)) {
     const gole = sol.solutions.map(brezPredpone);

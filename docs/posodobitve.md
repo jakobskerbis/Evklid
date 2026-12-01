@@ -33,7 +33,7 @@ Windows Task Scheduler ni potreben.
 Ob vsaki združitvi v `main` GitHub zažene preverbo (`.github/workflows/render-posodobitev.yml`, pravila v
 `scripts/render-objava.js`; v `render.yaml` je `autoDeploy: false`). Ponovni zagon s trajnim diskom pomeni
 približno minuto izpada, zato se nove različice objavljajo **samo ponoči med 3. in 5. uro** po ljubljanskem
-času (j, 19. 11. 2026, »Noč zdaj, baza po pilotu«). Po pilotu (po 15. 12. 2026) se baza preseli izven
+času (j, 19. 11. 2026, »Noč zdaj, baza po pilotu«). Po pilotu (po 31. 1. 2027) se baza preseli izven
 Renderja; takrat objava ne bo več pomenila izpada in nočno okno ne bo več potrebno.
 
 **Do 10. 12. 2026 (j, 24. 11. 2026): vsaka združitev v `main` se objavi takoj, ko so testi zeleni**, tudi

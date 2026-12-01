@@ -535,9 +535,15 @@ export function createScientific(root, opts) {
     if (entry.text !== input.value) showEntry();
     const s = input.selectionStart ?? input.value.length;
     // ▶ na koncu, ko je oklepaj še odprt (sin(x| – zaklepaj je le narisan): kazalec gre čez zaklepaj, ta pride v vnos
-    const g = d > 0 && s === input.value.length && input.selectionEnd === s ? openGroup(input.value, s) : null;
-    if (g?.ch === "(" && !g.closed && s > g.o + 1) return insert(")"); // prazen oklepaj (√(|) ostane odprt
+    // Le kadar v zapisu ni nobenega mesta več. Pri ∫(x;0;1| je konec besedila zgornja meja, ▶ gre v integrand in iz
+    // njegovega konca (ne konca besedila) čez narisan zaklepaj: kazalec na konec, zaklepaj v vnos (AUDIT-112).
     const p = stepCaret(entry.base, input.value, s, d);
+    const n = input.value.length;
+    const g = d > 0 && p === s && input.selectionEnd === s ? openGroup(input.value, n) : null;
+    if (g?.ch === "(" && !g.closed && n > g.o + 1 && (s === n || s > g.o)) {
+      input.setSelectionRange(n, n);
+      return insert(")"); // prazen oklepaj (√(|) ostane odprt
+    }
     input.setSelectionRange(p, p);
     showEntry();
   }

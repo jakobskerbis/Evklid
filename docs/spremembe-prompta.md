@@ -2,6 +2,15 @@
 
 Trenutni prompt je v `prompts/system_prompt.md`.
 
+## 2026-12-01: polnoletni učenci v stiski (pilot s polnoletnimi kandidati za maturo)
+
+- Zakaj: pregled pripravljenosti pilota (1. 12. 2026): polnoleten dijak ali odrasel kandidat za maturo je v stiski dobil TOM telefon za otroke in mladostnike (116 111) in »pogovor z odraslo osebo«; Samarijan (116 123) je veljal samo za študente. j je spremembo odobril na kartici (1. 12.).
+- Nova vrstica v Aktivnih nastavitvah `- Starost: {student_age}`: »polnoleten (18 let ali več)« samo, ko je to iz datuma rojstva gotovo (`accounts.ageOfStudent`, spodnja meja; lasten profil imetnika iz datuma rojstva), sicer »mladoleten ali ni znana« (vedenje kot doslej). Vrstica je v delu za učenca, zato se predpomnjeni stalni del ne razlikuje med učenci.
+- Pravilo v stiski: polnoletni in študenti na Samarijan, študenti še na svetovalnico, TOM polnoletnemu ne; namesto »odrasle osebe« »nekdo, ki mu zaupa, ali strokovna pomoč« (tudi zunaj Slovenije). Uvod: »odraslim, ki se pripravljajo na maturo«; legenda nastavitev pozna starost. Enako v kandidatu.
+- Velikost: stalni del +312 znakov (~85 žetonov), kandidat +317.
+- Test: `test/prompt-starost.test.js` (prompt in klepet: polnoleten lasten profil, 16-letnik, otrok starša).
+- Meritev: izhodišče zlatega nabora na `main` 73f5244 (pred spremembo): 8 od 78 odgovorov z napako, pedagogika 7,2 (`docs/meritve/zlati-nabor-2026-12-01.md`). Po spremembi (`main` df2bc61): prav tako 8 od 78, pedagogika 7,41. Med zagonoma se je spremenilo 10 primerov (7 na bolje, 3 na slabše), čeprav sprememba zadeva le pravilo v stiski, zato je to šum vzorčenja.
+
 ## 2026-11-27: kratki odgovori, dokler stikalo »Podrobna razlaga« ni vklopljeno
 
 - Zakaj: j (27. 11.): »Evklid ima predolge odgovore, naj bodo tako dolgi samo pod nastavitvijo podrobna razlaga, ki jo naj nadzoruje stikalo«; »Največ 50 besed, izjemoma do 150, če res ne gre drugače pa do 300«; »naj inštruktor oklesti količino balasta, naj preda bistvo in pomembne podatke«.

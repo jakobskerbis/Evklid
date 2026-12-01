@@ -16,8 +16,8 @@ commands below and the checklist of their lens.
 
 **Pass 1 – automatic (must be green before passes 2 and 3):**
 - **Green CI on the PR** (j, 2026-11-06). `.github/workflows/testi.yml` runs on every PR and push to main:
-  `testi` (`npm test`, Chromium + WebKit, in 4 parallel parts `testi (N/4)`, j 2026-11-21), `preveri`
-  (`node scripts/preveri-aplikacijo.cjs`, in 3 parallel parts `preveri (racunalnik|telefon|racuni)`),
+  `testi` (`npm test`, Chromium + WebKit, in 8 parallel parts `testi (N/8)` split by measured file duration: `scripts/razdeli-teste.mjs`, `test/trajanja.json`; j 2026-11-21, 2026-12-01), `preveri`
+  (`node scripts/preveri-aplikacijo.cjs`, in 4 parallel parts `preveri (racunalnik-1|racunalnik-2|telefon|racuni)`; `--samo racunalnik` still runs the whole desktop flow),
   `hrosci` (`node scripts/najdi-hrosce.mjs`: duplicate keys in code and translations, no AI) and `tipi`
   (mobile TypeScript) and `lekcije` (`node scripts/check-lesson.js -q --strogo` over all lessons with SymPy: always
   on push to main; on a PR only when lessons, the checker or its imports changed, otherwise only checkout and diff, ~15 s;
@@ -27,7 +27,13 @@ commands below and the checklist of their lens.
   (all `completed success`); on failure the run's artifacts hold the log and screenshots per part
   (`testi-dnevnik-N`, `preveri-posnetki-<part>`; `gh api repos/jakobskerbis/evklid/actions/runs/<run>/artifacts`).
   A new push to a PR cancels its old run (pushes to main are never cancelled).
-- **`annotations_count > 0` on a `testi (N/4)` part = a flaky test**: a failed test file (at most 2 per part)
+  **No re-test of the same code on main** (j, 2026-12-01: test time before deploy −75 %): a green PR uploads the artifact
+  `preizkuseno-<git tree SHA>` (job `potrdilo`); on push to main the job `predhodno` looks it up and, when the squashed
+  commit has the identical tree (main did not move since the PR's last run), the `testi`/`preveri` parts are skipped and
+  their summary jobs pass with the reason in the log (`lekcije` too if the PR ran it fully; `hrosci`, `tipi` always run).
+  Otherwise the full run as before. New test files get the median estimate; refresh `test/trajanja.json` when parts drift
+  (`node scripts/razdeli-teste.mjs --pregled 8`; measurement: each file alone, 3 at a time, then `--iz-meritve`).
+- **`annotations_count > 0` on a `testi (N/8)` part = a flaky test**: a failed test file (at most 2 per part)
   passed only on its single retry. Read `gh api repos/jakobskerbis/evklid/check-runs/<id>/annotations` (and that
   part's `testi-dnevnik-N` artifact), then fix the test in the same PR, or write it in the PR body with a reason.
   Green with a retry is not clean.

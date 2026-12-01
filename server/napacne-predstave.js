@@ -12,6 +12,7 @@ export const KODE = ["sign", "magnitude", "reciprocal", "factor2", "unit", "gene
 const IZ_CHECK = {
   "chk.sign": ["sign", {}],
   "chk.magnitudeBig": ["magnitude", { smer: "vec" }],
+  "chk.dotThousands": ["magnitude", { smer: "vec" }], // »2.500« za 2,5: pika za tisočice (AUDIT-109)
   "chk.magnitudeSmall": ["magnitude", { smer: "manj" }],
   "chk.reciprocal": ["reciprocal", {}],
   "chk.factor2Big": ["factor2", { smer: "vec" }],

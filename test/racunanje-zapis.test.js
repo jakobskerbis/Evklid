@@ -75,13 +75,14 @@ test("D4: arabske števke in decimalna ločila", () => {
 
 // Popravki pregleda PR #454
 
-test("P4: »2.500« za 2,5 brez decimalk je pozabljena pretvorba (namig o velikostnem redu)", () => {
+// AUDIT-109 (1. 12. 2026): s piko za tisočice namig pove obe branji (decimalna vejica ali pozabljena pretvorba).
+test("P4: »2.500« za 2,5 brez decimalk: pika loči tisočice – namig o vejici in pretvorbi (AUDIT-109)", () => {
   const r = checkAnswer({ type: "number", value: 2.5 }, "2.500");
   assert.equal(r.kind, "wrong");
-  assert.equal(r.mistake?.code, "chk.magnitudeBig");
-  assert.equal(checkAnswer({ type: "number", value: 2.5, unit: "km" }, "2.500 km").mistake?.code, "chk.magnitudeBig");
-  assert.equal(checkAnswer({ type: "number", value: 1.2, unit: "m" }, "1.200 m").mistake?.code, "chk.magnitudeBig");
-  // »2 500« in »2.500« dasta isti namig
+  assert.equal(r.mistake?.code, "chk.dotThousands");
+  assert.equal(checkAnswer({ type: "number", value: 2.5, unit: "km" }, "2.500 km").mistake?.code, "chk.dotThousands");
+  assert.equal(checkAnswer({ type: "number", value: 1.2, unit: "m" }, "1.200 m").mistake?.code, "chk.dotThousands");
+  // »2 500« (presledek za tisočice) ostane namig o velikostnem redu; pri piki je namig še o vejici (AUDIT-109)
   assert.equal(checkAnswer({ type: "number", value: 2.5 }, "2 500").mistake?.code, "chk.magnitudeBig");
   // točna vrednost s tremi decimalkami: pika je decimalna
   assert.equal(kind({ type: "number", value: 12.345 }, "12.345"), "correct");
@@ -100,7 +101,7 @@ test("P4/N3: »2.500« pri zaokroževanju na manj kot 3 decimalke ne pohvali izr
   for (const d of [0, 1]) {
     const r = checkAnswer({ type: "number", value: 2.5, decimals: d }, "2.500");
     assert.equal(r.kind, "wrong", `decimals ${d}`);
-    assert.equal(r.mistake?.code, "chk.magnitudeBig", `decimals ${d}`);
+    assert.equal(r.mistake?.code, "chk.dotThousands", `decimals ${d}`);
     assert.equal(r.reveal, undefined);
   }
   // 2 decimalki: dvoumno (2500 ali 2,500 z decimalko preveč) – napačno, a brez namiga, ki bi bil lahko napačen
