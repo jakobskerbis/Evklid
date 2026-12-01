@@ -5,11 +5,11 @@
 // tekmovalni trening, nastavitve, meni profila, urnik in izpite; z računi še registracijo,
 // prijavo, Račun in stran za starše. Beleži napake strani in konzole, neuspele zahteve in odgovore
 // ≥ 400, vodoravno drsenje in vidne neprevedene ključe (npr. »nav.path«).
-// Zagon: node scripts/preveri-aplikacijo.cjs [--posnetki <mapa>] [--brez-racunov] [--samo racunalnik|telefon|racuni]
+// Zagon: node scripts/preveri-aplikacijo.cjs [--posnetki <mapa>] [--brez-racunov] [--samo racunalnik|racunalnik-1|racunalnik-2|telefon|racuni]
 //   [--brskalnik chromium|webkit|firefox] [--jezik sl|en|de|it|hu]
 //   [--zaslon ŠxV] [--dotik] [--mobilno] [--tema temna] [--meritve] (druge naprave)
 //   [--naprave [seznam]] (vse naprave in legi naenkrat, s kazalom: scripts/posnetki-naprave.cjs)
-// (--samo: en del, CI jih zažene tri hkrati; računi tečejo samo brez --samo ali z --samo racuni).
+// (--samo: en del, CI hkrati zažene racunalnik-1, racunalnik-2, telefon in racuni; računi tečejo samo brez --samo ali z --samo racuni).
 // --brskalnik webkit (#11): Safarijev pogon, telefon s profilom iPhone 13 (390×664, dotik); v CI vsako noč
 // (.github/workflows/matrika-nocna.yml), ne ob vsakem PR.
 // --jezik en (#11): namesto slovenskega obhoda (ta išče slovenska besedila) nov profil v tem jeziku in tuji državi
@@ -486,8 +486,11 @@ async function settle(p, ms = 150) {
 }
 
 // Korak: napaka v enem koraku ne ustavi pregleda, zabeleži se z imenom koraka.
+// Trajanje korakov (izpis na koncu): za razdelitev CI na dele, ki trajajo približno enako dolgo.
+const casiKorakov = [];
 async function step(p, name, fn) {
   p.where = name;
+  const t0 = Date.now();
   try {
     await fn();
   } catch (e) {
@@ -497,6 +500,8 @@ async function step(p, name, fn) {
     problem(`${p.label} ${name}`, `korak ni uspel: ${String(e.message).split("\n")[0].slice(0, 200)} [${at}]`);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `NAPAKA-${p.label}-${name}.png`.replace(/[^\w.\-]+/g, "_")) }).catch(() => {});
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, `NAPAKA-${p.label}-${name}.html`.replace(/[^\w.\-]+/g, "_")), await p.content().catch(() => ""));
+  } finally {
+    casiKorakov.push([`${p.label} ${name}`, Date.now() - t0]);
   }
 }
 const visible = (p, sel) => p.locator(sel).filter({ visible: true }).first();
@@ -1760,11 +1765,19 @@ async function feedback(p, label) {
 
 // ---------- scenariji ----------
 
-async function desktop(browser, app) {
+// Računalnik: »racunalnik« = vse (lokalno, matrika naprav, posnetki); CI teče hkrati »racunalnik-1« (profil Ana, OŠ)
+// in »racunalnik-2« (Ana samo z uvodom, nato profila SŠ in fakulteta, meni profila, izpiti), vsak s svojim strežnikom.
+async function desktop(browser, app, del = 0) {
   const p = await newPage(browser, false, "pc", app.base);
   p.db = app.db;
   await p.goto(app.base + "/");
   await step(p, "uvod-OS", () => onboard(p, "Ana", ["OSNOVNA_SOLA", "8. razred"]));
+  if (del !== 2) await desktopOS(p, app);
+  if (del !== 1) await desktopProfili(p);
+  await p.context().close();
+}
+
+async function desktopOS(p, app) {
   await step(p, "naloga", () => practiceTopic(p, app.db));
   // away: vodič počaka na vrnitev na Učno pot (SŠ uvoda nima več, zato to preveri osnovnošolka).
   await step(p, "zanimanja-vodic", () => intro(p, "Ana", { interests: true, tour: "vse", away: true }));
@@ -1822,6 +1835,9 @@ async function desktop(browser, app) {
     if ((await currentView(p)) !== "view-settings") throw new Error("»Prekliči« ne vodi nazaj v Nastavitve");
     if (!(await p.locator(".topbar .tabs").isVisible())) throw new Error("po preklicu so zavihki še skriti");
   });
+}
+
+async function desktopProfili(p) {
   // Drugi in tretji profil: »Dodaj profil« iz menija profila.
   for (const [name, levels, lbl, opts] of [
     // SŠ (j, 20. 11. 2026): brez vprašalnika zanimanj in vodiča tudi po prvi nalogi; vodič iz Nastavitev se zapre z Esc.
@@ -1911,7 +1927,6 @@ async function desktop(browser, app) {
         await fetch(`/api/students/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings }) });
       }, [p.prejsnjiId, p.prejsnjiSistem])
       .catch((e) => problem("pc izpiti", `nastavitev šolskega sistema ni vrnjena: ${e.message.slice(0, 100)}`));
-  await p.context().close();
 }
 
 // Uči se na telefonu: trije zavihki, zadnji ostane izbran, 3D svet odpre model čez cel zaslon in Nazaj ga zapre.
@@ -2571,13 +2586,15 @@ async function tujJezik(browser, app, phone) {
   // in zunanji recenzent to prijavi kot napako lokalizacije (pregled 3, PR #1079). Brez --zaslon kot prej.
   const browser = await playwright[BRSKALNIK].launch(ZASLON && BRSKALNIK === "chromium" ? { args: ["--lang=sl-SI"] } : {});
   try {
-    if (ONLY && !["racunalnik", "telefon", "racuni"].includes(ONLY)) throw new Error(`--samo: racunalnik, telefon ali racuni (ne »${ONLY}«)`);
+    if (ONLY && !["racunalnik", "racunalnik-1", "racunalnik-2", "telefon", "racuni"].includes(ONLY)) throw new Error(`--samo: racunalnik, racunalnik-1, racunalnik-2, telefon ali racuni (ne »${ONLY}«)`);
     const app = ONLY === "racuni" ? null : await startServer(); // del »racuni« ima samo svoj strežnik
     if (JEZIK !== "sl") {
       if (!ONLY || ONLY === "racunalnik") await tujJezik(browser, app, false);
       if (!ONLY || ONLY === "telefon") await tujJezik(browser, app, true);
     }
     if (JEZIK === "sl" && (!ONLY || ONLY === "racunalnik")) await desktop(browser, app);
+    if (JEZIK === "sl" && ONLY === "racunalnik-1") await desktop(browser, app, 1);
+    if (JEZIK === "sl" && ONLY === "racunalnik-2") await desktop(browser, app, 2);
     if (JEZIK === "sl" && ONLY === "telefon") {
       // Samo telefon (CI ga zažene hkrati z računalnikom): prvi profil, ki ga sicer ustvari del »računalnik«.
       const p = await newPage(browser, false, "pc", app.base);
@@ -2600,6 +2617,8 @@ async function tujJezik(browser, app, phone) {
     stopServers();
   }
   for (const n of notes) console.log(`opomba: ${n}`);
+  const vsota = casiKorakov.reduce((a, [, ms]) => a + ms, 0);
+  console.log(`Najdaljši koraki (skupaj ${Math.round(vsota / 1000)} s v korakih): ${casiKorakov.sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, ms]) => `${k} ${(ms / 1000).toFixed(1)} s`).join(", ")}`);
   for (const { where, what } of opozorila) {
     console.log(`OPOZORILO ${where}: ${what}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::warning::${where}: ${what}`);

@@ -517,37 +517,50 @@ for (const f of fs.existsSync(IGRE_DIR) ? fs.readdirSync(IGRE_DIR).filter((x) =>
 // VODENO_SAMO=lab-hooke,lab-lom: odigra le te (med pisanjem korakov).
 const SAMO = (process.env.VODENO_SAMO || "").split(",").filter(Boolean);
 
-test("guided experiments play through to the end in a real browser", { timeout: 900000 }, async (t) => {
+// Poskusi tečejo v simuliranem realnem času (lab-co2 ~100 s), zato vsak v svoji strani in do 4 hkrati
+// (prej zaporedno ~260 s v CI, najdaljši test v npm test). Strani so neodvisne: vsaka ima svoje window.* pomožne funkcije.
+test("guided experiments play through to the end in a real browser", { timeout: 900000, concurrency: 4 }, async (t) => {
   if (!browser) return t.skip("Playwright/Chromium ni nameščen");
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   t.after(() => server.close());
   // Zmanjšano gibanje: pipetiranje v titraciji je takojšnje (sicer 3 s, med katerimi pipa birete ne teče).
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", locale: "sl-SI" });
-  const page = await ctx.newPage();
+  t.after(() => ctx.close());
   const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(`${base}/t-vod.html`);
-  await page.waitForFunction(() => window.ready);
-  for (const [key, play] of Object.entries(IGRA)) {
+  const igre = [];
+  // Najdaljši najprej, da se vsi končajo čim prej (lab-co2 ~100 s, newton2, hitrost, elektroliza ~30 s).
+  const PREJ = ["lab-co2", "lab-newton2", "lab-hitrost", "lab-elektroliza"];
+  const kljuci = Object.keys(IGRA).sort((a, b) => (PREJ.indexOf(a) + 1 || 99) - (PREJ.indexOf(b) + 1 || 99));
+  for (const key of kljuci) {
+    const play = IGRA[key];
     if (SAMO.length && !SAMO.includes(key)) continue;
-    await t.test(key, async () => {
-      await page.evaluate((k) => mount(k), key);
-      const s0 = await page.evaluate(() => stanje());
-      const n = KORAKI[key].koraki.length;
-      assert.equal(s0.korak, 0, `${key}: začne pri prvem koraku`);
-      assert.equal(s0.oznaka.startsWith(`Korak 1 od ${n}`), true, `${key}: ${s0.oznaka}`);
-      assert.equal(s0.prvi, "lab-vod-wrap", `${key}: kartica je na vrhu kontrol`);
-      if (KORAKI[key].koraki[0].poudari) assert.ok(s0.cilji >= 1, `${key}: prvi korak obkroži kontrolo`);
-      await page.evaluate(`(${play.toString()})()`);
-      await page.waitForTimeout(900);
-      const s = await page.evaluate(() => stanje());
-      assert.equal(s.korak, n, `${key}: obstal pri koraku ${s.korak + 1} »${s.naslov}«`);
-      assert.equal(s.konec, 1, `${key}: konec javljen enkrat`);
-      assert.match(s.oznaka, /opravljeno/);
-      assert.equal(s.cilji, 0);
-    });
+    igre.push(t.test(key, async () => {
+      const page = await ctx.newPage();
+      page.on("pageerror", (e) => errors.push(`${key}: ${e.message}`));
+      try {
+        await page.goto(`${base}/t-vod.html`);
+        await page.waitForFunction(() => window.ready);
+        await page.evaluate((k) => mount(k), key);
+        const s0 = await page.evaluate(() => stanje());
+        const n = KORAKI[key].koraki.length;
+        assert.equal(s0.korak, 0, `${key}: začne pri prvem koraku`);
+        assert.equal(s0.oznaka.startsWith(`Korak 1 od ${n}`), true, `${key}: ${s0.oznaka}`);
+        assert.equal(s0.prvi, "lab-vod-wrap", `${key}: kartica je na vrhu kontrol`);
+        if (KORAKI[key].koraki[0].poudari) assert.ok(s0.cilji >= 1, `${key}: prvi korak obkroži kontrolo`);
+        await page.evaluate(`(${play.toString()})()`);
+        await page.waitForTimeout(900);
+        const s = await page.evaluate(() => stanje());
+        assert.equal(s.korak, n, `${key}: obstal pri koraku ${s.korak + 1} »${s.naslov}«`);
+        assert.equal(s.konec, 1, `${key}: konec javljen enkrat`);
+        assert.match(s.oznaka, /opravljeno/);
+        assert.equal(s.cilji, 0);
+      } finally {
+        await page.close();
+      }
+    }));
   }
+  await Promise.all(igre);
   assert.deepEqual(errors, []);
 });
 
