@@ -22,7 +22,7 @@ const DOLGO =
 // Prva naloga Vadnice (odrasli maturant: srednja šola, 4. letnik) z dolgim besedilom kot pri pilotu. Naloge so naključne,
 // zato besedilo zamenjamo in tipkovnico odpremo znova (prvo odprtje za polje). Kartica je ob spodnjem robu zaslona, kot
 // ko je naloga pod lekcijo; spodaj: prostor pod kartico, da se pogled lahko pomakne tudi navzdol.
-async function odpri(fn, viewport, spodaj = 0) {
+async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO) {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -72,12 +72,12 @@ async function odpri(fn, viewport, spodaj = 0) {
     await p.evaluate(
       ([besedilo, spodaj]) => {
         const card = document.querySelector("#view-topic .card.task");
-        card.querySelector(".task-text").textContent = besedilo;
+        if (besedilo) card.querySelector(".task-text").textContent = besedilo;
         card.querySelectorAll("figure.fig").forEach((f) => f.remove()); // naključna naloga s sliko ne gre na zaslon
         if (spodaj) card.insertAdjacentHTML("afterend", `<div style="height:${spodaj}px"></div>`);
         card.scrollIntoView({ block: "end" });
       },
-      [DOLGO, spodaj],
+      [besedilo, spodaj],
     );
     await p.locator("#answer").tap();
     await p.waitForSelector(".tk:not([hidden])");
@@ -129,3 +129,27 @@ test("telefon 844 × 390 ležeče: tipkovnica desno, polje za odgovor ostane na 
     assert.ok(m.poljeVrh >= 0 && m.poljeDno <= m.visina && m.poljeDesno <= m.tkLevo + 1, `polje je na zaslonu levo od tipkovnice: ${JSON.stringify(m)}`);
   }, { width: 844, height: 390 }, 1200);
 });
+
+// Pregled profila B 1. 12.: kratka naloga gre na zaslon cela, a najmanjši premik je pustil gumb pod poljem (»Namig«,
+// v testu predznanja »Tega še ne znam«) pod tipkovnico (na main viden). Če gre kartica cela, je cela nad tipkovnico.
+for (const [ime, viewport, isMobile] of [
+  ["telefon 390 × 844", { width: 390, height: 844 }, true],
+  ["iPad 820 × 1180", { width: 820, height: 1180 }, true],
+])
+  test(`${ime}: kratka naloga, ob odprti tipkovnici je cela kartica (tudi gumb pod poljem) nad njo`, opts, async () => {
+    await odpri(
+      async (p) => {
+        const m = await p.evaluate(() => {
+          const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect().top;
+          const card = document.querySelector("#view-topic .card.task").getBoundingClientRect();
+          const gumb = document.querySelector("#hint-btn, #p-skip")?.getBoundingClientRect();
+          return { tk: Math.round(tk), kartica: [Math.round(card.top), Math.round(card.bottom)], gumb: gumb && Math.round(gumb.bottom) };
+        });
+        assert.ok(m.kartica[1] <= m.tk, `kartica je nad tipkovnico: ${JSON.stringify(m)}`);
+        if (m.gumb != null) assert.ok(m.gumb <= m.tk, `gumb pod poljem je nad tipkovnico: ${JSON.stringify(m)}`);
+      },
+      viewport,
+      0,
+      "Izračunaj 3 + 4.",
+    );
+  });

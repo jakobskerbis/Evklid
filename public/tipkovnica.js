@@ -232,9 +232,13 @@ function pokaziNalogo(field, r, bottom) {
   // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
   const glava = document.querySelector("body > .topbar");
   const zgoraj = sc ? sc.getBoundingClientRect().top : glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0;
-  const vrh = card.getBoundingClientRect().top - zgoraj - 8; // premik, ki postavi kartico na vrh
-  const nujno = r.bottom - bottom; // najmanjši premik, da je polje nad tipkovnico
-  const d = nujno > 0 ? nujno : vrh < 0 ? Math.max(vrh, nujno) : 0;
+  const k = card.getBoundingClientRect();
+  const vrh = k.top - zgoraj - 8; // premik, ki postavi kartico na vrh
+  // Kartica gre cela med glavo in tipkovnico: cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«;
+  // pregled profila B 1. 12.). Sicer polje tik nad tipkovnico in nad njim čim več besedila.
+  const cela = k.height <= bottom - zgoraj - 8;
+  const spodaj = cela ? k.bottom - bottom : r.bottom - bottom; // najmanjši premik, da je kartica ali polje nad tipkovnico
+  const d = spodaj > 0 ? (cela ? Math.min(spodaj, vrh) : spodaj) : vrh < 0 ? Math.max(vrh, spodaj) : 0;
   if (Math.abs(d) >= 1) (sc || window).scrollBy({ top: d, behavior: "instant" });
   return true;
 }

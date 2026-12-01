@@ -48,6 +48,7 @@ Dimni test `--naprave tel-390,ipad-820 --teme temna` na `cfc2239`: **5 težav**,
 - **UX-103 potrjena napaka, ne lažni alarm:** `.form input:focus { outline: none }` skrije obrobo, `.goal-date input[type=date]` v `ui.css` pa vrne sivi rob, zato fokus datuma v uvodu ni bil viden. Popravek: `ui.css` (rob in obroba v barvi `--accent`).
 - **UX-108 (nova, P2):** ležeč telefon, pasici »Preizkusni način« in »Testna različica« z dolgim besedilom sta vzeli 130 px od 390 px; uvodu je ostalo 201 px. Popravek: `touch.css`, pasici v eni vrstici kot pokončno (uvod ima zdaj 263 px).
 - **Nastavitve ležeče 5,0 zaslona (meja 3,5):** merilo je bilo zasnovano za pokončno lego. Preverjanje zdaj šteje v višinah pokončnega zaslona (ležeče 2,3).
+  To je sprememba merila, ne zaslona: ležeče je vidni del pogleda le ~186 px, zato so nastavitve še vedno ~11 vidnih višin. Odprto kot UX-114.
 
 Odprto:
 - PR 3 ostanek: gumbi z izbiro odgovora, ki so samo formula (Vadba za izpit), nimajo imena (`button-name`); potreben je izgovor formul v slovenščini.
@@ -76,6 +77,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-111 | P2, po pilotu | Navigacija | Na računalniku ni zavihka Matura (je Tekmovanja), čeprav je cilj matura | pregled pilota 1. 12. | 1440, cilj matura | – | Zavihek sledi cilju |
 | UX-112 | P2, po pilotu | Besedila | Trije podobni »testi«: Test predznanja, Preizkus znanja, Preskoči s preizkusom znanja | pregled pilota 1. 12. | Učna pot | – | En izraz za en pojem |
 | UX-113 | P3, po pilotu | Glava | Učencu je prikazan strošek »0,00 €« | pregled pilota 1. 12. | glava, profil učenca | – | Strošek vidi samo skrbnik |
+| UX-114 | P3 | Ležeči telefon | Nastavitve so ležeče ~11 vidnih višin (pogled ~186 px pod glavo in pasicami); merilo dimnega testa šteje v pokončnih zaslonih | pregled profila B 1. 12. | 844 × 390, Nastavitve | – | Glava in pasice ležeče nižje ali Nastavitve v dveh stolpcih |
 
 ### axe-core (PR 3)
 
