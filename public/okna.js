@@ -303,9 +303,19 @@ export function closeWindow(name, { keep = false, zamenjava = false } = {}) {
   if (!keep && !zamenjava && !wins.size) ctx.onOverlay?.(false);
 }
 
-/** Tipka Nazaj (app.js backStep): zapre okno v ospredju, na telefonu spodnji list. Vrne, ali je bilo kaj zaprto. */
-export function closeTopWindow() {
-  const top = [...wins.values()].sort((a, b) => (a.el.style.zIndex | 0) - (b.el.style.zIndex | 0)).pop();
+/**
+ * Tipka Nazaj (app.js backStep): na telefonu in tablici zapre spodnji list. Na računalniku so okna del postavitve, zato
+ * Nazaj zapre le premično (ne pripeto) okno v ospredju in le, ko je glavni pogled Učna pot (naPoti), kjer bi sicer
+ * ponudil izhod (UX-123). Drugje gre Nazaj po pogledih kot prej: Učna pot v oknu se vrne v glavni del, pripeto okno
+ * ostane (pregled P1, 1. 12. 2026). Vrne, ali je bilo kaj zaprto.
+ */
+export function closeTopWindow({ naPoti = false } = {}) {
+  const sheet = sheetMode();
+  if (!sheet && !naPoti) return false;
+  const top = [...wins.values()]
+    .filter((w) => sheet || !layout.geo[w.name]?.snap)
+    .sort((a, b) => (a.el.style.zIndex | 0) - (b.el.style.zIndex | 0))
+    .pop();
   if (!top) return false;
   closeWindow(top.name);
   return true;

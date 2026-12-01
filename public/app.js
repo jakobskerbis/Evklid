@@ -1223,7 +1223,7 @@ function backStep(wasOverlay) {
     setSidebar(false);
     return true;
   }
-  if (closeTopWindow()) return true;
+  if (closeTopWindow({ naPoti: currentView === "path" })) return true;
   if (wasOverlay && currentView === "path") return true;
   if ($("#tour") && !$("#tour").hidden) {
     startTour.end?.(); // Nazaj zapre vodič (kot Esc ali »Preskoči«)

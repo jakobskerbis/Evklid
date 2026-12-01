@@ -219,3 +219,57 @@ test("računalnik 1440 × 900: Nazaj zapre premično okno klepeta; Esc ga zapre 
     await ctx.close();
   });
 });
+
+// Pregled P1 (1. 12. 2026): na računalniku so okna del postavitve. Nazaj zapre premično okno le na Učni poti; drugje gre po
+// pogledih kot prej: pripeto okno ostane, Učna pot v oknu se vrne v glavni del (docs/oblikovanje.md »Tipka Nazaj«).
+test("računalnik 1440 × 900: Nazaj z drugega pogleda pusti premično in pripeto okno, Učno pot v oknu vrne v glavni del", opts, async () => {
+  await withApp(async (base) => {
+    const { ctx, p, errors } = await naUcniPoti(base, { width: 1440, height: 900 }, false);
+    const stanje = () =>
+      p.evaluate(() => ({
+        okna: [...document.querySelectorAll(".okno")].map((o) => (o.classList.contains("snapped") ? "pripeto:" : "") + o.querySelector(".okno-body > .view")?.id),
+        pot: !!document.querySelector("body > main#view-path:not([hidden])") && document.querySelector("#view-path").offsetParent !== null,
+      }));
+    // Premično okno klepeta, glavni pogled »Uči se«: Nazaj gre na Učno pot, okno ostane.
+    await odpriKlepet(p);
+    await p.evaluate(() => window.evklid.showView("uci"));
+    await p.waitForTimeout(300);
+    await p.goBack();
+    await p.waitForFunction(() => document.querySelector("#view-path").offsetParent !== null);
+    await p.waitForTimeout(300);
+    assert.deepEqual(await stanje(), { okna: ["view-chat"], pot: true }, "premično okno ostane, pogled je Učna pot");
+    // Na Učni poti pa Nazaj okno zapre (UX-123).
+    await p.goBack();
+    assert.equal(await zaprto(p), true, "na Učni poti Nazaj zapre okno");
+    assert.equal(await izhod(p), null);
+    // Pripeto okno (dvoklik na naslovno vrstico) ostane tudi na Učni poti.
+    await p.waitForSelector("#chat-bubble:not([hidden])");
+    await odpriKlepet(p);
+    await p.dblclick(".okno .okno-title");
+    await p.waitForSelector(".okno.snapped");
+    await p.evaluate(() => window.evklid.showView("uci"));
+    await p.waitForTimeout(300);
+    await p.goBack();
+    await p.waitForFunction(() => document.querySelector("#view-path").offsetParent !== null);
+    await p.waitForTimeout(300);
+    assert.deepEqual(await stanje(), { okna: ["pripeto:view-chat"], pot: true }, "pripeto okno ostane");
+    await p.goBack();
+    await p.waitForTimeout(500);
+    assert.deepEqual((await stanje()).okna, ["pripeto:view-chat"], "pripeto okno ostane tudi na Učni poti");
+    await p.click(".okno .okno-x");
+    await p.waitForTimeout(300);
+    // Učna pot v oknu (obnovljena ob zagonu), glavni pogled »Uči se«: prvi Nazaj jo vrne v glavni del.
+    await p.evaluate(() => localStorage.setItem("evklid.okna", JSON.stringify({ open: ["path"] })));
+    await p.reload();
+    await p.waitForSelector(".okno #view-path", { timeout: 60000 });
+    await p.waitForFunction(() => window.evklid && window.evklid.showView, null, { timeout: 60000 });
+    await p.evaluate(() => window.evklid.showView("uci"));
+    await p.waitForTimeout(300);
+    await p.goBack();
+    await p.waitForFunction(() => !document.querySelector(".okno #view-path"), null, { timeout: 3000 });
+    await p.waitForTimeout(300);
+    assert.deepEqual(await stanje(), { okna: [], pot: true }, "Učna pot iz okna v glavni del");
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+});
