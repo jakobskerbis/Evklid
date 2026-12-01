@@ -79,6 +79,17 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
           i.dispatchEvent(new KeyboardEvent("keyup"));
         }, [text, p]);
       const settle = () => page.evaluate(() => new Promise((r) => setTimeout(() => setTimeout(r, 0), 0)));
+      // AUDIT-115: WebKit lahko dogodek click obdela šele za mouse.click; brez čakanja je test prebral kazalec, ki ga je
+      // postavilo prosojno polje samo (@1), še pred preračunom iz izrisa (CI #1276, webkit 1280)
+      await page.evaluate(() => {
+        window.clicks = 0;
+        document.addEventListener("click", () => window.clicks++, true);
+      });
+      const clicked = async (n0) => {
+        await page.waitForFunction((n) => window.clicks > n, n0, { timeout: 5000 });
+        await settle();
+      };
+      const clicks = () => page.evaluate(() => window.clicks);
       const caret = () => page.evaluate(() => document.querySelector(".sc-input").selectionStart);
       let checked = 0;
       for (const ex of EXPR) {
@@ -119,6 +130,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
           if (opt.hasTouch && engine === "chromium") shots.push(["klik +10 px", 10], ["klik −10 px", -10]);
           for (const [how, dy] of shots) {
             await set(ex, 0);
+            const n0 = await clicks();
             if (dy) {
               // točka dotika (pointerdown) na znaku, klik premaknjen kot ob prilagoditvi dotika
               await page.evaluate(([x, y, dy]) => {
@@ -128,7 +140,7 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
               }, [g.x, g.y, dy]);
             } else if (opt.hasTouch) await page.touchscreen.tap(g.x, g.y);
             else await page.mouse.click(g.x, g.y);
-            await settle();
+            await clicked(n0);
             const p = await caret();
             assert.ok(want.has(caretTex(base, p)), `${engine} ${vw} ${ex}: ${how} na »${g.ch}« → kazalec @${p} (pričakovano ob @${i})`);
             checked++;
@@ -138,9 +150,10 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
       // AUDIT-048: dotik levo od zapisa → začetek (tudi pred ||x|−1|, kjer je izris s točkami širši);
       // dotik na 0 v ×10 → pred eksponent (6), ne za celo predlogo (8)
       const tapAt = async (x, y) => {
+        const n0 = await clicks();
         if (opt.hasTouch) await page.touchscreen.tap(x, y);
         else await page.mouse.click(x, y);
-        await settle();
+        await clicked(n0);
         return caret();
       };
       for (const ex of ["abs(abs(x)−1)", "abs(x−1)", "sin(abs(x))", "2×10^(5)"]) {
