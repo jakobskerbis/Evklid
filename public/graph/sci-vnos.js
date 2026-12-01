@@ -1417,6 +1417,14 @@ function groupsAt(t, p) {
     })
     .join(",");
 }
+/** Najbolj notranja skupina, odprta na položaju p: { o, ch, closed } ali null (▶ in »)« v sci.js). */
+export function openGroup(text, p) {
+  const t = String(text ?? "");
+  const g = groupsAt(t, Math.max(0, Math.min(t.length, p))).split(",").filter(Boolean).at(-1);
+  if (!g) return null;
+  const [o, , closed] = g.split(":");
+  return { o: Number(o), ch: t[Number(o)], closed: closed === "true" };
+}
 const topSemis = (t) => {
   let d = 0;
   let n = 0;
