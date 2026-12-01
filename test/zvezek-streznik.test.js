@@ -75,6 +75,11 @@ test("cistaVsebina: oblika potez, barve, prazni predmeti, meja velikosti", () =>
   assert.ok(cistaVsebina(stran([{ ...poteza(), r: 1 }])).json.includes('"r":1'));
   for (const slab of [null, {}, { v: 2, poteze: [] }, stran([{ ...poteza(), b: "rumena" }]), stran([{ ...poteza(), o: "oznacevalec" }]), stran([{ ...poteza(), d: 2 }]), stran([{ ...poteza(), t: [1, 2] }]), stran([{ ...poteza(), t: [1.5, 2, 3] }]), stran([{ ...poteza(), t: [0, 0, 300] }]), { ...stran([]), predmeti: [{ vrsta: "graf" }] }])
     assert.ok(cistaVsebina(slab).napaka, JSON.stringify(slab));
+  // Zelena je pridržana za dodatke Evklida; pritisk in koordinate se preverijo kot vsota razlik (pregled PR #1280).
+  assert.ok(cistaVsebina(stran([{ ...poteza(), b: "zelena" }])).napaka, "zelena");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [40, 40, 90, 4, 4, 20] }])).napaka, "pritisk nad 100");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [40, 40, 10, 4, 4, -20] }])).napaka, "pritisk pod 0");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [3000, 40, 10, 3000, 0, 0, 3000, 0, 0] }])).napaka, "točka daleč zunaj strani");
   // Odvečna polja poteze ne pridejo v bazo.
   assert.ok(!cistaVsebina(stran([{ ...poteza(), skrito: "x" }])).json.includes("skrito"));
   assert.equal(cistaVsebina(stran([poteza()])).json.length < 200, true);
@@ -153,6 +158,15 @@ test("zvezki in strani: ustvari, preimenuj, piši, različica, nova stran za izb
     assert.equal((await c(`${pot}/${z.id}`, { method: "DELETE" })).status, 200);
     assert.equal((await c(`${pot}/${z.id}`)).status, 404);
     assert.equal((await c(pot)).body.meje.strani.used, 0, "strani izbrisanega zvezka so izbrisane");
+    // Neveljaven vnos: 400, ne 500 (pregled PR #1280 točka 3).
+    const z9 = (await c(pot, { method: "POST", body: { naslov: "Vnos" } })).body.zvezek;
+    const s9 = (await c(`${pot}/${z9.id}`)).body.strani[0];
+    for (const naslov of [{ toString: 1 }, ["a", "b"], 5, null])
+      assert.equal((await c(pot, { method: "POST", body: { naslov } })).status, 400, JSON.stringify(naslov));
+    assert.equal((await c(`${pot}/${z9.id}`, { method: "PATCH", body: { naslov: { toString: 1 } } })).status, 400);
+    for (const za of [{ toString: 1 }, [s9.id], "1x", -1, 1.5])
+      assert.equal((await c(`${pot}/${z9.id}/strani`, { method: "POST", body: { za } })).status, 400, JSON.stringify(za));
+    assert.equal((await c(`${pot}/${z9.id}/strani`, { method: "POST", body: { za: String(s9.id) } })).status, 201, "za kot niz števk");
     // Neveljavni id-ji: 404, ne 500.
     assert.equal((await c(`${pot}/abc`)).status, 404);
     assert.equal((await c(`${pot}/1/strani/xyz`, { method: "PUT", body: {} })).status, 404);
@@ -172,7 +186,7 @@ test("meje: strani na profil, velikost strani, skupna velikost; telo strani do 1
     assert.equal((await c(pot, { method: "POST", body: { naslov: "B" } })).body.code, "zvezek_strani");
     const strani = (await c(`${pot}/${z.id}`)).body.strani;
     // ~200 KB vsebine gre skozi razčlenjevalnik (privzeta meja je 100 kB) in v bazo.
-    const velika = stran(Array.from({ length: 60 }, (_, i) => ({ ...poteza(), t: [i * 4, 40, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : 7))] })));
+    const velika = stran(Array.from({ length: 60 }, (_, i) => ({ ...poteza(), t: [i * 4, 40, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : (k / 3) % 2 < 1 ? 7 : -7))] })));
     assert.ok(JSON.stringify(velika).length > 150_000);
     const w1 = await c(`${pot}/${z.id}/strani/${strani[0].id}`, { method: "PUT", body: { vsebina: velika, razlicica: 1 } });
     assert.equal(w1.status, 200, JSON.stringify(w1.body).slice(0, 200));
@@ -181,7 +195,7 @@ test("meje: strani na profil, velikost strani, skupna velikost; telo strani do 1
     assert.equal(w2.status, 413);
     assert.equal(w2.body.code, "zvezek_poln");
     // Ena stran nad 512 000 znaki: zvezek_stran_velika; telo nad 1 MB: razčlenjevalnik (413).
-    const prevelika = stran(Array.from({ length: 220 }, () => ({ ...poteza(), t: [4, 4, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : 7))] })));
+    const prevelika = stran(Array.from({ length: 220 }, () => ({ ...poteza(), t: [4, 4, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : (k / 3) % 2 < 1 ? 7 : -7))] })));
     const w3 = await c(`${pot}/${z.id}/strani/${strani[1].id}`, { method: "PUT", body: { vsebina: prevelika, razlicica: 1 } });
     assert.equal(w3.status, 413);
     assert.equal(w3.body.code, "zvezek_stran_velika");

@@ -29,13 +29,16 @@ import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
-export const PERO_BARVE = ["modra", "grafit", "rdeca", "zelena"]; // zelena: samo dodatki Evklida (evklid.js)
+// Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
+// predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
+export const PERO_BARVE = ["modra", "grafit", "rdeca"];
 const OZN_BARVE = ["rumena"];
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
 const MAX_NASLOV = 80;
-const MAX_POTEZ = 6000; // na stran
-const MAX_TOCK = 4000; // na potezo
+export const MAX_POTEZ = 6000; // na stran (odjemalec: public/zvezek/poteza.js MAX_POTEZ)
+export const MAX_TOCK = 4000; // na potezo (odjemalec daljše poteze razdeli: poteza.js razdeli)
+const X_MAX = STRAN_W * 4 + 800, Y_MAX = STRAN_H * 4 + 800;
 const env = (k, d) => {
   const n = Number(process.env[k]);
   return Number.isFinite(n) && n > 0 ? n : d;
@@ -71,9 +74,15 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
     if (!barve || !barve.includes(p.b) || !(p.d === 0 || p.d === 1)) return { napaka: "Poteza ni v pravilni obliki." };
     const t = p.t;
     if (!Array.isArray(t) || t.length < 3 || t.length % 3 || t.length > 3 * MAX_TOCK) return { napaka: "Poteza ni v pravilni obliki." };
-    // Prva točka znotraj strani (z robom), razlike omejene, pritisk 0–100.
-    if (!celo(t[0], -400, STRAN_W * 4 + 400) || !celo(t[1], -400, STRAN_H * 4 + 400) || !celo(t[2], 0, 100)) return { napaka: "Poteza ni v pravilni obliki." };
-    for (let i = 3; i < t.length; i += 3) if (!celo(t[i], -20000, 20000) || !celo(t[i + 1], -20000, 20000) || !celo(t[i + 2], -100, 100)) return { napaka: "Poteza ni v pravilni obliki." };
+    // Vsaka točka (vsota razlik) na strani z robom 100 točk, pritisk 0–100.
+    let x = 0, y = 0, pr = 0;
+    for (let i = 0; i < t.length; i += 3) {
+      if (!celo(t[i], -X_MAX, X_MAX) || !celo(t[i + 1], -Y_MAX, Y_MAX) || !celo(t[i + 2], -100, 100)) return { napaka: "Poteza ni v pravilni obliki." };
+      x += t[i];
+      y += t[i + 1];
+      pr += t[i + 2];
+      if (x < -400 || x > STRAN_W * 4 + 400 || y < -400 || y > STRAN_H * 4 + 400 || pr < 0 || pr > 100) return { napaka: "Poteza ni v pravilni obliki." };
+    }
     poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
   }
   const json = JSON.stringify({ v: 1, poteze, predmeti: [] });
@@ -81,7 +90,10 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   return { json };
 }
 const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
-const cistNaslov = (v) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_NASLOV);
+// Ime zvezka: samo besedilo (drugo, npr. seznam ali predmet, je neveljavno in da prazno ime → 400).
+const cistNaslov = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, MAX_NASLOV) : "");
+// Id iz telesa zahteve: celo število ali niz števk; drugo je neveljavno (NaN).
+const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "string" && /^\d{1,15}$/.test(v) ? Number(v) : NaN);
 
 export function mountZvezek(app, store, { loadStudent }) {
   const db = store.db;
@@ -216,7 +228,9 @@ export function mountZvezek(app, store, { loadStudent }) {
     if (!o) return;
     if (poraba(o.s.id).strani >= meje().strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
     const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : o.z.predloga;
-    const za = req.body?.za == null ? null : db.prepare("SELECT polozaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ?").get(id(req.body.za), o.z.id);
+    const zaId = req.body?.za == null ? null : idTelesa(req.body.za);
+    if (Number.isNaN(zaId)) return res.status(400).json({ error: "Stran ni v pravilni obliki." });
+    const za = zaId == null ? null : db.prepare("SELECT polozaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ?").get(zaId, o.z.id);
     if (req.body?.za != null && !za) return res.status(404).json({ error: "Stran ne obstaja." });
     const sid = transakcija(() => {
       let polozaj;
