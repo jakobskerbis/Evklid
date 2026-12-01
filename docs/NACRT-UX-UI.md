@@ -55,7 +55,12 @@ Odločitve j 1. 12. 2026 (kartica po reviziji poti člana pilota, predlogih slog
 - **Preizkus znanja (UX-118, P1):** dokler prvi preizkus ni oddan, je na vrhu Učne poti kartica »Preizkus znanja« z »Začni preizkus« ali »Nadaljuj · n od 12«; dotik ob listu in Nazaj obvestila ne zapreta za vedno; trening ostane dosegljiv.
 - **Navigacija pred pilotom** (vsaka sprememba svoj PR na kartici j): »Test sklopa« (UX-112), zavihek Matura na računalniku (UX-111), spodnja vrstica ostane na preglednih zaslonih (UX-169), Uči se se odpre na Učbeniku (UX-170).
 - **Predlog navigacije** »Danes z orodji ob nalogi« (platno https://claude.ai/artifact/Lo2tUfBmSMytSPTcgL56nq#page-navigacija): po pilotu pet mest Danes · Teme · Inštruktor · Matura · Jaz, vrstica orodij nad tipkovnico v nalogi, eno pravilo za Nazaj; 10 pogostih opravil na telefonu 25 dotikov in 17 potegov → 17 dotikov. Končno stanje po pilotu še ni odločeno.
-- **Slog:** po pilotnih popravkih nov izbirni slog »Zvezek« z dodatki (zelena kljukica, ožji rob, formule iz Igrišča, merilnik napredka in temni način iz Vektorja); privzeti ostane Čist. Predlogi: https://claude.ai/artifact/Lo2tUfBmSMytSPTcgL56nq
+- **Slog:** po pilotnih popravkih nov izbirni slog »Karo« (na kartici še pod imenom »Zvezek«, preimenovan po odločitvi j istega dne) z dodatki (zelena kljukica, ožji rob, formule iz Igrišča, merilnik napredka in temni način iz Vektorja); privzeti ostane Čist. Predlogi: https://claude.ai/artifact/Lo2tUfBmSMytSPTcgL56nq
+- **Zvezek** (j, 1. 12.): ločen del Evklida za pisanje s pisalom, v slogu aplikacij za zapiske, z vgrajenimi Evklidovimi zmožnostmi. Načelo: kar narišeš ali napišeš in Evklid zna, začne delovati in ostane živo tudi ob ponovnem odprtju.
+  - Primeri: graf iz napisane formule na narisanih oseh, poravnava na karo, ravnilo, živ kalkulator na strani, tipka, ki jo nariše uporabnik (npr. ⁷√).
+  - Evklid bere zapis samo na zahtevo. Pisanje je na napravah na dotik, ogled povsod. Strani so na strežniku šifrirane, z mejo strani na profil.
+  - Gradi se zdaj v ločeni veji `-10`, združi se šele po 31. 1. 2027. O ceni odloči j.
+  - Table so na strani »Zvezek s pisalom« istega platna (https://claude.ai/artifact/Lo2tUfBmSMytSPTcgL56nq#page-zvezek).
 - **Veje:** seja UI/UX sme vzporedne PR-je odpirati z dodatnih vej (`-2`, `-3` …); vsak PR posebej na kartici j.
 
 Odprto:
@@ -142,6 +147,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-168 | P2 | Tipkovnica, ulomek | Tipka a/b brez izbire vstavi prazen ulomek »()/()«; kdor piše kot na papirju (5, a/b, 12), dobi »5(12)/()«. Strežniški del (oklepaji v ulomku) je AUDIT-134 seje kalkulatorja | revizija pilota 1. 12. (naloga-1, potrjeno) | 390 × 844, 360 × 740, naloga z ulomkom | – (po AUDIT-134) | a/b brez izbire prestavi število pred kazalcem v števec (`tipkovnica-data.js`, `tipkovnica.js`) |
 | UX-169 | P2, pred pilotom (j 1. 12.) | Navigacija, spodnja vrstica | Spodnja vrstica se po 3 s mirovanja skrije tudi na preglednih zaslonih (Učna pot, Jaz, Matura, seznam pogovorov) | predlog navigacije 1. 12. (P9) | 390 × 844, 4 s brez dotika | ta seja, veja `-6` | Na preglednih zaslonih vrstica ostane, na zaslonih za branje in reševanje se še umika |
 | UX-170 | P2, pred pilotom (j 1. 12.) | Navigacija, Uči se | Uči se se odpre na zadnjem podoknu, tudi na zamrznjenem Laboratoriju ali 3D svetu | predlog navigacije 1. 12. (P10) | 390 × 844, 1440 | ta seja, veja `-7` | Dokler sta Laboratorij in 3D svet zamrznjena, se Uči se odpre na Učbeniku |
+| UX-171 | P3 | Jeziki | Zaslona »Potrdi e-naslov« in zaklep računa imata slovenska besedila zapisana neposredno v `account.js` (renderVerify, okno zaklepa), čeprav ključi `verify.open`, `verify.resend`, `pm.logout` obstajajo; v drugih jezikih ostanejo slovenska | pregled #1270 (1. 12.) | de, ar, 360 px | – | Ključi v živih jezikih (sl, en, de, hr, it, hu) |
 
 ### axe-core (PR 3)
 
