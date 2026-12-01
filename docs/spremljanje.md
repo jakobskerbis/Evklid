@@ -99,6 +99,41 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - Ko `nepregledano` raste: v Anthropic Console preveri dobroimetje in omejitve ključa. Ko zmanjka dobroimetja za
   inštruktorja, strežnik pošlje e-pošto (`ai.deluje: false`, zgoraj).
 
+## Popravek po ugotovitvi kode: števec izidov
+
+- Ko koda v odgovoru inštruktorja najde napako, strežnik pokliče model popravka (`server/live-check.js`
+  `correction`). Za vsako tako ugotovitev kode se zapiše natanko en izid (`server/racun.js` `noteFixOutcome`; kv
+  `racun_statistika`, polje `popravki` dneva; dan po UTC, zadnjih 60 dni). Samo števila po dnevu, stopnji (`OS`, `SS`,
+  `FAKS`) in vrsti ugotovitve, nič o učencih ali vsebini. Štetje odgovora učencu ne spremeni. Šteje od objave te
+  spremembe (december 2026); starejši dnevi polja `popravki` nimajo.
+- **Kje to vidiš (samo skrbnik):** prijavljen odpri https://evklid.app/api/admin/racun-statistika?days=30 (`days` od 1
+  do 60, privzeto 30; brez računov samo na računalniku s strežnikom, sicer 403). Odgovor ima oba števca,
+  `racun_statistika` in `pregledi_preskoceni` (`docs/stroski-ai.md`), vsakega z `dnevi` (po datumih) in `vsota`
+  (seštevek obdobja). `neberljivo` mora biti `[]`: če je v njem ime števca, je zapis v bazi pokvarjen in ničle niso
+  meritev.
+- **Vrsta ugotovitve** (`popravki` → stopnja → vrsta → izid):
+  - `trdna`: koda ima dokaz in dejstvo za opombo (napačen račun kot rezultat, odvod, gol rezultat, vrednost neznanke).
+  - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni (kemija, °C, trditev iz bloka RACUN,
+    vrstica z uro ali enoto, spremenjena naloga).
+  - `blaga`: napačen račun v vrstici s »če«, »ali« ali »?« (lahko je namerno naveden kot primer napake).
+- **Izid:**
+  - `popravljeno`: model je vrnil popravek, učenec ga vidi.
+  - `zavrnjeno_ok`: model popravka je odgovoril brez popravka, praviloma z »OK« (po njegovem napake ni). Pri `trdna` in
+    `trdna_brez_dejstva` učenec takrat ne dobi ne popravka ne opombe, pri `blaga` dobi blago opombo. **`trdna` →
+    `zavrnjeno_ok` pove, kolikokrat je model zavrnil dokaz kode;** od tega števila je odvisna odločitev, ali naj učenec
+    ob »OK« vseeno dobi opombo. Sem štejejo tudi redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev
+    modela, odgovor brez naslova »Popravek:«, daljši od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
+  - `brez_popravka_meja`: klica ni bilo, ker učenec pod mejo AI nima več prostora.
+  - `napaka_klica`: klic popravka je padel.
+  - `prekinjeno`: učenec je zahtevo prekinil (zaprl aplikacijo), preden je model popravka odgovoril. Če je model
+    odgovoril kljub prekinitvi, šteje njegov odgovor (`popravljeno` ali `zavrnjeno_ok`).
+- **Delež zavrnitev:** `zavrnjeno_ok / (popravljeno + zavrnjeno_ok)` pri `trdna`, iz `vsota`.
+- **Ne šteje se:** ugotovitev modela za pregled (ni ugotovitev kode; blaga ugotovitev kode ob njej svojega popravka ne
+  dobi), odgovor brez ugotovitve in preizkusni način brez ključa AI (popravka ne poskusi).
+- **Zveza s `pregledi_preskoceni`:** vzrok `meja-popravek` tam šteje trdne ugotovitve, ki so namesto popravka dobile
+  opombo kode, in meje ne loči od napake klica. Za dneve s poljem `popravki` velja `meja-popravek` =
+  `trdna.brez_popravka_meja` + `trdna.napaka_klica`.
+
 ## Kaj narediš ročno (enkrat)
 
 1. **Nastavitve e-pošte GitHuba.** GitHub → Settings → Notifications → System → Actions: »Email« vklopljen in
