@@ -65,21 +65,23 @@ test("testi.yml ima vse posle, ki jih zahteva objava, tudi preverjanje tipov mob
   assert.match(wf, /^name: Testi$/m, "ota.yml in render-posodobitev.yml ga iščeta po imenu");
   assert.match(wf, /^  push:\n    branches: \[main\]/m);
   const posli = [...wf.split(/^jobs:$/m)[1].matchAll(/^  ([a-z_-]+):\s*$/gm)].map((m) => m[1]);
-  // testi-del: npm test v štirih delih hkrati; posel »testi« združi njihov izid pod imenom, ki ga bere objava.
-  assert.deepEqual(posli.filter((p) => !p.endsWith("-del")).sort(), [...POTREBNI_TESTI].sort());
+  // testi-del: npm test v osmih delih hkrati; posel »testi« združi njihov izid pod imenom, ki ga bere objava.
+  // predhodno in potrdilo: ponovna uporaba zelenega PR za isto drevo (glej spodnji test), nista posla za objavo.
+  assert.deepEqual(posli.filter((p) => !p.endsWith("-del") && !["predhodno", "potrdilo"].includes(p)).sort(), [...POTREBNI_TESTI].sort());
   const pdel = wf.split(/^  preveri-del:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
   assert.match(pdel, /fail-fast: false/);
-  assert.match(pdel, /del: \[racunalnik, telefon, racuni\]/);
+  assert.match(pdel, /del: \[racunalnik-1, racunalnik-2, telefon, racuni\]/);
   assert.match(pdel, /preveri-aplikacijo\.cjs --samo \$\{\{ matrix\.del \}\}/);
   const pzdruzi = wf.split(/^  preveri:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
-  assert.match(pzdruzi, /needs: preveri-del\n\s+if: always\(\)/);
+  assert.match(pzdruzi, /needs: \[predhodno, preveri-del\]\n\s+if: always\(\)/);
   assert.match(pzdruzi, /IZID: \$\{\{ needs\.preveri-del\.result \}\}[\s\S]*\[ "\$IZID" = "success" \]/);
   const del = wf.split(/^  testi-del:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
   assert.match(del, /fail-fast: false/);
-  assert.match(del, /del: \[1, 2, 3, 4\]/);
-  assert.match(del, /--test-shard=\$\{\{ matrix\.del \}\}\/4 test\/\*\.test\.js/);
+  assert.match(del, /del: \[1, 2, 3, 4, 5, 6, 7, 8\]/);
+  assert.match(del, /datoteke=\$\(node scripts\/razdeli-teste\.mjs \$\{\{ matrix\.del \}\} 8\) \|\| exit 1/);
+  assert.match(del, /node --disable-warning=ExperimentalWarning --test \$TEST_ZASTAVICE \$datoteke 2>&1/);
   const zdruzi = wf.split(/^  testi:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
-  assert.match(zdruzi, /needs: testi-del\n\s+if: always\(\)/, "testi mora teči tudi, ko kak del pade, in takrat pasti");
+  assert.match(zdruzi, /needs: \[predhodno, testi-del\]\n\s+if: always\(\)/, "testi mora teči tudi, ko kak del pade, in takrat pasti");
   assert.match(zdruzi, /IZID: \$\{\{ needs\.testi-del\.result \}\}[\s\S]*\[ "\$IZID" = "success" \]/);
   const tipi = wf.split(/^  tipi:$/m)[1];
   assert.match(tipi, /npm ci --prefix mobile [^\n]*--ignore-scripts/);
@@ -151,4 +153,28 @@ test("Telefoni: seznam POTI v ota.yml pokrije vse datoteke izven mobile/, ki jih
   assert.ok(zunaj.has("public/enote-izbira.js") && zunaj.has("brand.json"), "iskanje uvozov deluje");
   assert.ok(poti.includes("mobile"));
   assert.deepEqual([...zunaj].filter((f) => !pokrito(f)), [], "dodaj v POTI v ota.yml");
+});
+
+test("testi.yml: main preskoči npm test in preveri samo za drevo, ki ga je zeleno preizkusil PR iz tega repozitorija", () => {
+  const wf = beri(`.github/workflows/${TESTI_WORKFLOW}`);
+  const posel = (ime) => wf.split(new RegExp(`^  ${ime}:$`, "m"))[1].split(/^  [a-z_-]+:$/m)[0];
+  const pred = posel("predhodno");
+  assert.match(pred, /if: github\.event_name == 'push'/, "iskanje samo ob pushu v main");
+  assert.match(pred, /actions: read/);
+  assert.match(pred, /continue-on-error: true/, "napaka iskanja ne podre zagona, sicer objava ne gre ven");
+  assert.match(pred, /name=preizkuseno-\$tree/);
+  assert.match(pred, /\.workflow_run\.head_repository_id == \$REPO_ID/, "samo artefakti zagonov iz tega repozitorija");
+  assert.match(pred, /"\.github\/workflows\/testi\.yml pull_request"/);
+  assert.match(pred, /\.name == "testi" or \.name == "preveri"\) and \.conclusion == "success"/);
+  assert.match(pred, /\[ "\$posli" = "2" \]/);
+  for (const ime of ["testi-del", "preveri-del"]) assert.match(posel(ime), /needs: predhodno\n\s+if: \$\{\{ !cancelled\(\) && needs\.predhodno\.outputs\.preizkuseno != 'true' \}\}/, ime);
+  // Združitev sprejme preskočene dele le s potrdilom; padel ali preklican del ostane napaka.
+  for (const ime of ["testi", "preveri"]) assert.match(posel(ime), /if \[ "\$PREIZKUSENO" = "true" \] && \[ "\$IZID" = "skipped" \]; then[^\n]*exit 0; fi\n\s+\[ "\$IZID" = "success" \]/, ime);
+  assert.match(posel("lekcije"), /PREIZKUSENO: \$\{\{ needs\.predhodno\.outputs\.lekcije \}\}/);
+  assert.match(pred, /select\(\.name == "Vse lekcije \(check-lesson --strogo\)" and \.conclusion == "success"\)/, "lekcije le, če jih je PR res preveril");
+  assert.match(posel("lekcije"), /- name: Vse lekcije \(check-lesson --strogo\)\n/, "ime koraka, ki ga bere predhodno");
+  const potr = posel("potrdilo");
+  assert.match(potr, /needs: \[testi, preveri\]\n\s+if: github\.event_name == 'pull_request'/, "potrdilo samo za zelen PR");
+  assert.match(potr, /name: \$\{\{ steps\.drevo\.outputs\.ime \}\}/);
+  assert.match(potr, /echo "ime=preizkuseno-\$tree"/);
 });
