@@ -9,7 +9,6 @@ import { startBackupChecks, checkBackups } from "../server/kopije-preveri.js";
 import { verifyInWorker } from "../server/kopije-preizkus.js";
 import { seal, newKey } from "../server/crypto-polje.js";
 
-const quiet = { info() {}, error() {}, warn() {} };
 const NOW = new Date("2026-11-09T03:40:00Z"); // 4.40 po ljubljanskem času, dnevna kopija 2026-11-09 že narejena
 const ENV = { EVKLID_ADMIN_EMAILS: "skrbnik@primer.si, drugi@primer.si" };
 const CLOUD = { EVKLID_KOPIJE_S3_URL: "https://r2.primer", EVKLID_KOPIJE_S3_BUCKET: "b", EVKLID_KOPIJE_S3_KEY_ID: "k", EVKLID_KOPIJE_S3_SECRET: "s" };
