@@ -1435,6 +1435,8 @@ const SLIP_EN = {
 export function slipNote(student, right, shown = String(student)) {
   if (!Number.isFinite(student) || !Number.isFinite(right)) return "";
   const c = diagnose({ value: right }, { value: student, decimals: 6, unit: "" }).mistake?.code;
+  // obratna operacija le pri vsaj treh veljavnih mestih zapisa (»13« za 1 je naključje; kot v Vadnici, pregled #1266)
+  if (c === "chk.inverseOp" && String(shown).replace(/\D/g, "").replace(/^0+/, "").length < 3) return "";
   return c && SLIP_EN[c] ? `The student's number ${shown} is ${SLIP_EN[c]}: if they sent no working, ask about that step; do not state the right value or the ratio.\n` : "";
 }
 

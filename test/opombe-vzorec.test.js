@@ -31,6 +31,9 @@ test("AUDIT-120: slipNote imenuje vzorec in nikoli ne pove prave vrednosti", () 
   assert.match(slipNote(6, 3), /twice/);
   assert.match(slipNote(259.2, 20), /multiplying instead of dividing/);
   assert.equal(slipNote(8, 7), "");
+  assert.equal(slipNote(13, 1), "");
+  assert.equal(slipNote(52, 4), "");
+  assert.match(slipNote(259.2, 20, "259,2"), /multiplying instead of dividing/);
   assert.equal(slipNote(NaN, 7), "");
   for (const [s, r] of [[-3, 3], [6, 3], [259.2, 20], [0.25, 4]]) assert.doesNotMatch(slipNote(s, r, "N"), new RegExp(`\\b${r}\\b`));
 });
