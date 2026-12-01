@@ -202,13 +202,18 @@ function emit() {
   window.dispatchEvent(new CustomEvent("evklid:tipkovnica", { detail: { open: S.open, field: S.field, layer: S.layer } }));
 }
 
+// Isti pogoj kot v tipkovnica.css (UX-106): tam tipkovnica stoji desno čez vso višino.
+const OB_STRANI = "(orientation: landscape) and (max-height: 500px) and (min-width: 600px)";
 // Vsebina se enkrat dvigne: polje mora biti vidno nad tipkovnico.
 function lift(field, first) {
   if (!S.open || !board) return;
   const h = board.offsetHeight;
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
-  const bottom = (window.visualViewport?.height || innerHeight) - h - 8;
+  // Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti pogoj), polja od spodaj ne prekrije.
+  // Pogoj iz CSS, ne iz lege plošče: ob odpiranju je plošča še sredi animacije.
+  const ob = matchMedia(OB_STRANI).matches;
+  const bottom = (window.visualViewport?.height || innerHeight) - (ob ? 0 : h) - 8;
   if (first && pokaziNalogo(field, r, bottom)) return;
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
 }
