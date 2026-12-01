@@ -12,7 +12,6 @@ const nabor = naloziNabor();
 const HAVE = await casAvailable();
 after(() => casStop());
 
-const ids = (pred, od, do_, korak = 1) => Array.from({ length: Math.floor((do_ - od) / korak) + 1 }, (_, i) => `${pred}-${String(od + i * korak).padStart(3, "0")}`);
 // Pragovi (ujete, potrjena) so točno izmerjeni: ob počasnem SymPy (rok 9 s, zdaj ~100 ms na trditev) bi test padel,
 // kar je namerno. Lažnih alarmov ni več: log(u, a) z osnovo, binomial, C/V in factorial prep v solvecore prepiše v
 // zapis kalkulatorja, neznana funkcija da »Nepreverjeno« (poseg 1 pregleda pilota, 26. 11.; prej 40 lokalnih alarmov).

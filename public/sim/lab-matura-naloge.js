@@ -22,4 +22,3 @@ export const MATURA = {
   "lab-lom": labLom,
   "lab-hitrost": labHitrost,
 };
-export const imaMaturo = (key) => Object.hasOwn(MATURA, key);
