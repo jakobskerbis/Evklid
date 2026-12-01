@@ -185,7 +185,8 @@ export function presolve(text, { first = true, narrow = true } = {}) {
     if (only !== null) segs.splice(0, segs.length, only);
     // Zunaj zapisa le besede naloge (LEAD) in ločila: sporočilo je samo ta naloga (glej trySolve, ask).
     const outside = src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, " ");
-    const whole = segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
+    // po skrajšanju na zapis iz stavka (only) sporočilo ni »samo naloga« (ponovni pregled #1269)
+    const whole = only === null && segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
     for (const s of segs.slice(0, 4)) {
       const p = trySolve(s, deriv, whole && task);
       if (p && (narrow || !p.narrow)) problems.push({ ...p, whole });

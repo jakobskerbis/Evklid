@@ -44,3 +44,9 @@ test("AUDIT-124: za uvodom le glagol naloge, za zapisom le ločilo, reši se sam
   assert.deepEqual(vrste("Živjo. Odvajaj $f(x) = x^4$. Dobil sem $4x^3$."), ["derivative:f'(x) = 4x^{3}"]);
   assert.match(vrste("Živjo. Odvajaj $\\cos(2x)$.")?.[0] ?? "", /^derivative:/);
 });
+
+test("AUDIT-124: skrajšano na zapis iz stavka ni »samo naloga« (whole)", () => {
+  const p = presolve("Živjo. Izračunaj $7 \\cdot 8$. Je $54$?", { first: true });
+  assert.ok(!p || p.problems.every((x) => !x.whole));
+  assert.equal(presolve("Živjo. Odvajaj $x^3$. Je $3x^2$?", { first: true })?.problems[0].whole, false);
+});
