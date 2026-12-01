@@ -9,6 +9,7 @@ import { AI_JSON } from "./ai-oznaka.js";
 import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./claude.js";
 import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante } from "../public/scan/verify.js";
 import { prep, splitSystem, kombinatorika, argumentiKlica } from "../public/scan/solvecore.js";
+import { parse, splitTop, freeVars } from "../public/graph/math.js";
 import { cleanUnclear, unclearCount, hasUnclear, normalizeUnclear } from "../public/scan/nejasno.js";
 import { casCheck } from "./cas.js";
 import { STATUSES } from "../public/scan/status.js";
@@ -25,7 +26,60 @@ import { preveriPodatke, cleanRacun, iskanaKolicina } from "../public/scan/podat
 // postavitve naloge (ali so formule prave) koda ne preveri. Druge naloge s podatki ostanejo »unverified«.
 const ROUNDED = /\d\.\d|≈|~|approx|\d\s*[eE][+-]?\d|[*·×]\s*10\s*\^|·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/;
 const periodicClaim = (sol) => (sol?.solutions || []).some((s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(String(s)));
-export async function verifyAiFull(text, sol, { cas = true } = {}) {
+// AUDIT-106: decimalna vejica v rešitvi enačbe. Seznam rešitev gre v SymPy ločen z vejicami, zato je worker »1,5« bral
+// kot rešitvi 1 in 5 (lažno »Napačno«); lokalno preverjanje pa pri vejici ne pozna tolerance zaokrožitve (»0,33« za 1/3).
+// Niz, ki ga razčlenjevalnik lokalnega preverjanja (parse(prep(…)), kot fnOf v public/scan/verify.js) prebere kot eno
+// samo število (»1,5«, »- 0,25«, »1.234,5«), dobi za oba motorja decimalno piko; null, če niz ni tak.
+const brezPredpone = (x) => String(x).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "").trim(); // »x = 2«, »x_1 = 2« → »2«
+function decimalnaPika(s) {
+  const t = prep(s); // »1.234,5« → »1234,5«
+  if (!/\d,\d/.test(t)) return null;
+  try {
+    const n = parse(t);
+    return (n.k === "neg" ? n.a : n).k === "num" ? t.replace(",", ".") : null;
+  } catch {
+    return null;
+  }
+}
+// Vsaka druga vejica ob števki je lahko decimalna ali ločilo: tik za števko brez presledka (»1,5,2«, »0,5+2k«, »0,(3)«,
+// »sqrt(2,25)«, »log(8,2)«) in med števkama na vrhnji ravni (»1, 5«). Vejica s presledkom v oklepaju loči argumenta
+// (»log(7, 5)«), na vrhnji ravni pred ne-števko rešitvi (»3, -2«, »x_1=2, x_2=3«): to ostane, kot je bilo.
+const dvoumnaVejica = (s) => /\d,\S/.test(s) || splitTop(s, ",").some((p, i, a) => i > 0 && /\d\s*$/.test(a[i - 1]) && /^\s*\d/.test(p));
+const neSodi = () => ({ verified: false, reason: "parse", status: "unverified" });
+// Neznanke, kot jih vidi lokalno preverjanje (brez konstant in imen funkcij); prazno, če zapisa ne prebere.
+function neznanke(t) {
+  try {
+    return freeVars(parse(prep(kombinatorika(String(t ?? "")))));
+  } catch {
+    return new Set();
+  }
+}
+export async function verifyAiFull(text, sol, opts = {}) {
+  const kind = kindOfText(text) ?? sol?.kind;
+  if (kind === "equation" && Array.isArray(sol.solutions)) {
+    const gole = sol.solutions.map(brezPredpone);
+    const pike = gole.map(decimalnaPika);
+    // Kjer je branje dvoumno, koda ne sodi: ne »Napačno« ne »Preverjeno« na podlagi ugibanja.
+    if (gole.some((g, i) => !pike[i] && dvoumnaVejica(g))) return neSodi();
+    if (pike.some(Boolean)) {
+      const r = await presodi(text, { ...sol, solutions: gole.map((g, i) => pike[i] ?? g) }, opts);
+      if (r.status !== "wrong") return r;
+      // »Napačno« samo z dokazom: »1,5« je lahko tudi seznam 1 in 5 ((x−1)(x−5)=0). Ostane, če je napačno tudi to branje.
+      const seznam = await presodi(text, { ...sol, solutions: gole.flatMap((g, i) => (pike[i] ? g.split(",") : [g])) }, opts);
+      return seznam.status === "wrong" ? r : { verified: false, reason: "unknown", status: "unverified" };
+    }
+  }
+  const r = await presodi(text, sol, opts);
+  // Račun brez neznank (»arith«) z besedo, ki je koda ne razume (»15 % od 240«: razčlenjevalnika bereta »od« kot zmnožek
+  // neznank o·d, ki jih rezultat nima): besedila koda ni prebrala kot račun, zato »Napačno« ni dokazano.
+  if (r.status === "wrong" && kind === "arith") {
+    const v = neznanke(sol.value);
+    const tuje = [...neznanke(text)].filter((x) => /^[A-Za-z]$/.test(x) && !v.has(x)).join("");
+    if (tuje && new RegExp(`[${tuje}]{2}`).test(String(text))) return neSodi();
+  }
+  return r;
+}
+async function presodi(text, sol, { cas = true } = {}) {
   const num = verifyAi(text, sol);
   const c = cas ? await casScan(text, sol).catch(() => ({ ok: null })) : { ok: null };
   if (c.ok === true) {
@@ -50,6 +104,10 @@ export async function verifyAiFull(text, sol, { cas = true } = {}) {
   }
   if (c.ok === false) {
     const missing = num.reason === "missing" || /^manjka rešitev/.test(c.why || "");
+    // Nasprotje v drugo smer (AUDIT-106): SymPy pravi »X ni rešitev«, lokalna točna algebra pa je dokazala celo množico
+    // rešitev (status »verified«: vsaka navedena vrednost točno reši enačbo in nobena ne manjka). Motorja sta zapis
+    // prebrala različno (»1 000«): ne sodimo. Ne velja za »manjka rešitev« in ne za numerično lokalno potrditev.
+    if (!missing && sol?.kind === "equation" && num.status === "verified" && / ni rešitev$/.test(c.why || "")) return { verified: false, reason: "unknown", status: "unverified" };
     return { verified: false, reason: missing ? "missing" : "wrong", missing: num.missing || [], cas: c.why, status: "wrong" };
   }
   const status = num.status || (num.verified ? "numeric" : "unverified");
@@ -149,7 +207,7 @@ async function casScan(text, sol) {
     if (!m || !sol?.value) return { ok: null };
     return casCheck("limit", [casText(prep(m.f)), m.x, casText(m.point), casText(prep(sol.value))]);
   }
-  const sols = (sol?.solutions || []).map((x) => String(x).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "").trim()).filter(Boolean);
+  const sols = (sol?.solutions || []).map(brezPredpone).filter(Boolean);
   if (sol?.kind === "equation") return casCheck("solve", [casText(prep(text)), v, sols.length ? sols.map((x) => casText(x)).join(", ") : "none"]);
   if (sol?.kind === "system") {
     const raw = (splitSystem(text) || String(text).split(/;|\n/).filter((x) => x.includes("="))).map((e) => prep(e));
