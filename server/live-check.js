@@ -161,7 +161,15 @@ export function presolve(text, { first = true, narrow = true } = {}) {
   // »\frac14«, »\sqrt4« brez oklepajev texToText bere narobe (»14«): tak zapis ni naloga (pregled prevzema 3)
   const segs = [...src.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g)].map((m) => (TEX_SHORT.test(m[1] ?? m[2]) ? "?" : texToText(m[1] ?? m[2])));
   if (segs.length) {
-    const { deriv, task } = stripLead(src);
+    let { deriv, task } = stripLead(src);
+    // AUDIT-124: uvodni stavek (»Pomagaj mi pri tej nalogi, rada bi jo rešila sama.\n\nIzračunaj odvod …«): besede
+    // naloge so na začetku stavka z zapisom, ne sporočila. Sporočilo zato ni »samo naloga« (whole ostane false).
+    const sent = src.split(/\n\s*\n|(?<=[.!?])\s+(?=\p{Lu})/u).find((x) => x.includes("$"));
+    if (sent && sent.trim() !== src.trim()) {
+      const l = stripLead(sent);
+      deriv ||= l.deriv;
+      task ||= l.task;
+    }
     // Zunaj zapisa le besede naloge (LEAD) in ločila: sporočilo je samo ta naloga (glej trySolve, ask).
     const outside = src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, " ");
     const whole = segs.length === 1 && !/[\d=]/.test(outside) && (outside.match(/\p{L}+/gu) || []).every((w) => LEAD.has(w.toLowerCase()));
