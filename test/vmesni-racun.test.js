@@ -33,6 +33,8 @@ test("AUDIT-116: beseda pred računom ga izloči, razen stavčne besede (pregled
 
 test("AUDIT-116: funkcije, oznake in koraki enačbe po pregledu #1255", () => {
   // funkcija ali oznaka pred računom (ni na seznamu stavčnih besed): brez sodbe kot na main
+  // »in« (veznik) in ura po stavčni besedi (ponovni pregled #1255)
+  for (const s of ["Seštejem 3 in 4 = 7", "3 in 4 = 7", "Stranici sta 3 in 4 = 7", "Razlika med 5 in 2 = 3", "in 3 = 4", "Ura je 23 + 2 = 1", "Ura je 11 + 3 = 2", "Zdaj je 15:30 + 2 = 17:30"]) assert.equal(stepVerdict(s, {}), null, s);
   for (const s of ["arcsin 1 = 2", "sinh 0 = 1", "sgn 5 = 2", "korak 1 = 2", "točka 1 = 2", "mod 7 = 3", "ura 23 + 2 = 1", "binarno 1 + 1 = 10"]) assert.equal(stepVerdict(s, {}), null, s);
   const pre = presolve("Reši enačbo $x^2 = 9$", { first: true });
   // nov primer z oznako ni korak te enačbe; korak za stavčno besedo se sodi kot brez nje (kot na main »x + 1 = 3«)

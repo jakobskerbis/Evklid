@@ -23,8 +23,9 @@ const DOUBT_RE = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|zmot\p{L}*|ampak
 const OP_WORD = /^(?:na|krat|deljeno|plus|minus|od|times|over|divided|sin|cos|tan|tg|ctg|cot|log|ln|lg|exp|sqrt|koren\p{L}*|kvadrat\p{L}*|potenc\p{L}*|ulom\p{L}*|odstot\p{L}*|procent\p{L}*|stopin\p{L}*)$/iu;
 const UNIT_WORD = /^(?:[kcmdµμn]?(?:m|g|s|l|N|J|W|V|A|Pa|Hz|mol|bit|B)|h|min|t|a|ha|eur\p{L}*|evr\p{L}*|cent\p{L}*|°\p{L}*)(?:[²³]|\^\d|\/\p{L}*)?$/u;
 const SENT_END = /[.,;:!]/;
+const TIME_WORD = /^(?:ura|uri|ob|zdaj|sedaj|čas|time|clock|at|now)$/iu;
 // Stavčne besede pred računom (»Torej 2^3 = 9«, »Ker je 7 · 8 = 54«): zapis za njimi je račun (AUDIT-116).
-const SENT_WORD = /^(?:torej|zato|potem|nato|tako|ker|je|so|sta|sledi|velja|dobim\p{L}*|dobiš|dobi|izračuna\p{L}*|imam\p{L}*|ima|in|tudi|ampak|so|then|thus|hence|since|because|is|are|get|gives|so)$/iu;
+const SENT_WORD = /^(?:torej|zato|potem|nato|tako|ker|je|so|sta|sledi|velja|dobim\p{L}*|dobiš|dobi|izračuna\p{L}*|imam\p{L}*|ima|tudi|ampak|then|thus|hence|since|because|is|are|get|gives|so)$/iu;
 // Zapis se ne začne z operatorjem (razen predznaka) in se z njim ne konča: »+ 1 = 7« je konec daljšega izraza.
 const OPS_EDGE = /^[*/^·×÷:]|[+\-−–*/^·×÷:=]$/;
 // Neznanke, ki niso slovenski enočrkovni predlogi ali vezniki (»v«, »s«, »z«, »k«, »o«, »a«, »i«, »u«).
@@ -74,7 +75,9 @@ function runs(text, chars) {
     let varChain = false;
     if (!named && !SENT_END.test(lead)) {
       const w = wordBefore(t, start + lead.length);
-      const prev = lead && SENT_WORD.test(w) ? " " : t[start - 1];
+      // ura (»Ura je 23 + 2 = 1«, »Zdaj je 15:30 + 2«) je računanje po modulu ali čas, ne račun (pregled #1255)
+      const sentence = lead && SENT_WORD.test(w) && !/\d:\d\d/.test(core) && !TIME_WORD.test(wordBefore(t, t.lastIndexOf(w, start + lead.length)));
+      const prev = sentence ? " " : t[start - 1];
       if ((prev && /[\p{L}\p{N}_'’)\]}|]/u.test(prev)) || (w && (w.length === 1 || OP_WORD.test(w)))) {
         if (core.split("=").length < 3) continue;
         core = core.slice(core.indexOf("=") + 1).trim();
