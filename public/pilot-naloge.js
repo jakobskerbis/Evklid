@@ -7,6 +7,7 @@ import { t, locale, currentLang } from "./i18n-zasloni.js";
 import { SL_MONTH } from "./datum.js";
 import { icon, hydrateIcons } from "./icons.js";
 import { fitPilotTables } from "./pilot-tabele.js";
+import { quizFirst, cardOrder } from "./pilot-vrstni-red.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -164,14 +165,16 @@ function showNotice(what) {
   }
   dlg.dataset.what = what;
   const intro = what === "intro";
+  const first = intro && quizFirst(st);
+  dlg.dataset.first = first ? "1" : "";
   const head = { intro: ["sparkles", "pn.title"], survey: ["clipboard-check", "pn.surveyTitle"], quiz: ["target", "pn.quizTitle"] }[what];
   dlg.innerHTML = `<div class="is-box" role="document">
     <div class="is-head"><span class="pn-notice-ic">${icon(head[0])}</span><h2 id="pn-notice-title">${esc(t(head[1]))}</h2>
       <button type="button" class="ghost icon-only" data-pn-notice="x" aria-label="${esc(t("pn.later"))}" title="${esc(t("pn.later"))}">${icon("x")}</button></div>
-    ${intro ? `<p>${esc(t("pn.introText"))}</p><p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t("pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
+    ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t("pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
     <div class="pn-notice-actions">
       <button type="button" class="secondary" data-pn-notice="later">${esc(t("pn.later"))}</button>
-      <button type="button" class="primary" data-pn-notice="go">${esc(t(intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo"))}</button>
+      <button type="button" class="primary" data-pn-notice="go">${esc(t(first ? "pn.quizStart" : intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo"))}</button>
     </div>
   </div>`;
   dlg.showModal();
@@ -187,8 +190,10 @@ function closeNotice(dlg, go) {
   if (s) D.api(`/api/students/${s.id}/pilot/seen`, { method: "POST", body: { what } }).catch(() => {});
   if (go) {
     D.showView("pilot");
-    const to = { survey: "#pn-survey", quiz: "#pn-quiz" }[what];
-    if (to) setTimeout(() => $(to)?.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
+    // Prvi preizkus (pilot-vrstni-red.js): pomakni do gumba »Začni preizkus«, da je na telefonu viden pod navodilom.
+    const first = !!dlg.dataset.first;
+    const to = { survey: "#pn-survey", quiz: "#pn-quiz" }[what] || (first ? '#pn-quiz [data-pn="quiz-start"]' : null);
+    if (to) setTimeout(() => $(to)?.scrollIntoView({ block: first ? "center" : "start", behavior: "smooth" }), 50);
   }
 }
 
@@ -215,11 +220,7 @@ function render() {
       <p class="muted small">${esc(t(s.badge ? "pn.badgeOn" : "pn.badgeOff"))}</p>
       <p class="muted small">${esc(t(s.photo.allowed ? "pn.privacyPhoto" : "pn.privacy"))}</p>
     </div>
-    ${scanCard(s)}
-    ${featureCard(s)}
-    ${flagCard(s)}
-    ${surveyCard(s)}
-    ${quizCard(s)}`;
+    ${(quizFirst(s) ? [quizCard, scanCard, featureCard, flagCard, surveyCard] : [scanCard, featureCard, flagCard, surveyCard, quizCard]).map((card) => card(s, cardOrder(s))).join("\n    ")}`;
   hydrateIcons(box);
 }
 
@@ -234,7 +235,7 @@ export function whenText(iso, lang = currentLang()) {
 const head = (n, ic, title, text, done) =>
   `<div class="pn-head"><span class="pn-num${done ? " done" : ""}" aria-hidden="true">${done ? icon("check") : n}</span><div><h2>${esc(title)}</h2>${text ? `<p class="muted">${esc(text)}</p>` : ""}</div></div>`;
 
-function scanCard(s) {
+function scanCard(s, nums = cardOrder(s)) {
   const n = Object.keys(s.scans).length;
   const rows = CONDS.map((c) => {
     const r = s.scans[c];
@@ -247,10 +248,10 @@ function scanCard(s) {
       </span>
     </li>`;
   }).join("");
-  return `<section class="card pn-card">${head(1, "scan-line", `${t("pn.scanTitle")} (${n}/${CONDS.length})`, t("pn.scanText"), n >= CONDS.length)}<ul class="pn-list">${rows}</ul></section>`;
+  return `<section class="card pn-card">${head(nums.scan, "scan-line", `${t("pn.scanTitle")} (${n}/${CONDS.length})`, t("pn.scanText"), n >= CONDS.length)}<ul class="pn-list">${rows}</ul></section>`;
 }
 
-function featureCard(s) {
+function featureCard(s, nums = cardOrder(s)) {
   const list = features();
   const n = list.filter((f) => s.features[f]).length;
   const rows = list.map((f) => {
@@ -269,18 +270,18 @@ function featureCard(s) {
       ${open ? `<form class="pn-note-form" data-f="${f}"><label class="sr-only" for="pn-note-${f}">${esc(t("pn.note"))}</label><input id="pn-note-${f}" type="text" maxlength="300" placeholder="${esc(t("pn.featNotePh"))}"><button type="button" class="primary" data-pn="note-save" data-f="${f}">${esc(t("common.save"))}</button></form>` : ""}
     </li>`;
   }).join("");
-  return `<section class="card pn-card">${head(2, "box", `${t("pn.featTitle")} (${n}/${list.length})`, t("pn.featText"), n >= list.length)}<ul class="pn-list">${rows}</ul></section>`;
+  return `<section class="card pn-card">${head(nums.feature, "box", `${t("pn.featTitle")} (${n}/${list.length})`, t("pn.featText"), n >= list.length)}<ul class="pn-list">${rows}</ul></section>`;
 }
 
-function flagCard(s) {
-  return `<section class="card pn-card">${head(3, "flag", t("pn.flagTitle"), t("pn.flagText"), s.flag)}
+function flagCard(s, nums = cardOrder(s)) {
+  return `<section class="card pn-card">${head(nums.flag, "flag", t("pn.flagTitle"), t("pn.flagText"), s.flag)}
     <div class="pn-actions">
       <button type="button" class="secondary" data-pn="flag-show">${icon("flag")}<span>${esc(t("pn.flagShow"))}</span></button>
       ${s.flag ? "" : `<button type="button" class="primary" data-pn="flag-ok">${icon("check")}<span>${esc(t("pn.flagOk"))}</span></button>`}
     </div></section>`;
 }
 
-function surveyCard(s) {
+function surveyCard(s, nums = cardOrder(s)) {
   const date = whenText(s.surveyOpensAt);
   let body;
   if (s.survey) body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.surveyDone"))}</p>`;
@@ -297,14 +298,14 @@ function surveyCard(s) {
       ).join("")}</div></fieldset>
       <p class="pn-err" role="alert" hidden></p>
       <button type="button" class="primary" data-pn="survey">${esc(t("pn.send"))}</button>`;
-  return `<section class="card pn-card" id="pn-survey">${head(4, "clipboard-check", t("pn.surveyTitle"), s.survey || !s.surveyOpen ? "" : t("pn.surveyText"), s.survey)}${body}</section>`;
+  return `<section class="card pn-card" id="pn-survey">${head(nums.survey, "clipboard-check", t("pn.surveyTitle"), s.survey || !s.surveyOpen ? "" : t("pn.surveyText"), s.survey)}${body}</section>`;
 }
 
 // Preizkus znanja (N-10): 12 nalog iz sklopov kataloga mature MAT na začetku in čez 14 dni vzporedna oblika (druga
 // števila, ista snov). Brez ocene in brez povratne informacije pri
 // posamezni nalogi (meri, ne uči); na koncu število pravilnih. »Ne vem« je vedno na voljo. Po zadnji nalogi vprašanje
 // »Si pri kateri nalogi uporabil pomoč?« (Da / Ne); preizkus se konča (rezultat, XP) šele z odgovorom.
-function quizCard(s) {
+function quizCard(s, nums = cardOrder(s)) {
   const q = s.quiz || { pre: {}, post: {} };
   const both = q.pre.done && q.post.done;
   const ask = ["post", "pre"].find((p) => q[p].askHelp);
@@ -333,9 +334,10 @@ function quizCard(s) {
   else {
     const phase = q.pre.done ? "post" : "pre";
     const started = q[phase].started;
-    body = `<div class="pn-actions"><button type="button" class="primary" data-pn="quiz-start" data-phase="${phase}">${icon("target")}<span>${esc(t(started ? "pn.quizContinue" : phase === "post" ? "pn.quizPost" : "pn.quizStart"))}</span></button></div>`;
+    const firstNote = phase === "pre" && !started && quizFirst(s) ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : "";
+    body = `${firstNote}<div class="pn-actions"><button type="button" class="primary" data-pn="quiz-start" data-phase="${phase}">${icon("target")}<span>${esc(t(started ? "pn.quizContinue" : phase === "post" ? "pn.quizPost" : "pn.quizStart"))}</span></button></div>`;
   }
-  return `<section class="card pn-card" id="pn-quiz">${head(5, "target", t("pn.quizTitle"), both ? "" : t("pn.quizText"), both)}${body}</section>`;
+  return `<section class="card pn-card" id="pn-quiz">${head(nums.quiz, "target", t("pn.quizTitle"), both ? "" : t("pn.quizText"), both)}${body}</section>`;
 }
 
 async function quizSend(answer, skip = false) {
