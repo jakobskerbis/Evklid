@@ -272,6 +272,9 @@ export const PERMISSIONS_POLICY = [
 // ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
 // kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
 export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
+// Pot na istem gostitelju: ena poševnica, za njo ne »/« ne »\« (»//gostitelj« ali »/\gostitelj« bi bil drug gostitelj).
+// Ime »isLocalUrl« CodeQL (js/server-side-unvalidated-url-redirection) prepozna kot preverbo lokalnega naslova.
+const isLocalUrl = (u) => typeof u === "string" && /^\/(?![/\\])/.test(u);
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -326,7 +329,8 @@ export function createApp(store, opts = {}) {
   app.use((req, res, next) => {
     if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
     res.set("Cache-Control", "no-store");
-    res.redirect(303, `/${req.path.replace(/^[/\\]+/, "")}`); // ena poševnica: »//gostitelj« bi bil drug gostitelj
+    const cilj = `/${req.path.replace(/^[/\\]+/, "")}`; // ena poševnica: »//gostitelj« bi bil drug gostitelj
+    res.redirect(303, isLocalUrl(cilj) ? cilj : "/");
   });
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
