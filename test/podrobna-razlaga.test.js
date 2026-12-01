@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { buildSystemPrompt, systemBlocks } from "../server/prompt.js";
 import { normalizeSettings } from "../server/settings.js";
 import { cacheKey } from "../server/app.js";
@@ -33,6 +34,17 @@ test("shranjeni dolgi odgovori se ne vrnejo kratkemu načinu", () => {
   const t = "Kaj je množina snovi in kako jo izračunam?";
   const s = { subject: "KEM", educational_track: "SREDNJA_SOLA", curriculum_level: "1. letnik", solving_mode: "A" };
   assert.notEqual(cacheKey(t, { ...s, detailed: false }, "chat"), cacheKey(t, { ...s, detailed: true }, "chat"));
+});
+
+test("popravki poziva 1. 12. 2026: kratki odgovori s ključem »k1« se ne vrnejo, podrobna razlaga in lahki način obdržita ključ", () => {
+  const t = "Kaj je množina snovi in kako jo izračunam?";
+  const s = { subject: "KEM", track: "REGULAR", educational_track: "SREDNJA_SOLA", study_program: "", study_course: "", curriculum_level: "1. letnik", solving_mode: "A", personality_setting: "nevtralna", language: "sl" };
+  // Ključ, kot ga računa server/app.js cacheKey (z oznako po izbiri).
+  const prej = (...extra) => createHash("sha256").update([t.toLowerCase().replace(/\s+/g, " ").replace(/[\s.!?]+$/, "").trim(), s.subject, s.track, s.educational_track, s.study_program, s.study_course, s.curriculum_level, s.solving_mode, s.personality_setting, 0, ...extra].join("|")).digest("hex");
+  assert.notEqual(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k1"), "kratka: odgovor s »k1« se ne vrne");
+  assert.equal(cacheKey(t, { ...s, detailed: false }, "chat"), prej("k2"));
+  assert.equal(cacheKey(t, { ...s, detailed: true }, "chat"), prej(), "podrobna: ključ kot doslej");
+  assert.equal(cacheKey(t, { ...s, detailed: false }, "chat", true), prej("lite"), "lahki način: ključ kot doslej");
 });
 
 test("inštruktor stikalo preklopi iz klepeta, v obrazcu je stikalo", async () => {
