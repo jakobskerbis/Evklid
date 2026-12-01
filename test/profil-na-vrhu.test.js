@@ -46,7 +46,9 @@ test("po registraciji je zaslon profila na vrhu, »Za koga je profil?« in ime v
       const zamik = await p.evaluate(() => Math.round(scrollY + document.getElementById("view-auth").scrollTop));
       // Na iPadu in računalniku obrazec za registracijo pogosto drsenja ne potrebuje; tam test preveri le izid.
       if (n.w < 500) assert.ok(zamik > 100, `${n.ime}: obrazec je pomaknjen (${zamik} px), sicer test ne preveri ničesar`);
-      await f.locator('button[type="submit"]').click();
+      // Na računalniku oddaja s tipkovnico (Enter): po njej brskalnik fokus pokaže (:focus-visible), po kliku ne.
+      if (n.mobile) await f.locator('button[type="submit"]').click();
+      else await f.locator('button[type="submit"]').press("Enter");
       await p.waitForSelector("#child-form", { timeout: 30_000 });
       await p.waitForTimeout(400);
       const st = await p.evaluate(() => {
@@ -60,9 +62,11 @@ test("po registraciji je zaslon profila na vrhu, »Za koga je profil?« in ime v
           legenda: !!legenda && vidno(legenda),
           ime: vidno(document.querySelector('#child-form input[name="name"]')),
           fokus: document.activeElement?.name || document.activeElement?.tagName,
+          // Fokus je viden (tipkovnica): obroba, ko brskalnik pokaže fokus (pregled 1. 12.: na računalniku je ni bilo).
+          obroba: !document.activeElement?.matches(":focus-visible") || getComputedStyle(document.activeElement).outlineStyle !== "none",
         };
       });
-      assert.deepEqual(st, { vrh: 0, legenda: true, ime: true, fokus: "whose" }, n.ime);
+      assert.deepEqual(st, { vrh: 0, legenda: true, ime: true, fokus: "whose", obroba: true }, n.ime);
       assert.deepEqual(errors, [], n.ime);
       await ctx.close();
     }

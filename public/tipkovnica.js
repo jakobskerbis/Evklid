@@ -169,6 +169,7 @@ export function openKeyboard(field, { layer } = {}) {
 
 /** Skrij tipkovnico. blur: na telefonu polje izgubi fokus (kazalec izgine). */
 export function hideKeyboard({ blur = false } = {}) {
+  nehajSlediti?.();
   if (!S.open) return;
   S.open = false;
   clearTimers(); // držanje ⌫ / ← / → se ustavi
@@ -210,12 +211,43 @@ function lift(field, first) {
   const h = board.offsetHeight;
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
-  // Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti pogoj), polja od spodaj ne prekrije.
-  // Pogoj iz CSS, ne iz lege plošče: ob odpiranju je plošča še sredi animacije.
-  const ob = matchMedia(OB_STRANI).matches;
-  const bottom = (window.visualViewport?.height || innerHeight) - (ob ? 0 : h) - 8;
-  if (first && pokaziNalogo(field, r, bottom)) return;
+  const bottom = meja(h);
+  if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field);
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+}
+
+// Spodnji rob vidnega dela nad tipkovnico. Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti
+// pogoj), polja od spodaj ne prekrije. Pogoj iz CSS, ne iz lege plošče: ob odpiranju je plošča še sredi animacije.
+function meja(h = board.offsetHeight) {
+  const ob = matchMedia(OB_STRANI).matches;
+  return (window.visualViewport?.height || innerHeight) - (ob ? 0 : h) - 8;
+}
+
+// Besedilo naloge lahko zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje, počasna povezava): polje bi
+// zdrsnilo pod tipkovnico (pregled profila B 1. 12.: 4 od 10 pri pisavah z zamikom 1,5 s). Zato do 10 s ob vsaki
+// spremembi velikosti kartice postavitev ponovimo, dokler je tipkovnica odprta za to polje in se učenec ni sam pomaknil.
+let nehajSlediti = null;
+function slediNalogi(field) {
+  nehajSlediti?.();
+  const card = field.closest(".card.task");
+  if (!card || typeof ResizeObserver !== "function") return;
+  const rocno = () => konec();
+  const ro = new ResizeObserver(() => {
+    if (!S.open || S.field !== field || !field.isConnected) return konec();
+    pokaziNalogo(field, field.getBoundingClientRect(), meja());
+  });
+  const cas = setTimeout(() => konec(), 10000);
+  function konec() {
+    ro.disconnect();
+    clearTimeout(cas);
+    removeEventListener("wheel", rocno, true);
+    removeEventListener("touchmove", rocno, true);
+    if (nehajSlediti === konec) nehajSlediti = null;
+  }
+  addEventListener("wheel", rocno, { capture: true, passive: true });
+  addEventListener("touchmove", rocno, { capture: true, passive: true });
+  ro.observe(card);
+  nehajSlediti = konec;
 }
 
 // Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu

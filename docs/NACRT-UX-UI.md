@@ -78,6 +78,9 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-112 | P2, po pilotu | Besedila | Trije podobni »testi«: Test predznanja, Preizkus znanja, Preskoči s preizkusom znanja | pregled pilota 1. 12. | Učna pot | – | En izraz za en pojem |
 | UX-113 | P3, po pilotu | Glava | Učencu je prikazan strošek »0,00 €« | pregled pilota 1. 12. | glava, profil učenca | – | Strošek vidi samo skrbnik |
 | UX-114 | P3 | Ležeči telefon | Nastavitve so ležeče ~11 vidnih višin (pogled ~186 px pod glavo in pasicami); merilo dimnega testa šteje v pokončnih zaslonih | pregled profila B 1. 12. | 844 × 390, Nastavitve | – | Glava in pasice ležeče nižje ali Nastavitve v dveh stolpcih |
+| UX-115 | P2 | Račun, pilot | Obvestilo »Koda vabila je shranjena …« 4 s prekrije vprašanje »Za koga je profil?« (zaslon je zdaj na vrhu) | pregled profila B 1. 12. | 360 × 740, vabilo → registracija | – | Obvestilo ne prekrije prvega kontrolnika |
+| UX-116 | P3 | Ležeči telefon | Razkriti namigi segajo pod tipkovnico ob strani | pregled profila B 1. 12. | 844 × 390, naloga, Namig | – | Namig levo od tipkovnice |
+| UX-117 | P2 | Jeziki | Zaslon »Ustvari profil« je v drugih jezikih večinoma slovenski (nizi v `childForm` brez ključev) | pregled profila B 1. 12. | en, de, hr, it, hu | – | Ključi v živih jezikih (besedilo soglasja odobri j) |
 
 ### axe-core (PR 3)
 

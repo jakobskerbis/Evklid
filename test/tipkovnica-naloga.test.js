@@ -153,3 +153,26 @@ for (const [ime, viewport, isMobile] of [
       "Izračunaj 3 + 4.",
     );
   });
+
+// Pregled profila B 1. 12. (prehod 3): besedilo naloge zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje na
+// počasni povezavi); polje, postavljeno tik nad tipkovnico, je zdrsnilo podnjo in tam ostalo (4 od 10 pri 360 × 740).
+test("telefon 360 × 740: besedilo naloge zraste po odprtju tipkovnice, polje ostane nad njo", opts, async () => {
+  await odpri(
+    async (p) => {
+      await p.evaluate(() => {
+        const tx = document.querySelector("#view-topic .card.task .task-text");
+        tx.textContent += " Nato zapiši še vse vmesne korake in rezultat preveri s preizkusom. ".repeat(3);
+      });
+      await p.waitForTimeout(400);
+      const m = await p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect().top;
+        const polje = document.querySelector("#answer").getBoundingClientRect();
+        return { tk: Math.round(tk), polje: [Math.round(polje.top), Math.round(polje.bottom)] };
+      });
+      assert.ok(m.polje[0] >= 0 && m.polje[1] <= m.tk, `polje je po rasti besedila nad tipkovnico: ${JSON.stringify(m)}`);
+    },
+    { width: 360, height: 740 },
+    0,
+    "Izračunaj 3 + 4.",
+  );
+});
