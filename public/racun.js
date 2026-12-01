@@ -543,8 +543,9 @@ function guestLoginForm() {
     </details>`;
 }
 
-function bindGuestForms(after) {
-  $("#upgrade-form")?.addEventListener("submit", async (e) => {
+// root: pogled, v katerega sta obrazca pravkar izrisana (#view-account ali #view-auth), ne prvi z istim id v dokumentu.
+function bindGuestForms(after, root) {
+  $("#upgrade-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -564,14 +565,14 @@ function bindGuestForms(after) {
         errorBox(f).append(" ", t("guest.parentHint"), " ", Object.assign(document.createElement("a"), { href: "/starsi.html?prosnja=1", target: "_blank", textContent: t("guest.parentLink") }));
       }
       if (err.data?.exists) {
-        const login = $("#guest-login-form");
+        const login = $("#guest-login-form", root);
         login.closest("details").open = true;
         login.email.value = f.email.value;
         login.password.focus();
       }
     }
   });
-  $("#guest-login-form")?.addEventListener("submit", async (e) => {
+  $("#guest-login-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -609,7 +610,7 @@ function renderGuestAccount(view, acc) {
   bindGuestForms(async () => {
     setStatus(await api("/api/account/status"));
     if (await route()) await onReadyCb?.({ keepView: true });
-  });
+  }, view);
   $("#delete-account").addEventListener("click", async () => {
     if (!confirm(t("guest.deleteConfirm"))) return;
     try {
@@ -749,7 +750,7 @@ function renderGuestOff() {
     <h1>${esc(t("guest.upgradeTitle"))}</h1>
     <p class="muted">${esc(t("guest.off"))}</p>
     <div class="card">${upgradeForm()}${guestLoginForm()}</div>`);
-  bindGuestForms(continueFlow);
+  bindGuestForms(continueFlow, $("#view-auth"));
 }
 
 // Politika zasebnosti se je spremenila po registraciji: pasica v zavihku Račun, dokler je imetnik ne skrije z geslom

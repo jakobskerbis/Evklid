@@ -51,6 +51,8 @@ const PUBLIC_API = /^\/api\/(topic|lesson|paths|programs|references|formulas|tex
 // Lekcija za učenca (osebna: test predznanja, paket) se ne shrani; ob ogledu shranimo javno kopijo iste lekcije
 // (/api/lesson?id=, brez učenčevih polj), da se obiskana lekcija bere tudi brez povezave (public/textbook.js).
 const STUDENT_LESSON = /^\/api\/students\/\d+\/lesson$/;
+// Polja obrazcev z geslom ali osebnimi podatki: enako kot server/app.js POLJA_OBRAZCA (fetch spodaj).
+const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 async function storePublicLesson(id) {
   const cache = await caches.open(API);
   const url = `${self.location.origin}/api/lesson?id=${encodeURIComponent(id)}`;
@@ -407,6 +409,13 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Obrazec z geslom ali podatki profila, ki ga je star odjemalec oddal sam (GET na stran): kot strežnik (server/app.js
+  // POLJA_OBRAZCA) takoj na isto pot brez poizvedbe. Sicer bi vstopno stran postregli iz kopije na tem naslovu (naslovna
+  // vrstica, Referer klicev API, precache).
+  if (req.mode === "navigate" && !url.pathname.startsWith("/api/") && [...url.searchParams.keys()].some((k) => POLJA_OBRAZCA.test(k))) {
+    e.respondWith(Response.redirect(url.origin + url.pathname, 303));
+    return;
+  }
   if (url.pathname === "/sw.js" || url.pathname.startsWith("/healthz")) return;
   // Vnaprej izdelan PDF učbenika (server/ucbenik-pdf.js): velik prenos z delnimi zahtevki (Range), ki ga brskalnik
   // opravi sam (predpomnilnik HTTP z ETag); kopija v predpomnilniku aplikacije bi le podvojila prostor.

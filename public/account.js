@@ -344,14 +344,15 @@ export function endPrerenderedLanding() {
   document.documentElement.removeAttribute("data-pristajalna");
 }
 
-// Ob koncu načina »auth« (prijava, registracija, prvi profil) #view-auth izpraznimo: v skritem pogledu ne ostane obrazec z
-// vpisanimi podatki in ne id-ji (#child-form …), ki jih ima tudi zavihek Račun. Vsak zaslon računa se izriše na novo (shell).
+// Ob koncu načina »auth« (prijava, registracija, prvi profil) #view-auth izpraznimo, ob vstopu vanj pa zavihek Račun: v
+// skritem pogledu ne ostane obrazec z vpisanimi podatki in ne id-ji (#child-form, #upgrade-form …), ki jih imata oba.
+// Vsak zaslon računa (shell) in zavihek Račun (renderAccount ob odprtju) se izrišeta na novo.
 function authMode(on) {
   endPrerenderedLanding();
   document.body.classList.toggle("auth-mode", on);
   $("#view-auth").hidden = !on;
   if (on) document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-auth"));
-  else $("#view-auth").replaceChildren();
+  (on ? $("#view-account") : $("#view-auth"))?.replaceChildren();
 }
 
 const errorBox = (form) => $(".form-error", form);
@@ -887,6 +888,12 @@ function renderAskParent(minAge) {
   };
   const mail = () => (location.href = `mailto:?subject=${encodeURIComponent("Evklid – prosim za dovoljenje")}&body=${encodeURIComponent(`${text()}\n${link()}`)}`);
   f.name.addEventListener("input", () => (f.link.value = link()));
+  // Obrazec nima gumba za oddajo, odda pa ga tipka »Naprej« Evklidove tipkovnice (public/tipkovnica.js requestSubmit):
+  // enako kot »Pošlji staršu«, nikoli kot brskalniška oddaja.
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    f.querySelector('[data-act="send"]').click();
+  });
   // Evklid pošlje staršu e-pošto s povezavo (naslova ne shrani); otrok ne potrebuje svoje e-pošte.
   f.querySelector('[data-act="send"]').addEventListener("click", async (e) => {
     const btn = e.currentTarget;
@@ -1315,6 +1322,8 @@ function bindChildForm(after, root = $("#view-auth")) {
   f.school_system.addEventListener("change", () => picker.setSystem(f.school_system.value));
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
+    // Kot renderLogin: drugi dotik (ali »Naprej« tipkovnice) med čakanjem ne ustvari še enega profila.
+    if (f.querySelector('button[type="submit"]')?.disabled) return;
     if (!picker.complete()) return showError(f, new Error("Izberi šolo in letnik do konca."));
     const profilePw = f.profile_password?.value;
     if (f.profile_password && profilePw.length < PROFILE_PW_MIN) return showError(f, new Error(t("lock.short")));
@@ -1323,6 +1332,7 @@ function bindChildForm(after, root = $("#view-auth")) {
       if (el.value.length < PROFILE_PW_MIN) return showError(f, new Error(t("lock.short")));
       otherPasswords[el.dataset.other] = el.value;
     }
+    busy(f, true);
     try {
       const s = await api("/api/students", {
         method: "POST",
@@ -1332,6 +1342,7 @@ function bindChildForm(after, root = $("#view-auth")) {
       store.set("evklid_invite_name", null);
       await after(s);
     } catch (err) {
+      busy(f, false);
       // Profil za otroka ali drugi profil pred potrditvijo e-naslova (#747): zaslon za potrditev.
       if (err.data?.verify && status?.logged_in && !status.parent?.verified) return renderVerify(!isSelf());
       showError(f, err);
