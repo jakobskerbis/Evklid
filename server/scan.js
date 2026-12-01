@@ -32,7 +32,10 @@ const periodicClaim = (sol) => (sol?.solutions || []).some((s) => /(?<![A-Za-z])
 // »0,5*sqrt(2)«, »1,5π«), dobi za oba motorja decimalno piko, kadar ga razčlenjevalnik lokalnega preverjanja (parse(prep(…)),
 // kot fnOf v public/scan/verify.js) s piko prebere kot izraz brez neznank; null, če niz ni tak. Z neznanko (»0,5+2k«,
 // »1,5 cm«, »1,5x«) ostane dvoumen: pri periodičnih rešitvah s piko (»0.17+2k«) koda že zdaj ne sodi zanesljivo.
-const brezPredpone = (x) => String(x).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "").trim(); // »x = 2«, »x_1 = 2« → »2«
+// Predpona »x =«, »x_1 =«, »x_{1,2} =«, »x_1,2 =«; indeks z vejico (skupina 1) napove dve rešitvi v istem nizu.
+const PREDPONA = /^\s*[a-zA-Z](?:_\{?\d+(,\d+)?\}?)?\s*=(?!=)/;
+const brezPredpone = (x) => String(x).replace(PREDPONA, "").trim(); // »x = 2«, »x_{1,2} = ±2« → »2«, »±2«
+const dveResitvi = (x) => Boolean(PREDPONA.exec(String(x))?.[1]);
 function decimalnaPika(s) {
   const t = prep(s); // »1.234,5« → »1234,5«
   // ena vejica, na vrhnji ravni, med števkama in brez drugega števila tik ob tem (»1,5.2«, »1,5 2«)
@@ -78,10 +81,13 @@ export async function verifyAiFull(text, sol, opts = {}) {
     if (gole.some((g, i) => !pike[i] && dvoumnaVejica(g))) return neSodi();
     if (pike.some(Boolean)) {
       const r = await presodi(text, { ...sol, solutions: gole.map((g, i) => pike[i] ?? g) }, opts);
-      if (r.status !== "wrong") return r;
-      // »Napačno« samo z dokazom: »1,5« je lahko tudi seznam 1 in 5 ((x−1)(x−5)=0). Ostane, če je napačno tudi to branje.
+      // »x_{1,2} = 1,5«: indeks napove dve rešitvi, zato je »1,5« lahko dvojna rešitev 1,5 ali rešitvi 1 in 5 (krog 2).
+      const dvojno = sol.solutions.some((s, i) => pike[i] && dveResitvi(s));
+      if (r.status !== "wrong" && !dvojno) return r;
+      // »Napačno« samo z dokazom: »1,5« je lahko tudi seznam 1 in 5 ((x−1)(x−5)=0). Ostane, če je napačno tudi to branje;
+      // pri »x_{1,2} = 1,5« enako velja tudi »Preverjeno« ali »Numerično« le, če ga da tudi branje kot seznam.
       const seznam = await presodi(text, { ...sol, solutions: gole.flatMap((g, i) => (pike[i] ? g.split(",") : [g])) }, opts);
-      return seznam.status === "wrong" ? r : { verified: false, reason: "unknown", status: "unverified" };
+      return seznam.status === r.status ? r : { verified: false, reason: "unknown", status: "unverified" };
     }
   }
   const r = await presodi(text, sol, opts);
@@ -91,7 +97,8 @@ export async function verifyAiFull(text, sol, opts = {}) {
     const v = neznanke(sol.value);
     const tuje = [...neznanke(text)].filter((x) => /^[A-Za-z]$/.test(x) && !v.has(x)).join("");
     // beseda: vsaj dve taki črki, ločeni s presledkom od števil ali drugih besed, ne ob računski operaciji. Ime funkcije
-    // (»Abs(-3)«, »ceiling(2.1)«: SymPy ga razume) in zmnožek neznank (»2ab - 2ab«, »ab - ab«) nista beseda.
+    // (»Abs(-3)«, »ceiling(2.1)«: SymPy ga razume) in zmnožek neznank (»2ab - 2ab«, »ab - ab«) nista beseda. Oklepaj za
+    // presledkom besede ne izključi: »15 % od (240)« = 36 bi sicer dobil lažno »Napačno«; »Abs (-3)« ostane brez sodbe.
     const beseda = new RegExp(`(?<![-+*/^=(·×]\\s*)(?<!\\S)[${tuje}]{2,}(?!\\S)(?!\\s*[-+*/^=)·×])`);
     if (tuje && beseda.test(String(text))) return neSodi();
   }

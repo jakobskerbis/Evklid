@@ -513,6 +513,40 @@ test("AUDIT-106: seznam v enem nizu, kjer vejica ne more biti decimalna, ostane,
   }
 });
 
+test("AUDIT-106: predpona z indeksom »x_{1,2} =« (pregled, krog 2)", async () => {
+  for (const { ime, cas } of await nacini106()) {
+    // »x_{1,2} = 1,5«: indeks napove dve rešitvi, »1,5« je dvojna rešitev 1,5 ali rešitvi 1 in 5. Branji se ne ujemata:
+    // koda ne sodi, ne »Preverjeno« (dvojna ničla 1,5 ali 2x = 3) ne »Napačno« ((x−1)(x−5) = 0)
+    for (const [t, s] of [["4x^2-12x+9=0", "x_{1,2} = 1,5"], ["2x=3", "x_{1,2} = 1,5"], ["(x-1)*(x-5)=0", "x_{1,2} = 1,5"], ["x^2-6x+5=0", "x_1,2 = 1,5"], ["x^2-5x+6=0", "x_{1,2} = 2,3"], ["x^2=2.25", "x_{1,2} = ±1,5"]]) {
+      const r = await verifyAiFull(t, enacba106([s]), { cas });
+      assert.equal(r.status, "unverified", `${t} »${s}« (${ime})`);
+      assert.equal(r.verified, false);
+    }
+    // napačno v obeh branjih (1,5 ni rešitev; 1 in 5 nista rešitvi ali nista vse): ostane »Napačno«
+    for (const t of ["x^2=4", "(x-1)*(x-5)*(x-7)=0"]) assert.equal((await verifyAiFull(t, enacba106(["x_{1,2} = 1,5"]), { cas })).status, "wrong", `${t} (${ime})`);
+  }
+  if (!(await casAvailable())) return; // brez SymPy lokalno preverjanje »±« in seznama v enem nizu ne prebere (»unverified«)
+  // vejica v indeksu ni decimalna vejica in ne ločilo rešitev: odloča vrednost za »=«, kot pred AUDIT-106
+  const primeri = [
+    ["x^2=4", "x_{1,2} = ±2", "verified"],
+    ["x^2=4", "x_{1,2}=±2", "verified"],
+    ["x^2=9", "x_{1,2} = ±2", "wrong"],
+    ["x^2-x-6=0", "x_{1,2} = 3, -2", "verified"],
+    ["x^2-x-6=0", "x_{1,2} = 3, -5", "wrong"],
+    ["x^2-x-6=0", "x_{1,2} = 3; -2", "verified"],
+    ["x^2-x-6=0", "x_{1,2} = 3; -5", "wrong"],
+    ["x^2=2", "x_{1,2} = ±sqrt(2)", "verified"],
+    ["x^2=3", "x_{1,2} = ±sqrt(2)", "wrong"],
+    ["x^2=4", "x_1,2 = ±2", "verified"], // prej lažno »x_1 ni rešitev«
+    ["x^2=9", "x_1,2 = ±2", "wrong"],
+  ];
+  for (const [t, s, st] of primeri) {
+    const r = await verifyAiFull(t, enacba106([s]));
+    assert.equal(r.status, st, `${t} »${s}«`);
+    if (st === "wrong") assert.match(r.cas, / ni rešitev$/, `${t} »${s}«`);
+  }
+});
+
 test("AUDIT-106: izraz z eno decimalno vejico (»1,5·10^3«, »0,5*sqrt(2)«, »1,5π«) se bere kot z decimalno piko", async () => {
   // pravilni: enak izid kot isti zapis z decimalno piko (lokalno preverjanje vejico med števkama bere kot decimalno)
   const prav = [
@@ -662,6 +696,9 @@ test("AUDIT-106: račun z besedo, ki je koda ne razume (»15 % od 240«), ni »N
     // »od« razčlenjevalnika bereta kot zmnožek neznank o·d: besedila koda ni prebrala kot račun
     for (const t of ["15 % od 240", "15 % of 240", "15 % von 240"]) for (const v of ["36", "37"]) assert.equal(await s(t, v), "unverified", `${t} = ${v} (${ime})`);
     assert.equal(await s("3 krat 4", "12"), "unverified", ime);
+    // beseda pred oklepajem ostane beseda: pravilen rezultat ni »Napačno« (pregled, krog 2: »Abs (-3)« s presledkom
+    // zato ostane brez sodbe, ne da bi »od (240)« dobil lažno »Napačno«)
+    for (const [t, v] of [["15 % od (240)", "36"], ["15 % of (240)", "36"], ["3 krat (4)", "12"], ["koren iz (16)", "4"]]) assert.notEqual(await s(t, v), "wrong", `${t} = ${v} (${ime})`);
     // račun, ki ga koda prebere, se preveri kot prej
     assert.equal(await s("15% * 240", "36"), "verified", ime);
     assert.equal(await s("15% * 240", "37"), "wrong", ime);
