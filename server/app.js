@@ -267,6 +267,9 @@ export const PERMISSIONS_POLICY = [
   "browsing-topics=()",
   "xr-spatial-tracking=()",
 ].join(", ");
+// Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
+// (other_pw_<id>), letnica rojstva profila (vedno v #child-form) in datum rojstva. Ne »geslo« (server/gate.js /?geslo=).
+const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date))$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -316,6 +319,13 @@ export function createApp(store, opts = {}) {
     // (server/accounts/index.js; brez računov vmesnik takoj za mountAccounts spodaj).
     if (/^\/api(\/|$)/i.test(pot) && (absolutna || !/^\/api(\/|$)/.test(pot) || /.\/$/.test(pot) || pot.includes("//"))) req.nekanonicnaApi = true;
     next();
+  });
+  // Obrazec z geslom ali podatki profila (public/account.js, public/racun.js), ki ga je brskalnik oddal sam (GET, brez
+  // poslušalca; star predpomnjen odjemalec): na isto pot brez poizvedbe, preden kar koli drugega vidi zahtevo, in brez zapisa.
+  app.use((req, res, next) => {
+    if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
+    res.set("Cache-Control", "no-store");
+    res.redirect(303, `/${req.path.replace(/^[/\\]+/, "")}`); // ena poševnica: »//gostitelj« bi bil drug gostitelj
   });
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
