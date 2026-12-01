@@ -1,6 +1,8 @@
 // »Uči se« v brskalniku (j, 1. 12. 2026): dokler sta Laboratorij in 3D svet zamrznjena, se gumb »Uči se« vedno odpre na
 // Učbeniku, ne na zadnjem zavihku (public/uci-se.js UCI_ODPRI_UCBENIK). Telefon (390×844) in računalnik (1440):
 // Uči se → Laboratorij → drug pogled → Uči se je Učbenik; Laboratorij ostane dosegljiv z zavihkom; po osvežitvi enako.
+// Vrstica »Uči se« v Vodiču po aplikaciji tudi odpre Učbenik. Osvežitev, ko je izbran Laboratorij: posnetek zadnjega
+// zaslona (evklid.zadnji-posnetek, public/zacetek.js) ne pokaže Laboratorija, ki bi nato preskočil na Učbenik.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -49,6 +51,20 @@ for (const [ime, viewport] of [
           pogled: !document.getElementById("view-uci").hidden,
         }));
       const naUcbeniku = { izbran: "textbook", vidni: ["textbook"], pogled: true };
+      // Zapis posnetka kot ob odhodu s strani (pagehide → saveSnapshot): kateri zavihek »Uči se« je v njem izbran.
+      const posnetek = () =>
+        p.evaluate(async () => {
+          window.dispatchEvent(new Event("pagehide"));
+          let shot = null;
+          for (let i = 0; i < 50; i++) {
+            await new Promise((r) => setTimeout(r, 40));
+            shot = JSON.parse(localStorage.getItem("evklid.zadnji-posnetek") || "null");
+            if (shot) break;
+          }
+          if (!shot) return null;
+          const d = new DOMParser().parseFromString(`<div>${shot.h}</div>`, "text/html");
+          return { v: shot.v, izbran: d.querySelector('[data-uci-tab][aria-selected="true"]')?.dataset.uciTab };
+        });
 
       await odpri();
       await tab("uci");
@@ -66,7 +82,25 @@ for (const [ime, viewport] of [
       await tab("path");
       await tab("uci");
       assert.deepEqual(await zavihek(), naUcbeniku, "tudi po 3D svetu");
-      // Osvežena stran z zadnjim zavihkom Laboratorij na napravi: Učbenik.
+      // Vodič po aplikaciji (Nastavitve): vrstica »Uči se« odpre Učbenik, ne zadnjega zavihka.
+      await p.locator('[data-uci-tab="lab"]').click();
+      await p.waitForSelector("#view-lab:not([hidden])");
+      await p.evaluate(() => window.evklid.showView("settings"));
+      await p.locator('details[data-skupina="pomoc"] > summary').click(); // skupina Pomoč
+      await p.locator("#guide-open").click();
+      await p.locator('#guide-list [data-guide-view="uci"]').click();
+      assert.deepEqual(await zavihek(), naUcbeniku, "Vodič po aplikaciji → Uči se");
+      // Posnetek zadnjega zaslona: na Učbeniku se zapiše, na Laboratoriju ga ni (sicer bi se ob osvežitvi za trenutek pokazal).
+      assert.deepEqual(await posnetek(), { v: "uci", izbran: "textbook" });
+      await p.locator('[data-uci-tab="lab"]').click();
+      await p.waitForSelector("#view-lab:not([hidden])");
+      assert.equal(await posnetek(), null, "posnetek Laboratorija se ne zapiše");
+      // Osvežena stran, ko je izbran Laboratorij: zadnji zaslon »Uči se« se odpre na Učbeniku.
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("evklid.zadnji-zaslon")).v), "uci");
+      await p.goto(base + "/");
+      await p.waitForSelector("#view-uci:not([hidden]) #view-textbook:not([hidden])", { timeout: 60000 });
+      assert.deepEqual(await zavihek(), naUcbeniku, "osvežitev na Laboratoriju");
+      // Osvežena stran z zadnjim zavihkom Laboratorij na napravi (z Učne poti): Učbenik.
       await p.locator('[data-uci-tab="lab"]').click();
       await p.waitForSelector("#view-lab:not([hidden])");
       await tab("path");

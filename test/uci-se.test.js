@@ -112,8 +112,16 @@ test("old routes land on the right tab: showView, ?pogled=, the tutor's open_win
   const app = read("public/app.js");
   // showView("textbook" | "lab" | "3d") izbere zavihek in pokaže »Uči se«.
   assert.match(app, /if \(UCI_TABS\.includes\(name\)\) \{\s*setUciTab\(name\);\s*name = "uci";/);
-  // Gumb »Uči se« zgoraj ali spodaj iz drugega pogleda: najprej odpriUci (Učbenik med zamrznitvijo), nato showView.
-  assert.match(app, /if \(t\.dataset\.view === "uci" && currentView !== "uci"\) odpriUci\(\);[^\n]*\n\s*showView\(t\.dataset\.view\);/);
+  // »Uči se« kot celota iz drugega pogleda (gumb zgoraj ali spodaj, vrstica v Vodiču po aplikaciji, zavihek, povlečen
+  // v novo okno): najprej odpriUci (Učbenik med zamrznitvijo), nato showView ali okno.
+  assert.match(app, /function uciKotCelota\(view\) \{\s*if \(view === "uci" && currentView !== "uci" && !isFloating\("uci"\)\) odpriUci\(\);/);
+  assert.match(app, /uciKotCelota\(t\.dataset\.view\);\s*showView\(t\.dataset\.view\);/);
+  assert.match(app, /uciKotCelota\(row\.dataset\.guideView\);\s*showView\(row\.dataset\.guideView\);/);
+  assert.match(app, /fromTab: uciKotCelota,/);
+  assert.match(read("public/okna.js"), /ctx\.fromTab\?\.\(name\);[^\n]*\n\s*openWindow\(name, dropAt/);
+  // Posnetek zadnjega zaslona ne pokaže zavihka, ki se ob odprtju ne bo odprl (osvežitev na Laboratoriju).
+  assert.match(app, /const shotWrongTab = \(\) => UCI_ODPRI_UCBENIK && currentView === "uci" && uciTab\(\) !== "textbook";/);
+  assert.match(app, /if \(shotWrongTab\(\)\) return localStorageRemove\(ZACETEK\.POSNETEK\);/);
   assert.match(app, /const START_VIEW = \["chat", "graph", "uci", \.\.\.UCI_TABS\]/);
   assert.match(app, /async function openFromTutor[\s\S]{0,200}if \(UCI_TABS\.includes\(view\)\)/);
   assert.match(app, /currentView === "uci" && uciBack\(/);
