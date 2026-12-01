@@ -281,3 +281,59 @@ test("telefon 390 × 844: rast kartice po pomiku aplikacije navzdol pogleda ne v
     assert.ok(po >= pred - 1, `pogled ostane (ali se dvigne), ne gre nazaj navzgor: pred ${pred}, po ${po}`);
   }, { width: 390, height: 844 }, 600);
 });
+
+// Pregled #1243 (prehod 2, 1. 12.): ležeče se tipkovnica v vaji odpre sama, medtem ko nextPractice še gladko pomika
+// do naloge (scrollIntoView »smooth«). Ko tipkovnica stopi ob stran, se vsebina zoži in cilj gladkega pomika ne velja
+// več; če pokaziNalogo ne pomakne ničesar (d = 0), gladki pomik teče naprej in kartica ostane pod zaslonom.
+test("telefon 844 × 390 ležeče: naloga v vaji, tipkovnica se odpre sama, polje je na zaslonu", opts, async () => {
+  const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const ctx = await chromium.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, locale: "sl-SI", serviceWorkers: "block" });
+  try {
+    const p = await ctx.newPage();
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.goto(base + "/healthz");
+    const id = await p.evaluate(() =>
+      fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Maja", settings: { interests: [], educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik", subject: "MAT" } }) })
+        .then((r) => r.json())
+        .then((s) => s.id),
+    );
+    await p.evaluate((id) => (localStorage.setItem("studentId", String(id)), localStorage.setItem("evklid.tour", "1")), id);
+    // Brez testa predznanja (naravnost v vajo, nextPractice) in s kratko nalogo s poljem.
+    await p.route(/\/pretest$/, (route) => route.fulfill({ json: { skip: true } }));
+    await p.route(/\/practice\/next$/, async (route) => {
+      const res = await route.fetch();
+      const body = await res.json().catch(() => null);
+      if (!body?.task) return route.fulfill({ response: res });
+      const { options, optionsTex, correctIndex, figure, ...task } = body.task;
+      await route.fulfill({ response: res, json: { ...body, task: { ...task, answerType: "number", text: "Izračunaj 3 + 4." } } });
+    });
+    await p.goto(base + "/");
+    await p.waitForFunction(() => window.evklid && window.evklid.showView, null, { timeout: 60000 });
+    await p.waitForSelector("#view-path #xp-card .hero button.primary", { timeout: 60000 });
+    await p.click("#xp-card .hero button.primary");
+    await p.waitForSelector("#view-topic .topic-head, #view-topic #practice .task");
+    for (let i = 0; i < 8 && !(await p.locator("#answer").count()); i++) {
+      for (const s of ["#pt-practice", "#t-practice", "#ex-next", "#p-skip"])
+        if (await p.locator(s).isVisible()) {
+          await p.click(s, { timeout: 4000 });
+          break;
+        }
+      await p.waitForTimeout(500);
+    }
+    await p.waitForSelector(".tk:not([hidden])", { timeout: 15000 });
+    await p.waitForTimeout(1500); // gladki pomik aplikacije bi se do zdaj končal
+    const m = await p.evaluate(() => {
+      const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect();
+      const polje = document.querySelector("#answer").getBoundingClientRect();
+      return { tkLevo: Math.round(tk.left), polje: [Math.round(polje.top), Math.round(polje.bottom), Math.round(polje.right)], visina: innerHeight };
+    });
+    assert.ok(m.polje[0] >= 0 && m.polje[1] <= m.visina && m.polje[2] <= m.tkLevo + 1, `polje je na zaslonu levo od tipkovnice: ${JSON.stringify(m)}`);
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+    server.close();
+  }
+});

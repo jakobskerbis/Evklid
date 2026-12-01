@@ -302,7 +302,10 @@ function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
     d = spodaj > 0 ? Math.max(spodaj, vrh) : vrh < 0 ? Math.max(vrh, spodaj) : 0;
   }
   if (samoNavzdol) d = Math.max(0, d);
-  if (Math.abs(d) >= 1) (sc || window).scrollBy({ top: d, behavior: "instant" });
+  // Ob prvi postavitvi se pomakne vedno, tudi za 0: takojšen pomik ustavi gladki pomik aplikacije (nextPractice
+  // scrollIntoView »smooth«), ki bi sicer tekel naprej proti cilju, izračunanemu pred tipkovnico (pregled #1243:
+  // ležeče 844 × 390 je kartica ostala pod zaslonom, [878, 1184]).
+  if (Math.abs(d) >= 1 || !samoNavzdol) (sc || window).scrollBy({ top: Math.abs(d) >= 1 ? d : 0, behavior: "instant" });
   return true;
 }
 
