@@ -409,9 +409,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Obrazec z geslom ali podatki profila, ki ga je star odjemalec oddal sam (GET na stran): kot strežnik (server/app.js
-  // POLJA_OBRAZCA) takoj na isto pot brez poizvedbe. Sicer bi vstopno stran postregli iz kopije na tem naslovu (naslovna
-  // vrstica, Referer klicev API, precache).
+  // Navigacija s polji obrazcev računa (seznam kot server/app.js POLJA_OBRAZCA): na isto pot brez poizvedbe, preden jo
+  // obdela kar koli spodaj.
   if (req.mode === "navigate" && !url.pathname.startsWith("/api/") && [...url.searchParams.keys()].some((k) => POLJA_OBRAZCA.test(k))) {
     e.respondWith(Response.redirect(url.origin + url.pathname, 303));
     return;

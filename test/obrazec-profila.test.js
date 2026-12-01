@@ -254,7 +254,7 @@ test("telefon: »Vprašaj starše« oddan s tipko »Naprej« (requestSubmit) po�
         if (r.isNavigationRequest()) nav.push(`${r.method()} ${r.url()}`);
         if (r.method() === "POST" && new URL(r.url()).pathname === "/api/auth/ask-parent") posti.push(r.url());
       });
-      await registriraj(p, base, "miha@primer.si", "2016-03-03");
+      await registriraj(p, base, "miha@primer.si", `${new Date().getFullYear() - 10}-03-03`); // 9 ali 10 let, vsako leto
       const f = p.locator("#ask-parent");
       await f.waitFor({ timeout: 30_000 });
       const prej = nav.length;
@@ -274,7 +274,7 @@ test("telefon: »Vprašaj starše« oddan s tipko »Naprej« (requestSubmit) po�
   });
 });
 
-test("service worker: navigacija na stran s polji obrazca v poizvedbi gre na isto pot brez poizvedbe, skrivnost ne pride nikamor", PRAVILA, async () => {
+test("service worker: navigacija s polji obrazca gre na isto pot brez poizvedbe", PRAVILA, async () => {
   await streznik(async (base, _db, server) => {
     const naStrezniku = [];
     server.prependListener("request", (req) => /SKRITO/.test(`${req.url} ${req.headers.referer || ""}`) && naStrezniku.push(`${req.method} ${req.url} referer=${req.headers.referer || "-"}`));
@@ -294,15 +294,15 @@ test("service worker: navigacija na stran s polji obrazca v poizvedbi gre na ist
       await p.goto(base + "/?whose=child&name=Miha&birth_year=2014&profile_password=SKRITO1&other_pw_1=SKRITO2&consent=on");
       assert.equal(p.url(), base + "/");
       await p.waitForFunction(() => window.evklid?.showView || document.querySelector("#view-auth:not([hidden]) *"), null, { timeout: 30_000 });
-      await p.waitForTimeout(1500); // klici API ob zagonu (Referer) in precache (public/app.js)
+      await p.waitForTimeout(1500); // zagon aplikacije
       const kljuci = await p.evaluate(async () => {
         const out = [];
         for (const n of await caches.keys()) for (const k of await (await caches.open(n)).keys()) if (/SKRITO/.test(k.url)) out.push(k.url);
         return out;
       });
       assert.deepEqual(naslovi.filter((u) => /SKRITO/.test(u)), [], "stran se ne odpre na naslovu s poizvedbo");
-      assert.deepEqual(naStrezniku, [], "ne naslov ne Referer s skrivnostjo");
-      assert.deepEqual(kljuci, [], "nič v Cache Storage");
+      assert.deepEqual(naStrezniku, [], "zahteve na strežnik");
+      assert.deepEqual(kljuci, [], "ključi v predpomnilniku");
       await ctx.close();
     } finally {
       await browser.close();
