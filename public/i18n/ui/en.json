@@ -1084,6 +1084,8 @@
   "sc.second": "Second functions (2nd)",
   "sc.left": "Cursor left",
   "sc.right": "Cursor right",
+  "sc.up": "Cursor up",
+  "sc.down": "Cursor down",
   "sc.del": "Delete character",
   "sc.say.words": "plus|minus|times|divided by|equals|is not equal to|is less than|is greater than|is less than or equal to|is greater than or equal to|approximately|to|infinity|pi|point|empty|cursor|integral|sum|product|limit|determinant|sine|cosine|tangent|cotangent|natural log|log|factorial|percent|degrees|plus or minus",
   "sc.say.range": "{op} from {a} to {b}",
