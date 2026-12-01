@@ -1,12 +1,15 @@
-// Spodnja vrstica (»noga«, #tabbar) se povsod po 3 s neuporabe skrije, ob drsenju pa se pojavi nazaj
+// Spodnja vrstica (»noga«, #tabbar) se po 3 s neuporabe skrije, ob drsenju pa se pojavi nazaj
 // (j 2026-11-14; telefon in tablica na dotik; 3 s namesto 5 s: j 2026-11-15).
-//  - Zasloni, kjer je vrstica v postavitvi (Učna pot, Uči se, Tekmovanja, Jaz …): po 3 s zdrsne pod rob (body.tb-mir),
+//  - Zasloni, kjer je vrstica v postavitvi (Uči se, Tekmovanja, Napredek, Nastavitve …): po 3 s zdrsne pod rob (body.tb-mir),
 //    drsenje (poteg, kolešček) jo pripelje nazaj (body.tb-vraca, 0,22 s, nato spet v postavitvi).
-//  - Zasloni za branje (klepet, tema, kartice, kalkulator, lekcija Učbenika, poskus; touch.css) jo že umikajo; pokaže
+//  - Zasloni za branje (odprt klepet, tema, kartice, kalkulator, lekcija Učbenika, poskus; touch.css) jo že umikajo; pokaže
 //    jo drsenje nazaj gor (body.tb-peek, app.js). Pokazano tu po 3 s skrijemo.
 //  - Dotik, tipka ali premik miške je uporaba: dokler je vrstica vidna, čas začne teči znova. Skrito vrne le dotik
 //    ob spodnjem robu (tam, kjer je bila; klik pogoltnemo), Tab in miška ob spodnjem robu (ozko okno na računalniku).
 //  - Ne skriva se, ko je ni (plošča Piši, uvod, računalnik), med vodičem (kaže nanjo) in s fokusom s tipkovnico v njej.
+//  - Pregledni zasloni (j 2026-12-01, pred pilotom): na Učni poti, v Jaz, Maturi (NPZ in matura) in na seznamu pogovorov
+//    Inštruktorja ostane; na zaslonih za branje in reševanje se še umika. touch.css jo tam pokaže tudi, če je prišel
+//    s skrito vrstico (npr. »← Jaz« iz Nastavitev); ostanek razreda tb-mir pospravi prva uporaba.
 export const MIROVANJE_MS = 3000;
 export const VRNITEV_MS = 240; // malo več kot prehod v touch.css (0,22 s)
 // Dogodek »scroll« sam ne vrne vrstice: ko se skrije, pogled zraste in brskalnik lahko sam premakne odmik (scroll),
@@ -21,6 +24,9 @@ const UPORABA = ["pointerdown", "pointermove", "touchstart", "input", "scroll"];
 // prej je prvi dotik »Naprej« v anketi ali »Začni trening« ob dnu pogoltnilo, vrstica pa je zdrsnila čez gumb.
 const INTERAKTIVNO = "button, a[href], input, select, textarea, label, [role=button], [tabindex]:not([tabindex='-1'])";
 const OKNO = ".iq-wrap, [aria-modal=true], [role=dialog]";
+// Enaki zasloni kot izjema v touch.css (body.tb-mir); seznam pogovorov je na telefonu odprt .sidebar.open.
+export const PREGLED =
+  "body > :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno), body > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open";
 
 export function nastaviNogo({
   bar,
@@ -32,6 +38,7 @@ export function nastaviNogo({
   // Zaslon za branje: vrstica je pritrjena (position: fixed) že brez naših razredov.
   branje = () => win.getComputedStyle(bar).position === "fixed",
   vodic = () => !!doc.querySelector("#tour:not([hidden])"),
+  pregled = () => !!doc.querySelector(PREGLED),
   okno = () => [...doc.querySelectorAll(OKNO)].some((el) => !el.hidden && el.getClientRects().length > 0),
   skrijPokukano = () => body.classList.remove("tb-peek"),
   sync = () => {},
@@ -45,7 +52,7 @@ export function nastaviNogo({
 
   function poMiru() {
     timer = 0;
-    if (doc.hidden || !vidna()) return; // naslednja uporaba spet nastavi čas
+    if (doc.hidden || !vidna() || pregled()) return; // naslednja uporaba spet nastavi čas
     const fokus = doc.activeElement;
     if (vodic() || (fokus && bar.contains(fokus) && fokus.matches?.(":focus-visible"))) return straza();
     if (cls.contains("tb-vraca")) koncajVrnitev();
@@ -90,7 +97,10 @@ export function nastaviNogo({
   const obRobu = (e, rob) => e.clientY != null && e.clientY >= win.innerHeight - rob;
   function uporaba(e) {
     if (e.type === "touchstart") zacY = e.touches?.[0]?.clientY ?? null;
-    if (cls.contains("tb-mir")) {
+    if (cls.contains("tb-mir") && pregled()) {
+      cls.remove("tb-mir"); // vrstica je tu že vidna (touch.css), razred le pospravimo, brez vrnitve (tb-vraca)
+      sync();
+    } else if (cls.contains("tb-mir")) {
       let tap = e.type === "pointerdown" && obRobu(e, bar.offsetHeight || 64);
       if (tap) {
         const cilj = e.target?.closest?.(INTERAKTIVNO);
