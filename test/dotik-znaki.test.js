@@ -98,6 +98,19 @@ for (const engine of ["chromium", "webkit", "firefox"]) {
         // znake za njim, zato je meritev s kazalcem na koncu na WebKitu zadela sosednji znak (»1« v (4+5)/(6−1) → @1)
         await set(ex, 0);
         await settle();
+        // postavitev ustaljena (pisave, trije enaki okvirji zapored): WebKit je pri prvem izrazu izmeril znake pred koncem
+        // postavitve, dotik pa je padel drugam (@1 v (4+5)/(6−1), CI #1276)
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          const box = () => JSON.stringify(document.querySelector(".sc-preview .katex-html")?.getBoundingClientRect());
+          let prev = box();
+          for (let same = 0, k = 0; same < 3 && k < 60; k++) {
+            await new Promise((r) => requestAnimationFrame(r));
+            const now = box();
+            same = now === prev ? same + 1 : 0;
+            prev = now;
+          }
+        });
         const glyphs = await page.evaluate(() => {
           const root = document.querySelector(".sc-preview .katex-html");
           const out = [];
