@@ -23,7 +23,7 @@ const DOLGO =
 // zato besedilo zamenjamo in tipkovnico odpremo znova (prvo odprtje za polje). Kartica je ob spodnjem robu zaslona, kot
 // ko je naloga pod lekcijo; spodaj: prostor pod kartico, da se pogled lahko pomakne tudi navzdol. vrzel: kartica je
 // toliko px nižja od prostora med glavo in tipkovnico (višino doda prazen blok v besedilu, gumb ostane ob dnu kartice).
-async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
+async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null, odVrha = null) {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -84,7 +84,7 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
     await p.locator(".tk .tk-hide").click();
     await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
     await p.evaluate(
-      ([besedilo, spodaj, vrzel, tkVisina, zgorajOdprta]) => {
+      ([besedilo, spodaj, vrzel, tkVisina, zgorajOdprta, odVrha]) => {
         const card = document.querySelector("#view-topic .card.task");
         if (besedilo) card.querySelector(".task-text").textContent = besedilo;
         card.querySelectorAll("figure.fig").forEach((f) => f.remove()); // naključna naloga s sliko ne gre na zaslon
@@ -94,9 +94,14 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
           card.querySelector(".task-text").insertAdjacentHTML("beforeend", `<span class="test-visina" style="display:block;height:${dodaj}px"></span>`);
         }
         if (spodaj) card.insertAdjacentHTML("afterend", `<div style="height:${spodaj}px"></div>`);
-        card.scrollIntoView({ block: "end" });
+        // odVrha: vrh kartice toliko px pod zgornjim robom pogleda (učenec je bral nalogo), sicer kartica ob dnu.
+        if (odVrha == null) card.scrollIntoView({ block: "end" });
+        else {
+          card.scrollIntoView({ block: "start" });
+          window.vrhTest().sc?.scrollBy({ top: -odVrha, behavior: "instant" });
+        }
       },
-      [besedilo, spodaj, vrzel, tkVisina, zgorajOdprta],
+      [besedilo, spodaj, vrzel, tkVisina, zgorajOdprta, odVrha],
     );
     await p.locator("#answer").tap();
     await p.waitForSelector(".tk:not([hidden])");
@@ -200,11 +205,12 @@ test("telefon 360 × 740: besedilo naloge zraste po odprtju tipkovnice, polje os
 // rezerve), je šla po poti »ne gre cela«: polje tik nad tipkovnico, gumb pod njim pod tipkovnico, nad kartico prazno
 // (390 × 844: kartica 440 px v prostoru 448 px; iPad: 715 px v 724 px). Zdaj je cela nad tipkovnico z manjšim robom.
 // Kartica, ki je malo višja od prostora (iPad ležeče: 370 px v 364 px), gre na vrh in ne pusti praznega prostora nad sabo.
-for (const [ime, viewport, vrzel] of [
+for (const [ime, viewport, vrzel, odVrha = null] of [
   ["telefon 390 × 844, kartica 8 px nižja od prostora", { width: 390, height: 844 }, 8],
   ["telefon 390 × 844, kartica 2 px nižja od prostora", { width: 390, height: 844 }, 2],
   ["iPad 820 × 1180, kartica 9 px nižja od prostora", { width: 820, height: 1180 }, 9],
   ["iPad 1180 × 820 ležeče, kartica 6 px višja od prostora", { width: 1180, height: 820 }, -6],
+  ["telefon 390 × 844, kartica 4 px višja, vrh 30 px pod glavo", { width: 390, height: 844 }, -4, 30],
 ])
   test(`${ime}: kartica je na vrhu, gumb pod poljem nad tipkovnico`, opts, async () => {
     await odpri(
@@ -222,9 +228,10 @@ for (const [ime, viewport, vrzel] of [
         if (m.gumb) assert.ok(m.gumb[1] <= m.tk, `gumb pod poljem je nad tipkovnico: ${s}`);
       },
       viewport,
-      0,
+      odVrha == null ? 0 : 600, // prostor pod kartico, da gre njen vrh res pod glavo
       "Izračunaj 3 + 4.",
       vrzel,
+      odVrha,
     );
   });
 
