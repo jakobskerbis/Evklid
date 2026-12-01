@@ -1,0 +1,305 @@
+// Zvezek v pravem brskalniku (Chromium):
+// - brez Zvezka (račun ni na seznamu EVKLID_ZVEZEK_EMAILS) je aplikacija kot prej: ni vstopa pod Jaz, ni zahtevka za
+//   Zvezek (ne modul ne API), skrit vstop ne odpre ničesar, tuj zvezek ni berljiv;
+// - iPad (820 × 1180, dotik): ustvari zvezek, pisalo (pointerType pen) riše, razveljavi in ponovi, radirka, čečka
+//   briše, »zadrži za ravno« pripne daljico na karo, ravnilo, ponovno nalaganje ohrani poteze;
+// - telefon (390 × 844) brez pisala: prst piše, dva prsta ne pišeta;
+// - računalnik (miška, brez dotika): samo ogled.
+import test from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import { createRequire } from "node:module";
+import { openDb } from "../server/db.js";
+import { createApp } from "../server/app.js";
+import SL from "../public/zvezek/sl.js";
+
+const require = createRequire(import.meta.url);
+let chromium = null;
+try {
+  chromium = await require("playwright").chromium.launch();
+} catch {}
+const opts = { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 240000 };
+test.after(() => chromium?.close());
+const quiet = { error() {}, warn() {}, info() {}, log() {} };
+const YEAR = new Date().getFullYear();
+const A = "zvezek@primer.si";
+const C = "brez@primer.si";
+
+async function withServer(fn) {
+  const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
+  process.env.EVKLID_ZVEZEK_EMAILS = A;
+  process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
+  const store = openDb(":memory:");
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const signup = async (email) => {
+    const jar = {};
+    const c = async (path, o = {}) => {
+      const res = await fetch(base + path, { method: o.method || "GET", redirect: "manual", headers: { "Content-Type": "application/json", cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ") }, body: o.body ? JSON.stringify(o.body) : undefined });
+      for (const ck of res.headers.getSetCookie()) {
+        const [kv] = ck.split(";");
+        jar[kv.slice(0, kv.indexOf("="))] = kv.slice(kv.indexOf("=") + 1);
+      }
+      return { status: res.status, body: await res.json().catch(() => null) };
+    };
+    const r = await c("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, birth_date: "1985-04-12" } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    const u = new URL(r.body.dev_verify_url);
+    await c(u.pathname + u.search);
+    const s = await c("/api/students", { method: "POST", body: { name: "Ana", birth_year: YEAR - 17, consent: true } });
+    assert.equal(s.status, 201, JSON.stringify(s.body));
+    await c(`/api/students/${s.body.id}`, { method: "PUT", body: { settings: { interests: [], game_childhood: [], tour_version: 99 } } });
+    await c(`/api/students/${s.body.id}/anketa-teden/pozneje`, { method: "POST", body: {} });
+    return { c, jar, sid: s.body.id };
+  };
+  try {
+    await fn({ base, signup });
+  } finally {
+    await new Promise((r) => server.close(r));
+    store.db.close();
+    [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY] = prej;
+    for (const [k, v] of [["EVKLID_ZVEZEK_EMAILS", prej[0]], ["EVKLID_DATA_KEY", prej[1]]]) if (v === undefined) delete process.env[k];
+  }
+}
+
+async function odpri(base, racun, kontekst) {
+  const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", ...kontekst });
+  await ctx.addCookies(Object.entries(racun.jar).map(([name, value]) => ({ name, value, url: base })));
+  await ctx.addInitScript((id) => {
+    localStorage.setItem("evklid.tour", "done");
+    localStorage.setItem("evklid.lang", "sl");
+    localStorage.setItem("studentId", String(id));
+  }, racun.sid);
+  const p = await ctx.newPage();
+  const napake = [];
+  const zahtevki = [];
+  p.on("pageerror", (e) => napake.push(e.message));
+  p.on("console", (m) => m.type() === "error" && napake.push(m.text()));
+  p.on("request", (r) => zahtevki.push(r.url()));
+  await p.goto(base + "/");
+  await p.waitForFunction(() => !document.documentElement.hasAttribute("data-zacetek") && !!document.querySelector("#view-path:not([hidden]), #view-me"), null, { timeout: 60000 });
+  return { ctx, p, napake, zahtevki };
+}
+// Na Jaz (telefon in tablica: zavihek spodaj; računalnik: zgoraj).
+async function naJaz(p) {
+  await p.evaluate(() => (document.querySelector('#tabbar [data-view="me"]:not([hidden])') || document.querySelector("#me-tab-top") || document.querySelector('[data-view="me"]'))?.click());
+  await p.waitForSelector("#view-me:not([hidden])", { timeout: 20000 });
+}
+
+// Poteza s sintetičnimi dogodki kazalca (pisalo, prst ali miška) v točkah strani 1 (pretvorba s kamero pogona).
+async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb = 0 } = {}) {
+  await p.evaluate(
+    async ({ tocke, tip, id, zadrzi, gumb }) => {
+      const oder = document.querySelector(".zv-oder");
+      const r = oder.getBoundingClientRect();
+      const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+      const xy = ([x, y]) => ({ clientX: r.left + (x - kx) * ks, clientY: r.top + (y - ky) * ks });
+      const ev = (type, pt) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: tip, isPrimary: true, pressure: type === "pointerup" ? 0 : 0.6, button: type === "pointermove" ? -1 : gumb, buttons: type === "pointerup" ? 0 : 1, ...xy(pt) }));
+      ev("pointerdown", tocke[0]);
+      for (const t of tocke.slice(1)) {
+        ev("pointermove", t);
+        await new Promise((ok) => setTimeout(ok, 4));
+      }
+      if (zadrzi) {
+        await new Promise((ok) => setTimeout(ok, zadrzi));
+        ev("pointermove", tocke[tocke.length - 1]);
+      }
+      ev("pointerup", tocke[tocke.length - 1]);
+    },
+    { tocke, tip, id, zadrzi, gumb },
+  );
+}
+const crta = (a, b, n = 24, amp = 0) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n + amp * Math.sin(i * 1.7), a[1] + ((b[1] - a[1]) * i) / n + amp * Math.cos(i * 2.3)]);
+const poteze = (p) => p.evaluate(() => Number(document.querySelector(".zv-urejevalnik")?.dataset.poteze ?? -1));
+// Shranjeno na strežniku (po samodejnem shranjevanju).
+async function streznik(p, sid, zid) {
+  await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+  return p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [sid, zid]);
+}
+
+test("brez Zvezka: aplikacija kot prej (brez vstopa in zahtevkov), tuj zvezek ni berljiv", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Skrito" } })).body.zvezek;
+    const c = await signup(C);
+    const { ctx, p, napake, zahtevki } = await odpri(base, c, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.waitForTimeout(1500);
+      assert.equal(await p.locator("#me-zvezek").isHidden(), true, "vstop pod Jaz je skrit");
+      // Skrit vstop (ali stara povezava) ne odpre Zvezka.
+      await p.evaluate(() => document.querySelector("#me-zvezek").click());
+      await p.waitForTimeout(800);
+      assert.equal(await p.locator("#view-me").isVisible(), true);
+      assert.equal(await p.locator("#view-zvezek").isHidden(), true);
+      assert.deepEqual(zahtevki.filter((u) => /zvezek/i.test(u)), [], "noben zahtevek za Zvezek");
+      // Tuj zvezek prek API: ne po poti tujega profila ne po svoji.
+      const tuj = await p.evaluate(async ([sa, sc, zid]) => [(await fetch(`/api/students/${sa}/zvezek/${zid}`)).status, (await fetch(`/api/students/${sc}/zvezek/${zid}`)).status, (await fetch(`/api/students/${sc}/zvezek`)).status], [a.sid, c.sid, z.id]);
+      assert.ok(tuj.every((s) => s === 404 || s === 403), JSON.stringify(tuj));
+      assert.deepEqual(napake.filter((m) => !/404|403/.test(m)), []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za ravno na karo, ravnilo, ponovno nalaganje", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").waitFor({ state: "visible", timeout: 20000 });
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Matematika");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      assert.equal(await p.locator(".zv-naslov").innerText(), "Matematika");
+      assert.equal(await p.locator(".tabbar").isVisible(), false, "brez spodnje vrstice");
+      const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
+
+      // Pisalo riše; razveljavi in ponovi.
+      await poteza(p, crta([100, 100], [300, 180], 30, 6));
+      assert.equal(await poteze(p), 1);
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 0);
+      await p.locator("[data-ponovi]").click();
+      assert.equal(await poteze(p), 1);
+      // Na platnu je modro črnilo (vzorec slikovnih točk ob potezi).
+      const modro = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-osnova");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 120 && d[i] < 80 && d[i + 1] < 100) n++;
+        return n;
+      });
+      assert.ok(modro > 50, `modrih točk: ${modro}`);
+
+      // Druga poteza, radirka čez prvo.
+      await poteza(p, crta([100, 300], [300, 300], 20, 3));
+      assert.equal(await poteze(p), 2);
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, crta([200, 60], [200, 220], 20));
+      assert.equal(await poteze(p), 1, "radirka zbriše celo prvo potezo");
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2, "razveljavi vrne zbrisano");
+      await p.locator('[data-orodje="pero"]').click();
+
+      // Čečka čez drugo potezo jo zbriše (in sama ne ostane).
+      const cik = Array.from({ length: 13 }, (_, i) => [150 + i * 10, i % 2 ? 330 : 270]).flatMap((q, i, v) => (i ? crta(v[i - 1], q, 4).slice(1) : [q]));
+      await poteza(p, cik);
+      assert.equal(await poteze(p), 1, "čečka briše");
+
+      // Zadrži za ravno: tresoča poteza blizu presečišč postane daljica od (60, 400) do (260, 400).
+      await poteza(p, crta([61, 402], [258, 397], 30, 1.5), { zadrzi: 700 });
+      assert.equal(await poteze(p), 2);
+      // Ravnilo: poteza ob robu postane daljica vzdolž roba.
+      await p.locator("[data-ravnilo]").click();
+      assert.equal(await p.locator(".zv-ravnilo").isVisible(), true);
+      const rv = await p.evaluate(() => {
+        const [kx, ky, ks] = document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number);
+        const r = document.querySelector(".zv-oder").getBoundingClientRect();
+        return { x: kx + r.width / 2 / ks, y: ky + r.height / 2 / ks };
+      });
+      const robY = rv.y - 32; // zgornji rob (širina ravnila 64)
+      await poteza(p, crta([rv.x - 150, robY - 4], [rv.x + 100, robY - 9], 25, 2));
+      await p.locator("[data-ravnilo]").click();
+      assert.equal(await poteze(p), 3);
+
+      const s = await streznik(p, a.sid, zid);
+      const ravne = s.strani[0].vsebina.poteze.filter((q) => q.r === 1);
+      assert.equal(ravne.length, 2, JSON.stringify(s.strani[0].vsebina.poteze.map((q) => q.t.length)));
+      const [x0, y0, , dx, dy] = ravne[0].t;
+      assert.deepEqual([x0 / 4, y0 / 4, (x0 + dx) / 4, (y0 + dy) / 4], [60, 400, 260, 400], "daljica na presečiščih kara");
+      const [, ry0, , , rdy] = ravne[1].t;
+      assert.ok(Math.abs(ry0 / 4 - robY) < 0.6 && rdy === 0, `ob robu ravnila: ${ry0 / 4} ${robY} ${rdy}`);
+
+      // Nova stran in ponovno nalaganje: vse ostane.
+      await p.locator("[data-zv-nova]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      await poteza(p, crta([100, 1300], [300, 1400], 20, 4));
+      await streznik(p, a.sid, zid);
+      await p.reload();
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${zid}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await poteze(p), 4);
+      assert.equal(await p.locator(".zv-slicica").count(), 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("telefon brez pisala: prst piše, dva prsta ne; računalnik z miško samo gleda", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Fizika", predloga: "crte" } })).body.zvezek;
+    const tel = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(tel.p);
+      await tel.p.locator("#me-zvezek").click();
+      await tel.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await tel.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await poteza(tel.p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
+      assert.equal(await poteze(tel.p), 1, "prst piše");
+      // Dva prsta hkrati: drugi pride takoj, poteza se prekliče (kretnja).
+      await tel.p.evaluate(async () => {
+        const oder = document.querySelector(".zv-oder");
+        const r = oder.getBoundingClientRect();
+        const ev = (type, id, x, y) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", isPrimary: id === 11, clientX: r.left + x, clientY: r.top + y, buttons: type === "pointerup" ? 0 : 1 }));
+        ev("pointerdown", 11, 100, 300);
+        ev("pointerdown", 12, 200, 300);
+        for (let i = 1; i <= 10; i++) (ev("pointermove", 11, 100 - i * 5, 300), ev("pointermove", 12, 200 + i * 5, 300));
+        ev("pointerup", 11, 50, 300);
+        ev("pointerup", 12, 250, 300);
+      });
+      assert.equal(await poteze(tel.p), 1, "dva prsta ne pišeta");
+      await streznik(tel.p, a.sid, z.id);
+      // Brez povezave: poteza počaka na napravi (IndexedDB), ob vrnitvi povezave gre na strežnik.
+      await tel.ctx.setOffline(true);
+      await poteza(tel.p, crta([120, 500], [400, 560], 20, 5), { tip: "touch", id: 4 });
+      await tel.p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
+      assert.equal((await tel.p.locator(".zv-stanje").innerText()).trim(), SL["zv.offline"]);
+      const naNapravi = await tel.p.evaluate(
+        () =>
+          new Promise((ok) => {
+            const r = indexedDB.open("evklid-zvezek");
+            r.onsuccess = () => {
+              const q = r.result.transaction("vrsta").objectStore("vrsta").getAll();
+              q.onsuccess = () => ok(q.result.map((v) => v.vsebina.poteze.length));
+            };
+          }),
+      );
+      assert.deepEqual(naNapravi, [2]);
+      await tel.ctx.setOffline(false);
+      await tel.p.evaluate(() => dispatchEvent(new Event("online")));
+      const s = await streznik(tel.p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.poteze.length, 2);
+      assert.equal(s.strani[0].predloga, "crte");
+      assert.deepEqual(tel.napake.filter((m) => !/ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(m)), []);
+    } finally {
+      await tel.ctx.close();
+    }
+    const pc = await odpri(base, a, { viewport: { width: 1280, height: 800 } });
+    try {
+      await naJaz(pc.p);
+      await pc.p.locator("#me-zvezek").click();
+      await pc.p.locator(".zv-knjiznica").waitFor();
+      assert.equal(await pc.p.locator("[data-zv-nov]").count(), 0, "brez ustvarjanja");
+      assert.equal((await pc.p.locator(".zv-opomba").first().innerText()).includes(SL["zv.readOnly"]), true);
+      await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await pc.p.locator("[data-orodje]").count(), 0, "brez orodij");
+      await poteza(pc.p, crta([120, 400], [400, 460], 10), { tip: "mouse", id: 1 });
+      assert.equal(await poteze(pc.p), 2, "miška ne piše (ostaneta poteze s telefona)");
+      assert.deepEqual(pc.napake, []);
+    } finally {
+      await pc.ctx.close();
+    }
+  });
+});

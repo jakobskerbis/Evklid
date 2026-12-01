@@ -1078,6 +1078,8 @@
   "sc.pseTitle": "Periodni sustav elemenata",
   "sc.formMode": "Formule",
   "sc.meSub": "Znanstveni i grafički kalkulator, jedinice, periodni sustav, formule",
+  "zvezek.title": "Bilježnica",
+  "zvezek.meSub": "Piši olovkom po stranicama na kvadratiće",
   "sc.title": "Znanstveni kalkulator",
   "sc.placeholder": "Upiši račun",
   "sc.empty": "Upiši račun, jednadžbu ili nejednadžbu i pritisni =. Rezultat je i u Ans.",

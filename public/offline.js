@@ -255,6 +255,10 @@ export async function clearPrivate() {
     for (const k of keys) if (isPrivateKey(k)) localStorage.removeItem(k);
   } catch {}
   dropDrafts(/^evklid\.(osnutek|odgovor)\./); // osnutki vprašanj in odgovorov v tem zavihku (app.js, vadnica.js)
+  // Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik.
+  try {
+    globalThis.indexedDB?.deleteDatabase("evklid-zvezek");
+  } catch {}
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: "clear-private" });
   } catch {}
