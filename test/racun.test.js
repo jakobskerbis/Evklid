@@ -424,9 +424,21 @@ test("pregled prevzema 4 (AUDIT-064): pravilna vrednost v preskočeni vrstici, d
   ];
   for (const [cl, t] of none) assert.equal(visibleIssue(t, cl), null, t);
   assert.ok(visibleIssue(R`Rešitev je $x = 5$.`, A));
-  const s = performance.now();
-  visibleIssue(R`$x = 1$, `.repeat(7000), A);
-  assert.ok(performance.now() - s < 200, "7000 vrednosti");
+  // Linearno, ne kvadratno: razmerje časov pri 8000 in 1000 vrednostih (linearno ≈ 8, kvadratno ≈ 64), najkrajši od
+  // treh poskusov po ogrevanju. Prej stalna meja 200 ms za en hladen poskus: v CI z 8 vzporednimi deli je občasno
+  // padla (ponovitev na #1250–#1252, 1. 12. 2026), lokalno ~65 ms.
+  const time = (n) => {
+    const t = R`$x = 1$, `.repeat(n);
+    return Math.min(...[0, 1, 2].map(() => {
+      const s = performance.now();
+      visibleIssue(t, A);
+      return performance.now() - s;
+    }));
+  };
+  time(1000);
+  const [small, big] = [time(1000), time(8000)];
+  assert.ok(big / Math.max(small, 1) < 25, `8000 vrednosti ${big.toFixed(0)} ms, 1000 vrednosti ${small.toFixed(0)} ms`);
+  assert.ok(big < 2000, `8000 vrednosti ${big.toFixed(0)} ms`);
 });
 
 // Pregled prevzema 6 (AUDIT-064): zapisi, ki jih branje vrednosti ne razume zanesljivo, in logaritemske enačbe brez sodbe.
