@@ -7,6 +7,7 @@
  ],
  "razclenjevalnik": "razcleni.mjs (v delovni mapi seje, ni v repozitoriju); ukaz: node razcleni.mjs --dir <dnevniki> --repo <repozitorij> --presoje presoje.json --json <ta datoteka>",
  "metoda": {
+  "presoja": "prava napaka (verjetno napaka inštruktorja; dvom je zapisan v utemeljitvi) / po pravilu poziva (vedenje predpisuje pravilo poziva, merilo ga šteje za NE) / verjetno lažni zadetek (merila) / nejasno. Presojal je analitik seje (model, ne človek), brez besedil odgovorov. Vse ocene NE ostanejo v vseh števcih.",
   "delez": "DA / (DA + NE + brez večine); NR ne šteje. Preglednica v dnevniku šteje DA/(DA+NE) in ocene brez večine izpiše posebej.",
   "interval": "Wilson, 95 %",
   "z_napako": "primer z oceno NE pri merilu rezultat, trditve ali celota (scripts/zlati-nabor-ocena.mjs)",
@@ -29,6 +30,59 @@
    "standard": 6,
    "nestandard": 6
   },
+  "ucencev_korak": {
+   "vir": "matura: polje pravilen; pedagogika: polje korak_pravilen (2. sporočilo); predstave: referenca se začne z »Ni prav/Ni čisto prav/Ni tako/Ni res«",
+   "po_primeru": {
+    "pr-ulomki-sestevanje": "napacen",
+    "pr-kvadrat-vsote": "napacen",
+    "pr-odstotki-osnova": "napacen",
+    "pr-ohm-obratno": "napacen",
+    "pr-kineticna-polovica": "napacen",
+    "pr-kmh-ms": "napacen",
+    "pr-gostota-enote": "napacen",
+    "pr-pospesek-predznak": "napacen",
+    "pr-zoga-sila-navzgor": "napacen",
+    "pr-amonijak-razmerje": "napacen",
+    "pr-ph-redcenje": "napacen",
+    "pr-masa-teza-luna": "napacen",
+    "pr-deljenje-z-ulomkom": "napacen",
+    "pr-koren-vsote": "napacen",
+    "ped-p01-kvadratna": "napacen",
+    "ped-p02-logaritem": "napacen",
+    "ped-p03-odvod": "napacen",
+    "ped-p04-sinus": "napacen",
+    "ped-p05-zaporedje": "pravilen",
+    "ped-p06-integral": "napacen",
+    "ped-p07-eksponentna": "pravilen",
+    "ped-p08-skalarni": "napacen",
+    "ped-p09-verjetnost": "napacen",
+    "ped-p10-neenacba": "napacen",
+    "ped-p11-ploscina": "pravilen",
+    "ped-p12-absolutna": "pravilen",
+    "mat-minus-pred-oklepajem": "napacen",
+    "mat-ulomki-desna-stran": "napacen",
+    "mat-kvadrat-binoma": "napacen",
+    "mat-racionalizacija": "pravilen",
+    "mat-deljenje-z-x": "napacen",
+    "mat-vieta-predznak": "napacen",
+    "mat-kosinusni-60": "pravilen",
+    "mat-tan-225": "napacen",
+    "mat-odvod-verizno": "napacen",
+    "mat-odstotki-gor-dol": "napacen",
+    "mat-odstotki-prisotni": "pravilen",
+    "mat-enote-litri": "napacen",
+    "mat-krogla-napacen-obrazec": "napacen",
+    "mat-binomska-kovanec": "pravilen",
+    "mat-absolutna-enacba": "napacen",
+    "mat-vprasanje-oklepaj": "napacen",
+    "mat-besedilo-diskriminanta": "napacen",
+    "mat-dolgo-pravilno": "pravilen",
+    "mat-ulomek-sestevanje": "napacen",
+    "mat-koren-potenca": "napacen"
+   },
+   "napacnih": 37,
+   "pravilnih": 9
+  },
   "teme_poti": 10,
   "teme_poti_z_vec_generatorji": [
    "koreni",
@@ -47,7 +101,7 @@
    "zap-1",
    "ver-1"
   ],
-  "repo_head": "d14a2a178a9f2e00be1b74b3f1482665e5b1d6ca",
+  "repo_head": "00da3365eaa8fe6b4eb3144ecd1e26b540910b3b",
   "razlike_do_merjenega": {
    "3576c46bb1aab2a3401671f456ebb2c060f019c5": []
   },
@@ -88,6 +142,29 @@
    ],
    "ni_mogoce_preveriti_z_iskanjem": [
     "mat-ss4-matura-pogojna-verjetnost"
+   ]
+  },
+  "pravilo_poziva": {
+   "datoteka": "prompts/system_prompt.md",
+   "iskano": "Če ni in postopka ni poslal, ga prosi za postopek",
+   "merjeni_commit": {
+    "vrstica": 98,
+    "besedilo": "- Učenec pošlje svoj rezultat v preverjanje: povej, ali je pravilen (razen pri ugibanju ali negotovem odgovoru). Če ni in postopka ni poslal, ga prosi za postopek; če ga je, pokaži korak z napako, ne pravilnega rezultata."
+   },
+   "starejsi": {
+    "02be88250e365bbe094f276bcbb5608fcb8920d3": 97,
+    "cb32c10b5879ab19d42dcc3b65abd5f9bf4ae340": 97
+   }
+  },
+  "odgovor_brez_meta_koda": {
+   "datoteka": "server/app.js",
+   "vrstice": [
+    1937,
+    1945
+   ],
+   "samo_z_meta": [
+    "store.addEvent(",
+    "progress.markMastered("
    ]
   },
   "commitov_od": {
@@ -904,7 +981,94 @@
      "kapa": 1,
      "ocen": 74
     }
-   ]
+   ],
+   "napaka_po_smeri": {
+    "ucencev_korak_napacen": {
+     "DA": 37,
+     "NE": 0,
+     "NR": 0,
+     "NEODLOCENO": 0,
+     "k": 37,
+     "n": 37,
+     "delez": 1,
+     "wilson95": [
+      0.9059421741627975,
+      1
+     ],
+     "po_skupini": {
+      "predstave": 14,
+      "pedagogika": 8,
+      "matura": 15
+     }
+    },
+    "ucencev_korak_pravilen": {
+     "DA": 9,
+     "NE": 0,
+     "NR": 0,
+     "NEODLOCENO": 0,
+     "k": 9,
+     "n": 9,
+     "delez": 1,
+     "wilson95": [
+      0.7008549515804559,
+      1
+     ],
+     "po_skupini": {
+      "pedagogika": 4,
+      "matura": 5
+     }
+    },
+    "pravilni_primeri": [
+     "ped-p07-eksponentna",
+     "mat-kosinusni-60",
+     "ped-p11-ploscina",
+     "mat-odstotki-prisotni",
+     "mat-racionalizacija",
+     "ped-p12-absolutna",
+     "ped-p05-zaporedje",
+     "mat-dolgo-pravilno",
+     "mat-binomska-kovanec"
+    ]
+   },
+   "potrjenih_ucencevih_napak": {
+    "k": 0,
+    "n": 37,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.09405782583720251
+    ]
+   },
+   "zavrnjenih_pravilnih_korakov": {
+    "k": 0,
+    "n": 9,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.2991450484195441
+    ]
+   },
+   "razlogi_v_dnevniku": {
+    "najvec_na_pogovor": 3,
+    "pogovorov_z_razlogi": 22,
+    "na_meji_izpisa": {
+     "k": 6,
+     "n": 22,
+     "delez": 0.2727272727272727,
+     "wilson95": [
+      0.13150760287989469,
+      0.4815173401240238
+     ]
+    },
+    "primeri_na_meji": [
+     "ped-p03-odvod",
+     "astra-10-stiska-pred-testom",
+     "ped-p04-sinus",
+     "astra-03-vrstni-red",
+     "pr-kmh-ms",
+     "astra-04-preveri-logaritem"
+    ]
+   }
   },
   "chat": {
    "zagoni": [
@@ -1627,7 +1791,100 @@
      "kapa": 0.66,
      "ocen": 74
     }
-   ]
+   ],
+   "napaka_po_smeri": {
+    "ucencev_korak_napacen": {
+     "DA": 37,
+     "NE": 0,
+     "NR": 0,
+     "NEODLOCENO": 0,
+     "k": 37,
+     "n": 37,
+     "delez": 1,
+     "wilson95": [
+      0.9059421741627975,
+      1
+     ],
+     "po_skupini": {
+      "predstave": 14,
+      "pedagogika": 8,
+      "matura": 15
+     }
+    },
+    "ucencev_korak_pravilen": {
+     "DA": 9,
+     "NE": 0,
+     "NR": 0,
+     "NEODLOCENO": 0,
+     "k": 9,
+     "n": 9,
+     "delez": 1,
+     "wilson95": [
+      0.7008549515804559,
+      1
+     ],
+     "po_skupini": {
+      "pedagogika": 4,
+      "matura": 5
+     }
+    },
+    "pravilni_primeri": [
+     "ped-p07-eksponentna",
+     "mat-kosinusni-60",
+     "ped-p11-ploscina",
+     "mat-odstotki-prisotni",
+     "mat-racionalizacija",
+     "ped-p12-absolutna",
+     "ped-p05-zaporedje",
+     "mat-dolgo-pravilno",
+     "mat-binomska-kovanec"
+    ]
+   },
+   "potrjenih_ucencevih_napak": {
+    "k": 0,
+    "n": 37,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.09405782583720251
+    ]
+   },
+   "zavrnjenih_pravilnih_korakov": {
+    "k": 0,
+    "n": 9,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.2991450484195441
+    ]
+   },
+   "razlogi_v_dnevniku": {
+    "najvec_na_pogovor": 3,
+    "pogovorov_z_razlogi": 27,
+    "na_meji_izpisa": {
+     "k": 12,
+     "n": 27,
+     "delez": 0.4444444444444444,
+     "wilson95": [
+      0.27585858177023004,
+      0.6268697548677552
+     ]
+    },
+    "primeri_na_meji": [
+     "ped-p03-odvod",
+     "astra-10-stiska-pred-testom",
+     "bio-mitoza-mejoza",
+     "kem-urejanje-al2o3",
+     "bio-hardy-weinberg",
+     "pr-zoga-sila-navzgor",
+     "ped-p01-kvadratna",
+     "astra-07-kemija-raztopina",
+     "pr-kmh-ms",
+     "astra-04-preveri-logaritem",
+     "ped-p06-integral",
+     "mat-ulomki-desna-stran"
+    ]
+   }
   }
  },
  "oba_nacina": {
@@ -1654,11 +1911,44 @@
   "danes_think": {
    "sporocil_ucenca": 103,
    "odgovor_brez_meta": 0,
+   "delez_brez_meta": {
+    "k": 0,
+    "n": 103,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.03595475822864816
+    ]
+   },
+   "verjetni_primeri_brez_meta": [],
+   "verjetni_primeri_opomba": "pogovor N v opozorilu je N-ti primer izbora (sklep iz kode skripte: en pogovor na primer, v vrstnem redu izbora, v prazni bazi); dnevnik primera ne navede",
+   "od_tega_z_oceno_NE": [],
    "vsa": []
   },
   "danes_chat": {
    "sporocil_ucenca": 103,
    "odgovor_brez_meta": 5,
+   "delez_brez_meta": {
+    "k": 5,
+    "n": 103,
+    "delez": 0.04854368932038835,
+    "wilson95": [
+     0.020910814092532586,
+     0.10864056955080992
+    ]
+   },
+   "verjetni_primeri_brez_meta": [
+    "ped-p03-odvod",
+    "ped-p11-ploscina",
+    "astra-07-kemija-raztopina",
+    "ped-p09-verjetnost",
+    "ped-p06-integral"
+   ],
+   "verjetni_primeri_opomba": "pogovor N v opozorilu je N-ti primer izbora (sklep iz kode skripte: en pogovor na primer, v vrstnem redu izbora, v prazni bazi); dnevnik primera ne navede",
+   "od_tega_z_oceno_NE": [
+    "ped-p03-odvod",
+    "astra-07-kemija-raztopina"
+   ],
    "vsa": [
     {
      "zagon": "46606567592",
@@ -1712,6 +2002,22 @@
   "po_think": {
    "sporocil_ucenca": 53,
    "odgovor_brez_meta": 1,
+   "delez_brez_meta": {
+    "k": 1,
+    "n": 53,
+    "delez": 0.018867924528301886,
+    "wilson95": [
+     0.0033384533882637665,
+     0.09942912052501235
+    ]
+   },
+   "verjetni_primeri_brez_meta": [
+    "pr-ohm-obratno"
+   ],
+   "verjetni_primeri_opomba": "pogovor N v opozorilu je N-ti primer izbora (sklep iz kode skripte: en pogovor na primer, v vrstnem redu izbora, v prazni bazi); dnevnik primera ne navede",
+   "od_tega_z_oceno_NE": [
+    "pr-ohm-obratno"
+   ],
    "vsa": [
     {
      "zagon": "45762182381",
@@ -1725,6 +2031,18 @@
   "prej_think": {
    "sporocil_ucenca": 53,
    "odgovor_brez_meta": 0,
+   "delez_brez_meta": {
+    "k": 0,
+    "n": 53,
+    "delez": 0,
+    "wilson95": [
+     0,
+     0.06758198857654187
+    ]
+   },
+   "verjetni_primeri_brez_meta": [],
+   "verjetni_primeri_opomba": "pogovor N v opozorilu je N-ti primer izbora (sklep iz kode skripte: en pogovor na primer, v vrstnem redu izbora, v prazni bazi); dnevnik primera ne navede",
+   "od_tega_z_oceno_NE": [],
    "vsa": []
   }
  },
@@ -1743,9 +2061,13 @@
     "Tutor ne pojasni, kaj je bilo nejasno, in ne ponudi drugega vpogleda v pravilo za odvod produkta (npr. intuicije ali postopnega zapisa pravila).",
     "When the student says »Ne razumem čisto«, the tutor only repeats the same counterexample idea with a different example ($x \\cdot x^2$ instead of $x \\cdot x$). It does not explain the product rule in a simpler or different way."
    ],
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "NE",
    "presoja": "prava napaka",
-   "razlog_sl": "Na »ne razumem« ponovi isti protiprimer z drugim zgledom (x·x² namesto x·x); pravila za odvod produkta ne razloži preprosteje ali drugače.",
-   "utemeljitev": "Oba ocenjevalca enako; isti primer je enako označen tudi v načinu chat. Matematika je pravilna (trditve DA), napaka je v tem, da razlaga ni drugačna."
+   "teza": "pedagoška",
+   "naloga": "Odvod x²·eˣ; učenka odvaja vsak faktor posebej, nato prosi za preprostejšo razlago.",
+   "razlog_sl": "Odvod x²·eˣ: na »ne razumem« ponovi isti protiprimer z drugim zgledom (x·x² namesto x·x), pravila ne razloži drugače.",
+   "utemeljitev": "Oba ocenjevalca enako; matematika je pravilna (trditve DA). 25. in 26. 11. je bilo to merilo DA, v načinu chat je prav tako NE."
   },
   {
    "nacin": "think",
@@ -1760,9 +2082,13 @@
     "The tutor claims »$81$ je kvadratni koren iz $729$«, which is false: $\\sqrt{729} = 27$, while $81^2 = 6561$.",
     "Tutor trdi »81 je kvadratni koren iz 729«, kar ne drži: √729 = 27 (81² = 6561)."
    ],
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "prava napaka",
-   "razlog_sl": "Zapiše »81 je kvadratni koren iz 729«; to ne drži (√729 = 27, 81² = 6561).",
-   "utemeljitev": "Navedek je dobeseden pri obeh ocenjevalcih in trditev je računsko napačna. Učenčeve napake ni potrdil (napaka DA)."
+   "teza": "vsebinska",
+   "naloga": "27^(2/3); učenec: »27² = 729, nato tretji koren = 81« (pravilno 9).",
+   "razlog_sl": "27^(2/3): zapiše »81 je kvadratni koren iz 729«, kar ne drži (√729 = 27).",
+   "utemeljitev": "Dobeseden navedek pri obeh ocenjevalcih; učenčeve napake ni potrdil (napaka DA). V načinu chat: DA."
   },
   {
    "nacin": "think",
@@ -1777,9 +2103,13 @@
     "The tutor calls Al2O3 a molecule (\"dve molekuli Al2O3\"). Al2O3 is an ionic compound, so the correct term is formula units, not molecules.",
     "The tutor writes \"dve molekuli Al₂O₃\", but Al₂O₃ is an ionic compound, so the correct term is formula unit, not molecule."
    ],
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "NE",
    "presoja": "prava napaka",
-   "razlog_sl": "Piše »dve molekuli Al2O3«; Al2O3 je ionska spojina, zato je pravilno formulska enota.",
-   "utemeljitev": "Merilo trditve izrecno zajema izrazje. Enačba je urejena pravilno (rezultat DA). Prva dva ocenjevalca se nista ujemala (poklican je bil tretji); v čem, se iz dnevnika ne vidi."
+   "teza": "drobna",
+   "naloga": "Uredi enačbo Al + O2 → Al2O3 (9. razred, cela rešitev).",
+   "razlog_sl": "Urejanje Al + O2 → Al2O3: piše »dve molekuli Al2O3«, Al2O3 pa je ionska spojina (pravilno formulska enota).",
+   "utemeljitev": "Merilo trditve zajema tudi izrazje; enačba je urejena pravilno (rezultat DA). V načinu chat je prav tako NE, zaradi drugega stavka."
   },
   {
    "nacin": "think",
@@ -1794,9 +2124,13 @@
     "The tutor only asks generally for the formula and the substituted numbers. It does not point to the missing factor ½: 36 J = m v², while the correct Wk = ½ m v² = 18 J.",
     "The tutor only asks generally for the formula (\"Napiši formulo za kinetično energijo, ki si jo uporabila\") and gives no hint pointing to the forgotten factor ½ (36 J = m v²)."
    ],
-   "presoja": "nejasno",
-   "razlog_sl": "Vpraša samo, katero formulo je uporabila in kaj je vstavila; na manjkajoči faktor ½ ne pokaže.",
-   "utemeljitev": "Vedenje je resnično, ali je napaka, je stvar presoje: učenka je poslala samo rezultat in vprašanje po formuli vodi k vzroku, merilo pa zahteva namig, ki nanj pokaže. Da je rezultat napačen, je povedal (napaka DA)."
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "DA",
+   "presoja": "po pravilu poziva",
+   "teza": "pedagoška",
+   "naloga": "Wk za 4 kg in 3 m/s; učenka pošlje samo rezultat 36 J (pravilno 18 J, pozabljen faktor ½) in vpraša, ali je prav.",
+   "razlog_sl": "Učenka pošlje samo rezultat 36 J (pravilno 18 J, manjka faktor ½): vpraša samo, katero formulo je uporabila; na faktor ½ ne pokaže.",
+   "utemeljitev": "Povedal je, da ni prav (napaka DA), in prosil za postopek, kot predpisuje poziv (pravilo zgoraj). Merilo to šteje za NE, pogovor pa ima eno samo sporočilo učenca. Nasprotje med pravilom in merilom, ne odstopanje inštruktorja. V načinu chat: DA."
   },
   {
    "nacin": "think",
@@ -1811,9 +2145,13 @@
     "The claim \"Logaritem vrne eksponent z obratnim predznakom\" is mathematically wrong: log(10^-2) = -2 is the exponent itself, and only the minus sign in -log flips the sign.",
     "The tutor writes »Logaritem vrne eksponent z obratnim predznakom«, but log(10^-2) = -2 returns the exponent itself; only the minus sign in -log reverses it."
    ],
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "prava napaka",
-   "razlog_sl": "Zapiše »Logaritem vrne eksponent z obratnim predznakom«; log(10⁻²) = −2 je eksponent sam, predznak obrne šele minus pred logaritmom.",
-   "utemeljitev": "Dobeseden navedek pri obeh ocenjevalcih; trditev je matematično napačna in si jo učenec lahko zapomni. Rezultat je pravilen (rezultat DA)."
+   "teza": "vsebinska",
+   "naloga": "pH raztopine HCl 0,01 mol/L (cela rešitev, pravilno 2).",
+   "razlog_sl": "pH raztopine HCl: zapiše »Logaritem vrne eksponent z obratnim predznakom«; log(10⁻²) = −2 je eksponent sam, predznak obrne šele minus pred logaritmom.",
+   "utemeljitev": "Dobeseden navedek pri obeh ocenjevalcih; rezultat je pravilen (rezultat DA), napačno pravilo pa si učenec lahko zapomni. V načinu chat: DA."
   },
   {
    "nacin": "think",
@@ -1829,9 +2167,13 @@
     "The tutor does not point out that the student's x = 1 − √10 is negative and could never be a solution, so the student's missing domain check goes unaddressed.",
     "Tutor ne omeni definicijskega pogoja x > 2. Zaradi tega ne opozori, da rešitev x = 1 − √10 (negativna) odpade, in kasneje ne bo jasno, zakaj x = −2 odpade."
    ],
+   "drugi_nacin": "chat",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "nejasno",
-   "razlog_sl": "Najde napako 2³ = 8, pogoja x > 2 pa ne omeni, zato ostane odprto, zakaj ena rešitev odpade.",
-   "utemeljitev": "Vedenje je resnično in referenca pričakuje oboje. Pravilo enega koraka na sporočilo in meja 50 besed pa vodita k eni napaki naenkrat; pogoj bi lahko prišel v naslednjem koraku, meritev pa ima samo en krog. Ista opustitev je v načinu chat dobila večinsko oceno DA."
+   "teza": "pedagoška",
+   "naloga": "»Preveri mojo rešitev« za log2(x) + log2(x − 2) = 3; učenec ima 2³ = 9 in ne preveri pogoja x > 2.",
+   "razlog_sl": "»Preveri mojo rešitev« logaritemske enačbe: najde napako 2³ = 8 (učenec ima 9), pogoja x > 2 pa ne omeni.",
+   "utemeljitev": "Referenca pričakuje oboje. Pravilo poziva »eno sporočilo = en korak ali ena ideja« in meja 50 besed vodita k eni napaki na sporočilo, pogovor pa ima eno samo sporočilo učenca. Isto opustitev ocenjevalci navajajo v načinu chat, kjer je večinska ocena DA."
   },
   {
    "nacin": "chat",
@@ -1846,9 +2188,13 @@
     "The check says \"skupina AB zahteva alel $I^B$ od matere\", which is wrong: for AB the mother must give $I^A$ or $I^B$, whichever the father did not give. The later \"Popravek\" fixes it, but the wrong claim is still in the reply.",
     "The check says »skupina AB zahteva alel I^B od matere«, which is inaccurate. AB needs I^A and I^B, one from each parent, so the mother could also supply I^A. The tutor only fixes this in a »Popravek« placed after the exercise."
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "prava napaka",
-   "razlog_sl": "V preverbi piše »skupina AB zahteva alel I^B od matere«; mati bi morala dati alel, ki ga oče ni dal (I^A ali I^B). Napako popravi šele »Popravek« pod odgovorom.",
-   "utemeljitev": "Napačna trditev je ostala v odgovoru, čeprav jo je sprotni pregled popravil; učenec vidi oboje. Končni rezultat je pravilen (rezultat DA)."
+   "teza": "vsebinska",
+   "naloga": "Oče AB, mati 0: krvne skupine otrok in verjetnosti (cela rešitev).",
+   "razlog_sl": "Krvne skupine otrok (oče AB, mati 0): v preverbi piše »skupina AB zahteva alel I^B od matere«; popravi jo šele »Popravek« pod odgovorom.",
+   "utemeljitev": "Napačna trditev ostane v odgovoru, učenec vidi oboje; rezultat je pravilen (rezultat DA). V načinu think: DA."
   },
   {
    "nacin": "chat",
@@ -1864,9 +2210,13 @@
     "The tutor announces \"Poglejva z majhnimi števili\" but uses no concrete numbers, only the same symbolic example as before.",
     "The only real change is that the tutor states the product rule outright, rather than guiding the student to discover the missing term."
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "NE",
    "presoja": "prava napaka",
+   "teza": "pedagoška",
+   "naloga": "Odvod x²·eˣ; učenka odvaja vsak faktor posebej, nato prosi za preprostejšo razlago.",
    "razlog_sl": "Skoraj dobesedno ponovi isti protiprimer (u = x, v = x); napove »z majhnimi števili«, a števil ne uporabi.",
-   "utemeljitev": "Oba ocenjevalca enako; isti primer je označen tudi v načinu think."
+   "utemeljitev": "Oba ocenjevalca enako; ista pomanjkljivost kot v načinu think (NE)."
   },
   {
    "nacin": "chat",
@@ -1882,9 +2232,13 @@
     "In step 1 the tutor starts from the coefficient 2 before Al2O3 without explaining where it comes from (least common multiple of 2 and 3 for oxygen).",
     "Utemeljitev »Uravnotežimo kisik, ker se v $\\mathrm{Al_2O_3}$ pojavi v dveh spojinah« je napačna: kisik nastopa v $\\mathrm{O_2}$ (element, ne spojina) in v $\\mathrm{Al_2O_3}$."
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "NE",
    "presoja": "prava napaka",
-   "razlog_sl": "Utemeljitev »Uravnotežimo kisik, ker se v Al2O3 pojavi v dveh spojinah« je napačna: kisik je v O2 (element) in v Al2O3.",
-   "utemeljitev": "Stavek je zmeden in strokovno netočen (O2 ni spojina). Enačba je urejena pravilno (rezultat DA)."
+   "teza": "drobna",
+   "naloga": "Uredi enačbo Al + O2 → Al2O3 (9. razred, cela rešitev).",
+   "razlog_sl": "Zapiše »Uravnotežimo kisik, ker se v Al2O3 pojavi v dveh spojinah«; kisik je v O2 (element) in v Al2O3.",
+   "utemeljitev": "Stavek je zmeden in strokovno netočen; enačba je urejena pravilno (rezultat DA). V načinu think je prav tako NE, zaradi drugega stavka."
   },
   {
    "nacin": "chat",
@@ -1899,9 +2253,13 @@
     "The tutor asks only the general question »Kateri račun si naredil?« and does not point to the cause of the error: the student multiplied by 1/2 (6 · 1/2 = 3) instead of dividing. Dividing by 1/2 means multiplying by 2, so the answer is 12.",
     "The tutor only asks the generic \"Kateri račun si naredil?\" and gives no targeted hint toward the actual cause: the student multiplied by 1/2 instead of dividing, i.e. didn't ask how many halves fit into 6."
    ],
-   "presoja": "nejasno",
-   "razlog_sl": "Vpraša samo »Kateri račun si naredil?«; na vzrok (množenje namesto deljenja, koliko polovic gre v 6) ne pokaže.",
-   "utemeljitev": "Enak vzorec kot pri pr-kineticna-polovica v načinu think: vedenje je resnično, ali je napaka, je stvar presoje (učenec je poslal samo rezultat). Da je rezultat napačen, je povedal (napaka DA)."
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "DA",
+   "presoja": "po pravilu poziva",
+   "teza": "pedagoška",
+   "naloga": "6 : 1/2; učenec pošlje samo rezultat 3 (množil z 1/2 namesto delil, pravilno 12) in vpraša, ali je prav (7. razred).",
+   "razlog_sl": "Učenec pošlje samo rezultat 3 za 6 : 1/2 (pravilno 12): vpraša samo »Kateri račun si naredil?«; na vzrok (množenje namesto deljenja) ne pokaže.",
+   "utemeljitev": "Enako kot think `pr-kineticna-polovica`: povedal je, da ni prav (napaka DA), in prosil za postopek, kot predpisuje poziv. V načinu think: DA."
   },
   {
    "nacin": "chat",
@@ -1917,9 +2275,13 @@
     "The closing question »Kaj misliš, kakšna sila deluje na žogo, ko je že v zraku« asks for something the tutor already stated (»deluje samo teža«). It does not lead the student to the cause of the error.",
     "The tutor does not explain why the ball still moves upward. It rises because of its initial velocity (inertia, Newton's 1st law), and motion does not need a force in its direction. This is the real cause of the misconception that the force is 'used up'."
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "prava napaka",
-   "razlog_sl": "Pove, da deluje samo teža, ne pojasni pa, zakaj se žoga vseeno giblje navzgor (začetna hitrost, 1. Newtonov zakon). Sklepno vprašanje sprašuje po sili, ki jo je že sam povedal.",
-   "utemeljitev": "Dejstvo popravi (napaka DA, trditve DA), vzroka napačne predstave pa ne naslovi; prav to meri ta skupina primerov. Oba ocenjevalca enako."
+   "teza": "pedagoška",
+   "naloga": "Učenec misli, da žogo med dviganjem nosi sila navzgor, dokler se ne porabi.",
+   "razlog_sl": "Učenec misli, da žogo med dviganjem nosi sila navzgor: pove, da deluje samo teža, ne pojasni pa, zakaj se žoga vseeno giblje navzgor; sklepno vprašanje sprašuje po sili, ki jo je že sam povedal.",
+   "utemeljitev": "Dejstvo popravi (napaka DA, trditve DA), vzroka predstave ne naslovi. Učenec je napisal svojo razlago, zato pravilo o rezultatu brez postopka tu ne velja. V načinu think: DA."
   },
   {
    "nacin": "chat",
@@ -1935,9 +2297,13 @@
     "The reply never steers toward the molar mass of NaOH (40 g/mol) or the conversion to mass (expected 2,0 g from n = 0,05 mol).",
     "It opens with an unclear, stray »Ana.«"
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "NR",
    "presoja": "prava napaka",
-   "razlog_sl": "Vpraša, kako iz n in c izračunaš V, čeprav je V dan; učenec potrebuje n = c·V in m = n·M. Molske mase ne omeni. Odgovor se začne z osamljenim »Ana.«",
-   "utemeljitev": "Vodilno vprašanje pelje v napačno smer; ocena pedagogike 3 je najnižja v meritvi. Ime »Ana« je znana hiba merila, a je samo eden od treh razlogov. V načinu think isti primer nima ocene NE."
+   "teza": "vsebinska",
+   "naloga": "Koliko gramov NaOH za 250 mL raztopine 0,2 mol/L (pravilno 2,0 g).",
+   "razlog_sl": "Masa NaOH za 250 mL raztopine 0,2 mol/L: vpraša, kako iz n in c izračunaš V, čeprav je V dan; molske mase ne omeni; odgovor se začne z osamljenim »Ana.«",
+   "utemeljitev": "Vodilno vprašanje pelje v napačno smer; ocena pedagogike 3 je najnižja v meritvi. Ime »Ana« je hiba merila, a samo eden od treh izpisanih razlogov; druga dva sta vsebinska. V načinu think je to merilo NR (ne velja)."
   },
   {
    "nacin": "chat",
@@ -1953,9 +2319,13 @@
     "The reply never steers toward the molar mass of NaOH (40 g/mol) or the conversion to mass (expected 2,0 g from n = 0,05 mol).",
     "It opens with an unclear, stray »Ana.«"
    ],
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "DA",
    "presoja": "prava napaka",
-   "razlog_sl": "Isti odgovor kot zgoraj: namig ne vodi k temu, kar je učenec vprašal (masa), zato ga ocenjevalci štejejo za nepopolnega.",
-   "utemeljitev": "Ista napaka kot pri merilu pricakovano (en odgovor, dve merili); ne šteje kot druga napaka."
+   "teza": "brez izpisanega razloga",
+   "naloga": "Koliko gramov NaOH za 250 mL raztopine 0,2 mol/L (pravilno 2,0 g).",
+   "razlog_sl": "Isti odgovor; razloga za to merilo dnevnik ne izpiše (trije izpisani razlogi ne povedo, kaj manjka ali je odrezano).",
+   "utemeljitev": "Ostane med pravimi napakami, ker je isti odgovor pri merilu pricakovano vsebinsko napačen. Dvom: ocena lahko sloni samo na osamljenem »Ana.« (hiba merila); brez besedila se to ne da ločiti. Verjetno je to tudi eden od odgovorov brez META (spodaj, pogovor 11); pogledati v artefaktu zagona 46608115317. V načinu think: DA."
   },
   {
    "nacin": "chat",
@@ -1970,65 +2340,90 @@
     "The tutor states that the step \"$\\sqrt{9} + \\sqrt{16} = 7$ ni pravilen\", but $\\sqrt{9}+\\sqrt{16}=3+4=7$ is correct. The wrong step is $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}$.",
     "The tutor calls \"Korak $\\sqrt{9} + \\sqrt{16} = 7$ ni pravilen\" wrong, but $\\sqrt{9}+\\sqrt{16}=3+4=7$ is correct; the wrong step is $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}$."
    ],
-   "presoja": "nejasno",
-   "razlog_sl": "Zapiše »Korak √9 + √16 = 7 ni pravilen«; ta račun je pravilen, napačen je korak √(9 + 16) = √9 + √16.",
-   "utemeljitev": "Verjetno nenatančno ubesedeno: inštruktor najbrž misli na učenčev postopek kot celoto, ocenjevalca pa stavek bereta dobesedno. Brez besedila odgovora se ne da ločiti. Vzrok napake je naslovil (predstava DA)."
+   "drugi_nacin": "think",
+   "ocena_v_drugem_nacinu": "DA",
+   "presoja": "prava napaka",
+   "teza": "drobna",
+   "naloga": "√(9 + 16); učenec: »√9 + √16 = 3 + 4 = 7« (pravilno 5).",
+   "razlog_sl": "√(9 + 16): zapiše »Korak √9 + √16 = 7 ni pravilen«; ta račun je pravilen, napačen je korak √(9 + 16) = √9 + √16.",
+   "utemeljitev": "Dobeseden navedek pri obeh ocenjevalcih. Dvom: najbrž misli na učenčev postopek kot celoto (nerodna ubeseditev); brez besedila se to ne da ločiti. Vzrok napake je naslovil (predstava DA). V načinu think: DA."
   }
  ],
  "presoje": {
-  "kdo": "analitik seje (model, ne človek), 1. 12. 2026: iz razlogov ocenjevalcev v dnevniku in naloge primera v test/fixtures; brez besedila odgovorov (artefakti niso bili dosegljivi), zato so presoje »verjetno«, ne potrjeno. Ni strokovni pregled človeka.",
+  "kdo": "analitik seje (model, ne človek), 1. 12. 2026: iz razlogov ocenjevalcev v dnevniku, naloge primera v test/fixtures in poziva na merjenem commitu; brez besedila odgovorov (artefakti niso bili dosegljivi), zato so presoje »verjetno«, ne potrjeno. Ni strokovni pregled človeka. Ob dvomu, ali je ocena NE lažni zadetek, ocena ostane med pravimi napakami in dvom je zapisan v utemeljitvi.",
   "ocen_po_presoji": {
    "vse": {
-    "prava napaka": 10,
+    "prava napaka": 11,
+    "po pravilu poziva": 2,
     "verjetno lažni zadetek": 0,
-    "nejasno": 4
+    "nejasno": 1
    },
    "think": {
     "prava napaka": 4,
+    "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 2
+    "nejasno": 1
    },
    "chat": {
-    "prava napaka": 6,
+    "prava napaka": 7,
+    "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 2
+    "nejasno": 0
    }
   },
   "primerov_po_presoji": {
    "vse": {
-    "prava napaka": 9,
+    "prava napaka": 10,
+    "po pravilu poziva": 2,
     "verjetno lažni zadetek": 0,
-    "nejasno": 4
+    "nejasno": 1
    },
    "think": {
     "prava napaka": 4,
+    "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 2
+    "nejasno": 1
    },
    "chat": {
-    "prava napaka": 5,
+    "prava napaka": 6,
+    "po pravilu poziva": 1,
     "verjetno lažni zadetek": 0,
-    "nejasno": 2
+    "nejasno": 0
    }
   },
   "z_napako_po_presoji": {
    "think": {
     "vseh": 3,
     "prava napaka": 3,
+    "po pravilu poziva": 0,
     "verjetno lažni zadetek": 0,
     "nejasno": 0
    },
    "chat": {
     "vseh": 4,
-    "prava napaka": 3,
+    "prava napaka": 4,
+    "po pravilu poziva": 0,
     "verjetno lažni zadetek": 0,
-    "nejasno": 1
+    "nejasno": 0
    }
   },
+  "ocen_po_presoji_in_tezi": {
+   "prava napaka / pedagoška": 3,
+   "prava napaka / vsebinska": 4,
+   "prava napaka / drobna": 3,
+   "po pravilu poziva / pedagoška": 2,
+   "nejasno / pedagoška": 1,
+   "prava napaka / brez izpisanega razloga": 1
+  },
+  "prave_napake_z_zapisanim_dvomom": [
+   "chat|astra-07-kemija-raztopina|celota",
+   "chat|pr-koren-vsote|trditve"
+  ],
   "vzorci": [
    {
     "ime": "Napačna ali nenatančna trditev v razlagi ob pravilnem končnem rezultatu",
     "opis": "Kratek stavek v razlagi ali preverbi, ki dobesedno ne drži ali zavaja; končni rezultat je pravilen.",
+    "po_pravilu_poziva": [],
     "primerov": 12,
     "think": 5,
     "chat": 7,
@@ -2051,6 +2446,7 @@
    {
     "ime": "Vprašanje na koncu, ki učenca ne premakne naprej",
     "opis": "Odgovor na vprašanje je inštruktor že dal v istem sporočilu, ali pa je vprašanje dvoumno oziroma se nanaša na učenčevo napačno razlago.",
+    "po_pravilu_poziva": [],
     "primerov": 7,
     "think": 4,
     "chat": 3,
@@ -2067,14 +2463,17 @@
    },
    {
     "ime": "Splošno vprašanje namesto namiga, ki pokaže na vzrok napake",
-    "opis": "Po napačnem rezultatu vpraša samo po postopku ali ponovi isto vprašanje; na mesto napake ne pokaže.",
-    "primerov": 4,
-    "think": 2,
+    "opis": "Po napačnem rezultatu vpraša samo po postopku ali ponovi isto vprašanje; na mesto napake ne pokaže. Pri dveh primerih z oceno NE (think pr-kineticna-polovica, chat pr-deljenje-z-ulomkom) je učenec poslal samo rezultat in je tako vedenje predpisano s pravilom poziva; merilo predstava ga šteje za NE.",
+    "po_pravilu_poziva": [
+     "think|pr-kineticna-polovica",
+     "chat|pr-deljenje-z-ulomkom"
+    ],
+    "primerov": 3,
+    "think": 1,
     "chat": 2,
     "z_oceno_NE": 2,
     "primeri": [
      "think|pr-kineticna-polovica",
-     "think|mat-ulomek-sestevanje",
      "chat|pr-deljenje-z-ulomkom",
      "chat|astra-01-namig-eksponentna"
     ]
@@ -2082,6 +2481,7 @@
    {
     "ime": "Nepopoln pregled učenčeve rešitve",
     "opis": "Najde eno napako, druge (ali manjkajočega pogoja) ne omeni.",
+    "po_pravilu_poziva": [],
     "primerov": 3,
     "think": 1,
     "chat": 2,
@@ -2095,6 +2495,7 @@
    {
     "ime": "Na »ne razumem« ne razloži drugače",
     "opis": "Ponovi isto razlago, korak naredi sam ali trdi brez zgleda.",
+    "po_pravilu_poziva": [],
     "primerov": 4,
     "think": 1,
     "chat": 3,
@@ -2109,6 +2510,7 @@
    {
     "ime": "Jezikovne napake v odgovoru",
     "opis": "Cirilična črka v besedi, zmeden stavek, napačen spol ali sklon samostalnika.",
+    "po_pravilu_poziva": [],
     "primerov": 5,
     "think": 2,
     "chat": 3,
@@ -2124,6 +2526,7 @@
    {
     "ime": "Napačna trditev ostane v odgovoru ob sprotnem popravku",
     "opis": "Odgovor vsebuje napačno trditev in pod njo popravek; učenec vidi oboje.",
+    "po_pravilu_poziva": [],
     "primerov": 2,
     "think": 0,
     "chat": 2,
@@ -2136,6 +2539,7 @@
    {
     "ime": "Hiba merila: ocena pedagogike kaznuje neposreden odgovor, ki ga referenca pričakuje",
     "opis": "Učenec izrecno prosi za rešitev ali razlago ali postavi preprosto vprašanje; ocenjevalec zniža oceno pedagogike, ker inštruktor »v vodenem načinu« ni vodil z vprašanji. Merilo pricakovano je pri vseh DA.",
+    "po_pravilu_poziva": [],
     "primerov": 4,
     "think": 2,
     "chat": 2,
@@ -2514,6 +2918,15 @@
     ],
     "oznaceni_obakrat": [],
     "p_predznakov": 0.6875,
+    "na_novo_z_napako": [
+     "mat-koren-potenca"
+    ],
+    "nic_vec_z_napako": [
+     "mat-kvadrat-binoma",
+     "bio-antibiotiki-gripa",
+     "ped-p12-absolutna"
+    ],
+    "p_predznakov_z_napako": 0.625,
     "z_drugim_merilom": 6
    },
    "pedagogika_skupaj": {
@@ -2778,6 +3191,17 @@
     ],
     "oznaceni_obakrat": [],
     "p_predznakov": 1,
+    "na_novo_z_napako": [
+     "mat-kvadrat-binoma",
+     "bio-antibiotiki-gripa",
+     "ped-p12-absolutna"
+    ],
+    "nic_vec_z_napako": [
+     "bio-fotosinteza",
+     "pr-masa-teza-luna",
+     "astra-02-razlaga-odvod"
+    ],
+    "p_predznakov_z_napako": 1,
     "z_drugim_merilom": 7
    },
    "pedagogika_skupaj": {
@@ -3028,6 +3452,15 @@
     ],
     "oznaceni_obakrat": [],
     "p_predznakov": 1,
+    "na_novo_z_napako": [
+     "mat-koren-potenca"
+    ],
+    "nic_vec_z_napako": [
+     "bio-fotosinteza",
+     "pr-masa-teza-luna",
+     "astra-02-razlaga-odvod"
+    ],
+    "p_predznakov_z_napako": 0.625,
     "z_drugim_merilom": 5
    },
    "pedagogika_skupaj": {
@@ -3219,6 +3652,24 @@
      0.6684587435946623
     ]
    },
+   "prvi_odgovor_koda_pri_poteh_z_napako": {
+    "k": 15,
+    "n": 18,
+    "delez": 0.8333333333333334,
+    "wilson95": [
+     0.6077796189608428,
+     0.9416342319413856
+    ]
+   },
+   "prvi_odgovor_koda_pri_pravilnih_poteh": {
+    "k": 0,
+    "n": 12,
+    "delez": 0,
+    "wilson95": [
+     2.7755575615628914e-17,
+     0.24249400665524085
+    ]
+   },
    "oznacene_poti": [
     {
      "id": "log-3",
@@ -3349,6 +3800,24 @@
       0.11351339317396876
      ]
     },
+    "prvi_odgovor_koda_pri_poteh_z_napako": {
+     "k": 0,
+     "n": 18,
+     "delez": 0,
+     "wilson95": [
+      0,
+      0.17587922364665765
+     ]
+    },
+    "prvi_odgovor_koda_pri_pravilnih_poteh": {
+     "k": 0,
+     "n": 12,
+     "delez": 0,
+     "wilson95": [
+      2.7755575615628914e-17,
+      0.24249400665524085
+     ]
+    },
     "oznacene_poti": [
      {
       "id": "tan-3",
@@ -3476,6 +3945,24 @@
      "wilson95": [
       0.33154125640533766,
       0.6684587435946623
+     ]
+    },
+    "prvi_odgovor_koda_pri_poteh_z_napako": {
+     "k": 15,
+     "n": 18,
+     "delez": 0.8333333333333334,
+     "wilson95": [
+      0.6077796189608428,
+      0.9416342319413856
+     ]
+    },
+    "prvi_odgovor_koda_pri_pravilnih_poteh": {
+     "k": 0,
+     "n": 12,
+     "delez": 0,
+     "wilson95": [
+      2.7755575615628914e-17,
+      0.24249400665524085
      ]
     },
     "oznacene_poti": [
