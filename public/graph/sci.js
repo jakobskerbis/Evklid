@@ -48,18 +48,20 @@ const store = {
 
 // Tipke: [napis, vstavi, 2nd napis, 2nd vstavi]. »@« je mesto kazalca po vstavljanju.
 export const FN_KEYS = [
-  ["2nd", "#2nd"], ["x²", "²", "x³", "³"], ["xʸ", "^(", "ⁿ√x", "root(@;)"], ["√", "√(", "∛", "∛("], ["x⁻¹", "⁻¹", "|x|", "abs("], ["◀", "#left"],
-  ["sin", "sin(", "sin⁻¹", "arcsin("], ["cos", "cos(", "cos⁻¹", "arccos("], ["tan", "tan(", "tan⁻¹", "arctan("], ["ln", "ln(", "eˣ", "e^("], ["log", "log(", "10ˣ", "10^("], ["▶", "#right"],
+  ["2nd", "#2nd"], ["x²", "²", "x³", "³"], ["xʸ", "^("], ["√", "√(", "∛", "∛("], ["x⁻¹", "⁻¹"], ["|x|", "abs("],
+  ["sin", "sin(", "sin⁻¹", "arcsin("], ["cos", "cos(", "cos⁻¹", "arccos("], ["tan", "tan(", "tan⁻¹", "arctan("], ["ln", "ln(", "eˣ", "e^("], ["log", "log(", "10ˣ", "10^("], ["ⁿ√x", "root(@;)"],
   ["(", "(", "M+", "#m+"], [")", ")", "M−", "#m-"], ["π", "π", "e", "e"], ["n!", "!", "nCr", "nCr(@;)"], ["°′″", "#dms", "nPr", "nPr(@;)"], ["%", "%", "logₐ", "logb(@;)"],
   ["x", "x", "y", "y"], ["=", "=", "<", "<"], ["d/dx", "d/dx(@)", "f(x)=", "f(x)="], ["∫", "∫(@;;)", "i", "i"], [";", ";", ">", ">"], ["⋯", "#more"],
 ];
+// ◀ ▲ ▼ ▶: nizka vrstica nad števkami (j, 1. 12. 2026; ▲ ▼ gor/dol v zapisu, sicer prejšnji računi)
+const ARROW_KEYS = [["◀", "#left"], ["▲", "#up"], ["▼", "#down"], ["▶", "#right"]];
 const NUM_KEYS = [
   ["7", "7"], ["8", "8"], ["9", "9"], ["⌫", "#del"], ["AC", "#ac"],
   ["4", "4"], ["5", "5"], ["6", "6"], ["×", "×"], ["÷", "÷"],
   ["1", "1"], ["2", "2"], ["3", "3"], ["+", "+"], ["−", "−"],
   ["0", "0"], [",", "#dec"], ["×10ˣ", "×10^("], ["Ans", "Ans", "MR", "M"], ["=", "#eq"],
 ];
-const KEY_LABEL = { "#units": "sc.units", "#2nd": "sc.second", "#left": "sc.left", "#right": "sc.right", "#del": "sc.del", "#ac": "sc.ac", "#eq": "sc.equals", "#more": "sc.more" };
+const KEY_LABEL = { "#units": "sc.units", "#2nd": "sc.second", "#left": "sc.left", "#right": "sc.right", "#up": "sc.up", "#down": "sc.down", "#del": "sc.del", "#ac": "sc.ac", "#eq": "sc.equals", "#more": "sc.more" };
 // spomin M (kot na kalkulatorju): M+ prišteje rezultat, M− ga odšteje, MR vstavi M, MC izbriše
 const MEM_LABEL = { "#m+": "sc.mPlus", "#m-": "sc.mMinus", M: "sc.mRecall", "#mc": "sc.mClear" };
 // Meni »⋯«: vse funkcije po skupinah. [napis (TeX), vstavi]
@@ -396,7 +398,7 @@ export function createScientific(root, opts) {
       .join("");
   }
   renderFn();
-  $(".sc-num").innerHTML = NUM_KEYS.map((k) => keyHtml(k, "n")).join("");
+  $(".sc-num").innerHTML = `<div class="sc-arrows">${ARROW_KEYS.map((k) => keyHtml(k, "arrow")).join("")}</div>${NUM_KEYS.map((k) => keyHtml(k, "n")).join("")}`;
 
   function setSecond(on) {
     second = on;
@@ -538,6 +540,79 @@ export function createScientific(root, opts) {
     const p = stepCaret(entry.base, input.value, s, d);
     input.setSelectionRange(p, p);
     showEntry();
+  }
+
+  // ▲ ▼: mesto kazalca nad/pod trenutnim v izrisu (števec ↔ imenovalec, osnova ↔ eksponent, meje ∫ ∑, vrstice
+  // matrike); kjer ga ni (ali v prazni vrstici), prejšnji vnosi kot na pravem kalkulatorju
+  function vert(d, quiet) {
+    // med listanjem po prejšnjih računih ▲ ▼ listata naprej (ne v ulomek priklicanega vnosa); urejanje recall ponastavi
+    const p = d && recall < 0 && input.value && entry.base?.ok ? vertStop(d) : null;
+    if (p != null) {
+      input.setSelectionRange(p, p);
+      return showEntry();
+    }
+    recallStep(d, quiet);
+  }
+  // začeti vnos se ne izgubi: ▼ za zadnjim prejšnjim vnosom ga vrne
+  let draft = "";
+  function recallStep(d, quiet) {
+    const n = st.history.length;
+    if (!n || (d > 0 && recall < 0)) return input.value && !quiet && refused(); // strojna tipka brez tresljaja
+    if (recall < 0) draft = input.value;
+    recall = d < 0 ? (recall < 0 ? n - 1 : Math.max(0, recall - 1)) : recall + 1;
+    if (recall >= n) recall = -1;
+    input.value = recall >= 0 ? st.history[recall].text : draft;
+    input.setSelectionRange(input.value.length, input.value.length);
+    update();
+  }
+  // mesto v smeri d (−1 gor, 1 dol): le znotraj iste dvodimenzionalne zgradbe (iz števca ne v vrstico za ulomkom)
+  function vertStop(d) {
+    if (entry.text !== input.value) showEntry();
+    const prev = $(".sc-preview");
+    const cur = input.selectionStart ?? input.value.length;
+    const shown = prev.innerHTML;
+    const caret = prev.querySelector(".sc-caret")?.getBoundingClientRect();
+    let best = null;
+    try {
+      prev.innerHTML = entryHtml(stopsTex(entry.base));
+      const pts = [...prev.querySelectorAll("[data-evk-p]")].map((el) => {
+        const b = (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect();
+        return { el, p: Number(el.dataset.evkP), x: b.left, y: (b.top + b.bottom) / 2 };
+      });
+      let o = pts.find((q) => q.p === cur);
+      if (!o && caret) o = pts.reduce((a, q) => (!a || Math.hypot(q.x - caret.left, q.y - (caret.top + caret.bottom) / 2) < Math.hypot(a.x - caret.left, a.y - (caret.top + caret.bottom) / 2) ? q : a), null);
+      if (o) {
+        for (const q of pts) {
+          const tier = q.p !== o.p && (d < 0 ? q.y < o.y - 2 : q.y > o.y + 2) ? stacked(o.el, q.el, prev) : 0;
+          if (!tier) continue;
+          // najprej druga vrstica istega sklada (spodnja → zgornja meja ∫), nato vstop, nato izstop
+          const s = tier * 1e4 + Math.abs(q.x - o.x) + 0.5 * Math.abs(q.y - o.y);
+          if (!best || s < best.s) best = { s, p: q.p };
+        }
+      }
+    } catch {}
+    prev.innerHTML = shown;
+    return best && Number.isFinite(best.p) ? best.p : null;
+  }
+  // a → b je navpičen korak: oba v različnih vrsticah istega navpičnega sklada (ulomek, meje, matrika), ali b v
+  // potenci/indeksu, a zunaj nje (x| → x^|), ali iz potence/indeksa nazaj na osnovo; ne iz števca v vrstico za ulomkom
+  function stacked(a, b, top) {
+    const up = (el) => {
+      const out = [];
+      for (let x = el; x && x !== top; x = x.parentElement) out.push(x);
+      return out;
+    };
+    const pa = up(a);
+    const pb = up(b);
+    const lca = pa.find((x) => pb.includes(x));
+    if (!lca) return false;
+    const below = (path) => path.slice(0, path.indexOf(lca));
+    const va = below(pa).filter((x) => x.classList.contains("vlist"));
+    const vb = below(pb).filter((x) => x.classList.contains("vlist"));
+    if (lca.classList.contains("vlist") || lca.closest(".vlist-r") === lca) return 1; // vrstici istega sklada
+    if (vb.length && !va.length) return 2; // v potenco, indeks, mejo
+    if (va.length && !vb.length && below(pa).some((x) => x.classList.contains("msupsub"))) return 3; // iz potence na osnovo
+    return 0;
   }
 
   // Vrstica je formula iz zbirke (insert z replace): njene črke so neznanke, zato shranjene spremenljivke z istim
@@ -1358,6 +1433,8 @@ export function createScientific(root, opts) {
     } else if (ins === "#del") del();
     else if (ins === "#left") move(-1);
     else if (ins === "#right") move(1);
+    else if (ins === "#up") vert(-1);
+    else if (ins === "#down") vert(1);
     else if (ins === "#dec") insert(comma() ? "," : ".");
     else if (ins === "#dms") dmsKey();
     else if (MEM_LABEL[ins]) memory(ins);
@@ -1463,15 +1540,10 @@ export function createScientific(root, opts) {
         input.value = "";
         update();
       }
-    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && st.history.length && (!input.value || recall >= 0)) {
-      // ↑ prikliče prejšnje vnose (kot na pravem kalkulatorju), ↓ gre nazaj
+    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.isComposing && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      // ↑ ↓ kot ▲ ▼: gor/dol v zapisu (ulomek, potenca, meje), sicer prejšnji vnosi (kot na pravem kalkulatorju)
       e.preventDefault();
-      const n = st.history.length;
-      recall = e.key === "ArrowUp" ? (recall < 0 ? n - 1 : Math.max(0, recall - 1)) : recall < 0 ? -1 : recall + 1;
-      if (recall >= n) recall = -1;
-      input.value = recall >= 0 ? st.history[recall].text : "";
-      input.setSelectionRange(input.value.length, input.value.length);
-      update();
+      vert(e.key === "ArrowUp" ? -1 : 1, true);
     } else if (!input.value && e.key.length === 1 && "+*/^!%".includes(e.key) && st.history.length) {
       // tipkovnica: operator na začetku nadaljuje z rezultatom
       e.preventDefault();
