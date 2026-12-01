@@ -1170,8 +1170,11 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 /* ◀ ▲ ▼ ▶: nizka vrstica nad števkami (j, 1. 12. 2026), v vseh postavitvah del bloka s števkami */
 .sc .sc-num { grid-template-rows: auto; }
 .sc .sc-arrows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: inherit; }
-.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 40px; font-size: 1rem; } /* najmanj 40 px za prst (kalkulator-ipad, kalkulator-lezece) */
-@media (orientation: landscape) and (max-height: 340px) { .sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; } }
+/* telefon pokončno: nizka vrstica (34 px), da ostane prostor za podatke nad zapisom (sci-info-pokoncno); tablica 44 px;
+   ležeče in .sc-c so puščice stolpec ob števkah (spodaj) in so visoke kot števke */
+.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; font-size: 1rem; }
+.sc:is(.sc-p, .sc-c):not(.sc-pn) .sc-keys .sc-arrows .sc-key.arrow { min-height: 40px; }
+.sc.sc-tall .sc-keys .sc-arrows .sc-key.arrow { min-height: 44px; }
 /* ležeče (tipke v vrsti: funkcije | števke) in široko .sc-c: puščice kot stolpec levo od števk, brez dodatne vrstice,
    da ostane prostor za zapis in izid (kalkulator-lezece, kalkulator-ipad) */
 @media (orientation: landscape) and (max-height: 480px) {
