@@ -165,7 +165,11 @@ export function cacheKey(text, settings, mode, lite = false, pathTopic = null, w
   if (lite) parts.push("lite");
   // Kratki odgovori brez stikala »Podrobna razlaga« (27. 11.): shranjeni dolgi odgovori se ne vrnejo; ključi
   // vklopljene podrobne razlage ostanejo enaki kot prej.
-  else if (settings.detailed === false) parts.push("k1"); // normalizeSettings: privzeto false
+  // »k2« (1. 12., popravki poziva po meritvi zlatega nabora: goli napačen rezultat, »ne razumem«, Preverba; j na
+  // kartici: »Dvigni k1 → k2«): odgovori s »k1« so nastali pod starim pozivom in se ne vrnejo. Ključi podrobne
+  // razlage in lahkega načina ostanejo. Če se katera od teh sprememb poziva vrne po začetku pilota, oznako zamenjaj
+  // še enkrat, sicer se do 30 dni vračajo odgovori vrnjene različice.
+  else if (settings.detailed === false) parts.push("k2"); // normalizeSettings: privzeto false
   // Način B v krajši obliki (rezultat v prvem stavku, 17. 11.): shranjeni dolgi odgovori se ne vrnejo več, tudi ne ob
   // prošnji za celo rešitev v načinu A; ključi običajnih vprašanj v načinu A ostanejo.
   // »b3« (17. 11., Preizkus 3): vsi deli naloge v enem odgovoru, krajše za OŠ 1.–4., graf narisan; odgovori z »b2« se ne vrnejo.
@@ -353,13 +357,14 @@ export function createApp(store, opts = {}) {
   // Pomnilnik (točka D4): vzorci RSS po 10 s, Straža opozori nad 85 % meje gostovanja (server/pomnilnik.js).
   const pomnilnik = createPomnilnik({ zacni: opts.pomnilnik !== false });
   app.locals.pomnilnik = pomnilnik;
-  const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
+  const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, pilot: zdravje?.pilot() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
   app.get("/healthz/stanje", (_req, res) => {
     res.set("Cache-Control", "no-store");
     res.json(stanje());
   });
   // Javni alarm za drugi monitor UptimeRobot (server/zdravje.js razlogiAlarma): 200 »ok« ali 503 s kratkimi kodami
   // (baza, ai, posta, kopije, disk, pomnilnik, zagon, varnost) brez podrobnosti; podrobnosti so v /healthz/stanje.
+  // Bližnji konec pilota (stanje.pilot) ni koda alarma, opozori samo Straža (razlog v razlogiAlarma).
   app.get("/healthz/alarm", (_req, res) => {
     res.set("Cache-Control", "no-store");
     let bazaOk = true;

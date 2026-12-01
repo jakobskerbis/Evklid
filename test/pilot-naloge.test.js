@@ -54,8 +54,10 @@ async function withServer(fn) {
 // Račun z lastnim profilom (letnica rojstva `born`), potrjen e-naslov.
 async function account(client, store, email, born) {
   const call = client();
+  // Rojstni dan 1. 1.: starost je `born` vse leto. Z dnevom sredi januarja bi bil imetnik do tega dne leto mlajši in
+  // bi testi polnoletnih (18) in registracije (15) v prvih dneh januarja padli.
   const y = new Date().getFullYear() - born;
-  const r = await call("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, country: "SI", birth_date: `${y}-01-15` } });
+  const r = await call("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, country: "SI", birth_date: `${y}-01-01` } });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   store.db.prepare("UPDATE parents SET email_verified_at = datetime('now') WHERE email = ?").run(email);
   const s = await call("/api/students", { method: "POST", body: { name: "Maja", self: true, consent: true } });
