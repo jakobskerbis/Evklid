@@ -57,7 +57,12 @@ const PAGE = `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="v
 <script type="module">
 import { createCalculator } from "/graph/calc.js";
 localStorage.clear();
-localStorage.setItem("t-graph", JSON.stringify({ v: 1, zapis: 3, vejica: true, items: [{ id: "a", type: "expr", text: "y = sni(x", color: 0 }, { id: "b", type: "expr", text: "y = x^2 +", color: 1 }], view: { xmin: -6, xmax: 6, ymin: -6, ymax: 6 }, settings: {} }));
+const druga = new URLSearchParams(location.search).has("druga");
+// druga stran: drsniki a, b, c (abc(x je le brez zaklepaja, ne »abs«) in lastna funkcija sni, ki jo nato izbrišemo
+const items = druga
+  ? ["a = 1", "b = 1", "c = 1", "y = abc(x", "sni(x) = x^2", "y = sni(x"].map((text, i) => ({ id: "r" + i, type: "expr", text, color: i % 6 }))
+  : [{ id: "a", type: "expr", text: "y = sni(x", color: 0 }, { id: "b", type: "expr", text: "y = x^2 +", color: 1 }];
+localStorage.setItem("t-graph", JSON.stringify({ v: 1, zapis: 3, vejica: true, items, view: { xmin: -6, xmax: 6, ymin: -6, ymax: 6 }, settings: {} }));
 window.graph = createCalculator(document.getElementById("g"), { t: (k, p = {}) => k + JSON.stringify(p), icon: () => "", locale: () => "sl", toast() {}, storageKey: () => "t-graph", studentId: () => null });
 window.ready = true;
 </script>`;
@@ -99,6 +104,14 @@ test("Grafični: gumb »Popravi« popravi vrstico, nedokončan izraz pove, kaj m
     assert.equal(await page.inputValue('.gc-row[data-id="a"] .gc-input'), "y = sin(x)", engine);
     // shrani se z zamikom
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("t-graph")).items[0].text === "y = sin(x)");
+    await page.goto(`http://127.0.0.1:${server.address().port}/stran.html?druga`);
+    await page.waitForFunction(() => window.ready && document.querySelector('.gc-row[data-id="r5"] [data-act="fix"]'));
+    assert.match(await page.textContent('.gc-row[data-id="r3"] [data-act="fix"]'), /y = abc\(x\)/, `${engine}: abc z drsniki`);
+    assert.match(await page.textContent('.gc-row[data-id="r5"] [data-act="fix"]'), /y = sni\(x\)/, `${engine}: lastna funkcija sni`);
+    // definicijo izbrišemo: predlog ni več star, zdaj je »sin«
+    await page.evaluate(() => document.querySelector('.gc-row[data-id="r4"] [data-act="del"]').click());
+    await page.waitForFunction(() => !document.querySelector('.gc-row[data-id="r4"]'));
+    await page.waitForFunction(() => /y = sin\(x\)/.test(document.querySelector('.gc-row[data-id="r5"] [data-act="fix"]')?.textContent || ""));
     assert.deepEqual(errors, [], engine);
     await page.close();
   }

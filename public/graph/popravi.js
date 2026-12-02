@@ -30,12 +30,25 @@ export function nearName(w, own = new Set()) {
 }
 
 /**
- * Predlog popravka za vrstico z napako: { text, key, params } (key je ključ i18n za opis napake) ali null.
- * err je napaka iz modela ({ code, info }); own so imena funkcij, ki jih je definiral učenec (f, g, sni …).
+ * Predlogi popravka za vrstico z napako, najprej brez preimenovanja funkcij, nato z njim: [{ text, key, params }]
+ * (key je ključ i18n za opis napake). Kalkulator izbere prvega, ki se prebere (calc.js), zato »abc(x« z drsniki a, b, c
+ * dobi zaklepaj in ne »abs«. err je napaka iz modela; own so imena funkcij, ki jih je definiral učenec (sni(x) = …).
  */
-export function fixFor(text, err, own = new Set()) {
+export function fixesFor(text, err, own = new Set()) {
   const src = String(text ?? "");
-  if (!src.trim() || !err) return null;
+  if (!src.trim() || !err) return [];
+  const out = [];
+  for (const names of [false, true]) {
+    const c = candidate(src, names, own);
+    if (c && c.text !== src && !out.some((x) => x.text === c.text)) out.push(c);
+  }
+  return out;
+}
+
+/** Prvi predlog (za preizkuse in klice brez preverjanja): { text, key, params } ali null. */
+export const fixFor = (text, err, own) => fixesFor(text, err, own).at(-1) ?? null;
+
+function candidate(src, names, own) {
   let s = src;
   let first = null;
   const note = (key, params = {}) => (first ||= { key, params });
@@ -47,12 +60,14 @@ export function fixFor(text, err, own = new Set()) {
     s = s.replace(/={2,}/g, "=");
     note("gc.fixEq");
   }
-  s = s.replace(/(?<![A-Za-z_\d])([A-Za-z]{3,})(?=\s*\()/g, (w) => {
-    const good = nearName(w, own);
-    if (!good) return w;
-    note("gc.fixName", { bad: w, good });
-    return good;
-  });
+  if (names) {
+    s = s.replace(/(?<![A-Za-z_\d])([A-Za-z]{3,})(?=\s*\()/g, (w) => {
+      const good = nearName(w, own);
+      if (!good) return w;
+      note("gc.fixName", { bad: w, good });
+      return good;
+    });
+  }
   // zaklepaj brez oklepaja odstranimo, manjkajoče zaklepaje dodamo na konec
   let depth = 0;
   let out = "";
@@ -72,7 +87,7 @@ export function fixFor(text, err, own = new Set()) {
     s = s.replace(/\s+$/, "") + ")".repeat(depth);
     note("gc.fixClose");
   }
-  return s !== src && first ? { text: s, ...first } : null;
+  return first ? { text: s, ...first } : null;
 }
 
 /** Operator na koncu vrstice (»y = x^2 +«), da napaka pove, kaj manjka; sicer null. */

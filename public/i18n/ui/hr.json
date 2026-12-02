@@ -951,7 +951,7 @@
   "gc.errOther": "Ovo ne znam nacrtati.",
   "gc.fix": "Ispravi: {text}",
   "gc.fixClose": "Nedostaje zatvorena zagrada »)«.",
-  "gc.fixExtra": "Zagrada »)« je višak.",
+  "gc.fixExtra": "Zagrada »)« je suvišna.",
   "gc.fixName": "Ne poznam »{bad}«. Možda »{good}«?",
   "gc.fixPow": "Potenciju zapiši s ^, npr. x^2.",
   "gc.fixEq": "Znak jednakosti zapiši samo jednom: =.",

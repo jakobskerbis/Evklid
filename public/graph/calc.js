@@ -1,6 +1,6 @@
 // Grafični kalkulator – vmesnik: seznam izrazov, drsniki z animacijo, tabele z regresijo,
 // tipkovnica za dotik, primeri, shranjeni grafi, izvoz slike in povezava z inštruktorjem.
-import { fixFor, trailingOp } from "./popravi.js";
+import { fixesFor, trailingOp } from "./popravi.js";
 import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
 import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
@@ -523,22 +523,32 @@ export function createCalculator(root, opts) {
     for (const o of model.items) updateRow(o);
   }
 
-  // Popravek za pogost zatipek (predlog 5): samo če se popravljena vrstica res prebere; en izračun na besedilo
+  // Popravek za pogost zatipek (predlog 5): samo če se popravljena vrstica res prebere. Izid je odvisen tudi od drugih
+  // vrstic (definicije, drsniki), zato je ključ predpomnilnika celoten seznam besedil; en izračun na stanje.
   const fixes = new Map();
   function fixOf(o) {
-    const it = o.src;
-    const key = `${comma()}\u0000${it.text}`;
+    const it = o?.src;
+    if (!it) return null;
+    const key = `${comma()}\u0000${it.id}\u0000${state.items.map((x) => x.text ?? "").join("\u0001")}`;
     if (fixes.has(key)) return fixes.get(key);
     let r = null;
     try {
-      const own = new Set(state.items.map((x) => /^\s*([A-Za-z]\w*)\s*\(/.exec(String(x.text ?? ""))?.[1]).filter(Boolean));
-      const c = fixFor(it.text, o.error, own);
-      if (c) {
+      // lastne funkcije: samo definicije v drugih vrsticah (sni(x) = …), ne vrstica z napako
+      const own = new Set(state.items.filter((x) => x !== it).map((x) => /^\s*([A-Za-z]\w*)\s*\([^()]*\)\s*=/.exec(String(x.text ?? ""))?.[1]).filter(Boolean));
+      const before = o.error?.code === "missing" ? (o.missing || []).length : Infinity;
+      let missing = null;
+      for (const c of fixesFor(it.text, o.error, own)) {
         const m = buildModel({ ...state, items: state.items.map((x) => (x === it ? { ...x, text: c.text } : x)) }, { comma: comma() });
         const n = m.items.find((x) => x.id === o.id);
-        const before = o.error?.code === "missing" ? (o.missing || []).length : Infinity;
-        if (n && (n.kind !== "error" || (n.error?.code === "missing" && (n.missing || []).length < before))) r = c;
+        if (!n) continue;
+        if (n.kind !== "error") {
+          r = c;
+          break;
+        }
+        // manjka le vrednost (a v »a·sin(x«): predlog velja, če ni boljšega, drsnik se doda posebej
+        if (!missing && n.error?.code === "missing" && (n.missing || []).length < before) missing = c;
       }
+      r ||= missing;
     } catch {}
     if (fixes.size > 100) fixes.clear();
     fixes.set(key, r);
