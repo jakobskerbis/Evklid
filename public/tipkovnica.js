@@ -225,10 +225,10 @@ function meja(h = board.offsetHeight) {
 
 // Besedilo naloge lahko zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje, počasna povezava): polje bi
 // zdrsnilo pod tipkovnico (pregled profila B 1. 12.: 4 od 10 pri pisavah z zamikom 1,5 s). Zato do 10 s ob vsaki
-// spremembi velikosti kartice pogled po potrebi dvignemo (samo navzdol), dokler je tipkovnica odprta za to polje.
-// Sledenje se konča, ko učenec odda odgovor (»Preveri«: aplikacija tedaj pokaže povratno informacijo) ali se pomakne
-// sam, tudi z drsnikom ali tipkami (pregled #1243: po »Preveri« je sledenje pogled vleklo nazaj do polja, povratna
-// informacija je ostala pod tipkovnico).
+// spremembi velikosti kartice vsebino po potrebi dvignemo (pogled pomaknemo le navzdol), dokler je tipkovnica odprta
+// za to polje. Sledenje se konča, ko učenec odda odgovor (»Preveri«: aplikacija tedaj pokaže povratno informacijo) ali
+// ob pomiku navzgor, ki ga ni naredilo sledenje (učenec z drsnikom ali tipkami, aplikacija), pregled #1243: po »Preveri«
+// je sledenje pogled vleklo nazaj do polja, povratna informacija je ostala pod tipkovnico.
 let nehajSlediti = null;
 // Kartica naloge: Vadnica, pole, tekmovanja (.card.task) in naloga preizkusa znanja v pilotu (.pn-quiz-task, UX-143:
 // na 360 × 740 je tipkovnica prekrila »Tega še ne znam«).
@@ -284,8 +284,9 @@ function drsnik(field) {
 // gre cela med glavo in tipkovnico, je cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«; pregled
 // profila B 1. 12.), z najmanjšim premikom. Rob okoli nje je 8 px ali manj, če gre ravno še na zaslon (pregled #1243:
 // kartica 440 px v prostoru 448 px je pustila gumb pod tipkovnico). Daljša kartica gre na vrh, če je polje tedaj nad
-// tipkovnico; sicer je polje tik nad tipkovnico in nad njim čim več besedila. samoNavzdol (slediNalogi): pogled se le
-// dvigne, nazaj navzgor ga ne vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
+// tipkovnico, tudi ko je polje že vidno (gumb pod njim gre tako na zaslon, pregled #1243); sicer je polje tik nad
+// tipkovnico in nad njim čim več besedila. samoNavzdol (slediNalogi): vsebino le dvignemo, pogleda nazaj navzgor ne
+// vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
 // le da ležeče (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
 function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
   const card = field.closest(NALOGA);
@@ -302,10 +303,13 @@ function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
   if (k.height <= tk - zgoraj) d = Math.min(Math.max(0, k.bottom - tk + rob), vrh);
   else {
     const spodaj = r.bottom - bottom; // premik, ki postavi polje tik nad tipkovnico
-    d = spodaj > 0 ? Math.max(spodaj, vrh) : vrh < 0 ? Math.max(vrh, spodaj) : 0;
+    d = Math.max(spodaj, vrh);
   }
   if (samoNavzdol) d = Math.max(0, d);
-  if (Math.abs(d) >= 1) (sc || window).scrollBy({ top: d, behavior: "instant" });
+  // Ob prvi postavitvi se pomakne vedno, tudi za 0: takojšen pomik ustavi gladki pomik aplikacije (nextPractice
+  // scrollIntoView »smooth«), ki bi sicer tekel naprej proti cilju, izračunanemu pred tipkovnico (pregled #1243:
+  // ležeče 844 × 390 je kartica ostala pod zaslonom, [878, 1184]).
+  if (Math.abs(d) >= 1 || !samoNavzdol) (sc || window).scrollBy({ top: Math.abs(d) >= 1 ? d : 0, behavior: "instant" });
   return true;
 }
 

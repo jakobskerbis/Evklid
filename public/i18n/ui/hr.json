@@ -1069,6 +1069,7 @@
   "chk.reciprocal": "Dobio si recipročnu vrijednost. Jesi li dijelio obrnutim redom?",
   "chk.factor2Big": "Rezultat je točno 2 puta prevelik. Provjeri jesi li izostavio ili dodao faktor 2 (npr. ½ u formuli, promjer umjesto polumjera).",
   "chk.factor2Small": "Rezultat je točno 2 puta premalen. Provjeri jesi li izostavio ili dodao faktor 2 (npr. ½ u formuli, promjer umjesto polumjera).",
+  "chk.inverseOp": "Jesi li možda množio umjesto da si dijelio, ili obrnuto? Provjeri smjer pretvorbe ili računske operacije.",
   "sc.modes": "Alati za računanje",
   "sc.modeSci": "Znanstveni",
   "sc.modeGraph": "Grafički",

@@ -1063,6 +1063,7 @@
   "chk.reciprocal": "Hai ottenuto il reciproco. Hai diviso nell'ordine sbagliato?",
   "chk.factor2Big": "Il risultato è esattamente 2 volte troppo grande. Controlla se hai omesso o aggiunto un fattore 2 (ad es. ½ nella formula, diametro invece del raggio).",
   "chk.factor2Small": "Il risultato è esattamente 2 volte troppo piccolo. Controlla se hai omesso o aggiunto un fattore 2 (ad es. ½ nella formula, diametro invece del raggio).",
+  "chk.inverseOp": "Hai forse moltiplicato invece di dividere, o il contrario? Controlla la direzione della conversione o dell'operazione.",
   "sc.modes": "Strumenti di calcolo",
   "sc.modeSci": "Scientifica",
   "sc.modeGraph": "Grafica",

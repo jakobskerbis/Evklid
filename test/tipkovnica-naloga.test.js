@@ -23,7 +23,7 @@ const DOLGO =
 // zato besedilo zamenjamo in tipkovnico odpremo znova (prvo odprtje za polje). Kartica je ob spodnjem robu zaslona, kot
 // ko je naloga pod lekcijo; spodaj: prostor pod kartico, da se pogled lahko pomakne tudi navzdol. vrzel: kartica je
 // toliko px nižja od prostora med glavo in tipkovnico (višino doda prazen blok v besedilu, gumb ostane ob dnu kartice).
-async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
+async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null, odVrha = null) {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -84,7 +84,7 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
     await p.locator(".tk .tk-hide").click();
     await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
     await p.evaluate(
-      ([besedilo, spodaj, vrzel, tkVisina, zgorajOdprta]) => {
+      ([besedilo, spodaj, vrzel, tkVisina, zgorajOdprta, odVrha]) => {
         const card = document.querySelector("#view-topic .card.task");
         if (besedilo) card.querySelector(".task-text").textContent = besedilo;
         card.querySelectorAll("figure.fig").forEach((f) => f.remove()); // naključna naloga s sliko ne gre na zaslon
@@ -94,9 +94,14 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null) {
           card.querySelector(".task-text").insertAdjacentHTML("beforeend", `<span class="test-visina" style="display:block;height:${dodaj}px"></span>`);
         }
         if (spodaj) card.insertAdjacentHTML("afterend", `<div style="height:${spodaj}px"></div>`);
-        card.scrollIntoView({ block: "end" });
+        // odVrha: vrh kartice toliko px pod zgornjim robom pogleda (učenec je bral nalogo), sicer kartica ob dnu.
+        if (odVrha == null) card.scrollIntoView({ block: "end" });
+        else {
+          card.scrollIntoView({ block: "start" });
+          window.vrhTest().sc?.scrollBy({ top: -odVrha, behavior: "instant" });
+        }
       },
-      [besedilo, spodaj, vrzel, tkVisina, zgorajOdprta],
+      [besedilo, spodaj, vrzel, tkVisina, zgorajOdprta, odVrha],
     );
     await p.locator("#answer").tap();
     await p.waitForSelector(".tk:not([hidden])");
@@ -200,11 +205,12 @@ test("telefon 360 × 740: besedilo naloge zraste po odprtju tipkovnice, polje os
 // rezerve), je šla po poti »ne gre cela«: polje tik nad tipkovnico, gumb pod njim pod tipkovnico, nad kartico prazno
 // (390 × 844: kartica 440 px v prostoru 448 px; iPad: 715 px v 724 px). Zdaj je cela nad tipkovnico z manjšim robom.
 // Kartica, ki je malo višja od prostora (iPad ležeče: 370 px v 364 px), gre na vrh in ne pusti praznega prostora nad sabo.
-for (const [ime, viewport, vrzel] of [
+for (const [ime, viewport, vrzel, odVrha = null] of [
   ["telefon 390 × 844, kartica 8 px nižja od prostora", { width: 390, height: 844 }, 8],
   ["telefon 390 × 844, kartica 2 px nižja od prostora", { width: 390, height: 844 }, 2],
   ["iPad 820 × 1180, kartica 9 px nižja od prostora", { width: 820, height: 1180 }, 9],
   ["iPad 1180 × 820 ležeče, kartica 6 px višja od prostora", { width: 1180, height: 820 }, -6],
+  ["telefon 390 × 844, kartica 4 px višja, vrh 30 px pod glavo", { width: 390, height: 844 }, -4, 30],
 ])
   test(`${ime}: kartica je na vrhu, gumb pod poljem nad tipkovnico`, opts, async () => {
     await odpri(
@@ -222,9 +228,10 @@ for (const [ime, viewport, vrzel] of [
         if (m.gumb) assert.ok(m.gumb[1] <= m.tk, `gumb pod poljem je nad tipkovnico: ${s}`);
       },
       viewport,
-      0,
+      odVrha == null ? 0 : 600, // prostor pod kartico, da gre njen vrh res pod glavo
       "Izračunaj 3 + 4.",
       vrzel,
+      odVrha,
     );
   });
 
@@ -280,4 +287,60 @@ test("telefon 390 × 844: rast kartice po pomiku aplikacije navzdol pogleda ne v
     });
     assert.ok(po >= pred - 1, `pogled ostane (ali se dvigne), ne gre nazaj navzgor: pred ${pred}, po ${po}`);
   }, { width: 390, height: 844 }, 600);
+});
+
+// Pregled #1243 (prehod 2, 1. 12.): ležeče se tipkovnica v vaji odpre sama, medtem ko nextPractice še gladko pomika
+// do naloge (scrollIntoView »smooth«). Ko tipkovnica stopi ob stran, se vsebina zoži in cilj gladkega pomika ne velja
+// več; če pokaziNalogo ne pomakne ničesar (d = 0), gladki pomik teče naprej in kartica ostane pod zaslonom.
+test("telefon 844 × 390 ležeče: naloga v vaji, tipkovnica se odpre sama, polje je na zaslonu", opts, async () => {
+  const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const ctx = await chromium.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, locale: "sl-SI", serviceWorkers: "block" });
+  try {
+    const p = await ctx.newPage();
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.goto(base + "/healthz");
+    const id = await p.evaluate(() =>
+      fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Maja", settings: { interests: [], educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik", subject: "MAT" } }) })
+        .then((r) => r.json())
+        .then((s) => s.id),
+    );
+    await p.evaluate((id) => (localStorage.setItem("studentId", String(id)), localStorage.setItem("evklid.tour", "1")), id);
+    // Brez testa predznanja (naravnost v vajo, nextPractice) in s kratko nalogo s poljem.
+    await p.route(/\/pretest$/, (route) => route.fulfill({ json: { skip: true } }));
+    await p.route(/\/practice\/next$/, async (route) => {
+      const res = await route.fetch();
+      const body = await res.json().catch(() => null);
+      if (!body?.task) return route.fulfill({ response: res });
+      const { options, optionsTex, correctIndex, figure, ...task } = body.task;
+      await route.fulfill({ response: res, json: { ...body, task: { ...task, answerType: "number", text: "Izračunaj 3 + 4." } } });
+    });
+    await p.goto(base + "/");
+    await p.waitForFunction(() => window.evklid && window.evklid.showView, null, { timeout: 60000 });
+    await p.waitForSelector("#view-path #xp-card .hero button.primary", { timeout: 60000 });
+    await p.click("#xp-card .hero button.primary");
+    await p.waitForSelector("#view-topic .topic-head, #view-topic #practice .task");
+    for (let i = 0; i < 8 && !(await p.locator("#answer").count()); i++) {
+      for (const s of ["#pt-practice", "#t-practice", "#ex-next", "#p-skip"])
+        if (await p.locator(s).isVisible()) {
+          await p.click(s, { timeout: 4000 });
+          break;
+        }
+      await p.waitForTimeout(500);
+    }
+    await p.waitForSelector(".tk:not([hidden])", { timeout: 15000 });
+    await p.waitForTimeout(1500); // gladki pomik aplikacije bi se do zdaj končal
+    const m = await p.evaluate(() => {
+      const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect();
+      const polje = document.querySelector("#answer").getBoundingClientRect();
+      return { tkLevo: Math.round(tk.left), polje: [Math.round(polje.top), Math.round(polje.bottom), Math.round(polje.right)], visina: innerHeight };
+    });
+    assert.ok(m.polje[0] >= 0 && m.polje[1] <= m.visina && m.polje[2] <= m.tkLevo + 1, `polje je na zaslonu levo od tipkovnice: ${JSON.stringify(m)}`);
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+    server.close();
+  }
 });

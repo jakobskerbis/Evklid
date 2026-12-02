@@ -1063,6 +1063,7 @@
   "chk.reciprocal": "Du hast den Kehrwert erhalten. Hast du in der falschen Reihenfolge dividiert?",
   "chk.factor2Big": "Das Ergebnis ist genau 2-mal zu groß. Prüfe, ob du einen Faktor 2 weggelassen oder hinzugefügt hast (z. B. ½ in der Formel, Durchmesser statt Radius).",
   "chk.factor2Small": "Das Ergebnis ist genau 2-mal zu klein. Prüfe, ob du einen Faktor 2 weggelassen oder hinzugefügt hast (z. B. ½ in der Formel, Durchmesser statt Radius).",
+  "chk.inverseOp": "Hast du vielleicht multipliziert, statt zu dividieren, oder umgekehrt? Prüfe die Richtung der Umrechnung oder der Rechenoperation.",
   "sc.modes": "Rechenwerkzeuge",
   "sc.modeSci": "Wissenschaftlich",
   "sc.modeGraph": "Grafisch",
