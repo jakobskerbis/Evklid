@@ -50,7 +50,7 @@ T tkivo(vec2 p, float px) {
   vec4 iz = krogci(p, 260.0, 10.0, 16.0, 0.5, 9.0);
   if (iz.x < 0.0) {
     vec2 q = p - iz.yz; float r = length(q);
-    return cevka(q, 4.0, r - iz.x, 7.0, 0.6, C_ZLEZNA, vec2(iz.w, 9.0), p, px);
+    return cevka(q, 5.0, r - iz.x, 7.0, 0.6, C_ZLEZNA, vec2(iz.w, 9.0), p, px);   // svetlina 5 µm: celice ob njej niso raztegnjene (TEM)
   }
   if (iz.x < 6.0) { t.snov = S_KOLAGEN; t.dye = vec3(0.04, 0.42, 0.0); return t; }
   T e = acinus(p, 34.0, 1.0, 7.0, px);
@@ -387,6 +387,42 @@ T jajcece(vec2 q, float R, vec4 h, vec2 p, float px) {
   if (jk > 0.5) t.snov = S_JEDRO;
   return t;
 }
+// Vretenasta celica strome s središčem cc in osjo os (enotski vektor): ozka citoplazma okoli jedra, med celicami
+// kolagen (TEM: vlakna vzdolž celic, organeli le ob jedru). jk0 = 0 brez jedra (jedro bi odrezala meja snopa).
+T vretenasta(vec2 p, vec2 cc, vec2 os, vec2 cid, float meja, vec4 h, float jk0, float px) {
+  T t = prazno();
+  vec2 q = vec2(dot(p - cc, os), dot(p - cc, vec2(-os.y, os.x)));
+  float L = 4.0 + 1.5 * h.x;
+  float tc = clamp(abs(q.x) / (L + 5.0), 0.0, 1.0);
+  float dc = sdKapsula(q, L + 3.0, 1.55 * (1.0 - 0.55 * tc * tc));     // vreteno: proti koncema tanjše
+  t.cc = cc; t.jc = cc; t.cid = cid; t.smer = os;
+  if (dc > 0.0 || meja < 0.25) {
+    t.snov = S_KOLAGEN; t.dye = vec3(0.05, 0.4 + 0.04 * sumL(p * 0.7, 1.2, px), 0.0);
+    return t;
+  }
+  t.snov = S_CITO; t.tip = C_FIBROBLAST; t.meja = min(meja, -dc);
+  t.dye = vec3(0.13, 0.34, 0.0);
+  float dj = jedroGladke(q, L, 1.45, h);
+  t.jedro = dj;
+  float jk = pokrij(dj, px) * jk0;
+  t.dye.x = mix(t.dye.x, 0.9 * kromatin(q, h.zw, px), jk);
+  if (jk > 0.5) t.snov = S_JEDRO;
+  return t;
+}
+// Stroma, ki se ovije okoli folikla (kot teka): celice v krogih okoli središča C (polmer folikla Rf, pas debeline d0).
+// Celice so v sistemu (lok, polmer), središče in os celice sta zato stalna v vsaki celici (toge celice pri TEM).
+T stromaOkoli(vec2 p, vec2 C, float Rf, float d0, float seme, float px) {
+  vec2 q = p - C;
+  float r = length(q);
+  float Rm = Rf + 0.5 * d0;
+  float th = mod(atan(q.y, q.x) + seme, 6.2832);
+  Vor v = vor(vec2(th * Rm, r - Rf), 4.0, vec2(5.0, 1.0), 0.0, 0.9);
+  float thc = v.c.x / Rm - seme;
+  vec2 rs = vec2(cos(thc), sin(thc));
+  vec2 cc = C + (Rf + v.c.y) * rs;
+  vec4 h = h42(v.id + 53.0 * seme);
+  return vretenasta(p, cc, vec2(-rs.y, rs.x), v.id + 53.0 * seme, min(v.rob, d0 - (r - Rf)), h, step(h.y, 0.95), px);
+}
 T tkivo(vec2 p, float px) {
   T t = prazno();
   float rob = odsek(p, vec2(2400.0, 1500.0), 36.0);
@@ -397,7 +433,7 @@ T tkivo(vec2 p, float px) {
   vec2 fq = p - vec2(-300.0, 250.0);
   float fr = length(fq);
   if (fr < 520.0) {
-    if (fr > 470.0) { t.snov = S_CITO; t.tip = C_FIBROBLAST; t.dye = vec3(0.15, 0.45, 0.0); return t; }   // teka
+    if (fr > 470.0) return stromaOkoli(p, vec2(-300.0, 250.0), 470.0, 50.0, 2.1, px);   // teka
     float gr = 470.0 - fr;
     vec2 kum = fq - vec2(0.0, 400.0);
     T o = jajcece(fq - vec2(0.0, 360.0), 50.0, vec4(1.0), p, px);
@@ -426,6 +462,12 @@ T tkivo(vec2 p, float px) {
     if (c.x < 0.0) { t.dye.x = 0.95; t.snov = S_JEDRO; t.jedro = c.x; }
     return t;
   }
+  // stroma se ovije okoli folikla
+  if (f.x < 1e2) {
+    float Rf = length(p - f.yz) - f.x;
+    float d0 = 6.0 + 0.3 * Rf;
+    if (f.x < d0) return stromaOkoli(p, f.yz, Rf, d0, fract(f.w * 0.137) * 6.2832, px);
+  }
   // stroma: goste vretenaste celice v vrtincih. Smer celic je stalna v vsakem snopu (~100 µm), sosednji snopi imajo
   // podobno smer (fbm v središču snopa), na meji se snopa stakneta kot v pravi stromi. Celice se računajo v sistemu
   // snopa (p − P.c), zato so toge: prej se je smer vrtela okoli izhodišča preparata in je pri |p| ~1000 µm celice pri
@@ -435,15 +477,8 @@ T tkivo(vec2 p, float px) {
   Vor v = vor(p - P.c, 4.0, vec2(5.0, 1.0), kot, 0.9);
   v.c += P.c;
   vec4 h = h42(v.id + 97.0 * P.id);
-  t.snov = S_CITO; t.tip = C_FIBROBLAST; t.meja = min(v.rob, P.rob); t.cc = v.c; t.jc = v.c; t.cid = v.id + 97.0 * P.id;
-  t.dye = vec3(0.12, 0.35, 0.0);
-  vec2 q = rot(kot) * (p - v.c);
-  float dj = sdKapsula(q, 4.0 + 1.5 * h.x, 1.5);
-  t.jedro = dj;
   // jedro le, če je sredina celice dovolj daleč od meje snopa (sicer bi ga meja odrezala v klin)
-  float jk = pokrij(dj, px) * step(h.y, 0.95) * step(2.0, P.rob - dot(v.c - p, P.nb));
-  t.dye.x = mix(t.dye.x, 0.9 * kromatin(q, h.zw, px), jk);
-  if (jk > 0.5) t.snov = S_JEDRO;
-  return t;
+  float jk0 = step(h.y, 0.95) * step(2.0, P.rob - dot(v.c - p, P.nb));
+  return vretenasta(p, v.c, vec2(cos(kot), -sin(kot)), v.id + 97.0 * P.id, min(v.rob, P.rob), h, jk0, px);
 }`,
 };

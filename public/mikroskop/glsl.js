@@ -337,9 +337,10 @@ vec3 profilJedro(Prof P, vec2 p, float f, vec2 r) {
 // Acinusi žleze, tesno zloženi (Voronoi, velikost s µm): piramidne celice okoli majhne svetline. serozni 1 = serozni
 // (bazalno vijolična citoplazma, okroglo jedro, ob svetlini rožnata zrnca zimogena), 0 = mukozni (svetla penasta
 // citoplazma, jedro sploščeno ob bazi, večja svetlina), < 0 = mešana. Med acinusi tanka vezivna reža. Vrne T (S_CITO/S_JEDRO/S_SLUZ).
+vec2 acinusZvij(vec2 p, float s, float seme) { return p + 0.25 * s * (vec2(sum(p / (2.0 * s) + seme), sum(p / (2.0 * s) + seme + 4.0)) - 0.5); }
 T acinus(vec2 p, float s, float serozni, float seme, float px) {
   T t = prazno();
-  Vor v = vor(p + 0.25 * s * (vec2(sum(p / (2.0 * s) + seme), sum(p / (2.0 * s) + seme + 4.0)) - 0.5), s, vec2(1.0), seme, 0.85);
+  Vor v = vor(acinusZvij(p, s, seme), s, vec2(1.0), seme, 0.85);
   vec4 ha = h42(v.id + seme);
   float rez = 0.3 + 0.45 * ha.w;
   float rp = smoothstep(0.35, 0.6, sum(p / 9.0 + seme));                 // reža je mestoma odprta, drugod le rožnata črta
@@ -357,10 +358,14 @@ T acinus(vec2 p, float s, float serozni, float seme, float px) {
   vec4 h = h42(vec2(i, 0.0) + v.id * 7.0 + seme);
   float ac = (i + 0.5) / n * 6.283 - 3.1416;
   vec2 smer = vec2(cos(ac), sin(ac));
-  t.snov = S_CITO; t.tip = C_ZLEZNA; t.cid = vec2(i, 0.0) + v.id * 7.0;
+  t.snov = S_CITO; t.tip = C_ZLEZNA; t.cid = vec2(i, 0.0) + v.id * 31.0;   // 31 > n: sosednji celici nimata istega cid
   t.meja = min(v.rob - rez, 6.283 * rq / n * (0.5 - abs(fract(a * n) - 0.5)));
-  float Rb = rq + v.rob;
-  // središče celice (TEM: sistem organelov) mora biti v celici stalno; Rb se v vogalih acinusa spreminja s točko
+  // Središči celice in jedra (TEM: sistem organelov, kromatin) morata biti v celici stalni, zato baze ne merimo v točki p
+  // (rq + v.rob se v vogalih acinusa spreminja s p), ampak enkrat na osi celice: od točke na osi do najbližje meje,
+  // preračunano vzdolž osi.
+  vec2 pa = c + smer * 0.15 * s;
+  Vor va = vor(acinusZvij(pa, s, seme), s, vec2(1.0), seme, 0.85);
+  float Rb = va.id == v.id ? 0.15 * s + va.rob / max(dot(smer, va.nb), 0.6) : 0.3 * s;   // os v drugem acinusu: zelo majhen
   t.cc = c + smer * 0.3 * s; t.jc = c + smer * Rb * (serozni > 0.5 ? 0.72 : 0.9);
   float meja = crta(t.meja, 0.18, px);
   if (serozni > 0.5) {
