@@ -523,7 +523,11 @@ export function createTools(root, opts) {
 export function createPse(root, opts) {
   const { t, icon } = opts;
   const comma = () => usesComma(opts.locale?.());
-  const dec = (v, d) => (comma() ? v.toFixed(d).replace(".", ",") : v.toFixed(d));
+  // zaokroži v desetiškem zapisu: 55,845 → 55,85 (toFixed da 55,84, ker je 55,845 v dvojiškem malo manj; AUDIT-103)
+  const dec = (v, d) => {
+    const s = (Math.round(Number((v * 10 ** d).toPrecision(12))) / 10 ** d).toFixed(d);
+    return comma() ? s.replace(".", ",") : s;
+  };
   const nm = (e) => (opts.lang?.() === "sl" ? e.sl : e.en);
   const arText = (e) => (e.ar == null ? `[${e.a}]` : dec(e.ar, e.ar < 10 ? 3 : 2));
   let sel = ELEMENTS[remember.get("evklid.pse.sel", 6) - 1] || ELEMENTS[5];

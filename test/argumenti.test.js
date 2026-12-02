@@ -67,3 +67,14 @@ test("risba graf: sin(0,63*x) z decimalno vejico niha (prej ravna črta sin 0, B
   const c = path(renderDrawing("graf", body.replace("60 + 30*sin(0,63*x)", "max(90*sin(0,63*x); 60)")));
   assert.ok(c && c !== b, "»;« v risbi loči vrednosti");
 });
+
+test("log10(100) in log2(8): število za log je osnova, ne množitelj (AUDIT-149)", async () => {
+  const { parse, compile } = await import("../public/graph/math.js");
+  const v = (s) => compile(parse(s))({ x: 0 });
+  assert.equal(v("log10(100)"), 2);
+  assert.ok(Math.abs(v("log2(8)") - 3) < 1e-12);
+  assert.ok(Math.abs(v("2log2(8)+1") - 7) < 1e-12);
+  // s presledkom ali brez oklepaja ostane množenje kot prej
+  assert.equal(v("log 10(100)"), 3);
+  assert.equal(v("log(100)"), 2);
+});

@@ -243,3 +243,13 @@ test("periodni sistem vpiše celo formulo v kalkulator", () => {
   const vnos = readFileSync("public/graph/sci-vnos.js", "utf8");
   assert.ok(sci.includes("withChem(text, analyze)") && vnos.includes("withChem(text, evaluate, env)") && vnos.includes("withChem(text, analyze, env"), "kalkulator bere M(…) ob = in med tipkanjem");
 });
+
+test("M(…) s koeficientom spredaj: M(2H2O) = 2·M(H2O), M(2Fe3+) = 2·M(Fe) (AUDIT-104)", () => {
+  for (const [f, M] of [["M(2H2O)", 2 * 18.015], ["M(2Fe3+)", 2 * 55.845], ["M(3CO2)", 3 * 44.009]]) {
+    const k = chemSub(f);
+    assert.ok(k, f);
+    assert.ok(Math.abs(k.vars.M_kem0 - M) < 0.01, `${f}: ${k.vars.M_kem0}`);
+  }
+  assert.equal(chemSub("M(2x)"), null);
+  assert.equal(chemSub("3M(2)"), null);
+});

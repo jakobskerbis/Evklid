@@ -80,12 +80,18 @@ export function createWriter(sc, o) {
   function modeNow() {
     const r = box();
     let m = MODES.includes(st.mode) ? st.mode : r.width >= 900 && r.width > r.height ? "r" : "b";
-    if (m !== "b" && r.width < 700) m = "b"; // ozko: le spodaj
+    // telefon ležeče (nizko, a dovolj široko): okno ob strani v celi višini, tipke skrite (⌨ Tipke jih vrne);
+    // spodaj bi za pisanje ostalo le 80 px (AUDIT-102)
+    if (low(r) && r.width >= 600) m = m === "l" ? "l" : "r";
+    else if (m !== "b" && narrow(r)) m = "b"; // ozko: le spodaj
     return m;
   }
   // največja višina okna spodaj: na ozkem (telefon) okno nadomesti tipke, sicer tipke ostanejo nad njim
   const maxH = (r) => Math.max(160, r.height - 160 - (narrow(r) ? 0 : sc.querySelector(".sc-keys")?.offsetHeight || 0));
-  const narrow = (r) => r.width < 700;
+  // telefon pokončno (ožje od 700 px) ali ležeče (nižje od 480 px): okno nadomesti tipke, sicer bi bili
+  // tipke in okno pod zaslonom (740 × 360; AUDIT-102)
+  const low = (r) => r.height < 480;
+  const narrow = (r) => r.width < 700 || low(r);
   function apply() {
     const m = modeNow();
     for (const x of MODES) sc.classList.toggle(`sc-pisi-${x}`, open && x === m);
