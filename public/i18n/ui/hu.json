@@ -943,6 +943,8 @@
   "gc.hintPoint": "Ez egy szám zárójelben. Pontra gondoltál? A koordinátákat pontosvesszővel válaszd el: {ex}",
   "gc.hintEuler": "„{src}” jelentése {euler}: az e az Euler-szám. Normálalakhoz írd be: {fix}.",
   "gc.errOther": "Ezt nem tudom lerajzolni.",
+  "gc.tStart": "Kezdet",
+  "gc.tStep": "Lépésköz",
   "gc.min": "Min.",
   "gc.max": "Max.",
   "gc.play": "Lejátszás",

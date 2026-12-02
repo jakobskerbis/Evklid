@@ -943,6 +943,8 @@
   "gc.hintPoint": "Questo è un numero tra parentesi. Intendevi un punto? Separa le coordinate con il punto e virgola: {ex}",
   "gc.hintEuler": "«{src}» significa {euler}: e è il numero di Nepero. Per la notazione scientifica scrivi {fix}.",
   "gc.errOther": "Non so disegnare questo.",
+  "gc.tStart": "Inizio",
+  "gc.tStep": "Passo",
   "gc.min": "Min",
   "gc.max": "Max",
   "gc.play": "Avvia",
