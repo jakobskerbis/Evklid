@@ -53,6 +53,7 @@ function berljiva(clen) {
     else del += c;
   }
   deli.push(del);
+  if (BREZ_RESITVE.test(t)) return true;
   return deli.every((x) => {
     const p = x
       .replace(/^\s*[a-zA-Z](?:_\{?\d+(?:,\d+)?\}?)?\s*=(?!=)/, "")
@@ -64,6 +65,7 @@ function berljiva(clen) {
     return beremo(b) && (!a.trim() || beremo(a));
   });
 }
+const BREZ_RESITVE = /^\s*((enačba\s+|sistem\s+)?(ni|nima)\s+rešit(ev|ve)|(the\s+equation\s+has\s+)?no\s+(real\s+)?solutions?|none|∅|\{\s*\})\s*\.?\s*$/i;
 // vrednost ali vsaj izraz, ki ga razčlenjevalnik prebere (»i« ni realno število, a ga SymPy razume)
 const beremo = (p) => {
   if (values(p).length) return true;
@@ -133,6 +135,43 @@ export function vImenovalcu(problemText, v, vrednost) {
 }
 
 /**
+ * Zaokroženo krajišče neenačbe (»x < 0.33« za 3x < 1): ali je vsako decimalno število v zapisu pol zadnjega mesta od
+ * ničle kake strani L − D (vpliv premika ±pol enote na L − D pokrije |L − D|). false = kako krajišče je dlje (dokaz,
+ * da zaokrožitev ne pojasni razlike), null = ne preberemo (naloge ali števil).
+ */
+export function krajisceBlizu(problemText, v, value) {
+  let ast;
+  try {
+    ast = parse(prep(problemText));
+  } catch {
+    return null;
+  }
+  if (ast?.k !== "cmp") return null;
+  const razlike = ast.ops.map((_, i) => {
+    try {
+      const [L, R] = [compile(ast.terms[i]), compile(ast.terms[i + 1])];
+      return (x) => L({ [v]: x }) - R({ [v]: x });
+    } catch {
+      return null;
+    }
+  });
+  if (razlike.some((f) => !f)) return null;
+  const stevila = [...stevilo(String(value ?? "")).matchAll(/(?<![\d.])-?\d*\.(\d+)(?![\d.])/g)];
+  if (!stevila.length) return null;
+  for (const m of stevila) {
+    const x = Number(m[0]);
+    const h = 0.5 * 10 ** -m[1].length;
+    const blizu = razlike.some((f) => {
+      const y = f(x);
+      const zamik = Math.max(Math.abs(f(x + h) - y), Math.abs(f(x - h) - y));
+      return fin(y) && fin(zamik) && Math.abs(y) <= zamik * 1.0001 + 1e-9 * Math.max(1, Math.abs(x));
+    });
+    if (!blizu) return false;
+  }
+  return true;
+}
+
+/**
  * Periodične rešitve: ničle L − D na oknu, ki jih ne zajame nobena navedena družina. Okno je vsaj [−20, 20] (kot
  * SymPy, worker.py solve_one) in zajame vsaj dve periodi najdaljše družine (gosta mreža scanRoots se razširi), največ ±2000.
  * Vrne seznam manjkajočih ničel, najbližje 0 najprej ([] = na oknu nič ne manjka: ni dokaz za vse k, zato pravilen
@@ -151,13 +190,24 @@ function manjkajoceDruzine(problemText, v, druzine) {
     const y = d({ [v]: r });
     return fin(y) && Math.abs(y) < 1e-6 * Math.max(1, Math.abs(r)); // ničla je najdena na ~10⁻⁸
   });
-  const pokrita = (r) => druzine.some(({ f, vrednosti, linearna, tol }) => {
+  // Vsak član družine (k) pokrije le eno ničlo: zaokrožen »0.5+2k« ne sme pokriti dveh bližnjih ničel 0,455 in 0,545
+  // (pregled AUDIT-131). Ključ je družina in k (oz. indeks vrednosti).
+  const zasedeni = new Map();
+  const pokrita = (r) => druzine.some(({ f, vrednosti, linearna, tol }, di) => {
     const meja = Math.max(1e-6 * Math.max(1, Math.abs(r)), tol * 1.0001);
+    let kljuc = null;
     if (linearna) {
       const k = Math.round((r - linearna.a) / linearna.b);
-      return Math.abs(f({ k }) - r) <= meja;
+      if (Math.abs(f({ k }) - r) <= meja) kljuc = `${di}:${k}`;
+    } else {
+      const i = vrednosti.findIndex((x) => Math.abs(x - r) <= meja);
+      if (i >= 0) kljuc = `${di}:${i}`;
     }
-    return vrednosti.some((x) => Math.abs(x - r) <= meja);
+    if (kljuc === null) return false;
+    const prej = zasedeni.get(kljuc);
+    if (prej !== undefined && Math.abs(prej - r) > 1e-6 * Math.max(1, Math.abs(r))) return false;
+    zasedeni.set(kljuc, r);
+    return true;
   });
   const nicle = scanRoots(problemText, v, Math.max(50, okno)).filter((r) => Math.abs(r) <= okno);
   const manjka = nicle.filter((r) => !vrzel(r) && !pokrita(r));
@@ -604,6 +654,7 @@ function check(problemText, ai) {
   try {
     if (kind === "system") {
       const parts = splitSystem(problemText) || String(problemText).split(/;|\n/).filter((s) => s.includes("="));
+      let zaokrozeno = false;
       for (const sol of ai.solutions || []) {
         const vals = new Map(); // ključ je ena črka; Map namesto pisanja v objekt (CodeQL js/remote-property-injection)
         const tolV = new Map();
@@ -618,8 +669,13 @@ function check(problemText, ai) {
         if ([...neznanke].some((x) => !vals.has(x))) return { verified: false, reason: "parse" };
         const env = Object.fromEntries(vals);
         // Zaokrožene vrednosti (»x=0,33; y=0,33« za 1/3): enačba drži do vpliva pol zadnjega mesta (AUDIT-128).
-        if (!parts.length || parts.some((p) => satisfies(p, env) !== true && !blizuSistema(p, env, tolV))) return { verified: false, reason: "wrong" };
+        if (!parts.length) return { verified: false, reason: "wrong" };
+        const izidi = parts.map((p) => (satisfies(p, env) === true ? "drzi" : blizuSistema(p, env, tolV) ? "blizu" : "ne"));
+        if (izidi.includes("ne")) return { verified: false, reason: "wrong" };
+        // vsaka enačba posebej drži do zaokrožitve, ni pa dokaz, da je ista točka blizu rešitve vseh (pregled): brez sodbe
+        if (izidi.includes("blizu")) zaokrozeno = true;
       }
+      if (zaokrozeno) return { verified: false, reason: "unknown" };
       // Numerika preveri le, da vsaka dana rešitev zadošča sistemu, ne pa, da ni še drugih (AUDIT-001):
       // »partial« pove strežniku, da »preverjeno« sme reči le SymPy (server/scan.js verifyAiFull).
       return { verified: (ai.solutions || []).length > 0, reason: (ai.solutions || []).length ? null : "empty", partial: true };
@@ -780,10 +836,23 @@ function rootNear(ast, v, x, tol) {
     const y = g(t);
     if (!fin(y)) return false;
     if (Math.abs(y) <= 1e-12 * Math.max(1, Math.abs(L({ [v]: t })))) return true;
-    if (prev !== null && Math.sign(prev) !== Math.sign(y)) return true;
+    // menjava predznaka je ničla le, če se |L − D| ob bisekciji res zmanjša (ne pol: tan x = 1 z »1.57+kπ«)
+    if (prev !== null && Math.sign(prev) !== Math.sign(y) && niclaMed(g, t - (2 * tol) / 20, t, L, v)) return true;
     prev = y;
   }
   return false;
+}
+function niclaMed(g, a, b, L, v) {
+  let [ga, lo, hi] = [g(a), a, b];
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2;
+    const gm = g(m);
+    if (!fin(gm)) return false;
+    if (Math.sign(gm) === Math.sign(ga)) [lo, ga] = [m, gm];
+    else hi = m;
+  }
+  const m = (lo + hi) / 2;
+  return Math.abs(g(m)) <= 1e-6 * Math.max(1, Math.abs(L({ [v]: m })));
 }
 
 // Neenačba (AI navede množico v ai.value, npr. »(-oo, 2) U [3, oo)«). Polinomska: točno (kritične točke; ničle višje

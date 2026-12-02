@@ -34,20 +34,34 @@ test("AUDIT-127: decimalna vejica v besedilu naloge", async () => {
     // dva argumenta: vejica je ločilo, ne decimalna
     assert.ok(!POTRJENO.includes(await st("Mod(7,3)", { kind: "arith", value: "4" }, cas)), `${m} Mod`);
     if (cas) assert.equal(await st("Mod(7,3)", { kind: "arith", value: "4" }, cas), "wrong", "Mod s SymPy");
+    // neznano ime (pregled 1): vejica je lahko ločilo, zato pravilen odgovor ni »Napačno«
+    for (const [t, v] of [["binom(5,2)", "10"], ["GCD(12,18)", "6"], ["pow(2,3)", "8"], ["hypot(3,4)", "5"], ["nthroot(8,3)", "2"]]) {
+      assert.notEqual(await st(t, { kind: "arith", value: v }, cas), "wrong", `${m} ${t}`);
+    }
+    assert.notEqual(await st("binom(5,2)*x=20", eq(["2"]), cas), "wrong", `${m} binom enačba`);
   }
 });
 
 test("AUDIT-128: decimalna vejica v rešitvi sistema in v krajišču intervala", async () => {
   for (const cas of motorji) {
     const m = cas ? "SymPy" : "lokalno";
-    assert.ok(POTRJENO.includes(await st("3x+3y=2; x-y=0", sys(["x=0,33; y=0,33"]), cas)), `${m} sistem z vejico`);
-    assert.ok(POTRJENO.includes(await st("3x+3y=2; x-y=0", sys(["x=0.33; y=0.33"]), cas)), `${m} sistem s piko`);
+    // zaokrožena rešitev sistema: SymPy jo potrdi numerično; lokalno se ujema le v toleranci, kar ni dokaz (»Nepreverjeno«)
+    const ok128 = cas ? POTRJENO : NI_SODBE;
+    assert.ok(ok128.includes(await st("3x+3y=2; x-y=0", sys(["x=0,33; y=0,33"]), cas)), `${m} sistem z vejico`);
+    assert.ok(ok128.includes(await st("3x+3y=2; x-y=0", sys(["x=0.33; y=0.33"]), cas)), `${m} sistem s piko`);
     assert.ok(POTRJENO.includes(await st("3x<1", neq("(-oo, 0,33)"), cas)), `${m} interval`);
     // zapis »x < 0,33«: SymPy krajišče primerja točno, zato brez lokalnega dokaza ni »Napačno«
     assert.notEqual(await st("3x<1", neq("x<0,33"), cas), "wrong", `${m} neenačba`);
-    // kontrole: zaokrožitev, ki je preveč stran, ostane »Napačno«; »(0,1)« ostane interval od 0 do 1
-    assert.equal(await st("3x+3y=2; x-y=0", sys(["x=0,4; y=0,4"]), cas), "wrong", `${m} sistem napačno`);
-    assert.equal(await st("3x+3y=2; x-y=0", sys(["x=0,35; y=0,31"]), cas), "wrong", `${m} sistem napačno 2`);
+    // kontrole: zaokrožitev, ki je preveč stran, ni potrjena (s SymPy »Napačno«); »(0,1)« ostane interval od 0 do 1
+    for (const r of ["x=0,4; y=0,4", "x=0,35; y=0,31"]) {
+      if (cas) assert.equal(await st("3x+3y=2; x-y=0", sys([r]), cas), "wrong", `${m} sistem napačno ${r}`);
+      else assert.ok(!POTRJENO.includes(await st("3x+3y=2; x-y=0", sys([r]), cas)), `${m} sistem napačno ${r}`);
+    }
+    // lokalno: enačba, ki ne velja niti v toleranci, ostane »Napačno«
+    if (!cas) assert.equal(await st("x+y=1; 2x-y=0", sys(["x=0,5; y=0,5"]), cas), "wrong", `${m} sistem daleč`);
+    // krajišče, ki je dlje od pol zadnjega mesta, ostane »Napačno« (pregled 1)
+    if (cas) assert.equal(await st("3x<1", neq("x<0.5"), cas), "wrong", "SymPy x<0.5");
+    assert.ok(!POTRJENO.includes(await st("3x<1", neq("x<0.5"), cas)), `${m} x<0.5`);
     assert.equal(await st("3x<1", neq("(-oo, 0,5)"), cas), "wrong", `${m} interval napačno`);
     assert.ok(POTRJENO.includes(await st("1/x>1", neq("(0,1)"), cas)), `${m} (0,1)`);
   }
@@ -89,6 +103,9 @@ test("AUDIT-131: zaokrožene periodične rešitve niso »Napačno«", async () =
     // kontrole: preveč zaokroženo ali manjkajoča veja ostane »Napačno«
     assert.equal(await st("sin(pi*x)=0.5", eq(["0.25+2k", "0.75+2k"]), cas), "wrong", `${m} 0.25`);
     assert.equal(await st("cos(x)=0.5", eq(["1.05+2*k*pi"]), cas), "wrong", `${m} manjka veja`);
+    // pregled 2: pol (asimptota) ni ničla in ena družina ne pokrije dveh ničel
+    assert.equal(await st("tan(x)=1", eq(["pi/2+k*pi"]), cas), "wrong", `${m} asimptota`);
+    assert.ok(!POTRJENO.includes(await st("sin(pi*x)=0.99", eq(["0.5+2k"]), cas)), `${m} ena družina za dve ničli`);
   }
 });
 
@@ -97,6 +114,9 @@ test("AUDIT-132: neberljiv člen seznama rešitev ni izpuščen", async () => {
     const m = cas ? "SymPy" : "lokalno";
     assert.ok(NI_SODBE.includes(await st("2^x=10", eq(["x∈{√2}", "3.32"]), cas)), `${m} množica`);
     assert.ok(NI_SODBE.includes(await st("x^2=2", eq(["pi\nx_2=1 000.", "x_1=1.41", "$2k ∨ 1.000$"]), cas)), `${m} seznam`);
+    // »ni rešitve« je berljiv odgovor (pregled 2)
+    // »ni rešitve« ni neberljiv člen (pregled 2): SymPy ga potrdi, lokalno ostane, kot je bil (ni »Napačno«)
+    assert.ok((cas ? POTRJENO : NI_SODBE).includes(await st("x^2=-1", eq(["ni rešitve"]), cas)), `${m} ni rešitve`);
     // kontrole: berljivi zapisi ostanejo, kot so bili
     // »±2« lokalno ni berljiv že od prej (»Nepreverjeno«), SymPy ga potrdi; nikoli ni »Napačno«
     assert.ok((cas ? POTRJENO : NI_SODBE).includes(await st("x^2=4", eq(["x_{1,2} = ±2"]), cas)), `${m} ±`);

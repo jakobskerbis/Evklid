@@ -7,7 +7,7 @@
 // (public/scan/verify.js); vsaka rešitev dobi enega od petih statusov (public/scan/status.js), »Preverjeno« samo z dokazom.
 import { AI_JSON } from "./ai-oznaka.js";
 import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./claude.js";
-import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante, vImenovalcu } from "../public/scan/verify.js";
+import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante, vImenovalcu, krajisceBlizu } from "../public/scan/verify.js";
 import { prep, splitSystem, kombinatorika, argumentiKlica, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, splitTop, freeVars } from "../public/graph/math.js";
 import { cleanUnclear, unclearCount, hasUnclear, normalizeUnclear } from "../public/scan/nejasno.js";
@@ -74,12 +74,14 @@ function neznanke(t) {
 // AUDIT-127: decimalna vejica v besedilu naloge (»sin(pi*x)=0,5«, »log(x+0,5)=0«). Worker jo pretvori v piko le, če v
 // besedilu ni druge vejice, v klicu z dvema argumentoma (log, root …) pa je vejica ločilo; lokalno je vejica v oklepaju
 // nepreverljiva (AUDIT-101). Branje s piko (vsaka vejica tik med števkama, razen v kombinatoriki) je zanesljivo, kadar je
-// vsaka taka vejica na vrhnji ravni ali v funkciji z enim argumentom. V log, oklepaju brez imena in na vrhnji ravni
-// sistema je lahko tudi ločilo: presodimo obe branji in sodimo le, če se ujemata. Kombinatorika, root, max, min, atan2,
+// vsaka taka vejica na vrhnji ravni ali v znani funkciji z enim argumentom. Drugje (log, oklepaj, neznano ime, vrhnja
+// raven sistema) je lahko tudi ločilo: presodimo obe branji in sodimo le, če se ujemata. Kombinatorika, root, max, min, atan2,
 // gcd, lcm in mod imajo vedno dva argumenta: tam je vejica ločilo.
-const DVOUMNA = /^(?:log|logb)$/; // en ali dva argumenta
+// Le znane funkcije z enim argumentom so nedvoumne (vejica v njih je decimalna). Vsako drugo ime (log, »binom«, »D«,
+// »f«, »x(…)«) je lahko klic z dvema argumentoma ali zmnožek: obe branji (pregled: neznano ime ni dokaz za decimalno).
+const ENOARG = /^(?:sin|cos|tan|tg|cot|ctg|sec|csc|arcsin|arccos|arctan|arctg|arccot|arcctg|asin|acos|atan|acot|sinh|cosh|tanh|coth|arsinh|arcosh|artanh|asinh|acosh|atanh|sqrt|cbrt|ln|lg|exp|abs|sgn|sign|floor|ceil|round)$/i;
 // vedno dva argumenta (vejica je ločilo): kombinatorika in funkcije, ki brez drugega argumenta ne obstajajo
-const KOMBINATORIKA = /^(?:nCr|nPr|C|V|binomial|root|nthRoot|max|min|Max|Min|atan2|gcd|lcm|mod|Mod)$/;
+const KOMBINATORIKA = /^(?:nCr|nPr|C|V|binom|binomial|Binomial|root|Root|nthRoot|nthroot|max|min|Max|Min|MAX|MIN|atan2|gcd|lcm|GCD|LCM|mod|Mod|pow|power|hypot|Rational)$/;
 function branjeSPiko(text, kind) {
   const t = String(text);
   if (!/\d,\d/.test(t)) return null;
@@ -96,7 +98,7 @@ function branjeSPiko(text, kind) {
         out += c;
         continue;
       }
-      if (ime === undefined ? kind === "system" : ime === "" || DVOUMNA.test(ime)) dvoumno = true;
+      if (ime === undefined ? kind === "system" : !ENOARG.test(ime)) dvoumno = true;
       out += ".";
       continue;
     }
@@ -194,7 +196,8 @@ async function presodi(text, sol, { cas = true } = {}) {
   }
   // Zaokroženo krajišče neenačbe v zapisu »x < 0.33«, ki ga lokalno ne preberemo: SymPy ga primerja točno, zato brez
   // lokalne presoje ni »Napačno« (AUDIT-128). Kar lokalno preberemo (mreža, Sturm), ostane, kot je bilo.
-  if (c.ok === false && sol?.kind === "inequality" && ROUNDED.test(String(sol?.value ?? "")) && num.reason === "parse") {
+  // Krajišče, ki je dlje od pol zadnjega mesta (»x < 0.5« za 3x < 1), ostane »Napačno«.
+  if (c.ok === false && sol?.kind === "inequality" && ROUNDED.test(String(sol?.value ?? "")) && num.reason === "parse" && krajisceBlizu(text, /^[a-zA-Z]$/.test(sol?.variable || "") ? sol.variable : "x", sol.value) !== false) {
     return { verified: false, reason: "unknown", status: "unverified" };
   }
   if (c.ok === false) {
