@@ -1064,6 +1064,7 @@
   "chk.reciprocal": "A reciprokot kaptad. Rossz sorrendben osztottál?",
   "chk.factor2Big": "Az eredmény pontosan 2-szer túl nagy. Ellenőrizd, nem hagytál-e ki vagy adtál-e hozzá egy 2-es szorzót (pl. ½ a képletben, átmérő sugár helyett).",
   "chk.factor2Small": "Az eredmény pontosan 2-szer túl kicsi. Ellenőrizd, nem hagytál-e ki vagy adtál-e hozzá egy 2-es szorzót (pl. ½ a képletben, átmérő sugár helyett).",
+  "chk.inverseOp": "Lehet, hogy osztás helyett szoroztál, vagy fordítva? Ellenőrizd az átváltás vagy a művelet irányát.",
   "sc.modes": "Számolási eszközök",
   "sc.modeSci": "Tudományos",
   "sc.modeGraph": "Grafikus",
