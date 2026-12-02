@@ -246,7 +246,9 @@ function postavi(f, o) {
     const r = kz.getBoundingClientRect();
     const b = o.getBoundingClientRect();
     const pl = parseFloat(cs.paddingLeft) || 0;
-    if (r.right > b.right - pl) o.scrollLeft += r.right - (b.right - pl) + 2;
+    // izbor, širši od polja: pokaže se njegov začetek (sicer bi polje skakalo med levim in desnim robom; pregled)
+    if (r.width > b.width - 2 * pl - 4) o.scrollLeft += r.left - (b.left + pl) - 2;
+    else if (r.right > b.right - pl) o.scrollLeft += r.right - (b.right - pl) + 2;
     else if (r.left < b.left + pl) o.scrollLeft -= b.left + pl - r.left + 2;
   } else if (document.activeElement !== f) o.scrollLeft = 0;
 }
