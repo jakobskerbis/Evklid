@@ -213,7 +213,7 @@ export class GraphView {
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "osi");
     for (const o of visible) this.safe(() => this.drawItem(ctx, o, C, W, H));
     for (const o of visible) if (o.src?.tools?.tangent != null) this.safe(() => this.drawTangent(ctx, o, C));
-    if (st.curveLabels !== false) this.safe(() => this.drawCurveLabels(ctx, C, items, visible));
+    if (this.hooks.imenaKrivulj?.()) this.safe(() => this.drawCurveLabels(ctx, C, items, visible));
     if (!exporting) this.drawPois(ctx, C, items);
     // številke na oseh nad krivuljami in točkami (s svetlim robom), da jih nič ne prekrije (j 14. 11. 2026)
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "stevilke");
@@ -823,7 +823,8 @@ export class GraphView {
     const placed = [];
     const m = 14;
     for (const o of curves) {
-      const name = o.kind === "func" && o.fname ? o.fname : `y${sub(items.indexOf(o) + 1)}`;
+      // f_1 → f₁ kot v vrstici
+      const name = o.kind === "func" && o.fname ? o.fname.replace(/_\{?(\d+)\}?/g, (m, d) => sub(d)) : `y${sub(items.indexOf(o) + 1)}`;
       // točka z največjim x, ki je še na platnu (z robom), iskana od desne proti levi (do 88 % širine)
       let best = null;
       for (const path of this.polylines.get(o.id)) {

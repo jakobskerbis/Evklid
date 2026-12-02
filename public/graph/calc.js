@@ -117,6 +117,8 @@ export function createCalculator(root, opts) {
     label: (k) => t(`gc.poi.${k}`),
     // asimptote in poli črtkano z oznako (j 28. 11.), kot pri grafih v odgovorih; v nastavitvah se izklopijo
     asimptote: () => state.settings.asym !== false,
+    // imena krivulj (f, y₂ …) ob krivuljah samo v kalkulatorju, kjer so vrstice oštevilčene (nastavitev »Imena krivulj«)
+    imenaKrivulj: () => state.settings.curveLabels !== false,
     // ekstremi izbrane krivulje z vklopljenim gumbom »Ekstremi« imajo napis (iz stanja, ne enkratnega izbora)
     labelled: (p) => !!item(view.selected)?.tools?.ext && p.types.some((k) => k === "max" || k === "min"),
     fmt: (v, digits) => fmt(v, digits), // oznake točk: značilna mesta

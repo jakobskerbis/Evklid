@@ -28,8 +28,17 @@ CanvasRenderingContext2D.prototype.fillText = function (txt, ...rest) {
 import { createCalculator } from "/graph/calc.js";
 localStorage.clear();
 const off = new URLSearchParams(location.search).has("brez");
-localStorage.setItem("t-graph", JSON.stringify({ v: 1, zapis: 3, vejica: true, items: [{ id: "f", type: "expr", text: "f(x) = x^2 - 3", color: 0 }, { id: "a", type: "expr", text: "y = 2x + 1", color: 1 }, { id: "b", type: "expr", text: "y = x/2 + 1", color: 2 }, { id: "p", type: "expr", text: "(2; 1)", color: 3 }], view: { xmin: -6, xmax: 6, ymin: -6, ymax: 6 }, settings: off ? { curveLabels: false } : {} }));
-window.graph = createCalculator(document.getElementById("g"), { t: (k) => k, icon: () => "", locale: () => "sl", toast() {}, storageKey: () => "t-graph", studentId: () => null });
+localStorage.setItem("t-graph", JSON.stringify({ v: 1, zapis: 3, vejica: true, items: [{ id: "f", type: "expr", text: "f_1(x) = x^2 - 3", color: 0 }, { id: "a", type: "expr", text: "y = 2x + 1", color: 1 }, { id: "b", type: "expr", text: "y = x/2 + 1", color: 2 }, { id: "p", type: "expr", text: "(2; 1)", color: 3 }], view: { xmin: -6, xmax: 6, ymin: -6, ymax: 6 }, settings: off ? { curveLabels: false } : {} }));
+if (new URLSearchParams(location.search).has("gola")) {
+  // graf brez kalkulatorja (odgovor inštruktorja, skener): vrstice niso oštevilčene, zato imen ni (pregled #1315)
+  const [{ GraphView }, { buildModel, emptyState }] = await Promise.all([import("/graph/plot.js"), import("/graph/model.js")]);
+  const state = emptyState();
+  state.items = ["a = 2", "a*x^2", "y = x + 1"].map((text, i) => ({ id: "g" + i, type: "expr", text, color: i }));
+  const model = buildModel(state);
+  new GraphView(document.getElementById("g"), { getState: () => state, getModel: () => model, label: (k) => k, asimptote: true, fmt: (v) => String(v) }).draw();
+} else {
+  window.graph = createCalculator(document.getElementById("g"), { t: (k) => k, icon: () => "", locale: () => "sl", toast() {}, storageKey: () => "t-graph", studentId: () => null });
+}
 window.ready = true;
 </script>`;
 const engines = [];
@@ -62,15 +71,19 @@ test("Grafični: krivulje imajo ime v barvi vrstice (f, y₂, y₃), nastavitev 
       await page.goto(`http://127.0.0.1:${server.address().port}/stran.html`);
       await page.waitForFunction(() => window.ready && window.texts.length > 5);
       await page.waitForTimeout(150);
-      const imena = await page.evaluate(() => [...new Set(window.texts.map(([s]) => s).filter((s) => ["f", "y₁", "y₂", "y₃", "y₄"].includes(s)))].sort());
-      assert.deepEqual(imena, ["f", "y₂", "y₃"], where);
+      const imena = await page.evaluate(() => [...new Set(window.texts.map(([s]) => s).filter((s) => ["f", "f_1", "f₁", "y₁", "y₂", "y₃", "y₄"].includes(s)))].sort());
+      assert.deepEqual(imena, ["f₁", "y₂", "y₃"], where);
       // barva imena je barva krivulje: različne krivulje, različne barve
-      const barve = await page.evaluate(() => new Set(window.texts.filter(([s]) => ["f", "y₂", "y₃"].includes(s)).map(([, c]) => c)).size);
+      const barve = await page.evaluate(() => new Set(window.texts.filter(([s]) => ["f₁", "y₂", "y₃"].includes(s)).map(([, c]) => c)).size);
       assert.equal(barve, 3, where);
       await page.goto(`http://127.0.0.1:${server.address().port}/stran.html?brez`);
       await page.waitForFunction(() => window.ready && window.texts.length > 5);
       await page.waitForTimeout(150);
-      assert.equal(await page.evaluate(() => window.texts.filter(([s]) => ["f", "y₂", "y₃"].includes(s)).length), 0, `${where}: izklopljeno`);
+      assert.equal(await page.evaluate(() => window.texts.filter(([s]) => ["f₁", "y₂", "y₃"].includes(s)).length), 0, `${where}: izklopljeno`);
+      await page.goto(`http://127.0.0.1:${server.address().port}/stran.html?gola`);
+      await page.waitForFunction(() => window.ready && window.texts.length > 5);
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => window.texts.filter(([s]) => /^y[₀-₉]+$/.test(s)).length), 0, `${where}: graf brez kalkulatorja`);
       assert.deepEqual(errors, [], where);
       await page.close();
     }
