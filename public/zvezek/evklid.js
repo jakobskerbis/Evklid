@@ -15,7 +15,8 @@
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir } from "./poteza.js";
+import { okvir, STRAN_W } from "./poteza.js";
+import { KARO } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
@@ -192,10 +193,202 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText } = 
 // Velikost pisave rezultata iz višine zapisa (točke strani).
 export const visinaPisave = (h) => Math.round(Math.max(20, Math.min(64, h * 0.8)));
 
+// --- zapis po kvadratkih kara (j 2. 12. 2026: »naj se pisava in grafi primejo na karo v podlagi«) ---
+// Kot v karo zvezku: vsak znak v svojem kvadratku, indeks in eksponent v pol kvadratka, ulomek čez dve vrstici
+// s ulomkovo črto na črti kara, koren s črto nad korenjencem. Zapis, ki ga ta podmnožica TeX ne zajame, ostane v KaTeX.
+
+const ZNAKI_TEX = {
+  approx: "≈", Rightarrow: "⇒", Leftrightarrow: "⇔", Leftarrow: "⇐", cdot: "·", times: "×", pm: "±", mp: "∓", in: "∈",
+  notin: "∉", varnothing: "∅", emptyset: "∅", pi: "π", infty: "∞", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠",
+  degree: "°", circ: "°", lt: "<", gt: ">", ldots: "…", dots: "…", cup: "∪", cap: "∩", alpha: "α", beta: "β", varphi: "φ",
+  phi: "φ", Delta: "Δ", lbrace: "{", rbrace: "}", vert: "|", mid: "|", to: "→", rightarrow: "→", setminus: "∖",
+};
+const PRAZNO_TEX = new Set([",", "!", ":", "left", "right", "displaystyle", "textstyle", "big", "Big", "bigl", "bigr"]);
+const PRESLEDEK_TEX = { " ": 1, ";": 1, quad: 1, qquad: 2 };
+const MNOZICE = { R: "ℝ", Z: "ℤ", N: "ℕ", Q: "ℚ", C: "ℂ" };
+
+// TeX rezultata → seznam celic: { z } znak, { z, tes } vejica na črti med kvadratkoma (gor: stopinja v kotu), { pr } prazen kvadratek, { pod | nad: [celice] }, { ul: [števec, imenovalec] },
+// { kor: [celice] }. null, kadar zapis ni v podmnožici (rezultat ostane v KaTeX).
+export function celiceIzTex(tex) {
+  let i = 0;
+  const t = String(tex || "");
+  const napaka = () => {
+    throw new Error("tex");
+  };
+  const ukaz = () => {
+    i++; // \
+    if (/[A-Za-z]/.test(t[i] || "")) {
+      const m = /^[A-Za-z]+/.exec(t.slice(i))[0];
+      i += m.length;
+      return m;
+    }
+    return t[i++] || napaka();
+  };
+  const skupina = () => {
+    while (t[i] === " ") i++;
+    if (t[i] !== "{") napaka();
+    i++;
+    const v = zaporedje("}");
+    i++;
+    return v;
+  };
+  const besedilo = () => {
+    while (t[i] === " ") i++;
+    if (t[i] !== "{") napaka();
+    const k = t.indexOf("}", i);
+    if (k < 0) napaka();
+    const v = [...t.slice(i + 1, k)].map((z) => (z === " " ? { pr: 1 } : { z }));
+    i = k + 1;
+    return v;
+  };
+  // en člen za _ ali ^: skupina, ukaz ali en znak
+  const clen = () => {
+    while (t[i] === " ") i++;
+    if (t[i] === "{") return skupina();
+    if (t[i] === "\\") {
+      const m = ukaz();
+      if (ZNAKI_TEX[m]) return [{ z: ZNAKI_TEX[m] }];
+      napaka();
+    }
+    if (i >= t.length) napaka();
+    const z = t[i++];
+    return [{ z: z === "-" ? "−" : z }];
+  };
+  function zaporedje(konec) {
+    const out = [];
+    while (i < t.length && t[i] !== konec) {
+      const z = t[i];
+      if (z === " ") {
+        i++;
+      } else if (z === "{") {
+        // {,} je decimalna vejica
+        out.push(...skupina());
+      } else if (z === "}") {
+        napaka();
+      } else if (z === "_" || z === "^") {
+        i++;
+        const v = clen();
+        // ^{\circ} je stopinja: navaden znak v svojem kvadratku
+        if (z === "^" && v.length === 1 && v[0].z === "°") out.push(v[0]);
+        else out.push(z === "_" ? { pod: v } : { nad: v });
+      } else if (z === "\\") {
+        const m = ukaz();
+        if (m in PRESLEDEK_TEX) for (let k = 0; k < PRESLEDEK_TEX[m]; k++) out.push({ pr: 1 });
+        else if (PRAZNO_TEX.has(m)) {
+          // \left( → oklepaj ostane kot navaden znak
+        } else if (ZNAKI_TEX[m]) out.push({ z: ZNAKI_TEX[m] });
+        else if (m === "frac" || m === "dfrac" || m === "tfrac") out.push({ ul: [skupina(), skupina()] });
+        else if (m === "sqrt") {
+          if (t[i] === "[") napaka();
+          out.push({ kor: skupina() });
+        } else if (m === "text" || m === "mathrm" || m === "textrm" || m === "operatorname") out.push(...besedilo());
+        else if (m === "mathbb") {
+          const v = besedilo();
+          if (v.length !== 1 || !MNOZICE[v[0].z]) napaka();
+          out.push({ z: MNOZICE[v[0].z] });
+        } else if (m === "{" || m === "}" || m === "%" || m === "#") out.push({ z: m });
+        else napaka();
+      } else {
+        i++;
+        out.push({ z: z === "-" ? "−" : z === "*" ? "·" : z });
+      }
+    }
+    // decimalna vejica (in vejica za številom) na črti med kvadratkoma, kot v karo zvezku: ne vzame svojega kvadratka
+    // stopinja v zgornjem kotu za številom
+    for (let k = 1; k < out.length; k++) {
+      if (out[k - 1].pr) continue;
+      if (out[k].z === "," || out[k].z === ".") out[k] = { z: out[k].z, tes: 1 };
+      else if (!out[k - 1].z || out[k - 1].tes) continue;
+      else if (out[k].z === "°") out[k] = { z: "°", tes: 1, gor: 1 };
+    }
+    return out;
+  }
+  try {
+    const v = zaporedje(null);
+    return v.length ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+// Mere zapisa po kvadratkih za pisavo, visoko n kvadratkov kara: znak je širok en kvadratek (n ≤ 2) ali dva (n = 3),
+// kot pišemo v karo zvezek; f: velikost pisave (Caveat), ozko: znak je ožji od višine (puščice, ≈ … dobijo dva).
+export function mereCelic(n, mreza = KARO) {
+  const ch = n * mreza;
+  const cw = Math.ceil(n / 2) * mreza;
+  return { cw, ch, f: Math.min(1.2 * ch, 2.2 * cw), ozko: cw < ch };
+}
+// Širši znaki (pisava KaTeX, Caveat jih nima) vzamejo dva kvadratka.
+const SIROKI = new Set(["⇒", "⇔", "⇐", "→", "∞"]);
+const SIROKI_OZKO = new Set(["≈", "∈", "∉", "±", "∓", "≤", "≥", "≠", "∪", "∩", "∅", "ℝ", "ℤ", "ℕ", "ℚ", "ℂ", "×", "…", "∖", "Δ", "√"]);
+const kvadratkov = (z, ozko) => (SIROKI.has(z) || (ozko && SIROKI_OZKO.has(z)) ? 2 : 1);
+
+// Širina celic v kvadratkih (indeks in eksponent: pol kvadratka na znak, zaokroženo na cele kvadratke,
+// ulomek širina daljšega dela, koren 1 + korenjenec).
+export function sirinaCelic(v, ozko = false) {
+  let w = 0;
+  for (const c of v || []) {
+    if (c.tes) continue;
+    if (c.pr) w += 1;
+    else if (c.z) w += kvadratkov(c.z, ozko);
+    else if (c.pod || c.nad) w += Math.max(1, Math.ceil(sirinaCelic(c.pod || c.nad, ozko) / 2));
+    else if (c.ul) w += Math.max(sirinaCelic(c.ul[0], ozko), sirinaCelic(c.ul[1], ozko), 1);
+    else if (c.kor) w += kvadratkov("√", ozko) + sirinaCelic(c.kor, ozko);
+  }
+  return w;
+}
+export const imaUlomek = (v) => (v || []).some((c) => c.ul || (c.kor && imaUlomek(c.kor)) || ((c.pod || c.nad) && imaUlomek(c.pod || c.nad)));
+
+function htmlCelic(v, esc, ozko) {
+  return v
+    .map((c) => {
+      if (c.pr) return '<span class="zv-c"></span>';
+      if (c.tes) return `<span class="zv-c-tes${c.gor ? " zv-c-gor" : ""}">${esc(c.z)}</span>`;
+      if (c.z) return kvadratkov(c.z, ozko) === 2 ? `<span class="zv-c" style="--k:2">${esc(c.z)}</span>` : `<span class="zv-c">${esc(c.z)}</span>`;
+      if (c.pod || c.nad) {
+        const w = Math.max(1, Math.ceil(sirinaCelic(c.pod || c.nad, ozko) / 2));
+        return `<span class="zv-c-${c.pod ? "pod" : "nad"}" style="--n:${w}">${htmlCelic(c.pod || c.nad, esc, ozko)}</span>`;
+      }
+      if (c.ul) {
+        const w = Math.max(sirinaCelic(c.ul[0], ozko), sirinaCelic(c.ul[1], ozko), 1);
+        return `<span class="zv-c-ul" style="--n:${w}"><span>${htmlCelic(c.ul[0], esc, ozko)}</span><span>${htmlCelic(c.ul[1], esc, ozko)}</span></span>`;
+      }
+      if (c.kor) return `<span class="zv-c"${kvadratkov("√", ozko) === 2 ? ' style="--k:2"' : ""}>√</span><span class="zv-c-kor">${htmlCelic(c.kor, esc, ozko)}</span>`;
+      return "";
+    })
+    .join("");
+}
+const escHtml = (x) => String(x).replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
+
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
-export async function izrisiRacun(el, p, { izrisiTex, multText }) {
+// mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText });
   naloziPisavoRoke();
+  let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
+  // n kvadratkov visoka pisava (laso.js rezultatNaCrto: v = 0,9·n·mreza); vrstica zapisa leži med črtama kara
+  // (crta − ch, crta), ulomek s črto na spodnji črti vrstice. Kar ne gre na stran, ostane v KaTeX.
+  const m = mereCelic(Math.max(1, Math.min(3, Math.round((p.v || 18) / (0.9 * (mreza || 1))))), mreza);
+  if (celice && (p.x || 0) + sirinaCelic(celice, m.ozko) * m.cw > STRAN_W + 1) celice = null;
+  if (celice) {
+    const crta = Math.round((p.y + 2 + 0.32 * (p.v || 18)) / mreza) * mreza;
+    const ul = imaUlomek(celice);
+    const sredina = ul ? crta : crta - m.ch / 2;
+    // mere v em pisave (zvezek.css .zv-c: var(--cw) × var(--ch)), da eksponent in indeks s pol pisave dobita pol
+    // kvadratka; element ostane sredinjen na p.y (stran.js translateY(−50 %)), zapis se premakne v svojo vrstico
+    el.style.fontSize = `${m.f.toFixed(2)}px`;
+    el.classList.add("zv-celice");
+    // vidni pas v točkah strani (stran.js vPredmetu, radirka in laso): ena vrstica kara, z ulomkom dve
+    el.dataset.vrh = String(crta - m.ch);
+    el.dataset.vis = String(ul ? 2 * m.ch : m.ch);
+    const em = (x) => `${(x / m.f).toFixed(4)}em`;
+    el.innerHTML = `<span class="zv-celice-v" style="--cw:${em(m.cw)};--ch:${em(m.ch)};top:${(sredina - p.y).toFixed(2)}px">${htmlCelic(celice, escHtml, m.ozko)}</span>`;
+    el.dataset.ok = "1";
+    return r;
+  }
+  el.classList.remove("zv-celice");
+  delete el.dataset.vrh;
+  delete el.dataset.vis;
   el.style.fontSize = `${p.v || 24}px`;
   // stopinje kot znak »°« (pisava roke ga ima), ne nadpisan krožec \circ, ki se v pisavi roke zlije s števko
   el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;

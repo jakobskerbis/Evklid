@@ -13,12 +13,12 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa } from "./poteza.js";
+import { izZapisa, STRAN_W } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
+import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro } from "./laso.js";
 import { KARO } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -216,7 +216,9 @@ async function odpriZvezek(zid) {
       const mreza = strani.find((st) => st.predmeti?.includes(p))?.predloga === "karo" ? KARO : 0;
       izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza }).catch(() => (el.dataset.ok = "0"));
     } else {
-      katex.then(() => izrisiRacun(el, p, { izrisiTex, multText })).catch(() => (el.dataset.ok = "0"));
+      // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
+      const mreza = strani.find((st) => st.predmeti?.includes(p))?.predloga === "karo" ? KARO : 0;
+      katex.then(() => izrisiRacun(el, p, { izrisiTex, multText, mreza })).catch(() => (el.dataset.ok = "0"));
     }
     return el;
   }
@@ -273,15 +275,35 @@ async function odpriZvezek(zid) {
       const m = grafNaKaro(mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }), stran.predloga);
       pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
     } else {
-      const v = visinaPisave(ok.h);
-      // v vrstici predloge kot učenčev zapis (karo: cele kvadratke, črte: na črti); velikost pisave določi predloga
-      const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
-      // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače)
-      const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
-      // pisava roke je 1,32-krat večja (zvezek.css): ≈ 0,66 velikosti na znak
-      const sirina = Math.min(700, fs * 0.66 * Math.max(3, znakov));
+      const v0 = visinaPisave(ok.h);
+      let v = v0;
+      // karo: vsak znak v svoj kvadratek (evklid.js celiceIzTex), širina je natančna; dolg rezultat v nižjih
+      // kvadratkih (n = 3, 2, 1), da ostane na strani
+      const celice = stran.predloga === "karo" && izracun?.rez ? celiceIzTex(izracun.rez) : null;
+      let sirina = 0;
+      if (celice) {
+        let n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
+        const siroko = (n) => sirinaCelic(celice, mereCelic(n).ozko) * mereCelic(n).cw;
+        while (n > 1 && siroko(n) > STRAN_W - 24) n--;
+        if (siroko(n) <= STRAN_W - 24) {
+          v = n * 0.8 * KARO;
+          sirina = siroko(n);
+        }
+      }
+      if (!sirina) {
+        // v vrstici predloge kot učenčev zapis (karo: cele kvadratke, črte: na črti); velikost pisave določi predloga
+        const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+        // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače);
+        // pisava roke je 1,32-krat večja (zvezek.css): ≈ 0,66 velikosti na znak
+        const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
+        sirina = Math.min(700, fs * 0.66 * Math.max(3, znakov));
+      }
       const m = mestoRezultata(ok, sirina);
-      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: m.x, y: m.y, v }, stran.predloga, { sirina }) });
+      // črta kara iz učenčevega zapisa (v0); nižji kvadratki za dolg rezultat spremenijo le velikost
+      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina });
+      const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+      if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });
     }
     orodja.nastaviOrodje("pero");
   }

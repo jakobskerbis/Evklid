@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
-import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi } from "../public/zvezek/evklid.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -223,4 +223,34 @@ test("kotne funkcije: premaknjen val ostane val, velike periode deljive s 15°",
   const k = oknoNaKaro({ xmin: -3600, xmax: 3600, ymin: -1, ymax: 1 }, { w: 360, h: 260, g: 20, stopinje: true });
   assert.equal(((k.xmax - k.xmin) / 18) % 15, 0);
   assert.ok(k.xmin <= -3600 && k.xmax >= 3600 && k.xmax - k.xmin < 9000, JSON.stringify(k));
+});
+
+test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, ulomek, indeks, širina", () => {
+  assert.deepEqual(celiceIzTex("= 14"), [{ z: "=" }, { z: "1" }, { z: "4" }]);
+  // decimalna vejica ne vzame kvadratka
+  const d = celiceIzTex("\\approx 0{,}75");
+  assert.deepEqual(d, [{ z: "≈" }, { z: "0" }, { z: ",", tes: 1 }, { z: "7" }, { z: "5" }]);
+  assert.equal(sirinaCelic(d), 4);
+  assert.equal(sirinaCelic(d, true), 5, "≈ v ozkem kvadratku vzame dva");
+  // stopinja v kotu za številom
+  assert.deepEqual(celiceIzTex("30^{\\circ}"), [{ z: "3" }, { z: "0" }, { z: "°", tes: 1, gor: 1 }]);
+  // ulomek: širina daljšega dela; indeks in eksponent v pol kvadratka, zaokroženo na cele
+  const u = celiceIzTex("= -\\frac{7}{12}");
+  assert.deepEqual(u[2], { ul: [[{ z: "7" }], [{ z: "1" }, { z: "2" }]] });
+  assert.equal(sirinaCelic(u), 4);
+  assert.equal(sirinaCelic(celiceIzTex("x_{1,2} = \\pm i")), 1 + 1 + 1 + 1 + 1);
+  assert.equal(sirinaCelic(celiceIzTex("10^{30}")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("2\\sqrt{2}")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("\\Rightarrow\\ x \\in \\mathbb{R}")), 2 + 1 + 1 + 1 + 1);
+  // \\; je prazen kvadratek (dvojna rešitev se ne bere kot množenje); vejica za ulomkom na črti
+  assert.deepEqual(celiceIzTex("-1\\;(a)").map((c) => c.z || (c.pr ? " " : "?")).join(""), "−1 (a)");
+  assert.deepEqual(celiceIzTex("\\frac{9}{5},\\quad")[1], { z: ",", tes: 1 });
+  // zunaj podmnožice ostane KaTeX
+  assert.equal(celiceIzTex("\\begin{cases}x\\end{cases}"), null);
+  assert.equal(celiceIzTex("\\sqrt[3]{2}"), null);
+  assert.equal(celiceIzTex(""), null);
+  // mere: do dveh kvadratkov visoko je znak širok en kvadratek, tri visoko dva
+  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 24, ozko: false });
+  assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true });
+  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true });
 });

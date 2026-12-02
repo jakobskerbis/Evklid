@@ -331,6 +331,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const el = elementi.get(p);
     const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
     // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
+    // zapis po kvadratkih (evklid.js izrisiRacun): vidni pas vrstice kara; radirka malo ožje, laso malo širše
+    const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
+    if (vis) {
+      const u = tesno ? -0.1 * vis : 0.25 * vis;
+      const top = Number(el.dataset.vrh) - u;
+      return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
+    }
     const h = p.vrsta === "graf" ? p.h : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;

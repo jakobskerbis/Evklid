@@ -170,6 +170,24 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       await p.waitForFunction(() => /14/.test(document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || ""));
       const barva = await p.evaluate(() => getComputedStyle(document.querySelector('.zv-predmet[data-vrsta="racun"]')).color);
       assert.equal(barva, "rgb(30, 127, 79)", "Evklidov zapis je zelen");
+      // Na karu vsak znak v svojem kvadratku: robovi celic na navpičnih črtah, vrstica med vodoravnima črtama.
+      const celice = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const el = document.querySelector('.zv-predmet[data-vrsta="racun"]');
+        return {
+          razred: el.classList.contains("zv-celice"),
+          celice: [...el.querySelectorAll(".zv-c")].map((c) => {
+            const b = c.getBoundingClientRect();
+            return { z: c.textContent, x0: (b.left - r.left) / ks + kx, x1: (b.right - r.left) / ks + kx, y0: (b.top - r.top) / ks + ky, y1: (b.bottom - r.top) / ks + ky };
+          }),
+        };
+      });
+      assert.ok(celice.razred, "zapis po kvadratkih");
+      assert.deepEqual(celice.celice.map((c) => c.z), ["=", "1", "4"]);
+      const naCrti = (v) => Math.abs(v / 20 - Math.round(v / 20)) < 0.02;
+      for (const c of celice.celice) assert.ok([c.x0, c.x1, c.y0, c.y1].every(naCrti), `celica »${c.z}« na karu ${JSON.stringify(c)}`);
       // Rezultat je desno od zapisa, na isti višini.
       const [bRez, bOder] = await p.evaluate(() => [document.querySelector('.zv-predmet[data-vrsta="racun"]').getBoundingClientRect().toJSON(), document.querySelector(".zv-oder").dataset.kamera]);
       const [kx, ky, ks] = bOder.split(",").map(Number);
