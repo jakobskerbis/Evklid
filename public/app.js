@@ -2117,6 +2117,7 @@ $("#messages").addEventListener("scroll", dopolniKmalu, { passive: true });
 const setSidebar = (open) => {
   $(".sidebar").classList.toggle("open", open);
   $("#toggle-sidebar").setAttribute("aria-expanded", String(open));
+  syncTabbarH(); // odprt seznam je pregledni zaslon: vrstica je v postavitvi (touch.css, j 2026-12-01)
   if (open) prefetchConversations();
 };
 // Viden seznam pogovorov: zadnji pogovori vnaprej, dotik vrstice začne prenos ob pointerdown.
