@@ -2,9 +2,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nastaviNogo, MIROVANJE_MS, VRNITEV_MS } from "../public/noga.js";
+import { nastaviNogo, MIROVANJE_MS, VRNITEV_MS, PREGLED } from "../public/noga.js";
 
-function okolje({ vidna = true, branje = false, vodic = false, okno = false } = {}) {
+function okolje({ vidna = true, branje = false, vodic = false, okno = false, pregled = false } = {}) {
   let ura = 1000;
   let id = 0;
   const casovniki = new Map();
@@ -26,13 +26,14 @@ function okolje({ vidna = true, branje = false, vodic = false, okno = false } = 
     removeEventListener: (ime) => poslusalci.delete(ime),
   };
   const doc = { hidden: false, activeElement: null, addEventListener: () => {} };
-  const stanje = { vidna, branje, vodic, okno, sync: 0 };
+  const stanje = { vidna, branje, vodic, okno, pregled, sync: 0 };
   const noga = nastaviNogo({
     bar, body, win, doc,
     vidna: () => stanje.vidna,
     branje: () => stanje.branje,
     vodic: () => stanje.vodic,
     okno: () => stanje.okno,
+    pregled: () => stanje.pregled,
     sync: () => stanje.sync++,
     zdaj: () => ura,
   });
@@ -195,8 +196,27 @@ test("CSS: only phone/tablet, reading screens keep the stronger rule, reduced mo
   assert.match(css, /prefers-reduced-motion: reduce\) \{ \.tabbar[^}]*transition: none/);
   const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
   assert.match(app, /nastaviNogo\(\{ bar: tabbarEl/);
-  assert.match(css, /body\.tb-mir:not\(:has\(> #tour:not\(\[hidden\]\)\)\) > \.tabbar/, "med vodičem je vrstica na mestu, tudi če je bila skrita");
+  const pregled = "> :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),\n    > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open";
+  for (const r of ["body:is(.tb-mir, .tb-vraca)", "body.tb-mir"])
+    assert.ok(css.includes(`${r}:not(:has(> #tour:not([hidden]), ${pregled})) > .tabbar`), `${r}: med vodičem in na preglednih zaslonih je vrstica na mestu, tudi če je bila skrita`);
+  assert.equal(PREGLED, pregled.replace(/\n\s*/g, " ").split(", > ").map((s, i) => `body ${i ? "> " : ""}${s}`).join(", "), "noga.js in touch.css štejeta iste zaslone");
+  assert.ok(css.includes(":not(:has(> #view-chat:not([hidden]):not(.in-okno) > .sidebar.open)) > .tabbar {\n    position: fixed;"), "odprt seznam pogovorov ni zaslon za branje");
   const okna = readFileSync(new URL("../public/okna.js", import.meta.url), "utf8");
   assert.match(okna, /\.tb-peek, \.tb-vraca/, "listi se dvignejo že med vrnitvijo");
   assert.match(app, /const barAuto = \(\) => [^\n]*tb-mir, \.tb-vraca/, "poteg in kolešček v app.js ne mešata neuporabe z zasloni za branje");
+});
+
+test("overview screens (Učna pot, Jaz, NPZ in matura, conversation list) keep the bar; others still hide it (j 2026-12-01)", () => {
+  const o = okolje({ pregled: true });
+  o.pocakaj(MIROVANJE_MS * 3);
+  assert.ok(!o.razredi.has("tb-mir"), "na preglednem zaslonu vrstica ostane");
+  o.stanje.pregled = false; // dotik odpre temo ali Uči se
+  o.sprozi("pointerdown", { clientY: 300 });
+  o.pocakaj(MIROVANJE_MS);
+  assert.ok(o.razredi.has("tb-mir"), "drugje se po 3 s še skrije");
+  o.stanje.pregled = true; // »← Jaz« s skrito vrstico (touch.css jo že kaže)
+  o.sprozi("scroll");
+  assert.ok(!o.razredi.has("tb-mir") && !o.razredi.has("tb-vraca"), "prva uporaba pospravi razred, brez vrnitve");
+  o.pocakaj(MIROVANJE_MS);
+  assert.ok(!o.razredi.has("tb-mir"));
 });

@@ -1370,6 +1370,8 @@ export default {
   "sc.pseTitle": "Periodni sistem elementov",
   "sc.formMode": "Formule",
   "sc.meSub": "Znanstveni in grafični kalkulator, enote, periodni sistem, formule",
+  "zvezek.title": "Zvezek",
+  "zvezek.meSub": "Piši s pisalom na karirast papir",
   "sc.title": "Znanstveni kalkulator",
   "sc.placeholder": "Vpiši račun",
   "sc.empty": "Vpiši račun, enačbo ali neenačbo in pritisni =. Rezultat je tudi v Ans.",
