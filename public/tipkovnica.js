@@ -230,9 +230,12 @@ function meja(h = board.offsetHeight) {
 // ob pomiku navzgor, ki ga ni naredilo sledenje (učenec z drsnikom ali tipkami, aplikacija), pregled #1243: po »Preveri«
 // je sledenje pogled vleklo nazaj do polja, povratna informacija je ostala pod tipkovnico.
 let nehajSlediti = null;
+// Kartica naloge: Vadnica, pole, tekmovanja (.card.task) in naloga preizkusa znanja v pilotu (.pn-quiz-task, UX-143:
+// na 360 × 740 je tipkovnica prekrila »Tega še ne znam«).
+const NALOGA = ".card.task, .pn-quiz-task";
 function slediNalogi(field) {
   nehajSlediti?.();
-  const card = field.closest(".card.task");
+  const card = field.closest(NALOGA);
   if (!card || typeof ResizeObserver !== "function") return;
   const sc = drsnik(field);
   const poz = () => (sc ? sc.scrollTop : scrollY);
@@ -286,7 +289,7 @@ function drsnik(field) {
 // vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
 // le da ležeče (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
 function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
-  const card = field.closest(".card.task");
+  const card = field.closest(NALOGA);
   if (!card) return false;
   const sc = drsnik(field);
   // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
