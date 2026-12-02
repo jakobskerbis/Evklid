@@ -1,0 +1,89 @@
+// Zvezek 2 (bere in računa): laso, mesto rezultata in grafa, živi predmeti na strežniku in v odjemalcu, izračun prepisa
+// z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa } from "../public/zvezek/laso.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV } from "../public/zvezek/evklid.js";
+import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
+
+const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
+const poteza = (pts, o = "pero") => ({ o, b: o === "pero" ? "modra" : "rumena", d: 0, pts: pts.map(([x, y]) => [x, y, 0.5]) });
+
+test("laso: točka v mnogokotniku, izbor potez peresa (delež točk), označevalnik ne", () => {
+  assert.equal(vLasu([50, 50], kvadrat), true);
+  assert.equal(vLasu([150, 50], kvadrat), false);
+  assert.equal(vLasu([50, 50], [...kvadrat, [0, 0]]), true, "zaprt laso");
+  const notri = poteza([[10, 10], [20, 20], [30, 30]]);
+  const pol = poteza([[80, 50], [95, 50], [120, 50], [140, 50]]); // 2 od 4 točk notri: < 60 %
+  const vecina = poteza([[60, 60], [70, 60], [80, 60], [120, 60]]); // 3 od 4
+  const zunaj = poteza([[200, 200], [210, 210]]);
+  const ozn = poteza([[10, 10], [50, 50]], "oznacevalec");
+  assert.deepEqual(izbrane([notri, pol, vecina, zunaj, ozn], kvadrat), [0, 2]);
+  assert.deepEqual(izbrane([notri], [[0, 0], [1, 1]]), [], "laso brez površine");
+  const b = okvirIzbora([notri]);
+  assert.ok(b.x0 < 10 && b.x1 > 30 && b.w > 20);
+});
+
+test("laso: velikost slike za branje kot okno »Piši« (daljša ≤ 1000, krajša ≥ 220)", () => {
+  assert.deepEqual(merilo(100, 50), { k: 4.4, W: 440, H: 220 });
+  const m = merilo(2000, 100);
+  assert.ok(m.W <= 1000 && m.k === 0.5);
+  assert.ok(merilo(400, 300).k >= 1.5);
+});
+
+test("mesto rezultata desno od zapisa ali pod njim; graf pod zapisom ali nad njim, vedno na strani", () => {
+  const ok = { x0: 100, x1: 200, y0: 300, y1: 340, w: 100, h: 40 };
+  assert.deepEqual(mestoRezultata(ok, 80), { x: 212, y: 320 });
+  const ob = mestoRezultata({ ...ok, x0: 600, x1: 760 }, 120);
+  assert.ok(ob.y > 340 && ob.x + 120 <= 788, JSON.stringify(ob));
+  assert.deepEqual(mestoGrafa(ok), { x: 100, y: 352, w: 360, h: 260 });
+  const spodaj = mestoGrafa({ ...ok, y0: 1000, y1: 1040 });
+  assert.ok(spodaj.y + 260 <= 1000 && spodaj.y >= 12, "nad zapisom, ko pod njim ni prostora");
+  assert.ok(mestoGrafa({ ...ok, x0: 700, x1: 780 }).x + 360 <= 788);
+  assert.ok(visinaPisave(5) >= 20 && visinaPisave(500) <= 64);
+});
+
+test("izračun prepisa z javnimi funkcijami kalkulatorja (vrednost, enačba, neenačba, sistem, izraz, napaka)", async () => {
+  const r1 = await izracunaj("2+3*4");
+  assert.equal(r1.rez, "= 14");
+  assert.equal(r1.graf, null);
+  assert.match((await izracunaj("1/3+1/6")).rez, /\\frac\{1\}\{2\}.*\\approx 0\{,\}5/);
+  assert.equal((await izracunaj("2,5*4")).rez, "= 10", "decimalna vejica");
+  assert.equal((await izracunaj("2.5*4", { comma: false })).rez, "= 10", "decimalna pika");
+  assert.match((await izracunaj("sin(30)")).rez, /0\{,\}5/, "koti v stopinjah kot v kalkulatorju");
+  const e = await izracunaj("x^2-5x+6=0");
+  assert.match(e.rez, /x_\{1\} = 2.*x_\{2\} = 3/);
+  assert.deepEqual(e.graf, ["y = x^2-5x+6"]);
+  assert.match((await izracunaj("2x+3>7")).rez, /x \\in \(2/);
+  assert.match((await izracunaj("x+y=3; x-y=1")).rez, /x = 2.*y = 1/);
+  const iz = await izracunaj("x^2-1");
+  assert.equal(iz.rez, null);
+  assert.deepEqual(iz.graf, ["y = x^2-1"]);
+  assert.equal(iz.napaka, null);
+  assert.equal((await izracunaj("1/0")).napaka?.kljuc, "zv.calc.undefined");
+  assert.equal((await izracunaj("")).napaka?.kljuc, "zv.calc.empty");
+  assert.ok((await izracunaj("2+*")).napaka);
+});
+
+test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
+  assert.equal(MAX_PREDMETOV, MAX_S);
+  const racun = { vrsta: "racun", id: "pabc1", x: 212.04, y: 320, v: 24, vnos: "2+3*4", c: 1 };
+  const graf = { vrsta: "graf", id: "pabc2", x: 100, y: 352, w: 360, h: 260, vnos: "x^2-1", c: 0 };
+  assert.deepEqual(cistPredmet(racun), { ...racun, x: 212 });
+  assert.deepEqual(cistPredmet({ ...graf, slika: "data:image/png;base64,AAAA" }), graf, "neznana polja odpadejo");
+  for (const p of [racun, graf]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  const slabi = [
+    null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
+    { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 },
+  ];
+  for (const p of slabi) {
+    assert.equal(cistPredmet(p), null, JSON.stringify(p));
+    assert.equal(predmetIzZapisa(p), null, JSON.stringify(p));
+  }
+  const ok = cistaVsebina({ v: 1, poteze: [], predmeti: [racun, graf] });
+  assert.deepEqual(JSON.parse(ok.json).predmeti.map((p) => p.vrsta), ["racun", "graf"]);
+  assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, x: "1" }] }).napaka);
+  assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf"]);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
+});

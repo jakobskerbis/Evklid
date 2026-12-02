@@ -21,8 +21,11 @@
 //   r = 1 za poravnano obliko (daljica, pravokotnik, ob ravnilu: brez glajenja in pritiska),
 //   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
 //       prva točka absolutno, ostale kot razlike; p = pritisk 0–100.
-//   predmeti: živi predmeti Evklida (graf, kalkulator …) pridejo v naslednjih različicah (public/zvezek/evklid.js);
-//   zdaj mora biti seznam prazen.
+//   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
+//     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
+//     { vrsta: "graf",  id, x, y, w, h, vnos, c } graf v okvirju (levi zgornji kot, širina, višina)
+//     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika.
+//   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
 // Sinhronizacija: vsaka stran ima različico. Zapis na staro različico se zavrne (409); odjemalec obdrži obe kopiji.
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
@@ -61,12 +64,36 @@ export function zvezekOdprt(parent, okolje = process.env) {
 export const ZVEZEK_POT = /^\/api\/students\/[^/]+\/zvezek(\/|$)/i;
 
 const celo = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+const z1 = (v) => Math.round(v * 10) / 10;
+
+// Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
+export const ZIVI_PREDMETI = ["racun", "graf"];
+export const MAX_PREDMETOV = 60;
+export const MAX_VNOS = 200;
+// Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
+export function cistPredmet(p) {
+  if (!p || typeof p !== "object" || Array.isArray(p) || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
+  if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
+  if (typeof p.vnos !== "string" || !p.vnos.trim() || p.vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(p.vnos)) return null;
+  if (!(p.c === 0 || p.c === 1)) return null;
+  if (!stevilo(p.x, -100, STRAN_W + 100) || !stevilo(p.y, -100, STRAN_H + 100)) return null;
+  const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c };
+  if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v) } : null;
+  return stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H) ? { ...osnova, w: z1(p.w), h: z1(p.h) } : null;
+}
 
 // Preveri in očisti vsebino strani; vrne { json } ali { napaka }.
 export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   if (!raw || typeof raw !== "object" || raw.v !== 1 || !Array.isArray(raw.poteze)) return { napaka: "Stran ni v pravilni obliki." };
   if (raw.poteze.length > MAX_POTEZ) return { napaka: "Na strani je preveč potez." };
-  if (raw.predmeti !== undefined && !(Array.isArray(raw.predmeti) && raw.predmeti.length === 0)) return { napaka: "Stran ni v pravilni obliki." };
+  if (raw.predmeti !== undefined && !(Array.isArray(raw.predmeti) && raw.predmeti.length <= MAX_PREDMETOV)) return { napaka: "Stran ni v pravilni obliki." };
+  const predmeti = [];
+  for (const p of raw.predmeti || []) {
+    const c = cistPredmet(p);
+    if (!c) return { napaka: "Stran ni v pravilni obliki." };
+    predmeti.push(c);
+  }
   const poteze = [];
   for (const p of raw.poteze) {
     if (!p || typeof p !== "object") return { napaka: "Poteza ni v pravilni obliki." };
@@ -85,7 +112,7 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
     }
     poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
   }
-  const json = JSON.stringify({ v: 1, poteze, predmeti: [] });
+  const json = JSON.stringify({ v: 1, poteze, predmeti });
   if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
   return { json };
 }

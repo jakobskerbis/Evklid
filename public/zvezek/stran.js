@@ -12,6 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, ROB_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
+import { izbrane, okvirIzbora, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -139,13 +140,19 @@ export function narisiSlicico(platno, stran) {
   risiStran(c, stran, 1 / (k * dpr));
 }
 
-// oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze }] (poteze s pts).
-// nastavitve(): { orodje: "pero" | "oznacevalec" | "radirka", barva, debelina }.
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {} }) {
+// oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze, predmeti }] (poteze s pts).
+// nastavitve(): { orodje: "pero" | "oznacevalec" | "radirka" | "laso", barva, debelina }.
+// Živi predmeti Evklida (public/zvezek/evklid.js) so elementi v plasti nad osnovo; pogon jih postavlja ob vsakem izrisu,
+// ustvari jih ustvariPredmet(p) → element. Laso: obIzbor({ i, poteze, okvir }) ob izboru, obPredmet(i, p) ob dotiku
+// predmeta, obKamera() ob vsakem premiku ali povečavi (okence izbora sledi zapisu).
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obKamera = () => {} }) {
   oder.classList.add("zv-oder");
-  oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div>`;
+  oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
   const ravniloEl = oder.querySelector(".zv-ravnilo");
+  const plastPredmetov = oder.querySelector(".zv-predmeti");
+  const elementi = new Map(); // predmet → element
+  let izbor = null; // { i, poteze, okvir }
   const co = osnova.getContext("2d");
   const cs = sveze.getContext("2d");
   let dpr = Math.min(3, devicePixelRatio || 1);
@@ -153,7 +160,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   const kam = { x: 0, y: 0, s: 1 };
   let prilegaj = 1; // povečava »cela širina strani«
   let tekoca = -1;
-  for (const s of strani) for (const p of s.poteze) p.okvir ||= okvir(p.pts);
+  for (const s of strani) {
+    for (const p of s.poteze) p.okvir ||= okvir(p.pts);
+    s.predmeti ||= [];
+  }
 
   // --- kamera ---
   const vSvet = (sx, sy) => [sx / kam.s + kam.x, sy / kam.s + kam.y];
@@ -224,6 +234,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     risiSvezo();
     postaviRavnilo();
+    postaviPredmete();
+    obKamera();
     oder.dataset.kamera = `${kam.x.toFixed(2)},${kam.y.toFixed(2)},${kam.s.toFixed(4)}`; // za preizkuse in iskanje napak
     const t = Math.max(0, Math.min(strani.length - 1, Math.floor(vSvet(vw / 2, vh / 2)[1] / (H + RAZMIK))));
     if (t !== tekoca) {
@@ -243,10 +255,85 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   function risiSvezo() {
     cs.setTransform(1, 0, 0, 1, 0, 0);
     cs.clearRect(0, 0, sveze.width, sveze.height);
-    if (!aktivna || aktivna.radirka || !aktivna.s.pts.length) return;
+    if (izbor && strani[izbor.i]) risiIzbor();
+    if (!aktivna || aktivna.radirka) return;
+    if (aktivna.laso) return risiLaso(aktivna);
+    if (!aktivna.s.pts.length) return;
     transformacija(cs, aktivna.i);
     delete aktivna.s._pot;
     risiPotezo(cs, aktivna.s);
+  }
+  // Laso: črtkana sled; izbor: izbrane poteze poudarjene in črtkan okvir okoli njih.
+  function risiLaso(a) {
+    if (a.pts.length < 2) return;
+    transformacija(cs, a.i);
+    cs.save();
+    cs.setLineDash([6 / kam.s, 5 / kam.s]);
+    cs.lineWidth = 1.6 / kam.s;
+    cs.strokeStyle = "#1E7F4F";
+    cs.fillStyle = "rgba(30, 127, 79, 0.06)";
+    cs.beginPath();
+    a.pts.forEach(([x, y], k) => (k ? cs.lineTo(x, y) : cs.moveTo(x, y)));
+    cs.closePath();
+    cs.fill();
+    cs.stroke();
+    cs.restore();
+  }
+  function risiIzbor() {
+    transformacija(cs, izbor.i);
+    const b = izbor.okvir;
+    const r = 6;
+    cs.save();
+    cs.fillStyle = "rgba(30, 127, 79, 0.08)";
+    cs.fillRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
+    cs.setLineDash([6 / kam.s, 5 / kam.s]);
+    cs.lineWidth = 1.6 / kam.s;
+    cs.strokeStyle = "#1E7F4F";
+    cs.strokeRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
+    cs.restore();
+  }
+
+  // --- živi predmeti (plast elementov nad osnovo) ---
+  function postaviPredmete() {
+    if (!ustvariPredmet) return;
+    const [, y0] = vSvet(0, 0);
+    const [, y1] = vSvet(vw, vh);
+    const videni = new Set();
+    strani.forEach((st, i) => {
+      for (const p of st.predmeti || []) {
+        videni.add(p);
+        let el = elementi.get(p);
+        if (!el) {
+          el = ustvariPredmet(p);
+          el.classList.add("zv-predmet");
+          el.dataset.vrsta = p.vrsta;
+          elementi.set(p, el);
+          plastPredmetov.append(el);
+        }
+        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
+        const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
+        el.hidden = !vidno;
+        if (!vidno) continue;
+        const sx = (p.x - kam.x) * kam.s;
+        const sy = (oy(i) + p.y - kam.y) * kam.s;
+        el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${p.vrsta === "graf" ? "" : " translateY(-50%)"}`;
+      }
+    });
+    for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
+  }
+  // Predmet pod točko strani i (dotik z lasom).
+  function predmetPri(i, x, y) {
+    const st = strani[i];
+    for (let k = (st?.predmeti || []).length - 1; k >= 0; k--) {
+      const p = st.predmeti[k];
+      const el = elementi.get(p);
+      const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
+      const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
+      const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
+      if (x >= p.x - 8 && x <= p.x + w + 8 && y >= top - 8 && y <= top + h + 8) return p;
+    }
+    return null;
   }
 
   // --- zgodovina (razveljavi / ponovi) ---
@@ -260,13 +347,19 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
   function uporabi(v, nazaj) {
     const p = v.stran.poteze;
+    const q = v.stran.predmeti;
     if (nazaj) {
       for (const s of v.dodane) p.splice(p.indexOf(s), 1);
       for (const [k, s] of v.odstranjene) p.splice(k, 0, s);
+      for (const o of v.pDodani || []) q.splice(q.indexOf(o), 1);
+      for (const [k, o] of v.pOdstranjeni || []) q.splice(k, 0, o);
     } else {
       for (const [, s] of [...v.odstranjene].reverse()) p.splice(p.indexOf(s), 1);
       for (const s of v.dodane) p.push(s);
+      for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
+      for (const o of v.pDodani || []) q.push(o);
     }
+    pocistiIzbor();
     narisi();
     obSpremembi(v.stran);
     obZgodovini();
@@ -295,6 +388,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (i < 0) return false;
     const n = nast();
     const orodje = radirka ? "radirka" : n.orodje;
+    if (orodje === "laso") {
+      pocistiIzbor();
+      const [x, y] = [wx, wy - oy(i)];
+      aktivna = { id: e.pointerId, tip, i, t0: performance.now(), laso: true, pts: [[x, y]], surove: [] };
+      risiSvezo();
+      return true;
+    }
+    pocistiIzbor();
     aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], ravna: null, ob: false };
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : "pero";
@@ -310,6 +411,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const evs = e.getCoalescedEvents?.() || [];
     for (const ev of evs.length ? evs : [e]) {
       const [x, y] = lokalno(ev, a.i);
+      if (a.laso) {
+        const z = a.pts[a.pts.length - 1];
+        if (Math.hypot(x - z[0], y - z[1]) >= 1.5 / kam.s) a.pts.push([x, y]);
+        continue;
+      }
       if (a.radirka) {
         brisiPri(a.i, x, y);
         continue;
@@ -345,7 +451,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
   function zravnaj() {
     const a = aktivna;
-    if (!a || a.radirka || a.ravna || a.ob || a.surove.length < 4) return;
+    if (!a || a.laso || a.radirka || a.ravna || a.ob || a.surove.length < 4) return;
     const o = ravnaOblika(a.surove, { karo: naKaru(a.i) });
     if (!o) return;
     a.ravna = o.vrsta;
@@ -376,6 +482,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (!a) return;
     clearTimeout(a.drzi);
     const st = strani[a.i];
+    if (a.laso) return koncajLaso(a, preklici);
     if (a.radirka) {
       if (a.zbrisane.length) {
         // Prvotni indeksi (posnetek pred brisanjem), naraščajoče: vstavljanje po vrsti vrne prvotni vrstni red.
@@ -413,6 +520,36 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
   }
+  // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
+  function koncajLaso(a, preklici) {
+    if (preklici) return risiSvezo();
+    const ob = okvir(a.pts);
+    if (Math.max(ob.w, ob.h) * kam.s < DOTIK) {
+      risiSvezo();
+      const p = predmetPri(a.i, a.pts[0][0], a.pts[0][1]);
+      if (p) obPredmet(a.i, p);
+      return;
+    }
+    const st = strani[a.i];
+    const kateri = izbrane(st.poteze, a.pts);
+    if (!kateri.length) {
+      const p = predmetPri(a.i, (ob.x0 + ob.x1) / 2, (ob.y0 + ob.y1) / 2);
+      risiSvezo();
+      if (p) obPredmet(a.i, p);
+      return;
+    }
+    const poteze = kateri.map((k) => st.poteze[k]);
+    izbor = { i: a.i, poteze, okvir: okvirIzbora(poteze) };
+    risiSvezo();
+    obIzbor(izbor);
+  }
+  function pocistiIzbor() {
+    if (!izbor) return;
+    izbor = null;
+    risiSvezo();
+    obIzbor(null);
+  }
+
   // Kretnja: en prst premika, dva premikata in povečujeta okoli sredine.
   const sredinaKretnje = (ids) => {
     const ps = ids.map((id) => kazalci.get(id)).filter(Boolean);
@@ -595,10 +732,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     dodajStran(stran, i) {
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
+      stran.predmeti ||= [];
       strani.splice(i, 0, stran);
       narisi();
     },
     odstraniStran(i) {
+      if (izbor) pocistiIzbor();
       const [st] = strani.splice(i, 1);
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       obZgodovini();
@@ -607,12 +746,52 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     zamenjajStran(i, stran) {
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
+      stran.predmeti ||= [];
+      if (izbor?.i === i) pocistiIzbor();
       const st = strani[i];
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       strani[i] = stran;
       obZgodovini();
       narisi();
     },
+    // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
+    dodajPredmet(i, p) {
+      const st = strani[i];
+      if (!st) return;
+      st.predmeti.push(p);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
+      narisi();
+      obSpremembi(st);
+    },
+    zamenjajPredmet(star, nov) {
+      const st = strani.find((s) => s.predmeti.includes(star));
+      if (!st) return;
+      const k = st.predmeti.indexOf(star);
+      st.predmeti.splice(k, 1);
+      st.predmeti.push(nov);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [nov], pOdstranjeni: [[k, star]] });
+      narisi();
+      obSpremembi(st);
+    },
+    odstraniPredmet(p) {
+      const st = strani.find((s) => s.predmeti.includes(p));
+      if (!st) return;
+      const k = st.predmeti.indexOf(p);
+      st.predmeti.splice(k, 1);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [], pOdstranjeni: [[k, p]] });
+      narisi();
+      obSpremembi(st);
+    },
+    // Element predmeta (po izrisu se lahko spremeni širina; za postavitev in preizkuse).
+    elementPredmeta: (p) => elementi.get(p) || null,
+    // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
+    naZaslonu(i, b) {
+      return { x: (b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };
+    },
+    get izbor() {
+      return izbor;
+    },
+    pocistiIzbor,
     razveljavi() {
       const v = zgodovina.pop();
       if (v) (naprej.push(v), uporabi(v, true));

@@ -4,13 +4,15 @@ import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA } from "./poteza.js";
 
 const KLJUC = "evklid.zvezek.orodja";
 // Lucide nima označevalnika v naboru aplikacije (public/icons.js): majhna lastna risba v istem slogu.
+// Laso (Lucide »lasso-select«, ni v naboru aplikacije): obkroži zapis, da ga Evklid prebere in izračuna.
+const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
 
 function preberi() {
   try {
     const v = JSON.parse(localStorage.getItem(KLJUC) || "{}");
     return {
-      orodje: ["pero", "oznacevalec", "radirka"].includes(v.orodje) ? v.orodje : "pero",
+      orodje: ["pero", "oznacevalec", "radirka", "laso"].includes(v.orodje) ? v.orodje : "pero",
       barva: UCENCEVE_BARVE.includes(v.barva) ? v.barva : "modra",
       debelina: v.debelina === 1 ? 1 : 0,
     };
@@ -20,7 +22,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obOrodje = () => {}, laso = true }) {
   const st = preberi();
   let ravnilo = false;
   const shrani = () => {
@@ -36,6 +38,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb('data-orodje="oznacevalec"', OZN_IKONA, t("zv.highlighter"))}
         ${gumb('data-orodje="radirka"', icon("eraser"), t("zv.eraser"))}
         ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
+        ${laso ? gumb('data-orodje="laso"', LASO_IKONA, t("zv.lasso")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -75,6 +78,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (!b) return;
     if (b.hasAttribute("data-slog")) return odpriSlog(!el.classList.contains("zv-slog-odprt"));
     if (b.dataset.barva || b.dataset.debelina) odpriSlog(false);
+    const prej = st.orodje;
     if (b.dataset.orodje) st.orodje = b.dataset.orodje;
     else if (b.dataset.barva) (st.barva = b.dataset.barva), (st.orodje = "pero");
     else if (b.dataset.debelina) st.debelina = Number(b.dataset.debelina);
@@ -83,6 +87,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.hasAttribute("data-ravnilo")) ravnilo = obRavnilo();
     shrani();
     osvezi();
+    if (st.orodje !== prej) obOrodje(st.orodje);
   };
   el.addEventListener("click", klik);
   elZ.addEventListener("click", klik);
@@ -101,6 +106,15 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       st.orodje = st.orodje === "radirka" ? "pero" : "radirka";
       shrani();
       osvezi();
+      obOrodje(st.orodje);
+    },
+    // Po vstavljenem predmetu nazaj na pero (učenec piše naprej).
+    nastaviOrodje(o) {
+      if (st.orodje === o) return;
+      st.orodje = o;
+      shrani();
+      osvezi();
+      obOrodje(o);
     },
   };
 }

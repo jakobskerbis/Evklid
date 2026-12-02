@@ -141,3 +141,48 @@ body.zvezek-odprt { overflow: hidden; }
 @media (min-width: 700px) { .zv-slicica canvas { width: 64px; height: 90px; } }
 .zv-slicica[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 .zv-nalaganje { padding: 24px 16px; }
+
+/* --- Evklid v zvezku (2. različica): laso, okence izbora, prepis, živi predmeti (zeleno, public/zvezek/evklid.js) --- */
+:root { --zv-evklid: #1E7F4F; }
+.zv-predmeti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.zv-predmet { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--zv-evklid); white-space: nowrap; line-height: 1.25; }
+.zv-predmet .katex { font-size: 1em; }
+.zv-predmet[data-vrsta="graf"] { border: 1.5px solid color-mix(in srgb, var(--zv-evklid) 55%, transparent); border-radius: 6px; overflow: hidden; background: var(--zv-papir); }
+.zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }
+.zv-predmet-napaka { display: inline-block; min-width: 1em; color: var(--zv-evklid); opacity: 0.7; font-weight: 700; }
+.zv-predmet[hidden] { display: none; }
+.zv-izbor-okence {
+  position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+}
+.zv-izbor-okence[hidden] { display: none; }
+.zv-izbor-gumb {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--zv-evklid); font-weight: 700; white-space: nowrap;
+}
+.zv-izbor-gumb:hover { background: color-mix(in srgb, var(--zv-evklid) 10%, transparent); }
+.zv-izbor-gumb svg.i { width: 20px; height: 20px; }
+.dark .zv-izbor-gumb { color: color-mix(in srgb, var(--zv-evklid) 55%, #fff); }
+/* Plošča s prepisom: nad trakom strani; ko je Evklidova tipkovnica odprta, nad njo. Ni modalna (tipkovnica dela). */
+.zv-prepis {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--varno-sp, env(safe-area-inset-bottom, 0px)) + 76px); z-index: 49;
+  width: min(560px, calc(100vw - 16px)); display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-top: 3px solid var(--zv-evklid); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
+body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8px); }
+.zv-prepis-glava { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zv-prepis-glava h2 { margin: 0; font-size: 1.05rem; }
+.zv-prepis-stanje { margin: 0; font-size: 0.9rem; min-height: 1.2em; }
+.zv-prepis-stanje:empty { display: none; }
+.zv-prepis-stanje.zv-prepis-napaka { color: var(--danger); }
+.zv-prepis-polje input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 600 1.1rem var(--font); }
+.zv-prepis-polje input:focus { border-color: var(--zv-evklid); outline: none; }
+.zv-berem .zv-prepis-polje input { opacity: 0.5; }
+.zv-prepis-predogled { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; min-height: 1.6em; font-size: 1.1rem; overflow-x: auto; scrollbar-width: none; }
+.zv-prepis-predogled:has(span:empty + span:empty) { display: none; }
+.zv-prepis-rez { color: var(--zv-evklid); font-weight: 700; }
+.dark .zv-prepis-rez { color: color-mix(in srgb, var(--zv-evklid) 55%, #fff); }
+.zv-prepis-gumbi { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.zv-prepis-gumbi button { display: inline-flex; align-items: center; gap: 6px; margin: 0; min-height: 44px; }
+.zv-prepis-gumbi .zv-odstrani { margin-inline-end: auto; color: var(--danger); }
+.zv-prepis-gumbi svg.i { width: 18px; height: 18px; }

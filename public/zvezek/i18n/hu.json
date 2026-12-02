@@ -56,5 +56,22 @@
   "zv.why.offline": "Nincs kapcsolat a szerverrel. Az oldal ezen az eszközön van mentve, és a kapcsolat visszatértekor a szerverre kerül.",
   "zv.why.error": "Az oldalt nem sikerült a szerverre menteni. Ezen az eszközön marad, és a következő vonással vagy most az »Újrapróbálás« gombbal mentődik.",
   "zv.why.taken": "Ez a profil egy másik eszközön van megnyitva. Az oldal ezen az eszközön marad, és mentődik, amikor itt újra megnyitod a profilt.",
-  "zv.updated": "Módosítva: {date}"
+  "zv.updated": "Módosítva: {date}",
+  "zv.lasso": "Lasszó: karikázd be az írást",
+  "zv.calc": "Számold ki",
+  "zv.graph": "Grafikon rajzolása",
+  "zv.write": "Eredmény beírása",
+  "zv.readTitle": "Ezt olvastam",
+  "zv.editTitle": "Evklid bejegyzése",
+  "zv.readField": "Kifejezés a számológéphez",
+  "zv.reading": "Olvasom az írást …",
+  "zv.readFail": "Nem sikerült elolvasnom. Írd be a billentyűkkel.",
+  "zv.typeIt": "Írd be vagy javítsd a kifejezést.",
+  "zv.ok": "OK",
+  "zv.remove": "Eltávolítás",
+  "zv.calc.empty": "Írj be egy kifejezést.",
+  "zv.calc.error": "Ezt nem tudom kiszámolni. Ellenőrizd a kifejezést.",
+  "zv.calc.undefined": "Az eredmény nem értelmezett (például osztás 0-val).",
+  "zv.calc.none": "Itt nincs mit kiszámolni vagy megrajzolni.",
+  "zv.err.predmeti": "Ezen az oldalon már a legtöbb Evklid-bejegyzés van. Folytasd új oldalon."
 }
