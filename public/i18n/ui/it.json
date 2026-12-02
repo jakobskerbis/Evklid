@@ -4987,11 +4987,11 @@
   "oz.niStrokovno": "Nessun insegnante ha ancora revisionato questa lezione. Se noti un errore, premi «Segnala un errore».",
   "oz.niStrokovnoPola": "Nessun insegnante ha ancora revisionato questa prova.",
   "oz.niStrokovnoCip": "Non revisionato da un insegnante",
-  "predprijava.text": "L’abbonamento a pagamento non è ancora disponibile. Se vuoi, ti mandiamo un’email quando apre. Salviamo solo questa scelta: non paghi nulla e non ti impegni a nulla.",
-  "predprijava.btn": "Avvisami quando apre l’abbonamento",
-  "predprijava.on": "Quando l’abbonamento apre, mandiamo un’email all’indirizzo del tuo account.",
+  "predprijava.text": "L’abbonamento a pagamento non è ancora disponibile. Se vuoi, ti mandiamo un’email quando sarà disponibile. Salviamo solo questa scelta: non paghi nulla e non ti impegni a nulla.",
+  "predprijava.btn": "Avvisami quando l’abbonamento sarà disponibile",
+  "predprijava.on": "Quando l’abbonamento sarà disponibile, ti mandiamo un’email all’indirizzo del tuo account.",
   "predprijava.off": "Non inviare l’avviso",
-  "predprijava.onToast": "Ti avviseremo quando apre l’abbonamento ✓",
+  "predprijava.onToast": "Ti avviseremo quando l’abbonamento sarà disponibile ✓",
   "predprijava.offToast": "Non invieremo l’avviso.",
-  "rast.funnel.preregistered": "account in totale vogliono un avviso quando apre l’abbonamento (criterio per la ditta individuale: ~150)"
+  "rast.funnel.preregistered": "account in totale vogliono un avviso quando l’abbonamento sarà disponibile (criterio per la ditta individuale: ~150)"
 }

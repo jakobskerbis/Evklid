@@ -846,7 +846,7 @@ async function renderAccount() {
         ? paid && acc.parent.has_customer ? `<p class="muted">${esc(t("mob.subElsewhere"))}</p>` : ""
         : acc.billing && acc.parent.has_customer ? `<button id="portal-btn" type="button">${esc(t("acct.portal"))}</button>` : ""}
       ${promoBox(acc, paid || storeApp)}
-      ${storeApp ? "" : predprijavaHtml(acc.predprijava)}
+      ${storeApp && !acc.predprijava?.on ? "" : predprijavaHtml(acc.predprijava)}
     </div>
     <div class="card" id="pn-wtp" hidden></div>
     ${acc.skrbnik_potrditev ? skrbnikBox() : ""}
@@ -1054,13 +1054,15 @@ async function renderAccount() {
     renderVerify();
   });
   $("#predprijava-btn")?.addEventListener("click", async (e) => {
-    e.currentTarget.disabled = true;
+    const btn = e.currentTarget; // po await je e.currentTarget null
+    btn.disabled = true;
     try {
       await api("/api/account", { method: "PUT", body: { predprijava: !acc.predprijava?.on } });
       toast(t(acc.predprijava?.on ? "predprijava.offToast" : "predprijava.onToast"));
-      renderAccount();
+      await renderAccount();
+      $("#predprijava-btn")?.focus(); // tipkovnica ostane na gumbu po ponovnem izrisu
     } catch (err) {
-      e.currentTarget.disabled = false;
+      btn.disabled = false;
       toast(err.message);
     }
   });

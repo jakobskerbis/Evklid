@@ -4988,9 +4988,9 @@
   "oz.niStrokovnoCip": "Not reviewed by a teacher",
   "predprijava.text": "Paid subscriptions are not open yet. If you like, we will send you one email when they open. We only save this choice: you pay nothing and commit to nothing.",
   "predprijava.btn": "Notify me when subscriptions open",
-  "predprijava.on": "When subscriptions open, we will send one email to your account’s email address.",
-  "predprijava.off": "Don’t send the notice",
+  "predprijava.on": "When subscriptions open, we’ll send one email to your account’s address.",
+  "predprijava.off": "Don’t notify me",
   "predprijava.onToast": "We’ll let you know when subscriptions open ✓",
-  "predprijava.offToast": "We won’t send the notice.",
-  "rast.funnel.preregistered": "accounts in total want a notice when subscriptions open (sole-trader criterion: ~150)"
+  "predprijava.offToast": "We won’t notify you.",
+  "rast.funnel.preregistered": "signed up to be notified when subscriptions open (all accounts; sole-trader criterion: ~150)"
 }

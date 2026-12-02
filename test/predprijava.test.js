@@ -39,12 +39,13 @@ test("paymentsOpen: samo pravi ključ Stripa in objavljeni pogoji", async () => 
 
 test("predprijavaOffered: polnoleten imetnik z znano starostjo, ne gost, ne pilot, ne plačnik", async () => {
   const stripe = { enabled: false };
-  const p = { id: 1, birth_date: "1985-04-12" };
+  const p = { id: 1, birth_date: "1985-04-12", email_verified_at: "2026-12-01T10:00:00Z" };
   const ctx = { stripe, minor: false, pilot: false, paid: false };
   assert.equal(predprijavaOffered(p, ctx), true);
   assert.equal(predprijavaOffered(null, ctx), false);
   assert.equal(predprijavaOffered({ ...p, is_guest: 1 }, ctx), false, "gost");
   assert.equal(predprijavaOffered({ ...p, birth_date: null }, ctx), false, "starost ni znana");
+  assert.equal(predprijavaOffered({ ...p, email_verified_at: null }, ctx), false, "nepotrjen e-naslov");
   assert.equal(predprijavaOffered(p, { ...ctx, minor: true }), false, "mladoleten");
   assert.equal(predprijavaOffered(p, { ...ctx, pilot: true }), false, "pilot ali lastnik");
   assert.equal(predprijavaOffered(p, { ...ctx, paid: true }), false, "že plačuje");
@@ -70,12 +71,12 @@ async function withServer(opts, fn) {
       return { status: res.status, body: type.includes("json") ? await res.json() : await res.text() };
     };
   };
-  const signup = async (email, birth_date = "1985-04-12") => {
+  const signup = async (email, birth_date = "1985-04-12", verify = true) => {
     const c = client();
     const r = await c("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, birth_date } });
     assert.equal(r.status, 201, JSON.stringify(r.body));
     const u = new URL(r.body.dev_verify_url);
-    await c(u.pathname + u.search);
+    if (verify) await c(u.pathname + u.search);
     return c;
   };
   try {
@@ -122,7 +123,39 @@ test("predprijava: vklop, izklop, mladoleten 409, število za skrbnika, izvoz", 
     r = await m("/api/account", { method: "PUT", body: { predprijava: true } });
     assert.equal(r.status, 409);
     assert.equal(predprijavaCount(store.db), 0);
+    // Nepotrjen e-naslov: ni ponujeno (obvestilo bi šlo na morda tuj naslov).
+    const n = await signup("nepotrjen@primer.si", "1985-04-12", false);
+    assert.equal((await n("/api/account")).body.predprijava, null);
+    assert.equal((await n("/api/account", { method: "PUT", body: { predprijava: true } })).status, 409);
+    // Skrbnik (is_admin) se ne šteje.
+    await c("/api/account", { method: "PUT", body: { predprijava: true } });
+    store.db.prepare("UPDATE parents SET is_admin = 1 WHERE email = ?").run("starš@primer.si");
+    assert.equal(predprijavaCount(store.db), 0);
+    store.db.prepare("UPDATE parents SET is_admin = 0 WHERE email = ?").run("starš@primer.si");
+    await c("/api/account", { method: "PUT", body: { predprijava: false } });
+    // Neveljavna vrednost ni vklop.
+    r = await c("/api/account", { method: "PUT", body: { predprijava: "da" } });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.body.predprijava, { on: false });
+
+    // Preklic deluje vedno (GDPR čl. 7(3)): tudi ko ponudbe ni več (npr. račun postane plačnik), izbira ostane vidna.
+    await c("/api/account", { method: "PUT", body: { predprijava: true } });
+    store.db.prepare("UPDATE parents SET sub_status = 'active' WHERE email = ?").run("starš@primer.si");
+    assert.deepEqual((await c("/api/account")).body.predprijava, { on: true });
+    r = await c("/api/account", { method: "PUT", body: { predprijava: false } });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.predprijava, null, "po preklicu se plačniku ne ponudi več");
+    assert.equal((await c("/api/account", { method: "PUT", body: { predprijava: true } })).status, 409);
   });
+});
+
+test("predprijavaCount: baza brez stolpca vrne 0", () => {
+  const store = openDb(":memory:");
+  try {
+    assert.equal(predprijavaCount(store.db), 0);
+  } finally {
+    store.db.close();
+  }
 });
 
 test("predprijava: ni ponujena, ko so prava plačila odprta", async () => {

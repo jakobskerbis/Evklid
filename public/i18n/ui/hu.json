@@ -4987,7 +4987,7 @@
   "predprijava.text": "A fizetős előfizetés még nem érhető el. Ha szeretnéd, küldünk egy e-mailt, amikor elindul. Csak ezt a választást mentjük: nem fizetsz semmit, és nem vállalsz kötelezettséget.",
   "predprijava.btn": "Értesíts, ha elindul az előfizetés",
   "predprijava.on": "Amikor elindul az előfizetés, küldünk egy e-mailt a fiókod e-mail-címére.",
-  "predprijava.off": "Ne küldjetek értesítést",
+  "predprijava.off": "Nem kérek értesítést",
   "predprijava.onToast": "Szólunk, ha elindul az előfizetés ✓",
   "predprijava.offToast": "Nem küldünk értesítést.",
   "rast.funnel.preregistered": "fiók összesen kér értesítést az előfizetés indulásakor (egyéni vállalkozás feltétele: ~150)"
