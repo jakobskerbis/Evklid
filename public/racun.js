@@ -415,6 +415,7 @@ function funnelHtml(f, nf, pct, of) {
     <ul class="pilot-sum">
       <li><b>${nf(f.registered)}</b> ${esc(t("rast.funnel.registered"))}</li>
       ${li("verified", f.verified)}${li("task24", f.task24)}${li("task7", f.task7)}${li("d3", f.d3)}${li("d7", f.d7)}${li("paid", f.paid)}
+      ${f.preregistered != null ? `<li><b>${nf(f.preregistered)}</b> ${esc(t("rast.funnel.preregistered"))}</li>` : ""}
     </ul>
     <p class="muted small">${esc(t("rast.funnel.note"))}</p>`;
 }
@@ -794,6 +795,16 @@ function wirePrivacyBanner(hasPassword = true) {
   });
 }
 
+// Predprijava na naročnino (server/accounts/predprijava.js): dokler prava plačila niso odprta, polnoleten imetnik izbere
+// »Obvesti me«; shrani se samo čas izbire, brez plačila. null = ne ponudi.
+function predprijavaHtml(pp) {
+  if (!pp) return "";
+  return `<div class="predprijava" id="predprijava">
+      <p class="muted">${esc(t(pp.on ? "predprijava.on" : "predprijava.text"))}</p>
+      <button type="button" id="predprijava-btn" class="${pp.on ? "ghost" : "primary"}">${esc(t(pp.on ? "predprijava.off" : "predprijava.btn"))}</button>
+    </div>`;
+}
+
 async function renderAccount() {
   const view = $("#view-account");
   let acc;
@@ -830,11 +841,12 @@ async function renderAccount() {
     <div class="card">
       <h2>${esc(t("mob.subscription"))}</h2>
       ${planText(shown)}
-      ${!acc.billing ? `<p class="muted">${esc(t("credit.off"))}</p>` : paid || acc.pilot || storeApp ? "" : plansPicker(acc)}
+      ${!acc.billing ? (acc.predprijava && !storeApp ? "" : `<p class="muted">${esc(t("credit.off"))}</p>`) : paid || acc.pilot || storeApp ? "" : plansPicker(acc)}
       ${storeApp
         ? paid && acc.parent.has_customer ? `<p class="muted">${esc(t("mob.subElsewhere"))}</p>` : ""
         : acc.billing && acc.parent.has_customer ? `<button id="portal-btn" type="button">${esc(t("acct.portal"))}</button>` : ""}
       ${promoBox(acc, paid || storeApp)}
+      ${storeApp ? "" : predprijavaHtml(acc.predprijava)}
     </div>
     <div class="card" id="pn-wtp" hidden></div>
     ${acc.skrbnik_potrditev ? skrbnikBox() : ""}
@@ -1040,6 +1052,17 @@ async function renderAccount() {
     setStatus(await api("/api/account/status"));
     if (status.parent?.verified) return renderAccount();
     renderVerify();
+  });
+  $("#predprijava-btn")?.addEventListener("click", async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      await api("/api/account", { method: "PUT", body: { predprijava: !acc.predprijava?.on } });
+      toast(t(acc.predprijava?.on ? "predprijava.offToast" : "predprijava.onToast"));
+      renderAccount();
+    } catch (err) {
+      e.currentTarget.disabled = false;
+      toast(err.message);
+    }
   });
   $("#portal-btn")?.addEventListener("click", async () => {
     try {

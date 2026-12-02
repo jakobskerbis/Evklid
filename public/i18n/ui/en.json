@@ -4985,5 +4985,12 @@
   "oz.formalnoTip": "The proof assistant Lean proved statements from this lesson ({n} proven). The other statements are not formally proven.",
   "oz.niStrokovno": "No teacher has reviewed this lesson yet. If you spot a mistake, press “Report a mistake”.",
   "oz.niStrokovnoPola": "No teacher has reviewed this paper yet.",
-  "oz.niStrokovnoCip": "Not reviewed by a teacher"
+  "oz.niStrokovnoCip": "Not reviewed by a teacher",
+  "predprijava.text": "Paid subscriptions are not open yet. If you like, we will send you one email when they open. We only save this choice: you pay nothing and commit to nothing.",
+  "predprijava.btn": "Notify me when subscriptions open",
+  "predprijava.on": "When subscriptions open, we will send one email to your account’s email address.",
+  "predprijava.off": "Don’t send the notice",
+  "predprijava.onToast": "We’ll let you know when subscriptions open ✓",
+  "predprijava.offToast": "We won’t send the notice.",
+  "rast.funnel.preregistered": "accounts in total want a notice when subscriptions open (sole-trader criterion: ~150)"
 }

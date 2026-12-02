@@ -4985,5 +4985,12 @@
   "oz.formalnoTip": "Das Beweisprogramm Lean hat Aussagen aus dieser Lektion bewiesen ({n} bewiesen). Die übrigen Aussagen sind nicht formal bewiesen.",
   "oz.niStrokovno": "Noch keine Lehrkraft hat diese Lektion geprüft. Wenn dir ein Fehler auffällt, tippe auf „Fehler melden“.",
   "oz.niStrokovnoPola": "Noch keine Lehrkraft hat diesen Prüfungsbogen geprüft.",
-  "oz.niStrokovnoCip": "Ohne Prüfung durch eine Lehrkraft"
+  "oz.niStrokovnoCip": "Ohne Prüfung durch eine Lehrkraft",
+  "predprijava.text": "Das kostenpflichtige Abo ist noch nicht verfügbar. Wenn du möchtest, schicken wir dir eine E-Mail, sobald es startet. Wir speichern nur diese Auswahl: Du zahlst nichts und gehst keine Verpflichtung ein.",
+  "predprijava.btn": "Benachrichtige mich, wenn das Abo startet",
+  "predprijava.on": "Sobald das Abo startet, schicken wir eine E-Mail an die E-Mail-Adresse deines Kontos.",
+  "predprijava.off": "Keine Benachrichtigung senden",
+  "predprijava.onToast": "Wir melden uns, sobald das Abo startet ✓",
+  "predprijava.offToast": "Wir senden keine Benachrichtigung.",
+  "rast.funnel.preregistered": "Konten insgesamt möchten eine Nachricht, wenn das Abo startet (Kriterium für das Gewerbe: ~150)"
 }
