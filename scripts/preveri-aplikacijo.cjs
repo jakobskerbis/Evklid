@@ -2367,6 +2367,8 @@ async function accounts(browser, app) {
   await step(p, "odjava-prijava", async () => {
     await tab(p, "account");
     await settle(p, 400);
+    // Delo v prostem času ob odprtem »Jaz« (liga vnaprej) naj steče pred odjavo, kot pri uporabniku, ki ne klikne v 400 ms.
+    await p.evaluate(() => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 2500 }) : setTimeout(r, 0))));
     await click(p, "#logout-btn", { wait: 500 });
     await expectVisible(p, "#auth-form", "prijava po odjavi", 8000);
     await p.fill('#auth-form input[name="email"]', email);
