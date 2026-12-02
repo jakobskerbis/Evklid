@@ -7,8 +7,7 @@ import { MASSES } from "./pse-data.js";
 
 // formula in na koncu morda naboj iona: Fe3+, Fe^3+, Fe³⁺, SO4^2−, NH4+ (M(Fe³⁺) = M(Fe), naboj mase ne spremeni);
 // ^-1 ni naboj, ampak potenca: M(C^-1) ostane spomin krat C⁻¹
-// spredaj sme biti koeficient: M(2H2O) = 2·M(H2O), M(2Fe3+) = 2·M(Fe) (AUDIT-104)
-const KEM = /^\d*[A-Z([][A-Za-z0-9₀-₉()[\]·•*×.]*(?:\^\{?\d*[+\-−–]\}?|[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]|\d*[+\-−–])?$/;
+const KEM = /^[A-Z([][A-Za-z0-9₀-₉()[\]·•*×.]*(?:\^\{?\d*[+\-−–]\}?|[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]|\d*[+\-−–])?$/;
 
 /**
  * TeX kemijske formule: H2SO4 → \mathrm{H_{2}SO_{4}}, CuSO4·5H2O → \mathrm{CuSO_{4}\cdot 5H_{2}O},
@@ -53,7 +52,12 @@ export function chemSub(text) {
       else if (src[c] === ")" && --d === 0) break;
     }
     const f = src.slice(o + 1, c).trim();
-    const r = c < src.length && KEM.test(f) ? molarMass(f.replace(/×/g, "·"), MASSES) : null;
+    // koeficient 2–9 spredaj velja za celo formulo: M(2H2O) = 2·M(H2O), M(2Fe3+) = 2·M(Fe), M(2CuSO4·5H2O) =
+    // 2·M(CuSO4·5H2O) (AUDIT-104); M(12C) ostane brez pomena (izotop ogljik-12, ne 12 atomov)
+    const lead = /^([2-9])(?=[A-Z([])/.exec(f);
+    const body = lead ? f.slice(1) : f;
+    const r0 = c < src.length && KEM.test(body) ? molarMass(body.replace(/×/g, "·"), MASSES) : null;
+    const r = r0 && lead && Number.isFinite(r0.M) ? { ...r0, M: Number(lead[1]) * r0.M } : r0;
     if (!r || r.error || !Number.isFinite(r.M)) {
       out += src.slice(i, at + 1);
       i = at + 1;

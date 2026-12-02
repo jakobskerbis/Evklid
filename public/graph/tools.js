@@ -525,7 +525,8 @@ export function createPse(root, opts) {
   const comma = () => usesComma(opts.locale?.());
   // zaokroži v desetiškem zapisu: 55,845 → 55,85 (toFixed da 55,84, ker je 55,845 v dvojiškem malo manj; AUDIT-103)
   const dec = (v, d) => {
-    const s = (Math.round(Number((v * 10 ** d).toPrecision(12))) / 10 ** d).toFixed(d);
+    const x = Number((v * 10 ** d).toPrecision(12));
+    const s = ((Math.sign(x) * Math.round(Math.abs(x))) / 10 ** d).toFixed(d); // polovica stran od 0: −101,5 → −102
     return comma() ? s.replace(".", ",") : s;
   };
   const nm = (e) => (opts.lang?.() === "sl" ? e.sl : e.en);

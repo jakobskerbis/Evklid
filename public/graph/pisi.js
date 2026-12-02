@@ -90,7 +90,9 @@ export function createWriter(sc, o) {
   const maxH = (r) => Math.max(160, r.height - 160 - (narrow(r) ? 0 : sc.querySelector(".sc-keys")?.offsetHeight || 0));
   // telefon pokončno (ožje od 700 px) ali ležeče (nižje od 480 px): okno nadomesti tipke, sicer bi bili
   // tipke in okno pod zaslonom (740 × 360; AUDIT-102)
-  const low = (r) => r.height < 480;
+  // le na dotik (telefon): nizko okno brskalnika na računalniku (povečava 200 %) ostane po izbiri učenca
+  const coarse = () => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const low = (r) => r.height < 480 && coarse();
   const narrow = (r) => r.width < 700 || low(r);
   function apply() {
     const m = modeNow();
@@ -176,7 +178,7 @@ export function createWriter(sc, o) {
   // ---------- vlečenje (prosto okno) in pripenjanje ----------
   const drag = win.querySelector(".sc-pisi-drag");
   drag.addEventListener("pointerdown", (e) => {
-    if (box().width < 700) return; // ozko: okno ostane spodaj
+    if (narrow(box())) return; // ozko ali telefon ležeče: postavitev je določena, ni prostega okna
     e.preventDefault();
     const r = box();
     const w0 = win.getBoundingClientRect();
@@ -212,7 +214,8 @@ export function createWriter(sc, o) {
   drag.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     e.preventDefault();
-    const order = box().width < 700 ? ["b"] : ["r", "b", "l"];
+    const r = box();
+    const order = low(r) && r.width >= 600 ? ["r", "l"] : narrow(r) ? ["b"] : ["r", "b", "l"];
     st.mode = order[(order.indexOf(modeNow()) + 1) % order.length];
     apply();
     save();
