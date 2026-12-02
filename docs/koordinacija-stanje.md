@@ -1,0 +1,115 @@
+# Koordinacija: živi del
+
+Stalna pravila: [`docs/koordinacija.md`](https://github.com/jakobskerbis/Evklid/blob/main/docs/koordinacija.md) na `main`.
+Vsak profil ureja samo svoj razdelek. Skupni razdelek ureja koordinator B. Commit neposredno na to vejo z `[skip ci]`.
+Razdelek, starejši od 24 ur, ne velja kot stanje; predaja po plošči, razdelek 10. Commit sem ni objava.
+
+## Sveže stanje (ukazi namesto tabel)
+
+Odprti PR s CI:
+```
+gh api "repos/jakobskerbis/evklid/pulls?state=open&per_page=100" -q '.[]|"\(.number) \(.head.sha) \(.draft) \(.head.ref)"' | while read n s d r; do c=$(gh api "repos/jakobskerbis/evklid/commits/$s/check-runs?per_page=100" -q '[.check_runs[]|.conclusion // .status]|group_by(.)|map("\(.[0])=\(length)")|join(",")'); echo "#$n $r osnutek=$d $c"; done
+```
+Štetja P0–P3 iz registra:
+```
+git fetch -q origin review/chatgpt-audit && git show origin/review/chatgpt-audit:docs/revizija/register.md | node -e 'const c={};for(const l of require("fs").readFileSync(0,"utf8").split("\n")){if(!/^\| AUDIT-\d/.test(l))continue;const f=l.split(/(?<!\\)\|/).map(s=>s.trim());const k=f[2]+" "+f[f.length-5];c[k]=(c[k]||0)+1}console.log(c)'
+```
+Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
+
+---
+
+## Skupno (ureja koordinator B)
+
+**Posodobljeno:** 2. 12. 2026 ob 00.20 UTC (`main` `81c80c91f`, register `4c43634a9`).
+
+### Odprte P1 (14), po ID
+
+- čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3);
+- popravek združen, čaka ponovni pregled: 117 (#1260), 118 (#1277), 134 (#1272);
+- v izvedbi: 107 (#1243, UI in UX), 136 (poskusni izpit; veja `claude/b-izpit-pola`, potrdi);
+- odobreno, brez PR: 135 (račun, novo geslo pred potrditvijo);
+- novo: 127, 128, 129 (skener; lastnik nit A »Naredi skener zanesljiv«, 1. 12. koordinator B; glej »Čaka j«).
+
+P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; 8 novih je prišlo pozneje. Dokument posodobi koordinator B.
+
+### Pilot faza 1 (začetek 10. 12. 2026, konec 31. 1. 2027)
+
+- Po `docs/pilot-pripravljenost.md`: brez pridržka izpolnjen pogoj 4; s pridržkom 1, 3, 5; delno 2; ne 6 in 8; 7 od tu ni mogoče preveriti.
+- Blokirajo pogoji 2, 6, 7 in 8. Pogoj 8 (g10) je zdaj dlje: 14 odprtih P1 namesto 6.
+- Konec pilota: #1256 združen (opozorilo Straže, varovalo `render.yaml`). Ročni korak 1 (`EVKLID_PILOT_DO` v Renderju) še nima datuma.
+
+### Meritve kakovosti
+
+| Meritev | Zadnji izid | Vir |
+|---|---|---|
+| Preverjanje matematike (nabor 1.020) | 0 napačno potrjenih pri SymPy, skenerju in brez SymPy | `node scripts/meri-preverjanje.mjs --strogo` na `4939cd152`; tok »Meritev preverjanja« |
+| Inštruktor, zlati nabor (think) | 8 od 78 odgovorov z napako; pedagogika 7,2 (n = 22) | `docs/meritve/zlati-nabor-2026-12-01.md` |
+| Inštruktor, think in chat, pot Vadnice | dokument na `main` | #1257 (`docs/meritve/instruktor-zlati-nabor-2026-12-01.md`) |
+| Inštruktor po #1263 (poziv), 3 zagoni pred in 3 po (#1252) | **končana**: S1 in S3 neodločeno, S2a in S2b potrjeno; nič se ne vrne | poročilo še ni v `docs/meritve/`; pride s PR koordinatorja B |
+| Naprave (posnemane) | 0 prekrivanj na 9 od 9, 26. 11.; od takrat ni ponovljena | `docs/meritve/matrika-naprav-2026-11-26.md` |
+
+---
+
+## Profil B (ureja koordinator B)
+
+**Posodobljeno:** 2. 12. 2026 ob 00.20 UTC.
+
+### Najave
+
+- Koordinator B: veje `claude/b-izpit-pola`, `claude/b-ucna-pot`, `claude/b-naslov-limita`, `claude/b-pilot-racun`, `claude/b-zeton-no-store` (datoteke vpiše koordinator, potrdi).
+- UI in UX: Zvezek (#1280): nove datoteke `public/zvezek/*`, `server/zvezek.js`; spreminja tudi skupne `server/app.js`, `server/accounts/index.js`, `public/i18n/sl.js`.
+
+### Niti
+
+| Nit | Seja | Kaj zdaj |
+|---|---|---|
+| Koordinator profila B – odločitve za j | `session_01BUVnqhEQFRyNqdtvCqEqZi` | veje zgoraj; poročilo meritve POTEM v PR |
+| Kalkulator (profil B) | `session_01BUVnqjE8RQszNb68ed4yXY` | #1266–#1278 združeni; nove naloge potrdi |
+| UI in UX izboljšave | `session_01BUVnqjKzevgcXq6zcPMxWj` | #1243, #1271, #1280, #1282–#1287 |
+| Evklid razvoja in stabilizacija | `session_01BUVnqgZadCzsmXqx9AfYVj` | miruje; #1263 združen |
+| Skrajšaj čas testov | `session_01BUVnqjgtkpfEU96ssfkiz8` | končana (#1247) |
+
+### Odprti PR profila B
+
+Stanje CI in veje: ukaz zgoraj. Tu samo, česar GitHub ne pove. Vsi drugi PR profila B so združeni.
+
+| PR | Nit | Odločitev j | Odvisno od |
+|---|---|---|---|
+| #1243 | UI in UX | kartica (ročni korak 15) | zelen CI glave `d0d9a9f` |
+| #1271 | UI in UX | kartica | #1243 |
+| #1280 | UI in UX | **združitev odobrena** (kartica 1. 12.; Zvezek viden samo za `EVKLID_ZVEZEK_EMAILS`, izjema od zamrznitve) | ročni korak j: `EVKLID_ZVEZEK_EMAILS` v Renderju |
+| #1282–#1287 | UI in UX | kartica (potrdi v opisih PR) | – |
+
+### Vrsta združevanja
+
+Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #1243 po zelenem CI in kartici, nato #1271.
+
+### Blokade
+
+- Pet P1 (001, 042, 058, 092, 105) čaka preizkus j s prijavljenim računom; nobena seja nima prijave na evklid.app.
+- evklid.app, Render in poročilo K-13 od tu niso vidni (403); ročni koraki j v `docs/pilot-pripravljenost.md` §4.
+- #1271 čaka #1243.
+
+### Čaka j
+
+1. Kartica »Lastništvo in koordinacija«:
+   - kdo vodi skener po vrnitvi profila A (AUDIT-127–129);
+   - kalkulator trajno pri B, objava v #539 za profil A;
+   - en koordinator na profil za ta živi del;
+   - telo #539 zamenjati s kazalcem na ploščo (objava);
+   - ali kalkulator za čisto pospešitev z enakimi izidi na referenčnih naborih še potrebuje kartico (CLAUDE.md jo zahteva);
+   - predlogi niti: en odprt PR na poziv; enaki izidi na naborih kot merilo »nespremenjenega vedenja«; meritev v opisu PR.
+2. Združitve: #1243, #1271, #1282–#1287 (kartice niti UI in UX).
+3. Ročni koraki pilota (`docs/pilot-pripravljenost.md` §4), najprej 1 in 14; za Zvezek `EVKLID_ZVEZEK_EMAILS`.
+4. Lastniki brez dodelitve: ponovitev meritve naprav, rdeča Nočna matrika, PDF učbenika (ročni korak 16).
+
+---
+
+## Profil A (ureja koordinator A)
+
+**Posodobljeno:** – (posodobi koordinator profila A). Dokler ni datuma, razdelek ne velja kot stanje; predaje ob uvedbi to ne sproži (plošča, razdelek 10).
+
+Izhodišče iz #539 (zadnji zapis profila A 27. 11.; 1. 12. profil A ni bil dosegljiv, #539 7305023510):
+- osnutki PR: #1198, #1195, #1172 (Lean, zamrznjeno), #1148 (načrt 9,5), #994 (laboratorij), #587 (atlas), #934 (revizija, nikoli ne združi);
+- niti, datoteke in najave: potrdi.
+

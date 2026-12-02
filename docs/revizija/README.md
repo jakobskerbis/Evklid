@@ -38,7 +38,7 @@ Repozitorij je **javen**: komentarje v tem PR lahko prebere in napiše kdorkoli.
 
 ## 4. Kaj se pregleduje
 
-Pregleduje se **`main`**, ne ta veja (ta veja vsebuje samo to mapo). Področja:
+Pregleduje se **`main`**, ne ta veja (ta veja vsebuje to mapo in `docs/koordinacija-stanje.md`, živi del plošče `docs/koordinacija.md`; aplikacija nobene od teh datotek ne bere). Področja:
 
 1. AI-inštruktor: pravilnost, pedagogika, usmerjanje modelov, stroški API, varnost, preverjanje izračunov.
 2. Matematični kalkulator: simbolno računanje, integrali, odvodi, enačbe, domene, grafi, numerična stabilnost.
@@ -125,7 +125,7 @@ Prioritete:
 - Vsak commit v tej veji ima v sporočilu `[skip ci]`, zato zahtevani preverjanji `testi` in `preveri` ne
   poročata in zaščita `main` združitev blokira.
 - Naslov vsebuje »NE ZDRUŽI«; pravilo je zapisano tudi v projektnem spominu Clauda.
-- Tudi ob napačni združitvi bi v `main` prišli samo ti dve besedilni datoteki; aplikacija bi ostala enaka.
+- Tudi ob napačni združitvi bi v `main` prišli samo te besedilne datoteke (register, ta README, `docs/koordinacija-stanje.md`); aplikacija bi ostala enaka.
 - Register se posodablja samo s commiti `[skip ci]` v tej veji. Veje se ne posodablja z `main`, ker
   pregled vedno teče na `main`.
 
