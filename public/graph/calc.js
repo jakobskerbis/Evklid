@@ -115,6 +115,8 @@ export function createCalculator(root, opts) {
     onMark: (p) => showUse(p),
     onDragEnd: () => commit(),
     label: (k) => t(`gc.poi.${k}`),
+    // asimptote in poli črtkano z oznako (j 28. 11.), kot pri grafih v odgovorih; v nastavitvah se izklopijo
+    asimptote: () => state.settings.asym !== false,
     // ekstremi izbrane krivulje z vklopljenim gumbom »Ekstremi« imajo napis (iz stanja, ne enkratnega izbora)
     labelled: (p) => !!item(view.selected)?.tools?.ext && p.types.some((k) => k === "max" || k === "min"),
     fmt: (v, digits) => fmt(v, digits), // oznake točk: značilna mesta
@@ -1512,7 +1514,7 @@ export function createCalculator(root, opts) {
     const v = state.view;
     const num = (x) => fmt(Number(x.toPrecision(4)));
     const html = `<div class="gc-pop-h">${esc(t("gc.settings"))}</div>
-      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}
+      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}${chk("asym", t("gc.asym"))}
       <label class="gc-check"><input type="checkbox" data-set="piX" ${st.piX ? "checked" : ""}> ${esc(t("gc.piX"))}</label>
       <div class="gc-pop-h">${esc(t("gc.angles"))}</div>
       <div class="seg gc-seg"><button type="button" data-deg="0" class="${st.deg ? "" : "active"}">${esc(t("gc.rad"))}</button><button type="button" data-deg="1" class="${st.deg ? "active" : ""}">${esc(t("gc.deg"))}</button></div>
