@@ -91,9 +91,10 @@ test("dolg pogovor: zadnjih 20 takoj in na dnu, starejša ob drsenju navzgor bre
     await p.waitForSelector("#view-path #xp-card .hero", { timeout: 60000 });
     await p.evaluate(() => document.querySelector('.tab[data-view="chat"]').click());
     await p.waitForSelector("#input", { state: "visible", timeout: 30000 });
-    // Vstopna animacija sporočila (style.css msg-in, translateY 6 px) traja v testu 2 s, da je preverba neodvisna od
-    // hitrosti stroja: sporočila iz zgodovine ne smejo prileteti, sicer je sidro ob nalaganju starejših merjeno med
-    // animacijo in vidni del se premakne (AUDIT-150: na CI 348,89 → 346,81, ko je sidro še zaključevalo animacijo).
+    // AUDIT-150: sidro starejših sporočil je bilo merjeno sredi vstopne animacije (style.css msg-in, translateY 6 px),
+    // zato se je vidni del na CI premaknil (348,89 → 346,81). Meritev premika to ujame le ob nesrečnem času, zato vzrok
+    // preverimo neposredno: animacija traja v testu 2 s in na koncu nobeno sporočilo iz zgodovine ne sme animirati
+    // (preverba getAnimations spodaj; brez popravka pade vedno).
     await p.addStyleTag({ content: ".msg { animation-duration: 2s !important; }" });
     await p.locator("#conversation-list li", { hasText: "Dolg pogovor" }).first().click();
     await p.waitForFunction(() => document.querySelectorAll("#messages .msg").length >= 20, null, { timeout: 30000 });
