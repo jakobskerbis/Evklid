@@ -1521,6 +1521,7 @@ export default {
   "sc.memory": "Shranjeno",
   "sc.recent": "Nedavno",
   "sc.insert": "Vstavi v račun",
+  "sc.rowDeleted": "Vrstica izbrisana.",
   "sc.removeRecent": "Odstrani iz »Nedavno«: {v}",
   "sc.pressSolve": "Pritisni = za rešitev",
   "sc.fmHint": "Namesto znanih črk vpiši števila, neznanko pusti in pritisni =.",
