@@ -72,7 +72,7 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/pot-takoj.js)
@@ -916,12 +916,17 @@ function shotMeta() {
 // Tudi ne ob oknu zaklepa (423) ali ko na napravi ni več izbran ta profil.
 const shotAllowed = () =>
   !shotClosed() && !document.getElementById("lock-overlay") && !!state.student && localStorageGet("studentId") === String(state.student.id) && !startHold && !startShot();
+// Med zamrznitvijo Laboratorija in 3D sveta se »Uči se« ob odprtju pokaže na Učbeniku (uci-se.js UCI_ODPRI_UCBENIK):
+// posnetek drugega zavihka bi ob zagonu za trenutek pokazal ta zavihek, nato bi preskočil na Učbenik. Zato posnetka ni
+// (ob odprtju okostje); zadnji zaslon (v: "uci") ostane.
+const shotWrongTab = () => UCI_ODPRI_UCBENIK && currentView === "uci" && uciTab() !== "textbook";
 function saveSnapshot() {
   if (shotClosed()) return;
   const rec = rememberScreen();
   if (!ZACETEK?.POSNETEK || !shotAllowed()) return;
+  if (shotWrongTab()) return localStorageRemove(ZACETEK.POSNETEK);
   if (shotMod) shotMod.shrani(ZACETEK.POSNETEK, rec, shotMeta());
-  else loadShot().then((m) => m && shotAllowed() && m.shrani(ZACETEK.POSNETEK, rememberScreen(), shotMeta()));
+  else loadShot().then((m) => m && shotAllowed() && (shotWrongTab() ? localStorageRemove(ZACETEK.POSNETEK) : m.shrani(ZACETEK.POSNETEK, rememberScreen(), shotMeta())));
 }
 function dropOtherShot(id) {
   if (!ZACETEK?.POSNETEK) return;
@@ -1136,7 +1141,18 @@ $("#chat-return").addEventListener("click", () => chatReturnBack({ okno: true })
 $("#chat-back").addEventListener("click", () => chatReturnBack() || showView(!["chat", "onboard", "auth"].includes(prevView) && !isFloating(prevView) ? prevView : "path"));
 
 // Zavihek pogleda v premičnem oknu okno le prinese v ospredje (branje, vnos in drsenje v njem ostanejo).
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => (isFloating(t.dataset.view) ? focusWindow(t.dataset.view) : showView(t.dataset.view))));
+// »Uči se« kot celota (gumb zgoraj ali spodaj, vrstica v Vodiču po aplikaciji, zavihek, povlečen v okno) iz drugega
+// pogleda: med zamrznitvijo Učbenik (uci-se.js odpriUci, j 1. 12. 2026). Poti z določenim zavihkom tega ne kličejo.
+function uciKotCelota(view) {
+  if (view === "uci" && currentView !== "uci" && !isFloating("uci")) odpriUci();
+}
+document.querySelectorAll(".tab").forEach((t) =>
+  t.addEventListener("click", () => {
+    if (isFloating(t.dataset.view)) return focusWindow(t.dataset.view);
+    uciKotCelota(t.dataset.view);
+    showView(t.dataset.view);
+  }),
+);
 
 // Tipka Nazaj (Android, aplikacija na začetnem zaslonu, APK, brskalnik) gre po plasteh (j 2026-11-10):
 // okno ali tipkovnica → podstran (lekcija, poskus, igra) → seznam → … → Učna pot; na Učni poti sta za izhod
@@ -4363,7 +4379,9 @@ $("#guide-open").addEventListener("click", (e) => {
 });
 $("#guide-list").addEventListener("click", (e) => {
   const row = e.target.closest("[data-guide-view]");
-  if (row?.dataset.guideView) showView(row.dataset.guideView);
+  if (!row?.dataset.guideView) return;
+  uciKotCelota(row.dataset.guideView);
+  showView(row.dataset.guideView);
 });
 
 // ---------- kalkulatorji (public/graph/): znanstveni, grafični, pretvornik enot ----------
@@ -4521,6 +4539,7 @@ initOkna({
   leaveMain: (name) =>
     showView(["path", "uci", "chat", "graph", "progress", "schedule", "settings"].find((v) => v !== name && !isFloating(v)) || "me"),
   mainView: () => currentView,
+  fromTab: uciKotCelota, // zavihek iz zgornje vrstice, povlečen v novo okno
   onResize: (name) => name === "graph" && calcTool(calcMode).then((tool) => tool.resize?.()),
   chatInfo: () => {
     // Z neizrisanimi starejšimi sporočili (dopolniZgodovino): ključ se ob drsenju navzgor ne spremeni.
