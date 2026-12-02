@@ -34,7 +34,8 @@ export function weekStart(now) {
 }
 
 // Kandidati za člane (da pilotMember ne kličemo za vse profile): odprli naloge pilota, račun v pilotu ali v razredu
-// (pilotna šola). Z EVKLID_PILOT_VSI (samo preizkus na lastnem računalniku) vsi.
+// (pilotna šola). Član s seznama EVKLID_PILOT_EMAILS (AUDIT-143) je kandidat od prvega odprtja aplikacije (pilot_state,
+// to je tudi njegov začetek v pilotu). Z EVKLID_PILOT_VSI (samo preizkus na lastnem računalniku) vsi.
 function candidates(db) {
   if (process.env.EVKLID_PILOT_VSI === "1") return db.prepare("SELECT id FROM students ORDER BY id").all().map((r) => r.id);
   const parts = [];

@@ -60,6 +60,7 @@ const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth
 // (ne kot ključ ne kot Response.url): stran ga je ob počasnem omrežju poslala v »precache« (location.href, preden
 // public/account.js počisti naslov), druge strani (/vabilo, /placaj.html) pa so se shranile pod polnim naslovom, in žeton
 // je ostal v Cache Storage na napravi. Vstopna stran je shranjena pod ENTRY, zato se odpre kot prej.
+// Enako kot server/app.js POLJA_ZETONA (tam: Cache-Control: no-store za take strani).
 const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
 const zZetonom = (u) => [...new URL(u.url || u, self.location.origin).searchParams.keys()].some((k) => POLJA_ZETONA.test(k));
 async function storePublicLesson(id) {
