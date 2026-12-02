@@ -1,0 +1,147 @@
+// Zvezek: laso (čiste funkcije, test/zvezek-laso.test.js). Učenec z orodjem Laso obkroži zapisano; izbrane poteze gredo
+// kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
+// predmet Evklida (račun ali graf) ob izboru.
+import { okvir, polmer } from "./poteza.js";
+import { KARO, CRTE, ROB_X } from "./oblike.js";
+
+// Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
+export const DELEZ = 0.6;
+// Laso, manjši od tega (slikovne točke zaslona), je dotik: izbere živ predmet pod pisalom, ne potez.
+export const DOTIK = 14;
+
+// Ali je točka v mnogokotniku (pravilo lihega števila presečišč; laso se sam zapre med zadnjo in prvo točko).
+export function vLasu([x, y], poli) {
+  let v = false;
+  for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) {
+    const [xi, yi] = poli[i], [xj, yj] = poli[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) v = !v;
+  }
+  return v;
+}
+
+// Indeksi potez peresa, ki jih laso zajame (označevalnika ne bere nihče). Hiter izločitveni test z okvirjem lasa.
+export function izbrane(poteze, poli, delez = DELEZ) {
+  if (!Array.isArray(poli) || poli.length < 3) return [];
+  const L = okvir(poli);
+  const out = [];
+  poteze.forEach((s, k) => {
+    if (s.o !== "pero" || !s.pts.length) return;
+    const b = s.okvir || okvir(s.pts);
+    if (b.x1 < L.x0 || b.x0 > L.x1 || b.y1 < L.y0 || b.y0 > L.y1) return;
+    let n = 0;
+    for (const p of s.pts) if (vLasu(p, poli)) n++;
+    if (n / s.pts.length >= delez) out.push(k);
+  });
+  return out;
+}
+
+// Okvir izbranih potez z debelino črte (točke strani).
+export function okvirIzbora(poteze) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const s of poteze) {
+    const b = s.okvir || okvir(s.pts);
+    const r = polmer(s, 1);
+    x0 = Math.min(x0, b.x0 - r);
+    y0 = Math.min(y0, b.y0 - r);
+    x1 = Math.max(x1, b.x1 + r);
+    y1 = Math.max(y1, b.y1 + r);
+  }
+  return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+}
+
+// Velikost slike za branje (kot okno »Piši« kalkulatorja, public/crnilo.js exportImage): rob 16 točk, daljša stranica
+// največ 1000 slikovnih točk, krajša vsaj 220 (drobna pisava se poveča), povečava vsaj 1,5.
+export function merilo(w, h) {
+  const k = Math.min(1000 / Math.max(w, h, 1), Math.max(1.5, 220 / Math.max(1, Math.min(w, h))));
+  return { k, W: Math.max(1, Math.round(w * k)), H: Math.max(1, Math.round(h * k)) };
+}
+export const ROB_SLIKE = 16;
+
+// Kam gre rezultat računa: desno od zapisa na isti višini, če je tam dovolj prostora, sicer pod zapisom.
+// sirina = ocenjena širina rezultata (točke strani). Vrne levi rob in sredino vrstice.
+export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12 } = {}) {
+  const y = (ok.y0 + ok.y1) / 2;
+  if (ok.x1 + rob + sirina <= W - rob) return { x: ok.x1 + rob, y };
+  const v = Math.max(24, Math.min(ok.h, 80));
+  return { x: Math.max(rob, Math.min(ok.x0, W - rob - sirina)), y: Math.min(H - v / 2, ok.y1 + rob + v / 2) };
+}
+
+// Kam gre graf: pod zapisom (širina w, višina h), na strani; če pod zapisom ni prostora, nad njim.
+export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12 } = {}) {
+  const x = Math.max(rob, Math.min(ok.x0, W - rob - w));
+  const y = ok.y1 + rob + h <= H - rob ? ok.y1 + rob : Math.max(rob, ok.y0 - rob - h);
+  return { x, y, w, h };
+}
+
+// --- kot zapis v papirnatem zvezku (j 2. 12. 2026: »vse kot da bi pisal v papirnato knjigo«) ---
+
+// Rezultat sedi v vrsticah predloge kot učenčev zapis. Karo: visok 1–3 kvadratke (po višini zapisa v = visinaPisave),
+// osnovnica tik nad črto kara pod zapisom, levi rob na navpični črti kara. Črte: ena vrstica, osnovnica tik nad črto
+// pod sredino zapisa. Prazna stran ostane, kot je. sirina: ocenjena širina rezultata (točke strani), da ostane na strani.
+// Vrne { x, y (sredina elementa), v (velikost pisave) }.
+export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12 } = {}) {
+  // element KaTeX (line-height 1,25, translateY(−50 %)): osnovnica je ≈ 0,32 velikosti pod sredino; 2 točki nad črto
+  const nadCrto = (crta, fs) => crta - 2 - 0.32 * fs;
+  if (predloga === "karo") {
+    const n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
+    const fs = Math.round(n * KARO * 0.9);
+    // črta kara najbližje spodnjemu robu zapisa (v = 0,8 · višina zapisa): osnovnica kot pri učenčevem zapisu
+    const crta = Math.max(n * KARO, Math.min(Math.floor(H / KARO) * KARO, Math.round((y + v / 1.6) / KARO) * KARO));
+    const desno = Math.floor((W - rob - sirina) / KARO) * KARO;
+    return { x: Math.max(0, Math.min(Math.ceil(x / KARO) * KARO, desno)), y: nadCrto(crta, fs), v: fs };
+  }
+  if (predloga === "crte") {
+    const fs = Math.round(0.7 * CRTE);
+    const crta = Math.min(Math.floor(H / CRTE) * CRTE, Math.max(3 * CRTE, Math.ceil(y / CRTE) * CRTE));
+    return { x: Math.max(0, Math.min(x, W - rob - sirina)), y: nadCrto(crta, fs), v: fs };
+  }
+  return { x, y, v };
+}
+
+// Graf leži na karu strani: levi zgornji kot na presečišču kara (na črtah: zgornji rob na črti), ves na strani.
+export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120 } = {}) {
+  const g = predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0;
+  if (!g) return { x, y, w, h };
+  const gx = predloga === "karo" ? KARO : 1;
+  return {
+    // ne čez rdečo črto roba (številke osi nimajo ozadja)
+    x: Math.max(Math.ceil(ROB_X / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
+    y: Math.max(0, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
+    w,
+    h,
+  };
+}
+
+// Okno grafa, ki se ujema s karom: en kvadratek je lepa enota (1, 2, 5 · 10ⁿ, enaka ali večja od prileganja
+// kalkulatorja), meje so večkratniki enote, zato so cela števila na črtah kara (os x in y na črti, kot v zvezku).
+// v: okno kalkulatorja { xmin, xmax, ymin, ymax }, w, h: velikost grafa v točkah strani (večkratnik g).
+// kvadratno: enaka enota na obeh oseh (krožnica ostane okrogla).
+export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false }) {
+  if (!v || !g || !(v.xmax > v.xmin) || !(v.ymax > v.ymin)) return v;
+  const lepo = (a) => {
+    const e = 10 ** Math.floor(Math.log10(a));
+    for (const m of [1, 2, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
+    return 10 * e;
+  };
+  const nx = w / g, ny = h / g;
+  // brez napak plavajoče vejice (0,1 · 3 = 0,30000000000000004)
+  const cist = (a) => Number(a.toPrecision(12));
+  // spodnja meja: večkratnik enote, pri katerem okno zajame celo prileganje [lo, hi], najbližje sredinski postavitvi;
+  // če takega ni, večja lepa enota
+  const meje = (lo, hi, n, u) => {
+    const kMin = Math.ceil((hi - n * u) / u - 1e-9), kMax = Math.floor(lo / u + 1e-9);
+    if (kMin > kMax) return null;
+    const k = Math.max(kMin, Math.min(kMax, Math.round(((lo + hi) / 2 - (n * u) / 2) / u)));
+    return [cist(k * u), cist(k * u + n * u)];
+  };
+  let ux = lepo(((v.xmax - v.xmin) * g) / w), uy = lepo(((v.ymax - v.ymin) * g) / h);
+  if (kvadratno) ux = uy = Math.max(ux, uy);
+  for (let k = 0; k < 6; k++) {
+    const mx = meje(v.xmin, v.xmax, nx, ux), my = meje(v.ymin, v.ymax, ny, uy);
+    if (mx && my) return { ...v, xmin: mx[0], xmax: mx[1], ymin: my[0], ymax: my[1] };
+    if (!mx || kvadratno) ux = lepo(ux * 1.01);
+    if (!my || kvadratno) uy = lepo(uy * 1.01);
+    if (kvadratno) ux = uy = Math.max(ux, uy);
+  }
+  return v;
+}

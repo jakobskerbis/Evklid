@@ -1,0 +1,223 @@
+// Zvezek 2 (bere in računa): laso, mesto rezultata in grafa, živi predmeti na strežniku in v odjemalcu, izračun prepisa
+// z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, roka, oznakeOsi, seme } from "../public/zvezek/evklid.js";
+import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
+
+const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
+const poteza = (pts, o = "pero") => ({ o, b: o === "pero" ? "modra" : "rumena", d: 0, pts: pts.map(([x, y]) => [x, y, 0.5]) });
+
+test("laso: točka v mnogokotniku, izbor potez peresa (delež točk), označevalnik ne", () => {
+  assert.equal(vLasu([50, 50], kvadrat), true);
+  assert.equal(vLasu([150, 50], kvadrat), false);
+  assert.equal(vLasu([50, 50], [...kvadrat, [0, 0]]), true, "zaprt laso");
+  const notri = poteza([[10, 10], [20, 20], [30, 30]]);
+  const pol = poteza([[80, 50], [95, 50], [120, 50], [140, 50]]); // 2 od 4 točk notri: < 60 %
+  const vecina = poteza([[60, 60], [70, 60], [80, 60], [120, 60]]); // 3 od 4
+  const zunaj = poteza([[200, 200], [210, 210]]);
+  const ozn = poteza([[10, 10], [50, 50]], "oznacevalec");
+  assert.deepEqual(izbrane([notri, pol, vecina, zunaj, ozn], kvadrat), [0, 2]);
+  assert.deepEqual(izbrane([notri], [[0, 0], [1, 1]]), [], "laso brez površine");
+  const b = okvirIzbora([notri]);
+  assert.ok(b.x0 < 10 && b.x1 > 30 && b.w > 20);
+});
+
+test("laso: velikost slike za branje kot okno »Piši« (daljša ≤ 1000, krajša ≥ 220)", () => {
+  assert.deepEqual(merilo(100, 50), { k: 4.4, W: 440, H: 220 });
+  const m = merilo(2000, 100);
+  assert.ok(m.W <= 1000 && m.k === 0.5);
+  assert.ok(merilo(400, 300).k >= 1.5);
+});
+
+test("mesto rezultata desno od zapisa ali pod njim; graf pod zapisom ali nad njim, vedno na strani", () => {
+  const ok = { x0: 100, x1: 200, y0: 300, y1: 340, w: 100, h: 40 };
+  assert.deepEqual(mestoRezultata(ok, 80), { x: 212, y: 320 });
+  const ob = mestoRezultata({ ...ok, x0: 600, x1: 760 }, 120);
+  assert.ok(ob.y > 340 && ob.x + 120 <= 788, JSON.stringify(ob));
+  assert.deepEqual(mestoGrafa(ok), { x: 100, y: 352, w: 360, h: 260 });
+  const spodaj = mestoGrafa({ ...ok, y0: 1000, y1: 1040 });
+  assert.ok(spodaj.y + 260 <= 1000 && spodaj.y >= 12, "nad zapisom, ko pod njim ni prostora");
+  assert.ok(mestoGrafa({ ...ok, x0: 700, x1: 780 }).x + 360 <= 788);
+  assert.ok(visinaPisave(5) >= 20 && visinaPisave(500) <= 64);
+});
+
+test("izračun prepisa z javnimi funkcijami kalkulatorja: zapis rezultata kot v kalkulatorju", async () => {
+  const rez = async (v, o) => (await izracunaj(v, o)).rez;
+  assert.equal(await rez("2+3*4"), "= 14");
+  assert.equal((await izracunaj("2+3*4")).graf, null);
+  // točna oblika enkrat, nato približek (pregled: prej dvakrat »½ ≈ ½ ≈ 0,5«)
+  assert.equal(await rez("1/3+1/6"), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal(await rez("sqrt(2)"), "= \\sqrt{2} \\approx 1{,}414214");
+  assert.equal(await rez("2,5*4"), "= 10", "decimalna vejica");
+  assert.equal(await rez("2.5*4", { comma: false }), "= 10", "decimalna pika");
+  // koti: privzeto stopinje (kot kalkulator), na izbiro radiani; plošča izbiro pokaže, ko vnos uporablja kote
+  assert.equal(await rez("sin(30)"), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal(await rez("sin(pi/6)", { rad: true }), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal((await izracunaj("sin(30)")).koti, true);
+  assert.equal((await izracunaj("2+3")).koti, false);
+  // velika cela števila: točne števke, ne zaokroženo z »=«
+  assert.equal(await rez("2^60"), "= 1\\,152\\,921\\,504\\,606\\,846\\,976");
+  assert.match(await rez("60!"), /^\\approx /);
+  const e = await izracunaj("x^2-5x+6=0");
+  assert.equal(e.rez, "\\Rightarrow\\ x_{1} = 2,\\quad x_{2} = 3");
+  assert.deepEqual(e.graf, ["y = x^2-5x+6"]);
+  // pogoj veljavnosti in perioda sta del zapisa (sicer bi bil rezultat napačen)
+  assert.equal(await rez("(x-1)/(x-1)=1"), "\\Rightarrow\\ x \\in \\mathbb{R},\\quad x \\ne 1");
+  assert.match(await rez("sin(x)=1/2"), /x_\{1\} = 30\^\{\\circ\}.*x \\in \[0\^\{\\circ\};\\,360\^\{\\circ\}\)$/);
+  assert.equal(await rez("cos(x)=2"), "\\Rightarrow\\ x \\in \\varnothing", "prazna množica brez periode");
+  assert.equal((await izracunaj("integriraj(sin(x);x)")).koti, false, "integral je vedno v radianih");
+  // dvojna rešitev v jeziku vmesnika
+  assert.match(await rez("x^2-2x+1=0", { multText: () => "double root" }), /double root/);
+  assert.match(await rez("2x+3>7"), /x \\in \(2/);
+  assert.equal(await rez("x+y=3; x-y=1"), "\\Rightarrow\\ x = 2,\\quad y = 1");
+  // opombe kalkulatorja
+  assert.equal((await izracunaj("x+y=2; x+y=3")).opomba?.kljuc, "sc.sysNone");
+  assert.equal((await izracunaj("x+y=2; 2x+2y=4")).opomba?.kljuc, "sc.sysMany");
+  assert.equal((await izracunaj("x^2=-4")).opomba?.kljuc, "sc.noReal");
+  assert.equal((await izracunaj("limita(1/x;x;0)")).opomba?.kljuc, "sc.cas.limitNone");
+  const iz = await izracunaj("x^2-1");
+  assert.equal(iz.rez, null);
+  assert.deepEqual(iz.graf, ["y = x^2-1"]);
+  assert.equal(iz.napaka, null);
+  assert.equal((await izracunaj("1/0")).napaka?.kljuc, "zv.calc.undefined");
+  assert.equal((await izracunaj("")).napaka?.kljuc, "zv.calc.empty");
+  assert.ok((await izracunaj("2+*")).napaka);
+});
+
+test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
+  assert.equal(MAX_PREDMETOV, MAX_S);
+  const racun = { vrsta: "racun", id: "pabc1", x: 212.04, y: 320, v: 24, vnos: "2+3*4", c: 1 };
+  const graf = { vrsta: "graf", id: "pabc2", x: 100, y: 352, w: 360, h: 260, vnos: "sin(x)", c: 0, k: 1 };
+  assert.deepEqual(cistPredmet(racun), { ...racun, x: 212 });
+  assert.deepEqual(cistPredmet({ ...graf, slika: "data:image/png;base64,AAAA" }), graf, "neznana polja odpadejo");
+  for (const p of [racun, graf]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  const slabi = [
+    null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
+    { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
+  ];
+  for (const p of slabi) {
+    assert.equal(cistPredmet(p), null, JSON.stringify(p));
+    assert.equal(predmetIzZapisa(p), null, JSON.stringify(p));
+  }
+  const ok = cistaVsebina({ v: 1, poteze: [], predmeti: [racun, graf] });
+  assert.deepEqual(JSON.parse(ok.json).predmeti.map((p) => p.vrsta), ["racun", "graf"]);
+  assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, x: "1" }] }).napaka);
+  assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
+  assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [], pr: 1 }).poznaPredmete, true);
+  assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf"]);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
+});
+
+// --- kot zapis v papirnatem zvezku (j 2. 12. 2026) ---
+
+test("rezultat sedi v vrsticah kara in na črtah", () => {
+  const blizu = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
+  // zapis, visok en kvadratek: pisava 18, osnovnica tik nad črto pod zapisom, levi rob na črti kara
+  let r = rezultatNaCrto({ x: 213, y: 327, v: 20 }, "karo");
+  assert.deepEqual([r.x, r.v], [220, 18]);
+  blizu(r.y, 340 - 2 - 0.32 * 18);
+  // dva kvadratka
+  r = rezultatNaCrto({ x: 200, y: 327, v: 32 }, "karo");
+  assert.deepEqual([r.x, r.v], [200, 36]);
+  blizu(r.y, 340 - 2 - 0.32 * 36);
+  // največ trije kvadratki
+  assert.equal(rezultatNaCrto({ x: 0, y: 500, v: 64 }, "karo").v, 54);
+  // črte: osnovnica tik nad črto pod sredino zapisa
+  r = rezultatNaCrto({ x: 213, y: 289, v: 40 }, "crte");
+  assert.deepEqual([r.x, r.v], [213, 21]);
+  blizu(r.y, 300 - 2 - 0.32 * 21);
+  // prazna stran: nespremenjeno
+  assert.deepEqual(rezultatNaCrto({ x: 213, y: 289, v: 40 }, "prazno"), { x: 213, y: 289, v: 40 });
+  // ob desnem robu ostane cel na strani (tudi po poravnavi na karo)
+  for (const pr of ["karo", "crte"]) {
+    const d = rezultatNaCrto({ x: 660, y: 100, v: 24 }, pr, { sirina: 170 });
+    assert.ok(d.x + 170 <= 800 - 12, `${pr}: ${d.x}`);
+  }
+});
+
+test("graf leži na karu strani", () => {
+  assert.deepEqual(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "karo"), { x: 100, y: 360, w: 360, h: 260 });
+  const spodaj = grafNaKaro({ x: 500, y: 1100, w: 360, h: 260 }, "karo");
+  assert.ok(spodaj.x + 360 <= 800 && spodaj.y + 260 <= 1120 && spodaj.x % 20 === 0 && spodaj.y % 20 === 0);
+  assert.equal(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "crte").y % 30, 0);
+  assert.deepEqual(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "prazno"), { x: 107, y: 352, w: 360, h: 260 });
+});
+
+test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => {
+  // 18 × 13 kvadratkov; prileganje x ∈ [−2,1; 5], y ∈ [−1; 14]
+  const v = oknoNaKaro({ xmin: -2.1, xmax: 5, ymin: -1, ymax: 14 }, { w: 360, h: 260, g: 20 });
+  const ux = (v.xmax - v.xmin) / 18, uy = (v.ymax - v.ymin) / 13;
+  assert.equal(ux, 0.5);
+  assert.equal(uy, 2);
+  assert.ok(Number.isInteger(v.xmin / ux) && Number.isInteger(v.ymin / uy));
+  assert.ok(v.xmin <= -2.1 + 1 && v.xmax >= 5 - 1, "okno ostane okoli prileganja");
+  // kvadratno: enaka enota na obeh oseh
+  const k = oknoNaKaro({ xmin: -3, xmax: 3, ymin: -1, ymax: 1 }, { w: 360, h: 260, g: 20, kvadratno: true });
+  assert.equal((k.xmax - k.xmin) / 18, (k.ymax - k.ymin) / 13);
+  // brez napak plavajoče vejice: meje so točni večkratniki enote
+  const d = oknoNaKaro({ xmin: 0.1, xmax: 1.7, ymin: 0, ymax: 1 }, { w: 360, h: 260, g: 20 });
+  assert.ok(String(d.xmin).length <= 4 && String(d.xmax).length <= 4, `${d.xmin} ${d.xmax}`);
+  // poravnava ne poveča enote po nepotrebnem: [0,3; 17,5] × [0,3; 12,5] ostane 1 na kvadratek
+  assert.deepEqual(oknoNaKaro({ xmin: 0.3, xmax: 17.5, ymin: 0.3, ymax: 12.5 }, { w: 360, h: 260, g: 20 }), { xmin: 0, xmax: 18, ymin: 0, ymax: 13 });
+  // okno vedno vsebuje celo prileganje (tudi ko je enota že lepa in poravnava zamakne okno)
+  for (const f of [
+    { xmin: -0.5, xmax: 17.5, ymin: -0.5, ymax: 12.5 },
+    { xmin: -2.3, xmax: 6.7, ymin: -3, ymax: 9 },
+    { xmin: 0.3, xmax: 0.9, ymin: -0.02, ymax: 0.05 },
+    { xmin: -1000, xmax: 2000, ymin: -7, ymax: -2 },
+    { xmin: 0.3, xmax: 17.5, ymin: 0.3, ymax: 12.5 },
+  ])
+    for (const kvadratno of [false, true]) {
+      const o = oknoNaKaro(f, { w: 360, h: 260, g: 20, kvadratno });
+      assert.ok(o.xmin <= f.xmin && o.xmax >= f.xmax && o.ymin <= f.ymin && o.ymax >= f.ymax, JSON.stringify([f, o]));
+      const ux = (o.xmax - o.xmin) / 18, uy = (o.ymax - o.ymin) / 13;
+      assert.ok(Math.abs(o.xmin / ux - Math.round(o.xmin / ux)) < 1e-6 && Math.abs(o.ymin / uy - Math.round(o.ymin / uy)) < 1e-6);
+      if (kvadratno) assert.ok(Math.abs(ux - uy) < 1e-12);
+    }
+});
+
+// --- kot narisano z roko (j 2. 12. 2026) ---
+
+test("roka: vodoravna črta rahlo valovi, ostane cela in na mestu", () => {
+  const W = 400, H = 60, data = new Uint8ClampedArray(W * H * 4);
+  for (let x = 0; x < W; x++) data[(30 * W + x) * 4 + 3] = 255;
+  const o = roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") });
+  const vrstice = [];
+  for (let x = 0; x < W; x += 10) {
+    let s = 0, m = 0;
+    for (let y = 0; y < H; y++) (s += o[(y * W + x) * 4 + 3] * y), (m += o[(y * W + x) * 4 + 3]);
+    assert.ok(m > 200, `črta je cela pri x = ${x}`);
+    vrstice.push(s / m);
+  }
+  const razpon = Math.max(...vrstice) - Math.min(...vrstice);
+  assert.ok(razpon > 0.8 && razpon <= 4.1, `valovanje ${razpon}`);
+  // isto seme, ista roka; drugo seme, druga
+  assert.deepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") }), o);
+  assert.notDeepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g2") }), o);
+});
+
+test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
+  const o = oznakeOsi({ xmin: -3.5, xmax: 5.5, ymin: -8, ymax: 18 }, { w: 360, h: 260, mreza: 20 });
+  assert.equal(o.ax, 140);
+  assert.equal(o.ay, 180);
+  assert.deepEqual(o.x.map((t) => t.v), [-3, -2, -1, 1, 2, 3, 4, 5]);
+  assert.deepEqual(o.y.map((t) => t.v), [-4, 4, 8, 12, 16]);
+  for (const t of o.x) assert.ok(Math.abs(((t.px / 20) % 1) - 0) < 1e-9 || Math.abs((t.px / 20) % 1 - 1) < 1e-9, "na črti kara");
+  // os zunaj okna: null; decimalke iz koraka
+  const d = oznakeOsi({ xmin: 1, xmax: 1.9, ymin: 0.2, ymax: 0.72 }, { w: 360, h: 260, mreza: 20 });
+  assert.equal(d.ax, null);
+  assert.equal(d.ay, null);
+  assert.equal(d.dx, 1);
+  assert.equal(d.dy, 2);
+});
+
+test("roka: robovi črte ostanejo iste barve (brez temnega roba)", () => {
+  const W = 200, H = 40, data = new Uint8ClampedArray(W * H * 4);
+  for (let x = 0; x < W; x++) for (const [y, a] of [[19, 90], [20, 255], [21, 90]]) data.set([30, 127, 79, a], (y * W + x) * 4);
+  const o = roka({ width: W, height: H, data }, { a: 1.7, L: 90, seme: 7 });
+  for (let i = 0; i < o.length; i += 4)
+    if (o[i + 3] > 8) assert.ok(Math.abs(o[i] - 30) <= 2 && Math.abs(o[i + 1] - 127) <= 2 && Math.abs(o[i + 2] - 79) <= 2, `barva ${o.slice(i, i + 4)}`);
+});
