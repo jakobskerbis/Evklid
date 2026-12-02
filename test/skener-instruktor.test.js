@@ -147,6 +147,20 @@ test("naslov: sin, log, ln, cos², 2·3·4 in **krepko**", () => {
   assert.equal(plainTitle("**Naloga**"), "Naloga");
 });
 
+test("naslov: zapis tipk a/b, xⁿ, aₙ in logₐ je berljiv kot \\frac (AUDIT-140)", () => {
+  assert.equal(plainTitle("Koliko je (3)/(4) + (1)/(2)?"), "Koliko je 3/4 + 1/2?");
+  assert.equal(plainTitle("Reši x^(2) = 9"), "Reši x² = 9");
+  assert.equal(plainTitle("(x+1)/(2) = (3)/(4)"), "(x+1)/2 = 3/4"); // kot $\frac{x+1}{2} = \frac{3}{4}$
+  assert.equal(plainTitle("((1)/(2))/(3) in (x^(2))/(4)"), "(1/2)/3 in x²/4");
+  assert.equal(plainTitle("(1)/(2)x + 3 = 0"), "(1/2)x + 3 = 0");
+  assert.equal(plainTitle("10^(−3) m, e^(x), log_(2)(8), a_(n+1), SO_(4)^(2−)"), "10⁻³ m, eˣ, log₂(8), aₙ₊₁, SO₄²⁻");
+  assert.equal(plainTitle("$x^{n+1}$"), "xⁿ⁺¹");
+  // Pomen ostane: f(3)/(4) in √(3)/(4) nista ulomka tipke, potenca za ulomkom velja za imenovalec.
+  assert.equal(plainTitle("f(3)/(4) in √(3)/(4)"), "f(3)/(4) in √(3)/(4)");
+  assert.equal(plainTitle("(3)/(4)^(2)"), "3/4²");
+  assert.equal(plainTitle("x^(a+b) in ()/()"), "x^(a+b) in ()/()");
+});
+
 async function photoPage(p) {
   // 600 × 400 slika »naloge« iz platna (galerija).
   const b64 = await p.evaluate(() => {

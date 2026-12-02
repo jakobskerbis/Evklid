@@ -11,9 +11,21 @@ const norm = (s) => String(s).replace(/\{,\}/g, ",").replace(/\\[,;: ]|~/g, " ")
 // Enote (\mathrm{m\ s^{-2}}) niso podatek: njihove eksponente izpustimo.
 const numbers = (s) => norm(s).replace(/\\mathrm\{(?:[^{}]|\{[^{}]*\})*\}/g, "").match(/-?\d+(?:,\d+)?/g) || [];
 
+// Veznik med dvema formulama sodi zunaj $…$: v formuli se izpiše kot ležeče črke (»1/n𝑖𝑛1/n²«, AUDIT-141).
+const VEZNIK = /(?:^|[\s}])(?:in|ali|ter|oziroma|and|or)(?=\s|\\|$)/;
+const brezBesedila = (f) => f.replace(/\\(?:text|textrm|mathrm|mbox|operatorname)\s*\{[^{}]*\}/g, " ");
+const formule = (s) => [...s.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g)].map((m) => m[1] ?? m[2]);
+function vezniki(t) {
+  const besedila = [t.text, t.hint, ...[].concat(t.solution), ...(t.answer.mistakes || []).map((m) => m?.why), ...[].concat(t.answer.why || [])];
+  const cisti = [...(t.data?.given || []), ...(t.data?.find || []), ...(t.formula ? [].concat(t.formula) : [])];
+  const vse = [...besedila.filter((s) => typeof s === "string").flatMap(formule), ...cisti.filter((s) => typeof s === "string")];
+  return vse.filter((f) => VEZNIK.test(brezBesedila(f)));
+}
+
 function checkTask(t, where) {
   assert.ok(t.text && t.answer && t.solution && t.hint, `${where}: manjka text/answer/solution/hint`);
   for (const k of ["text", "solution", "hint"]) assert.equal(typeof t[k], "string", `${where}: ${k} ni niz`);
+  assert.deepEqual(vezniki(t), [], `${where}: veznik v formuli`);
   // data: false / formula: false = naloga namenoma nima podatkov oz. formule (npr. urejanje enačbe).
   if (t.data != null && t.data !== false) {
     assert.ok(Array.isArray(t.data.given) && t.data.given.length, `${where}: data.given mora biti neprazen seznam`);
@@ -60,6 +72,16 @@ test("vsi generatorji vrnejo veljavne naloge pri vseh težavnostih", () => {
   // Vsak generator je vsaj enkrat ustvaril nalogo (ne le drug generator iste teme).
   const missed = GENERATORS.map((g) => g.id).filter((id) => !reached.has(id));
   assert.deepEqual(missed, [], `generatorji brez preizkušene naloge: ${missed.join(", ")}`);
+});
+
+test("limita zaporedja: veznik »in« med formulama, ne v njej (AUDIT-141)", () => {
+  const g = GENERATORS.find((x) => x.id === "dod-mat-ss34-zaporedja");
+  const deli = new Set();
+  for (let seed = 1; seed <= 200; seed++) {
+    const m = g.gen(1, makeRng(seed), g.topics[0])?.solution.match(/členi z .*? gredo proti 0/);
+    if (m) deli.add(m[0]);
+  }
+  assert.deepEqual([...deli].sort(), ["členi z $\\frac{1}{n}$ gredo proti 0", "členi z $\\frac{1}{n}$ in $\\frac{1}{n^2}$ gredo proti 0"]);
 });
 
 test("naloge iz fizike in kemije imajo podatke in formulo", () => {
