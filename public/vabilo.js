@@ -5,6 +5,7 @@
 // Prijavljen račun (ne gost, AUDIT-138, j 1. 12. 2026): namesto »Ustvari račun« gumb »Pridruži se pilotu«, ki kodo pošlje
 // na isto pot kot vpis kode v Računu (POST /api/account/promo, server/accounts/index.js joinPilotByCode).
 import { t, locale } from "./i18n.js";
+import { zavrzi } from "./odgovor.js";
 
 export const KEY = "evklid.vabilo";
 // Hash #registracija odpre obrazec za nov račun (public/account.js AUTH_HASH). Brez poizvedbe: account.js ob
@@ -35,7 +36,7 @@ const markSource = () => import("./vir.js").then((m) => m.captureSource(`?vir=${
 
 // Prijavljen račun (ne gost) ali null: brez računov, brez seje ali gost ostane registracija.
 const account = fetch("/api/account/status")
-  .then((r) => (r.ok ? r.json() : null))
+  .then((r) => (r.ok ? r.json() : (zavrzi(r), null))) // 401 brez seje: telo zavržemo
   .then((s) => (s?.logged_in && s.parent && !s.parent.guest && s.parent.email ? s.parent : null))
   .catch(() => null);
 
