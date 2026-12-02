@@ -97,28 +97,28 @@
 .gc-row.hidden-item .gc-math, .gc-row.hidden-item .gc-input { opacity: 0.6; }
 .gc-main { min-width: 0; padding: 6px 4px 6px 10px; }
 .gc-math {
-  min-height: 44px; display: flex; align-items: center; font-size: 1.12rem; overflow-x: auto; overflow-y: hidden;
+  min-height: 44px; display: flex; align-items: center; font-size: calc(1.12rem * var(--kalk-f, 1)); overflow-x: auto; overflow-y: hidden;
   cursor: text; padding: 2px 0;
 }
 /* drsnik po skupnem pravilu v style.css (brez mini puščic): scrollbar-width bi v Chromiumu na Windows
    prednost dal sistemskemu drsniku s puščicami (AUDIT-070) */
 .gc-input {
   width: 100%; min-height: 44px; border: 0; background: transparent; outline: none; padding: 6px 2px;
-  font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--text);
+  font-size: calc(1.05rem * var(--kalk-f, 1)); font-weight: 700; letter-spacing: 0.01em; color: var(--text);
 }
 .gc-input::placeholder { color: var(--muted); font-weight: 600; }
 .gc-row:not(.editing):not(.empty) .gc-input { display: none; }
 .gc-row.editing .gc-math, .gc-row.empty .gc-math { display: none; }
 /* vnos kot v znanstvenem (j, 27. 11.): med urejanjem lep zapis s kazalcem, besedilo je nevidno polje čez njim */
 .gc-edit { position: relative; }
-.gc-preview { display: none; min-height: 44px; align-items: center; font-size: 1.12rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 2px 2px; cursor: text; }
+.gc-preview { display: none; min-height: 44px; align-items: center; font-size: calc(1.12rem * var(--kalk-f, 1)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 2px 2px; cursor: text; }
 .gc-preview::-webkit-scrollbar { display: none; }
 .gc-row.editing .gc-preview:not(:empty) { display: flex; }
 .gc-row.editing .gc-edit:has(.gc-preview:not(:empty)) .gc-input { position: absolute; inset: 0; min-height: 0; height: 100%; opacity: 0; z-index: 1; }
 .gc-preview .sc-caret { color: var(--accent); animation: sc-blink 1.1s steps(1) infinite; }
 .gc-preview .sc-caret .rule { border-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .gc-preview .sc-caret { animation: none; } }
-.gc-note .gc-input { display: block !important; resize: none; font-weight: 600; font-size: 0.98rem; color: var(--muted); font-style: italic; overflow: hidden; }
+.gc-note .gc-input { display: block !important; resize: none; font-weight: 600; font-size: calc(0.98rem * var(--kalk-f, 1)); color: var(--muted); font-style: italic; overflow: hidden; }
 .gc-note .gc-side { background: none; }
 .gc-acts { display: flex; align-items: center; padding: 6px 2px 0 0; }
 .gc .gc-x { min-height: 36px; min-width: 36px; padding: 6px; border: 0; background: none; color: var(--muted); border-radius: 10px; }
@@ -128,7 +128,7 @@
 
 .gc-extra:empty { display: none; }
 .gc-extra { display: grid; gap: 6px; padding: 0 2px 4px; }
-.gc-val { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); overflow-x: auto; font-size: 1rem; }
+.gc-val { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); overflow-x: auto; font-size: calc(1rem * var(--kalk-f, 1)); }
 .gc-val svg.i { color: var(--muted); }
 .gc-seq { flex-wrap: wrap; gap: 2px 14px; overflow: visible; font-weight: 600; } /* členi zaporedja: prelom med členi, ne drsenje */
 [dir="rtl"] .gc-seq { direction: ltr; justify-content: flex-end; } /* u(1), u(2), … od leve proti desni kot drugi seznami števil */
@@ -175,7 +175,7 @@
 
 /* tabela */
 .gc-tbl { overflow-x: auto; padding: 6px 0 2px; }
-.gc-table { border-collapse: collapse; font-size: 0.95rem; }
+.gc-table { border-collapse: collapse; font-size: calc(0.95rem * var(--kalk-f, 1)); }
 .gc-table th, .gc-table td { border: 1px solid var(--border); padding: 0; }
 .gc-table th { background: var(--surface-2); }
 .gc-cell { width: 86px; min-height: 36px; border: 0; background: transparent; padding: 6px 8px; font-weight: 700; text-align: right; outline: none; }
@@ -303,6 +303,19 @@ body.graph-open { overflow: hidden; }
 .go-head .calc-modes { flex: 0 1 auto; }
 .calc-open svg.i { flex-shrink: 0; }
 
+/* Velikost pisave v kalkulatorju (predlog 10, j 27. 11.): Običajna, Večja, Največja (public/graph/pisava.js nastavi
+   html[data-kalk-pisava]). Pisava tipk, zapisa, zgodovine in seznama funkcij je pomnožena z --kalk-f. */
+:root[data-kalk-pisava="2"] { --kalk-f: 1.12; }
+:root[data-kalk-pisava="3"] { --kalk-f: 1.25; }
+/* trije gumbi vedno celi (tudi »Legnagyobb« pri 320 px in s širšo pisavo): če ni prostora, gre zadnji v novo vrsto */
+.seg.kalk-pisava { display: flex; flex-wrap: wrap; width: auto; border-radius: 20px; }
+.seg.kalk-pisava > button { flex: 1 1 auto; min-width: max-content; padding-inline: 8px !important; font-size: 0.85rem; }
+/* ležeč telefon (graph.css »Telefon ležeče«): tipke ostanejo običajne velikosti, sicer napisi ne gredo v tipke;
+   zapis in zgodovina vseeno zrasteta */
+@media (orientation: landscape) and (max-height: 480px) { .sc-keys { --kalk-f: 1; } }
+/* zelo ozek telefon (320 px): ×10ˣ je najdaljši napis med velikimi tipkami in z večjo pisavo ne gre v tipko,
+   zato ostane običajne velikosti (druge tipke zrastejo) */
+@media (max-width: 340px) { :root[data-kalk-pisava] .sc-key.n[data-ins="×10^("] { font-size: 1.15rem; } }
 /* ---------- znanstveni kalkulator (public/graph/sci.js) ---------- */
 .sc { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--split-sc, minmax(360px, 460px)); background: var(--bg); }
 .sc-screen { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--border); }
@@ -320,13 +333,13 @@ body.graph-open { overflow: hidden; }
 .sc-history > :first-child { margin-top: auto; }
 .sc-h-row { display: flex; flex-direction: column; align-items: flex-end; padding: 6px 0; border-bottom: 1px dashed var(--border); }
 .sc-h-expr, .sc-h-res { background: none; border: 0; padding: 2px 6px; border-radius: 8px; color: var(--text); text-align: right; max-width: 100%; overflow-x: auto; scrollbar-width: none; min-height: 34px; cursor: pointer; }
-.sc-h-expr { color: var(--muted); font-size: 0.95rem; }
-.sc-h-res { font-size: 1.15rem; font-weight: 700; }
+.sc-h-expr { color: var(--muted); font-size: calc(0.95rem * var(--kalk-f, 1)); }
+.sc-h-res { font-size: calc(1.15rem * var(--kalk-f, 1)); font-weight: 700; }
 .sc-h-expr:hover, .sc-h-res:hover { background: var(--surface-2); }
 .sc-empty { margin: auto; text-align: center; max-width: 32ch; padding: 12px; }
 .sc-entry { border-top: 1px solid var(--border); padding: 6px 12px 10px; flex-shrink: 0; }
 .sc-entry:focus-within { box-shadow: inset 0 -3px 0 var(--accent); }
-.sc-preview { min-height: 1.7em; text-align: right; overflow-x: auto; color: var(--text); font-size: 1.5rem; }
+.sc-preview { min-height: 1.7em; text-align: right; overflow-x: auto; color: var(--text); font-size: calc(1.5rem * var(--kalk-f, 1)); }
 /* Vnos je viden samo kot lep zapis s kazalcem (j, 5. 11.: »nikjer naj ni viden surov vnos«): surovo polje je prosojno čez vso vnosno vrstico (tipkovnica, dotik in kazalec delujejo kot prej), prazno pa kaže namig. */
 .sc-entry { position: relative; }
 /* čez vso vrstico, tudi čez 12 px robova: dotik desno od zadnjega znaka postavi kazalec na konec (AUDIT-038) */
@@ -346,9 +359,9 @@ body.graph-open { overflow: hidden; }
 .sc-preview .sc-hole { color: var(--muted); }
 @keyframes sc-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sc-preview .sc-caret { animation: none; } }
-.sc-input { width: 100%; font-size: 1.6rem; font-weight: 700; text-align: right; border: 0; background: transparent; color: var(--text); padding: 2px 0; outline: none; font-variant-numeric: tabular-nums; }
-.sc-input::placeholder { color: var(--muted); font-size: 1rem; font-weight: 600; }
-.sc-live { min-height: 1.6em; text-align: right; font-size: 1.1rem; overflow-x: auto; }
+.sc-input { width: 100%; font-size: calc(1.6rem * var(--kalk-f, 1)); font-weight: 700; text-align: right; border: 0; background: transparent; color: var(--text); padding: 2px 0; outline: none; font-variant-numeric: tabular-nums; }
+.sc-input::placeholder { color: var(--muted); font-size: calc(1rem * var(--kalk-f, 1)); font-weight: 600; }
+.sc-live { min-height: 1.6em; text-align: right; font-size: calc(1.1rem * var(--kalk-f, 1)); overflow-x: auto; }
 .sc-err { color: var(--danger); display: flex; gap: 6px; justify-content: flex-end; align-items: center; font-weight: 700; font-size: 0.9rem; }
 
 .sc-keys { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 10px 10px calc(10px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); background: var(--surface-2); user-select: none; -webkit-user-select: none; }
@@ -356,15 +369,19 @@ body.graph-open { overflow: hidden; }
 .sc-num { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .sc-key {
   min-height: 42px; padding: 2px; border-radius: 10px; border: 0; background: var(--surface); color: var(--text);
-  font-weight: 800; font-size: 0.95rem; box-shadow: 0 1px 0 var(--border); touch-action: manipulation; white-space: nowrap; overflow: hidden; cursor: pointer;
+  font-weight: 800; font-size: calc(0.95rem * var(--kalk-f, 1)); box-shadow: 0 1px 0 var(--border); touch-action: manipulation; white-space: nowrap; overflow: hidden; cursor: pointer;
 }
-.sc-key.n { min-height: 54px; font-size: 1.15rem; }
-.sc-key.digit { background: var(--bg); font-size: 1.3rem; }
-.sc-key.eq { background: var(--accent); color: var(--accent-text); font-size: 1.4rem; }
+.sc-key.n { min-height: 54px; font-size: calc(1.15rem * var(--kalk-f, 1)); }
+.sc-key.digit { background: var(--bg); font-size: calc(1.3rem * var(--kalk-f, 1)); }
+.sc-key.eq { background: var(--accent); color: var(--accent-text); font-size: calc(1.4rem * var(--kalk-f, 1)); }
 .sc-key.warn { color: var(--danger); }
 .sc-key.second[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
 .sc-2nd .sc-key[data-ins2] { color: var(--accent); background: var(--accent-soft); }
-.sc-key:active { filter: brightness(0.92); }
+/* Predlog 10 (j 27. 11., »Vseh 10«): tipka se ob pritisku rahlo pogrezne (.down doda sci.js ob pointerdown, ker
+   :active na iPadu ob preventDefault ni zanesljiv). Brez prehoda: pritisk je takojšen kot pri pravi tipki, mere tipke
+   pa ostanejo cele (višina se med prehodom ne zaokroži pod mejo). Brez gibanja, če naprava prosi za manj gibanja. */
+.sc-key:is(:active, .down) { filter: brightness(0.92); transform: translateY(1px); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .sc-key:is(:active, .down) { transform: none; } }
 .sc-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Predlog 8 (j 27. 11., »Vseh 10«): Grafični in Znanstveni sta videti enako. Evklidova tipkovnica v kalkulatorju
    (vnos funkcije, orodja) ima tipke znanstvenega: bele na sivi plošči, številke v barvi podlage, krepka pisava,
@@ -379,6 +396,10 @@ body.graph-open { overflow: hidden; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.fn:not(.go, .word) { font-size: 0.95rem; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: var(--accent); color: var(--accent-text); box-shadow: none; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-tab.on { box-shadow: inset 0 -2px 0 var(--accent), 0 1px 0 var(--border); }
+/* predlog 10: tipke Evklidove tipkovnice se v kalkulatorju pogreznejo kot tipke znanstvenega; črke (ABC) ne, ker se
+   na telefonu ob pritisku ne premaknejo (tipkovnica.css, kot tipkovnica telefona) */
+:is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-rows:not([data-layer="abc"]) .tk-k:is(:active, .down) { filter: brightness(0.92); transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-rows:not([data-layer="abc"]) .tk-k:is(:active, .down) { transform: none; } }
 @media (forced-colors: active) { :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: ButtonText; color: ButtonFace; } }
 
 .sc-consts { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
@@ -415,11 +436,11 @@ body.graph-open { overflow: hidden; }
 @media (max-width: 860px) and (max-height: 760px) {
   .sc-key { min-height: 36px; }
   .sc-key.n { min-height: 46px; }
-  .sc-input { font-size: 1.35rem; }
+  .sc-input { font-size: calc(1.35rem * var(--kalk-f, 1)); }
 }
 @media (max-width: 380px) {
   .sc-fn { gap: 4px; }
-  .sc-key { font-size: 0.85rem; }
+  .sc-key { font-size: calc(0.85rem * var(--kalk-f, 1)); }
 }
 /* Telefon ležeče (nizek zaslon, pregled 28. 11. 2026): tipke v stolpcu so bile višje od zaslona in »Izračunaj«,
    0 in vejica so padli pod rob. Zgodovina zgoraj, vrstica in zapis v eni vrsti, funkcijske tipke in številke
@@ -634,8 +655,8 @@ body.graph-open { overflow: hidden; }
 @media (max-width: 860px) {
   .pse-cards { grid-template-columns: 1fr; }
   .sc-entry { padding: 4px 12px 6px; }
-  .sc-input { font-size: 1.4rem; }
-  .sc-live { min-height: 1.3em; font-size: 1rem; }
+  .sc-input { font-size: calc(1.4rem * var(--kalk-f, 1)); }
+  .sc-live { min-height: 1.3em; font-size: calc(1rem * var(--kalk-f, 1)); }
   .sc-bar { padding: 6px 8px; }
   .sc-key { min-height: 38px; }
   .sc-key.n { min-height: 46px; }
@@ -734,7 +755,7 @@ button.sol-c:hover, button.sol-c:focus-visible, .sol-c.sel { border-color: var(-
 .sc-recent-w { display: inline-flex; align-items: center; flex-shrink: 0; }
 button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin-inline-start: -6px; justify-content: center; border-radius: 999px; }
 .sc-recent-x svg { width: 16px; height: 16px; }
-.sc-h-note { font-size: 0.85rem; text-align: right; padding: 0 6px 2px; max-width: 100%; overflow-x: auto; }
+.sc-h-note { font-size: calc(0.85rem * var(--kalk-f, 1)); text-align: right; padding: 0 6px 2px; max-width: 100%; overflow-x: auto; }
 .sc-bool { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 .sc-bool.ok { color: var(--ok); }
 .sc-bool.no { color: var(--danger); }
@@ -756,7 +777,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 .sc-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .sc-ex { min-height: 40px; font-weight: 700; }
 .sc-live-hint { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
-.sc-key.more { font-size: 1.2rem; }
+.sc-key.more { font-size: calc(1.2rem * var(--kalk-f, 1)); }
 .sc-key.more[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); }
 .sc-keys { position: relative; }
 .sc-panel { position: absolute; inset: 0; z-index: 2; overflow-y: auto; padding: 0 8px 8px; background: var(--surface); border-left: 1px solid var(--border); }
@@ -769,7 +790,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 .sc-more-g[data-g="alg"] .sc-more-keys { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 .sc-mk { min-height: 42px; padding: 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; overflow: hidden; }
 .sc-mk:hover, .sc-mk:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-.sc-h-row.last .sc-h-res { font-size: 1.3rem; }
+.sc-h-row.last .sc-h-res { font-size: calc(1.3rem * var(--kalk-f, 1)); }
 .sc-live:empty { min-height: 0; }
 .sc-parts { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 18px; row-gap: 2px; max-width: 100%; }
 /* Na telefonu znanstveni kalkulator skrije zgornjo vrstico (ostaneta ← in spodnji zavihki), da ostane prostor za zgodovino. */
@@ -1047,7 +1068,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
    izid) tik nad celo tipkovnico, kot pravi kalkulator (prej je bila tipkovnica majhna spodaj desno pod praznim prostorom).
    Tipke zapolnijo višino (vrstice 1fr); zaslon do tretjine višine. Višji zapis (sistem, matrika) sci.js pomanjša (--sc-fit),
    da zaslon nikoli ne drsi (kazalka in sproten izid ostaneta vidna, dotik zadene vnos) in so tipke vedno cele.
-   .sc-tall (širok ≥ 861 px, pokončno, npr. iPad Pro 13): kot telefon, tipkovnica spodaj čez vso širino.
+   .sc-tall (širok ≥ 740 px, pokončno: iPad mini, iPad, iPad 11, iPad Pro 13; predlog 10): kot telefon, tipkovnica spodaj čez vso širino.
    Brez razreda (ožje ali nižje): prejšnja postavitev. */
 .sc.sc-c { grid-template-columns: minmax(280px, 1fr) var(--split-sc, min(66%, 880px)); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hist bar" "hist entry" "hist keys"; }
 .sc.sc-c .sc-screen { display: contents; }
@@ -1058,25 +1079,25 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 .sc.sc-c .sc-entry { grid-area: entry; min-height: max(84px, calc(var(--sc-h, 100vh) * 0.16)); max-height: calc(var(--sc-h, 100vh) * 0.32); overflow: hidden; display: flex; flex-direction: column; background: var(--surface); border-top: 0; padding: 12px 24px 14px; box-shadow: inset 0 -1px 0 var(--border); }
 .sc.sc-c .sc-entry:focus-within { box-shadow: inset 0 -3px 0 var(--accent); }
 .sc.sc-c .sc-line { margin-top: auto; } /* zapis spodaj, tik nad tipkami */
-.sc.sc-c .sc-preview { font-size: calc(2.4rem * var(--sc-fit, 1)); }
-.sc.sc-c .sc-input { font-size: 2rem; }
-.sc.sc-c .sc-live { font-size: calc(1.4rem * var(--sc-fit, 1)); }
+.sc.sc-c .sc-preview { font-size: calc(2.4rem * var(--sc-fit, 1) * var(--kalk-f, 1)); }
+.sc.sc-c .sc-input { font-size: calc(2rem * var(--kalk-f, 1)); }
+.sc.sc-c .sc-live { font-size: calc(1.4rem * var(--sc-fit, 1) * var(--kalk-f, 1)); }
 .sc.sc-c .sc-keys { grid-area: keys; gap: 10px; padding: 12px 14px calc(12px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); }
 .sc.sc-c :is(.sc-fn, .sc-num) { gap: 8px; grid-auto-rows: 1fr; }
 .sc.sc-c .sc-fn { flex: 4 1 0; }
 .sc.sc-c .sc-num { flex: 4.4 1 0; }
-.sc.sc-c .sc-key { min-height: 40px; font-size: clamp(0.95rem, calc(var(--sc-h, 100vh) * 0.016), 1.2rem); border-radius: 14px; }
-.sc.sc-c .sc-key.n { min-height: 40px; font-size: clamp(1.15rem, calc(var(--sc-h, 100vh) * 0.022), 1.5rem); }
-.sc.sc-c .sc-key:is(.digit, .eq) { font-size: clamp(1.3rem, calc(var(--sc-h, 100vh) * 0.026), 1.8rem); }
+.sc.sc-c .sc-key { min-height: 40px; font-size: calc(clamp(0.95rem, calc(var(--sc-h, 100vh) * 0.016), 1.2rem) * var(--kalk-f, 1)); border-radius: 14px; }
+.sc.sc-c .sc-key.n { min-height: 40px; font-size: calc(clamp(1.15rem, calc(var(--sc-h, 100vh) * 0.022), 1.5rem) * var(--kalk-f, 1)); }
+.sc.sc-c .sc-key:is(.digit, .eq) { font-size: calc(clamp(1.3rem, calc(var(--sc-h, 100vh) * 0.026), 1.8rem) * var(--kalk-f, 1)); }
 .sc.sc-tall { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
 .sc.sc-tall .sc-screen { border-right: 0; }
 .sc.sc-tall .sc-keys { gap: 10px; padding: 12px 16px calc(14px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); }
 .sc.sc-tall :is(.sc-fn, .sc-num) { gap: 8px; }
-.sc.sc-tall .sc-key { min-height: clamp(44px, calc(var(--sc-h, 100vh) * 0.046), 64px); font-size: 1.15rem; border-radius: 14px; }
-.sc.sc-tall .sc-key.n { min-height: clamp(50px, calc(var(--sc-h, 100vh) * 0.053), 74px); font-size: 1.5rem; }
-.sc.sc-tall .sc-key:is(.digit, .eq) { font-size: 1.8rem; }
+.sc.sc-tall .sc-key { min-height: clamp(44px, calc(var(--sc-h, 100vh) * 0.046), 64px); font-size: calc(1.15rem * var(--kalk-f, 1)); border-radius: 14px; }
+.sc.sc-tall .sc-key.n { min-height: clamp(50px, calc(var(--sc-h, 100vh) * 0.053), 74px); font-size: calc(1.5rem * var(--kalk-f, 1)); }
+.sc.sc-tall .sc-key:is(.digit, .eq) { font-size: calc(1.8rem * var(--kalk-f, 1)); }
 .sc.sc-tall .sc-entry { padding: 10px 24px 12px; }
-.sc.sc-tall .sc-preview { font-size: 2rem; }
+.sc.sc-tall .sc-preview { font-size: calc(2rem * var(--kalk-f, 1)); }
 .sc.sc-tall .sc-history { padding: 8px 24px; }
 
 /* ---------- okno »Piši« (public/graph/pisi.js; j, 27. 11.) ----------
@@ -1200,7 +1221,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 .sc .sc-arrows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: inherit; }
 /* telefon pokončno: nizka vrstica (34 px), da ostane prostor za podatke nad zapisom (sci-info-pokoncno); tablica 44 px;
    ležeče in .sc-c so puščice stolpec ob števkah (spodaj) in so visoke kot števke */
-.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; font-size: 1rem; }
+.sc .sc-keys .sc-arrows .sc-key.arrow { min-height: 34px; font-size: calc(1rem * var(--kalk-f, 1)); }
 .sc:is(.sc-p, .sc-c):not(.sc-pn) .sc-keys .sc-arrows .sc-key.arrow { min-height: 40px; }
 .sc.sc-tall .sc-keys .sc-arrows .sc-key.arrow { min-height: 44px; }
 /* ležeče (tipke v vrsti: funkcije | števke) in široko .sc-c: puščice kot stolpec levo od števk, brez dodatne vrstice,

@@ -1,6 +1,7 @@
 // Grafični kalkulator – vmesnik: seznam izrazov, drsniki z animacijo, tabele z regresijo,
 // tipkovnica za dotik, primeri, shranjeni grafi, izvoz slike in povezava z inštruktorjem.
 import { fixesFor, trailingOp } from "./popravi.js";
+import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
 import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
@@ -26,6 +27,7 @@ const isTouch = () => typeof matchMedia !== "undefined" && matchMedia("(hover: n
  */
 export function createCalculator(root, opts) {
   const { t, icon } = opts;
+  uporabiPisavo(); // velikost pisave kalkulatorja (predlog 10), shranjena na napravi
   const comma = () => {
     try {
       return (1.5).toLocaleString(opts.locale?.() || "sl").includes(",");
@@ -1639,6 +1641,8 @@ export function createCalculator(root, opts) {
       <label class="gc-check"><input type="checkbox" data-set="piX" ${st.piX ? "checked" : ""}> ${esc(t("gc.piX"))}</label>
       <div class="gc-pop-h">${esc(t("gc.angles"))}</div>
       <div class="seg gc-seg"><button type="button" data-deg="0" class="${st.deg ? "" : "active"}">${esc(t("gc.rad"))}</button><button type="button" data-deg="1" class="${st.deg ? "active" : ""}">${esc(t("gc.deg"))}</button></div>
+      <div class="gc-pop-h">${esc(t("gc.fontSize"))}</div>
+      ${izbiraPisave(t, esc)}
       <div class="gc-pop-h">${esc(t("gc.axisLabels"))}</div>
       <div class="gc-win"><input data-lab="xLabel" value="${esc(st.xLabel ?? "x")}" maxlength="12" aria-label="x"><input data-lab="yLabel" value="${esc(st.yLabel ?? "y")}" maxlength="12" aria-label="y"></div>
       <div class="gc-pop-h">${esc(t("gc.window"))}</div>
@@ -1649,6 +1653,7 @@ export function createCalculator(root, opts) {
         <label>${tex("y_{\\max}")}<input data-win="ymax" value="${esc(num(v.ymax))}" inputmode="decimal"></label>
       </div>`;
     openPop(html, anchor, (e) => {
+      if (izberiPisavo(e)) return;
       const d = e.target.closest("[data-deg]");
       if (d) {
         st.deg = d.dataset.deg === "1";
