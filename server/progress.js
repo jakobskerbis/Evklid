@@ -24,6 +24,9 @@ const pretestTier = (known) => (known >= 3 ? "višja" : known === 2 ? "srednja" 
 
 // Naloge z enim poskusom in brez namigov (preizkusi, tekmovanja, test predznanja).
 export const ONE_SHOT = ["placement", "contest", "pretest"];
+// Natipkan odgovor, ki gre s koncem tekmovanja ali izpita (finishContestWithAnswer, AUDIT-136), velja še toliko po
+// roku: ura v brskalniku izpit konča ob roku, zahteva pride na strežnik malo pozneje (omrežje, ura naprave).
+export const CONTEST_END_GRACE_MS = 15 * 1000;
 
 export const RULES = {
   levelUpStreak: 3, // 3 pravilni zapored -> težje
@@ -674,6 +677,24 @@ export class Progress {
     return this.contestResult(sess);
   }
 
+  // Konec z natipkanim, z »Preveri« še neoddanim odgovorom trenutne naloge (gumb Končaj ali iztek časa, AUDIT-136):
+  // najprej oddaja, nato zaključek. Odgovor šteje samo za nalogo tega tekmovanja in samo enkrat (že oddana naloga
+  // vrne shranjeni izid); zavrnjen odgovor (zapis brez enote, pozen, napaka) konca ne ustavi.
+  finishContestWithAnswer(sess, taskId, input) {
+    if (typeof sess === "string") sess = this.getSession(sess);
+    if (!sess || sess.kind !== "contest") return null;
+    const text = typeof input === "string" ? input.slice(0, 200) : "";
+    const row = !sess.finished && text.trim() && Number.isInteger(taskId) ? this.getTask(taskId) : null;
+    let ended = null;
+    if (row && row.session_id === sess.id && row.student_id === sess.student_id && row.mode === "contest") {
+      try {
+        ended = this.answer(sess.student_id, row.id, text, { contestEnd: true }).contest || null;
+      } catch {}
+    }
+    // Zadnja naloga ali iztek časa je tekmovanje že zaključil (izid z XP); sicer zaključek s stanjem iz baze (XP enkrat).
+    return ended || this.finishContest(sess.id);
+  }
+
   // Tekmovanje: naloga ostane brez odgovora (0 točk), naprej na naslednjo.
   skipContestTask(studentId, taskId) {
     const row = this.getTask(taskId);
@@ -981,8 +1002,8 @@ export class Progress {
     if (row.mode === "contest") {
       const sess = this.getSession(row.session_id);
       if (!sess || sess.finished) return { error: "To tekmovanje je že končano." };
-      // Po izteku časa odgovor ne šteje več.
-      if (Date.now() > sess.params.deadline) return { timeUp: true, contest: this.finishContest(sess) };
+      // Po izteku časa odgovor ne šteje več; odgovor, ki gre s koncem (opts.contestEnd), še CONTEST_END_GRACE_MS.
+      if (Date.now() > sess.params.deadline + (opts.contestEnd ? CONTEST_END_GRACE_MS : 0)) return { timeUp: true, contest: this.finishContest(sess) };
     }
 
     const task = row.payload;

@@ -268,6 +268,7 @@
   "comp.finish": "Finish competition",
   "comp.confirmSkip": "Skip this task? You can't go back, and it won't earn points.",
   "comp.confirmFinish": "Really finish the competition? Unanswered tasks earn no points.",
+  "comp.finishTyped": "Your typed answer will be submitted.",
   "comp.skipped": "Task skipped.",
   "comp.saved": "Answer saved.",
   "comp.noAnswer": "no answer",

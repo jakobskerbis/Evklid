@@ -2961,7 +2961,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
 // Samodejna posodobitev (docs/posodobitve.md): ko strežnik teče z novejšo različico, se stran
 // tiho osveži, a samo, ko to učenca ne zmoti: ob vrnitvi v aplikacijo (vsaj 1 minuto v ozadju)
-// ali po 10 minutah brez dotika, nikoli med tekmovanjem ali z napisanim, a neposlanim besedilom.
+// ali po 10 minutah brez dotika, nikoli med tekmovanjem, pisanjem pole na čas ali z napisanim, a neposlanim besedilom.
 // Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/vstopna-stran.js), ne s
 // strežnika ob zagonu – stran je lahko prišla iz predpomnilnika, strežnik pa že teče z novo (PR #481, pregled 1).
 // Brez oznake (stara stran) kot prej: različica strežnika ob zagonu.
@@ -2995,8 +2995,19 @@ function dropStaleCopies(v) {
 // once: osveži samo, če ta zavihek za to različico še ni bil osvežen (brez zanke osveževanja). Oznaka se zapiše
 // šele tik pred osvežitvijo, ko so tekmovanje in neposlano besedilo že preverjeni (pregled B2 P2-1).
 const RELOADED = "evklid.osvezeno";
+// Pola na čas v fazi pisanja (public/our-paper.js) je delo kot tekmovanje: osvežitev bi jo zaprla, ura pa teče (AUDIT-139).
+const simWriting = () => ourMod.now()?.simWriting?.() || false;
+// Oznaka pole na čas, ki je bila odprta ob osvežitvi (isti ključ kot SIM_OPEN v public/vadnica.js): samo z njo se ob
+// zagonu vadnica naloži za obnovo pole.
+const simMarked = () => {
+  try {
+    return !!sessionStorage.getItem("evklid.pola-na-cas");
+  } catch {
+    return false;
+  }
+};
 async function reloadIfNewer(once = false) {
-  const busy = () => state.contestTimer || unsentText();
+  const busy = () => state.contestTimer || unsentText() || simWriting();
   if (!appVersion || busy()) return;
   const shot = shotMod ? null : loadShot(); // vzporedno s klicem različice (posnetek ob pagehide)
   const v = await serverVersion();
@@ -4784,6 +4795,8 @@ initFormulaInfo({ opened: overlayOpened, closed: overlayClosed });
       } finally {
         brezStetja = false;
       }
+      // Pola na čas, odprta ob osvežitvi strani, se odpre znova na istem mestu (public/vadnica.js, AUDIT-139).
+      if (simMarked()) vad("restoreSim")().catch(() => {});
     }
     first = false;
   };
