@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
-import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, roka, oznakeOsi, seme } from "../public/zvezek/evklid.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -179,25 +179,9 @@ test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => 
     }
 });
 
-// --- kot narisano z roko (j 2. 12. 2026) ---
+// --- oznake osi s pisavo roke (j 2. 12. 2026) ---
 
-test("roka: vodoravna črta rahlo valovi, ostane cela in na mestu", () => {
-  const W = 400, H = 60, data = new Uint8ClampedArray(W * H * 4);
-  for (let x = 0; x < W; x++) data[(30 * W + x) * 4 + 3] = 255;
-  const o = roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") });
-  const vrstice = [];
-  for (let x = 0; x < W; x += 10) {
-    let s = 0, m = 0;
-    for (let y = 0; y < H; y++) (s += o[(y * W + x) * 4 + 3] * y), (m += o[(y * W + x) * 4 + 3]);
-    assert.ok(m > 200, `črta je cela pri x = ${x}`);
-    vrstice.push(s / m);
-  }
-  const razpon = Math.max(...vrstice) - Math.min(...vrstice);
-  assert.ok(razpon > 0.8 && razpon <= 4.1, `valovanje ${razpon}`);
-  // isto seme, ista roka; drugo seme, druga
-  assert.deepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") }), o);
-  assert.notDeepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g2") }), o);
-});
+
 
 test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   const o = oznakeOsi({ xmin: -3.5, xmax: 5.5, ymin: -8, ymax: 18 }, { w: 360, h: 260, mreza: 20 });
@@ -214,10 +198,20 @@ test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   assert.equal(d.dy, 2);
 });
 
-test("roka: robovi črte ostanejo iste barve (brez temnega roba)", () => {
-  const W = 200, H = 40, data = new Uint8ClampedArray(W * H * 4);
-  for (let x = 0; x < W; x++) for (const [y, a] of [[19, 90], [20, 255], [21, 90]]) data.set([30, 127, 79, a], (y * W + x) * 4);
-  const o = roka({ width: W, height: H, data }, { a: 1.7, L: 90, seme: 7 });
-  for (let i = 0; i < o.length; i += 4)
-    if (o[i + 3] > 8) assert.ok(Math.abs(o[i] - 30) <= 2 && Math.abs(o[i + 1] - 127) <= 2 && Math.abs(o[i + 2] - 79) <= 2, `barva ${o.slice(i, i + 4)}`);
+
+
+test("kotne funkcije v stopinjah: dve periodi, kvadratek deljiv s 15°, prava oblika", async () => {
+  const { oknoPeriode } = await import("../public/zvezek/evklid.js");
+  const { buildModel, emptyState, newId } = await import("../public/graph/model.js");
+  const st = emptyState();
+  st.settings.deg = true;
+  st.items = ["y = sin(x)", "y = 1/2"].map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  const o = oknoPeriode(buildModel(st, { comma: true }), 360);
+  assert.deepEqual([o.xmin, o.xmax], [-360, 360]);
+  assert.ok(o.ymin < -1 && o.ymin > -1.6 && o.ymax > 1 && o.ymax < 1.6, JSON.stringify(o));
+  const k = oknoNaKaro(o, { w: 360, h: 260, g: 20, stopinje: true });
+  const ux = (k.xmax - k.xmin) / 18, uy = (k.ymax - k.ymin) / 13;
+  assert.equal(ux % 15, 0);
+  assert.ok(uy <= 0.25, `sin x ni stisnjen v črto (${uy} na kvadratek)`);
+  assert.ok(k.xmin <= -360 && k.xmax >= 360 && k.ymin <= o.ymin && k.ymax >= o.ymax);
 });

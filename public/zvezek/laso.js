@@ -116,13 +116,17 @@ export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120 } = {})
 // kalkulatorja), meje so večkratniki enote, zato so cela števila na črtah kara (os x in y na črti, kot v zvezku).
 // v: okno kalkulatorja { xmin, xmax, ymin, ymax }, w, h: velikost grafa v točkah strani (večkratnik g).
 // kvadratno: enaka enota na obeh oseh (krožnica ostane okrogla).
-export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false }) {
+// stopinje: enota osi x v stopinjah, deljiva s 15 (kvadratek 15°, 30°, 45° …: oznake na 30°, 90°, 180°).
+export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false, stopinje = false }) {
   if (!v || !g || !(v.xmax > v.xmin) || !(v.ymax > v.ymin)) return v;
+  // 2,5 tudi (0,25 na kvadratek): sin x z y ∈ [−1,2; 1,2] ne skoči na 0,5 na kvadratek
   const lepo = (a) => {
     const e = 10 ** Math.floor(Math.log10(a));
-    for (const m of [1, 2, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
+    for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
     return 10 * e;
   };
+  const lepoKot = (a) => [15, 30, 45, 90, 180, 360, 720].find((m) => m >= a * (1 - 1e-9)) ?? lepo(a);
+  const lepoX = stopinje && !kvadratno ? lepoKot : lepo;
   const nx = w / g, ny = h / g;
   // brez napak plavajoče vejice (0,1 · 3 = 0,30000000000000004)
   const cist = (a) => Number(a.toPrecision(12));
@@ -134,12 +138,12 @@ export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false }) {
     const k = Math.max(kMin, Math.min(kMax, Math.round(((lo + hi) / 2 - (n * u) / 2) / u)));
     return [cist(k * u), cist(k * u + n * u)];
   };
-  let ux = lepo(((v.xmax - v.xmin) * g) / w), uy = lepo(((v.ymax - v.ymin) * g) / h);
+  let ux = lepoX(((v.xmax - v.xmin) * g) / w), uy = lepo(((v.ymax - v.ymin) * g) / h);
   if (kvadratno) ux = uy = Math.max(ux, uy);
   for (let k = 0; k < 6; k++) {
     const mx = meje(v.xmin, v.xmax, nx, ux), my = meje(v.ymin, v.ymax, ny, uy);
     if (mx && my) return { ...v, xmin: mx[0], xmax: mx[1], ymin: my[0], ymax: my[1] };
-    if (!mx || kvadratno) ux = lepo(ux * 1.01);
+    if (!mx || kvadratno) ux = lepoX(ux * 1.01);
     if (!my || kvadratno) uy = lepo(uy * 1.01);
     if (kvadratno) ux = uy = Math.max(ux, uy);
   }

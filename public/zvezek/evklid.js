@@ -203,7 +203,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText }) {
   return r;
 }
 
-// --- kot z roko (j 2. 12. 2026: »vse naj bo kot napisano / narisano z roko v zvezek«) ---
+// --- pisava roke (j 2. 12. 2026: »vse naj bo kot napisano z roko v zvezek«; grafi in osi natančni, »le pisava ročna«) ---
 
 // Pisava roke (Caveat, OFL, paket @fontsource-variable/caveat, streže se pod /vendor/caveat/); manjkajoči znaki
 // (≈, ∈, π, ∅ …) iz pisave KaTeX.
@@ -231,51 +231,6 @@ export function naloziPisavoRoke() {
   })().catch(() => {
     pisavaRoke = null;
   }));
-}
-
-// Psevdonaključno seme iz id predmeta (vsak graf ima svojo, a ob vsakem odprtju isto »roko«).
-export function seme(id) {
-  let h = 2166136261;
-  for (const ch of String(id || "")) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return h >>> 0 || 1;
-}
-
-// Rahlo valovanje kot pri risanju z roko: slika se premakne za gladek šum (amplituda a in valovna dolžina L
-// v slikovnih točkah). Vodoravne črte valovijo gor in dol, navpične levo in desno, krivulja oboje; dvolinearno vzorčenje.
-// img: { width, height, data } (ImageData), vrne nov Uint8ClampedArray enake velikosti.
-export function roka(img, { a = 2, L = 160, seme: s0 = 1 } = {}) {
-  const { width: W, height: H, data } = img;
-  let s = s0 >>> 0 || 1;
-  const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const val = (n) => {
-    const f = [0, 1, 2].map(() => [rnd() * 2 * Math.PI, 0.7 + rnd() * 0.6]);
-    const k = (2 * Math.PI) / L;
-    const o = new Float32Array(n);
-    for (let i = 0; i < n; i++) o[i] = a * (0.65 * Math.sin(k * f[0][1] * i + f[0][0]) + 0.25 * Math.sin(2.7 * k * f[1][1] * i + f[1][0]) + 0.1 * Math.sin(6.1 * k * f[2][1] * i + f[2][0]));
-    return o;
-  };
-  const dx = val(H), dy = val(W);
-  const out = new Uint8ClampedArray(data.length);
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const sx = x + dx[y], sy = y + dy[x];
-      const x0 = Math.floor(sx), y0 = Math.floor(sy), fx = sx - x0, fy = sy - y0;
-      const i = (y * W + x) * 4;
-      // štiri sosednje točke (zunaj slike prozorno)
-      const v00 = x0 >= 0 && y0 >= 0 && x0 < W && y0 < H ? (y0 * W + x0) * 4 : -1;
-      const v10 = x0 + 1 >= 0 && y0 >= 0 && x0 + 1 < W && y0 < H ? (y0 * W + x0 + 1) * 4 : -1;
-      const v01 = x0 >= 0 && y0 + 1 >= 0 && x0 < W && y0 + 1 < H ? ((y0 + 1) * W + x0) * 4 : -1;
-      const v11 = x0 + 1 >= 0 && y0 + 1 >= 0 && x0 + 1 < W && y0 + 1 < H ? ((y0 + 1) * W + x0 + 1) * 4 : -1;
-      // barve, utežene s prosojnostjo (prozorne točke so (0,0,0,0): brez tega dobijo robovi črt temen rob)
-      const a00 = v00 < 0 ? 0 : data[v00 + 3] * (1 - fx) * (1 - fy), a10 = v10 < 0 ? 0 : data[v10 + 3] * fx * (1 - fy);
-      const a01 = v01 < 0 ? 0 : data[v01 + 3] * (1 - fx) * fy, a11 = v11 < 0 ? 0 : data[v11 + 3] * fx * fy;
-      const A = a00 + a10 + a01 + a11;
-      out[i + 3] = A;
-      if (A > 0)
-        for (let c = 0; c < 3; c++)
-          out[i + c] = ((a00 && data[v00 + c] * a00) + (a10 && data[v10 + c] * a10) + (a01 && data[v01 + c] * a01) + (a11 && data[v11 + c] * a11)) / A;
-    }
-  return out;
 }
 
 // Oznake osi grafa (pišemo jih sami z roko, kalkulator jih ne): vsak drugi kvadratek kara (mreza) oziroma
@@ -306,8 +261,9 @@ export function oznakeOsi(v, { w, h, mreza = 0 }) {
 }
 
 // Oznake osi s pisavo roke v kontekst grafa (koordinate predmeta, transformacija že nastavljena).
-function pisiOznake(g, v, p, mreza) {
+function pisiOznake(g, v, p, mreza, { stopinje = false } = {}) {
   const o = oznakeOsi(v, { w: p.w, h: p.h, mreza });
+  const fmtX = (n, d) => fmt(n, d) + (stopinje ? "°" : "");
   const fmt = (n, d) => n.toFixed(d).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−");
   g.save();
   g.fillStyle = OSI;
@@ -329,8 +285,11 @@ function pisiOznake(g, v, p, mreza) {
   const pod = ay + 20 > p.h - 2 ? ay - 7 : ay + 15;
   g.textAlign = "center";
   g.textBaseline = "middle";
+  // vsaka druga oznaka, če bi se sosednji dotikali (»−360°−270°«); črtice ostanejo na vseh
+  const sirX = Math.max(...o.x.map((t) => g.measureText(fmtX(t.v, o.dx)).width), 0);
+  const korakX = o.x.length > 1 && o.x[1].px - o.x[0].px < sirX + 6 ? 2 : 1;
   for (const t of o.x) {
-    pisi(fmt(t.v, o.dx), t.px, pod);
+    if (Math.round(t.v / (o.x[1]?.v - o.x[0]?.v || 1)) % korakX === 0) pisi(fmtX(t.v, o.dx), t.px, pod);
     if (o.ay != null) (g.beginPath(), g.moveTo(t.px, ay - 3.5), g.lineTo(t.px, ay + 3.5), g.stroke());
   }
   const levo = ax - 7 < 16;
@@ -347,9 +306,33 @@ function pisiOznake(g, v, p, mreza) {
   g.restore();
 }
 
+// Okno za kotne funkcije: x ∈ [−P, P], y iz vrednosti krivulj na tem intervalu (brez skokov tan: 5.–95. percentil),
+// z osjo x in 15 % prostora (prileganje kalkulatorja s podano osjo x ohrani razmerje osi in sin x stisne v črto).
+export function oknoPeriode(model, P) {
+  const ys = [0];
+  for (const o of model?.items || []) {
+    if (o.kind !== "y" || typeof o.fn !== "function") continue;
+    for (let i = 0; i <= 400; i++) {
+      let y;
+      try {
+        y = o.fn(-P + (2 * P * i) / 400);
+      } catch {
+        continue;
+      }
+      if (Number.isFinite(y)) ys.push(y);
+    }
+  }
+  ys.sort((a, b) => a - b);
+  const q = (t) => ys[Math.min(ys.length - 1, Math.max(0, Math.round(t * (ys.length - 1))))];
+  let [y0, y1] = ys.length > 40 ? [Math.min(0, q(0.05)), Math.max(0, q(0.95))] : [ys[0], ys[ys.length - 1]];
+  if (!(y1 > y0)) [y0, y1] = [y0 - 1, y1 + 1];
+  const rob = 0.15 * (y1 - y0);
+  return { xmin: -P, xmax: P, ymin: y0 - rob, ymax: y1 + rob };
+}
+
 let grafika = null;
 const naloziGrafiko = () =>
-  (grafika ||= Promise.all([import("../graph/plot.js"), import("../graph/model.js"), import("../graph/okno.js")]).catch((e) => {
+  (grafika ||= Promise.all([import("../graph/plot.js"), import("../graph/model.js"), import("../graph/okno.js"), import("../graph/sci-info.js")]).catch((e) => {
     grafika = null;
     throw e;
   }));
@@ -365,7 +348,7 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
     el.dataset.ok = "0";
     return r;
   }
-  const [[{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
+  const [[{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }, { periodOf }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
   const state = emptyState();
   state.items = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
@@ -383,7 +366,16 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
   try {
     const fmt = (v, d = 4) => String(Math.round(v * 10 ** d) / 10 ** d).replace(".", p.c !== 0 ? "," : ".").replace("-", "−");
     view = new GraphView(host, { getState: () => state, getModel: () => model, label, fmt, axisFmt: (v, dec) => v.toFixed(Math.max(0, dec)).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−") });
-    const fit = fitModelView(model, { W: p.w, H: p.h });
+    // kotne funkcije: os x čez dve periodi [−P, P] (kot podatki kalkulatorja), da je oblika krivulje prava
+    // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
+    const P = Math.max(0, ...r.graf.map((t) => {
+      try {
+        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: {} }) || 0;
+      } catch {
+        return 0;
+      }
+    }));
+    const fit = fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
     if (fit) {
       state.view = fit;
       state.settings.square = false;
@@ -392,7 +384,7 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
       if (v) state.view = v;
     }
     if (mreza > 0) {
-      state.view = oknoNaKaro(state.view, { w: p.w, h: p.h, g: mreza, kvadratno: !fit });
+      state.view = oknoNaKaro(state.view, { w: p.w, h: p.h, g: mreza, kvadratno: !fit, stopinje: P > 0 && p.k !== 1 });
       state.settings.square = false;
     }
     const cv = document.createElement("canvas");
@@ -403,16 +395,10 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
     g.setTransform(k, 0, 0, k, 0, 0);
     view.W = p.w;
     view.H = p.h;
+    // osi in krivulja natančno (j 2. 12. 2026: »naj bodo grafi bolj točno narisani«, »naj bodo osi tudi točne«,
+    // »le pisava ročna«): skozi prave točke kara; številke osi s pisavo roke na vrhu (rob papirja, krivulja jih ne prečka)
     view.render(g, p.w, p.h, { exporting: true });
-    pisiOznake(g, state.view, p, mreza);
-    // vse skupaj rahlo valovito, kot narisano z roko (≈ 0,8 točke strani, valovna dolžina ≈ 110 točk)
-    try {
-      const img = g.getImageData(0, 0, cv.width, cv.height);
-      img.data.set(roka(img, { a: 0.8 * k, L: 110 * k, seme: seme(p.id) }));
-      g.putImageData(img, 0, 0);
-    } catch {
-      // brez dostopa do slikovnih točk ostane raven graf
-    }
+    pisiOznake(g, state.view, p, mreza, { stopinje: P > 0 && p.k !== 1 });
     el.replaceChildren(cv);
     el.dataset.ok = "1";
   } finally {
