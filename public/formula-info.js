@@ -6,7 +6,7 @@ configureCard({ t, lang: currentLang, katex: () => window.katex });
 
 export { annotateTex, setFormulaSubject, withFormulaSubject, subjectWithGlossary, plainTex } from "./formula-data.js";
 
-// Kartice ne pokažemo pri testih (Preizkus znanja, tekmovanje), ker bi zveza izdala rešitev.
+// Kartice ne pokažemo pri testih (Test sklopa, tekmovanje), ker bi zveza izdala rešitev.
 const blocked = (el) => !!el.closest(".no-fx, button, .choice, label, input, textarea, .sym-key, [contenteditable]");
 const decode = (s) => decodeURIComponent(s.replace(/\./g, "%"));
 

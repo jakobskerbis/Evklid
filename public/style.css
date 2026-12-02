@@ -354,6 +354,10 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
   font-weight: 600; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); min-height: 44px;
 }
 .form input:focus, .form select:focus { border-color: var(--accent); outline: none; }
+/* Izbire in potrditvena polja nimajo roba, ki bi pokazal fokus: obroba ostane (»Za koga je profil?«, pregled 1. 12.). */
+.form input:is([type="radio"], [type="checkbox"]):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Brez min-height polj obrazca: obroba fokusa objame izbiro, ne visokega ozkega pravokotnika (cilj dotika je vrstica oznake). */
+.form input:is([type="radio"], [type="checkbox"]) { min-height: 0; }
 .form fieldset { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
 .form legend { font-weight: 800; font-size: 0.92rem; padding: 0 4px; }
 .form label.radio { flex-direction: row; align-items: center; font-weight: 600; gap: 10px; min-height: 36px; }
@@ -937,14 +941,15 @@ label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
 }
 
 /* Zgornja vrstica (j, 17. 11. 2026): Učna pot, Uči se, Inštruktor, Skeniraj, Kalkulator, Tekmovanja in Jaz z napisi;
-   ostali pogledi (data-pod-jaz v index.html) so na strani »Jaz«, ta zavihek je takrat izbran (app.js showView). */
+   pri cilju NPZ ali matura namesto Tekmovanj »NPZ«/»Matura« (UX-111, j 1. 12. 2026, app.js syncCompetitionTab).
+   Ostali pogledi (data-pod-jaz) so na strani »Jaz«, ta zavihek je takrat izbran (app.js showView). */
 .topbar .tabs .tab[data-pod-jaz] { display: none; }
 /* Zavihki ne gredo v vrstico (app.js), po korakih: ožji (.tabs-tight), brez imena ob logotipu (.tabs-nobrand),
    manj pogosti samo z ikono (.tabs-minor), vsi samo z ikono (.tabs-compact); izbrani vedno z napisom. */
 .topbar.tabs-tight .tabs { gap: 2px; }
 .topbar.tabs-tight .tab { padding: 9px 9px; gap: 6px; }
 .topbar.tabs-nobrand .brand-name { display: none; }
-.topbar.tabs-minor .tab:not(.active):not([data-view="path"], [data-view="uci"], [data-view="chat"], [data-view="competition"], [data-view="me"]) span { display: none; }
+.topbar.tabs-minor .tab:not(.active):not([data-view="path"], [data-view="uci"], [data-view="chat"], [data-view="competition"], [data-view="exams"], [data-view="me"]) span { display: none; }
 .topbar.tabs-compact .tab { padding: 9px 11px; }
 .topbar.tabs-compact .tab:not(.active) span { display: none; }
 /* Računalnik: vrstica zavihkov nikoli ne gre pod števce in profil (desno). Če zavihki tudi samo z ikonami

@@ -822,7 +822,10 @@ async function textbook(p, label) {
   await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
   await expectVisible(p, "#view-textbook .report-box .rep-err", "opozorilo, da je treba izbrati razlog");
   await click(p, "#view-textbook .report-box .rep-reasons button >> nth=1", { wait: 50 });
-  await click(p, "#view-textbook .report-box .rep-send", { wait: 400 });
+  await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
+  // Okvir izgine šele, ko strežnik prijavo sprejme (prijave.js onSend): čakamo na to, ne na stalnih 400 ms (CI #1243:
+  // na počasnem stroju je bil okvir po 400 ms še odprt, prijava pa je uspela).
+  await p.locator("#view-textbook .report-box").waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   if (await p.locator("#view-textbook .report-box").count()) throw new Error("prijava napake v lekciji se ni poslala");
   if (!(await p.locator("#tb-report").isDisabled())) throw new Error("gumb »Prijavi napako« po prijavi ni označen kot prijavljeno");
   // Lekcija po korakih (privzeto): Naprej do konca, enkrat Nazaj; »Preveri se« in »Razloži drugače«
@@ -875,6 +878,9 @@ async function textbook(p, label) {
   // Nazaj na seznam in iskanje.
   await p.locator("#tb-back").scrollIntoViewIfNeeded();
   await click(p, "#tb-back");
+  // Obvestilo »Hvala« po prijavi napake (3,5 s, app.js toast) je lahko na hitrem stroju še vidno: posnetek iskanja
+  // naj ga ne zajame (CI #1243, racunalnik-1). Tapi gredo skozenj (pointer-events: none).
+  await p.waitForFunction(() => { const t = document.querySelector("#toast"); return !t || t.hidden || !t.getClientRects().length; }, null, { timeout: 6000 }).catch(() => {});
   await p.fill("#tb-q", "ulom");
   await settle(p, 500);
   await screen(p, `ucbenik-iskanje-${label}`);
@@ -1586,7 +1592,9 @@ async function nastavitveTelefon(p) {
     const s = document.querySelector("#safety-card");
     const glave = [...v.querySelectorAll(".set-grp > summary")].filter((x) => x.getClientRects().length);
     return {
-      zasloni: v.scrollHeight / innerHeight,
+      // Merilo je zaslon pokončno (j 25. 11.: 8,9 → 3,1 zaslona na telefonu pokončno). Ležeče je zaslon 390 px nizek,
+      // zato se šteje v višinah pokončnega zaslona (daljša stranica), sicer bi isto besedilo štelo dvakrat več zaslonov.
+      zasloni: v.scrollHeight / Math.max(innerHeight, innerWidth),
       varnost: !!s && s.getClientRects().length > 0 && !s.closest("details") && !!s.textContent.trim(),
       glave: glave.length,
       nizke: glave.filter((x) => x.getBoundingClientRect().height < 44).length,
@@ -1977,11 +1985,12 @@ async function uciPhone(p) {
   await settle(p, 300);
   if (await p.locator(".uci-3d-full").count()) throw new Error("tipka Nazaj ne zapre 3D čez cel zaslon");
   if ((await currentView(p)) !== "view-3d") throw new Error(`po zaprtju 3D je odprt ${await currentView(p)}`);
-  // Zadnji zavihek: Laboratorij ostane izbran, ko se učenec vrne v »Uči se«.
+  // Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026, public/uci-se.js UCI_ODPRI_UCBENIK): ob vrnitvi se »Uči se«
+  // odpre na Učbeniku, ne na zadnjem zavihku (Laboratorij). Ko j ta dela odmrzne, spet view-lab.
   await click(p, '#view-uci [data-uci-tab="lab"]', { wait: 300 });
   await barTab(p, "path", { wait: 300 });
   await barTab(p, "uci", { wait: 300 });
-  if ((await currentView(p)) !== "view-lab") throw new Error(`»Uči se« ne odpre zadnjega zavihka (${await currentView(p)})`);
+  if ((await currentView(p)) !== "view-textbook") throw new Error(`»Uči se« se ne odpre na Učbeniku (${await currentView(p)})`);
   // Povezave iz lekcije (katalog): »Poglej v 3D« odpre pravi model čez cel zaslon (Nazaj in Esc sta preverjena zgoraj);
   // »Poskus v laboratoriju« odpre poskus, Nazaj vrne v lekcijo (ne na seznam poskusov). Klik prek DOM in dolgi roki:
   // lekcija s 3D modelom ga gradi na glavni niti in telefon brez grafične kartice med tem skoraj ne riše.

@@ -130,6 +130,43 @@ test("ležeč telefon 740 × 360: mehurček je jeziček ob robu in ne prekrije i
   });
 });
 
+// Preverba #1243 (1. 12.): umik z novega polja je drsel 0,18 s (transition) in med tem prekril prav polje, s katerega se
+// umika (ležeče jeziček čez iskanje v učbeniku, 3 od 10). Samodejni umik je zdaj takojšen: v nobenem okvirju ni vmesne lege.
+test("telefon 390 × 844: samodejni umik mehurčka je takojšen, brez drsenja čez polje", opts, async () => {
+  await withApp(async (base) => {
+    const { ctx, p, errors } = await phone(base, { width: 390, height: 844 });
+    await p.evaluate(() => window.evklid.showView("path"));
+    await p.waitForSelector("#chat-bubble:not([hidden]):not(.umaknjen)");
+    await p.waitForTimeout(900);
+    const lege = await p.evaluate(async () => {
+      const b = document.querySelector("#chat-bubble .cb-main");
+      const r = b.getBoundingClientRect();
+      // Novo polje točno na mestu mehurčka (kot vsebina, ki se izriše pozneje).
+      const box = document.createElement("div");
+      box.setAttribute("data-ne-prekrij", "");
+      box.style.cssText = `position:fixed;left:0;right:0;top:${r.top - 4}px;height:${r.height + 8}px`;
+      document.querySelector("main.view:not([hidden])").append(box);
+      const out = [];
+      const t0 = performance.now();
+      await new Promise((done) => {
+        const okvir = () => {
+          out.push(Math.round(b.getBoundingClientRect().top));
+          if (performance.now() - t0 < 900) requestAnimationFrame(okvir);
+          else done();
+        };
+        requestAnimationFrame(okvir);
+      });
+      box.remove();
+      return out;
+    });
+    const razlicne = [...new Set(lege)];
+    assert.ok(razlicne.length >= 2, `mehurček se je umaknil: ${JSON.stringify(razlicne)}`);
+    assert.equal(razlicne.length, 2, `brez vmesnih leg (samo staro in novo mesto): ${JSON.stringify(razlicne)}`);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+});
+
 test("iPad 820 × 1180: zadetki, ki pridejo pozneje (brez vnosa ali klika), ne ostanejo pod mehurčkom (dimni test 25. 11.)", opts, async () => {
   await withApp(async (base) => {
     const { ctx, p, errors } = await phone(base, { width: 1180, height: 820 });

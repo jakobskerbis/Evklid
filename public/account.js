@@ -588,12 +588,19 @@ const renderAuthMode = (mode) => {
   return r;
 };
 
+// Nov zaslon računa na vrh. Na telefonu in tablici drsi #view-auth sam (ne okno), zato oba (pilot 1. 12.).
+function naVrh() {
+  scrollTo(0, 0);
+  const v = $("#view-auth");
+  if (v) v.scrollTop = 0;
+}
+
 // Pristajalna stran ↔ prijava ↔ registracija, z zapisom v zgodovini (#prijava, #registracija), da Nazaj deluje.
 function goAuth(mode) {
   const hash = hashOf(mode);
   if (location.hash !== hash) history.pushState(null, "", hash || location.pathname + location.search);
   const shown = mode ? renderAuthMode(mode) : renderLanding();
-  scrollTo(0, 0);
+  naVrh();
   // Fokus na naslov novega zaslona (tipkovnica, bralnik zaslona); brez odpiranja tipkovnice na telefonu.
   Promise.resolve(shown).then(() => {
     const h = $("#view-auth h1");
@@ -721,6 +728,7 @@ function shell(inner) {
   document.body.classList.remove("land-mode");
   const name = document.querySelector(".topbar .brand-name")?.innerHTML || "";
   $("#view-auth").innerHTML = `<div class="auth-wrap"><div class="auth-brand"><span class="logo" aria-hidden="true">${icon("kristal")}</span><b class="brand-name">${name}</b><p>${esc(t("mob.tagline"))}</p></div><div class="auth-box">${inner}</div></div>`;
+  naVrh(); // vsak nov zaslon računa na vrhu (tudi prošnja staršem, potrditev po napaki obrazca)
 }
 
 // Po zavrnjeni registraciji zaradi starosti naprava 24 ur kaže stran s povezavo za starše.
@@ -966,6 +974,13 @@ function renderForgot() {
   });
 }
 
+// Kaj bo prevzem nepotrjenega računa izbrisal (AUDIT-135, j 1. 12. 2026 »Izbriši, a opozori«): ob odprtju povezave
+// vpraša strežnik ({ token, check: true }: samo z veljavnim žetonom, samo število profilov in da/ne za kodo). null, ko
+// se ne bo izbrisalo nič (potrjen račun, prazen račun) ali ko vprašanje ne uspe (takrat odloči strežnik kot doslej).
+const lossOf = (url, token) => api(url, { method: "POST", body: { token, check: true } }).then((r) => r.drop || null, () => null);
+const lossItems = (d) => [d.profiles ? t("reset.lossProfiles", { n: d.profiles }) : "", d.code ? t("reset.lossCode") : ""].filter(Boolean);
+const lossList = (d) => `<ul>${lossItems(d).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
 // Povezava za potrditev e-naslova, odprta brez seje tega računa (drug brskalnik, Safari po registraciji v aplikaciji):
 // strežnik ničesar ne spremeni, dokler lastnik ne vpiše gesla ali pove, da računa ni ustvaril (pregled #492 B).
 function renderVerifyLink(token) {
@@ -984,8 +999,16 @@ function renderVerifyLink(token) {
     <p class="verify-trouble"><button id="verify-trouble" class="ghost" type="button" aria-expanded="false" aria-controls="verify-trouble-box">${esc(t("verify.trouble"))}</button></p>
     <div class="card" id="verify-trouble-box" hidden>
       <p>Računa nisi ustvaril ti ali ne poznaš gesla? Račun zaščitimo: dosedanje geslo in prijave na vseh napravah ne bodo več veljale. Na e-naslov računa ti pošljemo povezavo za novo geslo.</p>
+      <div id="verify-loss" class="warn" role="status" hidden></div>
       <button id="verify-not-mine" class="danger" type="button">Računa nisem ustvaril jaz / ne poznam gesla</button>
     </div>`);
+  // AUDIT-135: kaj »Računa nisem ustvaril jaz« izbriše, je vidno pred gumbom in v potrditvi (»Prekliči« pusti vse).
+  const loss = lossOf("/api/auth/verify", token);
+  loss.then((d) => {
+    if (!d || !$("#verify-loss")) return;
+    $("#verify-loss").innerHTML = `<p>${esc(t("reset.lossNotMine"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))}</p>`;
+    $("#verify-loss").hidden = false;
+  });
   $("#verify-trouble").addEventListener("click", (e) => {
     const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
     e.currentTarget.setAttribute("aria-expanded", String(open));
@@ -1005,8 +1028,11 @@ function renderVerifyLink(token) {
     }
   });
   $("#verify-not-mine").addEventListener("click", async (e) => {
-    if (!confirm("Dosedanje geslo ne bo več veljalo in vse naprave (tudi otrokove) bodo odjavljene. Novo geslo nastaviš s povezavo, ki ti jo pošljemo po e-pošti. Nadaljujem?")) return;
-    e.target.disabled = true;
+    const btn = e.currentTarget;
+    const d = await loss;
+    const gone = d ? `\n\n${t("reset.lossNotMine")}\n${lossItems(d).map((x) => `– ${x}`).join("\n")}` : "";
+    if (!confirm(`Dosedanje geslo ne bo več veljalo in vse naprave (tudi otrokove) bodo odjavljene. Novo geslo nastaviš s povezavo, ki ti jo pošljemo po e-pošti.${gone}\n\nNadaljujem?`)) return;
+    btn.disabled = true;
     try {
       const r = await api("/api/auth/verify", { method: "POST", body: { token, not_mine: true } });
       forget();
@@ -1022,7 +1048,7 @@ function renderVerifyLink(token) {
           ${r.dev_reset_url ? `<p><a href="${esc(r.dev_reset_url)}">Nastavi novo geslo (razvoj)</a></p>` : ""}
         </div>`);
     } catch (err) {
-      e.target.disabled = false;
+      btn.disabled = false;
       showError($("#auth-form"), err);
     }
   });
@@ -1032,12 +1058,33 @@ function renderReset(token) {
   shell(`
     <h1>Novo geslo</h1>
     <form method="post" id="auth-form" class="card form">
+      <div id="reset-loss" class="warn" role="alert" hidden></div>
       <label>Novo geslo <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
       <p class="form-error" hidden></p>
       <button class="primary" type="submit">Shrani geslo</button>
+      <button id="reset-cancel" class="ghost" type="button" hidden>${esc(t("reset.cancel"))}</button>
     </form>`);
+  // AUDIT-135: na nepotrjenem računu novo geslo izbriše profile in shranjeno kodo (#747, #819). Zaslon to pove pred
+  // shranjevanjem; gumb se glasi »Izbriši in shrani geslo«, »Prekliči« vodi na prijavo in ne spremeni ničesar.
+  let warned = false;
+  const loss = lossOf("/api/auth/reset", token);
+  const warn = (d) => {
+    const box = $("#reset-loss");
+    if (!d || !box || warned) return;
+    warned = true;
+    box.innerHTML = `<p><b>${esc(t("reset.lossTitle"))}</b></p><p>${esc(t("reset.lossSave"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))} ${esc(t("reset.lossKeep"))}</p>`;
+    box.hidden = false;
+    $('#auth-form button[type="submit"]').textContent = t("reset.saveDelete");
+    $('#auth-form button[type="submit"]').className = "danger";
+    $("#reset-cancel").hidden = false;
+  };
+  loss.then(warn);
+  $("#reset-cancel").addEventListener("click", () => goAuth("login"));
   $("#auth-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    // Oddaja pred odgovorom strežnika: najprej opozorilo, shrani šele naslednji klik.
+    const d = await loss;
+    if (d && !warned) return warn(d);
     try {
       await api("/api/auth/reset", { method: "POST", body: { token, password: e.target.password.value } });
       toast("Geslo je spremenjeno ✓");
@@ -1360,6 +1407,13 @@ async function renderAddChild() {
     <p class="auth-links"><a href="#" id="add-child-logout">Odjava</a></p>`);
   $("#add-child-logout").addEventListener("click", (e) => (e.preventDefault(), logout()));
   bindChildForm(continueFlow);
+  // Nov zaslon se odpre na vrhu, ne na višini oddanega obrazca za registracijo (pilot 1. 12.: viden je bil šele izbor
+  // šole in soglasje starša). Fokus na prvo obvezno izbiro »Za koga je profil?« (bralnik zaslona prebere vprašanje);
+  // brez nje (mladoletni imetnik) na naslov. preventScroll: polje za ime bi na telefonu odprlo tipkovnico (na vrh: shell).
+  const izbira = $('#child-form input[name="whose"]');
+  const naslov = $("#view-auth h1");
+  if (!izbira && naslov) naslov.tabIndex = -1;
+  (izbira || naslov)?.focus({ preventScroll: true });
 }
 
 // ---------- zavihek Račun ----------

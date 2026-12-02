@@ -12,13 +12,13 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
 import { nastaviNogo } from "./noga.js";
 import { initObrat } from "./obrat.js";
-import { initOkna, isFloating, openWindow, closeWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
+import { initOkna, isFloating, openWindow, closeWindow, closeTopWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
 import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profile-menu.js";
 import { initQuickStart, closeQuickStart } from "./quick-start.js";
 import { openPrintable, stopReading } from "./gradiva.js";
@@ -72,7 +72,7 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/pot-takoj.js)
@@ -205,6 +205,17 @@ const calcTool = calcCall("calcTool");
 const prefetchNext = () => calcMod.load().then((m) => m.prefetchNext()).catch(() => {});
 const calcBack = (o) => calcMod.now()?.calcBack(o) ?? false;
 const closeCalcOverlay = (o) => calcMod.now()?.closeCalcOverlay(o);
+// Zvezek (public/zvezek/, server/zvezek.js): samo za račune, ki jim ga strežnik odpre (/api/account/status zvezek);
+// drugim ni vstopa pod Jaz in modul se nikoli ne naloži. Pogled je čez cel zaslon (brez spodnje vrstice).
+const zvezekOn = () => accountStatus()?.zvezek === true;
+const zvezekMod = lenModul("./zvezek/zvezek.js");
+const showZvezek = () => {
+  if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
+  return zvezekMod.load().then(
+    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml }),
+    () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
+  );
+};
 // Stran Urnik (public/schedule.js); kartica na Učni poti je v urnik-kartica.js.
 const urnikMod = lenModul("./schedule.js");
 const showSchedule = () => {
@@ -252,6 +263,36 @@ const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
+// UX-118): dokler prvi preizkus ni oddan. Trening ostane dosegljiv, a z obrobljenim gumbom (#view-path.pilot-prvi,
+// feedback.css). Stanje pilota pride šele po prvem izrisu (pilot-naloge.js loadPilot → pilotCard(q)); do takrat velja
+// zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
+// kartica ob odprtju ne skoči in ne utripne pod posnetkom zadnjega zaslona. q: { i, n } (začet), {} (ni začet) ali null.
+// Id ni #pilot-card: tega ima skrbnikova kartica merjenja v Računu (racun.js), ki je v DOM pred Učno potjo; pilotCard bi
+// jo izpraznil in skril (#pilot-out, test/pilot-tabele.test.js).
+const PILOT_KARTICA = "evklid.offline.pilot";
+let pilotQ = null;
+try {
+  pilotQ = JSON.parse(localStorageGet(PILOT_KARTICA) || "null");
+} catch {}
+function pilotCard(q) {
+  const sid = state.student?.id;
+  if (q !== undefined) {
+    if (q) pilotQ = { ...q, s: sid };
+    else if (pilotQ?.s === sid) pilotQ = null; // zapis drugega profila na napravi ostane
+    if (pilotQ) localStorageSet(PILOT_KARTICA, JSON.stringify(pilotQ));
+    else localStorageRemove(PILOT_KARTICA);
+  }
+  const on = !!pilotQ && sid != null && pilotQ.s === sid;
+  const el = $("#pot-preizkus");
+  if (!el) return;
+  el.hidden = !on;
+  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
+  $("#view-path").classList.toggle("pilot-prvi", on);
+}
+document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
+  if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
+});
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
 const openMod = lenModul("./odpri.js", (m) => openDeps && m.initOpen(openDeps));
 let openDeps = null;
@@ -734,6 +775,7 @@ function showView(name) {
     state.ucniKontekst = null; // posnetek poskusa ali modela velja le za vprašanje, zaradi katerega je klepet odprt
   }
   if (name === "games" && state.student && !gamesOn(state.student.settings)) name = "me"; // »Skrij igre«
+  if (name === "zvezek" && !zvezekOn()) name = "me"; // Zvezek samo, ko ga strežnik odpre (server/zvezek.js)
   // »Moji zapiski« so del pogleda Kartice (nazaj po vaji iz testa, public/zapiski/vaja.js).
   const notes = name === "zapiski";
   if (notes) name = "cards";
@@ -793,6 +835,7 @@ function showView(name) {
   syncMeBack(name);
   if (away("scan")) leaveScan(), scanFromChat(false);
   if (away("games")) leaveGames();
+  if (away("zvezek")) zvezekMod.now()?.leaveZvezek(); // shrani neshranjene strani, vrne spodnjo vrstico
   if (away("corner")) closeBoard();
   hideKeyboard(); // odhod z zaslona: Evklidova tipkovnica se zapre (public/tipkovnica.js)
   closeCalcOverlay();
@@ -855,7 +898,7 @@ function finishStart(mark = null) {
 // Po clearPrivate (odjava, 401) in med zaklepom do naslednje izbire profila (znova) brez zapisa (pregled #560 A2, A3).
 const shotClosed = () => ZACETEK?.lahkoShrani?.() === false;
 function rememberScreen() {
-  if (!ZACETEK || shotClosed() || !state.student || ["onboard", "auth", "account"].includes(currentView) || document.body.classList.contains("auth-mode")) return;
+  if (!ZACETEK || shotClosed() || !state.student || ["onboard", "auth", "account", "zvezek"].includes(currentView) || document.body.classList.contains("auth-mode")) return;
   const rec = { v: currentView, t: Date.now(), s: state.student.id };
   if (currentView === "uci" && uciTab() === "textbook" && openLessonId()) rec.l = openLessonId();
   if (currentView === "topic" && state.topicFx && state.topic?.id) rec.p = state.topic.id;
@@ -874,12 +917,17 @@ function shotMeta() {
 // Tudi ne ob oknu zaklepa (423) ali ko na napravi ni več izbran ta profil.
 const shotAllowed = () =>
   !shotClosed() && !document.getElementById("lock-overlay") && !!state.student && localStorageGet("studentId") === String(state.student.id) && !startHold && !startShot();
+// Med zamrznitvijo Laboratorija in 3D sveta se »Uči se« ob odprtju pokaže na Učbeniku (uci-se.js UCI_ODPRI_UCBENIK):
+// posnetek drugega zavihka bi ob zagonu za trenutek pokazal ta zavihek, nato bi preskočil na Učbenik. Zato posnetka ni
+// (ob odprtju okostje); zadnji zaslon (v: "uci") ostane.
+const shotWrongTab = () => UCI_ODPRI_UCBENIK && currentView === "uci" && uciTab() !== "textbook";
 function saveSnapshot() {
   if (shotClosed()) return;
   const rec = rememberScreen();
   if (!ZACETEK?.POSNETEK || !shotAllowed()) return;
+  if (shotWrongTab()) return localStorageRemove(ZACETEK.POSNETEK);
   if (shotMod) shotMod.shrani(ZACETEK.POSNETEK, rec, shotMeta());
-  else loadShot().then((m) => m && shotAllowed() && m.shrani(ZACETEK.POSNETEK, rememberScreen(), shotMeta()));
+  else loadShot().then((m) => m && shotAllowed() && (shotWrongTab() ? localStorageRemove(ZACETEK.POSNETEK) : m.shrani(ZACETEK.POSNETEK, rememberScreen(), shotMeta())));
 }
 function dropOtherShot(id) {
   if (!ZACETEK?.POSNETEK) return;
@@ -986,6 +1034,7 @@ function initView(name, notes = false) {
     else showFlashcards();
   }
   if (name === "graph") showGraph();
+  if (name === "zvezek") showZvezek();
 }
 // ---------- spodnja vrstica se pri branju umakne (telefon, tablica na dotik; touch.css) ----------
 // Kje se umakne, določa touch.css (vrstica je takrat position: fixed in skrita pod robom). Poteg navzdol (drsenje
@@ -1093,7 +1142,18 @@ $("#chat-return").addEventListener("click", () => chatReturnBack({ okno: true })
 $("#chat-back").addEventListener("click", () => chatReturnBack() || showView(!["chat", "onboard", "auth"].includes(prevView) && !isFloating(prevView) ? prevView : "path"));
 
 // Zavihek pogleda v premičnem oknu okno le prinese v ospredje (branje, vnos in drsenje v njem ostanejo).
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => (isFloating(t.dataset.view) ? focusWindow(t.dataset.view) : showView(t.dataset.view))));
+// »Uči se« kot celota (gumb zgoraj ali spodaj, vrstica v Vodiču po aplikaciji, zavihek, povlečen v okno) iz drugega
+// pogleda: med zamrznitvijo Učbenik (uci-se.js odpriUci, j 1. 12. 2026). Poti z določenim zavihkom tega ne kličejo.
+function uciKotCelota(view) {
+  if (view === "uci" && currentView !== "uci" && !isFloating("uci")) odpriUci();
+}
+document.querySelectorAll(".tab").forEach((t) =>
+  t.addEventListener("click", () => {
+    if (isFloating(t.dataset.view)) return focusWindow(t.dataset.view);
+    uciKotCelota(t.dataset.view);
+    showView(t.dataset.view);
+  }),
+);
 
 // Tipka Nazaj (Android, aplikacija na začetnem zaslonu, APK, brskalnik) gre po plasteh (j 2026-11-10):
 // okno ali tipkovnica → podstran (lekcija, poskus, igra) → seznam → … → Učna pot; na Učni poti sta za izhod
@@ -1105,7 +1165,7 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 // APK (mobile/src/app/web.tsx) gre nazaj po isti zgodovini (goBack), zato tam ni treba ničesar spreminjati.
 let currentView = "path";
 let prevView = "path"; // za gumb Nazaj v glavi klepeta (telefon)
-const BACK_ORIGIN = ["schedule", "exams", "competition", "scan"]; // »←« na teh podstraneh: meBackTarget (skener se odpre tudi z Učne poti)
+const BACK_ORIGIN = ["schedule", "exams", "competition", "scan", "pilot"]; // »←« na teh podstraneh: meBackTarget (skener in pilot (kartica preizkusa) se odpreta tudi z Učne poti)
 const meBackFrom = {};
 let fromBack = false;
 let skipPop = 0;
@@ -1217,6 +1277,14 @@ function backStep(wasOverlay) {
     leaveUci();
     return true;
   }
+  // Premično okno ali spodnji list (public/okna.js, npr. klepet iz mehurčka): nad pogledom, pod plastmi zgoraj. Prej ga
+  // Nazaj ni zaprl (Esc iz closeByEsc ne pride do okna): na Učni poti se je pokazalo »Še enkrat pritisni Nazaj« (UX-123).
+  // Seznam pogovorov (☰) v listu klepeta je nad klepetom, zato gre prej.
+  if (isFloating("chat") && $(".sidebar").classList.contains("open") && $("#toggle-sidebar").offsetParent) {
+    setSidebar(false);
+    return true;
+  }
+  if (closeTopWindow({ naPoti: currentView === "path" })) return true;
   if (wasOverlay && currentView === "path") return true;
   if ($("#tour") && !$("#tour").hidden) {
     startTour.end?.(); // Nazaj zapre vodič (kot Esc ali »Preskoči«)
@@ -1287,9 +1355,12 @@ window.addEventListener("popstate", () => {
 });
 
 // Glavni zavihki zgornje vrstice na računalniku; vse ostalo s strani »Jaz« je pod zavihkom »Jaz« (index.html data-pod-jaz).
-const TOP_MAIN = ["path", "uci", "chat", "scan", "graph", "competition"];
-const podJazZgoraj = (name) => name !== "me" && !TOP_MAIN.includes(name) && (meView(name) || name === "exams");
-const ME_VIEWS = ["me", "progress", "league", "settings", "account", "feedback", "graph", "games", "corner", "schedule", "zbirke", "scan", "pilot"];
+// Šesto mesto sledi cilju kot četrto na telefonu (UX-111, j 1. 12. 2026): pri cilju NPZ ali matura »NPZ«/»Matura«,
+// Tekmovanja so takrat pod Jaz; sicer Tekmovanja zgoraj, NPZ in matura pod Jaz.
+const TOP_MAIN = ["path", "uci", "chat", "scan", "graph"];
+const topPrep = () => (tabbarFourth() === "exams" ? "exams" : "competition");
+const podJazZgoraj = (name) => name !== "me" && !TOP_MAIN.includes(name) && name !== topPrep() && (meView(name) || name === "exams");
+const ME_VIEWS = ["me", "progress", "league", "settings", "account", "feedback", "graph", "games", "corner", "schedule", "zbirke", "scan", "pilot", "zvezek"];
 // Četrto mesto spodnje vrstice: Laboratorij ali »NPZ in matura« (ko je cilj NPZ/matura); kar ni tam, je pod »Jaz«.
 const meView = (name) => ME_VIEWS.includes(name) || (!!name && offTabbarViews().includes(name));
 // Zbirke in nagradna pot: odpre pogled, po želji s predmetom v pogledu »preglej« (from = pogled za Nazaj).
@@ -1320,6 +1391,7 @@ function renderMe() {
   $("#me-streak").textContent = $("#xp-streak").textContent;
   $("#me-account").hidden = $("#account-tab").hidden;
   $("#me-feedback").hidden = $("#feedback-tab").hidden;
+  $("#me-zvezek").hidden = !zvezekOn();
   loadMeOverview();
 }
 // Pregled na strani Jaz (j, 4. 11. 2026: prazen spodnji del strani naj bo izkoriščen): koledar aktivnosti,
@@ -2092,6 +2164,7 @@ $("#messages").addEventListener("scroll", dopolniKmalu, { passive: true });
 const setSidebar = (open) => {
   $(".sidebar").classList.toggle("open", open);
   $("#toggle-sidebar").setAttribute("aria-expanded", String(open));
+  syncTabbarH(); // odprt seznam je pregledni zaslon: vrstica je v postavitvi (touch.css, j 2026-12-01)
   if (open) prefetchConversations();
 };
 // Viden seznam pogovorov: zadnji pogovori vnaprej, dotik vrstice začne prenos ob pointerdown.
@@ -2974,7 +3047,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
 // Samodejna posodobitev (docs/posodobitve.md): ko strežnik teče z novejšo različico, se stran
 // tiho osveži, a samo, ko to učenca ne zmoti: ob vrnitvi v aplikacijo (vsaj 1 minuto v ozadju)
-// ali po 10 minutah brez dotika, nikoli med tekmovanjem ali z napisanim, a neposlanim besedilom.
+// ali po 10 minutah brez dotika, nikoli med tekmovanjem, pisanjem pole na čas ali z napisanim, a neposlanim besedilom.
 // Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/vstopna-stran.js), ne s
 // strežnika ob zagonu – stran je lahko prišla iz predpomnilnika, strežnik pa že teče z novo (PR #481, pregled 1).
 // Brez oznake (stara stran) kot prej: različica strežnika ob zagonu.
@@ -3008,8 +3081,19 @@ function dropStaleCopies(v) {
 // once: osveži samo, če ta zavihek za to različico še ni bil osvežen (brez zanke osveževanja). Oznaka se zapiše
 // šele tik pred osvežitvijo, ko so tekmovanje in neposlano besedilo že preverjeni (pregled B2 P2-1).
 const RELOADED = "evklid.osvezeno";
+// Pola na čas v fazi pisanja (public/our-paper.js) je delo kot tekmovanje: osvežitev bi jo zaprla, ura pa teče (AUDIT-139).
+const simWriting = () => ourMod.now()?.simWriting?.() || false;
+// Oznaka pole na čas, ki je bila odprta ob osvežitvi (isti ključ kot SIM_OPEN v public/vadnica.js): samo z njo se ob
+// zagonu vadnica naloži za obnovo pole.
+const simMarked = () => {
+  try {
+    return !!sessionStorage.getItem("evklid.pola-na-cas");
+  } catch {
+    return false;
+  }
+};
 async function reloadIfNewer(once = false) {
-  const busy = () => state.contestTimer || unsentText();
+  const busy = () => state.contestTimer || unsentText() || simWriting();
   if (!appVersion || busy()) return;
   const shot = shotMod ? null : loadShot(); // vzporedno s klicem različice (posnetek ob pagehide)
   const v = await serverVersion();
@@ -3936,6 +4020,7 @@ async function loadPath(key = state.pathKey) {
     uni ? loadPrograms(api) : null,
     pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list)),
   ]);
+  pilotCard(); // član pilota: kartica preizkusa znanja nad treningom, v istem izrisu (zgoraj)
   const content = $("#path-content");
   const pathName = (x) => escapeHtml(x.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""));
   const opt = (x) => `<option value="${x.key}" ${x.key === p.key ? "selected" : ""}>${pathName(x)}${uni && x.key === p.defaultKey ? t("path.mySubject") : ""}</option>`;
@@ -4111,17 +4196,32 @@ function syncCompetitionTab() {
   m.hidden = !fourth || (!exams && noComp);
   m.dataset.view = exams ? "exams" : "competition";
   const ms = m.querySelector("span");
-  // Na ozki spodnji vrstici kratko: »NPZ« v OŠ, »Matura« v SŠ (zgoraj »NPZ in matura«).
+  // Kratko: »NPZ« v OŠ, »Matura« v SŠ (spodnja vrstica in zgoraj pri cilju; naslov pogleda »NPZ in matura«).
   const short = jeOs(state.student?.settings) ? "goal.npz" : "goal.matura";
+  // Računalnik (UX-111, j 1. 12. 2026): zgoraj je isti od obeh kot na četrtem mestu telefona, drugi je pod Jaz
+  // (data-pod-jaz). Viden vzame mesto prvega od obeh, zato shranjeni red zavihkov (evklid.vrsta.tabs) mesto obdrži.
+  const ct = $("#competition-tab");
+  const et = $("#exams-tab");
+  ct.toggleAttribute("data-pod-jaz", exams);
+  et.toggleAttribute("data-pod-jaz", !exams);
+  const [gor, dol] = exams ? [et, ct] : [ct, et];
+  if (dol.compareDocumentPosition(gor) & Node.DOCUMENT_POSITION_FOLLOWING) {
+    const mesto = document.createComment("");
+    gor.replaceWith(mesto);
+    dol.replaceWith(gor);
+    mesto.replaceWith(dol);
+  }
+  const es = et.querySelector("span");
+  es.dataset.i18n = exams ? short : "nav.examsSi";
+  es.textContent = t(es.dataset.i18n);
   const mKey = exams ? short : regionalExams() ? "nav.exams" : "nav.competitionShort"; // »Contests«: cela beseda v 360 px
   ms.dataset.i18n = mKey;
   ms.textContent = t(mKey);
   m.querySelector("i, svg").outerHTML = icon(exams || regionalExams() ? "clipboard-check" : "medal");
   m.classList.toggle("active", currentView === m.dataset.view);
-  // Ko je NPZ/matura na četrtem mestu spodnje vrstice, vrstice pod Jaz na telefonu ni (touch.css .v-vrstici);
-  // na računalniku je »NPZ in matura« samo pod Jaz (zgornja vrstica, j 17. 11. 2026), zato tam ostane.
-  $("#me-exams").hidden = !siExams();
-  $("#me-exams").classList.toggle("v-vrstici", !!exams);
+  // Ko je NPZ/matura na četrtem mestu spodnje vrstice (in od UX-111 tudi zgoraj na računalniku), vrstice pod Jaz ni;
+  // takrat so pod Jaz Tekmovanja.
+  $("#me-exams").hidden = !siExams() || exams;
   $("#me-competition").hidden = noComp || !exams; // Tekmovanja so pod Jaz le, ko je na četrtem mestu NPZ ali matura
   // Regijski sistemi: isti vnos pod Jaz je »Izpiti« (pogled competition naloži loadExams).
   const mc = $("#me-competition");
@@ -4310,7 +4410,9 @@ $("#guide-open").addEventListener("click", (e) => {
 });
 $("#guide-list").addEventListener("click", (e) => {
   const row = e.target.closest("[data-guide-view]");
-  if (row?.dataset.guideView) showView(row.dataset.guideView);
+  if (!row?.dataset.guideView) return;
+  uciKotCelota(row.dataset.guideView);
+  showView(row.dataset.guideView);
 });
 
 // ---------- kalkulatorji (public/graph/): znanstveni, grafični, pretvornik enot ----------
@@ -4468,6 +4570,7 @@ initOkna({
   leaveMain: (name) =>
     showView(["path", "uci", "chat", "graph", "progress", "schedule", "settings"].find((v) => v !== name && !isFloating(v)) || "me"),
   mainView: () => currentView,
+  fromTab: uciKotCelota, // zavihek iz zgornje vrstice, povlečen v novo okno
   onResize: (name) => name === "graph" && calcTool(calcMode).then((tool) => tool.resize?.()),
   chatInfo: () => {
     // Z neizrisanimi starejšimi sporočili (dopolniZgodovino): ključ se ob drsenju navzgor ne spremeni.
@@ -4480,6 +4583,10 @@ initOkna({
     };
   },
   toast: (m) => toast(m, "check"),
+  onOverlay: (open) => (open ? overlayOpened() : overlayClosed()), // na Učni poti Nazaj zapre okno, ne aplikacije (UX-123)
+  // »Ponastavi postavitev« vrne zavihke v red iz index.html, kjer so Tekmovanja pred Jaz: pri cilju NPZ ali matura
+  // gre tja spet zavihek Matura (UX-111).
+  afterReset: syncCompetitionTab,
 });
 
 // Ločnice med deli strani (public/razdelilnik.js, docs/oblikovanje.md »Spreminjanje velikosti delov«):
@@ -4575,6 +4682,7 @@ initPilot({
   refreshXp,
   getStudent: () => state.student,
   showView,
+  pilotCard,
   hasExams: () => siExams(),
   startScan: (cond) => {
     startPilotScan(pilotMod.now().scanTask(cond));
@@ -4797,6 +4905,8 @@ initFormulaInfo({ opened: overlayOpened, closed: overlayClosed });
       } finally {
         brezStetja = false;
       }
+      // Pola na čas, odprta ob osvežitvi strani, se odpre znova na istem mestu (public/vadnica.js, AUDIT-139).
+      if (simMarked()) vad("restoreSim")().catch(() => {});
     }
     first = false;
   };
