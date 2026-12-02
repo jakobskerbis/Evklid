@@ -476,14 +476,16 @@ async function quizHelp(phase, help) {
 }
 
 async function startQuiz(phase) {
+  const id = D.getStudent().id; // profil, ki je preizkus začel (med zahtevo se lahko zamenja)
   try {
-    const r = await D.api(`/api/students/${D.getStudent().id}/pilot/quiz`, { method: "POST", body: { phase } });
+    const r = await D.api(`/api/students/${id}/pilot/quiz`, { method: "POST", body: { phase } });
+    if (D.getStudent()?.id !== id) return;
     quiz = r.run?.done ? null : { phase, data: r.run };
     // Začet prvi preizkus zapiše uvodno obvestilo kot videno (j 2. 12. 2026): kartica na Učni poti ga vodi do konca,
     // obvestilo ob vsakem odprtju bi bilo odveč. Enako kot »Pozneje« (closeNotice), tudi če zapis ne uspe takoj.
     if (phase === "pre" && st?.intro) {
       st.intro = false;
-      D.api(`/api/students/${D.getStudent().id}/pilot/seen`, { method: "POST", body: { what: "intro" } }).catch(() => {});
+      D.api(`/api/students/${id}/pilot/seen`, { method: "POST", body: { what: "intro" } }).catch(() => {});
     }
   } catch (e) {
     if (e?.body?.unavailable && st) {
