@@ -160,12 +160,15 @@ test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => 
   // brez napak plavajoče vejice: meje so točni večkratniki enote
   const d = oknoNaKaro({ xmin: 0.1, xmax: 1.7, ymin: 0, ymax: 1 }, { w: 360, h: 260, g: 20 });
   assert.ok(String(d.xmin).length <= 4 && String(d.xmax).length <= 4, `${d.xmin} ${d.xmax}`);
+  // poravnava ne poveča enote po nepotrebnem: [0,3; 17,5] × [0,3; 12,5] ostane 1 na kvadratek
+  assert.deepEqual(oknoNaKaro({ xmin: 0.3, xmax: 17.5, ymin: 0.3, ymax: 12.5 }, { w: 360, h: 260, g: 20 }), { xmin: 0, xmax: 18, ymin: 0, ymax: 13 });
   // okno vedno vsebuje celo prileganje (tudi ko je enota že lepa in poravnava zamakne okno)
   for (const f of [
     { xmin: -0.5, xmax: 17.5, ymin: -0.5, ymax: 12.5 },
     { xmin: -2.3, xmax: 6.7, ymin: -3, ymax: 9 },
     { xmin: 0.3, xmax: 0.9, ymin: -0.02, ymax: 0.05 },
     { xmin: -1000, xmax: 2000, ymin: -7, ymax: -2 },
+    { xmin: 0.3, xmax: 17.5, ymin: 0.3, ymax: 12.5 },
   ])
     for (const kvadratno of [false, true]) {
       const o = oknoNaKaro(f, { w: 360, h: 260, g: 20, kvadratno });

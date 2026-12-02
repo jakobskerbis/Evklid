@@ -126,10 +126,13 @@ export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false }) {
   const nx = w / g, ny = h / g;
   // brez napak plavajoče vejice (0,1 · 3 = 0,30000000000000004)
   const cist = (a) => Number(a.toPrecision(12));
-  // spodnja meja navzdol na večkratnik enote; če zgornja zato ne seže do konca prileganja, večja lepa enota
+  // spodnja meja: večkratnik enote, pri katerem okno zajame celo prileganje [lo, hi], najbližje sredinski postavitvi;
+  // če takega ni, večja lepa enota
   const meje = (lo, hi, n, u) => {
-    const a = cist(Math.floor(((lo + hi) / 2 - (n * u) / 2) / u + 1e-9) * u);
-    return a + n * u >= hi - 1e-9 * u ? [a, cist(a + n * u)] : null;
+    const kMin = Math.ceil((hi - n * u) / u - 1e-9), kMax = Math.floor(lo / u + 1e-9);
+    if (kMin > kMax) return null;
+    const k = Math.max(kMin, Math.min(kMax, Math.round(((lo + hi) / 2 - (n * u) / 2) / u)));
+    return [cist(k * u), cist(k * u + n * u)];
   };
   let ux = lepo(((v.xmax - v.xmin) * g) / w), uy = lepo(((v.ymax - v.ymin) * g) / h);
   if (kvadratno) ux = uy = Math.max(ux, uy);
