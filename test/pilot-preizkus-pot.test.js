@@ -222,7 +222,7 @@ test("844 × 390 (ležeč telefon): po »Začni preizkus« v obvestilu je gumb s
   }
 });
 
-test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez začet preizkus in ne izbriše vpisa; gumb pravi »Nadaljuj«", opts, async () => {
+test("390 × 844: začetek preizkusa s kartice zapiše uvodno obvestilo kot videno (j 2. 12.); po osvežitvi ga ni, kartica pravi »Nadaljuj«, vpis ostane", opts, async () => {
   const { ctx, p, errors, seen } = await clan({ width: 390, height: 844 });
   const naloga = (n) => p.waitForFunction((n) => document.querySelector("#pn-quiz .pn-quiz-task p")?.textContent === `Naloga ${n} od 12`, n);
   try {
@@ -237,13 +237,15 @@ test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez z
       await p.locator('#pn-quiz [data-pn="quiz-skip"]').click();
     }
     await naloga(3);
+    // Dotik ob listu ni zapisal ničesar, začetek preizkusa pa obvestilo zapiše kot videno (j 2. 12. 2026).
+    for (let i = 0; i < 30 && !seen.length; i++) await p.waitForTimeout(100);
+    assert.deepEqual(seen.map((x) => JSON.parse(x)), [{ what: "intro" }], "začetek preizkusa zapiše uvodno obvestilo kot videno");
 
-    // Osvežitev brez dotika: obvestilo pride spet, gumb pa je kot na kartici.
+    // Osvežitev brez dotika: obvestila ni več, kartica na Učni poti pravi »Nadaljuj«.
     await odpri(p, true);
-    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
-    assert.equal((await p.locator('#pilot-notice [data-pn-notice="go"]').textContent()).trim(), "Nadaljuj preizkus · 3 od 12");
-    await p.evaluate(() => history.back());
-    await p.waitForFunction(() => !document.querySelector("dialog#pilot-notice[open]"));
+    await p.waitForTimeout(3000);
+    assert.equal(await p.locator("dialog#pilot-notice[open]").count(), 0, "obvestilo po začetku preizkusa ne pride več");
+    assert.equal((await kartica(p)).gumb, "Nadaljuj preizkus · 3 od 12");
 
     // Osvežitev in takoj »Nadaljuj« na kartici, vpis v polje: obvestilo se ne odpre čez nalogo.
     await odpri(p, true);
@@ -259,7 +261,7 @@ test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez z
     await p.waitForFunction(() => !document.querySelector("#view-path").hidden);
     await p.waitForTimeout(1500);
     assert.equal(await p.locator("dialog#pilot-notice[open]").count(), 0);
-    assert.deepEqual(seen, [], "nič ni zapisano kot »videno«");
+    assert.equal(seen.length, 1, "nič drugega ni zapisano kot »videno«");
     assert.deepEqual(errors, []);
   } finally {
     await ctx.close();
