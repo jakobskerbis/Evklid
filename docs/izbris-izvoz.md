@@ -83,6 +83,10 @@ Test preveri, da poraba kredita, garancija in strani zapiskov ostanejo računu i
 
 ## Izvoz (`POST /api/account/export`)
 
+Zvezek (`zvezki`, `zvezek_strani`, server/zvezek.js): obe tabeli imata `student_id … ON DELETE CASCADE`, zato ju izbris
+profila in računa pobriše; izvoz ju zajame samodejno (`exportOtherTables`), šifrirano odšifrira (poteze strani kot JSON).
+Test: `test/zvezek-streznik.test.js` in splošni `test/izbris-vse.test.js`.
+
 Za vsako tabelo z vrsticami računa ali profila je vsaj ena njena vrednost v izvozu; e-naslov, imena profilov, besedilo
 pogovora in urnik so v njem. Namenoma ni v izvozu (varnost): seje, gesla profilov, odklepi naprav, povezave za plačilo,
 kode za prevzem in potrditve skrbnika. Gesla in žetoni niso v izvozu (test to preveri). Tudi zgoščena koda vabila v

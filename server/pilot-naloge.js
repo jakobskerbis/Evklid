@@ -4,8 +4,10 @@
 // 4. kratka anketa po enem tednu, 5. preizkus znanja na začetku in čez 14 dni (server/pilot-ucinek.js). Nagrada: značka »Pilot« (zbirka »Zmage na lestvicah«, skrita drugim) in XP,
 // vsaka točka enkrat (pilot_rewards). Sodelovanje je prostovoljno.
 //
-// Kdo je v pilotu: račun, ki ga skrbnik označi (parents.pilot_at, Račun → »Pilot: naloge članov«), učenec šole
-// s pilotno licenco (server/schools.js) ali vsi, ko je EVKLID_PILOT_VSI=1 (samo za preizkus na lastnem računalniku).
+// Kdo je v pilotu: račun, ki ga skrbnik označi (parents.pilot_at, Račun → »Pilot: naloge članov«), račun s potrjenim
+// naslovom na seznamu EVKLID_PILOT_EMAILS ali s porabljeno kodo vabila (do konca pilota, accounts/pilot-meja.js
+// isPilotAccount), učenec šole s pilotno licenco (server/schools.js) ali vsi, ko je EVKLID_PILOT_VSI=1 (samo za
+// preizkus na lastnem računalniku).
 //
 // Zasebnost: shranimo oceno, kratko opombo (šifrirano) in prepis naloge (šifrirano). Fotografijo samo ob izrecnem
 // soglasju (kljukica ob nalogi), samo za profil, star vsaj 15 let (ista previdna meja kot soglasja v
@@ -22,6 +24,7 @@ import { audit } from "./dnevnik-dostopov.js";
 import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "./accounts/age.js";
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
 import { pilotMetricsWeekly, pilotCohortSize, PRAG } from "./pilot-meritve.js";
+import { isPilotAccount } from "./accounts/pilot-meja.js";
 
 export const SCAN_CONDITIONS = ["light", "dark", "tilted", "handwritten", "printed", "board", "screen", "crumpled", "many", "notation"];
 // Pet delov aplikacije za preizkus; »exams« (NPZ in matura) ima, kdor ima ta zavihek, drugi »3d«.
@@ -160,16 +163,18 @@ export function pilotAdult(db, studentId, now = new Date()) {
   }
 }
 
-// Ali je profil v pilotu: "all" (EVKLID_PILOT_VSI=1, ne v produkciji), "account" (skrbnik označil račun), "school" (pilotna šola) ali null.
+// Ali je profil v pilotu: "all" (EVKLID_PILOT_VSI=1, ne v produkciji), "account" (račun v pilotu), "school" (pilotna šola) ali null.
+// Račun v pilotu presodi isto pravilo kot mejo pilota (accounts/pilot-meja.js isPilotAccount, AUDIT-143): skrbnik ga je
+// dodal, potrjen naslov je na seznamu EVKLID_PILOT_EMAILS ali je porabil kodo vabila, in pilot še traja.
 // Mlajši od 18 let (ali brez znane starosti) ni v pilotu, tudi če je račun označen (naloge, preizkus, fotografije, mnenja).
 export function pilotMember(db, studentId) {
   // EVKLID_PILOT_VSI=1: vsi profili, samo za preizkus na lastnem računalniku (v produkciji se ne upošteva, pregled #1121).
   if (process.env.EVKLID_PILOT_VSI === "1" && process.env.NODE_ENV !== "production") return "all";
   let kind = null;
   try {
-    if (hasParents(db) && hasCol(db, "parents", "pilot_at")) {
-      const r = db.prepare("SELECT p.pilot_at FROM students s JOIN parents p ON p.id = s.parent_id WHERE s.id = ?").get(studentId);
-      if (r?.pilot_at) kind = "account";
+    if (hasParents(db)) {
+      const p = db.prepare("SELECT p.* FROM students s JOIN parents p ON p.id = s.parent_id WHERE s.id = ?").get(studentId);
+      if (isPilotAccount(p)) kind = "account";
     }
   } catch {}
   if (!kind) {

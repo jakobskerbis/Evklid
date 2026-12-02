@@ -262,6 +262,12 @@ async function showSideExplanation(task, ctx) {
 
 // Ena izbira: čisti TeX, besedilo z $…$ (»$f(x) = x^4$«, »elipsa, $e = \\frac{5}{4}$«) ali navadno besedilo.
 
+// Poskusno tekmovanje in izpit (AUDIT-136): natipkan, z »Preveri« še neoddan odgovor trenutne naloge gre s koncem
+// (gumb Končaj ali iztek časa, finishContest). contestTyped = { sessionId, typed() → { taskId, answer } | null } zadnje
+// izrisane naloge; contestEnding = tekmovanje, ki se končuje (pozen odgovor ne odpre več naslednje naloge).
+let contestTyped = null;
+let contestEnding = null;
+
 function renderTask(task, ctx) {
   setTaskFx(task);
   showSideExplanation(task, ctx);
@@ -353,12 +359,17 @@ function renderTask(task, ctx) {
     pretestStep(r, ctx);
   });
   if (ctx.mode === "contest") {
+    // Odgovor v polju, ki še ni bil oddan; odgovor, ki je že na poti (Preveri), strežnik ne šteje dvakrat.
+    const input = card.querySelector("#answer");
+    const typed = () => (!finished && input?.value.trim() ? { taskId: task.id, answer: input.value } : null);
+    contestTyped = { sessionId: ctx.sessionId, typed };
     $("#c-skip").addEventListener("click", async () => {
       if (!confirm(t("comp.confirmSkip"))) return;
       contestStep(await api(`/api/students/${state.student.id}/tasks/${task.id}/skip`, { method: "POST" }).catch((e) => ({ error: e.message })), ctx);
     });
     $("#c-finish").addEventListener("click", async () => {
-      if (!confirm(examMode() ? t("exam.confirmFinish") : t("comp.confirmFinish"))) return;
+      const ask = examMode() ? t("exam.confirmFinish") : t("comp.confirmFinish");
+      if (!confirm(typed() ? `${ask} ${t("comp.finishTyped")}` : ask)) return;
       finishContest(ctx.sessionId);
     });
   }
@@ -1068,25 +1079,27 @@ async function openOurs(entry, subjectName, focus = null) {
 }
 // »Poskusni izpit« na naši poli (public/our-paper.js openExamSim, server/poskusna-pola.js): ena izpitna pola s pravim
 // časom; začeta pola (čas, točke) ostane v tej napravi, dokler je učenec ne shrani. Po shranitvi se stran osveži
-// (Tvoje poskusne pole).
-async function openSim(entry, subjectName) {
+// (Tvoje poskusne pole). y: mesto branja (pomik), kjer se pola odpre (restoreSim).
+const simKey = (sid, id) => `evklid.sim.${sid}.${id}`;
+function simState(sid, id) {
+  try {
+    return JSON.parse(localStorageGet(simKey(sid, id)) || "null");
+  } catch {
+    return null;
+  }
+}
+async function openSim(entry, subjectName, y = 0) {
   if (!entry?.ours || paperZaseden()) return;
   paperBusy = true;
   try {
     const [paper, op] = await Promise.all([api(`/api/exam-papers/ours/${encodeURIComponent(entry.id)}`), ourMod.load(), pripraviIzris()]);
-    const key = `evklid.sim.${state.student.id}.${entry.id}`;
+    const key = simKey(state.student.id, entry.id);
     const sid = state.student.id;
-    op.openExamSim(paper, {
+    const el = op.openExamSim(paper, {
       title: t("pi.paperTitle", { paper: paperLabel(entry, subjectName) }),
       rich: (md) => withFormulaSubject(entry.subject, () => renderRich(String(md ?? "")), null, ""),
       store: {
-        get: () => {
-          try {
-            return JSON.parse(localStorageGet(key) || "null");
-          } catch {
-            return null;
-          }
-        },
+        get: () => simState(sid, entry.id),
         set: (v) => localStorageSet(key, JSON.stringify(v)),
         clear: () => localStorageSet(key, ""),
       },
@@ -1102,12 +1115,49 @@ async function openSim(entry, subjectName) {
       },
       onPractice: (topicId) => practiceTopic(topicId),
       fokusPo: () => $("#exams-content .exam-sims"),
+      onClose: () => {
+        if (simOpen?.el !== el) return;
+        simOpen = null;
+        simMark(null);
+      },
     });
+    simOpen = { s: sid, id: entry.id, el };
+    simMark({ s: sid, id: entry.id });
+    if (y) el.querySelector(".pv-scroll")?.scrollTo?.(0, y);
   } catch (err) {
     toast(err.message);
   } finally {
     paperBusy = false;
   }
+}
+// Pola na čas, odprta ob osvežitvi strani (AUDIT-139): oznaka v sessionStorage (profil, pola, mesto branja in faza ob
+// odhodu strani), da se po osvežitvi (ročno ali kakršnikoli) sama odpre na istem mestu; stanje pole (čas, izbire, točke)
+// je že v napravi (simKey). Zaprtje pole (×, Esc, Nazaj) oznako pobriše: zaprta pola se ne odpre sama.
+// Ključ je tudi v public/app.js (simMarked).
+const SIM_OPEN = "evklid.pola-na-cas";
+let simOpen = null; // { s, id, el } odprte pole na čas
+function simMark(v) {
+  try {
+    if (v) sessionStorage.setItem(SIM_OPEN, JSON.stringify(v));
+    else sessionStorage.removeItem(SIM_OPEN);
+  } catch {}
+}
+addEventListener("pagehide", () => {
+  if (!simOpen?.el.isConnected) return;
+  const { s, id, el } = simOpen;
+  simMark({ s, id, y: Math.round(el.querySelector(".pv-scroll")?.scrollTop || 0), f: simState(s, id)?.phase });
+});
+async function restoreSim() {
+  let rec = null;
+  try {
+    rec = JSON.parse(sessionStorage.getItem(SIM_OPEN) || "null");
+  } catch {}
+  const s = state.student;
+  if (!rec || !s || rec.s !== s.id || s.locked || document.getElementById("lock-overlay")) return;
+  const st = simState(rec.s, rec.id);
+  if (!st) return simMark(null); // pola je shranjena ali začeta znova
+  const entry = (await loadPapers(api).catch(() => [])).find((e) => e.id === rec.id);
+  if (entry && state.student?.id === rec.s) await openSim(entry, (k) => SUBJECT_NAMES[k] || k, rec.f === st.phase ? rec.y : 0);
 }
 // »Vadi« pri šibki temi (Pripravljenost, Poskusne pole): odpre temo in prvo nalogo; nazaj vodi na stran NPZ in matura.
 async function practiceTopic(id) {
@@ -1256,6 +1306,7 @@ document.addEventListener("change", (e) => {
 function contestStep(r, ctx) {
   if (r.error) return toast(r.error);
   if (r.contest) return showContestResult(r.contest, r.timeUp);
+  if (contestEnding === ctx.sessionId) return; // konec že teče (finishContest): izid pride z njim
   const n = r.next;
   if (n && !n.finished) {
     toast(r.skipped ? t("comp.skipped") : t("comp.saved"), r.skipped ? "skip-forward" : "check");
@@ -1264,11 +1315,17 @@ function contestStep(r, ctx) {
   }
 }
 
+// Natipkan, še neoddan odgovor trenutne naloge gre z istim klicem: strežnik ga zapiše pred koncem in tekmovanje konča
+// tudi, če odgovor zavrne (server/progress.js finishContestWithAnswer, AUDIT-136).
 async function finishContest(sessionId, timeUp = false) {
+  const typed = contestTyped?.sessionId === sessionId ? contestTyped.typed() : null;
+  contestEnding = sessionId;
   try {
-    const r = await api(`/api/students/${state.student.id}/contest/finish`, { method: "POST", body: { sessionId } });
+    const r = await api(`/api/students/${state.student.id}/contest/finish`, { method: "POST", body: { sessionId, ...typed } });
+    if (typed) odgovorShrani(typed.taskId, "");
     showContestResult(r.contest, timeUp);
   } catch (err) {
+    contestEnding = null;
     toast(err.message);
   }
 }
@@ -1352,6 +1409,7 @@ function glavaMedTestom(skrij) {
 function showContestResult(c, timeUp = false) {
   stopContestTimer();
   closePad();
+  contestTyped = null;
   const yours = (it) => {
     if (it.yourAnswer == null) return t("comp.noAnswer");
     if (it.task?.answerType === "choice") return it.task.options?.[Number(it.yourAnswer)] ?? it.yourAnswer;
@@ -1412,4 +1470,4 @@ function countUp(el, ms = 900) {
 }
 
 
-export { closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor };
+export { restoreSim, closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor };
