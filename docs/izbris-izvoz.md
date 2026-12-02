@@ -45,7 +45,7 @@ Vklop: `EVKLID_NEAKTIVNI=1` v Render → Environment (v `render.yaml` zakomentir
 Koda: `server/accounts/neaktivni.js`, test `test/neaktivni.test.js`. Teče enkrat na dan po 10.00 (Ljubljana).
 
 - **Dejavnost:** prijava (nova seja), vsak klic API s sejo (`parents.last_active_at`, enkrat na dan; tudi v izvozu),
-  vprašanja, dogodki učenja, točke, rezultati vaj in iger (`skill_results`) in odprtje profila na napravi (tudi
+  vprašanja, dogodki učenja, točke, rezultati vaj, iger in orodij (`skill_results`) in odprtje profila na napravi (tudi
   otrokova uporaba na računu starša).
 - **12 mesecev brez dejavnosti:** eno kratko servisno e-sporočilo v slovenščini na e-naslov imetnika računa (»Evklid:
   ali še uporabljate svoj račun?«, povezava za prijavo in za izbris v zavihku Račun, datum izbrisa, noga z
@@ -82,6 +82,10 @@ brisanja profilov (`profile_changes`, omejitev zlorab) in povezava za odpiranje 
 Test preveri, da poraba kredita, garancija in strani zapiskov ostanejo računu in ne kažejo več na profil.
 
 ## Izvoz (`POST /api/account/export`)
+
+Zvezek (`zvezki`, `zvezek_strani`, server/zvezek.js): obe tabeli imata `student_id … ON DELETE CASCADE`, zato ju izbris
+profila in računa pobriše; izvoz ju zajame samodejno (`exportOtherTables`), šifrirano odšifrira (poteze strani kot JSON).
+Test: `test/zvezek-streznik.test.js` in splošni `test/izbris-vse.test.js`.
 
 Za vsako tabelo z vrsticami računa ali profila je vsaj ena njena vrednost v izvozu; e-naslov, imena profilov, besedilo
 pogovora in urnik so v njem. Namenoma ni v izvozu (varnost): seje, gesla profilov, odklepi naprav, povezave za plačilo,

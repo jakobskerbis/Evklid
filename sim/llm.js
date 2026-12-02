@@ -5,7 +5,6 @@ import { runClaude, flattenMessages, hasClaude } from "./cli.js";
 // Motor: "api" (Claude API, plačilo po žetonih) ali "cli" (Claude Code, omejitev naročnine).
 let engine = "api";
 export const setEngine = (e) => (engine = e);
-export const getEngine = () => engine;
 export const hasCredentials = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 // Privzeti motor: naročnina, kadar je Claude Code nameščen; sicer API s ključem.
 export const defaultEngine = () => (hasClaude() ? "cli" : hasCredentials() ? "api" : null);

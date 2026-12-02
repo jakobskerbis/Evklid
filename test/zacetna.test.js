@@ -1,7 +1,7 @@
 // Začetna stran po stopnji (public/zacetna.js): vrstni red kartic in kartica stopnje.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml } from "../public/zacetna.js";
+import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml, pathUnitsHtml } from "../public/zacetna.js";
 
 import SL from "../public/i18n/sl.js";
 
@@ -115,7 +115,7 @@ test("kartica na vrhu Učne poti (skupna app.js in strežniku): Današnji trenin
   const leto = new Date().getFullYear() + 1;
   const danes = xpCardHtml(t, { p: { ...p, danes: { due: 2, review: 6, next: { id: "t9", name: "Funkcije" }, minutes: 9, odsoten: 4 } }, done: false, scan: true, games: true, goalDate: `${leto}-05-29` });
   assert.match(danes, /class="hero danes"[^]*data-danes-review/);
-  assert.match(danes, /Matura · še \d+ dni/);
+  assert.match(danes, /Matura\u00a0· še \d+ dni/);
   assert.match(danes, /class="danes-back"/, "po vsaj 3 dneh odsotnosti pozdrav");
   assert.match(danes, /data-scan-home[^]*class="next-row" data-daily[^]*data-dnevna[^]*xp-stats/, "Današnji trening kot vrstica pod skenerjem");
   assert.doesNotMatch(danes, /data-open="t1"/);
@@ -130,4 +130,17 @@ test("ponudba »cilj matura«: samo star profil maturanta brez cilja in brez odl
   assert.equal(maturaPonudbaHtml(t, { ...m, matura_offer: 1 }), "");
   assert.equal(maturaPonudbaHtml(t, { ...m, goal: "matura", goal_date: "2027-05-29" }), "");
   assert.equal(maturaPonudbaHtml(t, { ...m, curriculum_level: "3. letnik" }), "");
+});
+
+// UX-112 (j 1. 12. 2026): gumb pri sklopu je »Test sklopa«, »Preizkus znanja« ostane samo preizkusu v pilotu.
+test("sklop na Učni poti: gumb »Test sklopa« (pred priporočenim sklopom »Preskoči sklop s testom«), ne »Preizkus znanja«", () => {
+  const tema = (id, status) => ({ id, name: id, status, practice: true, level: 1, due: false });
+  const sklop = (o) => ({ title: "Ulomki", progress: 0.5, hasPractice: true, started: true, mastered: false, ahead: false, topics: [tema("a", "mastered"), tema("b", "learning")], ...o });
+  const html = pathUnitsHtml(t, { next: null, units: [sklop(), sklop({ ahead: true, started: false, suggest: { unit: "Ulomki" } }), sklop({ mastered: true, progress: 1 })] });
+  const gumbi = [...html.matchAll(/data-placement="(\d+)">[^]*?<\/svg>([^<]*)<\/button>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(gumbi, [["0", "Test sklopa"], ["1", "Preskoči sklop s testom"]], "osvojen sklop (2) gumba nima");
+  assert.doesNotMatch(html, /[Pp]reizkus/);
+  assert.equal(t("session.placement"), "Test sklopa", "naslov seje testa sklopa");
+  assert.equal(t("xp.r.placement"), "Test sklopa", "XP za opravljen test sklopa");
+  assert.equal(t("pn.quizTitle"), "Preizkus znanja", "preizkus v pilotu ostane »Preizkus znanja«");
 });

@@ -293,7 +293,10 @@ test("Preizkus 3, meritev po #836 (2026-11-18): no praise opener on a wrong step
   // +266 znakov (61 734 → 62 000; ~75 žetonov) po pregledu #841; s #844 (+15) 62 015, meja +226 (62 030, rezerva 15).
   // Popravki inštruktorja 21. 11. 2026 (#910, #913): +1745 znakov (62 015 → 63 760; ~480 žetonov), meja +1760.
   // Kandidat 2 v produkciji (#918, #920, 21. 11. 2026): +2438 znakov (63 760 → 66 198; ~650 žetonov), meja +2460.
-  assert.ok(stat.length < 58164 + 1800 + 200 + 330 + 800 + 510 + 226 + 1760 + 2460, `stalni del ${stat.length} znakov`);
+  // Orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026, s popravki pregleda): +1116 znakov (66 198 → 67 314; ~300 žetonov), meja +1100.
+  // Polnoletni v stiski in kandidati za maturo (j 1. 12. 2026): +312 znakov (68 899 → 69 211; ~85 žetonov), meja +320.
+  // Popravki po meritvi zlatega nabora 1. 12. 2026 (goli napačen rezultat, »ne razumem«, Preverba): +352 znakov (69 211 → 69 563; ~95 žetonov), meja +360.
+  assert.ok(stat.length < 58164 + 1800 + 200 + 330 + 800 + 510 + 226 + 1760 + 2460 + 1100 + 1600 + 320 + 360, `stalni del ${stat.length} znakov`);
 });
 
 test("Preizkus 3, krog 2 (2026-11-18): one definition of a drill list, parts with another method are one task, grades 1–4 short", () => {
@@ -390,7 +393,9 @@ test("Preizkus 3 (j 2026-11-17): every sub-question in one reply, short answers 
     // Meritev po #836 s pregledom #841: +266 znakov (61 734 → 62 000); s #844 (+15) 62 015, meja +226 (62 030, rezerva 15).
     // Popravki inštruktorja 21. 11. 2026 (#910, #913): +1745 znakov (62 015 → 63 760; ~480 žetonov), meja +1760.
     // Kandidat 2 v produkciji (#918, #920, 21. 11. 2026): +2438 znakov (63 760 → 66 198; ~650 žetonov), meja +2460.
-    assert.ok(stat.length < 58164 + 1800 + 200 + 330 + 800 + 510 + 226 + 1760 + 2460, `stalni del ${stat.length} znakov`);
+    // Orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026, s popravki pregleda): +1116 znakov (66 198 → 67 314; ~300 žetonov), meja +1100.
+    // Popravki po meritvi zlatega nabora 1. 12. 2026 (goli napačen rezultat, »ne razumem«, Preverba): +352 znakov (69 211 → 69 563; ~95 žetonov), meja +360.
+    assert.ok(stat.length < 58164 + 1800 + 200 + 330 + 800 + 510 + 226 + 1760 + 2460 + 1100 + 1600 + 320 + 360, `stalni del ${stat.length} znakov`);
   });
 });
 
@@ -405,4 +410,57 @@ test("accuracy SŠ round 2 (2026-11-18): rules with their conditions, no rule fr
   // 1003 znaki po pregledu #835; rezerva ~45.
   assert.ok(row.length < 1050, `točka naj ostane kratka (${row.length} znakov)`);
   assert.match(fixed, /5\. Okvir »Zapomni si« le, kadar je v nalogi pravilo ali past, ki jo učenec zlahka pozabi, s pogoji, pod katerimi velja\./);
+});
+
+test("orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026): oba poziva ju v razdelku orodij opišeta, v predpomnjenem delu", () => {
+  for (const [file, head, next] of [
+    ["system_prompt.md", "## Orodja aplikacije (strojni blok)", "## Račun za kodo"],
+    ["system_prompt-kandidat.md", "### Orodja aplikacije", "### Račun za preverjanje"],
+  ]) {
+    const [stat, dyn] = readFileSync(new URL(`../prompts/${file}`, import.meta.url), "utf8").split(SPLIT_MARKER);
+    const sec = stat.slice(stat.indexOf(head), stat.indexOf(next));
+    assert.ok(sec.length > 1000, file);
+    assert.match(sec, /<<ODPRI vaja="kvadratna enačba">>/, file);
+    assert.match(sec, /<<ODPRI kalkulator="grafični">>/, file);
+    // Kdaj: po razumljeni razlagi ali rešeni računski nalogi, ne pred rešitvijo v načinu A, ne med nalogami Evklida
+    // (učna pot pred done=1, Vadnica, Priprava na test, pole), enkrat na temo; v načinu B le poleg točke Vaja.
+    assert.match(sec, /`vaja`: podobna naloga iz Vadnice/, file);
+    assert.match(sec, /Ne v načinu A,? pred/, file);
+    assert.match(sec, /ne med nalogami, ki jih je dal Evklid \(učna pot pred `done=1`, Vadnica, Priprava na test, pole\)/, file);
+    assert.match(sec, /V načinu B (`vaja` )?le poleg točke Vaja/, file);
+    assert.match(sec, /v načinu A ne `grafični`/i, file);
+    assert.match(sec, /največ enkrat/, file);
+    // Načini, ki jih prepozna findCalc (server/odpri.js).
+    assert.match(sec, /`kalkulator`:[^\n]*`znanstveni`, `grafični`, `enote`, `periodni sistem` ali `formule`[^\n]*nikoli namesto razlage/, file);
+    assert.match(sec, /ko je učenec računsko nalogo rešil, najraje `vaja`/, file);
+    assert.match(sec, /Največ dva bloka na odgovor/, file);
+    assert.doesNotMatch(dyn, /vaja=|kalkulator=/, file);
+  }
+});
+
+// Popravki po meritvi zlatega nabora 1. 12. 2026 (j: »naredi popravke inštruktorja«; docs/spremembe-prompta.md):
+// ciljano vprašanje ob golem napačnem rezultatu, »ne razumem« pusti popravljeni korak učencu, Preverba brez računa.
+// Vsaka sprememba ima svojo trditev, med dvema trditvama je vsaj ena nespremenjena vrstica: PR A′ (vrnitev) vsako
+// odstrani skupaj s svojo spremembo, v katerikoli izbiri, tudi S2b brez S2a.
+test("popravki 1. 12. 2026: goli napačen rezultat, »ne razumem« pusti korak učencu, Preverba brez računa", () => {
+  const [stat, dyn] = readFileSync(new URL("../prompts/system_prompt.md", import.meta.url), "utf8").split(SPLIT_MARKER);
+  const line = (start) => stat.split("\n").find((l) => l.startsWith(start)) || "";
+  const rezultat = line("- Učenec pošlje svoj rezultat v preverjanje");
+  assert.ok(rezultat.endsWith("(razen pri ugibanju ali negotovem odgovoru). Če ni, pokaži korak z napako (tisto enakost, ki ne drži), ne pravilnega rezultata. Če postopka ni poslal, ta korak poišči z računom (kateri napačni korak da prav njegovo število) in vprašaj prav po njem; samo če ga ne najdeš, ga prosi za postopek."), "v98");
+  assert.doesNotMatch(rezultat, /postopka ni poslal, ga prosi za postopek/, "splošno vprašanje ni več prva pot");
+  const neRazumem = line("- **»Tega ne razumem. Razloži podrobneje.«**");
+  assert.ok(neRazumem.includes("ne na del, ki ga je že pravilno naredil. V načinu A popravljenega koraka ne zapišeš namesto njega: zahteva ga zaključno vprašanje. Tudi z novim pristopom"), "v152 S2a");
+  // #910, #913, #915 ostanejo dobesedno (test/instruktor-kandidat.test.js jih primerja s kandidatom); »manjša števila« ostane.
+  for (const s of ["ne ponovi iste razlage ali istega primera z več besedami", "manjša števila", "meri natanko na napačni del", "ostani pri tej napaki, brez nove snovi", "primer ali analogija pokaže prav napačni del", "Okvirja »Zapomni si« z istim dejstvom ne ponoviš."]) assert.ok(neRazumem.includes(s), s);
+  assert.ok(neRazumem.includes("še nisi uporabil (še en protiprimer ni nov pristop; po protiprimeru na njem po delih zgradita pravilno pravilo); ob ponovni prošnji zapored"), "v152 S2b");
+  const dolzina = line("- **Dolžina odgovorov**");
+  assert.ok(dolzina.includes("oštevilčeni koraki z računom in »zakaj« v pol stavka; **Preverba:** ena vrstica brez besed (vstavljanje ali enote; kjer ni računa, jo izpusti);"), "v68");
+  // Nedotaknjeno: 50/150/300 (j 27. 11.), prednost meje, ne izdaj rešitve, Napačna predstava, Strah pred testom.
+  for (const s of ["Največ 50 besed za vsak odgovor (korak v načinu A, razlaga pojma, učna pot, preprosto vprašanje). Do 150 besed le za celotno rešitev ene naloge", "do 300 le za rešitev naloge s podvprašanji", "Ta meja ima prednost pred drugimi dolžinami v teh navodilih"]) assert.ok(dolzina.includes(s), s);
+  assert.match(stat, /\*\*Vedno:\*\* v načinu A ne izdaš rešitve \(izjemi: Samo rezultat pri eni nalogi in Preprosto vprašanje\)/);
+  assert.ok(line("- **Spodrsljaj ali napačna predstava.**").includes("Napačna predstava: najprej naj učenec svoje pravilo izreče."));
+  assert.ok(stat.includes("predlagaj en konkreten korak za prvih deset minut"));
+  // Novo besedilo samo v stalnem delu.
+  assert.doesNotMatch(dyn, /tisto enakost, ki ne drži|popravljenega koraka ne zapišeš|še en protiprimer ni nov pristop|kjer ni računa, jo izpusti/);
+  assert.ok(stat.length > 69211, `stalni del ${stat.length} znakov`);
 });

@@ -11,9 +11,21 @@ const norm = (s) => String(s).replace(/\{,\}/g, ",").replace(/\\[,;: ]|~/g, " ")
 // Enote (\mathrm{m\ s^{-2}}) niso podatek: njihove eksponente izpustimo.
 const numbers = (s) => norm(s).replace(/\\mathrm\{(?:[^{}]|\{[^{}]*\})*\}/g, "").match(/-?\d+(?:,\d+)?/g) || [];
 
+// Veznik med dvema formulama sodi zunaj $…$: v formuli se izpiše kot ležeče črke (»1/n𝑖𝑛1/n²«, AUDIT-141).
+const VEZNIK = /(?:^|[\s}])(?:in|ali|ter|oziroma|and|or)(?=\s|\\|$)/;
+const brezBesedila = (f) => f.replace(/\\(?:text|textrm|mathrm|mbox|operatorname)\s*\{[^{}]*\}/g, " ");
+const formule = (s) => [...s.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g)].map((m) => m[1] ?? m[2]);
+function vezniki(t) {
+  const besedila = [t.text, t.hint, ...[].concat(t.solution), ...(t.answer.mistakes || []).map((m) => m?.why), ...[].concat(t.answer.why || [])];
+  const cisti = [...(t.data?.given || []), ...(t.data?.find || []), ...(t.formula ? [].concat(t.formula) : [])];
+  const vse = [...besedila.filter((s) => typeof s === "string").flatMap(formule), ...cisti.filter((s) => typeof s === "string")];
+  return vse.filter((f) => VEZNIK.test(brezBesedila(f)));
+}
+
 function checkTask(t, where) {
   assert.ok(t.text && t.answer && t.solution && t.hint, `${where}: manjka text/answer/solution/hint`);
   for (const k of ["text", "solution", "hint"]) assert.equal(typeof t[k], "string", `${where}: ${k} ni niz`);
+  assert.deepEqual(vezniki(t), [], `${where}: veznik v formuli`);
   // data: false / formula: false = naloga namenoma nima podatkov oz. formule (npr. urejanje enačbe).
   if (t.data != null && t.data !== false) {
     assert.ok(Array.isArray(t.data.given) && t.data.given.length, `${where}: data.given mora biti neprazen seznam`);
@@ -37,17 +49,39 @@ function checkTask(t, where) {
   }
 }
 
+// Razredi, v katerih generator res pride na vrsto: brez zgornje meje null (kot doslej), sicer vsak dovoljeni razred
+// (naloge so v 1. razredu drugačne kot v 4.). Brez tega generatorji z maxYear (tek-mladi-*, 1.–4. razred) niso bili
+// nikoli preizkušeni (AUDIT-079: 682/688).
+const yearsFor = (g) => (g.maxYear == null ? [null] : Array.from({ length: g.maxYear - (g.minYear ?? 1) + 1 }, (_, i) => (g.minYear ?? 1) + i));
+
 test("vsi generatorji vrnejo veljavne naloge pri vseh težavnostih", () => {
+  const reached = new Set();
   for (const g of GENERATORS) {
-    for (const level of [1, 2, 3]) {
-      for (let seed = 1; seed <= SEEDS; seed++) {
-        const t = generateTask(g.topics[0], level, seed * 7919 + level);
-        checkTask(t, `${g.id} L${level} seed ${seed}`);
-        // Dvojezični generatorji (indijski izpiti): tudi hindijska naloga.
-        if (g.langs?.includes("hi")) checkTask(generateTask(g.topics[0], level, seed * 7919 + level, "hi"), `${g.id} L${level} seed ${seed} hi`);
+    for (const year of yearsFor(g)) {
+      for (const level of [1, 2, 3]) {
+        for (let seed = 1; seed <= SEEDS; seed++) {
+          const t = generateTask(g.topics[0], level, seed * 7919 + level, "en", year);
+          checkTask(t, `${g.id}${year ? ` ${year}. r.` : ""} L${level} seed ${seed}`);
+          reached.add(t.generator);
+          // Dvojezični generatorji (indijski izpiti): tudi hindijska naloga.
+          if (g.langs?.includes("hi")) checkTask(generateTask(g.topics[0], level, seed * 7919 + level, "hi", year), `${g.id}${year ? ` ${year}. r.` : ""} L${level} seed ${seed} hi`);
+        }
       }
     }
   }
+  // Vsak generator je vsaj enkrat ustvaril nalogo (ne le drug generator iste teme).
+  const missed = GENERATORS.map((g) => g.id).filter((id) => !reached.has(id));
+  assert.deepEqual(missed, [], `generatorji brez preizkušene naloge: ${missed.join(", ")}`);
+});
+
+test("limita zaporedja: veznik »in« med formulama, ne v njej (AUDIT-141)", () => {
+  const g = GENERATORS.find((x) => x.id === "dod-mat-ss34-zaporedja");
+  const deli = new Set();
+  for (let seed = 1; seed <= 200; seed++) {
+    const m = g.gen(1, makeRng(seed), g.topics[0])?.solution.match(/členi z .*? gredo proti 0/);
+    if (m) deli.add(m[0]);
+  }
+  assert.deepEqual([...deli].sort(), ["členi z $\\frac{1}{n}$ gredo proti 0", "členi z $\\frac{1}{n}$ in $\\frac{1}{n^2}$ gredo proti 0"]);
 });
 
 test("naloge iz fizike in kemije imajo podatke in formulo", () => {
@@ -166,4 +200,19 @@ test("pogojna verjetnost: podatki pri »neodvisna ali nezdružljiva« so mogoči
     n++;
   }
   assert.ok(n > 100);
+});
+
+// AUDIT-142 (1. 12. 2026): vprašanja z izbiro pri indukciji so imela psevdo-podatke (»indukcija = baza in korak«,
+// »pravilen odgovor = ?«) in rešitev z dvojnim dvopičjem (»Pravilno: nič: trditev …«).
+test("indukcija: vprašanja z izbiro brez psevdo-podatkov in brez dvojnega dvopičja v rešitvi (AUDIT-142)", () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 400; seed++) {
+    const t = generateTask("MAT-SS-4/matematicna-indukcija", 1, seed, "en", null, "vrz-indukcija");
+    if (t.answer.type !== "choice") continue;
+    seen.add(t.text);
+    assert.equal(t.data, false, `${t.text}: ${JSON.stringify(t.data)}`);
+    for (const line of t.solution.split("\n")) assert.ok((line.match(/:/g) || []).length < 2, `dvojno dvopičje: ${line}`);
+    assert.ok(t.solution.includes(t.answer.options[t.answer.index]), `rešitev navede pravilno možnost: ${t.solution}`);
+  }
+  assert.equal(seen.size, 4, "vsa štiri vprašanja");
 });

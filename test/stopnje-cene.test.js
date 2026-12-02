@@ -55,6 +55,8 @@ import { levelAdvice } from "../server/advice.js";
 import { listPaths, listPrograms, listProgramPaths, getPath } from "../server/curriculum.js";
 import { costUsd, modeParams } from "../server/claude.js";
 import { Stripe } from "../server/accounts/stripe.js";
+// K-13: nadgradnja zahteva potrditve kot nakup in geslo računa (vsi testni računi tu: geslo1234).
+const UP = { adult: true, withdrawal: true, terms: true, password: "geslo1234" };
 import { creditUsdFor, CREDIT_PACKS, Credits } from "../server/placila/krediti.js";
 
 const YEAR = new Date().getFullYear();
@@ -73,13 +75,13 @@ const SETTINGS = {
   FAKS: { educational_track: "UNIVERZA", curriculum_level: "1. letnik", study_program: listPrograms()[0].id },
 };
 
-test("cene po stopnjah (75 %): OŠ 9,99/99, SŠ 13,99/99, faks 19,99/199, Družina 18,99/189, s študentom 27,99/269", () => {
+test("cene po stopnjah (75 %): OŠ 9,99/99, SŠ 13,99/129, faks 19,99/199, Družina 18,99/189, s študentom 27,99/269", () => {
   const by = Object.fromEntries(PLANS.map((p) => [p.key, [p.amount, p.seats, p.level, !!p.family]]));
   assert.deepEqual(by, {
     evklid_1_month: [999, 1, "OS", false],
     evklid_1_year: [9900, 1, "OS", false],
     evklid_ss_month: [1399, 1, "SS", false],
-    evklid_ss_year: [9900, 1, "SS", false],
+    evklid_ss_year: [12900, 1, "SS", false],
     evklid_faks_month: [1999, 1, "FAKS", false],
     evklid_faks_year: [19900, 1, "FAKS", false],
     evklid_druzina_month: [1899, 4, "SS", true],
@@ -117,11 +119,11 @@ test("cene po stopnjah (75 %): OŠ 9,99/99, SŠ 13,99/99, faks 19,99/199, Druži
   assert.equal(passByKey("evklid_pass_faks_30"), null);
   assert.equal(passByDays(30, "SS"), null);
   // Darilna koda = letna cena stopnje.
-  assert.deepEqual(GIFT_PRICES, { OS: 9900, SS: 9900, FAKS: 19900 });
+  assert.deepEqual(GIFT_PRICES, { OS: 9900, SS: 12900, FAKS: 19900 });
   // Trgovine z aplikacijami: 2 € dražje kot splet.
   for (const p of PLANS) assert.equal(storeAmount(p), p.amount + 200);
   assert.deepEqual(STORE_PRICES_EUR.month, { 1: 11.99, ss: 15.99, faks: 21.99, druzina: 20.99, druzina_student: 29.99 });
-  assert.deepEqual(STORE_PRICES_EUR.year, { 1: 101, ss: 101, faks: 201, druzina: 191, druzina_student: 271 });
+  assert.deepEqual(STORE_PRICES_EUR.year, { 1: 101, ss: 131, faks: 201, druzina: 191, druzina_student: 271 });
   assert.equal(STORE_PRODUCTS.find((p) => p.id.endsWith(".month.2")).legacy, true, "stari izdelek ostane prepoznan");
 });
 
@@ -189,9 +191,9 @@ function usageSetup() {
 }
 
 test("poraba AI: zajamčeni deleži naročnikov imajo prednost pred brezplačnimi v proračunu", () => {
-  // Faks omejen na 25 % cene brez DDV (trda meja AI, j 2026-11-06); SŠ letno 99 € → 1,7 $ (j 2026-11-19).
+  // Faks omejen na 25 % cene brez DDV (trda meja AI, j 2026-11-06); SŠ letno 129 € → 2,3 $ (j 2026-11-25; pri 99 € 1,7 $).
   assert.deepEqual(["OS", "SS", "FAKS"].map((l) => guaranteeUsd(l)), [1.9, 2.9, 4.452]);
-  assert.deepEqual(["OS", "SS", "FAKS"].map((l) => guaranteeUsd(l, "year")), [1.7, 1.7, 3.693]);
+  assert.deepEqual(["OS", "SS", "FAKS"].map((l) => guaranteeUsd(l, "year")), [1.7, 2.3, 3.693]);
   const { u, id, spend } = usageSetup();
   const sub = id("Naročnik");
   const free1 = id("Brez 1");
@@ -208,11 +210,14 @@ test("poraba AI: zajamčeni deleži naročnikov imajo prednost pred brezplačnim
   // Brezplačni si delijo ostanek (rezervirana je vsa meja naročnika): (20 − 5) / 2.
   assert.ok(Math.abs(u.studentBudget(free1, state).allowance - 7.5) < 0.01);
   // Naročnik porabi več kot zajamčeno (hitri model): rezervacija raste, brezplačnim ostane manj.
-  spend(sub, 5.1); // 5,11 $: nad mejo 5 $, v brezplačnem repu (0,2 $)
+  spend(sub, 5.18); // 5,19 $: nad mejo 5 $, v brezplačnem repu (0,2 $)
   u.shareCache = null;
-  assert.ok(Math.abs(u.studentBudget(free1).allowance - (20 - 5.11) / 2) < 0.01);
+  assert.ok(Math.abs(u.studentBudget(free1).allowance - (20 - 5.19) / 2) < 0.01);
   // Naročnika skupni proračun ne ustavi; nad deležem odgovarja hitri model (Haiku), nad mejo brezplačni rep po dnevih:
-  // 0,11 $ repa v enem dnevu je več od današnjega dela (server/usage.js tailToday), zato »jutri spet«, ne konec obdobja.
+  // 0,19 $ repa v enem dnevu je več od današnjega dela (server/usage.js tailToday), zato »jutri spet«, ne konec obdobja.
+  // Tudi zadnji dan meseca (1 preostali dan): današnji del je tedaj ves rep brez rezerve za en klic (tailKeepUsd),
+  // 0,2 − 0,0135 = 0,1865 $, zato je test pri 0,11 $ 30. 11. padel. Pod 0,2 $ ostane, sicer je ves rep porabljen
+  // (overFreeTail). Rob je majhen: če rezerva pade pod 0,01 $ (cenejši MODEL), je treba znesek spet uskladiti.
   assert.match(u.blockInfo(sub).code, /^block\.tailDay/);
   assert.equal(u.overFreeTail(sub), false);
   assert.equal(u.overShare(sub), false);
@@ -365,7 +370,7 @@ test("Račun: cena stopnje profila, Družina pri ≥ 2 profilih; nakup po stopnj
     let acc = (await call("/api/account")).body;
     assert.equal(acc.plan_level, "FAKS");
     assert.equal(acc.family_ok, false, "Družina samo pri vsaj 2 profilih");
-    assert.deepEqual(acc.gift_prices, { OS: 9900, SS: 9900, FAKS: 19900 });
+    assert.deepEqual(acc.gift_prices, { OS: 9900, SS: 12900, FAKS: 19900 });
     const co = await call("/api/billing/checkout", { method: "POST", body: { seats: 1, interval: "year", adult: true, withdrawal: true, terms: true } });
     assert.equal(co.status, 200, JSON.stringify(co.body));
     assert.equal(stripe.calls.find((c) => c.path === "/v1/checkout/sessions").body["line_items[0][price]"], "price_evklid_faks_year");
@@ -377,7 +382,7 @@ test("Račun: cena stopnje profila, Družina pri ≥ 2 profilih; nakup po stopnj
     const gifts = db.prepare("SELECT text FROM billing_consents WHERE kind = 'gift'").all();
     assert.equal(gifts.length, 1, JSON.stringify(gifts));
     assert.ok(gifts[0].text.includes(GIFT_WITHDRAWAL_TEXT) && !/čas do odstopa/.test(gifts[0].text), gifts[0].text);
-    assert.equal(stripe.calls.filter((c) => c.path === "/v1/checkout/sessions").at(-1).body["line_items[0][price_data][unit_amount]"], "9900");
+    assert.equal(stripe.calls.filter((c) => c.path === "/v1/checkout/sessions").at(-1).body["line_items[0][price_data][unit_amount]"], "12900");
   });
 });
 
@@ -394,7 +399,7 @@ test("nadgradnja med mesecem: zajamčeni AI ta mesec po dnevih (stari paket do n
     const before = api.guaranteeFor(ana);
     const full = planGuarantee(planByKey("evklid_ss_month")).usd;
     assert.ok(full > before);
-    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month" } })).status, 200);
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP } })).status, 200);
     const up = JSON.parse(db.prepare("SELECT value FROM kv WHERE key = ?").get(`ai_upgrade_${pid}`).value);
     assert.equal(up.from, "evklid_1_month");
     // Okno meje je obdobje naročnine (pregled #462 L1), ne koledarski mesec.
@@ -424,11 +429,11 @@ test("nadgradnja dvakrat v mesecu: dnevi pred prvo ostanejo pri prvotnem deležu
     const ss = planGuarantee(planByKey("evklid_ss_month")).usd;
     const faks = planGuarantee(planByKey("evklid_faks_month")).usd;
     const rec = () => JSON.parse(db.prepare("SELECT value FROM kv WHERE key = ?").get(`ai_upgrade_${pid}`).value);
-    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month" } })).status, 200);
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP } })).status, 200);
     const first = rec();
     assert.equal(first.usd, os);
     assert.equal(first.sub, "sub_a");
-    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_faks_month" } })).status, 200);
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_faks_month", ...UP } })).status, 200);
     const second = rec();
     assert.equal(second.from, "evklid_ss_month");
     const win = api.aiWindowOf(pid);
@@ -452,8 +457,20 @@ test("nadgradnja: višja stopnja takoj z doplačilom razlike (proracija Stripa),
     assert.equal(acc.family_ok, true);
     assert.deepEqual(acc.upgrade.options.map((o) => o.key), ["evklid_ss_month", "evklid_faks_month"]);
     assert.ok(!api.lessonInteractive(ana, TOPIC.SS), "paket OŠ: SŠ zaprta");
-    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_1_year" } })).status, 400);
-    const up = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month" } });
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_1_year", ...UP } })).status, 400);
+    // K-13: brez potrditev ali z napačnim geslom ni bremenitve (Stripe ne dobi zahteve za spremembo naročnine).
+    const brez = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", password: "geslo1234" } });
+    assert.equal(brez.status, 400);
+    assert.equal(brez.body.consent, true);
+    const napacno = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP, password: "napacno99" } });
+    assert.equal(napacno.status, 401);
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP, password: "" } })).status, 401);
+    assert.ok(!stripe.calls.some((c) => c.path.startsWith("/v1/subscriptions/") && c.method === "POST"), "brez gesla ni klica Stripa");
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM billing_consents WHERE kind = 'upgrade'").get().n, 0);
+    const up = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP } });
+    const zapis = db.prepare("SELECT * FROM billing_consents WHERE kind = 'upgrade'").get();
+    assert.equal(zapis.parent_id, pid);
+    assert.match(zapis.item, /Naročnina/);
     assert.equal(up.status, 200, JSON.stringify(up.body));
     const post = stripe.calls.find((c) => c.path === "/v1/subscriptions/sub_a" && c.method === "POST");
     assert.equal(post.body.proration_behavior, "always_invoice");
@@ -469,7 +486,7 @@ test("nadgradnja: višja stopnja takoj z doplačilom razlike (proracija Stripa),
     assert.equal(acc.children.find((c) => c.id === ana).level_locked, true);
     assert.deepEqual(acc.upgrade.options.map((o) => o.key), ["evklid_druzina_student_month"]);
     assert.ok(!api.lessonInteractive(ana, TOPIC.FAKS));
-    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_druzina_student_month" } })).status, 200);
+    assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_druzina_student_month", ...UP } })).status, 200);
     assert.ok(api.lessonInteractive(ana, TOPIC.FAKS));
     assert.equal(db.prepare("SELECT sub_plan FROM parents WHERE id = ?").get(pid).sub_plan, "evklid_druzina_student_month");
   });
@@ -478,7 +495,7 @@ test("nadgradnja: višja stopnja takoj z doplačilom razlike (proracija Stripa),
     async ({ call, kid, subscribe }) => {
       kid("Ana", "OS");
       subscribe("evklid_1_month");
-      assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month" } })).status, 503);
+      assert.equal((await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP } })).status, 503);
     },
     { stripeKey: "sk_live_x" },
   );
@@ -660,7 +677,7 @@ test("nadgradnja: zavrnjena kartica pusti stari paket (pending_if_incomplete), v
     const ana = kid("Ana", "OS");
     subscribe("evklid_1_month");
     stripe.subs.sub_a.declined = true;
-    const up = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month" } });
+    const up = await call("/api/billing/upgrade", { method: "POST", body: { plan: "evklid_ss_month", ...UP } });
     assert.equal(up.status, 402, JSON.stringify(up.body));
     const post = stripe.calls.find((c) => c.path === "/v1/subscriptions/sub_a" && c.method === "POST");
     assert.equal(post.body.payment_behavior, "pending_if_incomplete");
@@ -698,7 +715,7 @@ test("prehod navzdol: nižja cena že ob naslednjem podaljšanju; zamujena izved
 
 test("prehod navzgor: brez poslane e-pošte nova cena ne začne veljati; letni opomnik navede novo ceno", async () => {
   await withAccounts(async ({ db, api, stripe, kid, subscribe, pid }) => {
-    // Faks: OŠ in SŠ letno sta od 2026-11-19 enako dragi (99 €), zato višja cena le pri faksu (199 €).
+    // Faks (199 €): višja cena kot OŠ letno (99 €).
     kid("Ana", "FAKS", YEAR - 20);
     subscribe("evklid_1_year", iso(20));
     const run = (now = new Date()) => api.billing.billingDaily(now, { force: true });
@@ -717,25 +734,83 @@ test("prehod navzgor: brez poslane e-pošte nova cena ne začne veljati; letni o
   });
 });
 
-test("prehod OŠ → SŠ letno pri isti ceni (99 €): paket se zamenja ob podaljšanju, e-pošta ne govori o novi ali nižji ceni", async () => {
+test("prehod OŠ → SŠ letno (99 → 129 €, j 2026-11-25): nova cena z e-pošto vsaj 30 dni prej, nato zamenjava ob podaljšanju", async () => {
   await withAccounts(async ({ db, api, stripe, kid, subscribe, pid }) => {
     kid("Ana", "SS");
-    const end = iso(20);
+    const end = iso(40);
     subscribe("evklid_1_year", end);
     const run = (now = new Date()) => api.billing.billingDaily(now, { force: true });
     assert.equal((await run()).plan_notified, 1);
     const row = db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(pid);
     assert.equal(row.to_key, "evklid_ss_year");
-    assert.equal(row.effective_at, end, "cena se ne zviša: brez 30-dnevnega čakanja, ob naslednjem podaljšanju");
-    const mail = stripe.calls.filter((c) => c.host === "api.resend.com" && /sprememba paketa/.test(c.body.subject)).at(-1).body;
-    assert.match(mail.text, /Cena se ne spremeni: 99,00/);
-    assert.match(mail.text, /Profil ima novo stopnjo odprto že zdaj/);
-    assert.doesNotMatch(mail.text, /cenejša/);
-    assert.doesNotMatch(mail.subject, /nova cena/);
+    assert.equal(row.effective_at, end, "podaljšanje čez 40 dni: več kot 30 dni po e-pošti");
+    const mail = stripe.calls.filter((c) => c.host === "api.resend.com" && /nova cena/.test(c.body.subject)).at(-1).body;
+    assert.match(mail.text, /129,00/);
+    assert.match(mail.text, /Do takrat ostane stara cena/);
+    assert.doesNotMatch(mail.text, /Cena se ne spremeni|cenejša/);
     await run(new Date(Date.parse(end) - 2 * day));
     const post = stripe.calls.find((c) => c.path === "/v1/subscriptions/sub_a" && c.method === "POST");
     assert.equal(post.body["items[0][price]"], "price_evklid_ss_year");
+    assert.equal(post.body.proration_behavior, "none");
   });
+});
+
+test("prehod OŠ → SŠ letno s podaljšanjem čez 20 dni: nova cena šele ob podaljšanju leto pozneje (30 dni)", async () => {
+  await withAccounts(async ({ db, api, kid, subscribe, pid }) => {
+    kid("Ana", "SS");
+    const end = iso(20);
+    subscribe("evklid_1_year", end);
+    await api.billing.billingDaily(new Date(), { force: true });
+    const row = db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(pid);
+    const next = new Date(end);
+    next.setUTCFullYear(next.getUTCFullYear() + 1);
+    assert.equal(row.effective_at, next.toISOString(), "manj kot 30 dni do podaljšanja: šele naslednje");
+  });
+});
+
+test("prehod, zapisan pri isti ceni (OŠ = SŠ letno 99 €, 19.–25. 11.), se po podražitvi izračuna znova z rokom 30 dni", async () => {
+  await withAccounts(async ({ db, api, stripe, kid, subscribe, pid }) => {
+    kid("Ana", "SS");
+    const end = iso(20);
+    subscribe("evklid_1_year", end);
+    // Star zapis: ob podaljšanju čez 20 dni, brez 30-dnevnega roka (takrat cena enaka).
+    db.prepare("INSERT INTO plan_changes (parent_id, sub_id, from_key, to_key, effective_at, notified_at) VALUES (?, 'sub_a', 'evklid_1_year', 'evklid_ss_year', ?, ?)").run(pid, end, iso(-1));
+    const run = (now = new Date()) => api.billing.billingDaily(now, { force: true });
+    assert.equal((await run()).plan_notified, 1, "nova e-pošta z novo ceno");
+    const row = db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(pid);
+    assert.ok(Date.parse(row.effective_at) - Date.now() >= 30 * day - 1000, row.effective_at);
+    const mail = stripe.calls.filter((c) => c.host === "api.resend.com" && /nova cena/.test(c.body.subject)).at(-1).body;
+    assert.match(mail.text, /129,00/);
+    // Ob starem podaljšanju se cena v Stripu ne zamenja.
+    await run(new Date(Date.parse(end) - 2 * day));
+    assert.equal(stripe.calls.filter((c) => c.path === "/v1/subscriptions/sub_a" && c.method === "POST").length, 0);
+    assert.equal((await run()).plan_notified, 0, "izračunan zapis ostane");
+  });
+});
+
+test("opomnik o obnovitvi: naročnina po stari, nižji ceni (SŠ letno 99 €) navede 99 €, ne današnjih 129 €", async () => {
+  await withAccounts(async ({ api, stripe, kid, subscribe }) => {
+    kid("Ana", "SS");
+    subscribe("evklid_ss_year", iso(20));
+    stripe.subs.sub_a.items.data[0].price = { id: "price_staro", lookup_key: null, nickname: "SŠ, šolsko leto", currency: "eur", recurring: { interval: "year" }, unit_amount: 9900 };
+    const out = await api.billing.billingDaily(new Date(), { force: true });
+    assert.equal(out.renewal, 1);
+    assert.equal(out.price_dropped, 0, "višja današnja cena se stari naročnini ne zaračuna");
+    const renewal = stripe.calls.filter((c) => c.host === "api.resend.com" && /obnovila/.test(c.body.text)).at(-1);
+    assert.match(renewal.body.text, /99,00/);
+    assert.doesNotMatch(renewal.body.text, /129,00/);
+  });
+});
+
+test("e-pošta ob prehodu med paketoma z isto ceno: ne govori o novi ali nižji ceni", async () => {
+  const { planChangeEmail } = await import("../server/accounts/email.js");
+  const up = planChangeEmail({ planText: "SŠ, šolsko leto", amountText: "99,00 €", dateText: "1. 9. 2027", up: false, same: true, higher: true }, "https://x");
+  assert.match(up.text, /Cena se ne spremeni: 99,00/);
+  assert.match(up.text, /Profil ima novo stopnjo odprto že zdaj/);
+  assert.doesNotMatch(up.text, /cenejša/);
+  assert.doesNotMatch(up.subject, /nova cena/);
+  const down = planChangeEmail({ planText: "OŠ, šolsko leto", amountText: "99,00 €", dateText: "1. 9. 2027", up: false, same: true, higher: false }, "https://x");
+  assert.match(down.text, /Do takrat ostane odprta tudi višja stopnja/);
 });
 
 test("znižana cena (SŠ letno 139 → 99 €): stara naročnina preide na novo ceno tik pred podaljšanjem, ne prej", async () => {
@@ -764,7 +839,7 @@ test("znižana cena (SŠ letno 139 → 99 €): stara naročnina preide na novo 
   });
 });
 
-test("arhivirana cena v Stripu (po spremembi zneska): paket po metadata.plan_key ali nazivu; nadgradnja 0 € se ne ponudi", async () => {
+test("arhivirana cena v Stripu (po spremembi zneska): paket po metadata.plan_key ali nazivu; nadgradnja OŠ → SŠ letno z doplačilom", async () => {
   const { planOfPrice } = await import("../server/accounts/plans.js");
   assert.equal(planOfPrice({ lookup_key: "evklid_ss_year" }).key, "evklid_ss_year");
   assert.equal(planOfPrice({ lookup_key: null, metadata: { plan_key: "evklid_faks_month" } }).key, "evklid_faks_month");
@@ -775,9 +850,9 @@ test("arhivirana cena v Stripu (po spremembi zneska): paket po metadata.plan_key
   await withAccounts(async ({ call, kid, subscribe }) => {
     kid("Ana", "OS");
     subscribe("evklid_1_year");
-    // OŠ letno → SŠ letno je ista cena (99 €): ni nadgradnje z doplačilom, faks (199 €) ostane.
+    // OŠ letno (99 €) → SŠ letno (129 € od 2026-11-25) in faks (199 €): obe nadgradnji z doplačilom.
     const acc = (await call("/api/account")).body;
-    assert.deepEqual(acc.upgrade.options.map((o) => o.key), ["evklid_faks_year"]);
+    assert.deepEqual(acc.upgrade.options.map((o) => o.key), ["evklid_ss_year", "evklid_faks_year"]);
   });
 });
 
@@ -860,7 +935,7 @@ test("75 %: zajamčeni AI po paketih, skupen delež družine, regijske cene po p
   // total = vrednost iz tabele (Predlog A), usd = meja paketa = total − brezplačni rep 0,2 $ na profil (Družina 4 profili).
   const tot = (key) => [g(key).total, g(key).usd];
   assert.deepEqual(["evklid_1_month", "evklid_ss_month", "evklid_faks_month"].map(tot), [[1.9, 1.7], [2.9, 2.7], [4.452, 4.252]]);
-  assert.deepEqual(["evklid_1_year", "evklid_ss_year", "evklid_faks_year"].map(tot), [[1.7, 1.5], [1.7, 1.5], [3.693, 3.493]]);
+  assert.deepEqual(["evklid_1_year", "evklid_ss_year", "evklid_faks_year"].map(tot), [[1.7, 1.5], [2.3, 2.1], [3.693, 3.493]]);
   assert.deepEqual(g("evklid_druzina_month"), { usd: 2.4, total: 3.2, profiles: 4, pool: true });
   assert.deepEqual(g("evklid_druzina_year"), { usd: 1.8, total: 2.6, profiles: 4, pool: true });
   assert.deepEqual(g("evklid_druzina_student_month"), { usd: 4.7, total: 5.5, profiles: 4, pool: true });
@@ -920,7 +995,7 @@ test("75 %: zajamčeni AI po paketih, skupen delež družine, regijske cene po p
   // Stalni tečaj z rezervo 20 % (brez svežih tečajev, j 2026-11-06 12:53).
   assert.equal(regionalGuaranteeUsd(inr[0]), guaranteeFromPrice(399 * 0.0098 * 0.8));
   // Darilo = letna cena stopnje; dokup 75 % (kredit nima hitrega načina): 5 / 10 / 20 € → 1,00 / 2,28 / 4,83 $.
-  assert.deepEqual(GIFT_PRICES, { OS: 9900, SS: 9900, FAKS: 19900 });
+  assert.deepEqual(GIFT_PRICES, { OS: 9900, SS: 12900, FAKS: 19900 });
   assert.deepEqual(CREDIT_PACKS.map((p) => creditUsdFor(p.amount)), [1, 2.13, 4.27]); // največ 25 % plačila brez DDV po najvišji stopnji EU (27 %)
   for (const c of [500, 1000, 2000, 12345]) assert.ok(((c / 100) * 0.985 - 0.25 - creditUsdFor(c) * 0.92) / (c / 100) >= 0.75 - 1e-9, `dokup ${c}`);
 });
@@ -1400,4 +1475,68 @@ test("A2: promocijska koda Stripa – meja iz plačanega obdobja; 100 % popust =
     api.paidPeriods.refund(pid, "in_1", 0.9);
     assert.ok(cap()[0].usd <= aiCapFromEur(2, VAT_RATE) + 0.002, `po vračilu 90 %: ${cap()[0].usd}`);
   });
+});
+
+test("#759 strežnik: konec preizkusa z namigom ponudbe, offer_reason pod 15, cenik v valuti računa, plačljiva dnevna meja", async () => {
+  await withAccounts(async ({ db, api, call, kid, pid, subscribe }) => {
+    // Preizkus (nopay »trial«): 16-letnik dobi namig za starša, 12-letnik ne (pod 15 brez cene), le razlog.
+    db.prepare("UPDATE parents SET trial_ends_at = ? WHERE id = ?").run(new Date(Date.now() + 3 * 86400000).toISOString(), pid);
+    const teen = kid("Tim", "SS", YEAR - 17);
+    const young = kid("Ana", "OS", YEAR - 12);
+    const t = api.aiUsage.blockFor(teen, "block.freeTail");
+    assert.equal(t.code, "block.trialOut");
+    assert.equal(t.hint, "block.hintParent");
+    assert.equal(t.offer_reason, undefined);
+    const y = api.aiUsage.blockFor(young, "block.freeTail");
+    assert.equal(y.code, "block.trialOut");
+    assert.equal(y.hint, undefined);
+    assert.equal(y.offer_reason, "under_15");
+    // Cenik za prijavljen račun: valuta (pretekle) naročnine kot pay-link (currencyOf), ne ?country=.
+    assert.equal((await call("/api/account/prices?country=SI")).body.currency, "EUR");
+    db.prepare("UPDATE parents SET sub_plan = 'evklid_1_month_inr', sub_status = 'canceled' WHERE id = ?").run(pid);
+    const p = (await call("/api/account/prices?country=SI")).body;
+    assert.equal(p.currency, "INR");
+    // Število na kartici je meja, ki jo plačan paket res da (rightsFor po stopnji profila).
+    db.prepare("UPDATE students SET parent_id = NULL WHERE id IN (?, ?)").run(teen, young);
+    for (const level of ["OS", "SS", "FAKS"]) {
+      const sid = kid(level, level, YEAR - 20);
+      subscribe({ OS: "evklid_1_month", SS: "evklid_ss_month", FAKS: "evklid_faks_month" }[level]);
+      assert.equal(api.rightsFor(sid).dailyQuestions, p.paid_daily_questions[level], level);
+      db.prepare("UPDATE students SET parent_id = NULL WHERE id = ?").run(sid);
+    }
+  });
+});
+
+test("K-13: vsa plačila so dejanja imetnika računa (zaklep računa), odstop ostane dosegljiv", async () => {
+  const { ownerOnly } = await import("../server/accounts/account-lock.js");
+  for (const p of ["checkout", "portal", "upgrade", "pass", "credit", "gift", "podari"]) assert.ok(ownerOnly(`/billing/${p}`, "POST"), p);
+  assert.ok(!ownerOnly("/billing/pass/confirm", "POST"));
+  assert.ok(!ownerOnly("/billing/credit", "GET"), "osvežitev dokupa po plačilu ne zahteva gesla");
+  assert.ok(!ownerOnly("/withdrawal", "POST"), "gumb za odstop brez ovir");
+});
+test("K-13: država za cene samo iz zanesljivega vira (EVKLID_ZAUPAJ_CF=1), sicer evri", async () => {
+  const cenik = async (zaupaj, headers, q = "") => {
+    const prej = process.env.EVKLID_ZAUPAJ_CF;
+    if (zaupaj) process.env.EVKLID_ZAUPAJ_CF = "1";
+    else delete process.env.EVKLID_ZAUPAJ_CF;
+    try {
+      const app = express();
+      mountAccounts(app, openDb(":memory:"), { accounts: true, scheduler: false, stripeKey: "sk_test_x", fetchFn: fakeStripe().fetchFn, log: { error() {} } });
+      const server = app.listen(0);
+      try {
+        return (await (await fetch(`http://127.0.0.1:${server.address().port}/api/account/prices${q}`, { headers })).json()).currency;
+      } finally {
+        server.close();
+      }
+    } finally {
+      if (prej === undefined) delete process.env.EVKLID_ZAUPAJ_CF;
+      else process.env.EVKLID_ZAUPAJ_CF = prej;
+    }
+  };
+  // Glavo in ?country= lahko pošlje vsak: brez zanesljivega vira ostane cena v evrih.
+  assert.equal(await cenik(false, { "cf-ipcountry": "IN" }), "EUR");
+  assert.equal(await cenik(false, {}, "?country=IN"), "EUR");
+  // Za posrednikom Cloudflare (glavo nastavi Cloudflare) regijska cena ostane.
+  assert.equal(await cenik(true, { "cf-ipcountry": "IN" }), "INR");
+  assert.equal(await cenik(true, { "cf-ipcountry": "SI" }), "EUR");
 });

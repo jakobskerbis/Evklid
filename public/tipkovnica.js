@@ -17,7 +17,7 @@ import { chapterProfile, fxGroupFor } from "./graph/tipke-poglavja.js";
 import { brisiNazaj } from "./vnos-formul.js";
 import {
   layoutFor, FX_GROUPS, CAS_SL, KEM_GROUPS, KEM_LETTERS, KEM_CHARGE, NUM_TOP_MATH, NUM_TOP_TEXT, EMAIL_CHIPS, URL_CHIPS, isUrlField,
-  fieldKind, usesOwnKeyboard, applyTemplate, prettyIns, digitFor, autoCapNeeded, doubleSpaceAt, wordsBack, autocorrect, deleteBack, stepCaret, withUnit, PREF_KEY, MODES, parsePrefs, suggest, glideDecode,
+  fieldKind, usesOwnKeyboard, applyTemplate, prettyIns, digitFor, autoCapNeeded, doubleSpaceAt, wordsBack, autocorrect, deleteBack, stepCaret, withUnit, PREF_KEY, MODES, parsePrefs, suggest, glideDecode, MOJE_KEY, parseMoje, mojeAdd, mojeDel, mojeFrom,
 } from "./tipkovnica-data.js";
 
 const touch = () => typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
@@ -31,6 +31,14 @@ const lsGet = (k) => {
 };
 
 let prefs = parsePrefs(lsGet(PREF_KEY));
+// »Moje tipke« na napravi (tipkovnica-data.js MOJE_KEY)
+let moje = parseMoje(lsGet(MOJE_KEY));
+const saveMoje = (m) => {
+  moje = m;
+  try {
+    localStorage.setItem(MOJE_KEY, JSON.stringify(m));
+  } catch {}
+};
 const savePrefs = () => {
   try {
     localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
@@ -161,6 +169,7 @@ export function openKeyboard(field, { layer } = {}) {
 
 /** Skrij tipkovnico. blur: na telefonu polje izgubi fokus (kazalec izgine). */
 export function hideKeyboard({ blur = false } = {}) {
+  nehajSlediti?.();
   if (!S.open) return;
   S.open = false;
   clearTimers(); // držanje ⌫ / ← / → se ustavi
@@ -194,14 +203,114 @@ function emit() {
   window.dispatchEvent(new CustomEvent("evklid:tipkovnica", { detail: { open: S.open, field: S.field, layer: S.layer } }));
 }
 
+// Isti pogoj kot v tipkovnica.css (UX-106): tam tipkovnica stoji desno čez vso višino.
+const OB_STRANI = "(orientation: landscape) and (max-height: 500px) and (min-width: 600px)";
 // Vsebina se enkrat dvigne: polje mora biti vidno nad tipkovnico.
 function lift(field, first) {
   if (!S.open || !board) return;
   const h = board.offsetHeight;
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
-  const bottom = (window.visualViewport?.height || innerHeight) - h - 8;
+  const bottom = meja(h);
+  if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field);
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+}
+
+// Spodnji rob vidnega dela nad tipkovnico. Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti
+// pogoj), polja od spodaj ne prekrije. Pogoj iz CSS, ne iz lege plošče: ob odpiranju je plošča še sredi animacije.
+function meja(h = board.offsetHeight) {
+  const ob = matchMedia(OB_STRANI).matches;
+  return (window.visualViewport?.height || innerHeight) - (ob ? 0 : h) - 8;
+}
+
+// Besedilo naloge lahko zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje, počasna povezava): polje bi
+// zdrsnilo pod tipkovnico (pregled profila B 1. 12.: 4 od 10 pri pisavah z zamikom 1,5 s). Zato do 10 s ob vsaki
+// spremembi velikosti kartice vsebino po potrebi dvignemo (pogled pomaknemo le navzdol), dokler je tipkovnica odprta
+// za to polje. Sledenje se konča, ko učenec odda odgovor (»Preveri«: aplikacija tedaj pokaže povratno informacijo) ali
+// ob pomiku navzgor, ki ga ni naredilo sledenje (učenec z drsnikom ali tipkami, aplikacija), pregled #1243: po »Preveri«
+// je sledenje pogled vleklo nazaj do polja, povratna informacija je ostala pod tipkovnico.
+let nehajSlediti = null;
+// Kartica naloge: Vadnica, pole, tekmovanja (.card.task) in naloga preizkusa znanja v pilotu (.pn-quiz-task, UX-143:
+// na 360 × 740 je tipkovnica prekrila »Tega še ne znam«).
+const NALOGA = ".card.task, .pn-quiz-task";
+function slediNalogi(field) {
+  nehajSlediti?.();
+  const card = field.closest(NALOGA);
+  if (!card || typeof ResizeObserver !== "function") return;
+  const sc = drsnik(field);
+  const poz = () => (sc ? sc.scrollTop : scrollY);
+  let zadnja = poz();
+  const rocno = () => konec();
+  // Pomik navzgor, ki ga ni naredil pokaziNalogo (ta pogled le dviguje), je učenčev.
+  const pomik = (e) => {
+    if (e.target !== (sc || document)) return;
+    const p = poz();
+    if (p < zadnja - 1) return konec();
+    zadnja = p;
+  };
+  const ro = new ResizeObserver(() => {
+    if (!S.open || S.field !== field || !field.isConnected) return konec();
+    pokaziNalogo(field, field.getBoundingClientRect(), meja(), true);
+    zadnja = poz();
+  });
+  const cas = setTimeout(konec, 10000);
+  const form = field.form;
+  function konec() {
+    ro.disconnect();
+    clearTimeout(cas);
+    removeEventListener("wheel", rocno, true);
+    removeEventListener("touchmove", rocno, true);
+    removeEventListener("scroll", pomik, true);
+    form?.removeEventListener("submit", rocno, true);
+    if (nehajSlediti === konec) nehajSlediti = null;
+  }
+  addEventListener("wheel", rocno, { capture: true, passive: true });
+  addEventListener("touchmove", rocno, { capture: true, passive: true });
+  addEventListener("scroll", pomik, { capture: true, passive: true });
+  form?.addEventListener("submit", rocno, true);
+  ro.observe(card);
+  nehajSlediti = konec;
+}
+
+// Drsni pogled, v katerem je polje (npr. #view-auth na telefonu), ali null, če drsi okno.
+function drsnik(field) {
+  let sc = field.parentElement;
+  while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  return sc === document.body ? null : sc;
+}
+
+// Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
+// je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Kartica, ki
+// gre cela med glavo in tipkovnico, je cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«; pregled
+// profila B 1. 12.), z najmanjšim premikom. Rob okoli nje je 8 px ali manj, če gre ravno še na zaslon (pregled #1243:
+// kartica 440 px v prostoru 448 px je pustila gumb pod tipkovnico). Daljša kartica gre na vrh, če je polje tedaj nad
+// tipkovnico, tudi ko je polje že vidno (gumb pod njim gre tako na zaslon, pregled #1243); sicer je polje tik nad
+// tipkovnico in nad njim čim več besedila. samoNavzdol (slediNalogi): vsebino le dvignemo, pogleda nazaj navzgor ne
+// vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
+// le da ležeče (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
+function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
+  const card = field.closest(NALOGA);
+  if (!card) return false;
+  const sc = drsnik(field);
+  // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
+  const glava = document.querySelector("body > .topbar");
+  const zgoraj = sc ? sc.getBoundingClientRect().top : glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0;
+  const k = card.getBoundingClientRect();
+  const tk = bottom + 8; // zgornji rob tipkovnice (ležeče spodnji rob zaslona)
+  const rob = Math.max(0, Math.min(8, (tk - zgoraj - k.height) / 2));
+  const vrh = k.top - zgoraj - rob; // premik, ki postavi kartico na vrh
+  let d;
+  if (k.height <= tk - zgoraj) d = Math.min(Math.max(0, k.bottom - tk + rob), vrh);
+  else {
+    const spodaj = r.bottom - bottom; // premik, ki postavi polje tik nad tipkovnico
+    d = Math.max(spodaj, vrh);
+  }
+  if (samoNavzdol) d = Math.max(0, d);
+  // Ob prvi postavitvi se pomakne vedno, tudi za 0: takojšen pomik ustavi gladki pomik aplikacije (nextPractice
+  // scrollIntoView »smooth«), ki bi sicer tekel naprej proti cilju, izračunanemu pred tipkovnico (pregled #1243:
+  // ležeče 844 × 390 je kartica ostala pod zaslonom, [878, 1184]).
+  if (Math.abs(d) >= 1 || !samoNavzdol) (sc || window).scrollBy({ top: Math.abs(d) >= 1 ? d : 0, behavior: "instant" });
+  return true;
 }
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne
@@ -289,6 +398,8 @@ function ctxChips() {
     html: list
       .map((c) => {
         const o = Array.isArray(c) ? { label: c[0], ins: c[1] ?? c[0] } : c;
+        // { layer }: »Vse tipke« odpre plast (tipke teme nad tipkovnico, tutorChips)
+        if (o.layer) return chip(o.i18n ? t(o.i18n) : o.label, { a: "layer", v: o.layer }, "all");
         return chip(o.label, o.unit ? { a: "unit", v: o.ins ?? o.label } : { a: "ins", v: o.ins ?? o.label }, o.unit ? "unit" : "");
       })
       .join(""),
@@ -396,12 +507,27 @@ function subtabs(list, cur, act) {
     .join("")}</div>`;
 }
 
+/** Stran »Moje«: učenčeve tipke, »+« (doda izbrano ali zapis pred kazalcem) in »Uredi« (tap odstrani). */
+function mojeHtml(sec, cols) {
+  const list = moje[sec] || [];
+  const ed = S.mojeEdit && list.length;
+  const ks = list.map((x) =>
+    ed
+      ? key(x, { a: "mojeDel", v: x, sec }, { cls: "sm moje del", aria: t("tk.mojeDel", { s: x }), html: `<span aria-hidden="true">×</span>${chemLabel(x)}` })
+      : key(x, { a: "lit", v: x, moje: true }, { cls: "sm moje", html: chemLabel(x) }),
+  );
+  const add = key("+", { a: "mojeAdd", v: sec }, { cls: "fn sm", aria: t("tk.mojeAdd") });
+  const edit = list.length ? key(t(ed ? "tk.mojeDone" : "tk.mojeEdit"), { a: "mojeEdit" }, { cls: "fn word sm w15" }) : "";
+  const hint = list.length ? "" : `<span class="tk-moje-hint">${esc(t("tk.mojeHint"))}</span>`;
+  return `<div class="tk-grid tk-scroll" style="--cols:${cols}">${ks.join("")}${add}${edit}${hint}</div>`;
+}
+
 function fxHtml() {
   if (!FX_GROUPS.some(([id]) => id === S.fxg)) S.fxg = FX_GROUPS[0][0];
   const g = FX_GROUPS.find(([id]) => id === S.fxg);
   const toNum = S.layers.some((l) => layerId(l) === "num") ? key("123", { a: "layer", v: "num" }, { cls: "fn sm w15" }) : "";
   return `${subtabs(FX_GROUPS.map(([id, k]) => [id, t(k)]), S.fxg, "fxg")}
-    <div class="tk-grid tk-scroll" style="--cols:5">${g[2].map(([l, ins]) => fxKey(g[0], l, ins)).join("")}</div>
+    ${S.fxg === "moje" ? mojeHtml("mat", 5) : `<div class="tk-grid tk-scroll" style="--cols:5">${g[2].map(([l, ins]) => fxKey(g[0], l, ins)).join("")}</div>`}
     <div class="tk-row">${toNum}${leftKey()}${rightKey()}${bsKey()}${goKey()}</div>`;
 }
 
@@ -415,15 +541,16 @@ function fxKey(group, l, ins) {
 }
 
 function symName(g) {
-  return g === "analiza" ? t("sc.grp.ana") : t(`tk.g.${g}`);
+  return g === "analiza" ? t("sc.grp.ana") : g === "moje" ? t("tk.moje") : t(`tk.g.${g}`);
 }
 function symHtml() {
   const s = studentSettings() || {};
-  const all = symGroups(stopnja(s), s.subject, S.layers.some((l) => layerId(l) === "kem"));
+  const all = [...symGroups(stopnja(s), s.subject, S.layers.some((l) => layerId(l) === "kem")), "moje"];
   if (!all.includes(S.symg)) S.symg = all[0];
   const tabs = subtabs(all.map((g) => [g, symName(g)]), S.symg, "symg");
   // Σ → Kemija: iste strani kot zavihek »Kem« (j, 13. 11.), strani v drugi, nižji vrsti čipov
   if (S.symg === "kemija") return tabs + kemBody(true);
+  if (S.symg === "moje") return `${tabs}${mojeHtml("sym", 6)}<div class="tk-row">${leftKey()}${rightKey()}${bsKey()}${goKey()}</div>`;
   const sl = currentLang() === "sl";
   return `${tabs}
     <div class="tk-grid tk-scroll" style="--cols:6">${GROUPS[S.symg].keys.map((k) => key(k.label, { a: "ins", v: k.ins }, { cls: "sym", aria: sl && k.title ? k.title : "" })).join("")}</div>
@@ -509,7 +636,8 @@ function kemBody(inSym = false) {
     const syms = ELEMENT_SYMBOLS.filter((x) => x[0] === S.kemL);
     const el = (x) => key(x, { a: "ins", v: x }, { cls: "el", aria: [x, elName(x)].filter(Boolean).join(" "), tip: elName(x) });
     rows = KEM_LETTERS.map((r) => `<div class="tk-row">${r.map(letter).join("")}</div>`).join("") + `<div class="tk-row tk-els">${syms.map(el).join("")}</div>`;
-  } else rows = g[2].map(row).join("");
+  } else if (S.kemg === "moje") rows = mojeHtml("kem", 6);
+  else rows = g[2].map(row).join("");
   const page = subtabs(KEM_GROUPS.map(([id, label]) => [id, t(label)]), S.kemg, "kemg").replace('class="tk-sub"', `class="tk-sub${inSym ? " tk-sub2" : ""}"`);
   return `${page}
     ${rows}
@@ -853,6 +981,16 @@ const buzz = () => {
   }
 };
 
+/** Kratko obvestilo nad tipkami (izgine samo). */
+function say(text) {
+  const p = document.createElement("div");
+  p.className = "tk-pop tk-say";
+  p.setAttribute("role", "status");
+  p.textContent = text;
+  board?.querySelector(".tk-in")?.appendChild(p);
+  setTimeout(() => p.remove(), 3500);
+}
+
 // Prilepi iz odložišča (telefon lahko vpraša za dovoljenje); če ne gre, pove, kako drugače.
 async function paste(f) {
   try {
@@ -880,6 +1018,22 @@ function act(a) {
   if (a.a === "symg") return (S.symg = a.v), render();
   if (a.a === "kemg") return (S.kemg = a.v), render();
   if (a.a === "kemL") return (S.kemL = a.v), render();
+  if (a.a === "mojeEdit") return (S.mojeEdit = !S.mojeEdit), render();
+  if (a.a === "mojeDel") {
+    saveMoje(mojeDel(moje, a.sec, a.v));
+    if (!moje[a.sec].length) S.mojeEdit = false;
+    return render();
+  }
+  if (a.a === "mojeAdd") {
+    const f = target();
+    const v = String(f?.value ?? f?.textContent ?? "");
+    const r = (f && sel(f)) || [v.length, v.length];
+    const x = mojeFrom(v, r[0], r[1]);
+    if (!x) return say(t("tk.mojeHint"));
+    S.mojeEdit = false;
+    saveMoje(mojeAdd(moje, a.v, x));
+    return render();
+  }
   if (a.a === "hide") return hideKeyboard({ blur: true });
   if (a.a === "globe") return toSystem();
   if (a.a === "sh") {
@@ -1185,6 +1339,14 @@ function wireBoard() {
     // pritisk lahko začetek potega (j, 4. 11.: »naj se ta vrsta ne klikne, če podrsaš po njej«).
     const scroller = b.closest(".tk-ctx, .tk-scroll, .tk-sub, .tk-tablist");
     if (scroller) down.scroll = [scroller, scroller.scrollLeft, scroller.scrollTop];
+    // »Moje tipke«: dolg pritisk vklopi urejanje (bližnjica za »Uredi«); tipka se ob tem ne vpiše
+    if (a?.moje)
+      down.lp = setTimeout(() => {
+        if (down?.b !== b) return;
+        down.moved = true;
+        S.mojeEdit = true;
+        render();
+      }, 500);
     if (!scroller && (a?.a === "char" || a?.a === "ins" || a?.a === "lit")) {
       down.done = true;
       down.f = S.field;

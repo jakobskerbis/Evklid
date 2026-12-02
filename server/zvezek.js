@@ -1,0 +1,270 @@
+// Zvezek (1. različica; odločitev j 1. 12. 2026): samostojen del Evklida, beležnica s pisalom (knjižnica zvezkov,
+// strani karo / črte / prazno, poteze s pritiskom). Odjemalec je public/zvezek/ (naloži se šele ob odprtju).
+//
+// Vidnost (j 1. 12. 2026): Zvezek je odprt samo računom, katerih POTRJEN e-naslov je na seznamu EVKLID_ZVEZEK_EMAILS
+// (isti razčlenjevalnik kot EVKLID_ADMIN_EMAILS). Prazen ali nenastavljen seznam = Zvezek je izklopljen za vse. Za vse
+// ostale poti /api/students/:id/zvezek… ne obstajajo: zahteva gre naprej kot neznana pot (404), ne 403, da del ni
+// viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
+//
+//   GET    /api/students/:id/zvezek                         → { zvezki, meje }
+//   POST   /api/students/:id/zvezek            { naslov, predloga }        → 201 { zvezek } (z eno prazno stranjo)
+//   PATCH  /api/students/:id/zvezek/:zid       { naslov }                   → { zvezek }
+//   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi)
+//   GET    /api/students/:id/zvezek/:zid                                    → { zvezek, strani: [{ …, vsebina }] }
+//   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za? }          → 201 { stran } (za = id strani, za katero)
+//   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
+//   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
+//
+// Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
+//   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [] }
+//   o = orodje ("pero" | "oznacevalec"), b = barva (PERO_BARVE, oznacevalec samo "rumena"), d = debelina (0 | 1),
+//   r = 1 za poravnano obliko (daljica, pravokotnik, ob ravnilu: brez glajenja in pritiska),
+//   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
+//       prva točka absolutno, ostale kot razlike; p = pritisk 0–100.
+//   predmeti: živi predmeti Evklida (graf, kalkulator …) pridejo v naslednjih različicah (public/zvezek/evklid.js);
+//   zdaj mora biti seznam prazen.
+// Sinhronizacija: vsaka stran ima različico. Zapis na staro različico se zavrne (409); odjemalec obdrži obe kopiji.
+import express from "express";
+import { seal, unseal } from "./crypto-polje.js";
+import { emailList } from "./accounts/pilot-meja.js";
+
+export const PREDLOGE = ["karo", "crte", "prazno"];
+// Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
+// predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
+export const PERO_BARVE = ["modra", "grafit", "rdeca"];
+const OZN_BARVE = ["rumena"];
+export const STRAN_W = 800;
+export const STRAN_H = 1120;
+const MAX_NASLOV = 80;
+export const MAX_POTEZ = 6000; // na stran (odjemalec: public/zvezek/poteza.js MAX_POTEZ)
+export const MAX_TOCK = 4000; // na potezo (odjemalec daljše poteze razdeli: poteza.js razdeli)
+const X_MAX = STRAN_W * 4 + 800, Y_MAX = STRAN_H * 4 + 800;
+const env = (k, d) => {
+  const n = Number(process.env[k]);
+  return Number.isFinite(n) && n > 0 ? n : d;
+};
+// Meje na profil (disk na Renderju ima 1 GB, v njem tudi baza in kopije): število zvezkov, strani, velikost strani in
+// skupna velikost vseh strani. Telo zahteve za stran ima svojo mejo (server/app.js, 1 MB).
+export const meje = () => ({
+  zvezki: env("EVKLID_ZVEZEK_ZVEZKI", 50),
+  strani: env("EVKLID_ZVEZEK_STRANI", 150),
+  stranB: env("EVKLID_ZVEZEK_STRAN_B", 512_000),
+  skupajB: env("EVKLID_ZVEZEK_SKUPAJ_B", 15_000_000),
+});
+
+// Zvezek je odprt računu s potrjenim e-naslovom na seznamu EVKLID_ZVEZEK_EMAILS (seznam se prebere ob vsakem klicu).
+export function zvezekOdprt(parent, okolje = process.env) {
+  if (!parent || parent.is_guest || !parent.email_verified_at) return false;
+  const seznam = emailList(okolje.EVKLID_ZVEZEK_EMAILS);
+  return seznam.length > 0 && seznam.includes(String(parent.email || "").trim().toLowerCase());
+}
+export const ZVEZEK_POT = /^\/api\/students\/[^/]+\/zvezek(\/|$)/i;
+
+const celo = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+
+// Preveri in očisti vsebino strani; vrne { json } ali { napaka }.
+export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
+  if (!raw || typeof raw !== "object" || raw.v !== 1 || !Array.isArray(raw.poteze)) return { napaka: "Stran ni v pravilni obliki." };
+  if (raw.poteze.length > MAX_POTEZ) return { napaka: "Na strani je preveč potez." };
+  if (raw.predmeti !== undefined && !(Array.isArray(raw.predmeti) && raw.predmeti.length === 0)) return { napaka: "Stran ni v pravilni obliki." };
+  const poteze = [];
+  for (const p of raw.poteze) {
+    if (!p || typeof p !== "object") return { napaka: "Poteza ni v pravilni obliki." };
+    const barve = p.o === "pero" ? PERO_BARVE : p.o === "oznacevalec" ? OZN_BARVE : null;
+    if (!barve || !barve.includes(p.b) || !(p.d === 0 || p.d === 1)) return { napaka: "Poteza ni v pravilni obliki." };
+    const t = p.t;
+    if (!Array.isArray(t) || t.length < 3 || t.length % 3 || t.length > 3 * MAX_TOCK) return { napaka: "Poteza ni v pravilni obliki." };
+    // Vsaka točka (vsota razlik) na strani z robom 100 točk, pritisk 0–100.
+    let x = 0, y = 0, pr = 0;
+    for (let i = 0; i < t.length; i += 3) {
+      if (!celo(t[i], -X_MAX, X_MAX) || !celo(t[i + 1], -Y_MAX, Y_MAX) || !celo(t[i + 2], -100, 100)) return { napaka: "Poteza ni v pravilni obliki." };
+      x += t[i];
+      y += t[i + 1];
+      pr += t[i + 2];
+      if (x < -400 || x > STRAN_W * 4 + 400 || y < -400 || y > STRAN_H * 4 + 400 || pr < 0 || pr > 100) return { napaka: "Poteza ni v pravilni obliki." };
+    }
+    poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
+  }
+  const json = JSON.stringify({ v: 1, poteze, predmeti: [] });
+  if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
+  return { json };
+}
+const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
+// Ime zvezka: samo besedilo (drugo, npr. seznam ali predmet, je neveljavno in da prazno ime → 400).
+const cistNaslov = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, MAX_NASLOV) : "");
+// Id iz telesa zahteve: celo število ali niz števk; drugo je neveljavno (NaN).
+const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "string" && /^\d{1,15}$/.test(v) ? Number(v) : NaN);
+
+export function mountZvezek(app, store, { loadStudent }) {
+  const db = store.db;
+  db.exec(`
+    -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
+    CREATE TABLE IF NOT EXISTS zvezki (
+      id INTEGER PRIMARY KEY,
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      naslov TEXT NOT NULL,
+      predloga TEXT NOT NULL DEFAULT 'karo',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_zvezki_student ON zvezki(student_id, updated_at);
+    CREATE TABLE IF NOT EXISTS zvezek_strani (
+      id INTEGER PRIMARY KEY,
+      zvezek_id INTEGER NOT NULL REFERENCES zvezki(id) ON DELETE CASCADE,
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      polozaj INTEGER NOT NULL,
+      predloga TEXT NOT NULL DEFAULT 'karo',
+      vsebina TEXT NOT NULL,
+      velikost INTEGER NOT NULL DEFAULT 0,
+      razlicica INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_zvezek_strani ON zvezek_strani(zvezek_id, polozaj);
+    CREATE INDEX IF NOT EXISTS idx_zvezek_strani_student ON zvezek_strani(student_id);
+  `);
+
+  // node:sqlite nima db.transaction: BEGIN / COMMIT, ob napaki ROLLBACK (gnezdeno v že odprti transakciji brez nje).
+  const transakcija = (fn) => () => {
+    if (db.isTransaction) return fn();
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const v = fn();
+      db.exec("COMMIT");
+      return v;
+    } catch (e) {
+      db.exec("ROLLBACK");
+      throw e;
+    }
+  };
+  const id = (v) => (/^\d+$/.test(String(v)) ? Number(v) : NaN);
+  const poraba = (sid) => db.prepare("SELECT COUNT(*) AS strani, COALESCE(SUM(velikost), 0) AS bajti FROM zvezek_strani WHERE student_id = ?").get(sid);
+  const mejeZa = (sid) => {
+    const m = meje();
+    const p = poraba(sid);
+    return { strani: { used: p.strani, limit: m.strani }, bajti: { used: p.bajti, limit: m.skupajB } };
+  };
+  const zvezekJson = (z) => ({
+    id: z.id,
+    naslov: unseal(z.naslov),
+    predloga: z.predloga,
+    strani: db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ?").get(z.id).n,
+    posodobljen: z.updated_at,
+  });
+  const stranJson = (s, zVsebino = true) => ({
+    id: s.id,
+    polozaj: s.polozaj,
+    predloga: s.predloga,
+    razlicica: s.razlicica,
+    posodobljen: s.updated_at,
+    ...(zVsebino ? { vsebina: JSON.parse(unseal(s.vsebina, PRAZNA) || PRAZNA) } : {}),
+  });
+  const novaStran = (zid, sid, polozaj, predloga) =>
+    db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, seal(PRAZNA), PRAZNA.length).lastInsertRowid;
+  const dotakni = (zid) => db.prepare("UPDATE zvezki SET updated_at = datetime('now') WHERE id = ?").run(zid);
+
+  // Vse poti so v svojem usmerjevalniku; brez dovoljenja (vrata) gre zahteva mimo njih kot neznana pot.
+  const r = express.Router({ mergeParams: true });
+  const profil = (req, res) => loadStudent(req, res);
+  const svoj = (req, res) => {
+    const s = profil(req, res);
+    if (!s) return null;
+    const z = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ?").get(id(req.params.zid), s.id);
+    if (!z) return void res.status(404).json({ error: "Zvezek ne obstaja." });
+    return { s, z };
+  };
+  const svojaStran = (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return null;
+    const st = db.prepare("SELECT * FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(req.params.sid), o.z.id, o.s.id);
+    if (!st) return void res.status(404).json({ error: "Stran ne obstaja." });
+    return { ...o, st };
+  };
+
+  r.get("/", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const zvezki = db.prepare("SELECT * FROM zvezki WHERE student_id = ? ORDER BY updated_at DESC, id DESC").all(s.id).map(zvezekJson);
+    res.json({ zvezki, meje: mejeZa(s.id) });
+  });
+  r.post("/", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const naslov = cistNaslov(req.body?.naslov);
+    const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : "karo";
+    if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
+    const m = meje();
+    if (db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ?").get(s.id).n >= m.zvezki) return res.status(400).json({ error: "Imaš že največ zvezkov.", code: "zvezek_zvezki" });
+    if (poraba(s.id).strani >= m.strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
+    const zid = transakcija(() => {
+      const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga) VALUES (?, ?, ?)").run(s.id, seal(naslov), predloga).lastInsertRowid;
+      novaStran(z, s.id, 1, predloga);
+      return z;
+    })();
+    res.status(201).json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(zid)) });
+  });
+  r.get("/:zid", (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return;
+    const strani = db.prepare("SELECT * FROM zvezek_strani WHERE zvezek_id = ? ORDER BY polozaj, id").all(o.z.id).map((st) => stranJson(st));
+    res.json({ zvezek: zvezekJson(o.z), strani, meje: mejeZa(o.s.id) });
+  });
+  r.patch("/:zid", (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return;
+    const naslov = cistNaslov(req.body?.naslov);
+    if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
+    db.prepare("UPDATE zvezki SET naslov = ?, updated_at = datetime('now') WHERE id = ?").run(seal(naslov), o.z.id);
+    res.json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(o.z.id)) });
+  });
+  r.delete("/:zid", (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return;
+    db.prepare("DELETE FROM zvezki WHERE id = ?").run(o.z.id); // strani: ON DELETE CASCADE
+    res.json({ ok: true });
+  });
+  r.post("/:zid/strani", (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return;
+    if (poraba(o.s.id).strani >= meje().strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
+    const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : o.z.predloga;
+    const zaId = req.body?.za == null ? null : idTelesa(req.body.za);
+    if (Number.isNaN(zaId)) return res.status(400).json({ error: "Stran ni v pravilni obliki." });
+    const za = zaId == null ? null : db.prepare("SELECT polozaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ?").get(zaId, o.z.id);
+    if (req.body?.za != null && !za) return res.status(404).json({ error: "Stran ne obstaja." });
+    const sid = transakcija(() => {
+      let polozaj;
+      if (za) {
+        db.prepare("UPDATE zvezek_strani SET polozaj = polozaj + 1 WHERE zvezek_id = ? AND polozaj > ?").run(o.z.id, za.polozaj);
+        polozaj = za.polozaj + 1;
+      } else polozaj = (db.prepare("SELECT MAX(polozaj) AS m FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).m || 0) + 1;
+      dotakni(o.z.id);
+      return novaStran(o.z.id, o.s.id, polozaj, predloga);
+    })();
+    res.status(201).json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(sid)), meje: mejeZa(o.s.id) });
+  });
+  r.put("/:zid/strani/:sid", (req, res) => {
+    const o = svojaStran(req, res);
+    if (!o) return;
+    const c = cistaVsebina(req.body?.vsebina);
+    if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
+    if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
+    if (poraba(o.s.id).bajti - o.st.velikost + c.json.length > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });
+    const razlicica = o.st.razlicica + 1;
+    // Pogoj na različico tudi v zapisu: dva hkratna zapisa ne prepišeta drug drugega.
+    const n = db.prepare("UPDATE zvezek_strani SET vsebina = ?, velikost = ?, razlicica = ?, updated_at = datetime('now') WHERE id = ? AND razlicica = ?").run(seal(c.json), c.json.length, razlicica, o.st.id, o.st.razlicica).changes;
+    if (!n) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: db.prepare("SELECT razlicica FROM zvezek_strani WHERE id = ?").get(o.st.id).razlicica });
+    dotakni(o.z.id);
+    res.json({ razlicica });
+  });
+  r.delete("/:zid/strani/:sid", (req, res) => {
+    const o = svojaStran(req, res);
+    if (!o) return;
+    if (db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).n <= 1) return res.status(400).json({ error: "Zvezek mora imeti vsaj eno stran.", code: "zvezek_zadnja" });
+    db.prepare("DELETE FROM zvezek_strani WHERE id = ?").run(o.st.id);
+    dotakni(o.z.id);
+    res.json({ ok: true });
+  });
+
+  app.use("/api/students/:id/zvezek", (req, res, next) => (zvezekOdprt(req.parent) ? r(req, res, next) : next()));
+}

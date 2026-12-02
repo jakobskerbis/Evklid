@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
-import { pilotTasksReport, pilotTasksMarkdown, TOTAL, XP, SCAN_CONDITIONS, PHOTO_DAILY_MAX } from "../server/pilot-naloge.js";
+import { pilotTasksReport, pilotTasksMarkdown, TOTAL, XP, SCAN_CONDITIONS, PHOTO_DAILY_MAX, photoAllowed } from "../server/pilot-naloge.js";
 import { Leagues } from "../server/leagues.js";
 import { withoutPilotPhotos } from "../server/kopije.js";
 import fs from "node:fs";
@@ -54,8 +54,10 @@ async function withServer(fn) {
 // Račun z lastnim profilom (letnica rojstva `born`), potrjen e-naslov.
 async function account(client, store, email, born) {
   const call = client();
+  // Rojstni dan 1. 1.: starost je `born` vse leto. Z dnevom sredi januarja bi bil imetnik do tega dne leto mlajši in
+  // bi testi polnoletnih (18) in registracije (15) v prvih dneh januarja padli.
   const y = new Date().getFullYear() - born;
-  const r = await call("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, country: "SI", birth_date: `${y}-01-15` } });
+  const r = await call("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, country: "SI", birth_date: `${y}-01-01` } });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   store.db.prepare("UPDATE parents SET email_verified_at = datetime('now') WHERE email = ?").run(email);
   const s = await call("/api/students", { method: "POST", body: { name: "Maja", self: true, consent: true } });
@@ -180,8 +182,10 @@ test("pilot: fotografija samo ob soglasju, samo od 15 let, izbris in rok hrambe"
     assert.equal(photos(), 1);
     assert.match(store.db.prepare("SELECT consent FROM pilot_photos").get().consent, /30 dni/);
     assert.equal((await adult.call(`/api/students/${adult.sid}/pilot/scan`, { method: "POST", body: { cond: "screen", ok: true, image: "data:text/html;base64,AAAA", consent: true } })).status, 400);
-    // Mlajši od 15: kljukice ni, poskus s soglasjem zavrnjen in nič shranjeno.
-    assert.equal((await teen.call(`/api/students/${teen.sid}/pilot`)).body.photo.allowed, false);
+    // Mlajši od 15: kljukice ni, poskus s soglasjem zavrnjen in nič shranjeno. Od N-11 (pilot samo za polnoletne,
+    // j 2026-11-25) mlajši od 18 sploh ni član pilota (stanje member:false); meja 15 za fotografije ostane (photoAllowed).
+    assert.deepEqual((await teen.call(`/api/students/${teen.sid}/pilot`)).body, { member: false });
+    assert.equal(photoAllowed(store.db, teen.sid), false);
     r = await teen.call(`/api/students/${teen.sid}/pilot/scan`, { method: "POST", body: { cond: "light", ok: true, image: IMG, consent: true } });
     assert.equal(r.status, 403);
     assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM pilot_scans WHERE student_id = ?").get(teen.sid).n, 0);

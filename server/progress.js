@@ -1,7 +1,7 @@
 // Napredovanje: prilagodljiva težavnost, obvladanje tem, odklepanje sklopov,
 // preizkus znanja, razmaknjeno ponavljanje, XP in lestvica.
 import crypto from "node:crypto";
-import { getPath, getTopic, localTopic, localUnitTitle, baseTopicIds } from "./curriculum.js";
+import { getPath, getTopic, localTopic, localUnitTitle, baseTopicIds, pathKeyFor } from "./curriculum.js";
 import { conceptsOfTopics } from "../public/games/learn-link.js";
 import { sameSubject } from "./subjects.js";
 import { uiLanguage } from "../public/i18n/languages.js";
@@ -9,12 +9,13 @@ import { generateTask, hasGenerator, publicTask, hintSteps } from "./practice/in
 import { checkAnswer } from "./practice/check.js";
 import * as MATH from "../public/graph/math.js";
 import { CONTEST, TRAINING_TASKS, isCompetitionPath, topicsForYear } from "./competition.js";
-import { isExamPath, mockPlan, scaledScore, examGrade, ravenKeeps } from "./exams.js";
+import { isExamPath, mockPlan, scaledScore, examGrade, ravenKeeps, ravenProfila } from "./exams.js";
 import { toChoice } from "./practice/choice.js";
 import { taskLanguage, localName } from "./exams.js";
 import { levelProgress, cleanXpGoal } from "../public/xp-levels.js";
 import { nowParts } from "./schedule.js";
 import { schoolYear } from "./games.js";
+import { aktivnaPriprava, nastaviTest, odstraniTest } from "./priprava/aktivna.js";
 
 // Tekmovalni trening in poskusno tekmovanje veljata tudi za priprave na izpite.
 const isPrepPath = (key) => isCompetitionPath(key) || isExamPath(key);
@@ -22,7 +23,10 @@ const isPrepPath = (key) => isCompetitionPath(key) || isExamPath(key);
 const pretestTier = (known) => (known >= 3 ? "višja" : known === 2 ? "srednja" : "osnovna");
 
 // Naloge z enim poskusom in brez namigov (preizkusi, tekmovanja, test predznanja).
-const ONE_SHOT = ["placement", "contest", "pretest"];
+export const ONE_SHOT = ["placement", "contest", "pretest"];
+// Natipkan odgovor, ki gre s koncem tekmovanja ali izpita (finishContestWithAnswer, AUDIT-136), velja še toliko po
+// roku: ura v brskalniku izpit konča ob roku, zahteva pride na strežnik malo pozneje (omrežje, ura naprave).
+export const CONTEST_END_GRACE_MS = 15 * 1000;
 
 export const RULES = {
   levelUpStreak: 3, // 3 pravilni zapored -> težje
@@ -76,6 +80,36 @@ function shuffle(a) {
   return b;
 }
 
+// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness) in načrt priprave na test (priprava/nacrt.js):
+// obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0. izkazano (priprava na test: »pripravljenost mora
+// temeljiti na dejansko izkazanem znanju«): tema, ki jo je učenec samo označil kot obvladano (source manual), šteje 0,4,
+// dokler je ne potrdi z nalogami po oznaki (manual_proven); obvladana tema, ki je zgrešila ponovitev in je od tedaj ni
+// pravilno rešila (review_failed), 0,6. Pripravljenost na izpit zaenkrat ostaja brez tega (ročna oznaka na Učni poti tam
+// šteje; odloči j). s: vrstica iz STANJE_OCENE (ali null), now: datetime v UTC (nowSql).
+export function topicScore(s, now, { izkazano = false } = {}) {
+  if (!s) return 0;
+  if (s.status === "mastered") {
+    if (izkazano && s.source === "manual" && !s.manual_proven) return 0.4;
+    if (izkazano && s.review_failed) return 0.6;
+    return s.review_due && s.review_due <= now ? 0.8 : 1;
+  }
+  if (s.status === "learning") return 0.2 * Math.min(3, s.level || 1);
+  return 0;
+}
+// Stanje teme za topicScore (samo obvladane teme z mastered_at sprožijo podpoizvedbi; naloge vaje, ponavljanja in lista):
+// - review_failed: obstaja zgrešena ponovitev po obvladanju, po kateri ni nobene pravilne naloge teme v prvem poskusu;
+// - manual_proven: po ročni oznaki vsaj reviewPerTopic pravilnih ponovitev ali masteryCorrect pravilnih nalog.
+const PO_OBVLADANJU = "u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND u.created_at >= ts.mastered_at AND u.mode IN ('practice','review','list')";
+export const STANJE_OCENE = `SELECT ts.status, ts.level, ts.review_due, ts.source, ts.mastered_at,
+  CASE WHEN ts.status = 'mastered' AND ts.mastered_at IS NOT NULL THEN EXISTS (
+    SELECT 1 FROM tasks u WHERE ${PO_OBVLADANJU} AND u.mode = 'review' AND u.first_try_correct = 0
+      AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND v.id > u.id
+        AND v.mode IN ('practice','review','list') AND v.first_try_correct = 1)) END AS review_failed,
+  CASE WHEN ts.status = 'mastered' AND ts.source = 'manual' AND ts.mastered_at IS NOT NULL THEN (
+    SELECT SUM(u.mode = 'review') >= ${RULES.reviewPerTopic} OR COUNT(*) >= ${RULES.masteryCorrect}
+    FROM tasks u WHERE ${PO_OBVLADANJU} AND u.first_try_correct = 1) END AS manual_proven
+  FROM topic_state ts WHERE ts.student_id = ? AND ts.topic_id = ?`;
+
 export class Progress {
   constructor(store) {
     this.store = store;
@@ -101,7 +135,7 @@ export class Progress {
   // »NPZ in matura« (#891). Druge poti in »še ne vem«: null (vse teme).
   profileRaven(studentId, pathKey) {
     if (!/^MAT-SS-\d$/.test(String(pathKey || ""))) return null;
-    return / (VR|OR)$/.exec(String(this.store.getStudent?.(studentId)?.settings?.curriculum_level || "").trim())?.[1] || null;
+    return ravenProfila(pathKey, this.store.getStudent?.(studentId)?.settings?.curriculum_level);
   }
 
   // ---------- stanje teme ----------
@@ -238,6 +272,19 @@ export class Progress {
     const t = this.db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
     return t && { ...t, payload: JSON.parse(t.payload) };
   }
+  // Rešen zgled teme (AUDIT-142): seme je odvisno od učenca in teme, zato se pokazani zgled da kadar koli ponovno
+  // izračunati (brez novega stolpca). Ko ga je učenec videl, nova naloga te teme ni enaka zgledu (pri vprašanjih z
+  // izbiro bi bil odgovor že pokazan): do 10 novih žrebov, nato ostane, kar je (tema z eno samo nalogo).
+  exampleSeed(studentId, topicId) {
+    return crypto.createHash("sha256").update(`${studentId}:${topicId}`).digest().readUInt32BE(0) % 2 ** 31;
+  }
+  freshTask(studentId, topicId, level, seenExample, lang, year) {
+    let task = generateTask(topicId, level, undefined, lang, year);
+    if (!seenExample || !task) return task;
+    const zgled = generateTask(topicId, 1, this.exampleSeed(studentId, topicId), lang, year)?.text;
+    for (let i = 0; i < 10 && task.text === zgled; i++) task = generateTask(topicId, level, undefined, lang, year);
+    return task;
+  }
 
   // Naslednja vaja pri temi. Prvič pri temi najprej pokažemo rešen zgled.
   // vnaprej: odjemalec naslednjo nalogo pripravi pred klikom (public/kliki.js vadnica). Takrat brez zgleda in brez
@@ -247,7 +294,7 @@ export class Progress {
     const s = this.state(studentId, topicId);
     if (vnaprej && (!s.seen_example || s.status === "new")) return { vnaprej: false };
     if (!s.seen_example) {
-      const ex = generateTask(topicId, 1, undefined, this.taskLang(studentId), this.taskYear(studentId));
+      const ex = generateTask(topicId, 1, this.exampleSeed(studentId, topicId), this.taskLang(studentId), this.taskYear(studentId));
       s.seen_example = 1;
       if (s.status === "new") s.status = "learning";
       this.saveState(s);
@@ -274,7 +321,7 @@ export class Progress {
       if (!stale) return { task: { id: pending.id, mode: "practice", ...publicTask(payload) }, state: { level: s.level, streak: s.streak }, resumed: true };
       if (vnaprej) return { vnaprej: false }; // nova naloga nastane šele ob kliku
     }
-    const task = { ...generateTask(topicId, s.level, undefined, lang, year), gen: { lang, year } };
+    const task = { ...this.freshTask(studentId, topicId, s.level, s.seen_example, lang, year), gen: { lang, year } };
     const id = this.saveTask(studentId, task, "practice");
     // Zastarela nedotaknjena naloga odide šele za novo: nova dobi drugo številko (odjemalec ima morda staro).
     if (pending) this.db.prepare("DELETE FROM tasks WHERE id = ?").run(pending.id);
@@ -321,7 +368,7 @@ export class Progress {
         this.saveState(st);
       }
       const level = item.level ?? st.level;
-      let task = generateTask(item.topic, level, undefined, this.taskLang(sess.student_id), this.taskYear(sess.student_id));
+      let task = this.freshTask(sess.student_id, item.topic, level, st.seen_example, this.taskLang(sess.student_id), this.taskYear(sess.student_id));
       // Izpitni format: izbirna vprašanja (A–D) namesto vpisa števila.
       if (item.format === "choice") task = toChoice(task, task.seed, item.options || 4);
       const id = this.saveTask(sess.student_id, task, item.mode, sessionId);
@@ -643,6 +690,24 @@ export class Progress {
     return this.contestResult(sess);
   }
 
+  // Konec z natipkanim, z »Preveri« še neoddanim odgovorom trenutne naloge (gumb Končaj ali iztek časa, AUDIT-136):
+  // najprej oddaja, nato zaključek. Odgovor šteje samo za nalogo tega tekmovanja in samo enkrat (že oddana naloga
+  // vrne shranjeni izid); zavrnjen odgovor (zapis brez enote, pozen, napaka) konca ne ustavi.
+  finishContestWithAnswer(sess, taskId, input) {
+    if (typeof sess === "string") sess = this.getSession(sess);
+    if (!sess || sess.kind !== "contest") return null;
+    const text = typeof input === "string" ? input.slice(0, 200) : "";
+    const row = !sess.finished && text.trim() && Number.isInteger(taskId) ? this.getTask(taskId) : null;
+    let ended = null;
+    if (row && row.session_id === sess.id && row.student_id === sess.student_id && row.mode === "contest") {
+      try {
+        ended = this.answer(sess.student_id, row.id, text, { contestEnd: true }).contest || null;
+      } catch {}
+    }
+    // Zadnja naloga ali iztek časa je tekmovanje že zaključil (izid z XP); sicer zaključek s stanjem iz baze (XP enkrat).
+    return ended || this.finishContest(sess.id);
+  }
+
   // Tekmovanje: naloga ostane brez odgovora (0 točk), naprej na naslednjo.
   skipContestTask(studentId, taskId) {
     const row = this.getTask(taskId);
@@ -659,17 +724,16 @@ export class Progress {
 
   // Pripravljenost na izpit (NPZ, matura): delež snovi izpita, ki jo učenec že zna, in tri najšibkejše teme.
   // Tema izpita šteje kot njena osnovna tema na Učni poti (MAT-EX-NPZ9/… ↔ MAT-OS-8/…): velja boljše stanje.
-  // Ocena teme: obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0.
-  // Šibke so teme z najnižjo oceno; ob enaki oceni najprej tiste z več napačnimi prvimi odgovori.
+  // Ocena teme: topicScore (brez strogega načina; ročna oznaka šteje). Šibke so teme z najnižjo oceno; ob enaki oceni najprej tiste z več napačnimi prvimi odgovori.
   examReadiness(studentId, pathKey, raven = null) {
     if (!isExamPath(pathKey)) return null;
     const path = getPath(pathKey);
     const forRaven = ravenKeeps(raven);
     const now = nowSql();
-    const stateOf = this.db.prepare("SELECT status, level, review_due FROM topic_state WHERE student_id = ? AND topic_id = ?");
+    const stateOf = this.db.prepare(STANJE_OCENE);
     const tries = this.db.prepare("SELECT COUNT(*) AS n, SUM(CASE WHEN first_try_correct = 0 THEN 1 ELSE 0 END) AS wrong FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL");
     const ui = this.uiLang(studentId);
-    const scoreOf = (s) => (!s ? 0 : s.status === "mastered" ? (s.review_due && s.review_due <= now ? 0.8 : 1) : s.status === "learning" ? 0.2 * Math.min(3, s.level || 1) : 0);
+    const scoreOf = (s) => topicScore(s, now);
     const topics = [];
     path.units.forEach((u, ui0) =>
       u.topics.forEach((t0, ti) => {
@@ -685,19 +749,65 @@ export class Progress {
           wrong += r.wrong || 0;
         }
         const t = localTopic(t0, ui);
-        topics.push({ id: t0.id, name: t.name, unit: localUnitTitle(u, ui), score, tried: n, wrongRate: n ? wrong / n : 0, order: ui0 * 1000 + ti });
+        topics.push({ id: t0.id, ids, name: t.name, unit: localUnitTitle(u, ui), score, tried: n, wrongRate: n ? wrong / n : 0, order: ui0 * 1000 + ti });
       }),
     );
     if (!topics.length) return { percent: 0, weakest: [] };
     const percent = Math.round((100 * topics.reduce((s, t) => s + t.score, 0)) / topics.length);
-    const out = ({ id, name, unit, score }) => ({ id, name, unit, status: score === 0 ? "new" : score < 0.8 ? "learning" : "due" });
+    // Tema, ki jo priporočilo odpre (AUDIT-137): izpitna tema (MAT-EX-MATURA/…) ima iste naloge kot njena osnovna tema na
+    // Učni poti (MAT-SS-4/…), a svoje stanje in svoj test predznanja. Kartica Danes in »Najprej vadi« zato odpreta tisto,
+    // ki jo je učenec začel: z zadnjo nalogo (test predznanja in vaja; poskusni izpit ne), sicer z začetim stanjem (zgled,
+    // vaja, opravljen test predznanja, ročna oznaka). Tema, ki je ni začel, ostane izpitna.
+    const lastTask = this.db.prepare("SELECT MAX(id) AS id FROM tasks WHERE student_id = ? AND topic_id = ? AND mode != 'contest'");
+    const started = this.db.prepare("SELECT updated_at FROM topic_state WHERE student_id = ? AND topic_id = ? AND (status != 'new' OR seen_example = 1 OR pretest IS NOT NULL)");
+    const opened = (t) => {
+      let best = null;
+      let last = -1;
+      for (const id of t.ids) {
+        const n = lastTask.get(studentId, id)?.id;
+        if (n != null && n > last) [best, last] = [id, n];
+      }
+      let at = "";
+      if (!best)
+        for (const id of t.ids) {
+          const u = started.get(studentId, id)?.updated_at;
+          if (u && u > at) [best, at] = [id, u];
+        }
+      return best || t.id;
+    };
+    const out = (t) => ({ id: opened(t), name: t.name, unit: t.unit, status: t.score === 0 ? "new" : t.score < 0.8 ? "learning" : "due" });
+    // En vir priporočila (audit #8, 25. 11. 2026): »Najprej vadi« se začne s temo, ki jo ponudi kartica Danes na Učni
+    // poti (server/app.js danesMatura). Najprej vadene teme, najšibkejša prva (= weakestTried); neizvadena tema o
+    // šibkosti ne pove nič, zato nevadene sledijo v vrstnem redu Učne poti od teme na vrsti naprej (pathView.next),
+    // ostale po katalogu. Ob enaki šibkosti velja isti vrstni red Učne poti.
+    const plan = this.planOrder(studentId);
+    for (const t of topics) t.plan = Math.min(...t.ids.map((id) => plan.get(id) ?? Infinity));
+    const vaden = (t) => t.tried > 0 || t.score > 0;
     const sorted = topics
       .filter((t) => t.score < 1)
-      .sort((a, b) => a.score - b.score || b.wrongRate - a.wrongRate || b.tried - a.tried || a.order - b.order);
+      .sort(
+        (a, b) =>
+          vaden(b) - vaden(a) ||
+          (vaden(a) ? a.score - b.score || b.wrongRate - a.wrongRate || b.tried - a.tried : 0) ||
+          (a.plan === b.plan ? 0 : a.plan < b.plan ? -1 : 1) ||
+          a.order - b.order,
+      );
     const weakest = sorted.slice(0, 3).map(out);
-    // Najšibkejša med temami, ki jih je učenec že vadil (kartica Danes): neizvadena tema o šibkosti ne pove nič.
-    const vadena = sorted.find((t) => t.tried > 0 || t.score > 0);
+    // Najšibkejša med temami, ki jih je učenec že vadil (kartica Danes).
+    const vadena = sorted.find(vaden);
     return { percent, weakest, weakestTried: vadena ? out(vadena) : null };
+  }
+
+  // Vrstni red Učne poti učenca od teme na vrsti (pathView.next, ista kot kartica Danes, Današnji trening in
+  // »Naslednja«) naprej, s sklopi »naprej« vred: id teme → mesto (0 = na vrsti). Teme pred njo in pot brez teme na
+  // vrsti: brez mesta.
+  planOrder(studentId) {
+    const settings = this.store.getStudent?.(studentId)?.settings;
+    const key = settings && pathKeyFor(settings);
+    const view = key && this.pathView(studentId, key);
+    if (!view?.next) return new Map();
+    const ids = view.units.flatMap((u) => u.topics.map((t) => t.id));
+    return new Map(ids.slice(Math.max(0, ids.indexOf(view.next.id))).map((id, i) => [id, i]));
   }
 
   // Zadnji rezultati poskusnih tekmovanj na tej poti.
@@ -718,39 +828,43 @@ export class Progress {
   }
 
   // ---------- priprava na test ----------
+  // Načrt testa je aktivna priprava (server/priprava/aktivna.js, docs/priprava.md PR 2b).
   testPlan(studentId) {
-    const r = this.db.prepare("SELECT * FROM test_plans WHERE student_id = ?").get(studentId);
-    if (!r) return null;
-    const units = JSON.parse(r.units);
-    const path = getPath(r.path_key);
-    const daysLeft = Math.round((Date.parse(r.test_date) - Date.parse(nowParts().date)) / 86400000); // slovenski dan, kot v urniku
+    const r = aktivnaPriprava(this.db, studentId);
+    if (!r?.pot || !r.datum_testa) return null;
+    let units = [];
+    try {
+      units = JSON.parse(r.sklopi || "[]");
+    } catch {}
+    const path = getPath(r.pot);
+    const daysLeft = Math.round((Date.parse(r.datum_testa) - Date.parse(nowParts().date)) / 86400000); // slovenski dan, kot v urniku
     return {
-      path: r.path_key,
+      path: r.pot,
       subject: path?.subject || null,
       units,
       unitTitles: units.map((i) => path?.units[i]?.title).filter(Boolean),
-      date: r.test_date,
+      date: r.datum_testa,
       daysLeft,
       // Test iz urnika (server/schedule.js): priprava mu sledi sama, dokler je učenec ne spremeni.
-      eventId: r.event_id || null,
+      eventId: r.dogodek_id || null,
+      // Priprava, v katero gredo viri in izseki tega testa (/api/students/:id/priprave/:pid).
+      pripravaId: r.id,
     };
   }
-  setTestPlan(studentId, pathKey, units, date, eventId = null) {
+  // naslov: ime testa iz urnika (sicer ime učne poti); shrani se šifrirano kot naslov priprave.
+  setTestPlan(studentId, pathKey, units, date, eventId = null, naslov = null) {
     const path = getPath(pathKey);
-    const clean = [...new Set((units || []).map(Number))].filter((i) => Number.isInteger(i) && path?.units[i]);
-    if (!path || !clean.length || !/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return null;
-    this.db
-      .prepare(
-        `INSERT INTO test_plans (student_id, path_key, units, test_date, event_id) VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(student_id) DO UPDATE SET path_key = excluded.path_key, units = excluded.units, test_date = excluded.test_date, event_id = excluded.event_id, created_at = datetime('now')`,
-      )
-      .run(studentId, pathKey, JSON.stringify(clean), date, eventId);
+    const clean = [...new Set((Array.isArray(units) ? units : []).map(Number))].filter((i) => Number.isInteger(i) && path?.units[i]);
+    // Pravi koledarski dan (2026-13-45 ne), kot pri /priprave.
+    const d = String(date);
+    if (!path || !clean.length || !/^\d{4}-\d{2}-\d{2}$/.test(d) || !(Date.parse(`${d}T00:00:00Z`) >= 0) || new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) !== d) return null;
+    nastaviTest(this.db, studentId, { pot: pathKey, sklopi: clean, datum: date, dogodek: eventId, naslov: naslov || path.label, predmet: path.subject || null });
     // Stare nedokončane seje priprave zapremo, nova upošteva nov načrt.
     this.db.prepare("UPDATE sessions SET finished = 1 WHERE student_id = ? AND kind = 'test' AND finished = 0").run(studentId);
     return this.testPlan(studentId);
   }
   clearTestPlan(studentId) {
-    this.db.prepare("DELETE FROM test_plans WHERE student_id = ?").run(studentId);
+    odstraniTest(this.db, studentId);
   }
   // Mešane naloge iz izbranih sklopov; bližje kot je test, težje so.
   startTest(studentId) {
@@ -775,13 +889,14 @@ export class Progress {
   // skills: id-ji tem z generatorji (veščine, ki jih je učenec potrdil na seznamu). Naloge so samo naše (Vadnica),
   // od lažjih k težjim: prva tretjina stopnja 1, druga 2, zadnja 3; veščine se izmenjujejo. V seji so shranjeni samo
   // id-ji tem (nikoli besedilo izvirnih nalog).
-  startList(studentId, skills, length) {
+  // extra: dodatni parametri seje (priprava na test: { priprava: id }, server/priprava/poti.js kviz).
+  startList(studentId, skills, length, extra = {}) {
     const ids = [...new Set(skills)].filter((id) => getTopic(id) && hasGenerator(id)).slice(0, LIST.maxSkills);
     if (!ids.length || !LIST.lengths.includes(length)) return null;
     // Več veščin kot nalog: v vajo pride toliko (naključnih) veščin, kolikor je nalog; povzetek pozna samo te.
     const order = shuffle(ids).slice(0, length);
     const plan = Array.from({ length }, (_, i) => ({ topic: order[i % order.length], mode: "list", level: 1 + Math.min(2, Math.floor((3 * i) / length)) }));
-    return this.sessionNext(this.createSession(studentId, "list", plan, { skills: order }));
+    return this.sessionNext(this.createSession(studentId, "list", plan, { ...extra, skills: order }));
   }
   // Povzetek po veščinah: »ok« (vsaj 2 nalogi in vsaj 3/4 v prvem poskusu), »more« (pod tem) ali »few« (ena sama
   // pravilna naloga: premalo za oceno). apply (enkrat, ob koncu seje): šibka tema, ki je bila obvladana že pred to
@@ -798,10 +913,21 @@ export class Progress {
       const before = st.status === "mastered" && st.mastered_at && st.mastered_at < sess.created_at;
       if (apply && rows.length && status === "more") {
         if (before) this.advanceReview(sess.student_id, id, false);
-        else if (st.status === "new") {
+        // Kviz priprave: zgrešena nova tema ostane nova (v načrtu ostane nova snov; napačen odgovor ne dvigne pripravljenosti).
+        else if (st.status === "new" && !sess.params.priprava) {
           st.status = "learning";
           this.saveState(st);
         }
+      } else if (apply && rows.length && sess.params.priprava && st.status !== "mastered") {
+        // Kviz priprave na test: izkazano znanje premakne stanje teme (načrt in pripravljenost), obvladanje pa ostane
+        // pravilo checkMastery. »ok« (vsaj 2 nalogi, ≥ 3/4 v prvem poskusu): stopnja višje (nova → učim se, vsaj
+        // stopnja 2; števca zaporednih odgovorov od začetka, kot ob vsaki spremembi stopnje); »few« (ena pravilna): nova →
+        // učim se.
+        if (status === "ok") {
+          const level = st.status === "new" ? Math.max(2, st.level || 1) : Math.min(3, (st.level || 1) + 1);
+          Object.assign(st, { status: "learning", ...(level !== st.level ? { level, streak: 0, wrong_streak: 0 } : {}) });
+        } else if (st.status === "new") st.status = "learning";
+        this.saveState(st);
       }
       return { id, name: localTopic(getTopic(id), lang)?.name || getTopic(id)?.name || id, correct, total: rows.length, status, ok: status === "ok", review: status === "more" && !!before };
     });
@@ -910,8 +1036,8 @@ export class Progress {
     if (row.mode === "contest") {
       const sess = this.getSession(row.session_id);
       if (!sess || sess.finished) return { error: "To tekmovanje je že končano." };
-      // Po izteku časa odgovor ne šteje več.
-      if (Date.now() > sess.params.deadline) return { timeUp: true, contest: this.finishContest(sess) };
+      // Po izteku časa odgovor ne šteje več; odgovor, ki gre s koncem (opts.contestEnd), še CONTEST_END_GRACE_MS.
+      if (Date.now() > sess.params.deadline + (opts.contestEnd ? CONTEST_END_GRACE_MS : 0)) return { timeUp: true, contest: this.finishContest(sess) };
     }
 
     const task = row.payload;
@@ -934,9 +1060,11 @@ export class Progress {
     const firstTry = row.attempts === 0;
     this.db
       .prepare(
-        `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?) WHERE id = ?`,
+        `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?),
+         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END WHERE id = ?`,
       )
-      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, taskId);
+      // Čas prvega odgovora (N-09) samo ob prvem odgovoru: naloga, začeta pred to različico, ga ne dobi ob drugem.
+      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, taskId);
 
     const topic = getTopic(row.topic_id);
     // Analitika za šibke točke (enako kot META iz klepeta); test predznanja ne šteje,
@@ -1058,6 +1186,12 @@ export class Progress {
       if (out.next.finished && row.mode === "pretest") out.pretest = this.pretestScore(studentId, row.session_id);
     }
     return out;
+  }
+
+  // Pomoč inštruktorja pri nalogi iz Vadnice (»Vprašaj inštruktorja«, tudi pred prvim odgovorom): naloga ni več
+  // samostojna, kot pri namigu. Rešene naloge ne spremeni.
+  markHelped(studentId, taskId) {
+    this.db.prepare("UPDATE tasks SET hint_used = 1 WHERE id = ? AND student_id = ? AND solved = 0").run(taskId, studentId);
   }
 
   // Lestev namigov pred odgovorom (practice/index.js hintSteps); uporaba namiga zmanjša XP.

@@ -170,7 +170,9 @@ function unitTask(p, s, mode) {
     n = p.nextPractice(s.id, "MAT-OS-8/pitagorov-izrek");
   }
   const row = p.getTask(n.task.id);
-  const payload = { ...row.payload, answer: { type: "number", value: 2.5, decimals: 1, unit: "V" } };
+  // Besedilo nevtralno: naključna naloga (npr. »… izrazi v A«) bi zahtevala enoto in pretvorba »2500 mV« ne bi veljala
+  // (unitRequired, CONVERT_TASK, AUDIT-108); test je bil zato odvisen od naključne naloge (CI #1278, testi 5/8).
+  const payload = { ...row.payload, text: "Izračunaj napetost na uporniku.", answer: { type: "number", value: 2.5, decimals: 1, unit: "V" } };
   p.db.prepare("UPDATE tasks SET payload = ? WHERE id = ?").run(JSON.stringify(payload), n.task.id);
   void store;
   return n.task.id;
@@ -318,7 +320,8 @@ test("pregled 786-2, A: pravilno pretvorjen rezultat (druga predpona) je pravile
   // °C ↔ K in min ↔ s ostaneta napačna enota.
   assert.equal(conv({ type: "number", value: 20, unit: "°C" }, "293,15 K"), "unit");
   assert.equal(conv({ type: "number", value: 2, unit: "min" }, "120 s"), "unit");
-  assert.equal(unitFactor("km/h", "m/s"), null);
+  // sestavljene enote od 1. 12. 2026 (j kartica, AUDIT-108): test/sodbe-vadnice.test.js
+  assert.ok(Math.abs(unitFactor("km/h", "m/s") - 1 / 3.6) < 1e-12);
   assert.equal(unitFactor("mN", "N"), 1e-3);
   assert.equal(unitFactor("cm²", "m²"), 1e-4);
   // Pravilo »besedilo zahteva enoto«.

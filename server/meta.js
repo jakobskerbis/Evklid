@@ -150,7 +150,15 @@ export function stripMeta(text, before = "") {
 
 // Uvodne fraze, ki jih prompt prepoveduje (»Odlično vprašanje!«, »Seveda!«): odstranjene še na strežniku.
 // Pohvala pravilnega koraka (»Točno tako.«, »Bravo.«) ni uvodna fraza in ostane.
-const LEAD_RE = /^[ \t]*(?:(?:odlično|dobro|super|zanimivo|izvrstno|krasno|lepo|zelo dobro|fino)\s+vprašanje|seveda|z veseljem|jasno|great question|good question|of course|sure)[!.,:;]+(?![ \t]*da\b)[ \t]*(?:\n[ \t]*)?/i; // »Jasno, da …« je stavek, ne uvodna fraza
+// Nagovor z oznako imena, ki bi po odstranitvi fraze ostal sam (»Dobro vprašanje, {{IME}}. Kako …« → »Ana. Kako …«,
+// meritev 1. 12. 2026), gre z njo; enako sam »{{IME}}.« na začetku. »Seveda, {{IME}}, poglejva …« nagovor obdrži.
+// Nagovor gre s frazo le v isti vrstici: pretakanje se o uvodni frazi odloči ob prvem prelomu vrstice (createStreamFilter spodaj),
+// zato »Seveda!\n{{IME}}. …« nagovor obdrži, da je pretočeno enako končnemu.
+const LEAD_NAME = String.raw`\{\{\s*IME\s*\}\}[!.…]+[ \t]*(?:\n[ \t]*)?`;
+const LEAD_RE = new RegExp(
+  String.raw`^[ \t]*(?:(?:(?:odlično|dobro|super|zanimivo|izvrstno|krasno|lepo|zelo dobro|fino)\s+vprašanje|seveda|z veseljem|jasno|great question|good question|of course|sure)[!.,:;]+(?![ \t]*da\b)[ \t]*(?:${LEAD_NAME}|(?:\n[ \t]*)?)|${LEAD_NAME})`,
+  "i",
+); // »Jasno, da …« je stavek, ne uvodna fraza
 export const LEAD_MAX = 40; // toliko znakov zadrži pretakanje, dokler ni jasno, ali se odgovor začne z uvodno frazo
 export const stripLeadPhrase = (text) => String(text).replace(LEAD_RE, (m) => (m.trim().length === String(text).trim().length ? m : "")).replace(/^[ \t]*\n/, "");
 

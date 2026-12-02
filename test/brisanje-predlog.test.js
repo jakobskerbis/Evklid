@@ -110,7 +110,8 @@ test("◀ ▶ gresta po mestih v zapisu: nikoli v ime funkcije ali ukaza (AUDIT-
       seen.push(p);
       const q = stepCaret(base, t, p, 1);
       if (q === p) break;
-      assert.ok(q > p, `${t}: ▶ naprej`);
+      // naprej v zapisu (pri ∫ in limiti meje pred telesom, AUDIT-112), ne nujno v besedilu
+      assert.ok(base.place(q).at >= base.place(p).at, `${t}: ▶ naprej`);
       p = q;
     }
     assert.equal(seen.at(-1), t.length, `${t}: ▶ pride do konca`);
@@ -229,10 +230,17 @@ test("zaslonska ⌫, strojni Backspace/Delete in puščice v brskalniku: brez os
     await page.keyboard.press("Backspace");
     assert.equal(await clean("integriraj(x) ← ⌫"), "x", `${engine}: integriraj(x)`);
     // strojni Delete pred predlogo
+    // ◀ iz integranda gre po zapisu čez zgornjo in spodnjo mejo na začetek (AUDIT-112)
     await start("∫(@;;)");
-    await page.keyboard.press("ArrowLeft");
+    for (let k = 0; k < 3; k++) await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("Delete");
     assert.equal(await clean("∫ Delete"), "", `${engine}: Delete pred praznim ∫`);
+    // nezaprt ∫(x;0;1|: ▶ gre v integrand in nato čez narisan zaklepaj (pregled #1249: prej je obstal v integrandu)
+    await start("∫(x;0;1@");
+    for (let k = 0; k < 6; k++) await page.keyboard.press("ArrowRight");
+    const zaprt = await page.evaluate(() => { const i = document.querySelector(".sc-input"); return { v: i.value, p: i.selectionStart }; });
+    assert.equal(zaprt.v, "∫(x;0;1)", `${engine}: ▶ zapre nezaprt ∫`);
+    assert.equal(zaprt.p, zaprt.v.length, `${engine}: kazalec za zaklepajem`);
     // puščica levo z začetka integranda ne gre v ime, ⌫ ne pusti pol imena
     await start("integriraj(@)");
     await page.keyboard.type("x");
@@ -279,4 +287,38 @@ test("zaslonska ⌫, strojni Backspace/Delete in puščice v brskalniku: brez os
     assert.deepEqual(errors, [], engine);
     await page.close();
   }
+});
+
+// ▶ na koncu vnosa z odprtim oklepajem (sin(x| – zaklepaj je le narisan) gre čez zaklepaj; »)« brez oklepaja ne gre (j, 1. 12.)
+test("openGroup: odprt oklepaj na koncu za ▶ in »)« brez oklepaja", async () => {
+  const { openGroup } = await import("../public/graph/sci-vnos.js");
+  assert.deepEqual(openGroup("sin(x", 5), { o: 3, ch: "(", closed: false });
+  assert.deepEqual(openGroup("sin(cos(x", 9), { o: 7, ch: "(", closed: false });
+  assert.deepEqual(openGroup("sin(cos(x)", 10), { o: 3, ch: "(", closed: false });
+  assert.equal(openGroup("sin(x)", 6), null);
+  assert.equal(openGroup("2+3", 3), null);
+  assert.equal(openGroup("√(2)", 3).closed, true);
+});
+
+// AUDIT-112: ∫(f; a; b) je na zaslonu ∫_a^b f dx; ▶ iz meje je po besedilu preskočil integrand (iPad, 1. 12.).
+// Zdaj ◀ ▶ po vrstnem redu zapisa: spodnja meja → zgornja meja → integrand → za dx; enako limita, koren, logb, sin(x)².
+test("AUDIT-112: ◀ ▶ gresta po vrstnem redu na zaslonu (∫ meje → integrand → dx), ne po besedilu", () => {
+  const pot = (t, p0, d) => {
+    const base = entryBase(t, env);
+    const out = [p0];
+    for (let p = p0, k = 0; k < 40; k++) {
+      const q = stepCaret(base, t, p, d);
+      if (q === p) break;
+      out.push((p = q));
+    }
+    return out.map((x) => t.slice(0, x) + "|" + t.slice(x));
+  };
+  assert.deepEqual(pot("∫(x²;0;2)", 0, 1), ["|∫(x²;0;2)", "∫(x²;|0;2)", "∫(x²;0|;2)", "∫(x²;0;|2)", "∫(x²;0;2|)", "∫(|x²;0;2)", "∫(x|²;0;2)", "∫(x²|;0;2)", "∫(x²;0;2)|"]);
+  // iz spodnje meje ▶ pride do integranda (prej: zgornja meja → konec)
+  assert.ok(pot("∫(x²;0;2)", 5, 1).includes("∫(|x²;0;2)"));
+  // ◀ je obratna pot
+  assert.deepEqual(pot("∫(x²;0;2)", 9, -1), [...pot("∫(x²;0;2)", 0, 1)].reverse());
+  assert.deepEqual(pot("limita(1/x; x; 0)", 0, 1).slice(0, 6), ["|limita(1/x; x; 0)", "limita(1/x; |x; 0)", "limita(1/x; x|; 0)", "limita(1/x; x; |0)", "limita(1/x; x; 0|)", "limita(|1/x; x; 0)"]);
+  assert.deepEqual(pot("root(8; 3)", 0, 1), ["|root(8; 3)", "root(8; |3)", "root(8; 3|)", "root(|8; 3)", "root(8|; 3)", "root(8; 3)|"]);
+  assert.deepEqual(pot("2·∫(x;0;1)+1", 0, 1).slice(-3), ["2·∫(x;0;1)|+1", "2·∫(x;0;1)+|1", "2·∫(x;0;1)+1|"]);
 });

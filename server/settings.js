@@ -50,6 +50,8 @@ export const DEFAULT_SETTINGS = {
   data_mode: "auto",
   goal: DEFAULT_GOAL,
   goal_date: "", // YYYY-MM-DD ali prazno
+  // Podrobna razlaga (j, 27. 11. 2026): izklopljeno = kratki odgovori inštruktorja (do 50 besed, izjemoma 150 oz. 300).
+  detailed: false,
   goal_reminder: true, // dnevni opomnik (OPOMNIK_URA, 16.00) do datuma cilja
   xp_goal: DEFAULT_XP_GOAL, // dnevni cilj XP (public/xp-levels.js XP_GOALS)
   // Kotiček zanimanj (public/interests.js): null = vprašalnik še ni bil izpolnjen, [] = preskočen.
@@ -66,9 +68,19 @@ export const DEFAULT_SETTINGS = {
 
 // Naslov pogovora iz prvega sporočila (j 17. 11., pregled: naslov skeniranega pogovora je bil surov zapis): formule v
 // $…$ in zapis kalkulatorja (2*(x-3), sqrt(x), x^2) kot berljivo besedilo, brez klica AI.
-const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻", n: "ⁿ", x: "ˣ" };
+// Zapis tipk a/b, xⁿ, aₙ in logₐ (public/tipkovnica-data.js: »(3)/(4)«, »x^(2)«, »a_(n)«, »log_(2)(8)«) prav tako
+// (AUDIT-140). Spremeni se samo naslov; sporočilo za model ostane, kot ga je učenec napisal.
+const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻", "−": "⁻", "+": "⁺", n: "ⁿ", x: "ˣ" };
+const SUB = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", "-": "₋", "−": "₋", "+": "₊", n: "ₙ" };
 const TEX = { cdot: "·", times: "×", div: ":", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", pi: "π", alpha: "α", beta: "β", gamma: "γ", Delta: "Δ", delta: "δ", lambda: "λ", mu: "μ", omega: "ω", varphi: "φ", phi: "φ", theta: "θ", rho: "ρ", sigma: "σ", infty: "∞", to: "→", rightarrow: "→", approx: "≈", pm: "±", circ: "°", degree: "°", int: "∫", sum: "Σ", sqrt: "√" };
-const par = (x) => (/^[\w.,]+$/.test(x.trim()) ? x.trim() : `(${x.trim()})`);
+const SIMPLE = new RegExp(`^[\\w.,${Object.values(SUP).join("")}${Object.values(SUB).join("")}]+$`); // x² v števcu brez oklepaja
+const par = (x) => (SIMPLE.test(x.trim()) ? x.trim() : `(${x.trim()})`);
+// Prva ujeta skupina (pred odmikom in celim nizom) v nadpisane ali podpisane znake.
+const zapis = (map) => (m, ...g) => [...g.find((x) => typeof x === "string")].map((c) => map[c] ?? c).join("");
+// Ulomek tipke a/b samo, kjer stoji sam (začetek, presledek, operator, oklepaj): f(3)/(4), √(3)/(4) in x^(a)/(2)
+// ostanejo, kot so. Pred črko, številko ali oklepajem gre v oklepaj: (1)/(2)x → (1/2)x, ne 1/2x. Pred potenco ne:
+// (3)/(4)² je 3/4² (potenca velja za imenovalec), zato ², ⁿ in ˣ (\p{Lm}) niso na seznamu.
+const KEY_FRAC = /(?<=^|[\s=+\-−±·×*:;,(\[<>≤≥≠≈→»«„"'])\(([^()]+)\)\/\(([^()]+)\)(?=([\p{Lu}\p{Ll}\p{Lo}0-9(√∛∜]?))/gu;
 export function plainTitle(value) {
   if (typeof value !== "string") return "";
   let s = value
@@ -79,13 +91,19 @@ export function plainTitle(value) {
     .replace(/\\(left|right)\b/g, "")
     .replace(/\\([a-zA-Z]+)/g, (m, c) => TEX[c] ?? c) // neznan ukaz ostane z imenom: sin, cos, log, ln, lim
     .replace(/\\[,;:! ]/g, " ")
-    .replace(/\^\{([0-9n\-x]+)\}|\^([0-9nx])/g, (m, a, b) => [...(a || b)].map((c) => SUP[c] ?? c).join(""))
-    .replace(/_\{?([0-9]+)\}?/g, (m, d) => [...d].map((c) => "₀₁₂₃₄₅₆₇₈₉"[c]).join("")) // log_2 → log₂
+    .replace(/\^\{([0-9nx+\-−]+)\}|\^\(([0-9nx+\-−]+)\)|\^([0-9nx])/g, zapis(SUP)) // x^(2) → x², 10^(−3) → 10⁻³
+    .replace(/_\{?([0-9]+)\}?/g, zapis(SUB)) // log_2 → log₂
+    .replace(/_\{([0-9n+\-−]+)\}|_\(([0-9n+\-−]+)\)/g, zapis(SUB)) // log_(2)(8) → log₂(8), a_(n+1) → aₙ₊₁
     .replace(/_\{([^{}]*)\}/g, "$1")
     .replace(/[{}$]/g, "")
-    .replace(/\bsqrt\(/g, "√(")
-    .replace(/(?<=\S)\s*\*\s*(?=\S)/g, "·"); // 2*3*4 → 2·3·4
-  return s;
+    .replace(/\bsqrt\(/g, "√(");
+  // Vgnezden ulomek ((1)/(2))/(3) v dveh korakih: (1/2)/(3) → (1/2)/3.
+  for (let i = 0; i < 3; i++) {
+    const t = s.replace(KEY_FRAC, (m, a, b, next) => (next ? `(${par(a)}/${par(b)})` : `${par(a)}/${par(b)}`));
+    if (t === s) break;
+    s = t;
+  }
+  return s.replace(/(?<=\S)\s*\*\s*(?=\S)/g, "·"); // 2*3*4 → 2·3·4
 }
 
 // Proste besedilne nastavitve gredo v sistemski prompt, zato jih skrajšamo
@@ -114,8 +132,11 @@ export function normalizeSettings(input = {}) {
   // Regijski sistem: razred mora biti iz tega sistema, šola sledi letu šolanja, fakultet ni.
   if (isRegional(out.school_system)) {
     if (!gradeInfo(out.school_system, out.curriculum_level)) out.curriculum_level = defaultGrade(out.school_system);
-    out.educational_track = trackForLevel(gradeInfo(out.school_system, out.curriculum_level).level);
-  } else if (/^(Class|Grade|JSS|SS|JHS|SHS|Form|S\d|Prep|Secondary|Kelas|Lớp|[1-6](e|re|nde)|Terminale)/.test(out.curriculum_level)) {
+    out.educational_track = trackForLevel(gradeInfo(out.school_system, out.curriculum_level).level, out.school_system);
+  } else if (
+    /^(Class|Grade|JSS|SS|JHS|SHS|Form|S\d|Prep|Secondary|Kelas|Lớp|[1-6](e|re|nde)|Terminale)/.test(out.curriculum_level) ||
+    (!/^[1-9]\. (razred|letnik)( OR| VR)?$/.test(out.curriculum_level) && SYSTEM_IDS.some((id) => isRegional(id) && gradeInfo(id, out.curriculum_level)))
+  ) {
     // Nazaj na Slovenijo z razredom iz drugega sistema: privzeti slovenski razred.
     out.educational_track = DEFAULT_SETTINGS.educational_track;
     out.curriculum_level = DEFAULT_SETTINGS.curriculum_level;
@@ -157,6 +178,7 @@ export function normalizeSettings(input = {}) {
   out.track = out.goal === "tekmovanje" ? "COMPETITION" : "REGULAR";
   if (validDate(input.goal_date)) out.goal_date = input.goal_date;
   if (input.xp_goal !== undefined) out.xp_goal = cleanXpGoal(input.xp_goal);
+  if (input.detailed !== undefined) out.detailed = input.detailed === true || input.detailed === 1 || input.detailed === "1" || input.detailed === "true" || input.detailed === "on";
   if (input.goal_reminder !== undefined) out.goal_reminder = input.goal_reminder === true || input.goal_reminder === 1 || input.goal_reminder === "1" || input.goal_reminder === "true";
   // Različica vodiča ob prvi uporabi, ki jo je profil že videl (public/app.js TOUR_VERSION); ni nastavitev za inštruktorja.
   const tv = Number(input.tour_version);

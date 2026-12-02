@@ -19,9 +19,13 @@ test("vabilo: vsi ključi vab.* v sl.js in vseh prevodih, z istimi spremenljivka
   const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
   const files = fs.readdirSync(new URL("../public/i18n/ui/", import.meta.url));
   assert.equal(files.length, 32);
+  // Samo živi jeziki dobijo nove ključe (CLAUDE.md, j 2026-11-24); zamrznjeni padejo nazaj prek uiChain.
+  const { LIVE_UI_LANGUAGES } = await import("../public/i18n/languages.js");
   for (const f of files) {
     const d = JSON.parse(read(`i18n/ui/${f}`));
+    const live = LIVE_UI_LANGUAGES.includes(f.replace(/\.json$/, ""));
     for (const k of keys) {
+      if (!live && !(k in d)) continue;
       assert.ok(typeof d[k] === "string" && d[k].trim(), `${f}: ${k}`);
       assert.equal(vars(d[k]), vars(sl[k]), `${f}: ${k} spremenljivke`);
       if (f !== "sl.json" && !/^(vab\.(codeLabel|check))$/.test(k)) assert.notEqual(d[k], sl[k], `${f}: ${k} ni preveden`);
@@ -39,7 +43,9 @@ test.after(() => chromium?.close());
 
 test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna koda", opts, async () => {
   const old = process.env.EVKLID_VABILA;
+  const oldDo = process.env.EVKLID_PILOT_DO;
   process.env.EVKLID_VABILA = "Gim-Test1";
+  process.env.EVKLID_PILOT_DO = "2027-01-31"; // datum na strani je iz okolja testa, ne privzeti (PILOT_DO_DEFAULT se s podaljšanjem pilota spreminja)
   const store = openDb(":memory:");
   const app = createApp(store, { accounts: true, scheduler: false, log: { error() {}, warn() {}, info() {} } });
   const server = app.listen(0);
@@ -56,7 +62,7 @@ test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna 
     assert.match(text, /Lepo, da si z nami!/);
     assert.match(text, /Ko potrdiš e-naslov/, "ugodnost šele po potrditvi e-naslova (#751)");
     assert.doesNotMatch(text, /mejo plačanega paketa/);
-    assert.match(text, /15\. 12\. 2026/, "datum konca pilota s strežnika");
+    assert.match(text, /31\. 1\. 2027/, "datum konca pilota s strežnika");
     assert.match(text, /zavihku Jaz gumb »Povej mnenje«/);
     assert.match(text, /potrdiš e-naslov, si samodejno v pilotu/);
     assert.doesNotMatch(text, /€|garant|zagotovo/i);
@@ -98,5 +104,6 @@ test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna 
     await ctx.close();
     server.close();
     old === undefined ? delete process.env.EVKLID_VABILA : (process.env.EVKLID_VABILA = old);
+    oldDo === undefined ? delete process.env.EVKLID_PILOT_DO : (process.env.EVKLID_PILOT_DO = oldDo);
   }
 });

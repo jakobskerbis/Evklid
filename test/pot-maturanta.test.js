@@ -94,8 +94,11 @@ test("/path for goal matura: Danes data = due reviews, then the path's next topi
     assert.ok(ex.readiness.weakest.length);
     // Nov maturant: nobena tema še ni vadena, zato tema Učne poti (kot Današnji trening in »Naslednja«), ne prva tema kataloga.
     assert.equal(ex.readiness.weakestTried, null);
-    assert.ok(p.next && p.next.id !== ex.readiness.weakest[0].id, "pot je drugje kot prva tema kataloga");
+    assert.ok(p.next && p.next.id !== "MAT-SS-1/osnove-logike", "pot je drugje kot prva tema kataloga");
     assert.deepEqual(p.danes.next, { id: p.next.id, name: p.next.name }, "ista tema kot Naslednja na Učni poti");
+    // En vir priporočila (audit #8): »Najprej vadi« se začne z isto temo kot kartica Danes.
+    assert.equal(ex.readiness.weakest[0].id, p.next.id.replace("MAT-SS-4/", "MAT-EX-MATURA/"), JSON.stringify(ex.readiness.weakest));
+    assert.equal(ex.readiness.weakest[0].name, p.danes.next.name);
     assert.equal(p.danes.due, 0);
     assert.equal(p.danes.minutes, 15);
     assert.equal(p.danes.odsoten, 0, "brez nalog ni vrnitve");
@@ -110,8 +113,8 @@ test("/path for goal matura: Danes data = due reviews, then the path's next topi
     assert.equal(p.danes.review, 2);
     assert.equal(p.danes.minutes, 5);
     assert.equal(p.danes.odsoten, 8);
-    // Napačen prvi odgovor v temi mature (prek API kot v aplikaciji): ta tema je najšibkejša vadena, kartica Danes jo ponudi,
-    // čeprav so v »Najprej vadi« pred njo še nevadene teme.
+    // Napačen prvi odgovor v temi mature (prek API kot v aplikaciji): ta tema je najšibkejša vadena, kartica Danes jo ponudi
+    // in »Najprej vadi« jo pokaže prvo.
     const post = (u, body) => fetch(base + u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
     const sibka = ex.readiness.weakest[1].id;
     let task = null;
@@ -121,12 +124,42 @@ test("/path for goal matura: Danes data = due reviews, then the path's next topi
     p = await get(`/api/students/${s.id}/path`);
     const ex2 = await get(`/api/students/${s.id}/exams`);
     assert.equal(ex2.readiness.weakestTried?.id, sibka, JSON.stringify(ex2.readiness));
-    assert.notEqual(ex2.readiness.weakest[0].id, sibka, "nevadene teme ostanejo prve v Najprej vadi");
+    assert.equal(ex2.readiness.weakest[0].id, sibka, "ista tema kot kartica Danes");
     assert.deepEqual(p.danes.next, { id: sibka, name: ex2.readiness.weakestTried.name });
     // Drug cilj ali druga pot: brez kartice.
     assert.equal((await get(`/api/students/${s.id}/path?key=MAT-SS-1`)).danes, undefined);
     await fetch(base + `/api/students/${s.id}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: { goal: "sprotno" } }) });
     assert.equal((await get(`/api/students/${s.id}/path`)).danes, undefined);
+  } finally {
+    server.close();
+  }
+});
+
+// AUDIT-137 (1. 12. 2026): po eni rešeni nalogi je isti gumb »Vadi« na kartici Danes odprl drugo temo z istim imenom
+// (MAT-SS-4/… → MAT-EX-MATURA/…) z novim testom predznanja. Kartica ostane na temi, ki jo je učenec začel.
+test("/path for goal matura (AUDIT-137): after one task in the Danes topic the card stays on the same topic", async () => {
+  const store = openDb(":memory:");
+  const app = createApp(store, { scheduler: false, log: { error() {}, warn() {}, info() {} } });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const get = (p) => fetch(base + p).then((r) => r.json());
+  const post = (u, body) => fetch(base + u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+  try {
+    const s = await post("/api/students", { name: "Eva", settings: SS4() });
+    let p = await get(`/api/students/${s.id}/path`);
+    const tema = p.danes.next;
+    assert.match(tema.id, /^MAT-SS-4\//, "tema Učne poti");
+    let task = null;
+    for (let i = 0; i < 3 && !task?.id; i++) task = (await post(`/api/students/${s.id}/practice/next`, { topic_id: tema.id })).task;
+    assert.ok(task?.id, "naloga teme s kartice Danes");
+    const odg = await post(`/api/students/${s.id}/tasks/${task.id}/answer`, { answer: task.answerType === "choice" ? "Z" : "987654321" });
+    assert.equal(odg.correct, false, JSON.stringify(odg));
+    p = await get(`/api/students/${s.id}/path`);
+    assert.deepEqual(p.danes.next, tema, "ista tema, ne izpitna z istim imenom");
+    // »Najprej vadi« na strani NPZ in matura odpre isto temo (en vir priporočila, audit #8).
+    const ex = await get(`/api/students/${s.id}/exams`);
+    assert.equal(ex.readiness.weakestTried?.id, tema.id, JSON.stringify(ex.readiness));
+    assert.equal(ex.readiness.weakest[0].id, tema.id);
   } finally {
     server.close();
   }

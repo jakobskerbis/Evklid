@@ -6,6 +6,7 @@ agents read this file (see `docs/token-rules.md`). The bar each pass checks agai
 (content) and `docs/oblikovanje.md` (look).
 
 Small fixes get one reviewer instead of two (§1, last paragraph; j, 2026-11-04).
+Who may merge without a j card (efficiency rule B1a), file ownership and the done criteria: `docs/koordinacija.md`.
 
 The author's own checking does not count as one of the three passes. Pass 1 is automatic; passes 2
 and 3 are separate reviewer agents (Opus, or Fable for the hardest content; never Sonnet or Haiku for
@@ -16,16 +17,24 @@ commands below and the checklist of their lens.
 
 **Pass 1 – automatic (must be green before passes 2 and 3):**
 - **Green CI on the PR** (j, 2026-11-06). `.github/workflows/testi.yml` runs on every PR and push to main:
-  `testi` (`npm test`, Chromium + WebKit, in 4 parallel parts `testi (N/4)`, j 2026-11-21), `preveri`
-  (`node scripts/preveri-aplikacijo.cjs`, in 3 parallel parts `preveri (racunalnik|telefon|racuni)`),
+  `testi` (`npm test`, Chromium + WebKit, in 8 parallel parts `testi (N/8)` split by measured file duration: `scripts/razdeli-teste.mjs`, `test/trajanja.json`; j 2026-11-21, 2026-12-01), `preveri`
+  (`node scripts/preveri-aplikacijo.cjs`, in 4 parallel parts `preveri (racunalnik-1|racunalnik-2|telefon|racuni)`; `--samo racunalnik` still runs the whole desktop flow),
   `hrosci` (`node scripts/najdi-hrosce.mjs`: duplicate keys in code and translations, no AI) and `tipi`
-  (mobile TypeScript), in test mode with no secrets. `testi` and `preveri` are summary jobs: green only when all
+  (mobile TypeScript) and `lekcije` (`node scripts/check-lesson.js -q --strogo` over all lessons with SymPy: always
+  on push to main; on a PR only when lessons, the checker or its imports changed, otherwise only checkout and diff, ~15 s;
+  also nightly in `matrika-nocna.yml`; `--strogo`/`CI=true` = exit 2 when SymPy is missing or stops mid-run), in test mode with no secrets. `testi` and `preveri` are summary jobs: green only when all
   their parts are. Read the result with
   `gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs -q '.check_runs[]|"\(.name) \(.status) \(.conclusion) \(.output.annotations_count) \(.id)"'`
   (all `completed success`); on failure the run's artifacts hold the log and screenshots per part
   (`testi-dnevnik-N`, `preveri-posnetki-<part>`; `gh api repos/jakobskerbis/evklid/actions/runs/<run>/artifacts`).
   A new push to a PR cancels its old run (pushes to main are never cancelled).
-- **`annotations_count > 0` on a `testi (N/4)` part = a flaky test**: a failed test file (at most 2 per part)
+  **No re-test of the same code on main** (j, 2026-12-01: test time before deploy −75 %): a green PR uploads the artifact
+  `preizkuseno-<git tree SHA>` (job `potrdilo`); on push to main the job `predhodno` looks it up and, when the squashed
+  commit has the identical tree (main did not move since the PR's last run), the `testi`/`preveri` parts are skipped and
+  their summary jobs pass with the reason in the log (`lekcije` too if the PR ran it fully; `hrosci`, `tipi` always run).
+  Otherwise the full run as before. New test files get the median estimate; refresh `test/trajanja.json` when parts drift
+  (`node scripts/razdeli-teste.mjs --pregled 8`; measurement: each file alone, 3 at a time, then `--iz-meritve`).
+- **`annotations_count > 0` on a `testi (N/8)` part = a flaky test**: a failed test file (at most 2 per part)
   passed only on its single retry. Read `gh api repos/jakobskerbis/evklid/check-runs/<id>/annotations` (and that
   part's `testi-dnevnik-N` artifact), then fix the test in the same PR, or write it in the PR body with a reason.
   Green with a retry is not clean.
@@ -36,7 +45,10 @@ commands below and the checklist of their lens.
 - when touched: `node scripts/preveri-generatorje.js` (0 errors), `node scripts/kakovost-nalog.js <prefix>`,
   `node scripts/preveri-simulacije.cjs`, `node scripts/gumbi-na-dotik.cjs [ids]` (sims: no clickable element
   redrawn every frame, or taps on iPad/iPhone do nothing; `gumbi-na-dotik-aplikacija.cjs` for app-wide screens), `node scripts/check-lesson.js -q <files>`,
-  `node scripts/preveri-formule.cjs` (sims, `public/sirina.js` or KaTeX output: no formula may scroll at 360 px)
+  `node scripts/preveri-formule.cjs` (sims, `public/sirina.js` or KaTeX output: no formula may scroll at 360 px),
+  `node --test test/mat-zapis.test.js` (lessons, formula sheets, gradiva, exam papers, generators, `public/i18n/sl.js`
+  or the KaTeX pipeline: no unrendered maths; known content hits in `test/fiksno/mat-zapis-izhodisce.json` may only
+  shrink, `node scripts/popis-formul.js --odstrani-popravljene`; never add a key, fix the text)
 
 **Code scope rule (j, 2026-11-19, external review point 42):** a PR that adds a new module (a new `.js` file in
 `server/` or a new client module in `public/`) says in its body which existing module it replaces or merges into,
@@ -48,6 +60,8 @@ feature in the running app (test mode, throwaway `EVKLID_DB`). Checklist: does e
 input do what it says; state refreshes after the action; back/close/Esc work; empty, error, offline
 and slow states; another profile's data never visible; invalid API input returns 4xx not 5xx; no
 regression in the flows next to it; a test exists for each server change.
+A change that shows a maths claim uses the shared statuses and claim record (`docs/preverjanje.md`) and
+never adds its own meaning of »verified« (j, 2026-11-25).
 
 **Pass 3 – look, phone, language and content (reviewer agent 2):** screenshots of every changed screen
 at 360×740 and 1280×800, light and dark, Slovenian plus one RTL language (Arabic); the reviewer looks

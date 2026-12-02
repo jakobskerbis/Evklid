@@ -7,6 +7,7 @@ import { t, locale, currentLang, currentRegion, deviceRegion } from "./i18n-zasl
 import { guaranteeLine, guaranteeBox, podariBox, adminCards, bindGuarantee } from "./garancija-ui.js";
 import { consentFields, termsField, setTermsVersion, isStoreApp, consentsOk, consentMessage, consentBody, markCheckout, linkBox, bindLinkBox } from "./pay-ui.js";
 import { icon } from "./icons.js";
+import { fitPilotTables } from "./pilot-tabele.js";
 import { renderPilotAdmin, proofHtml, wireProof, proofBody, paintAccountPilot, paintAccountWtp } from "./pilot-naloge.js";
 import { renderAdminReports } from "./prijave.js";
 import { clearPrivate, deviceData } from "./offline.js";
@@ -14,6 +15,7 @@ import { termsBanner, withdrawalLink, withdrawalAdminCard, bindWithdrawal } from
 import { loadPrograms } from "./programs.js";
 import { renderCreditCard } from "./credit-card.js";
 import { $, GUEST_INVITE, PROFILE_PW_MIN, STATUS_KEYS, api, bindBirthForm, bindChildForm, birthFormHtml, childForm, continueFlow, date, errorBox, esc, goAuth, localToday, lockError, logout, money, onReadyCb, paySig, renderVerify, route, shell, showError, setShownSig, setStatus, status, store, toast, underAgeHtml } from "./account.js";
+import { zdruzi } from "./datum.js";
 
 const statusText = (st) => (STATUS_KEYS.includes(st) ? t(`acct.st.${st}`) : st);
 
@@ -74,8 +76,17 @@ function upgradeBox(acc) {
   const up = acc.upgrade;
   if (!up?.options?.length || acc.parent.minor) return "";
   if (acc.parent.birth_missing) return `<div class="plan-upgrade"><p class="muted">${esc(t("birth.payMissing"))}</p></div>`;
-  return `<div class="plan-upgrade"><p><b>${esc(t("up.title"))}</b><br><span class="muted">${esc(t("up.text"))}</span></p>
-    <div class="form-actions">${up.options.map((o) => `<button type="button" class="secondary" data-upgrade="${esc(o.key)}">${esc(t("up.btn", { name: planName(o) }))} · ${money(o.amount, o.currency)} ${esc(t(o.interval === "year" ? "mob.perYear" : "mob.perMonth"))}</button>`).join("")}</div></div>`;
+  // K-13: nadgradnja takoj bremeni kartico. Najprej izbira stopnje, nato iste potrditve kot ob nakupu in geslo računa
+  // (kot #plan-form: novalidate, napaka v .form-error). Račun brez gesla (Apple): ob oddaji povezava za nastavitev gesla.
+  const per = (o) => t(o.interval === "year" ? "mob.perYear" : "mob.perMonth");
+  return `<form method="post" class="form plan-upgrade" id="plan-upgrade-form" novalidate><p><b>${esc(t("up.title"))}</b><br><span class="muted">${esc(t("up.text"))}</span></p>
+    <div class="plans">${up.options.map((o) => `<label class="plan"><input type="radio" name="plan" value="${esc(o.key)}" data-label="${esc(`${t("up.btn", { name: planName(o) })} · ${money(o.amount, o.currency)} ${per(o)}`)}"> <span><b>${esc(t("up.btn", { name: planName(o) }))}</b> · ${money(o.amount, o.currency)} ${esc(per(o))}</span></label>`).join("")}</div>
+    <div class="plan-upgrade-rest" hidden>
+      <p class="form-error" role="alert" hidden></p>
+      ${consentFields()}
+      ${acc.parent.has_password === false ? "" : `<label>${esc(t("lock.accountPw"))} <input name="password" type="password" maxlength="200" autocomplete="current-password"></label>`}
+      <div class="form-actions"><button class="primary" type="submit"></button></div>
+    </div></form>`;
 }
 
 function plansPicker(acc) {
@@ -103,7 +114,7 @@ function plansPicker(acc) {
     ? [["1", t("pay.seats1Level", { level: levelName(acc.plan_level) })], ...(acc.family_ok ? [["2", familyLabel]] : []), ...(acc.school_plans?.length ? [["s", t("school.planHead")]] : [])]
     : [["1", t("pay.seats1")], ["2", t("pay.seats2")], ...(acc.school_plans?.length ? [["s", t("school.planHead")]] : [])];
   return `
-    <form id="plan-form" class="plans" novalidate>
+    <form method="post" id="plan-form" class="plans" novalidate>
       <fieldset class="plan-who"><legend>${esc(t("pay.howMany"))}</legend>
         <div class="plan-who-opts">${who.map(([v, label]) => `<label class="plan"><input type="radio" name="who" value="${v}"> <span><b>${esc(keepRange(label))}</b></span></label>`).join("")}</div>
       </fieldset>
@@ -146,7 +157,7 @@ const planBody = (v) => {
   return a === "s" ? { school: true, interval } : { seats: Number(a), interval };
 };
 
-// Darilna koda: polnoletna oseba kupi eno leto za en profil izbrane stopnje (letna cena stopnje: 99 / 99 / 199 €).
+// Darilna koda: polnoletna oseba kupi eno leto za en profil izbrane stopnje (letna cena stopnje: 99 / 129 / 199 €).
 function giftBox(acc) {
   if (!acc.billing || acc.parent.minor || acc.parent.guest || acc.parent.birth_missing) return "";
   const list = (acc.gifts || [])
@@ -167,7 +178,7 @@ function giftBox(acc) {
       <p>${esc(t("gift.text", { price }))}</p>
       ${list ? `<ul class="gift-list">${list}</ul>` : ""}
       <details><summary>${esc(t("gift.buy"))}</summary>
-        <form id="gift-form" class="form" novalidate>
+        <form method="post" id="gift-form" class="form" novalidate>
           ${levelSel}
           ${consentFields("gift")}
           <p class="form-error" role="alert" hidden></p>
@@ -187,8 +198,8 @@ function promoBox(acc, paid) {
   // Darilne kode (DAR-…) se vpišejo v isto polje, zato je polje tudi, ko aktivacijskih kod ni.
   if (paid) return admin;
   return `<details class="promo-code"${store.get("evklid_koda") ? " open" : ""}><summary>${esc(t("gift.codeSummary"))}</summary>
-      <form id="promo-form" class="inline form">
-        <input name="code" maxlength="40" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
+      <form method="post" id="promo-form" class="inline form">
+        <input name="code" maxlength="64" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
         <button class="primary" type="submit">${esc(t("acct.activate"))}</button>
         <p class="form-error" hidden></p>
       </form></details>${admin}`;
@@ -212,7 +223,7 @@ function adminCodes(acc) {
       <h2>${esc(t("admin.codes"))}</h2>
       <ul class="code-list">${rows}</ul>
       <details class="code-new"><summary>${esc(t("admin.create"))}</summary>
-        <form id="code-form" class="form" novalidate>
+        <form method="post" id="code-form" class="form" novalidate>
           <label>${esc(t("admin.code"))} <input name="code" required maxlength="30" autocapitalize="characters" pattern="[A-Za-z0-9-]{4,30}"></label>
           <label>${esc(t("admin.days"))} <input name="days" type="number" min="1" max="730" value="30" required></label>
           <label>${esc(t("admin.uses"))} <input name="max_uses" type="number" min="1" max="100000" value="100" required></label>
@@ -228,7 +239,7 @@ function adminCodes(acc) {
       <h3>${esc(t("admin.apk"))}</h3>
       <p class="muted small">${esc(t("admin.apkHelp"))}</p>
       <p id="apk-status" aria-live="polite"></p>
-      <form id="apk-form" class="form" novalidate>
+      <form method="post" id="apk-form" class="form" novalidate>
         <label>${esc(t("admin.apkUrl"))} <input name="url" type="url" required placeholder="https://expo.dev/artifacts/eas/….apk" inputmode="url" autocomplete="off"></label>
         <p class="form-error" role="alert" hidden></p>
         <button class="primary" type="submit">${esc(t("admin.apkSave"))}</button>
@@ -322,6 +333,7 @@ async function loadPilot(days = 30, school = "", focusId = "") {
     ${g ? growthHtml(g, loc) : ""}
     ${o ? deliHtml(o, loc) : ""}
     ${k ? anketaHtml(k, loc) : ""}`;
+  fitPilotTables(out);
   // Kartica se izriše znova: fokus ostane na izbiri, ki jo je uporabnik spremenil (tipkovnica).
   if (focusId) setTimeout(() => $(`#${focusId}`)?.focus());
   const reload = (e) => loadPilot($("#pilot-days").value, $("#pilot-school")?.value || "", e.target.id);
@@ -346,7 +358,7 @@ function deliHtml(o, loc) {
 function anketaHtml(k, loc) {
   const nf = (x) => Number(x).toLocaleString(loc);
   const OZNAKA = { zelo: "ank.a.zelo", malo: "ank.a.malo", da: "fb.yes", mogoce: "fb.maybe", ne: "fb.no" };
-  const vrstica = (q, v) => `<tr><th scope="row">${esc(t(q))}</th><td>${v ? Object.entries(v).map(([m, n]) => `${esc(t(OZNAKA[m]))} <b>${nf(n)}</b>`).join(" · ") : "–"}</td></tr>`;
+  const vrstica = (q, v) => `<tr><th scope="row">${esc(t(q))}</th><td>${v ? zdruzi(Object.entries(v).map(([m, n]) => `${esc(t(OZNAKA[m]))} <b>${nf(n)}</b>`)) : "–"}</td></tr>`;
   return `<h4>${esc(t("ank.adm.title"))}</h4>
     <ul class="pilot-sum"><li><b>${esc(typeof k.n === "number" ? nf(k.n) : k.n)}</b> ${esc(t("ank.adm.n"))}</li><li><b>${esc(typeof k.zavrnili === "number" ? nf(k.zavrnili) : k.zavrnili)}</b> ${esc(t("ank.adm.declined"))}</li></ul>
     ${k.pomaga ? `<div class="pilot-scroll"><table class="table pilot-table"><tbody>${vrstica("ank.q.pomaga", k.pomaga)}${vrstica("ank.q.naprej", k.naprej)}${vrstica("ank.q.placal", k.placal)}${vrstica("ank.q.priporocil", k.priporocil)}</tbody></table></div>` : ""}
@@ -371,6 +383,8 @@ function growthHtml(g, loc) {
       <li><b>${pct(g.activation)}</b> ${esc(t("rast.activated", of(g.activation)))}</li>
       <li><b>${pct(g.d1)}</b> ${esc(t("rast.d1", of(g.d1)))}</li>
       <li><b>${pct(g.d7)}</b> ${esc(t("rast.d7", of(g.d7)))} · ${esc(t("rast.goal", { pct: pc(g.goal.target) }))} <b>${esc(t(`rast.goal.${g.goal.status}`))}</b></li>
+      ${g.d14 ? `<li><b>${pct(g.d14)}</b> ${esc(t("rast.d14", of(g.d14)))}</li>` : ""}
+      ${g.d30 ? `<li><b>${pct(g.d30)}</b> ${esc(t("rast.d30", of(g.d30)))}</li>` : ""}
       <li><b>${nf(g.weeklyActive)}</b> ${esc(t("rast.wau"))}</li>
       ${g.activeProfiles != null ? `<li><b>${nf(g.activeProfiles)}</b> ${esc(t("rast.activeProfiles"))}</li>` : ""}
     </ul>
@@ -503,7 +517,7 @@ function bindAdminCodes(acc) {
 
 function upgradeForm() {
   return `
-    <form id="upgrade-form" class="form">
+    <form method="post" id="upgrade-form" class="form">
       <label>${esc(t("guest.name"))} <input name="name" maxlength="60" autocomplete="name"></label>
       <label>${esc(t("guest.email"))} <input name="email" type="email" required autocomplete="email"></label>
       <label>${esc(t("guest.password"))} <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
@@ -519,7 +533,7 @@ function upgradeForm() {
 function guestLoginForm() {
   return `
     <details class="guest-login"><summary>${esc(t("guest.haveAccount"))}</summary>
-      <form id="guest-login-form" class="form">
+      <form method="post" id="guest-login-form" class="form">
         <p class="muted">${esc(t("guest.loginNote"))}</p>
         <label>${esc(t("guest.email"))} <input name="email" type="email" required autocomplete="email"></label>
         <label>${esc(t("guest.loginPassword"))} <input name="password" type="password" required autocomplete="current-password"></label>
@@ -529,8 +543,9 @@ function guestLoginForm() {
     </details>`;
 }
 
-function bindGuestForms(after) {
-  $("#upgrade-form")?.addEventListener("submit", async (e) => {
+// root: pogled, v katerega sta obrazca pravkar izrisana (#view-account ali #view-auth), ne prvi z istim id v dokumentu.
+function bindGuestForms(after, root) {
+  $("#upgrade-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -550,14 +565,14 @@ function bindGuestForms(after) {
         errorBox(f).append(" ", t("guest.parentHint"), " ", Object.assign(document.createElement("a"), { href: "/starsi.html?prosnja=1", target: "_blank", textContent: t("guest.parentLink") }));
       }
       if (err.data?.exists) {
-        const login = $("#guest-login-form");
+        const login = $("#guest-login-form", root);
         login.closest("details").open = true;
         login.email.value = f.email.value;
         login.password.focus();
       }
     }
   });
-  $("#guest-login-form")?.addEventListener("submit", async (e) => {
+  $("#guest-login-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -595,7 +610,7 @@ function renderGuestAccount(view, acc) {
   bindGuestForms(async () => {
     setStatus(await api("/api/account/status"));
     if (await route()) await onReadyCb?.({ keepView: true });
-  });
+  }, view);
   $("#delete-account").addEventListener("click", async () => {
     if (!confirm(t("guest.deleteConfirm"))) return;
     try {
@@ -615,7 +630,7 @@ function renderGuestInvite() {
   shell(`
     <h1>${esc(t("ginv.joinTitle"))}</h1>
     <p>${esc(t("ginv.joinIntro"))}</p>
-    <form id="guest-invite-form" class="form">
+    <form method="post" id="guest-invite-form" class="form">
       <label class="check"><input type="checkbox" name="accept_privacy" required>
         <span>${esc(t("guest.accept"))} <a href="/zasebnost.html" target="_blank">${esc(t("guest.privacy"))}</a></span></label>
       <p class="form-error" role="alert" hidden></p>
@@ -655,7 +670,7 @@ function skrbnikBox() {
       <h2>Skrbniški dostop</h2>
       <p class="muted">Skrbniške strani se odprejo s kodo, ki jo dobiš na e-pošto. Potrditev velja 12 ur na tej napravi.</p>
       <button id="skrbnik-poslji" type="button">${icon("send")}<span>Pošlji kodo</span></button>
-      <form id="skrbnik-form" class="inline form">
+      <form method="post" id="skrbnik-form" class="inline form">
         <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-label="Koda iz e-pošte" placeholder="123456">
         <button class="primary" type="submit">Potrdi</button>
       </form>
@@ -735,7 +750,7 @@ function renderGuestOff() {
     <h1>${esc(t("guest.upgradeTitle"))}</h1>
     <p class="muted">${esc(t("guest.off"))}</p>
     <div class="card">${upgradeForm()}${guestLoginForm()}</div>`);
-  bindGuestForms(continueFlow);
+  bindGuestForms(continueFlow, $("#view-auth"));
 }
 
 // Politika zasebnosti se je spremenila po registraciji: pasica v zavihku Račun, dokler je imetnik ne skrije z geslom
@@ -746,7 +761,7 @@ function privacyBanner(acc) {
     <h2 id="priv-title" class="with-icon">${icon("lock")}${esc(t("starsi.privTitle"))}</h2>
     <p>${esc(t("starsi.privText"))}</p>
     <p><a class="btn-secondary" href="/zasebnost.html" target="_blank" rel="noopener">${icon("external-link")}<span>${esc(t("starsi.privRead"))}</span></a></p>
-    <form class="form priv-form" novalidate>
+    <form method="post" class="form priv-form" novalidate>
       ${acc.parent.has_password !== false ? `<p class="muted small">${esc(t("starsi.privPwNote"))}</p>` : ""}
       ${proofHtml("priv-pw", acc.parent.has_password !== false)}
       <p class="form-error" role="alert" hidden></p>
@@ -844,7 +859,7 @@ async function renderAccount() {
         }${c.pass ? ` <span class="pill">${esc(t("acct.passPill", { date: date(c.pass.ends_at) }))}</span>` : ""}${c.level_locked ? ` <span class="pill warn">${esc(levelName(c.level))}: ${esc(t("up.locked"))}</span>` : ""} ${aiPill(c.ai_month)}${c.has_password || acc.children.length < 2 ? "" : ` <span class="pill">${esc(t("lock.none"))}</span>`}<div class="pn-acc" data-pn-acc="${c.id}" hidden></div></li>`)
         .join("")}</ul>
       ${acc.children.length ? `<details class="profile-pw"><summary>${esc(t("lock.change"))}</summary>
-        <form id="profile-pw-form" class="form" novalidate>
+        <form method="post" id="profile-pw-form" class="form" novalidate>
           <label>${esc(t("meter.profile"))} <select name="student_id">${acc.children.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
           <label>${esc(t("lock.auth"))} <input type="password" name="auth" autocomplete="current-password" required></label>
           <label>${esc(t("lock.newPw"))} <input type="password" name="password" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>
@@ -873,7 +888,7 @@ async function renderAccount() {
     <div class="card">
       <h2>${icon("award")} Povabi prijatelje</h2>
       ${storeApp ? `<p>Pošlji povezavo prijatelju, ki bi mu Evklid pomagal.</p>` : acc.self_only ? `<p>Ko se prijatelj, ki ga povabiš, naroči in prvič plača na spletu, <b>oba dobita en mesec brezplačno</b>.</p>` : `<p>Ko se družina, ki jo povabiš, naroči in prvič plača na spletu, <b>obe družini dobita en mesec brezplačno</b>.</p>`}
-      <div class="inline"><input id="ref-url" readonly value="${esc(acc.referral.url)}"><button id="ref-copy" type="button">Kopiraj</button></div>
+      <div class="inline"><input id="ref-url" readonly aria-label="Povezava za povabilo" value="${esc(acc.referral.url)}"><button id="ref-copy" type="button">Kopiraj</button></div>
       <p class="muted">Tvoja koda: <b>${esc(acc.referral.code)}</b>${acc.referral.rewards ? ` · prisluženi meseci: ${acc.referral.rewards}` : ""}</p>
     </div>
     ${storeApp || !acc.self_only ? "" : podariBox(acc)}
@@ -976,7 +991,9 @@ async function renderAccount() {
     try {
       const r = await api("/api/account/promo", { method: "POST", body: { code: e.target.code.value } });
       store.set("evklid_koda", null);
-      toast(r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
+      // Koda vabila v pilot (AUDIT-138): član takoj, ob potrditvi e-naslova ali ob vpisu datuma rojstva; član je že.
+      const invite = { joined: "vab.joinedText", member: "vab.memberText", pending: "vab.regPending", birth: "vab.joinBirth" }[r.invite];
+      toast(invite ? t(invite, { date: date(`${r.do}T12:00:00Z`) }) : r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
       await onReadyCb?.({ keepView: true });
       renderAccount();
     } catch (err) {
@@ -993,20 +1010,31 @@ async function renderAccount() {
     }
   });
   // Nadgradnja: Stripe zaračuna razliko za preostanek obdobja, višja stopnja je odprta takoj.
-  document.querySelectorAll("[data-upgrade]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      b.disabled = true;
-      try {
-        await api("/api/billing/upgrade", { method: "POST", body: { plan: b.dataset.upgrade } });
-        toast(t("up.done"));
-        await onReadyCb?.({ keepView: true });
-        renderAccount();
-      } catch (err) {
-        b.disabled = false;
-        toast(err.message);
-      }
-    }),
-  );
+  $("#plan-upgrade-form")?.addEventListener("change", (e) => {
+    if (e.target.name !== "plan") return;
+    const f = e.currentTarget;
+    $(".plan-upgrade-rest", f).hidden = false;
+    $("button[type=submit]", f).textContent = e.target.dataset.label;
+  });
+  $("#plan-upgrade-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const plan = f.querySelector("input[name=plan]:checked")?.value;
+    if (!plan) return; // gumb za oddajo je viden šele po izbiri stopnje
+    if (await noPassword("nadgradnjo paketa")) return;
+    if (!consentsOk(f)) return showError(f, new Error(consentMessage(f, "payp.consentMissing")));
+    const btn = $("button[type=submit]", f);
+    btn.disabled = true;
+    try {
+      await api("/api/billing/upgrade", { method: "POST", body: { plan, password: f.password?.value || "", ...consentBody() } });
+      toast(t("up.done"));
+      await onReadyCb?.({ keepView: true });
+      renderAccount();
+    } catch (err) {
+      btn.disabled = false;
+      showError(f, err.data?.password ? new Error(t("lock.wrong")) : err);
+    }
+  });
   // Nepotrjen e-naslov (#747): zaslon »Potrdi e-naslov« (Pošlji znova, Sem potrdil(a), Nazaj na učenje).
   $("#verify-open")?.addEventListener("click", async () => {
     setStatus(await api("/api/account/status"));
@@ -1020,12 +1048,13 @@ async function renderAccount() {
       toast(err.message);
     }
   });
-  if ($("#child-form")) {
+  // Obrazec v tem pogledu (view), ne prvi #child-form v dokumentu.
+  if ($("#child-form", view)) {
     bindChildForm(async () => {
       toast("Otrok je dodan ✓");
       await onReadyCb?.({ keepView: true });
       renderAccount();
-    });
+    }, view);
   }
   $("#ref-copy").addEventListener("click", async () => {
     try {

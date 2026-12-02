@@ -57,10 +57,13 @@ async function withServer(env, fn) {
   }
 }
 const YEAR = new Date().getFullYear();
+// Pilot traja še 30 dni: koda vabila ob registraciji čaka (»pending«) samo do konca pilota, zato test ne sme viseti na
+// privzetem datumu (PILOT_DO_DEFAULT), ki enkrat mine.
+const PILOT_DO = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
 const reg = (c, email, extra = {}) => c("/api/auth/register", { email, password: "geslo-12345", birth_date: ADULT, accept_privacy: true, accept_terms: true, country: "SI", ...extra });
 
 test("registracija z eno kodo: strežnik prepozna aktivacijsko, priporočila, darilno, vabilo in neznano kodo", async () => {
-  await withServer({ EVKLID_PROMO_CODE: "MATURA26", EVKLID_VABILA: "pilot-ana-2026" }, async (client) => {
+  await withServer({ EVKLID_PROMO_CODE: "MATURA26", EVKLID_VABILA: "pilot-ana-2026", EVKLID_PILOT_DO: PILOT_DO }, async (client) => {
     const a = client();
     const first = await reg(a, "prvi@primer.si");
     assert.equal(first.status, 201);
@@ -199,7 +202,7 @@ test("registracija v brskalniku: shranjeno vabilo (/vabilo) gre na strežnik sku
     return t.skip(`Chromium se ne zažene: ${err.message}`);
   }
   try {
-    await withServer({ EVKLID_PROMO_CODE: "MATURA26", EVKLID_VABILA: "pilot-ana-2026" }, async (_client, _db, base) => {
+    await withServer({ EVKLID_PROMO_CODE: "MATURA26", EVKLID_VABILA: "pilot-ana-2026", EVKLID_PILOT_DO: PILOT_DO }, async (_client, _db, base) => {
       const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, locale: "sl-SI", serviceWorkers: "block" });
       await ctx.addInitScript(() => localStorage.setItem("evklid.vabilo", "PILOT-ANA-2026"));
       const page = await ctx.newPage();
@@ -213,7 +216,7 @@ test("registracija v brskalniku: shranjeno vabilo (/vabilo) gre na strežnik sku
       assert.ok(summary.height >= 44, `»Imam kodo« ${summary.height}px`);
       await f.locator('[name="email"]').fill("vabilo-koda@primer.si");
       await f.locator('[name="password"]').fill("geslo-12345");
-      await f.locator('[name="birth_date"]').fill(`${YEAR - 17}-03-03`);
+      await f.locator('[name="birth_date"]').fill(`${YEAR - 19}-03-03`); // pilot samo za polnoletne (N-11)
       for (const box of await f.locator('input[type="checkbox"][required]').all()) await box.check();
       const [req] = await Promise.all([page.waitForRequest((r) => r.url().endsWith("/api/auth/register")), f.locator('button[type="submit"]').click()]);
       const res = await req.response();
