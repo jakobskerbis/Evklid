@@ -373,6 +373,10 @@ test("AUDIT-113: prepisana naloga z ulomkom pred neznanko ni rezultat »x = 10«
   for (const u of ["a) x = 4", "1) x = 4", "$\\text{torej } x = 4$", "Na koncu (po deljenju) x = 4", "Preverim: 3·3+2 = 11 (drži)\nx = 4"]) assert.equal(stepVerdict(u, { pre: p2 })?.wrong, true, u);
   assert.equal(stepVerdict("a) x = 3", { pre: p2 })?.wrong, false);
   assert.equal(stepVerdict("$\\frac{5}{2} x = 10$", { pre }), null);
+  for (const u of ["$\\frac{5}{2}\\,x = 10$", "$\\frac{5}{2}~x = 10$", "$\\left(\\frac{5}{2}\\right) x = 10$", "$\\frac{5}{2}$ x = 10"]) assert.notEqual(stepVerdict(u, { pre })?.wrong, true, u);
+  const p3 = presolve("Reši enačbo $(2+1)x = 12$", { first: true });
+  for (const u of ["$(2+1) x = 12$", "$(2+1)\\,x = 12$"]) assert.notEqual(stepVerdict(u, { pre: p3 })?.wrong, true, u);
+  assert.equal(stepVerdict("(1) x = 4", { pre: p2 })?.wrong, true);
 });
 
 test("± pred TeX ukazom: brez sodbe (texToText izgubi ±; pregled AUDIT-114)", () => {

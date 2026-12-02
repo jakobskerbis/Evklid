@@ -1392,8 +1392,10 @@ export const givesVerdict = (answer) => {
 function claimValues(text, vars) {
   // »1 247«, »1\,247« je eno število (tisočice), ne 1 in 247
   // »1.234,5« (pika za tisočice, vejica za decimalke) je nedvoumen: 1234,5
-  // »\frac{5}{2} x« (presledek za ulomkom) je še vedno koeficient: presledek odpade
-  const t = joinThousands(String(text).replace(/(\\[dt]?frac\{[^{}]*\}\{[^{}]*\})[ \t]+(?=[a-zA-Z](?![a-zA-Z]))/g, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
+  // »\frac{5}{2} x«, »\frac{5}{2}\,x«, »\left(\frac{5}{2}\right) x«, »$\frac{5}{2}$ x«, »(2+1) x« (presledek za ulomkom ali
+  // številskim oklepajem) je še vedno koeficient: presledek odpade. »a) x = 4« in »(po deljenju) x = 4« ostaneta (pregled).
+  const COEF_GAP = /(\\[dt]?frac\{[^{}]*\}\{[^{}]*\}(?:\\right\))?\$?|\([\d\s+\-−*·/.,^]*\d[\d\s+\-−*·/.,^]*\)\$?)(?:\\[,;: ]|~|[ \t])+(?=[a-zA-Z](?![a-zA-Z]))/g;
+  const t = joinThousands(String(text).replace(COEF_GAP, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
     .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""))
     .replace(/\s*=\s*/g, "=");
   // Vrednost, ki ji sledi operator ali črka (»x = 6 - 3«, »x = 2x - 1«, »x = 12 : 4«), je vmesni korak, ne rezultat:
