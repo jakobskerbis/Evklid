@@ -1266,7 +1266,7 @@ export function createScientific(root, opts) {
         const last = i === h.length - 1;
         const fact = e.fact && (e.kind || "value") === "value" ? primeFactors(e.value) : null;
         return `<div class="sc-h-row${last ? " last" : ""}" data-row="${i}">
-          <button type="button" class="sc-h-expr" data-i="${i}" title="${esc(t("sc.recall"))}">${texHtml(e.tex)}</button>
+          <button type="button" class="sc-h-expr" data-i="${i}" title="${esc(t("sc.recall"))}" aria-keyshortcuts="Delete">${texHtml(e.tex)}</button>
           ${resultHtml(e) ? `<button type="button" class="sc-h-res" data-i="${i}" title="${esc(t("sc.useResult"))}">${resultHtml(e)}</button>` : ""}
           ${fact ? `<div class="sc-h-note muted">${texHtml(`${fmt(e.value).tex} = ${factorsTex(e.value, fact)}`)}</div>` : ""}
           ${last || !/^sc\.cas\.(symHint|eqHint)$/.test(e.note?.key || "") ? noteHtml(e) : ""}
@@ -1283,6 +1283,7 @@ export function createScientific(root, opts) {
   function removeRow(i) {
     if (!st.history[i]) return;
     st.history.splice(i, 1);
+    recall = -1; // ↑/↓ znova od zadnjega vnosa
     save();
     renderVars();
     renderHistory(false);
@@ -1296,7 +1297,7 @@ export function createScientific(root, opts) {
       const p = e.touches[0];
       const row = e.touches.length === 1 && e.target.closest?.(".sc-h-row[data-row]");
       // formula, ki se pomika vstran (ogromen izraz), ima poteg zase
-      const wide = e.target.closest?.(".sc-h-expr, .sc-h-res");
+      const wide = e.target.closest?.(".sc-h-expr, .sc-h-res, .sc-h-note");
       swipe = row && !(wide && wide.scrollWidth > wide.clientWidth + 1) ? { row, x: p.clientX, y: p.clientY, dx: 0, on: false } : null;
     },
     { passive: true },
@@ -1333,14 +1334,17 @@ export function createScientific(root, opts) {
   hist.addEventListener("touchend", endSwipe);
   hist.addEventListener("touchcancel", endSwipe);
   hist.addEventListener("keydown", (e) => {
-    if (e.key !== "Delete") return;
+    // Delete; na Macu in iPadu je glavna tipka za brisanje Backspace
+    if (e.key !== "Delete" && e.key !== "Backspace") return;
     const row = e.target.closest(".sc-h-row[data-row]");
     if (!row) return;
     e.preventDefault();
     const i = Number(row.dataset.row);
     removeRow(i);
     // fokus ostane v zgodovini (naslednja vrstica ali zadnja)
-    hist.querySelector(`.sc-h-row[data-row="${Math.min(i, st.history.length - 1)}"] .sc-h-expr`)?.focus();
+    const next = hist.querySelector(`.sc-h-row[data-row="${Math.min(i, st.history.length - 1)}"] .sc-h-expr`);
+    if (next) next.focus();
+    else input.focus({ preventScroll: true });
   });
 
   // Formule v zgodovini se razporedijo po vidni širini (j 14. 11. 2026): kar gre v vrstico, ostane v eni vrstici,

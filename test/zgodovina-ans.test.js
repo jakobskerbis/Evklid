@@ -93,6 +93,11 @@ test("Znanstveni: čip Ans, izbris vrstice s potegom in s tipko Delete", { skip 
     await page.keyboard.press("Delete");
     await page.waitForFunction(() => document.querySelectorAll(".sc-h-row[data-row]").length === 1);
     assert.match(await page.textContent(".sc-ans"), /Ans\s*=\s*6/, engine);
+    // Backspace (Mac, iPad) izbriše zadnjo vrstico, fokus gre v vnosno vrstico
+    await page.focus('.sc-h-row[data-row="0"] .sc-h-expr');
+    await page.keyboard.press("Backspace");
+    await page.waitForFunction(() => !document.querySelector(".sc-h-row[data-row]"));
+    assert.ok(await page.evaluate(() => document.activeElement?.classList.contains("sc-input")), `${engine}: fokus`);
     // telefon: sam čip Ans ne doda vrstice nad zgodovino
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator(".sc-vars").isVisible(), false, `${engine}: telefon`);
