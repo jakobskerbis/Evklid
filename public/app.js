@@ -18,7 +18,7 @@ import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
 import { nastaviNogo } from "./noga.js";
 import { initObrat } from "./obrat.js";
-import { initOkna, isFloating, openWindow, closeWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
+import { initOkna, isFloating, openWindow, closeWindow, closeTopWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
 import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profile-menu.js";
 import { initQuickStart, closeQuickStart } from "./quick-start.js";
 import { openPrintable, stopReading } from "./gradiva.js";
@@ -1216,6 +1216,14 @@ function backStep(wasOverlay) {
     leaveUci();
     return true;
   }
+  // Premično okno ali spodnji list (public/okna.js, npr. klepet iz mehurčka): nad pogledom, pod plastmi zgoraj. Prej ga
+  // Nazaj ni zaprl (Esc iz closeByEsc ne pride do okna): na Učni poti se je pokazalo »Še enkrat pritisni Nazaj« (UX-123).
+  // Seznam pogovorov (☰) v listu klepeta je nad klepetom, zato gre prej.
+  if (isFloating("chat") && $(".sidebar").classList.contains("open") && $("#toggle-sidebar").offsetParent) {
+    setSidebar(false);
+    return true;
+  }
+  if (closeTopWindow({ naPoti: currentView === "path" })) return true;
   if (wasOverlay && currentView === "path") return true;
   if ($("#tour") && !$("#tour").hidden) {
     startTour.end?.(); // Nazaj zapre vodič (kot Esc ali »Preskoči«)
@@ -4478,6 +4486,7 @@ initOkna({
     };
   },
   toast: (m) => toast(m, "check"),
+  onOverlay: (open) => (open ? overlayOpened() : overlayClosed()), // na Učni poti Nazaj zapre okno, ne aplikacije (UX-123)
 });
 
 // Ločnice med deli strani (public/razdelilnik.js, docs/oblikovanje.md »Spreminjanje velikosti delov«):
