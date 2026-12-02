@@ -7,7 +7,7 @@
 // (public/scan/verify.js); vsaka rešitev dobi enega od petih statusov (public/scan/status.js), »Preverjeno« samo z dokazom.
 import { AI_JSON } from "./ai-oznaka.js";
 import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./claude.js";
-import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante } from "../public/scan/verify.js";
+import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante, vImenovalcu } from "../public/scan/verify.js";
 import { prep, splitSystem, kombinatorika, argumentiKlica, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, splitTop, freeVars } from "../public/graph/math.js";
 import { cleanUnclear, unclearCount, hasUnclear, normalizeUnclear } from "../public/scan/nejasno.js";
@@ -71,8 +71,61 @@ function neznanke(t) {
     return new Set();
   }
 }
+// AUDIT-127: decimalna vejica v besedilu naloge (»sin(pi*x)=0,5«, »log(x+0,5)=0«). Worker jo pretvori v piko le, če v
+// besedilu ni druge vejice, v klicu z dvema argumentoma (log, root …) pa je vejica ločilo; lokalno je vejica v oklepaju
+// nepreverljiva (AUDIT-101). Branje s piko (vsaka vejica tik med števkama, razen v kombinatoriki) je zanesljivo, kadar je
+// vsaka taka vejica na vrhnji ravni ali v funkciji z enim argumentom. V log, oklepaju brez imena in na vrhnji ravni
+// sistema je lahko tudi ločilo: presodimo obe branji in sodimo le, če se ujemata. Kombinatorika, root, max, min, atan2,
+// gcd, lcm in mod imajo vedno dva argumenta: tam je vejica ločilo.
+const DVOUMNA = /^(?:log|logb)$/; // en ali dva argumenta
+// vedno dva argumenta (vejica je ločilo): kombinatorika in funkcije, ki brez drugega argumenta ne obstajajo
+const KOMBINATORIKA = /^(?:nCr|nPr|C|V|binomial|root|nthRoot|max|min|Max|Min|atan2|gcd|lcm|mod|Mod)$/;
+function branjeSPiko(text, kind) {
+  const t = String(text);
+  if (!/\d,\d/.test(t)) return null;
+  let dvoumno = false;
+  let out = "";
+  const sklad = []; // ime funkcije za vsak odprt oklepaj ("" brez imena)
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === "(") sklad.push(/([A-Za-z_]\w*)\s*(?:\^\s*\d+|[²³])?\s*$/.exec(t.slice(0, i))?.[1] || "");
+    else if (c === ")") sklad.pop();
+    if (c === "," && /\d/.test(t[i - 1] || "") && /\d/.test(t[i + 1] || "")) {
+      const ime = sklad.at(-1);
+      if (ime !== undefined && KOMBINATORIKA.test(ime)) {
+        out += c;
+        continue;
+      }
+      if (ime === undefined ? kind === "system" : ime === "" || DVOUMNA.test(ime)) dvoumno = true;
+      out += ".";
+      continue;
+    }
+    out += c;
+  }
+  return out === t ? null : { besedilo: out, dvoumno };
+}
+// Interval z decimalno vejico (»(-oo, 0,33)«, AUDIT-128): v oklepaju, kjer je ločilo vejica s presledkom, je vejica tik med
+// števkama decimalna; zunaj oklepajev (»x<0,33«) tudi. »(0,1)« brez presledka ostane interval od 0 do 1.
+function intervalSPiko(value) {
+  const v = String(value ?? "");
+  if (!/\d,\d/.test(v)) return value;
+  if (!/[()[\]]/.test(v)) return v.replace(/(\d),(\d)/g, "$1.$2");
+  return v.replace(/([([\]])([^()[\]]*)([)\][])/g, (m, a, b, c) => (/,\s/.test(b) ? a + b.replace(/(\d),(\d)/g, "$1.$2") + c : m));
+}
 export async function verifyAiFull(text, sol, opts = {}) {
   text = mesanaStevila(text); // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
+  const kind0 = kindOfText(text) ?? sol?.kind;
+  if (kind0 === "inequality" && sol?.value) sol = { ...sol, value: intervalSPiko(sol.value) };
+  const branje = branjeSPiko(text, kind0);
+  if (branje) {
+    const a = await verifyAiFull0(branje.besedilo, sol, opts);
+    if (!branje.dvoumno) return a;
+    const b = await verifyAiFull0(text, sol, opts);
+    return a.status === b.status ? a : neSodi();
+  }
+  return verifyAiFull0(text, sol, opts);
+}
+async function verifyAiFull0(text, sol, opts) {
   const kind = kindOfText(text) ?? sol?.kind;
   if (kind === "equation" && Array.isArray(sol.solutions)) {
     const gole = sol.solutions.map(brezPredpone);
@@ -106,11 +159,18 @@ export async function verifyAiFull(text, sol, opts = {}) {
 }
 async function presodi(text, sol, { cas = true } = {}) {
   const num = verifyAi(text, sol);
+  // Neberljiv člen seznama rešitev: ne sodimo, tudi če SymPy preostale sprejme (AUDIT-132).
+  if (num.neberljivo) return neSodi();
+  // Točna rešitev, pri kateri je imenovalec 0: dokaz, da ni rešitev (AUDIT-129), SymPy po krajšanju tega ne vidi.
+  if (num.zunajObmocja) return { verified: false, reason: "wrong", cas: "imenovalec je 0", status: "wrong" };
   const c = cas ? await casScan(text, sol).catch(() => ({ ok: null })) : { ok: null };
   if (c.ok === true) {
     // Motorja se ne strinjata: točna lokalna algebra je trditev ovrgla, SymPy pa jo je sprejel (lahko le s preizkusom
     // v točkah ali s toleranco zapisa, worker.py is_zero / decimals_tol). Ne potrdimo: »Nepreverjeno« (PV-02).
     if (num.exact) return { verified: false, reason: "unknown", status: "unverified" };
+    // Zaokrožene rešitve, ki jih SymPy sprejme s toleranco, lokalno pa nekaj ničel ostane nepokritih (ena »0,3« za
+    // 0,31 in 0,34): ne potrdimo (AUDIT-130).
+    if (sol?.kind === "equation" && num.reason === "missing" && ROUNDED.test(JSON.stringify(sol?.solutions))) return { verified: false, reason: "unknown", status: "unverified" };
     // SymPy pri periodičnih rešitvah preveri popolnost samo na [−20, 20] (worker.py solve_one): »delno«.
     // Zaokroženo decimalno število (1.414) SymPy sprejme s toleranco (worker.py decimals_tol): to je približek,
     // »Preverjeno« ostane le, če ga točna algebra potrdi kot točno vrednost (2.5).
@@ -126,6 +186,16 @@ async function presodi(text, sol, { cas = true } = {}) {
   // je numeričen le zaradi zaokroženih krajišč (num.rounded), velja »numerično«; izid same mreže točk ne prevlada.
   if (c.ok === false && sol?.kind === "inequality" && num.rounded && num.status === "numeric") {
     return { verified: false, reason: "unknown", status: "numeric" };
+  }
+  // SymPy po krajšanju (x²/x = 0) trdi, da manjka rešitev, pri kateri je imenovalec 0: ta ni rešitev (AUDIT-129).
+  const manjkaSympy = /^manjka rešitev (.+)$/.exec(c.why || "");
+  if (c.ok === false && sol?.kind === "equation" && manjkaSympy && vImenovalcu(text, /^[a-zA-Z]$/.test(sol?.variable || "") ? sol.variable : "x", manjkaSympy[1].trim()) && num.reason !== "missing" && num.reason !== "wrong") {
+    return { verified: false, reason: "unknown", status: "unverified" };
+  }
+  // Zaokroženo krajišče neenačbe v zapisu »x < 0.33«, ki ga lokalno ne preberemo: SymPy ga primerja točno, zato brez
+  // lokalne presoje ni »Napačno« (AUDIT-128). Kar lokalno preberemo (mreža, Sturm), ostane, kot je bilo.
+  if (c.ok === false && sol?.kind === "inequality" && ROUNDED.test(String(sol?.value ?? "")) && num.reason === "parse") {
+    return { verified: false, reason: "unknown", status: "unverified" };
   }
   if (c.ok === false) {
     const missing = num.reason === "missing" || /^manjka rešitev/.test(c.why || "");
@@ -199,9 +269,12 @@ function systemGroups(solutions) {
     let d = 0;
     let part = "";
     const parts = [];
-    for (const c of String(s)) {
+    const str = String(s);
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i];
       d += c === "(" || c === "[" || c === "{" ? 1 : c === ")" || c === "]" || c === "}" ? -1 : 0;
-      if (d === 0 && (c === ";" || c === ",")) (parts.push(part), (part = ""));
+      // decimalna vejica (»x=0,33; y=0,33«) ni ločilo (AUDIT-128): vejica med števkama ostane v vrednosti
+      if (d === 0 && (c === ";" || (c === "," && !(/\d$/.test(part) && /^\d/.test(str[i + 1] || ""))))) (parts.push(part), (part = ""));
       else part += c;
     }
     parts.push(part);
@@ -247,7 +320,7 @@ async function casScan(text, sol) {
     // Imena: iz rešitev in iz enačb (tudi »2x«, »4y«; ne »e«).
     const names = [...new Set([...groups.flatMap((g) => [...g.keys()]), ...(raw.join(" ").match(/(?<![A-Za-z_])[a-z](?![A-Za-z_(])/g) || [])])].filter((n) => n !== "e");
     const eqs = raw.map((e) => casText(e, names));
-    const claim = groups.length ? groups.map((g) => [...g].map(([n, x]) => `${n}=${casText(x)}`).join(", ")).join("; ") : "none";
+    const claim = groups.length ? groups.map((g) => [...g].map(([n, x]) => `${n}=${casText(x.replace(/(\d),(\d)/g, "$1.$2"))}`).join(", ")).join("; ") : "none";
     return casCheck("solve", [eqs.join(", "), names.join(", "), claim]);
   }
   // Račun brez neznank z zaokroženim decimalnim rezultatom: »value« sprejme zaokroženo decimalno število v mejah zapisa (1/3 = 0.33) kot številsko potrditev;

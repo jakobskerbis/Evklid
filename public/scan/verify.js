@@ -39,6 +39,41 @@ function values(expr) {
 }
 
 const brezSpremenljivke = (s) => String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "");
+// Člen seznama rešitev, kot ga lahko zapiše AI: »≈1414«, »x_{1,2} = ±2«, »3,-2« (seznam v enem nizu), »1 ± √2«.
+// false, če kakega dela ne preberemo (»x∈{√2}«, »$2k ∨ 1.000$«; AUDIT-132).
+function berljiva(clen) {
+  const t = String(clen);
+  const deli = [];
+  let d = 0;
+  let del = "";
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    d += "([{".includes(c) ? 1 : ")]}".includes(c) ? -1 : 0;
+    if (d === 0 && (c === ";" || (c === "," && !(/\d/.test(t[i - 1] || "") && /\d/.test(t[i + 1] || ""))))) (deli.push(del), (del = ""));
+    else del += c;
+  }
+  deli.push(del);
+  return deli.every((x) => {
+    const p = x
+      .replace(/^\s*[a-zA-Z](?:_\{?\d+(?:,\d+)?\}?)?\s*=(?!=)/, "")
+      .replace(/^\s*(?:≈|~|\\approx)\s*/, "")
+      .trim();
+    if (!p) return false;
+    if (!p.includes("±")) return beremo(p);
+    const [a, b] = p.split("±");
+    return beremo(b) && (!a.trim() || beremo(a));
+  });
+}
+// vrednost ali vsaj izraz, ki ga razčlenjevalnik prebere (»i« ni realno število, a ga SymPy razume)
+const beremo = (p) => {
+  if (values(p).length) return true;
+  try {
+    parse(prep(stevilo(p)));
+    return true;
+  } catch {
+    return false;
+  }
+};
 const K_MEJA = 400;
 const OKNO_MAX = 2000;
 /**
@@ -61,7 +96,7 @@ function druzineResitev(solutions) {
     // linearna družina a + b·k: k izračunamo neposredno (kπ/100 ima na [−20, 20] več kot 800 vrednosti)
     const [f0, f1, f2] = [0, 1, 2].map((k) => f({ k }));
     const linearna = [f0, f1, f2].every(fin) && Math.abs(f2 - 2 * f1 + f0) <= 1e-9 * Math.max(1, Math.abs(f0), Math.abs(f2));
-    out.push({ f, vrednosti, linearna: linearna && Math.abs(f1 - f0) > 1e-12 ? { a: f0, b: f1 - f0 } : null, tol: decimalTol(raw) || 0, konst: vrednosti.every((x) => Math.abs(x - vrednosti[0]) < 1e-12 * Math.max(1, Math.abs(x))) });
+    out.push({ f, vrednosti, linearna: linearna && Math.abs(f1 - f0) > 1e-12 ? { a: f0, b: f1 - f0 } : null, tol: tolResitve(raw) || 0, konst: vrednosti.every((x) => Math.abs(x - vrednosti[0]) < 1e-12 * Math.max(1, Math.abs(x))) });
   }
   return out;
 }
@@ -89,6 +124,12 @@ function imenovalci(problemText) {
     /* brez imenovalcev */
   }
   return out;
+}
+
+/** Ali je kak imenovalec enačbe pri x = vrednost točno 0 (vrednost ni v definicijskem območju; AUDIT-129). */
+export function vImenovalcu(problemText, v, vrednost) {
+  const x = values(String(vrednost))[0];
+  return fin(x) && imenovalci(problemText).some((d) => d({ [v]: x }) === 0);
 }
 
 /**
@@ -238,6 +279,25 @@ function sidesPoly(a, b, v) {
 
 // Zaokroženo decimalno število (»1.324718«): toleranca pol zadnjega mesta; drug zapis z decimalno piko: majhna
 // toleranca (vrednost je približek); brez decimalk 0 (vrednost je točna).
+// Periodična rešitev z zaokroženimi decimalkami (»0.17+2k«, »1.05+2kπ«; AUDIT-131): vpliv pol zadnjega mesta vsake
+// decimalke na vrednost pri k = 0 (vsota). 0, če izraza ne preberemo. Prej je imela taka rešitev toleranco 10⁻¹², zato
+// je bila pravilna zaokrožena rešitev »Napačno«.
+function izrazTol(text) {
+  const t = stevilo(text).replace(/(\d),(\d)/g, "$1.$2");
+  const f = fnOf(t);
+  const y0 = f?.({ k: 0 });
+  if (!fin(y0)) return 0;
+  let tol = 0;
+  for (const m of t.matchAll(/(?<![\d.])\d*\.(\d+)(?![\d.])/g)) {
+    const h = 0.5 * 10 ** -m[1].length;
+    const y = fnOf(t.slice(0, m.index) + String(Number(m[0]) + h) + t.slice(m.index + m[0].length))?.({ k: 0 });
+    if (!fin(y)) return 0;
+    tol += Math.abs(y - y0);
+  }
+  return tol * 1.0001;
+}
+const periodicna = (s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(String(s));
+const tolResitve = (raw) => (periodicna(raw) && izrazTol(raw)) || decimalTol(raw);
 function decimalTol(text) {
   const t = stevilo(text).trim();
   const m = /^[+-]?\d*\.(\d+)$/.exec(t);
@@ -513,6 +573,31 @@ export function parseLimit(text) {
   return point && f ? { x: m[2], point, f } : null;
 }
 
+// Enačba sistema L = D pri zaokroženih vrednostih: |L − D| ne presega vpliva zaokrožitve, vsote po spremenljivkah
+// največje spremembe L − D, ko vrednost premaknemo za pol zadnjega mesta (pri linearni enačbi točno, pri nelinearni
+// zajame tudi ukrivljenost vzdolž osi). Le, kadar je kaka vrednost zaokrožena decimalka (AUDIT-128).
+function blizuSistema(p, env, tolV) {
+  if (![...tolV.values()].some((t) => t > 1e-9)) return false;
+  try {
+    const ast = parse(prep(p));
+    if (ast.k !== "cmp" || ast.terms.length !== 2 || ast.ops[0] !== "=") return false;
+    const [L, R] = ast.terms.map((t) => compile(t));
+    const F = (e) => L(e) - R(e);
+    const f0 = F(env);
+    if (!fin(f0)) return false;
+    let meja = 0;
+    for (const [n, t] of tolV) {
+      if (!(t > 0)) continue;
+      const [a, b] = [F({ ...env, [n]: env[n] + t }), F({ ...env, [n]: env[n] - t })];
+      if (!fin(a) || !fin(b)) return false;
+      meja += Math.max(Math.abs(a - f0), Math.abs(b - f0));
+    }
+    return Math.abs(f0) <= meja * 1.0001 + 1e-9 * Math.max(1, Math.abs(L(env)), Math.abs(R(env)));
+  } catch {
+    return false;
+  }
+}
+
 function check(problemText, ai) {
   const kind = kindOfText(problemText) ?? ai?.kind;
   const v = /^[a-zA-Z]$/.test(ai?.variable || "") ? ai.variable : "x";
@@ -521,16 +606,19 @@ function check(problemText, ai) {
       const parts = splitSystem(problemText) || String(problemText).split(/;|\n/).filter((s) => s.includes("="));
       for (const sol of ai.solutions || []) {
         const vals = new Map(); // ključ je ena črka; Map namesto pisanja v objekt (CodeQL js/remote-property-injection)
+        const tolV = new Map();
         for (const m of String(sol).matchAll(/([a-zA-Z])\s*=\s*([^;,]+(?:,\d+)?)/g)) {
           const val = values(m[2])[0];
           if (val === undefined) return { verified: false, reason: "parse" };
           vals.set(m[1], val);
+          tolV.set(m[1], decimalTol(m[2].trim().replace(/^(-?\d+),(\d+)$/, "$1.$2")));
         }
         // rešitev brez vseh imen (»(2,1)«, »x=2« pri dveh neznankah) ni dokaz napake (pregled AUDIT-101)
         const neznanke = new Set(parts.join(" ").match(/(?<![A-Za-z_])[a-df-hj-zA-DF-HJ-Z](?![A-Za-z_(])/g) || []);
         if ([...neznanke].some((x) => !vals.has(x))) return { verified: false, reason: "parse" };
         const env = Object.fromEntries(vals);
-        if (!parts.length || parts.some((p) => satisfies(p, env) !== true)) return { verified: false, reason: "wrong" };
+        // Zaokrožene vrednosti (»x=0,33; y=0,33« za 1/3): enačba drži do vpliva pol zadnjega mesta (AUDIT-128).
+        if (!parts.length || parts.some((p) => satisfies(p, env) !== true && !blizuSistema(p, env, tolV))) return { verified: false, reason: "wrong" };
       }
       // Numerika preveri le, da vsaka dana rešitev zadošča sistemu, ne pa, da ni še drugih (AUDIT-001):
       // »partial« pove strežniku, da »preverjeno« sme reči le SymPy (server/scan.js verifyAiFull).
@@ -540,6 +628,18 @@ function check(problemText, ai) {
       if (!isEquation(problemText)) return { verified: false, reason: "kind" };
       // »x = 2« ali »x_1 = 2« → »2«
       const sols = (ai.solutions || []).flatMap((s) => values(String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "")));
+      // Neberljiv člen seznama (»x∈{√2}«, »$2k ∨ 1.000$«) ni izpuščen: brez njega bi napačna množica dobila »Numerično«
+      // ali »Delno« (AUDIT-132). Strežnik takrat ne sodi niti s SymPy.
+      const surove = (ai.solutions || []).map((s) => brezSpremenljivke(s));
+      if (surove.some((s) => !berljiva(s))) return { verified: false, reason: "parse", neberljivo: true };
+      // Točna rešitev, pri kateri je imenovalec enačbe 0 (»(x−2)²/(x−2) = 0« z x = 2, »x²/x = 0« z 0), ni v definicijskem
+      // območju: to je dokaz, da ni rešitev, tudi kadar SymPy po krajšanju reče drugače (AUDIT-129).
+      const ims = imenovalci(problemText);
+      for (const raw of surove) {
+        if (periodicna(raw) || decimalTol(raw) !== 0 || /\d,\d/.test(raw)) continue;
+        const x = values(raw)[0];
+        if (fin(x) && ims.some((d) => d({ [v]: x }) === 0)) return { verified: false, reason: "wrong", zunajObmocja: true, evidence: { holds: false, how: "exact" } };
+      }
       // »2kπ« (k ob števki) je periodična rešitev kot »2*k*pi«; isti vzorec kot periodicClaim v server/scan.js. Zapis s k,
       // ki ne da periode (»30 + 0k«), gre po neperiodični poti (iskanje do ±10⁶ in Sturm).
       const druzine = (ai.solutions || []).some((s) => /(?<![A-Za-z])k(?![A-Za-z])/.test(s)) ? druzineResitev(ai.solutions) : null;
@@ -579,7 +679,7 @@ function check(problemText, ai) {
       // zaokroženo decimalno število (2^x = 3 → 1.585): drži, če je ničla L − D v oknu pol zadnjega mesta
       const tols = (ai.solutions || []).flatMap((s) => {
         const raw = String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "");
-        return values(raw).map(() => decimalTol(raw));
+        return values(raw).map(() => tolResitve(raw));
       });
       const tolOf = (i) => (tols.length === sols.length ? tols[i] : 0);
       for (let i = 0; i < sols.length; i++) {
