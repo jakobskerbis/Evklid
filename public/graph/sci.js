@@ -369,7 +369,7 @@ export function createScientific(root, opts) {
   };
   // layout spremeni postavitev (vrstice mreže, --sc-fit, sc-info-on), kar lahko spremeni velikost opazovanega root: v
   // isti sličici je WebKit to javil kot napako »ResizeObserver loop completed with undelivered notifications« (CI #1285,
-  // #1291, test/tipka-v-rezi.test.js). Zato v naslednji sličici in le enkrat na sličico.
+  // #1291: PR-ja, test/tipka-v-rezi.test.js). Zato v naslednji sličici in le enkrat na sličico.
   let layoutRaf = 0;
   if (typeof ResizeObserver === "function")
     new ResizeObserver(() => {
@@ -379,6 +379,8 @@ export function createScientific(root, opts) {
           layout();
         });
     }).observe(root);
+  // prva postavitev takoj (pregled #1297): sicer bi se prva sličica izrisala brez sc-c, --sc-h …
+  if (root.isConnected) layout();
   // ob vsaki spremembi zapisa ali izida (tipkanje, =, napaka); slog na root ni opazovan, zato brez zanke
   if (typeof MutationObserver === "function") new MutationObserver(fitEntry).observe($(".sc-entry"), { childList: true, subtree: true, characterData: true });
   // odprto, zaprto ali prestavljeno okno »Piši« (pisi.js menja razrede sc-pisi-*): znova prilagodi
