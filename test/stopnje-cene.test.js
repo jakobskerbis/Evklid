@@ -23,6 +23,8 @@ import {
   allowanceStage,
   storeAmount,
   worstProfit,
+  worstUnitMargin,
+  UNIT_COST,
   guaranteeFromPrice,
   planGuarantee,
   regionalGuaranteeUsd,
@@ -1539,4 +1541,34 @@ test("K-13: država za cene samo iz zanesljivega vira (EVKLID_ZAUPAJ_CF=1), sice
   // Za posrednikom Cloudflare (glavo nastavi Cloudflare) regijska cena ostane.
   assert.equal(await cenik(true, { "cf-ipcountry": "IN" }), "INR");
   assert.equal(await cenik(true, { "cf-ipcountry": "SI" }), "EUR");
+});
+
+// --- pravilo marže A (j 2026-11-27, kartica »Pravili A in B, meje AI ostanejo«; docs/marza-in-sp.md) ---
+test("pravilo A: najslabša bruto marža z vsemi stroški enote (Stripe Billing, obrnjena obveznost) ≥ 69,5 %, meje AI enake", () => {
+  assert.deepEqual(UNIT_COST, { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.695 });
+  // Primer iz analize: SŠ mesečno 13,99 €, ves zajamčeni AI 2,9 $: 13,99 − 0,56 − (0,30 + 2,668) × 1,22 = 9,81 € ≈ 70,1 %.
+  assert.ok(Math.abs(worstUnitMargin(13.99, 2.9) - 0.7013) < 1e-3, String(worstUnitMargin(13.99, 2.9)));
+  // Pravilo A je strožje od 75 % (worstProfit) za vsak paket.
+  assert.ok(worstUnitMargin(13.99, 2.9) < worstProfit(13.99, 2.9));
+  const months = (p) => (p.interval === "year" ? 12 : 1);
+  const eur = (p) => (p.amount / (["VND", "XOF"].includes(p.currency) ? 1 : 100)) * (p.currency === "EUR" ? 1 : EUR_PER_UNIT[p.currency]);
+  // Najslabši AI paketa = meja (vsaj MIN_CEILING_USD) + brezplačni rep vseh profilov (kot test »75 %« zgoraj).
+  const worst = (g) => Math.max(g.usd, MIN_CEILING_USD) + freeStudentMonthlyUsd() * g.profiles;
+  for (const p of ALL_PLANS) {
+    const m = worstUnitMargin(eur(p) / months(p), worst(planGuarantee(p)), { months: months(p), profiles: p.seats || 1 });
+    assert.ok(m >= UNIT_COST.minMargin - 1e-9, `${p.key}: ${m}`);
+  }
+  for (const p of [...PASSES, ...FAKS_PASSES]) {
+    const m = worstUnitMargin(p.amount / 100, p.aiUsd, { subscription: false });
+    assert.ok(m >= UNIT_COST.minMargin, `${p.key}: ${m}`);
+  }
+  for (const l of ["OS", "SS", "FAKS"]) {
+    const m = worstUnitMargin(GIFT_PRICES[l] / 100 / 12, worst(giftGuarantee(l, l)), { months: 12, subscription: false });
+    assert.ok(m >= UNIT_COST.minMargin, `darilo ${l}: ${m}`);
+  }
+  for (const c of [500, 1000, 2000]) {
+    // Dokup AI ne doda profila, zato brez strežniškega stroška profila.
+    const m = worstUnitMargin(c / 100, creditUsdFor(c), { subscription: false, profiles: 0 });
+    assert.ok(m >= UNIT_COST.minMargin, `dokup ${c}: ${m}`);
+  }
 });

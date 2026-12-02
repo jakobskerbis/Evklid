@@ -3,6 +3,27 @@
 Stanje 19. 11. 2026 (točki 20 in 22 načrta izboljšav po zunanjem pregledu). Vse spodaj je **ocena** iz cenika in
 mej v kodi, ne izmerjen podatek in ne davčni nasvet: davčne predpostavke potrdi računovodja.
 
+## 0. Pravilo marže A in B (j, 27. 11. 2026 in 2. 12. 2026)
+
+j je izbral dve pravili namesto enega »≥ 75 %« (kartici »Pravili A in B, meje AI ostanejo« in »Prag 69,5 %, meje
+ostanejo«). Meje AI in cene se zaradi njiju niso spremenile.
+
+- **Pravilo A (koda, test):** najslabša bruto marža **enote** je vsaj **69,5 %** za vsak paket (naročnine, regijski
+  paketi, paketi pred testom, darila, dokup AI). V izračun gredo vsi stroški enote: Stripe 1,5 % + 0,25 € na plačilo,
+  **Stripe Billing 0,7 %** pri naročninah, strežnik 0,30 € na profil na mesec (pri dokupu AI 0, ker profil že obstaja),
+  ves zajamčeni AI paketa (meja, vsaj `MIN_CEILING_USD`, plus brezplačni rep 0,2 $ na profil) in **22 % obrnjene davčne
+  obveznosti** na AI in strežnik (tuja storitev, brez odbitka pod pragom DDV). 1 $ = 0,92 € kot drugje v kodi.
+  Koda: `UNIT_COST` in `worstUnitMargin` v `server/accounts/plans.js`, test »pravilo A« v `test/stopnje-cene.test.js`.
+  Najnižji paket je danes ~69,6 % (Družina + študent mesečno), zato prag 69,5 % in ne 70 %: pri 70 % bi bilo treba
+  9 mej AI znižati za največ 0,1 $, j je izbral, da meje ostanejo.
+- **Pravilo B (finančna analiza, ne koda):** čisti dobiček (po vseh stalnih stroških, prispevkih in dohodnini) je vsaj
+  **20 % pri ≥ 500 plačnikih**. Preverja ga model finančne analize (`/mnt/project-files/evklid/financna-analiza/`,
+  poročilo »Finančna vzdržnost Evklida«), ko se spremenijo cene, meje ali stalni stroški.
+- `worstProfit` (75 % brez Billing in DDV) ostane osnova, iz katere se računajo meje AI regijskih paketov; pravilo A je
+  dodatna, strožja kontrola nad istimi mejami. 75 % je **bruto** marža enote, ne čisti dobiček.
+- Ni v pravilu A (gre v B): provizije trgovin (Google Play, Apple), DDV nad pragom 60.000 €, vračila, brezplačni
+  uporabniki izven družinskega računa, računovodja, pravnik, marketing, prispevki.
+
 ## 1. Najslabša marža po scenarijih
 
 Pravilo »marža ≥ 75 %« (j, 4. 11.) se v kodi računa tako (`server/accounts/plans.js`, test `test/stopnje-cene.test.js`):
@@ -26,7 +47,7 @@ Izračun: marža = (neto cena − Stripe − strežnik − AI) / neto cena; v C 
 
 **Kaj to pomeni.** Pravilo 75 % drži samo v scenariju A (tečaj 0,92 € za 1 $ in brez DDV). Pri tečaju 1 : 1 je
 najslabša marža 73,5–74,3 %, z obrnjeno davčno obveznostjo ali nad pragom DDV pa 67,6–69,1 %. To še vedno ni izguba,
-je pa pod lastnim pravilom. Možnosti (odloči j; gre v že načrtovane cenovne predloge):
+je pa pod lastnim pravilom. Možnosti (j je 27. 11. izbral pravili A in B, glej razdelek 0):
 1. pravilo zapisati kot »≥ 75 % pri tečaju v kodi, brez DDV« (zdaj tako deluje koda);
 2. pravilo preračunati na scenarij C ali D in znižati meje AI za ~8 %;
 3. pravilo spremeniti na »≥ 65 % v najslabšem primeru, z DDV« in pustiti cene.
