@@ -313,6 +313,9 @@ body.graph-open { overflow: hidden; }
 /* ležeč telefon (graph.css »Telefon ležeče«): tipke ostanejo običajne velikosti, sicer napisi ne gredo v tipke;
    zapis in zgodovina vseeno zrasteta */
 @media (orientation: landscape) and (max-height: 480px) { .sc-keys { --kalk-f: 1; } }
+/* zelo ozek telefon (320 px): ×10ˣ je najdaljši napis med velikimi tipkami in z večjo pisavo ne gre v tipko,
+   zato ostane običajne velikosti (druge tipke zrastejo) */
+@media (max-width: 340px) { :root[data-kalk-pisava] .sc-key.n[data-ins="×10^("] { font-size: 1.15rem; } }
 /* ---------- znanstveni kalkulator (public/graph/sci.js) ---------- */
 .sc { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--split-sc, minmax(360px, 460px)); background: var(--bg); }
 .sc-screen { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--border); }

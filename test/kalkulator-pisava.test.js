@@ -93,11 +93,15 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
       assert.ok(Math.abs((await px(page, ".sc-input")) - prej.input * 1.25) < 0.6, `${where}: zapis ×1,25`);
       // tipke na zaslonu, besedilo nobene tipke ni odrezano
       await page.waitForTimeout(100);
-      const m = await page.evaluate(() => ({
-        bottom: document.querySelector(".sc-keys").getBoundingClientRect().bottom,
-        vh: innerHeight,
-        rezane: [...document.querySelectorAll(".sc-key")].filter((k) => k.getClientRects().length && k.scrollWidth > k.clientWidth + 1).map((k) => k.textContent),
-      }));
+      const m = await page.evaluate(() => {
+        const rezane = () => [...document.querySelectorAll(".sc-key")].filter((k) => k.getClientRects().length && k.scrollWidth > k.clientWidth + 1).map((k) => k.textContent);
+        const a = rezane();
+        // tudi s širšo pisavo (v CI je napis ×10ˣ pri 320 px brez tega pravila presegel tipko)
+        const st = document.head.appendChild(Object.assign(document.createElement("style"), { textContent: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' }));
+        const b = rezane();
+        st.remove();
+        return { bottom: document.querySelector(".sc-keys").getBoundingClientRect().bottom, vh: innerHeight, rezane: [...new Set([...a, ...b])] };
+      });
       assert.ok(m.bottom <= m.vh + 0.5, `${where}: tipke na zaslonu`);
       assert.deepEqual(m.rezane, [], `${where}: besedilo tipk ni odrezano`);
       // Grafični prebere isto nastavitev, ključ z nastavitvami jo spremeni (Večja)
