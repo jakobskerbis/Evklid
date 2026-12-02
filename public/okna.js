@@ -463,7 +463,10 @@ const tabOut = {
       place(w, dropAt ? { ...g, snap: dropAt, free: g.snap ? g.free : { w: g.w, h: g.h } } : { ...g, snap: null, x: ev.clientX - 140, y: ev.clientY - 18, ...(g.snap ? g.free || {} : {}) });
       saveLayout();
       focusWindow(name);
-    } else openWindow(name, dropAt ? { snap: dropAt } : { x: ev.clientX, y: ev.clientY });
+    } else {
+      ctx.fromTab?.(name); // kot klik na zavihek (app.js: »Uči se« se med zamrznitvijo odpre na Učbeniku)
+      openWindow(name, dropAt ? { snap: dropAt } : { x: ev.clientX, y: ev.clientY });
+    }
     dropAt = null;
   },
   cancel: () => {
@@ -907,7 +910,7 @@ export function restoreWindows() {
 
 /**
  * ctx: { showView(name), initView(name), leaveView(name), leaveMain(name), mainView(),
- *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg), onOverlay(open), afterReset() }
+ *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg), onOverlay(open), fromTab(name) (zavihek povlečen v novo okno), afterReset() }
  */
 export function initOkna(opts) {
   ctx = opts;

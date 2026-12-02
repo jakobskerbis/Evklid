@@ -1,5 +1,6 @@
 // Uči se (j, 4. 11. 2026): en gumb v zgornji in spodnji vrstici, v njem Učbenik | Laboratorij | 3D svet. Odpre se zadnji
-// uporabljeni zavihek (localStorage evklid.uciZavihek); stare poti (pogled textbook/lab, ?pogled=, ukaz inštruktorju)
+// uporabljeni zavihek (localStorage evklid.uciZavihek), med zamrznitvijo Laboratorija in 3D sveta (j, 1. 12. 2026) pa
+// vedno Učbenik (UCI_ODPRI_UCBENIK); stare poti (pogled textbook/lab, ?pogled=, ukaz inštruktorju)
 // izberejo pravi zavihek; iz lekcije en dotik odpre poskus ali 3D pogled iste teme (samo iz kataloga).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -62,7 +63,7 @@ test("Uči se replaces the Učbenik and Laboratorij buttons on top and in the ph
   assert.match(html, /<link rel="stylesheet" href="uci.css">/);
 });
 
-test("last tab: textbook by default, every choice is saved on the device and comes back", async () => {
+test("last tab: textbook by default, every choice is saved on the device; frozen Lab and 3D: Uči se opens on Učbenik", async () => {
   mem.clear();
   const a = await load(1);
   assert.equal(a.uciTab(), "textbook");
@@ -75,9 +76,16 @@ test("last tab: textbook by default, every choice is saved on the device and com
   a.setUciTab("nekaj"); // neznan zavihek se prezre
   assert.equal(a.uciTab(), "lab");
   a.setUciTab("3d");
-  // Nova seja (osvežena stran): »Uči se« odpre zadnji zavihek.
+  assert.equal(mem.get("evklid.uciZavihek"), "3d");
+  // Nova seja (osvežena stran): »Uči se« odpre zadnji zavihek; dokler sta Laboratorij in 3D svet zamrznjena, Učbenik.
   const b = await load(2);
-  assert.equal(b.uciTab(), "3d");
+  assert.equal(b.UCI_ODPRI_UCBENIK, true, "j, 1. 12. 2026: Laboratorij in 3D svet sta zamrznjena");
+  assert.equal(b.uciTab(), b.UCI_ODPRI_UCBENIK ? "textbook" : "3d");
+  // Gumb »Uči se« iz drugega pogleda (odpriUci): Učbenik, tudi če je bil izbran Laboratorij.
+  b.setUciTab("lab");
+  b.odpriUci();
+  assert.equal(b.uciTab(), "textbook");
+  assert.deepEqual(Object.values(panes).map((p) => p.hidden), [false, true, true]);
   // Pokvarjena vrednost ali shramba, ki ne dela (zasebno okno): Učbenik.
   mem.set("evklid.uciZavihek", "<script>");
   assert.equal((await load(3)).uciTab(), "textbook");
@@ -104,6 +112,16 @@ test("old routes land on the right tab: showView, ?pogled=, the tutor's open_win
   const app = read("public/app.js");
   // showView("textbook" | "lab" | "3d") izbere zavihek in pokaže »Uči se«.
   assert.match(app, /if \(UCI_TABS\.includes\(name\)\) \{\s*setUciTab\(name\);\s*name = "uci";/);
+  // »Uči se« kot celota iz drugega pogleda (gumb zgoraj ali spodaj, vrstica v Vodiču po aplikaciji, zavihek, povlečen
+  // v novo okno): najprej odpriUci (Učbenik med zamrznitvijo), nato showView ali okno.
+  assert.match(app, /function uciKotCelota\(view\) \{\s*if \(view === "uci" && currentView !== "uci" && !isFloating\("uci"\)\) odpriUci\(\);/);
+  assert.match(app, /uciKotCelota\(t\.dataset\.view\);\s*showView\(t\.dataset\.view\);/);
+  assert.match(app, /uciKotCelota\(row\.dataset\.guideView\);\s*showView\(row\.dataset\.guideView\);/);
+  assert.match(app, /fromTab: uciKotCelota,/);
+  assert.match(read("public/okna.js"), /ctx\.fromTab\?\.\(name\);[^\n]*\n\s*openWindow\(name, dropAt/);
+  // Posnetek zadnjega zaslona ne pokaže zavihka, ki se ob odprtju ne bo odprl (osvežitev na Laboratoriju).
+  assert.match(app, /const shotWrongTab = \(\) => UCI_ODPRI_UCBENIK && currentView === "uci" && uciTab\(\) !== "textbook";/);
+  assert.match(app, /if \(shotWrongTab\(\)\) return localStorageRemove\(ZACETEK\.POSNETEK\);/);
   assert.match(app, /const START_VIEW = \["chat", "graph", "uci", \.\.\.UCI_TABS\]/);
   assert.match(app, /async function openFromTutor[\s\S]{0,200}if \(UCI_TABS\.includes\(view\)\)/);
   assert.match(app, /currentView === "uci" && uciBack\(/);

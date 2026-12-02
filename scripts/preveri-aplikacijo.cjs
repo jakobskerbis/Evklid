@@ -1985,11 +1985,12 @@ async function uciPhone(p) {
   await settle(p, 300);
   if (await p.locator(".uci-3d-full").count()) throw new Error("tipka Nazaj ne zapre 3D čez cel zaslon");
   if ((await currentView(p)) !== "view-3d") throw new Error(`po zaprtju 3D je odprt ${await currentView(p)}`);
-  // Zadnji zavihek: Laboratorij ostane izbran, ko se učenec vrne v »Uči se«.
+  // Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026, public/uci-se.js UCI_ODPRI_UCBENIK): ob vrnitvi se »Uči se«
+  // odpre na Učbeniku, ne na zadnjem zavihku (Laboratorij). Ko j ta dela odmrzne, spet view-lab.
   await click(p, '#view-uci [data-uci-tab="lab"]', { wait: 300 });
   await barTab(p, "path", { wait: 300 });
   await barTab(p, "uci", { wait: 300 });
-  if ((await currentView(p)) !== "view-lab") throw new Error(`»Uči se« ne odpre zadnjega zavihka (${await currentView(p)})`);
+  if ((await currentView(p)) !== "view-textbook") throw new Error(`»Uči se« se ne odpre na Učbeniku (${await currentView(p)})`);
   // Povezave iz lekcije (katalog): »Poglej v 3D« odpre pravi model čez cel zaslon (Nazaj in Esc sta preverjena zgoraj);
   // »Poskus v laboratoriju« odpre poskus, Nazaj vrne v lekcijo (ne na seznam poskusov). Klik prek DOM in dolgi roki:
   // lekcija s 3D modelom ga gradi na glavni niti in telefon brez grafične kartice med tem skoraj ne riše.
