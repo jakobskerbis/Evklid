@@ -24,6 +24,9 @@ const pretestTier = (known) => (known >= 3 ? "višja" : known === 2 ? "srednja" 
 
 // Naloge z enim poskusom in brez namigov (preizkusi, tekmovanja, test predznanja).
 export const ONE_SHOT = ["placement", "contest", "pretest"];
+// Natipkan odgovor, ki gre s koncem tekmovanja ali izpita (finishContestWithAnswer, AUDIT-136), velja še toliko po
+// roku: ura v brskalniku izpit konča ob roku, zahteva pride na strežnik malo pozneje (omrežje, ura naprave).
+export const CONTEST_END_GRACE_MS = 15 * 1000;
 
 export const RULES = {
   levelUpStreak: 3, // 3 pravilni zapored -> težje
@@ -269,6 +272,19 @@ export class Progress {
     const t = this.db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
     return t && { ...t, payload: JSON.parse(t.payload) };
   }
+  // Rešen zgled teme (AUDIT-142): seme je odvisno od učenca in teme, zato se pokazani zgled da kadar koli ponovno
+  // izračunati (brez novega stolpca). Ko ga je učenec videl, nova naloga te teme ni enaka zgledu (pri vprašanjih z
+  // izbiro bi bil odgovor že pokazan): do 10 novih žrebov, nato ostane, kar je (tema z eno samo nalogo).
+  exampleSeed(studentId, topicId) {
+    return crypto.createHash("sha256").update(`${studentId}:${topicId}`).digest().readUInt32BE(0) % 2 ** 31;
+  }
+  freshTask(studentId, topicId, level, seenExample, lang, year) {
+    let task = generateTask(topicId, level, undefined, lang, year);
+    if (!seenExample || !task) return task;
+    const zgled = generateTask(topicId, 1, this.exampleSeed(studentId, topicId), lang, year)?.text;
+    for (let i = 0; i < 10 && task.text === zgled; i++) task = generateTask(topicId, level, undefined, lang, year);
+    return task;
+  }
 
   // Naslednja vaja pri temi. Prvič pri temi najprej pokažemo rešen zgled.
   // vnaprej: odjemalec naslednjo nalogo pripravi pred klikom (public/kliki.js vadnica). Takrat brez zgleda in brez
@@ -278,7 +294,7 @@ export class Progress {
     const s = this.state(studentId, topicId);
     if (vnaprej && (!s.seen_example || s.status === "new")) return { vnaprej: false };
     if (!s.seen_example) {
-      const ex = generateTask(topicId, 1, undefined, this.taskLang(studentId), this.taskYear(studentId));
+      const ex = generateTask(topicId, 1, this.exampleSeed(studentId, topicId), this.taskLang(studentId), this.taskYear(studentId));
       s.seen_example = 1;
       if (s.status === "new") s.status = "learning";
       this.saveState(s);
@@ -305,7 +321,7 @@ export class Progress {
       if (!stale) return { task: { id: pending.id, mode: "practice", ...publicTask(payload) }, state: { level: s.level, streak: s.streak }, resumed: true };
       if (vnaprej) return { vnaprej: false }; // nova naloga nastane šele ob kliku
     }
-    const task = { ...generateTask(topicId, s.level, undefined, lang, year), gen: { lang, year } };
+    const task = { ...this.freshTask(studentId, topicId, s.level, s.seen_example, lang, year), gen: { lang, year } };
     const id = this.saveTask(studentId, task, "practice");
     // Zastarela nedotaknjena naloga odide šele za novo: nova dobi drugo številko (odjemalec ima morda staro).
     if (pending) this.db.prepare("DELETE FROM tasks WHERE id = ?").run(pending.id);
@@ -352,7 +368,7 @@ export class Progress {
         this.saveState(st);
       }
       const level = item.level ?? st.level;
-      let task = generateTask(item.topic, level, undefined, this.taskLang(sess.student_id), this.taskYear(sess.student_id));
+      let task = this.freshTask(sess.student_id, item.topic, level, st.seen_example, this.taskLang(sess.student_id), this.taskYear(sess.student_id));
       // Izpitni format: izbirna vprašanja (A–D) namesto vpisa števila.
       if (item.format === "choice") task = toChoice(task, task.seed, item.options || 4);
       const id = this.saveTask(sess.student_id, task, item.mode, sessionId);
@@ -674,6 +690,24 @@ export class Progress {
     return this.contestResult(sess);
   }
 
+  // Konec z natipkanim, z »Preveri« še neoddanim odgovorom trenutne naloge (gumb Končaj ali iztek časa, AUDIT-136):
+  // najprej oddaja, nato zaključek. Odgovor šteje samo za nalogo tega tekmovanja in samo enkrat (že oddana naloga
+  // vrne shranjeni izid); zavrnjen odgovor (zapis brez enote, pozen, napaka) konca ne ustavi.
+  finishContestWithAnswer(sess, taskId, input) {
+    if (typeof sess === "string") sess = this.getSession(sess);
+    if (!sess || sess.kind !== "contest") return null;
+    const text = typeof input === "string" ? input.slice(0, 200) : "";
+    const row = !sess.finished && text.trim() && Number.isInteger(taskId) ? this.getTask(taskId) : null;
+    let ended = null;
+    if (row && row.session_id === sess.id && row.student_id === sess.student_id && row.mode === "contest") {
+      try {
+        ended = this.answer(sess.student_id, row.id, text, { contestEnd: true }).contest || null;
+      } catch {}
+    }
+    // Zadnja naloga ali iztek časa je tekmovanje že zaključil (izid z XP); sicer zaključek s stanjem iz baze (XP enkrat).
+    return ended || this.finishContest(sess.id);
+  }
+
   // Tekmovanje: naloga ostane brez odgovora (0 točk), naprej na naslednjo.
   skipContestTask(studentId, taskId) {
     const row = this.getTask(taskId);
@@ -720,7 +754,28 @@ export class Progress {
     );
     if (!topics.length) return { percent: 0, weakest: [] };
     const percent = Math.round((100 * topics.reduce((s, t) => s + t.score, 0)) / topics.length);
-    const out = ({ id, name, unit, score }) => ({ id, name, unit, status: score === 0 ? "new" : score < 0.8 ? "learning" : "due" });
+    // Tema, ki jo priporočilo odpre (AUDIT-137): izpitna tema (MAT-EX-MATURA/…) ima iste naloge kot njena osnovna tema na
+    // Učni poti (MAT-SS-4/…), a svoje stanje in svoj test predznanja. Kartica Danes in »Najprej vadi« zato odpreta tisto,
+    // ki jo je učenec začel: z zadnjo nalogo (test predznanja in vaja; poskusni izpit ne), sicer z začetim stanjem (zgled,
+    // vaja, opravljen test predznanja, ročna oznaka). Tema, ki je ni začel, ostane izpitna.
+    const lastTask = this.db.prepare("SELECT MAX(id) AS id FROM tasks WHERE student_id = ? AND topic_id = ? AND mode != 'contest'");
+    const started = this.db.prepare("SELECT updated_at FROM topic_state WHERE student_id = ? AND topic_id = ? AND (status != 'new' OR seen_example = 1 OR pretest IS NOT NULL)");
+    const opened = (t) => {
+      let best = null;
+      let last = -1;
+      for (const id of t.ids) {
+        const n = lastTask.get(studentId, id)?.id;
+        if (n != null && n > last) [best, last] = [id, n];
+      }
+      let at = "";
+      if (!best)
+        for (const id of t.ids) {
+          const u = started.get(studentId, id)?.updated_at;
+          if (u && u > at) [best, at] = [id, u];
+        }
+      return best || t.id;
+    };
+    const out = (t) => ({ id: opened(t), name: t.name, unit: t.unit, status: t.score === 0 ? "new" : t.score < 0.8 ? "learning" : "due" });
     // En vir priporočila (audit #8, 25. 11. 2026): »Najprej vadi« se začne s temo, ki jo ponudi kartica Danes na Učni
     // poti (server/app.js danesMatura). Najprej vadene teme, najšibkejša prva (= weakestTried); neizvadena tema o
     // šibkosti ne pove nič, zato nevadene sledijo v vrstnem redu Učne poti od teme na vrsti naprej (pathView.next),
@@ -981,8 +1036,8 @@ export class Progress {
     if (row.mode === "contest") {
       const sess = this.getSession(row.session_id);
       if (!sess || sess.finished) return { error: "To tekmovanje je že končano." };
-      // Po izteku časa odgovor ne šteje več.
-      if (Date.now() > sess.params.deadline) return { timeUp: true, contest: this.finishContest(sess) };
+      // Po izteku časa odgovor ne šteje več; odgovor, ki gre s koncem (opts.contestEnd), še CONTEST_END_GRACE_MS.
+      if (Date.now() > sess.params.deadline + (opts.contestEnd ? CONTEST_END_GRACE_MS : 0)) return { timeUp: true, contest: this.finishContest(sess) };
     }
 
     const task = row.payload;

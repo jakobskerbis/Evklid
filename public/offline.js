@@ -178,7 +178,8 @@ export function offlineApi(sid, url, opts = {}) {
 const STUDENTS = "evklid.offline.students";
 const OWNER = "evklid.offline.owner";
 const CONFIG = "evklid.config";
-// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave (offline.),
+// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave in zadnje znano stanje
+// prvega preizkusa znanja člana pilota (offline.; offline.pilot: kartica na Učni poti, public/app.js pilotCard),
 // zgodovina skenerja (scan.), zapis postopka (work.), kalkulatorja (graph., sci.), ogledani cilji (goalSeen.),
 // opomniki urnika (schedule…), točke na lastnih polah (ours.), pozdrav ob novem letniku (levelup.),
 // zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js),

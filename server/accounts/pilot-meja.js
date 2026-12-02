@@ -103,6 +103,15 @@ export function isPilotParent(p, now = Date.now(), env = process.env) {
   return list(env.EVKLID_PILOT_EMAILS).includes(email) || (!!p.pilot_invite_at && !!p.pilot_at && inviteHashValid(p.pilot_invite_hash, env));
 }
 
+// Ali je račun v pilotu za naloge, preizkus znanja, obvestila in mnenja (server/pilot-naloge.js pilotMember; AUDIT-143,
+// j 1. 12. 2026 »Seznam = polno članstvo«): vsak, ki ima mejo pilota (isPilotParent zgoraj: potrjen naslov s seznama
+// EVKLID_PILOT_EMAILS ali porabljena koda vabila), in račun, ki ga je skrbnik dodal (pilot_at, »Dodaj«; meje pilota
+// nima). Konec pilota velja za vse: po EVKLID_PILOT_DO ni član nihče.
+export function isPilotAccount(p, now = Date.now(), env = process.env) {
+  if (!p || p.is_guest || now >= pilotEndMs(env, now)) return false;
+  return !!p.pilot_at || isPilotParent(p, now, env);
+}
+
 // Ali je račun lastnik (skrbnik po EVKLID_ADMIN_EMAILS s potrjenim e-naslovom). Zastavica is_admin v bazi sama
 // ne zadošča (j 2026-11-06: skrbniški račun brez potrjenega e-naslova ne dobi izjeme).
 export function isOwnerParent(p, env = process.env) {
