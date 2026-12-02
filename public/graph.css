@@ -365,17 +365,20 @@ body.graph-open { overflow: hidden; }
 .sc-2nd .sc-key[data-ins2] { color: var(--accent); background: var(--accent-soft); }
 .sc-key:active { filter: brightness(0.92); }
 .sc-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* Predlog 8 (j 27. 11., »Vseh 10«): Grafični in Znanstveni sta videti enako. Evklidova tipkovnica v odprtem
-   kalkulatorju (vnos funkcije, orodja) ima tipke znanstvenega: bele na sivi plošči, številke v barvi podlage,
-   krepka pisava, zaobljenost 10 px, enaka senca. V klepetu in drugod ostane tipkovnica nespremenjena. */
-/* :is(...) da velja tudi v zgodovinskih slogih (tipkovnica.css :root[data-era] .tk) */
-:is(:root, :root.dark[data-era]) body.graph-open .tk { --tk-board: var(--surface-2); --tk-key: var(--surface); --tk-fn: var(--surface); --tk-ink: var(--text); --tk-dim: color-mix(in srgb, var(--muted) 70%, var(--text)); }
-body.graph-open .tk-k { border-radius: 10px; font-weight: 800; }
-body.graph-open .tk-k:not(.letter, .go, :active, .down) { box-shadow: 0 1px 0 var(--border); }
-body.graph-open .tk-k.dig { background: var(--bg); font-size: 1.3rem; }
-body.graph-open .tk-k.fn:not(.go) { font-size: 0.95rem; }
-body.graph-open .tk-k.go { background: var(--accent); color: var(--accent-text); box-shadow: none; }
-body.graph-open .tk-tab.on { box-shadow: inset 0 -2px 0 var(--accent), 0 1px 0 var(--border); }
+/* Predlog 8 (j 27. 11., »Vseh 10«): Grafični in Znanstveni sta videti enako. Evklidova tipkovnica v kalkulatorju
+   (vnos funkcije, orodja) ima tipke znanstvenega: bele na sivi plošči, številke v barvi podlage, krepka pisava,
+   zaobljenost 10 px, enaka senca, Enter v barvi »=«. Tipkovnica je v <body>, zato velja, ko je kalkulator odprt čez
+   cel zaslon (body.graph-open) ali ko je fokus v zavihku ali premičnem oknu kalkulatorja (#view-graph);
+   :where() ohrani nizko specifičnost. V klepetu in drugod ostane tipkovnica nespremenjena.
+   :is(:root, :root.dark[data-era]) da velja tudi v zgodovinskih slogih (tipkovnica.css :root[data-era] .tk). */
+:is(:root, :root.dark[data-era]) :is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk { --tk-board: var(--surface-2); --tk-key: var(--surface); --tk-fn: var(--surface); --tk-ink: var(--text); --tk-dim: color-mix(in srgb, var(--muted) 70%, var(--text)); }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k { border-radius: 10px; font-weight: 800; }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k:not(.letter, .go, .lock, :active, .down) { box-shadow: 0 1px 0 var(--border); }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k.dig { background: var(--bg); font-size: 1.3rem; }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k.fn:not(.go, .word) { font-size: 0.95rem; }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: var(--accent); color: var(--accent-text); box-shadow: none; }
+:is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-tab.on { box-shadow: inset 0 -2px 0 var(--accent), 0 1px 0 var(--border); }
+@media (forced-colors: active) { :is(body.graph-open, body:where(:has(:is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: ButtonText; color: ButtonFace; } }
 
 .sc-consts { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
 .sc-consts[hidden] { display: none; }

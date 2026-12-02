@@ -20,7 +20,8 @@ const PAGE = `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="v
 <body>
 <div class="sc-keys"><button class="sc-key">sin</button><button class="sc-key digit n">7</button><button class="sc-key eq n">=</button></div>
 <div class="gc-bar"><div class="seg gc-angle"><button>DEG</button></div></div><div class="sc-bar"><div class="seg sc-angle"><button>DEG</button></div></div>
-<div class="tk"><div class="tk-in"><div class="tk-rows"><div class="tk-row"><button class="tk-k">x</button><button class="tk-k dig">7</button><button class="tk-k fn">←</button><button class="tk-k go">↵</button></div></div></div></div>
+<div class="tk"><div class="tk-in"><div class="tk-rows"><div class="tk-row"><button class="tk-k">x</button><button class="tk-k dig">7</button><button class="tk-k fn">←</button><button class="tk-k go">↵</button><button class="tk-k fn shift lock">⇧</button><button class="tk-k fn word sm">Uredi</button></div></div></div></div>
+<main id="view-graph"><input id="vnos-graf"></main><input id="vnos-klepet">
 </body>`;
 const engines = [];
 for (const name of ["chromium", "webkit"]) {
@@ -44,6 +45,8 @@ const read = (page) =>
       tkDig: pick(".tk-k.dig"),
       tkFn: pick(".tk-k.fn"),
       tkGo: pick(".tk-k.go"),
+      lock: cs(".tk-k.lock").boxShadow,
+      word: cs(".tk-k.word").fontSize,
       scKey: pick(".sc-key:not(.digit):not(.eq)"),
       scDig: pick(".sc-key.digit"),
       scEq: pick(".sc-key.eq"),
@@ -95,12 +98,25 @@ test("Kalkulator: Evklidova tipkovnica v kalkulatorju ima tipke znanstvenega, dr
       assert.deepEqual(v.angG, v.angS, `${m}: DEG/RAD`);
       await page.evaluate(() => document.body.classList.remove("graph-open"));
     }
-    // zunaj kalkulatorja (klepet) tipkovnica ostane svoja: tanjša pisava, Enter v barvi menija
+    // nazaj v svetli slog brez obdobja
     await page.evaluate(() => {
       document.documentElement.classList.remove("dark");
       delete document.documentElement.dataset.era;
       document.documentElement.removeAttribute("style");
     });
+    // zaklenjene velike črke (⇧ dvakrat) ostanejo označene, tipka »Uredi« obdrži manjšo pisavo
+    await page.evaluate(() => document.body.classList.add("graph-open"));
+    const v = await read(page);
+    assert.match(v.lock, /inset/, `${engine}: ⇧ zaklenjen`);
+    assert.equal(v.word, zunaj.word, `${engine}: tipka z besedo`);
+    await page.evaluate(() => document.body.classList.remove("graph-open"));
+    // zavihek ali premično okno kalkulatorja (#view-graph, brez body.graph-open): enako, ko je fokus v njem
+    await page.focus("#vnos-graf");
+    const z = await read(page);
+    assert.deepEqual([z.board, z.tkKey, z.tkDig], [z.pad, z.scKey, z.scDig], `${engine}: zavihek Kalkulator`);
+    await page.focus("#vnos-klepet");
+    assert.deepEqual(await read(page), zunaj, `${engine}: fokus v klepetu`);
+    // zunaj kalkulatorja (klepet) tipkovnica ostane svoja: tanjša pisava, Enter v barvi menija
     assert.deepEqual(await read(page), zunaj, `${engine}: zunaj kalkulatorja brez sprememb`);
     assert.notEqual(zunaj.tkKey.fw, zunaj.scKey.fw, `${engine}: v klepetu tipkovnica ni prevzela sloga kalkulatorja`);
     await page.close();
