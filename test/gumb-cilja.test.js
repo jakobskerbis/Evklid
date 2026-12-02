@@ -16,10 +16,12 @@ try {
 test.after(() => chromium?.close());
 const opts = { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 180000 };
 
-// Datum cilja 100 dni naprej (lokalni datum brskalnika je isti dan kot tu: časovni pas je določen v kontekstu).
+// Datum cilja N koledarskih dni od današnjega dne v Ljubljani (kot daysUntil v goal-data.js): brez ur, zato ga
+// prestavitev ure (poletni čas) ne premakne za dan (pregled 2).
 const cez = (dni) => {
-  const d = new Date(Date.now() + dni * 864e5);
-  return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Ljubljana" });
+  const d = new Date(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Ljubljana" }) + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + dni);
+  return d.toISOString().slice(0, 10);
 };
 const settings = (goal, extra = {}) => ({ educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik OR", subject: "MAT", goal, goal_date: "", goal_reminder: false, matura_offer: 1, interests: [], tour_version: 99, first_task: 1, ...extra });
 
