@@ -134,3 +134,33 @@ test("/path for goal matura: Danes data = due reviews, then the path's next topi
     server.close();
   }
 });
+
+// AUDIT-137 (1. 12. 2026): po eni rešeni nalogi je isti gumb »Vadi« na kartici Danes odprl drugo temo z istim imenom
+// (MAT-SS-4/… → MAT-EX-MATURA/…) z novim testom predznanja. Kartica ostane na temi, ki jo je učenec začel.
+test("/path for goal matura (AUDIT-137): after one task in the Danes topic the card stays on the same topic", async () => {
+  const store = openDb(":memory:");
+  const app = createApp(store, { scheduler: false, log: { error() {}, warn() {}, info() {} } });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const get = (p) => fetch(base + p).then((r) => r.json());
+  const post = (u, body) => fetch(base + u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+  try {
+    const s = await post("/api/students", { name: "Eva", settings: SS4() });
+    let p = await get(`/api/students/${s.id}/path`);
+    const tema = p.danes.next;
+    assert.match(tema.id, /^MAT-SS-4\//, "tema Učne poti");
+    let task = null;
+    for (let i = 0; i < 3 && !task?.id; i++) task = (await post(`/api/students/${s.id}/practice/next`, { topic_id: tema.id })).task;
+    assert.ok(task?.id, "naloga teme s kartice Danes");
+    const odg = await post(`/api/students/${s.id}/tasks/${task.id}/answer`, { answer: task.answerType === "choice" ? "Z" : "987654321" });
+    assert.equal(odg.correct, false, JSON.stringify(odg));
+    p = await get(`/api/students/${s.id}/path`);
+    assert.deepEqual(p.danes.next, tema, "ista tema, ne izpitna z istim imenom");
+    // »Najprej vadi« na strani NPZ in matura odpre isto temo (en vir priporočila, audit #8).
+    const ex = await get(`/api/students/${s.id}/exams`);
+    assert.equal(ex.readiness.weakestTried?.id, tema.id, JSON.stringify(ex.readiness));
+    assert.equal(ex.readiness.weakest[0].id, tema.id);
+  } finally {
+    server.close();
+  }
+});
