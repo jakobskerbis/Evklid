@@ -244,7 +244,9 @@ def main():
         reza0 &= zad * (stolpci - np.array([dno(r) for r in range(n)])[:, None]) > -mm(0.3)
         V4d = ndimage.binary_dilation(V4, iterations=mm(0.45))
         cm_vrh = r_ob - mm(2.5)
-        CM = reza0 & ~V4d & (vrstice >= cm_vrh) & (zad * (stolpci - np.array([dno(r) for r in range(n)])[:, None]) < mm(6.0))
+        CM = reza0 & ~V4d & (vrstice >= cm_vrh) & (zad * (stolpci - np.array([dno(r) for r in range(n)])[:, None]) < mm(float(os.environ.get("REZ_CM", 3.5))))
+        # r3 (ocena r2: likvor prevelik): cisterna magna majhna, ≤ REZ_CM_VIS mm pod vrhom (prej do spodnjega roba malih možganov)
+        CM &= vrstice <= cm_vrh + mm(float(os.environ.get("REZ_CM_VIS", 9.0)))
         CM = gl(ndimage.binary_opening(CM, iterations=mm(0.6)), 0.8) > 0.5
         CM &= reza0 & ~V4d
         _o, _st = ndimage.label(CM)
@@ -309,7 +311,37 @@ def main():
             kos = _o == i
             if (kos & blizu_j).any():
                 cisterne |= kos
-    trdno |= cisterne
+    # r3 (ocena r2: »broad blue-grey band under the cerebellum/tentorium«, likvor ≤ 6000 px): zaprte cisterne (štirih
+    # gričev, nad malimi možgani, ob hipotalamusu) zapolni pravo tkivo parasagitalne rezine (6 mm), kjer ga ta ima: mreže
+    # so tam na isti ravnini prerezane, risba se z njimi ujema. Likvor ostane v šotoru, akveduktu, cisterni magni in v
+    # delih cistern, kjer tudi rezina 6 mm nima tkiva.
+    p_tk = (p["P"].sum(0) - p["P"][K["likvor"]] - p["P"][K["stranski"]] - p["P"][K["tretji"]] - p["P"][K["cetrti"]]) > 0.5
+    zapolni = cisterne & ~CM & p_tk & ~(V4 | AQ)
+    if os.environ.get("REZ_CISTERNE_LIKVOR"):
+        zapolni[:] = False
+    Pk[:, zapolni] = p["P"][:, zapolni]; I = np.where(zapolni, p["I"], I)
+    cisterne &= ~zapolni
+    # kar ostane (cisterna štirih gričev nad malimi možgani): tkivo rezin 3, 6 in 9 mm za ravnino reza (blazina talamusa,
+    # rep hipokampusa, zgornja ploskev malih možganov), prva rezina, ki ima tkivo
+    for dx in (0.003, 0.006, 0.009):
+        ost = cisterne & ~CM & ~(V4 | AQ)
+        if not ost.any() or os.environ.get("REZ_CISTERNE_LIKVOR"):
+            break
+        Pd = np.stack([vzorci(x1 + stran * dx, verj[k], 1) for k in kljuci], 0)
+        z_ = ost & ((Pd.sum(0) - Pd[K["likvor"]] - Pd[K["stranski"]] - Pd[K["tretji"]] - Pd[K["cetrti"]]) > 0.5)
+        Id = vzorci(x1 + stran * dx, T1g, 3)
+        Pk[:, z_] = Pd[:, z_]; I = np.where(z_, Id, I)
+        cisterne &= ~z_; zapolni |= z_
+    _o, _st = ndimage.label(cisterne & ~CM)  # ostanki cistern ob zapolnjenem tkivu: drobci so tkivo okolice
+    if _st:
+        drobci = np.isin(_o, 1 + np.flatnonzero(ndimage.sum(cisterne, _o, range(1, _st + 1)) <= mm(2.0) ** 2))
+        if drobci.any():
+            ii_ = ndimage.distance_transform_edt(drobci, return_distances=False, return_indices=True)
+            I = np.where(drobci, I[ii_[0], ii_[1]], I); Pk[:, drobci] = Pk[:, ii_[0][drobci], ii_[1][drobci]]
+            cisterne &= ~drobci; zapolni |= drobci
+    print(f"r3: cisterne zapolnjene s tkivom rezine 6 mm: {zapolni.sum()} px, likvor cistern ostane {cisterne.sum()} px")
+    skupina = np.argmax(Pk, 0)
+    trdno |= cisterne | zapolni
     alfa = ndimage.gaussian_filter(trdno.astype(np.float32), 0.8)
     stranski = gl(Pk[K["stranski"]], 0.5) > 0.5
     tretji = Pk[K["tretji"]] > 0.5
@@ -432,6 +464,16 @@ def main():
     # rob reza (pia): tanek temnejši pas; drobno zrno tkiva
     rob_p = gl(trdno & ~ndimage.binary_erosion(trdno, iterations=mm(0.3)), 0.12)
     rgb = rgb * (1 - 0.12 * rob_p[..., None]) * (1 + 0.012 * sum_[..., None])
+    # r3 (ocena r2: senčni reženj v prerezu kot sijoča rdeča kepa s stopničastim ravnim pokrovom): mreži senčnega in
+    # limbičnega režnja sta v prerezu spet skriti (kot r1), risba pa za deblom in pod medmožgani pokaže medialno ploskev
+    # ohranjene poloble (unkus, parahipokampalna vijuga, senčni pol) iz istega MRI: žarek iz vsake slikovne pike zunaj
+    # obrisa reza gre od ravnine reza v ohranjeno poloblo; prvo zadeto tkivo (ne mali možgani) da globino. Ploskev je mat,
+    # v tonu reza (siva skorja), senčena po normali iz globine, globlje temnejša, ob robu reza rahla senca.
+    daljna = daljna_ploskev(mm, n, PX, PY, x1, stran, Gi, A, trdno, jedro, B, spredaj, vrstice, stolpci) if not os.environ.get("REZ_BREZ_DALJNE") else None
+    if daljna is not None:
+        fa, c_f = daljna
+        rgb = rgb * alfa[..., None] + c_f * ((1 - alfa) * fa)[..., None]
+        alfa = np.maximum(alfa, fa)
 
     def shrani(barva, ime, q):
         im = np.dstack([np.clip(barva, 0, 1), np.clip(alfa, 0, 1)[..., None]])
@@ -469,6 +511,86 @@ def main():
     json.dump(org, open(pot_json, "w"), ensure_ascii=False, indent=1)
     print(f"rez iz MRI: sredinska ravnina x = {x0 * 1000:.1f} mm, ravnina vijug {x1 * 1000:.1f} mm, {n} px, {mera / n * 1000:.2f} mm/px, lo {lo.round(4)}, mera {mera:.4f}; "
           f"{b1} B in {b2} B; delež sredinske ravnine {iz_sredine.mean():.2f}")
+
+
+def daljna_ploskev(mm, n, PX, PY, x1, stran, Gi, A, trdno, jedro, B, spredaj, vrstice, stolpci):
+    """Medialna ploskev ohranjene poloble za ravnino reza (r3). Vrne (alfa, barva) ali None."""
+    from scipy import ndimage
+    gl = lambda m, d: ndimage.gaussian_filter(np.asarray(m, np.float32), mm(d))
+    if not jedro.any():
+        return None
+    lik = [4, 5, 14, 15, 24, 31, 43, 44, 63, 72]
+    vse = ndimage.gaussian_filter(((A > 0) & ~np.isin(A, lik)).astype(np.float32), 0.7)
+    mali = ndimage.gaussian_filter(np.isin(A, [7, 8, 46, 47]).astype(np.float32), 0.7)
+    deblo = ndimage.gaussian_filter(np.isin(A, [16, 28, 60]).astype(np.float32), 0.7)
+    # območje: od vrha medmožganov (hipotalamus, križišče) navzdol, spredaj od zadnjega roba debla
+    rj = np.flatnonzero(jedro.any(1))
+    zgoraj = int(rj.min()) - mm(2.0)
+    zad_rob = np.full(n, -1e9 if spredaj > 0 else 1e9)
+    for r in np.flatnonzero(B.any(1)):
+        c = np.flatnonzero(B[r]); zad_rob[r] = c.min() if spredaj > 0 else c.max()
+    rb = np.flatnonzero(B.any(1))
+    zad_rob[: rb.min()] = zad_rob[rb.min()]; zad_rob[rb.max():] = zad_rob[rb.max()]
+    roi = (~ndimage.binary_erosion(trdno, iterations=mm(0.3))) & (vrstice >= zgoraj) & (spredaj * (stolpci - zad_rob[:, None]) > -mm(0.5))
+    ii = np.flatnonzero(roi.ravel())
+    px, py = PX.ravel()[ii], PY.ravel()[ii]
+    korak, dolg = 0.00025, float(os.environ.get("REZ_DALJNA_MM", 32)) / 1000
+    glob = np.full(ii.size, np.nan, np.float32); vrsta = np.zeros(ii.size, np.int8); prej = np.zeros(ii.size, np.float32)
+    odprte = np.ones(ii.size, bool)
+    for k in range(int(dolg / korak) + 1):
+        x = x1 + stran * k * korak
+        P = np.stack([np.full(px.shape, x), py, -px], -1)
+        V = P @ Gi[:3, :3].T + Gi[:3, 3]
+        o = np.flatnonzero(odprte)
+        if not o.size:
+            break
+        v = ndimage.map_coordinates(vse, V[o].T, order=1, mode="constant", cval=0.0)
+        zad = v >= 0.5
+        if k == 0:  # na ravnini že tkivo, ki ga risba reza ne kaže (možganski krak 6 mm ob strani): ploskev na globini 0
+            prej[o] = np.minimum(v, 0.499)
+        h = o[zad]
+        if h.size:
+            u = (0.5 - prej[h]) / np.maximum(v[zad] - prej[h], 1e-4)
+            glob[h] = (k - 1 + np.clip(u, 0, 1)) * korak if k else 0.0
+            Vh = V[h].T
+            jm = ndimage.map_coordinates(mali, Vh, order=1) > 0.5
+            jd = ndimage.map_coordinates(deblo, Vh, order=1) > 0.5
+            vrsta[h] = np.where(jm, 2, np.where(jd, 1, 0))
+            odprte[h] = False
+        prej[o] = v
+    G_ = np.full(n * n, np.nan, np.float32); G_[ii] = glob; G_ = G_.reshape(n, n)
+    T_ = np.full(n * n, -1, np.int8); T_[ii] = np.where(np.isnan(glob), -1, vrsta); T_ = T_.reshape(n, n)
+    ok = (T_ == 0) | (T_ == 1)
+    ok = ndimage.binary_opening(ok, iterations=mm(0.3))
+    _o, _st = ndimage.label(ok)  # le kosi ob deblu in medmožganih (unkus, parahipokampalna vijuga, senčni pol)
+    if _st:
+        blizu = ndimage.binary_dilation(jedro, iterations=mm(10))
+        ok = np.isin(_o, [i for i in range(1, _st + 1) if ((_o == i) & blizu).any() and (_o == i).sum() > mm(2.0) ** 2])
+    if not ok.any():
+        return None
+    # globina zglajena (brez stopnic vokslov), normala iz gradienta (mm na mm)
+    Gm = np.where(ok, G_, 0.0) * 1000.0
+    w = gl(ok, 1.0); Gs = gl(Gm, 1.0) / np.maximum(w, 1e-3)
+    pmm = 1.0 / mm(1.0)
+    gy, gx = np.gradient(Gs, pmm)
+    nrm = np.stack([-gx, -gy, np.ones_like(gx)], -1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    L = np.array([0.25 * -spredaj, -0.45, 1.0]); L /= np.linalg.norm(L)
+    lam = np.clip((nrm * L).sum(-1), 0, 1)
+    sv = np.clip(0.9 + 0.3 * (lam ** 1.5 - 0.75), 0.6, 1.02)
+    sv *= 1.0 - 0.15 * np.clip(Gs / 28.0, 0, 1)  # globlje temneje
+    d_rez = ndimage.distance_transform_edt(~trdno) / mm(1.0)
+    sv *= 0.82 + 0.18 * np.clip(d_rez / 1.5, 0, 1)  # senca ob robu reza (rez je pred ploskvijo)
+    kriv = np.abs(ndimage.laplace(gl(Gs, 0.4))) * mm(1.0) ** 2
+    sv *= 1.0 - 0.18 * np.clip(kriv / 2.0, 0, 1)  # brazde (ostra sprememba globine) temnejše
+    siva, deb = hexrgb("#c59a90"), hexrgb("#cdab9f")
+    t_d = gl(T_ == 1, 0.4)
+    c = siva[None, None] * (1 - t_d[..., None]) + deb[None, None] * t_d[..., None]
+    rs = np.random.RandomState(11)
+    sm = ndimage.gaussian_filter(rs.rand(n, n).astype(np.float32), mm(0.3)); sm = (sm - sm.mean()) / (sm.std() + 1e-9)
+    c = c * (sv * (1 + 0.012 * sm))[..., None]
+    fa = np.clip(gl(ok, 0.12) * 1.15, 0, 1)
+    print(f"r3: daljna medialna ploskev {int(ok.sum())} px, globina {np.nanmin(np.where(ok, G_, np.nan)) * 1000:.1f}–{np.nanmax(np.where(ok, G_, np.nan)) * 1000:.1f} mm")
+    return fa, c
 
 
 def pial(osnova):

@@ -16,9 +16,9 @@ test("r2: deblo – oliva sprednje stransko pod mostom, nad mostom in zadaj brez
   assert.ok(premik(tocka(0, yMost - 0.01), c, yMost) < 0, "sprednja sredinska brazda");
 });
 
-test("r2: možgani – senčni in limbični reženj v prerezu narisana, deblo rožnato sivo", () => {
+test("r2/r3: možgani – deblo rožnato sivo; r3: senčni in limbični reženj v prerezu skrita (medialna ploskev na risbi)", () => {
   const m = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "public", "3d", "modeli", "organi-3d", "mozgani.json"), "utf8"));
-  for (const d of ["senceni", "limbicni"]) assert.ok(!m.pogledi.prerez.skrijMreze.includes(d), d);
+  for (const d of ["senceni", "limbicni"]) assert.ok(m.pogledi.prerez.skrijMreze.includes(d), d);
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(m.tkiva.deblo.barva.slice(i, i + 2), 16));
   assert.ok(r - b > 40 && r - g > 30, "deblo ni kremno");
 });
