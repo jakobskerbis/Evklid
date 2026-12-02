@@ -67,6 +67,7 @@ const { createApp } = await import("../server/app.js");
 const { isMockMode } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
 const { RAZLAGA_MODEL } = await import("../server/priprava/postavke.js");
+const { nowParts } = await import("../server/schedule.js");
 
 // Najslabši klic razlage: največ 12 izsekov in 9000 znakov zapiskov (postavke.js) + navodilo, odgovor do 4000 žetonov.
 const klicUsd = callMaxUsd(RAZLAGA_MODEL(), Math.ceil(9000 / 3) + 3000, 4000);
@@ -97,7 +98,9 @@ const req = async (method, p, body) => {
   } catch {}
   return { status: r.status, body: json ?? { besedilo: txt } };
 };
-const datumCez = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10);
+// Datum čez d dni po slovenskem času, kot ga šteje strežnik (nowParts); po UTC bi bil med 23. in 24. uro UTC (poleti od 22.)
+// dan prezgodaj in načrt bi imel dan manj (AUDIT-152).
+const datumCez = (d) => new Date(Date.parse(`${nowParts().date}T12:00:00Z`) + d * 86400000).toISOString().slice(0, 10);
 const nastavitve = (k) => {
   const m = /^(OŠ|SŠ)\s*(\d)?/.exec(k.raven) || [];
   const ss = m[1] !== "OŠ";

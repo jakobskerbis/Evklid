@@ -381,3 +381,17 @@ test("premik v DEG s π tudi pri decimalnem kotu (25,3° → 253π/1800); skoraj
   assert.equal(row(info("2e^(x-1)"), "sc.infoStretch").tex, "a = 2");
   assert.equal(row(info("cos(13x)"), "sc.infoPeriod").tex, "\\tfrac{2\\pi}{13}");
 });
+
+test("asimptote na malem grafu (j 28. 11.): iste kot v vrstici, navpične pri periodični na vsaki periodi, prazna točka ni asimptota", () => {
+  const svgOf = (s, o = {}) => {
+    const d = info(s, o);
+    return { d, svg: plotSvg(d.plot.fn, d.plot.roots, { env: { ...env, deg: !!o.deg }, holes: d.plot.holes, period: d.plot.period, ghost: d.plot.ghost, shift: d.plot.shift, asym: d.plot.asym }) };
+  };
+  let { d, svg } = svgOf("1/(x-1)+2");
+  assert.deepEqual(d.plot.asym, { xs: [1], ys: [2] });
+  assert.match(svg, /<path class="asym" d="M[\d.]+ 0V130M0 [\d.]+H280"\/>/);
+  ({ d, svg } = svgOf("tan(x)"));
+  assert.equal((/class="asym" d="([^"]*)"/.exec(svg)[1].match(/V130/g) || []).length, 2); // ±π/2 v oknu [−π; π]
+  ({ d } = svgOf("(x^2-1)/(x-1)"));
+  assert.equal(d.plot.asym, undefined); // prazna točka, ne asimptota
+});
