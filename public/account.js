@@ -1452,12 +1452,15 @@ async function finishLogout() {
 // Odjava v teku: delo v prostem času (npr. liga ob odprtem »Jaz«, public/app.js) ne pošilja več zahtev za profil, ki
 // bi po izbrisu seje dobile 401.
 export let odjavaTece = false;
+export const predOdjavo = new Set(); // obljube dela v ozadju, ki naj se konča pred odjavo (public/app.js)
 
 export async function logout() {
   if (status?.parent?.guest && !confirm(t("guest.logoutConfirm"))) return;
   odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
   await sendQueued();
+  // Zahteve dela v prostem času, ki so že na poti (liga vnaprej), naj pridejo na strežnik pred odjavo (največ 3 s).
+  await Promise.race([Promise.all([...predOdjavo].map((f) => f())), new Promise((r) => setTimeout(r, 3000))]);
   try {
     await logoutRequest();
   } catch (err) {
