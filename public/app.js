@@ -2131,7 +2131,7 @@ function izrisiZgodovino(convId, msgs) {
   for (const k of Object.keys(zadnji)) if (zadnji[k] >= n) delete zadnji[k];
   zgodovina = { conv: convId, ostala: msgs.slice(0, n), prvo: null, zadnji };
   for (const m of msgs.slice(n)) {
-    const el = addMessage(m.role, m.text, m.has_image, m, { meri: false });
+    const el = addMessage(m.role, m.text, m.has_image, m, { meri: false, zgodovina: true });
     zgodovina.prvo ||= el;
   }
 }
@@ -2143,14 +2143,16 @@ function dopolniZgodovino() {
   // Skrit klepet (clientHeight 0) počaka: initView("chat") pokliče znova, ko se pokaže.
   if (!z.ostala.length || z.conv !== state.conversationId || !box.clientHeight || box.scrollTop > box.clientHeight) return;
   const pred = z.prvo?.isConnected ? z.prvo : box.querySelector(".msg");
-  const y0 = pred?.getBoundingClientRect().top; // to sporočilo ostane na istem mestu na zaslonu
+  // To sporočilo ostane na istem mestu na zaslonu. Sidro je vedno sporočilo iz zgodovine, ki je brez vstopne animacije
+  // (.msg.iz-zgodovine): med animacijo (translateY, style.css msg-in) je bila meritev do 6 px napačna (AUDIT-150).
+  const y0 = pred?.getBoundingClientRect().top;
   const kos = z.ostala.splice(-ZGODOVINA_PO);
   const zac = z.ostala.length;
   let prvo = null;
   kos.forEach((m, j) => {
     const i = zac + j;
     const info = { ...m, full_offer: z.zadnji.full === i ? m.full_offer : undefined, choices: z.zadnji.choices === i ? m.choices : undefined };
-    const el = addMessage(m.role, m.text, m.has_image, info, { meri: false, pred, globoko: z.zadnji.deep === i });
+    const el = addMessage(m.role, m.text, m.has_image, info, { meri: false, pred, globoko: z.zadnji.deep === i, zgodovina: true });
     prvo ||= el;
   });
   z.prvo = prvo || z.prvo;
@@ -2241,13 +2243,14 @@ $("#new-chat").addEventListener("click", () => {
 // ---------- sporočila ----------
 
 // meri: false = brez meritev (klicatelj enkrat za vsa sporočila prilagodi formule in pomakne na dno); pred: starejše
-// sporočilo gre pred ta element; globoko: false = brez »Razloži podrobneje« (ima ga novejši odgovor).
-function addMessage(role, text, hasImage = false, info = null, { meri = true, pred = null, globoko = true } = {}) {
+// sporočilo gre pred ta element; globoko: false = brez »Razloži podrobneje« (ima ga novejši odgovor); zgodovina: že
+// shranjeno sporočilo (odprtje pogovora, starejša ob drsenju) je brez vstopne animacije (.msg.iz-zgodovine).
+function addMessage(role, text, hasImage = false, info = null, { meri = true, pred = null, globoko = true, zgodovina = false } = {}) {
   const box = $("#messages");
   box.querySelector(".empty")?.remove();
   const el = document.createElement("div");
   // Napaka (npr. izklopljen klepet) je brez »Razloži podrobneje« in brez prijave.
-  el.className = `msg ${role}${info?.error ? " error" : ""}`;
+  el.className = `msg ${role}${info?.error ? " error" : ""}${zgodovina ? " iz-zgodovine" : ""}`;
   if (role === "user") {
     el.innerHTML = renderUserText(text);
     if (hasImage) {

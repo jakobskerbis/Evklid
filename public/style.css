@@ -523,6 +523,8 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
 .tutor-avatar.big svg.i { width: var(--ta-ic, 30px); height: var(--ta-ic, 30px); }
 .msg { max-width: 85%; width: fit-content; padding: 12px 16px; border-radius: 20px; overflow-wrap: anywhere; line-height: 1.6; animation: msg-in 0.2s ease; }
 @keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Že shranjena sporočila (odprtje pogovora, starejša ob drsenju navzgor) ne priletijo: le novo sporočilo ima vstop. */
+.msg.iz-zgodovine { animation: none; }
 .msg.user { align-self: flex-end; background: var(--user-bubble); color: var(--user-text); border-end-end-radius: 6px; white-space: pre-wrap; font-weight: 600; }
 .msg.assistant { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-end-start-radius: 6px; box-shadow: var(--shadow); position: relative; margin-inline-start: 44px; max-width: calc(100% - 44px); }
 .msg.assistant::before {
