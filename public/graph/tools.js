@@ -932,14 +932,22 @@ export function createFormulas(root, opts) {
       body.innerHTML = `<p class="muted">${esc(t("common.loading"))}</p>`;
       tocBar.hidden = true;
       loading = key;
+      let failed = false;
       try {
         const r = await opts.api(`/api/formulas?book=${key}`);
         cache[key] = r?.md ? r : null;
       } catch {
-        cache[key] = null;
+        // AUDIT-153: napaka prenosa (povezava, zasedenost) se ne zapomni; naslednji show() poskusi znova. Prej je ena
+        // prehodna napaka pustila list prazen do ponovnega nalaganja strani.
+        failed = true;
       }
       if (loading === key) loading = null;
       if (book !== key || my !== gen) return; // med nalaganjem je učenec izbral drug list
+      if (failed) {
+        body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
+        tocBar.hidden = true;
+        return;
+      }
     }
     if (!cache[book]) {
       body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
