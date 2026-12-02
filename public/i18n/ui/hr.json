@@ -949,6 +949,8 @@
   "gc.hintPoint": "Ovo je broj u zagradi. Misliš li na točku? Koordinate odvoji točkom sa zarezom: {ex}",
   "gc.hintEuler": "»{src}« znači {euler}: e je Eulerov broj. Za znanstveni zapis upiši {fix}.",
   "gc.errOther": "Ovo ne znam nacrtati.",
+  "gc.tStart": "Početak",
+  "gc.tStep": "Korak",
   "gc.fix": "Ispravi: {text}",
   "gc.fixClose": "Nedostaje zatvorena zagrada »)«.",
   "gc.fixExtra": "Zagrada »)« je suvišna.",

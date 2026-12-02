@@ -943,6 +943,8 @@
   "gc.hintPoint": "Das ist eine Zahl in Klammern. Meinst du einen Punkt? Trenne die Koordinaten mit einem Semikolon: {ex}",
   "gc.hintEuler": "„{src}“ bedeutet {euler}: e ist die Eulersche Zahl. Für die wissenschaftliche Schreibweise gib {fix} ein.",
   "gc.errOther": "Das kann ich nicht zeichnen.",
+  "gc.tStart": "Start",
+  "gc.tStep": "Schrittweite",
   "gc.fix": "Korrigieren: {text}",
   "gc.fixClose": "Es fehlt eine schließende Klammer „)“.",
   "gc.fixExtra": "Die Klammer „)“ ist zu viel.",
