@@ -160,6 +160,12 @@ function calcTool(mode) {
           // sporočilo strežnika je slovensko: v drugih jezikih splošno besedilo (kot pad.js)
           return currentLang() === "sl" || !r?.message ? r : { ...r, message: t("pad.readFail") };
         },
+        // »Vprašaj inštruktorja«: račun in izid v polje pogovora (kot pri grafu), pošlje učenec sam
+        askTutor: (text) => {
+          closeCalcOverlay();
+          showView("chat");
+          fillInput(text);
+        },
         // goal: po »Razstavi« pokaže korake razstavljanja, ne poenostavljanja
         steps: async (text, goal) => {
           if (!document.getElementById("view-scan")) return;

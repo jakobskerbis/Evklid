@@ -101,6 +101,9 @@ export function texPlain(tex) {
     .replace(/\}\\begin\{pmatrix\}/g, "}\\cdot\\begin{pmatrix}")
     .replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (_, body) => `[${body.split("\\\\").map((r) => `[${r.split("&").map((x) => x.trim()).join("; ")}]`).join("; ")}]`)
     .replace(/\\log_\{([^{}]*)\}/g, "log_$1")
+    // enota kota (Pol v DEG/GRA): 45^{\circ} → 45°, 50^{\mathrm{g}} → 50g, ne »45^()«
+    .replace(/\^\{\\circ\}|\\circ/g, "°")
+    .replace(/\^\{\\mathrm\{g\}\}/g, "g")
     // sin²(x/2): \sin^{2}\frac{x}{2} → sin^2((x)/(2)), ne sin^2(x)/(2)
     .replace(/(\\(?:sin|cos|tan|cot|ln|log)(?:\^\{\d+\})?)\\frac(\{[^{}]*\}\{[^{}]*\})/g, "$1\\left(\\frac$2\\right)");
   return unnest(pre.replace(/\{,\}/g, ","))
@@ -1224,6 +1227,7 @@ export function createScientific(root, opts) {
     opts.showOnGraph?.({ text, message, simple: simple(), env: { vars: vars(), funcs: st.funcs, ans: Number.isFinite(ans) ? ans : st.ans, angle: st.angle, comma: comma() } });
   }
 
+  const ASK_KINDS = ["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas", "sym", "symeq", "expr"];
   function actionsHtml(e, i) {
     const acts = [];
     const btn = (act, ic, label) => `<button type="button" class="sc-act" data-act="${act}" data-i="${i}">${icon(ic)}<span>${esc(t(label))}</span></button>`;
@@ -1251,6 +1255,8 @@ export function createScientific(root, opts) {
     // fizika in kemija: izid v pretvornik enot (Orodja), vrednost se vpiše tam (povezani zavihki)
     if ((e.kind || "value") === "value" && !e.unit && !hasUnits(e.text) && opts.convert && Number.isFinite(e.value) && (profile === "fiz" || profile === "kem")) acts.push(btn("convert", "ruler", "sc.toUnits"));
     if (["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas"].includes(e.kind || "value")) acts.push(btn("copy", "copy", "sc.copy"));
+    // »Vprašaj inštruktorja« (predlog 7, j 27. 11.): račun in izid v polje pogovora; pošlje učenec sam
+    if (opts.askTutor && ASK_KINDS.includes(e.kind || "value") && !e.none) acts.push(btn("ask", "message-circle", "sc.ask"));
     return acts.length ? `<div class="sc-acts">${acts.join("")}</div>` : "";
   }
 
@@ -1713,6 +1719,11 @@ export function createScientific(root, opts) {
         it.dms = !it.dms;
         save();
         renderHistory(false);
+      } else if (act === "ask") {
+        // izid; brez njega (simbolni izraz, sistem brez rešitve) opomba kalkulatorja ali nič; Ans z vrednostjo ob računu
+        const res = copyText(it) || (it.note?.key ? t(it.note.key, { name: it.note.name || "", fn: it.note.fn || "" }) : "");
+        const ans = /Ans/.test(it.text) && Number.isFinite(it.ga) ? ` (Ans = ${formatNumber(it.ga, { mode: "auto", comma: comma() }).text})` : "";
+        opts.askTutor?.(`${t("sc.askText")}\n${it.text}${ans}\n${res ? `${t("sc.askResult")}: ${res}\n` : ""}`);
       } else if (act === "copy") {
         const txt = copyText(it);
         try {
