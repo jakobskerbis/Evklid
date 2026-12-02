@@ -1265,7 +1265,7 @@ export function createScientific(root, opts) {
       .map((e, i) => {
         const last = i === h.length - 1;
         const fact = e.fact && (e.kind || "value") === "value" ? primeFactors(e.value) : null;
-        return `<div class="sc-h-row${last ? " last" : ""}">
+        return `<div class="sc-h-row${last ? " last" : ""}" data-row="${i}">
           <button type="button" class="sc-h-expr" data-i="${i}" title="${esc(t("sc.recall"))}">${texHtml(e.tex)}</button>
           ${resultHtml(e) ? `<button type="button" class="sc-h-res" data-i="${i}" title="${esc(t("sc.useResult"))}">${resultHtml(e)}</button>` : ""}
           ${fact ? `<div class="sc-h-note muted">${texHtml(`${fmt(e.value).tex} = ${factorsTex(e.value, fact)}`)}</div>` : ""}
@@ -1277,6 +1277,71 @@ export function createScientific(root, opts) {
     razporedi();
     if (scroll) hist.scrollTop = hist.scrollHeight;
   }
+
+  // Vrstico zgodovine izbrišeš s potegom v levo (dotik) ali s tipko Delete na njej (predlog 6, j 27. 11.).
+  // Ans ostane, kot je: izbris vrstice ne spremeni vrednosti, ki jo kaže čip Ans.
+  function removeRow(i) {
+    if (!st.history[i]) return;
+    st.history.splice(i, 1);
+    save();
+    renderVars();
+    renderHistory(false);
+    opts.toast?.(t("sc.rowDeleted"));
+  }
+  // dotik (touch*, ne pointer*: brskalnik ob potegu ne prekine dogodkov, navpično brskanje ostane njegovo)
+  let swipe = null;
+  hist.addEventListener(
+    "touchstart",
+    (e) => {
+      const p = e.touches[0];
+      const row = e.touches.length === 1 && e.target.closest?.(".sc-h-row[data-row]");
+      // formula, ki se pomika vstran (ogromen izraz), ima poteg zase
+      const wide = e.target.closest?.(".sc-h-expr, .sc-h-res");
+      swipe = row && !(wide && wide.scrollWidth > wide.clientWidth + 1) ? { row, x: p.clientX, y: p.clientY, dx: 0, on: false } : null;
+    },
+    { passive: true },
+  );
+  hist.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!swipe) return;
+      const p = e.touches[0];
+      const dx = p.clientX - swipe.x;
+      const dy = p.clientY - swipe.y;
+      if (!swipe.on && Math.abs(dy) > 12) return (swipe = null); // navpično: brskanje po zgodovini
+      if (!swipe.on && dx < -12 && Math.abs(dx) > 2 * Math.abs(dy)) swipe.on = true;
+      if (!swipe.on) return;
+      swipe.dx = Math.min(0, dx);
+      swipe.row.style.transform = `translateX(${swipe.dx}px)`;
+      swipe.row.style.opacity = String(Math.max(0.3, 1 + swipe.dx / 240));
+    },
+    { passive: true },
+  );
+  const endSwipe = (e) => {
+    if (!swipe) return;
+    const { row, dx, on } = swipe;
+    swipe = null;
+    if (!on) return;
+    row.style.transform = "";
+    row.style.opacity = "";
+    // klik, ki morda sledi potegu, ne prikliče vrstice
+    const eat = (c) => (c.stopPropagation(), c.preventDefault());
+    hist.addEventListener("click", eat, { capture: true, once: true });
+    setTimeout(() => hist.removeEventListener("click", eat, { capture: true }), 400);
+    if (e.type === "touchend" && dx < -Math.min(96, row.clientWidth * 0.3)) removeRow(Number(row.dataset.row));
+  };
+  hist.addEventListener("touchend", endSwipe);
+  hist.addEventListener("touchcancel", endSwipe);
+  hist.addEventListener("keydown", (e) => {
+    if (e.key !== "Delete") return;
+    const row = e.target.closest(".sc-h-row[data-row]");
+    if (!row) return;
+    e.preventDefault();
+    const i = Number(row.dataset.row);
+    removeRow(i);
+    // fokus ostane v zgodovini (naslednja vrstica ali zadnja)
+    hist.querySelector(`.sc-h-row[data-row="${Math.min(i, st.history.length - 1)}"] .sc-h-expr`)?.focus();
+  });
 
   // Formule v zgodovini se razporedijo po vidni širini (j 14. 11. 2026): kar gre v vrstico, ostane v eni vrstici,
   // predolgo se zloži pri = (in pred + in −), nato malo pomanjša (do 80 %, sirina.js); pomika se le še ogromen izraz.
@@ -1345,11 +1410,14 @@ export function createScientific(root, opts) {
     const vs = Object.entries(st.vars);
     const fs = Object.entries(st.funcs);
     const rec = (opts.recent?.() || []).filter((r) => r.src !== "sci").slice(0, 4);
-    varsBar.hidden = !vs.length && !fs.length && !rec.length;
+    // čip Ans z vrednostjo zadnjega izida (predlog 6): dotik vstavi Ans, vidi se, koliko je
+    const ans = st.history.length && Number.isFinite(st.ans);
+    varsBar.hidden = !ans && !vs.length && !fs.length && !rec.length;
     shownRecent = [];
     if (varsBar.hidden) return (varsBar.innerHTML = "");
     const c = comma();
     varsBar.innerHTML =
+      (ans ? `<button type="button" class="chip sc-var sc-ans" data-ins="Ans" title="${esc(t("sc.insert"))}">${texHtml(`\\mathrm{Ans} = ${formatNumber(st.ans, { mode: "auto", comma: c }).tex}`)}${st.ansUnit ? ` ${esc(st.ansUnit)}` : ""}</button>` : "") +
       (vs.length || fs.length ? `<span class="sc-vars-l">${esc(t("sc.memory"))}</span>` : "") +
       vs.map(([n, v]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}" title="${esc(t("sc.insert"))}">${texHtml(`${n} = ${formatNumber(v, { mode: "auto", comma: c }).tex}`)}</button>`).join("") +
       fs.map(([n, f]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}(" title="${esc(t("sc.insert"))}">${esc(`${n}(${f.param}) = ${f.body}`)}</button>`).join("") +
