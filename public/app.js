@@ -1354,8 +1354,11 @@ window.addEventListener("popstate", () => {
 });
 
 // Glavni zavihki zgornje vrstice na računalniku; vse ostalo s strani »Jaz« je pod zavihkom »Jaz« (index.html data-pod-jaz).
-const TOP_MAIN = ["path", "uci", "chat", "scan", "graph", "competition"];
-const podJazZgoraj = (name) => name !== "me" && !TOP_MAIN.includes(name) && (meView(name) || name === "exams");
+// Šesto mesto sledi cilju kot četrto na telefonu (UX-111, j 1. 12. 2026): pri cilju NPZ ali matura »NPZ«/»Matura«,
+// Tekmovanja so takrat pod Jaz; sicer Tekmovanja zgoraj, NPZ in matura pod Jaz.
+const TOP_MAIN = ["path", "uci", "chat", "scan", "graph"];
+const topPrep = () => (tabbarFourth() === "exams" ? "exams" : "competition");
+const podJazZgoraj = (name) => name !== "me" && !TOP_MAIN.includes(name) && name !== topPrep() && (meView(name) || name === "exams");
 const ME_VIEWS = ["me", "progress", "league", "settings", "account", "feedback", "graph", "games", "corner", "schedule", "zbirke", "scan", "pilot", "zvezek"];
 // Četrto mesto spodnje vrstice: Laboratorij ali »NPZ in matura« (ko je cilj NPZ/matura); kar ni tam, je pod »Jaz«.
 const meView = (name) => ME_VIEWS.includes(name) || (!!name && offTabbarViews().includes(name));
@@ -4180,17 +4183,32 @@ function syncCompetitionTab() {
   m.hidden = !fourth || (!exams && noComp);
   m.dataset.view = exams ? "exams" : "competition";
   const ms = m.querySelector("span");
-  // Na ozki spodnji vrstici kratko: »NPZ« v OŠ, »Matura« v SŠ (zgoraj »NPZ in matura«).
+  // Kratko: »NPZ« v OŠ, »Matura« v SŠ (spodnja vrstica in zgoraj pri cilju; naslov pogleda »NPZ in matura«).
   const short = jeOs(state.student?.settings) ? "goal.npz" : "goal.matura";
+  // Računalnik (UX-111, j 1. 12. 2026): zgoraj je isti od obeh kot na četrtem mestu telefona, drugi je pod Jaz
+  // (data-pod-jaz). Viden vzame mesto prvega od obeh, zato shranjeni red zavihkov (evklid.vrsta.tabs) mesto obdrži.
+  const ct = $("#competition-tab");
+  const et = $("#exams-tab");
+  ct.toggleAttribute("data-pod-jaz", exams);
+  et.toggleAttribute("data-pod-jaz", !exams);
+  const [gor, dol] = exams ? [et, ct] : [ct, et];
+  if (dol.compareDocumentPosition(gor) & Node.DOCUMENT_POSITION_FOLLOWING) {
+    const mesto = document.createComment("");
+    gor.replaceWith(mesto);
+    dol.replaceWith(gor);
+    mesto.replaceWith(dol);
+  }
+  const es = et.querySelector("span");
+  es.dataset.i18n = exams ? short : "nav.examsSi";
+  es.textContent = t(es.dataset.i18n);
   const mKey = exams ? short : regionalExams() ? "nav.exams" : "nav.competitionShort"; // »Contests«: cela beseda v 360 px
   ms.dataset.i18n = mKey;
   ms.textContent = t(mKey);
   m.querySelector("i, svg").outerHTML = icon(exams || regionalExams() ? "clipboard-check" : "medal");
   m.classList.toggle("active", currentView === m.dataset.view);
-  // Ko je NPZ/matura na četrtem mestu spodnje vrstice, vrstice pod Jaz na telefonu ni (touch.css .v-vrstici);
-  // na računalniku je »NPZ in matura« samo pod Jaz (zgornja vrstica, j 17. 11. 2026), zato tam ostane.
-  $("#me-exams").hidden = !siExams();
-  $("#me-exams").classList.toggle("v-vrstici", !!exams);
+  // Ko je NPZ/matura na četrtem mestu spodnje vrstice (in od UX-111 tudi zgoraj na računalniku), vrstice pod Jaz ni;
+  // takrat so pod Jaz Tekmovanja.
+  $("#me-exams").hidden = !siExams() || exams;
   $("#me-competition").hidden = noComp || !exams; // Tekmovanja so pod Jaz le, ko je na četrtem mestu NPZ ali matura
   // Regijski sistemi: isti vnos pod Jaz je »Izpiti« (pogled competition naloži loadExams).
   const mc = $("#me-competition");
@@ -4553,6 +4571,9 @@ initOkna({
   },
   toast: (m) => toast(m, "check"),
   onOverlay: (open) => (open ? overlayOpened() : overlayClosed()), // na Učni poti Nazaj zapre okno, ne aplikacije (UX-123)
+  // »Ponastavi postavitev« vrne zavihke v red iz index.html, kjer so Tekmovanja pred Jaz: pri cilju NPZ ali matura
+  // gre tja spet zavihek Matura (UX-111).
+  afterReset: syncCompetitionTab,
 });
 
 // Ločnice med deli strani (public/razdelilnik.js, docs/oblikovanje.md »Spreminjanje velikosti delov«):
