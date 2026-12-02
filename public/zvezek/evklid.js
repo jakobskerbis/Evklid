@@ -120,7 +120,9 @@ function vrednostTex(S, C, r, comma) {
   return `= ${S.numberTex(r.value, comma)}`;
 }
 // Pogoj veljavnosti (x ≠ 1) in perioda (rešitve na [0°; 360°)) gresta v zapis, ker spremenita pomen rezultata.
-const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v ? `,\\quad ${r.v} \\in ${r.interval}` : ""}`;
+// Prazna množica perioda nima (cos x = 2 → x ∈ ∅).
+const prazno = (r) => (r.kind === "ineq" ? !r.intervals?.length : !r.roots?.length && !r.all);
+const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v && !prazno(r) ? `,\\quad ${r.v} \\in ${r.interval}` : ""}`;
 
 // Izračun prepisa. Vrne { tex, rez, graf, napaka, opomba, koti }:
 //   tex   zapis vnosa (TeX), rez = rezultat (TeX) ali null, graf = izrazi za graf (zapis grafičnega kalkulatorja) ali null,
@@ -136,8 +138,10 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText } = 
   let r;
   let koti = false;
   try {
-    koti = C.usesAngles(besedilo);
+    const prej = env;
     env = S.calculusEnv(besedilo, env);
+    // izbira kotov samo, ko nanje vpliva (cel ∫ ali d/dx je vedno v radianih)
+    koti = env === prej && C.usesAngles(besedilo);
     r = S.analyze(besedilo, env);
   } catch {
     r = null;
@@ -147,6 +151,7 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText } = 
     const names = (r.error.info?.names || []).join(", ");
     return { ...prazno, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
   }
+  if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
   let rez = null;
   let opomba = null;

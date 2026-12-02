@@ -282,6 +282,7 @@ export function mountZvezek(app, store, { loadStudent }) {
     if (!c.poznaPredmete) {
       const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
       if (prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
+      if (c.json.length > meje().stranB) return res.status(413).json({ error: "Stran je prevelika. Nadaljuj na novi strani.", code: "zvezek_stran_velika" });
     }
     if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
     if (poraba(o.s.id).bajti - o.st.velikost + c.json.length > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });

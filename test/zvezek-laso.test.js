@@ -66,6 +66,8 @@ test("izračun prepisa z javnimi funkcijami kalkulatorja: zapis rezultata kot v 
   // pogoj veljavnosti in perioda sta del zapisa (sicer bi bil rezultat napačen)
   assert.equal(await rez("(x-1)/(x-1)=1"), "\\Rightarrow\\ x \\in \\mathbb{R},\\quad x \\ne 1");
   assert.match(await rez("sin(x)=1/2"), /x_\{1\} = 30\^\{\\circ\}.*x \\in \[0\^\{\\circ\};\\,360\^\{\\circ\}\)$/);
+  assert.equal(await rez("cos(x)=2"), "\\Rightarrow\\ x \\in \\varnothing", "prazna množica brez periode");
+  assert.equal((await izracunaj("integriraj(sin(x);x)")).koti, false, "integral je vedno v radianih");
   // dvojna rešitev v jeziku vmesnika
   assert.match(await rez("x^2-2x+1=0", { multText: () => "double root" }), /double root/);
   assert.match(await rez("2x+3>7"), /x \\in \(2/);

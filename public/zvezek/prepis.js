@@ -50,7 +50,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
   };
   // Esc zapre ploščo tudi med branjem (polje je takrat onemogočeno in fokus ni v plošči).
   function esc_(e) {
-    if (e.key === "Escape" && odprta) zapri({ dejanje: null });
+    if (e.key === "Escape" && odprta) (e.preventDefault(), zapri({ dejanje: null }));
   }
   function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false } = {}) {
     zapri({ dejanje: null });
