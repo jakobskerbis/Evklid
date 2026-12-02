@@ -1,6 +1,6 @@
 {
  "organ": "ledvica",
- "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod, nadledvična žleza); ledvični meh s čašicami ter ledvična vena in arterija so lastna geometrija Evklid (scripts/atlas/drevesa.py); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod, nadledvična žleza); ledvični meh s čašicami ter ledvična vena in arterija z vejami so lastna geometrija Evklid (scripts/atlas/ledvica-sinus.py); izvoz scripts/atlas/izvozi-organe.py",
  "tkiva": {
   "ovojnica": {
    "hrap": 0.8,
@@ -64,26 +64,26 @@
     "osnovaDel": "skorja",
     "seznam": [
      [
-      0.00309,
-      0.01804,
+      0.00199,
+      0.01756,
       0.00084,
       -0.4983,
       0.867,
       0,
-      0.0148,
+      0.0149,
       0.42,
-      0.0027
+      0.0019
      ],
      [
-      0.00931,
-      0.02078,
+      0.01041,
+      0.02126,
       0.00084,
       0.4983,
       0.867,
       0,
-      0.0094,
+      0.0084,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01292,
@@ -94,18 +94,18 @@
       0,
       0.0119,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01596,
-      -0.00004,
+      -4e-05,
       0.00084,
       0.9988,
       -0.0499,
       0,
       0.0117,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01227,
@@ -116,7 +116,7 @@
       0,
       0.0147,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01195,
@@ -127,7 +127,7 @@
       0,
       0.0142,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.00591,
@@ -138,7 +138,7 @@
       0,
       0.0103,
       0.42,
-      0.0027
+      0.0019
      ]
     ],
     "barva": "#7e2624",
@@ -148,7 +148,7 @@
     "moc": 0.8,
     "zile": 0.3,
     "zileBarva": "#6e2420",
-    "val": 0.0008,
+    "val": 0.0005,
     "visina": 0.3,
     "mehko": 0.00012,
     "zaobljeno": 0.0035,
@@ -263,26 +263,26 @@
     "osnovaDel": "skorja",
     "seznam": [
      [
-      0.00309,
-      0.01804,
+      0.00199,
+      0.01756,
       0.00084,
       -0.4983,
       0.867,
       0,
-      0.0148,
+      0.0149,
       0.42,
-      0.0027
+      0.0019
      ],
      [
-      0.00931,
-      0.02078,
+      0.01041,
+      0.02126,
       0.00084,
       0.4983,
       0.867,
       0,
-      0.0094,
+      0.0084,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01292,
@@ -293,18 +293,18 @@
       0,
       0.0119,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01596,
-      -0.00004,
+      -4e-05,
       0.00084,
       0.9988,
       -0.0499,
       0,
       0.0117,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01227,
@@ -315,7 +315,7 @@
       0,
       0.0147,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.01195,
@@ -326,7 +326,7 @@
       0,
       0.0142,
       0.42,
-      0.0027
+      0.0019
      ],
      [
       0.00591,
@@ -337,22 +337,22 @@
       0,
       0.0103,
       0.42,
-      0.0027
+      0.0019
      ]
     ],
     "barva": "#7e2624",
-    "notranja": "#d49a86",
+    "notranja": "#b86e5e",
     "proge": "#d9937e",
     "gostota": 58,
     "moc": 0.8,
     "zile": 0.3,
     "zileBarva": "#6e2420",
-    "val": 0.0008,
+    "val": 0.0005,
     "visina": 0.3,
     "mehko": 0.00012,
     "zaobljeno": 0.0035,
     "notranjaR0": 0.1,
-    "notranjaR1": 0.42,
+    "notranjaR1": 0.32,
     "locne": {
      "odmik": 0.00045,
      "razmik": 0.00045,
@@ -456,7 +456,9 @@
      "okolje": 0.3,
      "sencaMoc": 0.8
     }
-   }
+   },
+   "orm": false,
+   "normala": 0
   },
   "vena": {
    "hrap": 0.5,
@@ -492,7 +494,9 @@
      "okolje": 0.3,
      "sencaMoc": 0.8
     }
-   }
+   },
+   "orm": false,
+   "normala": 0
   },
   "nadledvicna": {
    "hrap": 0.34,
@@ -524,7 +528,7 @@
    "ao": 0.8,
    "zrno": 0.05,
    "f": 90,
-   "barva": "#ead9b4",
+   "barva": "#dcc6a4",
    "rez": "#eee0c6",
    "sijajBarva": "#ffffff",
    "rob": 0.15,
@@ -532,22 +536,24 @@
    "mapa": false,
    "detajl": true,
    "rezVotlina": {
-    "barva": "#d9bfa2",
-    "senca": "#6f4a3c",
-    "sencaMoc": 0.8,
-    "globina": 0.0055,
+    "barva": "#b89c84",
+    "senca": "#5e3a30",
+    "sencaMoc": 0.85,
+    "globina": 0.003,
     "hrap": 0.55,
     "lak": 0.3,
-    "okolje": 0.25
+    "okolje": 0.18
    },
    "rezPresek": {
     "vrsta": 3,
     "samoRob": true,
-    "rob": 0.00038,
-    "robBarva": "#f0e2cf",
+    "rob": 0.00048,
+    "robBarva": "#ece0cc",
     "skleni": 0.006,
     "skleniBrezRoba": true
-   }
+   },
+   "orm": false,
+   "normala": 0
   }
  },
  "deli": [
@@ -626,9 +632,9 @@
    "ime": "Ledvični meh in čašice",
    "la": "Pelvis renalis, calices renales",
    "barva": "#f2d060",
-   "opisOs": "Votlina, ki zbira seč in ga pošlje naprej.",
-   "opis": "Čašice objemajo papile in zbirajo seč, ki se steka v ledvični meh in naprej v sečevod.",
-   "opisStudij": "7–13 malih čašic se združi v 2–3 velike, te v pelvis renalis; leži v sinus renalis, njegov del zunaj hilusa preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
+   "opisOs": "Votlina, ki zbira seč iz čašic in ga pošlje v sečevod.",
+   "opis": "Male čašice objamejo papile in se prek velikih čašic stekajo v lijakast ledvični meh, ki preide v sečevod.",
+   "opisStudij": "7–13 malih čašic objame papile (rob ob strani papile je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
   },
   {
    "id": "secevod",
@@ -648,8 +654,8 @@
    "la": "Arteria renalis",
    "barva": "#ff5a5a",
    "opisOs": "Žila, ki prinese kri v ledvico.",
-   "opis": "Pripelje kri iz aorte; skozi ledvici steče okoli petina vse krvi iz srca.",
-   "opisStudij": "Izhaja iz aorte v višini L1–L2; desna je daljša in poteka za spodnjo votlo veno. Pred hilusom se deli v segmentne arterije (končne arterije, brez anastomoz), naprej interlobarne, arkuatne, interlobularne in vas afferens. Pretok obeh ledvic okoli 1,1 l/min (20 % minutnega volumna).",
+   "opis": "Pripelje kri iz aorte in se v ledvičnem sinusu razveji med piramide do skorje.",
+   "opisStudij": "Izhaja iz aorte v višini L1–L2. V hilusu se deli v segmentne arterije (končne, brez anastomoz), te v ledvičnih stebrih v interlobarne, ob osnovi piramid v arkuatne, nato interlobularne in vas afferens. Pretok obeh ledvic je okoli 1,1 l/min (20 % minutnega volumna).",
    "vozlisca": [
     "Renal artery (lastno)"
    ]

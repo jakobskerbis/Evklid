@@ -1037,7 +1037,7 @@ ${pir.seznam
   .map(
     (c) => ` { vec3 q = pW - vec3( ${tm(c.slice(0, 3))} ); vec3 u = vec3( ${c.slice(3, 6).map((x) => fl(+x.toFixed(4))).join(", ")} ); float t = dot( q, u ); float r = length( q - t * u ); float R = length( q );
    float dS = r - ( ${dm(c[8] ?? 0.0015)} + max( t, 0.0 ) * ${fl(c[7] ?? 0.45)} ); float dK = R - ${dm(c[6])}; float pH = max( ${dm(pir.zaobljeno ?? 0)} - abs( dS - dK ), 0.0 );
-   float d = max( max( dS, dK ) + pH * pH * ${fl(0.25 / Math.max(dm(pir.zaobljeno ?? 0), 1e-9))}, - t - ${dm(c[8] ?? 0.0015)} ); // zaobljeno: zaobljen stik stranice in osnove piramide (m)
+   float d = max( max( dS, dK ) + pH * pH * ${fl(0.25 / Math.max(dm(pir.zaobljeno ?? 0), 1e-9))}, t < 0.0 ? R - ${dm(c[8] ?? 0.0015)} : -1e9 ); // zaobljeno: zaobljen stik stranice in osnove piramide (m); vrh papile je polkrogla s polmerom vrha (krog r4, prej raven odsek valja)
    if ( d < pD ) { pD = d; pDir = q / max( R, 1e-5 ); pT = R / ${dm(c[6])}; } }`,
   )
   .join("\n")}

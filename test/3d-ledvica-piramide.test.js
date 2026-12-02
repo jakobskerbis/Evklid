@@ -103,9 +103,10 @@ test("ledvica m4: žili sta zlito votlo drevo z vejami (svetlina je luknja obris
       const { zanke } = zankePreseka(m.P, m.F, rv.n, rv.d, 1e-6, 0);
       const pl = zanke.map((z) => ploscina(z));
       const naj = Math.max(...pl.map(Math.abs));
-      // zunanji obris debla in v njem svetlina (druga največja zanka), ki sega skoraj po vsej dolžini: prerezana vzdolž
+      // zunanji obris debla in v njem svetlina (druga največja zanka), ki sega skoraj po vsej dolžini: prerezana vzdolž.
+      // Krog r4 (ledvica-sinus.mjs): obris obsega še segmentne, medlobarne in ločne veje, zato je delež svetline debla manjši.
       const ur = pl.map(Math.abs).sort((x, y) => y - x);
-      assert.ok(ur.length >= 2 && ur[0] === naj && ur[1] > 0.3 * naj, `${f}: ${node.getName()} ploščine ${pl.map((p) => (p * 1e6).toFixed(1))}`);
+      assert.ok(ur.length >= 2 && ur[0] === naj && ur[1] > 0.12 * naj, `${f}: ${node.getName()} ploščine ${pl.map((p) => (p * 1e6).toFixed(1))}`);
     }
     assert.equal(zil, 2, f);
     // nadledvičnica: polmesec (dolga in ploska), ne kapa: razmerje najdaljša / najkrajša stranica škatle

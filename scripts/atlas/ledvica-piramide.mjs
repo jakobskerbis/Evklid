@@ -30,7 +30,9 @@ for (const node of doc.getRoot().listNodes()) {
   if (tk === "ovojnica") ovoj = preberi(node, node.getMesh().listPrimitives()[0]);
 }
 const skatla = (P) => { const l = [1e9, 1e9, 1e9], h = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { l[i % 3] = Math.min(l[i % 3], P[i]); h[i % 3] = Math.max(h[i % 3], P[i]); } return [l, h]; };
-const [ml, mh] = skatla(meh.P);
+// krog r4: meh je lastna geometrija ledvica-sinus.mjs; škatla izvoženega meha ostane v extras.izvozSkatla
+const izv = doc.getRoot().listNodes().find((n) => n.getExtras()?.tkivo === "meh").getExtras().izvozSkatla;
+const [ml, mh] = izv ? [izv.slice(0, 3), izv.slice(3, 6)] : skatla(meh.P);
 // Blender (x, y, z) → GLB (x, z, −y) + zamik
 const dx = (ml[0] + mh[0]) / 2 - (lo[0] + hi[0]) / 2, dy = (ml[1] + mh[1]) / 2 - (lo[2] + hi[2]) / 2;
 // ravnina reza = ravnina čaš (Blender y = yr → GLB z); središče škatle modela se z vsakim izvozom premakne

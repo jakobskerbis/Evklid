@@ -398,7 +398,7 @@ ORGANI = {
         sredisce_brez=r"^Ureter",
         meh_merilo=1.5, meh_jedro=0.0046, vrat_r=0.0019,  # m3: ožji vratovi malih čaš (čaša kot skodelica, ne enakomerna »makaronska« cev)
         # osi čaš = osi naslikanih piramid (ledvica.json rezPiramide.seznam, GLB x, y), po črki papile HRA
-        case=[("a", (-0.0008, -0.0014), (-0.5, 0.87)), ("b", (0.0016, 0.0007), (0.5, 0.87)), ("c", (0.0023, -0.0043), (0.92, 0.38)),
+        case=[("a", (-0.0019, -0.00188), (-0.5, 0.87)), ("b", (0.0027, 0.00118), (0.5, 0.87)), ("c", (0.0023, -0.0043), (0.92, 0.38)),
               ("e", (0.0003, -0.0030), (1.0, -0.05)), ("g", (0.0005, 0.0043), (0.92, -0.38)), ("h", (0.0017, -0.0019), (0.45, -0.89)),
               ("i", (-0.0037, -0.0019), (-0.4, -0.92))],
         casa_osi=dict(a=(-0.9903, 0.1392), b=(-0.4384, 0.8988), c=(0.3746, 0.9272), d=(0.9135, 0.4067), e=(0.9945, 0.1045), f=(0.9135, -0.4067), g=(0.6428, -0.766), h=(0.1045, -0.9945), i=(-0.6157, -0.788)),  # meh s čašicami iz metakroglic; ploskev ledvičnega sinusa (HRA hilum) potem izpustimo
