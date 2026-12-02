@@ -468,6 +468,7 @@ export default {
   "comp.finish": "Končaj tekmovanje",
   "comp.confirmSkip": "Preskočiš nalogo? K njej se ne moreš vrniti in zanjo ne dobiš točk.",
   "comp.confirmFinish": "Res končaš tekmovanje? Naloge brez odgovora ne prinesejo točk.",
+  "comp.finishTyped": "Natipkani odgovor bo oddan.",
   "comp.skipped": "Naloga preskočena.",
   "comp.saved": "Odgovor je shranjen.",
   "comp.noAnswer": "brez odgovora",

@@ -268,6 +268,7 @@
   "comp.finish": "Wettbewerb beenden",
   "comp.confirmSkip": "Aufgabe überspringen? Du kannst nicht zurück, und sie bringt keine Punkte.",
   "comp.confirmFinish": "Wettbewerb wirklich beenden? Unbeantwortete Aufgaben bringen keine Punkte.",
+  "comp.finishTyped": "Deine eingegebene Antwort wird abgegeben.",
   "comp.skipped": "Aufgabe übersprungen.",
   "comp.saved": "Antwort gespeichert.",
   "comp.noAnswer": "keine Antwort",
