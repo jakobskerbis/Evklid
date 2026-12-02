@@ -130,6 +130,10 @@ Ne nadaljuje se: veja `claude/b-instruktor-vrnitev` (vnaprej pripravljena vrnite
 
 Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #1295, #1271 (kartica j »Združi vse štiri«).
 
+### Najave profila A
+
+- Nit »Analiziraj finančno vzdržnost Evklida« (2. 12.): PR #1320 predprijava na naročnino; skupne datoteke `public/i18n/sl.js` (7 ključev na koncu), `server/accounts/index.js` (`accountView.predprijava`, `PUT /api/account`, `predprijavaCtx`), `server/rast.js` (`accountFunnel.preregistered`), `public/racun.js` (`predprijavaHtml`, kartica Naročnina); nova `server/accounts/predprijava.js`. Združitev na kartici j.
+
 ### Osnutki profila A
 
 #1198, #1195, #1172 (Lean, zamrznjeno), #994 (laboratorij), #587 (atlas v2, 1 % tedensko), #934 (nikoli ne združi).
