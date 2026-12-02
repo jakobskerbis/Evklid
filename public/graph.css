@@ -306,10 +306,12 @@ body.graph-open { overflow: hidden; }
    html[data-kalk-pisava]). Pisava tipk, zapisa, zgodovine in seznama funkcij je pomnožena z --kalk-f. */
 :root[data-kalk-pisava="2"] { --kalk-f: 1.12; }
 :root[data-kalk-pisava="3"] { --kalk-f: 1.25; }
-.kalk-pisava { width: 100%; }
-.kalk-pisava > button { flex: 1 1 0; }
-.kalk-pisava > button[data-pisava="2"] { font-size: 1.05em; }
-.kalk-pisava > button[data-pisava="3"] { font-size: 1.15em; }
+/* trije gumbi vedno vidni (tudi »Legnagyobb« pri 320 px): ožji odmik, brez min-width: max-content iz ui.css */
+.seg.kalk-pisava { display: flex; width: auto; }
+.seg.kalk-pisava > button { flex: 1 1 auto; min-width: 0; padding-inline: 6px !important; overflow: hidden; text-overflow: ellipsis; }
+/* ležeč telefon (graph.css »Telefon ležeče«): tipke ostanejo običajne velikosti, sicer napisi ne gredo v tipke;
+   zapis in zgodovina vseeno zrasteta */
+@media (orientation: landscape) and (max-height: 480px) { .sc-keys { --kalk-f: 1; } }
 /* ---------- znanstveni kalkulator (public/graph/sci.js) ---------- */
 .sc { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--split-sc, minmax(360px, 460px)); background: var(--bg); }
 .sc-screen { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--border); }

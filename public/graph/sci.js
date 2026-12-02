@@ -387,6 +387,9 @@ export function createScientific(root, opts) {
   // velikost pisave (predlog 10): nastavljena pred prvo postavitvijo; ob spremembi (tudi v Grafičnem) znova izmeri tipke
   uporabiPisavo();
   window.addEventListener("evklid:kalkPisava", () => {
+    // zapis in zgodovina se znova prilagodita širini (pomanjsaj nastavi velikost v px)
+    showEntry();
+    renderHistory(false);
     if (!layoutRaf)
       layoutRaf = requestAnimationFrame(() => {
         layoutRaf = 0;

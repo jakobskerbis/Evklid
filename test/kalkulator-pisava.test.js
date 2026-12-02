@@ -55,7 +55,7 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
     server.close();
   });
   for (const [engine, browser] of engines) {
-    for (const viewport of [{ width: 360, height: 740 }, { width: 820, height: 1180 }]) {
+    for (const viewport of [{ width: 360, height: 740 }, { width: 820, height: 1180 }, { width: 740, height: 360 }, { width: 320, height: 640 }]) {
       const where = `${engine} ${viewport.width}×${viewport.height}`;
       const ctx = await browser.newContext({ viewport, hasTouch: true });
       const page = await ctx.newPage();
@@ -72,8 +72,18 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
       assert.equal(await page.evaluate(() => localStorage.getItem("evklid.kalkPisava")), "3", `${where}: shranjeno na napravi`);
       assert.ok(await page.isVisible(".sc-more"), `${where}: plošča ostane odprta`);
       assert.equal(await page.getAttribute('.sc-more [data-pisava="3"]', "aria-pressed"), "true", where);
+      // tri možnosti vidne tudi z najdaljšim prevodom (madžarščina)
+      const sirok = await page.evaluate(() => {
+        const g = document.querySelector(".sc-more .kalk-pisava");
+        const t = ["Normál", "Nagyobb", "Legnagyobb"];
+        g.querySelectorAll("button").forEach((b, i) => (b.textContent = t[i]));
+        return { seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - g.parentElement.getBoundingClientRect().right };
+      });
+      assert.ok(sirok.seg <= 1 && sirok.gumbi.every((d) => d <= 1) && sirok.desno <= 1, `${where}: stikalo v plošči ${JSON.stringify(sirok)}`);
       await page.click(".sc-more-x");
-      assert.ok(Math.abs((await px(page, digit)) - prej.key * 1.25) < 0.6, `${where}: številka ×1,25`);
+      // ležeč telefon: tipke ostanejo običajne (ni prostora), zapis zraste
+      const fk = viewport.width > viewport.height && viewport.height <= 480 ? 1 : 1.25;
+      assert.ok(Math.abs((await px(page, digit)) - prej.key * fk) < 0.6, `${where}: številka ×${fk}`);
       assert.ok(Math.abs((await px(page, ".sc-input")) - prej.input * 1.25) < 0.6, `${where}: zapis ×1,25`);
       // tipke na zaslonu, besedilo nobene tipke ni odrezano
       await page.waitForTimeout(100);
@@ -90,6 +100,16 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
       assert.equal(await page.evaluate(() => document.documentElement.dataset.kalkPisava), "3", `${where}: Grafični isto`);
       const gNaj = await px(page, ".gc-input");
       await page.click('.gc [data-act="settings"]');
+      const gs = await page.evaluate(() => {
+        const g = document.querySelector(".gc-pop .kalk-pisava");
+        const t = ["Normál", "Nagyobb", "Legnagyobb"];
+        const prej = [...g.querySelectorAll("button")].map((b) => b.textContent);
+        g.querySelectorAll("button").forEach((b, i) => (b.textContent = t[i]));
+        const r = { seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - document.querySelector(".gc-pop").getBoundingClientRect().right };
+        g.querySelectorAll("button").forEach((b, i) => (b.textContent = prej[i]));
+        return r;
+      });
+      assert.ok(gs.seg <= 1 && gs.gumbi.every((d) => d <= 1) && gs.desno <= 1, `${where}: stikalo v nastavitvah grafa ${JSON.stringify(gs)}`);
       await page.click('.gc-pop [data-pisava="2"]');
       assert.ok(Math.abs((await px(page, ".gc-input")) - (gNaj / 1.25) * 1.12) < 0.6, `${where}: seznam funkcij ×1,12`);
       await page.click('.gc-pop [data-pisava="1"]');
