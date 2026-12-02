@@ -1545,11 +1545,12 @@ test("K-13: država za cene samo iz zanesljivega vira (EVKLID_ZAUPAJ_CF=1), sice
   assert.equal(await cenik(true, { "cf-ipcountry": "SI" }), "EUR");
 });
 
-// --- pravilo marže A (j 2026-11-27, kartica »Pravili A in B, meje AI ostanejo«; docs/marza-in-sp.md) ---
-test("pravilo A: najslabša bruto marža z vsemi stroški enote (Stripe Billing, obrnjena davčna obveznost) ≥ 69,5 % (meje AI preverjajo testi zgoraj)", () => {
-  assert.deepEqual(UNIT_COST, { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.695 });
-  // Primer iz analize: SŠ mesečno 13,99 €, ves zajamčeni AI 2,9 $: 13,99 − 0,56 − (0,30 + 2,668) × 1,22 = 9,81 € ≈ 70,1 %.
-  assert.ok(Math.abs(worstUnitMargin(13.99, 2.9) - 0.7013) < 1e-3, String(worstUnitMargin(13.99, 2.9)));
+// --- pravilo marže A (j 2026-11-27 kartica »Pravili A in B, meje AI ostanejo«, 2026-12-02 prag 69,4 %; docs/marza-in-sp.md §0) ---
+test("pravilo A: najslabša bruto marža z vsemi stroški enote (Stripe Billing, obrnjena davčna obveznost) ≥ 69,4 % (meje AI preverjajo testi zgoraj)", () => {
+  assert.deepEqual(UNIT_COST, { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.694 });
+  // Primer: SŠ mesečno 13,99 €, ves zajamčeni AI 2,9 $: 13,99 − 13,99 × (0,015 + 0,007 × 1,22) − 0,25 − (0,30 + 2,668) × 1,22
+  // = 9,79 € ≈ 69,98 %.
+  assert.ok(Math.abs(worstUnitMargin(13.99, 2.9) - 0.6998) < 1e-3, String(worstUnitMargin(13.99, 2.9)));
   // Pravilo A je strožje od 75 % (worstProfit): isti paket ima nižjo maržo.
   assert.ok(worstUnitMargin(13.99, 2.9) < worstProfit(13.99, 2.9));
   const months = (p) => (p.interval === "year" ? 12 : 1);
