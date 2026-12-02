@@ -16,7 +16,7 @@
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
 import { okvir } from "./poteza.js";
-import { merilo, ROB_SLIKE } from "./laso.js";
+import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 export const ZIVI_PREDMETI = Object.freeze(["racun", "graf"]);
@@ -25,6 +25,7 @@ export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
 export const GRAF_W = 360;
 export const GRAF_H = 260;
 export const ZELENA = "#1E7F4F"; // poteza.js PERO_BARVE.zelena
+export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zelena, da se ločijo od krivulje
 
 // Predmet iz zapisa (strežnik, naprava): samo znana polja v mejah strani, kot server/zvezek.js cistPredmet; sicer null.
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
@@ -207,10 +208,11 @@ const naloziGrafiko = () =>
     throw e;
   }));
 
-// Graf v element: GraphView kalkulatorja nariše v skrito okno velikosti predmeta (svetle barve papirja, krivulja zelena),
-// slika gre v platno predmeta (q-krat gostejša, da je ostra tudi pri povečavi). Okno grafa izbere okno.js
-// (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja (public/odpri.js).
-export async function izrisiGraf(el, p, { label, q = 2 }) {
+// Graf v element: GraphView kalkulatorja nariše v skrito okno velikosti predmeta, slika gre v platno predmeta (q-krat
+// gostejša, da je ostra tudi pri povečavi). Kot narisan v zvezek: prozorno ozadje brez lastne mreže (vidi se papir strani),
+// osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
+// (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1 });
   if (!r.graf) {
     el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
@@ -221,10 +223,11 @@ export async function izrisiGraf(el, p, { label, q = 2 }) {
   const state = emptyState();
   state.items = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
+  state.settings.grid = false; // mreža je karo strani
   const model = buildModel(state, { comma: p.c !== 0 });
   const host = document.createElement("div");
   host.className = "zv-graf-skrit";
-  host.style.cssText = `position:fixed;left:-10000px;top:0;width:${p.w}px;height:${p.h}px;--surface:#fffefb;--text:#1f2937;--muted:#5d6b86;--accent:${ZELENA};--g-green:${ZELENA}`;
+  host.style.cssText = `position:fixed;left:-10000px;top:0;width:${p.w}px;height:${p.h}px;--surface:rgba(255,254,251,0);--text:${OSI};--muted:${OSI};--accent:${ZELENA};--g-green:${ZELENA}`;
   document.body.append(host);
   let view = null;
   try {
@@ -237,6 +240,10 @@ export async function izrisiGraf(el, p, { label, q = 2 }) {
     } else {
       const v = view.fitBounds?.();
       if (v) state.view = v;
+    }
+    if (mreza > 0) {
+      state.view = oknoNaKaro(state.view, { w: p.w, h: p.h, g: mreza, kvadratno: !fit });
+      state.settings.square = false;
     }
     const cv = document.createElement("canvas");
     const k = Math.max(1, Math.min(4, q));

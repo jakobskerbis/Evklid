@@ -18,6 +18,7 @@ const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
 const RAZMIK = 28; // med stranmi (točke)
 const DRZI_MS = 480; // »zadrži za ravno«
+const DRGNI = 60; // radirka zbriše graf Evklida, ko po njem podrgne toliko točk strani (3 kvadratki)
 export function pisaloZnano() {
   try {
     return Date.now() - Number(localStorage.getItem(PEN_KEY)) < PEN_DAYS * 864e5;
@@ -324,17 +325,19 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     });
     for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
   }
+  // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
+  // (≈ 0,8 velikosti pisave), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
+  function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
+    const el = elementi.get(p);
+    const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
+    const h = p.vrsta === "graf" ? p.h : (p.v || 24) * (tesno ? 0.8 : 1.6);
+    const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
+    return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
+  }
   // Predmet pod točko strani i (dotik z lasom).
   function predmetPri(i, x, y) {
     const st = strani[i];
-    for (let k = (st?.predmeti || []).length - 1; k >= 0; k--) {
-      const p = st.predmeti[k];
-      const el = elementi.get(p);
-      const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
-      const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
-      const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
-      if (x >= p.x - 8 && x <= p.x + w + 8 && y >= top - 8 && y <= top + h + 8) return p;
-    }
+    for (let k = (st?.predmeti || []).length - 1; k >= 0; k--) if (vPredmetu(st.predmeti[k], x, y, 8)) return st.predmeti[k];
     return null;
   }
 
@@ -398,7 +401,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return true;
     }
     pocistiIzbor();
-    aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], ravna: null, ob: false };
+    aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], zbrisaniP: [], ravna: null, ob: false };
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : "pero";
       aktivna.s = { o, b: o === "pero" ? n.barva : "rumena", d: n.debelina, pts: [] };
@@ -463,18 +466,39 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     setTimeout(() => oder.classList.remove("zv-pripeto"), 260);
     risiSvezo();
   }
+  // Radirka obriše, kar zadane, kot na papirju: poteze in tudi Evklidov zapis. Rezultat izgine ob dotiku, graf (velik,
+  // učenec v njem tudi piše) šele, ko radirka po njem podrgne vsaj DRGNI točk strani v potezi radirke, ki ni zbrisala
+  // nobene učenčeve poteze (brisanje oznake v grafu ne zbriše grafa).
   function brisiPri(i, x, y) {
+    const a = aktivna;
     const st = strani[i];
     const r = 9 / kam.s;
     let spremenjeno = false;
     for (let k = st.poteze.length - 1; k >= 0; k--) {
       const s = st.poteze[k];
       if (zadene(s, x, y, r)) {
-        aktivna.prvotne ||= st.poteze.slice();
+        a.prvotne ||= st.poteze.slice();
         st.poteze.splice(k, 1);
-        aktivna.zbrisane.push(s);
+        a.zbrisane.push(s);
         spremenjeno = true;
       }
+    }
+    const zadnja = a.zadnjaRadirka;
+    a.zadnjaRadirka = [x, y];
+    for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
+      const p = st.predmeti[k];
+      if (!vPredmetu(p, x, y, p.vrsta === "graf" ? 0 : r, { tesno: true })) continue;
+      if (p.vrsta === "graf") {
+        if (a.zbrisane.length) continue;
+        a.drgnjenje ||= new Map();
+        const pot = (a.drgnjenje.get(p) || 0) + (zadnja ? Math.hypot(x - zadnja[0], y - zadnja[1]) : 0);
+        a.drgnjenje.set(p, pot);
+        if (pot < DRGNI) continue;
+      }
+      a.prvotniP ||= st.predmeti.slice();
+      st.predmeti.splice(k, 1);
+      a.zbrisaniP.push(p);
+      spremenjeno = true;
     }
     if (spremenjeno) narisiKmalu();
   }
@@ -486,10 +510,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const st = strani[a.i];
     if (a.laso) return koncajLaso(a, preklici);
     if (a.radirka) {
-      if (a.zbrisane.length) {
+      if (a.zbrisane.length || a.zbrisaniP.length) {
         // Prvotni indeksi (posnetek pred brisanjem), naraščajoče: vstavljanje po vrsti vrne prvotni vrstni red.
         const odstranjene = a.zbrisane.map((s) => [a.prvotne.indexOf(s), s]).sort((p, q) => p[0] - q[0]);
-        zapisi({ stran: st, dodane: [], odstranjene });
+        const pOdstranjeni = a.zbrisaniP.map((p) => [a.prvotniP.indexOf(p), p]).sort((p, q) => p[0] - q[0]);
+        zapisi({ stran: st, dodane: [], odstranjene, pDodani: [], pOdstranjeni });
         obSpremembi(st);
       }
       risiSvezo();

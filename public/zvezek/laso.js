@@ -2,6 +2,7 @@
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
 import { okvir, polmer } from "./poteza.js";
+import { KARO, CRTE, ROB_X } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
 export const DELEZ = 0.6;
@@ -70,4 +71,74 @@ export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12 }
   const x = Math.max(rob, Math.min(ok.x0, W - rob - w));
   const y = ok.y1 + rob + h <= H - rob ? ok.y1 + rob : Math.max(rob, ok.y0 - rob - h);
   return { x, y, w, h };
+}
+
+// --- kot zapis v papirnatem zvezku (j 2. 12. 2026: »vse kot da bi pisal v papirnato knjigo«) ---
+
+// Rezultat sedi v vrsticah predloge kot učenčev zapis. Karo: visok 1–3 kvadratke (po višini zapisa v = visinaPisave),
+// osnovnica tik nad črto kara pod zapisom, levi rob na navpični črti kara. Črte: ena vrstica, osnovnica tik nad črto
+// pod sredino zapisa. Prazna stran ostane, kot je. sirina: ocenjena širina rezultata (točke strani), da ostane na strani.
+// Vrne { x, y (sredina elementa), v (velikost pisave) }.
+export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12 } = {}) {
+  // element KaTeX (line-height 1,25, translateY(−50 %)): osnovnica je ≈ 0,32 velikosti pod sredino; 2 točki nad črto
+  const nadCrto = (crta, fs) => crta - 2 - 0.32 * fs;
+  if (predloga === "karo") {
+    const n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
+    const fs = Math.round(n * KARO * 0.9);
+    // črta kara najbližje spodnjemu robu zapisa (v = 0,8 · višina zapisa): osnovnica kot pri učenčevem zapisu
+    const crta = Math.max(n * KARO, Math.min(Math.floor(H / KARO) * KARO, Math.round((y + v / 1.6) / KARO) * KARO));
+    const desno = Math.floor((W - rob - sirina) / KARO) * KARO;
+    return { x: Math.max(0, Math.min(Math.ceil(x / KARO) * KARO, desno)), y: nadCrto(crta, fs), v: fs };
+  }
+  if (predloga === "crte") {
+    const fs = Math.round(0.7 * CRTE);
+    const crta = Math.min(Math.floor(H / CRTE) * CRTE, Math.max(3 * CRTE, Math.ceil(y / CRTE) * CRTE));
+    return { x: Math.max(0, Math.min(x, W - rob - sirina)), y: nadCrto(crta, fs), v: fs };
+  }
+  return { x, y, v };
+}
+
+// Graf leži na karu strani: levi zgornji kot na presečišču kara (na črtah: zgornji rob na črti), ves na strani.
+export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120 } = {}) {
+  const g = predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0;
+  if (!g) return { x, y, w, h };
+  const gx = predloga === "karo" ? KARO : 1;
+  return {
+    // ne čez rdečo črto roba (številke osi nimajo ozadja)
+    x: Math.max(Math.ceil(ROB_X / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
+    y: Math.max(0, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
+    w,
+    h,
+  };
+}
+
+// Okno grafa, ki se ujema s karom: en kvadratek je lepa enota (1, 2, 5 · 10ⁿ, enaka ali večja od prileganja
+// kalkulatorja), meje so večkratniki enote, zato so cela števila na črtah kara (os x in y na črti, kot v zvezku).
+// v: okno kalkulatorja { xmin, xmax, ymin, ymax }, w, h: velikost grafa v točkah strani (večkratnik g).
+// kvadratno: enaka enota na obeh oseh (krožnica ostane okrogla).
+export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false }) {
+  if (!v || !g || !(v.xmax > v.xmin) || !(v.ymax > v.ymin)) return v;
+  const lepo = (a) => {
+    const e = 10 ** Math.floor(Math.log10(a));
+    for (const m of [1, 2, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
+    return 10 * e;
+  };
+  const nx = w / g, ny = h / g;
+  // brez napak plavajoče vejice (0,1 · 3 = 0,30000000000000004)
+  const cist = (a) => Number(a.toPrecision(12));
+  // spodnja meja navzdol na večkratnik enote; če zgornja zato ne seže do konca prileganja, večja lepa enota
+  const meje = (lo, hi, n, u) => {
+    const a = cist(Math.floor(((lo + hi) / 2 - (n * u) / 2) / u + 1e-9) * u);
+    return a + n * u >= hi - 1e-9 * u ? [a, cist(a + n * u)] : null;
+  };
+  let ux = lepo(((v.xmax - v.xmin) * g) / w), uy = lepo(((v.ymax - v.ymin) * g) / h);
+  if (kvadratno) ux = uy = Math.max(ux, uy);
+  for (let k = 0; k < 6; k++) {
+    const mx = meje(v.xmin, v.xmax, nx, ux), my = meje(v.ymin, v.ymax, ny, uy);
+    if (mx && my) return { ...v, xmin: mx[0], xmax: mx[1], ymin: my[0], ymax: my[1] };
+    if (!mx || kvadratno) ux = lepo(ux * 1.01);
+    if (!my || kvadratno) uy = lepo(uy * 1.01);
+    if (kvadratno) ux = uy = Math.max(ux, uy);
+  }
+  return v;
 }

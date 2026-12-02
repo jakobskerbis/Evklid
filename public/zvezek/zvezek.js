@@ -19,7 +19,8 @@ import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
 import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
-import { mestoRezultata, mestoGrafa } from "./laso.js";
+import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro } from "./laso.js";
+import { KARO } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -211,7 +212,9 @@ async function odpriZvezek(zid) {
     if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
-      izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)) }).catch(() => (el.dataset.ok = "0"));
+      // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
+      const mreza = strani.find((st) => st.predmeti?.includes(p))?.predloga === "karo" ? KARO : 0;
+      izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza }).catch(() => (el.dataset.ok = "0"));
     } else {
       katex.then(() => izrisiRacun(el, p, { izrisiTex, multText })).catch(() => (el.dataset.ok = "0"));
     }
@@ -267,14 +270,17 @@ async function odpriZvezek(zid) {
     const ok = iz.okvir;
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
     if (dejanje === "graf") {
-      const m = mestoGrafa(ok, { w: GRAF_W, h: GRAF_H });
+      const m = grafNaKaro(mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }), stran.predloga);
       pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
     } else {
       const v = visinaPisave(ok.h);
+      // v vrstici predloge kot učenčev zapis (karo: cele kvadratke, črte: na črti); velikost pisave določi predloga
+      const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače)
       const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
-      const m = mestoRezultata(ok, Math.min(700, v * 0.55 * Math.max(3, znakov)));
-      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, x: m.x, y: m.y, v });
+      const sirina = Math.min(700, fs * 0.55 * Math.max(3, znakov));
+      const m = mestoRezultata(ok, sirina);
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: m.x, y: m.y, v }, stran.predloga, { sirina }) });
     }
     orodja.nastaviOrodje("pero");
   }
@@ -297,7 +303,8 @@ async function odpriZvezek(zid) {
     // Račun ↔ graf na istem mestu zapisa.
     const ok = p.vrsta === "graf" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
     const osnova = { id: noviId(), vnos, c: p.c, ...kot };
-    pogon.zamenjajPredmet(p, dejanje === "graf" ? { vrsta: "graf", ...osnova, ...mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }) } : { vrsta: "racun", ...osnova, x: p.x, y: p.y, v: visinaPisave(40) });
+    const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
+    pogon.zamenjajPredmet(p, dejanje === "graf" ? { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }), predloga) } : { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga) });
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).

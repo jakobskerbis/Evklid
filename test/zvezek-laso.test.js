@@ -2,7 +2,7 @@
 // z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa } from "../public/zvezek/laso.js";
+import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
 import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
@@ -109,4 +109,69 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf"]);
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
+});
+
+// --- kot zapis v papirnatem zvezku (j 2. 12. 2026) ---
+
+test("rezultat sedi v vrsticah kara in na črtah", () => {
+  const blizu = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
+  // zapis, visok en kvadratek: pisava 18, osnovnica tik nad črto pod zapisom, levi rob na črti kara
+  let r = rezultatNaCrto({ x: 213, y: 327, v: 20 }, "karo");
+  assert.deepEqual([r.x, r.v], [220, 18]);
+  blizu(r.y, 340 - 2 - 0.32 * 18);
+  // dva kvadratka
+  r = rezultatNaCrto({ x: 200, y: 327, v: 32 }, "karo");
+  assert.deepEqual([r.x, r.v], [200, 36]);
+  blizu(r.y, 340 - 2 - 0.32 * 36);
+  // največ trije kvadratki
+  assert.equal(rezultatNaCrto({ x: 0, y: 500, v: 64 }, "karo").v, 54);
+  // črte: osnovnica tik nad črto pod sredino zapisa
+  r = rezultatNaCrto({ x: 213, y: 289, v: 40 }, "crte");
+  assert.deepEqual([r.x, r.v], [213, 21]);
+  blizu(r.y, 300 - 2 - 0.32 * 21);
+  // prazna stran: nespremenjeno
+  assert.deepEqual(rezultatNaCrto({ x: 213, y: 289, v: 40 }, "prazno"), { x: 213, y: 289, v: 40 });
+  // ob desnem robu ostane cel na strani (tudi po poravnavi na karo)
+  for (const pr of ["karo", "crte"]) {
+    const d = rezultatNaCrto({ x: 660, y: 100, v: 24 }, pr, { sirina: 170 });
+    assert.ok(d.x + 170 <= 800 - 12, `${pr}: ${d.x}`);
+  }
+});
+
+test("graf leži na karu strani", () => {
+  assert.deepEqual(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "karo"), { x: 100, y: 360, w: 360, h: 260 });
+  const spodaj = grafNaKaro({ x: 500, y: 1100, w: 360, h: 260 }, "karo");
+  assert.ok(spodaj.x + 360 <= 800 && spodaj.y + 260 <= 1120 && spodaj.x % 20 === 0 && spodaj.y % 20 === 0);
+  assert.equal(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "crte").y % 30, 0);
+  assert.deepEqual(grafNaKaro({ x: 107, y: 352, w: 360, h: 260 }, "prazno"), { x: 107, y: 352, w: 360, h: 260 });
+});
+
+test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => {
+  // 18 × 13 kvadratkov; prileganje x ∈ [−2,1; 5], y ∈ [−1; 14]
+  const v = oknoNaKaro({ xmin: -2.1, xmax: 5, ymin: -1, ymax: 14 }, { w: 360, h: 260, g: 20 });
+  const ux = (v.xmax - v.xmin) / 18, uy = (v.ymax - v.ymin) / 13;
+  assert.equal(ux, 0.5);
+  assert.equal(uy, 2);
+  assert.ok(Number.isInteger(v.xmin / ux) && Number.isInteger(v.ymin / uy));
+  assert.ok(v.xmin <= -2.1 + 1 && v.xmax >= 5 - 1, "okno ostane okoli prileganja");
+  // kvadratno: enaka enota na obeh oseh
+  const k = oknoNaKaro({ xmin: -3, xmax: 3, ymin: -1, ymax: 1 }, { w: 360, h: 260, g: 20, kvadratno: true });
+  assert.equal((k.xmax - k.xmin) / 18, (k.ymax - k.ymin) / 13);
+  // brez napak plavajoče vejice: meje so točni večkratniki enote
+  const d = oknoNaKaro({ xmin: 0.1, xmax: 1.7, ymin: 0, ymax: 1 }, { w: 360, h: 260, g: 20 });
+  assert.ok(String(d.xmin).length <= 4 && String(d.xmax).length <= 4, `${d.xmin} ${d.xmax}`);
+  // okno vedno vsebuje celo prileganje (tudi ko je enota že lepa in poravnava zamakne okno)
+  for (const f of [
+    { xmin: -0.5, xmax: 17.5, ymin: -0.5, ymax: 12.5 },
+    { xmin: -2.3, xmax: 6.7, ymin: -3, ymax: 9 },
+    { xmin: 0.3, xmax: 0.9, ymin: -0.02, ymax: 0.05 },
+    { xmin: -1000, xmax: 2000, ymin: -7, ymax: -2 },
+  ])
+    for (const kvadratno of [false, true]) {
+      const o = oknoNaKaro(f, { w: 360, h: 260, g: 20, kvadratno });
+      assert.ok(o.xmin <= f.xmin && o.xmax >= f.xmax && o.ymin <= f.ymin && o.ymax >= f.ymax, JSON.stringify([f, o]));
+      const ux = (o.xmax - o.xmin) / 18, uy = (o.ymax - o.ymin) / 13;
+      assert.ok(Math.abs(o.xmin / ux - Math.round(o.xmin / ux)) < 1e-6 && Math.abs(o.ymin / uy - Math.round(o.ymin / uy)) < 1e-6);
+      if (kvadratno) assert.ok(Math.abs(ux - uy) < 1e-12);
+    }
 });

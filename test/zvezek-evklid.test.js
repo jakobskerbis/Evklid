@@ -2,6 +2,8 @@
 // - laso okoli zapisa → okence »Izračunaj« / »Nariši graf« → en klic branja (POST calc/read, model zamenjan s ponaredkom)
 //   → plošča s popravljivim prepisom in predogledom → »Zapiši rezultat« doda zelen rezultat ob zapis;
 // - Razveljavi in Ponovi veljata tudi za Evklidov zapis; predmet gre na strežnik kot zapis (vnos), ne slika;
+// - kot na papirju: graf na karu brez okvirja, radirka briše tudi Evklidov zapis (rezultat ob dotiku, graf ob drgnjenju,
+//   ne pa ob brisanju učenčeve oznake v grafu);
 // - dotik predmeta z lasom odpre prepis: popravek v graf (zelena krivulja), odstrani;
 // - po ponovnem nalaganju se predmeti izračunajo in izrišejo znova;
 // - neprebran zapis: plošča pove, da zapisa ni prebrala, in se ga da vpisati s tipkami.
@@ -190,6 +192,22 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       await p.locator("[data-ponovi]").click();
       await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible" });
 
+      // Radirka: brisanje v vrstici nad rezultatom ga ne zbriše, dotik rezultata ga (kot na papirju); Razveljavi ga vrne.
+      const rez = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const b = document.querySelector('.zv-predmet[data-vrsta="racun"]').getBoundingClientRect();
+        return { x: (b.left + b.width / 2 - r.left) / ks + kx, y: (b.top + b.height / 2 - r.top) / ks + ky, h: b.height / ks };
+      });
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, [[rez.x - 10, rez.y - rez.h / 2 - 22], [rez.x + 10, rez.y - rez.h / 2 - 22]]);
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="racun"]').count(), 1, "vrstica nad rezultatom");
+      await poteza(p, [[rez.x, rez.y], [rez.x + 2, rez.y]]);
+      await p.waitForFunction(() => !document.querySelector('.zv-predmet[data-vrsta="racun"]'));
+      await p.locator("[data-razveljavi]").click();
+      await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible" });
+
       // Dotik predmeta z lasom: prepis za urejanje; popravek v graf.
       await p.locator('[data-orodje="laso"]').click();
       const sredina = await p.evaluate(() => {
@@ -219,6 +237,10 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       await p.locator('.zv-predmet[data-vrsta="graf"] canvas').waitFor({ timeout: 20000 });
       s = await streznik(p, a.sid, z.id);
       assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => [x.vrsta, x.vnos]), [["graf", "x^2-5x+6=0"]]);
+      // Graf leži na karu strani (kot narisan v zvezek): kot na presečišču kara, brez okvirja.
+      const gp = s.strani[0].vsebina.predmeti[0];
+      assert.ok(gp.x % 20 === 0 && gp.y % 20 === 0, `graf na karu (${gp.x}, ${gp.y})`);
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.zv-predmet[data-vrsta="graf"]')).borderTopWidth), "0px", "brez okvirja");
 
       // Ponovno nalaganje: predmet se izriše znova iz zapisa.
       await p.reload();
@@ -227,6 +249,34 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator('.zv-predmet[data-vrsta="graf"] canvas').waitFor({ timeout: 20000 });
       assert.ok((await zelenihTock(p, '.zv-predmet[data-vrsta="graf"] canvas')) > 200);
+
+      // Radirka: dotik ob robu grafa ga ne zbriše, drgnjenje po njem ga (kot na papirju); Razveljavi ga vrne.
+      const okvirGrafa = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const b = document.querySelector('.zv-predmet[data-vrsta="graf"]').getBoundingClientRect();
+        return { x0: (b.left - r.left) / ks + kx, y0: (b.top - r.top) / ks + ky, x1: (b.right - r.left) / ks + kx, y1: (b.bottom - r.top) / ks + ky };
+      });
+      const gy = (okvirGrafa.y0 + okvirGrafa.y1) / 2;
+      // učenčeva oznaka v grafu: radirka jo zbriše, graf ostane
+      await p.locator('[data-orodje="pero"]').click();
+      const oznaka = [];
+      for (let k = 0; k <= 20; k++) oznaka.push([okvirGrafa.x0 + 60 + k * 6, okvirGrafa.y0 + 30]);
+      await poteza(p, oznaka);
+      const prej = Number(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze));
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, oznaka);
+      assert.equal(Number(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze)), prej - 1, "oznaka zbrisana");
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="graf"]').count(), 1, "brisanje oznake ne zbriše grafa");
+      await poteza(p, [[okvirGrafa.x0 + 4, gy], [okvirGrafa.x0 + 14, gy]]);
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="graf"]').count(), 1, "kratek dotik ne zbriše grafa");
+      const drgni = [];
+      for (let k = 0; k <= 12; k++) drgni.push([okvirGrafa.x0 + 40 + (k % 2) * 60, gy + k * 3]);
+      await poteza(p, drgni);
+      await p.waitForFunction(() => !document.querySelector('.zv-predmet[data-vrsta="graf"]'));
+      await p.locator("[data-razveljavi]").click();
+      await p.locator('.zv-predmet[data-vrsta="graf"] canvas').waitFor({ timeout: 20000 });
 
       // Odstrani.
       await p.locator('[data-orodje="laso"]').click();
