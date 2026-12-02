@@ -171,3 +171,35 @@ test("ostanki oznak kode okoli strojnih blokov ne ostanejo v odgovoru; pravi blo
   const pravi = "Primer:\n```json\n[1, 2]\n```\nKonec.";
   for (const out of tok(pravi)) assert.equal(out, pravi);
 });
+
+// Meritev 1. 12. 2026 (astra-07, brezplačni način): »Dobro vprašanje, {{IME}}. Kako …« je po odstranitvi uvodne fraze
+// ostal »Ana. Kako …«. Nagovor, ki bi ostal sam, gre z uvodno frazo; nagovor, ki nadaljuje stavek, ostane.
+test("uvodna fraza z nagovorom po imenu: osamljen nagovor izgine, pretočeno = končno", async () => {
+  const { replyText } = await import("../server/meta.js");
+  const { withName } = await import("../server/ime-oznaka.js");
+  const primeri = [
+    ["Dobro vprašanje, {{IME}}. Kako bi začela?", "Kako bi začela?"],
+    ["Seveda, {{IME}}! Kaj naloga sprašuje?", "Kaj naloga sprašuje?"],
+    ["Odlično vprašanje, {{IME}}.\n\nKaj je dano?", "Kaj je dano?"],
+    ["{{IME}}. Kako bi začela?", "Kako bi začela?"],
+    ["{{IME}}, poglejva drugi korak.", "Ana, poglejva drugi korak."],
+    ["Seveda, {{IME}}, poglejva podatke.", "Ana, poglejva podatke."],
+    ["Bravo, {{IME}}! Kaj sledi?", "Bravo, Ana! Kaj sledi?"],
+    ["{{IME}}.", "Ana."],
+    ["Jasno, {{IME}}. Kaj je dano?", "Kaj je dano?"],
+    ["Jasno, da {{IME}} to zmore.", "Jasno, da Ana to zmore."],
+    // Nagovor v naslednji vrstici ostane: pretakanje se o uvodni frazi odloči ob prelomu vrstice.
+    ["Seveda!\n{{IME}}. Kaj naloga sprašuje?", "Ana. Kaj naloga sprašuje?"],
+  ];
+  for (const [surovo, zeleno] of primeri) {
+    const koncno = replyText(surovo);
+    assert.equal(withName(koncno, "Ana"), zeleno, surovo);
+    for (const size of [1, 2, 3, 5, 8]) {
+      const f = createStreamFilter({ polish: true });
+      let got = "";
+      for (let i = 0; i < surovo.length; i += size) got += f.push(surovo.slice(i, i + size));
+      got += f.end().rest;
+      assert.equal(got, koncno, `${surovo} (razrez ${size})`);
+    }
+  }
+});

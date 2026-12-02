@@ -115,27 +115,52 @@ export function molarOk(formula, claimed) {
 }
 
 // ---------------------------------------------------------------------------
+// Logaritem brez osnove (AUDIT-118): kalkulator (public/graph/math.js), skener (server/scan.js casText) in šola berejo
+// »log(x)« desetiško, SymPy (server/cas/worker.py) pa kot ln, zato je bil pravilen pH (»vrednost: -log(0.01) | 2«)
+// ovržen in je sprožil popravek. V bloku inštruktorja in kartic je zapis »kot v kalkulatorju«, zato tam log z enim
+// argumentom postane lg (worker: log(x, 10)). Ostanejo ln, lg, log10, log2, log_b(x) in log(x, b). Lekcije
+// (scripts/check-lesson.js → checkClaims) berejo log(x) še kot SymPy: njihovi bloki ga pišejo kot ln (»2^x*log(2)«).
 
-async function checkOne(c) {
+const LOG_KLIC = /(?<![A-Za-z_])log\s*\(/g;
+// Ali ima klic od mesta »od« (za oklepajem) do zaklepaja en sam argument (brez vejice na vrhu)? Brez zaklepaja: ne.
+function enArgument(s, od) {
+  let globina = 1;
+  for (let j = od; j < s.length; j++) {
+    if ("([{".includes(s[j])) globina++;
+    else if (")]}".includes(s[j])) {
+      if (--globina === 0) return true;
+    } else if (s[j] === "," && globina === 1) return false;
+  }
+  return false;
+}
+/** »log(…)« z enim argumentom → »lg(…)«; z dvema argumentoma (osnova) ali brez zaklepaja ostane, kot je. */
+export const logKotKalkulator = (text) => String(text).replace(LOG_KLIC, (m, at, s) => (enArgument(s, at + m.length) ? "lg(" : m));
+// Odgovor workerja izpiše izraz SymPy, kjer je log naravni (»odvod je 1/(x*log(10))«); popravek ga bere ob trditvi v
+// zapisu kalkulatorja, zato tam log z enim argumentom postane ln (dvoargumentnega SymPy ne izpiše).
+const lnIzSympy = (why) => String(why).replace(LOG_KLIC, (m, at, s) => (enArgument(s, at + m.length) ? "ln(" : m));
+
+async function checkOne(c, kalkulator) {
   if (c.op === "chem") return chemBalanced(c.args[0]);
   if (c.op === "molar") return molarOk(c.args[0], c.args[1]);
-  return casCheck(c.op, c.args);
+  if (!kalkulator) return casCheck(c.op, c.args);
+  const r = await casCheck(c.op, c.args.map(logKotKalkulator));
+  return r.why ? { ...r, why: lnIzSympy(r.why) } : r;
 }
 
 /**
  * Preveri vse trditve. Vrne { checked, failed: [{ line, why }], unsure: [{ line, why }] }.
- * checked = koliko trditev je koda potrdila ali ovrgla.
+ * checked = koliko trditev je koda potrdila ali ovrgla. kalkulator: log(x) brez osnove je desetiški (AUDIT-118).
  */
 // Skupni rok za en odgovor: 16 počasnih trditev po 9 s bi učenca pustilo čakati minute.
 const BUDGET_MS = () => Number(process.env.EVKLID_RACUN_BUDGET_MS) || 20_000;
 
-export async function checkClaims(claims, { max = MAX_CLAIMS, budgetMs = BUDGET_MS() } = {}) {
+export async function checkClaims(claims, { max = MAX_CLAIMS, budgetMs = BUDGET_MS(), kalkulator = false } = {}) {
   const out = { checked: 0, failed: [], unsure: [], confirmed: [] };
   const t0 = Date.now();
   for (const c of claims.slice(0, max)) {
     let r;
     try {
-      r = Date.now() - t0 > budgetMs ? { ok: null, why: "ni časa" } : await checkOne(c);
+      r = Date.now() - t0 > budgetMs ? { ok: null, why: "ni časa" } : await checkOne(c, kalkulator);
     } catch (e) {
       r = { ok: null, why: String(e?.message || e) };
     }
@@ -339,7 +364,7 @@ export function visibleFinding(text, claims) {
 export async function checkAnswerClaims(text) {
   const claims = parseClaims(text);
   if (!claims.length) return { checked: 0, issue: null, failed: [], unsure: [], claims: 0 };
-  const r = await checkClaims(claims);
+  const r = await checkClaims(claims, { kalkulator: true });
   // Vidno besedilo le proti blokom, ki jih je SymPy res potrdil (pregled prevzema 2): nepreverjen blok ali blok z le
   // enim od dveh korenov ni »točno preverjena rešitev«; brez SymPy ni primerjave.
   const own = claimIssue(r);
