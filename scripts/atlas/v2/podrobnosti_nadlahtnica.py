@@ -115,21 +115,22 @@ print(f"[v2] artefakti vira: {int(art_f.sum())} ploskev (> 28°), utež > 0,5 na
 ts_s, th_s = sledi(0.90, 0.72, 150.0, 22, -1)
 ts_cma, th_cma = sledi(0.88, 0.70, 122.0, 16, +1)
 ts_cmi, th_cmi = sledi(0.87, 0.70, 215.0, 18, +1)
-greben("sulcus_intertubercularis", pot(ts_s, th_s), -0.75e-3, 3.0e-3, 0.0, (0.15, 0.35))
-greben("crista_tuberculi_majoris", pot(ts_cma, th_cma), 0.6e-3, 2.8e-3, 0.7, (0.2, 0.25))
-greben("crista_tuberculi_minoris", pot(ts_cmi, th_cmi), 0.5e-3, 2.8e-3, 0.7, (0.2, 0.3))
+# h1s3 (ocena 25. 11.: žleb ni viden, tuberkla »gruča«, deltoidna grčavina in radialni žleb komaj vidna): globlje in višje
+greben("sulcus_intertubercularis", pot(ts_s, th_s), -2.2e-3, 3.4e-3, 0.0, (0.1, 0.35))
+greben("crista_tuberculi_majoris", pot(ts_cma, th_cma), 1.3e-3, 2.8e-3, 0.7, (0.2, 0.25))
+greben("crista_tuberculi_minoris", pot(ts_cmi, th_cmi), 1.1e-3, 2.8e-3, 0.7, (0.2, 0.3))
 # deltoidna grčavina: V na anterolateralni strani (vir: izbočen pas pri θ 120–150°, t 0,5–0,6); dva široka kraka in
 # široka nizka kupola v sredini, hrapava
 ts_dt, th_dt = sledi(0.64, 0.50, 132.0, 25, +1)
 vrh_dt = tocka(0.50, th_dt[-1])
 greben("tuberositas_deltoidea_spredaj", [tocka(0.66, th_dt[0] + 12)] + [tocka(x, y + 6 * (x - 0.5) / 0.16) for x, y in zip(ts_dt[1:], th_dt[1:])],
-       0.8e-3, 3.2e-3, 0.9, (0.25, 0.1))
+       1.6e-3, 3.4e-3, 0.9, (0.25, 0.1))
 greben("tuberositas_deltoidea_zadaj", [tocka(0.66, th_dt[0] - 28), tocka(0.60, th_dt[0] - 20), tocka(0.55, th_dt[-1] - 10), vrh_dt],
-       0.8e-3, 3.2e-3, 0.9, (0.25, 0.1))
-izboklina(tocka(0.565, th_dt[len(th_dt) // 2] - 8), 14e-3, 0.5e-3, 0.9, 2.0)
+       1.6e-3, 3.4e-3, 0.9, (0.25, 0.1))
+izboklina(tocka(0.565, th_dt[len(th_dt) // 2] - 8), 14e-3, 1.1e-3, 0.9, 2.0)
 # sulcus nervi radialis: plitev širok poševen žleb zadaj → lateralno pod deltoidno grčavino (pot vira)
 ts_rg, th_rg = sledi(0.62, 0.40, 30.0, 28, -1)
-greben("sulcus_nervi_radialis", pot(ts_rg, th_rg), -0.45e-3, 4.0e-3, 0.0, (0.25, 0.25))
+greben("sulcus_nervi_radialis", pot(ts_rg, th_rg), -1.1e-3, 4.5e-3, 0.0, (0.25, 0.25))
 # suprakondilarna grebena (lateralni izrazitejši), poti vira; nizka in široka (vir ju že ima kot robova)
 ts_sl, th_sl = sledi(0.13, 0.34, 70.0, 20, +1)
 ts_sm, th_sm = sledi(0.13, 0.28, -90.0, 20, +1)
