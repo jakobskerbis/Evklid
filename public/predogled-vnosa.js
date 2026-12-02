@@ -239,8 +239,9 @@ function postavi(f, o) {
   if (o.classList.contains("vec")) return postaviVec(f, o, cs);
   const treba = Math.ceil(v.offsetHeight + 8);
   if (treba > f.clientHeight || f.dataset.vnosVisina) visina(f, treba);
-  // Kazalec ostane viden, ko je formula širša od polja (kot pri navadnem polju).
-  const kz = v.querySelector(".vnos-kazalka");
+  // Kazalec ostane viden, ko je formula širša od polja (kot pri navadnem polju); brez kazalca izbrani del (□ po tapu,
+  // AUDIT-098): pri dolgi nalogi na telefonu je bil izbor lahko zunaj vidnega dela polja.
+  const kz = v.querySelector(".vnos-kazalka") || v.querySelector(".vnos-izbor");
   if (kz) {
     const r = kz.getBoundingClientRect();
     const b = o.getBoundingClientRect();
@@ -257,7 +258,7 @@ function postaviVec(f, o, cs) {
   Object.assign(o.style, { paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, lineHeight: cs.lineHeight, textAlign: cs.textAlign });
   const v = o.firstChild;
   novaVisina(f, Math.ceil(v.offsetHeight + pt + pb));
-  const kz = v.querySelector(".vnos-kazalka");
+  const kz = v.querySelector(".vnos-kazalka") || v.querySelector(".vnos-izbor");
   if (!kz) return;
   const r = kz.getBoundingClientRect();
   const b = o.getBoundingClientRect();
