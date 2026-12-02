@@ -384,6 +384,8 @@ export function stepVerdict(text, opts = {}) {
   // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
   // Tudi s TeX presledkom ali za ukazom (»1\,\frac{1}{2}«, »\cdot1\frac{1}{2}«), kot value() (pregled #1246).
   if (mesanaStevila(t) !== t || /\d\s*(?:\\[,;:! ]\s*)*\\[dt]?frac/.test(t)) return null;
+  // »x = \pm\sqrt{2}«, »x = \pm\frac{1}{2}«: texToText izgubi ± pred ukazom (dalo je lažen WRONG ali lažen CORRECT, pregled)
+  if (/(?:\\pm|±)\s*\\[a-zA-Z]/.test(t)) return null;
   // vprašanje-predlog je kratek (isClaim: največ 120 znakov); daljše besedilo z »?« se ne razčlenjuje
   if (!/\?\s*$/.test(t) || t.length > 300) return tagClaim(calcContext(explicitCalc(t, judgeStep(t, opts)), t, opts), t, opts);
   let core = t

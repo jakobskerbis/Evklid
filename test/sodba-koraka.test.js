@@ -368,6 +368,17 @@ test("AUDIT-113: prepisana naloga z ulomkom pred neznanko ni rezultat »x = 10«
   assert.equal(stepVerdict("$x = 4$", { pre }).wrong, false);
   assert.equal(stepVerdict("$x = 10$", { pre }).wrong, true);
   assert.equal(stepVerdict("Torej x = 10", { pre }).wrong, true);
+  // oznake seznama, \text{…} in oklepaji v besedilu niso koeficient (pregled)
+  const p2 = presolve("Reši enačbo $3x+2=11$", { first: true });
+  for (const u of ["a) x = 4", "1) x = 4", "$\\text{torej } x = 4$", "Na koncu (po deljenju) x = 4", "Preverim: 3·3+2 = 11 (drži)\nx = 4"]) assert.equal(stepVerdict(u, { pre: p2 })?.wrong, true, u);
+  assert.equal(stepVerdict("a) x = 3", { pre: p2 })?.wrong, false);
+  assert.equal(stepVerdict("$\\frac{5}{2} x = 10$", { pre }), null);
+});
+
+test("± pred TeX ukazom: brez sodbe (texToText izgubi ±; pregled AUDIT-114)", () => {
+  assert.equal(stepVerdict("$x=\\pm\\sqrt2$", { pre: presolve("Reši enačbo $x^2 = 2$", { first: true }) }), null);
+  assert.equal(stepVerdict("$x=\\pm\\sqrt{9}$", { pre: presolve("Reši enačbo $x^2 = 9$", { first: true }) }), null);
+  assert.equal(stepVerdict("$x=\\pm\\frac12$", { pre: presolve("Reši enačbo $2x = 1$", { first: true }) }), null);
 });
 
 test("AUDIT-114: \\frac12 v učenčevi vrstici je ½, ne 12", () => {

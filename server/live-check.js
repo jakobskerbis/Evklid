@@ -1392,21 +1392,23 @@ export const givesVerdict = (answer) => {
 function claimValues(text, vars) {
   // »1 247«, »1\,247« je eno število (tisočice), ne 1 in 247
   // »1.234,5« (pika za tisočice, vejica za decimalke) je nedvoumen: 1234,5
-  const t = joinThousands(String(text).replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
+  // »\frac{5}{2} x« (presledek za ulomkom) je še vedno koeficient: presledek odpade
+  const t = joinThousands(String(text).replace(/(\\[dt]?frac\{[^{}]*\}\{[^{}]*\})[ \t]+(?=[a-zA-Z](?![a-zA-Z]))/g, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
     .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""))
     .replace(/\s*=\s*/g, "=");
   // Vrednost, ki ji sledi operator ali črka (»x = 6 - 3«, »x = 2x - 1«, »x = 12 : 4«), je vmesni korak, ne rezultat:
   // o njem sodi model. Pri večkratni navedbi iste neznanke šteje zadnja (»x = 6 … torej x = 3«).
   const byKey = new Map();
   // Neznanka s koeficientom pred njo (»\frac{5}{2}x = 10«, »(a+1)x = 4«, »2 \cdot x = 6«) je prepisana enačba, ne
-  // rezultat »x = 10« (AUDIT-113): pred črko ni zaklepaja ali števila z znakom za množenje.
+  // rezultat »x = 10« (AUDIT-113): tik pred črko ni zaklepaja, ne števila ali zaklepaja z znakom za množenje.
+  // »a) x = 4«, »\text{torej } x = 4« in »(drži)\nx = 4« ostanejo rezultat (presledek, pregled).
   // »x = ±2«, »x = \pm 2«: obe vrednosti (AUDIT-092); sodi se, kot da bi učenec napisal obe.
-  for (const m of t.matchAll(/(?<![\p{L}\d])(?<![}\])]\s*)(?<![\d}\])]\s*(?:[*·×]|\\cdot)\s*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (!vars.includes(m[1])) continue;
     byKey.set(`${m[1]}${m[2] || ""}+`, { v: m[1], val: m[3], shown: `±${m[3]}` });
     byKey.set(`${m[1]}${m[2] || ""}-`, { v: m[1], val: `-${m[3]}`, shown: `±${m[3]}` });
   }
-  for (const m of t.matchAll(/(?<![\p{L}\d])(?<![}\])]\s*)(?<![\d}\])]\s*(?:[*·×]|\\cdot)\s*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (vars.includes(m[1])) byKey.set(m[1] + (m[2] || ""), { v: m[1], val: m[3].replace(/\s+/g, "") });
   }
   const out = [...byKey.values()];
