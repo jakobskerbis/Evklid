@@ -525,7 +525,7 @@ function bubbleEl() {
     bstate.side = ev.clientX < window.innerWidth / 2 ? "left" : "right";
     bstate.y = Math.min(0.92, Math.max(0.08, ev.clientY / window.innerHeight));
     ls.set(BUBBLE_KEY, JSON.stringify(bstate));
-    placeBubble();
+    placeBubble(true);
   };
   main.addEventListener("pointerup", (ev) => up(ev, false));
   main.addEventListener("pointercancel", (ev) => up(ev, true));
@@ -578,7 +578,7 @@ const NIZEK = 500;
 const vidno = (el) => !!el.offsetParent || getComputedStyle(el).position === "fixed";
 // Mehurček ne prekrije okna (npr. tipk kalkulatorja spodaj desno) ne KEEP_CLEAR: najbližje prosto mesto ob robu,
 // najprej na izbrani strani, nato na drugi.
-function placeBubble() {
+function placeBubble(gladko = false) {
   const size = 56;
   const a = area();
   const pref = bstate.side === "left" ? "left" : "right";
@@ -640,9 +640,16 @@ function placeBubble() {
     const onCalc = (side) => calc && xOf(side) < calc.right && xOf(side) + size > calc.left && y0 < calc.bottom && y0 + size > calc.top;
     spot = { side: onCalc(pref) ? (pref === "left" ? "right" : "left") : pref, y: y0 };
   }
+  // Samodejni umik je takojšen: med drsenjem (0,18 s) bi mehurček prekril prav to, čemur se umika (pregled #1243:
+  // jeziček je ležeče zdrsnil čez iskanje v učbeniku). Gladko le po vlečenju, ko se prilepi ob rob.
+  if (!gladko) bubble.style.transition = "none";
   bubble.dataset.side = spot.side;
   bubble.style.left = `${xOf(spot.side, jez ? JEZICEK : size)}px`;
   bubble.style.top = `${spot.y}px`;
+  if (!gladko) {
+    void bubble.offsetWidth; // novo mesto velja brez prehoda, šele nato se prehod vrne (za vlečenje)
+    bubble.style.transition = "";
+  }
 }
 
 // ---------- obvestila (#toast) ----------
