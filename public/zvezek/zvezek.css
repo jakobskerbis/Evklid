@@ -147,6 +147,12 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-predmeti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .zv-predmet { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--zv-evklid); white-space: nowrap; line-height: 1.25; }
 .zv-predmet .katex { font-size: 1em; }
+/* Evklidov rezultat kot napisan z roko (pisava Caveat, public/zvezek/evklid.js naloziPisavoRoke); znaki, ki jih
+   pisava nima (≈, ∈, π …), ostanejo iz KaTeX. Caveat je drobnejša, zato malo večja. */
+.zv-predmet[data-vrsta="racun"] .katex { font-size: 1.32em; }
+.zv-predmet[data-vrsta="racun"] .katex :is(.mord, .mbin, .mrel, .mpunct, .mopen, .mclose, .minner, .mop, .mathnormal, .mathit, .mathrm, .textrm) {
+  font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-style: normal; font-weight: 600;
+}
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
 .zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }

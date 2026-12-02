@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
-import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV } from "../public/zvezek/evklid.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, roka, oznakeOsi, seme } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -177,4 +177,39 @@ test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => 
       assert.ok(Math.abs(o.xmin / ux - Math.round(o.xmin / ux)) < 1e-6 && Math.abs(o.ymin / uy - Math.round(o.ymin / uy)) < 1e-6);
       if (kvadratno) assert.ok(Math.abs(ux - uy) < 1e-12);
     }
+});
+
+// --- kot narisano z roko (j 2. 12. 2026) ---
+
+test("roka: vodoravna črta rahlo valovi, ostane cela in na mestu", () => {
+  const W = 400, H = 60, data = new Uint8ClampedArray(W * H * 4);
+  for (let x = 0; x < W; x++) data[(30 * W + x) * 4 + 3] = 255;
+  const o = roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") });
+  const vrstice = [];
+  for (let x = 0; x < W; x += 10) {
+    let s = 0, m = 0;
+    for (let y = 0; y < H; y++) (s += o[(y * W + x) * 4 + 3] * y), (m += o[(y * W + x) * 4 + 3]);
+    assert.ok(m > 200, `črta je cela pri x = ${x}`);
+    vrstice.push(s / m);
+  }
+  const razpon = Math.max(...vrstice) - Math.min(...vrstice);
+  assert.ok(razpon > 0.8 && razpon <= 4.1, `valovanje ${razpon}`);
+  // isto seme, ista roka; drugo seme, druga
+  assert.deepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") }), o);
+  assert.notDeepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g2") }), o);
+});
+
+test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
+  const o = oznakeOsi({ xmin: -3.5, xmax: 5.5, ymin: -8, ymax: 18 }, { w: 360, h: 260, mreza: 20 });
+  assert.equal(o.ax, 140);
+  assert.equal(o.ay, 180);
+  assert.deepEqual(o.x.map((t) => t.v), [-3, -2, -1, 1, 2, 3, 4, 5]);
+  assert.deepEqual(o.y.map((t) => t.v), [-4, 4, 8, 12, 16]);
+  for (const t of o.x) assert.ok(Math.abs(((t.px / 20) % 1) - 0) < 1e-9 || Math.abs((t.px / 20) % 1 - 1) < 1e-9, "na črti kara");
+  // os zunaj okna: null; decimalke iz koraka
+  const d = oznakeOsi({ xmin: 1, xmax: 1.9, ymin: 0.2, ymax: 0.72 }, { w: 360, h: 260, mreza: 20 });
+  assert.equal(d.ax, null);
+  assert.equal(d.ay, null);
+  assert.equal(d.dx, 1);
+  assert.equal(d.dy, 2);
 });

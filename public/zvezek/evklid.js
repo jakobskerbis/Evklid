@@ -195,10 +195,130 @@ export const visinaPisave = (h) => Math.round(Math.max(20, Math.min(64, h * 0.8)
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 export async function izrisiRacun(el, p, { izrisiTex, multText }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText });
+  naloziPisavoRoke();
   el.style.fontSize = `${p.v || 24}px`;
   el.innerHTML = r.rez ? izrisiTex(r.rez) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
+}
+
+// --- kot z roko (j 2. 12. 2026: »vse naj bo kot napisano / narisano z roko v zvezek«) ---
+
+// Pisava roke (Caveat, OFL, paket @fontsource-variable/caveat, streže se pod /vendor/caveat/); manjkajoči znaki
+// (≈, ∈, π, ∅ …) iz pisave KaTeX.
+export const PISAVA_ROKE = "'Caveat Variable', 'KaTeX_Main', 'Bradley Hand', cursive";
+let pisavaRoke = null;
+export function naloziPisavoRoke() {
+  if (typeof document === "undefined") return Promise.resolve();
+  return (pisavaRoke ||= (async () => {
+    if (!document.querySelector('link[data-font="caveat"]')) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "vendor/caveat/index.css";
+      l.dataset.font = "caveat";
+      document.head.append(l);
+    }
+    // brez pisave (brez povezave) graf vseeno nastane, s pisavo naprave
+    await Promise.race([document.fonts?.load("600 20px 'Caveat Variable'", "0123456789,−xy"), new Promise((ok) => setTimeout(ok, 2500))]);
+  })().catch(() => {}));
+}
+
+// Psevdonaključno seme iz id predmeta (vsak graf ima svojo, a ob vsakem odprtju isto »roko«).
+export function seme(id) {
+  let h = 2166136261;
+  for (const ch of String(id || "")) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return h >>> 0 || 1;
+}
+
+// Rahlo valovanje kot pri risanju z roko: slika se premakne za gladek šum (amplituda a in valovna dolžina L
+// v slikovnih točkah). Vodoravne črte valovijo gor in dol, navpične levo in desno, krivulja oboje; dvolinearno vzorčenje.
+// img: { width, height, data } (ImageData), vrne nov Uint8ClampedArray enake velikosti.
+export function roka(img, { a = 2, L = 160, seme: s0 = 1 } = {}) {
+  const { width: W, height: H, data } = img;
+  let s = s0 >>> 0 || 1;
+  const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const val = (n) => {
+    const f = [0, 1, 2].map(() => [rnd() * 2 * Math.PI, 0.7 + rnd() * 0.6]);
+    const k = (2 * Math.PI) / L;
+    const o = new Float32Array(n);
+    for (let i = 0; i < n; i++) o[i] = a * (0.65 * Math.sin(k * f[0][1] * i + f[0][0]) + 0.25 * Math.sin(2.7 * k * f[1][1] * i + f[1][0]) + 0.1 * Math.sin(6.1 * k * f[2][1] * i + f[2][0]));
+    return o;
+  };
+  const dx = val(H), dy = val(W);
+  const out = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const sx = x + dx[y], sy = y + dy[x];
+      const x0 = Math.floor(sx), y0 = Math.floor(sy), fx = sx - x0, fy = sy - y0;
+      const i = (y * W + x) * 4;
+      // štiri sosednje točke (zunaj slike prozorno)
+      const v00 = x0 >= 0 && y0 >= 0 && x0 < W && y0 < H ? (y0 * W + x0) * 4 : -1;
+      const v10 = x0 + 1 >= 0 && y0 >= 0 && x0 + 1 < W && y0 < H ? (y0 * W + x0 + 1) * 4 : -1;
+      const v01 = x0 >= 0 && y0 + 1 >= 0 && x0 < W && y0 + 1 < H ? ((y0 + 1) * W + x0) * 4 : -1;
+      const v11 = x0 + 1 >= 0 && y0 + 1 >= 0 && x0 + 1 < W && y0 + 1 < H ? ((y0 + 1) * W + x0 + 1) * 4 : -1;
+      const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+      for (let c = 0; c < 4; c++)
+        out[i + c] = (v00 < 0 ? 0 : data[v00 + c] * w00) + (v10 < 0 ? 0 : data[v10 + c] * w10) + (v01 < 0 ? 0 : data[v01 + c] * w01) + (v11 < 0 ? 0 : data[v11 + c] * w11);
+    }
+  return out;
+}
+
+// Oznake osi grafa (pišemo jih sami z roko, kalkulator jih ne): vsak drugi kvadratek kara (mreza) oziroma
+// lep korak ≥ 45 točk brez kara. Vrne { ax, ay (osi na sliki, null zunaj), x: [{ v, px }], y: [{ v, py }], dx, dy (decimalke) }.
+export function oznakeOsi(v, { w, h, mreza = 0 }) {
+  const lepo = (a) => {
+    const e = 10 ** Math.floor(Math.log10(a));
+    for (const m of [1, 2, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
+    return 10 * e;
+  };
+  const korak = (raz, n) => (mreza > 0 ? 2 * ((raz * mreza) / n) : lepo((raz / n) * 45));
+  const sx = korak(v.xmax - v.xmin, w), sy = korak(v.ymax - v.ymin, h);
+  const X = (x) => ((x - v.xmin) / (v.xmax - v.xmin)) * w;
+  const Y = (y) => h - ((y - v.ymin) / (v.ymax - v.ymin)) * h;
+  const ax = X(0) >= 0 && X(0) <= w ? X(0) : null;
+  const ay = Y(0) >= 0 && Y(0) <= h ? Y(0) : null;
+  const dec = (st) => Math.max(0, -Math.floor(Math.log10(st) + 1e-9));
+  const x = [], y = [];
+  for (let k = Math.ceil(v.xmin / sx - 1e-9); k <= Math.floor(v.xmax / sx + 1e-9); k++) {
+    const px = X(k * sx);
+    if (k !== 0 && px >= 10 && px <= w - 14) x.push({ v: Number((k * sx).toPrecision(12)), px });
+  }
+  for (let k = Math.ceil(v.ymin / sy - 1e-9); k <= Math.floor(v.ymax / sy + 1e-9); k++) {
+    const py = Y(k * sy);
+    if (k !== 0 && py >= 14 && py <= h - 10) y.push({ v: Number((k * sy).toPrecision(12)), py });
+  }
+  return { ax, ay, x, y, dx: dec(sx), dy: dec(sy) };
+}
+
+// Oznake osi s pisavo roke v kontekst grafa (koordinate predmeta, transformacija že nastavljena).
+function pisiOznake(g, v, p, mreza) {
+  const o = oznakeOsi(v, { w: p.w, h: p.h, mreza });
+  const fmt = (n, d) => n.toFixed(d).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−");
+  g.save();
+  g.fillStyle = OSI;
+  g.strokeStyle = OSI;
+  g.lineWidth = 1.4;
+  g.lineCap = "round";
+  g.font = `600 17px ${PISAVA_ROKE}`;
+  const ay = o.ay ?? p.h - 1, ax = o.ax ?? 1;
+  const pod = ay + 20 > p.h - 2 ? ay - 7 : ay + 15;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  for (const t of o.x) {
+    g.fillText(fmt(t.v, o.dx), t.px, pod);
+    if (o.ay != null) (g.beginPath(), g.moveTo(t.px, ay - 3.5), g.lineTo(t.px, ay + 3.5), g.stroke());
+  }
+  const levo = ax - 7 < 16;
+  g.textAlign = levo ? "left" : "right";
+  for (const t of o.y) {
+    g.fillText(fmt(t.v, o.dy), levo ? ax + 7 : ax - 7, t.py);
+    if (o.ax != null) (g.beginPath(), g.moveTo(ax - 3.5, t.py), g.lineTo(ax + 3.5, t.py), g.stroke());
+  }
+  if (o.ax != null && o.ay != null) (g.textAlign = "right", g.fillText("0", ax - 6, ay + 13));
+  g.font = `italic 600 20px ${PISAVA_ROKE}`;
+  if (o.ay != null) (g.textAlign = "right", g.fillText("x", p.w - 6, ay - 13));
+  if (o.ax != null) (g.textAlign = "left", g.fillText("y", ax + 10, 10));
+  g.restore();
 }
 
 let grafika = null;
@@ -219,11 +339,15 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
     el.dataset.ok = "0";
     return r;
   }
-  const [{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }] = await naloziGrafiko();
+  const [[{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
   const state = emptyState();
   state.items = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
   state.settings.grid = false; // mreža je karo strani
+  // številke in imeni osi napišemo sami s pisavo roke (pisiOznake)
+  state.settings.numbers = false;
+  state.settings.xLabel = "";
+  state.settings.yLabel = "";
   const model = buildModel(state, { comma: p.c !== 0 });
   const host = document.createElement("div");
   host.className = "zv-graf-skrit";
@@ -254,6 +378,15 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
     view.W = p.w;
     view.H = p.h;
     view.render(g, p.w, p.h, { exporting: true });
+    pisiOznake(g, state.view, p, mreza);
+    // vse skupaj rahlo valovito, kot narisano z roko (≈ 0,8 točke strani, valovna dolžina ≈ 110 točk)
+    try {
+      const img = g.getImageData(0, 0, cv.width, cv.height);
+      img.data.set(roka(img, { a: 0.8 * k, L: 110 * k, seme: seme(p.id) }));
+      g.putImageData(img, 0, 0);
+    } catch {
+      // brez dostopa do slikovnih točk ostane raven graf
+    }
     el.replaceChildren(cv);
     el.dataset.ok = "1";
   } finally {
