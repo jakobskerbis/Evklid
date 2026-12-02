@@ -11,7 +11,7 @@
 // skrito ugotovitvijo (brez modela za pregled). Ob dvomu koda ne sodi: raje brez sodbe kot napačna sodba.
 import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, compile, calcText, joinThousands, digitGap } from "../public/graph/math.js";
-import { NOTE_TAG, claimNote, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
+import { NOTE_TAG, RESULT_ONLY, slipNote, claimNote, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
 import { plainToTex, AMBIGUOUS_NUM, NOTE_AMBIGUOUS_NUM, OTHER_SYSTEM, noteLine } from "./besedilo-trditev.js";
 
 // Vrstica inštruktorja, ki navaja učenčevo (morda napačno) enačbo ali kandidata: ni enačba, ki se rešuje.
@@ -151,7 +151,8 @@ function arithmeticFindings(text) {
   const t = plain(text);
   if (t.length > 1500 || DOUBT_RE.test(t)) return [];
   const out = [];
-  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√π!=`)) {
+  // ∛ in ∜ (tipkovnica) sta del računa: brez njiju je »∛729 = 9« postal »729 = 9« in lažen WRONG (AUDIT-117)
+  for (const { core, after } of runs(t, String.raw`\d \t+\-−–*/^().,·×÷:√∛∜π!=`)) {
     // Decimalna pika in vejica v istem zapisu (»8.30 = 8,5«: ura?): nejasno.
     if (/==/.test(core) || (/\d\.\d/.test(core) && /\d,\d/.test(core))) continue;
     const parts = core.split("=");
@@ -165,7 +166,7 @@ function arithmeticFindings(text) {
       if (head && value(head[1]) !== null && same(parts[i], vals[i], head[1], value(head[1]))) continue;
       // veriga za neznanko (runs: after): le, če se napačna vrednost pojavi v nadaljevanju (»… = 9, zato … − 9 = 0«)
       // in levi del para je račun, ne golo število (»x + 3 = 7 = 4, x = 4« je površen zapis, ne napačen račun)
-      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|√|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
+      const used = after === undefined || (/\d\s*(?:[+\-−–*/^·×÷:]|√)|[√∛∜]|π/.test(parts[i]) && new RegExp(`(?<![\\d.,])${escNum(parts[i + 1].trim())}(?![\\d]|[.,]\\d)`).test(after));
       if (!same(parts[i], vals[i], parts[i + 1], vals[i + 1]) && used) {
         const right = `${show(parts[i])} ${rel(vals[i], true)} ${fmt(vals[i]).replace(",", "{,}")}`;
         // Ura s piko, angleška vejica za tisočice, periodični zapis ali rezultat besedilne naloge (zaokroženo deljenje,
@@ -173,6 +174,7 @@ function arithmeticFindings(text) {
         const unsure = [parts[i], parts[i + 1]].some((p) => AMBIGUOUS_NUM.test(p) || NOTE_AMBIGUOUS_NUM.test(p)) || wordProblemResult({ lhs: show(parts[i]), rhs: show(parts[i + 1]), lv: vals[i], rv: vals[i + 1] }) || otherMeaning(parts[i], parts[i + 1], vals[i + 1]);
         out.push({
           text: `the student's calculation $${show(parts[i])} = ${show(parts[i + 1])}$ is wrong: $${right}$`,
+          slip: unsure ? "" : slipNote(vals[i + 1], vals[i], show(parts[i + 1])),
           fact: unsure ? null : { kind: "calc", wrong: plainToTex(`${show(parts[i])} = ${show(parts[i + 1])}`), right: plainToTex(right) },
           ...(unsure ? { quiet: true } : {}),
         });
@@ -354,7 +356,7 @@ function equationFindings(text, pre, prevTutor) {
 // Opomba za model in preverjanje, ali ji je odgovor sledil
 
 const WRONG_RULES =
-  "Your reply must agree with this check: do not confirm or praise the wrong part (no »Prav«, »Pravilno«, »Dobro«, »Odlično«, »Točno« for it) and do not simply continue from it. If the student sent only a result without working, ask for the working; otherwise show where the error is and help them fix it. Confirm only what is really right. In način A never state the final result or the full solution. Never mention a program, a check or this note.";
+  "Your reply must agree with this check: do not confirm or praise the wrong part (no »Prav«, »Pravilno«, »Dobro«, »Odlično«, »Točno« for it) and do not simply continue from it. " + `${RESULT_ONLY[0].toUpperCase()}${RESULT_ONLY.slice(1)}` + "; otherwise show where the error is and help them fix it. Confirm only what is really right. In način A never state the final result or the full solution. Never mention a program, a check or this note.";
 const PARTIAL_RULES =
   "Your reply must agree with this check: do not call the answer or the step that lost a solution right or complete (no »Prav«, »Pravilno«, »Točno«, »Tako je«, »Dobro« for it); say that the value(s) they found do solve it but that the task has more solutions, and help them find what they missed (for example, whichever applies: ± when taking a square root, a factor with the unknown that was divided away, a second angle). In način A do not state the missing solutions. Never mention a program, a check or this note.";
 const RIGHT_RULES =
@@ -548,8 +550,10 @@ function guessVerdict(core, { prevTutor = "" } = {}) {
   }
   const right = `${tex} ${rel(y, true)} ${fmt(y).replace(",", "{,}")}`;
   const finding = `the student's result ${c} for $${tex}$ is wrong: $${right}$`;
-  if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
-  return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
+  const note = (slip) => `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${slip}${WRONG_RULES}\n</${NOTE_TAG}>`;
+  // negotovo branje (quiet): brez vrstice o zdrsu, ki bi dodala lažno gotovost (pregled #1266)
+  if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note: note("") };
+  return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note: note(slipNote(x, y, c)) };
 }
 function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
   const wrong = [];
@@ -580,7 +584,10 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
   if (wrong.length) {
     const finding = [...new Set(wrong)].slice(0, 3).join("; ");
     const quiet = !facts.some(Boolean) && ar.some((f) => f.quiet);
-    return { wrong: true, finding, fact: facts.find(Boolean) || null, ...(quiet ? { quiet: true } : {}), note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
+    // AUDIT-120: tipičen zdrs (predznak, faktor 2, obratna vrednost, pretvorba) pri prvi napaki, ki ga koda prepozna
+    // le vzorec prve navedene napake (vrstica nosi učenčevo število, pregled #1266)
+    const slip = claim && !otherTask && /is WRONG/.test(claim) ? /^The student's number .*\n/m.exec(claim)?.[0] || "" : ar[0]?.slip || "";
+    return { wrong: true, finding, fact: facts.find(Boolean) || null, ...(quiet ? { quiet: true } : {}), note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${slip}${WRONG_RULES}\n</${NOTE_TAG}>` };
   }
   if (claim && !otherTask) {
     // Ena od več rešitev (»x = 3« pri $x^2 = 3x$) je za claimNote »CORRECT«, a odgovor je nepopoln: inštruktorjev

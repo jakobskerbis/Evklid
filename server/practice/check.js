@@ -443,10 +443,15 @@ const MISTAKE_TEXT = {
   "chk.reciprocal": "Dobil si obratno vrednost. Si morda delil v napačnem vrstnem redu?",
   "chk.factor2Big": "Rezultat je natanko 2-krat prevelik. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
   "chk.factor2Small": "Rezultat je natanko 2-krat premajhen. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
+  "chk.inverseOp": "Si morda množil namesto delil ali obratno? Preveri smer pretvorbe ali računske operacije.",
 };
 const mk = (code, params = {}) => ({
   mistake: { code, params, message: MISTAKE_TEXT[code].replace(/\{(\w+)\}/g, (_, k) => params[k]) },
 });
+// Pretvorbeni faktorji (km/h ↔ m/s, min, h): razmerje f² pomeni množenje namesto deljenja. Faktor 2 ne (4 = premer
+// namesto polmera v r²); le 1 % relativno, da celo število ne ujame naključnega para (pregled #1266).
+const INVERSE_FACTORS = [3.6, 60, 3600];
+const nearRel = (v, t) => Math.abs(v - t) <= 0.01 * Math.abs(t);
 export function diagnose(ans, p) {
   const v = p.value;
   for (const m of ans.mistakes || []) {
@@ -466,13 +471,18 @@ export function diagnose(ans, p) {
       }
       if (near(v, 2 * e, p)) return mk("chk.factor2Big");
       if (near(v, e / 2, p)) return mk("chk.factor2Small");
+      // Operacija v napačno smer (AUDIT-120): 72 · 3,6 namesto 72 : 3,6 (razmerje 3,6²), 5 · 60 namesto 5 : 60
+      // (min ↔ s). Faktor 10 ni na seznamu: 10² je velikostni red (zgoraj). Odgovor mora imeti vsaj tri veljavna
+      // mesta (»13« za 1 je naključje, »259,2« za 20 ne).
+      if (Math.abs(v) >= 100 * 10 ** -Math.max(p.decimals, 0)) for (const f of INVERSE_FACTORS) if (nearRel(v, e * f * f) || nearRel(v, e / (f * f))) return mk("chk.inverseOp");
     }
   }
   return {};
 }
 
 function parseFraction(input) {
-  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ");
+  // AUDIT-134: tipka a/b Evklidove tipkovnice vpiše »(5)/(12)«; oklepaj okoli celega števila ne spremeni ulomka
+  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ").replace(/(?<![\d)])\(\s*([+-]?\d+)\s*\)(?![\d(])/g, "$1"); // ne »2(3)/4« (= 6/4, ne 23/4)
   // predznak lahko stoji tudi v imenovalcu: 3/-4 = -3/4
   // Ulomek a/b ali razmerje / količnik a : b, a ÷ b, a ∶ b (razmerje 5 : 4 je ulomek 5/4).
   // Pri razmerju sta lahko člena zapisana s presledkom med tisočicami (»1 : 100 000«); pri »/« ne, ker je »1 100/200«
