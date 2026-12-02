@@ -67,8 +67,13 @@ test("Znanstveni: čip Ans, izbris vrstice s potegom in s tipko Delete", { skip 
     await page.evaluate(() => {
       const row = document.querySelector('.sc-h-row[data-row="1"]');
       const r = row.getBoundingClientRect();
-      const at = (x) => [new Touch({ identifier: 1, target: row, clientX: x, clientY: r.top + r.height / 2 })];
-      const fire = (type, x) => row.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === "touchend" ? [] : at(x), changedTouches: at(x) }));
+      const at = (x) => [{ identifier: 1, target: row, clientX: x, clientY: r.top + r.height / 2 }];
+      // WebKit na Linuxu nima konstruktorja Touch: dogodek z enakimi polji, kot jih bere kalkulator
+      const fire = (type, x) => {
+        const ev = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperties(ev, { touches: { value: type === "touchend" ? [] : at(x) }, changedTouches: { value: at(x) } });
+        row.dispatchEvent(ev);
+      };
       fire("touchstart", r.right - 20);
       for (let x = r.right - 40; x > r.right - 220; x -= 20) fire("touchmove", x);
       fire("touchend", r.right - 220);
@@ -81,8 +86,13 @@ test("Znanstveni: čip Ans, izbris vrstice s potegom in s tipko Delete", { skip 
     await page.evaluate(() => {
       const row = document.querySelector('.sc-h-row[data-row="0"]');
       const r = row.getBoundingClientRect();
-      const at = (x) => [new Touch({ identifier: 2, target: row, clientX: x, clientY: r.top + r.height / 2 })];
-      const fire = (type, x) => row.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === "touchend" ? [] : at(x), changedTouches: at(x) }));
+      const at = (x) => [{ identifier: 2, target: row, clientX: x, clientY: r.top + r.height / 2 }];
+      // WebKit na Linuxu nima konstruktorja Touch: dogodek z enakimi polji, kot jih bere kalkulator
+      const fire = (type, x) => {
+        const ev = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperties(ev, { touches: { value: type === "touchend" ? [] : at(x) }, changedTouches: { value: at(x) } });
+        row.dispatchEvent(ev);
+      };
       fire("touchstart", r.right - 20);
       fire("touchmove", r.right - 50);
       fire("touchend", r.right - 50);
