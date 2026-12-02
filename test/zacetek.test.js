@@ -811,9 +811,9 @@ test("plasti v app.js: okno <dialog>, Evklidova tipkovnica (samo prek API) in pl
     return step.indexOf(s);
   };
   const views = at('if (currentView === "uci" && uciBack(');
-  for (const s of ["closeTopDialog()", "hideKeyboard({ blur: true })", "padIsSheet()", "isOpen3d()", "setSidebar(false)", "closeTopWindow()"]) assert.ok(at(s) < views, s);
+  for (const s of ["closeTopDialog()", "hideKeyboard({ blur: true })", "padIsSheet()", "isOpen3d()", "setSidebar(false)", "closeTopWindow({ naPoti"]) assert.ok(at(s) < views, s);
   // Okno ali list (UX-123): za plastmi nad njim (tipkovnica, kalkulator čez cel zaslon, 3D), pred podstranmi pogleda.
-  assert.ok(at("isOpen3d()") < at("closeTopWindow()") && at("closeTopWindow()") < at("if (wasOverlay && currentView === \"path\") return true;"));
+  assert.ok(at("isOpen3d()") < at("closeTopWindow({ naPoti") && at("closeTopWindow({ naPoti") < at("if (wasOverlay && currentView === \"path\") return true;"));
   // Plast v kalkulatorju se zapre pred kalkulatorjem čez cel zaslon (okno iz naloge ali Inštruktorja); v pogledu
   // Kalkulator šele za 3D in drugimi plastmi, ki ga prekrijejo.
   assert.ok(at("if (calcOverlayOpen())") < at("if (!calcBack({ tabs: true })) closeCalcOverlay({ fromBack: true });"));
