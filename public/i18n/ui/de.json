@@ -1466,6 +1466,8 @@
   "sc.cat.lanthanide": "Lanthanoide",
   "sc.cat.actinide": "Actinoide",
   "sc.formNone": "Für dieses Fach gibt es noch keine Formelsammlung.",
+  "sc.formFail": "Die Formelsammlung konnte nicht geladen werden. Prüfe deine Verbindung.",
+  "sc.formRetry": "Erneut versuchen",
   "inst.title": "Evklid als App",
   "inst.text": "Füge Evklid zum Home-Bildschirm hinzu: Es öffnet sich mit einem Tippen, im Vollbild und auch offline.",
   "inst.textDesk": "Installiere Evklid als Programm auf deinem Computer: eigenes Symbol bei deinen Programmen, eigenes Fenster und es funktioniert auch offline.",

@@ -50,14 +50,25 @@ async function odpriSkico(base, mode) {
   await p.waitForSelector('#view-graph [data-calc-mode="formulas"]', { state: "attached", timeout: 60000 });
   await p.evaluate(() => document.querySelector('#view-graph [data-calc-mode="formulas"]').click());
   await p.waitForSelector("#view-graph .fm .fm-sec", { timeout: 60000 });
-  await p.evaluate(() => {
-    document.querySelector('#view-graph .fm-subj [data-k="MAT"]').click();
-    document.querySelector('#view-graph .fm-lvl [data-k="SS"]').click();
-  });
+  // AUDIT-153: klika zaporedno, vsak počaka na označeno izbiro (prej oba v istem evaluate)
+  for (const sel of ['.fm-subj [data-k="MAT"]', '.fm-lvl [data-k="SS"]']) {
+    await p.evaluate((sel) => document.querySelector(`#view-graph ${sel}`).click(), sel);
+    await p.waitForSelector(`#view-graph ${sel}.active`, { timeout: 60000 });
+  }
   // Skica kvadratne funkcije: edina z drsniki a, p, q na listu MAT-SS.
   const najdi = () =>
     [...document.querySelectorAll("#view-graph .fm-skica")].find((h) => h.querySelector(".sk-svg")?.getAttribute("aria-label")?.startsWith("Graf kvadratne funkcije"));
-  await p.waitForFunction(() => document.querySelectorAll("#view-graph .fm-skica").length > 0, null, { timeout: 60000 });
+  try {
+    await p.waitForFunction(() => document.querySelectorAll("#view-graph .fm-skica").length > 0, null, { timeout: 60000 });
+  } catch (e) {
+    // ob padcu stanje lista, da CI pove vzrok (AUDIT-153: na CI 60 s brez .fm-skica, lokalno ni ponovljivo)
+    const stanje = await p.evaluate(() => ({
+      izbrano: [...document.querySelectorAll("#view-graph .fm-sel .active")].map((b) => b.dataset.k),
+      sekcij: document.querySelectorAll("#view-graph .fm-sec").length,
+      besedilo: document.querySelector("#view-graph .fm-body")?.textContent.slice(0, 200),
+    }));
+    throw new Error(`brez .fm-skica: ${JSON.stringify(stanje)}; napake: ${JSON.stringify(napake)}; ${e.message}`);
+  }
   // Skice se naložijo, ko so vidne: list pomikamo, dokler se kvadratna ne pojavi.
   for (let i = 0; i < 60 && !(await p.evaluate(`(${najdi})() !== undefined`)); i++) {
     await p.evaluate(() => {
