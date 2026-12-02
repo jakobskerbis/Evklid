@@ -1,5 +1,6 @@
 // Grafični kalkulator – vmesnik: seznam izrazov, drsniki z animacijo, tabele z regresijo,
 // tipkovnica za dotik, primeri, shranjeni grafi, izvoz slike in povezava z inštruktorjem.
+import { fixFor, trailingOp } from "./popravi.js";
 import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
 import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
@@ -285,8 +286,11 @@ export function createCalculator(root, opts) {
     return state.items.length % PALETTE.length;
   }
 
-  function errorText(e) {
+  function errorText(e, text = "") {
     const names = (e.info?.names || []).join(", ");
+    // »y = x^2 +«: povemo, kaj manjka (predlog 5)
+    const op = e.code === "end" && !e.info?.want ? trailingOp(text) : null;
+    if (op) return t("gc.errTrail", { op });
     switch (e.code) {
       case "missing":
         return t("gc.errMissing", { names });
@@ -519,15 +523,39 @@ export function createCalculator(root, opts) {
     for (const o of model.items) updateRow(o);
   }
 
+  // Popravek za pogost zatipek (predlog 5): samo če se popravljena vrstica res prebere; en izračun na besedilo
+  const fixes = new Map();
+  function fixOf(o) {
+    const it = o.src;
+    const key = `${comma()}\u0000${it.text}`;
+    if (fixes.has(key)) return fixes.get(key);
+    let r = null;
+    try {
+      const own = new Set(state.items.map((x) => /^\s*([A-Za-z]\w*)\s*\(/.exec(String(x.text ?? ""))?.[1]).filter(Boolean));
+      const c = fixFor(it.text, o.error, own);
+      if (c) {
+        const m = buildModel({ ...state, items: state.items.map((x) => (x === it ? { ...x, text: c.text } : x)) }, { comma: comma() });
+        const n = m.items.find((x) => x.id === o.id);
+        const before = o.error?.code === "missing" ? (o.missing || []).length : Infinity;
+        if (n && (n.kind !== "error" || (n.error?.code === "missing" && (n.missing || []).length < before))) r = c;
+      }
+    } catch {}
+    if (fixes.size > 100) fixes.clear();
+    fixes.set(key, r);
+    return r;
+  }
+
   function extraHtml(o) {
     const it = o.src;
     if (o.kind === "error") {
+      const fix = fixOf(o);
+      const fixBtn = fix ? `<button type="button" class="gc-chip" data-act="fix">${icon("wrench")}${esc(t("gc.fix", { text: fix.text }))}</button>` : "";
       // imena, ki jih pozna znanstveni kalkulator (a = 5, f(x) = …): ponudimo njihove vrednosti (skupne vrednosti)
       const known = fromSci(o.missing);
       const rest = (o.missing || []).filter((n) => !known.some((k) => k.name === n));
       const sci = known.length ? `<button type="button" class="gc-chip" data-act="fromsci">${icon("calculator")}${esc(t("gc.fromCalc", { names: known.map((k) => k.label).join(", ") }))}</button>` : "";
       const add = rest.length ? `<button type="button" class="gc-chip" data-act="sliders">${icon("sliders-horizontal")}${esc(t("gc.addSliders", { names: rest.join(", ") }))}</button>` : "";
-      return `<div class="gc-err">${icon("info")}<span>${esc(errorText(o.error))}</span></div>${sci}${add}`;
+      return `<div class="gc-err">${icon("info")}<span>${esc(fix ? t(fix.key, fix.params) : errorText(o.error, it.text))}</span></div>${fixBtn}${sci}${add}`;
     }
     if (o.kind === "value" || o.kind === "define" || o.kind === "list") {
       if (o.kind === "list" && Array.isArray(o.value) && o.value.length > 30) return `<div class="gc-val">= ${esc(fmt(o.value))}</div>`;
@@ -905,6 +933,17 @@ export function createCalculator(root, opts) {
       return;
     }
     if (act === "menu") return openRowMenu(id, e.target.closest("[data-act]"));
+    if (act === "fix") {
+      const fix = fixOf(modelItem(id));
+      if (!fix) return;
+      it.text = fix.text;
+      // polje je lahko še v urejanju (updateRow ga takrat ne prepiše)
+      const input = row.querySelector(".gc-input");
+      if (input) input.value = fix.text;
+      commit();
+      refresh();
+      return;
+    }
     if (act === "sliders" || act === "fromsci") {
       const o = modelItem(id);
       const at = state.items.indexOf(it);
