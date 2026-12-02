@@ -105,6 +105,33 @@ Vor vor(vec2 p, float s, vec2 a, float k, float jit) {
   return v;
 }
 
+// Razdalja od točke p do meje njene celice vzdolž smeri d (enotski vektor), Voronoi kot vor(p, s, vec2(1), k, jit):
+// najbližja simetrala, ki jo poltrak iz p seka (µm). Stalna za celico, če sta p in d stalna (središče in os celice).
+float vorZarek(vec2 p, vec2 d, float s, float k, float jit) {
+  mat2 R = rot(k);
+  vec2 x = (R * p) / s, e = R * d;
+  vec2 n = floor(x), f = x - n, mg = vec2(0), mr = vec2(0);
+  float md = 8.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(i, j);
+    vec2 r = g + 0.5 + jit * (h22(n + g) - 0.5) - f;
+    float dd = dot(r, r);
+    if (dd < md) { md = dd; mr = r; mg = g; }
+  }
+  float t = 8.0;
+  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+    vec2 g = mg + vec2(i, j);
+    vec2 r = g + 0.5 + jit * (h22(n + g) - 0.5) - f;
+    vec2 dr = r - mr;
+    if (dot(dr, dr) > 1e-6) {
+      vec2 nn = normalize(dr);
+      float k2 = dot(e, nn);
+      if (k2 > 1e-3) t = min(t, dot(0.5 * (mr + r), nn) / k2);
+    }
+  }
+  return t * s;
+}
+
 // Naključni krogci v mreži s (µm): v vsaki celici en krog s polmerom r0–r1 z verjetnostjo pr. Pregleda 3 × 3 sosedov,
 // zato se krogci ne odrežejo na meji mreže. Vrne (razdalja do roba, < 0 znotraj; središče x, y; seme).
 vec4 krogci(vec2 p, float s, float r0, float r1, float pr, float seme) {
@@ -337,9 +364,10 @@ vec3 profilJedro(Prof P, vec2 p, float f, vec2 r) {
 // Acinusi žleze, tesno zloženi (Voronoi, velikost s µm): piramidne celice okoli majhne svetline. serozni 1 = serozni
 // (bazalno vijolična citoplazma, okroglo jedro, ob svetlini rožnata zrnca zimogena), 0 = mukozni (svetla penasta
 // citoplazma, jedro sploščeno ob bazi, večja svetlina), < 0 = mešana. Med acinusi tanka vezivna reža. Vrne T (S_CITO/S_JEDRO/S_SLUZ).
+vec2 acinusZvij(vec2 p, float s, float seme) { return p + 0.25 * s * (vec2(sum(p / (2.0 * s) + seme), sum(p / (2.0 * s) + seme + 4.0)) - 0.5); }
 T acinus(vec2 p, float s, float serozni, float seme, float px) {
   T t = prazno();
-  Vor v = vor(p + 0.25 * s * (vec2(sum(p / (2.0 * s) + seme), sum(p / (2.0 * s) + seme + 4.0)) - 0.5), s, vec2(1.0), seme, 0.85);
+  Vor v = vor(acinusZvij(p, s, seme), s, vec2(1.0), seme, 0.85);
   vec4 ha = h42(v.id + seme);
   float rez = 0.3 + 0.45 * ha.w;
   float rp = smoothstep(0.35, 0.6, sum(p / 9.0 + seme));                 // reža je mestoma odprta, drugod le rožnata črta
@@ -351,16 +379,18 @@ T acinus(vec2 p, float s, float serozni, float seme, float px) {
   float rr = rq / (rq + v.rob);                                 // 0 v svetlini, 1 ob bazi
   float rl = mix(0.2, 0.05 * step(ha.z, 0.35), serozni) * (0.7 + 0.6 * ha.z);
   if (rr < rl) { t.snov = serozni > 0.5 ? S_PLAZMA : S_SLUZ; t.dye = vec3(0.04 * (1.0 - serozni), 0.06, 0.0); return t; }
-  float n = max(5.0, floor(6.283 * (rq + v.rob) * 0.6 / 8.5 + 0.5));
+  // Število celic je stalno za acinus (prej odvisno od točke: celica se je delila na kose z različnim središčem)
+  float n = max(5.0, floor(6.283 * 0.6 * s * 0.6 / 8.5 + 0.5 + 2.0 * (ha.w - 0.5)));
   float a = atan(q.y, q.x) / 6.283 + 0.5 + 0.08 * (sum(vec2(rr * 2.0, ha.x * 9.0)) - 0.5);
   float i = floor(a * n);
   vec4 h = h42(vec2(i, 0.0) + v.id * 7.0 + seme);
   float ac = (i + 0.5) / n * 6.283 - 3.1416;
   vec2 smer = vec2(cos(ac), sin(ac));
-  t.snov = S_CITO; t.tip = C_ZLEZNA; t.cid = vec2(i, 0.0) + v.id * 7.0;
+  t.snov = S_CITO; t.tip = C_ZLEZNA; t.cid = vec2(i, 0.0) + v.id * 31.0;   // 31 > n: sosednji celici nimata istega cid
   t.meja = min(v.rob - rez, 6.283 * rq / n * (0.5 - abs(fract(a * n) - 0.5)));
-  float Rb = rq + v.rob;
-  // središče celice (TEM: sistem organelov) mora biti v celici stalno; Rb se v vogalih acinusa spreminja s točko
+  // Središči celice in jedra (TEM: sistem organelov, kromatin) morata biti v celici stalni, zato baze ne merimo v točki p
+  // (rq + v.rob se v vogalih acinusa spreminja s p), ampak enkrat vzdolž osi celice od središča acinusa do meje.
+  float Rb = vorZarek(c, smer, s, seme, 0.85);
   t.cc = c + smer * 0.3 * s; t.jc = c + smer * Rb * (serozni > 0.5 ? 0.72 : 0.9);
   float meja = crta(t.meja, 0.18, px);
   if (serozni > 0.5) {

@@ -213,6 +213,7 @@ export class GraphView {
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "osi");
     for (const o of visible) this.safe(() => this.drawItem(ctx, o, C, W, H));
     for (const o of visible) if (o.src?.tools?.tangent != null) this.safe(() => this.drawTangent(ctx, o, C));
+    if (this.hooks.imenaKrivulj?.()) this.safe(() => this.drawCurveLabels(ctx, C, items, visible));
     if (!exporting) this.drawPois(ctx, C, items);
     // številke na oseh nad krivuljami in točkami (s svetlim robom), da jih nič ne prekrije (j 14. 11. 2026)
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "stevilke");
@@ -809,6 +810,48 @@ export class GraphView {
       ctx.fillText(l.text, l.px, py);
     }
     ctx.restore();
+  }
+
+  // Ime krivulje ob njej v barvi vrstice (j 27. 11., predlog 4): f, g pri f(x) = …, sicer y z zaporedno številko
+  // vrstice (y₁, y₂), da učenec ve, katera krivulja je katera. Oznaka je blizu desnega roba vidnega dela krivulje,
+  // oznake se ne prekrivajo (druga se zamakne navpično).
+  drawCurveLabels(ctx, C, items, visible) {
+    const SUB = "₀₁₂₃₄₅₆₇₈₉";
+    const sub = (n) => String(n).replace(/\d/g, (d) => SUB[d]);
+    const curves = visible.filter((o) => (o.kind === "y" || (o.kind === "func" && o.plot === "y")) && this.polylines.get(o.id)?.length);
+    if (!curves.length) return;
+    const placed = [];
+    const m = 14;
+    for (const o of curves) {
+      // f_1 → f₁ kot v vrstici
+      const name = o.kind === "func" && o.fname ? o.fname.replace(/_\{?(\d+)\}?/g, (m, d) => sub(d)) : `y${sub(items.indexOf(o) + 1)}`;
+      // točka z največjim x, ki je še na platnu (z robom), iskana od desne proti levi (do 88 % širine)
+      let best = null;
+      for (const path of this.polylines.get(o.id)) {
+        // pot je ploščat seznam [x0, y0, x1, y1, …] v pikslih
+        for (let i = path.length - 2; i >= 0; i -= 2) {
+          const px = path[i];
+          const py = path[i + 1];
+          // zgoraj je prostor za gumbe orodij nad grafom (telefon), zato oznaka ni čisto ob zgornjem robu
+          if (px > this.W * 0.9 || px < m || py < 72 || py > this.H - m) continue;
+          if (!best || px > best[0]) best = [px, py];
+          break;
+        }
+      }
+      if (!best) continue;
+      let [px, py] = best;
+      for (let k = 0; k < 4 && placed.some(([qx, qy]) => Math.abs(qx - px) < 40 && Math.abs(qy - py) < 16); k++) py += py > this.H / 2 ? -18 : 18;
+      placed.push([px, py]);
+      ctx.font = "italic 700 14px 'Nunito Variable', Nunito, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = C.bg;
+      ctx.strokeText(name, px - 4, py - 6);
+      ctx.fillStyle = this.colorOf(o, C);
+      ctx.fillText(name, px - 4, py - 6);
+    }
   }
 
   pointLabel(ctx, C, px, py, text, color) {
