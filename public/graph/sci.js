@@ -214,7 +214,8 @@ export function createScientific(root, opts) {
     const { width: w, height: h } = root.getBoundingClientRect();
     if (!w || !h) return;
     root.classList.toggle("sc-c", w >= 861 && h >= 600 && w > h);
-    root.classList.toggle("sc-tall", w >= 861 && h > w);
+    // pokončna tablica (iPad mini 744, iPad 820, iPad 11 834 …): večje tipke čez vso širino (predlog 10; prej šele od 861)
+    root.classList.toggle("sc-tall", w >= 740 && h > w);
     // pokončno, tablica in telefon (j, 28. 11.): podatki (graf, ničle, perioda …) tudi tu, nad zapisom, če je prostor
     root.classList.toggle("sc-p", w >= 300 && h >= 560 && h > w);
     const pn0 = root.classList.contains("sc-pn");
@@ -1518,10 +1519,24 @@ export function createScientific(root, opts) {
     clearInterval(hold.iv);
     hold.t = hold.iv = 0;
   };
+  // predlog 10: pritisnjena tipka se pogrezne (graph.css .sc-key.down), vidno vsaj 90 ms tudi ob hitrem dotiku
+  const press = { b: null, at: 0, t: 0 };
+  const release = () => {
+    const b = press.b;
+    if (!b) return;
+    press.b = null;
+    clearTimeout(press.t);
+    press.t = setTimeout(() => b.classList.remove("down"), Math.max(0, 90 - (performance.now() - press.at)));
+  };
   root.querySelector(".sc-keys").addEventListener("pointerdown", (e) => {
     const b = e.target.closest(".sc-key");
     if (!b) return;
     e.preventDefault();
+    clearTimeout(press.t);
+    for (const x of root.querySelectorAll(".sc-key.down")) x.classList.remove("down");
+    press.b = b;
+    press.at = performance.now();
+    b.classList.add("down");
     stopHold();
     hold.b = null;
     const step = { "#left": () => move(-1), "#right": () => move(1), "#del": () => del() }[b.dataset.ins];
@@ -1535,8 +1550,15 @@ export function createScientific(root, opts) {
       hold.iv = setInterval(tick, 75);
     }, 450);
   });
-  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) root.querySelector(".sc-keys").addEventListener(ev, stopHold);
-  window.addEventListener("blur", stopHold);
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"])
+    root.querySelector(".sc-keys").addEventListener(ev, () => {
+      stopHold();
+      release();
+    });
+  window.addEventListener("blur", () => {
+    stopHold();
+    release();
+  });
   root.querySelector(".sc-keys").addEventListener("contextmenu", (e) => e.target.closest(".sc-key") && e.preventDefault());
   more.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".sc-mk")) e.preventDefault();
