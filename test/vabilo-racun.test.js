@@ -200,6 +200,36 @@ test("AUDIT-138: nepotrjen račun kodo shrani, porabi se ob potrditvi; aktivacij
   });
 });
 
+test("AUDIT-138: blokiran omejevalnik vabil ne loči obstoječe aktivacijske kode od neobstoječe; meja računa velja", async () => {
+  await withServer(ENV, async ({ store, client, account }) => {
+    store.db.prepare("INSERT INTO promo_codes (code, days, seats, max_uses) VALUES ('SKRIVNA-2026', 30, 2, 5)").run();
+    const call = client();
+    for (let i = 0; i < 10; i++) await call("/api/vabilo", { method: "POST", body: { koda: `gim-narobe-${3000 + i}` } });
+    assert.equal((await call("/api/vabilo", { method: "POST", body: { koda: OTHER } })).status, 429, "IP je blokiran");
+
+    // Nepotrjen račun: enak odgovor za obstoječo in neobstoječo kodo.
+    const nep = await account("nep@primer.si", { verified: false });
+    const a = await promo(nep, "SKRIVNA-2026");
+    const b = await promo(nep, "NIMA-TAKE-2026");
+    assert.equal(a.status, b.status);
+    assert.deepEqual(a.body, b.body);
+
+    // Potrjen račun: vsaka napačna koda šteje v mejo računa (10 / 15 min), potem ni več nobenega preverjanja.
+    const pot = await account("pot@primer.si");
+    const seen = {};
+    for (let i = 0; i < 30; i++) {
+      const r = await promo(pot, `NAROBE-${4000 + i}`);
+      seen[r.status] = (seen[r.status] || 0) + 1;
+    }
+    assert.deepEqual(seen, { 429: 30 });
+    const last = await promo(pot, "SKRIVNA-2026");
+    assert.equal(last.status, 429, "po 10 napačnih kodah tudi obstoječa koda ne gre skozi");
+    assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM promo_redemptions").get()?.n ?? 0, 0);
+    // Kot pred AUDIT-138: potrjen račun pod mejo veljavno aktivacijsko kodo porabi tudi z blokiranega naslova.
+    assert.equal((await promo(await account("nova@primer.si"), "SKRIVNA-2026")).status, 200);
+  });
+});
+
 // ---------- brskalnik: /vabilo za prijavljenega ----------
 const require = createRequire(import.meta.url);
 let chromium = null;

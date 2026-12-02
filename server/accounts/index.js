@@ -2151,12 +2151,9 @@ export function mountAccounts(app, store, opts = {}) {
   // pilot_invite_*). Potrjen in polnoleten račun je član takoj, nepotrjen ob potrditvi, star račun brez datuma rojstva,
   // ko ga vpiše. Član pilota kode ne porabi; račun, ki ga je skrbnik odstranil ali mu je bila koda umaknjena, se s kodo
   // ne vrne. Napačna koda šteje v omejevalnik /api/vabilo (inviteLimiter) in v mejo računa (throttle, spodaj).
-  // Vrne null, če koda ni koda vabila (naprej kot aktivacijska koda).
+  // Vrne null, če koda ni koda vabila (naprej kot aktivacijska koda). Omejevalnik preveri klicatelj (pot promo).
   function joinPilotByCode(req, res, code, key) {
     const p = req.parent;
-    const stop = inviteLimiter.blocked(req.ip);
-    if (stop === "ip") return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut.", tooMany: true });
-    if (stop === "global") return res.status(429).json({ error: "Kode zdaj ne moremo preveriti. Poskusi znova pozneje.", busy: true });
     if (!isInviteCode(code)) {
       inviteLimiter.fail(req.ip);
       return null;
@@ -2189,15 +2186,27 @@ export function mountAccounts(app, store, opts = {}) {
     const code = typeof req.body?.code === "string" ? req.body.code.trim() : "";
     // Koda vabila (8–64 znakov, ni darilna ne veljavna aktivacijska koda; oblike se prekrivajo kot pri signupCodeKind).
     const len = normInvite(code).length;
-    if (len >= MIN_CODE && len <= MAX_CODE && !gifts?.isGift(code) && !promo.exists(code)) {
+    const inviteShaped = len >= MIN_CODE && len <= MAX_CODE && !gifts?.isGift(code);
+    // Omejevalnik vabil se preveri pred promo.exists, sicer bi blokiran IP ločil obstoječo aktivacijsko kodo (gre mimo)
+    // od neobstoječe (429) brez meje računa. Ob blokadi se poti vabila ne preverja; koda gre naprej kot aktivacijska z
+    // enakim odgovorom kot pred AUDIT-138 (veljavna se porabi, napačna šteje v mejo računa), le napaka je 429.
+    const stop = inviteShaped ? inviteLimiter.blocked(req.ip) : null;
+    const stopped = () => {
+      throttle.fail(key);
+      if (stop === "global") return res.status(429).json({ error: "Kode zdaj ne moremo preveriti. Poskusi znova pozneje.", busy: true });
+      return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut.", tooMany: true });
+    };
+    if (inviteShaped && !stop && !promo.exists(code)) {
       const sent = joinPilotByCode(req, res, code, key);
       if (sent) return sent;
     }
-    // Aktivacijska in darilna koda šele po potrditvi e-naslova (#747; prej UNVERIFIED_BLOCKED).
-    if (!req.parent.email_verified_at) return res.status(403).json({ error: "Najprej potrdi e-naslov (povezava je v e-pošti).", verify: true });
+    // Aktivacijska in darilna koda šele po potrditvi e-naslova (#747; prej UNVERIFIED_BLOCKED). Nepotrjen račun ob
+    // blokadi dobi 429 za vsako kodo (obstoječo ali ne), ker je koda lahko koda vabila.
+    if (!req.parent.email_verified_at) return stop ? stopped() : res.status(403).json({ error: "Najprej potrdi e-naslov (povezava je v e-pošti).", verify: true });
     // Darilna koda (DAR-XXXX-XXXX) ima svoja pravila (server/placila/darila.js).
     const r = gifts?.isGift(req.body?.code) ? gifts.redeem(req.parent, req.body?.code) : promo.redeem(req.parent, req.body?.code);
     if (r.error) {
+      if (stop) return stopped();
       throttle.fail(key);
       return res.status(r.exhausted ? 410 : 400).json({ error: r.error });
     }
