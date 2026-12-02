@@ -2,14 +2,32 @@
 // koncem (gumb »Končaj izpit« ali iztek časa). Strežnik ga zapiše pred zaključkom (/contest/finish,
 // finishContestWithAnswer), samo enkrat in samo za nalogo tega izpita; zavrnjen odgovor konca ne ustavi. V brskalniku
 // okno pred koncem pove, da bo natipkani odgovor oddan (public/vadnica.js finishContest).
-import test from "node:test";
+import test, { beforeEach, afterEach, mock } from "node:test";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { openDb } from "../server/db.js";
 import { Progress, CONTEST_END_GRACE_MS } from "../server/progress.js";
 import { createApp } from "../server/app.js";
 import { roundHalfUp, fmt } from "../server/practice/check.js";
 import { maturaDatum } from "../public/goal-data.js";
+
+// Naključje izpita je v vsakem testu enako (AUDIT-136): vrstni red tem (Math.random v shuffle) in semena nalog
+// (crypto.randomInt v generateTask, mockPlan) iz istega semena. S pravim naključjem je redko seme generatorja
+// tek-diofant-ss petkrat vrnilo null in test je padel z »Generator tek-diofant-ss ni ustvaril naloge.« (CI, job 143355328479).
+beforeEach(() => {
+  let x = 0x5eed;
+  const nakljucno = () => {
+    // mulberry32
+    x = (x + 0x6d2b79f5) >>> 0;
+    let z = Math.imul(x ^ (x >>> 15), x | 1);
+    z ^= z + Math.imul(z ^ (z >>> 7), z | 61);
+    return ((z ^ (z >>> 14)) >>> 0) / 2 ** 32;
+  };
+  mock.method(Math, "random", nakljucno);
+  mock.method(crypto, "randomInt", (a, b) => (b === undefined ? Math.floor(nakljucno() * a) : a + Math.floor(nakljucno() * (b - a))));
+});
+afterEach(() => mock.restoreAll());
 
 function correctInput(a) {
   if (a.type === "number") return (a.decimals != null ? fmt(roundHalfUp(a.value, a.decimals), a.decimals) : fmt(a.value)) + (a.unit ? " " + a.unit : "");

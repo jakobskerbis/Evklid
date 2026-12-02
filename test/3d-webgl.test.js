@@ -76,9 +76,21 @@ test("scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet
     await p.waitForSelector(".k3-izguba", { timeout: 10000 });
     assert.match(await p.textContent(".k3-izguba"), /grafični pomnilnik[\s\S]*Znova naloži/);
     const med = await posnetek();
-    await p.evaluate(() => window.__izguba.restoreContext());
-    await p.waitForSelector(".k3-izguba", { state: "detached", timeout: 10000 });
+    // Kartica mora izginiti ob obnovi: preverimo v lastnem poslušalcu (za poslušalcem scena.js), ne z waitForSelector.
+    // Po obnovi swiftshader na procesorju znova naredi PMREM in nariše prizor; glavna nit je takrat zasedena več sekund
+    // (lokalno pod obremenitvijo 7–9 s, s počasnejšim procesorjem 10–11 s), zato waitForSelector z rokom 10 s ni dobil
+    // odgovora, čeprav je bila kartica že odstranjena (AUDIT-151).
+    const odstranjena = await p.evaluate(
+      () =>
+        new Promise((ok) => {
+          document.querySelector("canvas.k3-platno").addEventListener("webglcontextrestored", () => ok(!document.querySelector(".k3-izguba")), { once: true });
+          setTimeout(() => ok(null), 60000); // brez dogodka »webglcontextrestored«
+          window.__izguba.restoreContext();
+        }),
+    );
+    assert.equal(odstranjena, true, "ob obnovi konteksta kartica »Znova naloži« izgine");
     const po = await ustaljen();
+    assert.equal(await p.locator(".k3-izguba").count(), 0, "kartica se po obnovi ne vrne");
     const dMed = await razlika(prej, med);
     const dPo = await razlika(prej, po);
     assert.ok(dMed > 4, `med izgubo bi moral biti oder prazen (razlika ${dMed.toFixed(2)})`);
