@@ -129,7 +129,11 @@
   body.tk-open #composer button.send span { display: none; }
   body.tk-open #composer button.send { padding: 6px 10px; }
 }
+/* Ležeč telefon: pasici (testna različica, preizkusni način) v eni vrstici kot na telefonu pokončno. Z dolgim besedilom
+   sta skupaj vzeli do 130 px od 390 px višine (uvod je imel le 201 px prostora). Polno besedilo ostane za »Kaj še ne deluje«. */
 @media (orientation: landscape) and (max-height: 500px) {
+  :is(#mock-banner, #test-notice) { padding: 2px 12px; } /* ne #offline-banner: kartica v pogledu ima svoj odmik (ui.css) */
+  .banner .long { display: none; }
   #view-chat .chat > .bug-box { flex: none; max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; grid-template-columns: minmax(0, 1fr) auto; }
   /* Gumba Pošlji in Prekliči desno ob polju (ne pod njim), da je obrazec na 360 px visokem zaslonu viden cel. */
   #view-chat .chat > .bug-box > :is(p, .rep-err) { grid-column: 1 / -1; }
