@@ -20,7 +20,7 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 ## Skupno (ureja koordinator B)
 
-**Posodobljeno:** 2. 12. 2026 ob 00.20 UTC (`main` `81c80c91f`, register `4c43634a9`).
+**Posodobljeno:** 2. 12. 2026, 06.15 UTC (koordinator B)
 
 ### Odprte P1 (14), po ID
 
@@ -28,7 +28,7 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 - popravek združen, čaka ponovni pregled: 117 (#1260), 118 (#1277), 134 (#1272);
 - v izvedbi: 107 (#1243, UI in UX), 136 (poskusni izpit; veja `claude/b-izpit-pola`, potrdi);
 - odobreno, brez PR: 135 (račun, novo geslo pred potrditvijo);
-- novo: 127, 128, 129 (skener; lastnik nit A »Naredi skener zanesljiv«, 1. 12. koordinator B; glej »Čaka j«).
+- novo: 127, 128, 129 (skener; j 2. 12.: ob vrnitvi profila A nit A »Naredi skener zanesljiv«, do takrat koordinator B).
 
 P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; 8 novih je prišlo pozneje. Dokument posodobi koordinator B.
 
@@ -52,7 +52,7 @@ P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; 8 novi
 
 ## Profil B (ureja koordinator B)
 
-**Posodobljeno:** 2. 12. 2026 ob 00.20 UTC.
+**Posodobljeno:** 2. 12. 2026, 06.15 UTC (koordinator B)
 
 ### Najave
 
@@ -90,18 +90,20 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 - evklid.app, Render in poročilo K-13 od tu niso vidni (403); ročni koraki j v `docs/pilot-pripravljenost.md` §4.
 - #1271 čaka #1243.
 
+### Odločeno (j, kartica 2. 12.)
+
+- Lastništvo: kalkulator ostane pri seji »Kalkulator (profil B)«; skener se ob vrnitvi profila A vrne k niti A »Naredi skener zanesljiv«, B preda AUDIT-127–133.
+- #1288 (plošča) združen; obvestilo na #539 (issuecomment-7336716336), uvod #539 zamenjan s kazalcem na ploščo.
+- Združitve v vrsti: #1289–#1293 (B), #1283, #1282, #1284–#1287, #1280 (UI/UX, j že odločil na njeni kartici).
+
 ### Čaka j
 
-1. Kartica »Lastništvo in koordinacija«:
-   - kdo vodi skener po vrnitvi profila A (AUDIT-127–129);
-   - kalkulator trajno pri B, objava v #539 za profil A;
-   - en koordinator na profil za ta živi del;
-   - telo #539 zamenjati s kazalcem na ploščo (objava);
-   - ali kalkulator za čisto pospešitev z enakimi izidi na referenčnih naborih še potrebuje kartico (CLAUDE.md jo zahteva);
-   - predlogi niti: en odprt PR na poziv; enaki izidi na naborih kot merilo »nespremenjenega vedenja«; meritev v opisu PR.
-2. Združitve: #1243, #1271, #1282–#1287 (kartice niti UI in UX).
-3. Ročni koraki pilota (`docs/pilot-pripravljenost.md` §4), najprej 1 in 14; za Zvezek `EVKLID_ZVEZEK_EMAILS`.
-4. Lastniki brez dodelitve: ponovitev meritve naprav, rdeča Nočna matrika, PDF učbenika (ročni korak 16).
+1. Ali kalkulator za čisto pospešitev z enakimi izidi na referenčnih naborih še potrebuje kartico (CLAUDE.md jo zahteva).
+2. Predlogi niti: en odprt PR na poziv; enaki izidi na naborih kot merilo »nespremenjenega vedenja«; meritev v opisu PR.
+3. PR #1294 (tekmi v odjemalcu, odjava in glava klepeta): pregledi soglasje.
+4. #1271 (register UX, dokumentacija).
+5. Ročni koraki pilota (`docs/pilot-pripravljenost.md` §4), najprej 1 in 14; za Zvezek `EVKLID_ZVEZEK_EMAILS` po #1280.
+6. Lastniki brez dodelitve: ponovitev meritve naprav, rdeča Nočna matrika, PDF učbenika (ročni korak 16).
 
 ---
 
