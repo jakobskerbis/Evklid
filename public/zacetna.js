@@ -235,7 +235,7 @@ export function xpCardHtml(t, { p, done, scan, games, goalDate = "" }) {
     <div class="xp-stats">${xpStatsHtml(t, p.xp)}</div>`;
 }
 
-// Kartica »Preizkus znanja« na vrhu Učne poti (#pilot-card, app.js pilotCard) za člana pilota, dokler prvi preizkus
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, app.js pilotCard) za člana pilota, dokler prvi preizkus
 // znanja ni oddan (j, 1. 12. 2026; UX-118, UX-144): zakaj je prvi korak in en glavni gumb. Trening pod njo ostane
 // dosegljiv, njegov gumb je tedaj obrobljen (feedback.css). q: { i: odgovorjenih, n: nalog } pri začetem preizkusu,
 // sicer {} (»Začni preizkus«). Strežnik je ne izriše (stanja pilota v začetnih podatkih ni).

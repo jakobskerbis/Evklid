@@ -76,7 +76,7 @@ const mirno = (p) =>
 
 const kartica = (p) =>
   p.evaluate(() => {
-    const el = document.querySelector("#pilot-card");
+    const el = document.querySelector("#pot-preizkus");
     const hero = document.querySelector("#xp-card .hero button.primary");
     return { vidna: !!el && !el.hidden && el.getClientRects().length > 0, gumb: el?.querySelector("[data-pn-pot]")?.textContent.trim() || "", treningPoln: !!hero && getComputedStyle(hero).backgroundColor !== "rgba(0, 0, 0, 0)" };
   });
@@ -126,7 +126,7 @@ test("390 × 844: dotik ob listu in Nazaj obvestila ne zapreta za vedno; kartica
     let k = await kartica(p);
     assert.deepEqual(k, { vidna: true, gumb: "Začni preizkus", treningPoln: false }, "kartica na Učni poti, trening z obrobljenim gumbom");
     // Kartica je nad treningom (Danes).
-    assert.ok(await p.evaluate(() => document.querySelector("#pilot-card").getBoundingClientRect().bottom <= document.querySelector("#xp-card").getBoundingClientRect().top), "kartica je nad treningom");
+    assert.ok(await p.evaluate(() => document.querySelector("#pot-preizkus").getBoundingClientRect().bottom <= document.querySelector("#xp-card").getBoundingClientRect().top), "kartica je nad treningom");
 
     // Osvežitev: kartica je takoj tu, obvestilo pride spet.
     await odpri(p, true);
@@ -145,7 +145,7 @@ test("390 × 844: dotik ob listu in Nazaj obvestila ne zapreta za vedno; kartica
     assert.equal((await kartica(p)).vidna, true);
 
     // »Začni preizkus« na kartici: zaslon pilota, kartica preizkusa pod glavo.
-    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator("#pot-preizkus [data-pn-pot]").tap();
     await navodiloVidno(p, "kartica na Učni poti");
     // »←« in Nazaj vodita nazaj na Učno pot (od tam je član prišel), ne v Jaz.
     assert.equal((await p.locator("#view-pilot .me-back").textContent()).trim(), "Učna pot", "»←« nosi ime Učne poti");
@@ -230,7 +230,7 @@ test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez z
     const box = await p.locator("#pilot-notice .is-box").boundingBox();
     await p.touchscreen.tap(195, Math.round(box.y / 2));
     await p.waitForFunction(() => !document.querySelector("dialog#pilot-notice[open]"));
-    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator("#pot-preizkus [data-pn-pot]").tap();
     await p.locator('#pn-quiz [data-pn="quiz-start"]').tap();
     for (let i = 1; i <= 2; i++) {
       await naloga(i);
@@ -247,7 +247,7 @@ test("390 × 844: obvestilo, zaprto le za zdaj, se po osvežitvi ne odpre čez z
 
     // Osvežitev in takoj »Nadaljuj« na kartici, vpis v polje: obvestilo se ne odpre čez nalogo.
     await odpri(p, true);
-    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator("#pot-preizkus [data-pn-pot]").tap();
     await naloga(3);
     await p.locator("#pn-quiz-in").tap();
     await p.keyboard.type("12");
@@ -278,7 +278,7 @@ test("390 × 844: osvežitev sredi preizkusa → »Nadaljuj preizkus · 3 od 12�
     for (let i = 0; i < 20 && !seen.length; i++) await p.waitForTimeout(100);
     assert.equal(seen.length, 1, "»Pozneje« zapiše »videno«");
 
-    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator("#pot-preizkus [data-pn-pot]").tap();
     await p.waitForSelector('#pn-quiz [data-pn="quiz-start"]');
     await p.locator('#pn-quiz [data-pn="quiz-start"]').tap();
     for (let i = 1; i <= 2; i++) {
@@ -291,7 +291,7 @@ test("390 × 844: osvežitev sredi preizkusa → »Nadaljuj preizkus · 3 od 12�
     await odpri(p, true);
     const k = await kartica(p);
     assert.deepEqual(k, { vidna: true, gumb: "Nadaljuj preizkus · 3 od 12", treningPoln: false });
-    await p.locator("#pilot-card [data-pn-pot]").tap();
+    await p.locator("#pot-preizkus [data-pn-pot]").tap();
     await naloga(3);
     await mirno(p);
     assert.ok(await p.evaluate(() => document.querySelector("#pn-quiz").getBoundingClientRect().top >= document.querySelector("#view-pilot").getBoundingClientRect().top), "kartica preizkusa je pod glavo");

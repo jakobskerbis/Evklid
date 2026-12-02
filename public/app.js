@@ -252,11 +252,13 @@ const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
-// Kartica »Preizkus znanja« na vrhu Učne poti (#pilot-card, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
 // UX-118): dokler prvi preizkus ni oddan. Trening ostane dosegljiv, a z obrobljenim gumbom (#view-path.pilot-prvi,
 // feedback.css). Stanje pilota pride šele po prvem izrisu (pilot-naloge.js loadPilot → pilotCard(q)); do takrat velja
 // zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
 // kartica ob odprtju ne skoči in ne utripne pod posnetkom zadnjega zaslona. q: { i, n } (začet), {} (ni začet) ali null.
+// Id ni #pilot-card: tega ima skrbnikova kartica merjenja v Računu (racun.js), ki je v DOM pred Učno potjo; pilotCard bi
+// jo izpraznil in skril (#pilot-out, test/pilot-tabele.test.js).
 const PILOT_KARTICA = "evklid.offline.pilot";
 let pilotQ = null;
 try {
@@ -271,13 +273,13 @@ function pilotCard(q) {
     else localStorageRemove(PILOT_KARTICA);
   }
   const on = !!pilotQ && sid != null && pilotQ.s === sid;
-  const el = $("#pilot-card");
+  const el = $("#pot-preizkus");
   if (!el) return;
   el.hidden = !on;
   el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
   $("#view-path").classList.toggle("pilot-prvi", on);
 }
-document.getElementById("pilot-card")?.addEventListener("click", (e) => {
+document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
   if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
 });
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
