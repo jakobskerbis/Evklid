@@ -1075,7 +1075,7 @@ export default {
   "gc.fixClose": "Manjka zaklepaj »)«.",
   "gc.fixExtra": "Zaklepaj »)« je odveč.",
   "gc.fixName": "Ne poznam »{bad}«. Morda »{good}«?",
-  "gc.fixPow": "Potenco zapiši z ^, npr. x^2.",
+  "gc.fixPow": "Potenco zapiši s strešico ^ namesto **.",
   "gc.fixEq": "Enačaj zapiši samo enkrat: =.",
   "gc.errTrail": "Za »{op}« nekaj manjka.",
   "gc.min": "Najmanj",

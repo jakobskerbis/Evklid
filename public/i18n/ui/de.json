@@ -947,7 +947,7 @@
   "gc.fixClose": "Es fehlt eine schließende Klammer „)“.",
   "gc.fixExtra": "Die Klammer „)“ ist zu viel.",
   "gc.fixName": "„{bad}“ kenne ich nicht. Vielleicht „{good}“?",
-  "gc.fixPow": "Schreibe Potenzen mit ^, z. B. x^2.",
+  "gc.fixPow": "Schreibe Potenzen mit ^ statt **.",
   "gc.fixEq": "Schreibe das Gleichheitszeichen nur einmal: =.",
   "gc.errTrail": "Nach „{op}“ fehlt noch etwas.",
   "gc.min": "Min",

@@ -947,7 +947,7 @@
   "gc.fixClose": "Hiányzik egy záró zárójel: „)”.",
   "gc.fixExtra": "A „)” zárójel fölösleges.",
   "gc.fixName": "Nem ismerem: „{bad}”. Talán: „{good}”?",
-  "gc.fixPow": "A hatványt ^ jellel írd, pl. x^2.",
+  "gc.fixPow": "A hatványt ^ jellel írd, ne **-gal.",
   "gc.fixEq": "Az egyenlőségjelet csak egyszer írd: =.",
   "gc.errTrail": "A(z) „{op}” után még hiányzik valami.",
   "gc.min": "Min.",

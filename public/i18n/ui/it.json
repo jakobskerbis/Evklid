@@ -947,7 +947,7 @@
   "gc.fixClose": "Manca una parentesi chiusa »)».",
   "gc.fixExtra": "La parentesi »)» è di troppo.",
   "gc.fixName": "Non conosco »{bad}». Forse »{good}»?",
-  "gc.fixPow": "Scrivi le potenze con ^, ad es. x^2.",
+  "gc.fixPow": "Scrivi le potenze con ^ invece di **.",
   "gc.fixEq": "Scrivi il segno di uguale una sola volta: =.",
   "gc.errTrail": "Dopo »{op}» manca qualcosa.",
   "gc.min": "Min",

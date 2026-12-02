@@ -953,7 +953,7 @@
   "gc.fixClose": "Nedostaje zatvorena zagrada »)«.",
   "gc.fixExtra": "Zagrada »)« je suvišna.",
   "gc.fixName": "Ne poznam »{bad}«. Možda »{good}«?",
-  "gc.fixPow": "Potenciju zapiši s ^, npr. x^2.",
+  "gc.fixPow": "Potenciju zapiši s ^ umjesto **.",
   "gc.fixEq": "Znak jednakosti zapiši samo jednom: =.",
   "gc.errTrail": "Nakon »{op}« nešto nedostaje.",
   "gc.min": "Najmanje",
