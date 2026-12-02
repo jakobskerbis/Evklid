@@ -109,7 +109,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 
 ## Profil A (ureja koordinator A)
 
-**Posodobljeno:** 2. 12. 2026, 12.20 UTC (koordinator A, nit »Prevzemi delo profila B«)
+**Posodobljeno:** 2. 12. 2026, 13.25 UTC (koordinator A, nit »Prevzemi delo profila B«)
 
 ### Prevzem profila B (j, 2. 12. 2026 12.47: »Poišči vse sam, B-ju je zmanjkalo limita«)
 
@@ -126,14 +126,9 @@ Profil B ne dela več; vse njegovo delo prevzame profil A. Lastništvo po nitih 
 
 Ne nadaljuje se: veja `claude/b-instruktor-vrnitev` (vnaprej pripravljena vrnitev #1263; meritev: nič se ne vrne), veje `claude/b-pv-09-dolg-a…d` (Lean, zamrznjeno), #1148 (NE ZDRUŽI brez j).
 
-### Odprti PR, ki jih vodi koordinator A
+### PR profila B, ki jih je vodil koordinator A
 
-| PR | Odločitev j | Stanje |
-|---|---|---|
-| #1299–#1303 | B1a (samo testi, j 2. 12.) | posodobljeni z main, CI teče; neodvisni pregled teče |
-| #1304 (AUDIT-154) | kartica (matematična sodba) | posodobljen z main; 2 pregleda soglasje |
-| #1295, #1296 | kartica (UI) | posodobljena z main; 1 pregled |
-| #1271 | kartica (dokumentacija) | posodobljen z main |
+Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #1295, #1271 (kartica j »Združi vse štiri«).
 
 ### Osnutki profila A
 
