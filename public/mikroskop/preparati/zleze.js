@@ -436,10 +436,10 @@ Vor vorKrog(vec2 x, float N, float jit) {
 T stromaOkoli(vec2 p, vec2 C, float Rf, float d0, float seme, float px) {
   vec2 q = p - C;
   float r = length(q);
-  float N = max(3.0, floor(6.2832 * (Rf + 0.5 * d0) / 20.0 + 0.5));
-  float th = mod(atan(q.y, q.x) + seme, 6.2832);
-  Vor v = vorKrog(vec2(th / 6.2832 * N, (r - Rf) / 4.0), N, 0.9);
-  float thc = v.c.x / N * 6.2832 - seme;
+  float N = max(3.0, floor(6.2831853 * (Rf + 0.5 * d0) / 20.0 + 0.5));
+  float th = mod(atan(q.y, q.x) + seme, 6.2831853);
+  Vor v = vorKrog(vec2(th / 6.2831853 * N, (r - Rf) / 4.0), N, 0.9);
+  float thc = v.c.x / N * 6.2831853 - seme;
   float yc = v.c.y * 4.0;                       // odmik središča celice od roba folikla (µm)
   vec2 rs = vec2(cos(thc), sin(thc));
   vec2 cc = C + (Rf + yc) * rs;
@@ -504,14 +504,21 @@ T tkivo(vec2 p, float px) {
   vec4 h = h42(v.id + 97.0 * P.id);
   // jedro le, če je sredina celice dovolj daleč od meje snopa (sicer bi ga meja odrezala v klin) in od pasu okoli folikla
   float jk0 = step(h.y, 0.95) * step(2.0, P.rob - dot(v.c - p, P.nb));
+  // Jedro (dolgo 2·(L + 1,5) vzdolž osi celice) mora biti celo zunaj pasu: razdalja središča celice do pasu mora
+  // preseči polovico jedra v smeri proti pasu.
+  vec2 os = vec2(cos(kot), -sin(kot));
+  float L = 4.0 + 1.5 * h.x;
+  vec2 cb = vec2(-300.0, 250.0);
   float pas = fr - 520.0;                                    // zunanji rob teke velikega folikla
-  jk0 *= step(2.5, length(v.c - vec2(-300.0, 250.0)) - 520.0);
+  vec2 nb = normalize(v.c - cb);
+  jk0 *= step(abs(dot(os, nb)) * (L + 1.5) + 2.0, length(v.c - cb) - 520.0);
   if (f.x < 1e2) {
     float Rf = length(p - f.yz) - f.x;
     float d0 = 6.0 + 0.3 * Rf;
     pas = min(pas, f.x - d0);
-    jk0 *= step(2.5, length(v.c - f.yz) - Rf - d0);
+    vec2 nf = normalize(v.c - f.yz);
+    jk0 *= step(abs(dot(os, nf)) * (L + 1.5) + 2.0, length(v.c - f.yz) - Rf - d0);
   }
-  return vretenasta(p, v.c, vec2(cos(kot), -sin(kot)), v.id + 97.0 * P.id, min(min(v.rob, P.rob), pas), h, jk0, px);
+  return vretenasta(p, v.c, os, v.id + 97.0 * P.id, min(min(v.rob, P.rob), pas), h, jk0, px);
 }`,
 };
