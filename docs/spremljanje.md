@@ -34,6 +34,7 @@ Tri poti, neodvisne ena od druge:
 | Vse e-pošte zgornjih treh vrstic skupaj (`server/zdravje.js`) | – | največ 12 pošiljk na dan (prejemnik × e-mail), od tega opomniki (isti izpad AI, disk ali zagon v 24 h) največ 8, da prvi e-mail nove okvare vedno pride; da ne porabijo kvote Resend za potrditve in gesla učencev. Čez mejo samo vrstica v dnevniku, e-mail pa ni zapisan kot poslan: poskusi se ob naslednji napaki |
 | Inštruktor v preizkusnem načinu (`mock: true`) | da, dokler traja | – (v produkciji se strežnik brez `ANTHROPIC_API_KEY` ne zažene, razen z izrecnim `EVKLID_MOCK=1`) |
 | Varnostni pregled sporočil z AI ne teče ali je v zadnji uri vsaj eno sporočilo ostalo nepregledano (`varnostniPregled`) | da, dokler traja (nepregledano: prvo uro) | – (koda `varnost` v `/healthz/alarm`) |
+| Bliža se konec pilota (`pilot`: v pilotu je vsaj en član in do zadnjega dne `EVKLID_PILOT_DO` je 14 dni ali manj) | da, a samo 7, 3 in 1 dan prej ter zadnji dan, in tisti dan samo ob zagonu po urniku (v praksi 3 na dan) ali ročnem zagonu; pregled po teku delovnega toka Render in druge dni od 14 dni prej samo vrstica »Opozorilo« v dnevniku Straže | – (namenoma tudi brez kode v `/healthz/alarm`; »Konec pilota« spodaj) |
 | PDF učbenika se ne prenese; kopija v R2 ni nastavljena | samo vrstica »Opozorilo« v dnevniku Straže | – |
 
 Stanja, ki trajajo ves dan (strošek AI nad mejo, neuspel preizkus kopije, e-pošta), Stražo podrejo samo eno uro po
@@ -99,6 +100,95 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - Ko `nepregledano` raste: v Anthropic Console preveri dobroimetje in omejitve ključa. Ko zmanjka dobroimetja za
   inštruktorja, strežnik pošlje e-pošto (`ai.deluje: false`, zgoraj).
 
+## Popravek po ugotovitvi kode: števec izidov
+
+- Ko koda v odgovoru inštruktorja najde napako, strežnik pokliče model popravka (`server/live-check.js`
+  `correction`). Za vsako tako ugotovitev kode se zapiše natanko en izid (`server/racun.js` `noteFixOutcome`; kv
+  `racun_statistika`, polje `popravki` dneva; dan po UTC, zadnjih 60 dni). Samo števila po dnevu, stopnji (`OS`, `SS`,
+  `FAKS`) in vrsti ugotovitve, nič o učencih ali vsebini. Štetje odgovora učencu ne spremeni. Šteje od objave te
+  spremembe (december 2026); starejši dnevi polja `popravki` nimajo.
+- **Kje to vidiš (samo skrbnik):** prijavljen odpri https://evklid.app/api/admin/racun-statistika?days=30 (`days` od 1
+  do 60, privzeto 30; brez računov samo na računalniku s strežnikom, sicer 403). Odgovor ima oba števca,
+  `racun_statistika` in `pregledi_preskoceni` (`docs/stroski-ai.md`), vsakega z `dnevi` (po datumih) in `vsota`
+  (seštevek obdobja). `neberljivo` mora biti `[]`: če je v njem ime števca, je zapis v bazi pokvarjen in ničle niso
+  meritev.
+- **Vrsta ugotovitve** (`popravki` → stopnja → vrsta → izid):
+  - `trdna`: koda ima dokaz in dejstvo za opombo (napačen račun kot rezultat, odvod, gol rezultat, vrednost neznanke).
+  - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni. Sem sodijo računsko dokazane napake,
+    ki niso podane kot rezultat (napačen račun ali vrednost v vmesnem koraku, npr. »$7 \cdot 8 = 54$. Zdaj prištej še
+    $2$.«), napačna trditev iz bloka RACUN, vrstica z uro, ostankom, zgledom ali enoto in spremenjena naloga, pa tudi
+    ugotovitve hevrističnih preverb (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako (prava vrednost je
+    drugje v odgovoru, zaokrožen rezultat besedilne naloge, npr. »$25 : 6 = 5$ avtobusov«, pretvorba enot, npr.
+    »$3 \cdot 500 = 1{,}5$ kg«, odgovor z »namesto«).
+  - `blaga`: napačen račun v pogojni vrstici (»če«, »ali«, »bi«, »if« ali »?«; lahko je namerno naveden kot primer
+    napake).
+- **Izid:**
+  - `popravljeno`: model je vrnil popravek, učenec ga vidi.
+  - `zavrnjeno_ok`: model popravka je odgovoril brez popravka, praviloma z »OK« (po njegovem napake ni). Pri `trdna` in
+    `trdna_brez_dejstva` učenec takrat ne dobi ne popravka ne opombe kode (če je v istem odgovoru še blaga ugotovitev,
+    dobi blago opombo kot pri `blaga`). Pri `blaga` dobi blago opombo, razen kadar jo koda izpusti (npr. prava vrednost
+    je že v odgovoru ali gre za uro, ostanke ali drug številski sistem). **Za odločitev, ali naj učenec ob »OK« vseeno
+    dobi opombo, je merilo `trdna` → `zavrnjeno_ok`:** to so primeri, kjer bi bila opomba kode mogoča. Dokaz kode model
+    z »OK« zavrne tudi v `trdna_brez_dejstva` → `zavrnjeno_ok` (vmesni račun, blok RACUN), kjer pa so zraven hevristike
+    (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako; tam je »OK« pogosto upravičen. Vsota obeh vrstic
+    zato pove, kolikokrat je model z »OK« zavrnil ugotovitev kode, ne kolikokrat je povozil dokaz. Sem štejejo tudi
+    redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev modela, odgovor brez naslova »Popravek:«, daljši
+    od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
+  - `brez_popravka_meja`: klica ni bilo, ker učenec pod mejo AI nima več prostora.
+  - `napaka_klica`: klic popravka je padel.
+  - `prekinjeno`: učenec je zahtevo prekinil (zaprl aplikacijo), preden je model popravka odgovoril. Če je model
+    odgovoril kljub prekinitvi, šteje njegov odgovor (`popravljeno` ali `zavrnjeno_ok`).
+- **Delež zavrnitev:** `zavrnjeno_ok / (popravljeno + zavrnjeno_ok)` iz `vsota`, posebej pri `trdna` in pri
+  `trdna_brez_dejstva`.
+- **Ne šteje se:** ugotovitev modela za pregled (ni ugotovitev kode; blaga ugotovitev kode ob njej svojega popravka ne
+  dobi), odgovor brez ugotovitve in preizkusni način brez ključa AI (popravka ne poskusi).
+- **Zveza s `pregledi_preskoceni`:** vzrok `meja-popravek` tam šteje trdne ugotovitve, ki so namesto popravka dobile
+  opombo kode, in meje ne loči od napake klica. Od prvega celega dneva po objavi (na dan objave `meja-popravek` šteje
+  tudi dogodke pred njo) in dokler je `neberljivo` prazen velja `meja-popravek` = `trdna.brez_popravka_meja` +
+  `trdna.napaka_klica`.
+
+## Konec pilota
+
+- **Kaj se zgodi:** zadnji dan pilota je `EVKLID_PILOT_DO` (`render.yaml`; brez nastavitve velja `PILOT_DO_DEFAULT` v
+  `server/accounts/pilot-meja.js`; oba 31. 1. 2027, j 1. 12. 2026). Ob polnoči po slovenskem času na koncu tega dne
+  člani pilota preidejo na svoj običajni paket, registracija s kodo vabila vrne »ended«, strežnik pa ob naslednjem
+  zagonu ali najpozneje v 30 min **nepovratno izbriše** porabljene kode vabil in kode na računih (`purgePilotKv`,
+  `server/accounts/index.js`). Če datum podaljšaš šele po tem, se članstvo iz kod vabil ne vrne (vrne se samo
+  naslovom iz `EVKLID_PILOT_EMAILS`).
+- **Kje to vidiš:** https://evklid.app/healthz/stanje → `pilot`: `do` (zadnji dan, ki ga strežnik res upošteva),
+  `dniDoKonca` (koledarski dnevi po slovenskem času do zadnjega dne; zadnji dan 0, po koncu negativno) in `clani`
+  (ali je v pilotu vsaj en račun). Javno je samo to: brez števila članov in brez naslovov.
+- **Straža** (`scripts/straza.mjs`, samo kadar je `clani: true`): 7, 3 in 1 dan pred zadnjim dnem ter zadnji dan je
+  to **napaka** (delovni tok pade, GitHub pošlje e-pošto), druge dni od 14 dni prej samo vrstica »Opozorilo« v
+  dnevniku zagona. Napaka namenoma ni vsak dan: Straža, ki bi bila rdeča teden dni zapored, bi te navadila na rdečo
+  in skrila druge napake. Po koncu pilota ne javi ničesar več. Če pilota ne podaljšaš, ni treba narediti nič.
+- **Koliko e-pošt:** na dan napake Straža pade samo ob zagonu po urniku (GitHub ga v praksi zažene 3-krat na dan,
+  izmerjeno 25.–30. 11. 2026) in ob ročnem zagonu, torej prideta približno 3 e-pošte na tak dan. Pregled po teku
+  delovnega toka Render konec pilota samo izpiše kot »Opozorilo«: Render teče ob vsaki združitvi, po koncu testov in
+  vsako uro, Straža pa po vsakem takem teku (3–195 zagonov na dan, izmerjeno 25.–30. 11. 2026), zato bi sicer tisti
+  dan prišlo toliko e-pošt, rdeč pregled po objavi pa ne bi več povedal, ali je objava kaj pokvarila. Če GitHub tisti
+  dan urnika ne zažene, e-pošte ni (vrstica »Opozorilo« v dnevniku ostane); zato so dnevi napake štirje.
+- **UptimeRobot (`/healthz/alarm`) konca pilota ne javi** in kode zanj ni (`server/zdravje.js` `razlogiAlarma`):
+  UptimeRobot pošlje e-pošto samo ob spremembi stanja (»Down«, »Up«), zato bi alarm, ki traja več dni, skril pravi
+  izpad v tem času. Tudi strežnik sam za konec pilota ne pošlje e-pošte.
+- **Podaljšanje:**
+  1. PR, ki v `render.yaml` spremeni `EVKLID_PILOT_DO` (in `PILOT_DO_DEFAULT`, da privzeti datum ne zaostane;
+     `test/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom). Datum sme biti največ eno leto
+     naprej.
+  2. Podaljšanje velja šele, ko `pilot.do` na zgornjem naslovu pokaže novi datum, in to mora biti pred polnočjo na
+     koncu zadnjega dne. Vrednost iz `render.yaml` na strežnik prenese sinhronizacija Blueprinta v Renderju
+     (`docs/objava.md`), ne objava kode; lahko takoj znova zažene strežnik (~1 minuta izpada). `pilot.do` zato preveri
+     nekaj minut po združitvi, ne šele po nočni objavi.
+  3. Če `pilot.do` še kaže stari datum: Render → Blueprints → evklid → **Manual Sync**, ali isti datum vpiši ročno v
+     Render → evklid → Environment → `EVKLID_PILOT_DO` (Save and deploy). Datum v `render.yaml` naj bo enak, sicer ga
+     naslednja sinhronizacija lahko prepiše nazaj.
+  4. Ne odlašaj na zadnji dan. Med pilotom se koda objavlja samo ponoči med 3. in 5. uro (`docs/posodobitve.md`),
+     kode vabil pa se izbrišejo že ob polnoči: kar zadnji dan čaka na nočno objavo, pride po izbrisu. Zadnji dan in
+     dan prej zato ne čakaj na noč, ampak takoj naredi 2. in 3. korak. `PILOT_DO_DEFAULT` pride na strežnik s kodo
+     (ponoči; z `[nujno]` na začetku naslova PR ali z ročnim zagonom delovnega toka Render takoj po zelenih testih),
+     velja pa samo, kadar `EVKLID_PILOT_DO` na strežniku ni nastavljen: nastavljena vrednost ima prednost, zato sama
+     objava kode pilota ne podaljša.
+
 ## Kaj narediš ročno (enkrat)
 
 1. **Nastavitve e-pošte GitHuba.** GitHub → Settings → Notifications → System → Actions: »Email« vklopljen in
@@ -118,7 +208,8 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
    odgovori), `ai` (inštruktor ne dela), `posta` (Resend ne sprejema), `kopije` (dnevna kopija, kopija v R2 ali nočni
    preizkus), `disk`, `pomnilnik`, `zagon` (nepričakovan ponovni zagon v zadnji uri), `varnost` (varnostni pregled
    sporočil ne teče ali je v zadnji uri ostalo sporočilo nepregledano; »Varnostni pregled sporočil« zgoraj). Podrobnosti so v
-   `/healthz/stanje`. Tudi drugi monitor ob vsaki objavi javi »Down« in v nekaj minutah »Up« (ponovni zagon). Po
+   `/healthz/stanje`. Bližnji konec pilota ni med kodami (»Konec pilota« zgoraj). Tudi drugi monitor ob vsaki objavi
+   javi »Down« in v nekaj minutah »Up« (ponovni zagon). Po
    nepričakovanem ponovnem zagonu ostane namenoma eno uro na 503 `zagon`: to ni nov izpad, e-mail o zagonu je že
    prišel. `posta` velja pri prehodni napaki Resenda (omrežje, 429, 5xx) eno uro, pri napačnem ključu (401, 403) do
    prvega uspešnega e-maila.
