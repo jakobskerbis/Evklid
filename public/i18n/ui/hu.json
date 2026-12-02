@@ -1037,6 +1037,7 @@
   "gc.arrows": "Nyilak a tengelyeken",
   "gc.square": "Azonos lépték mindkét tengelyen",
   "gc.asym": "Aszimptoták",
+  "gc.curveLabels": "Görbék neve",
   "gc.piX": "x tengely π lépésekben",
   "gc.angles": "Szögek",
   "gc.rad": "Radián",

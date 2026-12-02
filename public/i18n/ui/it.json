@@ -1037,6 +1037,7 @@
   "gc.arrows": "Frecce sugli assi",
   "gc.square": "Stessa scala su entrambi gli assi",
   "gc.asym": "Asintoti",
+  "gc.curveLabels": "Nomi delle curve",
   "gc.piX": "Asse x a passi di π",
   "gc.angles": "Angoli",
   "gc.rad": "Radianti",

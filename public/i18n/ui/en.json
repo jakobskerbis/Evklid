@@ -1037,6 +1037,7 @@
   "gc.arrows": "Arrows on axes",
   "gc.square": "Same scale on both axes",
   "gc.asym": "Asymptotes",
+  "gc.curveLabels": "Curve names",
   "gc.piX": "x-axis in steps of π",
   "gc.angles": "Angles",
   "gc.rad": "Radians",
