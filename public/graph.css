@@ -98,8 +98,10 @@
 .gc-main { min-width: 0; padding: 6px 4px 6px 10px; }
 .gc-math {
   min-height: 44px; display: flex; align-items: center; font-size: 1.12rem; overflow-x: auto; overflow-y: hidden;
-  cursor: text; scrollbar-width: thin; padding: 2px 0;
+  cursor: text; padding: 2px 0;
 }
+/* drsnik po skupnem pravilu v style.css (brez mini puščic): scrollbar-width bi v Chromiumu na Windows
+   prednost dal sistemskemu drsniku s puščicami (AUDIT-070) */
 .gc-input {
   width: 100%; min-height: 44px; border: 0; background: transparent; outline: none; padding: 6px 2px;
   font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--text);
@@ -468,6 +470,9 @@ body.graph-open { overflow: hidden; }
 .tl-topics > button { font-weight: 800; }
 .tl-pick { padding: 6px; border-radius: 16px; background: var(--surface-2); width: fit-content; max-width: 100%; }
 .tl-none, .fm-none { margin: 0; text-align: center; }
+.fm-else { display: flex; flex-direction: column; gap: 6px; }
+.fm-else[hidden] { display: none !important; }
+.fm-else .chip-row { flex-wrap: wrap; overflow: visible; }
 .tl-search { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; max-width: 420px; padding: 0 12px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); color: var(--muted); }
 .tl-search > svg { width: 18px; height: 18px; flex: none; }
 .tl-search input { flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; color: var(--text); font: inherit; outline: none; }
@@ -1070,6 +1075,11 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 /* telefon (ožje od 700 px): okno nadomesti tipke (⌨ Tipke jih vrne) */
 .sc.sc-pisi-b.sc-pisi-narrow { grid-template-rows: auto minmax(0, 1fr) auto var(--pisi-h, 50%); grid-template-areas: "bar" "hist" "entry" "pisi"; }
 .sc.sc-pisi-b.sc-pisi-narrow .sc-keys { display: none; }
+/* telefon ležeče (nižje od 480 px): okno ob strani v celi višini, tipke skrite (AUDIT-102) */
+.sc:is(.sc-pisi-r, .sc-pisi-l).sc-pisi-narrow { grid-template-rows: auto minmax(0, 1fr) auto; }
+.sc.sc-pisi-r.sc-pisi-narrow { grid-template-areas: "bar pisi" "hist pisi" "entry pisi"; }
+.sc.sc-pisi-l.sc-pisi-narrow { grid-template-areas: "pisi bar" "pisi hist" "pisi entry"; }
+.sc:is(.sc-pisi-r, .sc-pisi-l).sc-pisi-narrow .sc-keys { display: none; }
 /* desno od leve: okno ostane na fizični strani (r desno), ločnica in vlečenje v zaslonskih koordinatah; vsebina ostane RTL */
 .sc:is(.sc-pisi-r, .sc-pisi-l, .sc-pisi-b) { direction: ltr; }
 [dir="rtl"] .sc:is(.sc-pisi-r, .sc-pisi-l, .sc-pisi-b) > * { direction: rtl; }
@@ -1139,6 +1149,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
 /* premik (j 28. 11.): osnovna funkcija črtkano, vektor premika tanko; gumb »Odpri v Grafičnem« ima svojo ikono (ne pravilo grafa) */
 .sc-info-g > svg path.ghost { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; opacity: 0.75; }
 .sc-info-g > svg path.shift { stroke: var(--muted); stroke-width: 1.4; }
+.sc-info-g > svg path.asym { stroke: var(--g-orange, #e8590c); stroke-width: 1.3; stroke-dasharray: 4 4; opacity: 0.9; }
 .sc-info-g > svg path.shift-end { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
 .sc-info-graf svg { width: 18px; height: 18px; flex: none; }
 .sc-info-g .ax { stroke: var(--muted); stroke-width: 1; opacity: 0.5; vector-effect: non-scaling-stroke; }

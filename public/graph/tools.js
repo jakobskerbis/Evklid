@@ -18,7 +18,7 @@ import { testsTool, tvmTool, tableTool } from "./tools-test.js";
 import { statsTool } from "./tools-stats.js";
 import { sheetTool } from "./tools-sheet.js";
 import { trialsTool } from "./tools-trials.js";
-import { TOOL_GROUPS, toolPlace, fold } from "./tools-groups.js";
+import { TOOL_GROUPS, toolPlace, fold, mdHits } from "./tools-groups.js";
 
 const TOOLS = [...new Set(Object.values(TOOL_GROUPS).flatMap((g) => g.flatMap(([, l]) => l)))];
 
@@ -523,7 +523,12 @@ export function createTools(root, opts) {
 export function createPse(root, opts) {
   const { t, icon } = opts;
   const comma = () => usesComma(opts.locale?.());
-  const dec = (v, d) => (comma() ? v.toFixed(d).replace(".", ",") : v.toFixed(d));
+  // zaokroži v desetiškem zapisu: 55,845 → 55,85 (toFixed da 55,84, ker je 55,845 v dvojiškem malo manj; AUDIT-103)
+  const dec = (v, d) => {
+    const x = Number((v * 10 ** d).toPrecision(12));
+    const s = ((Math.sign(x) * Math.round(Math.abs(x))) / 10 ** d).toFixed(d); // polovica stran od 0: −101,5 → −102
+    return comma() ? s.replace(".", ",") : s;
+  };
   const nm = (e) => (opts.lang?.() === "sl" ? e.sl : e.en);
   const arText = (e) => (e.ar == null ? `[${e.a}]` : dec(e.ar, e.ar < 10 ? 3 : 2));
   let sel = ELEMENTS[remember.get("evklid.pse.sel", 6) - 1] || ELEMENTS[5];
@@ -723,7 +728,7 @@ export function createFormulas(root, opts) {
   root.classList.add("fm");
   const seg = (cls, label, items) =>
     `<div class="seg ${cls}" role="tablist" aria-label="${esc(label)}">${items.map(([k, txt]) => `<button type="button" role="tab" data-k="${k}">${esc(txt)}</button>`).join("")}</div>`;
-  root.innerHTML = `<div class="fm-wrap"><div class="fm-bar"><div class="fm-sel">${seg("fm-subj", t("set.subject"), SUBJ.map((s) => [s, t(`subj.${s}`)]))}${seg("fm-lvl", t("set.school"), Object.entries(LVL).map(([l, key]) => [l, t(key)]))}</div></div><div class="fm-stick"><label class="tl-search fm-search">${opts.icon("search")}<input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("sc.fmSearch"))}" aria-label="${esc(t("sc.fmSearch"))}"></label><div class="fm-toc-bar" hidden><div class="chip-row fm-toc"></div></div></div><p class="muted fm-none" hidden>${esc(t("sc.fmNone"))}</p><div class="fm-body textbook-md"></div></div>`;
+  root.innerHTML = `<div class="fm-wrap"><div class="fm-bar"><div class="fm-sel">${seg("fm-subj", t("set.subject"), SUBJ.map((s) => [s, t(`subj.${s}`)]))}${seg("fm-lvl", t("set.school"), Object.entries(LVL).map(([l, key]) => [l, t(key)]))}</div></div><div class="fm-stick"><label class="tl-search fm-search">${opts.icon("search")}<input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("sc.fmSearch"))}" aria-label="${esc(t("sc.fmSearch"))}"></label><div class="fm-toc-bar" hidden><div class="chip-row fm-toc"></div></div></div><p class="muted fm-none" hidden>${esc(t("sc.fmNone"))}</p><div class="fm-else" hidden></div><div class="fm-body textbook-md"></div></div>`;
   const body = root.querySelector(".fm-body");
   // Kazalo je v svoji prilepljeni vrstici z ozadjem: bledenje roba drsne vrstice (drsniki.css, maska) bi sicer
   // zbledelo tudi ozadje kazala in pod njim bi se videl naslov kartice (j 12. 11. 2026).
@@ -733,6 +738,7 @@ export function createFormulas(root, opts) {
   const stick = root.querySelector(".fm-stick");
   const q = root.querySelector(".fm-search input");
   const none = root.querySelector(".fm-none");
+  const elseBox = root.querySelector(".fm-else");
 
   // Iskanje po listu (j 28. 11.: »naj imajo formule in orodja tudi iskanje«): ime formule, formula (TeX) in naslov
   // razdelka, brez šumnikov in velikih črk. Zadetek v naslovu pokaže ves razdelek, zadetek v imenu formule tudi
@@ -770,7 +776,49 @@ export function createFormulas(root, opts) {
     none.hidden = !words.length || !!shown || !body.querySelector(".fm-sec");
     tocBar.hidden = !!words.length || body.querySelectorAll(".fm-sec[id]").length < 2;
     if (!words.length) spy();
+    // drugi listi nad zadetki le, ko jih na tem listu ni; sicer pod njimi (ne potisnejo zadetkov z zaslona)
+    if (shown) body.after(elseBox);
+    else body.before(elseBox);
+    others(words, q.value);
   }
+  // Zadetki na drugih listih (j 28. 11.: iskanje »za lažjo navigacijo«): ob prvem iskanju se prenesejo vsi listi
+  // (skupaj ~190 KB, predpomnjeno), pod iskanjem so čipi listov z zadetki; tap odpre list z istim iskanjem.
+  let allLoad = null;
+  const loadAll = () =>
+    (allLoad ||= Promise.all(
+      BOOKS.filter((k) => !cache[k]).map(async (k) => {
+        try {
+          const r = await opts.api(`/api/formulas?book=${k}`);
+          if (!cache[k]) cache[k] = r?.md ? r : null;
+        } catch {} // brez povezave: list ostane neprenesen, naslednje iskanje poskusi znova
+      }),
+    ).finally(() => (allLoad = null)));
+  async function others(words, qv) {
+    if (!words.length) {
+      elseBox.hidden = true;
+      return;
+    }
+    await loadAll();
+    if (q.value !== qv) return; // učenec je medtem tipkal naprej
+    const cur = book.split("-")[0];
+    const list = BOOKS.filter((k) => k !== book && cache[k])
+      .map((k) => [k, mdHits(cache[k].md, words)])
+      .filter(([, n]) => n)
+      .sort((a, b) => (a[0].startsWith(cur) ? 0 : 1) - (b[0].startsWith(cur) ? 0 : 1) || b[1] - a[1]);
+    elseBox.hidden = !list.length;
+    elseBox.innerHTML = list.length
+      ? `<span class="muted">${esc(t("sc.fmElse"))}</span><div class="chip-row">${list
+          .map(([k, n]) => {
+            const [s, l] = k.split("-");
+            return `<button type="button" data-book="${k}">${esc(t(`subj.${s}`))} · ${esc(t(LVL[l]))} (${n})</button>`;
+          })
+          .join("")}</div>`
+      : "";
+  }
+  elseBox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-book]");
+    if (b) show(b.dataset.book);
+  });
   let fTimer = 0;
   q.addEventListener("input", () => {
     clearTimeout(fTimer);
@@ -942,6 +990,7 @@ export function createFormulas(root, opts) {
       if (book !== key || my !== gen) return; // med nalaganjem je učenec izbral drug list
     }
     if (!cache[book]) {
+      elseBox.hidden = true;
       body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
       tocBar.hidden = true;
       return;
