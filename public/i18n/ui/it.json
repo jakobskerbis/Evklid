@@ -1297,6 +1297,7 @@
   "sc.toolNone": "Nessuno strumento trovato.",
   "sc.fmSearch": "Cerca formula",
   "sc.fmNone": "Nessuna formula trovata in questo foglio.",
+  "sc.fmElse": "Anche in altri fogli:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Analisi",
   "sc.tg.geo": "Vettori",
