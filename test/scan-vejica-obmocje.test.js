@@ -62,6 +62,11 @@ test("AUDIT-128: decimalna vejica v rešitvi sistema in v krajišču intervala",
     // krajišče, ki je dlje od pol zadnjega mesta, ostane »Napačno« (pregled 1)
     if (cas) assert.equal(await st("3x<1", neq("x<0.5"), cas), "wrong", "SymPy x<0.5");
     assert.ok(!POTRJENO.includes(await st("3x<1", neq("x<0.5"), cas)), `${m} x<0.5`);
+    if (cas) assert.equal(await st("x^2>2", neq("x<-1.41 ali x>1.5"), cas), "wrong", "SymPy x>1.5");
+    // pravilni odgovori, ki niso iz golih števil ali imajo krajišče na meji območja, niso »Napačno« (pregled 3)
+    for (const [t, v] of [["e^x>2.5", "x>ln(2.5)"], ["x^2<2.5", "-sqrt(2.5)<x<sqrt(2.5)"], ["3x<1", "x<3.3e-1"], ["sin(x)>0.5", "0.52+6.28k<x<2.62+6.28k"], ["sqrt(3x-1)<1", "0.33<=x<0.67"], ["log(3x-1)<0", "0.33<x<0.67"], ["x^2<2", "-1.41<x<1.41"]]) {
+      assert.notEqual(await st(t, neq(v), cas), "wrong", `${m} ${t} ${v}`);
+    }
     assert.equal(await st("3x<1", neq("(-oo, 0,5)"), cas), "wrong", `${m} interval napačno`);
     assert.ok(POTRJENO.includes(await st("1/x>1", neq("(0,1)"), cas)), `${m} (0,1)`);
   }

@@ -137,7 +137,7 @@ export function vImenovalcu(problemText, v, vrednost) {
 /**
  * Zaokroženo krajišče neenačbe (»x < 0.33« za 3x < 1): ali je vsako decimalno število v zapisu pol zadnjega mesta od
  * ničle kake strani L − D (vpliv premika ±pol enote na L − D pokrije |L − D|). false = kako krajišče je dlje (dokaz,
- * da zaokrožitev ne pojasni razlike), null = ne preberemo (naloge ali števil).
+ * da zaokrožitev ne pojasni razlike), null = ne sodimo (zapis ni iz golih števil, L − D ob krajišču ni definiran).
  */
 export function krajisceBlizu(problemText, v, value) {
   let ast;
@@ -156,16 +156,27 @@ export function krajisceBlizu(problemText, v, value) {
     }
   });
   if (razlike.some((f) => !f)) return null;
-  const stevila = [...stevilo(String(value ?? "")).matchAll(/(?<![\d.])-?\d*\.(\d+)(?![\d.])/g)];
+  // Sodimo le zapis iz golih števil, relacij in intervalov (»x < 0.33«, »(-oo, 0.33)«, »x<-1.41 ali x>1.41«). Funkcija,
+  // potenca, ulomek, eksponentni zapis, k ali računska operacija med števili (»ln(2.5)«, »3.3e-1«, »0.52+6.28k«): null.
+  const golo = String(value ?? "")
+    .replace(/−/g, "-")
+    .replace(/\b(?:ali|or|in|U|oo|inf|infty)\b|[∞∪∈≤≥]/g, " ")
+    .replace(new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z])`, "g"), " ");
+  if (!/^[\d\s.,;<>=()[\]+-]*$/.test(golo) || /[\d.]\s*[+-]\s*[\d.]/.test(golo)) return null;
+  const stevila = [...golo.matchAll(/(?<![\d.])-?\d*\.(\d+)(?![\d.])/g)];
   if (!stevila.length) return null;
   for (const m of stevila) {
     const x = Number(m[0]);
     const h = 0.5 * 10 ** -m[1].length;
+    let neznano = false;
     const blizu = razlike.some((f) => {
-      const y = f(x);
-      const zamik = Math.max(Math.abs(f(x + h) - y), Math.abs(f(x - h) - y));
-      return fin(y) && fin(zamik) && Math.abs(y) <= zamik * 1.0001 + 1e-9 * Math.max(1, Math.abs(x));
+      const [y, yl, yd] = [f(x), f(x - h), f(x + h)];
+      // zunaj definicijskega območja na kateri strani (krajišče je lahko meja območja, »sqrt(3x-1)«): ne sodimo
+      if (![y, yl, yd].every(fin)) return (neznano = true);
+      const zamik = Math.max(Math.abs(yd - y), Math.abs(yl - y));
+      return Math.abs(y) <= zamik * 1.0001 + 1e-9 * Math.max(1, Math.abs(x));
     });
+    if (neznano) return null;
     if (!blizu) return false;
   }
   return true;
