@@ -149,13 +149,14 @@
    Vrstica je takrat pritrjena pod spodnjim robom (ne vzame prostora); poteg navzdol ali kolešček gor jo pokaže
    (body.tb-peek, app.js), poteg navzgor skrije; v lekciji Učbenika se pokaže samo ob robu (poteg navzgor na dnu
    ali navzdol na vrhu, j 2026-11-04) ali ko drsenje udari v vrh ali dno. Na teh zaslonih je v glavi gumb Nazaj. app.js iz position: fixed
-   prepozna, da se vrstica umika, zato pogoje pišemo samo tu. */
+   prepozna, da se vrstica umika, zato pogoje pišemo samo tu. Seznam pogovorov (odprt .sidebar) je pregledni zaslon:
+   vrstica je tam v postavitvi in vidna (j 2026-12-01, pred pilotom; public/noga.js PREGLED). */
 .chat-back { display: none; }
 @media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
   body:is(:has(> #view-chat:not([hidden]):not(.in-okno)), :has(> #view-topic:not([hidden]):not(.in-okno)),
     :has(> #view-cards:not([hidden]):not(.in-okno)), :has(> #view-graph:not([hidden]):not(.in-okno)),
     :has(> #view-uci:not([hidden]):not(.in-okno) > #view-textbook:not([hidden]) .tb-lesson-grid),
-    :has(> #view-uci:not([hidden]):not(.in-okno) > #view-lab.lab-open:not([hidden]))) > .tabbar {
+    :has(> #view-uci:not([hidden]):not(.in-okno) > #view-lab.lab-open:not([hidden]))):not(:has(> #view-chat:not([hidden]):not(.in-okno) > .sidebar.open)) > .tabbar {
     position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-noga, 30);
     transform: translateY(var(--tb-y, 100%)); visibility: var(--tb-vis, hidden);
     transition: transform 0.22s ease, visibility 0s linear var(--tb-vd, 0.22s);
@@ -178,13 +179,16 @@
   body.tb-peek > #view-uci:not(.in-okno) > #view-textbook .tb-stepper { transform: translateY(calc(var(--tb-step-pb) - 12px - var(--tabbar-h, 0px))); }
 }
 /* ---------- Spodnja vrstica se po 3 s neuporabe skrije (j, 2026-11-14; public/noga.js) ----------
-   Na zaslonih, kjer je vrstica v postavitvi (Učna pot, Uči se, Tekmovanja, Jaz …): body.tb-mir jo pritrdi pod spodnji
+   Na zaslonih, kjer je vrstica v postavitvi (Uči se, Tekmovanja, Napredek …): body.tb-mir jo pritrdi pod spodnji
    rob (vsebina dobi njen prostor), body.tb-vraca jo ob uporabi pripelje nazaj (0,22 s), nato je spet v postavitvi.
    Zasloni za branje zgoraj imajo močnejše pravilo (--tb-y) in ostanejo po starem. Med vodičem (kaže na zavihke) je
-   vrstica vedno na mestu. */
+   vrstica vedno na mestu, prav tako na preglednih zaslonih (Učna pot, Jaz, NPZ in matura, seznam pogovorov;
+   j 2026-12-01), tudi če je uporabnik nanje prišel s skrito vrstico (PREGLED v public/noga.js). */
 @media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
-  body:is(.tb-mir, .tb-vraca):not(:has(> #tour:not([hidden]))) > .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-noga, 30); transition: transform 0.22s ease; }
-  body.tb-mir:not(:has(> #tour:not([hidden]))) > .tabbar { transform: translateY(100%); visibility: hidden; transition: transform 0.22s ease, visibility 0s linear 0.22s; }
+  body:is(.tb-mir, .tb-vraca):not(:has(> #tour:not([hidden]), > :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),
+    > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open)) > .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-noga, 30); transition: transform 0.22s ease; }
+  body.tb-mir:not(:has(> #tour:not([hidden]), > :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),
+    > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open)) > .tabbar { transform: translateY(100%); visibility: hidden; transition: transform 0.22s ease, visibility 0s linear 0.22s; }
 }
 @media (prefers-reduced-motion: reduce) { .tabbar, .tb-stepper { transition: none !important; } }
 
