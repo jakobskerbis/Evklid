@@ -307,9 +307,9 @@ body.graph-open { overflow: hidden; }
    html[data-kalk-pisava]). Pisava tipk, zapisa, zgodovine in seznama funkcij je pomnožena z --kalk-f. */
 :root[data-kalk-pisava="2"] { --kalk-f: 1.12; }
 :root[data-kalk-pisava="3"] { --kalk-f: 1.25; }
-/* trije gumbi vedno vidni (tudi »Legnagyobb« pri 320 px): ožji odmik, brez min-width: max-content iz ui.css */
-.seg.kalk-pisava { display: flex; width: auto; }
-.seg.kalk-pisava > button { flex: 1 1 auto; min-width: 0; padding-inline: 6px !important; overflow: hidden; text-overflow: ellipsis; }
+/* trije gumbi vedno celi (tudi »Legnagyobb« pri 320 px in s širšo pisavo): če ni prostora, gre zadnji v novo vrsto */
+.seg.kalk-pisava { display: flex; flex-wrap: wrap; width: auto; border-radius: 20px; }
+.seg.kalk-pisava > button { flex: 1 1 auto; min-width: max-content; padding-inline: 8px !important; font-size: 0.85rem; }
 /* ležeč telefon (graph.css »Telefon ležeče«): tipke ostanejo običajne velikosti, sicer napisi ne gredo v tipke;
    zapis in zgodovina vseeno zrasteta */
 @media (orientation: landscape) and (max-height: 480px) { .sc-keys { --kalk-f: 1; } }

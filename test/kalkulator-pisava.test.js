@@ -77,7 +77,13 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
         const g = document.querySelector(".sc-more .kalk-pisava");
         const t = ["Normál", "Nagyobb", "Legnagyobb"];
         g.querySelectorAll("button").forEach((b, i) => (b.textContent = t[i]));
-        return { seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - g.parentElement.getBoundingClientRect().right };
+        // tudi s širšo pisavo (v CI ni pisave aplikacije: DejaVu Sans je širša)
+        const meri = () => ({ seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - g.parentElement.getBoundingClientRect().right });
+        const a = meri();
+        const st = document.head.appendChild(Object.assign(document.createElement("style"), { textContent: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' }));
+        const b = meri();
+        st.remove();
+        return { seg: Math.max(a.seg, b.seg), gumbi: a.gumbi.map((d, i) => Math.max(d, b.gumbi[i])), desno: Math.max(a.desno, b.desno) };
       });
       assert.ok(sirok.seg <= 1 && sirok.gumbi.every((d) => d <= 1) && sirok.desno <= 1, `${where}: stikalo v plošči ${JSON.stringify(sirok)}`);
       await page.click(".sc-more-x");
@@ -105,7 +111,12 @@ test("Kalkulator: velikost pisave (Običajna, Večja, Največja) v Znanstvenem i
         const t = ["Normál", "Nagyobb", "Legnagyobb"];
         const prej = [...g.querySelectorAll("button")].map((b) => b.textContent);
         g.querySelectorAll("button").forEach((b, i) => (b.textContent = t[i]));
-        const r = { seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - document.querySelector(".gc-pop").getBoundingClientRect().right };
+        const meri = () => ({ seg: g.scrollWidth - g.clientWidth, gumbi: [...g.querySelectorAll("button")].map((b) => b.scrollWidth - b.clientWidth), desno: g.getBoundingClientRect().right - document.querySelector(".gc-pop").getBoundingClientRect().right });
+        const a = meri();
+        const st = document.head.appendChild(Object.assign(document.createElement("style"), { textContent: '* { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' }));
+        const w = meri();
+        st.remove();
+        const r = { seg: Math.max(a.seg, w.seg), gumbi: a.gumbi.map((d, i) => Math.max(d, w.gumbi[i])), desno: Math.max(a.desno, w.desno) };
         g.querySelectorAll("button").forEach((b, i) => (b.textContent = prej[i]));
         return r;
       });
