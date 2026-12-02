@@ -3538,6 +3538,21 @@ $("#delete-student").addEventListener("click", async () => {
 function goalLevelText(st) {
   return [jeFaks(st) ? t("lp.uni") : jeSs(st) ? t("lp.ss") : t("lp.os"), levelLabel(st.curriculum_level, st.school_system)].filter(Boolean).join(" ");
 }
+// Gumb cilja v zgornji vrstici (od 1440 px): cilj in odštevanje (datum je v vrstici na Učni poti). Ko je zgoraj zavihek
+// »Matura« ali »NPZ« (UX-111), gumb ne ponovi istega napisa z drugim dejanjem (UX-172, 2. 12. 2026): kaže le
+// odštevanje, brez datuma se skrije (cilj se spremeni v vrstici na Učni poti); ime cilja ostane v namigu in za bralnik.
+function renderGoalChip() {
+  const s = state.student?.settings;
+  const chip = $("#goal-chip");
+  if (!s || !hasGoal(s)) return void (chip.hidden = true);
+  const zavihek = tabbarFourth() === "exams";
+  const dni = countdown(s.goal_date);
+  chip.hidden = zavihek && !dni;
+  chip.querySelector("b").textContent = zavihek ? dni : zdruzi([goalName(s.goal), dni]);
+  chip.title = zdruzi([goalName(s.goal), dni, t("goal.change")]);
+  chip.setAttribute("aria-label", chip.title);
+}
+
 function renderGoal() {
   const st = state.student;
   if (!st) return;
@@ -3545,13 +3560,7 @@ function renderGoal() {
   const line = $("#goal-line");
   line.hidden = !hasGoal(s);
   if (hasGoal(s)) line.innerHTML = goalLineHtml(st, goalLevelText(s), s.goal == "matura");
-  const chip = $("#goal-chip");
-  chip.hidden = !hasGoal(s);
-  if (hasGoal(s)) {
-    // V zgornji vrstici le cilj in odštevanje (datum je v vrstici na Učni poti).
-    chip.querySelector("b").textContent = zdruzi([goalName(s.goal), countdown(s.goal_date)]);
-    chip.title = t("goal.change");
-  }
+  renderGoalChip();
   const rem = $("#goal-reminder");
   rem.innerHTML = opomnikDanes(st) ? reminderCardHtml(st) : izris.maturaPonudbaHtml(t, s);
   rem.hidden = !rem.innerHTML;
@@ -4206,6 +4215,7 @@ function syncCompetitionTab() {
   ms.textContent = t(mKey);
   m.querySelector("i, svg").outerHTML = icon(exams || regionalExams() ? "clipboard-check" : "medal");
   m.classList.toggle("active", currentView === m.dataset.view);
+  renderGoalChip(); // zavihek »Matura«/»NPZ« zgoraj: gumb cilja kaže le odštevanje (UX-172)
   // Ko je NPZ/matura na četrtem mestu spodnje vrstice (in od UX-111 tudi zgoraj na računalniku), vrstice pod Jaz ni;
   // takrat so pod Jaz Tekmovanja.
   $("#me-exams").hidden = !siExams() || exams;
