@@ -1471,6 +1471,8 @@
   "sc.cat.lanthanide": "Lantanoidi",
   "sc.cat.actinide": "Aktinoidi",
   "sc.formNone": "Za ovaj predmet još nema zbirke formula.",
+  "sc.formFail": "Zbirku formula nije moguće učitati. Provjeri vezu.",
+  "sc.formRetry": "Pokušaj ponovno",
   "inst.title": "Evklid kao aplikacija",
   "inst.text": "Dodaj Evklid na početni zaslon: otvara se jednim dodirom, preko cijelog zaslona i čak bez interneta.",
   "inst.textDesk": "Instaliraj Evklid kao program na računalo: vlastita ikona među programima, vlastiti prozor i radi i bez veze.",

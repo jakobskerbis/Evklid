@@ -963,6 +963,7 @@ export function createFormulas(root, opts) {
     }
   }
 
+  let shown = null;
   async function show(b) {
     const my = ++gen;
     book = BOOKS.includes(b) ? b : "MAT-OS";
@@ -987,11 +988,16 @@ export function createFormulas(root, opts) {
       if (loading === key) loading = null;
       if (book !== key || my !== gen) return; // med nalaganjem je učenec izbral drug list
       if (failed) {
-        body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
+        // ni »zbirke ni«: učenec mora vedeti, da gre za povezavo, in imeti gumb za ponovni poskus (pregled)
+        shown = null;
+        elseBox.hidden = true;
         tocBar.hidden = true;
+        body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formFail"))}</p><button type="button" class="ghost fm-retry">${esc(t("sc.formRetry"))}</button></div>`;
+        body.querySelector(".fm-retry").addEventListener("click", () => show(key));
         return;
       }
     }
+    shown = book; // reload() ne izriše znova le lista, ki je res prikazan (ne le v predpomnilniku iz iskanja)
     if (!cache[book]) {
       elseBox.hidden = true;
       body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
@@ -1108,7 +1114,7 @@ export function createFormulas(root, opts) {
     // učenec pustil (izbran list, mesto branja), in se ne izriše znova (takojšen preklop, j 6. 11. 2026).
     reload() {
       const k = opts.bookKey?.() || book;
-      if (k === lastKey && book && (cache[book] || loading === book)) return;
+      if (k === lastKey && book && (shown === book || loading === book)) return;
       lastKey = k;
       show(k);
     },

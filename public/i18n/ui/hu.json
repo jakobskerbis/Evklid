@@ -1465,6 +1465,8 @@
   "sc.cat.lanthanide": "Lantanoidák",
   "sc.cat.actinide": "Aktinoidák",
   "sc.formNone": "Ehhez a tantárgyhoz még nincs képletgyűjtemény.",
+  "sc.formFail": "A képletgyűjteményt nem sikerült betölteni. Ellenőrizd a kapcsolatot.",
+  "sc.formRetry": "Próbáld újra",
   "inst.title": "Az Evklid alkalmazásként",
   "inst.text": "Tedd az Evklidet a kezdőképernyőre: egy koppintással, teljes képernyőn és internet nélkül is megnyílik.",
   "inst.textDesk": "Telepítsd az Evklidet programként a számítógépre: saját ikon a programok között, saját ablak, és internet nélkül is működik.",

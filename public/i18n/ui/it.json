@@ -1465,6 +1465,8 @@
   "sc.cat.lanthanide": "Lantanidi",
   "sc.cat.actinide": "Attinidi",
   "sc.formNone": "Per questa materia non c'è ancora un formulario.",
+  "sc.formFail": "Non è stato possibile caricare il formulario. Controlla la connessione.",
+  "sc.formRetry": "Riprova",
   "inst.title": "Evklid come app",
   "inst.text": "Aggiungi Evklid alla schermata Home: si apre con un tocco, a schermo intero e anche offline.",
   "inst.textDesk": "Installa Evklid come programma sul computer: icona propria tra i programmi, finestra propria e funziona anche offline.",

@@ -69,7 +69,10 @@ test("AUDIT-153: po neuspelem prenosu lista Formul naslednji prikaz poskusi znov
   await page.evaluate(() => window.f.show("MAT-SS"));
   assert.equal(await page.evaluate(() => document.querySelectorAll("#f .fm-sec").length), 0);
   // drugi prikaz (učenec znova izbere list): nov prenos uspe in list se izriše
-  await page.evaluate(() => window.f.show("MAT-SS"));
+  // učenec vidi, da gre za prenos (ne »zbirke ni«), in ima gumb za ponovni poskus
+  assert.ok(await page.evaluate(() => !!document.querySelector("#f .fm-retry")), "gumb Poskusi znova");
+  await page.click("#f .fm-retry");
+  await page.waitForFunction(() => window.klici === 2);
   assert.equal(await page.evaluate(() => window.klici), 2, "drugi prikaz poskusi prenos znova");
   assert.ok((await page.evaluate(() => document.querySelectorAll("#f .fm-sec").length)) > 0, "list se izriše");
   assert.deepEqual(errors, []);
