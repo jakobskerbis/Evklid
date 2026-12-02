@@ -243,3 +243,22 @@ test("periodni sistem vpiše celo formulo v kalkulator", () => {
   const vnos = readFileSync("public/graph/sci-vnos.js", "utf8");
   assert.ok(sci.includes("withChem(text, analyze)") && vnos.includes("withChem(text, evaluate, env)") && vnos.includes("withChem(text, analyze, env"), "kalkulator bere M(…) ob = in med tipkanjem");
 });
+
+test("M(…) s koeficientom spredaj: M(2H2O) = 2·M(H2O), M(2Fe3+) = 2·M(Fe) (AUDIT-104)", () => {
+  for (const [f, M] of [["M(2H2O)", 2 * 18.015], ["M(2Fe3+)", 2 * 55.845], ["M(3CO2)", 3 * 44.009]]) {
+    const k = chemSub(f);
+    assert.ok(k, f);
+    assert.ok(Math.abs(k.vars.M_kem0 - M) < 0.01, `${f}: ${k.vars.M_kem0}`);
+  }
+  // koeficient velja za cel hidrat (pregled): 2·M(CuSO4·5H2O)
+  const h = chemSub("M(2CuSO4·5H2O)");
+  assert.ok(Math.abs(h.vars.M_kem0 - 2 * molarMass("CuSO4·5H2O", MASSES).M) < 1e-9, String(h.vars.M_kem0));
+  // tudi PSE (molarMass) šteje koeficient za cel hidrat, da se plošča in »V kalkulator« ujemata
+  assert.ok(Math.abs(molarMass("2CuSO4·5H2O", MASSES).M - 2 * molarMass("CuSO4·5H2O", MASSES).M) < 1e-9);
+  assert.equal(molarMass("2CuSO4·5H2O", MASSES).counts.get("O"), 18);
+  // M(12C) je izotop, ne 12 atomov; M(0H2O) ni koeficient
+  assert.equal(chemSub("M(12C)"), null);
+  assert.equal(chemSub("M(0H2O)"), null);
+  assert.equal(chemSub("M(2x)"), null);
+  assert.equal(chemSub("3M(2)"), null);
+});
