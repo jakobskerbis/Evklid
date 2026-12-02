@@ -50,7 +50,7 @@ T tkivo(vec2 p, float px) {
   vec4 iz = krogci(p, 260.0, 10.0, 16.0, 0.5, 9.0);
   if (iz.x < 0.0) {
     vec2 q = p - iz.yz; float r = length(q);
-    return cevka(q, 4.0, r - iz.x, 7.0, 0.6, C_ZLEZNA, vec2(iz.w, 9.0), p, px);
+    return cevka(q, 5.0, r - iz.x, 7.0, 0.6, C_ZLEZNA, vec2(iz.w, 9.0), p, px);   // svetlina 5 µm: celice ob njej niso raztegnjene (TEM)
   }
   if (iz.x < 6.0) { t.snov = S_KOLAGEN; t.dye = vec3(0.04, 0.42, 0.0); return t; }
   T e = acinus(p, 34.0, 1.0, 7.0, px);
