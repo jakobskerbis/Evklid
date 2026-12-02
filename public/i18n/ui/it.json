@@ -268,6 +268,7 @@
   "comp.finish": "Termina la gara",
   "comp.confirmSkip": "Saltare l'esercizio? Non potrai tornare indietro e non darà punti.",
   "comp.confirmFinish": "Terminare davvero la gara? Gli esercizi senza risposta non danno punti.",
+  "comp.finishTyped": "La risposta che hai scritto verrà consegnata.",
   "comp.skipped": "Esercizio saltato.",
   "comp.saved": "Risposta salvata.",
   "comp.noAnswer": "nessuna risposta",

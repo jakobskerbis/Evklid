@@ -2123,7 +2123,8 @@ export function createApp(store, opts = {}) {
     res.json({ ...view, label: pathLabelFor(key, s.settings.school_system), defaultKey: pathKeyFor(s.settings), xp: progress.xpSummary(s.id), ...(danes ? { danes } : {}) });
   });
   // Kartica »Danes« na Učni poti za cilj matura (j, 20. 11. 2026, public/zacetna.js heroHtml): najprej ponavljanje, kar je
-  // na vrsti, nato najšibkejša tema mature med temami, ki jih je učenec že vadil (examReadiness.weakestTried). Dokler ni
+  // na vrsti, nato najšibkejša tema mature med temami, ki jih je učenec že vadil (examReadiness.weakestTried; id teme, ki
+  // jo je začel, osnovne na Učni poti ali izpitne, AUDIT-137: po prvi nalogi gumb ne odpre druge teme z istim imenom). Dokler ni
   // vadil nobene, tema, ki je na Učni poti na vrsti (view.next, ista kot Današnji trening in »Naslednja«), ne prva tema
   // kataloga (j, kartica 21. 11. 2026: »Topic from the learning path«).
   // Minute: 1,5 minute na nalogo (Današnji trening: 10 nalog ≈ 15 minut). odsoten: dni od zadnje naloge (0 = danes ali še nobene).
@@ -2409,7 +2410,8 @@ export function createApp(store, opts = {}) {
     if (!s) return;
     const sess = progress.getSession(String(req.body?.sessionId || ""));
     if (!sess || sess.student_id !== s.id || sess.kind !== "contest") return res.status(404).json({ error: "Tekmovanje ne obstaja." });
-    res.json({ contest: progress.finishContest(sess) });
+    // Natipkan, še neoddan odgovor trenutne naloge (taskId, answer) se zapiše pred koncem (AUDIT-136, public/vadnica.js).
+    res.json({ contest: progress.finishContestWithAnswer(sess, Number(req.body?.taskId), req.body?.answer) });
   });
 
   app.get("/api/students/:id/test-plan", (req, res) => {
