@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@fontsource-variable/caveat": "^5.3.0",
     "@fontsource-variable/eb-garamond": "^5.3.0",
     "@fontsource-variable/eczar": "^5.3.0",
     "@fontsource-variable/el-messiri": "^5.3.0",

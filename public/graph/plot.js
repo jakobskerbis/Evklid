@@ -242,7 +242,8 @@ export class GraphView {
       const [a, b] = isX ? [v.xmin, v.xmax] : [v.ymin, v.ymax];
       const k0 = Math.ceil(a / step);
       const k1 = Math.floor(b / step);
-      if (k1 - k0 > 2000) return;
+      // nad 2^53 k++ ne poveča k (pogled okoli 1e16): brez mreže, sicer zanka ne konča
+      if (k1 - k0 > 2000 || !Number.isSafeInteger(k0) || !Number.isSafeInteger(k1)) return;
       for (let k = k0; k <= k1; k++) {
         if (skipEvery && k % skipEvery === 0) continue;
         if (isX) {

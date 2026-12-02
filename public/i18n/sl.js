@@ -1071,6 +1071,8 @@ export default {
   "gc.hintPoint": "To je število v oklepaju. Je mišljena točka? Koordinati loči s podpičjem: {ex}",
   "gc.hintEuler": "»{src}« je {euler}: e je Eulerjevo število. Za znanstveni zapis vpiši {fix}.",
   "gc.errOther": "Tega ne znam narisati.",
+  "gc.tStart": "Začetek",
+  "gc.tStep": "Korak",
   "gc.fix": "Popravi: {text}",
   "gc.fixClose": "Manjka zaklepaj »)«.",
   "gc.fixExtra": "Zaklepaj »)« je odveč.",
