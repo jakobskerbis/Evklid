@@ -147,6 +147,9 @@ export function krajisceBlizu(problemText, v, value) {
     return null;
   }
   if (ast?.k !== "cmp") return null;
+  // Le polinomske strani: brez polov, logaritemskih singularnosti in meja območja je krajišče množice rešitev ničla L − D
+  // (pregled 3: ln|3x−1| < 0 ima izločeno točko 1/3, kjer L − D ni 0). Drugače ne sodimo.
+  if (!ast.ops.every((_, i) => sidesPoly(ast.terms[i], ast.terms[i + 1], v))) return null;
   const razlike = ast.ops.map((_, i) => {
     try {
       const [L, R] = [compile(ast.terms[i]), compile(ast.terms[i + 1])];
@@ -170,11 +173,16 @@ export function krajisceBlizu(problemText, v, value) {
     const h = 0.5 * 10 ** -m[1].length;
     let neznano = false;
     const blizu = razlike.some((f) => {
-      const [y, yl, yd] = [f(x), f(x - h), f(x + h)];
-      // zunaj definicijskega območja na kateri strani (krajišče je lahko meja območja, »sqrt(3x-1)«): ne sodimo
-      if (![y, yl, yd].every(fin)) return (neznano = true);
-      const zamik = Math.max(Math.abs(yd - y), Math.abs(yl - y));
-      return Math.abs(y) <= zamik * 1.0001 + 1e-9 * Math.max(1, Math.abs(x));
+      const y = f(x);
+      // največja sprememba L − D na [x − h, x + h] (41 točk; ničla na intervalu jo omeji navzdol z |L − D|), z rezervo 5 % za vzorčenje
+      let zamik = 0;
+      for (let i = 0; i <= 40; i++) {
+        const yt = f(x - h + (2 * h * i) / 40);
+        if (!fin(yt)) return (neznano = true);
+        zamik = Math.max(zamik, Math.abs(yt - y));
+      }
+      if (!fin(y)) return (neznano = true);
+      return Math.abs(y) <= zamik * 1.05 + 1e-9 * Math.max(1, Math.abs(x));
     });
     if (neznano) return null;
     if (!blizu) return false;
