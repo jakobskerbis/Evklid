@@ -878,6 +878,9 @@ async function textbook(p, label) {
   // Nazaj na seznam in iskanje.
   await p.locator("#tb-back").scrollIntoViewIfNeeded();
   await click(p, "#tb-back");
+  // Obvestilo »Hvala« po prijavi napake (3,5 s, app.js toast) je lahko na hitrem stroju še vidno: posnetek iskanja
+  // naj ga ne zajame (CI #1243, racunalnik-1). Tapi gredo skozenj (pointer-events: none).
+  await p.waitForFunction(() => { const t = document.querySelector("#toast"); return !t || t.hidden || !t.getClientRects().length; }, null, { timeout: 6000 }).catch(() => {});
   await p.fill("#tb-q", "ulom");
   await settle(p, 500);
   await screen(p, `ucbenik-iskanje-${label}`);
