@@ -361,7 +361,8 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
 .form fieldset { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
 .form legend { font-weight: 800; font-size: 0.92rem; padding: 0 4px; }
 .form label.radio { flex-direction: row; align-items: center; font-weight: 600; gap: 10px; min-height: 36px; }
-.form-actions { display: flex; align-items: center; gap: 12px; }
+/* Gumbi se prelomijo v novo vrsto, nikoli čez rob (Potrdi e-naslov: 4 gumbi na 390 px, »Odjava« do 424 px). */
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .inline { display: flex; gap: 8px; }
 .inline input { flex: 1; min-width: 0; }
 .pill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }

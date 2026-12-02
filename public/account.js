@@ -1410,14 +1410,22 @@ async function finishLogout() {
   location.replace("/?odjava=1");
 }
 
+// Odjava v teku: delo v prostem času (npr. liga ob odprtem »Jaz«, public/app.js) ne pošilja več zahtev za profil, ki
+// bi po izbrisu seje dobile 401.
+export let odjavaTece = false;
+
 export async function logout() {
   if (status?.parent?.guest && !confirm(t("guest.logoutConfirm"))) return;
+  odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
   await sendQueued();
   try {
     await logoutRequest();
   } catch (err) {
-    if (unreachable(err)) return toast(t("lock.offline")); // brez strežnika odjava ni mogoča
+    if (unreachable(err)) {
+      odjavaTece = false;
+      return toast(t("lock.offline")); // brez strežnika odjava ni mogoča
+    }
   }
   await finishLogout();
 }
