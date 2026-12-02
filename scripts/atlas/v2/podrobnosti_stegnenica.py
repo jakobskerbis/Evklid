@@ -136,14 +136,14 @@ it_kon = tocka(t_lt - 0.004, -150)  # spredaj pred malim obrtcem: konec spiralne
 greben_pot("lateralna_pot", [epi_lat + 0.45 * (tocka(0.135, 70) - epi_lat), tocka(0.135, 70), tocka(0.18, 48), tocka(0.24, 22),
                              tocka(0.31, th_u), tocka(0.45, th_u), tocka(0.60, th_u), tocka(0.70, th_u), tocka(0.72, th_u + 6),
                              tocka((0.72 + t_g) / 2, th_u + 24), tocka(t_g, 50)],
-           [k * (0.5 + 0.5 * K_LA) for k in (0.0, 1.5e-3, 1.5e-3, 1.0e-3, 0.35e-3, 0.35e-3, 0.35e-3, 0.5e-3, 2.4e-3, 3.4e-3, 0.0)],
+           [k * (0.5 + 0.5 * K_LA) for k in (0.0, 1.5e-3, 1.5e-3, 1.2e-3, 0.9e-3, 0.9e-3, 0.9e-3, 1.0e-3, 3.0e-3, 4.2e-3, 0.0)],
            [2.6e-3, 2.8e-3, 2.8e-3, 2.6e-3, 2.4e-3, 2.4e-3, 2.4e-3, 2.8e-3, 4.0e-3, 4.6e-3, 4.6e-3], 1.0, pas=(4, 7))
 # Medialno: adduktorska grčica ← suprakondilarna linija (prekinjena pri žilah) → medialna ustnica → spiralna linija →
 # spredaj pred malim obrtcem (tam se začne intertrohanterna linija)
 greben_pot("medialna_pot", [add, tocka(0.18, -48), tocka(0.21, -35), tocka(0.24, -22), tocka(0.31, -th_u), tocka(0.45, -th_u),
                             tocka(0.60, -th_u), tocka(0.70, -th_u), tocka(0.72, -30), tocka(0.745, -70), tocka(0.768, -105),
                             tocka(t_lt - 0.022, -135), it_kon],
-           [k * (0.5 + 0.5 * K_LA) for k in (1.1e-3, 1.1e-3, 0.25e-3, 1.0e-3, 0.35e-3, 0.35e-3, 0.35e-3, 0.35e-3, 0.8e-3, 1.0e-3, 1.0e-3, 1.0e-3, 0.7e-3)],
+           [k * (0.5 + 0.5 * K_LA) for k in (1.1e-3, 1.1e-3, 0.25e-3, 1.0e-3, 0.9e-3, 0.9e-3, 0.9e-3, 0.9e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 0.7e-3)],
            [2.6e-3, 2.6e-3, 2.6e-3, 2.6e-3, 2.4e-3, 2.4e-3, 2.4e-3, 2.4e-3, 2.8e-3, 2.8e-3, 2.8e-3, 2.8e-3, 2.8e-3], 0.8, pas=(4, 7))
 greben("pektinealna_linija", [tocka(0.69, -th_u * 0.5), tocka(0.74, -12), tocka(t_lt - 0.04, -22), lt + 0.4 * (tocka(t_lt - 0.02, -30) - lt)],
        1.5e-3 * (0.5 + 0.5 * K_LA), 2.8e-3, 0.8, (0.2, 0.2))
@@ -152,11 +152,12 @@ greben("pektinealna_linija", [tocka(0.69, -th_u * 0.5), tocka(0.74, -12), tocka(
 # mali obrtec: večji, stožčast, usmerjen zadaj-medialno (vir: majhen, okrogel)
 # Mali obrtec: vir ima okrogel gumb z ostro gubo ob bazi (»prilepljen«). Široka nizka baza zapolni gubo, nato
 # podolgovat stožec (vzdolž diafize 1,6 : 1) s topim vrhom, usmerjen zadaj-medialno (po normalah).
-izboklina(lt - 4e-3 * os_, 22e-3, 1.2e-3 * K_PROKS, 0.5, 2.0)
+# v4s5 (ocena 25. 11.: »okrogel gumb, prilepljen«): širša in višja baza (28 mm, 2,0 mm), nižja kupola
+izboklina(lt - 5e-3 * os_, 28e-3, 2.0e-3 * K_PROKS, 0.5, 2.0)
 d_l = G1 - lt; d_la = d_l @ osd
 dd_l = np.sqrt(np.linalg.norm(d_l - np.outer(d_la, osd), axis=1) ** 2 + (np.minimum(d_la, 0) / 1.6) ** 2 + d_la.clip(0) ** 2)
 # v4s3: vrh kot kupola (kvadratni profil), ne linearen stožec: od zgoraj (pogled 7) je bila konica videti kot trn pod glavico
-prof_l = (np.clip(1 - (dd_l / 16e-3) ** 2, 0, 1) ** 1.4 * 2.4e-3 + np.clip(1 - (dd_l / 9e-3) ** 2, 0, 1) ** 1.5 * 2.4e-3) * (1 - cart_m)
+prof_l = (np.clip(1 - (dd_l / 18e-3) ** 2, 0, 1) ** 1.4 * 2.4e-3 + np.clip(1 - (dd_l / 9e-3) ** 2, 0, 1) ** 1.5 * 1.4e-3) * (1 - cart_m)
 prof_l *= K_PROKS
 hp_m += prof_l; np.maximum(hrap1, smooth(0.2e-3, 1.5e-3, prof_l), out=hrap1)  # vrh: stožec s topo konico, hrapav
 # intertrohanterni greben (zadaj): od zadnjega zgornjega vogala velikega obrtca do malega obrtca, s kvadratno grčico
@@ -164,14 +165,18 @@ prox_m = (d_gt < 0.035) & (t1 > t_lt)
 gt_zad = najbolj(prox_m, zad + 0.5 * os_ + 0.2 * lat)
 cr_sidra = [gt_zad + 0.15 * (lt - gt_zad), gt_zad + 0.45 * (lt - gt_zad) + 3e-3 * zad, gt_zad + 0.8 * (lt - gt_zad) + 2e-3 * zad, lt]
 # greben se pri velikem obrtcu široko zlije z njim (σ 5,4 → 2,7 mm), proti malemu obrtcu ožji (v3s1: »klobasa«)
-greben("intertrohanterni_greben", cr_sidra, 2.4e-3 * K_PROKS, 2.7e-3, 0.8, (0.0, 0.25), sirina=lambda u: 2.0 - 1.0 * u)
+# v4s5 (ocena 25. 11.: greben je »ločena podolgovata grba«): višji in širši, enakomeren do malega obrtca
+greben("intertrohanterni_greben", cr_sidra, 3.2e-3 * K_PROKS, 3.4e-3, 0.8, (0.0, 0.1), sirina=lambda u: 2.0 - 0.7 * u)
 qt = na_povrsino(gt_zad + 0.42 * (lt - gt_zad) + 4e-3 * zad)[0]
-izboklina(qt, 8e-3, 2.6e-3 * K_PROKS, 0.9, 1.6)  # kvadratna grčica (tuberculum quadratum); v4s3 izrazitejša (v4s2: 1,4 mm)
+izboklina(qt, 9e-3, 1.4e-3 * K_PROKS, 0.9, 1.6)  # kvadratna grčica (tuberculum quadratum); v4s3 izrazitejša (v4s2: 1,4 mm)
 # trohanterna jama: medialna stran velikega obrtca zadaj, pod vrhom (pripoj m. obturator externus)
 jm = (d_gt < 0.04) & (t1 > t_lt + 0.01) & ((G1 - c0) @ zad > 0) & (N1 @ med > 0.35) & (d_h1 > 1.4 * R)
 fossa_c = G1[np.where(jm)[0][np.argsort(-t1[jm])[: max(5, int(0.05 * jm.sum()))]]].mean(0)
 fossa_c = na_povrsino(fossa_c - 2e-3 * os_)[0]
 izboklina(fossa_c, 9e-3, -3.5e-3 * (0.5 if VIR_JSON else 1.0), 0.3, 2.0)  # okrogla jama (Z-Anatomy ima podolgovato režo: zgladi jo Taubin spodaj); BodyParts3D: jamo ima, a je od zgoraj komaj vidna (v4s2) → −1,75 mm
+# v4s5 (ocena 25. 11.: veliki obrtec »tanka štrleča plošča«): masivnejši lateralno in zadaj (široka nizka kupola)
+gt_lat = najbolj((d_gt < 0.03) & (t1 > t_lt + 0.005) & (cart1 < 0.2), lat + 0.4 * zad)
+izboklina(gt_lat, 20e-3, 1.8e-3 * K_PROKS, 0.7, 2.0)
 # intertrohanterna linija (spredaj): od sprednje spodnje grčice velikega obrtca poševno navzdol medialno, pod malim
 # obrtcem se nadaljuje v spiralno linijo
 # začne pri sprednji zgornji grčici (stik velikega obrtca z vratom, ~35 mm pod vrhom obrtca), ~60 mm do pred mali obrtec
