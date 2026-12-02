@@ -73,5 +73,8 @@
   "zv.calc.error": "Non so calcolarlo. Controlla l'espressione.",
   "zv.calc.undefined": "Il risultato non è definito (per esempio divisione per 0).",
   "zv.calc.none": "Qui non c'è niente da calcolare o disegnare.",
-  "zv.err.predmeti": "Questa pagina ha già il numero massimo di note di Evklid. Continua su una nuova pagina."
+  "zv.err.predmeti": "Questa pagina ha già il numero massimo di note di Evklid. Continua su una nuova pagina.",
+  "zv.angles": "Angoli",
+  "zv.deg": "Gradi",
+  "zv.rad": "Radianti"
 }

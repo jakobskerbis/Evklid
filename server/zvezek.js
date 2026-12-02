@@ -16,7 +16,7 @@
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
-//   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [] }
+//   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
 //   o = orodje ("pero" | "oznacevalec"), b = barva (PERO_BARVE, oznacevalec samo "rumena"), d = debelina (0 | 1),
 //   r = 1 za poravnano obliko (daljica, pravokotnik, ob ravnilu: brez glajenja in pritiska),
 //   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
@@ -24,7 +24,8 @@
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
 //     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
 //     { vrsta: "graf",  id, x, y, w, h, vnos, c } graf v okvirju (levi zgornji kot, širina, višina)
-//     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika.
+//     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
+//     k = 1 koti v radianih (brez k stopinje).
 //   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
 // Sinhronizacija: vsaka stran ima različico. Zapis na staro različico se zavrne (409); odjemalec obdrži obe kopiji.
 import express from "express";
@@ -78,7 +79,8 @@ export function cistPredmet(p) {
   if (typeof p.vnos !== "string" || !p.vnos.trim() || p.vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(p.vnos)) return null;
   if (!(p.c === 0 || p.c === 1)) return null;
   if (!stevilo(p.x, -100, STRAN_W + 100) || !stevilo(p.y, -100, STRAN_H + 100)) return null;
-  const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c };
+  if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
+  const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v) } : null;
   return stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H) ? { ...osnova, w: z1(p.w), h: z1(p.h) } : null;
 }
@@ -114,7 +116,9 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   }
   const json = JSON.stringify({ v: 1, poteze, predmeti });
   if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
-  return { json };
+  // pr: 1 = odjemalec pozna predmete (2. različica). Starejši odjemalec (odprt zavihek, vrsta na napravi) vedno pošlje
+  // predmeti: [] in bi jih ob vsaki potezi izbrisal; zato PUT njegovemu zapisu pusti shranjene predmete.
+  return { json, poznaPredmete: raw.pr === 1 };
 }
 const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
 // Ime zvezka: samo besedilo (drugo, npr. seznam ali predmet, je neveljavno in da prazno ime → 400).
@@ -275,6 +279,10 @@ export function mountZvezek(app, store, { loadStudent }) {
     if (!o) return;
     const c = cistaVsebina(req.body?.vsebina);
     if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
+    if (!c.poznaPredmete) {
+      const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
+      if (prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
+    }
     if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
     if (poraba(o.s.id).bajti - o.st.velikost + c.json.length > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });
     const razlicica = o.st.razlicica + 1;

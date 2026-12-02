@@ -13,7 +13,8 @@
 //   { vrsta: "racun", id, x, y, v, vnos, c }        rezultat ob zapisu; x, y = levi rob in sredina vrstice, v = višina
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina)
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
-// Koti so v stopinjah (privzeto v kalkulatorju), integrali in odvodi v radianih (calculusEnv kot v kalkulatorju).
+//   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
+//   v radianih (calculusEnv kot v kalkulatorju).
 import { okvir } from "./poteza.js";
 import { merilo, ROB_SLIKE } from "./laso.js";
 
@@ -33,7 +34,8 @@ export function predmetIzZapisa(p) {
   if (typeof p.vnos !== "string" || !p.vnos.trim() || p.vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(p.vnos)) return null;
   if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, 900) || !stevilo(p.y, -100, 1220)) return null;
   const z1 = (v) => Math.round(v * 10) / 10;
-  const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c };
+  if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
+  const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...o, v: z1(p.v) } : null;
   return stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120) ? { ...o, w: z1(p.w), h: z1(p.h) } : null;
 }
@@ -103,60 +105,80 @@ const naloziRacunalo = () =>
     throw e;
   }));
 
-// Vrednost kot v kalkulatorju (oblika »samodejno«): točna oblika in približek, če se razlikujeta (1/3 ≈ 0,333333).
+// Vrednost kot v kalkulatorju (sci.js valueTex, oblika »samodejno«): numberTex da točno obliko in približek
+// (1/3 ≈ 0,333333) ali samo decimalni zapis; ocena (integral, vsota) in približek samo decimalno z »≈«.
+// Celo število nad 2⁵³ (r.big): točne števke, pri zelo dolgem le približek.
+const BIG_STEVK = 30;
 function vrednostTex(S, C, r, comma) {
-  const num = S.numberTex(r.value, comma);
-  if (r.approx || r.est) return `\\approx ${num}`;
-  const ex = C.exactTex(r.value);
-  return ex && ex !== num ? `= ${ex} \\approx ${num}` : `= ${num}`;
+  if (r.big && /^-?\d+$/.test(r.big)) {
+    const neg = r.big.startsWith("-");
+    const d = r.big.replace("-", "");
+    if (d.length <= BIG_STEVK) return `= ${neg ? "-" : ""}${d.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,")}`;
+    return `\\approx ${C.formatNumber(r.value, { comma }).tex}`;
+  }
+  if (r.approx || r.est || r.bigApprox) return `\\approx ${C.formatNumber(r.value, { comma }).tex}`;
+  return `= ${S.numberTex(r.value, comma)}`;
 }
+// Pogoj veljavnosti (x ≠ 1) in perioda (rešitve na [0°; 360°)) gresta v zapis, ker spremenita pomen rezultata.
+const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v ? `,\\quad ${r.v} \\in ${r.interval}` : ""}`;
 
-// Izračun prepisa. Vrne { tex, rez, graf, napaka }:
+// Izračun prepisa. Vrne { tex, rez, graf, napaka, opomba, koti }:
 //   tex   zapis vnosa (TeX), rez = rezultat (TeX) ali null, graf = izrazi za graf (zapis grafičnega kalkulatorja) ali null,
-//   napaka = { kljuc, vars } ali null (ključ besedila v public/zvezek/sl.js ali v besedilih kalkulatorja).
-export async function izracunaj(vnos, { comma = true } = {}) {
+//   napaka / opomba = { kljuc, vars } ali null (ključ besedila v public/zvezek/sl.js ali v besedilih kalkulatorja),
+//   koti = vnos uporablja kote (plošča pokaže izbiro stopinje / radiani).
+// rad: koti v radianih (privzeto stopinje, kot v kalkulatorju); integrali in odvodi vedno v radianih (calculusEnv).
+export async function izracunaj(vnos, { comma = true, rad = false, multText } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
-  if (!besedilo) return { tex: "", rez: null, graf: null, napaka: { kljuc: "zv.calc.empty" } };
+  const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
+  if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
   const [S, C] = await naloziRacunalo();
-  let env = { comma, deg: true, grad: false, vars: {}, funcs: {} };
+  let env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
   let r;
+  let koti = false;
   try {
+    koti = C.usesAngles(besedilo);
     env = S.calculusEnv(besedilo, env);
     r = S.analyze(besedilo, env);
   } catch {
     r = null;
   }
-  if (!r) return { tex: "", rez: null, graf: null, napaka: { kljuc: "zv.calc.error" } };
+  if (!r) return { ...prazno, koti, napaka: { kljuc: "zv.calc.error" } };
   if (r.error) {
     const names = (r.error.info?.names || []).join(", ");
-    return { tex: "", rez: null, graf: null, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
+    return { ...prazno, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
   }
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
   let rez = null;
+  let opomba = null;
   try {
     switch (r.kind) {
       case "value":
         rez = Number.isFinite(r.value) ? vrednostTex(S, C, r, comma) : null;
         break;
       case "solve":
-        rez = `\\Rightarrow\\ ${S.solutionTex(r, comma)}`;
+        rez = `\\Rightarrow\\ ${S.solutionTex(r, comma, "auto", multText)}${dodatek(r)}`;
+        if (!r.roots?.length && r.complex?.length) opomba = { kljuc: "sc.noReal" };
         break;
       case "ineq":
-        rez = `\\Rightarrow\\ ${S.intervalsTex(r, comma)}`;
+        rez = `\\Rightarrow\\ ${S.intervalsTex(r, comma)}${dodatek(r)}`;
         break;
       case "system":
-        rez = r.values ? `\\Rightarrow\\ ${S.systemTex(r, comma)}` : null;
+        if (r.values) rez = `\\Rightarrow\\ ${S.systemTex(r, comma)}`;
+        else opomba = { kljuc: r.none ? "sc.sysNone" : "sc.sysMany" };
         break;
       case "deriv":
-      case "cas":
         rez = r.resTex ? `= ${r.resTex}` : null;
+        break;
+      case "cas":
+        if (r.none && r.op === "limit") opomba = { kljuc: "sc.cas.limitNone" };
+        else if (r.resTex) rez = `${r.approx ? "\\approx" : "="} ${r.resTex}${r.cond ? `,\\quad ${r.cond}` : ""}`;
         break;
     }
   } catch {
     rez = null;
   }
-  const napaka = rez || graf ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, napaka };
+  const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
+  return { tex: r.tex || "", rez, graf, napaka, opomba, koti };
 }
 
 // --- izris predmetov ---
@@ -165,8 +187,8 @@ export async function izracunaj(vnos, { comma = true } = {}) {
 export const visinaPisave = (h) => Math.round(Math.max(20, Math.min(64, h * 0.8)));
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
-export async function izrisiRacun(el, p, { izrisiTex }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0 });
+export async function izrisiRacun(el, p, { izrisiTex, multText }) {
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText });
   el.style.fontSize = `${p.v || 24}px`;
   el.innerHTML = r.rez ? izrisiTex(r.rez) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
@@ -184,7 +206,7 @@ const naloziGrafiko = () =>
 // slika gre v platno predmeta (q-krat gostejša, da je ostra tudi pri povečavi). Okno grafa izbere okno.js
 // (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja (public/odpri.js).
 export async function izrisiGraf(el, p, { label, q = 2 }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0 });
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1 });
   if (!r.graf) {
     el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
     el.dataset.ok = "0";
@@ -193,6 +215,7 @@ export async function izrisiGraf(el, p, { label, q = 2 }) {
   const [{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }] = await naloziGrafiko();
   const state = emptyState();
   state.items = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
   const model = buildModel(state, { comma: p.c !== 0 });
   const host = document.createElement("div");
   host.className = "zv-graf-skrit";

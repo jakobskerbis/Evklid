@@ -201,6 +201,8 @@ async function odpriZvezek(zid) {
   // KaTeX za rezultate (rich.js); dokler se nalaga, predmet pokaže nadomestek in se izriše, ko je knjižnica tu.
   const katex = naloziKnjiznice().catch(() => {});
   const label = (k) => t(`gc.poi.${k}`);
+  // Dvojna rešitev v jeziku vmesnika (kot kalkulator, graph/sci.js multText).
+  const multText = (m) => (m === 2 ? t("sc.mult.2") : m === 3 ? t("sc.mult.3") : t("sc.mult.n", { n: m }));
   // Element živega predmeta: izris je asinhron (modul kalkulatorja in KaTeX se naložita ob prvem predmetu).
   function ustvariPredmet(p) {
     const el = document.createElement("div");
@@ -209,14 +211,14 @@ async function odpriZvezek(zid) {
     if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
-      izrisiGraf(el, p, { label, q: Math.min(4, 2 * (devicePixelRatio || 1)) }).catch(() => (el.dataset.ok = "0"));
+      izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)) }).catch(() => (el.dataset.ok = "0"));
     } else {
-      katex.then(() => izrisiRacun(el, p, { izrisiTex })).then(() => pogon?.narisi()).catch(() => (el.dataset.ok = "0"));
+      katex.then(() => izrisiRacun(el, p, { izrisiTex, multText })).catch(() => (el.dataset.ok = "0"));
     }
     return el;
   }
   let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)
-  const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma });
+  const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
   pogon = ustvariPogon(platno, {
     strani,
     samoBranje,
@@ -247,8 +249,9 @@ async function odpriZvezek(zid) {
     const iz = pogon.izbor;
     pogon.pocistiIzbor();
     if (!namen || !iz || !plosca) return;
+    const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
-    if (strani[iz.i].predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const image = slikaIzbora(iz.poteze);
     const sid = D.getStudent()?.id;
     if (!image || !sid) return;
@@ -258,35 +261,42 @@ async function odpriZvezek(zid) {
         throw new Error(e?.mreza ? t("off.noConnection") : currentLang() === "sl" && e?.message ? e.message : t("zv.readFail"));
       },
     );
-    const { dejanje, vnos } = await plosca.odpri({ namen, berem });
-    if (!dejanje || !vnos || !strani[iz.i]) return;
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem });
+    const i = strani.indexOf(stran);
+    if (!dejanje || !vnos || i < 0) return;
     const ok = iz.okvir;
-    const osnova = { id: noviId(), vnos, c: comma ? 1 : 0 };
+    const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
     if (dejanje === "graf") {
       const m = mestoGrafa(ok, { w: GRAF_W, h: GRAF_H });
-      pogon.dodajPredmet(iz.i, { vrsta: "graf", ...osnova, ...m });
+      pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
     } else {
       const v = visinaPisave(ok.h);
-      // širina rezultata še ni znana: ocena (pozneje se ne premakne, da ne skače po strani)
-      const m = mestoRezultata(ok, Math.min(360, v * 0.6 * Math.max(4, vnos.length)));
-      pogon.dodajPredmet(iz.i, { vrsta: "racun", ...osnova, x: m.x, y: m.y, v });
+      // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače)
+      const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
+      const m = mestoRezultata(ok, Math.min(700, v * 0.55 * Math.max(3, znakov)));
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, x: m.x, y: m.y, v });
     }
     orodja.nastaviOrodje("pero");
   }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
     if (!plosca) return;
-    const { dejanje, vnos } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p });
+    // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
+    const { dejanje, vnos, rad } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
     if (!dejanje) return;
     if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
     if (!vnos) return;
+    const kot = rad ? { k: 1 } : {};
     if (dejanje === p.vrsta) {
-      if (vnos !== p.vnos) pogon.zamenjajPredmet(p, { ...p, id: noviId(), vnos, c: comma ? 1 : 0 });
+      if (vnos !== p.vnos || rad !== (p.k === 1)) {
+        const { k, ...brez } = p;
+        pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos });
+      }
       return;
     }
     // Račun ↔ graf na istem mestu zapisa.
     const ok = p.vrsta === "graf" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
-    const osnova = { id: noviId(), vnos, c: comma ? 1 : 0 };
+    const osnova = { id: noviId(), vnos, c: p.c, ...kot };
     pogon.zamenjajPredmet(p, dejanje === "graf" ? { vrsta: "graf", ...osnova, ...mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }) } : { vrsta: "racun", ...osnova, x: p.x, y: p.y, v: visinaPisave(40) });
   }
 

@@ -73,5 +73,8 @@
   "zv.calc.error": "Ovo ne znam izračunati. Provjeri zapis.",
   "zv.calc.undefined": "Rezultat nije definiran (na primjer dijeljenje s 0).",
   "zv.calc.none": "Ovdje nema ničega za izračunati ili nacrtati.",
-  "zv.err.predmeti": "Na ovoj stranici je već najviše Evklidovih zapisa. Nastavi na novoj stranici."
+  "zv.err.predmeti": "Na ovoj stranici je već najviše Evklidovih zapisa. Nastavi na novoj stranici.",
+  "zv.angles": "Kutovi",
+  "zv.deg": "Stupnjevi",
+  "zv.rad": "Radijani"
 }

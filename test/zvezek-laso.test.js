@@ -43,19 +43,38 @@ test("mesto rezultata desno od zapisa ali pod njim; graf pod zapisom ali nad nji
   assert.ok(visinaPisave(5) >= 20 && visinaPisave(500) <= 64);
 });
 
-test("izračun prepisa z javnimi funkcijami kalkulatorja (vrednost, enačba, neenačba, sistem, izraz, napaka)", async () => {
-  const r1 = await izracunaj("2+3*4");
-  assert.equal(r1.rez, "= 14");
-  assert.equal(r1.graf, null);
-  assert.match((await izracunaj("1/3+1/6")).rez, /\\frac\{1\}\{2\}.*\\approx 0\{,\}5/);
-  assert.equal((await izracunaj("2,5*4")).rez, "= 10", "decimalna vejica");
-  assert.equal((await izracunaj("2.5*4", { comma: false })).rez, "= 10", "decimalna pika");
-  assert.match((await izracunaj("sin(30)")).rez, /0\{,\}5/, "koti v stopinjah kot v kalkulatorju");
+test("izračun prepisa z javnimi funkcijami kalkulatorja: zapis rezultata kot v kalkulatorju", async () => {
+  const rez = async (v, o) => (await izracunaj(v, o)).rez;
+  assert.equal(await rez("2+3*4"), "= 14");
+  assert.equal((await izracunaj("2+3*4")).graf, null);
+  // točna oblika enkrat, nato približek (pregled: prej dvakrat »½ ≈ ½ ≈ 0,5«)
+  assert.equal(await rez("1/3+1/6"), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal(await rez("sqrt(2)"), "= \\sqrt{2} \\approx 1{,}414214");
+  assert.equal(await rez("2,5*4"), "= 10", "decimalna vejica");
+  assert.equal(await rez("2.5*4", { comma: false }), "= 10", "decimalna pika");
+  // koti: privzeto stopinje (kot kalkulator), na izbiro radiani; plošča izbiro pokaže, ko vnos uporablja kote
+  assert.equal(await rez("sin(30)"), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal(await rez("sin(pi/6)", { rad: true }), "= \\frac{1}{2} \\approx 0{,}5");
+  assert.equal((await izracunaj("sin(30)")).koti, true);
+  assert.equal((await izracunaj("2+3")).koti, false);
+  // velika cela števila: točne števke, ne zaokroženo z »=«
+  assert.equal(await rez("2^60"), "= 1\\,152\\,921\\,504\\,606\\,846\\,976");
+  assert.match(await rez("60!"), /^\\approx /);
   const e = await izracunaj("x^2-5x+6=0");
-  assert.match(e.rez, /x_\{1\} = 2.*x_\{2\} = 3/);
+  assert.equal(e.rez, "\\Rightarrow\\ x_{1} = 2,\\quad x_{2} = 3");
   assert.deepEqual(e.graf, ["y = x^2-5x+6"]);
-  assert.match((await izracunaj("2x+3>7")).rez, /x \\in \(2/);
-  assert.match((await izracunaj("x+y=3; x-y=1")).rez, /x = 2.*y = 1/);
+  // pogoj veljavnosti in perioda sta del zapisa (sicer bi bil rezultat napačen)
+  assert.equal(await rez("(x-1)/(x-1)=1"), "\\Rightarrow\\ x \\in \\mathbb{R},\\quad x \\ne 1");
+  assert.match(await rez("sin(x)=1/2"), /x_\{1\} = 30\^\{\\circ\}.*x \\in \[0\^\{\\circ\};\\,360\^\{\\circ\}\)$/);
+  // dvojna rešitev v jeziku vmesnika
+  assert.match(await rez("x^2-2x+1=0", { multText: () => "double root" }), /double root/);
+  assert.match(await rez("2x+3>7"), /x \\in \(2/);
+  assert.equal(await rez("x+y=3; x-y=1"), "\\Rightarrow\\ x = 2,\\quad y = 1");
+  // opombe kalkulatorja
+  assert.equal((await izracunaj("x+y=2; x+y=3")).opomba?.kljuc, "sc.sysNone");
+  assert.equal((await izracunaj("x+y=2; 2x+2y=4")).opomba?.kljuc, "sc.sysMany");
+  assert.equal((await izracunaj("x^2=-4")).opomba?.kljuc, "sc.noReal");
+  assert.equal((await izracunaj("limita(1/x;x;0)")).opomba?.kljuc, "sc.cas.limitNone");
   const iz = await izracunaj("x^2-1");
   assert.equal(iz.rez, null);
   assert.deepEqual(iz.graf, ["y = x^2-1"]);
@@ -68,13 +87,13 @@ test("izračun prepisa z javnimi funkcijami kalkulatorja (vrednost, enačba, nee
 test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
   assert.equal(MAX_PREDMETOV, MAX_S);
   const racun = { vrsta: "racun", id: "pabc1", x: 212.04, y: 320, v: 24, vnos: "2+3*4", c: 1 };
-  const graf = { vrsta: "graf", id: "pabc2", x: 100, y: 352, w: 360, h: 260, vnos: "x^2-1", c: 0 };
+  const graf = { vrsta: "graf", id: "pabc2", x: 100, y: 352, w: 360, h: 260, vnos: "sin(x)", c: 0, k: 1 };
   assert.deepEqual(cistPredmet(racun), { ...racun, x: 212 });
   assert.deepEqual(cistPredmet({ ...graf, slika: "data:image/png;base64,AAAA" }), graf, "neznana polja odpadejo");
   for (const p of [racun, graf]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
-    { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 },
+    { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
   ];
   for (const p of slabi) {
     assert.equal(cistPredmet(p), null, JSON.stringify(p));
@@ -84,6 +103,8 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   assert.deepEqual(JSON.parse(ok.json).predmeti.map((p) => p.vrsta), ["racun", "graf"]);
   assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, x: "1" }] }).napaka);
   assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
+  assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [], pr: 1 }).poznaPredmete, true);
+  assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf"]);
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
 });

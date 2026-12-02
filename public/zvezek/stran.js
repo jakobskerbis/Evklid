@@ -302,7 +302,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     strani.forEach((st, i) => {
       for (const p of st.predmeti || []) {
         videni.add(p);
+        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
+        const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         let el = elementi.get(p);
+        // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
+        if (!el && !vidno) continue;
         if (!el) {
           el = ustvariPredmet(p);
           el.classList.add("zv-predmet");
@@ -310,9 +315,6 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
           elementi.set(p, el);
           plastPredmetov.append(el);
         }
-        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
-        const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
-        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         el.hidden = !vidno;
         if (!vidno) continue;
         const sx = (p.x - kam.x) * kam.s;

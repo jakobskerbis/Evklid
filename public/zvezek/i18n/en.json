@@ -73,5 +73,8 @@
   "zv.calc.error": "I can't calculate this. Check the expression.",
   "zv.calc.undefined": "The result is undefined (for example division by 0).",
   "zv.calc.none": "There is nothing to calculate or draw here.",
-  "zv.err.predmeti": "This page already has the most Evklid notes it can hold. Continue on a new page."
+  "zv.err.predmeti": "This page already has the most Evklid notes it can hold. Continue on a new page.",
+  "zv.angles": "Angles",
+  "zv.deg": "Degrees",
+  "zv.rad": "Radians"
 }

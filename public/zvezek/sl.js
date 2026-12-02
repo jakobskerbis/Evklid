@@ -75,5 +75,8 @@ export default {
   "zv.calc.error": "Tega ne znam izračunati. Preveri zapis.",
   "zv.calc.undefined": "Rezultat ni definiran (na primer deljenje z 0).",
   "zv.calc.none": "Tu ni ničesar za izračunati ali narisati.",
+  "zv.angles": "Koti",
+  "zv.deg": "Stopinje",
+  "zv.rad": "Radiani",
   "zv.err.predmeti": "Na tej strani je že največ Evklidovih zapisov. Nadaljuj na novi strani.",
 };

@@ -211,6 +211,12 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       assert.equal(await p.locator('.zv-predmet[data-vrsta="racun"]').count(), 0, "račun je zamenjan z grafom");
       assert.ok((await zelenihTock(p, '.zv-predmet[data-vrsta="graf"] canvas')) > 200, "zelena krivulja");
       await posnetek(p, "5-graf");
+      // Razveljavi zamenjavo vrne račun, Ponovi spet graf.
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => /14/.test(document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || ""));
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="graf"]').count(), 0);
+      await p.locator("[data-ponovi]").click();
+      await p.locator('.zv-predmet[data-vrsta="graf"] canvas').waitFor({ timeout: 20000 });
       s = await streznik(p, a.sid, z.id);
       assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => [x.vrsta, x.vnos]), [["graf", "x^2-5x+6=0"]]);
 
@@ -266,6 +272,20 @@ test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar"
       await polje.fill("2,5*4");
       await p.waitForFunction(() => /10/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
       assert.equal(await p.locator('.zv-prepis [data-dejanje="graf"]').isDisabled(), true, "število nima grafa");
+      assert.equal(await p.locator(".zv-prepis-koti").isVisible(), false, "brez kotov ni izbire stopinj");
+      // Koti: privzeto stopinje, izbira radianov spremeni rezultat.
+      await polje.fill("sin(30)");
+      await p.waitForFunction(() => /0,5/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(await p.locator('.zv-prepis-koti [data-koti="deg"]').getAttribute("aria-pressed"), "true");
+      await p.locator('.zv-prepis-koti [data-koti="rad"]').click();
+      await p.waitForFunction(() => /0,988/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      // Esc zapre ploščo.
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-prepis").waitFor({ state: "detached" });
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.locator(".zv-prepis").waitFor({ state: "visible" });
       await p.locator(".zv-prepis [data-zapri]").click();
       assert.equal(await p.locator(".zv-prepis").count(), 0);
       assert.equal(await p.locator(".zv-predmet").count(), 0);
@@ -273,5 +293,28 @@ test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar"
     } finally {
       await ctx.close();
     }
+  });
+});
+
+test("Zvezek 2: zapis starejšega odjemalca (brez pr: 1) ne izbriše Evklidovih predmetov", async () => {
+  await withServer([], async ({ signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "M" } })).body.zvezek;
+    const pot = `/api/students/${a.sid}/zvezek/${z.id}`;
+    const st = (await a.c(pot)).body.strani[0];
+    const predmet = { vrsta: "racun", id: "p1", x: 200, y: 300, v: 24, vnos: "2+3", c: 1 };
+    let r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [predmet], pr: 1 }, razlicica: st.razlicica } });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    // stari odjemalec: predmeti: [] brez oznake → predmeti ostanejo
+    r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [{ o: "pero", b: "modra", d: 0, t: [400, 400, 50, 4, 4, 0] }], predmeti: [] }, razlicica: r.body.razlicica } });
+    assert.equal(r.status, 200);
+    let v = (await a.c(pot)).body.strani[0].vsebina;
+    assert.equal(v.poteze.length, 1);
+    assert.deepEqual(v.predmeti, [predmet]);
+    // nov odjemalec: izbris predmetov velja
+    r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [], pr: 1 }, razlicica: r.body.razlicica } });
+    v = (await a.c(pot)).body.strani[0].vsebina;
+    assert.deepEqual(v.predmeti, []);
+    assert.equal(v.pr, undefined, "oznaka se ne shrani");
   });
 });

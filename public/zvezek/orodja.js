@@ -12,7 +12,8 @@ function preberi() {
   try {
     const v = JSON.parse(localStorage.getItem(KLJUC) || "{}");
     return {
-      orodje: ["pero", "oznacevalec", "radirka", "laso"].includes(v.orodje) ? v.orodje : "pero",
+      // Laso se ne zapomni: ob odprtju zvezka prva poteza piše.
+      orodje: ["pero", "oznacevalec", "radirka"].includes(v.orodje) ? v.orodje : "pero",
       barva: UCENCEVE_BARVE.includes(v.barva) ? v.barva : "modra",
       debelina: v.debelina === 1 ? 1 : 0,
     };

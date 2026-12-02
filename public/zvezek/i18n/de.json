@@ -73,5 +73,8 @@
   "zv.calc.error": "Das kann ich nicht berechnen. Prüfe die Eingabe.",
   "zv.calc.undefined": "Das Ergebnis ist nicht definiert (zum Beispiel Division durch 0).",
   "zv.calc.none": "Hier gibt es nichts zu berechnen oder zu zeichnen.",
-  "zv.err.predmeti": "Auf dieser Seite sind schon die meisten Evklid-Einträge. Mach auf einer neuen Seite weiter."
+  "zv.err.predmeti": "Auf dieser Seite sind schon die meisten Evklid-Einträge. Mach auf einer neuen Seite weiter.",
+  "zv.angles": "Winkel",
+  "zv.deg": "Grad",
+  "zv.rad": "Bogenmaß"
 }
