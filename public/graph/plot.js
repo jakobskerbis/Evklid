@@ -191,6 +191,7 @@ export class GraphView {
     const C = this.colors();
     this.C = C;
     this.asymPlaced = null; // oznake asimptot te sličice (skupne vsem funkcijam)
+    this.asymBudget = 1; // koliko funkcijam v tej sličici na novo poiščemo pole
     const state = this.hooks.getState();
     const model = this.hooks.getModel();
     const st = state.settings || {};
@@ -724,11 +725,13 @@ export class GraphView {
     const key = `${v.xmin}|${v.xmax}|${this.W}`;
     if (c.key !== key) {
       // med premikanjem največ vsakih 150 ms (prejšnji poli so v koordinatah grafa, ostanejo pravilni), nato še enkrat
+      // v eni sličici največ ena funkcija (pregled 28. 11.: šest funkcij hkrati je pri oddaljenem pogledu zatikalo)
       const now = performance.now();
-      if (c.poles && now - c.t < 150) {
+      if (c.poles && (now - c.t < 150 || !(this.asymBudget > 0))) {
         clearTimeout(this.asymTimer);
-        this.asymTimer = setTimeout(() => this.draw(), 160);
+        this.asymTimer = setTimeout(() => this.draw(), now - c.t < 150 ? 160 - (now - c.t) : 20);
       } else {
+        this.asymBudget = (this.asymBudget || 0) - 1;
         c.key = key;
         c.t = now;
         // le, kjer gre f res proti ±∞ (pregled 28. 11.: x · sin x ob oddaljenem pogledu ni imel polov pri vrhovih);
