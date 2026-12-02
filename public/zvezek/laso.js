@@ -125,7 +125,7 @@ export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false, stopinje = fa
     for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= a * (1 - 1e-9)) return m * e;
     return 10 * e;
   };
-  const lepoKot = (a) => [15, 30, 45, 90, 180, 360, 720].find((m) => m >= a * (1 - 1e-9)) ?? lepo(a);
+  const lepoKot = (a) => [15, 30, 45, 60, 90, 120, 180, 270, 360, 450, 540, 720, 900, 1080, 1440, 1800, 3600].find((m) => m >= a * (1 - 1e-9)) ?? 15 * lepo(a / 15);
   const lepoX = stopinje && !kvadratno ? lepoKot : lepo;
   const nx = w / g, ny = h / g;
   // brez napak plavajoče vejice (0,1 · 3 = 0,30000000000000004)

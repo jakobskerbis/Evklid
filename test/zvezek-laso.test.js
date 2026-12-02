@@ -181,8 +181,6 @@ test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => 
 
 // --- oznake osi s pisavo roke (j 2. 12. 2026) ---
 
-
-
 test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   const o = oznakeOsi({ xmin: -3.5, xmax: 5.5, ymin: -8, ymax: 18 }, { w: 360, h: 260, mreza: 20 });
   assert.equal(o.ax, 140);
@@ -198,8 +196,6 @@ test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   assert.equal(d.dy, 2);
 });
 
-
-
 test("kotne funkcije v stopinjah: dve periodi, kvadratek deljiv s 15°, prava oblika", async () => {
   const { oknoPeriode } = await import("../public/zvezek/evklid.js");
   const { buildModel, emptyState, newId } = await import("../public/graph/model.js");
@@ -214,4 +210,17 @@ test("kotne funkcije v stopinjah: dve periodi, kvadratek deljiv s 15°, prava ob
   assert.equal(ux % 15, 0);
   assert.ok(uy <= 0.25, `sin x ni stisnjen v črto (${uy} na kvadratek)`);
   assert.ok(k.xmin <= -360 && k.xmax >= 360 && k.ymin <= o.ymin && k.ymax >= o.ymax);
+});
+
+test("kotne funkcije: premaknjen val ostane val, velike periode deljive s 15°", async () => {
+  const { oknoPeriode } = await import("../public/zvezek/evklid.js");
+  const { buildModel, emptyState, newId } = await import("../public/graph/model.js");
+  const st = emptyState();
+  st.settings.deg = true;
+  st.items = [{ id: newId(), type: "expr", text: "y = 100 + sin(x)", color: 2 }];
+  const o = oknoPeriode(buildModel(st, { comma: true }), 360);
+  assert.ok(o.ymin > 98 && o.ymax < 102, JSON.stringify(o));
+  const k = oknoNaKaro({ xmin: -3600, xmax: 3600, ymin: -1, ymax: 1 }, { w: 360, h: 260, g: 20, stopinje: true });
+  assert.equal(((k.xmax - k.xmin) / 18) % 15, 0);
+  assert.ok(k.xmin <= -3600 && k.xmax >= 3600 && k.xmax - k.xmin < 9000, JSON.stringify(k));
 });

@@ -307,9 +307,9 @@ function pisiOznake(g, v, p, mreza, { stopinje = false } = {}) {
 }
 
 // Okno za kotne funkcije: x ∈ [−P, P], y iz vrednosti krivulj na tem intervalu (brez skokov tan: 5.–95. percentil),
-// z osjo x in 15 % prostora (prileganje kalkulatorja s podano osjo x ohrani razmerje osi in sin x stisne v črto).
+// z osjo x, kadar je blizu, in 15 % prostora (prileganje kalkulatorja s podano osjo x ohrani razmerje osi in sin x stisne v črto).
 export function oknoPeriode(model, P) {
-  const ys = [0];
+  const ys = [];
   for (const o of model?.items || []) {
     if (o.kind !== "y" || typeof o.fn !== "function") continue;
     for (let i = 0; i <= 400; i++) {
@@ -324,7 +324,11 @@ export function oknoPeriode(model, P) {
   }
   ys.sort((a, b) => a - b);
   const q = (t) => ys[Math.min(ys.length - 1, Math.max(0, Math.round(t * (ys.length - 1))))];
-  let [y0, y1] = ys.length > 40 ? [Math.min(0, q(0.05)), Math.max(0, q(0.95))] : [ys[0], ys[ys.length - 1]];
+  if (!ys.length) ys.push(0);
+  let [y0, y1] = ys.length > 40 ? [q(0.05), q(0.95)] : [ys[0], ys[ys.length - 1]];
+  // os x v oknu, če je blizu (ne pa pri y = 100 + sin x: val bi bil ravna črta)
+  if (y0 > 0 && y0 <= y1 - y0) y0 = 0;
+  if (y1 < 0 && -y1 <= y1 - y0) y1 = 0;
   if (!(y1 > y0)) [y0, y1] = [y0 - 1, y1 + 1];
   const rob = 0.15 * (y1 - y0);
   return { xmin: -P, xmax: P, ymin: y0 - rob, ymax: y1 + rob };
