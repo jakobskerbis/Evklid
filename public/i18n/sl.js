@@ -1157,6 +1157,7 @@ export default {
   "gc.numbers": "Števila na oseh",
   "gc.arrows": "Puščice na oseh",
   "gc.square": "Enako merilo na obeh oseh",
+  "gc.asym": "Asimptote",
   "gc.piX": "Os x v korakih π",
   "gc.angles": "Koti",
   "gc.rad": "Radiani",
