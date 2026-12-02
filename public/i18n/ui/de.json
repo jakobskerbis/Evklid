@@ -1030,6 +1030,7 @@
   "gc.arrows": "Pfeile an den Achsen",
   "gc.square": "Gleicher Maßstab auf beiden Achsen",
   "gc.asym": "Asymptoten",
+  "gc.curveLabels": "Kurvennamen",
   "gc.piX": "x-Achse in π-Schritten",
   "gc.angles": "Winkel",
   "gc.rad": "Bogenmaß",

@@ -1514,7 +1514,7 @@ export function createCalculator(root, opts) {
     const v = state.view;
     const num = (x) => fmt(Number(x.toPrecision(4)));
     const html = `<div class="gc-pop-h">${esc(t("gc.settings"))}</div>
-      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}${chk("asym", t("gc.asym"))}
+      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}${chk("asym", t("gc.asym"))}${chk("curveLabels", t("gc.curveLabels"))}
       <label class="gc-check"><input type="checkbox" data-set="piX" ${st.piX ? "checked" : ""}> ${esc(t("gc.piX"))}</label>
       <div class="gc-pop-h">${esc(t("gc.angles"))}</div>
       <div class="seg gc-seg"><button type="button" data-deg="0" class="${st.deg ? "" : "active"}">${esc(t("gc.rad"))}</button><button type="button" data-deg="1" class="${st.deg ? "active" : ""}">${esc(t("gc.deg"))}</button></div>
