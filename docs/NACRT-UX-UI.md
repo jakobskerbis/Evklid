@@ -37,6 +37,24 @@ Ukaz: `node scripts/posnetki-naprave.cjs --naprave tel-390 --teme temna`. Na 2 j
 
 Odpravljenega še ni nič. Commita na `main` po `fe998f2` (#1076, #1068) se UX-ugotovitev ne dotikata.
 
+## 2a. Stanje 1. 12. 2026 (seja UI/UX)
+
+Od 1. 12. 2026 ima UI/UX eno sejo (`CLAUDE.md`). Združeno od priprave načrta:
+- **PR 1** #1127: plasti `--z-*`, `data-ne-prekrij`, mehurček in obvestilo ne prekrijeta kontrolnikov (UX-022, UX-023, UX-101, UX-104, UX-105).
+- **PR 2** #1128: ležeč telefon, stanje ob obratu, Evklidova tipkovnica ob strani (UX-100 klepet, UX-101, UX-102, UX-106 postavitev).
+- **PR 3** večinoma #1163 (K-11): axe 19/20 glavnih zaslonov, ostanki spodaj. #1196: klikljive črke v formulah ≥ 24 px.
+
+Dimni test `--naprave tel-390,ipad-820 --teme temna` na `cfc2239`: **5 težav**, po popravkih te seje **0**.
+- **UX-103 potrjena napaka, ne lažni alarm:** `.form input:focus { outline: none }` skrije obrobo, `.goal-date input[type=date]` v `ui.css` pa vrne sivi rob, zato fokus datuma v uvodu ni bil viden. Popravek: `ui.css` (rob in obroba v barvi `--accent`).
+- **UX-108 (nova, P2):** ležeč telefon, pasici »Preizkusni način« in »Testna različica« z dolgim besedilom sta vzeli 130 px od 390 px; uvodu je ostalo 201 px. Popravek: `touch.css`, pasici v eni vrstici kot pokončno (uvod ima zdaj 263 px).
+- **Nastavitve ležeče 5,0 zaslona (meja 3,5):** merilo je bilo zasnovano za pokončno lego. Preverjanje zdaj šteje v višinah pokončnega zaslona (ležeče 2,3).
+  To je sprememba merila, ne zaslona: ležeče je vidni del pogleda le ~186 px, zato so nastavitve še vedno ~11 vidnih višin. Odprto kot UX-114.
+
+Odprto:
+- PR 3 ostanek: gumbi z izbiro odgovora, ki so samo formula (Vadba za izpit), nimajo imena (`button-name`); potreben je izgovor formul v slovenščini.
+- PR 4 iPad: tablica na dotik do 1240 px dobi telefonsko postavitev (tudi iPad 1180 × 820 ležeče). Predlog: postavitev po prostoru, ne po vrsti naprave.
+- PR 6 videz, PR 7 končna validacija na vseh 8 napravah v obeh temah.
+
 ## 3. Register ugotovitev
 
 Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je nedostopno, P3 = videz.
@@ -48,11 +66,21 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-100 | P2 | Ležeči telefon | Mali navpični drsniki ▲▼ (6×, 3 elementi) | `div.messages`, `div.sc-history`, `main.view.narrow` | 844 × 390, klepet, kalkulator, naloga | PR 2. `sc-history` je kalkulator, zato gre v register AUDIT | Dimni test: 0 opozoril »mali navpični drsnik« |
 | UX-101 | P1 | Ležeči telefon | Stran je za 18–40 px višja od zaslona, zato drsi stran in ne pogled | `klepet-prijava-tel`, `klepet-funkcija-tel` | 844 × 390, klepet z odprtim vnosom | PR 2: višina pogleda (`dvh`, `visualViewport`, varna območja) | 0 opozoril »cela stran je višja« |
 | UX-102 | za preverbo | Ležeči telefon | Klik `[view-chat]` ne uspe v 5 s. Na posnetku je klepet že odprt, zato je to lahko napaka testa | korak `tel-klepet` | 844 × 390, spodnja vrstica | PR 2 | korak uspe; vsi gumbi menija so vidni in klikljivi |
-| UX-103 | za preverbo | Fokus | Fokus na datumskem polju ni viden. Verjetno lažni alarm: Chromium pri `type=date` označi notranji del polja | `input#onb-goal-date`, obe legi | Tab skozi uvodni ogled | PR 3 | Tipkovnica: 0 težav |
+| UX-103 | rešeno 1. 12. | Fokus | Fokus na datumskem polju ni viden. Potrjena napaka (§2a), ne lažni alarm | `input#onb-goal-date`, obe legi | Tab skozi uvodni ogled | PR 3 | Tipkovnica: 0 težav |
 | UX-104 | P1 | Prekrivanje | Mehurček prekrije polje »Kaj je narobe…« pri prijavi napake | `lekcija-prijava-tel`, 390 pokončno | Lekcija → prijavi napako | PR 1 | kot UX-022 |
 | UX-105 | P2 | Prekrivanje | Obvestila in plavajoči elementi prekrijejo odgovore, lekcije in simulacije | Zunanji pregled | Obvestilo med lekcijo ali simulacijo | PR 1 | Nov test prekrivanja: obvestilo ne prekrije nobenega kontrolnika |
 | UX-106 | P1 | Ležeči telefon, vnos | Tipkovnica za vnos (123/ABC/f(x)) zasede ves zaslon 844 × 390, besedila naloge se ne vidi | `tel-390-lezece-temna/024-tel-naloga.png` | Naloga, odpri vnos | `vnos-formul.js` je kalkulator, zato gre v register AUDIT; postavitev okoli tipkovnice reši PR 2 | Naloga in vnos sta hkrati vidna |
 | UX-107 | P2 | Prekrivanje | Števec korakov »1/11« prekrije besedilo »Cilji: …« | `tel-390-pokoncno-temna/036-lekcija-prijava-tel.png` | Lekcija po korakih, 390 pokončno | Najprej preveriti #1050 (profil A), sicer PR 1 | Števec ne prekrije besedila |
+| UX-108 | rešeno | Ležeči telefon | Pasici z dolgim besedilom vzameta 130 px od 390 px | dimni test 1. 12. | 844 × 390, uvod | ta seja, `touch.css` | Pasica v eni vrstici |
+| UX-109 | P1, pilot | Račun | Zaslon »Ustvari profil« se po registraciji odpre na sredini (drsi `#view-auth`, ne okno); »Za koga je profil?« ni viden | pregled pilota 1. 12. | EVKLID_ACCOUNTS=1, nov račun | ta seja, `account.js` `naVrh()` | `test/profil-na-vrhu.test.js` (telefon, iPad, 1440) |
+| UX-110 | P1, pilot | Telefon pokončno, vnos | Evklidova tipkovnica dvigne polje na sredino, besedilo naloge zdrsne pod glavo. Po preverbi #1243: sledenje se po »Preveri« ustavi in pogleda nikoli ne vleče navzgor; kartica, ki gre ravno še na zaslon, je cela nad tipkovnico (rob do 8 px); daljša gre na vrh | pregled pilota 1. 12., preverba #1243 | Vadnica, prva naloga, 390 × 844, iPad | ta seja, `tipkovnica.js` `pokaziNalogo()`, `slediNalogi()` | `test/tipkovnica-naloga.test.js` (11 primerov) |
+| UX-111 | P2, po pilotu | Navigacija | Na računalniku ni zavihka Matura (je Tekmovanja), čeprav je cilj matura | pregled pilota 1. 12. | 1440, cilj matura | – | Zavihek sledi cilju |
+| UX-112 | P2, po pilotu | Besedila | Trije podobni »testi«: Test predznanja, Preizkus znanja, Preskoči s preizkusom znanja | pregled pilota 1. 12. | Učna pot | – | En izraz za en pojem |
+| UX-113 | P3, po pilotu | Glava | Učencu je prikazan strošek »0,00 €« | pregled pilota 1. 12. | glava, profil učenca | – | Strošek vidi samo skrbnik |
+| UX-114 | P3 | Ležeči telefon | Nastavitve so ležeče ~11 vidnih višin (pogled ~186 px pod glavo in pasicami); merilo dimnega testa šteje v pokončnih zaslonih | pregled profila B 1. 12. | 844 × 390, Nastavitve | – | Glava in pasice ležeče nižje ali Nastavitve v dveh stolpcih |
+| UX-115 | P2 | Račun, pilot | Obvestilo »Koda vabila je shranjena …« 4 s prekrije vprašanje »Za koga je profil?« (zaslon je zdaj na vrhu) | pregled profila B 1. 12. | 360 × 740, vabilo → registracija | – | Obvestilo ne prekrije prvega kontrolnika |
+| UX-116 | P3 | Ležeči telefon | Razkriti namigi segajo pod tipkovnico ob strani | pregled profila B 1. 12. | 844 × 390, naloga, Namig | – | Namig levo od tipkovnice |
+| UX-117 | P2 | Jeziki | Zaslon »Ustvari profil« je v drugih jezikih večinoma slovenski (nizi v `childForm` brez ključev) | pregled profila B 1. 12. | en, de, hr, it, hu | – | Ključi v živih jezikih (besedilo soglasja odobri j) |
 
 ### axe-core (PR 3)
 
