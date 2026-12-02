@@ -184,6 +184,7 @@
 .gc-cell[readonly] { color: var(--muted); }
 .gc-reg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .gc-reg-pick { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; }
+.gc-tnum { width: 6.5em; min-height: 36px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; }
 .gc-fit { flex-wrap: wrap; }
 .gc-r2 { color: var(--muted); font-weight: 700; }
 .gc-check { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem; min-height: 36px; cursor: pointer; }
