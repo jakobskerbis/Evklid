@@ -393,10 +393,10 @@ T vretenasta(vec2 p, vec2 cc, vec2 os, vec2 cid, float meja, vec4 h, float jk0, 
   T t = prazno();
   vec2 q = vec2(dot(p - cc, os), dot(p - cc, vec2(-os.y, os.x)));
   float L = 4.0 + 1.5 * h.x;
-  float tc = clamp(abs(q.x) / (L + 5.0), 0.0, 1.0);
-  float dc = sdKapsula(q, L + 3.0, 1.55 * (1.0 - 0.55 * tc * tc));     // vreteno: proti koncema tanjše
+  float tc = clamp(abs(q.x) / (L + 6.5), 0.0, 1.0);
+  float dc = sdKapsula(q, L + 4.0, 1.85 * (1.0 - 0.5 * tc * tc));     // vreteno: proti koncema tanjše
   t.cc = cc; t.jc = cc; t.cid = cid; t.smer = os;
-  if (dc > 0.0 || meja < 0.25) {
+  if (dc > 0.0 || meja < 0.2) {
     t.snov = S_KOLAGEN; t.dye = vec3(0.05, 0.4 + 0.04 * sumL(p * 0.7, 1.2, px), 0.0);
     return t;
   }
@@ -409,19 +409,44 @@ T vretenasta(vec2 p, vec2 cc, vec2 os, vec2 cid, float meja, vec4 h, float jk0, 
   if (jk > 0.5) t.snov = S_JEDRO;
   return t;
 }
+// Voronoi v pasu okoli folikla, periodičen po obodu (N celic): brez šiva tam, kjer se kot zavrti naokoli.
+// x: (lok v celicah 0..N, polmer v celicah). Vrne Vor v enotah mreže.
+Vor vorKrog(vec2 x, float N, float jit) {
+  vec2 n = floor(x), f = x - n, mg = vec2(0), mr = vec2(0);
+  float md = 8.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(i, j);
+    vec2 r = g + 0.5 + jit * (h22(vec2(mod(n.x + g.x, N), n.y + g.y)) - 0.5) - f;
+    float d = dot(r, r);
+    if (d < md) { md = d; mr = r; mg = g; }
+  }
+  float rob = 8.0;
+  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+    vec2 g = mg + vec2(i, j);
+    vec2 r = g + 0.5 + jit * (h22(vec2(mod(n.x + g.x, N), n.y + g.y)) - 0.5) - f;
+    vec2 dr = r - mr;
+    if (dot(dr, dr) > 1e-6) rob = min(rob, dot(0.5 * (mr + r), normalize(dr)));
+  }
+  vec2 id = n + mg;
+  return Vor(vec2(mod(id.x, N), id.y), x + mr, sqrt(md), rob, vec2(1.0, 0.0));
+}
 // Stroma, ki se ovije okoli folikla (kot teka): celice v krogih okoli središča C (polmer folikla Rf, pas debeline d0).
 // Celice so v sistemu (lok, polmer), središče in os celice sta zato stalna v vsaki celici (toge celice pri TEM).
+// Celica je dolga 20 µm po obodu in 4 µm počez; jedro le, če celica ni prerezana na robu pasu.
 T stromaOkoli(vec2 p, vec2 C, float Rf, float d0, float seme, float px) {
   vec2 q = p - C;
   float r = length(q);
-  float Rm = Rf + 0.5 * d0;
+  float N = max(3.0, floor(6.2832 * (Rf + 0.5 * d0) / 20.0 + 0.5));
   float th = mod(atan(q.y, q.x) + seme, 6.2832);
-  Vor v = vor(vec2(th * Rm, r - Rf), 4.0, vec2(5.0, 1.0), 0.0, 0.9);
-  float thc = v.c.x / Rm - seme;
+  Vor v = vorKrog(vec2(th / 6.2832 * N, (r - Rf) / 4.0), N, 0.9);
+  float thc = v.c.x / N * 6.2832 - seme;
+  float yc = v.c.y * 4.0;                       // odmik središča celice od roba folikla (µm)
   vec2 rs = vec2(cos(thc), sin(thc));
-  vec2 cc = C + (Rf + v.c.y) * rs;
-  vec4 h = h42(v.id + 53.0 * seme);
-  return vretenasta(p, cc, vec2(-rs.y, rs.x), v.id + 53.0 * seme, min(v.rob, d0 - (r - Rf)), h, step(h.y, 0.95), px);
+  vec2 cc = C + (Rf + yc) * rs;
+  vec2 cid = v.id + 53.0 * seme;
+  vec4 h = h42(cid);
+  float jk0 = step(h.y, 0.95) * step(2.0, yc) * step(2.0, d0 - yc);
+  return vretenasta(p, cc, vec2(-rs.y, rs.x), cid, min(v.rob * 4.0, min(r - Rf, d0 - (r - Rf))), h, jk0, px);
 }
 T tkivo(vec2 p, float px) {
   T t = prazno();
@@ -477,8 +502,16 @@ T tkivo(vec2 p, float px) {
   Vor v = vor(p - P.c, 4.0, vec2(5.0, 1.0), kot, 0.9);
   v.c += P.c;
   vec4 h = h42(v.id + 97.0 * P.id);
-  // jedro le, če je sredina celice dovolj daleč od meje snopa (sicer bi ga meja odrezala v klin)
+  // jedro le, če je sredina celice dovolj daleč od meje snopa (sicer bi ga meja odrezala v klin) in od pasu okoli folikla
   float jk0 = step(h.y, 0.95) * step(2.0, P.rob - dot(v.c - p, P.nb));
-  return vretenasta(p, v.c, vec2(cos(kot), -sin(kot)), v.id + 97.0 * P.id, min(v.rob, P.rob), h, jk0, px);
+  float pas = fr - 520.0;                                    // zunanji rob teke velikega folikla
+  jk0 *= step(2.5, length(v.c - vec2(-300.0, 250.0)) - 520.0);
+  if (f.x < 1e2) {
+    float Rf = length(p - f.yz) - f.x;
+    float d0 = 6.0 + 0.3 * Rf;
+    pas = min(pas, f.x - d0);
+    jk0 *= step(2.5, length(v.c - f.yz) - Rf - d0);
+  }
+  return vretenasta(p, v.c, vec2(cos(kot), -sin(kot)), v.id + 97.0 * P.id, min(min(v.rob, P.rob), pas), h, jk0, px);
 }`,
 };
