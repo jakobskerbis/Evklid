@@ -1520,10 +1520,10 @@ export function createScientific(root, opts) {
     hold.t = hold.iv = 0;
   };
   // predlog 10: pritisnjena tipka se pogrezne (graph.css .sc-key.down), vidno vsaj 90 ms tudi ob hitrem dotiku
-  const press = { b: null, at: 0, t: 0 };
-  const release = () => {
+  const press = { b: null, id: null, at: 0, t: 0 };
+  const release = (e) => {
     const b = press.b;
-    if (!b) return;
+    if (!b || (e?.pointerId != null && press.id != null && e.pointerId !== press.id)) return; // drug prst
     press.b = null;
     clearTimeout(press.t);
     press.t = setTimeout(() => b.classList.remove("down"), Math.max(0, 90 - (performance.now() - press.at)));
@@ -1535,6 +1535,7 @@ export function createScientific(root, opts) {
     clearTimeout(press.t);
     for (const x of root.querySelectorAll(".sc-key.down")) x.classList.remove("down");
     press.b = b;
+    press.id = e.pointerId ?? null;
     press.at = performance.now();
     b.classList.add("down");
     stopHold();
@@ -1551,9 +1552,9 @@ export function createScientific(root, opts) {
     }, 450);
   });
   for (const ev of ["pointerup", "pointercancel", "pointerleave"])
-    root.querySelector(".sc-keys").addEventListener(ev, () => {
+    root.querySelector(".sc-keys").addEventListener(ev, (e) => {
       stopHold();
-      release();
+      release(e);
     });
   window.addEventListener("blur", () => {
     stopHold();

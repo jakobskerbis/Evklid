@@ -75,16 +75,31 @@ test("Znanstveni: večje tipke na pokončnem iPadu, tipka se ob pritisku pogrezn
       if (name === "iPad pokončno") {
         // pritisk: tipka se pogrezne, po dvigu prsta se vrne (vidno vsaj 90 ms)
         const key = '.sc-key[data-ins="7"]';
-        await page.dispatchEvent(key, "pointerdown", { pointerType: "touch", isPrimary: true, button: 0 });
-        const down = await page.evaluate((s) => {
+        // pritisk in dvig v enem koraku brskalnika: 90 ms ne sme poteči med obhodi Playwrighta (počasen WebKit v CI)
+        const p = await page.evaluate((s) => {
           const k = document.querySelector(s);
-          return { cls: k.classList.contains("down"), tr: getComputedStyle(k).transform };
+          const ev = (type) => k.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 7, pointerType: "touch", isPrimary: true, button: 0 }));
+          ev("pointerdown");
+          const down = k.classList.contains("down");
+          const tr = getComputedStyle(k).transform;
+          ev("pointerup");
+          return { down, tr, still: k.classList.contains("down") };
         }, key);
-        assert.ok(down.cls, `${where}: .down ob pritisku`);
-        await page.waitForFunction((s) => getComputedStyle(document.querySelector(s)).transform !== "none", key);
-        await page.dispatchEvent(key, "pointerup", { pointerType: "touch", isPrimary: true, button: 0 });
-        assert.ok(await page.evaluate((s) => document.querySelector(s).classList.contains("down"), key), `${where}: še viden takoj po dvigu`);
+        assert.ok(p.down && p.tr !== "none", `${where}: tipka se ob pritisku pogrezne (${p.tr})`);
+        assert.ok(p.still, `${where}: še vidna takoj po dvigu`);
         await page.waitForFunction((s) => !document.querySelector(s).classList.contains("down"), key, { timeout: 2000 });
+        // dva prsta: dvig prvega ne dvigne tipke, ki jo drugi še drži
+        const two = await page.evaluate(() => {
+          const a = document.querySelector('.sc-key[data-ins="7"]');
+          const b = document.querySelector('.sc-key[data-ins="8"]');
+          const ev = (k, type, id) => k.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", button: 0 }));
+          ev(a, "pointerdown", 1);
+          ev(b, "pointerdown", 2);
+          ev(a, "pointerup", 1);
+          return new Promise((ok) => setTimeout(() => ok(b.classList.contains("down")), 200)).then((held) => (ev(b, "pointerup", 2), held));
+        });
+        assert.ok(two, `${where}: drugi prst še drži tipko`);
+        await page.waitForFunction(() => !document.querySelector(".sc-key.down"), null, { timeout: 2000 });
         // brez gibanja, če naprava prosi za manj gibanja
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.dispatchEvent(key, "pointerdown", { pointerType: "touch", isPrimary: true, button: 0 });

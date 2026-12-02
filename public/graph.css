@@ -364,10 +364,10 @@ body.graph-open { overflow: hidden; }
 .sc-key.second[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
 .sc-2nd .sc-key[data-ins2] { color: var(--accent); background: var(--accent-soft); }
 /* Predlog 10 (j 27. 11., »Vseh 10«): tipka se ob pritisku rahlo pogrezne (.down doda sci.js ob pointerdown, ker
-   :active na iPadu ob preventDefault ni zanesljiv); brez gibanja, če naprava prosi za manj gibanja */
-.sc-key { transition: transform 70ms ease-out, filter 70ms ease-out; }
+   :active na iPadu ob preventDefault ni zanesljiv). Brez prehoda: pritisk je takojšen kot pri pravi tipki, mere tipke
+   pa ostanejo cele (višina se med prehodom ne zaokroži pod mejo). Brez gibanja, če naprava prosi za manj gibanja. */
 .sc-key:is(:active, .down) { filter: brightness(0.92); transform: translateY(1px); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .sc-key { transition: none; } .sc-key:is(:active, .down) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-key:is(:active, .down) { transform: none; } }
 .sc-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Predlog 8 (j 27. 11., »Vseh 10«): Grafični in Znanstveni sta videti enako. Evklidova tipkovnica v kalkulatorju
    (vnos funkcije, orodja) ima tipke znanstvenega: bele na sivi plošči, številke v barvi podlage, krepka pisava,
@@ -382,10 +382,10 @@ body.graph-open { overflow: hidden; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.fn:not(.go, .word) { font-size: 0.95rem; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: var(--accent); color: var(--accent-text); box-shadow: none; }
 :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-tab.on { box-shadow: inset 0 -2px 0 var(--accent), 0 1px 0 var(--border); }
-/* predlog 10: tipke Evklidove tipkovnice se v kalkulatorju pogreznejo kot tipke znanstvenega */
-:is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k { transition: transform 70ms ease-out, filter 70ms ease-out; }
-:is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k:is(:active, .down) { filter: brightness(0.92); transform: translateY(1px); }
-@media (prefers-reduced-motion: reduce) { :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k { transition: none; } :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k:is(:active, .down) { transform: none; } }
+/* predlog 10: tipke Evklidove tipkovnice se v kalkulatorju pogreznejo kot tipke znanstvenega; črke (ABC) ne, ker se
+   na telefonu ob pritisku ne premaknejo (tipkovnica.css, kot tipkovnica telefona) */
+:is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-rows:not([data-layer="abc"]) .tk-k:is(:active, .down) { filter: brightness(0.92); transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-rows:not([data-layer="abc"]) .tk-k:is(:active, .down) { transform: none; } }
 @media (forced-colors: active) { :is(body.graph-open, body:where(:has(#view-graph:not([hidden], .in-okno), :is(#graph-overlay, #view-graph) :focus))) .tk-k.go { background: ButtonText; color: ButtonFace; } }
 
 .sc-consts { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
@@ -1054,7 +1054,7 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
    izid) tik nad celo tipkovnico, kot pravi kalkulator (prej je bila tipkovnica majhna spodaj desno pod praznim prostorom).
    Tipke zapolnijo višino (vrstice 1fr); zaslon do tretjine višine. Višji zapis (sistem, matrika) sci.js pomanjša (--sc-fit),
    da zaslon nikoli ne drsi (kazalka in sproten izid ostaneta vidna, dotik zadene vnos) in so tipke vedno cele.
-   .sc-tall (širok ≥ 861 px, pokončno, npr. iPad Pro 13): kot telefon, tipkovnica spodaj čez vso širino.
+   .sc-tall (širok ≥ 740 px, pokončno: iPad mini, iPad, iPad 11, iPad Pro 13; predlog 10): kot telefon, tipkovnica spodaj čez vso širino.
    Brez razreda (ožje ali nižje): prejšnja postavitev. */
 .sc.sc-c { grid-template-columns: minmax(280px, 1fr) var(--split-sc, min(66%, 880px)); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hist bar" "hist entry" "hist keys"; }
 .sc.sc-c .sc-screen { display: contents; }
