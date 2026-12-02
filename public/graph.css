@@ -774,6 +774,8 @@ button.ghost.sc-recent-x { min-width: 40px; min-height: 40px; padding: 0; margin
   .sc-var { min-height: 40px; padding-top: 2px; padding-bottom: 2px; }
   .sc-bar { flex-wrap: wrap; row-gap: 4px; }
   .sc-vars { order: 9; flex: 1 0 100%; }
+  /* sam čip Ans (predlog 6) ne doda cele vrstice: na telefonu je prostor za zgodovino; Ans je na tipki */
+  .sc-vars:has(> .sc-ans:only-child) { display: none; }
   .sc-vars:not([hidden]) + .sc-sp { display: block; }
   /* DEG RAD GRA, oblika izpisa, konstante in koš ostanejo v eni vrstici do 360 px: oblika se skrči, namesto da bi se vrstica prelomila */
   .sc-angle > button { padding-inline: 4px !important; min-width: 40px; }
