@@ -73,11 +73,11 @@ import { mountReports, chatOff, messageCode, genericAnswer } from "./reports.js"
 import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
 import { openMessage } from "./db.js";
 import { verifyAnswer, codeCheck, VERIFY_MODELS, VERIFY_DAILY_USD } from "./verify.js";
-import { checkAnswerClaims, hasClaimBlock, noteClaimStats } from "./racun.js";
+import { checkAnswerClaims, hasClaimBlock, noteClaimStats, noteFixOutcome, mountRacunStatistika } from "./racun.js";
 import { continueCut, cutNote } from "./odrezan-odgovor.js";
 import { checkNoteFor } from "./opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
-import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "./live-check.js";
+import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { mountGraphs } from "./graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./games.js";
@@ -271,6 +271,11 @@ export const PERMISSIONS_POLICY = [
   "browsing-topics=()",
   "xr-spatial-tracking=()",
 ].join(", ");
+// Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
+// (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
+// ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
+// kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
+export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -320,6 +325,15 @@ export function createApp(store, opts = {}) {
     // (server/accounts/index.js; brez računov vmesnik takoj za mountAccounts spodaj).
     if (/^\/api(\/|$)/i.test(pot) && (absolutna || !/^\/api(\/|$)/.test(pot) || /.\/$/.test(pot) || pot.includes("//"))) req.nekanonicnaApi = true;
     next();
+  });
+  // Polja obrazcev računa (POLJA_OBRAZCA) v poizvedbi strani: 303 na isto pot brez poizvedbe, pred vsemi potmi.
+  app.use((req, res, next) => {
+    if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
+    res.set("Cache-Control", "no-store");
+    // Relativni cilj »./<zadnji del poti>«: brskalnik ga razreši na isto pot brez poizvedbe, vedno na istem gostitelju
+    // (naslov, ki se začne z »./«, ne more postati »//gostitelj«). CodeQL (js/server-side-unvalidated-url-redirection)
+    // predpono »./« prepozna kot varno, absolutne poti »/…« iz zahteve pa ne.
+    res.redirect(303, `./${req.path.slice(req.path.lastIndexOf("/") + 1)}`);
   });
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
@@ -1752,6 +1766,7 @@ export function createApp(store, opts = {}) {
           claimFailed = claimRes.failed.length > 0;
         }
         noteClaimStats(store.db, { hadBlock, res: claimRes });
+        const codeHard = !!issue; // trdna ugotovitev kode; spodaj jo lahko doda le še model za pregled (ne šteje kot koda)
         const risky = !!tekTopic || student.settings.track === "COMPETITION" || jeFaks(student.settings) || again;
         const stopnja = jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS";
         const school = !risky; // pregled SŠ/OŠ (vaja ali okvir v rešeni nalogi) ima svoj del dnevne meje
@@ -1798,6 +1813,7 @@ export function createApp(store, opts = {}) {
         const fixMode = fixModeFor(mode);
         const fixReserve = callMaxUsd(modeParams(fixMode).model, Buffer.byteLength(plain + (issue || ""), "utf8") + 3000, modeParams(fixMode).max_tokens);
         let fixTried = false; // model popravka je odgovoril (tudi z »OK«: napako je zavrnil)
+        let fixFailed = false; // klic popravka je padel (izjema ali prekinitev); samo za števec izidov spodaj
         if (issue && liveFixOn() && hold.take(fixReserve)) {
           phase(true);
           try {
@@ -1811,9 +1827,18 @@ export function createApp(store, opts = {}) {
               send("delta", { text: fix });
             }
           } catch (e) {
+            fixFailed = true;
             if (e?.usage) extraCost += usage.log(student.id, e.model || modeParams(fixMode).model, e.usage, "prekinjeno");
             if (!controller.signal.aborted) console.warn(`[evklid] popravek ni uspel: ${e?.message || e}`);
           }
+        }
+        // Števec izidov popravka (server/racun.js noteFixOutcome, docs/spremljanje.md): natanko en izid za ugotovitev
+        // kode, pri kateri strežnik popravek poskusi. Samo zapis števila: odgovora, opomb in porabe ne spremeni.
+        // Ugotovitev modela za pregled ni ugotovitev kode in se ne šteje. Izid po vrsti: odgovor modela (tudi če je učenec
+        // medtem prekinil), nato prekinitev, napaka klica, meja porabe.
+        const fixKind = usingSoft ? "blaga" : !codeHard ? null : noteable ? "trdna" : "trdna_brez_dejstva";
+        if (fixKind && liveFixOn()) {
+          noteFixOutcome(store.db, { stopnja, vrsta: fixKind, izid: fix ? "popravljeno" : fixTried ? "zavrnjeno_ok" : controller.signal.aborted ? "prekinjeno" : fixFailed ? "napaka_klica" : "brez_popravka_meja" });
         }
         // Popravka ni bilo (meja porabe ali napaka klica): pri trdni ugotovitvi kode konkretna opomba. »OK« modela pri
         // trdni ugotovitvi pomeni, da napake ni (kot main: brez opombe).
@@ -2550,6 +2575,7 @@ export function createApp(store, opts = {}) {
   // Rast in vračanje (skrbnik): viri, prva naloga, vrnitev po 1 in 7 dneh; profili skrbnika se ne štejejo.
   const adminEmails = emailList(process.env.EVKLID_ADMIN_EMAILS); // isti razčlenjevalnik kot meja lastnika
   mountRast(app, store, { accounts: !!accounts, isLocalRequest, adminEmails });
+  mountRacunStatistika(app, store, { accounts: !!accounts, isLocalRequest, skipKv: SKIP_KV }); // števca preverjanja s kodo (izidi popravka, preskočeni pregledi)
   mountOdpiranje(app, store, { loadStudent, accounts: !!accounts, isLocalRequest, adminEmails }); // B2: odpiranje delov aplikacije (pilot)
   mountAnketa(app, store, { loadStudent, accounts: accounts || null, isLocalRequest, adminEmails }); // B3: anketa po 7 dneh (pilot)
   mountSchoolOrders(app, store, { accounts: !!accounts, isLocalRequest }); // naročila šol in predračun (skrbnik)

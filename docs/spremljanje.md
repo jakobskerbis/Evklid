@@ -100,6 +100,53 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - Ko `nepregledano` raste: v Anthropic Console preveri dobroimetje in omejitve ključa. Ko zmanjka dobroimetja za
   inštruktorja, strežnik pošlje e-pošto (`ai.deluje: false`, zgoraj).
 
+## Popravek po ugotovitvi kode: števec izidov
+
+- Ko koda v odgovoru inštruktorja najde napako, strežnik pokliče model popravka (`server/live-check.js`
+  `correction`). Za vsako tako ugotovitev kode se zapiše natanko en izid (`server/racun.js` `noteFixOutcome`; kv
+  `racun_statistika`, polje `popravki` dneva; dan po UTC, zadnjih 60 dni). Samo števila po dnevu, stopnji (`OS`, `SS`,
+  `FAKS`) in vrsti ugotovitve, nič o učencih ali vsebini. Štetje odgovora učencu ne spremeni. Šteje od objave te
+  spremembe (december 2026); starejši dnevi polja `popravki` nimajo.
+- **Kje to vidiš (samo skrbnik):** prijavljen odpri https://evklid.app/api/admin/racun-statistika?days=30 (`days` od 1
+  do 60, privzeto 30; brez računov samo na računalniku s strežnikom, sicer 403). Odgovor ima oba števca,
+  `racun_statistika` in `pregledi_preskoceni` (`docs/stroski-ai.md`), vsakega z `dnevi` (po datumih) in `vsota`
+  (seštevek obdobja). `neberljivo` mora biti `[]`: če je v njem ime števca, je zapis v bazi pokvarjen in ničle niso
+  meritev.
+- **Vrsta ugotovitve** (`popravki` → stopnja → vrsta → izid):
+  - `trdna`: koda ima dokaz in dejstvo za opombo (napačen račun kot rezultat, odvod, gol rezultat, vrednost neznanke).
+  - `trdna_brez_dejstva`: koda je našla napako, opombe brez modela pa zanjo ni. Sem sodijo računsko dokazane napake,
+    ki niso podane kot rezultat (napačen račun ali vrednost v vmesnem koraku, npr. »$7 \cdot 8 = 54$. Zdaj prištej še
+    $2$.«), napačna trditev iz bloka RACUN, vrstica z uro, ostankom, zgledom ali enoto in spremenjena naloga, pa tudi
+    ugotovitve hevrističnih preverb (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako (prava vrednost je
+    drugje v odgovoru, zaokrožen rezultat besedilne naloge, npr. »$25 : 6 = 5$ avtobusov«, pretvorba enot, npr.
+    »$3 \cdot 500 = 1{,}5$ kg«, odgovor z »namesto«).
+  - `blaga`: napačen račun v pogojni vrstici (»če«, »ali«, »bi«, »if« ali »?«; lahko je namerno naveden kot primer
+    napake).
+- **Izid:**
+  - `popravljeno`: model je vrnil popravek, učenec ga vidi.
+  - `zavrnjeno_ok`: model popravka je odgovoril brez popravka, praviloma z »OK« (po njegovem napake ni). Pri `trdna` in
+    `trdna_brez_dejstva` učenec takrat ne dobi ne popravka ne opombe kode (če je v istem odgovoru še blaga ugotovitev,
+    dobi blago opombo kot pri `blaga`). Pri `blaga` dobi blago opombo, razen kadar jo koda izpusti (npr. prava vrednost
+    je že v odgovoru ali gre za uro, ostanke ali drug številski sistem). **Za odločitev, ali naj učenec ob »OK« vseeno
+    dobi opombo, je merilo `trdna` → `zavrnjeno_ok`:** to so primeri, kjer bi bila opomba kode mogoča. Dokaz kode model
+    z »OK« zavrne tudi v `trdna_brez_dejstva` → `zavrnjeno_ok` (vmesni račun, blok RACUN), kjer pa so zraven hevristike
+    (kemija, °C) in primeri, ko koda sama dvomi, ali gre za napako; tam je »OK« pogosto upravičen. Vsota obeh vrstic
+    zato pove, kolikokrat je model z »OK« zavrnil ugotovitev kode, ne kolikokrat je povozil dokaz. Sem štejejo tudi
+    redki odgovori, ki niso »OK« in niso veljaven popravek (zavrnitev modela, odgovor brez naslova »Popravek:«, daljši
+    od 1600 znakov): strežnik jih obravnava enako in jih ne loči.
+  - `brez_popravka_meja`: klica ni bilo, ker učenec pod mejo AI nima več prostora.
+  - `napaka_klica`: klic popravka je padel.
+  - `prekinjeno`: učenec je zahtevo prekinil (zaprl aplikacijo), preden je model popravka odgovoril. Če je model
+    odgovoril kljub prekinitvi, šteje njegov odgovor (`popravljeno` ali `zavrnjeno_ok`).
+- **Delež zavrnitev:** `zavrnjeno_ok / (popravljeno + zavrnjeno_ok)` iz `vsota`, posebej pri `trdna` in pri
+  `trdna_brez_dejstva`.
+- **Ne šteje se:** ugotovitev modela za pregled (ni ugotovitev kode; blaga ugotovitev kode ob njej svojega popravka ne
+  dobi), odgovor brez ugotovitve in preizkusni način brez ključa AI (popravka ne poskusi).
+- **Zveza s `pregledi_preskoceni`:** vzrok `meja-popravek` tam šteje trdne ugotovitve, ki so namesto popravka dobile
+  opombo kode, in meje ne loči od napake klica. Od prvega celega dneva po objavi (na dan objave `meja-popravek` šteje
+  tudi dogodke pred njo) in dokler je `neberljivo` prazen velja `meja-popravek` = `trdna.brez_popravka_meja` +
+  `trdna.napaka_klica`.
+
 ## Konec pilota
 
 - **Kaj se zgodi:** zadnji dan pilota je `EVKLID_PILOT_DO` (`render.yaml`; brez nastavitve velja `PILOT_DO_DEFAULT` v

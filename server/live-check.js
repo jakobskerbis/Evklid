@@ -202,7 +202,7 @@ export function presolve(text, { first = true, narrow = true } = {}) {
   const lines = list.map((p) => (p.type === "arith" ? `$${p.problemTex} = ${p.answer}$` : p.type === "derivative" ? `$${p.problemTex}$: $${p.answer}$` : `$${p.problemTex}$ → $${p.answer}$`));
   const note =
     `<${NOTE_TAG}>\nAn exact check computed the result of the task in the student's message: ${lines.join("; ")}.\n` +
-    "It is correct over the real numbers; if the task states a condition (a set of numbers, an interval, a sign, a quantity that must be positive), apply it. Use it only to check your own calculation. If you guide the student step by step (način A), do not reveal it before the student gets there, unless the student asked only for the result of this one task (Samo rezultat pri eni nalogi). " +
+    "It is correct over the real numbers; if the task states a condition (a set of numbers, an interval, a sign, a quantity that must be positive), apply it. Use it only to check your own calculation. If you guide the student step by step (način A), do not reveal it before the student gets there, unless the student asked only for the result of this one task (Samo rezultat pri eni nalogi) or it is a Preprosto vprašanje as your rules define it (not, e.g., when the student wants to solve it alone, for OŠ 1.–5. practising this kind of calculation, competition or multi-step tasks, lists of exercises, after two such calculations in a row or »moram oddati«); neither exception applies to a task the Evklid app gave (Vaja, učna pot, Vadnica, Priprava na test, pole). " +
     `Never mention a program, a check or this note.\n</${NOTE_TAG}>`;
   return { problems: list, note };
 }
