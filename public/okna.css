@@ -34,8 +34,9 @@
 .okno-body > .view.narrow { max-width: none; padding-inline: 16px; }
 /* Med premikom in spreminjanjem velikosti vsebina ne lovi kazalca (platna, izbire besedila). */
 .okno.moving .okno-body { pointer-events: none; user-select: none; }
-/* »← Jaz« je za telefonski meni; v oknu ga ne potrebujemo. */
-.okno .me-back { display: none !important; }
+/* »← Jaz« je za telefonski meni; v oknu ga ne potrebujemo. Tudi ← v glavi klepeta ne: v listu je zamenjal le pogled za
+   njim (UX-123); okno zapre ×, poteg navzdol ali tipka Nazaj. */
+.okno :is(.me-back, .chat-back) { display: none !important; }
 
 /* Ročaji za velikost (robovi in spodnja kota). */
 .okno-rs { position: absolute; z-index: 2; touch-action: none; }
@@ -142,6 +143,15 @@ body.docked > main.view { container: okno / inline-size; min-width: 0; }
 .okno-grip { flex: none; display: flex; justify-content: center; padding: 8px 0 2px; background: var(--surface); cursor: ns-resize; touch-action: none; }
 .okno-grip span { width: 40px; height: 5px; border-radius: 3px; background: var(--border); }
 .okno-sheet .okno-head { cursor: ns-resize; }
+/* List s poljem, za katero je odprta Evklidova tipkovnica (razred postavi okna.js), stoji na tipkovnici, ne pod njo:
+   vrstica za pisanje in »Pošlji« ostaneta vidni (UX-120, revizija 1. 12. 2026: list je segal do dna, ker je --tabbar-h ob
+   skriti spodnji vrstici 0). Višina je omejena, da glava ostane na zaslonu. Varno območje spodaj ima tipkovnica; ležeče je
+   ob strani (tipkovnica.css: --tk-h 0), zato tam odmik ostane. Za polje glavnega pogleda nad listom list ostane spodaj. */
+body.tk-open .okno-sheet.nad-tipkovnico {
+  bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px));
+  height: min(var(--sheet-h, 60dvh), 100dvh - var(--tk-h, 0px) - var(--tk-vv, 0px));
+  padding-bottom: max(0px, var(--varno-sp, env(safe-area-inset-bottom, 0px)) - var(--tk-h, 0px) - var(--tk-vv, 0px));
+}
 
 /* ---------- mehurček inštruktorja ---------- */
 .chat-bubble { position: fixed; z-index: var(--z-mehurcek, 46); width: 56px; height: 56px; touch-action: none; }

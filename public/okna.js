@@ -117,10 +117,24 @@ function clampGeo(g) {
   const y = Math.min(Math.max(g.y, a.top), a.bottom - 44);
   return { ...g, x, y, w, h };
 }
+// Evklidova tipkovnica (tipkovnica.js) je odprta za polje v oknu: okno je začasno nad njo (dvigne se, po potrebi skrajša),
+// da vrstica za pisanje in »Pošlji« nista pod tipkami (UX-120, revizija 1. 12. 2026: klepet v oknu po Σ). Shranjena lega
+// (layout.geo) ostane, ob zaprtju tipkovnice se okno vrne nanjo. Ležeče je tipkovnica desno čez vso višino (tipkovnica.css).
+let tkPolje = null;
+function nadTipkovnico(win, g) {
+  const tk = document.getElementById("tipkovnica");
+  if (!tkPolje || !win.el.contains(tkPolje) || !tk || tk.hidden || tk.parentElement !== document.body || tk.getBoundingClientRect().left > 1) return g;
+  // Mere postavitve, ne getBoundingClientRect: ob odprtju se plošča še dviguje (animacija tk-up).
+  const dno = window.innerHeight - tk.offsetHeight - (parseFloat(getComputedStyle(tk).bottom) || 0) - 8;
+  const y = Math.max(area().top, Math.min(g.y, dno - g.h));
+  return { ...g, y, h: Math.min(g.h, Math.max(150, dno - y)) };
+}
 function place(win, g) {
   g = clampGeo(g);
   layout.geo[win.name] = g;
-  Object.assign(win.el.style, { left: `${g.x}px`, top: `${g.y}px`, width: `${g.w}px`, height: `${g.h}px` });
+  const v = nadTipkovnico(win, g);
+  win.nadTk = v !== g;
+  Object.assign(win.el.style, { left: `${v.x}px`, top: `${v.y}px`, width: `${v.w}px`, height: `${v.h}px` });
   win.el.classList.toggle("snapped", !!g.snap);
   win.el.classList.toggle("okno-narrow", g.w < 640);
   syncDock();
@@ -196,7 +210,7 @@ export function openWindow(name, opts = {}) {
   }
   const view = document.getElementById(`view-${name}`);
   const sheet = sheetMode();
-  if (sheet) for (const other of [...wins.keys()]) closeWindow(other);
+  if (sheet) for (const other of [...wins.keys()]) closeWindow(other, { zamenjava: true });
   const tab = tabOf(name);
   const title = tab?.querySelector("span")?.textContent.trim() || name;
   const el = document.createElement("section");
@@ -265,11 +279,17 @@ export function openWindow(name, opts = {}) {
     ctx.onResize?.(name);
   } else ctx.initView(name);
   syncTabs();
+  // Okno, ki ga je odprl učenec (mehurček, ukaz inštruktorju, zavihek na stran), dobi na Učni poti zapis v zgodovini kot
+  // drugi meniji (app.js overlayOpened): tipka Nazaj ga zapre, ne pokaže »Še enkrat pritisni Nazaj za izhod« (UX-123).
+  if (!opts.restore) ctx.onOverlay?.(true);
   return true;
 }
 
-/** Zapre okno; pogled se vrne na svoje mesto (skrit). keep: pogled ostane živ (prestavljen v glavni del). */
-export function closeWindow(name, { keep = false } = {}) {
+/**
+ * Zapre okno; pogled se vrne na svoje mesto (skrit). keep: pogled ostane živ (prestavljen v glavni del).
+ * zamenjava: list se umakne novemu listu (telefon), ki prevzame njegov zapis v zgodovini.
+ */
+export function closeWindow(name, { keep = false, zamenjava = false } = {}) {
   const w = wins.get(name);
   if (!w) return;
   wins.delete(name);
@@ -279,6 +299,26 @@ export function closeWindow(name, { keep = false } = {}) {
   w.el.remove();
   if (!keep) ctx.leaveView(name);
   syncTabs();
+  // Zadnje okno zaprto z ×, potegom ali Esc: odvečni zapis v zgodovini gre (po tipki Nazaj ga ni več, app.js).
+  if (!keep && !zamenjava && !wins.size) ctx.onOverlay?.(false);
+}
+
+/**
+ * Tipka Nazaj (app.js backStep): na telefonu in tablici zapre spodnji list. Na računalniku so okna del postavitve, zato
+ * Nazaj zapre le premično (ne pripeto) okno v ospredju in le, ko je glavni pogled Učna pot (naPoti), kjer bi sicer
+ * ponudil izhod (UX-123). Drugje gre Nazaj po pogledih kot prej: Učna pot v oknu se vrne v glavni del, pripeto okno
+ * ostane (pregled P1, 1. 12. 2026). Vrne, ali je bilo kaj zaprto.
+ */
+export function closeTopWindow({ naPoti = false } = {}) {
+  const sheet = sheetMode();
+  if (!sheet && !naPoti) return false;
+  const top = [...wins.values()]
+    .filter((w) => sheet || !layout.geo[w.name]?.snap)
+    .sort((a, b) => (a.el.style.zIndex | 0) - (b.el.style.zIndex | 0))
+    .pop();
+  if (!top) return false;
+  closeWindow(top.name);
+  return true;
 }
 
 /** »Odpri čez cel zaslon«: pogled iz okna postane glavni pogled. */
@@ -867,7 +907,7 @@ export function restoreWindows() {
 
 /**
  * ctx: { showView(name), initView(name), leaveView(name), leaveMain(name), mainView(),
- *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg), afterReset() }
+ *        chatInfo() → { key, visible, blocked }, onResize(name), toast(msg), onOverlay(open), afterReset() }
  */
 export function initOkna(opts) {
   ctx = opts;
@@ -905,6 +945,18 @@ export function initOkna(opts) {
     });
   });
   window.addEventListener("evklid:stepper", () => bubble && !bubble.hidden && placeBubble());
+  // Tipkovnica se odpre ali zapre (tudi za drugo polje): okno s tem poljem gre nad njo, okno, ki je bilo nad njo, nazaj
+  // na svoje mesto (tudi če polja medtem ni več, UX-120). Spodnji list dvigne okna.css (.nad-tipkovnico), samo ko je
+  // polje v njem: pri polju glavnega pogleda nad listom (npr. iskanje v učbeniku) list ostane spodaj in ga ne prekrije.
+  window.addEventListener("evklid:tipkovnica", (e) => {
+    tkPolje = e.detail?.open ? e.detail.field : null;
+    for (const w of wins.values())
+      if (w.el.classList.contains("okno-sheet")) w.el.classList.toggle("nad-tipkovnico", w.el.contains(tkPolje));
+      else if (w.nadTk || w.el.contains(tkPolje)) {
+        place(w, layout.geo[w.name] || defaultGeo());
+        ctx.onResize?.(w.name);
+      }
+  });
   // Pas se pokaže, zapre ali razpre (»Kaj še ne deluje«): mehurček takoj na novo mesto.
   const pasovi = new MutationObserver(() => bubble && !bubble.hidden && placeBubble());
   for (const id of ["test-notice", "mock-banner", "test-notice-list"]) {

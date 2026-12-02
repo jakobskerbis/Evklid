@@ -545,7 +545,7 @@ function nazaj({ entries = [null], view = "path" } = {}) {
       h.queue.push(-1);
     },
   };
-  const open = new Set(); // odprte plasti: "dialog", "keyboard", "pad", "menu", "lesson", "3d", "esc", "calc"
+  const open = new Set(); // odprte plasti: "dialog", "keyboard", "pad", "menu", "lesson", "3d", "esc", "calc", "okno"
   const toasts = [];
   const timers = [];
   const closeIf = (k) => () => open.delete(k);
@@ -589,6 +589,8 @@ function nazaj({ entries = [null], view = "path" } = {}) {
     isOpen3d: () => open.has("3d"),
     leaveUci: closeIf("3d"),
     setSidebar() {},
+    isFloating: () => false,
+    closeTopWindow: () => open.delete("okno"), // premično okno ali spodnji list (public/okna.js, UX-123)
     uciBack: closeIf("lesson"),
     textbookBack() {},
     labBack() {},
@@ -670,16 +672,16 @@ test("Nazaj po plasteh: okno → tipkovnica → podstran → seznam → Učna po
   const a = nazaj();
   a.show("path");
   a.show("uci");
-  for (const k of ["lesson", "3d", "pad", "keyboard", "dialog"]) a.open.add(k);
+  for (const k of ["lesson", "okno", "3d", "pad", "keyboard", "dialog"]) a.open.add(k);
   const order = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const before = new Set(a.open);
     a.back();
     order.push([...before].find((k) => !a.open.has(k)));
     assert.equal(a.view(), "uci", "pogled ostane, dokler je kaj odprto");
     assert.equal(a.h.list.length, 3);
   }
-  assert.deepEqual(order, ["dialog", "keyboard", "pad", "3d", "lesson"]);
+  assert.deepEqual(order, ["dialog", "keyboard", "pad", "3d", "okno", "lesson"]);
   a.back();
   assert.equal(a.view(), "path");
   // Telefon: s podstrani »Jaz« na »Jaz«, nato na Učno pot. Veliko menjav pogledov ne doda zapisov.
@@ -768,6 +770,40 @@ test("Nazaj v Kalkulatorju (telefon): najprej plošča ali meni v kalkulatorju, 
   assert.equal(a.levels(), "021");
 });
 
+test("Nazaj na Učni poti zapre list inštruktorja (okna.js onOverlay), šele nato obvestilo za izhod (UX-123)", () => {
+  const a = nazaj();
+  a.show("path");
+  // Mehurček odpre list: okna.js pokliče onOverlay(true) → overlayOpened.
+  a.open.add("okno");
+  a.overlay(true);
+  assert.equal(a.levels(), "021");
+  a.back();
+  assert.equal(a.open.has("okno"), false, "Nazaj zapre list");
+  assert.deepEqual(a.toasts, [], "brez »Še enkrat pritisni Nazaj«");
+  assert.equal(a.levels(), "021", "zapis lista ostane le kot zapis naprej");
+  a.back();
+  assert.deepEqual(a.toasts, [SL["nav.exitAgain"]], "drugi Nazaj kot prej");
+  assert.equal(a.h.left, false);
+  // List, zaprt z ×: onOverlay(false) odstrani zapis, prvi Nazaj je spet obvestilo za izhod.
+  const b = nazaj();
+  b.show("path");
+  b.open.add("okno");
+  b.overlay(true);
+  b.open.delete("okno");
+  b.overlay(false);
+  assert.equal(b.h.i, 1, "spet na varovalu");
+  b.back();
+  assert.deepEqual(b.toasts, [SL["nav.exitAgain"]]);
+  // List, odprt na Učni poti brez zapisa (npr. obnovljeno okno): Nazaj z ravni vstopa ga vseeno zapre.
+  const c = nazaj();
+  c.show("path");
+  c.open.add("okno");
+  c.back();
+  assert.equal(c.open.has("okno"), false);
+  assert.deepEqual(c.toasts, []);
+  assert.equal(c.h.left, false);
+});
+
 test("plasti v app.js: okno <dialog>, Evklidova tipkovnica (samo prek API) in plošča so pred pogledi", () => {
   const app = read("public/app.js");
   const step = app.slice(app.indexOf("function backStep("), app.indexOf('window.addEventListener("popstate"'));
@@ -776,7 +812,9 @@ test("plasti v app.js: okno <dialog>, Evklidova tipkovnica (samo prek API) in pl
     return step.indexOf(s);
   };
   const views = at('if (currentView === "uci" && uciBack(');
-  for (const s of ["closeTopDialog()", "hideKeyboard({ blur: true })", "padIsSheet()", "isOpen3d()", "setSidebar(false)"]) assert.ok(at(s) < views, s);
+  for (const s of ["closeTopDialog()", "hideKeyboard({ blur: true })", "padIsSheet()", "isOpen3d()", "setSidebar(false)", "closeTopWindow({ naPoti"]) assert.ok(at(s) < views, s);
+  // Okno ali list (UX-123): za plastmi nad njim (tipkovnica, kalkulator čez cel zaslon, 3D), pred podstranmi pogleda.
+  assert.ok(at("isOpen3d()") < at("closeTopWindow({ naPoti") && at("closeTopWindow({ naPoti") < at("if (wasOverlay && currentView === \"path\") return true;"));
   // Plast v kalkulatorju se zapre pred kalkulatorjem čez cel zaslon (okno iz naloge ali Inštruktorja); v pogledu
   // Kalkulator šele za 3D in drugimi plastmi, ki ga prekrijejo.
   assert.ok(at("if (calcOverlayOpen())") < at("if (!calcBack({ tabs: true })) closeCalcOverlay({ fromBack: true });"));

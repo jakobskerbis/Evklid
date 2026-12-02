@@ -18,7 +18,7 @@ import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
 import { nastaviNogo } from "./noga.js";
 import { initObrat } from "./obrat.js";
-import { initOkna, isFloating, openWindow, closeWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
+import { initOkna, isFloating, openWindow, closeWindow, closeTopWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
 import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profile-menu.js";
 import { initQuickStart, closeQuickStart } from "./quick-start.js";
 import { openPrintable, stopReading } from "./gradiva.js";
@@ -252,6 +252,36 @@ const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
+// UX-118): dokler prvi preizkus ni oddan. Trening ostane dosegljiv, a z obrobljenim gumbom (#view-path.pilot-prvi,
+// feedback.css). Stanje pilota pride šele po prvem izrisu (pilot-naloge.js loadPilot → pilotCard(q)); do takrat velja
+// zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
+// kartica ob odprtju ne skoči in ne utripne pod posnetkom zadnjega zaslona. q: { i, n } (začet), {} (ni začet) ali null.
+// Id ni #pilot-card: tega ima skrbnikova kartica merjenja v Računu (racun.js), ki je v DOM pred Učno potjo; pilotCard bi
+// jo izpraznil in skril (#pilot-out, test/pilot-tabele.test.js).
+const PILOT_KARTICA = "evklid.offline.pilot";
+let pilotQ = null;
+try {
+  pilotQ = JSON.parse(localStorageGet(PILOT_KARTICA) || "null");
+} catch {}
+function pilotCard(q) {
+  const sid = state.student?.id;
+  if (q !== undefined) {
+    if (q) pilotQ = { ...q, s: sid };
+    else if (pilotQ?.s === sid) pilotQ = null; // zapis drugega profila na napravi ostane
+    if (pilotQ) localStorageSet(PILOT_KARTICA, JSON.stringify(pilotQ));
+    else localStorageRemove(PILOT_KARTICA);
+  }
+  const on = !!pilotQ && sid != null && pilotQ.s === sid;
+  const el = $("#pot-preizkus");
+  if (!el) return;
+  el.hidden = !on;
+  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
+  $("#view-path").classList.toggle("pilot-prvi", on);
+}
+document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
+  if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
+});
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
 const openMod = lenModul("./odpri.js", (m) => openDeps && m.initOpen(openDeps));
 let openDeps = null;
@@ -1104,7 +1134,7 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 // APK (mobile/src/app/web.tsx) gre nazaj po isti zgodovini (goBack), zato tam ni treba ničesar spreminjati.
 let currentView = "path";
 let prevView = "path"; // za gumb Nazaj v glavi klepeta (telefon)
-const BACK_ORIGIN = ["schedule", "exams", "competition", "scan"]; // »←« na teh podstraneh: meBackTarget (skener se odpre tudi z Učne poti)
+const BACK_ORIGIN = ["schedule", "exams", "competition", "scan", "pilot"]; // »←« na teh podstraneh: meBackTarget (skener in pilot (kartica preizkusa) se odpreta tudi z Učne poti)
 const meBackFrom = {};
 let fromBack = false;
 let skipPop = 0;
@@ -1216,6 +1246,14 @@ function backStep(wasOverlay) {
     leaveUci();
     return true;
   }
+  // Premično okno ali spodnji list (public/okna.js, npr. klepet iz mehurčka): nad pogledom, pod plastmi zgoraj. Prej ga
+  // Nazaj ni zaprl (Esc iz closeByEsc ne pride do okna): na Učni poti se je pokazalo »Še enkrat pritisni Nazaj« (UX-123).
+  // Seznam pogovorov (☰) v listu klepeta je nad klepetom, zato gre prej.
+  if (isFloating("chat") && $(".sidebar").classList.contains("open") && $("#toggle-sidebar").offsetParent) {
+    setSidebar(false);
+    return true;
+  }
+  if (closeTopWindow({ naPoti: currentView === "path" })) return true;
   if (wasOverlay && currentView === "path") return true;
   if ($("#tour") && !$("#tour").hidden) {
     startTour.end?.(); // Nazaj zapre vodič (kot Esc ali »Preskoči«)
@@ -2964,7 +3002,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
 // Samodejna posodobitev (docs/posodobitve.md): ko strežnik teče z novejšo različico, se stran
 // tiho osveži, a samo, ko to učenca ne zmoti: ob vrnitvi v aplikacijo (vsaj 1 minuto v ozadju)
-// ali po 10 minutah brez dotika, nikoli med tekmovanjem ali z napisanim, a neposlanim besedilom.
+// ali po 10 minutah brez dotika, nikoli med tekmovanjem, pisanjem pole na čas ali z napisanim, a neposlanim besedilom.
 // Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/vstopna-stran.js), ne s
 // strežnika ob zagonu – stran je lahko prišla iz predpomnilnika, strežnik pa že teče z novo (PR #481, pregled 1).
 // Brez oznake (stara stran) kot prej: različica strežnika ob zagonu.
@@ -2998,8 +3036,19 @@ function dropStaleCopies(v) {
 // once: osveži samo, če ta zavihek za to različico še ni bil osvežen (brez zanke osveževanja). Oznaka se zapiše
 // šele tik pred osvežitvijo, ko so tekmovanje in neposlano besedilo že preverjeni (pregled B2 P2-1).
 const RELOADED = "evklid.osvezeno";
+// Pola na čas v fazi pisanja (public/our-paper.js) je delo kot tekmovanje: osvežitev bi jo zaprla, ura pa teče (AUDIT-139).
+const simWriting = () => ourMod.now()?.simWriting?.() || false;
+// Oznaka pole na čas, ki je bila odprta ob osvežitvi (isti ključ kot SIM_OPEN v public/vadnica.js): samo z njo se ob
+// zagonu vadnica naloži za obnovo pole.
+const simMarked = () => {
+  try {
+    return !!sessionStorage.getItem("evklid.pola-na-cas");
+  } catch {
+    return false;
+  }
+};
 async function reloadIfNewer(once = false) {
-  const busy = () => state.contestTimer || unsentText();
+  const busy = () => state.contestTimer || unsentText() || simWriting();
   if (!appVersion || busy()) return;
   const shot = shotMod ? null : loadShot(); // vzporedno s klicem različice (posnetek ob pagehide)
   const v = await serverVersion();
@@ -3926,6 +3975,7 @@ async function loadPath(key = state.pathKey) {
     uni ? loadPrograms(api) : null,
     pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list)),
   ]);
+  pilotCard(); // član pilota: kartica preizkusa znanja nad treningom, v istem izrisu (zgoraj)
   const content = $("#path-content");
   const pathName = (x) => escapeHtml(x.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""));
   const opt = (x) => `<option value="${x.key}" ${x.key === p.key ? "selected" : ""}>${pathName(x)}${uni && x.key === p.defaultKey ? t("path.mySubject") : ""}</option>`;
@@ -4485,6 +4535,7 @@ initOkna({
     };
   },
   toast: (m) => toast(m, "check"),
+  onOverlay: (open) => (open ? overlayOpened() : overlayClosed()), // na Učni poti Nazaj zapre okno, ne aplikacije (UX-123)
   // »Ponastavi postavitev« vrne zavihke v red iz index.html, kjer so Tekmovanja pred Jaz: pri cilju NPZ ali matura
   // gre tja spet zavihek Matura (UX-111).
   afterReset: syncCompetitionTab,
@@ -4583,6 +4634,7 @@ initPilot({
   refreshXp,
   getStudent: () => state.student,
   showView,
+  pilotCard,
   hasExams: () => siExams(),
   startScan: (cond) => {
     startPilotScan(pilotMod.now().scanTask(cond));
@@ -4805,6 +4857,8 @@ initFormulaInfo({ opened: overlayOpened, closed: overlayClosed });
       } finally {
         brezStetja = false;
       }
+      // Pola na čas, odprta ob osvežitvi strani, se odpre znova na istem mestu (public/vadnica.js, AUDIT-139).
+      if (simMarked()) vad("restoreSim")().catch(() => {});
     }
     first = false;
   };
