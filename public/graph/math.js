@@ -810,6 +810,9 @@ export function parse(src, { funcs = new Set() } = {}) {
           next();
           base = is("(") || is("{") ? bracketed() : primary();
           // symbols.js: log_(2)() – prazen oklepaj za argument
+        } else if (f === "log" && is("num") && !peek().sp && (peek().v === 2 || peek().v === 10) && is("(", undefined, 1) && !peek(1).sp) {
+          // log10(100) in log2(8) kot v programskih jezikih: osnova, ne 10·100 (AUDIT-149)
+          base = { k: "num", v: next().v };
         }
         if (is("op", "^")) {
           next();

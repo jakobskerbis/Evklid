@@ -220,11 +220,12 @@ export const TEK_MAT_SS = [
         while (N % 4 === 2);
         let c = 0;
         const list = [];
-        for (let y = 1; y * y < N; y++) {
+        // y < x, zato je x - y ≥ 1 in x + y ≤ N, torej 2y ≤ N - 1 (AUDIT-154: prej le y² < N).
+        // Rešitev vedno obstaja: lih N ima (x, y) = ((N + 1)/2, (N - 1)/2), N deljiv s 4 pa (N/4 + 1, N/4 - 1).
+        for (let y = 1; 2 * y < N; y++) {
           const x = Math.sqrt(N + y * y);
           if (Number.isInteger(x)) c++, list.push(`(${x}, ${y})`);
         }
-        if (!c) return null;
         return {
           text: `Koliko parov naravnih števil $(x, y)$ reši enačbo $x^2 - y^2 = ${N}$?`,
           answer: num(c),
