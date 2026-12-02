@@ -156,6 +156,20 @@ body.zvezek-odprt { overflow: hidden; }
 /* ulomkova črta debela kot poteza pisave roke; minus pred ulomkom se ne zlije s črto */
 .zv-predmet[data-vrsta="racun"] .katex .frac-line { border-bottom-width: max(1.5px, 0.065em) !important; }
 .zv-predmet[data-vrsta="racun"] .katex .mfrac { margin-inline: 0.08em; }
+/* Zapis po kvadratkih kara (evklid.js izrisiRacun, mreza): vsak znak v svojem kvadratku (--cw × --ch v em pisave),
+   eksponent in indeks v pol kvadratka, ulomkova črta na črti kara, decimalna vejica na črti med kvadratkoma. */
+.zv-predmet.zv-celice { display: flex; line-height: 1; }
+.zv-celice-v { position: relative; display: inline-flex; align-items: center; font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-weight: 500; }
+.zv-c { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--k, 1) * var(--cw)); height: var(--ch); }
+.zv-c-tes { display: inline-flex; flex: none; width: 0; height: var(--ch); justify-content: center; align-items: flex-end; line-height: 0.9; }
+.zv-c-gor { align-items: flex-start; font-size: 0.7em; height: calc(var(--ch) / 0.7); line-height: 1; }
+.zv-c-nad, .zv-c-pod { display: inline-flex; flex: none; height: calc(2 * var(--ch)); width: calc(var(--n, 1) * 2 * var(--cw)); font-size: 0.5em; align-items: flex-start; align-self: center; }
+.zv-c-pod { align-items: flex-end; }
+.zv-c-ul { display: inline-flex; flex-direction: column; flex: none; width: calc(var(--n, 1) * var(--cw)); }
+.zv-c-ul > span { display: flex; justify-content: center; height: var(--ch); }
+.zv-c-ul > span:first-child { position: relative; }
+.zv-c-ul > span:first-child::after { content: ""; position: absolute; left: 0.08em; right: 0.08em; bottom: 0; border-bottom: max(1.5px, 0.05em) solid currentColor; }
+.zv-c-kor { display: inline-flex; flex: none; box-sizing: border-box; height: var(--ch); border-top: max(1.5px, 0.05em) solid currentColor; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
 .zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }

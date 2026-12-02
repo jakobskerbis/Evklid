@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
-import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, roka, oznakeOsi, seme } from "../public/zvezek/evklid.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -179,25 +179,7 @@ test("okno grafa: kvadratek je lepa enota, cela števila na črtah kara", () => 
     }
 });
 
-// --- kot narisano z roko (j 2. 12. 2026) ---
-
-test("roka: vodoravna črta rahlo valovi, ostane cela in na mestu", () => {
-  const W = 400, H = 60, data = new Uint8ClampedArray(W * H * 4);
-  for (let x = 0; x < W; x++) data[(30 * W + x) * 4 + 3] = 255;
-  const o = roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") });
-  const vrstice = [];
-  for (let x = 0; x < W; x += 10) {
-    let s = 0, m = 0;
-    for (let y = 0; y < H; y++) (s += o[(y * W + x) * 4 + 3] * y), (m += o[(y * W + x) * 4 + 3]);
-    assert.ok(m > 200, `črta je cela pri x = ${x}`);
-    vrstice.push(s / m);
-  }
-  const razpon = Math.max(...vrstice) - Math.min(...vrstice);
-  assert.ok(razpon > 0.8 && razpon <= 4.1, `valovanje ${razpon}`);
-  // isto seme, ista roka; drugo seme, druga
-  assert.deepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g1") }), o);
-  assert.notDeepEqual(roka({ width: W, height: H, data }, { a: 2, L: 120, seme: seme("g2") }), o);
-});
+// --- oznake osi s pisavo roke (j 2. 12. 2026) ---
 
 test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   const o = oznakeOsi({ xmin: -3.5, xmax: 5.5, ymin: -8, ymax: 18 }, { w: 360, h: 260, mreza: 20 });
@@ -214,10 +196,61 @@ test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   assert.equal(d.dy, 2);
 });
 
-test("roka: robovi črte ostanejo iste barve (brez temnega roba)", () => {
-  const W = 200, H = 40, data = new Uint8ClampedArray(W * H * 4);
-  for (let x = 0; x < W; x++) for (const [y, a] of [[19, 90], [20, 255], [21, 90]]) data.set([30, 127, 79, a], (y * W + x) * 4);
-  const o = roka({ width: W, height: H, data }, { a: 1.7, L: 90, seme: 7 });
-  for (let i = 0; i < o.length; i += 4)
-    if (o[i + 3] > 8) assert.ok(Math.abs(o[i] - 30) <= 2 && Math.abs(o[i + 1] - 127) <= 2 && Math.abs(o[i + 2] - 79) <= 2, `barva ${o.slice(i, i + 4)}`);
+test("kotne funkcije v stopinjah: dve periodi, kvadratek deljiv s 15°, prava oblika", async () => {
+  const { oknoPeriode } = await import("../public/zvezek/evklid.js");
+  const { buildModel, emptyState, newId } = await import("../public/graph/model.js");
+  const st = emptyState();
+  st.settings.deg = true;
+  st.items = ["y = sin(x)", "y = 1/2"].map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  const o = oknoPeriode(buildModel(st, { comma: true }), 360);
+  assert.deepEqual([o.xmin, o.xmax], [-360, 360]);
+  assert.ok(o.ymin < -1 && o.ymin > -1.6 && o.ymax > 1 && o.ymax < 1.6, JSON.stringify(o));
+  const k = oknoNaKaro(o, { w: 360, h: 260, g: 20, stopinje: true });
+  const ux = (k.xmax - k.xmin) / 18, uy = (k.ymax - k.ymin) / 13;
+  assert.equal(ux % 15, 0);
+  assert.ok(uy <= 0.25, `sin x ni stisnjen v črto (${uy} na kvadratek)`);
+  assert.ok(k.xmin <= -360 && k.xmax >= 360 && k.ymin <= o.ymin && k.ymax >= o.ymax);
+});
+
+test("kotne funkcije: premaknjen val ostane val, velike periode deljive s 15°", async () => {
+  const { oknoPeriode } = await import("../public/zvezek/evklid.js");
+  const { buildModel, emptyState, newId } = await import("../public/graph/model.js");
+  const st = emptyState();
+  st.settings.deg = true;
+  st.items = [{ id: newId(), type: "expr", text: "y = 100 + sin(x)", color: 2 }];
+  const o = oknoPeriode(buildModel(st, { comma: true }), 360);
+  assert.ok(o.ymin > 98 && o.ymax < 102, JSON.stringify(o));
+  const k = oknoNaKaro({ xmin: -3600, xmax: 3600, ymin: -1, ymax: 1 }, { w: 360, h: 260, g: 20, stopinje: true });
+  assert.equal(((k.xmax - k.xmin) / 18) % 15, 0);
+  assert.ok(k.xmin <= -3600 && k.xmax >= 3600 && k.xmax - k.xmin < 9000, JSON.stringify(k));
+});
+
+test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, ulomek, indeks, širina", () => {
+  assert.deepEqual(celiceIzTex("= 14"), [{ z: "=" }, { z: "1" }, { z: "4" }]);
+  // decimalna vejica ne vzame kvadratka
+  const d = celiceIzTex("\\approx 0{,}75");
+  assert.deepEqual(d, [{ z: "≈" }, { z: "0" }, { z: ",", tes: 1 }, { z: "7" }, { z: "5" }]);
+  assert.equal(sirinaCelic(d), 4);
+  assert.equal(sirinaCelic(d, true), 5, "≈ v ozkem kvadratku vzame dva");
+  // stopinja v kotu za številom
+  assert.deepEqual(celiceIzTex("30^{\\circ}"), [{ z: "3" }, { z: "0" }, { z: "°", tes: 1, gor: 1 }]);
+  // ulomek: širina daljšega dela; indeks in eksponent v pol kvadratka, zaokroženo na cele
+  const u = celiceIzTex("= -\\frac{7}{12}");
+  assert.deepEqual(u[2], { ul: [[{ z: "7" }], [{ z: "1" }, { z: "2" }]] });
+  assert.equal(sirinaCelic(u), 4);
+  assert.equal(sirinaCelic(celiceIzTex("x_{1,2} = \\pm i")), 1 + 1 + 1 + 1 + 1);
+  assert.equal(sirinaCelic(celiceIzTex("10^{30}")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("2\\sqrt{2}")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("\\Rightarrow\\ x \\in \\mathbb{R}")), 2 + 1 + 1 + 1 + 1);
+  // \\; je prazen kvadratek (dvojna rešitev se ne bere kot množenje); vejica za ulomkom na črti
+  assert.deepEqual(celiceIzTex("-1\\;(a)").map((c) => c.z || (c.pr ? " " : "?")).join(""), "−1 (a)");
+  assert.deepEqual(celiceIzTex("\\frac{9}{5},\\quad")[1], { z: ",", tes: 1 });
+  // zunaj podmnožice ostane KaTeX
+  assert.equal(celiceIzTex("\\begin{cases}x\\end{cases}"), null);
+  assert.equal(celiceIzTex("\\sqrt[3]{2}"), null);
+  assert.equal(celiceIzTex(""), null);
+  // mere: do dveh kvadratkov visoko je znak širok en kvadratek, tri visoko dva
+  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 24, ozko: false });
+  assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true });
+  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true });
 });
