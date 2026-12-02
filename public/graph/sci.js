@@ -14,6 +14,7 @@ import { pomanjsaj, prilagodiSirini } from "../sirina.js";
 import { izrisi } from "../mat/izris.js";
 import { createWriter, writerDefaultOpen } from "./pisi.js";
 import { infoFor, plotSvg, INFO_FIRST, axisLabel } from "./sci-info.js";
+import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const isTouch = () => typeof matchMedia !== "undefined" && matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -383,6 +384,15 @@ export function createScientific(root, opts) {
           layout();
         });
     }).observe(root);
+  // velikost pisave (predlog 10): nastavljena pred prvo postavitvijo; ob spremembi (tudi v Grafičnem) znova izmeri tipke
+  uporabiPisavo();
+  window.addEventListener("evklid:kalkPisava", () => {
+    if (!layoutRaf)
+      layoutRaf = requestAnimationFrame(() => {
+        layoutRaf = 0;
+        layout();
+      });
+  });
   // prva postavitev takoj (pregled #1297): sicer bi se prva sličica izrisala brez sc-c, --sc-h …
   if (root.isConnected) layout();
   // ob vsaki spremembi zapisa ali izida (tipkanje, =, napaka); slog na root ni opazovan, zato brez zanke
@@ -1468,7 +1478,8 @@ export function createScientific(root, opts) {
   }
   function renderMore() {
     more.innerHTML = `<div class="sc-consts-h"><b>${esc(t("sc.functions"))}</b><button type="button" class="ghost icon-only sc-more-x" aria-label="${esc(t("pad.close"))}">${icon("x")}</button></div>
-      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}`;
+      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="sc-more-g" data-g="pisava"><div class="sc-more-h">${esc(t("gc.fontSize"))}</div>${izbiraPisave(t, esc)}</div>`;
   }
   // plošča »Enote«: vse enote po količinah (kot pretvornik) in pretvorba »→«; enota je en žeton ⟦km⟧ (enote.js)
   function renderUnits() {
@@ -1605,6 +1616,7 @@ export function createScientific(root, opts) {
   });
   more.addEventListener("click", (e) => {
     if (e.target.closest(".sc-more-x")) return showPanel(null);
+    if (izberiPisavo(e)) return; // plošča ostane odprta: učenec vidi, kako velika je pisava
     const b = e.target.closest(".sc-mk");
     if (!b) return;
     if (b.dataset.ins === "#units") return showPanel("units");
