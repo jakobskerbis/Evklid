@@ -276,6 +276,10 @@ export const PERMISSIONS_POLICY = [
 // ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
 // kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
 export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
+// Polja poizvedbe z žetonom ali kodo iz povezave (/?reset=, /?verify=, /?gost=, ?koda=, ?token=, /?geslo=,
+// /placaj.html?t=, &session_id=): stran s takim poljem dobi Cache-Control: no-store, da je brskalnikov predpomnilnik HTTP
+// ne hrani pod polnim naslovom z žetonom. Isti seznam ima public/sw.js (test/zeton-no-store.test.js primerja oba).
+export const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -334,6 +338,18 @@ export function createApp(store, opts = {}) {
     // (naslov, ki se začne z »./«, ne more postati »//gostitelj«). CodeQL (js/server-side-unvalidated-url-redirection)
     // predpono »./« prepozna kot varno, absolutne poti »/…« iz zahteve pa ne.
     res.redirect(303, `./${req.path.slice(req.path.lastIndexOf("/") + 1)}`);
+  });
+  // Polja z žetonom (POLJA_ZETONA) v poizvedbi strani: vsak odgovor (vstopna stran, /vabilo, /placaj.html, stran za
+  // prijavo server/gate.js, preusmeritve) dobi no-store, tudi če ga poznejša pot nastavi drugače (statične datoteke: no-cache).
+  app.use((req, res, next) => {
+    const q = req.originalUrl.indexOf("?");
+    if (q < 0 || /^\/api(\/|$)/i.test(req.path) || ![...new URLSearchParams(req.originalUrl.slice(q + 1)).keys()].some((k) => POLJA_ZETONA.test(k))) return next();
+    const setHeader = res.setHeader;
+    res.setHeader = function (name, value) {
+      return setHeader.call(this, name, String(name).toLowerCase() === "cache-control" ? "no-store" : value);
+    };
+    res.setHeader("Cache-Control", "no-store");
+    next();
   });
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
