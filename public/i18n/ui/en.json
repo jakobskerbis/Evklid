@@ -1466,6 +1466,8 @@
   "sc.cat.lanthanide": "Lanthanides",
   "sc.cat.actinide": "Actinides",
   "sc.formNone": "There is no formula sheet for this subject yet.",
+  "sc.formFail": "The formula sheet could not be loaded. Check your connection.",
+  "sc.formRetry": "Try again",
   "inst.title": "Evklid as an app",
   "inst.text": "Add Evklid to your home screen: it opens with one tap, full screen, and even offline.",
   "inst.textDesk": "Install Evklid as a program on your computer: its own icon among your programs, its own window, and it works offline too.",

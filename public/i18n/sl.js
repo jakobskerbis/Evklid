@@ -1763,6 +1763,8 @@ export default {
   "sc.cat.lanthanide": "Lantanoidi",
   "sc.cat.actinide": "Aktinoidi",
   "sc.formNone": "Za ta predmet še ni zbirke formul.",
+  "sc.formFail": "Zbirke formul ni bilo mogoče naložiti. Preveri povezavo.",
+  "sc.formRetry": "Poskusi znova",
   // kemija, verjetnost, analiza, vektorji, diferencialne enačbe, merske napake, 3D (tools-*.js)
   "sc.tool.prob": "Verjetnost",
   "sc.tool.rxn": "Enačbe reakcij",

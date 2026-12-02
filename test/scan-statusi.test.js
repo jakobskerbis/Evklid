@@ -611,8 +611,11 @@ test("AUDIT-106: kontrole: manjkajoča rešitev ostane »Napačno«, AUDIT-001 i
     assert.equal((await s("C(5,2)", { kind: "arith", value: "11" })).status, "wrong", ime);
     assert.equal((await s("2x+y=5; x-y=1", { kind: "system", solutions: ["x=3; y=1"] })).status, "wrong", ime);
   }
-  // AUDIT-101 lokalno: vejica v klicu funkcije ostane brez sodbe
-  for (const [t, v] of [["arcsin(0,5)", "30°"], ["sqrt(2,25)", "1,5"], ["log(0,5)", "-0,30103"]]) assert.equal((await verifyAiFull(t, { kind: "arith", value: v }, { cas: false })).status, "unverified", t);
+  // AUDIT-101 lokalno: vejica v log (en ali dva argumenta) ostane brez sodbe. AUDIT-127: v funkciji z enim argumentom je
+  // vejica decimalna (»arcsin(0,5)«, »sqrt(2,25)«), zato strežnik sodi po branju s piko.
+  assert.equal((await verifyAiFull("log(0,5)", { kind: "arith", value: "-0,30103" }, { cas: false })).status, "unverified");
+  for (const [t, v, st] of [["arcsin(0,5)", "30°", "numeric"], ["sqrt(2,25)", "1,5", "numeric"], ["arcsin(0,5)", "45°", "wrong"], ["sqrt(2,25)", "1,6", "wrong"]])
+    assert.equal((await verifyAiFull(t, { kind: "arith", value: v }, { cas: false })).status, st, `${t} = ${v}`);
 });
 
 test("AUDIT-106: 68 enačb z decimalno vejico, polovica napačnih: 0 lažnih »Napačno«, 0 lažnih »Preverjeno«", async () => {

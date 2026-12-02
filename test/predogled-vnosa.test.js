@@ -274,6 +274,40 @@ for (const [kind, browser] of browsers) {
     // izbor čez pol potence »^(«: označi se celo polje kot prej
     s = await st("skener", [3, 5]);
     assert.deepEqual([s.celo, s.del], [true, []], JSON.stringify(s));
+    // AUDIT-098: pri dolgi nalogi je izbran □ na koncu viden (polje se pomakne do izbora, ne le do kazalca)
+    const vid = await p.evaluate(async () => {
+      const i = document.getElementById("skener");
+      i.value = "3·x^(4)-12·x^(3)+5·x^(2)-7·x+20·x^(5)-8·x^(6)+11=□";
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+      i.focus();
+      // kazalec na začetku (polje pokaže začetek), nato tap na □ na koncu izbere □
+      i.setSelectionRange(0, 0);
+      await new Promise((r) => setTimeout(r, 80));
+      i.setSelectionRange(i.value.length - 1, i.value.length);
+      await new Promise((r) => setTimeout(r, 80));
+      const o = i.parentElement.querySelector(".vnos-izris");
+      const z = o.querySelector(".vnos-izbor")?.getBoundingClientRect();
+      const b = o.getBoundingClientRect();
+      return { z: z && [z.left, z.right], b: [b.left, b.right], siroka: o.firstChild.offsetWidth > o.clientWidth };
+    });
+    assert.ok(vid.siroka && vid.z && vid.z[0] >= vid.b[0] && vid.z[1] <= vid.b[1] + 1, `izbor viden: ${JSON.stringify(vid)}`);
+    // izbor, širši od polja: polje ne skače med robovoma ob vsakem preračunu (pregled)
+    const skoki = await p.evaluate(async () => {
+      const i = document.getElementById("skener");
+      i.value = "√(3·x^(4)-12·x^(3)+5·x^(2)-7·x+20·x^(5)-8·x^(6)+(3)/(4)) je rešitev naloge številka pet";
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+      i.setSelectionRange(0, 60);
+      const o = i.parentElement.querySelector(".vnos-izris");
+      const xs = [];
+      for (let k = 0; k < 4; k++) {
+        await new Promise((r) => setTimeout(r, 40));
+        window.dispatchEvent(new Event("resize"));
+        await new Promise((r) => requestAnimationFrame(() => r()));
+        xs.push(Math.round(o.scrollLeft));
+      }
+      return xs;
+    });
+    assert.equal(new Set(skoki.slice(1)).size, 1, `stabilno: ${skoki}`);
     assert.deepEqual(errors, []);
     await ctx.close();
   });
