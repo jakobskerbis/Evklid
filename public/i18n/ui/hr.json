@@ -1304,6 +1304,7 @@
   "sc.toolNone": "Nema takvog alata.",
   "sc.fmSearch": "Traži formulu",
   "sc.fmNone": "Na ovom listu nema takve formule.",
+  "sc.fmElse": "Također na drugim listovima:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Analiza",
   "sc.tg.geo": "Vektori",
