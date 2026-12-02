@@ -781,6 +781,11 @@ export function createCalculator(root, opts) {
         const raw = e.target.value.trim().replace(",", ".").replace("−", "-");
         while (it.cols[j].values.length <= i) it.cols[j].values.push("");
         it.cols[j].values[i] = raw === "" ? "" : Number(raw);
+        // ročno vpisan x: začetek in korak se spet preberesta iz stolpca
+        if (it.ref && j === 0 && (it.tstart != null || it.tstep != null)) {
+          delete it.tstart;
+          delete it.tstep;
+        }
         // počistimo prazne vrstice na koncu
         for (const c of it.cols) while (c.values.length && (c.values.at(-1) === "" || c.values.at(-1) == null) && it.cols.every((cc) => cc.values.length < c.values.length || cc.values.at(-1) === "" || cc.values.at(-1) == null)) c.values.pop();
         const rows = list.querySelectorAll(`.gc-row[data-id="${it.id}"] tbody tr`).length;
@@ -864,8 +869,9 @@ export function createCalculator(root, opts) {
       const v = Number(e.target.value.trim().replace(",", ".").replace(/[−–]/g, "-"));
       const key = e.target.dataset.act === "tstart" ? "tstart" : "tstep";
       const xs0 = it.cols[0].values.filter((x) => x !== "" && Number.isFinite(Number(x))).map(Number);
-      // napačen vnos (ali korak ≤ 0): polje se vrne na prejšnjo vrednost
-      if (!Number.isFinite(v) || (key === "tstep" && v <= 0)) {
+      // napačen vnos (ali korak ≤ 0; pri zaporedju le cela števila): polje se vrne na prejšnjo vrednost
+      const seq = modelItem(it.ref)?.plot === "seq";
+      if (!Number.isFinite(v) || (key === "tstep" && v <= 0) || (seq && !Number.isInteger(v))) {
         const old = key === "tstart" ? (Number.isFinite(it.tstart) ? it.tstart : xs0.length ? xs0[0] : 0) : Number.isFinite(it.tstep) ? it.tstep : xs0.length > 1 ? xs0[1] - xs0[0] : 1;
         e.target.value = fmt(old, 6);
         return;
@@ -875,10 +881,10 @@ export function createCalculator(root, opts) {
       const step = key === "tstep" ? v : Number.isFinite(it.tstep) ? it.tstep : xs.length > 1 ? xs[1] - xs[0] : 1;
       const n = Math.min(50, Math.max(5, xs.length));
       const values = Array.from({ length: n }, (_, k) => Number((start + k * step).toPrecision(12)));
-      it.tstart = start;
-      it.tstep = step;
       // brez spremembe (change ob izgubi fokusa) tabele ne gradimo znova: dotik celice bi izgubil fokus
       if (values.join() === it.cols[0].values.join()) return;
+      it.tstart = start;
+      it.tstep = step;
       it.cols[0].values = values;
       commit();
       renderTable(it);
@@ -887,16 +893,20 @@ export function createCalculator(root, opts) {
   });
 
   // dotik vrstice tabele: točka (x, y) na grafu, po potrebi premaknemo pogled nanjo (predlog 9)
-  function showTablePoint(it, i) {
-    const x = Number(it.cols[0]?.values[i]);
-    const y = it.ref ? modelItem(it.id)?.cols?.[1]?.values[i] : Number(it.cols[1]?.values[i]);
-    if (it.cols[0]?.values[i] === "" || !Number.isFinite(x) || !Number.isFinite(y)) return;
+  function showTablePoint(it, i, j = 1) {
+    // vrednosti iz modela (prazna celica je NaN, ne 0); stolpec y je celica, ki je v fokusu (pri x prvi stolpec y)
+    const o = modelItem(it.id);
+    const x = o?.cols?.[0]?.values[i];
+    const y = o?.cols?.[Math.max(1, j)]?.values[i];
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     const src = modelItem(it.ref || it.id);
     const v = state.view;
+    const w = v.xmax - v.xmin;
+    const h = v.ymax - v.ymin;
     if (x < v.xmin || x > v.xmax || y < v.ymin || y > v.ymax) {
-      const w = v.xmax - v.xmin;
-      const h = v.ymax - v.ymin;
-      state.view = { ...v, xmin: x - w / 2, xmax: x + w / 2, ymin: y - h / 2, ymax: y + h / 2 };
+      // zelo daleč glede na velikost pogleda (10^x pri x = 50): pogleda ne premikamo, mreža tam ni več natančna
+      if (Math.abs(x) / w > 1e9 || Math.abs(y) / h > 1e9) return;
+      view.view = { ...v, xmin: x - w / 2, xmax: x + w / 2, ymin: y - h / 2, ymax: y + h / 2 };
       scheduleSave();
     }
     view.trace = { x, y, color: src ? view.colorOf(src, view.C || view.colors()) : undefined, id: it.ref || it.id };
@@ -922,7 +932,7 @@ export function createCalculator(root, opts) {
       }
       // celica tabele (dotik ali Tab): točka te vrstice na grafu (predlog 9)
       const it = item(row.dataset.id);
-      if (it?.type === "table" && e.target.classList.contains("gc-cell") && !e.target.classList.contains("gc-head")) showTablePoint(it, Number(e.target.dataset.row));
+      if (it?.type === "table" && e.target.classList.contains("gc-cell") && !e.target.classList.contains("gc-head")) showTablePoint(it, Number(e.target.dataset.row), Number(e.target.dataset.col));
     }
   });
   list.addEventListener("focusout", (e) => {

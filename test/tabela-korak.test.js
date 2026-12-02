@@ -81,6 +81,19 @@ test("Grafični: tabela vrednosti z začetkom in korakom, dotik vrstice pokaže 
       const v = JSON.parse(localStorage.getItem("t-graph")).view;
       return v.xmin < 20 && v.xmax > 20 && v.ymin < 400 && v.ymax > 400;
     });
+    // zelo velika vrednost (x² pri x = 10⁸): pogled ostane, stran se ne zatakne (pregled #1319)
+    await page.waitForTimeout(800); // shranjevanje z zamikom
+    const pred = (await shranjeno(page)).view;
+    await page.fill('[data-act="tstart"]', "100000000");
+    await page.dispatchEvent('[data-act="tstart"]', "change");
+    await page.click('.gc-row[data-id="t"] input[data-col="1"][data-row="0"]');
+    await page.waitForTimeout(800);
+    assert.deepEqual((await shranjeno(page)).view, pred, `${engine}: pogled ostane`);
+    // ročno vpisan x: začetek in korak se preberesta iz stolpca
+    await page.fill('.gc-row[data-id="t"] input[data-col="0"][data-row="0"]', "10");
+    await page.fill('.gc-row[data-id="t"] input[data-col="0"][data-row="1"]', "20");
+    await page.waitForFunction(() => document.querySelector('[data-act="tstart"]').value === "10" && document.querySelector('[data-act="tstep"]').value === "10");
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("t-graph")).items[1].tstart === undefined); // shrani se z zamikom
     assert.deepEqual(errors, [], engine);
     await page.close();
   }
