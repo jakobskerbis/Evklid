@@ -12,7 +12,7 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, openAddChild, logout, openProfileLock, renderAccount, odjavaTece } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
@@ -267,6 +267,7 @@ const leagueMod = lenModul("./leagues.js");
 const loadLeague = (id) => {
   return leagueMod.load().then((m) => m.loadLeague(id, apiGen)).catch(() => leagueMod.now() || viewNote("#league-content", "off.noConnection", true));
 };
+predOdjavo.add(() => leagueMod.now()?.vnaprejKonec?.());
 // Liga vnaprej (odprt »Jaz«, dotik vrstice Lige).
 const prefetchLeague = () => {
   const id = state.student?.id;
@@ -1820,9 +1821,13 @@ function renderState(convState) {
   }
 }
 
+// Zaporedna izbira v glavi: odgovor starejše izbire, ki pride za novejšo, glave ne prepiše nazaj.
+let izbiraGlave = 0;
 async function wireStatePicks(head, subject, levels, ravni = []) {
   const save = async (settings, what, label) => {
+    const n = ++izbiraGlave;
     const updated = await api(`/api/students/${state.student.id}`, { method: "PUT", body: { settings } });
+    if (n !== izbiraGlave) return;
     studentUpdated(updated);
     toast(`${what}: ${label}`, "check");
   };
