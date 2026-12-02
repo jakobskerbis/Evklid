@@ -37,8 +37,12 @@ test("K-10 nabor: 10 kompletov, vsak z zapiski, temami in pastmi, ki so v zapisk
 
 test("K-10 skripta: preizkusni način prehodi komplet (teme, 6 nalog kviza s ključem, razlaga, načrt), brez klica AI", () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "k10-"));
-  const env = { ...process.env, EVKLID_MERI_IZID: path.join(out, "evklid.json"), ANTHROPIC_API_KEY: "", ANTHROPIC_AUTH_TOKEN: "", EVKLID_MOCK: "" };
-  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/meri-k10-priprava.mjs", "--preizkus", "--samo", "03-mat-os9-linearna,04-mat-vektorji,10-zgo-prva-svetovna"], { cwd: ROOT, env, encoding: "utf8", timeout: 120000 });
+  // Ura je vedno 23.30 UTC današnjega dne: v Ljubljani je to že naslednji dan, zato UTC-datum v skripti (AUDIT-152:
+  // načrt z 0 dnevi pri testu čez 1 dan) pade ob vsakem zagonu, ne le med 23. in 24. uro UTC.
+  const danes = new Date();
+  const ura = new Date(Date.UTC(danes.getUTCFullYear(), danes.getUTCMonth(), danes.getUTCDate(), 23, 30)).toISOString();
+  const env = { ...process.env, EVKLID_LAZNA_URA: ura, EVKLID_MERI_IZID: path.join(out, "evklid.json"), ANTHROPIC_API_KEY: "", ANTHROPIC_AUTH_TOKEN: "", EVKLID_MOCK: "" };
+  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "--import", "./test/lazna-ura-pomoc.mjs", "scripts/meri-k10-priprava.mjs", "--preizkus", "--samo", "03-mat-os9-linearna,04-mat-vektorji,10-zgo-prva-svetovna"], { cwd: ROOT, env, encoding: "utf8", timeout: 120000 });
   try {
     assert.equal(r.status, 0, r.stderr + r.stdout);
     const izid = JSON.parse(fs.readFileSync(path.join(out, "evklid.json"), "utf8"));
@@ -48,7 +52,8 @@ test("K-10 skripta: preizkusni način prehodi komplet (teme, 6 nalog kviza s klj
     assert.ok(lin.teme.length >= 1 && lin.pokritost);
     assert.equal(lin.kviz.length, 6);
     assert.ok(lin.kviz.every((q) => q.besedilo && q.odgovor !== ""));
-    assert.ok(lin.nacrt.dni >= 1);
+    // Test čez 1 dan: en dan učenja (danes) po slovenskem koledarju, tudi ko je UTC še včeraj.
+    assert.equal(lin.nacrt.dni, 1, JSON.stringify(lin.nacrt));
     // Načrt je zapisan v celoti, ne le prvih 7 dni (K-10: odrezan načrt je podcenil oceno »načrt«).
     assert.ok(vek.nacrt.dni > 7 && vek.nacrt.dnevi.length === vek.nacrt.dni, `${vek.nacrt.dni} / ${vek.nacrt.dnevi.length}`);
     // Razlaga gre skozi isto pot kot plačana (201 = nova shranjena razlaga); prej je skripta 201 štela za napako.
