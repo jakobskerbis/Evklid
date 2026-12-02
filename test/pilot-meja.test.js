@@ -22,7 +22,7 @@ test("oznaka: samo potrjen e-naslov s seznama, pilot do vključno datuma konca",
   assert.equal(isOwnerParent(verified, env), true);
   assert.equal(isOwnerParent({ ...verified, email_verified_at: null }, env), false, "skrbnik brez potrjenega naslova");
   assert.equal(isOwnerParent({ ...verified, email: "c@x.si", is_admin: 1 }, env), false, "zastavica v bazi ne zadošča");
-  assert.equal(new Date(pilotEndMs({})).toISOString().slice(0, 10), PILOT_DO_DEFAULT, "privzeto 2027-01-31");
+  assert.equal(new Date(pilotEndMs({})).toISOString().slice(0, 10), PILOT_DO_DEFAULT, "privzeti datum (PILOT_DO_DEFAULT)");
   assert.equal(pilotEndMs({ EVKLID_PILOT_DO: "nekoč" }), pilotEndMs({}), "napačen datum: privzeti, ne brez konca");
 });
 

@@ -822,7 +822,10 @@ async function textbook(p, label) {
   await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
   await expectVisible(p, "#view-textbook .report-box .rep-err", "opozorilo, da je treba izbrati razlog");
   await click(p, "#view-textbook .report-box .rep-reasons button >> nth=1", { wait: 50 });
-  await click(p, "#view-textbook .report-box .rep-send", { wait: 400 });
+  await click(p, "#view-textbook .report-box .rep-send", { wait: 100 });
+  // Okvir izgine šele, ko strežnik prijavo sprejme (prijave.js onSend): čakamo na to, ne na stalnih 400 ms (CI #1243:
+  // na počasnem stroju je bil okvir po 400 ms še odprt, prijava pa je uspela).
+  await p.locator("#view-textbook .report-box").waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   if (await p.locator("#view-textbook .report-box").count()) throw new Error("prijava napake v lekciji se ni poslala");
   if (!(await p.locator("#tb-report").isDisabled())) throw new Error("gumb »Prijavi napako« po prijavi ni označen kot prijavljeno");
   // Lekcija po korakih (privzeto): Naprej do konca, enkrat Nazaj; »Preveri se« in »Razloži drugače«
@@ -875,6 +878,9 @@ async function textbook(p, label) {
   // Nazaj na seznam in iskanje.
   await p.locator("#tb-back").scrollIntoViewIfNeeded();
   await click(p, "#tb-back");
+  // Obvestilo »Hvala« po prijavi napake (3,5 s, app.js toast) je lahko na hitrem stroju še vidno: posnetek iskanja
+  // naj ga ne zajame (CI #1243, racunalnik-1). Tapi gredo skozenj (pointer-events: none).
+  await p.waitForFunction(() => { const t = document.querySelector("#toast"); return !t || t.hidden || !t.getClientRects().length; }, null, { timeout: 6000 }).catch(() => {});
   await p.fill("#tb-q", "ulom");
   await settle(p, 500);
   await screen(p, `ucbenik-iskanje-${label}`);
@@ -2368,6 +2374,8 @@ async function accounts(browser, app) {
   await step(p, "odjava-prijava", async () => {
     await tab(p, "account");
     await settle(p, 400);
+    // Delo v prostem času ob odprtem »Jaz« (liga vnaprej) naj steče pred odjavo, kot pri uporabniku, ki ne klikne v 400 ms.
+    await p.evaluate(() => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 2500 }) : setTimeout(r, 0))));
     await click(p, "#logout-btn", { wait: 500 });
     await expectVisible(p, "#auth-form", "prijava po odjavi", 8000);
     await p.fill('#auth-form input[name="email"]', email);

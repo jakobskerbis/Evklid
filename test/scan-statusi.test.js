@@ -381,3 +381,352 @@ test("ponovni pregled 2: stopnja 9 točno v krajiščih, časovni rok, SymPy pre
   assert.equal((await verifyAiFull("sqrt(x) * (x - 2.5)^2 <= 0", { kind: "inequality", variable: "x", value: "{0.0}" })).status, "wrong");
   assert.equal((await verifyAiFull("x^2 - 2 < 0", { kind: "inequality", variable: "x", value: "(-1.41421356, 1.41421356)" })).status, "numeric");
 });
+
+// AUDIT-106: decimalna vejica v rešitvi enačbe je dala lažno »Napačno« (SymPy je »1,5« bral kot rešitvi 1 in 5).
+// Pričakovani statusi izhajajo iz matematike naloge (točna vrednost b/a, ničli kvadratne enačbe), ne iz izida kode.
+// Vsak primer teče brez SymPy (kot ob izpadu Pythona) in, kjer je nameščen, s SymPy.
+const enacba106 = (solutions) => ({ kind: "equation", variable: "x", solutions });
+const nacini106 = async () => [{ ime: "brez SymPy", cas: false }, ...((await casAvailable()) ? [{ ime: "s SymPy", cas: true }] : [])];
+
+test("AUDIT-106: decimalna vejica v rešitvi enačbe: 8 primerov revizije", async () => {
+  const primeri = [
+    ["2x=3", ["1,5"], "verified"],
+    ["4x=1", ["0,25"], "verified"],
+    ["3x=1", ["0,33"], "numeric"], // zaokroženo: numerično, nikoli »Preverjeno«
+    ["3x=1", ["0,333"], "numeric"],
+    ["7x=22", ["3,14"], "numeric"],
+    ["x^2-3x+1=0", ["2,62", "0,38"], "numeric"],
+    ["2^x=10", ["3,32"], "numeric"],
+    ["3x=1", ["0,5"], "wrong"], // res napačno: ostane
+    ["7x=22", ["3,41"], "wrong"],
+  ];
+  for (const { ime, cas } of await nacini106())
+    for (const [t, sols, st] of primeri) {
+      const r = await verifyAiFull(t, enacba106(sols), { cas });
+      assert.equal(r.status, st, `${t} ${sols} (${ime})`);
+      assert.equal(r.verified, st === "verified", `${t} ${sols} (${ime})`);
+      if (st === "wrong") assert.equal(r.reason, "wrong", `${t} ${sols} (${ime})`);
+    }
+});
+
+test("AUDIT-106: eno decimalno število z vejico v vseh zapisih; pika in ulomek kot prej", async () => {
+  const primeri = [
+    ["2x=3", "x=1,5"],
+    ["2x=3", "x = 1,5"],
+    ["2x=3", "x_1 = 1,5"],
+    ["2x=3", "x_{1}=1,5"],
+    ["2x=3", "+1,5"],
+    ["2x=3", " 1,5 "],
+    ["2x=3", "1,50"],
+    ["2x=-3", "-1,5"],
+    ["2x=-3", "−1,5"], // unicode minus
+    ["2x=-3", "- 1,5"],
+    ["2x=2469", "1.234,5"], // pika za tisočice, vejica za decimalke
+    ["2x=3", "1.5"],
+    ["2x=3", "3/2"],
+  ];
+  for (const { ime, cas } of await nacini106()) {
+    for (const [t, s] of primeri) assert.equal((await verifyAiFull(t, enacba106([s]), { cas })).status, "verified", `${t} »${s}« (${ime})`);
+    // napačna vrednost v istih zapisih ostane »Napačno«
+    for (const s of ["x=1,6", "x_1 = 1,4", "-1,5", "1,05"]) assert.equal((await verifyAiFull("2x=3", enacba106([s]), { cas })).status, "wrong", `2x=3 »${s}« (${ime})`);
+  }
+});
+
+test("AUDIT-106: dvoumna vejica ni ne »Napačno« ne »Preverjeno«", async () => {
+  // vejica med števkama, ki ni decimalna vejica enega samega števila: seznam ali decimalno število? Koda ne sodi.
+  const dvoumno = [
+    ["2x=3", "1, 5"],
+    ["(x-1)*(x-5)=0", "1, 5"],
+    ["2x=3", "1,5,2"],
+    ["(2x-3)*(x-2)=0", "1,5,2"],
+    ["2x=3", "1,5 ali 2"],
+    ["2x=3", "sqrt(2,25)"],
+    ["2x=3", "f(1,5)"],
+    ["2x=3", "(1,5)"],
+    ["5^x=7", "log(7,5)"],
+    ["2x=3", "≈1,5"],
+    ["2x=3", "x≈1,5"],
+    ["2x=3", "1,5 cm"],
+    ["3x=1", "0,(3)"], // periodični decimalni zapis
+    ["(x-15)*(x-8)=0", "15,(8)"], // perioda ali seznam 15 in 8
+    ["x^2-x-6=0", "-2, 3"], // kot »1, 5«: »-2,3« je lahko tudi −2,3
+    ["x^3-x=0", "0,-1,1"], // »-1,1« je lahko tudi −1,1
+    ["2x=2469", "1,234.5"], // tisočica ali seznam 1 in 234,5
+    ["(2x-1)*(x-2)=0", "2,0.5"], // brez presledka lokalno preverjanje vejico med števkama bere kot decimalno
+    ["(x-1.5)*(x-2.5)=0", "1.5,2.5"],
+    // z neznanko (periodična rešitev, enota) ostane dvoumno: s piko (»0.17+2k«) koda že zdaj ne sodi zanesljivo
+    ["sin(pi*x)=1", "0,5+2k"],
+    ["sin(pi*x)=1", "1,5+2k"],
+    ["sin(pi*x)=0,5", "0,17+2k"],
+    ["2x=3", "1,5x"],
+    // »1,5« je eno število; ker pa sta 1 in 5 celotna množica rešitev, »Napačno« ni dokazano (prej »Nepreverjeno«)
+    ["(x-1)*(x-5)=0", "1,5"],
+    ["x^2-5x+6=0", "2,3"],
+  ];
+  for (const { ime, cas } of await nacini106()) {
+    for (const [t, s] of dvoumno) {
+      const r = await verifyAiFull(t, enacba106([s]), { cas });
+      assert.equal(r.status, "unverified", `${t} »${s}« (${ime})`);
+      assert.equal(r.verified, false);
+    }
+    // napačno v obeh branjih (1,5 ni rešitev; 1 in 5 brez 7 nista vse rešitve): ostane »Napačno«
+    assert.equal((await verifyAiFull("(x-1)*(x-5)*(x-7)=0", enacba106(["1,5"]), { cas })).status, "wrong", ime);
+    // par sistema brez imen ostane brez sodbe (AUDIT-101)
+    for (const s of ["2,1", "(2,1)"]) assert.equal((await verifyAiFull("2x+y=5; x-y=1", { kind: "system", solutions: [s] }, { cas })).status, "unverified", `${s} (${ime})`);
+  }
+  if (!(await casAvailable())) return;
+  // vejica s presledkom v oklepaju loči argumenta in ločila, ki niso med števkama, ostanejo seznam: kot prej
+  assert.equal((await verifyAiFull("5^x=7", enacba106(["log(7, 5)"]))).status, "verified");
+  assert.equal((await verifyAiFull("7^x=5", enacba106(["log(7, 5)"]))).status, "wrong");
+  assert.equal((await verifyAiFull("x^2-x-6=0", enacba106(["3, -2"]))).status, "verified");
+  assert.equal((await verifyAiFull("x^2-5x+6=0", enacba106(["x_1=2, x_2=3"]))).status, "verified");
+});
+
+test("AUDIT-106: seznam v enem nizu, kjer vejica ne more biti decimalna, ostane, kot je bil (pregled, krog 1)", async () => {
+  if (!(await casAvailable())) return; // brez SymPy lokalno preverjanje seznama v enem nizu ne prebere (»unverified«)
+  // decimalni del je iz števk: vejica pred predznakom, črko ali konstanto je ločilo rešitev, tudi brez presledka
+  const prav = [
+    ["x^2-x-6=0", "3,-2", "verified"],
+    ["x^2-5x+6=0", "x_1=2,x_2=3", "verified"],
+    ["4x^2=1", "1/2,-1/2", "verified"],
+    ["(x-1)*(x-pi)=0", "1,pi", "verified"],
+    ["x^2-3x+1=0", "(3+sqrt(5))/2,(3-sqrt(5))/2", "verified"], // pred izrazom v oklepaju (ne periodo »0,(3)«)
+    // vejica s presledkom ob decimalni piki ni decimalna (»1.5, 2.5« ni eno število): numerično kot prej
+    ["(x-1.5)*(x-2.5)=0", "1.5, 2.5", "numeric"],
+  ];
+  for (const [t, s, st] of prav) assert.equal((await verifyAiFull(t, enacba106([s]))).status, st, `${t} »${s}«`);
+  // dokazano napačno ali nepopolno ostane »Napačno«, ne »Nepreverjeno«
+  const narobe = [
+    ["x^2-x-6=0", "3,-5", "wrong"],
+    ["x^2-5x+6=0", "x_1=2,x_2=7", "wrong"],
+    ["(x-2)*(x-3)=0", "x_1=2,x_2=4", "wrong"],
+    ["4x^2=1", "1/2,-1/3", "wrong"],
+    ["x^3-x=0", "0,-1", "missing"], // manjka 1
+    ["(x-1)*(x-pi)=0", "1,e", "wrong"],
+    ["x^2-3x+1=0", "(3+sqrt(5))/2,(3-sqrt(7))/2", "wrong"],
+    ["(x-1.5)*(x-2.5)=0", "1.5, 3.5", "wrong"],
+  ];
+  for (const [t, s, razlog] of narobe) {
+    const r = await verifyAiFull(t, enacba106([s]));
+    assert.equal(r.status, "wrong", `${t} »${s}«`);
+    assert.equal(r.reason, razlog, `${t} »${s}«`);
+  }
+});
+
+test("AUDIT-106: predpona z indeksom »x_{1,2} =« (pregled, krog 2)", async () => {
+  for (const { ime, cas } of await nacini106()) {
+    // »x_{1,2} = 1,5«: indeks napove dve rešitvi, »1,5« je dvojna rešitev 1,5 ali rešitvi 1 in 5. Branji se ne ujemata:
+    // koda ne sodi, ne »Preverjeno« (dvojna ničla 1,5 ali 2x = 3) ne »Napačno« ((x−1)(x−5) = 0)
+    for (const [t, s] of [["4x^2-12x+9=0", "x_{1,2} = 1,5"], ["2x=3", "x_{1,2} = 1,5"], ["(x-1)*(x-5)=0", "x_{1,2} = 1,5"], ["x^2-6x+5=0", "x_1,2 = 1,5"], ["x^2-5x+6=0", "x_{1,2} = 2,3"], ["x^2=2.25", "x_{1,2} = ±1,5"]]) {
+      const r = await verifyAiFull(t, enacba106([s]), { cas });
+      assert.equal(r.status, "unverified", `${t} »${s}« (${ime})`);
+      assert.equal(r.verified, false);
+    }
+    // napačno v obeh branjih (1,5 ni rešitev; 1 in 5 nista rešitvi ali nista vse): ostane »Napačno«
+    for (const t of ["x^2=4", "(x-1)*(x-5)*(x-7)=0"]) assert.equal((await verifyAiFull(t, enacba106(["x_{1,2} = 1,5"]), { cas })).status, "wrong", `${t} (${ime})`);
+  }
+  if (!(await casAvailable())) return; // brez SymPy lokalno preverjanje »±« in seznama v enem nizu ne prebere (»unverified«)
+  // vejica v indeksu ni decimalna vejica in ne ločilo rešitev: odloča vrednost za »=«, kot pred AUDIT-106
+  const primeri = [
+    ["x^2=4", "x_{1,2} = ±2", "verified"],
+    ["x^2=4", "x_{1,2}=±2", "verified"],
+    ["x^2=9", "x_{1,2} = ±2", "wrong"],
+    ["x^2-x-6=0", "x_{1,2} = 3, -2", "verified"],
+    ["x^2-x-6=0", "x_{1,2} = 3, -5", "wrong"],
+    ["x^2-x-6=0", "x_{1,2} = 3; -2", "verified"],
+    ["x^2-x-6=0", "x_{1,2} = 3; -5", "wrong"],
+    ["x^2=2", "x_{1,2} = ±sqrt(2)", "verified"],
+    ["x^2=3", "x_{1,2} = ±sqrt(2)", "wrong"],
+    ["x^2=4", "x_1,2 = ±2", "verified"], // prej lažno »x_1 ni rešitev«
+    ["x^2=9", "x_1,2 = ±2", "wrong"],
+  ];
+  for (const [t, s, st] of primeri) {
+    const r = await verifyAiFull(t, enacba106([s]));
+    assert.equal(r.status, st, `${t} »${s}«`);
+    if (st === "wrong") assert.match(r.cas, / ni rešitev$/, `${t} »${s}«`);
+  }
+});
+
+test("AUDIT-106: izraz z eno decimalno vejico (»1,5·10^3«, »0,5*sqrt(2)«, »1,5π«) se bere kot z decimalno piko", async () => {
+  // pravilni: enak izid kot isti zapis z decimalno piko (lokalno preverjanje vejico med števkama bere kot decimalno)
+  const prav = [
+    ["0,5x=750", ["1,5·10^3"]],
+    ["0,5x=750", ["1,5*10^3"]],
+    ["0,5x=750", ["1,5e3"]],
+    ["x/2=750", ["1,5·10^3"]],
+    ["2x=3", ["1,5*10^0"]],
+    ["x^2=0,5", ["0,5*sqrt(2)", "-0,5*sqrt(2)"]],
+    ["2x^2=1", ["0,5*sqrt(2)", "−0,5*sqrt(2)"]],
+    ["x/pi=1,5", ["1,5pi"]],
+    ["x/pi=3/2", ["1,5*pi"]],
+    ["x/pi=3/2", ["1,5π"]],
+  ];
+  const narobe = [
+    ["0,5x=750", ["1,6·10^3"]],
+    ["x/2=750", ["1,6e3"]],
+    ["x^2=0,5", ["0,6*sqrt(2)", "-0,5*sqrt(2)"]],
+    ["x/pi=3/2", ["1,6*pi"]],
+  ];
+  for (const { ime, cas } of await nacini106()) {
+    for (const [t, sols] of prav) {
+      const pika = await verifyAiFull(t, enacba106(sols.map((x) => x.replace(",", "."))), { cas });
+      const r = await verifyAiFull(t, enacba106(sols), { cas });
+      assert.ok(["verified", "numeric"].includes(r.status), `${t} ${sols} (${ime}): ${r.status}`);
+      assert.equal(r.status, pika.status, `${t} ${sols} (${ime})`);
+    }
+    for (const [t, sols] of narobe) assert.equal((await verifyAiFull(t, enacba106(sols), { cas })).status, "wrong", `${t} ${sols} (${ime})`);
+    // »Napačno« samo, če je napačno tudi branje kot seznam: 1 in 5·10³ sta vse rešitve
+    assert.equal((await verifyAiFull("(x-1)*(x-5000)=0", enacba106(["1,5·10^3"]), { cas })).status, "unverified", ime);
+    // druga števka ob vejici (»1,5 2«, »1,5.2«) ali vejica v oklepaju (»2*(0,5+1)«): ni eno število, koda ne sodi
+    for (const s of ["1,5 2", "2*(0,5+1)"]) assert.equal((await verifyAiFull("2x=3", enacba106([s]), { cas })).status, "unverified", `»${s}« (${ime})`);
+  }
+});
+
+test("AUDIT-106: kontrole: manjkajoča rešitev ostane »Napačno«, AUDIT-001 in AUDIT-101 nespremenjena", async () => {
+  for (const { ime, cas } of await nacini106()) {
+    const s = async (t, sol) => verifyAiFull(t, sol, { cas });
+    // ena rešitev manjka: »wrong« z razlogom »missing«, tudi ko navedena vrednost drži
+    for (const [t, sols] of [["(2x-3)*(x-2)=0", ["1,5"]], ["(2x-3)*(2x-5)=0", ["2,5"]], ["x^2=2", ["1,41"]], ["x^4-4x^2+4=0", ["1,41"]], ["x^2=2.25", ["1,5"]]]) {
+      const r = await s(t, enacba106(sols));
+      assert.equal(r.status, "wrong", `${t} ${sols} (${ime})`);
+      assert.equal(r.reason, "missing", `${t} ${sols} (${ime})`);
+    }
+    // dve rešitvi, ena napačna
+    assert.equal((await s("(2x-3)*(2x-5)=0", enacba106(["1,5", "2,6"]))).status, "wrong", ime);
+    assert.equal((await s("(2x-3)*(x-2)=0", enacba106(["1,5", "3"]))).status, "wrong", ime);
+    assert.equal((await s("x^2=2", enacba106(["1,45", "-1,45"]))).status, "wrong", ime);
+    // obe pravilni: točni »Preverjeno«, zaokroženi največ »Numerično« (AUDIT-001: dvojna ničla ±√2)
+    assert.equal((await s("(2x-3)*(2x-5)=0", enacba106(["1,5", "2,5"]))).status, "verified", ime);
+    assert.equal((await s("(2x-3)*(x-2)=0", enacba106(["1,5", "2"]))).status, "verified", ime);
+    assert.equal((await s("x^4-4x^2+4=0", enacba106(["1,41", "-1,41"]))).status, "numeric", ime);
+    assert.equal((await s("x^2=2", enacba106(["sqrt(2)", "-1,41"]))).status, "numeric", ime);
+    // AUDIT-001 brez vejice: kot prej
+    assert.equal((await s("(x-2)*(x-2000000)=0", enacba106(["x=2"]))).reason, "missing", ime);
+    assert.equal((await s("(x-2)*(x-2000000)=0", enacba106(["2", "2000000"]))).status, "verified", ime);
+    assert.equal((await s("x^4-4x^2+4=0", enacba106(["sqrt(2)"]))).reason, "missing", ime);
+    assert.equal((await s("x^4-4x^2+4=0", enacba106(["sqrt(2)", "-sqrt(2)"]))).status, "verified", ime);
+    // AUDIT-101: račun z vejico in napačna računa kot prej
+    assert.equal((await s("2,5+1", { kind: "arith", value: "3,5" })).status, "verified", ime);
+    assert.equal((await s("(2+3)*4", { kind: "arith", value: "21" })).status, "wrong", ime);
+    assert.equal((await s("C(5,2)", { kind: "arith", value: "11" })).status, "wrong", ime);
+    assert.equal((await s("2x+y=5; x-y=1", { kind: "system", solutions: ["x=3; y=1"] })).status, "wrong", ime);
+  }
+  // AUDIT-101 lokalno: vejica v klicu funkcije ostane brez sodbe
+  for (const [t, v] of [["arcsin(0,5)", "30°"], ["sqrt(2,25)", "1,5"], ["log(0,5)", "-0,30103"]]) assert.equal((await verifyAiFull(t, { kind: "arith", value: v }, { cas: false })).status, "unverified", t);
+});
+
+test("AUDIT-106: 68 enačb z decimalno vejico, polovica napačnih: 0 lažnih »Napačno«, 0 lažnih »Preverjeno«", async () => {
+  // b/a na d decimalk z decimalno vejico (cela števila, brez plavajoče vejice); premik = napaka v enotah zadnjega mesta
+  const zapis = (b, a, d, premik = 0) => {
+    const [B, A] = [Math.abs(b), Math.abs(a)];
+    const n = String(Math.floor((2 * B * 10 ** d + A) / (2 * A)) + premik).padStart(d + 1, "0");
+    return `${b < 0 !== a < 0 ? "-" : ""}${n.slice(0, -d)},${n.slice(-d)}`;
+  };
+  const primeri = []; // [naloga, rešitve, pričakovani status]
+  // linearna a·x = b s končnim decimalnim zapisom rešitve (točno) in z neskončnim (zaokroženo na d mest)
+  const koncne = [[2, 3, 1], [4, 1, 2], [8, 5, 3], [5, 12, 1], [20, 7, 2], [16, 3, 4], [25, 4, 2], [40, 9, 3], [2, -7, 1], [4, -9, 2], [50, 3, 2], [125, 2, 3]];
+  const neskoncne = [[3, 1, 2], [7, 22, 2], [6, 5, 2], [9, 4, 3], [11, 3, 2], [13, 40, 2], [3, -2, 2], [7, -10, 2], [12, 7, 3], [14, 3, 2], [15, 2, 2], [17, 100, 1]];
+  for (const [vrsta, st] of [[koncne, "verified"], [neskoncne, "numeric"]])
+    for (const [a, b, d] of vrsta) {
+      primeri.push([`${a}x=${b}`, [zapis(b, a, d)], st]);
+      // zadnje mesto za 1 narobe: od točne vrednosti več kot pol enote zadnjega mesta
+      primeri.push([`${a}x=${b}`, [zapis(b, a, d, 1)], "wrong"]);
+    }
+  // kvadratna x² − p·x + q = 0 z iracionalnima ničlama, zaokroženima na 2 mesti
+  const vejica = (v) => v.toFixed(2).replace(".", ",");
+  for (const [p, q] of [[3, 1], [5, 2], [4, 1], [6, 4], [7, 3], [5, 5], [2, -1], [1, -1], [3, -2], [4, -3]]) {
+    const koren = Math.sqrt(p * p - 4 * q);
+    const [x1, x2] = [(p + koren) / 2, (p - koren) / 2];
+    const t = `x^2-${p}x${q < 0 ? "-" : "+"}${Math.abs(q)}=0`;
+    primeri.push([t, [vejica(x1), vejica(x2)], "numeric"]);
+    primeri.push([t, [vejica(x1 + 0.02), vejica(x2)], "wrong"]); // ena od dveh rešitev napačna
+  }
+  assert.equal(primeri.length, 68);
+  assert.equal(primeri.filter((p) => p[2] === "wrong").length, 34);
+  assert.ok(primeri.every((p) => p[1].every((s) => /^-?\d+,\d+$/.test(s))));
+  for (const { ime, cas } of await nacini106()) {
+    const lazniAlarm = [];
+    const laznoPotrjeno = [];
+    for (const [t, sols, st] of primeri) {
+      const r = await verifyAiFull(t, enacba106(sols), { cas });
+      if (st !== "wrong" && r.status === "wrong") lazniAlarm.push(`${t} ${sols}`);
+      if (st === "wrong" && r.status !== "wrong") laznoPotrjeno.push(`${t} ${sols}: ${r.status}`);
+      assert.equal(r.status, st, `${t} ${sols} (${ime})`);
+    }
+    assert.deepEqual(lazniAlarm, [], `lažno »Napačno« (${ime})`);
+    assert.deepEqual(laznoPotrjeno, [], `napačna rešitev brez »Napačno« (${ime})`);
+  }
+});
+
+test("AUDIT-106: nasprotje motorjev v drugo smer: SymPy »ni rešitev«, lokalni točni dokaz → »Nepreverjeno«", async () => {
+  // brez SymPy: lokalna točna algebra »1 000« prebere kot 1000 in dokaže celo množico rešitev
+  assert.equal((await verifyAiFull("x=1000", enacba106(["1 000"]), { cas: false })).status, "verified");
+  if (!(await casAvailable())) return;
+  // SymPy »1 000« prebere drugače in javi »1 000 ni rešitev«: motorja se ne strinjata, koda ne sodi
+  // (če bo worker kdaj »1 000« bral kot tisoč, bo tu »verified«: takrat izberi drug primer nasprotja)
+  for (const [t, sols] of [["x=1000", ["1 000"]], ["(x-1000)*(x-2)=0", ["1 000", "2"]], ["x^3=1000000000", ["1 000"]]]) {
+    const r = await verifyAiFull(t, enacba106(sols));
+    assert.equal(r.status, "unverified", `${t} ${sols}`);
+    assert.equal(r.verified, false);
+  }
+  // ne velja za nepopolno množico: manjkajoča rešitev ostane »Napačno« z razlogom »missing« (AUDIT-001)
+  const manjka = await verifyAiFull("(x-1000)*(x-2)=0", enacba106(["1 000"]));
+  assert.equal(manjka.status, "wrong");
+  assert.equal(manjka.reason, "missing");
+  // ne velja, kadar točna lokalna algebra trditev ovrže
+  assert.equal((await verifyAiFull("(x-1000)*(x-2)=0", enacba106(["1 000", "3"]))).status, "wrong");
+  // ne velja za numerično lokalno potrditev: 10³ ≠ 1000,0000000001, lokalna numerika ga sprejme, SymPy ovrže
+  assert.equal(verifyAi("10^x=1000.0000000001", enacba106(["3"])).status, "numeric");
+  assert.equal((await verifyAiFull("10^x=1000.0000000001", enacba106(["3"]))).status, "wrong");
+  // ne velja za »manjka rešitev« niti, ko je lokalna potrditev točna: lokalno preverjanje pri z^3 = 8 dokaže realno
+  // množico {2}, SymPy (spremenljivka z) javi manjkajočo kompleksno rešitev
+  const z = { kind: "equation", variable: "z" };
+  assert.equal(verifyAi("z^3=8", { ...z, solutions: ["2"] }).status, "verified");
+  for (const [t, sols] of [["z^3=8", ["2"]], ["8z^3=27", ["1,5"]]]) {
+    const r = await verifyAiFull(t, { ...z, solutions: sols });
+    assert.equal(r.status, "wrong", `${t} ${sols}`);
+    assert.equal(r.reason, "missing", `${t} ${sols}`);
+    assert.match(r.cas, /^manjka rešitev/, `${t} ${sols}`);
+  }
+});
+
+test("AUDIT-106: račun z besedo, ki je koda ne razume (»15 % od 240«), ni »Napačno«", async () => {
+  for (const { ime, cas } of await nacini106()) {
+    const s = async (t, value) => (await verifyAiFull(t, { kind: "arith", value }, { cas })).status;
+    // »od« razčlenjevalnika bereta kot zmnožek neznank o·d: besedila koda ni prebrala kot račun
+    for (const t of ["15 % od 240", "15 % of 240", "15 % von 240"]) for (const v of ["36", "37"]) assert.equal(await s(t, v), "unverified", `${t} = ${v} (${ime})`);
+    assert.equal(await s("3 krat 4", "12"), "unverified", ime);
+    // beseda pred oklepajem ostane beseda: pravilen rezultat ni »Napačno« (pregled, krog 2: »Abs (-3)« s presledkom
+    // zato ostane brez sodbe, ne da bi »od (240)« dobil lažno »Napačno«)
+    for (const [t, v] of [["15 % od (240)", "36"], ["15 % of (240)", "36"], ["3 krat (4)", "12"], ["koren iz (16)", "4"]]) assert.notEqual(await s(t, v), "wrong", `${t} = ${v} (${ime})`);
+    // račun, ki ga koda prebere, se preveri kot prej
+    assert.equal(await s("15% * 240", "36"), "verified", ime);
+    assert.equal(await s("15% * 240", "37"), "wrong", ime);
+    // črke, ki jih ima tudi rezultat, ali ena sama neznanka niso »beseda«: napačen račun ostane »Napačno«
+    assert.equal(await s("3 cm * 2", "7 cm"), "wrong", ime);
+    assert.equal(await s("2a+3a", "6a"), "wrong", ime);
+    assert.equal(await s("2a+3a", "5"), "wrong", ime);
+    assert.equal(await s("sin(x)^2+cos(x)^2", "2"), "wrong", ime);
+    // zmnožek neznank ob računski operaciji ni beseda (pregled, krog 1)
+    assert.equal(await s("2ab - 2ab", "1"), "wrong", ime);
+    assert.equal(await s("ab - ab", "1"), "wrong", ime);
+    // pravilo velja samo za račun brez neznank: vrsta »expression« ostane, kot je bila
+    assert.equal((await verifyAiFull("15 % od 240", { kind: "expression", value: "37" }, { cas })).status, "wrong", ime);
+  }
+  if (!(await casAvailable())) return;
+  // ime funkcije, ki ga pozna samo SymPy, ni beseda: dokazano napačna vrednost ostane »Napačno« (pregled, krog 1)
+  const s = async (t, value) => (await verifyAiFull(t, { kind: "arith", value })).status;
+  for (const [t, prav, narobe] of [["Abs(-3)", "3", "6"], ["Abs(2-7)", "5", "8"], ["ceiling(2.1)", "3", "2"], ["Max(2,7)", "7", "2"], ["Mod(7,3)", "1", "4"]]) {
+    assert.equal(await s(t, narobe), "wrong", `${t} = ${narobe}`);
+    assert.notEqual(await s(t, prav), "wrong", `${t} = ${prav}`);
+  }
+});
+
+test("AUDIT-106: integral ali limita, ki ju AI označi kot enačbo, se presodita po besedilu naloge", async () => {
+  // vrsta iz besedila (kindOfText) ima prednost pred vrsto, ki jo da AI: seznam rešitev »1, 5« tu ni pomemben
+  const sol = (value) => ({ kind: "equation", variable: "x", solutions: ["1, 5"], value });
+  for (const { ime, cas } of await nacini106()) {
+    assert.ok(["verified", "numeric"].includes((await verifyAiFull("∫_0^1 3x dx", sol("1,5"), { cas })).status), ime);
+    assert.equal((await verifyAiFull("∫_0^1 3x dx", sol("1,6"), { cas })).status, "wrong", ime);
+  }
+});
