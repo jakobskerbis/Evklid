@@ -1394,6 +1394,9 @@ export function molarMass(formula, masses) {
   const s = body.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/, "").replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080)); // Fe³ brez znaka
   if (!s) return null;
   const parts = s.split(/[·*•.]/);
+  // koeficient pred hidratom velja za celoto: 2CuSO4·5H2O je 2·(CuSO4·5H2O), ne 2CuSO4 + 5H2O (pregled AUDIT-104)
+  const whole = parts.length > 1 ? /^(\d+)(?=[A-Z([])/.exec(parts[0]) : null;
+  if (whole) parts[0] = parts[0].slice(whole[1].length);
   const total = new Map();
   for (let part of parts) {
     let k = 1;
@@ -1443,6 +1446,7 @@ export function molarMass(formula, masses) {
     }
   }
   if (!total.size) return null;
+  if (whole) for (const [e, c] of total) total.set(e, c * Number(whole[1]));
   let Mm = 0;
   for (const [e, c] of total) Mm += c * masses[e];
   return { counts: total, M: Mm, charge };
