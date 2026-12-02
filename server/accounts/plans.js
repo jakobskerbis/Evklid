@@ -51,13 +51,14 @@ const monthsOf = (interval) => (interval === "year" ? 12 : 1);
 // Najslabši dobiček v deležu cene: eurMonth = cena na mesec (letna / 12), aiUsd = zajamčeni AI na mesec.
 export const worstProfit = (eurMonth, aiUsd, { months = 1, profiles = 1 } = {}) =>
   (eurMonth * (1 - COST.stripePct) - COST.stripeFixedEur / months - COST.serverEurPerProfile * profiles - aiUsd * COST.eurPerUsd) / eurMonth;
-// ---------- pravilo marže A in B (j 2026-11-27, kartica »Pravili A in B, meje AI ostanejo«; docs/marza-in-sp.md) ----------
-// worstProfit zgoraj (»75 %«) je bruto marža enote PRED nekaterimi stroški; iz njega so izračunane meje AI paketov in
-// ostanejo nespremenjene. Pravilo A preverja isto najslabšo enoto z VSEMI stroški enote: Stripe 1,5 % + 0,25 € na
+// ---------- pravili marže A in B (j 2026-11-27, kartica »Pravili A in B, meje AI ostanejo«; docs/marza-in-sp.md) ----------
+// worstProfit zgoraj (»75 %«) je bruto marža enote PRED nekaterimi stroški; iz njega so izračunane meje AI regijskih paketov
+// in starega paketa »2 otroka« (guaranteeFromPrice spodaj); vse meje ostanejo nespremenjene. Pravilo A preverja isto najslabšo enoto z VSEMI stroški enote: Stripe 1,5 % + 0,25 € na
 // plačilo, pri naročninah še Stripe Billing 0,7 % (stripe.com/en-si/pricing), obrnjena davčna obveznost 22 % na AI in
 // strežnik (storitve iz tujine; pod pragom DDV brez odbitka, ocena, potrdi računovodja). Brez DDV na prodajo (pod pragom).
-// Pravilo B (čisti dobiček po prispevkih in dohodnini ≥ 20 % prihodkov pri ≥ 500 naročninah) je pravilo podjetja, ne
-// paketa: preverja ga finančna analiza (Claude Doc »Evklid – finančna vzdržnost«), ne koda.
+// Pravilo B (čisti dobiček po prispevkih in dohodnini ≥ 20 % prihodkov pri ≥ 500 plačnikih) je pravilo podjetja, ne
+// paketa: preverja ga finančna analiza (»Evklid – finančna vzdržnost«, claude.ai/artifact/9mS9mVSrSgBYJg2jJoAwUC), ne koda.
+// Regijski paketi v tuji valuti (višja provizija kartic zunaj EGP + pretvorba valute) so znana vrzel: docs/marza-in-sp.md §0.
 export const UNIT_COST = { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.695 };
 // Najslabša bruto marža enote po pravilu A (delež cene). subscription: false za enkratna plačila (paket pred testom, darilo, dokup).
 export const worstUnitMargin = (eurMonth, aiUsd, { months = 1, profiles = 1, subscription = true } = {}) => {
