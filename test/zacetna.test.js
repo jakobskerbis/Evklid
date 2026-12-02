@@ -1,7 +1,7 @@
 // Začetna stran po stopnji (public/zacetna.js): vrstni red kartic in kartica stopnje.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml } from "../public/zacetna.js";
+import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml, pathUnitsHtml } from "../public/zacetna.js";
 
 import SL from "../public/i18n/sl.js";
 
@@ -130,4 +130,17 @@ test("ponudba »cilj matura«: samo star profil maturanta brez cilja in brez odl
   assert.equal(maturaPonudbaHtml(t, { ...m, matura_offer: 1 }), "");
   assert.equal(maturaPonudbaHtml(t, { ...m, goal: "matura", goal_date: "2027-05-29" }), "");
   assert.equal(maturaPonudbaHtml(t, { ...m, curriculum_level: "3. letnik" }), "");
+});
+
+// UX-112 (j 1. 12. 2026): gumb pri sklopu je »Test sklopa«, »Preizkus znanja« ostane samo preizkusu v pilotu.
+test("sklop na Učni poti: gumb »Test sklopa« (pred priporočenim sklopom »Preskoči sklop s testom«), ne »Preizkus znanja«", () => {
+  const tema = (id, status) => ({ id, name: id, status, practice: true, level: 1, due: false });
+  const sklop = (o) => ({ title: "Ulomki", progress: 0.5, hasPractice: true, started: true, mastered: false, ahead: false, topics: [tema("a", "mastered"), tema("b", "learning")], ...o });
+  const html = pathUnitsHtml(t, { next: null, units: [sklop(), sklop({ ahead: true, started: false, suggest: { unit: "Ulomki" } }), sklop({ mastered: true, progress: 1 })] });
+  const gumbi = [...html.matchAll(/data-placement="(\d+)">[^]*?<\/svg>([^<]*)<\/button>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(gumbi, [["0", "Test sklopa"], ["1", "Preskoči sklop s testom"]], "osvojen sklop (2) gumba nima");
+  assert.doesNotMatch(html, /[Pp]reizkus/);
+  assert.equal(t("session.placement"), "Test sklopa", "naslov seje testa sklopa");
+  assert.equal(t("xp.r.placement"), "Test sklopa", "XP za opravljen test sklopa");
+  assert.equal(t("pn.quizTitle"), "Preizkus znanja", "preizkus v pilotu ostane »Preizkus znanja«");
 });
