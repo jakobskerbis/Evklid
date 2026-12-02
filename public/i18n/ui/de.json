@@ -1297,6 +1297,7 @@
   "sc.toolNone": "Kein solches Werkzeug.",
   "sc.fmSearch": "Formel suchen",
   "sc.fmNone": "Keine solche Formel auf diesem Blatt.",
+  "sc.fmElse": "Auch auf anderen Blättern:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Analysis",
   "sc.tg.geo": "Vektoren",

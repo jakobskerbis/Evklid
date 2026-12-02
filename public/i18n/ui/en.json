@@ -1297,6 +1297,7 @@
   "sc.toolNone": "No such tool.",
   "sc.fmSearch": "Search formulas",
   "sc.fmNone": "No such formula on this sheet.",
+  "sc.fmElse": "Also on other sheets:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Calculus",
   "sc.tg.geo": "Vectors",

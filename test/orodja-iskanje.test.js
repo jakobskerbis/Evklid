@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createApp } from "../server/app.js";
 import { openDb } from "../server/db.js";
-import { TOOL_GROUPS, toolPlace, fold } from "../public/graph/tools-groups.js";
+import { TOOL_GROUPS, toolPlace, fold, mdHits } from "../public/graph/tools-groups.js";
 import SL from "../public/i18n/sl.js";
 
 test("razvrstitev: vsako orodje je pri vsaj enem predmetu, nobena tema nima več kot pet orodij, vsi napisi obstajajo", () => {
@@ -24,6 +24,17 @@ test("razvrstitev: vsako orodje je pri vsaj enem predmetu, nobena tema nima več
   assert.deepEqual(toolPlace("units", "KEM"), { subj: "KEM", topic: "kcalc" });
   assert.deepEqual(toolPlace("units", "MAT"), { subj: "FIZ", topic: "meas" });
   assert.equal(fold(" Enačbe  "), "enacbe");
+});
+
+test("zadetki v markdownu lista: vrstica z vsemi besedami ali vsaka vrstica razdelka z zadetkom v naslovu", () => {
+  const md = "## Ravninski liki\n| Ime | Formula |\n|---|---|\n| Pitagorov izrek | $c^2 = a^2 + b^2$ |\n| Obseg kroga | $o = 2\\pi r$ |\n## Kotne funkcije\n| sinus | $\\sin\\alpha$ |\n| kosinus | $\\cos\\alpha$ |";
+  assert.equal(mdHits(md, ["pitagor"]), 1);
+  assert.equal(mdHits(md, ["kotne"]), 2);
+  assert.equal(mdHits(md, ["obseg", "kroga"]), 1);
+  assert.equal(mdHits(md, ["ime"]), 0); // glava tabele ne šteje (iskanje po listu je ne pokaže)
+  assert.equal(mdHits("## Ioni\n| Kationi | Anioni |\n|---|---|\n| Na+ | Cl- |", ["kationi"]), 0); // le v glavi tabele: ni zadetka (pregled 28. 11.)
+  assert.equal(mdHits("## Telesa\n| Telo | V | P |\n|---|---|---|\n| kocka | a^3 | 6a^2 |\n| kvader | abc | 2(ab+bc+ca) |", ["telesa"]), 1); // tabela z več stolpci enkrat
+  assert.equal(mdHits(md, []), 0);
 });
 
 const require = createRequire(import.meta.url);
@@ -137,6 +148,20 @@ test("Orodja: predmet → tema → orodja, iskanje čez vse predmete; Formule: i
     await p.fill("#view-graph .fm-search input", "");
     await p.waitForTimeout(400);
     assert.equal(await p.evaluate(() => [...document.querySelectorAll("#view-graph .fm-sec")].filter((x) => !x.hidden).length), all);
+    // drugi listi: »kotne funkcije« ni na listu OŠ, je pa na SŠ; čip odpre list SŠ z istim iskanjem
+    await p.fill("#view-graph .fm-search input", "kotne funkcije");
+    await p.waitForSelector('#view-graph .fm-else:not([hidden]) [data-book="MAT-SS"]', { timeout: 30000 });
+    assert.equal(await p.evaluate(() => document.querySelector("#view-graph .fm-none").hidden), false);
+    await p.click('#view-graph .fm-else [data-book="MAT-SS"]');
+    await p.waitForFunction(() => document.querySelector("#view-graph .fm-sec[id^=fm-MAT-SS]") && [...document.querySelectorAll("#view-graph .fm-sec")].some((x) => !x.hidden), null, { timeout: 60000 });
+    const ss = await p.evaluate(() => ({
+      q: document.querySelector("#view-graph .fm-search input").value,
+      lvl: document.querySelector("#view-graph .fm-lvl .active")?.dataset.k,
+      shown: [...document.querySelectorAll("#view-graph .fm-sec")].filter((x) => !x.hidden).length,
+      none: document.querySelector("#view-graph .fm-none").hidden,
+    }));
+    assert.deepEqual([ss.q, ss.lvl, ss.none], ["kotne funkcije", "SS", true]);
+    assert.ok(ss.shown >= 1);
   } finally {
     await ctx.close();
     server.close();

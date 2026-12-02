@@ -152,6 +152,9 @@ export function prefetchLeague(studentId, gen) {
   warm.p.catch(() => {});
 }
 
+// Odjava (public/account.js predOdjavo) počaka zahteve lige vnaprej, ki so že na poti (sicer 401 po izbrisu seje).
+export const vnaprejKonec = () => warm?.p.catch(() => {});
+
 export async function loadLeague(studentId, gen) {
   current = studentId;
   const root = $("#league-content");
