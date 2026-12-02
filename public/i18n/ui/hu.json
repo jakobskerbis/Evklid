@@ -1297,6 +1297,7 @@
   "sc.toolNone": "Nincs ilyen eszköz.",
   "sc.fmSearch": "Képlet keresése",
   "sc.fmNone": "Ezen a lapon nincs ilyen képlet.",
+  "sc.fmElse": "Más lapokon is:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Analízis",
   "sc.tg.geo": "Vektorok",

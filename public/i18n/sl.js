@@ -1594,6 +1594,7 @@ export default {
   "sc.toolNone": "Ni takega orodja.",
   "sc.fmSearch": "Išči formulo",
   "sc.fmNone": "Na tem listu ni take formule.",
+  "sc.fmElse": "Zadetki na drugih listih:",
   "sc.tg.alg": "Algebra",
   "sc.tg.ana": "Analiza",
   "sc.tg.geo": "Vektorji",
