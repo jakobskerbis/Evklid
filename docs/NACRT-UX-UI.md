@@ -148,6 +148,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-169 | P2, pred pilotom (j 1. 12.) | Navigacija, spodnja vrstica | Spodnja vrstica se po 3 s mirovanja skrije tudi na preglednih zaslonih (Učna pot, Jaz, Matura, seznam pogovorov) | predlog navigacije 1. 12. (P9) | 390 × 844, 4 s brez dotika | ta seja, veja `-6` | Na preglednih zaslonih vrstica ostane, na zaslonih za branje in reševanje se še umika |
 | UX-170 | P2, pred pilotom (j 1. 12.) | Navigacija, Uči se | Uči se se odpre na zadnjem podoknu, tudi na zamrznjenem Laboratoriju ali 3D svetu | predlog navigacije 1. 12. (P10) | 390 × 844, 1440 | ta seja, veja `-7` | Dokler sta Laboratorij in 3D svet zamrznjena, se Uči se odpre na Učbeniku |
 | UX-171 | P3 | Jeziki | Zaslona »Potrdi e-naslov« in zaklep računa imata slovenska besedila zapisana neposredno v `account.js` (renderVerify, okno zaklepa), čeprav ključi `verify.open`, `verify.resend`, `pm.logout` obstajajo; v drugih jezikih ostanejo slovenska | pregled #1270 (1. 12.) | de, ar, 360 px | – | Ključi v živih jezikih (sl, en, de, hr, it, hu) |
+| UX-172 | P2 | Navigacija | Na računalniku sta pri cilju matura drug ob drugem dva napisa »Matura«: zavihek (#1285) odpre pogled Matura, gumb cilja `#goal-chip` pa urejanje cilja. Isti napis, različni dejanji | pregled #1285 (1. 12.), kartica j 2. 12. | 1440, cilj matura | – | Gumb cilja kaže odštevanje ali datum (»še 179 dni«), ne napisa »Matura«; ločen PR po #1285 |
 
 ### axe-core (PR 3)
 
