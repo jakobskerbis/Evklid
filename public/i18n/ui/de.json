@@ -1224,6 +1224,7 @@
   "sc.memory": "Gespeichert",
   "sc.recent": "Zuletzt",
   "sc.insert": "In die Rechnung einfügen",
+  "sc.rowDeleted": "Zeile gelöscht.",
   "sc.removeRecent": "Aus »Zuletzt« entfernen: {v}",
   "sc.pressSolve": "Drücke = zum Lösen",
   "sc.fmHint": "Ersetze die bekannten Buchstaben durch Zahlen, lass die Unbekannte stehen und drücke =.",

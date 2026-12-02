@@ -1230,6 +1230,7 @@
   "sc.memory": "Spremljeno",
   "sc.recent": "Nedavno",
   "sc.insert": "Umetni u račun",
+  "sc.rowDeleted": "Redak izbrisan.",
   "sc.removeRecent": "Ukloni iz »Nedavno«: {v}",
   "sc.pressSolve": "Pritisni = za rješenje",
   "sc.fmHint": "Umjesto poznatih slova upiši brojeve, nepoznanicu ostavi i pritisni =.",
