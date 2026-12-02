@@ -73,11 +73,11 @@ import { mountReports, chatOff, messageCode, genericAnswer } from "./reports.js"
 import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
 import { openMessage } from "./db.js";
 import { verifyAnswer, codeCheck, VERIFY_MODELS, VERIFY_DAILY_USD } from "./verify.js";
-import { checkAnswerClaims, hasClaimBlock, noteClaimStats } from "./racun.js";
+import { checkAnswerClaims, hasClaimBlock, noteClaimStats, noteFixOutcome, mountRacunStatistika } from "./racun.js";
 import { continueCut, cutNote } from "./odrezan-odgovor.js";
 import { checkNoteFor } from "./opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
-import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "./live-check.js";
+import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { mountGraphs } from "./graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./games.js";
@@ -165,7 +165,11 @@ export function cacheKey(text, settings, mode, lite = false, pathTopic = null, w
   if (lite) parts.push("lite");
   // Kratki odgovori brez stikala »Podrobna razlaga« (27. 11.): shranjeni dolgi odgovori se ne vrnejo; ključi
   // vklopljene podrobne razlage ostanejo enaki kot prej.
-  else if (settings.detailed === false) parts.push("k1"); // normalizeSettings: privzeto false
+  // »k2« (1. 12., popravki poziva po meritvi zlatega nabora: goli napačen rezultat, »ne razumem«, Preverba; j na
+  // kartici: »Dvigni k1 → k2«): odgovori s »k1« so nastali pod starim pozivom in se ne vrnejo. Ključi podrobne
+  // razlage in lahkega načina ostanejo. Če se katera od teh sprememb poziva vrne po začetku pilota, oznako zamenjaj
+  // še enkrat, sicer se do 30 dni vračajo odgovori vrnjene različice.
+  else if (settings.detailed === false) parts.push("k2"); // normalizeSettings: privzeto false
   // Način B v krajši obliki (rezultat v prvem stavku, 17. 11.): shranjeni dolgi odgovori se ne vrnejo več, tudi ne ob
   // prošnji za celo rešitev v načinu A; ključi običajnih vprašanj v načinu A ostanejo.
   // »b3« (17. 11., Preizkus 3): vsi deli naloge v enem odgovoru, krajše za OŠ 1.–4., graf narisan; odgovori z »b2« se ne vrnejo.
@@ -267,6 +271,11 @@ export const PERMISSIONS_POLICY = [
   "browsing-topics=()",
   "xr-spatial-tracking=()",
 ].join(", ");
+// Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
+// (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
+// ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
+// kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
+export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -317,6 +326,15 @@ export function createApp(store, opts = {}) {
     if (/^\/api(\/|$)/i.test(pot) && (absolutna || !/^\/api(\/|$)/.test(pot) || /.\/$/.test(pot) || pot.includes("//"))) req.nekanonicnaApi = true;
     next();
   });
+  // Polja obrazcev računa (POLJA_OBRAZCA) v poizvedbi strani: 303 na isto pot brez poizvedbe, pred vsemi potmi.
+  app.use((req, res, next) => {
+    if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
+    res.set("Cache-Control", "no-store");
+    // Relativni cilj »./<zadnji del poti>«: brskalnik ga razreši na isto pot brez poizvedbe, vedno na istem gostitelju
+    // (naslov, ki se začne z »./«, ne more postati »//gostitelj«). CodeQL (js/server-side-unvalidated-url-redirection)
+    // predpono »./« prepozna kot varno, absolutne poti »/…« iz zahteve pa ne.
+    res.redirect(303, `./${req.path.slice(req.path.lastIndexOf("/") + 1)}`);
+  });
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
   // Brskalniki, Google in zaznamki iščejo /favicon.ico tudi brez <link rel="icon">: pošljemo logotip (scripts/logotip.cjs).
@@ -339,13 +357,14 @@ export function createApp(store, opts = {}) {
   // Pomnilnik (točka D4): vzorci RSS po 10 s, Straža opozori nad 85 % meje gostovanja (server/pomnilnik.js).
   const pomnilnik = createPomnilnik({ zacni: opts.pomnilnik !== false });
   app.locals.pomnilnik = pomnilnik;
-  const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
+  const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, pilot: zdravje?.pilot() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
   app.get("/healthz/stanje", (_req, res) => {
     res.set("Cache-Control", "no-store");
     res.json(stanje());
   });
   // Javni alarm za drugi monitor UptimeRobot (server/zdravje.js razlogiAlarma): 200 »ok« ali 503 s kratkimi kodami
   // (baza, ai, posta, kopije, disk, pomnilnik, zagon, varnost) brez podrobnosti; podrobnosti so v /healthz/stanje.
+  // Bližnji konec pilota (stanje.pilot) ni koda alarma, opozori samo Straža (razlog v razlogiAlarma).
   app.get("/healthz/alarm", (_req, res) => {
     res.set("Cache-Control", "no-store");
     let bazaOk = true;
@@ -1719,6 +1738,9 @@ export function createApp(store, opts = {}) {
       // Ob napaki en kratek »Popravek:«, ki se pripne odgovoru (prikaz in zgodovina).
       const answerModel = result.model || answerModelOf(mode, deep);
       let fix = "";
+      let fixQ = []; // AUDIT-122: dobesedni citati napačnih trditev (applyFix)
+      let placed = false; // popravek je ob napačni trditvi (prečrtani), ne na koncu
+      let keepChoices = false; // gumbi ostanejo (fixKeepsChoices)
       let claimFailed = false; // koda je ovrgla trditev iz bloka RACUN: odgovor in kartice se ne shranijo za ponovno uporabo
       if (liveCheckOn() && !cached && result.text && result.stopReason !== "refusal" && !result.toolCalls && !settingsTools.state.used) {
         const plain = stripMeta(result.text);
@@ -1747,6 +1769,7 @@ export function createApp(store, opts = {}) {
           claimFailed = claimRes.failed.length > 0;
         }
         noteClaimStats(store.db, { hadBlock, res: claimRes });
+        const codeHard = !!issue; // trdna ugotovitev kode; spodaj jo lahko doda le še model za pregled (ne šteje kot koda)
         const risky = !!tekTopic || student.settings.track === "COMPETITION" || jeFaks(student.settings) || again;
         const stopnja = jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS";
         const school = !risky; // pregled SŠ/OŠ (vaja ali okvir v rešeni nalogi) ima svoj del dnevne meje
@@ -1793,6 +1816,7 @@ export function createApp(store, opts = {}) {
         const fixMode = fixModeFor(mode);
         const fixReserve = callMaxUsd(modeParams(fixMode).model, Buffer.byteLength(plain + (issue || ""), "utf8") + 3000, modeParams(fixMode).max_tokens);
         let fixTried = false; // model popravka je odgovoril (tudi z »OK«: napako je zavrnil)
+        let fixFailed = false; // klic popravka je padel (izjema ali prekinitev); samo za števec izidov spodaj
         if (issue && liveFixOn() && hold.take(fixReserve)) {
           phase(true);
           try {
@@ -1802,12 +1826,22 @@ export function createApp(store, opts = {}) {
             fixTried = true;
             if (c.block) {
               fix = c.block;
+              fixQ = c.quotes || [];
               send("delta", { text: fix });
             }
           } catch (e) {
+            fixFailed = true;
             if (e?.usage) extraCost += usage.log(student.id, e.model || modeParams(fixMode).model, e.usage, "prekinjeno");
             if (!controller.signal.aborted) console.warn(`[evklid] popravek ni uspel: ${e?.message || e}`);
           }
+        }
+        // Števec izidov popravka (server/racun.js noteFixOutcome, docs/spremljanje.md): natanko en izid za ugotovitev
+        // kode, pri kateri strežnik popravek poskusi. Samo zapis števila: odgovora, opomb in porabe ne spremeni.
+        // Ugotovitev modela za pregled ni ugotovitev kode in se ne šteje. Izid po vrsti: odgovor modela (tudi če je učenec
+        // medtem prekinil), nato prekinitev, napaka klica, meja porabe.
+        const fixKind = usingSoft ? "blaga" : !codeHard ? null : noteable ? "trdna" : "trdna_brez_dejstva";
+        if (fixKind && liveFixOn()) {
+          noteFixOutcome(store.db, { stopnja, vrsta: fixKind, izid: fix ? "popravljeno" : fixTried ? "zavrnjeno_ok" : controller.signal.aborted ? "prekinjeno" : fixFailed ? "napaka_klica" : "brez_popravka_meja" });
         }
         // Popravka ni bilo (meja porabe ali napaka klica): pri trdni ugotovitvi kode konkretna opomba. »OK« modela pri
         // trdni ugotovitvi pomeni, da napake ni (kot main: brez opombe).
@@ -1829,11 +1863,18 @@ export function createApp(store, opts = {}) {
       // Fotografija, ki ni učno gradivo (obraz, oseba, osebni dokument …): inštruktor jo zavrne z flag=photo,
       // slika pa se takoj odstrani iz shranjenega sporočila (j, 2026-10-30).
       if (image && meta?.flag === "photo") store.setMessageContent(userMsgId, withoutImages(userContent, PHOTO_REJECTED_TEXT), 2);
-      let display = (note || "") + replyText(result.text, { language: jezik }) + odrezano + stepNote + fix + checkNote;
+      // AUDIT-122 (j, 1. 12.): napačna trditev prečrtana, popravek takoj za njenim odstavkom; v prikazu in zgodovini
+      // hkrati ali nikjer (sicer popravek na koncu kot prej).
+      const shownText = replyText(result.text, { language: jezik });
+      const placedRaw = fix ? applyFix(result.text, fix, fixQ) : null;
+      const placedShown = placedRaw ? applyFix(shownText, fix, fixQ) : null;
+      placed = !!(placedRaw && placedShown);
+      keepChoices = placed && fixKeepsChoices(result.text, fixQ, parseChoices(result.text));
+      let display = (note || "") + (placed ? placedShown : shownText) + odrezano + stepNote + (placed ? "" : fix) + checkNote;
       // V zgodovino shranimo samo besedilo (brez blokov razmišljanja): manj žetonov
       // pri naslednjih klicih in nobenih težav ob krajšanju zgodovine.
-      // Popravek preverjanja zamenja konec odgovora: gumbi z izbirami ne veljajo več (ne ob ponovnem odprtju).
-      let content = [{ type: "text", text: (fix ? insertFix(stripChoices(result.text), fix) : result.text) || "…" }];
+      // Popravek na koncu zamenja konec odgovora (gumbi ne veljajo); ob napačni trditvi gumbi ostanejo (AUDIT-122).
+      let content = [{ type: "text", text: (placed ? (keepChoices ? placedRaw : stripChoices(placedRaw)) : fix ? insertFix(stripChoices(result.text), fix) : result.text) || "…" }];
       if (stepNote || checkNote) content[0].text = insertFix(content[0].text, stepNote + checkNote); // opomba ne odstrani gumbov in kartic
       // Tudi zgodovina za model brez »s osnovo« in oznak (sicer jih model iz nje ponavlja); strojni bloki ostanejo.
       content[0].text = polishReply(content[0].text, { language: jezik });
@@ -1998,7 +2039,7 @@ export function createApp(store, opts = {}) {
         full_offer: (meta?.mode === "A" && meta.flag === "none" && !meta.done && !settingsTools.state.used && fullOffer(conv.id)) || undefined,
         // Gumbi z izbirami (<<IZBIRE [...]>>): učenec tapne, odgovor se pošlje. Ne pri opozorilih in zavrnitvi.
         // Brez gumbov ob predlogu nastavitev: aplikacija pokaže svoj gumb za potrditev.
-        choices: choicesOf(result.stopReason !== "refusal" && !fix && !settingsTools.state.proposal && (!meta || meta.flag === "none") ? result.text : "", student.name),
+        choices: choicesOf(result.stopReason !== "refusal" && (!fix || keepChoices) && !settingsTools.state.proposal && (!meta || meta.flag === "none") ? result.text : "", student.name),
         // Gumbi za orodja aplikacije (<<ODPRI …>>, <<GRAF …>>, <<SKICA …>>; server/odpri.js).
         open: toolsOk ? withLesson(await openOf(result.text, student, kontekstNote && req.body?.kontekst?.sourceType === "lab" ? String(req.body.kontekst.sourceId || "") : ""), lessonOpen) : undefined,
         cost_usd: Math.round(cost * 10000) / 10000,
@@ -2537,6 +2578,7 @@ export function createApp(store, opts = {}) {
   // Rast in vračanje (skrbnik): viri, prva naloga, vrnitev po 1 in 7 dneh; profili skrbnika se ne štejejo.
   const adminEmails = emailList(process.env.EVKLID_ADMIN_EMAILS); // isti razčlenjevalnik kot meja lastnika
   mountRast(app, store, { accounts: !!accounts, isLocalRequest, adminEmails });
+  mountRacunStatistika(app, store, { accounts: !!accounts, isLocalRequest, skipKv: SKIP_KV }); // števca preverjanja s kodo (izidi popravka, preskočeni pregledi)
   mountOdpiranje(app, store, { loadStudent, accounts: !!accounts, isLocalRequest, adminEmails }); // B2: odpiranje delov aplikacije (pilot)
   mountAnketa(app, store, { loadStudent, accounts: accounts || null, isLocalRequest, adminEmails }); // B3: anketa po 7 dneh (pilot)
   mountSchoolOrders(app, store, { accounts: !!accounts, isLocalRequest }); // naročila šol in predračun (skrbnik)

@@ -175,23 +175,37 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
     assert.ok(L.keys.right <= L.pisi.left + 1 && L.keys.width > 300 && L.keys.bottom <= L.vh + 1, where("tipke levo od okna"));
     // pisanje: dve potezi, branje šele po premoru, enkrat
     const c = await page.evaluate(() => document.querySelector(".sc-pisi canvas").getBoundingClientRect().toJSON());
+    // poteza v enem klicu (steps): manj zamika med testom in brskalnikom (CI #1267: webkit je bral med potezama)
     const stroke = async (x0, y0, x1, y1) => {
       await page.mouse.move(x0, y0);
       await page.mouse.down();
-      for (let i = 1; i <= 8; i++) await page.mouse.move(x0 + ((x1 - x0) * i) / 8, y0 + ((y1 - y0) * i) / 8);
+      await page.mouse.move(x1, y1, { steps: 8 });
       await page.mouse.up();
     };
+    // razmik med potezama izmeri brskalnik: branje po premoru (PAUSE 900 ms v pisi.js) je tedaj pravilno
+    await page.evaluate(() => {
+      window.pt = [];
+      for (const ev of ["pointerdown", "pointerup"]) document.addEventListener(ev, () => window.pt.push([ev, performance.now()]), true);
+    });
     await stroke(c.x + 100, c.y + 200, c.x + 160, c.y + 260);
     await stroke(c.x + 160, c.y + 200, c.x + 100, c.y + 260);
-    assert.equal(await page.evaluate(() => window.reads.length), 0, where("med pisanjem še ne bere"));
+    const { gap, reads } = await page.evaluate(() => {
+      const up = window.pt.find(([e]) => e === "pointerup")?.[1] ?? 0;
+      const down = window.pt.filter(([e]) => e === "pointerdown")[1]?.[1] ?? 0;
+      return { gap: down - up, reads: window.reads.length };
+    });
+    if (gap < 800) assert.equal(reads, 0, where("med pisanjem še ne bere"));
+    else t.diagnostic(`${engine}: razmik med potezama ${gap.toFixed(0)} ms ≥ premor, branje vmes je pravilno`);
     await page.waitForFunction(() => document.querySelector(".sc-input").value === "2+3", null, { timeout: 5000 });
-    assert.equal(await page.evaluate(() => window.reads.length), 1, where("eno branje"));
+    const nRead = await page.evaluate(() => window.reads.length);
+    assert.equal(nRead, gap < 800 ? 1 : nRead, where("eno branje"));
+    assert.ok(nRead >= 1 && nRead <= 2, where("največ eno branje na premor"));
     assert.match(await page.evaluate(() => window.reads[0]), /^data:image\/png;base64/);
     assert.equal(await page.evaluate(() => window.commas[0]), true, where("decimalna vejica (sl)"));
     assert.equal(await page.evaluate(() => document.querySelector(".sc-ink-note").hidden), false, where("opomba »prebrano«"));
     // ponoven premor brez nove poteze: ni novega branja
     await page.waitForTimeout(1200);
-    assert.equal(await page.evaluate(() => window.reads.length), 1, where("brez spremembe ni branja"));
+    assert.equal(await page.evaluate(() => window.reads.length), nRead, where("brez spremembe ni branja"));
     // »=«: izračun, list se počisti, opomba izgine
     await page.click('.sc-key[data-ins="#eq"]');
     await page.waitForFunction(() => !document.querySelector(".sc-input").value);

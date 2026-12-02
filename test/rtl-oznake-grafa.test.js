@@ -58,7 +58,10 @@ test("RTL: besedilo na grafu (točke, osi, naklon) je od leve proti desni", { sk
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/stran.html`);
     await page.waitForFunction(() => window.ready && window.texts.length > 5);
-    // i18n ob nalaganju nastavi smer po jeziku strani (sl): stran preklopimo v RTL in narišemo znova
+    // i18n ob nalaganju nastavi smer po jeziku strani (sl), ko pride slovar: počakamo nanj, sicer na WebKitu nastavi »ltr«
+    // šele za našim preklopom v RTL (CI #1274, testi 1/8). Isti URL modula je isti primerek (ready iz i18n-osnova.js).
+    await page.evaluate(() => import("/i18n.js").then((m) => m.ready));
+    // stran preklopimo v RTL in narišemo znova
     await page.evaluate(() => {
       document.documentElement.dir = "rtl";
       window.texts = [];
