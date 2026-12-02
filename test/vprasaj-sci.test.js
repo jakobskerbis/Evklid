@@ -59,6 +59,16 @@ test("Znanstveni: »Vprašaj inštruktorja« vpiše račun in izid v pogovor", {
     const asked = await page.evaluate(() => window.asked);
     assert.equal(asked.length, 1, engine);
     assert.match(asked[0], /^sc\.askText\n2x\+3=7\nsc\.askResult: x = 2/, engine);
+    // sistem brez rešitve: namesto praznega izida opomba kalkulatorja; Ans z vrednostjo ob računu
+    for (const x of ["x+y=3; x+y=4", "Ans·2"]) {
+      await page.fill(".sc-input", x);
+      await page.press(".sc-input", "Enter");
+      await page.click('.sc-h-row.last [data-act="ask"]');
+    }
+    const [sys, ans] = (await page.evaluate(() => window.asked)).slice(1);
+    assert.match(sys, /sc\.askResult: sc\.sysNone/, engine);
+    assert.doesNotMatch(sys, /: \n/, engine);
+    assert.match(ans, /Ans·2 \(Ans = /, engine);
     // brez inštruktorja (stran brez prijave) gumba ni
     await page.goto(`http://127.0.0.1:${server.address().port}/t.html?brez`);
     await page.waitForFunction(() => window.ready);

@@ -1224,7 +1224,7 @@
   "sc.memory": "Elmentve",
   "sc.recent": "Legutóbbi",
   "sc.insert": "Beszúrás a számításba",
-  "sc.ask": "Kérdezd a tanárt",
+  "sc.ask": "Kérdezd az oktatót",
   "sc.askText": "Segíts megérteni ezt a számítást:",
   "sc.askResult": "A számológép eredménye",
   "sc.removeRecent": "Eltávolítás a Legutóbbiak közül: {v}",

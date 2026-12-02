@@ -101,6 +101,9 @@ export function texPlain(tex) {
     .replace(/\}\\begin\{pmatrix\}/g, "}\\cdot\\begin{pmatrix}")
     .replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (_, body) => `[${body.split("\\\\").map((r) => `[${r.split("&").map((x) => x.trim()).join("; ")}]`).join("; ")}]`)
     .replace(/\\log_\{([^{}]*)\}/g, "log_$1")
+    // enota kota (Pol v DEG/GRA): 45^{\circ} → 45°, 50^{\mathrm{g}} → 50g, ne »45^()«
+    .replace(/\^\{\\circ\}|\\circ/g, "°")
+    .replace(/\^\{\\mathrm\{g\}\}/g, "g")
     // sin²(x/2): \sin^{2}\frac{x}{2} → sin^2((x)/(2)), ne sin^2(x)/(2)
     .replace(/(\\(?:sin|cos|tan|cot|ln|log)(?:\^\{\d+\})?)\\frac(\{[^{}]*\}\{[^{}]*\})/g, "$1\\left(\\frac$2\\right)");
   return unnest(pre.replace(/\{,\}/g, ","))
@@ -1645,7 +1648,10 @@ export function createScientific(root, opts) {
         save();
         renderHistory(false);
       } else if (act === "ask") {
-        opts.askTutor?.(`${t("sc.askText")}\n${it.text}\n${t("sc.askResult")}: ${copyText(it)}\n`);
+        // izid; brez njega (simbolni izraz, sistem brez rešitve) opomba kalkulatorja ali nič; Ans z vrednostjo ob računu
+        const res = copyText(it) || (it.note?.key ? t(it.note.key, { name: it.note.name || "", fn: it.note.fn || "" }) : "");
+        const ans = /Ans/.test(it.text) && Number.isFinite(it.ga) ? ` (Ans = ${formatNumber(it.ga, { mode: "auto", comma: comma() }).text})` : "";
+        opts.askTutor?.(`${t("sc.askText")}\n${it.text}${ans}\n${res ? `${t("sc.askResult")}: ${res}\n` : ""}`);
       } else if (act === "copy") {
         const txt = copyText(it);
         try {
