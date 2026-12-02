@@ -109,7 +109,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 
 ## Profil A (ureja koordinator A)
 
-**Posodobljeno:** 2. 12. 2026, 12.10 UTC (koordinator A, nit »Prevzemi delo profila B«)
+**Posodobljeno:** 2. 12. 2026, 12.20 UTC (koordinator A, nit »Prevzemi delo profila B«)
 
 ### Prevzem profila B (j, 2. 12. 2026 12.47: »Poišči vse sam, B-ju je zmanjkalo limita«)
 
@@ -122,7 +122,7 @@ Profil B ne dela več; vse njegovo delo prevzame profil A. Lastništvo po nitih 
 | Koordinator B: register (zapiranje vrstic), živi del, `docs/pilot-pripravljenost.md`, `server/racun.js`, inštruktor in poziv | »Prevzemi delo profila B« (koordinator A) | |
 | UI in UX: #1295, #1296, #1271, `docs/NACRT-UX-UI.md` | »Prevzemi delo profila B« | |
 | Testi: #1299–#1303; vsebina: #1304 (AUDIT-154) | »Prevzemi delo profila B« | |
-| Zvezek 2 | nova nit (j 2. 12.: »Začni zdaj«) | v1 #1280 živ |
+| Zvezek (prej UI in UX profila B): `public/zvezek/*`, `server/zvezek.js`, `test/zvezek-*.test.js`; Zvezek 2 = PR #1313 | »Naredi zvezek, ki bere in računa« | v1 #1280 živ (j 2. 12.: »Začni zdaj«) |
 
 Ne nadaljuje se: veja `claude/b-instruktor-vrnitev` (vnaprej pripravljena vrnitev #1263; meritev: nič se ne vrne), veje `claude/b-pv-09-dolg-a…d` (Lean, zamrznjeno), #1148 (NE ZDRUŽI brez j).
 
