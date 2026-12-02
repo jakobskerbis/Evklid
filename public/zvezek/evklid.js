@@ -198,7 +198,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText }) {
   naloziPisavoRoke();
   el.style.fontSize = `${p.v || 24}px`;
   // stopinje kot znak »°« (pisava roke ga ima), ne nadpisan krožec \circ, ki se v pisavi roke zlije s števko
-  el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*\{?\s*\\circ\s*\}?/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
+  el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
 }
@@ -214,6 +214,8 @@ export function naloziPisavoRoke() {
   return (pisavaRoke ||= (async () => {
     const cakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
     let l = document.querySelector('link[data-font="caveat"]');
+    // ponovni poskus: slog, ki se ni naložil (brez povezave), zamenjaj z novim (brskalnik ga sicer ne zahteva znova)
+    if (l && !l.sheet) (l.remove(), (l = null));
     if (!l) {
       l = document.createElement("link");
       l.rel = "stylesheet";
@@ -337,11 +339,11 @@ function pisiOznake(g, v, p, mreza) {
     pisi(fmt(t.v, o.dy), levo ? ax + 7 : ax - 7, t.py);
     if (o.ax != null) (g.beginPath(), g.moveTo(ax - 3.5, t.py), g.lineTo(ax + 3.5, t.py), g.stroke());
   }
-  if (o.ax != null && o.ay != null) levo ? ((g.textAlign = "left"), g.fillText("0", ax + 6, pod)) : ((g.textAlign = "right"), g.fillText("0", ax - 6, pod));
+  if (o.ax != null && o.ay != null) levo ? ((g.textAlign = "left"), pisi("0", ax + 6, pod)) : ((g.textAlign = "right"), pisi("0", ax - 6, pod));
   g.font = `italic 600 20px ${PISAVA_ROKE}`;
-  if (o.ay != null) (g.textAlign = "right", g.fillText("x", p.w - 6, ay - 13 < 12 ? ay + 15 : ay - 13));
+  if (o.ay != null) (g.textAlign = "right", pisi("x", p.w - 6, Math.max(11, ay - 13)));
   // »y« na drugi strani osi kot številke osi y (da se ne prekrivata)
-  if (o.ax != null) levo ? ((g.textAlign = "right"), g.fillText("y", Math.max(12, ax - 8), 10)) : ((g.textAlign = "left"), g.fillText("y", Math.min(p.w - 12, ax + 10), 10));
+  if (o.ax != null) levo ? ((g.textAlign = "right"), pisi("y", Math.max(12, ax - 8), 10)) : ((g.textAlign = "left"), pisi("y", Math.min(p.w - 12, ax + 10), 10));
   g.restore();
 }
 
