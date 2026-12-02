@@ -21,7 +21,7 @@ const PAGE = `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="v
 <div class="sc-keys"><button class="sc-key">sin</button><button class="sc-key digit n">7</button><button class="sc-key eq n">=</button></div>
 <div class="gc-bar"><div class="seg gc-angle"><button>DEG</button></div></div><div class="sc-bar"><div class="seg sc-angle"><button>DEG</button></div></div>
 <div class="tk"><div class="tk-in"><div class="tk-rows"><div class="tk-row"><button class="tk-k">x</button><button class="tk-k dig">7</button><button class="tk-k fn">←</button><button class="tk-k go">↵</button><button class="tk-k fn shift lock">⇧</button><button class="tk-k fn word sm">Uredi</button></div></div></div></div>
-<main id="view-graph"><input id="vnos-graf"></main><input id="vnos-klepet">
+<main id="view-graph" class="in-okno"><input id="vnos-graf"></main><input id="vnos-klepet">
 </body>`;
 const engines = [];
 for (const name of ["chromium", "webkit"]) {
@@ -110,12 +110,18 @@ test("Kalkulator: Evklidova tipkovnica v kalkulatorju ima tipke znanstvenega, dr
     assert.match(v.lock, /inset/, `${engine}: ⇧ zaklenjen`);
     assert.equal(v.word, zunaj.word, `${engine}: tipka z besedo`);
     await page.evaluate(() => document.body.classList.remove("graph-open"));
-    // zavihek ali premično okno kalkulatorja (#view-graph, brez body.graph-open): enako, ko je fokus v njem
+    // premično okno kalkulatorja (#view-graph.in-okno, brez body.graph-open): enako, ko je fokus v njem
     await page.focus("#vnos-graf");
     const z = await read(page);
     assert.deepEqual([z.board, z.tkKey, z.tkDig], [z.pad, z.scKey, z.scDig], `${engine}: zavihek Kalkulator`);
     await page.focus("#vnos-klepet");
-    assert.deepEqual(await read(page), zunaj, `${engine}: fokus v klepetu`);
+    assert.deepEqual(await read(page), zunaj, `${engine}: fokus v klepetu (okno kalkulatorja ob klepetu)`);
+    // odprt zavihek Kalkulator (ne okno): tudi brez fokusa, npr. klik v prazno z miško
+    await page.evaluate(() => document.getElementById("view-graph").classList.remove("in-okno"));
+    const p = await read(page);
+    assert.deepEqual([p.board, p.tkKey], [p.pad, p.scKey], `${engine}: zavihek Kalkulator brez fokusa`);
+    await page.evaluate(() => (document.getElementById("view-graph").hidden = true));
+    assert.deepEqual(await read(page), zunaj, `${engine}: skrit zavihek Kalkulator`);
     // zunaj kalkulatorja (klepet) tipkovnica ostane svoja: tanjša pisava, Enter v barvi menija
     assert.deepEqual(await read(page), zunaj, `${engine}: zunaj kalkulatorja brez sprememb`);
     assert.notEqual(zunaj.tkKey.fw, zunaj.scKey.fw, `${engine}: v klepetu tipkovnica ni prevzela sloga kalkulatorja`);
