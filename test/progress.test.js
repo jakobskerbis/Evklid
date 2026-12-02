@@ -536,9 +536,10 @@ test("exam readiness with practice: weakest practised topic first (= weakestTrie
   tries(s.id, "MAT-SS-2/logaritem", 2, 0);
   tries(s.id, "MAT-SS-1/trikotnik", 0, 2);
   let r = p.examReadiness(s.id, "MAT-EX-MATURA", "OR");
+  // Vadene teme so vadene na Učni poti: priporočilo odpre tiste (AUDIT-137), ne izpitnih z istim imenom.
   assert.deepEqual(
     r.weakest.map((w) => w.id),
-    ["MAT-EX-MATURA/trikotnik", "MAT-EX-MATURA/kvadratna-enacba", "MAT-EX-MATURA/logaritem"],
+    ["MAT-SS-1/trikotnik", "MAT-SS-2/kvadratna-enacba", "MAT-SS-2/logaritem"],
   );
   assert.equal(r.weakestTried.id, r.weakest[0].id);
   // Ena sama vadena tema: prva, nato nevadene od teme na vrsti na Učni poti naprej.
@@ -546,11 +547,79 @@ test("exam readiness with practice: weakest practised topic first (= weakestTrie
   const next = p.pathView(s2.id, "MAT-SS-4").next;
   tries(s2.id, "MAT-SS-1/mnozice", 1, 0);
   r = p.examReadiness(s2.id, "MAT-EX-MATURA", "OR");
-  assert.equal(r.weakest[0].id, "MAT-EX-MATURA/mnozice");
+  assert.equal(r.weakest[0].id, "MAT-SS-1/mnozice");
   assert.equal(baseOf(r.weakest[1].id), next.id);
   // Enako šibki vadeni temi: najprej tista, ki je na Učni poti na vrsti, nato tema 1. letnika.
   tries(s2.id, next.id, 1, 0);
   r = p.examReadiness(s2.id, "MAT-EX-MATURA", "OR");
-  assert.deepEqual([baseOf(r.weakest[0].id), r.weakest[1].id], [next.id, "MAT-EX-MATURA/mnozice"]);
+  assert.deepEqual([r.weakest[0].id, r.weakest[1].id], [next.id, "MAT-SS-1/mnozice"]);
   assert.equal(r.weakestTried.id, r.weakest[0].id);
+});
+
+// AUDIT-137 (1. 12. 2026): po eni nalogi v temi Učne poti (MAT-SS-4/matematicna-indukcija) je kartica Danes odprla
+// izpitno temo z istim imenom (MAT-EX-MATURA/…) z novim testom predznanja. Priporočilo ostane na temi, ki jo je učenec začel.
+test("exam readiness (AUDIT-137): the recommended topic is the one the student started, learning path or exam", () => {
+  const store = openDb(":memory:");
+  const p = new Progress(store);
+  const T4 = "MAT-SS-4/matematicna-indukcija";
+  const EX = "MAT-EX-MATURA/matematicna-indukcija";
+  const ins = store.db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, first_try_correct) VALUES (?, ?, ?, 1, '{}', ?)");
+  // Začel na Učni poti: test predznanja (ena naloga) je dovolj, tema ostane ista; vaja in nato poskusni izpit tudi.
+  const a = store.createStudent("Ana", { ...SS4, curriculum_level: "4. letnik VR" });
+  ins.run(a.id, T4, "pretest", 0);
+  let r = p.examReadiness(a.id, "MAT-EX-MATURA", "VR");
+  assert.equal(r.weakestTried?.id, T4, JSON.stringify(r));
+  assert.equal(r.weakest[0].id, T4, "»Najprej vadi« odpre isto temo kot kartica Danes");
+  p.nextPractice(a.id, T4); // zgled
+  const { task } = p.nextPractice(a.id, T4);
+  p.answer(a.id, task.id, "987654321");
+  ins.run(a.id, EX, "contest", 0);
+  r = p.examReadiness(a.id, "MAT-EX-MATURA", "VR");
+  assert.equal(r.weakestTried.id, T4, "poskusni izpit ne premakne teme");
+  // Začel izpitno temo (stran NPZ in matura): ostane izpitna.
+  const b = store.createStudent("Bor", { ...SS4, curriculum_level: "4. letnik VR" });
+  p.nextPractice(b.id, EX);
+  const t2 = p.nextPractice(b.id, EX).task;
+  p.answer(b.id, t2.id, "987654321");
+  assert.equal(p.examReadiness(b.id, "MAT-EX-MATURA", "VR").weakestTried.id, EX);
+  // Obe začeti: zadnja naloga odloča (učenec nadaljuje, kjer je ostal).
+  ins.run(b.id, T4, "practice", 0);
+  assert.equal(p.examReadiness(b.id, "MAT-EX-MATURA", "VR").weakestTried.id, T4);
+  // Samo ročna oznaka »v učenju« (brez nalog): tema z oznako.
+  const c = store.createStudent("Cene", { ...SS4, curriculum_level: "4. letnik VR" });
+  p.setStatus(c.id, T4, "learning");
+  assert.equal(p.examReadiness(c.id, "MAT-EX-MATURA", "VR").weakestTried.id, T4);
+});
+
+// AUDIT-142 (1. 12. 2026): rešen zgled (pri indukciji vprašanje z izbiro) se je kmalu vrnil kot naloga z že pokazanim
+// odgovorom. Zgled se ne vrne kot naloga, ne pri vaji teme ne v seji (Današnji trening).
+test("practice (AUDIT-142): the worked example does not come back as a task", () => {
+  const store = openDb(":memory:");
+  const p = new Progress(store);
+  const T4 = "MAT-SS-4/matematicna-indukcija";
+  const solve = store.db.prepare("UPDATE tasks SET solved = 1, attempts = 1 WHERE id = ?");
+  let repeats = 0;
+  let choices = 0;
+  for (let i = 0; i < 30; i++) {
+    const s = store.createStudent(`Ana ${i}`, SS4);
+    const { example } = p.nextPractice(s.id, T4);
+    assert.ok(example?.text);
+    if (example.answerType === "choice") choices++;
+    for (let k = 0; k < 25; k++) {
+      const { task } = p.nextPractice(s.id, T4);
+      if (task.text === example.text) repeats++;
+      solve.run(task.id);
+    }
+    const sess = p.createSession(s.id, "daily", Array.from({ length: 10 }, () => ({ topic: T4, mode: "practice", level: 1 })));
+    for (let k = 0; k < 10; k++) {
+      const n = p.sessionNext(sess);
+      if (n.task.text === example.text) repeats++;
+      solve.run(n.task.id);
+    }
+  }
+  assert.ok(choices > 0, "vsaj en zgled je vprašanje z izbiro");
+  assert.equal(repeats, 0, `zgled se je vrnil kot naloga ${repeats}-krat`);
+  // Zgled je za učenca in temo vedno isti (seme), zato ga lahko izračunamo znova.
+  assert.equal(p.exampleSeed(1, T4), p.exampleSeed(1, T4));
+  assert.notEqual(p.exampleSeed(1, T4), p.exampleSeed(2, T4));
 });

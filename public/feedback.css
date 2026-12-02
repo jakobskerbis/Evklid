@@ -99,6 +99,14 @@
 .pn-notice-actions > button, .pn-notice-actions > a { min-height: 44px; flex: 1 1 140px; justify-content: center; }
 #view-pilot .pn-body { display: flex; flex-direction: column; gap: 12px; }
 #view-pilot .pn-body > .card { margin: 0; }
+/* Po »Začni preizkus« je vrh kartice preizkusa tik pod glavo in pasicami (pilot-naloge.js showQuizCard, UX-141). */
+#pn-quiz { scroll-margin-top: 12px; }
+/* Kartica »Preizkus znanja« na vrhu Učne poti, dokler prvi preizkus ni oddan (app.js pilotCard; j 1. 12. 2026, UX-118):
+   edini poln gumb na zaslonu. Trening ostane dosegljiv kot drugotno dejanje: gumb kartice Danes ali Današnji trening
+   je tedaj obrobljen (bel rob in napis na modri podlagi kartice). */
+.pilot-card { border: 2px solid var(--accent); }
+.pilot-card .pn-actions > button { flex: 1 1 100%; justify-content: center; }
+#view-path.pilot-prvi .hero button.primary { background: transparent; color: #fff; border: 1.5px solid rgb(255 255 255 / 0.75); box-shadow: none; }
 .pn-top p { margin: 6px 0 0; }
 .pn-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .pn-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--border); color: var(--muted); font-weight: 700; font-size: 0.9rem; }
