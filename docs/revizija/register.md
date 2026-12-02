@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-153
+**Naslednji prosti ID:** AUDIT-154
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -160,6 +160,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-150 | P3 | Testi, klepet zgodovina | `test/klepet-zgodovina.test.js:61` (»dolg pogovor: zadnjih 20 takoj in na dnu …«) na CI pade enkrat in uspe ob ponovitvi: »vidni del se ni premaknil (348,9 → 346,8)«, premik 2 px pri drsenju. Dvakrat zapored na #1261 (6c66121cf, 23f9d98de), ki strani klepeta ne spreminja. Vsaka ponovitev ustavi zaporedno združevanje. Lastnik: seja UI/UX (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1261), 1. 12. | – |
 | AUDIT-151 | P3 | Testi, 3D WebGL | `test/3d-webgl.test.js:19` (»scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet slika modela«) je na CI (#1264, testi 8/8) enkrat padel in ob ponovitvi uspel; PR 3D ne spreminja. Lastnik: 3D (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1264), 1. 12. | – |
 | AUDIT-152 | P3 | Testi, K-10 datum po UTC | `test/k10-nabor.test.js:38` pade vsak dan med 23. in 24. uro UTC (po polnoči v Sloveniji): `assert.ok(lin.nacrt.dni >= 1)`. Vzrok: `scripts/meri-k10-priprava.mjs:100` `datumCez` računa datum testa po UTC (`toISOString`), strežnik pa po slovenskem času, zato je načrt 0 dni. Potrjeno na main 1. 12. ob 23.35 UTC (lokalno in CI #1277). Predlog: datum po Europe/Ljubljana (kot `server/datum*`). Lastnik: K-10 priprava (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1277), 1. 12. | – |
+| AUDIT-153 | P3 | Testi, skice okna | `test/skice-okna.test.js:110` (»skica kvadratne funkcije (dark): čipi in drsniki ostanejo na mestu …«) je na CI (#1286) padel s `waitForFunction` 60 s in ob ponovitvi uspel; lokalno 3/3 zeleno. Lastnik: seja kalkulatorja ali UI/UX (potrdi). | NOVO | `main` | Claude (koordinacijska nit profila B, CI #1286), 2. 12. | – |
 
 ## Zgodovina statusov
 
@@ -278,3 +279,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 1. 12. 2026: AUDIT-152 NOVO (K-10 test, datum po UTC).
 - 2. 12. 2026: AUDIT-118 (#1277) in AUDIT-106 (#1262) združena v main → PRIPRAVLJENO ZA PONOVNI PREGLED.
 - 2. 12. 2026: AUDIT-135–143 združeni v main (#1289 136/139, #1290 137/142, #1291 140/141, #1292 135/138/143) → PRIPRAVLJENO ZA PONOVNI PREGLED.
+- 2. 12. 2026: AUDIT-153 NOVO (nestabilen test skice-okna).
