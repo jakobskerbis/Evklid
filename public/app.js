@@ -1823,11 +1823,19 @@ function renderState(convState) {
 
 // Zaporedna izbira v glavi: odgovor starejše izbire, ki pride za novejšo, glave ne prepiše nazaj.
 let izbiraGlave = 0;
+let zadnjiShranjen = null; // odgovor uspešne izbire, ki ga je prehitela novejša (uporabi se, če novejša pade)
 async function wireStatePicks(head, subject, levels, ravni = []) {
   const save = async (settings, what, label) => {
     const n = ++izbiraGlave;
-    const updated = await api(`/api/students/${state.student.id}`, { method: "PUT", body: { settings } });
-    if (n !== izbiraGlave) return;
+    let updated;
+    try {
+      updated = await api(`/api/students/${state.student.id}`, { method: "PUT", body: { settings } });
+    } catch (err) {
+      if (n === izbiraGlave && zadnjiShranjen) studentUpdated(zadnjiShranjen); // strežnik ima prejšnjo izbiro
+      throw err;
+    }
+    if (n !== izbiraGlave) return void (zadnjiShranjen = updated);
+    zadnjiShranjen = null;
     studentUpdated(updated);
     toast(`${what}: ${label}`, "check");
   };
