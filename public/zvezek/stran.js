@@ -303,7 +303,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     strani.forEach((st, i) => {
       for (const p of st.predmeti || []) {
         videni.add(p);
-        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 1.6;
+        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 2.1;
         const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         let el = elementi.get(p);
@@ -326,11 +326,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
   }
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
-  // (≈ 0,8 velikosti pisave), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
+  // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
     const el = elementi.get(p);
     const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
-    const h = p.vrsta === "graf" ? p.h : (p.v || 24) * (tesno ? 0.8 : 1.6);
+    // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
+    const h = p.vrsta === "graf" ? p.h : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }

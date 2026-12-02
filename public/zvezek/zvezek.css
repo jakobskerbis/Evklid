@@ -150,9 +150,12 @@ body.zvezek-odprt { overflow: hidden; }
 /* Evklidov rezultat kot napisan z roko (pisava Caveat, public/zvezek/evklid.js naloziPisavoRoke); znaki, ki jih
    pisava nima (≈, ∈, π …), ostanejo iz KaTeX. Caveat je drobnejša, zato malo večja. */
 .zv-predmet[data-vrsta="racun"] .katex { font-size: 1.32em; }
-.zv-predmet[data-vrsta="racun"] .katex :is(.mord, .mbin, .mrel, .mpunct, .mopen, .mclose, .minner, .mop, .mathnormal, .mathit, .mathrm, .textrm) {
-  font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-style: normal; font-weight: 600;
+.zv-predmet[data-vrsta="racun"] .katex :is(.mord, .mbin, .mrel, .mpunct, .mopen, .mclose, .minner, .mop, .mathnormal, .mathit, .mathrm, .textrm):not(.mathbb, .amsrm, .op-symbol, .large-op, .small-op) {
+  font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-style: normal; font-weight: 500;
 }
+/* ulomkova črta debela kot poteza pisave roke; minus pred ulomkom se ne zlije s črto */
+.zv-predmet[data-vrsta="racun"] .katex .frac-line { border-bottom-width: max(1.5px, 0.065em) !important; }
+.zv-predmet[data-vrsta="racun"] .katex .mfrac { margin-inline: 0.08em; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
 .zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }

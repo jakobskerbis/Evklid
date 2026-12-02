@@ -213,3 +213,11 @@ test("oznake osi: vsak drugi kvadratek, brez ničle in robov", () => {
   assert.equal(d.dx, 1);
   assert.equal(d.dy, 2);
 });
+
+test("roka: robovi črte ostanejo iste barve (brez temnega roba)", () => {
+  const W = 200, H = 40, data = new Uint8ClampedArray(W * H * 4);
+  for (let x = 0; x < W; x++) for (const [y, a] of [[19, 90], [20, 255], [21, 90]]) data.set([30, 127, 79, a], (y * W + x) * 4);
+  const o = roka({ width: W, height: H, data }, { a: 1.7, L: 90, seme: 7 });
+  for (let i = 0; i < o.length; i += 4)
+    if (o[i + 3] > 8) assert.ok(Math.abs(o[i] - 30) <= 2 && Math.abs(o[i + 1] - 127) <= 2 && Math.abs(o[i + 2] - 79) <= 2, `barva ${o.slice(i, i + 4)}`);
+});

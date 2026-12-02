@@ -278,7 +278,8 @@ async function odpriZvezek(zid) {
       const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače)
       const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
-      const sirina = Math.min(700, fs * 0.55 * Math.max(3, znakov));
+      // pisava roke je 1,32-krat večja (zvezek.css): ≈ 0,66 velikosti na znak
+      const sirina = Math.min(700, fs * 0.66 * Math.max(3, znakov));
       const m = mestoRezultata(ok, sirina);
       pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: m.x, y: m.y, v }, stran.predloga, { sirina }) });
     }

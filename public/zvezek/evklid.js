@@ -197,7 +197,8 @@ export async function izrisiRacun(el, p, { izrisiTex, multText }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText });
   naloziPisavoRoke();
   el.style.fontSize = `${p.v || 24}px`;
-  el.innerHTML = r.rez ? izrisiTex(r.rez) : `<span class="zv-predmet-napaka">?</span>`;
+  // stopinje kot znak »°« (pisava roke ga ima), ne nadpisan krožec \circ, ki se v pisavi roke zlije s števko
+  el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*\{?\s*\\circ\s*\}?/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
 }
@@ -211,16 +212,23 @@ let pisavaRoke = null;
 export function naloziPisavoRoke() {
   if (typeof document === "undefined") return Promise.resolve();
   return (pisavaRoke ||= (async () => {
-    if (!document.querySelector('link[data-font="caveat"]')) {
-      const l = document.createElement("link");
+    const cakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    let l = document.querySelector('link[data-font="caveat"]');
+    if (!l) {
+      l = document.createElement("link");
       l.rel = "stylesheet";
       l.href = "vendor/caveat/index.css";
       l.dataset.font = "caveat";
       document.head.append(l);
     }
-    // brez pisave (brez povezave) graf vseeno nastane, s pisavo naprave
-    await Promise.race([document.fonts?.load("600 20px 'Caveat Variable'", "0123456789,−xy"), new Promise((ok) => setTimeout(ok, 2500))]);
-  })().catch(() => {}));
+    // fonts.load najde pisavo šele, ko so pravila @font-face prebrana: najprej počakaj na slog (največ 2,5 s)
+    if (!l.sheet) await Promise.race([new Promise((ok) => (l.addEventListener("load", ok, { once: true }), l.addEventListener("error", ok, { once: true }))), cakaj(2500)]);
+    const nalozene = await Promise.race([document.fonts?.load("600 20px 'Caveat Variable'", "0123456789,−xy") ?? [], cakaj(2500).then(() => [])]);
+    // brez pisave (brez povezave) graf vseeno nastane s pisavo naprave; ob naslednjem izrisu poskusi znova
+    if (!nalozene?.length) pisavaRoke = null;
+  })().catch(() => {
+    pisavaRoke = null;
+  }));
 }
 
 // Psevdonaključno seme iz id predmeta (vsak graf ima svojo, a ob vsakem odprtju isto »roko«).
@@ -256,9 +264,14 @@ export function roka(img, { a = 2, L = 160, seme: s0 = 1 } = {}) {
       const v10 = x0 + 1 >= 0 && y0 >= 0 && x0 + 1 < W && y0 < H ? (y0 * W + x0 + 1) * 4 : -1;
       const v01 = x0 >= 0 && y0 + 1 >= 0 && x0 < W && y0 + 1 < H ? ((y0 + 1) * W + x0) * 4 : -1;
       const v11 = x0 + 1 >= 0 && y0 + 1 >= 0 && x0 + 1 < W && y0 + 1 < H ? ((y0 + 1) * W + x0 + 1) * 4 : -1;
-      const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
-      for (let c = 0; c < 4; c++)
-        out[i + c] = (v00 < 0 ? 0 : data[v00 + c] * w00) + (v10 < 0 ? 0 : data[v10 + c] * w10) + (v01 < 0 ? 0 : data[v01 + c] * w01) + (v11 < 0 ? 0 : data[v11 + c] * w11);
+      // barve, utežene s prosojnostjo (prozorne točke so (0,0,0,0): brez tega dobijo robovi črt temen rob)
+      const a00 = v00 < 0 ? 0 : data[v00 + 3] * (1 - fx) * (1 - fy), a10 = v10 < 0 ? 0 : data[v10 + 3] * fx * (1 - fy);
+      const a01 = v01 < 0 ? 0 : data[v01 + 3] * (1 - fx) * fy, a11 = v11 < 0 ? 0 : data[v11 + 3] * fx * fy;
+      const A = a00 + a10 + a01 + a11;
+      out[i + 3] = A;
+      if (A > 0)
+        for (let c = 0; c < 3; c++)
+          out[i + c] = ((a00 && data[v00 + c] * a00) + (a10 && data[v10 + c] * a10) + (a01 && data[v01 + c] * a01) + (a11 && data[v11 + c] * a11)) / A;
     }
   return out;
 }
@@ -300,24 +313,35 @@ function pisiOznake(g, v, p, mreza) {
   g.lineWidth = 1.4;
   g.lineCap = "round";
   g.font = `600 17px ${PISAVA_ROKE}`;
+  // številke z robom barve papirja (krivulja ne gre čeznje), kot bi jih napisal na prazno mesto
+  const pisi = (t, x, y) => {
+    g.save();
+    g.lineWidth = 3.5;
+    g.lineJoin = "round";
+    g.strokeStyle = "#fffefb";
+    g.strokeText(t, x, y);
+    g.restore();
+    g.fillText(t, x, y);
+  };
   const ay = o.ay ?? p.h - 1, ax = o.ax ?? 1;
   const pod = ay + 20 > p.h - 2 ? ay - 7 : ay + 15;
   g.textAlign = "center";
   g.textBaseline = "middle";
   for (const t of o.x) {
-    g.fillText(fmt(t.v, o.dx), t.px, pod);
+    pisi(fmt(t.v, o.dx), t.px, pod);
     if (o.ay != null) (g.beginPath(), g.moveTo(t.px, ay - 3.5), g.lineTo(t.px, ay + 3.5), g.stroke());
   }
   const levo = ax - 7 < 16;
   g.textAlign = levo ? "left" : "right";
   for (const t of o.y) {
-    g.fillText(fmt(t.v, o.dy), levo ? ax + 7 : ax - 7, t.py);
+    pisi(fmt(t.v, o.dy), levo ? ax + 7 : ax - 7, t.py);
     if (o.ax != null) (g.beginPath(), g.moveTo(ax - 3.5, t.py), g.lineTo(ax + 3.5, t.py), g.stroke());
   }
-  if (o.ax != null && o.ay != null) (g.textAlign = "right", g.fillText("0", ax - 6, ay + 13));
+  if (o.ax != null && o.ay != null) levo ? ((g.textAlign = "left"), g.fillText("0", ax + 6, pod)) : ((g.textAlign = "right"), g.fillText("0", ax - 6, pod));
   g.font = `italic 600 20px ${PISAVA_ROKE}`;
-  if (o.ay != null) (g.textAlign = "right", g.fillText("x", p.w - 6, ay - 13));
-  if (o.ax != null) (g.textAlign = "left", g.fillText("y", ax + 10, 10));
+  if (o.ay != null) (g.textAlign = "right", g.fillText("x", p.w - 6, ay - 13 < 12 ? ay + 15 : ay - 13));
+  // »y« na drugi strani osi kot številke osi y (da se ne prekrivata)
+  if (o.ax != null) levo ? ((g.textAlign = "right"), g.fillText("y", Math.max(12, ax - 8), 10)) : ((g.textAlign = "left"), g.fillText("y", Math.min(p.w - 12, ax + 10), 10));
   g.restore();
 }
 
