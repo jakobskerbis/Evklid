@@ -1224,6 +1224,7 @@ export function createScientific(root, opts) {
     opts.showOnGraph?.({ text, message, simple: simple(), env: { vars: vars(), funcs: st.funcs, ans: Number.isFinite(ans) ? ans : st.ans, angle: st.angle, comma: comma() } });
   }
 
+  const ASK_KINDS = ["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas", "sym", "symeq", "expr"];
   function actionsHtml(e, i) {
     const acts = [];
     const btn = (act, ic, label) => `<button type="button" class="sc-act" data-act="${act}" data-i="${i}">${icon(ic)}<span>${esc(t(label))}</span></button>`;
@@ -1251,6 +1252,8 @@ export function createScientific(root, opts) {
     // fizika in kemija: izid v pretvornik enot (Orodja), vrednost se vpiše tam (povezani zavihki)
     if ((e.kind || "value") === "value" && !e.unit && !hasUnits(e.text) && opts.convert && Number.isFinite(e.value) && (profile === "fiz" || profile === "kem")) acts.push(btn("convert", "ruler", "sc.toUnits"));
     if (["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas"].includes(e.kind || "value")) acts.push(btn("copy", "copy", "sc.copy"));
+    // »Vprašaj inštruktorja« (predlog 7, j 27. 11.): račun in izid v polje pogovora; pošlje učenec sam
+    if (opts.askTutor && ASK_KINDS.includes(e.kind || "value") && !e.none) acts.push(btn("ask", "message-circle", "sc.ask"));
     return acts.length ? `<div class="sc-acts">${acts.join("")}</div>` : "";
   }
 
@@ -1641,6 +1644,8 @@ export function createScientific(root, opts) {
         it.dms = !it.dms;
         save();
         renderHistory(false);
+      } else if (act === "ask") {
+        opts.askTutor?.(`${t("sc.askText")}\n${it.text}\n${t("sc.askResult")}: ${copyText(it)}\n`);
       } else if (act === "copy") {
         const txt = copyText(it);
         try {
