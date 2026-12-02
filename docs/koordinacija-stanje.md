@@ -109,9 +109,32 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 
 ## Profil A (ureja koordinator A)
 
-**Posodobljeno:** – (posodobi koordinator profila A). Dokler ni datuma, razdelek ne velja kot stanje; predaje ob uvedbi to ne sproži (plošča, razdelek 10).
+**Posodobljeno:** 2. 12. 2026, 12.10 UTC (koordinator A, nit »Prevzemi delo profila B«)
 
-Izhodišče iz #539 (zadnji zapis profila A 27. 11.; 1. 12. profil A ni bil dosegljiv, #539 7305023510):
-- osnutki PR: #1198, #1195, #1172 (Lean, zamrznjeno), #1148 (načrt 9,5), #994 (laboratorij), #587 (atlas), #934 (revizija, nikoli ne združi);
-- niti, datoteke in najave: potrdi.
+### Prevzem profila B (j, 2. 12. 2026 12.47: »Poišči vse sam, B-ju je zmanjkalo limita«)
 
+Profil B ne dela več; vse njegovo delo prevzame profil A. Lastništvo po nitih A:
+
+| Področje (prej B) | Nit A | Opomba |
+|---|---|---|
+| Kalkulator in preverjanje odgovorov (CLAUDE.md), AUDIT z lastnikom »seja kalkulatorja«, #1298 | »Prevzemi kalkulator« | edina seja na datotekah kalkulatorja |
+| Skener, AUDIT-127–133 | »Naredi skener zanesljiv« | po kartici j 2. 12. |
+| Koordinator B: register (zapiranje vrstic), živi del, `docs/pilot-pripravljenost.md`, `server/racun.js`, inštruktor in poziv | »Prevzemi delo profila B« (koordinator A) | |
+| UI in UX: #1295, #1296, #1271, `docs/NACRT-UX-UI.md` | »Prevzemi delo profila B« | |
+| Testi: #1299–#1303; vsebina: #1304 (AUDIT-154) | »Prevzemi delo profila B« | |
+| Zvezek 2 | nova nit (j 2. 12.: »Začni zdaj«) | v1 #1280 živ |
+
+Ne nadaljuje se: veja `claude/b-instruktor-vrnitev` (vnaprej pripravljena vrnitev #1263; meritev: nič se ne vrne), veje `claude/b-pv-09-dolg-a…d` (Lean, zamrznjeno), #1148 (NE ZDRUŽI brez j).
+
+### Odprti PR, ki jih vodi koordinator A
+
+| PR | Odločitev j | Stanje |
+|---|---|---|
+| #1299–#1303 | B1a (samo testi, j 2. 12.) | posodobljeni z main, CI teče; neodvisni pregled teče |
+| #1304 (AUDIT-154) | kartica (matematična sodba) | posodobljen z main; 2 pregleda soglasje |
+| #1295, #1296 | kartica (UI) | posodobljena z main; 1 pregled |
+| #1271 | kartica (dokumentacija) | posodobljen z main |
+
+### Osnutki profila A
+
+#1198, #1195, #1172 (Lean, zamrznjeno), #994 (laboratorij), #587 (atlas v2, 1 % tedensko), #934 (nikoli ne združi).
