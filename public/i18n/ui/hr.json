@@ -274,6 +274,7 @@
   "comp.finish": "Završi natjecanje",
   "comp.confirmSkip": "Preskočiti zadatak? Ne možeš se vratiti, a zadatak ne donosi bodove.",
   "comp.confirmFinish": "Stvarno završiti natjecanje? Zadaci bez odgovora ne donose bodove.",
+  "comp.finishTyped": "Upisani odgovor bit će predan.",
   "comp.skipped": "Zadatak je preskočen.",
   "comp.saved": "Odgovor je spremljen.",
   "comp.noAnswer": "bez odgovora",
