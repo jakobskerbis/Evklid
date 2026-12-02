@@ -1073,6 +1073,8 @@
   "sc.pseTitle": "Az elemek periódusos rendszere",
   "sc.formMode": "Képletek",
   "sc.meSub": "Tudományos és grafikus számológép, mértékegységek, periódusos rendszer, képletek",
+  "zvezek.title": "Füzet",
+  "zvezek.meSub": "Írj tollal négyzetrácsos lapokra",
   "sc.title": "Tudományos számológép",
   "sc.placeholder": "Írj be egy számítást",
   "sc.empty": "Írj be egy számítást, egyenletet vagy egyenlőtlenséget, és nyomd meg az = gombot. Az eredmény az Ans-ben is megmarad.",

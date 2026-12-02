@@ -12,7 +12,7 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, openAddChild, logout, openProfileLock, renderAccount, odjavaTece } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
@@ -205,6 +205,17 @@ const calcTool = calcCall("calcTool");
 const prefetchNext = () => calcMod.load().then((m) => m.prefetchNext()).catch(() => {});
 const calcBack = (o) => calcMod.now()?.calcBack(o) ?? false;
 const closeCalcOverlay = (o) => calcMod.now()?.closeCalcOverlay(o);
+// Zvezek (public/zvezek/, server/zvezek.js): samo za račune, ki jim ga strežnik odpre (/api/account/status zvezek);
+// drugim ni vstopa pod Jaz in modul se nikoli ne naloži. Pogled je čez cel zaslon (brez spodnje vrstice).
+const zvezekOn = () => accountStatus()?.zvezek === true;
+const zvezekMod = lenModul("./zvezek/zvezek.js");
+const showZvezek = () => {
+  if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
+  return zvezekMod.load().then(
+    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml }),
+    () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
+  );
+};
 // Stran Urnik (public/schedule.js); kartica na Učni poti je v urnik-kartica.js.
 const urnikMod = lenModul("./schedule.js");
 const showSchedule = () => {
@@ -763,6 +774,7 @@ function showView(name) {
     state.ucniKontekst = null; // posnetek poskusa ali modela velja le za vprašanje, zaradi katerega je klepet odprt
   }
   if (name === "games" && state.student && !gamesOn(state.student.settings)) name = "me"; // »Skrij igre«
+  if (name === "zvezek" && !zvezekOn()) name = "me"; // Zvezek samo, ko ga strežnik odpre (server/zvezek.js)
   // »Moji zapiski« so del pogleda Kartice (nazaj po vaji iz testa, public/zapiski/vaja.js).
   const notes = name === "zapiski";
   if (notes) name = "cards";
@@ -822,6 +834,7 @@ function showView(name) {
   syncMeBack(name);
   if (away("scan")) leaveScan(), scanFromChat(false);
   if (away("games")) leaveGames();
+  if (away("zvezek")) zvezekMod.now()?.leaveZvezek(); // shrani neshranjene strani, vrne spodnjo vrstico
   if (away("corner")) closeBoard();
   hideKeyboard(); // odhod z zaslona: Evklidova tipkovnica se zapre (public/tipkovnica.js)
   closeCalcOverlay();
@@ -884,7 +897,7 @@ function finishStart(mark = null) {
 // Po clearPrivate (odjava, 401) in med zaklepom do naslednje izbire profila (znova) brez zapisa (pregled #560 A2, A3).
 const shotClosed = () => ZACETEK?.lahkoShrani?.() === false;
 function rememberScreen() {
-  if (!ZACETEK || shotClosed() || !state.student || ["onboard", "auth", "account"].includes(currentView) || document.body.classList.contains("auth-mode")) return;
+  if (!ZACETEK || shotClosed() || !state.student || ["onboard", "auth", "account", "zvezek"].includes(currentView) || document.body.classList.contains("auth-mode")) return;
   const rec = { v: currentView, t: Date.now(), s: state.student.id };
   if (currentView === "uci" && uciTab() === "textbook" && openLessonId()) rec.l = openLessonId();
   if (currentView === "topic" && state.topicFx && state.topic?.id) rec.p = state.topic.id;
@@ -1015,6 +1028,7 @@ function initView(name, notes = false) {
     else showFlashcards();
   }
   if (name === "graph") showGraph();
+  if (name === "zvezek") showZvezek();
 }
 // ---------- spodnja vrstica se pri branju umakne (telefon, tablica na dotik; touch.css) ----------
 // Kje se umakne, določa touch.css (vrstica je takrat position: fixed in skrita pod robom). Poteg navzdol (drsenje
@@ -1326,7 +1340,7 @@ window.addEventListener("popstate", () => {
 // Glavni zavihki zgornje vrstice na računalniku; vse ostalo s strani »Jaz« je pod zavihkom »Jaz« (index.html data-pod-jaz).
 const TOP_MAIN = ["path", "uci", "chat", "scan", "graph", "competition"];
 const podJazZgoraj = (name) => name !== "me" && !TOP_MAIN.includes(name) && (meView(name) || name === "exams");
-const ME_VIEWS = ["me", "progress", "league", "settings", "account", "feedback", "graph", "games", "corner", "schedule", "zbirke", "scan", "pilot"];
+const ME_VIEWS = ["me", "progress", "league", "settings", "account", "feedback", "graph", "games", "corner", "schedule", "zbirke", "scan", "pilot", "zvezek"];
 // Četrto mesto spodnje vrstice: Laboratorij ali »NPZ in matura« (ko je cilj NPZ/matura); kar ni tam, je pod »Jaz«.
 const meView = (name) => ME_VIEWS.includes(name) || (!!name && offTabbarViews().includes(name));
 // Zbirke in nagradna pot: odpre pogled, po želji s predmetom v pogledu »preglej« (from = pogled za Nazaj).
@@ -1357,6 +1371,7 @@ function renderMe() {
   $("#me-streak").textContent = $("#xp-streak").textContent;
   $("#me-account").hidden = $("#account-tab").hidden;
   $("#me-feedback").hidden = $("#feedback-tab").hidden;
+  $("#me-zvezek").hidden = !zvezekOn();
   loadMeOverview();
 }
 // Pregled na strani Jaz (j, 4. 11. 2026: prazen spodnji del strani naj bo izkoriščen): koledar aktivnosti,
