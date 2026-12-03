@@ -1260,7 +1260,7 @@ function renderSolution(box) {
     </div>
     ${S.ai?.loading ? `<div class="card scan-ai-state"><span class="spinner"></span><p>${esc(t("scan.solvingAi"))}</p></div>` : S.ai?.error ? `<p class="scan-err">${esc(S.ai.error)}</p>` : ""}`;
   bindSolution(box);
-  if (r.graph) drawGraph(box.querySelector(".scan-graph-host"), r.graph, oznakaGrafa(r), S.text);
+  if (r.graph) drawGraph(box.querySelector(".scan-graph-host"), r.graph, oznakaGrafa(r));
 }
 
 // from: vrstica, na katero uporabimo operacijo iz oznake (»x² < 4   / −4«); rezultat je pod njo (solvecore izvorOznak).
@@ -1336,20 +1336,20 @@ function bindSolution(box) {
     $v()?.scrollIntoView({ block: "start" });
   });
   on('[data-act="retry-ai"]', () => solveAi());
-  on('[data-act="graph"]', () => D.openGraph(grafMod ? grafMod.izraziZaKalkulator(S.result.graph.exprs, S.text, oznakaGrafa(S.result)) : S.result.graph.exprs));
+  on('[data-act="graph"]', () => D.openGraph(grafMod ? grafMod.izraziZaKalkulator(S.result.graph, oznakaGrafa(S.result)) : S.result.graph.exprs));
 }
 
 // ---------- graf in številska premica ----------
 
 // oznaka: rešitev naloge na grafu (interval ali točke na osi x, kot na številski premici; solvecore oznakaGrafa)
 let grafMod = null; // public/scan/graf.js, naložen ob prvem grafu
-async function drawGraph(host, g, oznaka = null, text = "") {
+async function drawGraph(host, g, oznaka = null) {
   if (!host) return;
   try {
     grafMod = await import("./graf.js");
     if (!host.isConnected) return;
     graphView?.destroy?.();
-    graphView = grafMod.narisiGraf(host, g, oznaka, text, {
+    graphView = grafMod.narisiGraf(host, g, oznaka, {
       label: (k) => t(`gc.poi.${k}`),
       fmt: (v) => String(Math.round(v * 1000) / 1000).replace(".", ","),
       axisFmt: (v, d) => v.toFixed(Math.max(0, d)).replace(".", ",").replace(/^-/, "−"),

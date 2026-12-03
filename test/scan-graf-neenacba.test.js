@@ -10,32 +10,62 @@ import { createRequire } from "node:module";
 import { neenacbaNaGrafu, izraziZaKalkulator } from "../public/scan/graf.js";
 import { solve, oznakaGrafa } from "../public/scan/solvecore.js";
 
-test("neenačba z x dobi del grafa, pas ostane le brez funkcije x", () => {
-  const iv = {
-    intervals: [{ lo: -2, hi: 2, loClosed: false, hiClosed: false }],
-  };
-  assert.equal(neenacbaNaGrafu("x^2-4<0", oznakaGrafa(solve("x^2-4<0"))), true);
+const na = (t) => {
+  const r = solve(t);
+  return neenacbaNaGrafu(r.graph, oznakaGrafa(r));
+};
+
+test("neenačba z x: del narisane krivulje, sicer ostane prejšnja oznaka", () => {
+  // neenačba je sestavljena iz narisane krivulje (rešilnik: x² < 4 → y = x² − 4), da je obarvan del res na njej
+  assert.equal(na("x^2-4<0"), "x^(2) - 4 < 0");
+  assert.equal(na("x^2<4"), "x^(2) - 4 < 0");
+  assert.equal(na("x^2<x+2"), "x^(2) - x - 2 < 0");
+  assert.equal(na("x^2-4<=0"), "x^(2) - 4 <= 0");
+  assert.equal(na("x^2-4>=0"), "x^(2) - 4 >= 0");
+  assert.equal(na("-x^2+4>0"), "x^(2) - 4 < 0");
+  assert.equal(na("2x-4<0"), "2x - 4 < 0");
+  assert.equal(na("x^2+1>0"), "x^(2) + 1 > 0");
+  // osamljena točka, luknja (x ≠ −1) in dve krivulji: prejšnja oznaka (krožci na osi, pas)
+  assert.equal(na("x^2+2x+1<=0"), null);
+  assert.equal(na("x^2+2x+1>0"), null);
+  assert.equal(na("3-x>=2x"), null);
+  // krajišče, ki ni ničla krivulje (pol, napačen interval), mešani krajišči ali brez rešitve: prejšnja oznaka
+  const g = { exprs: ["y=x^(2) - 4"] };
   assert.equal(
-    neenacbaNaGrafu("x^2-4<=0", oznakaGrafa(solve("x^2-4<=0"))),
-    true,
+    neenacbaNaGrafu(g, {
+      intervals: [{ lo: -3, hi: 2, loClosed: false, hiClosed: false }],
+    }),
+    null,
   );
-  assert.equal(neenacbaNaGrafu("x^2 - 4 ≤ 0", iv), true);
-  assert.equal(neenacbaNaGrafu("(x-1)/(x+2)>0", iv), true);
-  // brez funkcije x, enačba, sistem ali brez intervalov: kot prej (pas ali točke)
-  assert.equal(neenacbaNaGrafu("1<x<4", iv), false);
   assert.equal(
-    neenacbaNaGrafu("x^2-4=0", { points: [-2, 2], curves: false }),
-    false,
+    neenacbaNaGrafu(g, {
+      intervals: [{ lo: -2, hi: 2, loClosed: true, hiClosed: false }],
+    }),
+    null,
   );
-  assert.equal(neenacbaNaGrafu("x^2-4<0", null), false);
-  assert.equal(neenacbaNaGrafu("t^2-4<0", iv), false);
-  assert.equal(neenacbaNaGrafu("", iv), false);
+  assert.equal(
+    neenacbaNaGrafu(g, {
+      intervals: [{ lo: null, hi: -2, loClosed: false, hiClosed: false }],
+    }),
+    null,
+  );
+  assert.equal(neenacbaNaGrafu(g, null), null);
+  assert.equal(neenacbaNaGrafu(g, { points: [-2, 2], curves: false }), null);
+  assert.equal(
+    neenacbaNaGrafu(
+      { exprs: ["y=1/(x-1)"] },
+      { intervals: [{ lo: 1, hi: null, loClosed: false, hiClosed: false }] },
+    ),
+    null,
+  );
   // »Odpri v kalkulatorju« odpre isto sliko: krivulja in neenačba
-  assert.deepEqual(izraziZaKalkulator(["y=x^(2) - 4"], "x^2-4<0", iv), [
+  const r = solve("x^2<4");
+  assert.deepEqual(izraziZaKalkulator(r.graph, oznakaGrafa(r)), [
     "y=x^(2) - 4",
-    "x^2-4<0",
+    "x^(2) - 4 < 0",
   ]);
-  assert.deepEqual(izraziZaKalkulator(["y=x"], "1<x<4", iv), ["y=x"]);
+  const s = solve("3-x>=2x");
+  assert.deepEqual(izraziZaKalkulator(s.graph, oznakaGrafa(s)), s.graph.exprs);
 });
 
 const require = createRequire(import.meta.url);
@@ -59,10 +89,10 @@ import { narisiGraf } from "/scan/graf.js";
 import { GraphView } from "/graph/plot.js";
 import { buildModel, emptyState } from "/graph/model.js";
 const hooks = { label: (k) => k, fmt: (v) => String(Math.round(v * 1000) / 1000), axisFmt: (v, d) => v.toFixed(Math.max(0, d)) };
-window.narisi = (exprs, oznaka, text) => {
+window.narisi = (exprs, oznaka) => {
   window.v?.destroy?.();
   document.getElementById("g").innerHTML = "";
-  window.v = narisiGraf(document.getElementById("g"), { exprs }, oznaka, text, hooks);
+  window.v = narisiGraf(document.getElementById("g"), { exprs }, oznaka, hooks);
 };
 // kontrola: isti graf brez skenerjevega pospravljanja (kot prej), da preizkus res sproži označeno točko
 window.surovo = (exprs) => {
@@ -140,10 +170,7 @@ test(
       }, pts);
 
     // x² − 4 < 0: brez pasu (točka nad parabolo na intervalu je kot ista točka zunaj intervala), rešitev je del krivulje
-    await page.evaluate(
-      (iv) => window.narisi(["y=x^(2) - 4"], iv, "x^2-4<0"),
-      IV,
-    );
+    await page.evaluate((iv) => window.narisi(["y=x^(2) - 4"], iv), IV);
     assert.equal(await page.evaluate(() => window.v.hooks.oznaka), null);
     assert.ok(
       await page.evaluate(() =>
@@ -163,13 +190,11 @@ test(
     ]);
     assert.notEqual(znotraj, "0,0,0,0", "točka je na platnu");
     assert.equal(znotraj, zunaj, "ni navpičnega pasu nad intervalom");
-    // kontrola: 1 < x < 4 nima funkcije x, zato ostane pas (prej enako)
+    // kontrola: konca nista ničli krivulje (npr. 1 < x < 4 ob y = x), zato ostane pas (prej enako)
     await page.evaluate(() =>
-      window.narisi(
-        ["y=x"],
-        { intervals: [{ lo: 1, hi: 4, loClosed: false, hiClosed: false }] },
-        "1<x<4",
-      ),
+      window.narisi(["y=x"], {
+        intervals: [{ lo: 1, hi: 4, loClosed: false, hiClosed: false }],
+      }),
     );
     assert.notEqual(await page.evaluate(() => window.v.hooks.oznaka), null);
     vw = await pogled();
@@ -204,8 +229,9 @@ test(
       await prst("touchEnd", pts.at(-1));
       await page.waitForTimeout(80);
       return page.evaluate(() => ({
-        shown: window.v.shown.filter((p) => !p.type).length,
+        shown: window.v.shown.length,
         trace: !!window.v.trace,
+        izbrana: !!window.v.selected,
       }));
     };
     const TAP = [[2.2, 2.2 ** 2 - 4]];
@@ -222,19 +248,33 @@ test(
       await page.evaluate(() => window.surovo(["y=x^(2) - 4"]));
       const prej = await dotik(pot);
       assert.ok(
-        prej.shown > 0 || prej.trace,
+        (prej.shown > 0 || prej.trace) && prej.izbrana,
         `kontrola (${ime}): brez pospravljanja ostane označena točka`,
       );
-      await page.evaluate(
-        (iv) => window.narisi(["y=x^(2) - 4"], iv, "x^2-4<0"),
-        IV,
-      );
+      await page.evaluate((iv) => window.narisi(["y=x^(2) - 4"], iv), IV);
       assert.deepEqual(
         await dotik(pot),
-        { shown: 0, trace: false },
-        `${ime}: v skenerju po dvigu prsta ni označene točke`,
+        { shown: 0, trace: false, izbrana: false },
+        `${ime}: v skenerju po dvigu prsta ni označene točke ne izbrane krivulje`,
       );
     }
+    // z miško (računalnik) klik na krivuljo pusti napis s koordinatami kot v kalkulatorju
+    await page.evaluate((iv) => window.narisi(["y=x^(2) - 4"], iv), IV);
+    const [mx, my] = await page.evaluate(() => {
+      const r = window.v.canvas.getBoundingClientRect();
+      return [r.left + window.v.X(2.2), r.top + window.v.Y(2.2 ** 2 - 4)];
+    });
+    await page.mouse.click(mx, my);
+    await page.waitForTimeout(80);
+    assert.ok(
+      await page.evaluate(() => !!window.v.trace || window.v.shown.length > 0),
+      "miška: napis ostane",
+    );
+    // osamljena točka x² + 2x + 1 ≤ 0: ostane krožec na osi (prejšnja oznaka)
+    await page.evaluate(() =>
+      window.narisi(["y=x^(2) + 2x + 1"], { intervals: [{ point: -1 }] }),
+    );
+    assert.notEqual(await page.evaluate(() => window.v.hooks.oznaka), null);
     assert.deepEqual(errors, []);
   },
 );
