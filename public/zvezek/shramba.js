@@ -117,7 +117,11 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
   // drugega zavrnil kot spor.
   const veriga = new Map();
+  // Stran, ki se briše (čaka na strežnik): nov zapis počaka (sicer bi šel za brisanjem in dobil 404); če brisanje
+  // ne uspe (brez povezave), se shrani kot običajno. id strani → { zid, stran } ali null
+  const brisem = new Map();
   function shraniZdaj(zid, stran) {
+    if (brisem.has(stran.id)) return (brisem.set(stran.id, { zid, stran }), Promise.resolve());
     zive.set(stran.id, { stran, zid });
     const c = cakajo.get(stran.id);
     if (c) clearTimeout(c.casovnik);
@@ -175,6 +179,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     }
   }
   function shraniKasneje(zid, stran) {
+    if (brisem.has(stran.id)) return void brisem.set(stran.id, { zid, stran });
     zive.set(stran.id, { stran, zid });
     zavrnjene.delete(stran.id); // nova vsebina: nov poskus
     const c = cakajo.get(stran.id);
@@ -253,8 +258,18 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       if (c) await shraniZdaj(c.zid, c.stran).catch(() => {});
       await veriga.get(sid)?.catch(() => {});
       // kopija na napravi in vrsta se pozabita šele, ko strežnik stran sprejme v koš (brez povezave ostaneta)
-      const r = await klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
-      clearTimeout(cakajo.get(sid)?.casovnik); // zapis, začet med čakanjem
+      brisem.set(sid, null);
+      let r;
+      try {
+        r = await klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+      } catch (e) {
+        const med = brisem.get(sid);
+        brisem.delete(sid);
+        if (med) shraniKasneje(med.zid, med.stran); // zapis med neuspelim brisanjem se shrani
+        throw e;
+      }
+      brisem.delete(sid);
+      clearTimeout(cakajo.get(sid)?.casovnik);
       cakajo.delete(sid);
       caka.delete(sid);
       zavrnjene.delete(sid);

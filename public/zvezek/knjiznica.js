@@ -6,7 +6,8 @@ import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
-const datumUra = (s) => dateText(kdaj(s), currentLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/ /g, "\u00a0");
+// datum in ura se lahko prelomita (ozek telefon), le dan in mesec ostaneta skupaj
+const datumUra = (s) => dateText(kdaj(s), currentLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/(\d\.?) (\p{L})/u, "$1\u00a0$2");
 const datum = (s) => dateText(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"), currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
@@ -199,7 +200,8 @@ export async function prikaziKos(ctx) {
     const b = e.target.closest("button");
     if (b?.hasAttribute("data-zv-kos-znova")) {
       seznam.setAttribute("aria-busy", "true");
-      return nalozi();
+      await nalozi();
+      return (seznam.querySelector("[data-zv-vrni], [data-zv-kos-znova]") || box.querySelector("h1"))?.focus({ preventScroll: true });
     }
     const li = b?.closest("li");
     if (!li) return;
@@ -228,9 +230,10 @@ export async function prikaziKos(ctx) {
       fokusPo(i);
     } catch (err) {
       // že vrnjeno ali izbrisano na drugi napravi: seznam znova
+      // že vrnjeno ali izbrisano drugje: seznam je po osvežitvi pravilen, obvestilo o napaki ni potrebno
       if (err.status === 404) {
         await nalozi();
-        fokusPo(i);
+        return fokusPo(i);
       }
       napaka(err);
     }

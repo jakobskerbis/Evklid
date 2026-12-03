@@ -1595,6 +1595,11 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
       assert.equal(vKosu.strani[0].vsebina.poteze.length, 1, "zapis je v košu");
       assert.ok(await vrsticaStrani.locator("canvas").evaluate((cv) => cv.width > 0 && cv.height > cv.width));
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/31-kos.png` });
+      // ozek telefon: vrstice brez vodoravnega drsenja, »Izbriši za vedno« viden
+      await p.setViewportSize({ width: 320, height: 700 });
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll(".zv-kos .zv-zvezek")].every((li) => li.getBoundingClientRect().right <= innerWidth + 0.5 && li.scrollWidth <= li.clientWidth + 1)));
+      assert.ok(await p.evaluate(() => document.querySelector(".zv-kos [data-zv-za-vedno]").getBoundingClientRect().right <= innerWidth));
+      await p.setViewportSize({ width: 820, height: 1180 });
       // vrni stran: spet v zvezku na svojem mestu z zapisom
       await vrsticaStrani.locator("[data-zv-vrni]").click();
       await p.locator("#toast", { hasText: "Algebra" }).waitFor();
