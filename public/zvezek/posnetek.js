@@ -14,7 +14,8 @@ const MAX_KORAK_MS = 100; // ena slika premakne posnetek največ toliko (zavihek
 
 const dolzina = (pts) => {
   let l = 0;
-  for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  for (let i = 1; i < pts.length; i++)
+    l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   return l;
 };
 // Začetni del lomljenke do deleža f njene dolžine (ravna črta in lik se rišeta postopno, ne naenkrat).
@@ -48,18 +49,24 @@ export function casovnica(poteze) {
   });
   return { deli, skupaj: deli.length ? t - PREMOR_MS : 0 };
 }
-export const privzetaHitrost = (skupaj) => HITROSTI.find((h) => skupaj / h <= CILJ_MS) ?? HITROSTI[HITROSTI.length - 1];
+export const privzetaHitrost = (skupaj) =>
+  HITROSTI.find((h) => skupaj / h <= CILJ_MS) ?? HITROSTI[HITROSTI.length - 1];
 // Stanje ob času t: koliko potez je cele, koliko točk ima naslednja in kolikšen delež nje je narisan.
 export function stanjeOb(cas, t) {
   let cele = 0;
-  while (cele < cas.deli.length && t >= cas.deli[cele].od + cas.deli[cele].d) cele++;
+  while (cele < cas.deli.length && t >= cas.deli[cele].od + cas.deli[cele].d)
+    cele++;
   const del = cas.deli[cele];
   const tock = del && t > del.od ? Math.ceil((t - del.od) / TOCKA_MS) : 0;
   return { cele, tock, f: tock ? (t - del.od) / del.d : 0 };
 }
 
 // Predvajalnik na platnu (širina v točkah CSS). Vrne { igraj, ustavi, znova, hitrost, unici }; obStanju(igra, konec).
-export function ustvariPredvajalnik(platno, stran, { sirina, obStanju = () => {} }) {
+export function ustvariPredvajalnik(
+  platno,
+  stran,
+  { sirina, obStanju = () => {} },
+) {
   const dpr = Math.min(2, devicePixelRatio || 1);
   const k = sirina / W;
   platno.style.width = `${sirina}px`;
@@ -91,7 +98,8 @@ export function ustvariPredvajalnik(platno, stran, { sirina, obStanju = () => {}
     x.clip();
   };
   const pobrisi = () => {
-    for (const p of Object.values(plasti)) p.getContext("2d").clearRect(0, 0, p.width, p.height);
+    for (const p of Object.values(plasti))
+      p.getContext("2d").clearRect(0, 0, p.width, p.height);
     narisane = 0;
   };
   const izrisi = () => {
@@ -106,7 +114,14 @@ export function ustvariPredvajalnik(platno, stran, { sirina, obStanju = () => {}
       x.restore();
     }
     const s = stran.poteze[cele];
-    const delna = s && tock > 0 ? { ...s, pts: s.r ? delPoti(s.pts, f) : s.pts.slice(0, tock), _pot: undefined } : null; // brez shranjene poti cele
+    const delna =
+      s && tock > 0
+        ? {
+            ...s,
+            pts: s.r ? delPoti(s.pts, f) : s.pts.slice(0, tock),
+            _pot: undefined,
+          }
+        : null; // brez shranjene poti cele
     c.save();
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
     risiPapir(c, stran.predloga, lw);
@@ -124,7 +139,10 @@ export function ustvariPredvajalnik(platno, stran, { sirina, obStanju = () => {}
     c.restore();
   };
   const korak = (zdaj) => {
-    t = Math.min(cas.skupaj, t + Math.min(MAX_KORAK_MS, Math.max(0, zdaj - prej)) * hitrost);
+    t = Math.min(
+      cas.skupaj,
+      t + Math.min(MAX_KORAK_MS, Math.max(0, zdaj - prej)) * hitrost,
+    );
     prej = zdaj;
     izrisi();
     if (t >= cas.skupaj) {
