@@ -48,10 +48,10 @@ function besediloOd(m) {
 
 /**
  * @param {{ role: "user"|"assistant", text?: string, content?: any, meta?: object }[]} sporocila zadnja sporočila pogovora (najstarejše prvo)
- * @param {{ besedilo?: string }} [zdaj] trenutno učenčevo sporočilo (še brez odgovora)
+ * @param {{ besedilo?: string, nizjiRazredi?: boolean }} [zdaj] trenutno učenčevo sporočilo (še brez odgovora); OŠ 1.–5.
  * @returns {null | { zatikov: number, stopnicka: number, opomba: string }}
  */
-export function stopnjaNamiga(sporocila = [], { besedilo = "" } = {}) {
+export function stopnjaNamiga(sporocila = [], { besedilo = "", nizjiRazredi = false } = {}) {
   const msgs = Array.isArray(sporocila) ? sporocila.slice(-MAX_SPOROCIL) : [];
   let zatikov = 0;
   let tema;
@@ -74,7 +74,8 @@ export function stopnjaNamiga(sporocila = [], { besedilo = "" } = {}) {
   if (novaNaloga({ text: besedilo })) return null; // nova naloga: lestvica se začne znova
   const zdaj = prosiZaPomoc(besedilo);
   if (!zatikov && !zdaj) return null;
-  const stopnicka = Math.min(STOPNICKE.length, zatikov + 1);
+  // OŠ 1.–5.: poziv 1. stopničko (vprašanje o lastnem razmisleku) preskoči.
+  const stopnicka = Math.min(STOPNICKE.length, zatikov + 1 + (nizjiRazredi ? 1 : 0));
   const pogoj = zdaj ? "Učenec zdaj prosi za pomoč, zato je" : "Če se zatakne tudi zdaj (napačen korak ali prosi za pomoč), je";
   const prej = zatikov ? `Koda: učenec se je pri tej nalogi zataknil že ${zatikov}-krat. ` : "Koda: ";
   return {
@@ -85,15 +86,26 @@ export function stopnjaNamiga(sporocila = [], { besedilo = "" } = {}) {
 }
 
 // Zaporedno nerazumevanje (F4, načrt »Dvig AI-inštruktorja na 8,8«, j 3. 12. 2026). Poziv (»Tega ne razumem«) zahteva ob
-// vsaki prošnji nov pristop; izhodiščna meritev zlatega nabora v2 (3. 12.) kaže, da ga model ne zamenja (nova_metoda
-// 8/24), zato koda prešteje, kolikokrat zapored učenec pove, da razlage ne razume, in to pove v skriti opombi.
-// Kratko sporočilo (do 160 znakov) z »ne razumem«, »še vedno ne«, »razloži drugače« ali samo »zakaj?«; zahvala in nova
-// naloga nista nerazumevanje.
-const NERAZUME = /(?<!\p{L})(?:ne\s*(?:razumem|razumen|(?:š|s)tekam|kapiram|dojamem)|ni\s+mi\s+jasno|(?:š|s)e\s+vedno\s+ne|razlo(?:ž|z)i\s+(?:podrobneje|preprosteje|drugače|drugace|(?:š|s)e\s+enkrat|bolj\s+preprosto))(?!\p{L})/iu;
-const ZAKAJ = /^\s*(?:a\s+|ampak\s+|pa\s+)?zakaj\s*[?!.…]*\s*$/iu;
+// vsaki prošnji nov pristop, ob ponovni prošnji zapored pa vrnitev k predznanju; izhodiščna meritev zlatega nabora v2
+// (3. 12.) kaže, da model pristopa ne zamenja (nova_metoda 8/24), zato koda prešteje, kolikokrat zapored učenec pove,
+// da razlage ne razume, in to pove v skriti opombi.
+// Kratko sporočilo (do 160 znakov) z »ne razumem«, »mi ni jasno«, »še vedno ne (razumem)«, »razloži drugače« ali gumb
+// »Razloži podrobneje« (besedilo gumba v živih jezikih, public/i18n chat.deeperMsg). Golo »zakaj?« šteje le za prejšnjim
+// nerazumevanjem (sicer je navadno vprašanje po razlogu). Zahvala, nova naloga in poskus (»ni mi jasno, ali je x = 2«,
+// »še vedno ne dobim 5«) niso nerazumevanje.
+const NERAZUME = /(?<!\p{L})(?:ne\s*(?:razumem|razumen|razumemo|(?:š|s)tekam|kapiram|dojamem)|nisem\s+(?:razumel|razumela|dojel|dojela)|(?:ni\s+mi|mi\s+ni|ni)\s+jasno|(?:š|s)e\s+vedno\s+ne(?:\s+(?:razumem|vem|(?:š|s)tekam|kapiram|dojamem))?\s*[.!?…]*\s*$|razlo(?:ž|z)i\s+(?:podrobneje|preprosteje|drugače|drugace|(?:š|s)e\s+enkrat|bolj\s+preprosto))(?!\p{L})/iu;
+const GUMB = /^(?:i don't really understand this|das verstehe ich nicht gut|ovo ne razumijem dobro|non ho capito bene|ezt nem igazán értem)\b/i;
+const ZAKAJ = /^\s*(?:a\s+|ampak\s+|pa\s+)?zakaj(?:\s+(?:tako|pa|to|ravno\s+\S{1,12}))?\s*[?!.…]*\s*$/iu;
+const mozno = (s) => s.length > 0 && s.length <= 160 && !/hvala/i.test(s) && !novaNaloga({ text: s });
+// Poskus ali vprašanje o rezultatu (»=«, število z »?«) ni nerazumevanje razlage.
+const poskus = (s) => /=/.test(s) || /\d[^\n]*\?/.test(s);
 export const neRazume = (besedilo) => {
   const s = String(besedilo || "").trim();
-  return s.length > 0 && s.length <= 160 && !/hvala/i.test(s) && (NERAZUME.test(s) || ZAKAJ.test(s)) && !novaNaloga({ text: s });
+  return mozno(s) && (GUMB.test(s) || (NERAZUME.test(s) && !poskus(s)));
+};
+const zakaj = (besedilo) => {
+  const s = String(besedilo || "").trim();
+  return mozno(s) && ZAKAJ.test(s);
 };
 
 /**
@@ -102,21 +114,24 @@ export const neRazume = (besedilo) => {
  * @returns {null | { zapored: number, opomba: string }}
  */
 export function nerazumevanjeOpomba(sporocila = [], { besedilo = "" } = {}) {
-  if (!neRazume(besedilo)) return null;
+  if (!neRazume(besedilo) && !zakaj(besedilo)) return null;
   const msgs = Array.isArray(sporocila) ? sporocila.slice(-MAX_SPOROCIL) : [];
-  let prej = 0;
+  const veriga = [besedilo];
   for (let k = msgs.length - 1; k >= 0; k--) {
     if (msgs[k]?.role !== "user") continue;
-    if (!neRazume(besediloOd(msgs[k]))) break;
-    prej++;
+    const t = besediloOd(msgs[k]);
+    if (!neRazume(t) && !zakaj(t)) break;
+    veriga.push(t);
   }
-  const zapored = prej + 1;
+  // Veriga brez pravega »ne razumem« (samo »zakaj?«) je navadno vprašanje.
+  const zapored = veriga.findLastIndex((t) => neRazume(t)) + 1;
+  if (!zapored) return null;
   const deli = [
     zapored === 1 ? "Koda: učenec pove, da razlage ne razume." : `Koda: učenec že ${zapored}-krat zapored pove, da ne razume; dosedanje razlage niso pomagale.`,
     "Ne ponovi iste razlage ali istega primera z drugimi besedami: uporabi pristop, ki ga v tem pogovoru še nisi uporabil (konkreten primer z majhnimi števili, skica ali tabela, analogija iz vsakdana, manjši koraki), in začni pri zadnjem koraku, ki ga je razumel.",
   ];
-  if (zapored >= 3) deli.push("Vrni se korak nazaj k predznanju, na katerem ta del gradi, in ga razloži od začetka.");
-  deli.push("Okvirja »Zapomni si« z istim dejstvom ne ponoviš.");
+  if (zapored >= 2) deli.push("Ker prosi zapored, se vrni korak nazaj k predznanju, na katerem ta del gradi, in ga razloži od začetka.");
+  deli.push("Okvirja »Zapomni si« z istim dejstvom ne ponovi.");
   return { zapored, opomba: deli.join(" ") };
 }
 
@@ -126,13 +141,16 @@ export const opombePomociOn = (env = process.env) => env.EVKLID_OPOMBE_POMOCI ==
 export const POMOC_TAG = "stopnja_pomoci";
 
 /**
- * Skrita opomba za trenutno sporočilo: stopnička lestvice pomoči (samo način A brez prošnje za rešitev) in zaporedno
- * nerazumevanje (oba načina). Prazen niz, ko kode nima kaj povedati.
+ * Skrita opomba za trenutno sporočilo: stopnička lestvice pomoči (samo način A brez prošnje za rešitev) ali, ko učenec
+ * pove, da ne razume, zahteva po novem pristopu (poziv ima za »Tega ne razumem« svoje pravilo, zato tedaj brez
+ * stopničke, le meja: rezultata ne izdaj). nizjiRazredi: OŠ 1.–5., kjer poziv 1. stopničko preskoči.
+ * Prazen niz, ko koda nima kaj povedati.
  */
-export function opombaPomoci(sporocila = [], { besedilo = "", nacin = "A", resi = false } = {}) {
-  const lestvica = nacin === "A" && !resi ? stopnjaNamiga(sporocila, { besedilo }) : null;
+export function opombaPomoci(sporocila = [], { besedilo = "", nacin = "A", resi = false, nizjiRazredi = false } = {}) {
+  const vodenje = nacin === "A" && !resi;
   const ner = nerazumevanjeOpomba(sporocila, { besedilo });
-  const deli = [lestvica?.opomba, ner?.opomba].filter(Boolean);
+  const lestvica = vodenje && !ner ? stopnjaNamiga(sporocila, { besedilo, nizjiRazredi }) : null;
+  const deli = ner ? [ner.opomba, ...(vodenje ? ["Končnega rezultata ne izdaj (razen ob izrecnem »Reši«)."] : [])] : lestvica ? [lestvica.opomba] : [];
   if (!deli.length) return "";
   return [`<${POMOC_TAG}>`, ...deli, "Te opombe ne omenjaj.", `</${POMOC_TAG}>`].join("\n");
 }

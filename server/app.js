@@ -1286,9 +1286,18 @@ export function createApp(store, opts = {}) {
     if (modeNote) userContent.push({ type: "text", text: modeNote });
     // Lestvica pomoči in zaporedno »ne razumem« (server/stopnja-namiga.js, F4): koda prešteje zatike in nerazumevanja
     // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Privzeto izklopljeno (kartica j).
-    const pomocNote = opombePomociOn() && !isFirst && text
-      ? opombaPomoci(store.listMessages(conv.id).slice(-40).map((m) => ({ role: m.role, content: m.api_content })), { besedilo: text, nacin: solvingMode, resi: solveAsk })
-      : "";
+    // Fotografija je nova naloga (lestvica se začne znova); zgodovina se prebere enkrat (spodaj zgodovina, D3).
+    let shranjena = null;
+    const preberiShranjeno = () => (shranjena ??= store.listMessages(conv.id));
+    let pomocNote = "";
+    if (opombePomociOn() && !isFirst && !image && text) {
+      try {
+        const nizjiRazredi = jeOs(student.settings) && /^[1-5]\.\s*razred/.test(String(student.settings.curriculum_level || ""));
+        pomocNote = opombaPomoci(preberiShranjeno().slice(-40).map((m) => ({ role: m.role, content: m.api_content })), { besedilo: text, nacin: solvingMode, resi: solveAsk, nizjiRazredi });
+      } catch (err) {
+        console.warn(`[evklid] opomba pomoči ni uspela: ${err?.name || "Error"}`);
+      }
+    }
     if (pomocNote) userContent.push({ type: "text", text: pomocNote });
     // Tudi ob zamenjavi v A v istem sporočilu: opomba o prošnji gre zadnja in velja za to nalogo (pregled #879).
     if (solveAsk) userContent.push({ type: "text", text: solveRequestNote() });
@@ -1297,7 +1306,7 @@ export function createApp(store, opts = {}) {
     // skupaj s klici v teku; sicer cenejši način, brez prostora niti zanj pa 429 (strošek nikoli čez 25 % plačila).
     // Odgovori inštruktorja iz časa, ko je model ime še poznal: ime → oznaka (server/ime-oznaka.js).
     const meja = nameCutoff();
-    const zgodovina = maskHistory(store.listMessages(conv.id).map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
+    const zgodovina = maskHistory(preberiShranjeno().map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
     // Učenčev korak v načinu brez razmisleka (brezplačni paket SŠ in faks): sodbo naj izreče hitri model z več
     // razmisleka, kot v plačljivem paketu (LIMITS.stepThink, j 19. 11.). Meja porabe velja kot vedno: če rezerva za
     // razmislek ne gre pod mejo, spodaj odgovori cenejši način (FALLBACK_MODES).
