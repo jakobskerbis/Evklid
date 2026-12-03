@@ -1138,7 +1138,8 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
       return NaN;
     }
   };
-  const st = (v) => String(Math.round(v * 100) / 100 || 0);
+  // 2 decimalki, majhne vrednosti na 2 mestni števki (1/(x + 500) pri 0 ni »0«); ostanki zaokroževanja (tan π) so 0
+  const st = (v) => (Math.abs(v) >= 1e-9 && Math.abs(v) < 0.005 ? String(Number(v.toPrecision(2))) : String(Math.round(v * 100) / 100 || 0));
   const zPi = (x) => {
     const k = x / Math.PI;
     const d = [1, 2, 3, 4, 6].find((d) => Math.abs(k * d - Math.round(k * d)) < 1e-6);
@@ -1146,23 +1147,36 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
     const n = Math.round(k * d);
     return n === 0 ? "0" : `${n === 1 ? "" : n === -1 ? "-" : n}π${d > 1 ? "/" + d : ""}`;
   };
-  const zx = (x) => (P > 0 ? (rad ? zPi(x) : st(x) + "°") : st(x));
+  // kotne funkcije tudi brez periode (x sin x): x v stopinjah z °, v radianih v večkratnikih π
+  const kotne = P > 0 || /\b(sin|cos|tan|tg|cot|ctg|sec|csc)\b/.test(r.graf[0]);
+  const zx = (x) => (kotne ? (rad ? zPi(x) : st(x) + "°") : st(x));
   const tocka = (p) => `(${zx(p.x)}, ${st(p.y)})`;
   // obseg: pri periodičnih ena perioda (okno), sicer tudi daleč zunaj okna
   const [A, B] = P > 0 ? [a, b] : [Math.min(a, -OBSEG_LASTNOSTI), Math.max(b, OBSEG_LASTNOSTI)];
   const N = P > 0 ? 800 : 8000, h = (B - A) / N;
+  const xs = Array.from({ length: N + 1 }, (_, i) => A + i * h);
+  const ys = xs.map(f);
+  // podkoračitev (e^(−x²) je pri |x| > 27 točno 0): taki vzorci niso ničle; specialPoints jih ne vidi (sicer tisoče »ničel«)
+  const podkoracitev = ys.map((y, i) => y === 0 && ys[i - 1] === 0 && ys[i + 1] === 0);
+  const fnBrez = (x) => {
+    const i = Math.round((x - A) / h);
+    return podkoracitev[i] && Math.abs(A + i * h - x) < 1e-9 * h ? NaN : o.fn(x);
+  };
   let tocke = [];
   try {
     tocke = specialPoints(o.fn, a, b, 800).filter((p) => p.type !== "yint");
   } catch {}
-  if (P <= 0) {
+  // hitro nihajoče (sin x² na ±1000) brez iskanja zunaj okna: tisoče točk bi bilo počasnih in modelu nekoristnih
+  let nihanj = 0;
+  for (let i = 1; i <= N && nihanj <= 100; i++) if (Number.isFinite(ys[i]) && Number.isFinite(ys[i - 1]) && ys[i] < 0 !== ys[i - 1] < 0) nihanj++;
+  if (P <= 0 && nihanj <= 100) {
     try {
-      tocke = tocke.concat(specialPoints(o.fn, A, B, N).filter((p) => p.type !== "yint" && (p.x < a || p.x > b)));
+      tocke = tocke.concat(specialPoints(fnBrez, A, B, N).filter((p) => p.type !== "yint" && (p.x < a || p.x > b)));
     } catch {}
   }
-  const xs = Array.from({ length: N + 1 }, (_, i) => A + i * h);
-  const ys = xs.map(f);
   const def = (y) => !Number.isNaN(y);
+  // velika vrednost ali NaN tik ob polu (kalkulator pri tan x blizu π/2 vrne NaN)
+  const velika = (v) => !(Math.abs(v) <= 1e6);
   // rob definicijskega območja med sosednjima vzorcema: točka na definirani strani, zaokrožena, če je tam definirana
   const rob = (x0, x1) => {
     const d0 = def(f(x0));
@@ -1179,6 +1193,13 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
     const blizu = f(e), dlje = f(e + s * 1e-3 * (1 + Math.abs(e)));
     return { x: Math.abs(er - e) < 1e-6 ? er : e, vkljucen: false, asimptota: Math.abs(blizu) > 20 && Math.abs(blizu) > 3 * Math.abs(dlje), nicla: false };
   };
+  // pol: |f| proti točki hitro raste (1/x², ln|x|), ne le velika vrednost (−x² + 1000)
+  const jePol = (m) => {
+    const v = f(m), d = 1e-3 * (1 + Math.abs(m));
+    if (!def(v) || !Number.isFinite(v)) return true;
+    const ob = Math.max(Math.abs(f(m - d)), Math.abs(f(m + d)));
+    return Math.abs(v) > 20 && (Math.abs(v) > 3 * ob || !(ob <= 1e6));
+  };
   const asimptote = [];
   const dodajAsimptoto = (x) => {
     if (!asimptote.some((q) => Math.abs(q - x) < h)) asimptote.push(x);
@@ -1188,6 +1209,7 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
   };
   const deli = [];
   let zacetek = null;
+  let iskanjPolov = 0; // hitro nihajoče funkcije (sin x² na ±1000) imajo tisoče vrhov: največ 40 iskanj
   for (let i = 0; i <= N; i++) {
     const y = ys[i];
     if (def(y) && zacetek === null) zacetek = i === 0 ? { x: -Infinity } : rob(xs[i - 1], xs[i]);
@@ -1204,7 +1226,30 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
         if (f(m) < 0 === y < 0) x0 = m;
         else x1 = m;
       }
-      if (Math.abs(f((x0 + x1) / 2)) > 1e6) dodajAsimptoto((x0 + x1) / 2);
+      if (velika(f((x0 + x1) / 2))) dodajAsimptoto((x0 + x1) / 2);
+    }
+    if (i > 0 && i < N && [ys[i - 1], y, ys[i + 1]].every(Number.isFinite)) {
+      const [l, m, d] = [Math.abs(ys[i - 1]), Math.abs(y), Math.abs(ys[i + 1])];
+      // pol sode stopnje med vzorci (1/(x − 2,1)², ln|x − 2,1|): oster vrh |f|, poiščemo ga z zlatim rezom
+      if (m > l && m > d && m > 1 && m > 1.5 * Math.min(l, d) && iskanjPolov++ < 40) {
+        let x0 = xs[i - 1], x1 = xs[i + 1];
+        const g = (x) => {
+          const v = Math.abs(f(x));
+          return Number.isNaN(v) ? Infinity : v;
+        };
+        for (let k = 0; k < 80; k++) {
+          const c = x1 - 0.618 * (x1 - x0), e = x0 + 0.618 * (x1 - x0);
+          if (g(c) >= g(e)) x1 = e;
+          else x0 = c;
+        }
+        if (jePol((x0 + x1) / 2)) dodajAsimptoto((x0 + x1) / 2);
+      }
+      // ničla, kjer je vzorec točno 0 (x⁶: specialPoints je ne najde), in teme, ko je okolica na isti strani
+      if (y === 0 && (ys[i - 1] !== 0 || ys[i + 1] !== 0)) {
+        dodajNiclo(xs[i]);
+        const t = nihanj > 100 ? null : ys[i - 1] > 0 && ys[i + 1] > 0 ? "min" : ys[i - 1] < 0 && ys[i + 1] < 0 ? "max" : null;
+        if (t && !tocke.some((p) => p.type === t && Math.abs(p.x - xs[i]) < h)) tocke.push({ x: xs[i], y: 0, type: t });
+      }
     }
   }
   for (const [l, d] of deli)
@@ -1213,37 +1258,63 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
       if (m.asimptota) dodajAsimptoto(m.x);
       if (m.nicla) dodajNiclo(m.x);
     }
+  const obPolu = (x) => asimptote.some((q) => Math.abs(q - x) < Math.max(h, (b - a) / 200));
+  // ob polih specialPoints ekstremov ne vidi (razpon vrednosti je ogromen; 1/cos x ima minimum (0, 1)): poiščemo jih sami
+  if (asimptote.length && nihanj <= 100)
+    for (let i = 1; i < N; i++) {
+      const [l, m, d] = [ys[i - 1], ys[i], ys[i + 1]];
+      if (![l, m, d].every(Number.isFinite) || Math.abs(m) > 1e12 || obPolu(xs[i])) continue;
+      const t = m < l && m <= d ? "min" : m > l && m >= d ? "max" : null;
+      if (!t || tocke.some((p) => p.type === t && Math.abs(p.x - xs[i]) < 2 * h)) continue;
+      const z = t === "min" ? 1 : -1;
+      let x0 = xs[i - 1], x1 = xs[i + 1];
+      for (let k = 0; k < 80; k++) {
+        const c = x1 - 0.618 * (x1 - x0), e = x0 + 0.618 * (x1 - x0);
+        if (z * f(c) <= z * f(e)) x1 = e;
+        else x0 = c;
+      }
+      const x = Math.abs((x0 + x1) / 2) < 1e-9 ? 0 : (x0 + x1) / 2;
+      if (Number.isFinite(f(x))) tocke.push({ x, y: f(x), type: t });
+    }
+  // »ničle« iz podkoračitve niso ničle; ekstremi ob polih (tan x) in ogromne vrednosti niso ekstremi
+  tocke = tocke.filter((p) =>
+    p.type === "root" ? ![f(p.x - h), f(p.x + h)].filter(Number.isFinite).every((v) => Math.abs(v) < 1e-250) : !(Math.abs(p.y) > 1e12) && !obPolu(p.x),
+  );
   // najbližje oknu (sredini), urejene po x; več jih nakaže »…«
   const sredina = (a + b) / 2;
   const izpis = (arr, fmt) => {
     const izbrane = [...arr].sort((p, q) => Math.abs(p.x - sredina) - Math.abs(q.x - sredina)).slice(0, MAX_TOCK_LASTNOSTI);
     return izbrane.sort((p, q) => p.x - q.x).map(fmt).join(", ") + (arr.length > MAX_TOCK_LASTNOSTI ? ", …" : "");
   };
-  // »ničle« iz podkoračitve (e^x pri x < −745 je 0) niso ničle
-  tocke = tocke.filter((p) => p.type !== "root" || ![f(p.x - h), f(p.x + h)].filter(Number.isFinite).every((v) => Math.abs(v) < 1e-250));
   const vrsta = (t) => tocke.filter((p) => p.type === t);
-  const vrstice = [`funkcija: y = ${r.graf[0].replace(/^\s*y\s*=\s*/, "")}${P > 0 ? (rad ? " (x v radianih)" : " (x v stopinjah)") : ""}`];
-  if (P <= 0 && deli.length && !(deli.length === 1 && deli[0][0].x === -Infinity && deli[0][1].x === Infinity)) {
+  const vrstice = [`funkcija: y = ${r.graf[0].replace(/^\s*y\s*=\s*/, "")}${kotne ? (rad ? " (x v radianih)" : " (x v stopinjah)") : ""}`];
+  // definicijsko območje (pri največ 4 delih; x^x ima na negativni strani le posamezne točke)
+  if (P <= 0 && deli.length && deli.length <= 4 && !(deli.length === 1 && deli[0][0].x === -Infinity && deli[0][1].x === Infinity)) {
     const del = ([l, d]) => {
       const [lk, dk] = [Number.isFinite(l.x), Number.isFinite(d.x)];
       if (lk && !dk) return `x ${l.vkljucen ? "≥" : ">"} ${zx(l.x)}`;
       return lk || dk ? `${lk ? `${zx(l.x)} ${l.vkljucen ? "≤" : "<"} ` : ""}x ${d.vkljucen ? "≤" : "<"} ${zx(d.x)}` : "vse x";
     };
-    vrstice.push(`definirana za ${deli.slice(0, 4).map(del).join(" ali ")}${deli.length > 4 ? " ali …" : ""}`);
+    vrstice.push(`definirana za ${deli.map(del).join(" ali ")}`);
   }
   const nicle = vrsta("root");
   vrstice.push(nicle.length ? `ničle: ${izpis(nicle, (p) => `x = ${zx(p.x)}`)}` : `ničel na x od ${zx(A)} do ${zx(B)} ni`);
   const y0 = f(0);
-  vrstice.push(Number.isFinite(y0) ? `presečišče z osjo y: ${tocka({ x: 0, y: y0 })}` : "os y: graf je ne seka");
+  vrstice.push(Number.isFinite(y0) && !obPolu(0) ? `presečišče z osjo y: ${tocka({ x: 0, y: y0 })}` : "os y: graf je ne seka");
   for (const [t, ime] of [["min", "minimum"], ["max", "maksimum"]]) if (vrsta(t).length) vrstice.push(`${ime}: ${izpis(vrsta(t), tocka)}`);
   if (asimptote.length) vrstice.push(`navpična asimptota: ${izpis(asimptote.map((x) => ({ x })), (p) => `x = ${zx(p.x)}`)}`);
-  // vedenje na robovih okna: prvi in zadnji definirani vzorec v oknu
-  const vOknu = Array.from({ length: 401 }, (_, i) => a + ((b - a) * i) / 400).map((x) => ({ x, y: f(x) })).filter((p) => Number.isFinite(p.y));
+  // vedenje na robovih okna: prvi in zadnji definirani vzorec v oknu, ne tik ob polu ali robu območja
+  const vOknu = Array.from({ length: 401 }, (_, i) => a + ((b - a) * i) / 400)
+    .map((x) => ({ x, y: f(x) }))
+    .filter((p) => Number.isFinite(p.y) && !(Math.abs(p.y) > 1e12) && !obPolu(p.x) && def(f(p.x - (b - a) / 200)) && def(f(p.x + (b - a) / 200)));
   if (vOknu.length > 1) {
     const [l, d] = [vOknu[0], vOknu[vOknu.length - 1]];
     vrstice.push(`levo (x = ${zx(l.x)}) y = ${st(l.y)}, desno (x = ${zx(d.x)}) y = ${st(d.y)}`);
   }
-  return vrstice.join("\n").slice(0, 800);
+  // le cele vrstice (strežnik sprejme le znane začetke)
+  let besedilo = vrstice[0];
+  for (const v of vrstice.slice(1)) if (besedilo.length + 1 + v.length <= 800) besedilo += "\n" + v;
+  return besedilo.slice(0, 800);
 }
 
 // Vrednost v celici: točna do 4 decimalk (2⁻³ = 0,125), sicer na 2 decimalki (√2 → 1,41), majhna na 2 mestni števki

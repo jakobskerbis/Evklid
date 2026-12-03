@@ -594,5 +594,27 @@ test("lastnosti grafa za preveri skico: robovi območja, asimptote, točke zunaj
   s = await L("y=sin(x)", { rad: true });
   assert.match(s, /\(x v radianih\)/);
   assert.match(s, /maksimum: \(-3π\/2, 1\), \(π\/2, 1\)/);
+  // tan v radianih: asimptoti pri ±π/2, brez lažnih ekstremov ob polih; pola sode stopnje med vzorci
+  s = await L("y=tan(x)", { rad: true });
+  assert.match(s, /navpična asimptota: x = -π\/2, x = π\/2/);
+  assert.doesNotMatch(s, /minimum|maksimum|e\+|e-/);
+  s = await L("y=1/cos(x)", { rad: true });
+  assert.doesNotMatch(s, /e\+/);
+  assert.match(s, /minimum: .*\(0, 1\)/);
+  assert.match(await L("y=1/(x-2.1)^2"), /navpična asimptota: x = 2.1/);
+  assert.match(await L("y=ln(abs(x-2.1))"), /navpična asimptota: x = 2.1/);
+  assert.doesNotMatch(await L("y=1/(x^2+1)"), /asimptota/);
+  assert.doesNotMatch(await L("y=-x^2+1000"), /asimptota/);
+  // ploska ničla (x⁶) in teme
+  s = await L("y=x^6");
+  assert.match(s, /ničle: x = 0\n/);
+  assert.match(s, /minimum: \(0, 0\)/);
+  // e^(−x²): podkoračitev ni ničla, hitro (prej tisoče »ničel«)
+  const t0 = Date.now();
+  assert.match(await L("y=e^(-x^2/2)"), /ničel na x od -1000 do 1000 ni\n.*\nmaksimum: \(0, 1\)/);
+  assert.ok(Date.now() - t0 < 300);
+  // kotne brez periode v stopinjah z °; majhne vrednosti niso 0
+  assert.match(await L("y=x*sin(x)"), /ničle: .*x = 180°/);
+  assert.match(await L("y=1/(x+500.1)"), /presečišče z osjo y: \(0, 0.002\)/);
   assert.equal(await lastnostiGrafa("y=a*x^2"), null); // parameter: ni enega pravega grafa
 });
