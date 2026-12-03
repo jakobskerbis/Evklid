@@ -132,7 +132,7 @@
   "zv.task.less": "Egy ponttal kevesebb",
   "zv.task.more": "Egy ponttal több",
   "zv.task.scoringBtn": "Javítókulcs",
-  "zv.task.hideScoring": "Javítókulcs elrejtése",
   "zv.task.sum": "{got} / {max} p.",
-  "zv.task.missing": "Ezt a feladatot most nem lehet betölteni. Ellenőrizd a kapcsolatot."
+  "zv.task.missing": "Ezt a feladatot most nem lehet betölteni. Ellenőrizd a kapcsolatot.",
+  "zv.task.loading": "Feladat betöltése …"
 }

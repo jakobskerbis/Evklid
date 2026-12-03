@@ -334,7 +334,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
         const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
         // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
-        const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" ? Math.max(p.h, el?.offsetHeight || 0) : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
+        const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
         const top = oy(i) + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
@@ -551,9 +551,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     a.zadnjaRadirka = [x, y];
     for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
       const p = st.predmeti[k];
-      // graf, tabela (ideja 8) in naloga (ideja 12) se zbrišejo šele, ko radirka po njih podrgne (ne ob brisanju
-      // zapisa ob njih)
-      const drgni = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga";
+      // naloga (ideja 12) čez celo širino strani: radirka je ne zbriše (odstrani se z brisanjem strani)
+      if (p.vrsta === "naloga") continue;
+      // graf in tabela (ideja 8) se zbrišeta šele, ko radirka po njima podrgne (ne ob brisanju zapisa ob njima)
+      const drgni = p.vrsta === "graf" || p.vrsta === "tabela";
       if (!vPredmetu(p, x, y, drgni ? 0 : r, { tesno: true })) continue;
       if (drgni) {
         if (a.zbrisane.length) continue;

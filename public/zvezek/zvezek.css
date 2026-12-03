@@ -307,15 +307,15 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-k-kot[hidden] { display: none; }
 /* Naloga na strani (ideja 12): natisnjena naloga na vrhu strani (stran ostane bela tudi v temnem načinu), gumbi
    točkovnika so dosegljivi prstu in pisalu; odprt točkovnik prekrije stran pod nalogo. */
-.zv-predmet[data-vrsta="naloga"] { z-index: 1; white-space: normal; overflow-wrap: anywhere; color: #1E293B; font: 400 15px/1.45 var(--font); }
+.zv-predmet[data-vrsta="naloga"] { z-index: 1; overflow: hidden; white-space: normal; overflow-wrap: anywhere; color: #1E293B; font: 400 15px/1.45 var(--font); }
 .zv-predmet[data-vrsta="naloga"] .katex { font-size: 1.08em; }
 .zv-n-glava { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1.5px solid #CBD5E1; }
 .zv-n-naslov { font-weight: 700; font-size: 17px; }
 .zv-n-vir { flex: 1 1 200px; color: #64748B; font-size: 12px; }
 .zv-n-vsota { font-weight: 700; color: #1E40AF; }
-.zv-n-gumb, .zv-n-stej .zv-gumb { pointer-events: auto; }
+.zv-n-gumb { pointer-events: auto; }
+.zv-n-vsebina { transform-origin: 0 0; }
 .zv-n-gumb { min-height: 36px; padding: 4px 14px; border: 1.5px solid #1E40AF; border-radius: 999px; background: #fff; color: #1E40AF; font: 600 14px var(--font); cursor: pointer; }
-.zv-n-gumb[aria-expanded="true"] { background: #1E40AF; color: #fff; }
 .zv-n-uvod { margin-bottom: 6px; }
 .zv-n-uvod p, .zv-n-besedilo p { margin: 0 0 4px; }
 .zv-n-slika { margin: 6px 0; }
@@ -325,11 +325,18 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-n-no { font-weight: 700; }
 .zv-n-pts { color: #64748B; font-size: 13px; white-space: nowrap; }
 .zv-n-izbire { margin: 4px 0 0; padding-inline-start: 24px; }
-.zv-n-tockovnik { grid-column: 2 / -1; padding: 8px 10px; border-radius: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; }
-.zv-n-tockovnik p, .zv-n-tockovanje { margin: 0 0 6px; }
+/* točkovnik v okencu: širše okence, odgovor po delih, gumba − + v velikosti prsta */
+.zv-okence.zv-okence-tockovnik { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.zv-n-tvsota { font-weight: 700; color: var(--accent); }
+.zv-n-tdeli { display: grid; gap: 10px; }
+.zv-n-tdel { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.zv-n-tdel h3 { margin: 0 0 6px; font-size: 1rem; }
+.zv-n-tdel .zv-n-slika svg { max-height: 240px; }
+.zv-n-odg, .zv-n-tockovanje { margin: 0 0 8px; }
+.zv-n-odg p, .zv-n-tockovanje p { margin: 0 0 4px; }
 .zv-n-stej { display: flex; align-items: center; gap: 6px; }
-.zv-n-stej .zv-gumb { width: 40px; height: 40px; border: 1.5px solid #1E40AF; border-radius: 999px; color: #1E40AF; font-size: 20px; background: #fff; }
+.zv-n-stej .zv-gumb { width: 44px; height: 44px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 20px; background: var(--surface); }
 .zv-n-stej .zv-gumb:disabled { opacity: 0.35; }
 .zv-n-tocke { min-width: 4.5em; text-align: center; font-weight: 700; }
 .zv-n-sporocilo { margin: 0; padding: 8px 10px; color: #64748B; border: 1px dashed #CBD5E1; border-radius: 8px; background: #fff; }
-.zv-predmet[data-vrsta="naloga"]:has(.zv-n-tockovnik) { background: #fff; box-shadow: 0 0 0 8px #fff; }
+.zv-n-tdel .zv-n-slika { padding: 4px; border-radius: 6px; background: #fff; }

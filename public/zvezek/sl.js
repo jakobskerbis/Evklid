@@ -134,7 +134,7 @@ export default {
   "zv.task.less": "Točka manj",
   "zv.task.more": "Točka več",
   "zv.task.scoringBtn": "Točkovnik",
-  "zv.task.hideScoring": "Skrij točkovnik",
+  "zv.task.loading": "Nalagam nalogo …",
   "zv.task.sum": "{got} od {max} t.",
   "zv.task.missing": "Te naloge zdaj ni mogoče naložiti. Preveri povezavo.",
 };

@@ -103,7 +103,9 @@ export function cistPredmet(p) {
   if (p.vrsta === "naloga") {
     const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
     if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H))) return null;
-    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(tocke ? { tocke } : {}) };
+    // m: velika naloga, pomanjšana na višino strani (odstotki)
+    if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}) };
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;

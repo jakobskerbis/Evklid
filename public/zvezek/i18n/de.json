@@ -132,7 +132,7 @@
   "zv.task.less": "Ein Punkt weniger",
   "zv.task.more": "Ein Punkt mehr",
   "zv.task.scoringBtn": "Bewertungsschlüssel",
-  "zv.task.hideScoring": "Bewertungsschlüssel ausblenden",
   "zv.task.sum": "{got} von {max} P.",
-  "zv.task.missing": "Diese Aufgabe kann gerade nicht geladen werden. Prüfe die Verbindung."
+  "zv.task.missing": "Diese Aufgabe kann gerade nicht geladen werden. Prüfe die Verbindung.",
+  "zv.task.loading": "Aufgabe wird geladen …"
 }

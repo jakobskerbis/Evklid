@@ -132,7 +132,7 @@
   "zv.task.less": "One point less",
   "zv.task.more": "One point more",
   "zv.task.scoringBtn": "Mark scheme",
-  "zv.task.hideScoring": "Hide mark scheme",
   "zv.task.sum": "{got} of {max} pts",
-  "zv.task.missing": "This task can't be loaded right now. Check your connection."
+  "zv.task.missing": "This task can't be loaded right now. Check your connection.",
+  "zv.task.loading": "Loading the task …"
 }

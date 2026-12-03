@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { cistPredmet, NALOGA_VNOS as VNOS_S, cistiTockeNaloge as tockeS } from "../server/zvezek.js";
 import { predmetIzZapisa, cistiTockeNaloge, zmoreIzbor } from "../public/zvezek/evklid.js";
-import { NALOGA_VNOS, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, deliNaloge } from "../public/zvezek/naloga.js";
+import { NALOGA_VNOS, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, htmlTockovnika, deliNaloge } from "../public/zvezek/naloga.js";
 
 const pole = readdirSync(new URL("../content/exam-papers/", import.meta.url))
   .filter((f) => f.endsWith(".json"))
@@ -17,7 +17,10 @@ test("naloga: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () 
   assert.deepEqual(cistPredmet(n), n);
   const t = { ...n, tocke: { a: 2, b: 0, "-": 1 } };
   assert.deepEqual(cistPredmet(t), t);
-  for (const p of [n, t]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // velika naloga: pomanjšana na višino strani (m v odstotkih)
+  const m = { ...n, h: 1080, m: 45 };
+  assert.deepEqual(cistPredmet(m), m);
+  for (const p of [n, t, m]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
   const slabi = [
     { ...n, vnos: "MA#1" },
     { ...n, vnos: "MATURA-MAT#" },
@@ -31,6 +34,9 @@ test("naloga: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () 
     { ...n, tocke: { a: 21 } },
     { ...n, tocke: { ab: 1 } },
     { ...n, tocke: [1] },
+    { ...n, m: 100 },
+    { ...n, m: 20 },
+    { ...n, m: 50.5 },
     { ...n, tocke: Object.fromEntries("abcdefghijklm".split("").map((k) => [k, 1])) },
   ];
   for (const p of slabi) {
@@ -56,7 +62,7 @@ test("naloga: vsaka naloga vsake Evklidove pole ima veljaven zapis, deli in toč
     }
 });
 
-test("naloga: vsota točk po točkovniku in izris (točkovnik le na zahtevo, samo branje brez gumbov ±)", () => {
+test("naloga: vsota točk po točkovniku, naloga na strani brez rešitev, točkovnik v okencu (samo branje brez gumbov ±)", () => {
   const tk = { pola: 1, section: "B", n: 2, intro: "Dana je $f$.", parts: [
     { id: "a", points: 2, format: "open", text: "Ničle", answer: "$x=1$", scoring: "1 t. za …" },
     { id: "b", points: 3, format: "choice", text: "Izberi", choices: ["A1", "B1"], answer: "B" },
@@ -68,14 +74,16 @@ test("naloga: vsota točk po točkovniku in izris (točkovnik le na zahtevo, sam
   const t = (k, v = {}) => `${k}(${Object.values(v).join("/")})`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const rich = (s) => `<span>${esc(s)}</span>`;
-  const zaprt = htmlNaloge({ id: "X" }, tk, { rich, esc, t, vir: "Matura <MAT>" });
-  assert.ok(zaprt.includes("data-n-tockovnik") && !zaprt.includes("zv-n-tockovnik") && !zaprt.includes("data-n-del"));
-  assert.ok(zaprt.includes("Matura &#60;MAT&#62;"), "oznaka pole je ubežana");
-  assert.ok(zaprt.includes('type="A"'), "izbirni odgovori");
-  const odprt = htmlNaloge({ id: "X" }, tk, { rich, esc, t, tocke: { a: 1 }, odprt: true });
-  assert.equal((odprt.match(/data-n-del=/g) || []).length, 4);
-  assert.ok(odprt.includes("1 / 2") && odprt.includes("– / 3"));
-  assert.ok(odprt.includes("zv.task.sum(1/5)"));
-  const branje = htmlNaloge({ id: "X" }, tk, { rich, esc, t, odprt: true, samoBranje: true });
-  assert.ok(branje.includes("zv-n-tockovnik") && !branje.includes("data-n-del"));
+  const naloga = htmlNaloge({ id: "X" }, tk, { rich, esc, t, vir: "Matura <MAT>", tocke: { a: 1 } });
+  assert.ok(naloga.includes("data-n-tockovnik") && !naloga.includes("data-n-del") && !naloga.includes("zv.task.answer"), "rešitve niso na strani");
+  assert.ok(naloga.includes("Matura &#60;MAT&#62;"), "oznaka pole je ubežana");
+  assert.ok(naloga.includes('type="A"'), "izbirni odgovori");
+  assert.ok(naloga.includes("zv.task.sum(1/5)"), "vsota v glavi");
+  const tock = htmlTockovnika(tk, { rich, esc, t, tocke: { a: 1 } });
+  assert.equal((tock.match(/data-n-del=/g) || []).length, 4);
+  assert.ok(tock.includes("1 / 2") && tock.includes("– / 3"));
+  assert.ok(tock.includes("zv.task.answer") && tock.includes("zv.task.scoring") && tock.includes("zv.task.sum(1/5)"));
+  assert.ok(tock.includes('data-n-stej="a"') && tock.includes('data-n-stej="b"'));
+  const branje = htmlTockovnika(tk, { rich, esc, t, samoBranje: true });
+  assert.ok(branje.includes("zv.task.answer") && !branje.includes("data-n-del"));
 });

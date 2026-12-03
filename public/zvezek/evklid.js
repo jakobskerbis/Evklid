@@ -49,7 +49,8 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "naloga") {
     const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
     if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120))) return null;
-    return { ...o, w: z1(p.w), h: z1(p.h), ...(tocke ? { tocke } : {}) };
+    if (!(p.m === undefined || (Number.isInteger(p.m) && p.m >= 30 && p.m <= 99))) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}) };
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;

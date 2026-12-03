@@ -132,7 +132,7 @@
   "zv.task.less": "Un punto in meno",
   "zv.task.more": "Un punto in più",
   "zv.task.scoringBtn": "Griglia di correzione",
-  "zv.task.hideScoring": "Nascondi griglia",
   "zv.task.sum": "{got} su {max} pt.",
-  "zv.task.missing": "Questo esercizio ora non si può caricare. Controlla la connessione."
+  "zv.task.missing": "Questo esercizio ora non si può caricare. Controlla la connessione.",
+  "zv.task.loading": "Caricamento dell'esercizio …"
 }

@@ -23,7 +23,7 @@ import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podp
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
-import { najdiNalogo, naloziPolo, htmlNaloge, kljucNaloge, kljucDela } from "./naloga.js";
+import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, stejDel, vsotaTock, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -124,6 +124,7 @@ const vejica = () => {
 const izrisiTex = (tex) => izrisi(tex, { vejica: false });
 // Besedilo nalog (Markdown s formulami, kot v pregledovalniku pole public/our-paper.js); knjižnice: naloziKnjiznice.
 const { renderRich } = createRenderer();
+const bogato = (md) => renderRich(String(md ?? ""));
 // Katalog pol (/api/exam-papers): oznaka pole in seznam Evklidovih pol (ours) za izbiro naloge.
 let katalog = null;
 const naloziKatalog = () =>
@@ -294,11 +295,11 @@ async function odpriZvezek(zid) {
     }
     return el;
   }
-  // Naloga na strani (ideja 12, j 3. 12. 2026): besedilo naloge, gumb »Točkovnik« (odgovor, točkovanje, štetje točk).
-  // Odprt točkovnik je stanje te naprave (dokler je zvezek odprt); točke so v predmetu (en korak zgodovine).
-  const odprtiTockovniki = new Set();
+  // Naloga na strani (ideja 12, j 3. 12. 2026): besedilo naloge in gumb »Točkovnik«, ki odpre okence z odgovori,
+  // točkovanjem in štetjem točk (točke so v predmetu, vsak − ali + je en korak zgodovine).
   async function izrisiNalogo(el, p) {
-    el.innerHTML = `<p class="zv-n-sporocilo">${esc(t("zv.loading"))}</p>`;
+    el.style.height = `${p.h}px`;
+    el.innerHTML = `<p class="zv-n-sporocilo">${esc(t("zv.task.loading"))}</p>`;
     let r, papers;
     try {
       [r, papers] = await Promise.all([najdiNalogo(p.vnos), naloziKatalog().catch(() => null), katex]);
@@ -311,13 +312,8 @@ async function odpriZvezek(zid) {
       return;
     }
     const { paper, tk } = r;
-    const narisi = () => {
-      el.innerHTML = htmlNaloge(paper, tk, { rich: (md) => renderRich(String(md ?? "")), esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, odprt: odprtiTockovniki.has(p.vnos), samoBranje });
-      el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
-    };
-    narisi();
-    if (el.dataset.gumbi) return;
-    el.dataset.gumbi = "1";
+    el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {} }));
+    el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
     // dotik gumba ne začne poteze na strani; dlan ob pisalu (iPad) pa ga ne pritisne (kot drsnik na grafu)
     for (const d of ["pointerdown", "touchstart"])
       el.addEventListener(
@@ -330,22 +326,40 @@ async function odpriZvezek(zid) {
         { passive: false },
       );
     el.addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b || b.disabled) return;
-      if (b.hasAttribute("data-n-tockovnik")) {
-        if (odprtiTockovniki.has(p.vnos)) odprtiTockovniki.delete(p.vnos);
-        else odprtiTockovniki.add(p.vnos);
-        narisi();
-        el.querySelector("[data-n-tockovnik]")?.focus();
-        return;
-      }
-      if (b.dataset.nDel === undefined || samoBranje) return;
-      const k = b.dataset.nDel;
-      const del = tk.parts.find((x) => kljucDela(x) === k);
-      if (!del) return;
-      const v = Math.max(0, Math.min(del.points, (p.tocke?.[k] ?? 0) + Number(b.dataset.nD)));
-      if (v === p.tocke?.[k]) return;
-      pogon.zamenjajPredmet(p, { ...p, id: noviId(), tocke: { ...(p.tocke || {}), [k]: v } });
+      if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
+    });
+  }
+  // Velika naloga (ideja 12): pomanjšana na višino strani (m = merilo v odstotkih, izračunano ob lepljenju).
+  const vMerilu = (p, html) => (p.m ? `<div class="zv-n-vsebina" style="width:${((p.w * 100) / p.m).toFixed(1)}px;transform:scale(${p.m / 100})">${html}</div>` : html);
+  async function odpriTockovnik(p, tk) {
+    let zdaj = p; // predmet po zadnji spremembi točk (zamenjajPredmet ustvari novega)
+    const html = htmlTockovnika(tk, { rich: bogato, esc, t, tocke: p.tocke || {}, samoBranje });
+    await okence(html, {
+      t,
+      esc,
+      potrdi: t("zv.close"),
+      brezPreklica: true,
+      razred: "zv-okence-tockovnik",
+      ob: (d) =>
+        d.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-n-d]");
+          if (!b || b.disabled || samoBranje) return;
+          const k = b.dataset.nDel;
+          const del = tk.parts.find((x) => kljucDela(x) === k);
+          if (!del) return;
+          const v = Math.max(0, Math.min(del.points, (zdaj.tocke?.[k] ?? 0) + Number(b.dataset.nD)));
+          if (v === zdaj.tocke?.[k]) return;
+          const novo = { ...zdaj, id: noviId(), tocke: { ...(zdaj.tocke || {}), [k]: v } };
+          pogon.zamenjajPredmet(zdaj, novo);
+          zdaj = novo;
+          // samo vrstica tega dela (fokus ostane na gumbu; na skrajni meji gre na drugi gumb)
+          const vrsta = d.querySelector(`[data-n-stej="${CSS.escape(k)}"]`);
+          vrsta.innerHTML = stejDel(del, v, { esc, t });
+          const isti = vrsta.querySelector(`[data-n-d="${b.dataset.nD}"]`);
+          (isti.disabled ? vrsta.querySelector("button:not(:disabled)") : isti)?.focus();
+          const s = vsotaTock(tk, zdaj.tocke);
+          d.querySelector(".zv-n-tvsota").textContent = t("zv.task.sum", { got: s.got, max: s.max });
+        }),
     });
   }
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
@@ -358,10 +372,12 @@ async function odpriZvezek(zid) {
     }
     if (!papers.length) return D.toast(t("zv.task.none"));
     papers.sort((a, b) => imePredmeta(a.subject).localeCompare(imePredmeta(b.subject)) || String(a.exam).localeCompare(String(b.exam)) || b.year - a.year);
-    const moznosti = papers.map((e) => `<option value="${esc(e.id)}">${esc(paperLabel(e, imePredmeta))}</option>`).join("");
+    // leto in rok na začetku: na telefonu izbira odreže konec oznake (vse pole matematike bi bile enake)
+    const kratkaOznaka = (e) => `${e.year}, ${t(`pp.term.${e.term}`)}${e.session ? ` ${e.session}` : ""} · ${paperLabel(e, imePredmeta).split(", ")[0]}`;
+    const moznosti = papers.map((e) => `<option value="${esc(e.id)}">${esc(kratkaOznaka(e))}</option>`).join("");
     const html = `<h2>${esc(t("zv.task.pick"))}</h2>
       <label class="zv-polje"><span>${esc(t("zv.task.paper"))}</span><select name="pola" required>${moznosti}</select></label>
-      <label class="zv-polje zv-n-izbira"><span>${esc(t("zv.task.task"))}</span><select name="naloga" required disabled><option value="">${esc(t("zv.loading"))}</option></select></label>`;
+      <label class="zv-polje zv-n-izbira"><span>${esc(t("zv.task.task"))}</span><select name="naloga" required disabled><option value="">${esc(t("zv.task.loading"))}</option></select></label>`;
     const napolni = async (d) => {
       const pola = d.querySelector("[name=pola]"), naloga = d.querySelector("[name=naloga]");
       const id = pola.value;
@@ -380,6 +396,7 @@ async function odpriZvezek(zid) {
           .join("");
         naloga.disabled = false;
       } catch {
+        if (pola.value !== id) return;
         naloga.innerHTML = `<option value="">${esc(t("zv.task.missing"))}</option>`;
       }
     };
@@ -389,24 +406,31 @@ async function odpriZvezek(zid) {
     const r = await najdiNalogo(vnos).catch(() => null);
     if (!r) return D.toast(t("zv.task.missing"));
     await katex;
-    const h = await visinaNaloge(r, oznakaPole(v.pola, papers));
+    const mere = await mereNaloge(htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(v.pola, papers) }));
     const i = pogon.tekoca;
-    await novaStranZa(i, [], [{ vrsta: "naloga", id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, h, vnos, c: comma ? 1 : 0 }]);
+    await novaStranZa(i, [], [{ vrsta: "naloga", id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, vnos, c: comma ? 1 : 0 }]);
     pogon.pojdiNaStran(i + 1);
   }
-  // Višina naloge na strani: izris v nevidnem elementu iste širine, zaokroženo navzgor na cel kvadratek.
-  async function visinaNaloge({ paper, tk }, vir) {
+  // Mere naloge na strani: izris v nevidnem elementu iste širine, višina zaokrožena navzgor na cel kvadratek. Naloga,
+  // daljša od strani, se pomanjša (m, v odstotkih, najmanj 30): izris v širšem stolpcu, pomanjšan na širino strani.
+  async function mereNaloge(html) {
+    const w = STRAN_W - 2 * ROB_NALOGE, najvec = STRAN_H - 2 * ROB_NALOGE;
     const el = document.createElement("div");
     el.className = "zv-predmet";
     el.dataset.vrsta = "naloga";
-    Object.assign(el.style, { width: `${STRAN_W - 2 * ROB_NALOGE}px`, visibility: "hidden", transform: "none" });
-    el.innerHTML = htmlNaloge(paper, tk, { rich: (md) => renderRich(String(md ?? "")), esc, t, vir, samoBranje });
+    Object.assign(el.style, { width: `${w}px`, visibility: "hidden", transform: "none" });
+    el.innerHTML = html;
     platno.append(el);
     await document.fonts?.ready;
     await new Promise((ok) => requestAnimationFrame(ok));
-    const h = el.offsetHeight;
+    const naKaro = (v) => Math.max(2 * KARO, Math.ceil((v + KARO / 2) / KARO) * KARO);
+    let mere = { h: naKaro(el.offsetHeight) };
+    for (let m = 95; mere.h > najvec && m >= 30; m -= 5) {
+      el.style.width = `${(w * 100) / m}px`;
+      mere = { h: naKaro((el.offsetHeight * m) / 100), m };
+    }
     el.remove();
-    return Math.min(STRAN_H - 2 * ROB_NALOGE, Math.max(2 * KARO, Math.ceil((h + KARO / 2) / KARO) * KARO));
+    return { ...mere, h: Math.min(najvec, mere.h) };
   }
   const podpisi = new WeakMap(); // stran → podpis prirejanj (spremenljivke na strani)
   const tockeGrafov = new WeakMap(); // graf → posebne točke na njem ({ k, px, py } v točkah okvirja), za dotik

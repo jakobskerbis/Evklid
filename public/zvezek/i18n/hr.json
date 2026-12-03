@@ -132,7 +132,7 @@
   "zv.task.less": "Bod manje",
   "zv.task.more": "Bod više",
   "zv.task.scoringBtn": "Bodovna shema",
-  "zv.task.hideScoring": "Sakrij bodovnu shemu",
   "zv.task.sum": "{got} od {max} b.",
-  "zv.task.missing": "Ovaj zadatak sada nije moguće učitati. Provjeri vezu."
+  "zv.task.missing": "Ovaj zadatak sada nije moguće učitati. Provjeri vezu.",
+  "zv.task.loading": "Učitavam zadatak …"
 }

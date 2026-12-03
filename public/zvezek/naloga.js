@@ -37,40 +37,74 @@ export async function najdiNalogo(vnos) {
   return tk ? { paper, tk } : null;
 }
 
-// Slike nalog: strežnik jih preveri (server/our-papers.js validatePaper), tu še DOMPurify s profilom svg.
-const slika = (svg) => (svg && globalThis.DOMPurify ? `<figure class="zv-n-slika">${globalThis.DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true } })}</figure>` : "");
+// Slike nalog: strežnik jih preveri (server/our-papers.js validatePaper), tu še DOMPurify s profilom svg. Kot
+// pregledovalnik pole (public/our-paper.js izrisPole clean): <use> ostane le z notranjo povezavo, oznake (id) dobijo
+// predpono slike, da si naloge na več straneh ne delijo puščic (skrita stran bi jih skrila drugim).
+let stSlike = 0;
+export function cistaSlika(svg, purify = globalThis.DOMPurify) {
+  if (!svg || !purify) return "";
+  const frag = purify.sanitize(svg, { USE_PROFILES: { svg: true }, ADD_TAGS: ["use"], RETURN_DOM_FRAGMENT: true });
+  for (const u of frag.querySelectorAll("use")) if ([...u.attributes].some((a) => a.localName === "href" && !a.value.startsWith("#"))) u.remove();
+  const ids = new Map();
+  const pre = `zn${++stSlike}-`;
+  for (const n of frag.querySelectorAll("[id]")) ids.set(n.id, (n.id = pre + n.id));
+  if (ids.size)
+    for (const n of frag.querySelectorAll("*"))
+      for (const a of [...n.attributes]) {
+        const v = a.value.replace(/url\(\s*(["']?)#([^"')\s]+)\1\s*\)/g, (m, q, id) => (ids.has(id) ? `url(#${ids.get(id)})` : m));
+        const w = a.localName === "href" && v.startsWith("#") && ids.has(v.slice(1)) ? `#${ids.get(v.slice(1))}` : v;
+        if (w !== a.value) a.value = w;
+      }
+  const box = document.createElement("div");
+  box.append(frag);
+  return box.innerHTML;
+}
+const slika = (svg) => (svg ? `<figure class="zv-n-slika">${cistaSlika(svg)}</figure>` : "");
 
 // HTML naloge v zvezku. vir: oznaka pole (»Splošna matura – Matematika …«, nalogo je napisal Evklid, ne RIC).
-// odprt: točkovnik (odgovor, točkovanje in štetje točk) pod vsakim delom.
-export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {}, odprt = false, samoBranje = false }) {
+// Točkovnik (odgovor, točkovanje in štetje točk) je v okencu (htmlTockovnika), da ne prekrije učenčeve rešitve.
+export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {} }) {
   const v = vsotaTock(tk, tocke);
   const deli = tk.parts
     .map((p) => {
       const choices = p.format === "choice" && p.choices ? `<ol class="zv-n-izbire" type="A">${p.choices.map((c) => `<li>${rich(c)}</li>`).join("")}</ol>` : "";
-      const k = kljucDela(p);
-      const dobil = tocke[k];
-      const tockovnik = odprt
-        ? `<div class="zv-n-tockovnik">
-            ${p.answer ? `<p><b>${esc(t("zv.task.answer"))}</b> ${rich(p.answer)}</p>` : ""}
-            ${p.scoring ? `<div class="zv-n-tockovanje"><b>${esc(t("zv.task.scoring"))}</b> ${rich(p.scoring)}</div>` : ""}
-            <div class="zv-n-stej" role="group" aria-label="${esc(t("zv.task.myPoints", { del: p.id || tk.n }))}">
-              ${samoBranje ? "" : `<button type="button" class="zv-gumb" data-n-del="${esc(k)}" data-n-d="-1" aria-label="${esc(t("zv.task.less"))}"${(dobil ?? 0) <= 0 ? " disabled" : ""}>−</button>`}
-              <span class="zv-n-tocke">${dobil === undefined ? "–" : dobil} / ${p.points}</span>
-              ${samoBranje ? "" : `<button type="button" class="zv-gumb" data-n-del="${esc(k)}" data-n-d="1" aria-label="${esc(t("zv.task.more"))}"${(dobil ?? 0) >= p.points ? " disabled" : ""}>+</button>`}
-            </div>
-          </div>`
-        : "";
-      return `<li class="zv-n-del"><span class="zv-n-no">${esc(p.id ? `${p.id})` : "")}</span><div class="zv-n-besedilo">${rich(p.text || "")}${slika(p.figure)}${choices}</div><span class="zv-n-pts">${esc(t("zv.task.points", { n: p.points }))}</span>${tockovnik}</li>`;
+      return `<li class="zv-n-del"><span class="zv-n-no">${esc(p.id ? `${p.id})` : "")}</span><div class="zv-n-besedilo">${rich(p.text || "")}${slika(p.figure)}${choices}</div><span class="zv-n-pts">${esc(t("zv.task.points", { n: p.points }))}</span></li>`;
     })
     .join("");
   return `<div class="zv-n-glava">
-      <span class="zv-n-naslov">${esc([tk.pola ? t("zv.task.pola", { n: tk.pola }) : "", t("zv.task.title", { n: `${tk.section || ""}${tk.n}` })].filter(Boolean).join(" · "))}</span>
+      <span class="zv-n-naslov">${esc(imeNaloge(tk, t))}</span>
       <span class="zv-n-vir">${esc(t("zv.task.source", { paper: vir || paper.id }))}</span>
       ${v.ocenjeno ? `<span class="zv-n-vsota">${esc(t("zv.task.sum", { got: v.got, max: v.max }))}</span>` : ""}
-      <button type="button" class="zv-n-gumb" data-n-tockovnik aria-expanded="${odprt}">${esc(t(odprt ? "zv.task.hideScoring" : "zv.task.scoringBtn"))}</button>
+      <button type="button" class="zv-n-gumb" data-n-tockovnik aria-haspopup="dialog">${esc(t("zv.task.scoringBtn"))}</button>
     </div>
     ${tk.intro ? `<div class="zv-n-uvod">${rich(tk.intro)}</div>` : ""}${slika(tk.figure)}
     <ol class="zv-n-deli">${deli}</ol>`;
+}
+export const imeNaloge = (tk, t) => [tk.pola ? t("zv.task.pola", { n: tk.pola }) : "", t("zv.task.title", { n: `${tk.section || ""}${tk.n}` })].filter(Boolean).join(" · ");
+// Štetje točk enega dela: »2 / 3« in gumba − + (brez gumbov samo za branje).
+export function stejDel(p, dobil, { esc, t, samoBranje = false }) {
+  const k = kljucDela(p);
+  return `${samoBranje ? "" : `<button type="button" class="zv-gumb" data-n-del="${esc(k)}" data-n-d="-1" aria-label="${esc(t("zv.task.less"))}"${(dobil ?? 0) <= 0 ? " disabled" : ""}>−</button>`}
+      <span class="zv-n-tocke" aria-live="polite">${dobil === undefined ? "–" : dobil} / ${p.points}</span>
+      ${samoBranje ? "" : `<button type="button" class="zv-gumb" data-n-del="${esc(k)}" data-n-d="1" aria-label="${esc(t("zv.task.more"))}"${(dobil ?? 0) >= p.points ? " disabled" : ""}>+</button>`}`;
+}
+// Točkovnik v okencu: po delih odgovor (s sliko rešitve), točkovanje in štetje točk.
+export function htmlTockovnika(tk, { rich, esc, t, tocke = {}, samoBranje = false }) {
+  const v = vsotaTock(tk, tocke);
+  const deli = tk.parts
+    .map((p) => {
+      const del = p.id ? `${p.id})` : "";
+      return `<section class="zv-n-tdel">
+        ${del ? `<h3>${esc(del)} <span class="zv-n-pts">${esc(t("zv.task.points", { n: p.points }))}</span></h3>` : ""}
+        ${p.answer ? `<div class="zv-n-odg"><b>${esc(t("zv.task.answer"))}</b> ${rich(p.answer)}</div>` : ""}${slika(p.solutionFigure)}
+        ${p.scoring ? `<div class="zv-n-tockovanje"><b>${esc(t("zv.task.scoring"))}</b> ${rich(p.scoring)}</div>` : ""}
+        <div class="zv-n-stej" role="group" aria-label="${esc(t("zv.task.myPoints", { del: p.id || `${tk.section || ""}${tk.n}` }))}" data-n-stej="${esc(kljucDela(p))}">${stejDel(p, tocke[kljucDela(p)], { esc, t, samoBranje })}</div>
+      </section>`;
+    })
+    .join("");
+  return `<h2>${esc(t("zv.task.scoringBtn"))} · ${esc(imeNaloge(tk, t))}</h2>
+    <p class="zv-n-tvsota" aria-live="polite">${esc(t("zv.task.sum", { got: v.got, max: v.max }))}</p>
+    <div class="zv-n-tdeli">${deli}</div>`;
 }
 
 // Za preizkus in strežnik: deli naloge s ključi poskusne pole (isti kot public/our-paper-key.js partKey).
