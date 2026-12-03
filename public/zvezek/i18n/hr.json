@@ -209,5 +209,13 @@
   "zv.search.src.tabela": "Tablica",
   "zv.search.src.naloga": "Zadatak",
   "zv.search.src.foto": "Zadatak s fotografije",
-  "zv.search.src.rokopis": "Rukopis"
+  "zv.search.src.rokopis": "Rukopis",
+  "zv.sel.edit": "Uredi odabrano",
+  "zv.sel.color": "Oboji: {barva}",
+  "zv.sel.copy": "Kopiraj",
+  "zv.sel.cut": "Izreži",
+  "zv.sel.delete": "Izbriši odabrano",
+  "zv.sel.paste": "Zalijepi",
+  "zv.sel.copied": "Kopirano. Lasom dodirni prazno mjesto i odaberi Zalijepi.",
+  "zv.sel.full": "Na ovoj stranici nema više mjesta. Zalijepi na novu stranicu."
 }

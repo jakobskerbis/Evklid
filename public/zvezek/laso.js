@@ -251,3 +251,50 @@ export function oknoNaKaro(v, { w, h, g = KARO, kvadratno = false, stopinje = fa
   }
   return v;
 }
+
+// --- urejanje izbora (funkcija 1 iz seznama 50, j 3. 12. 2026 »Vseh 50 idej inkorporiraj«) ---
+// Izbor se premakne (vlek znotraj okvirja), poveča ali pomanjša (ročaj v spodnjem desnem kotu), kopira, prilepi,
+// pobarva in izbriše. Premik { ox, oy, f, dx, dy }: točka (x, y) gre v (ox + (x − ox)·f + dx, oy + (y − oy)·f + dy),
+// (ox, oy) je levi zgornji kot okvirja izbora. Debelina črte ostane (kot pri povečavi v GoodNotes s stalno debelino).
+export const ROB_IZBORA = 6; // okvir izbora na strani je za toliko točk večji od potez (stran.js risiIzbor)
+export const MIN_F = 0.25;
+export const MAX_F = 4;
+export function premakni(poteze, { ox = 0, oy = 0, f = 1, dx = 0, dy = 0 }) {
+  return poteze.map((s) => {
+    const n = { ...s, pts: s.pts.map(([x, y, ...r]) => [ox + (x - ox) * f + dx, oy + (y - oy) * f + dy, ...r]) };
+    delete n.okvir;
+    delete n._pot;
+    delete n._vlek;
+    n.okvir = okvir(n.pts);
+    return n;
+  });
+}
+// Okvir po premiku.
+export const okvirPo = (b, { ox = b.x0, oy = b.y0, f = 1, dx = 0, dy = 0 }) => {
+  const x0 = ox + (b.x0 - ox) * f + dx, y0 = oy + (b.y0 - oy) * f + dy;
+  return { x0, y0, x1: x0 + b.w * f, y1: y0 + b.h * f, w: b.w * f, h: b.h * f };
+};
+// Premik ostane na strani (W × H): okvir po premiku ne gre čez rob (večji od strani: levi zgornji kot na strani).
+export function omejiPremik(b, v, { W = 800, H = 1120 } = {}) {
+  const p = okvirPo(b, { ...v, dx: 0, dy: 0 });
+  const dx = Math.max(-p.x0, Math.min(W - p.x1, v.dx || 0));
+  const dy = Math.max(-p.y0, Math.min(H - p.y1, v.dy || 0));
+  return { ...v, dx: p.w > W ? -p.x0 : dx, dy: p.h > H ? -p.y0 : dy };
+}
+// Povečava ob vleku ročaja do (x, y): razmerje diagonale, levi zgornji kot ostane; meje MIN_F–MAX_F in rob strani.
+export function faktor(b, x, y, { W = 800, H = 1120 } = {}) {
+  const d0 = Math.hypot(b.w, b.h) || 1;
+  // projekcija na diagonalo okvirja (vlek vstran ne spremeni velikosti)
+  const f = ((x - b.x0) * b.w + (y - b.y0) * b.h) / (d0 * d0);
+  const doRoba = Math.min(b.w > 0 ? (W - b.x0) / b.w : MAX_F, b.h > 0 ? (H - b.y0) / b.h : MAX_F);
+  return Math.max(MIN_F, Math.min(MAX_F, doRoba, f));
+}
+// Ali je točka na ročaju povečave (spodnji desni kot okvirja z robom), r točk strani.
+export const naRocaju = (b, x, y, r) => Math.hypot(x - (b.x1 + ROB_IZBORA), y - (b.y1 + ROB_IZBORA)) <= r;
+// Ali je točka v okvirju izbora (z robom in toleranco r).
+export const vOkvirju = (b, x, y, r = 0) => x >= b.x0 - ROB_IZBORA - r && x <= b.x1 + ROB_IZBORA + r && y >= b.y0 - ROB_IZBORA - r && y <= b.y1 + ROB_IZBORA + r;
+// Kam prilepiti: na (x, y) (levi zgornji kot, dotik z lasom) ali 20 točk desno in nižje od izvirnika, vedno na strani.
+export function mestoLepljenja(b, x, y, opt) {
+  const v = x == null ? { dx: 20, dy: 20 } : { dx: x - b.x0, dy: y - b.y0 };
+  return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
+}
