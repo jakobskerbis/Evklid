@@ -126,7 +126,8 @@ test("»Pokaži na grafu«: integral, odvod, enačba in divergenten integral v g
         }
         await page.waitForFunction(() => window.shown !== undefined);
         s = await page.evaluate(() => JSON.parse(JSON.stringify(window.graph.state)));
-        assert.equal(s.items.filter((x) => x.tools?.area).length, 2, `${where}: tipka Enter na gumbu`);
+        // isti izračun še enkrat se ne podvoji (j 3. 12. 2026: »naj se grafi ne podvajajo«)
+        assert.equal(s.items.filter((x) => x.tools?.area).length, 1, `${where}: tipka Enter na gumbu, brez podvajanja`);
       }
 
       // enačba: obe strani in točki rešitev
