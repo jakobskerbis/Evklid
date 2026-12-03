@@ -16,8 +16,19 @@ test("enote: enota takoj za številom postane žeton, spremenljivke in enačbe o
   assert.equal(v("20 °C → K"), "20⟦°C⟧→⟦K⟧");
   assert.equal(v("3,5 kg · 2"), "3,5⟦kg⟧ · 2");
   for (const s of ["2x + 3 m", "2a + 3a", "m = 3", "2 m = 6", "sin(30°)", "30°", "5 + 3", "2 km → x", "5 km → m → cm", "3 e"]) assert.equal(v(s), null, s);
-  // črka, ki je na strani spremenljivka (m = 3), ni enota
+  // črka, ki je na strani spremenljivka (m = 3), ni enota, tudi s potenco ali v ulomku enote
   assert.equal(v("2 m + 1", ["m"]), null);
+  assert.equal(v("4 m^2", ["m"]), null);
+  assert.equal(v("3 s/t", ["s", "t"]), null);
+  assert.equal(v("5 km", ["k", "m"]), null);
+  // enočrkovna enota le s presledkom (2t + 3t je račun s spremenljivko), veččrkovna tudi brez
+  for (const s of ["2t+3t", "3t^2 + 2t", "2m+3m"]) assert.equal(v(s), null, s);
+  assert.equal(v("5km"), "5⟦km⟧");
+  // količine druga ob drugi se seštejejo, ulomek pred enoto je število
+  assert.equal(v("2 h 30 min"), "2⟦h⟧ + 30⟦min⟧");
+  assert.equal(v("1/2 h → min"), "(1/2)⟦h⟧→⟦min⟧");
+  assert.equal(v("2 m ^ 2"), v("2 m^2"));
+  assert.equal(v("5 mg/l"), "5⟦mg/L⟧");
 });
 
 test("enote: rezultat z enoto, pretvorba in napaka kalkulatorja", async () => {
@@ -28,6 +39,15 @@ test("enote: rezultat z enoto, pretvorba in napaka kalkulatorja", async () => {
   assert.match((await r("2 h + 30 min v min")).rez, /= 150\\,\\mathrm\{min\}/);
   assert.deepEqual((await r("5 m + 2 s")).napaka, { kljuc: "sc.errUnitMismatch" });
   assert.equal((await r("5 km → kg")).napaka?.kljuc, "sc.errUnitConvert");
+  assert.equal((await r("2 h 30 min v min")).rez, "= 150\\,\\mathrm{min}");
+  assert.equal((await r("5 m 20 cm")).rez, "= 5{,}2\\,\\mathrm{m}");
+  assert.equal((await r("1/2 h → min")).rez, "= 30\\,\\mathrm{min}");
+  // razmerje količin je število; zaokrožen rezultat z ≈
+  assert.equal((await r("2 m / 4 m")).rez, "= 0{,}5");
+  assert.equal((await r("5 km / 500 m")).rez, "= 10");
+  assert.equal((await r("10 m / 3 s")).rez, "\\approx 3{,}33333\\,\\mathrm{m/s}");
+  // spremenljivka s strani ostane spremenljivka: m = 3 → 4·m² = 36
+  assert.equal((await izracunaj("4 m^2", { comma: true, vars: { m: 3 } })).rez, "= 36");
   // brez enot kot prej
   assert.equal((await r("2+3*4")).rez, "= 14");
   assert.equal((await izracunaj("5 km + 300 m", { comma: false })).rez, "= 5.3\\,\\mathrm{km}");

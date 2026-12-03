@@ -279,24 +279,36 @@ const naloziRacunalo = () =>
 // »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
 // kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
 const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
+// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)); ne sredi števila
+const STEVILO = "(?<![\\d.,])\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
 const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
-const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/^u(?=[a-zA-Z])/, "μ").replace(/^l$|(?<=[mdch])l$/, "L");
+// kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
+const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
+const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
 export function vEnote(besedilo, znana, spremenljivke = []) {
-  const s = String(besedilo ?? "");
+  const s = String(besedilo ?? "").replace(/\s*\^\s*/g, "^");
   if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
   const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
   if (deli.length > 2) return null;
   const sprem = new Set(spremenljivke);
-  const dovoljena = (e) => !BREZ_ENOTE.has(e) && !sprem.has(e) && znana(e);
+  // kos enote, ki je spremenljivka s strani (m = 3: 4 m² je 4·m²) ali iz samih spremenljivk (k = 2, m = 3: 5 km)
+  const izSpremenljivk = (e) => e.split("/").some((k) => {
+    const c = k.replace(/[²³]/g, "");
+    return sprem.has(c) || [...c].every((z) => sprem.has(z));
+  });
+  const dovoljena = (e) => !BREZ_ENOTE.has(e) && !izSpremenljivk(e) && znana(e);
   let n = 0;
-  const levo = deli[0].replace(new RegExp(`(\\d)\\s*(${ENOTA})(?![A-Za-z0-9(])`, "gu"), (m, st, e) => {
+  let levo = deli[0].replace(new RegExp(`(${STEVILO})(\\s*)(${ENOTA})(?![A-Za-z0-9(])`, "gu"), (m, st, presledek, e) => {
     const c = cistaEnota(e);
-    if (!dovoljena(c)) return m;
+    // enočrkovna enota (m, s, t, h, g …) le s presledkom za številom: 2t + 3t ostane račun s spremenljivko
+    if (!dovoljena(c) || (/^[A-Za-zμΩ][²³]?$/u.test(c) && !presledek)) return m;
     n++;
-    return `${st}⟦${c}⟧`;
+    return `${st.includes("/") ? `(${st})` : st}⟦${c}⟧`;
   });
   // ostale črke (spremenljivke, funkcije) zunaj žetonov: ni račun z enotami
   if (!n || /[A-Za-zμΩ°]/u.test(levo.replace(/⟦[^⟧]*⟧/g, ""))) return null;
+  // 2 h 30 min, 5 m 20 cm: količine druga ob drugi se seštejejo (ne zmnožijo)
+  levo = levo.replace(/⟧\s+(?=\(?\d[\d.,]*(?:\s*\/\s*\d[\d.,]*\))?⟦)/g, "⟧ + ");
   if (deli.length === 1) return levo;
   const cilj = cistaEnota(deli[1].trim());
   return dovoljena(cilj) || cilj === "°C" || cilj === "°F" ? `${levo}→⟦${cilj}⟧` : null;
@@ -350,8 +362,12 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
     }
     if (!u) return { ...prazno, napaka: { kljuc: "zv.calc.error" } };
     if (u.error) return { ...prazno, tex: "", napaka: napakaEnot(u.error) };
-    if (u.kind === "value" && Number.isFinite(u.value) && u.unit?.sym)
-      return { ...prazno, tex: u.tex || "", rez: `${u.est ? "\\approx" : "="} ${C.formatNumber(u.value, { comma }).tex}${E.unitResultTex(u.unit.sym)}`, napaka: null, enote: true };
+    if (u.kind === "value" && Number.isFinite(u.value)) {
+      // točna vrednost z »=«, zaokrožena (10 m / 3 s) z »≈« na 6 mest kot v kalkulatorju; brez enote (2 m / 4 m) samo število
+      const tocno = !u.est && Number(u.value.toPrecision(10)) === u.value;
+      const st = C.formatNumber(u.value, { comma, ...(tocno ? {} : { mode: "sig6" }) }).tex.replace(/(\{,\}\d*?)0+$/, "$1").replace(/\{,\}$/, "");
+      return { ...prazno, tex: u.tex || "", rez: `${tocno ? "=" : "\\approx"} ${st}${E.unitResultTex(u.unit?.sym)}`, napaka: null, enote: true };
+    }
     return { ...prazno, napaka: { kljuc: "zv.calc.undefined" } };
   }
   let r;
