@@ -1286,7 +1286,7 @@ export function createApp(store, opts = {}) {
     const modeNote = modeSwitchNote(modeBefore, solvingMode);
     if (modeNote) userContent.push({ type: "text", text: modeNote });
     // Lestvica pomoči in zaporedno »ne razumem« (server/stopnja-namiga.js, F4): koda prešteje zatike in nerazumevanja
-    // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Privzeto izklopljeno (kartica j).
+    // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Izklop: EVKLID_OPOMBE_POMOCI=0.
     // Fotografija je nova naloga (lestvica se začne znova); zgodovina se prebere enkrat (spodaj zgodovina, D3).
     let shranjena = null;
     const preberiShranjeno = () => (shranjena ??= store.listMessages(conv.id));
