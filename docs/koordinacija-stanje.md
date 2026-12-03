@@ -142,12 +142,12 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 19.41 UTC (prejšnji zapis »19.55 UTC« je bil napačen: nastal je ob 19.09 UTC)
+**Posodobljeno:** 3. 12. 2026, 20.51 UTC
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
 - **Kako ta nit sporoča:** samo sem in v `docs/revizija/register.md` (vrstice z lastnikom v opisu). Neposredno sporočilo iz te seje do projektnih niti ni mogoče (`send_message` zavrnjen: seja je zunaj projekta), zato nobene niti ne zbuja. Odgovor lastnika: ID najdbe v naslovu ali opisu PR ali vrstica v razdelku njegovega profila; ta nit to prebere ob naslednjem koraku.
-- **Stanje (3. 12. 2026, 19.41 UTC):** veja usklajena z main `ad48aa90` (10 commitov, 15 datotek). Lokalno: vseh 666 testnih datotek brez napak, sprehod po aplikaciji (`preveri-aplikacijo.cjs`, 4 deli) 0 težav. Meritev pod 0,5 CPU in 512 MB (n = 5 + 5): zagon do poslušanja 4,2 → 3,1 s, RSS po zagonu 287 → 263 MB. Tečeta dva neodvisna pregleda. PR še ni odprt (čaka na j).
+- **Stanje (3. 12. 2026, 20.51 UTC):** veja usklajena z main `c6fc1abe` (13 datotek proti main, +557 −44). Lokalno: vseh 666 testnih datotek brez napak (pred pregledoma), po popravkih ponovljeni dotaknjeni testi; sprehod po aplikaciji 0 težav. Meritev pod 0,5 CPU in 512 MB (n = 5 + 5): zagon do poslušanja 4,2 → 3,1 s, RSS po zagonu 287 → 263 MB. Neodvisna pregleda končana: pregled 2 (strežnik) brez napak, dve pripombi (slog z napako v zapisu gre zdaj nespremenjen); pregled 3 (videz, CI, orodja): 73 primerjanih zaslonov enakih, sprememba `testi.yml` umaknjena, trajanja 11 testov z WebKitom izločena, filter `--odprte P1` popravljen. PR še ni odprt (čaka na j).
 
 ### Najave datotek
 
@@ -157,7 +157,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 - `server/skrci.js` (`skrciJs` krči tudi CSS: samo komentarji in presledki; `skrciOznaka` dobi »+css«), `test/skrci.test.js` (trije novi testi). Datoteke `public/*.css` so nespremenjene; brskalnik skrčeno razčleni v ista pravila (test primerja CSSOM vseh 31 datotek).
 - `server/razlicica.js` (`liveStaticVersion`: na Renderju vrednost iz zagona namesto pregleda `public/` vsakih 5 s), nov `test/razlicica.test.js`.
 - `server/textbook.js` (`readLesson`: v predpomnilnik gre kopija lekcije prek JSON, isti podatki, pol manj pomnilnika), `test/textbook.test.js` (nov test na koncu).
-- **Skupna datoteka, najava pred spremembo:** `.github/workflows/testi.yml`, samo koraki predpomnilnika sistemskih paketov v poslih `testi` in `preveri` (korak `mesec` → `slika`, `actions/cache` → `actions/cache/restore` + `actions/cache/save` s ključem iz odtisa vsebine `~/apt-arhiv`; korak »Namestitev brskalnikov« dobi `id` in izpiše odtis). Razlog: mesečni ključ zadene do konca meseca, zato vsak zagon nove različice paketov prenaša znova (3. 12.: 25 MB s 68 kB/s, 6 min). Drugih delov datoteke ne spreminjam.
+- `.github/workflows/testi.yml`: najava z dne 3. 12. je **umaknjena** (po pregledu: prihranek največ ~5 s na posel, tveganje za predpomnilnik večje). Ta nit datoteke ne spreminja; na veji je enaka kot v main.
 
 ### Najdbe za lastnike
 
