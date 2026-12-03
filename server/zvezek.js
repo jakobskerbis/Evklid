@@ -69,7 +69,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
@@ -82,6 +82,11 @@ export function cistPredmet(p) {
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v) } : null;
+  // korak (preveri korak): vnos je vrstica »potem«, pred vrstica »prej«
+  if (p.vrsta === "korak") {
+    const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);
+    return pred && stevilo(p.v, 8, 120) ? { ...osnova, pred: p.pred, v: z1(p.v) } : null;
+  }
   return stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H) ? { ...osnova, w: z1(p.w), h: z1(p.h) } : null;
 }
 

@@ -241,3 +241,28 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 600px) {
   body.tk-open .zv-prepis { bottom: 8px; left: calc((100vw - min(480px, 56vw)) / 2); width: min(560px, calc(100vw - min(480px, 56vw) - 16px)); max-height: calc(100dvh - 16px); overflow-y: auto; }
 }
+
+/* Preveri korak (ideja 1): kljukica ali križec v pisavi roke desno od druge vrstice; plošča z dvema vrsticama */
+.zv-predmet[data-vrsta="korak"] { display: inline-flex; align-items: baseline; gap: 0.25em; font-family: "Caveat Variable", KaTeX_Main, sans-serif; font-weight: 600; }
+.zv-korak-znak { font-size: 1.4em; line-height: 1; }
+.zv-korak-opomba { font-size: 0.85em; }
+.zv-predmet[data-vrsta="korak"]:is([data-sodba="izgubljene"], [data-sodba="narobe"]) { color: #C62828; }
+.zv-predmet[data-vrsta="korak"][data-sodba=""] { color: var(--muted); }
+.zv-korak-polje { display: grid; grid-template-columns: 4.5em 1fr; align-items: center; gap: 8px; }
+.zv-korak-polje > span { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.zv-korak-sodba { margin: 0; min-height: 1.2em; font-weight: 600; }
+.zv-korak-sodba:empty { display: none; }
+.zv-korak-sodba[data-sodba="prav"], .zv-korak-sodba[data-sodba="dodatne"] { color: var(--zv-evklid); }
+.zv-korak-sodba:is([data-sodba="izgubljene"], [data-sodba="narobe"]) { color: var(--danger); }
+.zv-korak-sodba[data-sodba=""] { color: var(--muted); }
+/* Preveri izpeljavo (ideja 2): do 6 vrstic, med njimi kratka ocena prehoda; zbito, da gre nad tipkovnico */
+.zv-izpeljava { gap: 4px; max-height: calc(100dvh - 96px); overflow-y: auto; scrollbar-width: none; }
+.zv-izpeljava::-webkit-scrollbar { display: none; }
+.zv-izpeljava .zv-prepis-polje input { min-height: 44px; padding: 8px 10px; }
+.zv-izpeljava .zv-korak-polje { grid-template-columns: 2em 1fr; }
+/* odprta Evklidova tipkovnica spodaj: plošča ostane med tipkovnico in vrhom zaslona (ležeč telefon ima svoje pravilo zgoraj) */
+@media not all and (orientation: landscape) and (max-height: 500px) and (min-width: 600px) {
+  body.tk-open .zv-izpeljava { max-height: calc(100dvh - var(--tk-h, 0px) - var(--tk-vv, 0px) - 16px); }
+}
+.zv-izpeljava .zv-korak-sodba { padding-left: calc(2em + 8px); font-size: 0.85rem; min-height: 1.1em; }
+.dark .zv-korak-sodba[data-sodba="prav"], .dark .zv-korak-sodba[data-sodba="dodatne"] { color: color-mix(in srgb, var(--zv-evklid) 55%, #fff); }

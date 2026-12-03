@@ -18,8 +18,8 @@ import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
-import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice } from "./laso.js";
+import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
+import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 
@@ -218,8 +218,12 @@ async function odpriZvezek(zid) {
   function ustvariPredmet(p) {
     const el = document.createElement("div");
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", p.vnos);
-    if (p.vrsta === "graf") {
+    el.setAttribute("aria-label", p.vrsta === "korak" ? `${p.pred} → ${p.vnos}` : p.vnos);
+    if (p.vrsta === "korak") {
+      izrisiKorak(el, p, { t })
+        .then((s) => el.setAttribute("aria-label", `${p.pred} → ${p.vnos}: ${s ? t(`zv.step.${s}`) : t("zv.step.unknown")}`))
+        .catch(() => (el.dataset.ok = "0"));
+    } else if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
@@ -268,15 +272,19 @@ async function odpriZvezek(zid) {
     const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
-    const image = slikaIzbora(iz.poteze);
     const sid = D.getStudent()?.id;
-    if (!image || !sid) return;
-    const berem = preberi(sid, image, { comma }).then(
-      (r) => (currentLang() === "sl" || r.text ? r : { ...r, message: t("zv.readFail") }),
-      (e) => {
-        throw new Error(e?.mreza ? t("off.noConnection") : currentLang() === "sl" && e?.message ? e.message : t("zv.readFail"));
-      },
-    );
+    if (!sid) return;
+    const beri = (image) =>
+      preberi(sid, image, { comma }).then(
+        (r) => (currentLang() === "sl" || r.text ? r : { ...r, message: t("zv.readFail") }),
+        (e) => {
+          throw new Error(e?.mreza ? t("off.noConnection") : currentLang() === "sl" && e?.message ? e.message : t("zv.readFail"));
+        },
+      );
+    if (namen === "korak") return preveriKorak(iz, stran, beri);
+    const image = slikaIzbora(iz.poteze);
+    if (!image) return;
+    const berem = beri(image);
     const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
@@ -332,9 +340,83 @@ async function odpriZvezek(zid) {
     }
     orodja.nastaviOrodje("pero");
   }
+  // »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): izbor sta dve ali več vrstic; vse se preberejo, učenec
+  // jih lahko popravi, Evklid zapiše kljukico ali križec desno od vsake vrstice, ki je zanesljivo presojen korak iz
+  // prejšnje (evklid.js presodiKorak; brez sodbe ostane vrstica brez oznake).
+  async function preveriKorak(iz, stran, beri) {
+    const vrstice = vrsticeIzbora(iz.poteze.filter((s) => s.o === "pero"));
+    if (vrstice.length < 2) return D.toast(t("zv.step.twoLines"));
+    if (vrstice.length > MAX_VRSTIC_IZPELJAVE) return D.toast(t("zv.step.tooMany"));
+    const slike = vrstice.map((v) => slikaIzbora(v));
+    if (slike.some((s) => !s)) return;
+    const { dejanje, vrstice: besedila, rad, sodbe } = await plosca.odpriKorak({ berem: slike.map(beri) });
+    const i = strani.indexOf(stran);
+    if (dejanje !== "korak" || i < 0) return;
+    const novi = [];
+    let izpuscene = 0;
+    let poln = false;
+    for (let k = 1; k < vrstice.length; k++) {
+      const sodba = sodbe?.[k - 1];
+      if (!sodba || !besedila[k - 1] || !besedila[k]) continue;
+      if (stran.predmeti.length + novi.length >= MAX_PREDMETOV) {
+        poln = true;
+        continue;
+      }
+      const m = mestoOcene(okvirIzbora(vrstice[k]), stran, sodba, { zadnja: k === vrstice.length - 1 });
+      if (!m) {
+        izpuscene++;
+        continue;
+      }
+      novi.push({ vrsta: "korak", id: noviId(), vnos: besedila[k], pred: besedila[k - 1], c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}), ...m });
+    }
+    pogon.dodajPredmete(i, novi);
+    if (poln) D.toast(t("zv.err.predmeti"));
+    else if (izpuscene) D.toast(t("zv.step.noRoom"));
+    orodja.nastaviOrodje("pero");
+  }
+  // Kam gre ocena koraka: desno od vrstice (ok) v njenem delu strani, kot rezultat računa; pod vrstico samo pri zadnji
+  // vrstici (pod vmesno je naslednja vrstica izpeljave). Vmesna vrstica brez prostora desno: null (ocena se ne zapiše,
+  // da ne pokrije zapisa).
+  function mestoOcene(ok, stran, sodba, { zadnja = true } = {}) {
+    const st = stolpec(ok, stran.predloga);
+    // širina: znak (1,4 em) in morebitna opomba (0,85 em), pisava roke ≈ 0,66 velikosti na znak (zvezek.css);
+    // znak ne zavija, zato manjša pisava, ko ne gre v prostor
+    const opomba = sodba === "dodatne" || sodba === "izgubljene" ? t(`zv.step.mark.${sodba}`) : "";
+    const sirinaPri = (fs) => fs * (1.4 * 0.7 + (opomba ? 0.85 * 0.66 * (opomba.length + 1) : 0));
+    // vmesna vrstica: le prostor desno od nje (od prve navpične črte kara za njo)
+    const xDesno = stran.predloga === "karo" ? Math.ceil((ok.x1 + 12) / KARO) * KARO : ok.x1 + 12;
+    const prostor = zadnja ? st.x1 - st.x0 - 24 : st.x1 - 12 - xDesno;
+    let v = visinaPisave(ok.h);
+    let fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+    while (sirinaPri(fs) > prostor && v > 14) {
+      v = Math.max(14, Math.min(v - 0.8 * KARO, (v * prostor) / Math.max(1, sirinaPri(fs))));
+      fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+    }
+    // črte imajo eno velikost pisave: če ocena še vedno ne gre v prostor, manjša pisava na isti osnovnici
+    const fs2 = sirinaPri(fs) > prostor ? Math.floor((fs * prostor) / sirinaPri(fs)) : fs;
+    if (fs2 < 12) return null;
+    const sirina = sirinaPri(fs2);
+    let mesto;
+    if (zadnja) {
+      const opt = { W: st.x1, x0: st.x0, vrstica: ok.h };
+      mesto = mestoRezultata(ok, sirina, opt);
+      // desno od vrstice samo, ko gre tja tudi poravnano na kvadratek (sicer bi se zamaknil v zapis): drugače pod njo
+      if (mesto.x > ok.x1 && xDesno + sirina > st.x1 - 12) mesto = mestoRezultata({ ...ok, x1: st.x1 }, sirina, opt);
+    } else mesto = { x: xDesno, y: (ok.y0 + ok.y1) / 2 };
+    const m = rezultatNaCrto({ x: mesto.x, y: mesto.y, v }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
+    if (fs2 !== m.v && fs2 < m.v) Object.assign(m, { y: m.y + 0.32 * (m.v - fs2), v: fs2 });
+    return m;
+  }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
     if (!plosca) return;
+    if (p.vrsta === "korak") {
+      const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
+      if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
+      if (dejanje !== "korak" || (prej === p.pred && potem === p.vnos && rad === (p.k === 1))) return;
+      const { k, ...brez } = p;
+      return pogon.zamenjajPredmet(p, { ...brez, ...(rad ? { k: 1 } : {}), id: noviId(), pred: prej, vnos: potem });
+    }
     // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
     const { dejanje, vnos, rad } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
     if (!dejanje) return;

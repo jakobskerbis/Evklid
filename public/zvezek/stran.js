@@ -836,6 +836,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
       obSpremembi(st);
     },
+    // več predmetov naenkrat (ocene vseh korakov izpeljave): en korak zgodovine
+    dodajPredmete(i, ps) {
+      const st = strani[i];
+      if (!st || !ps.length) return;
+      if (skrito) obPokaziPredmete();
+      st.predmeti.push(...ps);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [...ps], pOdstranjeni: [] });
+      narisi();
+      obSpremembi(st);
+    },
     zamenjajPredmet(star, nov) {
       if (skrito) obPokaziPredmete();
       const st = strani.find((s) => s.predmeti.includes(star));

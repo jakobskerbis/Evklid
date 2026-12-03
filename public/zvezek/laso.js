@@ -74,6 +74,25 @@ export function okvirIzbora(poteze) {
 
 // Velikost slike za branje (kot okno »Piši« kalkulatorja, public/crnilo.js exportImage): rob 16 točk, daljša stranica
 // največ 1000 slikovnih točk, krajša vsaj 220 (drobna pisava se poveča), povečava vsaj 1,5.
+// »Preveri korak«: izbrane poteze v vrstice po navpičnih presledkih (vsaj rob točk); vrne zadnji dve vrstici
+// [prej, potem] (korak, ki ga učenec preverja) ali null, ko izbor nima dveh vrstic.
+export function dveVrstici(poteze, opt) {
+  const v = vrsticeIzbora(poteze, opt);
+  return v.length >= 2 ? v.slice(-2) : null;
+}
+// Vse vrstice izbora od zgoraj navzdol (Preveri izpeljavo, ideja 2).
+export function vrsticeIzbora(poteze, { rob = 6 } = {}) {
+  const s = poteze.filter((p) => p.pts?.length).map((p) => ({ p, b: p.okvir || okvir(p.pts) })).sort((a, b) => a.b.y0 - b.b.y0);
+  const vrstice = [];
+  let spodaj = -Infinity;
+  for (const x of s) {
+    if (!vrstice.length || x.b.y0 - spodaj >= rob) vrstice.push([]);
+    vrstice[vrstice.length - 1].push(x.p);
+    spodaj = Math.max(spodaj, x.b.y1);
+  }
+  return vrstice;
+}
+
 export function merilo(w, h) {
   const k = Math.min(1000 / Math.max(w, h, 1), Math.max(1.5, 220 / Math.max(1, Math.min(w, h))));
   return { k, W: Math.max(1, Math.round(w * k)), H: Math.max(1, Math.round(h * k)) };
