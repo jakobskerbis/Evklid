@@ -272,7 +272,7 @@ export function celiceIzTex(tex) {
         i++;
         const v = clen();
         // ^{\circ} je stopinja, ^{\prime} odvod: navaden znak (spodaj ob znaku pred njim)
-        if (z === "^" && v.length && v.every((c) => c.z === "′")) out.push(...v);
+        if (z === "^" && v.length && v.every((c) => /^′+$/.test(c.z || ""))) out.push({ z: v.map((c) => c.z).join("") });
         else if (z === "^" && v.length === 1 && v[0].z === "°") out.push(v[0]);
         else out.push(z === "_" ? { pod: v } : { nad: v });
       } else if (z === "\\") {
@@ -282,7 +282,11 @@ export function celiceIzTex(tex) {
         else if (PRAZNO_TEX.has(m)) {
           // \left( → oklepaj ostane kot navaden znak
         } else if (ZNAKI_TEX[m]) out.push({ z: ZNAKI_TEX[m] });
-        else if (FUNKCIJE.has(m)) out.push(...[...m].map((z) => ({ z })));
+        else if (FUNKCIJE.has(m)) {
+          // sin x: prazen kvadratek pred argumentom brez oklepaja (sinx bi se bral kot s·i·n·x)
+          out.push(...[...m].map((z) => ({ z })));
+          if (!/^\s*(\(|\\left|\^|_|$)/.test(t.slice(i))) out.push({ pr: 1 });
+        }
         else if (m === "frac" || m === "dfrac" || m === "tfrac") out.push({ ul: [skupina(), skupina()] });
         else if (m === "sqrt") {
           if (t[i] === "[") napaka();
@@ -307,20 +311,22 @@ export function celiceIzTex(tex) {
       else if (!out[k - 1].z || out[k - 1].tes) continue;
       else if (out[k].z === "°") out[k] = { z: "°", tes: 1, gor: 1 };
     }
+    // odvod (f′, y″): črtica zgoraj desno ob znaku, brez svojega kvadratka (j 3. 12. 2026)
+    for (let k = 1; k < out.length; k++) {
+      if (!/^′+$/.test(out[k].z || "") || out[k].tes) continue;
+      const prej = out[k - 1];
+      if (prej.tes && prej.odv) (prej.z += out[k].z), out.splice(k--, 1);
+      else if (prej.z && !prej.tes) out[k] = { z: out[k].z, tes: 1, gor: 1, odv: 1 };
+    }
     // en znak v indeksu ali eksponentu (x₁, x²) ob znaku pred njim, brez svojega kvadratka, kot pišemo z roko
     for (let k = 1; k < out.length; k++) {
       const v = out[k].pod || out[k].nad;
       const prej = out[k - 1];
-      // pred širokim znakom (≈, ∈ …) indeks ostane v svojem kvadratku, da se ne zaleti vanj
-      const za = out[k + 1]?.z;
-      if (v && v.length === 1 && v[0].z && !v[0].tes && prej.z && !prej.tes && !SIROKI.has(za) && !SIROKI_OZKO.has(za)) out[k].ob = 1;
-    }
-    // odvod (f′, y″): črtica zgoraj desno ob znaku, brez svojega kvadratka (j 3. 12. 2026)
-    for (let k = 1; k < out.length; k++) {
-      if (out[k].z !== "′" || out[k].tes) continue;
-      const prej = out[k - 1];
-      if (prej.tes && prej.odv) (prej.z += "′"), out.splice(k--, 1);
-      else if (prej.z && !prej.tes) out[k] = { z: "′", tes: 1, gor: 1, odv: 1 };
+      // le med dvema navadnima znakoma: na koncu (ali pred presledkom) in pred širokim znakom (≈, ∈ …) ostane v
+      // svojem kvadratku, da ne gre čez rob zapisa in se ne zaleti v znak
+      const za = out[k + 1];
+      const prostoZa = za?.z && !za.tes && !SIROKI.has(za.z) && !SIROKI_OZKO.has(za.z);
+      if (v && v.length === 1 && v[0].z && !v[0].tes && prej.z && !prej.tes && prostoZa) out[k].ob = 1;
     }
     return out;
   }

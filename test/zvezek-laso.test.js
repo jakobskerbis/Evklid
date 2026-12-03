@@ -244,7 +244,11 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(sirinaCelic(celiceIzTex("x = \\sqrt{2}"), true), 4, "koren (kljukica) je en kvadratek tudi pri ozkih znakih");
   // en znak v indeksu ali eksponentu ob znaku brez svojega kvadratka; dva znaka vzameta kvadratek
   assert.equal(sirinaCelic(celiceIzTex("x_{1} = 2")), 3);
-  assert.equal(sirinaCelic(celiceIzTex("3x^{2}")), 2);
+  assert.equal(sirinaCelic(celiceIzTex("3x^{2} + 1")), 4);
+  assert.equal(sirinaCelic(celiceIzTex("3x^{2}")), 3, "na koncu v svojem kvadratku (ne čez rob zapisa)");
+  assert.equal(celiceIzTex("y'^{2}")[2].ob, undefined, "eksponent za odvodom ni na istem mestu");
+  assert.deepEqual(celiceIzTex("f^{\\prime\\prime}(x)")[1], { z: "′′", tes: 1, gor: 1, odv: 1 });
+  assert.equal(celiceIzTex("\\sin x").map((c) => c.z || " ").join(""), "sin x");
   assert.equal(sirinaCelic(celiceIzTex("x_{1,2}")), 2);
   assert.equal(sirinaCelic(celiceIzTex("2e^{2x}")), 3);
   // imena funkcij so črke
