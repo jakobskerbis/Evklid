@@ -233,8 +233,12 @@ async function odpriZvezek(zid) {
       const st = strani.find((s) => s.predmeti?.includes(p));
       const mreza = st?.predloga === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
+      const moznosti = (vars) => ({ label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars });
       spremenljivkeNa(st?.predmeti, p)
-        .then((vars) => izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars }))
+        .then(async (vars) => {
+          const r = await izrisiGraf(el, p, moznosti(vars));
+          if (r?.parametri && p.par && !samoBranje) dodajDrsnike(el, p, r.parametri, (par) => izrisiGraf(el, { ...p, par }, moznosti(vars)));
+        })
         .catch(() => (el.dataset.ok = "0"));
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
@@ -247,6 +251,46 @@ async function odpriZvezek(zid) {
     return el;
   }
   const podpisi = new WeakMap(); // stran → podpis prirejanj (spremenljivke na strani)
+  // Drsnik na grafu (ideja 6, j 3. 12. 2026): y = a·x² ima pod grafom drsnik za a; graf se riše sproti, spuščen
+  // drsnik zapiše novo vrednost (en korak zgodovine). Korak 1/10000, prikaz na 2 decimalki (j 12. 11.).
+  function dodajDrsnike(el, p, parametri, narisi) {
+    const par = { ...parametri };
+    const zapis = (v) => v.toFixed(2).replace(".", p.c !== 0 ? "," : ".").replace("-", "−");
+    const box = document.createElement("div");
+    box.className = "zv-drsniki";
+    box.innerHTML = Object.entries(par)
+      .map(([l, v]) => {
+        const meja = Math.max(10, Math.ceil(Math.abs(v) * 2));
+        return `<label class="zv-drsnik"><span data-ime="${esc(l)}">${esc(l)} = ${zapis(v)}</span><input type="range" data-par="${esc(l)}" min="${-meja}" max="${meja}" step="0.0001" value="${v}" aria-label="${esc(t("zv.slider", { ime: l }))}"></label>`;
+      })
+      .join("");
+    // dotik drsnika ne začne poteze na strani
+    for (const d of ["pointerdown", "touchstart"]) box.addEventListener(d, (e) => e.stopPropagation(), { passive: true });
+    let risem = false;
+    let znova = false;
+    const narisiSproti = async () => {
+      if (risem) return void (znova = true);
+      risem = true;
+      try {
+        await narisi({ ...par });
+      } catch {}
+      risem = false;
+      if (znova) (znova = false), narisiSproti();
+    };
+    box.addEventListener("input", (e) => {
+      const l = e.target.dataset.par;
+      if (!l) return;
+      par[l] = Number(e.target.value);
+      box.querySelector(`[data-ime="${CSS.escape(l)}"]`).textContent = `${l} = ${zapis(par[l])}`;
+      narisiSproti();
+    });
+    box.addEventListener("change", () => {
+      const cist = Object.fromEntries(Object.entries(par).map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
+      if (Object.entries(cist).every(([l, v]) => p.par?.[l] === v)) return;
+      pogon.zamenjajPredmet(p, { ...p, id: noviId(), par: cist });
+    });
+    el.append(box);
+  }
   let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)
   const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
   pogon = ustvariPogon(platno, {
@@ -314,7 +358,8 @@ async function odpriZvezek(zid) {
       // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
       const { w, h } = velikostGrafa(st);
       const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
-      pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
+      // parametri grafa (y = a·x²): drsnik na grafu, začetna vrednost iz predogleda
+      pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m, ...(izracun?.parametri ? { par: izracun.parametri } : {}) });
     } else {
       // velikost po višini ene vrstice učenčevega zapisa (sistem v dveh vrsticah ne da dvojne velikosti)
       const hv = visinaVrstice(iz.poteze) || ok.h;
@@ -486,15 +531,20 @@ async function odpriZvezek(zid) {
     }
     // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
     const vars = await spremenljivkeNa(strani.find((st) => st.predmeti?.includes(p))?.predmeti, p).catch(() => ({}));
-    const { dejanje, vnos, rad } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
+    // parametri grafa: nov zapis ima svoje (ista črka obdrži vrednost drsnika)
+    const parZa = (stari) => {
+      const nov = dejanje === "graf" && izracun?.parametri ? Object.fromEntries(Object.entries(izracun.parametri).map(([l, v]) => [l, Number.isFinite(stari?.[l]) ? stari[l] : v])) : null;
+      return nov ? { par: nov } : {};
+    };
     if (!dejanje) return;
     if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
     if (!vnos) return;
     const kot = rad ? { k: 1 } : {};
     if (dejanje === p.vrsta) {
       if (vnos !== p.vnos || rad !== (p.k === 1)) {
-        const { k, ...brez } = p;
-        pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos });
+        const { k, par, ...brez } = p;
+        pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos, ...parZa(par) });
       }
       return;
     }
@@ -506,7 +556,7 @@ async function odpriZvezek(zid) {
     const st = stolpec(ok, predloga);
     if (dejanje === "graf") {
       const { w, h } = velikostGrafa(st);
-      pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), predloga, { W: st.x1, x0: st.x0 }) });
+      pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), predloga, { W: st.x1, x0: st.x0 }), ...parZa(null) });
     } else pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, x0: st.x0 }) });
   }
 

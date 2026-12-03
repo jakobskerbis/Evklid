@@ -24,7 +24,8 @@
 //       prva točka absolutno, ostale kot razlike; p = pritisk 0–100.
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
 //     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
-//     { vrsta: "graf",  id, x, y, w, h, vnos, c } graf v okvirju (levi zgornji kot, širina, višina)
+//     { vrsta: "graf",  id, x, y, w, h, vnos, c, par? } graf v okvirju (levi zgornji kot, širina, višina); par: parametri
+//                                                  za drsnik (y = a·x²: { a: 1 }), do 3 črke, ne x in y
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
 //     { vrsta: "namig", id, x, y, v, w, vnos, c } Evklidov namig v robu (vnos = besedilo namiga, w = širina vrstic)
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
@@ -94,7 +95,18 @@ export function cistPredmet(p) {
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
-  return stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H) ? { ...osnova, w: z1(p.w), h: z1(p.h) } : null;
+  if (!(stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H))) return null;
+  // graf s parametri (drsnik na grafu, ideja 6): par = { a: 1.5 }, do 3 črke (ne x, y), na 4 decimalke
+  if (p.par === undefined) return { ...osnova, w: z1(p.w), h: z1(p.h) };
+  const par = cistiParametri(p.par);
+  return par ? { ...osnova, w: z1(p.w), h: z1(p.h), par } : null;
+}
+const MAX_PARAMETROV = 3;
+function cistiParametri(par) {
+  if (!par || typeof par !== "object" || Array.isArray(par)) return null;
+  const e = Object.entries(par);
+  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !/^[a-wzA-WZ]$/.test(l) || !stevilo(v, -1e6, 1e6))) return null;
+  return Object.fromEntries(e.map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
 }
 
 // Preveri in očisti vsebino strani; vrne { json } ali { napaka }.

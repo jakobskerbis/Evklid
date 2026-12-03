@@ -537,6 +537,49 @@ test("Zvezek: spremenljivke na strani (a = 5 zgoraj, računi nižje ga uporabijo
   });
 });
 
+test("Zvezek: drsnik na grafu (y = a·x²: drsnik za a, graf se riše sproti, spuščen zapiše vrednost)", opts, async () => {
+  await withServer(["y=a x^2"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Drsnik" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="graf"]').click();
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="graf"]')?.disabled, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="graf"]').click();
+      const drsnik = p.locator('.zv-predmet[data-vrsta="graf"] .zv-drsniki input[data-par="a"]');
+      await drsnik.waitFor({ state: "visible", timeout: 20000 });
+      assert.equal(await p.locator(".zv-drsniki span").textContent(), "a = 1,00");
+      const slika = () => p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas').toDataURL());
+      const prej = await slika();
+      await drsnik.evaluate((el) => {
+        el.value = "-2.5";
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      await p.waitForFunction(() => document.querySelector(".zv-drsniki span")?.textContent === "a = −2,50");
+      await p.waitForFunction((s) => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas')?.toDataURL() !== s, prej, { timeout: 15000 });
+      await drsnik.evaluate((el) => el.dispatchEvent(new Event("change", { bubbles: true })));
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"] .zv-drsniki input')?.value === "-2.5", null, { timeout: 15000 });
+      await posnetek(p, "12-drsnik");
+      let s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.par), [{ a: -2.5 }]);
+      // razveljavi vrne a = 1
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelector(".zv-drsniki span")?.textContent === "a = 1,00", null, { timeout: 15000 });
+      s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.par), [{ a: 1 }]);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
   await withServer([null], async ({ base, signup, slike }) => {
     const a = await signup(A);

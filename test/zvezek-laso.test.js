@@ -183,7 +183,14 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   // namig (»Namig v robu«): besedilo namiga v vrsticah širine w
   const namig = { vrsta: "namig", id: "pabc4", x: 420, y: 180, v: 18, w: 300, vnos: "Na obeh straneh odštej 3.", c: 1 };
   assert.deepEqual(cistPredmet(namig), namig);
-  for (const p of [racun, graf, korak, namig]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // graf s parametrom (drsnik na grafu): par do 3 črke, ne x in y
+  const grafPar = { ...graf, id: "pabc5", vnos: "y=a x^2", par: { a: 1.23456 } };
+  assert.deepEqual(cistPredmet(grafPar), { ...grafPar, par: { a: 1.2346 } });
+  for (const p of [racun, graf, korak, namig, grafPar]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const par of [{}, [], { x: 1 }, { a: NaN }, { a: 1e9 }, { ab: 1 }, { a: 1, b: 2, c: 3, d: 4 }, "a"]) {
+    assert.equal(cistPredmet({ ...grafPar, par }), null, JSON.stringify(par));
+    assert.equal(predmetIzZapisa({ ...grafPar, par }), null, JSON.stringify(par));
+  }
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
     { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
@@ -462,4 +469,14 @@ test("spremenljivke na strani: prirejanja nad zapisom, po vrsti branja; x in y o
   const p0 = podpisPrirejanj(vse);
   assert.equal(podpisPrirejanj([...vse, r("z1", 40, 600, "2+2")]), p0);
   assert.notEqual(podpisPrirejanj([...vse, r("z2", 40, 600, "d=1")]), p0);
+});
+
+test("drsnik na grafu: parametri grafa (y = a·x²), le ko so dovoljeni; spremenljivka s strani ima prednost", async () => {
+  assert.deepEqual((await izracunaj("y=a x^2", { par: {} })).parametri, { a: 1 });
+  assert.deepEqual((await izracunaj("y=a x^2", { par: { a: 2.5 } })).parametri, { a: 2.5 });
+  assert.equal((await izracunaj("y=a x^2")).graf, null, "brez dovoljenja ni grafa");
+  const s = await izracunaj("y=a x^2+b", { par: {}, vars: { a: 5 } });
+  assert.deepEqual(s.parametri, { b: 1 });
+  assert.equal((await izracunaj("y=a x^2+b x+c+d", { par: {} })).parametri, undefined, "največ 3 parametri");
+  assert.equal((await izracunaj("y=x^2", { par: {} })).parametri, undefined);
 });

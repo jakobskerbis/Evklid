@@ -77,6 +77,7 @@ export default {
   "zv.next": "Naprej",
   "zv.step.tooMany": "Obkroži največ 6 vrstic.",
   "zv.step.noRoom": "Ob nekaterih vrsticah ni prostora za oceno.",
+  "zv.slider": "Vrednost {ime}",
   "zv.hint.btn": "Namig",
   "zv.hint.wait": "Evklid pripravlja namig …",
   "zv.hint.none": "Namiga ne znam dati. Obkroži nalogo in svoje reševanje ali piši večje.",

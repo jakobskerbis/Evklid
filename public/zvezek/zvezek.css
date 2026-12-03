@@ -194,6 +194,11 @@ body.zvezek-odprt { overflow: hidden; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
 .zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }
+/* Drsnik na grafu (ideja 6): parametri grafa pod krivuljo, na robu okvirja grafa */
+.zv-drsniki { position: absolute; left: 4px; right: 4px; bottom: 4px; display: grid; gap: 2px; padding: 2px 8px; pointer-events: auto; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 85%, transparent); font: 600 13px var(--font); color: var(--zv-evklid); }
+.zv-drsnik { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.zv-drsnik span { min-width: 5.5em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-drsnik input { flex: 1; min-width: 0; accent-color: var(--zv-evklid); }
 .zv-predmet-napaka { display: inline-block; min-width: 1em; color: var(--zv-evklid); opacity: 0.7; font-weight: 700; }
 .zv-predmet[hidden] { display: none; }
 .zv-izbor-okence {

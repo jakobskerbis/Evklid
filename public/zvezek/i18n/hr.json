@@ -75,6 +75,7 @@
   "zv.next": "Dalje",
   "zv.step.tooMany": "Zaokruži najviše 6 redaka.",
   "zv.step.noRoom": "Uz neke retke nema mjesta za ocjenu.",
+  "zv.slider": "Vrijednost {ime}",
   "zv.hint.btn": "Savjet",
   "zv.hint.wait": "Evklid priprema savjet …",
   "zv.hint.none": "Ne mogu dati savjet. Zaokruži zadatak i svoj postupak ili piši veće.",
