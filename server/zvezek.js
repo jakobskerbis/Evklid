@@ -21,7 +21,8 @@
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
-//   o = orodje ("pero" | "oznacevalec"), b = barva (PERO_BARVE, oznacevalec samo "rumena"), d = debelina (0 | 1),
+//   o = orodje ("pero" | "oznacevalec" | "trak"), b = barva (PERO_BARVE, oznacevalec samo "rumena", trak samo "trak"),
+//   d = debelina (0 | 1); trak (skrije rešitev, funkcija 3) je vedno ravna poteza (r = 1),
 //   r = 1 za poravnano obliko (daljica, pravokotnik, ob ravnilu: brez glajenja in pritiska),
 //   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
 //       prva točka absolutno, ostale kot razlike; p = pritisk 0–100.
@@ -176,8 +177,8 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   const poteze = [];
   for (const p of raw.poteze) {
     if (!p || typeof p !== "object") return { napaka: "Poteza ni v pravilni obliki." };
-    const barve = p.o === "pero" ? PERO_BARVE : p.o === "oznacevalec" ? OZN_BARVE : null;
-    if (!barve || !barve.includes(p.b) || !(p.d === 0 || p.d === 1)) return { napaka: "Poteza ni v pravilni obliki." };
+    const barve = p.o === "pero" ? PERO_BARVE : p.o === "oznacevalec" ? OZN_BARVE : p.o === "trak" ? ["trak"] : null;
+    if (!barve || !barve.includes(p.b) || !(p.d === 0 || p.d === 1) || (p.o === "trak" && p.r !== 1)) return { napaka: "Poteza ni v pravilni obliki." };
     const t = p.t;
     if (!Array.isArray(t) || t.length < 3 || t.length % 3 || t.length > 3 * MAX_TOCK) return { napaka: "Poteza ni v pravilni obliki." };
     // Vsaka točka (vsota razlik) na strani z robom 100 točk, pritisk 0–100.

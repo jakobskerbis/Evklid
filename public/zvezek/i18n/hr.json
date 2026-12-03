@@ -222,5 +222,6 @@
   "zv.eraser.part": "Briši samo dio poteza",
   "zv.eraser.size0": "Mala gumica",
   "zv.eraser.size1": "Srednja gumica",
-  "zv.eraser.size2": "Velika gumica"
+  "zv.eraser.size2": "Velika gumica",
+  "zv.tape": "Traka: skrije rješenje, dodir ga pokaže"
 }

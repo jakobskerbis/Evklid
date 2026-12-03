@@ -199,6 +199,7 @@ export default {
   "zv.eraser.size0": "Majhna radirka",
   "zv.eraser.size1": "Srednja radirka",
   "zv.eraser.size2": "Velika radirka",
+  "zv.tape": "Trak: skrije rešitev, dotik jo pokaže",
   "zv.card.set": "Zvezek: {name}",
   "zv.card.front": "Je ta korak pravilen?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Poišči napako in korak naredi znova.",

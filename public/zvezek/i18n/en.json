@@ -222,5 +222,6 @@
   "zv.eraser.part": "Erase only part of a stroke",
   "zv.eraser.size0": "Small eraser",
   "zv.eraser.size1": "Medium eraser",
-  "zv.eraser.size2": "Large eraser"
+  "zv.eraser.size2": "Large eraser",
+  "zv.tape": "Tape: hides the solution, tap to show it"
 }

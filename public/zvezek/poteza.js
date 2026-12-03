@@ -9,7 +9,9 @@ export const PERO_BARVE = { modra: "#23408E", grafit: "#3A3D42", rdeca: "#C62828
 // Barve, ki jih izbere učenec; zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js).
 export const UCENCEVE_BARVE = ["modra", "grafit", "rdeca"];
 export const OZN_BARVA = "#F2C53D";
-export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22] };
+// Trak (funkcija 3 iz seznama 50): neprozoren pas čez rešitev, dotik ga odpre (učenje s priklicem); ravna poteza z r: 1.
+export const TRAK_BARVA = "#A9C4EB";
+export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22], trak: [18, 30] };
 // Meje strežnika (server/zvezek.js): točk na potezo, potez na stran, znakov zapisa strani.
 export const MAX_TOCK = 4000;
 export const MAX_POTEZ = 6000;

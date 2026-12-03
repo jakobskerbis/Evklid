@@ -222,5 +222,6 @@
   "zv.eraser.part": "Nur einen Teil des Strichs radieren",
   "zv.eraser.size0": "Kleiner Radierer",
   "zv.eraser.size1": "Mittlerer Radierer",
-  "zv.eraser.size2": "Großer Radierer"
+  "zv.eraser.size2": "Großer Radierer",
+  "zv.tape": "Klebeband: verdeckt die Lösung, Tippen zeigt sie"
 }

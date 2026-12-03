@@ -48,7 +48,8 @@ export function svgStrani(stran) {
   const delitev = stran.predloga !== "prazno" ? `<path d="M${DELITEV_X} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
   const poteze = stran.poteze || [];
   const ozn = poteze.filter((s) => s.o === "oznacevalec").map(potezaSvg).join("");
-  const crnilo = poteze.filter((s) => s.o !== "oznacevalec").map(potezaSvg).join("");
+  // trakov (funkcija 3) PDF in tisk ne kažeta: rešitev je na papirju vidna
+  const crnilo = poteze.filter((s) => s.o === "pero").map(potezaSvg).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><rect width="${W}" height="${H}" fill="#fff"/>${papir}${delitev}<g>${ozn}</g><g>${crnilo}</g></svg>`;
 }
 

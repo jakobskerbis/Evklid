@@ -544,7 +544,8 @@ async function odpriZvezek(zid) {
     const ep = jeEpapir();
     nastaviEpapir(false);
     try {
-      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno" }, 1);
+      // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
+      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
     }

@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import SL from "../public/zvezek/sl.js";
-import { izZapisa, polmer } from "../public/zvezek/poteza.js";
+import { izZapisa, polmer, PERO_BARVE, TRAK_BARVA } from "../public/zvezek/poteza.js";
 import { ROB_IZBORA } from "../public/zvezek/laso.js";
 
 const require = createRequire(import.meta.url);
@@ -944,8 +944,8 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await poteza(p, crta([120, 420], [400, 470], 20, 5), { tip: "pen", id: 41 });
       await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 40, pointerType: "touch" })));
       assert.equal(await poteze(p), 2, "pisalo ob dlani piše");
-      // vrstica orodij gre v zaslon tudi pri 640–760 px (iPad Split View, telefon ležeče)
-      for (const w of [640, 678, 700, 739, 740, 760]) {
+      // vrstica orodij gre v zaslon tudi pri 640–820 px (iPad Split View, telefon ležeče, iPad pokončno)
+      for (const w of [640, 678, 700, 739, 740, 760, 799, 800, 820]) {
         await p.setViewportSize({ width: w, height: 900 });
         const o = await p.evaluate(() => {
           const el = document.querySelector(".zv-orodja");
@@ -1437,6 +1437,83 @@ test("radirka (funkcija 2): briše le del poteze, tri velikosti, izbira ostane n
       const s2 = await streznik(p, a.sid, z.id);
       const mala = vrzel(s2.strani[0].vsebina.poteze.slice(-2));
       assert.ok(mala > 0 && mala < velika / 2, `mala ${mala}, velika ${velika}`);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("trak (funkcija 3): skrije rešitev, dotik jo pokaže, shrani se, ob odprtju je spet zaprt, radirka ga zbriše", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Trak" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const barva = (x, y) =>
+      p.evaluate(
+        ([x, y]) => {
+          const oder = document.querySelector(".zv-oder");
+          const cv = oder.querySelector("canvas");
+          const r = cv.getBoundingClientRect();
+          const or = oder.getBoundingClientRect();
+          const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+          const k = cv.width / r.width;
+          const px = Math.round((or.left - r.left + (x - kx) * ks) * k), py = Math.round((or.top - r.top + (y - ky) * ks) * k);
+          return [...cv.getContext("2d").getImageData(px, py, 1, 1).data.slice(0, 3)];
+        },
+        [x, y],
+      );
+    const blizu = (c, hex) => {
+      const t = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      return c.every((v, i) => Math.abs(v - t[i]) <= 12);
+    };
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    try {
+      await vZvezek();
+      // rešitev: debela modra črta
+      await p.locator('[data-debelina="1"]').click();
+      await poteza(p, crta([100, 300], [500, 300], 40), { id: 2 });
+      await p.waitForTimeout(100);
+      assert.ok(blizu(await barva(300, 300), PERO_BARVE.modra), String(await barva(300, 300)));
+      // trak čez rešitev (malo daljši od nje): pas v barvi traku
+      await p.locator('[data-orodje="trak"]').click();
+      await poteza(p, crta([80, 302], [520, 298], 20), { id: 3 });
+      assert.equal(await poteze(p), 2);
+      await p.waitForTimeout(100);
+      assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "rešitev skrita: " + (await barva(300, 300)));
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/30-trak.png` });
+      // dotik s pisalom: trak se odpre (rešitev vidna), drugi dotik ga zapre; nova poteza ne nastane
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, [[300, 300], [300.5, 300.5]], { id: 4, pauza: 0 });
+      await p.waitForTimeout(100);
+      assert.equal(await poteze(p), 2, "dotik ni pika");
+      assert.ok(blizu(await barva(300, 300), PERO_BARVE.modra), "odprt: " + (await barva(300, 300)));
+      await poteza(p, [[300, 300], [300.5, 300.5]], { id: 5, pauza: 0 });
+      await p.waitForTimeout(100);
+      assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "spet zaprt");
+      // odpre ga še enkrat; shranjen je kot trak (odprtost se ne shrani)
+      await poteza(p, [[300, 300], [300.5, 300.5]], { id: 6, pauza: 0 });
+      const s = await streznik(p, a.sid, z.id);
+      const shranjene = s.strani[0].vsebina.poteze;
+      assert.equal(shranjene.length, 2);
+      assert.deepEqual({ o: shranjene[1].o, b: shranjene[1].b, r: shranjene[1].r }, { o: "trak", b: "trak", r: 1 });
+      assert.ok(!JSON.stringify(shranjene).includes("odkrit"));
+      // ob ponovnem odprtju je trak zaprt
+      await p.reload();
+      await vZvezek();
+      await p.waitForTimeout(150);
+      assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "po odprtju zaprt");
+      // radirka čez konec traku (zunaj rešitve) zbriše le trak
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, crta([512, 280], [512, 320], 8), { id: 7 });
+      assert.equal(await poteze(p), 1);
+      await p.waitForTimeout(100);
+      assert.ok(blizu(await barva(300, 300), PERO_BARVE.modra), "trak zbrisan");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

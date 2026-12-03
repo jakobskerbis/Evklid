@@ -84,6 +84,10 @@ test("cistaVsebina: oblika potez, barve, prazni predmeti, meja velikosti", () =>
   assert.ok(!cistaVsebina(stran([{ ...poteza(), skrito: "x" }])).json.includes("skrito"));
   assert.equal(cistaVsebina(stran([poteza()])).json.length < 200, true);
   assert.equal(cistaVsebina(stran(Array.from({ length: 50 }, () => poteza())), { stranB: 500 }).koda, "zvezek_stran_velika");
+  // Trak (funkcija 3): le barva »trak«, vedno raven (r = 1); pero ne sme imeti barve traku.
+  assert.ok(cistaVsebina(stran([poteza(40, 40, { o: "trak", b: "trak", r: 1 })])).json.includes('"o":"trak"'));
+  for (const slab of [{ o: "trak", b: "trak" }, { o: "trak", b: "modra", r: 1 }, { o: "trak", b: "trak", r: 1, d: 2 }, { o: "pero", b: "trak" }])
+    assert.ok(cistaVsebina(stran([poteza(40, 40, slab)])).napaka, JSON.stringify(slab));
 });
 
 test("vrata izklopljena (ni seznama): poti ne obstajajo, status pove false, račun drugače nespremenjen", async () => {

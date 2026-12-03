@@ -107,9 +107,9 @@ body.zvezek-odprt { overflow: hidden; }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-/* do 739 px: z gumboma »Nastavitve zvezka« (ideja 18) in »E-papir« vrstica pri 640–738 px ne gre več v zaslon */
-@media (max-width: 739px) {
-  /* okenci (slog, pripomočki) se odpreta pod vrstico; brez tega ju pri 640–739 px vrstica odreže */
+/* do 799 px: z gumbi »Nastavitve zvezka« (ideja 18), »E-papir« in »Trak« (funkcija 3) vrstica pri 640–799 px ne gre več v zaslon */
+@media (max-width: 799px) {
+  /* okenci (slog, pripomočki) se odpreta pod vrstico; brez tega ju pri 640–799 px vrstica odreže */
   .zv-orodja { position: relative; overflow: visible; }
   .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {
