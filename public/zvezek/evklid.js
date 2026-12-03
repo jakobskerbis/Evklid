@@ -930,7 +930,7 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, ok
     // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
     const P = Math.max(0, ...r.graf.map((t) => {
       try {
-        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars } }) || 0;
+        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars, ...(r.parametri || {}) } }) || 0;
       } catch {
         return 0;
       }
