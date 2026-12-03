@@ -5025,5 +5025,12 @@
   "oz.formalnoTip": "Program za dokaze Lean dokazao je tvrdnje iz ove lekcije (dokazanih tvrdnji: {n}). Ostale tvrdnje nisu formalno dokazane.",
   "oz.niStrokovno": "Učitelj još nije pregledao lekciju. Ako primijetiš pogrešku, pritisni „Prijavi pogrešku”.",
   "oz.niStrokovnoPola": "Učitelj još nije pregledao ispit.",
-  "oz.niStrokovnoCip": "Bez pregleda učitelja"
+  "oz.niStrokovnoCip": "Bez pregleda učitelja",
+  "predprijava.text": "Pretplata još nije otvorena. Ako želiš, poslat ćemo ti jednu e-poštu kad je otvorimo. Spremamo samo ovaj izbor: ništa ne plaćaš i ničim se ne obvezuješ.",
+  "predprijava.btn": "Obavijesti me kad pretplata bude otvorena",
+  "predprijava.on": "Kad pretplata bude otvorena, poslat ćemo jednu e-poštu na e-adresu računa.",
+  "predprijava.off": "Ne šalji obavijest",
+  "predprijava.onToast": "Javit ćemo ti kad pretplata bude otvorena ✓",
+  "predprijava.offToast": "Obavijest nećemo poslati.",
+  "rast.funnel.preregistered": "računa ukupno želi obavijest kad pretplata bude otvorena (kriterij za obrt: ~150)"
 }
