@@ -13,13 +13,13 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, STRAN_W } from "./poteza.js";
+import { izZapisa } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
-import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro } from "./laso.js";
+import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, najdaljsiDel, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
+import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice } from "./laso.js";
 import { KARO } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 
@@ -275,24 +275,36 @@ async function odpriZvezek(zid) {
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
     const ok = iz.okvir;
+    const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
     if (dejanje === "graf") {
-      const m = grafNaKaro(mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }), stran.predloga);
+      // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
+      const sw = Math.min(GRAF_W, Math.floor((st.x1 - st.x0 - 24) / KARO) * KARO);
+      const sh = sw < GRAF_W ? Math.round((sw * GRAF_H) / GRAF_W / KARO) * KARO : GRAF_H;
+      const m = grafNaKaro(mestoGrafa(ok, { w: sw, h: sh, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
       pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
     } else {
-      const v0 = visinaPisave(ok.h);
+      // velikost po višini ene vrstice učenčevega zapisa (sistem v dveh vrsticah ne da dvojne velikosti)
+      const hv = visinaVrstice(iz.poteze) || ok.h;
+      const v0 = visinaPisave(hv);
       let v = v0;
-      // karo: vsak znak v svoj kvadratek (evklid.js celiceIzTex), širina je natančna; dolg rezultat v nižjih
-      // kvadratkih (n = 3, 2, 1), da ostane na strani
+      const prostor = st.x1 - st.x0 - 24;
+      // karo: vsak znak v svoj kvadratek (evklid.js celiceIzTex), širina je natančna. Visok n kvadratkov kot
+      // učenčeva vrstica: znaki enako visoki kot učenčevi (vrstica do 1,25 kvadratka en, do 2,1 dva, sicer trije;
+      // števke so pri n = 1, 2, 3 visoke ≈ 0,85, 1,3, 2,2 kvadratka). Dolg rezultat se prelomi v vrstice stolpca
+      // (izrisiRacun); manjši je le, ko že en del (x₁ = …) ne gre v stolpec.
       const celice = stran.predloga === "karo" && izracun?.rez ? celiceIzTex(izracun.rez) : null;
       let sirina = 0;
       if (celice) {
-        let n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
-        const siroko = (n) => sirinaCelic(celice, mereCelic(n).ozko) * mereCelic(n).cw;
-        while (n > 1 && siroko(n) > STRAN_W - 24) n--;
-        if (siroko(n) <= STRAN_W - 24) {
+        let n = hv < 1.25 * KARO ? 1 : hv < 2.1 * KARO ? 2 : 3;
+        const del = (n) => najdaljsiDel(celice, mereCelic(n).ozko) * mereCelic(n).cw;
+        while (n > 1 && del(n) > prostor) n--;
+        if (del(n) <= prostor) {
           v = n * 0.8 * KARO;
-          sirina = siroko(n);
+          const cela = sirinaCelic(celice, mereCelic(n).ozko) * mereCelic(n).cw;
+          // desno od zapisa, ko gre tja vsaj najdaljši del (preostanek se prelomi v vrstice pod njim)
+          const desno = st.x1 - 24 - ok.x1;
+          sirina = cela <= desno ? cela : del(n) <= desno ? desno : Math.min(prostor, cela);
         }
       }
       if (!sirina) {
@@ -301,11 +313,11 @@ async function odpriZvezek(zid) {
         // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače);
         // pisava roke je 1,32-krat večja (zvezek.css): ≈ 0,66 velikosti na znak
         const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
-        sirina = Math.min(700, fs * 0.66 * Math.max(3, znakov));
+        sirina = Math.min(prostor, fs * 0.66 * Math.max(3, znakov));
       }
-      const m = mestoRezultata(ok, sirina);
+      const m = mestoRezultata(ok, sirina, { W: st.x1, x0: st.x0, vrstica: hv });
       // črta kara iz učenčevega zapisa (v0); nižji kvadratki za dolg rezultat spremenijo le velikost
-      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina });
+      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
       const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
       pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });

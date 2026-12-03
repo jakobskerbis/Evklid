@@ -2,7 +2,7 @@
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
 import { okvir, polmer } from "./poteza.js";
-import { KARO, CRTE, ROB_X } from "./oblike.js";
+import { KARO, CRTE, ROB_X, DELITEV_X } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
 export const DELEZ = 0.6;
@@ -59,16 +59,35 @@ export const ROB_SLIKE = 16;
 
 // Kam gre rezultat računa: desno od zapisa na isti višini, če je tam dovolj prostora, sicer pod zapisom.
 // sirina = ocenjena širina rezultata (točke strani). Vrne levi rob in sredino vrstice.
-export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12 } = {}) {
+// x0, W: meji stolpca (stolpec), da rezultat ostane v delu strani, kjer je zapis.
+export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12, x0 = 0, vrstica = 0 } = {}) {
   const y = (ok.y0 + ok.y1) / 2;
   if (ok.x1 + rob + sirina <= W - rob) return { x: ok.x1 + rob, y };
-  const v = Math.max(24, Math.min(ok.h, 80));
-  return { x: Math.max(rob, Math.min(ok.x0, W - rob - sirina)), y: Math.min(H - v / 2, ok.y1 + rob + v / 2) };
+  // pod zapisom: v višini ene vrstice (vrstica) ali zapisa
+  const v = Math.max(24, Math.min(vrstica || ok.h, 80));
+  return { x: Math.max(x0 + rob, Math.min(ok.x0, W - rob - sirina)), y: Math.min(H - v / 2, ok.y1 + rob + v / 2) };
+}
+
+// Stolpec strani, v katerem je izbor (sredina okvirja): levo do delitve ali desno od nje; prazna stran je en stolpec.
+export function stolpec(ok, predloga, { W = 800 } = {}) {
+  if (predloga !== "karo" && predloga !== "crte") return { x0: 0, x1: W };
+  return (ok.x0 + ok.x1) / 2 < DELITEV_X ? { x0: ROB_X, x1: DELITEV_X } : { x0: DELITEV_X, x1: W };
+}
+
+// Višina ene vrstice zapisa: izbor z več vrsticami (sistem enačb) da višino najvišje vrstice, ne vseh skupaj.
+export function visinaVrstice(poteze, { rob = 6 } = {}) {
+  const s = poteze.filter((p) => p.pts?.length).map((p) => p.okvir || okvir(p.pts)).sort((a, b) => a.y0 - b.y0);
+  let h = 0, y0 = Infinity, y1 = -Infinity;
+  for (const b of s) {
+    if (b.y0 - y1 >= rob) (h = Math.max(h, y1 - y0)), (y0 = b.y0), (y1 = b.y1);
+    else (y0 = Math.min(y0, b.y0)), (y1 = Math.max(y1, b.y1));
+  }
+  return Math.max(h, y1 - y0, 0);
 }
 
 // Kam gre graf: pod zapisom (širina w, višina h), na strani; če pod zapisom ni prostora, nad njim.
-export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12 } = {}) {
-  const x = Math.max(rob, Math.min(ok.x0, W - rob - w));
+export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12, x0 = 0 } = {}) {
+  const x = Math.max(x0 + rob, Math.min(ok.x0, W - rob - w));
   const y = ok.y1 + rob + h <= H - rob ? ok.y1 + rob : Math.max(rob, ok.y0 - rob - h);
   return { x, y, w, h };
 }
@@ -79,7 +98,7 @@ export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12 }
 // osnovnica tik nad črto kara pod zapisom, levi rob na navpični črti kara. Črte: ena vrstica, osnovnica tik nad črto
 // pod sredino zapisa. Prazna stran ostane, kot je. sirina: ocenjena širina rezultata (točke strani), da ostane na strani.
 // Vrne { x, y (sredina elementa), v (velikost pisave) }.
-export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12 } = {}) {
+export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12, x0 = 0 } = {}) {
   // element KaTeX (line-height 1,25, translateY(−50 %)): osnovnica je ≈ 0,32 velikosti pod sredino; 2 točki nad črto
   const nadCrto = (crta, fs) => crta - 2 - 0.32 * fs;
   if (predloga === "karo") {
@@ -88,24 +107,24 @@ export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirin
     // črta kara najbližje spodnjemu robu zapisa (v = 0,8 · višina zapisa): osnovnica kot pri učenčevem zapisu
     const crta = Math.max(n * KARO, Math.min(Math.floor(H / KARO) * KARO, Math.round((y + v / 1.6) / KARO) * KARO));
     const desno = Math.floor((W - rob - sirina) / KARO) * KARO;
-    return { x: Math.max(0, Math.min(Math.ceil(x / KARO) * KARO, desno)), y: nadCrto(crta, fs), v: fs };
+    return { x: Math.max(Math.ceil(x0 / KARO) * KARO, Math.min(Math.ceil(x / KARO) * KARO, desno)), y: nadCrto(crta, fs), v: fs };
   }
   if (predloga === "crte") {
     const fs = Math.round(0.7 * CRTE);
     const crta = Math.min(Math.floor(H / CRTE) * CRTE, Math.max(3 * CRTE, Math.ceil(y / CRTE) * CRTE));
-    return { x: Math.max(0, Math.min(x, W - rob - sirina)), y: nadCrto(crta, fs), v: fs };
+    return { x: Math.max(x0, Math.min(x, W - rob - sirina)), y: nadCrto(crta, fs), v: fs };
   }
   return { x, y, v };
 }
 
 // Graf leži na karu strani: levi zgornji kot na presečišču kara (na črtah: zgornji rob na črti), ves na strani.
-export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120 } = {}) {
+export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120, x0 = 0 } = {}) {
   const g = predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0;
   if (!g) return { x, y, w, h };
   const gx = predloga === "karo" ? KARO : 1;
   return {
     // ne čez rdečo črto roba (številke osi nimajo ozadja)
-    x: Math.max(Math.ceil(ROB_X / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
+    x: Math.max(Math.ceil(Math.max(ROB_X, x0) / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
     y: Math.max(0, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
     w,
     h,

@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
-import { KARO, CRTE, ROB_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
+import { KARO, CRTE, ROB_X, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
 import { izbrane, okvirIzbora, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
@@ -109,6 +109,15 @@ function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
     c.beginPath();
     c.moveTo(px(ROB_X), y0);
     c.lineTo(px(ROB_X), y1);
+    c.stroke();
+  }
+  // delitev strani: stolpec za račune in stranske zapiske (tanjša in svetlejša od roba, kot natisnjena)
+  if (predloga !== "prazno" && DELITEV_X >= x0 && DELITEV_X <= x1) {
+    c.strokeStyle = "rgba(210, 55, 55, 0.38)";
+    c.lineWidth = lw;
+    c.beginPath();
+    c.moveTo(px(DELITEV_X), y0);
+    c.lineTo(px(DELITEV_X), y1);
     c.stroke();
   }
 }

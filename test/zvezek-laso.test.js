@@ -2,8 +2,8 @@
 // z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro } from "../public/zvezek/laso.js";
-import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic } from "../public/zvezek/evklid.js";
+import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice } from "../public/zvezek/laso.js";
+import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -241,7 +241,7 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(sirinaCelic(celiceIzTex("x_{1,2} = \\pm i")), 1 + 1 + 1 + 1 + 1);
   assert.equal(sirinaCelic(celiceIzTex("10^{30}")), 3);
   assert.equal(sirinaCelic(celiceIzTex("2\\sqrt{2}")), 3);
-  assert.equal(sirinaCelic(celiceIzTex("\\Rightarrow\\ x \\in \\mathbb{R}")), 2 + 1 + 1 + 1 + 1);
+  assert.equal(sirinaCelic(celiceIzTex("\\Rightarrow\\ x \\in \\mathbb{R}")), 2 + 1 + 1 + 1, "»\\ « za ⇒ ne vzame kvadratka");
   // \\; je prazen kvadratek (dvojna rešitev se ne bere kot množenje); vejica za ulomkom na črti
   assert.deepEqual(celiceIzTex("-1\\;(a)").map((c) => c.z || (c.pr ? " " : "?")).join(""), "−1 (a)");
   assert.deepEqual(celiceIzTex("\\frac{9}{5},\\quad")[1], { z: ",", tes: 1 });
@@ -250,7 +250,37 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(celiceIzTex("\\sqrt[3]{2}"), null);
   assert.equal(celiceIzTex(""), null);
   // mere: do dveh kvadratkov visoko je znak širok en kvadratek, tri visoko dva
-  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 24, ozko: false });
-  assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true });
-  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true });
+  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 30, ozko: true, pol: false });
+  assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true, pol: true });
+  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true, pol: true });
+  // prelom dolgega rezultata na \quad v vrstice stolpca
+  const dolg = celiceIzTex("\\Rightarrow\\ x_{1} = 30^{\\circ},\\quad x_{2} = 150^{\\circ},\\quad x \\in [0^{\\circ};\\,360^{\\circ})");
+  const vr = vrsticeCelic(dolg, 14);
+  assert.equal(vr.length, 2);
+  assert.ok(vr.every((v) => sirinaCelic(v) <= 14));
+  assert.equal(najdaljsiDel(dolg), Math.max(...vrsticeCelic(dolg, 0).map((v) => sirinaCelic(v))));
+  assert.equal(vrsticeCelic(dolg, 100).length, 1, "kar gre v vrstico, ostane v eni");
+});
+
+test("delitev strani: Evklid piše v stolpec zapisa, velikost po eni vrstici", () => {
+  // levo dve tretjini (naloge), desno tretjina (stranski računi); prazna stran je en stolpec
+  assert.deepEqual(stolpec({ x0: 100, x1: 300 }, "karo"), { x0: 60, x1: 560 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "karo"), { x0: 560, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "prazno"), { x0: 0, x1: 800 });
+  // rezultat iz desnega stolpca ne gre čez rob strani in ne levo čez delitev
+  const ok = { x0: 600, x1: 700, y0: 100, y1: 130, w: 100, h: 30 };
+  const m = mestoRezultata(ok, 120, { W: 800, x0: 560 });
+  assert.ok(m.x >= 572 && m.x + 120 <= 788, JSON.stringify(m));
+  const r = rezultatNaCrto({ x: m.x, y: m.y, v: 24 }, "karo", { sirina: 120, W: 800, x0: 560 });
+  assert.ok(r.x >= 560 && r.x + 120 <= 800 && r.x % 20 === 0, JSON.stringify(r));
+  // levi stolpec: rezultat ne gre čez delitev
+  const r2 = rezultatNaCrto({ x: 500, y: 300, v: 24 }, "karo", { sirina: 200, W: 560, x0: 60 });
+  assert.ok(r2.x + 200 <= 560, JSON.stringify(r2));
+  // graf v desnem stolpcu ostane desno od delitve
+  const g = grafNaKaro(mestoGrafa(ok, { w: 200, h: 140, W: 800, x0: 560 }), "karo", { W: 800, x0: 560 });
+  assert.ok(g.x >= 560 && g.x + 200 <= 800, JSON.stringify(g));
+  // sistem v dveh vrsticah: višina ene vrstice, ne obeh
+  const crta = (y, x = 100) => ({ o: "pero", pts: [[x, y], [x + 40, y + 24]] });
+  assert.equal(visinaVrstice([crta(100), crta(102, 160), crta(140)]), 26);
+  assert.equal(visinaVrstice([crta(100)]), 24);
 });

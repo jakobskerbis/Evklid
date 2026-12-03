@@ -164,8 +164,8 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-predmet[data-vrsta="racun"] .katex .mfrac { margin-inline: 0.08em; }
 /* Zapis po kvadratkih kara (evklid.js izrisiRacun, mreza): vsak znak v svojem kvadratku (--cw × --ch v em pisave),
    eksponent in indeks v pol kvadratka, ulomkova črta na črti kara, decimalna vejica na črti med kvadratkoma. */
-.zv-predmet.zv-celice { display: flex; line-height: 1; }
-.zv-celice-v { position: relative; display: inline-flex; align-items: center; font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-weight: 500; }
+.zv-predmet.zv-celice { line-height: 1; }
+.zv-celice-v { position: absolute; left: 0; display: inline-flex; align-items: center; font-family: "Caveat Variable", KaTeX_Main, "Times New Roman", serif; font-weight: 500; }
 .zv-c { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--k, 1) * var(--cw)); height: var(--ch); }
 .zv-c-tes { display: inline-flex; flex: none; width: 0; height: var(--ch); justify-content: center; align-items: flex-end; line-height: 0.9; }
 .zv-c-gor { align-items: flex-start; font-size: 0.7em; height: calc(var(--ch) / 0.7); line-height: 1; }
@@ -175,6 +175,9 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-c-ul > span { display: flex; justify-content: center; height: var(--ch); }
 .zv-c-ul > span:first-child { position: relative; }
 .zv-c-ul > span:first-child::after { content: ""; position: absolute; left: 0.08em; right: 0.08em; bottom: 0; border-bottom: max(1.5px, 0.05em) solid currentColor; }
+/* ulomek v eni vrstici (vrstica vsaj dva kvadratka): števec in imenovalec v pol vrstice, manjša pisava */
+.zv-c-ul-pol > span { height: calc(var(--ch) / 2); }
+.zv-c-ul-pol .zv-c { font-size: 0.7em; width: calc(var(--k, 1) * var(--cw) / 0.7); height: calc(var(--ch) / 1.4); }
 .zv-c-kor { display: inline-flex; flex: none; box-sizing: border-box; height: var(--ch); border-top: max(1.5px, 0.05em) solid currentColor; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
