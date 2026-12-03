@@ -13,8 +13,9 @@
 //   node scripts/revizija-stanje.mjs --strogo              izhod 1, če je katera razlika (zahteva --github ali --pr-json)
 //   node scripts/revizija-stanje.mjs --odprte [niz]        samo kratek seznam odprtih ugotovitev (ena vrstica na ugotovitev,
 //                                                          opis do 160 znakov) in štetje po prioriteti; z nizom samo tiste, ki
-//                                                          ga vsebujejo (npr. »kalkulator«, »UI/UX«, »P1«). Register ima >130 KB:
-//                                                          nit tako prebere svoje odprte vrstice v ~2 KB. Ne bere zgodovine main.
+//                                                          ga vsebujejo (npr. »kalkulator«, »UI/UX«; »P1« = samo prioriteta P1).
+//                                                          Register ima >130 KB: vse odprte so ~20 KB, vrstice ene niti ~2 KB.
+//                                                          Ne bere zgodovine main.
 // Izhod 2 = napaka (ni registra, zgodovine ali odprtih PR-jev). Skripta ne dela fetch: refa najprej osveži sam.
 // V oblaku Node fetch ne uporabi HTTPS_PROXY brez NODE_USE_ENV_PROXY=1 (za --github).
 //
@@ -123,13 +124,16 @@ const ZAPRTI = new Set(["ZAKLJUČENO", "ZAVRNJENO Z DOKAZI"]);
 /**
  * Kratek seznam odprtih ugotovitev (status ni »ZAKLJUČENO« ali »ZAVRNJENO Z DOKAZI«). Z nizom samo vrstice, ki ga
  * vsebujejo v ID-ju, prioriteti, področju, opisu ali statusu (brez razlikovanja velikih in malih črk); lastnik je
- * zapisan v opisu (»Lastnik: seja kalkulatorja«). Vrne { vrstice, izpis, stetje } (štetje po P0–P3).
+ * zapisan v opisu (»Lastnik: seja kalkulatorja«). Niz »P0« do »P3« primerja samo prioriteto.
+ * Vrne { vrstice, izpis, stetje } (štetje po P0–P3).
  */
 export function odprte(register, niz = "") {
   const isci = String(niz || "").toLowerCase();
-  const vrstice = register.vrstice.filter(
-    (v) => !ZAPRTI.has(v.status) && (!isci || `${v.id} ${v.prioriteta} ${v.podrocje} ${v.opis} ${v.status}`.toLowerCase().includes(isci)),
-  );
+  // »P1« pomeni prioriteto, ne besedila: ugotovitev P3, ki v opisu omenja P1, ne sodi na seznam P1.
+  const ustreza = /^p[0-3]$/.test(isci)
+    ? (v) => v.prioriteta.toLowerCase().startsWith(isci)
+    : (v) => `${v.id} ${v.prioriteta} ${v.podrocje} ${v.opis} ${v.status}`.toLowerCase().includes(isci);
+  const vrstice = register.vrstice.filter((v) => !ZAPRTI.has(v.status) && (!isci || ustreza(v)));
   const kratko = (besedilo, n) => (besedilo.length > n ? `${besedilo.slice(0, n - 1).trimEnd()}…` : besedilo);
   const izpis = vrstice.map(
     (v) => `${v.id} | ${v.prioriteta} | ${v.status} | ${v.podrocje} | ${kratko(v.opis, 160)} | PR ${v.pr.length ? v.pr.map((n) => `#${n}`).join(", ") : "–"}`,

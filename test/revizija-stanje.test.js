@@ -119,17 +119,21 @@ test("odprte: kratek seznam brez zaključenih in zavrnjenih, filter po nizu, št
     "| AUDIT-003 | P3 | Testi | Tretja | ZAVRNJENO Z DOKAZI | `abc` | k | – |",
     `| AUDIT-004 | P2, pred pilotom | UI | ${dolg} | V IZVEDBI | \`abc\` | k | [#34](u) |`,
     "| AUDIT-005 | P1 | Učinkovitost, strežnik | Peta | PRIPRAVLJENO ZA PONOVNI PREGLED | `abc` | k | #56, #57 |",
+    "| AUDIT-006 | P3 | Testi | Šesta, sorodna P1 iz AUDIT-001 | NOVO | `abc` | k | – |",
   ].join("\n");
   const reg = preberiRegister(md);
-  assert.equal(reg.vrstice.length, 5);
+  assert.equal(reg.vrstice.length, 6);
   const vse = odprte(reg);
-  assert.deepEqual(vse.vrstice.map((v) => v.id), ["AUDIT-001", "AUDIT-004", "AUDIT-005"]);
-  assert.deepEqual(vse.stetje, { P1: 2, P2: 1 });
+  assert.deepEqual(vse.vrstice.map((v) => v.id), ["AUDIT-001", "AUDIT-004", "AUDIT-005", "AUDIT-006"]);
+  assert.deepEqual(vse.stetje, { P1: 2, P2: 1, P3: 1 });
   assert.equal(vse.izpis[0], "AUDIT-001 | P1 | NOVO | Kalkulator | Prva. Lastnik: seja kalkulatorja | PR –");
   assert.ok(vse.izpis[1].length < 260 && vse.izpis[1].includes("…") && vse.izpis[1].endsWith("| PR #34"));
   assert.ok(vse.izpis[2].endsWith("| PR #56, #57"));
   assert.deepEqual(odprte(reg, "KALKULATOR").vrstice.map((v) => v.id), ["AUDIT-001"]);
   assert.deepEqual(odprte(reg, "učinkovitost").vrstice.map((v) => v.id), ["AUDIT-005"]);
+  // »P1« je prioriteta: AUDIT-006 (P3) omenja P1 v opisu in ne sodi zraven; »P2« ujame tudi »P2, pred pilotom«
   assert.deepEqual(odprte(reg, "p1").vrstice.map((v) => v.id), ["AUDIT-001", "AUDIT-005"]);
+  assert.deepEqual(odprte(reg, "P2").vrstice.map((v) => v.id), ["AUDIT-004"]);
+  assert.deepEqual(odprte(reg, "sorodna p1").vrstice.map((v) => v.id), ["AUDIT-006"]);
   assert.deepEqual(odprte(reg, "skener").vrstice, []); // zaključena se ne pokaže niti s filtrom
 });
