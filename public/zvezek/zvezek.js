@@ -171,6 +171,10 @@ async function odpriZvezek(zid) {
     obPonovi: () => pogon?.ponovi(),
     obRavnilo: () => pogon?.preklopiRavnilo() ?? false,
     obOrodje: () => pogon?.pocistiIzbor(),
+    obEvklid: (da) => {
+      pogon?.pocistiIzbor();
+      return pogon?.skrijPredmete(da) ?? false;
+    },
   });
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
   // Sličice strani (osvežijo se z zamikom po spremembi).
@@ -243,6 +247,7 @@ async function odpriZvezek(zid) {
     obStrani: oznaciTekoco,
     obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
     obDvojniDotik: () => orodja.preklopiRadirko(),
+    obPokaziPredmete: () => orodja.pokaziEvklida(),
   });
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen) });
   izrisiSlicice();

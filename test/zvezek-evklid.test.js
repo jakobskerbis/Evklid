@@ -226,6 +226,15 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
       await p.locator("[data-razveljavi]").click();
       await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible" });
 
+      // Skrij Evklida (samopreverjanje): zapis se ne vidi, radirka ga ne zbriše; ponovni dotik ga pokaže.
+      await p.locator("[data-evklid]").click();
+      assert.equal(await p.locator("[data-evklid]").getAttribute("aria-pressed"), "true");
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="racun"]').isVisible(), false, "skrit zapis");
+      await poteza(p, [[rez.x, rez.y], [rez.x + 2, rez.y]]);
+      assert.equal(await p.locator('.zv-predmet[data-vrsta="racun"]').count(), 1, "radirka skritega ne zbriše");
+      await p.locator("[data-evklid]").click();
+      await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible" });
+
       // Dotik predmeta z lasom: prepis za urejanje; popravek v graf.
       await p.locator('[data-orodje="laso"]').click();
       const sredina = await p.evaluate(() => {

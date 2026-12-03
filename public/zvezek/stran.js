@@ -146,7 +146,7 @@ export function narisiSlicico(platno, stran) {
 // Živi predmeti Evklida (public/zvezek/evklid.js) so elementi v plasti nad osnovo; pogon jih postavlja ob vsakem izrisu,
 // ustvari jih ustvariPredmet(p) → element. Laso: obIzbor({ i, poteze, okvir }) ob izboru, obPredmet(i, p) ob dotiku
 // predmeta, obKamera() ob vsakem premiku ali povečavi (okence izbora sledi zapisu).
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obKamera = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obKamera = () => {}, obPokaziPredmete = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -325,9 +325,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     });
     for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
   }
+  let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
+    if (skrito) return false;
     const el = elementi.get(p);
     const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
     // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
@@ -372,6 +374,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
       for (const o of v.pDodani || []) q.push(o);
     }
+    // skriti Evklidovi zapisi: ob spremembi predmeta (razveljavi, ponovi) se pokažejo, da se nič ne zgodi nevidno
+    if (skrito && ((v.pDodani || []).length || (v.pOdstranjeni || []).length)) obPokaziPredmete();
     pocistiIzbor();
     narisi();
     obSpremembi(v.stran);
@@ -790,15 +794,22 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
+    skrijPredmete(da) {
+      skrito = !!da;
+      plastPredmetov.hidden = skrito;
+      return skrito;
+    },
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
+      if (skrito) obPokaziPredmete();
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();
       obSpremembi(st);
     },
     zamenjajPredmet(star, nov) {
+      if (skrito) obPokaziPredmete();
       const st = strani.find((s) => s.predmeti.includes(star));
       if (!st) return;
       const k = st.predmeti.indexOf(star);

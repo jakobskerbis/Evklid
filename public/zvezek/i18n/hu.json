@@ -58,6 +58,8 @@
   "zv.why.taken": "Ez a profil egy másik eszközön van megnyitva. Az oldal ezen az eszközön marad, és mentődik, amikor itt újra megnyitod a profilt.",
   "zv.updated": "Módosítva: {date}",
   "zv.lasso": "Lasszó: karikázd be az írást",
+  "zv.hideEvklid": "Evklid jegyzeteinek elrejtése",
+  "zv.showEvklid": "Evklid jegyzeteinek megjelenítése",
   "zv.calc": "Számold ki",
   "zv.graph": "Grafikon rajzolása",
   "zv.write": "Eredmény beírása",
