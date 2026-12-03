@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
-import { KARO, CRTE, ROB_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
 import { izbrane, okvirIzbora, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
@@ -103,12 +103,13 @@ function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
-  if (predloga !== "prazno" && ROB_X >= x0 && ROB_X <= x1) {
-    c.strokeStyle = "rgba(210, 55, 55, 0.6)";
-    c.lineWidth = Math.max(lw, 1.2 * lw);
+  // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.)
+  if (predloga !== "prazno" && DELITEV_X >= x0 && DELITEV_X <= x1) {
+    c.strokeStyle = "rgba(210, 55, 55, 0.38)";
+    c.lineWidth = lw;
     c.beginPath();
-    c.moveTo(px(ROB_X), y0);
-    c.lineTo(px(ROB_X), y1);
+    c.moveTo(px(DELITEV_X), y0);
+    c.lineTo(px(DELITEV_X), y1);
     c.stroke();
   }
 }
@@ -303,10 +304,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     strani.forEach((st, i) => {
       for (const p of st.predmeti || []) {
         videni.add(p);
-        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 2.1;
-        const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
-        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         let el = elementi.get(p);
+        // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
+        const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
+        const h = p.vrsta === "graf" ? p.h : vis || (p.v || 24) * 2.1;
+        const top = oy(i) + (p.vrsta === "graf" ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
         if (!el && !vidno) continue;
         if (!el) {
@@ -336,7 +339,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // zapis po kvadratkih (evklid.js izrisiRacun): vidni pas vrstice kara; radirka malo ožje, laso malo širše
     const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
     if (vis) {
-      const u = tesno ? -0.1 * vis : 0.25 * vis;
+      // rob po višini ene vrstice (ne vseh vrstic prelomljenega zapisa)
+      const ch = Number(el.dataset.ch) || vis;
+      const u = tesno ? -0.1 * ch : 0.25 * ch;
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }

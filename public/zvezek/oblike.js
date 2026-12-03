@@ -7,7 +7,10 @@ import { okvir, dolzina, doDaljice } from "./poteza.js";
 
 export const KARO = 20; // ≈ 5 mm pri povečavi 1
 export const CRTE = 30; // razmik črt na strani s črtami
-export const ROB_X = 60; // rdeča črta roba (3 kare od levega roba)
+export const ROB_X = 20; // levi rob za Evklidov zapis: en kvadratek od roba strani (brez rdeče črte, j 3. 12. 2026)
+// Delitev strani (j 3. 12. 2026): levo dve tretjini za besedilo nalog in rezultate, desno tretjina za račune in
+// stranske zapiske; črta na karu (28 kar od levega roba strani, desni stolpec 12 kar).
+export const DELITEV_X = 560;
 export const PRAG_TOCKE = KARO / 4;
 export const PRAG_KOTA = 7; // stopinj
 
