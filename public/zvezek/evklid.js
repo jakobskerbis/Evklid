@@ -51,10 +51,12 @@ export function predmetIzZapisa(p) {
   const par = cistiParametri(p.par);
   return par ? { ...o, w: z1(p.w), h: z1(p.h), par } : null;
 }
+// ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
+const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
 export function cistiParametri(par) {
   if (!par || typeof par !== "object" || Array.isArray(par)) return null;
   const e = Object.entries(par);
-  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !/^[a-wzA-WZ]$/.test(l) || !stevilo(v, -1e6, 1e6))) return null;
+  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !PARAMETER.test(l) || !stevilo(v, -1e6, 1e6))) return null;
   return Object.fromEntries(e.map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
 }
 
@@ -236,25 +238,29 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   } catch {
     r = null;
   }
+  // drsnik na grafu (ideja 6): y = a·x², y = a·sin x, y = x^a brez a na strani so grafi s parametrom a (privzeto 1),
+  // ki ga učenec premika. Le ko z vrednostmi nastane graf funkcije (a·x + 3 = 0 ostane enačba brez rešitve).
+  let parametri = null;
+  if (par && r && (r.kind === "symeq" || r.error?.code === "missing")) {
+    // črke, ki so na strani (b = 2), vzamemo s strani; ostale so parametri
+    const vse = (r.kind === "symeq" ? r.solveFor || [] : r.error.info?.names || []).filter((l) => l !== "x" && l !== "y");
+    const crke = vse.filter((l) => !(l in vars));
+    if (crke.length >= 1 && crke.length <= MAX_PARAMETROV && crke.every((l) => PARAMETER.test(l))) {
+      const pv = Object.fromEntries(crke.map((l) => [l, Number.isFinite(par[l]) ? par[l] : 1]));
+      const sStrani = rabi || crke.length < vse.length;
+      try {
+        const z = analiziraj({ ...(sStrani ? vars : {}), ...pv });
+        if (z && !z.error && (z.kind === "plot" || z.kind === "func") && Array.isArray(z.plot) && z.plot.length) (r = z), (parametri = pv), (rabi = sStrani);
+      } catch {}
+    }
+  }
   if (!r) return { ...prazno, koti, napaka: { kljuc: "zv.calc.error" } };
   if (r.error) {
     const names = (r.error.info?.names || []).join(", ");
     return { ...prazno, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
-  let graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
-  // drsnik na grafu (ideja 6): y = a·x² brez a na strani je graf s parametrom a (privzeto 1), ki ga učenec premika
-  let parametri = null;
-  if (par && !graf && r.kind === "symeq") {
-    const proste = (r.solveFor || []).filter((l) => /^[a-wzA-WZ]$/.test(l) && !(l in vars));
-    if (proste.length >= 1 && proste.length <= MAX_PARAMETROV && proste.length === (r.solveFor || []).filter((l) => l !== "x" && l !== "y").length) {
-      const pv = Object.fromEntries(proste.map((l) => [l, Number.isFinite(par[l]) ? par[l] : 1]));
-      try {
-        const z = analiziraj({ ...(rabi ? vars : {}), ...pv });
-        if (z && !z.error && Array.isArray(z.plot) && z.plot.length) (graf = z.plot.slice(0, 4)), (parametri = pv);
-      } catch {}
-    }
-  }
+  const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
   let rez = null;
   let opomba = null;
   try {
@@ -885,10 +891,17 @@ const naloziGrafiko = () =>
 // gostejša, da je ostra tudi pri povečavi). Kot narisan v zvezek: prozorno ozadje brez lastne mreže (vidi se papir strani),
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
-export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) {
+// okno: med vlečenjem drsnika ostane okno grafa, kot je bilo (osi ne skačejo); vrne ga v r.okno.
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {} });
+  // zamenja se le slika grafa (drsniki pod njim ostanejo)
+  const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
   if (!r.graf) {
-    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    const n = document.createElement("span");
+    n.className = "zv-predmet-napaka";
+    n.textContent = "?";
+    if (star) star.replaceWith(n);
+    else el.prepend(n);
     el.dataset.ok = "0";
     return r;
   }
@@ -922,22 +935,27 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) 
         return 0;
       }
     }));
-    const fit = fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
-    if (fit) {
+    const fit = okno ? null : fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
+    if (okno) {
+      state.view = { ...okno };
+      state.settings.square = false;
+    } else if (fit) {
       state.view = fit;
       state.settings.square = false;
     } else {
       const v = view.fitBounds?.();
       if (v) state.view = v;
     }
-    if (mreza > 0) {
+    if (mreza > 0 && !okno) {
       state.view = oknoNaKaro(state.view, { w: p.w, h: p.h, g: mreza, kvadratno: !fit, stopinje: P > 0 && p.k !== 1 });
       state.settings.square = false;
     }
-    const cv = document.createElement("canvas");
+    // isto platno, ko je enake velikosti (drsnik riše vsako sličico; iPad ima omejen pomnilnik za platna)
     const k = Math.max(1, Math.min(4, q));
-    cv.width = Math.round(p.w * k);
-    cv.height = Math.round(p.h * k);
+    const W = Math.round(p.w * k), H = Math.round(p.h * k);
+    const cv = star?.tagName === "CANVAS" && star.width === W && star.height === H ? star : document.createElement("canvas");
+    cv.width = W; // tudi počisti platno
+    cv.height = H;
     const g = cv.getContext("2d");
     g.setTransform(k, 0, 0, k, 0, 0);
     view.W = p.w;
@@ -946,11 +964,12 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) 
     // »le pisava ročna«): skozi prave točke kara; številke osi s pisavo roke na vrhu (rob papirja, krivulja jih ne prečka)
     view.render(g, p.w, p.h, { exporting: true });
     pisiOznake(g, state.view, p, mreza, { stopinje: P > 0 && p.k !== 1 });
-    // drsniki (ideja 6) ostanejo, zamenja se le slika grafa
-    const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
-    if (star) star.replaceWith(cv);
-    else el.prepend(cv);
+    if (star !== cv) {
+      for (const a of ["role", "aria-label"]) if (star?.hasAttribute?.(a)) cv.setAttribute(a, star.getAttribute(a));
+      star ? star.replaceWith(cv) : el.prepend(cv);
+    }
     el.dataset.ok = "1";
+    r.okno = { ...state.view };
   } finally {
     view?.destroy?.();
     host.remove();

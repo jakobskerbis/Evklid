@@ -237,7 +237,8 @@ async function odpriZvezek(zid) {
       spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
-          if (r?.parametri && p.par && !samoBranje) dodajDrsnike(el, p, r.parametri, (par) => izrisiGraf(el, { ...p, par }, moznosti(vars)));
+          // med vlečenjem: isto okno (osi ne skačejo) in ostrina 1, da je sproti tudi na iPadu
+          if (r?.parametri && !samoBranje) dodajDrsnike(el, p, r.parametri, (par) => izrisiGraf(el, { ...p, par }, { ...moznosti(vars), q: 1, okno: r.okno }));
         })
         .catch(() => (el.dataset.ok = "0"));
     } else {
@@ -264,8 +265,20 @@ async function odpriZvezek(zid) {
         return `<label class="zv-drsnik"><span data-ime="${esc(l)}">${esc(l)} = ${zapis(v)}</span><input type="range" data-par="${esc(l)}" min="${-meja}" max="${meja}" step="0.0001" value="${v}" aria-label="${esc(t("zv.slider", { ime: l }))}"></label>`;
       })
       .join("");
-    // dotik drsnika ne začne poteze na strani
-    for (const d of ["pointerdown", "touchstart"]) box.addEventListener(d, (e) => e.stopPropagation(), { passive: true });
+    // dotik drsnika ne začne poteze na strani; dlan ob pisalu (iPad) pa drsnika ne premakne: gre na stran, kjer jo
+    // pogon zavrne kot dlan
+    const dlan = (e) => (e.type === "touchstart" || e.pointerType === "touch") && pogon.peroNedavno();
+    let kazalec = false; // drsnik vleče kazalec (pisalo, prst, miška): vrednost se zapiše takoj ob spustu
+    for (const d of ["pointerdown", "touchstart"])
+      box.addEventListener(
+        d,
+        (e) => {
+          if (dlan(e)) return e.preventDefault();
+          if (d === "pointerdown") kazalec = true;
+          e.stopPropagation();
+        },
+        { passive: false },
+      );
     let risem = false;
     let znova = false;
     const narisiSproti = async () => {
@@ -284,11 +297,26 @@ async function odpriZvezek(zid) {
       box.querySelector(`[data-ime="${CSS.escape(l)}"]`).textContent = `${l} = ${zapis(par[l])}`;
       narisiSproti();
     });
-    box.addEventListener("change", () => {
+    // vrednost se zapiše (en korak zgodovine) ob spustu; s puščicami na tipkovnici, ko drsnik miruje (ne vsak pritisk)
+    let zapisi = 0;
+    const zapisi_ = () => {
+      clearTimeout(zapisi);
+      if (!el.isConnected) return;
       const cist = Object.fromEntries(Object.entries(par).map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
       if (Object.entries(cist).every(([l, v]) => p.par?.[l] === v)) return;
       pogon.zamenjajPredmet(p, { ...p, id: noviId(), par: cist });
+    };
+    box.addEventListener("change", () => {
+      clearTimeout(zapisi);
+      if (kazalec) return (kazalec = false), zapisi_();
+      zapisi = setTimeout(zapisi_, 600);
     });
+    box.addEventListener("focusout", () => zapisi && zapisi_());
+    // drsnik mora biti dosegljiv bralniku zaslona (role="img" bi ga skril); slika ima svoj opis
+    el.setAttribute("role", "group");
+    el.querySelector(":scope > canvas")?.setAttribute("role", "img");
+    el.querySelector(":scope > canvas")?.setAttribute("aria-label", el.getAttribute("aria-label") || p.vnos);
+    el.classList.add("zv-z-drsniki");
     el.append(box);
   }
   let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)

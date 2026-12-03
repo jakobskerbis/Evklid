@@ -557,17 +557,35 @@ test("Zvezek: drsnik na grafu (y = a·x²: drsnik za a, graf se riše sproti, sp
       assert.equal(await p.locator(".zv-drsniki span").textContent(), "a = 1,00");
       const slika = () => p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas').toDataURL());
       const prej = await slika();
+      // drsnik je na vrhu (plast svežih potez ga ne prekrije): pravi poteg z miško
+      const b = await drsnik.boundingBox();
+      const [cx, cy] = [b.x + b.width / 2, b.y + b.height / 2];
+      assert.equal(await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.dataset.par, [cx, cy]), "a");
+      await p.mouse.move(cx, cy);
+      await p.mouse.down();
+      for (let k = 1; k <= 8; k++) await p.mouse.move(cx - (k * b.width) / 32, cy);
+      await p.waitForFunction((s) => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas')?.toDataURL() !== s, prej, { timeout: 15000 });
+      await p.mouse.up();
+      const vrednost = Math.round(Number(await drsnik.inputValue()) * 1e4) / 1e4;
+      assert.ok(vrednost < 0, `a = ${vrednost}`);
+      let s;
+      await p.waitForFunction(() => document.querySelector(".zv-drsniki span")?.textContent !== "a = 1,00");
+      await p.waitForFunction((v) => Number(document.querySelector('.zv-predmet[data-vrsta="graf"] .zv-drsniki input')?.value) === v && document.querySelector(".zv-stanje")?.dataset.stanje === "saved", vrednost, { timeout: 15000 });
+      // nastavljena vrednost: −2,5 (s tipkovnico in dogodkom, kot na računalniku)
       await drsnik.evaluate((el) => {
         el.value = "-2.5";
         el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
       });
       await p.waitForFunction(() => document.querySelector(".zv-drsniki span")?.textContent === "a = −2,50");
-      await p.waitForFunction((s) => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas')?.toDataURL() !== s, prej, { timeout: 15000 });
-      await drsnik.evaluate((el) => el.dispatchEvent(new Event("change", { bubbles: true })));
-      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"] .zv-drsniki input')?.value === "-2.5", null, { timeout: 15000 });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"] .zv-drsniki input')?.value === "-2.5" && document.querySelector('.zv-predmet[data-vrsta="graf"]')?.dataset.ok === "1", null, { timeout: 15000 });
+      await p.waitForTimeout(800);
       await posnetek(p, "12-drsnik");
-      let s = await streznik(p, a.sid, z.id);
+      s = await streznik(p, a.sid, z.id);
       assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.par), [{ a: -2.5 }]);
+      // en sam korak zgodovine za poteg in en za −2,5: razveljavi vrne vrednost s potega
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction((v) => Number(document.querySelector('.zv-predmet[data-vrsta="graf"] .zv-drsniki input')?.value) === v, vrednost, { timeout: 15000 });
       // razveljavi vrne a = 1
       await p.locator("[data-razveljavi]").click();
       await p.waitForFunction(() => document.querySelector(".zv-drsniki span")?.textContent === "a = 1,00", null, { timeout: 15000 });

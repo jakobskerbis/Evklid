@@ -105,7 +105,7 @@ const MAX_PARAMETROV = 3;
 function cistiParametri(par) {
   if (!par || typeof par !== "object" || Array.isArray(par)) return null;
   const e = Object.entries(par);
-  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !/^[a-wzA-WZ]$/.test(l) || !stevilo(v, -1e6, 1e6))) return null;
+  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !/^(?!r$)[a-wzA-WZ]$/.test(l) || !stevilo(v, -1e6, 1e6))) return null;
   return Object.fromEntries(e.map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
 }
 
