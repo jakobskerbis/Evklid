@@ -85,8 +85,8 @@ async function withServer(prepisi, fn, { namigi = [], skice = [], rokopisi = [] 
   }
 }
 
-async function odpri(base, racun) {
-  const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+async function odpri(base, racun, kontekst = {}) {
+  const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, ...kontekst });
   await ctx.addCookies(Object.entries(racun.jar).map(([name, value]) => ({ name, value, url: base })));
   await ctx.addInitScript((id) => {
     localStorage.setItem("evklid.tour", "done");
@@ -1100,7 +1100,7 @@ test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezervi
   });
 });
 
-test("Zvezek: iskanje po rokopisu (ideja 15): zapuščena stran se prepiše v ozadju enkrat na različico, iskanje jo najde", opts, async () => {
+test("Zvezek: iskanje po rokopisu (ideja 15): stran, ki miruje, se v ozadju prepiše enkrat na različico, iskanje jo najde (tudi samo za branje)", opts, async () => {
   const rokopisi = ["Kvadratna enačba ima dve rešitvi", "Odvod produkta"];
   await withServer(
     [],
@@ -1108,43 +1108,74 @@ test("Zvezek: iskanje po rokopisu (ideja 15): zapuščena stran se prepiše v oz
       const a = await signup(A);
       const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Algebra" } })).body.zvezek;
       const { ctx, p, napake } = await odpri(base, a);
+      const pocakajPrepis = async (n) => {
+        for (let k = 0; k < 100 && strani.length < n; k++) await p.waitForTimeout(100);
+        assert.equal(strani.length, n);
+      };
       try {
+        await p.clock.install();
         await vZvezek(p);
         await p.locator(`[data-zv-odpri="${z.id}"]`).click();
         await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
         await poteza(p, crta([100, 160], [400, 170]));
         await poteza(p, crta([100, 200], [380, 210]));
-        // nova stran: prva je zapuščena in se po shranjevanju prepiše (slika rokopisa JPEG)
-        await p.locator("[data-zv-nova]").click();
-        await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
-        for (let k = 0; k < 150 && !strani.length; k++) await p.waitForTimeout(100);
-        assert.equal(strani.length, 1, "prva stran je prepisana");
+        await streznik(p, a.sid, z.id);
+        // dve potezi: premalo za prepis
+        await p.clock.runFor(70_000);
+        await p.waitForTimeout(300);
+        assert.equal(strani.length, 0, "stran z dvema potezama se ne pošlje");
+        await poteza(p, crta([100, 240], [300, 250]));
+        await streznik(p, a.sid, z.id);
+        // med pisanjem (manj kot minuto po zadnji potezi) se ne pošlje
+        await p.clock.runFor(31_000);
+        await p.waitForTimeout(300);
+        assert.equal(strani.length, 0, "stran, ki se je pravkar spremenila, se ne pošlje");
+        await p.clock.runFor(60_000); // pregled je vsakih 30 s
+        await pocakajPrepis(1);
         assert.equal(strani[0].mediaType, "image/jpeg");
-        // iskanje: rokopis prve strani (brez strešic), prazna druga stran se ne pošlje
+        // iskanje: rokopis (brez strešic)
         await p.locator("[data-zv-kazalo]").click();
         await p.locator(".zv-okence-kazalo input[name=q]").fill("enacba resitvi");
         await p.locator(".zv-zadetek").first().waitFor();
         assert.equal(await p.locator(".zv-zadetek").count(), 1);
         assert.match(await p.locator(".zv-zadetek").first().innerText(), /Rokopis[\s\S]*Kvadratna enačba/);
         await posnetek(p, "26-iskanje-rokopis");
-        await p.locator(".zv-okence-kazalo input[name=q]").press("Enter");
+        await p.locator(".zv-okence-kazalo [data-zv-preklici]").click();
         await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
-        await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0");
-        assert.equal(strani.length, 1, "nespremenjena stran se ne prepiše znova");
-        // sprememba strani 1, nato na stran 2: nov prepis iste strani
-        await poteza(p, crta([100, 260], [300, 270]));
-        await p.locator(".zv-slicica[data-i='1']").click();
-        for (let k = 0; k < 150 && strani.length < 2; k++) await p.waitForTimeout(100);
-        assert.equal(strani.length, 2, "spremenjena stran se prepiše znova");
+        // nespremenjena stran se ne pošlje znova (ne strežniku, ne AI)
+        const poslano = [];
+        p.on("request", (r) => r.url().endsWith("/zvezek/prepis") && poslano.push(r.url()));
+        await p.clock.runFor(65_000);
+        await p.waitForTimeout(300);
+        assert.deepEqual(poslano, [], "nespremenjena stran se ne pošlje znova");
+        // sprememba: po minuti mirovanja nov prepis iste strani
+        await poteza(p, crta([100, 280], [300, 290]));
+        await streznik(p, a.sid, z.id);
+        await p.clock.runFor(95_000);
+        await pocakajPrepis(2);
         await p.locator("[data-zv-kazalo]").click();
-        await p.locator(".zv-okence-kazalo input[name=q]").fill("odvod");
-        await p.locator(".zv-zadetek").first().waitFor();
         await p.locator(".zv-okence-kazalo input[name=q]").fill("kvadratna");
         await p.locator(".zv-iskanje-zadetki", { hasText: "Ni zadetkov" }).waitFor();
+        await p.locator(".zv-okence-kazalo input[name=q]").fill("odvod");
+        await p.locator(".zv-zadetek").first().waitFor();
         await p.locator(".zv-okence-kazalo [data-zv-preklici]").click();
         assert.deepEqual(napake, []);
       } finally {
         await ctx.close();
+      }
+      // računalnik (samo za branje): rokopis je najden, nič se ne pošlje
+      const pc = await odpri(base, a, { viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false });
+      try {
+        await vZvezek(pc.p);
+        await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await pc.p.locator("[data-zv-kazalo]").click();
+        await pc.p.locator(".zv-okence-kazalo input[name=q]").fill("produkta");
+        await pc.p.locator(".zv-zadetek", { hasText: "Rokopis" }).waitFor();
+        assert.equal(strani.length, 2);
+        assert.deepEqual(pc.napake, []);
+      } finally {
+        await pc.ctx.close();
       }
     },
     { rokopisi },

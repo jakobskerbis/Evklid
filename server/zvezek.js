@@ -350,7 +350,9 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
       const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik }, s);
       if (out.mock) return res.json({ ...prazno, code: "mock" });
       if (out.usage) usage.log(s.id, out.model, out.usage, kind);
-      res.json(out.odgovor || { ...prazno, code: "neberljivo" });
+      // zapis rezultata šele po zapisu porabe (plačan klic AI se šteje v mejo tudi, če zapis ne uspe)
+      const odgovor = out.poLogu ? out.poLogu() : out.odgovor;
+      res.json(odgovor || { ...prazno, code: "neberljivo" });
     } catch (err) {
       console.error(`[evklid] ${kind}:`, err?.message || err);
       res.status(502).json({ error: napakaAi, code: "mock" });
@@ -397,8 +399,20 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // različica se vrne brez AI. Stran brez berljivega besedila dobi prazen prepis (ne pošlje se znova).
   const stranZaPrepis = (s, b) => {
     const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ?").get(id(b.zid), s.id);
-    return z && db.prepare("SELECT id, razlicica FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(b.sid), z.id, s.id);
+    return z && db.prepare("SELECT id, razlicica, datetime('now') AS zdaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(b.sid), z.id, s.id);
   };
+  // Zapis prepisa le, če je stran še učenčeva, ista ali novejša različica in ni nastala po začetku prepisa (id
+  // izbrisane strani lahko dobi nova stran, tudi drugega učenca). Prazen prepis (neberljivo) se shrani, da se ta
+  // različica ne pošilja znova.
+  const shraniPrepis = (s, st, razlicica, besedilo) =>
+    db
+      .prepare(
+        `INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo)
+         SELECT id, student_id, ?, ? FROM zvezek_strani WHERE id = ? AND student_id = ? AND razlicica >= ? AND created_at <= ?
+         ON CONFLICT(stran_id) DO UPDATE SET razlicica = excluded.razlicica, besedilo = excluded.besedilo, updated_at = datetime('now')
+         WHERE excluded.razlicica >= zvezek_prepisi.razlicica`,
+      )
+      .run(razlicica, seal(besedilo), st.id, s.id, razlicica, st.zdaj).changes > 0;
   r.post("/prepis", (req, res) => {
     let st = null;
     return klicAi(req, res, {
@@ -412,17 +426,20 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
         st = stranZaPrepis(s, req.body);
         if (!st) return { status: 404, body: { error: "Stran ne obstaja." } };
         if (req.body.razlicica !== st.razlicica) return { status: 409, body: { error: "Stran je bila medtem spremenjena.", code: "zvezek_razlicica", razlicica: st.razlicica } };
-        const prej = db.prepare("SELECT razlicica, besedilo FROM zvezek_prepisi WHERE stran_id = ?").get(st.id);
+        const prej = db.prepare("SELECT razlicica, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ?").get(st.id, s.id);
         return prej?.razlicica === st.razlicica ? { body: { besedilo: unseal(prej.besedilo, ""), razlicica: prej.razlicica } } : null;
       },
       izvedi: async (slika, s) => {
         const out = await prepisFn(slika);
-        if (out.text == null) return { ...out, odgovor: null };
-        // stran se je med prepisom morda spremenila: prepis velja za poslano različico (odjemalec ga ob naslednji pošlje znova)
-        db.prepare(
-          "INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) VALUES (?, ?, ?, ?) ON CONFLICT(stran_id) DO UPDATE SET razlicica = excluded.razlicica, besedilo = excluded.besedilo, updated_at = datetime('now') WHERE excluded.razlicica >= zvezek_prepisi.razlicica",
-        ).run(st.id, s.id, req.body.razlicica, seal(out.text));
-        return { ...out, odgovor: { besedilo: out.text, razlicica: req.body.razlicica } };
+        // stran se je med prepisom morda spremenila: prepis velja za poslano različico (odjemalec pošlje novo, ko stran miruje)
+        const besedilo = out.text ?? "";
+        return {
+          ...out,
+          poLogu: () => {
+            shraniPrepis(s, st, req.body.razlicica, besedilo);
+            return { besedilo, razlicica: req.body.razlicica, ...(out.text == null ? { code: "neberljivo" } : {}) };
+          },
+        };
       },
     });
   });

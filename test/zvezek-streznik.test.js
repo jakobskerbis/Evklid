@@ -393,13 +393,13 @@ test("prepis strani za iskanje (ideja 15): le shranjena različica, enkrat na ra
         const v = store.db.prepare("SELECT besedilo FROM zvezek_prepisi").get();
         assert.ok(!v.besedilo.includes("Kvadratna"), "prepis je šifriran");
         assert.deepEqual((await a.c(`${pot}/${z.id}/prepisi`)).body, { prepisi: [{ sid: s1.id, razlicica: 2, besedilo: "Kvadratna enačba x^2-5x+6=0" }] });
-        // nova različica: neberljivo se ne shrani (stari prepis ostane do naslednjega)
+        // nova različica, neberljiva: shrani se prazen prepis (ta različica se ne pošlje znova, brez novega klica AI)
         await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza(), poteza(80, 80)]), razlicica: 2 } });
         r = await prepis({ razlicica: 3 });
-        assert.deepEqual(r.body, { besedilo: null, code: "neberljivo" });
-        assert.equal((await a.c(`${pot}/${z.id}/prepisi`)).body.prepisi[0].razlicica, 2);
+        assert.deepEqual(r.body, { besedilo: "", razlicica: 3, code: "neberljivo" });
         r = await prepis({ razlicica: 3 });
-        assert.equal(r.body.razlicica, 3);
+        assert.deepEqual(r.body, { besedilo: "", razlicica: 3 });
+        assert.equal(klici.length, 2);
         // izbris strani pobriše prepis
         await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
         assert.equal((await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "DELETE" })).status, 200);
@@ -435,6 +435,47 @@ test("prepis strani: največ 12 v minuti, namig ima svojo omejitev", async () =>
       assert.equal(r.body.code, "prevec");
       assert.notEqual((await a.c(`${pot}/namig`, { method: "POST", body: { image: slika } })).status, 429, "namig ima svojo omejitev");
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 12);
+    },
+    { zvezekPrepisFn },
+  );
+});
+
+test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem strani ne pride k drugemu učencu, poraba se šteje", async () => {
+  let spusti;
+  let klicev = 0;
+  const zvezekPrepisFn = async () => {
+    klicev++;
+    if (klicev === 1) await new Promise((ok) => (spusti = ok));
+    return { text: `SKRIVNOST ${klicev}`, usage: { input_tokens: 1600, output_tokens: 10 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: `${A}; ${B}` },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const b = await signup(B);
+      const slika = "data:image/jpeg;base64,/9j/4AAQ";
+      const potA = `/api/students/${a.sid}/zvezek`;
+      const potB = `/api/students/${b.sid}/zvezek`;
+      const z = (await a.c(potA, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+      const s2 = (await a.c(`${potA}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+      // B z dostopom do Zvezka ne more prepisati ali brati A-jeve strani
+      assert.equal((await b.c(`${potB}/prepis`, { method: "POST", body: { zid: z.id, sid: s2.id, razlicica: s2.razlicica, image: slika } })).status, 404);
+      assert.equal((await b.c(`${potB}/${z.id}/prepisi`)).status, 404);
+      // A-jev prepis je v teku, A stran izbriše, B dobi novo stran (lahko z istim id)
+      const vTeku = a.c(`${potA}/prepis`, { method: "POST", body: { zid: z.id, sid: s2.id, razlicica: s2.razlicica, image: slika } });
+      while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
+      assert.equal((await a.c(`${potA}/${z.id}/strani/${s2.id}`, { method: "DELETE" })).status, 200);
+      const zb = (await b.c(potB, { method: "POST", body: { naslov: "B" } })).body.zvezek;
+      const sb = (await b.c(`${potB}/${zb.id}`)).body.strani[0];
+      spusti();
+      assert.equal((await vTeku).status, 200);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0, "prepis izbrisane strani se ne zapiše");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n, 1, "plačan klic se šteje");
+      const r = await b.c(`${potB}/prepis`, { method: "POST", body: { zid: zb.id, sid: sb.id, razlicica: sb.razlicica, image: slika } });
+      assert.equal(r.body.besedilo, "SKRIVNOST 2", `B dobi svoj prepis, ne A-jevega (stran ${sb.id}, prej ${s2.id})`);
+      // izbris zvezka pobriše prepise
+      assert.equal((await b.c(`${potB}/${zb.id}`, { method: "DELETE" })).status, 200);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0);
     },
     { zvezekPrepisFn },
   );

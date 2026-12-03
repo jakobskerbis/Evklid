@@ -18,7 +18,8 @@ export const normaliziraj = (s) =>
 export function besedilaStrani(st, naloge = null, rokopis = null) {
   const out = [];
   if (st.jz?.ime) out.push({ vir: "jz", besedilo: st.jz.ime });
-  const r = st.id != null && rokopis?.get(st.id)?.besedilo;
+  // prepis rokopisa velja, dokler je na strani rokopis (vse zbrisano: stari prepis se ne išče)
+  const r = st.id != null && st.poteze?.some((s) => s.o === "pero") && rokopis?.get(st.id)?.besedilo;
   if (r) out.push({ vir: "rokopis", besedilo: r });
   for (const p of st.predmeti || []) {
     if (p.vrsta === "foto")
