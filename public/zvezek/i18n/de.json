@@ -191,6 +191,7 @@
   "zv.replay.play": "Abspielen",
   "zv.replay.pause": "Anhalten",
   "zv.replay.again": "Nochmal",
+  "zv.replay.end": "Bis zum Ende",
   "zv.replay.speed": "Geschwindigkeit",
   "zv.replay.empty": "Auf dieser Seite steht noch nichts."
 }

@@ -193,6 +193,7 @@ export default {
   "zv.replay.play": "Predvajaj",
   "zv.replay.pause": "Ustavi",
   "zv.replay.again": "Znova",
+  "zv.replay.end": "Do konca",
   "zv.replay.speed": "Hitrost",
   "zv.replay.empty": "Na tej strani še ni pisanja.",
 };

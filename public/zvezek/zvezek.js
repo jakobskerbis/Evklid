@@ -500,10 +500,19 @@ async function odpriZvezek(zid) {
       brezPreklica: true,
       razred: "zv-okence-posnetek",
       ob: (d) => {
+        // Velikost platna po prostoru, ki ostane okencu (največ višina zaslona − 24 točk): na nizkem zaslonu (telefon
+        // ležeče) so gumbi ob platnu (zvezek.css), sicer pod njim; izmeri se, kar ni platno.
         const oder = d.querySelector(".zv-posnetek-oder");
-        const sirina = Math.max(200, Math.min(720, (oder.clientWidth || 616) - 16, ((innerHeight - 220) * 800) / 1120));
+        const cv = d.querySelector("canvas");
+        cv.style.width = cv.style.height = "0px";
+        const visina = Math.min(innerHeight, visualViewport?.height || innerHeight) - 24;
+        const obStrani = getComputedStyle(d.querySelector("form")).display === "grid";
+        const robovi = d.offsetHeight - d.clientHeight + parseFloat(getComputedStyle(d).paddingTop) * 2;
+        const ostalo = obStrani ? robovi + 16 : d.scrollHeight + d.offsetHeight - d.clientHeight;
+        const sirinaMax = obStrani ? d.clientWidth - 40 - 16 - 232 : oder.clientWidth - 16;
+        const sirina = Math.max(120, Math.min(720, sirinaMax, ((visina - ostalo) * STRAN_W) / STRAN_H));
         const gumb = d.querySelector("[data-pn-igraj]");
-        pred = ustvariPredvajalnik(d.querySelector("canvas"), st, {
+        pred = ustvariPredvajalnik(cv, st, {
           sirina: Math.floor(sirina),
           obStanju: (igra, konec) => {
             gumb.classList.toggle("zv-pn-igra", igra);
@@ -518,12 +527,14 @@ async function odpriZvezek(zid) {
           if (!b) return;
           if (b.hasAttribute("data-pn-igraj")) return b.classList.contains("zv-pn-igra") ? pred.ustavi() : pred.igraj();
           if (b.hasAttribute("data-pn-znova")) return pred.znova();
+          if (b.hasAttribute("data-pn-konec")) return pred.doKonca();
           if (b.dataset.pnHitrost) {
             pred.nastaviHitrost(Number(b.dataset.pnHitrost));
             d.querySelectorAll("[data-pn-hitrost]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
           }
         });
-        pred.igraj();
+        // zmanjšano gibanje: posnetek se ne začne sam (učenec pritisne Predvajaj)
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) pred.igraj();
       },
     });
     pred?.unici();

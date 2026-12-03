@@ -191,6 +191,7 @@
   "zv.replay.play": "Lejátszás",
   "zv.replay.pause": "Szünet",
   "zv.replay.again": "Újra",
+  "zv.replay.end": "A végére",
   "zv.replay.speed": "Sebesség",
   "zv.replay.empty": "Ezen az oldalon még nincs írás."
 }

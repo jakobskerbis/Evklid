@@ -191,6 +191,7 @@
   "zv.replay.play": "Pokreni",
   "zv.replay.pause": "Zaustavi",
   "zv.replay.again": "Ponovno",
+  "zv.replay.end": "Do kraja",
   "zv.replay.speed": "Brzina",
   "zv.replay.empty": "Na ovoj stranici još nema pisanja."
 }

@@ -191,6 +191,7 @@
   "zv.replay.play": "Play",
   "zv.replay.pause": "Pause",
   "zv.replay.again": "Again",
+  "zv.replay.end": "To the end",
   "zv.replay.speed": "Speed",
   "zv.replay.empty": "There is no writing on this page yet."
 }
