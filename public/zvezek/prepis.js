@@ -52,7 +52,8 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
   function esc_(e) {
     if (e.key === "Escape" && odprta) (e.preventDefault(), zapri({ dejanje: null }));
   }
-  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false } = {}) {
+  // vars: spremenljivke s strani nad zapisom (a = 5), da predogled kaže isto kot zapis na strani
+  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false, vars = {} } = {}) {
     zapri({ dejanje: null });
     return new Promise((razresi) => {
       const el = document.createElement("section");
@@ -91,7 +92,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         const moj = ++st;
         const besedilo = polje.value;
         return (async () => {
-          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText }).catch(() => null) : null;
+          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText, vars }).catch(() => null) : null;
           if (moj !== st || !odprta || odprta.el !== el) return;
           zadnji = r;
           izracunanZa = besedilo;
