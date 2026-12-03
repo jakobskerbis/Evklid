@@ -1134,6 +1134,23 @@ test("način E-papir: črno-belo črnilo in temnejši kvadratki, gumb ostane na 
       assert.equal(await gumb().getAttribute("aria-pressed"), "true");
       await p.locator("#toast", { hasText: "črno-belo" }).waitFor();
       assert.equal(await p.evaluate(() => document.body.classList.contains("zv-epapir")), true);
+      // kopija za tisk in PDF (tisk.js, .zv-tisk pod body) ostane barvna; sivine le na zaslonu urejevalnika
+      assert.deepEqual(
+        await p.evaluate(() => {
+          const t = document.createElement("div");
+          t.className = "zv-tisk";
+          t.innerHTML = '<div class="zv-predmet"></div>';
+          document.body.append(t);
+          const u = document.createElement("div");
+          u.className = "zv-predmet";
+          document.querySelector(".zv-urejevalnik").append(u);
+          const f = [getComputedStyle(t.firstChild).filter, getComputedStyle(u).filter === "none" ? "none" : "sivine"];
+          t.remove();
+          u.remove();
+          return f;
+        }),
+        ["none", "sivine"],
+      );
       const crna = await barva(300, 300);
       assert.ok(Math.max(...crna) < 60, `črno črnilo ${crna}`);
       // kvadratek (x = 200) temnejši kot prej, list bel

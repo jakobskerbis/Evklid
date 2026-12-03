@@ -99,3 +99,60 @@ test("ravna črta in lik: trajanje po dolžini, riše se postopno (ne naenkrat)"
     [0, 0, 0.5],
   ]);
 });
+
+// Predvajalnik s celimi potezami (način E-papir): platno se nariše le, ko je nova poteza cela, delne poteze ni nikoli.
+test("predvajalnik, cele poteze (E-papir): izris le ob novi celi potezi, brez delne poteze", async () => {
+  const { ustvariPredvajalnik } = await import("../public/zvezek/posnetek.js");
+  const klici = (ime) => {
+    const n = {};
+    const ctx = new Proxy(
+      {},
+      {
+        get: (o, k) => (k in o ? o[k] : (...a) => ((n[k] = (n[k] || 0) + 1), k === "createLinearGradient" || k === "createPattern" ? { addColorStop() {} } : undefined)),
+        set: (o, k, v) => ((o[k] = v), true),
+      },
+    );
+    return { ime, n, width: 0, height: 0, style: {}, getContext: () => ctx };
+  };
+  const g = globalThis;
+  const prej = { document: g.document, devicePixelRatio: g.devicePixelRatio, raf: g.requestAnimationFrame, caf: g.cancelAnimationFrame, Path2D: g.Path2D };
+  let naslednji = null;
+  g.document = { createElement: () => klici("plast") };
+  g.devicePixelRatio = 1;
+  g.requestAnimationFrame = (f) => ((naslednji = f), 1);
+  g.cancelAnimationFrame = () => {};
+  g.Path2D = class {
+    constructor() {
+      return new Proxy({}, { get: () => () => {} });
+    }
+  };
+  try {
+    const stran = { predloga: "prazno", poteze: [s(10), s(10)] };
+    const pogon = (celePoteze) => {
+      const platno = klici("platno");
+      const p = ustvariPredvajalnik(platno, stran, { sirina: 400, celePoteze });
+      p.nastaviHitrost(1);
+      const zacetek = { ...platno.n };
+      p.igraj();
+      // slike po 10 ms (dt je omejen na 100 ms) do konca: 100 + 150 + 100 ms
+      for (let t = 10; naslednji && t <= 1000; t += 10) {
+        const f = naslednji;
+        naslednji = null;
+        f(performance.now() + t);
+      }
+      return { zacetek, n: platno.n, p };
+    };
+    const cele = pogon(true);
+    // začetna slika (papir) + ena slika ob vsaki celi potezi; dve plasti na sliko
+    assert.equal(cele.n.drawImage, cele.zacetek.drawImage + 2 * 2, `izrisi: ${cele.n.drawImage}`);
+    // poteza peresa se riše s fill(pot), ravna s stroke; papir »prazno« le s fillRect
+    assert.equal((cele.n.stroke || 0) + (cele.n.fill || 0), 0, "na glavnem platnu ni delne poteze");
+    const sproti = pogon(false);
+    assert.ok(sproti.n.drawImage > cele.n.drawImage * 3, `brez celih potez se riše vsako sliko (${sproti.n.drawImage})`);
+    assert.ok((sproti.n.stroke || 0) + (sproti.n.fill || 0) > 0, "delna poteza se riše na glavno platno");
+  } finally {
+    for (const [k, v] of Object.entries({ document: prej.document, devicePixelRatio: prej.devicePixelRatio, requestAnimationFrame: prej.raf, cancelAnimationFrame: prej.caf, Path2D: prej.Path2D }))
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+  }
+});

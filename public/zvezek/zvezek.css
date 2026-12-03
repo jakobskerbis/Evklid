@@ -437,6 +437,7 @@ body.zv-epapir .zv-okence {
   --text: #000;
   --muted: #000;
   --accent: #000;
+  --accent-soft: #fff;
   color: #000;
   background: #fff;
 }
@@ -453,12 +454,15 @@ body.zv-epapir .zv-okence::backdrop { background: rgb(0 0 0 / 0.25); }
 body.zv-epapir .zv-okence .ghost,
 body.zv-epapir .zv-okence .zv-gumb { border: 1.5px solid #000; background: #fff; color: #000; }
 body.zv-epapir .zv-okence .primary { background: #000; color: #fff; border: 1.5px solid #000; }
-body.zv-epapir .zv-pika,
-body.zv-epapir .zv-predmet,
-body.zv-epapir .zv-jezicek,
-body.zv-epapir .zv-jez-trak,
-body.zv-epapir .zv-jez-pika,
-body.zv-epapir .zv-posnetek-platno { filter: grayscale(1) contrast(1.4); }
+/* le na zaslonu urejevalnika (kopija za tisk in PDF, .zv-tisk, ostane barvna kot rokopis); barvne pike črnila
+   (gumb »Slog« in izbira) ostanejo barvne (barvni e-papir jih pokaže, črno-beli v sivinah) */
+body.zv-epapir .zv-urejevalnik .zv-predmet,
+body.zv-epapir .zv-urejevalnik .zv-jezicek,
+body.zv-epapir .zv-urejevalnik .zv-jez-trak,
+body.zv-epapir .zv-urejevalnik .zv-jez-pika,
+body.zv-epapir .zv-okence .zv-posnetek-platno { filter: grayscale(1) contrast(1.4); }
+body.zv-epapir .zv-urejevalnik .zv-kotomer { filter: none; }
+body.zv-epapir .zv-urejevalnik .zv-barve .zv-pika { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #000 !important; }
 body.zv-epapir .zv-slicica { border: 1.5px solid #000; }
 body.zv-epapir .zv-slicica[aria-current="page"] { outline: 3px solid #000; outline-offset: 0; }
 body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }

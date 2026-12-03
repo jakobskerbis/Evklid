@@ -104,10 +104,16 @@ export async function showZvezek(deps) {
   }
   await knjiznica();
 }
+// E-papir velja le v odprtem zvezku; tudi če se urejevalnik ni odprl do konca (napaka med odpiranjem), ga ob odhodu ni.
+const brezEpapirja = () => {
+  nastaviEpapir(false);
+  document.body.classList.remove("zv-epapir");
+};
 export async function leaveZvezek() {
   document.body.classList.remove("zvezek-odprt");
   const u = urejevalnik;
   urejevalnik = null;
+  brezEpapirja(); // pred čakanjem na shranjevanje: ne izklopi zvezka, ki se medtem že odpre znova
   await u?.zapri();
 }
 
@@ -117,6 +123,7 @@ function ctx() {
 async function knjiznica() {
   const u = urejevalnik;
   urejevalnik = null;
+  brezEpapirja();
   await u?.zapri();
   await prikaziKnjiznico(ctx());
   D.box().querySelector("h1")?.focus({ preventScroll: true });
@@ -529,7 +536,14 @@ async function odpriZvezek(zid) {
     const cv = document.createElement("canvas");
     cv.width = STRAN_W;
     cv.height = STRAN_H;
-    risiStran(cv.getContext("2d"), { ...st, predloga: "prazno" }, 1);
+    // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
+    const ep = jeEpapir();
+    nastaviEpapir(false);
+    try {
+      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno" }, 1);
+    } finally {
+      nastaviEpapir(ep);
+    }
     const url = cv.toDataURL("image/jpeg", 0.85);
     cv.width = cv.height = 0;
     return url;

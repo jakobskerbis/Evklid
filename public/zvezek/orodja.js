@@ -147,7 +147,13 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       nastavitve.odpri();
       return;
     }
-    else if (b.hasAttribute("data-epapir")) (epapir?.nastavi(!epapir.je()), odpriSlog(false));
+    else if (b.hasAttribute("data-epapir")) {
+      epapir?.nastavi(!epapir.je());
+      // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«
+      const odprto = el.classList.contains("zv-slog-odprt");
+      odpriSlog(false);
+      if (odprto && b.contains(document.activeElement)) el.querySelector("[data-slog]")?.focus();
+    }
     shrani();
     osvezi();
     if (st.orodje !== prej) obOrodje(st.orodje);
