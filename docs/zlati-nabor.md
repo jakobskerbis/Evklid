@@ -83,7 +83,9 @@ ustavi že pri ~1,2–1,5 $ porabe. Ob meji ne začne novih primerov, začete oc
 ocenjeno; nedokončani primeri so v izidu brez ocene. Če del ostane nedokončan, ga ponovi z `--primeri id1,id2`.
 
 Drugi argumenti: `--skupine bio,kem` (izbor skupin; `preizkus3` in `skrito` samo izrecno), `--primeri id1,id2`, `--kandidat`
-(kandidat poziva, izid z »-kandidat« v imenu), `--hkrati 3`. Brezplačno: `--suho` (izbor in rezerva), `--preizkus`
+(kandidat poziva, izid z »-kandidat« v imenu), `--kandidat-koda` (kandidat kode z istim pozivom: vklopi spremembo, ki je na main
+izklopljena, `EVKLID_KANDIDAT_KODA=1`; izid z »-koda« v imenu; kateri kandidat je vklopljen, pove `opombePomociOn` in podobna stikala v kodi, en naenkrat;
+primerjava po delih, npr. `--primerjaj data/meri-zlati-nabor-1-8.json data/meri-zlati-nabor-koda-1-8.json`), `--hkrati 3`. Brezplačno: `--suho` (izbor in rezerva), `--preizkus`
 (preizkusni odgovori brez ključa).
 
 ## Primerjava pred in po (0 $)

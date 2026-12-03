@@ -199,6 +199,9 @@ test("meri-zlati-nabor: --suho brez klica; neveljavni argumenti in preizkus3 bre
   assert.equal(kand.status, 0, kand.stderr);
   assert.match(kand.stdout, /Različica: KANDIDAT .*izid data\/meri-zlati-nabor-kandidat-2-3\.json/);
   assert.match(kand.stdout, /^55 primerov/m);
+  const koda = spawnSync(process.execPath, [skripta, "--suho", "--kandidat-koda", "--del", "1-8"], { encoding: "utf8", env });
+  assert.equal(koda.status, 0, koda.stderr);
+  assert.match(koda.stdout, /Različica: trenutni inštruktor \+ kandidat kode \(system_prompt\.md\); izid data\/meri-zlati-nabor-koda-1-8\.json/);
   // Argumenti morajo prestati filter vnosov v .github/workflows/meri.yml (samo a-z 0-9 presledek , = . -).
   const wf = fs.readFileSync(new URL("../.github/workflows/meri.yml", import.meta.url), "utf8");
   const vzorec = /if \[\[ ! "\$ARGUMENTI" =~ \^\[(.*?)\]\*\$ \]\]/.exec(wf);

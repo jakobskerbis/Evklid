@@ -1,7 +1,10 @@
 // P1-6: strežnik šteje zatike pri trenutni nalogi (server/stopnja-namiga.js) in pove stopničko lestvice pomoči.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { stopnjaNamiga, prosiZaPomoc, STOPNICKE } from "../server/stopnja-namiga.js";
+import { stopnjaNamiga, prosiZaPomoc, STOPNICKE, neRazume, nerazumevanjeOpomba, opombaPomoci, opombePomociOn, POMOC_TAG } from "../server/stopnja-namiga.js";
+import { openDb } from "../server/db.js";
+import { createApp } from "../server/app.js";
+import { isHiddenNote } from "../server/skrite-opombe.js";
 
 const meta = ({ error = 0, mode = "A", topic = "linearne enačbe", done = 0, flag = "none" } = {}) => `<<META subject=MAT topic="${topic}" error=${error} mode=${mode} flag=${flag} done=${done}>>`;
 const u = (text) => ({ role: "user", text });
@@ -73,4 +76,99 @@ test("skrite opombe strežnika ne štejejo k učenčevemu besedilu", () => {
   const opomba = "<nacin>" + "x".repeat(300) + "</nacin>";
   const api = [{ role: "user", content: [{ type: "text", text: opomba }, { type: "text", text: "ne vem" }] }, { role: "assistant", content: [{ type: "text", text: `Hm.\n${meta()}` }] }];
   assert.equal(stopnjaNamiga(api)?.zatikov, 1);
+});
+
+// F4 (načrt »Dvig AI-inštruktorja na 8,8«, j 3. 12. 2026): zaporedno nerazumevanje in vklop v klepetu.
+test("neRazume: kratka prošnja za drugačno razlago, ne zahvala, poskus ali nova naloga", () => {
+  for (const t of ["ne razumem", "Še vedno ne razumem.", "še vedno ne", "ne stekam", "mi ni jasno", "ni mi jasno zakaj", "nisem razumela", "razlozi drugace", "Tega ne razumem dobro. Razloži podrobneje, korak za korakom.", "I don't really understand this. Explain it in more detail, step by step.", "Ovo ne razumijem dobro. Objasni detaljnije, korak po korak.", "ne razumem, zakaj se znak obrne"])
+    assert.ok(neRazume(t), t);
+  for (const t of ["razumem, hvala", "hvala, zdaj ne razumem več nič", "zakaj?", "ni mi jasno, ali je x = 2 prav", "še vedno ne dobim 5", "se vedno ne gre", "x = 3? ali še vedno ne?", "Nova naloga: reši 3x = 9, ne razumem", "", "a".repeat(161) + " ne razumem"])
+    assert.ok(!neRazume(t), t);
+});
+
+test("nerazumevanjeOpomba: šteje zaporedne prošnje, ob drugi zapored nazaj k predznanju; golo »zakaj?« le za nerazumevanjem", () => {
+  assert.equal(nerazumevanjeOpomba([u("Reši 2x + 3 = 7"), a()], { besedilo: "x = 2" }), null);
+  assert.equal(nerazumevanjeOpomba([u("Reši 4x > 8"), a()], { besedilo: "zakaj?" }), null, "golo vprašanje po razlogu");
+  const prva = nerazumevanjeOpomba([u("Reši 4x > 8"), a()], { besedilo: "ne razumem" });
+  assert.equal(prva.zapored, 1);
+  assert.match(prva.opomba, /pristop, ki ga v tem pogovoru še nisi uporabil/);
+  assert.doesNotMatch(prva.opomba, /predznanju/);
+  const druga = nerazumevanjeOpomba([u("Reši 4x > 8"), a(), u("ne razumem"), a()], { besedilo: "zakaj?" });
+  assert.equal(druga.zapored, 2);
+  assert.match(druga.opomba, /že 2-krat zapored/);
+  assert.match(druga.opomba, /predznanju/);
+  const tretja = nerazumevanjeOpomba([u("Reši 4x > 8"), a(), u("ne razumem"), a(), u("še vedno ne"), a()], { besedilo: "mi ni jasno" });
+  assert.equal(tretja.zapored, 3);
+  // Vmesni poskus prekine zaporedje.
+  const prekinjeno = [u("Reši 4x > 8"), a(), u("ne razumem"), a(), u("x > 4"), a({ error: 1 })];
+  assert.equal(nerazumevanjeOpomba(prekinjeno, { besedilo: "ne razumem" }).zapored, 1);
+});
+
+test("opombaPomoci: ob »ne razumem« nov pristop brez stopničke, sicer lestvica (način A); OŠ 1.–5. začne pri 2. stopnički", () => {
+  const conv = [u("Reši 2x + 3 = 7"), a(), u("2x = 10"), a({ error: 1 })];
+  const n = opombaPomoci(conv, { besedilo: "ne razumem" });
+  assert.ok(n.startsWith(`<${POMOC_TAG}>`) && isHiddenNote(n));
+  assert.match(n, /pristop, ki ga v tem pogovoru še nisi uporabil/);
+  assert.doesNotMatch(n, /stopnička/, "poziv ima za »ne razumem« svoje pravilo");
+  assert.match(n, /Končnega rezultata ne izdaj/);
+  assert.match(n, /Te opombe ne omenjaj/);
+  const l = opombaPomoci(conv, { besedilo: "ne vem" });
+  assert.match(l, /2\. stopnička lestvice pomoči/);
+  assert.match(opombaPomoci(conv, { besedilo: "ne vem", nizjiRazredi: true }), /3\. stopnička/);
+  assert.match(opombaPomoci([u("Koliko je 3 + 4?"), a()], { besedilo: "pomagaj", nizjiRazredi: true }), /2\. stopnička/);
+  const b = opombaPomoci(conv, { besedilo: "ne razumem", nacin: "B" });
+  assert.match(b, /pristop/);
+  assert.doesNotMatch(b, /Končnega rezultata/);
+  assert.equal(opombaPomoci(conv, { besedilo: "ne vem", nacin: "B" }), "");
+  assert.equal(opombaPomoci(conv, { besedilo: "ne vem", resi: true }), "");
+  assert.equal(opombaPomoci([u("Reši 2x + 3 = 7"), a()], { besedilo: "x = 2" }), "");
+  assert.equal(opombePomociOn({}), false);
+  assert.equal(opombePomociOn({ EVKLID_KANDIDAT_KODA: "1" }), true);
+  assert.equal(opombePomociOn({ EVKLID_OPOMBE_POMOCI: "1" }), true);
+});
+
+test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async () => {
+  const prej = [process.env.EVKLID_OPOMBE_POMOCI, process.env.EVKLID_KANDIDAT_KODA];
+  delete process.env.EVKLID_KANDIDAT_KODA;
+  const store = openDb(":memory:");
+  const seen = [];
+  const streamFn = async ({ messages, onText }) => {
+    seen.push(messages);
+    const text = `Poglejva drugače.\n<<META subject=MAT topic="neenačbe" error=0 mode=A flag=none>>`;
+    onText(text);
+    return { content: [{ type: "text", text }], text, stopReason: "end_turn", usage: { input_tokens: 10, output_tokens: 5 } };
+  };
+  const app = createApp(store, { streamFn });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = (method, p, body) => fetch(base + p, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const say = async (cid, text) => (await call("POST", `/api/conversations/${cid}/messages`, { text })).text();
+  const zadnje = () => seen.at(-1).at(-1).content.filter((b) => b.type === "text").map((b) => b.text);
+  try {
+    const s = await (await call("POST", "/api/students", { name: "Eva", settings: { curriculum_level: "2. letnik", solving_mode: "A" } })).json();
+    const c = await (await call("POST", `/api/students/${s.id}/conversations`, {})).json();
+    delete process.env.EVKLID_OPOMBE_POMOCI;
+    await say(c.id, "Kako rešim x^2 > 9?");
+    await say(c.id, "ne razumem");
+    assert.ok(!zadnje().some((t) => t.includes(`<${POMOC_TAG}>`)), "izklopljeno: brez opombe");
+    process.env.EVKLID_OPOMBE_POMOCI = "1";
+    await say(c.id, "še vedno ne razumem");
+    const notes = zadnje();
+    assert.equal(notes.at(-1), "še vedno ne razumem", "učenčevo besedilo ostane zadnje");
+    const op = notes.find((t) => t.startsWith(`<${POMOC_TAG}>`));
+    assert.ok(op, "vklopljeno: opomba gre modelu");
+    assert.match(op, /že 2-krat zapored/);
+    const conv = await (await fetch(`${base}/api/conversations/${c.id}`)).json();
+    assert.ok(conv.messages.every((m) => !m.text.includes(POMOC_TAG)), "učenec opombe ne vidi");
+    // Fotografija nove naloge: lestvica in štetje se začneta znova, brez opombe.
+    const img = { media_type: "image/png", data: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" };
+    await call("POST", `/api/conversations/${c.id}/messages`, { text: "ne razumem", image: img });
+    assert.ok(!zadnje().some((t) => t.includes(`<${POMOC_TAG}>`)), "slika: brez opombe");
+  } finally {
+    for (const [k, v] of [["EVKLID_OPOMBE_POMOCI", prej[0]], ["EVKLID_KANDIDAT_KODA", prej[1]]]) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+    server.close();
+  }
 });
