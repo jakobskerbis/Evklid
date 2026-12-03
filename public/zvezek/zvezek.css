@@ -178,6 +178,8 @@ body.zvezek-odprt { overflow: hidden; }
 /* ulomek v eni vrstici (vrstica vsaj dva kvadratka): števec in imenovalec v pol vrstice, manjša pisava */
 .zv-c-ul-pol > span { height: calc(var(--ch) / 2); }
 .zv-c-ul-pol .zv-c { font-size: 0.7em; width: calc(var(--k, 1) * var(--cw) / 0.7); height: calc(var(--ch) / 1.4); }
+.zv-c-odv { font-size: 0.65em; height: calc(var(--ch) / 0.65); }
+.zv-c-koren > svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: max(1.5px, 0.05em); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .zv-c-ul-pol .zv-c-tes { font-size: 0.7em; height: calc(var(--ch) / 1.4); }
 .zv-c-ul-pol :is(.zv-c-nad, .zv-c-pod) { height: var(--ch); }
 .zv-c-kor { display: inline-flex; flex: none; box-sizing: border-box; height: var(--ch); border-top: max(1.5px, 0.05em) solid currentColor; }

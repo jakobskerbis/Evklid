@@ -241,6 +241,12 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(sirinaCelic(celiceIzTex("x_{1,2} = \\pm i")), 1 + 1 + 1 + 1 + 1);
   assert.equal(sirinaCelic(celiceIzTex("10^{30}")), 3);
   assert.equal(sirinaCelic(celiceIzTex("2\\sqrt{2}")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("x = \\sqrt{2}"), true), 4, "koren (kljukica) je en kvadratek tudi pri ozkih znakih");
+  // odvod: črtica ob znaku brez svojega kvadratka, dve črtici skupaj (j 3. 12. 2026)
+  assert.deepEqual(celiceIzTex("f'(x)").slice(0, 3), [{ z: "f" }, { z: "′", tes: 1, gor: 1, odv: 1 }, { z: "(" }]);
+  assert.equal(sirinaCelic(celiceIzTex("f'(x) = 2x")), 7);
+  assert.deepEqual(celiceIzTex("f''(x)")[1], { z: "′′", tes: 1, gor: 1, odv: 1 });
+  assert.deepEqual(celiceIzTex("y^{\\prime}")[1], { z: "′", tes: 1, gor: 1, odv: 1 });
   assert.equal(sirinaCelic(celiceIzTex("\\Rightarrow\\ x \\in \\mathbb{R}")), 2 + 1 + 1 + 1, "»\\ « za ⇒ ne vzame kvadratka");
   // \\; je prazen kvadratek (dvojna rešitev se ne bere kot množenje); vejica za ulomkom na črti
   assert.deepEqual(celiceIzTex("-1\\;(a)").map((c) => c.z || (c.pr ? " " : "?")).join(""), "−1 (a)");
