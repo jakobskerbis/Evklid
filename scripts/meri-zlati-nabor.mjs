@@ -125,7 +125,8 @@ process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 // Kandidat ali trenutni inštruktor: izrecno v obe smeri (lokalno okolje ne sme pomešati različic).
 process.env.EVKLID_INSTRUKTOR_KANDIDAT = KANDIDAT ? "1" : "0";
-// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena (npr. server/stopnja-namiga.js opombePomociOn).
+// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena. Opombe pomoči (server/stopnja-namiga.js) so od
+// #1341 vklopljene vedno; izidi pred #1341 jih niso imeli, zato jih ne primerjaj z novimi kot isto različico.
 process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
 delete process.env.EVKLID_OPOMBE_POMOCI;
 delete process.env.EVKLID_PROMPT_PATH;

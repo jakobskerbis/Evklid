@@ -559,3 +559,62 @@ test("tabela vrednosti: x iz okna grafa (okoli ničel in temena), kotne v stopin
   const k = mereTabele({ xs: [0, 45, 90, 135, 180, 225, 270, 315, 360], ys: [0, 0.71, 1, 0.71, 0, -0.71, -1, -0.71, 0], ime: "y", stopinje: true }, { sirina: 496 });
   assert.deepEqual(k.xs, [0, 90, 180, 270, 360]);
 });
+
+test("lastnosti grafa za preveri skico: robovi območja, asimptote, točke zunaj okna, stopinje in π, strežnik jih sprejme", async () => {
+  const { lastnostiGrafa } = await import("../public/zvezek/evklid.js");
+  const { VRSTICE_LASTNOSTI } = await import("../server/zvezek.js");
+  const L = async (v, o) => {
+    const s = await lastnostiGrafa(v, o);
+    for (const vr of s.split("\n")) assert.match(vr, VRSTICE_LASTNOSTI, vr);
+    return s;
+  };
+  let s = await L("y=sqrt(x)");
+  assert.match(s, /definirana za x ≥ 0/);
+  assert.match(s, /ničle: x = 0\n/);
+  assert.match(s, /presečišče z osjo y: \(0, 0\)/);
+  assert.match(await L("y=sqrt(25-x)"), /definirana za x ≤ 25\nničle: x = 25\n/);
+  s = await L("y=sqrt(x-20)");
+  assert.match(s, /ničle: x = 20/);
+  assert.match(s, /os y: graf je ne seka/);
+  s = await L("y=ln(x)");
+  assert.match(s, /definirana za x > 0/);
+  assert.match(s, /ničle: x = 1/);
+  assert.match(s, /navpična asimptota: x = 0/);
+  assert.match(await L("y=1/(x-2)"), /navpična asimptota: x = 2/);
+  assert.match(await L("y=1/x^2"), /navpična asimptota: x = 0/);
+  assert.match(await L("y=sqrt(x^2-4)"), /definirana za x ≤ -2 ali x ≥ 2/);
+  // ničle in teme zunaj okna grafa
+  assert.match(await L("y=x^2/1000-3"), /ničle: x = -54.77, x = 54.77/);
+  s = await L("y=(x-300)^2");
+  assert.match(s, /ničle: x = 300/);
+  assert.match(s, /minimum: \(300, 0\)/);
+  // e^x pri x < −745 da 0: to ni ničla
+  assert.match(await L("y=e^x"), /ničel na x od -1000 do 1000 ni/);
+  assert.match(await L("y=tan(x)"), /navpična asimptota: x = -90°, x = 90°/);
+  s = await L("y=sin(x)", { rad: true });
+  assert.match(s, /\(x v radianih\)/);
+  assert.match(s, /maksimum: \(-3π\/2, 1\), \(π\/2, 1\)/);
+  // tan v radianih: asimptoti pri ±π/2, brez lažnih ekstremov ob polih; pola sode stopnje med vzorci
+  s = await L("y=tan(x)", { rad: true });
+  assert.match(s, /navpična asimptota: x = -π\/2, x = π\/2/);
+  assert.doesNotMatch(s, /minimum|maksimum|e\+|e-/);
+  s = await L("y=1/cos(x)", { rad: true });
+  assert.doesNotMatch(s, /e\+/);
+  assert.match(s, /minimum: .*\(0, 1\)/);
+  assert.match(await L("y=1/(x-2.1)^2"), /navpična asimptota: x = 2.1/);
+  assert.match(await L("y=ln(abs(x-2.1))"), /navpična asimptota: x = 2.1/);
+  assert.doesNotMatch(await L("y=1/(x^2+1)"), /asimptota/);
+  assert.doesNotMatch(await L("y=-x^2+1000"), /asimptota/);
+  // ploska ničla (x⁶) in teme
+  s = await L("y=x^6");
+  assert.match(s, /ničle: x = 0\n/);
+  assert.match(s, /minimum: \(0, 0\)/);
+  // e^(−x²): podkoračitev ni ničla, hitro (prej tisoče »ničel«)
+  const t0 = Date.now();
+  assert.match(await L("y=e^(-x^2/2)"), /ničel na x od -1000 do 1000 ni\n.*\nmaksimum: \(0, 1\)/);
+  assert.ok(Date.now() - t0 < 300);
+  // kotne brez periode v stopinjah z °; majhne vrednosti niso 0
+  assert.match(await L("y=x*sin(x)"), /ničle: .*x = 180°/);
+  assert.match(await L("y=1/(x+500.1)"), /presečišče z osjo y: \(0, 0.002\)/);
+  assert.equal(await lastnostiGrafa("y=a*x^2"), null); // parameter: ni enega pravega grafa
+});
