@@ -88,6 +88,8 @@
   "zv.steps": "Check working",
   "zv.calc": "Calculate",
   "zv.graph": "Draw graph",
+  "zv.table": "Table",
+  "zv.table.none": "I can only make a table for a function y = f(x).",
   "zv.write": "Write result",
   "zv.readTitle": "I read",
   "zv.editTitle": "Evklid's note",
