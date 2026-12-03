@@ -122,9 +122,9 @@ test("opombaPomoci: ob »ne razumem« nov pristop brez stopničke, sicer lestvic
   assert.equal(opombaPomoci(conv, { besedilo: "ne vem", nacin: "B" }), "");
   assert.equal(opombaPomoci(conv, { besedilo: "ne vem", resi: true }), "");
   assert.equal(opombaPomoci([u("Reši 2x + 3 = 7"), a()], { besedilo: "x = 2" }), "");
-  assert.equal(opombePomociOn({}), false);
-  assert.equal(opombePomociOn({ EVKLID_KANDIDAT_KODA: "1" }), true);
-  assert.equal(opombePomociOn({ EVKLID_OPOMBE_POMOCI: "1" }), true);
+  assert.equal(opombePomociOn({}), true, "privzeto vklopljeno (j 3. 12.)");
+  assert.equal(opombePomociOn({ EVKLID_OPOMBE_POMOCI: "0" }), false);
+  assert.equal(opombePomociOn({ EVKLID_OPOMBE_POMOCI: "0", EVKLID_KANDIDAT_KODA: "1" }), true);
 });
 
 test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async () => {
@@ -147,11 +147,11 @@ test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async
   try {
     const s = await (await call("POST", "/api/students", { name: "Eva", settings: { curriculum_level: "2. letnik", solving_mode: "A" } })).json();
     const c = await (await call("POST", `/api/students/${s.id}/conversations`, {})).json();
-    delete process.env.EVKLID_OPOMBE_POMOCI;
+    process.env.EVKLID_OPOMBE_POMOCI = "0";
     await say(c.id, "Kako rešim x^2 > 9?");
     await say(c.id, "ne razumem");
     assert.ok(!zadnje().some((t) => t.includes(`<${POMOC_TAG}>`)), "izklopljeno: brez opombe");
-    process.env.EVKLID_OPOMBE_POMOCI = "1";
+    delete process.env.EVKLID_OPOMBE_POMOCI; // privzeto vklopljeno
     await say(c.id, "še vedno ne razumem");
     const notes = zadnje();
     assert.equal(notes.at(-1), "še vedno ne razumem", "učenčevo besedilo ostane zadnje");
@@ -160,6 +160,10 @@ test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async
     assert.match(op, /že 2-krat zapored/);
     const conv = await (await fetch(`${base}/api/conversations/${c.id}`)).json();
     assert.ok(conv.messages.every((m) => !m.text.includes(POMOC_TAG)), "učenec opombe ne vidi");
+    // Gumb »Razloži podrobneje« (deep): brez opombe, izbira modela in rezerva ostaneta kot pred vklopom.
+    await call("POST", `/api/conversations/${c.id}/messages`, { text: "Razloži podrobneje.", deep: true });
+    assert.equal(zadnje().at(-1), "Razloži podrobneje.");
+    assert.ok(!zadnje().some((t) => t.includes(`<${POMOC_TAG}>`)), "gumb: brez opombe");
     // Fotografija nove naloge: lestvica in štetje se začneta znova, brez opombe.
     const img = { media_type: "image/png", data: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" };
     await call("POST", `/api/conversations/${c.id}/messages`, { text: "ne razumem", image: img });

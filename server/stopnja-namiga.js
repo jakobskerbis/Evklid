@@ -135,9 +135,10 @@ export function nerazumevanjeOpomba(sporocila = [], { besedilo = "" } = {}) {
   return { zapored, opomba: deli.join(" ") };
 }
 
-// Vklop v klepetu (server/app.js): privzeto izklopljeno, dokler meritev (3 zagoni prej, 3 potem) in kartica j ne
-// odločita. EVKLID_KANDIDAT_KODA=1 vklopi kandidata kode za meritev (scripts/meri-zlati-nabor.mjs --kandidat-koda).
-export const opombePomociOn = (env = process.env) => env.EVKLID_OPOMBE_POMOCI === "1" || env.EVKLID_KANDIDAT_KODA === "1";
+// Vklop v klepetu (server/app.js): privzeto vklopljeno (j 3. 12. 2026 »Vklopi zdaj«, po meritvi #1337: nova_metoda
+// javno 8→14/24, skrito 14→17/24, napačne sodbe enake). Izklop brez nove objave: EVKLID_OPOMBE_POMOCI=0 v Renderju.
+// EVKLID_KANDIDAT_KODA=1 jih vklopi tudi ob izklopu (meritev, scripts/meri-zlati-nabor.mjs --kandidat-koda).
+export const opombePomociOn = (env = process.env) => env.EVKLID_OPOMBE_POMOCI !== "0" || env.EVKLID_KANDIDAT_KODA === "1";
 export const POMOC_TAG = "stopnja_pomoci";
 
 /**
