@@ -12,7 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
-import { izbrane, okvirIzbora, DOTIK } from "./laso.js";
+import { izbrane, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -540,6 +540,23 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (preklici || !a.s.pts.length) return risiSvezo();
     const s = a.s;
     pozabiPot(s);
+    // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
+    // nenarisana, krog izgine (razveljavi ga vrne).
+    if (s.o === "pero" && !s.r && tapPeresa(a)) {
+      const z = zankaPri(st.poteze, s.pts[0][0], s.pts[0][1], 10 / kam.s);
+      if (z) {
+        const krog = st.poteze[z.k];
+        const poteze = z.kateri.map((k) => st.poteze[k]);
+        st.poteze.splice(z.k, 1);
+        zapisi({ stran: st, dodane: [], odstranjene: [[z.k, krog]] });
+        narisi();
+        obSpremembi(st);
+        izbor = { i: a.i, poteze, okvir: okvirIzbora(poteze) };
+        risiSvezo();
+        obIzbor(izbor);
+        return;
+      }
+    }
     // Počečkaj za brisanje (samo prostoročno pero): poteze, ki jih čečka prečka, izginejo, čečka tudi.
     if (s.o === "pero" && !s.r && isScratch(s.pts)) {
       const zrtve = scratchVictims(st.poteze.map((p) => ({ tool: p.o === "pero" ? "pen" : "hl", pts: p.pts })), { pts: s.pts });
@@ -563,6 +580,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (s.o === "oznacevalec") narisi();
     else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
+  }
+  // Poteza je dotik pisala (ali miške, ne prsta): kratka in na zaslonu manjša od 6 točk, da pika ali vejica ob krogu
+  // ostane zapis.
+  function tapPeresa(a) {
+    const b = okvir(a.s.pts);
+    return a.tip !== "touch" && performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
   }
   // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
   function koncajLaso(a, preklici) {
