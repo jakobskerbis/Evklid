@@ -125,23 +125,26 @@ jobs:
       # Sistemski paketi za brskalnike (.deb) iz prejšnjih zagonov: Azurjevo ogledalo Ubuntuja jih občasno pošilja
       # s ~30–60 KB/s (paketi za WebKit, ~100 datotek; 7. 11. 2026 en 9 MB paket 3 min), zato se je namestitev
       # zatikala po 13 min × 3. apt vzame paket iz te mape, če se ujemata ime datoteke (paket_različica_arh) in velikost
-      # (kontrolno vsoto preveri šele ob namestitvi), in prenese samo nove različice. Ključ po mesecu: enkrat na mesec
-      # nov zapis (obnovljen iz prejšnjega); da mapa ne raste, apt-get autoclean po namestitvi odstrani stare različice.
-      - id: mesec
+      # (kontrolno vsoto preveri šele ob namestitvi), in prenese samo nove različice. Nov zapis nastane, ko se vsebina
+      # mape spremeni (ključ z odtisom imen in velikosti paketov; korak za namestitvijo). Prej je mesečni ključ zadel do
+      # konca meseca in vsak zagon je različice, izdane po prvem v mesecu, prenašal znova (3. 12. 2026: 25 MB s 68 kB/s,
+      # 6 min). Da mapa ne raste, apt-get autoclean po namestitvi odstrani stare različice.
+      - id: slika
         timeout-minutes: 1
-        run: |
-          echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-          echo "img=${ImageOS:-ubuntu}" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        run: echo "img=${ImageOS:-ubuntu}" >> "$GITHUB_OUTPUT"
+      # Vedno obnovimo zadnji zapis s to predpono (ključ z odtisom vsebine nastane šele po namestitvi, spodaj).
+      - id: apt
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         timeout-minutes: 5
         with:
           path: ~/apt-arhiv
-          key: apt-${{ runner.os }}-${{ steps.mesec.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-${{ steps.mesec.outputs.m }}
-          restore-keys: apt-${{ runner.os }}-${{ steps.mesec.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-
+          key: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-brez
+          restore-keys: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-
       # Namestitev z omejitvijo časa in 3 poskusi: apt (sistemske knjižnice za brskalnike) se je že zataknil
       # sredi prenosa z ogledala in požrl 40 min; uspešne, a počasne namestitve pa trajajo do ~12 min, zato 13 min na poskus.
       # Brskalniki so v predpomnilniku, apt ostane vedno.
       - name: Namestitev brskalnikov (omejitev časa + ponovitev)
+        id: brskalniki
         timeout-minutes: 42
         run: |
           sudo tee /etc/apt/apt.conf.d/99ci >/dev/null <<'APT'
@@ -161,6 +164,8 @@ jobs:
               # actions/cache shrani mapo kot uporabnik runner: brez zaklepa in mape partial (_apt, 0700).
               sudo timeout 2m apt-get autoclean -q || true # stare različice iz mape: predpomnilnik ne raste iz meseca v mesec
               sudo rm -rf ~/apt-arhiv/partial ~/apt-arhiv/lock; sudo chmod -R a+rX ~/apt-arhiv
+              # Odtis vsebine (imena z različico in velikosti paketov) za ključ predpomnilnika v naslednjem koraku.
+              echo "odtis=$(find ~/apt-arhiv -maxdepth 1 -name '*.deb' -printf '%f %s\n' | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "::warning::Namestitev brskalnikov: poskus $poskus ni uspel ali je potekel (13 min)"
@@ -174,6 +179,14 @@ jobs:
           done
           echo "::error::Namestitev brskalnikov ni uspela v 3 poskusih"
           exit 1
+      # Nov zapis samo ob spremenjeni vsebini mape; neuspeh shranjevanja ne ustavi testov.
+      - if: steps.brskalniki.outputs.odtis != '' && !endsWith(steps.apt.outputs.cache-matched-key, steps.brskalniki.outputs.odtis)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          path: ~/apt-arhiv
+          key: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-${{ steps.brskalniki.outputs.odtis }}
       # Nestabilni testi: največ 1 ponovitev, samo za datoteke, ki so padle (največ 2 v delu, prej 3 v celem npm test). Ponovitev je vidna:
       # opozorilo (annotations_count > 0 v check-runs), vrstica v povzetku zagona, izhod ponovljeno=true in
       # naložen dnevnik. Več padlih datotek = prava napaka, brez ponovitve.
@@ -262,23 +275,26 @@ jobs:
       # Sistemski paketi za brskalnike (.deb) iz prejšnjih zagonov: Azurjevo ogledalo Ubuntuja jih občasno pošilja
       # s ~30–60 KB/s (paketi za WebKit, ~100 datotek; 7. 11. 2026 en 9 MB paket 3 min), zato se je namestitev
       # zatikala po 13 min × 3. apt vzame paket iz te mape, če se ujemata ime datoteke (paket_različica_arh) in velikost
-      # (kontrolno vsoto preveri šele ob namestitvi), in prenese samo nove različice. Ključ po mesecu: enkrat na mesec
-      # nov zapis (obnovljen iz prejšnjega); da mapa ne raste, apt-get autoclean po namestitvi odstrani stare različice.
-      - id: mesec
+      # (kontrolno vsoto preveri šele ob namestitvi), in prenese samo nove različice. Nov zapis nastane, ko se vsebina
+      # mape spremeni (ključ z odtisom imen in velikosti paketov; korak za namestitvijo). Prej je mesečni ključ zadel do
+      # konca meseca in vsak zagon je različice, izdane po prvem v mesecu, prenašal znova (3. 12. 2026: 25 MB s 68 kB/s,
+      # 6 min). Da mapa ne raste, apt-get autoclean po namestitvi odstrani stare različice.
+      - id: slika
         timeout-minutes: 1
-        run: |
-          echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-          echo "img=${ImageOS:-ubuntu}" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        run: echo "img=${ImageOS:-ubuntu}" >> "$GITHUB_OUTPUT"
+      # Vedno obnovimo zadnji zapis s to predpono (ključ z odtisom vsebine nastane šele po namestitvi, spodaj).
+      - id: apt
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         timeout-minutes: 5
         with:
           path: ~/apt-arhiv
-          key: apt-${{ runner.os }}-${{ steps.mesec.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-${{ steps.mesec.outputs.m }}
-          restore-keys: apt-${{ runner.os }}-${{ steps.mesec.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-
+          key: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-brez
+          restore-keys: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-
       # Namestitev z omejitvijo časa in 3 poskusi: apt (sistemske knjižnice za brskalnike) se je že zataknil
       # sredi prenosa z ogledala in požrl 40 min; uspešne, a počasne namestitve pa trajajo do ~12 min, zato 13 min na poskus.
       # Brskalniki so v predpomnilniku, apt ostane vedno.
       - name: Namestitev brskalnikov (omejitev časa + ponovitev)
+        id: brskalniki
         timeout-minutes: 42
         run: |
           sudo tee /etc/apt/apt.conf.d/99ci >/dev/null <<'APT'
@@ -297,6 +313,8 @@ jobs:
             if timeout -k 10 13m npx playwright install --with-deps chromium; then
               sudo timeout 2m apt-get autoclean -q || true # stare različice iz mape: predpomnilnik ne raste iz meseca v mesec
               sudo rm -rf ~/apt-arhiv/partial ~/apt-arhiv/lock; sudo chmod -R a+rX ~/apt-arhiv
+              # Odtis vsebine (imena z različico in velikosti paketov) za ključ predpomnilnika v naslednjem koraku.
+              echo "odtis=$(find ~/apt-arhiv -maxdepth 1 -name '*.deb' -printf '%f %s\n' | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "::warning::Namestitev brskalnikov: poskus $poskus ni uspel ali je potekel (13 min)"
@@ -310,6 +328,14 @@ jobs:
           done
           echo "::error::Namestitev brskalnikov ni uspela v 3 poskusih"
           exit 1
+      # Nov zapis samo ob spremenjeni vsebini mape; neuspeh shranjevanja ne ustavi testov.
+      - if: steps.brskalniki.outputs.odtis != '' && !endsWith(steps.apt.outputs.cache-matched-key, steps.brskalniki.outputs.odtis)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          path: ~/apt-arhiv
+          key: apt-${{ runner.os }}-${{ steps.slika.outputs.img }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-${{ steps.brskalniki.outputs.odtis }}
       - name: Preveri aplikacijo
         timeout-minutes: 25
         run: node scripts/preveri-aplikacijo.cjs --samo ${{ matrix.del }} --posnetki posnetki 2>&1 | tee preveri.log
