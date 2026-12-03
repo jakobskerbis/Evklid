@@ -266,10 +266,12 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // "neberljivo" (zapisa ni mogel prebrati) ali brez (namig).
   const namigi = new Map();
   // skupna pot namiga in preverjanja skice: profil, slika, meja porabe AI, NAMIG_MAX klicev v minuti (oba skupaj)
-  async function klicAi(req, res, { kind, izvedi, prazno }) {
+  async function klicAi(req, res, { kind, izvedi, prazno, preveri, napakaAi = "Evklid trenutno ne more pogledati zapisa." }) {
     const s = profil(req, res);
     if (!s) return;
-    if (!usage) return res.status(503).json({ error: "Evklid trenutno ne more pogledati zapisa.", code: "mock" });
+    const napaka = preveri?.(req.body || {});
+    if (napaka) return res.status(400).json({ error: napaka });
+    if (!usage) return res.status(503).json({ error: napakaAi, code: "mock" });
     const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(req.body?.image || ""));
     if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
     const blocked = usage.blockInfo(s.id);
@@ -290,7 +292,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
       res.json(out.odgovor || { ...prazno, code: "neberljivo" });
     } catch (err) {
       console.error(`[evklid] ${kind}:`, err?.message || err);
-      res.status(502).json({ error: "Evklid trenutno ne more pogledati zapisa.", code: "mock" });
+      res.status(502).json({ error: napakaAi, code: "mock" });
     } finally {
       hold.release();
     }
@@ -299,6 +301,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     klicAi(req, res, {
       kind: "zvezek-namig",
       prazno: { namig: null },
+      napakaAi: "Namig trenutno ni na voljo.",
       izvedi: async (slika) => {
         const out = await namigFn(slika);
         return { ...out, odgovor: out.text ? { namig: out.text } : null };
@@ -307,18 +310,26 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   );
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): slika skice + funkcija + lastnosti pravega grafa (izračunal jih je
   // kalkulator na napravi) → ocena »prav« / »narobe« in en stavek (Haiku, claude.js skicaZvezka).
-  const besedilo = (v, max) => typeof v === "string" && v.trim() && v.length <= max && !/[\u0000-\u0009\u000b-\u001f\u007f]/.test(v);
-  r.post("/skica", (req, res) => {
-    if (!besedilo(req.body?.vnos, MAX_VNOS) || !besedilo(req.body?.lastnosti, 800)) return res.status(400).json({ error: "Manjka funkcija ali lastnosti grafa." });
-    return klicAi(req, res, {
+  // vnos kot pri predmetih (brez kontrolnih znakov); lastnosti le vrstice, ki jih sestavi evklid.js lastnostiGrafa
+  const VRSTICE_LASTNOSTI = /^(funkcija: |ničle: |ničel na x |presečišče z osjo y: |os y: |minimum: |maksimum: |levo \(x = )[^\u0000-\u001f\u007f]*$/;
+  const preveriSkico = (b) => {
+    const { vnos, lastnosti } = b;
+    if (typeof vnos !== "string" || !vnos.trim() || vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(vnos)) return "Manjka funkcija ali lastnosti grafa.";
+    if (typeof lastnosti !== "string" || !lastnosti.trim() || lastnosti.length > 800 || !lastnosti.split("\n").every((v) => VRSTICE_LASTNOSTI.test(v)))
+      return "Manjka funkcija ali lastnosti grafa.";
+    return null;
+  };
+  r.post("/skica", (req, res) =>
+    klicAi(req, res, {
       kind: "zvezek-skica",
       prazno: { ocena: null, opis: null },
+      preveri: preveriSkico,
       izvedi: async (slika) => {
         const out = await skicaFn({ ...slika, vnos: req.body.vnos, lastnosti: req.body.lastnosti });
         return { ...out, odgovor: out.ocena && out.text ? { ocena: out.ocena, opis: out.text } : null };
       },
-    });
-  });
+    }),
+  );
 
   r.get("/", (req, res) => {
     const s = profil(req, res);
