@@ -19,9 +19,10 @@
 import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
 import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
+import { NALOGA_VNOS } from "./naloga.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -44,6 +45,12 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...o, v: z1(p.v) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
+  // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, tocke po delih (server/zvezek.js cistiTockeNaloge)
+  if (p.vrsta === "naloga") {
+    const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
+    if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120))) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), ...(tocke ? { tocke } : {}) };
+  }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   // tabela vrednosti (ideja 8): xs = vrednosti x, par kot pri grafu
@@ -80,6 +87,12 @@ export function cistiParametri(par) {
 export const MAX_OZNAK = 12;
 const VRSTE_TOCK = ["ext", "int", "root", "yint"]; // prednost, ko se točke pokrijejo (teme x² je tudi ničla)
 export const pravKljucTocke = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
+export function cistiTockeNaloge(t) {
+  if (!t || typeof t !== "object" || Array.isArray(t)) return null;
+  const e = Object.entries(t);
+  if (!e.length || e.length > 12 || !e.every(([k, v]) => /^(?:[a-z]|-)$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 20)) return null;
+  return Object.fromEntries(e);
+}
 export function cistiOznake(oz) {
   if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(pravKljucTocke) || new Set(oz).size !== oz.length) return null;
   return oz.slice();
@@ -103,7 +116,8 @@ export function kljuciTock(tocke) {
 export const noviId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 // Ali Evklid iz izbranih potez kaj zna (pero; označevalnik ne).
-export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.slice() : []);
+// naloga se ne ustvari iz izbora (gumb »Naloga« v traku strani)
+export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.filter((v) => v !== "naloga") : []);
 
 // --- branje ---
 

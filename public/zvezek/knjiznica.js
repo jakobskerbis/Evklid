@@ -3,8 +3,9 @@
 import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 
-// Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc).
-export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null }) {
+// Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
+// napolni sproti).
+export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null, ob = null }) {
   return new Promise((ok) => {
     const d = document.createElement("dialog");
     d.className = "zv-okence";
@@ -28,6 +29,7 @@ export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null 
     });
     d.showModal();
     d.querySelector("input[name=naslov]")?.select();
+    ob?.(d);
   });
 }
 

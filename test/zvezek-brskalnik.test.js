@@ -634,3 +634,71 @@ test("šestilo in kotomer na telefonu s prstom: krak iz središča kotomera, maj
     }
   });
 });
+
+test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, točkovnik in štetje točk", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Matura");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
+
+      await p.locator("[data-zv-naloga]").click();
+      await p.locator(".zv-okence select[name=pola]").selectOption("MATURA-MAT-OR-2025-spomladanski");
+      await p.waitForFunction(() => {
+        const s = document.querySelector(".zv-okence select[name=naloga]");
+        return s && !s.disabled && [...s.options].some((o) => o.value === "1-A1");
+      });
+      assert.match(await p.locator(".zv-okence select[name=naloga] option[value='1-A1']").innerText(), /Naloga A1 · 1\. pola – Izraz/);
+      await p.locator(".zv-okence select[name=naloga]").selectOption("1-A1");
+      await p.locator(".zv-okence button[type=submit]").click();
+      const n = p.locator(".zv-predmet[data-vrsta=naloga]");
+      await n.locator(".zv-n-naslov").waitFor({ timeout: 15000 });
+      assert.equal((await n.locator(".zv-n-naslov").innerText()).trim(), "1. pola · Naloga A1");
+      assert.match(await n.locator(".zv-n-vir").innerText(), /Evklidova naloga v slogu: Splošna matura – Matematika/);
+      assert.ok((await n.locator(".katex").count()) > 0, "formule so izrisane");
+      // nova stran za prvo, naloga na vrhu
+      const s0 = await streznik(p, a.sid, zid);
+      assert.equal(s0.strani.length, 2);
+      const [pr] = s0.strani[1].vsebina.predmeti;
+      assert.equal(pr.vrsta, "naloga");
+      assert.equal(pr.vnos, "MATURA-MAT-OR-2025-spomladanski#1-A1");
+      assert.equal(pr.h % 20, 0);
+      const vis = await n.evaluate((el) => el.offsetHeight);
+      assert.ok(pr.h >= vis && pr.h <= vis + 40, `višina ${pr.h} za ${vis}`);
+
+      // rešitev pod nalogo s pisalom (poteza pod nalogo ne zadene naloge)
+      const [nx, ny] = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect(), e = document.querySelector(".zv-predmet[data-vrsta=naloga]").getBoundingClientRect();
+        return [kx + (e.left - r.left) / ks, ky + (e.top - r.top) / ks];
+      });
+      await poteza(p, crta([nx + 40, ny + pr.h + 40], [nx + 260, ny + pr.h + 30], 24, 3));
+      assert.equal(await poteze(p), 1);
+      // točkovnik: odgovor in točkovanje, štetje s + in −
+      await n.locator("[data-n-tockovnik]").click();
+      await n.locator(".zv-n-tockovnik").waitFor();
+      assert.match(await n.locator(".zv-n-tockovnik").innerText(), /Rešitev:[\s\S]*Točkovanje:/);
+      await n.locator("[data-n-d='1']").click();
+      await p.locator(".zv-predmet[data-vrsta=naloga] [data-n-d='1']").click();
+      await p.locator(".zv-predmet[data-vrsta=naloga] .zv-n-vsota").waitFor();
+      assert.equal((await p.locator(".zv-predmet[data-vrsta=naloga] .zv-n-vsota").innerText()).trim(), "2 od 2 t.");
+      assert.equal(await p.locator(".zv-predmet[data-vrsta=naloga] [data-n-d='1']").isDisabled(), true, "največ toliko, kot jih da del");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/18-naloga.png` });
+      const s1 = await streznik(p, a.sid, zid);
+      assert.deepEqual(s1.strani[1].vsebina.predmeti[0].tocke, { "-": 2 });
+      // razveljavi vrne točko
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelector(".zv-predmet[data-vrsta=naloga] .zv-n-vsota")?.textContent.trim() === "1 od 2 t.");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

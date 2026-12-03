@@ -79,7 +79,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
@@ -98,6 +98,12 @@ export function cistPredmet(p) {
   if (p.vrsta === "korak") {
     const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);
     return pred && stevilo(p.v, 8, 120) ? { ...osnova, pred: p.pred, v: z1(p.v) } : null;
+  }
+  // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, w × h, tocke = { del: točke } (učenec si jih šteje sam)
+  if (p.vrsta === "naloga") {
+    const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
+    if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(tocke ? { tocke } : {}) };
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
@@ -121,6 +127,14 @@ export function cistPredmet(p) {
 }
 const MAX_OZNAK = 12;
 const MAX_STOLPCEV = 9; // tabela vrednosti
+// Naloga na strani (public/zvezek/naloga.js NALOGA_VNOS): pola in naloga; točke po delih (»a« … ali »-«), cela 0–20.
+export const NALOGA_VNOS = /^([A-Za-z0-9-]{3,80})#((?:\d+-)?[A-Z]?\d{1,3})$/;
+export function cistiTockeNaloge(t) {
+  if (!t || typeof t !== "object" || Array.isArray(t)) return null;
+  const e = Object.entries(t);
+  if (!e.length || e.length > 12 || !e.every(([k, v]) => /^(?:[a-z]|-)$/.test(k) && celo(v, 0, 20))) return null;
+  return Object.fromEntries(e);
+}
 function cistiOznake(oz) {
   const prav = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
   if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(prav) || new Set(oz).size !== oz.length) return null;
