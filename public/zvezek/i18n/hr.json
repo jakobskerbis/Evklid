@@ -159,5 +159,14 @@
   "zv.tab.c2": "žuta",
   "zv.tab.c3": "zelena",
   "zv.tab.c4": "plava",
-  "zv.tab.c5": "ljubičasta"
+  "zv.tab.c5": "ljubičasta",
+  "zv.print": "PDF i ispis",
+  "zv.print.title": "Spremi PDF ili ispiši",
+  "zv.print.range": "Što da pripremim",
+  "zv.print.page": "Ovu stranicu (stranica {i})",
+  "zv.print.all": "Cijelu bilježnicu ({n} str.)",
+  "zv.print.hint": "Otvara se prozor za ispis. Odaberi pisač ili »Spremi kao PDF«. Evklidove bilješke se ispisuju ako nisu skrivene.",
+  "zv.print.go": "Dalje",
+  "zv.print.preparing": "Pripremam stranice …",
+  "zv.print.unsupported": "Ovaj preglednik ne može ispisivati. Otvori Evklid u Chromeu, Safariju ili aplikaciji Evklid."
 }

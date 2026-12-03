@@ -159,5 +159,14 @@
   "zv.tab.c2": "sárga",
   "zv.tab.c3": "zöld",
   "zv.tab.c4": "kék",
-  "zv.tab.c5": "lila"
+  "zv.tab.c5": "lila",
+  "zv.print": "PDF és nyomtatás",
+  "zv.print.title": "PDF mentése vagy nyomtatás",
+  "zv.print.range": "Mit készítsek elő",
+  "zv.print.page": "Ezt az oldalt ({i}. oldal)",
+  "zv.print.all": "Az egész füzetet ({n} o.)",
+  "zv.print.hint": "Megnyílik a nyomtatási ablak. Válassz nyomtatót vagy a »Mentés PDF-ként« lehetőséget. Evklid jegyzetei kinyomtatódnak, ha nincsenek elrejtve.",
+  "zv.print.go": "Tovább",
+  "zv.print.preparing": "Előkészítem az oldalakat …",
+  "zv.print.unsupported": "Ez a böngésző nem tud nyomtatni. Nyisd meg az Evklidet Chrome-ban, Safariban vagy az Evklid alkalmazásban."
 }

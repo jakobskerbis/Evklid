@@ -159,5 +159,14 @@
   "zv.tab.c2": "gelb",
   "zv.tab.c3": "grün",
   "zv.tab.c4": "blau",
-  "zv.tab.c5": "violett"
+  "zv.tab.c5": "violett",
+  "zv.print": "PDF und Drucken",
+  "zv.print.title": "PDF speichern oder drucken",
+  "zv.print.range": "Was soll ich vorbereiten",
+  "zv.print.page": "Diese Seite (Seite {i})",
+  "zv.print.all": "Ganzes Heft ({n} S.)",
+  "zv.print.hint": "Das Druckfenster öffnet sich. Wähle einen Drucker oder »Als PDF speichern«. Evklids Notizen werden gedruckt, wenn sie nicht ausgeblendet sind.",
+  "zv.print.go": "Weiter",
+  "zv.print.preparing": "Seiten werden vorbereitet …",
+  "zv.print.unsupported": "Dieser Browser kann nicht drucken. Öffne Evklid in Chrome, Safari oder in der Evklid-App."
 }

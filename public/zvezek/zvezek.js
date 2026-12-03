@@ -24,6 +24,7 @@ import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visina
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
+import { natisni, htmlIzvoza } from "./tisk.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -208,6 +209,7 @@ async function odpriZvezek(zid) {
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
       ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button><span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>`}
       <button type="button" class="zv-gumb" data-zv-kazalo aria-haspopup="dialog" aria-label="${esc(t("zv.toc"))}" title="${esc(t("zv.toc"))}">${icon("book-open")}</button>
+      <button type="button" class="zv-gumb" data-zv-tisk aria-haspopup="dialog" aria-label="${esc(t("zv.print"))}" title="${esc(t("zv.print"))}">${icon("download")}</button>
       <span class="zv-zgodovina"></span>
     </header>
     <div class="zv-orodja"></div>
@@ -225,6 +227,7 @@ async function odpriZvezek(zid) {
   let stanjeZdaj = { s: "saved", koda: null };
   const slicice = koren.querySelector(".zv-slicice");
   let pogon = null;
+  let skritiZapisi = false; // »Skrij Evklidove zapise« (izvoz v PDF jih takrat ne natisne)
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
     t,
     icon,
@@ -238,7 +241,8 @@ async function odpriZvezek(zid) {
     obOrodje: () => pogon?.pocistiIzbor(),
     obEvklid: (da) => {
       pogon?.pocistiIzbor();
-      return pogon?.skrijPredmete(da) ?? false;
+      skritiZapisi = pogon?.skrijPredmete(da) ?? false;
+      return skritiZapisi;
     },
   });
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
@@ -290,12 +294,15 @@ async function odpriZvezek(zid) {
   // Dvojna rešitev v jeziku vmesnika (kot kalkulator, graph/sci.js multText).
   const multText = (m) => (m === 2 ? t("sc.mult.2") : m === 3 ? t("sc.mult.3") : t("sc.mult.n", { n: m }));
   // Element živega predmeta: izris je asinhron (modul kalkulatorja in KaTeX se naložita ob prvem predmetu).
+  // Konec izrisa elementa (izvoz v PDF počaka, da se grafi, tabele in KaTeX izrišejo).
+  const izrisi = new WeakMap();
   function ustvariPredmet(p) {
     const el = document.createElement("div");
+    let gotovo;
     el.setAttribute("role", "img");
     el.setAttribute("aria-label", p.vrsta === "korak" ? `${p.pred} → ${p.vnos}` : p.vnos);
     if (p.vrsta === "korak") {
-      izrisiKorak(el, p, { t })
+      gotovo = izrisiKorak(el, p, { t })
         .then((s) => el.setAttribute("aria-label", `${p.pred} → ${p.vnos}: ${s ? t(`zv.step.${s}`) : t("zv.step.unknown")}`))
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "namig") {
@@ -304,19 +311,19 @@ async function odpriZvezek(zid) {
     } else if (p.vrsta === "naloga") {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
-      izrisiNalogo(el, p);
+      gotovo = izrisiNalogo(el, p);
     } else if (p.vrsta === "foto") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       el.setAttribute("role", "group");
       const narisi = () => (el.innerHTML = vMerilu(p, htmlFotoNaloge(p, { rich: bogato, esc, t })));
       narisi();
-      katex.then(narisi);
+      gotovo = katex.then(narisi);
     } else if (p.vrsta === "tabela") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       const st = strani.find((s) => s.predmeti?.includes(p));
-      spremenljivkeNa(st?.predmeti, p)
+      gotovo = spremenljivkeNa(st?.predmeti, p)
         .then((vars) => izrisiTabelo(el, p, { q: Math.min(2, Math.max(1, devicePixelRatio || 1)), vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "graf") {
@@ -327,7 +334,7 @@ async function odpriZvezek(zid) {
       const mreza = st?.predloga === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
       const moznosti = (vars) => ({ label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars });
-      spremenljivkeNa(st?.predmeti, p)
+      gotovo = spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
           tockeGrafov.set(p, r?.tocke || []);
@@ -348,10 +355,11 @@ async function odpriZvezek(zid) {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
       const st = strani.find((s) => s.predmeti?.includes(p));
       const mreza = st?.predloga === "karo" ? KARO : 0;
-      Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
+      gotovo = Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
         .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars }))
         .catch(() => (el.dataset.ok = "0"));
     }
+    izrisi.set(el, Promise.resolve(gotovo).catch(() => {}));
     return el;
   }
   // Naloga na strani (ideja 12, j 3. 12. 2026): besedilo naloge in gumb »Točkovnik«, ki odpre okence z odgovori,
@@ -450,6 +458,16 @@ async function odpriZvezek(zid) {
       }
     }
     if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
+  }
+  // PDF in tisk (ideja 17): tekoča stran ali cel zvezek; Evklidovi zapisi le, če niso skriti.
+  async function izvozi() {
+    const i = pogon.tekoca;
+    const v = await okence(htmlIzvoza(i, strani.length, { esc, t }), { t, esc, potrdi: t("zv.print.go"), razred: "zv-okence-izvoz" });
+    if (!v || !koren.isConnected) return;
+    await import("../ucbenik-priprava.js").catch(() => {});
+    if (globalThis.neZnaTiskati?.(navigator.userAgent, typeof window.print === "function")) return D.toast(t("zv.print.unsupported"));
+    D.toast(t("zv.print.preparing"));
+    await natisni(v.obseg === "vse" ? strani : [strani[i]], { naslov: data.zvezek.naslov, ustvariPredmet: skritiZapisi ? null : ustvariPredmet, izrisi });
   }
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
   async function prilepiNalogo() {
@@ -1009,6 +1027,7 @@ async function odpriZvezek(zid) {
       if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
       if (b.hasAttribute("data-zv-kazalo")) return await odpriKazalo();
+      if (b.hasAttribute("data-zv-tisk")) return await izvozi();
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {

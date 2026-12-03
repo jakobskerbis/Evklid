@@ -162,4 +162,13 @@ export default {
   "zv.tab.c3": "zelena",
   "zv.tab.c4": "modra",
   "zv.tab.c5": "vijolična",
+  "zv.print": "PDF in tisk",
+  "zv.print.title": "Shrani PDF ali natisni",
+  "zv.print.range": "Kaj naj pripravim",
+  "zv.print.page": "To stran (stran {i})",
+  "zv.print.all": "Cel zvezek ({n} str.)",
+  "zv.print.hint": "Odpre se okno za tisk. Izberi tiskalnik ali »Shrani kot PDF«. Evklidovi zapisi se natisnejo, če niso skriti.",
+  "zv.print.go": "Naprej",
+  "zv.print.preparing": "Pripravljam strani …",
+  "zv.print.unsupported": "Ta brskalnik ne zna tiskati. Odpri Evklid v Chromu, Safariju ali aplikaciji Evklid.",
 };

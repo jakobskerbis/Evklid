@@ -976,3 +976,58 @@ test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sl
     }
   });
 });
+
+test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel zvezek, en list A4 na stran)", opts, async () => {
+  await withServer(["2+3"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Moj PDF" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    await p.addInitScript(() => (window.print = () => (window.__tiskano = (window.__tiskano || 0) + 1)));
+    try {
+      await p.reload();
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p, 100, 200);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis-rez")?.textContent, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="racun"]').length === 1, null, { timeout: 15000 });
+      await p.locator('[data-orodje="pero"]').click();
+      // ena stran: brez izbire obsega
+      await p.locator("[data-zv-tisk]").click();
+      assert.equal(await p.locator('.zv-okence-izvoz input[name="obseg"]').count(), 0);
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__tiskano === 1, null, { timeout: 20000 });
+      assert.equal(await p.locator(".zv-tisk-stran").count(), 1);
+      assert.match(await p.locator('.zv-tisk .zv-predmet[data-vrsta="racun"]').textContent(), /5/, "zapis izrisan pred tiskom");
+      assert.equal(await p.evaluate(() => document.title), "Moj PDF", "ime datoteke PDF");
+      assert.equal(await p.locator(".zv-tisk svg path").count(), 2 + 4, "papir, delitev in štiri poteze");
+      // druga stran, cel zvezek
+      await p.locator("[data-zv-nova]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      await poteza(p, crta([100, 100], [500, 400]));
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator('.zv-okence-izvoz input[value="vse"]').check();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__tiskano === 2, null, { timeout: 20000 });
+      assert.equal(await p.locator(".zv-tisk").count(), 1, "prejšnja priprava odstranjena");
+      assert.equal(await p.locator(".zv-tisk-stran").count(), 2);
+      await p.emulateMedia({ media: "print" });
+      assert.equal(await p.locator(".zv-urejevalnik").isVisible(), false, "ob tisku samo strani");
+      await posnetek(p, "22-tisk");
+      await p.emulateMedia({ media: null }); // »screen« bi veljal tudi za PDF
+      // pravi PDF (Chromium): en list A4 na stran zvezka; po tisku (afterprint) se priprava pospravi
+      const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
+      if (POSNETKI) fs.writeFileSync(`${POSNETKI}/22-tisk.pdf`, pdf);
+      assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length, 2, "dva lista");
+      await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
+      assert.equal(await p.evaluate(() => document.title) === "Moj PDF", false, "naslov vrnjen");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

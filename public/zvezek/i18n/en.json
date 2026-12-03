@@ -159,5 +159,14 @@
   "zv.tab.c2": "yellow",
   "zv.tab.c3": "green",
   "zv.tab.c4": "blue",
-  "zv.tab.c5": "purple"
+  "zv.tab.c5": "purple",
+  "zv.print": "PDF and print",
+  "zv.print.title": "Save PDF or print",
+  "zv.print.range": "What to prepare",
+  "zv.print.page": "This page (page {i})",
+  "zv.print.all": "Whole notebook ({n} p.)",
+  "zv.print.hint": "The print window opens. Choose a printer or »Save as PDF«. Evklid's notes are printed unless they are hidden.",
+  "zv.print.go": "Next",
+  "zv.print.preparing": "Preparing pages …",
+  "zv.print.unsupported": "This browser can't print. Open Evklid in Chrome, Safari or the Evklid app."
 }
