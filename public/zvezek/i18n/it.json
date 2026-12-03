@@ -197,6 +197,7 @@
   "zv.search": "Cerca nel quaderno",
   "zv.search.ph": "es. equazione di secondo grado",
   "zv.search.none": "Nessun risultato.",
+  "zv.search.count": "Risultati: {n}",
   "zv.search.src.jz": "Linguetta",
   "zv.search.src.racun": "Calcolo",
   "zv.search.src.graf": "Grafico",

@@ -197,6 +197,7 @@
   "zv.search": "Search the notebook",
   "zv.search.ph": "e.g. quadratic equation",
   "zv.search.none": "No results.",
+  "zv.search.count": "Results: {n}",
   "zv.search.src.jz": "Tab",
   "zv.search.src.racun": "Calculation",
   "zv.search.src.graf": "Graph",

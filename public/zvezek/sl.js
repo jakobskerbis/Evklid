@@ -199,6 +199,7 @@ export default {
   "zv.search": "Išči po zvezku",
   "zv.search.ph": "npr. kvadratna enačba",
   "zv.search.none": "Ni zadetkov.",
+  "zv.search.count": "Zadetkov: {n}",
   "zv.search.src.jz": "Jeziček",
   "zv.search.src.racun": "Račun",
   "zv.search.src.graf": "Graf",

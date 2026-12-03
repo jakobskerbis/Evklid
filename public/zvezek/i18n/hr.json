@@ -197,6 +197,7 @@
   "zv.search": "Pretraži bilježnicu",
   "zv.search.ph": "npr. kvadratna jednadžba",
   "zv.search.none": "Nema rezultata.",
+  "zv.search.count": "Rezultata: {n}",
   "zv.search.src.jz": "Kartica",
   "zv.search.src.racun": "Račun",
   "zv.search.src.graf": "Graf",

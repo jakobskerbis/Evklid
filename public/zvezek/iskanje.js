@@ -3,58 +3,104 @@
 // iskanja (brez razlike med velikimi in malimi črkami ter s strešicami ali brez: »enacba« najde »enačba«).
 import { povzetek } from "./naloga.js";
 
+const OZNAKE = /[\u0300-\u036f]/g;
 export const normaliziraj = (s) =>
   String(s ?? "")
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(OZNAKE, "")
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();
 
-// Besedila ene strani: [{ vir, besedilo }] (vir: jeziček, vrsta zapisa).
-export function besedilaStrani(st) {
+// Besedila ene strani: [{ vir, besedilo }] (vir: jeziček, vrsta zapisa). naloge: Map vnos → besedilo naloge (oznaka
+// pole in naloge ter besedilo, ko je pola že naložena); brez nje se naloga najde po oznaki pole.
+export function besedilaStrani(st, naloge = null) {
   const out = [];
   if (st.jz?.ime) out.push({ vir: "jz", besedilo: st.jz.ime });
   for (const p of st.predmeti || []) {
-    if (p.vrsta === "foto") out.push({ vir: "foto", besedilo: povzetek(p.besedilo, 3000) });
-    else if (p.vrsta === "naloga") out.push({ vir: "naloga", besedilo: String(p.vnos).split("#").join(" ") });
-    else if (p.vrsta === "korak") out.push({ vir: "korak", besedilo: `${p.pred} ⇒ ${p.vnos}` });
+    if (p.vrsta === "foto")
+      out.push({ vir: "foto", besedilo: povzetek(p.besedilo, 3000) });
+    else if (p.vrsta === "naloga")
+      out.push({
+        vir: "naloga",
+        besedilo: naloge?.get(p.vnos) || String(p.vnos).split("#").join(" "),
+      });
+    else if (p.vrsta === "korak")
+      out.push({ vir: "korak", besedilo: `${p.pred} ⇒ ${p.vnos}` });
     else if (p.vnos) out.push({ vir: p.vrsta, besedilo: String(p.vnos) });
   }
   return out;
 }
 
-// Odlomek okoli prve najdene besede (do n znakov).
-function odlomek(besedilo, beseda, n = 70) {
-  const norm = normaliziraj(besedilo);
-  const s = String(besedilo).replace(/\s+/g, " ").trim();
-  const i = Math.max(0, norm.indexOf(beseda));
-  const od = Math.max(0, i - Math.floor((n - beseda.length) / 2));
-  return `${od > 0 ? "…" : ""}${s.slice(od, od + n)}${od + n < s.length ? "…" : ""}`;
+// Besedilo v eni vrstici in njegova normalizirana oblika z mestom vsakega znaka v izvirniku (odlomek se izreže na
+// pravem mestu tudi, ko normalizacija spremeni dolžino, npr. »č« kot c + strešica).
+function zNormo(besedilo) {
+  const s = String(besedilo).normalize("NFC").replace(/\s+/g, " ").trim();
+  let norm = "";
+  const mesto = [];
+  for (let i = 0; i < s.length; ) {
+    const z = String.fromCodePoint(s.codePointAt(i));
+    const n = z.normalize("NFD").replace(OZNAKE, "").toLowerCase();
+    for (let k = 0; k < n.length; k++) mesto.push(i);
+    norm += n;
+    i += z.length;
+  }
+  mesto.push(s.length);
+  return { vir: "", s, norm, mesto };
 }
 
-// Zadetki: strani, ki vsebujejo vse besede; za vsako do 3 odlomki (vir in besedilo).
-export function isci(strani, q) {
+// Kazalo za iskanje: vsaka stran normalizirana enkrat (ob odprtju okenca), ne ob vsaki črki.
+export function kazaloIskanja(strani, naloge = null) {
+  return strani.map((st) => {
+    const deli = besedilaStrani(st, naloge).map((b) => ({
+      ...zNormo(b.besedilo),
+      vir: b.vir,
+    }));
+    return { deli, vse: deli.map((d) => d.norm).join(" ") };
+  });
+}
+
+// Odlomek okoli prve najdene besede (do n znakov izvirnika).
+function odlomek(d, beseda, n = 70) {
+  const j = Math.max(0, d.norm.indexOf(beseda));
+  const i = d.mesto[j];
+  const konec = d.mesto[Math.min(d.mesto.length - 1, j + beseda.length)];
+  const od = Math.max(0, Math.min(i, i - Math.floor((n - (konec - i)) / 2)));
+  const s = d.s;
+  return `${od > 0 ? "…" : ""}${s.slice(od, od + Math.max(n, konec - od))}${od + Math.max(n, konec - od) < s.length ? "…" : ""}`;
+}
+
+// Zadetki: strani, ki vsebujejo vse besede; za vsako do 3 odlomki (vir in besedilo). Prvi argument je seznam strani
+// ali že pripravljeno kazalo (kazaloIskanja).
+export function isci(strani, q, { naloge = null } = {}) {
   const besede = normaliziraj(q).split(" ").filter(Boolean);
   if (!besede.length) return [];
+  const kaz = strani[0]?.deli ? strani : kazaloIskanja(strani, naloge);
   const zadetki = [];
-  strani.forEach((st, i) => {
-    const bes = besedilaStrani(st);
-    const vse = normaliziraj(bes.map((b) => b.besedilo).join(" "));
-    if (!besede.every((b) => vse.includes(b))) return;
-    const odl = bes.filter((b) => besede.some((w) => normaliziraj(b.besedilo).includes(w))).slice(0, 3);
-    zadetki.push({ i, odlomki: odl.map((b) => ({ vir: b.vir, besedilo: odlomek(b.besedilo, besede.find((w) => normaliziraj(b.besedilo).includes(w))) })) });
+  kaz.forEach((st, i) => {
+    if (!st.deli || !besede.every((b) => st.vse.includes(b))) return;
+    const odl = [];
+    for (const d of st.deli) {
+      const w = besede.find((b) => d.norm.includes(b));
+      if (w) odl.push({ vir: d.vir, besedilo: odlomek(d, w) });
+      if (odl.length === 3) break;
+    }
+    zadetki.push({ i, odlomki: odl });
   });
   return zadetki;
 }
 
 export function htmlZadetkov(zadetki, { esc, t }) {
-  if (!zadetki.length) return `<p class="muted">${esc(t("zv.search.none"))}</p>`;
+  if (!zadetki.length)
+    return `<p class="muted">${esc(t("zv.search.none"))}</p>`;
   return `<ol class="zv-kazalo zv-zadetki">${zadetki
     .map(
       (z) =>
         `<li><button type="button" class="zv-kazalo-vnos zv-zadetek" data-zv-na-stran="${z.i}"><span class="zv-kazalo-st">${esc(t("zv.tab.page", { n: z.i + 1 }))}</span><span class="zv-zadetek-odl">${z.odlomki
-          .map((o) => `<span><b>${esc(t(`zv.search.src.${o.vir}`))}</b> ${esc(o.besedilo)}</span>`)
+          .map(
+            (o) =>
+              `<span><b>${esc(t(`zv.search.src.${o.vir}`))}</b> ${esc(o.besedilo)}</span>`,
+          )
           .join("")}</span></button></li>`,
     )
     .join("")}</ol>`;

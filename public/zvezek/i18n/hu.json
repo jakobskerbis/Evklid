@@ -197,6 +197,7 @@
   "zv.search": "Keresés a füzetben",
   "zv.search.ph": "pl. másodfokú egyenlet",
   "zv.search.none": "Nincs találat.",
+  "zv.search.count": "Találatok: {n}",
   "zv.search.src.jz": "Fül",
   "zv.search.src.racun": "Számítás",
   "zv.search.src.graf": "Grafikon",

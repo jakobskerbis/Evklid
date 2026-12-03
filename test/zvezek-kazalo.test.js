@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cistaVsebina, cistJezicek as jezS, MAX_JEZICEK as MAX_S } from "../server/zvezek.js";
 import { cistJezicek, kazalo, htmlKazala, MAX_JEZICEK, BARVE_JEZICKOV } from "../public/zvezek/kazalo.js";
-import { isci, normaliziraj, besedilaStrani, htmlZadetkov } from "../public/zvezek/iskanje.js";
+import { isci, kazaloIskanja, normaliziraj, besedilaStrani, htmlZadetkov } from "../public/zvezek/iskanje.js";
 
 test("jeziček: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
   assert.equal(MAX_JEZICEK, MAX_S);
@@ -78,4 +78,15 @@ test("iskanje po zvezku (ideja 15): vse besede, brez strešic in velikih črk, v
   assert.ok(h.includes('data-zv-na-stran="0"') && h.includes("zv.search.src.jz") && !h.includes("<i>x"));
   assert.ok(htmlZadetkov([], { esc, t }).includes("zv.search.none"));
   assert.ok(htmlKazala([{}], 0, { esc, t }).includes('name="q"'));
+  // naloga po besedilu, ko je pola naložena; kazalo se pripravi enkrat
+  const naloge = new Map([["MATURA-MAT-OR-2025#1-A1", "1. pola · Naloga A1 Poenostavite izraz in izračunajte vrednost"]]);
+  assert.deepEqual(isci(strani, "poenostavite", { naloge }).map((z) => z.i), [2]);
+  assert.deepEqual(isci(kazaloIskanja(strani, naloge), "IZRACUNAJTE").map((z) => z.i), [2]);
+  assert.deepEqual(isci(strani, "poenostavite"), [], "brez naložene pole le po oznaki");
+  // odlomek na pravem mestu tudi pri razstavljenih strešicah (c + ˇ) in pri zelo dolgi besedi
+  const dolgo = [{ predmeti: [{ vrsta: "racun", vnos: `${"uvod ".repeat(20)}kvadratna enac\u030Cba ${"konec ".repeat(20)}` }] }];
+  const [o] = isci(dolgo, "enačba")[0].odlomki;
+  assert.ok(o.besedilo.includes("kvadratna enačba"), o.besedilo);
+  const dolga = "a".repeat(100);
+  assert.ok(isci([{ jz: { ime: `x ${dolga} y` } }], dolga)[0].odlomki[0].besedilo.includes(dolga));
 });

@@ -22,7 +22,8 @@ export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
   // iskanje po zvezku (ideja 15, public/zvezek/iskanje.js): med vpisom zadetki zamenjajo kazalo
   return `<h2>${esc(t("zv.toc"))}</h2>
     <label class="zv-polje zv-iskanje"><span>${esc(t("zv.search"))}</span><input type="search" name="q" maxlength="80" placeholder="${esc(t("zv.search.ph"))}" autocomplete="off" enterkeyhint="search"></label>
-    <div class="zv-iskanje-zadetki" aria-live="polite" hidden></div>
+    <p class="sr-only" aria-live="polite" data-zv-stevilo></p>
+    <div class="zv-iskanje-zadetki" hidden></div>
     <div class="zv-kazalo-telo">${
       seznam.length
         ? `<ol class="zv-kazalo">${seznam

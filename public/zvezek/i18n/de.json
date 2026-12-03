@@ -197,6 +197,7 @@
   "zv.search": "Im Heft suchen",
   "zv.search.ph": "z. B. quadratische Gleichung",
   "zv.search.none": "Keine Treffer.",
+  "zv.search.count": "Treffer: {n}",
   "zv.search.src.jz": "Reiter",
   "zv.search.src.racun": "Rechnung",
   "zv.search.src.graf": "Graph",
