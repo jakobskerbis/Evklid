@@ -1060,3 +1060,24 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
     }
   });
 });
+
+test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezerviran sklop zavrnjen, drug vir ostane »own«", async () => {
+  await withServer([], async ({ signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/flashcards`;
+    let r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    assert.equal(r.body.source, "zvezek");
+    assert.equal(r.body.topic, "Zvezek: Analiza");
+    r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
+    assert.equal(r.status, 409, "isti korak drugič ne");
+    for (const topic of ["", "   ", "__own", undefined, 5]) {
+      r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic, front: `F ${String(topic)}`, back: "B" } });
+      assert.equal(r.status, 400, String(topic));
+    }
+    r = await a.c(pot, { method: "POST", body: { source: "tutor", topic: "Odvodi", front: "Kaj je odvod?", back: "Hitrost spreminjanja." } });
+    assert.equal(r.status, 201);
+    assert.equal(r.body.source, "own");
+    assert.equal(r.body.topic, null);
+  });
+});
