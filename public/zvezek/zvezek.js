@@ -25,7 +25,7 @@ import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
-import { isci, htmlZadetkov, kazaloIskanja } from "./iskanje.js";
+import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
 
@@ -463,7 +463,6 @@ async function odpriZvezek(zid) {
   // (ne med pisanjem). Pregled vsakih 30 s in ob odprtju iskanja. Prepis je samo za iskanje. Ena stran naenkrat; samo
   // za branje, brez povezave ali pri porabljeni meji AI se nič ne pošlje (do naslednjega odprtja zvezka).
   const MIRUJE_MS = 60_000;
-  const MIN_POTEZ = 3; // stran z manj potezami peresa (ravne črte ne štejejo) se ne pošlje
   const prepisi = new Map(); // id strani → { razlicica, besedilo }
   const spremenjena = new WeakMap(); // stran → čas zadnje spremembe na tej napravi
   let prepisiNalozeni = null;
@@ -483,7 +482,7 @@ async function odpriZvezek(zid) {
   const vrstaPrepisov = [];
   let prepisujem = false;
   let prepisStop = false;
-  const potezPeresa = (st) => (st.poteze || []).filter((s) => s.o === "pero" && !s.r).length;
+  const zavrnjena = new WeakMap(); // stran → različica, ki jo je strežnik zavrnil (409 spremenjena, 404 izbrisana)
   const zaPrepis = (st) =>
     !samoBranje &&
     !prepisStop &&
@@ -492,6 +491,7 @@ async function odpriZvezek(zid) {
     potezPeresa(st) >= MIN_POTEZ &&
     st.razlicica > 0 &&
     prepisi.get(st.id)?.razlicica !== st.razlicica &&
+    zavrnjena.get(st) !== st.razlicica &&
     shramba.shranjena(st.id) &&
     Date.now() - (spremenjena.get(st) || 0) >= MIRUJE_MS;
   // slika samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec
@@ -528,7 +528,8 @@ async function odpriZvezek(zid) {
             // preveč v minuti: počakaj in nadaljuj
             vrstaPrepisov.unshift(st);
             await pocakaj(61_000);
-          } else if (e.status !== 409 && e.status !== 404) prepisStop = true; // meja AI, brez povezave, napaka strežnika
+          } else if ((e.status === 409 || e.status === 404) && !e.body?.taken) zavrnjena.set(st, st.razlicica); // ta različica ne gre znova
+          else prepisStop = true; // zvezek prevzela druga naprava, meja AI, brez povezave, napaka strežnika
         }
       }
     } finally {

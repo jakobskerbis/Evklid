@@ -440,12 +440,16 @@ test("prepis strani: največ 12 v minuti, namig ima svojo omejitev", async () =>
   );
 });
 
-test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem strani ne pride k drugemu učencu, poraba se šteje", async () => {
+test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem strani ne pride k drugemu učencu ne na učenčevo novo stran z istim id, poraba se šteje", async () => {
   let spusti;
+  let zadrzi = true;
   let klicev = 0;
   const zvezekPrepisFn = async () => {
     klicev++;
-    if (klicev === 1) await new Promise((ok) => (spusti = ok));
+    if (zadrzi) {
+      zadrzi = false;
+      await new Promise((ok) => (spusti = ok));
+    }
     return { text: `SKRIVNOST ${klicev}`, usage: { input_tokens: 1600, output_tokens: 10 }, model: "claude-haiku-5-5" };
   };
   await withServer(
@@ -467,12 +471,25 @@ test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem 
       assert.equal((await a.c(`${potA}/${z.id}/strani/${s2.id}`, { method: "DELETE" })).status, 200);
       const zb = (await b.c(potB, { method: "POST", body: { naslov: "B" } })).body.zvezek;
       const sb = (await b.c(`${potB}/${zb.id}`)).body.strani[0];
+      assert.equal(sb.id, s2.id, "nova B-jeva stran ima id izbrisane A-jeve strani");
       spusti();
       assert.equal((await vTeku).status, 200);
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0, "prepis izbrisane strani se ne zapiše");
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n, 1, "plačan klic se šteje");
       const r = await b.c(`${potB}/prepis`, { method: "POST", body: { zid: zb.id, sid: sb.id, razlicica: sb.razlicica, image: slika } });
       assert.equal(r.body.besedilo, "SKRIVNOST 2", `B dobi svoj prepis, ne A-jevega (stran ${sb.id}, prej ${s2.id})`);
+      // isti učenec: prepis v teku, stran izbrisana, nova stran v isti sekundi dobi isti id: stari prepis se ne zapiše
+      const s4 = (await a.c(`${potA}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+      zadrzi = true;
+      spusti = null;
+      const vTeku2 = a.c(`${potA}/prepis`, { method: "POST", body: { zid: z.id, sid: s4.id, razlicica: s4.razlicica, image: slika } });
+      while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
+      assert.equal((await a.c(`${potA}/${z.id}/strani/${s4.id}`, { method: "DELETE" })).status, 200);
+      const s5 = (await a.c(`${potA}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+      assert.equal(s5.id, s4.id, "nova stran ima id izbrisane");
+      spusti();
+      assert.equal((await vTeku2).status, 200);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE stran_id = ?").get(s5.id).n, 0, "prepis izbrisane strani ne pride na novo");
       // izbris zvezka pobriše prepise
       assert.equal((await b.c(`${potB}/${zb.id}`, { method: "DELETE" })).status, 200);
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0);

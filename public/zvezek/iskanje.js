@@ -15,11 +15,14 @@ export const normaliziraj = (s) =>
 // Besedila ene strani: [{ vir, besedilo }] (vir: jeziček, vrsta zapisa). naloge: Map vnos → besedilo naloge (oznaka
 // pole in naloge ter besedilo, ko je pola že naložena); brez nje se naloga najde po oznaki pole. rokopis: Map id strani →
 // { besedilo } (prepis rokopisa, Haiku na strežniku; ideja 15).
+// Rokopis za prepis: poteze peresa brez ravnih črt; stran z manj kot MIN_POTEZ se ne pošlje in njen stari prepis se ne išče.
+export const MIN_POTEZ = 3;
+export const potezPeresa = (st) => (st.poteze || []).filter((s) => s.o === "pero" && !s.r).length;
 export function besedilaStrani(st, naloge = null, rokopis = null) {
   const out = [];
   if (st.jz?.ime) out.push({ vir: "jz", besedilo: st.jz.ime });
-  // prepis rokopisa velja, dokler je na strani rokopis (vse zbrisano: stari prepis se ne išče)
-  const r = st.id != null && st.poteze?.some((s) => s.o === "pero") && rokopis?.get(st.id)?.besedilo;
+  // prepis rokopisa velja, dokler je na strani dovolj rokopisa za prepis (zbrisano do 1–2 potez: stari prepis se ne išče)
+  const r = st.id != null && potezPeresa(st) >= MIN_POTEZ && rokopis?.get(st.id)?.besedilo;
   if (r) out.push({ vir: "rokopis", besedilo: r });
   for (const p of st.predmeti || []) {
     if (p.vrsta === "foto")

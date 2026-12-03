@@ -89,13 +89,16 @@ test("iskanje po zvezku (ideja 15): vse besede, brez strešic in velikih črk, v
   assert.ok(o.besedilo.includes("kvadratna enačba"), o.besedilo);
   // rokopis (prepis strani, ideja 15): po id strani
   const rokopis = new Map([[7, { besedilo: "Pitagorov izrek a^2+b^2=c^2" }]]);
-  const pero = [{ o: "pero" }];
+  const pero = [{ o: "pero" }, { o: "pero" }, { o: "pero" }];
   const zR = isci([{ id: 7, poteze: pero }, { id: 8, poteze: pero }], "pitagorov", { rokopis });
   assert.deepEqual(zR.map((z) => z.i), [0]);
   assert.equal(zR[0].odlomki[0].vir, "rokopis");
   assert.deepEqual(isci([{ id: 7, poteze: pero }], "pitagorov"), [], "brez prepisa ni zadetka");
   assert.deepEqual(isci([{ id: 7, poteze: [{ o: "oznacevalec" }] }], "pitagorov", { rokopis }), [], "rokopis zbrisan: stari prepis se ne išče");
   assert.deepEqual(isci([{ id: null, poteze: pero }], "pitagorov", { rokopis }), []);
+  // zbrisano do dveh potez ali le ravne črte: ta različica se ne pošlje, zato se stari prepis ne išče
+  const dve = [{ o: "pero" }, { o: "pero" }, { o: "pero", r: 1 }, { o: "pero", r: 1 }];
+  assert.deepEqual(isci([{ id: 7, poteze: dve }], "pitagorov", { rokopis }), [], "manj kot 3 poteze peresa");
   const dolga = "a".repeat(100);
   assert.ok(isci([{ jz: { ime: `x ${dolga} y` } }], dolga)[0].odlomki[0].besedilo.includes(dolga));
 });
