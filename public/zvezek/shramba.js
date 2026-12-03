@@ -238,10 +238,19 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     preimenuj: (zid, naslov) => klic(`/${zid}`, { method: "PATCH", body: { naslov } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
+    // koš (funkcija 4)
+    kos: () => klic("/kos"),
+    obnoviZvezek: (zid) => klic(`/kos/zvezki/${zid}/obnovi`, { method: "POST" }),
+    obnoviStran: (sid) => klic(`/kos/strani/${sid}/obnovi`, { method: "POST" }),
+    zaVednoZvezek: (zid) => klic(`/kos/zvezki/${zid}`, { method: "DELETE" }),
+    zaVednoStran: (sid) => klic(`/kos/strani/${sid}`, { method: "DELETE" }),
+    izprazniKos: () => klic("/kos", { method: "DELETE" }),
     novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
     izbrisiStran: async (zid, sid) => {
+      // v koš gre zadnja različica strani: čakajoči zapis se najprej shrani (ob napaki stran vseeno gre v koš)
       const c = cakajo.get(sid);
-      if (c) clearTimeout(c.casovnik);
+      if (c) await shraniZdaj(c.zid, c.stran).catch(() => {});
+      await veriga.get(sid)?.catch(() => {});
       cakajo.delete(sid);
       caka.delete(sid);
       zavrnjene.delete(sid);

@@ -9,11 +9,15 @@
 //   GET    /api/students/:id/zvezek                         → { zvezki, meje }
 //   POST   /api/students/:id/zvezek            { naslov, predloga }        → 201 { zvezek } (z eno prazno stranjo)
 //   PATCH  /api/students/:id/zvezek/:zid       { naslov }                   → { zvezek }
-//   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi)
+//   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi v koš)
 //   GET    /api/students/:id/zvezek/:zid                                    → { zvezek, strani: [{ …, vsebina }] }
 //   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za? }          → 201 { stran } (za = id strani, za katero)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
-//   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
+//   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (v koš; zadnje strani ni mogoče izbrisati)
+//   GET    /api/students/:id/zvezek/kos                                     → { zvezki, strani: [{ …, vsebina }], dni }
+//   POST   /api/students/:id/zvezek/kos/zvezki/:zid/obnovi                  → { zvezek }
+//   POST   /api/students/:id/zvezek/kos/strani/:sid/obnovi                  → { stran, zid }
+//   DELETE /api/students/:id/zvezek/kos/zvezki/:zid | kos/strani/:sid | kos → { ok } (za vedno)
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
 //   POST   /api/students/:id/zvezek/prepis { zid, sid, razlicica, image }   → { besedilo, razlicica } ali { besedilo: null, code }
@@ -38,6 +42,10 @@
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
 //     k = 1 koti v radianih (brez k stopinje).
 //   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
+// Koš (funkcija 4 iz seznama 50): izbrisan zvezek ali stran dobi čas izbrisa (izbrisan) in ostane KOS_DNI dni, da ga
+// učenec vrne; nato se izbriše za vedno (ob zagonu, vsakih 6 ur in ob ogledu koša). Koš ne šteje v meje zvezkov, strani
+// in prostora; sam ima enake meje (ko jih preseže, se najprej za vedno izbriše najstarejše v košu). Vrnitev preveri meje.
+// Čas izbrisa ima milisekunde, da je vrstni red v košu jasen tudi ob več izbrisih v isti sekundi.
 // Sinhronizacija: vsaka stran ima različico. Zapis na staro različico se zavrne (409); odjemalec obdrži obe kopiji.
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
@@ -46,6 +54,7 @@ import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claud
 import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
+export const KOS_DNI = 30;
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
 // predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
 export const PERO_BARVE = ["modra", "grafit", "rdeca"];
@@ -260,6 +269,9 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     );
     CREATE INDEX IF NOT EXISTS idx_zvezek_prepisi_student ON zvezek_prepisi(student_id);
   `);
+  // Koš (funkcija 4): stolpec izbrisan (datetime, NULL = ni v košu) v obeh tabelah, tudi v starejši bazi.
+  for (const tabela of ["zvezki", "zvezek_strani"])
+    if (!db.prepare(`PRAGMA table_info(${tabela})`).all().some((c) => c.name === "izbrisan")) db.exec(`ALTER TABLE ${tabela} ADD COLUMN izbrisan TEXT`);
 
   // node:sqlite nima db.transaction: BEGIN / COMMIT, ob napaki ROLLBACK (gnezdeno v že odprti transakciji brez nje).
   const transakcija = (fn) => () => {
@@ -275,7 +287,11 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     }
   };
   const id = (v) => (/^\d+$/.test(String(v)) ? Number(v) : NaN);
-  const poraba = (sid) => db.prepare("SELECT COUNT(*) AS strani, COALESCE(SUM(velikost), 0) AS bajti FROM zvezek_strani WHERE student_id = ?").get(sid);
+  // poraba: strani zunaj koša (ne izbrisane in ne v izbrisanem zvezku); vKosu: obratno
+  const poraba = (sid) =>
+    db.prepare("SELECT COUNT(*) AS strani, COALESCE(SUM(st.velikost), 0) AS bajti FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id WHERE st.student_id = ? AND st.izbrisan IS NULL AND z.izbrisan IS NULL").get(sid);
+  const vKosu = (sid) =>
+    db.prepare("SELECT COUNT(*) AS strani, COALESCE(SUM(st.velikost), 0) AS bajti FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id WHERE st.student_id = ? AND (st.izbrisan IS NOT NULL OR z.izbrisan IS NOT NULL)").get(sid);
   const mejeZa = (sid) => {
     const m = meje();
     const p = poraba(sid);
@@ -285,7 +301,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     id: z.id,
     naslov: unseal(z.naslov),
     predloga: z.predloga,
-    strani: db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ?").get(z.id).n,
+    strani: db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL").get(z.id).n,
     posodobljen: z.updated_at,
   });
   const stranJson = (s, zVsebino = true) => ({
@@ -306,14 +322,14 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   const svoj = (req, res) => {
     const s = profil(req, res);
     if (!s) return null;
-    const z = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ?").get(id(req.params.zid), s.id);
+    const z = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NULL").get(id(req.params.zid), s.id);
     if (!z) return void res.status(404).json({ error: "Zvezek ne obstaja." });
     return { s, z };
   };
   const svojaStran = (req, res) => {
     const o = svoj(req, res);
     if (!o) return null;
-    const st = db.prepare("SELECT * FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(req.params.sid), o.z.id, o.s.id);
+    const st = db.prepare("SELECT * FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NULL").get(id(req.params.sid), o.z.id, o.s.id);
     if (!st) return void res.status(404).json({ error: "Stran ne obstaja." });
     return { ...o, st };
   };
@@ -409,8 +425,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // ko je shranjena (ista različica kot na strežniku), in le, če se je od zadnjega prepisa spremenila; že prepisana
   // različica se vrne brez AI. Stran brez berljivega besedila dobi prazen prepis (ne pošlje se znova).
   const stranZaPrepis = (s, b) => {
-    const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ?").get(id(b.zid), s.id);
-    const st = z && db.prepare("SELECT id, razlicica FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(b.sid), z.id, s.id);
+    const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NULL").get(id(b.zid), s.id);
+    const st = z && db.prepare("SELECT id, razlicica FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NULL").get(id(b.sid), z.id, s.id);
     return st && { ...st, brisanja: stBrisanj(s.id, st.id) };
   };
   // Zapis prepisa le, če je stran še učenčeva (id izbrisane strani lahko dobi nova stran, tudi drugega učenca), ista ali
@@ -459,14 +475,135 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   r.get("/:zid/prepisi", (req, res) => {
     const o = svoj(req, res);
     if (!o) return;
-    const vrstice = db.prepare("SELECT p.stran_id AS sid, p.razlicica, p.besedilo FROM zvezek_prepisi p JOIN zvezek_strani st ON st.id = p.stran_id WHERE st.zvezek_id = ? AND p.student_id = ?").all(o.z.id, o.s.id);
+    const vrstice = db.prepare("SELECT p.stran_id AS sid, p.razlicica, p.besedilo FROM zvezek_prepisi p JOIN zvezek_strani st ON st.id = p.stran_id WHERE st.zvezek_id = ? AND p.student_id = ? AND st.izbrisan IS NULL").all(o.z.id, o.s.id);
     res.json({ prepisi: vrstice.map((v) => ({ sid: v.sid, razlicica: v.razlicica, besedilo: unseal(v.besedilo, "") })) });
+  });
+
+  // --- Koš (funkcija 4) ---
+  const stZvezkov = (sid) => db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ? AND izbrisan IS NULL").get(sid).n;
+  // Za vedno: zvezek (strani in prepisi: CASCADE) ali stran (prepis: CASCADE). Prepis v teku se ne zapiše na stran, ki
+  // bi dobila isti id.
+  const zaVednoZvezek = (sid, zid) => {
+    pobrisano(sid, db.prepare("SELECT id FROM zvezek_strani WHERE zvezek_id = ?").all(zid).map((r) => r.id));
+    db.prepare("DELETE FROM zvezki WHERE id = ? AND student_id = ?").run(zid, sid);
+  };
+  const zaVednoStran = (sid, stid) => {
+    pobrisano(sid, [stid]);
+    db.prepare("DELETE FROM zvezek_strani WHERE id = ? AND student_id = ?").run(stid, sid);
+  };
+  const KOS_STAREJSI = `datetime('now', '-${KOS_DNI} days')`;
+  // Po KOS_DNI dneh za vedno (en učenec ali vsi).
+  const pocistiKos = (sid = null) => {
+    const kdo = sid == null ? "" : " AND student_id = ?";
+    const arg = sid == null ? [] : [sid];
+    for (const z of db.prepare(`SELECT id, student_id FROM zvezki WHERE izbrisan IS NOT NULL AND izbrisan < ${KOS_STAREJSI}${kdo}`).all(...arg)) zaVednoZvezek(z.student_id, z.id);
+    for (const st of db.prepare(`SELECT id, student_id FROM zvezek_strani WHERE izbrisan IS NOT NULL AND izbrisan < ${KOS_STAREJSI}${kdo}`).all(...arg)) zaVednoStran(st.student_id, st.id);
+  };
+  // Koš ima enake meje kot zvezki (število zvezkov, strani, prostor): čez mejo se najstarejše v košu izbriše za vedno.
+  const omejiKos = (sid) => {
+    const m = meje();
+    for (let i = 0; i < 1000; i++) {
+      const p = vKosu(sid);
+      const nz = db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL").get(sid).n;
+      if (nz <= m.zvezki && p.strani <= m.strani && p.bajti <= m.skupajB) return;
+      const z = db.prepare("SELECT id, izbrisan FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL ORDER BY izbrisan, id LIMIT 1").get(sid);
+      const st = db.prepare("SELECT st.id, st.izbrisan FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id WHERE st.student_id = ? AND st.izbrisan IS NOT NULL AND z.izbrisan IS NULL ORDER BY st.izbrisan, st.id LIMIT 1").get(sid);
+      if (z && (!st || z.izbrisan <= st.izbrisan || nz > m.zvezki)) zaVednoZvezek(sid, z.id);
+      else if (st) zaVednoStran(sid, st.id);
+      else return;
+    }
+  };
+  pocistiKos();
+  setInterval(() => {
+    try {
+      pocistiKos();
+    } catch (e) {
+      console.error("[evklid] koš zvezka:", e?.message || e);
+    }
+  }, 6 * 3600_000).unref?.();
+  const potece = (izbrisan) => {
+    const t = Date.parse(String(izbrisan).replace(" ", "T") + "Z");
+    return Number.isFinite(t) ? new Date(t + KOS_DNI * 86_400_000).toISOString() : null;
+  };
+  // Vrnitev iz koša: le če je zunaj koša še prostor (zvezki, strani, bajti).
+  const prostorZa = (sid, { zvezki = 0, strani = 0, bajti = 0 }) => {
+    const m = meje();
+    const p = poraba(sid);
+    return stZvezkov(sid) + zvezki <= m.zvezki && p.strani + strani <= m.strani && p.bajti + bajti <= m.skupajB;
+  };
+  const brezProstora = (res) => res.status(400).json({ error: "Za vrnitev ni prostora. Izbriši kaj drugega in poskusi znova.", code: "zvezek_kos_prostor" });
+  r.get("/kos", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    pocistiKos(s.id);
+    const zvezki = db
+      .prepare("SELECT * FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL ORDER BY izbrisan DESC, id DESC")
+      .all(s.id)
+      .map((z) => ({ ...zvezekJson(z), izbrisan: z.izbrisan, potece: potece(z.izbrisan) }));
+    // stran v košu: zvezek (ni v košu), mesto, kamor se vrne (št. strani pred njo + 1), vsebina za sličico
+    const strani = db
+      .prepare(
+        `SELECT st.*, z.naslov AS z_naslov,
+           (SELECT COUNT(*) FROM zvezek_strani d WHERE d.zvezek_id = st.zvezek_id AND d.izbrisan IS NULL AND (d.polozaj < st.polozaj OR (d.polozaj = st.polozaj AND d.id < st.id))) + 1 AS mesto
+         FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id
+         WHERE st.student_id = ? AND st.izbrisan IS NOT NULL AND z.izbrisan IS NULL ORDER BY st.izbrisan DESC, st.id DESC`,
+      )
+      .all(s.id)
+      .map((st) => ({ ...stranJson(st), zid: st.zvezek_id, zvezek: unseal(st.z_naslov), mesto: st.mesto, izbrisan: st.izbrisan, potece: potece(st.izbrisan) }));
+    res.json({ zvezki, strani, dni: KOS_DNI });
+  });
+  r.post("/kos/zvezki/:zid/obnovi", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const z = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NOT NULL").get(id(req.params.zid), s.id);
+    if (!z) return res.status(404).json({ error: "Zvezka ni v košu." });
+    const p = db.prepare("SELECT COUNT(*) AS strani, COALESCE(SUM(velikost), 0) AS bajti FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL").get(z.id);
+    if (!prostorZa(s.id, { zvezki: 1, ...p })) return brezProstora(res);
+    db.prepare("UPDATE zvezki SET izbrisan = NULL, updated_at = datetime('now') WHERE id = ?").run(z.id);
+    res.json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(z.id)) });
+  });
+  r.post("/kos/strani/:sid/obnovi", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const st = db
+      .prepare("SELECT st.* FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id WHERE st.id = ? AND st.student_id = ? AND st.izbrisan IS NOT NULL AND z.izbrisan IS NULL")
+      .get(id(req.params.sid), s.id);
+    if (!st) return res.status(404).json({ error: "Strani ni v košu." });
+    if (!prostorZa(s.id, { strani: 1, bajti: st.velikost })) return brezProstora(res);
+    db.prepare("UPDATE zvezek_strani SET izbrisan = NULL WHERE id = ?").run(st.id);
+    dotakni(st.zvezek_id);
+    res.json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(st.id)), zid: st.zvezek_id });
+  });
+  r.delete("/kos/zvezki/:zid", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NOT NULL").get(id(req.params.zid), s.id);
+    if (!z) return res.status(404).json({ error: "Zvezka ni v košu." });
+    zaVednoZvezek(s.id, z.id);
+    res.json({ ok: true });
+  });
+  r.delete("/kos/strani/:sid", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const st = db.prepare("SELECT id FROM zvezek_strani WHERE id = ? AND student_id = ? AND izbrisan IS NOT NULL").get(id(req.params.sid), s.id);
+    if (!st) return res.status(404).json({ error: "Strani ni v košu." });
+    zaVednoStran(s.id, st.id);
+    res.json({ ok: true });
+  });
+  r.delete("/kos", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    transakcija(() => {
+      for (const z of db.prepare("SELECT id FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL").all(s.id)) zaVednoZvezek(s.id, z.id);
+      for (const st of db.prepare("SELECT id FROM zvezek_strani WHERE student_id = ? AND izbrisan IS NOT NULL").all(s.id)) zaVednoStran(s.id, st.id);
+    })();
+    res.json({ ok: true });
   });
 
   r.get("/", (req, res) => {
     const s = profil(req, res);
     if (!s) return;
-    const zvezki = db.prepare("SELECT * FROM zvezki WHERE student_id = ? ORDER BY updated_at DESC, id DESC").all(s.id).map(zvezekJson);
+    const zvezki = db.prepare("SELECT * FROM zvezki WHERE student_id = ? AND izbrisan IS NULL ORDER BY updated_at DESC, id DESC").all(s.id).map(zvezekJson);
     res.json({ zvezki, meje: mejeZa(s.id) });
   });
   r.post("/", (req, res) => {
@@ -476,7 +613,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : "karo";
     if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
     const m = meje();
-    if (db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ?").get(s.id).n >= m.zvezki) return res.status(400).json({ error: "Imaš že največ zvezkov.", code: "zvezek_zvezki" });
+    if (stZvezkov(s.id) >= m.zvezki) return res.status(400).json({ error: "Imaš že največ zvezkov.", code: "zvezek_zvezki" });
     if (poraba(s.id).strani >= m.strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
     const zid = transakcija(() => {
       const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga) VALUES (?, ?, ?)").run(s.id, seal(naslov), predloga).lastInsertRowid;
@@ -488,7 +625,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   r.get("/:zid", (req, res) => {
     const o = svoj(req, res);
     if (!o) return;
-    const strani = db.prepare("SELECT * FROM zvezek_strani WHERE zvezek_id = ? ORDER BY polozaj, id").all(o.z.id).map((st) => stranJson(st));
+    const strani = db.prepare("SELECT * FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL ORDER BY polozaj, id").all(o.z.id).map((st) => stranJson(st));
     res.json({ zvezek: zvezekJson(o.z), strani, meje: mejeZa(o.s.id) });
   });
   r.patch("/:zid", (req, res) => {
@@ -503,8 +640,10 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     const o = svoj(req, res);
     if (!o) return;
     const ids = db.prepare("SELECT id FROM zvezek_strani WHERE zvezek_id = ?").all(o.z.id).map((r) => r.id);
-    db.prepare("DELETE FROM zvezki WHERE id = ?").run(o.z.id); // strani: ON DELETE CASCADE
+    // v koš (strani ostanejo z njim); prepis, ki je v teku, se ne zapiše
+    db.prepare("UPDATE zvezki SET izbrisan = strftime('%Y-%m-%d %H:%M:%f', 'now') WHERE id = ?").run(o.z.id);
     pobrisano(o.s.id, ids);
+    omejiKos(o.s.id);
     res.json({ ok: true });
   });
   r.post("/:zid/strani", (req, res) => {
@@ -514,7 +653,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : o.z.predloga;
     const zaId = req.body?.za == null ? null : idTelesa(req.body.za);
     if (Number.isNaN(zaId)) return res.status(400).json({ error: "Stran ni v pravilni obliki." });
-    const za = zaId == null ? null : db.prepare("SELECT polozaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ?").get(zaId, o.z.id);
+    const za = zaId == null ? null : db.prepare("SELECT polozaj FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND izbrisan IS NULL").get(zaId, o.z.id);
     if (req.body?.za != null && !za) return res.status(404).json({ error: "Stran ne obstaja." });
     const sid = transakcija(() => {
       let polozaj;
@@ -551,9 +690,10 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   r.delete("/:zid/strani/:sid", (req, res) => {
     const o = svojaStran(req, res);
     if (!o) return;
-    if (db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).n <= 1) return res.status(400).json({ error: "Zvezek mora imeti vsaj eno stran.", code: "zvezek_zadnja" });
-    db.prepare("DELETE FROM zvezek_strani WHERE id = ?").run(o.st.id);
+    if (db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL").get(o.z.id).n <= 1) return res.status(400).json({ error: "Zvezek mora imeti vsaj eno stran.", code: "zvezek_zadnja" });
+    db.prepare("UPDATE zvezek_strani SET izbrisan = strftime('%Y-%m-%d %H:%M:%f', 'now') WHERE id = ?").run(o.st.id);
     pobrisano(o.s.id, [o.st.id]);
+    omejiKos(o.s.id);
     dotakni(o.z.id);
     res.json({ ok: true });
   });

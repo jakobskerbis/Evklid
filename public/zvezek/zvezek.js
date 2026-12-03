@@ -118,7 +118,7 @@ export async function leaveZvezek() {
 }
 
 function ctx() {
-  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)) };
+  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika };
 }
 async function knjiznica() {
   const u = urejevalnik;
@@ -1428,6 +1428,7 @@ async function odpriZvezek(zid) {
         pogon.odstraniStran(i);
         izrisiSlicice();
         steviloPotez();
+        D.toast(t("zv.trash.movedPage"));
       }
     } catch (err) {
       c.napaka(err);

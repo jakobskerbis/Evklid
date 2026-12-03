@@ -34,6 +34,11 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-opis b { overflow-wrap: anywhere; }
 .zv-opis small { font-weight: 400; }
 .zv-dejanja { display: flex; gap: 2px; }
+/* koš (funkcija 4) */
+.zv-kos-gumb { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.zv-kos-prazni { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.zv-kos-vrstica:hover { background: none; }
+.zv-kos-slicica { flex: none; width: 44px; height: 62px; border: 1px solid var(--border); border-radius: 3px; background: var(--zv-papir); }
 .zv-ovitek {
   flex: none; width: 44px; height: 58px; border-radius: 4px 8px 8px 4px; border: 1px solid var(--border); background-color: var(--zv-papir);
   box-shadow: inset 4px 0 0 color-mix(in srgb, var(--accent) 70%, transparent);

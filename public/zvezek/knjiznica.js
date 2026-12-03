@@ -1,7 +1,11 @@
-// Zvezek: knjižnica (seznam zvezkov; ustvari, preimenuj, izbriši s potrditvijo) in okenca za ime in potrditev.
-// Na napravi brez pisanja (računalnik) samo ogled: brez ustvarjanja, preimenovanja in brisanja.
+// Zvezek: knjižnica (seznam zvezkov; ustvari, preimenuj, izbriši v koš) in okenca za ime in potrditev; koš (funkcija 4
+// iz seznama 50): izbrisani zvezki in strani 30 dni, vrni ali izbriši za vedno.
+// Na napravi brez pisanja (računalnik) samo ogled: brez ustvarjanja, preimenovanja, brisanja in koša.
 import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
+import { narisiSlicico } from "./stran.js";
+
+const datum = (s) => dateText(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"), currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
 // napolni sproti).
@@ -42,8 +46,10 @@ export async function prikaziKnjiznico(ctx) {
     </div>
     ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
     <ul class="zv-seznam" aria-busy="true"></ul>
+    ${samoBranje ? "" : `<button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button>`}
   </div>`;
   box.querySelector("[data-zv-nazaj]").addEventListener("click", nazaj);
+  box.querySelector("[data-zv-kos]")?.addEventListener("click", () => prikaziKos(ctx));
   const seznam = box.querySelector(".zv-seznam");
   let zvezki = [];
   const izrisi = () => {
@@ -57,7 +63,7 @@ export async function prikaziKnjiznico(ctx) {
         (z) => `<li class="card zv-zvezek" data-id="${z.id}">
           <button type="button" class="zv-odpri" data-zv-odpri="${z.id}">
             <span class="zv-ovitek zv-p-${esc(z.predloga)}" aria-hidden="true"></span>
-            <span class="zv-opis"><b dir="auto">${esc(z.naslov)}</b><small class="muted"><bdi>${esc(t("zv.pages", { n: z.strani }))}</bdi> · <bdi>${esc(t("zv.updated", { date: dateText(String(z.posodobljen).replace(" ", "T") + "Z", currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0") }))}</bdi></small></span>
+            <span class="zv-opis"><b dir="auto">${esc(z.naslov)}</b><small class="muted"><bdi>${esc(t("zv.pages", { n: z.strani }))}</bdi> · <bdi>${esc(t("zv.updated", { date: datum(z.posodobljen) }))}</bdi></small></span>
           </button>
           ${
             samoBranje
@@ -113,11 +119,112 @@ export async function prikaziKnjiznico(ctx) {
         if (!v) return;
         await shramba.izbrisi(z.id);
         zvezki = zvezki.filter((x) => x !== z);
+        ctx.toast?.(t("zv.trash.movedNb"));
       }
       izrisi();
     } catch (err) {
       napaka(err);
     }
   });
+  await nalozi();
+}
+
+// Koš: zvezki in strani v košu (najnovejši zgoraj), pri vsakem datum, ko se izbriše za vedno, »Vrni« in »Izbriši za
+// vedno«; »Izprazni koš« s potrditvijo. Nazaj gre v knjižnico.
+export async function prikaziKos(ctx) {
+  const { box, t, esc, icon, shramba, napaka, stranIz } = ctx;
+  box.innerHTML = `<div class="zv-knjiznica zv-kos">
+    <div class="zv-knj-glava">
+      <button type="button" class="ghost back" data-zv-v-knjiznico>${icon("arrow-left")}<span>${esc(t("zv.library"))}</span></button>
+      <h1 class="with-icon" tabindex="-1">${icon("trash-2")} <span>${esc(t("zv.trash"))}</span></h1>
+    </div>
+    <p class="zv-opomba">${icon("info")} <span dir="auto">${esc(t("zv.trash.note", { n: 30 }))}</span></p>
+    <ul class="zv-seznam" aria-busy="true"></ul>
+    <button type="button" class="danger zv-kos-prazni" data-zv-izprazni hidden>${icon("trash-2")} ${esc(t("zv.trash.empty"))}</button>
+  </div>`;
+  const seznam = box.querySelector(".zv-seznam");
+  const prazni = box.querySelector("[data-zv-izprazni]");
+  let kos = { zvezki: [], strani: [] };
+  const vrstica = (vrsta, id, ovitek, ime, opis) => `<li class="card zv-zvezek" data-${vrsta}="${id}">
+      <span class="zv-odpri zv-kos-vrstica">${ovitek}<span class="zv-opis"><b dir="auto">${esc(ime)}</b><small class="muted">${opis}</small></span></span>
+      <span class="zv-dejanja">
+        <button type="button" class="ghost zv-gumb" data-zv-vrni aria-label="${esc(t("zv.trash.restore"))}: ${esc(ime)}" title="${esc(t("zv.trash.restore"))}">${icon("rotate-ccw")}</button>
+        <button type="button" class="ghost zv-gumb" data-zv-za-vedno aria-label="${esc(t("zv.trash.forever"))}: ${esc(ime)}" title="${esc(t("zv.trash.forever"))}">${icon("trash-2")}</button>
+      </span>
+    </li>`;
+  const izrisi = () => {
+    seznam.removeAttribute("aria-busy");
+    prazni.hidden = !kos.zvezki.length && !kos.strani.length;
+    if (prazni.hidden) {
+      seznam.innerHTML = `<li class="zv-prazno muted">${esc(t("zv.trash.none"))}</li>`;
+      return;
+    }
+    const potece = (x) => `<bdi>${esc(t("zv.trash.until", { date: datum(x.potece) }))}</bdi>`;
+    seznam.innerHTML =
+      kos.zvezki.map((z) => vrstica("zvezek", z.id, `<span class="zv-ovitek zv-p-${esc(z.predloga)}" aria-hidden="true"></span>`, z.naslov, `<bdi>${esc(t("zv.pages", { n: z.strani }))}</bdi> · ${potece(z)}`)).join("") +
+      kos.strani.map((s) => vrstica("stran", s.id, `<canvas class="zv-kos-slicica" aria-hidden="true"></canvas>`, t("zv.trash.page", { name: s.zvezek, i: s.mesto }), potece(s))).join("");
+    seznam.querySelectorAll("[data-stran] canvas").forEach((cv) => {
+      const s = kos.strani.find((x) => String(x.id) === cv.closest("li").dataset.stran);
+      if (s) narisiSlicico(cv, stranIz(s));
+    });
+  };
+  const nalozi = async () => {
+    try {
+      kos = await shramba.kos();
+      izrisi();
+    } catch (e) {
+      seznam.removeAttribute("aria-busy");
+      seznam.innerHTML = `<li class="zv-prazno muted">${esc(t("zv.err.load"))}</li>`;
+      if (!e.mreza) napaka(e);
+    }
+  };
+  box.querySelector("[data-zv-v-knjiznico]").addEventListener("click", async () => {
+    await prikaziKnjiznico(ctx);
+    box.querySelector("h1")?.focus({ preventScroll: true });
+  });
+  // fokus po odstranitvi vrstice: na naslednjo vrstico (ali prejšnjo), sicer na naslov
+  const fokusPo = (i) => {
+    const gumbi = seznam.querySelectorAll("[data-zv-vrni]");
+    (gumbi[Math.min(i, gumbi.length - 1)] || box.querySelector("h1"))?.focus({ preventScroll: true });
+  };
+  seznam.addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    const li = b?.closest("li");
+    if (!li) return;
+    const i = [...seznam.children].indexOf(li);
+    const z = li.dataset.zvezek && kos.zvezki.find((x) => String(x.id) === li.dataset.zvezek);
+    const s = li.dataset.stran && kos.strani.find((x) => String(x.id) === li.dataset.stran);
+    if (!z && !s) return;
+    try {
+      if (b.hasAttribute("data-zv-vrni")) {
+        if (z) await shramba.obnoviZvezek(z.id);
+        else await shramba.obnoviStran(s.id);
+        ctx.toast?.(z ? t("zv.trash.restoredNb", { name: z.naslov }) : t("zv.trash.restoredPage", { name: s.zvezek }));
+      } else if (b.hasAttribute("data-zv-za-vedno")) {
+        const ime = z ? z.naslov : t("zv.trash.page", { name: s.zvezek, i: s.mesto });
+        if (!(await okence(`<p>${esc(t("zv.trash.foreverAsk", { name: ime }))}</p>`, { t, esc, potrdi: t("zv.trash.forever"), nevarno: true }))) return;
+        if (z) await shramba.zaVednoZvezek(z.id);
+        else await shramba.zaVednoStran(s.id);
+      } else return;
+      if (z) kos.zvezki = kos.zvezki.filter((x) => x !== z);
+      else kos.strani = kos.strani.filter((x) => x !== s);
+      izrisi();
+      fokusPo(i);
+    } catch (err) {
+      napaka(err);
+    }
+  });
+  prazni.addEventListener("click", async () => {
+    if (!(await okence(`<p>${esc(t("zv.trash.emptyAsk"))}</p>`, { t, esc, potrdi: t("zv.trash.empty"), nevarno: true }))) return;
+    try {
+      await shramba.izprazniKos();
+      kos = { zvezki: [], strani: [] };
+      izrisi();
+      box.querySelector("h1")?.focus({ preventScroll: true });
+    } catch (err) {
+      napaka(err);
+    }
+  });
+  box.querySelector("h1")?.focus({ preventScroll: true });
   await nalozi();
 }

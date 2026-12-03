@@ -1541,3 +1541,70 @@ test("trak (funkcija 3): skrije rešitev, dotik jo pokaže, shrani se, ob odprtj
     }
   });
 });
+
+test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbriši za vedno", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Algebra" } })).body.zvezek;
+    await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
+    const g = (await a.c(pot, { method: "POST", body: { naslov: "Geometrija" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const vKnjiznico = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(".zv-seznam:not([aria-busy])").waitFor();
+    };
+    try {
+      await vKnjiznico();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // druga stran: zapis, nato v koš (okence pove 30 dni, obvestilo pove, kje je)
+      await p.locator('.zv-slicica[data-i="1"]').click();
+      await poteza(p, crta([100, 1348], [500, 1408], 30), { id: 2 }); // stran 2 je pod prvo (1120 + 28 razmika)
+      await p.locator("[data-zv-brisi-stran]").click();
+      assert.ok((await p.locator(".zv-okence p").innerText()).includes("30 dni"));
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator("#toast", { hasText: SL["zv.trash.movedPage"] }).waitFor();
+      assert.equal(await p.locator(".zv-slicica").count(), 1);
+      await p.locator("[data-zv-nazaj]").click();
+      await p.locator(".zv-seznam:not([aria-busy])").waitFor();
+      // zvezek v koš
+      await p.locator(`[data-zv-izbrisi="${g.id}"]`).click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(`[data-zv-odpri="${g.id}"]`).waitFor({ state: "detached" });
+      // koš: zvezek in stran (z zapisom na sličici), datum za vedno
+      await p.locator("[data-zv-kos]").click();
+      await p.locator(".zv-kos .zv-seznam:not([aria-busy])").waitFor();
+      assert.equal(await p.locator(".zv-kos h1").innerText(), SL["zv.trash"]);
+      assert.equal(await p.locator(`.zv-kos [data-zvezek="${g.id}"]`).count(), 1);
+      const vrsticaStrani = p.locator(".zv-kos [data-stran]");
+      assert.equal(await vrsticaStrani.count(), 1);
+      assert.ok((await vrsticaStrani.innerText()).includes("Algebra, 2. stran"));
+      // v koš je šla zadnja različica (čakajoči zapis se je pred brisanjem shranil); sličica je narisana
+      const vKosu = await p.evaluate(async (pot) => (await fetch(`${pot}/kos`)).json(), pot);
+      assert.equal(vKosu.strani[0].vsebina.poteze.length, 1, "zapis je v košu");
+      assert.ok(await vrsticaStrani.locator("canvas").evaluate((cv) => cv.width > 0 && cv.height > cv.width));
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/31-kos.png` });
+      // vrni stran: spet v zvezku na svojem mestu z zapisom
+      await vrsticaStrani.locator("[data-zv-vrni]").click();
+      await p.locator("#toast", { hasText: "Algebra" }).waitFor();
+      assert.equal(await p.locator(".zv-kos [data-stran]").count(), 0);
+      const s = (await p.evaluate(async (u) => (await fetch(u)).json(), `${pot}/${z.id}`)).strani;
+      assert.equal(s.length, 2);
+      assert.ok(s[1].vsebina.poteze.length >= 1);
+      // zvezek za vedno (s potrditvijo), koš prazen
+      await p.locator(`.zv-kos [data-zvezek="${g.id}"] [data-zv-za-vedno]`).click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-kos .zv-prazno", { hasText: SL["zv.trash.none"] }).waitFor();
+      assert.equal(await p.locator("[data-zv-izprazni]").isVisible(), false);
+      assert.equal((await p.evaluate(async (pot) => (await fetch(`${pot}/kos`)).json(), pot)).zvezki.length, 0);
+      // nazaj v knjižnico: Algebra z dvema stranema
+      await p.locator("[data-zv-v-knjiznico]").click();
+      assert.ok((await p.locator(`[data-zv-odpri="${z.id}"]`).innerText()).includes("2"));
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

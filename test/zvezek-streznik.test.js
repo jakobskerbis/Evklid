@@ -161,7 +161,7 @@ test("zvezki in strani: ustvari, preimenuj, piši, različica, nova stran za izb
     assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "DELETE" })).status, 400, "zadnja stran ostane");
     assert.equal((await c(`${pot}/${z.id}`, { method: "DELETE" })).status, 200);
     assert.equal((await c(`${pot}/${z.id}`)).status, 404);
-    assert.equal((await c(pot)).body.meje.strani.used, 0, "strani izbrisanega zvezka so izbrisane");
+    assert.equal((await c(pot)).body.meje.strani.used, 0, "strani zvezka v košu ne štejejo");
     // Neveljaven vnos: 400, ne 500 (pregled PR #1280 točka 3).
     const z9 = (await c(pot, { method: "POST", body: { naslov: "Vnos" } })).body.zvezek;
     const s9 = (await c(`${pot}/${z9.id}`)).body.strani[0];
@@ -404,11 +404,12 @@ test("prepis strani za iskanje (ideja 15): le shranjena različica, enkrat na ra
         r = await prepis({ razlicica: 3 });
         assert.deepEqual(r.body, { besedilo: "", razlicica: 3 });
         assert.equal(klici.length, 2);
-        // izbris strani pobriše prepis
+        // stran v košu: prepisa ni med prepisi zvezka; izbris za vedno pobriše prepis
         await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
         assert.equal((await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "DELETE" })).status, 200);
-        assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0);
         assert.deepEqual((await a.c(`${pot}/${z.id}/prepisi`)).body, { prepisi: [] });
+        assert.equal((await a.c(`${pot}/kos/strani/${s1.id}`, { method: "DELETE" })).status, 200);
+        assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0);
         // račun brez Zvezka: pot ne obstaja
         const b = await signup(B);
         assert.equal((await b.c(`/api/students/${b.sid}/zvezek/prepis`, { method: "POST", body: { zid: z.id, sid: s1.id, razlicica: 3, image: slika } })).status, 404);
@@ -473,6 +474,7 @@ test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem 
       const vTeku = a.c(`${potA}/prepis`, { method: "POST", body: { zid: z.id, sid: s2.id, razlicica: s2.razlicica, image: slika } });
       while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
       assert.equal((await a.c(`${potA}/${z.id}/strani/${s2.id}`, { method: "DELETE" })).status, 200);
+      assert.equal((await a.c(`${potA}/kos/strani/${s2.id}`, { method: "DELETE" })).status, 200, "za vedno: id je spet prost");
       const zb = (await b.c(potB, { method: "POST", body: { naslov: "B" } })).body.zvezek;
       const sb = (await b.c(`${potB}/${zb.id}`)).body.strani[0];
       assert.equal(sb.id, s2.id, "nova B-jeva stran ima id izbrisane A-jeve strani");
@@ -489,6 +491,7 @@ test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem 
       const vTeku2 = a.c(`${potA}/prepis`, { method: "POST", body: { zid: z.id, sid: s4.id, razlicica: s4.razlicica, image: slika } });
       while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
       assert.equal((await a.c(`${potA}/${z.id}/strani/${s4.id}`, { method: "DELETE" })).status, 200);
+      assert.equal((await a.c(`${potA}/kos/strani/${s4.id}`, { method: "DELETE" })).status, 200);
       const s5 = (await a.c(`${potA}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
       assert.equal(s5.id, s4.id, "nova stran ima id izbrisane");
       spusti();
@@ -504,10 +507,77 @@ test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem 
       spusti();
       assert.equal((await vTeku3).status, 200);
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE stran_id = ?").get(s5.id).n, 1, "prepis ostane ob brisanju druge strani");
-      // izbris zvezka pobriše prepise
+      // izbris zvezka za vedno (iz koša) pobriše prepise
       assert.equal((await b.c(`${potB}/${zb.id}`, { method: "DELETE" })).status, 200);
+      assert.equal((await b.c(`${potB}/kos/zvezki/${zb.id}`, { method: "DELETE" })).status, 200);
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE stran_id = ?").get(sb.id).n, 0);
     },
     { zvezekPrepisFn },
   );
+});
+
+test("koš (funkcija 4): izbrisan zvezek in stran se vrneta, za vedno, po 30 dneh sama, meje koša, tuj koš nedosegljiv", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}`, EVKLID_ZVEZEK_ZVEZKI: "3" }, async ({ signup, store }) => {
+    const a = await signup(A);
+    const b = await signup(B);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Algebra" } })).body.zvezek;
+    const s1 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const s2 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    const s3 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    await a.c(`${pot}/${z.id}/strani/${s2.id}`, { method: "PUT", body: { vsebina: stran([poteza(60, 60)]), razlicica: 1 } });
+    // stran v koš: zvezek je nima, koš jo ima z mestom, kamor se vrne, in vsebino
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s2.id}`, { method: "DELETE" })).status, 200);
+    assert.deepEqual((await a.c(`${pot}/${z.id}`)).body.strani.map((s) => s.id), [s1.id, s3.id]);
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s2.id}`, { method: "PUT", body: { vsebina: stran([]), razlicica: 2 } })).status, 404, "strani v košu ni mogoče pisati");
+    let kos = (await a.c(`${pot}/kos`)).body;
+    assert.equal(kos.dni, 30);
+    assert.deepEqual(kos.strani.map((s) => [s.id, s.zid, s.zvezek, s.mesto, s.vsebina.poteze.length]), [[s2.id, z.id, "Algebra", 2, 1]]);
+    assert.ok(Date.parse(kos.strani[0].potece) - Date.now() > 29 * 86_400_000);
+    // vrne se na svoje mesto z vsebino
+    const vrnjena = (await a.c(`${pot}/kos/strani/${s2.id}/obnovi`, { method: "POST" })).body;
+    assert.equal(vrnjena.zid, z.id);
+    assert.deepEqual((await a.c(`${pot}/${z.id}`)).body.strani.map((s) => s.id), [s1.id, s2.id, s3.id]);
+    assert.equal((await a.c(`${pot}/${z.id}`)).body.strani[1].vsebina.poteze.length, 1);
+    // zvezek v koš: seznam ga nima, strani ne štejejo, odpre se ne; vrne se z vsemi stranmi
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s3.id}`, { method: "DELETE" })).status, 200);
+    assert.equal((await a.c(`${pot}/${z.id}`, { method: "DELETE" })).status, 200);
+    assert.deepEqual((await a.c(pot)).body.zvezki, []);
+    assert.equal((await a.c(pot)).body.meje.strani.used, 0);
+    assert.equal((await a.c(`${pot}/${z.id}`)).status, 404);
+    kos = (await a.c(`${pot}/kos`)).body;
+    assert.deepEqual(kos.zvezki.map((x) => [x.id, x.naslov, x.strani]), [[z.id, "Algebra", 2]]);
+    assert.deepEqual(kos.strani, [], "strani zvezka v košu niso posebej");
+    // tuj račun ne vidi in ne vrne
+    assert.deepEqual((await b.c(`/api/students/${b.sid}/zvezek/kos`)).body.zvezki, []);
+    assert.equal((await b.c(`/api/students/${b.sid}/zvezek/kos/zvezki/${z.id}/obnovi`, { method: "POST" })).status, 404);
+    assert.equal((await b.c(`/api/students/${b.sid}/zvezek/kos/zvezki/${z.id}`, { method: "DELETE" })).status, 404);
+    assert.equal((await a.c(`${pot}/kos/zvezki/${z.id}/obnovi`, { method: "POST" })).status, 200);
+    assert.deepEqual((await a.c(`${pot}/${z.id}`)).body.strani.map((s) => s.id), [s1.id, s2.id], "stran, izbrisana pred zvezkom, ostane v košu");
+    assert.deepEqual((await a.c(`${pot}/kos`)).body.strani.map((s) => s.id), [s3.id]);
+    // vrnitev le, ko je prostor (meja 3 zvezki)
+    const z2 = (await a.c(pot, { method: "POST", body: { naslov: "Z2" } })).body.zvezek;
+    await a.c(`${pot}/${z2.id}`, { method: "DELETE" });
+    await a.c(pot, { method: "POST", body: { naslov: "Z3" } });
+    await a.c(pot, { method: "POST", body: { naslov: "Z4" } });
+    const r = await a.c(`${pot}/kos/zvezki/${z2.id}/obnovi`, { method: "POST" });
+    assert.equal(r.status, 400);
+    assert.equal(r.body.code, "zvezek_kos_prostor");
+    // meja koša: četrti zvezek v košu za vedno izbriše najstarejšega v košu
+    const ids = (await a.c(pot)).body.zvezki.map((x) => x.id);
+    for (const i of ids) await a.c(`${pot}/${i}`, { method: "DELETE" });
+    kos = (await a.c(`${pot}/kos`)).body;
+    assert.equal(kos.zvezki.length, 3);
+    assert.ok(!kos.zvezki.some((x) => x.id === z2.id), "najstarejši v košu je izbrisan za vedno");
+    // po 30 dneh za vedno (tudi strani in prepisi)
+    store.db.prepare("UPDATE zvezki SET izbrisan = datetime('now', '-31 days') WHERE id = ?").run(z.id);
+    kos = (await a.c(`${pot}/kos`)).body;
+    assert.ok(!kos.zvezki.some((x) => x.id === z.id));
+    assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_strani WHERE zvezek_id = ?").get(z.id).n, 0);
+    // izprazni koš
+    assert.equal((await a.c(`${pot}/kos`, { method: "DELETE" })).status, 200);
+    kos = (await a.c(`${pot}/kos`)).body;
+    assert.deepEqual([kos.zvezki, kos.strani], [[], []]);
+    assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezki WHERE student_id = ?").get(a.sid).n, 0);
+  });
 });
