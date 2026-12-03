@@ -3,7 +3,7 @@
 // tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4.
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, obris, polmer } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
 const f = (x) => String(Math.round(x * 100) / 100);
@@ -38,14 +38,36 @@ function potezaSvg(s) {
 }
 // Papir s predlogo (bel list, da tisk ne porabi barve za ozadje) in poteze: označevalnik pod črnilom.
 export function svgStrani(stran) {
-  const crte = [];
-  if (stran.predloga === "karo") {
-    for (let x = 0; x <= W; x += KARO) crte.push(`M${x} 0V${H}`);
-    for (let y = 0; y <= H; y += KARO) crte.push(`M0 ${y}H${W}`);
+  const p = stran.predloga;
+  const modra = (d, a, w = 0.6) => (d ? `<path d="${d}" stroke="rgba(70, 110, 170, ${a})" stroke-width="${w}" fill="none"/>` : "");
+  const mreza = (k) => {
+    let d = "";
+    for (let x = 0; x <= W; x += k) d += `M${x} 0V${H}`;
+    for (let y = 0; y <= H; y += k) d += `M0 ${y}H${W}`;
+    return d;
+  };
+  let papir = "";
+  if (p === "karo" || p === "koord" || p === "stolpca") papir = modra(mreza(KARO), 0.28);
+  if (p === "sirok") papir = modra(mreza(2 * KARO), 0.3);
+  if (p === "mm") papir = modra(mreza(KARO / 5), 0.12, 0.3) + modra(mreza(KARO), 0.26, 0.5) + modra(mreza(2 * KARO), 0.42, 0.7);
+  if (p === "tocke") {
+    // pika = ničelna daljica z okroglim koncem
+    let d = "";
+    for (let x = 0; x <= W; x += KARO) for (let y = 0; y <= H; y += KARO) d += `M${x} ${y}h0`;
+    papir = `<path d="${d}" stroke="rgba(70, 110, 170, 0.6)" stroke-width="2" stroke-linecap="round" fill="none"/>`;
   }
-  if (stran.predloga === "crte") for (let y = 3 * CRTE; y <= H; y += CRTE) crte.push(`M0 ${y}H${W}`);
-  const papir = crte.length ? `<path d="${crte.join("")}" stroke="rgba(70, 110, 170, ${stran.predloga === "karo" ? 0.28 : 0.38})" stroke-width="0.6" fill="none"/>` : "";
-  const delitev = stran.predloga !== "prazno" ? `<path d="M${DELITEV_X} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
+  if (p === "crte") {
+    let d = "";
+    for (let y = 3 * CRTE; y <= H; y += CRTE) d += `M0 ${y}H${W}`;
+    papir = modra(d, 0.38);
+  }
+  if (p === "koord") {
+    const [ox, oy] = IZHODISCE, a = 8, k = KARO;
+    papir += `<path d="M${k} ${oy}H${W - k}M${ox} ${H - k}V${k}M${W - k - a} ${oy - a / 2}L${W - k} ${oy}L${W - k - a} ${oy + a / 2}M${ox - a / 2} ${k + a}L${ox} ${k}L${ox + a / 2} ${k + a}" stroke="#2b4a75" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+    papir += `<g fill="#2b4a75" font-family="'Times New Roman', serif"><text x="${W - k - 10}" y="${oy + 18}" font-size="16" font-style="italic">x</text><text x="${ox + 7}" y="${k + 12}" font-size="16" font-style="italic">y</text><text x="${ox - 12}" y="${oy + 15}" font-size="14">0</text></g>`;
+  }
+  const xd = p === "stolpca" ? SREDINA_X : imaDelitev(p) ? DELITEV_X : null;
+  const delitev = xd != null ? `<path d="M${xd} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
   const poteze = stran.poteze || [];
   const ozn = poteze.filter((s) => s.o === "oznacevalec").map(potezaSvg).join("");
   // trakov (funkcija 3) PDF in tisk ne kažeta: rešitev je na papirju vidna

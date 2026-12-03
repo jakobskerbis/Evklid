@@ -242,6 +242,7 @@ test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za 
 
       // Nova stran in ponovno nalaganje: vse ostane.
       await p.locator("[data-zv-nova]").click();
+      await p.locator(".zv-nova-stran button[type=submit]").click(); // papir kot na tej strani
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
       await poteza(p, crta([100, 1300], [300, 1400], 20, 4));
       await streznik(p, a.sid, zid);
@@ -1832,6 +1833,73 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
       assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), true);
       assert.equal(await p.locator('[data-barva="modra"]').getAttribute("aria-pressed"), "false");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova stran z izbiro papirja, vseh 8 papirjev", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      assert.equal(await p.locator(".zv-okence input[name=predloga]").count(), 8);
+      // ozek telefon: osem sličic v dveh vrsticah, brez vodoravnega drsenja
+      assert.ok(await p.locator(".zv-okence").evaluate((d) => d.scrollWidth <= d.clientWidth));
+      await p.locator(".zv-okence input[name=naslov]").fill("Funkcije");
+      await p.locator('.zv-okence label:has(input[value="koord"])').click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // os x na sredini strani: temnejša od kara (barva osi, ne mreže)
+      const os = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-oder canvas");
+        const [kx, ky, ks] = document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number);
+        const dpr = cv.width / cv.clientWidth;
+        const x = Math.round((300 - kx) * ks * dpr), y = Math.round((560 - ky) * ks * dpr);
+        const c = cv.getContext("2d");
+        let naj = 255;
+        for (let d = -3; d <= 3; d++) naj = Math.min(naj, c.getImageData(x, y + d, 1, 1).data[0]);
+        return naj;
+      });
+      assert.ok(os < 120, `os x ni narisana (${os})`);
+      // nova stran: okence ponudi papir te strani, izberem milimetrskega
+      await p.locator("[data-zv-nova]").click();
+      assert.equal(await p.locator('.zv-nova-stran input[name=predloga]:checked').getAttribute("value"), "koord");
+      assert.equal(await p.evaluate(() => document.activeElement?.value), "koord", "fokus na izbranem papirju");
+      await p.locator('.zv-nova-stran label:has(input[value="mm"])').click();
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/34-nova-stran-papir.png` });
+      await p.locator(".zv-nova-stran button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      // preklic: strani ni več
+      await p.locator("[data-zv-nova]").click();
+      await p.locator(".zv-nova-stran [data-zv-preklici]").click();
+      assert.equal(await p.locator(".zv-slicica").count(), 2);
+      const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
+      const s = await streznik(p, a.sid, zid);
+      assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm"]);
+      // vseh 8 papirjev (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
+      const svg = await p.evaluate(async () => {
+        const { svgStrani } = await import("/zvezek/tisk.js");
+        const { PAPIRJI } = await import("/zvezek/oblike.js");
+        return PAPIRJI.map((pr) => [pr, svgStrani({ predloga: pr, poteze: [] })]);
+      });
+      assert.equal(new Set(svg.map(([, x]) => x)).size, 8, "vsak papir je drugačen");
+      if (process.env.ZVEZEK_POSNETKI) {
+        const q = await ctx.newPage();
+        await q.setViewportSize({ width: 1240, height: 980 });
+        await q.setContent(
+          `<body style="margin:12px;font:15px system-ui;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:#eef1f5">${svg
+            .map(([pr, x]) => `<figure style="margin:0"><div style="border:1px solid #ccd;background:#fff">${x.replace(/width="800" height="1120"/, 'width="100%" style="display:block"')}</div><figcaption style="text-align:center;margin-top:4px">${SL[`zv.tpl.${pr}`]}</figcaption></figure>`)
+            .join("")}</body>`,
+        );
+        await q.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/35-papirji.png` });
+        await q.close();
+      }
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

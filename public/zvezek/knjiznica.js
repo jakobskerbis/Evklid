@@ -4,6 +4,7 @@
 import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
+import { PAPIRJI } from "./oblike.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
 // datum in ura se lahko prelomita (ozek telefon), le dan in mesec ostaneta skupaj
@@ -39,6 +40,12 @@ export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null,
     ob?.(d);
   });
 }
+
+// Izbira papirja (ob novem zvezku in novi strani; funkcija 8): sličica in ime vsakega papirja.
+export const izbiraPapirja = (predloga, { t, esc }) =>
+  `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${PAPIRJI.map(
+    (p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`,
+  ).join("")}</fieldset>`;
 
 export async function prikaziKnjiznico(ctx) {
   const { box, t, esc, icon, shramba, samoBranje, nazaj, odpri, napaka } = ctx;
@@ -90,9 +97,7 @@ export async function prikaziKnjiznico(ctx) {
     <label class="zv-polje"><span>${esc(t("zv.name"))}</span><input name="naslov" maxlength="80" required value="${esc(naslov)}" placeholder="${esc(t("zv.namePh"))}" autocomplete="off"></label>
     ${
       predloga
-        ? `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${["karo", "crte", "prazno"]
-            .map((p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`)
-            .join("")}</fieldset>`
+        ? izbiraPapirja(predloga, { t, esc })
         : ""
     }
     <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]

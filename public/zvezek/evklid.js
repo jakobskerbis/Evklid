@@ -18,7 +18,7 @@
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
 import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
-import { KARO, DELITEV_X } from "./oblike.js";
+import { KARO, DELITEV_X, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 
@@ -1424,6 +1424,7 @@ export const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
 // Mere tabele v točkah strani: vrstica 2 kvadratka (karo), ena črta (črte); stolpci enako široki, na celih kvadratkih.
 // Preširoka za sirina izpusti vrednosti z robov. Vrne { xs, w, h, s0, s }.
 export function mereTabele(t, { predloga = "karo", sirina = 760, c = 1, meri = (b) => b.length * 9 } = {}) {
+  predloga = vrstaPapirja(predloga);
   const g = predloga === "karo" ? KARO : 0;
   const vh = predloga === "karo" ? 2 * KARO : predloga === "crte" ? CRTE : 36;
   const na = (v) => (g ? Math.max(2 * g, Math.ceil(v / g) * g) : Math.max(36, Math.ceil(v)));

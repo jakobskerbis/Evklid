@@ -54,6 +54,25 @@ body.zvezek-odprt { overflow: hidden; }
 }
 .zv-p-karo { background-image: linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px); background-size: 6px 6px; }
 .zv-p-crte { background-image: linear-gradient(var(--zv-karo) 1px, transparent 1px); background-size: 100% 8px; }
+/* matematični papirji (funkcija 8) */
+.zv-p-sirok { background-image: linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px); background-size: 12px 12px; }
+.zv-p-mm {
+  background-image: linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--zv-karo) 45%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--zv-karo) 45%, transparent) 1px, transparent 1px);
+  background-size: 10px 10px, 10px 10px, 2px 2px, 2px 2px;
+}
+.zv-p-tocke { background-image: radial-gradient(circle, var(--zv-karo) 1px, transparent 1.3px); background-size: 6px 6px; }
+.zv-p-koord {
+  background-image: linear-gradient(90deg, transparent calc(50% - 0.75px), var(--text) calc(50% - 0.75px), var(--text) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(transparent calc(50% - 0.75px), var(--text) calc(50% - 0.75px), var(--text) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 6px 6px, 6px 6px;
+}
+.zv-p-stolpca {
+  background-image: linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(210, 55, 55, 0.6) calc(50% - 0.5px), rgba(210, 55, 55, 0.6) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 100%, 6px 6px, 6px 6px;
+}
 
 /* --- okence --- */
 .zv-okence { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 20px; width: min(420px, calc(100vw - 32px)); }
@@ -70,9 +89,9 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-izbira { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
 .zv-izbira:has(input:checked) { border-color: var(--accent); }
 .zv-izbira input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
-.zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
+.zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
 .zv-predloge legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
-.zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 8px; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
+.zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; text-align: center; font-size: 0.8rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; min-width: 0; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
 .zv-predloga input { position: absolute; opacity: 0; pointer-events: none; }
 .zv-predloga:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 /* rezultat samo na zahtevo (funkcija 5) */

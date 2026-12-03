@@ -18,10 +18,10 @@ import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
-import { prikaziKnjiznico, okence } from "./knjiznica.js";
+import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
 import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
-import { KARO, CRTE } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
@@ -417,7 +417,7 @@ async function odpriZvezek(zid) {
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "namig") {
       const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
-      izrisiNamig(el, p, { vrstica: predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0 });
+      izrisiNamig(el, p, { vrstica: vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0 });
     } else if (p.vrsta === "naloga") {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
@@ -434,14 +434,14 @@ async function odpriZvezek(zid) {
       el.style.height = `${p.h}px`;
       const st = strani.find((s) => s.predmeti?.includes(p));
       gotovo = spremenljivkeNa(st?.predmeti, p)
-        .then((vars) => izrisiTabelo(el, p, { q, vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
+        .then((vars) => izrisiTabelo(el, p, { q, vars, mreza: vrstaPapirja(st?.predloga) === "karo" ? KARO : 0 }))
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
       const st = strani.find((s) => s.predmeti?.includes(p));
-      const mreza = st?.predloga === "karo" ? KARO : 0;
+      const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
       const moznosti = (vars) => ({ label, q, mreza, vars });
       gotovo = spremenljivkeNa(st?.predmeti, p)
@@ -470,7 +470,7 @@ async function odpriZvezek(zid) {
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
       const st = strani.find((s) => s.predmeti?.includes(p));
-      const mreza = st?.predloga === "karo" ? KARO : 0;
+      const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       gotovo = Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
         .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars }))
         .catch(() => (el.dataset.ok = "0"));
@@ -1181,7 +1181,7 @@ async function odpriZvezek(zid) {
       // učenčeva vrstica: znaki enako visoki kot učenčevi (vrstica do 1,25 kvadratka en, do 2,1 dva, sicer trije;
       // števke so pri n = 1, 2, 3 visoke ≈ 0,85, 1,3, 2,2 kvadratka). Dolg rezultat se prelomi v vrstice stolpca
       // (izrisiRacun); manjši je le, ko že en del (x₁ = …) ne gre v stolpec.
-      const celice = stran.predloga === "karo" && izracun?.rez ? celiceIzTex(izracun.rez) : null;
+      const celice = vrstaPapirja(stran.predloga) === "karo" && izracun?.rez ? celiceIzTex(izracun.rez) : null;
       let sirina = 0;
       if (celice) {
         let n = hv < 1.25 * KARO ? 1 : hv < 2.1 * KARO ? 2 : 3;
@@ -1313,7 +1313,7 @@ async function odpriZvezek(zid) {
   async function preveriSkico(iz, stran, sid, { vnos, rad, vars }) {
     const lastnosti = await lastnostiGrafa(vnos, { rad, vars }).catch(() => null);
     if (!lastnosti) return D.toast(t("zv.sketch.none"));
-    const slika = slikaIzbora(iz.poteze, { mreza: stran.predloga === "karo" ? KARO : 0 });
+    const slika = slikaIzbora(iz.poteze, { mreza: vrstaPapirja(stran.predloga) === "karo" ? KARO : 0 });
     if (!slika) return;
     D.toast(t("zv.sketch.wait"));
     let r;
@@ -1333,10 +1333,10 @@ async function odpriZvezek(zid) {
   // v vrsticah predloge, v delu strani, kjer je zapis.
   function mestoNamiga(ok, stran, besedilo) {
     const st = stolpec(ok, stran.predloga);
-    const korak = stran.predloga === "karo" ? KARO : stran.predloga === "crte" ? CRTE : 0;
-    const v = stran.predloga === "karo" ? Math.round(KARO * 0.9) : stran.predloga === "crte" ? Math.round(0.7 * CRTE) : 18;
+    const korak = vrstaPapirja(stran.predloga) === "karo" ? KARO : vrstaPapirja(stran.predloga) === "crte" ? CRTE : 0;
+    const v = vrstaPapirja(stran.predloga) === "karo" ? Math.round(KARO * 0.9) : vrstaPapirja(stran.predloga) === "crte" ? Math.round(0.7 * CRTE) : 18;
     const lh = korak || Math.round(v * 1.25);
-    const naMrezo = (x) => (stran.predloga === "karo" ? Math.ceil(x / KARO) * KARO : x);
+    const naMrezo = (x) => (vrstaPapirja(stran.predloga) === "karo" ? Math.ceil(x / KARO) * KARO : x);
     const xd = naMrezo(ok.x1 + 12);
     const desno = st.x1 - 12 - xd;
     // pisava roke ≈ 0,5 velikosti na znak
@@ -1369,7 +1369,7 @@ async function odpriZvezek(zid) {
     const opomba = sodba === "dodatne" || sodba === "izgubljene" ? t(`zv.step.mark.${sodba}`) : "";
     const sirinaPri = (fs) => fs * (1.4 * 0.7 + (opomba ? 0.85 * 0.66 * (opomba.length + 1) : 0));
     // vmesna vrstica: le prostor desno od nje (od prve navpične črte kara za njo)
-    const xDesno = stran.predloga === "karo" ? Math.ceil((ok.x1 + 12) / KARO) * KARO : ok.x1 + 12;
+    const xDesno = vrstaPapirja(stran.predloga) === "karo" ? Math.ceil((ok.x1 + 12) / KARO) * KARO : ok.x1 + 12;
     const prostor = zadnja ? st.x1 - st.x0 - 24 : st.x1 - 12 - xDesno;
     let v = visinaPisave(ok.h);
     let fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
@@ -1459,9 +1459,9 @@ async function odpriZvezek(zid) {
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
-  async function novaStranZa(i, poteze = [], predmeti = []) {
+  async function novaStranZa(i, poteze = [], predmeti = [], predloga = strani[i]?.predloga) {
     const za = strani[i];
-    const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga: za?.predloga });
+    const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga });
     const st = { ...stranIzStreznika(stran), poteze, predmeti };
     pogon.dodajStran(st, i + 1);
     izrisiSlicice();
@@ -1492,7 +1492,17 @@ async function odpriZvezek(zid) {
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {
-        await novaStranZa(pogon.tekoca);
+        // papir nove strani (funkcija 8): privzeto kot na tej strani
+        const tek = strani[pogon.tekoca]?.predloga || "karo";
+        const v = await okence(`<h2>${esc(t("zv.addPage"))}</h2>${izbiraPapirja(tek, { t, esc })}`, {
+          t,
+          esc,
+          potrdi: t("zv.addPage"),
+          razred: "zv-nova-stran",
+          ob: (d) => d.querySelector("input[name=predloga]:checked")?.focus(),
+        });
+        if (!v) return b.focus();
+        await novaStranZa(pogon.tekoca, [], [], v.predloga);
         return pogon.pojdiNaStran(pogon.tekoca + 1);
       }
       if (b.hasAttribute("data-zv-brisi-stran")) {
