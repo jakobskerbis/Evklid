@@ -85,6 +85,8 @@ Test preveri, da poraba kredita, garancija in strani zapiskov ostanejo računu i
 
 Zvezek (`zvezki`, `zvezek_strani`, server/zvezek.js): obe tabeli imata `student_id … ON DELETE CASCADE`, zato ju izbris
 profila in računa pobriše; izvoz ju zajame samodejno (`exportOtherTables`), šifrirano odšifrira (poteze strani kot JSON).
+Koš (funkcija 4): izbrisan zvezek ali stran in njen prepis ostane 30 dni (`izbrisan`), čiščenje ob zagonu in vsakih
+6 ur ga nato izbriše za vedno (najdlje 30 dni in 6 ur); v izvozu je zraven s časom `izbrisan`.
 Test: `test/zvezek-streznik.test.js` in splošni `test/izbris-vse.test.js`.
 
 Za vsako tabelo z vrsticami računa ali profila je vsaj ena njena vrednost v izvozu; e-naslov, imena profilov, besedilo

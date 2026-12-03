@@ -1424,8 +1424,11 @@ async function odpriZvezek(zid) {
         const i = pogon.tekoca;
         if (strani.length <= 1) return D.toast(t("zv.err.zvezek_zadnja"));
         if (!(await okence(`<p>${esc(t("zv.deletePageAsk", { i: i + 1 }))}</p>`, { t, esc, potrdi: t("zv.delete"), nevarno: true }))) return;
-        await shramba.izbrisiStran(zid, strani[i].id);
-        pogon.odstraniStran(i);
+        const id = strani[i].id;
+        await shramba.izbrisiStran(zid, id);
+        // med čakanjem je lahko učenec dodal stran: odstrani tisto z istim id
+        const j = strani.findIndex((x) => x.id === id);
+        if (j >= 0) pogon.odstraniStran(j);
         izrisiSlicice();
         steviloPotez();
         D.toast(t("zv.trash.movedPage"));

@@ -272,6 +272,11 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // Koš (funkcija 4): stolpec izbrisan (datetime, NULL = ni v košu) v obeh tabelah, tudi v starejši bazi.
   for (const tabela of ["zvezki", "zvezek_strani"])
     if (!db.prepare(`PRAGMA table_info(${tabela})`).all().some((c) => c.name === "izbrisan")) db.exec(`ALTER TABLE ${tabela} ADD COLUMN izbrisan TEXT`);
+  // delni indeks: čiščenje koša ne bere vseh strani (vsebina je velika)
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_zvezki_kos ON zvezki(izbrisan) WHERE izbrisan IS NOT NULL;
+    CREATE INDEX IF NOT EXISTS idx_zvezek_strani_kos ON zvezek_strani(izbrisan) WHERE izbrisan IS NOT NULL;
+  `);
 
   // node:sqlite nima db.transaction: BEGIN / COMMIT, ob napaki ROLLBACK (gnezdeno v že odprti transakciji brez nje).
   const transakcija = (fn) => () => {
@@ -323,14 +328,21 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     const s = profil(req, res);
     if (!s) return null;
     const z = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NULL").get(id(req.params.zid), s.id);
-    if (!z) return void res.status(404).json({ error: "Zvezek ne obstaja." });
+    if (!z) {
+      // v košu (morda z druge naprave): koda pove učencu, da ga lahko vrne
+      const vKosu = db.prepare("SELECT 1 FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NOT NULL").get(id(req.params.zid), s.id);
+      return void res.status(404).json({ error: "Zvezek ne obstaja.", ...(vKosu ? { code: "zvezek_v_kosu" } : {}) });
+    }
     return { s, z };
   };
   const svojaStran = (req, res) => {
     const o = svoj(req, res);
     if (!o) return null;
     const st = db.prepare("SELECT * FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NULL").get(id(req.params.sid), o.z.id, o.s.id);
-    if (!st) return void res.status(404).json({ error: "Stran ne obstaja." });
+    if (!st) {
+      const vKosu = db.prepare("SELECT 1 FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NOT NULL").get(id(req.params.sid), o.z.id, o.s.id);
+      return void res.status(404).json({ error: "Stran ne obstaja.", ...(vKosu ? { code: "zvezek_stran_v_kosu" } : {}) });
+    }
     return { ...o, st };
   };
 
@@ -507,7 +519,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
       const nz = db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL").get(sid).n;
       if (nz <= m.zvezki && p.strani <= m.strani && p.bajti <= m.skupajB) return;
       const z = db.prepare("SELECT id, izbrisan FROM zvezki WHERE student_id = ? AND izbrisan IS NOT NULL ORDER BY izbrisan, id LIMIT 1").get(sid);
-      const st = db.prepare("SELECT st.id, st.izbrisan FROM zvezek_strani st JOIN zvezki z ON z.id = st.zvezek_id WHERE st.student_id = ? AND st.izbrisan IS NOT NULL AND z.izbrisan IS NULL ORDER BY st.izbrisan, st.id LIMIT 1").get(sid);
+      // tudi strani, ki so bile v koš dane pred svojim zvezkom (sicer bi šel za vedno ravnokar izbrisan zvezek)
+      const st = db.prepare("SELECT id, izbrisan FROM zvezek_strani WHERE student_id = ? AND izbrisan IS NOT NULL ORDER BY izbrisan, id LIMIT 1").get(sid);
       if (z && (!st || z.izbrisan <= st.izbrisan || nz > m.zvezki)) zaVednoZvezek(sid, z.id);
       else if (st) zaVednoStran(sid, st.id);
       else return;

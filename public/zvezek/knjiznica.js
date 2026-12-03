@@ -5,6 +5,8 @@ import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
 
+const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
+const datumUra = (s) => dateText(kdaj(s), currentLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/ /g, "\u00a0");
 const datum = (s) => dateText(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"), currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
@@ -44,9 +46,8 @@ export async function prikaziKnjiznico(ctx) {
       <button type="button" class="ghost back" data-zv-nazaj>${icon("arrow-left")}<span>${esc(t("nav.me"))}</span></button>
       <h1 class="with-icon" tabindex="-1">${icon("notebook-pen")} <span>${esc(t("zv.title"))}</span></h1>
     </div>
-    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
+    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<div class="zv-knj-gumbi"><button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button></div><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
     <ul class="zv-seznam" aria-busy="true"></ul>
-    ${samoBranje ? "" : `<button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button>`}
   </div>`;
   box.querySelector("[data-zv-nazaj]").addEventListener("click", nazaj);
   box.querySelector("[data-zv-kos]")?.addEventListener("click", () => prikaziKos(ctx));
@@ -145,11 +146,12 @@ export async function prikaziKos(ctx) {
   const seznam = box.querySelector(".zv-seznam");
   const prazni = box.querySelector("[data-zv-izprazni]");
   let kos = { zvezki: [], strani: [] };
-  const vrstica = (vrsta, id, ovitek, ime, opis) => `<li class="card zv-zvezek" data-${vrsta}="${id}">
+  // ime v oznaki gumbov: pri strani še čas izbrisa (dve strani z istim mestom se ločita)
+  const vrstica = (vrsta, id, ovitek, ime, opis, oznaka = ime) => `<li class="card zv-zvezek" data-${vrsta}="${id}">
       <span class="zv-odpri zv-kos-vrstica">${ovitek}<span class="zv-opis"><b dir="auto">${esc(ime)}</b><small class="muted">${opis}</small></span></span>
       <span class="zv-dejanja">
-        <button type="button" class="ghost zv-gumb" data-zv-vrni aria-label="${esc(t("zv.trash.restore"))}: ${esc(ime)}" title="${esc(t("zv.trash.restore"))}">${icon("rotate-ccw")}</button>
-        <button type="button" class="ghost zv-gumb" data-zv-za-vedno aria-label="${esc(t("zv.trash.forever"))}: ${esc(ime)}" title="${esc(t("zv.trash.forever"))}">${icon("trash-2")}</button>
+        <button type="button" class="ghost zv-gumb zv-vrni" data-zv-vrni aria-label="${esc(t("zv.trash.restore"))}: ${esc(oznaka)}">${icon("rotate-ccw")}<span aria-hidden="true">${esc(t("zv.trash.restore"))}</span></button>
+        <button type="button" class="ghost zv-gumb" data-zv-za-vedno aria-label="${esc(t("zv.trash.forever"))}: ${esc(oznaka)}" title="${esc(t("zv.trash.forever"))}">${icon("trash-2")}</button>
       </span>
     </li>`;
   const izrisi = () => {
@@ -162,7 +164,13 @@ export async function prikaziKos(ctx) {
     const potece = (x) => `<bdi>${esc(t("zv.trash.until", { date: datum(x.potece) }))}</bdi>`;
     seznam.innerHTML =
       kos.zvezki.map((z) => vrstica("zvezek", z.id, `<span class="zv-ovitek zv-p-${esc(z.predloga)}" aria-hidden="true"></span>`, z.naslov, `<bdi>${esc(t("zv.pages", { n: z.strani }))}</bdi> · ${potece(z)}`)).join("") +
-      kos.strani.map((s) => vrstica("stran", s.id, `<canvas class="zv-kos-slicica" aria-hidden="true"></canvas>`, t("zv.trash.page", { name: s.zvezek, i: s.mesto }), potece(s))).join("");
+      kos.strani
+        .map((s) => {
+          const ime = t("zv.trash.page", { name: s.zvezek, i: s.mesto });
+          const izbrisano = t("zv.trash.deleted", { date: datumUra(s.izbrisan) });
+          return vrstica("stran", s.id, `<canvas class="zv-kos-slicica" aria-hidden="true"></canvas>`, ime, `<bdi>${esc(izbrisano)}</bdi> · ${potece(s)}`, `${ime} (${izbrisano})`);
+        })
+        .join("");
     seznam.querySelectorAll("[data-stran] canvas").forEach((cv) => {
       const s = kos.strani.find((x) => String(x.id) === cv.closest("li").dataset.stran);
       if (s) narisiSlicico(cv, stranIz(s));
@@ -174,13 +182,13 @@ export async function prikaziKos(ctx) {
       izrisi();
     } catch (e) {
       seznam.removeAttribute("aria-busy");
-      seznam.innerHTML = `<li class="zv-prazno muted">${esc(t("zv.err.load"))}</li>`;
+      seznam.innerHTML = `<li class="zv-prazno muted">${esc(t("zv.trash.loadErr"))} <button type="button" class="ghost" data-zv-kos-znova>${esc(t("zv.retry"))}</button></li>`;
       if (!e.mreza) napaka(e);
     }
   };
   box.querySelector("[data-zv-v-knjiznico]").addEventListener("click", async () => {
     await prikaziKnjiznico(ctx);
-    box.querySelector("h1")?.focus({ preventScroll: true });
+    box.querySelector("[data-zv-kos]")?.focus({ preventScroll: true });
   });
   // fokus po odstranitvi vrstice: na naslednjo vrstico (ali prejšnjo), sicer na naslov
   const fokusPo = (i) => {
@@ -189,6 +197,10 @@ export async function prikaziKos(ctx) {
   };
   seznam.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
+    if (b?.hasAttribute("data-zv-kos-znova")) {
+      seznam.setAttribute("aria-busy", "true");
+      return nalozi();
+    }
     const li = b?.closest("li");
     if (!li) return;
     const i = [...seznam.children].indexOf(li);
@@ -206,11 +218,20 @@ export async function prikaziKos(ctx) {
         if (z) await shramba.zaVednoZvezek(z.id);
         else await shramba.zaVednoStran(s.id);
       } else return;
-      if (z) kos.zvezki = kos.zvezki.filter((x) => x !== z);
-      else kos.strani = kos.strani.filter((x) => x !== s);
-      izrisi();
+      // po vrnitvi se mesta drugih strani lahko premaknejo: seznam znova s strežnika
+      if (b.hasAttribute("data-zv-vrni")) await nalozi();
+      else {
+        if (z) kos.zvezki = kos.zvezki.filter((x) => x !== z);
+        else kos.strani = kos.strani.filter((x) => x !== s);
+        izrisi();
+      }
       fokusPo(i);
     } catch (err) {
+      // že vrnjeno ali izbrisano na drugi napravi: seznam znova
+      if (err.status === 404) {
+        await nalozi();
+        fokusPo(i);
+      }
       napaka(err);
     }
   });

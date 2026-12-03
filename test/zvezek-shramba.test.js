@@ -155,3 +155,21 @@ test("polna stran (več kot MAX_POTEZ potez) se ne pošlje; ponudi novo stran, k
   assert.ok((await s.naNapravi(1))[31]);
   s.zapri();
 });
+
+test("brisanje strani brez povezave: zapis ostane v vrsti in na napravi; po uspešnem brisanju se pozabi (koš, pregled)", async () => {
+  // PUT brez povezave, DELETE brez povezave (svoj zvezek 9: vrsta v pomnilniku je skupna vsem testom)
+  streznik([[0, null]]);
+  const { s, zadnje } = shramba();
+  const st = stran(61);
+  s.shraniKasneje(9, st);
+  await assert.rejects(s.izbrisiStran(9, st.id), (e) => e.mreza);
+  assert.equal(zadnje(), "offline", "še čaka na shranjevanje");
+  assert.equal((await s.naNapravi(9))[61]?.vsebina.poteze.length, 1, "kopija ostane");
+  // povezava je spet tu: zapis in brisanje uspeta, kopija in vrsta se pozabita
+  const klici = streznik([[200, { razlicica: 2 }]]);
+  await s.izbrisiStran(9, st.id);
+  assert.deepEqual(klici.map((k) => k.method), ["PUT", "DELETE"]);
+  assert.deepEqual(await s.naNapravi(9), {});
+  assert.equal(zadnje(), "saved");
+  s.zapri();
+});

@@ -1573,6 +1573,9 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
       await p.locator(`[data-zv-izbrisi="${g.id}"]`).click();
       await p.locator(".zv-okence button[type=submit]").click();
       await p.locator(`[data-zv-odpri="${g.id}"]`).waitFor({ state: "detached" });
+      // gumb Koš je v glavi, nad seznamom (najdeš ga brez drsenja)
+      const [yKos, ySeznam] = await Promise.all([p.locator("[data-zv-kos]"), p.locator(".zv-seznam")].map((l) => l.boundingBox().then((b) => b.y)));
+      assert.ok(yKos < ySeznam, "Koš nad seznamom");
       // koš: zvezek in stran (z zapisom na sličici), datum za vedno
       await p.locator("[data-zv-kos]").click();
       await p.locator(".zv-kos .zv-seznam:not([aria-busy])").waitFor();
@@ -1581,6 +1584,12 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
       const vrsticaStrani = p.locator(".zv-kos [data-stran]");
       assert.equal(await vrsticaStrani.count(), 1);
       assert.ok((await vrsticaStrani.innerText()).includes("Algebra, 2. stran"));
+      assert.ok((await vrsticaStrani.innerText()).includes("Izbrisano"), "čas izbrisa loči strani z istim mestom");
+      // Vrni je z besedo (na dotik ni namigov), velik vsaj 44 px
+      const vrni = vrsticaStrani.locator("[data-zv-vrni]");
+      assert.equal(await vrni.innerText(), SL["zv.trash.restore"]);
+      assert.ok((await vrni.getAttribute("aria-label")).includes("Izbrisano"));
+      assert.ok((await vrni.boundingBox()).height >= 44);
       // v koš je šla zadnja različica (čakajoči zapis se je pred brisanjem shranil); sličica je narisana
       const vKosu = await p.evaluate(async (pot) => (await fetch(`${pot}/kos`)).json(), pot);
       assert.equal(vKosu.strani[0].vsebina.poteze.length, 1, "zapis je v košu");
@@ -1589,7 +1598,7 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
       // vrni stran: spet v zvezku na svojem mestu z zapisom
       await vrsticaStrani.locator("[data-zv-vrni]").click();
       await p.locator("#toast", { hasText: "Algebra" }).waitFor();
-      assert.equal(await p.locator(".zv-kos [data-stran]").count(), 0);
+      await p.locator(".zv-kos [data-stran]").waitFor({ state: "detached" });
       const s = (await p.evaluate(async (u) => (await fetch(u)).json(), `${pot}/${z.id}`)).strani;
       assert.equal(s.length, 2);
       assert.ok(s[1].vsebina.poteze.length >= 1);
@@ -1602,6 +1611,7 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
       // nazaj v knjižnico: Algebra z dvema stranema
       await p.locator("[data-zv-v-knjiznico]").click();
       assert.ok((await p.locator(`[data-zv-odpri="${z.id}"]`).innerText()).includes("2"));
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-zv-kos")), true, "fokus nazaj na Koš");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

@@ -581,3 +581,29 @@ test("koš (funkcija 4): izbrisan zvezek in stran se vrneta, za vedno, po 30 dne
     assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezki WHERE student_id = ?").get(a.sid).n, 0);
   });
 });
+
+test("koš (funkcija 4): meja koša ne izbriše ravnokar izbrisanega zvezka, najprej gredo prej izbrisane strani", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_ZVEZEK_STRANI: "4" }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Glavni" } })).body.zvezek;
+    for (let k = 0; k < 3; k++) await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
+    let strani = (await c(`${pot}/${z.id}`)).body.strani;
+    for (const s of strani.slice(0, 2)) assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "DELETE" })).status, 200);
+    for (let k = 0; k < 2; k++) assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).status, 201);
+    assert.equal((await c(`${pot}/${z.id}`)).body.strani.length, 4);
+    const zadnja = (await c(`${pot}/${z.id}`)).body.strani[3];
+    assert.equal((await c(`${pot}/${z.id}/strani/${zadnja.id}`, { method: "DELETE" })).status, 200);
+    // zapis v stran ali zvezek v košu (druga naprava): 404 s kodo, ki pove, da se ga da vrniti
+    assert.equal((await c(`${pot}/${z.id}/strani/${zadnja.id}`, { method: "PUT", body: { vsebina: stran([]), razlicica: 1 } })).body.code, "zvezek_stran_v_kosu");
+    assert.equal((await c(`${pot}/kos/strani/${zadnja.id}/obnovi`, { method: "POST" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}`, { method: "DELETE" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}/strani/${zadnja.id}`, { method: "PUT", body: { vsebina: stran([]), razlicica: 1 } })).body.code, "zvezek_v_kosu");
+    assert.equal((await c(`${pot}/999999/strani/1`, { method: "PUT", body: { vsebina: stran([]), razlicica: 1 } })).body.code, undefined);
+    // v košu: zvezek s 4 stranmi; 2 prej izbrisani strani (skupaj 6 > 4) gresta za vedno
+    const kos = (await c(`${pot}/kos`)).body;
+    assert.deepEqual(kos.zvezki.map((x) => [x.id, x.strani]), [[z.id, 4]]);
+    assert.equal((await c(`${pot}/kos/zvezki/${z.id}/obnovi`, { method: "POST" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}`)).body.strani.length, 4);
+  });
+});

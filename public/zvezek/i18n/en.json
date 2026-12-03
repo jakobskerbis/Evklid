@@ -230,7 +230,7 @@
   "zv.trash": "Trash",
   "zv.trash.note": "Deleted notebooks and pages stay here for {n} days, then they are deleted for good.",
   "zv.trash.none": "The trash is empty.",
-  "zv.trash.until": "Deleted for good on {date}",
+  "zv.trash.until": "Will be deleted for good on {date}",
   "zv.trash.page": "{name}, page {i}",
   "zv.trash.restore": "Restore",
   "zv.trash.forever": "Delete for good",
@@ -239,7 +239,11 @@
   "zv.trash.emptyAsk": "Delete everything in the trash for good? This can't be undone.",
   "zv.trash.restoredNb": "The notebook »{name}« is back in your library.",
   "zv.trash.restoredPage": "The page is back in »{name}«.",
-  "zv.trash.movedNb": "The notebook is in the trash. You can restore it for 30 days.",
+  "zv.trash.movedNb": "The notebook is in the trash (the »Trash« button above). You can restore it for 30 days.",
   "zv.trash.movedPage": "The page is in the trash. Restore it from »Trash« in your library.",
-  "zv.err.zvezek_kos_prostor": "There is no room to restore it. Delete something else and try again."
+  "zv.err.zvezek_kos_prostor": "There is no room to restore it. Delete something else and try again.",
+  "zv.trash.deleted": "Deleted {date}",
+  "zv.trash.loadErr": "The trash couldn't be loaded.",
+  "zv.err.zvezek_v_kosu": "This notebook is in the trash. Restore it (My notebooks → Trash) and your writing will be saved.",
+  "zv.err.zvezek_stran_v_kosu": "This page is in the trash. Restore it (My notebooks → Trash) and your writing will be saved."
 }

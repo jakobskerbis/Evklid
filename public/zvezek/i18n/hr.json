@@ -239,7 +239,11 @@
   "zv.trash.emptyAsk": "Trajno izbrisati sve u košu? To se ne može poništiti.",
   "zv.trash.restoredNb": "Bilježnica »{name}« ponovno je u knjižnici.",
   "zv.trash.restoredPage": "Stranica je ponovno u bilježnici »{name}«.",
-  "zv.trash.movedNb": "Bilježnica je u košu. Možeš je vratiti 30 dana.",
+  "zv.trash.movedNb": "Bilježnica je u košu (gumb »Koš« gore). Možeš je vratiti 30 dana.",
   "zv.trash.movedPage": "Stranica je u košu. Vratiti je možeš u knjižnici pod »Koš«.",
-  "zv.err.zvezek_kos_prostor": "Za vraćanje nema mjesta. Izbriši nešto drugo i pokušaj ponovno."
+  "zv.err.zvezek_kos_prostor": "Za vraćanje nema mjesta. Izbriši nešto drugo i pokušaj ponovno.",
+  "zv.trash.deleted": "Izbrisano {date}",
+  "zv.trash.loadErr": "Koš nije bilo moguće učitati.",
+  "zv.err.zvezek_v_kosu": "Ova bilježnica je u košu. Vrati je (Moje bilježnice → Koš) i zapis će se spremiti.",
+  "zv.err.zvezek_stran_v_kosu": "Ova stranica je u košu. Vrati je (Moje bilježnice → Koš) i zapis će se spremiti."
 }

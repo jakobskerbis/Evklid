@@ -230,7 +230,7 @@
   "zv.trash": "Cestino",
   "zv.trash.note": "I quaderni e le pagine eliminati restano qui per {n} giorni, poi vengono eliminati definitivamente.",
   "zv.trash.none": "Il cestino è vuoto.",
-  "zv.trash.until": "Eliminato definitivamente il {date}",
+  "zv.trash.until": "Eliminazione definitiva: {date}",
   "zv.trash.page": "{name}, pagina {i}",
   "zv.trash.restore": "Ripristina",
   "zv.trash.forever": "Elimina definitivamente",
@@ -239,7 +239,11 @@
   "zv.trash.emptyAsk": "Eliminare definitivamente tutto il cestino? Non si può annullare.",
   "zv.trash.restoredNb": "Il quaderno »{name}« è di nuovo nella tua libreria.",
   "zv.trash.restoredPage": "La pagina è di nuovo nel quaderno »{name}«.",
-  "zv.trash.movedNb": "Il quaderno è nel cestino. Puoi ripristinarlo per 30 giorni.",
+  "zv.trash.movedNb": "Il quaderno è nel cestino (pulsante »Cestino« in alto). Puoi ripristinarlo per 30 giorni.",
   "zv.trash.movedPage": "La pagina è nel cestino. La ripristini dalla libreria, in »Cestino«.",
-  "zv.err.zvezek_kos_prostor": "Non c'è spazio per ripristinarlo. Elimina qualcos'altro e riprova."
+  "zv.err.zvezek_kos_prostor": "Non c'è spazio per ripristinarlo. Elimina qualcos'altro e riprova.",
+  "zv.trash.deleted": "Nel cestino dal {date}",
+  "zv.trash.loadErr": "Impossibile caricare il cestino.",
+  "zv.err.zvezek_v_kosu": "Questo quaderno è nel cestino. Ripristinalo (I miei quaderni → Cestino) e lo scritto verrà salvato.",
+  "zv.err.zvezek_stran_v_kosu": "Questa pagina è nel cestino. Ripristinala (I miei quaderni → Cestino) e lo scritto verrà salvato."
 }

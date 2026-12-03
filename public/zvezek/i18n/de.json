@@ -230,7 +230,7 @@
   "zv.trash": "Papierkorb",
   "zv.trash.note": "Gelöschte Hefte und Seiten bleiben {n} Tage hier und werden dann endgültig gelöscht.",
   "zv.trash.none": "Der Papierkorb ist leer.",
-  "zv.trash.until": "Endgültig gelöscht am {date}",
+  "zv.trash.until": "Wird am {date} endgültig gelöscht",
   "zv.trash.page": "{name}, Seite {i}",
   "zv.trash.restore": "Wiederherstellen",
   "zv.trash.forever": "Endgültig löschen",
@@ -239,7 +239,11 @@
   "zv.trash.emptyAsk": "Alles im Papierkorb endgültig löschen? Das lässt sich nicht rückgängig machen.",
   "zv.trash.restoredNb": "Das Heft »{name}« ist wieder in deiner Bibliothek.",
   "zv.trash.restoredPage": "Die Seite ist wieder im Heft »{name}«.",
-  "zv.trash.movedNb": "Das Heft ist im Papierkorb. Du kannst es 30 Tage lang wiederherstellen.",
+  "zv.trash.movedNb": "Das Heft ist im Papierkorb (Schaltfläche »Papierkorb« oben). Du kannst es 30 Tage lang wiederherstellen.",
   "zv.trash.movedPage": "Die Seite ist im Papierkorb. Du findest sie in der Bibliothek unter »Papierkorb«.",
-  "zv.err.zvezek_kos_prostor": "Zum Wiederherstellen ist kein Platz. Lösche etwas anderes und versuche es erneut."
+  "zv.err.zvezek_kos_prostor": "Zum Wiederherstellen ist kein Platz. Lösche etwas anderes und versuche es erneut.",
+  "zv.trash.deleted": "Gelöscht {date}",
+  "zv.trash.loadErr": "Der Papierkorb konnte nicht geladen werden.",
+  "zv.err.zvezek_v_kosu": "Dieses Heft ist im Papierkorb. Stelle es wieder her (Meine Hefte → Papierkorb), dann wird gespeichert.",
+  "zv.err.zvezek_stran_v_kosu": "Diese Seite ist im Papierkorb. Stelle sie wieder her (Meine Hefte → Papierkorb), dann wird gespeichert."
 }

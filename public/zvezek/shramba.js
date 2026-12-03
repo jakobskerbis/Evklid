@@ -248,14 +248,19 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
     izbrisiStran: async (zid, sid) => {
       // v koš gre zadnja različica strani: čakajoči zapis se najprej shrani (ob napaki stran vseeno gre v koš)
-      const c = cakajo.get(sid);
+      // (tudi zapis, ki je čakal na povezavo)
+      const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
       if (c) await shraniZdaj(c.zid, c.stran).catch(() => {});
       await veriga.get(sid)?.catch(() => {});
+      // kopija na napravi in vrsta se pozabita šele, ko strežnik stran sprejme v koš (brez povezave ostaneta)
+      const r = await klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+      clearTimeout(cakajo.get(sid)?.casovnik); // zapis, začet med čakanjem
       cakajo.delete(sid);
       caka.delete(sid);
       zavrnjene.delete(sid);
       await vrstaBrisi(kljuc(zid, sid));
-      return klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+      stanje();
+      return r;
     },
     shraniKasneje,
     shraniZdaj,
