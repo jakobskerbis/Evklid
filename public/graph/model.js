@@ -634,7 +634,8 @@ export function buildModel(state, { comma = true } = {}) {
         if (sides.length) {
           o.xOnly = true;
           o.sides = sides.map((n) => mk(n, ["x"]));
-          o.ops = a.ops;
+          // pari sosednjih strani (L, R) z znakom: konec intervala je ničla para; ≤ in ≥ ga vključita, <, > in ≠ ne
+          o.pairs = a.ops.map((op, i) => ({ op, L: mk(a.terms[i], ["x"]), R: mk(a.terms[i + 1], ["x"]) }));
         }
       }
       return;

@@ -26,6 +26,7 @@ test("Neenačba samo z x: model pozna strani, ki so funkcije x", () => {
   assert.equal(dve.sides[1](1), 3);
   // veriga: konstanti nista funkciji, x² je
   assert.equal(vrstica("1 < x^2 <= 4").sides.length, 1);
+  assert.deepEqual(vrstica("1 < x^2 <= 4").pairs.map((p) => p.op), ["<", "<="]);
   // brez funkcije (1 < x < 4): ostane pas
   assert.ok(!vrstica("1 < x < 4").xOnly);
   // z y ali polarno: območje v ravnini kot prej
@@ -119,6 +120,13 @@ test("Neenačba samo z x: obarvan del grafa na intervalu, brez navpičnega pasu"
     await odpri(["x^2 - 4 <= 0"]);
     m = await pike([[2, 0]]);
     assert.notEqual(m.pts[0], m.bg, `${where}: ≤ ima poln krožec`);
+    // veriga z iracionalnim koncem (revizija): 1 < x² < 2 ima pri √2 prazen krožec, 1 ≤ x² ≤ 2 poln
+    await odpri(["1 < x^2 < 2"]);
+    m = await pike([[Math.SQRT2, 2], [-Math.SQRT2, 2]]);
+    assert.deepEqual(m.pts, [m.bg, m.bg], `${where}: < pri √2 prazen krožec`);
+    await odpri(["1 <= x^2 <= 2"]);
+    m = await pike([[Math.SQRT2, 2], [-1, 1]]);
+    assert.ok(m.pts.every((p) => p !== m.bg), `${where}: ≤ pri √2 in 1 poln krožec`);
     // ob grafu funkcije (»Pokaži na grafu« iz znanstvenega): pas tudi zdaj ni narisan
     await odpri(["y = x^2 - 4", "x^2 - 4 < 0"]);
     m = await pike([[0, 3], [-1.5, 5]]);

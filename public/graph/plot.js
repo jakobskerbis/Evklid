@@ -981,15 +981,20 @@ export class GraphView {
       pin = xin;
     }
     if (cur) out.push({ ...cur, hi: null });
-    // poln krožec, če konec spada k rešitvi: ničla L − R pri ≤ in ≥, sicer (rob definicijskega območja, verige
-    // neenačb) preizkus v zaokroženi točki (√x < 2 pri 0: da)
+    // poln krožec, če konec spada k rešitvi: ničla para L, R (tudi v verigi 1 < x² ≤ 4) pri ≤ in ≥, prazen pri <, >
+    // in ≠ (tudi z iracionalnim koncem √2); drugače (rob definicijskega območja, skok) preizkus v zaokroženi točki
+    // (√x < 2 pri 0: da)
     const closed = (e) => {
-      const r = Math.round(e * 1e9) / 1e9;
-      if (o.F && o.ops?.length === 1) {
-        const F = toNum(o.F(e, 0));
-        if (Number.isFinite(F) && Math.abs(F) < 1e-7 * Math.max(1, Math.abs(e))) return !o.strict;
+      let root = null;
+      for (const p of o.pairs || []) {
+        const L = toNum(p.L(e));
+        const R = toNum(p.R(e));
+        if (!Number.isFinite(L) || !Number.isFinite(R)) continue;
+        const d = Math.abs(L - R) / Math.max(1, Math.abs(L), Math.abs(R));
+        if (d < 1e-6 && (!root || d < root.d)) root = { d, op: p.op };
       }
-      return ok(r);
+      if (root) return root.op === "<=" || root.op === ">=" || root.op === "=";
+      return ok(Math.round(e * 1e9) / 1e9);
     };
     for (const iv of out) {
       if (iv.lo != null) iv.loClosed = closed(iv.lo);
