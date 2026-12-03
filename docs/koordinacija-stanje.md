@@ -142,7 +142,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 19.55 UTC (prejšnji zapis »19.55 UTC« je bil napačen, pravilno 18.55 UTC)
+**Posodobljeno:** 3. 12. 2026, 19.41 UTC (prejšnji zapis »19.55 UTC« je bil napačen: nastal je ob 19.09 UTC)
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
