@@ -648,6 +648,49 @@ test("Zvezek: točke na grafu (dotik temena ga označi s koordinatami, ponoven d
   });
 });
 
+test("Zvezek: tabela vrednosti po kvadratkih (y = x² − 4: x od −3 do 3, y izračuna Evklid)", opts, async () => {
+  await withServer(["y=x^2-4"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Tabela" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="tabela"]').click();
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tabela"]')?.disabled, null, { timeout: 15000 });
+      assert.ok(await p.locator('.zv-prepis [data-dejanje="tabela"]').evaluate((b) => b.classList.contains("primary")));
+      await p.locator('.zv-prepis [data-dejanje="tabela"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tabela"]')?.dataset.ok === "1", null, { timeout: 20000 });
+      const opis = await p.locator('.zv-predmet[data-vrsta="tabela"]').getAttribute("aria-label");
+      assert.match(opis, /−3 → 5, −2 → 0, −1 → −3, 0 → −4, 1 → −3, 2 → 0, 3 → 5/);
+      await posnetek(p, "14-tabela");
+      const s = await streznik(p, a.sid, z.id);
+      const t = s.strani[0].vsebina.predmeti[0];
+      assert.equal(t.vrsta, "tabela");
+      assert.deepEqual(t.xs, [-3, -2, -1, 0, 1, 2, 3]);
+      // na kvadratkih kara (20 točk): kot narisana v zvezek
+      for (const v of [t.x, t.y, t.w, t.h]) assert.equal(v % 20, 0, JSON.stringify(t));
+      // laso na tabelo jo odpre za urejanje; nov zapis da nove vrednosti
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[t.x + 30, t.y + 20], [t.x + 31, t.y + 20]]);
+      const polje = p.locator(".zv-prepis input");
+      await polje.waitFor({ state: "visible" });
+      assert.equal(await polje.inputValue(), "y=x^2-4");
+      await polje.fill("y=2x+1");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tabela"]')?.disabled, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="tabela"]').click();
+      await p.waitForFunction(() => /0 → 1, 1 → 3/.test(document.querySelector('.zv-predmet[data-vrsta="tabela"]')?.getAttribute("aria-label")), null, { timeout: 20000 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
   await withServer([null], async ({ base, signup, slike }) => {
     const a = await signup(A);

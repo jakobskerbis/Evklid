@@ -18,7 +18,7 @@ import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -226,6 +226,13 @@ async function odpriZvezek(zid) {
     } else if (p.vrsta === "namig") {
       const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
       izrisiNamig(el, p, { vrstica: predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0 });
+    } else if (p.vrsta === "tabela") {
+      el.style.width = `${p.w}px`;
+      el.style.height = `${p.h}px`;
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      spremenljivkeNa(st?.predmeti, p)
+        .then((vars) => izrisiTabelo(el, p, { q: Math.min(2, Math.max(1, devicePixelRatio || 1)), vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
+        .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
@@ -410,7 +417,10 @@ async function odpriZvezek(zid) {
     const ok = iz.okvir;
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
-    if (dejanje === "graf") {
+    if (dejanje === "tabela") {
+      const t = await novaTabela(ok, stran, st, { vnos, rad, vars, par: izracun?.parametri });
+      if (t) pogon.dodajPredmet(i, { vrsta: "tabela", ...osnova, ...t });
+    } else if (dejanje === "graf") {
       // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
       const { w, h } = velikostGrafa(st);
       const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
@@ -459,6 +469,15 @@ async function odpriZvezek(zid) {
       pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });
     }
     orodja.nastaviOrodje("pero");
+  }
+  // Tabela vrednosti (ideja 8, j 3. 12. 2026): pod zapisom, na kvadratkih, v delu strani zapisa; x iz okna, ki bi ga
+  // izbral graf (lepi koraki okoli ničel in temena), y izračuna kalkulator. Vrne { x, y, w, h, xs, par? } ali null.
+  async function novaTabela(ok, stran, st, { vnos, rad, vars, par, c = comma ? 1 : 0 }) {
+    const t = await tabelaVrednosti(vnos, { comma: c !== 0, rad, vars, par: par || {} }).catch(() => null);
+    if (!t) return null;
+    const m = await mereTabeleNaStrani(t, { predloga: stran.predloga, sirina: st.x1 - st.x0 - 24, c });
+    const mesto = grafNaKaro(mestoGrafa(ok, { w: m.w, h: m.h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
+    return { ...mesto, xs: m.xs, ...(t.parametri ? { par: t.parametri } : {}) };
   }
   // »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): izbor sta dve ali več vrstic; vse se preberejo, učenec
   // jih lahko popravi, Evklid zapiše kljukico ali križec desno od vsake vrstice, ki je zanesljivo presojen korak iz
@@ -590,13 +609,23 @@ async function odpriZvezek(zid) {
     const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
     // parametri grafa: nov zapis ima svoje (ista črka obdrži vrednost drsnika)
     const parZa = (stari) => {
-      const nov = dejanje === "graf" && izracun?.parametri ? Object.fromEntries(Object.entries(izracun.parametri).map(([l, v]) => [l, Number.isFinite(stari?.[l]) ? stari[l] : v])) : null;
+      const nov = (dejanje === "graf" || dejanje === "tabela") && izracun?.parametri ? Object.fromEntries(Object.entries(izracun.parametri).map(([l, v]) => [l, Number.isFinite(stari?.[l]) ? stari[l] : v])) : null;
       return nov ? { par: nov } : {};
     };
     if (!dejanje) return;
     if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
     if (!vnos) return;
     const kot = rad ? { k: 1 } : {};
+    // Račun ↔ graf ↔ tabela na istem mestu zapisa.
+    const ok = p.vrsta === "graf" || p.vrsta === "tabela" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
+    const stran = strani.find((st) => st.predmeti?.includes(p));
+    if (dejanje === "tabela") {
+      if (p.vrsta === "tabela" && vnos === p.vnos && rad === (p.k === 1)) return;
+      // nov zapis: nove vrednosti x in mere (ista črka obdrži vrednost drsnika)
+      const t = stran && (await novaTabela(ok, stran, stolpec(ok, stran.predloga), { vnos, rad, vars, par: parZa(p.par).par, c: p.c }));
+      if (t) pogon.zamenjajPredmet(p, { vrsta: "tabela", id: noviId(), vnos, c: p.c, ...kot, ...t });
+      return;
+    }
     if (dejanje === p.vrsta) {
       if (vnos !== p.vnos || rad !== (p.k === 1)) {
         // označene točke (oz) veljajo za staro krivuljo: nov zapis jih nima
@@ -605,10 +634,8 @@ async function odpriZvezek(zid) {
       }
       return;
     }
-    // Račun ↔ graf na istem mestu zapisa.
-    const ok = p.vrsta === "graf" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
     const osnova = { id: noviId(), vnos, c: p.c, ...kot };
-    const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
+    const predloga = stran?.predloga;
     // ostane v svojem delu strani (delitev strani), kot ob novem zapisu (izberi)
     const st = stolpec(ok, predloga);
     if (dejanje === "graf") {

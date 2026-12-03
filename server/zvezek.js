@@ -29,6 +29,7 @@
 //                                                  posebne točke (»0ext0«), do 12
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
 //     { vrsta: "namig", id, x, y, v, w, vnos, c } Evklidov namig v robu (vnos = besedilo namiga, w = širina vrstic)
+//     { vrsta: "tabela", id, x, y, w, h, vnos, c, xs, par? } tabela vrednosti (xs = 2–9 vrednosti x, y ob izrisu)
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
 //     k = 1 koti v radianih (brez k stopinje).
 //   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
@@ -76,7 +77,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
@@ -96,6 +97,13 @@ export function cistPredmet(p) {
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
+  // tabela vrednosti (ideja 8): xs = 2–9 vrednosti x, y se izračunajo ob izrisu; par kot pri grafu
+  if (p.vrsta === "tabela") {
+    const xs = Array.isArray(p.xs) && p.xs.length >= 2 && p.xs.length <= MAX_STOLPCEV && p.xs.every((v) => stevilo(v, -1e6, 1e6)) ? p.xs.map((v) => Math.round(v * 1e4) / 1e4) : null;
+    const par = p.par === undefined ? undefined : cistiParametri(p.par);
+    if (!xs || par === null || !(stevilo(p.w, 40, STRAN_W) && stevilo(p.h, 20, 200))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), xs, ...(par ? { par } : {}) };
+  }
   if (!(stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H))) return null;
   // graf s parametri (drsnik na grafu, ideja 6): par = { a: 1.5 }, do 3 črke (ne x, y), na 4 decimalke
   // oz: označene posebne točke grafa (točke na grafu, ideja 7), do 12 ključev kot »0ext0«
@@ -107,6 +115,7 @@ export function cistPredmet(p) {
   return par ? { ...graf, par } : null;
 }
 const MAX_OZNAK = 12;
+const MAX_STOLPCEV = 9; // tabela vrednosti
 function cistiOznake(oz) {
   const prav = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
   if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(prav) || new Set(oz).size !== oz.length) return null;
