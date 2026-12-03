@@ -281,6 +281,14 @@ async function odpriZvezek(zid) {
     icon,
     esc,
     samoBranje,
+    okence,
+    // kapalka (funkcija 7): naslednji dotik strani vzame barvo poteze; obvestilo pove, kaj narediti
+    obKapalka: (izberi) => {
+      D.toast(t("zv.palette.pickHint"));
+      pogon?.kapalka((b) => {
+        if (!izberi(b)) D.toast(t("zv.palette.none"));
+      });
+    },
     obRazveljavi: () => (pogon?.razveljavi(), namigPrsti()),
     obPonovi: () => (pogon?.ponovi(), namigPrsti()),
     obRavnilo: () => pogon?.preklopiRavnilo() ?? false,

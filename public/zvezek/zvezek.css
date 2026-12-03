@@ -133,6 +133,12 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
+/* 800–899 px (iPad pokonci): z gumbom »Paleta« (funkcija 7) gre vrstica v zaslon le z ožjimi presledki med skupinami */
+@media (min-width: 800px) and (max-width: 899px) {
+  .zv-orodja, .zv-slog { gap: 2px; }
+  .zv-orodja { padding-inline: 4px; }
+  .zv-skupina + .zv-skupina { padding-inline-start: 3px; }
+}
 /* do 799 px: z gumbi »Nastavitve zvezka« (ideja 18), »E-papir« in »Trak« (funkcija 3) vrstica pri 640–799 px ne gre več v zaslon */
 @media (max-width: 799px) {
   /* okenci (slog, pripomočki) se odpreta pod vrstico; brez tega ju pri 640–799 px vrstica odreže */
@@ -500,3 +506,23 @@ body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }
 .zv-izbor-prilepi { display: none; }
 .zv-izbor-okence.zv-izbor-lepi > :not(.zv-izbor-prilepi) { display: none; }
 .zv-izbor-okence.zv-izbor-lepi > .zv-izbor-prilepi { display: inline-flex; }
+
+/* Paleta (funkcija 7): 10 barv, zadnje lastne, lastna barva, kapalka, drsnik debeline */
+.zv-paleta { display: grid; grid-template-columns: repeat(5, 44px); gap: 8px; justify-content: start; margin: 6px 0 10px; }
+.zv-vzorec { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; display: inline-flex; align-items: center; justify-content: center; }
+.zv-vzorec span { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
+.zv-vzorec[aria-pressed="true"] span { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.zv-paleta-nas { margin: 4px 0 0; font-size: 0.9em; color: var(--muted); }
+.zv-paleta-vrstica { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0; }
+.zv-lastna { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.zv-lastna input { width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: none; cursor: pointer; }
+.zv-lastna input::-webkit-color-swatch-wrapper { padding: 3px; }
+.zv-lastna input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.zv-lastna input::-moz-color-swatch { border: 0; border-radius: 50%; }
+.zv-kapalka-gumb { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.zv-paleta-napaka { margin: 2px 0 6px; min-height: 1.2em; color: var(--danger, #b3261e); font-size: 0.92em; }
+.zv-sirina { display: grid; gap: 6px; margin-top: 8px; }
+.zv-sirina input { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.zv-sirina-predogled { width: 100%; max-width: 280px; height: 44px; display: block; }
+.zv-oder.zv-kapalka { cursor: crosshair; }
+body.zv-epapir .zv-vzorec[aria-pressed="true"] span { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
