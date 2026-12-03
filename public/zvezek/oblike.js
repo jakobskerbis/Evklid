@@ -110,7 +110,6 @@ export function jeTrikotnik(pts) {
   const ploscina = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2;
   const obseg = Math.hypot(B[0] - A[0], B[1] - A[1]) + Math.hypot(C[0] - B[0], C[1] - B[1]) + Math.hypot(A[0] - C[0], A[1] - C[1]);
   if (ploscina < 0.02 * obseg * obseg) return null; // presploščen (skoraj daljica)
-  if (Math.abs(dolzina(pts) - obseg) > 0.25 * obseg) return null;
   const tol = Math.max(5, 0.1 * Math.max(b.w, b.h));
   const odmik = (x, y) => Math.min(doDaljice(x, y, A, B), doDaljice(x, y, B, C), doDaljice(x, y, C, A));
   if (pts.filter(([x, y]) => odmik(x, y) <= tol).length / pts.length < 0.9) return null;
@@ -140,7 +139,13 @@ export function jeKrog(pts) {
   const x = cx0 - D / 2, y = cy0 - E / 2, r = Math.sqrt(D * D / 4 + E * E / 4 - F);
   if (!Number.isFinite(r) || r < 6) return null;
   const razdalje = pts.map(([px, py]) => Math.hypot(px - x, py - y));
-  if (Math.max(...razdalje.map((v) => Math.abs(v - r))) > Math.max(4, 0.18 * r)) return null;
+  if (Math.max(...razdalje.map((v) => Math.abs(v - r))) > Math.max(2.5, 0.12 * r)) return null;
+  // mnogokotnik (kvadrat, šestkotnik, osemkotnik) ima ravne stranice: pri odmiku eps ga Douglas–Peucker opiše z
+  // njegovimi oglišči, krog pa potrebuje vsaj π / acos(1 − eps / r) oglišč
+  const eps = Math.max(1.5, 0.05 * r);
+  const v = douglasPeucker(pts, eps);
+  const najmanj = Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - eps / r)));
+  if (v.length - 1 < najmanj - 1) return null;
   // obkroži skoraj vse: koti točk pokrijejo vsaj 330°
   const koti = pts.map(([px, py]) => Math.atan2(py - y, px - x)).sort((p, q) => p - q);
   let vrzel = 2 * Math.PI - (koti[koti.length - 1] - koti[0]);
@@ -154,7 +159,7 @@ const TOCK_KROGA = 72;
 // karo: pripni na presečišča oziroma črte kara.
 export function ravnaOblika(pts, { karo = false } = {}) {
   const p = pts.map(([x, y]) => [x, y]);
-  // krog najprej: njegov obseg je blizu obsega okvirja, zato bi ga jePravokotnik lahko sprejel
+  // krog najprej (jePravokotnik bi sprejel majhen krog), nato trikotnik (majhen trikotnik bi bil »pravokotnik«)
   const k = jeKrog(p);
   if (k) {
     let { x, y, r } = k;
@@ -162,9 +167,17 @@ export function ravnaOblika(pts, { karo = false } = {}) {
     if (karo) {
       [x, y] = pripniTocko([x, y]);
       const rk = Math.round(r / KARO) * KARO;
-      if (rk && Math.abs(rk - r) <= PRAG_TOCKE) r = rk;
+      if (rk && Math.abs(rk - r) <= Math.min(PRAG_TOCKE, 0.08 * r)) r = rk;
     }
     return { vrsta: "krog", pts: Array.from({ length: TOCK_KROGA + 1 }, (_, i) => [x + r * Math.cos((i / TOCK_KROGA) * 2 * Math.PI), y + r * Math.sin((i / TOCK_KROGA) * 2 * Math.PI)]) };
+  }
+  const t = jeTrikotnik(p);
+  if (t) {
+    // na karu oglišča na presečišča, razen če bi se trikotnik sesedel (dve oglišči v isto presečišče)
+    const pp = karo ? t.map((o) => pripniTocko(o)) : t;
+    const ploscina = ([A, B, C]) => Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2;
+    const v = ploscina(pp) >= 0.5 * ploscina(t) ? pp : t;
+    return { vrsta: "trikotnik", pts: [...v, v[0]] };
   }
   const r = jePravokotnik(p);
   if (r) {
@@ -176,11 +189,6 @@ export function ravnaOblika(pts, { karo = false } = {}) {
       y1 = Math.max(y0 + KARO, Math.round(y1 / KARO) * KARO);
     }
     return { vrsta: "pravokotnik", pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]] };
-  }
-  const t = jeTrikotnik(p);
-  if (t) {
-    const v = karo ? t.map((o) => pripniTocko(o)) : t;
-    return { vrsta: "trikotnik", pts: [...v, v[0]] };
   }
   if (!jeDaljica(p)) return null;
   return { vrsta: "daljica", pts: daljica(p[0], p[p.length - 1], { karo }) };
