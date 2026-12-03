@@ -198,6 +198,8 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-predmet[hidden] { display: none; }
 .zv-izbor-okence {
   position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px;
+  /* na ozkem zaslonu (telefon) gredo gumbi v dve vrsti, vsi ostanejo dosegljivi */
+  flex-wrap: wrap; max-width: calc(100% - 16px); box-sizing: border-box;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
 }
 .zv-izbor-okence[hidden] { display: none; }
@@ -243,6 +245,8 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 }
 
 /* Preveri korak (ideja 1): kljukica ali križec v pisavi roke desno od druge vrstice; plošča z dvema vrsticama */
+/* Namig v robu (ideja 3): Evklidova opomba v pisavi roke, v vrsticah predloge (širina in razmik vrstic iz predmeta) */
+.zv-predmet[data-vrsta="namig"] { white-space: normal; overflow-wrap: anywhere; font-family: "Caveat Variable", KaTeX_Main, sans-serif; font-weight: 600; }
 .zv-predmet[data-vrsta="korak"] { display: inline-flex; align-items: baseline; gap: 0.25em; font-family: "Caveat Variable", KaTeX_Main, sans-serif; font-weight: 600; }
 .zv-korak-znak { font-size: 1.4em; line-height: 1; }
 .zv-korak-opomba { font-size: 0.85em; }

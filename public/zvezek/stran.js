@@ -12,7 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
-import { izbrane, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
+import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -307,8 +307,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         let el = elementi.get(p);
         // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
         const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
-        const h = p.vrsta === "graf" ? p.h : vis || (p.v || 24) * 2.1;
-        const top = oy(i) + (p.vrsta === "graf" ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
+        // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
+        const h = p.vrsta === "graf" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
+        const top = oy(i) + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
         if (!el && !vidno) continue;
@@ -323,7 +324,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         if (!vidno) continue;
         const sx = (p.x - kam.x) * kam.s;
         const sy = (oy(i) + p.y - kam.y) * kam.s;
-        el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${p.vrsta === "graf" ? "" : " translateY(-50%)"}`;
+        el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${okvirni(p) ? "" : " translateY(-50%)"}`;
       }
     });
     for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
@@ -331,10 +332,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
+  // graf in namig (ideja 3) sta okvirja z levim zgornjim kotom (x, y); ostali predmeti so vrstica s sredino na y
+  function okvirni(p) {
+    return p.vrsta === "graf" || p.vrsta === "namig";
+  }
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
     if (skrito) return false;
     const el = elementi.get(p);
-    const w = p.vrsta === "graf" ? p.w : (el?.offsetWidth || 80);
+    const w = okvirni(p) ? p.w : (el?.offsetWidth || 80);
     // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
     // zapis po kvadratkih (evklid.js izrisiRacun): vidni pas vrstice kara; radirka malo ožje, laso malo širše
     const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
@@ -345,8 +350,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" ? p.h : (p.v || 24) * (tesno ? 1.05 : 2.1);
-    const top = p.vrsta === "graf" ? p.y : p.y - h / 2;
+    const h = p.vrsta === "graf" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
   // Predmet pod točko strani i (dotik z lasom).
@@ -598,7 +603,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return;
     }
     const st = strani[a.i];
-    const kateri = izbrane(st.poteze, a.pts);
+    const kateri = zEksponenti(st.poteze, izbrane(st.poteze, a.pts));
     if (!kateri.length) {
       const p = predmetPri(a.i, (ob.x0 + ob.x1) / 2, (ob.y0 + ob.y1) / 2);
       risiSvezo();

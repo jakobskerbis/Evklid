@@ -27,7 +27,7 @@ const YEAR = new Date().getFullYear();
 const A = "zvezek@primer.si";
 const POSNETKI = process.env.ZVEZEK_POSNETKI || ""; // mapa za posnetke (ročni pregled), prazno = brez
 
-async function withServer(prepisi, fn) {
+async function withServer(prepisi, fn, { namigi = [] } = {}) {
   const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
   process.env.EVKLID_ZVEZEK_EMAILS = A;
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
@@ -38,7 +38,9 @@ async function withServer(prepisi, fn) {
     slike.push({ dolzina: imageBase64.length, comma });
     return { text: prepisi.length ? prepisi.shift() : null, usage: null, model: "ponaredek" };
   };
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn });
+  // Ponaredek namiga (Namig v robu): naslednji namig iz seznama.
+  const zvezekNamigFn = async () => ({ text: namigi.length ? namigi.shift() : null, usage: null, model: "ponaredek" });
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const signup = async (email) => {
@@ -444,6 +446,39 @@ test("Zvezek: Preveri izpeljavo (tri vrstice → ocena ob vsaki, en korak zgodov
       await ctx.close();
     }
   });
+});
+
+test("Zvezek: Namig v robu (obkroženo → zelen namig ob zapisu, shrani se)", opts, async () => {
+  const besedilo = "Na obeh straneh enačbe najprej odštej 3, nato deli z 2.";
+  await withServer(
+    [],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Namig" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await napisiRacun(p, 100, 200);
+        await p.locator('[data-orodje="laso"]').click();
+        await poteza(p, elipsa(126, 215, 60, 40));
+        await p.locator('.zv-izbor-okence [data-namen="namig"]').click();
+        const el = p.locator('.zv-predmet[data-vrsta="namig"]');
+        await el.waitFor({ state: "visible", timeout: 15000 });
+        assert.equal((await el.textContent()).trim(), besedilo);
+        await posnetek(p, "10-namig");
+        const shranjeno = await streznik(p, a.sid, z.id);
+        const n = shranjeno.strani[0].vsebina.predmeti.find((x) => x.vrsta === "namig");
+        assert.equal(n?.vnos, besedilo);
+        assert.ok(n.x > 150 && n.w >= 160, "desno od zapisa, v robu");
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { namigi: [besedilo] },
+  );
 });
 
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
