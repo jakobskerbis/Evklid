@@ -86,10 +86,20 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-skupina[hidden] { display: none; }
 /* Barva in debelina: na tablici v vrstici, na telefonu pod enim gumbom v okencu (vrstica ostane v širini zaslona). */
 .zv-slog { display: flex; gap: 6px; }
-.zv-gumb.zv-slog-gumb { display: none; gap: 3px; flex-direction: column; }
+.zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-@media (max-width: 599px) {
+/* pripomočki pod enim gumbom že do 639 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon) */
+@media (max-width: 639px) {
   .zv-orodja { position: relative; overflow: visible; }
+  .zv-gumb.zv-prip-gumb { display: inline-flex; }
+  .zv-prip {
+    display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+  }
+  .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
+  .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
+}
+@media (max-width: 599px) {
   .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 8px; z-index: 2; flex-direction: column; gap: 6px; padding: 8px;
@@ -104,7 +114,7 @@ body.zvezek-odprt { overflow: hidden; }
 }
 @media (pointer: coarse) { .zv-gumb { width: 44px; height: 44px; } }
 .zv-gumb:hover:not(:disabled) { background: var(--surface-2); }
-.zv-gumb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.zv-gumb:is([aria-pressed="true"], .zv-vklopljen) { background: var(--accent-soft); color: var(--accent); }
 .zv-gumb:disabled { opacity: 0.4; cursor: default; }
 .zv-gumb svg.i { width: 22px; height: 22px; }
 /* Skrij ali pokaži Evklidove zapise (samopreverjanje): prečrtano oko, ko so skriti */
@@ -277,3 +287,21 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 }
 .zv-izpeljava .zv-korak-sodba { padding-left: calc(2em + 8px); font-size: 0.85rem; min-height: 1.1em; }
 .dark .zv-korak-sodba[data-sodba="prav"], .dark .zv-korak-sodba[data-sodba="dodatne"] { color: color-mix(in srgb, var(--zv-evklid) 55%, #fff); }
+
+/* Šestilo in kotomer (ideja 11): prosojna, ne lovita dotikov (pogon sam ve, kje so); merila v točkah strani. */
+.zv-sestilo, .zv-kotomer { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.zv-sestilo[hidden], .zv-kotomer[hidden] { display: none; }
+.zv-sestilo svg, .zv-kotomer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.zv-s-krog { fill: none; stroke: rgba(30, 41, 59, 0.45); stroke-width: 1px; stroke-dasharray: 4 4; }
+.zv-s-krak { stroke: rgba(30, 41, 59, 0.75); stroke-width: 2px; }
+.zv-s-sredisce { fill: rgba(30, 41, 59, 0.85); }
+.zv-s-rocaj { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.zv-s-razpon { position: absolute; top: 50%; transform: translate(-50%, -130%); padding: 1px 6px; border-radius: 999px; background: rgba(226, 232, 240, 0.9); color: #1e293b; font-size: 0.8rem; white-space: nowrap; }
+.zv-kotomer { filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25)); }
+.zv-k-telo { fill: rgba(226, 232, 240, 0.72); stroke: rgba(30, 41, 59, 0.6); stroke-width: 1; }
+.zv-k-crte { fill: none; stroke: rgba(30, 41, 59, 0.75); stroke-width: 0.8; }
+.zv-k-sredisce { fill: #1e293b; }
+.zv-kotomer text { font: 9px system-ui, sans-serif; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+.zv-kotomer text.zv-k-znotraj { font-size: 7px; fill: #475569; }
+.zv-k-kot { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: #1E40AF; color: #fff; font-weight: 600; font-size: 0.9rem; }
+.zv-k-kot[hidden] { display: none; }

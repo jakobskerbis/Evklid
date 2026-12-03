@@ -176,6 +176,8 @@ async function odpriZvezek(zid) {
     obRazveljavi: () => pogon?.razveljavi(),
     obPonovi: () => pogon?.ponovi(),
     obRavnilo: () => pogon?.preklopiRavnilo() ?? false,
+    obSestilo: () => pogon?.preklopiSestilo() ?? false,
+    obKotomer: () => pogon?.preklopiKotomer() ?? false,
     obOrodje: () => pogon?.pocistiIzbor(),
     obEvklid: (da) => {
       pogon?.pocistiIzbor();

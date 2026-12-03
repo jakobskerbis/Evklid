@@ -245,3 +245,62 @@ export function pripniKotRavnila(kot) {
   const c = Math.round(st / 15) * 15;
   return Math.abs(st - c) <= 3 ? (c * Math.PI) / 180 : kot;
 }
+
+// Šestilo in kotomer (ideja 11). Mere v točkah sveta; 1 mm = KARO / 5 (kvadratek 5 mm).
+export const MM = KARO / 5;
+export const SESTILO = { r: 30 * MM, rob: 22 }; // privzet razpon 3 cm; rob: dosežek prsta v točkah zaslona
+export const KOTOMER = { r: 40 * MM }; // polkrog s polmerom 4 cm
+// Razpon šestila na cel milimeter, najmanj 2 mm.
+export const pripniRazpon = (r) => Math.max(2 * MM, Math.round(r / MM) * MM);
+// Poteza ob šestilu: začne se blizu kroga z razponom šestila; postane lok na tem krogu od prvega kota v smeri, kamor
+// je šlo pisalo (skupni zasuk, največ cel krog). [[x, y], …] ali null.
+export function obSestilu(pts, s, prag = 18) {
+  if (!pts.length || Math.abs(Math.hypot(pts[0][0] - s.x, pts[0][1] - s.y) - s.r) > prag) return null;
+  const a0 = Math.atan2(pts[0][1] - s.y, pts[0][0] - s.x);
+  let a = a0, zasuk = 0;
+  for (const [x, y] of pts.slice(1)) {
+    if (Math.hypot(x - s.x, y - s.y) < 1e-6) continue;
+    const b = Math.atan2(y - s.y, x - s.x);
+    let d = b - a;
+    d -= 2 * Math.PI * Math.round(d / (2 * Math.PI));
+    zasuk += d;
+    a = b;
+  }
+  zasuk = Math.max(-2 * Math.PI, Math.min(2 * Math.PI, zasuk));
+  const n = Math.max(2, Math.ceil(Math.abs(zasuk) / (Math.PI / 90)) + 1); // točka na 2°
+  return Array.from({ length: n }, (_, i) => {
+    const t = a0 + (zasuk * i) / (n - 1);
+    return [s.x + s.r * Math.cos(t), s.y + s.r * Math.sin(t)];
+  });
+}
+// Ročaj šestila (konica s svinčnikom) je desno od središča na razponu.
+export const rocajSestila = (s) => [s.x + s.r, s.y];
+// Kotomer { x, y, kot }: središče na sredini osnovnice, osnovnica v smeri kot, polkrog nad njo. Stopinje od osnovnice
+// v nasprotni smeri urinega kazalca (kot na papirju), 0–360.
+function vKotomer([x, y], k) {
+  const c = Math.cos(k.kot), s = Math.sin(k.kot);
+  return [(x - k.x) * c + (y - k.y) * s, -(x - k.x) * s + (y - k.y) * c];
+}
+export function kotKotomera(p, k) {
+  const [u, v] = vKotomer(p, k);
+  const st = (Math.atan2(-v, u) * 180) / Math.PI;
+  return st < 0 ? (st + 360) % 360 : st;
+}
+export function naKotomeru(p, k, rob = 0) {
+  const [u, v] = vKotomer(p, k);
+  return v <= rob && Math.hypot(u, v) <= KOTOMER.r + rob;
+}
+// Poteza iz središča kotomera: poltrak pod celo stopinjo (smer najdaljše točke), dolg do nje.
+// { pts: [[x, y], [x, y]], stopinje } ali null, ko se ne začne pri središču.
+export function obKotomeru(pts, k, prag = 18) {
+  if (!pts.length || Math.hypot(pts[0][0] - k.x, pts[0][1] - k.y) > prag) return null;
+  let z = pts[0], dz = 0;
+  for (const p of pts) {
+    const d = Math.hypot(p[0] - k.x, p[1] - k.y);
+    if (d > dz) (z = p), (dz = d);
+  }
+  if (dz < 1) return { pts: [[k.x, k.y], [k.x, k.y]], stopinje: null };
+  const st = Math.round(kotKotomera(z, k)) % 360;
+  const a = k.kot - (st * Math.PI) / 180;
+  return { pts: [[k.x, k.y], [k.x + dz * Math.cos(a), k.y + dz * Math.sin(a)]], stopinje: st };
+}

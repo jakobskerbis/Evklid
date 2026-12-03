@@ -495,3 +495,142 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
     }
   });
 });
+
+test("šestilo in kotomer (ideja 11): razpon s prstom na cel mm, lok ob šestilu, poltrak pod celo stopinjo iz kotomera", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Konstrukcije");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
+      // zaslon → točke strani (prva stran je na vrhu sveta)
+      const vSvet = (sel, ox = 0.5, oy = 0.5) =>
+        p.evaluate(
+          ([sel, ox, oy]) => {
+            const oder = document.querySelector(".zv-oder");
+            const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+            const r = oder.getBoundingClientRect(), e = document.querySelector(sel).getBoundingClientRect();
+            return [kx + (e.left + e.width * ox - r.left) / ks, ky + (e.top + e.height * oy - r.top) / ks, ks];
+          },
+          [sel, ox, oy],
+        );
+
+      await p.locator("[data-sestilo]").click();
+      assert.equal(await p.locator("[data-sestilo]").getAttribute("aria-pressed"), "true");
+      await p.locator(".zv-sestilo").waitFor({ state: "visible" });
+      assert.equal((await p.locator(".zv-s-razpon").innerText()).trim(), "3,0 cm");
+      const [sx, sy] = await vSvet(".zv-sestilo");
+      // prst na ročaju (desno na razponu) razpre šestilo na 4 cm
+      await poteza(p, crta([sx + 120, sy], [sx + 161, sy], 10), { tip: "touch", id: 11 });
+      assert.equal((await p.locator(".zv-s-razpon").innerText()).trim(), "4,0 cm");
+      // pisalo ob krogu nariše četrt loka
+      const lok = Array.from({ length: 31 }, (_, i) => {
+        const t = (-i / 30) * (Math.PI / 2);
+        const q = 160 + 5 * Math.sin(i);
+        return [sx + q * Math.cos(t), sy + q * Math.sin(t)];
+      });
+      await poteza(p, lok);
+      assert.equal(await poteze(p), 1);
+
+      await p.locator("[data-kotomer]").click();
+      await p.locator(".zv-kotomer").waitFor({ state: "visible" });
+      // središče kotomera: na osnovnici, ROB_KOTOMERA (8) nad spodnjim robom slike
+      const [kx0, ky0, ks] = await vSvet(".zv-kotomer", 0.5, 1);
+      const kc = [kx0, ky0 - 8];
+      const a60 = (60.3 * Math.PI) / 180;
+      const zarek = Array.from({ length: 21 }, (_, i) => [kc[0] + 5 * i * Math.cos(a60) + (i % 2), kc[1] - 5 * i * Math.sin(a60)]);
+      await poteza(p, zarek);
+      assert.equal(await poteze(p), 2);
+      assert.ok(ks > 0);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/17-sestilo-kotomer.png` });
+
+      const s = await streznik(p, a.sid, zid);
+      const tocke = (t) => {
+        const o = [];
+        for (let k = 0, x = 0, y = 0; k < t.length; k += 3) o.push([(x += t[k]) / 4, (y += t[k + 1]) / 4]);
+        return o;
+      };
+      const [pl, pz] = s.strani[0].vsebina.poteze;
+      assert.equal(pl.r, 1);
+      const L = tocke(pl.t);
+      assert.ok(L.length > 30 && L.every(([x, y]) => Math.abs(Math.hypot(x - sx, y - sy) - 160) < 0.6), "lok na razponu 4 cm");
+      const [A0, B0] = tocke(pz.t);
+      const kot = (Math.atan2(A0[1] - B0[1], B0[0] - A0[0]) * 180) / Math.PI;
+      assert.ok(Math.abs(kot - 60) < 0.5, `poltrak pod 60°: ${kot}`);
+      // izklop
+      await p.locator("[data-sestilo]").click();
+      await p.locator("[data-kotomer]").click();
+      assert.equal(await p.locator(".zv-sestilo").isVisible(), false);
+      assert.equal(await p.locator(".zv-kotomer").isVisible(), false);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("šestilo in kotomer na telefonu s prstom: krak iz središča kotomera, majhen šestilo se premakne iz središča", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Prst");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const vSvet = (sel, ox = 0.5, oy = 0.5) =>
+        p.evaluate(
+          ([sel, ox, oy]) => {
+            const oder = document.querySelector(".zv-oder");
+            const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+            const r = oder.getBoundingClientRect(), e = document.querySelector(sel).getBoundingClientRect();
+            return [kx + (e.left + e.width * ox - r.left) / ks, ky + (e.top + e.height * oy - r.top) / ks, ks];
+          },
+          [sel, ox, oy],
+        );
+      // pripomočki so na telefonu pod enim gumbom; izbira zapre okence, fokus ostane na gumbu okenca
+      await p.locator("[data-prip]").click();
+      await p.locator("[data-kotomer]").click();
+      assert.equal(await p.locator("[data-prip]").getAttribute("aria-expanded"), "false");
+      assert.equal(await p.locator("[data-prip]").getAttribute("aria-pressed"), null);
+      await p.locator(".zv-kotomer").waitFor({ state: "visible" });
+      const [kx0, ky0] = await vSvet(".zv-kotomer", 0.5, 1);
+      const kc = [kx0, ky0 - 8];
+      const pred = await vSvet(".zv-kotomer");
+      const a120 = (120 * Math.PI) / 180;
+      await poteza(p, Array.from({ length: 21 }, (_, i) => [kc[0] + 5 * i * Math.cos(a120), kc[1] - 5 * i * Math.sin(a120)]), { tip: "touch", id: 21 });
+      assert.equal(await poteze(p), 1, "prst iz središča nariše krak");
+      assert.deepEqual(await vSvet(".zv-kotomer"), pred, "kotomer se ne premakne");
+      await p.locator("[data-prip]").click();
+      await p.locator("[data-kotomer]").click();
+
+      await p.locator("[data-prip]").click();
+      await p.locator("[data-sestilo]").click();
+      await p.locator(".zv-sestilo").waitFor({ state: "visible" });
+      let [sx, sy] = await vSvet(".zv-sestilo");
+      // ročaj k središču: razpon 0,2 cm (najmanj)
+      await poteza(p, crta([sx + 120, sy], [sx + 8, sy], 12), { tip: "touch", id: 22 });
+      assert.equal((await p.locator(".zv-s-razpon").innerText()).trim(), "0,2 cm");
+      [sx, sy] = await vSvet(".zv-sestilo");
+      // prst na središču premakne šestilo (razpon ostane)
+      await poteza(p, crta([sx, sy], [sx + 60, sy + 100], 12), { tip: "touch", id: 23 });
+      const [nx, ny] = await vSvet(".zv-sestilo");
+      assert.ok(Math.hypot(nx - sx - 60, ny - sy - 100) < 12, `šestilo premaknjen: ${nx - sx}, ${ny - sy}`);
+      assert.equal((await p.locator(".zv-s-razpon").innerText()).trim(), "0,2 cm");
+      // Esc zapre okence pripomočkov
+      await p.locator("[data-prip]").click();
+      await p.keyboard.press("Escape");
+      assert.equal(await p.locator("[data-prip]").getAttribute("aria-expanded"), "false");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

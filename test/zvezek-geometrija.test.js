@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK } from "../public/zvezek/poteza.js";
-import { KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
+import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
 // Ročna poteza od a do b s tresljaji (deterministično).
@@ -162,4 +162,47 @@ test("razdeli: poteza z več kot 4000 točkami postane zaporedne poteze, ki jih 
   assert.ok(cistaVsebina({ v: 1, poteze: deli.map(vZapis), predmeti: [] }).json);
   assert.ok(cistaVsebina({ v: 1, poteze: [vZapis(s)], predmeti: [] }).napaka, "cela poteza bi bila zavrnjena");
   assert.deepEqual(razdeli({ ...s, pts: s.pts.slice(0, 50) }).length, 1);
+});
+
+test("šestilo (ideja 11): poteza ob krogu postane lok na razponu v smeri pisala; razpon na cel milimeter", () => {
+  const s = { x: 300, y: 300, r: 120 };
+  assert.equal(SESTILO.r, 30 * MM, "privzeto 3 cm");
+  assert.equal(MM, 4);
+  assert.equal(pripniRazpon(121.7), 120);
+  assert.equal(pripniRazpon(1), 8, "najmanj 2 mm");
+  assert.deepEqual(rocajSestila(s), [420, 300]);
+  // začne dlje od kroga: ni lok
+  assert.equal(obSestilu([[300, 300], [350, 300]], s), null);
+  // četrt kroga v smeri urinega kazalca na zaslonu (od 0 do 90°), pisalo malo niha
+  const pot = Array.from({ length: 30 }, (_, i) => {
+    const t = (i / 29) * (Math.PI / 2);
+    const q = 120 + 6 * Math.sin(i);
+    return [300 + q * Math.cos(t), 300 + q * Math.sin(t)];
+  });
+  const lok = obSestilu(pot, s);
+  assert.ok(lok.every(([x, y]) => Math.abs(Math.hypot(x - 300, y - 300) - 120) < 1e-9), "vse točke na razponu");
+  assert.ok(Math.abs(lok[0][0] - 420) < 1e-9 && Math.abs(lok[lok.length - 1][1] - 420) < 1e-6, "od 0° do 90°");
+  // nazaj in čez cel krog: največ cel krog
+  const vec = Array.from({ length: 200 }, (_, i) => [300 + 120 * Math.cos(-i / 20), 300 + 120 * Math.sin(-i / 20)]);
+  const cel = obSestilu(vec, s);
+  assert.ok(Math.hypot(cel[0][0] - cel[cel.length - 1][0], cel[0][1] - cel[cel.length - 1][1]) < 1e-6, "cel krog, sklenjen");
+});
+
+test("kotomer (ideja 11): stopinje od osnovnice, poteza iz središča je poltrak pod celo stopinjo; zasukan kotomer", () => {
+  const k = { x: 400, y: 500, kot: 0 };
+  assert.equal(KOTOMER.r, 160);
+  assert.ok(Math.abs(kotKotomera([500, 500], k)) < 1e-9);
+  assert.ok(Math.abs(kotKotomera([400, 400], k) - 90) < 1e-9, "navzgor je 90°");
+  assert.ok(naKotomeru([400, 400], k) && !naKotomeru([400, 600], k) && !naKotomeru([400, 300], k));
+  // poteza pod približno 37,4° postane poltrak pod 37°
+  const a = (37.4 * Math.PI) / 180;
+  const o = obKotomeru([[401, 499], [400 + 50 * Math.cos(a), 500 - 50 * Math.sin(a)], [400 + 100 * Math.cos(a), 500 - 100 * Math.sin(a)]], k);
+  assert.equal(o.stopinje, 37);
+  const [, B] = o.pts;
+  assert.ok(Math.abs(Math.atan2(500 - B[1], B[0] - 400) - (37 * Math.PI) / 180) < 1e-9 && Math.abs(Math.hypot(B[0] - 400, B[1] - 500) - 100) < 1e-6);
+  assert.equal(obKotomeru([[450, 450], [500, 400]], k), null, "ne začne pri središču");
+  // kotomer, zasukan za 90° (osnovnica navzdol po zaslonu): 0° gleda navzdol
+  const z = { x: 400, y: 500, kot: Math.PI / 2 };
+  assert.ok(Math.abs(kotKotomera([400, 600], z)) < 1e-9);
+  assert.ok(Math.abs(kotKotomera([500, 500], z) - 90) < 1e-9);
 });
