@@ -144,7 +144,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 18.34 UTC
+**Posodobljeno:** 3. 12. 2026, 18.37 UTC
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
@@ -154,6 +154,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 - `server/curriculum.js` (`uniTopicIds`: indeks namesto pregleda vseh tem ob vsakem klicu; enaki izidi), `test/university.test.js` (nov test na koncu).
 - `scripts/razdeli-teste.mjs` (ocena trajanja novih testnih datotek), `test/razdeli-teste.test.js`, `test/trajanja.json` (osvežitev meritev; deli testov v CI so zdaj neenaki: 128–301 s).
+- `scripts/revizija-stanje.mjs` (nova funkcija `odprte` in način `--odprte [niz]`; obstoječi načini nespremenjeni), `test/revizija-stanje.test.js` (nov test na koncu). Uporaba: `node scripts/revizija-stanje.mjs --odprte "seja kalkulatorja"` izpiše samo odprte vrstice registra s tem nizom, eno vrstico na ugotovitev (ves register je 134 KB).
 
 ### Najdbe za lastnike
 
