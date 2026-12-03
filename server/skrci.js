@@ -3,6 +3,9 @@
 // in spremenljivk ostanejo (izgubi se le ime funkcijskega izraza, ki ga koda ne uporabi: const f = function g() {}), zato so sporočila o napakah iz brskalnika še berljiva. Prenos prvega odprtja je ~27 %
 // manjši (brotli), vsebina modula se ne spremeni. Samo datoteke aplikacije iz public/ (ne vendor, ne sw.js, ki mu
 // strežnik vstavi različico); licenčni komentarji ostanejo (legalComments: "inline").
+// Slogi CSS (3. 12. 2026): samo komentarji in presledki (minifyWhitespace, brez minifySyntax, ki bi prepisal vrednosti).
+// Datoteke v public/ ostanejo nespremenjene; brskalnik skrčeno razčleni v ista pravila in iste deklaracije kot izvirnik
+// (test/skrci.test.js primerja CSSOM vseh datotek), prenos slogov je ~34 % manjši (brotli).
 // Vklop: na produkciji (jeProdukcija) in v dimnem testu (scripts/preveri-aplikacijo.cjs), izklop EVKLID_SKRCI=0.
 // Neuspeh (napaka razčlenjevanja) ne ustavi ničesar: datoteka gre nespremenjena.
 import fs from "node:fs";
@@ -29,35 +32,34 @@ const vrni = () => {
 };
 export const skrciVrsta = () => ({ tece, caka: caka.length }); // testi
 
-// Oznaka načina krčenja (različica esbuild): del ETag (server/compress.js) in različice datotek (server/app.js), da
-// nova različica esbuild ali vklop/izklop ne pusti brskalniku in service workerju starih skrčenih kopij (304).
+// Oznaka načina krčenja (različica esbuild in kaj krčimo): del ETag (server/compress.js) in različice datotek
+// (server/app.js), da nova različica esbuild, nov način ali vklop/izklop ne pusti brskalniku in service workerju starih
+// skrčenih kopij (304).
 export const skrciOznaka = (() => {
   try {
-    return `esbuild-${JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve("esbuild/package.json"), "utf8")).version}`;
+    return `esbuild-${JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve("esbuild/package.json"), "utf8")).version}+css`;
   } catch {
-    return "esbuild-?";
+    return "esbuild-?+css";
   }
 })();
 
-// Vrne skrčeno vsebino (Buffer) ali null, če datoteke ne krčimo.
+const SKUPNO = { minifyWhitespace: true, legalComments: "inline", charset: "utf8" };
+// Navadni skripti v slogu ES5 (zacetek.js v <head>, sole.js …) ostanejo ES5: brez »catch {}« (ES2019).
+const ZA_JS = { ...SKUPNO, minifySyntax: true, supported: { "optional-catch-binding": false } };
+const ZA_CSS = { ...SKUPNO, loader: "css" };
+
+// Vrne skrčeno vsebino (Buffer) ali null, če datoteke ne krčimo. Ime je iz časa, ko je krčila samo JS; zdaj tudi CSS.
 export async function skrciJs(buf, file) {
-  if (!file.endsWith(".js") || IZPUSTI.test(file)) return null;
+  const css = file.endsWith(".css");
+  if ((!css && !file.endsWith(".js")) || IZPUSTI.test(file)) return null;
   await vzemi();
   try {
     esbuild ||= await import("esbuild");
-    const { code } = await esbuild.transform(buf.toString("utf8"), {
-      minifyWhitespace: true,
-      minifySyntax: true,
-      legalComments: "inline",
-      charset: "utf8",
-      sourcefile: file,
-      // Navadni skripti v slogu ES5 (zacetek.js v <head>, sole.js …) ostanejo ES5: brez »catch {}« (ES2019).
-      supported: { "optional-catch-binding": false },
-    });
+    const { code } = await esbuild.transform(buf.toString("utf8"), { ...(css ? ZA_CSS : ZA_JS), sourcefile: file });
     return Buffer.from(code);
   } catch (e) {
     // Datoteka gre nespremenjena (server/compress.js); enkrat v dnevnik, da izpad krčenja (manjka esbuild) ni tih.
-    if (!opozorjeno) console.warn(`[evklid] krčenje JS ni uspelo (${file}), datoteke gredo nespremenjene: ${e?.message || e}`);
+    if (!opozorjeno) console.warn(`[evklid] krčenje ${css ? "CSS" : "JS"} ni uspelo (${file}), datoteke gredo nespremenjene: ${e?.message || e}`);
     opozorjeno = true;
     throw e;
   } finally {
