@@ -20,7 +20,7 @@ import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -43,6 +43,8 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...o, v: z1(p.v) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
+  // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
+  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   return stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120) ? { ...o, w: z1(p.w), h: z1(p.h) } : null;
 }
 
@@ -101,6 +103,29 @@ export async function preberi(studentId, image, { comma = true } = {}) {
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
   return { text: typeof data?.text === "string" && data.text.trim() ? data.text.trim().slice(0, MAX_VNOS) : null, message: data?.message || null };
+}
+
+// Namig v robu (ideja 3): strežnik vrne { namig } ali { namig: null, code } (server/zvezek.js POST …/zvezek/namig).
+export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
+  let res;
+  try {
+    res = await fetch(`/api/students/${studentId}/zvezek/namig`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image, jezik }) });
+  } catch {
+    throw new NapakaBranja("", { mreza: true });
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
+  const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
+  return { namig: namig || null, code: data?.code || null };
+}
+// Namig na strani: besedilo v pisavi roke, v vrsticah širine p.w.
+// vrstica: razmik črt predloge (karo, črte), da besedilo sedi v vrsticah kot pisano; 0 = prazna stran.
+export function izrisiNamig(el, p, { vrstica = 0 } = {}) {
+  naloziPisavoRoke();
+  el.style.fontSize = `${p.v || 18}px`;
+  el.style.lineHeight = vrstica ? `${vrstica}px` : "1.25";
+  el.style.width = `${p.w}px`;
+  el.textContent = p.vnos;
 }
 
 // --- računanje (javne funkcije kalkulatorja) ---

@@ -14,6 +14,7 @@
 //   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za? }          → 201 { stran } (za = id strani, za katero)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
+//   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
@@ -24,6 +25,8 @@
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
 //     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
 //     { vrsta: "graf",  id, x, y, w, h, vnos, c } graf v okvirju (levi zgornji kot, širina, višina)
+//     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
+//     { vrsta: "namig", id, x, y, v, w, vnos, c } Evklidov namig v robu (vnos = besedilo namiga, w = širina vrstic)
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
 //     k = 1 koti v radianih (brez k stopinje).
 //   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
@@ -31,6 +34,8 @@
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
+import { namigZvezka, OCR_MODEL } from "./claude.js";
+import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
@@ -69,7 +74,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
@@ -87,6 +92,8 @@ export function cistPredmet(p) {
     const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);
     return pred && stevilo(p.v, 8, 120) ? { ...osnova, pred: p.pred, v: z1(p.v) } : null;
   }
+  // namig: besedilo v vrsticah širine w
+  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
   return stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H) ? { ...osnova, w: z1(p.w), h: z1(p.h) } : null;
 }
 
@@ -131,7 +138,9 @@ const cistNaslov = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim()
 // Id iz telesa zahteve: celo število ali niz števk; drugo je neveljavno (NaN).
 const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "string" && /^\d{1,15}$/.test(v) ? Number(v) : NaN);
 
-export function mountZvezek(app, store, { loadStudent }) {
+// Namig v robu (ideja 3): največ NAMIG_MAX namigov v minuti na profil (odjemalec ga sproži le z gumbom).
+const NAMIG_MAX = 6;
+export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka }) {
   const db = store.db;
   db.exec(`
     -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
@@ -216,6 +225,40 @@ export function mountZvezek(app, store, { loadStudent }) {
     if (!st) return void res.status(404).json({ error: "Stran ne obstaja." });
     return { ...o, st };
   };
+
+  // Namig v robu (ideja 3, j 3. 12. 2026, kartica »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig
+  // (Haiku, claude.js namigZvezka), skozi isto mejo porabe AI kot branje pisave. code: "mock" (AI ni na voljo),
+  // "neberljivo" (zapisa ni mogel prebrati) ali brez (namig).
+  const namigi = new Map();
+  r.post("/namig", async (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    if (!usage) return res.status(503).json({ error: "Namig trenutno ni na voljo.", code: "mock" });
+    const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(req.body?.image || ""));
+    if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
+    const blocked = usage.blockInfo(s.id);
+    if (blocked) return res.status(429).json(blocked);
+    const zdaj = Date.now();
+    for (const [k, ts] of namigi) if (zdaj - ts[ts.length - 1] >= 60_000) namigi.delete(k);
+    const nedavni = (namigi.get(s.id) || []).filter((x) => zdaj - x < 60_000);
+    if (nedavni.length >= NAMIG_MAX) return res.status(429).json({ error: "Preveč namigov v kratkem času. Počakaj minuto.", code: "prevec" });
+    nedavni.push(zdaj);
+    namigi.set(s.id, nedavni);
+    const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, 300, 1, 2000));
+    if (!hold) return res.status(429).json(usage.guardBlock(s.id));
+    try {
+      const jezik = /^[a-z]{2}$/.test(String(req.body?.jezik || "")) ? req.body.jezik : "sl";
+      const out = await namigFn({ imageBase64: m[2], mediaType: m[1], jezik });
+      if (out.mock) return res.json({ namig: null, code: "mock" });
+      if (out.usage) usage.log(s.id, out.model, out.usage, "zvezek-namig");
+      res.json(out.text ? { namig: out.text } : { namig: null, code: "neberljivo" });
+    } catch (err) {
+      console.error("[evklid] namig v zvezku:", err?.message || err);
+      res.status(502).json({ error: "Namig trenutno ni na voljo.", code: "mock" });
+    } finally {
+      hold.release();
+    }
+  });
 
   r.get("/", (req, res) => {
     const s = profil(req, res);

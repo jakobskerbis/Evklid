@@ -584,6 +584,46 @@ export async function readHandwriting({ imageBase64, mediaType = "image/png", an
 
 // Okno »Piši« znanstvenega kalkulatorja (public/graph/pisi.js): ročno napisan izraz → ena vrstica v zapisu
 // kalkulatorja (j, 27. 11.). Samo prepis, brez računanja; kalkulator izraz izriše in izračuna sam.
+// Zvezek, »Namig v robu« (ideja 3, j 3. 12. 2026): en kratek namig za naslednji korak iz obkroženega zapisa, ne rešitev.
+// Haiku (OCR_MODEL), brez razmišljanja; odgovor v jeziku vmesnika. Vrne { text | null, usage, model }.
+const JEZIKI_NAMIGA = { sl: "slovenščini", en: "English", de: "Deutsch", hr: "hrvatskom", it: "italiano", hu: "magyarul" };
+export const MAX_NAMIG = 160;
+export async function namigZvezka({ imageBase64, mediaType = "image/png", jezik = "sl" }) {
+  if (isMockMode()) return { text: null, mock: true, usage: null, model: OCR_MODEL };
+  const v = JEZIKI_NAMIGA[jezik] || JEZIKI_NAMIGA.sl;
+  const final = await getClient().messages.create({
+    model: OCR_MODEL,
+    max_tokens: 300,
+    ...quickParams(OCR_MODEL),
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
+          {
+            type: "text",
+            text:
+              "Na sliki je ročni zapis učenca v zvezku: naloga in/ali njegovo reševanje (matematika, fizika ali kemija). Učenec se je zataknil in prosi za namig.\n" +
+              "Napiši EN kratek namig za NASLEDNJI korak, kot bi ga učitelj s svinčnikom pripisal na rob: največ 15 besed, en stavek.\n" +
+              "Ne povej rešitve, končnega rezultata ali vmesnega rezultata in ne izračunaj koraka namesto učenca. Namesto tega pokaži smer " +
+              "(katero pravilo, katero operacijo na obeh straneh, kaj izpostaviti, na kaj paziti).\n" +
+              "Če je v zadnji vrstici napaka, namig pove, kje jo poiskati (ne kako se glasi popravek).\n" +
+              "Če je naloga že rešena, namig predlaga preizkus. Če zapisa ni mogoče prebrati ali ni naloga, odgovori <namig>?</namig>.\n" +
+              `Piši v jeziku: ${v}. Formule piši preprosto z navadnimi znaki (x^2, sqrt(x), a/b), brez LaTeXa.\n` +
+              "Odgovori samo z eno vrstico: <namig>besedilo</namig>.",
+          },
+        ],
+      },
+    ],
+  });
+  const raw = final.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const m = raw.match(/<namig>([\s\S]*?)<\/namig>/);
+  let text = (m ? m[1] : "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  if (text.length > MAX_NAMIG) text = text.slice(0, MAX_NAMIG - 1).replace(/\s+\S*$/, "") + "…";
+  if (!text || text === "?") text = null;
+  return { text, usage: final.usage, model: final.model || OCR_MODEL };
+}
+
 export async function readCalcInk({ imageBase64, mediaType = "image/png", comma = true }) {
   if (isMockMode()) return { text: null, mock: true, usage: null, model: OCR_MODEL };
   const final = await getClient().messages.create({

@@ -13,14 +13,14 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa } from "./poteza.js";
+import { izZapisa, STRAN_H } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
-import { KARO } from "./oblike.js";
+import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -223,6 +223,9 @@ async function odpriZvezek(zid) {
       izrisiKorak(el, p, { t })
         .then((s) => el.setAttribute("aria-label", `${p.pred} → ${p.vnos}: ${s ? t(`zv.step.${s}`) : t("zv.step.unknown")}`))
         .catch(() => (el.dataset.ok = "0"));
+    } else if (p.vrsta === "namig") {
+      const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
+      izrisiNamig(el, p, { vrstica: predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0 });
     } else if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
@@ -282,6 +285,7 @@ async function odpriZvezek(zid) {
         },
       );
     if (namen === "korak") return preveriKorak(iz, stran, beri);
+    if (namen === "namig") return dajNamig(iz, stran, sid);
     const image = slikaIzbora(iz.poteze);
     if (!image) return;
     const berem = beri(image);
@@ -374,6 +378,54 @@ async function odpriZvezek(zid) {
     else if (izpuscene) D.toast(t("zv.step.noRoom"));
     orodja.nastaviOrodje("pero");
   }
+  // »Namig v robu« (ideja 3, kartica j »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig (strežnik,
+  // Haiku), Evklid ga z zeleno pripiše desno od zapisa (rob) ali pod njim. Ni rešitev, le smer naslednjega koraka.
+  async function dajNamig(iz, stran, sid) {
+    const image = slikaIzbora(iz.poteze.filter((s) => s.o === "pero"));
+    if (!image) return;
+    D.toast(t("zv.hint.wait"));
+    let r;
+    try {
+      // jezik, v katerem vmesnik res teče (sr → hr, fr → en), kot nizi Zvezka
+      r = await zahtevajNamig(sid, image, { jezik: uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl" });
+    } catch (e) {
+      return D.toast(e?.mreza ? t("off.noConnection") : e?.code === "prevec" ? t("zv.hint.tooMany") : currentLang() === "sl" && e?.message ? e.message : t("zv.hint.off"));
+    }
+    if (!r.namig) return D.toast(t(r.code === "mock" ? "zv.hint.off" : "zv.hint.none"));
+    const i = strani.indexOf(stran);
+    if (i < 0 || stran.predmeti.length >= MAX_PREDMETOV) return;
+    pogon.dodajPredmet(i, { vrsta: "namig", id: noviId(), vnos: r.namig, c: comma ? 1 : 0, ...mestoNamiga(iz.okvir, stran, r.namig) });
+  }
+  // Kam gre namig: desno od zapisa, ko je tam vsaj 160 točk prostora (učiteljev rob), sicer pod zapisom (ali nad njim);
+  // v vrsticah predloge, v delu strani, kjer je zapis.
+  function mestoNamiga(ok, stran, besedilo) {
+    const st = stolpec(ok, stran.predloga);
+    const korak = stran.predloga === "karo" ? KARO : stran.predloga === "crte" ? CRTE : 0;
+    const v = stran.predloga === "karo" ? Math.round(KARO * 0.9) : stran.predloga === "crte" ? Math.round(0.7 * CRTE) : 18;
+    const lh = korak || Math.round(v * 1.25);
+    const naMrezo = (x) => (stran.predloga === "karo" ? Math.ceil(x / KARO) * KARO : x);
+    const xd = naMrezo(ok.x1 + 12);
+    const desno = st.x1 - 12 - xd;
+    // pisava roke ≈ 0,5 velikosti na znak
+    const visina = (w) => Math.ceil((besedilo.length * 0.5 * v) / Math.max(40, w - v)) * lh + 4;
+    let x, y, w;
+    if (desno >= 160) {
+      w = Math.min(desno, 300);
+      x = xd;
+      y = ok.y0;
+    } else {
+      w = Math.min(st.x1 - st.x0 - 24, 340);
+      ({ x, y } = mestoGrafa(ok, { w, h: visina(w), W: st.x1, x0: st.x0 }));
+      x = Math.max(naMrezo(x), naMrezo(st.x0 + 12));
+    }
+    // vrh na črti predloge, ves namig na strani
+    if (korak) y = Math.round(y / korak) * korak;
+    // ves namig na strani; ob dnu strani vrh na zadnji črti predloge, ki še gre
+    const dno = STRAN_H - visina(w);
+    if (y > dno) y = korak ? Math.floor(dno / korak) * korak : dno;
+    y = Math.max(0, y);
+    return { x, y, v, w };
+  }
   // Kam gre ocena koraka: desno od vrstice (ok) v njenem delu strani, kot rezultat računa; pod vrstico samo pri zadnji
   // vrstici (pod vmesno je naslednja vrstica izpeljave). Vmesna vrstica brez prostora desno: null (ocena se ne zapiše,
   // da ne pokrije zapisa).
@@ -409,7 +461,7 @@ async function odpriZvezek(zid) {
   }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
-    if (!plosca) return;
+    if (!plosca || p.vrsta === "namig") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
       if (dejanje === "odstrani") return pogon.odstraniPredmet(p);

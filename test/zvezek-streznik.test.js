@@ -14,7 +14,7 @@ const A = "jaz@primer.si";
 const B = "drugi@primer.si";
 const C = "zunanji@primer.si";
 
-async function withServer(env, fn) {
+async function withServer(env, fn, opts = {}) {
   const prej = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
   const nastavi = (e) => {
     for (const [k, v] of Object.entries(e)) if (v === undefined) delete process.env[k];
@@ -22,7 +22,7 @@ async function withServer(env, fn) {
   };
   nastavi(env);
   const store = openDb(":memory:");
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet });
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, ...opts });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const client = () => {
@@ -250,4 +250,43 @@ test("šifrirano v bazi, tuj račun ne vidi, izbris profila in izvoz zajameta zv
     if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
     else process.env.EVKLID_DATA_KEY = prej;
   }
+});
+
+test("namig v robu: Haiku skozi mejo porabe, omejitev na minuto, le odprt Zvezek", async () => {
+  const klici = [];
+  const zvezekNamigFn = async ({ imageBase64, mediaType, jezik }) => {
+    klici.push({ dolzina: imageBase64.length, mediaType, jezik });
+    return klici.length === 2 ? { text: null, usage: null, model: "ponaredek" } : { text: "Na obeh straneh odštej 3.", usage: { input_tokens: 1500, output_tokens: 30 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek/namig`;
+      const slika = "data:image/png;base64,iVBORw0KGgo=";
+      assert.equal((await a.c(pot, { method: "POST", body: { image: "ni slika" } })).status, 400);
+      // prava slika izbora (do 1000 točk) je večja od splošne meje 100 KB
+      let r = await a.c(pot, { method: "POST", body: { image: `data:image/png;base64,${"A".repeat(400_000)}`, jezik: "en" } });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      klici.length = 0;
+      store.db.prepare("DELETE FROM usage").run();
+      r = await a.c(pot, { method: "POST", body: { image: slika, jezik: "de" } });
+      assert.equal(r.status, 200);
+      assert.deepEqual(r.body, { namig: "Na obeh straneh odštej 3." });
+      assert.equal(klici[0].jezik, "de");
+      const poraba = store.db.prepare("SELECT kind, model FROM usage WHERE kind = 'zvezek-namig'").all();
+      assert.equal(poraba.length, 1, "strošek namiga je zapisan");
+      r = await a.c(pot, { method: "POST", body: { image: slika, jezik: "<x>" } });
+      assert.deepEqual(r.body, { namig: null, code: "neberljivo" });
+      assert.equal(klici[1].jezik, "sl", "neznan jezik → slovenščina");
+      for (let k = 0; k < 3; k++) assert.equal((await a.c(pot, { method: "POST", body: { image: slika } })).status, 200);
+      r = await a.c(pot, { method: "POST", body: { image: slika } });
+      assert.equal(r.status, 429);
+      assert.equal(r.body.code, "prevec");
+      // račun brez Zvezka: pot ne obstaja
+      const b = await signup(B);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/namig`, { method: "POST", body: { image: slika } })).status, 404);
+    },
+    { zvezekNamigFn },
+  );
 });

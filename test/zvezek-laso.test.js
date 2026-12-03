@@ -2,7 +2,7 @@
 // z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri } from "../public/zvezek/laso.js";
+import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti, vrsticeIzbora } from "../public/zvezek/laso.js";
 import { izracunaj, presodiKorak, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
@@ -180,11 +180,15 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   // korak (»Preveri korak«): vnos je vrstica »potem«, pred vrstica »prej«
   const korak = { vrsta: "korak", id: "pabc3", x: 400, y: 200, v: 24, vnos: "x=2", pred: "2x=4", c: 1 };
   assert.deepEqual(cistPredmet(korak), korak);
-  for (const p of [racun, graf, korak]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // namig (»Namig v robu«): besedilo namiga v vrsticah širine w
+  const namig = { vrsta: "namig", id: "pabc4", x: 420, y: 180, v: 18, w: 300, vnos: "Na obeh straneh odštej 3.", c: 1 };
+  assert.deepEqual(cistPredmet(namig), namig);
+  for (const p of [racun, graf, korak, namig]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
     { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
     { ...korak, pred: "" }, { ...korak, pred: undefined }, { ...korak, pred: "x".repeat(201) }, { ...korak, pred: "a\nb" },
+    { ...namig, w: undefined }, { ...namig, w: 10 }, { ...namig, v: 500 }, { ...namig, vnos: "a\u0007b" },
   ];
   for (const p of slabi) {
     assert.equal(cistPredmet(p), null, JSON.stringify(p));
@@ -196,7 +200,7 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [], pr: 1 }).poznaPredmete, true);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
-  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak"]);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak", "namig"]);
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
 });
 
@@ -389,4 +393,44 @@ test("delitev strani: Evklid piše v stolpec zapisa, velikost po eni vrstici", (
   const crta = (y, x = 100) => ({ o: "pero", pts: [[x, y], [x + 40, y + 24]] });
   assert.equal(visinaVrstice([crta(100), crta(102, 160), crta(140)]), 26);
   assert.equal(visinaVrstice([crta(100)]), 24);
+});
+
+test("laso zajame dvignjen eksponent nad vrstico (x² − 3x + 9 = 0), vrstice višje ne", () => {
+  const p = (x0, y0, x1, y1) => ({ o: "pero", pts: [[x0, y0], [x1, y1], [x0, y1]] });
+  // vrstica višje: 2x − 7y = 4 (y s spodnjim lokom)
+  const zgoraj = [p(100, 100, 118, 130), p(122, 108, 140, 130), p(150, 112, 170, 150), p(180, 110, 200, 130)];
+  // izbrana vrstica: x, −, 3, x, +, 9, =, 0; eksponent 2 nad x, laso ga ni zajel
+  const x = p(100, 192, 118, 212);
+  const dva = p(121, 172, 132, 189);
+  const ostalo = [p(136, 200, 146, 202), p(150, 188, 164, 212), p(168, 194, 184, 212), p(190, 196, 202, 208), p(206, 188, 220, 214), p(226, 198, 238, 204), p(242, 188, 260, 214)];
+  const poteze = [...zgoraj, x, dva, ...ostalo];
+  const k = (s) => poteze.indexOf(s);
+  const izbor = [x, ...ostalo].map(k);
+  assert.deepEqual(zEksponenti(poteze, izbor), [...izbor, k(dva)].sort((a, b) => a - b));
+  // ko je eksponent že izbran, se nič ne spremeni; prazen izbor ostane prazen
+  assert.deepEqual(zEksponenti(poteze, [...izbor, k(dva)].sort((a, b) => a - b)), [...izbor, k(dva)].sort((a, b) => a - b));
+  assert.deepEqual(zEksponenti(poteze, []), []);
+  // velik znak nad vrstico (cela beseda ali ulomek) ni eksponent
+  const velik = p(120, 150, 180, 190);
+  assert.ok(!zEksponenti([...poteze, velik], izbor).includes(poteze.length));
+  // eksponent ostane v isti vrstici (Preveri korak ga ne loči v svojo vrstico)
+  assert.equal(vrsticeIzbora(zEksponenti(poteze, izbor).map((k) => poteze[k])).length, 1);
+});
+
+test("eksponent ob izboru: vrstica višje na črtah ostane zunaj; x¹⁰ cel; pod visoko črko f", () => {
+  const p = (x0, y0, x1, y1) => ({ o: "pero", pts: [[x0, y0], [x1, y1], [x0, y1]] });
+  // črte (30 točk): vrstica višje sega do 1 točke pod črto, med vrsticama ≈ 7 točk
+  const zgoraj = [p(100, 136, 114, 151), p(118, 136, 132, 151), p(136, 146, 139, 156), p(142, 136, 156, 151)]; // »xx,x«
+  const spodaj = [p(100, 158, 114, 180), p(118, 158, 132, 180), p(136, 158, 150, 180)];
+  const poteze = [...zgoraj, ...spodaj];
+  const izbor = spodaj.map((s) => poteze.indexOf(s));
+  assert.deepEqual(zEksponenti(poteze, izbor), izbor, "vrstica višje in vejica nista eksponent");
+  // 2^10 na koncu vrstice: obe števki eksponenta
+  const dva = p(100, 200, 114, 224);
+  const ena = p(116, 188, 120, 202), nic = p(123, 188, 131, 202);
+  const q = [dva, ena, nic];
+  assert.deepEqual(zEksponenti(q, [0]), [0, 1, 2]);
+  // f(x) = x²: f je višja od eksponenta, kvadrat nad x se vseeno zajame
+  const ff = p(100, 180, 112, 230), x = p(150, 205, 164, 225), kv = p(166, 192, 174, 204);
+  assert.deepEqual(zEksponenti([ff, x, kv], [0, 1]), [0, 1, 2]);
 });
