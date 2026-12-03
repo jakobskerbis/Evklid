@@ -63,6 +63,14 @@ test("Grafični: »Pokaži na grafu« in graf naloge se ne podvajata, ob odhodu 
     assert.deepEqual(await texts(), enkrat, `${engine}: isti izračun se ne podvoji`);
     assert.equal(enkrat[0], "y=x^3", engine);
     assert.ok(enkrat.length >= 3, `${engine}: ${enkrat}`);
+    // isti zapis z drugim Ans je drug izračun (pregled): nariše se nov graf, ne ostane le star
+    await plan("Ans·x=4", 2);
+    assert.ok((await texts()).includes("y=2x"), engine);
+    await plan("Ans·x=4", 5);
+    await plan("Ans·x=4", 5);
+    const ans = await texts();
+    assert.equal(ans.filter((x) => x === "y=5x").length, 1, `${engine}: Ans 5 ${ans}`);
+    assert.equal(ans.filter((x) => x === "y=2x").length, 1, `${engine}: Ans 2 ${ans}`);
     // drug izračun doda svoje vrstice, ne podvoji enakih (y = x² je že na grafu iz x² < 4)
     await plan("x²=4");
     const drugi = await texts();
@@ -77,6 +85,7 @@ test("Grafični: »Pokaži na grafu« in graf naloge se ne podvajata, ob odhodu 
     // odhod iz kalkulatorja: vrstice izračunov se izbrišejo, ostaneta učenčeva in spremenjena; razveljavi jih vrne
     assert.equal(await page.evaluate(() => window.graph.pospravi()), true, engine);
     assert.deepEqual(await texts(), ["y=x^3", "y=x^2+1"], `${engine}: po odhodu`);
+    assert.deepEqual(await page.evaluate(() => window.graph.state.view), { xmin: -10, xmax: 10, ymin: -7, ymax: 7 }, `${engine}: brez povečave na izbrisan izračun`);
     assert.equal(await page.evaluate(() => window.graph.pospravi()), false, `${engine}: nič več za pospraviti`);
     // graf naloge (show) in ponovno nalaganje (zaprta aplikacija): vrstice naloge se ne vrnejo
     await page.evaluate(() => window.graph.show(["y = 2x", "y = 4"]));

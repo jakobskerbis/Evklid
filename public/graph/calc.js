@@ -172,7 +172,16 @@ export function createCalculator(root, opts) {
 
   // ---------- zgodovina (razveljavi) ----------
 
+  // vrstice iz izračuna ali naloge (auto) ob dodajanju; spremenjena vrstica (besedilo, orodja, barva, skrita …) postane
+  // učenčeva in ob odhodu ostane (j 3. 12. 2026)
+  const autoSnap = new Map();
+  const autoFp = (it) => JSON.stringify({ ...it, auto: undefined });
+  const markAuto = () => {
+    autoSnap.clear();
+    for (const it of state.items) if (it.auto) autoSnap.set(it.id, autoFp(it));
+  };
   function commit(immediate = true) {
+    for (const it of state.items) if (it.auto && autoSnap.has(it.id) && autoFp(it) !== autoSnap.get(it.id)) delete it.auto;
     clearTimeout(snapTimer);
     const go = () => {
       const now = JSON.stringify({ ...state, view: undefined });
@@ -1503,6 +1512,8 @@ export function createCalculator(root, opts) {
       e.preventDefault();
       const title = e.target.title.value.trim() || defaultTitle();
       state.title = title;
+      // shranjen graf je učenčev: vrstice iz izračuna ali naloge (auto) ostanejo tudi ob odhodu
+      for (const it of state.items) delete it.auto;
       try {
         const body = { title, data: { ...state }, thumb: await thumb() };
         // že shranjen graf posodobimo; če ga medtem ni več, ga shranimo znova
@@ -1547,7 +1558,7 @@ export function createCalculator(root, opts) {
         const g = await opts.api(`/api/students/${sid}/graphs/${open.dataset.open}`).catch((err) => (opts.toast?.(err.message), null));
         if (!g) return;
         closePop();
-        loadState({ ...g.data, title: g.title, savedId: g.id });
+        loadState({ ...g.data, items: (g.data?.items || []).map(({ auto, ...it }) => it), title: g.title, savedId: g.id });
         return;
       }
       const del = e.target.closest("[data-del]");
@@ -1801,6 +1812,7 @@ export function createCalculator(root, opts) {
       s.items = exprs.map((text, i) => ({ id: newId(), type: "expr", text, color: i % PALETTE.length, auto: 1 }));
       view.resize();
       loadState(s);
+      markAuto();
       const v = view.fitBounds();
       if (v) {
         state.view = view.squared(v, "y");
@@ -1817,6 +1829,7 @@ export function createCalculator(root, opts) {
       const next = clone(state);
       next.items = next.items.filter((x) => !x.auto);
       if (!next.items.length) next.items = emptyState().items;
+      next.view = emptyState().view; // brez povečave na izbrisano nalogo (kot ob ponovnem nalaganju)
       loadState(next);
       return true;
     },
@@ -1879,17 +1892,21 @@ export function createCalculator(root, opts) {
     async showPlan(req) {
       const { graphPlan } = await import("./v-graf.js");
       view.resize();
-      // isti izračun še enkrat (j 3. 12. 2026: »naj se grafi ne podvajajo«): vrstice so že na grafu, ne dodamo jih znova
-      const key = `${req.text}|${req.env?.angle || ""}`;
-      if (state.items.some((x) => x.auto === key)) return true;
-      const texts = state.items.filter((x) => x.type === "expr").map((x) => String(x.text || ""));
+      // isti izračun še enkrat (j 3. 12. 2026: »naj se grafi ne podvajajo«): ključ so vrstice izračuna z vstavljenimi
+      // spremenljivkami in Ans (brez učenčevih vrstic, da je ime funkcije vedno enako); prejšnje vrstice istega izračuna
+      // se zamenjajo, ne podvojijo
+      const opt = { deg: !!state.settings.deg, W: view.W, H: view.H, simple: !!req.simple };
+      const own = state.items.filter((x) => x.type === "expr" && !x.auto).map((x) => String(x.text || ""));
+      const c0 = graphPlan(req.text, req.env, { ...opt, texts: own });
+      const key = c0 ? JSON.stringify(c0.items.map((x) => [x.type, x.text, x.tools || null])) : null;
+      const texts = state.items.filter((x) => x.type === "expr" && !(key && x.auto === key)).map((x) => String(x.text || ""));
       const p = graphPlan(req.text, req.env, { texts, deg: !!state.settings.deg, W: view.W, H: view.H, simple: !!req.simple });
       if (!p) {
         opts.toast?.(t("gc.fromSci.none"));
         return false;
       }
       const next = clone(state);
-      next.items = next.items.filter((x) => x.type !== "expr" || String(x.text || "").trim() || x.slider);
+      next.items = next.items.filter((x) => !(key && x.auto === key) && (x.type !== "expr" || String(x.text || "").trim() || x.slider));
       const used = next.items.map((x) => x.color);
       const same = (x) => `${String(x.text || "").replace(/\s+/g, "")}|${JSON.stringify(x.tools || {})}`;
       const have = new Set(next.items.filter((x) => x.type === "expr").map(same));
@@ -1903,7 +1920,7 @@ export function createCalculator(root, opts) {
       for (const it of p.items) {
         if (it.type === "expr" && have.has(same(it))) continue; // isti izraz (z istimi orodji) je že na grafu
         // auto: vrstica izračuna; ob odhodu iz kalkulatorja se izbriše (pospravi), spremenjena ostane
-        const row = { id: newId(), color: color(), ...it, auto: key };
+        const row = { id: newId(), color: color(), ...it, auto: key || 1 };
         if (row.label === undefined) delete row.label;
         next.items.push(row);
         added++;
@@ -1922,8 +1939,9 @@ export function createCalculator(root, opts) {
         }
       }
       const note = [noteText(p, req.message), ...changed].filter(Boolean).join(" ");
-      if (note) next.items.splice(next.items.length - added, 0, { id: newId(), type: "note", text: note, auto: key });
+      if (note) next.items.splice(next.items.length - added, 0, { id: newId(), type: "note", text: note, auto: key || 1 });
       loadState(next);
+      markAuto();
       if (p.view) {
         state.view = view.squared(p.view);
         view.view = state.view;
