@@ -1484,18 +1484,38 @@ test("trak (funkcija 3): skrije rešitev, dotik jo pokaže, shrani se, ob odprtj
       await p.locator('[data-orodje="trak"]').click();
       await poteza(p, crta([80, 302], [520, 298], 20), { id: 3 });
       assert.equal(await poteze(p), 2);
+      // prvi trak na napravi: namig, da ga dotik odpre; trak ima svojo širino (pero ostane debelo)
+      await p.locator("#toast", { hasText: SL["zv.tape.hint"] }).waitFor({ timeout: 3000 });
+      assert.equal(await p.locator('[data-debelina="0"]').getAttribute("aria-pressed"), "true", "trak privzeto ožji");
       await p.waitForTimeout(100);
       assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "rešitev skrita: " + (await barva(300, 300)));
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/30-trak.png` });
-      // dotik s pisalom: trak se odpre (rešitev vidna), drugi dotik ga zapre; nova poteza ne nastane
+      // dotik s pisalom: trak se odpre (rešitev vidna); nova poteza ne nastane
       await p.locator('[data-orodje="pero"]').click();
       await poteza(p, [[300, 300], [300.5, 300.5]], { id: 4, pauza: 0 });
       await p.waitForTimeout(100);
       assert.equal(await poteze(p), 2, "dotik ni pika");
       assert.ok(blizu(await barva(300, 300), PERO_BARVE.modra), "odprt: " + (await barva(300, 300)));
-      await poteza(p, [[300, 300], [300.5, 300.5]], { id: 5, pauza: 0 });
+      assert.equal(await p.locator("[data-zv-zivo]").textContent(), SL["zv.tape.shown"]);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/30-trak-odprt.png` });
+      assert.equal(await p.locator('[data-debelina="1"]').getAttribute("aria-pressed"), "true", "pero ostane debelo");
+      // na odprtem traku pero piše (pika pod trakom), trak ostane odprt
+      await poteza(p, [[250, 310], [250.5, 310.5]], { id: 5, pauza: 0 });
+      assert.equal(await poteze(p), 3, "pika na odprtem traku");
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2);
+      // dotik z orodjem »Trak« ga zapre in spet odpre
+      await p.locator('[data-orodje="trak"]').click();
+      await poteza(p, [[300, 300], [300.5, 300.5]], { id: 8, pauza: 0 });
       await p.waitForTimeout(100);
       assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "spet zaprt");
+      assert.equal(await poteze(p), 2, "dotik z orodjem ni trak");
+      // zapis čez zaprt trak ostane pod trakom (trak vedno zgoraj)
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, crta([290, 290], [310, 310], 10), { id: 9 });
+      await p.waitForTimeout(100);
+      assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "nov zapis pod trakom");
+      await p.locator("[data-razveljavi]").click();
       // odpre ga še enkrat; shranjen je kot trak (odprtost se ne shrani)
       await poteza(p, [[300, 300], [300.5, 300.5]], { id: 6, pauza: 0 });
       const s = await streznik(p, a.sid, z.id);
@@ -1508,6 +1528,7 @@ test("trak (funkcija 3): skrije rešitev, dotik jo pokaže, shrani se, ob odprtj
       await vZvezek();
       await p.waitForTimeout(150);
       assert.ok(blizu(await barva(300, 300), TRAK_BARVA), "po odprtju zaprt");
+      assert.equal(await p.locator('[data-orodje="pero"]').getAttribute("aria-pressed"), "true", "orodje trak se ne zapomni");
       // radirka čez konec traku (zunaj rešitve) zbriše le trak
       await p.locator('[data-orodje="radirka"]').click();
       await poteza(p, crta([512, 280], [512, 320], 8), { id: 7 });

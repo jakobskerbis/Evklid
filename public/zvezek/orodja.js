@@ -24,15 +24,17 @@ function preberi() {
     const v = JSON.parse(localStorage.getItem(KLJUC) || "{}");
     return {
       // Laso se ne zapomni: ob odprtju zvezka prva poteza piše.
-      orodje: ["pero", "oznacevalec", "radirka", "trak"].includes(v.orodje) ? v.orodje : "pero",
+      // trak (funkcija 3) se ne zapomni (kot laso): ob odprtju prva poteza piše
+      orodje: ["pero", "oznacevalec", "radirka"].includes(v.orodje) ? v.orodje : "pero",
       barva: UCENCEVE_BARVE.includes(v.barva) ? v.barva : "modra",
       debelina: v.debelina === 1 ? 1 : 0,
+      trakD: v.trakD === 1 ? 1 : 0, // trak ima svojo širino (ožji pokrije eno vrstico)
       // radirka: privzeto cele poteze, srednja (kot prej)
       radirkaDel: v.radirkaDel === true,
       radirkaV: [0, 1, 2].includes(v.radirkaV) ? v.radirkaV : 1,
     };
   } catch {
-    return { orodje: "pero", barva: "modra", debelina: 0, radirkaDel: false, radirkaV: 1 };
+    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1 };
   }
 }
 
@@ -81,10 +83,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   elZ.innerHTML = samoBranje
     ? ""
     : `${gumb("data-razveljavi disabled", icon("undo-2"), t("zv.undo"))}${gumb("data-ponovi disabled", `<span class="zv-zrcali">${icon("undo-2")}</span>`, t("zv.redo"))}`;
+  const deb = () => (st.orodje === "trak" ? st.trakD : st.debelina);
   const osvezi = () => {
     el.querySelectorAll("[data-orodje]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.orodje === st.orodje)));
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
-    el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
+    el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === deb())));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
@@ -107,7 +110,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     const sg = el.querySelector("[data-slog]");
     if (sg) {
       sg.querySelector(".zv-pika").style.background = st.orodje === "oznacevalec" ? OZN_BARVA : st.orodje === "trak" ? TRAK_BARVA : PERO_BARVE[st.barva];
-      sg.querySelector(".zv-crta").className = `zv-crta zv-crta-${st.debelina}`;
+      sg.querySelector(".zv-crta").className = `zv-crta zv-crta-${deb()}`;
       // radirka: gumb kaže velikost radirke (črtkano: le del poteze) in se imenuje »Možnosti radirke«
       const rad = st.orodje === "radirka";
       sg.querySelector(".zv-pika").style.display = sg.querySelector(".zv-crta").style.display = rad ? "none" : "";
@@ -159,7 +162,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     const prej = st.orodje;
     if (b.dataset.orodje) st.orodje = b.dataset.orodje;
     else if (b.dataset.barva) (st.barva = b.dataset.barva), (st.orodje = "pero");
-    else if (b.dataset.debelina) st.debelina = Number(b.dataset.debelina);
+    else if (b.dataset.debelina) st[st.orodje === "trak" ? "trakD" : "debelina"] = Number(b.dataset.debelina);
     else if (b.hasAttribute("data-radirka-del")) st.radirkaDel = !st.radirkaDel;
     else if (b.dataset.radirkaV) {
       st.radirkaV = Number(b.dataset.radirkaV);
@@ -196,7 +199,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   elZ.addEventListener("click", klik);
   osvezi();
   return {
-    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: st.debelina, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
+    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: deb(), radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");

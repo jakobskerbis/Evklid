@@ -223,5 +223,8 @@
   "zv.eraser.size0": "Small eraser",
   "zv.eraser.size1": "Medium eraser",
   "zv.eraser.size2": "Large eraser",
-  "zv.tape": "Tape: hides the solution, tap to show it"
+  "zv.tape": "Tape: hides the solution, tap to show it",
+  "zv.tape.hint": "The tape hides the solution. Tap it to see it.",
+  "zv.tape.shown": "Tape opened",
+  "zv.tape.hidden": "Tape closed"
 }

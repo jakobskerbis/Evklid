@@ -82,7 +82,8 @@ export function ustvariPredvajalnik(
     p.height = platno.height;
     return p;
   };
-  const plasti = { ozn: plast(), crn: plast() };
+  // trak (funkcija 3) nad črnilom kot v urejevalniku, vedno zaprt
+  const plasti = { ozn: plast(), crn: plast(), trak: plast() };
   const lw = 1 / (k * dpr);
   const cas = casovnica(stran.poteze);
   let hitrost = privzetaHitrost(cas.skupaj);
@@ -92,7 +93,7 @@ export function ustvariPredvajalnik(
   let okvir = 0;
   let prej = 0;
   let zadnjeCele = -1;
-  const vPlast = (s) => plasti[s.o === "oznacevalec" ? "ozn" : "crn"];
+  const vPlast = (s) => plasti[s.o === "oznacevalec" ? "ozn" : s.o === "trak" ? "trak" : "crn"];
   const naStran = (x) => {
     x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
     x.beginPath();
@@ -115,7 +116,7 @@ export function ustvariPredvajalnik(
       const x = vPlast(s).getContext("2d");
       x.save();
       naStran(x);
-      risiPotezo(x, { ...s });
+      risiPotezo(x, { ...s, _odkrit: undefined });
       x.restore();
     }
     const s = stran.poteze[cele];
@@ -125,13 +126,14 @@ export function ustvariPredvajalnik(
             ...s,
             pts: s.r ? delPoti(s.pts, f) : s.pts.slice(0, tock),
             _pot: undefined,
+            _odkrit: undefined,
           }
         : null; // brez shranjene poti cele
     c.save();
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
     risiPapir(c, stran.predloga, lw);
     c.setTransform(1, 0, 0, 1, 0, 0);
-    for (const ime of ["ozn", "crn"]) {
+    for (const ime of ["ozn", "crn", "trak"]) {
       c.drawImage(plasti[ime], 0, 0);
       if (delna && vPlast(delna) === plasti[ime]) {
         c.save();

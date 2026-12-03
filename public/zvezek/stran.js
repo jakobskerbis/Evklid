@@ -87,16 +87,29 @@ const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : PERO_BARVE[b] || PE
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "trak") {
-    // trak: neprozoren pas; odprt (dotik) le tanek črtkan obris, da učenec ve, kje je
+    // trak: neprozoren pas; odprt (dotik) le tanek črtkan obris pasu, da učenec ve, kje je
     c.save();
     c.lineCap = "round";
     c.lineJoin = "round";
     if (s._odkrit) {
-      c.globalAlpha = 0.7;
-      c.strokeStyle = epapir ? "#000" : TRAK_BARVA;
+      // odprt: črtkan obris pasu (ne črta po sredini, ki bi rešitev prečrtala)
+      // pas z zaobljenima koncema: obris sega r čez prvo in zadnjo točko (kot zaprt trak)
+      const r = polmer(s);
+      const l = Math.hypot(s.pts.at(-1)[0] - s.pts[0][0], s.pts.at(-1)[1] - s.pts[0][1]) || 1;
+      const ux = (s.pts.at(-1)[0] - s.pts[0][0]) / l, uy = (s.pts.at(-1)[1] - s.pts[0][1]) / l;
+      const a = [s.pts[0][0] - ux * r, s.pts[0][1] - uy * r], b = [s.pts.at(-1)[0] + ux * r, s.pts.at(-1)[1] + uy * r];
+      const nx = -uy * r, ny = ux * r;
+      c.globalAlpha = 0.9;
+      c.strokeStyle = epapir ? "#000" : "#3F6FB5"; // temnejša od mreže karo
       c.lineWidth = 1.5;
       c.setLineDash([5, 4]);
-      c.stroke(p);
+      c.beginPath();
+      c.moveTo(a[0] + nx, a[1] + ny);
+      c.lineTo(b[0] + nx, b[1] + ny);
+      c.lineTo(b[0] - nx, b[1] - ny);
+      c.lineTo(a[0] - nx, a[1] - ny);
+      c.closePath();
+      c.stroke();
     } else {
       c.strokeStyle = epapir ? "#8a8a8a" : TRAK_BARVA;
       c.lineWidth = polmer(s) * 2;
@@ -732,10 +745,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (preklici || !a.s.pts.length) return risiSvezo();
     const s = a.s;
     pozabiPot(s);
-    // Dotik traku (funkcija 3) ga odpre ali spet zapre; pika ali prekratek trak ne nastane.
+    // Dotik traku (funkcija 3): z orodjem »Trak« ga odpre ali zapre (prekratek trak ne nastane); s peresom zaprt trak
+    // odpre, na odprtem pa pero piše (pika, decimalna vejica pod trakom ostane), zapre ga orodje »Trak« ali prst.
+    // Kratek dotik peresa ali označevalnika na zaprt trak (do 500 ms) ga vedno odpre, da pod trakom ne ostane skrita pika.
     const kratekTrak = s.o === "trak" && Math.hypot(s.pts[1][0] - s.pts[0][0], s.pts[1][1] - s.pts[0][1]) * kam.s < 12;
-    if (kratekTrak || (s.o !== "oznacevalec" && kratekDotik(a))) {
-      if (preklopiTrak(a.i, s.pts[0][0], s.pts[0][1])) return risiSvezo();
+    if (kratekTrak || kratekDotik(a, 500)) {
+      if (preklopiTrak(a.i, s.pts[0][0], s.pts[0][1], { leZaprte: !kratekTrak })) return risiSvezo();
       if (kratekTrak) return risiSvezo();
     }
     // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
@@ -781,20 +796,23 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     zapisi({ stran: st, dodane: deli, odstranjene: [] });
     risiSvezo();
-    if (s.o === "oznacevalec") narisi();
+    // označevalnik pod črnilom; zaprt trak (funkcija 3) ostane nad novim zapisom
+    if (s.o === "trak") obTrak("nov");
+    if (s.o === "oznacevalec" || st.poteze.some((t) => t.o === "trak" && !t._odkrit)) narisi();
     else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
   }
   // Trak pod točko (zadnji, ki je zgoraj): odpre ali zapre se le na tej napravi, ne shrani se (ob odprtju so zaprti).
-  function preklopiTrak(i, x, y) {
+  function preklopiTrak(i, x, y, { leZaprte = false } = {}) {
     const st = strani[i];
     if (!st) return false;
     for (let k = st.poteze.length - 1; k >= 0; k--) {
       const s = st.poteze[k];
-      if (s.o === "trak" && zadene(s, x, y, 2 / kam.s)) {
+      // dotik zadene trak vsaj 12 zaslonskih točk od sredine (tanek trak na telefonu)
+      if (s.o === "trak" && !(leZaprte && s._odkrit) && zadene(s, x, y, Math.max(2, 12 - polmer(s) * kam.s) / kam.s)) {
         s._odkrit = !s._odkrit;
         narisi();
-        obTrak(i, s);
+        obTrak(s._odkrit ? "odprt" : "zaprt");
         return true;
       }
     }
@@ -805,9 +823,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   function tapPeresa(a) {
     return a.tip !== "touch" && kratekDotik(a);
   }
-  function kratekDotik(a) {
+  function kratekDotik(a, ms = 300) {
     const b = okvir(a.s.pts);
-    return performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
+    return performance.now() - a.t0 < ms && Math.max(b.w, b.h) * kam.s < 6;
   }
   // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
   function koncajLaso(a, preklici) {

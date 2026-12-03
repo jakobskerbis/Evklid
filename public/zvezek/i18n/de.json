@@ -223,5 +223,8 @@
   "zv.eraser.size0": "Kleiner Radierer",
   "zv.eraser.size1": "Mittlerer Radierer",
   "zv.eraser.size2": "Großer Radierer",
-  "zv.tape": "Klebeband: verdeckt die Lösung, Tippen zeigt sie"
+  "zv.tape": "Klebeband: verdeckt die Lösung, Tippen zeigt sie",
+  "zv.tape.hint": "Das Klebeband verdeckt die Lösung. Tippe darauf, um sie zu sehen.",
+  "zv.tape.shown": "Klebeband geöffnet",
+  "zv.tape.hidden": "Klebeband geschlossen"
 }
