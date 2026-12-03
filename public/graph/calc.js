@@ -1784,7 +1784,10 @@ export function createCalculator(root, opts) {
   const onKeyboard = (e) => {
     const on = !!e.detail?.open && root.contains(e.detail.field);
     root.classList.toggle("kp-open", on);
-    if (on) e.detail.field.scrollIntoView?.({ block: "nearest" });
+    if (!on) return;
+    // po spremembi postavitve (seznam se ob tipkovnici skrči): vrstica v urejanju v vidnem delu seznama
+    const row = e.detail.field.closest?.(".gc-row") || e.detail.field;
+    requestAnimationFrame(() => requestAnimationFrame(() => row.scrollIntoView?.({ block: "nearest" })));
   };
   window.addEventListener("evklid:tipkovnica", onKeyboard);
 

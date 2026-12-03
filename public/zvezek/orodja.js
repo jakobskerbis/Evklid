@@ -23,9 +23,10 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obOrodje = () => {}, laso = true }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obOrodje = () => {}, obEvklid = () => false, laso = true }) {
   const st = preberi();
   let ravnilo = false;
+  let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
   const shrani = () => {
     try {
       localStorage.setItem(KLJUC, JSON.stringify(st));
@@ -40,6 +41,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb('data-orodje="radirka"', icon("eraser"), t("zv.eraser"))}
         ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
         ${laso ? gumb('data-orodje="laso"', LASO_IKONA, t("zv.lasso")) : ""}
+        ${laso ? gumb("data-evklid", `<span class="zv-oko">${icon("eye")}</span><span class="zv-oko-ne">${icon("eye-off")}</span>`, t("zv.hideEvklid")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -59,6 +61,12 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
     el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
+    const ev = el.querySelector("[data-evklid]");
+    if (ev) {
+      // stalno ime gumba, stanje v aria-pressed (vzorec preklopnega gumba); namig pove, kaj naredi dotik
+      ev.setAttribute("aria-pressed", String(skrito));
+      ev.title = t(skrito ? "zv.showEvklid" : "zv.hideEvklid");
+    }
     el.querySelector(".zv-barve")?.toggleAttribute("hidden", st.orodje !== "pero");
     // Telefon: barva in debelina sta pod enim gumbom (zv-slog-gumb kaže trenutno izbiro, okence zv-slog izbiro).
     const sg = el.querySelector("[data-slog]");
@@ -86,6 +94,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.hasAttribute("data-razveljavi")) return obRazveljavi();
     else if (b.hasAttribute("data-ponovi")) return obPonovi();
     else if (b.hasAttribute("data-ravnilo")) ravnilo = obRavnilo();
+    else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
     shrani();
     osvezi();
     if (st.orodje !== prej) obOrodje(st.orodje);
@@ -108,6 +117,12 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       shrani();
       osvezi();
       obOrodje(st.orodje);
+    },
+    // Nov ali spremenjen Evklidov zapis (tudi razveljavi): skriti zapisi se spet pokažejo (učenec vidi, kaj se je zgodilo).
+    pokaziEvklida() {
+      if (!skrito) return;
+      skrito = obEvklid(false);
+      osvezi();
     },
     // Po vstavljenem predmetu nazaj na pero (učenec piše naprej).
     nastaviOrodje(o) {

@@ -58,6 +58,8 @@
   "zv.why.taken": "Questo profilo è aperto su un altro dispositivo. La pagina resta su questo dispositivo e viene salvata quando riapri il profilo qui.",
   "zv.updated": "Modificato {date}",
   "zv.lasso": "Lazo: cerchia ciò che hai scritto",
+  "zv.hideEvklid": "Nascondi le note di Evklid",
+  "zv.showEvklid": "Mostra le note di Evklid",
   "zv.calc": "Calcola",
   "zv.graph": "Disegna il grafico",
   "zv.write": "Scrivi il risultato",
