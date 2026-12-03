@@ -12,7 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
-import { izbrane, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
+import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -603,7 +603,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return;
     }
     const st = strani[a.i];
-    const kateri = izbrane(st.poteze, a.pts);
+    const kateri = zEksponenti(st.poteze, izbrane(st.poteze, a.pts));
     if (!kateri.length) {
       const p = predmetPri(a.i, (ob.x0 + ob.x1) / 2, (ob.y0 + ob.y1) / 2);
       risiSvezo();

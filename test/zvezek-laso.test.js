@@ -2,7 +2,7 @@
 // z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri } from "../public/zvezek/laso.js";
+import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti } from "../public/zvezek/laso.js";
 import { izracunaj, presodiKorak, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
@@ -393,4 +393,24 @@ test("delitev strani: Evklid piše v stolpec zapisa, velikost po eni vrstici", (
   const crta = (y, x = 100) => ({ o: "pero", pts: [[x, y], [x + 40, y + 24]] });
   assert.equal(visinaVrstice([crta(100), crta(102, 160), crta(140)]), 26);
   assert.equal(visinaVrstice([crta(100)]), 24);
+});
+
+test("laso zajame dvignjen eksponent nad vrstico (x² − 3x + 9 = 0), vrstice višje ne", () => {
+  const p = (x0, y0, x1, y1) => ({ o: "pero", pts: [[x0, y0], [x1, y1], [x0, y1]] });
+  // vrstica višje: 2x − 7y = 4 (y s spodnjim lokom)
+  const zgoraj = [p(100, 100, 118, 130), p(122, 108, 140, 130), p(150, 112, 170, 150), p(180, 110, 200, 130)];
+  // izbrana vrstica: x, −, 3, x, +, 9, =, 0; eksponent 2 nad x, laso ga ni zajel
+  const x = p(100, 192, 118, 212);
+  const dva = p(121, 172, 132, 189);
+  const ostalo = [p(136, 200, 146, 202), p(150, 188, 164, 212), p(168, 194, 184, 212), p(190, 196, 202, 208), p(206, 188, 220, 214), p(226, 198, 238, 204), p(242, 188, 260, 214)];
+  const poteze = [...zgoraj, x, dva, ...ostalo];
+  const k = (s) => poteze.indexOf(s);
+  const izbor = [x, ...ostalo].map(k);
+  assert.deepEqual(zEksponenti(poteze, izbor), [...izbor, k(dva)].sort((a, b) => a - b));
+  // ko je eksponent že izbran, se nič ne spremeni; prazen izbor ostane prazen
+  assert.deepEqual(zEksponenti(poteze, [...izbor, k(dva)].sort((a, b) => a - b)), [...izbor, k(dva)].sort((a, b) => a - b));
+  assert.deepEqual(zEksponenti(poteze, []), []);
+  // velik znak nad vrstico (cela beseda ali ulomek) ni eksponent
+  const velik = p(120, 150, 180, 190);
+  assert.ok(!zEksponenti([...poteze, velik], izbor).includes(poteze.length));
 });

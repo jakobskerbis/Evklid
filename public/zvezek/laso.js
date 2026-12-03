@@ -35,6 +35,32 @@ export function izbrane(poteze, poli, delez = DELEZ) {
   return out;
 }
 
+// Eksponent ob izboru (j 3. 12. 2026: x² − 3x + 9 = 0 se je prebral kot x − 3x + 9 = 0): dvignjen eksponent je pogosto
+// nad vrhom vrstice in ga laso ne zajame. Majhna poteza (števka, črka), ki s spodnjim robom sega do vrha izbrane
+// vrstice in stoji nad izbranim znakom ali desno ob njem, gre zraven. Zapis vrstice višje ne (spodnji rob je predaleč).
+export function zEksponenti(poteze, kateri) {
+  if (!kateri.length) return kateri;
+  const izb = kateri.map((k) => poteze[k]).filter((s) => s?.pts?.length);
+  if (!izb.length) return kateri;
+  const ok = izb.map((s) => s.okvir || okvir(s.pts));
+  const B = { x0: Math.min(...ok.map((b) => b.x0)), x1: Math.max(...ok.map((b) => b.x1)), y0: Math.min(...ok.map((b) => b.y0)) };
+  // višina prve vrstice izbora (pri več vrsticah le zgornja dobi eksponent od zunaj)
+  const prva = ok.filter((b) => b.y0 < B.y0 + 0.5 * Math.max(...ok.map((c) => c.y1 - c.y0)));
+  const h = Math.max(12, ...prva.map((b) => b.y1 - b.y0));
+  const out = new Set(kateri);
+  poteze.forEach((s, k) => {
+    if (out.has(k) || s.o !== "pero" || s.r || !s.pts?.length) return;
+    const b = s.okvir || okvir(s.pts);
+    if (b.y1 - b.y0 > 0.75 * h || b.x1 - b.x0 > 1.2 * h) return; // majhen znak
+    if (b.x0 < B.x0 - 0.2 * h || b.x1 > B.x1 + 0.8 * h) return; // nad izborom ali tik desno
+    if (b.y0 >= B.y0 || b.y1 < B.y0 - 0.35 * h || b.y1 > B.y0 + 0.45 * h) return; // dvignjen nad vrh vrstice
+    // pod njim ali levo spodaj je izbran znak (osnova eksponenta)
+    const osnova = ok.some((c) => c.x1 >= b.x0 - 0.5 * h && c.x0 <= b.x1 && c.y0 < b.y1 + 0.5 * h && c.y0 >= b.y0);
+    if (osnova) out.add(k);
+  });
+  return [...out].sort((a, b) => a - b);
+}
+
 // --- obkrožen zapis kot laso (j 3. 12. 2026: »obkrožiš z navadnim pisalom, pritisneš na krog, krog postane laso«) ---
 
 // Ali je poteza zanka: prostoročno pero, sklenjena (konec blizu začetka) in dovolj velika, da kaj obkroži.
@@ -54,7 +80,7 @@ export function zankaPri(poteze, x, y, r) {
   while (k >= 0 && poteze[k].o !== "pero") k--;
   const s = poteze[k];
   if (!s || !jeZanka(s) || !zadene(s, x, y, r)) return null;
-  const kateri = izbrane(poteze, s.pts).filter((j) => j !== k);
+  const kateri = zEksponenti(poteze, izbrane(poteze, s.pts).filter((j) => j !== k)).filter((j) => j !== k);
   return kateri.length ? { k, kateri } : null;
 }
 
