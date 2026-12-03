@@ -209,10 +209,30 @@ test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za 
       await poteza(p, crta([rv.x - 150, robY - 4], [rv.x + 100, robY - 9], 25, 2));
       await p.locator("[data-ravnilo]").click();
       assert.equal(await poteze(p), 3);
+      // Zravnaj like (ideja 10): krog s središčem na presečišču in polmerom 3 kvadratke, trikotnik z oglišči na karu.
+      const krog = Array.from({ length: 61 }, (_, i) => {
+        const t = 0.4 + (i / 60) * (2 * Math.PI + 0.3);
+        const q = 61 * (1 + 0.04 * Math.sin(5 * t));
+        return [402 + q * Math.cos(t), 598 + q * Math.sin(t)];
+      });
+      await poteza(p, krog, { zadrzi: 700 });
+      const ogl = [[101, 501], [219, 522], [141, 619], [101, 501]];
+      await poteza(p, ogl.slice(1).flatMap((q, i) => crta(ogl[i], q, 14, 1.2).slice(i ? 1 : 0)), { zadrzi: 700 });
+      assert.equal(await poteze(p), 5);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/16-liki.png` });
 
       const s = await streznik(p, a.sid, zid);
       const ravne = s.strani[0].vsebina.poteze.filter((q) => q.r === 1);
-      assert.equal(ravne.length, 2, JSON.stringify(s.strani[0].vsebina.poteze.map((q) => q.t.length)));
+      assert.equal(ravne.length, 4, JSON.stringify(s.strani[0].vsebina.poteze.map((q) => q.t.length)));
+      // zapis: razlike v četrtinah točke (x, y, pritisk)
+      const tocke = (t) => {
+        const o = [];
+        for (let k = 0, x = 0, y = 0; k < t.length; k += 3) o.push([(x += t[k]) / 4, (y += t[k + 1]) / 4]);
+        return o;
+      };
+      const kr = tocke(ravne[2].t);
+      assert.ok(kr.length > 60 && kr.every(([x, y]) => Math.abs(Math.hypot(x - 400, y - 600) - 60) < 0.5), "krog: središče (400, 600), polmer 60");
+      assert.deepEqual(tocke(ravne[3].t), [[100, 500], [220, 520], [140, 620], [100, 500]], "trikotnik na presečiščih kara");
       const [x0, y0, , dx, dy] = ravne[0].t;
       assert.deepEqual([x0 / 4, y0 / 4, (x0 + dx) / 4, (y0 + dy) / 4], [60, 400, 260, 400], "daljica na presečiščih kara");
       const [, ry0, , , rdy] = ravne[1].t;
@@ -228,7 +248,7 @@ test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za 
       await p.locator("#me-zvezek").click();
       await p.locator(`[data-zv-odpri="${zid}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
-      assert.equal(await poteze(p), 4);
+      assert.equal(await poteze(p), 6);
       assert.equal(await p.locator(".zv-slicica").count(), 2);
       assert.deepEqual(napake, []);
     } finally {

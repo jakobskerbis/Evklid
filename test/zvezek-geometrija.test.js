@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK } from "../public/zvezek/poteza.js";
-import { KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
+import { KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
 // Ročna poteza od a do b s tresljaji (deterministično).
@@ -77,6 +77,60 @@ test("zadrži za ravno: pravokotnik postane čist pravokotnik na črtah kara; el
   assert.equal(jePravokotnik(elipsa), null);
   assert.ok(douglasPeucker(p, 4).length >= 5);
   assert.equal(KARO, 20);
+});
+
+// Prostoročen sklenjen lik po ogliščih (tresoča roka), začetek lahko sredi stranice.
+const lik = (ogl) => ogl.slice(1).flatMap((b, i) => roka(ogl[i], b, 15, 1.2).slice(i ? 1 : 0));
+const krogRoka = (cx, cy, r, { od = 0.3, do_ = 2 * Math.PI + 0.45, sx = 1, sy = 1, n = 80 } = {}) =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const t = od + ((do_ - od) * i) / n;
+    const q = r * (1 + 0.04 * Math.sin(5 * t));
+    return [cx + sx * q * Math.cos(t), cy + sy * q * Math.sin(t), 0.5];
+  });
+
+test("zravnaj like (ideja 10): trikotnik postane trikotnik z oglišči na presečiščih kara", () => {
+  const p = lik([[80, 161], [61, 99], [181, 121], [99, 219], [80, 161]]); // začne sredi stranice CA (4 »oglišča«)
+  const t = jeTrikotnik(lik([[60, 101], [181, 117], [99, 219], [60, 101]]));
+  assert.equal(t.length, 3);
+  const o = ravnaOblika(lik([[60, 101], [181, 117], [99, 219], [60, 101]]), { karo: true });
+  assert.equal(o.vrsta, "trikotnik");
+  assert.deepEqual(o.pts, [[60, 100], [180, 120], [100, 220], [60, 100]]);
+  assert.equal(jeTrikotnik(p)?.length, 3, "začetek sredi stranice");
+  // pravokotnik ostane pravokotnik, odprt »V« ni trikotnik, krog ni trikotnik
+  assert.equal(ravnaOblika(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]]), { karo: true }).vrsta, "pravokotnik");
+  assert.equal(jeTrikotnik(lik([[60, 100], [120, 220], [180, 100]])), null);
+  assert.equal(jeTrikotnik(krogRoka(200, 200, 60)), null);
+  // majhen trikotnik (24 × 20) je trikotnik, ne pravokotnik; na karu se ne sesede v daljico
+  assert.equal(ravnaOblika(lik([[100, 100], [124, 104], [108, 120], [100, 100]]))?.vrsta, "trikotnik");
+  const majhen = ravnaOblika(lik([[242, 215], [223, 210], [240, 221], [242, 215]]), { karo: true });
+  if (majhen?.vrsta === "trikotnik") assert.ok(new Set(majhen.pts.slice(0, 3).map(String)).size === 3, "tri različna oglišča");
+  // presploščen trikotnik (skoraj daljica) ni trikotnik
+  assert.equal(jeTrikotnik(lik([[60, 100], [260, 104], [160, 108], [60, 100]])), null);
+});
+
+test("zravnaj like (ideja 10): krog postane krog, na karu središče na presečišču in polmer na kvadratke; elipsa in lok ne", () => {
+  const k = jeKrog(krogRoka(201, 198, 61));
+  assert.ok(k && Math.abs(k.x - 201) < 3 && Math.abs(k.y - 198) < 3 && Math.abs(k.r - 61) < 3, JSON.stringify(k));
+  const o = ravnaOblika(krogRoka(201, 198, 61), { karo: true });
+  assert.equal(o.vrsta, "krog");
+  assert.equal(o.pts.length, 73);
+  assert.ok(o.pts.every(([x, y]) => Math.abs(Math.hypot(x - 200, y - 200) - 60) < 1e-9), "središče (200, 200), polmer 3 kvadratke");
+  assert.ok(blizu(o.pts[0], o.pts[72]), "sklenjen");
+  // brez kara ostane, kot je narisan
+  const b = ravnaOblika(krogRoka(201, 198, 61));
+  assert.ok(Math.abs(Math.hypot(b.pts[0][0] - 201, b.pts[0][1] - 198) - 61) < 3);
+  assert.equal(jeKrog(krogRoka(200, 200, 60, { sx: 1.6 })), null, "elipsa");
+  assert.equal(jeKrog(krogRoka(200, 200, 60, { od: 0, do_: 4.5 })), null, "lok");
+  assert.equal(jeKrog(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]])), null, "pravokotnik");
+  assert.equal(jeKrog(lik([[60, 101], [181, 117], [99, 219], [60, 101]])), null, "trikotnik");
+  // mnogokotniki in kvadrati niso krog (pregled): kvadrat ostane pravokotnik, šest- in osemkotnik ostaneta prostoročna
+  const ngon = (n, R) => lik(Array.from({ length: n + 1 }, (_, i) => [300 + R * Math.cos(0.3 + (i * 2 * Math.PI) / n), 300 + R * Math.sin(0.3 + (i * 2 * Math.PI) / n)]));
+  assert.equal(ravnaOblika(lik([[101, 99], [131, 101], [130, 129], [100, 131], [101, 99]]))?.vrsta, "pravokotnik", "kvadrat 30");
+  assert.equal(jeKrog(ngon(6, 60)), null, "šestkotnik");
+  assert.equal(jeKrog(ngon(8, 60)), null, "osemkotnik");
+  assert.equal(jeKrog(ngon(5, 60)), null, "peterokotnik");
+  // majhen krog (obkrožen odgovor, 1 kvadratek) se tudi zravna
+  assert.equal(ravnaOblika(krogRoka(100, 100, 12, { n: 40 }))?.vrsta, "krog");
 });
 
 test("ravnilo: poteza ob robu postane daljica vzdolž roba; vrtenje pripne na 15°", () => {

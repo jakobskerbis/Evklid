@@ -49,7 +49,7 @@
   "zv.err.zvezek_poln": "I quaderni sono pieni. Elimina una pagina o un quaderno vecchio.",
   "zv.err.zvezek_zadnja": "Un quaderno deve avere almeno una pagina.",
   "zv.err.other": "Non è riuscito. Riprova.",
-  "zv.hint": "Tieni ferma la penna alla fine del tratto e la linea diventa dritta. Scarabocchia sopra lo scritto per cancellarlo.",
+  "zv.hint": "Tieni ferma la penna alla fine del tratto e linea, cerchio, triangolo o rettangolo si raddrizzano. Scarabocchia sopra lo scritto per cancellarlo.",
   "zv.style": "Colore e spessore",
   "zv.retry": "Riprova",
   "zv.close": "Chiudi",

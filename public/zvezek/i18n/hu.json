@@ -49,7 +49,7 @@
   "zv.err.zvezek_poln": "A füzeteid megteltek. Törölj egy régi oldalt vagy füzetet.",
   "zv.err.zvezek_zadnja": "Egy füzetnek legalább egy oldala kell legyen.",
   "zv.err.other": "Nem sikerült. Próbáld újra.",
-  "zv.hint": "Tartsd mozdulatlanul a tollat a vonás végén, és a vonal egyenes lesz. Firkálj át az íráson, hogy kitöröld.",
+  "zv.hint": "Tartsd mozdulatlanul a tollat a vonás végén, és a vonal, kör, háromszög vagy téglalap kiegyenesedik. Firkálj át az íráson, hogy kitöröld.",
   "zv.style": "Szín és vastagság",
   "zv.retry": "Újrapróbálás",
   "zv.close": "Bezárás",

@@ -14,13 +14,20 @@ export const PROVIDER = Object.freeze({ name: "Jakob Skerbiš", email: "zasebnos
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Trije dokazi (j 2026-11-15): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
+// Dokazi (trije od j 2026-11-15, šest od 3. 12. 2026): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
 // p1 inštruktor z namigi (prompts/system_prompt.md »Lestvica pomoči«), p2 test v urniku → Priprava na test
 // (public/schedule.js, docs/urnik.md), p3 fotografija naloge (gumb s kamero v klepetu, public/scan/).
+// Posodobitev 3. 12. 2026 (j »Posodobi pristajalno stran«): še trije dokazi za gimnazijce, vsi v brezplačnem paketu:
+// p4 pola na čas s točkovnikom in točkami po temah (public/our-paper.js, pi.*), p5 grafični kalkulator (public/graph/,
+// gc.help: ničle, ekstremi, presečišča; neenačba kot obarvan del grafa #1327), p6 znanstveni kalkulator z enotami in
+// molsko maso ter »Vprašaj inštruktorja« pri izidu (#1205, #1309, #1318). Zvezek (EVKLID_ZVEZEK_EMAILS) ni tu, ker ni javen.
 const PROOFS = [
   ["message-circle", "p1"],
   ["calendar", "p2"],
   ["camera", "p3"],
+  ["timer", "p4"],
+  ["chart-spline", "p5"],
+  ["calculator", "p6"],
 ];
 const DEMO = [
   ["q", "q1"],
