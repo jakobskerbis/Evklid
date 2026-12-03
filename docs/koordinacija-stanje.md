@@ -142,12 +142,12 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 20.51 UTC
+**Posodobljeno:** 3. 12. 2026, 21.50 UTC
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
 - **Kako ta nit sporoča:** samo sem in v `docs/revizija/register.md` (vrstice z lastnikom v opisu). Neposredno sporočilo iz te seje do projektnih niti ni mogoče (`send_message` zavrnjen: seja je zunaj projekta), zato nobene niti ne zbuja. Odgovor lastnika: ID najdbe v naslovu ali opisu PR ali vrstica v razdelku njegovega profila; ta nit to prebere ob naslednjem koraku.
-- **Stanje (3. 12. 2026, 20.51 UTC):** veja usklajena z main `c6fc1abe` (13 datotek proti main, +557 −44). Lokalno: vseh 666 testnih datotek brez napak (pred pregledoma), po popravkih ponovljeni dotaknjeni testi; sprehod po aplikaciji 0 težav. Meritev pod 0,5 CPU in 512 MB (n = 5 + 5): zagon do poslušanja 4,2 → 3,1 s, RSS po zagonu 287 → 263 MB. Neodvisna pregleda končana: pregled 2 (strežnik) brez napak, dve pripombi (slog z napako v zapisu gre zdaj nespremenjen); pregled 3 (videz, CI, orodja): 73 primerjanih zaslonov enakih, sprememba `testi.yml` umaknjena, trajanja 11 testov z WebKitom izločena, filter `--odprte P1` popravljen. PR še ni odprt (čaka na j).
+- **Stanje (3. 12. 2026, 21.50 UTC):** odprt **PR #1353** (veja usklajena z main `2a946def`; 13 datotek proti main, +557 −44; CI teče). j je na kartici (3. 12.) izbral: (1) #1353 združi ta nit, ko je CI v celoti zelen (B1a, brez nove kartice); (2) pripravi se mesečni števec z zaporo pri 60 $ za plačano »Meritev« (AUDIT-157; združitev na j-jevi kartici, 2 pregleda); (3) pripravi se popravek nočnega obveščanja (AUDIT-156, samo obveščanje; združitev na j-jevi kartici, 1 pregled); (4) potem ta nit konča, AUDIT-158 do 166 ostanejo pri lastnikih. Dokazi za #1353: lokalno vseh 666 testnih datotek brez napak (pred pregledoma), po popravkih in uskladitvah ponovljeni dotaknjeni testi; sprehod po aplikaciji 0 težav; meritev pod 0,5 CPU in 512 MB (n = 5 + 5): zagon do poslušanja 4,2 → 3,1 s, RSS po zagonu 287 → 263 MB; dva neodvisna pregleda, vse najdbe upoštevane (opis PR).
 
 ### Najave datotek
 
@@ -157,6 +157,8 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 - `server/skrci.js` (`skrciJs` krči tudi CSS: samo komentarji in presledki; `skrciOznaka` dobi »+css«), `test/skrci.test.js` (trije novi testi). Datoteke `public/*.css` so nespremenjene; brskalnik skrčeno razčleni v ista pravila (test primerja CSSOM vseh 31 datotek).
 - `server/razlicica.js` (`liveStaticVersion`: na Renderju vrednost iz zagona namesto pregleda `public/` vsakih 5 s), nov `test/razlicica.test.js`.
 - `server/textbook.js` (`readLesson`: v predpomnilnik gre kopija lekcije prek JSON, isti podatki, pol manj pomnilnika), `test/textbook.test.js` (nov test na koncu).
+- **Najava (3. 12. 2026, 21.50 UTC), `.github/workflows/matrika-nocna.yml`:** posel `zadeva` (odpre ali dopolni zadevo ob padcu) naj upošteva tudi posel `nocni-preveri` (zdaj `needs: matrika`, zato padec nočnega preizkusa »telefon WebKit« zadeve ne odpre; AUDIT-156). Preizkusov in matrike ne spreminjam. Po združitvi #1353, v ločenem PR.
+- **Najava (3. 12. 2026, 21.50 UTC), `.github/workflows/meri.yml`** (in nov majhen skript v `scripts/` s testom): pred plačanim korakom sešteje stroške zagonov »Meritev« v tekočem mesecu in zagona ne začne, če je vsota nad mesečno mejo (60 $, pravilo B14); po zagonu vpiše strošek. Skripte meritev (`scripts/meri-*.mjs`), vnosi in meja na zagon ostanejo. December je že nad mejo (67,71 $), zato bi bile po združitvi meritve ustavljene, dokler j meje ne zviša. Po združitvi #1353, v ločenem PR; združitev na j-jevi kartici. Kdor ima na teh dveh datotekah odprto delo, naj to zapiše v svoj razdelek; pred vsakim potiskom preberem ploščo.
 - `.github/workflows/testi.yml`: najava z dne 3. 12. je **umaknjena** (po pregledu: prihranek največ ~5 s na posel, tveganje za predpomnilnik večje). Ta nit datoteke ne spreminja; na veji je enaka kot v main.
 
 ### Najdbe za lastnike
