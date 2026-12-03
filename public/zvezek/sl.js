@@ -60,6 +60,8 @@ export default {
   "zv.why.taken": "Ta profil je odprt na drugi napravi. Stran ostane na tej napravi in se shrani, ko profil spet odpreš tukaj.",
   "zv.updated": "Spremenjeno {date}",
   "zv.lasso": "Laso: obkroži zapis",
+  "zv.hideEvklid": "Skrij Evklidove zapise",
+  "zv.showEvklid": "Pokaži Evklidove zapise",
   "zv.calc": "Izračunaj",
   "zv.graph": "Nariši graf",
   "zv.write": "Zapiši rezultat",

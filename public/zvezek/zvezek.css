@@ -107,6 +107,12 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-gumb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
 .zv-gumb:disabled { opacity: 0.4; cursor: default; }
 .zv-gumb svg.i { width: 22px; height: 22px; }
+/* Skrij ali pokaži Evklidove zapise (samopreverjanje): prečrtano oko, ko so skriti */
+[data-evklid] > span { display: inline-flex; }
+[data-evklid] .zv-oko-ne, [data-evklid][aria-pressed="true"] .zv-oko { display: none; }
+[data-evklid][aria-pressed="true"] .zv-oko-ne { display: inline-flex; }
+/* najožji telefoni (320 px): vrstica orodij ostane v širini zaslona */
+@media (max-width: 379px) { .zv-orodja .zv-gumb { width: 40px; } }
 .zv-zrcali { display: inline-flex; transform: scaleX(-1); }
 .zv-pika { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border); }
 .zv-gumb[aria-pressed="true"] .zv-pika { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
