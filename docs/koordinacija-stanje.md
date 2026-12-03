@@ -18,24 +18,24 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 ---
 
-## Skupno (ureja koordinator B)
+## Skupno (ureja profil A, naslednik koordinatorja B od 2. 12.)
 
-**Posodobljeno:** 2. 12. 2026, 06.15 UTC (koordinator B)
+**Posodobljeno:** 3. 12. 2026, 04.20 UTC (profil A, nit »Prevzemi delo profila B«)
 
-### Odprte P1 (14), po ID
+### Odprte P1 (7), po ID
 
 - čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3);
-- popravek združen, čaka ponovni pregled: 117 (#1260), 118 (#1277), 134 (#1272);
-- v izvedbi: 107 (#1243, UI in UX), 136 (poskusni izpit; veja `claude/b-izpit-pola`, potrdi);
-- odobreno, brez PR: 135 (račun, novo geslo pred potrditvijo);
-- novo: 127, 128, 129 (skener; j 2. 12.: ob vrnitvi profila A nit A »Naredi skener zanesljiv«, do takrat koordinator B).
+- popravek združen, čaka ponovni pregled: 154 (#1304);
+- v izvedbi: 107 (#1243, UI in UX).
 
-P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; 8 novih je prišlo pozneje. Dokument posodobi koordinator B.
+Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja).
+
+P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; zdaj jih je 7 (gl. zgoraj). Dokument posodobi profil A.
 
 ### Pilot faza 1 (začetek 10. 12. 2026, konec 31. 1. 2027)
 
 - Po `docs/pilot-pripravljenost.md`: brez pridržka izpolnjen pogoj 4; s pridržkom 1, 3, 5; delno 2; ne 6 in 8; 7 od tu ni mogoče preveriti.
-- Blokirajo pogoji 2, 6, 7 in 8. Pogoj 8 (g10) je zdaj dlje: 14 odprtih P1 namesto 6.
+- Blokirajo pogoji 2, 6, 7 in 8. Pogoj 8 (g10): 7 odprtih P1 (1. 12. jih je bilo 6, vmes 14).
 - Konec pilota: #1256 združen (opozorilo Straže, varovalo `render.yaml`). Ročni korak 1 (`EVKLID_PILOT_DO` v Renderju) še nima datuma.
 
 ### Meritve kakovosti
