@@ -1,0 +1,34 @@
+// Kazalo in jezički (ideja 16, j 3. 12. 2026): strani dobijo jeziček (ime in barvo), ki se vidi ob robu zvezka in na
+// sličici; kazalo našteje strani z jezički in skoči nanje. Jeziček je del vsebine strani (vsebina.jz, server/zvezek.js
+// cistJezicek), zato gre z različicami in shranjevanjem strani.
+export const MAX_JEZICEK = 40;
+export const BARVE_JEZICKOV = ["#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#8E24AA"];
+export function cistJezicek(jz) {
+  if (!jz || typeof jz !== "object" || Array.isArray(jz)) return null;
+  const ime = typeof jz.ime === "string" ? jz.ime.replace(/\s+/g, " ").trim() : "";
+  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(ime) || !(Number.isInteger(jz.b) && jz.b >= 0 && jz.b <= 5)) return null;
+  return { ime, b: jz.b };
+}
+// Strani z jezički po vrsti: [{ i, ime, b }].
+export const kazalo = (strani) => strani.map((s, i) => (cistJezicek(s.jz) ? { i, ...cistJezicek(s.jz) } : null)).filter(Boolean);
+
+// Okence »Kazalo«: seznam strani z jezički (dotik skoči na stran) in jeziček tekoče strani (ime, barva, brez).
+export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
+  const seznam = kazalo(strani);
+  const jz = cistJezicek(strani[tekoca]?.jz);
+  const barve = BARVE_JEZICKOV.map(
+    (c, b) => `<label class="zv-jez-barva"><input type="radio" name="b" value="${b}"${(jz?.b ?? 4) === b ? " checked" : ""}><span style="background:${c}" aria-hidden="true"></span><span class="sr-only">${esc(t(`zv.tab.c${b}`))}</span></label>`,
+  ).join("");
+  return `<h2>${esc(t("zv.toc"))}</h2>
+    ${
+      seznam.length
+        ? `<ol class="zv-kazalo">${seznam
+            .map((j) => `<li><button type="button" class="zv-kazalo-vnos" data-zv-na-stran="${j.i}"${j.i === tekoca ? ' aria-current="page"' : ""}><span class="zv-jez-pika" style="background:${BARVE_JEZICKOV[j.b]}" aria-hidden="true"></span><span class="zv-kazalo-ime">${esc(j.ime)}</span><span class="zv-kazalo-st">${esc(t("zv.tab.page", { n: j.i + 1 }))}</span></button></li>`)
+            .join("")}</ol>`
+        : `<p class="muted">${esc(t("zv.toc.empty"))}</p>`
+    }
+    ${samoBranje ? "" : `<fieldset class="zv-jez-uredi"><legend>${esc(t("zv.tab.this", { n: tekoca + 1 }))}</legend>
+      <label class="zv-polje"><span>${esc(t("zv.tab.name"))}</span><input name="ime" maxlength="${MAX_JEZICEK}" value="${esc(jz?.ime || "")}" placeholder="${esc(t("zv.tab.namePh"))}" autocomplete="off"></label>
+      <div class="zv-jez-barve" role="radiogroup" aria-label="${esc(t("zv.tab.color"))}">${barve}</div>
+    </fieldset>`}`;
+}

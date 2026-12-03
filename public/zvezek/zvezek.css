@@ -134,7 +134,8 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-urejevalnik > .zv-opomba { padding: 6px 12px; margin: 0; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 
 /* Risalna površina: platni čez cel oder; brskalnik ne premika in ne povečuje strani (pogon to naredi sam). */
-.zv-platno { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--zv-oder); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.zv-platno-ovoj { position: relative; flex: 1; min-height: 0; display: flex; }
+.zv-platno { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--zv-oder); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .zv-oder canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .zv-sveze { mix-blend-mode: multiply; }
 .zv-oder.zv-pripeto .zv-sveze { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 60%, transparent)); }
@@ -343,3 +344,29 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-n-opomba { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; background: #FEF3C7; color: #78350F; font-size: 14px; }
 /* predogled prepisa v okencu: kot na strani (bela podlaga), brez postavitve živega predmeta */
 .zv-foto-predogled.zv-predmet { position: static; transform: none; height: auto; max-height: 50vh; overflow: auto; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px; background: #fff; }
+
+/* kazalo in jezički (ideja 16): jezički ob desnem robu platna, barvni trak na sličici, okence s seznamom */
+.zv-jezicki { flex: none; width: 44px; display: flex; flex-direction: column; gap: 4px; padding: 12px 0; overflow-y: auto; background: var(--zv-oder); scrollbar-width: none; }
+.zv-jezicki::-webkit-scrollbar { display: none; }
+.zv-jezicki[hidden] { display: none; }
+.zv-jezicek { flex: none; writing-mode: vertical-rl; width: 40px; min-height: 48px; max-height: 150px; padding: 8px 6px; border: 1px solid var(--border); border-left: 0; border-top: 5px solid var(--jez); border-radius: 0 8px 8px 0; background: var(--surface); color: var(--text); font: inherit; font-size: 0.8rem; line-height: 1.1; cursor: pointer; box-shadow: 1px 1px 3px rgb(0 0 0 / 0.12); }
+.zv-jezicek span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-height: 134px; }
+.zv-jezicek[aria-current="page"] { width: 44px; border-color: var(--jez); border-width: 2px 2px 2px 0; border-top-width: 5px; background: color-mix(in srgb, var(--jez) 24%, var(--surface)); font-weight: 700; }
+@media (max-width: 639px) { .zv-jezicki { display: none; } }
+.zv-slicica { position: relative; }
+.zv-jez-trak { position: absolute; top: 3px; inset-inline-end: 3px; width: 8px; height: 22px; border-radius: 0 2px 2px 0; }
+.zv-okence.zv-okence-kazalo { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.zv-kazalo { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.zv-kazalo-vnos { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.zv-kazalo-vnos[aria-current="page"] { border-color: var(--accent); }
+.zv-jez-pika { flex: none; width: 12px; height: 24px; border-radius: 3px; }
+.zv-kazalo-ime { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zv-kazalo-st { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.zv-jez-uredi { margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); display: grid; gap: 10px; }
+.zv-jez-uredi legend { padding: 0 4px; font-weight: 600; }
+.zv-jez-barve { display: flex; flex-wrap: wrap; gap: 8px; }
+.zv-jez-barva { position: relative; display: inline-flex; padding: 2px; }
+.zv-jez-barva input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.zv-jez-barva span[aria-hidden] { width: 40px; height: 40px; border-radius: 999px; border: 3px solid transparent; box-shadow: 0 0 0 1px var(--border); }
+.zv-jez-barva input:checked + span { border-color: var(--surface); box-shadow: 0 0 0 3px var(--text); }
+.zv-jez-barva input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }

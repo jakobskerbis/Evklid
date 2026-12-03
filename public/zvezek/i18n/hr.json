@@ -146,5 +146,18 @@
   "zv.photo.fail": "Na fotografiji nije bilo moguće pročitati zadatak. Pokušaj s oštrijom fotografijom.",
   "zv.photo.unrelated": "Na fotografiji nema školskog zadatka.",
   "zv.photo.off": "Čitanje fotografija privremeno je isključeno.",
-  "zv.photo.unavailable": "Čitanje fotografija trenutno ne radi. Pokušaj kasnije."
+  "zv.photo.unavailable": "Čitanje fotografija trenutno ne radi. Pokušaj kasnije.",
+  "zv.toc": "Sadržaj",
+  "zv.toc.empty": "Još nijedna stranica nema karticu. Dolje daj ime ovoj stranici.",
+  "zv.tab.this": "Kartica stranice {n}",
+  "zv.tab.name": "Ime kartice",
+  "zv.tab.namePh": "npr. Derivacije (prazno: bez kartice)",
+  "zv.tab.color": "Boja kartice",
+  "zv.tab.page": "str. {n}",
+  "zv.tab.c0": "crvena",
+  "zv.tab.c1": "narančasta",
+  "zv.tab.c2": "žuta",
+  "zv.tab.c3": "zelena",
+  "zv.tab.c4": "plava",
+  "zv.tab.c5": "ljubičasta"
 }
