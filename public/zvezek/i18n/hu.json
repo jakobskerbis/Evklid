@@ -146,5 +146,18 @@
   "zv.photo.fail": "A fényképről nem sikerült feladatot olvasni. Próbáld élesebb fényképpel.",
   "zv.photo.unrelated": "A fényképen nincs iskolai feladat.",
   "zv.photo.off": "A fényképek olvasása átmenetileg ki van kapcsolva.",
-  "zv.photo.unavailable": "A fényképek olvasása most nem működik. Próbáld később."
+  "zv.photo.unavailable": "A fényképek olvasása most nem működik. Próbáld később.",
+  "zv.toc": "Tartalom",
+  "zv.toc.empty": "Még egyik oldalnak sincs füle. Lent adj nevet ennek az oldalnak.",
+  "zv.tab.this": "A(z) {n}. oldal füle",
+  "zv.tab.name": "A fül neve",
+  "zv.tab.namePh": "pl. Deriváltak (üres: nincs fül)",
+  "zv.tab.color": "A fül színe",
+  "zv.tab.page": "{n}. o.",
+  "zv.tab.c0": "piros",
+  "zv.tab.c1": "narancs",
+  "zv.tab.c2": "sárga",
+  "zv.tab.c3": "zöld",
+  "zv.tab.c4": "kék",
+  "zv.tab.c5": "lila"
 }

@@ -146,5 +146,18 @@
   "zv.photo.fail": "No task could be read from the photo. Try a sharper photo.",
   "zv.photo.unrelated": "There is no school task in the photo.",
   "zv.photo.off": "Reading photos is temporarily switched off.",
-  "zv.photo.unavailable": "Reading photos isn't working right now. Try again later."
+  "zv.photo.unavailable": "Reading photos isn't working right now. Try again later.",
+  "zv.toc": "Contents",
+  "zv.toc.empty": "No page has a tab yet. Name this page below.",
+  "zv.tab.this": "Tab for page {n}",
+  "zv.tab.name": "Tab name",
+  "zv.tab.namePh": "e.g. Derivatives (empty: no tab)",
+  "zv.tab.color": "Tab colour",
+  "zv.tab.page": "p. {n}",
+  "zv.tab.c0": "red",
+  "zv.tab.c1": "orange",
+  "zv.tab.c2": "yellow",
+  "zv.tab.c3": "green",
+  "zv.tab.c4": "blue",
+  "zv.tab.c5": "purple"
 }

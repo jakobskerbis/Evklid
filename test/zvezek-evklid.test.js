@@ -881,3 +881,84 @@ test("Zvezek: računi z enotami (5 km + 300 m = 5,3 km; 72 km/h → m/s = 20 m/s
     }
   });
 });
+
+test("Zvezek: jeziček strani se shrani, starejši odjemalec (brez pj: 1) ga ne izbriše, nov ga lahko odstrani", async () => {
+  await withServer([], async ({ signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "M" } })).body.zvezek;
+    const pot = `/api/students/${a.sid}/zvezek/${z.id}`;
+    const st = (await a.c(pot)).body.strani[0];
+    const jz = { ime: "Odvodi", b: 2 };
+    let r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [], pr: 1, pj: 1, jz }, razlicica: st.razlicica } });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.deepEqual((await a.c(pot)).body.strani[0].vsebina.jz, jz);
+    r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [{ o: "pero", b: "modra", d: 0, t: [400, 400, 50, 4, 4, 0] }], predmeti: [], pr: 1 }, razlicica: r.body.razlicica } });
+    assert.equal(r.status, 200);
+    let v = (await a.c(pot)).body.strani[0].vsebina;
+    assert.equal(v.poteze.length, 1);
+    assert.deepEqual(v.jz, jz, "starejši odjemalec jeziček pusti");
+    r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [], pr: 1, pj: 1, jz: { ime: "", b: 0 } }, razlicica: r.body.razlicica } });
+    assert.equal(r.status, 400, "neveljaven jeziček");
+    r = await a.c(`${pot}/strani/${st.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [], pr: 1, pj: 1 }, razlicica: (await a.c(pot)).body.strani[0].razlicica } });
+    assert.equal(r.status, 200);
+    v = (await a.c(pot)).body.strani[0].vsebina;
+    assert.equal(v.jz, undefined, "nov odjemalec jeziček odstrani");
+    assert.equal(v.pj, undefined, "oznaka se ne shrani");
+  });
+});
+
+test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sličici, skok na stran)", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Analiza" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const tekoca = () => p.evaluate(() => Number(document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i ?? -1));
+    const jezicek = async (ime, barva) => {
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=ime]").fill(ime);
+      if (barva !== undefined) await p.locator(`.zv-okence-kazalo input[name=b][value="${barva}"]`).check({ force: true });
+      await p.locator('.zv-okence-kazalo button[value="ok"]').click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+    };
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      assert.equal(await p.locator(".zv-jezicki").isHidden(), true, "brez jezičkov ni traku");
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo").getByText("Še nobena stran nima jezička", { exact: false }).waitFor();
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      await jezicek("Limite", 0);
+      await p.locator(".zv-jezicek").waitFor();
+      for (const ime of ["Odvodi", "Integrali"]) {
+        await p.locator("[data-zv-nova]").click();
+        await p.waitForFunction((n) => document.querySelectorAll(".zv-slicica").length === n, ime === "Odvodi" ? 2 : 3);
+        await jezicek(ime, ime === "Odvodi" ? 3 : undefined);
+      }
+      await p.waitForFunction(() => document.querySelectorAll(".zv-jezicek").length === 3);
+      assert.equal(await p.locator(".zv-jez-trak").count(), 3);
+      assert.equal(await tekoca(), 2);
+      assert.equal(await p.locator('.zv-jezicek[aria-current="page"]').textContent(), "Integrali");
+      await p.locator(".zv-jezicek", { hasText: "Limite" }).click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0");
+      // kazalo: seznam, skok na stran 2
+      await p.locator("[data-zv-kazalo]").click();
+      assert.deepEqual(await p.locator(".zv-kazalo-ime").allTextContents(), ["Limite", "Odvodi", "Integrali"]);
+      await posnetek(p, "21-kazalo");
+      await p.locator(".zv-kazalo-vnos", { hasText: "Odvodi" }).click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1");
+      // strežnik: jezički shranjeni; prazno ime jeziček odstrani
+      const s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani.map((x) => x.vsebina.jz), [{ ime: "Limite", b: 0 }, { ime: "Odvodi", b: 3 }, { ime: "Integrali", b: 4 }]);
+      await posnetek(p, "21-jezicki");
+      await jezicek("");
+      await p.waitForFunction(() => document.querySelectorAll(".zv-jezicek").length === 2);
+      await p.waitForFunction(async ([sid, zid]) => !(await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[1].vsebina.jz, [a.sid, z.id], { timeout: 15000, polling: 300 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

@@ -189,11 +189,25 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
     }
     poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
   }
-  const json = JSON.stringify({ v: 1, poteze, predmeti });
+  // jeziček strani (ideja 16): ime (do 40 znakov) in barva 0–5; pj: 1 = odjemalec pozna jezičke
+  let jz;
+  if (raw.jz !== undefined) {
+    jz = cistJezicek(raw.jz);
+    if (!jz) return { napaka: "Stran ni v pravilni obliki." };
+  }
+  const json = JSON.stringify({ v: 1, poteze, predmeti, ...(jz ? { jz } : {}) });
   if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
   // pr: 1 = odjemalec pozna predmete (2. različica). Starejši odjemalec (odprt zavihek, vrsta na napravi) vedno pošlje
   // predmeti: [] in bi jih ob vsaki potezi izbrisal; zato PUT njegovemu zapisu pusti shranjene predmete.
-  return { json, poznaPredmete: raw.pr === 1 };
+  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1 };
+}
+// Jeziček strani (public/zvezek/kazalo.js cistJezicek): ime brez krmilnih znakov, barva 0–5.
+export const MAX_JEZICEK = 40;
+export function cistJezicek(jz) {
+  if (!jz || typeof jz !== "object" || Array.isArray(jz)) return null;
+  const ime = typeof jz.ime === "string" ? jz.ime.replace(/\s+/g, " ").trim() : "";
+  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(jz.ime) || !celo(jz.b, 0, 5)) return null;
+  return { ime, b: jz.b };
 }
 const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
 // Ime zvezka: samo besedilo (drugo, npr. seznam ali predmet, je neveljavno in da prazno ime → 400).
@@ -425,9 +439,11 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     if (!o) return;
     const c = cistaVsebina(req.body?.vsebina);
     if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
-    if (!c.poznaPredmete) {
+    if (!c.poznaPredmete || !c.poznaJezicek) {
       const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
-      if (prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
+      if (!c.poznaPredmete && prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
+      // odjemalec brez jezičkov (starejša različica) jeziček strani pusti
+      if (!c.poznaJezicek && prej.jz) c.json = JSON.stringify({ ...JSON.parse(c.json), jz: prej.jz });
       if (c.json.length > meje().stranB) return res.status(413).json({ error: "Stran je prevelika. Nadaljuj na novi strani.", code: "zvezek_stran_velika" });
     }
     if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
