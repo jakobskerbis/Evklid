@@ -946,17 +946,31 @@ test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sl
       await p.locator("[data-zv-kazalo]").click();
       assert.deepEqual(await p.locator(".zv-kazalo-ime").allTextContents(), ["Limite", "Odvodi", "Integrali"]);
       await posnetek(p, "21-kazalo");
+      // ime, natipkano pred dotikom strani v seznamu, se shrani
+      await p.locator(".zv-okence-kazalo input[name=ime]").fill("Limite in zveznost");
       await p.locator(".zv-kazalo-vnos", { hasText: "Odvodi" }).click();
       await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1");
+      await p.locator(".zv-jezicek", { hasText: "Limite in zveznost" }).waitFor();
       // strežnik: jezički shranjeni; prazno ime jeziček odstrani
       const s = await streznik(p, a.sid, z.id);
-      assert.deepEqual(s.strani.map((x) => x.vsebina.jz), [{ ime: "Limite", b: 0 }, { ime: "Odvodi", b: 3 }, { ime: "Integrali", b: 4 }]);
+      assert.deepEqual(s.strani.map((x) => x.vsebina.jz), [{ ime: "Limite in zveznost", b: 0 }, { ime: "Odvodi", b: 3 }, { ime: "Integrali", b: 4 }]);
       await posnetek(p, "21-jezicki");
       await jezicek("");
       await p.waitForFunction(() => document.querySelectorAll(".zv-jezicek").length === 2);
       await p.waitForFunction(async ([sid, zid]) => !(await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[1].vsebina.jz, [a.sid, z.id], { timeout: 15000, polling: 300 });
-      assert.deepEqual(napake, []);
+      // brez povezave: jeziček ostane na napravi in ga ponovno odprt zvezek pokaže in pošlje strežniku
+      await p.route("**/strani/**", (r) => (r.request().method() === "PUT" ? r.abort() : r.continue()));
+      await jezicek("Brez povezave", 5);
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
+      await p.unroute("**/strani/**");
+      await p.reload();
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await p.locator(".zv-jezicek", { hasText: "Brez povezave" }).waitFor();
+      await p.waitForFunction(async ([sid, zid]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[1].vsebina.jz?.ime === "Brez povezave", [a.sid, z.id], { timeout: 15000, polling: 300 });
+      assert.deepEqual(napake.filter((m) => !/Failed to load resource|ERR_FAILED/.test(m)), []);
     } finally {
       await ctx.close();
     }

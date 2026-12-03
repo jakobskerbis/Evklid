@@ -6,7 +6,7 @@ export const BARVE_JEZICKOV = ["#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E8
 export function cistJezicek(jz) {
   if (!jz || typeof jz !== "object" || Array.isArray(jz)) return null;
   const ime = typeof jz.ime === "string" ? jz.ime.replace(/\s+/g, " ").trim() : "";
-  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(jz.ime) || !(Number.isInteger(jz.b) && jz.b >= 0 && jz.b <= 5)) return null;
+  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(ime) || !(Number.isInteger(jz.b) && jz.b >= 0 && jz.b <= 5)) return null;
   return { ime, b: jz.b };
 }
 // Strani z jezički po vrsti: [{ i, ime, b }].

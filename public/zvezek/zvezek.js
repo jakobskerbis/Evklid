@@ -194,6 +194,10 @@ async function odpriZvezek(zid) {
     if (l.razlicica === st.razlicica) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina);
+      // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)
+      const lj = cistJezicek(l.vsebina.jz);
+      if (lj) st.jz = lj;
+      else if (l.vsebina.pj === 1) delete st.jz;
       st.izNaprave = true;
     } else spori.push({ st, vsebina: l.vsebina });
   }
@@ -421,6 +425,7 @@ async function odpriZvezek(zid) {
   async function odpriKazalo() {
     const i = pogon.tekoca;
     const st = strani[i];
+    let skok = null; // dotik strani v seznamu: najprej shrani urejeni jeziček, nato skoči
     const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje }), {
       t,
       esc,
@@ -431,17 +436,20 @@ async function odpriZvezek(zid) {
         d.addEventListener("click", (e) => {
           const b = e.target.closest("[data-zv-na-stran]");
           if (!b) return;
-          d.close();
-          pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
+          skok = Number(b.dataset.zvNaStran);
+          d.querySelector("form").requestSubmit();
         }),
     });
-    if (!v || samoBranje || strani[i] !== st) return;
-    const jz = cistJezicek({ ime: v.ime, b: Number(v.b) });
-    if (JSON.stringify(jz) === JSON.stringify(cistJezicek(st.jz))) return;
-    if (jz) st.jz = jz;
-    else delete st.jz;
-    shramba.shraniKasneje(zid, st);
-    izrisiSlicice();
+    if (v && !samoBranje && strani[i] === st) {
+      const jz = cistJezicek({ ime: v.ime, b: Number(v.b) });
+      if (JSON.stringify(jz) !== JSON.stringify(cistJezicek(st.jz))) {
+        if (jz) st.jz = jz;
+        else delete st.jz;
+        shramba.shraniKasneje(zid, st);
+        izrisiSlicice();
+      }
+    }
+    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
   }
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
   async function prilepiNalogo() {
@@ -1051,6 +1059,7 @@ async function odpriZvezek(zid) {
       if (z !== zid) return false;
       const i = strani.indexOf(st);
       if (i < 0) return false;
+      // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
       await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina));
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);

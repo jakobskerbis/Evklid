@@ -13,7 +13,9 @@ test("jeziček: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", (
     assert.ok(cistJezicek(j));
   }
   assert.deepEqual(cistJezicek(dobri[1]), { ime: "Integrali in vrste", b: 5 }, "presledki stisnjeni");
-  const slabi = [null, "Odvodi", [], {}, { ime: "", b: 1 }, { ime: "   ", b: 1 }, { ime: "x".repeat(41), b: 1 }, { ime: "a\u0000b", b: 1 }, { ime: "a\nb", b: 1 }, { ime: "a", b: 6 }, { ime: "a", b: -1 }, { ime: "a", b: 1.5 }, { ime: "a", b: "1" }, { ime: 5, b: 1 }];
+  // prilepljen tabulator ali nova vrstica postane presledek (prej je jeziček tiho izginil)
+  for (const j of [{ ime: "a\tb", b: 1 }, { ime: "a\nb", b: 1 }]) assert.deepEqual([cistJezicek(j), jezS(j)], [{ ime: "a b", b: 1 }, { ime: "a b", b: 1 }]);
+  const slabi = [null, "Odvodi", [], {}, { ime: "", b: 1 }, { ime: "   ", b: 1 }, { ime: "x".repeat(41), b: 1 }, { ime: "a\u0000b", b: 1 }, { ime: "a\u007fb", b: 1 }, { ime: "a", b: 6 }, { ime: "a", b: -1 }, { ime: "a", b: 1.5 }, { ime: "a", b: "1" }, { ime: 5, b: 1 }];
   for (const j of slabi) {
     assert.equal(cistJezicek(j), null, JSON.stringify(j));
     assert.equal(jezS(j), null, JSON.stringify(j));

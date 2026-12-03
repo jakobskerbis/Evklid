@@ -206,7 +206,7 @@ export const MAX_JEZICEK = 40;
 export function cistJezicek(jz) {
   if (!jz || typeof jz !== "object" || Array.isArray(jz)) return null;
   const ime = typeof jz.ime === "string" ? jz.ime.replace(/\s+/g, " ").trim() : "";
-  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(jz.ime) || !celo(jz.b, 0, 5)) return null;
+  if (!ime || ime.length > MAX_JEZICEK || /[\u0000-\u001f\u007f]/.test(ime) || !celo(jz.b, 0, 5)) return null;
   return { ime, b: jz.b };
 }
 const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
