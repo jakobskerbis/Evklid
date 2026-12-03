@@ -3,12 +3,13 @@
 import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 
-// Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc).
-export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null }) {
+// Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
+// napolni sproti).
+export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null, ob = null, brezPreklica = false, razred = "" }) {
   return new Promise((ok) => {
     const d = document.createElement("dialog");
-    d.className = "zv-okence";
-    d.innerHTML = `<form method="dialog">${html}<div class="zv-okence-gumbi"><button type="button" class="ghost" data-zv-preklici>${esc(preklici || t("zv.cancel"))}</button><button type="submit" class="${nevarno ? "danger" : "primary"}" value="ok">${esc(potrdi)}</button></div></form>`;
+    d.className = `zv-okence ${razred}`.trim();
+    d.innerHTML = `<form method="dialog">${html}<div class="zv-okence-gumbi">${brezPreklica ? "" : `<button type="button" class="ghost" data-zv-preklici>${esc(preklici || t("zv.cancel"))}</button>`}<button type="submit" class="${nevarno ? "danger" : "primary"}" value="ok">${esc(potrdi)}</button></div></form>`;
     document.body.appendChild(d);
     const form = d.querySelector("form");
     let vrednost = null;
@@ -21,13 +22,14 @@ export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null 
       }
       vrednost = Object.fromEntries(new FormData(form));
     });
-    d.querySelector("[data-zv-preklici]").addEventListener("click", () => d.close());
+    d.querySelector("[data-zv-preklici]")?.addEventListener("click", () => d.close());
     d.addEventListener("close", () => {
       d.remove();
       ok(vrednost);
     });
     d.showModal();
     d.querySelector("input[name=naslov]")?.select();
+    ob?.(d);
   });
 }
 

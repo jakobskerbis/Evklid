@@ -344,3 +344,41 @@ test("telefon 844 × 390 ležeče: naloga v vaji, tipkovnica se odpre sama, polj
     server.close();
   }
 });
+
+// AUDIT-107 (prvotni primer pilota 1. 12.: iPhone 13 Safari 390 × 664, dolga naloga): prej je bila nad tipkovnico vidna le
+// zadnja vrstica besedila (»… ulomek).«). Besedilo (13 vrstic) in polje skupaj nista višja od prostora med glavo in
+// tipkovnico, zato je polje tik nad tipkovnico in nad njim čim več besedila (vsaj 40 %; pred #1243 32 px od 258). Učenec
+// začetek prebere s pomikom navzgor: tipkovnica ostane odprta in pogleda nič ne vleče nazaj, tudi ko kartica nato zraste
+// (sledenje se ob pomiku navzgor konča). Pomik je dogodek scroll (drsnik, tipke); poteg s prstom (touchmove) ga konča takoj.
+test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad njim vsaj pol besedila, začetek s pomikom navzgor", opts, async () => {
+  await odpri(async (p) => {
+    const meri = () =>
+      p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])")?.getBoundingClientRect().top ?? null;
+        const { zgoraj } = window.vrhTest();
+        const b = document.querySelector("#view-topic .card.task .task-text").getBoundingClientRect();
+        const polje = document.querySelector("#answer").getBoundingClientRect();
+        return { tk: tk == null ? null : Math.round(tk), zgoraj: Math.round(zgoraj), besedilo: [Math.round(b.top), Math.round(b.bottom)], polje: [Math.round(polje.top), Math.round(polje.bottom)] };
+      });
+    const m = await meri();
+    const s = JSON.stringify(m);
+    assert.ok(m.polje[0] >= m.zgoraj && m.polje[1] <= m.tk, `polje je med glavo in tipkovnico: ${s}`);
+    const vidno = Math.min(m.besedilo[1], m.tk) - Math.max(m.besedilo[0], m.zgoraj);
+    assert.ok(vidno >= 0.4 * (m.besedilo[1] - m.besedilo[0]), `nad tipkovnico je vidnih vsaj 40 % besedila: ${s}`);
+    // Učenec pomakne pogled navzgor do začetka besedila (kot poteg s prstom).
+    await p.evaluate((dy) => {
+      const { sc } = window.vrhTest();
+      (sc || window).scrollBy({ top: -dy, behavior: "instant" });
+      (sc || window).dispatchEvent(new Event("scroll"));
+    }, Math.max(0, m.zgoraj - m.besedilo[0] + 4));
+    await p.waitForTimeout(400);
+    const po = await meri();
+    assert.ok(po.tk != null, `tipkovnica je po pomiku še odprta: ${JSON.stringify(po)}`);
+    assert.ok(po.besedilo[0] >= po.zgoraj && po.besedilo[0] < po.tk, `po pomiku navzgor je začetek besedila viden: ${JSON.stringify({ m, po })}`);
+    // Kartica nato zraste (pozne pisave, KaTeX): sledenje je končano, pogled ostane pri začetku besedila.
+    await p.evaluate(() => document.querySelector("#view-topic .card.task .task-text").insertAdjacentHTML("beforeend", '<span style="display:block;height:80px"></span>'));
+    await p.waitForTimeout(500);
+    const rast = await meri();
+    assert.ok(rast.besedilo[0] >= rast.zgoraj, `po rasti kartice je začetek besedila še viden: ${JSON.stringify({ po, rast })}`);
+  }, { width: 390, height: 664 });
+});

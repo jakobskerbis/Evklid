@@ -1,4 +1,4 @@
-// Zvezek: vrstica orodij (pero, označevalnik, radirka, ravnilo, barve, debeline, razveljavi in ponovi).
+// Zvezek: vrstica orodij (pero, označevalnik, radirka, ravnilo, šestilo, kotomer, barve, debeline, razveljavi in ponovi).
 // Izbira orodja ostane na napravi (localStorage evklid.zvezek.orodja; ni osebni podatek).
 import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA } from "./poteza.js";
 
@@ -6,6 +6,9 @@ const KLJUC = "evklid.zvezek.orodja";
 // Lucide nima označevalnika v naboru aplikacije (public/icons.js): majhna lastna risba v istem slogu.
 // Laso (Lucide »lasso-select«, ni v naboru aplikacije): obkroži zapis, da ga Evklid prebere in izračuna.
 const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z"/></svg>`;
+// Šestilo (Lucide »drafting-compass«) in kotomer: nista v naboru aplikacije, lastni risbi v istem slogu.
+const SESTILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>`;
+const KOTOMER_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18 17 11"/><path d="M12 9v1.5M7.5 10.5l.8 1.2M16.5 10.5l-.8 1.2"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
 
 function preberi() {
@@ -23,9 +26,9 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obOrodje = () => {}, obEvklid = () => false, laso = true }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true }) {
   const st = preberi();
-  let ravnilo = false;
+  let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
   const shrani = () => {
     try {
@@ -39,9 +42,14 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb('data-orodje="pero"', icon("pencil"), t("zv.pen"))}
         ${gumb('data-orodje="oznacevalec"', OZN_IKONA, t("zv.highlighter"))}
         ${gumb('data-orodje="radirka"', icon("eraser"), t("zv.eraser"))}
-        ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
         ${laso ? gumb('data-orodje="laso"', LASO_IKONA, t("zv.lasso")) : ""}
         ${laso ? gumb("data-evklid", `<span class="zv-oko">${icon("eye")}</span><span class="zv-oko-ne">${icon("eye-off")}</span>`, t("zv.hideEvklid")) : ""}
+      </div>
+      <button type="button" class="zv-gumb zv-prip-gumb" data-prip aria-expanded="false" aria-controls="zv-prip" aria-label="${esc(t("zv.instruments"))}" title="${esc(t("zv.instruments"))}">${icon("ruler")}</button>
+      <div class="zv-skupina zv-prip" id="zv-prip" role="group" aria-label="${esc(t("zv.instruments"))}">
+        ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
+        ${gumb("data-sestilo", SESTILO_IKONA, t("zv.compass"))}
+        ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -61,6 +69,10 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
     el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
+    el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
+    el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
+    // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
+    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer);
     const ev = el.querySelector("[data-evklid]");
     if (ev) {
       // stalno ime gumba, stanje v aria-pressed (vzorec preklopnega gumba); namig pove, kaj naredi dotik
@@ -78,14 +90,41 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   const odpriSlog = (da) => {
     el.classList.toggle("zv-slog-odprt", da);
     el.querySelector("[data-slog]")?.setAttribute("aria-expanded", String(da));
+    if (da) odpriPrip(false);
   };
+  // Telefon: ravnilo, šestilo in kotomer pod enim gumbom (okence kot pri barvah).
+  const odpriPrip = (da) => {
+    el.classList.toggle("zv-prip-odprt", da);
+    el.querySelector("[data-prip]")?.setAttribute("aria-expanded", String(da));
+    if (da) odpriSlog(false);
+  };
+  // Izbira v okencu (telefon) ga zapre; fokus gre nazaj na gumb okenca (izbrani gumb se skrije).
+  const zapriPrip = (b) => {
+    const odprto = el.classList.contains("zv-prip-odprt");
+    odpriPrip(false);
+    if (odprto && b.contains(document.activeElement)) el.querySelector("[data-prip]")?.focus();
+  };
+  // Esc zapre odprto okence (barve ali pripomočki) in vrne fokus na njegov gumb.
+  el.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const k = el.classList.contains("zv-prip-odprt") ? "data-prip" : el.classList.contains("zv-slog-odprt") ? "data-slog" : null;
+    if (!k) return;
+    e.preventDefault();
+    odpriSlog(false);
+    odpriPrip(false);
+    el.querySelector(`[${k}]`)?.focus();
+  });
   // Dotik zunaj okenca ga zapre.
-  const zunaj = (e) => el.classList.contains("zv-slog-odprt") && !e.target.closest?.(".zv-slog, [data-slog]") && odpriSlog(false);
+  const zunaj = (e) => {
+    if (el.classList.contains("zv-slog-odprt") && !e.target.closest?.(".zv-slog, [data-slog]")) odpriSlog(false);
+    if (el.classList.contains("zv-prip-odprt") && !e.target.closest?.(".zv-prip, [data-prip]")) odpriPrip(false);
+  };
   document.addEventListener("pointerdown", zunaj, true);
   const klik = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.hasAttribute("data-slog")) return odpriSlog(!el.classList.contains("zv-slog-odprt"));
+    if (b.hasAttribute("data-prip")) return odpriPrip(!el.classList.contains("zv-prip-odprt"));
     if (b.dataset.barva || b.dataset.debelina) odpriSlog(false);
     const prej = st.orodje;
     if (b.dataset.orodje) st.orodje = b.dataset.orodje;
@@ -93,7 +132,9 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.dataset.debelina) st.debelina = Number(b.dataset.debelina);
     else if (b.hasAttribute("data-razveljavi")) return obRazveljavi();
     else if (b.hasAttribute("data-ponovi")) return obPonovi();
-    else if (b.hasAttribute("data-ravnilo")) ravnilo = obRavnilo();
+    else if (b.hasAttribute("data-ravnilo")) (ravnilo = obRavnilo()), zapriPrip(b);
+    else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), zapriPrip(b);
+    else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), zapriPrip(b);
     else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
     shrani();
     osvezi();
