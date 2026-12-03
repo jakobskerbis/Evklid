@@ -122,7 +122,8 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
       async function potrdi(dejanje) {
         if (dejanje !== "odstrani" && polje.value !== izracunanZa) await osvezi();
         if (!odprta || odprta.el !== el) return;
-        const d = dejanje || (namen === "skica" && gSkica && !gSkica.disabled ? "skica" : namen === "graf" && !gGraf.disabled ? "graf" : namen === "tabela" && !gTabela.disabled ? "tabela" : !gRacun.disabled ? "racun" : !gGraf.disabled ? "graf" : null);
+        // skica: Enter le preveri (nikoli ne nariše pravega grafa ali zapiše rezultata, to bi izdalo rešitev)
+        const d = dejanje || (namen === "skica" ? (gSkica && !gSkica.disabled ? "skica" : null) : namen === "graf" && !gGraf.disabled ? "graf" : namen === "tabela" && !gTabela.disabled ? "tabela" : !gRacun.disabled ? "racun" : !gGraf.disabled ? "graf" : null);
         if (!d) return;
         const gumb = { racun: gRacun, tabela: gTabela, skica: gSkica, graf: gGraf }[d];
         if (d !== "odstrani" && (!gumb || gumb.disabled)) return;

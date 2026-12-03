@@ -94,6 +94,8 @@
   "zv.sketch.check": "Controlla lo schizzo",
   "zv.sketch.wait": "Evklid sta guardando il tuo schizzo …",
   "zv.sketch.none": "Non riesco a controllare questo schizzo. Cerchia gli assi, la curva e la funzione.",
+  "zv.sketch.off": "Il controllo dello schizzo al momento non è disponibile.",
+  "zv.sketch.tooMany": "Troppe richieste in poco tempo. Aspetta un minuto.",
   "zv.write": "Scrivi il risultato",
   "zv.readTitle": "Ho letto",
   "zv.editTitle": "Nota di Evklid",

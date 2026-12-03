@@ -108,7 +108,8 @@ export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI
 // --- branje ---
 
 // Slika izbranih potez za branje: črno črnilo na belem, enaka velikost kot pri oknu »Piši« (public/crnilo.js).
-export function slikaIzbora(poteze) {
+// mreza: velikost kvadratka strani (preveri skico: svetla mreža zvezka kot merilo), 0 = brez mreže
+export function slikaIzbora(poteze, { mreza = 0 } = {}) {
   const pts = poteze.flatMap((s) => s.pts);
   if (!pts.length) return null;
   const b = okvir(pts);
@@ -122,6 +123,15 @@ export function slikaIzbora(poteze) {
   g.fillStyle = "#fff";
   g.fillRect(0, 0, W, H);
   g.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+  if (mreza > 0 && mreza * k >= 4) {
+    const x1 = x0 + W / k, y1 = y0 + H / k;
+    g.strokeStyle = "#c8c8c8";
+    g.lineWidth = 1 / k;
+    g.beginPath();
+    for (let x = Math.ceil(x0 / mreza) * mreza; x <= x1; x += mreza) (g.moveTo(x, y0), g.lineTo(x, y1));
+    for (let y = Math.ceil(y0 / mreza) * mreza; y <= y1; y += mreza) (g.moveTo(x0, y), g.lineTo(x1, y));
+    g.stroke();
+  }
   g.strokeStyle = "#000";
   g.fillStyle = "#000";
   g.lineCap = "round";
@@ -1102,6 +1112,12 @@ export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = 
 }
 // Lastnosti pravega grafa za Preveri mojo skico (ideja 9): ničle, presečišče z osjo y, ekstremi v oknu, ki bi ga izbral
 // graf, in smer na robovih okna; besedilo za model (pike, decimalna pika). null, ko zapis ni funkcija y = f(x).
+// Lastnosti pravega grafa za »Preveri mojo skico« (ideja 9): besedilo za model (vrstice s stalnimi začetki, strežnik
+// server/zvezek.js VRSTICE_LASTNOSTI sprejme le te). Ničle, ekstremi in asimptote v oknu grafa in, pri neperiodičnih
+// funkcijah, na x od −1000 do 1000 (x²/1000 − 3, (x − 300)²); definicijsko območje in ničle na njegovem robu (√x pri 0);
+// presečišče z osjo y iz f(0), ne iz okna. Pri radianih x v večkratnikih π, pri stopinjah z °.
+const OBSEG_LASTNOSTI = 1000;
+const MAX_TOCK_LASTNOSTI = 5;
 export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
   const r = await izracunaj(vnos, { comma: false, rad, vars, par: {} });
   if (!r.tabela) return null;
@@ -1115,22 +1131,118 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
     okno = fitModelView(model, { W: GRAF_W, H: GRAF_H, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
   } catch {}
   const [a, b] = okno ? [okno.xmin, okno.xmax] : [-5, 5];
-  const f = (x) => toNum(o.fn(x));
-  const st = (v) => String(Math.round(v * 100) / 100 || 0) + "";
-  const tocka = (p) => `(${st(p.x)}${P > 0 && !rad ? "°" : ""}, ${st(p.y)})`;
+  const f = (x) => {
+    try {
+      return toNum(o.fn(x));
+    } catch {
+      return NaN;
+    }
+  };
+  const st = (v) => String(Math.round(v * 100) / 100 || 0);
+  const zPi = (x) => {
+    const k = x / Math.PI;
+    const d = [1, 2, 3, 4, 6].find((d) => Math.abs(k * d - Math.round(k * d)) < 1e-6);
+    if (!d) return st(x);
+    const n = Math.round(k * d);
+    return n === 0 ? "0" : `${n === 1 ? "" : n === -1 ? "-" : n}π${d > 1 ? "/" + d : ""}`;
+  };
+  const zx = (x) => (P > 0 ? (rad ? zPi(x) : st(x) + "°") : st(x));
+  const tocka = (p) => `(${zx(p.x)}, ${st(p.y)})`;
+  // obseg: pri periodičnih ena perioda (okno), sicer tudi daleč zunaj okna
+  const [A, B] = P > 0 ? [a, b] : [Math.min(a, -OBSEG_LASTNOSTI), Math.max(b, OBSEG_LASTNOSTI)];
+  const N = P > 0 ? 800 : 8000, h = (B - A) / N;
   let tocke = [];
   try {
-    tocke = specialPoints(o.fn, a, b, 800);
+    tocke = specialPoints(o.fn, a, b, 800).filter((p) => p.type !== "yint");
   } catch {}
+  if (P <= 0) {
+    try {
+      tocke = tocke.concat(specialPoints(o.fn, A, B, N).filter((p) => p.type !== "yint" && (p.x < a || p.x > b)));
+    } catch {}
+  }
+  const xs = Array.from({ length: N + 1 }, (_, i) => A + i * h);
+  const ys = xs.map(f);
+  const def = (y) => !Number.isNaN(y);
+  // rob definicijskega območja med sosednjima vzorcema: točka na definirani strani, zaokrožena, če je tam definirana
+  const rob = (x0, x1) => {
+    const d0 = def(f(x0));
+    for (let k = 0; k < 80; k++) {
+      const m = (x0 + x1) / 2;
+      if (def(f(m)) === d0) x0 = m;
+      else x1 = m;
+    }
+    const e = d0 ? x0 : x1, er = Math.round(e * 1e6) / 1e6, s = d0 ? -1 : 1; // s: smer v definirano stran
+    const yr = f(er);
+    // rob je v območju (√x pri 0; ln x pri 0 da −∞: pol)
+    if (def(yr)) return { x: er, vkljucen: Number.isFinite(yr), asimptota: !Number.isFinite(yr), nicla: Math.abs(yr) < 1e-9 };
+    // rob ni v območju: pol, če vrednosti proti robu hitro rastejo (tan 90°)
+    const blizu = f(e), dlje = f(e + s * 1e-3 * (1 + Math.abs(e)));
+    return { x: Math.abs(er - e) < 1e-6 ? er : e, vkljucen: false, asimptota: Math.abs(blizu) > 20 && Math.abs(blizu) > 3 * Math.abs(dlje), nicla: false };
+  };
+  const asimptote = [];
+  const dodajAsimptoto = (x) => {
+    if (!asimptote.some((q) => Math.abs(q - x) < h)) asimptote.push(x);
+  };
+  const dodajNiclo = (x) => {
+    if (!tocke.some((p) => p.type === "root" && Math.abs(p.x - x) < h)) tocke.push({ x, y: 0, type: "root" });
+  };
+  const deli = [];
+  let zacetek = null;
+  for (let i = 0; i <= N; i++) {
+    const y = ys[i];
+    if (def(y) && zacetek === null) zacetek = i === 0 ? { x: -Infinity } : rob(xs[i - 1], xs[i]);
+    if (def(y) && (i === N || !def(ys[i + 1]))) {
+      deli.push([zacetek, i === N ? { x: Infinity } : rob(xs[i], xs[i + 1])]);
+      zacetek = null;
+    }
+    // pol znotraj definiranega dela: neskončen osamljen vzorec (1/x pri 0) ali skok čez os z velikimi vrednostmi
+    if (i > 0 && i < N && !Number.isFinite(y) && def(y) && Number.isFinite(ys[i - 1]) && Number.isFinite(ys[i + 1])) dodajAsimptoto(xs[i]);
+    if (i < N && Number.isFinite(y) && Number.isFinite(ys[i + 1]) && y !== 0 && ys[i + 1] !== 0 && y < 0 !== ys[i + 1] < 0) {
+      let x0 = xs[i], x1 = xs[i + 1];
+      for (let k = 0; k < 80; k++) {
+        const m = (x0 + x1) / 2;
+        if (f(m) < 0 === y < 0) x0 = m;
+        else x1 = m;
+      }
+      if (Math.abs(f((x0 + x1) / 2)) > 1e6) dodajAsimptoto((x0 + x1) / 2);
+    }
+  }
+  for (const [l, d] of deli)
+    for (const m of [l, d]) {
+      if (!Number.isFinite(m.x)) continue;
+      if (m.asimptota) dodajAsimptoto(m.x);
+      if (m.nicla) dodajNiclo(m.x);
+    }
+  // najbližje oknu (sredini), urejene po x; več jih nakaže »…«
+  const sredina = (a + b) / 2;
+  const izpis = (arr, fmt) => {
+    const izbrane = [...arr].sort((p, q) => Math.abs(p.x - sredina) - Math.abs(q.x - sredina)).slice(0, MAX_TOCK_LASTNOSTI);
+    return izbrane.sort((p, q) => p.x - q.x).map(fmt).join(", ") + (arr.length > MAX_TOCK_LASTNOSTI ? ", …" : "");
+  };
+  // »ničle« iz podkoračitve (e^x pri x < −745 je 0) niso ničle
+  tocke = tocke.filter((p) => p.type !== "root" || ![f(p.x - h), f(p.x + h)].filter(Number.isFinite).every((v) => Math.abs(v) < 1e-250));
   const vrsta = (t) => tocke.filter((p) => p.type === t);
   const vrstice = [`funkcija: y = ${r.graf[0].replace(/^\s*y\s*=\s*/, "")}${P > 0 ? (rad ? " (x v radianih)" : " (x v stopinjah)") : ""}`];
+  if (P <= 0 && deli.length && !(deli.length === 1 && deli[0][0].x === -Infinity && deli[0][1].x === Infinity)) {
+    const del = ([l, d]) => {
+      const [lk, dk] = [Number.isFinite(l.x), Number.isFinite(d.x)];
+      if (lk && !dk) return `x ${l.vkljucen ? "≥" : ">"} ${zx(l.x)}`;
+      return lk || dk ? `${lk ? `${zx(l.x)} ${l.vkljucen ? "≤" : "<"} ` : ""}x ${d.vkljucen ? "≤" : "<"} ${zx(d.x)}` : "vse x";
+    };
+    vrstice.push(`definirana za ${deli.slice(0, 4).map(del).join(" ali ")}${deli.length > 4 ? " ali …" : ""}`);
+  }
   const nicle = vrsta("root");
-  vrstice.push(nicle.length ? `ničle: ${nicle.map((p) => `x = ${st(p.x)}`).join(", ")}` : `ničel na x od ${st(a)} do ${st(b)} ni`);
-  const yint = vrsta("yint")[0];
-  vrstice.push(yint ? `presečišče z osjo y: ${tocka(yint)}` : "os y: graf je ne seka");
-  for (const [t, ime] of [["min", "minimum"], ["max", "maksimum"]]) if (vrsta(t).length) vrstice.push(`${ime}: ${vrsta(t).map(tocka).join(", ")}`);
-  const ya = f(a), yb = f(b);
-  if (Number.isFinite(ya) && Number.isFinite(yb)) vrstice.push(`levo (x = ${st(a)}) y = ${st(ya)}, desno (x = ${st(b)}) y = ${st(yb)}`);
+  vrstice.push(nicle.length ? `ničle: ${izpis(nicle, (p) => `x = ${zx(p.x)}`)}` : `ničel na x od ${zx(A)} do ${zx(B)} ni`);
+  const y0 = f(0);
+  vrstice.push(Number.isFinite(y0) ? `presečišče z osjo y: ${tocka({ x: 0, y: y0 })}` : "os y: graf je ne seka");
+  for (const [t, ime] of [["min", "minimum"], ["max", "maksimum"]]) if (vrsta(t).length) vrstice.push(`${ime}: ${izpis(vrsta(t), tocka)}`);
+  if (asimptote.length) vrstice.push(`navpična asimptota: ${izpis(asimptote.map((x) => ({ x })), (p) => `x = ${zx(p.x)}`)}`);
+  // vedenje na robovih okna: prvi in zadnji definirani vzorec v oknu
+  const vOknu = Array.from({ length: 401 }, (_, i) => a + ((b - a) * i) / 400).map((x) => ({ x, y: f(x) })).filter((p) => Number.isFinite(p.y));
+  if (vOknu.length > 1) {
+    const [l, d] = [vOknu[0], vOknu[vOknu.length - 1]];
+    vrstice.push(`levo (x = ${zx(l.x)}) y = ${st(l.y)}, desno (x = ${zx(d.x)}) y = ${st(d.y)}`);
+  }
   return vrstice.join("\n").slice(0, 800);
 }
 

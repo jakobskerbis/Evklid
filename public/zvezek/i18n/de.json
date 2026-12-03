@@ -94,6 +94,8 @@
   "zv.sketch.check": "Skizze prüfen",
   "zv.sketch.wait": "Evklid sieht sich deine Skizze an …",
   "zv.sketch.none": "Diese Skizze kann ich nicht sicher prüfen. Kreise Achsen, Kurve und Funktion ein.",
+  "zv.sketch.off": "Die Skizzenprüfung ist gerade nicht verfügbar.",
+  "zv.sketch.tooMany": "Zu viele Anfragen in kurzer Zeit. Warte eine Minute.",
   "zv.write": "Ergebnis eintragen",
   "zv.readTitle": "Ich habe gelesen",
   "zv.editTitle": "Evklids Eintrag",

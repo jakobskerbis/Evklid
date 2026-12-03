@@ -417,7 +417,7 @@ async function odpriZvezek(zid) {
     const ok = iz.okvir;
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
-    if (dejanje === "skica") return preveriSkico(iz, stran, sid, { image, vnos, rad, vars });
+    if (dejanje === "skica") return preveriSkico(iz, stran, sid, { vnos, rad, vars });
     if (dejanje === "tabela") {
       const tab = await novaTabela(ok, stran, st, { vnos, rad, vars });
       if (tab) pogon.dodajPredmet(i, { vrsta: "tabela", ...osnova, ...tab });
@@ -536,17 +536,20 @@ async function odpriZvezek(zid) {
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): učenec obkroži skico grafa z zapisom funkcije; Evklid prebere funkcijo
   // (učenec jo potrdi), kalkulator izračuna lastnosti pravega grafa (ničle, teme …), model presodi, ali se skica ujema.
   // Ocena gre v rob kot namig (✓ ali ✗ in en stavek).
-  async function preveriSkico(iz, stran, sid, { image, vnos, rad, vars }) {
+  // Slika ima svetle kvadratke zvezka (merilo skice brez številk na oseh); prepis bere sliko brez njih.
+  async function preveriSkico(iz, stran, sid, { vnos, rad, vars }) {
     const lastnosti = await lastnostiGrafa(vnos, { rad, vars }).catch(() => null);
     if (!lastnosti) return D.toast(t("zv.sketch.none"));
+    const slika = slikaIzbora(iz.poteze, { mreza: stran.predloga === "karo" ? KARO : 0 });
+    if (!slika) return;
     D.toast(t("zv.sketch.wait"));
     let r;
     try {
-      r = await zahtevajSkico(sid, image, { jezik: uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl", vnos, lastnosti });
+      r = await zahtevajSkico(sid, slika, { jezik: uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl", vnos, lastnosti });
     } catch (e) {
-      return D.toast(e?.mreza ? t("off.noConnection") : e?.code === "prevec" ? t("zv.hint.tooMany") : currentLang() === "sl" && e?.message ? e.message : t("zv.hint.off"));
+      return D.toast(e?.mreza ? t("off.noConnection") : e?.code === "prevec" ? t("zv.sketch.tooMany") : t("zv.sketch.off"));
     }
-    if (!r.ocena) return D.toast(t(r.code === "mock" ? "zv.hint.off" : "zv.sketch.none"));
+    if (!r.ocena) return D.toast(t(r.code === "mock" ? "zv.sketch.off" : "zv.sketch.none"));
     const i = strani.indexOf(stran);
     if (i < 0 || stran.predmeti.length >= MAX_PREDMETOV) return;
     const besedilo = `${r.ocena === "prav" ? "✓" : "✗"} ${r.opis}`;

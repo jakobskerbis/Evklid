@@ -524,6 +524,44 @@ test("Zvezek: Preveri mojo skico (funkcija se prebere, lastnosti izračuna kalku
   );
 });
 
+test("Zvezek: Preveri skico z Enter le preveri (krožnica ne nariše pravega grafa)", opts, async () => {
+  const skice = [];
+  await withServer(
+    ["x^2+y^2=4"],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Skica" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await napisiRacun(p, 100, 200);
+        await p.locator('[data-orodje="laso"]').click();
+        await poteza(p, elipsa(126, 215, 60, 40));
+        await p.locator('.zv-izbor-okence [data-namen="skica"]').click();
+        const polje = p.locator(".zv-prepis input");
+        await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "x^2+y^2=4", null, { timeout: 15000 });
+        await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="graf"]')?.disabled, null, { timeout: 15000 });
+        assert.equal(await p.locator('.zv-prepis [data-dejanje="skica"]').isDisabled(), true, "krožnica ni graf funkcije y = f(x)");
+        await polje.press("Enter");
+        await p.waitForTimeout(300);
+        assert.equal(await p.locator(".zv-prepis").isVisible(), true, "plošča ostane odprta");
+        assert.equal(await p.locator(".zv-predmet").count(), 0, "Enter ne nariše pravega grafa");
+        // funkcija: Enter preveri skico; ponaredek je ne zna oceniti → obvestilo, nič na strani
+        await polje.fill("y=2x");
+        await polje.press("Enter");
+        await p.waitForFunction(() => /zanesljivo preveriti/.test(document.querySelector("#toast")?.textContent || ""), null, { timeout: 15000 });
+        assert.equal(await p.locator(".zv-predmet").count(), 0);
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { skice },
+  );
+});
+
 test("Zvezek: spremenljivke na strani (a = 5 zgoraj, računi nižje ga uporabijo in se osvežijo)", opts, async () => {
   await withServer(["a=5", "2a+1"], async ({ base, signup }) => {
     const a = await signup(A);

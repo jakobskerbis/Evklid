@@ -94,6 +94,8 @@
   "zv.sketch.check": "Vázlat ellenőrzése",
   "zv.sketch.wait": "Evklid nézi a vázlatodat …",
   "zv.sketch.none": "Ezt a vázlatot nem tudom megbízhatóan ellenőrizni. Karikázd be a tengelyeket, a görbét és a függvényt.",
+  "zv.sketch.off": "A vázlat ellenőrzése most nem érhető el.",
+  "zv.sketch.tooMany": "Túl sok kérés rövid idő alatt. Várj egy percet.",
   "zv.write": "Eredmény beírása",
   "zv.readTitle": "Ezt olvastam",
   "zv.editTitle": "Evklid bejegyzése",

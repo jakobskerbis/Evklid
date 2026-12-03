@@ -96,6 +96,8 @@ export default {
   "zv.sketch.check": "Preveri skico",
   "zv.sketch.wait": "Evklid gleda tvojo skico …",
   "zv.sketch.none": "Skice ne znam zanesljivo preveriti. Obkroži osi, krivuljo in zapis funkcije.",
+  "zv.sketch.off": "Preverjanje skice trenutno ni na voljo.",
+  "zv.sketch.tooMany": "Preveč prošenj v kratkem času. Počakaj minuto.",
   "zv.write": "Zapiši rezultat",
   "zv.readTitle": "Prebral sem",
   "zv.editTitle": "Evklidov zapis",

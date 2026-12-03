@@ -82,6 +82,8 @@ const z1 = (v) => Math.round(v * 10) / 10;
 export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
+// Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
+export const VRSTICE_LASTNOSTI = /^(funkcija: |definirana za |ničle: |ničel na x |presečišče z osjo y: |os y: |minimum: |maksimum: |navpična asimptota: |levo \(x = )[^\u0000-\u001f\u007f]*$/;
 // Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
 export function cistPredmet(p) {
   if (!p || typeof p !== "object" || Array.isArray(p) || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
@@ -310,8 +312,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   );
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): slika skice + funkcija + lastnosti pravega grafa (izračunal jih je
   // kalkulator na napravi) → ocena »prav« / »narobe« in en stavek (Haiku, claude.js skicaZvezka).
-  // vnos kot pri predmetih (brez kontrolnih znakov); lastnosti le vrstice, ki jih sestavi evklid.js lastnostiGrafa
-  const VRSTICE_LASTNOSTI = /^(funkcija: |ničle: |ničel na x |presečišče z osjo y: |os y: |minimum: |maksimum: |levo \(x = )[^\u0000-\u001f\u007f]*$/;
+  // vnos kot pri predmetih (brez kontrolnih znakov), lastnosti le znane vrstice (VRSTICE_LASTNOSTI)
   const preveriSkico = (b) => {
     const { vnos, lastnosti } = b;
     if (typeof vnos !== "string" || !vnos.trim() || vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(vnos)) return "Manjka funkcija ali lastnosti grafa.";
