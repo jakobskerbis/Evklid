@@ -58,6 +58,8 @@
   "zv.why.taken": "Dieses Profil ist auf einem anderen Gerät geöffnet. Die Seite bleibt auf diesem Gerät und wird gespeichert, wenn du das Profil hier wieder öffnest.",
   "zv.updated": "Geändert {date}",
   "zv.lasso": "Lasso: Schrift einkreisen",
+  "zv.hideEvklid": "Evklids Notizen ausblenden",
+  "zv.showEvklid": "Evklids Notizen einblenden",
   "zv.calc": "Berechnen",
   "zv.graph": "Graph zeichnen",
   "zv.write": "Ergebnis eintragen",

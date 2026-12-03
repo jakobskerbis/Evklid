@@ -58,6 +58,8 @@
   "zv.why.taken": "Ovaj je profil otvoren na drugom uređaju. Stranica ostaje na ovom uređaju i sprema se kad profil ponovno otvoriš ovdje.",
   "zv.updated": "Promijenjeno {date}",
   "zv.lasso": "Laso: zaokruži zapis",
+  "zv.hideEvklid": "Sakrij Evklidove zapise",
+  "zv.showEvklid": "Prikaži Evklidove zapise",
   "zv.calc": "Izračunaj",
   "zv.graph": "Nacrtaj graf",
   "zv.write": "Upiši rezultat",

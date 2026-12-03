@@ -58,6 +58,8 @@
   "zv.why.taken": "This profile is open on another device. The page stays on this device and is saved when you open the profile here again.",
   "zv.updated": "Changed {date}",
   "zv.lasso": "Lasso: circle your writing",
+  "zv.hideEvklid": "Hide Evklid's notes",
+  "zv.showEvklid": "Show Evklid's notes",
   "zv.calc": "Calculate",
   "zv.graph": "Draw graph",
   "zv.write": "Write result",
