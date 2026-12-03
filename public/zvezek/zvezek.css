@@ -88,15 +88,19 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-slog { display: flex; gap: 6px; }
 .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-@media (max-width: 599px) {
+/* pripomočki pod enim gumbom že do 639 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon) */
+@media (max-width: 639px) {
   .zv-orodja { position: relative; overflow: visible; }
-  .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: inline-flex; }
+  .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
   }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
+}
+@media (max-width: 599px) {
+  .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 8px; z-index: 2; flex-direction: column; gap: 6px; padding: 8px;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
@@ -110,7 +114,7 @@ body.zvezek-odprt { overflow: hidden; }
 }
 @media (pointer: coarse) { .zv-gumb { width: 44px; height: 44px; } }
 .zv-gumb:hover:not(:disabled) { background: var(--surface-2); }
-.zv-gumb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.zv-gumb:is([aria-pressed="true"], .zv-vklopljen) { background: var(--accent-soft); color: var(--accent); }
 .zv-gumb:disabled { opacity: 0.4; cursor: default; }
 .zv-gumb svg.i { width: 22px; height: 22px; }
 /* Skrij ali pokaži Evklidove zapise (samopreverjanje): prečrtano oko, ko so skriti */
@@ -299,5 +303,5 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-k-sredisce { fill: #1e293b; }
 .zv-kotomer text { font: 9px system-ui, sans-serif; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
 .zv-kotomer text.zv-k-znotraj { font-size: 7px; fill: #475569; }
-.zv-k-kot { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem; }
+.zv-k-kot { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: #1E40AF; color: #fff; font-weight: 600; font-size: 0.9rem; }
 .zv-k-kot[hidden] { display: none; }

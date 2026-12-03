@@ -488,6 +488,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         a.s.pts = [[...A, 0.5], [...B, 0.5]];
       } else if (a.ravna) {
         // pravokotnik, trikotnik in krog ostanejo, kot so bili prepoznani
+      } else if (a.ob && !(a.ob === "sestilo" ? sestilo : a.ob === "kotomer" ? kotomer : ravnilo)) {
+        // pripomoček je med potezo izginil (izklopljen): poteza ostane, kot je bila
       } else if (a.ob) {
         const svet = a.surove.map(([u, v]) => [u, v + oy(a.i)]);
         let d;
@@ -749,6 +751,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
 
   }
 
+  const decVejica = (() => {
+    try {
+      return (1.5).toLocaleString(document.documentElement.lang || "sl").includes(",");
+    } catch {
+      return true;
+    }
+  })();
   function postaviSestilo() {
     sestiloEl.hidden = !sestilo;
     if (!sestilo) return;
@@ -756,7 +765,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const w = 2 * (r + rob) * s;
     const cx = (sestilo.x - kam.x) * s, cy = (sestilo.y - kam.y) * s;
     Object.assign(sestiloEl.style, { width: `${w}px`, height: `${w}px`, transform: `translate(${cx - w / 2}px, ${cy - w / 2}px)` });
-    const cm = (r / (10 * MM)).toFixed(1).replace(".", ",");
+    const cm = (r / (10 * MM)).toFixed(1).replace(".", decVejica ? "," : ".");
     if (sestiloEl.dataset.r !== `${r},${s}`) {
       sestiloEl.dataset.r = `${r},${s}`;
       const m = r + rob, k = rob * 0.45;
@@ -785,6 +794,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const el = kotomerEl.querySelector(".zv-k-kot");
     el.hidden = st === null;
     if (st !== null) el.textContent = `${st}°`;
+    // oznaka se vrti s kotomerom: obrnjen kotomer (spodaj navzgor) jo obrne nazaj pokonci
+    const k = (((kotomer?.kot || 0) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    el.style.transform = `translateX(-50%)${k > Math.PI / 2 && k < (3 * Math.PI) / 2 ? " rotate(180deg)" : ""}`;
     kotomerEl.dataset.kot = st ?? "";
   }
 
@@ -828,8 +840,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (kretnja) return zacniKretnjo(e.pointerId);
     if (tip === "touch") {
       const w = vSvet(x, y), rob = SESTILO.rob / kam.s;
-      const blizu = (p) => Math.hypot(w[0] - p[0], w[1] - p[1]) <= rob;
-      const cilj = sestilo && blizu(rocajSestila(sestilo)) ? [sestilo, "razpon"] : sestilo && blizu([sestilo.x, sestilo.y]) ? [sestilo, "sestilo"] : kotomer && naKotomeru(w, kotomer) ? [kotomer] : ravnilo && naRavnilu(w, ravnilo) ? [ravnilo] : null;
+      const d = (p) => Math.hypot(w[0] - p[0], w[1] - p[1]);
+      // majhen šestilo: ročaj in središče se prekrivata, zato prime bližji od obeh
+      const dR = sestilo ? d(rocajSestila(sestilo)) : Infinity, dS = sestilo ? d([sestilo.x, sestilo.y]) : Infinity;
+      // iz središča kotomera prst nariše krak (ne premakne kotomera)
+      const vKotomeru = kotomer && naKotomeru(w, kotomer) && d([kotomer.x, kotomer.y]) > rob;
+      const cilj = Math.min(dR, dS) <= rob ? (dR < dS ? [sestilo, "razpon"] : [sestilo, "sestilo"]) : vKotomeru ? [kotomer] : ravnilo && naRavnilu(w, ravnilo) ? [ravnilo] : null;
       if (cilj) {
         ravniloVlek = { ids: [e.pointerId], cilj: cilj[0], nacin: cilj[1] || null, surovKot: cilj[0].kot ?? 0, surov: { x: cilj[0].x, y: cilj[0].y } };
         ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: 0 };

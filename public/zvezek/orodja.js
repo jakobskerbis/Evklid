@@ -71,7 +71,8 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
-    el.querySelector("[data-prip]")?.setAttribute("aria-pressed", String(ravnilo || sestilo || kotomer));
+    // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
+    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer);
     const ev = el.querySelector("[data-evklid]");
     if (ev) {
       // stalno ime gumba, stanje v aria-pressed (vzorec preklopnega gumba); namig pove, kaj naredi dotik
@@ -97,6 +98,22 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelector("[data-prip]")?.setAttribute("aria-expanded", String(da));
     if (da) odpriSlog(false);
   };
+  // Izbira v okencu (telefon) ga zapre; fokus gre nazaj na gumb okenca (izbrani gumb se skrije).
+  const zapriPrip = (b) => {
+    const odprto = el.classList.contains("zv-prip-odprt");
+    odpriPrip(false);
+    if (odprto && b.contains(document.activeElement)) el.querySelector("[data-prip]")?.focus();
+  };
+  // Esc zapre odprto okence (barve ali pripomočki) in vrne fokus na njegov gumb.
+  el.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const k = el.classList.contains("zv-prip-odprt") ? "data-prip" : el.classList.contains("zv-slog-odprt") ? "data-slog" : null;
+    if (!k) return;
+    e.preventDefault();
+    odpriSlog(false);
+    odpriPrip(false);
+    el.querySelector(`[${k}]`)?.focus();
+  });
   // Dotik zunaj okenca ga zapre.
   const zunaj = (e) => {
     if (el.classList.contains("zv-slog-odprt") && !e.target.closest?.(".zv-slog, [data-slog]")) odpriSlog(false);
@@ -115,9 +132,9 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.dataset.debelina) st.debelina = Number(b.dataset.debelina);
     else if (b.hasAttribute("data-razveljavi")) return obRazveljavi();
     else if (b.hasAttribute("data-ponovi")) return obPonovi();
-    else if (b.hasAttribute("data-ravnilo")) (ravnilo = obRavnilo()), odpriPrip(false);
-    else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), odpriPrip(false);
-    else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), odpriPrip(false);
+    else if (b.hasAttribute("data-ravnilo")) (ravnilo = obRavnilo()), zapriPrip(b);
+    else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), zapriPrip(b);
+    else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), zapriPrip(b);
     else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
     shrani();
     osvezi();
