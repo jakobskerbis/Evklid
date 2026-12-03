@@ -357,6 +357,8 @@ async function odpriZvezek(zid) {
   };
   const platno = koren.querySelector(".zv-platno");
   const comma = vejica();
+  // Rezultat samo na zahtevo (funkcija 5): »vstavi«, »predlagaj« (skrit, dotik ga pokaže) ali »izklop« (brez rezultata)
+  const nacinRezultata = ["predlagaj", "izklop"].includes(data.zvezek.rezultat) ? data.zvezek.rezultat : "vstavi";
   // KaTeX za rezultate (rich.js); dokler se nalaga, predmet pokaže nadomestek in se izriše, ko je knjižnica tu.
   const katex = naloziKnjiznice().catch(() => {});
   const label = (k) => t(`gc.poi.${k}`);
@@ -422,6 +424,12 @@ async function odpriZvezek(zid) {
             });
         })
         .catch(() => (el.dataset.ok = "0"));
+    } else if (p.sk === 1) {
+      // skrit rezultat (funkcija 5): bled »= ?« v velikosti rezultata, dotik ga pokaže
+      el.style.fontSize = `${p.v}px`;
+      el.classList.add("zv-skrit");
+      el.innerHTML = `<span class="zv-skrit-rez" aria-hidden="true">= ?</span>`;
+      el.setAttribute("aria-label", t("zv.result.hiddenLabel", { vnos: p.vnos }));
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
       const st = strani.find((s) => s.predmeti?.includes(p));
@@ -1098,12 +1106,13 @@ async function odpriZvezek(zid) {
     const berem = beri(image);
     // spremenljivke na mestu, kamor pride zapis (desno od izbora, v njegovi vrstici)
     const vars = await spremenljivkeNa(stran.predmeti, { x: iz.okvir.x1 + 12, y: (iz.okvir.y0 + iz.okvir.y1) / 2, v: visinaPisave(iz.okvir.h) }).catch(() => ({}));
-    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars });
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars, rezultat: nacinRezultata });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
     const ok = iz.okvir;
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
+    if (dejanje === "racun" && nacinRezultata === "izklop") return;
     if (dejanje === "skica") return preveriSkico(iz, stran, sid, { vnos, rad, vars });
     if (dejanje === "tabela") {
       const tab = await novaTabela(ok, stran, st, { vnos, rad, vars });
@@ -1155,7 +1164,7 @@ async function odpriZvezek(zid) {
       const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
       const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
-      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r, ...(nacinRezultata === "predlagaj" ? { sk: 1 } : {}) });
     }
     orodja.nastaviOrodje("pero");
   }
@@ -1338,6 +1347,11 @@ async function odpriZvezek(zid) {
   }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
+    // skrit rezultat (funkcija 5): dotik ga pokaže (Razveljavi ga spet skrije)
+    if (p.vrsta === "racun" && p.sk === 1 && !samoBranje) {
+      const { sk, ...pokazan } = p;
+      return pogon.zamenjajPredmet(p, pokazan);
+    }
     if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });

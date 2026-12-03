@@ -245,5 +245,17 @@
   "zv.trash.deleted": "Izbrisano {date}",
   "zv.trash.loadErr": "Koš nije bilo moguće učitati.",
   "zv.err.zvezek_v_kosu": "Ova bilježnica je u košu. Vrati je (Moje bilježnice → Koš) i zapis će se spremiti.",
-  "zv.err.zvezek_stran_v_kosu": "Ova stranica je u košu. Vrati je (Moje bilježnice → Koš) i zapis će se spremiti."
+  "zv.err.zvezek_stran_v_kosu": "Ova stranica je u košu. Vrati je (Moje bilježnice → Koš) i zapis će se spremiti.",
+  "zv.editNb": "Uredi bilježnicu",
+  "zv.result.mode": "Rezultat računa",
+  "zv.result.vstavi": "Zapiši odmah",
+  "zv.result.vstavi.opis": "Evklid zapiše rezultat kada odabereš »Upiši rezultat«.",
+  "zv.result.predlagaj": "Sakrij do dodira",
+  "zv.result.predlagaj.opis": "Rezultat je skriven dok ga ne dodirneš. Za vježbu.",
+  "zv.result.izklop": "Isključeno",
+  "zv.result.izklop.opis": "Evklid u ovoj bilježnici ne zapisuje rezultat (graf i tablica ostaju).",
+  "zv.result.predlagaj.plosca": "Rezultat će biti skriven. Dodirni ga kada ga želiš vidjeti.",
+  "zv.result.izklop.plosca": "U ovoj bilježnici Evklid ne zapisuje rezultat.",
+  "zv.result.hiddenLabel": "{vnos}: skriven rezultat, dodir ga pokazuje",
+  "zv.result.hiddenShort": "skriven rezultat"
 }

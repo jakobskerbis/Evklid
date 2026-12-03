@@ -752,6 +752,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (kratekTrak || kratekDotik(a, 500)) {
       if (preklopiTrak(a.i, s.pts[0][0], s.pts[0][1], { leZaprte: !kratekTrak })) return risiSvezo();
       if (kratekTrak) return risiSvezo();
+      // skrit rezultat (funkcija 5): dotik ga pokaže, pika ne nastane
+      if (skritRezultat(a.i, s.pts[0][0], s.pts[0][1])) return risiSvezo();
     }
     // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
     // nenarisana, krog izgine (razveljavi ga vrne).
@@ -817,6 +819,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       }
     }
     return false;
+  }
+  // Skrit rezultat (funkcija 5) pod točko: obPredmet ga pokaže.
+  function skritRezultat(i, x, y) {
+    const p = predmetPri(i, x, y);
+    if (p?.vrsta !== "racun" || p.sk !== 1) return false;
+    obPredmet(i, p);
+    return true;
   }
   // Poteza je dotik pisala (ali miške, ne prsta): kratka in na zaslonu manjša od 6 točk, da pika ali vejica ob krogu
   // ostane zapis.
@@ -1119,7 +1128,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (k && (samoBranje || (k.tip === "touch" && penOnly)) && e.type === "pointerup" && performance.now() - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size) {
       const [wx, wy] = vSvet(k.x, k.y);
       const i = stranPri(wx, wy);
-      if (i >= 0 && preklopiTrak(i, wx, wy - oy(i))) return void (zadnjiDotik = null);
+      if (i >= 0 && (preklopiTrak(i, wx, wy - oy(i)) || (!samoBranje && skritRezultat(i, wx, wy - oy(i))))) return void (zadnjiDotik = null);
     }
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {

@@ -245,5 +245,17 @@
   "zv.trash.deleted": "Nel cestino dal {date}",
   "zv.trash.loadErr": "Impossibile caricare il cestino.",
   "zv.err.zvezek_v_kosu": "Questo quaderno è nel cestino. Ripristinalo (I miei quaderni → Cestino) e lo scritto verrà salvato.",
-  "zv.err.zvezek_stran_v_kosu": "Questa pagina è nel cestino. Ripristinala (I miei quaderni → Cestino) e lo scritto verrà salvato."
+  "zv.err.zvezek_stran_v_kosu": "Questa pagina è nel cestino. Ripristinala (I miei quaderni → Cestino) e lo scritto verrà salvato.",
+  "zv.editNb": "Modifica quaderno",
+  "zv.result.mode": "Risultato del calcolo",
+  "zv.result.vstavi": "Scrivilo subito",
+  "zv.result.vstavi.opis": "Evklid scrive il risultato quando scegli »Scrivi il risultato«.",
+  "zv.result.predlagaj": "Nascosto fino al tocco",
+  "zv.result.predlagaj.opis": "Il risultato resta nascosto finché non lo tocchi. Per esercitarti.",
+  "zv.result.izklop": "Disattivato",
+  "zv.result.izklop.opis": "Evklid non scrive risultati in questo quaderno (grafico e tabella restano).",
+  "zv.result.predlagaj.plosca": "Il risultato sarà nascosto. Toccalo quando vuoi vederlo.",
+  "zv.result.izklop.plosca": "In questo quaderno Evklid non scrive risultati.",
+  "zv.result.hiddenLabel": "{vnos}: risultato nascosto, toccalo per vederlo",
+  "zv.result.hiddenShort": "risultato nascosto"
 }

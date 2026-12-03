@@ -75,7 +75,8 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
     if (e.key === "Escape" && odprta) (e.preventDefault(), zapri({ dejanje: null }));
   }
   // vars: spremenljivke s strani nad zapisom (a = 5), da predogled kaže isto kot zapis na strani
-  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false, vars = {} } = {}) {
+  // rezultat (funkcija 5): »predlagaj« predogled rezultata skrije (zapiše se skrit), »izklop« ga skrije in rezultata ne zapiše
+  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false, vars = {}, rezultat = "vstavi" } = {}) {
     zapri({ dejanje: null });
     return new Promise((razresi) => {
       const el = document.createElement("section");
@@ -123,13 +124,14 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           zadnji = r;
           izracunanZa = besedilo;
           vnosEl.innerHTML = r?.tex ? izrisiTex(r.tex) : "";
-          rezEl.innerHTML = r?.rez ? izrisiTex(r.rez) : "";
+          rezEl.innerHTML = !r?.rez ? "" : rezultat === "vstavi" ? izrisiTex(r.rez) : `<span class="zv-skrit-rez" aria-label="${esc(t("zv.result.hiddenShort"))}">= ?</span>`;
           const napaka = besedilo.trim() && r?.napaka ? t(r.napaka.kljuc, r.napaka.vars || {}) : "";
           stanje.textContent = napaka || (besedilo.trim() ? "" : t("zv.typeIt"));
           stanje.classList.toggle("zv-prepis-napaka", !!napaka && !!besedilo.trim());
-          opombaEl.textContent = r?.opomba ? t(r.opomba.kljuc, r.opomba.vars || {}) : "";
+          opombaEl.textContent = r?.opomba ? t(r.opomba.kljuc, r.opomba.vars || {}) : r?.rez && rezultat !== "vstavi" ? t(`zv.result.${rezultat}.plosca`) : "";
           kotiEl.hidden = !r?.koti;
-          gRacun.disabled = !r?.rez;
+          gRacun.disabled = !r?.rez || rezultat === "izklop";
+          gRacun.hidden = rezultat === "izklop";
           gGraf.disabled = !r?.graf;
           gTabela.disabled = !r?.tabela; // tabela vrednosti (ideja 8): le funkcija y = f(x)
           if (gSkica) gSkica.disabled = !r?.tabela; // skica: le graf funkcije y = f(x)

@@ -10,7 +10,8 @@
 // izračunajo in izrišejo znova iz vnosa z javnimi funkcijami kalkulatorja (public/graph/scisolve.js analyze,
 // public/graph/model.js buildModel, public/graph/plot.js GraphView); te datoteke ima seja kalkulatorja, Zvezek jih
 // samo kliče. Kar doda Evklid, je zeleno (PERO_BARVE.zelena; učencu ni na voljo).
-//   { vrsta: "racun", id, x, y, v, vnos, c }        rezultat ob zapisu; x, y = levi rob in sredina vrstice, v = višina
+//   { vrsta: "racun", id, x, y, v, vnos, c, sk? }   rezultat ob zapisu; x, y = levi rob in sredina vrstice, v = višina
+//                                                   (sk: 1 = skrit do dotika, funkcija 5)
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
 //                                                   oz? označene posebne točke (»0ext0«, ideja 7)
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
@@ -42,7 +43,8 @@ export function predmetIzZapisa(p) {
   const z1 = (v) => Math.round(v * 10) / 10;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
-  if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...o, v: z1(p.v) } : null;
+  // sk: rezultat skrit, dokler se ga učenec ne dotakne (funkcija 5, zvezek z nastavitvijo »predlagaj«)
+  if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...o, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
   // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, tocke po delih (server/zvezek.js cistiTockeNaloge)

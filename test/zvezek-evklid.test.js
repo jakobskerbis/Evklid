@@ -1201,3 +1201,71 @@ test("Zvezek: iskanje po rokopisu (ideja 15): stran, ki miruje, se v ozadju prep
     { rokopisi },
   );
 });
+
+test("rezultat samo na zahtevo (funkcija 5): skrit do dotika, izklopljen; nastavitev zvezka", opts, async () => {
+  await withServer(["2+3*4", "2+3*4"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Vaja", rezultat: "predlagaj" } })).body.zvezek;
+    assert.equal(z.rezultat, "predlagaj");
+    const { ctx, p, napake } = await odpri(base, a);
+    const vRezultatu = () => p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || "");
+    try {
+      // nastavitev v okencu »Uredi zvezek« (knjižnica)
+      await vZvezek(p);
+      await p.locator(`[data-zv-preimenuj="${z.id}"]`).click();
+      assert.equal(await p.locator('.zv-okence input[name="rezultat"][value="predlagaj"]').isChecked(), true);
+      await p.locator(".zv-okence [data-zv-preklici]").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      // plošča: predogled brez rezultata, opomba pove, da bo skrit
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="racun"]')?.disabled, null, { timeout: 15000 });
+      assert.ok(!/14/.test(await p.locator(".zv-prepis-rez").textContent()), "predogled ne pokaže rezultata");
+      assert.ok((await p.locator(".zv-prepis-opomba").textContent()).includes("skrit"));
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible", timeout: 15000 });
+      assert.ok(!/14/.test(await vRezultatu()) && /\?/.test(await vRezultatu()), "na strani skrit");
+      let s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.predmeti[0].sk, 1);
+      if (POSNETKI) await posnetek(p, "32-rezultat-skrit");
+      // dotik s pisalom: rezultat se pokaže (pika ne nastane); razveljavi ga spet skrije
+      const poteze = await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze);
+      const b = await p.locator('.zv-predmet[data-vrsta="racun"]').boundingBox();
+      const [kx, ky, ks, ox, oy] = await p.evaluate(() => {
+        const o = document.querySelector(".zv-oder");
+        const r = o.getBoundingClientRect();
+        return [...o.dataset.kamera.split(",").map(Number), r.left, r.top];
+      });
+      const tx = (b.x + b.width / 2 - ox) / ks + kx, ty = (b.y + b.height / 2 - oy) / ks + ky;
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, [[tx, ty], [tx + 0.3, ty + 0.3]], { id: 9 });
+      await p.waitForFunction(() => /14/.test(document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), poteze, "dotik ni pika");
+      s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.predmeti[0].sk, undefined);
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => /\?/.test(document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || ""));
+      // izklopljeno: plošča nima »Zapiši rezultat«, graf ostane
+      assert.equal((await a.c(`${pot}/${z.id}`, { method: "PATCH", body: { rezultat: "izklop" } })).body.zvezek.rezultat, "izklop");
+      await p.reload();
+      await p.waitForFunction(() => !document.documentElement.hasAttribute("data-zacetek"), null, { timeout: 60000 });
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "2+3*4", null, { timeout: 15000 });
+      await p.waitForFunction(() => /Evklid/.test(document.querySelector(".zv-prepis-opomba")?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(await p.locator('.zv-prepis [data-dejanje="racun"]').isVisible(), false);
+      assert.ok(!/14/.test(await p.locator(".zv-prepis-rez").textContent()));
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

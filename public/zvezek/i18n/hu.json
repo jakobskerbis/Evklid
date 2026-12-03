@@ -245,5 +245,17 @@
   "zv.trash.deleted": "Törölve: {date}",
   "zv.trash.loadErr": "A kukát nem sikerült betölteni.",
   "zv.err.zvezek_v_kosu": "Ez a füzet a kukában van. Állítsd vissza (Füzeteim → Kuka), és a jegyzet mentődik.",
-  "zv.err.zvezek_stran_v_kosu": "Ez az oldal a kukában van. Állítsd vissza (Füzeteim → Kuka), és a jegyzet mentődik."
+  "zv.err.zvezek_stran_v_kosu": "Ez az oldal a kukában van. Állítsd vissza (Füzeteim → Kuka), és a jegyzet mentődik.",
+  "zv.editNb": "Füzet szerkesztése",
+  "zv.result.mode": "Számítás eredménye",
+  "zv.result.vstavi": "Azonnal beírja",
+  "zv.result.vstavi.opis": "Evklid beírja az eredményt, amikor az »Eredmény beírása« gombot választod.",
+  "zv.result.predlagaj": "Rejtve érintésig",
+  "zv.result.predlagaj.opis": "Az eredmény rejtve marad, amíg meg nem érinted. Gyakorláshoz.",
+  "zv.result.izklop": "Kikapcsolva",
+  "zv.result.izklop.opis": "Evklid ebben a füzetben nem ír eredményt (a grafikon és a táblázat marad).",
+  "zv.result.predlagaj.plosca": "Az eredmény rejtve lesz. Érintsd meg, ha látni szeretnéd.",
+  "zv.result.izklop.plosca": "Ebben a füzetben Evklid nem ír eredményt.",
+  "zv.result.hiddenLabel": "{vnos}: rejtett eredmény, érintésre megjelenik",
+  "zv.result.hiddenShort": "rejtett eredmény"
 }

@@ -245,5 +245,17 @@
   "zv.trash.deleted": "Gelöscht {date}",
   "zv.trash.loadErr": "Der Papierkorb konnte nicht geladen werden.",
   "zv.err.zvezek_v_kosu": "Dieses Heft ist im Papierkorb. Stelle es wieder her (Meine Hefte → Papierkorb), dann wird gespeichert.",
-  "zv.err.zvezek_stran_v_kosu": "Diese Seite ist im Papierkorb. Stelle sie wieder her (Meine Hefte → Papierkorb), dann wird gespeichert."
+  "zv.err.zvezek_stran_v_kosu": "Diese Seite ist im Papierkorb. Stelle sie wieder her (Meine Hefte → Papierkorb), dann wird gespeichert.",
+  "zv.editNb": "Heft bearbeiten",
+  "zv.result.mode": "Rechenergebnis",
+  "zv.result.vstavi": "Sofort schreiben",
+  "zv.result.vstavi.opis": "Evklid schreibt das Ergebnis, wenn du »Ergebnis eintragen« wählst.",
+  "zv.result.predlagaj": "Bis zum Tippen verdeckt",
+  "zv.result.predlagaj.opis": "Das Ergebnis bleibt verdeckt, bis du darauf tippst. Zum Üben.",
+  "zv.result.izklop": "Aus",
+  "zv.result.izklop.opis": "Evklid schreibt in diesem Heft kein Ergebnis (Graph und Tabelle bleiben).",
+  "zv.result.predlagaj.plosca": "Das Ergebnis wird verdeckt. Tippe darauf, wenn du es sehen willst.",
+  "zv.result.izklop.plosca": "In diesem Heft schreibt Evklid kein Ergebnis.",
+  "zv.result.hiddenLabel": "{vnos}: verdecktes Ergebnis, Tippen zeigt es",
+  "zv.result.hiddenShort": "verdecktes Ergebnis"
 }

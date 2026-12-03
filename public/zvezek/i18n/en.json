@@ -245,5 +245,17 @@
   "zv.trash.deleted": "Deleted {date}",
   "zv.trash.loadErr": "The trash couldn't be loaded.",
   "zv.err.zvezek_v_kosu": "This notebook is in the trash. Restore it (My notebooks → Trash) and your writing will be saved.",
-  "zv.err.zvezek_stran_v_kosu": "This page is in the trash. Restore it (My notebooks → Trash) and your writing will be saved."
+  "zv.err.zvezek_stran_v_kosu": "This page is in the trash. Restore it (My notebooks → Trash) and your writing will be saved.",
+  "zv.editNb": "Edit notebook",
+  "zv.result.mode": "Calculation result",
+  "zv.result.vstavi": "Write it right away",
+  "zv.result.vstavi.opis": "Evklid writes the result when you choose »Write result«.",
+  "zv.result.predlagaj": "Hide until tapped",
+  "zv.result.predlagaj.opis": "The result stays hidden until you tap it. Good for practice.",
+  "zv.result.izklop": "Off",
+  "zv.result.izklop.opis": "Evklid writes no results in this notebook (graphs and tables still work).",
+  "zv.result.predlagaj.plosca": "The result will be hidden. Tap it when you want to see it.",
+  "zv.result.izklop.plosca": "Evklid writes no results in this notebook.",
+  "zv.result.hiddenLabel": "{vnos}: hidden result, tap to show",
+  "zv.result.hiddenShort": "hidden result"
 }

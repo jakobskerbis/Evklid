@@ -239,8 +239,8 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
 
   return {
     seznam: () => klic(""),
-    ustvari: (naslov, predloga) => klic("", { method: "POST", body: { naslov, predloga } }),
-    preimenuj: (zid, naslov) => klic(`/${zid}`, { method: "PATCH", body: { naslov } }),
+    ustvari: (naslov, predloga, rezultat) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}) } }),
+    preimenuj: (zid, naslov, rezultat) => klic(`/${zid}`, { method: "PATCH", body: { naslov, ...(rezultat ? { rezultat } : {}) } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
     // koš (funkcija 4)
