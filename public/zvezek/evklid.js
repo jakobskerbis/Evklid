@@ -268,10 +268,46 @@ const stevilka = (v, comma) => {
 // --- računanje (javne funkcije kalkulatorja) ---
 let racunalo = null;
 const naloziRacunalo = () =>
-  (racunalo ||= Promise.all([import("../graph/scisolve.js"), import("../graph/scicore.js")]).catch((e) => {
+  (racunalo ||= Promise.all([import("../graph/scisolve.js"), import("../graph/scicore.js"), import("../graph/enote.js")]).catch((e) => {
     racunalo = null;
     throw e;
   }));
+
+// --- računi z enotami (ideja 14, j 3. 12. 2026) ---
+// Kalkulator računa z enotami, ko je enota svoj žeton ⟦km⟧ (public/graph/enote.js, vstavi ga tipka). V zvezku je
+// zapis roke »5 km + 300 m« ali »72 km/h → m/s« (tudi »->« ali »v«): enota je simbol takoj za številom. Ker je
+// »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
+// kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
+const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
+const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
+const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/^u(?=[a-zA-Z])/, "μ").replace(/^l$|(?<=[mdch])l$/, "L");
+export function vEnote(besedilo, znana, spremenljivke = []) {
+  const s = String(besedilo ?? "");
+  if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
+  const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
+  if (deli.length > 2) return null;
+  const sprem = new Set(spremenljivke);
+  const dovoljena = (e) => !BREZ_ENOTE.has(e) && !sprem.has(e) && znana(e);
+  let n = 0;
+  const levo = deli[0].replace(new RegExp(`(\\d)\\s*(${ENOTA})(?![A-Za-z0-9(])`, "gu"), (m, st, e) => {
+    const c = cistaEnota(e);
+    if (!dovoljena(c)) return m;
+    n++;
+    return `${st}⟦${c}⟧`;
+  });
+  // ostale črke (spremenljivke, funkcije) zunaj žetonov: ni račun z enotami
+  if (!n || /[A-Za-zμΩ°]/u.test(levo.replace(/⟦[^⟧]*⟧/g, ""))) return null;
+  if (deli.length === 1) return levo;
+  const cilj = cistaEnota(deli[1].trim());
+  return dovoljena(cilj) || cilj === "°C" || cilj === "°F" ? `${levo}→⟦${cilj}⟧` : null;
+}
+// Napake enot v besedilih kalkulatorja (sci.js errorText).
+const NAPAKE_ENOT = { unitMismatch: "sc.errUnitMismatch", unitTemp: "sc.errUnitTemp", unitCalcOnly: "sc.errUnitCalcOnly", unitPower: "sc.errUnitPower", unitFunc: "sc.errUnitFunc", unitTarget: "sc.errUnitTarget" };
+function napakaEnot(e) {
+  if (e.code === "unitConvert") return e.info?.from ? { kljuc: "sc.errUnitConvert", vars: { from: e.info.from, to: e.info.to } } : { kljuc: "sc.errUnitConvertNone", vars: { to: e.info?.to } };
+  if (e.code === "unitUnknown") return { kljuc: "sc.errUnitUnknown", vars: { u: e.info?.u } };
+  return NAPAKE_ENOT[e.code] ? { kljuc: NAPAKE_ENOT[e.code] } : { kljuc: "zv.calc.error" };
+}
 
 // Vrednost kot v kalkulatorju (sci.js valueTex, oblika »samodejno«): numberTex da točno obliko in približek
 // (1/3 ≈ 0,333333) ali samo decimalni zapis; ocena (integral, vsota) in približek samo decimalno z »≈«.
@@ -302,7 +338,22 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
-  const [S, C] = await naloziRacunalo();
+  const [S, C, E] = await naloziRacunalo();
+  // račun z enotami (ideja 14): 5 km + 300 m = 5,3 km
+  const zEnotami = vEnote(besedilo, E.knownUnit, Object.keys(vars));
+  if (zEnotami) {
+    let u;
+    try {
+      u = S.analyze(zEnotami, { comma, deg: !rad, grad: false, vars: {}, funcs: {} });
+    } catch {
+      u = null;
+    }
+    if (!u) return { ...prazno, napaka: { kljuc: "zv.calc.error" } };
+    if (u.error) return { ...prazno, tex: "", napaka: napakaEnot(u.error) };
+    if (u.kind === "value" && Number.isFinite(u.value) && u.unit?.sym)
+      return { ...prazno, tex: u.tex || "", rez: `${u.est ? "\\approx" : "="} ${C.formatNumber(u.value, { comma }).tex}${E.unitResultTex(u.unit.sym)}`, napaka: null, enote: true };
+    return { ...prazno, napaka: { kljuc: "zv.calc.undefined" } };
+  }
   let r;
   let koti = false;
   let rabi = false; // izračun uporablja spremenljivke s strani
