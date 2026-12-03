@@ -353,3 +353,89 @@ test("preveri skico: račun brez Zvezka dobi 404, napaka AI vrne 502 in sprosti 
     { zvezekSkicaFn },
   );
 });
+
+test("prepis strani za iskanje (ideja 15): le shranjena različica, enkrat na različico, šifriran, z mejo porabe in svojo omejitvijo", async () => {
+  const klici = [];
+  const zvezekPrepisFn = async ({ imageBase64, mediaType }) => {
+    klici.push({ dolzina: imageBase64.length, mediaType });
+    return klici.length === 2 ? { text: null, usage: null, model: "ponaredek" } : { text: "Kvadratna enačba x^2-5x+6=0", usage: { input_tokens: 1600, output_tokens: 40 }, model: "claude-haiku-5-5" };
+  };
+  const prej = process.env.EVKLID_DATA_KEY;
+  process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
+  try {
+    await withServer(
+      { EVKLID_ZVEZEK_EMAILS: A },
+      async ({ signup, store }) => {
+        const a = await signup(A);
+        const pot = `/api/students/${a.sid}/zvezek`;
+        const z = (await a.c(pot, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+        const [s1] = (await a.c(`${pot}/${z.id}`)).body.strani;
+        assert.equal((await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } })).body.razlicica, 2);
+        const slika = "data:image/jpeg;base64,/9j/4AAQ";
+        const prepis = (body) => a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: s1.id, razlicica: 2, image: slika, ...body } });
+        assert.equal((await prepis({ razlicica: "2" })).status, 400);
+        assert.equal((await prepis({ image: "ni slika" })).status, 400);
+        assert.equal((await prepis({ sid: s1.id + 999 })).status, 404);
+        let r = await prepis({ razlicica: 1 });
+        assert.equal(r.status, 409, "stara različica (stran se je medtem spremenila)");
+        assert.equal(r.body.razlicica, 2);
+        assert.equal(klici.length, 0, "brez AI pred preverjanjem strani");
+        // velika slika strani (nad splošno mejo 100 KB)
+        r = await prepis({ image: `data:image/jpeg;base64,${"A".repeat(400_000)}` });
+        assert.equal(r.status, 200, JSON.stringify(r.body));
+        assert.deepEqual(r.body, { besedilo: "Kvadratna enačba x^2-5x+6=0", razlicica: 2 });
+        assert.equal(klici[0].mediaType, "image/jpeg");
+        assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n, 1, "strošek prepisa je zapisan");
+        // ista različica: shranjen prepis brez AI
+        assert.deepEqual((await prepis({})).body, { besedilo: "Kvadratna enačba x^2-5x+6=0", razlicica: 2 });
+        assert.equal(klici.length, 1);
+        // šifriran v bazi, viden v seznamu prepisov zvezka
+        const v = store.db.prepare("SELECT besedilo FROM zvezek_prepisi").get();
+        assert.ok(!v.besedilo.includes("Kvadratna"), "prepis je šifriran");
+        assert.deepEqual((await a.c(`${pot}/${z.id}/prepisi`)).body, { prepisi: [{ sid: s1.id, razlicica: 2, besedilo: "Kvadratna enačba x^2-5x+6=0" }] });
+        // nova različica: neberljivo se ne shrani (stari prepis ostane do naslednjega)
+        await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza(), poteza(80, 80)]), razlicica: 2 } });
+        r = await prepis({ razlicica: 3 });
+        assert.deepEqual(r.body, { besedilo: null, code: "neberljivo" });
+        assert.equal((await a.c(`${pot}/${z.id}/prepisi`)).body.prepisi[0].razlicica, 2);
+        r = await prepis({ razlicica: 3 });
+        assert.equal(r.body.razlicica, 3);
+        // izbris strani pobriše prepis
+        await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
+        assert.equal((await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "DELETE" })).status, 200);
+        assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0);
+        assert.deepEqual((await a.c(`${pot}/${z.id}/prepisi`)).body, { prepisi: [] });
+        // račun brez Zvezka: pot ne obstaja
+        const b = await signup(B);
+        assert.equal((await b.c(`/api/students/${b.sid}/zvezek/prepis`, { method: "POST", body: { zid: z.id, sid: s1.id, razlicica: 3, image: slika } })).status, 404);
+      },
+      { zvezekPrepisFn },
+    );
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
+    else process.env.EVKLID_DATA_KEY = prej;
+  }
+});
+
+test("prepis strani: največ 12 v minuti, namig ima svojo omejitev", async () => {
+  let n = 0;
+  const zvezekPrepisFn = async () => ({ text: `stran ${++n}`, usage: null, model: "ponaredek" });
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+      const slika = "data:image/jpeg;base64,/9j/4AAQ";
+      const strani = [(await a.c(`${pot}/${z.id}`)).body.strani[0]];
+      for (let k = 0; k < 13; k++) strani.push((await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran);
+      for (let k = 0; k < 12; k++) assert.equal((await a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: strani[k].id, razlicica: strani[k].razlicica, image: slika } })).status, 200);
+      const r = await a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: strani[12].id, razlicica: strani[12].razlicica, image: slika } });
+      assert.equal(r.status, 429);
+      assert.equal(r.body.code, "prevec");
+      assert.notEqual((await a.c(`${pot}/namig`, { method: "POST", body: { image: slika } })).status, 429, "namig ima svojo omejitev");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 12);
+    },
+    { zvezekPrepisFn },
+  );
+});

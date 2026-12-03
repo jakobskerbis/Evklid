@@ -205,5 +205,6 @@
   "zv.search.src.namig": "Hint",
   "zv.search.src.tabela": "Table",
   "zv.search.src.naloga": "Task",
-  "zv.search.src.foto": "Task from a photo"
+  "zv.search.src.foto": "Task from a photo",
+  "zv.search.src.rokopis": "Handwriting"
 }
