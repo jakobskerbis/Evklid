@@ -1623,3 +1623,75 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
     }
   });
 });
+
+// Kratek dotik z več prsti (sintetični dogodki); premik: koliko se prsti razmaknejo, trajanje: med prvim dol in zadnjim gor.
+async function dotikPrstov(p, n, { premik = 0, trajanje = 80 } = {}) {
+  await p.evaluate(
+    async ({ n, premik, trajanje }) => {
+      const oder = document.querySelector(".zv-oder");
+      const r = oder.getBoundingClientRect();
+      const ev = (type, id, x, y) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", isPrimary: id === 40, clientX: r.left + x, clientY: r.top + y, buttons: type === "pointerup" ? 0 : 1 }));
+      const ids = Array.from({ length: n }, (_, i) => 40 + i);
+      ids.forEach((id, i) => ev("pointerdown", id, 120 + i * 60, 400));
+      for (let k = 1; k <= 5; k++) ids.forEach((id, i) => ev("pointermove", id, 120 + i * 60 + ((i - 1) * premik * k) / 5, 400));
+      await new Promise((ok) => setTimeout(ok, trajanje));
+      ids.forEach((id, i) => ev("pointerup", id, 120 + i * 60 + (i - 1) * premik, 400));
+    },
+    { n, premik, trajanje },
+  );
+}
+
+test("dotik z dvema prstoma razveljavi, s tremi ponovi (funkcija 6); premik ali počasen dotik ne; namig ob gumbu enkrat", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Prsti" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // namig ob gumbu Razveljavi (na dotik), samo prvič
+      await poteza(p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
+      await p.locator("[data-razveljavi]").click();
+      await p.locator("#toast", { hasText: SL["zv.fingers.hint"] }).waitFor();
+      assert.equal(await poteze(p), 0);
+      await dotikPrstov(p, 2);
+      await p.locator("#toast", { hasText: SL["zv.fingers.noUndo"] }).waitFor();
+      // dve potezi, dva prsta: ena manj (in ne nova poteza); trije prsti: spet dve
+      await poteza(p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
+      await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "touch", id: 4 });
+      assert.equal(await poteze(p), 2);
+      await dotikPrstov(p, 2);
+      assert.equal(await poteze(p), 1, "dva prsta razveljavita");
+      await p.locator("#toast", { hasText: SL["zv.fingers.undone"] }).waitFor();
+      assert.equal(await p.locator("[data-zv-zivo]").innerText(), SL["zv.fingers.undone"]);
+      await dotikPrstov(p, 3);
+      assert.equal(await poteze(p), 2, "trije prsti ponovijo");
+      await dotikPrstov(p, 3);
+      await p.locator("#toast", { hasText: SL["zv.fingers.noRedo"] }).waitFor();
+      // razmik (povečava) in počasen dotik nista razveljavitev
+      await dotikPrstov(p, 2, { premik: 60 });
+      assert.equal(await poteze(p), 2, "povečava ne razveljavi");
+      await dotikPrstov(p, 2, { trajanje: 600 });
+      assert.equal(await poteze(p), 2, "dolg dotik ne razveljavi");
+      // namig ob gumbu se ne ponovi
+      await p.locator("[data-razveljavi]").click();
+      await p.locator("[data-ponovi]").click();
+      assert.equal(await p.locator("#toast", { hasText: SL["zv.fingers.hint"] }).count(), 0);
+      // s pisalom (samo pisalo): dlan takoj po pisanju ne razveljavi, dva prsta pozneje da
+      await poteza(p, crta([120, 500], [400, 560], 20, 5), { tip: "pen", id: 8 });
+      assert.equal(await poteze(p), 3);
+      await dotikPrstov(p, 2);
+      assert.equal(await poteze(p), 3, "dlan ob pisalu ne razveljavi");
+      await p.waitForTimeout(450);
+      await dotikPrstov(p, 2);
+      assert.equal(await poteze(p), 2, "dva prsta s pisalom razveljavita");
+      const s = await streznik(p, a.sid, z.id);
+      assert.equal(s.strani[0].vsebina.poteze.length, 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

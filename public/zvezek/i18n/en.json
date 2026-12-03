@@ -257,5 +257,10 @@
   "zv.result.izklop.plosca": "Evklid writes no results in this notebook.",
   "zv.result.hiddenLabel": "{vnos}: hidden result, tap to show",
   "zv.result.hiddenShort": "hidden result",
-  "zv.result.shown": "Result shown."
+  "zv.result.shown": "Result shown.",
+  "zv.fingers.undone": "Undone",
+  "zv.fingers.redone": "Redone",
+  "zv.fingers.noUndo": "Nothing to undo",
+  "zv.fingers.noRedo": "Nothing to redo",
+  "zv.fingers.hint": "Tip: tap with two fingers to undo, with three fingers to redo."
 }

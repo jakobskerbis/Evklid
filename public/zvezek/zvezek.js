@@ -191,6 +191,7 @@ const oznakaPole = (id, papers) => {
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
 const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
+const PRSTI_NAMIG_KEY = "evklid.zvezek.prstiNamig";
 function zacetniEpapir() {
   try {
     const v = localStorage.getItem(EPAPIR_KEY);
@@ -254,6 +255,17 @@ async function odpriZvezek(zid) {
   const slicice = koren.querySelector(".zv-slicice");
   let pogon = null;
   let brisemStran = false;
+  // gumb Razveljavi ali Ponovi na napravi na dotik: enkrat pove, da gre tudi z dvema ali tremi prsti (funkcija 6)
+  const namigPrsti = () => {
+    if (samoBranje || !naDotik()) return;
+    try {
+      if (localStorage.getItem(PRSTI_NAMIG_KEY)) return;
+      localStorage.setItem(PRSTI_NAMIG_KEY, "1");
+    } catch {
+      return;
+    }
+    D.toast(t("zv.fingers.hint"));
+  };
   let skritiZapisi = false; // »Skrij Evklidove zapise« (izvoz v PDF jih takrat ne natisne)
   // Način E-papir (j 3. 12. 2026, kartica »Da, kot na sliki«): črno-belo, brez senc in animacij (zvezek.css
   // body.zv-epapir, stran.js nastaviEpapir). Izbira je na tej napravi; brez nje je vklopljen, ko brskalnik javi zaslon
@@ -268,8 +280,8 @@ async function odpriZvezek(zid) {
     icon,
     esc,
     samoBranje,
-    obRazveljavi: () => pogon?.razveljavi(),
-    obPonovi: () => pogon?.ponovi(),
+    obRazveljavi: () => (pogon?.razveljavi(), namigPrsti()),
+    obPonovi: () => (pogon?.ponovi(), namigPrsti()),
     obRavnilo: () => pogon?.preklopiRavnilo() ?? false,
     obSestilo: () => pogon?.preklopiSestilo() ?? false,
     obKotomer: () => pogon?.preklopiKotomer() ?? false,
@@ -1003,6 +1015,15 @@ async function odpriZvezek(zid) {
       const iz = pogon?.izbor;
       if (iz) okenceIzbora?.postavi(pogon.naZaslonu(iz.i, iz.okvir));
       else if (prilepiNa) okenceIzbora?.postavi(pogon.naZaslonu(prilepiNa.i, prilepiNa.okvir), { prilepi: true });
+    },
+    // dotik z dvema ali tremi prsti (funkcija 6): kratko obvestilo in branje (tudi, ko ni česa razveljaviti)
+    obKretnjaZgodovine: (kaj) => {
+      const m = t({ razveljavi: "zv.fingers.undone", ponovi: "zv.fingers.redone", nicNazaj: "zv.fingers.noUndo", nicNaprej: "zv.fingers.noRedo" }[kaj]);
+      D.toast(m);
+      if (zivoEl) zivoEl.textContent = m;
+      try {
+        localStorage.setItem(PRSTI_NAMIG_KEY, "1"); // kretnjo pozna: namiga ob gumbu ne potrebuje
+      } catch {}
     },
     // trak (funkcija 3): prvi narisan trak na napravi pove, da ga dotik odpre; odprtje in zaprtje se prebereta
     obTrak: (dogodek) => {

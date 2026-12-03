@@ -257,5 +257,10 @@
   "zv.result.izklop.plosca": "In diesem Heft schreibt Evklid kein Ergebnis.",
   "zv.result.hiddenLabel": "{vnos}: verdecktes Ergebnis, Tippen zeigt es",
   "zv.result.hiddenShort": "verdecktes Ergebnis",
-  "zv.result.shown": "Ergebnis angezeigt."
+  "zv.result.shown": "Ergebnis angezeigt.",
+  "zv.fingers.undone": "Rückgängig gemacht",
+  "zv.fingers.redone": "Wiederholt",
+  "zv.fingers.noUndo": "Nichts rückgängig zu machen",
+  "zv.fingers.noRedo": "Nichts zu wiederholen",
+  "zv.fingers.hint": "Tipp: Mit zwei Fingern tippen macht rückgängig, mit drei Fingern wiederholt."
 }

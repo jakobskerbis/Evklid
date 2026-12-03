@@ -257,5 +257,10 @@
   "zv.result.izklop.plosca": "In questo quaderno Evklid non scrive risultati.",
   "zv.result.hiddenLabel": "{vnos}: risultato nascosto, toccalo per vederlo",
   "zv.result.hiddenShort": "risultato nascosto",
-  "zv.result.shown": "Risultato mostrato."
+  "zv.result.shown": "Risultato mostrato.",
+  "zv.fingers.undone": "Annullato",
+  "zv.fingers.redone": "Ripetuto",
+  "zv.fingers.noUndo": "Niente da annullare",
+  "zv.fingers.noRedo": "Niente da ripetere",
+  "zv.fingers.hint": "Suggerimento: tocca con due dita per annullare, con tre dita per ripetere."
 }
