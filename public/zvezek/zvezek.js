@@ -24,7 +24,7 @@ import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visina
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
-import { natisni, htmlIzvoza } from "./tisk.js";
+import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -296,7 +296,9 @@ async function odpriZvezek(zid) {
   // Element živega predmeta: izris je asinhron (modul kalkulatorja in KaTeX se naložita ob prvem predmetu).
   // Konec izrisa elementa (izvoz v PDF počaka, da se grafi, tabele in KaTeX izrišejo).
   const izrisi = new WeakMap();
-  function ustvariPredmet(p) {
+  // za.tisk: izvoz v PDF (ostrina 2 tudi na zaslonu z dpr 1)
+  function ustvariPredmet(p, za = {}) {
+    const q = za.tisk ? 2 : Math.min(2, Math.max(1, devicePixelRatio || 1));
     const el = document.createElement("div");
     let gotovo;
     el.setAttribute("role", "img");
@@ -324,7 +326,7 @@ async function odpriZvezek(zid) {
       el.style.height = `${p.h}px`;
       const st = strani.find((s) => s.predmeti?.includes(p));
       gotovo = spremenljivkeNa(st?.predmeti, p)
-        .then((vars) => izrisiTabelo(el, p, { q: Math.min(2, Math.max(1, devicePixelRatio || 1)), vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
+        .then((vars) => izrisiTabelo(el, p, { q, vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "graf") {
       el.style.width = `${p.w}px`;
@@ -333,7 +335,7 @@ async function odpriZvezek(zid) {
       const st = strani.find((s) => s.predmeti?.includes(p));
       const mreza = st?.predloga === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
-      const moznosti = (vars) => ({ label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars });
+      const moznosti = (vars) => ({ label, q, mreza, vars });
       gotovo = spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
@@ -460,14 +462,25 @@ async function odpriZvezek(zid) {
     if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
   }
   // PDF in tisk (ideja 17): tekoča stran ali cel zvezek; Evklidovi zapisi le, če niso skriti.
+  let tiskam = false; // ena priprava naenkrat (drugi klik med pripravo ne začne drugega tiska)
   async function izvozi() {
-    const i = pogon.tekoca;
+    if (tiskam) return;
+    const i = Math.max(0, pogon.tekoca);
     const v = await okence(htmlIzvoza(i, strani.length, { esc, t }), { t, esc, potrdi: t("zv.print.go"), razred: "zv-okence-izvoz" });
     if (!v || !koren.isConnected) return;
-    await import("../ucbenik-priprava.js").catch(() => {});
+    if (!globalThis.neZnaTiskati) await import("../ucbenik-priprava.js").catch(() => {});
     if (globalThis.neZnaTiskati?.(navigator.userAgent, typeof window.print === "function")) return D.toast(t("zv.print.unsupported"));
+    tiskam = true;
+    const gumb = koren.querySelector("[data-zv-tisk]");
+    if (gumb) gumb.disabled = true;
     D.toast(t("zv.print.preparing"));
-    await natisni(v.obseg === "vse" ? strani : [strani[i]], { naslov: data.zvezek.naslov, ustvariPredmet: skritiZapisi ? null : ustvariPredmet, izrisi });
+    try {
+      const r = await natisni(v.obseg === "vse" ? strani : [strani[i]], { naslov: data.zvezek.naslov, ustvariPredmet: skritiZapisi ? null : ustvariPredmet, izrisi, aktivno: () => koren.isConnected });
+      if (r?.nedokoncani) D.toast(t("zv.print.incomplete", { n: r.nedokoncani }));
+    } finally {
+      tiskam = false;
+      if (gumb) gumb.disabled = false;
+    }
   }
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
   async function prilepiNalogo() {
@@ -1107,6 +1120,7 @@ async function odpriZvezek(zid) {
       removeEventListener("pagehide", odhod);
       pogon.unici();
       orodja.unici();
+      pospraviTisk();
       await shramba.izprazni();
       shramba.pozabiOdprte();
     },

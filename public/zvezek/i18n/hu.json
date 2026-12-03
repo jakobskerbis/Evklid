@@ -168,5 +168,6 @@
   "zv.print.hint": "Megnyílik a nyomtatási ablak. Válassz nyomtatót vagy a »Mentés PDF-ként« lehetőséget. Evklid jegyzetei kinyomtatódnak, ha nincsenek elrejtve.",
   "zv.print.go": "Tovább",
   "zv.print.preparing": "Előkészítem az oldalakat …",
-  "zv.print.unsupported": "Ez a böngésző nem tud nyomtatni. Nyisd meg az Evklidet Chrome-ban, Safariban vagy az Evklid alkalmazásban."
+  "zv.print.unsupported": "Ez a böngésző nem tud nyomtatni. Nyisd meg az Evklidet Chrome-ban, Safariban vagy az Evklid alkalmazásban.",
+  "zv.print.incomplete": "Evklid néhány jegyzete ({n}) nem készült el időben. Ha hiányoznak, próbáld újra."
 }

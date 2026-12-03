@@ -978,7 +978,7 @@ test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sl
 });
 
 test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel zvezek, en list A4 na stran)", opts, async () => {
-  await withServer(["2+3"], async ({ base, signup }) => {
+  await withServer(["2+3", "y=x^2"], async ({ base, signup }) => {
     const a = await signup(A);
     const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Moj PDF" } })).body.zvezek;
     const { ctx, p, napake } = await odpri(base, a);
@@ -995,6 +995,13 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
       await p.waitForFunction(() => document.querySelector(".zv-prepis-rez")?.textContent, null, { timeout: 15000 });
       await p.locator('.zv-prepis [data-dejanje="racun"]').click();
       await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="racun"]').length === 1, null, { timeout: 15000 });
+      await napisiRacun(p, 100, 500);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 515, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="graf"]').click();
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="graf"]')?.disabled, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="graf"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas'), null, { timeout: 20000 });
       await p.locator('[data-orodje="pero"]').click();
       // ena stran: brez izbire obsega
       await p.locator("[data-zv-tisk]").click();
@@ -1004,7 +1011,10 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
       assert.equal(await p.locator(".zv-tisk-stran").count(), 1);
       assert.match(await p.locator('.zv-tisk .zv-predmet[data-vrsta="racun"]').textContent(), /5/, "zapis izrisan pred tiskom");
       assert.equal(await p.evaluate(() => document.title), "Moj PDF", "ime datoteke PDF");
-      assert.equal(await p.locator(".zv-tisk svg path").count(), 2 + 4, "papir, delitev in štiri poteze");
+      assert.equal(await p.locator(".zv-tisk svg path").count(), 2 + 8, "papir, delitev in osem potez");
+      // graf: izrisan, platno postane slika (pomnilnik)
+      assert.equal(await p.locator('.zv-tisk [data-vrsta="graf"] canvas').count(), 0);
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('.zv-tisk [data-vrsta="graf"] img')].some((i) => i.complete && i.naturalWidth >= 600)), "graf kot slika v ostrini 2");
       // druga stran, cel zvezek
       await p.locator("[data-zv-nova]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
@@ -1023,8 +1033,18 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
       const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
       if (POSNETKI) fs.writeFileSync(`${POSNETKI}/22-tisk.pdf`, pdf);
       assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length, 2, "dva lista");
+      // pospravi se ob prvem dotiku po tisku (afterprint na telefonu lahko pride prezgodaj)
+      assert.equal(await p.locator(".zv-tisk").count(), 1);
+      await p.mouse.click(5, 5);
       await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
       assert.equal(await p.evaluate(() => document.title) === "Moj PDF", false, "naslov vrnjen");
+      // skriti Evklidovi zapisi se ne natisnejo
+      await p.locator("[data-evklid]").click();
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator('.zv-okence-izvoz input[value="stran"]').check();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__tiskano === 3, null, { timeout: 20000 });
+      assert.equal(await p.locator(".zv-tisk .zv-predmet").count(), 0);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

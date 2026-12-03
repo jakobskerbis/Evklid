@@ -171,4 +171,5 @@ export default {
   "zv.print.go": "Naprej",
   "zv.print.preparing": "Pripravljam strani …",
   "zv.print.unsupported": "Ta brskalnik ne zna tiskati. Odpri Evklid v Chromu, Safariju ali aplikaciji Evklid.",
+  "zv.print.incomplete": "Nekaj Evklidovih zapisov ({n}) se ni pravočasno izrisalo. Če manjkajo, poskusi znova.",
 };

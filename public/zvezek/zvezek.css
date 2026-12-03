@@ -379,14 +379,15 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-izvoz-izbira:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .zv-izvoz-izbira input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .zv-tisk { position: fixed; left: 0; top: 0; transform: translateX(-300vw); pointer-events: none; color: #1E293B; }
-.zv-tisk-stran { width: 210mm; height: 294mm; overflow: hidden; background: #fff; break-after: page; break-inside: avoid; }
+/* list 180 × 252 mm (razmerje strani 800 × 1120) gre na A4 tudi z robovi brskalnika do 12,7 mm (Safari, iOS) */
+.zv-tisk-stran { page: zvezek; width: 180mm; height: 252mm; margin: 0 auto; overflow: hidden; background: #fff; break-after: page; break-inside: avoid; }
 .zv-tisk-stran:last-child { break-after: auto; }
-.zv-tisk-list { position: relative; width: 800px; height: 1120px; overflow: hidden; transform: scale(0.99213); transform-origin: 0 0; }
+.zv-tisk-list { position: relative; width: 800px; height: 1120px; overflow: hidden; transform: scale(0.85039); transform-origin: 0 0; }
 .zv-tisk-list > svg { position: absolute; left: 0; top: 0; }
 .zv-tisk .zv-predmet { --zv-evklid: #1E7F4F; }
 .zv-tisk :is(.zv-n-gumb, .zv-drsniki) { display: none; }
 @media print {
-  @page { size: A4 portrait; margin: 0; }
+  @page zvezek { size: A4 portrait; margin: 22mm 15mm; }
   html:has(body.zv-tiskam), body.zv-tiskam { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
   body.zv-tiskam > :not(.zv-tisk) { display: none !important; }
   body.zv-tiskam .zv-tisk { position: static; transform: none; }

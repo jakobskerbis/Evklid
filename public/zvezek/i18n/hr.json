@@ -168,5 +168,6 @@
   "zv.print.hint": "Otvara se prozor za ispis. Odaberi pisač ili »Spremi kao PDF«. Evklidove bilješke se ispisuju ako nisu skrivene.",
   "zv.print.go": "Dalje",
   "zv.print.preparing": "Pripremam stranice …",
-  "zv.print.unsupported": "Ovaj preglednik ne može ispisivati. Otvori Evklid u Chromeu, Safariju ili aplikaciji Evklid."
+  "zv.print.unsupported": "Ovaj preglednik ne može ispisivati. Otvori Evklid u Chromeu, Safariju ili aplikaciji Evklid.",
+  "zv.print.incomplete": "Neke Evklidove bilješke ({n}) nisu se na vrijeme iscrtale. Ako nedostaju, pokušaj ponovno."
 }

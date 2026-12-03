@@ -168,5 +168,6 @@
   "zv.print.hint": "The print window opens. Choose a printer or »Save as PDF«. Evklid's notes are printed unless they are hidden.",
   "zv.print.go": "Next",
   "zv.print.preparing": "Preparing pages …",
-  "zv.print.unsupported": "This browser can't print. Open Evklid in Chrome, Safari or the Evklid app."
+  "zv.print.unsupported": "This browser can't print. Open Evklid in Chrome, Safari or the Evklid app.",
+  "zv.print.incomplete": "Some of Evklid's notes ({n}) did not finish drawing in time. If they are missing, try again."
 }

@@ -53,52 +53,101 @@ export function svgStrani(stran) {
 }
 
 // Pripravi strani za tisk in odpre brskalnikov tisk. ustvariPredmet(p) → element Evklidovega zapisa (brez, ko so
-// zapisi skriti); izrisi: WeakMap element → obljuba konca izrisa (grafi, tabele, KaTeX), počakamo največ cakaj ms.
-let pospravi = null; // prejšnja priprava (če afterprint ni prišel): odstrani strani in vrni naslov
-export async function natisni(strani, { naslov = "", ustvariPredmet = null, izrisi = null, cakaj = 8000, tiskaj = () => print() } = {}) {
+// zapisi skriti); izrisi: WeakMap element → obljuba konca izrisa (grafi, tabele, KaTeX). Zapisi se izrišejo po NAHKRAT
+// hkrati, vsak čaka največ cakaj ms; platno grafa ali tabele nato postane slika (pomnilnik platen na iPadu: sto strani
+// z grafi bi sicer naenkrat zasedlo več sto MB). aktivno(): zvezek je še odprt (sicer se tisk ne odpre).
+// Vrne { nedokoncani } (zapisi, ki se v času niso izrisali) ali null, ko se tisk ni odprl.
+const NAHKRAT = 4;
+let pospravi = null; // prejšnja priprava: odstrani strani, slike in vrne naslov
+export const pospraviTisk = () => pospravi?.();
+async function vSliko(cv, url) {
+  try {
+    if (!cv.width || !cv.height) return;
+    const blob = await new Promise((ok) => cv.toBlob(ok));
+    if (!blob) return;
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(blob);
+    url.push(img.src);
+    img.alt = "";
+    img.className = cv.className;
+    img.style.cssText = cv.style.cssText;
+    img.style.width = `${cv.offsetWidth}px`;
+    img.style.height = `${cv.offsetHeight}px`;
+    cv.replaceWith(img);
+    cv.width = cv.height = 0;
+  } catch {}
+}
+export async function natisni(strani, { naslov = "", ustvariPredmet = null, izrisi = null, cakaj = 6000, aktivno = () => true, tiskaj = () => print() } = {}) {
   pospravi?.();
   document.querySelector(".zv-tisk")?.remove();
   const box = document.createElement("div");
   box.className = "zv-tisk";
   box.setAttribute("aria-hidden", "true");
-  const cakam = [];
+  const url = [];
+  const prej = document.title;
+  let ziv = true;
+  const pocisti = () => {
+    ziv = false;
+    if (pospravi === pospraviTa) pospravi = null;
+    for (const d of ["pointerdown", "keydown"]) removeEventListener(d, poTisku, true);
+    document.body.classList.remove("zv-tiskam");
+    box.remove();
+    for (const u of url) URL.revokeObjectURL(u);
+    document.title = prej;
+  };
+  // Pospravi šele ob naslednjem dotiku ali tipki po tisku (iOS in Android: »afterprint« lahko pride, preden je
+  // predogled tiska izrisan), ob zaprtju zvezka ali ob naslednjem tisku.
+  const poTisku = () => pocisti();
+  const pospraviTa = () => pocisti();
+  pospravi = pospraviTa;
+  const zapisi = [];
   for (const st of strani) {
     const list = document.createElement("section");
     list.className = "zv-tisk-stran";
     const v = document.createElement("div");
     v.className = "zv-tisk-list";
     v.innerHTML = svgStrani(st);
-    if (ustvariPredmet)
-      for (const p of st.predmeti || []) {
-        const el = ustvariPredmet(p);
-        el.classList.add("zv-predmet");
-        el.dataset.vrsta = p.vrsta;
-        el.style.transform = `translate(${p.x}px, ${p.y}px)${okvirni(p) ? "" : " translateY(-50%)"}`;
-        v.append(el);
-        if (izrisi?.get(el)) cakam.push(izrisi.get(el));
-      }
+    if (ustvariPredmet) for (const p of st.predmeti || []) zapisi.push({ p, v });
     list.append(v);
     box.append(list);
   }
   document.body.append(box);
-  let casovnik;
-  await Promise.race([Promise.allSettled(cakam), new Promise((ok) => (casovnik = setTimeout(ok, cakaj)))]);
-  clearTimeout(casovnik);
+  let nedokoncani = 0;
+  let k = 0;
+  const delavec = async () => {
+    while (k < zapisi.length && ziv) {
+      const { p, v } = zapisi[k++];
+      const el = ustvariPredmet(p, { tisk: true });
+      el.classList.add("zv-predmet");
+      el.dataset.vrsta = p.vrsta;
+      el.style.transform = `translate(${p.x}px, ${p.y}px)${okvirni(p) ? "" : " translateY(-50%)"}`;
+      v.append(el);
+      let casovnik;
+      const pravocasno = await Promise.race([(izrisi?.get(el) || Promise.resolve()).then(() => true), new Promise((ok) => (casovnik = setTimeout(ok, cakaj, false)))]);
+      clearTimeout(casovnik);
+      if (!pravocasno) nedokoncani++;
+      for (const cv of el.querySelectorAll("canvas")) await vSliko(cv, url);
+    }
+  };
+  await Promise.all(Array.from({ length: NAHKRAT }, delavec));
   await document.fonts?.ready;
-  const prej = document.title;
+  if (!ziv || !aktivno()) {
+    pocisti();
+    return null;
+  }
   if (naslov) document.title = naslov; // ime datoteke PDF
   document.body.classList.add("zv-tiskam");
-  const pocisti = () => {
-    removeEventListener("afterprint", pocisti);
-    pospravi = null;
-    document.body.classList.remove("zv-tiskam");
-    box.remove();
-    document.title = prej;
-  };
-  pospravi = pocisti;
-  addEventListener("afterprint", pocisti);
-  tiskaj();
-  return box;
+  try {
+    tiskaj();
+  } catch {
+    pocisti();
+    return null;
+  }
+  // dotik ali tipka po tisku (zajem, preden ga dobi stran)
+  setTimeout(() => {
+    if (ziv) for (const d of ["pointerdown", "keydown"]) addEventListener(d, poTisku, true);
+  }, 0);
+  return { nedokoncani, box };
 }
 
 // Okence »PDF in tisk«: tekoča stran ali cel zvezek.
