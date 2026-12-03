@@ -856,6 +856,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: koti(ravniloVlek.ids) };
       return;
     }
+    // Samo pisalo: dlan je na strani pred pisalom (kretnja samih dotikov); pisalo ne gre v kretnjo, ampak piše.
+    if (kretnja && tip === "pen" && kretnja.ids.every((id) => kazalci.get(id)?.tip === "touch")) kretnja = null;
     if (kretnja) return zacniKretnjo(e.pointerId);
     if (tip === "touch") {
       const w = vSvet(x, y), rob = SESTILO.rob / kam.s;
@@ -901,7 +903,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {
       const zdaj = performance.now();
-      const tap = zdaj - lastPen > 500 && zdaj - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size;
+      // le na napravi, ki je pisalo že videla (»Samo pisalo« brez pisala dvojni dotik ne zamenja orodja)
+      const tap = (lastPen > -Infinity || pisaloZnano()) && zdaj - lastPen > 500 && zdaj - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size;
       if (!tap) zadnjiDotik = null;
       else if (zadnjiDotik && zdaj - zadnjiDotik.t < 400 && Math.hypot(k.x - zadnjiDotik.x, k.y - zadnjiDotik.y) < 48) {
         zadnjiDotik = null;

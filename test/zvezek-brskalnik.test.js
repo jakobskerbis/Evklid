@@ -868,9 +868,38 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "false");
       await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
       assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "true");
+      // dlan na strani pred pisalom: pisalo vseeno piše (ne gre v kretnjo dlani)
+      await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const r = oder.getBoundingClientRect();
+        oder.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 40, pointerType: "touch", isPrimary: true, clientX: r.left + 500, clientY: r.top + 800, buttons: 1 }));
+      });
+      await poteza(p, crta([120, 420], [400, 470], 20, 5), { tip: "pen", id: 41 });
+      await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 40, pointerType: "touch" })));
+      assert.equal(await poteze(p), 2, "pisalo ob dlani piše");
+      // vrstica orodij gre v zaslon tudi pri 640–700 px (iPad Split View, telefon ležeče)
+      for (const w of [640, 678, 700]) {
+        await p.setViewportSize({ width: w, height: 900 });
+        const o = await p.evaluate(() => {
+          const el = document.querySelector(".zv-orodja");
+          return [el.scrollWidth, el.clientWidth];
+        });
+        assert.ok(o[0] <= o[1] + 1, `${w} px: orodja ${o[0]} > ${o[1]}`);
+      }
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
+    }
+    // računalnik z miško: gumba ni
+    const pc = await odpri(base, a, { viewport: { width: 1280, height: 900 } });
+    try {
+      await naJaz(pc.p);
+      await pc.p.locator("#me-zvezek").click();
+      await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await pc.p.locator("[data-samo-pisalo]").count(), 0);
+    } finally {
+      await pc.ctx.close();
     }
   });
 });
