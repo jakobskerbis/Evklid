@@ -181,8 +181,9 @@ body.zvezek-odprt { overflow: hidden; }
 /* ulomek v eni vrstici (vrstica vsaj dva kvadratka): števec in imenovalec v pol vrstice, manjša pisava */
 .zv-c-ul-pol > span { height: calc(var(--ch) / 2); }
 /* v imenovalcu koren in eksponent ne sekata ulomkove črte (j 3. 12. 2026): koren je nižji, eksponent malo spuščen */
-.zv-c-ul > span:last-child > :is(.zv-c-kor, .zv-c-koren) { height: calc(var(--ch) * 0.8); align-self: flex-end; }
-.zv-c-ul > span:last-child > .zv-c-kor > .zv-c { height: calc(var(--ch) * 0.78); }
+.zv-c-ul > span:last-child > :is(.zv-c-kor, .zv-c-koren) { height: calc(var(--ch) * 0.88); align-self: flex-end; }
+/* korenjenec malo manjši, da ostane na višini ostalih znakov imenovalca (ne prenizko) */
+.zv-c-ul > span:last-child > .zv-c-kor > .zv-c { font-size: 0.9em; width: calc(var(--k, 1) * var(--cw) / 0.9); height: calc(var(--ch) * 0.88 / 0.9); }
 .zv-c-ul > span:last-child > .zv-c-nad { box-sizing: border-box; padding-top: calc(var(--ch) * 0.16); }
 .zv-c-ul-pol .zv-c { font-size: 0.7em; width: calc(var(--k, 1) * var(--cw) / 0.7); height: calc(var(--ch) / 1.4); }
 .zv-c-odv { font-size: 0.65em; height: calc(var(--ch) / 0.65); transform: translateX(0.22em); }
