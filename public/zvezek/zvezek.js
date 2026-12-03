@@ -18,7 +18,7 @@ import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -237,8 +237,18 @@ async function odpriZvezek(zid) {
       spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
-          // med vlečenjem: isto okno (osi ne skačejo) in ostrina 1, da je sproti tudi na iPadu
-          if (r?.parametri && !samoBranje) dodajDrsnike(el, p, r.parametri, (par) => izrisiGraf(el, { ...p, par }, { ...moznosti(vars), q: 1, okno: r.okno }));
+          tockeGrafov.set(p, r?.tocke || []);
+          // označene točke tudi za bralnik zaslona; data-tocke = ključi in mesta (za preizkus dotika)
+          const oznacene = (r?.tocke || []).filter((t) => p.oz?.includes(t.k)).map((t) => t.zapis);
+          if (oznacene.length) el.setAttribute("aria-label", `${p.vnos}: ${oznacene.join(" ")}`);
+          el.dataset.tocke = (r?.tocke || []).map((t) => `${t.k}:${Math.round(t.px)},${Math.round(t.py)}`).join(" ");
+          // med vlečenjem: isto okno (osi ne skačejo) in ostrina 1, da je sproti tudi na iPadu; točke se premaknejo
+          // (teme ostane teme), dotik zadene, kar je zdaj narisano
+          if (r?.parametri && !samoBranje)
+            dodajDrsnike(el, p, r.parametri, async (par) => {
+              const q = await izrisiGraf(el, { ...p, par }, { ...moznosti(vars), q: 1, okno: r.okno });
+              tockeGrafov.set(p, q?.tocke || []);
+            });
         })
         .catch(() => (el.dataset.ok = "0"));
     } else {
@@ -252,6 +262,23 @@ async function odpriZvezek(zid) {
     return el;
   }
   const podpisi = new WeakMap(); // stran → podpis prirejanj (spremenljivke na strani)
+  const tockeGrafov = new WeakMap(); // graf → posebne točke na njem ({ k, px, py } v točkah okvirja), za dotik
+  // Točke na grafu (ideja 7, j 3. 12. 2026): dotik ničle, presečišča ali teme jo označi s koordinatami, ponoven dotik
+  // oznako odstrani (en korak zgodovine). Vrne true, ko je dotik zadel točko (pika se ne nariše).
+  function dotikGrafa(i, p, x, y, r) {
+    if (samoBranje) return false;
+    let naj = null;
+    let d = r;
+    for (const t of tockeGrafov.get(p) || []) {
+      const e = Math.hypot(t.px - x, t.py - y);
+      if (e <= d) (d = e), (naj = t);
+    }
+    if (!naj) return false;
+    const oz = p.oz?.includes(naj.k) ? p.oz.filter((k) => k !== naj.k) : [...(p.oz || []), naj.k].slice(-MAX_OZNAK);
+    const { oz: _, ...brez } = p;
+    pogon.zamenjajPredmet(p, { ...brez, id: noviId(), ...(oz.length ? { oz } : {}) });
+    return true;
+  }
   // Drsnik na grafu (ideja 6, j 3. 12. 2026): y = a·x² ima pod grafom drsnik za a; graf se riše sproti, spuščen
   // drsnik zapiše novo vrednost (en korak zgodovine). Korak 1/10000, prikaz na 2 decimalki (j 12. 11.).
   function dodajDrsnike(el, p, parametri, narisi) {
@@ -331,6 +358,7 @@ async function odpriZvezek(zid) {
       if (iz) okenceIzbora?.postavi(pogon.naZaslonu(iz.i, iz.okvir));
     },
     obPredmet: (i, p) => urediPredmet(p),
+    obDotikGrafa: dotikGrafa,
     nastavitve: () => orodja.nastavitve(),
     obSpremembi: (st) => {
       // spremenjeno prirejanje (a = 5): računi in grafi strani se izračunajo znova
@@ -571,7 +599,8 @@ async function odpriZvezek(zid) {
     const kot = rad ? { k: 1 } : {};
     if (dejanje === p.vrsta) {
       if (vnos !== p.vnos || rad !== (p.k === 1)) {
-        const { k, par, ...brez } = p;
+        // označene točke (oz) veljajo za staro krivuljo: nov zapis jih nima
+        const { k, par, oz, ...brez } = p;
         pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos, ...parZa(par) });
       }
       return;

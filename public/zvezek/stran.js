@@ -19,6 +19,7 @@ const PEN_DAYS = 3;
 const RAZMIK = 28; // med stranmi (točke)
 const DRZI_MS = 480; // »zadrži za ravno«
 const DRGNI = 60; // radirka zbriše graf Evklida, ko po njem podrgne toliko točk strani (3 kvadratki)
+const DOTIK_TOCKE = 18; // dotik na grafu zadene posebno točko do toliko zaslonskih točk stran (ideja 7)
 export function pisaloZnano() {
   try {
     return Date.now() - Number(localStorage.getItem(PEN_KEY)) < PEN_DAYS * 864e5;
@@ -147,7 +148,7 @@ export function narisiSlicico(platno, stran) {
 // Živi predmeti Evklida (public/zvezek/evklid.js) so elementi v plasti nad osnovo; pogon jih postavlja ob vsakem izrisu,
 // ustvari jih ustvariPredmet(p) → element. Laso: obIzbor({ i, poteze, okvir }) ob izboru, obPredmet(i, p) ob dotiku
 // predmeta, obKamera() ob vsakem premiku ali povečavi (okence izbora sledi zapisu).
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obKamera = () => {}, obPokaziPredmete = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -562,6 +563,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         return;
       }
     }
+    // Dotik na grafu (točke na grafu, ideja 7): blizu ničle, presečišča ali teme označi točko, pika ostane nenarisana.
+    if (s.o === "pero" && !s.r && kratekDotik(a)) {
+      const [x, y] = s.pts[0];
+      const p = predmetPri(a.i, x, y);
+      if (p?.vrsta === "graf" && obDotikGrafa(a.i, p, x - p.x, y - p.y, DOTIK_TOCKE / kam.s)) return risiSvezo();
+    }
     // Počečkaj za brisanje (samo prostoročno pero): poteze, ki jih čečka prečka, izginejo, čečka tudi.
     if (s.o === "pero" && !s.r && isScratch(s.pts)) {
       const zrtve = scratchVictims(st.poteze.map((p) => ({ tool: p.o === "pero" ? "pen" : "hl", pts: p.pts })), { pts: s.pts });
@@ -589,8 +596,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   // Poteza je dotik pisala (ali miške, ne prsta): kratka in na zaslonu manjša od 6 točk, da pika ali vejica ob krogu
   // ostane zapis.
   function tapPeresa(a) {
+    return a.tip !== "touch" && kratekDotik(a);
+  }
+  function kratekDotik(a) {
     const b = okvir(a.s.pts);
-    return a.tip !== "touch" && performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
+    return performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
   }
   // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
   function koncajLaso(a, preklici) {

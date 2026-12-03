@@ -598,6 +598,56 @@ test("Zvezek: drsnik na grafu (y = a·x²: drsnik za a, graf se riše sproti, sp
   });
 });
 
+test("Zvezek: točke na grafu (dotik temena ga označi s koordinatami, ponoven dotik oznako odstrani)", opts, async () => {
+  await withServer(["y=x^2-4"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Točke" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="graf"]').click();
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="graf"]')?.disabled, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="graf"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"]')?.dataset.tocke, null, { timeout: 20000 });
+      const tocke = Object.fromEntries((await p.locator('.zv-predmet[data-vrsta="graf"]').getAttribute("data-tocke")).split(" ").map((t) => [t.split(":")[0], t.split(":")[1].split(",").map(Number)]));
+      // teme (0; −4) je hkrati presečišče z osjo y, ničli ±2
+      assert.deepEqual(Object.keys(tocke).sort(), ["0min0", "0root0", "0root1"]);
+      let s = await streznik(p, a.sid, z.id);
+      const g = s.strani[0].vsebina.predmeti[0];
+      const potez = s.strani[0].vsebina.poteze.length;
+      await p.locator('[data-orodje="pero"]').click();
+      const dotik = async ([px, py]) => poteza(p, [[g.x + px + 3, g.y + py - 2], [g.x + px + 3.4, g.y + py - 2]]);
+      const slika = () => p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas').toDataURL());
+      const prej = await slika();
+      await dotik(tocke["0min0"]);
+      await p.waitForFunction(() => /\(0; −4\)/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
+      await dotik(tocke["0root1"]);
+      await p.waitForFunction(() => /\(2; 0\)/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
+      assert.notEqual(await slika(), prej);
+      await posnetek(p, "13-tocke");
+      s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.oz), [["0min0", "0root1"]]);
+      // dotik ni pustil pike na strani
+      assert.equal(s.strani[0].vsebina.poteze.length, potez);
+      // ponoven dotik oznako odstrani, razveljavi jo vrne
+      await dotik(tocke["0min0"]);
+      await p.waitForFunction(() => !/−4/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
+      s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.oz), [["0root1"]]);
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => /\(0; −4\)/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
   await withServer([null], async ({ base, signup, slike }) => {
     const a = await signup(A);
