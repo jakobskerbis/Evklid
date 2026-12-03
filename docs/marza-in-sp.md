@@ -1,7 +1,47 @@
 # Marža in preživetje s.p.
 
-Stanje 19. 11. 2026 (točki 20 in 22 načrta izboljšav po zunanjem pregledu). Vse spodaj je **ocena** iz cenika in
+Stanje razdelkov 1–3: 19. 11. 2026 (točki 20 in 22 načrta izboljšav po zunanjem pregledu); razdelek 0: 2. 12. 2026. Vse spodaj je **ocena** iz cenika in
 mej v kodi, ne izmerjen podatek in ne davčni nasvet: davčne predpostavke potrdi računovodja.
+
+## 0. Pravili marže A in B (j, 27. 11. 2026 in 2. 12. 2026)
+
+j je izbral dve pravili namesto enega »≥ 75 %« (kartice »Pravili A in B, meje AI ostanejo«, »Prag 69,5 %, meje
+ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso spremenile.
+
+- **Pravilo A (koda, test):** najslabša bruto marža **enote** je vsaj **69,4 %** za vsak paket (naročnine, regijski
+  paketi, paketi pred testom, darila, dokup AI). V izračun gredo vsi stroški enote: Stripe 1,5 % + 0,25 € na plačilo,
+  **Stripe Billing 0,7 %** pri naročninah, strežnik 0,30 € na profil na mesec (pri dokupu AI 0, ker profil že obstaja),
+  ves zajamčeni AI paketa (meja, vsaj `MIN_CEILING_USD`, plus brezplačni rep 0,2 $ na profil) in **DDV 22 % po obrnjeni
+  davčni obveznosti** na AI, strežnik in Stripe Billing (tuje storitve, brez odbitka pod pragom DDV; provizija za
+  plačilo s kartico je oproščena). 1 $ = 0,92 € kot drugje v kodi.
+  Koda: `UNIT_COST` in `worstUnitMargin` v `server/accounts/plans.js`, test »pravilo A« v `test/stopnje-cene.test.js`.
+  Meja AI v testu je tista pri najnižjem DDV, ki ga ima lahko pravi kupec (za evre 22 %, kot `subGuarantee`), ker je
+  takrat največja. Najnižjo maržo ima danes Družina s študentom mesečno (69,47 %, letno 69,49 %), zato prag 69,4 % in
+  ne 70 %: pri 70 % bi bilo treba 11 mej AI znižati za največ 0,1 $. j je izbral, da meje ostanejo (najprej prag 69,5 %;
+  ko je pregled pokazal še DDV na Stripe Billing, 69,4 %).
+- **Razlika do stolpca C v razdelku 1:** pravilo A ima isto obrnjeno davčno obveznost, a tečaj 0,92 € za 1 $ (C: 1 : 1)
+  in še Stripe Billing. Pri tečaju 1 : 1 bi bila najslabša marža ~67,4 % (faks mesečno), SŠ mesečno
+  68,0 %; pravilo A torej drži, dokler je 1 $ vreden največ ~0,92 €. Razdelek 3 še računa s stolpcem C (previdneje).
+- **Pravilo B (finančna analiza, ne koda):** čisti dobiček (po vseh stalnih stroških, prispevkih in dohodnini) je vsaj
+  **20 % prihodkov pri ≥ 500 plačnikih**. Preverja ga model finančne analize (`/mnt/project-files/evklid/financna-analiza/`,
+  poročilo »Evklid – finančna vzdržnost«, https://claude.ai/artifact/9mS9mVSrSgBYJg2jJoAwUC), ko se spremenijo cene, meje ali stalni stroški.
+- `worstProfit` (75 % brez Stripe Billing in obrnjene davčne obveznosti) ostane osnova, iz katere se računajo meje AI
+  regijskih paketov in starega paketa »2 otroka«; pravilo A je
+  dodatna, strožja kontrola nad istimi mejami. 75 % je **bruto** marža enote, ne čisti dobiček.
+- Stripe 1,5 % + 0,25 € velja za standardne kartice iz EGP.
+- Ni v pravilu A (gre v B): promocijske kode (vklopljene pri naročninah in paketih pred testom; meja AI se zniža s
+  popustom, strežnik in 0,25 € ne), dražje kartice (premium EGP 2,8 %, zunaj EGP 2,5–3,15 %), spori (20 € na spor), Stripe Tax
+  (0,5 %, če se vklopi), provizije trgovin (Google Play, Apple), DDV nad pragom 60.000 € ter DDV/GST v drugih državah
+  (OSS nad 10.000 € v EU, npr. Indija od prvega nakupa; potrdi računovodja), vračila (Stripe provizije ne vrne),
+  brezplačni uporabniki zunaj družinskega računa, računovodja, pravnik, marketing, prispevki.
+- **Znana vrzel (regijski paketi, odloči j ob odprtju novih trgov):** regijski paketi v tuji valuti plačajo Stripu
+  ~3,15 % (kartice zunaj EGP) + 2 % pretvorbe valute namesto 1,5 %. S tem ima 13 od 52 regijskih paketov najslabšo
+  maržo pod 69,4 %: 65,9–69,4 % (najnižji XOF 2 otroka letno). Regijske cene veljajo samo z `EVKLID_ZAUPAJ_CF=1`, plačila so še
+  v testnem načinu, novi trgi samo po odločitvi j.
+- **Znana vrzel (šolske licence, odloči j):** šolske licence (`SCHOOL_LICENCE_PRICES` v `server/schools.js`, 12 / 14 /
+  20 € na učenca na leto) niso v pravilu A. Po istem izračunu (polna meja licence `maxAiCapUsd`, brez brezplačnega
+  repa) imajo najslabšo maržo ~35 / 41 / 50 % (pilot / šola / razredi), brez AI ~60 / 65 / 75 %: večino pobere
+  ocenjeni strošek strežnika 0,30 € na učenca na mesec. Potrebujejo svojo analizo cene pred prvo šolo.
 
 ## 1. Najslabša marža po scenarijih
 
@@ -26,7 +66,7 @@ Izračun: marža = (neto cena − Stripe − strežnik − AI) / neto cena; v C 
 
 **Kaj to pomeni.** Pravilo 75 % drži samo v scenariju A (tečaj 0,92 € za 1 $ in brez DDV). Pri tečaju 1 : 1 je
 najslabša marža 73,5–74,3 %, z obrnjeno davčno obveznostjo ali nad pragom DDV pa 67,6–69,1 %. To še vedno ni izguba,
-je pa pod lastnim pravilom. Možnosti (odloči j; gre v že načrtovane cenovne predloge):
+je pa pod lastnim pravilom. Možnosti (j je 27. 11. izbral pravili A in B, glej razdelek 0):
 1. pravilo zapisati kot »≥ 75 % pri tečaju v kodi, brez DDV« (zdaj tako deluje koda);
 2. pravilo preračunati na scenarij C ali D in znižati meje AI za ~8 %;
 3. pravilo spremeniti na »≥ 65 % v najslabšem primeru, z DDV« in pustiti cene.

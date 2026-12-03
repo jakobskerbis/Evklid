@@ -213,6 +213,7 @@ export class GraphView {
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "osi");
     for (const o of visible) this.safe(() => this.drawItem(ctx, o, C, W, H));
     for (const o of visible) if (o.src?.tools?.tangent != null) this.safe(() => this.drawTangent(ctx, o, C));
+    if (this.hooks.imenaKrivulj?.()) this.safe(() => this.drawCurveLabels(ctx, C, items, visible));
     if (!exporting) this.drawPois(ctx, C, items);
     // številke na oseh nad krivuljami in točkami (s svetlim robom), da jih nič ne prekrije (j 14. 11. 2026)
     if (st.axes !== false) this.drawAxes(ctx, W, H, C, st, "stevilke");
@@ -241,7 +242,8 @@ export class GraphView {
       const [a, b] = isX ? [v.xmin, v.xmax] : [v.ymin, v.ymax];
       const k0 = Math.ceil(a / step);
       const k1 = Math.floor(b / step);
-      if (k1 - k0 > 2000) return;
+      // nad 2^53 k++ ne poveča k (pogled okoli 1e16): brez mreže, sicer zanka ne konča
+      if (k1 - k0 > 2000 || !Number.isSafeInteger(k0) || !Number.isSafeInteger(k1)) return;
       for (let k = k0; k <= k1; k++) {
         if (skipEvery && k % skipEvery === 0) continue;
         if (isX) {
@@ -630,6 +632,8 @@ export class GraphView {
       this.stroke(ctx, o, color, { width: w });
       this.strokePaths(ctx, paths);
       this.polylines.set(o.id, paths);
+    } else if (o.kind === "region" && o.xOnly) {
+      this.drawXSolution(ctx, o, color, w, C);
     } else if (o.kind === "implicit" || (o.kind === "region" && o.F)) {
       const segs = this.sampleImplicit(o.F, this.pointers.size ? 7 : 4);
       this.stroke(ctx, o, color, { width: w, dash: o.kind === "region" && o.strict ? [9, 6] : undefined });
@@ -811,6 +815,48 @@ export class GraphView {
     ctx.restore();
   }
 
+  // Ime krivulje ob njej v barvi vrstice (j 27. 11., predlog 4): f, g pri f(x) = …, sicer y z zaporedno številko
+  // vrstice (y₁, y₂), da učenec ve, katera krivulja je katera. Oznaka je blizu desnega roba vidnega dela krivulje,
+  // oznake se ne prekrivajo (druga se zamakne navpično).
+  drawCurveLabels(ctx, C, items, visible) {
+    const SUB = "₀₁₂₃₄₅₆₇₈₉";
+    const sub = (n) => String(n).replace(/\d/g, (d) => SUB[d]);
+    const curves = visible.filter((o) => (o.kind === "y" || (o.kind === "func" && o.plot === "y")) && this.polylines.get(o.id)?.length);
+    if (!curves.length) return;
+    const placed = [];
+    const m = 14;
+    for (const o of curves) {
+      // f_1 → f₁ kot v vrstici
+      const name = o.kind === "func" && o.fname ? o.fname.replace(/_\{?(\d+)\}?/g, (m, d) => sub(d)) : `y${sub(items.indexOf(o) + 1)}`;
+      // točka z največjim x, ki je še na platnu (z robom), iskana od desne proti levi (do 88 % širine)
+      let best = null;
+      for (const path of this.polylines.get(o.id)) {
+        // pot je ploščat seznam [x0, y0, x1, y1, …] v pikslih
+        for (let i = path.length - 2; i >= 0; i -= 2) {
+          const px = path[i];
+          const py = path[i + 1];
+          // zgoraj je prostor za gumbe orodij nad grafom (telefon), zato oznaka ni čisto ob zgornjem robu
+          if (px > this.W * 0.9 || px < m || py < 72 || py > this.H - m) continue;
+          if (!best || px > best[0]) best = [px, py];
+          break;
+        }
+      }
+      if (!best) continue;
+      let [px, py] = best;
+      for (let k = 0; k < 4 && placed.some(([qx, qy]) => Math.abs(qx - px) < 40 && Math.abs(qy - py) < 16); k++) py += py > this.H / 2 ? -18 : 18;
+      placed.push([px, py]);
+      ctx.font = "italic 700 14px 'Nunito Variable', Nunito, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = C.bg;
+      ctx.strokeText(name, px - 4, py - 6);
+      ctx.fillStyle = this.colorOf(o, C);
+      ctx.fillText(name, px - 4, py - 6);
+    }
+  }
+
   pointLabel(ctx, C, px, py, text, color) {
     ctx.font = "700 12px 'Nunito Variable', Nunito, system-ui, sans-serif";
     ctx.textAlign = px > this.W - 90 ? "right" : "left";
@@ -862,7 +908,7 @@ export class GraphView {
         this.polylines.set(o.id, paths);
         ctx.globalAlpha = 0.2;
       }
-    } else if (o.kind === "region") {
+    } else if (o.kind === "region" && !o.xOnly) {
       // mreža celic, ki jo povečamo z glajenjem
       const cell = this.pointers.size ? 6 : 3;
       const nx = Math.ceil(W / cell);
@@ -891,6 +937,123 @@ export class GraphView {
       ctx.drawImage(off, 0, 0, nx * cell, ny * cell);
     }
     ctx.restore();
+  }
+
+  // Neenačba samo z x (model.js o.xOnly, j 3. 12. 2026: »naj se obarva samo del funkcije na tem intervalu, ne celoten
+  // pas«): intervali rešitve na vidnem delu osi x, na njih odebeljen del grafa vsake strani v barvi vrstice in na koncih
+  // poln (≤, ≥) ali prazen (<, >) krožec kot na številski premici. Brez navpičnega pasu in navpičnih mejnih črt.
+  xIntervals(o) {
+    const v = this.view;
+    const ok = (x) => {
+      try {
+        const r = o.cond(x, 0);
+        return r === true || (typeof r === "number" && r > 0);
+      } catch {
+        return false;
+      }
+    };
+    // meja med vzorcema a (ok(a) === inA) in b: razpolavljanje
+    const edge = (a, b, inA) => {
+      for (let i = 0; i < 52; i++) {
+        const m = (a + b) / 2;
+        if (ok(m) === inA) a = m;
+        else b = m;
+      }
+      return (a + b) / 2;
+    };
+    const n = Math.max(200, Math.ceil(this.W / 2));
+    const out = [];
+    let prev = v.xmin;
+    let pin = ok(prev);
+    let cur = pin ? { lo: null } : null;
+    for (let i = 1; i <= n; i++) {
+      const x = v.xmin + ((v.xmax - v.xmin) * i) / n;
+      const xin = ok(x);
+      if (xin !== pin) {
+        const e = edge(prev, x, pin);
+        if (xin) cur = { lo: e };
+        else if (cur) {
+          out.push({ ...cur, hi: e });
+          cur = null;
+        }
+      }
+      prev = x;
+      pin = xin;
+    }
+    if (cur) out.push({ ...cur, hi: null });
+    // poln krožec, če konec spada k rešitvi: ničla para L, R (tudi v verigi 1 < x² ≤ 4) pri ≤ in ≥, prazen pri <, >
+    // in ≠ (tudi z iracionalnim koncem √2); drugače (rob definicijskega območja, skok) preizkus v zaokroženi točki
+    // (√x < 2 pri 0: da)
+    const closed = (e) => {
+      let root = null;
+      for (const p of o.pairs || []) {
+        const L = toNum(p.L(e));
+        const R = toNum(p.R(e));
+        if (!Number.isFinite(L) || !Number.isFinite(R)) continue;
+        const d = Math.abs(L - R) / Math.max(1, Math.abs(L), Math.abs(R));
+        if (d < 1e-6 && (!root || d < root.d)) root = { d, op: p.op };
+      }
+      if (root) return root.op === "<=" || root.op === ">=" || root.op === "=";
+      return ok(Math.round(e * 1e9) / 1e9);
+    };
+    for (const iv of out) {
+      if (iv.lo != null) iv.loClosed = closed(iv.lo);
+      if (iv.hi != null) iv.hiClosed = closed(iv.hi);
+    }
+    return out;
+  }
+
+  drawXSolution(ctx, o, color, w, C) {
+    const ivs = this.xIntervals(o);
+    const ranges = ivs.map((iv) => [iv.lo == null ? -Infinity : this.X(iv.lo), iv.hi == null ? Infinity : this.X(iv.hi)]);
+    const at = (x0, y0, x1, y1, x) => (x1 === x0 ? y0 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0));
+    const all = [];
+    const ends = [];
+    for (const side of o.sides || []) {
+      for (const f of this.branches(side, (this.view.xmin + this.view.xmax) / 2)) {
+        const paths = this.sampleExplicit(f);
+        for (const [a, b] of ranges)
+          for (const p of paths) {
+            const cur = [];
+            for (let i = 0; i < p.length; i += 2) {
+              const x = p[i];
+              const y = p[i + 1];
+              if (i > 0) {
+                const xp = p[i - 2];
+                const yp = p[i - 1];
+                if (xp < a && x > a) cur.push(a, at(xp, yp, x, y, a));
+                if (xp < b && x > b && cur.length) cur.push(b, at(xp, yp, x, y, b));
+              }
+              if (x >= a && x <= b) cur.push(x, y);
+            }
+            if (cur.length >= 2) all.push(cur);
+          }
+        for (const iv of ivs)
+          for (const [x, c] of [
+            [iv.lo, iv.loClosed],
+            [iv.hi, iv.hiClosed],
+          ]) {
+            if (x == null) continue;
+            // rob definicijskega območja (√x pri 0): razpolavljanje konča tik ob robu, morda na nedefinirani strani
+            const r = Math.round(x * 1e9) / 1e9;
+            const y = Number.isFinite(f(x)) ? f(x) : f(r);
+            if (Number.isFinite(y)) ends.push([this.X(Number.isFinite(f(x)) ? x : r), this.Y(y), c]);
+          }
+      }
+    }
+    this.stroke(ctx, o, color, { width: w + 3, dash: [] });
+    this.strokePaths(ctx, all);
+    this.polylines.set(o.id, all);
+    ctx.setLineDash([]);
+    ctx.lineWidth = 2.5;
+    for (const [px, py, c] of ends) {
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, 2 * Math.PI);
+      ctx.fillStyle = c ? color : C.bg;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
   }
 
   rgb(color) {

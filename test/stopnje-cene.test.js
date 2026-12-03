@@ -23,6 +23,8 @@ import {
   allowanceStage,
   storeAmount,
   worstProfit,
+  worstUnitMargin,
+  UNIT_COST,
   guaranteeFromPrice,
   planGuarantee,
   regionalGuaranteeUsd,
@@ -43,6 +45,8 @@ import {
   VAT_RATE,
   VAT_MAX,
   aiCapFromEur,
+  vatRateFor,
+  LEGACY_GIFT_CENTS,
 } from "../server/accounts/plans.js";
 import { STORE_PRICES_EUR, STORE_PRODUCTS } from "../server/mobile/store-billing.js";
 import { rights, lessonInteractive } from "../server/placila/pravice.js";
@@ -1539,4 +1543,40 @@ test("K-13: država za cene samo iz zanesljivega vira (EVKLID_ZAUPAJ_CF=1), sice
   // Za posrednikom Cloudflare (glavo nastavi Cloudflare) regijska cena ostane.
   assert.equal(await cenik(true, { "cf-ipcountry": "IN" }), "INR");
   assert.equal(await cenik(true, { "cf-ipcountry": "SI" }), "EUR");
+});
+
+// --- pravilo marže A (j 2026-11-27 kartica »Pravili A in B, meje AI ostanejo«, 2026-12-02 prag 69,4 %; docs/marza-in-sp.md §0) ---
+test("pravilo A: najslabša bruto marža z vsemi stroški enote (Stripe Billing, obrnjena davčna obveznost) ≥ 69,4 % (meje AI preverjajo testi zgoraj)", () => {
+  assert.deepEqual(UNIT_COST, { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.694 });
+  // Primer: SŠ mesečno 13,99 €, ves zajamčeni AI 2,9 $: 13,99 − 13,99 × (0,015 + 0,007 × 1,22) − 0,25 − (0,30 + 2,668) × 1,22
+  // = 9,79 € ≈ 69,98 %.
+  assert.ok(Math.abs(worstUnitMargin(13.99, 2.9) - 0.6998) < 1e-3, String(worstUnitMargin(13.99, 2.9)));
+  // Pravilo A je strožje od 75 % (worstProfit): isti paket ima nižjo maržo.
+  assert.ok(worstUnitMargin(13.99, 2.9) < worstProfit(13.99, 2.9));
+  const months = (p) => (p.interval === "year" ? 12 : 1);
+  const eur = (p) => (p.amount / (["VND", "XOF"].includes(p.currency) ? 1 : 100)) * (p.currency === "EUR" ? 1 : EUR_PER_UNIT[p.currency]);
+  // Najslabši AI paketa = meja (vsaj MIN_CEILING_USD) + brezplačni rep vseh profilov (kot test »75 %« zgoraj).
+  const worst = (g) => Math.max(g.usd, MIN_CEILING_USD) + freeStudentMonthlyUsd() * g.profiles;
+  // Meja je največja pri najnižjem DDV, ki ga ima lahko pravi kupec (subGuarantee: eurVatFor, za evre najmanj 22 %).
+  const minVat = (p) => (p.currency === "EUR" ? VAT_RATE : Math.min(...REGIONAL_PRICES[p.currency].countries.map(vatRateFor)));
+  for (const p of ALL_PLANS) {
+    const m = worstUnitMargin(eur(p) / months(p), worst(planGuarantee(p, minVat(p))), { months: months(p), profiles: p.seats || 1 });
+    assert.ok(m >= UNIT_COST.minMargin - 1e-9, `${p.key}: ${m}`);
+  }
+  for (const p of [...PASSES, ...FAKS_PASSES]) {
+    const m = worstUnitMargin(p.amount / 100, p.aiUsd, { subscription: false });
+    assert.ok(m >= UNIT_COST.minMargin - 1e-9, `${p.key}: ${m}`);
+  }
+  // Darila: vsak par (stopnja darila, stopnja uporabe) in staro darilo (null, 49 €).
+  for (const [g, cents] of [...Object.entries(GIFT_PRICES), [null, LEGACY_GIFT_CENTS]]) {
+    for (const use of Object.keys(GIFT_PRICES)) {
+      const m = worstUnitMargin(cents / 100 / 12, worst(giftGuarantee(g, use)), { months: 12, subscription: false });
+      assert.ok(m >= UNIT_COST.minMargin - 1e-9, `darilo ${g}→${use}: ${m}`);
+    }
+  }
+  for (const c of CREDIT_PACKS) {
+    // Dokup AI ne doda profila, zato brez strežniškega stroška profila.
+    const m = worstUnitMargin(c.amount / 100, creditUsdFor(c.amount), { subscription: false, profiles: 0 });
+    assert.ok(m >= UNIT_COST.minMargin - 1e-9, `dokup ${c.id}: ${m}`);
+  }
 });

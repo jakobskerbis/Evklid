@@ -366,14 +366,26 @@ const RIGHT_RULES =
  * Sodba kode o učenčevem sporočilu (koraki, računi, končna vrednost). Vrne null, če koda ne more soditi, sicer
  * { wrong: bool, finding: besedilo za ponovni odgovor, note: skrita opomba za ta klic }.
  */
+// TeX brez zavitih oklepajev ima argument en znak: »\frac12« je ½, »\frac52x« je 5/2 · x, »\sqrt2« je √2. texToText
+// pozna le zavite oklepaje in bi »\frac12« prebral kot 12 (AUDIT-114); zato jih pred branjem učenčeve vrstice dodamo.
+const ARG = String.raw`(\{[^{}]*\}|[0-9a-zA-Z])`;
+const FRAC_SHORT = new RegExp(String.raw`\\([dt]?frac)(?![a-zA-Z])\s*${ARG}\s*${ARG}`, "g");
+const brace = (a) => (a[0] === "{" ? a : `{${a}}`);
+export const texBraces = (s) =>
+  String(s)
+    .replace(FRAC_SHORT, (m, f, a, b) => `\\${f}${brace(a)}${brace(b)}`)
+    .replace(/\\sqrt(?![a-zA-Z])\s*([0-9a-zA-Z])/g, "\\sqrt{$1}");
+
 export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
   // verdictIgnored ga šteje za prezrtega le ob izrecni potrditvi (pregled prevzema 5).
-  const t = String(text || "");
+  const t = texBraces(text || "");
   // Mešano število v UČENČEVI vrstici (»x = 2 1/2«, »$x = 4 - 1\frac{1}{2}$«) je nejasno (1 + ½ ali 1 · ½?, pregled #976):
   // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
   // Tudi s TeX presledkom ali za ukazom (»1\,\frac{1}{2}«, »\cdot1\frac{1}{2}«), kot value() (pregled #1246).
   if (mesanaStevila(t) !== t || /\d\s*(?:\\[,;:! ]\s*)*\\[dt]?frac/.test(t)) return null;
+  // »x = \pm\sqrt{2}«, »x = \pm\frac{1}{2}«: texToText izgubi ± pred ukazom (dalo je lažen WRONG ali lažen CORRECT, pregled)
+  if (/(?:\\pm|±)\s*\\[a-zA-Z]/.test(t)) return null;
   // vprašanje-predlog je kratek (isClaim: največ 120 znakov); daljše besedilo z »?« se ne razčlenjuje
   if (!/\?\s*$/.test(t) || t.length > 300) return tagClaim(calcContext(explicitCalc(t, judgeStep(t, opts)), t, opts), t, opts);
   let core = t
