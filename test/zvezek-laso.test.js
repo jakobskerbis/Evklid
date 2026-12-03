@@ -192,11 +192,11 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
     assert.equal(predmetIzZapisa({ ...grafPar, par }), null, JSON.stringify(par));
   }
   // označene točke grafa (točke na grafu, ideja 7)
-  const grafOz = { ...graf, id: "poz1", oz: ["0min0", "1int12"] };
+  const grafOz = { ...graf, id: "poz1", oz: ["0ext0", "1int12"] };
   assert.deepEqual(cistPredmet(grafOz), grafOz);
   assert.deepEqual(cistPredmet({ ...grafPar, oz: ["0root1"] }), { ...grafPar, par: { a: 1.2346 }, oz: ["0root1"] });
   for (const p of [grafOz, { ...grafPar, oz: ["0root1"] }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
-  for (const oz of [[], {}, "0min0", ["0min0", "0min0"], ["min0"], ["0tocka0"], ["10min0"], ["0min123"], [1], Array.from({ length: 13 }, (_, k) => `0root${k}`)]) {
+  for (const oz of [[], {}, "0ext0", ["0ext0", "0ext0"], ["min0"], ["0tocka0"], ["0min0"], ["10ext0"], ["0ext123"], [1], Array.from({ length: 13 }, (_, k) => `0root${k}`)]) {
     assert.equal(cistPredmet({ ...graf, oz }), null, JSON.stringify(oz));
     assert.equal(predmetIzZapisa({ ...graf, oz }), null, JSON.stringify(oz));
   }
@@ -501,10 +501,12 @@ test("drsnik na grafu: parametri grafa (y = a·x²), le ko so dovoljeni; spremen
 test("točke na grafu: ključ po krivulji, vrsti in zaporedju (teme ostane teme ob drsniku); zapis koordinat", () => {
   const t = (ci, x, y, ...types) => ({ ci, x, y, types });
   const k = kljuciTock([t(0, 2, 0, "root"), t(0, -2, 0, "root"), t(0, 0, -4, "yint", "min"), t(1, 1, 1, "int"), t(0, 5, 5, "neznano")]);
-  assert.deepEqual(k.map((x) => [x.x, x.k]), [[-2, "0root0"], [0, "0min0"], [2, "0root1"], [1, "1int0"]]);
+  assert.deepEqual(k.map((x) => [x.x, x.k]), [[-2, "0root0"], [0, "0ext0"], [2, "0root1"], [1, "1int0"]]);
+  // obrnjena parabola (drsnik a < 0): teme je še vedno »0ext0«
+  assert.deepEqual(kljuciTock([t(0, 0, 4, "max")]).map((x) => x.k), ["0ext0"]);
   assert.equal(zapisTocke(0, -4), "(0; −4)");
   assert.equal(zapisTocke(-1.23456, 0.004), "(−1,23; 0)");
   assert.equal(zapisTocke(30, 0.5, { c: 0, stopinje: true }), "(30°, 0.5)");
-  assert.deepEqual(cistiOznake(["0min0"]), ["0min0"]);
-  assert.equal(cistiOznake(["0min0", "0min0"]), null);
+  assert.deepEqual(cistiOznake(["0ext0"]), ["0ext0"]);
+  assert.equal(cistiOznake(["0ext0", "0ext0"]), null);
 });

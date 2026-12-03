@@ -12,7 +12,7 @@
 // samo kliče. Kar doda Evklid, je zeleno (PERO_BARVE.zelena; učencu ni na voljo).
 //   { vrsta: "racun", id, x, y, v, vnos, c }        rezultat ob zapisu; x, y = levi rob in sredina vrstice, v = višina
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
-//                                                   oz? označene posebne točke (»0min0«, ideja 7)
+//                                                   oz? označene posebne točke (»0ext0«, ideja 7)
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
@@ -48,7 +48,7 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
-  // oz: označene posebne točke (ideja 7), ključi kot »0min0«
+  // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
   const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
@@ -66,17 +66,19 @@ export function cistiParametri(par) {
 }
 
 // Točke na grafu (ideja 7): dotik ničle, presečišča ali teme označi točko s koordinatami (pisava roke). Ključ točke =
-// krivulja (0–9) + vrsta + zaporedje te vrste po x (»0min0«, »0root1«, »1int0«), da ob drsniku teme ostane teme.
+// krivulja (0–9) + vrsta + zaporedje te vrste po x (»0ext0«, »0root1«, »1int0«), da ob drsniku teme ostane teme (tudi ko
+// se parabola obrne: minimum in maksimum sta ista vrsta). Zaporedje šteje točke v oknu grafa: ko točka med vlečenjem
+// drsnika zapusti okno, oznaka lahko preide na sosednjo točko iste vrste (sprejeto, okno je med vlečenjem isto).
 export const MAX_OZNAK = 12;
-const VRSTE_TOCK = ["min", "max", "int", "root", "yint"]; // prednost, ko se točke pokrijejo (teme x² je tudi ničla)
-export const pravKljucTocke = (k) => typeof k === "string" && /^\d(?:min|max|int|root|yint)\d{1,2}$/.test(k);
+const VRSTE_TOCK = ["ext", "int", "root", "yint"]; // prednost, ko se točke pokrijejo (teme x² je tudi ničla)
+export const pravKljucTocke = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
 export function cistiOznake(oz) {
   if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(pravKljucTocke) || new Set(oz).size !== oz.length) return null;
   return oz.slice();
 }
 // tocke: [{ ci, x, y, types }] (vsaka točka enkrat) → isti seznam s ključi k
 export function kljuciTock(tocke) {
-  const vrsta = (t) => VRSTE_TOCK.find((v) => t.types.includes(v));
+  const vrsta = (t) => VRSTE_TOCK.find((v) => t.types.includes(v) || (v === "ext" && (t.types.includes("min") || t.types.includes("max"))));
   const st = new Map();
   return tocke
     .filter((t) => vrsta(t))
@@ -868,19 +870,21 @@ export const zapisTocke = (x, y, { c = 1, stopinje = false } = {}) => {
   };
   return `(${f(x)}${stopinje ? "°" : ""}${c !== 0 ? "; " : ", "}${f(y)})`;
 };
-// Koliko točk slike pod pravokotnikom (v točkah grafa) že ni prazen papir.
-function crnilo(g, k, x, y, w, h) {
-  try {
-    const d = g.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data;
-    let n = 0;
-    for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++;
-    return n;
-  } catch {
-    return 0;
-  }
+// Koliko točk slike pod pravokotnikom (v točkah grafa) že ni prazen papir (slika: ena getImageData celega platna).
+function crnilo(slika, k, x, y, w, h) {
+  if (!slika) return 0;
+  const x0 = Math.max(0, Math.round(x * k)), y0 = Math.max(0, Math.round(y * k));
+  const x1 = Math.min(slika.width, Math.round((x + w) * k)), y1 = Math.min(slika.height, Math.round((y + h) * k));
+  let n = 0;
+  for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) if (slika.data[(yy * slika.width + xx) * 4 + 3] > 40) n++;
+  return n;
 }
 function risiOznakeTock(g, tocke, p, { stopinje = false, k = 1 } = {}) {
   if (!tocke.length) return;
+  let slika = null;
+  try {
+    slika = g.getImageData(0, 0, g.canvas.width, g.canvas.height);
+  } catch {}
   g.save();
   g.fillStyle = OSI;
   g.font = `600 16px ${PISAVA_ROKE}`;
@@ -894,7 +898,7 @@ function risiOznakeTock(g, tocke, p, { stopinje = false, k = 1 } = {}) {
     // mesto zapisa: kjer je na sliki najmanj črnila (krivulja, osi, številke, druge oznake), kot bi pisal na prazno
     const mesta = [[7, -13], [-7 - w, -13], [7, 14], [-7 - w, 14], [-w / 2, -16], [-w / 2, 17]]
       .map(([dx, dy]) => [Math.min(Math.max(2, t.px + dx), p.w - w - 2), Math.min(Math.max(9, t.py + dy), p.h - 9)])
-      .map(([x, y]) => [x, y, crnilo(g, k, x, y - 8, w, 16)]);
+      .map(([x, y]) => [x, y, crnilo(slika, k, x, y - 8, w, 16)]);
     const [x, y] = mesta.reduce((a, b) => (b[2] < a[2] ? b : a));
     g.textAlign = "left";
     g.save();

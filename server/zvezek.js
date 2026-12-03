@@ -26,7 +26,7 @@
 //     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
 //     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz? } graf v okvirju (levi zgornji kot, širina, višina); par: parametri
 //                                                  za drsnik (y = a·x²: { a: 1 }), do 3 črke, ne x in y; oz: označene
-//                                                  posebne točke (»0min0«), do 12
+//                                                  posebne točke (»0ext0«), do 12
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
 //     { vrsta: "namig", id, x, y, v, w, vnos, c } Evklidov namig v robu (vnos = besedilo namiga, w = širina vrstic)
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
@@ -98,7 +98,7 @@ export function cistPredmet(p) {
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
   if (!(stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H))) return null;
   // graf s parametri (drsnik na grafu, ideja 6): par = { a: 1.5 }, do 3 črke (ne x, y), na 4 decimalke
-  // oz: označene posebne točke grafa (točke na grafu, ideja 7), do 12 ključev kot »0min0«
+  // oz: označene posebne točke grafa (točke na grafu, ideja 7), do 12 ključev kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
   const graf = { ...osnova, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
@@ -108,7 +108,7 @@ export function cistPredmet(p) {
 }
 const MAX_OZNAK = 12;
 function cistiOznake(oz) {
-  const prav = (k) => typeof k === "string" && /^\d(?:min|max|int|root|yint)\d{1,2}$/.test(k);
+  const prav = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
   if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(prav) || new Set(oz).size !== oz.length) return null;
   return oz.slice();
 }

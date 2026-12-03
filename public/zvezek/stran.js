@@ -19,7 +19,7 @@ const PEN_DAYS = 3;
 const RAZMIK = 28; // med stranmi (točke)
 const DRZI_MS = 480; // »zadrži za ravno«
 const DRGNI = 60; // radirka zbriše graf Evklida, ko po njem podrgne toliko točk strani (3 kvadratki)
-const DOTIK_TOCKE = 18; // dotik na grafu zadene posebno točko do toliko zaslonskih točk stran (ideja 7)
+const DOTIK_TOCKE = 12; // dotik na grafu zadene posebno točko do toliko zaslonskih točk stran (ideja 7)
 export function pisaloZnano() {
   try {
     return Date.now() - Number(localStorage.getItem(PEN_KEY)) < PEN_DAYS * 864e5;

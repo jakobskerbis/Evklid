@@ -616,7 +616,7 @@ test("Zvezek: točke na grafu (dotik temena ga označi s koordinatami, ponoven d
       await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"]')?.dataset.tocke, null, { timeout: 20000 });
       const tocke = Object.fromEntries((await p.locator('.zv-predmet[data-vrsta="graf"]').getAttribute("data-tocke")).split(" ").map((t) => [t.split(":")[0], t.split(":")[1].split(",").map(Number)]));
       // teme (0; −4) je hkrati presečišče z osjo y, ničli ±2
-      assert.deepEqual(Object.keys(tocke).sort(), ["0min0", "0root0", "0root1"]);
+      assert.deepEqual(Object.keys(tocke).sort(), ["0ext0", "0root0", "0root1"]);
       let s = await streznik(p, a.sid, z.id);
       const g = s.strani[0].vsebina.predmeti[0];
       const potez = s.strani[0].vsebina.poteze.length;
@@ -624,18 +624,18 @@ test("Zvezek: točke na grafu (dotik temena ga označi s koordinatami, ponoven d
       const dotik = async ([px, py]) => poteza(p, [[g.x + px + 3, g.y + py - 2], [g.x + px + 3.4, g.y + py - 2]]);
       const slika = () => p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas').toDataURL());
       const prej = await slika();
-      await dotik(tocke["0min0"]);
+      await dotik(tocke["0ext0"]);
       await p.waitForFunction(() => /\(0; −4\)/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
       await dotik(tocke["0root1"]);
       await p.waitForFunction(() => /\(2; 0\)/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
       assert.notEqual(await slika(), prej);
       await posnetek(p, "13-tocke");
       s = await streznik(p, a.sid, z.id);
-      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.oz), [["0min0", "0root1"]]);
+      assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.oz), [["0ext0", "0root1"]]);
       // dotik ni pustil pike na strani
       assert.equal(s.strani[0].vsebina.poteze.length, potez);
       // ponoven dotik oznako odstrani, razveljavi jo vrne
-      await dotik(tocke["0min0"]);
+      await dotik(tocke["0ext0"]);
       await p.waitForFunction(() => !/−4/.test(document.querySelector('.zv-predmet[data-vrsta="graf"]')?.getAttribute("aria-label")), null, { timeout: 15000 });
       s = await streznik(p, a.sid, z.id);
       assert.deepEqual(s.strani[0].vsebina.predmeti.map((x) => x.oz), [["0root1"]]);
