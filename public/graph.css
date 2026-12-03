@@ -72,7 +72,8 @@
 }
 
 /* seznam izrazov */
-.gc-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* seznam se skrči in drsa, ko ni prostora; pomoč ostane tik pod izrazi (kot doslej), ne na dnu plošče */
+.gc-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .gc-row {
   position: relative; display: grid; grid-template-columns: 44px 1fr auto; align-items: start;
   border-bottom: 1px solid var(--border); background: var(--surface); min-height: 56px;
