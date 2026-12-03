@@ -246,61 +246,92 @@ test.after(() => Promise.all([chromium?.close(), webkit?.close()]));
 for (const [ime, brskalnik] of [["Chromium", () => chromium], ["WebKit", () => webkit]])
   test(`CSS: ${ime} skrčeno datoteko razčleni v ista pravila in iste deklaracije kot izvirnik (vse datoteke aplikacije)`, { skip: brskalnik() ? false : `Playwright ${ime} ni nameščen`, timeout: 120000 }, () => istaPravila(brskalnik()));
 
+// Primerjava dveh zapisov istega sloga v brskalniku: vrstica na pravilo (P), deklaracijo (D) ali pravilo brez telesa (B).
+// Vrne razlike (največ 5) ter število pravil in deklaracij izvirnika.
+const primerjajSloga = (p, izvirnik, skrceno) =>
+  p.evaluate(
+    ([izvirnik, skrceno]) => {
+      // Vrednost z var() ali env() in lastnost po meri brskalnik hrani kot besedilo: presledek za vejico in narekovaji
+      // v url() tam ostanejo, kot so zapisani, pomen pa je isti. Vse druge vrednosti so zapisane iz razčlenjene oblike.
+      const enotno = (v) => v.replace(/,\s+/g, ",").replace(/url\((["'])([^"'()\\\s]+)\1\)/g, "url($2)");
+      // Medijsko lastnost, ki je brskalnik ne pozna (WebKit: prefers-reduced-transparency), hrani kot besedilo, zato
+      // presledek za dvopičjem ostane, kot je zapisan; taka lastnost ni izpolnjena ne glede na presledek. Samo pri @media
+      // in samo za dvopičjem: presledek pred oklepajem (»not (« proti »not(«) pomen spremeni in mora ostati razlika.
+      const pogoj = (r) => (r instanceof CSSMediaRule ? r.conditionText.replace(/:\s+/g, ":") : r.conditionText);
+      const zapis = (css) => {
+        const list = new CSSStyleSheet();
+        list.replaceSync(css);
+        const vrstice = [];
+        const sprehod = (pravila, globina) => {
+          for (const r of pravila) {
+            const glava = r.selectorText ?? (r.conditionText == null ? null : pogoj(r)) ?? r.name ?? r.keyText ?? "";
+            vrstice.push(`${globina}|P|${r.constructor.name}|${glava}`);
+            if (r.style)
+              for (let i = 0; i < r.style.length; i++) {
+                const l = r.style[i];
+                vrstice.push(`${globina}|D|${l}|${enotno(r.style.getPropertyValue(l))}|${r.style.getPropertyPriority(l)}`);
+              }
+            else if (!r.cssRules) vrstice.push(`${globina}|B|${r.cssText}`);
+            if (r.cssRules?.length) sprehod(r.cssRules, globina + 1);
+          }
+        };
+        sprehod(list.cssRules, 0);
+        return vrstice;
+      };
+      const x = zapis(izvirnik);
+      const y = zapis(skrceno);
+      const razlike = [];
+      // Enako dolga zapisa: vse različne vrstice (ena razlika drugih ne zamakne); sicer prva in obe dolžini.
+      for (let i = 0; i < Math.max(x.length, y.length) && razlike.length < 5; i++)
+        if (x[i] !== y[i]) {
+          razlike.push({ vrstica: i, izvirnik: x[i], skrceno: y[i], ...(x.length === y.length ? {} : { vrstic: [x.length, y.length] }) });
+          if (x.length !== y.length) break;
+        }
+      return { razlike, pravil: x.filter((v) => v.split("|")[1] === "P").length, deklaracij: x.filter((v) => v.split("|")[1] === "D").length };
+    },
+    [izvirnik, skrceno],
+  );
+
 async function istaPravila(brskalnik) {
   const p = await brskalnik.newPage();
   try {
     await p.setContent("<!doctype html><html><body></body></html>");
     let pravil = 0;
     let deklaracij = 0;
+    const razlike = [];
     for (const f of slogi()) {
       const a = fs.readFileSync(f);
       const m = (await skrciJs(a, f)) ?? a;
-      const r = await p.evaluate(
-        ([izvirnik, skrceno]) => {
-          // Vrednost z var() ali env() in lastnost po meri brskalnik hrani kot besedilo: presledek za vejico in narekovaji
-          // v url() tam ostanejo, kot so zapisani, pomen pa je isti. Vse druge vrednosti so zapisane iz razčlenjene oblike.
-          const enotno = (v) => v.replace(/,\s+/g, ",").replace(/url\((["'])([^"'()\\\s]+)\1\)/g, "url($2)");
-          const zapis = (css) => {
-            const list = new CSSStyleSheet();
-            list.replaceSync(css);
-            const vrstice = [];
-            const sprehod = (pravila, globina) => {
-              for (const r of pravila) {
-                const glava = r.selectorText ?? r.conditionText ?? r.name ?? r.keyText ?? "";
-                vrstice.push(`${globina}|P|${r.constructor.name}|${glava}`);
-                if (r.style)
-                  for (let i = 0; i < r.style.length; i++) {
-                    const l = r.style[i];
-                    vrstice.push(`${globina}|D|${l}|${enotno(r.style.getPropertyValue(l))}|${r.style.getPropertyPriority(l)}`);
-                  }
-                else if (!r.cssRules) vrstice.push(`${globina}|B|${r.cssText}`);
-                if (r.cssRules?.length) sprehod(r.cssRules, globina + 1);
-              }
-            };
-            sprehod(list.cssRules, 0);
-            return vrstice;
-          };
-          const x = zapis(izvirnik);
-          const y = zapis(skrceno);
-          let i = 0;
-          while (i < x.length && x[i] === y[i]) i++;
-          return {
-            razlika: i === x.length && i === y.length ? null : { vrstica: i, izvirnik: x[i], skrceno: y[i] },
-            pravil: x.filter((v) => v.split("|")[1] === "P").length,
-            deklaracij: x.filter((v) => v.split("|")[1] === "D").length,
-          };
-        },
-        [a.toString("utf8"), m.toString("utf8")],
-      );
-      assert.equal(r.razlika, null, `${path.relative(PUBLIC, f)}: ${JSON.stringify(r.razlika)}`);
+      const r = await primerjajSloga(p, a.toString("utf8"), m.toString("utf8"));
+      for (const x of r.razlike) razlike.push({ datoteka: path.relative(PUBLIC, f), ...x });
       pravil += r.pravil;
       deklaracij += r.deklaracij;
     }
+    // Vse razlike vseh datotek naenkrat: WebKit teče samo v CI, en zagon naj pokaže vse.
+    assert.deepEqual(razlike, []);
     assert.ok(pravil > 5000 && deklaracij > 30000, `pravil ${pravil}, deklaracij ${deklaracij}`);
   } finally {
     await p.close();
   }
 }
+
+test("CSS: primerjava pravil spregleda samo presledek v neznani medijski lastnosti; prave razlike ostanejo", { skip: chromium || webkit ? false : "Playwright ni nameščen", timeout: 60000 }, async () => {
+  const p = await (chromium || webkit).newPage();
+  try {
+    const telo = "{a{color:red}}";
+    const razlik = async (x, y) => (await primerjajSloga(p, x + telo, y + telo)).razlike.length;
+    // Neznana lastnost ostane besedilo (Chromium in WebKit): izvirnik s presledkom, skrčeno brez.
+    assert.equal(await razlik("@media (neznana-lastnost: 3) and (min-width: 600px)", "@media(neznana-lastnost:3)and (min-width:600px)"), 0);
+    assert.equal(await razlik("@media (min-width: 600px)", "@media (min-width: 601px)"), 1, "druga vrednost");
+    assert.equal(await razlik("@media (neznana-lastnost: 3)", "@media (neznana-lastnost: 4)"), 1, "druga vrednost neznane lastnosti");
+    assert.equal(await razlik("@media not (hover: hover)", "@media not(hover:hover)"), 1, "»not(« je funkcija, ne zanikanje");
+    assert.equal(await razlik("@supports (height: 1dvh)", "@supports (height: 2dvh)"), 1, "@supports");
+    assert.equal((await primerjajSloga(p, "a{color:red;margin:0}", "a{color:red}")).razlike.length, 1, "manjkajoča deklaracija");
+    assert.deepEqual((await primerjajSloga(p, "a{color:red}b{color:blue}", "a{color:red}")).razlike[0]?.vrstic, [4, 2], "manjkajoče pravilo");
+  } finally {
+    await p.close();
+  }
+});
 
 test("aplikacija s skrčenimi datotekami: Učna pot se odpre, inštruktor odgovori, brez napak na strani", { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 180000 }, async () => {
   process.env.EVKLID_SKRCI = "1";
