@@ -2313,7 +2313,10 @@ export function createApp(store, opts = {}) {
     const front = typeof req.body?.front === "string" ? req.body.front : "";
     const back = typeof req.body?.back === "string" ? req.body.back : "";
     if (!front.trim() || !back.trim()) return res.status(400).json({ error: "Kartica potrebuje vprašanje in odgovor." });
-    const [card] = store.cards.add(s.id, [{ front, back }], { source: "own", subject: subjectFor(s, req.body?.path) });
+    // Kartica iz napake v zvezku (ideja 19, public/zvezek/zvezek.js): svoj vir, sklop je ime zvezka.
+    const izZvezka = req.body?.source === "zvezek";
+    const topic = izZvezka && typeof req.body?.topic === "string" ? req.body.topic.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 80) || null : null;
+    const [card] = store.cards.add(s.id, [{ front, back }], { source: izZvezka ? "zvezek" : "own", topic, subject: subjectFor(s, req.body?.path) });
     if (!card) return res.status(409).json({ error: "Kartico s tem vprašanjem že imaš." });
     res.status(201).json(card);
   });

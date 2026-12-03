@@ -439,6 +439,15 @@ test("Zvezek: Preveri izpeljavo (tri vrstice → ocena ob vsaki, en korak zgodov
       await p.locator('.zv-izpeljava [data-dejanje="korak"]').click();
       await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="korak"]')].map((e) => e.dataset.sodba).sort().join() === "narobe,prav", null, { timeout: 15000 });
       await posnetek(p, "9-izpeljava");
+      // kartice iz napak (ideja 19): napačni korak gre v ponavljanje, pravilni ne
+      await p.locator("#toast", { hasText: "kartic" }).waitFor({ timeout: 15000 });
+      await posnetek(p, "24-kartice-iz-napak");
+      const kartice = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/flashcards`)).json()).cards, a.sid);
+      assert.equal(kartice.length, 1, JSON.stringify(kartice));
+      assert.equal(kartice[0].source, "zvezek");
+      assert.equal(kartice[0].topic, "Zvezek: Izpeljava");
+      assert.match(kartice[0].front, /`2x=4` ⇒ `x=3`/);
+      assert.match(kartice[0].back, /ni pravilen.*Poišči napako/);
       // obe oceni sta en korak zgodovine
       await p.locator("[data-razveljavi]").click();
       await p.waitForFunction(() => !document.querySelector('.zv-predmet[data-vrsta="korak"]'), null, { timeout: 15000 });

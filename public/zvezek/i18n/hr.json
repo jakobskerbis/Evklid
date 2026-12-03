@@ -180,5 +180,9 @@
   "zv.write.nowPen": "Sada piše samo olovka.",
   "zv.write.nowFinger": "Sada piše i prst.",
   "zv.write.autoPen": "Automatski: ovaj uređaj ima olovku pa prst samo pomiče stranicu.",
-  "zv.write.autoFinger": "Automatski: prst piše dok uređaj ne prepozna olovku."
+  "zv.write.autoFinger": "Automatski: prst piše dok uređaj ne prepozna olovku.",
+  "zv.card.set": "Bilježnica: {name}",
+  "zv.card.front": "Je li ovaj korak točan?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Pronađi pogrešku i napravi korak ponovno.",
+  "zv.card.added": "Pogrešan korak je sada u karticama za ponavljanje."
 }

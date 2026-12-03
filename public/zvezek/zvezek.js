@@ -882,6 +882,27 @@ async function odpriZvezek(zid) {
     if (poln) D.toast(t("zv.err.predmeti"));
     else if (izpuscene) D.toast(t("zv.step.noRoom"));
     orodja.nastaviOrodje("pero");
+    karticeIzNapak(besedila, sodbe);
+  }
+  // Kartice iz napak (ideja 19): vsak korak, ki ga Evklid zapiše kot napačen (narobe, izgubljena ali dodatna rešitev),
+  // gre v ponavljanje (kartice, vir »zvezek«, sklop je ime zvezka); isti korak drugič ne (strežnik zavrne dvojnik).
+  const NAPAKE = new Set(["narobe", "izgubljene", "dodatne"]);
+  const koda = (x) => `\`${String(x).replace(/`/g, "'")}\``; // zapis kalkulatorja kot koda (oznake * in _ niso markdown)
+  async function karticeIzNapak(besedila, sodbe) {
+    let dodane = 0;
+    for (let k = 1; k < besedila.length; k++) {
+      const sodba = sodbe?.[k - 1];
+      if (!NAPAKE.has(sodba) || !besedila[k - 1] || !besedila[k]) continue;
+      try {
+        const res = await fetch(`/api/students/${encodeURIComponent(D.getStudent()?.id)}/flashcards`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ source: "zvezek", topic: t("zv.card.set", { name: data.zvezek.naslov }), front: t("zv.card.front", { pred: koda(besedila[k - 1]), vnos: koda(besedila[k]) }), back: `${t(`zv.step.${sodba}`)} ${t("zv.card.back")}` }),
+        });
+        if (res.status === 201) dodane++;
+      } catch {}
+    }
+    if (dodane && koren.isConnected) D.toast(t("zv.card.added"));
   }
   // »Namig v robu« (ideja 3, kartica j »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig (strežnik,
   // Haiku), Evklid ga z zeleno pripiše desno od zapisa (rob) ali pod njim. Ni rešitev, le smer naslednjega koraka.

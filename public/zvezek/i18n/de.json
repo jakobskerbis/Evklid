@@ -180,5 +180,9 @@
   "zv.write.nowPen": "Gerade schreibt nur der Stift.",
   "zv.write.nowFinger": "Gerade schreibt auch der Finger.",
   "zv.write.autoPen": "Automatisch: Dieses Gerät hat einen Stift, der Finger verschiebt nur die Seite.",
-  "zv.write.autoFinger": "Automatisch: Der Finger schreibt, bis das Gerät einen Stift erkennt."
+  "zv.write.autoFinger": "Automatisch: Der Finger schreibt, bis das Gerät einen Stift erkennt.",
+  "zv.card.set": "Heft: {name}",
+  "zv.card.front": "Ist dieser Schritt richtig?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Finde den Fehler und mache den Schritt noch einmal.",
+  "zv.card.added": "Der falsche Schritt ist jetzt in deinen Lernkarten zum Wiederholen."
 }
