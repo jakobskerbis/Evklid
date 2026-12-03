@@ -508,8 +508,8 @@ body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }
 .zv-izbor-okence.zv-izbor-lepi > .zv-izbor-prilepi { display: inline-flex; }
 
 /* Paleta (funkcija 7): 10 barv, zadnje lastne, lastna barva, kapalka, drsnik debeline */
-.zv-paleta { display: grid; grid-template-columns: repeat(5, 44px); gap: 8px; justify-content: start; margin: 6px 0 10px; }
-.zv-vzorec { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; display: inline-flex; align-items: center; justify-content: center; }
+.zv-paleta { display: grid; grid-template-columns: repeat(5, minmax(0, 44px)); gap: 8px; justify-content: start; margin: 6px 0 10px; }
+.zv-vzorec { width: 100%; max-width: 44px; aspect-ratio: 1; min-height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; display: inline-flex; align-items: center; justify-content: center; }
 .zv-vzorec span { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
 .zv-vzorec[aria-pressed="true"] span { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
 .zv-paleta-nas { margin: 4px 0 0; font-size: 0.9em; color: var(--muted); }
@@ -525,4 +525,8 @@ body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }
 .zv-sirina input { width: 100%; min-height: 44px; accent-color: var(--accent); }
 .zv-sirina-predogled { width: 100%; max-width: 280px; height: 44px; display: block; }
 .zv-oder.zv-kapalka { cursor: crosshair; }
-body.zv-epapir .zv-vzorec[aria-pressed="true"] span { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+/* e-papir: senc ni (zv-okence *), izbrano barvo pokaže obroba */
+body.zv-epapir .zv-vzorec span { outline: 1px solid #000; }
+body.zv-epapir .zv-vzorec[aria-pressed="true"] span { outline: 3px solid #000; outline-offset: 3px; }
+/* temna tema: temne barve (črna, rjava, vijolična) ostanejo vidne na temni podlagi */
+.dark .zv-vzorec span { border: 1.5px solid color-mix(in srgb, var(--text) 75%, transparent); box-sizing: border-box; }

@@ -102,6 +102,9 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (tek) {
       tek.hidden = osnovna();
       tek.querySelector(".zv-pika").style.background = barvaHex(st.barva);
+      const ime = t("zv.palette.currentIs", { ime: PALETA.includes(st.barva) ? t(`zv.ink.${st.barva}`) : t("zv.palette.custom", { hex: st.barva }) });
+      tek.setAttribute("aria-label", ime);
+      tek.title = ime;
     }
     el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(!sir() && Number(b.dataset.debelina) === deb())));
     const pal = el.querySelector("[data-paleta]");
@@ -177,6 +180,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   const klik = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    obKapalka?.(null); // drug gumb orodne vrstice prekliče kapalko, ki še čaka na dotik
     if (b.hasAttribute("data-slog")) return odpriSlog(!el.classList.contains("zv-slog-odprt"));
     if (b.hasAttribute("data-prip")) return odpriPrip(!el.classList.contains("zv-prip-odprt"));
     if (b.dataset.barva || b.dataset.debelina || b.hasAttribute("data-barva-tekoca")) odpriSlog(false);
@@ -269,10 +273,13 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           pot.setAttribute("stroke", o === "pero" ? barvaHex(st.barva) : OZN_BARVA);
           pot.setAttribute("stroke-width", String(Number(drsnik.value) * 1.6));
           if (o === "oznacevalec") pot.setAttribute("stroke-opacity", "0.55");
-          drsnik.setAttribute("aria-valuetext", t("zv.palette.widthVal", { w: Number(drsnik.value).toLocaleString(document.documentElement.lang || "sl") }));
+          drsnik.setAttribute("aria-valuetext", Number(drsnik.value).toLocaleString(document.documentElement.lang || "sl"));
+          if (lastna && LASTNA_BARVA.test(barvaHex(st.barva).toLowerCase())) lastna.value = barvaHex(st.barva).toLowerCase();
           d.querySelectorAll("[data-p-barva]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pBarva === st.barva)));
         };
+        const lastna = d.querySelector("[name=lastna]");
         predogled();
+        (d.querySelector('[data-p-barva][aria-pressed="true"]') || d.querySelector("[data-p-barva], [name=sirina]"))?.focus();
         drsnik.addEventListener("input", () => {
           st.sirina[o] = cistaSirina(o, Number(drsnik.value));
           shrani();
@@ -280,7 +287,6 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           predogled();
         });
         d.querySelectorAll("[data-p-barva]").forEach((x) => x.addEventListener("click", () => (izberiBarvo(x.dataset.pBarva), (napaka.textContent = ""), predogled())));
-        const lastna = d.querySelector("[name=lastna]");
         lastna?.addEventListener("input", () => {
           const hex = lastna.value.toLowerCase();
           if (podobnaZeleni(hex)) return void (napaka.textContent = t("zv.palette.green"));
@@ -300,10 +306,14 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     });
     if (kapalka)
       return obKapalka((b) => {
-        if (b) izberiBarvo(b);
-        return b;
+        // zelene (Evklidove) barve kapalka ne vzame
+        const ok = !!b && !podobnaZeleni(b);
+        if (ok) izberiBarvo(b);
+        return ok;
       });
-    gumbP?.isConnected && gumbP.focus({ preventScroll: true });
+    // na telefonu je gumb v zaprtem oknu sloga: fokus na gumb, ki okno odpre
+    const cilj = gumbP?.isConnected && gumbP.checkVisibility?.() !== false ? gumbP : el.querySelector("[data-slog]");
+    cilj?.focus({ preventScroll: true });
   }
   osvezi();
   return {

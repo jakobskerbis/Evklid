@@ -1076,7 +1076,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const zdaj = performance.now();
     const [x, y] = tockaDogodka(e);
     // kapalka (funkcija 7): dotik vzame barvo poteze peresa pod njim (prazno mesto: null); nič se ne nariše
-    if (kapalkaCb && !samoBranje && !kazalci.size) {
+    // dlan (samo pisalo ali takoj po pisalu) in desni gumb miške kapalke ne porabita
+    const dlan = tip === "touch" && (penOnly || zdaj - lastPen < 1500);
+    if (kapalkaCb && !samoBranje && !kazalci.size && !dlan && !(tip !== "touch" && e.button > 0)) {
       e.preventDefault();
       const cb = kapalkaCb;
       kapalkaCb = null;

@@ -271,6 +271,12 @@ test("paleta (funkcija 7): lastna barva ni podobna Evklidovi zeleni, širina z d
   assert.ok(ok({ b: "#a1b2c3", w: 6.2 }));
   assert.ok(!ok({ b: "#A1B2C3" }), "le male črke");
   assert.ok(!ok({ b: "zelena" }));
+  assert.ok(!ok({ b: "#1e7f4f" }), "Evklidova zelena tudi na strežniku ne");
+  assert.ok(!ok({ b: "#2e7d32" }));
+  assert.ok(ok({ b: "#0f9fb3" }), "turkizna ni zelena");
+  assert.ok(!ok({ w: "6" }));
+  assert.ok(!ok({ w: null }));
+  assert.ok(ok({ w: 8 }) && !ok({ w: 8.01 }));
   assert.ok(!ok({ w: 0.2 }));
   assert.ok(!ok({ o: "oznacevalec", b: "#a1b2c3" }));
   assert.ok(ok({ o: "oznacevalec", b: "rumena", w: 20 }));

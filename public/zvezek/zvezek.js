@@ -256,6 +256,13 @@ async function odpriZvezek(zid) {
   let pogon = null;
   let brisemStran = false;
   // gumb Razveljavi ali Ponovi na napravi na dotik: enkrat pove, da gre tudi z dvema ali tremi prsti (funkcija 6)
+  let kapalkaUra = 0;
+  const kapalkaEsc = (e) => {
+    if (e.key !== "Escape") return;
+    clearTimeout(kapalkaUra);
+    document.removeEventListener("keydown", kapalkaEsc, true);
+    pogon?.kapalka(null);
+  };
   const namigPrsti = () => {
     if (samoBranje) return;
     try {
@@ -283,9 +290,17 @@ async function odpriZvezek(zid) {
     samoBranje,
     okence,
     // kapalka (funkcija 7): naslednji dotik strani vzame barvo poteze; obvestilo pove, kaj narediti
+    // izberi = null: prekliči (drugo orodje, Esc, po 10 s)
     obKapalka: (izberi) => {
+      clearTimeout(kapalkaUra);
+      document.removeEventListener("keydown", kapalkaEsc, true);
+      if (!izberi) return void pogon?.kapalka(null);
       D.toast(t("zv.palette.pickHint"));
+      kapalkaUra = setTimeout(() => pogon?.kapalka(null), 10000);
+      document.addEventListener("keydown", kapalkaEsc, true);
       pogon?.kapalka((b) => {
+        clearTimeout(kapalkaUra);
+        document.removeEventListener("keydown", kapalkaEsc, true);
         if (!izberi(b)) D.toast(t("zv.palette.none"));
       });
     },

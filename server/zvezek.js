@@ -64,6 +64,17 @@ export const REZULTAT = ["vstavi", "predlagaj", "izklop"];
 export const PERO_BARVE = ["modra", "grafit", "rdeca", "crna", "svetlomodra", "turkizna", "vijolicna", "roza", "oranzna", "rjava"];
 // lastna barva peresa (funkcija 7) in širina z drsnika (public/zvezek/poteza.js SIRINE)
 const LASTNA_BARVA = /^#[0-9a-f]{6}$/;
+// Zelena je Evklidova (ZELENA v public/zvezek/poteza.js): lastna barva peresa ji ne sme biti podobna (ista meja kot
+// podobnaZeleni na odjemalcu).
+function podobnaZeleni(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return false;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  const hue = (h + 360) % 360;
+  return hue >= 85 && hue <= 170 && s > 0.25 && l > 0.12 && l < 0.8;
+}
 const SIRINE = { pero: [1, 8], oznacevalec: [6, 30] };
 const OZN_BARVE = ["rumena"];
 export const STRAN_W = 800;
@@ -194,7 +205,7 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   for (const p of raw.poteze) {
     if (!p || typeof p !== "object") return { napaka: "Poteza ni v pravilni obliki." };
     const barve = p.o === "pero" ? PERO_BARVE : p.o === "oznacevalec" ? OZN_BARVE : p.o === "trak" ? ["trak"] : null;
-    const barvaOk = barve && (barve.includes(p.b) || (p.o === "pero" && typeof p.b === "string" && LASTNA_BARVA.test(p.b)));
+    const barvaOk = barve && (barve.includes(p.b) || (p.o === "pero" && typeof p.b === "string" && LASTNA_BARVA.test(p.b) && !podobnaZeleni(p.b)));
     if (!barvaOk || !(p.d === 0 || p.d === 1) || (p.o === "trak" && p.r !== 1)) return { napaka: "Poteza ni v pravilni obliki." };
     if (p.w !== undefined && !(SIRINE[p.o] && Number.isFinite(p.w) && p.w >= SIRINE[p.o][0] && p.w <= SIRINE[p.o][1])) return { napaka: "Poteza ni v pravilni obliki." };
     const t = p.t;
