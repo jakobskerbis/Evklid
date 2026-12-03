@@ -160,6 +160,10 @@ test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async
     assert.match(op, /že 2-krat zapored/);
     const conv = await (await fetch(`${base}/api/conversations/${c.id}`)).json();
     assert.ok(conv.messages.every((m) => !m.text.includes(POMOC_TAG)), "učenec opombe ne vidi");
+    // Gumb »Razloži podrobneje« (deep): brez opombe, izbira modela in rezerva ostaneta kot pred vklopom.
+    await call("POST", `/api/conversations/${c.id}/messages`, { text: "Razloži podrobneje.", deep: true });
+    assert.equal(zadnje().at(-1), "Razloži podrobneje.");
+    assert.ok(!zadnje().some((t) => t.includes(`<${POMOC_TAG}>`)), "gumb: brez opombe");
     // Fotografija nove naloge: lestvica in štetje se začneta znova, brez opombe.
     const img = { media_type: "image/png", data: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" };
     await call("POST", `/api/conversations/${c.id}/messages`, { text: "ne razumem", image: img });
