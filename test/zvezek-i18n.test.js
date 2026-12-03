@@ -32,3 +32,12 @@ test("Zvezek: vsak ključ, ki ga modul uporabi, obstaja (v sl.js ali v skupnem k
   for (const k of ["zv.tpl.karo", "zv.tpl.crte", "zv.tpl.prazno", "zv.ink.modra", "zv.ink.grafit", "zv.ink.rdeca", "zv.err.zvezek_strani"]) assert.ok(k in SL, k);
   for (const k of ["zvezek.title", "zvezek.meSub"]) assert.ok(k in SL0, k);
 });
+
+test("Zvezek: noben ključ ni zapisan dvakrat (kasnejši bi tiho prepisal prejšnjega)", () => {
+  const datoteke = [new URL("../public/zvezek/sl.js", import.meta.url), ...LIVE_UI_LANGUAGES.filter((l) => l !== "sl").map((l) => new URL(`${l}.json`, DIR))];
+  for (const f of datoteke) {
+    const kljuci = [...fs.readFileSync(f, "utf8").matchAll(/^\s*"([^"]+)"\s*:/gm)].map((m) => m[1]);
+    const dvojni = kljuci.filter((k, i) => kljuci.indexOf(k) !== i);
+    assert.deepEqual(dvojni, [], f.pathname);
+  }
+});

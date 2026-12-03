@@ -180,11 +180,15 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   // korak (»Preveri korak«): vnos je vrstica »potem«, pred vrstica »prej«
   const korak = { vrsta: "korak", id: "pabc3", x: 400, y: 200, v: 24, vnos: "x=2", pred: "2x=4", c: 1 };
   assert.deepEqual(cistPredmet(korak), korak);
-  for (const p of [racun, graf, korak]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // namig (»Namig v robu«): besedilo namiga v vrsticah širine w
+  const namig = { vrsta: "namig", id: "pabc4", x: 420, y: 180, v: 18, w: 300, vnos: "Na obeh straneh odštej 3.", c: 1 };
+  assert.deepEqual(cistPredmet(namig), namig);
+  for (const p of [racun, graf, korak, namig]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
     { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
     { ...korak, pred: "" }, { ...korak, pred: undefined }, { ...korak, pred: "x".repeat(201) }, { ...korak, pred: "a\nb" },
+    { ...namig, w: undefined }, { ...namig, w: 10 }, { ...namig, v: 500 }, { ...namig, vnos: "a\u0007b" },
   ];
   for (const p of slabi) {
     assert.equal(cistPredmet(p), null, JSON.stringify(p));
@@ -196,7 +200,7 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [], pr: 1 }).poznaPredmete, true);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
-  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak"]);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak", "namig"]);
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
 });
 
