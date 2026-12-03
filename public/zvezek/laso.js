@@ -1,7 +1,7 @@
 // Zvezek: laso (čiste funkcije, test/zvezek-laso.test.js). Učenec z orodjem Laso obkroži zapisano; izbrane poteze gredo
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
-import { okvir, polmer } from "./poteza.js";
+import { okvir, polmer, zadene } from "./poteza.js";
 import { KARO, CRTE, ROB_X, DELITEV_X } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
@@ -33,6 +33,29 @@ export function izbrane(poteze, poli, delez = DELEZ) {
     if (n / s.pts.length >= delez) out.push(k);
   });
   return out;
+}
+
+// --- obkrožen zapis kot laso (j 3. 12. 2026: »obkrožiš z navadnim pisalom, pritisneš na krog, krog postane laso«) ---
+
+// Ali je poteza zanka: prostoročno pero, sklenjena (konec blizu začetka) in dovolj velika, da kaj obkroži.
+export function jeZanka(s, { najmanj = 24 } = {}) {
+  if (s?.o !== "pero" || s.r || !s.pts || s.pts.length < 8) return false;
+  const b = s.okvir || okvir(s.pts);
+  if (Math.min(b.w, b.h) < najmanj) return false;
+  const a = s.pts[0], z = s.pts[s.pts.length - 1];
+  return Math.hypot(a[0] - z[0], a[1] - z[1]) <= Math.max(16, 0.3 * Math.max(b.w, b.h));
+}
+
+// Zanka pod dotikom pisala (x, y, polmer r točk strani): le zadnja poteza peresa na strani (pravkar narisan krog, da
+// pika na starejšem krogu ostane pika), ki v sebi obkroža vsaj eno potezo peresa. Vrne indeks zanke in indekse
+// obkroženih potez (kot izbrane) ali null.
+export function zankaPri(poteze, x, y, r) {
+  let k = poteze.length - 1;
+  while (k >= 0 && poteze[k].o !== "pero") k--;
+  const s = poteze[k];
+  if (!s || !jeZanka(s) || !zadene(s, x, y, r)) return null;
+  const kateri = izbrane(poteze, s.pts).filter((j) => j !== k);
+  return kateri.length ? { k, kateri } : null;
 }
 
 // Okvir izbranih potez z debelino črte (točke strani).

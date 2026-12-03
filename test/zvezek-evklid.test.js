@@ -326,6 +326,42 @@ test("Zvezek 2: laso → branje → popravljiv prepis → zelen rezultat; razvel
   });
 });
 
+test("Zvezek: krog, narisan s peresom, ob dotiku postane laso (izbor brez kroga, razveljavi ga vrne)", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Krog" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const potez = () => p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      // krog s peresom okoli zapisa je navadna poteza
+      await poteza(p, elipsa(141, 215, 75, 40));
+      assert.equal(await potez(), "5");
+      assert.equal(await p.locator(".zv-izbor-okence").isVisible(), false);
+      // dotik peresa daleč od kroga je pika
+      await poteza(p, [[400, 600]]);
+      assert.equal(await potez(), "6");
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await potez(), "5");
+      await posnetek(p, "6-krog");
+      // dotik peresa na krog: krog izgine, zapis v njem je izbran (okence Izračunaj / Nariši graf)
+      await poteza(p, [[216, 215]]);
+      await p.locator(".zv-izbor-okence").waitFor({ state: "visible" });
+      await posnetek(p, "7-krog-laso");
+      assert.equal(await potez(), "4");
+      // razveljavi vrne krog
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await potez(), "5");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
   await withServer([null], async ({ base, signup, slike }) => {
     const a = await signup(A);

@@ -2,7 +2,7 @@
 // z javnimi funkcijami kalkulatorja (public/zvezek/laso.js, public/zvezek/evklid.js, server/zvezek.js cistPredmet).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice } from "../public/zvezek/laso.js";
+import { vLasu, izbrane, okvirIzbora, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri } from "../public/zvezek/laso.js";
 import { izracunaj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
@@ -22,6 +22,24 @@ test("laso: točka v mnogokotniku, izbor potez peresa (delež točk), označeval
   assert.deepEqual(izbrane([notri], [[0, 0], [1, 1]]), [], "laso brez površine");
   const b = okvirIzbora([notri]);
   assert.ok(b.x0 < 10 && b.x1 > 30 && b.w > 20);
+});
+
+test("obkrožen zapis: sklenjena poteza peresa je zanka; dotik nanjo izbere poteze v njej", () => {
+  const krog = poteza(Array.from({ length: 41 }, (_, i) => [100 + 60 * Math.cos((2 * Math.PI * i) / 40), 100 + 40 * Math.sin((2 * Math.PI * i) / 40)]));
+  const notri = poteza([[80, 100], [120, 100]]);
+  const zunaj = poteza([[300, 300], [340, 300]]);
+  assert.equal(jeZanka(krog), true);
+  assert.equal(jeZanka(poteza([[0, 0], [50, 0], [100, 0], [150, 0], [200, 0], [250, 0], [300, 0], [350, 0]])), false, "odprta črta");
+  assert.equal(jeZanka({ ...krog, o: "oznacevalec" }), false, "označevalnik");
+  assert.equal(jeZanka({ ...krog, r: 1 }), false, "ravna oblika (pravokotnik)");
+  const majhen = poteza(Array.from({ length: 21 }, (_, i) => [5 * Math.cos((2 * Math.PI * i) / 20), 5 * Math.sin((2 * Math.PI * i) / 20)]));
+  assert.equal(jeZanka(majhen), false, "0 ali o ni zanka");
+  const poteze = [notri, zunaj, krog];
+  assert.deepEqual(zankaPri(poteze, 160, 100, 6), { k: 2, kateri: [0] }, "dotik na črto kroga");
+  assert.equal(zankaPri(poteze, 100, 100, 6), null, "dotik v sredini kroga ni dotik kroga");
+  assert.equal(zankaPri([zunaj, krog], 160, 100, 6), null, "prazen krog ostane krog");
+  assert.equal(zankaPri([notri, krog, zunaj], 160, 100, 6), null, "starejši krog (pika na njem ostane pika)");
+  assert.deepEqual(zankaPri([notri, krog, poteza([[0, 0], [9, 9]], "oznacevalec")], 160, 100, 6), { k: 1, kateri: [0] }, "označevalnik za krogom ne šteje");
 });
 
 test("laso: velikost slike za branje kot okno »Piši« (daljša ≤ 1000, krajša ≥ 220)", () => {
