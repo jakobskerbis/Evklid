@@ -962,6 +962,18 @@ test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sl
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1");
       await p.locator(".zv-jezicek", { hasText: "Limite in zveznost" }).waitFor();
       // strežnik: jezički shranjeni; prazno ime jeziček odstrani
+      // iskanje (ideja 15): »ZVEZNOST« brez strešic najde stran 1, Enter skoči nanjo
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=q]").fill("ZVEZNOST");
+      await p.locator(".zv-zadetek").first().waitFor();
+      assert.equal(await p.locator(".zv-zadetek").count(), 1);
+      assert.equal(await p.locator(".zv-kazalo-telo").isHidden(), true);
+      await posnetek(p, "26-iskanje");
+      await p.locator(".zv-okence-kazalo input[name=q]").press("Enter");
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0");
+      await p.locator(".zv-jezicek", { hasText: "Odvodi" }).click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1");
       const s = await streznik(p, a.sid, z.id);
       assert.deepEqual(s.strani.map((x) => x.vsebina.jz), [{ ime: "Limite in zveznost", b: 0 }, { ime: "Odvodi", b: 3 }, { ime: "Integrali", b: 4 }]);
       await posnetek(p, "21-jezicki");

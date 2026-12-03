@@ -193,5 +193,16 @@
   "zv.replay.again": "Ponovno",
   "zv.replay.end": "Do kraja",
   "zv.replay.speed": "Brzina",
-  "zv.replay.empty": "Na ovoj stranici još nema pisanja."
+  "zv.replay.empty": "Na ovoj stranici još nema pisanja.",
+  "zv.search": "Pretraži bilježnicu",
+  "zv.search.ph": "npr. kvadratna jednadžba",
+  "zv.search.none": "Nema rezultata.",
+  "zv.search.src.jz": "Kartica",
+  "zv.search.src.racun": "Račun",
+  "zv.search.src.graf": "Graf",
+  "zv.search.src.korak": "Korak",
+  "zv.search.src.namig": "Savjet",
+  "zv.search.src.tabela": "Tablica",
+  "zv.search.src.naloga": "Zadatak",
+  "zv.search.src.foto": "Zadatak s fotografije"
 }

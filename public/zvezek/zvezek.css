@@ -416,3 +416,10 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-pn-ustavi, .zv-pn-igra .zv-pn-igraj { display: none; }
 .zv-pn-igraj, .zv-pn-igra .zv-pn-ustavi { display: inline-flex; }
 .zv-gumb.zv-pn-hitrost { width: auto; min-width: 44px; padding-inline: 6px; font: 600 0.9rem var(--font); }
+/* Iskanje po zvezku (ideja 15) v okencu Kazalo */
+.zv-iskanje { margin-bottom: 12px; }
+.zv-iskanje-zadetki[hidden], .zv-kazalo-telo[hidden] { display: none; }
+.zv-zadetek { align-items: flex-start; }
+.zv-zadetek .zv-kazalo-st { flex: none; min-width: 3.5em; padding-top: 2px; }
+.zv-zadetek-odl { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.zv-zadetek-odl b { color: var(--muted); font-weight: 600; font-size: 0.85rem; }

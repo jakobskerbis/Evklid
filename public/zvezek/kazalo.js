@@ -19,8 +19,11 @@ export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
   const barve = BARVE_JEZICKOV.map(
     (c, b) => `<label class="zv-jez-barva"><input type="radio" name="b" value="${b}"${(jz?.b ?? 4) === b ? " checked" : ""}><span style="background:${c}" aria-hidden="true"></span><span class="sr-only">${esc(t(`zv.tab.c${b}`))}</span></label>`,
   ).join("");
+  // iskanje po zvezku (ideja 15, public/zvezek/iskanje.js): med vpisom zadetki zamenjajo kazalo
   return `<h2>${esc(t("zv.toc"))}</h2>
-    ${
+    <label class="zv-polje zv-iskanje"><span>${esc(t("zv.search"))}</span><input type="search" name="q" maxlength="80" placeholder="${esc(t("zv.search.ph"))}" autocomplete="off" enterkeyhint="search"></label>
+    <div class="zv-iskanje-zadetki" aria-live="polite" hidden></div>
+    <div class="zv-kazalo-telo">${
       seznam.length
         ? `<ol class="zv-kazalo">${seznam
             .map((j) => `<li><button type="button" class="zv-kazalo-vnos" data-zv-na-stran="${j.i}"${j.i === tekoca ? ' aria-current="page"' : ""}><span class="zv-jez-pika" style="background:${BARVE_JEZICKOV[j.b]}" aria-hidden="true"></span><span class="zv-kazalo-ime">${esc(j.ime)}</span><span class="zv-kazalo-st">${esc(t("zv.tab.page", { n: j.i + 1 }))}</span></button></li>`)
@@ -30,5 +33,5 @@ export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
     ${samoBranje ? "" : `<fieldset class="zv-jez-uredi"><legend>${esc(t("zv.tab.this", { n: tekoca + 1 }))}</legend>
       <label class="zv-polje"><span>${esc(t("zv.tab.name"))}</span><input name="ime" maxlength="${MAX_JEZICEK}" value="${esc(jz?.ime || "")}" placeholder="${esc(t("zv.tab.namePh"))}" autocomplete="off"></label>
       <div class="zv-jez-barve" role="radiogroup" aria-label="${esc(t("zv.tab.color"))}">${barve}</div>
-    </fieldset>`}`;
+    </fieldset>`}</div>`;
 }

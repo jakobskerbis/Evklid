@@ -193,5 +193,16 @@
   "zv.replay.again": "Di nuovo",
   "zv.replay.end": "Fino alla fine",
   "zv.replay.speed": "Velocità",
-  "zv.replay.empty": "Su questa pagina non c'è ancora niente di scritto."
+  "zv.replay.empty": "Su questa pagina non c'è ancora niente di scritto.",
+  "zv.search": "Cerca nel quaderno",
+  "zv.search.ph": "es. equazione di secondo grado",
+  "zv.search.none": "Nessun risultato.",
+  "zv.search.src.jz": "Linguetta",
+  "zv.search.src.racun": "Calcolo",
+  "zv.search.src.graf": "Grafico",
+  "zv.search.src.korak": "Passaggio",
+  "zv.search.src.namig": "Suggerimento",
+  "zv.search.src.tabela": "Tabella",
+  "zv.search.src.naloga": "Esercizio",
+  "zv.search.src.foto": "Esercizio da foto"
 }
