@@ -52,6 +52,20 @@ test("skrciJs: CSS brez komentarjev in presledkov; vrednosti, vrstni red in lice
   assert.equal(out, ".a>.b[data-x=y]{color:#ffffff;margin:0.5px 0px}@media(max-width:600px){.a{top:calc(1px + 2px);--rob: 1px solid red}}/*! licenca */\n");
 });
 
+test("skrciJs: slog z napako v zapisu gre nespremenjen (esbuild bi jo popravil po svoje); enkrat na datoteko v dnevnik", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  // odvečen zaklepaj, nezaprt blok, calc brez presledka pred minusom: esbuild vse tri popravi in samo opozori
+  for (const src of [".a{color:red}} .b{color:blue}", ".a{color:red} @media (max-width:600px){.b{color:blue}", ".a{width:calc(100% -10px)}"]) {
+    assert.equal(await skrciJs(Buffer.from(src), "public/slab.css"), null, src);
+  }
+  assert.equal(await skrciJs(Buffer.from(".a{color:red}}"), "public/slab2.css"), null);
+  assert.equal(warn.mock.callCount(), 2);
+  assert.match(String(warn.mock.calls[0].arguments[0]), /slog public\/slab\.css ni skrčen, gre nespremenjen/);
+  // veljaven slog se krči naprej; opozorilo esbuild pri JS datoteke ne ustavi (tam ne spremeni pomena)
+  assert.equal((await skrciJs(Buffer.from(".a { color: red }\n"), "public/dober.css")).toString(), ".a{color:red}\n");
+  assert.ok(await skrciJs(Buffer.from("if (a == NaN) b();\n"), "public/opozorilo.js"));
+});
+
 test("skrciJs: navadni skripti ES5 ostanejo ES5 (catch z imenom); napaka krčenja enkrat v dnevnik", async (t) => {
   const out = (await skrciJs(Buffer.from("var a;\ntry { a = f(); } catch (e) { a = 0; }\n"), "zacetek.js")).toString();
   assert.match(out, /catch\(e\)/, out);
@@ -196,7 +210,7 @@ function brezOblike(css) {
     .replace(/;+$/, "");
 }
 
-test("CSS: skrčena datoteka ima razen komentarjev in presledkov isto besedilo kot izvirnik (vse datoteke aplikacije)", async () => {
+test("CSS: skrčena datoteka ima razen komentarjev in presledkov isto besedilo kot izvirnik (vse datoteke aplikacije)", async (t) => {
   // Varuje tudi pravila, ki jih Chromium ne pozna (-webkit-, -moz-): spodnji test z brskalnikom jih ne vidi.
   const datoteke = slogi();
   assert.ok(datoteke.length >= 25, `datotek ${datoteke.length}`);
@@ -204,7 +218,9 @@ test("CSS: skrčena datoteka ima razen komentarjev in presledkov isto besedilo k
   let skr = 0;
   for (const f of datoteke) {
     const a = fs.readFileSync(f);
-    const m = await skrciJs(a, f);
+    // null: esbuild pri tej datoteki opozarja (napaka v zapisu), strežnik jo pošlje nespremenjeno
+    const m = (await skrciJs(a, f)) ?? a;
+    if (m === a) t.diagnostic(`${path.relative(PUBLIC, f)} ni skrčena (esbuild opozarja na napako v zapisu)`);
     izv += a.length;
     skr += m.length;
     const x = brezOblike(a.toString("utf8"));
@@ -238,7 +254,7 @@ async function istaPravila(brskalnik) {
     let deklaracij = 0;
     for (const f of slogi()) {
       const a = fs.readFileSync(f);
-      const m = await skrciJs(a, f);
+      const m = (await skrciJs(a, f)) ?? a;
       const r = await p.evaluate(
         ([izvirnik, skrceno]) => {
           // Vrednost z var() ali env() in lastnost po meri brskalnik hrani kot besedilo: presledek za vejico in narekovaji

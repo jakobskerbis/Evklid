@@ -6,6 +6,9 @@
 // Slogi CSS (3. 12. 2026): samo komentarji in presledki (minifyWhitespace, brez minifySyntax, ki bi prepisal vrednosti).
 // Datoteke v public/ ostanejo nespremenjene; brskalnik skrčeno razčleni v ista pravila in iste deklaracije kot izvirnik
 // (test/skrci.test.js primerja CSSOM vseh datotek), prenos slogov je ~34 % manjši (brotli).
+// V lastnosti po meri (--x) se zaporedje presledkov in prelomov vrstic skrči v en presledek in narekovaji v url()
+// odpadejo: pomen je isti, a JS, ki tako vrednost bere, naj je ne primerja kot besedilo. Slog z napako v zapisu
+// (esbuild jo popravi po svoje in opozori) gre nespremenjen, da napako kot doslej obravnava brskalnik sam.
 // Vklop: na produkciji (jeProdukcija) in v dimnem testu (scripts/preveri-aplikacijo.cjs), izklop EVKLID_SKRCI=0.
 // Neuspeh (napaka razčlenjevanja) ne ustavi ničesar: datoteka gre nespremenjena.
 import fs from "node:fs";
@@ -16,6 +19,7 @@ export const skrciVklopljeno = (env = process.env) => env.EVKLID_SKRCI === "1" |
 
 let esbuild = null;
 let opozorjeno = false;
+const opozorjeniSlogi = new Set();
 const IZPUSTI = /(^|[\\/])sw\.js$/;
 
 // Največ NAENKRAT krčenj hkrati. Prvo odprtje po objavi (prazen predpomnilnik) zahteva ~130 modulov naenkrat; brez
@@ -55,7 +59,12 @@ export async function skrciJs(buf, file) {
   await vzemi();
   try {
     esbuild ||= await import("esbuild");
-    const { code } = await esbuild.transform(buf.toString("utf8"), { ...(css ? ZA_CSS : ZA_JS), sourcefile: file });
+    const { code, warnings } = await esbuild.transform(buf.toString("utf8"), { ...(css ? ZA_CSS : ZA_JS), sourcefile: file });
+    if (css && warnings.length) {
+      if (!opozorjeniSlogi.has(file)) console.warn(`[evklid] slog ${file} ni skrčen, gre nespremenjen (esbuild: ${warnings[0].text})`);
+      opozorjeniSlogi.add(file);
+      return null;
+    }
     return Buffer.from(code);
   } catch (e) {
     // Datoteka gre nespremenjena (server/compress.js); enkrat v dnevnik, da izpad krčenja (manjka esbuild) ni tih.
