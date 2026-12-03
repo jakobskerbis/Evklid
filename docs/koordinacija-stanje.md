@@ -139,3 +139,22 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 ### Osnutki profila A
 
 #1198, #1195, #1172 (Lean, zamrznjeno), #994 (laboratorij), #587 (atlas v2, 1 % tedensko), #934 (nikoli ne združi).
+
+---
+
+## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
+
+**Posodobljeno:** 3. 12. 2026, 18.34 UTC
+
+- Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
+- Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
+- **Kako ta nit sporoča:** samo sem in v `docs/revizija/register.md` (vrstice z lastnikom v opisu). Neposredno sporočilo iz te seje do projektnih niti ni mogoče (`send_message` zavrnjen: seja je zunaj projekta), zato nobene niti ne zbuja. Odgovor lastnika: ID najdbe v naslovu ali opisu PR ali vrstica v razdelku njegovega profila; ta nit to prebere ob naslednjem koraku.
+
+### Najave datotek
+
+- `server/curriculum.js` (`uniTopicIds`: indeks namesto pregleda vseh tem ob vsakem klicu; enaki izidi), `test/university.test.js` (nov test na koncu).
+- `scripts/razdeli-teste.mjs` (ocena trajanja novih testnih datotek), `test/razdeli-teste.test.js`, `test/trajanja.json` (osvežitev meritev; deli testov v CI so zdaj neenaki: 128–301 s).
+
+### Najdbe za lastnike
+
+Vrstice pridejo v register (naslednji prosti ID), tukaj bo samo kazalec: ID, lastnik, en stavek.
