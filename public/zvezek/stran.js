@@ -794,6 +794,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
 
   return {
     narisi,
+    // pisalo je na strani ali je bilo pravkar (dotik dlani ob pisalu ni dotik drsnika)
+    peroNedavno: () => aktivna?.tip === "pen" || performance.now() - lastPen < 1500,
     get tekoca() {
       return tekoca;
     },

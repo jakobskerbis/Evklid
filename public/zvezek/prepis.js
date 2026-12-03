@@ -92,7 +92,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         const moj = ++st;
         const besedilo = polje.value;
         return (async () => {
-          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText, vars }).catch(() => null) : null;
+          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText, vars, par: {} }).catch(() => null) : null;
           if (moj !== st || !odprta || odprta.el !== el) return;
           zadnji = r;
           izracunanZa = besedilo;

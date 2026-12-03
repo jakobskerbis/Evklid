@@ -75,6 +75,7 @@
   "zv.next": "Next",
   "zv.step.tooMany": "Circle at most 6 lines.",
   "zv.step.noRoom": "Some lines have no room for a mark.",
+  "zv.slider": "Value of {ime}",
   "zv.hint.btn": "Hint",
   "zv.hint.wait": "Evklid is preparing a hint …",
   "zv.hint.none": "I can't give a hint. Circle the task and your working, or write larger.",

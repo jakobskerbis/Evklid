@@ -129,7 +129,7 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-sveze { mix-blend-mode: multiply; }
 .zv-oder.zv-pripeto .zv-sveze { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 60%, transparent)); }
 .zv-ravnilo {
-  position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 6px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; border-radius: 6px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
   background:
     repeating-linear-gradient(90deg, rgba(30, 41, 59, 0.75) 0 1px, transparent 1px calc(var(--zv-mm, 4px) * 10)) top / 100% 16px no-repeat,
     repeating-linear-gradient(90deg, rgba(30, 41, 59, 0.5) 0 1px, transparent 1px var(--zv-mal, 4px)) top / 100% 8px no-repeat,
@@ -194,6 +194,13 @@ body.zvezek-odprt { overflow: hidden; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
 .zv-predmet[data-vrsta="graf"] { overflow: hidden; }
 .zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }
+/* Drsnik na grafu (ideja 6): parametri grafa pod krivuljo, na robu okvirja grafa */
+/* graf z drsniki nad plastjo svežih potez (sicer bi dotik drsnika začel potezo na strani) */
+.zv-predmet.zv-z-drsniki { z-index: 1; }
+.zv-drsniki { position: absolute; left: 4px; right: 4px; bottom: 4px; display: grid; gap: 2px; padding: 2px 8px; pointer-events: auto; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 85%, transparent); font: 600 13px var(--font); color: var(--zv-evklid); }
+.zv-drsnik { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.zv-drsnik span { min-width: 5.5em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-drsnik input { flex: 1; min-width: 0; accent-color: var(--zv-evklid); }
 .zv-predmet-napaka { display: inline-block; min-width: 1em; color: var(--zv-evklid); opacity: 0.7; font-weight: 700; }
 .zv-predmet[hidden] { display: none; }
 .zv-izbor-okence {

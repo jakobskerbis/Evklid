@@ -45,7 +45,19 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
-  return stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120) ? { ...o, w: z1(p.w), h: z1(p.h) } : null;
+  if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
+  // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
+  if (p.par === undefined) return { ...o, w: z1(p.w), h: z1(p.h) };
+  const par = cistiParametri(p.par);
+  return par ? { ...o, w: z1(p.w), h: z1(p.h), par } : null;
+}
+// ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
+const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
+export function cistiParametri(par) {
+  if (!par || typeof par !== "object" || Array.isArray(par)) return null;
+  const e = Object.entries(par);
+  if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !PARAMETER.test(l) || !stevilo(v, -1e6, 1e6))) return null;
+  return Object.fromEntries(e.map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
 }
 
 export const noviId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -132,6 +144,7 @@ export function izrisiNamig(el, p, { vrstica = 0 } = {}) {
 // Učenec zgoraj zapiše »a = 5« (Izračunaj): vsi računi in grafi nižje na isti strani uporabijo a = 5 in se ob
 // spremembi sami osvežijo. x in y ostaneta neznanki (rezultat »x = 3« ne spremeni naslednje enačbe).
 export const PROSTE_SPREMENLJIVKE = Object.freeze(["x", "y"]);
+export const MAX_PARAMETROV = 3; // drsniki na enem grafu (ideja 6)
 // ista vrstica: sredini bližje od pol velikosti pisave (rezultat 1 in 2 kvadratka v isti vrstici ima različno sredino)
 const pred = (q, cilj) => {
   const tol = 0.5 * Math.max(q.v || 24, cilj.v || 24);
@@ -197,7 +210,8 @@ const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v 
 //   napaka / opomba = { kljuc, vars } ali null (ključ besedila v public/zvezek/sl.js ali v besedilih kalkulatorja),
 //   koti = vnos uporablja kote (plošča pokaže izbiro stopinje / radiani).
 // rad: koti v radianih (privzeto stopinje, kot v kalkulatorju); integrali in odvodi vedno v radianih (calculusEnv).
-export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {} } = {}) {
+// par (graf, ideja 6): vrednosti parametrov grafa (drsnik); {} = parametri dovoljeni, privzeto 1; null = brez.
+export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
@@ -223,6 +237,22 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
     }
   } catch {
     r = null;
+  }
+  // drsnik na grafu (ideja 6): y = a·x², y = a·sin x, y = x^a brez a na strani so grafi s parametrom a (privzeto 1),
+  // ki ga učenec premika. Le ko z vrednostmi nastane graf funkcije (a·x + 3 = 0 ostane enačba brez rešitve).
+  let parametri = null;
+  if (par && r && (r.kind === "symeq" || r.error?.code === "missing")) {
+    // črke, ki so na strani (b = 2), vzamemo s strani; ostale so parametri
+    const vse = (r.kind === "symeq" ? r.solveFor || [] : r.error.info?.names || []).filter((l) => l !== "x" && l !== "y");
+    const crke = vse.filter((l) => !(l in vars));
+    if (crke.length >= 1 && crke.length <= MAX_PARAMETROV && crke.every((l) => PARAMETER.test(l))) {
+      const pv = Object.fromEntries(crke.map((l) => [l, Number.isFinite(par[l]) ? par[l] : 1]));
+      const sStrani = rabi || crke.length < vse.length;
+      try {
+        const z = analiziraj({ ...(sStrani ? vars : {}), ...pv });
+        if (z && !z.error && (z.kind === "plot" || z.kind === "func") && Array.isArray(z.plot) && z.plot.length) (r = z), (parametri = pv), (rabi = sStrani);
+      } catch {}
+    }
   }
   if (!r) return { ...prazno, koti, napaka: { kljuc: "zv.calc.error" } };
   if (r.error) {
@@ -261,7 +291,7 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
     rez = null;
   }
   const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}) };
+  return { tex: r.tex || "", rez, graf, napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
 }
 
 // --- izris predmetov ---
@@ -861,10 +891,17 @@ const naloziGrafiko = () =>
 // gostejša, da je ostra tudi pri povečavi). Kot narisan v zvezek: prozorno ozadje brez lastne mreže (vidi se papir strani),
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
-export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars });
+// okno: med vlečenjem drsnika ostane okno grafa, kot je bilo (osi ne skačejo); vrne ga v r.okno.
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null }) {
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {} });
+  // zamenja se le slika grafa (drsniki pod njim ostanejo)
+  const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
   if (!r.graf) {
-    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    const n = document.createElement("span");
+    n.className = "zv-predmet-napaka";
+    n.textContent = "?";
+    if (star) star.replaceWith(n);
+    else el.prepend(n);
     el.dataset.ok = "0";
     return r;
   }
@@ -872,7 +909,7 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) 
   const state = emptyState();
   // spremenljivke s strani (a = 5) kot vrednosti v kalkulatorju grafov, pred krivuljami; le ko jih graf rabi.
   // r in θ sta v kalkulatorju grafov polarni koordinati (»r = 5« bi narisal krožnico): ne kot vrednosti.
-  const def = Object.entries(r.spremenljivke ? vars : {}).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
+  const def = Object.entries({ ...(r.spremenljivke ? vars : {}), ...(r.parametri || {}) }).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
   state.items = [...def, ...r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }))];
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
   state.settings.grid = false; // mreža je karo strani
@@ -893,27 +930,32 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) 
     // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
     const P = Math.max(0, ...r.graf.map((t) => {
       try {
-        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars } }) || 0;
+        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars, ...(r.parametri || {}) } }) || 0;
       } catch {
         return 0;
       }
     }));
-    const fit = fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
-    if (fit) {
+    const fit = okno ? null : fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
+    if (okno) {
+      state.view = { ...okno };
+      state.settings.square = false;
+    } else if (fit) {
       state.view = fit;
       state.settings.square = false;
     } else {
       const v = view.fitBounds?.();
       if (v) state.view = v;
     }
-    if (mreza > 0) {
+    if (mreza > 0 && !okno) {
       state.view = oknoNaKaro(state.view, { w: p.w, h: p.h, g: mreza, kvadratno: !fit, stopinje: P > 0 && p.k !== 1 });
       state.settings.square = false;
     }
-    const cv = document.createElement("canvas");
+    // isto platno, ko je enake velikosti (drsnik riše vsako sličico; iPad ima omejen pomnilnik za platna)
     const k = Math.max(1, Math.min(4, q));
-    cv.width = Math.round(p.w * k);
-    cv.height = Math.round(p.h * k);
+    const W = Math.round(p.w * k), H = Math.round(p.h * k);
+    const cv = star?.tagName === "CANVAS" && star.width === W && star.height === H ? star : document.createElement("canvas");
+    cv.width = W; // tudi počisti platno
+    cv.height = H;
     const g = cv.getContext("2d");
     g.setTransform(k, 0, 0, k, 0, 0);
     view.W = p.w;
@@ -922,8 +964,12 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) 
     // »le pisava ročna«): skozi prave točke kara; številke osi s pisavo roke na vrhu (rob papirja, krivulja jih ne prečka)
     view.render(g, p.w, p.h, { exporting: true });
     pisiOznake(g, state.view, p, mreza, { stopinje: P > 0 && p.k !== 1 });
-    el.replaceChildren(cv);
+    if (star !== cv) {
+      for (const a of ["role", "aria-label"]) if (star?.hasAttribute?.(a)) cv.setAttribute(a, star.getAttribute(a));
+      star ? star.replaceWith(cv) : el.prepend(cv);
+    }
     el.dataset.ok = "1";
+    r.okno = { ...state.view };
   } finally {
     view?.destroy?.();
     host.remove();
