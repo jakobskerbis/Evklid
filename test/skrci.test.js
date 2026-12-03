@@ -220,10 +220,18 @@ let chromium = null;
 try {
   chromium = await require("playwright").chromium.launch();
 } catch {}
-test.after(() => chromium?.close());
+// WebKit (Safarijev pogon): v CI je nameščen, lokalno navadno ne; brez njega se test izpusti.
+let webkit = null;
+try {
+  webkit = await require("playwright").webkit.launch();
+} catch {}
+test.after(() => Promise.all([chromium?.close(), webkit?.close()]));
 
-test("CSS: brskalnik skrčeno datoteko razčleni v ista pravila in iste deklaracije kot izvirnik (vse datoteke aplikacije)", { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 120000 }, async () => {
-  const p = await chromium.newPage();
+for (const [ime, brskalnik] of [["Chromium", () => chromium], ["WebKit", () => webkit]])
+  test(`CSS: ${ime} skrčeno datoteko razčleni v ista pravila in iste deklaracije kot izvirnik (vse datoteke aplikacije)`, { skip: brskalnik() ? false : `Playwright ${ime} ni nameščen`, timeout: 120000 }, () => istaPravila(brskalnik()));
+
+async function istaPravila(brskalnik) {
+  const p = await brskalnik.newPage();
   try {
     await p.setContent("<!doctype html><html><body></body></html>");
     let pravil = 0;
@@ -244,7 +252,11 @@ test("CSS: brskalnik skrčeno datoteko razčleni v ista pravila in iste deklarac
               for (const r of pravila) {
                 const glava = r.selectorText ?? r.conditionText ?? r.name ?? r.keyText ?? "";
                 vrstice.push(`${globina}|P|${r.constructor.name}|${glava}`);
-                if (r.style) for (const l of r.style) vrstice.push(`${globina}|D|${l}|${enotno(r.style.getPropertyValue(l))}|${r.style.getPropertyPriority(l)}`);
+                if (r.style)
+                  for (let i = 0; i < r.style.length; i++) {
+                    const l = r.style[i];
+                    vrstice.push(`${globina}|D|${l}|${enotno(r.style.getPropertyValue(l))}|${r.style.getPropertyPriority(l)}`);
+                  }
                 else if (!r.cssRules) vrstice.push(`${globina}|B|${r.cssText}`);
                 if (r.cssRules?.length) sprehod(r.cssRules, globina + 1);
               }
@@ -272,7 +284,7 @@ test("CSS: brskalnik skrčeno datoteko razčleni v ista pravila in iste deklarac
   } finally {
     await p.close();
   }
-});
+}
 
 test("aplikacija s skrčenimi datotekami: Učna pot se odpre, inštruktor odgovori, brez napak na strani", { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 180000 }, async () => {
   process.env.EVKLID_SKRCI = "1";
