@@ -96,7 +96,6 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-slog-gumb .zv-crta { width: 18px; }
 /* pripomočki pod enim gumbom že do 639 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon) */
 @media (max-width: 639px) {
-  .zv-orodja { position: relative; overflow: visible; }
   .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
@@ -105,8 +104,10 @@ body.zvezek-odprt { overflow: hidden; }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-/* do 699 px: z gumbom »Nastavitve zvezka« (ideja 18) vrstica pri 640–690 px ne gre več v zaslon */
-@media (max-width: 699px) {
+/* do 739 px: z gumboma »Nastavitve zvezka« (ideja 18) in »E-papir« vrstica pri 640–738 px ne gre več v zaslon */
+@media (max-width: 739px) {
+  /* okenci (slog, pripomočki) se odpreta pod vrstico; brez tega ju pri 640–739 px vrstica odreže */
+  .zv-orodja { position: relative; overflow: visible; }
   .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 8px; z-index: 2; flex-direction: column; gap: 6px; padding: 8px;
@@ -423,3 +424,41 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-zadetek .zv-kazalo-st { flex: none; min-width: 3.5em; padding-top: 2px; }
 .zv-zadetek-odl { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .zv-zadetek-odl b { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+/* Način E-papir (j 3. 12. 2026, kartica »Da, kot na sliki«; public/zvezek/zvezek.js uporabiEpapir, stran.js nastaviEpapir):
+   e-bralniki kažejo le sivine in počasi osvežujejo. Le črna in bela, brez senc, prosojnosti in animacij; gumbi z
+   robom, izbran gumb črn; Evklidovi zapisi in sličice v sivinah. Velja za zvezek in njegova okenca. */
+body.zv-epapir .zv-urejevalnik,
+body.zv-epapir .zv-okence {
+  --zv-oder: #fff;
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #fff;
+  --border: #000;
+  --text: #000;
+  --muted: #000;
+  --accent: #000;
+  color: #000;
+  background: #fff;
+}
+body.zv-epapir .zv-urejevalnik *,
+body.zv-epapir .zv-okence,
+body.zv-epapir .zv-okence * { box-shadow: none !important; text-shadow: none !important; transition: none !important; animation: none !important; }
+body.zv-epapir .zv-urejevalnik .zv-gumb,
+body.zv-epapir .zv-urejevalnik .zv-glava .back { border: 1.5px solid #000; background: #fff; color: #000; }
+body.zv-epapir .zv-urejevalnik .zv-gumb[aria-pressed="true"],
+body.zv-epapir .zv-urejevalnik .zv-gumb.zv-vklopljen { background: #000; color: #fff; }
+body.zv-epapir .zv-urejevalnik .zv-gumb:disabled { border-style: dashed; color: #000; opacity: 0.6; }
+body.zv-epapir .zv-okence { border: 2px solid #000; }
+body.zv-epapir .zv-okence::backdrop { background: rgb(0 0 0 / 0.25); }
+body.zv-epapir .zv-okence .ghost,
+body.zv-epapir .zv-okence .zv-gumb { border: 1.5px solid #000; background: #fff; color: #000; }
+body.zv-epapir .zv-okence .primary { background: #000; color: #fff; border: 1.5px solid #000; }
+body.zv-epapir .zv-pika,
+body.zv-epapir .zv-predmet,
+body.zv-epapir .zv-jezicek,
+body.zv-epapir .zv-jez-trak,
+body.zv-epapir .zv-jez-pika,
+body.zv-epapir .zv-posnetek-platno { filter: grayscale(1) contrast(1.4); }
+body.zv-epapir .zv-slicica { border: 1.5px solid #000; }
+body.zv-epapir .zv-slicica[aria-current="page"] { outline: 3px solid #000; outline-offset: 0; }
+body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }

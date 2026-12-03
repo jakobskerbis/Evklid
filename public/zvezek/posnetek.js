@@ -62,10 +62,11 @@ export function stanjeOb(cas, t) {
 }
 
 // Predvajalnik na platnu (širina v točkah CSS). Vrne { igraj, ustavi, znova, hitrost, unici }; obStanju(igra, konec).
+// celePoteze (e-papir): poteza se pokaže šele cela in platno se nariše le, ko pride nova (e-papir ob vsakem izrisu utripa).
 export function ustvariPredvajalnik(
   platno,
   stran,
-  { sirina, obStanju = () => {} },
+  { sirina, obStanju = () => {}, celePoteze = false },
 ) {
   const dpr = Math.min(2, devicePixelRatio || 1);
   const k = sirina / W;
@@ -90,6 +91,7 @@ export function ustvariPredvajalnik(
   let igra = false;
   let okvir = 0;
   let prej = 0;
+  let zadnjeCele = -1;
   const vPlast = (s) => plasti[s.o === "oznacevalec" ? "ozn" : "crn"];
   const naStran = (x) => {
     x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
@@ -101,10 +103,13 @@ export function ustvariPredvajalnik(
     for (const p of Object.values(plasti))
       p.getContext("2d").clearRect(0, 0, p.width, p.height);
     narisane = 0;
+    zadnjeCele = -1;
   };
   const izrisi = () => {
     const { cele, tock, f } = stanjeOb(cas, t);
     if (cele < narisane) pobrisi();
+    if (celePoteze && cele === zadnjeCele) return;
+    zadnjeCele = cele;
     for (; narisane < cele; narisane++) {
       const s = stran.poteze[narisane];
       const x = vPlast(s).getContext("2d");
@@ -115,7 +120,7 @@ export function ustvariPredvajalnik(
     }
     const s = stran.poteze[cele];
     const delna =
-      s && tock > 0
+      s && tock > 0 && !celePoteze
         ? {
             ...s,
             pts: s.r ? delPoti(s.pts, f) : s.pts.slice(0, tock),

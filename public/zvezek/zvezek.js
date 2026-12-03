@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran } from "./stran.js";
+import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
@@ -182,6 +182,15 @@ const oznakaPole = (id, papers) => {
   return e ? paperLabel(e, imePredmeta) : id;
 };
 
+const EPAPIR_KEY = "evklid.zvezek.epapir";
+function zacetniEpapir() {
+  try {
+    const v = localStorage.getItem(EPAPIR_KEY);
+    if (v === "1" || v === "0") return v === "1";
+  } catch {}
+  return !!(globalThis.matchMedia?.("(update: slow)").matches || globalThis.matchMedia?.("(monochrome)").matches);
+}
+
 async function odpriZvezek(zid) {
   const c = ctx();
   const box = c.box;
@@ -237,6 +246,14 @@ async function odpriZvezek(zid) {
   const slicice = koren.querySelector(".zv-slicice");
   let pogon = null;
   let skritiZapisi = false; // »Skrij Evklidove zapise« (izvoz v PDF jih takrat ne natisne)
+  // Način E-papir (j 3. 12. 2026, kartica »Da, kot na sliki«): črno-belo, brez senc in animacij (zvezek.css
+  // body.zv-epapir, stran.js nastaviEpapir). Izbira je na tej napravi; brez nje je vklopljen, ko brskalnik javi zaslon
+  // s počasnim osveževanjem ali brez barv.
+  const uporabiEpapir = (da) => {
+    nastaviEpapir(da);
+    document.body.classList.toggle("zv-epapir", !!da);
+  };
+  uporabiEpapir(zacetniEpapir());
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
     t,
     icon,
@@ -252,6 +269,19 @@ async function odpriZvezek(zid) {
       pogon?.pocistiIzbor();
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
       return skritiZapisi;
+    },
+    epapir: {
+      je: jeEpapir,
+      nastavi: (da) => {
+        uporabiEpapir(da);
+        try {
+          localStorage.setItem(EPAPIR_KEY, da ? "1" : "0");
+        } catch {}
+        pogon?.narisi();
+        izrisiSlicice();
+        D.toast(t(da ? "zv.eink.on" : "zv.eink.off"));
+        return da;
+      },
     },
     // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
     // (miška na računalniku tega ne potrebuje).
@@ -657,6 +687,7 @@ async function odpriZvezek(zid) {
         const gumb = d.querySelector("[data-pn-igraj]");
         pred = ustvariPredvajalnik(cv, st, {
           sirina,
+          celePoteze: jeEpapir(),
           obStanju: (igra, konec) => {
             gumb.classList.toggle("zv-pn-igra", igra);
             const o = t(igra ? "zv.replay.pause" : konec ? "zv.replay.again" : "zv.replay.play");
@@ -1375,6 +1406,7 @@ async function odpriZvezek(zid) {
       orodja.unici();
       pospraviTisk();
       clearInterval(pregledPrepisov);
+      uporabiEpapir(false);
       await shramba.izprazni();
       shramba.pozabiOdprte();
     },
