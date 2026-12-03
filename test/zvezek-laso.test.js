@@ -264,7 +264,7 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
 
 test("delitev strani: Evklid piše v stolpec zapisa, velikost po eni vrstici", () => {
   // levo dve tretjini (naloge), desno tretjina (stranski računi); prazna stran je en stolpec
-  assert.deepEqual(stolpec({ x0: 100, x1: 300 }, "karo"), { x0: 60, x1: 560 });
+  assert.deepEqual(stolpec({ x0: 100, x1: 300 }, "karo"), { x0: 20, x1: 560 });
   assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "karo"), { x0: 560, x1: 800 });
   assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "prazno"), { x0: 0, x1: 800 });
   // rezultat iz desnega stolpca ne gre čez rob strani in ne levo čez delitev

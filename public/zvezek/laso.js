@@ -123,7 +123,7 @@ export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120, x0 = 0
   if (!g) return { x, y, w, h };
   const gx = predloga === "karo" ? KARO : 1;
   return {
-    // ne čez rdečo črto roba (številke osi nimajo ozadja)
+    // en kvadratek od levega roba strani (ROB_X), da številke osi ne sedijo na robu
     x: Math.max(Math.ceil(Math.max(ROB_X, x0) / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
     y: Math.max(0, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
     w,
