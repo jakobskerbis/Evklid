@@ -637,7 +637,7 @@ function withoutMathTail(s) {
 const TASK_CHANGE = /(?<!\p{L})(?:kaj pa|kaj če|če je|če bi|namesto|vzemi|vzemimo|zamenj\p{L}*|spremen\p{L}*|recimo|denimo|potem pa|nato pa|pa še|what if|instead|suppose)(?!\p{L})/iu;
 export function taskModified(question, pre) {
   if ((pre?.problems || []).length !== 1) return true;
-  const q = String(question || "");
+  const q = String(question || "").replace(/\u2212/g, "-"); // AUDIT-155: dolgi minus Evklidove tipkovnice
   if (TASK_CHANGE.test(q) || (q.match(/=/g) || []).length > 1) return true;
   const all = [...q.matchAll(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g)];
   const segs = all.filter((m) => /[\d=]/.test(m[0]));

@@ -3,7 +3,7 @@
 // koraka (AUDIT-092 se v praksi ni sprožil). Z dolgim minusom mora biti izid enak kot z navadnim »-«.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { presolve, looksLikeTask } from "../server/live-check.js";
+import { presolve, looksLikeTask, taskModified } from "../server/live-check.js";
 import { stepVerdict } from "../server/sodba-koraka.js";
 import { TUTOR_BASE } from "../public/tipkovnica-data.js";
 
@@ -64,5 +64,16 @@ test("AUDIT-155: učenčeva vrstica z dolgim minusom dobi enako sodbo kot z »-�
       assert.ok(kratki, `predpostavka: »${kratko(a)}« pri »${naloga}« ima sodbo`);
       assert.equal(dolgi?.wrong, kratki.wrong, `${naloga} | ${a}`);
     }
+  }
+});
+
+// Pregled #1344: taskModified (vidna opomba verdictNoteSafe) je dolgi minus pred prvo ali za zadnjo števko štel za
+// spremenjeno nalogo, zato se opomba o napačnem koraku ni pokazala, čeprav je bila sodba kode prava.
+test("AUDIT-155: naloga z dolgim minusom ni »spremenjena« (taskModified enako kot z »-«)", () => {
+  for (const n of ["Reši enačbo x − 5 = −2", "Reši enačbo 3 = 5 − x", "Reši 2x = −4", "Reši enačbo x^6 = −64"]) {
+    const kratka = n.replace(/\u2212/g, "-");
+    const pre = presolve(kratka, { first: true, narrow: false });
+    assert.equal(taskModified(kratka, pre), false, `predpostavka: ${kratka}`);
+    assert.equal(taskModified(n, pre), false, n);
   }
 });
