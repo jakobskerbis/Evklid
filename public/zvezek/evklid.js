@@ -11,7 +11,8 @@
 // public/graph/model.js buildModel, public/graph/plot.js GraphView); te datoteke ima seja kalkulatorja, Zvezek jih
 // samo kliče. Kar doda Evklid, je zeleno (PERO_BARVE.zelena; učencu ni na voljo).
 //   { vrsta: "racun", id, x, y, v, vnos, c }        rezultat ob zapisu; x, y = levi rob in sredina vrstice, v = višina
-//   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina)
+//   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
+//                                                   oz? označene posebne točke (»0ext0«, ideja 7)
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
@@ -47,9 +48,13 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
-  if (p.par === undefined) return { ...o, w: z1(p.w), h: z1(p.h) };
+  // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
+  const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
+  if (oz === null) return null;
+  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  if (p.par === undefined) return g;
   const par = cistiParametri(p.par);
-  return par ? { ...o, w: z1(p.w), h: z1(p.h), par } : null;
+  return par ? { ...g, par } : null;
 }
 // ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
 const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
@@ -58,6 +63,33 @@ export function cistiParametri(par) {
   const e = Object.entries(par);
   if (!e.length || e.length > MAX_PARAMETROV || e.some(([l, v]) => !PARAMETER.test(l) || !stevilo(v, -1e6, 1e6))) return null;
   return Object.fromEntries(e.map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
+}
+
+// Točke na grafu (ideja 7): dotik ničle, presečišča ali teme označi točko s koordinatami (pisava roke). Ključ točke =
+// krivulja (0–9) + vrsta + zaporedje te vrste po x (»0ext0«, »0root1«, »1int0«), da ob drsniku teme ostane teme (tudi ko
+// se parabola obrne: minimum in maksimum sta ista vrsta). Zaporedje šteje točke v oknu grafa: ko točka med vlečenjem
+// drsnika zapusti okno, oznaka lahko preide na sosednjo točko iste vrste (sprejeto, okno je med vlečenjem isto).
+export const MAX_OZNAK = 12;
+const VRSTE_TOCK = ["ext", "int", "root", "yint"]; // prednost, ko se točke pokrijejo (teme x² je tudi ničla)
+export const pravKljucTocke = (k) => typeof k === "string" && /^\d(?:ext|int|root|yint)\d{1,2}$/.test(k);
+export function cistiOznake(oz) {
+  if (!Array.isArray(oz) || !oz.length || oz.length > MAX_OZNAK || !oz.every(pravKljucTocke) || new Set(oz).size !== oz.length) return null;
+  return oz.slice();
+}
+// tocke: [{ ci, x, y, types }] (vsaka točka enkrat) → isti seznam s ključi k
+export function kljuciTock(tocke) {
+  const vrsta = (t) => VRSTE_TOCK.find((v) => t.types.includes(v) || (v === "ext" && (t.types.includes("min") || t.types.includes("max"))));
+  const st = new Map();
+  return tocke
+    .filter((t) => vrsta(t))
+    .sort((a, b) => a.ci - b.ci || a.x - b.x)
+    .map((t) => {
+      const pre = `${t.ci}${vrsta(t)}`;
+      const n = st.get(pre) || 0;
+      st.set(pre, n + 1);
+      return { ...t, k: `${pre}${n}` };
+    })
+    .filter((t) => pravKljucTocke(t.k));
 }
 
 export const noviId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -806,6 +838,80 @@ export function oznakeOsi(v, { w, h, mreza = 0 }) {
   return { ax, ay, x, y, dx: dec(sx), dy: dec(sy) };
 }
 
+// Posebne točke vseh krivulj (javni GraphView.computePois kalkulatorja, ena krivulja naenkrat), vsaka točka enkrat.
+function tockeGrafa(view, model, krivulje) {
+  const vse = [];
+  try {
+    for (const [ci, o] of krivulje.slice(0, 10).entries()) {
+      view.selected = o.id;
+      try {
+        view.computePois(model.items);
+      } catch {
+        continue;
+      }
+      for (const t of view.pois || []) {
+        const px = view.X(t.x), py = view.Y(t.y);
+        if (!Number.isFinite(px) || !Number.isFinite(py) || vse.some((q) => Math.abs(q.px - px) < 2 && Math.abs(q.py - py) < 2)) continue;
+        vse.push({ ci, x: t.x, y: t.y, px, py, types: t.types || [t.type] });
+      }
+    }
+  } finally {
+    view.selected = null;
+    view.pois = [];
+  }
+  return kljuciTock(vse);
+}
+
+// Označena točka: pika in koordinate s pisavo roke, nad desno od točke (ob robu na drugo stran).
+export const zapisTocke = (x, y, { c = 1, stopinje = false } = {}) => {
+  const f = (n) => {
+    const v = Math.round(n * 100) / 100 || 0;
+    return String(v).replace(".", c !== 0 ? "," : ".").replace(/^-/, "−");
+  };
+  return `(${f(x)}${stopinje ? "°" : ""}${c !== 0 ? "; " : ", "}${f(y)})`;
+};
+// Koliko točk slike pod pravokotnikom (v točkah grafa) že ni prazen papir (slika: ena getImageData celega platna).
+function crnilo(slika, k, x, y, w, h) {
+  if (!slika) return 0;
+  const x0 = Math.max(0, Math.round(x * k)), y0 = Math.max(0, Math.round(y * k));
+  const x1 = Math.min(slika.width, Math.round((x + w) * k)), y1 = Math.min(slika.height, Math.round((y + h) * k));
+  let n = 0;
+  for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) if (slika.data[(yy * slika.width + xx) * 4 + 3] > 40) n++;
+  return n;
+}
+function risiOznakeTock(g, tocke, p, { stopinje = false, k = 1 } = {}) {
+  if (!tocke.length) return;
+  let slika = null;
+  try {
+    slika = g.getImageData(0, 0, g.canvas.width, g.canvas.height);
+  } catch {}
+  g.save();
+  g.fillStyle = OSI;
+  g.font = `600 16px ${PISAVA_ROKE}`;
+  g.textBaseline = "middle";
+  for (const t of tocke) {
+    g.beginPath();
+    g.arc(t.px, t.py, 3.6, 0, 2 * Math.PI);
+    g.fill();
+    const besedilo = zapisTocke(t.x, t.y, { c: p.c, stopinje });
+    const w = g.measureText(besedilo).width;
+    // mesto zapisa: kjer je na sliki najmanj črnila (krivulja, osi, številke, druge oznake), kot bi pisal na prazno
+    const mesta = [[7, -13], [-7 - w, -13], [7, 14], [-7 - w, 14], [-w / 2, -16], [-w / 2, 17]]
+      .map(([dx, dy]) => [Math.min(Math.max(2, t.px + dx), p.w - w - 2), Math.min(Math.max(9, t.py + dy), p.h - 9)])
+      .map(([x, y]) => [x, y, crnilo(slika, k, x, y - 8, w, 16)]);
+    const [x, y] = mesta.reduce((a, b) => (b[2] < a[2] ? b : a));
+    g.textAlign = "left";
+    g.save();
+    g.lineWidth = 3.5;
+    g.lineJoin = "round";
+    g.strokeStyle = "#fffefb";
+    g.strokeText(besedilo, x, y);
+    g.restore();
+    g.fillText(besedilo, x, y);
+  }
+  g.restore();
+}
+
 // Oznake osi s pisavo roke v kontekst grafa (koordinate predmeta, transformacija že nastavljena).
 function pisiOznake(g, v, p, mreza, { stopinje = false } = {}) {
   const o = oznakeOsi(v, { w: p.w, h: p.h, mreza });
@@ -910,7 +1016,8 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, ok
   // spremenljivke s strani (a = 5) kot vrednosti v kalkulatorju grafov, pred krivuljami; le ko jih graf rabi.
   // r in θ sta v kalkulatorju grafov polarni koordinati (»r = 5« bi narisal krožnico): ne kot vrednosti.
   const def = Object.entries({ ...(r.spremenljivke ? vars : {}), ...(r.parametri || {}) }).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
-  state.items = [...def, ...r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }))];
+  const krivulje = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  state.items = [...def, ...krivulje];
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
   state.settings.grid = false; // mreža je karo strani
   // številke in imeni osi napišemo sami s pisavo roke (pisiOznake)
@@ -964,6 +1071,10 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, ok
     // »le pisava ročna«): skozi prave točke kara; številke osi s pisavo roke na vrhu (rob papirja, krivulja jih ne prečka)
     view.render(g, p.w, p.h, { exporting: true });
     pisiOznake(g, state.view, p, mreza, { stopinje: P > 0 && p.k !== 1 });
+    // posebne točke krivulj (ideja 7): označene (p.oz) zapišemo, vse vrnemo za dotik
+    const tocke = tockeGrafa(view, model, krivulje);
+    risiOznakeTock(g, tocke.filter((t) => p.oz?.includes(t.k)), p, { stopinje: p.k !== 1 && P > 0, k });
+    r.tocke = tocke.map(({ k, px, py, x, y }) => ({ k, px, py, zapis: zapisTocke(x, y, { c: p.c, stopinje: p.k !== 1 && P > 0 }) }));
     if (star !== cv) {
       for (const a of ["role", "aria-label"]) if (star?.hasAttribute?.(a)) cv.setAttribute(a, star.getAttribute(a));
       star ? star.replaceWith(cv) : el.prepend(cv);
