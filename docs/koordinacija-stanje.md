@@ -20,22 +20,20 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 ## Skupno (ureja profil A, naslednik koordinatorja B od 2. 12.)
 
-**Posodobljeno:** 3. 12. 2026, 18.40 UTC (profil A, nit »Prevzemi delo profila B«)
+**Posodobljeno:** 3. 12. 2026, 19.55 UTC (profil A, nit »Prevzemi delo profila B«)
 
-### Odprte P1 (7), po ID (manjše je boljše, cilj 0 pred pilotom 10. 12.)
+### Odprte P1 (5), po ID (manjše je boljše, cilj 0 pred pilotom 10. 12.)
 
-- čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3);
-- novo: 155 (dolgi minus v Inštruktorju, `server/live-check.js`; nit »Popravi vse odprte P1 težave« vpraša j, kdo popravi);
-- v izvedbi: 107 (#1243 združen 2. 12. za 390 × 844, 360 × 740 in ležeče; prvotni primer 390 × 664 z dolgo nalogo še nima testa z oznako AUDIT-107; dodatek v `public/tipkovnica.js` prevzame nit »Popravi vse odprte P1 težave«, 3. 12.).
+- čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3).
 
-Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja); 154 (3. 12., ponovni pregled na `f11a971d`).
+Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja); 154 (3. 12., ponovni pregled na `f11a971d`); 107 (#1243 + test #1345) in 155 (#1344), oba 3. 12., ponovni pregled na `b059da79`.
 
-P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; zdaj jih je 7 (gl. zgoraj). Dokument posodobi profil A.
+P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; zdaj jih je 5 (gl. zgoraj). Dokument posodobi profil A.
 
 ### Pilot faza 1 (začetek 10. 12. 2026, konec 31. 1. 2027)
 
 - Po `docs/pilot-pripravljenost.md`: brez pridržka izpolnjen pogoj 4; s pridržkom 1, 3, 5; delno 2; ne 6 in 8; 7 od tu ni mogoče preveriti.
-- Blokirajo pogoji 2, 6, 7 in 8. Pogoj 8 (g10): 7 odprtih P1 (1. 12. jih je bilo 6, vmes 14).
+- Blokirajo pogoji 2, 6, 7 in 8. Pogoj 8 (g10): 5 odprtih P1, vse čakajo j-jev preizkus v živo (1. 12. jih je bilo 6, vmes 14; manjše je boljše, cilj 0).
 - Konec pilota: #1256 združen (opozorilo Straže, varovalo `render.yaml`). Ročni korak 1 (`EVKLID_PILOT_DO` v Renderju) še nima datuma.
 
 ### Meritve kakovosti
@@ -144,7 +142,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 19.41 UTC (prejšnji zapis »19.55 UTC« je bil napačen, pravilno 18.55 UTC)
+**Posodobljeno:** 3. 12. 2026, 19.55 UTC (prejšnji zapis »19.55 UTC« je bil napačen, pravilno 18.55 UTC)
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
