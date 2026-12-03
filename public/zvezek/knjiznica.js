@@ -88,16 +88,16 @@ export async function prikaziKnjiznico(ctx) {
   };
   const imeHtml = (naslov = "", predloga = null, rezultat = "vstavi") => `
     <label class="zv-polje"><span>${esc(t("zv.name"))}</span><input name="naslov" maxlength="80" required value="${esc(naslov)}" placeholder="${esc(t("zv.namePh"))}" autocomplete="off"></label>
-    <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]
-      .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
-      .join("")}</fieldset>
     ${
       predloga
         ? `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${["karo", "crte", "prazno"]
             .map((p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`)
             .join("")}</fieldset>`
         : ""
-    }`;
+    }
+    <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]
+      .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
+      .join("")}</fieldset>`;
   box.querySelector("[data-zv-nov]")?.addEventListener("click", async () => {
     const v = await okence(`<h2>${esc(t("zv.new"))}</h2>${imeHtml("", "karo")}`, { t, esc, potrdi: t("zv.create") });
     if (!v) return;

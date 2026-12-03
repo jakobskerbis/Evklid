@@ -753,7 +753,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (preklopiTrak(a.i, s.pts[0][0], s.pts[0][1], { leZaprte: !kratekTrak })) return risiSvezo();
       if (kratekTrak) return risiSvezo();
       // skrit rezultat (funkcija 5): dotik ga pokaže, pika ne nastane
-      if (skritRezultat(a.i, s.pts[0][0], s.pts[0][1])) return risiSvezo();
+      if (skritRezultat(a.i, s.pts[0][0], s.pts[0][1], true)) return risiSvezo();
     }
     // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
     // nenarisana, krog izgine (razveljavi ga vrne).
@@ -821,9 +821,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     return false;
   }
   // Skrit rezultat (funkcija 5) pod točko: obPredmet ga pokaže.
-  function skritRezultat(i, x, y) {
-    const p = predmetPri(i, x, y);
-    if (p?.vrsta !== "racun" || p.sk !== 1) return false;
+  // pisalo (tesno): le na samem »= ?«, da pika ali vejica tik ob njem ostane zapis; prst malo širše
+  function skritRezultat(i, x, y, tesno = false) {
+    const pr = strani[i]?.predmeti || [];
+    let p = null;
+    for (let k = pr.length - 1; k >= 0 && !p; k--) if (pr[k].vrsta === "racun" && pr[k].sk === 1 && vPredmetu(pr[k], x, y, tesno ? 2 : 8, { tesno })) p = pr[k];
+    if (!p) return false;
     obPredmet(i, p);
     return true;
   }
@@ -1128,7 +1131,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (k && (samoBranje || (k.tip === "touch" && penOnly)) && e.type === "pointerup" && performance.now() - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size) {
       const [wx, wy] = vSvet(k.x, k.y);
       const i = stranPri(wx, wy);
-      if (i >= 0 && (preklopiTrak(i, wx, wy - oy(i)) || (!samoBranje && skritRezultat(i, wx, wy - oy(i))))) return void (zadnjiDotik = null);
+      if (i >= 0 && (preklopiTrak(i, wx, wy - oy(i)) || skritRezultat(i, wx, wy - oy(i)))) return void (zadnjiDotik = null);
     }
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {

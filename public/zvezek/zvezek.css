@@ -82,8 +82,11 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-rezultat-izbira label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .zv-rezultat-izbira input { margin-top: 3px; accent-color: var(--accent); }
 .zv-rezultat-izbira span { display: flex; flex-direction: column; }
-.zv-skrit-rez { display: inline-block; padding: 0 0.3em; border: 1.5px dashed currentColor; border-radius: 0.25em; opacity: 0.55; }
-.zv-predmet.zv-skrit { cursor: pointer; }
+/* opis le pri izbrani možnosti (okence ostane nizko tudi na majhnem telefonu) */
+.zv-rezultat-izbira label:not(:has(input:checked)) small { display: none; }
+/* skrit rezultat: polna barva (kontrast), črtkan okvir in rahla podlaga */
+.zv-skrit-rez { display: inline-block; padding: 0 0.3em; border: 2px dashed currentColor; border-radius: 0.25em; background: color-mix(in srgb, currentColor 10%, transparent); }
+body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff; }
 .zv-predloga:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* --- urejevalnik --- */

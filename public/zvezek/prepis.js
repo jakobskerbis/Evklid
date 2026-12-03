@@ -124,11 +124,14 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           zadnji = r;
           izracunanZa = besedilo;
           vnosEl.innerHTML = r?.tex ? izrisiTex(r.tex) : "";
-          rezEl.innerHTML = !r?.rez ? "" : rezultat === "vstavi" ? izrisiTex(r.rez) : `<span class="zv-skrit-rez" aria-label="${esc(t("zv.result.hiddenShort"))}">= ?</span>`;
-          const napaka = besedilo.trim() && r?.napaka ? t(r.napaka.kljuc, r.napaka.vars || {}) : "";
+          // predlagaj: »= ?« (rezultat ostane skrit); izklop: nič
+          rezEl.innerHTML = !r?.rez || rezultat === "izklop" ? "" : rezultat === "vstavi" ? izrisiTex(r.rez) : `<span class="zv-skrit-rez" role="img" aria-label="${esc(t("zv.result.hiddenShort"))}">= ?</span>`;
+          // brez rezultata na zahtevo tudi opombe in »ni definiran« ne izdajo odgovora (ni realnih rešitev, sistem nima rešitve …)
+          const skrito = rezultat !== "vstavi";
+          const napaka = besedilo.trim() && r?.napaka && !(skrito && r.napaka.kljuc === "zv.calc.undefined") ? t(r.napaka.kljuc, r.napaka.vars || {}) : "";
           stanje.textContent = napaka || (besedilo.trim() ? "" : t("zv.typeIt"));
           stanje.classList.toggle("zv-prepis-napaka", !!napaka && !!besedilo.trim());
-          opombaEl.textContent = r?.opomba ? t(r.opomba.kljuc, r.opomba.vars || {}) : r?.rez && rezultat !== "vstavi" ? t(`zv.result.${rezultat}.plosca`) : "";
+          opombaEl.textContent = skrito ? (r?.rez || r?.opomba || r?.napaka?.kljuc === "zv.calc.undefined" ? t(`zv.result.${rezultat}.plosca`) : "") : r?.opomba ? t(r.opomba.kljuc, r.opomba.vars || {}) : "";
           kotiEl.hidden = !r?.koti;
           gRacun.disabled = !r?.rez || rezultat === "izklop";
           gRacun.hidden = rezultat === "izklop";
