@@ -4707,7 +4707,7 @@ export default {
   "land.p5.t": "Grafični kalkulator",
   "land.p5.d": "Vpiši funkcijo, enačbo ali neenačbo. Dotakni se krivulje in vidiš ničle, ekstreme in presečišča; rešitev neenačbe se na grafu obarva.",
   "land.p6.t": "Znanstveni kalkulator",
-  "land.p6.d": "Računaj z enotami in molsko maso. Če izida ne razumeš, ga z enim dotikom pošlji inštruktorju.",
+  "land.p6.d": "Računaj z enotami in molsko maso. Če izida ne razumeš, ga z enim dotikom preneseš v pogovor z inštruktorjem.",
   "land.f2.d": "Številske račune v enačbah, odvodih in daljših izračunih preračuna program. Pri nekaterih nalogah gre odgovor še skozi dodaten pregled.",
   "land.s1.age": "Za mlajše od {age} let račun ustvari starš.",
   "land.par.t": "Za starše",
