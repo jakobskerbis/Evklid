@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
@@ -469,7 +469,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       for (const [k, o] of v.pOdstranjeni || []) q.splice(k, 0, o);
     } else {
       for (const [, s] of [...v.odstranjene].reverse()) p.splice(p.indexOf(s), 1);
-      for (const s of v.dodane) p.push(s);
+      if (v.dodaneNa) v.dodane.forEach((s, j) => p.splice(v.dodaneNa[j], 0, s)); // naraščajoča mesta: isti vrstni red
+      else for (const s of v.dodane) p.push(s);
       for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
       for (const o of v.pDodani || []) q.push(o);
     }
@@ -634,8 +635,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const s = st.poteze[k];
       if (a.del) {
         // le del poteze: poteza se zamenja s kosi zunaj radirke (na istem mestu v vrstnem redu)
-        const kosi = razrezi(s, x, y, r);
+        let kosi = razrezi(s, x, y, r);
         if (!kosi) continue;
+        // ob polni strani (strežnik sprejme največ MAX_POTEZ potez) se zbriše cela poteza namesto razreza
+        if (kosi.length > 1 && st.poteze.length - 1 + kosi.length > MAX_POTEZ) kosi = [];
         a.prvotne ||= st.poteze.slice();
         st.poteze.splice(k, 1, ...kosi);
         if (a.kosi.has(s)) a.kosi.delete(s); // kos, ki je nastal med to potezo radirke
@@ -690,8 +693,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         const odstranjene = a.zbrisane.map((s) => [a.prvotne.indexOf(s), s]).sort((p, q) => p[0] - q[0]);
         const pOdstranjeni = a.zbrisaniP.map((p) => [a.prvotniP.indexOf(p), p]).sort((p, q) => p[0] - q[0]);
         // delna radirka: kosi, ki so ostali (razveljavi jih odstrani in vrne cele poteze)
+        // (dodaneNa: njihova mesta, da jih »ponovi« vrne na isto mesto v vrstnem redu, ne na vrh)
         const dodane = a.kosi ? st.poteze.filter((s) => a.kosi.has(s)) : [];
-        zapisi({ stran: st, dodane, odstranjene, pDodani: [], pOdstranjeni });
+        const dodaneNa = dodane.map((s) => st.poteze.indexOf(s));
+        zapisi({ stran: st, dodane, dodaneNa, odstranjene, pDodani: [], pOdstranjeni });
         obSpremembi(st);
       }
       risiSvezo();

@@ -83,8 +83,9 @@ export function zadene(s, x, y, r) {
 }
 
 // Delna radirka (funkcija 2 iz seznama 50): poteza brez delov v krogu (x, y, r) (r skupaj s pol debeline črte). Vrne
-// null, ko radirka poteze ne zadene, sicer kose (lahko prazen seznam: zbrisana cela). Daljše odseke ob krogu najprej
-// zgosti (ravna črta ima le dve točki), da se odreže le zbrisani del; pritisk se vmes linearno prelije.
+// null, ko radirka poteze ne zadene, sicer kose (lahko prazen seznam: zbrisana cela). Dele daljših odsekov ob krogu najprej
+// zgosti (ravna črta ima le dve točki), da se odreže le zbrisani del; pritisk se vmes linearno prelije. Kos z več kot
+// MAX_TOCK točkami (strežnik ga zavrne) razdeli.
 export function razrezi(s, x, y, r) {
   if (!zadene(s, x, y, r)) return null;
   const rr = polmer(s, 1) + r;
@@ -96,10 +97,16 @@ export function razrezi(s, x, y, r) {
     const a = s.pts[i - 1], b = s.pts[i];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (l > korak && doDaljice(x, y, a, b) <= rr + korak) {
-      const n = Math.ceil(l / korak);
-      for (let k = 1; k < n; k++) {
-        const t = k / n;
-        pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (a[2] ?? 0.5) + ((b[2] ?? 0.5) - (a[2] ?? 0.5)) * t]);
+      // Le del odseka znotraj kroga s polmerom rr + korak (preseka daljice s krogom), da se dolga ravna črta ne zgosti vsa.
+      const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - x, fy = a[1] - y, R = rr + korak;
+      const A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - R * R;
+      const D = Math.sqrt(Math.max(0, B * B - 4 * A * C));
+      const t0 = Math.max(0, (-B - D) / (2 * A)), t1 = Math.min(1, (-B + D) / (2 * A));
+      const n = Math.ceil(((t1 - t0) * l) / korak);
+      for (let k = 0; n > 0 && k <= n; k++) {
+        const t = t0 + ((t1 - t0) * k) / n;
+        if (t <= 0 || t >= 1) continue;
+        pts.push([a[0] + dx * t, a[1] + dy * t, (a[2] ?? 0.5) + ((b[2] ?? 0.5) - (a[2] ?? 0.5)) * t]);
       }
     }
     pts.push(b);
@@ -114,10 +121,10 @@ export function razrezi(s, x, y, r) {
   if (kos.length) kosi.push(kos);
   return kosi
     .filter((k) => k.length >= 2 && dolzina(k) >= 0.5)
-    .map((k) => {
+    .flatMap((k) => {
       const n = { ...s, pts: k, okvir: okvir(k) };
       delete n._pot;
-      return n;
+      return razdeli(n).map((d) => (d === n ? d : { ...d, okvir: okvir(d.pts) }));
     });
 }
 

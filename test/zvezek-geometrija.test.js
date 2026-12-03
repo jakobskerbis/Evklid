@@ -232,4 +232,16 @@ test("delna radirka (funkcija 2): poteza razpade na kose zunaj radirke, ravna č
   const ko = razrezi(ozn, 100, 50, 3);
   assert.equal(ko.length, 2);
   assert.ok(okvir(ko[0].pts).x1 < 100 && okvir(ko[1].pts).x0 > 100);
+  // pregled: dolga ravna črta se zgosti le ob radirki (vsak kos ima le nekaj točk), ne po vsej dolžini
+  const dolga = { o: "pero", b: "modra", d: 0, r: 1, pts: [[10, 100, 0.5], [790, 100, 0.5]] };
+  const dk = razrezi(dolga, 400, 100, 0.8);
+  assert.equal(dk.length, 2);
+  assert.ok(dk.every((k) => k.pts.length <= 8), JSON.stringify(dk.map((k) => k.pts.length)));
+  assert.ok(dk[0].pts.at(-1)[0] > 395 && dk[1].pts[0][0] < 405);
+  // kos ne preseže meje strežnika (MAX_TOCK točk): dolg kos se razdeli na zaporedne poteze, ki se stikajo
+  const { MAX_TOCK } = await import("../public/zvezek/poteza.js");
+  const gosta = { o: "pero", b: "modra", d: 0, pts: [...Array.from({ length: 3900 }, (_, i) => [10 + i * 0.05, 300, 0.5]), [600, 300, 0.5]] };
+  const gk = razrezi(gosta, 590, 300, 1);
+  assert.ok(gk.length >= 2 && gk.every((k) => k.pts.length <= MAX_TOCK - 100 && k.okvir), JSON.stringify(gk.map((k) => k.pts.length)));
+  assert.equal(gk.reduce((n, k) => n + k.pts.length, 0) <= 3901 + 30 + gk.length, true, "točke le ob radirki");
 });

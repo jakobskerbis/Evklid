@@ -476,6 +476,20 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
       assert.equal(await p.locator('[data-debelina="1"]').getAttribute("aria-pressed"), "true");
+      // Radirka (funkcija 2): gumb okenca kaže velikost radirke in se imenuje »Možnosti radirke«; izbira velikosti zapre
+      // okence in vrne fokus na gumb.
+      await p.locator('[data-orodje="radirka"]').click();
+      assert.equal(await p.locator("[data-slog]").getAttribute("aria-label"), SL["zv.eraser.opts"]);
+      assert.equal(await p.locator("[data-slog] .zv-slog-radirka svg").count(), 1);
+      await p.locator("[data-slog]").click();
+      const radOkno = await vZaslonu(".zv-slog button");
+      assert.equal(radOkno.length, 6, "le del, tri velikosti, samo pisalo, e-papir");
+      for (const x of radOkno) assert.ok(x.ok, `okence radirke: ${x.sel}`);
+      await p.locator('[data-radirka-v="0"]').click();
+      assert.equal(await p.locator(".zv-slog").isVisible(), false);
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-slog")), true, "fokus na gumbu okenca");
+      await p.locator('[data-orodje="pero"]').click();
+      assert.equal(await p.locator("[data-slog]").getAttribute("aria-label"), SL["zv.style"]);
       // Brez povezave (502) in zavrnjeno (400).
       let odgovor = 502;
       await p.route(/\/zvezek\/\d+\/strani\/\d+$/, (r) => (r.request().method() === "PUT" && odgovor ? r.fulfill({ status: odgovor, contentType: "application/json", body: "{}" }) : r.continue()));
@@ -1372,7 +1386,8 @@ test("radirka (funkcija 2): briše le del poteze, tri velikosti, izbira ostane n
       await vZvezek();
       await poteza(p, crta([100, 300], [500, 300], 40), { id: 2 });
       await poteza(p, crta([100, 400], [500, 400], 40), { id: 3 });
-      assert.equal(await poteze(p), 2);
+      await poteza(p, crta([100, 600], [500, 600], 40), { id: 30 });
+      assert.equal(await poteze(p), 3);
       // pero: možnosti radirke skrite; radirka: namesto debeline velikost in »le del«
       assert.equal(await p.locator(".zv-radirka-moznosti").isVisible(), false);
       await p.locator('[data-orodje="radirka"]').click();
@@ -1382,31 +1397,46 @@ test("radirka (funkcija 2): briše le del poteze, tri velikosti, izbira ostane n
       assert.equal(await p.locator("[data-radirka-del]").getAttribute("aria-pressed"), "false", "privzeto cele poteze");
       // cele poteze: navpičen poteg čez sredino zgornje črte jo zbriše vso
       await poteza(p, crta([300, 280], [300, 320], 8), { id: 4 });
-      assert.equal(await poteze(p), 1);
-      await p.locator("[data-razveljavi]").click();
       assert.equal(await poteze(p), 2);
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 3);
       // le del poteze, velika radirka: čez obe črti (hitro, z dvema točkama) ostanejo štirje kosi
       await p.locator("[data-radirka-del]").click();
       await p.locator('[data-radirka-v="2"]').click();
       await poteza(p, [[300, 250], [300, 450]], { id: 5 });
-      assert.equal(await poteze(p), 4, "vsaka črta v dveh kosih");
+      assert.equal(await poteze(p), 5, "vsaka črta v dveh kosih");
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/29-radirka-del.png` });
-      // razveljavi vrne celi črti, ponovi spet kose
+      const prej = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+      // razveljavi vrne celi črti, ponovi spet kose na istem mestu v vrstnem redu (tretja črta ostane zgoraj)
       await p.locator("[data-razveljavi]").click();
-      assert.equal(await poteze(p), 2);
+      assert.equal(await poteze(p), 3);
       await p.locator("[data-ponovi]").click();
-      assert.equal(await poteze(p), 4);
+      assert.equal(await poteze(p), 5);
       // shranjeno: kosi na strežniku, levi konča pred radirko
       const s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani[0].vsebina.poteze, prej, "ponovi: isti kosi v istem vrstnem redu");
       const xs = s.strani[0].vsebina.poteze.map((q) => izZapisa(q).pts.map((t) => t[0]));
-      assert.equal(xs.length, 4);
+      assert.equal(xs.length, 5);
       assert.ok(xs.some((x) => Math.max(...x) < 290) && xs.some((x) => Math.min(...x) > 310), JSON.stringify(xs.map((x) => [Math.min(...x), Math.max(...x)])));
+      // vrzel v prvi črti (velika radirka)
+      const vrzel = (q) => {
+        const [l, d] = q.map((z) => izZapisa(z).pts.map((t) => t[0]));
+        return Math.min(...d) - Math.max(...l);
+      };
+      const velika = vrzel(s.strani[0].vsebina.poteze.slice(0, 2));
       // izbira radirke ostane na napravi
       await p.reload();
       await vZvezek();
       await p.locator('[data-orodje="radirka"]').click();
       assert.equal(await p.locator("[data-radirka-del]").getAttribute("aria-pressed"), "true");
       assert.equal(await p.locator('[data-radirka-v="2"]').getAttribute("aria-pressed"), "true");
+      // mala radirka čez tretjo črto naredi ožjo vrzel kot velika
+      await p.locator('[data-radirka-v="0"]').click();
+      await poteza(p, [[300, 560], [300, 640]], { id: 6 });
+      assert.equal(await poteze(p), 6);
+      const s2 = await streznik(p, a.sid, z.id);
+      const mala = vrzel(s2.strani[0].vsebina.poteze.slice(-2));
+      assert.ok(mala > 0 && mala < velika / 2, `mala ${mala}, velika ${velika}`);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
