@@ -128,6 +128,43 @@ export function izrisiNamig(el, p, { vrstica = 0 } = {}) {
   el.textContent = p.vnos;
 }
 
+// --- spremenljivke na strani (ideja 5, j 3. 12. 2026) ---
+// Učenec zgoraj zapiše »a = 5« (Izračunaj): vsi računi in grafi nižje na isti strani uporabijo a = 5 in se ob
+// spremembi sami osvežijo. x in y ostaneta neznanki (rezultat »x = 3« ne spremeni naslednje enačbe).
+export const PROSTE_SPREMENLJIVKE = Object.freeze(["x", "y"]);
+// ista vrstica: sredini bližje od pol velikosti pisave (rezultat 1 in 2 kvadratka v isti vrstici ima različno sredino)
+const pred = (q, cilj) => {
+  const tol = 0.5 * Math.max(q.v || 24, cilj.v || 24);
+  return q.y < cilj.y - tol || (Math.abs(q.y - cilj.y) <= tol && q.x < cilj.x);
+};
+// Spremenljivke, ki veljajo na mestu cilj ({ x, y } točke strani): prirejanja računov nad njim, po vrsti branja
+// (od zgoraj navzdol, v vrstici od leve); kasnejše prirejanje iste črke velja nižje. Vrne { ime: vrednost }.
+export async function spremenljivkeNa(predmeti, cilj) {
+  const prirejanja = (predmeti || []).filter((q) => q.vrsta === "racun" && q !== cilj && pred(q, cilj) && /^\s*[a-zA-Z]\w*\s*=(?!=)/.test(q.vnos));
+  if (!prirejanja.length) return {};
+  const [S] = await naloziRacunalo();
+  const vars = {};
+  for (const q of prirejanja.sort((a, b) => (pred(a, b) ? -1 : pred(b, a) ? 1 : 0))) {
+    let r;
+    try {
+      r = S.analyze(q.vnos.trim().slice(0, MAX_VNOS), { comma: q.c !== 0, deg: q.k !== 1, grad: false, vars: { ...vars }, funcs: {} });
+    } catch {
+      continue;
+    }
+    if (r?.kind === "value" && r.assign && !PROSTE_SPREMENLJIVKE.includes(r.assign) && Number.isFinite(r.value)) vars[r.assign] = r.value;
+  }
+  return vars;
+}
+// Podpis prirejanj na strani: ko se spremeni (novo, popravljeno, zbrisano, razveljavljeno »a = …«), se predmeti strani
+// izrišejo znova.
+export const podpisPrirejanj = (predmeti) =>
+  JSON.stringify((predmeti || []).filter((q) => q.vrsta === "racun" && /^\s*[a-zA-Z]\w*\s*=(?!=)/.test(q.vnos)).map((q) => [q.vnos, q.x, q.y, q.c, q.k || 0]));
+// Vrednost spremenljivke kot besedilo za kalkulator (vejica ali pika, brez eksponentnega zapisa)
+const stevilka = (v, comma) => {
+  const s = Math.abs(v) >= 1e15 || (v !== 0 && Math.abs(v) < 1e-6) ? v.toPrecision(15).replace(/e\+?/, "*10^(") + ")" : String(Number(v.toPrecision(15)));
+  return comma ? s.replace(".", ",") : s;
+};
+
 // --- računanje (javne funkcije kalkulatorja) ---
 let racunalo = null;
 const naloziRacunalo = () =>
@@ -160,20 +197,30 @@ const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v 
 //   napaka / opomba = { kljuc, vars } ali null (ključ besedila v public/zvezek/sl.js ali v besedilih kalkulatorja),
 //   koti = vnos uporablja kote (plošča pokaže izbiro stopinje / radiani).
 // rad: koti v radianih (privzeto stopinje, kot v kalkulatorju); integrali in odvodi vedno v radianih (calculusEnv).
-export async function izracunaj(vnos, { comma = true, rad = false, multText } = {}) {
+export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {} } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
   const [S, C] = await naloziRacunalo();
-  let env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
   let r;
   let koti = false;
-  try {
+  let rabi = false; // izračun uporablja spremenljivke s strani
+  const analiziraj = (v) => {
+    let env = { comma, deg: !rad, grad: false, vars: v, funcs: {} };
     const prej = env;
     env = S.calculusEnv(besedilo, env);
     // izbira kotov samo, ko nanje vpliva (cel ∫ ali d/dx je vedno v radianih)
     koti = env === prej && C.usesAngles(besedilo);
-    r = S.analyze(besedilo, env);
+    return S.analyze(besedilo, env);
+  };
+  try {
+    r = analiziraj({});
+    // spremenljivke s strani (a = 5) samo, ko zapis brez njih ostane s prosto črko (2a + 1, a·x = 10, y = a·x²);
+    // enačba v tej črki (3a − 1 = 8) se še vedno reši
+    if (Object.keys(vars).length && (!r || r.error || r.kind === "expr" || r.kind === "symeq")) {
+      const z = analiziraj({ ...vars });
+      if (z && !z.error) (r = z), (rabi = true);
+    }
   } catch {
     r = null;
   }
@@ -214,7 +261,7 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText } = 
     rez = null;
   }
   const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, napaka, opomba, koti };
+  return { tex: r.tex || "", rez, graf, napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}) };
 }
 
 // --- izris predmetov ---
@@ -604,8 +651,8 @@ const escHtml = (x) => String(x).replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<":
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText });
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {} }) {
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
   // n kvadratkov visoka pisava (laso.js rezultatNaCrto: v = 0,9·n·mreza); vrstica zapisa leži med črtama kara
@@ -814,8 +861,8 @@ const naloziGrafiko = () =>
 // gostejša, da je ostra tudi pri povečavi). Kot narisan v zvezek: prozorno ozadje brez lastne mreže (vidi se papir strani),
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
-export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1 });
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {} }) {
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars });
   if (!r.graf) {
     el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
     el.dataset.ok = "0";
@@ -823,7 +870,10 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
   }
   const [[{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }, { periodOf }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
   const state = emptyState();
-  state.items = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  // spremenljivke s strani (a = 5) kot vrednosti v kalkulatorju grafov, pred krivuljami; le ko jih graf rabi.
+  // r in θ sta v kalkulatorju grafov polarni koordinati (»r = 5« bi narisal krožnico): ne kot vrednosti.
+  const def = Object.entries(r.spremenljivke ? vars : {}).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
+  state.items = [...def, ...r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }))];
   state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
   state.settings.grid = false; // mreža je karo strani
   // številke in imeni osi napišemo sami s pisavo roke (pisiOznake)
@@ -843,7 +893,7 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0 }) {
     // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
     const P = Math.max(0, ...r.graf.map((t) => {
       try {
-        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: {} }) || 0;
+        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars } }) || 0;
       } catch {
         return 0;
       }

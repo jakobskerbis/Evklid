@@ -18,7 +18,7 @@ import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -230,15 +230,23 @@ async function odpriZvezek(zid) {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
-      const mreza = strani.find((st) => st.predmeti?.includes(p))?.predloga === "karo" ? KARO : 0;
-      izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza }).catch(() => (el.dataset.ok = "0"));
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      const mreza = st?.predloga === "karo" ? KARO : 0;
+      // spremenljivke s strani nad grafom (a = 5)
+      spremenljivkeNa(st?.predmeti, p)
+        .then((vars) => izrisiGraf(el, p, { label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars }))
+        .catch(() => (el.dataset.ok = "0"));
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
-      const mreza = strani.find((st) => st.predmeti?.includes(p))?.predloga === "karo" ? KARO : 0;
-      katex.then(() => izrisiRacun(el, p, { izrisiTex, multText, mreza })).catch(() => (el.dataset.ok = "0"));
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      const mreza = st?.predloga === "karo" ? KARO : 0;
+      Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
+        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars }))
+        .catch(() => (el.dataset.ok = "0"));
     }
     return el;
   }
+  const podpisi = new WeakMap(); // stran → podpis prirejanj (spremenljivke na strani)
   let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)
   const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
   pogon = ustvariPogon(platno, {
@@ -253,6 +261,10 @@ async function odpriZvezek(zid) {
     obPredmet: (i, p) => urediPredmet(p),
     nastavitve: () => orodja.nastavitve(),
     obSpremembi: (st) => {
+      // spremenjeno prirejanje (a = 5): računi in grafi strani se izračunajo znova
+      const podpis = podpisPrirejanj(st.predmeti);
+      if ((podpisi.get(st) ?? "[]") !== podpis) pogon?.osveziPredmete(strani.indexOf(st));
+      podpisi.set(st, podpis);
       steviloPotez();
       osveziSlicico(st);
       if (!samoBranje) shramba.shraniKasneje(zid, st);
@@ -262,6 +274,7 @@ async function odpriZvezek(zid) {
     obDvojniDotik: () => orodja.preklopiRadirko(),
     obPokaziPredmete: () => orodja.pokaziEvklida(),
   });
+  for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen) });
   izrisiSlicice();
   steviloPotez();
@@ -289,7 +302,9 @@ async function odpriZvezek(zid) {
     const image = slikaIzbora(iz.poteze);
     if (!image) return;
     const berem = beri(image);
-    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem });
+    // spremenljivke na mestu, kamor pride zapis (desno od izbora, v njegovi vrstici)
+    const vars = await spremenljivkeNa(stran.predmeti, { x: iz.okvir.x1 + 12, y: (iz.okvir.y0 + iz.okvir.y1) / 2, v: visinaPisave(iz.okvir.h) }).catch(() => ({}));
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
     const ok = iz.okvir;
@@ -470,7 +485,8 @@ async function odpriZvezek(zid) {
       return pogon.zamenjajPredmet(p, { ...brez, ...(rad ? { k: 1 } : {}), id: noviId(), pred: prej, vnos: potem });
     }
     // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
-    const { dejanje, vnos, rad } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
+    const vars = await spremenljivkeNa(strani.find((st) => st.predmeti?.includes(p))?.predmeti, p).catch(() => ({}));
+    const { dejanje, vnos, rad } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
     if (!dejanje) return;
     if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
     if (!vnos) return;
