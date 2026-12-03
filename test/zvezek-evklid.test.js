@@ -27,7 +27,7 @@ const YEAR = new Date().getFullYear();
 const A = "zvezek@primer.si";
 const POSNETKI = process.env.ZVEZEK_POSNETKI || ""; // mapa za posnetke (ročni pregled), prazno = brez
 
-async function withServer(prepisi, fn, { namigi = [] } = {}) {
+async function withServer(prepisi, fn, { namigi = [], skice = [] } = {}) {
   const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
   process.env.EVKLID_ZVEZEK_EMAILS = A;
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
@@ -40,7 +40,13 @@ async function withServer(prepisi, fn, { namigi = [] } = {}) {
   };
   // Ponaredek namiga (Namig v robu): naslednji namig iz seznama.
   const zvezekNamigFn = async () => ({ text: namigi.length ? namigi.shift() : null, usage: null, model: "ponaredek" });
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn });
+  // Ponaredek preverjanja skice: naslednja ocena iz seznama; zapomni si, kaj je dobil (funkcija, lastnosti).
+  const zvezekSkicaFn = async ({ vnos, lastnosti }) => {
+    const o = skice.length ? skice.shift() : null;
+    if (o) o.dobil = { vnos, lastnosti };
+    return { ocena: o?.ocena || null, text: o?.text || null, usage: null, model: "ponaredek" };
+  };
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const signup = async (email) => {
@@ -478,6 +484,81 @@ test("Zvezek: Namig v robu (obkroženo → zelen namig ob zapisu, shrani se)", o
       }
     },
     { namigi: [besedilo] },
+  );
+});
+
+test("Zvezek: Preveri mojo skico (funkcija se prebere, lastnosti izračuna kalkulator, ocena v rob)", opts, async () => {
+  const ocena = { ocena: "narobe", text: "Teme je pri (0, −4), na skici je nad osjo x." };
+  await withServer(
+    ["y=x^2-4"],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Skica" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await napisiRacun(p, 100, 200);
+        await p.locator('[data-orodje="laso"]').click();
+        await poteza(p, elipsa(126, 215, 60, 40));
+        await p.locator('.zv-izbor-okence [data-namen="skica"]').click();
+        await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="skica"]')?.disabled, null, { timeout: 15000 });
+        await p.locator('.zv-prepis [data-dejanje="skica"]').click();
+        const el = p.locator('.zv-predmet[data-vrsta="namig"]');
+        await el.waitFor({ state: "visible", timeout: 15000 });
+        assert.equal((await el.textContent()).trim(), `✗ ${ocena.text}`);
+        // model dobi funkcijo in lastnosti pravega grafa, ki jih je izračunal kalkulator
+        assert.equal(ocena.dobil.vnos, "y=x^2-4");
+        assert.match(ocena.dobil.lastnosti, /ničle: x = -2, x = 2/);
+        assert.match(ocena.dobil.lastnosti, /minimum: \(0, -4\)/);
+        await posnetek(p, "15-skica");
+        const shranjeno = await streznik(p, a.sid, z.id);
+        assert.equal(shranjeno.strani[0].vsebina.predmeti.find((x) => x.vrsta === "namig")?.vnos, `✗ ${ocena.text}`);
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { skice: [ocena] },
+  );
+});
+
+test("Zvezek: Preveri skico z Enter le preveri (krožnica ne nariše pravega grafa)", opts, async () => {
+  const skice = [];
+  await withServer(
+    ["x^2+y^2=4"],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Skica" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await napisiRacun(p, 100, 200);
+        await p.locator('[data-orodje="laso"]').click();
+        await poteza(p, elipsa(126, 215, 60, 40));
+        await p.locator('.zv-izbor-okence [data-namen="skica"]').click();
+        const polje = p.locator(".zv-prepis input");
+        await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "x^2+y^2=4", null, { timeout: 15000 });
+        await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="graf"]')?.disabled, null, { timeout: 15000 });
+        assert.equal(await p.locator('.zv-prepis [data-dejanje="skica"]').isDisabled(), true, "krožnica ni graf funkcije y = f(x)");
+        await polje.press("Enter");
+        await p.waitForTimeout(300);
+        assert.equal(await p.locator(".zv-prepis").isVisible(), true, "plošča ostane odprta");
+        assert.equal(await p.locator(".zv-predmet").count(), 0, "Enter ne nariše pravega grafa");
+        // funkcija: Enter preveri skico; ponaredek je ne zna oceniti → obvestilo, nič na strani
+        await polje.fill("y=2x");
+        await polje.press("Enter");
+        await p.waitForFunction(() => /zanesljivo preveriti/.test(document.querySelector("#toast")?.textContent || ""), null, { timeout: 15000 });
+        assert.equal(await p.locator(".zv-predmet").count(), 0);
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { skice },
   );
 });
 
