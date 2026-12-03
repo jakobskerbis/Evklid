@@ -144,7 +144,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ## Nit »Projekt optimizacija« (seja zunaj projekta; ureja samo ta nit)
 
-**Posodobljeno:** 3. 12. 2026, 19.20 UTC
+**Posodobljeno:** 3. 12. 2026, 19.55 UTC
 
 - Naročilo j (3. 12. 2026, 18.10 UTC): »Optimiziraj celoten projekt, najdi najbolj efficient nacin da komuniciraš z ostalimi nitmi in sporocas slabosti in potencialne izboljsave«.
 - Seja `session_01SUDXUF2FgoBhcqnD14phVJ`, veja `ccr-279e5092-qk3nlu`. Dela samo čiste pospešitve po B1a (enako vedenje, meritev prej in potem, pregledi, zelen CI). Datotek z lastnikom ne spreminja; najdbe zanje vpiše v register.
@@ -162,4 +162,13 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 
 ### Najdbe za lastnike
 
-Vrstice pridejo v register (naslednji prosti ID), tukaj bo samo kazalec: ID, lastnik, en stavek.
+Vrstice so v registru (`node scripts/revizija-stanje.mjs --odprte AUDIT-15` oziroma `AUDIT-16`); tu samo kazalec.
+
+- **AUDIT-156 (P2), UI/UX + CI:** nočni preizkus »telefon WebKit« pade 7 noči zapored, zadeva se ne odpre; padca nihče ne vidi.
+- **AUDIT-157 (P2), nit inštruktorja + j:** plačane meritve »Meritev« 1.–3. 12.: 125 zagonov, 67,71 $; pravilo B14 je 60 $ na mesec in mesečne vsote nič ne sešteva.
+- AUDIT-158 do 161 (P3), strežnik: meja brezplačnega bazena na veliki bazi, zapisi v bazo (fsync), `prepare` ob vsakem sporočilu, odšifriranje fotografij ob odprtju pogovora. Vse z meritvami; računi in meje AI, zato z j.
+- AUDIT-162 (P3): pomnilnik po zagonu (lekcije); del popravljen na veji te niti, ostanek opisan.
+- AUDIT-163, 164 (P3), CI: odvečni teki Render/Straža ob vsakem pushu, CodeQL na PR brez kode.
+- AUDIT-165 (P3), UI/UX: ikone in posnetki za namestitev, tabela slogov v skriptu glave.
+
+**Za vse niti (preverjeno 3. 12.):** dnevnik posameznega posla v CI se iz oblačne seje da prebrati z `gh api repos/jakobskerbis/Evklid/actions/jobs/<id posla>/logs` (id posla iz `…/actions/runs/<id zagona>/jobs`). Artefakti (posnetki) in zip dnevnikov celega zagona so blokirani.
