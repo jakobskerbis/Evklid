@@ -14,9 +14,10 @@
 // odgovorila. Referenca gre samo ocenjevalcu, inštruktorju nikoli.
 // Ne piše v pravo bazo in ne v docs/. Ustavi se, preden bi strošek (aplikacija + ocenjevalci) presegel --max-usd.
 //   node scripts/meri-zlati-nabor.mjs [--max-usd 2] [--skupine bio,kem] [--primeri id1,id2] [--del 1-3] [--hkrati 3]
-//                                     [--nacin think|chat] [--kandidat] [--suho] [--preizkus] [--p3-datoteka <pot>]
+//                                     [--nacin think|chat] [--kandidat] [--kandidat-koda] [--suho] [--preizkus] [--p3-datoteka <pot>]
 //   --skupine   privzeto vse javne (v1 in v2); preizkus3 in skrito samo izrecno
 //   --del 1-4   le vsak četrti primer (1., 5., 9. …), da gre cel nabor v več zagonov po 2 $; nato 2-4, 3-4 in 4-4
+//   --kandidat-koda  kandidat kode z istim pozivom (EVKLID_KANDIDAT_KODA=1), izid z »-koda« v imenu
 //   --kandidat  kandidat prompta (EVKLID_INSTRUKTOR_KANDIDAT=1), izid z »-kandidat« v imenu; primerjava pred/po:
 //               node scripts/zlati-nabor-ocena.mjs --primerjaj <prej.json> <potem.json>
 //   --suho      samo izbor in najslabši strošek, brez klica (0 $); --preizkus preizkusni odgovori brez ključa (0 $)
@@ -30,7 +31,7 @@ import crypto from "node:crypto";
 import { NAVODILA, SKUPINE, JAVNE, ZAUPNE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, povzetek, tabela } from "./zlati-nabor-ocena.mjs";
 import { odsifriraj, sifriraj, kljucIz } from "./preizkus3-sifra.mjs";
 
-const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1 };
+const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1 };
 const napaka = (m) => {
   console.error(`${m} Nič ni bilo poklicano.`);
   process.exit(1);
@@ -52,6 +53,7 @@ const DEL = arg("--del", "");
 const SUHO = process.argv.includes("--suho");
 const PREIZKUS = process.argv.includes("--preizkus");
 const KANDIDAT = process.argv.includes("--kandidat");
+const KODA = process.argv.includes("--kandidat-koda");
 const IZBRANE = arg("--skupine", JAVNE.join(",")).split(",").filter(Boolean);
 const P3_DATOTEKA = arg("--p3-datoteka", "");
 if (!(MAX_USD > 0) || MAX_USD > 5) napaka("--max-usd mora biti večji od 0 in največ 5.");
@@ -66,7 +68,7 @@ const S_P3 = IZBRANE.includes("preizkus3");
 const S_SKRITO = IZBRANE.includes("skrito");
 // Zaupne skupine (Preizkus 3, skriti del v2): izid šifriran, v dnevniku brez navedkov.
 const S_ZAUPNO = IZBRANE.some((s) => ZAUPNE.includes(s));
-const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${S_P3 ? "-p3" : ""}${S_SKRITO ? "-skrito" : ""}${DEL ? `-${DEL}` : ""}.json`;
+const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${KODA ? "-koda" : ""}${S_P3 ? "-p3" : ""}${S_SKRITO ? "-skrito" : ""}${DEL ? `-${DEL}` : ""}.json`;
 
 // Ključ Preizkusa 3 se takoj odstrani iz okolja, da ga noben del strežnika ne vidi in ne zapiše.
 const KLJUC_B64 = process.env.PREIZKUS3_KLJUC || "";
@@ -123,6 +125,9 @@ process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 // Kandidat ali trenutni inštruktor: izrecno v obe smeri (lokalno okolje ne sme pomešati različic).
 process.env.EVKLID_INSTRUKTOR_KANDIDAT = KANDIDAT ? "1" : "0";
+// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena (npr. server/stopnja-namiga.js opombePomociOn).
+process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
+delete process.env.EVKLID_OPOMBE_POMOCI;
 delete process.env.EVKLID_PROMPT_PATH;
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
@@ -158,7 +163,7 @@ const naSporocilo = (2 * (MAX_TOOL_ROUNDS + 1) + 2) * klicUsd + 2 * callMaxUsd(M
 const ocenaUsd = (p, prepis) => callMaxUsd(MODEL_DEEP, 1500 + Math.ceil(([...(p.zgodovina || []).map((z) => z.besedilo), ...prepis.flatMap((k) => [k.ucenec, k.evklid]), p.referenca || ""].join("").length) / 2), OCENA_MAX_TOKENS);
 const poSkupini = Object.fromEntries(IZBRANE.map((s) => [s, primeri.filter((p) => p.skupina === s).length]));
 const sporocil = primeri.reduce((a, p) => a + p.krogi.length, 0);
-console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"} (${path.basename(templatePath())}); izid ${OUT}`);
+console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"}${KODA ? " + kandidat kode" : ""} (${path.basename(templatePath())}); izid ${OUT}`);
 console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}.`);
 console.log(`Rezerva pred vsakim sporočilom ${naSporocilo.toFixed(3)} $ (najslabši primer), pred vsakim klicem ocenjevalca po dolžini pogovora; meja ${MAX_USD} $. Ob meji se ustavi in zapiše, kar je ocenjeno.`);
 if (SUHO) process.exit(0);
@@ -274,7 +279,7 @@ async function oceni(p, prepis) {
 }
 
 const zapisi = (koncano) => {
-  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
+  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   // Preizkus 3: naloge in odgovori niso javni (j 18. 11.), zato je izid šifriran z istim ključem kot naloge.
   fs.writeFileSync(OUT, S_ZAUPNO && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);

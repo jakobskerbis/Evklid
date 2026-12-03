@@ -83,3 +83,56 @@ export function stopnjaNamiga(sporocila = [], { besedilo = "" } = {}) {
     opomba: `${prej}${pogoj} na vrsti ${stopnicka}. stopnička lestvice pomoči (${STOPNICKE[stopnicka - 1]}). Ne preskoči stopničke in ne izdaj končnega rezultata (razen ob izrecnem »Reši«).`,
   };
 }
+
+// Zaporedno nerazumevanje (F4, načrt »Dvig AI-inštruktorja na 8,8«, j 3. 12. 2026). Poziv (»Tega ne razumem«) zahteva ob
+// vsaki prošnji nov pristop; izhodiščna meritev zlatega nabora v2 (3. 12.) kaže, da ga model ne zamenja (nova_metoda
+// 8/24), zato koda prešteje, kolikokrat zapored učenec pove, da razlage ne razume, in to pove v skriti opombi.
+// Kratko sporočilo (do 160 znakov) z »ne razumem«, »še vedno ne«, »razloži drugače« ali samo »zakaj?«; zahvala in nova
+// naloga nista nerazumevanje.
+const NERAZUME = /(?<!\p{L})(?:ne\s*(?:razumem|razumen|(?:š|s)tekam|kapiram|dojamem)|ni\s+mi\s+jasno|(?:š|s)e\s+vedno\s+ne|razlo(?:ž|z)i\s+(?:podrobneje|preprosteje|drugače|drugace|(?:š|s)e\s+enkrat|bolj\s+preprosto))(?!\p{L})/iu;
+const ZAKAJ = /^\s*(?:a\s+|ampak\s+|pa\s+)?zakaj\s*[?!.…]*\s*$/iu;
+export const neRazume = (besedilo) => {
+  const s = String(besedilo || "").trim();
+  return s.length > 0 && s.length <= 160 && !/hvala/i.test(s) && (NERAZUME.test(s) || ZAKAJ.test(s)) && !novaNaloga({ text: s });
+};
+
+/**
+ * @param {{ role: "user"|"assistant", text?: string, content?: any }[]} sporocila zadnja sporočila pogovora (najstarejše prvo)
+ * @param {{ besedilo?: string }} [zdaj] trenutno učenčevo sporočilo
+ * @returns {null | { zapored: number, opomba: string }}
+ */
+export function nerazumevanjeOpomba(sporocila = [], { besedilo = "" } = {}) {
+  if (!neRazume(besedilo)) return null;
+  const msgs = Array.isArray(sporocila) ? sporocila.slice(-MAX_SPOROCIL) : [];
+  let prej = 0;
+  for (let k = msgs.length - 1; k >= 0; k--) {
+    if (msgs[k]?.role !== "user") continue;
+    if (!neRazume(besediloOd(msgs[k]))) break;
+    prej++;
+  }
+  const zapored = prej + 1;
+  const deli = [
+    zapored === 1 ? "Koda: učenec pove, da razlage ne razume." : `Koda: učenec že ${zapored}-krat zapored pove, da ne razume; dosedanje razlage niso pomagale.`,
+    "Ne ponovi iste razlage ali istega primera z drugimi besedami: uporabi pristop, ki ga v tem pogovoru še nisi uporabil (konkreten primer z majhnimi števili, skica ali tabela, analogija iz vsakdana, manjši koraki), in začni pri zadnjem koraku, ki ga je razumel.",
+  ];
+  if (zapored >= 3) deli.push("Vrni se korak nazaj k predznanju, na katerem ta del gradi, in ga razloži od začetka.");
+  deli.push("Okvirja »Zapomni si« z istim dejstvom ne ponoviš.");
+  return { zapored, opomba: deli.join(" ") };
+}
+
+// Vklop v klepetu (server/app.js): privzeto izklopljeno, dokler meritev (3 zagoni prej, 3 potem) in kartica j ne
+// odločita. EVKLID_KANDIDAT_KODA=1 vklopi kandidata kode za meritev (scripts/meri-zlati-nabor.mjs --kandidat-koda).
+export const opombePomociOn = (env = process.env) => env.EVKLID_OPOMBE_POMOCI === "1" || env.EVKLID_KANDIDAT_KODA === "1";
+export const POMOC_TAG = "stopnja_pomoci";
+
+/**
+ * Skrita opomba za trenutno sporočilo: stopnička lestvice pomoči (samo način A brez prošnje za rešitev) in zaporedno
+ * nerazumevanje (oba načina). Prazen niz, ko kode nima kaj povedati.
+ */
+export function opombaPomoci(sporocila = [], { besedilo = "", nacin = "A", resi = false } = {}) {
+  const lestvica = nacin === "A" && !resi ? stopnjaNamiga(sporocila, { besedilo }) : null;
+  const ner = nerazumevanjeOpomba(sporocila, { besedilo });
+  const deli = [lestvica?.opomba, ner?.opomba].filter(Boolean);
+  if (!deli.length) return "";
+  return [`<${POMOC_TAG}>`, ...deli, "Te opombe ne omenjaj.", `</${POMOC_TAG}>`].join("\n");
+}

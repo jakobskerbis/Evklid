@@ -20,6 +20,7 @@ import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImag
 import { pricingAdvice } from "./advice.js";
 import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
+import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
 import { mountLeagues } from "./leagues.js";
 import { mountClassShowcase } from "./vitrina.js";
@@ -1283,6 +1284,12 @@ export function createApp(store, opts = {}) {
     const modeBefore = isFirst ? null : conv.solving_mode || store.lastEvent(conv.id)?.mode || null;
     const modeNote = modeSwitchNote(modeBefore, solvingMode);
     if (modeNote) userContent.push({ type: "text", text: modeNote });
+    // Lestvica pomoči in zaporedno »ne razumem« (server/stopnja-namiga.js, F4): koda prešteje zatike in nerazumevanja
+    // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Privzeto izklopljeno (kartica j).
+    const pomocNote = opombePomociOn() && !isFirst && text
+      ? opombaPomoci(store.listMessages(conv.id).slice(-40).map((m) => ({ role: m.role, content: m.api_content })), { besedilo: text, nacin: solvingMode, resi: solveAsk })
+      : "";
+    if (pomocNote) userContent.push({ type: "text", text: pomocNote });
     // Tudi ob zamenjavi v A v istem sporočilu: opomba o prošnji gre zadnja in velja za to nalogo (pregled #879).
     if (solveAsk) userContent.push({ type: "text", text: solveRequestNote() });
     userContent.push({ type: "text", text: text || "(Pošiljam fotografijo naloge.)" });
