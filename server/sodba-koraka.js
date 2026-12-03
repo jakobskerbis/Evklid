@@ -379,7 +379,8 @@ export const texBraces = (s) =>
 export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
   // verdictIgnored ga šteje za prezrtega le ob izrecni potrditvi (pregled prevzema 5).
-  const t = texBraces(text || "");
+  // AUDIT-155: Evklidova tipkovnica v Inštruktorju vpiše dolgi minus U+2212; vrstica se bere enako kot z »-«.
+  const t = texBraces(String(text || "").replace(/\u2212/g, "-"));
   // Mešano število v UČENČEVI vrstici (»x = 2 1/2«, »$x = 4 - 1\frac{1}{2}$«) je nejasno (1 + ½ ali 1 · ½?, pregled #976):
   // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
   // Tudi s TeX presledkom ali za ukazom (»1\,\frac{1}{2}«, »\cdot1\frac{1}{2}«), kot value() (pregled #1246).

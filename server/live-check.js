@@ -157,7 +157,9 @@ export const looksLikeTask = (text) => stripLead(text).task || !!presolve(text, 
 // »\frac14«, »\frac12 x«, »\sqrt4« brez oklepajev: texToText jih bere narobe, zato koda o njih ne sodi.
 export function presolve(text, { first = true, narrow = true } = {}) {
   // »x + 1\frac{1}{2} = 4«, »x + 2 1/2 = 4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
-  const src = mesanaStevila(String(text || ""));
+  // AUDIT-155: tipka »−« Evklidove tipkovnice v Inštruktorju vpiše U+2212; mathOnly in opsCount poznata le »-«, zato bi
+  // vsaka naloga z minusom (»Reši x^6 = −64«) ostala brez preverjenega rezultata in sodbe koraka.
+  const src = mesanaStevila(String(text || "").replace(/−/g, "-"));
   if (!src.trim() || src.length > 600) return null;
   if (!first && !stripLead(src).task) return null;
   const problems = [];
