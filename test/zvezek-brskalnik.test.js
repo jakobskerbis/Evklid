@@ -1044,18 +1044,27 @@ test("posnetek pisanja (ideja 20): stran se predvaja potezo za potezo, ustavi, z
         await x.p.locator(".zv-urejevalnik .zv-oder").waitFor();
         await x.p.locator("[data-zv-posnetek]").click();
         await x.p.locator(".zv-okence-posnetek canvas").waitFor();
-        const r = await x.p.evaluate(() => {
-          const d = document.querySelector(".zv-okence-posnetek");
-          const dno = (s) => d.querySelector(s).getBoundingClientRect().bottom;
-          const cv = d.querySelector("canvas").getBoundingClientRect();
-          return { drsi: d.scrollHeight - d.clientHeight, igraj: dno("[data-pn-igraj]"), hitrost: dno('[data-pn-hitrost="16"]'), zapri: dno(".zv-okence-gumbi .primary"), razmerje: cv.height / cv.width, sirina: cv.width };
-        });
-        const ime = `${viewport.width}×${viewport.height}`;
-        assert.ok(r.drsi <= 1, `${ime}: okence ne drsi (${r.drsi})`);
-        for (const k of ["igraj", "hitrost", "zapri"]) assert.ok(r[k] <= viewport.height, `${ime}: ${k} viden (${r[k]})`);
-        assert.ok(Math.abs(r.razmerje - 1.4) < 0.02, `${ime}: razmerje strani ${r.razmerje}`);
-        assert.ok(r.sirina >= 120, `${ime}: platno ${r.sirina}`);
+        const preveri = async (vp) => {
+          const r = await x.p.evaluate(() => {
+            const d = document.querySelector(".zv-okence-posnetek");
+            const dno = (s) => d.querySelector(s).getBoundingClientRect().bottom;
+            const cv = d.querySelector("canvas").getBoundingClientRect();
+            return { drsi: d.scrollHeight - d.clientHeight, igraj: dno("[data-pn-igraj]"), hitrost: dno('[data-pn-hitrost="16"]'), zapri: dno(".zv-okence-gumbi .primary"), razmerje: cv.height / cv.width, sirina: cv.width };
+          });
+          const ime = `${vp.width}×${vp.height}`;
+          assert.ok(r.drsi <= 1, `${ime}: okence ne drsi (${r.drsi})`);
+          for (const k of ["igraj", "hitrost", "zapri"]) assert.ok(r[k] <= vp.height, `${ime}: ${k} viden (${r[k]})`);
+          assert.ok(Math.abs(r.razmerje - 1.4) < 0.02, `${ime}: razmerje strani ${r.razmerje}`);
+          assert.ok(r.sirina >= 120, `${ime}: platno ${r.sirina}`);
+        };
+        await preveri(viewport);
         if (process.env.ZVEZEK_POSNETKI && viewport.height === 360) await x.p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/25-posnetek-lezece.png` });
+        // obrat zaslona med odprtim posnetkom: platno se prilagodi
+        if (viewport.width === 360) {
+          await x.p.setViewportSize({ width: 640, height: 360 });
+          await x.p.waitForTimeout(100);
+          await preveri({ width: 640, height: 360 });
+        }
         assert.deepEqual(x.napake, []);
       } finally {
         await x.ctx.close();

@@ -191,7 +191,7 @@ export function ustvariPredvajalnik(
     unici() {
       igra = false;
       cancelAnimationFrame(okvir);
-      for (const p of Object.values(plasti)) p.width = p.height = 0;
+      for (const p of [...Object.values(plasti), platno]) p.width = p.height = 0;
     },
   };
   pobrisi();

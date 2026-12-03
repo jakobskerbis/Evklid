@@ -501,19 +501,33 @@ async function odpriZvezek(zid) {
       razred: "zv-okence-posnetek",
       ob: (d) => {
         // Velikost platna po prostoru, ki ostane okencu (največ višina zaslona − 24 točk): na nizkem zaslonu (telefon
-        // ležeče) so gumbi ob platnu (zvezek.css), sicer pod njim; izmeri se, kar ni platno.
+        // ležeče) so gumbi ob platnu (zvezek.css), sicer pod njim; izmeri se, kar ni platno. Ob obratu zaslona se izmeri
+        // znova (slika platna ostane, spremeni se le prikazana velikost).
         const oder = d.querySelector(".zv-posnetek-oder");
         const cv = d.querySelector("canvas");
-        cv.style.width = cv.style.height = "0px";
-        const visina = Math.min(innerHeight, visualViewport?.height || innerHeight) - 24;
-        const obStrani = getComputedStyle(d.querySelector("form")).display === "grid";
-        const robovi = d.offsetHeight - d.clientHeight + parseFloat(getComputedStyle(d).paddingTop) * 2;
-        const ostalo = obStrani ? robovi + 16 : d.scrollHeight + d.offsetHeight - d.clientHeight;
-        const sirinaMax = obStrani ? d.clientWidth - 40 - 16 - 232 : oder.clientWidth - 16;
-        const sirina = Math.max(120, Math.min(720, sirinaMax, ((visina - ostalo) * STRAN_W) / STRAN_H));
+        const mere = () => {
+          cv.style.width = cv.style.height = "0px";
+          const sd = getComputedStyle(d);
+          const so = getComputedStyle(oder);
+          const visina = Math.min(innerHeight, visualViewport?.height || innerHeight) - 24;
+          const obStrani = getComputedStyle(d.querySelector("form")).display === "grid";
+          const okvir = d.offsetHeight - d.clientHeight + parseFloat(sd.paddingTop) + parseFloat(sd.paddingBottom);
+          const oderV = parseFloat(so.paddingTop) + parseFloat(so.paddingBottom);
+          const ostalo = obStrani ? okvir + oderV : d.scrollHeight + d.offsetHeight - d.clientHeight;
+          // ob strani: stolpec gumbov je najmanj 220 točk + razmik 12 (zvezek.css)
+          const sirinaMax = obStrani ? d.clientWidth - parseFloat(sd.paddingLeft) - parseFloat(sd.paddingRight) - oderV - 232 : oder.clientWidth - oderV;
+          const sirina = Math.floor(Math.max(120, Math.min(720, sirinaMax, ((visina - ostalo) * STRAN_W) / STRAN_H)));
+          cv.style.height = "";
+          return sirina;
+        };
+        const sirina = mere();
+        const obVelikosti = () => (cv.style.width = `${mere()}px`);
+        addEventListener("resize", obVelikosti);
+        visualViewport?.addEventListener("resize", obVelikosti);
+        d.addEventListener("close", () => (removeEventListener("resize", obVelikosti), visualViewport?.removeEventListener("resize", obVelikosti)));
         const gumb = d.querySelector("[data-pn-igraj]");
         pred = ustvariPredvajalnik(cv, st, {
-          sirina: Math.floor(sirina),
+          sirina,
           obStanju: (igra, konec) => {
             gumb.classList.toggle("zv-pn-igra", igra);
             const o = t(igra ? "zv.replay.pause" : konec ? "zv.replay.again" : "zv.replay.play");
