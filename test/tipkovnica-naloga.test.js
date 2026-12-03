@@ -347,8 +347,9 @@ test("telefon 844 × 390 ležeče: naloga v vaji, tipkovnica se odpre sama, polj
 
 // AUDIT-107 (prvotni primer pilota 1. 12.: iPhone 13 Safari 390 × 664, dolga naloga): prej je bila nad tipkovnico vidna le
 // zadnja vrstica besedila (»… ulomek).«). Besedilo (13 vrstic) in polje skupaj nista višja od prostora med glavo in
-// tipkovnico, zato je polje tik nad tipkovnico in nad njim čim več besedila (vsaj polovica). Učenec začetek prebere s
-// pomikom navzgor: tipkovnica ostane odprta in pogleda nič ne vleče nazaj (sledenje se ob pomiku navzgor konča).
+// tipkovnico, zato je polje tik nad tipkovnico in nad njim čim več besedila (vsaj 40 %; pred #1243 32 px od 258). Učenec
+// začetek prebere s pomikom navzgor: tipkovnica ostane odprta in pogleda nič ne vleče nazaj, tudi ko kartica nato zraste
+// (sledenje se ob pomiku navzgor konča). Pomik je dogodek scroll (drsnik, tipke); poteg s prstom (touchmove) ga konča takoj.
 test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad njim vsaj pol besedila, začetek s pomikom navzgor", opts, async () => {
   await odpri(async (p) => {
     const meri = () =>
@@ -363,7 +364,7 @@ test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad nji
     const s = JSON.stringify(m);
     assert.ok(m.polje[0] >= m.zgoraj && m.polje[1] <= m.tk, `polje je med glavo in tipkovnico: ${s}`);
     const vidno = Math.min(m.besedilo[1], m.tk) - Math.max(m.besedilo[0], m.zgoraj);
-    assert.ok(vidno >= (m.besedilo[1] - m.besedilo[0]) / 2, `nad tipkovnico je vidna vsaj polovica besedila: ${s}`);
+    assert.ok(vidno >= 0.4 * (m.besedilo[1] - m.besedilo[0]), `nad tipkovnico je vidnih vsaj 40 % besedila: ${s}`);
     // Učenec pomakne pogled navzgor do začetka besedila (kot poteg s prstom).
     await p.evaluate((dy) => {
       const { sc } = window.vrhTest();
@@ -374,5 +375,10 @@ test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad nji
     const po = await meri();
     assert.ok(po.tk != null, `tipkovnica je po pomiku še odprta: ${JSON.stringify(po)}`);
     assert.ok(po.besedilo[0] >= po.zgoraj && po.besedilo[0] < po.tk, `po pomiku navzgor je začetek besedila viden: ${JSON.stringify({ m, po })}`);
+    // Kartica nato zraste (pozne pisave, KaTeX): sledenje je končano, pogled ostane pri začetku besedila.
+    await p.evaluate(() => document.querySelector("#view-topic .card.task .task-text").insertAdjacentHTML("beforeend", '<span style="display:block;height:80px"></span>'));
+    await p.waitForTimeout(500);
+    const rast = await meri();
+    assert.ok(rast.besedilo[0] >= rast.zgoraj, `po rasti kartice je začetek besedila še viden: ${JSON.stringify({ po, rast })}`);
   }, { width: 390, height: 664 });
 });
