@@ -51,7 +51,7 @@ export default {
   "zv.err.zvezek_poln": "Zvezki so polni. Izbriši kakšno staro stran ali zvezek.",
   "zv.err.zvezek_zadnja": "Zvezek mora imeti vsaj eno stran.",
   "zv.err.other": "Ni uspelo. Poskusi znova.",
-  "zv.hint": "Zadrži pisalo na koncu poteze in črta postane ravna. Počečkaj čez zapisano, da ga zbrišeš.",
+  "zv.hint": "Zadrži pisalo na koncu poteze in črta, krog, trikotnik ali pravokotnik se zravna. Počečkaj čez zapisano, da ga zbrišeš.",
   "zv.style": "Barva in debelina",
   "zv.retry": "Poskusi znova",
   "zv.close": "Zapri",

@@ -49,7 +49,7 @@
   "zv.err.zvezek_poln": "Deine Hefte sind voll. Lösche eine alte Seite oder ein altes Heft.",
   "zv.err.zvezek_zadnja": "Ein Heft braucht mindestens eine Seite.",
   "zv.err.other": "Das hat nicht geklappt. Versuche es erneut.",
-  "zv.hint": "Halte den Stift am Ende eines Strichs still, dann wird die Linie gerade. Kritzle über Geschriebenes, um es zu löschen.",
+  "zv.hint": "Halte den Stift am Ende eines Strichs still, dann werden Linie, Kreis, Dreieck oder Rechteck gerade. Kritzle über Geschriebenes, um es zu löschen.",
   "zv.style": "Farbe und Stärke",
   "zv.retry": "Erneut versuchen",
   "zv.close": "Schließen",

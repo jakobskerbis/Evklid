@@ -49,7 +49,7 @@
   "zv.err.zvezek_poln": "Your notebooks are full. Delete an old page or notebook.",
   "zv.err.zvezek_zadnja": "A notebook needs at least one page.",
   "zv.err.other": "That didn't work. Try again.",
-  "zv.hint": "Hold the pen still at the end of a stroke and the line becomes straight. Scribble over writing to erase it.",
+  "zv.hint": "Hold the pen still at the end of a stroke and a line, circle, triangle or rectangle straightens. Scribble over writing to erase it.",
   "zv.style": "Colour and width",
   "zv.retry": "Try again",
   "zv.close": "Close",

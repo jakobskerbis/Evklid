@@ -456,7 +456,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         const [A, B] = daljica(a.s.pts[0], [x, y], { karo: naKaru(a.i) });
         a.s.pts = [[...A, 0.5], [...B, 0.5]];
       } else if (a.ravna) {
-        // pravokotnik ostane, kot je bil prepoznan
+        // pravokotnik, trikotnik in krog ostanejo, kot so bili prepoznani
       } else if (a.ob) {
         const d = obRavnilu(a.surove.map(([u, v]) => [u, v + oy(a.i)]), ravnilo, Infinity);
         a.s.r = 1;
