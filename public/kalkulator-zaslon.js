@@ -45,6 +45,14 @@ function graphCalc() {
     const host = document.createElement("div");
     host.id = "graph-host";
     queueMicrotask(() => makeSplitter(host, splitOpts("gc")));
+    // odhod iz zavihka Kalkulator (drug pogled aplikacije): grafi iz naloge in »Pokaži na grafu« se izbrišejo
+    // (j 3. 12. 2026: »naj se grafi ne podvajajo«); okno kalkulatorja pospravi closeCalcOverlay
+    // pravi pogled, ne posnetek prvega izrisa (zacetek.js: <main data-posnetek id="view-graph"> do konca zagona)
+    const vg = document.querySelector("main#view-graph:not([data-posnetek])");
+    if (vg && typeof MutationObserver === "function")
+      new MutationObserver(() => {
+        if (vg.hidden && !calcOverlayOpen()) graphShown?.pospravi?.();
+      }).observe(vg, { attributes: true, attributeFilter: ["hidden"] });
     return (graphShown = createCalculator(host, {
       t,
       icon,
@@ -323,6 +331,9 @@ function closeCalcOverlay({ fromBack = false } = {}) {
   document.body.classList.remove("graph-open");
   hideKeyboard();
   $("#graph-overlay-body").replaceChildren();
+  // grafi iz naloge in »Pokaži na grafu« se ne nabirajo (j 3. 12. 2026); kalkulator, ki ostane na zaslonu (zavihek ali
+  // premično okno), pospravi šele odhod iz zavihka
+  if (document.querySelector("main#view-graph:not([data-posnetek])")?.hidden !== false) graphShown?.pospravi?.();
   if (!$("#view-graph").hidden) setCalcMode(calcMode);
 }
 
