@@ -90,6 +90,8 @@ export default {
   "zv.steps": "Preveri izpeljavo",
   "zv.calc": "Izračunaj",
   "zv.graph": "Nariši graf",
+  "zv.table": "Tabela",
+  "zv.table.none": "Tabelo znam narediti le za funkcijo y = f(x).",
   "zv.write": "Zapiši rezultat",
   "zv.readTitle": "Prebral sem",
   "zv.editTitle": "Evklidov zapis",

@@ -309,7 +309,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
         const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
         // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
-        const h = p.vrsta === "graf" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
+        const h = p.vrsta === "graf" || p.vrsta === "tabela" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
         const top = oy(i) + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
@@ -333,9 +333,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
-  // graf in namig (ideja 3) sta okvirja z levim zgornjim kotom (x, y); ostali predmeti so vrstica s sredino na y
+  // graf, namig (ideja 3) in tabela (ideja 8) so okvirji z levim zgornjim kotom (x, y); ostali so vrstica s sredino na y
   function okvirni(p) {
-    return p.vrsta === "graf" || p.vrsta === "namig";
+    return p.vrsta === "graf" || p.vrsta === "namig" || p.vrsta === "tabela";
   }
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
     if (skrito) return false;
@@ -351,7 +351,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -510,8 +510,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     a.zadnjaRadirka = [x, y];
     for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
       const p = st.predmeti[k];
-      if (!vPredmetu(p, x, y, p.vrsta === "graf" ? 0 : r, { tesno: true })) continue;
-      if (p.vrsta === "graf") {
+      // graf in tabela (ideja 8) se zbrišeta šele, ko radirka po njima podrgne (ne ob brisanju zapisa ob njima)
+      const drgni = p.vrsta === "graf" || p.vrsta === "tabela";
+      if (!vPredmetu(p, x, y, drgni ? 0 : r, { tesno: true })) continue;
+      if (drgni) {
         if (a.zbrisane.length) continue;
         a.drgnjenje ||= new Map();
         const pot = (a.drgnjenje.get(p) || 0) + (zadnja ? Math.hypot(x - zadnja[0], y - zadnja[1]) : 0);

@@ -11,7 +11,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi }) {
   el.setAttribute("role", "toolbar");
   el.setAttribute("aria-label", t("zv.lasso"));
   el.hidden = true;
-  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>`;
+  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>`;
   oder.append(el);
   // Dotik okenca ne sme začeti poteze na platnu pod njim.
   el.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -34,7 +34,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi }) {
   };
 }
 
-// Plošča s prepisom. odpri({ namen, berem, vnos, obstojec, comma, rad }) → Promise { dejanje: "racun" | "graf" |
+// Plošča s prepisom. odpri({ namen, berem, vnos, obstojec, comma, rad }) → Promise { dejanje: "racun" | "graf" | "tabela" |
 // "odstrani" | null, vnos, rad, izracun }. berem: Promise prepisa ({ text, message }), med branjem plošča kaže
 // »Berem zapis …«. comma, rad: decimalno ločilo in koti zapisa (obstoječ predmet ima svoje, nov po napravi in stopinje).
 export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: commaNaprave, multText }) {
@@ -67,8 +67,9 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         <div class="zv-prepis-koti" role="group" aria-label="${esc(t("zv.angles"))}" hidden><button type="button" data-koti="deg">${esc(t("zv.deg"))}</button><button type="button" data-koti="rad">${esc(t("zv.rad"))}</button></div>
         <div class="zv-prepis-gumbi">
           ${obstojec ? `<button type="button" class="ghost zv-odstrani" data-dejanje="odstrani">${icon("trash-2")}<span>${esc(t("zv.remove"))}</span></button>` : ""}
+          <button type="button" class="${namen === "tabela" ? "primary" : "secondary"}" data-dejanje="tabela" disabled>${icon("table")}<span>${esc(t("zv.table"))}</span></button>
           <button type="button" class="${namen === "graf" ? "primary" : "secondary"}" data-dejanje="graf" disabled>${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button>
-          <button type="button" class="${namen === "graf" ? "secondary" : "primary"}" data-dejanje="racun" disabled>${icon("calculator")}<span>${esc(t("zv.write"))}</span></button>
+          <button type="button" class="${namen === "graf" || namen === "tabela" ? "secondary" : "primary"}" data-dejanje="racun" disabled>${icon("calculator")}<span>${esc(t("zv.write"))}</span></button>
         </div>`;
       koren.append(el);
       odprta = { razresi, el };
@@ -81,6 +82,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
       const kotiEl = el.querySelector(".zv-prepis-koti");
       const gRacun = el.querySelector('[data-dejanje="racun"]');
       const gGraf = el.querySelector('[data-dejanje="graf"]');
+      const gTabela = el.querySelector('[data-dejanje="tabela"]');
       configureKeyboard(polje, { math: true, parsed: true, layers: ["num", "fx", "sym", "abc"], start: "num", enter: "go", enterText: t("zv.ok"), onEnter: () => potrdi() });
       let zadnji = null;
       let st = 0;
@@ -105,6 +107,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           kotiEl.hidden = !r?.koti;
           gRacun.disabled = !r?.rez;
           gGraf.disabled = !r?.graf;
+          gTabela.disabled = !r?.tabela; // tabela vrednosti (ideja 8): le funkcija y = f(x)
         })();
       }
       let casovnik = 0;
@@ -116,9 +119,9 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
       async function potrdi(dejanje) {
         if (dejanje !== "odstrani" && polje.value !== izracunanZa) await osvezi();
         if (!odprta || odprta.el !== el) return;
-        const d = dejanje || (namen === "graf" && !gGraf.disabled ? "graf" : !gRacun.disabled ? "racun" : !gGraf.disabled ? "graf" : null);
+        const d = dejanje || (namen === "graf" && !gGraf.disabled ? "graf" : namen === "tabela" && !gTabela.disabled ? "tabela" : !gRacun.disabled ? "racun" : !gGraf.disabled ? "graf" : null);
         if (!d) return;
-        if (d !== "odstrani" && (d === "racun" ? gRacun.disabled : gGraf.disabled)) return;
+        if (d !== "odstrani" && (d === "racun" ? gRacun.disabled : d === "tabela" ? gTabela.disabled : gGraf.disabled)) return;
         zapri({ dejanje: d, vnos: polje.value.trim().slice(0, MAX_VNOS), rad, izracun: zadnji });
       }
       el.addEventListener("click", (e) => {

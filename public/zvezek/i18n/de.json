@@ -88,6 +88,8 @@
   "zv.steps": "Rechenweg prüfen",
   "zv.calc": "Berechnen",
   "zv.graph": "Graph zeichnen",
+  "zv.table": "Tabelle",
+  "zv.table.none": "Eine Wertetabelle geht nur für eine Funktion y = f(x).",
   "zv.write": "Ergebnis eintragen",
   "zv.readTitle": "Ich habe gelesen",
   "zv.editTitle": "Evklids Eintrag",
