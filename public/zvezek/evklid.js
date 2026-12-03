@@ -20,7 +20,8 @@ import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak"]);
+export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
 export const GRAF_W = 360;
@@ -30,15 +31,18 @@ export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zele
 
 // Predmet iz zapisa (strežnik, naprava): samo znana polja v mejah strani, kot server/zvezek.js cistPredmet; sicer null.
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
 export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
-  if (typeof p.vnos !== "string" || !p.vnos.trim() || p.vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(p.vnos)) return null;
+  if (!pravVnos(p.vnos)) return null;
   if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, 900) || !stevilo(p.y, -100, 1220)) return null;
   const z1 = (v) => Math.round(v * 10) / 10;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...o, v: z1(p.v) } : null;
+  // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
+  if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
   return stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120) ? { ...o, w: z1(p.w), h: z1(p.h) } : null;
 }
 
@@ -189,6 +193,163 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText } = 
 }
 
 // --- izris predmetov ---
+
+// --- preveri korak (ideja 1, j 3. 12. 2026): ali je druga vrstica pravilen korak iz prve ---
+// Načelo »pravilno ali nič«: sodba samo, ko jo kalkulator zanesljivo da (iste rešitve enačbe ali neenačbe, isti izraz
+// v več točkah, ista vrednost); drugače null (Evklid ne zapiše ničesar). Sodbe:
+//   prav       ekvivalenten korak
+//   dodatne    dovoljen korak, a z dodatnimi rešitvami (npr. kvadriranje): preveri rešitve
+//   izgubljene izgubljena rešitev (npr. deljenje z x)
+//   narobe     korak ni pravilen
+// Točke za primerjavo izrazov: blizu ničle in nekaj širših (|x+3| in x+3 se ločita šele pri x < −3).
+const TOCKE_IZRAZA = [-23.7, -11.3, -2.3, -0.7, 0.4, 1.9, 3.1, 7.3, 12.9, 31.1];
+// Enakost do šuma računanja s plavajočo vejico (ne skrije računske napake pri velikih ali majhnih številih).
+const enako = (a, b) => Math.abs(a - b) <= 1e-13 + 1e-11 * Math.max(Math.abs(a), Math.abs(b));
+// Zaokrožen končni rezultat (x = 1,41 za √2): toliko decimalk, kot jih je zapisanih, a vsaj ena.
+function decimalke(besedilo) {
+  const m = /^\s*(?:[a-zA-Z]\s*=\s*)?[-−]?\d+[.,](\d+)\s*$/.exec(besedilo);
+  return m ? m[1].length : 0;
+}
+// Velja le, ko ima točna vrednost več decimalk, kot jih je zapisanih, zaokroženo navzgor pri 5 (1,55 → 1,6, ne 1,5)
+// in ne na 0 (x = ±0,01 ni x = 0,0). Vrne 2 (zaokrožena dolga ali neskončna decimalka, npr. √2 → 1,41),
+// 1 (zaokrožena kratka decimalka, 3,75 → 3,8: ali je zaokroževanje dovoljeno, ve le naloga, zato ni sodbe) ali 0.
+function zaokrozeno(tocno, zapisano, d) {
+  if (!(d > 0) || !Number.isFinite(tocno)) return 0;
+  const decimalnoTocno = (dd) => {
+    const t = Math.abs(tocno) * 10 ** dd;
+    return Math.abs(t - Math.round(t)) <= 1e-9 * Math.max(1, t);
+  };
+  if (decimalnoTocno(d)) return 0;
+  const k = 10 ** d;
+  const z = Math.sign(tocno) * Math.round(Math.abs(tocno) * k * (1 + 1e-12));
+  if (z === 0 || !enako(z / k, zapisano)) return 0;
+  return decimalnoTocno(6) ? 1 : 2;
+}
+// Zapis → množica rešitev ali izraz v obliki za primerjavo; null, ko zanesljive oblike ni.
+function oblikaKoraka(S, besedilo, env) {
+  let r;
+  try {
+    r = S.analyze(besedilo, env);
+  } catch {
+    return null;
+  }
+  if (!r || r.error) return null;
+  const d = decimalke(besedilo);
+  if (r.kind === "value" && r.assign && Number.isFinite(r.value)) return { tip: "tocke", v: r.assign, tocke: [r.value], obmocje: "", koncno: true, d };
+  if (r.kind === "value") return Number.isFinite(r.value) ? { tip: "vrednost", vrednost: r.value, d } : null;
+  if (r.kind === "bool") return { tip: r.value ? "vse" : "prazno" };
+  if (r.kind === "solve") {
+    // pogoj (x/x = 1 velja za x ≠ 0) in numerično iskanje brez dokaza praznosti (AUDIT-015): ni zanesljive sodbe
+    if (r.cond || r.searched) return null;
+    if (r.all) return { tip: "vse", v: r.v };
+    if (!Array.isArray(r.roots) || r.roots.some((x) => !Number.isFinite(x))) return null;
+    // periodične rešitve samo na istem intervalu (sin x = 1/2 na [0°; 360°)); pri veliko ničlah kalkulator vrne le del
+    if ((r.periodic && !r.interval) || r.roots.length >= 12) return null;
+    const tocke = [...r.roots].sort((a, b) => a - b);
+    return tocke.length ? { tip: "tocke", v: r.v, tocke, obmocje: r.interval || "" } : { tip: "prazno", v: r.v };
+  }
+  if (r.kind === "ineq") {
+    if (r.periodic || r.searched || !Array.isArray(r.intervals)) return null;
+    return { tip: "intervali", v: r.v, intervali: r.intervals };
+  }
+  if (r.kind === "expr" && r.v) return { tip: "izraz", v: r.v, besedilo };
+  return null;
+}
+const istiIntervali = (a, b) =>
+  a.length === b.length &&
+  a.every((x, i) => {
+    const y = b[i];
+    // meja je število, ±Infinity ali null
+    const m = (p, q) => p === q || (p == null && q == null) || (Number.isFinite(p) && Number.isFinite(q) && enako(p, q));
+    return m(x.lo, y.lo) && m(x.hi, y.hi) && !!x.loIn === !!y.loIn && !!x.hiIn === !!y.hiIn;
+  });
+export async function presodiKorak(prej, potem, { comma = true, rad = false } = {}) {
+  const a = String(prej ?? "").trim().slice(0, MAX_VNOS);
+  const b = String(potem ?? "").trim().slice(0, MAX_VNOS);
+  if (!a || !b) return null;
+  const [S] = await naloziRacunalo();
+  const env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
+  const A = oblikaKoraka(S, a, env);
+  const B = oblikaKoraka(S, b, env);
+  if (!A || !B) return null;
+  const mnozica = (X) => ["tocke", "vse", "prazno"].includes(X.tip);
+  if (mnozica(A) && mnozica(B)) {
+    if (A.v && B.v && A.v !== B.v) return null;
+    if (A.tip === "vse" || B.tip === "vse") {
+      if (A.tip === B.tip) return "prav";
+      // iz identitete do točk: izgubljene rešitve; iz končno mnogo (ali nič) rešitev do identitete (2x = 4 → 0 = 0): narobe
+      return A.tip === "vse" ? "izgubljene" : "narobe";
+    }
+    if (A.tip === "tocke" && B.tip === "tocke" && A.obmocje !== B.obmocje) return null;
+    // enačba brez rešitev: končni odgovor x = … je napačen; korak z rešitvami (npr. množenje z x − 1) ni zanesljiv
+    if (A.tip === "prazno" && B.tip === "tocke") return B.koncno ? "narobe" : null;
+    const ta = A.tocke || [];
+    const tb = B.tocke || [];
+    let kratka = false;
+    const ista = (x, y) => {
+      if (enako(x, y)) return true;
+      const z = zaokrozeno(x, y, B.d || 0);
+      if (z === 1) kratka = true;
+      return z > 0;
+    };
+    // dve rešitvi, zaokroženi v isto zapisano vrednost: ni zanesljive sodbe
+    if (tb.some((y) => ta.filter((x) => ista(x, y)).length > 1)) return null;
+    const vB = (x) => tb.some((y) => ista(x, y));
+    const vA = (y) => ta.some((x) => ista(x, y));
+    const aVb = ta.every(vB);
+    const bVa = tb.every(vA);
+    if (kratka) return null;
+    return aVb && bVa ? "prav" : aVb ? "dodatne" : bVa ? "izgubljene" : "narobe";
+  }
+  if (A.tip === "intervali" && B.tip === "intervali") return A.v === B.v ? (istiIntervali(A.intervali, B.intervali) ? "prav" : "narobe") : null;
+  if (A.tip === "vrednost" && B.tip === "vrednost") {
+    if (enako(A.vrednost, B.vrednost)) return "prav";
+    const z = zaokrozeno(A.vrednost, B.vrednost, B.d);
+    return z === 2 ? "prav" : z === 1 ? null : "narobe";
+  }
+  // izraz in izraz (ali izraz in število): iste vrednosti v več točkah
+  const izraz = (X) => X.tip === "izraz" || X.tip === "vrednost";
+  if (izraz(A) && izraz(B) && (A.tip === "izraz" || B.tip === "izraz")) {
+    const v = A.v || B.v;
+    if (A.v && B.v && A.v !== B.v) return null;
+    const vrednost = (X, x) => {
+      if (X.tip === "vrednost") return X.vrednost;
+      try {
+        const r = S.analyze(X.besedilo, { ...env, vars: { [v]: x } });
+        return r?.kind === "value" && Number.isFinite(r.value) ? r.value : null;
+      } catch {
+        return null;
+      }
+    };
+    let primerjanih = 0;
+    for (const x of TOCKE_IZRAZA) {
+      const p = vrednost(A, x);
+      const q = vrednost(B, x);
+      if (p == null && q == null) continue;
+      // definiran le na eni strani: korak spremeni definicijsko območje (ln x² → 2 ln x), ni zanesljive sodbe
+      if (p == null || q == null) return null;
+      if (enako(p, q)) primerjanih++;
+      // majhna razlika je lahko izguba natančnosti (razviti (x − 31)⁶ blizu ničle): točka ne šteje
+      else if (Math.abs(p - q) > 1e-4 * Math.max(1, Math.abs(p), Math.abs(q))) return "narobe";
+    }
+    return primerjanih >= 4 ? "prav" : null;
+  }
+  return null;
+}
+
+// Sodba koraka na strani: kljukica ali križec v pisavi roke, ob dodatnih ali izgubljenih rešitvah kratka opomba.
+// Ko sodbe ni več (npr. drugačen kalkulator), ostane »?«.
+export const ZNAK_SODBE = { prav: "✓", dodatne: "✓", izgubljene: "✗", narobe: "✗" };
+export async function izrisiKorak(el, p, { t }) {
+  const s = await presodiKorak(p.pred, p.vnos, { comma: p.c !== 0, rad: p.k === 1 }).catch(() => null);
+  naloziPisavoRoke();
+  el.style.fontSize = `${p.v || 24}px`;
+  el.dataset.sodba = s || "";
+  const opomba = s === "dodatne" || s === "izgubljene" ? `<span class="zv-korak-opomba">${escHtml(t(`zv.step.mark.${s}`))}</span>` : "";
+  el.innerHTML = `<span class="zv-korak-znak">${s ? ZNAK_SODBE[s] : "?"}</span>${opomba}`;
+  el.dataset.ok = s ? "1" : "0";
+  return s;
+}
 
 // Velikost pisave rezultata iz višine zapisa (točke strani).
 export const visinaPisave = (h) => Math.round(Math.max(20, Math.min(64, h * 0.8)));

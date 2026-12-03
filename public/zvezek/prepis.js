@@ -2,7 +2,7 @@
 // Plošča ni modalno okno: Evklidova tipkovnica (public/tipkovnica.js) ostane pod njo uporabna, zapis na strani viden.
 // Prepis je vedno natipkan in popravljiv, preden Evklid kaj zapiše na stran (načelo public/zvezek/evklid.js).
 import { configureKeyboard, hideKeyboard } from "../tipkovnica-lena.js";
-import { izracunaj, MAX_VNOS } from "./evklid.js";
+import { izracunaj, presodiKorak, MAX_VNOS, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
 
 // Okence ob izboru: postavi se nad izbor (ali pod njega, če zgoraj ni prostora), vedno na zaslonu.
 export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi }) {
@@ -11,7 +11,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi }) {
   el.setAttribute("role", "toolbar");
   el.setAttribute("aria-label", t("zv.lasso"));
   el.hidden = true;
-  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>`;
+  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>`;
   oder.append(el);
   // Dotik okenca ne sme začeti poteze na platnu pod njim.
   el.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -162,7 +162,132 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
       );
     });
   }
-  return { odpri, zapri: () => zapri({ dejanje: null }), get odprta() {
+  // Plošča »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): 2–MAX_VRSTIC_IZPELJAVE popravljivih vrstic in
+  // sodba za vsak prehod (evklid.js presodiKorak). odpriKorak({ berem: Promise[] | null, vrstice, obstojec, comma, rad })
+  // → Promise { dejanje: "korak" | "odstrani" | null, vrstice, rad, sodbe }. Zapisati je mogoče samo zanesljive sodbe
+  // (»pravilno ali nič«): prehodi brez sodbe ostanejo brez oznake.
+  function odpriKorak({ berem = null, vrstice = ["", ""], obstojec = null, comma = commaNaprave, rad = false } = {}) {
+    zapri({ dejanje: null });
+    const n = Math.max(2, Math.min(MAX_VRSTIC_IZPELJAVE, berem ? berem.length : vrstice.length));
+    const dve = n === 2;
+    return new Promise((razresi) => {
+      const el = document.createElement("section");
+      el.className = "zv-prepis zv-korak-plosca";
+      el.setAttribute("aria-labelledby", "zv-prepis-naslov");
+      const oznaka = (k) => (dve ? t(k ? "zv.step.after" : "zv.step.before") : `${k + 1}.`);
+      const polje = (k) => `<label class="zv-prepis-polje zv-korak-polje"><span>${esc(oznaka(k))}</span><input type="text" data-polje="${k}" maxlength="${MAX_VNOS}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="${k < n - 1 ? "next" : "done"}"></label>`;
+      const vrsta = (k) => (k ? `<p class="zv-korak-sodba" data-par="${k - 1}" aria-live="polite"></p>` : "") + polje(k);
+      el.innerHTML = `<div class="zv-prepis-glava"><h2 id="zv-prepis-naslov">${esc(t(dve ? "zv.step" : "zv.steps"))}</h2><button type="button" class="zv-gumb" data-zapri aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button></div>
+        <p class="zv-prepis-stanje muted" role="status" aria-live="polite"></p>
+        ${Array.from({ length: n }, (_, k) => vrsta(k)).join("")}
+        <div class="zv-prepis-koti" role="group" aria-label="${esc(t("zv.angles"))}" hidden><button type="button" data-koti="deg">${esc(t("zv.deg"))}</button><button type="button" data-koti="rad">${esc(t("zv.rad"))}</button></div>
+        <div class="zv-prepis-gumbi">
+          ${obstojec ? `<button type="button" class="ghost zv-odstrani" data-dejanje="odstrani">${icon("trash-2")}<span>${esc(t("zv.remove"))}</span></button>` : ""}
+          <button type="button" class="primary" data-dejanje="korak" disabled>${icon("check")}<span>${esc(t(dve ? "zv.step.write" : "zv.steps.write"))}</span></button>
+        </div>`;
+      if (!dve) el.classList.add("zv-izpeljava");
+      koren.append(el);
+      odprta = { razresi, el };
+      document.addEventListener("keydown", esc_);
+      const polja = [...el.querySelectorAll("[data-polje]")];
+      const sodbeEl = [...el.querySelectorAll(".zv-korak-sodba")];
+      const stanje = el.querySelector(".zv-prepis-stanje");
+      const kotiEl = el.querySelector(".zv-prepis-koti");
+      const gumb = el.querySelector('[data-dejanje="korak"]');
+      polja.forEach((p, k) =>
+        configureKeyboard(p, { math: true, parsed: true, layers: ["num", "fx", "sym", "abc"], start: "num", enter: "go", enterText: t(k < n - 1 ? "zv.next" : "zv.ok"), onEnter: () => (k < n - 1 ? polja[k + 1].focus() : potrdi()) }),
+      );
+      let st = 0;
+      let sodbe = [];
+      let za = null; // besedila in rad, za katere veljajo sodbe
+      const kljuc = () => JSON.stringify([...polja.map((p) => p.value), rad]);
+      const kratko = { prav: "✓ ", dodatne: "✓ ", izgubljene: "✗ ", narobe: "✗ " };
+      const besediloSodbe = (s) =>
+        dve ? (s ? t(`zv.step.${s}`) : t("zv.step.unknown")) : s ? kratko[s] + t(s === "dodatne" || s === "izgubljene" ? `zv.step.mark.${s}` : `zv.step.short.${s}`) : `? ${t("zv.step.short.unknown")}`;
+      const oznaciKote = () => kotiEl.querySelectorAll("[data-koti]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.koti === "rad") === rad)));
+      oznaciKote();
+      function osvezi() {
+        clearTimeout(casovnik);
+        const moj = ++st;
+        const v = polja.map((p) => p.value);
+        const k0 = kljuc();
+        return (async () => {
+          const [s, koti] = await Promise.all([
+            Promise.all(v.slice(1).map((b, k) => presodiKorak(v[k], b, { comma, rad }).catch(() => null))),
+            Promise.all(v.map((x) => (x.trim() ? izracunaj(x, { comma, rad }).then((r) => !!r?.koti).catch(() => false) : false))),
+          ]);
+          if (moj !== st || !odprta || odprta.el !== el) return;
+          sodbe = s;
+          za = k0;
+          kotiEl.hidden = !koti.some(Boolean);
+          s.forEach((x, k) => {
+            sodbeEl[k].dataset.sodba = x || "";
+            sodbeEl[k].textContent = v[k].trim() && v[k + 1].trim() ? besediloSodbe(x) : "";
+          });
+          // ko so vse vrstice izpolnjene, napaka branja ne velja več
+          const polne = v.every((x) => x.trim());
+          if (polne) (stanje.textContent = ""), stanje.classList.remove("zv-prepis-napaka");
+          else if (!stanje.classList.contains("zv-prepis-napaka")) stanje.textContent = t("zv.typeIt");
+          gumb.disabled = !s.some(Boolean);
+        })();
+      }
+      let casovnik = 0;
+      for (const p of polja)
+        p.addEventListener("input", () => {
+          clearTimeout(casovnik);
+          casovnik = setTimeout(osvezi, 150);
+        });
+      async function potrdi(dejanje = "korak") {
+        // sodbe morajo veljati za trenutno besedilo (med tipkanjem se lahko spremeni, ko presoja še teče)
+        const zastarela = () => za !== kljuc();
+        for (let k = 0; dejanje !== "odstrani" && zastarela() && k < 5; k++) await osvezi();
+        if (dejanje !== "odstrani" && zastarela()) return;
+        if (!odprta || odprta.el !== el) return;
+        if (dejanje !== "odstrani" && !sodbe.some(Boolean)) return;
+        zapri({ dejanje, vrstice: polja.map((p) => p.value.trim().slice(0, MAX_VNOS)), rad, sodbe });
+      }
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.hasAttribute("data-zapri")) return zapri({ dejanje: null });
+        if (b.dataset.koti) {
+          rad = b.dataset.koti === "rad";
+          oznaciKote();
+          return osvezi();
+        }
+        if (b.dataset.dejanje) potrdi(b.dataset.dejanje);
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || !polja.includes(e.target)) return;
+        e.preventDefault();
+        const k = polja.indexOf(e.target);
+        k < n - 1 ? polja[k + 1].focus() : potrdi();
+      });
+      const zacni = (v) => {
+        polja.forEach((p, k) => (p.value = v[k] || ""));
+        (polja.find((p) => !p.value) || polja[n - 1]).focus({ preventScroll: true });
+        return osvezi();
+      };
+      if (!berem) return zacni(vrstice);
+      for (const p of polja) p.disabled = true;
+      stanje.textContent = t("zv.reading");
+      el.classList.add("zv-berem");
+      Promise.allSettled(berem.slice(0, n)).then((r) => {
+        if (!odprta || odprta.el !== el) return;
+        for (const p of polja) p.disabled = false;
+        el.classList.remove("zv-berem");
+        const v = r.map((x) => (x.status === "fulfilled" ? x.value?.text || "" : ""));
+        // napaka branja se zapiše po presoji, da je osvezi ne prepiše
+        zacni(v).then(() => {
+          if (v.every(Boolean)) return;
+          const napaka = r.find((x) => x.status === "rejected")?.reason?.message;
+          stanje.textContent = napaka || r.map((x) => x.value?.message).find(Boolean) || t("zv.readFail");
+          stanje.classList.add("zv-prepis-napaka");
+        });
+      });
+    });
+  }
+  return { odpri, odpriKorak, zapri: () => zapri({ dejanje: null }), get odprta() {
     return !!odprta;
   } };
 }
