@@ -7,13 +7,14 @@ import { analyze, solutionTex, intervalsTex, systemTex, ANGLE_SUP, integralError
 import { commandName } from "./cas.js";
 import { chapterProfile, adaptKeys } from "./tipke-poglavja.js";
 import { graphable } from "./v-graf.js";
-import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX } from "./sci-vnos.js";
+import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX, openerLen } from "./sci-vnos.js";
 import { chemSub, chemNumbers } from "./molska.js";
 import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, OFFSET_TEMP } from "./enote.js";
 import { pomanjsaj, prilagodiSirini } from "../sirina.js";
 import { izrisi } from "../mat/izris.js";
 import { createWriter, writerDefaultOpen } from "./pisi.js";
 import { infoFor, plotSvg, INFO_FIRST, axisLabel } from "./sci-info.js";
+import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const isTouch = () => typeof matchMedia !== "undefined" && matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -101,6 +102,9 @@ export function texPlain(tex) {
     .replace(/\}\\begin\{pmatrix\}/g, "}\\cdot\\begin{pmatrix}")
     .replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (_, body) => `[${body.split("\\\\").map((r) => `[${r.split("&").map((x) => x.trim()).join("; ")}]`).join("; ")}]`)
     .replace(/\\log_\{([^{}]*)\}/g, "log_$1")
+    // enota kota (Pol v DEG/GRA): 45^{\circ} → 45°, 50^{\mathrm{g}} → 50g, ne »45^()«
+    .replace(/\^\{\\circ\}|\\circ/g, "°")
+    .replace(/\^\{\\mathrm\{g\}\}/g, "g")
     // sin²(x/2): \sin^{2}\frac{x}{2} → sin^2((x)/(2)), ne sin^2(x)/(2)
     .replace(/(\\(?:sin|cos|tan|cot|ln|log)(?:\^\{\d+\})?)\\frac(\{[^{}]*\}\{[^{}]*\})/g, "$1\\left(\\frac$2\\right)");
   return unnest(pre.replace(/\{,\}/g, ","))
@@ -211,7 +215,8 @@ export function createScientific(root, opts) {
     const { width: w, height: h } = root.getBoundingClientRect();
     if (!w || !h) return;
     root.classList.toggle("sc-c", w >= 861 && h >= 600 && w > h);
-    root.classList.toggle("sc-tall", w >= 861 && h > w);
+    // pokončna tablica (iPad mini 744, iPad 820, iPad 11 834 …): večje tipke čez vso širino (predlog 10; prej šele od 861)
+    root.classList.toggle("sc-tall", w >= 740 && h > w);
     // pokončno, tablica in telefon (j, 28. 11.): podatki (graf, ničle, perioda …) tudi tu, nad zapisom, če je prostor
     root.classList.toggle("sc-p", w >= 300 && h >= 560 && h > w);
     const pn0 = root.classList.contains("sc-pn");
@@ -274,7 +279,7 @@ export function createScientific(root, opts) {
       if (box.hidden) return;
       return box.classList.add("sc-info-empty");
     }
-    const svg = d.plot && !infoMore ? plotSvg(d.plot.fn, d.plot.roots, { env: env(), holes: d.plot.holes, period: d.plot.period, ghost: d.plot.ghost, shift: d.plot.shift }) : "";
+    const svg = d.plot && !infoMore ? plotSvg(d.plot.fn, d.plot.roots, { env: env(), holes: d.plot.holes, period: d.plot.period, ghost: d.plot.ghost, shift: d.plot.shift, asym: d.plot.asym }) : "";
     const g = box.querySelector(".sc-info-g");
     g.hidden = !svg;
     const axis = svg ? axisLabel(d.plot, st.angle, st.funcs, comma()) : null; // stopinje ali radiani na osi x
@@ -367,7 +372,32 @@ export function createScientific(root, opts) {
       pomanjsaj(k, prev.clientWidth, () => prev.scrollWidth);
     }
   };
-  if (typeof ResizeObserver === "function") new ResizeObserver(layout).observe(root);
+  // layout spremeni postavitev (vrstice mreže, --sc-fit, sc-info-on), kar lahko spremeni velikost opazovanega root: v
+  // isti sličici je WebKit to javil kot napako »ResizeObserver loop completed with undelivered notifications« (CI #1285,
+  // #1291: PR-ja, test/tipka-v-rezi.test.js). Zato v naslednji sličici in le enkrat na sličico.
+  let layoutRaf = 0;
+  if (typeof ResizeObserver === "function")
+    new ResizeObserver(() => {
+      if (!layoutRaf)
+        layoutRaf = requestAnimationFrame(() => {
+          layoutRaf = 0;
+          layout();
+        });
+    }).observe(root);
+  // velikost pisave (predlog 10): nastavljena pred prvo postavitvijo; ob spremembi (tudi v Grafičnem) znova izmeri tipke
+  uporabiPisavo();
+  window.addEventListener("evklid:kalkPisava", () => {
+    // zapis in zgodovina se znova prilagodita širini (pomanjsaj nastavi velikost v px)
+    showEntry();
+    renderHistory(false);
+    if (!layoutRaf)
+      layoutRaf = requestAnimationFrame(() => {
+        layoutRaf = 0;
+        layout();
+      });
+  });
+  // prva postavitev takoj (pregled #1297): sicer bi se prva sličica izrisala brez sc-c, --sc-h …
+  if (root.isConnected) layout();
   // ob vsaki spremembi zapisa ali izida (tipkanje, =, napaka); slog na root ni opazovan, zato brez zanke
   if (typeof MutationObserver === "function") new MutationObserver(fitEntry).observe($(".sc-entry"), { childList: true, subtree: true, characterData: true });
   // odprto, zaprto ali prestavljeno okno »Piši« (pisi.js menja razrede sc-pisi-*): znova prilagodi
@@ -977,6 +1007,23 @@ export function createScientific(root, opts) {
       const from = glyphBoxes(prev);
       prev.innerHTML = entryHtml(stopsTex(entry.base));
       x = mapX(x, from, glyphBoxes(prev));
+      // AUDIT-115: dotik na ime operatorja (lim, sin, log): leva polovica pred ime, desna za odpiralo v telo. Brez tega je
+      // pri »lim« zmagala točka v spodnji meji (x→|0), ki je skoraj točno pod črko »m«.
+      const word = opWordAt(prev, x, y);
+      if (word) {
+        const left = [...prev.querySelectorAll("[data-evk-p]")]
+          .map((el) => ({ p: Number(el.dataset.evkP), b: (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect() }))
+          .filter((c) => c.b.left <= word.left + 2 && c.b.bottom >= word.top && c.b.top <= word.bottom)
+          // v vrstici imena (navpično najbližje sredini imena), ne v meji pod njim (x→0 pri lim), nato najbolj desno
+          .sort((a, b) => Math.abs(cy(a.b) - cy(word)) - Math.abs(cy(b.b) - cy(word)) || b.b.left - a.b.left)[0];
+        // le, ko je točka res na začetku imena (»2·sin(x)«: pred · ni točke ob imenu; tedaj stara pot, pregled #1276)
+        if (left && openerLen(entry.base.raw, left.p) > 0) {
+          const after = left.p + openerLen(entry.base.raw, left.p);
+          const inBody = x > (word.left + word.right) / 2 && after > left.p && prev.querySelector(`[data-evk-p="${after}"]`);
+          prev.innerHTML = shown;
+          return inBody ? after : left.p;
+        }
+      }
       for (const el of prev.querySelectorAll("[data-evk-p]")) {
         // okvir same merilne črte (0,4 em nad osnovnico), ne vrstice okoli nje: vrstici števca in imenovalca se prekrivata
         const b = (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect();
@@ -989,6 +1036,19 @@ export function createScientific(root, opts) {
     } catch {}
     prev.innerHTML = shown;
     return best && Number.isFinite(best.p) ? best.p : input.value.length;
+  }
+  const cy = (b) => (b.top + b.bottom) / 2;
+  // okvir imena operatorja (\lim, \sin, \log …: besedilo v .mop) pod točko (x, y) ali null
+  function opWordAt(root, x, y) {
+    const w = document.createTreeWalker(root.querySelector(".katex-html") || root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode()); ) {
+      if (!/^[A-Za-z]{2,}$/.test(n.data) || !n.parentElement.closest(".mop")) continue;
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      const b = r.getBoundingClientRect();
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return b;
+    }
+    return null;
   }
   // Dotik: Chromium (Android) klik premakne proti sredini polja (prilagoditev dotika, ~8 px); kazalec postavimo po
   // točki, kjer se je prst res dotaknil (pointerdown), ne po kliku (AUDIT-003: dotik na števec ni v imenovalcu).
@@ -1181,6 +1241,7 @@ export function createScientific(root, opts) {
     opts.showOnGraph?.({ text, message, simple: simple(), env: { vars: vars(), funcs: st.funcs, ans: Number.isFinite(ans) ? ans : st.ans, angle: st.angle, comma: comma() } });
   }
 
+  const ASK_KINDS = ["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas", "sym", "symeq", "expr"];
   function actionsHtml(e, i) {
     const acts = [];
     const btn = (act, ic, label) => `<button type="button" class="sc-act" data-act="${act}" data-i="${i}">${icon(ic)}<span>${esc(t(label))}</span></button>`;
@@ -1208,6 +1269,8 @@ export function createScientific(root, opts) {
     // fizika in kemija: izid v pretvornik enot (Orodja), vrednost se vpiše tam (povezani zavihki)
     if ((e.kind || "value") === "value" && !e.unit && !hasUnits(e.text) && opts.convert && Number.isFinite(e.value) && (profile === "fiz" || profile === "kem")) acts.push(btn("convert", "ruler", "sc.toUnits"));
     if (["value", "solve", "ineq", "system", "deriv", "complex", "pair", "cas"].includes(e.kind || "value")) acts.push(btn("copy", "copy", "sc.copy"));
+    // »Vprašaj inštruktorja« (predlog 7, j 27. 11.): račun in izid v polje pogovora; pošlje učenec sam
+    if (opts.askTutor && ASK_KINDS.includes(e.kind || "value") && !e.none) acts.push(btn("ask", "message-circle", "sc.ask"));
     return acts.length ? `<div class="sc-acts">${acts.join("")}</div>` : "";
   }
 
@@ -1222,8 +1285,8 @@ export function createScientific(root, opts) {
       .map((e, i) => {
         const last = i === h.length - 1;
         const fact = e.fact && (e.kind || "value") === "value" ? primeFactors(e.value) : null;
-        return `<div class="sc-h-row${last ? " last" : ""}">
-          <button type="button" class="sc-h-expr" data-i="${i}" title="${esc(t("sc.recall"))}">${texHtml(e.tex)}</button>
+        return `<div class="sc-h-row${last ? " last" : ""}" data-row="${i}">
+          <button type="button" class="sc-h-expr" data-i="${i}" title="${esc(t("sc.recall"))}" aria-keyshortcuts="Delete">${texHtml(e.tex)}</button>
           ${resultHtml(e) ? `<button type="button" class="sc-h-res" data-i="${i}" title="${esc(t("sc.useResult"))}">${resultHtml(e)}</button>` : ""}
           ${fact ? `<div class="sc-h-note muted">${texHtml(`${fmt(e.value).tex} = ${factorsTex(e.value, fact)}`)}</div>` : ""}
           ${last || !/^sc\.cas\.(symHint|eqHint)$/.test(e.note?.key || "") ? noteHtml(e) : ""}
@@ -1234,6 +1297,75 @@ export function createScientific(root, opts) {
     razporedi();
     if (scroll) hist.scrollTop = hist.scrollHeight;
   }
+
+  // Vrstico zgodovine izbrišeš s potegom v levo (dotik) ali s tipko Delete na njej (predlog 6, j 27. 11.).
+  // Ans ostane, kot je: izbris vrstice ne spremeni vrednosti, ki jo kaže čip Ans.
+  function removeRow(i) {
+    if (!st.history[i]) return;
+    st.history.splice(i, 1);
+    recall = -1; // ↑/↓ znova od zadnjega vnosa
+    save();
+    renderVars();
+    renderHistory(false);
+    opts.toast?.(t("sc.rowDeleted"));
+  }
+  // dotik (touch*, ne pointer*: brskalnik ob potegu ne prekine dogodkov, navpično brskanje ostane njegovo)
+  let swipe = null;
+  hist.addEventListener(
+    "touchstart",
+    (e) => {
+      const p = e.touches[0];
+      const row = e.touches.length === 1 && e.target.closest?.(".sc-h-row[data-row]");
+      // formula, ki se pomika vstran (ogromen izraz), ima poteg zase
+      const wide = e.target.closest?.(".sc-h-expr, .sc-h-res, .sc-h-note");
+      swipe = row && !(wide && wide.scrollWidth > wide.clientWidth + 1) ? { row, x: p.clientX, y: p.clientY, dx: 0, on: false } : null;
+    },
+    { passive: true },
+  );
+  hist.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!swipe) return;
+      const p = e.touches[0];
+      const dx = p.clientX - swipe.x;
+      const dy = p.clientY - swipe.y;
+      if (!swipe.on && Math.abs(dy) > 12) return (swipe = null); // navpično: brskanje po zgodovini
+      if (!swipe.on && dx < -12 && Math.abs(dx) > 2 * Math.abs(dy)) swipe.on = true;
+      if (!swipe.on) return;
+      swipe.dx = Math.min(0, dx);
+      swipe.row.style.transform = `translateX(${swipe.dx}px)`;
+      swipe.row.style.opacity = String(Math.max(0.3, 1 + swipe.dx / 240));
+    },
+    { passive: true },
+  );
+  const endSwipe = (e) => {
+    if (!swipe) return;
+    const { row, dx, on } = swipe;
+    swipe = null;
+    if (!on) return;
+    row.style.transform = "";
+    row.style.opacity = "";
+    // klik, ki morda sledi potegu, ne prikliče vrstice
+    const eat = (c) => (c.stopPropagation(), c.preventDefault());
+    hist.addEventListener("click", eat, { capture: true, once: true });
+    setTimeout(() => hist.removeEventListener("click", eat, { capture: true }), 400);
+    if (e.type === "touchend" && dx < -Math.min(96, row.clientWidth * 0.3)) removeRow(Number(row.dataset.row));
+  };
+  hist.addEventListener("touchend", endSwipe);
+  hist.addEventListener("touchcancel", endSwipe);
+  hist.addEventListener("keydown", (e) => {
+    // Delete; na Macu in iPadu je glavna tipka za brisanje Backspace
+    if (e.key !== "Delete" && e.key !== "Backspace") return;
+    const row = e.target.closest(".sc-h-row[data-row]");
+    if (!row) return;
+    e.preventDefault();
+    const i = Number(row.dataset.row);
+    removeRow(i);
+    // fokus ostane v zgodovini (naslednja vrstica ali zadnja)
+    const next = hist.querySelector(`.sc-h-row[data-row="${Math.min(i, st.history.length - 1)}"] .sc-h-expr`);
+    if (next) next.focus();
+    else input.focus({ preventScroll: true });
+  });
 
   // Formule v zgodovini se razporedijo po vidni širini (j 14. 11. 2026): kar gre v vrstico, ostane v eni vrstici,
   // predolgo se zloži pri = (in pred + in −), nato malo pomanjša (do 80 %, sirina.js); pomika se le še ogromen izraz.
@@ -1302,11 +1434,14 @@ export function createScientific(root, opts) {
     const vs = Object.entries(st.vars);
     const fs = Object.entries(st.funcs);
     const rec = (opts.recent?.() || []).filter((r) => r.src !== "sci").slice(0, 4);
-    varsBar.hidden = !vs.length && !fs.length && !rec.length;
+    // čip Ans z vrednostjo zadnjega izida (predlog 6): dotik vstavi Ans, vidi se, koliko je
+    const ans = st.history.length && Number.isFinite(st.ans);
+    varsBar.hidden = !ans && !vs.length && !fs.length && !rec.length;
     shownRecent = [];
     if (varsBar.hidden) return (varsBar.innerHTML = "");
     const c = comma();
     varsBar.innerHTML =
+      (ans ? `<button type="button" class="chip sc-var sc-ans" data-ins="Ans" title="${esc(t("sc.insert"))}">${texHtml(`\\mathrm{Ans} = ${formatNumber(st.ans, { mode: "auto", comma: c }).tex}`)}${st.ansUnit ? ` ${esc(st.ansUnit)}` : ""}</button>` : "") +
       (vs.length || fs.length ? `<span class="sc-vars-l">${esc(t("sc.memory"))}</span>` : "") +
       vs.map(([n, v]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}" title="${esc(t("sc.insert"))}">${texHtml(`${n} = ${formatNumber(v, { mode: "auto", comma: c }).tex}`)}</button>`).join("") +
       fs.map(([n, f]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}(" title="${esc(t("sc.insert"))}">${esc(`${n}(${f.param}) = ${f.body}`)}</button>`).join("") +
@@ -1346,7 +1481,8 @@ export function createScientific(root, opts) {
   }
   function renderMore() {
     more.innerHTML = `<div class="sc-consts-h"><b>${esc(t("sc.functions"))}</b><button type="button" class="ghost icon-only sc-more-x" aria-label="${esc(t("pad.close"))}">${icon("x")}</button></div>
-      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}`;
+      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="sc-more-g" data-g="pisava"><div class="sc-more-h">${esc(t("gc.fontSize"))}</div>${izbiraPisave(t, esc)}</div>`;
   }
   // plošča »Enote«: vse enote po količinah (kot pretvornik) in pretvorba »→«; enota je en žeton ⟦km⟧ (enote.js)
   function renderUnits() {
@@ -1397,10 +1533,25 @@ export function createScientific(root, opts) {
     clearInterval(hold.iv);
     hold.t = hold.iv = 0;
   };
+  // predlog 10: pritisnjena tipka se pogrezne (graph.css .sc-key.down), vidno vsaj 90 ms tudi ob hitrem dotiku
+  const press = { b: null, id: null, at: 0, t: 0 };
+  const release = (e) => {
+    const b = press.b;
+    if (!b || (e?.pointerId != null && press.id != null && e.pointerId !== press.id)) return; // drug prst
+    press.b = null;
+    clearTimeout(press.t);
+    press.t = setTimeout(() => b.classList.remove("down"), Math.max(0, 90 - (performance.now() - press.at)));
+  };
   root.querySelector(".sc-keys").addEventListener("pointerdown", (e) => {
     const b = e.target.closest(".sc-key");
     if (!b) return;
     e.preventDefault();
+    clearTimeout(press.t);
+    for (const x of root.querySelectorAll(".sc-key.down")) x.classList.remove("down");
+    press.b = b;
+    press.id = e.pointerId ?? null;
+    press.at = performance.now();
+    b.classList.add("down");
     stopHold();
     hold.b = null;
     const step = { "#left": () => move(-1), "#right": () => move(1), "#del": () => del() }[b.dataset.ins];
@@ -1414,8 +1565,15 @@ export function createScientific(root, opts) {
       hold.iv = setInterval(tick, 75);
     }, 450);
   });
-  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) root.querySelector(".sc-keys").addEventListener(ev, stopHold);
-  window.addEventListener("blur", stopHold);
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"])
+    root.querySelector(".sc-keys").addEventListener(ev, (e) => {
+      stopHold();
+      release(e);
+    });
+  window.addEventListener("blur", () => {
+    stopHold();
+    release();
+  });
   root.querySelector(".sc-keys").addEventListener("contextmenu", (e) => e.target.closest(".sc-key") && e.preventDefault());
   more.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".sc-mk")) e.preventDefault();
@@ -1461,6 +1619,7 @@ export function createScientific(root, opts) {
   });
   more.addEventListener("click", (e) => {
     if (e.target.closest(".sc-more-x")) return showPanel(null);
+    if (izberiPisavo(e)) return; // plošča ostane odprta: učenec vidi, kako velika je pisava
     const b = e.target.closest(".sc-mk");
     if (!b) return;
     if (b.dataset.ins === "#units") return showPanel("units");
@@ -1598,6 +1757,11 @@ export function createScientific(root, opts) {
         it.dms = !it.dms;
         save();
         renderHistory(false);
+      } else if (act === "ask") {
+        // izid; brez njega (simbolni izraz, sistem brez rešitve) opomba kalkulatorja ali nič; Ans z vrednostjo ob računu
+        const res = copyText(it) || (it.note?.key ? t(it.note.key, { name: it.note.name || "", fn: it.note.fn || "" }) : "");
+        const ans = /Ans/.test(it.text) && Number.isFinite(it.ga) ? ` (Ans = ${formatNumber(it.ga, { mode: "auto", comma: comma() }).text})` : "";
+        opts.askTutor?.(`${t("sc.askText")}\n${it.text}${ans}\n${res ? `${t("sc.askResult")}: ${res}\n` : ""}`);
       } else if (act === "copy") {
         const txt = copyText(it);
         try {

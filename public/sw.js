@@ -19,7 +19,8 @@
 // - 3D modeli (/3d/modeli/*.glb?v=…): najprej iz svojega predpomnilnika (MODELS), ki ostane tudi ob novi
 //   različici knjižnic; ?v= je zgoščena vrednost vsebine (server/tri-d.js), zato nov izvoz pride sam,
 //   stara kopija iste datoteke pa se ob tem pobriše,
-// - pošiljanje (POST …) gre vedno na strežnik; vaje brez povezave ureja public/offline.js.
+// - pošiljanje (POST …) gre vedno na strežnik; vaje brez povezave ureja public/offline.js,
+// - naslov z žetonom ali kodo v poizvedbi (POLJA_ZETONA: /?reset=, /?gost=, /placaj.html?t= …) se nikoli ne shrani.
 // Strežnik ime spodaj dopolni z različico knjižnic (server/razlicica.js): ob novi knjižnici se
 // stari predpomnilnik pobriše. Nove datoteke aplikacije pridejo same: nova različica (APP) pomeni,
 // da nobena shranjena kopija ni več »sveža«, zato gre vsaka najprej na omrežje in se shrani znova.
@@ -51,6 +52,17 @@ const PUBLIC_API = /^\/api\/(topic|lesson|paths|programs|references|formulas|tex
 // Lekcija za učenca (osebna: test predznanja, paket) se ne shrani; ob ogledu shranimo javno kopijo iste lekcije
 // (/api/lesson?id=, brez učenčevih polj), da se obiskana lekcija bere tudi brez povezave (public/textbook.js).
 const STUDENT_LESSON = /^\/api\/students\/\d+\/lesson$/;
+// Polja obrazcev z geslom ali osebnimi podatki: enako kot server/app.js POLJA_OBRAZCA (fetch spodaj).
+const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
+// Polja poizvedbe z žetonom ali kodo iz povezave: ponastavitev gesla (/?reset=), potrditev e-naslova (/?verify=,
+// /api/auth/verify?token=), povabilo gosta (/?gost=), koda razreda ali vabila (?koda=), skupno geslo (/?geslo=,
+// server/gate.js), plačilo staršev (/placaj.html?t=) in vrnitev s Stripa (&session_id=). Naslova s takim poljem ne shranimo
+// (ne kot ključ ne kot Response.url): stran ga je ob počasnem omrežju poslala v »precache« (location.href, preden
+// public/account.js počisti naslov), druge strani (/vabilo, /placaj.html) pa so se shranile pod polnim naslovom, in žeton
+// je ostal v Cache Storage na napravi. Vstopna stran je shranjena pod ENTRY, zato se odpre kot prej.
+// Enako kot server/app.js POLJA_ZETONA (tam: Cache-Control: no-store za take strani).
+const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
+const zZetonom = (u) => [...new URL(u.url || u, self.location.origin).searchParams.keys()].some((k) => POLJA_ZETONA.test(k));
 async function storePublicLesson(id) {
   const cache = await caches.open(API);
   const url = `${self.location.origin}/api/lesson?id=${encodeURIComponent(id)}`;
@@ -86,6 +98,7 @@ self.addEventListener("activate", (e) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => (!k.startsWith(VERSION) && k !== MODELS) || k === OLD_API || (k !== VENDOR && OLD_VENDOR.test(k))).map((k) => caches.delete(k))))
+      .then(dropTokens)
       // kopije drugih različic pobrišemo samo, ko ni odprte strani (stara stran še potrebuje svoje lene module)
       .then(() => self.clients.matchAll({ type: "window" }))
       .then((open) => (open.length ? null : pruneStatic()))
@@ -96,6 +109,16 @@ self.addEventListener("activate", (e) => {
       .catch(() => null),
   );
 });
+
+// Kopije pod naslovom z žetonom, ki jih je shranil starejši service worker (pred POLJA_ZETONA), pobrišemo ob aktivaciji.
+async function dropTokens() {
+  try {
+    for (const n of await caches.keys()) {
+      const c = await caches.open(n);
+      for (const r of await c.keys()) if (zZetonom(r)) await c.delete(r);
+    }
+  } catch {}
+}
 
 // Odjava ali menjava računa (public/offline.js clearPrivate): pobriše vse predpomnilnike API.
 self.addEventListener("message", (e) => {
@@ -124,7 +147,7 @@ self.addEventListener("message", (e) => {
   const same = e.data.urls.filter((u) => {
     try {
       const url = new URL(u, self.location.origin);
-      return url.origin === self.location.origin && !url.pathname.startsWith("/api/");
+      return url.origin === self.location.origin && !url.pathname.startsWith("/api/") && !zZetonom(url);
     } catch {
       return false;
     }
@@ -273,7 +296,7 @@ async function networkFirst(req, cacheName, ms, { entry = false, page = "", onPa
     if (req.mode === "navigate") onPage?.(v || APP);
     // nova različica vstopne strani: najprej pobriše kopije, ki jih nobena odprta stran ne izvaja
     if (entry && APP && v && v !== APP) return Promise.resolve(dropStale(v)).then(() => (put(cache, key, res.clone()).catch(() => null), res));
-    if (res.ok && res.type === "basic" && !privateRes(res)) (cacheName === STATIC ? put(cache, key, res.clone()) : cache.put(req, res.clone())).catch(() => null);
+    if (res.ok && res.type === "basic" && !privateRes(res) && !zZetonom(key)) (cacheName === STATIC ? put(cache, key, res.clone()) : cache.put(req, res.clone())).catch(() => null);
     return res;
   });
   try {
@@ -376,7 +399,7 @@ async function cacheFirst(req) {
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await (req.mode === "navigate" ? fetch(req) : fetch(req, { cache: "no-cache" }));
-  if (res.ok) cache.put(req, res.clone()).catch(() => null);
+  if (res.ok && !zZetonom(req)) cache.put(req, res.clone()).catch(() => null);
   return res;
 }
 
@@ -386,7 +409,7 @@ async function modelFirst(req) {
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res.ok && res.type === "basic" && new URL(req.url).searchParams.has("v")) {
+  if (res.ok && res.type === "basic" && new URL(req.url).searchParams.has("v") && !zZetonom(req)) {
     const path = new URL(req.url).pathname;
     const keep = res.clone();
     (async () => {
@@ -407,6 +430,12 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Navigacija s polji obrazcev računa (seznam kot server/app.js POLJA_OBRAZCA): na isto pot brez poizvedbe, preden jo
+  // obdela kar koli spodaj.
+  if (req.mode === "navigate" && !url.pathname.startsWith("/api/") && [...url.searchParams.keys()].some((k) => POLJA_OBRAZCA.test(k))) {
+    e.respondWith(Response.redirect(url.origin + url.pathname, 303));
+    return;
+  }
   if (url.pathname === "/sw.js" || url.pathname.startsWith("/healthz")) return;
   // Vnaprej izdelan PDF učbenika (server/ucbenik-pdf.js): velik prenos z delnimi zahtevki (Range), ki ga brskalnik
   // opravi sam (predpomnilnik HTTP z ETag); kopija v predpomnilniku aplikacije bi le podvojila prostor.

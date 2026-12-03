@@ -1,0 +1,273 @@
+// Zvezek: shramba (strežnik server/zvezek.js, samodejno shranjevanje z zamikom, vrsta brez povezave v IndexedDB).
+// Neshranjena stran čaka v IndexedDB »evklid-zvezek« (ključ profil:zvezek:stran), dokler je strežnik ne sprejme;
+// public/offline.js clearPrivate bazo izbriše ob odjavi. Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
+import { vZapis, MAX_POTEZ, STRAN_B } from "./poteza.js";
+import { predmetIzZapisa } from "./evklid.js";
+
+const ZAMIK = 1200; // ms po zadnji spremembi
+const BAZA = "evklid-zvezek";
+const TRGOVINA = "vrsta";
+
+// --- IndexedDB (majhen ovoj s Promise) ---
+let bazaP = null;
+const spomin = new Map();
+function baza() {
+  if (bazaP) return bazaP;
+  bazaP = new Promise((ok) => {
+    try {
+      const r = indexedDB.open(BAZA, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(TRGOVINA);
+      r.onsuccess = () => {
+        // Druga koda izbriše bazo (clearPrivate ob odjavi): povezavo zapremo, sicer bi brisanje čakalo.
+        r.result.onversionchange = () => {
+          r.result.close();
+          bazaP = null;
+        };
+        ok(r.result);
+      };
+      r.onerror = () => ok(null);
+      r.onblocked = () => ok(null);
+    } catch {
+      ok(null);
+    }
+  });
+  return bazaP;
+}
+async function idb(nacin, fn) {
+  const db = await baza();
+  if (!db) return fn(null);
+  return new Promise((ok) => {
+    try {
+      const tr = db.transaction(TRGOVINA, nacin);
+      const r = fn(tr.objectStore(TRGOVINA));
+      tr.oncomplete = () => ok(r?.result);
+      tr.onerror = tr.onabort = () => ok(undefined);
+    } catch {
+      ok(undefined);
+    }
+  });
+}
+const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
+const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
+async function vrstaVse(predpona) {
+  const db = await baza();
+  if (!db) return [...spomin].filter(([k]) => k.startsWith(predpona)).map(([kljuc, v]) => ({ kljuc, ...v }));
+  return new Promise((ok) => {
+    const out = [];
+    try {
+      const tr = db.transaction(TRGOVINA, "readonly");
+      const r = tr.objectStore(TRGOVINA).openCursor();
+      r.onsuccess = () => {
+        const c = r.result;
+        if (!c) return;
+        if (String(c.key).startsWith(predpona)) out.push({ kljuc: c.key, ...c.value });
+        c.continue();
+      };
+      tr.oncomplete = () => ok(out);
+      tr.onerror = () => ok(out);
+    } catch {
+      ok(out);
+    }
+  });
+}
+
+// Napaka API z oznako (code) iz strežnika; mreza = ni povezave.
+class NapakaZvezka extends Error {
+  constructor(status, body, mreza = false) {
+    super(body?.error || `HTTP ${status}`);
+    this.status = status;
+    this.body = body || {};
+    this.code = body?.code || null;
+    this.mreza = mreza;
+  }
+}
+
+export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async () => false, obNapaki = () => {}, obPolno = () => {} } = {}) {
+  const pot = `/api/students/${studentId}/zvezek`;
+  async function klic(url, { method = "GET", body } = {}) {
+    let res;
+    try {
+      res = await fetch(pot + url, { method, credentials: "same-origin", headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+    } catch {
+      throw new NapakaZvezka(0, null, true);
+    }
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new NapakaZvezka(res.status, data, res.status === 503 && !!res.headers.get("X-Offline"));
+    return data;
+  }
+
+  // --- samodejno shranjevanje ---
+  // Stran, ki je strežnik (še) ni sprejel, NIKOLI ne izgine z naprave: kopija v IndexedDB se izbriše šele po uspešnem
+  // zapisu (ali ko jo spor različic shrani kot novo stran).
+  //   caka:      brez povezave, 5xx → nov poskus ob »online« in vsakih 15 s;
+  //   zavrnjene: strežnik je zavrnil vsebino (400, 413), profil je odprt drugje (409 taken), seja ali zaklep (401, 403,
+  //              423), spor, ki ga ni bilo mogoče rešiti → stanje »Ni shranjeno«; nov poskus ob naslednji spremembi
+  //              strani ali ob naslednjem odprtju zvezka (naNapravi).
+  const cakajo = new Map(); // id strani → { stran, zid, casovnik }
+  const zive = new Map(); // id strani → { stran, zid }: odprte strani (ponovni poskus vzame njihovo vsebino in različico)
+  const caka = new Map(); // id strani → zid
+  const zavrnjene = new Map(); // id strani → koda
+  let vTeku = 0;
+  const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
+  const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
+  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), pr: 1 });
+  const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
+
+  // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
+  // drugega zavrnil kot spor.
+  const veriga = new Map();
+  function shraniZdaj(zid, stran) {
+    zive.set(stran.id, { stran, zid });
+    const c = cakajo.get(stran.id);
+    if (c) clearTimeout(c.casovnik);
+    cakajo.delete(stran.id);
+    vTeku++;
+    const p = (veriga.get(stran.id) || Promise.resolve()).then(() => izvedi(zid, stran));
+    veriga.set(stran.id, p);
+    p.finally(() => {
+      if (veriga.get(stran.id) === p) veriga.delete(stran.id);
+    });
+    return p;
+  }
+  async function izvedi(zid, stran) {
+    const vsebina = zapis(stran);
+    const k = kljuc(zid, stran.id);
+    try {
+      // Najprej na napravo: ob zaprtju zavihka ali izpadu povezave stran ne izgine.
+      await vrstaZapisi(k, { vsebina, razlicica: stran.razlicica, zid, sid: stran.id });
+      // Polna stran (meja strežnika): ne pošljemo, ponudimo novo stran; kopija ostane na napravi.
+      if (vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
+        zavrnjene.set(stran.id, "zvezek_stran_velika");
+        caka.delete(stran.id);
+        obPolno(zid, stran);
+        return;
+      }
+      stanje();
+      const r = await klic(`/${zid}/strani/${stran.id}`, { method: "PUT", body: { vsebina, razlicica: stran.razlicica } });
+      stran.razlicica = r.razlicica;
+      caka.delete(stran.id);
+      zavrnjene.delete(stran.id);
+      // Medtem nova sprememba: zapis na napravi ostane za naslednje shranjevanje, a z novo različico (sicer bi ga
+      // ob naslednjem odprtju, npr. po zaprtem zavihku, šteli za spor in podvojili stran).
+      if (!cakajo.has(stran.id)) await vrstaBrisi(k);
+      else await vrstaZapisi(k, { vsebina: zapis(stran), razlicica: r.razlicica, zid, sid: stran.id });
+    } catch (e) {
+      if (zaPonovno(e)) caka.set(stran.id, zid);
+      else if (e.status === 409 && e.code === "zvezek_razlicica") {
+        // Spor različic: obSporu shrani učenčevo vsebino kot novo stran in šele nato pozabi to kopijo.
+        try {
+          if (!(await obSporu(zid, stran, vsebina))) zavrnjene.set(stran.id, "zvezek_razlicica");
+          else zavrnjene.delete(stran.id);
+        } catch (e2) {
+          if (zaPonovno(e2)) caka.set(stran.id, zid);
+          else zavrnjene.set(stran.id, e2.code || "other");
+        }
+      } else {
+        caka.delete(stran.id);
+        zavrnjene.set(stran.id, e.body?.taken ? "taken" : e.code || "other");
+        // Razlog pove stanje (gumb v glavi); profil drugje, seja in zaklep imajo še svoje okno (public/account.js).
+        if (e.code === "zvezek_stran_velika") obPolno(zid, stran);
+      }
+    } finally {
+      vTeku--;
+      stanje();
+    }
+  }
+  function shraniKasneje(zid, stran) {
+    zive.set(stran.id, { stran, zid });
+    zavrnjene.delete(stran.id); // nova vsebina: nov poskus
+    const c = cakajo.get(stran.id);
+    if (c) clearTimeout(c.casovnik);
+    cakajo.set(stran.id, { stran, zid, casovnik: setTimeout(() => shraniZdaj(zid, stran), ZAMIK) });
+    // Na napravo takoj (brez čakanja na zamik): zapis v IndexedDB je poceni.
+    vrstaZapisi(kljuc(zid, stran.id), { vsebina: zapis(stran), razlicica: stran.razlicica, zid, sid: stran.id });
+    stanje();
+  }
+  async function izprazni() {
+    await Promise.all([...cakajo.values()].map((c) => shraniZdaj(c.zid, c.stran)));
+    await Promise.all([...veriga.values()]);
+  }
+  // Strani tega zvezka, ki so ostale na napravi (zaprt zavihek, brez povezave): { id strani: { vsebina, razlicica } }.
+  async function naNapravi(zid) {
+    const out = {};
+    for (const v of await vrstaVse(`${studentId}:${zid}:`)) out[v.sid] = v;
+    return out;
+  }
+  // Ponovni poskus, ko se povezava vrne (in vsakih 15 s): samo strani, ki čakajo na povezavo.
+  let ponovno = 0;
+  let poskusTece = false;
+  const poskusi = async () => {
+    if (!caka.size || poskusTece) return;
+    poskusTece = true;
+    try {
+      const naprava = new Map((await vrstaVse(`${studentId}:`)).map((v) => [v.sid, v]));
+      for (const [sid, zid] of [...caka]) {
+        if (cakajo.has(sid)) continue;
+        // Odprta stran: zapis z njeno trenutno vsebino in različico (sicer bi naslednji zapis veljal za spor).
+        const z = zive.get(sid);
+        if (z) {
+          await shraniZdaj(z.zid, z.stran);
+          continue;
+        }
+        const v = naprava.get(sid);
+        if (!v) {
+          caka.delete(sid);
+          continue;
+        }
+        try {
+          await klic(`/${zid}/strani/${sid}`, { method: "PUT", body: { vsebina: v.vsebina, razlicica: v.razlicica } });
+          await vrstaBrisi(v.kljuc);
+          caka.delete(sid);
+        } catch (e) {
+          // Spor ali zavrnitev: kopija ostane na napravi, reši se ob naslednjem odprtju zvezka (naNapravi).
+          if (!zaPonovno(e)) caka.delete(sid);
+        }
+      }
+    } finally {
+      poskusTece = false;
+      stanje();
+    }
+  };
+  addEventListener("online", poskusi);
+  ponovno = setInterval(poskusi, 15000);
+
+  return {
+    seznam: () => klic(""),
+    ustvari: (naslov, predloga) => klic("", { method: "POST", body: { naslov, predloga } }),
+    preimenuj: (zid, naslov) => klic(`/${zid}`, { method: "PATCH", body: { naslov } }),
+    izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
+    odpri: (zid) => klic(`/${zid}`),
+    novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
+    izbrisiStran: async (zid, sid) => {
+      const c = cakajo.get(sid);
+      if (c) clearTimeout(c.casovnik);
+      cakajo.delete(sid);
+      caka.delete(sid);
+      zavrnjene.delete(sid);
+      await vrstaBrisi(kljuc(zid, sid));
+      return klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+    },
+    shraniKasneje,
+    shraniZdaj,
+    izprazni,
+    naNapravi,
+    pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
+    // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.
+    poskusiZnova() {
+      for (const sid of [...zavrnjene.keys(), ...caka.keys()]) {
+        const z = zive.get(sid);
+        if (z && !cakajo.has(sid)) (zavrnjene.delete(sid), shraniZdaj(z.zid, z.stran));
+      }
+      poskusi();
+    },
+    pozabiOdprte: () => {
+      zive.clear();
+      // Zavrnjene strani zaprtega zvezka ostanejo na napravi; ob naslednjem odprtju se poskusijo znova.
+      zavrnjene.clear();
+    },
+    zapri() {
+      removeEventListener("online", poskusi);
+      clearInterval(ponovno);
+    },
+  };
+}

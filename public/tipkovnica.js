@@ -169,6 +169,7 @@ export function openKeyboard(field, { layer } = {}) {
 
 /** Skrij tipkovnico. blur: na telefonu polje izgubi fokus (kazalec izgine). */
 export function hideKeyboard({ blur = false } = {}) {
+  nehajSlediti?.();
   if (!S.open) return;
   S.open = false;
   clearTimers(); // držanje ⌫ / ← / → se ustavi
@@ -202,14 +203,114 @@ function emit() {
   window.dispatchEvent(new CustomEvent("evklid:tipkovnica", { detail: { open: S.open, field: S.field, layer: S.layer } }));
 }
 
+// Isti pogoj kot v tipkovnica.css (UX-106): tam tipkovnica stoji desno čez vso višino.
+const OB_STRANI = "(orientation: landscape) and (max-height: 500px) and (min-width: 600px)";
 // Vsebina se enkrat dvigne: polje mora biti vidno nad tipkovnico.
 function lift(field, first) {
   if (!S.open || !board) return;
   const h = board.offsetHeight;
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
-  const bottom = (window.visualViewport?.height || innerHeight) - h - 8;
+  const bottom = meja(h);
+  if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field);
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+}
+
+// Spodnji rob vidnega dela nad tipkovnico. Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti
+// pogoj), polja od spodaj ne prekrije. Pogoj iz CSS, ne iz lege plošče: ob odpiranju je plošča še sredi animacije.
+function meja(h = board.offsetHeight) {
+  const ob = matchMedia(OB_STRANI).matches;
+  return (window.visualViewport?.height || innerHeight) - (ob ? 0 : h) - 8;
+}
+
+// Besedilo naloge lahko zraste po odprtju tipkovnice (pisave ali KaTeX pridejo pozneje, počasna povezava): polje bi
+// zdrsnilo pod tipkovnico (pregled profila B 1. 12.: 4 od 10 pri pisavah z zamikom 1,5 s). Zato do 10 s ob vsaki
+// spremembi velikosti kartice vsebino po potrebi dvignemo (pogled pomaknemo le navzdol), dokler je tipkovnica odprta
+// za to polje. Sledenje se konča, ko učenec odda odgovor (»Preveri«: aplikacija tedaj pokaže povratno informacijo) ali
+// ob pomiku navzgor, ki ga ni naredilo sledenje (učenec z drsnikom ali tipkami, aplikacija), pregled #1243: po »Preveri«
+// je sledenje pogled vleklo nazaj do polja, povratna informacija je ostala pod tipkovnico.
+let nehajSlediti = null;
+// Kartica naloge: Vadnica, pole, tekmovanja (.card.task) in naloga preizkusa znanja v pilotu (.pn-quiz-task, UX-143:
+// na 360 × 740 je tipkovnica prekrila »Tega še ne znam«).
+const NALOGA = ".card.task, .pn-quiz-task";
+function slediNalogi(field) {
+  nehajSlediti?.();
+  const card = field.closest(NALOGA);
+  if (!card || typeof ResizeObserver !== "function") return;
+  const sc = drsnik(field);
+  const poz = () => (sc ? sc.scrollTop : scrollY);
+  let zadnja = poz();
+  const rocno = () => konec();
+  // Pomik navzgor, ki ga ni naredil pokaziNalogo (ta pogled le dviguje), je učenčev.
+  const pomik = (e) => {
+    if (e.target !== (sc || document)) return;
+    const p = poz();
+    if (p < zadnja - 1) return konec();
+    zadnja = p;
+  };
+  const ro = new ResizeObserver(() => {
+    if (!S.open || S.field !== field || !field.isConnected) return konec();
+    pokaziNalogo(field, field.getBoundingClientRect(), meja(), true);
+    zadnja = poz();
+  });
+  const cas = setTimeout(konec, 10000);
+  const form = field.form;
+  function konec() {
+    ro.disconnect();
+    clearTimeout(cas);
+    removeEventListener("wheel", rocno, true);
+    removeEventListener("touchmove", rocno, true);
+    removeEventListener("scroll", pomik, true);
+    form?.removeEventListener("submit", rocno, true);
+    if (nehajSlediti === konec) nehajSlediti = null;
+  }
+  addEventListener("wheel", rocno, { capture: true, passive: true });
+  addEventListener("touchmove", rocno, { capture: true, passive: true });
+  addEventListener("scroll", pomik, { capture: true, passive: true });
+  form?.addEventListener("submit", rocno, true);
+  ro.observe(card);
+  nehajSlediti = konec;
+}
+
+// Drsni pogled, v katerem je polje (npr. #view-auth na telefonu), ali null, če drsi okno.
+function drsnik(field) {
+  let sc = field.parentElement;
+  while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  return sc === document.body ? null : sc;
+}
+
+// Naloga (Vadnica, pole, tekmovanja): besedilo naloge mora ostati vidno nad tipkovnico (pilot 1. 12. 2026: na telefonu
+// je »center« polje dvignil na sredino, besedilo pa je zdrsnilo pod glavo; vidno je bilo le »… ulomek).«). Kartica, ki
+// gre cela med glavo in tipkovnico, je cela nad tipkovnico, tudi gumbi pod poljem (»Namig«, »Tega še ne znam«; pregled
+// profila B 1. 12.), z najmanjšim premikom. Rob okoli nje je 8 px ali manj, če gre ravno še na zaslon (pregled #1243:
+// kartica 440 px v prostoru 448 px je pustila gumb pod tipkovnico). Daljša kartica gre na vrh, če je polje tedaj nad
+// tipkovnico, tudi ko je polje že vidno (gumb pod njim gre tako na zaslon, pregled #1243); sicer je polje tik nad
+// tipkovnico in nad njim čim več besedila. samoNavzdol (slediNalogi): vsebino le dvignemo, pogleda nazaj navzgor ne
+// vlečemo. Vrne false, če polje ni v nalogi (klepet, orodja): tam ostane scrollIntoView,
+// le da ležeče (tipkovnica ob strani, OB_STRANI) polje, ki je že na zaslonu, ne premakne več.
+function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
+  const card = field.closest(NALOGA);
+  if (!card) return false;
+  const sc = drsnik(field);
+  // Zgornji rob vidnega dela: drsni pogled (pod glavo) ali, če drsi okno, pritrjena glava.
+  const glava = document.querySelector("body > .topbar");
+  const zgoraj = sc ? sc.getBoundingClientRect().top : glava && /fixed|sticky/.test(getComputedStyle(glava).position) ? glava.getBoundingClientRect().bottom : 0;
+  const k = card.getBoundingClientRect();
+  const tk = bottom + 8; // zgornji rob tipkovnice (ležeče spodnji rob zaslona)
+  const rob = Math.max(0, Math.min(8, (tk - zgoraj - k.height) / 2));
+  const vrh = k.top - zgoraj - rob; // premik, ki postavi kartico na vrh
+  let d;
+  if (k.height <= tk - zgoraj) d = Math.min(Math.max(0, k.bottom - tk + rob), vrh);
+  else {
+    const spodaj = r.bottom - bottom; // premik, ki postavi polje tik nad tipkovnico
+    d = Math.max(spodaj, vrh);
+  }
+  if (samoNavzdol) d = Math.max(0, d);
+  // Ob prvi postavitvi se pomakne vedno, tudi za 0: takojšen pomik ustavi gladki pomik aplikacije (nextPractice
+  // scrollIntoView »smooth«), ki bi sicer tekel naprej proti cilju, izračunanemu pred tipkovnico (pregled #1243:
+  // ležeče 844 × 390 je kartica ostala pod zaslonom, [878, 1184]).
+  if (Math.abs(d) >= 1 || !samoNavzdol) (sc || window).scrollBy({ top: Math.abs(d) >= 1 ? d : 0, behavior: "instant" });
+  return true;
 }
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne

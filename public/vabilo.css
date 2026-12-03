@@ -20,3 +20,5 @@ body { display: block; }
 .vab .small { font-size: 0.9rem; }
 /* Povezave (← Evklid, »Ustvari račun brez vabila«): dotik vsaj 44 px visok (docs/pregled.md §1, prehod 3). */
 .vab a:not(.btn-primary) { display: inline-flex; align-items: center; min-height: 44px; }
+/* Prijavljen račun (AUDIT-138): »Pridruži se pilotu« namesto »Ustvari račun«. */
+.vab-ok button.primary { margin-top: 16px; }

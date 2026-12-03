@@ -5,7 +5,7 @@ import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { modeParams } from "../server/claude.js";
 import { presolve, isClaim, givesVerdict } from "../server/live-check.js";
-import { stepVerdict, arithmeticErrors, verdictIgnored } from "../server/sodba-koraka.js";
+import { stepVerdict, arithmeticErrors, verdictIgnored, texBraces } from "../server/sodba-koraka.js";
 import { reviewVerdict } from "../server/live-check.js";
 
 const META = '\n<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=0>>';
@@ -356,4 +356,43 @@ test("sodba koraka AUDIT-092 (pregled 2): stransko vprašanje inštruktorja brez
   const t0 = performance.now();
   v("Reši enačbo $x^6 = -64$.", "Kaj narediš?", "x = 2" + " ".repeat(50000) + "a");
   assert.ok(performance.now() - t0 < 300);
+});
+
+test("AUDIT-113: prepisana naloga z ulomkom pred neznanko ni rezultat »x = 10«", () => {
+  const pre = presolve("Reši enačbo $\\frac{5}{2}x = 10$", { first: true });
+  assert.equal(stepVerdict("$\\frac{5}{2}x = 10$", { pre }), null);
+  assert.equal(stepVerdict("$\\frac{5}{2} x = 10$", { pre }), null);
+  assert.equal(stepVerdict("$(2+1)x = 10$", { pre }), null);
+  assert.equal(stepVerdict("$2 \\cdot x = 10$", { pre }), null);
+  // pravi rezultat se še vedno sodi
+  assert.equal(stepVerdict("$x = 4$", { pre }).wrong, false);
+  assert.equal(stepVerdict("$x = 10$", { pre }).wrong, true);
+  assert.equal(stepVerdict("Torej x = 10", { pre }).wrong, true);
+  // oznake seznama, \text{…} in oklepaji v besedilu niso koeficient (pregled)
+  const p2 = presolve("Reši enačbo $3x+2=11$", { first: true });
+  for (const u of ["a) x = 4", "1) x = 4", "$\\text{torej } x = 4$", "Na koncu (po deljenju) x = 4", "Preverim: 3·3+2 = 11 (drži)\nx = 4"]) assert.equal(stepVerdict(u, { pre: p2 })?.wrong, true, u);
+  assert.equal(stepVerdict("a) x = 3", { pre: p2 })?.wrong, false);
+  assert.equal(stepVerdict("$\\frac{5}{2} x = 10$", { pre }), null);
+  for (const u of ["$\\frac{5}{2}\\,x = 10$", "$\\frac{5}{2}~x = 10$", "$\\left(\\frac{5}{2}\\right) x = 10$", "$\\frac{5}{2}$ x = 10"]) assert.notEqual(stepVerdict(u, { pre })?.wrong, true, u);
+  const p3 = presolve("Reši enačbo $(2+1)x = 12$", { first: true });
+  for (const u of ["$(2+1) x = 12$", "$(2+1)\\,x = 12$"]) assert.notEqual(stepVerdict(u, { pre: p3 })?.wrong, true, u);
+  assert.equal(stepVerdict("(1) x = 4", { pre: p2 })?.wrong, true);
+});
+
+test("± pred TeX ukazom: brez sodbe (texToText izgubi ±; pregled AUDIT-114)", () => {
+  assert.equal(stepVerdict("$x=\\pm\\sqrt2$", { pre: presolve("Reši enačbo $x^2 = 2$", { first: true }) }), null);
+  assert.equal(stepVerdict("$x=\\pm\\sqrt{9}$", { pre: presolve("Reši enačbo $x^2 = 9$", { first: true }) }), null);
+  assert.equal(stepVerdict("$x=\\pm\\frac12$", { pre: presolve("Reši enačbo $2x = 1$", { first: true }) }), null);
+});
+
+test("AUDIT-114: \\frac12 v učenčevi vrstici je ½, ne 12", () => {
+  const pre = presolve("Reši enačbo $2x = 7$", { first: true });
+  assert.equal(stepVerdict("$x=4-\\frac12$", { pre }).wrong, false);
+  assert.equal(stepVerdict("$x=\\frac72$", { pre }).wrong, false);
+  const w = stepVerdict("$x=4-\\frac13$", { pre });
+  assert.equal(w.wrong, true);
+  assert.doesNotMatch(w.note, /4-13/);
+  // mešano število ostane brez sodbe (AUDIT-105)
+  assert.equal(stepVerdict("$x=2\\frac12$", { pre }), null);
+  assert.equal(texBraces("\\frac123 + \\sqrt2x + \\sqrt[3]{8} + \\dfrac{1}2"), "\\frac{1}{2}3 + \\sqrt{2}x + \\sqrt[3]{8} + \\dfrac{1}{2}");
 });

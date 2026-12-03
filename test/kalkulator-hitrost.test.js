@@ -23,7 +23,8 @@ test("Orodja: vsako orodje (Enote, Enačbe …) se zgradi enkrat in ob vrnitvi o
 
 test("Formule: list se ob vrnitvi ne izriše znova, kartice daleč od zaslona brskalnik preskoči", () => {
   const tools = src("graph/tools.js");
-  assert.match(tools, /if \(k === lastKey && book && \(cache\[book\] \|\| loading === book\)\) return;/, "reload ne gradi lista znova");
+  // prikazan list (ne le v predpomnilniku: iskanje po drugih listih ga lahko napolni brez izrisa; AUDIT-153)
+  assert.match(tools, /if \(k === lastKey && book && \(shown === book \|\| loading === book\)\) return;/, "reload ne gradi lista znova");
   const css = src("graph.css");
   assert.match(css, /\.fm-body \.fm-sec:nth-child\(n \+ 3\) \{ content-visibility: auto; contain-intrinsic-size: auto \d+px; \}/);
   // formul v neizrisanem delu ne merimo (merjenje bi ga postavilo takoj), prilagodimo jih, ko se izriše

@@ -202,7 +202,7 @@ export function presolve(text, { first = true, narrow = true } = {}) {
   const lines = list.map((p) => (p.type === "arith" ? `$${p.problemTex} = ${p.answer}$` : p.type === "derivative" ? `$${p.problemTex}$: $${p.answer}$` : `$${p.problemTex}$ → $${p.answer}$`));
   const note =
     `<${NOTE_TAG}>\nAn exact check computed the result of the task in the student's message: ${lines.join("; ")}.\n` +
-    "It is correct over the real numbers; if the task states a condition (a set of numbers, an interval, a sign, a quantity that must be positive), apply it. Use it only to check your own calculation. If you guide the student step by step (način A), do not reveal it before the student gets there, unless the student asked only for the result of this one task (Samo rezultat pri eni nalogi). " +
+    "It is correct over the real numbers; if the task states a condition (a set of numbers, an interval, a sign, a quantity that must be positive), apply it. Use it only to check your own calculation. If you guide the student step by step (način A), do not reveal it before the student gets there, unless the student asked only for the result of this one task (Samo rezultat pri eni nalogi) or it is a Preprosto vprašanje as your rules define it (not, e.g., when the student wants to solve it alone, for OŠ 1.–5. practising this kind of calculation, competition or multi-step tasks, lists of exercises, after two such calculations in a row or »moram oddati«); neither exception applies to a task the Evklid app gave (Vaja, učna pot, Vadnica, Priprava na test, pole). " +
     `Never mention a program, a check or this note.\n</${NOTE_TAG}>`;
   return { problems: list, note };
 }
@@ -1392,19 +1392,25 @@ export const givesVerdict = (answer) => {
 function claimValues(text, vars) {
   // »1 247«, »1\,247« je eno število (tisočice), ne 1 in 247
   // »1.234,5« (pika za tisočice, vejica za decimalke) je nedvoumen: 1234,5
-  const t = joinThousands(String(text).replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
+  // »\frac{5}{2} x«, »\frac{5}{2}\,x«, »\left(\frac{5}{2}\right) x«, »$\frac{5}{2}$ x«, »(2+1) x« (presledek za ulomkom ali
+  // številskim oklepajem) je še vedno koeficient: presledek odpade. »a) x = 4« in »(po deljenju) x = 4« ostaneta (pregled).
+  const COEF_GAP = /(\\[dt]?frac\{[^{}]*\}\{[^{}]*\}(?:\\right\))?\$?|\([\d\s+\-−*·/.,^]*\d[\d\s+\-−*·/.,^]*\)\$?)(?:\\[,;: ]|~|[ \t])+(?=[a-zA-Z](?![a-zA-Z]))/g;
+  const t = joinThousands(String(text).replace(COEF_GAP, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
     .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""))
     .replace(/\s*=\s*/g, "=");
   // Vrednost, ki ji sledi operator ali črka (»x = 6 - 3«, »x = 2x - 1«, »x = 12 : 4«), je vmesni korak, ne rezultat:
   // o njem sodi model. Pri večkratni navedbi iste neznanke šteje zadnja (»x = 6 … torej x = 3«).
   const byKey = new Map();
+  // Neznanka s koeficientom pred njo (»\frac{5}{2}x = 10«, »(a+1)x = 4«, »2 \cdot x = 6«) je prepisana enačba, ne
+  // rezultat »x = 10« (AUDIT-113): tik pred črko ni zaklepaja, ne števila ali zaklepaja z znakom za množenje.
+  // »a) x = 4«, »\text{torej } x = 4« in »(drži)\nx = 4« ostanejo rezultat (presledek, pregled).
   // »x = ±2«, »x = \pm 2«: obe vrednosti (AUDIT-092); sodi se, kot da bi učenec napisal obe.
-  for (const m of t.matchAll(/(?<![\p{L}\d])([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (!vars.includes(m[1])) continue;
     byKey.set(`${m[1]}${m[2] || ""}+`, { v: m[1], val: m[3], shown: `±${m[3]}` });
     byKey.set(`${m[1]}${m[2] || ""}-`, { v: m[1], val: `-${m[3]}`, shown: `±${m[3]}` });
   }
-  for (const m of t.matchAll(/(?<![\p{L}\d])([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (vars.includes(m[1])) byKey.set(m[1] + (m[2] || ""), { v: m[1], val: m[3].replace(/\s+/g, "") });
   }
   const out = [...byKey.values()];

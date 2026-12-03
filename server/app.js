@@ -20,6 +20,7 @@ import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImag
 import { pricingAdvice } from "./advice.js";
 import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
+import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
 import { mountLeagues } from "./leagues.js";
 import { mountClassShowcase } from "./vitrina.js";
@@ -36,7 +37,7 @@ import { mountSolePage, mountSchoolOrders } from "./sole.js";
 import { mountShortLinks, notFound } from "./ni-strani.js";
 import { logCasi, casiPovzetek } from "./casi-odgovora.js";
 import { hitriKorak } from "./hitri-korak.js";
-import { mountInviteApi, mountInvitePage } from "./vabila.js";
+import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./vabila.js";
 import { mountVidnost } from "./vidnost.js";
 import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./curriculum.js";
 import { uiLanguage } from "../public/i18n/languages.js";
@@ -73,11 +74,11 @@ import { mountReports, chatOff, messageCode, genericAnswer } from "./reports.js"
 import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
 import { openMessage } from "./db.js";
 import { verifyAnswer, codeCheck, VERIFY_MODELS, VERIFY_DAILY_USD } from "./verify.js";
-import { checkAnswerClaims, hasClaimBlock, noteClaimStats } from "./racun.js";
+import { checkAnswerClaims, hasClaimBlock, noteClaimStats, noteFixOutcome, mountRacunStatistika } from "./racun.js";
 import { continueCut, cutNote } from "./odrezan-odgovor.js";
 import { checkNoteFor } from "./opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
-import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "./live-check.js";
+import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { mountGraphs } from "./graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./games.js";
@@ -93,6 +94,7 @@ import { mountSchedule } from "./schedule-api.js";
 import { mountUstno } from "./ustno-api.js";
 import { mountScan } from "./scan.js";
 import { mountZapiski } from "./zapiski.js";
+import { mountZvezek, zvezekOdprt, ZVEZEK_POT } from "./zvezek.js";
 import { mountVajaIzLista } from "./vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
 import { appVersion, vendorVersion, liveStaticVersion } from "./razlicica.js";
@@ -271,6 +273,15 @@ export const PERMISSIONS_POLICY = [
   "browsing-topics=()",
   "xr-spatial-tracking=()",
 ].join(", ");
+// Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
+// (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
+// ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
+// kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
+export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
+// Polja poizvedbe z žetonom ali kodo iz povezave (/?reset=, /?verify=, /?gost=, ?koda=, ?token=, /?geslo=,
+// /placaj.html?t=, &session_id=): stran s takim poljem dobi Cache-Control: no-store, da je brskalnikov predpomnilnik HTTP
+// ne hrani pod polnim naslovom z žetonom. Isti seznam ima public/sw.js (test/zeton-no-store.test.js primerja oba).
+export const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
 
@@ -319,6 +330,27 @@ export function createApp(store, opts = {}) {
     // Samo oznaka: preverjanja računov (prijava 401, zaklep računa 403) veljajo tudi za take poti, nato 404
     // (server/accounts/index.js; brez računov vmesnik takoj za mountAccounts spodaj).
     if (/^\/api(\/|$)/i.test(pot) && (absolutna || !/^\/api(\/|$)/.test(pot) || /.\/$/.test(pot) || pot.includes("//"))) req.nekanonicnaApi = true;
+    next();
+  });
+  // Polja obrazcev računa (POLJA_OBRAZCA) v poizvedbi strani: 303 na isto pot brez poizvedbe, pred vsemi potmi.
+  app.use((req, res, next) => {
+    if ((req.method !== "GET" && req.method !== "HEAD") || /^\/api(\/|$)/i.test(req.path) || !Object.keys(req.query).some((k) => POLJA_OBRAZCA.test(k))) return next();
+    res.set("Cache-Control", "no-store");
+    // Relativni cilj »./<zadnji del poti>«: brskalnik ga razreši na isto pot brez poizvedbe, vedno na istem gostitelju
+    // (naslov, ki se začne z »./«, ne more postati »//gostitelj«). CodeQL (js/server-side-unvalidated-url-redirection)
+    // predpono »./« prepozna kot varno, absolutne poti »/…« iz zahteve pa ne.
+    res.redirect(303, `./${req.path.slice(req.path.lastIndexOf("/") + 1)}`);
+  });
+  // Polja z žetonom (POLJA_ZETONA) v poizvedbi strani: vsak odgovor (vstopna stran, /vabilo, /placaj.html, stran za
+  // prijavo server/gate.js, preusmeritve) dobi no-store, tudi če ga poznejša pot nastavi drugače (statične datoteke: no-cache).
+  app.use((req, res, next) => {
+    const q = req.originalUrl.indexOf("?");
+    if (q < 0 || /^\/api(\/|$)/i.test(req.path) || ![...new URLSearchParams(req.originalUrl.slice(q + 1)).keys()].some((k) => POLJA_ZETONA.test(k))) return next();
+    const setHeader = res.setHeader;
+    res.setHeader = function (name, value) {
+      return setHeader.call(this, name, String(name).toLowerCase() === "cache-control" ? "no-store" : value);
+    };
+    res.setHeader("Cache-Control", "no-store");
     next();
   });
   mountOldLinkRedirect(app, opts.homeCheck);
@@ -375,8 +407,11 @@ export function createApp(store, opts = {}) {
   });
   app.use(mobileClient); // mobilna aplikacija: seja v glavi namesto piškotka (server/mobile)
   app.use(blockStoreAppPurchases); // aplikacija iz trgovine: brez nakupa s kartico (server/mobile/trgovina.js)
-  mountInviteApi(app, { db: store.db }); // koda vabila v pilot (javno, pred prijavo; server/vabila.js; porabljene kode #751)
-  const accounts = mountAccounts(app, store, opts); // starševski računi in plačila (EVKLID_ACCOUNTS=1)
+  // Koda vabila v pilot (javno, pred prijavo; server/vabila.js; porabljene kode #751). Isti omejevalnik ugibanja velja
+  // tudi za kodo vabila v Računu (/api/account/promo, AUDIT-138).
+  const inviteLimiter = createInviteLimiter();
+  mountInviteApi(app, { db: store.db, limiter: inviteLimiter });
+  const accounts = mountAccounts(app, store, { ...opts, inviteLimiter }); // starševski računi in plačila (EVKLID_ACCOUNTS=1)
   // Polnoleten učenec (prompt »Starost«, pravila v stiski; j 1. 12. 2026): samo, ko je to iz datuma rojstva gotovo.
   const isAdult = (id) => (accounts?.ageOfStudent?.(id) ?? -1) >= ADULT_AGE;
   app.use((req, res, next) => (req.nekanonicnaApi ? res.status(404).json({ error: "Pot ne obstaja." }) : next())); // točka A1
@@ -409,12 +444,16 @@ export function createApp(store, opts = {}) {
     // skener, zapiski, urnik s fotografije, zapis s prstom, fotografija naloge v pilotu
     [/^\/api\/students\/[^/]+\/(scan\/read(?:-task)?|zapiski\/preberi|schedule\/photo|tasks\/[^/]+\/read|pilot\/scan)$/i, "10mb"],
     [/^\/api\/students\/[^/]+\/calc\/read$/i, "3mb"], // okno »Piši« kalkulatorja (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/namig$/i, "3mb"], // Namig v robu v Zvezku (slika izbora do 2 MB base64)
     [/^\/api\/students\/[^/]+\/schedule\/ics$/i, "4mb"], // vsebina datoteke .ics (do 3 MB)
     [/^\/api\/students\/[^/]+\/graphs(\/[^/]+)?$/i, "1mb"], // graf s sličico (MAX_DATA + MAX_THUMB)
     [/^\/api\/conversations\/[^/]+\/messages\/[^/]+\/report$/i, "1mb"], // prijava odgovora z izrisanim HTML (SHOWN_MAX)
     [/^\/api\/students\/[^/]+\/offline-sync$/i, "1mb"], // vrsta odgovorov brez povezave (odjemalec je ne omeji; ~125 B na odgovor)
   ].map(([pot, limit]) => [pot, express.json({ limit })]);
-  const jsonZa = (req) => (req.method === "POST" || req.method === "PUT" ? VELIKA_TELESA.find(([pot]) => pot.test(req.path))?.[1] : null) || smallJson;
+  // Stran Zvezka (server/zvezek.js, do 512 KB JSON): večja meja samo za račune, ki jim je Zvezek odprt.
+  const zvezekJson = express.json({ limit: "1mb" });
+  const jsonZa = (req) =>
+    (req.method === "POST" || req.method === "PUT" ? VELIKA_TELESA.find(([pot]) => pot.test(req.path))?.[1] || (req.method === "PUT" && ZVEZEK_POT.test(req.path) && zvezekOdprt(req.parent) ? zvezekJson : null) : null) || smallJson;
   app.use((req, res, next) => (!accounts ? bigJson : !req.parent ? smallJson : jsonZa(req))(req, res, next));
   // Neuspele klice API zapišemo v dnevnik, da je napako na telefonu mogoče poiskati.
   app.use("/api", (req, res, next) => {
@@ -1246,6 +1285,21 @@ export function createApp(store, opts = {}) {
     const modeBefore = isFirst ? null : conv.solving_mode || store.lastEvent(conv.id)?.mode || null;
     const modeNote = modeSwitchNote(modeBefore, solvingMode);
     if (modeNote) userContent.push({ type: "text", text: modeNote });
+    // Lestvica pomoči in zaporedno »ne razumem« (server/stopnja-namiga.js, F4): koda prešteje zatike in nerazumevanja
+    // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Privzeto izklopljeno (kartica j).
+    // Fotografija je nova naloga (lestvica se začne znova); zgodovina se prebere enkrat (spodaj zgodovina, D3).
+    let shranjena = null;
+    const preberiShranjeno = () => (shranjena ??= store.listMessages(conv.id));
+    let pomocNote = "";
+    if (opombePomociOn() && !isFirst && !image && text) {
+      try {
+        const nizjiRazredi = jeOs(student.settings) && /^[1-5]\.\s*razred/.test(String(student.settings.curriculum_level || ""));
+        pomocNote = opombaPomoci(preberiShranjeno().slice(-40).map((m) => ({ role: m.role, content: m.api_content })), { besedilo: text, nacin: solvingMode, resi: solveAsk, nizjiRazredi });
+      } catch (err) {
+        console.warn(`[evklid] opomba pomoči ni uspela: ${err?.name || "Error"}`);
+      }
+    }
+    if (pomocNote) userContent.push({ type: "text", text: pomocNote });
     // Tudi ob zamenjavi v A v istem sporočilu: opomba o prošnji gre zadnja in velja za to nalogo (pregled #879).
     if (solveAsk) userContent.push({ type: "text", text: solveRequestNote() });
     userContent.push({ type: "text", text: text || "(Pošiljam fotografijo naloge.)" });
@@ -1253,7 +1307,7 @@ export function createApp(store, opts = {}) {
     // skupaj s klici v teku; sicer cenejši način, brez prostora niti zanj pa 429 (strošek nikoli čez 25 % plačila).
     // Odgovori inštruktorja iz časa, ko je model ime še poznal: ime → oznaka (server/ime-oznaka.js).
     const meja = nameCutoff();
-    const zgodovina = maskHistory(store.listMessages(conv.id).map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
+    const zgodovina = maskHistory(preberiShranjeno().map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
     // Učenčev korak v načinu brez razmisleka (brezplačni paket SŠ in faks): sodbo naj izreče hitri model z več
     // razmisleka, kot v plačljivem paketu (LIMITS.stepThink, j 19. 11.). Meja porabe velja kot vedno: če rezerva za
     // razmislek ne gre pod mejo, spodaj odgovori cenejši način (FALLBACK_MODES).
@@ -1752,6 +1806,7 @@ export function createApp(store, opts = {}) {
           claimFailed = claimRes.failed.length > 0;
         }
         noteClaimStats(store.db, { hadBlock, res: claimRes });
+        const codeHard = !!issue; // trdna ugotovitev kode; spodaj jo lahko doda le še model za pregled (ne šteje kot koda)
         const risky = !!tekTopic || student.settings.track === "COMPETITION" || jeFaks(student.settings) || again;
         const stopnja = jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS";
         const school = !risky; // pregled SŠ/OŠ (vaja ali okvir v rešeni nalogi) ima svoj del dnevne meje
@@ -1798,6 +1853,7 @@ export function createApp(store, opts = {}) {
         const fixMode = fixModeFor(mode);
         const fixReserve = callMaxUsd(modeParams(fixMode).model, Buffer.byteLength(plain + (issue || ""), "utf8") + 3000, modeParams(fixMode).max_tokens);
         let fixTried = false; // model popravka je odgovoril (tudi z »OK«: napako je zavrnil)
+        let fixFailed = false; // klic popravka je padel (izjema ali prekinitev); samo za števec izidov spodaj
         if (issue && liveFixOn() && hold.take(fixReserve)) {
           phase(true);
           try {
@@ -1811,9 +1867,18 @@ export function createApp(store, opts = {}) {
               send("delta", { text: fix });
             }
           } catch (e) {
+            fixFailed = true;
             if (e?.usage) extraCost += usage.log(student.id, e.model || modeParams(fixMode).model, e.usage, "prekinjeno");
             if (!controller.signal.aborted) console.warn(`[evklid] popravek ni uspel: ${e?.message || e}`);
           }
+        }
+        // Števec izidov popravka (server/racun.js noteFixOutcome, docs/spremljanje.md): natanko en izid za ugotovitev
+        // kode, pri kateri strežnik popravek poskusi. Samo zapis števila: odgovora, opomb in porabe ne spremeni.
+        // Ugotovitev modela za pregled ni ugotovitev kode in se ne šteje. Izid po vrsti: odgovor modela (tudi če je učenec
+        // medtem prekinil), nato prekinitev, napaka klica, meja porabe.
+        const fixKind = usingSoft ? "blaga" : !codeHard ? null : noteable ? "trdna" : "trdna_brez_dejstva";
+        if (fixKind && liveFixOn()) {
+          noteFixOutcome(store.db, { stopnja, vrsta: fixKind, izid: fix ? "popravljeno" : fixTried ? "zavrnjeno_ok" : controller.signal.aborted ? "prekinjeno" : fixFailed ? "napaka_klica" : "brez_popravka_meja" });
         }
         // Popravka ni bilo (meja porabe ali napaka klica): pri trdni ugotovitvi kode konkretna opomba. »OK« modela pri
         // trdni ugotovitvi pomeni, da napake ni (kot main: brez opombe).
@@ -2082,7 +2147,8 @@ export function createApp(store, opts = {}) {
     res.json({ ...view, label: pathLabelFor(key, s.settings.school_system), defaultKey: pathKeyFor(s.settings), xp: progress.xpSummary(s.id), ...(danes ? { danes } : {}) });
   });
   // Kartica »Danes« na Učni poti za cilj matura (j, 20. 11. 2026, public/zacetna.js heroHtml): najprej ponavljanje, kar je
-  // na vrsti, nato najšibkejša tema mature med temami, ki jih je učenec že vadil (examReadiness.weakestTried). Dokler ni
+  // na vrsti, nato najšibkejša tema mature med temami, ki jih je učenec že vadil (examReadiness.weakestTried; id teme, ki
+  // jo je začel, osnovne na Učni poti ali izpitne, AUDIT-137: po prvi nalogi gumb ne odpre druge teme z istim imenom). Dokler ni
   // vadil nobene, tema, ki je na Učni poti na vrsti (view.next, ista kot Današnji trening in »Naslednja«), ne prva tema
   // kataloga (j, kartica 21. 11. 2026: »Topic from the learning path«).
   // Minute: 1,5 minute na nalogo (Današnji trening: 10 nalog ≈ 15 minut). odsoten: dni od zadnje naloge (0 = danes ali še nobene).
@@ -2368,7 +2434,8 @@ export function createApp(store, opts = {}) {
     if (!s) return;
     const sess = progress.getSession(String(req.body?.sessionId || ""));
     if (!sess || sess.student_id !== s.id || sess.kind !== "contest") return res.status(404).json({ error: "Tekmovanje ne obstaja." });
-    res.json({ contest: progress.finishContest(sess) });
+    // Natipkan, še neoddan odgovor trenutne naloge (taskId, answer) se zapiše pred koncem (AUDIT-136, public/vadnica.js).
+    res.json({ contest: progress.finishContestWithAnswer(sess, Number(req.body?.taskId), req.body?.answer) });
   });
 
   app.get("/api/students/:id/test-plan", (req, res) => {
@@ -2550,6 +2617,7 @@ export function createApp(store, opts = {}) {
   // Rast in vračanje (skrbnik): viri, prva naloga, vrnitev po 1 in 7 dneh; profili skrbnika se ne štejejo.
   const adminEmails = emailList(process.env.EVKLID_ADMIN_EMAILS); // isti razčlenjevalnik kot meja lastnika
   mountRast(app, store, { accounts: !!accounts, isLocalRequest, adminEmails });
+  mountRacunStatistika(app, store, { accounts: !!accounts, isLocalRequest, skipKv: SKIP_KV }); // števca preverjanja s kodo (izidi popravka, preskočeni pregledi)
   mountOdpiranje(app, store, { loadStudent, accounts: !!accounts, isLocalRequest, adminEmails }); // B2: odpiranje delov aplikacije (pilot)
   mountAnketa(app, store, { loadStudent, accounts: accounts || null, isLocalRequest, adminEmails }); // B3: anketa po 7 dneh (pilot)
   mountSchoolOrders(app, store, { accounts: !!accounts, isLocalRequest }); // naročila šol in predračun (skrbnik)
@@ -2569,6 +2637,8 @@ export function createApp(store, opts = {}) {
   mountScan(app, { loadStudent, usage, readFn: opts.scanReadFn, solveFn: opts.scanSolveFn, readTaskFn: opts.scanReadTaskFn, dailyBlock: (id) => accounts?.dailyBlock?.(id), chatOff });
   ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/ustno.js)
   // Uči se iz svojih zapiskov (korak 1): meja strani po paketu, vsak klic skozi trdo mejo AI.
+  // Zvezek (server/zvezek.js): samo računi s potrjenim e-naslovom v EVKLID_ZVEZEK_EMAILS, za ostale poti ne obstajajo.
+  mountZvezek(app, store, { loadStudent, usage, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}) });
   mountZapiski(app, store, { loadStudent, usage, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, readFn: opts.zapiskiReadFn, cardsFn: opts.zapiskiCardsFn });
   // Vaja iz testa ali domače naloge (faza 1): veščine nalog → naše naloge iz Vadnice; strani iz iste meje kot zapiski.
   mountVajaIzLista(app, store, { loadStudent, usage, progress, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, ...(opts.vajaPickFn ? { pickFn: opts.vajaPickFn } : {}) });

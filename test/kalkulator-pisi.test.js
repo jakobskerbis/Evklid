@@ -284,6 +284,8 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
       ["računalnik", { viewport: { width: 1440, height: 900 } }, null],
       ["telefon", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, "b", { open: true, mode: "r" }],
       ["iPad pokončno", { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }, "b", null],
+      // AUDIT-102: telefon ležeče (740 × 360) je nizek: okno ob strani v celi višini namesto tipk, vse na zaslonu
+      ["telefon ležeče", { viewport: { width: 740, height: 360 }, hasTouch: true, isMobile: true }, "r", { open: true, mode: "b" }],
     ]) {
       const cx = await browser.newContext(opt);
       const p = await cx.newPage();
@@ -299,6 +301,7 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
         const k = await p.evaluate(() => [document.querySelector(".sc-keys").getBoundingClientRect().toJSON(), document.querySelector(".sc-pisi").getBoundingClientRect().toJSON(), innerHeight]);
         // telefon: okno namesto tipk; tablica pokončno: tipke nad oknom, oboje na zaslonu
         if (name === "telefon") assert.equal(k[0].height, 0, where(name));
+        else if (name === "telefon ležeče") assert.ok(k[0].height === 0 && k[1].height >= k[2] - 1 && k[1].width >= 280 && k[1].bottom <= k[2] + 1, where(`${name}: ${JSON.stringify(k)}`));
         else assert.ok(k[0].height > 200 && k[0].bottom <= k[1].top + 1 && k[1].bottom <= k[2] + 1 && k[1].height >= 160, where(`${name}: ${JSON.stringify(k)}`));
       }
       await cx.close();

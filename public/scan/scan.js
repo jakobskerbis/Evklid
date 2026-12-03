@@ -1336,33 +1336,25 @@ function bindSolution(box) {
     $v()?.scrollIntoView({ block: "start" });
   });
   on('[data-act="retry-ai"]', () => solveAi());
-  on('[data-act="graph"]', () => D.openGraph(S.result.graph.exprs));
+  on('[data-act="graph"]', () => D.openGraph(grafMod ? grafMod.izraziZaKalkulator(S.result.graph, oznakaGrafa(S.result)) : S.result.graph.exprs));
 }
 
 // ---------- graf in številska premica ----------
 
 // oznaka: rešitev naloge na grafu (interval ali točke na osi x, kot na številski premici; solvecore oznakaGrafa)
+let grafMod = null; // public/scan/graf.js, naložen ob prvem grafu
 async function drawGraph(host, g, oznaka = null) {
   if (!host) return;
   try {
-    const [{ GraphView }, { buildModel, emptyState }] = await Promise.all([import("../graph/plot.js"), import("../graph/model.js")]);
+    grafMod = await import("./graf.js");
     if (!host.isConnected) return;
-    const state = emptyState();
-    state.items = g.exprs.map((text, i) => ({ id: `s${i}`, type: "expr", text, color: i }));
-    const model = buildModel(state);
     graphView?.destroy?.();
-    graphView = new GraphView(host, {
-      getState: () => state,
-      getModel: () => model,
+    graphView = grafMod.narisiGraf(host, g, oznaka, {
       label: (k) => t(`gc.poi.${k}`),
       fmt: (v) => String(Math.round(v * 1000) / 1000).replace(".", ","),
       axisFmt: (v, d) => v.toFixed(Math.max(0, d)).replace(".", ",").replace(/^-/, "−"),
-      oznaka,
     });
     graphView.canvas.setAttribute("aria-label", t("scan.graph"));
-    const v = graphView.fitBounds?.();
-    if (v) state.view = v;
-    graphView.draw();
   } catch {
     host.closest(".scan-graph")?.remove();
   }

@@ -1,0 +1,758 @@
+// Zvezek (1. različica, j 1. 12. 2026): samostojen del Evklida, beležnica s pisalom. Modul, besedila in slog se naložijo
+// šele ob odprtju (app.js lenModul), samo ko je Zvezek računu odprt (server/zvezek.js, /api/account/status zvezek).
+// Na napravi na dotik ali z znanim pisalom se piše; na računalniku je samo ogled.
+//   knjiznica.js  seznam zvezkov      stran.js   risalni pogon        oblike.js  ravne oblike, karo, ravnilo
+//   orodja.js     vrstica orodij      shramba.js strežnik in vrsta    poteza.js  zapis in obris poteze
+//   evklid.js     most do kalkulatorja: branje, račun, graf     laso.js    izbor z lasom
+//   prepis.js     okence izbora in plošča s popravljivim prepisom
+import { t as tg, currentLang } from "../i18n.js";
+import { locale } from "../i18n-osnova.js";
+import { izrisi } from "../mat/izris.js";
+import { naloziKnjiznice } from "../rich.js";
+import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
+import { icon } from "../icons.js";
+import { zavrzi } from "../odgovor.js";
+import SL from "./sl.js";
+import { izZapisa, STRAN_H } from "./poteza.js";
+import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
+import { ustvariOrodja } from "./orodja.js";
+import { ustvariShrambo } from "./shramba.js";
+import { prikaziKnjiznico, okence } from "./knjiznica.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
+import { KARO, CRTE } from "./oblike.js";
+import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
+
+let D = null; // { box, getStudent, back, toast, escapeHtml }
+let dicts = [SL];
+let loaded = null;
+let shramba = null;
+let shrambaZa = null;
+let urejevalnik = null; // { zapri }
+
+export function t(key, vars = {}) {
+  for (const d of dicts) if (d[key] !== undefined) return d[key].replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
+  return tg(key, vars);
+}
+// Graf v delu strani st (stolpec): v ožjem stolpcu (stranski računi) manjši, na celih kvadratkih.
+function velikostGrafa(st) {
+  const w = Math.min(GRAF_W, Math.floor((st.x1 - st.x0 - 24) / KARO) * KARO);
+  return { w, h: w < GRAF_W ? Math.round((w * GRAF_H) / GRAF_W / KARO) * KARO : GRAF_H };
+}
+
+// Prevod samo v živem jeziku vmesnika (prvi živi v verigi, npr. sr → hr, fr → en); slovenščina je v sl.js.
+function loadDicts() {
+  const code = uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c));
+  if (!code || code === "sl") return Promise.resolve();
+  return fetch(`/zvezek/i18n/${code}.json`)
+    .then((r) => (r.ok ? r.json() : (zavrzi(r), null)))
+    .then((d) => d && (dicts = [d, SL]))
+    .catch(() => {});
+}
+function loadCss() {
+  if (document.querySelector("link[data-zvezek]")) return Promise.resolve();
+  return new Promise((ok) => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "/zvezek/zvezek.css";
+    l.dataset.zvezek = "";
+    l.onload = l.onerror = () => ok();
+    document.head.appendChild(l);
+  });
+}
+const esc = (s) => D.escapeHtml(String(s ?? ""));
+// Piše se na napravi na dotik ali z znanim pisalom (evklid.pisalo); miška na računalniku samo gleda.
+export const lahkoPise = () => {
+  try {
+    return matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0 || pisaloZnano();
+  } catch {
+    return false;
+  }
+};
+const napakaBesedilo = (e) => (e?.code && SL[`zv.err.${e.code}`] ? t(`zv.err.${e.code}`) : e?.mreza ? t("off.noConnection") : t("zv.err.other"));
+
+export async function showZvezek(deps) {
+  D = deps;
+  await Promise.all([loadCss(), (loaded ||= loadDicts())]);
+  if (D.box()?.closest(".view")?.hidden) return; // med nalaganjem je učenec že odšel drugam
+  document.body.classList.add("zvezek-odprt");
+  const sid = D.getStudent()?.id;
+  if (!sid) return D.back();
+  if (shrambaZa !== sid) {
+    shramba?.zapri();
+    shramba = ustvariShrambo(sid, {
+      obStanju: (s, koda) => urejevalnik?.stanje(s, koda),
+      obSporu: async (...a) => (urejevalnik ? urejevalnik.spor(...a) : false),
+      obNapaki: (e) => D.toast(napakaBesedilo(e)),
+      obPolno: (...a) => urejevalnik?.polno(...a),
+    });
+    shrambaZa = sid;
+  }
+  await knjiznica();
+}
+export async function leaveZvezek() {
+  document.body.classList.remove("zvezek-odprt");
+  const u = urejevalnik;
+  urejevalnik = null;
+  await u?.zapri();
+}
+
+function ctx() {
+  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)) };
+}
+async function knjiznica() {
+  const u = urejevalnik;
+  urejevalnik = null;
+  await u?.zapri();
+  await prikaziKnjiznico(ctx());
+  D.box().querySelector("h1")?.focus({ preventScroll: true });
+}
+
+const predmetiIz = (v) => (Array.isArray(v?.predmeti) ? v.predmeti.map(predmetIzZapisa).filter(Boolean) : []);
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina) });
+// Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
+const vejica = () => {
+  try {
+    return (1.5).toLocaleString(locale() || "sl").includes(",");
+  } catch {
+    return true;
+  }
+};
+const izrisiTex = (tex) => izrisi(tex, { vejica: false });
+
+async function odpriZvezek(zid) {
+  const c = ctx();
+  const box = c.box;
+  box.innerHTML = `<p class="zv-nalaganje muted" role="status">${esc(t("zv.loading"))}</p>`;
+  let data;
+  try {
+    data = await shramba.odpri(zid);
+  } catch (e) {
+    c.napaka(e);
+    return knjiznica();
+  }
+  const strani = data.strani.map(stranIzStreznika);
+  // Strani, ki so ostale na napravi (zaprt zavihek ali brez povezave): ista različica = novejše od strežnika.
+  const lokalno = await shramba.naNapravi(zid);
+  const spori = [];
+  for (const st of strani) {
+    const l = lokalno[st.id];
+    if (!l) continue;
+    // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
+    if (l.razlicica === st.razlicica) {
+      st.poteze = l.vsebina.poteze.map(izZapisa);
+      st.predmeti = predmetiIz(l.vsebina);
+      st.izNaprave = true;
+    } else spori.push({ st, vsebina: l.vsebina });
+  }
+  const samoBranje = c.samoBranje;
+  box.innerHTML = `<div class="zv-urejevalnik">
+    <header class="zv-glava">
+      <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
+      <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
+      ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button><span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>`}
+      <span class="zv-zgodovina"></span>
+    </header>
+    <div class="zv-orodja"></div>
+    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : ""}
+    <div class="zv-platno" role="img" aria-label="${esc(data.zvezek.naslov)}"></div>
+    <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol>${
+      samoBranje
+        ? ""
+        : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
+    }</nav>
+  </div>`;
+  const koren = box.querySelector(".zv-urejevalnik");
+  const stanjeEl = koren.querySelector(".zv-stanje");
+  const zivoEl = koren.querySelector("[data-zv-zivo]");
+  let stanjeZdaj = { s: "saved", koda: null };
+  const slicice = koren.querySelector(".zv-slicice");
+  let pogon = null;
+  const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
+    t,
+    icon,
+    esc,
+    samoBranje,
+    obRazveljavi: () => pogon?.razveljavi(),
+    obPonovi: () => pogon?.ponovi(),
+    obRavnilo: () => pogon?.preklopiRavnilo() ?? false,
+    obOrodje: () => pogon?.pocistiIzbor(),
+    obEvklid: (da) => {
+      pogon?.pocistiIzbor();
+      return pogon?.skrijPredmete(da) ?? false;
+    },
+  });
+  const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
+  // Sličice strani (osvežijo se z zamikom po spremembi).
+  const izrisiSlicice = () => {
+    slicice.innerHTML = strani
+      .map((s, i) => `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(t("zv.page", { i: i + 1 }))}"><canvas aria-hidden="true"></canvas><span>${i + 1}</span></button></li>`)
+      .join("");
+    slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, strani[i]));
+    oznaciTekoco(pogon?.tekoca ?? 0);
+  };
+  const oznaciTekoco = (i) => {
+    slicice.querySelectorAll(".zv-slicica").forEach((b) => (Number(b.dataset.i) === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    slicice.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  };
+  const casovniki = new Map();
+  const osveziSlicico = (st) => {
+    clearTimeout(casovniki.get(st));
+    casovniki.set(
+      st,
+      setTimeout(() => {
+        const i = strani.indexOf(st);
+        const cv = slicice.querySelector(`[data-i="${i}"] canvas`);
+        if (cv) narisiSlicico(cv, st);
+      }, 500),
+    );
+  };
+  const platno = koren.querySelector(".zv-platno");
+  const comma = vejica();
+  // KaTeX za rezultate (rich.js); dokler se nalaga, predmet pokaže nadomestek in se izriše, ko je knjižnica tu.
+  const katex = naloziKnjiznice().catch(() => {});
+  const label = (k) => t(`gc.poi.${k}`);
+  // Dvojna rešitev v jeziku vmesnika (kot kalkulator, graph/sci.js multText).
+  const multText = (m) => (m === 2 ? t("sc.mult.2") : m === 3 ? t("sc.mult.3") : t("sc.mult.n", { n: m }));
+  // Element živega predmeta: izris je asinhron (modul kalkulatorja in KaTeX se naložita ob prvem predmetu).
+  function ustvariPredmet(p) {
+    const el = document.createElement("div");
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", p.vrsta === "korak" ? `${p.pred} → ${p.vnos}` : p.vnos);
+    if (p.vrsta === "korak") {
+      izrisiKorak(el, p, { t })
+        .then((s) => el.setAttribute("aria-label", `${p.pred} → ${p.vnos}: ${s ? t(`zv.step.${s}`) : t("zv.step.unknown")}`))
+        .catch(() => (el.dataset.ok = "0"));
+    } else if (p.vrsta === "namig") {
+      const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
+      izrisiNamig(el, p, { vrstica: predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0 });
+    } else if (p.vrsta === "tabela") {
+      el.style.width = `${p.w}px`;
+      el.style.height = `${p.h}px`;
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      spremenljivkeNa(st?.predmeti, p)
+        .then((vars) => izrisiTabelo(el, p, { q: Math.min(2, Math.max(1, devicePixelRatio || 1)), vars, mreza: st?.predloga === "karo" ? KARO : 0 }))
+        .catch(() => (el.dataset.ok = "0"));
+    } else if (p.vrsta === "graf") {
+      el.style.width = `${p.w}px`;
+      el.style.height = `${p.h}px`;
+      // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      const mreza = st?.predloga === "karo" ? KARO : 0;
+      // spremenljivke s strani nad grafom (a = 5)
+      const moznosti = (vars) => ({ label, q: Math.min(2, Math.max(1, devicePixelRatio || 1)), mreza, vars });
+      spremenljivkeNa(st?.predmeti, p)
+        .then(async (vars) => {
+          const r = await izrisiGraf(el, p, moznosti(vars));
+          tockeGrafov.set(p, r?.tocke || []);
+          // označene točke tudi za bralnik zaslona; data-tocke = ključi in mesta (za preizkus dotika)
+          const oznacene = (r?.tocke || []).filter((t) => p.oz?.includes(t.k)).map((t) => t.zapis);
+          if (oznacene.length) el.setAttribute("aria-label", `${p.vnos}: ${oznacene.join(" ")}`);
+          el.dataset.tocke = (r?.tocke || []).map((t) => `${t.k}:${Math.round(t.px)},${Math.round(t.py)}`).join(" ");
+          // med vlečenjem: isto okno (osi ne skačejo) in ostrina 1, da je sproti tudi na iPadu; točke se premaknejo
+          // (teme ostane teme), dotik zadene, kar je zdaj narisano
+          if (r?.parametri && !samoBranje)
+            dodajDrsnike(el, p, r.parametri, async (par) => {
+              const q = await izrisiGraf(el, { ...p, par }, { ...moznosti(vars), q: 1, okno: r.okno });
+              tockeGrafov.set(p, q?.tocke || []);
+            });
+        })
+        .catch(() => (el.dataset.ok = "0"));
+    } else {
+      // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      const mreza = st?.predloga === "karo" ? KARO : 0;
+      Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
+        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars }))
+        .catch(() => (el.dataset.ok = "0"));
+    }
+    return el;
+  }
+  const podpisi = new WeakMap(); // stran → podpis prirejanj (spremenljivke na strani)
+  const tockeGrafov = new WeakMap(); // graf → posebne točke na njem ({ k, px, py } v točkah okvirja), za dotik
+  // Točke na grafu (ideja 7, j 3. 12. 2026): dotik ničle, presečišča ali teme jo označi s koordinatami, ponoven dotik
+  // oznako odstrani (en korak zgodovine). Vrne true, ko je dotik zadel točko (pika se ne nariše).
+  function dotikGrafa(i, p, x, y, r) {
+    if (samoBranje) return false;
+    let naj = null;
+    let d = r;
+    for (const t of tockeGrafov.get(p) || []) {
+      const e = Math.hypot(t.px - x, t.py - y);
+      if (e <= d) (d = e), (naj = t);
+    }
+    if (!naj) return false;
+    const oz = p.oz?.includes(naj.k) ? p.oz.filter((k) => k !== naj.k) : [...(p.oz || []), naj.k].slice(-MAX_OZNAK);
+    const { oz: _, ...brez } = p;
+    pogon.zamenjajPredmet(p, { ...brez, id: noviId(), ...(oz.length ? { oz } : {}) });
+    return true;
+  }
+  // Drsnik na grafu (ideja 6, j 3. 12. 2026): y = a·x² ima pod grafom drsnik za a; graf se riše sproti, spuščen
+  // drsnik zapiše novo vrednost (en korak zgodovine). Korak 1/10000, prikaz na 2 decimalki (j 12. 11.).
+  function dodajDrsnike(el, p, parametri, narisi) {
+    const par = { ...parametri };
+    const zapis = (v) => v.toFixed(2).replace(".", p.c !== 0 ? "," : ".").replace("-", "−");
+    const box = document.createElement("div");
+    box.className = "zv-drsniki";
+    box.innerHTML = Object.entries(par)
+      .map(([l, v]) => {
+        const meja = Math.max(10, Math.ceil(Math.abs(v) * 2));
+        return `<label class="zv-drsnik"><span data-ime="${esc(l)}">${esc(l)} = ${zapis(v)}</span><input type="range" data-par="${esc(l)}" min="${-meja}" max="${meja}" step="0.0001" value="${v}" aria-label="${esc(t("zv.slider", { ime: l }))}"></label>`;
+      })
+      .join("");
+    // dotik drsnika ne začne poteze na strani; dlan ob pisalu (iPad) pa drsnika ne premakne: gre na stran, kjer jo
+    // pogon zavrne kot dlan
+    const dlan = (e) => (e.type === "touchstart" || e.pointerType === "touch") && pogon.peroNedavno();
+    let kazalec = false; // drsnik vleče kazalec (pisalo, prst, miška): vrednost se zapiše takoj ob spustu
+    for (const d of ["pointerdown", "touchstart"])
+      box.addEventListener(
+        d,
+        (e) => {
+          if (dlan(e)) return e.preventDefault();
+          if (d === "pointerdown") kazalec = true;
+          e.stopPropagation();
+        },
+        { passive: false },
+      );
+    let risem = false;
+    let znova = false;
+    const narisiSproti = async () => {
+      if (risem) return void (znova = true);
+      risem = true;
+      try {
+        await narisi({ ...par });
+      } catch {}
+      risem = false;
+      if (znova) (znova = false), narisiSproti();
+    };
+    box.addEventListener("input", (e) => {
+      const l = e.target.dataset.par;
+      if (!l) return;
+      par[l] = Number(e.target.value);
+      box.querySelector(`[data-ime="${CSS.escape(l)}"]`).textContent = `${l} = ${zapis(par[l])}`;
+      narisiSproti();
+    });
+    // vrednost se zapiše (en korak zgodovine) ob spustu; s puščicami na tipkovnici, ko drsnik miruje (ne vsak pritisk)
+    let zapisi = 0;
+    const zapisi_ = () => {
+      clearTimeout(zapisi);
+      if (!el.isConnected) return;
+      const cist = Object.fromEntries(Object.entries(par).map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
+      if (Object.entries(cist).every(([l, v]) => p.par?.[l] === v)) return;
+      pogon.zamenjajPredmet(p, { ...p, id: noviId(), par: cist });
+    };
+    box.addEventListener("change", () => {
+      clearTimeout(zapisi);
+      if (kazalec) return (kazalec = false), zapisi_();
+      zapisi = setTimeout(zapisi_, 600);
+    });
+    box.addEventListener("focusout", () => zapisi && zapisi_());
+    // drsnik mora biti dosegljiv bralniku zaslona (role="img" bi ga skril); slika ima svoj opis
+    el.setAttribute("role", "group");
+    el.querySelector(":scope > canvas")?.setAttribute("role", "img");
+    el.querySelector(":scope > canvas")?.setAttribute("aria-label", el.getAttribute("aria-label") || p.vnos);
+    el.classList.add("zv-z-drsniki");
+    el.append(box);
+  }
+  let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)
+  const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
+  pogon = ustvariPogon(platno, {
+    strani,
+    samoBranje,
+    ustvariPredmet,
+    obIzbor: (iz) => okenceIzbora?.postavi(iz ? pogon.naZaslonu(iz.i, iz.okvir) : null),
+    obKamera: () => {
+      const iz = pogon?.izbor;
+      if (iz) okenceIzbora?.postavi(pogon.naZaslonu(iz.i, iz.okvir));
+    },
+    obPredmet: (i, p) => urediPredmet(p),
+    obDotikGrafa: dotikGrafa,
+    nastavitve: () => orodja.nastavitve(),
+    obSpremembi: (st) => {
+      // spremenjeno prirejanje (a = 5): računi in grafi strani se izračunajo znova
+      const podpis = podpisPrirejanj(st.predmeti);
+      if ((podpisi.get(st) ?? "[]") !== podpis) pogon?.osveziPredmete(strani.indexOf(st));
+      podpisi.set(st, podpis);
+      steviloPotez();
+      osveziSlicico(st);
+      if (!samoBranje) shramba.shraniKasneje(zid, st);
+    },
+    obStrani: oznaciTekoco,
+    obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
+    obDvojniDotik: () => orodja.preklopiRadirko(),
+    obPokaziPredmete: () => orodja.pokaziEvklida(),
+  });
+  for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
+  if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen) });
+  izrisiSlicice();
+  steviloPotez();
+
+  // Laso → »Izračunaj« ali »Nariši graf«: slika izbora gre na branje, plošča pokaže popravljiv prepis; potrjen prepis
+  // postane živ predmet ob zapisu (rezultat desno ali pod njim, graf pod njim).
+  async function izberi(namen) {
+    const iz = pogon.izbor;
+    pogon.pocistiIzbor();
+    if (!namen || !iz || !plosca) return;
+    const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
+    if (!zmoreIzbor(iz.poteze).length) return;
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    const sid = D.getStudent()?.id;
+    if (!sid) return;
+    const beri = (image) =>
+      preberi(sid, image, { comma }).then(
+        (r) => (currentLang() === "sl" || r.text ? r : { ...r, message: t("zv.readFail") }),
+        (e) => {
+          throw new Error(e?.mreza ? t("off.noConnection") : currentLang() === "sl" && e?.message ? e.message : t("zv.readFail"));
+        },
+      );
+    if (namen === "korak") return preveriKorak(iz, stran, beri);
+    if (namen === "namig") return dajNamig(iz, stran, sid);
+    const image = slikaIzbora(iz.poteze);
+    if (!image) return;
+    const berem = beri(image);
+    // spremenljivke na mestu, kamor pride zapis (desno od izbora, v njegovi vrstici)
+    const vars = await spremenljivkeNa(stran.predmeti, { x: iz.okvir.x1 + 12, y: (iz.okvir.y0 + iz.okvir.y1) / 2, v: visinaPisave(iz.okvir.h) }).catch(() => ({}));
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars });
+    const i = strani.indexOf(stran);
+    if (!dejanje || !vnos || i < 0) return;
+    const ok = iz.okvir;
+    const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
+    const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
+    if (dejanje === "tabela") {
+      const tab = await novaTabela(ok, stran, st, { vnos, rad, vars });
+      if (tab) pogon.dodajPredmet(i, { vrsta: "tabela", ...osnova, ...tab });
+      else D.toast(t("zv.table.none"));
+    } else if (dejanje === "graf") {
+      // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
+      const { w, h } = velikostGrafa(st);
+      const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
+      // parametri grafa (y = a·x²): drsnik na grafu, začetna vrednost iz predogleda
+      pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m, ...(izracun?.parametri ? { par: izracun.parametri } : {}) });
+    } else {
+      // velikost po višini ene vrstice učenčevega zapisa (sistem v dveh vrsticah ne da dvojne velikosti)
+      const hv = visinaVrstice(iz.poteze) || ok.h;
+      const v0 = visinaPisave(hv);
+      let v = v0;
+      const prostor = st.x1 - st.x0 - 24;
+      // karo: vsak znak v svoj kvadratek (evklid.js celiceIzTex), širina je natančna. Visok n kvadratkov kot
+      // učenčeva vrstica: znaki enako visoki kot učenčevi (vrstica do 1,25 kvadratka en, do 2,1 dva, sicer trije;
+      // števke so pri n = 1, 2, 3 visoke ≈ 0,85, 1,3, 2,2 kvadratka). Dolg rezultat se prelomi v vrstice stolpca
+      // (izrisiRacun); manjši je le, ko že en del (x₁ = …) ne gre v stolpec.
+      const celice = stran.predloga === "karo" && izracun?.rez ? celiceIzTex(izracun.rez) : null;
+      let sirina = 0;
+      if (celice) {
+        let n = hv < 1.25 * KARO ? 1 : hv < 2.1 * KARO ? 2 : 3;
+        // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo
+        if (n === 3 && imaUlomek(celice)) n = 2;
+        const del = (n) => najdaljsiDel(celice, mereCelic(n).ozko) * mereCelic(n).cw;
+        while (n > 1 && del(n) > prostor) n--;
+        if (del(n) <= prostor) {
+          v = n * 0.8 * KARO;
+          const cela = sirinaCelic(celice, mereCelic(n).ozko) * mereCelic(n).cw;
+          // desno od zapisa, ko gre tja vsaj najdaljši del (preostanek se prelomi v vrstice pod njim)
+          // na celih kvadratkih in en kvadratek manj, da rezultatNaCrto ne zamakne rezultata v zapis
+          const desno = Math.floor((st.x1 - 24 - ok.x1) / KARO) * KARO - KARO;
+          sirina = cela <= desno ? cela : del(n) <= desno ? desno : Math.min(prostor, cela);
+        }
+      }
+      if (!sirina) {
+        // v vrstici predloge kot učenčev zapis (karo: cele kvadratke, črte: na črti); velikost pisave določi predloga
+        const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+        // širina rezultata pred izrisom ni znana: ocena iz zapisa rezultata (pozneje se ne premakne, da ne skače);
+        // pisava roke je 1,32-krat večja (zvezek.css): ≈ 0,66 velikosti na znak
+        const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
+        sirina = Math.min(prostor, fs * 0.66 * Math.max(3, znakov));
+      }
+      const m = mestoRezultata(ok, sirina, { W: st.x1, x0: st.x0, vrstica: hv });
+      // črta kara iz učenčevega zapisa (v0); nižji kvadratki za dolg rezultat spremenijo le velikost
+      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
+      const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+      if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });
+    }
+    orodja.nastaviOrodje("pero");
+  }
+  // Tabela vrednosti (ideja 8, j 3. 12. 2026): pod zapisom, na kvadratkih, v delu strani zapisa; x iz okna, ki bi ga
+  // izbral graf (lepi koraki okoli ničel in temena), y izračuna kalkulator. Vrne { x, y, w, h, xs, s0 } ali null.
+  async function novaTabela(ok, stran, st, { vnos, rad, vars, c = comma ? 1 : 0 }) {
+    const vr = await tabelaVrednosti(vnos, { comma: c !== 0, rad, vars }).catch(() => null);
+    if (!vr) return null;
+    const m = await mereTabeleNaStrani(vr, { predloga: stran.predloga, sirina: st.x1 - st.x0 - 24, c });
+    const mesto = grafNaKaro(mestoGrafa(ok, { w: m.w, h: m.h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
+    return { ...mesto, xs: m.xs, s0: m.s0 };
+  }
+  // »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): izbor sta dve ali več vrstic; vse se preberejo, učenec
+  // jih lahko popravi, Evklid zapiše kljukico ali križec desno od vsake vrstice, ki je zanesljivo presojen korak iz
+  // prejšnje (evklid.js presodiKorak; brez sodbe ostane vrstica brez oznake).
+  async function preveriKorak(iz, stran, beri) {
+    const vrstice = vrsticeIzbora(iz.poteze.filter((s) => s.o === "pero"));
+    if (vrstice.length < 2) return D.toast(t("zv.step.twoLines"));
+    if (vrstice.length > MAX_VRSTIC_IZPELJAVE) return D.toast(t("zv.step.tooMany"));
+    const slike = vrstice.map((v) => slikaIzbora(v));
+    if (slike.some((s) => !s)) return;
+    const { dejanje, vrstice: besedila, rad, sodbe } = await plosca.odpriKorak({ berem: slike.map(beri) });
+    const i = strani.indexOf(stran);
+    if (dejanje !== "korak" || i < 0) return;
+    const novi = [];
+    let izpuscene = 0;
+    let poln = false;
+    for (let k = 1; k < vrstice.length; k++) {
+      const sodba = sodbe?.[k - 1];
+      if (!sodba || !besedila[k - 1] || !besedila[k]) continue;
+      if (stran.predmeti.length + novi.length >= MAX_PREDMETOV) {
+        poln = true;
+        continue;
+      }
+      const m = mestoOcene(okvirIzbora(vrstice[k]), stran, sodba, { zadnja: k === vrstice.length - 1 });
+      if (!m) {
+        izpuscene++;
+        continue;
+      }
+      novi.push({ vrsta: "korak", id: noviId(), vnos: besedila[k], pred: besedila[k - 1], c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}), ...m });
+    }
+    pogon.dodajPredmete(i, novi);
+    if (poln) D.toast(t("zv.err.predmeti"));
+    else if (izpuscene) D.toast(t("zv.step.noRoom"));
+    orodja.nastaviOrodje("pero");
+  }
+  // »Namig v robu« (ideja 3, kartica j »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig (strežnik,
+  // Haiku), Evklid ga z zeleno pripiše desno od zapisa (rob) ali pod njim. Ni rešitev, le smer naslednjega koraka.
+  async function dajNamig(iz, stran, sid) {
+    const image = slikaIzbora(iz.poteze.filter((s) => s.o === "pero"));
+    if (!image) return;
+    D.toast(t("zv.hint.wait"));
+    let r;
+    try {
+      // jezik, v katerem vmesnik res teče (sr → hr, fr → en), kot nizi Zvezka
+      r = await zahtevajNamig(sid, image, { jezik: uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl" });
+    } catch (e) {
+      return D.toast(e?.mreza ? t("off.noConnection") : e?.code === "prevec" ? t("zv.hint.tooMany") : currentLang() === "sl" && e?.message ? e.message : t("zv.hint.off"));
+    }
+    if (!r.namig) return D.toast(t(r.code === "mock" ? "zv.hint.off" : "zv.hint.none"));
+    const i = strani.indexOf(stran);
+    if (i < 0 || stran.predmeti.length >= MAX_PREDMETOV) return;
+    pogon.dodajPredmet(i, { vrsta: "namig", id: noviId(), vnos: r.namig, c: comma ? 1 : 0, ...mestoNamiga(iz.okvir, stran, r.namig) });
+  }
+  // Kam gre namig: desno od zapisa, ko je tam vsaj 160 točk prostora (učiteljev rob), sicer pod zapisom (ali nad njim);
+  // v vrsticah predloge, v delu strani, kjer je zapis.
+  function mestoNamiga(ok, stran, besedilo) {
+    const st = stolpec(ok, stran.predloga);
+    const korak = stran.predloga === "karo" ? KARO : stran.predloga === "crte" ? CRTE : 0;
+    const v = stran.predloga === "karo" ? Math.round(KARO * 0.9) : stran.predloga === "crte" ? Math.round(0.7 * CRTE) : 18;
+    const lh = korak || Math.round(v * 1.25);
+    const naMrezo = (x) => (stran.predloga === "karo" ? Math.ceil(x / KARO) * KARO : x);
+    const xd = naMrezo(ok.x1 + 12);
+    const desno = st.x1 - 12 - xd;
+    // pisava roke ≈ 0,5 velikosti na znak
+    const visina = (w) => Math.ceil((besedilo.length * 0.5 * v) / Math.max(40, w - v)) * lh + 4;
+    let x, y, w;
+    if (desno >= 160) {
+      w = Math.min(desno, 300);
+      x = xd;
+      y = ok.y0;
+    } else {
+      w = Math.min(st.x1 - st.x0 - 24, 340);
+      ({ x, y } = mestoGrafa(ok, { w, h: visina(w), W: st.x1, x0: st.x0 }));
+      x = Math.max(naMrezo(x), naMrezo(st.x0 + 12));
+    }
+    // vrh na črti predloge, ves namig na strani
+    if (korak) y = Math.round(y / korak) * korak;
+    // ves namig na strani; ob dnu strani vrh na zadnji črti predloge, ki še gre
+    const dno = STRAN_H - visina(w);
+    if (y > dno) y = korak ? Math.floor(dno / korak) * korak : dno;
+    y = Math.max(0, y);
+    return { x, y, v, w };
+  }
+  // Kam gre ocena koraka: desno od vrstice (ok) v njenem delu strani, kot rezultat računa; pod vrstico samo pri zadnji
+  // vrstici (pod vmesno je naslednja vrstica izpeljave). Vmesna vrstica brez prostora desno: null (ocena se ne zapiše,
+  // da ne pokrije zapisa).
+  function mestoOcene(ok, stran, sodba, { zadnja = true } = {}) {
+    const st = stolpec(ok, stran.predloga);
+    // širina: znak (1,4 em) in morebitna opomba (0,85 em), pisava roke ≈ 0,66 velikosti na znak (zvezek.css);
+    // znak ne zavija, zato manjša pisava, ko ne gre v prostor
+    const opomba = sodba === "dodatne" || sodba === "izgubljene" ? t(`zv.step.mark.${sodba}`) : "";
+    const sirinaPri = (fs) => fs * (1.4 * 0.7 + (opomba ? 0.85 * 0.66 * (opomba.length + 1) : 0));
+    // vmesna vrstica: le prostor desno od nje (od prve navpične črte kara za njo)
+    const xDesno = stran.predloga === "karo" ? Math.ceil((ok.x1 + 12) / KARO) * KARO : ok.x1 + 12;
+    const prostor = zadnja ? st.x1 - st.x0 - 24 : st.x1 - 12 - xDesno;
+    let v = visinaPisave(ok.h);
+    let fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+    while (sirinaPri(fs) > prostor && v > 14) {
+      v = Math.max(14, Math.min(v - 0.8 * KARO, (v * prostor) / Math.max(1, sirinaPri(fs))));
+      fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
+    }
+    // črte imajo eno velikost pisave: če ocena še vedno ne gre v prostor, manjša pisava na isti osnovnici
+    const fs2 = sirinaPri(fs) > prostor ? Math.floor((fs * prostor) / sirinaPri(fs)) : fs;
+    if (fs2 < 12) return null;
+    const sirina = sirinaPri(fs2);
+    let mesto;
+    if (zadnja) {
+      const opt = { W: st.x1, x0: st.x0, vrstica: ok.h };
+      mesto = mestoRezultata(ok, sirina, opt);
+      // desno od vrstice samo, ko gre tja tudi poravnano na kvadratek (sicer bi se zamaknil v zapis): drugače pod njo
+      if (mesto.x > ok.x1 && xDesno + sirina > st.x1 - 12) mesto = mestoRezultata({ ...ok, x1: st.x1 }, sirina, opt);
+    } else mesto = { x: xDesno, y: (ok.y0 + ok.y1) / 2 };
+    const m = rezultatNaCrto({ x: mesto.x, y: mesto.y, v }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
+    if (fs2 !== m.v && fs2 < m.v) Object.assign(m, { y: m.y + 0.32 * (m.v - fs2), v: fs2 });
+    return m;
+  }
+  // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
+  async function urediPredmet(p) {
+    if (!plosca || p.vrsta === "namig") return; // namig se zbriše z radirko (Razveljavi ga vrne)
+    if (p.vrsta === "korak") {
+      const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
+      if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
+      if (dejanje !== "korak" || (prej === p.pred && potem === p.vnos && rad === (p.k === 1))) return;
+      const { k, ...brez } = p;
+      return pogon.zamenjajPredmet(p, { ...brez, ...(rad ? { k: 1 } : {}), id: noviId(), pred: prej, vnos: potem });
+    }
+    // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
+    const vars = await spremenljivkeNa(strani.find((st) => st.predmeti?.includes(p))?.predmeti, p).catch(() => ({}));
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
+    // parametri grafa: nov zapis ima svoje (ista črka obdrži vrednost drsnika)
+    const parZa = (stari) => {
+      const nov = (dejanje === "graf" || dejanje === "tabela") && izracun?.parametri ? Object.fromEntries(Object.entries(izracun.parametri).map(([l, v]) => [l, Number.isFinite(stari?.[l]) ? stari[l] : v])) : null;
+      return nov ? { par: nov } : {};
+    };
+    if (!dejanje) return;
+    if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
+    if (!vnos) return;
+    const kot = rad ? { k: 1 } : {};
+    // Račun ↔ graf ↔ tabela na istem mestu zapisa.
+    const ok = p.vrsta === "graf" || p.vrsta === "tabela" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
+    const stran = strani.find((st) => st.predmeti?.includes(p));
+    if (dejanje === "tabela") {
+      if (p.vrsta === "tabela" && vnos === p.vnos && rad === (p.k === 1)) return;
+      // nov zapis: nove vrednosti x in mere (ista črka obdrži vrednost drsnika)
+      const tab = stran && (await novaTabela(ok, stran, stolpec(ok, stran.predloga), { vnos, rad, vars, c: p.c }));
+      if (tab) pogon.zamenjajPredmet(p, { vrsta: "tabela", id: noviId(), vnos, c: p.c, ...kot, ...tab });
+      else D.toast(t("zv.table.none"));
+      return;
+    }
+    if (dejanje === p.vrsta) {
+      if (vnos !== p.vnos || rad !== (p.k === 1)) {
+        // označene točke (oz) veljajo za staro krivuljo: nov zapis jih nima
+        const { k, par, oz, ...brez } = p;
+        pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos, ...parZa(par) });
+      }
+      return;
+    }
+    const osnova = { id: noviId(), vnos, c: p.c, ...kot };
+    const predloga = stran?.predloga;
+    // ostane v svojem delu strani (delitev strani), kot ob novem zapisu (izberi)
+    const st = stolpec(ok, predloga);
+    if (dejanje === "graf") {
+      const { w, h } = velikostGrafa(st);
+      pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), predloga, { W: st.x1, x0: st.x0 }), ...parZa(null) });
+    } else pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, x0: st.x0 }) });
+  }
+
+  // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
+  async function novaStranZa(i, poteze = [], predmeti = []) {
+    const za = strani[i];
+    const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga: za?.predloga });
+    const st = { ...stranIzStreznika(stran), poteze, predmeti };
+    pogon.dodajStran(st, i + 1);
+    izrisiSlicice();
+    steviloPotez();
+    if (poteze.length || predmeti.length) await shramba.shraniZdaj(zid, st);
+    return st;
+  }
+  koren.addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    try {
+      if (b.hasAttribute("data-zv-nazaj")) return await knjiznica();
+      if (b.hasAttribute("data-zv-stanje")) {
+        const { s: st, koda } = stanjeZdaj;
+        if (st !== "error" && st !== "offline") return;
+        const zakaj = st === "offline" ? t("zv.why.offline") : koda === "taken" ? t("zv.why.taken") : [koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "", t("zv.why.error")].filter(Boolean).join(" ");
+        if (await okence(`<h2>${esc(t(st === "offline" ? "zv.offline" : "zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.retry"), preklici: t("zv.close") })) shramba.poskusiZnova();
+        return;
+      }
+      if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
+      if (b.hasAttribute("data-zv-nova")) {
+        await novaStranZa(pogon.tekoca);
+        return pogon.pojdiNaStran(pogon.tekoca + 1);
+      }
+      if (b.hasAttribute("data-zv-brisi-stran")) {
+        const i = pogon.tekoca;
+        if (strani.length <= 1) return D.toast(t("zv.err.zvezek_zadnja"));
+        if (!(await okence(`<p>${esc(t("zv.deletePageAsk", { i: i + 1 }))}</p>`, { t, esc, potrdi: t("zv.delete"), nevarno: true }))) return;
+        await shramba.izbrisiStran(zid, strani[i].id);
+        pogon.odstraniStran(i);
+        izrisiSlicice();
+        steviloPotez();
+      }
+    } catch (err) {
+      c.napaka(err);
+    }
+  });
+  // Tipkovnica (računalnik, tablica s tipkovnico): Ctrl/⌘+Z, Ctrl/⌘+Shift+Z ali Ctrl+Y.
+  const tipke = (e) => {
+    if (samoBranje || !(e.ctrlKey || e.metaKey) || e.target.closest?.("input, textarea, dialog")) return;
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey) (e.preventDefault(), pogon.razveljavi());
+    else if ((k === "z" && e.shiftKey) || k === "y") (e.preventDefault(), pogon.ponovi());
+  };
+  document.addEventListener("keydown", tipke);
+  const odhod = () => shramba.izprazni();
+  const ponujeno = new WeakSet();
+  addEventListener("pagehide", odhod);
+
+  urejevalnik = {
+    // Stanje v glavi: ikona (na telefonu samo ikona) in kratko besedilo; ob »Ni shranjeno« in »Na napravi« dotik pove
+    // razlog in ponudi »Poskusi znova«.
+    stanje(s, koda) {
+      if (!stanjeEl) return;
+      stanjeZdaj = { s, koda };
+      const besedilo = t(s === "error" ? "zv.notSaved" : s === "offline" ? "zv.offline" : s === "saving" ? "zv.saving" : "zv.saved");
+      stanjeEl.dataset.stanje = s;
+      stanjeEl.querySelector(".zv-stanje-ikona").innerHTML = icon(s === "error" ? "info" : s === "offline" ? "wifi-off" : s === "saving" ? "refresh-cw" : "circle-check");
+      stanjeEl.querySelector(".zv-stanje-txt").textContent = besedilo;
+      stanjeEl.setAttribute("aria-label", besedilo);
+      if (zivoEl.textContent !== besedilo) zivoEl.textContent = besedilo;
+    },
+    // Strežnik ima novejšo različico strani: njegova ostane, učenčeva postane nova stran za njo (obe kopiji).
+    // Kopija na napravi se pozabi šele, ko je nova stran ustvarjena in njena vsebina zapisana (strežnik ali naprava).
+    async spor(z, st, vsebina) {
+      if (z !== zid) return false;
+      const i = strani.indexOf(st);
+      if (i < 0) return false;
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina));
+      await shramba.pozabiNaNapravi(zid, st.id);
+      const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
+      if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
+      izrisiSlicice();
+      steviloPotez();
+      D.toast(t("zv.conflict"));
+      return true;
+    },
+    // Stran je polna (meja strežnika): ponudi novo stran (enkrat na stran, dokler je zvezek odprt).
+    async polno(z, st) {
+      if (z !== zid || ponujeno.has(st) || strani.indexOf(st) < 0) return;
+      ponujeno.add(st);
+      if (!(await okence(`<p>${esc(t("zv.err.zvezek_stran_velika"))}</p>`, { t, esc, potrdi: t("zv.addPage") }))) return;
+      try {
+        await novaStranZa(strani.indexOf(st));
+        pogon.pojdiNaStran(strani.indexOf(st) + 1);
+      } catch (e) {
+        c.napaka(e);
+      }
+    },
+    async zapri() {
+      plosca?.zapri();
+      okenceIzbora?.unici();
+      document.removeEventListener("keydown", tipke);
+      removeEventListener("pagehide", odhod);
+      pogon.unici();
+      orodja.unici();
+      await shramba.izprazni();
+      shramba.pozabiOdprte();
+    },
+  };
+  urejevalnik.stanje("saved");
+  // Neshranjeno z naprave gre zdaj na strežnik; spori postanejo nove strani.
+  for (const st of strani) if (st.izNaprave) shramba.shraniKasneje(zid, st);
+  for (const { st, vsebina } of spori) await urejevalnik.spor(zid, st, vsebina).catch(() => {});
+  koren.querySelector(".zv-naslov").focus({ preventScroll: true });
+}

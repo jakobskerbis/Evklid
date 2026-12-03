@@ -506,7 +506,7 @@ function plan(text0, env0, g) {
       else note = { key: r.complex?.length ? "sc.noReal" : "gc.fromSci.noSol" };
     } else {
       kind = "inequality";
-      // senčenje: neenačba sama (v grafu le x, zato navpični pasovi); »x < 3« le s senčenjem
+      // neenačba sama: v grafu le x, zato obarvan del grafa na intervalih rešitve (plot.js drawXSolution); »x < 3« le s senčenjem
       items.push({ type: "expr", text: T(selfContained(line, ast, [v], v)) });
       const ends = (r.intervals || []).flatMap((i) => [i.lo, i.hi]).filter(fin);
       for (const x of ends) points.push([x, tfns[0](x)].map((z) => (fin(z) ? z : 0)));

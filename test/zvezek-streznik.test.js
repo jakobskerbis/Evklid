@@ -1,0 +1,292 @@
+// Zvezek, strežnik (server/zvezek.js): vrata po e-naslovu (EVKLID_ZVEZEK_EMAILS; drugim poti ne obstajajo = 404),
+// zvezki in strani, različica strani (409), meje (strani, velikost strani, skupaj), šifrirano v bazi, tuj račun ne
+// vidi ničesar, izbris profila in izvoz računa zajameta obe tabeli.
+import test from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import { openDb } from "../server/db.js";
+import { createApp } from "../server/app.js";
+import { zvezekOdprt, cistaVsebina } from "../server/zvezek.js";
+
+const YEAR = new Date().getFullYear();
+const quiet = { error() {}, warn() {}, info() {}, log() {} };
+const A = "jaz@primer.si";
+const B = "drugi@primer.si";
+const C = "zunanji@primer.si";
+
+async function withServer(env, fn, opts = {}) {
+  const prej = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
+  const nastavi = (e) => {
+    for (const [k, v] of Object.entries(e)) if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  };
+  nastavi(env);
+  const store = openDb(":memory:");
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, ...opts });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const client = () => {
+    const jar = {};
+    return async (path, o = {}) => {
+      const res = await fetch(base + path, { method: o.method || "GET", redirect: "manual", headers: { "Content-Type": "application/json", cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ") }, body: o.body ? JSON.stringify(o.body) : o.raw });
+      for (const c of res.headers.getSetCookie()) {
+        const [kv] = c.split(";");
+        jar[kv.slice(0, kv.indexOf("="))] = kv.slice(kv.indexOf("=") + 1);
+      }
+      const type = res.headers.get("content-type") || "";
+      return { status: res.status, body: type.includes("json") ? await res.json() : await res.text() };
+    };
+  };
+  const signup = async (email) => {
+    const c = client();
+    const r = await c("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, birth_date: "1985-04-12" } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    const u = new URL(r.body.dev_verify_url);
+    await c(u.pathname + u.search);
+    const s = await c("/api/students", { method: "POST", body: { name: "Ana", birth_year: YEAR - 17, consent: true } });
+    assert.equal(s.status, 201, JSON.stringify(s.body));
+    return { c, sid: s.body.id };
+  };
+  try {
+    await fn({ signup, store, base });
+  } finally {
+    server.close();
+    store.db.close();
+    nastavi(prej);
+  }
+}
+
+const poteza = (x = 40, y = 40, o = {}) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2], ...o });
+const stran = (poteze) => ({ v: 1, poteze, predmeti: [] });
+
+test("zvezekOdprt: samo potrjen e-naslov s seznama; prazen seznam = izklopljeno za vse", () => {
+  const p = { email: "Jaz@Primer.si", email_verified_at: "2026-12-01" };
+  assert.equal(zvezekOdprt(p, {}), false);
+  assert.equal(zvezekOdprt(p, { EVKLID_ZVEZEK_EMAILS: "" }), false);
+  assert.equal(zvezekOdprt(p, { EVKLID_ZVEZEK_EMAILS: "drugi@primer.si; jaz@primer.si" }), true);
+  assert.equal(zvezekOdprt({ ...p, email_verified_at: null }, { EVKLID_ZVEZEK_EMAILS: A }), false, "nepotrjen");
+  assert.equal(zvezekOdprt({ ...p, is_guest: 1 }, { EVKLID_ZVEZEK_EMAILS: A }), false, "gost");
+  assert.equal(zvezekOdprt(null, { EVKLID_ZVEZEK_EMAILS: A }), false);
+});
+
+test("cistaVsebina: oblika potez, barve, prazni predmeti, meja velikosti", () => {
+  assert.ok(cistaVsebina(stran([poteza()])).json);
+  assert.ok(cistaVsebina(stran([{ ...poteza(), o: "oznacevalec", b: "rumena", d: 1 }])).json);
+  assert.ok(cistaVsebina(stran([{ ...poteza(), r: 1 }])).json.includes('"r":1'));
+  for (const slab of [null, {}, { v: 2, poteze: [] }, stran([{ ...poteza(), b: "rumena" }]), stran([{ ...poteza(), o: "oznacevalec" }]), stran([{ ...poteza(), d: 2 }]), stran([{ ...poteza(), t: [1, 2] }]), stran([{ ...poteza(), t: [1.5, 2, 3] }]), stran([{ ...poteza(), t: [0, 0, 300] }]), { ...stran([]), predmeti: [{ vrsta: "graf" }] }])
+    assert.ok(cistaVsebina(slab).napaka, JSON.stringify(slab));
+  // Zelena je pridržana za dodatke Evklida; pritisk in koordinate se preverijo kot vsota razlik (pregled PR #1280).
+  assert.ok(cistaVsebina(stran([{ ...poteza(), b: "zelena" }])).napaka, "zelena");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [40, 40, 90, 4, 4, 20] }])).napaka, "pritisk nad 100");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [40, 40, 10, 4, 4, -20] }])).napaka, "pritisk pod 0");
+  assert.ok(cistaVsebina(stran([{ ...poteza(), t: [3000, 40, 10, 3000, 0, 0, 3000, 0, 0] }])).napaka, "točka daleč zunaj strani");
+  // Odvečna polja poteze ne pridejo v bazo.
+  assert.ok(!cistaVsebina(stran([{ ...poteza(), skrito: "x" }])).json.includes("skrito"));
+  assert.equal(cistaVsebina(stran([poteza()])).json.length < 200, true);
+  assert.equal(cistaVsebina(stran(Array.from({ length: 50 }, () => poteza())), { stranB: 500 }).koda, "zvezek_stran_velika");
+});
+
+test("vrata izklopljena (ni seznama): poti ne obstajajo, status pove false, račun drugače nespremenjen", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: undefined }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const neznana = await c(`/api/students/${sid}/ni-take-poti`);
+    for (const [m, p] of [["GET", ""], ["POST", ""], ["GET", "/1"], ["PUT", "/1/strani/1"], ["DELETE", "/1"]]) {
+      const r = await c(`/api/students/${sid}/zvezek${p}`, { method: m, body: m === "GET" ? undefined : { naslov: "x" } });
+      assert.equal(r.status, 404, `${m} ${p}`);
+      assert.equal(r.status, neznana.status);
+      assert.deepEqual(r.body, neznana.body, "odgovor kot neznana pot");
+    }
+    const st = (await c("/api/account/status")).body;
+    assert.equal(st.zvezek, false);
+  });
+});
+
+test("vrata: naslov s seznama dela, drug račun in nepotrjen naslov dobita 404", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: `${A}, ${B}` }, async ({ signup, store }) => {
+    const a = await signup(A);
+    const c = await signup(C);
+    // Naslov s seznama, ki ni (več) potrjen: Zvezka ni (profil je nastal, ko je bil naslov še potrjen).
+    const nepotrjen = await signup(B);
+    store.db.prepare("UPDATE parents SET email_verified_at = NULL WHERE email = ?").run(B);
+    assert.equal((await a.c("/api/account/status")).body.zvezek, true);
+    assert.equal((await c.c("/api/account/status")).body.zvezek, false);
+    assert.equal((await nepotrjen.c("/api/account/status")).body.zvezek, false);
+    assert.equal((await a.c(`/api/students/${a.sid}/zvezek`)).status, 200);
+    assert.equal((await c.c(`/api/students/${c.sid}/zvezek`)).status, 404);
+    assert.equal((await c.c(`/api/students/${c.sid}/zvezek`, { method: "POST", body: { naslov: "x" } })).status, 404);
+    assert.equal((await nepotrjen.c(`/api/students/${nepotrjen.sid}/zvezek`)).status, 404);
+  });
+});
+
+test("zvezki in strani: ustvari, preimenuj, piši, različica, nova stran za izbrano, izbriši", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "   " } })).status, 400);
+    const z = (await c(pot, { method: "POST", body: { naslov: "Matematika", predloga: "crte" } })).body.zvezek;
+    assert.equal(z.naslov, "Matematika");
+    assert.equal(z.predloga, "crte");
+    assert.equal(z.strani, 1);
+    let polno = (await c(`${pot}/${z.id}`)).body;
+    assert.equal(polno.strani.length, 1);
+    const s1 = polno.strani[0];
+    assert.deepEqual(s1.vsebina, stran([]));
+    assert.equal(s1.razlicica, 1);
+    // Zapis, nato zapis na staro različico: 409 in strežnik pove svojo.
+    const w = await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } });
+    assert.equal(w.status, 200, JSON.stringify(w.body));
+    assert.equal(w.body.razlicica, 2);
+    const star = await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([]), razlicica: 1 } });
+    assert.equal(star.status, 409);
+    assert.equal(star.body.razlicica, 2);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: "x" }, razlicica: 2 } })).status, 400);
+    // Nova stran na koncu in nova stran za prvo (vrine se vmes).
+    const s3 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    const s2 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: { za: s1.id, predloga: "karo" } })).body.stran;
+    polno = (await c(`${pot}/${z.id}`)).body;
+    assert.deepEqual(polno.strani.map((s) => s.id), [s1.id, s2.id, s3.id]);
+    assert.deepEqual(polno.strani.map((s) => s.predloga), ["crte", "karo", "crte"]);
+    assert.equal(polno.strani[0].vsebina.poteze.length, 1);
+    // Preimenuj, seznam, izbriši stran in zvezek.
+    assert.equal((await c(`${pot}/${z.id}`, { method: "PATCH", body: { naslov: "Fizika" } })).body.zvezek.naslov, "Fizika");
+    const seznam = (await c(pot)).body;
+    assert.deepEqual(seznam.zvezki.map((x) => [x.naslov, x.strani]), [["Fizika", 3]]);
+    assert.equal(seznam.meje.strani.used, 3);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s2.id}`, { method: "DELETE" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s3.id}`, { method: "DELETE" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "DELETE" })).status, 400, "zadnja stran ostane");
+    assert.equal((await c(`${pot}/${z.id}`, { method: "DELETE" })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}`)).status, 404);
+    assert.equal((await c(pot)).body.meje.strani.used, 0, "strani izbrisanega zvezka so izbrisane");
+    // Neveljaven vnos: 400, ne 500 (pregled PR #1280 točka 3).
+    const z9 = (await c(pot, { method: "POST", body: { naslov: "Vnos" } })).body.zvezek;
+    const s9 = (await c(`${pot}/${z9.id}`)).body.strani[0];
+    for (const naslov of [{ toString: 1 }, ["a", "b"], 5, null])
+      assert.equal((await c(pot, { method: "POST", body: { naslov } })).status, 400, JSON.stringify(naslov));
+    assert.equal((await c(`${pot}/${z9.id}`, { method: "PATCH", body: { naslov: { toString: 1 } } })).status, 400);
+    for (const za of [{ toString: 1 }, [s9.id], "1x", -1, 1.5])
+      assert.equal((await c(`${pot}/${z9.id}/strani`, { method: "POST", body: { za } })).status, 400, JSON.stringify(za));
+    assert.equal((await c(`${pot}/${z9.id}/strani`, { method: "POST", body: { za: String(s9.id) } })).status, 201, "za kot niz števk");
+    // Neveljavni id-ji: 404, ne 500.
+    assert.equal((await c(`${pot}/abc`)).status, 404);
+    assert.equal((await c(`${pot}/1/strani/xyz`, { method: "PUT", body: {} })).status, 404);
+  });
+});
+
+test("meje: strani na profil, velikost strani, skupna velikost; telo strani do 1 MB", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_ZVEZEK_STRANI: "3", EVKLID_ZVEZEK_SKUPAJ_B: "300000" }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "A" } })).body.zvezek;
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).status, 201);
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).status, 201);
+    const cez = await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
+    assert.equal(cez.status, 400);
+    assert.equal(cez.body.code, "zvezek_strani");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "B" } })).body.code, "zvezek_strani");
+    const strani = (await c(`${pot}/${z.id}`)).body.strani;
+    // ~200 KB vsebine gre skozi razčlenjevalnik (privzeta meja je 100 kB) in v bazo.
+    const velika = stran(Array.from({ length: 60 }, (_, i) => ({ ...poteza(), t: [i * 4, 40, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : (k / 3) % 2 < 1 ? 7 : -7))] })));
+    assert.ok(JSON.stringify(velika).length > 150_000);
+    const w1 = await c(`${pot}/${z.id}/strani/${strani[0].id}`, { method: "PUT", body: { vsebina: velika, razlicica: 1 } });
+    assert.equal(w1.status, 200, JSON.stringify(w1.body).slice(0, 200));
+    // Druga taka stran preseže skupno mejo 300 000.
+    const w2 = await c(`${pot}/${z.id}/strani/${strani[1].id}`, { method: "PUT", body: { vsebina: velika, razlicica: 1 } });
+    assert.equal(w2.status, 413);
+    assert.equal(w2.body.code, "zvezek_poln");
+    // Ena stran nad 512 000 znaki: zvezek_stran_velika; telo nad 1 MB: razčlenjevalnik (413).
+    const prevelika = stran(Array.from({ length: 220 }, () => ({ ...poteza(), t: [4, 4, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : (k / 3) % 2 < 1 ? 7 : -7))] })));
+    const w3 = await c(`${pot}/${z.id}/strani/${strani[1].id}`, { method: "PUT", body: { vsebina: prevelika, razlicica: 1 } });
+    assert.equal(w3.status, 413);
+    assert.equal(w3.body.code, "zvezek_stran_velika");
+    const w4 = await c(`${pot}/${z.id}/strani/${strani[1].id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], x: "a".repeat(1_200_000) }, razlicica: 1 } });
+    assert.equal(w4.status, 413);
+  });
+});
+
+test("šifrirano v bazi, tuj račun ne vidi, izbris profila in izvoz zajameta zvezke", async () => {
+  const prej = process.env.EVKLID_DATA_KEY;
+  process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
+  try {
+    await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}` }, async ({ signup, store }) => {
+      const a = await signup(A);
+      const b = await signup(B);
+      const pot = `/api/students/${a.sid}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Skrivni zvezek" } })).body.zvezek;
+      const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+      assert.equal((await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: stran([poteza(11, 22)]), razlicica: 1 } })).status, 200);
+      const db = store.db;
+      const vrstica = db.prepare("SELECT naslov FROM zvezki WHERE id = ?").get(z.id);
+      assert.match(vrstica.naslov, /^enc1:/);
+      const st = db.prepare("SELECT vsebina FROM zvezek_strani WHERE id = ?").get(s.id);
+      assert.match(st.vsebina, /^enc1:/);
+      assert.ok(!st.vsebina.includes("poteze"));
+      assert.equal((await a.c(`${pot}/${z.id}`)).body.strani[0].vsebina.poteze[0].t[0], 44);
+
+      // Drug račun (tudi s Zvezkom): ne po poti tujega profila ne po svoji poti s tujim id zvezka.
+      assert.notEqual((await b.c(pot)).status, 200);
+      assert.notEqual((await b.c(`${pot}/${z.id}`)).status, 200);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/${z.id}`)).status, 404);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: stran([]), razlicica: 2 } })).status, 404);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/${z.id}`, { method: "DELETE" })).status, 404);
+      assert.deepEqual((await b.c(`/api/students/${b.sid}/zvezek`)).body.zvezki, []);
+
+      // Izvoz računa: odšifrirano pod other.zvezki in other.zvezek_strani.
+      const exp = await a.c("/api/account/export", { method: "POST", body: { password: "geslo1234" } });
+      assert.equal(exp.status, 200, JSON.stringify(exp.body).slice(0, 200));
+      assert.equal(exp.body.other.zvezki[0].naslov, "Skrivni zvezek");
+      assert.match(exp.body.other.zvezek_strani[0].vsebina, /"poteze"/);
+
+      // Izbris profila: nič ne ostane (ON DELETE CASCADE), drug račun ostane.
+      const z2 = (await b.c(`/api/students/${b.sid}/zvezek`, { method: "POST", body: { naslov: "B" } })).body.zvezek;
+      assert.ok(z2.id);
+      const del = await a.c(`/api/students/${a.sid}`, { method: "DELETE", body: { password: "geslo1234" } });
+      assert.equal(del.status, 200, JSON.stringify(del.body));
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezki WHERE student_id = ?").get(a.sid).n, 0);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE student_id = ?").get(a.sid).n, 0);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezki").get().n, 1);
+    });
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
+    else process.env.EVKLID_DATA_KEY = prej;
+  }
+});
+
+test("namig v robu: Haiku skozi mejo porabe, omejitev na minuto, le odprt Zvezek", async () => {
+  const klici = [];
+  const zvezekNamigFn = async ({ imageBase64, mediaType, jezik }) => {
+    klici.push({ dolzina: imageBase64.length, mediaType, jezik });
+    return klici.length === 2 ? { text: null, usage: null, model: "ponaredek" } : { text: "Na obeh straneh odštej 3.", usage: { input_tokens: 1500, output_tokens: 30 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek/namig`;
+      const slika = "data:image/png;base64,iVBORw0KGgo=";
+      assert.equal((await a.c(pot, { method: "POST", body: { image: "ni slika" } })).status, 400);
+      // prava slika izbora (do 1000 točk) je večja od splošne meje 100 KB
+      let r = await a.c(pot, { method: "POST", body: { image: `data:image/png;base64,${"A".repeat(400_000)}`, jezik: "en" } });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      klici.length = 0;
+      store.db.prepare("DELETE FROM usage").run();
+      r = await a.c(pot, { method: "POST", body: { image: slika, jezik: "de" } });
+      assert.equal(r.status, 200);
+      assert.deepEqual(r.body, { namig: "Na obeh straneh odštej 3." });
+      assert.equal(klici[0].jezik, "de");
+      const poraba = store.db.prepare("SELECT kind, model FROM usage WHERE kind = 'zvezek-namig'").all();
+      assert.equal(poraba.length, 1, "strošek namiga je zapisan");
+      r = await a.c(pot, { method: "POST", body: { image: slika, jezik: "<x>" } });
+      assert.deepEqual(r.body, { namig: null, code: "neberljivo" });
+      assert.equal(klici[1].jezik, "sl", "neznan jezik → slovenščina");
+      for (let k = 0; k < 3; k++) assert.equal((await a.c(pot, { method: "POST", body: { image: slika } })).status, 200);
+      r = await a.c(pot, { method: "POST", body: { image: slika } });
+      assert.equal(r.status, 429);
+      assert.equal(r.body.code, "prevec");
+      // račun brez Zvezka: pot ne obstaja
+      const b = await signup(B);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/namig`, { method: "POST", body: { image: slika } })).status, 404);
+    },
+    { zvezekNamigFn },
+  );
+});

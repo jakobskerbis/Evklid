@@ -221,7 +221,7 @@ const LISTF = {
   length: (l) => l.length,
   count: (l) => l.length,
 };
-const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr" };
+const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr", ceiling: "ceil" }; // ceiling: zapis SymPy (AUDIT-133)
 const INVERSE = { sin: "arcsin", cos: "arccos", tan: "arctan", cot: "arccot", sinh: "arsinh", cosh: "arcosh", tanh: "artanh" };
 
 /** Funkcija ene same vrednosti (sin, ln, √ …; tudi sopomenke)? Pri njej vejica med števkami ne more ločiti argumentov. */
@@ -810,6 +810,9 @@ export function parse(src, { funcs = new Set() } = {}) {
           next();
           base = is("(") || is("{") ? bracketed() : primary();
           // symbols.js: log_(2)() – prazen oklepaj za argument
+        } else if (f === "log" && is("num") && !peek().sp && (peek().v === 2 || peek().v === 10) && is("(", undefined, 1) && !peek(1).sp) {
+          // log10(100) in log2(8) kot v programskih jezikih: osnova, ne 10·100 (AUDIT-149)
+          base = { k: "num", v: next().v };
         }
         if (is("op", "^")) {
           next();

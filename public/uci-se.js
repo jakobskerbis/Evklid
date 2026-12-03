@@ -1,6 +1,7 @@
 // Uči se (j, 4. 11. 2026): en gumb v zgornji in spodnji vrstici, v njem trije zavihki Učbenik | Laboratorij | 3D svet.
 // Vsebina zavihkov so obstoječi pogledi: #view-textbook (textbook.js), #view-lab (laboratorij.js) in #view-3d
-// (drevo vej z ikonami, isto kot zbirka /3d iz 3d/drevo.js, spodaj). Gumb odpre zadnji uporabljeni zavihek (shranjen na napravi). Stare poti
+// (drevo vej z ikonami, isto kot zbirka /3d iz 3d/drevo.js, spodaj). Gumb odpre zadnji uporabljeni zavihek (shranjen na napravi;
+// med zamrznitvijo Laboratorija in 3D sveta Učbenik, UCI_ODPRI_UCBENIK spodaj). Stare poti
 // (showView("textbook"), ?pogled=lab, ukaz inštruktorju »odpri laboratorij«) izberejo pravi zavihek v app.js.
 // Atlas ali model iz 3D sveta se odpre čez cel zaslon: stran /3d v okvirju (isti izvor), Nazaj ali Esc ga zapreta.
 import { t } from "./i18n-osnova.js";
@@ -11,6 +12,11 @@ import { cuvaj3d } from "./3d/vgrajeno.js";
 
 export const UCI_TABS = ["textbook", "lab", "3d"];
 const KEY = "evklid.uciZavihek";
+// Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026: med pilotom z odraslimi maturanti samo popravki napak). Dokler
+// je tako, se »Uči se« vedno odpre na Učbeniku, ne na zadnjem zavihku, da član ne pristane na zamrznjenem delu; zavihka
+// in povezave do poskusov in 3D sveta ostanejo. Ko j Laboratorij in 3D svet odmrzne, nastavi na false (zadnji zavihek
+// je na napravi še vedno shranjen).
+export const UCI_ODPRI_UCBENIK = true;
 
 let D = null; // { escapeHtml, getStudent, showTextbook, showLab, stopReading, askTutor, onOverlay(open) }
 let tab = read();
@@ -21,6 +27,7 @@ let from3d = null; // { id, open }: lekcija iz 3D modela (»Lekcija«): tipka Na
 let fromLab = null; // id lekcije, ki jo je odprla tema v poskusu (»Odpri temo v učbeniku«): tipka Nazaj iz nje vrne v poskus
 
 function read() {
+  if (UCI_ODPRI_UCBENIK) return "textbook";
   try {
     const v = localStorage.getItem(KEY);
     return UCI_TABS.includes(v) ? v : "textbook";
@@ -43,6 +50,11 @@ const tr = (k, fallback) => {
 
 /** Zavihek, ki ga »Uči se« pokaže (zadnji uporabljeni). */
 export const uciTab = () => tab;
+
+/** Gumb »Uči se« v zgornji ali spodnji vrstici iz drugega pogleda (app.js): med zamrznitvijo izbere Učbenik. */
+export function odpriUci() {
+  if (UCI_ODPRI_UCBENIK) setUciTab("textbook");
+}
 
 /** Izbere zavihek (brez izrisa vsebine): oznaka v preklopniku, vidni del, zapis na napravi. */
 export function setUciTab(name) {

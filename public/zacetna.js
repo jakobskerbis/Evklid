@@ -235,6 +235,17 @@ export function xpCardHtml(t, { p, done, scan, games, goalDate = "" }) {
     <div class="xp-stats">${xpStatsHtml(t, p.xp)}</div>`;
 }
 
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, app.js pilotCard) za člana pilota, dokler prvi preizkus
+// znanja ni oddan (j, 1. 12. 2026; UX-118, UX-144): zakaj je prvi korak in en glavni gumb. Trening pod njo ostane
+// dosegljiv, njegov gumb je tedaj obrobljen (feedback.css). q: { i: odgovorjenih, n: nalog } pri začetem preizkusu,
+// sicer {} (»Začni preizkus«). Strežnik je ne izriše (stanja pilota v začetnih podatkih ni).
+export function pilotPreizkusHtml(t, q) {
+  const n = Math.max(0, Math.floor(Number(q?.n) || 0));
+  const i = Math.min(Math.max(0, Math.floor(Number(q?.i) || 0)) + 1, n);
+  return `<div class="pn-head"><span class="pn-notice-ic" aria-hidden="true">${icon("target")}</span><div><h2>${escN(t("pn.quizTitle"))}</h2><p>${escN(t("pn.introQuizFirst"))}</p></div></div>
+    <div class="pn-actions"><button type="button" class="primary big" data-pn-pot>${escN(n ? t("pn.quizContinueAt", { i, n }) : t("pn.quizStart"))}</button></div>`;
+}
+
 // Ponudba za star profil maturanta s privzetim ciljem (goal-data.js ponudiMaturo) v #goal-reminder: en dotik nastavi
 // cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/pot-takoj.js).
 export function maturaPonudbaHtml(t, settings) {

@@ -79,7 +79,7 @@ function upgradeBox(acc) {
   // K-13: nadgradnja takoj bremeni kartico. Najprej izbira stopnje, nato iste potrditve kot ob nakupu in geslo računa
   // (kot #plan-form: novalidate, napaka v .form-error). Račun brez gesla (Apple): ob oddaji povezava za nastavitev gesla.
   const per = (o) => t(o.interval === "year" ? "mob.perYear" : "mob.perMonth");
-  return `<form class="form plan-upgrade" id="plan-upgrade-form" novalidate><p><b>${esc(t("up.title"))}</b><br><span class="muted">${esc(t("up.text"))}</span></p>
+  return `<form method="post" class="form plan-upgrade" id="plan-upgrade-form" novalidate><p><b>${esc(t("up.title"))}</b><br><span class="muted">${esc(t("up.text"))}</span></p>
     <div class="plans">${up.options.map((o) => `<label class="plan"><input type="radio" name="plan" value="${esc(o.key)}" data-label="${esc(`${t("up.btn", { name: planName(o) })} · ${money(o.amount, o.currency)} ${per(o)}`)}"> <span><b>${esc(t("up.btn", { name: planName(o) }))}</b> · ${money(o.amount, o.currency)} ${esc(per(o))}</span></label>`).join("")}</div>
     <div class="plan-upgrade-rest" hidden>
       <p class="form-error" role="alert" hidden></p>
@@ -114,7 +114,7 @@ function plansPicker(acc) {
     ? [["1", t("pay.seats1Level", { level: levelName(acc.plan_level) })], ...(acc.family_ok ? [["2", familyLabel]] : []), ...(acc.school_plans?.length ? [["s", t("school.planHead")]] : [])]
     : [["1", t("pay.seats1")], ["2", t("pay.seats2")], ...(acc.school_plans?.length ? [["s", t("school.planHead")]] : [])];
   return `
-    <form id="plan-form" class="plans" novalidate>
+    <form method="post" id="plan-form" class="plans" novalidate>
       <fieldset class="plan-who"><legend>${esc(t("pay.howMany"))}</legend>
         <div class="plan-who-opts">${who.map(([v, label]) => `<label class="plan"><input type="radio" name="who" value="${v}"> <span><b>${esc(keepRange(label))}</b></span></label>`).join("")}</div>
       </fieldset>
@@ -178,7 +178,7 @@ function giftBox(acc) {
       <p>${esc(t("gift.text", { price }))}</p>
       ${list ? `<ul class="gift-list">${list}</ul>` : ""}
       <details><summary>${esc(t("gift.buy"))}</summary>
-        <form id="gift-form" class="form" novalidate>
+        <form method="post" id="gift-form" class="form" novalidate>
           ${levelSel}
           ${consentFields("gift")}
           <p class="form-error" role="alert" hidden></p>
@@ -198,8 +198,8 @@ function promoBox(acc, paid) {
   // Darilne kode (DAR-…) se vpišejo v isto polje, zato je polje tudi, ko aktivacijskih kod ni.
   if (paid) return admin;
   return `<details class="promo-code"${store.get("evklid_koda") ? " open" : ""}><summary>${esc(t("gift.codeSummary"))}</summary>
-      <form id="promo-form" class="inline form">
-        <input name="code" maxlength="40" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
+      <form method="post" id="promo-form" class="inline form">
+        <input name="code" maxlength="64" required autocapitalize="characters" aria-label="${esc(t("gift.codeSummary"))}" placeholder="${esc(t("acct.codeExample", { code: "KODA-2026" }))}" value="${esc(store.get("evklid_koda") || "")}">
         <button class="primary" type="submit">${esc(t("acct.activate"))}</button>
         <p class="form-error" hidden></p>
       </form></details>${admin}`;
@@ -223,7 +223,7 @@ function adminCodes(acc) {
       <h2>${esc(t("admin.codes"))}</h2>
       <ul class="code-list">${rows}</ul>
       <details class="code-new"><summary>${esc(t("admin.create"))}</summary>
-        <form id="code-form" class="form" novalidate>
+        <form method="post" id="code-form" class="form" novalidate>
           <label>${esc(t("admin.code"))} <input name="code" required maxlength="30" autocapitalize="characters" pattern="[A-Za-z0-9-]{4,30}"></label>
           <label>${esc(t("admin.days"))} <input name="days" type="number" min="1" max="730" value="30" required></label>
           <label>${esc(t("admin.uses"))} <input name="max_uses" type="number" min="1" max="100000" value="100" required></label>
@@ -239,7 +239,7 @@ function adminCodes(acc) {
       <h3>${esc(t("admin.apk"))}</h3>
       <p class="muted small">${esc(t("admin.apkHelp"))}</p>
       <p id="apk-status" aria-live="polite"></p>
-      <form id="apk-form" class="form" novalidate>
+      <form method="post" id="apk-form" class="form" novalidate>
         <label>${esc(t("admin.apkUrl"))} <input name="url" type="url" required placeholder="https://expo.dev/artifacts/eas/….apk" inputmode="url" autocomplete="off"></label>
         <p class="form-error" role="alert" hidden></p>
         <button class="primary" type="submit">${esc(t("admin.apkSave"))}</button>
@@ -517,7 +517,7 @@ function bindAdminCodes(acc) {
 
 function upgradeForm() {
   return `
-    <form id="upgrade-form" class="form">
+    <form method="post" id="upgrade-form" class="form">
       <label>${esc(t("guest.name"))} <input name="name" maxlength="60" autocomplete="name"></label>
       <label>${esc(t("guest.email"))} <input name="email" type="email" required autocomplete="email"></label>
       <label>${esc(t("guest.password"))} <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
@@ -533,7 +533,7 @@ function upgradeForm() {
 function guestLoginForm() {
   return `
     <details class="guest-login"><summary>${esc(t("guest.haveAccount"))}</summary>
-      <form id="guest-login-form" class="form">
+      <form method="post" id="guest-login-form" class="form">
         <p class="muted">${esc(t("guest.loginNote"))}</p>
         <label>${esc(t("guest.email"))} <input name="email" type="email" required autocomplete="email"></label>
         <label>${esc(t("guest.loginPassword"))} <input name="password" type="password" required autocomplete="current-password"></label>
@@ -543,8 +543,9 @@ function guestLoginForm() {
     </details>`;
 }
 
-function bindGuestForms(after) {
-  $("#upgrade-form")?.addEventListener("submit", async (e) => {
+// root: pogled, v katerega sta obrazca pravkar izrisana (#view-account ali #view-auth), ne prvi z istim id v dokumentu.
+function bindGuestForms(after, root) {
+  $("#upgrade-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -564,14 +565,14 @@ function bindGuestForms(after) {
         errorBox(f).append(" ", t("guest.parentHint"), " ", Object.assign(document.createElement("a"), { href: "/starsi.html?prosnja=1", target: "_blank", textContent: t("guest.parentLink") }));
       }
       if (err.data?.exists) {
-        const login = $("#guest-login-form");
+        const login = $("#guest-login-form", root);
         login.closest("details").open = true;
         login.email.value = f.email.value;
         login.password.focus();
       }
     }
   });
-  $("#guest-login-form")?.addEventListener("submit", async (e) => {
+  $("#guest-login-form", root)?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const btn = $("button[type=submit]", f);
@@ -609,7 +610,7 @@ function renderGuestAccount(view, acc) {
   bindGuestForms(async () => {
     setStatus(await api("/api/account/status"));
     if (await route()) await onReadyCb?.({ keepView: true });
-  });
+  }, view);
   $("#delete-account").addEventListener("click", async () => {
     if (!confirm(t("guest.deleteConfirm"))) return;
     try {
@@ -629,7 +630,7 @@ function renderGuestInvite() {
   shell(`
     <h1>${esc(t("ginv.joinTitle"))}</h1>
     <p>${esc(t("ginv.joinIntro"))}</p>
-    <form id="guest-invite-form" class="form">
+    <form method="post" id="guest-invite-form" class="form">
       <label class="check"><input type="checkbox" name="accept_privacy" required>
         <span>${esc(t("guest.accept"))} <a href="/zasebnost.html" target="_blank">${esc(t("guest.privacy"))}</a></span></label>
       <p class="form-error" role="alert" hidden></p>
@@ -669,7 +670,7 @@ function skrbnikBox() {
       <h2>Skrbniški dostop</h2>
       <p class="muted">Skrbniške strani se odprejo s kodo, ki jo dobiš na e-pošto. Potrditev velja 12 ur na tej napravi.</p>
       <button id="skrbnik-poslji" type="button">${icon("send")}<span>Pošlji kodo</span></button>
-      <form id="skrbnik-form" class="inline form">
+      <form method="post" id="skrbnik-form" class="inline form">
         <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-label="Koda iz e-pošte" placeholder="123456">
         <button class="primary" type="submit">Potrdi</button>
       </form>
@@ -749,7 +750,7 @@ function renderGuestOff() {
     <h1>${esc(t("guest.upgradeTitle"))}</h1>
     <p class="muted">${esc(t("guest.off"))}</p>
     <div class="card">${upgradeForm()}${guestLoginForm()}</div>`);
-  bindGuestForms(continueFlow);
+  bindGuestForms(continueFlow, $("#view-auth"));
 }
 
 // Politika zasebnosti se je spremenila po registraciji: pasica v zavihku Račun, dokler je imetnik ne skrije z geslom
@@ -760,7 +761,7 @@ function privacyBanner(acc) {
     <h2 id="priv-title" class="with-icon">${icon("lock")}${esc(t("starsi.privTitle"))}</h2>
     <p>${esc(t("starsi.privText"))}</p>
     <p><a class="btn-secondary" href="/zasebnost.html" target="_blank" rel="noopener">${icon("external-link")}<span>${esc(t("starsi.privRead"))}</span></a></p>
-    <form class="form priv-form" novalidate>
+    <form method="post" class="form priv-form" novalidate>
       ${acc.parent.has_password !== false ? `<p class="muted small">${esc(t("starsi.privPwNote"))}</p>` : ""}
       ${proofHtml("priv-pw", acc.parent.has_password !== false)}
       <p class="form-error" role="alert" hidden></p>
@@ -858,7 +859,7 @@ async function renderAccount() {
         }${c.pass ? ` <span class="pill">${esc(t("acct.passPill", { date: date(c.pass.ends_at) }))}</span>` : ""}${c.level_locked ? ` <span class="pill warn">${esc(levelName(c.level))}: ${esc(t("up.locked"))}</span>` : ""} ${aiPill(c.ai_month)}${c.has_password || acc.children.length < 2 ? "" : ` <span class="pill">${esc(t("lock.none"))}</span>`}<div class="pn-acc" data-pn-acc="${c.id}" hidden></div></li>`)
         .join("")}</ul>
       ${acc.children.length ? `<details class="profile-pw"><summary>${esc(t("lock.change"))}</summary>
-        <form id="profile-pw-form" class="form" novalidate>
+        <form method="post" id="profile-pw-form" class="form" novalidate>
           <label>${esc(t("meter.profile"))} <select name="student_id">${acc.children.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
           <label>${esc(t("lock.auth"))} <input type="password" name="auth" autocomplete="current-password" required></label>
           <label>${esc(t("lock.newPw"))} <input type="password" name="password" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>
@@ -990,7 +991,9 @@ async function renderAccount() {
     try {
       const r = await api("/api/account/promo", { method: "POST", body: { code: e.target.code.value } });
       store.set("evklid_koda", null);
-      toast(r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
+      // Koda vabila v pilot (AUDIT-138): član takoj, ob potrditvi e-naslova ali ob vpisu datuma rojstva; član je že.
+      const invite = { joined: "vab.joinedText", member: "vab.memberText", pending: "vab.regPending", birth: "vab.joinBirth" }[r.invite];
+      toast(invite ? t(invite, { date: date(`${r.do}T12:00:00Z`) }) : r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
       await onReadyCb?.({ keepView: true });
       renderAccount();
     } catch (err) {
@@ -1045,12 +1048,13 @@ async function renderAccount() {
       toast(err.message);
     }
   });
-  if ($("#child-form")) {
+  // Obrazec v tem pogledu (view), ne prvi #child-form v dokumentu.
+  if ($("#child-form", view)) {
     bindChildForm(async () => {
       toast("Otrok je dodan ✓");
       await onReadyCb?.({ keepView: true });
       renderAccount();
-    });
+    }, view);
   }
   $("#ref-copy").addEventListener("click", async () => {
     try {

@@ -1,5 +1,6 @@
 // Naloge za člane pilota (server/pilot-naloge.js): v zavihku Jaz »Pomagaj izboljšati Evklid«.
-// Ob prvi prijavi enkrat obvestilo (»Poglej naloge« / »Pozneje«), po enem tednu enkrat obvestilo o anketi.
+// Ob prvi prijavi enkrat obvestilo (»Poglej naloge« / »Pozneje«; dotik ob listu in Nazaj ga zapreta le za zdaj), po enem
+// tednu enkrat obvestilo o anketi. Dokler prvi preizkus znanja ni oddan, ga čaka kartica na vrhu Učne poti (pathCard).
 // 1. skeniraj 10 nalog pod različnimi pogoji (ocena »Prebrano prav / narobe« na zaslonu Skeniraj),
 // 2. preizkusi 5 delov aplikacije, 3. kje je zastavica za prijavo napake, 4. kratka anketa, 5. preizkus znanja na začetku
 // in čez 14 dni (server/pilot-ucinek.js). Vse je prostovoljno. V Računu: vprašanje o plačilu za polnoletnega imetnika.
@@ -8,6 +9,7 @@ import { SL_MONTH } from "./datum.js";
 import { icon, hydrateIcons } from "./icons.js";
 import { fitPilotTables } from "./pilot-tabele.js";
 import { quizFirst, cardOrder } from "./pilot-vrstni-red.js";
+import { configureKeyboard } from "./tipkovnica-lena.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -26,6 +28,10 @@ let seq = 0;
 let noteOpen = null; // del aplikacije z odprto opombo
 let survey = {}; // izbrani odgovori ankete, preden jih pošlje
 let quiz = null; // preizkus znanja v teku: { phase, data: { index, total, task } }
+// Kartica preizkusa ostane na vrhu zaslona tudi po oddanem prvem preizkusu, do naslednjega odprtja zaslona (UX-167:
+// po zadnjem odgovoru je skočila na dno, rezultat je ostal brez poti naprej).
+let quizTop = false;
+let toQuiz = false; // »Začni preizkus« (obvestilo, Učna pot) ali »Nadaljuj preizkus«: do kartice, ko pride sveže stanje
 
 export function initPilot(deps) {
   D = deps;
@@ -61,19 +67,24 @@ export async function loadPilot({ notices = true } = {}) {
     survey = {};
     noteOpen = null;
     quiz = null;
+    quizTop = false;
   }
   owner = s.id;
+  let fresh = true;
   try {
     const r = await D.api(`/api/students/${s.id}/pilot`);
     if (my !== seq) return;
     st = r;
   } catch {
     if (my !== seq) return;
+    fresh = false;
     st = st?.member ? st : { member: false };
   }
   paintMeRow();
+  if (fresh || st.member) pathCard(); // brez povezave ostane kartica iz zadnjega znanega stanja
   D.onMember?.(!!st.member, !!st.opinion); // opinion: bivši član z danim dovoljenjem za objavo mnenja (preklic)
   if (!$("#view-pilot")?.hidden) render();
+  if (toQuiz) toQuizCard();
   if (notices && st.member) maybeNotice();
 }
 
@@ -106,6 +117,56 @@ function paintMeRow() {
   row.innerHTML = `<span class="ic">${icon("sparkles")}</span><span class="lr-text"><b>${esc(t("pn.title"))}</b>${sub}</span>${icon("chevron-right")}`;
 }
 
+// Kartica »Preizkus znanja« na vrhu Učne poti (app.js pilotCard; j 1. 12. 2026, UX-118): dokler prvi preizkus ni oddan.
+// Začet preizkus: odgovorjenih i od n nalog (»Nadaljuj preizkus · 5 od 12«, UX-144).
+function pathCard() {
+  const s = pilotState();
+  const pre = quizFirst(s) ? s.quiz?.pre || {} : null;
+  D.pilotCard?.(pre && (pre.started && pre.total ? { i: pre.index || 0, n: pre.total } : {}));
+}
+
+/** Učna pot (kartica preizkusa): zaslon pilota s kartico preizkusa pod glavo; začet preizkus se nadaljuje z naslednjo nalogo. */
+export function openQuiz() {
+  toQuiz = true;
+  D.showView("pilot"); // showPilot → loadPilot: pomik in fokus šele s svežim stanjem (toQuizCard), ko se zaslon ne izriše več
+}
+
+// Po »Začni preizkus« ali »Nadaljuj preizkus«: začet preizkus (Učna pot: »Nadaljuj preizkus · 5 od 12«) se nadaljuje z
+// naslednjo nalogo brez še enega dotika (UX-144), sicer fokus na »Začni preizkus«.
+function toQuizCard() {
+  toQuiz = false;
+  const s = pilotState();
+  if (!s || $("#view-pilot")?.hidden) return;
+  const pre = s.quiz?.pre;
+  if (quizFirst(s) && pre?.started && !pre.askHelp && !quiz) return void startQuiz("pre").then(() => setTimeout(showQuizCard, 50));
+  setTimeout(showQuizCard, 50);
+}
+
+// Vrh kartice preizkusa tik pod glavo in pasicami (scroll-margin-top v feedback.css), fokus brez pomika (UX-141: gumb na
+// sredini je na telefonu potisnil naslov in navodilo »Reši jih sam …« pod glavo, 390 × 844: 121 px).
+// Gumb s fokusom mora biti ves nad spodnjo vrstico (WCAG 2.4.11; pregled 3: 844 × 390 ves pod njo, 360 × 740 skoraj ves):
+// kadar kartica do gumba ni cela na zaslonu, gre njen vrh pod glavo le toliko, da je gumb ves viden.
+function showQuizCard() {
+  const card = $("#pn-quiz");
+  if (!card) return;
+  const el = $('[data-pn="quiz-start"], #pn-quiz-in, .choice, #pn-quiz-help-no', card);
+  const sc = scroller(card);
+  const port = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const tab = $("#tabbar")?.getBoundingClientRect();
+  const dno = Math.min(port.bottom, innerHeight, tab?.height && tab.top > port.top ? tab.top : Infinity) - 4;
+  let d = card.getBoundingClientRect().top - port.top - (parseFloat(getComputedStyle(card).scrollMarginTop) || 0);
+  const b = el?.getBoundingClientRect();
+  if (b?.height && b.bottom - d > dno) d = b.bottom - dno;
+  (sc || window).scrollBy({ top: d, behavior: "smooth" });
+  el?.focus({ preventScroll: true });
+}
+
+// Najbližji prednik, ki se pomika (pogled .narrow ali okno), sicer stran.
+function scroller(el) {
+  for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n;
+  return null;
+}
+
 async function deleteAllPhotos() {
   const s = D?.getStudent();
   if (!s) return;
@@ -121,8 +182,13 @@ async function deleteAllPhotos() {
 
 // ---------- obvestila (enkrat) ----------
 
+// Tudi ne čez zaslon pilota (tja obvestila vodijo) in ne čez odprto Evklidovo tipkovnico (vpis v polje, tudi v preizkusu).
 const busy = () =>
-  document.body.classList.contains("onboarding") || !$("#tour")?.hidden || !!document.querySelector("dialog[open]") || !!document.querySelector(".lock-card, .iq, .xp-cele-card");
+  document.body.classList.contains("onboarding") ||
+  !$("#tour")?.hidden ||
+  !$("#view-pilot")?.hidden ||
+  !!document.querySelector("dialog[open]") ||
+  !!document.querySelector(".lock-card, .iq, .xp-cele-card, .tk:not([hidden])");
 
 let noticeTimer = null;
 let noticeShown = false; // največ eno obvestilo na nalaganje strani (ostala počakajo na naslednje)
@@ -155,10 +221,10 @@ function showNotice(what) {
     document.body.append(dlg);
     dlg.addEventListener("cancel", (e) => {
       e.preventDefault();
-      closeNotice(dlg, false);
+      closeNotice(dlg, false, true); // Nazaj, Esc: le za zdaj
     });
     dlg.addEventListener("click", (e) => {
-      if (e.target === dlg) return closeNotice(dlg, false); // dotik ob okvirju
+      if (e.target === dlg) return closeNotice(dlg, false, true); // dotik ob okvirju: le za zdaj
       const b = e.target.closest("[data-pn-notice]");
       if (b) closeNotice(dlg, b.dataset.pnNotice === "go");
     });
@@ -167,44 +233,50 @@ function showNotice(what) {
   const intro = what === "intro";
   const first = intro && quizFirst(st);
   dlg.dataset.first = first ? "1" : "";
+  // Začet prvi preizkus (s kartice na Učni poti): gumb kot na kartici, »Nadaljuj preizkus · 3 od 12«.
+  const pre = first && st.quiz?.pre?.started && st.quiz.pre.total ? st.quiz.pre : null;
+  const goText = pre ? t("pn.quizContinueAt", { i: Math.min((pre.index || 0) + 1, pre.total), n: pre.total }) : t(first ? "pn.quizStart" : intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo");
   const head = { intro: ["sparkles", "pn.title"], survey: ["clipboard-check", "pn.surveyTitle"], quiz: ["target", "pn.quizTitle"] }[what];
   dlg.innerHTML = `<div class="is-box" role="document">
     <div class="is-head"><span class="pn-notice-ic">${icon(head[0])}</span><h2 id="pn-notice-title">${esc(t(head[1]))}</h2>
       <button type="button" class="ghost icon-only" data-pn-notice="x" aria-label="${esc(t("pn.later"))}" title="${esc(t("pn.later"))}">${icon("x")}</button></div>
-    ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t("pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
+    ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t(first ? "pn.introWhereQuiz" : "pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
     <div class="pn-notice-actions">
       <button type="button" class="secondary" data-pn-notice="later">${esc(t("pn.later"))}</button>
-      <button type="button" class="primary" data-pn-notice="go">${esc(t(first ? "pn.quizStart" : intro ? "pn.open" : what === "quiz" ? "pn.quizGo" : "pn.surveyGo"))}</button>
+      <button type="button" class="primary" data-pn-notice="go">${esc(goText)}</button>
     </div>
   </div>`;
   dlg.showModal();
   $('[data-pn-notice="go"]', dlg).focus();
 }
 
-function closeNotice(dlg, go) {
+// forNow: dotik ob listu, Nazaj ali Esc obvestilo zaprejo le za zdaj, brez zapisa (j 1. 12. 2026, UX-118: po nehotenem
+// dotiku ob listu se ni vrnilo nikoli več); ob naslednjem odprtju aplikacije pride spet, prvi preizkus pa medtem čaka na
+// vrhu Učne poti (pathCard).
+function closeNotice(dlg, go, forNow = false) {
   const what = dlg.dataset.what;
   dlg.close();
+  if (forNow) return;
   const s = D.getStudent();
   if (st) st[{ intro: "intro", survey: "surveyNotice", quiz: "quizNotice" }[what]] = false;
-  // Zaprto ostane zaprto (enkrat), tudi če zapis ne uspe takoj: naloge so vedno v zavihku Jaz.
+  // »Pozneje« in »Začni«: zaprto ostane zaprto (enkrat), tudi če zapis ne uspe takoj.
   if (s) D.api(`/api/students/${s.id}/pilot/seen`, { method: "POST", body: { what } }).catch(() => {});
-  if (go) {
-    D.showView("pilot");
-    // Prvi preizkus (pilot-vrstni-red.js): pomakni do gumba »Začni preizkus«, da je na telefonu viden pod navodilom.
-    const first = !!dlg.dataset.first;
-    const to = { survey: "#pn-survey", quiz: "#pn-quiz" }[what] || (first ? '#pn-quiz [data-pn="quiz-start"]' : null);
-    if (to)
-      setTimeout(() => {
-        const el = $(to);
-        el?.scrollIntoView({ block: first ? "center" : "start", behavior: "smooth" });
-        if (first) el?.focus({ preventScroll: true }); // fokus ne ostane na <body> (pregled 3, #1248)
-      }, 50);
-  }
+  if (!go) return;
+  // Prvi preizkus (pilot-vrstni-red.js): kartica preizkusa pod glavo, fokus na »Začni preizkus« (showQuizCard).
+  if (dlg.dataset.first) return openQuiz();
+  D.showView("pilot");
+  const to = { survey: "#pn-survey", quiz: "#pn-quiz" }[what];
+  if (to) setTimeout(() => $(to)?.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
 }
 
 // ---------- zaslon »Pomagaj izboljšati Evklid« ----------
 
 export function showPilot() {
+  quizTop = false;
+  // Član je zaslon pilota na tem nalaganju že odprl (kartica na Učni poti, Jaz): obvestilo, ki vodi sem, ne pride več čez
+  // nalogo preizkusa (pregled 3: 1,2 s po osvežitvi se je odprlo čez »Nadaljuj preizkus« in izbrisalo vpis).
+  clearTimeout(noticeTimer);
+  noticeShown = true;
   render();
   loadPilot({ notices: false });
 }
@@ -218,6 +290,8 @@ function render() {
     return;
   }
   const pct = Math.round((s.done / Math.max(1, s.total)) * 100);
+  const top = (quizTop ||= quizFirst(s));
+  const nums = cardOrder(s, top);
   box.innerHTML = `
     <div class="card pn-top">
       <div class="pn-progress-row"><b>${esc(t("pn.progress", { done: s.done, total: s.total }))}</b><span class="pn-badge${s.badge ? " on" : ""}">${icon("badge-check")}<span>${esc(t("pn.badge"))}</span></span></div>
@@ -225,8 +299,11 @@ function render() {
       <p class="muted small">${esc(t(s.badge ? "pn.badgeOn" : "pn.badgeOff"))}</p>
       <p class="muted small">${esc(t(s.photo.allowed ? "pn.privacyPhoto" : "pn.privacy"))}</p>
     </div>
-    ${(quizFirst(s) ? [quizCard, scanCard, featureCard, flagCard, surveyCard] : [scanCard, featureCard, flagCard, surveyCard, quizCard]).map((card) => card(s, cardOrder(s))).join("\n    ")}`;
+    ${(top ? [quizCard, scanCard, featureCard, flagCard, surveyCard] : [scanCard, featureCard, flagCard, surveyCard, quizCard]).map((card) => card(s, nums)).join("\n    ")}`;
   hydrateIcons(box);
+  // Evklidova tipkovnica kot v Vadnici (pad.js): številke z ulomkom a/b, Enter odda (UX-143: odprla se je na črkah).
+  const inp = $("#pn-quiz-in");
+  if (inp) configureKeyboard(inp, { math: true, layers: ["num", "abc", "fx", "sym"], start: "num", enter: "check", enterText: t("pn.quizSend") });
 }
 
 // Datum odprtja: v slovenščini »v petek, 13. novembra« (tožilnik dneva, rodilnik meseca; B4 P2-7), drugod Intl.
@@ -326,15 +403,18 @@ function quizCard(s, nums = cardOrder(s)) {
       tk.answerType === "choice"
         ? `<div class="choices${tk.options.some((o) => String(o).length > 20) ? " one-col" : ""}">${tk.options.map((o, i) => `<button type="button" class="choice" data-pn="quiz-choice" data-i="${i}">${D.choiceHtml?.(tk, o) ?? esc(o)}</button>`).join("")}</div>`
         : `<form class="answer-row pn-quiz-form"><label class="sr-only" for="pn-quiz-in">${esc(ph)}</label><input id="pn-quiz-in" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${tk.answerType === "number" && !tk.hasUnit ? "decimal" : "text"}" placeholder="${esc(ph)}"><button type="button" class="primary" data-pn="quiz-send">${esc(t("pn.quizSend"))}</button></form>`;
-    body = `<p class="muted small" aria-live="polite">${esc(t("pn.quizCount", { i: quiz.data.index + 1, n: quiz.data.total }))}</p>
+    // .pn-quiz-task: tipkovnica (tipkovnica.js pokaziNalogo) drži besedilo, polje in »Tega še ne znam« nad seboj (UX-143).
+    body = `<div class="pn-quiz-task"><p class="muted small" aria-live="polite">${esc(t("pn.quizCount", { i: quiz.data.index + 1, n: quiz.data.total }))}</p>
       <div class="task-text"${tk.textLang ? ` lang="${tk.textLang}"` : ""}>${D.renderRich ? D.renderRich(tk.text) : esc(tk.text)}</div>
       ${input}
       <p class="pn-err" role="alert" hidden></p>
-      <div class="pn-actions"><button type="button" class="secondary" data-pn="quiz-skip">${icon("circle-help")}<span>${esc(t("pretest.dontKnow"))}</span></button></div>`;
+      <div class="pn-actions"><button type="button" class="secondary" data-pn="quiz-skip">${icon("circle-help")}<span>${esc(t("pretest.dontKnow"))}</span></button></div></div>`;
   } else if (both) body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.quizPostDone", { pre: q.pre.score, post: q.post.score, total: q.post.total }))}</p>`;
   else if (q.pre.done && !q.postOpen) {
     const date = whenText(q.postOpensAt);
-    body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.quizPreDone", { score: q.pre.score, total: q.pre.total }))}</p><p class="muted">${esc(t("pn.quizWait", { date }))}</p>`;
+    // Pravkar oddan prvi preizkus (kartica je še na vrhu, UX-167): naslednji korak je vadba na Učni poti.
+    const next = quizTop && !quizFirst(s) ? `<div class="pn-actions"><button type="button" class="primary big" data-pn="to-path">${esc(t("result.toPath"))}</button></div>` : "";
+    body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.quizPreDone", { score: q.pre.score, total: q.pre.total }))}</p><p class="muted">${esc(t("pn.quizWait", { date }))}</p>${next}`;
   } else if (s.quizNone) body = `<p class="muted">${esc(t("pn.quizNone"))}</p>`;
   else {
     const phase = q.pre.done ? "post" : "pre";
@@ -396,11 +476,22 @@ async function quizHelp(phase, help) {
 }
 
 async function startQuiz(phase) {
+  const id = D.getStudent().id; // profil, ki je preizkus začel (med zahtevo se lahko zamenja)
   try {
-    const r = await D.api(`/api/students/${D.getStudent().id}/pilot/quiz`, { method: "POST", body: { phase } });
+    const r = await D.api(`/api/students/${id}/pilot/quiz`, { method: "POST", body: { phase } });
+    if (D.getStudent()?.id !== id) return;
     quiz = r.run?.done ? null : { phase, data: r.run };
+    // Začet prvi preizkus zapiše uvodno obvestilo kot videno (j 2. 12. 2026): kartica na Učni poti ga vodi do konca,
+    // obvestilo ob vsakem odprtju bi bilo odveč. Enako kot »Pozneje« (closeNotice), tudi če zapis ne uspe takoj.
+    if (phase === "pre" && st?.intro) {
+      st.intro = false;
+      D.api(`/api/students/${id}/pilot/seen`, { method: "POST", body: { what: "intro" } }).catch(() => {});
+    }
   } catch (e) {
-    if (e?.body?.unavailable && st) st.quizNone = true;
+    if (e?.body?.unavailable && st) {
+      st.quizNone = true;
+      pathCard();
+    }
     else D.toast(e?.message || t("off.noConnection"));
   }
   render();
@@ -411,6 +502,7 @@ async function startQuiz(phase) {
 function applied(r, { quiet = false } = {}) {
   st = r;
   paintMeRow();
+  pathCard(); // po oddanem prvem preizkusu kartice na Učni poti ni več
   if (r.gained) {
     D.toast(t("pn.thanks", { n: r.gained }), "star");
     D.refreshXp?.();
@@ -434,6 +526,7 @@ async function onClick(e) {
     if (act === "quiz-choice") return quizSend(b.dataset.i);
     if (act === "quiz-skip") return quizSend(null, true);
     if (act === "quiz-help") return quizHelp(b.dataset.phase, b.dataset.help);
+    if (act === "to-path") return D.showView("path");
     if (act === "quiz-send") {
       const v = $("#pn-quiz-in")?.value.trim();
       if (!v) {
@@ -582,7 +675,7 @@ export function paintAccountPilot(list, children, { api, toast, hasPassword = tr
       el.innerHTML = `${r.member ? `<span class="pill">${icon("sparkles")}${esc(t("pn.accIn"))}</span>` : ""}
         ${photos ? `<span class="muted small">${esc(t("pn.accPhotos", { n: photos }))}</span>
         <button type="button" class="secondary" data-pn-acc-del>${icon("trash-2")}<span>${esc(t("pn.deleteAll"))}</span></button>
-        <form class="form pn-acc-proof" hidden novalidate>${proofHtml(`pn-acc-pw-${c.id}`, hasPassword)}<p class="form-error" role="alert" hidden></p>
+        <form method="post" class="form pn-acc-proof" hidden novalidate>${proofHtml(`pn-acc-pw-${c.id}`, hasPassword)}<p class="form-error" role="alert" hidden></p>
           <button type="submit" class="primary">${icon("trash-2")}<span>${esc(t("pn.deleteAll"))}</span></button></form>` : ""}`;
       // Izbris z geslom računa (ali kodo): prvi klik odpre polje, oddaja izbriše (A4 P1-1).
       const form = el.querySelector(".pn-acc-proof");
@@ -762,7 +855,7 @@ export function paintAccountWtp(el, wtp, { api, toast, hasPassword = true }) {
       <fieldset class="pn-q"><legend>${esc(t("starsi.wtpQ"))}</legend><div class="pn-choices">${WTP_PAY.map((k) => `<button type="button" data-wtp-pay="${k}" aria-pressed="${pick.pay === k}">${esc(t(WTP_KEY[k]))}</button>`).join("")}</div></fieldset>
       ${amount ? `<fieldset class="pn-q"><legend>${esc(t("starsi.wtpAmountQ"))}</legend><div class="pn-choices">${WTP_AMOUNT.map((k) => `<button type="button" data-wtp-amount="${k}" aria-pressed="${pick.amount === k}">${esc(t(WTP_KEY[k]))}</button>`).join("")}</div></fieldset>` : ""}
       <p class="muted small">${esc(t("starsi.wtpNote"))}</p>
-      <form class="form pn-wtp-pw" novalidate>${proofHtml("pn-wtp-pw", hasPassword)}${hasPassword ? `<p class="muted small">${esc(t("starsi.wtpPwNote"))}</p>` : ""}</form>
+      <form method="post" class="form pn-wtp-pw" novalidate>${proofHtml("pn-wtp-pw", hasPassword)}${hasPassword ? `<p class="muted small">${esc(t("starsi.wtpPwNote"))}</p>` : ""}</form>
       <p class="pn-err" role="alert" hidden></p>
       <button type="button" class="primary" data-wtp-send>${esc(t("starsi.wtpSend"))}</button>`;
   };

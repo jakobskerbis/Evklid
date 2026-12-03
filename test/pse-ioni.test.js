@@ -78,12 +78,13 @@ test("PSE: naboj iona ne spremeni sestave in molske mase (Fe3+ = Fe), tudi v kal
       };
       const fe = await molar("Fe");
       assert.deepEqual(fe.rows, [["Fe", "1"]], where);
-      assert.match(fe.text, /55,84/, where);
+      // 55,845 zaokroženo desetiško je 55,85 (toFixed je dal 55,84; AUDIT-103)
+      assert.match(fe.text, /55,85/, where);
       for (const f of ["Fe3+", "Fe^3+", "Fe³⁺"]) {
         const r = await molar(f);
         assert.deepEqual(r.rows, [["Fe", "1"]], `${where} ${f}`);
         assert.match(r.tex, /\\mathrm\{Fe\}\^\{3\+\}/, `${where} ${f}: ${r.tex}`);
-        assert.ok(r.text.includes("55,84") && !r.text.includes("167"), `${where} ${f}: ${r.text}`);
+        assert.ok(r.text.includes("55,85") && !r.text.includes("167"), `${where} ${f}: ${r.text}`);
       }
       for (const f of ["Al3+", "Al³⁺"]) {
         const r = await molar(f);
@@ -105,7 +106,7 @@ test("PSE: naboj iona ne spremeni sestave in molske mase (Fe3+ = Fe), tudi v kal
       assert.deepEqual(h2o.rows, [["H", "2"], ["O", "1"]], where);
       const fecl3 = await molar("FeCl3");
       assert.deepEqual(fecl3.rows, [["Fe", "1"], ["Cl", "3"]], where);
-      assert.match(fecl3.text, /162,19/, where);
+      assert.match(fecl3.text, /162,20/, where); // 162,195 → 162,20 (AUDIT-103)
       assert.match(fecl3.tex, /\\mathrm\{FeCl_\{3\}\}/, where);
       // »V kalkulator« iz molske mase Fe3+: v kalkulatorju M(Fe) = 55,845
       await molar("Fe3+");

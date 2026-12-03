@@ -178,7 +178,8 @@ export function offlineApi(sid, url, opts = {}) {
 const STUDENTS = "evklid.offline.students";
 const OWNER = "evklid.offline.owner";
 const CONFIG = "evklid.config";
-// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave (offline.),
+// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave in zadnje znano stanje
+// prvega preizkusa znanja člana pilota (offline.; offline.pilot: kartica na Učni poti, public/app.js pilotCard),
 // zgodovina skenerja (scan.), zapis postopka (work.), kalkulatorja (graph., sci.), ogledani cilji (goalSeen.),
 // opomniki urnika (schedule…), točke na lastnih polah (ours.), pozdrav ob novem letniku (levelup.),
 // zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js),
@@ -255,6 +256,10 @@ export async function clearPrivate() {
     for (const k of keys) if (isPrivateKey(k)) localStorage.removeItem(k);
   } catch {}
   dropDrafts(/^evklid\.(osnutek|odgovor)\./); // osnutki vprašanj in odgovorov v tem zavihku (app.js, vadnica.js)
+  // Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik.
+  try {
+    globalThis.indexedDB?.deleteDatabase("evklid-zvezek");
+  } catch {}
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: "clear-private" });
   } catch {}
@@ -290,6 +295,26 @@ export function clearProfile(sid) {
     for (const k of ["evklid.zadnji-zaslon", "evklid.zadnji-posnetek"]) if (String(read(k, null)?.s) === id) localStorage.removeItem(k);
   } catch {}
   dropDrafts(new RegExp(`^evklid\\.(osnutek|odgovor)\\.${id}\\.`));
+  pozabiZvezekProfila(id);
+}
+// Zvezek (public/zvezek/shramba.js): strani profila, ki še čakajo na strežnik (ključi »<profil>:<zvezek>:<stran>«).
+// Baze, ki je ni, ne ustvarimo (nadgradnjo prekinemo).
+function pozabiZvezekProfila(id) {
+  try {
+    const r = indexedDB.open("evklid-zvezek");
+    r.onupgradeneeded = () => r.transaction.abort();
+    r.onerror = (e) => e.preventDefault?.();
+    r.onsuccess = () => {
+      const db = r.result;
+      try {
+        const tr = db.transaction("vrsta", "readwrite");
+        tr.objectStore("vrsta").delete(IDBKeyRange.bound(`${id}:`, `${id}:\uffff`));
+        tr.oncomplete = tr.onerror = tr.onabort = () => db.close();
+      } catch {
+        db.close();
+      }
+    };
+  } catch {}
 }
 
 // Ali so na napravi osebni podatki (brez zapisa o lastniku).

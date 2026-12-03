@@ -219,6 +219,8 @@ test("brskalnik (360 px): vprašalnik, obvestila, »←« na Urniku in NPZ, posk
     await p.waitForSelector(".chat-bubble:not([hidden])");
     const bubbleY = await p.evaluate(() => document.querySelector(".chat-bubble").getBoundingClientRect().top);
     for (const sel of ['#view-settings input[type="date"]', "#view-settings button.primary[type=submit]"]) {
+      // Nastavitve se izrišejo po showView: počakaj na polje (CI 3. 12.: querySelector je vrnil null).
+      await p.waitForSelector(sel, { state: "attached" });
       await p.evaluate(([sel, y]) => {
         const el = document.querySelector(sel);
         let sc = el.parentElement;

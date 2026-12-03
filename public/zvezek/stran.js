@@ -1,0 +1,936 @@
+// Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo,
+// razveljavi in ponovi). Strani so ena pod drugo (800 × 1120 točk); kamera { x, y, s } preslika točke v zaslon.
+// Dve platni velikosti zaslona: osnova (papir, predloga, shranjene poteze; ponovni izris samo vidnih strani in potez)
+// in sveže (poteza, ki jo učenec ravno piše). Končana poteza se na osnovo doriše, cel izris samo ob premiku kamere,
+// razveljavitvi, brisanju in označevalniku (ta je pod črnilom).
+//
+// Pisalo in prst (kot public/crnilo.js, ki tega dela ne izvaža; skupna pomožna funkcija je predlagana za poznejši PR):
+// - ko naprava enkrat zazna pisalo, prsti 3 dni ne pišejo (isti ključ »evklid.pisalo«), ampak premikajo in povečujejo;
+// - dotik dlani pred pisalom se zavrže, prst tik ob pisalu (1,5 s) se prezre;
+// - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
+// - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
+import { isScratch, scratchVictims } from "../crnilo.js";
+import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
+import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO } from "./oblike.js";
+import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
+
+const PEN_KEY = "evklid.pisalo";
+const PEN_DAYS = 3;
+const RAZMIK = 28; // med stranmi (točke)
+const DRZI_MS = 480; // »zadrži za ravno«
+const DRGNI = 60; // radirka zbriše graf Evklida, ko po njem podrgne toliko točk strani (3 kvadratki)
+const DOTIK_TOCKE = 12; // dotik na grafu zadene posebno točko do toliko zaslonskih točk stran (ideja 7)
+export function pisaloZnano() {
+  try {
+    return Date.now() - Number(localStorage.getItem(PEN_KEY)) < PEN_DAYS * 864e5;
+  } catch {
+    return false;
+  }
+}
+const zabeleziPisalo = () => {
+  try {
+    localStorage.setItem(PEN_KEY, String(Date.now()));
+  } catch {}
+};
+const oy = (i) => i * (H + RAZMIK);
+
+// --- izris ---
+function potZaPotezo(s) {
+  if (s._pot) return s._pot;
+  const p = new Path2D();
+  if (s.o === "pero" && !s.r) {
+    // Obris s krivuljami skozi razpolovišča: gladek rob brez ostrih vogalov.
+    const o = obris(s);
+    const n = o.length;
+    const sr = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const z = sr(o[n - 1], o[0]);
+    p.moveTo(z[0], z[1]);
+    for (let i = 0; i < n; i++) {
+      const m = sr(o[i], o[(i + 1) % n]);
+      p.quadraticCurveTo(o[i][0], o[i][1], m[0], m[1]);
+    }
+    p.closePath();
+  } else {
+    s.pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
+    if (s.pts.length === 1) p.lineTo(s.pts[0][0] + 0.01, s.pts[0][1]);
+  }
+  s._pot = p;
+  return p;
+}
+export const pozabiPot = (s) => {
+  delete s._pot;
+  s.okvir = okvir(s.pts);
+};
+function risiPotezo(c, s) {
+  const p = potZaPotezo(s);
+  if (s.o === "oznacevalec") {
+    c.save();
+    c.globalAlpha = 0.38;
+    c.strokeStyle = OZN_BARVA;
+    c.lineWidth = polmer(s) * 2;
+    c.lineCap = s.r ? "butt" : "round";
+    c.lineJoin = "round";
+    c.stroke(p);
+    c.restore();
+  } else if (s.r) {
+    c.strokeStyle = PERO_BARVE[s.b] || PERO_BARVE.modra;
+    c.lineWidth = polmer(s) * 2;
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    c.stroke(p);
+  } else {
+    c.fillStyle = PERO_BARVE[s.b] || PERO_BARVE.modra;
+    c.fill(p);
+  }
+}
+// Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
+function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
+  c.fillStyle = "#fffefb";
+  c.fillRect(0, 0, W, H);
+  const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
+  // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
+  const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
+  c.lineWidth = okno.lwMreza || lw;
+  if (predloga === "karo" && KARO / lw >= 3) {
+    c.strokeStyle = "rgba(70, 110, 170, 0.28)";
+    c.beginPath();
+    for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
+    for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
+    c.stroke();
+  }
+  if (predloga === "crte") {
+    c.strokeStyle = "rgba(70, 110, 170, 0.38)";
+    c.beginPath();
+    for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
+    c.stroke();
+  }
+  // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.)
+  if (predloga !== "prazno" && DELITEV_X >= x0 && DELITEV_X <= x1) {
+    c.strokeStyle = "rgba(210, 55, 55, 0.38)";
+    c.lineWidth = lw;
+    c.beginPath();
+    c.moveTo(px(DELITEV_X), y0);
+    c.lineTo(px(DELITEV_X), y1);
+    c.stroke();
+  }
+}
+// Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
+export function risiStran(c, stran, lw, okno) {
+  risiPapir(c, stran.predloga, lw, okno);
+  c.save();
+  c.beginPath();
+  c.rect(0, 0, W, H);
+  c.clip();
+  const vidna = (s) => {
+    if (!okno) return true;
+    const b = s.okvir || (s.okvir = okvir(s.pts));
+    const r = polmer(s, 1) + 1;
+    return !(b.x1 + r < okno.x0 || b.x0 - r > okno.x1 || b.y1 + r < okno.y0 || b.y0 - r > okno.y1);
+  };
+  for (const s of stran.poteze) if (s.o === "oznacevalec" && vidna(s)) risiPotezo(c, s);
+  for (const s of stran.poteze) if (s.o !== "oznacevalec" && vidna(s)) risiPotezo(c, s);
+  c.restore();
+}
+// Sličica strani (traku strani).
+export function narisiSlicico(platno, stran) {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const w = platno.clientWidth || 72;
+  const k = w / W;
+  platno.width = Math.round(w * dpr);
+  platno.height = Math.round(H * k * dpr);
+  const c = platno.getContext("2d");
+  c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+  risiStran(c, stran, 1 / (k * dpr));
+}
+
+// oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze, predmeti }] (poteze s pts).
+// nastavitve(): { orodje: "pero" | "oznacevalec" | "radirka" | "laso", barva, debelina }.
+// Živi predmeti Evklida (public/zvezek/evklid.js) so elementi v plasti nad osnovo; pogon jih postavlja ob vsakem izrisu,
+// ustvari jih ustvariPredmet(p) → element. Laso: obIzbor({ i, poteze, okvir }) ob izboru, obPredmet(i, p) ob dotiku
+// predmeta, obKamera() ob vsakem premiku ali povečavi (okence izbora sledi zapisu).
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {} }) {
+  oder.classList.add("zv-oder");
+  oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div>`;
+  const [osnova, sveze] = oder.querySelectorAll("canvas");
+  const ravniloEl = oder.querySelector(".zv-ravnilo");
+  const plastPredmetov = oder.querySelector(".zv-predmeti");
+  const elementi = new Map(); // predmet → element
+  let izbor = null; // { i, poteze, okvir }
+  const co = osnova.getContext("2d");
+  const cs = sveze.getContext("2d");
+  let dpr = Math.min(3, devicePixelRatio || 1);
+  let vw = 0, vh = 0;
+  const kam = { x: 0, y: 0, s: 1 };
+  let prilegaj = 1; // povečava »cela širina strani«
+  let tekoca = -1;
+  for (const s of strani) {
+    for (const p of s.poteze) p.okvir ||= okvir(p.pts);
+    s.predmeti ||= [];
+  }
+
+  // --- kamera ---
+  const vSvet = (sx, sy) => [sx / kam.s + kam.x, sy / kam.s + kam.y];
+  const tockaDogodka = (e) => {
+    const r = oder.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  };
+  const stranPri = (wx, wy) => {
+    const i = Math.floor(wy / (H + RAZMIK));
+    if (i < 0 || i >= strani.length || wx < -40 || wx > W + 40 || wy - oy(i) > H + 10) return -1;
+    return i;
+  };
+  const visina = () => strani.length * (H + RAZMIK) - RAZMIK;
+  function omeji() {
+    kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s));
+    const ws = vw / kam.s, hs = vh / kam.s;
+    kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
+    kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
+  }
+  function velikost() {
+    const r = oder.getBoundingClientRect();
+    const sredina = vw ? vSvet(vw / 2, vh / 2) : null;
+    vw = Math.max(1, r.width);
+    vh = Math.max(1, r.height);
+    dpr = Math.min(3, devicePixelRatio || 1);
+    for (const c of [osnova, sveze]) {
+      c.width = Math.round(vw * dpr);
+      c.height = Math.round(vh * dpr);
+    }
+    const rob = vw < 600 ? 8 : 24;
+    const prej = prilegaj;
+    prilegaj = Math.min(1.5, (vw - 2 * rob) / W);
+    if (!sredina) {
+      kam.s = prilegaj;
+      kam.x = -(vw / kam.s - W) / 2;
+      kam.y = -rob / kam.s;
+    } else {
+      kam.s *= prilegaj / prej;
+      kam.x = sredina[0] - vw / 2 / kam.s;
+      kam.y = sredina[1] - vh / 2 / kam.s;
+    }
+    omeji();
+    narisi();
+  }
+  let rafId = 0;
+  const narisiKmalu = () => {
+    if (!rafId) rafId = requestAnimationFrame(() => ((rafId = 0), narisi()));
+  };
+  const transformacija = (c, i = 0) => c.setTransform(dpr * kam.s, 0, 0, dpr * kam.s, -kam.x * kam.s * dpr, (oy(i) - kam.y) * kam.s * dpr);
+  function narisi() {
+    co.setTransform(1, 0, 0, 1, 0, 0);
+    co.clearRect(0, 0, osnova.width, osnova.height);
+    const [x0, y0] = vSvet(0, 0);
+    const [x1, y1] = vSvet(vw, vh);
+    const lw = 1 / kam.s;
+    for (let i = Math.max(0, Math.floor(y0 / (H + RAZMIK))); i < strani.length && oy(i) <= y1; i++) {
+      transformacija(co, i);
+      // senca pod stranjo
+      co.fillStyle = "rgba(15, 23, 42, 0.10)";
+      co.fillRect(2 * lw, 3 * lw, W, H);
+      // Ena (pri dpr ≥ 2 dve) slikovni točki naprave; liha širina gre na sredino točke (+0,5).
+      const k = kam.s * dpr;
+      const sir = Math.max(1, Math.round(dpr * 0.75));
+      const pol = sir % 2 ? 0.5 : 0;
+      const px = (x) => (Math.round((x - kam.x) * k - pol) + pol) / k + kam.x;
+      const py = (y) => (Math.round((y + oy(i) - kam.y) * k - pol) + pol) / k - oy(i) + kam.y;
+      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k });
+    }
+    risiSvezo();
+    postaviRavnilo();
+    postaviPredmete();
+    obKamera();
+    oder.dataset.kamera = `${kam.x.toFixed(2)},${kam.y.toFixed(2)},${kam.s.toFixed(4)}`; // za preizkuse in iskanje napak
+    const t = Math.max(0, Math.min(strani.length - 1, Math.floor(vSvet(vw / 2, vh / 2)[1] / (H + RAZMIK))));
+    if (t !== tekoca) {
+      tekoca = t;
+      obStrani(t);
+    }
+  }
+  function dorisi(i, s) {
+    transformacija(co, i);
+    co.save();
+    co.beginPath();
+    co.rect(0, 0, W, H);
+    co.clip();
+    risiPotezo(co, s);
+    co.restore();
+  }
+  function risiSvezo() {
+    cs.setTransform(1, 0, 0, 1, 0, 0);
+    cs.clearRect(0, 0, sveze.width, sveze.height);
+    if (izbor && strani[izbor.i]) risiIzbor();
+    if (!aktivna || aktivna.radirka) return;
+    if (aktivna.laso) return risiLaso(aktivna);
+    if (!aktivna.s.pts.length) return;
+    transformacija(cs, aktivna.i);
+    delete aktivna.s._pot;
+    risiPotezo(cs, aktivna.s);
+  }
+  // Laso: črtkana sled; izbor: izbrane poteze poudarjene in črtkan okvir okoli njih.
+  function risiLaso(a) {
+    if (a.pts.length < 2) return;
+    transformacija(cs, a.i);
+    cs.save();
+    cs.setLineDash([6 / kam.s, 5 / kam.s]);
+    cs.lineWidth = 1.6 / kam.s;
+    cs.strokeStyle = "#1E7F4F";
+    cs.fillStyle = "rgba(30, 127, 79, 0.06)";
+    cs.beginPath();
+    a.pts.forEach(([x, y], k) => (k ? cs.lineTo(x, y) : cs.moveTo(x, y)));
+    cs.closePath();
+    cs.fill();
+    cs.stroke();
+    cs.restore();
+  }
+  function risiIzbor() {
+    transformacija(cs, izbor.i);
+    const b = izbor.okvir;
+    const r = 6;
+    cs.save();
+    cs.fillStyle = "rgba(30, 127, 79, 0.08)";
+    cs.fillRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
+    cs.setLineDash([6 / kam.s, 5 / kam.s]);
+    cs.lineWidth = 1.6 / kam.s;
+    cs.strokeStyle = "#1E7F4F";
+    cs.strokeRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
+    cs.restore();
+  }
+
+  // --- živi predmeti (plast elementov nad osnovo) ---
+  function postaviPredmete() {
+    if (!ustvariPredmet) return;
+    const [, y0] = vSvet(0, 0);
+    const [, y1] = vSvet(vw, vh);
+    const videni = new Set();
+    strani.forEach((st, i) => {
+      for (const p of st.predmeti || []) {
+        videni.add(p);
+        let el = elementi.get(p);
+        // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
+        const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
+        // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
+        const h = p.vrsta === "graf" || p.vrsta === "tabela" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
+        const top = oy(i) + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
+        // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
+        if (!el && !vidno) continue;
+        if (!el) {
+          el = ustvariPredmet(p);
+          el.classList.add("zv-predmet");
+          el.dataset.vrsta = p.vrsta;
+          elementi.set(p, el);
+          plastPredmetov.append(el);
+        }
+        el.hidden = !vidno;
+        if (!vidno) continue;
+        const sx = (p.x - kam.x) * kam.s;
+        const sy = (oy(i) + p.y - kam.y) * kam.s;
+        el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${okvirni(p) ? "" : " translateY(-50%)"}`;
+      }
+    });
+    for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
+  }
+  let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
+  // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
+  // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
+  // graf, namig (ideja 3) in tabela (ideja 8) so okvirji z levim zgornjim kotom (x, y); ostali so vrstica s sredino na y
+  function okvirni(p) {
+    return p.vrsta === "graf" || p.vrsta === "namig" || p.vrsta === "tabela";
+  }
+  function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
+    if (skrito) return false;
+    const el = elementi.get(p);
+    const w = okvirni(p) ? p.w : (el?.offsetWidth || 80);
+    // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
+    // zapis po kvadratkih (evklid.js izrisiRacun): vidni pas vrstice kara; radirka malo ožje, laso malo širše
+    const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
+    if (vis) {
+      // rob po višini ene vrstice (ne vseh vrstic prelomljenega zapisa)
+      const ch = Number(el.dataset.ch) || vis;
+      const u = tesno ? -0.1 * ch : 0.25 * ch;
+      const top = Number(el.dataset.vrh) - u;
+      return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
+    }
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const top = okvirni(p) ? p.y : p.y - h / 2;
+    return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
+  }
+  // Predmet pod točko strani i (dotik z lasom).
+  function predmetPri(i, x, y) {
+    const st = strani[i];
+    for (let k = (st?.predmeti || []).length - 1; k >= 0; k--) if (vPredmetu(st.predmeti[k], x, y, 8)) return st.predmeti[k];
+    return null;
+  }
+
+  // --- zgodovina (razveljavi / ponovi) ---
+  const zgodovina = [];
+  const naprej = [];
+  function zapisi(v) {
+    zgodovina.push(v);
+    if (zgodovina.length > 200) zgodovina.shift();
+    naprej.length = 0;
+    obZgodovini();
+  }
+  function uporabi(v, nazaj) {
+    const p = v.stran.poteze;
+    const q = v.stran.predmeti;
+    if (nazaj) {
+      for (const s of v.dodane) p.splice(p.indexOf(s), 1);
+      for (const [k, s] of v.odstranjene) p.splice(k, 0, s);
+      for (const o of v.pDodani || []) q.splice(q.indexOf(o), 1);
+      for (const [k, o] of v.pOdstranjeni || []) q.splice(k, 0, o);
+    } else {
+      for (const [, s] of [...v.odstranjene].reverse()) p.splice(p.indexOf(s), 1);
+      for (const s of v.dodane) p.push(s);
+      for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
+      for (const o of v.pDodani || []) q.push(o);
+    }
+    // skriti Evklidovi zapisi: ob spremembi predmeta (razveljavi, ponovi) se pokažejo, da se nič ne zgodi nevidno
+    if (skrito && ((v.pDodani || []).length || (v.pOdstranjeni || []).length)) obPokaziPredmete();
+    pocistiIzbor();
+    narisi();
+    obSpremembi(v.stran);
+    obZgodovini();
+  }
+
+  // --- vnos ---
+  let penOnly = pisaloZnano();
+  let penZapisan = -Infinity;
+  let lastPen = -Infinity;
+  const kazalci = new Map(); // id → { x, y, tip }
+  let aktivna = null; // { id, tip, i, s, surove, radirka, t0, ravna, ob, drzi, drziTocka, zbrisane }
+  let kretnja = null; // { ids, prej }
+  let ravnilo = null; // { x, y, kot } v točkah sveta (ne strani)
+  let ravniloVlek = null; // { ids, prej }
+  let zadnjiDotik = null;
+  const nast = () => nastavitve();
+  const naKaru = (i) => strani[i]?.predloga === "karo";
+  const lokalno = (e, i) => {
+    const [x, y] = vSvet(...tockaDogodka(e));
+    return [x, y - oy(i)];
+  };
+
+  function zacniPotezo(e, tip, radirka) {
+    const [wx, wy] = vSvet(...tockaDogodka(e));
+    const i = stranPri(wx, wy);
+    if (i < 0) return false;
+    const n = nast();
+    const orodje = radirka ? "radirka" : n.orodje;
+    if (orodje === "laso") {
+      pocistiIzbor();
+      const [x, y] = [wx, wy - oy(i)];
+      aktivna = { id: e.pointerId, tip, i, t0: performance.now(), laso: true, pts: [[x, y]], surove: [] };
+      risiSvezo();
+      return true;
+    }
+    pocistiIzbor();
+    aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], zbrisaniP: [], ravna: null, ob: false };
+    if (!aktivna.radirka) {
+      const o = orodje === "oznacevalec" ? "oznacevalec" : "pero";
+      aktivna.s = { o, b: o === "pero" ? n.barva : "rumena", d: n.debelina, pts: [] };
+      // Ob ravnilu: poteza gre vzdolž roba.
+      if (ravnilo && obRavnilu([[wx, wy]], ravnilo, 22 / kam.s)) aktivna.ob = true;
+    }
+    dodaj(e);
+    return true;
+  }
+  function dodaj(e) {
+    const a = aktivna;
+    const evs = e.getCoalescedEvents?.() || [];
+    for (const ev of evs.length ? evs : [e]) {
+      const [x, y] = lokalno(ev, a.i);
+      if (a.laso) {
+        const z = a.pts[a.pts.length - 1];
+        if (Math.hypot(x - z[0], y - z[1]) >= 1.5 / kam.s) a.pts.push([x, y]);
+        continue;
+      }
+      if (a.radirka) {
+        brisiPri(a.i, x, y);
+        continue;
+      }
+      const p = a.tip === "pen" ? (ev.pressure > 0 ? ev.pressure : 0.5) : 0.5;
+      const zad = a.surove[a.surove.length - 1];
+      if (zad && Math.hypot(x - zad[0], y - zad[1]) < 0.35 / Math.max(0.5, kam.s)) continue;
+      a.surove.push([x, y, p]);
+      if (a.ravna === "daljica") {
+        const [A, B] = daljica(a.s.pts[0], [x, y], { karo: naKaru(a.i) });
+        a.s.pts = [[...A, 0.5], [...B, 0.5]];
+      } else if (a.ravna) {
+        // pravokotnik ostane, kot je bil prepoznan
+      } else if (a.ob) {
+        const d = obRavnilu(a.surove.map(([u, v]) => [u, v + oy(a.i)]), ravnilo, Infinity);
+        a.s.r = 1;
+        a.s.pts = d.map(([u, v]) => [u, v - oy(a.i), 0.5]);
+      } else {
+        const g = a.tip === "pen" ? zgladi(a.s.pts[a.s.pts.length - 1], x, y) : zgladi(a.s.pts[a.s.pts.length - 1], x, y, 0.3);
+        a.s.pts.push([g[0], g[1], p]);
+      }
+      // Zadrži za ravno: časovnik se ponastavi ob vsakem opaznem premiku (2,5 točke zaslona).
+      if (!a.ravna && !a.ob) {
+        const sx = x * kam.s, sy = y * kam.s;
+        if (!a.drziTocka || Math.hypot(sx - a.drziTocka[0], sy - a.drziTocka[1]) > 2.5) {
+          a.drziTocka = [sx, sy];
+          clearTimeout(a.drzi);
+          a.drzi = setTimeout(zravnaj, DRZI_MS);
+        }
+      }
+    }
+    risiSvezo();
+  }
+  function zravnaj() {
+    const a = aktivna;
+    if (!a || a.laso || a.radirka || a.ravna || a.ob || a.surove.length < 4) return;
+    const o = ravnaOblika(a.surove, { karo: naKaru(a.i) });
+    if (!o) return;
+    a.ravna = o.vrsta;
+    a.s.r = 1;
+    a.s.pts = o.pts.map(([x, y]) => [x, y, 0.5]);
+    oder.classList.add("zv-pripeto");
+    setTimeout(() => oder.classList.remove("zv-pripeto"), 260);
+    risiSvezo();
+  }
+  // Radirka obriše, kar zadane, kot na papirju: poteze in tudi Evklidov zapis. Rezultat izgine ob dotiku, graf (velik,
+  // učenec v njem tudi piše) šele, ko radirka po njem podrgne vsaj DRGNI točk strani v potezi radirke, ki ni zbrisala
+  // nobene učenčeve poteze (brisanje oznake v grafu ne zbriše grafa).
+  function brisiPri(i, x, y) {
+    const a = aktivna;
+    const st = strani[i];
+    const r = 9 / kam.s;
+    let spremenjeno = false;
+    for (let k = st.poteze.length - 1; k >= 0; k--) {
+      const s = st.poteze[k];
+      if (zadene(s, x, y, r)) {
+        a.prvotne ||= st.poteze.slice();
+        st.poteze.splice(k, 1);
+        a.zbrisane.push(s);
+        spremenjeno = true;
+      }
+    }
+    const zadnja = a.zadnjaRadirka;
+    a.zadnjaRadirka = [x, y];
+    for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
+      const p = st.predmeti[k];
+      // graf in tabela (ideja 8) se zbrišeta šele, ko radirka po njima podrgne (ne ob brisanju zapisa ob njima)
+      const drgni = p.vrsta === "graf" || p.vrsta === "tabela";
+      if (!vPredmetu(p, x, y, drgni ? 0 : r, { tesno: true })) continue;
+      if (drgni) {
+        if (a.zbrisane.length) continue;
+        a.drgnjenje ||= new Map();
+        const pot = (a.drgnjenje.get(p) || 0) + (zadnja ? Math.hypot(x - zadnja[0], y - zadnja[1]) : 0);
+        a.drgnjenje.set(p, pot);
+        if (pot < DRGNI) continue;
+      }
+      a.prvotniP ||= st.predmeti.slice();
+      st.predmeti.splice(k, 1);
+      a.zbrisaniP.push(p);
+      spremenjeno = true;
+    }
+    if (spremenjeno) narisiKmalu();
+  }
+  function koncajPotezo(preklici = false) {
+    const a = aktivna;
+    aktivna = null;
+    if (!a) return;
+    clearTimeout(a.drzi);
+    const st = strani[a.i];
+    if (a.laso) return koncajLaso(a, preklici);
+    if (a.radirka) {
+      if (a.zbrisane.length || a.zbrisaniP.length) {
+        // Prvotni indeksi (posnetek pred brisanjem), naraščajoče: vstavljanje po vrsti vrne prvotni vrstni red.
+        const odstranjene = a.zbrisane.map((s) => [a.prvotne.indexOf(s), s]).sort((p, q) => p[0] - q[0]);
+        const pOdstranjeni = a.zbrisaniP.map((p) => [a.prvotniP.indexOf(p), p]).sort((p, q) => p[0] - q[0]);
+        zapisi({ stran: st, dodane: [], odstranjene, pDodani: [], pOdstranjeni });
+        obSpremembi(st);
+      }
+      risiSvezo();
+      return;
+    }
+    if (preklici || !a.s.pts.length) return risiSvezo();
+    const s = a.s;
+    pozabiPot(s);
+    // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
+    // nenarisana, krog izgine (razveljavi ga vrne).
+    if (s.o === "pero" && !s.r && tapPeresa(a)) {
+      const z = zankaPri(st.poteze, s.pts[0][0], s.pts[0][1], 10 / kam.s);
+      if (z) {
+        const krog = st.poteze[z.k];
+        const poteze = z.kateri.map((k) => st.poteze[k]);
+        st.poteze.splice(z.k, 1);
+        zapisi({ stran: st, dodane: [], odstranjene: [[z.k, krog]] });
+        narisi();
+        obSpremembi(st);
+        izbor = { i: a.i, poteze, okvir: okvirIzbora(poteze) };
+        risiSvezo();
+        obIzbor(izbor);
+        return;
+      }
+    }
+    // Dotik na grafu (točke na grafu, ideja 7): blizu ničle, presečišča ali teme označi točko, pika ostane nenarisana.
+    if (s.o === "pero" && !s.r && kratekDotik(a)) {
+      const [x, y] = s.pts[0];
+      const p = predmetPri(a.i, x, y);
+      if (p?.vrsta === "graf" && obDotikGrafa(a.i, p, x - p.x, y - p.y, DOTIK_TOCKE / kam.s)) return risiSvezo();
+    }
+    // Počečkaj za brisanje (samo prostoročno pero): poteze, ki jih čečka prečka, izginejo, čečka tudi.
+    if (s.o === "pero" && !s.r && isScratch(s.pts)) {
+      const zrtve = scratchVictims(st.poteze.map((p) => ({ tool: p.o === "pero" ? "pen" : "hl", pts: p.pts })), { pts: s.pts });
+      if (zrtve.length) {
+        const odstranjene = zrtve.map((k) => [k, st.poteze[k]]);
+        for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
+        zapisi({ stran: st, dodane: [], odstranjene });
+        narisi();
+        obSpremembi(st);
+        return;
+      }
+    }
+    // Zelo dolga poteza (več kot ~4000 točk) gre na strežnik kot več zaporednih potez (meja strežnika).
+    const deli = razdeli(s);
+    for (const d of deli) {
+      pozabiPot(d);
+      st.poteze.push(d);
+    }
+    zapisi({ stran: st, dodane: deli, odstranjene: [] });
+    risiSvezo();
+    if (s.o === "oznacevalec") narisi();
+    else for (const d of deli) dorisi(a.i, d);
+    obSpremembi(st);
+  }
+  // Poteza je dotik pisala (ali miške, ne prsta): kratka in na zaslonu manjša od 6 točk, da pika ali vejica ob krogu
+  // ostane zapis.
+  function tapPeresa(a) {
+    return a.tip !== "touch" && kratekDotik(a);
+  }
+  function kratekDotik(a) {
+    const b = okvir(a.s.pts);
+    return performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
+  }
+  // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
+  function koncajLaso(a, preklici) {
+    if (preklici) return risiSvezo();
+    const ob = okvir(a.pts);
+    if (Math.max(ob.w, ob.h) * kam.s < DOTIK) {
+      risiSvezo();
+      const p = predmetPri(a.i, a.pts[0][0], a.pts[0][1]);
+      if (p) obPredmet(a.i, p);
+      return;
+    }
+    const st = strani[a.i];
+    const kateri = zEksponenti(st.poteze, izbrane(st.poteze, a.pts));
+    if (!kateri.length) {
+      const p = predmetPri(a.i, (ob.x0 + ob.x1) / 2, (ob.y0 + ob.y1) / 2);
+      risiSvezo();
+      if (p) obPredmet(a.i, p);
+      return;
+    }
+    const poteze = kateri.map((k) => st.poteze[k]);
+    izbor = { i: a.i, poteze, okvir: okvirIzbora(poteze) };
+    risiSvezo();
+    obIzbor(izbor);
+  }
+  function pocistiIzbor() {
+    if (!izbor) return;
+    izbor = null;
+    risiSvezo();
+    obIzbor(null);
+  }
+
+  // Kretnja: en prst premika, dva premikata in povečujeta okoli sredine.
+  const sredinaKretnje = (ids) => {
+    const ps = ids.map((id) => kazalci.get(id)).filter(Boolean);
+    const cx = ps.reduce((a, p) => a + p.x, 0) / ps.length, cy = ps.reduce((a, p) => a + p.y, 0) / ps.length;
+    const d = ps.length > 1 ? Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) : 0;
+    return { cx, cy, d, n: ps.length };
+  };
+  function zacniKretnjo(id) {
+    if (!kretnja) kretnja = { ids: [] };
+    if (!kretnja.ids.includes(id)) kretnja.ids.push(id);
+    kretnja.ids = kretnja.ids.slice(-2);
+    kretnja.prej = sredinaKretnje(kretnja.ids);
+  }
+  function premakniKretnjo() {
+    const z = sredinaKretnje(kretnja.ids);
+    const p = kretnja.prej;
+    if (z.n !== p.n) return void (kretnja.prej = z);
+    const [wx, wy] = vSvet(p.cx, p.cy);
+    if (z.n > 1 && p.d > 0) kam.s *= z.d / p.d;
+    omejiPovecavo();
+    kam.x = wx - z.cx / kam.s;
+    kam.y = wy - z.cy / kam.s;
+    omeji();
+    kretnja.prej = z;
+    narisiKmalu();
+  }
+  const omejiPovecavo = () => (kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s)));
+
+  // Ravnilo s prsti: en prst premika, dva vrtita (pripne na 15°).
+  function premakniRavnilo() {
+    const z = sredinaKretnje(ravniloVlek.ids);
+    const p = ravniloVlek.prej;
+    if (z.n !== p.n) return void (ravniloVlek.prej = { ...z, kot: koti(ravniloVlek.ids) });
+    ravnilo.x += (z.cx - p.cx) / kam.s;
+    ravnilo.y += (z.cy - p.cy) / kam.s;
+    if (z.n > 1) {
+      const k = koti(ravniloVlek.ids);
+      ravniloVlek.surovKot += k - p.kot;
+      ravnilo.kot = pripniKotRavnila(ravniloVlek.surovKot);
+      z.kot = k;
+    }
+    ravniloVlek.prej = { ...z, kot: z.kot ?? p.kot };
+    postaviRavnilo();
+  }
+  const koti = (ids) => {
+    const [a, b] = ids.map((id) => kazalci.get(id));
+    return a && b ? Math.atan2(b.y - a.y, b.x - a.x) : 0;
+  };
+  function postaviRavnilo() {
+    ravniloEl.hidden = !ravnilo;
+    if (!ravnilo) return;
+    const s = kam.s;
+    const w = RAVNILO.dolzina * s, h = RAVNILO.sirina * s;
+    const cx = (ravnilo.x - kam.x) * s, cy = (ravnilo.y - kam.y) * s;
+    Object.assign(ravniloEl.style, { width: `${w}px`, height: `${h}px`, transform: `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${ravnilo.kot}rad)` });
+    const mm = (KARO / 5) * s;
+    ravniloEl.style.setProperty("--zv-mm", `${mm}px`); // 1 mm na zaslonu (oznake na ravnilu)
+    ravniloEl.style.setProperty("--zv-mal", `${mm < 3 ? mm * 5 : mm}px`); // pri majhni povečavi samo pol centimetra
+
+  }
+
+  function dol(e) {
+    const tip = e.pointerType || "mouse";
+    const zdaj = performance.now();
+    const [x, y] = tockaDogodka(e);
+    if (tip === "pen") {
+      lastPen = zdaj;
+      if (!samoBranje && (!penOnly || zdaj - penZapisan > 60000)) {
+        penOnly = true;
+        penZapisan = zdaj;
+        zabeleziPisalo();
+      }
+      // Dlan se je dotaknila pred pisalom: njena poteza se zavrže, pisalo ima prednost.
+      if (aktivna?.tip === "touch") koncajPotezo(true);
+    }
+    if (tip === "touch" && !penOnly && !samoBranje && zdaj - lastPen < 1500) return; // dlan ob pisalu
+    kazalci.set(e.pointerId, { x, y, tip, t: zdaj, x0: x, y0: y });
+    try {
+      oder.setPointerCapture(e.pointerId);
+    } catch {}
+    e.preventDefault();
+    const piseTa = !samoBranje && (tip === "pen" || tip === "mouse" ? e.button === 0 || e.button === 5 : !penOnly);
+    if (tip === "touch" && aktivna?.tip === "touch" && !aktivna.radirka) {
+      // Drugi prst: na začetku poteze je to kretnja (poteza se prekliče), pozneje se prezre.
+      if (zdaj - aktivna.t0 < 250 || aktivna.surove.length < 6) {
+        const prvi = aktivna.id;
+        koncajPotezo(true);
+        zacniKretnjo(prvi);
+        zacniKretnjo(e.pointerId);
+      }
+      return;
+    }
+    if (aktivna) return;
+    if (ravniloVlek && tip === "touch") {
+      ravniloVlek.ids = [...ravniloVlek.ids, e.pointerId].slice(-2);
+      ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: koti(ravniloVlek.ids) };
+      return;
+    }
+    if (kretnja) return zacniKretnjo(e.pointerId);
+    if (tip === "touch" && ravnilo && naRavnilu(vSvet(x, y), ravnilo)) {
+      ravniloVlek = { ids: [e.pointerId], surovKot: ravnilo.kot };
+      ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: 0 };
+      return;
+    }
+    if (piseTa && zacniPotezo(e, tip === "pen" ? "pen" : tip, e.button === 5 || (e.buttons & 32) === 32)) return;
+    zacniKretnjo(e.pointerId);
+  }
+  function premik(e) {
+    const k = kazalci.get(e.pointerId);
+    if (!k) return;
+    [k.x, k.y] = tockaDogodka(e);
+    if (aktivna?.id === e.pointerId) return dodaj(e);
+    if (ravniloVlek?.ids.includes(e.pointerId)) return premakniRavnilo();
+    if (kretnja?.ids.includes(e.pointerId)) premakniKretnjo();
+  }
+  function gor(e) {
+    const k = kazalci.get(e.pointerId);
+    kazalci.delete(e.pointerId);
+    if (aktivna?.id === e.pointerId) koncajPotezo(e.type === "pointercancel" && aktivna.tip === "touch");
+    if (ravniloVlek?.ids.includes(e.pointerId)) {
+      ravniloVlek.ids = ravniloVlek.ids.filter((i) => i !== e.pointerId);
+      if (!ravniloVlek.ids.length) ravniloVlek = null;
+      else ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: 0 };
+    }
+    if (kretnja?.ids.includes(e.pointerId)) {
+      kretnja.ids = kretnja.ids.filter((i) => i !== e.pointerId);
+      if (!kretnja.ids.length) {
+        kretnja = null;
+        narisi();
+      } else kretnja.prej = sredinaKretnje(kretnja.ids);
+    }
+    // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
+    if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {
+      const zdaj = performance.now();
+      const tap = zdaj - lastPen > 500 && zdaj - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size;
+      if (!tap) zadnjiDotik = null;
+      else if (zadnjiDotik && zdaj - zadnjiDotik.t < 400 && Math.hypot(k.x - zadnjiDotik.x, k.y - zadnjiDotik.y) < 48) {
+        zadnjiDotik = null;
+        obDvojniDotik();
+      } else zadnjiDotik = { t: zdaj, x: k.x, y: k.y };
+    }
+  }
+  function kolesce(e) {
+    e.preventDefault();
+    const [x, y] = tockaDogodka(e);
+    if (e.ctrlKey || e.metaKey) {
+      const [wx, wy] = vSvet(x, y);
+      kam.s *= Math.exp(-e.deltaY * 0.01);
+      omejiPovecavo();
+      kam.x = wx - x / kam.s;
+      kam.y = wy - y / kam.s;
+    } else {
+      const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
+      kam.x += (e.deltaX * f) / kam.s;
+      kam.y += (e.deltaY * f) / kam.s;
+    }
+    omeji();
+    narisiKmalu();
+  }
+  oder.addEventListener("pointerdown", dol);
+  oder.addEventListener("pointermove", premik);
+  oder.addEventListener("pointerup", gor);
+  oder.addEventListener("pointercancel", gor);
+  oder.addEventListener("lostpointercapture", (e) => kazalci.has(e.pointerId) && gor(e));
+  oder.addEventListener("wheel", kolesce, { passive: false });
+  oder.addEventListener("contextmenu", (e) => e.preventDefault());
+  const ro = new ResizeObserver(() => velikost());
+  ro.observe(oder);
+  velikost();
+
+  return {
+    narisi,
+    // pisalo je na strani ali je bilo pravkar (dotik dlani ob pisalu ni dotik drsnika)
+    peroNedavno: () => aktivna?.tip === "pen" || performance.now() - lastPen < 1500,
+    get tekoca() {
+      return tekoca;
+    },
+    pojdiNaStran(i) {
+      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s;
+      omeji();
+      narisi();
+    },
+    dodajStran(stran, i) {
+      for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
+      stran.predmeti ||= [];
+      strani.splice(i, 0, stran);
+      narisi();
+    },
+    odstraniStran(i) {
+      if (izbor) pocistiIzbor();
+      const [st] = strani.splice(i, 1);
+      for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
+      obZgodovini();
+      omeji();
+      narisi();
+    },
+    zamenjajStran(i, stran) {
+      for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
+      stran.predmeti ||= [];
+      if (izbor?.i === i) pocistiIzbor();
+      const st = strani[i];
+      for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
+      strani[i] = stran;
+      obZgodovini();
+      narisi();
+    },
+    // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
+    skrijPredmete(da) {
+      skrito = !!da;
+      plastPredmetov.hidden = skrito;
+      return skrito;
+    },
+    dodajPredmet(i, p) {
+      const st = strani[i];
+      if (!st) return;
+      if (skrito) obPokaziPredmete();
+      st.predmeti.push(p);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
+      narisi();
+      obSpremembi(st);
+    },
+    // več predmetov naenkrat (ocene vseh korakov izpeljave): en korak zgodovine
+    dodajPredmete(i, ps) {
+      const st = strani[i];
+      if (!st || !ps.length) return;
+      if (skrito) obPokaziPredmete();
+      st.predmeti.push(...ps);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [...ps], pOdstranjeni: [] });
+      narisi();
+      obSpremembi(st);
+    },
+    zamenjajPredmet(star, nov) {
+      if (skrito) obPokaziPredmete();
+      const st = strani.find((s) => s.predmeti.includes(star));
+      if (!st) return;
+      const k = st.predmeti.indexOf(star);
+      st.predmeti.splice(k, 1);
+      st.predmeti.push(nov);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [nov], pOdstranjeni: [[k, star]] });
+      narisi();
+      obSpremembi(st);
+    },
+    odstraniPredmet(p) {
+      const st = strani.find((s) => s.predmeti.includes(p));
+      if (!st) return;
+      const k = st.predmeti.indexOf(p);
+      st.predmeti.splice(k, 1);
+      zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [], pOdstranjeni: [[k, p]] });
+      narisi();
+      obSpremembi(st);
+    },
+    // Element predmeta (po izrisu se lahko spremeni širina; za postavitev in preizkuse).
+    elementPredmeta: (p) => elementi.get(p) || null,
+    // predmeti strani i se izrišejo znova (spremenljivke na strani: spremenjeno »a = …«)
+    osveziPredmete(i) {
+      const st = strani[i];
+      if (!st) return;
+      for (const p of st.predmeti || []) {
+        const el = elementi.get(p);
+        if (el) (el.remove(), elementi.delete(p));
+      }
+      narisi();
+    },
+    // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
+    naZaslonu(i, b) {
+      return { x: (b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };
+    },
+    get izbor() {
+      return izbor;
+    },
+    pocistiIzbor,
+    razveljavi() {
+      const v = zgodovina.pop();
+      if (v) (naprej.push(v), uporabi(v, true));
+    },
+    ponovi() {
+      const v = naprej.pop();
+      if (v) (zgodovina.push(v), uporabi(v, false));
+    },
+    lahkoRazveljavi: () => zgodovina.length > 0,
+    lahkoPonovi: () => naprej.length > 0,
+    preklopiRavnilo() {
+      if (ravnilo) ravnilo = null;
+      else {
+        const [x, y] = vSvet(vw / 2, vh / 2);
+        ravnilo = { x, y, kot: 0 };
+      }
+      postaviRavnilo();
+      return !!ravnilo;
+    },
+    get ravnilo() {
+      return ravnilo;
+    },
+    unici() {
+      ro.disconnect();
+      cancelAnimationFrame(rafId);
+      if (aktivna) clearTimeout(aktivna.drzi);
+    },
+  };
+}
