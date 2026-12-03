@@ -841,3 +841,43 @@ test("Zvezek 2: zapis starejšega odjemalca (brez pr: 1) ne izbriše Evklidovih 
     assert.equal(v.pr, undefined, "oznaka se ne shrani");
   });
 });
+
+test("Zvezek: računi z enotami (5 km + 300 m = 5,3 km; 72 km/h → m/s = 20 m/s; različni količini ne gresta skupaj)", opts, async () => {
+  await withServer(["5 km + 300 m", "72 km/h → m/s", "5 m + 2 s"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Fizika" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const izberi = async (y) => {
+      await napisiRacun(p, 100, y);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, y + 15, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value, null, { timeout: 15000 });
+    };
+    const rezultati = () => p.evaluate(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].map((e) => e.textContent.replace(/\s+/g, "")));
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await izberi(200);
+      await p.waitForFunction(() => /5,3/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="racun"]').length === 1, null, { timeout: 15000 });
+      await izberi(320);
+      await p.waitForFunction(() => /20/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="racun"]').length === 2, null, { timeout: 15000 });
+      await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].some((e) => /20m\/s/.test(e.textContent.replace(/\s+/g, ""))), null, { timeout: 15000 });
+      const r = await rezultati();
+      assert.ok(r.some((x) => /5,3km/.test(x)), JSON.stringify(r));
+      await posnetek(p, "20-enote");
+      // metri in sekunde: sporočilo kalkulatorja, nič se ne zapiše
+      await izberi(440);
+      await p.waitForFunction(() => /enot/i.test(document.querySelector(".zv-prepis")?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(await p.locator('.zv-prepis [data-dejanje="racun"]').isDisabled(), true);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
