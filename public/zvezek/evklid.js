@@ -206,6 +206,8 @@ const ZNAKI_TEX = {
 const PRAZNO_TEX = new Set([",", "!", ":", "left", "right", "displaystyle", "textstyle", "big", "Big", "bigl", "bigr"]);
 // »\ « (za ⇒) ne vzame kvadratka: zapis varčuje s prostorom (j 3. 12. 2026)
 const PRESLEDEK_TEX = { " ": 0, ";": 1, quad: 1, qquad: 2 };
+// imena funkcij (\cos x) so navadne črke
+const FUNKCIJE = new Set(["sin", "cos", "tan", "cot", "tg", "ctg", "sec", "csc", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "ln", "log", "lg", "exp", "lim", "min", "max", "det", "sgn"]);
 const MNOZICE = { R: "ℝ", Z: "ℤ", N: "ℕ", Q: "ℚ", C: "ℂ" };
 
 // TeX rezultata → seznam celic: { z } znak, { z, tes } vejica na črti med kvadratkoma (gor: stopinja v kotu), { pr } prazen kvadratek, { pod | nad: [celice] }, { ul: [števec, imenovalec] },
@@ -280,6 +282,7 @@ export function celiceIzTex(tex) {
         else if (PRAZNO_TEX.has(m)) {
           // \left( → oklepaj ostane kot navaden znak
         } else if (ZNAKI_TEX[m]) out.push({ z: ZNAKI_TEX[m] });
+        else if (FUNKCIJE.has(m)) out.push(...[...m].map((z) => ({ z })));
         else if (m === "frac" || m === "dfrac" || m === "tfrac") out.push({ ul: [skupina(), skupina()] });
         else if (m === "sqrt") {
           if (t[i] === "[") napaka();
@@ -303,6 +306,14 @@ export function celiceIzTex(tex) {
       if (out[k].z === "," || out[k].z === ".") out[k] = { z: out[k].z, tes: 1 };
       else if (!out[k - 1].z || out[k - 1].tes) continue;
       else if (out[k].z === "°") out[k] = { z: "°", tes: 1, gor: 1 };
+    }
+    // en znak v indeksu ali eksponentu (x₁, x²) ob znaku pred njim, brez svojega kvadratka, kot pišemo z roko
+    for (let k = 1; k < out.length; k++) {
+      const v = out[k].pod || out[k].nad;
+      const prej = out[k - 1];
+      // pred širokim znakom (≈, ∈ …) indeks ostane v svojem kvadratku, da se ne zaleti vanj
+      const za = out[k + 1]?.z;
+      if (v && v.length === 1 && v[0].z && !v[0].tes && prej.z && !prej.tes && !SIROKI.has(za) && !SIROKI_OZKO.has(za)) out[k].ob = 1;
     }
     // odvod (f′, y″): črtica zgoraj desno ob znaku, brez svojega kvadratka (j 3. 12. 2026)
     for (let k = 1; k < out.length; k++) {
@@ -329,11 +340,11 @@ export function mereCelic(n, mreza = KARO) {
   const ch = n * mreza;
   const cw = Math.ceil(n / 2) * mreza;
   const f = n === 1 ? 1.5 * ch : Math.min(1.2 * ch, 2.2 * cw);
-  return { cw, ch, f, ozko: f > 1.25 * cw, pol: n === 2 };
+  return { cw, ch, f, ozko: f > 1.6 * cw, pol: n === 2 };
 }
 // Širši znaki (pisava KaTeX, Caveat jih nima) vzamejo dva kvadratka.
-const SIROKI = new Set(["⇒", "⇔", "⇐", "→", "∞"]);
-const SIROKI_OZKO = new Set(["≈", "∈", "∉", "±", "∓", "≤", "≥", "≠", "∪", "∩", "∅", "ℝ", "ℤ", "ℕ", "ℚ", "ℂ", "×", "…", "∖", "Δ"]);
+const SIROKI = new Set(["⇒", "⇔", "⇐", "→"]);
+const SIROKI_OZKO = new Set(["≈", "∈", "∉", "±", "∓", "≤", "≥", "≠", "∪", "∩", "∅", "ℝ", "ℤ", "ℕ", "ℚ", "ℂ", "×", "…", "∖", "Δ", "∞"]);
 const kvadratkov = (z, ozko) => (SIROKI.has(z) || (ozko && SIROKI_OZKO.has(z)) ? 2 : 1);
 
 // Širina celic v kvadratkih (indeks in eksponent: pol kvadratka na znak, zaokroženo na cele kvadratke,
@@ -344,6 +355,7 @@ export function sirinaCelic(v, ozko = false) {
     if (c.tes) continue;
     if (c.pr) w += 1;
     else if (c.z) w += kvadratkov(c.z, ozko);
+    else if (c.ob) continue;
     else if (c.pod || c.nad) w += Math.max(1, Math.ceil(sirinaCelic(c.pod || c.nad, ozko) / 2));
     else if (c.ul) w += Math.max(sirinaCelic(c.ul[0], ozko), sirinaCelic(c.ul[1], ozko), 1);
     else if (c.kor) w += 1 + sirinaCelic(c.kor, ozko);
@@ -378,10 +390,12 @@ function htmlCelic(v, esc, ozko, pol = false) {
     .map((c) => {
       if (c.pr) return '<span class="zv-c"></span>';
       if (c.tes) return `<span class="zv-c-tes${c.gor ? " zv-c-gor" : ""}${c.odv ? " zv-c-odv" : ""}">${esc(c.z)}</span>`;
+      // pri enem kvadratku (ne ozko) gre ≈, ∈, ± … manjši v en kvadratek, da zapis ni raztegnjen
+      if (c.z && !ozko && SIROKI_OZKO.has(c.z)) return `<span class="zv-c zv-c-sim">${esc(c.z)}</span>`;
       if (c.z) return kvadratkov(c.z, ozko) === 2 ? `<span class="zv-c" style="--k:2">${esc(c.z)}</span>` : `<span class="zv-c">${esc(c.z)}</span>`;
       if (c.pod || c.nad) {
         const w = Math.max(1, Math.ceil(sirinaCelic(c.pod || c.nad, ozko) / 2));
-        return `<span class="zv-c-${c.pod ? "pod" : "nad"}" style="--n:${w}">${htmlCelic(c.pod || c.nad, esc, ozko, pol)}</span>`;
+        return `<span class="zv-c-${c.pod ? "pod" : "nad"}${c.ob ? " zv-c-ob" : ""}" style="--n:${w}">${htmlCelic(c.pod || c.nad, esc, ozko, pol)}</span>`;
       }
       if (c.ul) {
         const w = Math.max(sirinaCelic(c.ul[0], ozko), sirinaCelic(c.ul[1], ozko), 1);

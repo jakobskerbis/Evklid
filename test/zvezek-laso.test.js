@@ -242,6 +242,13 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(sirinaCelic(celiceIzTex("10^{30}")), 3);
   assert.equal(sirinaCelic(celiceIzTex("2\\sqrt{2}")), 3);
   assert.equal(sirinaCelic(celiceIzTex("x = \\sqrt{2}"), true), 4, "koren (kljukica) je en kvadratek tudi pri ozkih znakih");
+  // en znak v indeksu ali eksponentu ob znaku brez svojega kvadratka; dva znaka vzameta kvadratek
+  assert.equal(sirinaCelic(celiceIzTex("x_{1} = 2")), 3);
+  assert.equal(sirinaCelic(celiceIzTex("3x^{2}")), 2);
+  assert.equal(sirinaCelic(celiceIzTex("x_{1,2}")), 2);
+  assert.equal(sirinaCelic(celiceIzTex("2e^{2x}")), 3);
+  // imena funkcij so črke
+  assert.equal(celiceIzTex("\\cos\\left(x\\right)").map((c) => c.z).join(""), "cos(x)");
   // odvod: črtica ob znaku brez svojega kvadratka, dve črtici skupaj (j 3. 12. 2026)
   assert.deepEqual(celiceIzTex("f'(x)").slice(0, 3), [{ z: "f" }, { z: "′", tes: 1, gor: 1, odv: 1 }, { z: "(" }]);
   assert.equal(sirinaCelic(celiceIzTex("f'(x) = 2x")), 7);
@@ -256,7 +263,7 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   assert.equal(celiceIzTex("\\sqrt[3]{2}"), null);
   assert.equal(celiceIzTex(""), null);
   // mere: do dveh kvadratkov visoko je znak širok en kvadratek, tri visoko dva
-  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 30, ozko: true, pol: false });
+  assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 30, ozko: false, pol: false });
   assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true, pol: true });
   assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true, pol: false });
   // prelom dolgega rezultata na \quad v vrstice stolpca

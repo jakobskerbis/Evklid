@@ -171,6 +171,9 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-c-gor { align-items: flex-start; font-size: 0.7em; height: calc(var(--ch) / 0.7); line-height: 1; }
 .zv-c-nad, .zv-c-pod { display: inline-flex; flex: none; height: calc(2 * var(--ch)); width: calc(var(--n, 1) * 2 * var(--cw)); font-size: 0.5em; align-items: flex-start; align-self: center; }
 .zv-c-pod { align-items: flex-end; }
+/* en znak v indeksu ali eksponentu: ob znaku pred njim, na meji kvadratkov (brez svojega kvadratka) */
+.zv-c-ob { width: 0; justify-content: flex-start; transform: translateX(-0.12em); }
+.zv-c-sim { font-size: 0.75em; width: calc(var(--k, 1) * var(--cw) / 0.75); height: calc(var(--ch) / 0.75); }
 .zv-c-ul { display: inline-flex; flex-direction: column; flex: none; width: calc(var(--n, 1) * var(--cw)); }
 .zv-c-ul > span { display: flex; justify-content: center; height: var(--ch); }
 .zv-c-ul > span:first-child { position: relative; }
