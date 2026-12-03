@@ -15,7 +15,7 @@
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, STRAN_W } from "./poteza.js";
+import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
 import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
@@ -315,13 +315,13 @@ export function celiceIzTex(tex) {
 
 // Mere zapisa po kvadratkih za pisavo, visoko n kvadratkov kara: znak je širok en kvadratek (n ≤ 2) ali dva (n = 3),
 // kot pišemo v karo zvezek; f: velikost pisave (Caveat), ozko: znak je ožji od višine (puščice, ≈ … dobijo dva).
-// Pri enem kvadratku je pisava malo večja (kot učenčeva vrstica). pol: ulomek v eni vrstici (števec in imenovalec
-// vsak v pol vrstice, črta na črti kara v sredini), ko je vrstica visoka vsaj dva kvadratka (varčno s prostorom).
+// Pri enem kvadratku je pisava malo večja (kot učenčeva vrstica). pol: preprost ulomek v eni vrstici (števec in
+// imenovalec vsak v enem kvadratku, črta na črti kara v sredini) pri dva kvadratka visoki vrstici (varčno s prostorom).
 export function mereCelic(n, mreza = KARO) {
   const ch = n * mreza;
   const cw = Math.ceil(n / 2) * mreza;
   const f = n === 1 ? 1.5 * ch : Math.min(1.2 * ch, 2.2 * cw);
-  return { cw, ch, f, ozko: f > 1.25 * cw, pol: n >= 2 };
+  return { cw, ch, f, ozko: f > 1.25 * cw, pol: n === 2 };
 }
 // Širši znaki (pisava KaTeX, Caveat jih nima) vzamejo dva kvadratka.
 const SIROKI = new Set(["⇒", "⇔", "⇐", "→", "∞"]);
@@ -358,6 +358,12 @@ export function vrsticeCelic(v, najvec, ozko = false) {
 // Najdaljši nedeljivi del zapisa (v kvadratkih): določa, ali zapis pri tej velikosti sploh gre v stolpec.
 export const najdaljsiDel = (v, ozko = false) => Math.max(0, ...vrsticeCelic(v, 0, ozko).map((d) => sirinaCelic(d, ozko)));
 export const imaUlomek = (v) => (v || []).some((c) => c.ul || (c.kor && imaUlomek(c.kor)) || ((c.pod || c.nad) && imaUlomek(c.pod || c.nad)));
+// Ulomek gre v eno vrstico (mereCelic pol), ko sta števec in imenovalec iz samih znakov, presledkov, vejic ter
+// eksponentov in indeksov iz znakov; koren ali ulomek v njem bi bil v pol vrstice previsok, zato ta ostane čez dve.
+const preprosto = (v) => v.every((c) => c.pr || c.z || ((c.pod || c.nad) && preprosto(c.pod || c.nad)));
+const vEni = (c, pol) => pol && preprosto(c.ul[0]) && preprosto(c.ul[1]);
+// Ali je v zapisu ulomek čez dve vrstici kara (v eksponentu ali indeksu je s pol pisave visok le eno vrstico).
+const visokUlomek = (v, pol) => v.some((c) => (c.ul && !vEni(c, pol)) || (c.kor && visokUlomek(c.kor, pol)));
 
 function htmlCelic(v, esc, ozko, pol = false) {
   return v
@@ -371,7 +377,7 @@ function htmlCelic(v, esc, ozko, pol = false) {
       }
       if (c.ul) {
         const w = Math.max(sirinaCelic(c.ul[0], ozko), sirinaCelic(c.ul[1], ozko), 1);
-        return `<span class="zv-c-ul${pol ? " zv-c-ul-pol" : ""}" style="--n:${w}"><span>${htmlCelic(c.ul[0], esc, ozko, pol)}</span><span>${htmlCelic(c.ul[1], esc, ozko, pol)}</span></span>`;
+        return `<span class="zv-c-ul${vEni(c, pol) ? " zv-c-ul-pol" : ""}" style="--n:${w}"><span>${htmlCelic(c.ul[0], esc, ozko, pol)}</span><span>${htmlCelic(c.ul[1], esc, ozko, pol)}</span></span>`;
       }
       if (c.kor) return `<span class="zv-c"${kvadratkov("√", ozko) === 2 ? ' style="--k:2"' : ""}>√</span><span class="zv-c-kor">${htmlCelic(c.kor, esc, ozko, pol)}</span>`;
       return "";
@@ -389,17 +395,18 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
   // n kvadratkov visoka pisava (laso.js rezultatNaCrto: v = 0,9·n·mreza); vrstica zapisa leži med črtama kara
   // (crta − ch, crta), ulomek s črto na spodnji črti vrstice. Dolg zapis se prelomi v vrstice do roba stolpca
   // (delitev strani); kar tudi tako ne gre na stran, ostane v KaTeX.
-  const m = mereCelic(Math.max(1, Math.min(3, Math.round((p.v || 18) / (0.9 * (mreza || 1))))), mreza);
+  const n = Math.max(1, Math.min(3, Math.round((p.v || 18) / (0.9 * (mreza || 1)))));
+  // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo (tudi po urejanju)
+  const m = mereCelic(n === 3 && celice && imaUlomek(celice) ? 2 : n, mreza);
   const x = p.x || 0;
-  const rob = (x < DELITEV_X - 1 ? DELITEV_X : STRAN_W) - 4;
+  const rob = (x < DELITEV_X - 1 ? DELITEV_X : STRAN_W) - 12; // kot laso.js rezultatNaCrto (rob 12)
   const vrstice = celice ? vrsticeCelic(celice, Math.max(1, Math.floor((rob - x) / m.cw)), m.ozko) : null;
   const sirina = vrstice ? Math.max(...vrstice.map((v) => sirinaCelic(v, m.ozko))) * m.cw : 0;
-  if (celice && x + sirina > STRAN_W + 1) celice = null;
+  if (celice && (!vrstice.length || x + sirina > STRAN_W + 1)) celice = null;
   if (celice) {
     let crta = Math.round((p.y + 2 + 0.32 * (p.v || 18)) / mreza) * mreza;
     // mere v em pisave (zvezek.css .zv-c: var(--cw) × var(--ch)), da eksponent in indeks s pol pisave dobita pol
-    // kvadratka. Element (višina 0, translateY(−50 %) brez učinka) ima zgornji rob na p.y; vrstice so postavljene
-    // od tam: vsaka med črtama kara, z visokim ulomkom (en kvadratek visoka vrstica) čez dve.
+    // kvadratka. Vsaka vrstica leži med črtama kara, z visokim ulomkom čez dve.
     el.style.fontSize = `${m.f.toFixed(2)}px`;
     el.style.width = `${sirina}px`;
     el.classList.add("zv-celice");
@@ -408,8 +415,8 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
     const vrste = [];
     let dno = vrh;
     for (const v of vrstice) {
-      // ulomek čez dve vrstici kara samo pri enem kvadratku visoki vrstici (pri višji je v njej, mereCelic pol)
-      const ul = imaUlomek(v) && !m.pol;
+      // ulomek čez dve vrstici kara, razen preprostega v dva kvadratka visoki vrstici (mereCelic pol)
+      const ul = visokUlomek(v, m.pol);
       // nova vrstica pod prejšnjo; pri enem kvadratku visoki pisavi en kvadratek razmika (kot v zvezku)
       if (vrste.length) crta = dno + m.ch + (m.pol ? 0 : mreza);
       const h = ul ? 2 * m.ch : m.ch;
@@ -417,6 +424,10 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
       vrste.push({ v, zgoraj });
       dno = zgoraj + h;
     }
+    // prelomljen zapis ostane na strani: pri dnu strani se ves dvigne za cele kvadratke
+    const gor = Math.min(vrh, Math.max(0, Math.ceil((dno - STRAN_H) / mreza) * mreza));
+    for (const r of vrste) r.zgoraj -= gor;
+    const vrh0 = vrh - gor;
     // element je visok kot vse vrstice; stran.js ga sredini na p.y (translateY(−50 %)), zato so vrstice postavljene
     // od njegovega zgornjega roba (p.y − višina / 2)
     const visina = dno - vrh;
@@ -425,8 +436,9 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
       .map(({ v, zgoraj }) => `<span class="zv-celice-v" style="--cw:${em(m.cw)};--ch:${em(m.ch)};top:${(zgoraj - (p.y - visina / 2)).toFixed(2)}px">${htmlCelic(v, escHtml, m.ozko, m.pol)}</span>`)
       .join("");
     // vidni pas v točkah strani (stran.js vPredmetu, radirka in laso): vse vrstice zapisa
-    el.dataset.vrh = String(vrh);
+    el.dataset.vrh = String(vrh0);
     el.dataset.vis = String(visina);
+    el.dataset.ch = String(m.ch);
     el.innerHTML = html;
     el.dataset.ok = "1";
     return r;
@@ -436,6 +448,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0 }) {
   el.classList.remove("zv-celice");
   delete el.dataset.vrh;
   delete el.dataset.vis;
+  delete el.dataset.ch;
   el.style.fontSize = `${p.v || 24}px`;
   // stopinje kot znak »°« (pisava roke ga ima), ne nadpisan krožec \circ, ki se v pisavi roke zlije s števko
   el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;

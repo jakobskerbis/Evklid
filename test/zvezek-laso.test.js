@@ -252,7 +252,7 @@ test("zapis po kvadratkih kara: znak v kvadratek, vejica in stopinja na črti, u
   // mere: do dveh kvadratkov visoko je znak širok en kvadratek, tri visoko dva
   assert.deepEqual(mereCelic(1, 20), { cw: 20, ch: 20, f: 30, ozko: true, pol: false });
   assert.deepEqual(mereCelic(2, 20), { cw: 20, ch: 40, f: 44, ozko: true, pol: true });
-  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true, pol: true });
+  assert.deepEqual(mereCelic(3, 20), { cw: 40, ch: 60, f: 72, ozko: true, pol: false });
   // prelom dolgega rezultata na \quad v vrstice stolpca
   const dolg = celiceIzTex("\\Rightarrow\\ x_{1} = 30^{\\circ},\\quad x_{2} = 150^{\\circ},\\quad x \\in [0^{\\circ};\\,360^{\\circ})");
   const vr = vrsticeCelic(dolg, 14);

@@ -18,7 +18,7 @@ import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
-import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, najdaljsiDel, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
+import { slikaIzbora, preberi, izrisiRacun, izrisiGraf, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice } from "./laso.js";
 import { KARO } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -34,6 +34,12 @@ export function t(key, vars = {}) {
   for (const d of dicts) if (d[key] !== undefined) return d[key].replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
   return tg(key, vars);
 }
+// Graf v delu strani st (stolpec): v ožjem stolpcu (stranski računi) manjši, na celih kvadratkih.
+function velikostGrafa(st) {
+  const w = Math.min(GRAF_W, Math.floor((st.x1 - st.x0 - 24) / KARO) * KARO);
+  return { w, h: w < GRAF_W ? Math.round((w * GRAF_H) / GRAF_W / KARO) * KARO : GRAF_H };
+}
+
 // Prevod samo v živem jeziku vmesnika (prvi živi v verigi, npr. sr → hr, fr → en); slovenščina je v sl.js.
 function loadDicts() {
   const code = uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c));
@@ -279,9 +285,8 @@ async function odpriZvezek(zid) {
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
     if (dejanje === "graf") {
       // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
-      const sw = Math.min(GRAF_W, Math.floor((st.x1 - st.x0 - 24) / KARO) * KARO);
-      const sh = sw < GRAF_W ? Math.round((sw * GRAF_H) / GRAF_W / KARO) * KARO : GRAF_H;
-      const m = grafNaKaro(mestoGrafa(ok, { w: sw, h: sh, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
+      const { w, h } = velikostGrafa(st);
+      const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
       pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m });
     } else {
       // velikost po višini ene vrstice učenčevega zapisa (sistem v dveh vrsticah ne da dvojne velikosti)
@@ -297,13 +302,16 @@ async function odpriZvezek(zid) {
       let sirina = 0;
       if (celice) {
         let n = hv < 1.25 * KARO ? 1 : hv < 2.1 * KARO ? 2 : 3;
+        // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo
+        if (n === 3 && imaUlomek(celice)) n = 2;
         const del = (n) => najdaljsiDel(celice, mereCelic(n).ozko) * mereCelic(n).cw;
         while (n > 1 && del(n) > prostor) n--;
         if (del(n) <= prostor) {
           v = n * 0.8 * KARO;
           const cela = sirinaCelic(celice, mereCelic(n).ozko) * mereCelic(n).cw;
           // desno od zapisa, ko gre tja vsaj najdaljši del (preostanek se prelomi v vrstice pod njim)
-          const desno = st.x1 - 24 - ok.x1;
+          // na celih kvadratkih in en kvadratek manj, da rezultatNaCrto ne zamakne rezultata v zapis
+          const desno = Math.floor((st.x1 - 24 - ok.x1) / KARO) * KARO - KARO;
           sirina = cela <= desno ? cela : del(n) <= desno ? desno : Math.min(prostor, cela);
         }
       }
@@ -344,7 +352,12 @@ async function odpriZvezek(zid) {
     const ok = p.vrsta === "graf" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
     const osnova = { id: noviId(), vnos, c: p.c, ...kot };
     const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
-    pogon.zamenjajPredmet(p, dejanje === "graf" ? { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w: GRAF_W, h: GRAF_H }), predloga) } : { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga) });
+    // ostane v svojem delu strani (delitev strani), kot ob novem zapisu (izberi)
+    const st = stolpec(ok, predloga);
+    if (dejanje === "graf") {
+      const { w, h } = velikostGrafa(st);
+      pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), predloga, { W: st.x1, x0: st.x0 }) });
+    } else pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, x0: st.x0 }) });
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).

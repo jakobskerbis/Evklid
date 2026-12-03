@@ -312,10 +312,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     strani.forEach((st, i) => {
       for (const p of st.predmeti || []) {
         videni.add(p);
-        const h = p.vrsta === "graf" ? p.h : (p.v || 24) * 2.1;
-        const top = oy(i) + (p.vrsta === "graf" ? p.y : p.y - h / 2);
-        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         let el = elementi.get(p);
+        // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
+        const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
+        const h = p.vrsta === "graf" ? p.h : vis || (p.v || 24) * 2.1;
+        const top = oy(i) + (p.vrsta === "graf" ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
         if (!el && !vidno) continue;
         if (!el) {
@@ -345,7 +347,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // zapis po kvadratkih (evklid.js izrisiRacun): vidni pas vrstice kara; radirka malo ožje, laso malo širše
     const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
     if (vis) {
-      const u = tesno ? -0.1 * vis : 0.25 * vis;
+      // rob po višini ene vrstice (ne vseh vrstic prelomljenega zapisa)
+      const ch = Number(el.dataset.ch) || vis;
+      const u = tesno ? -0.1 * ch : 0.25 * ch;
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
