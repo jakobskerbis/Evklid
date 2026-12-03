@@ -259,8 +259,8 @@
   "zv.result.hiddenShort": "rejtett eredmény",
   "zv.result.shown": "Eredmény megjelenítve.",
   "zv.fingers.undone": "Visszavonva",
-  "zv.fingers.redone": "Ismételve",
+  "zv.fingers.redone": "Újra végrehajtva",
   "zv.fingers.noUndo": "Nincs mit visszavonni",
-  "zv.fingers.noRedo": "Nincs mit megismételni",
-  "zv.fingers.hint": "Tipp: két ujjal koppintva visszavonod, három ujjal megismétled."
+  "zv.fingers.noRedo": "Nincs mit újra végrehajtani",
+  "zv.fingers.hint": "Tipp: két ujjal koppintva visszavonod, három ujjal újra végrehajtod."
 }

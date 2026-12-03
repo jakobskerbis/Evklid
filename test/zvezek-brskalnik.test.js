@@ -1624,20 +1624,26 @@ test("koš (funkcija 4): izbrisana stran in zvezek gresta v koš, vrni in izbri�
   });
 });
 
-// Kratek dotik z več prsti (sintetični dogodki); premik: koliko se prsti razmaknejo, trajanje: med prvim dol in zadnjim gor.
-async function dotikPrstov(p, n, { premik = 0, trajanje = 80 } = {}) {
+// Kratek dotik z več prsti (sintetični dogodki); premik: koliko se prsti razmaknejo, trajanje: med prvim dol in zadnjim
+// gor, zamik: med pristanki prstov, na: točka na strani za prvi prst, preklic: prvi prst konča s pointercancel.
+async function dotikPrstov(p, n, { premik = 0, trajanje = 80, zamik = 0, na = null, preklic = false } = {}) {
   await p.evaluate(
-    async ({ n, premik, trajanje }) => {
+    async ({ n, premik, trajanje, zamik, na, preklic }) => {
       const oder = document.querySelector(".zv-oder");
       const r = oder.getBoundingClientRect();
-      const ev = (type, id, x, y) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", isPrimary: id === 40, clientX: r.left + x, clientY: r.top + y, buttons: type === "pointerup" ? 0 : 1 }));
+      const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+      const [x0, y0] = na ? [(na[0] - kx) * ks, (na[1] - ky) * ks] : [120, 400];
+      const ev = (type, id, x, y) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", isPrimary: id === 40, clientX: r.left + x, clientY: r.top + y, buttons: type === "pointerup" || type === "pointercancel" ? 0 : 1 }));
       const ids = Array.from({ length: n }, (_, i) => 40 + i);
-      ids.forEach((id, i) => ev("pointerdown", id, 120 + i * 60, 400));
-      for (let k = 1; k <= 5; k++) ids.forEach((id, i) => ev("pointermove", id, 120 + i * 60 + ((i - 1) * premik * k) / 5, 400));
+      for (const [i, id] of ids.entries()) {
+        if (i && zamik) await new Promise((ok) => setTimeout(ok, zamik));
+        ev("pointerdown", id, x0 + i * 60, y0);
+      }
+      for (let k = 1; k <= 5; k++) ids.forEach((id, i) => ev("pointermove", id, x0 + i * 60 + ((i - 1) * premik * k) / 5, y0));
       await new Promise((ok) => setTimeout(ok, trajanje));
-      ids.forEach((id, i) => ev("pointerup", id, 120 + i * 60 + (i - 1) * premik, 400));
+      ids.forEach((id, i) => ev(preklic && !i ? "pointercancel" : "pointerup", id, x0 + i * 60 + (i - 1) * premik, y0));
     },
-    { n, premik, trajanje },
+    { n, premik, trajanje, zamik, na, preklic },
   );
 }
 
@@ -1665,7 +1671,6 @@ test("dotik z dvema prstoma razveljavi, s tremi ponovi (funkcija 6); premik ali 
       await dotikPrstov(p, 2);
       assert.equal(await poteze(p), 1, "dva prsta razveljavita");
       await p.locator("#toast", { hasText: SL["zv.fingers.undone"] }).waitFor();
-      assert.equal(await p.locator("[data-zv-zivo]").innerText(), SL["zv.fingers.undone"]);
       await dotikPrstov(p, 3);
       assert.equal(await poteze(p), 2, "trije prsti ponovijo");
       await dotikPrstov(p, 3);
@@ -1675,6 +1680,24 @@ test("dotik z dvema prstoma razveljavi, s tremi ponovi (funkcija 6); premik ali 
       assert.equal(await poteze(p), 2, "povečava ne razveljavi");
       await dotikPrstov(p, 2, { trajanje: 600 });
       assert.equal(await poteze(p), 2, "dolg dotik ne razveljavi");
+      await dotikPrstov(p, 2, { premik: 15 });
+      assert.equal(await poteze(p), 2, "hitra majhna povečava ne razveljavi");
+      await dotikPrstov(p, 2, { zamik: 200 });
+      assert.equal(await poteze(p), 2, "prst za prstom (dlan) ne razveljavi");
+      await dotikPrstov(p, 2, { preklic: true });
+      assert.equal(await poteze(p), 2, "preklican dotik (sistemska kretnja) ne razveljavi");
+      // radirka s prstom: drugi prst takoj za prvim ne zbriše ničesar, dotik razveljavi zadnjo potezo
+      await p.locator('[data-orodje="radirka"]').click();
+      await dotikPrstov(p, 2, { na: [200, 217] });
+      assert.equal(await poteze(p), 1, "radirka z dvema prstoma: razveljavi drugo, prva (pod prstom) ostane");
+      await dotikPrstov(p, 3);
+      assert.equal(await poteze(p), 2);
+      // ista točka z enim prstom res zbriše prvo potezo (preverjanje, da je bil prst na njej)
+      await poteza(p, [[200, 217], [202, 218]], { tip: "touch", id: 5 });
+      assert.equal(await poteze(p), 1);
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2);
+      await p.locator('[data-orodje="pero"]').click();
       // namig ob gumbu se ne ponovi
       await p.locator("[data-razveljavi]").click();
       await p.locator("[data-ponovi]").click();
@@ -1685,6 +1708,9 @@ test("dotik z dvema prstoma razveljavi, s tremi ponovi (funkcija 6); premik ali 
       await dotikPrstov(p, 2);
       assert.equal(await poteze(p), 3, "dlan ob pisalu ne razveljavi");
       await p.waitForTimeout(450);
+      await dotikPrstov(p, 2);
+      assert.equal(await poteze(p), 3, "dlan pol sekunde po dvigu pisala ne razveljavi");
+      await p.waitForTimeout(250);
       await dotikPrstov(p, 2);
       assert.equal(await poteze(p), 2, "dva prsta s pisalom razveljavita");
       const s = await streznik(p, a.sid, z.id);

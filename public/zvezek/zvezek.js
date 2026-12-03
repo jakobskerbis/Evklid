@@ -257,8 +257,9 @@ async function odpriZvezek(zid) {
   let brisemStran = false;
   // gumb Razveljavi ali Ponovi na napravi na dotik: enkrat pove, da gre tudi z dvema ali tremi prsti (funkcija 6)
   const namigPrsti = () => {
-    if (samoBranje || !naDotik()) return;
+    if (samoBranje) return;
     try {
+      if (!matchMedia("(pointer: coarse)").matches) return; // le prst kot glavni kazalec, ne prenosnik z zaslonom na dotik
       if (localStorage.getItem(PRSTI_NAMIG_KEY)) return;
       localStorage.setItem(PRSTI_NAMIG_KEY, "1");
     } catch {
@@ -1019,8 +1020,7 @@ async function odpriZvezek(zid) {
     // dotik z dvema ali tremi prsti (funkcija 6): kratko obvestilo in branje (tudi, ko ni česa razveljaviti)
     obKretnjaZgodovine: (kaj) => {
       const m = t({ razveljavi: "zv.fingers.undone", ponovi: "zv.fingers.redone", nicNazaj: "zv.fingers.noUndo", nicNaprej: "zv.fingers.noRedo" }[kaj]);
-      D.toast(m);
-      if (zivoEl) zivoEl.textContent = m;
+      D.toast(m); // obvestilo ima role=status in se samo prebere: brez dvojnega branja v zivoEl
       try {
         localStorage.setItem(PRSTI_NAMIG_KEY, "1"); // kretnjo pozna: namiga ob gumbu ne potrebuje
       } catch {}
