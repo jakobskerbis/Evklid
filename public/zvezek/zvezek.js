@@ -23,6 +23,7 @@ import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podp
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
+import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -112,7 +113,7 @@ async function knjiznica() {
 }
 
 const predmetiIz = (v) => (Array.isArray(v?.predmeti) ? v.predmeti.map(predmetIzZapisa).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina) });
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
   try {
@@ -193,6 +194,10 @@ async function odpriZvezek(zid) {
     if (l.razlicica === st.razlicica) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina);
+      // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)
+      const lj = cistJezicek(l.vsebina.jz);
+      if (lj) st.jz = lj;
+      else if (l.vsebina.pj === 1) delete st.jz;
       st.izNaprave = true;
     } else spori.push({ st, vsebina: l.vsebina });
   }
@@ -202,11 +207,12 @@ async function odpriZvezek(zid) {
       <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
       ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button><span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>`}
+      <button type="button" class="zv-gumb" data-zv-kazalo aria-haspopup="dialog" aria-label="${esc(t("zv.toc"))}" title="${esc(t("zv.toc"))}">${icon("book-open")}</button>
       <span class="zv-zgodovina"></span>
     </header>
     <div class="zv-orodja"></div>
     ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : ""}
-    <div class="zv-platno" role="img" aria-label="${esc(data.zvezek.naslov)}"></div>
+    <div class="zv-platno-ovoj"><div class="zv-platno" role="img" aria-label="${esc(data.zvezek.naslov)}"></div><nav class="zv-jezicki" aria-label="${esc(t("zv.toc"))}" hidden></nav></div>
     <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol>${
       samoBranje
         ? ""
@@ -239,12 +245,28 @@ async function odpriZvezek(zid) {
   // Sličice strani (osvežijo se z zamikom po spremembi).
   const izrisiSlicice = () => {
     slicice.innerHTML = strani
-      .map((s, i) => `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(t("zv.page", { i: i + 1 }))}"><canvas aria-hidden="true"></canvas><span>${i + 1}</span></button></li>`)
+      .map((s, i) => {
+        const jz = cistJezicek(s.jz);
+        const ime = jz ? `${t("zv.page", { i: i + 1 })}: ${jz.ime}` : t("zv.page", { i: i + 1 });
+        return `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(ime)}"${jz ? ` title="${esc(jz.ime)}"` : ""}><canvas aria-hidden="true"></canvas>${jz ? `<span class="zv-jez-trak" style="background:${BARVE_JEZICKOV[jz.b]}" aria-hidden="true"></span>` : ""}<span>${i + 1}</span></button></li>`;
+      })
       .join("");
     slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, strani[i]));
+    izrisiJezicke();
     oznaciTekoco(pogon?.tekoca ?? 0);
   };
+  // Jezički ob desnem robu zvezka (kot v pravem zvezku): dotik skoči na stran.
+  const jezickiEl = koren.querySelector(".zv-jezicki");
+  const izrisiJezicke = () => {
+    if (!jezickiEl) return;
+    const seznam = kazalo(strani);
+    jezickiEl.hidden = !seznam.length;
+    jezickiEl.innerHTML = seznam
+      .map((j) => `<button type="button" class="zv-jezicek" data-zv-na-stran="${j.i}" style="--jez:${BARVE_JEZICKOV[j.b]}" aria-label="${esc(`${t("zv.page", { i: j.i + 1 })}: ${j.ime}`)}"><span>${esc(j.ime)}</span></button>`)
+      .join("");
+  };
   const oznaciTekoco = (i) => {
+    jezickiEl?.querySelectorAll(".zv-jezicek").forEach((b) => (Number(b.dataset.zvNaStran) === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
     slicice.querySelectorAll(".zv-slicica").forEach((b) => (Number(b.dataset.i) === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
     slicice.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
@@ -398,6 +420,36 @@ async function odpriZvezek(zid) {
           d.querySelector(".zv-n-tvsota").textContent = t("zv.task.sum", { got: s.got, max: s.max });
         }),
     });
+  }
+  // Kazalo (ideja 16): skok na stran z jezičkom in jeziček tekoče strani (ime, barva; prazno ime ga odstrani).
+  async function odpriKazalo() {
+    const i = pogon.tekoca;
+    const st = strani[i];
+    let skok = null; // dotik strani v seznamu: najprej shrani urejeni jeziček, nato skoči
+    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje }), {
+      t,
+      esc,
+      potrdi: t(samoBranje ? "zv.close" : "zv.save"),
+      brezPreklica: samoBranje,
+      razred: "zv-okence-kazalo",
+      ob: (d) =>
+        d.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-zv-na-stran]");
+          if (!b) return;
+          skok = Number(b.dataset.zvNaStran);
+          d.querySelector("form").requestSubmit();
+        }),
+    });
+    if (v && !samoBranje && strani[i] === st) {
+      const jz = cistJezicek({ ime: v.ime, b: Number(v.b) });
+      if (JSON.stringify(jz) !== JSON.stringify(cistJezicek(st.jz))) {
+        if (jz) st.jz = jz;
+        else delete st.jz;
+        shramba.shraniKasneje(zid, st);
+        izrisiSlicice();
+      }
+    }
+    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
   }
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
   async function prilepiNalogo() {
@@ -956,6 +1008,8 @@ async function odpriZvezek(zid) {
       }
       if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
+      if (b.hasAttribute("data-zv-kazalo")) return await odpriKazalo();
+      if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {
         await novaStranZa(pogon.tekoca);
@@ -1005,6 +1059,7 @@ async function odpriZvezek(zid) {
       if (z !== zid) return false;
       const i = strani.indexOf(st);
       if (i < 0) return false;
+      // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
       await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina));
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);

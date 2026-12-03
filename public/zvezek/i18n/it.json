@@ -146,5 +146,18 @@
   "zv.photo.fail": "Non è stato possibile leggere un esercizio dalla foto. Prova con una foto più nitida.",
   "zv.photo.unrelated": "Nella foto non c'è un esercizio scolastico.",
   "zv.photo.off": "La lettura delle foto è temporaneamente disattivata.",
-  "zv.photo.unavailable": "La lettura delle foto ora non funziona. Riprova più tardi."
+  "zv.photo.unavailable": "La lettura delle foto ora non funziona. Riprova più tardi.",
+  "zv.toc": "Indice",
+  "zv.toc.empty": "Nessuna pagina ha ancora una linguetta. Dai un nome a questa pagina qui sotto.",
+  "zv.tab.this": "Linguetta della pagina {n}",
+  "zv.tab.name": "Nome della linguetta",
+  "zv.tab.namePh": "es. Derivate (vuoto: nessuna linguetta)",
+  "zv.tab.color": "Colore della linguetta",
+  "zv.tab.page": "p. {n}",
+  "zv.tab.c0": "rosso",
+  "zv.tab.c1": "arancione",
+  "zv.tab.c2": "giallo",
+  "zv.tab.c3": "verde",
+  "zv.tab.c4": "blu",
+  "zv.tab.c5": "viola"
 }

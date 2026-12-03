@@ -146,5 +146,18 @@
   "zv.photo.fail": "Auf dem Foto konnte keine Aufgabe gelesen werden. Versuche es mit einem schärferen Foto.",
   "zv.photo.unrelated": "Auf dem Foto ist keine Schulaufgabe.",
   "zv.photo.off": "Das Lesen von Fotos ist vorübergehend ausgeschaltet.",
-  "zv.photo.unavailable": "Das Lesen von Fotos funktioniert gerade nicht. Versuche es später."
+  "zv.photo.unavailable": "Das Lesen von Fotos funktioniert gerade nicht. Versuche es später.",
+  "zv.toc": "Inhalt",
+  "zv.toc.empty": "Noch keine Seite hat einen Reiter. Gib dieser Seite unten einen Namen.",
+  "zv.tab.this": "Reiter für Seite {n}",
+  "zv.tab.name": "Name des Reiters",
+  "zv.tab.namePh": "z. B. Ableitungen (leer: kein Reiter)",
+  "zv.tab.color": "Farbe des Reiters",
+  "zv.tab.page": "S. {n}",
+  "zv.tab.c0": "rot",
+  "zv.tab.c1": "orange",
+  "zv.tab.c2": "gelb",
+  "zv.tab.c3": "grün",
+  "zv.tab.c4": "blau",
+  "zv.tab.c5": "violett"
 }
