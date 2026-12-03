@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti, vrsticeIzbora } from "../public/zvezek/laso.js";
-import { izracunaj, presodiKorak, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
+import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -433,4 +433,33 @@ test("eksponent ob izboru: vrstica višje na črtah ostane zunaj; x¹⁰ cel; po
   // f(x) = x²: f je višja od eksponenta, kvadrat nad x se vseeno zajame
   const ff = p(100, 180, 112, 230), x = p(150, 205, 164, 225), kv = p(166, 192, 174, 204);
   assert.deepEqual(zEksponenti([ff, x, kv], [0, 1]), [0, 1, 2]);
+});
+
+test("spremenljivke na strani: prirejanja nad zapisom, po vrsti branja; x in y ostaneta neznanki", async () => {
+  const r = (id, x, y, vnos, c = 1) => ({ vrsta: "racun", id, x, y, v: 24, vnos, c });
+  const a5 = r("a1", 40, 100, "a=5");
+  const b = r("b1", 40, 160, "b=a+1");
+  const a7 = r("a2", 40, 400, "a=7");
+  const xr = r("x1", 40, 60, "x=3");
+  const ul = r("u1", 300, 100, "c=2,5");
+  const vse = [b, a7, a5, xr, ul];
+  assert.deepEqual(await spremenljivkeNa(vse, { x: 40, y: 300 }), { a: 5, b: 6, c: 2.5 });
+  assert.deepEqual(await spremenljivkeNa(vse, { x: 40, y: 500 }), { a: 7, b: 6, c: 2.5 }, "kasnejše prirejanje velja nižje");
+  assert.deepEqual(await spremenljivkeNa(vse, { x: 200, y: 100 }), { a: 5 }, "v isti vrstici le levo");
+  assert.deepEqual(await spremenljivkeNa(vse, { x: 40, y: 80 }), {}, "nič nad zapisom (x = 3 ni spremenljivka)");
+  // ista vrstica pri različni velikosti pisave (1 in 2 kvadratka): levo je prej
+  const mali = { ...r("m1", 40, 192.24, "2a"), v: 18 };
+  const velik = { ...r("m2", 300, 186.48, "a=5"), v: 36 };
+  assert.deepEqual(await spremenljivkeNa([mali, velik, r("a0", 40, 100, "a=3")], mali), { a: 3 });
+  // izračun z njimi; enačba v tej črki se še vedno reši
+  assert.equal((await izracunaj("2a+1", { vars: { a: 5 } })).rez, "= 11");
+  assert.equal((await izracunaj("2a+1", { vars: { a: 5 } })).spremenljivke, true);
+  assert.match((await izracunaj("3a-1=8", { vars: { a: 5 } })).rez || "", /3/);
+  assert.equal((await izracunaj("3a-1=8", { vars: { a: 5 } })).spremenljivke, undefined);
+  assert.match((await izracunaj("t^2=9", { vars: { t: 2 } })).rez || "", /3/);
+  assert.equal((await izracunaj("a x=10", { vars: { a: 5 } })).rez?.includes("2"), true);
+  // podpis se spremeni le ob prirejanju
+  const p0 = podpisPrirejanj(vse);
+  assert.equal(podpisPrirejanj([...vse, r("z1", 40, 600, "2+2")]), p0);
+  assert.notEqual(podpisPrirejanj([...vse, r("z2", 40, 600, "d=1")]), p0);
 });

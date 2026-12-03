@@ -873,6 +873,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // Element predmeta (po izrisu se lahko spremeni širina; za postavitev in preizkuse).
     elementPredmeta: (p) => elementi.get(p) || null,
+    // predmeti strani i se izrišejo znova (spremenljivke na strani: spremenjeno »a = …«)
+    osveziPredmete(i) {
+      const st = strani[i];
+      if (!st) return;
+      for (const p of st.predmeti || []) {
+        const el = elementi.get(p);
+        if (el) (el.remove(), elementi.delete(p));
+      }
+      narisi();
+    },
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {
       return { x: (b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };

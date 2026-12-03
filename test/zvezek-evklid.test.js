@@ -481,6 +481,62 @@ test("Zvezek: Namig v robu (obkroženo → zelen namig ob zapisu, shrani se)", o
   );
 });
 
+test("Zvezek: spremenljivke na strani (a = 5 zgoraj, računi nižje ga uporabijo in se osvežijo)", opts, async () => {
+  await withServer(["a=5", "2a+1"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Spremenljivke" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const polje = p.locator(".zv-prepis input");
+    const izracunaj = async (y) => {
+      await napisiRacun(p, 100, y);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, y + 15, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value, null, { timeout: 15000 });
+    };
+    const besedila = () => p.evaluate(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].map((e) => e.textContent.replace(/\s+/g, "")));
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await izracunaj(200);
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible", timeout: 15000 });
+      await izracunaj(300);
+      // predogled že pozna a = 5
+      await p.waitForFunction(() => /11/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="racun"]').length === 2, null, { timeout: 15000 });
+      await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].some((e) => /11/.test(e.textContent)), null, { timeout: 15000 });
+      await posnetek(p, "11-spremenljivke");
+      // popravek a = 5 → a = 2 (laso na predmet): račun nižje se osveži na 5
+      await p.locator('[data-orodje="laso"]').click();
+      const sredina = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const el = [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top)[0];
+        const b = el.getBoundingClientRect();
+        return [(b.left + b.width / 2 - r.left) / ks + kx, (b.top + b.height / 2 - r.top) / ks + ky];
+      });
+      await poteza(p, [sredina, [sredina[0] + 1, sredina[1]]]);
+      await p.locator(".zv-prepis").waitFor({ state: "visible" });
+      assert.equal(await polje.inputValue(), "a=5");
+      await polje.fill("a=2");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="racun"]')?.disabled, null, { timeout: 15000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].some((e) => /^=?5$/.test(e.textContent.replace(/\s+/g, ""))), null, { timeout: 15000 });
+      // razveljavi vrne a = 5 in 11
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="racun"]')].some((e) => /11/.test(e.textContent)), null, { timeout: 15000 });
+      assert.ok((await besedila()).length === 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek 2: neprebran zapis se vpiše s tipkami; Prekliči ne doda ničesar", opts, async () => {
   await withServer([null], async ({ base, signup, slike }) => {
     const a = await signup(A);
