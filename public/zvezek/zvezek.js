@@ -127,15 +127,33 @@ const { renderRich } = createRenderer();
 const bogato = (md) => renderRich(String(md ?? ""));
 const MAX_BESEDILA_FOTO = 3000; // server/zvezek.js MAX_BESEDILA
 // Fotografija za branje: daljša stranica največ 1600 točk, JPEG (kot skener, public/scan/scan.js).
+// Slika prek <img> (kot skener): upošteva usmeritev EXIF in deluje tudi v starejšem Safariju.
 async function pomanjsajFoto(datoteka) {
-  const bmp = await createImageBitmap(datoteka);
-  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-  const cv = document.createElement("canvas");
-  cv.width = Math.max(1, Math.round(bmp.width * k));
-  cv.height = Math.max(1, Math.round(bmp.height * k));
-  cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
-  bmp.close?.();
-  return cv.toDataURL("image/jpeg", 0.85);
+  const url = URL.createObjectURL(datoteka);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(img.naturalWidth * k));
+    cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+// Napaka branja v jeziku vmesnika: meje porabe (block.*) po ključu, izklopljen klic in napaka strežnika z besedilom
+// Zvezka (strežnik piše slovensko in o klepetu z inštruktorjem).
+function napakaBranja(r, status) {
+  if (typeof r?.code === "string" && /^block\.[A-Za-z]+$/.test(r.code)) {
+    const s = t(r.code, r.params || {});
+    if (s !== r.code) return s;
+  }
+  if (r?.chat_off) return t("zv.photo.off");
+  if (status >= 500) return t("zv.photo.unavailable");
+  return r?.error || t("zv.photo.fail");
 }
 // Katalog pol (/api/exam-papers): oznaka pole in seznam Evklidovih pol (ours) za izbiro naloge.
 let katalog = null;
@@ -429,6 +447,7 @@ async function odpriZvezek(zid) {
   // Naloga (ali naloga s fotografije) na vrhu nove strani za tekočo: mere po izrisu (html), predmet preverjen kot ob
   // branju s strežnika (stran, ki je strežnik ne sprejme, se ne bi več shranila).
   async function naVrhNoveStrani(predmet, html) {
+    if (!koren.isConnected) return; // zvezek je že zaprt (okence je ostalo čez knjižnico)
     const mere = await mereNaloge(predmet.vrsta, html);
     const novo = predmetIzZapisa({ ...predmet, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0 });
     if (!novo) return D.toast(t(predmet.vrsta === "foto" ? "zv.photo.fail" : "zv.task.missing"));
@@ -440,6 +459,10 @@ async function odpriZvezek(zid) {
   // (/scan/read-task, strežnik je ne shrani), učenec prepis pregleda, nato se prilepi na vrh nove strani.
   let izbiraFoto = null;
   let beremFoto = false; // eno branje naenkrat (vsako branje je plačan klic)
+  const gumbFoto = (zaseden) => {
+    const b = koren.querySelector("[data-zv-foto]");
+    if (b) (b.disabled = zaseden), b.setAttribute("aria-busy", String(zaseden));
+  };
   function prilepiFoto() {
     if (beremFoto) return D.toast(t("zv.photo.reading"));
     izbiraFoto ||= Object.assign(document.createElement("input"), { type: "file", accept: "image/*", hidden: true });
@@ -448,9 +471,10 @@ async function odpriZvezek(zid) {
       const f = izbiraFoto.files?.[0];
       if (!f || beremFoto) return;
       beremFoto = true;
+      gumbFoto(true);
       preberiFoto(f)
         .catch((e) => c.napaka(e))
-        .finally(() => (beremFoto = false));
+        .finally(() => ((beremFoto = false), gumbFoto(false)));
     };
     koren.append(izbiraFoto);
     izbiraFoto.click();
@@ -467,10 +491,12 @@ async function odpriZvezek(zid) {
     try {
       const res = await fetch(`/api/students/${encodeURIComponent(D.getStudent()?.id)}/scan/read-task`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: slika }) });
       r = await res.json().catch(() => ({}));
-      if (!res.ok) return D.toast(r.error || t("zv.photo.fail"));
+      if (!res.ok) return D.toast(napakaBranja(r, res.status));
+      if (r.mock) return D.toast(t("zv.photo.unavailable"));
     } catch {
       return D.toast(napakaBesedilo({ mreza: true }));
     }
+    if (!koren.isConnected) return; // učenec je med branjem zapustil zvezek
     const besedilo = popraviPrepis(r.text).slice(0, MAX_BESEDILA_FOTO).trim();
     if (!besedilo) return D.toast(t(r.unrelated ? "zv.photo.unrelated" : "zv.photo.fail"));
     const predmet = { vrsta: "foto", vnos: povzetek(besedilo) || t("zv.photo.title"), besedilo, ...(r.figure ? { sl: 1 } : {}) };

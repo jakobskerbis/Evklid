@@ -144,5 +144,7 @@
   "zv.photo.figure": "A feladatban ábra van, ami nincs az átiratban. Rajzold le a feladat alá.",
   "zv.photo.more": "A fényképen több feladat van. Evklid a legjobban láthatót olvasta be; a többit fényképezd le külön.",
   "zv.photo.fail": "A fényképről nem sikerült feladatot olvasni. Próbáld élesebb fényképpel.",
-  "zv.photo.unrelated": "A fényképen nincs iskolai feladat."
+  "zv.photo.unrelated": "A fényképen nincs iskolai feladat.",
+  "zv.photo.off": "A fényképek olvasása átmenetileg ki van kapcsolva.",
+  "zv.photo.unavailable": "A fényképek olvasása most nem működik. Próbáld később."
 }

@@ -144,5 +144,7 @@
   "zv.photo.figure": "Zadatak ima sliku koje nema u prijepisu. Nacrtaj je ispod zadatka.",
   "zv.photo.more": "Na fotografiji je više zadataka. Evklid je pročitao najuočljiviji; ostale snimi zasebno.",
   "zv.photo.fail": "Na fotografiji nije bilo moguće pročitati zadatak. Pokušaj s oštrijom fotografijom.",
-  "zv.photo.unrelated": "Na fotografiji nema školskog zadatka."
+  "zv.photo.unrelated": "Na fotografiji nema školskog zadatka.",
+  "zv.photo.off": "Čitanje fotografija privremeno je isključeno.",
+  "zv.photo.unavailable": "Čitanje fotografija trenutno ne radi. Pokušaj kasnije."
 }

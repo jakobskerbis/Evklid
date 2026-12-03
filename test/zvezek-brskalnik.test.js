@@ -746,6 +746,8 @@ test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa
   const prebrane = [];
   const scanReadTaskFn = async ({ imageBase64, mediaType }) => {
     prebrane.push({ dolzina: imageBase64.length, mediaType });
+    // drugo branje: model ni podvojil poševnic v JSON (\frac → U+000C, \beta → U+0008)
+    if (prebrane.length === 2) return { text: "Izračunaj $\u000crac{1}{2}+\u0008eta$.", usage: null, model: "test" };
     return { text: "Reši enačbo $2x+3=7$.\r\na) Preizkusi rešitev.\nb) Nariši premico $y=2x+3$.", figure: true, more: true, tasks: 2, usage: null, model: "test" };
   };
   await withServer(async ({ base, signup }) => {
@@ -780,12 +782,21 @@ test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa
       assert.equal(f.besedilo, "Reši enačbo $2x+3=7$.\na) Preizkusi rešitev.\nb) Nariši premico $y=2x+3$.");
       assert.equal(f.sl, 1);
       assert.equal(f.vnos, "Reši enačbo 2x+3=7. a) Preizkusi rešitev. b) Nariši premico y=2x+3.");
-      // preklic v pregledu ne doda strani
+      // prepis s krmilnimi znaki: ukaza se vrneta, stran se shrani
       const [izbira2] = await Promise.all([p.waitForEvent("filechooser"), p.locator("[data-zv-foto]").click()]);
       await izbira2.setFiles({ name: "naloga.png", mimeType: "image/png", buffer: slika });
+      await okno.locator(".zv-foto-predogled .katex").first().waitFor({ timeout: 15000 });
+      await okno.locator("button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 3);
+      const s2 = await streznik(p, a.sid, zid);
+      assert.equal(s2.strani[2].vsebina.predmeti[0]?.besedilo, "Izračunaj $\\frac{1}{2}+\\beta$.");
+      // preklic v pregledu ne doda strani
+      const [izbira3] = await Promise.all([p.waitForEvent("filechooser"), p.locator("[data-zv-foto]").click()]);
+      await izbira3.setFiles({ name: "naloga.png", mimeType: "image/png", buffer: slika });
       await okno.locator("[data-zv-preklici]").click();
       await okno.waitFor({ state: "detached" });
-      assert.equal((await p.locator(".zv-slicica").count()), 2);
+      assert.equal(prebrane.length, 3, "vsaka fotografija je eno branje");
+      assert.equal(await p.locator(".zv-slicica").count(), 3);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

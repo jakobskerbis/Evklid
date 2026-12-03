@@ -147,4 +147,6 @@ export default {
   "zv.photo.more": "Na fotografiji je več nalog. Evklid je prebral najbolj vidno; drugo fotografiraj posebej.",
   "zv.photo.fail": "Na fotografiji ni bilo mogoče prebrati naloge. Poskusi z ostrejšo fotografijo.",
   "zv.photo.unrelated": "Na fotografiji ni šolske naloge.",
+  "zv.photo.off": "Branje fotografij je začasno izklopljeno.",
+  "zv.photo.unavailable": "Branje fotografij trenutno ne deluje. Poskusi pozneje.",
 };

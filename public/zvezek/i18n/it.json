@@ -144,5 +144,7 @@
   "zv.photo.figure": "L'esercizio ha una figura che non è nella trascrizione. Disegnala sotto l'esercizio.",
   "zv.photo.more": "Nella foto ci sono più esercizi. Evklid ha letto quello più evidente; fotografa gli altri a parte.",
   "zv.photo.fail": "Non è stato possibile leggere un esercizio dalla foto. Prova con una foto più nitida.",
-  "zv.photo.unrelated": "Nella foto non c'è un esercizio scolastico."
+  "zv.photo.unrelated": "Nella foto non c'è un esercizio scolastico.",
+  "zv.photo.off": "La lettura delle foto è temporaneamente disattivata.",
+  "zv.photo.unavailable": "La lettura delle foto ora non funziona. Riprova più tardi."
 }
