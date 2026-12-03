@@ -25,6 +25,7 @@ import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
+import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -222,7 +223,7 @@ async function odpriZvezek(zid) {
     <div class="zv-orodja"></div>
     ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : ""}
     <div class="zv-platno-ovoj"><div class="zv-platno" role="img" aria-label="${esc(data.zvezek.naslov)}"></div><nav class="zv-jezicki" aria-label="${esc(t("zv.toc"))}" hidden></nav></div>
-    <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol>${
+    <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol><button type="button" class="zv-gumb" data-zv-posnetek aria-haspopup="dialog" aria-label="${esc(t("zv.replay"))}" title="${esc(t("zv.replay"))}">${icon("play")}</button>${
       samoBranje
         ? ""
         : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-foto aria-label="${esc(t("zv.photo.add"))}" title="${esc(t("zv.photo.add"))}">${icon("camera")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
@@ -486,6 +487,47 @@ async function odpriZvezek(zid) {
     if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
   }
   // PDF in tisk (ideja 17): tekoča stran ali cel zvezek; Evklidovi zapisi le, če niso skriti.
+  // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
+  async function odpriPosnetek() {
+    const i = Math.max(0, pogon.tekoca);
+    const st = strani[i];
+    if (!st?.poteze.length) return D.toast(t("zv.replay.empty"));
+    let pred = null;
+    await okence(htmlPosnetka(i, { esc, t, icon, hitrost: privzetaHitrost(casovnica(st.poteze).skupaj) }), {
+      t,
+      esc,
+      potrdi: t("zv.close"),
+      brezPreklica: true,
+      razred: "zv-okence-posnetek",
+      ob: (d) => {
+        const oder = d.querySelector(".zv-posnetek-oder");
+        const sirina = Math.max(200, Math.min(720, (oder.clientWidth || 616) - 16, ((innerHeight - 220) * 800) / 1120));
+        const gumb = d.querySelector("[data-pn-igraj]");
+        pred = ustvariPredvajalnik(d.querySelector("canvas"), st, {
+          sirina: Math.floor(sirina),
+          obStanju: (igra, konec) => {
+            gumb.classList.toggle("zv-pn-igra", igra);
+            const o = t(igra ? "zv.replay.pause" : konec ? "zv.replay.again" : "zv.replay.play");
+            gumb.setAttribute("aria-label", o);
+            gumb.title = o;
+            d.dataset.konec = konec ? "1" : "";
+          },
+        });
+        d.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          if (b.hasAttribute("data-pn-igraj")) return b.classList.contains("zv-pn-igra") ? pred.ustavi() : pred.igraj();
+          if (b.hasAttribute("data-pn-znova")) return pred.znova();
+          if (b.dataset.pnHitrost) {
+            pred.nastaviHitrost(Number(b.dataset.pnHitrost));
+            d.querySelectorAll("[data-pn-hitrost]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          }
+        });
+        pred.igraj();
+      },
+    });
+    pred?.unici();
+  }
   let tiskam = false; // ena priprava naenkrat (drugi klik med pripravo ne začne drugega tiska)
   async function izvozi() {
     if (tiskam) return;
@@ -1095,6 +1137,7 @@ async function odpriZvezek(zid) {
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
       if (b.hasAttribute("data-zv-kazalo")) return await odpriKazalo();
       if (b.hasAttribute("data-zv-tisk")) return await izvozi();
+      if (b.hasAttribute("data-zv-posnetek")) return await odpriPosnetek();
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {

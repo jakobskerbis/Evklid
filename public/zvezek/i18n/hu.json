@@ -184,5 +184,13 @@
   "zv.card.set": "Füzet: {name}",
   "zv.card.front": "Helyes ez a lépés?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Keresd meg a hibát, és csináld meg újra a lépést.",
-  "zv.card.added": "A hibás lépés most az ismétlőkártyáid között van."
+  "zv.card.added": "A hibás lépés most az ismétlőkártyáid között van.",
+  "zv.replay": "Írás visszajátszása",
+  "zv.replay.title": "Írás visszajátszása · {i}. oldal",
+  "zv.replay.canvas": "A(z) {i}. oldal írásának visszajátszása",
+  "zv.replay.play": "Lejátszás",
+  "zv.replay.pause": "Szünet",
+  "zv.replay.again": "Újra",
+  "zv.replay.speed": "Sebesség",
+  "zv.replay.empty": "Ezen az oldalon még nincs írás."
 }

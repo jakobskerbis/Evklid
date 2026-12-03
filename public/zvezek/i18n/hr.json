@@ -184,5 +184,13 @@
   "zv.card.set": "Bilježnica: {name}",
   "zv.card.front": "Je li ovaj korak točan?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Pronađi pogrešku i napravi korak ponovno.",
-  "zv.card.added": "Pogrešan korak je sada u karticama za ponavljanje."
+  "zv.card.added": "Pogrešan korak je sada u karticama za ponavljanje.",
+  "zv.replay": "Snimka pisanja",
+  "zv.replay.title": "Snimka pisanja · stranica {i}",
+  "zv.replay.canvas": "Reprodukcija pisanja na stranici {i}",
+  "zv.replay.play": "Pokreni",
+  "zv.replay.pause": "Zaustavi",
+  "zv.replay.again": "Ponovno",
+  "zv.replay.speed": "Brzina",
+  "zv.replay.empty": "Na ovoj stranici još nema pisanja."
 }

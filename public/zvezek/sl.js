@@ -187,4 +187,12 @@ export default {
   "zv.card.front": "Je ta korak pravilen?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Poišči napako in korak naredi znova.",
   "zv.card.added": "Napačni korak je zdaj v karticah za ponavljanje.",
+  "zv.replay": "Posnetek pisanja",
+  "zv.replay.title": "Posnetek pisanja · stran {i}",
+  "zv.replay.canvas": "Predvajanje pisanja strani {i}",
+  "zv.replay.play": "Predvajaj",
+  "zv.replay.pause": "Ustavi",
+  "zv.replay.again": "Znova",
+  "zv.replay.speed": "Hitrost",
+  "zv.replay.empty": "Na tej strani še ni pisanja.",
 };

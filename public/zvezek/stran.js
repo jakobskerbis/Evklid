@@ -76,7 +76,7 @@ export const pozabiPot = (s) => {
   delete s._pot;
   s.okvir = okvir(s.pts);
 };
-function risiPotezo(c, s) {
+export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "oznacevalec") {
     c.save();
@@ -99,7 +99,7 @@ function risiPotezo(c, s) {
   }
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
-function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
+export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
   c.fillStyle = "#fffefb";
   c.fillRect(0, 0, W, H);
   const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);

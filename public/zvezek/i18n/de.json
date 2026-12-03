@@ -184,5 +184,13 @@
   "zv.card.set": "Heft: {name}",
   "zv.card.front": "Ist dieser Schritt richtig?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Finde den Fehler und mache den Schritt noch einmal.",
-  "zv.card.added": "Der falsche Schritt ist jetzt in deinen Lernkarten zum Wiederholen."
+  "zv.card.added": "Der falsche Schritt ist jetzt in deinen Lernkarten zum Wiederholen.",
+  "zv.replay": "Schreibvideo",
+  "zv.replay.title": "Schreibvideo · Seite {i}",
+  "zv.replay.canvas": "Wiedergabe des Schreibens auf Seite {i}",
+  "zv.replay.play": "Abspielen",
+  "zv.replay.pause": "Anhalten",
+  "zv.replay.again": "Nochmal",
+  "zv.replay.speed": "Geschwindigkeit",
+  "zv.replay.empty": "Auf dieser Seite steht noch nichts."
 }

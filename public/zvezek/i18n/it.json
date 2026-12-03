@@ -184,5 +184,13 @@
   "zv.card.set": "Quaderno: {name}",
   "zv.card.front": "Questo passaggio è corretto?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Trova l'errore e rifai il passaggio.",
-  "zv.card.added": "Il passaggio sbagliato ora è nelle schede da ripassare."
+  "zv.card.added": "Il passaggio sbagliato ora è nelle schede da ripassare.",
+  "zv.replay": "Replay della scrittura",
+  "zv.replay.title": "Replay della scrittura · pagina {i}",
+  "zv.replay.canvas": "Riproduzione della scrittura della pagina {i}",
+  "zv.replay.play": "Riproduci",
+  "zv.replay.pause": "Pausa",
+  "zv.replay.again": "Di nuovo",
+  "zv.replay.speed": "Velocità",
+  "zv.replay.empty": "Su questa pagina non c'è ancora niente di scritto."
 }

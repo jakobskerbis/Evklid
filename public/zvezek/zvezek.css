@@ -400,3 +400,11 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
   body.zv-tiskam .zv-tisk { position: static; transform: none; }
   .zv-tisk-stran { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* Posnetek pisanja (ideja 20, public/zvezek/posnetek.js) */
+.zv-okence.zv-okence-posnetek { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.zv-posnetek-oder { display: flex; justify-content: center; padding: 8px; border-radius: var(--radius-sm); background: var(--zv-oder); }
+.zv-posnetek-platno { display: block; max-width: 100%; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+.zv-posnetek-gumbi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.zv-pn-ustavi, .zv-pn-igra .zv-pn-igraj { display: none; }
+.zv-pn-igraj, .zv-pn-igra .zv-pn-ustavi { display: inline-flex; }
+.zv-gumb.zv-pn-hitrost { width: auto; min-width: 44px; padding-inline: 6px; font: 600 0.9rem var(--font); }
