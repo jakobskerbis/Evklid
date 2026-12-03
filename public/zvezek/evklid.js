@@ -21,7 +21,7 @@ import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -46,6 +46,14 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
+  // tabela vrednosti (ideja 8): xs = vrednosti x, par kot pri grafu
+  if (p.vrsta === "tabela") {
+    const xs = cistiXs(p.xs);
+    const par = p.par === undefined ? undefined : cistiParametri(p.par);
+    if (!xs || par === null || !(stevilo(p.w, 40, 800) && stevilo(p.h, 20, 200))) return null;
+    if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), xs, ...(p.s0 !== undefined ? { s0: z1(p.s0) } : {}), ...(par ? { par } : {}) };
+  }
   if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
@@ -100,7 +108,8 @@ export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI
 // --- branje ---
 
 // Slika izbranih potez za branje: črno črnilo na belem, enaka velikost kot pri oknu »Piši« (public/crnilo.js).
-export function slikaIzbora(poteze) {
+// mreza: velikost kvadratka strani (preveri skico: svetla mreža zvezka kot merilo), 0 = brez mreže
+export function slikaIzbora(poteze, { mreza = 0 } = {}) {
   const pts = poteze.flatMap((s) => s.pts);
   if (!pts.length) return null;
   const b = okvir(pts);
@@ -114,6 +123,15 @@ export function slikaIzbora(poteze) {
   g.fillStyle = "#fff";
   g.fillRect(0, 0, W, H);
   g.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+  if (mreza > 0 && mreza * k >= 4) {
+    const x1 = x0 + W / k, y1 = y0 + H / k;
+    g.strokeStyle = "#c8c8c8";
+    g.lineWidth = 1 / k;
+    g.beginPath();
+    for (let x = Math.ceil(x0 / mreza) * mreza; x <= x1; x += mreza) (g.moveTo(x, y0), g.lineTo(x, y1));
+    for (let y = Math.ceil(y0 / mreza) * mreza; y <= y1; y += mreza) (g.moveTo(x0, y), g.lineTo(x1, y));
+    g.stroke();
+  }
   g.strokeStyle = "#000";
   g.fillStyle = "#000";
   g.lineCap = "round";
@@ -161,6 +179,20 @@ export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
   if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
   const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
   return { namig: namig || null, code: data?.code || null };
+}
+// Preveri mojo skico (ideja 9): { ocena: "prav" | "narobe" | null, opis, code }.
+export async function zahtevajSkico(studentId, image, { jezik = "sl", vnos, lastnosti }) {
+  let res;
+  try {
+    res = await fetch(`/api/students/${studentId}/zvezek/skica`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image, jezik, vnos, lastnosti }) });
+  } catch {
+    throw new NapakaBranja("", { mreza: true });
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
+  const ocena = data?.ocena === "prav" || data?.ocena === "narobe" ? data.ocena : null;
+  const opis = typeof data?.opis === "string" ? data.opis.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS - 2) : "";
+  return ocena && opis ? { ocena, opis } : { ocena: null, opis: null, code: data?.code || null };
 }
 // Namig na strani: besedilo v pisavi roke, v vrsticah širine p.w.
 // vrstica: razmik črt predloge (karo, črte), da besedilo sedi v vrsticah kot pisano; 0 = prazna stran.
@@ -293,6 +325,8 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
+  // tabela vrednosti (ideja 8): le funkcija y = f(x) brez privzetih parametrov (a = 1 bi bil tiho izmišljen)
+  const tabela = !!graf && !parametri && /^\s*y\s*=[^=<>≤≥≠]+$/.test(graf[0]) && !/(^|[^a-zA-Z])y([^a-zA-Z]|$)/.test(graf[0].replace(/^\s*y\s*=/, ""));
   let rez = null;
   let opomba = null;
   try {
@@ -323,7 +357,7 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
     rez = null;
   }
   const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
+  return { tex: r.tex || "", rez, graf, ...(tabela ? { tabela } : {}), napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
 }
 
 // --- izris predmetov ---
@@ -993,6 +1027,398 @@ const naloziGrafiko = () =>
     throw e;
   }));
 
+// Stanje in model kalkulatorja grafov za izračun r (izracunaj) predmeta p: krivulje r.graf, pred njimi spremenljivke
+// s strani in parametri drsnika; P = perioda kotnih funkcij (0, če je ni).
+async function modelGrafa(r, p, vars) {
+  const [, { buildModel, emptyState, newId }, , { periodOf }] = await naloziGrafiko();
+  const state = emptyState();
+  // spremenljivke s strani (a = 5) kot vrednosti v kalkulatorju grafov, pred krivuljami; le ko jih graf rabi.
+  // r in θ sta v kalkulatorju grafov polarni koordinati (»r = 5« bi narisal krožnico): ne kot vrednosti.
+  const def = Object.entries({ ...(r.spremenljivke ? vars : {}), ...(r.parametri || {}) }).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
+  const krivulje = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
+  state.items = [...def, ...krivulje];
+  state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
+  state.settings.grid = false; // mreža je karo strani
+  // številke in imeni osi napišemo sami s pisavo roke (pisiOznake)
+  state.settings.numbers = false;
+  state.settings.xLabel = "";
+  state.settings.yLabel = "";
+  const model = buildModel(state, { comma: p.c !== 0 });
+  // kotne funkcije: os x čez dve periodi [−P, P] (kot podatki kalkulatorja), da je oblika krivulje prava
+  // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
+  const P = Math.max(0, ...r.graf.map((t) => {
+    try {
+      return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars, ...(r.parametri || {}) } }) || 0;
+    } catch {
+      return 0;
+    }
+  }));
+  return { state, krivulje, model, P };
+}
+
+// --- tabela vrednosti (ideja 8) ---
+// { vrsta: "tabela", id, x, y, w, h, vnos, c, k?, xs, s0? } levi zgornji kot; s0 = širina prvega stolpca; xs = vrednosti x (2–MAX_STOLPCEV), y se
+// izračunajo ob vsakem izrisu iz vnosa (prva krivulja y = f(x)), kot pri grafu.
+export const MAX_STOLPCEV = 9;
+export function cistiXs(xs) {
+  if (!Array.isArray(xs) || xs.length < 2 || xs.length > MAX_STOLPCEV || !xs.every((v) => stevilo(v, -1e6, 1e6))) return null;
+  return xs.map((v) => Math.round(v * 1e4) / 1e4);
+}
+// Vrednosti x za tabelo: oznake osi x okna, ki bi ga izbral graf (lepi koraki okoli ničel in temena), z 0, do 9.
+export function izbiraXs(okno, { w = GRAF_W, h = GRAF_H } = {}) {
+  if (!okno || !(okno.xmax > okno.xmin)) return [-3, -2, -1, 0, 1, 2, 3];
+  const o = oznakeOsi(okno, { w, h });
+  const vse = [...new Set([...o.x.map((t) => t.v), ...(okno.xmin <= 0 && okno.xmax >= 0 ? [0] : [])])].sort((a, b) => a - b);
+  if (vse.length < 2) return [-3, -2, -1, 0, 1, 2, 3];
+  const s = Math.min(...vse.slice(1).map((v, k) => v - vse[k]));
+  let m = 1;
+  const izbor = () => vse.filter((v) => Math.abs(Math.round(v / (s * m)) * s * m - v) < s * 1e-6);
+  while (izbor().length > MAX_STOLPCEV) m++;
+  return izbor().map((v) => Number(v.toPrecision(12)));
+}
+// Vrednosti tabele za vnos: { xs, ys (null = ni definirano), ime ("y" ali »f(x)«), stopinje, parametri } ali null.
+export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = {}, par = {}, xs = null } = {}) {
+  const r = await izracunaj(vnos, { comma, rad, vars, par: par || {} });
+  if (!r.tabela) return null;
+  const p = { c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
+  const { model, krivulje, P } = await modelGrafa(r, p, vars);
+  const [, { toNum }, { fitModelView }] = await naloziGrafiko();
+  const ids = new Set(krivulje.map((k) => k.id));
+  const o = model.items.find((x) => ids.has(x.id) && x.fn && (x.kind === "y" || (x.kind === "func" && x.plot === "y")));
+  if (!o) return null;
+  if (!xs && P > 0 && !rad) {
+    // kotne funkcije v stopinjah: ena perioda od 0° v lepih korakih (sin x: 0°, 45°, …, 360°; tan x: 0°, 30°, …, 180°)
+    // korak deli periodo (sin 5x: P = 72°, korak 9°), da je perioda cela
+    const korak = [15, 30, 45, 60, 90, 180].find((d) => Math.abs(P / d - Math.round(P / d)) < 1e-9 && P / d + 1 <= MAX_STOLPCEV) || P / 8;
+    xs = Array.from({ length: Math.floor(P / korak + 1e-9) + 1 }, (_, i) => i * korak);
+  }
+  if (!xs) {
+    let okno = null;
+    try {
+      okno = fitModelView(model, { W: GRAF_W, H: GRAF_H, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
+    } catch {}
+    xs = izbiraXs(okno);
+  }
+  const ys = xs.map((x) => {
+    try {
+      const v = toNum(o.fn(x));
+      return Number.isFinite(v) ? v : null;
+    } catch {
+      return null;
+    }
+  });
+  const f = /^\s*([a-zA-Z])\s*\(\s*x\s*\)\s*=/.exec(vnos);
+  return { xs, ys, ime: f ? `${f[1]}(x)` : "y", stopinje: P > 0 && !rad };
+}
+// Lastnosti pravega grafa za Preveri mojo skico (ideja 9): ničle, presečišče z osjo y, ekstremi v oknu, ki bi ga izbral
+// graf, in smer na robovih okna; besedilo za model (pike, decimalna pika). null, ko zapis ni funkcija y = f(x).
+// Lastnosti pravega grafa za »Preveri mojo skico« (ideja 9): besedilo za model (vrstice s stalnimi začetki, strežnik
+// server/zvezek.js VRSTICE_LASTNOSTI sprejme le te). Ničle, ekstremi in asimptote v oknu grafa in, pri neperiodičnih
+// funkcijah, na x od −1000 do 1000 (x²/1000 − 3, (x − 300)²); definicijsko območje in ničle na njegovem robu (√x pri 0);
+// presečišče z osjo y iz f(0), ne iz okna. Pri radianih x v večkratnikih π, pri stopinjah z °.
+const OBSEG_LASTNOSTI = 1000;
+const MAX_TOCK_LASTNOSTI = 5;
+export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
+  const r = await izracunaj(vnos, { comma: false, rad, vars, par: {} });
+  if (!r.tabela) return null;
+  const { model, krivulje, P } = await modelGrafa(r, { c: 0, ...(rad ? { k: 1 } : {}) }, vars);
+  const [, { toNum, specialPoints }, { fitModelView }] = await naloziGrafiko();
+  const ids = new Set(krivulje.map((k) => k.id));
+  const o = model.items.find((x) => ids.has(x.id) && x.fn && (x.kind === "y" || (x.kind === "func" && x.plot === "y")));
+  if (!o) return null;
+  let okno = null;
+  try {
+    okno = fitModelView(model, { W: GRAF_W, H: GRAF_H, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
+  } catch {}
+  const [a, b] = okno ? [okno.xmin, okno.xmax] : [-5, 5];
+  const f = (x) => {
+    try {
+      return toNum(o.fn(x));
+    } catch {
+      return NaN;
+    }
+  };
+  // 2 decimalki, majhne vrednosti na 2 mestni števki (1/(x + 500) pri 0 ni »0«); ostanki zaokroževanja (tan π) so 0
+  const st = (v) => (Math.abs(v) >= 1e-9 && Math.abs(v) < 0.005 ? String(Number(v.toPrecision(2))) : String(Math.round(v * 100) / 100 || 0));
+  const zPi = (x) => {
+    const k = x / Math.PI;
+    const d = [1, 2, 3, 4, 6].find((d) => Math.abs(k * d - Math.round(k * d)) < 1e-6);
+    if (!d) return st(x);
+    const n = Math.round(k * d);
+    return n === 0 ? "0" : `${n === 1 ? "" : n === -1 ? "-" : n}π${d > 1 ? "/" + d : ""}`;
+  };
+  // kotne funkcije tudi brez periode (x sin x): x v stopinjah z °, v radianih v večkratnikih π
+  const kotne = P > 0 || /\b(sin|cos|tan|tg|cot|ctg|sec|csc)\b/.test(r.graf[0]);
+  const zx = (x) => (kotne ? (rad ? zPi(x) : st(x) + "°") : st(x));
+  const tocka = (p) => `(${zx(p.x)}, ${st(p.y)})`;
+  // obseg: pri periodičnih ena perioda (okno), sicer tudi daleč zunaj okna
+  const [A, B] = P > 0 ? [a, b] : [Math.min(a, -OBSEG_LASTNOSTI), Math.max(b, OBSEG_LASTNOSTI)];
+  const N = P > 0 ? 800 : 8000, h = (B - A) / N;
+  const xs = Array.from({ length: N + 1 }, (_, i) => A + i * h);
+  const ys = xs.map(f);
+  // podkoračitev (e^(−x²) je pri |x| > 27 točno 0): taki vzorci niso ničle; specialPoints jih ne vidi (sicer tisoče »ničel«)
+  const podkoracitev = ys.map((y, i) => y === 0 && ys[i - 1] === 0 && ys[i + 1] === 0);
+  const fnBrez = (x) => {
+    const i = Math.round((x - A) / h);
+    return podkoracitev[i] && Math.abs(A + i * h - x) < 1e-9 * h ? NaN : o.fn(x);
+  };
+  let tocke = [];
+  try {
+    tocke = specialPoints(o.fn, a, b, 800).filter((p) => p.type !== "yint");
+  } catch {}
+  // hitro nihajoče (sin x² na ±1000) brez iskanja zunaj okna: tisoče točk bi bilo počasnih in modelu nekoristnih
+  let nihanj = 0;
+  for (let i = 1; i <= N && nihanj <= 100; i++) if (Number.isFinite(ys[i]) && Number.isFinite(ys[i - 1]) && ys[i] < 0 !== ys[i - 1] < 0) nihanj++;
+  if (P <= 0 && nihanj <= 100) {
+    try {
+      tocke = tocke.concat(specialPoints(fnBrez, A, B, N).filter((p) => p.type !== "yint" && (p.x < a || p.x > b)));
+    } catch {}
+  }
+  const def = (y) => !Number.isNaN(y);
+  // velika vrednost ali NaN tik ob polu (kalkulator pri tan x blizu π/2 vrne NaN)
+  const velika = (v) => !(Math.abs(v) <= 1e6);
+  // rob definicijskega območja med sosednjima vzorcema: točka na definirani strani, zaokrožena, če je tam definirana
+  const rob = (x0, x1) => {
+    const d0 = def(f(x0));
+    for (let k = 0; k < 80; k++) {
+      const m = (x0 + x1) / 2;
+      if (def(f(m)) === d0) x0 = m;
+      else x1 = m;
+    }
+    const e = d0 ? x0 : x1, er = Math.round(e * 1e6) / 1e6, s = d0 ? -1 : 1; // s: smer v definirano stran
+    const yr = f(er);
+    // rob je v območju (√x pri 0; ln x pri 0 da −∞: pol)
+    if (def(yr)) return { x: er, vkljucen: Number.isFinite(yr), asimptota: !Number.isFinite(yr), nicla: Math.abs(yr) < 1e-9 };
+    // rob ni v območju: pol, če vrednosti proti robu hitro rastejo (tan 90°)
+    const blizu = f(e), dlje = f(e + s * 1e-3 * (1 + Math.abs(e)));
+    return { x: Math.abs(er - e) < 1e-6 ? er : e, vkljucen: false, asimptota: Math.abs(blizu) > 20 && Math.abs(blizu) > 3 * Math.abs(dlje), nicla: false };
+  };
+  // pol: |f| proti točki hitro raste (1/x², ln|x|), ne le velika vrednost (−x² + 1000)
+  const jePol = (m) => {
+    const v = f(m), d = 1e-3 * (1 + Math.abs(m));
+    if (!def(v) || !Number.isFinite(v)) return true;
+    const ob = Math.max(Math.abs(f(m - d)), Math.abs(f(m + d)));
+    return Math.abs(v) > 20 && (Math.abs(v) > 3 * ob || !(ob <= 1e6));
+  };
+  const asimptote = [];
+  const dodajAsimptoto = (x) => {
+    if (!asimptote.some((q) => Math.abs(q - x) < h)) asimptote.push(x);
+  };
+  const dodajNiclo = (x) => {
+    if (!tocke.some((p) => p.type === "root" && Math.abs(p.x - x) < h)) tocke.push({ x, y: 0, type: "root" });
+  };
+  const deli = [];
+  let zacetek = null;
+  let iskanjPolov = 0; // hitro nihajoče funkcije (sin x² na ±1000) imajo tisoče vrhov: največ 40 iskanj
+  for (let i = 0; i <= N; i++) {
+    const y = ys[i];
+    if (def(y) && zacetek === null) zacetek = i === 0 ? { x: -Infinity } : rob(xs[i - 1], xs[i]);
+    if (def(y) && (i === N || !def(ys[i + 1]))) {
+      deli.push([zacetek, i === N ? { x: Infinity } : rob(xs[i], xs[i + 1])]);
+      zacetek = null;
+    }
+    // pol znotraj definiranega dela: neskončen osamljen vzorec (1/x pri 0) ali skok čez os z velikimi vrednostmi
+    if (i > 0 && i < N && !Number.isFinite(y) && def(y) && Number.isFinite(ys[i - 1]) && Number.isFinite(ys[i + 1])) dodajAsimptoto(xs[i]);
+    if (i < N && Number.isFinite(y) && Number.isFinite(ys[i + 1]) && y !== 0 && ys[i + 1] !== 0 && y < 0 !== ys[i + 1] < 0) {
+      let x0 = xs[i], x1 = xs[i + 1];
+      for (let k = 0; k < 80; k++) {
+        const m = (x0 + x1) / 2;
+        if (f(m) < 0 === y < 0) x0 = m;
+        else x1 = m;
+      }
+      if (velika(f((x0 + x1) / 2))) dodajAsimptoto((x0 + x1) / 2);
+    }
+    if (i > 0 && i < N && [ys[i - 1], y, ys[i + 1]].every(Number.isFinite)) {
+      const [l, m, d] = [Math.abs(ys[i - 1]), Math.abs(y), Math.abs(ys[i + 1])];
+      // pol sode stopnje med vzorci (1/(x − 2,1)², ln|x − 2,1|): oster vrh |f|, poiščemo ga z zlatim rezom
+      if (m > l && m > d && m > 1 && m > 1.5 * Math.min(l, d) && iskanjPolov++ < 40) {
+        let x0 = xs[i - 1], x1 = xs[i + 1];
+        const g = (x) => {
+          const v = Math.abs(f(x));
+          return Number.isNaN(v) ? Infinity : v;
+        };
+        for (let k = 0; k < 80; k++) {
+          const c = x1 - 0.618 * (x1 - x0), e = x0 + 0.618 * (x1 - x0);
+          if (g(c) >= g(e)) x1 = e;
+          else x0 = c;
+        }
+        if (jePol((x0 + x1) / 2)) dodajAsimptoto((x0 + x1) / 2);
+      }
+      // ničla, kjer je vzorec točno 0 (x⁶: specialPoints je ne najde), in teme, ko je okolica na isti strani
+      if (y === 0 && (ys[i - 1] !== 0 || ys[i + 1] !== 0)) {
+        dodajNiclo(xs[i]);
+        const t = nihanj > 100 ? null : ys[i - 1] > 0 && ys[i + 1] > 0 ? "min" : ys[i - 1] < 0 && ys[i + 1] < 0 ? "max" : null;
+        if (t && !tocke.some((p) => p.type === t && Math.abs(p.x - xs[i]) < h)) tocke.push({ x: xs[i], y: 0, type: t });
+      }
+    }
+  }
+  for (const [l, d] of deli)
+    for (const m of [l, d]) {
+      if (!Number.isFinite(m.x)) continue;
+      if (m.asimptota) dodajAsimptoto(m.x);
+      if (m.nicla) dodajNiclo(m.x);
+    }
+  const obPolu = (x) => asimptote.some((q) => Math.abs(q - x) < Math.max(h, (b - a) / 200));
+  // ob polih specialPoints ekstremov ne vidi (razpon vrednosti je ogromen; 1/cos x ima minimum (0, 1)): poiščemo jih sami
+  if (asimptote.length && nihanj <= 100)
+    for (let i = 1; i < N; i++) {
+      const [l, m, d] = [ys[i - 1], ys[i], ys[i + 1]];
+      if (![l, m, d].every(Number.isFinite) || Math.abs(m) > 1e12 || obPolu(xs[i])) continue;
+      const t = m < l && m <= d ? "min" : m > l && m >= d ? "max" : null;
+      if (!t || tocke.some((p) => p.type === t && Math.abs(p.x - xs[i]) < 2 * h)) continue;
+      const z = t === "min" ? 1 : -1;
+      let x0 = xs[i - 1], x1 = xs[i + 1];
+      for (let k = 0; k < 80; k++) {
+        const c = x1 - 0.618 * (x1 - x0), e = x0 + 0.618 * (x1 - x0);
+        if (z * f(c) <= z * f(e)) x1 = e;
+        else x0 = c;
+      }
+      const x = Math.abs((x0 + x1) / 2) < 1e-9 ? 0 : (x0 + x1) / 2;
+      if (Number.isFinite(f(x))) tocke.push({ x, y: f(x), type: t });
+    }
+  // »ničle« iz podkoračitve niso ničle; ekstremi ob polih (tan x) in ogromne vrednosti niso ekstremi
+  tocke = tocke.filter((p) =>
+    p.type === "root" ? ![f(p.x - h), f(p.x + h)].filter(Number.isFinite).every((v) => Math.abs(v) < 1e-250) : !(Math.abs(p.y) > 1e12) && !obPolu(p.x),
+  );
+  // najbližje oknu (sredini), urejene po x; več jih nakaže »…«
+  const sredina = (a + b) / 2;
+  const izpis = (arr, fmt) => {
+    const izbrane = [...arr].sort((p, q) => Math.abs(p.x - sredina) - Math.abs(q.x - sredina)).slice(0, MAX_TOCK_LASTNOSTI);
+    return izbrane.sort((p, q) => p.x - q.x).map(fmt).join(", ") + (arr.length > MAX_TOCK_LASTNOSTI ? ", …" : "");
+  };
+  const vrsta = (t) => tocke.filter((p) => p.type === t);
+  const vrstice = [`funkcija: y = ${r.graf[0].replace(/^\s*y\s*=\s*/, "")}${kotne ? (rad ? " (x v radianih)" : " (x v stopinjah)") : ""}`];
+  // definicijsko območje (pri največ 4 delih; x^x ima na negativni strani le posamezne točke)
+  if (P <= 0 && deli.length && deli.length <= 4 && !(deli.length === 1 && deli[0][0].x === -Infinity && deli[0][1].x === Infinity)) {
+    const del = ([l, d]) => {
+      const [lk, dk] = [Number.isFinite(l.x), Number.isFinite(d.x)];
+      if (lk && !dk) return `x ${l.vkljucen ? "≥" : ">"} ${zx(l.x)}`;
+      return lk || dk ? `${lk ? `${zx(l.x)} ${l.vkljucen ? "≤" : "<"} ` : ""}x ${d.vkljucen ? "≤" : "<"} ${zx(d.x)}` : "vse x";
+    };
+    vrstice.push(`definirana za ${deli.map(del).join(" ali ")}`);
+  }
+  const nicle = vrsta("root");
+  vrstice.push(nicle.length ? `ničle: ${izpis(nicle, (p) => `x = ${zx(p.x)}`)}` : `ničel na x od ${zx(A)} do ${zx(B)} ni`);
+  const y0 = f(0);
+  vrstice.push(Number.isFinite(y0) && !obPolu(0) ? `presečišče z osjo y: ${tocka({ x: 0, y: y0 })}` : "os y: graf je ne seka");
+  for (const [t, ime] of [["min", "minimum"], ["max", "maksimum"]]) if (vrsta(t).length) vrstice.push(`${ime}: ${izpis(vrsta(t), tocka)}`);
+  if (asimptote.length) vrstice.push(`navpična asimptota: ${izpis(asimptote.map((x) => ({ x })), (p) => `x = ${zx(p.x)}`)}`);
+  // vedenje na robovih okna: prvi in zadnji definirani vzorec v oknu, ne tik ob polu ali robu območja
+  const vOknu = Array.from({ length: 401 }, (_, i) => a + ((b - a) * i) / 400)
+    .map((x) => ({ x, y: f(x) }))
+    .filter((p) => Number.isFinite(p.y) && !(Math.abs(p.y) > 1e12) && !obPolu(p.x) && def(f(p.x - (b - a) / 200)) && def(f(p.x + (b - a) / 200)));
+  if (vOknu.length > 1) {
+    const [l, d] = [vOknu[0], vOknu[vOknu.length - 1]];
+    vrstice.push(`levo (x = ${zx(l.x)}) y = ${st(l.y)}, desno (x = ${zx(d.x)}) y = ${st(d.y)}`);
+  }
+  // le cele vrstice (strežnik sprejme le znane začetke)
+  let besedilo = vrstice[0];
+  for (const v of vrstice.slice(1)) if (besedilo.length + 1 + v.length <= 800) besedilo += "\n" + v;
+  return besedilo.slice(0, 800);
+}
+
+// Vrednost v celici: točna do 4 decimalk (2⁻³ = 0,125), sicer na 2 decimalki (√2 → 1,41), majhna na 2 mestni števki
+// (e⁻⁶ → 0,0025), da ni videti 0; pod 0,0001 »≈ 0«.
+export const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
+  if (v === null) return "/"; // ni definirano (kot v šolskem zvezku)
+  const r4 = Math.round(v * 1e4) / 1e4;
+  let n;
+  if (Math.abs(r4 - v) <= 1e-12 * Math.max(1, Math.abs(v))) n = String(r4 || 0);
+  else if (Math.abs(v) < 1e-4) return "≈ 0";
+  else if (Math.abs(v) < 0.1) n = String(Number(v.toPrecision(2)));
+  else n = String(Math.round(v * 100) / 100 || 0);
+  return n.replace(".", c !== 0 ? "," : ".").replace(/^-/, "−") + (stopinje ? "°" : "");
+};
+// Mere tabele v točkah strani: vrstica 2 kvadratka (karo), ena črta (črte); stolpci enako široki, na celih kvadratkih.
+// Preširoka za sirina izpusti vrednosti z robov. Vrne { xs, w, h, s0, s }.
+export function mereTabele(t, { predloga = "karo", sirina = 760, c = 1, meri = (b) => b.length * 9 } = {}) {
+  const g = predloga === "karo" ? KARO : 0;
+  const vh = predloga === "karo" ? 2 * KARO : predloga === "crte" ? CRTE : 36;
+  const na = (v) => (g ? Math.max(2 * g, Math.ceil(v / g) * g) : Math.max(36, Math.ceil(v)));
+  let xs = t.xs.slice();
+  let ys = t.ys.slice();
+  for (;;) {
+    const besedila = [...xs.map((x) => zapisVrednosti(x, c, { stopinje: t.stopinje })), ...ys.map((y) => zapisVrednosti(y, c))];
+    const s = na(Math.max(...besedila.map(meri)) + 12);
+    const s0 = na(meri(t.ime) + 12);
+    const w = s0 + xs.length * s;
+    if (w <= sirina || xs.length <= 2) return { xs, w, h: 2 * vh, s0, s };
+    // kotne: vsaka druga vrednost (0°, 90°, … 360°), da ostane cela perioda
+    if (t.stopinje && xs.length >= 5) {
+      xs = xs.filter((_, i) => i % 2 === 0);
+      ys = ys.filter((_, i) => i % 2 === 0);
+      continue;
+    }
+    // z roba, ki je dlje od 0 (tabela ostane okoli sredine)
+    const levo = Math.abs(xs[0]) >= Math.abs(xs[xs.length - 1]);
+    xs = levo ? xs.slice(1) : xs.slice(0, -1);
+    ys = levo ? ys.slice(1) : ys.slice(0, -1);
+  }
+}
+const PISAVA_TABELE = 21; // števke v kvadratku kara visoke kot učenčeve (vrstica 2 kvadratka)
+const meriRoko = (() => {
+  let g = null;
+  return (b) => {
+    g ||= document.createElement("canvas").getContext("2d");
+    g.font = `600 ${PISAVA_TABELE}px ${PISAVA_ROKE}`;
+    return g.measureText(b).width;
+  };
+})();
+export async function mereTabeleNaStrani(t, moznosti) {
+  await naloziPisavoRoke();
+  return mereTabele(t, { ...moznosti, meri: meriRoko });
+}
+// Tabela v element: črte po kvadratkih, x in vrednosti s pisavo roke (zeleno kot graf), vrednosti y izračunane znova.
+export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) {
+  const t = await tabelaVrednosti(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {}, xs: p.xs });
+  await naloziPisavoRoke();
+  if (!t) {
+    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    el.dataset.ok = "0";
+    return null;
+  }
+  const k = Math.max(1, Math.min(4, q));
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(p.w * k);
+  cv.height = Math.round(p.h * k);
+  const g = cv.getContext("2d");
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const n = t.xs.length;
+  const vh = p.h / 2;
+  // prvi stolpec (x, y) kot ob nastanku (mereTabele), ostali enako široki do desnega roba
+  const s0 = stevilo(p.s0, 20, p.w - 20) ? p.s0 : Math.min((p.w / (n + 1)) * 1.5, mreza ? Math.max(2 * mreza, Math.ceil((meriRoko(t.ime) + 12) / mreza) * mreza) : Math.max(36, meriRoko(t.ime) + 12));
+  const s = (p.w - s0) / n;
+  g.strokeStyle = OSI;
+  g.fillStyle = OSI;
+  g.lineWidth = 1.4;
+  g.lineCap = "round";
+  const crta = (x0, y0, x1, y1) => (g.beginPath(), g.moveTo(x0, y0), g.lineTo(x1, y1), g.stroke());
+  crta(0.7, vh, p.w - 0.7, vh);
+  for (let i = 0; i < n; i++) crta(s0 + i * s, 0.7, s0 + i * s, p.h - 0.7);
+  g.strokeRect(0.7, 0.7, p.w - 1.4, p.h - 1.4);
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  // vrednost, ki je širša od celice (a = 250 na strani), se zapiše manjše, da ne sega v sosednjo
+  const pisi = (b, x, y, sirina, nagnjeno = false) => {
+    let px = nagnjeno ? PISAVA_TABELE + 2 : PISAVA_TABELE;
+    const font = () => `${nagnjeno ? "italic " : ""}600 ${px}px ${PISAVA_ROKE}`;
+    g.font = font();
+    const w = g.measureText(b).width;
+    if (w > sirina - 6) (px = Math.max(9, (px * (sirina - 6)) / w)), (g.font = font());
+    g.fillText(b, x, y);
+  };
+  pisi("x", s0 / 2, vh / 2, s0, true);
+  pisi(t.ime, s0 / 2, vh * 1.5, s0, true);
+  t.xs.forEach((x, i) => {
+    pisi(zapisVrednosti(x, p.c, { stopinje: t.stopinje }), s0 + (i + 0.5) * s, vh / 2, s);
+    pisi(zapisVrednosti(t.ys[i], p.c), s0 + (i + 0.5) * s, vh * 1.5, s);
+  });
+  el.replaceChildren(cv);
+  el.dataset.ok = "1";
+  el.setAttribute("aria-label", `${p.vnos}: ${t.xs.map((x, i) => `${zapisVrednosti(x, p.c, { stopinje: t.stopinje })} → ${zapisVrednosti(t.ys[i], p.c)}`).join(", ")}`);
+  return t;
+}
+
 // Graf v element: GraphView kalkulatorja nariše v skrito okno velikosti predmeta, slika gre v platno predmeta (q-krat
 // gostejša, da je ostra tudi pri povečavi). Kot narisan v zvezek: prozorno ozadje brez lastne mreže (vidi se papir strani),
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
@@ -1011,20 +1437,8 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, ok
     el.dataset.ok = "0";
     return r;
   }
-  const [[{ GraphView }, { buildModel, emptyState, newId }, { fitModelView }, { periodOf }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
-  const state = emptyState();
-  // spremenljivke s strani (a = 5) kot vrednosti v kalkulatorju grafov, pred krivuljami; le ko jih graf rabi.
-  // r in θ sta v kalkulatorju grafov polarni koordinati (»r = 5« bi narisal krožnico): ne kot vrednosti.
-  const def = Object.entries({ ...(r.spremenljivke ? vars : {}), ...(r.parametri || {}) }).filter(([ime]) => ime !== "r" && ime !== "θ").map(([ime, v]) => ({ id: newId(), type: "expr", text: `${ime}=${stevilka(v, p.c !== 0)}`, color: 2 }));
-  const krivulje = r.graf.map((text) => ({ id: newId(), type: "expr", text, color: 2 }));
-  state.items = [...def, ...krivulje];
-  state.settings.deg = p.k !== 1; // isti koti kot pri računu (sin(x) = 1/2: presečišča pri 30° in 150°)
-  state.settings.grid = false; // mreža je karo strani
-  // številke in imeni osi napišemo sami s pisavo roke (pisiOznake)
-  state.settings.numbers = false;
-  state.settings.xLabel = "";
-  state.settings.yLabel = "";
-  const model = buildModel(state, { comma: p.c !== 0 });
+  const [[{ GraphView }, , { fitModelView }]] = await Promise.all([naloziGrafiko(), naloziPisavoRoke()]);
+  const { state, krivulje, model, P } = await modelGrafa(r, p, vars);
   const host = document.createElement("div");
   host.className = "zv-graf-skrit";
   host.style.cssText = `position:fixed;left:-10000px;top:0;width:${p.w}px;height:${p.h}px;--surface:rgba(255,254,251,0);--text:${OSI};--muted:${OSI};--accent:${ZELENA};--g-green:${ZELENA}`;
@@ -1033,15 +1447,6 @@ export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, ok
   try {
     const fmt = (v, d = 4) => String(Math.round(v * 10 ** d) / 10 ** d).replace(".", p.c !== 0 ? "," : ".").replace("-", "−");
     view = new GraphView(host, { getState: () => state, getModel: () => model, label, fmt, axisFmt: (v, dec) => v.toFixed(Math.max(0, dec)).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−") });
-    // kotne funkcije: os x čez dve periodi [−P, P] (kot podatki kalkulatorja), da je oblika krivulje prava
-    // (sin x v stopinjah na [−40°, 40°] je skoraj premica)
-    const P = Math.max(0, ...r.graf.map((t) => {
-      try {
-        return periodOf(t.replace(/^\s*y\s*=\s*/, ""), { deg: p.k !== 1, vars: { ...vars, ...(r.parametri || {}) } }) || 0;
-      } catch {
-        return 0;
-      }
-    }));
     const fit = okno ? null : fitModelView(model, { W: p.w, H: p.h, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
     if (okno) {
       state.view = { ...okno };

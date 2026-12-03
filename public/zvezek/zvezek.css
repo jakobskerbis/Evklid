@@ -192,8 +192,8 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-c-ul-pol :is(.zv-c-nad, .zv-c-pod) { height: var(--ch); }
 .zv-c-kor { display: inline-flex; flex: none; box-sizing: border-box; height: var(--ch); border-top: max(1.5px, 0.05em) solid currentColor; }
 /* graf je narisan naravnost na stran (brez okvirja in ozadja, vidi se karo zvezka) */
-.zv-predmet[data-vrsta="graf"] { overflow: hidden; }
-.zv-predmet[data-vrsta="graf"] canvas { display: block; width: 100%; height: 100%; }
+.zv-predmet:is([data-vrsta="graf"], [data-vrsta="tabela"]) { overflow: hidden; }
+.zv-predmet:is([data-vrsta="graf"], [data-vrsta="tabela"]) canvas { display: block; width: 100%; height: 100%; }
 /* Drsnik na grafu (ideja 6): parametri grafa pod krivuljo, na robu okvirja grafa */
 /* graf z drsniki nad plastjo svežih potez (sicer bi dotik drsnika začel potezo na strani) */
 .zv-predmet.zv-z-drsniki { z-index: 1; }

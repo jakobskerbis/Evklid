@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti, vrsticeIzbora } from "../public/zvezek/laso.js";
-import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri, kljuciTock, zapisTocke, cistiOznake } from "../public/zvezek/evklid.js";
+import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri, kljuciTock, zapisTocke, cistiOznake, tabelaVrednosti, izbiraXs, mereTabele, zapisVrednosti } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -200,6 +200,19 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
     assert.equal(cistPredmet({ ...graf, oz }), null, JSON.stringify(oz));
     assert.equal(predmetIzZapisa({ ...graf, oz }), null, JSON.stringify(oz));
   }
+  // tabela vrednosti (ideja 8)
+  const tabela = { vrsta: "tabela", id: "tab1", x: 40, y: 260, w: 320, h: 80, vnos: "y=x^2-4", c: 1, xs: [-3, -2, -1, 0, 1, 2, 3] };
+  assert.deepEqual(cistPredmet(tabela), tabela);
+  for (const p of [tabela, { ...tabela, par: { a: 2 } }, { ...tabela, xs: [0.123456, 1] }, { ...tabela, s0: 40 }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const s0 of [0, 1000, "40", NaN]) {
+    assert.equal(cistPredmet({ ...tabela, s0 }), null);
+    assert.equal(predmetIzZapisa({ ...tabela, s0 }), null);
+  }
+  for (const xs of [undefined, [], [1], Array.from({ length: 10 }, (_, k) => k), [1, NaN], [1, 1e9], "1,2"]) {
+    assert.equal(cistPredmet({ ...tabela, xs }), null, JSON.stringify(xs));
+    assert.equal(predmetIzZapisa({ ...tabela, xs }), null, JSON.stringify(xs));
+  }
+  assert.equal(cistPredmet({ ...tabela, h: 500 }), null);
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
     { ...racun, vnos: "2\n3" }, { ...racun, c: 2 }, { ...racun, x: 5000 }, { ...racun, y: NaN }, { ...racun, v: 2 }, { ...graf, w: 5 }, { ...graf, h: 9999 }, { ...graf, k: 2 },
@@ -216,7 +229,7 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: Array.from({ length: MAX_PREDMETOV + 1 }, (_, i) => ({ ...racun, id: `p${i}` })) }).napaka);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [], pr: 1 }).poznaPredmete, true);
   assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [] }).poznaPredmete, false, "odjemalec 1. različice");
-  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak", "namig"]);
+  assert.deepEqual(zmoreIzbor([poteza([[1, 1]])]), ["racun", "graf", "korak", "namig", "tabela"]);
   assert.deepEqual(zmoreIzbor([poteza([[1, 1]], "oznacevalec")]), []);
 });
 
@@ -509,4 +522,99 @@ test("točke na grafu: ključ po krivulji, vrsti in zaporedju (teme ostane teme 
   assert.equal(zapisTocke(30, 0.5, { c: 0, stopinje: true }), "(30°, 0.5)");
   assert.deepEqual(cistiOznake(["0ext0"]), ["0ext0"]);
   assert.equal(cistiOznake(["0ext0", "0ext0"]), null);
+});
+
+test("tabela vrednosti: x iz okna grafa (okoli ničel in temena), kotne v stopinjah v lepih korakih, »/« ni definirano", async () => {
+  const t = await tabelaVrednosti("y=x^2-4");
+  assert.deepEqual(t.xs, [-3, -2, -1, 0, 1, 2, 3]);
+  assert.deepEqual(t.ys, [5, 0, -3, -4, -3, 0, 5]);
+  assert.equal(t.ime, "y");
+  const s = await tabelaVrednosti("y=sin(x)");
+  assert.deepEqual(s.xs, [0, 45, 90, 135, 180, 225, 270, 315, 360]);
+  assert.equal(s.stopinje, true);
+  const tg = await tabelaVrednosti("y=tan(x)");
+  assert.deepEqual(tg.xs, [0, 30, 60, 90, 120, 150, 180]);
+  assert.equal(tg.ys[3], null, "tan 90° ni definiran");
+  const f = await tabelaVrednosti("f(x)=1/x", { xs: [-1, 0, 1] });
+  assert.deepEqual([f.ime, f.ys], ["f(x)", [-1, null, 1]]);
+  // brez privzetih parametrov (a = 1 bi bil izmišljen); s spremenljivko s strani da
+  assert.equal(await tabelaVrednosti("y=a x^2"), null);
+  assert.deepEqual((await tabelaVrednosti("y=a x^2", { vars: { a: 2 }, xs: [1, 2] })).ys, [2, 8]);
+  assert.equal((await izracunaj("y=a x^2", { par: {} })).tabela, undefined);
+  for (const v of ["y^2=x", "y>x", "y=x^2-4=0"]) assert.equal((await izracunaj(v, { par: {} })).tabela, undefined, v);
+  assert.equal((await izracunaj("y=x^2-4", { par: {} })).tabela, true);
+  // kotna s periodo, ki je ne deli 15°: korak deli periodo
+  const s5 = await tabelaVrednosti("y=sin(5x)");
+  assert.equal(s5.xs[s5.xs.length - 1], 72);
+  // zapis vrednosti: točno do 4 decimalk, majhne na 2 mestni števki
+  assert.deepEqual([0.125, Math.SQRT2, Math.exp(-6), 1e-7, -0.5, 1 / 3].map((v) => zapisVrednosti(v, 1)), ["0,125", "1,41", "0,0025", "≈ 0", "−0,5", "0,33"]);
+  assert.equal(await tabelaVrednosti("x^2+y^2=4"), null, "krožnica ni funkcija");
+  assert.equal(await tabelaVrednosti("2+3"), null);
+  assert.ok(izbiraXs({ xmin: -50, xmax: 50, ymin: -1, ymax: 1 }).length <= 9);
+  // preširoka tabela izpusti vrednosti z robov; na karu stolpci na celih kvadratkih
+  const m = mereTabele({ xs: [-4, -3, -2, -1, 0, 1, 2, 3, 4], ys: [1, 2, 3, 4, 5, 6, 7, 8, 9], ime: "y" }, { sirina: 200 });
+  assert.ok(m.w <= 200 && m.xs.includes(0), JSON.stringify(m));
+  assert.equal(m.w % 20, 0);
+  // kotna preširoka: vsaka druga vrednost, perioda ostane cela (0° … 360°)
+  const k = mereTabele({ xs: [0, 45, 90, 135, 180, 225, 270, 315, 360], ys: [0, 0.71, 1, 0.71, 0, -0.71, -1, -0.71, 0], ime: "y", stopinje: true }, { sirina: 496 });
+  assert.deepEqual(k.xs, [0, 90, 180, 270, 360]);
+});
+
+test("lastnosti grafa za preveri skico: robovi območja, asimptote, točke zunaj okna, stopinje in π, strežnik jih sprejme", async () => {
+  const { lastnostiGrafa } = await import("../public/zvezek/evklid.js");
+  const { VRSTICE_LASTNOSTI } = await import("../server/zvezek.js");
+  const L = async (v, o) => {
+    const s = await lastnostiGrafa(v, o);
+    for (const vr of s.split("\n")) assert.match(vr, VRSTICE_LASTNOSTI, vr);
+    return s;
+  };
+  let s = await L("y=sqrt(x)");
+  assert.match(s, /definirana za x ≥ 0/);
+  assert.match(s, /ničle: x = 0\n/);
+  assert.match(s, /presečišče z osjo y: \(0, 0\)/);
+  assert.match(await L("y=sqrt(25-x)"), /definirana za x ≤ 25\nničle: x = 25\n/);
+  s = await L("y=sqrt(x-20)");
+  assert.match(s, /ničle: x = 20/);
+  assert.match(s, /os y: graf je ne seka/);
+  s = await L("y=ln(x)");
+  assert.match(s, /definirana za x > 0/);
+  assert.match(s, /ničle: x = 1/);
+  assert.match(s, /navpična asimptota: x = 0/);
+  assert.match(await L("y=1/(x-2)"), /navpična asimptota: x = 2/);
+  assert.match(await L("y=1/x^2"), /navpična asimptota: x = 0/);
+  assert.match(await L("y=sqrt(x^2-4)"), /definirana za x ≤ -2 ali x ≥ 2/);
+  // ničle in teme zunaj okna grafa
+  assert.match(await L("y=x^2/1000-3"), /ničle: x = -54.77, x = 54.77/);
+  s = await L("y=(x-300)^2");
+  assert.match(s, /ničle: x = 300/);
+  assert.match(s, /minimum: \(300, 0\)/);
+  // e^x pri x < −745 da 0: to ni ničla
+  assert.match(await L("y=e^x"), /ničel na x od -1000 do 1000 ni/);
+  assert.match(await L("y=tan(x)"), /navpična asimptota: x = -90°, x = 90°/);
+  s = await L("y=sin(x)", { rad: true });
+  assert.match(s, /\(x v radianih\)/);
+  assert.match(s, /maksimum: \(-3π\/2, 1\), \(π\/2, 1\)/);
+  // tan v radianih: asimptoti pri ±π/2, brez lažnih ekstremov ob polih; pola sode stopnje med vzorci
+  s = await L("y=tan(x)", { rad: true });
+  assert.match(s, /navpična asimptota: x = -π\/2, x = π\/2/);
+  assert.doesNotMatch(s, /minimum|maksimum|e\+|e-/);
+  s = await L("y=1/cos(x)", { rad: true });
+  assert.doesNotMatch(s, /e\+/);
+  assert.match(s, /minimum: .*\(0, 1\)/);
+  assert.match(await L("y=1/(x-2.1)^2"), /navpična asimptota: x = 2.1/);
+  assert.match(await L("y=ln(abs(x-2.1))"), /navpična asimptota: x = 2.1/);
+  assert.doesNotMatch(await L("y=1/(x^2+1)"), /asimptota/);
+  assert.doesNotMatch(await L("y=-x^2+1000"), /asimptota/);
+  // ploska ničla (x⁶) in teme
+  s = await L("y=x^6");
+  assert.match(s, /ničle: x = 0\n/);
+  assert.match(s, /minimum: \(0, 0\)/);
+  // e^(−x²): podkoračitev ni ničla, hitro (prej tisoče »ničel«)
+  const t0 = Date.now();
+  assert.match(await L("y=e^(-x^2/2)"), /ničel na x od -1000 do 1000 ni\n.*\nmaksimum: \(0, 1\)/);
+  assert.ok(Date.now() - t0 < 300);
+  // kotne brez periode v stopinjah z °; majhne vrednosti niso 0
+  assert.match(await L("y=x*sin(x)"), /ničle: .*x = 180°/);
+  assert.match(await L("y=1/(x+500.1)"), /presečišče z osjo y: \(0, 0.002\)/);
+  assert.equal(await lastnostiGrafa("y=a*x^2"), null); // parameter: ni enega pravega grafa
 });
