@@ -134,5 +134,17 @@
   "zv.task.scoringBtn": "Bewertungsschlüssel",
   "zv.task.sum": "{got} von {max} P.",
   "zv.task.missing": "Diese Aufgabe kann gerade nicht geladen werden. Prüfe die Verbindung.",
-  "zv.task.loading": "Aufgabe wird geladen …"
+  "zv.task.loading": "Aufgabe wird geladen …",
+  "zv.photo.add": "Foto einer Aufgabe",
+  "zv.photo.reading": "Evklid liest die Aufgabe …",
+  "zv.photo.check": "Wurde die Aufgabe richtig gelesen?",
+  "zv.photo.checkHint": "Vergleiche mit dem Foto. Wenn etwas nicht stimmt, brich ab und mach ein schärferes Foto.",
+  "zv.photo.title": "Aufgabe vom Foto",
+  "zv.photo.source": "Von Evklid aus deinem Foto abgeschrieben.",
+  "zv.photo.figure": "Die Aufgabe hat eine Abbildung, die nicht abgeschrieben ist. Zeichne sie unter die Aufgabe.",
+  "zv.photo.more": "Auf dem Foto sind mehrere Aufgaben. Evklid hat die auffälligste gelesen; fotografiere die anderen einzeln.",
+  "zv.photo.fail": "Auf dem Foto konnte keine Aufgabe gelesen werden. Versuche es mit einem schärferen Foto.",
+  "zv.photo.unrelated": "Auf dem Foto ist keine Schulaufgabe.",
+  "zv.photo.off": "Das Lesen von Fotos ist vorübergehend ausgeschaltet.",
+  "zv.photo.unavailable": "Das Lesen von Fotos funktioniert gerade nicht. Versuche es später."
 }

@@ -79,7 +79,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
@@ -107,6 +107,13 @@ export function cistPredmet(p) {
     if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
     return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}) };
   }
+  // naloga s fotografije (ideja 13): besedilo (prepis Evklida, do 3000 znakov, z novimi vrsticami), vnos je kratek
+  // povzetek (opis za bralnik zaslona); sl = naloga ima sliko, ki je prepis ne nadomesti
+  if (p.vrsta === "foto") {
+    if (!pravoBesedilo(p.besedilo) || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H)) || !(p.sl === undefined || p.sl === 1)) return null;
+    if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: p.besedilo, ...(p.sl === 1 ? { sl: 1 } : {}) };
+  }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
   // tabela vrednosti (ideja 8): xs = 2–9 vrednosti x, y se izračunajo ob izrisu; par kot pri grafu
@@ -129,6 +136,9 @@ export function cistPredmet(p) {
 }
 const MAX_OZNAK = 12;
 const MAX_STOLPCEV = 9; // tabela vrednosti
+// Naloga s fotografije (public/zvezek/naloga.js MAX_BESEDILA): kot prepis branja naloge (server/scan.js MAX_TASK_TEXT).
+export const MAX_BESEDILA = 3000;
+const pravoBesedilo = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_BESEDILA && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(v);
 // Naloga na strani (public/zvezek/naloga.js NALOGA_VNOS): pola in naloga; točke po delih (»a« … ali »-«), cela 0–20.
 export const NALOGA_VNOS = /^([A-Za-z0-9-]{3,80})#((?:\d+-)?[A-Z]?\d{1,3})$/;
 export function cistiTockeNaloge(t) {

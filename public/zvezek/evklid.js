@@ -19,10 +19,10 @@
 import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
 import { KARO, DELITEV_X } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
-import { NALOGA_VNOS } from "./naloga.js";
+import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -51,6 +51,14 @@ export function predmetIzZapisa(p) {
     if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120))) return null;
     if (!(p.m === undefined || (Number.isInteger(p.m) && p.m >= 30 && p.m <= 99))) return null;
     return { ...o, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}) };
+  }
+  // naloga s fotografije (ideja 13): besedilo prepisa (server/zvezek.js pravoBesedilo)
+  if (p.vrsta === "foto") {
+    const b = p.besedilo;
+    if (!(typeof b === "string" && b.trim() && b.length <= MAX_BESEDILA && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(b))) return null;
+    if (!(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120)) || !(p.sl === undefined || p.sl === 1)) return null;
+    if (!(p.m === undefined || (Number.isInteger(p.m) && p.m >= 30 && p.m <= 99))) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: b, ...(p.sl === 1 ? { sl: 1 } : {}) };
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
@@ -117,8 +125,8 @@ export function kljuciTock(tocke) {
 export const noviId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 // Ali Evklid iz izbranih potez kaj zna (pero; označevalnik ne).
-// naloga se ne ustvari iz izbora (gumb »Naloga« v traku strani)
-export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.filter((v) => v !== "naloga") : []);
+// naloga in naloga s fotografije se ne ustvarita iz izbora (gumba v traku strani)
+export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.filter((v) => v !== "naloga" && v !== "foto") : []);
 
 // --- branje ---
 

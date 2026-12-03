@@ -23,7 +23,7 @@ import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podp
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
-import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, stejDel, vsotaTock, kljucNaloge, kljucDela } from "./naloga.js";
+import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -125,6 +125,36 @@ const izrisiTex = (tex) => izrisi(tex, { vejica: false });
 // Besedilo nalog (Markdown s formulami, kot v pregledovalniku pole public/our-paper.js); knjižnice: naloziKnjiznice.
 const { renderRich } = createRenderer();
 const bogato = (md) => renderRich(String(md ?? ""));
+const MAX_BESEDILA_FOTO = 3000; // server/zvezek.js MAX_BESEDILA
+// Fotografija za branje: daljša stranica največ 1600 točk, JPEG (kot skener, public/scan/scan.js).
+// Slika prek <img> (kot skener): upošteva usmeritev EXIF in deluje tudi v starejšem Safariju.
+async function pomanjsajFoto(datoteka) {
+  const url = URL.createObjectURL(datoteka);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(img.naturalWidth * k));
+    cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+// Napaka branja v jeziku vmesnika: meje porabe (block.*) po ključu, izklopljen klic in napaka strežnika z besedilom
+// Zvezka (strežnik piše slovensko in o klepetu z inštruktorjem).
+function napakaBranja(r, status) {
+  if (typeof r?.code === "string" && /^block\.[A-Za-z]+$/.test(r.code)) {
+    const s = t(r.code, r.params || {});
+    if (s !== r.code) return s;
+  }
+  if (r?.chat_off) return t("zv.photo.off");
+  if (status >= 500) return t("zv.photo.unavailable");
+  return r?.error || t("zv.photo.fail");
+}
 // Katalog pol (/api/exam-papers): oznaka pole in seznam Evklidovih pol (ours) za izbiro naloge.
 let katalog = null;
 const naloziKatalog = () =>
@@ -180,7 +210,7 @@ async function odpriZvezek(zid) {
     <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol>${
       samoBranje
         ? ""
-        : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
+        : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-foto aria-label="${esc(t("zv.photo.add"))}" title="${esc(t("zv.photo.add"))}">${icon("camera")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
     }</nav>
   </div>`;
   const koren = box.querySelector(".zv-urejevalnik");
@@ -253,6 +283,13 @@ async function odpriZvezek(zid) {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
       izrisiNalogo(el, p);
+    } else if (p.vrsta === "foto") {
+      el.style.width = `${p.w}px`;
+      el.style.height = `${p.h}px`;
+      el.setAttribute("role", "group");
+      const narisi = () => (el.innerHTML = vMerilu(p, htmlFotoNaloge(p, { rich: bogato, esc, t })));
+      narisi();
+      katex.then(narisi);
     } else if (p.vrsta === "tabela") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
@@ -386,11 +423,10 @@ async function odpriZvezek(zid) {
         const paper = await naloziPolo(id);
         if (pola.value !== id) return;
         // »Naloga A3 · 1. pola – začetek besedila«
-        const kratko = (s) => String(s || "").replace(/\$+/g, "").replace(/\\[a-z]+\{?|[{}]/gi, "").replace(/\s+/g, " ").trim().slice(0, 48);
         naloga.innerHTML = paper.tasks
           .map((tk) => {
             const ime = [t("zv.task.title", { n: `${tk.section || ""}${tk.n}` }), tk.pola ? t("zv.task.pola", { n: tk.pola }) : ""].filter(Boolean).join(" · ");
-            const zacetek = kratko(tk.intro || tk.parts[0]?.text);
+            const zacetek = povzetek(tk.intro || tk.parts[0]?.text, 48);
             return `<option value="${esc(kljucNaloge(tk))}">${esc(zacetek ? `${ime} – ${zacetek}…` : ime)}</option>`;
           })
           .join("");
@@ -406,18 +442,79 @@ async function odpriZvezek(zid) {
     const r = await najdiNalogo(vnos).catch(() => null);
     if (!r) return D.toast(t("zv.task.missing"));
     await katex;
-    const mere = await mereNaloge(htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(v.pola, papers) }));
+    await naVrhNoveStrani({ vrsta: "naloga", vnos }, htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(v.pola, papers) }));
+  }
+  // Naloga (ali naloga s fotografije) na vrhu nove strani za tekočo: mere po izrisu (html), predmet preverjen kot ob
+  // branju s strežnika (stran, ki je strežnik ne sprejme, se ne bi več shranila).
+  async function naVrhNoveStrani(predmet, html) {
+    if (!koren.isConnected) return; // zvezek je že zaprt (okence je ostalo čez knjižnico)
+    const mere = await mereNaloge(predmet.vrsta, html);
+    const novo = predmetIzZapisa({ ...predmet, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0 });
+    if (!novo) return D.toast(t(predmet.vrsta === "foto" ? "zv.photo.fail" : "zv.task.missing"));
     const i = pogon.tekoca;
-    await novaStranZa(i, [], [{ vrsta: "naloga", id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, vnos, c: comma ? 1 : 0 }]);
+    await novaStranZa(i, [], [novo]);
     pogon.pojdiNaStran(i + 1);
+  }
+  // Fotografija naloge (ideja 13, j 3. 12. 2026): fotografija gre na branje kot kamera v Inštruktorju
+  // (/scan/read-task, strežnik je ne shrani), učenec prepis pregleda, nato se prilepi na vrh nove strani.
+  let izbiraFoto = null;
+  let beremFoto = false; // eno branje naenkrat (vsako branje je plačan klic)
+  const gumbFoto = (zaseden) => {
+    const b = koren.querySelector("[data-zv-foto]");
+    if (b) (b.disabled = zaseden), b.setAttribute("aria-busy", String(zaseden));
+  };
+  function prilepiFoto() {
+    if (beremFoto) return D.toast(t("zv.photo.reading"));
+    izbiraFoto ||= Object.assign(document.createElement("input"), { type: "file", accept: "image/*", hidden: true });
+    izbiraFoto.value = "";
+    izbiraFoto.onchange = () => {
+      const f = izbiraFoto.files?.[0];
+      if (!f || beremFoto) return;
+      beremFoto = true;
+      gumbFoto(true);
+      preberiFoto(f)
+        .catch((e) => c.napaka(e))
+        .finally(() => ((beremFoto = false), gumbFoto(false)));
+    };
+    koren.append(izbiraFoto);
+    izbiraFoto.click();
+  }
+  async function preberiFoto(datoteka) {
+    let slika;
+    try {
+      slika = await pomanjsajFoto(datoteka);
+    } catch {
+      return D.toast(t("zv.photo.fail"));
+    }
+    D.toast(t("zv.photo.reading"));
+    let r;
+    try {
+      const res = await fetch(`/api/students/${encodeURIComponent(D.getStudent()?.id)}/scan/read-task`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: slika }) });
+      r = await res.json().catch(() => ({}));
+      if (!res.ok) return D.toast(napakaBranja(r, res.status));
+      if (r.mock) return D.toast(t("zv.photo.unavailable"));
+    } catch {
+      return D.toast(napakaBesedilo({ mreza: true }));
+    }
+    if (!koren.isConnected) return; // učenec je med branjem zapustil zvezek
+    const besedilo = popraviPrepis(r.text).slice(0, MAX_BESEDILA_FOTO).trim();
+    if (!besedilo) return D.toast(t(r.unrelated ? "zv.photo.unrelated" : "zv.photo.fail"));
+    const predmet = { vrsta: "foto", vnos: povzetek(besedilo) || t("zv.photo.title"), besedilo, ...(r.figure ? { sl: 1 } : {}) };
+    await katex;
+    const html = htmlFotoNaloge(predmet, { rich: bogato, esc, t });
+    const ok = await okence(
+      `<h2>${esc(t("zv.photo.check"))}</h2><p class="muted">${esc(t("zv.photo.checkHint"))}</p><div class="zv-foto-predogled zv-predmet" data-vrsta="foto">${html}</div>${r.more ? `<p class="zv-n-opomba">${esc(t("zv.photo.more"))}</p>` : ""}`,
+      { t, esc, potrdi: t("zv.task.insert") },
+    );
+    if (ok) await naVrhNoveStrani(predmet, html);
   }
   // Mere naloge na strani: izris v nevidnem elementu iste širine, višina zaokrožena navzgor na cel kvadratek. Naloga,
   // daljša od strani, se pomanjša (m, v odstotkih, najmanj 30): izris v širšem stolpcu, pomanjšan na širino strani.
-  async function mereNaloge(html) {
+  async function mereNaloge(vrsta, html) {
     const w = STRAN_W - 2 * ROB_NALOGE, najvec = STRAN_H - 2 * ROB_NALOGE;
     const el = document.createElement("div");
     el.className = "zv-predmet";
-    el.dataset.vrsta = "naloga";
+    el.dataset.vrsta = vrsta;
     Object.assign(el.style, { width: `${w}px`, visibility: "hidden", transform: "none" });
     el.innerHTML = html;
     platno.append(el);
@@ -785,7 +882,7 @@ async function odpriZvezek(zid) {
   }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
-    if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga") return; // namig se zbriše z radirko (Razveljavi ga vrne)
+    if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
       if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
@@ -859,6 +956,7 @@ async function odpriZvezek(zid) {
       }
       if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
+      if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {
         await novaStranZa(pogon.tekoca);
         return pogon.pojdiNaStran(pogon.tekoca + 1);

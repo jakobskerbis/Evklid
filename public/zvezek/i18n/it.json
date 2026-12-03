@@ -134,5 +134,17 @@
   "zv.task.scoringBtn": "Griglia di correzione",
   "zv.task.sum": "{got} su {max} pt.",
   "zv.task.missing": "Questo esercizio ora non si può caricare. Controlla la connessione.",
-  "zv.task.loading": "Caricamento dell'esercizio …"
+  "zv.task.loading": "Caricamento dell'esercizio …",
+  "zv.photo.add": "Foto di un esercizio",
+  "zv.photo.reading": "Evklid sta leggendo l'esercizio …",
+  "zv.photo.check": "L'esercizio è stato letto bene?",
+  "zv.photo.checkHint": "Confrontalo con la foto. Se qualcosa non va, annulla e scatta una foto più nitida.",
+  "zv.photo.title": "Esercizio dalla foto",
+  "zv.photo.source": "Trascritto da Evklid dalla tua foto.",
+  "zv.photo.figure": "L'esercizio ha una figura che non è nella trascrizione. Disegnala sotto l'esercizio.",
+  "zv.photo.more": "Nella foto ci sono più esercizi. Evklid ha letto quello più evidente; fotografa gli altri a parte.",
+  "zv.photo.fail": "Non è stato possibile leggere un esercizio dalla foto. Prova con una foto più nitida.",
+  "zv.photo.unrelated": "Nella foto non c'è un esercizio scolastico.",
+  "zv.photo.off": "La lettura delle foto è temporaneamente disattivata.",
+  "zv.photo.unavailable": "La lettura delle foto ora non funziona. Riprova più tardi."
 }
