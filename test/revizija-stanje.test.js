@@ -1,7 +1,7 @@
 // K-01/K-02: scripts/revizija-stanje.mjs najde razlike med registrom revizije, PR-ji in testi z oznako.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { celice, oznake, preberiRegister, primerjaj, stevilkePr, zdruzeniIzGita } from "../scripts/revizija-stanje.mjs";
+import { celice, odprte, oznake, preberiRegister, primerjaj, stevilkePr, zdruzeniIzGita } from "../scripts/revizija-stanje.mjs";
 
 const REGISTER = `# Register
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
@@ -109,4 +109,27 @@ test("zaključena ugotovitev brez združenega PR-ja prehiteva", () => {
   const md = REGISTER.replace("| AUDIT-104 | P3 | Okna | Drsnik v oknu | NOVO |", "| AUDIT-104 | P3 | Okna | Drsnik v oknu | ZAKLJUČENO |");
   const { razlike } = primerjaj(preberiRegister(md), zdruzeniIzGita(LOG), [], new Map([["AUDIT-104", new Set(["t"])]]));
   assert.ok(razlike.some((r) => r.vrsta === "prehiteva" && r.id === "AUDIT-104" && r.opis === "brez PR"));
+});
+
+test("odprte: kratek seznam brez zaključenih in zavrnjenih, filter po nizu, štetje po prioriteti", () => {
+  const dolg = "x".repeat(400);
+  const md = [
+    "| AUDIT-001 | P1 | Kalkulator | Prva. Lastnik: seja kalkulatorja | NOVO | `abc` | k | – |",
+    "| AUDIT-002 | P2 | Skener | Druga | ZAKLJUČENO | `abc` | k | [#12](u) |",
+    "| AUDIT-003 | P3 | Testi | Tretja | ZAVRNJENO Z DOKAZI | `abc` | k | – |",
+    `| AUDIT-004 | P2, pred pilotom | UI | ${dolg} | V IZVEDBI | \`abc\` | k | [#34](u) |`,
+    "| AUDIT-005 | P1 | Učinkovitost, strežnik | Peta | PRIPRAVLJENO ZA PONOVNI PREGLED | `abc` | k | #56, #57 |",
+  ].join("\n");
+  const reg = preberiRegister(md);
+  assert.equal(reg.vrstice.length, 5);
+  const vse = odprte(reg);
+  assert.deepEqual(vse.vrstice.map((v) => v.id), ["AUDIT-001", "AUDIT-004", "AUDIT-005"]);
+  assert.deepEqual(vse.stetje, { P1: 2, P2: 1 });
+  assert.equal(vse.izpis[0], "AUDIT-001 | P1 | NOVO | Kalkulator | Prva. Lastnik: seja kalkulatorja | PR –");
+  assert.ok(vse.izpis[1].length < 260 && vse.izpis[1].includes("…") && vse.izpis[1].endsWith("| PR #34"));
+  assert.ok(vse.izpis[2].endsWith("| PR #56, #57"));
+  assert.deepEqual(odprte(reg, "KALKULATOR").vrstice.map((v) => v.id), ["AUDIT-001"]);
+  assert.deepEqual(odprte(reg, "učinkovitost").vrstice.map((v) => v.id), ["AUDIT-005"]);
+  assert.deepEqual(odprte(reg, "p1").vrstice.map((v) => v.id), ["AUDIT-001", "AUDIT-005"]);
+  assert.deepEqual(odprte(reg, "skener").vrstice, []); // zaključena se ne pokaže niti s filtrom
 });
