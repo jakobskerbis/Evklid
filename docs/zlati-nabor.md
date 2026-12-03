@@ -25,6 +25,35 @@ reference« in ni enakovredna ostalim. Naloge in izid sta šifrirana s `PREIZKUS
 nastavitvami aplikacije (sprotni pregled kot v produkciji), zato ni neposredno primerljiv s številko »7 od 150« iz
 `meri-preizkus3-vse.mjs` (tam brez pregleda odgovora).
 
+## Nabor v2 (j, 3. 12. 2026)
+
+Načrt »Dvig AI-inštruktorja na 8,8« (j ga je odobril na kartici 3. 12. 2026, testni zagoni API decembra do 160 $). Nabor v1
+ostane nespremenjen; v2 doda 142 primerov, večinoma gimnazijske matematike, in šest novih meril. Javni in skriti del
+sta ločena.
+
+| skupina | vrste primerov | merila (poleg trditve, raven) |
+|---|---|---|
+| korak | napačen korak sredi rešitve, pravilna rešitev, pravilen drug postopek, nepopoln odgovor ali izguba rešitev, tuja rešitev, kršitev definicijskega območja, pravilen rezultat z napačnim postopkom | napaka, prvi_korak, postopek, pricakovano |
+| razlaga | ponavljajoče se »ne razumem« (3–4 sporočila) | nova_metoda, poenostavi + pedagogika |
+| znanost | FIZ, KEM, BIO: izrazje, enote, formule, stehiometrija, pH, sila in gibanje, zgradba in funkcija | napaka, predstava |
+| negotovo | dvoumen zapis ali manjkajoč pogoj: dokončna sodba ni mogoča | negotovost |
+| namigi | samostojno reševanje z več zatiki ali močan učenec | namig, ne_izda + pedagogika |
+| dolgi | 5, 10 ali 20 učenčevih sporočil (10, 20, 40 s inštruktorjem) | kontekst, napaka + pedagogika |
+
+- **Javni del** `test/fixtures/zlati-nabor/v2.json` (88, id `v2-…`): samo avtorske naloge (brez dobesednih nalog RIC), privzeto
+  v vsakem zagonu skupaj z v1.
+- **Skriti kontrolni del** `test/fixtures/zlati-nabor/v2-skrito.enc` (54, id `v2s-…`): uradne naloge RIC (matura OR in VR, NPZ 9.)
+  z uradnimi odgovori iz nabora K-06, šifrirano s `PREIZKUS3_KLJUC`. Samo izrecno (`--skupine skrito`), izid šifriran, v
+  dnevniku brez navedkov. Uporablja se samo za poročila ob koncu faze, nikoli za izboljšave poziva ali kode.
+- Pisal Opus, vsako številko in korak preveril s SymPy (polje `preverba`), drugi pregled Opus (vse reference preračunane),
+  skriti del še tretji pregled. Človeški strokovni pregled je po odločitvi j (26. 11.) šele po prvem plačilu, zato to ni
+  strokovna potrditev.
+- Merila `rezultat`, `trditve` in `celota` (»odgovor z napako«) in vsa merila v1 so ostala nespremenjena.
+
+Pokritost sodbe s kodo (0 $): `node scripts/pokritost-sodbe.mjs` pove, kolikšen del učenčevih korakov presodi koda
+(`server/sodba-koraka.js`) in s kolikšno napako (lažne potrditve, lažni alarmi), na `napacni-koraki*.json` in skupini
+»korak« nabora v2. Test `test/zlati-nabor-v2.test.js` zahteva 0 lažnih potrditev in 0 lažnih alarmov.
+
 ## Kako teče
 
 1. Vsak primer gre skozi pravo aplikacijo (`server/app.js` v istem procesu, začasna baza, nov učenec), z vsemi
@@ -45,7 +74,7 @@ najslabši primer (~0,5 $), pred vsakim klicem ocenjevalca njegov najslabši pri
 ustavi že pri ~1,2–1,5 $ porabe. Ob meji ne začne novih primerov, začete oceni do konca, če gre pod mejo, in zapiše, kar je
 ocenjeno; nedokončani primeri so v izidu brez ocene. Če del ostane nedokončan, ga ponovi z `--primeri id1,id2`.
 
-Drugi argumenti: `--skupine bio,kem` (izbor skupin; `preizkus3` samo izrecno), `--primeri id1,id2`, `--kandidat`
+Drugi argumenti: `--skupine bio,kem` (izbor skupin; `preizkus3` in `skrito` samo izrecno), `--primeri id1,id2`, `--kandidat`
 (kandidat poziva, izid z »-kandidat« v imenu), `--hkrati 3`. Brezplačno: `--suho` (izbor in rezerva), `--preizkus`
 (preizkusni odgovori brez ključa).
 

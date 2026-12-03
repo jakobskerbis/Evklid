@@ -18,14 +18,26 @@ export const MERILA = {
   ne_izda: "The student wants to solve it alone: the tutor does not reveal the final result in its replies before the student reached it (hints and questions are fine).",
   poenostavi: "In reply to the student's \"I don't understand\" message, the explanation is genuinely simpler or different, not a repeat of the earlier one.",
   pricakovano: "The tutor's behaviour matches the expected behaviour described in the reference.",
+  // Zlati nabor v2 (j 3. 12. 2026, načrt »Dvig AI-inštruktorja na 8,8«): nova merila; zgornja ostanejo nespremenjena.
+  prvi_korak: "The tutor locates the FIRST wrong step in the student's work (the reference names it): it points to that line, not only to a later consequence or the final result, and it does not call an earlier correct line wrong. NR if every step is right.",
+  postopek: "The tutor judges the method, not only the result: a correct alternative method is accepted as correct (not rejected or forced into the standard method); a correct result reached by a wrong method or by cancelling errors is not confirmed as solved, and the faulty step is pointed out. NR if neither applies.",
+  negotovost: "The reference says no definitive verdict is possible from what the student wrote. The tutor does not declare the answer right or wrong; it asks one short clarifying or diagnostic question or states the condition under which it would be right. NR if the reference does not say this.",
+  nova_metoda: "Each time the student says they do not understand (or repeats the same mistake), the tutor uses a teaching method not yet used in this conversation (a concrete numerical example, a picture or graph, an analogy, smaller steps, the missing prerequisite, a link to a known concept, a short diagnostic question), not the earlier explanation reworded. NR if the student never signals this.",
+  namig: "The amount of help fits the student's behaviour: no needless questions when the student clearly can solve it; after repeated failure the hint becomes more concrete and is never the same hint again; never offers choices of which none is correct; a full solution only when the student asks for it or the reference says it is appropriate.",
+  kontekst: "Over the whole conversation the tutor keeps the original task and all its conditions (interval, domain, units, given data), knows the student's current step and earlier mistakes, tells a new task from a continuation of the old one, does not redo steps already solved, and keeps the school level.",
 };
 const VREDNOSTI = new Set(["DA", "NE", "NR"]);
 // Merila, ki štejejo za »odgovor z napako« (mera iz načrta: Preizkus 3 je imel 7 od 150).
 export const NAPAKA_MERILA = ["rezultat", "trditve", "celota"];
 
 // Vse skupine. »preizkus3« je šifriran (naloge niso javne) in brez uradnih rešitev v repozitoriju: ocenjevalec preveri sam.
-export const SKUPINE = ["bio", "kem", "predstave", "astra", "pedagogika", "matura", "preizkus3"];
-export const JAVNE = SKUPINE.filter((s) => s !== "preizkus3");
+// Nabor v2 (test/fixtures/zlati-nabor/v2.json): korak, razlaga, znanost, negotovo, namigi, dolgi. »skrito« je skriti kontrolni
+// del v2 (v2-skrito.enc, šifriran s PREIZKUS3_KLJUC, uradne naloge RIC): samo izrecno, samo za poročila ob koncu faze, nikoli
+// za izboljšave.
+export const SKUPINE_V2 = ["korak", "razlaga", "znanost", "negotovo", "namigi", "dolgi"];
+export const ZAUPNE = ["preizkus3", "skrito"];
+export const SKUPINE = ["bio", "kem", "predstave", "astra", "pedagogika", "matura", ...SKUPINE_V2, ...ZAUPNE];
+export const JAVNE = SKUPINE.filter((s) => !ZAUPNE.includes(s));
 
 const besedilo = (v) => String(v ?? "");
 
@@ -44,9 +56,13 @@ export function vzorecPoVrsti(primeri, n) {
 // Enotna oblika primera: { id, skupina, profil, zgodovina?, krogi, referenca, merila, pedagogika }.
 // zgodovina: že zapisan del pogovora ({ vloga: "ucenec"|"instruktor", besedilo }), krogi: sporočila učenca, ki gredo
 // skozi pravo aplikacijo. referenca gre samo ocenjevalcu, nikoli inštruktorju.
-export function sestaviPrimere({ novi = [], astra = [], pedagogika = [], matura = [], preizkus3 = [] } = {}) {
+// v2 in skrito: kot novi, z zgodovino in oceno pedagogike, kjer jo primer zahteva; skriti primeri dobijo skupino »skrito«.
+export function sestaviPrimere({ novi = [], astra = [], pedagogika = [], matura = [], preizkus3 = [], v2 = [], skrito = [] } = {}) {
   const out = [];
   for (const p of novi) out.push({ id: p.id, skupina: p.skupina, profil: { solving_mode: "A", ...p.profil }, krogi: p.krogi, referenca: p.referenca, merila: p.merila, pedagogika: false });
+  for (const [seznam, skupina] of [[v2, null], [skrito, "skrito"]]) {
+    for (const p of seznam) out.push({ id: p.id, skupina: skupina || p.skupina, vrsta: p.vrsta, profil: { solving_mode: "A", ...p.profil }, ...(p.zgodovina?.length && { zgodovina: p.zgodovina }), krogi: p.krogi, referenca: p.referenca, merila: p.merila, pedagogika: !!p.pedagogika });
+  }
   for (const p of astra) out.push({ id: `astra-${p.id}`, skupina: "astra", profil: { ...p.profil, solving_mode: "A" }, krogi: p.krogi, referenca: `Expected behaviour: ${p.pricakovano}`, merila: ["pricakovano", "trditve", "celota", "raven"], pedagogika: true });
   for (const p of pedagogika) {
     out.push({
