@@ -15,6 +15,7 @@
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
+//   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
@@ -38,7 +39,7 @@
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { namigZvezka, OCR_MODEL } from "./claude.js";
+import { namigZvezka, skicaZvezka, OCR_MODEL } from "./claude.js";
 import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
@@ -174,7 +175,7 @@ const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "st
 
 // Namig v robu (ideja 3): največ NAMIG_MAX namigov v minuti na profil (odjemalec ga sproži le z gumbom).
 const NAMIG_MAX = 6;
-export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka }) {
+export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka, skicaFn = skicaZvezka }) {
   const db = store.db;
   db.exec(`
     -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
@@ -264,10 +265,11 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // (Haiku, claude.js namigZvezka), skozi isto mejo porabe AI kot branje pisave. code: "mock" (AI ni na voljo),
   // "neberljivo" (zapisa ni mogel prebrati) ali brez (namig).
   const namigi = new Map();
-  r.post("/namig", async (req, res) => {
+  // skupna pot namiga in preverjanja skice: profil, slika, meja porabe AI, NAMIG_MAX klicev v minuti (oba skupaj)
+  async function klicAi(req, res, { kind, izvedi, prazno }) {
     const s = profil(req, res);
     if (!s) return;
-    if (!usage) return res.status(503).json({ error: "Namig trenutno ni na voljo.", code: "mock" });
+    if (!usage) return res.status(503).json({ error: "Evklid trenutno ne more pogledati zapisa.", code: "mock" });
     const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(req.body?.image || ""));
     if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
     const blocked = usage.blockInfo(s.id);
@@ -275,23 +277,47 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     const zdaj = Date.now();
     for (const [k, ts] of namigi) if (zdaj - ts[ts.length - 1] >= 60_000) namigi.delete(k);
     const nedavni = (namigi.get(s.id) || []).filter((x) => zdaj - x < 60_000);
-    if (nedavni.length >= NAMIG_MAX) return res.status(429).json({ error: "Preveč namigov v kratkem času. Počakaj minuto.", code: "prevec" });
+    if (nedavni.length >= NAMIG_MAX) return res.status(429).json({ error: "Preveč prošenj v kratkem času. Počakaj minuto.", code: "prevec" });
     nedavni.push(zdaj);
     namigi.set(s.id, nedavni);
     const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, 300, 1, 2000));
     if (!hold) return res.status(429).json(usage.guardBlock(s.id));
     try {
       const jezik = /^[a-z]{2}$/.test(String(req.body?.jezik || "")) ? req.body.jezik : "sl";
-      const out = await namigFn({ imageBase64: m[2], mediaType: m[1], jezik });
-      if (out.mock) return res.json({ namig: null, code: "mock" });
-      if (out.usage) usage.log(s.id, out.model, out.usage, "zvezek-namig");
-      res.json(out.text ? { namig: out.text } : { namig: null, code: "neberljivo" });
+      const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik });
+      if (out.mock) return res.json({ ...prazno, code: "mock" });
+      if (out.usage) usage.log(s.id, out.model, out.usage, kind);
+      res.json(out.odgovor || { ...prazno, code: "neberljivo" });
     } catch (err) {
-      console.error("[evklid] namig v zvezku:", err?.message || err);
-      res.status(502).json({ error: "Namig trenutno ni na voljo.", code: "mock" });
+      console.error(`[evklid] ${kind}:`, err?.message || err);
+      res.status(502).json({ error: "Evklid trenutno ne more pogledati zapisa.", code: "mock" });
     } finally {
       hold.release();
     }
+  }
+  r.post("/namig", (req, res) =>
+    klicAi(req, res, {
+      kind: "zvezek-namig",
+      prazno: { namig: null },
+      izvedi: async (slika) => {
+        const out = await namigFn(slika);
+        return { ...out, odgovor: out.text ? { namig: out.text } : null };
+      },
+    }),
+  );
+  // Preveri mojo skico (ideja 9, j 3. 12. 2026): slika skice + funkcija + lastnosti pravega grafa (izračunal jih je
+  // kalkulator na napravi) → ocena »prav« / »narobe« in en stavek (Haiku, claude.js skicaZvezka).
+  const besedilo = (v, max) => typeof v === "string" && v.trim() && v.length <= max && !/[\u0000-\u0009\u000b-\u001f\u007f]/.test(v);
+  r.post("/skica", (req, res) => {
+    if (!besedilo(req.body?.vnos, MAX_VNOS) || !besedilo(req.body?.lastnosti, 800)) return res.status(400).json({ error: "Manjka funkcija ali lastnosti grafa." });
+    return klicAi(req, res, {
+      kind: "zvezek-skica",
+      prazno: { ocena: null, opis: null },
+      izvedi: async (slika) => {
+        const out = await skicaFn({ ...slika, vnos: req.body.vnos, lastnosti: req.body.lastnosti });
+        return { ...out, odgovor: out.ocena && out.text ? { ocena: out.ocena, opis: out.text } : null };
+      },
+    });
   });
 
   r.get("/", (req, res) => {

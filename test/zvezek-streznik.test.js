@@ -290,3 +290,36 @@ test("namig v robu: Haiku skozi mejo porabe, omejitev na minuto, le odprt Zvezek
     { zvezekNamigFn },
   );
 });
+
+test("preveri skico: funkcija in lastnosti obvezni, ocena prav/narobe, strošek zapisan, skupna omejitev z namigom", async () => {
+  const klici = [];
+  const zvezekSkicaFn = async (o) => {
+    klici.push(o);
+    return klici.length === 2 ? { ocena: null, text: null, usage: null, model: "ponaredek" } : { ocena: "prav", text: "Ničli in teme so na pravem mestu.", usage: { input_tokens: 1500, output_tokens: 30 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek/skica`;
+      const slika = "data:image/png;base64,iVBORw0KGgo=";
+      const telo = { image: slika, jezik: "sl", vnos: "y=x^2-4", lastnosti: "ničle: x = -2, x = 2" };
+      assert.equal((await a.c(pot, { method: "POST", body: { ...telo, vnos: "" } })).status, 400);
+      assert.equal((await a.c(pot, { method: "POST", body: { ...telo, lastnosti: "x".repeat(801) } })).status, 400);
+      assert.equal((await a.c(pot, { method: "POST", body: { ...telo, image: "ni slika" } })).status, 400);
+      let r = await a.c(pot, { method: "POST", body: telo });
+      assert.equal(r.status, 200);
+      assert.deepEqual(r.body, { ocena: "prav", opis: "Ničli in teme so na pravem mestu." });
+      assert.equal(klici[0].vnos, "y=x^2-4");
+      assert.equal(klici[0].lastnosti, "ničle: x = -2, x = 2");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-skica'").get().n, 1);
+      r = await a.c(pot, { method: "POST", body: telo });
+      assert.deepEqual(r.body, { ocena: null, opis: null, code: "neberljivo" });
+      // skupaj z namigi največ 6 v minuti
+      for (let k = 0; k < 4; k++) assert.equal((await a.c(pot, { method: "POST", body: telo })).status, 200);
+      r = await a.c(`/api/students/${a.sid}/zvezek/namig`, { method: "POST", body: { image: slika } });
+      assert.equal(r.status, 429);
+    },
+    { zvezekSkicaFn },
+  );
+});

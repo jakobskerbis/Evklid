@@ -624,6 +624,48 @@ export async function namigZvezka({ imageBase64, mediaType = "image/png", jezik 
   return { text, usage: final.usage, model: final.model || OCR_MODEL };
 }
 
+// Preveri mojo skico (ideja 9): učenčeva ročna skica grafa funkcije vnos; lastnosti pravega grafa izračuna kalkulator
+// (zanesljive), model presodi le, ali se jim skica ujema. Haiku; odgovor v jeziku vmesnika.
+// Vrne { ocena: "prav" | "narobe" | null, text | null, usage, model }.
+export const MAX_SKICA = 200;
+export async function skicaZvezka({ imageBase64, mediaType = "image/png", jezik = "sl", vnos, lastnosti }) {
+  if (isMockMode()) return { ocena: null, text: null, mock: true, usage: null, model: OCR_MODEL };
+  const v = JEZIKI_NAMIGA[jezik] || JEZIKI_NAMIGA.sl;
+  const final = await getClient().messages.create({
+    model: OCR_MODEL,
+    max_tokens: 300,
+    ...quickParams(OCR_MODEL),
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } },
+          {
+            type: "text",
+            text:
+              `Na sliki je učenčeva ročna skica grafa funkcije ${String(vnos).slice(0, 200)} v zvezku (osi in krivulja, lahko tudi zapis funkcije).\n` +
+              `Pravi graf ima te lastnosti (izračunal jih je kalkulator, so pravilne):\n${String(lastnosti).slice(0, 800)}\n` +
+              "Presodi, ali se skica ujema s pravim grafom po obliki in ključnih točkah: ničle (kje krivulja seka os x), presečišče z osjo y, " +
+              "teme oziroma ekstremi, smer (narašča ali pada, odprta navzgor ali navzdol). Skica je prostoročna: nenatančno merilo ni napaka; " +
+              "napaka je ključna točka na napačni strani osi ali pri napačni številki (če so na oseh številke), napačna oblika ali manjkajoč del.\n" +
+              "Če na sliki ni skice grafa ali je ne moreš zanesljivo presoditi, odgovori samo <ocena>?</ocena>.\n" +
+              `Sicer odgovori v jeziku: ${v}, točno tako: <ocena>prav</ocena> ali <ocena>narobe</ocena> in nato <opis>en stavek, največ 20 besed: ` +
+              "pri prav, kaj je dobro narisano; pri narobe, kaj popraviti (katera točka ali del), brez celotne nove rešitve</opis>. " +
+              "Formule piši preprosto (x^2, sqrt(x)), brez LaTeXa.",
+          },
+        ],
+      },
+    ],
+  });
+  const raw = final.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const o = /<ocena>\s*(prav|narobe)\s*<\/ocena>/i.exec(raw);
+  const m = raw.match(/<opis>([\s\S]*?)<\/opis>/);
+  let text = (m ? m[1] : "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  if (text.length > MAX_SKICA) text = text.slice(0, MAX_SKICA - 1).replace(/\s+\S*$/, "") + "…";
+  const ocena = o && text ? o[1].toLowerCase() : null;
+  return { ocena, text: ocena ? text : null, usage: final.usage, model: final.model || OCR_MODEL };
+}
+
 export async function readCalcInk({ imageBase64, mediaType = "image/png", comma = true }) {
   if (isMockMode()) return { text: null, mock: true, usage: null, model: OCR_MODEL };
   const final = await getClient().messages.create({

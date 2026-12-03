@@ -170,6 +170,20 @@ export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
   const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
   return { namig: namig || null, code: data?.code || null };
 }
+// Preveri mojo skico (ideja 9): { ocena: "prav" | "narobe" | null, opis, code }.
+export async function zahtevajSkico(studentId, image, { jezik = "sl", vnos, lastnosti }) {
+  let res;
+  try {
+    res = await fetch(`/api/students/${studentId}/zvezek/skica`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image, jezik, vnos, lastnosti }) });
+  } catch {
+    throw new NapakaBranja("", { mreza: true });
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
+  const ocena = data?.ocena === "prav" || data?.ocena === "narobe" ? data.ocena : null;
+  const opis = typeof data?.opis === "string" ? data.opis.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS - 2) : "";
+  return ocena && opis ? { ocena, opis } : { ocena: null, opis: null, code: data?.code || null };
+}
 // Namig na strani: besedilo v pisavi roke, v vrsticah širine p.w.
 // vrstica: razmik črt predloge (karo, črte), da besedilo sedi v vrsticah kot pisano; 0 = prazna stran.
 export function izrisiNamig(el, p, { vrstica = 0 } = {}) {
@@ -1086,6 +1100,40 @@ export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = 
   const f = /^\s*([a-zA-Z])\s*\(\s*x\s*\)\s*=/.exec(vnos);
   return { xs, ys, ime: f ? `${f[1]}(x)` : "y", stopinje: P > 0 && !rad };
 }
+// Lastnosti pravega grafa za Preveri mojo skico (ideja 9): ničle, presečišče z osjo y, ekstremi v oknu, ki bi ga izbral
+// graf, in smer na robovih okna; besedilo za model (pike, decimalna pika). null, ko zapis ni funkcija y = f(x).
+export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
+  const r = await izracunaj(vnos, { comma: false, rad, vars, par: {} });
+  if (!r.tabela) return null;
+  const { model, krivulje, P } = await modelGrafa(r, { c: 0, ...(rad ? { k: 1 } : {}) }, vars);
+  const [, { toNum, specialPoints }, { fitModelView }] = await naloziGrafiko();
+  const ids = new Set(krivulje.map((k) => k.id));
+  const o = model.items.find((x) => ids.has(x.id) && x.fn && (x.kind === "y" || (x.kind === "func" && x.plot === "y")));
+  if (!o) return null;
+  let okno = null;
+  try {
+    okno = fitModelView(model, { W: GRAF_W, H: GRAF_H, ...(P > 0 ? { fixed: oknoPeriode(model, P) } : {}) });
+  } catch {}
+  const [a, b] = okno ? [okno.xmin, okno.xmax] : [-5, 5];
+  const f = (x) => toNum(o.fn(x));
+  const st = (v) => String(Math.round(v * 100) / 100 || 0) + "";
+  const tocka = (p) => `(${st(p.x)}${P > 0 && !rad ? "°" : ""}, ${st(p.y)})`;
+  let tocke = [];
+  try {
+    tocke = specialPoints(o.fn, a, b, 800);
+  } catch {}
+  const vrsta = (t) => tocke.filter((p) => p.type === t);
+  const vrstice = [`funkcija: y = ${r.graf[0].replace(/^\s*y\s*=\s*/, "")}${P > 0 ? (rad ? " (x v radianih)" : " (x v stopinjah)") : ""}`];
+  const nicle = vrsta("root");
+  vrstice.push(nicle.length ? `ničle: ${nicle.map((p) => `x = ${st(p.x)}`).join(", ")}` : `ničel na x od ${st(a)} do ${st(b)} ni`);
+  const yint = vrsta("yint")[0];
+  vrstice.push(yint ? `presečišče z osjo y: ${tocka(yint)}` : "os y: graf je ne seka");
+  for (const [t, ime] of [["min", "minimum"], ["max", "maksimum"]]) if (vrsta(t).length) vrstice.push(`${ime}: ${vrsta(t).map(tocka).join(", ")}`);
+  const ya = f(a), yb = f(b);
+  if (Number.isFinite(ya) && Number.isFinite(yb)) vrstice.push(`levo (x = ${st(a)}) y = ${st(ya)}, desno (x = ${st(b)}) y = ${st(yb)}`);
+  return vrstice.join("\n").slice(0, 800);
+}
+
 // Vrednost v celici: točna do 4 decimalk (2⁻³ = 0,125), sicer na 2 decimalki (√2 → 1,41), majhna na 2 mestni števki
 // (e⁻⁶ → 0,0025), da ni videti 0; pod 0,0001 »≈ 0«.
 export const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
