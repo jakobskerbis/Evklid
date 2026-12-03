@@ -133,6 +133,7 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 ### Najave profila A
 
 - Nit »Analiziraj finančno vzdržnost Evklida« (2. 12.): PR #1320 predprijava na naročnino; skupne datoteke `public/i18n/sl.js` (7 ključev na koncu), `server/accounts/index.js` (`accountView.predprijava`, `PUT /api/account`, `predprijavaCtx`), `server/rast.js` (`accountFunnel.preregistered`), `public/racun.js` (`predprijavaHtml`, kartica Naročnina); nova `server/accounts/predprijava.js`. Združitev na kartici j.
+- Nit »Dvigni kakovost AI-inštruktorja na 8,8« (3. 12., načrt na kartici j 9.30 UTC, testni zagoni API do 160 $ v decembru), veja `claude/project-thread-lnehf8`. Faza 0 (do 8. 12.) spreminja samo merjenje: nova `test/fixtures/zlati-nabor/v2.json` in `v2-skrito.enc`, `scripts/zlati-nabor-ocena.mjs` (nova merila, obstoječa nespremenjena), `scripts/meri-zlati-nabor.mjs`, `docs/zlati-nabor.md`, `test/zlati-nabor.test.js`. Poziva ne spreminja. F2–F5 (ne pred 11. 12.): `server/app.js`, `server/povzetek.js`; `server/sodba-koraka.js` in `server/live-check.js` le po dogovoru z nitjo »Prevzemi kalkulator«. Nit »Prevzemi delo profila B« (inštruktor, poziv) 3. 12. nima odprtih PR na teh datotekah.
 
 ### Osnutki profila A
 
