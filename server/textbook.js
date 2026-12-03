@@ -403,7 +403,10 @@ function readLesson(file) {
     return null;
   }
   // Blok <<RACUN …>> je za preverjanje s kodo (scripts/check-lesson.js), učenec ga ne vidi.
-  const lesson = parseLesson(stripRacunBlocks(src));
+  // Kopija prek JSON: odseki razčlenjene lekcije so rezine izvirnega besedila in vmesnih nizov, zato bi lekcija v
+  // predpomnilniku zadržala tudi te. Kopija ima iste podatke (test/textbook.test.js) in pol manj kopice
+  // (3. 12. 2026, vseh 766 lekcij: 68 → 34 MB; iskanje in učbenik za tisk naložita vse lekcije učbenika).
+  const lesson = JSON.parse(JSON.stringify(parseLesson(stripRacunBlocks(src))));
   cache.set(file, { mtime: st.mtimeMs, lesson });
   return lesson;
 }
