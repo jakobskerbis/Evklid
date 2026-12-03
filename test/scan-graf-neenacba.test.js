@@ -152,8 +152,11 @@ test(
     await page.goto(`http://127.0.0.1:${server.address().port}/t.html`);
     await page.waitForFunction(() => window.ready);
     // barva grafa v točki (x, y) v koordinatah grafa
+    // Nov graf (narisi) se izriše v naslednji sličici: ob polnem CPU je branje takoj vrnilo prazno platno »0,0,0,0«
+    // (CI #1345, ponovitev). Zato pred branjem počakamo dve sličici.
     const pike = (pts) =>
-      page.evaluate((pts) => {
+      page.evaluate(async (pts) => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const c = window.v.canvas;
         const k = c.width / c.getBoundingClientRect().width;
         const g = c.getContext("2d");
