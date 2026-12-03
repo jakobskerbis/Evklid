@@ -122,6 +122,19 @@ test("vrata: naslov s seznama dela, drug račun in nepotrjen naslov dobita 404",
   });
 });
 
+test("matematični papirji (funkcija 8): strežnik sprejme vse papirje, neznan papir dobi papir zvezka", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Papirji", predloga: "crte" } })).body.zvezek;
+    // matematični papirji (funkcija 8): nova stran z vsakim papirjem; neznan papir dobi papir zvezka
+    for (const pr of ["sirok", "mm", "tocke", "koord", "stolpca"]) assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: pr } })).body.stran.predloga, pr);
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: "logaritemski" } })).body.stran.predloga, "crte");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "Graf", predloga: "koord" } })).body.zvezek.predloga, "koord");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "Graf", predloga: "x" } })).body.zvezek.predloga, "karo");
+  });
+});
+
 test("zvezki in strani: ustvari, preimenuj, piši, različica, nova stran za izbrano, izbriši", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
     const { c, sid } = await signup(A);

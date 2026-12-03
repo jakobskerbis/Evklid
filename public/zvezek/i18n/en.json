@@ -38,6 +38,7 @@
   "zv.ink.grafit": "Graphite",
   "zv.ink.rdeca": "Red",
   "zv.addPage": "New page",
+  "zv.addPagePaper": "New page with different paper",
   "zv.deletePage": "Delete page",
   "zv.page": "Page {i}",
   "zv.pagesNav": "Pages",

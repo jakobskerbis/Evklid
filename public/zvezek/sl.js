@@ -45,6 +45,7 @@ export default {
   "zv.ink.grafit": "Grafit",
   "zv.ink.rdeca": "Rdeče",
   "zv.addPage": "Nova stran",
+  "zv.addPagePaper": "Nova stran z drugim papirjem",
   "zv.deletePage": "Izbriši stran",
   "zv.page": "{i}. stran",
   "zv.pagesNav": "Strani",

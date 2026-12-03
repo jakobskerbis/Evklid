@@ -18,8 +18,8 @@
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
 import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
-import { KARO, DELITEV_X, vrstaPapirja } from "./oblike.js";
-import { merilo, ROB_SLIKE, oknoNaKaro } from "./laso.js";
+import { KARO, vrstaPapirja } from "./oblike.js";
+import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
@@ -837,9 +837,13 @@ function htmlCelic(v, esc, ozko, pol = false) {
 const KLJUKICA = '<span class="zv-c zv-c-koren" aria-hidden="true"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M2.2 12.6 L4.2 11.4 L6.2 19 L10 0.6" /></svg></span>';
 const escHtml = (x) => String(x).replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
 
+// Desni rob, do katerega se prelomi zapis z levim robom x: rob stolpca papirja (karo: delitev, dva stolpca: sredina,
+// milimetrski in koordinatni: rob strani), kot laso.js rezultatNaCrto (rob 12).
+export const robRacuna = (x, predloga) => stolpec({ x0: x + 1, x1: x + 1 }, predloga, { W: STRAN_W }).x1 - 12;
+
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {} }) {
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo" }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
@@ -850,7 +854,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo (tudi po urejanju)
   const m = mereCelic(n === 3 && celice && imaUlomek(celice) ? 2 : n, mreza);
   const x = p.x || 0;
-  const rob = (x < DELITEV_X - 1 ? DELITEV_X : STRAN_W) - 12; // kot laso.js rezultatNaCrto (rob 12)
+  const rob = robRacuna(x, predloga);
   const vrstice = celice ? vrsticeCelic(celice, Math.max(1, Math.floor((rob - x) / m.cw)), m.ozko) : null;
   const sirina = vrstice ? Math.max(...vrstice.map((v) => sirinaCelic(v, m.ozko))) * m.cw : 0;
   if (celice && (!vrstice.length || x + sirina > STRAN_W + 1)) celice = null;

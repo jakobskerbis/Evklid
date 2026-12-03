@@ -38,6 +38,7 @@
   "zv.ink.grafit": "Graphit",
   "zv.ink.rdeca": "Rot",
   "zv.addPage": "Neue Seite",
+  "zv.addPagePaper": "Neue Seite mit anderem Papier",
   "zv.deletePage": "Seite löschen",
   "zv.page": "Seite {i}",
   "zv.pagesNav": "Seiten",

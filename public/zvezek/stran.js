@@ -157,15 +157,17 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
   if (predloga === "karo" || predloga === "koord" || predloga === "stolpca") mreza(KARO, 0.28);
   if (predloga === "sirok") mreza(2 * KARO, 0.3);
   if (predloga === "mm") (mreza(KARO / 5, 0.12), mreza(KARO, 0.26), mreza(2 * KARO, 0.42));
-  if (predloga === "tocke" && KARO / lw >= 3) {
-    // pika na vsakem presečišču kara (≈ 0,5 mm; najmanj 2 slikovni točki zaslona)
-    const r = Math.max(1, lw);
-    c.fillStyle = modra(0.6);
+  if (predloga === "tocke" && KARO / lw >= 6) {
+    // pika na vsakem presečišču kara: 2 × 2 slikovni točki zaslona, poravnana na točke naprave (ostra); od daleč
+    // (gosto) bledejša. dp: velikost točke naprave, pol: px/py vrneta sredino točke (liha širina črte).
+    const dp = okno.dp || lw, zamik = (okno.pol || 0) * dp;
+    const n = Math.max(2, Math.round((2 * lw) / dp)), s = n * dp, levo = Math.floor(n / 2) * dp;
+    c.fillStyle = modra(KARO / lw >= 12 ? 0.6 : 0.4);
     for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO)
-      for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - r, py(y) - r, 2 * r, 2 * r);
+      for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
   if (predloga === "crte") {
-    c.strokeStyle = modra(0.38);
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
     c.beginPath();
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
@@ -362,7 +364,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const pol = sir % 2 ? 0.5 : 0;
       const px = (x) => (Math.round((x - kam.x) * k - pol) + pol) / k + kam.x;
       const py = (y) => (Math.round((y + oy(i) - kam.y) * k - pol) + pol) / k - oy(i) + kam.y;
-      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k });
+      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k, dp: 1 / k, pol });
     }
     risiSvezo();
     postaviRavnilo();

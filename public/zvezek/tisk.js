@@ -49,7 +49,7 @@ export function svgStrani(stran) {
   let papir = "";
   if (p === "karo" || p === "koord" || p === "stolpca") papir = modra(mreza(KARO), 0.28);
   if (p === "sirok") papir = modra(mreza(2 * KARO), 0.3);
-  if (p === "mm") papir = modra(mreza(KARO / 5), 0.12, 0.3) + modra(mreza(KARO), 0.26, 0.5) + modra(mreza(2 * KARO), 0.42, 0.7);
+  if (p === "mm") papir = modra(mreza(KARO / 5), 0.2, 0.3) + modra(mreza(KARO), 0.26, 0.5) + modra(mreza(2 * KARO), 0.42, 0.7);
   if (p === "tocke") {
     // pika = ničelna daljica z okroglim koncem
     let d = "";

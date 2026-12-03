@@ -306,4 +306,11 @@ test("matematični papirji (funkcija 8): vsi mrežni papirji se obnašajo kot ka
   assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "koord"), { x0: 0, x1: 800 });
   assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "sirok"), { x0: DELITEV_X, x1: 800 });
   assert.ok(imaDelitev("tocke") && !imaDelitev("mm") && !imaDelitev("prazno"));
+  // dolg rezultat se prelomi na robu svojega stolpca
+  const { robRacuna } = await import("../public/zvezek/evklid.js");
+  assert.equal(robRacuna(250, "karo"), DELITEV_X - 12);
+  assert.equal(robRacuna(250, "stolpca"), SREDINA_X - 12);
+  assert.equal(robRacuna(450, "stolpca"), 788);
+  assert.equal(robRacuna(450, "mm"), 788);
+  assert.equal(robRacuna(600, "karo"), 788);
 });

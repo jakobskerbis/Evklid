@@ -245,7 +245,7 @@ async function odpriZvezek(zid) {
     <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol><button type="button" class="zv-gumb" data-zv-posnetek aria-haspopup="dialog" aria-label="${esc(t("zv.replay"))}" title="${esc(t("zv.replay"))}">${icon("play")}</button>${
       samoBranje
         ? ""
-        : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-foto aria-label="${esc(t("zv.photo.add"))}" title="${esc(t("zv.photo.add"))}">${icon("camera")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
+        : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-nova-papir aria-haspopup="dialog" aria-label="${esc(t("zv.addPagePaper"))}" title="${esc(t("zv.addPagePaper"))}">${icon("grid-2x2")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-foto aria-label="${esc(t("zv.photo.add"))}" title="${esc(t("zv.photo.add"))}">${icon("camera")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
     }</nav>
   </div>`;
   const koren = box.querySelector(".zv-urejevalnik");
@@ -472,7 +472,7 @@ async function odpriZvezek(zid) {
       const st = strani.find((s) => s.predmeti?.includes(p));
       const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       gotovo = Promise.all([katex, spremenljivkeNa(st?.predmeti, p)])
-        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars }))
+        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex, multText, mreza, vars, predloga: st?.predloga }))
         .catch(() => (el.dataset.ok = "0"));
     }
     izrisi.set(el, Promise.resolve(gotovo).catch(() => {}));
@@ -1492,7 +1492,11 @@ async function odpriZvezek(zid) {
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {
-        // papir nove strani (funkcija 8): privzeto kot na tej strani
+        await novaStranZa(pogon.tekoca);
+        return pogon.pojdiNaStran(pogon.tekoca + 1);
+      }
+      if (b.hasAttribute("data-zv-nova-papir")) {
+        // nova stran z izbranim papirjem (funkcija 8): privzeto kot na tej strani
         const tek = strani[pogon.tekoca]?.predloga || "karo";
         const v = await okence(`<h2>${esc(t("zv.addPage"))}</h2>${izbiraPapirja(tek, { t, esc })}`, {
           t,

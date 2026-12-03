@@ -63,8 +63,8 @@ body.zvezek-odprt { overflow: hidden; }
 }
 .zv-p-tocke { background-image: radial-gradient(circle, var(--zv-karo) 1px, transparent 1.3px); background-size: 6px 6px; }
 .zv-p-koord {
-  background-image: linear-gradient(90deg, transparent calc(50% - 0.75px), var(--text) calc(50% - 0.75px), var(--text) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
-    linear-gradient(transparent calc(50% - 0.75px), var(--text) calc(50% - 0.75px), var(--text) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+  background-image: linear-gradient(90deg, transparent calc(50% - 0.75px), #2b4a75 calc(50% - 0.75px), #2b4a75 calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(transparent calc(50% - 0.75px), #2b4a75 calc(50% - 0.75px), #2b4a75 calc(50% + 0.75px), transparent calc(50% + 0.75px)),
     linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 6px 6px, 6px 6px;
 }
@@ -73,6 +73,7 @@ body.zvezek-odprt { overflow: hidden; }
     linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px);
   background-size: 100% 100%, 6px 6px, 6px 6px;
 }
+body.zv-epapir .zv-p-stolpca { background-image: linear-gradient(90deg, transparent calc(50% - 0.5px), #000 calc(50% - 0.5px), #000 calc(50% + 0.5px), transparent calc(50% + 0.5px)), linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px); }
 
 /* --- okence --- */
 .zv-okence { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 20px; width: min(420px, calc(100vw - 32px)); }
@@ -89,9 +90,9 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-izbira { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
 .zv-izbira:has(input:checked) { border-color: var(--accent); }
 .zv-izbira input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
-.zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
 .zv-predloge legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
-.zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; text-align: center; font-size: 0.8rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; min-width: 0; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
+.zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; text-align: center; font-size: 0.8rem; line-height: 1.2; overflow-wrap: break-word; hyphens: manual; min-width: 0; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
 .zv-predloga input { position: absolute; opacity: 0; pointer-events: none; }
 .zv-predloga:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 /* rezultat samo na zahtevo (funkcija 5) */
@@ -220,6 +221,11 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 /* Trak strani */
 .zv-trak { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--border); background: var(--surface); }
 .zv-slicice { list-style: none; margin: 0; padding: 2px; display: flex; gap: 8px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: thin; }
+/* telefon (funkcija 8, gumb za papir): sličice v svoji vrstici nad gumbi, da ostanejo vidne */
+@media (max-width: 419px) {
+  .zv-trak { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
+  .zv-slicice { flex-basis: 100%; }
+}
 .zv-slicica { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px; border: 2px solid transparent; border-radius: var(--radius-sm); background: none; color: var(--muted); font-size: 0.75rem; }
 .zv-slicica canvas { display: block; width: 56px; height: 78px; border: 1px solid var(--border); border-radius: 2px; background: var(--zv-papir); }
 @media (min-width: 700px) { .zv-slicica canvas { width: 64px; height: 90px; } }

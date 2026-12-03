@@ -968,7 +968,6 @@ test("Zvezek: kazalo in jezički (ime in barva strani, jeziček ob robu in na sl
       await p.locator(".zv-jezicek").waitFor();
       for (const ime of ["Odvodi", "Integrali"]) {
         await p.locator("[data-zv-nova]").click();
-        await p.locator(".zv-nova-stran button[type=submit]").click(); // papir kot na tej strani
         await p.waitForFunction((n) => document.querySelectorAll(".zv-slicica").length === n, ime === "Odvodi" ? 2 : 3);
         await jezicek(ime, ime === "Odvodi" ? 3 : undefined);
       }
@@ -1065,7 +1064,6 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
       assert.ok(await p.evaluate(() => [...document.querySelectorAll('.zv-tisk [data-vrsta="graf"] img')].some((i) => i.complete && i.naturalWidth >= 600)), "graf kot slika v ostrini 2");
       // druga stran, cel zvezek
       await p.locator("[data-zv-nova]").click();
-      await p.locator(".zv-nova-stran button[type=submit]").click(); // papir kot na tej strani
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
       await poteza(p, crta([100, 100], [500, 400]));
       await p.locator("[data-zv-tisk]").click();

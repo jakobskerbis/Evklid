@@ -242,7 +242,6 @@ test("iPad s pisalom: zvezek, risanje, razveljavi, radirka, čečka, zadrži za 
 
       // Nova stran in ponovno nalaganje: vse ostane.
       await p.locator("[data-zv-nova]").click();
-      await p.locator(".zv-nova-stran button[type=submit]").click(); // papir kot na tej strani
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
       await poteza(p, crta([100, 1300], [300, 1400], 20, 4));
       await streznik(p, a.sid, zid);
@@ -1867,21 +1866,31 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
         return naj;
       });
       assert.ok(os < 120, `os x ni narisana (${os})`);
-      // nova stran: okence ponudi papir te strani, izberem milimetrskega
-      await p.locator("[data-zv-nova]").click();
+      // nova stran z drugim papirjem: okence ponudi papir te strani, izberem milimetrskega
+      await p.locator("[data-zv-nova-papir]").click();
       assert.equal(await p.locator('.zv-nova-stran input[name=predloga]:checked').getAttribute("value"), "koord");
       assert.equal(await p.evaluate(() => document.activeElement?.value), "koord", "fokus na izbranem papirju");
       await p.locator('.zv-nova-stran label:has(input[value="mm"])').click();
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/34-nova-stran-papir.png` });
       await p.locator(".zv-nova-stran button[type=submit]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
-      // preklic: strani ni več
-      await p.locator("[data-zv-nova]").click();
+      // preklic: strani ni več, fokus nazaj na gumb
+      await p.locator("[data-zv-nova-papir]").click();
       await p.locator(".zv-nova-stran [data-zv-preklici]").click();
       assert.equal(await p.locator(".zv-slicica").count(), 2);
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-zv-nova-papir")), true);
+      // »+« doda stran takoj, s papirjem tekoče strani (milimetrski)
+      await p.locator("[data-zv-nova]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 3);
+      // ozek telefon: spodnji trak z gumbom za papir ne drsi vodoravno, sličica ostane vidna
+      await p.setViewportSize({ width: 320, height: 640 });
+      const trak = await p.locator(".zv-trak").evaluate((n) => ({ preseg: n.scrollWidth - n.clientWidth, slicice: n.querySelector(".zv-slicice").getBoundingClientRect().width }));
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/36-trak-320.png` });
+      assert.ok(trak.preseg <= 0 && trak.slicice >= 40, JSON.stringify(trak));
+      await p.setViewportSize({ width: 390, height: 844 });
       const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
       const s = await streznik(p, a.sid, zid);
-      assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm"]);
+      assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm", "mm"]);
       // vseh 8 papirjev (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
       const svg = await p.evaluate(async () => {
         const { svgStrani } = await import("/zvezek/tisk.js");
