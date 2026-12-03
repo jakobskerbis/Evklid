@@ -4,6 +4,7 @@
 // vsota se shrani v predmet (tocke: { del: točke }).
 // Predmet: { vrsta: "naloga", id, x, y, w, h, vnos: "<pola>#<naloga>", c, tocke? } (server/zvezek.js cistPredmet).
 import { partKey } from "../our-paper-key.js";
+import { zavrzi } from "../odgovor.js";
 
 export const NALOGA_VNOS = /^([A-Za-z0-9-]{3,80})#((?:\d+-)?[A-Z]?\d{1,3})$/;
 export const kljucNaloge = (tk) => `${tk.pola ? `${tk.pola}-` : ""}${tk.section || ""}${tk.n}`;
@@ -21,7 +22,7 @@ export function naloziPolo(id) {
     pole.set(
       id,
       fetch(`/api/exam-papers/ours/${encodeURIComponent(id)}`)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((r) => (r.ok ? r.json() : (zavrzi(r), Promise.reject(new Error(String(r.status))))))
         .catch((e) => {
           pole.delete(id);
           throw e;

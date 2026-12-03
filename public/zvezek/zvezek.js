@@ -129,7 +129,7 @@ const bogato = (md) => renderRich(String(md ?? ""));
 let katalog = null;
 const naloziKatalog = () =>
   (katalog ||= fetch("/api/exam-papers")
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((r) => (r.ok ? r.json() : (zavrzi(r), Promise.reject(new Error(String(r.status))))))
     .then((r) => r.papers || [])
     .catch((e) => {
       katalog = null;
