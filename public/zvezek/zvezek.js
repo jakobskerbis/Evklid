@@ -271,7 +271,11 @@ async function odpriZvezek(zid) {
     obRavnilo: () => pogon?.preklopiRavnilo() ?? false,
     obSestilo: () => pogon?.preklopiSestilo() ?? false,
     obKotomer: () => pogon?.preklopiKotomer() ?? false,
-    obOrodje: () => pogon?.pocistiIzbor(),
+    // izbor ostane, ko učenec izbere laso (obkrožen zapis s peresom se tako lahko premakne), sicer izgine
+    obOrodje: (o) => {
+      skrijLepljenje();
+      if (o !== "laso") pogon?.pocistiIzbor();
+    },
     obEvklid: (da) => {
       pogon?.pocistiIzbor();
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
@@ -965,6 +969,13 @@ async function odpriZvezek(zid) {
   }
   let okenceIzbora = null; // okence ob izboru; ustvari se po pogonu (pogon napolni oder na novo)
   let prilepiNa = null; // { i, x, y, okvir }: mesto za »Prilepi« (dotik z lasom na prazno mesto)
+  // »Prilepi« izgine ob novi potezi, menjavi orodja, razveljavi in spremembi strani (mesto bi lahko kazalo drugam)
+  const skrijLepljenje = () => {
+    if (!prilepiNa) return;
+    prilepiNa = null;
+    if (!pogon?.izbor) okenceIzbora?.postavi(null);
+  };
+  platno.addEventListener("pointerdown", (e) => e.target.closest?.(".zv-izbor-okence") || skrijLepljenje(), true);
   const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
   pogon = ustvariPogon(platno, {
     strani,
@@ -972,6 +983,8 @@ async function odpriZvezek(zid) {
     ustvariPredmet,
     obIzbor: (iz) => {
       prilepiNa = null;
+      // star izbor besedila na strani ne sme prevzeti Ctrl+C (kopira se izbrano z lasom)
+      if (iz) getSelection()?.removeAllRanges();
       okenceIzbora?.postavi(iz ? pogon.naZaslonu(iz.i, iz.okvir) : null);
     },
     obKamera: () => {
@@ -998,8 +1011,14 @@ async function odpriZvezek(zid) {
       if (!samoBranje) shramba.shraniKasneje(zid, st);
       spremenjena.set(st, Date.now()); // prepis rokopisa šele, ko stran miruje (ideja 15)
     },
-    obStrani: oznaciTekoco,
-    obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
+    obStrani: (i) => {
+      if (prilepiNa && prilepiNa.i !== i) skrijLepljenje();
+      oznaciTekoco(i);
+    },
+    obZgodovini: () => {
+      skrijLepljenje();
+      orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi());
+    },
     obDvojniDotik: () => orodja.preklopiRadirko(),
     obPokaziPredmete: () => orodja.pokaziEvklida(),
   });
@@ -1017,17 +1036,26 @@ async function odpriZvezek(zid) {
       const st = strani[na.i];
       if (!st) return;
       if (st.poteze.length + pogon.steviloOdlozisca() > MAX_POTEZ) return D.toast(t("zv.sel.full"));
-      pogon.prilepi(na.i, na.x, na.y);
+      if (pogon.prilepi(na.i, na.x, na.y)) fokusUredi();
       return;
     }
     if (!pogon.izbor) return;
-    if (dejanje === "barva" && barva) pogon.izborPobarvaj(barva);
+    if (dejanje === "barva" && barva) (pogon.izborPobarvaj(barva), fokusUredi(`[data-barva-izbora="${barva}"]`));
     else if (dejanje === "kopiraj") {
       pogon.izborKopiraj();
       D.toast(t("zv.sel.copied"));
-    } else if (dejanje === "izrezi") (pogon.izborKopiraj(), pogon.izborIzbrisi());
-    else if (dejanje === "izbrisi") pogon.izborIzbrisi();
+    } else if (dejanje === "izrezi" || dejanje === "izbrisi") {
+      const vOkencu = platno.querySelector(".zv-izbor-okence")?.contains(document.activeElement);
+      if (dejanje === "izrezi") pogon.izborKopiraj();
+      pogon.izborIzbrisi();
+      // okence se skrije: fokus na laso (tipkovnica ne izgubi mesta)
+      if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
+    }
   }
+  // Fokus ostane v okencu izbora (po barvi ali lepljenju se okence postavi znova).
+  const fokusUredi = (sel = '[data-uredi="kopiraj"]') => {
+    if (platno.contains(document.activeElement) || document.activeElement === document.body) platno.querySelector(`.zv-izbor-okence ${sel}`)?.focus({ preventScroll: true });
+  };
   izrisiSlicice();
   steviloPotez();
 
@@ -1401,8 +1429,10 @@ async function odpriZvezek(zid) {
     const k = e.key.toLowerCase();
     if (k === "z" && !e.shiftKey) (e.preventDefault(), pogon.razveljavi());
     else if ((k === "z" && e.shiftKey) || k === "y") (e.preventDefault(), pogon.ponovi());
-    else if (k === "c" && pogon.izbor) (e.preventDefault(), urediIzbor("kopiraj"));
-    else if (k === "x" && pogon.izbor) (e.preventDefault(), urediIzbor("izrezi"));
+    // označeno besedilo (npr. Evklidov rezultat) se kopira kot v brskalniku
+    else if ((k === "c" || k === "x") && (!pogon.izbor || !(getSelection()?.isCollapsed ?? true))) return;
+    else if (k === "c") (e.preventDefault(), urediIzbor("kopiraj"));
+    else if (k === "x") (e.preventDefault(), urediIzbor("izrezi"));
     else if (k === "v" && pogon.imaOdlozisce()) (e.preventDefault(), urediIzbor("prilepi"));
   };
   document.addEventListener("keydown", tipke);

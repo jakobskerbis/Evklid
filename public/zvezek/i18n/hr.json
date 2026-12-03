@@ -217,5 +217,5 @@
   "zv.sel.delete": "Izbriši odabrano",
   "zv.sel.paste": "Zalijepi",
   "zv.sel.copied": "Kopirano. Lasom dodirni prazno mjesto i odaberi Zalijepi.",
-  "zv.sel.full": "Na ovoj stranici nema više mjesta. Zalijepi na novu stranicu."
+  "zv.sel.full": "Ova stranica već ima najviše poteza. Zalijepi na novu stranicu."
 }

@@ -12,7 +12,8 @@ import { createRequire } from "node:module";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import SL from "../public/zvezek/sl.js";
-import { izZapisa } from "../public/zvezek/poteza.js";
+import { izZapisa, polmer } from "../public/zvezek/poteza.js";
+import { ROB_IZBORA } from "../public/zvezek/laso.js";
 
 const require = createRequire(import.meta.url);
 let chromium = null;
@@ -1242,9 +1243,10 @@ test("laso ureja izbrano (funkcija 1): premakni, povečaj, pobarvaj, kopiraj in 
       await okence().waitFor();
       q = await naStrezniku(() => true, "");
       const b = { x0: Math.min(q[0].x0, q[1].x0), y0: Math.min(q[0].y0, q[1].y0), x1: Math.max(q[0].x1, q[1].x1), y1: Math.max(q[0].y1, q[1].y1) };
-      // okvir izbora ima še polmer črte; ročaj je 6 točk zunaj
-      const r = [b.x1 + 7.2, b.y1 + 7.2];
-      const w = b.x1 - b.x0 + 2.2, h = b.y1 - b.y0 + 2.2;
+      // okvir izbora ima še polmer črte (polmer(…, 1)); ročaj je ROB_IZBORA zunaj
+      const pr = polmer({ o: "pero", d: 0 }, 1);
+      const r = [b.x1 + pr + ROB_IZBORA, b.y1 + pr + ROB_IZBORA];
+      const w = b.x1 - b.x0 + 2 * pr, h = b.y1 - b.y0 + 2 * pr;
       await poteza(p, crta(r, [r[0] + w, r[1] + h], 20), { id: 7 });
       q = await naStrezniku((q) => q[0].x1 - q[0].x0 > 300, "povečava");
       assert.ok(Math.abs(q[0].x1 - q[0].x0 - 2 * (b.x1 - b.x0)) < 12, `dvakrat širše ${JSON.stringify(q)}`);
@@ -1253,10 +1255,23 @@ test("laso ureja izbrano (funkcija 1): premakni, povečaj, pobarvaj, kopiraj in 
       await p.locator('[data-barva-izbora="rdeca"]').click();
       await naStrezniku((q) => q.every((s) => s.b === "rdeca"), "rdeča");
       assert.equal(await okence().isVisible(), true, "izbor ostane po barvanju");
+      // razveljavi barvo (zamenjani potezi na istem mestu), ponovi
+      await p.locator("[data-razveljavi]").click();
+      await naStrezniku((q) => q.every((s) => s.b === "modra") && q[0].x1 - q[0].x0 > 300, "razveljavi barvo");
+      await p.locator("[data-ponovi]").click();
+      await naStrezniku((q) => q.every((s) => s.b === "rdeca"), "ponovi barvo");
+      await poteza(p, [[60, 470], [780, 470], [780, 760], [60, 760], [60, 472]], { id: 10 });
+      await okence().waitFor();
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/28-laso-uredi.png` });
       // kopiraj, dotik z lasom na prazno mesto pokaže le »Prilepi«
       await p.locator('[data-uredi="kopiraj"]').click();
-      await p.locator("#toast", { hasText: SL["zv.sel.paste"] }).waitFor();
+      await p.locator("#toast", { hasText: SL["zv.sel.copied"] }).waitFor();
+      // »Prilepi« izgine ob menjavi orodja in ob novi potezi
+      await poteza(p, [[150, 900], [150.5, 900.5]], { id: 8, pauza: 0 });
+      await p.locator(".zv-izbor-prilepi").waitFor();
+      await p.locator('[data-orodje="pero"]').click();
+      assert.equal(await okence().isVisible(), false, "menjava orodja skrije »Prilepi«");
+      await p.locator('[data-orodje="laso"]').click();
       await poteza(p, [[150, 900], [150.5, 900.5]], { id: 8, pauza: 0 });
       await p.locator(".zv-izbor-prilepi").waitFor();
       assert.equal(await p.locator(".zv-izbor-uredi").isVisible(), false);
@@ -1276,6 +1291,65 @@ test("laso ureja izbrano (funkcija 1): premakni, povečaj, pobarvaj, kopiraj in 
       await naStrezniku((q) => q.length === 2, "Ctrl+V");
       await p.locator("[data-razveljavi]").click();
       await naStrezniku((q) => q.length === 0, "razveljavi lepljenje");
+      await p.locator("[data-razveljavi]").click();
+      await naStrezniku((q) => q.length === 2 && q.every((s) => s.b === "rdeca"), "razveljavi izrez");
+      // Ctrl+C in Backspace; pero znotraj izbora piše (ne premakne)
+      await poteza(p, [[60, 470], [780, 470], [780, 760], [60, 760], [60, 472]], { id: 11 });
+      await okence().waitFor();
+      await p.keyboard.press("Control+c");
+      await p.locator("#toast", { hasText: SL["zv.sel.copied"] }).waitFor();
+      await p.locator('[data-orodje="pero"]').click();
+      assert.equal(await okence().isVisible(), false, "pero: izbor izgine");
+      await poteza(p, crta([150, 520], [250, 540], 10), { id: 12 });
+      q = await naStrezniku((q) => q.length === 3, "pero piše v izboru");
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[60, 470], [780, 470], [780, 760], [60, 760], [60, 472]], { id: 13 });
+      await okence().waitFor();
+      await p.keyboard.press("Backspace");
+      await naStrezniku((q) => q.length === 0, "Backspace");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v zaslonu, »Prilepi« izgine ob novi potezi", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Telefon" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await poteza(p, crta([100, 200], [300, 200], 30, 3), { tip: "touch", id: 2 });
+      assert.equal(await poteze(p), 1);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[60, 150], [360, 150], [360, 260], [60, 260], [60, 152]], { tip: "touch", id: 3 });
+      const okence = p.locator(".zv-izbor-okence");
+      await okence.waitFor();
+      // okence (z vrsto za urejanje) je v zaslonu, gumbi vsaj 44 točk
+      const o = await okence.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left, d: r.right, g: [...el.querySelectorAll(".zv-izbor-uredi button")].map((b) => b.getBoundingClientRect().width) };
+      });
+      assert.ok(o.l >= 0 && o.d <= 360, JSON.stringify(o));
+      assert.ok(o.g.length === 6 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
+      // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
+      const y = async () => p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
+      const prej = await y();
+      await poteza(p, crta([290, 200], [290, 400], 16), { tip: "touch", id: 4 });
+      await okence.waitFor();
+      assert.ok((await y()) - prej > 40, "premaknjeno navzdol");
+      assert.equal(await poteze(p), 1);
+      // kopiraj, »Prilepi« na prazno mesto, nova poteza ga skrije
+      await p.locator('[data-uredi="kopiraj"]').click();
+      await poteza(p, [[150, 700], [150.5, 700.5]], { tip: "touch", id: 5, pauza: 0 });
+      await p.locator(".zv-izbor-prilepi").waitFor();
+      await poteza(p, [[60, 800], [200, 800], [200, 900], [60, 900], [60, 802]], { tip: "touch", id: 6 });
+      assert.equal(await okence.isVisible(), false, "nova poteza lasa skrije »Prilepi«");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

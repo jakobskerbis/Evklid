@@ -41,7 +41,8 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
     },
     // r: okvir izbora na zaslonu (pogon.naZaslonu) ali null (skrij); prilepi: le gumb »Prilepi« (dotik na prazno mesto)
     postavi(r, { prilepi = false } = {}) {
-      if (!r) return void (el.hidden = true);
+      // mesto za lepljenje izven zaslona (premik strani): okence se skrije, ne ostane prilepljeno ob robu
+      if (!r || (prilepi && (r.x < 0 || r.y < 0 || r.x > r.vw || r.y > r.vh))) return void (el.hidden = true);
       lepim = prilepi;
       el.classList.toggle("zv-izbor-lepi", prilepi);
       el.hidden = false;

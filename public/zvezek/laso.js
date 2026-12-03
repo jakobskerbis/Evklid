@@ -274,12 +274,14 @@ export const okvirPo = (b, { ox = b.x0, oy = b.y0, f = 1, dx = 0, dy = 0 }) => {
   const x0 = ox + (b.x0 - ox) * f + dx, y0 = oy + (b.y0 - oy) * f + dy;
   return { x0, y0, x1: x0 + b.w * f, y1: y0 + b.h * f, w: b.w * f, h: b.h * f };
 };
-// Premik ostane na strani (W × H): okvir po premiku ne gre čez rob (večji od strani: levi zgornji kot na strani).
+// Premik ostane na strani (W × H): okvir po premiku ne gre čez rob. Izbor,
+// ki že sega čez rob (poteze smejo do 90 točk čez), ne skoči: premik ven ni dovoljen, ostati na mestu ali proti strani je.
 export function omejiPremik(b, v, { W = 800, H = 1120 } = {}) {
   const p = okvirPo(b, { ...v, dx: 0, dy: 0 });
-  const dx = Math.max(-p.x0, Math.min(W - p.x1, v.dx || 0));
-  const dy = Math.max(-p.y0, Math.min(H - p.y1, v.dy || 0));
-  return { ...v, dx: p.w > W ? -p.x0 : dx, dy: p.h > H ? -p.y0 : dy };
+  const dx = Math.max(Math.min(0, -p.x0), Math.min(Math.max(0, W - p.x1), v.dx || 0));
+  const dy = Math.max(Math.min(0, -p.y0), Math.min(Math.max(0, H - p.y1), v.dy || 0));
+  // širši ali višji od strani (poteze smejo čez rob): v tej smeri ostane na mestu
+  return { ...v, dx: p.w > W ? 0 : dx, dy: p.h > H ? 0 : dy };
 }
 // Povečava ob vleku ročaja do (x, y): razmerje diagonale, levi zgornji kot ostane; meje MIN_F–MAX_F in rob strani.
 export function faktor(b, x, y, { W = 800, H = 1120 } = {}) {
@@ -287,7 +289,8 @@ export function faktor(b, x, y, { W = 800, H = 1120 } = {}) {
   // projekcija na diagonalo okvirja (vlek vstran ne spremeni velikosti)
   const f = ((x - b.x0) * b.w + (y - b.y0) * b.h) / (d0 * d0);
   const doRoba = Math.min(b.w > 0 ? (W - b.x0) / b.w : MAX_F, b.h > 0 ? (H - b.y0) / b.h : MAX_F);
-  return Math.max(MIN_F, Math.min(MAX_F, doRoba, f));
+  // izbor že čez rob: ne pomanjša se sam od sebe ob prijemu (povečati ga ni mogoče)
+  return Math.max(MIN_F, Math.min(MAX_F, Math.max(doRoba, Math.min(1, f)), f));
 }
 // Ali je točka na ročaju povečave (spodnji desni kot okvirja z robom), r točk strani.
 export const naRocaju = (b, x, y, r) => Math.hypot(x - (b.x1 + ROB_IZBORA), y - (b.y1 + ROB_IZBORA)) <= r;

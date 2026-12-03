@@ -193,7 +193,7 @@ export default {
   "zv.sel.delete": "Izbriši izbrano",
   "zv.sel.paste": "Prilepi",
   "zv.sel.copied": "Kopirano. Z lasom se dotakni praznega mesta in izberi Prilepi.",
-  "zv.sel.full": "Na tej strani ni več prostora. Prilepi na novo stran.",
+  "zv.sel.full": "Na tej strani je že največ potez. Prilepi na novo stran.",
   "zv.card.set": "Zvezek: {name}",
   "zv.card.front": "Je ta korak pravilen?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Poišči napako in korak naredi znova.",

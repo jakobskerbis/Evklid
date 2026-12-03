@@ -217,5 +217,5 @@
   "zv.sel.delete": "Delete selection",
   "zv.sel.paste": "Paste",
   "zv.sel.copied": "Copied. Tap an empty spot with the lasso and choose Paste.",
-  "zv.sel.full": "This page is full. Paste on a new page."
+  "zv.sel.full": "This page already has the most strokes allowed. Paste on a new page."
 }

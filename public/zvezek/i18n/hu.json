@@ -217,5 +217,5 @@
   "zv.sel.delete": "Kijelölés törlése",
   "zv.sel.paste": "Beillesztés",
   "zv.sel.copied": "Másolva. Érints meg egy üres helyet a lasszóval, és válaszd a Beillesztést.",
-  "zv.sel.full": "Ez az oldal megtelt. Illeszd be egy új oldalra."
+  "zv.sel.full": "Ezen az oldalon már a legtöbb vonás van. Illeszd be egy új oldalra."
 }
