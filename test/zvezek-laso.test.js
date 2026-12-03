@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti, vrsticeIzbora } from "../public/zvezek/laso.js";
-import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri } from "../public/zvezek/evklid.js";
+import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri, kljuciTock, zapisTocke, cistiOznake } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -190,6 +190,15 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   for (const par of [{}, [], { x: 1 }, { a: NaN }, { a: 1e9 }, { ab: 1 }, { a: 1, b: 2, c: 3, d: 4 }, { r: 1 }, "a"]) {
     assert.equal(cistPredmet({ ...grafPar, par }), null, JSON.stringify(par));
     assert.equal(predmetIzZapisa({ ...grafPar, par }), null, JSON.stringify(par));
+  }
+  // označene točke grafa (točke na grafu, ideja 7)
+  const grafOz = { ...graf, id: "poz1", oz: ["0min0", "1int12"] };
+  assert.deepEqual(cistPredmet(grafOz), grafOz);
+  assert.deepEqual(cistPredmet({ ...grafPar, oz: ["0root1"] }), { ...grafPar, par: { a: 1.2346 }, oz: ["0root1"] });
+  for (const p of [grafOz, { ...grafPar, oz: ["0root1"] }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const oz of [[], {}, "0min0", ["0min0", "0min0"], ["min0"], ["0tocka0"], ["10min0"], ["0min123"], [1], Array.from({ length: 13 }, (_, k) => `0root${k}`)]) {
+    assert.equal(cistPredmet({ ...graf, oz }), null, JSON.stringify(oz));
+    assert.equal(predmetIzZapisa({ ...graf, oz }), null, JSON.stringify(oz));
   }
   const slabi = [
     null, [], { ...racun, vrsta: "slika" }, { ...racun, id: "a b" }, { ...racun, vnos: "" }, { ...racun, vnos: "x".repeat(201) },
@@ -487,4 +496,15 @@ test("drsnik na grafu: parametri grafa (y = a·x²), le ko so dovoljeni; spremen
   const e = await izracunaj("a x+3=0", { par: {} });
   assert.equal(e.parametri, undefined);
   assert.equal(e.napaka?.kljuc, "zv.calc.none");
+});
+
+test("točke na grafu: ključ po krivulji, vrsti in zaporedju (teme ostane teme ob drsniku); zapis koordinat", () => {
+  const t = (ci, x, y, ...types) => ({ ci, x, y, types });
+  const k = kljuciTock([t(0, 2, 0, "root"), t(0, -2, 0, "root"), t(0, 0, -4, "yint", "min"), t(1, 1, 1, "int"), t(0, 5, 5, "neznano")]);
+  assert.deepEqual(k.map((x) => [x.x, x.k]), [[-2, "0root0"], [0, "0min0"], [2, "0root1"], [1, "1int0"]]);
+  assert.equal(zapisTocke(0, -4), "(0; −4)");
+  assert.equal(zapisTocke(-1.23456, 0.004), "(−1,23; 0)");
+  assert.equal(zapisTocke(30, 0.5, { c: 0, stopinje: true }), "(30°, 0.5)");
+  assert.deepEqual(cistiOznake(["0min0"]), ["0min0"]);
+  assert.equal(cistiOznake(["0min0", "0min0"]), null);
 });

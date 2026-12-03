@@ -836,7 +836,6 @@ export function oznakeOsi(v, { w, h, mreza = 0 }) {
   return { ax, ay, x, y, dx: dec(sx), dy: dec(sy) };
 }
 
-// Oznake osi s pisavo roke v kontekst grafa (koordinate predmeta, transformacija že nastavljena).
 // Posebne točke vseh krivulj (javni GraphView.computePois kalkulatorja, ena krivulja naenkrat), vsaka točka enkrat.
 function tockeGrafa(view, model, krivulje) {
   const vse = [];
@@ -909,6 +908,7 @@ function risiOznakeTock(g, tocke, p, { stopinje = false, k = 1 } = {}) {
   g.restore();
 }
 
+// Oznake osi s pisavo roke v kontekst grafa (koordinate predmeta, transformacija že nastavljena).
 function pisiOznake(g, v, p, mreza, { stopinje = false } = {}) {
   const o = oznakeOsi(v, { w: p.w, h: p.h, mreza });
   const fmtX = (n, d) => fmt(n, d) + (stopinje ? "°" : "");
