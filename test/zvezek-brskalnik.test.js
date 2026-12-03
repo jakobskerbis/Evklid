@@ -469,7 +469,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 5);
+      assert.equal(okno.length, 6, "tri barve, dve debelini, samo pisalo");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -802,4 +802,75 @@ test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa
       await ctx.close();
     }
   }, { scanReadTaskFn });
+});
+
+test("samo pisalo (ideja 18): prst ne piše ampak premika stran, izbira ostane na napravi, izklop vrne pisanje s prstom", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Pisalo" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const gumb = () => p.locator("[data-samo-pisalo]");
+    const kamera = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera);
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    try {
+      await vZvezek();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "false", "brez pisala piše prst");
+      await poteza(p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
+      assert.equal(await poteze(p), 1);
+      await gumb().click();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      await p.locator("#toast", { hasText: "prst in dlan ne pišeta" }).waitFor();
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/23-samo-pisalo.png` });
+      const prej = await kamera();
+      await poteza(p, crta([300, 700], [300, 400], 20), { tip: "touch", id: 4 });
+      assert.equal(await poteze(p), 1, "prst ne piše");
+      assert.notEqual(await kamera(), prej, "prst premakne stran");
+      await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
+      assert.equal(await poteze(p), 2, "pisalo piše");
+      // izbira ostane po ponovnem odprtju
+      await p.reload();
+      await vZvezek();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      await poteza(p, crta([120, 450], [400, 500], 20, 5), { tip: "touch", id: 6 });
+      assert.equal(await poteze(p), 2);
+      // izklop: prst piše, tudi ko je naprava že videla pisalo
+      await gumb().click();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "false");
+      await poteza(p, crta([120, 550], [400, 600], 20, 5), { tip: "touch", id: 7 });
+      assert.equal(await poteze(p), 3, "prst spet piše");
+      await poteza(p, crta([120, 650], [400, 700], 20, 5), { tip: "pen", id: 8 });
+      assert.equal(await gumb().getAttribute("aria-pressed"), "false", "pisalo izbire ne povozi");
+      await p.waitForTimeout(1600); // prst tik ob pisalu (1,5 s) je dlan
+      await poteza(p, crta([120, 750], [400, 800], 20, 5), { tip: "touch", id: 9 });
+      assert.equal(await poteze(p), 5);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; računalnik z miško gumba nima", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Samodejno" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "false");
+      await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
+      assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "true");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
 });

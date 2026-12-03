@@ -172,4 +172,7 @@ export default {
   "zv.print.preparing": "Pripravljam strani …",
   "zv.print.unsupported": "Ta brskalnik ne zna tiskati. Odpri Evklid v Chromu, Safariju ali aplikaciji Evklid.",
   "zv.print.incomplete": "Nekaj Evklidovih zapisov ({n}) se ni pravočasno izrisalo. Če manjkajo, poskusi znova.",
+  "zv.penOnly": "Samo pisalo (prst samo premika stran)",
+  "zv.penOnly.on": "Samo pisalo: prst in dlan ne pišeta, prst premika stran.",
+  "zv.penOnly.off": "Zdaj piše tudi prst.",
 };

@@ -169,5 +169,8 @@
   "zv.print.go": "Tovább",
   "zv.print.preparing": "Előkészítem az oldalakat …",
   "zv.print.unsupported": "Ez a böngésző nem tud nyomtatni. Nyisd meg az Evklidet Chrome-ban, Safariban vagy az Evklid alkalmazásban.",
-  "zv.print.incomplete": "Evklid néhány jegyzete ({n}) nem készült el időben. Ha hiányoznak, próbáld újra."
+  "zv.print.incomplete": "Evklid néhány jegyzete ({n}) nem készült el időben. Ha hiányoznak, próbáld újra.",
+  "zv.penOnly": "Csak toll (az ujj csak mozgatja az oldalt)",
+  "zv.penOnly.on": "Csak toll: az ujj és a tenyér nem ír, az ujj mozgatja az oldalt.",
+  "zv.penOnly.off": "Most már az ujj is ír."
 }

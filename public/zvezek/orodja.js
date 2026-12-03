@@ -7,6 +7,8 @@ const KLJUC = "evklid.zvezek.orodja";
 // Laso (Lucide »lasso-select«, ni v naboru aplikacije): obkroži zapis, da ga Evklid prebere in izračuna.
 const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z"/></svg>`;
 // Šestilo (Lucide »drafting-compass«) in kotomer: nista v naboru aplikacije, lastni risbi v istem slogu.
+// Samo pisalo (ideja 18): prečrtan prst (prst ne piše).
+const PRST_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7l-1.6-2.5a1.5 1.5 0 0 1 2.5-1.6L9 15"/><path d="m3 3 18 18"/></svg>`;
 const SESTILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>`;
 const KOTOMER_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18 17 11"/><path d="M12 9v1.5M7.5 10.5l.8 1.2M16.5 10.5l-.8 1.2"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
@@ -26,7 +28,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, samoPisalo = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -60,6 +62,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           ${gumb('data-debelina="0"', '<span class="zv-crta zv-crta-0"></span>', t("zv.thin"))}
           ${gumb('data-debelina="1"', '<span class="zv-crta zv-crta-1"></span>', t("zv.thick"))}
         </div>
+        ${samoPisalo ? `<div class="zv-skupina" role="group">${gumb("data-samo-pisalo", PRST_IKONA, t("zv.penOnly"))}</div>` : ""}
       </div>`;
   elZ.innerHTML = samoBranje
     ? ""
@@ -69,6 +72,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
     el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
+    el.querySelector("[data-samo-pisalo]")?.setAttribute("aria-pressed", String(!!samoPisalo?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
     // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
@@ -136,6 +140,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), zapriPrip(b);
     else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), zapriPrip(b);
     else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
+    else if (b.hasAttribute("data-samo-pisalo")) samoPisalo?.nastavi(!samoPisalo.je());
     shrani();
     osvezi();
     if (st.orodje !== prej) obOrodje(st.orodje);
@@ -152,6 +157,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       if (p) p.disabled = !lahkoP;
     },
     unici: () => document.removeEventListener("pointerdown", zunaj, true),
+    osvezi,
     // Dvojni dotik s prstom: pero ↔ radirka.
     preklopiRadirko() {
       st.orodje = st.orodje === "radirka" ? "pero" : "radirka";

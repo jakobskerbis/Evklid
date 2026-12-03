@@ -27,6 +27,18 @@ export function pisaloZnano() {
     return false;
   }
 }
+// Samo pisalo (ideja 18): učenčeva izbira na tej napravi. »samo«: prst nikoli ne piše (tudi preden naprava zazna
+// pisalo), »prst«: prst vedno piše (dlan tik ob pisalu se še vedno prezre); brez izbire velja samodejno (zgoraj).
+const NACIN_KEY = "evklid.pisalo.nacin";
+const nacinPisala = () => {
+  try {
+    const n = localStorage.getItem(NACIN_KEY);
+    return n === "samo" || n === "prst" ? n : "";
+  } catch {
+    return "";
+  }
+};
+export const zacetnoSamoPisalo = () => (nacinPisala() === "samo" ? true : nacinPisala() === "prst" ? false : pisaloZnano());
 const zabeleziPisalo = () => {
   try {
     localStorage.setItem(PEN_KEY, String(Date.now()));
@@ -173,7 +185,7 @@ function svgKotomera() {
   </svg><span class="zv-k-kot" hidden></span>`;
 }
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obSamoPisalo = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -419,7 +431,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
 
   // --- vnos ---
-  let penOnly = pisaloZnano();
+  let nacin = nacinPisala();
+  let penOnly = zacetnoSamoPisalo();
   let penZapisan = -Infinity;
   let lastPen = -Infinity;
   const kazalci = new Map(); // id → { x, y, tip }
@@ -809,8 +822,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const [x, y] = tockaDogodka(e);
     if (tip === "pen") {
       lastPen = zdaj;
-      if (!samoBranje && (!penOnly || zdaj - penZapisan > 60000)) {
-        penOnly = true;
+      if (!samoBranje && ((!penOnly && nacin !== "prst") || zdaj - penZapisan > 60000)) {
+        if (nacin !== "prst" && !penOnly) {
+          penOnly = true;
+          obSamoPisalo(true); // gumb »Samo pisalo« pokaže samodejno vklopljeno
+        }
         penZapisan = zdaj;
         zabeleziPisalo();
       }
@@ -958,6 +974,18 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
+    get samoPisalo() {
+      return penOnly;
+    },
+    // Samo pisalo (ideja 18): izbira se zapomni na tej napravi.
+    nastaviSamoPisalo(da) {
+      nacin = da ? "samo" : "prst";
+      penOnly = !!da;
+      try {
+        localStorage.setItem(NACIN_KEY, nacin);
+      } catch {}
+      return penOnly;
+    },
     skrijPredmete(da) {
       skrito = !!da;
       plastPredmetov.hidden = skrito;

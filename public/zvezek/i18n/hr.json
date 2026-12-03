@@ -169,5 +169,8 @@
   "zv.print.go": "Dalje",
   "zv.print.preparing": "Pripremam stranice …",
   "zv.print.unsupported": "Ovaj preglednik ne može ispisivati. Otvori Evklid u Chromeu, Safariju ili aplikaciji Evklid.",
-  "zv.print.incomplete": "Neke Evklidove bilješke ({n}) nisu se na vrijeme iscrtale. Ako nedostaju, pokušaj ponovno."
+  "zv.print.incomplete": "Neke Evklidove bilješke ({n}) nisu se na vrijeme iscrtale. Ako nedostaju, pokušaj ponovno.",
+  "zv.penOnly": "Samo olovka (prst samo pomiče stranicu)",
+  "zv.penOnly.on": "Samo olovka: prst i dlan ne pišu, prst pomiče stranicu.",
+  "zv.penOnly.off": "Sada piše i prst."
 }

@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
+import { ustvariPogon, narisiSlicico, pisaloZnano, zacetnoSamoPisalo } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
@@ -66,6 +66,13 @@ function loadCss() {
   });
 }
 const esc = (s) => D.escapeHtml(String(s ?? ""));
+const naDotik = () => {
+  try {
+    return matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+  } catch {
+    return false;
+  }
+};
 // Piše se na napravi na dotik ali z znanim pisalom (evklid.pisalo); miška na računalniku samo gleda.
 export const lahkoPise = () => {
   try {
@@ -244,6 +251,17 @@ async function odpriZvezek(zid) {
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
       return skritiZapisi;
     },
+    // Samo pisalo (ideja 18): le na napravi na dotik (miška na računalniku tega ne potrebuje)
+    samoPisalo: naDotik()
+      ? {
+          je: () => pogon?.samoPisalo ?? zacetnoSamoPisalo(),
+          nastavi: (da) => {
+            const je = pogon?.nastaviSamoPisalo(da) ?? da;
+            D.toast(t(je ? "zv.penOnly.on" : "zv.penOnly.off"));
+            return je;
+          },
+        }
+      : null,
   });
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
   // Sličice strani (osvežijo se z zamikom po spremembi).
@@ -724,6 +742,7 @@ async function odpriZvezek(zid) {
     obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
     obDvojniDotik: () => orodja.preklopiRadirko(),
     obPokaziPredmete: () => orodja.pokaziEvklida(),
+    obSamoPisalo: () => orodja.osvezi(),
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen) });

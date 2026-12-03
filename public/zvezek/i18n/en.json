@@ -169,5 +169,8 @@
   "zv.print.go": "Next",
   "zv.print.preparing": "Preparing pages …",
   "zv.print.unsupported": "This browser can't print. Open Evklid in Chrome, Safari or the Evklid app.",
-  "zv.print.incomplete": "Some of Evklid's notes ({n}) did not finish drawing in time. If they are missing, try again."
+  "zv.print.incomplete": "Some of Evklid's notes ({n}) did not finish drawing in time. If they are missing, try again.",
+  "zv.penOnly": "Pen only (finger only moves the page)",
+  "zv.penOnly.on": "Pen only: finger and palm don't write, the finger moves the page.",
+  "zv.penOnly.off": "Your finger writes too now."
 }
