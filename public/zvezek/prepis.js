@@ -107,7 +107,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           kotiEl.hidden = !r?.koti;
           gRacun.disabled = !r?.rez;
           gGraf.disabled = !r?.graf;
-          gTabela.disabled = !r?.graf; // tabela vrednosti (ideja 8): kar ima graf funkcije
+          gTabela.disabled = !r?.tabela; // tabela vrednosti (ideja 8): le funkcija y = f(x)
         })();
       }
       let casovnik = 0;

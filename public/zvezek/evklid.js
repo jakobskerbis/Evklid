@@ -51,7 +51,8 @@ export function predmetIzZapisa(p) {
     const xs = cistiXs(p.xs);
     const par = p.par === undefined ? undefined : cistiParametri(p.par);
     if (!xs || par === null || !(stevilo(p.w, 40, 800) && stevilo(p.h, 20, 200))) return null;
-    return { ...o, w: z1(p.w), h: z1(p.h), xs, ...(par ? { par } : {}) };
+    if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), xs, ...(p.s0 !== undefined ? { s0: z1(p.s0) } : {}), ...(par ? { par } : {}) };
   }
   if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
@@ -300,6 +301,8 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
+  // tabela vrednosti (ideja 8): le funkcija y = f(x) brez privzetih parametrov (a = 1 bi bil tiho izmišljen)
+  const tabela = !!graf && !parametri && /^\s*y\s*=[^=<>≤≥≠]+$/.test(graf[0]) && !/(^|[^a-zA-Z])y([^a-zA-Z]|$)/.test(graf[0].replace(/^\s*y\s*=/, ""));
   let rez = null;
   let opomba = null;
   try {
@@ -330,7 +333,7 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
     rez = null;
   }
   const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
+  return { tex: r.tex || "", rez, graf, ...(tabela ? { tabela } : {}), napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
 }
 
 // --- izris predmetov ---
@@ -1030,7 +1033,7 @@ async function modelGrafa(r, p, vars) {
 }
 
 // --- tabela vrednosti (ideja 8) ---
-// { vrsta: "tabela", id, x, y, w, h, vnos, c, k?, par?, xs } levi zgornji kot; xs = vrednosti x (2–MAX_STOLPCEV), y se
+// { vrsta: "tabela", id, x, y, w, h, vnos, c, k?, xs, s0? } levi zgornji kot; s0 = širina prvega stolpca; xs = vrednosti x (2–MAX_STOLPCEV), y se
 // izračunajo ob vsakem izrisu iz vnosa (prva krivulja y = f(x)), kot pri grafu.
 export const MAX_STOLPCEV = 9;
 export function cistiXs(xs) {
@@ -1052,7 +1055,7 @@ export function izbiraXs(okno, { w = GRAF_W, h = GRAF_H } = {}) {
 // Vrednosti tabele za vnos: { xs, ys (null = ni definirano), ime ("y" ali »f(x)«), stopinje, parametri } ali null.
 export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = {}, par = {}, xs = null } = {}) {
   const r = await izracunaj(vnos, { comma, rad, vars, par: par || {} });
-  if (!r.graf) return null;
+  if (!r.tabela) return null;
   const p = { c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
   const { model, krivulje, P } = await modelGrafa(r, p, vars);
   const [, { toNum }, { fitModelView }] = await naloziGrafiko();
@@ -1061,7 +1064,8 @@ export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = 
   if (!o) return null;
   if (!xs && P > 0 && !rad) {
     // kotne funkcije v stopinjah: ena perioda od 0° v lepih korakih (sin x: 0°, 45°, …, 360°; tan x: 0°, 30°, …, 180°)
-    const korak = [15, 30, 45, 60, 90, 180].find((d) => P / d + 1 <= MAX_STOLPCEV) || P / 8;
+    // korak deli periodo (sin 5x: P = 72°, korak 9°), da je perioda cela
+    const korak = [15, 30, 45, 60, 90, 180].find((d) => Math.abs(P / d - Math.round(P / d)) < 1e-9 && P / d + 1 <= MAX_STOLPCEV) || P / 8;
     xs = Array.from({ length: Math.floor(P / korak + 1e-9) + 1 }, (_, i) => i * korak);
   }
   if (!xs) {
@@ -1080,12 +1084,19 @@ export async function tabelaVrednosti(vnos, { comma = true, rad = false, vars = 
     }
   });
   const f = /^\s*([a-zA-Z])\s*\(\s*x\s*\)\s*=/.exec(vnos);
-  return { xs, ys, ime: f ? `${f[1]}(x)` : "y", stopinje: P > 0 && !rad, ...(r.parametri ? { parametri: r.parametri } : {}) };
+  return { xs, ys, ime: f ? `${f[1]}(x)` : "y", stopinje: P > 0 && !rad };
 }
-const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
+// Vrednost v celici: točna do 4 decimalk (2⁻³ = 0,125), sicer na 2 decimalki (√2 → 1,41), majhna na 2 mestni števki
+// (e⁻⁶ → 0,0025), da ni videti 0; pod 0,0001 »≈ 0«.
+export const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
   if (v === null) return "/"; // ni definirano (kot v šolskem zvezku)
-  const n = Math.round(v * 100) / 100 || 0;
-  return String(n).replace(".", c !== 0 ? "," : ".").replace(/^-/, "−") + (stopinje ? "°" : "");
+  const r4 = Math.round(v * 1e4) / 1e4;
+  let n;
+  if (Math.abs(r4 - v) <= 1e-12 * Math.max(1, Math.abs(v))) n = String(r4 || 0);
+  else if (Math.abs(v) < 1e-4) return "≈ 0";
+  else if (Math.abs(v) < 0.1) n = String(Number(v.toPrecision(2)));
+  else n = String(Math.round(v * 100) / 100 || 0);
+  return n.replace(".", c !== 0 ? "," : ".").replace(/^-/, "−") + (stopinje ? "°" : "");
 };
 // Mere tabele v točkah strani: vrstica 2 kvadratka (karo), ena črta (črte); stolpci enako široki, na celih kvadratkih.
 // Preširoka za sirina izpusti vrednosti z robov. Vrne { xs, w, h, s0, s }.
@@ -1101,6 +1112,12 @@ export function mereTabele(t, { predloga = "karo", sirina = 760, c = 1, meri = (
     const s0 = na(meri(t.ime) + 12);
     const w = s0 + xs.length * s;
     if (w <= sirina || xs.length <= 2) return { xs, w, h: 2 * vh, s0, s };
+    // kotne: vsaka druga vrednost (0°, 90°, … 360°), da ostane cela perioda
+    if (t.stopinje && xs.length >= 5) {
+      xs = xs.filter((_, i) => i % 2 === 0);
+      ys = ys.filter((_, i) => i % 2 === 0);
+      continue;
+    }
     // z roba, ki je dlje od 0 (tabela ostane okoli sredine)
     const levo = Math.abs(xs[0]) >= Math.abs(xs[xs.length - 1]);
     xs = levo ? xs.slice(1) : xs.slice(0, -1);
@@ -1138,7 +1155,7 @@ export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) 
   const n = t.xs.length;
   const vh = p.h / 2;
   // prvi stolpec (x, y) kot ob nastanku (mereTabele), ostali enako široki do desnega roba
-  const s0 = Math.min((p.w / (n + 1)) * 1.5, mreza ? Math.max(2 * mreza, Math.ceil((meriRoko(t.ime) + 12) / mreza) * mreza) : Math.max(36, meriRoko(t.ime) + 12));
+  const s0 = stevilo(p.s0, 20, p.w - 20) ? p.s0 : Math.min((p.w / (n + 1)) * 1.5, mreza ? Math.max(2 * mreza, Math.ceil((meriRoko(t.ime) + 12) / mreza) * mreza) : Math.max(36, meriRoko(t.ime) + 12));
   const s = (p.w - s0) / n;
   g.strokeStyle = OSI;
   g.fillStyle = OSI;
@@ -1150,15 +1167,20 @@ export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) 
   g.strokeRect(0.7, 0.7, p.w - 1.4, p.h - 1.4);
   g.textAlign = "center";
   g.textBaseline = "middle";
-  const pisi = (b, x, y, nagnjeno = false) => {
-    g.font = `${nagnjeno ? "italic " : ""}600 ${nagnjeno ? PISAVA_TABELE + 2 : PISAVA_TABELE}px ${PISAVA_ROKE}`;
+  // vrednost, ki je širša od celice (a = 250 na strani), se zapiše manjše, da ne sega v sosednjo
+  const pisi = (b, x, y, sirina, nagnjeno = false) => {
+    let px = nagnjeno ? PISAVA_TABELE + 2 : PISAVA_TABELE;
+    const font = () => `${nagnjeno ? "italic " : ""}600 ${px}px ${PISAVA_ROKE}`;
+    g.font = font();
+    const w = g.measureText(b).width;
+    if (w > sirina - 6) (px = Math.max(9, (px * (sirina - 6)) / w)), (g.font = font());
     g.fillText(b, x, y);
   };
-  pisi("x", s0 / 2, vh / 2, true);
-  pisi(t.ime, s0 / 2, vh * 1.5, true);
+  pisi("x", s0 / 2, vh / 2, s0, true);
+  pisi(t.ime, s0 / 2, vh * 1.5, s0, true);
   t.xs.forEach((x, i) => {
-    pisi(zapisVrednosti(x, p.c, { stopinje: t.stopinje }), s0 + (i + 0.5) * s, vh / 2);
-    pisi(zapisVrednosti(t.ys[i], p.c), s0 + (i + 0.5) * s, vh * 1.5);
+    pisi(zapisVrednosti(x, p.c, { stopinje: t.stopinje }), s0 + (i + 0.5) * s, vh / 2, s);
+    pisi(zapisVrednosti(t.ys[i], p.c), s0 + (i + 0.5) * s, vh * 1.5, s);
   });
   el.replaceChildren(cv);
   el.dataset.ok = "1";

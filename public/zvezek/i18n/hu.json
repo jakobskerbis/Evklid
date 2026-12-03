@@ -89,6 +89,7 @@
   "zv.calc": "Számold ki",
   "zv.graph": "Grafikon rajzolása",
   "zv.table": "Táblázat",
+  "zv.table.none": "Táblázatot csak y = f(x) függvényhez tudok készíteni.",
   "zv.write": "Eredmény beírása",
   "zv.readTitle": "Ezt olvastam",
   "zv.editTitle": "Evklid bejegyzése",

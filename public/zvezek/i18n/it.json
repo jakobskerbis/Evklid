@@ -89,6 +89,7 @@
   "zv.calc": "Calcola",
   "zv.graph": "Disegna il grafico",
   "zv.table": "Tabella",
+  "zv.table.none": "Posso creare la tabella solo per una funzione y = f(x).",
   "zv.write": "Scrivi il risultato",
   "zv.readTitle": "Ho letto",
   "zv.editTitle": "Nota di Evklid",

@@ -418,8 +418,9 @@ async function odpriZvezek(zid) {
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
     if (dejanje === "tabela") {
-      const t = await novaTabela(ok, stran, st, { vnos, rad, vars, par: izracun?.parametri });
-      if (t) pogon.dodajPredmet(i, { vrsta: "tabela", ...osnova, ...t });
+      const tab = await novaTabela(ok, stran, st, { vnos, rad, vars });
+      if (tab) pogon.dodajPredmet(i, { vrsta: "tabela", ...osnova, ...tab });
+      else D.toast(t("zv.table.none"));
     } else if (dejanje === "graf") {
       // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
       const { w, h } = velikostGrafa(st);
@@ -471,13 +472,13 @@ async function odpriZvezek(zid) {
     orodja.nastaviOrodje("pero");
   }
   // Tabela vrednosti (ideja 8, j 3. 12. 2026): pod zapisom, na kvadratkih, v delu strani zapisa; x iz okna, ki bi ga
-  // izbral graf (lepi koraki okoli ničel in temena), y izračuna kalkulator. Vrne { x, y, w, h, xs, par? } ali null.
-  async function novaTabela(ok, stran, st, { vnos, rad, vars, par, c = comma ? 1 : 0 }) {
-    const t = await tabelaVrednosti(vnos, { comma: c !== 0, rad, vars, par: par || {} }).catch(() => null);
-    if (!t) return null;
-    const m = await mereTabeleNaStrani(t, { predloga: stran.predloga, sirina: st.x1 - st.x0 - 24, c });
+  // izbral graf (lepi koraki okoli ničel in temena), y izračuna kalkulator. Vrne { x, y, w, h, xs, s0 } ali null.
+  async function novaTabela(ok, stran, st, { vnos, rad, vars, c = comma ? 1 : 0 }) {
+    const vr = await tabelaVrednosti(vnos, { comma: c !== 0, rad, vars }).catch(() => null);
+    if (!vr) return null;
+    const m = await mereTabeleNaStrani(vr, { predloga: stran.predloga, sirina: st.x1 - st.x0 - 24, c });
     const mesto = grafNaKaro(mestoGrafa(ok, { w: m.w, h: m.h, W: st.x1, x0: st.x0 }), stran.predloga, { W: st.x1, x0: st.x0 });
-    return { ...mesto, xs: m.xs, ...(t.parametri ? { par: t.parametri } : {}) };
+    return { ...mesto, xs: m.xs, s0: m.s0 };
   }
   // »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): izbor sta dve ali več vrstic; vse se preberejo, učenec
   // jih lahko popravi, Evklid zapiše kljukico ali križec desno od vsake vrstice, ki je zanesljivo presojen korak iz
@@ -622,8 +623,9 @@ async function odpriZvezek(zid) {
     if (dejanje === "tabela") {
       if (p.vrsta === "tabela" && vnos === p.vnos && rad === (p.k === 1)) return;
       // nov zapis: nove vrednosti x in mere (ista črka obdrži vrednost drsnika)
-      const t = stran && (await novaTabela(ok, stran, stolpec(ok, stran.predloga), { vnos, rad, vars, par: parZa(p.par).par, c: p.c }));
-      if (t) pogon.zamenjajPredmet(p, { vrsta: "tabela", id: noviId(), vnos, c: p.c, ...kot, ...t });
+      const tab = stran && (await novaTabela(ok, stran, stolpec(ok, stran.predloga), { vnos, rad, vars, c: p.c }));
+      if (tab) pogon.zamenjajPredmet(p, { vrsta: "tabela", id: noviId(), vnos, c: p.c, ...kot, ...tab });
+      else D.toast(t("zv.table.none"));
       return;
     }
     if (dejanje === p.vrsta) {

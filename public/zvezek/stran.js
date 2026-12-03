@@ -510,8 +510,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     a.zadnjaRadirka = [x, y];
     for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
       const p = st.predmeti[k];
-      if (!vPredmetu(p, x, y, p.vrsta === "graf" ? 0 : r, { tesno: true })) continue;
-      if (p.vrsta === "graf") {
+      // graf in tabela (ideja 8) se zbrišeta šele, ko radirka po njima podrgne (ne ob brisanju zapisa ob njima)
+      const drgni = p.vrsta === "graf" || p.vrsta === "tabela";
+      if (!vPredmetu(p, x, y, drgni ? 0 : r, { tesno: true })) continue;
+      if (drgni) {
         if (a.zbrisane.length) continue;
         a.drgnjenje ||= new Map();
         const pot = (a.drgnjenje.get(p) || 0) + (zadnja ? Math.hypot(x - zadnja[0], y - zadnja[1]) : 0);

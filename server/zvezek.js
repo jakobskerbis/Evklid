@@ -29,7 +29,8 @@
 //                                                  posebne točke (»0ext0«), do 12
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
 //     { vrsta: "namig", id, x, y, v, w, vnos, c } Evklidov namig v robu (vnos = besedilo namiga, w = širina vrstic)
-//     { vrsta: "tabela", id, x, y, w, h, vnos, c, xs, par? } tabela vrednosti (xs = 2–9 vrednosti x, y ob izrisu)
+//     { vrsta: "tabela", id, x, y, w, h, vnos, c, xs, s0? } tabela vrednosti (xs = 2–9 vrednosti x, y ob izrisu,
+//                                                  s0 širina prvega stolpca)
 //     vnos = prepis v zapisu kalkulatorja (do 200 znakov, brez nadzornih znakov), c = 1 decimalna vejica, 0 pika,
 //     k = 1 koti v radianih (brez k stopinje).
 //   Rezultat in graf strežnik ne hrani: odjemalec ju ob odprtju izračuna znova iz vnosa.
@@ -102,7 +103,8 @@ export function cistPredmet(p) {
     const xs = Array.isArray(p.xs) && p.xs.length >= 2 && p.xs.length <= MAX_STOLPCEV && p.xs.every((v) => stevilo(v, -1e6, 1e6)) ? p.xs.map((v) => Math.round(v * 1e4) / 1e4) : null;
     const par = p.par === undefined ? undefined : cistiParametri(p.par);
     if (!xs || par === null || !(stevilo(p.w, 40, STRAN_W) && stevilo(p.h, 20, 200))) return null;
-    return { ...osnova, w: z1(p.w), h: z1(p.h), xs, ...(par ? { par } : {}) };
+    if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), xs, ...(p.s0 !== undefined ? { s0: z1(p.s0) } : {}), ...(par ? { par } : {}) };
   }
   if (!(stevilo(p.w, 80, STRAN_W) && stevilo(p.h, 60, STRAN_H))) return null;
   // graf s parametri (drsnik na grafu, ideja 6): par = { a: 1.5 }, do 3 črke (ne x, y), na 4 decimalke

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { vLasu, izbrane, okvirIzbora, dveVrstici, merilo, mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, oknoNaKaro, stolpec, visinaVrstice, jeZanka, zankaPri, zEksponenti, vrsticeIzbora } from "../public/zvezek/laso.js";
-import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri, kljuciTock, zapisTocke, cistiOznake, tabelaVrednosti, izbiraXs, mereTabele } from "../public/zvezek/evklid.js";
+import { izracunaj, presodiKorak, spremenljivkeNa, podpisPrirejanj, predmetIzZapisa, zmoreIzbor, visinaPisave, MAX_PREDMETOV, oznakeOsi, celiceIzTex, sirinaCelic, mereCelic, vrsticeCelic, najdaljsiDel, cistiParametri, kljuciTock, zapisTocke, cistiOznake, tabelaVrednosti, izbiraXs, mereTabele, zapisVrednosti } from "../public/zvezek/evklid.js";
 import { cistaVsebina, cistPredmet, MAX_PREDMETOV as MAX_S } from "../server/zvezek.js";
 
 const kvadrat = [[0, 0], [100, 0], [100, 100], [0, 100]];
@@ -203,7 +203,11 @@ test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrne
   // tabela vrednosti (ideja 8)
   const tabela = { vrsta: "tabela", id: "tab1", x: 40, y: 260, w: 320, h: 80, vnos: "y=x^2-4", c: 1, xs: [-3, -2, -1, 0, 1, 2, 3] };
   assert.deepEqual(cistPredmet(tabela), tabela);
-  for (const p of [tabela, { ...tabela, par: { a: 2 } }, { ...tabela, xs: [0.123456, 1] }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const p of [tabela, { ...tabela, par: { a: 2 } }, { ...tabela, xs: [0.123456, 1] }, { ...tabela, s0: 40 }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const s0 of [0, 1000, "40", NaN]) {
+    assert.equal(cistPredmet({ ...tabela, s0 }), null);
+    assert.equal(predmetIzZapisa({ ...tabela, s0 }), null);
+  }
   for (const xs of [undefined, [], [1], Array.from({ length: 10 }, (_, k) => k), [1, NaN], [1, 1e9], "1,2"]) {
     assert.equal(cistPredmet({ ...tabela, xs }), null, JSON.stringify(xs));
     assert.equal(predmetIzZapisa({ ...tabela, xs }), null, JSON.stringify(xs));
@@ -533,7 +537,17 @@ test("tabela vrednosti: x iz okna grafa (okoli ničel in temena), kotne v stopin
   assert.equal(tg.ys[3], null, "tan 90° ni definiran");
   const f = await tabelaVrednosti("f(x)=1/x", { xs: [-1, 0, 1] });
   assert.deepEqual([f.ime, f.ys], ["f(x)", [-1, null, 1]]);
-  assert.deepEqual((await tabelaVrednosti("y=a x^2")).parametri, { a: 1 });
+  // brez privzetih parametrov (a = 1 bi bil izmišljen); s spremenljivko s strani da
+  assert.equal(await tabelaVrednosti("y=a x^2"), null);
+  assert.deepEqual((await tabelaVrednosti("y=a x^2", { vars: { a: 2 }, xs: [1, 2] })).ys, [2, 8]);
+  assert.equal((await izracunaj("y=a x^2", { par: {} })).tabela, undefined);
+  for (const v of ["y^2=x", "y>x", "y=x^2-4=0"]) assert.equal((await izracunaj(v, { par: {} })).tabela, undefined, v);
+  assert.equal((await izracunaj("y=x^2-4", { par: {} })).tabela, true);
+  // kotna s periodo, ki je ne deli 15°: korak deli periodo
+  const s5 = await tabelaVrednosti("y=sin(5x)");
+  assert.equal(s5.xs[s5.xs.length - 1], 72);
+  // zapis vrednosti: točno do 4 decimalk, majhne na 2 mestni števki
+  assert.deepEqual([0.125, Math.SQRT2, Math.exp(-6), 1e-7, -0.5, 1 / 3].map((v) => zapisVrednosti(v, 1)), ["0,125", "1,41", "0,0025", "≈ 0", "−0,5", "0,33"]);
   assert.equal(await tabelaVrednosti("x^2+y^2=4"), null, "krožnica ni funkcija");
   assert.equal(await tabelaVrednosti("2+3"), null);
   assert.ok(izbiraXs({ xmin: -50, xmax: 50, ymin: -1, ymax: 1 }).length <= 9);
@@ -541,4 +555,7 @@ test("tabela vrednosti: x iz okna grafa (okoli ničel in temena), kotne v stopin
   const m = mereTabele({ xs: [-4, -3, -2, -1, 0, 1, 2, 3, 4], ys: [1, 2, 3, 4, 5, 6, 7, 8, 9], ime: "y" }, { sirina: 200 });
   assert.ok(m.w <= 200 && m.xs.includes(0), JSON.stringify(m));
   assert.equal(m.w % 20, 0);
+  // kotna preširoka: vsaka druga vrednost, perioda ostane cela (0° … 360°)
+  const k = mereTabele({ xs: [0, 45, 90, 135, 180, 225, 270, 315, 360], ys: [0, 0.71, 1, 0.71, 0, -0.71, -1, -0.71, 0], ime: "y", stopinje: true }, { sirina: 496 });
+  assert.deepEqual(k.xs, [0, 90, 180, 270, 360]);
 });
