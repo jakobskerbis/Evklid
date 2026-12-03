@@ -20,13 +20,13 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 ## Skupno (ureja profil A, naslednik koordinatorja B od 2. 12.)
 
-**Posodobljeno:** 3. 12. 2026, 04.20 UTC (profil A, nit »Prevzemi delo profila B«)
+**Posodobljeno:** 3. 12. 2026, 18.40 UTC (profil A, nit »Prevzemi delo profila B«)
 
 ### Odprte P1 (7), po ID
 
 - čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3);
 - popravek združen, čaka ponovni pregled: 154 (#1304);
-- v izvedbi: 107 (#1243, UI in UX).
+- v izvedbi: 107 (#1243 združen 2. 12. za 390 × 844, 360 × 740 in ležeče; prvotni primer 390 × 664 z dolgo nalogo še nima testa z oznako AUDIT-107; dodatek `public/tipkovnica.js` je pri niti »Prevzemi kalkulator«, j kartica 1. 12.).
 
 Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja).
 
