@@ -11,6 +11,9 @@
 // nepopoln, ostale vrste so napačne (»napacen_postopek«: rezultat je pravilen, postopek ne, zato ga štejemo posebej).
 // Lažna potrditev = koda reče »pravilno« napačnemu ali nepopolnemu koraku; lažen alarm = »napačno« pravilnemu.
 // Vsako število kot k/n z 95-% intervalom po Wilsonu (pravilo j 26. 11.).
+// Primeri v2, kjer sta naloga in korak v istem sporočilu (večina skupine »korak«, oblika AUDIT-119), sodbe kode nimajo:
+// poročilo jih šteje v vrstici »brez ločene naloge«, v tabelo ne gredo. Aplikacija (server/app.js) sodi le korak, ki je
+// trditev (isClaim), skripta pa vsakega: pokritost je zato zgornja meja tega, kar koda presodi v klepetu.
 import fs from "node:fs";
 import { performance } from "node:perf_hooks";
 import { presolve } from "../server/live-check.js";
@@ -20,8 +23,11 @@ import { wilson } from "./meri-preverjanje.mjs";
 const beri = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 
 // Enotna oblika: { set, id, vrsta, naloga, prejsnji (zadnji odgovor inštruktorja), videno, korak, pricakovano }.
+export const preskoceni = [];
+
 export function nabori() {
   const out = [];
+  preskoceni.length = 0;
   for (const p of beri("../test/fixtures/napacni-koraki.json").primeri)
     out.push({ set: "koraki", id: p.id, vrsta: p.vrsta || "-", naloga: p.naloga, prejsnji: p.tutor || "", videno: [p.naloga, p.tutor].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : "napacno", turns: 2 });
   for (const p of beri("../test/fixtures/napacni-koraki-matura.json").primeri)
@@ -31,7 +37,7 @@ export function nabori() {
     for (const p of JSON.parse(fs.readFileSync(v2, "utf8")).primeri.filter((x) => x.skupina === "korak")) {
       const ucenec = [...(p.zgodovina || []).filter((z) => z.vloga === "ucenec").map((z) => z.besedilo), ...p.krogi];
       const tutor = (p.zgodovina || []).filter((z) => z.vloga === "instruktor").map((z) => z.besedilo);
-      if (ucenec.length < 2) continue; // naloga in korak v istem sporočilu: sodbe kode ni (AUDIT-119), šteje posebej
+      if (ucenec.length < 2) { preskoceni.push(p.id); continue; } // naloga in korak v istem sporočilu (AUDIT-119)
       const pricakovano = ["pravilen", "alternativni"].includes(p.vrsta) ? "pravilno" : p.vrsta === "nepopoln" ? "nepopolno" : "napacno";
       out.push({ set: "v2", id: p.id, vrsta: p.vrsta, naloga: ucenec[0], prejsnji: tutor.at(-1) || "", videno: [...(p.zgodovina || []).map((z) => z.besedilo), ...p.krogi.slice(0, -1)].join("\n"), korak: ucenec.at(-1), pricakovano, turns: 1 + 2 * tutor.length });
     }
@@ -84,15 +90,16 @@ export function povzemi(vrstice) {
 }
 
 export function porocilo(izid, vrstice) {
-  const v = ["| nabor | korakov | koda presodi | pravilna sodba (od presojenih) | lažne potrditve (od presojenih napačnih) | lažni alarmi (od presojenih pravilnih) | čas na korak |", "|---|---|---|---|---|---|---|"];
+  const v = ["| nabor | korakov | koda presodi | pravilna sodba (od presojenih) | lažne potrditve (od presojenih napačnih) | lažni alarmi (od presojenih pravilnih) | napačen postopek potrjen | čas na korak |", "|---|---|---|---|---|---|---|---|"];
   for (const [ime, s] of Object.entries(izid))
-    v.push(`| ${ime} | ${s.n} | ${kn(s.sodba, s.n)} | ${kn(s.pravilnaSodba, s.sodba)} | ${kn(s.laznePotrditve, s.slabihSSodbo)} | ${kn(s.lazniAlarmi, s.dobrihSSodbo)} | ${s.msPovprecje.toFixed(1).replace(".", ",")} ms (največ ${s.msNajvec.toFixed(0)} ms) |`);
+    v.push(`| ${ime} | ${s.n} | ${kn(s.sodba, s.n)} | ${kn(s.pravilnaSodba, s.sodba)} | ${kn(s.laznePotrditve, s.slabihSSodbo)} | ${kn(s.lazniAlarmi, s.dobrihSSodbo)} | ${s.napacenPostopekPotrjen} | ${s.msPovprecje.toFixed(1).replace(".", ",")} ms (največ ${s.msNajvec.toFixed(0)} ms) |`);
   const poVrsti = {};
   for (const r of vrstice) {
     const k = `${r.set}/${r.vrsta}`;
     (poVrsti[k] ||= { n: 0, sodba: 0 }).n++;
     if (r.sodba) poVrsti[k].sodba++;
   }
+  if (preskoceni.length) v.push("", `v2 brez ločene naloge (naloga in korak v istem sporočilu, koda ne sodi): ${preskoceni.length} primerov`);
   v.push("", "Koda presodi po vrsti koraka: " + Object.entries(poVrsti).map(([k, s]) => `${k} ${s.sodba}/${s.n}`).join(", "));
   const zgresene = vrstice.filter((r) => r.sodba && r.sodba !== r.pricakovano);
   if (zgresene.length) v.push("", "Sodba kode se ne ujema s pričakovanim: " + zgresene.map((r) => `${r.set}/${r.id} (koda ${r.sodba}, pričakovano ${r.pricakovano})`).join("; "));

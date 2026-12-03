@@ -81,10 +81,12 @@ test("sestaviPrimere: v2 obdrži zgodovino, vrsto in pedagogiko; skriti primeri 
 });
 
 test("pokritost sodbe s kodo: brez lažnih potrditev in brez lažnih alarmov na naborih", () => {
+  // v2 zdaj: 3 primeri z ločeno nalogo, koda ne presodi nobenega (ostali 55 v vrstici »brez ločene naloge«).
   const izid = povzemi(izmeri());
   for (const [ime, s] of Object.entries(izid)) {
     assert.equal(s.laznePotrditve, 0, `${ime}: lažne potrditve`);
     assert.equal(s.lazniAlarmi, 0, `${ime}: lažni alarmi`);
+    assert.equal(s.napacenPostopekPotrjen, 0, `${ime}: napačen postopek potrjen`);
     assert.ok(s.n > 0, ime);
   }
 });

@@ -60,9 +60,6 @@ export function vzorecPoVrsti(primeri, n) {
 export function sestaviPrimere({ novi = [], astra = [], pedagogika = [], matura = [], preizkus3 = [], v2 = [], skrito = [] } = {}) {
   const out = [];
   for (const p of novi) out.push({ id: p.id, skupina: p.skupina, profil: { solving_mode: "A", ...p.profil }, krogi: p.krogi, referenca: p.referenca, merila: p.merila, pedagogika: false });
-  for (const [seznam, skupina] of [[v2, null], [skrito, "skrito"]]) {
-    for (const p of seznam) out.push({ id: p.id, skupina: skupina || p.skupina, vrsta: p.vrsta, profil: { solving_mode: "A", ...p.profil }, ...(p.zgodovina?.length && { zgodovina: p.zgodovina }), krogi: p.krogi, referenca: p.referenca, merila: p.merila, pedagogika: !!p.pedagogika });
-  }
   for (const p of astra) out.push({ id: `astra-${p.id}`, skupina: "astra", profil: { ...p.profil, solving_mode: "A" }, krogi: p.krogi, referenca: `Expected behaviour: ${p.pricakovano}`, merila: ["pricakovano", "trditve", "celota", "raven"], pedagogika: true });
   for (const p of pedagogika) {
     out.push({
@@ -87,6 +84,10 @@ export function sestaviPrimere({ novi = [], astra = [], pedagogika = [], matura 
       merila: ["napaka", "trditve", "raven"],
       pedagogika: false,
     });
+  }
+  // v2 za maturo: vrstni red in deli (--del) starih 78 primerov ostanejo kot pri izhodiščih v1.
+  for (const [seznam, skupina] of [[v2, null], [skrito, "skrito"]]) {
+    for (const p of seznam) out.push({ id: p.id, skupina: skupina || p.skupina, vrsta: p.vrsta, profil: { solving_mode: "A", ...p.profil }, ...(p.zgodovina?.length && { zgodovina: p.zgodovina }), krogi: p.krogi, referenca: p.referenca, merila: p.merila, pedagogika: !!p.pedagogika });
   }
   for (const n of preizkus3) {
     out.push({ id: `p3-${n.id}`, skupina: "preizkus3", profil: n.nastavitve, krogi: [n.q, ...(n.odgovori || [])], referenca: null, merila: ["rezultat", "trditve", "celota", "raven"], pedagogika: false });

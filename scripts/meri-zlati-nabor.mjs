@@ -86,13 +86,15 @@ try {
     preizkus3 = naloge.filter((_, i) => i % 5 === 0);
   }
 } catch (e) {
-  napaka(`Nalog Preizkusa 3 ni bilo mogoče prebrati: ${e.message}`);
+  napaka(`Nalog Preizkusa 3 ni bilo mogoče prebrati (${e.message === "neveljavna oblika" ? e.message : e.name}).`); // JSON.parse navaja besedilo
 }
+// Id skritega primera opisuje nalogo: v dnevnik in povzetek zagona gre samo kratka zgoščena oznaka (pravi id je v šifriranem izidu).
+const oznaka = (p) => (p.skupina === "skrito" ? `skrito-${crypto.createHash("sha256").update(p.id).digest("hex").slice(0, 8)}` : p.id);
 let skrito = [];
 try {
   if (S_SKRITO) skrito = JSON.parse(odsifriraj(fs.readFileSync(new URL("../test/fixtures/zlati-nabor/v2-skrito.enc", import.meta.url), "utf8"), KLJUC)).primeri;
 } catch (e) {
-  napaka(`Skritega dela ni bilo mogoče prebrati: ${e.message}`);
+  napaka(`Skritega dela ni bilo mogoče prebrati (${e.name}).`); // brez e.message: JSON.parse navaja besedilo
 }
 const vsi = sestaviPrimere({
   novi: beri("../test/fixtures/zlati-nabor/novi.json").primeri,
@@ -284,7 +286,7 @@ async function delavec() {
     try {
       const pog = await pogovor(p);
       if (!pog) {
-        console.log(`${p.id}: ustavljeno pred mejo ${MAX_USD} $ (porabljeno ${porabljeno().toFixed(3)} $)`);
+        console.log(`${oznaka(p)}: ustavljeno pred mejo ${MAX_USD} $ (porabljeno ${porabljeno().toFixed(3)} $)`);
         continue;
       }
       const { prepis, nedokoncan } = pog;
@@ -294,12 +296,12 @@ async function delavec() {
       const opis = koncna ? Object.entries(koncna.merila).map(([m, v]) => `${m} ${v}`).join(", ") + (koncna.pedagogika != null ? `, pedagogika ${koncna.pedagogika}` : "") : nedokoncan ? "nedokončan pogovor (meja), brez ocene" : "ocena ni uspela";
       // Pri Preizkusu 3 brez navedkov ocenjevalca (lahko navajajo nalogo).
       const napake = ZAUPNE.includes(p.skupina) ? [] : [...new Set(ocene.filter(Boolean).flatMap((o) => o.napake))].slice(0, 3);
-      console.log(`${p.id}: ${opis} (${ocene.filter(Boolean).length} ocenjevalci)${napake.length ? ` – ${napake.join(" | ")}` : ""}; skupaj ${porabljeno().toFixed(3)} $`);
+      console.log(`${oznaka(p)}: ${opis} (${ocene.filter(Boolean).length} ocenjevalci)${napake.length ? ` – ${napake.join(" | ")}` : ""}; skupaj ${porabljeno().toFixed(3)} $`);
     } catch (e) {
       // Pri Preizkusu 3 samo vrsta napake (odlomek toka lahko navaja nalogo); podrobnosti v šifriranem izidu.
       const podrobno = String(e?.podrobno || e?.stack || "").slice(0, 500);
       izid.push({ id: p.id, skupina: p.skupina, prepis: [], ocene: [], koncna: null, napaka: `${e?.message || e}`, ...(podrobno && { podrobno }) });
-      console.log(`${p.id}: napaka ${ZAUPNE.includes(p.skupina) ? String(e?.name || "Error") : `${String(e?.message || e).slice(0, 120)} ${String(e?.podrobno || "").slice(0, 200)}`}`);
+      console.log(`${oznaka(p)}: napaka ${ZAUPNE.includes(p.skupina) ? String(e?.name || "Error") : `${String(e?.message || e).slice(0, 120)} ${String(e?.podrobno || "").slice(0, 200)}`}`);
     }
     zapisi(false);
   }
