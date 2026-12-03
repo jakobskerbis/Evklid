@@ -22,13 +22,13 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 **Posodobljeno:** 3. 12. 2026, 18.40 UTC (profil A, nit »Prevzemi delo profila B«)
 
-### Odprte P1 (7), po ID
+### Odprte P1 (7), po ID (manjše je boljše, cilj 0 pred pilotom 10. 12.)
 
 - čakajo samo preizkus j v živo: 001, 042, 058, 092, 105 (`docs/pilot-pripravljenost.md` §3);
-- popravek združen, čaka ponovni pregled: 154 (#1304);
-- v izvedbi: 107 (#1243 združen 2. 12. za 390 × 844, 360 × 740 in ležeče; prvotni primer 390 × 664 z dolgo nalogo še nima testa z oznako AUDIT-107; dodatek `public/tipkovnica.js` je pri niti »Prevzemi kalkulator«, j kartica 1. 12.).
+- novo: 155 (dolgi minus v Inštruktorju, `server/live-check.js`; nit »Popravi vse odprte P1 težave« vpraša j, kdo popravi);
+- v izvedbi: 107 (#1243 združen 2. 12. za 390 × 844, 360 × 740 in ležeče; prvotni primer 390 × 664 z dolgo nalogo še nima testa z oznako AUDIT-107; dodatek v `public/tipkovnica.js` prevzame nit »Popravi vse odprte P1 težave«, 3. 12.).
 
-Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja).
+Zaprto od 2. 12.: 117, 118, 134, 135, 136 (profil A, ponovni pregled 2. 12.); 127, 128, 129 (ChatGPT 3. 12., nit skenerja); 154 (3. 12., ponovni pregled na `f11a971d`).
 
 P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; zdaj jih je 7 (gl. zgoraj). Dokument posodobi profil A.
 
