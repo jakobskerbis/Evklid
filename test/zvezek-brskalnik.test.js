@@ -25,12 +25,12 @@ const YEAR = new Date().getFullYear();
 const A = "zvezek@primer.si";
 const C = "brez@primer.si";
 
-async function withServer(fn) {
+async function withServer(fn, mozn = {}) {
   const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
   process.env.EVKLID_ZVEZEK_EMAILS = A;
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
   const store = openDb(":memory:");
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet });
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, ...mozn });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const signup = async (email) => {
@@ -740,4 +740,55 @@ test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, t
       await ctx.close();
     }
   });
+});
+
+test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa, naloga na vrhu nove strani", opts, async () => {
+  const prebrane = [];
+  const scanReadTaskFn = async ({ imageBase64, mediaType }) => {
+    prebrane.push({ dolzina: imageBase64.length, mediaType });
+    return { text: "Reši enačbo $2x+3=7$.\r\na) Preizkusi rešitev.\nb) Nariši premico $y=2x+3$.", figure: true, more: true, tasks: 2, usage: null, model: "test" };
+  };
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Iz učbenika");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
+      const slika = await p.screenshot({ type: "png" });
+      const [izbira] = await Promise.all([p.waitForEvent("filechooser"), p.locator("[data-zv-foto]").click()]);
+      await izbira.setFiles({ name: "naloga.png", mimeType: "image/png", buffer: slika });
+      // pregled prepisa pred lepljenjem
+      const okno = p.locator(".zv-okence");
+      await okno.locator(".zv-foto-predogled .katex").first().waitFor({ timeout: 15000 });
+      assert.match(await okno.innerText(), /Je naloga prav prebrana\?[\s\S]*Reši enačbo[\s\S]*a\) Preizkusi rešitev\.[\s\S]*več nalog/);
+      assert.equal(prebrane.length, 1);
+      assert.equal(prebrane[0].mediaType, "image/jpeg", "fotografija gre kot pomanjšan JPEG");
+      await okno.locator("button[type=submit]").click();
+      const n = p.locator(".zv-predmet[data-vrsta=foto]");
+      await n.locator(".katex").first().waitFor({ timeout: 15000 });
+      assert.match(await n.innerText(), /Naloga s fotografije[\s\S]*Prepisal Evklid[\s\S]*Nariši jo pod nalogo/);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/19-foto.png` });
+      const s = await streznik(p, a.sid, zid);
+      assert.equal(s.strani.length, 2);
+      const [f] = s.strani[1].vsebina.predmeti;
+      assert.equal(f.vrsta, "foto");
+      assert.equal(f.besedilo, "Reši enačbo $2x+3=7$.\na) Preizkusi rešitev.\nb) Nariši premico $y=2x+3$.");
+      assert.equal(f.sl, 1);
+      assert.equal(f.vnos, "Reši enačbo 2x+3=7. a) Preizkusi rešitev. b) Nariši premico y=2x+3.");
+      // preklic v pregledu ne doda strani
+      const [izbira2] = await Promise.all([p.waitForEvent("filechooser"), p.locator("[data-zv-foto]").click()]);
+      await izbira2.setFiles({ name: "naloga.png", mimeType: "image/png", buffer: slika });
+      await okno.locator("[data-zv-preklici]").click();
+      await okno.waitFor({ state: "detached" });
+      assert.equal((await p.locator(".zv-slicica").count()), 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  }, { scanReadTaskFn });
 });

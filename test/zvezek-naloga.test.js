@@ -3,9 +3,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { cistPredmet, NALOGA_VNOS as VNOS_S, cistiTockeNaloge as tockeS } from "../server/zvezek.js";
+import { cistPredmet, NALOGA_VNOS as VNOS_S, cistiTockeNaloge as tockeS, MAX_BESEDILA as MAX_S } from "../server/zvezek.js";
 import { predmetIzZapisa, cistiTockeNaloge, zmoreIzbor } from "../public/zvezek/evklid.js";
-import { NALOGA_VNOS, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, htmlTockovnika, deliNaloge } from "../public/zvezek/naloga.js";
+import { NALOGA_VNOS, MAX_BESEDILA, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, htmlTockovnika, htmlFotoNaloge, povzetek, popraviPrepis, deliNaloge } from "../public/zvezek/naloga.js";
 
 const pole = readdirSync(new URL("../content/exam-papers/", import.meta.url))
   .filter((f) => f.endsWith(".json"))
@@ -86,4 +86,47 @@ test("naloga: vsota točk po točkovniku, naloga na strani brez rešitev, točko
   assert.ok(tock.includes('data-n-stej="a"') && tock.includes('data-n-stej="b"'));
   const branje = htmlTockovnika(tk, { rich, esc, t, samoBranje: true });
   assert.ok(branje.includes("zv.task.answer") && !branje.includes("data-n-del"));
+});
+
+test("naloga s fotografije (ideja 13): besedilo z novimi vrsticami, enako na strežniku in odjemalcu, izris", () => {
+  assert.equal(MAX_BESEDILA, MAX_S);
+  const f = { vrsta: "foto", id: "pf1", x: 20, y: 20, w: 760, h: 180, vnos: "Reši enačbo 2x+3=7", besedilo: "Reši enačbo $2x+3=7$.\na) Preizkusi.\tb) Nariši.", c: 1 };
+  assert.deepEqual(cistPredmet(f), f);
+  const fs = { ...f, sl: 1 };
+  assert.deepEqual(cistPredmet(fs), fs);
+  for (const p of [f, fs]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const p of [
+    { ...f, besedilo: "" },
+    { ...f, besedilo: "  " },
+    { ...f, besedilo: "a\rb" },
+    { ...f, besedilo: "a\u0000b" },
+    { ...f, besedilo: "x".repeat(MAX_BESEDILA + 1) },
+    { ...f, besedilo: 5 },
+    { ...f, sl: true },
+    { ...f, w: 50 },
+    { ...f, vnos: "a\nb" },
+  ]) {
+    assert.equal(cistPredmet(p), null, JSON.stringify(p).slice(0, 80));
+    assert.equal(predmetIzZapisa(p), null, JSON.stringify(p).slice(0, 80));
+  }
+  assert.ok(!zmoreIzbor([{ o: "pero" }]).includes("foto"));
+  assert.equal(povzetek("Reši $\\frac{1}{2}x = 3$\nin  preveri."), "Reši 12x = 3 in preveri.");
+  const t = (k) => k;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const html = htmlFotoNaloge(fs, { rich: (s) => `<div>${esc(s)}</div>`, esc, t });
+  assert.ok(html.includes("zv.photo.title") && html.includes("zv.photo.source") && html.includes("zv.photo.figure"));
+  assert.ok(!htmlFotoNaloge(f, { rich: esc, esc, t }).includes("zv.photo.figure"));
+});
+
+test("prepis s fotografije: ukazi LaTeX, ki jih je JSON spremenil v krmilne znake, se vrnejo; strežnik stran sprejme", () => {
+  // »\frac«, »\beta«, »\theta«, »\right« in »\neq« brez podvojene poševnice v JSON
+  const surov = JSON.parse('{"t":"Izračunaj $\\frac{1}{2} + \\beta \\theta (x\\right) \\neq 0$.\\r\\na) Preveri."}').t;
+  assert.ok(/[\u0008\u000c\t\r]/.test(surov));
+  const b = popraviPrepis(surov);
+  assert.equal(b, "Izračunaj $\\frac{1}{2} + \\beta \\theta (x\\right) \\neq 0$.\na) Preveri.");
+  assert.equal(popraviPrepis("a\u0001b\u007fc\td"), "abc d");
+  const f = { vrsta: "foto", id: "pf2", x: 20, y: 20, w: 760, h: 1080, m: 70, vnos: "x", besedilo: b, c: 1 };
+  assert.deepEqual(cistPredmet(f), f);
+  assert.deepEqual(predmetIzZapisa(f), cistPredmet(f));
+  assert.equal(cistPredmet({ ...f, m: 120 }), null);
 });

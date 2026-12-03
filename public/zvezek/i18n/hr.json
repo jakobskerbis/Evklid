@@ -134,5 +134,15 @@
   "zv.task.scoringBtn": "Bodovna shema",
   "zv.task.sum": "{got} od {max} b.",
   "zv.task.missing": "Ovaj zadatak sada nije moguće učitati. Provjeri vezu.",
-  "zv.task.loading": "Učitavam zadatak …"
+  "zv.task.loading": "Učitavam zadatak …",
+  "zv.photo.add": "Fotografija zadatka",
+  "zv.photo.reading": "Evklid čita zadatak …",
+  "zv.photo.check": "Je li zadatak dobro pročitan?",
+  "zv.photo.checkHint": "Usporedi s fotografijom. Ako nešto nije u redu, odustani i snimi oštriju fotografiju.",
+  "zv.photo.title": "Zadatak s fotografije",
+  "zv.photo.source": "Evklid je prepisao s tvoje fotografije.",
+  "zv.photo.figure": "Zadatak ima sliku koje nema u prijepisu. Nacrtaj je ispod zadatka.",
+  "zv.photo.more": "Na fotografiji je više zadataka. Evklid je pročitao najuočljiviji; ostale snimi zasebno.",
+  "zv.photo.fail": "Na fotografiji nije bilo moguće pročitati zadatak. Pokušaj s oštrijom fotografijom.",
+  "zv.photo.unrelated": "Na fotografiji nema školskog zadatka."
 }

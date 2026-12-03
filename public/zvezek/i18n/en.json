@@ -134,5 +134,15 @@
   "zv.task.scoringBtn": "Mark scheme",
   "zv.task.sum": "{got} of {max} pts",
   "zv.task.missing": "This task can't be loaded right now. Check your connection.",
-  "zv.task.loading": "Loading the task …"
+  "zv.task.loading": "Loading the task …",
+  "zv.photo.add": "Photo of a task",
+  "zv.photo.reading": "Evklid is reading the task …",
+  "zv.photo.check": "Was the task read correctly?",
+  "zv.photo.checkHint": "Compare it with the photo. If something is wrong, cancel and take a sharper photo.",
+  "zv.photo.title": "Task from a photo",
+  "zv.photo.source": "Transcribed by Evklid from your photo.",
+  "zv.photo.figure": "The task has a figure that is not in the transcript. Draw it below the task.",
+  "zv.photo.more": "There are several tasks in the photo. Evklid read the most prominent one; photograph the others separately.",
+  "zv.photo.fail": "No task could be read from the photo. Try a sharper photo.",
+  "zv.photo.unrelated": "There is no school task in the photo."
 }

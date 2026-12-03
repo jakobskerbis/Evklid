@@ -134,5 +134,15 @@
   "zv.task.scoringBtn": "Javítókulcs",
   "zv.task.sum": "{got} / {max} p.",
   "zv.task.missing": "Ezt a feladatot most nem lehet betölteni. Ellenőrizd a kapcsolatot.",
-  "zv.task.loading": "Feladat betöltése …"
+  "zv.task.loading": "Feladat betöltése …",
+  "zv.photo.add": "Feladat fényképe",
+  "zv.photo.reading": "Evklid olvassa a feladatot …",
+  "zv.photo.check": "Jól olvasta be a feladatot?",
+  "zv.photo.checkHint": "Hasonlítsd össze a fényképpel. Ha valami nem stimmel, szakítsd meg, és készíts élesebb fényképet.",
+  "zv.photo.title": "Feladat fényképről",
+  "zv.photo.source": "Evklid írta át a fényképedről.",
+  "zv.photo.figure": "A feladatban ábra van, ami nincs az átiratban. Rajzold le a feladat alá.",
+  "zv.photo.more": "A fényképen több feladat van. Evklid a legjobban láthatót olvasta be; a többit fényképezd le külön.",
+  "zv.photo.fail": "A fényképről nem sikerült feladatot olvasni. Próbáld élesebb fényképpel.",
+  "zv.photo.unrelated": "A fényképen nincs iskolai feladat."
 }

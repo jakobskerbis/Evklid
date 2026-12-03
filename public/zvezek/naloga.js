@@ -6,6 +6,7 @@
 import { partKey } from "../our-paper-key.js";
 import { zavrzi } from "../odgovor.js";
 
+export const MAX_BESEDILA = 3000; // naloga s fotografije (ideja 13), server/zvezek.js MAX_BESEDILA
 export const NALOGA_VNOS = /^([A-Za-z0-9-]{3,80})#((?:\d+-)?[A-Z]?\d{1,3})$/;
 export const kljucNaloge = (tk) => `${tk.pola ? `${tk.pola}-` : ""}${tk.section || ""}${tk.n}`;
 // Ključ dela v tocke: črka dela (»a«) ali »-« pri nalogi brez delov.
@@ -110,3 +111,36 @@ export function htmlTockovnika(tk, { rich, esc, t, tocke = {}, samoBranje = fals
 
 // Za preizkus in strežnik: deli naloge s ključi poskusne pole (isti kot public/our-paper-key.js partKey).
 export const deliNaloge = (tk) => tk.parts.map((p) => ({ kljuc: kljucDela(p), pola: partKey(tk, p), max: p.points }));
+
+// Naloga s fotografije (ideja 13, j 3. 12. 2026): prepis Evklida (server/scan.js readTaskPhoto, kot kamera v
+// Inštruktorju) na vrhu nove strani. Učenec ga pred lepljenjem pregleda; slike iz naloge prepis ne nadomesti (sl).
+export function htmlFotoNaloge(p, { rich, esc, t }) {
+  return `<div class="zv-n-glava">
+      <span class="zv-n-naslov">${esc(t("zv.photo.title"))}</span>
+      <span class="zv-n-vir">${esc(t("zv.photo.source"))}</span>
+    </div>
+    <div class="zv-n-besedilo zv-n-foto">${rich(p.besedilo)}</div>
+    ${p.sl === 1 ? `<p class="zv-n-opomba">${esc(t("zv.photo.figure"))}</p>` : ""}`;
+}
+// Kratek opis prepisa v eni vrstici (vnos predmeta, bralnik zaslona in izbira): brez $ in ukazov LaTeX.
+export const povzetek = (s, n = 120) =>
+  String(s || "")
+    .replace(/\$+/g, "")
+    .replace(/\\[a-z]+\{?|[{}]/gi, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, n);
+// Prepis s fotografije (server/scan.js readTaskPhoto, JSON.parse): ukaz LaTeX brez podvojene poševnice v JSON postane
+// krmilni znak (\frac → U+000C »rac«, \beta → U+0008, \theta → tabulator, \right → CR, \neq v formuli → nova vrstica).
+// Te vrnemo v ukaz; preostale krmilne znake (razen nove vrstice) odstranimo, da strežnik strani ne zavrne.
+export function popraviPrepis(s) {
+  return String(s || "")
+    .replace(/\u0008/g, "\\b")
+    .replace(/\u000c/g, "\\f")
+    .replace(/\u000b/g, "\\v")
+    .replace(/\r(?=[a-z]{2})/g, "\\r")
+    .replace(/\t(?=[a-z]{2})/g, "\\t")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\$[^$]*\$/g, (m) => m.replace(/\n(?=[a-z]{2})/g, "\\n"))
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, (c) => (c === "\t" ? " " : ""));
+}
