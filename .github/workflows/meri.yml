@@ -1,6 +1,6 @@
 # Ročna plačana meritev inštruktorja (scripts/meri-*.mjs) brez lupine Renderja (j 17. 11., gumb).
 # Zagon: Actions > Meritev > Run workflow (veja main). Izid: povzetek v dnevniku, meri.log in data/meri-*.json v artefaktu
-# »meritev« (30 dni). Navodila in meje: docs/stroski-ai.md »Ročna meritev v GitHub Actions«.
+# »meritev-<poskus>« (običajno meritev-1; 30 dni). Navodila in meje: docs/stroski-ai.md »Ročna meritev v GitHub Actions«.
 # Meja stroška: --max-usd največ 2 $ na zagon (višja vrednost se zniža na 2). Dovoljene so le skripte, ki --max-usd
 # res upoštevajo (ustavijo se, preden bi strošek presegel mejo). Teče le en zagon naenkrat.
 # Skrivnosti ANTHROPIC_API_KEY in PREIZKUS3_KLJUC (šifrirane naloge Preizkusa 3) dobi samo korak meritve; brez ključa API skripte končajo brez klica. Le ročni zagon z main
@@ -164,6 +164,7 @@ jobs:
         id: placano
         run: echo "placano=da" >> "$GITHUB_OUTPUT"
       - name: Meritev
+        id: meritev
         env:
           SKRIPTA: ${{ inputs.skripta }}
           MAX: ${{ steps.vnosi.outputs.max }}
@@ -176,10 +177,12 @@ jobs:
           set -o pipefail
           mkdir -p data
           # $ARGS namenoma brez narekovajev (več argumentov); znaki so preverjeni zgoraj (brez * ? [ $ ` / ;).
-          # timeout 80 min < 90 min posla: korak se konča sam, zato spodnji pregled in povzetek tečeta vedno;
-          # skripte sproti zapisujejo data/meri-*.json, zato prekinjen zagon pusti plačane izide.
+          # timeout 80 min < 90 min posla: meritev se konča sama, zato spodnji pregled in povzetek tečeta tudi ob izteku
+          # časa; skripte sproti zapisujejo data/meri-*.json, zato tak zagon pusti plačane izide.
           # »|| STATUS=$?«: lupina koraka teče z -e in bi se ob napaki meritve (tudi ob izteku 80 min) končala že v tej
-          # vrstici, pred pregledom ključev; nepregledan dnevnik bi šel v artefakt.
+          # vrstici, pred pregledom ključev.
+          # Ubit korak (preklic zagona, iztek 90 min posla) pregleda ne izvede: »pregledano=da« spodaj takrat ni
+          # zapisan, zato se artefakt ne naloži (nepregledan dnevnik ne gre v javni artefakt).
           STATUS=0
           timeout 80m node --disable-warning=ExperimentalWarning "$SKRIPTA" --max-usd "$MAX" $ARGS 2>&1 | tee meri.log || STATUS=$?
           # Ključ nikoli v artefakt ali povzetek.
@@ -193,12 +196,16 @@ jobs:
             echo "::error::ključ nalog v izhodu"
             exit 1
           fi
+          # Dokaz za korak nalaganja: pregled je končan in ključev v izhodu ni.
+          echo "pregledano=da" >> "$GITHUB_OUTPUT"
           { echo "### Meritev: $SKRIPTA (meja $MAX \$)"; echo '```'; tail -n 40 meri.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $STATUS
+      # Tudi ob napaki meritve, a samo po končanem pregledu za ključi (izhod koraka zgoraj).
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: always() && steps.meritev.outputs.pregledano == 'da'
         with:
-          name: meritev
+          # Ime s številko poskusa: po »Re-run all jobs« ima vsak poskus svoj artefakt in poravnava prebere pravega.
+          name: meritev-${{ github.run_attempt }}
           path: |
             meri.log
             data/meri-*.json
@@ -224,15 +231,14 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      # Dnevnik meritve iz artefakta »meritev«. Če ga ni (dnevnik je bil zaradi ključa v izhodu izbrisan ali ga posel
-      # ni naložil), korak pade in skripta šteje po pravilih brez dnevnika. Po »Re-run all jobs« ima zagon lahko še
-      # artefakt prejšnjega poskusa: znesek iz dnevnika velja samo po uspešni meritvi (ta je svoj dnevnik naložila),
-      # sicer šteje najmanj cela meja zagona.
+      # Dnevnik meritve iz artefakta tistega poskusa, v katerem je tekla knjiga (in z njo meritev). Če ga ni (dnevnik je
+      # bil zaradi ključa v izhodu izbrisan, korak meritve je bil ubit pred pregledom ali ga posel ni naložil), korak
+      # pade in skripta šteje po pravilih brez dnevnika: najmanj celo mejo zagona.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: needs.meritev.outputs.placano == 'da'
         continue-on-error: true
         with:
-          name: meritev
+          name: meritev-${{ needs.knjiga.outputs.poskus }}
           path: meritev
       - name: Vpis stroška v mesečno knjigo
         env:

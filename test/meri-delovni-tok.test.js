@@ -51,15 +51,20 @@ test("meri.yml: SymPy preverjen pred meritvijo", () => {
   assert.match(y, /PYTHONPATH=\.pylib python3 -c "import sympy/);
 });
 
-test("meri.yml: artefakt z dnevnikom in JSON ostane 30 dni, tudi ob napaki", () => {
-  assert.match(y, /upload-artifact@[^\n]+\n\s+if: always\(\)/);
+test("meri.yml: artefakt z dnevnikom in JSON ostane 30 dni, tudi ob napaki; naloži se samo po končanem pregledu za ključi", () => {
+  // Ob napaki meritve tudi (always). Ubit korak (preklic zagona) pregleda ne izvede in znaka ne zapiše: nepregledan
+  // dnevnik zato ne gre v javni artefakt.
+  assert.match(y, /upload-artifact@[^\n]+\n\s+if: always\(\) && steps\.meritev\.outputs\.pregledano == 'da'\n/);
+  assert.match(y, /- name: Meritev\n\s+id: meritev\n/);
+  assert.equal((y.match(/upload-artifact@/g) || []).length, 1);
+  assert.deepEqual(y.match(/echo "pregledano=[^"]*"/g), ['echo "pregledano=da"']);
   assert.match(y, /meri\.log\n\s+data\/meri-\*\.json/);
   assert.match(y, /retention-days: 30/);
 });
 
 // Korak »Meritev« izluščen iz datoteke in zagnan kot v GitHub Actions za »shell: bash« (bash -eo pipefail), z
 // nadomestnim »timeout«, ki izpiše dano besedilo in konča z dano kodo (namesto plačane skripte).
-test("meri.yml: korak Meritev pregleda izhod za ključi in napiše povzetek tudi, ko meritev pade ali poteče", () => {
+test("meri.yml: korak Meritev pregleda izhod za ključi in napiše povzetek tudi, ko meritev pade ali poteče; znak za nalaganje artefakta zapiše šele po pregledu", () => {
   const m = y.match(/- name: Meritev\n[\s\S]*?\n {8}run: \|\n((?: {10}.*\n|\s*\n)+)/);
   assert.ok(m, "korak Meritev");
   const korak = m[1].replace(/^ {10}/gm, "");
@@ -74,24 +79,27 @@ test("meri.yml: korak Meritev pregleda izhod za ključi in napiše povzetek tudi
       fs.writeFileSync(path.join(dir, "data", "meri-x.json"), json);
     }
     const povzetek = path.join(dir, "povzetek.md");
-    const env = { PATH: `${path.join(dir, "bin")}:${process.env.PATH}`, SKRIPTA: "scripts/meri-x.mjs", MAX: "2", ARGS: "", ANTHROPIC_API_KEY: KLJUC, PREIZKUS3_KLJUC: KLJUC3, GITHUB_STEP_SUMMARY: povzetek, LAZNI_IZPIS: izpis, LAZNA_KODA: String(koda) };
+    const izhod = path.join(dir, "izhod");
+    fs.writeFileSync(izhod, "");
+    const env = { PATH: `${path.join(dir, "bin")}:${process.env.PATH}`, SKRIPTA: "scripts/meri-x.mjs", MAX: "2", ARGS: "", ANTHROPIC_API_KEY: KLJUC, PREIZKUS3_KLJUC: KLJUC3, GITHUB_STEP_SUMMARY: povzetek, GITHUB_OUTPUT: izhod, LAZNI_IZPIS: izpis, LAZNA_KODA: String(koda) };
     const r = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", korak], { cwd: dir, env, encoding: "utf8" });
     const obstaja = (f) => fs.existsSync(path.join(dir, f));
-    const izid = { status: r.status, dnevnik: obstaja("meri.log") ? fs.readFileSync(path.join(dir, "meri.log"), "utf8") : null, json: obstaja("data/meri-x.json"), povzetek: obstaja("povzetek.md") ? fs.readFileSync(povzetek, "utf8") : "", stdout: r.stdout };
+    const izid = { status: r.status, dnevnik: obstaja("meri.log") ? fs.readFileSync(path.join(dir, "meri.log"), "utf8") : null, json: obstaja("data/meri-x.json"), povzetek: obstaja("povzetek.md") ? fs.readFileSync(povzetek, "utf8") : "", izhod: fs.readFileSync(izhod, "utf8"), stdout: r.stdout };
     fs.rmSync(dir, { recursive: true, force: true });
     return izid;
   };
-  // Uspeh: dnevnik ostane, povzetek je napisan.
+  // Uspeh: dnevnik ostane, povzetek je napisan, znak za nalaganje artefakta je zapisan.
   const ok = tek("a: ok; skupaj 0.300 $", 0);
-  assert.deepEqual([ok.status, ok.dnevnik], [0, "a: ok; skupaj 0.300 $\n"]);
+  assert.deepEqual([ok.status, ok.dnevnik, ok.izhod], [0, "a: ok; skupaj 0.300 $\n", "pregledano=da\n"]);
   assert.match(ok.povzetek, /^### Meritev: scripts\/meri-x\.mjs \(meja 2 \$\)\n```\na: ok; skupaj 0\.300 \$\n```\n$/);
   // Meritev pade (3) ali poteče (timeout vrne 124): korak konča z isto kodo, a šele po pregledu in povzetku.
   for (const koda of [3, 124]) {
     const padla = tek("b: napaka; skupaj 0.100 $", koda, "{}");
-    assert.deepEqual([padla.status, padla.dnevnik, padla.json], [koda, "b: napaka; skupaj 0.100 $\n", true], String(koda));
+    assert.deepEqual([padla.status, padla.dnevnik, padla.json, padla.izhod], [koda, "b: napaka; skupaj 0.100 $\n", true, "pregledano=da\n"], String(koda));
     assert.match(padla.povzetek, /b: napaka; skupaj 0\.100 \$/);
   }
   // Ključ v izhodu ali v izidu JSON: dnevnik in izidi se izbrišejo, preden bi šli v artefakt, tudi ko je meritev padla.
+  // Znaka za nalaganje ni (zapiše se šele po obeh pregledih).
   for (const [izpis, koda, json, napaka] of [
     [`napaka: glava x-api-key ${KLJUC}`, 1, "{}", "ključ v izhodu"],
     [`napaka: glava x-api-key ${KLJUC}`, 124, null, "ključ v izhodu"],
@@ -101,7 +109,7 @@ test("meri.yml: korak Meritev pregleda izhod za ključi in napiše povzetek tudi
     ["vse v redu", 0, `{"naloge":"${KLJUC3}"}`, "ključ nalog v izhodu"],
   ]) {
     const r = tek(izpis, koda, json);
-    assert.deepEqual([r.status, r.dnevnik, r.json, r.povzetek], [1, null, false, ""], `${izpis.slice(0, 20)} ${koda} ${json}`);
+    assert.deepEqual([r.status, r.dnevnik, r.json, r.povzetek, r.izhod], [1, null, false, "", ""], `${izpis.slice(0, 20)} ${koda} ${json}`);
     assert.ok(r.stdout.includes(`::error::${napaka}`), r.stdout);
   }
 });
