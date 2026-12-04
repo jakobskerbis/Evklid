@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
@@ -281,6 +281,18 @@ async function izberiPolo() {
 }
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
+// Barva papirja (funkcija 26): na tej napravi; »samodejno« sledi temi aplikacije (temen v temni temi). Brez izbire
+// ostane kremen papir kot doslej.
+const PAPIR_KEY = "evklid.zvezek.papir";
+const IZBIRE_PAPIRJA = ["kremen", "bel", "rumen", "temen", "auto"];
+function izbraniPapir() {
+  try {
+    const v = localStorage.getItem(PAPIR_KEY);
+    if (IZBIRE_PAPIRJA.includes(v)) return v;
+  } catch {}
+  return "kremen";
+}
+const dejanskiPapir = (v) => (v === "auto" ? (document.documentElement.classList.contains("dark") ? "temen" : "kremen") : v);
 const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
 const PRSTI_NAMIG_KEY = "evklid.zvezek.prstiNamig";
 function zacetniEpapir() {
@@ -375,6 +387,37 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     document.body.classList.toggle("zv-epapir", !!da);
   };
   uporabiEpapir(zacetniEpapir());
+  // barva papirja (funkcija 26): razred za Evklidove zapise in ozadje sličic; »samodejno« sledi temi aplikacije
+  let izbiraPapirja = izbraniPapir();
+  const uporabiPapir = () => {
+    const p = dejanskiPapir(izbiraPapirja);
+    nastaviPapir(p);
+    koren.classList.toggle("zv-papir-temen", jePapirTemen());
+    koren.style.setProperty("--zv-papir", jeEpapir() ? "#fff" : BARVE_PAPIRJA[p]);
+  };
+  uporabiPapir();
+  const temaOpazovalec = new MutationObserver(() => {
+    if (!koren.isConnected) return temaOpazovalec.disconnect();
+    if (izbiraPapirja !== "auto") return;
+    const prej = jePapirTemen();
+    uporabiPapir();
+    if (prej !== jePapirTemen()) (pogon?.narisi(), izrisiSlicice());
+  });
+  temaOpazovalec.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  async function izberiPapir() {
+    const html = `<h2>${esc(t("zv.paper.title"))}</h2><p class="muted">${esc(t("zv.paper.note"))}</p><fieldset class="zv-papirji-barve">${IZBIRE_PAPIRJA.map(
+      (v) => `<label class="zv-papir-barva"><input type="radio" name="papir" value="${v}"${v === izbiraPapirja ? " checked" : ""}><span class="zv-papir-vzorec zv-pv-${v}" aria-hidden="true"></span><span>${esc(t(`zv.paper.${v}`))}</span></label>`,
+    ).join("")}</fieldset>`;
+    const r = await okence(html, { t, esc, potrdi: t("zv.save"), razred: "zv-okence-papir" });
+    if (!r || !IZBIRE_PAPIRJA.includes(r.papir) || r.papir === izbiraPapirja) return;
+    izbiraPapirja = r.papir;
+    try {
+      localStorage.setItem(PAPIR_KEY, izbiraPapirja);
+    } catch {}
+    uporabiPapir();
+    pogon?.narisi();
+    izrisiSlicice();
+  }
   // napisi predlog strani (funkcija 25: Cornell, tedenski plan, laboratorijsko poročilo) v jeziku vmesnika
   nastaviNapisePredlog((k) => t(`zv.tplL.${k}`));
   let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
@@ -425,6 +468,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       je: jeEpapir,
       nastavi: (da) => {
         uporabiEpapir(da);
+        uporabiPapir(); // e-papir je vedno bel
         try {
           localStorage.setItem(EPAPIR_KEY, da ? "1" : "0");
         } catch {}
@@ -437,6 +481,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
     // (miška na računalniku tega ne potrebuje).
     nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
+    papir: { odpri: () => izberiPapir().catch((err) => c.napaka(err)) },
   });
   async function nastavitveZvezka() {
     if (!pogon) return;

@@ -84,7 +84,32 @@ let epapir = false;
 export const nastaviEpapir = (da) => (epapir = !!da);
 export const jeEpapir = () => epapir;
 const EP_BARVE = { grafit: "#4a4a4a" };
-const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : barvaHex(b));
+// Barva papirja (funkcija 26): izbira na tej napravi, le na zaslonu (tisk, PDF in prepis rokopisa ostanejo na belem).
+// Na temnem papirju se temno črnilo pokaže svetlo (isti odtenek, obrnjena svetlost), shranjene barve ostanejo.
+export const BARVE_PAPIRJA = Object.freeze({ kremen: "#fffefb", bel: "#ffffff", rumen: "#fbf3d5", temen: "#1d2330" });
+let papir = "kremen";
+export const nastaviPapir = (p) => (papir = Object.hasOwn(BARVE_PAPIRJA, p) ? p : "kremen");
+export const jePapirTemen = () => papir === "temen" && !epapir;
+const svetlo = new Map();
+// temno črnilo svetlo za temen papir: svetlost L → max(L, 0,92 − 0,6 L) v prostoru HSL (črno → skoraj belo)
+export function crniloNaTemnem(hex) {
+  if (svetlo.has(hex)) return svetlo.get(hex);
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const L = Math.max(l, 0.92 - 0.6 * l);
+  const c = (1 - Math.abs(2 * L - 1)) * s, x = c * (1 - Math.abs(((h % 2) + 2) % 2 - 1)), o = L - c / 2;
+  const [r1, g1, b1] = h < 1 && h >= 0 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+  const izhod = `#${[r1, g1, b1].map((v) => Math.round((v + o) * 255).toString(16).padStart(2, "0")).join("")}`;
+  svetlo.set(hex, izhod);
+  return izhod;
+}
+const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : jePapirTemen() ? crniloNaTemnem(barvaHex(b)) : barvaHex(b));
 // Svinčnik (funkcija 20): zrnata sled (vzorec 64 × 64 z naključno prosojnostjo, isti za vsako barvo), nekoliko
 // prosojna; vzorec je na kontekst (platno, sličica, okno za povečavo) in barvo.
 const zrnje = new WeakMap();
@@ -195,13 +220,14 @@ export function risiPotezo(c, s) {
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
 export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
-  c.fillStyle = epapir ? "#fff" : "#fffefb";
+  const temen = jePapirTemen();
+  c.fillStyle = epapir ? "#fff" : BARVE_PAPIRJA[papir];
   c.fillRect(0, 0, W, H);
   const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
-  const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : `rgba(70, 110, 170, ${a})`);
+  const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : temen ? `rgba(150, 180, 230, ${Math.min(0.7, a * 0.85)})` : `rgba(70, 110, 170, ${a})`);
   // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
   const mreza = (k, a) => {
     if (k / lw < 3) return;
@@ -224,18 +250,18 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
       for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
   if (predloga === "crte") {
-    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "koord") risiOsi(c, lw);
-  if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw });
+  if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw, temen });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
   const xd = predloga === "stolpca" ? SREDINA_X : imaDelitev(predloga) ? DELITEV_X : null;
   if (xd != null && xd >= x0 && xd <= x1) {
-    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : "rgba(210, 55, 55, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : temen ? "rgba(240, 110, 110, 0.55)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
     c.beginPath();
     c.moveTo(px(xd), y0);
@@ -244,7 +270,7 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
   }
 }
 // Predloga strani (funkcija 25, oblike.js delePredloge): karo, vrstice, okvir in napisi v jeziku vmesnika.
-function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza }) {
+function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza, temen }) {
   const d = delePredloge(predloga);
   c.save();
   for (const m of d.mreze) {
@@ -258,7 +284,7 @@ function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza 
     for (let y = Math.ceil(g / KARO) * KARO; y <= h; y += KARO) (c.moveTo(a, py(y)), c.lineTo(b, py(y)));
     c.stroke();
   }
-  c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
+  c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
   c.lineWidth = lwMreza;
   c.beginPath();
   for (const [a, b, y] of d.vrstice) if (y >= y0 && y <= y1 && b >= x0 && a <= x1) (c.moveTo(Math.max(a, x0), py(y)), c.lineTo(Math.min(b, x1), py(y)));
@@ -272,7 +298,7 @@ function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza 
     else (c.moveTo(Math.max(a, x0), py(g)), c.lineTo(Math.min(b, x1), py(g)));
   }
   c.stroke();
-  c.fillStyle = epapir ? "#000" : "#4a6286";
+  c.fillStyle = epapir ? "#000" : temen ? "#a9b9d6" : "#4a6286";
   c.textBaseline = "alphabetic";
   for (const n of d.napisi) {
     const besedilo = napisPredloge(n.k);
@@ -287,7 +313,7 @@ function risiOsi(c, lw) {
   const [ox, oy] = IZHODISCE;
   const puscica = 8;
   c.save();
-  c.strokeStyle = c.fillStyle = epapir ? "#000" : "#2b4a75";
+  c.strokeStyle = c.fillStyle = epapir ? "#000" : jePapirTemen() ? "#a9c1e6" : "#2b4a75";
   c.lineWidth = Math.max(lw, 1.4);
   c.lineCap = "round";
   c.beginPath();
