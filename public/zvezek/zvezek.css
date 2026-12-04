@@ -279,6 +279,8 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-predmet[data-vrsta="tisk"] { color: var(--zv-tisk, #23408E); line-height: 1.2; }
 .zv-papir-temen .zv-predmet[data-vrsta="tisk"] { color: var(--zv-tisk-temen, var(--zv-tisk, #c9d6ff)); }
 .zv-predmet[data-vrsta="tisk"] .zv-predmet-napaka { color: inherit; }
+/* e-papir: črno kot poteze peresa (stran.js EP_BARVE), ne sivina barve črnila */
+body.zv-epapir .zv-urejevalnik .zv-predmet[data-vrsta="tisk"] { color: #000; }
 /* Evklidov rezultat kot napisan z roko (pisava Caveat, public/zvezek/evklid.js naloziPisavoRoke); znaki, ki jih
    pisava nima (≈, ∈, π …), ostanejo iz KaTeX. Caveat je drobnejša, zato malo večja. */
 .zv-predmet[data-vrsta="racun"] .katex { font-size: 1.32em; }

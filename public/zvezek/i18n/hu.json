@@ -468,10 +468,11 @@
   "zv.parent.allow": "Kézírásban való keresés engedélyezése",
   "zv.parent.over15": "15 éves vagy idősebb: nincs szükség engedélyre.",
   "zv.parent.saved": "Mentve.",
-  "zv.typeset.btn": "Nyomtatott alak vagy másolás",
-  "zv.typeset.do": "Nyomtatott alakra az oldalon",
+  "zv.typeset.btn": "Átalakítás vagy másolás",
+  "zv.typeset.do": "Átalakítás nyomtatott alakra",
   "zv.typeset.save": "Mentés",
-  "zv.typeset.noTex": "Ezt nem tudom nyomtatott alakra írni. Javítsd ki.",
-  "zv.typeset.done": "A kézírás nyomtatott alakra váltva. A Visszavonás visszahozza.",
-  "zv.search.src.tisk": "Nyomtatott"
+  "zv.typeset.noTex": "Ezt nem tudom átalakítani. Javítsd ki.",
+  "zv.typeset.done": "A kézírás nyomtatott alakra alakítva. A Visszavonás visszahozza.",
+  "zv.search.src.tisk": "Átalakítva",
+  "zv.typeset.changed": "A kézírás közben megváltozott. Jelöld ki újra."
 }

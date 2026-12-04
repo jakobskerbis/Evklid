@@ -2,7 +2,7 @@
 // Plošča ni modalno okno: Evklidova tipkovnica (public/tipkovnica.js) ostane pod njo uporabna, zapis na strani viden.
 // Prepis je vedno natipkan in popravljiv, preden Evklid kaj zapiše na stran (načelo public/zvezek/evklid.js).
 import { configureKeyboard, hideKeyboard } from "../tipkovnica-lena.js";
-import { izracunaj, presodiKorak, MAX_VNOS, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
+import { izracunaj, presodiKorak, besediloTiska, MAX_VNOS, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
 import { PERO_BARVE, UCENCEVE_BARVE } from "./poteza.js";
 import { OZNAKE, BARVE_OZNAK, IKONE_OZNAK } from "./oznake.js";
 
@@ -145,7 +145,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
   }
   // vars: spremenljivke s strani nad zapisom (a = 5), da predogled kaže isto kot zapis na strani
   // rezultat (funkcija 5): »predlagaj« predogled rezultata skrije (zapiše se skrit), »izklop« ga skrije in rezultata ne zapiše
-  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false, vars = {}, rezultat = "vstavi" } = {}) {
+  function odpri({ namen = "racun", berem = null, vnos = "", obstojec = null, comma = commaNaprave, rad = false, vars = {}, rezultat = "vstavi", tisk = true } = {}) {
     zapri({ dejanje: null });
     return new Promise((razresi) => {
       const el = document.createElement("section");
@@ -159,7 +159,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         <div class="zv-prepis-koti" role="group" aria-label="${esc(t("zv.angles"))}" hidden><button type="button" data-koti="deg">${esc(t("zv.deg"))}</button><button type="button" data-koti="rad">${esc(t("zv.rad"))}</button></div>
         ${namen === "latex" ? `<textarea class="zv-prepis-tex" readonly rows="2" aria-label="${esc(t("zv.copyAs.tex"))}" hidden></textarea>
         <div class="zv-prepis-gumbi">
-          <button type="button" class="secondary" data-dejanje="tisk" disabled>${icon("text")}<span>${esc(t("zv.typeset.do"))}</span></button>
+          ${tisk ? `<button type="button" class="secondary" data-dejanje="tisk" disabled>${icon("text")}<span>${esc(t("zv.typeset.do"))}</span></button>` : ""}
           <button type="button" class="secondary" data-kopiraj="besedilo" disabled>${icon("copy")}<span>${esc(t("zv.copyAs.text"))}</span></button>
           <button type="button" class="primary" data-kopiraj="tex" disabled>${icon("sigma")}<span>${esc(t("zv.copyAs.tex"))}</span></button>
         </div>` : namen === "tisk" ? `<div class="zv-prepis-gumbi">
@@ -214,9 +214,12 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
             rezEl.innerHTML = ""; // kopira oz. natisne se le zapis, rezultat ne
             if (texEl) texEl.hidden = true;
             stanje.classList.remove("zv-prepis-napaka");
-            stanje.textContent = !besedilo.trim() ? t("zv.typeIt") : r?.tex ? "" : t(namen === "tisk" ? "zv.typeset.noTex" : "zv.copyAs.noTex");
+            // navadno besedilo (besede) se pretvori kot besedilo (evklid.js besediloTiska), predogled ga tako pokaže
+            const beseda = namen === "tisk" && besediloTiska(besedilo);
+            if (beseda) vnosEl.innerHTML = izrisiTex(`\\text{${besedilo.trim().replace(/\s+/g, " ")}}`);
+            stanje.textContent = !besedilo.trim() ? t("zv.typeIt") : r?.tex || beseda ? "" : t(namen === "tisk" ? "zv.typeset.noTex" : "zv.copyAs.noTex");
             kotiEl.hidden = true;
-            if (gTisk) gTisk.disabled = !r?.tex;
+            if (gTisk) gTisk.disabled = !(r?.tex || besediloTiska(besedilo));
             if (gTex) gTex.disabled = !r?.tex;
             if (gBesedilo) gBesedilo.disabled = !besedilo.trim();
             return;

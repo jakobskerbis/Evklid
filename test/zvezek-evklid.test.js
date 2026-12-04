@@ -647,8 +647,8 @@ test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odloži
   });
 });
 
-test("Zvezek: Natisni (funkcija 31): laso → Natisni ali kopiraj → rokopis postane natisnjen zapis na istem mestu; razveljavi, urejanje, skrij Evklida", opts, async () => {
-  await withServer(["sqrt(16)/2"], async ({ base, signup, slike }) => {
+test("Zvezek: Pretvori (funkcija 31): laso → Pretvori ali kopiraj → rokopis postane natisnjen zapis na istem mestu; razveljavi, urejanje, skrij Evklida", opts, async () => {
+  await withServer(["sqrt(16)/2", "x+1=3; x=2"], async ({ base, signup, slike }) => {
     const a = await signup(A);
     const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Natisni" } })).body.zvezek;
     const { ctx, p, napake } = await odpri(base, a);
@@ -661,7 +661,9 @@ test("Zvezek: Natisni (funkcija 31): laso → Natisni ali kopiraj → rokopis po
         const b = document.querySelector(sel).getBoundingClientRect();
         return { x0: (b.left - r.left) / ks + kx, x1: (b.right - r.left) / ks + kx, y0: (b.top - r.top) / ks + ky, y1: (b.bottom - r.top) / ks + ky };
       }, sel);
+    await p.addInitScript(() => (window.print = () => (window.__tiskano = (window.__tiskano || 0) + 1)));
     try {
+      await p.reload();
       await vZvezek(p);
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
@@ -691,6 +693,7 @@ test("Zvezek: Natisni (funkcija 31): laso → Natisni ali kopiraj → rokopis po
       await tisk.locator(".katex").waitFor({ state: "visible", timeout: 15000 });
       assert.equal(await stPotez(), 1, "rokopis izbora je zamenjan, poteza zunaj ostane");
       assert.equal(await tisk.getAttribute("aria-label"), "sqrt(16)/2");
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.orodje), "pero", "fokus na peresu");
       // na istem mestu: levi rob kot rokopis, sredina v vrstici rokopisa; barva črnila (modra), ne Evklidova zelena
       const b = await vStrani('.zv-predmet[data-vrsta="tisk"]');
       assert.ok(Math.abs(b.x0 - 100) < 4, JSON.stringify(b));
@@ -713,6 +716,13 @@ test("Zvezek: Natisni (funkcija 31): laso → Natisni ali kopiraj → rokopis po
       await p.locator("[data-evklid]").click();
       assert.equal(await p.locator("[data-evklid]").getAttribute("aria-pressed"), "true");
       assert.equal(await tisk.isVisible(), true);
+      // tudi v PDF in tisku (Evklidovih zapisov tam takrat ni)
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__tiskano === 1, null, { timeout: 20000 });
+      assert.equal(await p.locator('.zv-tisk .zv-predmet[data-vrsta="tisk"] .katex').count(), 1);
+      await p.mouse.click(5, 5);
+      await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
       await p.locator("[data-evklid]").click();
       // dotik z lasom: popravi zapis (ali ga odstrani)
       await p.locator('[data-orodje="laso"]').click();
@@ -729,6 +739,36 @@ test("Zvezek: Natisni (funkcija 31): laso → Natisni ali kopiraj → rokopis po
       s = await streznik(p, a.sid, z.id);
       st0 = s.strani[0].vsebina;
       assert.deepEqual(st0.predmeti.map((q) => q.vnos), ["x^2+1"]);
+      // navadno besedilo ostane besedilo (s presledkom), ne produkt poševnih črk
+      await poteza(p, [[(sr.x0 + sr.x1) / 2, (sr.y0 + sr.y1) / 2], [(sr.x0 + sr.x1) / 2 + 1, (sr.y0 + sr.y1) / 2]]);
+      await p.locator(".zv-prepis").waitFor({ state: "visible" });
+      await polje.fill("Pitagorov izrek");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tisk"]')?.getAttribute("aria-label") === "Pitagorov izrek", null, { timeout: 15000 });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tisk"] .katex')?.textContent.includes("Pitagorov izrek"), null, { timeout: 15000 });
+      // dve vrstici rokopisa, prepis »a; b«: dva natisnjena zapisa, vsak na mestu svoje vrstice (ne sistem v oklepaju)
+      await p.locator('[data-orodje="pero"]').click();
+      await napisiRacun(p, 100, 400);
+      await napisiRacun(p, 100, 460);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 445, 95, 80));
+      await p.locator('.zv-izbor-okence [data-namen="latex"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "x+1=3; x=2", null, { timeout: 15000 });
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="tisk"] .katex').length === 3, null, { timeout: 15000 });
+      const vrstici = await p.evaluate(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="tisk"]')].slice(1).map((el) => el.getAttribute("aria-label")));
+      assert.deepEqual(vrstici, ["x+1=3", "x=2"]);
+      const y1 = (await vStrani('.zv-predmet[data-vrsta="tisk"]:nth-child(2)')), y2 = await vStrani('.zv-predmet[data-vrsta="tisk"]:nth-child(3)');
+      assert.ok(Math.abs((y1.y0 + y1.y1) / 2 - 415) < 8 && Math.abs((y2.y0 + y2.y1) / 2 - 475) < 8, JSON.stringify([y1, y2]));
+      assert.equal(await p.locator(".zv-predmet .katex .mopen.delimcenter, .zv-predmet .katex .delimsizing").count(), 0, "brez zavitega oklepaja");
+      await posnetek(p, "65-pretvori-vrstici");
+      // en korak: Razveljavi vrne obe vrstici rokopisa
+      const pred = await stPotez();
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await stPotez(), pred + 8);
+      assert.equal(await tisk.count(), 1);
       // po ponovnem nalaganju je zapis spet natisnjen
       await p.reload();
       await vZvezek(p);

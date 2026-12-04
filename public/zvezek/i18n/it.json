@@ -468,10 +468,11 @@
   "zv.parent.allow": "Consenti la ricerca nella scrittura a mano",
   "zv.parent.over15": "15 anni o più: non serve il permesso.",
   "zv.parent.saved": "Salvato.",
-  "zv.typeset.btn": "Stampa o copia",
-  "zv.typeset.do": "Stampa sulla pagina",
+  "zv.typeset.btn": "Converti o copia",
+  "zv.typeset.do": "Converti in stampatello",
   "zv.typeset.save": "Salva",
-  "zv.typeset.noTex": "Non riesco a stamparlo. Correggilo.",
-  "zv.typeset.done": "Scrittura a mano stampata. Annulla la riporta.",
-  "zv.search.src.tisk": "Stampato"
+  "zv.typeset.noTex": "Non riesco a convertirlo. Correggilo.",
+  "zv.typeset.done": "Scrittura convertita in stampatello. Annulla la riporta.",
+  "zv.search.src.tisk": "Convertito",
+  "zv.typeset.changed": "Nel frattempo la scrittura è cambiata. Selezionala di nuovo."
 }

@@ -468,10 +468,11 @@
   "zv.parent.allow": "Suche in der Handschrift erlauben",
   "zv.parent.over15": "15 Jahre oder älter: keine Erlaubnis nötig.",
   "zv.parent.saved": "Gespeichert.",
-  "zv.typeset.btn": "Setzen oder kopieren",
-  "zv.typeset.do": "Auf der Seite setzen",
+  "zv.typeset.btn": "Umwandeln oder kopieren",
+  "zv.typeset.do": "In Druckschrift umwandeln",
   "zv.typeset.save": "Speichern",
-  "zv.typeset.noTex": "Das kann ich nicht setzen. Korrigiere es.",
-  "zv.typeset.done": "Handschrift gesetzt. Rückgängig holt sie zurück.",
-  "zv.search.src.tisk": "Gesetzt"
+  "zv.typeset.noTex": "Das kann ich nicht umwandeln. Korrigiere es.",
+  "zv.typeset.done": "Handschrift in Druckschrift umgewandelt. Rückgängig holt sie zurück.",
+  "zv.search.src.tisk": "Umgewandelt",
+  "zv.typeset.changed": "Die Handschrift hat sich inzwischen geändert. Wähle sie erneut aus."
 }

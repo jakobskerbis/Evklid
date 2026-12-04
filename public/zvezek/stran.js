@@ -1652,16 +1652,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
       obSpremembi(st);
     },
-    // Natisni zapis (funkcija 31): poteze rokopisa na strani i zamenja predmet p; en korak zgodovine (Razveljavi vrne
-    // rokopis). Poteze, ki jih med branjem ni več (radirka, druga naprava), ostanejo izbrisane. Vrne število odstranjenih.
-    zamenjajPotezeSPredmetom(i, stare, p) {
+    // Pretvori rokopis (funkcija 31): poteze rokopisa na strani i zamenjajo predmeti ps (en ali več); en korak
+    // zgodovine (Razveljavi vrne rokopis). Poteze, ki jih na strani ni več, se preskočijo. Vrne število odstranjenih.
+    zamenjajPotezeSPredmetom(i, stare, ps) {
       const st = strani[i];
       if (!st) return 0;
       prekliciVlek();
       const odstranjene = stare.map((s) => [st.poteze.indexOf(s), s]).filter(([k]) => k >= 0).sort((a, b) => a[0] - b[0]);
       for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
-      st.predmeti.push(p);
-      zapisi({ stran: st, dodane: [], odstranjene, pDodani: [p], pOdstranjeni: [] });
+      st.predmeti.push(...ps);
+      zapisi({ stran: st, dodane: [], odstranjene, pDodani: [...ps], pOdstranjeni: [] });
       if (izbor?.i === i && izbor.poteze.some((s) => stare.includes(s))) pocistiIzbor();
       narisi();
       obSpremembi(st);

@@ -468,10 +468,11 @@
   "zv.parent.allow": "Dopusti pretraživanje rukopisa",
   "zv.parent.over15": "15 godina ili više: dopuštenje nije potrebno.",
   "zv.parent.saved": "Spremljeno.",
-  "zv.typeset.btn": "Ispiši ili kopiraj",
-  "zv.typeset.do": "Ispiši na stranicu",
+  "zv.typeset.btn": "Pretvori ili kopiraj",
+  "zv.typeset.do": "Pretvori u tiskano",
   "zv.typeset.save": "Spremi",
-  "zv.typeset.noTex": "Ovo ne znam ispisati. Ispravi zapis.",
-  "zv.typeset.done": "Rukopis je ispisan. Poništi ga vraća.",
-  "zv.search.src.tisk": "Ispisano"
+  "zv.typeset.noTex": "Ovo ne znam pretvoriti. Ispravi zapis.",
+  "zv.typeset.done": "Rukopis je pretvoren u tiskani oblik. Poništi ga vraća.",
+  "zv.search.src.tisk": "Pretvoreno",
+  "zv.typeset.changed": "Rukopis se u međuvremenu promijenio. Odaberi ga ponovno."
 }

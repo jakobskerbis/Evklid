@@ -468,10 +468,11 @@
   "zv.parent.allow": "Allow handwriting search",
   "zv.parent.over15": "15 or older: no permission needed.",
   "zv.parent.saved": "Saved.",
-  "zv.typeset.btn": "Typeset or copy",
-  "zv.typeset.do": "Typeset on page",
+  "zv.typeset.btn": "Convert or copy",
+  "zv.typeset.do": "Convert to print",
   "zv.typeset.save": "Save",
-  "zv.typeset.noTex": "I can't typeset this. Fix it first.",
-  "zv.typeset.done": "Handwriting typeset. Undo brings it back.",
-  "zv.search.src.tisk": "Typeset"
+  "zv.typeset.noTex": "I can't convert this. Fix it first.",
+  "zv.typeset.done": "Handwriting converted to print. Undo brings it back.",
+  "zv.search.src.tisk": "Converted",
+  "zv.typeset.changed": "The handwriting changed in the meantime. Select it again."
 }

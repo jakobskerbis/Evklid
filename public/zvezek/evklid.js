@@ -967,24 +967,35 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
 }
 
 // Natisnjen zapis (funkcija 31) v element: zapis (ne rezultat) v KaTeX, barva črnila iz CSS (--zv-tisk, zvezek.js).
-// Velikost p.v; zapis, ki bi segel čez desni rob strani, se pomanjša (vsaj na pol), da ostane na strani.
-// mere: [W, H] strani. Vrne { tex } ali null (zapisa ni mogoče izrisati: element pokaže »?« in vnos za bralnik).
+// Velikost p.v; zapis, ki bi segel čez rob svojega stolpca (delitev strani, robRacuna) ali strani, se pomanjša (do
+// tretjine), da ostane v njem; izmeri se znova, ko se naložijo pisave KaTeX. Navadno besedilo (besede brez računa)
+// ostane besedilo, ne produkt poševnih črk. mere: [W, H] strani. Vrne { tex } ali null (»?«, vnos ostane za bralnik).
 export const ROB_TISKA = 8;
-export async function izrisiTisk(el, p, { izrisiTex, mere: [STRAN_W] = FORMATI.a4 }) {
-  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, zaTex: true }).catch(() => null);
+export const besediloTiska = (vnos) => /^[\p{L}][\p{L}\s,.!?:'-]*$/u.test(String(vnos).trim()) && /\p{L}{4,}/u.test(vnos);
+export async function izrisiTisk(el, p, { izrisiTex, mere: [STRAN_W] = FORMATI.a4, predloga = "karo" }) {
   el.style.fontSize = `${p.v}px`;
-  if (!r?.tex) {
+  let tex = "";
+  if (besediloTiska(p.vnos)) tex = `\\text{${String(p.vnos).trim().replace(/\s+/g, " ")}}`;
+  else tex = (await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, zaTex: true }).catch(() => null))?.tex || "";
+  if (!tex) {
     el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
     el.dataset.ok = "0";
     return null;
   }
-  el.innerHTML = izrisiTex(r.tex);
+  el.innerHTML = izrisiTex(tex);
   el.dataset.ok = "1";
+  const x = p.x || 0;
+  const prostor = Math.min(STRAN_W - ROB_TISKA, x < robRacuna(x, predloga, STRAN_W) ? robRacuna(x, predloga, STRAN_W) + 12 : STRAN_W) - x;
   // širina brez povečave pogleda (offsetWidth ne upošteva transform: scale)
-  const prostor = STRAN_W - ROB_TISKA - (p.x || 0);
-  const w = el.isConnected ? el.offsetWidth : 0;
-  if (w > prostor && prostor > 0) el.style.fontSize = `${Math.max(p.v / 2, (p.v * prostor) / w).toFixed(2)}px`;
-  return { tex: r.tex };
+  const prilagodi = () => {
+    if (!el.isConnected) return;
+    el.style.fontSize = `${p.v}px`;
+    const w = el.offsetWidth;
+    if (w > prostor && prostor > 0) el.style.fontSize = `${Math.max(p.v / 3, (p.v * prostor) / w).toFixed(2)}px`;
+  };
+  prilagodi();
+  globalThis.document?.fonts?.ready?.then(prilagodi);
+  return { tex };
 }
 
 // --- pisava roke (j 2. 12. 2026: »vse naj bo kot napisano z roko v zvezek«; grafi in osi natančni, »le pisava ročna«) ---
