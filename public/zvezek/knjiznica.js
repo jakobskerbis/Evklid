@@ -5,11 +5,19 @@ import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
 import { PAPIRJI } from "./oblike.js";
+import { zvezekNaVrsti } from "../kartice-sklopi.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
 // datum in ura se lahko prelomita (ozek telefon), le dan in mesec ostaneta skupaj
 const datumUra = (s) => dateText(kdaj(s), currentLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/(\d\.?) (\p{L})/u, "$1\u00a0$2");
 const datum = (s) => dateText(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"), currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
+
+// »Zvezek: Algebra« → »Algebra« (predloga zv.card.set v jeziku vmesnika; kartica iz drugega jezika ostane cela)
+const imeSklopa = (sklop, t) => {
+  const [pred, po = ""] = t("zv.card.set").split("{name}");
+  return sklop.startsWith(pred) && sklop.endsWith(po) && sklop.length > pred.length + po.length ? sklop.slice(pred.length, sklop.length - po.length) : sklop;
+};
+const NAJVEC_SKLOPOV = 4; // na telefonu ostane prvi zvezek viden
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
 // napolni sproti).
@@ -48,13 +56,14 @@ export const izbiraPapirja = (predloga, { t, esc }) =>
   ).join("")}</fieldset>`;
 
 export async function prikaziKnjiznico(ctx) {
-  const { box, t, esc, icon, shramba, samoBranje, nazaj, odpri, napaka } = ctx;
+  const { box, t, esc, icon, shramba, samoBranje, nazaj, odpri, napaka, kartice, ponovi } = ctx;
   box.innerHTML = `<div class="zv-knjiznica">
     <div class="zv-knj-glava">
       <button type="button" class="ghost back" data-zv-nazaj>${icon("arrow-left")}<span>${esc(t("nav.me"))}</span></button>
       <h1 class="with-icon" tabindex="-1">${icon("notebook-pen")} <span>${esc(t("zv.title"))}</span></h1>
     </div>
     ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<div class="zv-knj-gumbi"><button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button></div><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
+    <section class="card zv-ponovi" aria-labelledby="zv-ponovi-h" hidden></section>
     <ul class="zv-seznam" aria-busy="true"></ul>
   </div>`;
   box.querySelector("[data-zv-nazaj]").addEventListener("click", nazaj);
@@ -92,6 +101,35 @@ export async function prikaziKnjiznico(ctx) {
       seznam.innerHTML = `<li class="zv-prazno muted">${esc(t("zv.err.load"))}</li>`;
       if (!e.mreza) napaka(e);
     }
+  };
+  // »Danes ponovi« (funkcija 11): sklopi kartic iz napak, ki so danes na vrsti; dotik začne ponavljanje sklopa.
+  // Brez povezave ali brez kartic na vrsti se nič ne prikaže.
+  const naloziPonavljanje = async () => {
+    const el = box.querySelector(".zv-ponovi");
+    if (!kartice || !ponovi || !el) return; // tudi na računalniku brez pisala: kartice se ponavljajo z miško
+    let sklopi;
+    try {
+      sklopi = zvezekNaVrsti((await kartice())?.cards, new Intl.Collator(currentLang()));
+    } catch {
+      return;
+    }
+    if (!el.isConnected || !sklopi.length) return;
+    const vseh = sklopi.reduce((v, s) => v + s.n, 0);
+    const prikazani = sklopi.slice(0, NAJVEC_SKLOPOV);
+    el.innerHTML = `<h2 id="zv-ponovi-h">${icon("layers")} <span>${esc(t("zv.review.title"))}</span></h2>
+      <p class="muted">${esc(t("zv.review.intro", { n: vseh }))}</p>
+      <div class="zv-ponovi-sklopi">${prikazani
+        .map((s, i) => {
+          const ime = imeSklopa(s.sklop, t);
+          return `<button type="button" class="zv-ponovi-sklop" data-zv-ponovi="${i}" aria-label="${esc(t("zv.review.set", { name: ime, n: s.n }))}"><span dir="auto">${esc(ime)}</span><b>${s.n}</b></button>`;
+        })
+        .join("")}${sklopi.length > NAJVEC_SKLOPOV ? `<button type="button" class="zv-ponovi-sklop" data-zv-ponovi-vse><span>${esc(t("zv.review.all"))}</span></button>` : ""}</div>`;
+    el.hidden = false;
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      ponovi(b.hasAttribute("data-zv-ponovi-vse") ? null : prikazani[Number(b.dataset.zvPonovi)].sklop);
+    });
   };
   const imeHtml = (naslov = "", predloga = null, rezultat = "vstavi") => `
     <label class="zv-polje"><span>${esc(t("zv.name"))}</span><input name="naslov" maxlength="80" required value="${esc(naslov)}" placeholder="${esc(t("zv.namePh"))}" autocomplete="off"></label>
@@ -136,6 +174,7 @@ export async function prikaziKnjiznico(ctx) {
       napaka(err);
     }
   });
+  naloziPonavljanje(); // ne čaka: seznam zvezkov je pomembnejši
   await nalozi();
 }
 

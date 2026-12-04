@@ -579,3 +579,18 @@ body.zv-epapir .zv-slicica[aria-current="page"][aria-haspopup]::after { backgrou
 [dir="rtl"] .zv-moznost .zv-ikona svg { transform: scaleX(-1); }
 body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 0.6; }
 .zv-kam b { overflow-wrap: anywhere; min-width: 0; }
+
+/* »Danes ponovi« v knjižnici (funkcija 11): sklopi kartic iz napak, ki so danes na vrsti */
+.zv-ponovi { margin: 0 0 16px; padding: 12px 14px; }
+.zv-ponovi[hidden] { display: none; }
+.zv-ponovi h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1.05rem; }
+.zv-ponovi p { margin: 0; }
+.zv-ponovi-sklopi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.zv-ponovi-sklop {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 0 6px 0 14px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+.zv-ponovi-sklop:not(:has(b)) { padding-inline-end: 14px; }
+.zv-ponovi-sklop:hover { border-color: var(--zv-evklid); }
+.zv-ponovi-sklop span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zv-ponovi-sklop b { min-width: 28px; padding: 3px 8px; border-radius: 999px; background: var(--zv-evklid); color: #fff; text-align: center; font-variant-numeric: tabular-nums; }

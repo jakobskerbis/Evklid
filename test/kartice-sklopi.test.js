@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cardSets, sessionCards, setKey, OWN, OTHER } from "../public/kartice-sklopi.js";
+import { cardSets, sessionCards, setKey, zvezekNaVrsti, OWN, OTHER } from "../public/kartice-sklopi.js";
 
 const cards = [
   { id: 1, topic: "Gostota", source: "tutor", is_due: true },
@@ -47,4 +47,24 @@ test("kartice: odgovor je na hrbtu kartice, ki se obrne, in je skrit do obrata (
   // med vajo je na zaslonu samo ena kartica: pregled (seznam, sklopi, obrazec) se ne izriše
   const practice = js.slice(js.indexOf("function renderPractice"), js.indexOf("function flip"));
   assert.doesNotMatch(practice, /fc-list|fc-set-grid|fc-add/);
+});
+
+test("zvezekNaVrsti: le kartice iz zvezka, ki so na vrsti, po sklopih (funkcija 11)", () => {
+  const k = [
+    { id: 1, source: "zvezek", topic: "Zvezek: Geometrija", is_due: true },
+    { id: 2, source: "zvezek", topic: "Zvezek: Algebra", is_due: true },
+    { id: 3, source: "zvezek", topic: "Zvezek: Algebra", is_due: true },
+    { id: 4, source: "zvezek", topic: "Zvezek: Algebra", is_due: false },
+    { id: 5, source: "zvezek", topic: "Zvezek: Analiza", is_due: true },
+    { id: 6, source: "tutor", topic: "Zvezek: Algebra", is_due: true },
+    { id: 7, source: "zvezek", topic: null, is_due: true },
+  ];
+  assert.deepEqual(zvezekNaVrsti(k), [
+    { sklop: "Zvezek: Algebra", n: 2 },
+    { sklop: "Zvezek: Analiza", n: 1 },
+    { sklop: "Zvezek: Geometrija", n: 1 },
+  ]);
+  assert.deepEqual(zvezekNaVrsti(null), []);
+  // sklop iz zvezka je navaden sklop pregleda Kartic (ključ = ime), zato ga showFlashcards({ sklop }) najde
+  assert.equal(setKey(k[0]), "Zvezek: Geometrija");
 });
