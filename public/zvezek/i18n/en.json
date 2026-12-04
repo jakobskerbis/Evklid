@@ -473,7 +473,7 @@
   "zv.sel.fill": "Fill shape or remove fill",
   "zv.sel.diagram": "Tidy diagram (straight shapes, arrows snapped to shapes)",
   "zv.sel.diagramDone": "Diagram tidied. Undo brings back your sketch.",
-  "zv.sel.diagramNone": "There are no shapes or arrows to tidy here. Draw boxes, circles and arrows, then select them with the lasso.",
+  "zv.sel.diagramNone": "Nothing to tidy here. Draw boxes, circles and arrows, then select them with the lasso.",
   "zv.sel.fillNone": "Only a closed straightened shape can be filled. Draw it and hold the pen at the end so it straightens.",
   "zv.search.parentOff": "Handwriting search is off. A parent can turn it on in the Account tab. Tabs and Evklid's notes can still be found.",
   "zv.parent.title": "Handwriting search in Notebook",

@@ -70,3 +70,40 @@ test("ideja 43: na karu se daljica pripne na presečišče, konica, narisana mal
   assert.deepEqual(odstrani, [1]);
   assert.deepEqual(nove[0].pts.slice(0, 2).map(([x, y]) => [x, y]), [[400, 360], [400, 540]]);
 });
+
+test("ideja 43 (pregled): številke, ulomkova črta, tla, majhni liki in kot ravnila ostanejo", () => {
+  const telo = skatla(300, 300, 500, 420);
+  const ena = pero(crta([[340, 330], [342, 370]], 2)); // »1« v telesu
+  const enaZunaj = pero(crta([[510, 330], [512, 370]], 2)); // »1« ob desnem robu
+  const ulomek = pero(crta([[330, 362], [380, 361]], 3)); // ulomkova črta v telesu (blizu središča)
+  const tla = pero(crta([[290, 424], [510, 424]])); // tla tik pod telesom
+  const nic = pero(crta([[560, 300], [571, 306], [571, 324], [560, 330], [549, 324], [549, 306], [559, 300]], 2)); // »0«
+  const { nove } = urediDiagram([telo, ena, enaZunaj, ulomek, tla, nic]);
+  assert.equal(nove[1], ena);
+  assert.equal(nove[2], enaZunaj);
+  assert.equal(nove[5], nic, "majhna ničla ni osmerokotnik");
+  const [u0, u1] = nove[3].pts;
+  assert.ok(Math.abs(u0[0] - 330) < 3 && Math.abs(u1[0] - 380) < 3, `ulomkova črta ostane ${u0} ${u1}`);
+  assert.ok(nove[4].pts.every(([, y]) => Math.abs(y - 424) < 2.5), "tla ne skočijo na rob telesa");
+  // že ravna črta (ravnilo) pod kotom 40° ohrani kot
+  const r = 150, k = (40 * Math.PI) / 180;
+  const ravnilo = { o: "pero", b: "modra", d: 0, r: 1, pts: [[100, 700, 0.5], [100 + r * Math.cos(k), 700 - r * Math.sin(k), 0.5]] };
+  assert.equal(urediDiagram([ravnilo]).nove[0], ravnilo);
+  // trenje: rep puščice ob spodnji ploskvi (ne na desnem robu)
+  const trenje = { o: "pero", b: "modra", d: 0, r: 1, pts: [[450, 410], [580, 410], [566, 402], [580, 410], [566, 418]].map(([x, y]) => [x, y, 0.5]) };
+  const t = urediDiagram([telo, trenje]).nove[1].pts;
+  assert.ok(Math.abs(t[0][0] - 450) < 1 && Math.abs(t[0][1] - 420) < 2, `rep na spodnji ploskvi ${t[0]}`);
+});
+
+test("ideja 43 (pregled): na karu poravnava le za cele kvadratke (liki ostanejo na črtah)", () => {
+  const a = { o: "pero", b: "modra", d: 0, r: 1, pts: [[300, 300], [400, 300], [400, 420], [300, 420], [300, 300]].map(([x, y]) => [x, y, 0.5]) };
+  const b = { o: "pero", b: "modra", d: 0, r: 1, pts: [[500, 300], [600, 300], [600, 440], [500, 440], [500, 300]].map(([x, y]) => [x, y, 0.5]) };
+  const r = urediDiagram([a, b], { karo: true });
+  assert.equal(r.spremenjenih, 0);
+  const c = { ...b, pts: b.pts.map(([x, y]) => [x, y + 20, 0.5]) }; // središči 360 in 390: 30 > prag, brez poravnave
+  assert.equal(urediDiagram([a, c], { karo: true }).spremenjenih, 0);
+  const d = { ...a, pts: a.pts.map(([x, y]) => [x + 200, y + 10, 0.5]) }; // središče 370, premik −10 ni cel kvadratek
+  assert.equal(urediDiagram([a, d], { karo: true }).spremenjenih, 0);
+  const e = { ...a, pts: a.pts.map(([x, y]) => [x + 200, y + 0, 0.5]) };
+  assert.equal(urediDiagram([a, e], { karo: true }).spremenjenih, 0, "že poravnana");
+});

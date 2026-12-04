@@ -4,13 +4,17 @@
 //     puščica), kot pri »Zadrži za ravno«; majhne poteze (črke, oznake F, mg) ostanejo, kot so;
 //  2. puščica, narisana v dveh potezah (daljica in konica »V« ob enem koncu), postane ena puščica;
 //  3. liki s skoraj enako višino ali navpičnico središča se poravnajo v vrsto ali stolpec;
-//  4. konci daljic in puščic se pripnejo na like: blizu središča lika na središče (prijemališče sile), blizu roba na
-//     rob (povezovalnik), nato se smer poravna na 0°, 45° ali 90°, ko je blizu.
+//  4. konci daljic in puščic se pripnejo na like: rep puščice blizu središča lika na središče (prijemališče sile), konec
+//     blizu roba (znotraj ali zunaj) na rob (povezovalnik); nova ravna črta se poravna na 0°, 45° ali 90°, ko je blizu,
+//     že ravna (ravnilo, zadrži za ravno) ohrani svoj kot. Črta ob robu lika (oba konca na rob istega lika: tla, ulomkova
+//     črta) ostane, kot je.
+// Majhne poteze (številke, črke, Δ, 0) ostanejo prostoročne in ne privlačijo puščic: lik mora biti vsaj 2 × 2 kara,
+// črta vsaj 2,5 kara dolga.
 // Čiste funkcije (preizkusi v test/zvezek-diagram.test.js); stran.js izborDiagram zapiše spremembo v zgodovino.
 import { okvir } from "./poteza.js";
 import { ravnaOblika, jePuscica, tockePuscice, douglasPeucker, pripniKot, pripniTocko, KARO } from "./oblike.js";
 
-export const DIAGRAM = Object.freeze({ najmanj: 36, poravnaj: 12, pripni: 18, sredina: 0.3 });
+export const DIAGRAM = Object.freeze({ najmanj: 36, lik: 2 * KARO, crta: 2.5 * KARO, poravnaj: 12, pripni: 18, sredina: 0.3 });
 
 const d2 = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
 const xy = (pts) => pts.map(([x, y]) => [x, y]);
@@ -81,14 +85,26 @@ export function konicaOb(A, B, glava) {
 export function urediDiagram(poteze, { karo = false } = {}) {
   const P = DIAGRAM;
   // 1. ravne oblike
+  const dovolj = (vrsta, pts) => {
+    if (vrsta === "lik") {
+      const b = okvir(pts);
+      return b.w >= P.lik && b.h >= P.lik;
+    }
+    return !!vrsta && d2(pts[0], pts[1]) >= P.crta;
+  };
   const el = poteze.map((s) => {
     if (s.o !== "pero" || !s.pts?.length) return { s, vrsta: null };
-    if (s.r) return { s, vrsta: vrstaRavne(s.pts), pts: xy(s.pts) };
+    if (s.r) {
+      const pts = xy(s.pts), vrsta = vrstaRavne(pts);
+      return dovolj(vrsta, pts) ? { s, vrsta, pts, ravna: true } : { s, vrsta: null, ravna: true };
+    }
     const b = okvir(s.pts);
-    if (Math.hypot(b.w, b.h) < P.najmanj || s.pts.length < 4) return { s, vrsta: null, majhna: true };
+    if (Math.hypot(b.w, b.h) < P.najmanj || s.pts.length < 4) return { s, vrsta: null };
     const o = ravnaOblika(xy(s.pts), { karo });
     if (!o) return { s, vrsta: null };
     const vrsta = o.vrsta === "puscica" ? "puscica" : o.vrsta === "daljica" ? "daljica" : "lik";
+    // majhna (številka 1, ničla, Δ): ostane prostoročna, a lahko postane konica puščice (korak 2)
+    if (!dovolj(vrsta, o.pts)) return { s, vrsta: null };
     return { s, vrsta, pts: o.pts, nova: true };
   });
   // 2. puščice iz dveh potez: daljica + majhna poteza »V« ob koncu
@@ -98,7 +114,7 @@ export function urediDiagram(poteze, { karo = false } = {}) {
     const [A, B] = e.pts;
     let naj = null;
     el.forEach((g, k) => {
-      if (g === e || odstrani.has(k) || g.vrsta || g.s.o !== "pero" || !g.s.pts) return;
+      if (g === e || odstrani.has(k) || g.vrsta || g.ravna || g.s.o !== "pero" || !g.s.pts) return;
       const gb = okvir(g.s.pts);
       if (Math.max(gb.w, gb.h) > 0.6 * d2(A, B)) return;
       const u = konicaOb(A, B, g.s.pts);
@@ -124,50 +140,59 @@ export function urediDiagram(poteze, { karo = false } = {}) {
       const skupina = [prvi, ...ostali.filter((e) => Math.abs(sredisce(e)[os] - sredisce(prvi)[os]) <= P.poravnaj)];
       for (const e of skupina.slice(1)) ostali.splice(ostali.indexOf(e), 1);
       if (skupina.length < 2) continue;
-      let cilj = skupina.reduce((v, e) => v + sredisce(e)[os], 0) / skupina.length;
-      if (karo) cilj = Math.round(cilj / (KARO / 2)) * (KARO / 2);
+      // na karu ostanejo liki na črtah: cilj je središče prvega, premik le za cele kvadratke
+      const cilj = karo ? sredisce(prvi)[os] : skupina.reduce((v, e) => v + sredisce(e)[os], 0) / skupina.length;
       for (const e of skupina) {
         const z = cilj - sredisce(e)[os];
         if (Math.abs(z) < 1e-6) continue;
+        if (karo && Math.abs(z / KARO - Math.round(z / KARO)) > 1e-6) continue;
         e.pts = e.pts.map((p) => (os ? [p[0], p[1] + z] : [p[0] + z, p[1]]));
         e.nova = true;
       }
     }
   }
   // 4. konci daljic in puščic na like
-  const pripni = (P0, drugi) => {
+  // { p, sredina, lik } ali null. sredina: le rep puščice (prijemališče sile), ne daljica (ulomkova črta v liku).
+  const pripni = (P0, drugi, { rep = false } = {}) => {
     let naj = null;
     for (const l of liki) {
       const b = okvir(l.pts);
       const c = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
       const notri = znotraj(P0, l.pts);
-      if (notri && d2(P0, c) <= P.sredina * Math.min(b.w, b.h)) return { p: c, sredina: true };
+      if (rep && notri && d2(P0, c) <= P.sredina * Math.min(b.w, b.h)) return { p: c, sredina: true, lik: l };
       const o = naObrisu(P0, l.pts);
-      if (!notri && o.r > P.pripni) continue;
-      // rob: presečišče premice od drugega konca proti P0 z obrisom, najbližje P0 (smer ostane)
-      let t = null;
-      for (let i = 0; i + 1 < l.pts.length; i++) {
-        const x = presek(drugi, P0, l.pts[i], l.pts[i + 1]);
-        if (x != null && x > 0 && (t == null || Math.abs(x - 1) < Math.abs(t - 1))) t = x;
+      if (o.r > P.pripni) continue; // konec daleč od roba (tudi znotraj lika): ostane
+      // zunaj: presečišče premice od drugega konca proti P0 z obrisom, najbližje P0 (smer ostane); znotraj ali brez
+      // presečišča: najbližja točka roba
+      let p = o.p;
+      if (!notri) {
+        let t = null;
+        for (let i = 0; i + 1 < l.pts.length; i++) {
+          const x = presek(drugi, P0, l.pts[i], l.pts[i + 1]);
+          if (x != null && x > 0 && (t == null || Math.abs(x - 1) < Math.abs(t - 1))) t = x;
+        }
+        if (t != null && Math.abs(t - 1) * d2(drugi, P0) <= P.pripni) p = [drugi[0] + (P0[0] - drugi[0]) * t, drugi[1] + (P0[1] - drugi[1]) * t];
       }
-      const p = t != null && Math.abs(t - 1) * d2(drugi, P0) <= Math.max(P.pripni, 0.5 * Math.min(b.w, b.h)) ? [drugi[0] + (P0[0] - drugi[0]) * t, drugi[1] + (P0[1] - drugi[1]) * t] : o.p;
       const r = d2(P0, p);
-      if (!naj || r < naj.r) naj = { p, r };
+      if (!naj || r < naj.r) naj = { p, r, lik: l };
     }
     return naj;
   };
   for (const e of el) {
     if (e.vrsta !== "daljica" && e.vrsta !== "puscica") continue;
     let A = e.pts[0], B = e.pts[1];
-    const krak = e.vrsta === "puscica" ? d2(e.pts[1], e.pts[2]) : 0;
-    const pa = pripni(A, B);
+    const puscica = e.vrsta === "puscica";
+    const krak = puscica ? d2(e.pts[1], e.pts[2]) : 0;
+    const pa = pripni(A, B, { rep: puscica });
+    const pb0 = pripni(B, A);
+    // črta ob robu ali čez lik (oba konca na rob istega lika): tla, stranica, ulomkova črta; ostane
+    if (pa && pb0 && !pa.sredina && pa.lik === pb0.lik) continue;
     if (pa) A = pa.p;
-    // smer na 0°, 45°, 90° (od pripetega začetka), nato konec na rob lika
-    if (!pa || pa.sredina) B = pripniKot(A, B);
+    // smer na 0°, 45°, 90° (od pripetega začetka) le pri novi ravni črti, nato konec na rob lika
+    if (!e.ravna && (!pa || pa.sredina)) B = pripniKot(A, B);
     const pb = pripni(B, A);
-    if (pb && !pb.sredina) B = pb.p;
-    else if (pb?.sredina && !pa) (B = pb.p), (A = pripniKot(B, A));
-    if (karo && !pa) A = pripniTocko(A);
+    if (pb) B = pb.p;
+    if (karo && !pa && !e.ravna) A = pripniTocko(A);
     if (d2(A, B) < 4) continue;
     const pts = e.vrsta === "puscica" ? tockePuscice(A, B, Math.min(krak, 0.45 * d2(A, B))) : [A, B];
     if (pts.some((p, k) => d2(p, e.pts[k]) > 1e-6)) (e.pts = pts), (e.nova = true);
