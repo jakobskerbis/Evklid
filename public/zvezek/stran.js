@@ -1300,6 +1300,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       strani.splice(i, 0, stran);
       narisi();
     },
+    // funkcija 9: stran z mesta i na mesto j (zgodovina kaže na predmet strani, zato ostane pravilna)
+    premakniStran(i, j) {
+      if (izbor) pocistiIzbor();
+      const [st] = strani.splice(i, 1);
+      strani.splice(j, 0, st);
+      omeji();
+      narisi();
+    },
     odstraniStran(i) {
       if (izbor) pocistiIzbor();
       const [st] = strani.splice(i, 1);

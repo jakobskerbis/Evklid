@@ -560,3 +560,11 @@ body.zv-epapir .zv-vzorec span { outline: 1px solid #000; }
 body.zv-epapir .zv-vzorec[aria-pressed="true"] span { outline: 3px solid #000; outline-offset: 3px; }
 /* temna tema: temne barve (črna, rjava, vijolična) ostanejo vidne na temni podlagi */
 .dark .zv-vzorec span { border: 1.5px solid color-mix(in srgb, var(--text) 75%, transparent); box-sizing: border-box; }
+
+/* možnosti strani (funkcija 9) */
+.zv-moznosti { display: grid; gap: 4px; }
+.zv-moznost { display: flex; align-items: center; gap: 10px; min-height: 44px; justify-content: flex-start; text-align: start; width: 100%; }
+.zv-moznost .zv-ikona { display: inline-flex; flex: none; }
+.zv-zrcalno { transform: scaleX(-1); }
+.zv-moznost:disabled { opacity: 0.45; }
+.zv-kam { max-height: 50vh; overflow-y: auto; }
