@@ -24,7 +24,7 @@ import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visina
 import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
-import { izrisiPovezavo, imePovezave, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
+import { izrisiPovezavo, imePovezave, MAX_W_POVEZAVE, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
 import { izrisiOznako, mestoOznake, sirinaZnacke, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
@@ -647,9 +647,32 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       // povezava (funkcija 24): dotik skoči na stran ali odpre lekcijo ob zvezku
       izrisiPovezavo(el, p, { t, esc, icon, strani });
       if (!za.tisk) {
-        gumbiNaPredmetu(el);
+        // radirka (tudi zadnji del pisala) in pisalo s peresom ali označevalcem gredo skozi na stran: pika ob znački
+        // ostane zapisana, radirka značko zbriše; povezavi sledijo laso, prst in miška
+        let skozi = false;
+        let dol = null; // mesto pritiska: vlek čez značko ni dotik
+        for (const d of ["pointerdown", "touchstart"])
+          el.addEventListener(
+            d,
+            (e) => {
+              if (!e.target.closest?.("button")) return;
+              if (d === "pointerdown") {
+                dol = [e.clientX, e.clientY];
+                const o = orodja?.nastavitve().orodje;
+                skozi = o === "radirka" || (e.buttons & 32) !== 0 || (e.pointerType === "pen" && o !== "laso");
+              }
+              if (skozi) return;
+              if ((e.type === "touchstart" || e.pointerType === "touch") && pogon.peroNedavno()) return e.preventDefault();
+              e.stopPropagation();
+            },
+            { passive: false },
+          );
         el.addEventListener("click", (e) => {
-          if (e.target.closest("[data-zv-povezava]")) sledi(p);
+          const b = e.target.closest("[data-zv-povezava]");
+          const vlek = e.detail > 0 && dol && Math.hypot(e.clientX - dol[0], e.clientY - dol[1]) > 12;
+          if (b && !(skozi && e.detail > 0) && !vlek) sledi(p);
+          skozi = false;
+          dol = null;
         });
       }
     } else if (p.vrsta === "naloga") {
@@ -1598,7 +1621,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
     for (const p of stran.predmeti || []) {
       if (p.vrsta === "oznaka") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + sirinaOznake(p.vnos), y1: p.y + p.v / 2 });
-      else if (p.vrsta === "povezava") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + sirinaBesedila(imePovezave(p, strani, { t })), y1: p.y + p.v / 2 });
+      else if (p.vrsta === "povezava") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), y1: p.y + p.v / 2 });
       else if (Number.isFinite(p.w) && Number.isFinite(p.h)) out.push({ x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.h });
       else if (Number.isFinite(p.v)) out.push({ x0: p.x, y0: p.y - p.v, x1: p.x + Math.max(60, String(p.vnos).length * p.v * 0.6), y1: p.y + p.v });
     }
@@ -1626,9 +1649,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     if (samoBranje || !iz) return;
     const stran = strani[iz.i];
     if (!stran) return;
-    pogon.pocistiIzbor();
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    // izbor ostane, dokler učenec ne izbere cilja (Zapri ga pusti za drugo dejanje)
     let izbran = null;
+    let cakam = 0;
     await okence(htmlPovezovanja(strani, iz.i, { esc, t, icon }), {
       t,
       esc,
@@ -1638,7 +1662,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       ob: (d) => {
         const vnos = d.querySelector("input[name=lq]");
         const zadetki = d.querySelector(".zv-pov-lekcije");
-        let st = 0, cakam = 0;
+        let st = 0;
         const isci = async () => {
           clearTimeout(cakam);
           const q = vnos.value.trim();
@@ -1666,13 +1690,18 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         });
       },
     });
+    clearTimeout(cakam);
     const i = strani.indexOf(stran);
     if (!izbran || i < 0) return;
+    if (pogon.izbor === iz) {
+      pogon.pocistiIzbor();
+      koren.querySelector('[data-orodje="laso"]')?.focus();
+    }
     const ob = [iz.okvir.x0, iz.okvir.y0, iz.okvir.x1, iz.okvir.y1].map((n) => Math.round(n * 10) / 10);
     if (stran.predmeti.some((p) => p.vrsta === "povezava" && p.cilj === izbran.cilj && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.link.already"));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const p = { vrsta: "povezava", id: noviId(), vnos: izbran.ime.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, MAX_VNOS) || "→", c: comma ? 1 : 0, cilj: izbran.cilj };
-    const mesto = mestoOznake(iz.okvir, { w: sirinaBesedila(imePovezave(p, strani, { t })), ovire: ovireNaStrani(stran) });
+    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran) });
     pogon.dodajPredmet(i, { ...p, ...mesto });
     D.toast(t("zv.link.done"));
   }
@@ -1681,11 +1710,15 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     if (v === "stran") {
       const i = strani.findIndex((st) => String(st.id) === idCilja(p.cilj));
       if (i < 0) return D.toast(t("zv.link.goneToast"));
-      return pogon.pojdiNaStran(i);
+      const sTipkovnico = !document.activeElement || document.activeElement === document.body || document.activeElement.closest?.("[data-zv-povezava]");
+      pogon.pojdiNaStran(i);
+      // tipkovnica: fokus na sličico ciljne strani (značka z izvorne strani lahko izgine iz pogleda)
+      if (sTipkovnico) koren.querySelector(`.zv-slicica[data-i="${i}"]`)?.focus({ preventScroll: true });
+      return;
     }
     if (v === "lekcija") {
       preklopiLekcijo(true);
-      lekcija?.odpri(idCilja(p.cilj));
+      lekcija?.odpri(idCilja(p.cilj)).then((r) => r === "ni" && D.toast(t("zv.link.lessonGone")));
     }
   }
   // Fokus ostane v okencu izbora (po barvi ali lepljenju se okence postavi znova).

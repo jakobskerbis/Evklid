@@ -709,14 +709,14 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
    zvezka in iskanjem lekcij */
 .zv-predmet[data-vrsta="povezava"] { display: inline-flex; z-index: 1; } /* nad plastjo svežih potez, da dotik doseže gumb */
 .zv-povezava {
-  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 100%; max-width: 320px; margin: 0; padding: 0 8px;
+  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 100%; max-width: 220px; margin: 0; padding: 0 8px;
   border: 1.5px solid var(--zv-oznaka); border-radius: 999px; background: color-mix(in srgb, var(--zv-oznaka) 12%, #fff);
   color: var(--zv-oznaka); font: 700 12px/1 system-ui, sans-serif; white-space: nowrap; cursor: pointer; pointer-events: auto;
   text-decoration: underline; text-underline-offset: 2px;
 }
 .zv-povezava, .zv-povezava:hover { position: relative; min-height: 0; min-width: 0; border-color: var(--zv-oznaka); }
-/* večja površina za dotik (značka je visoka le 20 točk strani) */
-.zv-povezava::before { content: ""; position: absolute; inset: -8px -4px; }
+/* večja površina za dotik (značka je visoka le 20 točk strani; pisalo gre skozi, glej zvezek.js) */
+.zv-povezava::before { content: ""; position: absolute; inset: -12px -6px; }
 .zv-povezava span { overflow: hidden; text-overflow: ellipsis; }
 .zv-povezava svg.i { width: 12px; height: 12px; flex: none; }
 .zv-povezava:focus-visible { outline: 2px solid var(--zv-oznaka); outline-offset: 2px; }

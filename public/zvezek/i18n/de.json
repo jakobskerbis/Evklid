@@ -365,6 +365,7 @@
   "zv.link.done": "Verknüpft. Tippe auf den Link, um dorthin zu gelangen.",
   "zv.link.already": "Diese Notiz ist bereits mit diesem Ziel verknüpft.",
   "zv.link.label": "Link: {ime}",
+  "zv.link.lessonGone": "Diese Lektion gibt es in Evklid nicht mehr.",
   "zv.search.src.povezava": "Link",
   "zv.similar.answer": "Antwort:",
   "zv.similar.steps": "Lösungsweg:",

@@ -82,10 +82,11 @@ test("povezava: okence našteje druge strani (brez tekoče in brez strani brez i
   assert.match(z, /Ulomki &#60;i&#62;/);
 });
 
-test("povezava: gre z izborom kot oznaka, iskanje najde njeno ime", () => {
+test("povezava: gre z izborom kot oznaka, iskanje najde ime lekcije", () => {
   const p = povezava("s:9");
   assert.equal(vIzboru(p, { x0: 58, y0: 130, x1: 302, y1: 204 }), true);
   const q = premakniOznako(p, { x0: 60, y0: 134, x1: 300, y1: 200 }, { x0: 60, y0: 334, x1: 300, y1: 400 });
   assert.deepEqual([q.x, q.y, q.ob, q.cilj], [60, 320, [60, 334, 300, 400], "s:9"]);
   assert.deepEqual(besedilaStrani({ predmeti: [povezava("l:SS-MAT1/ulomki", "Seštevanje ulomkov")] }), [{ vir: "povezava", besedilo: "Seštevanje ulomkov" }]);
+  assert.deepEqual(besedilaStrani({ predmeti: [povezava("s:9", "2. stran")] }), [], "ime strani se spreminja: ne išče se");
 });

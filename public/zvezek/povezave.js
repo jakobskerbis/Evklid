@@ -7,6 +7,7 @@ import { cistJezicek } from "./kazalo.js";
 import { CILJ_POVEZAVE as CILJ } from "./evklid.js";
 
 export const BARVA_POVEZAVE = "#1565C0";
+export const MAX_W_POVEZAVE = 220; // najširša značka (točke strani, zvezek.css .zv-povezava max-width); daljše ime se skrajša
 export const jeCilj = (c) => typeof c === "string" && CILJ.test(c);
 export const vrstaCilja = (c) => (jeCilj(c) ? (c[0] === "s" ? "stran" : "lekcija") : null);
 export const idCilja = (c) => c.slice(2);
@@ -25,6 +26,7 @@ export function izrisiPovezavo(el, p, { t, esc, icon, strani }) {
   el.style.setProperty("--zv-oznaka", BARVA_POVEZAVE);
   el.style.height = `${p.v}px`;
   el.removeAttribute("role");
+  el.removeAttribute("aria-label"); // ime nosi gumb (ime ob nastanku bi zastarelo)
   const ime = imePovezave(p, strani, { t });
   el.innerHTML = `<button type="button" class="zv-povezava" data-zv-povezava data-cilj="${esc(p.cilj)}" data-vnos="${esc(p.vnos)}" aria-label="${esc(t("zv.link.label", { ime }))}">${icon(vrstaCilja(p.cilj) === "lekcija" ? "book-open" : "file-text")}<span>${esc(ime)}</span></button>`;
 }

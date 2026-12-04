@@ -822,6 +822,35 @@ test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka
       const pov = shranjeno.strani[0].vsebina.predmeti.filter((x) => x.vrsta === "povezava");
       assert.deepEqual(pov.map((x) => x.cilj), [`s:${shranjeno.strani[1].id}`, "l:MAT-OS-8/pitagorov-izrek"]);
       assert.ok(pov.every((x) => Array.isArray(x.ob)), JSON.stringify(pov));
+      // pisalo s peresom in radirka gresta skozi značko na stran: pika ostane, radirka značko zbriše (Razveljavi jo vrne)
+      const tapni = (sel, tip, n = 0) =>
+        p.evaluate(({ sel, tip, n }) => {
+          const r = document.querySelectorAll(sel)[n].getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          const el = document.elementFromPoint(x, y);
+          const o = { bubbles: true, cancelable: true, pointerId: 9, pointerType: tip, isPrimary: true, clientX: x, clientY: y, pressure: 0.5, buttons: 1 };
+          el.dispatchEvent(new PointerEvent("pointerdown", o));
+          el.dispatchEvent(new PointerEvent("pointermove", { ...o, clientX: x + 1 }));
+          el.dispatchEvent(new PointerEvent("pointerup", { ...o, clientX: x + 1, buttons: 0, pressure: 0 }));
+          el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1, clientX: x, clientY: y }));
+          return el.closest("[data-zv-povezava]") != null;
+        }, { sel, tip, n });
+      await p.locator('[data-orodje="pero"]').click();
+      const potez = () => p.evaluate(() => Number(document.querySelector(".zv-urejevalnik").dataset.poteze));
+      const prejPotez = await potez();
+      assert.equal(await tapni('.zv-predmet[data-vrsta="povezava"] button', "pen"), true, "dotik zadene značko");
+      await p.waitForFunction((n) => Number(document.querySelector(".zv-urejevalnik").dataset.poteze) > n, prejPotez, { timeout: 5000 });
+      assert.equal(await tekoca(), 0, "pero ne sledi povezavi");
+      assert.equal(await p.locator(".zv-lekcija").count(), 0);
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction((n) => Number(document.querySelector(".zv-urejevalnik").dataset.poteze) === n, prejPotez, { timeout: 5000 });
+      await p.locator('[data-orodje="radirka"]').click();
+      await tapni('.zv-predmet[data-vrsta="povezava"] button', "mouse", 1);
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="povezava"]').length === 1, null, { timeout: 5000 });
+      assert.equal(await p.locator(".zv-lekcija").count(), 0, "radirka ne sledi povezavi");
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="povezava"]').length === 2, null, { timeout: 5000 });
+      await p.locator('[data-orodje="laso"]').click();
       // dotik povezave na stran skoči na 2. stran (tudi z orodjem laso)
       await znacke.first().locator("button").click();
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
@@ -830,7 +859,7 @@ test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0", null, { timeout: 10000 });
       await znacke.nth(1).locator("button").click();
       await p.locator(".zv-lekcija .zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor({ timeout: 15000 });
-      // ime povezave na stran sledi jezičku strani; izbrisana stran: »Strani ni več«
+      // ime povezave na stran sledi jezičku strani
       await p.locator('.zv-slicica[data-i="1"]').click();
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
       await p.locator("[data-zv-kazalo]").click();
@@ -838,13 +867,23 @@ test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka
       await p.locator('.zv-okence-kazalo button[value="ok"]').click();
       await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
       await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="povezava"] span')?.textContent === "2. stran · Uvod", null, { timeout: 10000 });
-      // iskanje najde povezavo na lekcijo po imenu
+      // iskanje najde povezavo na lekcijo po imenu (povezave na stran ne, njeno ime se spreminja)
       await p.locator("[data-zv-kazalo]").click();
       await p.locator(".zv-okence-kazalo input[name=q]").fill("pitagorov");
       await p.locator(".zv-okence-kazalo .zv-zadetek").waitFor({ timeout: 10000 });
       assert.match(await p.locator(".zv-okence-kazalo .zv-zadetek").first().textContent(), /Povezava/);
       await p.locator('.zv-okence-kazalo button[value="ok"]').click();
       await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      // izbrisana stran (v košu): značka pove »Strani ni več«, dotik to pove in ne skoči
+      await p.locator('.zv-slicica[data-i="1"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
+      await p.locator("[data-zv-brisi-stran]").click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 1, null, { timeout: 10000 });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="povezava"] span')?.textContent === "Strani ni več", null, { timeout: 10000 });
+      await znacke.first().locator("button").click();
+      await p.locator("#toast", { hasText: "Te strani ni več" }).waitFor({ timeout: 10000 });
+      assert.equal(await tekoca(), 0);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
