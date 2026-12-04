@@ -8,7 +8,8 @@
 # Meritve ne pišejo v bazo; EVKLID_DB vseeno kaže na začasno datoteko izven repozitorija.
 # Mesečna meja (j, 3. 12. 2026; pravilo j: plačane meritve največ 60 $ na mesec): posel »knjiga« pred meritvijo prebere
 # mesečno vsoto in rezervira mejo tega zagona; če bi mesec presegel mejo, se meritev ne začne. Posel »poravnava« po
-# meritvi vpiše strošek iz dnevnika. Knjiga je zadeva »Plačane meritve: mesečna poraba«; pravila in meja so v
+# uspešni meritvi vpiše strošek iz dnevnika; če meritev ne uspe ali izida ne sporoči, šteje cela meja zagona, in samo
+# z dokazom, da se plačani korak ni začel, nič. Knjiga je zadeva »Plačane meritve: mesečna poraba«; pravila in meja so v
 # scripts/meritve-knjiga.mjs (vedno iz zadnjega main, ne iz vnosa sha). Posla knjige nimata skrivnosti in ne poganjata
 # kode meritve; posel meritve ostane samo za branje.
 name: Meritev
@@ -74,17 +75,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
-      placano: ${{ steps.placano.outputs.zacetek }}
+      # »da«: plačani korak se je začel. »ne«: posel je stekel v poskusu knjige, a do plačanega koraka ni prišel (dokaz,
+      # da ni bilo plačano nič). Prazno: posel izida ni sporočil (izgubljen izvajalnik, ustavljen spodaj v prvem koraku);
+      # poravnava takrat šteje celo mejo zagona.
+      placano: ${{ steps.placano.outputs.placano || steps.poskus.outputs.placano }}
     steps:
       # »Re-run failed jobs« ponovi samo posel meritve, posla »knjiga« ne: meritev bi tekla brez preverjene mesečne meje
       # in brez rezervacije. Zato teče samo v poskusu, v katerem je tekla tudi knjiga (»Re-run all jobs« ali nov zagon).
+      # »ne« zapiše šele po tem preverjanju: v drugem poskusu ne pove ničesar o tem, kaj je plačal poskus knjige.
       - name: Isti poskus kot knjiga
+        id: poskus
         env:
           POSKUS_KNJIGE: ${{ needs.knjiga.outputs.poskus }}
         run: |
           if [[ "$POSKUS_KNJIGE" != "$GITHUB_RUN_ATTEMPT" ]]; then
             echo "::error::Mesečna meja za ta poskus ni bila preverjena (ponovljen je bil samo posel meritve). Uporabi »Re-run all jobs« ali nov zagon."; exit 1
           fi
+          echo "placano=ne" >> "$GITHUB_OUTPUT"
       - name: Preveri vnose
         id: vnosi
         env:
@@ -152,10 +159,10 @@ jobs:
       # Brez SymPy bi preverjanje s kodo teklo drugače in vseeno stalo: raje ustavi, preden kaj plačamo.
       - name: SymPy nameščen
         run: PYTHONPATH=.pylib python3 -c "import sympy; print('SymPy', sympy.__version__)"
-      # Od tu naprej je zagon lahko plačan: brez tega znaka posel »poravnava« rezervacijo sprosti (nič ni bilo poklicano).
+      # Od tu naprej je zagon lahko plačan: znak »da« prepiše »ne« iz prvega koraka (izhod posla zgoraj).
       - name: Plačani korak se začenja
         id: placano
-        run: echo "zacetek=1" >> "$GITHUB_OUTPUT"
+        run: echo "placano=da" >> "$GITHUB_OUTPUT"
       - name: Meritev
         env:
           SKRIPTA: ${{ inputs.skripta }}
@@ -171,8 +178,10 @@ jobs:
           # $ARGS namenoma brez narekovajev (več argumentov); znaki so preverjeni zgoraj (brez * ? [ $ ` / ;).
           # timeout 80 min < 90 min posla: korak se konča sam, zato spodnji pregled in povzetek tečeta vedno;
           # skripte sproti zapisujejo data/meri-*.json, zato prekinjen zagon pusti plačane izide.
-          timeout 80m node --disable-warning=ExperimentalWarning "$SKRIPTA" --max-usd "$MAX" $ARGS 2>&1 | tee meri.log
-          STATUS=$?
+          # »|| STATUS=$?«: lupina koraka teče z -e in bi se ob napaki meritve (tudi ob izteku 80 min) končala že v tej
+          # vrstici, pred pregledom ključev; nepregledan dnevnik bi šel v artefakt.
+          STATUS=0
+          timeout 80m node --disable-warning=ExperimentalWarning "$SKRIPTA" --max-usd "$MAX" $ARGS 2>&1 | tee meri.log || STATUS=$?
           # Ključ nikoli v artefakt ali povzetek.
           if [[ -n "$ANTHROPIC_API_KEY" ]] && grep -qF "$ANTHROPIC_API_KEY" meri.log data/meri-*.json 2>/dev/null; then
             rm -f meri.log data/meri-*.json
@@ -196,7 +205,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-  # Teče tudi ob napaki ali preklicu meritve. Če ne steče (npr. izpad GitHuba), ostane v knjigi šteta cela meja zagona.
+  # Teče tudi ob napaki ali preklicu meritve. Če ne steče ali pade (npr. izpad GitHuba), ostane v knjigi šteta cela meja
+  # zagona; »Re-run failed jobs« jo potem poravna (ključ je poskus knjige, že vpisan zagon se ne šteje še enkrat).
   poravnava:
     needs: [knjiga, meritev]
     if: always() && needs.knjiga.result == 'success'
@@ -214,10 +224,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      # Dnevnik meritve iz artefakta »meritev«. Če ga ni (meritev se ni začela ali je bil dnevnik zaradi ključa v izhodu
-      # izbrisan), korak pade in skripta šteje po pravilih brez dnevnika.
+      # Dnevnik meritve iz artefakta »meritev«. Če ga ni (dnevnik je bil zaradi ključa v izhodu izbrisan ali ga posel
+      # ni naložil), korak pade in skripta šteje po pravilih brez dnevnika. Po »Re-run all jobs« ima zagon lahko še
+      # artefakt prejšnjega poskusa: znesek iz dnevnika velja samo po uspešni meritvi (ta je svoj dnevnik naložila),
+      # sicer šteje najmanj cela meja zagona.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.meritev.outputs.placano == '1'
+        if: needs.meritev.outputs.placano == 'da'
         continue-on-error: true
         with:
           name: meritev
@@ -227,6 +239,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAX_USD: ${{ inputs.max_usd }}
           SKRIPTA: ${{ inputs.skripta }}
+          POSKUS: ${{ needs.knjiga.outputs.poskus }}
           PLACANO: ${{ needs.meritev.outputs.placano }}
           IZID: ${{ needs.meritev.result }}
           DNEVNIK: meritev/meri.log

@@ -24,6 +24,7 @@ import {
   naMesec,
   rezerviraj,
   poravnaj,
+  jeVpisan,
   strosekIzDnevnika,
   preberi,
   besedilo,
@@ -86,8 +87,13 @@ test("strošek iz dnevnika: oblike, kot jih izpišejo scripts/meri-*.mjs; velja 
     "",
   ])
     assert.equal(strosekIzDnevnika(brez), null, brez);
-  // Znana omejitev, na varni strani: ocena »najslabše skupaj« pred zagonom šteje kot strošek, če je večja od dejanskega.
-  assert.equal(strosekIzDnevnika("3 kompleti; najslabši klic 0.0400 $, najslabše skupaj 0.9000 $\nSkupaj 0.3100 $ (meja 2 $). Izid: x"), 0.9);
+  // Ocena pred zagonom ni poraba (meri-k10-priprava, zagon 45792712703: ocena 1,28 $ pri meji 2 $, plačano 0,0997 $).
+  const k10 = "10 kompletov; razlage 2 na komplet (claude-sonnet-5-5), najslabši klic 0.0640 $, najslabše skupaj 1.280 $; meja 2 $.";
+  assert.equal(strosekIzDnevnika(`${k10}\nSkupaj 0.0997 $ (meja 2 $). Izid: data/meri-k10-evklid.json`), 0.0997);
+  // Samo ocena (skripta je padla pred prvim klicem ali med njim): ni zneska, zato šteje cela meja zagona.
+  for (const ocena of [k10, "Najslabši strošek 1.5 $", "najslabše\tskupaj 1.280 $", "NAJSLABŠE  SKUPAJ 1.280 $"]) assert.equal(strosekIzDnevnika(ocena), null, ocena);
+  // Beseda »najslabši« drugje v vrstici dejanske vsote ne skrije.
+  assert.equal(strosekIzDnevnika("Rezerva 0.412 $ (najslabši primer); skupaj 0.300 $"), 0.3);
 });
 
 test("rezervacija: šteje cela meja zagona; zagon, ki bi mesec presegel, se zavrne; točno do meje gre", () => {
@@ -117,13 +123,17 @@ test("december 2026: knjiga začne pri porabi pred uvedbo (67,71 $, 125 zagonov)
   assert.deepEqual([prazno("2027-01").usd, prazno("2027-01").zagonov], [0, 0]);
 });
 
-test("poravnava: rezervacijo zamenja strošek; nezačet plačani korak jo samo sprosti; brez rezervacije gre v tekoči mesec", () => {
+test("poravnava: rezervacijo zamenja strošek; nezačet plačani korak jo sprosti in pusti vrstico z 0 $; brez rezervacije gre v tekoči mesec", () => {
   const r = rezerviraj(prazno("2027-01"), { mesec: "2027-01", zagon: "7.1", max: 2 }).stanje;
   const p = poravnaj(r, { mesec: "2027-01", zagon: "7.1", steje: true, usd: 0.6221, vir: "dnevnik", skripta: "meri-zlati-nabor.mjs", cas: "2027-01-05 10:00" });
   assert.deepEqual([p.usd, p.zagonov, p.rezervacije, poraba(p)], [0.6221, 1, {}, 0.6221]);
   assert.deepEqual(p.zadnji, [{ zagon: "7.1", usd: 0.6221, vir: "dnevnik", skripta: "meri-zlati-nabor.mjs", cas: "2027-01-05 10:00" }]);
-  const n = poravnaj(r, { mesec: "2027-01", zagon: "7.1", steje: false });
-  assert.deepEqual([n.usd, n.zagonov, n.rezervacije, n.zadnji], [0, 0, {}, []]);
+  // Plačani korak se ni začel: nič ne šteje (tudi če bi klicatelj podal znesek), vrstica v tabeli pove zakaj.
+  const n = poravnaj(r, { mesec: "2027-01", zagon: "7.1", steje: false, usd: 1.5, vir: "dnevnik", skripta: "meri-skener.mjs", cas: "2027-01-05 10:00" });
+  assert.deepEqual([n.usd, n.zagonov, n.rezervacije, n.zadnji], [0, 0, {}, [{ zagon: "7.1", usd: 0, vir: "nic", skripta: "meri-skener.mjs", cas: "2027-01-05 10:00" }]]);
+  // Že vpisan zagon: brez rezervacije in z vrstico v tabeli (poravnan ali sproščen). Zagon z rezervacijo še ni vpisan.
+  assert.deepEqual([jeVpisan(r, "7.1"), jeVpisan(p, "7.1"), jeVpisan(n, "7.1"), jeVpisan(p, "8.1"), jeVpisan(prazno("2027-01"), "7.1")], [false, true, true, false, false]);
+  assert.equal(jeVpisan({ ...p, rezervacije: { "7.1": 2 } }, "7.1"), false);
   // Zagon čez polnoč zadnjega dne: rezervacija je v starem mesecu, strošek ostane tam.
   const cez = poravnaj(r, { mesec: "2027-02", zagon: "7.1", steje: true, usd: 1, vir: "dnevnik" });
   assert.deepEqual([cez.mesec, cez.usd], ["2027-01", 1]);
@@ -160,11 +170,45 @@ test("besedilo zadeve: človeku vsota in meja, skripti stanje; neveljaven zapis 
   // Pod mejo ni opozorila; rezervacija je vidna.
   const pod = besedilo(rezerviraj(prazno("2027-01"), { mesec: "2027-01", zagon: "1.1", max: 2 }).stanje);
   assert.doesNotMatch(pod, /Meja je dosežena/);
-  assert.match(pod, /\*\*januar 2027: 2,00 \$ od 60,00 \$\*\* \(0 zagonov; od tega rezervirano za zagone v teku ali brez izida 2,00 \$\)\./);
-  assert.match(besedilo({ ...prazno("2027-02"), prej: [{ mesec: "2027-01", usd: 12.3, zagonov: 20 }] }), /Prejšnji meseci: januar 2027 12,30 \$\./);
+  assert.match(pod, /\*\*januar 2027: 2,00 \$ od 60,00 \$\*\* \(0 zagonov; všteta je rezervacija 2,00 \$ za zagone, ki še tečejo ali niso sporočili izida\)\./);
+  const sPrej = besedilo({ ...prazno("2027-02"), prej: [{ mesec: "2027-01", usd: 12.3, zagonov: 20 }] });
+  assert.match(sPrej, /Prejšnji meseci: januar 2027 12,30 \$\./);
+  // »Meja je dosežena« pove, da ne gre niti zagon za 1 cent: pri 59,99 $ še gre, pri 59,995 $ ne več.
+  assert.doesNotMatch(besedilo({ ...prazno("2027-01"), usd: 59.99 }), /Meja je dosežena/);
+  assert.match(besedilo({ ...prazno("2027-01"), usd: 59.995 }), /Meja je dosežena/);
+  // Tabela pove, kako je bil zagon štet: tudi neuspel (cela meja) in nezačet (0 $).
+  let vsi = prazno("2027-01");
+  for (const [i, vir] of ["dnevnik", "meja", "prekinjen", "napaka"].entries()) vsi = poravnaj(vsi, { mesec: "2027-01", zagon: `${i}.1`, steje: true, usd: 2, vir });
+  vsi = poravnaj(vsi, { mesec: "2027-01", zagon: "9.1", steje: false });
+  const tabela = besedilo(vsi);
+  for (const kako of ["0,00 \\$ \\| plačani del se ni začel", "2,00 \\$ \\| cela meja zagona \\(zagon ni uspel\\)", "2,00 \\$ \\| cela meja zagona \\(zagon prekinjen\\)", "2,00 \\$ \\| cela meja zagona \\(zneska v dnevniku ni\\)", "2,00 \\$ \\| iz dnevnika"]) assert.match(tabela, new RegExp(`\\| ${kako}, \\[zagon\\]`), kako);
+  assert.match(tabela, /\*\*januar 2027: 8,00 \$ od 60,00 \$\*\* \(4 zagonov\)\./);
+  assert.deepEqual(preberi(tabela), vsi);
+  // Pravila so zapisana v zadevi sami: kaj šteje, kaj ne in v kateri mesec.
+  assert.match(tabela, /Kako šteje: .*»skupaj«, »strošek« ali »porabljeno« \(ocena »najslabše …« pred zagonom ne šteje\)\. Če zneska ni ali zagon ni uspel \(napaka, prekinitev\), šteje cela meja zagona\. Če se plačani del ni začel, zagon ne šteje\. Zagon šteje v mesec, v katerem se je začel /);
   // Neveljavno: brez zapisa, pokvarjen JSON, napačne vrste. Nikoli tiho »0 porabljeno«.
-  for (const slabo of ["", "besedilo brez zapisa", "<!-- knjiga-meritev {pokvarjeno -->", t.replace('"usd":68.332', '"usd":"68"').replace(/"usd":\d+\.\d+,"zagonov"/, '"usd":"x","zagonov"'), t.replace('"mesec":"2026-12"', '"mesec":"2026-13"'), t.replace('"rezervacije":{}', '"rezervacije":[]'), t.replace('"zagonov":126', '"zagonov":-1')])
-    assert.equal(preberi(slabo), null, slabo.slice(-120));
+  const slabi = [
+    "",
+    "besedilo brez zapisa",
+    "<!-- knjiga-meritev {pokvarjeno -->",
+    t.replace('"usd":68.332', '"usd":"68"').replace(/"usd":\d+\.\d+,"zagonov"/, '"usd":"x","zagonov"'),
+    t.replace('"mesec":"2026-12"', '"mesec":"2026-13"'),
+    t.replace('"rezervacije":{}', '"rezervacije":[]'),
+    t.replace('"zagonov":126', '"zagonov":-1'),
+    // Negativna vsota bi mejo tiho odmaknila; rezervacija kot besedilo bi se pri seštevanju zlepila (»02«).
+    t.replace('"usd":68.332', '"usd":-100'),
+    t.replace('"rezervacije":{}', '"rezervacije":{"1.1":"2"}'),
+    t.replace('"rezervacije":{}', '"rezervacije":{"1.1":-2}'),
+    t.replace('"usd":0.622', '"usd":"0.622"'),
+    t.replace('"usd":0.622', '"usd":-1'),
+    t.replace('"zadnji":[{', '"zadnji":[null,{'),
+    sPrej.replace('"usd":12.3', '"usd":-1'),
+    sPrej.replace('"mesec":"2027-01"', '"mesec":"januar"'),
+  ];
+  // Vsaka zamenjava je res spremenila besedilo (sicer test ne bi preveril ničesar).
+  assert.equal(new Set(slabi).size, slabi.length);
+  for (const slabo of slabi) assert.equal(preberi(slabo), null, slabo.slice(-120));
+  assert.notEqual(preberi(sPrej), null);
   assert.equal(preberi(null), null);
 });
 
@@ -214,7 +258,7 @@ test("ukaza: prvi zagon meseca ustvari zadevo z oznako in rezervira; poravnava v
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "knjiga-"));
   const povzetek = path.join(dir, "povzetek.md");
-  const env = okolje({ PLACANO: "1", IZID: "success", DNEVNIK: "meritev/meri.log", GITHUB_STEP_SUMMARY: povzetek });
+  const env = okolje({ POSKUS: "1", PLACANO: "da", IZID: "success", DNEVNIK: "meritev/meri.log", GITHUB_STEP_SUMMARY: povzetek });
   assert.equal(await ukazPoravnaj({ api: g.api, env, zdaj: JAN, log: (v) => izpis.push(v), beri: (f) => (f === "meritev/meri.log" ? "a: ok; skupaj 0.622 $\n" : null) }), 0);
   const s = preberi(g.zadeve[0].body);
   assert.deepEqual([s.usd, s.zagonov, s.rezervacije], [0.622, 1, {}]);
@@ -239,6 +283,13 @@ test("ukaz rezerviraj: december 2026 ustvari knjigo z začetno porabo in zagon z
   assert.match(izpis2[0], /januar 2027: 58,70 \$ od 60,00 \$\. Meritev se ne začne\. Ta zagon bi rezerviral 2,00 \$, na voljo je še 1,30 \$: zmanjšaj max_usd/);
   assert.equal(await ukazRezerviraj({ api: blizu.api, env: okolje({ MAX_USD: "1.3" }), zdaj: JAN, log: () => {} }), 0);
   assert.equal(poraba(preberi(blizu.zadeve[0].body)), 60);
+  // »Na voljo je še« je zaokroženo navzdol: pri 58,704 $ gre zagon z 1,29 $, z 1,30 $ pa ne več.
+  const navzdol = lazniApi({ zadeve: [{ number: 7, title: NASLOV, labels: [OZNAKA], body: besedilo({ ...prazno("2027-01"), usd: 58.704 }) }] });
+  const izpis3 = [];
+  assert.equal(await ukazRezerviraj({ api: navzdol.api, env: okolje(), zdaj: JAN, log: (v) => izpis3.push(v) }), 1);
+  assert.match(izpis3[0], /na voljo je še 1,29 \$: zmanjšaj max_usd/);
+  assert.equal(await ukazRezerviraj({ api: navzdol.api, env: okolje({ MAX_USD: "1.30" }), zdaj: JAN, log: () => {} }), 1);
+  assert.equal(await ukazRezerviraj({ api: navzdol.api, env: okolje({ MAX_USD: "1.29" }), zdaj: JAN, log: () => {} }), 0);
   // Neveljaven max_usd: brez klica GitHuba.
   const g3 = lazniApi();
   assert.equal(await ukazRezerviraj({ api: g3.api, env: okolje({ MAX_USD: "abc" }), zdaj: JAN, log: () => {} }), 1);
@@ -262,6 +313,10 @@ test("ukaz rezerviraj: nov mesec začne pri 0; neberljiva knjiga in napaka GitHu
 
   await assert.rejects(ukazRezerviraj({ api: lazniApi({ napaka: (m) => m === "GET" }).api, env: okolje(), zdaj: JAN, log: () => {} }), /500/);
   await assert.rejects(ukazRezerviraj({ api: lazniApi({ napaka: (m, p) => m === "POST" && p === "/issues" }).api, env: okolje(), zdaj: JAN, log: () => {} }), /500/);
+  // Oznake ni mogoče ustvariti (ni »že obstaja«): knjiga brez oznake ne nastane, meritev se ne začne.
+  const brezOznake = lazniApi({ napaka: (m, p) => m === "POST" && p === "/labels" });
+  await assert.rejects(ukazRezerviraj({ api: brezOznake.api, env: okolje(), zdaj: JAN, log: () => {} }), /500/);
+  assert.equal(brezOznake.zadeve.length, 0);
 });
 
 test("ukaz rezerviraj: knjigo najde po oznaki ali po avtorju in naslovu (najstarejšo); PR in tuje zadeve preskoči", async () => {
@@ -299,34 +354,101 @@ test("ukaz rezerviraj: knjigo najde po oznaki ali po avtorju in naslovu (najstar
   assert.equal(zOznako.zadeve.length, 1);
 });
 
-test("ukaz poravnaj: brez zneska ali ob prekinitvi ostane cela meja; nezačet korak se sprosti; preseženo mejo zagona opozori", async () => {
+test("ukaz poravnaj: znesek iz dnevnika samo po uspešni meritvi; neuspel, prekinjen ali neznan zagon šteje celo mejo; sprosti samo dokaz", async () => {
   const z = (rez = { "500.1": 2 }) => lazniApi({ zadeve: [{ number: 7, title: NASLOV, labels: [OZNAKA], body: besedilo({ ...prazno("2027-01"), usd: 5, zagonov: 9, rezervacije: rez }) }] });
   const tek = async (g, env, dnevnik) => {
     const izpis = [];
-    const koda = await ukazPoravnaj({ api: g.api, env: okolje(env), zdaj: JAN, log: (v) => izpis.push(v), beri: () => dnevnik });
+    const koda = await ukazPoravnaj({ api: g.api, env: okolje({ POSKUS: "1", ...env }), zdaj: JAN, log: (v) => izpis.push(v), beri: () => dnevnik });
     const s = preberi(g.zadeve[0].body);
     return { koda, izpis: izpis.join("\n"), usd: s.usd, zagonov: s.zagonov, rezervacije: s.rezervacije, vir: s.zadnji[0]?.vir };
   };
-  // Plačani korak se ni začel (npm ci, SymPy ali preverjanje vnosov je padlo; meritev preskočena): nič porabljeno.
-  assert.deepEqual(await tek(z(), { PLACANO: "", IZID: "failure" }, "skupaj 1.5 $"), { koda: 0, izpis: "Mesečna knjiga: Plačani korak se ni začel: ta zagon ne šteje. januar 2027: 5,00 $ od 60,00 $.", usd: 5, zagonov: 9, rezervacije: {}, vir: undefined });
-  // Dnevnika ni (izbrisan zaradi ključa v izhodu) ali je brez zneska: cela rezervacija.
-  assert.deepEqual([(await tek(z(), { PLACANO: "1", IZID: "failure" }, null)).usd, (await tek(z(), { PLACANO: "1", IZID: "failure" }, null)).vir], [7, "meja"]);
-  assert.deepEqual([(await tek(z({ "500.1": 0.5 }), { PLACANO: "1", IZID: "success", MAX_USD: "0.5" }, "suho (brez klicev)")).usd], [5.5]);
-  // Skripta je končala z napako, a strošek je izpisan: velja izpisani.
-  assert.deepEqual([(await tek(z(), { PLACANO: "1", IZID: "failure" }, "IZID: 3/30 nalog brez napake, strošek 0.3000 $, meja 2 $ · NI POPOLN")).usd], [5.3]);
-  // Preklican zagon (ročno ali časovna meja): cela meja, tudi če dnevnik pove manj; če pove več, več.
-  const preklican = await tek(z(), { PLACANO: "1", IZID: "cancelled" }, "a: ok; skupaj 0.300 $");
+  // Dokaz, da se plačani korak ni začel (npm ci, SymPy ali preverjanje vnosov je padlo; preklic pred njim): nič porabljeno.
+  assert.deepEqual(await tek(z(), { PLACANO: "ne", IZID: "failure" }, "skupaj 1.5 $"), { koda: 0, izpis: "Mesečna knjiga: Plačani korak se ni začel: ta zagon ne šteje. januar 2027: 5,00 $ od 60,00 $.", usd: 5, zagonov: 9, rezervacije: {}, vir: "nic" });
+  assert.equal((await tek(z(), { PLACANO: "ne", IZID: "cancelled" }, null)).usd, 5);
+  // Brez dokaza (izvajalnik izgubljen, izhod posla ni prišel, posel ustavljen v prvem koraku, neznana vrednost): cela
+  // meja zagona, nikoli 0.
+  for (const [placano, izid, vir] of [["", "failure", "napaka"], ["", "cancelled", "prekinjen"], ["", "skipped", "napaka"], [undefined, undefined, "napaka"], ["1", "failure", "napaka"], ["NE", "failure", "napaka"]]) {
+    const r = await tek(z(), { PLACANO: placano, IZID: izid }, null);
+    assert.deepEqual([r.koda, r.usd, r.zagonov, r.vir, r.rezervacije], [0, 7, 10, vir, {}], `${placano}/${izid}`);
+  }
+  // Uspel posel je plačani korak izvedel: »ne« ob uspehu bi bila napaka v povezavi poslov, zato šteje dnevnik.
+  assert.equal((await tek(z(), { PLACANO: "ne", IZID: "success" }, "skupaj 0.400 $")).usd, 5.4);
+  // Uspešna meritev: velja znesek iz dnevnika; brez zneska (dnevnik izbrisan, preizkus --suho) cela rezervacija.
+  const uspeh = await tek(z(), { PLACANO: "da", IZID: "success" }, "a: ok; skupaj 0.300 $");
+  assert.deepEqual([uspeh.usd, uspeh.vir, uspeh.izpis], [5.3, "dnevnik", "Mesečna knjiga: Ta zagon: 0,30 $ (iz dnevnika). januar 2027: 5,30 $ od 60,00 $."]);
+  const brezZneska = await tek(z(), { PLACANO: "da", IZID: "success" }, null);
+  assert.deepEqual([brezZneska.usd, brezZneska.vir], [7, "meja"]);
+  assert.equal((await tek(z({ "500.1": 0.5 }), { PLACANO: "da", IZID: "success", MAX_USD: "0.5" }, "suho (brez klicev)")).usd, 5.5);
+  // Meritev ni uspela (napaka skripte, iztek 80 min): izpisani znesek ne pove, kaj je bilo plačano za njim, zato
+  // šteje cela meja; če dnevnik pove več, več. Enako ob preklicu.
+  const padla = await tek(z(), { PLACANO: "da", IZID: "failure" }, "IZID: 3/30 nalog brez napake, strošek 0.3000 $, meja 2 $ · NI POPOLN");
+  assert.deepEqual([padla.usd, padla.vir, padla.zagonov], [7, "napaka", 10]);
+  assert.match(padla.izpis, /Ta zagon: 2,00 \$ \(cela meja zagona \(zagon ni uspel\)\)\. januar 2027: 7,00 \$ od 60,00 \$\.$/);
+  assert.equal((await tek(z(), { PLACANO: "da", IZID: "failure" }, null)).usd, 7);
+  assert.equal((await tek(z(), { PLACANO: "da", IZID: "failure" }, "a: ok; skupaj 2.400 $")).usd, 7.4);
+  const preklican = await tek(z(), { PLACANO: "da", IZID: "cancelled" }, "a: ok; skupaj 0.300 $");
   assert.deepEqual([preklican.usd, preklican.vir, preklican.zagonov], [7, "prekinjen", 10]);
-  assert.equal((await tek(z(), { PLACANO: "1", IZID: "cancelled" }, "a: ok; skupaj 2.400 $")).usd, 7.4);
-  // Skripta je mejo zagona presegla: šteje dejanski strošek, v dnevniku je opozorilo.
-  const prevec = await tek(z(), { PLACANO: "1", IZID: "success" }, "Strošek 2.3500 $.");
+  assert.equal((await tek(z(), { PLACANO: "da", IZID: "cancelled" }, "a: ok; skupaj 2.400 $")).usd, 7.4);
+  // Skripta je mejo zagona presegla: šteje dejanski strošek, v dnevniku je opozorilo. Brez preseganja opozorila ni.
+  const prevec = await tek(z(), { PLACANO: "da", IZID: "success" }, "Strošek 2.3500 $.");
   assert.equal(prevec.usd, 7.35);
   assert.match(prevec.izpis, /::warning::Strošek 2,35 \$ presega mejo zagona 2,00 \$/);
+  assert.doesNotMatch(uspeh.izpis + padla.izpis, /::warning::/);
   // Rezervacije ni več (knjiga vmes popravljena): šteje meja iz vnosa; neberljiva knjiga pade in ničesar ne prepiše.
-  assert.equal((await tek(z({}), { PLACANO: "1", IZID: "success", MAX_USD: "1.5" }, null)).usd, 6.5);
+  assert.equal((await tek(z({}), { PLACANO: "da", IZID: "success", MAX_USD: "1.5" }, null)).usd, 6.5);
   const pokvarjena = lazniApi({ zadeve: [{ number: 7, title: NASLOV, labels: [OZNAKA], body: "ni zapisa" }] });
-  assert.equal(await ukazPoravnaj({ api: pokvarjena.api, env: okolje({ PLACANO: "1" }), zdaj: JAN, log: () => {}, beri: () => "skupaj 1 $" }), 1);
+  assert.equal(await ukazPoravnaj({ api: pokvarjena.api, env: okolje({ POSKUS: "1", PLACANO: "da" }), zdaj: JAN, log: () => {}, beri: () => "skupaj 1 $" }), 1);
   assert.equal(pokvarjena.zadeve[0].body, "ni zapisa");
+});
+
+test("ukaz poravnaj: ključ je poskus knjige; že vpisan zagon se ne šteje še enkrat (»Re-run failed jobs«)", async () => {
+  const zacetno = besedilo({ ...prazno("2027-01"), usd: 5, zagonov: 9, rezervacije: { "500.1": 2 } });
+  const g = lazniApi({ zadeve: [{ number: 7, title: NASLOV, labels: [OZNAKA], body: zacetno }] });
+  const stanje = () => {
+    const s = preberi(g.zadeve[0].body);
+    return [s.usd, s.zagonov, s.rezervacije, s.zadnji.map((v) => `${v.zagon} ${v.usd} ${v.vir}`)];
+  };
+  const tek = async (env, dnevnik = null) => {
+    const izpis = [];
+    const koda = await ukazPoravnaj({ api: g.api, env: okolje(env), zdaj: JAN, log: (v) => izpis.push(v), beri: () => dnevnik });
+    return [koda, izpis.join("\n")];
+  };
+  const ZE = "Mesečna knjiga: ta zagon je že vpisan; nič se ne spremeni.";
+  // Brez številke poskusa knjige (izhod posla ni prišel) se ne ugiba: napaka, rezervacija ostane (šteta cela meja).
+  for (const poskus of [undefined, "", "0", "1.5", "x"]) {
+    const [koda, izpis] = await tek({ POSKUS: poskus, PLACANO: "da", IZID: "success" }, "skupaj 0.5 $");
+    assert.equal(koda, 1, String(poskus));
+    assert.match(izpis, /^::error::Mesečna knjiga plačanih meritev: manjka POSKUS/);
+  }
+  assert.deepEqual(g.klici, [], "brez klica GitHuba");
+  assert.equal(g.zadeve[0].body, zacetno);
+  // 1. poskus: knjiga in meritev sta uspeli, poravnava je padla (rezervacija 500.1 je ostala). »Re-run failed jobs«
+  // ponovi samo poravnavo, v 2. poskusu: poravna rezervacijo 1. poskusa z zneskom iz njegovega dnevnika.
+  assert.deepEqual(await tek({ GITHUB_RUN_ATTEMPT: "2", POSKUS: "1", PLACANO: "da", IZID: "success" }, "skupaj 0.500 $"), [0, "Mesečna knjiga: Ta zagon: 0,50 $ (iz dnevnika). januar 2027: 5,50 $ od 60,00 $."]);
+  assert.deepEqual(stanje(), [5.5, 10, {}, ["500.1 0.5 dnevnik"]]);
+  // Še ena ponovitev (ali ponovljen posel meritve, ki ga ustavi prvi korak: brez izida, posel ni uspel): zagon je že
+  // vpisan, zato se nič ne spremeni in GitHub ne dobi pisanja.
+  const pred = g.klici.length;
+  assert.deepEqual(await tek({ GITHUB_RUN_ATTEMPT: "3", POSKUS: "1", PLACANO: "da", IZID: "success" }, "skupaj 0.900 $"), [0, ZE]);
+  assert.deepEqual(await tek({ GITHUB_RUN_ATTEMPT: "3", POSKUS: "1", PLACANO: "", IZID: "failure" }), [0, ZE]);
+  assert.deepEqual(stanje(), [5.5, 10, {}, ["500.1 0.5 dnevnik"]]);
+  assert.deepEqual(g.klici.slice(pred), [["GET", "/issues"], ["GET", "/issues"], ["GET", "/issues"], ["GET", "/issues"]]);
+  // »Re-run all jobs«: knjiga teče znova (2. poskus), zato je to nov ključ z novo rezervacijo.
+  assert.equal(await ukazRezerviraj({ api: g.api, env: okolje({ GITHUB_RUN_ATTEMPT: "2" }), zdaj: JAN, log: () => {} }), 0);
+  assert.deepEqual(preberi(g.zadeve[0].body).rezervacije, { "500.2": 2 });
+  assert.equal((await tek({ GITHUB_RUN_ATTEMPT: "2", POSKUS: "2", PLACANO: "da", IZID: "success" }, "skupaj 0.250 $"))[0], 0);
+  assert.deepEqual(stanje(), [5.75, 11, {}, ["500.2 0.25 dnevnik", "500.1 0.5 dnevnik"]]);
+  // Sproščen zagon (plačani korak se ni začel) je prav tako vpisan: ponovljen posel meritve ga ne šteje s celo mejo.
+  assert.equal(await ukazRezerviraj({ api: g.api, env: okolje({ GITHUB_RUN_ID: "501" }), zdaj: JAN, log: () => {} }), 0);
+  assert.equal((await tek({ GITHUB_RUN_ID: "501", POSKUS: "1", PLACANO: "ne", IZID: "failure" }))[0], 0);
+  assert.deepEqual(await tek({ GITHUB_RUN_ID: "501", GITHUB_RUN_ATTEMPT: "2", POSKUS: "1", PLACANO: "", IZID: "failure" }), [0, ZE]);
+  assert.deepEqual(stanje(), [5.75, 11, {}, ["501.1 0 nic", "500.2 0.25 dnevnik", "500.1 0.5 dnevnik"]]);
+  // Najnevarnejši primer: 1. poskus je plačal in padel, njegova poravnava tudi (rezervacija je ostala). Ponovljen
+  // posel meritve se v 2. poskusu ustavi v prvem koraku in ne sporoči ničesar: to ni dokaz, šteje cela meja.
+  assert.equal(await ukazRezerviraj({ api: g.api, env: okolje({ GITHUB_RUN_ID: "502" }), zdaj: JAN, log: () => {} }), 0);
+  assert.equal((await tek({ GITHUB_RUN_ID: "502", GITHUB_RUN_ATTEMPT: "2", POSKUS: "1", PLACANO: "", IZID: "failure" }))[0], 0);
+  assert.deepEqual(stanje().slice(0, 3), [7.75, 12, {}]);
+  assert.equal(preberi(g.zadeve[0].body).zadnji[0].vir, "napaka");
 });
 
 test("githubApi: pot repozitorija, žeton v glavi, napaka HTTP vrže s statusom", async () => {
@@ -403,13 +525,26 @@ test("od konca do konca prek HTTP: rezerviraj in poravnaj kot v delovnem toku (p
     assert.deepEqual(preberi(zadeve[0].body).rezervacije, { "900.2": 1.5 });
     fs.mkdirSync(path.join(dir, "meritev"));
     fs.writeFileSync(path.join(dir, "meritev", "meri.log"), "pot-1 (vaja): opomba da, ocena {}; skupaj 0.412 $\nStrošek: aplikacija 0.3000 $, ocenjevalec 0.1120 $.\n");
-    const po = await tek("poravnaj", { PLACANO: "1", IZID: "success", DNEVNIK: "meritev/meri.log" });
+    // Brez številke poskusa knjige poravnava pade in rezervacija ostane.
+    const brezPoskusa = await tek("poravnaj", { PLACANO: "da", IZID: "success", DNEVNIK: "meritev/meri.log" });
+    assert.equal(brezPoskusa.koda, 1, brezPoskusa.izhod);
+    assert.match(brezPoskusa.izhod, /^::error::Mesečna knjiga plačanih meritev: manjka POSKUS/);
+    assert.deepEqual(preberi(zadeve[0].body).rezervacije, { "900.2": 1.5 });
+    // Ponovljena poravnava teče v 3. poskusu, knjiga je tekla v 2.: poravna rezervacijo 900.2.
+    const poravnava = { GITHUB_RUN_ATTEMPT: "3", POSKUS: "2", PLACANO: "da", IZID: "success", DNEVNIK: "meritev/meri.log" };
+    const po = await tek("poravnaj", poravnava);
     assert.equal(po.koda, 0, po.izhod);
     const s = preberi(zadeve[0].body);
     assert.deepEqual([s.usd, s.zagonov, s.rezervacije, s.zadnji[0]], [1.412, 4, {}, { zagon: "900.2", usd: 0.412, vir: "dnevnik", skripta: "meri-pot-vadnice.mjs", cas: s.zadnji[0].cas }]);
     assert.match(s.zadnji[0].cas, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
     assert.match(zadeve[0].body, /\[zagon\]\(https:\/\/github\.com\/x\/y\/actions\/runs\/900\)/);
     assert.match(fs.readFileSync(osnovno.GITHUB_STEP_SUMMARY, "utf8"), /Ta zagon: 0,41 \$ \(iz dnevnika\)/);
+    // Še ena ponovitev istega zagona: že vpisan, knjiga ostane enaka.
+    const telo = zadeve[0].body;
+    const se = await tek("poravnaj", poravnava);
+    assert.equal(se.koda, 0, se.izhod);
+    assert.match(se.izhod, /ta zagon je že vpisan; nič se ne spremeni/);
+    assert.equal(zadeve[0].body, telo);
     assert.ok(zahteve.every((z) => z.endsWith(" Bearer zeton")), zahteve.join("\n"));
     // GitHub ne odgovori pravilno (tu 404 na seznam zadev): ukaz pade, meritev se ne začne.
     const brez = await tek("rezerviraj", { GITHUB_REPOSITORY: "x/drug" });
@@ -452,31 +587,51 @@ test("meri.yml: knjiga pred meritvijo in poravnava po njej; pisanje zadev samo v
   // Številka poskusa gre iz knjige v meritev: prvi korak meritve jo primerja s svojo (glej test spodaj).
   assert.match(knjiga, /^    outputs:\n      poskus: \$\{\{ steps\.rezervacija\.outputs\.poskus \}\}$/m);
   assert.match(knjiga, /- name: Mesečna meja in rezervacija\n        id: rezervacija\n/);
-  assert.match(meritev, /\n    steps:\n(?:      #.*\n)*      - name: Isti poskus kot knjiga\n        env:\n          POSKUS_KNJIGE: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n/);
-  assert.match(poravnava, /PLACANO: \$\{\{ needs\.meritev\.outputs\.placano \}\}\n\s+IZID: \$\{\{ needs\.meritev\.result \}\}\n\s+DNEVNIK: meritev\/meri\.log\n\s+run: node scripts\/meritve-knjiga\.mjs poravnaj\n/);
-  // Dnevnik pride iz artefakta »meritev«; če ga ni, korak ne podre poravnave.
-  assert.match(poravnava, /download-artifact@[0-9a-f]{40} # v\S+\n\s+if: needs\.meritev\.outputs\.placano == '1'\n\s+continue-on-error: true\n\s+with:\n\s+name: meritev\n\s+path: meritev\n/);
+  assert.match(meritev, /\n    steps:\n(?:      #.*\n)*      - name: Isti poskus kot knjiga\n        id: poskus\n        env:\n          POSKUS_KNJIGE: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n/);
+  // Poravnava dobi poskus knjige (ključ rezervacije), znak »plačano« in izid posla meritve.
+  assert.match(poravnava, /POSKUS: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n\s+PLACANO: \$\{\{ needs\.meritev\.outputs\.placano \}\}\n\s+IZID: \$\{\{ needs\.meritev\.result \}\}\n\s+DNEVNIK: meritev\/meri\.log\n\s+run: node scripts\/meritve-knjiga\.mjs poravnaj\n/);
+  // Dnevnik pride iz artefakta »meritev«, samo ko se je plačani korak začel; če ga ni, korak ne podre poravnave.
+  assert.match(poravnava, /download-artifact@[0-9a-f]{40} # v\S+\n\s+if: needs\.meritev\.outputs\.placano == 'da'\n\s+continue-on-error: true\n\s+with:\n\s+name: meritev\n\s+path: meritev\n/);
   assert.match(y, /upload-artifact@[^\n]+\n\s+if: always\(\)\n\s+with:\n\s+name: meritev\n/);
-  // Znak »plačano« je tik pred korakom Meritev (za vsemi brezplačnimi preverjanji) in gre v izhod posla.
-  assert.match(meritev, /^    outputs:\n      placano: \$\{\{ steps\.placano\.outputs\.zacetek \}\}$/m);
-  assert.match(meritev, /- name: Plačani korak se začenja\n        id: placano\n        run: echo "zacetek=1" >> "\$GITHUB_OUTPUT"\n      - name: Meritev\n/);
+  // Znak »plačano« v izhodu posla: »da« iz koraka tik pred Meritvijo (za vsemi brezplačnimi preverjanji) ima prednost
+  // pred »ne« iz prvega koraka. Drugje se ne zapiše.
+  assert.match(meritev, /^    outputs:\n(?:      #.*\n)*      placano: \$\{\{ steps\.placano\.outputs\.placano \|\| steps\.poskus\.outputs\.placano \}\}$/m);
+  assert.match(meritev, /- name: Plačani korak se začenja\n        id: placano\n        run: echo "placano=da" >> "\$GITHUB_OUTPUT"\n      - name: Meritev\n/);
+  assert.deepEqual(y.match(/placano=\w*/g), ["placano=ne", "placano=da"]);
   assert.ok(meritev.indexOf("- name: SymPy nameščen") < meritev.indexOf("- name: Plačani korak se začenja"));
+  // Vrednosti, ki jih bere skripta, so iste kot v delovnem toku.
+  const src = fs.readFileSync(SKRIPTA, "utf8");
+  assert.match(src, /env\.PLACANO === "ne" && env\.IZID !== "success"/);
+  assert.doesNotMatch(src, /env\.PLACANO === "(?!ne")/);
 });
 
 test("meri.yml: ponovni zagon samo posla meritve (»Re-run failed jobs«) se ustavi, ker mesečna meja zanj ni bila preverjena", () => {
-  const m = y.match(/- name: Isti poskus kot knjiga\n {8}env:\n {10}POSKUS_KNJIGE: [^\n]+\n {8}run: \|\n((?: {10}.*\n)+)/);
+  const m = y.match(/- name: Isti poskus kot knjiga\n {8}id: poskus\n {8}env:\n {10}POSKUS_KNJIGE: [^\n]+\n {8}run: \|\n((?: {10}.*\n)+)/);
   assert.ok(m, "korak Isti poskus kot knjiga");
   const skripta = m[1].replace(/^ {10}/gm, "");
-  // Kot GitHub Actions za »shell: bash«: bash --noprofile --norc -eo pipefail.
-  const zagon = (knjiga, poskus) => spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", skripta], { env: { PATH: process.env.PATH, POSKUS_KNJIGE: knjiga, GITHUB_RUN_ATTEMPT: poskus }, encoding: "utf8" });
-  assert.equal(zagon("1", "1").status, 0);
-  assert.equal(zagon("3", "3").status, 0);
-  // Knjiga je tekla v 1. poskusu, meritev se ponavlja v 2.: brez nove rezervacije se ne začne.
-  const r = zagon("1", "2");
-  assert.equal(r.status, 1);
-  assert.match(r.stdout, /^::error::Mesečna meja za ta poskus ni bila preverjena/);
-  // Brez izhoda knjige (npr. izhod posla ni prišel) prav tako ne.
-  assert.equal(zagon("", "1").status, 1);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "knjiga-poskus-"));
+  // Kot GitHub Actions za »shell: bash«: bash --noprofile --norc -eo pipefail. Vrne še izhod koraka (GITHUB_OUTPUT).
+  const zagon = (knjiga, poskus) => {
+    const out = path.join(dir, "out");
+    fs.writeFileSync(out, "");
+    const r = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", skripta], { env: { PATH: process.env.PATH, POSKUS_KNJIGE: knjiga, GITHUB_RUN_ATTEMPT: poskus, GITHUB_OUTPUT: out }, encoding: "utf8" });
+    return { status: r.status, stdout: r.stdout, izhod: fs.readFileSync(out, "utf8") };
+  };
+  try {
+    // Isti poskus: korak uspe in zapiše »ne« (plačani korak se še ni začel; »da« ga pozneje prepiše).
+    assert.deepEqual(zagon("1", "1"), { status: 0, stdout: "", izhod: "placano=ne\n" });
+    assert.deepEqual(zagon("3", "3"), { status: 0, stdout: "", izhod: "placano=ne\n" });
+    // Knjiga je tekla v 1. poskusu, meritev se ponavlja v 2.: brez nove rezervacije se ne začne. Izhoda ne zapiše:
+    // »ne« bi poravnavi povedal, da ni bilo plačano nič, čeprav je 1. poskus morda plačal.
+    const r = zagon("1", "2");
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /^::error::Mesečna meja za ta poskus ni bila preverjena/);
+    assert.equal(r.izhod, "");
+    // Brez izhoda knjige (npr. izhod posla ni prišel) prav tako ne.
+    assert.deepEqual([zagon("", "1").status, zagon("", "1").izhod], [1, ""]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
   // Korak je pred vsem drugim v poslu meritve, tudi pred plačanim korakom.
   assert.ok(y.indexOf("- name: Isti poskus kot knjiga") < y.indexOf("- name: Preveri vnose"));
 });

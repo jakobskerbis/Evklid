@@ -7,9 +7,11 @@
 //   node scripts/meritve-knjiga.mjs rezerviraj   pred meritvijo: če bi vsota meseca skupaj z mejo tega zagona presegla
 //                                                mesečno mejo, konča z 1 (meritev se ne začne); sicer rezervira mejo
 //                                                tega zagona.
-//   node scripts/meritve-knjiga.mjs poravnaj     po meritvi: rezervacijo zamenja s stroškom iz dnevnika (meri.log).
-//                                                Brez zneska v dnevniku ali ob prekinjenem zagonu ostane šteta cela
-//                                                meja zagona; če se plačani korak ni začel, se rezervacija sprosti.
+//   node scripts/meritve-knjiga.mjs poravnaj     po meritvi: po uspešni meritvi rezervacijo zamenja strošek iz dnevnika
+//                                                (meri.log). Brez zneska v dnevniku ali če zagon ni uspel (napaka,
+//                                                prekinitev, izgubljen izvajalnik), šteje cela meja zagona: zadnji
+//                                                izpisani znesek ne pove, kaj je bilo plačano za njim. Rezervacija se
+//                                                sprosti samo z dokazom, da se plačani korak ni začel (PLACANO=ne).
 //                                                Preizkus brez klicev (--suho) zneska ne izpiše: z max_usd 0.01
 //                                                šteje cent, ne cele privzete meje.
 //
@@ -72,23 +74,29 @@ export function rezerviraj(stanje, { mesec, zagon, max, meja = mejaZa(mesec) }) 
   return { ok: true, stanje: { ...s, rezervacije: { ...s.rezervacije, [zagon]: max } }, poraba: zdaj, meja };
 }
 
-// Po meritvi. steje = false: plačani korak se ni začel, rezervacija se samo sprosti.
+// Po meritvi. steje = false: dokazano je, da se plačani korak ni začel; rezervacija se sprosti, zagon pa ostane v
+// tabeli z 0 $. Vsak končan zagon ima tako svojo vrstico in jeVpisan ga prepozna.
 export function poravnaj(stanje, { mesec, zagon, steje, usd = 0, vir = "", skripta = "", cas = "" }) {
   // Rezervacije ni (npr. knjiga je bila vmes ročno popravljena): strošek gre v tekoči mesec.
   const s = zagon in stanje.rezervacije ? stanje : naMesec(stanje, mesec);
   const rezervacije = { ...s.rezervacije };
   delete rezervacije[zagon];
-  if (!steje) return { ...s, rezervacije };
-  return { ...s, rezervacije, usd: na4(s.usd + usd), zagonov: s.zagonov + 1, zadnji: [{ zagon, usd: na4(usd), vir, skripta, cas }, ...s.zadnji].slice(0, ZADNJIH) };
+  const vrstica = steje ? { zagon, usd: na4(usd), vir, skripta, cas } : { zagon, usd: 0, vir: "nic", skripta, cas };
+  return { ...s, rezervacije, usd: steje ? na4(s.usd + usd) : s.usd, zagonov: s.zagonov + (steje ? 1 : 0), zadnji: [vrstica, ...s.zadnji].slice(0, ZADNJIH) };
 }
+// Zagon je že vpisan: rezervacije nima več, vrstico v tabeli pa ima. Ponovljena poravnava (»Re-run failed jobs«) ga
+// zato ne šteje še enkrat in mu vpisanega stroška ne spremeni. Tabela hrani zadnjih ZADNJIH zagonov tekočega meseca;
+// starejši zagon bi ponovna poravnava štela znova (preveč, ne premalo).
+export const jeVpisan = (s, zagon) => !(zagon in s.rezervacije) && s.zadnji.some((z) => z.zagon === zagon);
 
 // Strošek iz dnevnika meritve: znesek takoj za besedo »skupaj«, »strošek« ali »porabljeno« (tako ga izpišejo
 // scripts/meri-*.mjs: »skupaj 0.622 $«, »Skupaj 0,123 $«, »strošek 0.1234 $«, »Strošek:   0,0171 $ skupaj«, »porabljeno 0.4 $«).
-// Skripte izpisujejo tekočo vsoto, zato velja največji znesek: raje preveč kot premalo (ocena »najslabše skupaj … $«
-// pred zagonom šteje kot strošek). Brez zneska vrne null in zagon šteje celo mejo.
+// Skripte izpisujejo tekočo vsoto, zato velja največji znesek: raje preveč kot premalo. Ocena pred zagonom
+// (»najslabše skupaj … $«, »najslabši strošek … $«) ni poraba in ne šteje: meri-k10-priprava jo izpiše ob vsakem
+// zagonu in je večja od meje zagona. Brez zneska vrne null in zagon šteje celo mejo.
 export function strosekIzDnevnika(besedilo) {
   let najvec = null;
-  for (const m of String(besedilo).matchAll(/(?<![\p{L}\p{N}])(?:skupaj|stro[sš]ek|porabljeno):?[ \t]+(\d+(?:[.,]\d+)?) ?\$/giu)) {
+  for (const m of String(besedilo).matchAll(/(?<![\p{L}\p{N}])(?<!najslab\p{L}*[ \t]+)(?:skupaj|stro[sš]ek|porabljeno):?[ \t]+(\d+(?:[.,]\d+)?) ?\$/giu)) {
     const x = Number(m[1].replace(",", "."));
     if (Number.isFinite(x) && (najvec == null || x > najvec)) najvec = x;
   }
@@ -124,7 +132,13 @@ export function preberi(besedilo) {
   return ok ? { mesec: s.mesec, usd: s.usd, zagonov: s.zagonov, rezervacije: s.rezervacije, zadnji: s.zadnji, prej: s.prej } : null;
 }
 
-const VIRI = { dnevnik: "iz dnevnika", meja: "cela meja zagona (zneska v dnevniku ni)", prekinjen: "cela meja zagona (zagon prekinjen)" };
+const VIRI = {
+  dnevnik: "iz dnevnika",
+  meja: "cela meja zagona (zneska v dnevniku ni)",
+  prekinjen: "cela meja zagona (zagon prekinjen)",
+  napaka: "cela meja zagona (zagon ni uspel)",
+  nic: "plačani del se ni začel",
+};
 const povezava = (zagon, osnova) => `${osnova}/actions/runs/${String(zagon).split(".")[0]}`;
 
 // Besedilo zadeve: za človeka zgoraj, stanje za skripto v komentarju na koncu.
@@ -134,7 +148,7 @@ export function besedilo(s, { meja = mejaZa(s.mesec), osnova = "" } = {}) {
   const v = [
     "Koliko so ta mesec stale plačane meritve inštruktorja (Actions → Meritev). Knjigo piše delovni tok sam; ročno je ne urejaj.",
     "",
-    `**${imeMeseca(s.mesec)}: ${dolarji(p)} od ${dolarji(meja)}** (${s.zagonov} zagonov${rez > 0 ? `; od tega rezervirano za zagone v teku ali brez izida ${dolarji(rez)}` : ""}).`,
+    `**${imeMeseca(s.mesec)}: ${dolarji(p)} od ${dolarji(meja)}** (${s.zagonov} zagonov${rez > 0 ? `; všteta je rezervacija ${dolarji(rez)} za zagone, ki še tečejo ali niso sporočili izida` : ""}).`,
   ];
   if (!(p + 0.01 <= meja)) v.push("", "**Meja je dosežena: nova meritev se ne začne, dokler j meje ne zviša.**");
   if (s.zadnji.length) {
@@ -144,7 +158,7 @@ export function besedilo(s, { meja = mejaZa(s.mesec), osnova = "" } = {}) {
   if (s.prej.length) v.push("", `Prejšnji meseci: ${s.prej.map((x) => `${imeMeseca(x.mesec)} ${dolarji(x.usd)}`).join("; ")}.`);
   v.push(
     "",
-    `Kako šteje: pred meritvijo se rezervira cela meja zagona (max_usd, največ ${NAJVEC_NA_ZAGON_USD} $); če bi mesec z njo presegel mejo, se meritev ne začne. Po meritvi se rezervacija zamenja z največjim zneskom »skupaj … $« ali »strošek … $« iz dnevnika; če ga ni, ostane šteta cela meja zagona. Mesec je koledarski po UTC. Mesečno mejo določa \`scripts/meritve-knjiga.mjs\` (pravilo j: ${MEJA_USD} $ na mesec).`,
+    `Kako šteje: pred meritvijo se rezervira cela meja zagona (max_usd, največ ${NAJVEC_NA_ZAGON_USD} $); če bi mesec z njo presegel mejo, se meritev ne začne. Po uspešni meritvi rezervacijo zamenja strošek iz dnevnika: največji znesek za besedo »skupaj«, »strošek« ali »porabljeno« (ocena »najslabše …« pred zagonom ne šteje). Če zneska ni ali zagon ni uspel (napaka, prekinitev), šteje cela meja zagona. Če se plačani del ni začel, zagon ne šteje. Zagon šteje v mesec, v katerem se je začel (koledarski mesec po UTC). Mesečno mejo določa \`scripts/meritve-knjiga.mjs\` (pravilo j: ${MEJA_USD} $ na mesec).`,
     "",
     `<!-- knjiga-meritev ${JSON.stringify(s)} -->`,
   );
@@ -187,7 +201,7 @@ async function ustvariZadevo(api, telo) {
 const shrani = (api, zadeva, telo) => (zadeva ? api("PATCH", `/issues/${zadeva.number}`, { body: telo }) : ustvariZadevo(api, telo));
 
 const neberljiva = (zadeva, posledica) => `Mesečna knjiga plačanih meritev (zadeva #${zadeva.number}, »${NASLOV}«) ni berljiva, zato ${posledica}. Zadnje veljavno besedilo je v zgodovini urejanj zadeve; povrni ga ali popravi zapis »knjiga-meritev« na koncu.`;
-const oznakaZagona = (env) => `${env.GITHUB_RUN_ID}.${env.GITHUB_RUN_ATTEMPT || 1}`;
+const oznakaZagona = (env, poskus = env.GITHUB_RUN_ATTEMPT || 1) => `${env.GITHUB_RUN_ID}.${poskus}`;
 const imeSkripte = (env) => path.basename(String(env.SKRIPTA || "")).replace(/[^a-z0-9.-]/g, "");
 const osnovaIz = (env) => `${env.GITHUB_SERVER_URL || "https://github.com"}/${env.GITHUB_REPOSITORY}`;
 function povzetek(env, vrstica) {
@@ -223,8 +237,16 @@ export async function ukazRezerviraj({ api, env, zdaj = new Date(), log = consol
   return 0;
 }
 
+// Okolje: POSKUS (poskus zagona, v katerem je tekla knjiga), PLACANO (»da«: plačani korak se je začel; »ne«: posel
+// meritve je stekel, a do plačanega koraka ni prišel; prazno: posel izida ni sporočil), IZID (izid posla meritve),
+// DNEVNIK (pot do meri.log), MAX_USD, SKRIPTA.
 export async function ukazPoravnaj({ api, env, zdaj = new Date(), log = console.log, beri = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null) }) {
-  const zagon = oznakaZagona(env);
+  // Ključ je poskus knjige, ne poskus tega posla: ponovljena poravnava (»Re-run failed jobs«) poravna isto rezervacijo.
+  if (!/^[1-9]\d*$/.test(String(env.POSKUS ?? ""))) {
+    log("::error::Mesečna knjiga plačanih meritev: manjka POSKUS (poskus, v katerem je tekla knjiga). Strošek tega zagona ni vpisan; rezervacija ostane.");
+    return 1;
+  }
+  const zagon = oznakaZagona(env, env.POSKUS);
   const mesec = mesecUtc(zdaj);
   const zadeva = await najdiZadevo(api);
   const stanje = zadeva ? preberi(zadeva.body) : prazno(mesec);
@@ -232,14 +254,21 @@ export async function ukazPoravnaj({ api, env, zdaj = new Date(), log = console.
     log(`::error::${neberljiva(zadeva, "strošek tega zagona ni vpisan")}`);
     return 1;
   }
+  if (jeVpisan(stanje, zagon)) {
+    log("Mesečna knjiga: ta zagon je že vpisan; nič se ne spremeni.");
+    return 0;
+  }
   const rezervirano = stanje.rezervacije[zagon] ?? mejaZagona(env.MAX_USD) ?? NAJVEC_NA_ZAGON_USD;
-  let vnos = { steje: false };
-  if (env.PLACANO === "1") {
+  let vnos;
+  // Sprosti samo dokaz (»ne« zapiše posel meritve sam, v istem poskusu kot knjiga), nikoli manjkajoč podatek: brez
+  // njega (izgubljen izvajalnik, prekinitev pred začetkom) šteje cela meja. Uspel posel je plačani korak izvedel.
+  if (env.PLACANO === "ne" && env.IZID !== "success") vnos = { steje: false };
+  else {
     const izDnevnika = strosekIzDnevnika(beri(env.DNEVNIK || "meri.log") ?? "");
-    // Prekinjen zagon je lahko plačal še kaj po zadnji izpisani vrstici: šteje cela meja (ali več, če dnevnik pove več).
-    if (izDnevnika == null) vnos = { steje: true, usd: rezervirano, vir: "meja" };
-    else if (env.IZID === "cancelled") vnos = { steje: true, usd: Math.max(rezervirano, izDnevnika), vir: "prekinjen" };
-    else vnos = { steje: true, usd: izDnevnika, vir: "dnevnik" };
+    // Zagon, ki ni uspel (napaka, časovna meja, prekinitev), je lahko plačal še kaj po zadnji izpisani vrstici ali
+    // za klice, ki so še tekli: šteje cela meja (ali več, če dnevnik pove več).
+    if (env.IZID === "success" && izDnevnika != null) vnos = { steje: true, usd: izDnevnika, vir: "dnevnik" };
+    else vnos = { steje: true, usd: Math.max(rezervirano, izDnevnika ?? 0), vir: env.IZID === "success" ? "meja" : env.IZID === "cancelled" ? "prekinjen" : "napaka" };
     if (izDnevnika != null && izDnevnika > rezervirano + 1e-9) log(`::warning::Strošek ${dolarji(izDnevnika)} presega mejo zagona ${dolarji(rezervirano)}: skripta meje ni upoštevala.`);
   }
   const novo = poravnaj(stanje, { mesec, zagon, skripta: imeSkripte(env), cas: zdaj.toISOString().slice(0, 16).replace("T", " "), ...vnos });
