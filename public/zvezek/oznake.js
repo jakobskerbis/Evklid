@@ -32,7 +32,7 @@ export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 11
     return null;
   };
   const x0 = Math.max(2, ok.x0);
-  const doX = Math.max(x0, ok.x1 - w);
+  const doX = Math.max(x0, ok.x1 + 60); // druga značka gre nad izbor desno od prve, tudi malo čez rob izbora
   const nad = ok.y0 - v / 2 - 3;
   const pod = ok.y1 + v / 2 + 3;
   const prva = ok.y0 + v / 2;
