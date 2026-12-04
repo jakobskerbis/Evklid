@@ -730,6 +730,10 @@ export async function readCalcInk({ imageBase64, mediaType = "image/png", comma 
               (comma ? "decimalna števila z vejico (2,5), " : "decimalna števila s piko (2.5), argumente funkcij loči s ; ") +
               "enačba z =, neenačba z <, >, ≤, ≥, " +
               "sistem enačb z ; med enačbama.\n" +
+              // zvezek, ideja 38: matrike in determinante (izračun zna det in inverse)
+              "Matrika (števila v vrsticah in stolpcih med oklepaji) kot [[a; b]; [c; d]]: vsaka vrstica v svojih oglatih oklepajih, " +
+              "elementi in vrstice ločeni s ;. Navpični črti okoli matrike sta determinanta: det([[a; b]; [c; d]]) " +
+              "(navpični črti okoli enega izraza ostaneta absolutna vrednost |…|). Inverzna matrika A^(-1) kot inverse([[…]]).\n" +
               // j, 27. 11.: »izboljšaj prepoznavo pisave« (pogoste zamenjave v rokopisu in razbiranje po položaju)
               "Beri po položaju: manjši znak desno zgoraj je eksponent (x^2), znaki nad in pod vodoravno črto so ulomek, " +
               "kratka vodoravna črta med členoma je minus" +
