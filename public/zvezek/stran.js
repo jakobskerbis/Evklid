@@ -1288,6 +1288,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get tekoca() {
       return tekoca;
     },
+    // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
+    naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
     pojdiNaStran(i) {
       kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s;
       omeji();
@@ -1295,6 +1297,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     dodajStran(stran, i) {
       if (izbor) pocistiIzbor(); // izbor.i bi kazal na drugo stran
+      if (aktivna) koncajPotezo(true);
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
       stran.predmeti ||= [];
       strani.splice(i, 0, stran);
@@ -1303,6 +1306,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // funkcija 9: stran z mesta i na mesto j (zgodovina kaže na predmet strani, zato ostane pravilna)
     premakniStran(i, j) {
       if (izbor) pocistiIzbor();
+      if (aktivna) koncajPotezo(true); // poteza se ne konča na drugi strani
       const [st] = strani.splice(i, 1);
       strani.splice(j, 0, st);
       omeji();

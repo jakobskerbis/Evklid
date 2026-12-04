@@ -1938,6 +1938,7 @@ test("možnosti strani (funkcija 9): premakni, podvoji, kopiraj v drug zvezek; d
       // dotik prve sličice skoči nanjo, drugi dotik odpre možnosti; »Premakni na konec«
       await p.locator('.zv-slicica[data-i="0"]').click();
       await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="0"]')?.getAttribute("aria-current") === "page");
+      await p.waitForTimeout(450); // dvojni dotik (drugi v 400 ms po skoku) možnosti ne odpre
       await p.locator('.zv-slicica[data-i="0"]').click();
       await p.locator(".zv-moznosti-okence").waitFor();
       assert.equal(await p.locator('.zv-moznosti-okence [data-akcija="prej"]').isDisabled(), true, "prva stran ne gre prej");
@@ -1954,7 +1955,18 @@ test("možnosti strani (funkcija 9): premakni, podvoji, kopiraj v drug zvezek; d
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 4);
       s = await streznik(p, a.sid, z.id);
       assert.equal(s.strani[3].vsebina.poteze.length, 1);
-      // dolg pritisk (desni klik) na drugo sličico: možnosti te strani; kopiraj v Geometrijo
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.i), "3", "fokus na podvojeni sličici");
+      // dolg pritisk s prstom na drugo sličico (iPad: brez contextmenu) odpre možnosti te strani
+      await p.locator('.zv-slicica[data-i="0"]').evaluate(async (b) => {
+        const r = b.getBoundingClientRect();
+        const o = { bubbles: true, pointerId: 9, pointerType: "touch", isPrimary: true, clientX: r.x + 20, clientY: r.y + 20 };
+        b.dispatchEvent(new PointerEvent("pointerdown", o));
+        await new Promise((ok) => setTimeout(ok, 650));
+        b.dispatchEvent(new PointerEvent("pointerup", o));
+      });
+      await p.locator(".zv-moznosti-okence h2", { hasText: SL["zv.pageMenu.title"].replace("{i}", "1") }).waitFor();
+      await p.keyboard.press("Escape");
+      // desni klik na zadnjo sličico: možnosti te strani; kopiraj v Geometrijo
       await p.locator('.zv-slicica[data-i="3"]').click({ button: "right" });
       await p.locator('.zv-moznosti-okence [data-akcija="kopiraj"]').click();
       await p.locator(".zv-okence input[name=v]").first().waitFor(); // seznam zvezkov s strežnika

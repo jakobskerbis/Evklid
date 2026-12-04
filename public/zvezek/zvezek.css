@@ -568,3 +568,14 @@ body.zv-epapir .zv-vzorec[aria-pressed="true"] span { outline: 3px solid #000; o
 .zv-zrcalno { transform: scaleX(-1); }
 .zv-moznost:disabled { opacity: 0.45; }
 .zv-kam { max-height: 50vh; overflow-y: auto; }
+.zv-slicice { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* tekoča sličica odpre možnosti strani: oznaka »⋯« v kotu */
+.zv-slicica[aria-current="page"][aria-haspopup] { position: relative; }
+.zv-slicica[aria-current="page"][aria-haspopup]::after {
+  content: "⋯"; position: absolute; top: 4px; inset-inline-end: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 14px/18px system-ui, sans-serif; text-align: center;
+}
+body.zv-epapir .zv-slicica[aria-current="page"][aria-haspopup]::after { background: #000; }
+[dir="rtl"] .zv-moznost .zv-ikona svg { transform: scaleX(-1); }
+body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 0.6; }
+.zv-kam b { overflow-wrap: anywhere; min-width: 0; }

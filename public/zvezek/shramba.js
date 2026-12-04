@@ -257,6 +257,8 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
       if (c) await shraniZdaj(c.zid, c.stran);
       await veriga.get(sid)?.catch(() => {});
+      // zadnja različica ni na strežniku (ni povezave, polno, prevelika): kopija bi bila starejša, zato je ni
+      if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
       return klic(`/${zid}/strani/${sid}/kopiraj`, { method: "POST", body: v == null ? {} : { v } });
     },
     izbrisiStran: async (zid, sid) => {
