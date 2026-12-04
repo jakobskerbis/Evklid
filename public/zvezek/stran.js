@@ -1624,8 +1624,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const nove = poteze.map((s) => ({ ...s, pts: s.pts.map((p) => [...p]) }));
       const b = okvirIzbora(nove);
       const [cx, cy] = vSvet(vw / 2, vh / 2);
-      const dx = Math.round((cx - b.w / 2) / KARO) * KARO, dy = Math.round((cy - oy(i) - b.h / 2) / KARO) * KARO;
-      return dodajIzbor(i, premakni(nove, omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx, dy }, { W, H })));
+      // sredina vidnega dela na strani i (med stranema: na njen rob)
+      const sy = Math.max(0, Math.min(H, cy - oy(i)));
+      const v = omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx: Math.round((cx - b.w / 2) / KARO) * KARO, dy: Math.round((sy - b.h / 2) / KARO) * KARO }, { W, H });
+      // ob robu strani premik omeji rob črte: navzdol na kvadratek, da točke ostanejo na mreži
+      v.dx = Math.max(0, Math.floor(v.dx / KARO) * KARO);
+      v.dy = Math.max(0, Math.floor(v.dy / KARO) * KARO);
+      return dodajIzbor(i, premakni(nove, v));
     },
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {

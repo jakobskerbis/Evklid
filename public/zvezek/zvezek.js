@@ -448,31 +448,47 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   // Ozadje sličic je papir na zaslonu (na temnem papirju je črnilo svetlo).
   const ozadjeSlicic = () => (jePapirTemen() ? BARVE_PAPIRJA.temen : "#fffefb");
   async function izberiElement() {
-    let moji = [], napakaSeznama = null;
-    try {
-      moji = (await shramba.elementi()).elementi || [];
-    } catch (e) {
-      napakaSeznama = e;
-    }
+    // okence se odpre takoj s pripravljenimi; »Moji elementi« pridejo s strežnika, ko so naloženi
+    let moji = [];
+    const seznam = shramba.elementi().then((r) => r.elementi || []);
+    seznam.catch(() => {});
     const ploscica = (v, ime, brisi = null) =>
       `<span class="zv-element"><label class="zv-element-izbira"><input type="radio" name="element" value="${esc(v)}"><canvas aria-hidden="true" data-slicica="${esc(v)}"></canvas><span dir="auto">${esc(ime)}</span></label>${
         brisi ? `<button type="button" class="ghost zv-gumb zv-element-brisi" data-element-brisi="${brisi}" aria-label="${esc(`${t("zv.elements.delete")}: ${ime}`)}" title="${esc(t("zv.elements.delete"))}">${icon("trash-2")}</button>` : ""
       }</span>`;
     const html = `<h2>${esc(t("zv.elements.title"))}</h2>
       <fieldset class="zv-elementi"><legend>${esc(t("zv.elements.builtin"))}</legend>${Object.keys(VGRAJENI).map((k) => ploscica(`v:${k}`, t(`zv.el.${k}`))).join("")}</fieldset>
-      <fieldset class="zv-elementi" data-moji><legend>${esc(t("zv.elements.mine"))}</legend>${moji.map((e) => ploscica(`m:${e.id}`, e.ime, e.id)).join("")}
-      <p class="muted zv-elementi-prazno"${moji.length ? " hidden" : ""}>${esc(t(napakaSeznama ? "zv.elements.offline" : "zv.elements.none"))}</p></fieldset>`;
+      <fieldset class="zv-elementi" data-moji><legend>${esc(t("zv.elements.mine"))}</legend>
+      <p class="muted zv-elementi-prazno" role="status">${esc(t("common.loading"))}</p></fieldset>`;
     const poteze = (v) => (v.startsWith("v:") ? potezeVgrajenega(v.slice(2)) : potezeElementa(moji.find((e) => `m:${e.id}` === v)?.vsebina));
+    const slicice = (koren) => {
+      for (const cv of koren.querySelectorAll("canvas[data-slicica]")) slicicaElementa(cv, poteze(cv.dataset.slicica), { risiPotezo, ozadje: ozadjeSlicic() });
+    };
     const r = await okence(html, {
       t,
       esc,
       potrdi: t("zv.elements.insert"),
       razred: "zv-okence-elementi",
       ob: (d) => {
-        for (const cv of d.querySelectorAll("canvas[data-slicica]")) slicicaElementa(cv, poteze(cv.dataset.slicica), { risiPotezo, ozadje: ozadjeSlicic() });
+        const vstavi = d.querySelector('button[type="submit"]');
+        const prazno = d.querySelector(".zv-elementi-prazno");
+        vstavi.disabled = true; // »Vstavi« šele, ko je element izbran
+        slicice(d);
+        seznam.then(
+          (el) => {
+            if (!d.isConnected) return;
+            moji = el;
+            prazno.insertAdjacentHTML("beforebegin", moji.map((e) => ploscica(`m:${e.id}`, e.ime, e.id)).join(""));
+            slicice(d.querySelector("[data-moji]"));
+            prazno.textContent = t("zv.elements.none");
+            prazno.hidden = moji.length > 0;
+          },
+          () => d.isConnected && (prazno.textContent = t("zv.elements.offline")),
+        );
+        d.addEventListener("change", () => (vstavi.disabled = !d.querySelector('input[name="element"]:checked')));
         d.addEventListener("click", async (e) => {
           // dotik sličice (miška, prst) takoj vstavi; tipkovnica izbere s puščicami in potrdi z »Vstavi«
-          if (e.target.closest(".zv-element-izbira") && e.detail > 0) return void setTimeout(() => d.querySelector("form")?.requestSubmit(), 0);
+          if (e.target.closest(".zv-element-izbira") && e.detail > 0) return void setTimeout(() => d.isConnected && d.querySelector("form")?.requestSubmit(), 0);
           const b = e.target.closest("[data-element-brisi]");
           if (!b) return;
           const el = moji.find((x) => String(x.id) === b.dataset.elementBrisi);
@@ -486,8 +502,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
           }
           moji = moji.filter((x) => x !== el);
           b.closest(".zv-element").remove();
-          d.querySelector(".zv-elementi-prazno").hidden = moji.length > 0;
-          d.querySelector('input[name="element"]')?.focus();
+          prazno.textContent = t("zv.elements.none");
+          prazno.hidden = moji.length > 0;
+          vstavi.disabled = !d.querySelector('input[name="element"]:checked');
+          (d.querySelector('[data-moji] input[name="element"]') || d.querySelector('input[name="element"]'))?.focus();
           D.toast(t("zv.elements.deleted"));
         });
       },
@@ -503,6 +521,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const izb = pogon.izbor;
     const vsebina = izb && zapisElementa(izb.poteze);
     if (!vsebina?.poteze.length) return D.toast(t("zv.element.empty"));
+    // meje strežnika (server/zvezek.js MAX_ELEMENT_POTEZ, MAX_ELEMENT_B): prevelik izbor se ne pošlje zaman
+    if (vsebina.poteze.length > 800 || JSON.stringify(vsebina).length > 48_000) return D.toast(t("zv.err.zvezek_element_velik"));
     const v = await okence(
       `<h2>${esc(t("zv.element.title"))}</h2><canvas class="zv-element-predogled" aria-hidden="true"></canvas><label class="zv-polje"><span>${esc(t("zv.element.name"))}</span><input name="naslov" maxlength="40" required placeholder="${esc(t("zv.element.namePh"))}" autocomplete="off"></label>`,
       { t, esc, potrdi: t("zv.save"), ob: (d) => slicicaElementa(d.querySelector("canvas"), potezeElementa(vsebina), { risiPotezo, ozadje: ozadjeSlicic(), w: 160, h: 110 }) },

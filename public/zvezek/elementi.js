@@ -19,13 +19,14 @@ function os(x0, y0, x1, y1) {
 const crkaX = (x, y) => [crta([x - 4, y - 5], [x + 4, y + 5]), crta([x + 4, y - 5], [x - 4, y + 5])];
 const crkaY = (x, y) => [crta([x - 4, y - 5], [x, y]), crta([x + 4, y - 5], [x - 3, y + 7])];
 const ena = (x, y) => [crta([x - 2, y - 3], [x + 1, y - 6], [x + 1, y + 6])];
+const plus = (x, y) => [crta([x - 4, y], [x + 4, y]), crta([x, y - 4], [x, y + 4])];
 
-// Koordinatni sistem: osi čez 12 kvadratkov, izhodišče na sredini, oznaka na vsak kvadratek.
+// Koordinatni sistem: osi čez 12 kvadratkov, izhodišče na sredini, oznaka na vsak kvadratek, enota 1 na obeh oseh.
 function koordinatni() {
   const n = 12, s = (n / 2) * K, L = n * K;
   const p = [...os(0, s, L, s), ...os(s, L, s, 0)];
   for (let i = 1; i < n; i++) if (i !== n / 2) p.push(crta([i * K, s - 4], [i * K, s + 4]), crta([s - 4, i * K], [s + 4, i * K]));
-  return [...p, ...crkaX(L - 6, s + 16), ...crkaY(s + 14, 8)];
+  return [...p, ...ena(s + K, s + 16), ...ena(s - 12, s - K), ...crkaX(L - 6, s + 16), ...crkaY(s + 14, 8)];
 }
 // Enotski krog: osi, krog s polmerom 5 kvadratkov, oznaki 1 na obeh oseh, polmer pod kotom 40° z lokom kota.
 function enotski() {
@@ -59,9 +60,10 @@ function vezje() {
     crta([x + W, zy + zr], [x + W, H], [x + 8 * K, H]),
     crta([x + 8 * K, H], [x + 5.5 * K, H - K]),
     crta([x + 5 * K, H], [x, H], [x, sy + 6]),
-    // baterija: daljša plošča (+) zgoraj, krajša spodaj
+    // baterija (galvanski člen): daljša tanka plošča (+) zgoraj, krajša debela (−) spodaj
     crta([x - 12, sy - 6], [x + 12, sy - 6]),
-    crta([x - 6, sy + 6], [x + 6, sy + 6]),
+    { ...crta([x - 6, sy + 6], [x + 6, sy + 6]), d: 1 },
+    ...plus(x + 20, sy - 14),
   ];
 }
 export const VGRAJENI = Object.freeze({ koord: koordinatni, krog: enotski, vezje });

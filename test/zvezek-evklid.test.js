@@ -1196,7 +1196,7 @@ test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se v
     const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Elementi" } })).body.zvezek;
     const { ctx, p, napake } = await odpri(base, a);
     const odpriElemente = async () => {
-      if (await p.locator("[data-prip]").isVisible()) await p.locator("[data-prip]").click();
+      if (!(await p.locator("[data-elementi]").isVisible()) && (await p.locator("[data-prip]").isVisible())) await p.locator("[data-prip]").click();
       await p.locator("[data-elementi]").click();
       await p.locator(".zv-okence-elementi").waitFor({ state: "visible" });
     };
@@ -1251,11 +1251,12 @@ test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se v
       assert.equal(moji[0].ime, "Križ");
       assert.equal(moji[0].vsebina.poteze.length, 2);
       assert.equal(Math.min(moji[0].vsebina.poteze[0].t[0], moji[0].vsebina.poteze[1].t[0]), 0, "levi rob v 0");
-      // na drugi strani: vstavi svojega (tipkovnica: izbira in »Vstavi«)
+      // vstavi svojega (tipkovnica: izbira in »Vstavi«; brez izbire je »Vstavi« onemogočen)
       await p.keyboard.press("Escape");
       await p.locator('[data-orodje="pero"]').click();
       await odpriElemente();
       await d.locator(".zv-elementi-prazno").waitFor({ state: "hidden" });
+      assert.equal(await d.locator('button[type="submit"]').isDisabled(), true);
       await d.locator(`input[value="m:${moji[0].id}"]`).focus();
       await p.keyboard.press("Space");
       await p.waitForTimeout(200);
@@ -1275,6 +1276,29 @@ test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se v
       assert.equal((await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek/elementi`)).json()).elementi, a.sid)).length, 0);
       await d.locator("[data-zv-preklici]").click();
       assert.equal((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length, 4);
+      // na dnu strani: element ostane na strani in na kvadratkih
+      await p.keyboard.press("Escape");
+      await p.locator('[data-orodje="pero"]').click();
+      const oder = await p.locator(".zv-oder").boundingBox();
+      await p.mouse.move(oder.x + oder.width / 2, oder.y + oder.height / 2);
+      for (let k = 0; k < 6; k++) await p.mouse.wheel(0, 1500);
+      await p.waitForTimeout(300);
+      await p.evaluate(() => document.querySelector("[data-elementi]").click());
+      await d.waitFor({ state: "visible" });
+      await d.locator('label:has(input[value="v:vezje"])').click();
+      await d.waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+      st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.slice(4);
+      assert.ok(st.length > 5);
+      const tocke = st.flatMap((x) => {
+        const o = [];
+        for (let k = 0, X = 0, Y = 0; k < x.t.length; k += 3) (X += x.t[k]), (Y += x.t[k + 1]), o.push([X / 4, Y / 4]);
+        return o;
+      });
+      assert.ok(tocke.every(([x, y]) => x >= -1 && x <= 801 && y >= -1 && y <= 1121), "na strani");
+      assert.ok(Math.max(...tocke.map(([, y]) => y)) > 900, "pri dnu strani");
+      assert.equal(Math.min(...tocke.map(([x]) => x)) % 20, 0, "levi rob na črti kvadratka");
+      assert.equal(Math.min(...tocke.map(([, y]) => y)) % 20, 0, "zgornji rob na črti kvadratka");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
