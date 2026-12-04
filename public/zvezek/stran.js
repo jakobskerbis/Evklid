@@ -170,7 +170,7 @@ export function risiPotezo(c, s) {
     c.restore();
   } else if (s.r) {
     const a = c.globalAlpha;
-    if (s.f === 1) {
+    if (s.f === 1 && zapolnljiva(s)) {
       // polnilo (funkcija 21): prosojna barva črte pod obrobo (v e-papirju svetlo siva)
       c.fillStyle = barvaCrnila(s.b);
       c.globalAlpha = a * (epapir ? 0.12 : POLNILO_ALFA);

@@ -71,7 +71,7 @@
   "zv.err.zvezek_poln": "A füzeteid megteltek. Törölj egy régi oldalt vagy füzetet.",
   "zv.err.zvezek_zadnja": "Egy füzetnek legalább egy oldala kell legyen.",
   "zv.err.other": "Nem sikerült. Próbáld újra.",
-  "zv.hint": "Tartsd mozdulatlanul a tollat a vonás végén, és a vonal, kör, háromszög vagy téglalap kiegyenesedik. Firkálj át az íráson, hogy kitöröld.",
+  "zv.hint": "Tartsd mozdulatlanul a tollat a vonás végén, és a vonal, nyíl, kör, ellipszis, háromszög, téglalap vagy sokszög kiegyenesedik. Firkálj át az íráson, hogy kitöröld.",
   "zv.style": "Szín és vastagság",
   "zv.retry": "Újrapróbálás",
   "zv.close": "Bezárás",
@@ -355,6 +355,6 @@
   "zv.pen.kemicni": "Golyóstoll",
   "zv.pen.nalivno": "Töltőtoll",
   "zv.pen.svincnik": "Ceruza",
-  "zv.sel.fill": "Alakzat kitöltése",
+  "zv.sel.fill": "Alakzat kitöltése vagy a kitöltés törlése",
   "zv.sel.fillNone": "Csak zárt, kiegyenesített alakzatot tölthetsz ki. Rajzold meg, és a végén tartsd egy helyben a tollat, hogy kiegyenesedjen."
 }

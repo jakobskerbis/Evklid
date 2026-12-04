@@ -71,7 +71,7 @@
   "zv.err.zvezek_poln": "I quaderni sono pieni. Elimina una pagina o un quaderno vecchio.",
   "zv.err.zvezek_zadnja": "Un quaderno deve avere almeno una pagina.",
   "zv.err.other": "Non è riuscito. Riprova.",
-  "zv.hint": "Tieni ferma la penna alla fine del tratto e linea, cerchio, triangolo o rettangolo si raddrizzano. Scarabocchia sopra lo scritto per cancellarlo.",
+  "zv.hint": "Tieni ferma la penna alla fine del tratto e linea, freccia, cerchio, ellisse, triangolo, rettangolo o poligono si raddrizzano. Scarabocchia sopra lo scritto per cancellarlo.",
   "zv.style": "Colore e spessore",
   "zv.retry": "Riprova",
   "zv.close": "Chiudi",
@@ -355,6 +355,6 @@
   "zv.pen.kemicni": "Biro",
   "zv.pen.nalivno": "Stilografica",
   "zv.pen.svincnik": "Matita",
-  "zv.sel.fill": "Riempi forma",
+  "zv.sel.fill": "Riempi la forma o togli il riempimento",
   "zv.sel.fillNone": "Puoi riempire solo una forma chiusa e raddrizzata. Disegnala e alla fine tieni ferma la penna perché si raddrizzi."
 }

@@ -2,7 +2,7 @@
 // »zadrži za ravno« s pripenjanjem na karo, pravokotnik na karo, ravnilo. Brez brskalnika.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE, zapolnljiva } from "../public/zvezek/poteza.js";
+import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE, zapolnljiva, razrezi } from "../public/zvezek/poteza.js";
 import { svgStrani } from "../public/zvezek/tisk.js";
 import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, jeMnogokotnik, jeElipsa, jePuscica, tockePuscice, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
@@ -158,6 +158,48 @@ test("več oblik (funkcija 21): nagnjen štirikotnik, peterokotnik in šestkotni
   assert.equal(ravnaOblika(krogRoka(200, 200, 60))?.vrsta, "krog");
 });
 
+test("več oblik (funkcija 21): trapez, paralelogram in hiša niso pravokotnik; »4« in »A« nista lik; stranice ravne", () => {
+  // tresoča roka s točko na 1,5 enote (kot pisalo), deterministično
+  let seme = 7;
+  const sum = () => ((seme = (seme * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff - 0.5) * 1.5;
+  const crte = (o) => o.slice(1).flatMap((q, i) => {
+    const n = Math.ceil(Math.hypot(q[0] - o[i][0], q[1] - o[i][1]) / 1.5);
+    return Array.from({ length: n + 1 }, (_, k) => [o[i][0] + ((q[0] - o[i][0]) * k) / n + sum(), o[i][1] + ((q[1] - o[i][1]) * k) / n + sum(), 0.5]).slice(i ? 1 : 0);
+  });
+  const liki = {
+    trapez: [[100, 100], [200, 100], [230, 200], [100, 200], [100, 100]],
+    paralelogram: [[120, 100], [240, 100], [220, 200], [100, 200], [120, 100]],
+    hisa: [[100, 150], [150, 100], [200, 150], [200, 220], [100, 220], [100, 150]],
+  };
+  for (const [ime, o] of Object.entries(liki)) {
+    const r = ravnaOblika(crte(o), { karo: true });
+    assert.equal(r?.vrsta, "mnogokotnik", ime);
+    assert.equal(r.pts.length, o.length, ime);
+    assert.ok(r.pts.every((q, i) => Math.hypot(q[0] - o[i][0], q[1] - o[i][1]) < 1.5), `${ime} ${JSON.stringify(r.pts)}`);
+  }
+  // vodoravni stranici trapeza sta točno vodoravni (poravnana smer), čeprav oglišča niso vsa na karu
+  const t = ravnaOblika(crte(liki.trapez), { karo: true }).pts;
+  assert.ok(Math.abs(t[0][1] - t[1][1]) < 1e-9 && Math.abs(t[2][1] - t[3][1]) < 1e-9);
+  assert.equal(ravnaOblika(crte([[60, 100], [60, 0], [0, 70], [80, 70]])), null, "4");
+  assert.equal(ravnaOblika(crte([[0, 100], [40, 0], [80, 100], [60, 50], [20, 50]])), null, "A");
+  assert.equal(ravnaOblika(crte([[100, 100], [260, 100], [260, 180], [100, 180], [100, 100]]))?.vrsta, "pravokotnik");
+  // nagnjen podolgovat pravokotnik (200 × 50, 17° in 29°)
+  const vrt = (o, k) => o.map(([x, y]) => [300 + (x - 300) * Math.cos(k) - (y - 300) * Math.sin(k), 300 + (x - 300) * Math.sin(k) + (y - 300) * Math.cos(k)]);
+  for (const st of [17, 29]) assert.equal(ravnaOblika(crte(vrt([[200, 275], [400, 275], [400, 325], [200, 325], [200, 275]], (st * Math.PI) / 180)))?.vrsta, "mnogokotnik", `${st}°`);
+  // srednje velike elipse z gladkim tresljajem ostanejo elipse (ne 7- ali 8-kotnik)
+  for (const [a, b] of [[25, 15], [40, 20], [30, 22], [60, 30]]) {
+    let nx = 0, ny = 0;
+    const N = Math.ceil((Math.PI * (a + b) * 1.1) / 1.5);
+    const e = Array.from({ length: N + 1 }, (_, i) => {
+      const u = 0.3 + (i / N) * (2 * Math.PI + 0.1);
+      nx = 0.8 * nx + 0.27 * sum();
+      ny = 0.8 * ny + 0.27 * sum();
+      return [200 + a * Math.cos(u) + nx, 200 + b * Math.sin(u) + ny, 0.5];
+    });
+    assert.equal(ravnaOblika(e)?.vrsta, "elipsa", `${a} × ${b}`);
+  }
+});
+
 test("več oblik (funkcija 21): elipsa (tudi nagnjena) postane elipsa; skoraj vodoravna se poravna, na karu na kvadratke", () => {
   const e = jeElipsa(krogRoka(300, 300, 50, { sx: 1.6 }));
   assert.ok(e && Math.abs(e.x - 300) < 4 && Math.abs(e.y - 300) < 4 && Math.abs(Math.max(e.a, e.b) - 80) < 6 && Math.abs(Math.min(e.a, e.b) - 50) < 5, JSON.stringify(e));
@@ -220,6 +262,13 @@ test("polnilo (funkcija 21): le sklenjen raven lik peresa; zapis in strežnik, t
     if (q.r === undefined) delete q.r;
     assert.ok(cistaVsebina({ v: 1, poteze: [q], predmeti: [] }).napaka, JSON.stringify(slab));
   }
+  // radirka razreže lik: kosi niso sklenjeni in nimajo polnila
+  const kosi = razrezi(lik1, lik1.pts[10][0], lik1.pts[10][1], 6);
+  assert.ok(kosi.length >= 1 && kosi.every((k) => k.f === undefined && k.r === 1), JSON.stringify(kosi.map((k) => [k.f, k.r])));
+  // odprta poteza z f (star zapis) se v tisku ne zapolni
+  assert.ok(!svgStrani({ predloga: "prazno", poteze: [{ ...lik1, pts: lik1.pts.slice(0, 30) }] }).includes("fill-opacity"));
+  // svinčnik: prosojnost le na črti, polnilo kot na zaslonu
+  assert.match(svgStrani({ predloga: "prazno", poteze: [{ ...lik1, k: 2 }] }), /fill-opacity="0\.22"[^>]*stroke-opacity="0\.65"/);
   const svg = svgStrani({ predloga: "prazno", poteze: [lik1] });
   assert.match(svg, /fill="#[0-9A-Fa-f]{6}" fill-opacity="0\.22" stroke="#/);
   assert.ok(!svgStrani({ predloga: "prazno", poteze: [{ ...lik1, f: undefined }] }).includes("fill-opacity"));

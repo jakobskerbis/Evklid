@@ -1451,10 +1451,12 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
       // okence (z vrsto za urejanje) je v zaslonu, gumbi vsaj 44 točk
       const o = await okence.evaluate((el) => {
         const r = el.getBoundingClientRect();
-        return { l: r.left, d: r.right, g: [...el.querySelectorAll(".zv-izbor-uredi button")].map((b) => b.getBoundingClientRect().width) };
+        const gumbi = [...el.querySelectorAll(".zv-izbor-uredi button")].map((b) => b.getBoundingClientRect());
+        return { l: r.left, d: r.right, g: gumbi.map((b) => b.width), desno: Math.max(...gumbi.map((b) => b.right)) };
       });
-      assert.ok(o.l >= 0 && o.d <= 360, JSON.stringify(o));
-      assert.ok(o.g.length === 6 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
+      assert.ok(o.l >= 0 && o.d <= 360 && o.desno <= o.d, JSON.stringify(o));
+      // tri barve, polnilo (funkcija 21), kopiraj, izreži, izbriši
+      assert.ok(o.g.length === 7 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
       const y = async () => p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
       const prej = await y();

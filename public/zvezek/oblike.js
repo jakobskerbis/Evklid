@@ -88,6 +88,11 @@ export function jePravokotnik(pts) {
   // Oglišča (Douglas–Peucker): 4 vogali (sklenjena poteza ima še ponovljen začetek).
   const v = douglasPeucker(pts, Math.max(4, 0.08 * Math.min(b.w, b.h)));
   if (v.length < 4 || v.length > 7) return null;
+  // vogali lika so v vogalih okvirja (trapez, paralelogram in »hiša« niso pravokotnik; funkcija 21)
+  const o = ogliscaLika(pts, Math.max(4, 0.06 * Math.max(b.w, b.h)));
+  const tolV = Math.max(6, 0.15 * Math.min(b.w, b.h));
+  const vogali = [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]];
+  if (o.length !== 4 || !vogali.every(([x, y]) => o.some((q) => Math.hypot(q[0] - x, q[1] - y) <= tolV))) return null;
   return { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 };
 }
 
@@ -197,6 +202,9 @@ export function jeMnogokotnik(pts) {
   if (v.length < 4 || v.length > 8) return null;
   const n = v.length;
   const str = v.map((p, i) => Math.hypot(v[(i + 1) % n][0] - p[0], v[(i + 1) % n][1] - p[1]));
+  // konec mora biti res pri začetku (»4« ali »A« v eni potezi nista lik s stranico, ki je ni)
+  const vrzel = Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
+  if (vrzel > Math.max(2 * eps, 0.3 * Math.min(...str))) return null;
   const obseg = str.reduce((a, c) => a + c, 0);
   if (Math.min(...str) < Math.max(8, 0.5 * (obseg / n) * (n > 5 ? 0.6 : 0.5))) return null;
   const tol = Math.max(4, 0.07 * Math.max(b.w, b.h));
@@ -204,10 +212,44 @@ export function jeMnogokotnik(pts) {
   const odmiki = pts.map(([x, y]) => odmik(x, y));
   if (odmiki.filter((d) => d <= tol).length / pts.length < 0.9) return null;
   // stranice so ravne: povprečen odmik od njih je majhen (krog ali elipsa ima loke med oglišči, odmik ~⅓ eps)
-  if (odmiki.reduce((a, d) => a + d, 0) / pts.length > Math.max(0.2 * eps, 1)) return null;
+  if (odmiki.reduce((a, d) => a + d, 0) / pts.length > Math.max(0.25 * eps, 1.2)) return null;
   // obseg lika je blizu dolžini poteze (ni spirala ali dvojna zanka)
   if (Math.abs(dolzina(pts) - obseg) > 0.25 * obseg) return null;
-  return v;
+  return ravneStranice(pts, v);
+}
+
+// Stranice lika iz točk poteze (premica skozi točke vsake stranice, brez konca ob ogliščih), smer blizu 0°, 45° ali
+// 90° se poravna; oglišča so presečišča sosednjih premic (skoraj vzporedni sosednji stranici: prvotno oglišče).
+function ravneStranice(pts, v) {
+  const n = v.length;
+  const premice = v.map((A, i) => {
+    const B = v[(i + 1) % n], l = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    const t = pts.filter(([x, y]) => {
+      if (Math.min(Math.hypot(x - A[0], y - A[1]), Math.hypot(x - B[0], y - B[1])) < 0.15 * l) return false;
+      const d = doDaljice(x, y, A, B);
+      return v.every((P, j) => j === i || doDaljice(x, y, P, v[(j + 1) % n]) >= d);
+    });
+    let cx, cy, kot;
+    if (t.length >= 3) {
+      cx = t.reduce((a, p) => a + p[0], 0) / t.length;
+      cy = t.reduce((a, p) => a + p[1], 0) / t.length;
+      let sxx = 0, syy = 0, sxy = 0;
+      for (const [x, y] of t) (sxx += (x - cx) ** 2), (syy += (y - cy) ** 2), (sxy += (x - cx) * (y - cy));
+      kot = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+    } else [cx, cy, kot] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, Math.atan2(B[1] - A[1], B[0] - A[0])];
+    const st = (kot * 180) / Math.PI, cilj = Math.round(st / 45) * 45;
+    if (Math.abs(st - cilj) <= PRAG_KOTA) kot = (cilj * Math.PI) / 180;
+    return { cx, cy, dx: Math.cos(kot), dy: Math.sin(kot) };
+  });
+  return v.map((P, i) => {
+    const a = premice[(i + n - 1) % n], b = premice[i];
+    const det = a.dx * b.dy - a.dy * b.dx;
+    if (Math.abs(det) < 0.2) return P;
+    const s = ((b.cx - a.cx) * b.dy - (b.cy - a.cy) * b.dx) / det;
+    const Q = [a.cx + s * a.dx, a.cy + s * a.dy];
+    // presečišče daleč od narisanega oglišča (ostra konica): prvotno oglišče
+    return Math.hypot(Q[0] - P[0], Q[1] - P[1]) > 0.25 * Math.hypot(b.cx - a.cx, b.cy - a.cy) + 6 ? P : Q;
+  });
 }
 
 // Ali je poteza približno elipsa (tudi nagnjena): { x, y, a, b, kot } ali null. Smer osi iz kovariance točk (glavne
@@ -233,7 +275,9 @@ export function jeElipsa(pts) {
   let vrzel = 2 * Math.PI - (koti[n - 1] - koti[0]);
   for (let i = 1; i < n; i++) vrzel = Math.max(vrzel, koti[i] - koti[i - 1]);
   if (vrzel > Math.PI / 5) return null;
-  return { x: mx + cu * c - cv * sn, y: my + cu * sn + cv * c, a, b, kot };
+  // povprečna razdalja točk od elipse (približno), za primerjavo z mnogokotnikom
+  const odmik = (r.reduce((s, q) => s + Math.abs(q - 1), 0) / n) * Math.sqrt(a * b);
+  return { x: mx + cu * c - cv * sn, y: my + cu * sn + cv * c, a, b, kot, odmik };
 }
 
 // Ali je poteza puščica (vektor) v eni potezi: daljica od A do B, nato krak konice, nazaj v B in drugi krak.
@@ -311,15 +355,22 @@ export function ravnaOblika(pts, { karo = false } = {}) {
     }
     return { vrsta: "pravokotnik", pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]] };
   }
-  const m = jeMnogokotnik(p);
+  // elipsa ali mnogokotnik: srednje velika elipsa ima pri tresoči roki 6–8 »oglišč«, pravilen šestkotnik je skoraj
+  // elipsa; ko ustrezata oba, zmaga tisti, ki se točkam bolje prilega
+  const e = jeElipsa(p);
+  let m = jeMnogokotnik(p);
+  if (m && e) {
+    const odmikLika = p.reduce((s, [x, y]) => s + Math.min(...m.map((q, i) => doDaljice(x, y, q, m[(i + 1) % m.length]))), 0) / p.length;
+    if (e.odmik <= odmikLika) m = null;
+  }
   if (m) {
-    // na karu oglišča na presečišča, razen če bi se lik sesedel
-    const pp = karo ? m.map((o) => pripniTocko(o)) : m;
-    const v = ploscinaLika(pp) >= 0.7 * ploscinaLika(m) && new Set(pp.map(String)).size === pp.length ? pp : m;
+    // na karu vsa oglišča na presečišča ali nobeno (sicer stranice niso več vzporedne), lik se ne sme sesesti
+    const pp = m.map((o) => pripniTocko(o));
+    const vsa = karo && pp.every((q, i) => q[0] !== m[i][0] || q[1] !== m[i][1] || (q[0] % KARO === 0 && q[1] % KARO === 0));
+    const v = vsa && ploscinaLika(pp) >= 0.7 * ploscinaLika(m) && new Set(pp.map(String)).size === pp.length ? pp : m;
     return { vrsta: "mnogokotnik", pts: [...v, v[0]] };
   }
-  const e = jeElipsa(p);
-  if (e) {
+  if (e && !m) {
     let { x, y, a, b, kot } = e;
     // skoraj vodoravna ali navpična elipsa se poravna (osi vzporedni robovom strani)
     const st = ((kot * 180) / Math.PI + 180) % 90;

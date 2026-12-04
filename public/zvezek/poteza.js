@@ -168,6 +168,7 @@ export function razrezi(s, x, y, r) {
     .flatMap((k) => {
       const n = { ...s, pts: k, okvir: okvir(k) };
       delete n._pot;
+      delete n.f; // kos lika ni več sklenjen: brez polnila (funkcija 21)
       return razdeli(n).map((d) => (d === n ? d : { ...d, okvir: okvir(d.pts) }));
     });
 }
