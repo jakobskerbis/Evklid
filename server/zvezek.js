@@ -136,7 +136,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"];
 export const MAX_PREDMETOV = 60;
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/; // public/zvezek/povezave.js CILJ
 export const OZNAKE_ZAPISOV = ["ponovi", "vprasaj", "pomembno"]; // public/zvezek/oznake.js OZNAKE
@@ -153,6 +153,11 @@ export function cistPredmet(p) {
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...osnova, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
+  // natisnjen zapis (funkcija 31): v = velikost pisave, b = barva črnila kot pri peresu (ne Evklidova zelena)
+  if (p.vrsta === "tisk") {
+    const b = typeof p.b === "string" && (PERO_BARVE.includes(p.b) || (LASTNA_BARVA.test(p.b) && !podobnaZeleni(p.b)));
+    return b && stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v), b: p.b } : null;
+  }
   // korak (preveri korak): vnos je vrstica »potem«, pred vrstica »prej«
   if (p.vrsta === "korak") {
     const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);

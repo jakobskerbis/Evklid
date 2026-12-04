@@ -141,7 +141,6 @@
   "zv.slider": "Valore di {ime}",
   "zv.hint.btn": "Suggerimento",
   "zv.ask.btn": "Chiedi al tutor",
-  "zv.copyAs.btn": "Copia come LaTeX",
   "zv.copyAs.tex": "Copia LaTeX",
   "zv.copyAs.text": "Copia testo",
   "zv.copyAs.doneTex": "LaTeX copiato. Incollalo in un editor che conosce LaTeX (Overleaf, Word …).",
@@ -468,5 +467,11 @@
   "zv.parent.desc": "Perché tuo figlio possa cercare nella propria scrittura a mano nel Quaderno, Evklid invia ogni pagina modificata al fornitore di intelligenza artificiale Anthropic, che trascrive la scrittura in testo. La trascrizione è cifrata e serve solo alla ricerca. Per i minori di 15 anni è disattivata finché non la attivi; quando la disattivi, cancelliamo le trascrizioni già fatte. La scrittura e tutto il resto nel Quaderno funzionano sempre.",
   "zv.parent.allow": "Consenti la ricerca nella scrittura a mano",
   "zv.parent.over15": "15 anni o più: non serve il permesso.",
-  "zv.parent.saved": "Salvato."
+  "zv.parent.saved": "Salvato.",
+  "zv.typeset.btn": "Stampa o copia",
+  "zv.typeset.do": "Stampa sulla pagina",
+  "zv.typeset.save": "Salva",
+  "zv.typeset.noTex": "Non riesco a stamparlo. Correggilo.",
+  "zv.typeset.done": "Scrittura a mano stampata. Annulla la riporta.",
+  "zv.search.src.tisk": "Stampato"
 }

@@ -1469,9 +1469,9 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
       console.log("# okence laso 360 px: višina", Math.round(o.h));
       assert.ok(o.h <= 251, `okence laso ni višje kot pred funkcijama 22 in 23 (manjše je boljše): ${o.h}`);
       assert.ok(o.l >= 0 && o.d <= 360 && o.desno <= o.d, JSON.stringify(o));
-      // Kopiraj kot LaTeX (funkcija 22): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
+      // Natisni ali kopiraj (funkciji 22 in 31): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
       assert.ok(o.lx.w <= 48 && o.lx.d <= o.d, JSON.stringify(o));
-      assert.equal(await p.getByRole("button", { name: "Kopiraj kot LaTeX" }).count(), 1);
+      assert.equal(await p.getByRole("button", { name: "Natisni ali kopiraj" }).count(), 1);
       // Označi (funkcija 23): prav tako le ikona
       assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
       assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);

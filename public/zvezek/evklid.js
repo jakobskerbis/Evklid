@@ -14,10 +14,12 @@
 //                                                   (sk: 1 = skrit do dotika, funkcija 5)
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
 //                                                   oz? označene posebne točke (»0ext0«, ideja 7)
+//   { vrsta: "tisk",  id, x, y, v, vnos, c, b }     natisnjen učenčev zapis namesto rokopisa (funkcija 31): KaTeX v
+//                                                   barvi črnila b, x = levi rob, y = sredina, v = velikost pisave
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, FORMATI, MAX_W, MAX_H } from "./poteza.js";
+import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
@@ -25,7 +27,7 @@ import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 // cilj povezave (funkcija 24, public/zvezek/povezave.js CILJ; server/zvezek.js CILJ_POVEZAVE)
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/;
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -38,6 +40,8 @@ export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zele
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
 export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TEMA
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
+// barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
+export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
 export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
@@ -50,6 +54,8 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...o, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
+  // natisnjen zapis (funkcija 31): b = barva črnila učenca (ne Evklidova zelena)
+  if (p.vrsta === "tisk") return stevilo(p.v, 8, 120) && pravaBarvaTiska(p.b) ? { ...o, v: z1(p.v), b: p.b } : null;
   // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, tocke po delih (server/zvezek.js cistiTockeNaloge)
   if (p.vrsta === "naloga") {
     const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
@@ -958,6 +964,27 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
+}
+
+// Natisnjen zapis (funkcija 31) v element: zapis (ne rezultat) v KaTeX, barva črnila iz CSS (--zv-tisk, zvezek.js).
+// Velikost p.v; zapis, ki bi segel čez desni rob strani, se pomanjša (vsaj na pol), da ostane na strani.
+// mere: [W, H] strani. Vrne { tex } ali null (zapisa ni mogoče izrisati: element pokaže »?« in vnos za bralnik).
+export const ROB_TISKA = 8;
+export async function izrisiTisk(el, p, { izrisiTex, mere: [STRAN_W] = FORMATI.a4 }) {
+  const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, zaTex: true }).catch(() => null);
+  el.style.fontSize = `${p.v}px`;
+  if (!r?.tex) {
+    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    el.dataset.ok = "0";
+    return null;
+  }
+  el.innerHTML = izrisiTex(r.tex);
+  el.dataset.ok = "1";
+  // širina brez povečave pogleda (offsetWidth ne upošteva transform: scale)
+  const prostor = STRAN_W - ROB_TISKA - (p.x || 0);
+  const w = el.isConnected ? el.offsetWidth : 0;
+  if (w > prostor && prostor > 0) el.style.fontSize = `${Math.max(p.v / 2, (p.v * prostor) / w).toFixed(2)}px`;
+  return { tex: r.tex };
 }
 
 // --- pisava roke (j 2. 12. 2026: »vse naj bo kot napisano z roko v zvezek«; grafi in osi natančni, »le pisava ročna«) ---

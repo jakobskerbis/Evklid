@@ -141,7 +141,6 @@
   "zv.slider": "{ime} értéke",
   "zv.hint.btn": "Tipp",
   "zv.ask.btn": "Kérdezd az oktatót",
-  "zv.copyAs.btn": "Másolás LaTeX-ként",
   "zv.copyAs.tex": "LaTeX másolása",
   "zv.copyAs.text": "Szöveg másolása",
   "zv.copyAs.doneTex": "A LaTeX a vágólapon van. Illeszd be egy LaTeX-et ismerő szerkesztőbe (Overleaf, Word …).",
@@ -468,5 +467,11 @@
   "zv.parent.desc": "Hogy gyermeke a Füzetben a saját kézírásában kereshessen, Evklid minden módosított oldalt elküld az Anthropic mesterségesintelligencia-szolgáltatónak, amely a kézírást szöveggé írja át. Az átirat titkosított, és csak a keresést szolgálja. 15 év alatt ki van kapcsolva, amíg Ön be nem kapcsolja; kikapcsoláskor a már elkészült átiratokat töröljük. Az írás és minden más a Füzetben mindig működik.",
   "zv.parent.allow": "Kézírásban való keresés engedélyezése",
   "zv.parent.over15": "15 éves vagy idősebb: nincs szükség engedélyre.",
-  "zv.parent.saved": "Mentve."
+  "zv.parent.saved": "Mentve.",
+  "zv.typeset.btn": "Nyomtatott alak vagy másolás",
+  "zv.typeset.do": "Nyomtatott alakra az oldalon",
+  "zv.typeset.save": "Mentés",
+  "zv.typeset.noTex": "Ezt nem tudom nyomtatott alakra írni. Javítsd ki.",
+  "zv.typeset.done": "A kézírás nyomtatott alakra váltva. A Visszavonás visszahozza.",
+  "zv.search.src.tisk": "Nyomtatott"
 }

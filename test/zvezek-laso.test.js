@@ -171,6 +171,21 @@ test("preveri korak: izbor v vrstice, zadnji dve sta korak", () => {
   assert.equal(dveVrstici([]), null);
 });
 
+test("natisnjen zapis (funkcija 31): strežnik in odjemalec sprejmeta barvo učenca, Evklidove zelene ne", () => {
+  const tisk = { vrsta: "tisk", id: "ptisk1", x: 120, y: 300, v: 27, vnos: "x^2+2x=0", c: 1, b: "modra" };
+  assert.deepEqual(cistPredmet(tisk), tisk);
+  for (const b of ["grafit", "rdeca", "rjava", "#3366cc"]) assert.deepEqual(cistPredmet({ ...tisk, b }), { ...tisk, b }, b);
+  for (const p of [tisk, { ...tisk, b: "#3366cc", k: 1 }]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // brez barve, Evklidova zelena, zelenkasta lastna, neznana; velikost zunaj 8–120
+  for (const slab of [{ b: undefined }, { b: "zelena" }, { b: "#1e7f4f" }, { b: "#22aa55" }, { b: "rumena" }, { b: 3 }, { v: 4 }, { v: 200 }, { v: undefined }]) {
+    assert.equal(cistPredmet({ ...tisk, ...slab }), null, JSON.stringify(slab));
+    assert.equal(predmetIzZapisa({ ...tisk, ...slab }), null, JSON.stringify(slab));
+  }
+  // neznana polja odpadejo; »tisk« je med vrstami, ki jih zna izbor peresa
+  assert.deepEqual(cistPredmet({ ...tisk, tex: "\\alert{}" }), tisk);
+  assert.ok(zmoreIzbor([{ o: "pero", pts: [[0, 0]] }]).includes("tisk"));
+});
+
 test("živi predmeti: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
   assert.equal(MAX_PREDMETOV, MAX_S);
   const racun = { vrsta: "racun", id: "pabc1", x: 212.04, y: 320, v: 24, vnos: "2+3*4", c: 1 };

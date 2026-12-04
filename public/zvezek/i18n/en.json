@@ -141,7 +141,6 @@
   "zv.slider": "Value of {ime}",
   "zv.hint.btn": "Hint",
   "zv.ask.btn": "Ask the tutor",
-  "zv.copyAs.btn": "Copy as LaTeX",
   "zv.copyAs.tex": "Copy LaTeX",
   "zv.copyAs.text": "Copy text",
   "zv.copyAs.doneTex": "LaTeX copied. Paste it into an editor that knows LaTeX (Overleaf, Word …).",
@@ -468,5 +467,11 @@
   "zv.parent.desc": "So that your child can search their handwriting in Notebook, Evklid sends each changed page to the AI provider Anthropic, which transcribes the handwriting into text. The transcript is encrypted and used only for search. For children under 15 it is off until you turn it on; when you turn it off, existing transcripts are deleted. Writing and everything else in Notebook always works.",
   "zv.parent.allow": "Allow handwriting search",
   "zv.parent.over15": "15 or older: no permission needed.",
-  "zv.parent.saved": "Saved."
+  "zv.parent.saved": "Saved.",
+  "zv.typeset.btn": "Typeset or copy",
+  "zv.typeset.do": "Typeset on page",
+  "zv.typeset.save": "Save",
+  "zv.typeset.noTex": "I can't typeset this. Fix it first.",
+  "zv.typeset.done": "Handwriting typeset. Undo brings it back.",
+  "zv.search.src.tisk": "Typeset"
 }

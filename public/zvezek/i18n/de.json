@@ -141,7 +141,6 @@
   "zv.slider": "Wert von {ime}",
   "zv.hint.btn": "Tipp",
   "zv.ask.btn": "Tutor fragen",
-  "zv.copyAs.btn": "Als LaTeX kopieren",
   "zv.copyAs.tex": "LaTeX kopieren",
   "zv.copyAs.text": "Text kopieren",
   "zv.copyAs.doneTex": "LaTeX ist in der Zwischenablage. Füge es in einen Editor ein, der LaTeX kennt (Overleaf, Word …).",
@@ -468,5 +467,11 @@
   "zv.parent.desc": "Damit Ihr Kind im Heft in seiner Handschrift suchen kann, sendet Evklid jede geänderte Seite an den KI-Anbieter Anthropic, der die Handschrift in Text umschreibt. Die Abschrift ist verschlüsselt und dient nur der Suche. Für Kinder unter 15 Jahren ist sie ausgeschaltet, bis Sie sie einschalten; beim Ausschalten löschen wir vorhandene Abschriften. Schreiben und alles andere im Heft funktioniert immer.",
   "zv.parent.allow": "Suche in der Handschrift erlauben",
   "zv.parent.over15": "15 Jahre oder älter: keine Erlaubnis nötig.",
-  "zv.parent.saved": "Gespeichert."
+  "zv.parent.saved": "Gespeichert.",
+  "zv.typeset.btn": "Setzen oder kopieren",
+  "zv.typeset.do": "Auf der Seite setzen",
+  "zv.typeset.save": "Speichern",
+  "zv.typeset.noTex": "Das kann ich nicht setzen. Korrigiere es.",
+  "zv.typeset.done": "Handschrift gesetzt. Rückgängig holt sie zurück.",
+  "zv.search.src.tisk": "Gesetzt"
 }
