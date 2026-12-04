@@ -325,5 +325,16 @@
   "zv.ink.vijolicna": "Violett",
   "zv.ink.roza": "Rosa",
   "zv.ink.oranzna": "Orange",
-  "zv.ink.rjava": "Braun"
+  "zv.ink.rjava": "Braun",
+  "zv.similar.btn": "Ähnliche Aufgabe",
+  "zv.similar.title": "Ähnliche Übungsaufgabe",
+  "zv.similar.source": "Thema: {tema} · Aufgabe von Evklid",
+  "zv.similar.show": "Lösung zeigen",
+  "zv.similar.another": "Noch eine",
+  "zv.similar.solution": "Lösung",
+  "zv.similar.none": "Für diese Aufgabe hat Evklid noch keine ähnlichen Aufgaben.",
+  "zv.similar.fail": "Eine ähnliche Aufgabe konnte nicht erstellt werden. Versuche es erneut.",
+  "zv.search.src.vaja": "Übung",
+  "zv.similar.answer": "Antwort:",
+  "zv.similar.steps": "Lösungsweg:"
 }

@@ -325,5 +325,16 @@
   "zv.ink.vijolicna": "Lila",
   "zv.ink.roza": "Rózsaszín",
   "zv.ink.oranzna": "Narancs",
-  "zv.ink.rjava": "Barna"
+  "zv.ink.rjava": "Barna",
+  "zv.similar.btn": "Hasonló feladat",
+  "zv.similar.title": "Hasonló gyakorló feladat",
+  "zv.similar.source": "Téma: {tema} · a feladatot Evklid készítette",
+  "zv.similar.show": "Megoldás mutatása",
+  "zv.similar.another": "Még egy",
+  "zv.similar.solution": "Megoldás",
+  "zv.similar.none": "Ehhez a feladathoz Evklidnek még nincs hasonló feladata.",
+  "zv.similar.fail": "Nem sikerült hasonló feladatot készíteni. Próbáld újra.",
+  "zv.search.src.vaja": "Gyakorlás",
+  "zv.similar.answer": "Válasz:",
+  "zv.similar.steps": "Megoldás menete:"
 }

@@ -325,5 +325,16 @@
   "zv.ink.vijolicna": "Ljubičasto",
   "zv.ink.roza": "Ružičasto",
   "zv.ink.oranzna": "Narančasto",
-  "zv.ink.rjava": "Smeđe"
+  "zv.ink.rjava": "Smeđe",
+  "zv.similar.btn": "Sličan zadatak",
+  "zv.similar.title": "Sličan zadatak za vježbu",
+  "zv.similar.source": "Tema: {tema} · zadatak je sastavio Evklid",
+  "zv.similar.show": "Prikaži rješenje",
+  "zv.similar.another": "Još jedan",
+  "zv.similar.solution": "Rješenje",
+  "zv.similar.none": "Za ovaj zadatak Evklid još nema sličnih zadataka.",
+  "zv.similar.fail": "Sličan zadatak nije moguće pripremiti. Pokušaj ponovno.",
+  "zv.search.src.vaja": "Vježba",
+  "zv.similar.answer": "Odgovor:",
+  "zv.similar.steps": "Postupak:"
 }

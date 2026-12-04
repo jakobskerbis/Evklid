@@ -713,3 +713,29 @@ test("podvojena stran (funkcija 9) nima jezička, prepis za iskanje gre zraven b
     assert.deepEqual(prepisi.map((x) => [x.stran_id, x.razlicica]), [[s1.id, 2], [d.id, 1], [k.id, 1]]);
   });
 });
+
+test("podobna naloga (funkcija 14): iz naloge na strani ali teme, brez AI; brez teme 404, tuj profil ne, vaja se shrani", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const r = await c(`${pot}/podobna`, { method: "POST", body: { vnos: "MATURA-MAT-OR-2025-spomladanski#1-A1" } });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const v = r.body.vaja;
+    assert.equal(v.tema, "MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti");
+    assert.ok(v.besedilo && v.resitev && v.ime);
+    const se = await c(`${pot}/podobna`, { method: "POST", body: { tema: v.tema } });
+    assert.equal(se.body.vaja.tema, v.tema);
+    for (const telo of [{ vnos: "NPZ9-BIO-2020-redni#7" }, { vnos: "x" }, { tema: "MAT-SS-1/ni-je" }, { tema: "a b" }, {}])
+      assert.deepEqual([(await c(`${pot}/podobna`, { method: "POST", body: telo })).status, JSON.stringify(telo)], [404, JSON.stringify(telo)]);
+    // vaja na strani se shrani in vrne enaka
+    const z = (await c(pot, { method: "POST", body: { naslov: "Vaja" } })).body.zvezek;
+    const st = (await c(`${pot}/${z.id}`)).body.strani[0];
+    const p = { vrsta: "vaja", id: "pv1", x: 20, y: 20, w: 760, h: 200, vnos: v.ime, c: 1, besedilo: v.besedilo, resitev: v.resitev, ...(v.odgovor ? { odgovor: v.odgovor } : {}), tema: v.tema };
+    const put = await c(`${pot}/${z.id}/strani/${st.id}`, { method: "PUT", body: { razlicica: st.razlicica, vsebina: { v: 1, poteze: [], predmeti: [p] } } });
+    assert.equal(put.status, 200, JSON.stringify(put.body));
+    assert.deepEqual((await c(`${pot}/${z.id}`)).body.strani[0].vsebina.predmeti, [p]);
+    // drug račun ne more klicati za tuj profil
+    const b = await signup(A.replace("jaz", "jaz2"));
+    assert.notEqual((await b.c(`${pot}/podobna`, { method: "POST", body: { tema: v.tema } })).status, 200);
+  });
+});

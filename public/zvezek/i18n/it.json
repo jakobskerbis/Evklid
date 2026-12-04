@@ -325,5 +325,16 @@
   "zv.ink.vijolicna": "Viola",
   "zv.ink.roza": "Rosa",
   "zv.ink.oranzna": "Arancione",
-  "zv.ink.rjava": "Marrone"
+  "zv.ink.rjava": "Marrone",
+  "zv.similar.btn": "Esercizio simile",
+  "zv.similar.title": "Esercizio simile per allenarti",
+  "zv.similar.source": "Argomento: {tema} · esercizio creato da Evklid",
+  "zv.similar.show": "Mostra soluzione",
+  "zv.similar.another": "Un altro",
+  "zv.similar.solution": "Soluzione",
+  "zv.similar.none": "Per questo esercizio Evklid non ha ancora esercizi simili.",
+  "zv.similar.fail": "Impossibile preparare un esercizio simile. Riprova.",
+  "zv.search.src.vaja": "Esercitazione",
+  "zv.similar.answer": "Risposta:",
+  "zv.similar.steps": "Procedimento:"
 }

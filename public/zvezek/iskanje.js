@@ -25,8 +25,8 @@ export function besedilaStrani(st, naloge = null, rokopis = null) {
   const r = st.id != null && potezPeresa(st) >= MIN_POTEZ && rokopis?.get(st.id)?.besedilo;
   if (r) out.push({ vir: "rokopis", besedilo: r });
   for (const p of st.predmeti || []) {
-    if (p.vrsta === "foto")
-      out.push({ vir: "foto", besedilo: povzetek(p.besedilo, 3000) });
+    if (p.vrsta === "foto" || p.vrsta === "vaja")
+      out.push({ vir: p.vrsta, besedilo: povzetek(p.besedilo, 3000) });
     else if (p.vrsta === "naloga")
       out.push({
         vir: "naloga",
