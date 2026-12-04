@@ -1551,11 +1551,27 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
   // Predstavitev (ideja 42): ena stran čez cel zaslon, laserski kazalec namesto pisanja (public/zvezek/predstavitev.js)
   let predstavitev = null;
+  let zapiram = false; // zvezek se zapira: po predstavitvi nič ne odpiraj znova
   function predstavi() {
     if (predstavitev) return;
     plosca?.zapri();
+    // izbor, okno povečave in lekcija bi ostali pod plastjo (izbor bi Delete še brisal)
+    pogon.pocistiIzbor();
     okenceIzbora?.postavi(null);
-    predstavitev = zacniPredstavitev(koren, { pogon, n: () => strani.length, t, icon, esc, obKoncu: () => (predstavitev = null) });
+    if (povecava) zapriPovecavo();
+    const zLekcijo = !!lekcija;
+    if (zLekcijo) preklopiLekcijo(false);
+    predstavitev = zacniPredstavitev(koren, {
+      pogon,
+      n: () => strani.length,
+      t,
+      icon,
+      esc,
+      obKoncu: () => {
+        predstavitev = null;
+        if (zLekcijo && !zapiram) preklopiLekcijo(true);
+      },
+    });
   }
   async function odpriPosnetek() {
     const i = Math.max(0, pogon.tekoca);
@@ -2791,6 +2807,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       }
     },
     async zapri() {
+      zapiram = true;
       predstavitev?.konec();
       temaOpazovalec.disconnect();
       lekcija?.unici();

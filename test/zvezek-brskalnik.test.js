@@ -3049,6 +3049,9 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
       const shranjeno = async () => (await a.c(`${pot}/${z.id}`)).body.strani.map((x) => x.razlicica);
       const prej = await shranjeno();
+      // povečava in vodoravni pomik (navpično gre pogled na vrh strani, na kateri je predstavitev končala)
+      const kamera = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera.split(",").filter((_, k) => k !== 1).join());
+      const kameraPrej = await kamera();
       await p.locator("[data-zv-predstavi]").click();
       await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor();
       assert.equal(await p.locator(".zv-glava").isVisible(), false);
@@ -3087,16 +3090,65 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
       assert.equal(await p.locator('[data-pr="naprej"]').isDisabled(), true);
       await p.keyboard.press("PageUp");
       assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "1 / 2");
-      // Esc konča; na strani se ni nič spremenilo
+      // Esc konča; na strani se ni nič spremenilo, povečava je kot prej
       await p.keyboard.press("Escape");
       await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor({ state: "detached" });
+      assert.equal(await kamera(), kameraPrej);
       // glava in trak strani spet vidna (orodij na računalniku ni: zvezek je tam samo za gledanje)
       assert.equal(await p.locator(".zv-glava").isVisible(), true);
       assert.equal(await p.locator(".zv-trak").isVisible(), true);
       assert.equal(await p.locator(".zv-predstavitev-plast").count(), 0);
       assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "2");
+      // End in ✕: konča na zadnji strani; fokus nazaj na gumb predstavitve
+      await p.locator("[data-zv-predstavi]").click();
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor();
+      await p.keyboard.press("End");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.pr), "nazaj", "fokus z onemogočenega »naprej«");
+      await p.locator('[data-pr="konec"]').click();
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor({ state: "detached" });
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-zv-predstavi")), true);
+      assert.equal(await p.locator('.zv-slicica[aria-current="page"]').getAttribute("data-i"), "1");
       await p.waitForTimeout(1500);
       assert.deepEqual(await shranjeno(), prej);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("predstavitev (ideja 42) na tablici: tipke za urejanje ne spremenijo strani, izbor se počisti", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Tablica" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await poteza(p, crta([100, 100], [300, 160], 24, 1), { id: 61 });
+      const st = async (n) => {
+        for (let k = 0; k < 60; k++) {
+          if ((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length === n) return;
+          await p.waitForTimeout(150);
+        }
+        assert.fail(`ni ${n} potez`);
+      };
+      await st(1);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[80, 80], [320, 80], [320, 180], [80, 180], [80, 82]], { id: 62 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator("[data-zv-predstavi]").click();
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor();
+      for (const k of ["Delete", "Backspace", "Control+z", "Meta+z", "Control+x"]) await p.keyboard.press(k);
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor({ state: "detached" });
+      assert.equal(await p.locator(".zv-izbor-okence").isVisible(), false);
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "1");
+      await p.waitForTimeout(1200);
+      await st(1);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
