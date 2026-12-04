@@ -647,6 +647,8 @@ body.zv-epapir .zv-povecava-platno { background: #fff; }
   .zv-prip [data-lekcija] { display: inline-flex; }
   .zv-urejevalnik:has(.zv-prip [data-lekcija]) .zv-glava [data-zv-lekcija] { display: none; }
 }
+/* okno za povečavo (funkcija 17) pod zvezkom, ne čez lekcijo (enaka širina kot plošča lekcije) */
+@media (min-width: 700px) { .zv-platno-ovoj.zv-z-lekcijo > .zv-povecava { inset-inline-start: clamp(260px, 40%, 520px); } }
 @media (max-width: 699px) {
   .zv-platno-ovoj.zv-z-lekcijo { flex-direction: column; }
   .zv-lekcija { flex: 0 0 42%; border-inline-end: 0; border-bottom: 1.5px solid var(--border, #d6dbe3); }
@@ -655,3 +657,6 @@ body.zv-epapir .zv-povecava-platno { background: #fff; }
 body.zv-epapir .zv-lekcija, body.zv-epapir .zv-lk-glava, body.zv-epapir .zv-lk-zadetki { background: #fff; color: #000; border-color: #000; }
 body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-zadetki span { color: #000; }
 @media print { .zv-lekcija { display: none; } }
+/* e-papir: okvirji »Premisli«, rešitve in podrobnosti v lekciji brez sivih in barvnih ozadij */
+body.zv-epapir .zv-lekcija .tb-think, body.zv-epapir .zv-lekcija .tb-solution, body.zv-epapir .zv-lekcija details, body.zv-epapir .zv-lekcija summary { background: #fff; color: #000; border-color: #000; }
+body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
