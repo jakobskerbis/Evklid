@@ -30,7 +30,7 @@ test("readCalcInk: poziv pozna zapis matrike, determinante in inverzne matrike; 
     assert.match(besedilo, /inverse\(/);
     assert.match(besedilo, /navpični črti okoli enega izraza ostaneta absolutna vrednost/);
     assert.match(besedilo, /\^\(-1\) pri številu, črki ali oklepaju ostane potenca/);
-    assert.match(besedilo, /nCr\(n; k\)/);
+    assert.doesNotMatch(besedilo, /nCr/); // stolpec dveh števil (vektor) ni binomski simbol: o tem poziv ne ugiba
     assert.match(besedilo, /ni dodajanje oklepajev/);
   }
 });
@@ -53,5 +53,4 @@ test("izracunaj: matrika sama ali račun z matrikami pove, kaj zna; singularna i
   assert.equal((await izracunaj("inverse([[1;2];[2;4]])")).napaka?.kljuc, "sc.cas.singular");
   assert.equal((await izracunaj("det([[1;2;3];[3;4;5]])")).napaka?.kljuc, "sc.cas.matrix");
   assert.equal((await izracunaj("1/0")).napaka?.kljuc, "zv.calc.undefined"); // drugo ostane
-  assert.equal((await izracunaj("nCr(5; 2)")).rez, "= 10"); // binomski simbol iz prepisa
 });

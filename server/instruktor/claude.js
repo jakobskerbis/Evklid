@@ -735,7 +735,7 @@ export async function readCalcInk({ imageBase64, mediaType = "image/png", comma 
               "vsaka vrstica v svojih oglatih oklepajih, elementi in vrstice ločeni s ;. Navpični črti okoli take mreže sta " +
               "determinanta: det([[a; b]; [c; d]]); navpični črti okoli enega izraza ostaneta absolutna vrednost |…|. " +
               "Matrika z eksponentom -1 kot inverse([[a; b]; [c; d]]); ^(-1) pri številu, črki ali oklepaju ostane potenca. " +
-              "Dve števili drugo nad drugim v okroglem oklepaju (binomski simbol) sta nCr(n; k), sistem pod zavitim oklepajem ostane sistem z ;. " +
+              "Sistem pod zavitim oklepajem ostane sistem z ;. " +
               "Zapis matrike, det( in inverse( ni dodajanje oklepajev.\n" +
               // j, 27. 11.: »izboljšaj prepoznavo pisave« (pogoste zamenjave v rokopisu in razbiranje po položaju)
               "Beri po položaju: manjši znak desno zgoraj je eksponent (x^2), znaki nad in pod vodoravno črto so ulomek, " +
