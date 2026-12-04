@@ -222,22 +222,32 @@ function zvezekVprasaj({ text, image, oznaka, vrni }) {
 }
 // Hitri zapisek (funkcija 27): en dotik z Učne poti ali iz glave klepeta do prazne strani v zvezku »Hitri zapiski«
 // (zvezek.js hitriZapisek). Gumba vidi le, komur strežnik odpre Zvezek.
-let zvezekHitri = false;
+let zvezekHitri = null; // nazaj() za hitri zapisek na vrsti
+// V glavi klepeta le, kjer je prostor (od 480 px; na telefonu glava sicer preide v drugo vrsto), na telefonu
+// ostane gumb na Učni poti.
+const sirokaGlava = matchMedia("(min-width: 480px)");
 const syncZvezek = () => {
-  for (const id of ["me-zvezek", "path-hitri", "chat-hitri"]) $(`#${id}`).hidden = !zvezekOn();
+  for (const id of ["me-zvezek", "path-hitri"]) $(`#${id}`).hidden = !zvezekOn();
+  $("#chat-hitri").hidden = !zvezekOn() || !sirokaGlava.matches;
 };
+sirokaGlava.addEventListener?.("change", () => syncZvezek());
 function hitriZapisek() {
   if (!zvezekOn()) return;
-  if (isFloating("chat")) closeWindow("chat", { keep: true });
-  zvezekHitri = true;
+  // nazaj iz zvezka: tja, od koder je učenec prišel (klepet v oknu se odpre v glavnem delu)
+  const od = isFloating("chat") ? "chat" : currentView;
+  if (isFloating("chat")) {
+    closeWindow("chat", { keep: true });
+    leaveChat(); // odhod iz inštruktorja v oknu: od tu teče 10 min (kot ob zaprtju okna)
+  }
+  zvezekHitri = () => showView(od);
   showView("zvezek");
 }
 const showZvezek = () => {
   if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
   const hitri = zvezekHitri;
-  zvezekHitri = false;
+  zvezekHitri = null;
   return zvezekMod.load().then(
-    (m) => (hitri && m.hitriZapisek(), m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj,
+    (m) => (hitri && m.hitriZapisek(hitri), m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj,
         // funkcija 11: kartice istega predmeta kot v pogledu Kartice; dotik sklopa ga odpre za ponavljanje
         kartice: () => (state.student?.id ? api(cardsUrl()) : Promise.resolve(null)),
         ponoviKartice: (sklop, oznaka) => {
