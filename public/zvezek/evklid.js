@@ -23,6 +23,7 @@ import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni }
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
+import { narisiPloskev, ZASUK } from "./ploskev.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 // cilj povezave (funkcija 24, public/zvezek/povezave.js CILJ; server/zvezek.js CILJ_POVEZAVE)
@@ -107,11 +108,15 @@ export function predmetIzZapisa(p) {
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
-  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  // r3: pogled 3D grafa ploskve (ideja 39) [zasuk, nagib] v celih stopinjah
+  const r3 = p.r3 === undefined ? undefined : cistPogled(p.r3);
+  if (r3 === null) return null;
+  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}), ...(r3 ? { r3 } : {}) };
   if (p.par === undefined) return g;
   const par = cistiParametri(p.par);
   return par ? { ...g, par } : null;
 }
+export const cistPogled = (r3) => (Array.isArray(r3) && r3.length === 2 && Number.isInteger(r3[0]) && Number.isInteger(r3[1]) && r3[0] >= ZASUK.aMin && r3[0] <= ZASUK.aMax && r3[1] >= ZASUK.eMin && r3[1] <= ZASUK.eMax ? [r3[0], r3[1]] : null);
 // ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
 const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
 export function cistiParametri(par) {
@@ -394,10 +399,35 @@ const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v 
 // par (graf, ideja 6): vrednosti parametrov grafa (drsnik); {} = parametri dovoljeni, privzeto 1; null = brez.
 // zaTex (Kopiraj zapis, funkcija 22): ob manjkajoči vrednosti (A = πr²) vrne vsaj zapis; vrednosti izmišljene črke ne
 // vplivajo na zapis, rezultat ostane prazen.
+// z = f(x, y) ali f(x, y) = f(x, y) s spremenljivko y (z = 5 ali z = x + 1 ostaneta zapisa, ki ju zna kalkulator);
+// črke s strani (a = 2) se vstavijo. Vrne { f(x, y), tex } ali null. Ploskev se riše v radianih (kot 3D kalkulatorja).
+const PLOSKEV = /^\s*(?:z|f\s*\(\s*x\s*[,;]\s*y\s*\))\s*=\s*([^=<>≤≥≠]+)$/;
+let anaJedro = null;
+export async function ploskevIz(besedilo, vars = {}) {
+  const m = PLOSKEV.exec(String(besedilo ?? ""));
+  if (!m) return null;
+  try {
+    const A = await (anaJedro ||= import("../graph/anacore.js").catch((e) => ((anaJedro = null), Promise.reject(e))));
+    const F = A.fn(m[1]);
+    const proste = [...F.vars].filter((v) => !["x", "y"].includes(v));
+    if (!F.vars.has("y") || proste.some((v) => !Number.isFinite(vars[v]))) return null;
+    const pv = Object.fromEntries(proste.map((v) => [v, vars[v]]));
+    const f = (x, y) => F.f({ ...pv, x, y });
+    let realnih = 0;
+    for (let i = 0; i <= 8 && realnih < 3; i++) for (let j = 0; j <= 8; j++) if (Number.isFinite(f(-3 + i * 0.75, -3 + j * 0.75))) realnih++;
+    if (!realnih) return null;
+    return { f, tex: `${/^\s*z/.test(besedilo) ? "z" : "f(x, y)"} = ${A.toTex(F.node)}` };
+  } catch {
+    return null;
+  }
+}
 export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null, zaTex = false } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
+  // ploskev v prostoru (ideja 39): z = f(x, y) ali f(x, y) = …, v katerem nastopa y; nariše se kot 3D graf
+  const pl = await ploskevIz(besedilo, vars);
+  if (pl) return { ...prazno, tex: pl.tex, ploskev: true, napaka: null, opomba: { kljuc: "zv.graph3d.hint" } };
   const [S, C, E] = await naloziRacunalo();
   // račun z enotami (ideja 14): 5 km + 300 m = 5,3 km
   const zEnotami = vEnote(besedilo, E.knownUnit, Object.keys(vars));
@@ -1612,7 +1642,41 @@ export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) 
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
 // okno: med vlečenjem drsnika ostane okno grafa, kot je bilo (osi ne skačejo); vrne ga v r.okno.
+const SPODAJ_PLOSKVE = 64;
+async function izrisiPloskev(el, p, pl, { q }) {
+  await naloziPisavoRoke();
+  const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
+  const k = Math.max(1, Math.min(4, q));
+  const W = Math.round(p.w * k), H = Math.round(p.h * k);
+  const cv = star?.tagName === "CANVAS" && star.width === W && star.height === H ? star : document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const g = cv.getContext("2d");
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const [a, e] = p.r3 || [ZASUK.a, ZASUK.e];
+  const fmt = (v) => String(v).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−");
+  // spodaj prostor za drsnika zasuka in nagiba (na zaslonu in v PDF enako)
+  const r = narisiPloskev(g, p.w, p.h, { f: pl.f, a, e, osi: OSI, pisava: PISAVA_ROKE, fmt, spodaj: SPODAJ_PLOSKVE });
+  if (!r) {
+    const n = document.createElement("span");
+    n.className = "zv-predmet-napaka";
+    n.textContent = "?";
+    star ? star.replaceWith(n) : el.prepend(n);
+    el.dataset.ok = "0";
+    return { ploskev: true };
+  }
+  if (star !== cv) {
+    for (const x of ["role", "aria-label"]) if (star?.hasAttribute?.(x)) cv.setAttribute(x, star.getAttribute(x));
+    star ? star.replaceWith(cv) : el.prepend(cv);
+  }
+  el.dataset.ok = "1";
+  el.dataset.ploskev = "1";
+  return { ploskev: true, tocke: [], r3: [a, e] };
+}
 export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null }) {
+  // ploskev z = f(x, y) (ideja 39): 3D graf v pogledu p.r3 = [zasuk, nagib] v stopinjah
+  const pl = await ploskevIz(p.vnos, vars);
+  if (pl) return izrisiPloskev(el, p, pl, { q });
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {} });
   // zamenja se le slika grafa (drsniki pod njim ostanejo)
   const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");

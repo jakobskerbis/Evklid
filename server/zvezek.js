@@ -48,7 +48,7 @@
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
 //     { vrsta: "racun", id, x, y, v, vnos, c, sk? } rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave;
 //                                                  sk: 1 = skrit, dokler se ga učenec ne dotakne, funkcija 5)
-//     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz? } graf v okvirju (levi zgornji kot, širina, višina); par: parametri
+//     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz?, r3? } graf v okvirju (r3: pogled 3D ploskve) (levi zgornji kot, širina, višina); par: parametri
 //                                                  za drsnik (y = a·x²: { a: 1 }), do 3 črke, ne x in y; oz: označene
 //                                                  posebne točke (»0ext0«), do 12
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
@@ -217,7 +217,10 @@ export function cistPredmet(p) {
   // oz: označene posebne točke grafa (točke na grafu, ideja 7), do 12 ključev kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
-  const graf = { ...osnova, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  // r3: pogled 3D grafa ploskve (ideja 39) [zasuk −180–180, nagib 0–85] v celih stopinjah
+  const r3 = p.r3 === undefined ? undefined : Array.isArray(p.r3) && p.r3.length === 2 && Number.isInteger(p.r3[0]) && Number.isInteger(p.r3[1]) && p.r3[0] >= -180 && p.r3[0] <= 180 && p.r3[1] >= 0 && p.r3[1] <= 85 ? [p.r3[0], p.r3[1]] : null;
+  if (r3 === null) return null;
+  const graf = { ...osnova, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}), ...(r3 ? { r3 } : {}) };
   if (p.par === undefined) return graf;
   const par = cistiParametri(p.par);
   return par ? { ...graf, par } : null;
