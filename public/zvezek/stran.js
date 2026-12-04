@@ -10,6 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
+import { urediDiagram } from "./diagram.js";
 import { mereStrani, FORMATI, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
 import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
@@ -1822,6 +1823,31 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       });
       zamenjajIzbor(st, nove);
       return liki.length;
+    },
+    // Uredi diagram (ideja 43): skica v izboru postane urejen diagram (diagram.js). Konice puščic, narisane posebej, se
+    // zlijejo s puščico (izbrišejo); vse je en korak zgodovine. Vrne število spremenjenih potez (0: ni česa urediti).
+    izborDiagram() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return 0;
+      const { nove, odstrani, spremenjenih } = urediDiagram(izbor.poteze, { karo: naKaru(izbor.i) });
+      if (!spremenjenih) return 0;
+      const zamenjane = [], odstranjene = [];
+      izbor.poteze.forEach((s, k) => {
+        const j = st.poteze.indexOf(s);
+        if (j < 0) return;
+        if (odstrani.includes(k)) odstranjene.push([j, s]);
+        else if (nove[k] !== s) zamenjane.push([s, nove[k]]);
+      });
+      odstranjene.sort((p, q) => p[0] - q[0]);
+      for (const [s, n] of zamenjane) st.poteze[st.poteze.indexOf(s)] = n;
+      for (const [, s] of [...odstranjene].reverse()) st.poteze.splice(st.poteze.indexOf(s), 1);
+      zapisi({ stran: st, dodane: [], odstranjene, zamenjane });
+      const poteze = nove.filter(Boolean).filter((s) => st.poteze.includes(s));
+      izbor = poteze.length ? { i: izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
+      narisi();
+      obSpremembi(st);
+      obIzbor(izbor);
+      return spremenjenih;
     },
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
