@@ -350,5 +350,9 @@
   "zv.lesson.fail": "A leckét nem sikerült betölteni. Próbáld újra.",
   "zv.lesson.none": "Ennek a leckének még nincs szövege.",
   "zv.lesson.pick": "Fent keresd meg a leckét, amelyet a füzet mellett olvasnál.",
-  "zv.lesson.noResults": "Nincs találat."
+  "zv.lesson.noResults": "Nincs találat.",
+  "zv.pen.kind": "Toll típusa",
+  "zv.pen.kemicni": "Golyóstoll",
+  "zv.pen.nalivno": "Töltőtoll",
+  "zv.pen.svincnik": "Ceruza"
 }

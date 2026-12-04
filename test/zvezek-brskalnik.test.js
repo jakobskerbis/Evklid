@@ -2439,3 +2439,92 @@ test("navodila naloge so poravnana na karo (20) in na črte (30)", opts, async (
     }
   });
 });
+
+test("vrste peresa (funkcija 20): kemični, nalivno, svinčnik v paleti; vrsta gre na stran in ostane na napravi", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Peresa" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // val s pritiskom od rahlega do močnega (pisalo), v vrsti y
+      const val = (y, id) =>
+        p.evaluate(
+          async ({ y, id }) => {
+            const oder = document.querySelector(".zv-oder"), r = oder.getBoundingClientRect();
+            const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+            const ev = (type, x, yy, pr) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "pen", isPrimary: true, pressure: pr, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1, clientX: r.left + (x - kx) * ks, clientY: r.top + (yy - ky) * ks }));
+            const n = 60;
+            ev("pointerdown", 80, y, 0.05);
+            for (let i = 1; i <= n; i++) {
+              const x = 80 + (i / n) * 420;
+              ev("pointermove", x, y + 18 * Math.sin(i / 4), 0.05 + 0.95 * Math.sin((Math.PI * i) / n));
+              await new Promise((ok) => setTimeout(ok, 4));
+            }
+            ev("pointerup", 500, y, 0);
+          },
+          { y, id },
+        );
+      const strani = async (n) => {
+        for (let k = 0; k < 100; k++) {
+          const s = await streznik(p, a.sid, z.id);
+          if (s.strani[0].vsebina.poteze.length === n) return s.strani[0].vsebina.poteze;
+          await p.waitForTimeout(100);
+        }
+        assert.fail(`stran nima ${n} potez`);
+      };
+      const izberi = async (i) => {
+        await p.locator("[data-paleta]").click();
+        const g = p.locator(`.zv-paleta-okence [data-p-vrsta="${i}"]`);
+        await g.click();
+        assert.equal(await g.getAttribute("aria-pressed"), "true");
+        return g;
+      };
+      // privzeto kemični
+      await p.locator("[data-paleta]").click();
+      assert.equal(await p.locator(".zv-paleta-okence [data-p-vrsta]").count(), 3);
+      assert.equal(await p.locator('.zv-paleta-okence [data-p-vrsta="0"]').getAttribute("aria-pressed"), "true");
+      await p.locator(".zv-paleta-okence button[type=submit]").click();
+      await val(160, 31);
+      await izberi(1);
+      if (process.env.ZVEZEK_POSNETKI) await p.locator(".zv-paleta-okence").screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/43-peresa-paleta.png` });
+      await p.locator(".zv-paleta-okence button[type=submit]").click();
+      await val(300, 32);
+      await izberi(2);
+      await p.locator(".zv-paleta-okence button[type=submit]").click();
+      await val(440, 33);
+      const pz = await strani(3);
+      assert.deepEqual(pz.map((s) => s.k), [undefined, 1, 2]);
+      // nalivno: debelina sledi pritisku (od tanke do debele)
+      const s1 = izZapisa(pz[1]);
+      const rs = s1.pts.map((t) => polmer(s1, t[2]));
+      assert.ok(Math.max(...rs) / Math.min(...rs) > 3, `${Math.max(...rs)} / ${Math.min(...rs)}`);
+      // svinčnik je na platnu svetlejši od kemičnega (manj pokritih slikovnih točk ob isti barvi)
+      const pokritost = await p.evaluate(() => {
+        const cv = [...document.querySelectorAll(".zv-oder canvas")].find((c) => c.width > 400);
+        const g = cv.getContext("2d");
+        const oder = document.querySelector(".zv-oder"), r = oder.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const sk = cv.width / cr.width;
+        const temno = (y) => {
+          const x0 = Math.round((r.left - cr.left + (80 - kx) * ks) * sk), y0 = Math.round((r.top - cr.top + (y - 30 - ky) * ks) * sk);
+          const d = g.getImageData(x0, y0, Math.round(420 * ks * sk), Math.round(60 * ks * sk)).data;
+          let v = 0;
+          for (let i = 0; i < d.length; i += 4) v += 255 - (d[i] + d[i + 1] + d[i + 2]) / 3;
+          return v;
+        };
+        return [temno(160), temno(440)];
+      });
+      assert.ok(pokritost[1] < pokritost[0], `svinčnik ${pokritost[1]} < kemični ${pokritost[0]}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/43-peresa.png` });
+      // izbira ostane na napravi
+      assert.equal(JSON.parse(await p.evaluate(() => localStorage.getItem("evklid.zvezek.orodja"))).vrsta, 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

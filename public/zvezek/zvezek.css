@@ -563,6 +563,11 @@ body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }
 .zv-lastna input::-webkit-color-swatch { border: 0; border-radius: 50%; }
 .zv-lastna input::-moz-color-swatch { border: 0; border-radius: 50%; }
 .zv-kapalka-gumb { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.zv-vrste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; }
+.zv-vrste button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; padding: 6px 4px; border: 1.5px solid var(--border, #d6dbe3); border-radius: 10px; font-size: 0.85rem; }
+.zv-vrste button[aria-pressed="true"] { border-color: #2563EB; background: color-mix(in srgb, #2563EB 10%, transparent); }
+.zv-vrsta-ikona { width: 48px; height: 24px; }
+body.zv-epapir .zv-vrste button[aria-pressed="true"] { border-color: #000; border-width: 2.5px; background: #fff; }
 .zv-paleta-napaka { margin: 2px 0 6px; min-height: 1.2em; color: var(--danger, #b3261e); font-size: 0.92em; }
 .zv-sirina { display: grid; gap: 6px; margin-top: 8px; }
 .zv-sirina input { width: 100%; min-height: 44px; accent-color: var(--accent); }

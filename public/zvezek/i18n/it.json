@@ -350,5 +350,9 @@
   "zv.lesson.fail": "Impossibile caricare la lezione. Riprova.",
   "zv.lesson.none": "Questa lezione non ha ancora testo.",
   "zv.lesson.pick": "Cerca in alto la lezione da leggere accanto al quaderno.",
-  "zv.lesson.noResults": "Nessun risultato."
+  "zv.lesson.noResults": "Nessun risultato.",
+  "zv.pen.kind": "Tipo di penna",
+  "zv.pen.kemicni": "Biro",
+  "zv.pen.nalivno": "Stilografica",
+  "zv.pen.svincnik": "Matita"
 }

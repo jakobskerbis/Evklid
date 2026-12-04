@@ -353,4 +353,8 @@ export default {
   "zv.lesson.none": "Ta lekcija še nima besedila.",
   "zv.lesson.pick": "Zgoraj poišči lekcijo, ki jo želiš brati ob zvezku.",
   "zv.lesson.noResults": "Ni zadetkov.",
+  "zv.pen.kind": "Vrsta peresa",
+  "zv.pen.kemicni": "Kemični",
+  "zv.pen.nalivno": "Nalivno pero",
+  "zv.pen.svincnik": "Svinčnik",
 };
