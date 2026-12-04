@@ -28,7 +28,10 @@ test("readCalcInk: poziv pozna zapis matrike, determinante in inverzne matrike; 
     assert.match(besedilo, /\[\[a; b\]; \[c; d\]\]/);
     assert.match(besedilo, /det\(\[\[a; b\]; \[c; d\]\]\)/);
     assert.match(besedilo, /inverse\(/);
-    assert.match(besedilo, /absolutna vrednost \|…\|/); // navpični črti okoli enega izraza ostaneta absolutna vrednost
+    assert.match(besedilo, /navpični črti okoli enega izraza ostaneta absolutna vrednost/);
+    assert.match(besedilo, /\^\(-1\) pri številu, črki ali oklepaju ostane potenca/);
+    assert.match(besedilo, /nCr\(n; k\)/);
+    assert.match(besedilo, /ni dodajanje oklepajev/);
   }
 });
 
@@ -42,4 +45,13 @@ test("izracunaj: determinanta in inverzna matrika iz zapisa, ki ga vrne prepis",
   assert.equal((await izracunaj("det([[1.5; 2]; [3; 4]])", { comma: false })).rez, "= 0");
   const inv = await izracunaj("inverse([[1; 2]; [3; 4]])");
   assert.match(inv.rez, /-2 & 1 \\\\ \\frac\{3\}\{2\} & -\\frac\{1\}\{2\}/);
+
+});
+
+test("izracunaj: matrika sama ali račun z matrikami pove, kaj zna; singularna in nekvadratna matrika svoje besedilo", async () => {
+  for (const v of ["[[1;2];[3;4]]", "2*[[1;2];[3;4]]", "[[1;2];[3;4]]*[[0;1];[1;0]]"]) assert.equal((await izracunaj(v)).napaka?.kljuc, "zv.calc.matrix", v);
+  assert.equal((await izracunaj("inverse([[1;2];[2;4]])")).napaka?.kljuc, "sc.cas.singular");
+  assert.equal((await izracunaj("det([[1;2;3];[3;4;5]])")).napaka?.kljuc, "sc.cas.matrix");
+  assert.equal((await izracunaj("1/0")).napaka?.kljuc, "zv.calc.undefined"); // drugo ostane
+  assert.equal((await izracunaj("nCr(5; 2)")).rez, "= 10"); // binomski simbol iz prepisa
 });
