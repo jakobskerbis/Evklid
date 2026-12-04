@@ -2362,6 +2362,16 @@ test("Zvezek: 3D graf ploskve (ideja 39): z = x² + y² → Nariši graf → plo
       const sv = await streznik(p, a.sid, z.id);
       assert.deepEqual(sv.strani[0].vsebina.predmeti.find((x) => x.vrsta === "graf").r3, [60, 30]);
       assert.match(await graf.locator(".zv-drsnik span").first().textContent(), /Zasuk 60°/);
+      assert.equal(await graf.locator(".zv-drsniki input").first().getAttribute("aria-valuetext"), "Zasuk 60°");
+      // s tipkovnico: puščica, po premoru zapis; fokus ostane na drsniku zasuka (nov element grafa)
+      await graf.locator(".zv-drsniki input").first().focus();
+      const pid = await p.evaluate(() => document.activeElement.closest("[data-pid]").dataset.pid);
+      await p.keyboard.press("ArrowRight");
+      await p.waitForFunction((star) => document.activeElement?.dataset.par === "a" && document.activeElement.closest("[data-pid]")?.dataset.pid !== star && document.activeElement.value === "61", pid, { timeout: 5000 });
+      await p.waitForFunction(async () => true);
+      const sv2 = await streznik(p, a.sid, z.id);
+      assert.deepEqual(sv2.strani[0].vsebina.predmeti.find((x) => x.vrsta === "graf").r3, [61, 30]);
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.par), "a", "fokus ostane na drsniku");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
