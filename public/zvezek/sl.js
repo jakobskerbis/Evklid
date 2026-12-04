@@ -127,6 +127,8 @@ export default {
   "zv.step.noRoom": "Ob nekaterih vrsticah ni prostora za oceno.",
   "zv.slider": "Vrednost {ime}",
   "zv.hint.btn": "Namig",
+  "zv.ask.btn": "Vprašaj inštruktorja",
+  "zv.ask.text": "Pomagaj mi pri tem zapisu iz mojega zvezka.",
   "zv.hint.wait": "Evklid pripravlja namig …",
   "zv.hint.none": "Namiga ne znam dati. Obkroži nalogo in svoje reševanje ali piši večje.",
   "zv.hint.off": "Namig trenutno ni na voljo.",

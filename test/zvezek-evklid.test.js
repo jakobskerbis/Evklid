@@ -384,7 +384,8 @@ test("Zvezek: krog, narisan s peresom, ob dotiku postane laso (izbor brez kroga,
       await p.locator('[data-orodje="laso"]').click();
       assert.equal(await p.locator(".zv-izbor-okence").isVisible(), true, "laso obdrži izbor");
       const prej = await p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
-      await poteza(p, crta([141, 215], [141, 415], 12));
+      // dovolj daleč, da je premik viden, tudi če okence (višje od izbora) skoči z vrha pod izbor ali obratno
+      await poteza(p, crta([141, 215], [141, 615], 12));
       await p.locator(".zv-izbor-okence").waitFor({ state: "visible" });
       const potem = await p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
       assert.ok(potem - prej > 50, `izbor premaknjen (${prej} → ${potem})`);
@@ -520,6 +521,58 @@ test("Zvezek: Namig v robu (obkroženo → zelen namig ob zapisu, shrani se)", o
     },
     { namigi: [besedilo] },
   );
+});
+
+test("Zvezek: Vprašaj inštruktorja (funkcija 10): izrez gre v klepet kot slika z vpisanim vprašanjem, »Nazaj« vrne na isto stran", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Vprašanje" } })).body.zvezek;
+    const s2 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      // Inštruktor v premičnem oknu: ob vprašanju mora priti v ospredje (ne ostati pod Zvezkom čez cel zaslon)
+      assert.ok(await p.evaluate(() => window.evklid.openWindow("chat")), "klepet v oknu");
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // na drugi strani
+      await p.locator('.zv-slicica[data-i="1"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="1"]')?.getAttribute("aria-current") === "page");
+      await napisiRacun(p, 100, 1320); // druga stran (prva je 0–1120)
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(126, 1335, 60, 40));
+      await p.locator('.zv-izbor-okence [data-namen="vprasaj"]').click();
+      await p.waitForSelector("#view-chat:not([hidden])", { timeout: 15000 });
+      assert.equal(await p.locator(".okno #view-chat").count(), 0, "klepet ni več v oknu");
+      assert.ok(await p.locator("#input").isVisible(), "polje klepeta je vidno");
+      assert.equal(await p.evaluate(() => document.elementFromPoint(...(({ x, y, width, height }) => [x + width / 2, y + height / 2])(document.querySelector("#input").getBoundingClientRect()))?.closest("#view-chat") != null), true, "nič ga ne prekriva");
+      assert.equal(await p.locator("#input").inputValue(), "Pomagaj mi pri tem zapisu iz mojega zvezka.");
+      await p.locator("#image-preview:not([hidden])").waitFor({ timeout: 15000 });
+      assert.ok((await p.locator("#image-preview img").getAttribute("src")).startsWith("data:image/"));
+      await posnetek(p, "11-vprasaj");
+      // nič se ne pošlje samo: vprašanje ostane v polju, da ga učenec dopolni in pošlje
+      await p.waitForTimeout(300);
+      assert.equal(await p.locator("#input").inputValue(), "Pomagaj mi pri tem zapisu iz mojega zvezka.");
+      // »Nazaj na: Vprašanje« odpre zvezek na drugi strani
+      await p.locator("#chat-return").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="1"]')?.getAttribute("aria-current") === "page", null, { timeout: 10000 });
+      assert.equal(await p.locator(".zv-naslov").innerText(), "Vprašanje");
+      assert.ok(s2.id);
+      // drugič vpraša, a iz klepeta gre drugam (Jaz) brez »Nazaj na«: Zvezek se odpre v knjižnici, ne na stari strani
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(126, 1335, 60, 40));
+      await p.locator('.zv-izbor-okence [data-namen="vprasaj"]').click();
+      await p.waitForSelector("#view-chat:not([hidden])", { timeout: 15000 });
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).waitFor({ timeout: 20000 });
+      assert.equal(await p.locator(".zv-urejevalnik").count(), 0, "brez »Nazaj na« ni vrnitve v zvezek");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
 });
 
 test("Zvezek: Preveri mojo skico (funkcija se prebere, lastnosti izračuna kalkulator, ocena v rob)", opts, async () => {

@@ -99,6 +99,8 @@
   "zv.step.noRoom": "Accanto ad alcune righe non c'è spazio per il giudizio.",
   "zv.slider": "Valore di {ime}",
   "zv.hint.btn": "Suggerimento",
+  "zv.ask.btn": "Chiedi al tutor",
+  "zv.ask.text": "Puoi aiutarmi con questa parte del mio quaderno?",
   "zv.hint.wait": "Evklid sta preparando un suggerimento …",
   "zv.hint.none": "Non riesco a dare un suggerimento. Cerchia il compito e il tuo svolgimento o scrivi più grande.",
   "zv.hint.off": "Il suggerimento al momento non è disponibile.",

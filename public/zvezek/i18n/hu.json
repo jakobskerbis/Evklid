@@ -99,6 +99,8 @@
   "zv.step.noRoom": "Néhány sor mellett nincs hely az értékelésnek.",
   "zv.slider": "{ime} értéke",
   "zv.hint.btn": "Tipp",
+  "zv.ask.btn": "Kérdezd az oktatót",
+  "zv.ask.text": "Segítenél ebben a részben a füzetemből?",
   "zv.hint.wait": "Evklid tippet készít …",
   "zv.hint.none": "Nem tudok tippet adni. Karikázd be a feladatot és a megoldásodat, vagy írj nagyobban.",
   "zv.hint.off": "A tipp most nem érhető el.",

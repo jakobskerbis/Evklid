@@ -35,6 +35,9 @@ let loaded = null;
 let shramba = null;
 let shrambaZa = null;
 let urejevalnik = null; // { zapri }
+// »Vprašaj inštruktorja« (funkcija 10): kam se zvezek vrne iz klepeta ({ ucenec, zid, sid }). Nastavi ga le gumb
+// »Nazaj na: …« v klepetu (app.js chatReturnBack → vrni), prvi prikaz Zvezka istega učenca ga porabi.
+let vrniNa = null;
 const ROB_NALOGE = KARO; // naloga na strani: kvadratek od levega, desnega in zgornjega roba
 
 export function t(key, vars = {}) {
@@ -101,6 +104,14 @@ export async function showZvezek(deps) {
       obPolno: (...a) => urejevalnik?.polno(...a),
     });
     shrambaZa = sid;
+  }
+  const v = vrniNa;
+  vrniNa = null;
+  if (v?.ucenec === sid) {
+    const u = urejevalnik; // Zvezek je bil morda še odprt (klepet v oknu): stari urejevalnik se zapre kot v knjiznica()
+    urejevalnik = null;
+    await u?.zapri();
+    return odpriZvezek(v.zid, { stran: v.sid });
   }
   await knjiznica();
 }
@@ -200,7 +211,7 @@ function zacetniEpapir() {
   return !!(globalThis.matchMedia?.("(update: slow)").matches || globalThis.matchMedia?.("(monochrome)").matches);
 }
 
-async function odpriZvezek(zid) {
+async function odpriZvezek(zid, { stran: naStran = null } = {}) {
   const c = ctx();
   const box = c.box;
   box.innerHTML = `<p class="zv-nalaganje muted" role="status">${esc(t("zv.loading"))}</p>`;
@@ -1252,6 +1263,7 @@ async function odpriZvezek(zid) {
     if (!namen || !iz || !plosca) return;
     const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
+    if (namen === "vprasaj") return vprasaj(iz, stran); // na stran ne doda ničesar: meja predmetov ne velja
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const sid = D.getStudent()?.id;
     if (!sid) return;
@@ -1403,6 +1415,17 @@ async function odpriZvezek(zid) {
     }
     // opozorilo o prostoru (prej) ostane vidno
     if (dodane && !tiho && koren.isConnected) D.toast(t("zv.card.added"));
+  }
+  // »Vprašaj inštruktorja« (funkcija 10): izrez obkroženega zapisa gre kot slika v klepet z vpisanim začetkom
+  // vprašanja; pošlje ga učenec sam (šteje v običajno mejo Inštruktorja, nič dodatnega). Namig da le kratko smer na
+  // strani, tu je pravi pogovor. »Nazaj na: …« v klepetu vrne na isto stran zvezka.
+  function vprasaj(iz, stran) {
+    if (!D.askTutor) return;
+    const image = slikaIzbora(iz.poteze.filter((s) => s.o === "pero"), { mreza: vrstaPapirja(stran.predloga) === "karo" ? KARO : 0 });
+    if (!image) return;
+    const cilj = { ucenec: D.getStudent()?.id, zid, sid: stran.id };
+    pogon.pocistiIzbor?.();
+    D.askTutor({ text: t("zv.ask.text"), image, oznaka: data.zvezek.naslov, vrni: () => (vrniNa = cilj) });
   }
   // »Namig v robu« (ideja 3, kartica j »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig (strežnik,
   // Haiku), Evklid ga z zeleno pripiše desno od zapisa (rob) ali pod njim. Ni rešitev, le smer naslednjega koraka.
@@ -1737,5 +1760,8 @@ async function odpriZvezek(zid) {
   // Neshranjeno z naprave gre zdaj na strežnik; spori postanejo nove strani.
   for (const st of strani) if (st.izNaprave) shramba.shraniKasneje(zid, st);
   for (const { st, vsebina } of spori) await urejevalnik.spor(zid, st, vsebina).catch(() => {});
+  // vrnitev iz klepeta (funkcija 10): na stran, s katere je bilo vprašanje
+  const k = naStran == null ? -1 : strani.findIndex((x) => x.id === naStran);
+  if (k > 0) pogon.pojdiNaStran(k);
   koren.querySelector(".zv-naslov").focus({ preventScroll: true });
 }
