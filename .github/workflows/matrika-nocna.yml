@@ -2,9 +2,11 @@
 # ni več v CI ob vsakem PR (~76 s v delih »testi«); tu teče vsako noč POLN (MATRIKA_VSE=1, vse predloge na vseh mestih,
 # 1280 px z miško in 360 px z dotikom), vsak brskalnik v svojem poslu: Chromium ~7, WebKit ~10, Firefox ~11 min.
 # Čiste funkcije matrike in mala brskalniška testa (dotik na znake, brisanje) ostanejo v testi.yml ob vsakem PR.
-# Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku) in odpre ali dopolni zadevo »Nočna matrika
-# urejevalnika ne gre skozi«; ko je spet zelen, jo zapre. Ročni zagon: Actions > Nočna matrika > Run workflow.
-# Repozitorij je javen: teče samo na main (urnik ali ročno), brez skrivnosti, akcije pripete na SHA.
+# Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku) in odpre zadevo za tisti del, ki je padel (posel
+# »zadeva« spodaj: matrika, klik skozi aplikacijo, lekcije); ko je del spet zelen, jo zapre.
+# Ročni zagon: Actions > Nočna matrika > Run workflow. Urnik teče na main; ročni zagon z druge veje preizkuse požene,
+# zadev pa ne odpira in ne zapira (posel »zadeva« teče samo na main).
+# Repozitorij je javen: brez skrivnosti, akcije pripete na SHA.
 name: Nočna matrika
 on:
   schedule:
@@ -24,7 +26,7 @@ env:
 jobs:
   # Vse lekcije vsako noč (#7): scripts/check-lesson.js -q --strogo s SymPy (~2 min). V testi.yml teče samo, ko PR
   # spremeni lekcije ali preverjevalnik; tu ujame še lekcije, ki jih je pokvarila sprememba drugje (npr. formula-data,
-  # risbe, curriculum). Ob napaki je delovni tok rdeč (e-pošta lastniku); zadeve ne odpira (ta je samo za matriko).
+  # risbe, curriculum). Ob napaki je delovni tok rdeč (e-pošta lastniku) in posel »zadeva« odpre zadevo.
   lekcije:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -118,36 +120,56 @@ jobs:
           path: matrika.log
           retention-days: 14
 
-  # Zadeva v GitHubu: ob napaki odpre novo ali doda komentar v odprto; ob uspehu odprto zapre. Samo ta posel sme pisati zadeve.
+  # Zadeve v GitHubu, za vsak nočni preizkus svoja (j, 3. 12. 2026; AUDIT-156: padca »telefon WebKit« 7 noči ni videl
+  # nihče, ker je zadevo odpirala samo matrika). Ob prvem padcu odpre zadevo; dokler pada, v njej vsako noč zamenja
+  # besedilo z zadnjim zagonom (brez novega obvestila); ko je spet zeleno, jo zapre. Odprta zadeva = ta del še pada.
+  # Samo ta posel sme pisati zadeve, in samo na main: zelen ročni zagon z druge veje ne sme zapreti zadeve, ki velja
+  # za main. Preklican preizkus šteje kot padec: tako se konča tudi posel, ki obvisi do svoje časovne meje.
   zadeva:
-    needs: matrika
-    if: always()
+    needs: [matrika, nocni-preveri, lekcije]
+    if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      actions: read
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      IZID: ${{ needs.matrika.result }}
+      IZID_MATRIKA: ${{ needs.matrika.result }}
+      IZID_PREVERI: ${{ needs.nocni-preveri.result }}
+      IZID_LEKCIJE: ${{ needs.lekcije.result }}
       ZAGON: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      NASLOV: "Nočna matrika urejevalnika ne gre skozi"
     steps:
-      - name: Odpri, dopolni ali zapri zadevo
+      - name: Odpri, osveži ali zapri zadeve
         run: |
-          st=$(gh issue list --state open --search "\"$NASLOV\" in:title" --json number,title --jq "map(select(.title == env.NASLOV))[0].number // empty")
-          if [ "$IZID" = "success" ]; then
-            [ -n "$st" ] && gh issue close "$st" --comment "Nočna matrika je spet zelena: $ZAGON"
-            exit 0
-          fi
-          besedilo="Nočna matrika urejevalnika (test/urejevalnik-matrika.test.js, MATRIKA_VSE=1) ni uspela: $IZID. Zagon in dnevniki (Artifacts): $ZAGON"
-          if [ -n "$st" ]; then gh issue comment "$st" --body "$besedilo"; else gh issue create --title "$NASLOV" --body "$besedilo"; fi
-          exit 1
+          # Imena poslov tega zagona, ki niso uspeli (npr. »nocni-preveri (telefon-webkit)«), za besedilo zadeve.
+          # Če jih ni mogoče prebrati, zadeva pove samo izid skupine.
+          padli=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.conclusion != null and .conclusion != "success" and .conclusion != "skipped") | .name' || true)
+          # zadeva <naslov> <izid skupine> <začetek imena posla> <opis>; vrne 1, če skupina ni zelena ali gh ne uspe.
+          zadeva() {
+            local naslov="$1" izid="$2" posel="$3" opis="$4" st deli besedilo
+            st=$(NASLOV="$naslov" gh issue list --state open --search "\"$naslov\" in:title" --json number,title --jq 'map(select(.title == env.NASLOV))[0].number // empty') || return 1
+            if [ "$izid" = "success" ]; then
+              if [ -n "$st" ]; then gh issue close "$st" --comment "Spet zeleno: $ZAGON" || return 1; fi
+              return 0
+            fi
+            deli=$(grep "^$posel" <<<"$padli" | paste -sd, - | sed 's/,/, /g' || true)
+            besedilo="$opis: $izid${deli:+ ($deli)}. Zadnji zagon in dnevniki (Artifacts): $ZAGON"
+            if [ -n "$st" ]; then gh issue edit "$st" --body "$besedilo"; else gh issue create --title "$naslov" --body "$besedilo"; fi
+            return 1
+          }
+          rdece=0
+          zadeva "Nočna matrika urejevalnika ne gre skozi" "$IZID_MATRIKA" "matrika" "Nočna matrika urejevalnika (test/urejevalnik-matrika.test.js, MATRIKA_VSE=1) ni uspela" || rdece=1
+          zadeva "Nočni preizkus aplikacije ne gre skozi" "$IZID_PREVERI" "nocni-preveri" "Nočni klik skozi aplikacijo (scripts/preveri-aplikacijo.cjs: telefon v WebKitu, angleščina) ni uspel" || rdece=1
+          zadeva "Nočni pregled lekcij ne gre skozi" "$IZID_LEKCIJE" "lekcije" "Nočni pregled vseh lekcij (scripts/check-lesson.js -q --strogo) ni uspel" || rdece=1
+          exit $rdece
 
   # Klik skozi aplikacijo (scripts/preveri-aplikacijo.cjs) vsako noč še tam, kamor PR CI (testi.yml, samo Chromium in
   # slovenščina) ne seže (#11): telefon v WebKitu (Safarijev pogon, iPhone 13: lekcija, laboratorij, 3D, vaja) in
   # profil v angleščini iz Velike Britanije (pomešan jezik na Učni poti, v učbeniku in lekciji; zaenkrat opozorila,
-  # ki so v povzetku zagona). WebKit ~6–8 min, angleščina ~2 min. Ob napaki: delovni tok je rdeč, posnetki v Artifacts.
+  # ki so v povzetku zagona). WebKit ~6–8 min, angleščina ~2 min. Ob napaki: delovni tok je rdeč, posnetki v Artifacts,
+  # posel »zadeva« odpre zadevo »Nočni preizkus aplikacije ne gre skozi«.
   nocni-preveri:
     name: nocni-preveri (${{ matrix.ime }})
     runs-on: ubuntu-24.04
