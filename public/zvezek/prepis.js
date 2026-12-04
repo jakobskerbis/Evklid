@@ -19,7 +19,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
   el.setAttribute("role", "toolbar");
   el.setAttribute("aria-label", t("zv.lasso"));
   el.hidden = true;
-  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="skica">${icon("spline")}<span>${esc(t("zv.sketch"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="vprasaj">${icon("message-circle")}<span>${esc(t("zv.ask.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="latex">${icon("copy")}<span>${esc(t("zv.copyAs.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>
+  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="skica">${icon("spline")}<span>${esc(t("zv.sketch"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="vprasaj">${icon("message-circle")}<span>${esc(t("zv.ask.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="latex" title="${esc(t("zv.copyAs.btn"))}">${icon("sigma")}<span>${esc(t("zv.copyAs.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>
     <div class="zv-izbor-uredi" role="group" aria-label="${esc(t("zv.sel.edit"))}">
       ${UCENCEVE_BARVE.map((b) => `<button type="button" class="zv-gumb" data-uredi="barva" data-barva-izbora="${b}" aria-label="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}" title="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}"><span class="zv-pika" style="background:${PERO_BARVE[b]}"></span></button>`).join("")}
       <button type="button" class="zv-gumb" data-uredi="zapolni" aria-label="${esc(t("zv.sel.fill"))}" title="${esc(t("zv.sel.fill"))}">${POLNILO_IKONA}</button>
@@ -59,26 +59,46 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
   };
 }
 
-// Besedilo v odložišče (funkcija 22): Clipboard API, sicer skrito polje in ukaz copy (starejši Safari, http).
+// Besedilo v odložišče (funkcija 22). besedilo je niz ali Promise niza: Safari dovoli kopiranje le med dotikom, zato
+// zapis, ki ga je treba še izračunati, gre v odložišče kot ClipboardItem z obljubo (Safari ga sprejme tudi po čakanju).
+// Sicer Clipboard API, nazadnje skrito polje in ukaz copy (starejši brskalniki, http); fokus se vrne, kjer je bil.
 export async function vOdlozisce(besedilo) {
+  if (typeof besedilo !== "string" && typeof ClipboardItem === "function" && navigator.clipboard?.write) {
+    try {
+      const blob = Promise.resolve(besedilo).then((s) => {
+        if (!s) throw new Error("prazno");
+        return new Blob([s], { type: "text/plain" });
+      });
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+      return true;
+    } catch {}
+  }
+  const s = await besedilo;
+  if (!s) return false;
   try {
-    await navigator.clipboard.writeText(besedilo);
+    await navigator.clipboard.writeText(s);
     return true;
   } catch {}
+  const prej = document.activeElement;
+  const ta = document.createElement("textarea");
   try {
-    const ta = document.createElement("textarea");
-    ta.value = besedilo;
+    ta.value = s;
     ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    ta.dataset.kbOwn = "";
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;font-size:16px";
     document.body.append(ta);
     ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
+    ta.setSelectionRange(0, s.length);
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    ta.remove();
+    prej?.focus?.({ preventScroll: true });
   }
 }
+// LaTeX za lepljenje drugam: enote kot pokončno besedilo s presledkom (3,5 m), kot v vrstici rezultata
+export const texZaKopijo = (tex) => String(tex || "").replace(/\\operatorname\{((?:[^{}]|\{[^{}]*\})*)\}\{\}/g, "\\,\\mathrm{$1}").trim();
 // Plošča s prepisom. odpri({ namen, berem, vnos, obstojec, comma, rad }) → Promise { dejanje: "racun" | "graf" | "tabela" | "skica" |
 // "odstrani" | null, vnos, rad, izracun }. berem: Promise prepisa ({ text, message }), med branjem plošča kaže
 // »Berem zapis …«. comma, rad: decimalno ločilo in koti zapisa (obstoječ predmet ima svoje, nov po napravi in stopinje).
@@ -111,17 +131,17 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         <div class="zv-prepis-predogled" aria-live="polite"><span class="zv-prepis-vnos"></span><span class="zv-prepis-rez"></span></div>
         <p class="zv-prepis-opomba"></p>
         <div class="zv-prepis-koti" role="group" aria-label="${esc(t("zv.angles"))}" hidden><button type="button" data-koti="deg">${esc(t("zv.deg"))}</button><button type="button" data-koti="rad">${esc(t("zv.rad"))}</button></div>
-        <div class="zv-prepis-kopiraj" role="group" aria-label="${esc(t("zv.copyAs.btn"))}">
-          <button type="button" class="${namen === "latex" ? "primary" : "ghost"}" data-kopiraj="tex" disabled>${icon("copy")}<span>${esc(t("zv.copyAs.tex"))}</span></button>
-          <button type="button" class="${namen === "latex" ? "secondary" : "ghost"}" data-kopiraj="besedilo" disabled>${icon("copy")}<span>${esc(t("zv.copyAs.text"))}</span></button>
-        </div>
+        ${namen === "latex" ? `<textarea class="zv-prepis-tex" readonly rows="2" aria-label="${esc(t("zv.copyAs.tex"))}" hidden></textarea>
         <div class="zv-prepis-gumbi">
+          <button type="button" class="secondary" data-kopiraj="besedilo" disabled>${icon("copy")}<span>${esc(t("zv.copyAs.text"))}</span></button>
+          <button type="button" class="primary" data-kopiraj="tex" disabled>${icon("sigma")}<span>${esc(t("zv.copyAs.tex"))}</span></button>
+        </div>` : `<div class="zv-prepis-gumbi">
           ${obstojec ? `<button type="button" class="ghost zv-odstrani" data-dejanje="odstrani">${icon("trash-2")}<span>${esc(t("zv.remove"))}</span></button>` : ""}
           ${namen === "skica" ? `<button type="button" class="primary" data-dejanje="skica" disabled>${icon("badge-check")}<span>${esc(t("zv.sketch.check"))}</span></button>` : ""}
           <button type="button" class="${namen === "tabela" ? "primary" : "secondary"}" data-dejanje="tabela" disabled>${icon("table")}<span>${esc(t("zv.table"))}</span></button>
           <button type="button" class="${namen === "graf" ? "primary" : "secondary"}" data-dejanje="graf" disabled>${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button>
-          <button type="button" class="${namen === "graf" || namen === "tabela" || namen === "skica" || namen === "latex" ? "secondary" : "primary"}" data-dejanje="racun" disabled>${icon("calculator")}<span>${esc(t("zv.write"))}</span></button>
-        </div>`;
+          <button type="button" class="${namen === "graf" || namen === "tabela" || namen === "skica" ? "secondary" : "primary"}" data-dejanje="racun" disabled>${icon("calculator")}<span>${esc(t("zv.write"))}</span></button>
+        </div>`}`;
       koren.append(el);
       odprta = { razresi, el };
       document.addEventListener("keydown", esc_);
@@ -136,7 +156,8 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
       const gTabela = el.querySelector('[data-dejanje="tabela"]');
       const gSkica = el.querySelector('[data-dejanje="skica"]'); // Preveri mojo skico (ideja 9): le pri namenu »skica«
       const gTex = el.querySelector('[data-kopiraj="tex"]'), gBesedilo = el.querySelector('[data-kopiraj="besedilo"]'); // funkcija 22
-      configureKeyboard(polje, { math: true, parsed: true, layers: ["num", "fx", "sym", "abc"], start: "num", enter: "go", enterText: t("zv.ok"), onEnter: () => potrdi() });
+      const texEl = el.querySelector(".zv-prepis-tex"); // pokaže LaTeX, ko odložišče ne dela (označiš in kopiraš sam)
+      configureKeyboard(polje, { math: true, parsed: true, layers: ["num", "fx", "sym", "abc"], start: "num", enter: "go", enterText: namen === "latex" ? t("zv.copyAs.tex") : t("zv.ok"), onEnter: () => potrdi() });
       let zadnji = null;
       let st = 0;
       let izracunanZa = null; // vnos, za katerega veljajo predogled in gumbi
@@ -147,7 +168,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         const moj = ++st;
         const besedilo = polje.value;
         return (async () => {
-          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText, vars, par: {} }).catch(() => null) : null;
+          const r = besedilo.trim() ? await izracunaj(besedilo, { comma, rad, multText, vars, par: {}, zaTex: namen === "latex" }).catch(() => null) : null;
           if (moj !== st || !odprta || odprta.el !== el) return;
           zadnji = r;
           izracunanZa = besedilo;
@@ -156,6 +177,17 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           rezEl.innerHTML = !r?.rez || rezultat === "izklop" ? "" : rezultat === "vstavi" ? izrisiTex(r.rez) : `<span class="zv-skrit-rez" role="img" aria-label="${esc(t("zv.result.hiddenShort"))}">= ?</span>`;
           // brez rezultata na zahtevo tudi opombe in »ni definiran« ne izdajo odgovora (ni realnih rešitev, sistem nima rešitve …)
           const skrito = rezultat !== "vstavi";
+          if (namen === "latex") {
+            // kopiranje: brez napak kalkulatorja (manjka r ...); le kadar zapisa ni mogoče zapisati v LaTeX
+            rezEl.innerHTML = ""; // kopira se le zapis, rezultat ne
+            if (texEl) texEl.hidden = true;
+            stanje.classList.remove("zv-prepis-napaka");
+            stanje.textContent = !besedilo.trim() ? t("zv.typeIt") : r?.tex ? "" : t("zv.copyAs.noTex");
+            kotiEl.hidden = true;
+            gTex.disabled = !r?.tex;
+            gBesedilo.disabled = !besedilo.trim();
+            return;
+          }
           const napaka = besedilo.trim() && r?.napaka && !(skrito && r.napaka.kljuc === "zv.calc.undefined") ? t(r.napaka.kljuc, r.napaka.vars || {}) : "";
           stanje.textContent = napaka || (besedilo.trim() ? "" : t("zv.typeIt"));
           stanje.classList.toggle("zv-prepis-napaka", !!napaka && !!besedilo.trim());
@@ -166,9 +198,6 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           gGraf.disabled = !r?.graf;
           gTabela.disabled = !r?.tabela; // tabela vrednosti (ideja 8): le funkcija y = f(x)
           if (gSkica) gSkica.disabled = !r?.tabela; // skica: le graf funkcije y = f(x)
-          // kopiraj kot LaTeX (zapis, kot ga izriše Evklid) ali besedilo (kot je v polju); brez rezultata, ki je morda skrit
-          gTex.disabled = !r?.tex;
-          gBesedilo.disabled = !besedilo.trim();
         })();
       }
       let casovnik = 0;
@@ -176,16 +205,33 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
         clearTimeout(casovnik);
         casovnik = setTimeout(osvezi, 120);
       });
-      // Potrdi šele po izračunu zadnjega vnosa (Enter takoj po tipkanju ne vzame starega stanja gumbov).
-      async function kopiraj(vrsta) {
-        if (polje.value !== izracunanZa) await osvezi();
-        if (!odprta || odprta.el !== el) return;
-        const besedilo = vrsta === "tex" ? zadnji?.tex : polje.value.trim();
-        if (!besedilo) return;
-        const ok = await vOdlozisce(besedilo);
-        stanje.classList.toggle("zv-prepis-napaka", !ok);
-        stanje.textContent = t(ok ? (vrsta === "tex" ? "zv.copyAs.doneTex" : "zv.copyAs.doneText") : "zv.copyAs.fail");
+      // Kopiraj zapis (funkcija 22): LaTeX (zapis, kot ga izriše Evklid, nikoli rezultat, ki je morda skrit) ali besedilo
+      // polja. Kopira se med dotikom (Safari): besedilo takoj, LaTeX kot obljuba, ko je treba vnos še izračunati.
+      async function texZdaj() {
+        for (let i = 0; i < 3 && polje.value !== izracunanZa; i++) await osvezi();
+        return polje.value === izracunanZa ? texZaKopijo(zadnji?.tex) : "";
       }
+      async function kopiraj(vrsta) {
+        if (!odprta || odprta.el !== el) return;
+        const tex = vrsta === "tex" ? (polje.value === izracunanZa ? texZaKopijo(zadnji?.tex) : texZdaj()) : null;
+        const ok = await vOdlozisce(vrsta === "tex" ? tex : polje.value.trim());
+        if (!odprta || odprta.el !== el) return;
+        const t0 = await tex;
+        if (vrsta === "tex" && !t0) {
+          stanje.classList.remove("zv-prepis-napaka");
+          stanje.textContent = t("zv.copyAs.noTex");
+          return;
+        }
+        stanje.textContent = ""; // isto sporočilo dvakrat zapored bralnik zaslona prebere znova
+        await new Promise((r) => requestAnimationFrame(r));
+        stanje.classList.toggle("zv-prepis-napaka", !ok);
+        stanje.textContent = t(ok ? (vrsta === "tex" ? "zv.copyAs.doneTex" : "zv.copyAs.doneText") : vrsta === "tex" ? "zv.copyAs.failTex" : "zv.copyAs.fail");
+        if (texEl) {
+          texEl.hidden = ok || vrsta !== "tex";
+          if (!texEl.hidden) (texEl.value = t0), texEl.focus(), texEl.select();
+        }
+      }
+      // Potrdi šele po izračunu zadnjega vnosa (Enter takoj po tipkanju ne vzame starega stanja gumbov).
       async function potrdi(dejanje) {
         // Kopiraj kot LaTeX (funkcija 22): Enter kopira LaTeX, plošča ostane odprta (učenec lahko kopira še besedilo)
         if (!dejanje && namen === "latex") return kopiraj("tex");
