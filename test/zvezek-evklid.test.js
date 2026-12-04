@@ -2278,3 +2278,39 @@ test("rezultat samo na zahtevo (funkcija 5): v branju (računalnik z miško) kli
     }
   });
 });
+
+test("Zvezek: matrike in determinante (ideja 38): prebrana determinanta se izračuna in zapiše; matrika sama pove, kaj zvezek zna", opts, async () => {
+  await withServer(["det([[1; 2]; [3; 4]])"], async ({ base, signup, slike }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Matrike" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      const polje = p.locator(".zv-prepis input");
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "det([[1; 2]; [3; 4]])", null, { timeout: 15000 });
+      await p.waitForFunction(() => /−2|-2/.test(document.querySelector(".zv-prepis-rez")?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(slike.length, 1);
+      // predogled kot matrika (KaTeX pmatrix), ne kot oklepaji v oklepajih
+      assert.equal(await p.locator(".zv-prepis-predogled .katex .mtable").count() > 0, true);
+      await posnetek(p, "68-determinanta");
+      // matrika sama: jasno sporočilo namesto »deljenje z 0«, Zapiši ni na voljo
+      await polje.fill("[[1; 2]; [3; 4]]");
+      await p.waitForFunction(() => /det\(…\)/.test(document.querySelector(".zv-prepis-stanje")?.textContent || ""), null, { timeout: 10000 });
+      assert.equal(await p.locator('.zv-prepis [data-dejanje="racun"]').isDisabled(), true);
+      await polje.fill("det([[1; 2]; [3; 4]])");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="racun"]')?.disabled, null, { timeout: 10000 });
+      await p.locator('.zv-prepis [data-dejanje="racun"]').click();
+      await p.locator('.zv-predmet[data-vrsta="racun"]').waitFor({ state: "visible", timeout: 15000 });
+      await p.waitForFunction(() => /−2|-2/.test(document.querySelector('.zv-predmet[data-vrsta="racun"]')?.textContent || ""), null, { timeout: 10000 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
