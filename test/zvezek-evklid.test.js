@@ -766,6 +766,92 @@ test("Zvezek: Oznake zapisov (funkcija 23): laso → Označi → Ponovi; značka
   });
 });
 
+test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka in lekcija Evklida, dotik sledi povezavi", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Povezave" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const tekoca = () => p.evaluate(() => Number(document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i ?? -1));
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await p.locator("[data-zv-nova]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      assert.equal(await tekoca(), 1);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0", null, { timeout: 10000 });
+      await napisiRacun(p, 100, 560);
+      await p.locator('[data-orodje="laso"]').click();
+      const okence = p.locator(".zv-izbor-okence");
+      const povezi = async () => {
+        await poteza(p, elipsa(141, 575, 80, 45));
+        await okence.locator("[data-oznaci]").click();
+        await okence.locator("[data-povezi]").click();
+        await p.locator(".zv-okence-povezava").waitFor({ state: "visible", timeout: 10000 });
+      };
+      // povezava na 2. stran: okence našteje le druge strani
+      await povezi();
+      const dlg = p.locator(".zv-okence-povezava");
+      assert.deepEqual(await dlg.locator(".zv-kazalo [data-zv-cilj]").allTextContents(), ["2. stran"]);
+      await posnetek(p, "49-povezave-okence");
+      await dlg.locator(".zv-kazalo [data-zv-cilj]").click();
+      await dlg.waitFor({ state: "detached" });
+      const znacke = p.locator('.zv-predmet[data-vrsta="povezava"]');
+      await znacke.first().waitFor({ state: "visible", timeout: 10000 });
+      assert.equal((await znacke.first().textContent()).trim(), "2. stran");
+      // ista povezava na istem mestu se ne podvoji
+      await povezi();
+      await dlg.locator(".zv-kazalo [data-zv-cilj]").click();
+      await p.locator("#toast", { hasText: "že povezan" }).waitFor({ timeout: 10000 });
+      assert.equal(await znacke.count(), 1);
+      // povezava na lekcijo: iskanje, le teme z lekcijo
+      await povezi();
+      await dlg.locator("input[name=lq]").fill("pitagorov izrek");
+      const lekcija = dlg.locator('[data-zv-cilj="l:MAT-OS-8/pitagorov-izrek"]');
+      await lekcija.waitFor({ timeout: 10000 });
+      await lekcija.click();
+      await dlg.waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="povezava"]').length === 2, null, { timeout: 10000 });
+      assert.equal((await znacke.nth(1).textContent()).trim(), "Pitagorov izrek");
+      // značke ne prekrivajo zapisa ne druga druge
+      const okvirji = await p.evaluate(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="povezava"] button')].map((b) => b.getBoundingClientRect().toJSON()));
+      assert.ok(okvirji[0].right <= okvirji[1].left + 1 || okvirji[0].bottom <= okvirji[1].top + 1 || okvirji[1].bottom <= okvirji[0].top + 1, JSON.stringify(okvirji));
+      await posnetek(p, "48-povezave");
+      const shranjeno = await streznik(p, a.sid, z.id);
+      const pov = shranjeno.strani[0].vsebina.predmeti.filter((x) => x.vrsta === "povezava");
+      assert.deepEqual(pov.map((x) => x.cilj), [`s:${shranjeno.strani[1].id}`, "l:MAT-OS-8/pitagorov-izrek"]);
+      assert.ok(pov.every((x) => Array.isArray(x.ob)), JSON.stringify(pov));
+      // dotik povezave na stran skoči na 2. stran (tudi z orodjem laso)
+      await znacke.first().locator("button").click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
+      // dotik povezave na lekcijo odpre lekcijo ob zvezku
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "0", null, { timeout: 10000 });
+      await znacke.nth(1).locator("button").click();
+      await p.locator(".zv-lekcija .zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor({ timeout: 15000 });
+      // ime povezave na stran sledi jezičku strani; izbrisana stran: »Strani ni več«
+      await p.locator('.zv-slicica[data-i="1"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=ime]").fill("Uvod");
+      await p.locator('.zv-okence-kazalo button[value="ok"]').click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="povezava"] span')?.textContent === "2. stran · Uvod", null, { timeout: 10000 });
+      // iskanje najde povezavo na lekcijo po imenu
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=q]").fill("pitagorov");
+      await p.locator(".zv-okence-kazalo .zv-zadetek").waitFor({ timeout: 10000 });
+      assert.match(await p.locator(".zv-okence-kazalo .zv-zadetek").first().textContent(), /Povezava/);
+      await p.locator('.zv-okence-kazalo button[value="ok"]').click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);

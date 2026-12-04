@@ -591,7 +591,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" || p.vrsta === "povezava" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -1461,7 +1461,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
-      if (skrito && p.vrsta !== "oznaka") obPokaziPredmete(); // oznaka ne razkrije skritih Evklidovih zapisov
+      if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();
