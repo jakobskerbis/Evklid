@@ -354,5 +354,7 @@
   "zv.pen.kind": "Stiftart",
   "zv.pen.kemicni": "Kugelschreiber",
   "zv.pen.nalivno": "Füller",
-  "zv.pen.svincnik": "Bleistift"
+  "zv.pen.svincnik": "Bleistift",
+  "zv.sel.fill": "Form füllen",
+  "zv.sel.fillNone": "Füllen kannst du nur eine geschlossene, begradigte Form. Zeichne sie und halte den Stift am Ende still, damit sie begradigt wird."
 }

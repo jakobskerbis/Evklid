@@ -6,6 +6,8 @@ import { izracunaj, presodiKorak, MAX_VNOS, MAX_VRSTIC_IZPELJAVE } from "./evkli
 import { PERO_BARVE, UCENCEVE_BARVE } from "./poteza.js";
 
 // lucide »clipboard-paste« (public/icons.js je skupen, ikona je le tu)
+// polnilo (funkcija 21): vedro z barvo
+const POLNILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>`;
 const PRILEPI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10"/><path d="m17 10 4 4-4 4"/></svg>`;
 
 // Okence ob izboru: postavi se nad izbor (ali pod njega, če zgoraj ni prostora), vedno na zaslonu. Spodnja vrsta ureja
@@ -20,6 +22,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
   el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="skica">${icon("spline")}<span>${esc(t("zv.sketch"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="vprasaj">${icon("message-circle")}<span>${esc(t("zv.ask.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>
     <div class="zv-izbor-uredi" role="group" aria-label="${esc(t("zv.sel.edit"))}">
       ${UCENCEVE_BARVE.map((b) => `<button type="button" class="zv-gumb" data-uredi="barva" data-barva-izbora="${b}" aria-label="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}" title="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}"><span class="zv-pika" style="background:${PERO_BARVE[b]}"></span></button>`).join("")}
+      <button type="button" class="zv-gumb" data-uredi="zapolni" aria-label="${esc(t("zv.sel.fill"))}" title="${esc(t("zv.sel.fill"))}">${POLNILO_IKONA}</button>
       <button type="button" class="zv-gumb" data-uredi="kopiraj" aria-label="${esc(t("zv.sel.copy"))}" title="${esc(t("zv.sel.copy"))}">${icon("copy")}</button>
       <button type="button" class="zv-gumb" data-uredi="izrezi" aria-label="${esc(t("zv.sel.cut"))}" title="${esc(t("zv.sel.cut"))}">${icon("scissors")}</button>
       <button type="button" class="zv-gumb" data-uredi="izbrisi" aria-label="${esc(t("zv.sel.delete"))}" title="${esc(t("zv.sel.delete"))}">${icon("trash-2")}</button>

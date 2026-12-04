@@ -2529,3 +2529,69 @@ test("vrste peresa (funkcija 20): kemični, nalivno, svinčnik v paleti; vrsta g
     }
   });
 });
+
+test("več oblik (funkcija 21): zadrži za ravno naredi elipso, mnogokotnik in puščico; laso zapolni lik", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Oblike" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const strani = async (pogoj) => {
+        let zadnje = null;
+        for (let k = 0; k < 80; k++) {
+          zadnje = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+          if (pogoj(zadnje)) return zadnje;
+          await p.waitForTimeout(150);
+        }
+        assert.fail(JSON.stringify(zadnje?.map((q) => ({ r: q.r, f: q.f, n: q.t.length / 3 }))));
+      };
+      // elipsa (polosi 4 in 2,5 kvadratka), nagnjen štirikotnik, puščica
+      const elipsa = Array.from({ length: 81 }, (_, i) => {
+        const t = 0.3 + (i / 80) * (2 * Math.PI + 0.4), q = 1 + 0.03 * Math.sin(5 * t);
+        return [201 + 81 * q * Math.cos(t), 199 + 49 * q * Math.sin(t)];
+      });
+      await poteza(p, elipsa, { zadrzi: 700, id: 41 });
+      const kot = Math.PI / 6, sr = [580, 200];
+      const ogl = [[-60, -60], [60, -60], [60, 60], [-60, 60], [-60, -60]].map(([x, y]) => [sr[0] + x * Math.cos(kot) - y * Math.sin(kot), sr[1] + x * Math.sin(kot) + y * Math.cos(kot)]);
+      await poteza(p, ogl.slice(1).flatMap((q, i) => crta(ogl[i], q, 16, 1.2).slice(i ? 1 : 0)), { zadrzi: 700, id: 42 });
+      const pot = [[81, 402], [379, 398], [347, 379], [380, 400], [348, 421]];
+      await poteza(p, pot.slice(1).flatMap((q, i) => crta(pot[i], q, i ? 8 : 30, 0.8).slice(i ? 1 : 0)), { zadrzi: 700, id: 43 });
+      let q = await strani((q) => q.length === 3 && q.every((s) => s.r === 1));
+      const pts = q.map((s) => izZapisa(s).pts);
+      assert.equal(pts[0].length, 73, "elipsa");
+      const xs = pts[0].map((t) => t[0]);
+      assert.ok(Math.abs(Math.min(...xs) - 120) < 1 && Math.abs(Math.max(...xs) - 280) < 1, `elipsa na kvadratke ${Math.min(...xs)}–${Math.max(...xs)}`);
+      assert.equal(pts[1].length, 5, "štirikotnik (sklenjen)");
+      assert.equal(pts[2].length, 5, "puščica");
+      assert.deepEqual([pts[2][0].slice(0, 2), pts[2][1].slice(0, 2)], [[80, 400], [380, 400]]);
+      // laso okoli elipse in puščice: zapolni le elipso (puščica ni sklenjena); drugič polnilo odstrani
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[60, 120], [420, 120], [420, 450], [60, 450], [60, 122]], { id: 44 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="zapolni"]').click();
+      q = await strani((q) => q[0].f === 1);
+      assert.equal(q[2].f, undefined, "puščica (izbrana) brez polnila");
+      assert.equal(q[1].f, undefined, "štirikotnik ni v izboru");
+      await p.locator('[data-uredi="zapolni"]').click();
+      await strani((q) => q[0].f === undefined);
+      await p.locator("[data-razveljavi]").click();
+      await strani((q) => q[0].f === 1);
+      // razveljavi počisti izbor: okence se skrije
+      await p.locator(".zv-izbor-okence").waitFor({ state: "hidden" });
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/44-oblike.png` });
+      // izbor brez sklenjenega lika: namig
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[70, 370], [395, 370], [395, 430], [70, 430], [70, 372]], { id: 45 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="zapolni"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.fillNone"] }).waitFor();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

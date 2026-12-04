@@ -2,7 +2,7 @@
 // SVG (papir s predlogo in poteze, ostre tudi pri povečavi PDF-ja) z Evklidovimi zapisi nad njo, nato brskalnikov
 // tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4.
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
-import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, obris, polmer } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
@@ -34,6 +34,7 @@ function potezaSvg(s) {
     return `<path d="${d}" fill="none" stroke="${OZN_BARVA}" stroke-opacity="0.38" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="${s.r ? "butt" : "round"}" stroke-linejoin="round"/>`;
   const barva = barvaHex(s.b);
   const alfa = s.k === 2 ? ` opacity="0.65"` : ""; // svinčnik (funkcija 20): svetlejša sled, kot na zaslonu (zrno × prosojnost)
+  if (s.r && s.f === 1) return `<path d="${d}" fill="${barva}" fill-opacity="${POLNILO_ALFA}" stroke="${barva}" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="round" stroke-linejoin="round"${alfa}/>`;
   if (s.r) return `<path d="${d}" fill="none" stroke="${barva}" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="round" stroke-linejoin="round"${alfa}/>`;
   return `<path d="${d}" fill="${barva}"${alfa}/>`;
 }

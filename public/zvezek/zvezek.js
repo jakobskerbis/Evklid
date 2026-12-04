@@ -1526,6 +1526,11 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
     if (!pogon.izbor) return;
     if (dejanje === "barva" && barva) (pogon.izborPobarvaj(barva), fokusUredi(`[data-barva-izbora="${barva}"]`));
+    else if (dejanje === "zapolni") {
+      // polnilo (funkcija 21): le sklenjeni ravni liki (zadrži za ravno); drugače namig, kako lik narediti
+      if (pogon.izborZapolni()) fokusUredi('[data-uredi="zapolni"]');
+      else D.toast(t("zv.sel.fillNone"));
+    }
     else if (dejanje === "kopiraj") {
       pogon.izborKopiraj();
       D.toast(t("zv.sel.copied"));

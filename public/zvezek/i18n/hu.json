@@ -354,5 +354,7 @@
   "zv.pen.kind": "Toll típusa",
   "zv.pen.kemicni": "Golyóstoll",
   "zv.pen.nalivno": "Töltőtoll",
-  "zv.pen.svincnik": "Ceruza"
+  "zv.pen.svincnik": "Ceruza",
+  "zv.sel.fill": "Alakzat kitöltése",
+  "zv.sel.fillNone": "Csak zárt, kiegyenesített alakzatot tölthetsz ki. Rajzold meg, és a végén tartsd egy helyben a tollat, hogy kiegyenesedjen."
 }

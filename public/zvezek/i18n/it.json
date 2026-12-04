@@ -354,5 +354,7 @@
   "zv.pen.kind": "Tipo di penna",
   "zv.pen.kemicni": "Biro",
   "zv.pen.nalivno": "Stilografica",
-  "zv.pen.svincnik": "Matita"
+  "zv.pen.svincnik": "Matita",
+  "zv.sel.fill": "Riempi forma",
+  "zv.sel.fillNone": "Puoi riempire solo una forma chiusa e raddrizzata. Disegnala e alla fine tieni ferma la penna perché si raddrizzi."
 }

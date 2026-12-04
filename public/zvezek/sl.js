@@ -357,4 +357,6 @@ export default {
   "zv.pen.kemicni": "Kemični",
   "zv.pen.nalivno": "Nalivno pero",
   "zv.pen.svincnik": "Svinčnik",
+  "zv.sel.fill": "Zapolni lik",
+  "zv.sel.fillNone": "Zapolniš lahko le sklenjen raven lik. Nariši ga in na koncu pisalo zadrži, da se zravna.",
 };

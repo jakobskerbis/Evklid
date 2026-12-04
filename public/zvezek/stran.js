@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
@@ -170,6 +170,13 @@ export function risiPotezo(c, s) {
     c.restore();
   } else if (s.r) {
     const a = c.globalAlpha;
+    if (s.f === 1) {
+      // polnilo (funkcija 21): prosojna barva črte pod obrobo (v e-papirju svetlo siva)
+      c.fillStyle = barvaCrnila(s.b);
+      c.globalAlpha = a * (epapir ? 0.12 : POLNILO_ALFA);
+      c.fill(p);
+      c.globalAlpha = a;
+    }
     c.strokeStyle = crnilo(c, s);
     if (svincnik(s)) c.globalAlpha = a * SVINCNIK_ALFA;
     c.lineWidth = polmer(s) * 2;
@@ -1539,6 +1546,25 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
       obSpremembi(st);
       return true;
+    },
+    // Polnilo (funkcija 21): sklenjeni ravni liki v izboru dobijo polnilo; če ga imajo že vsi, ga izgubijo. Vrne
+    // število spremenjenih likov (0: v izboru ni sklenjenega ravnega lika).
+    izborZapolni() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return 0;
+      const liki = izbor.poteze.filter(zapolnljiva);
+      if (!liki.length) return 0;
+      const zapolni = liki.some((s) => s.f !== 1);
+      const nove = izbor.poteze.map((s) => {
+        if (!zapolnljiva(s)) return s;
+        const n = { ...s };
+        delete n._pot;
+        if (zapolni) n.f = 1;
+        else delete n.f;
+        return n;
+      });
+      zamenjajIzbor(st, nove);
+      return liki.length;
     },
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
