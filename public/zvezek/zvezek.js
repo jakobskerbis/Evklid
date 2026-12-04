@@ -1559,7 +1559,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     if (!zmoreIzbor(iz.poteze).length) return;
     if ((namen === "vprasaj" || namen === "namig") && polaTece()) return D.toast(t("zv.exam.noHelp")); // kot na izpitu
     if (namen === "vprasaj") return vprasaj(iz, stran); // na stran ne doda ničesar: meja predmetov ne velja
-    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    if (namen !== "latex" && stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti")); // kopiranje ne doda predmeta
     const sid = D.getStudent()?.id;
     if (!sid) return;
     const beri = (image) =>
