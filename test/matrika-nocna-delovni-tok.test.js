@@ -14,9 +14,10 @@ const MATRIKA = "Nočna matrika urejevalnika ne gre skozi";
 const PREVERI = "Nočni preizkus aplikacije ne gre skozi";
 const LEKCIJE = "Nočni pregled lekcij ne gre skozi";
 
-test("matrika-nocna.yml: posel zadeva čaka na vse tri nočne preizkuse, teče vedno, piše samo zadeve", () => {
+test("matrika-nocna.yml: posel zadeva čaka na vse tri nočne preizkuse, teče vedno (samo na main), piše samo zadeve", () => {
   assert.match(posel, /^    needs: \[matrika, nocni-preveri, lekcije\]$/m);
-  assert.match(posel, /^    if: always\(\)$/m);
+  // Vedno (tudi ob padcu ali preklicu preizkusov), a samo na main: ročni zagon z druge veje zadev main ne spreminja.
+  assert.match(posel, /^    if: always\(\) && github\.ref == 'refs\/heads\/main'$/m);
   assert.match(posel, /^    permissions:\n      actions: read\n      issues: write\n    env:/m);
   for (const [ime, vir] of [["IZID_MATRIKA", "matrika"], ["IZID_PREVERI", "nocni-preveri"], ["IZID_LEKCIJE", "lekcije"]])
     assert.ok(posel.includes(`${ime}: \${{ needs.${vir}.result }}`), ime);
@@ -37,18 +38,19 @@ const skripta = (() => {
 
 // Nadomestni gh: vsak klic zapiše v dnevnik (argumenti ločeni z |). »api« vrne imena padlih poslov (GH_PADLI) ali pade
 // (GH_API_PADE); »issue list« vrne številko odprte zadeve z naslovom iz okolja NASLOV (GH_ODPRTE: »naslov=št;…«) ali
-// pade (GH_LIST_PADE).
+// pade (GH_LIST_PADE); »issue close/edit/create« pade z GH_PISANJE_PADE.
 const GH = `#!/bin/bash
 printf '%s|' "$@" >> "$GH_DNEVNIK"; echo >> "$GH_DNEVNIK"
 case "$1 $2" in
   "api "*) [ -n "$GH_API_PADE" ] && exit 1; printf '%s' "$GH_PADLI" ;;
+  "issue close"|"issue edit"|"issue create") [ -n "$GH_PISANJE_PADE" ] && exit 1 ;;
   "issue list") [ -n "$GH_LIST_PADE" ] && exit 1
     IFS=';' read -ra odprte <<<"$GH_ODPRTE"
     for o in "\${odprte[@]}"; do [ "\${o%%=*}" = "$NASLOV" ] && echo "\${o##*=}"; done ;;
 esac
 exit 0
 `;
-function zagon({ matrika = "success", preveri = "success", lekcije = "success", padli = "", odprte = "", apiPade = false, listPade = false } = {}) {
+function zagon({ matrika = "success", preveri = "success", lekcije = "success", padli = "", odprte = "", apiPade = false, listPade = false, pisanjePade = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nocna-yml-"));
   fs.writeFileSync(path.join(dir, "gh"), GH, { mode: 0o755 });
   const dnevnik = path.join(dir, "klici");
@@ -60,6 +62,7 @@ function zagon({ matrika = "success", preveri = "success", lekcije = "success", 
     GH_ODPRTE: odprte,
     GH_API_PADE: apiPade ? "1" : "",
     GH_LIST_PADE: listPade ? "1" : "",
+    GH_PISANJE_PADE: pisanjePade ? "1" : "",
     GH_REPO: "x/y",
     GITHUB_RUN_ID: "42",
     ZAGON: "https://github.com/x/y/actions/runs/42",
@@ -130,4 +133,25 @@ test("zadeva: če seznama zadev ni mogoče prebrati, posel pade in ne odpre podv
   assert.deepEqual(r.pisanja, []);
   // Tudi ob zelenem izidu: neprebran seznam je napaka, ne tih uspeh.
   assert.equal(zagon({ listPade: true }).status, 1);
+});
+
+test("zadeva: posel je rdeč, ko pade katerakoli skupina sama, in ko zadeve ni mogoče zapreti ali zapisati", () => {
+  // Vsaka skupina zase (tudi zadnja v vrsti): padec ene same naredi posel rdeč in odpre natanko njeno zadevo.
+  for (const [vnos, naslov] of [[{ matrika: "failure" }, MATRIKA], [{ preveri: "failure" }, PREVERI], [{ lekcije: "failure" }, LEKCIJE]]) {
+    const r = zagon(vnos);
+    assert.equal(r.status, 1, naslov);
+    assert.deepEqual(r.pisanja.map((k) => k.slice(0, 4)), [["issue", "create", "--title", naslov]]);
+  }
+  // Vse zeleno, a odprte zadeve ni mogoče zapreti: napaka, ne tih uspeh (zadeva bi ostala odprta brez sledi).
+  for (const odprte of [`${MATRIKA}=12`, `${PREVERI}=77`, `${LEKCIJE}=5`]) assert.equal(zagon({ odprte, pisanjePade: true }).status, 1, odprte);
+  // Padec in zadeve ni mogoče odpreti ali osvežiti: posel ostane rdeč, druge skupine se vseeno obdelajo.
+  const r = zagon({ matrika: "failure", lekcije: "failure", odprte: `${LEKCIJE}=5`, pisanjePade: true });
+  assert.equal(r.status, 1);
+  assert.deepEqual(r.pisanja.map((k) => k.slice(0, 3)), [["issue", "create", "--title"], ["issue", "edit", "5"]]);
+});
+
+test("zadeva: v besedilo gredo samo posli, katerih ime se začne z imenom skupine", () => {
+  const r = zagon({ lekcije: "failure", padli: "matrika (webkit)\nnocni-preveri (lekcije-en)\n" });
+  assert.equal(r.pisanja.length, 1);
+  assert.match(r.pisanja[0][5], /ni uspel: failure\. Zadnji zagon/);
 });

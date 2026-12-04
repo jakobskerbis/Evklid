@@ -4,8 +4,9 @@
 # Čiste funkcije matrike in mala brskalniška testa (dotik na znake, brisanje) ostanejo v testi.yml ob vsakem PR.
 # Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku) in odpre zadevo za tisti del, ki je padel (posel
 # »zadeva« spodaj: matrika, klik skozi aplikacijo, lekcije); ko je del spet zelen, jo zapre.
-# Ročni zagon: Actions > Nočna matrika > Run workflow.
-# Repozitorij je javen: teče samo na main (urnik ali ročno), brez skrivnosti, akcije pripete na SHA.
+# Ročni zagon: Actions > Nočna matrika > Run workflow. Urnik teče na main; ročni zagon z druge veje preizkuse požene,
+# zadev pa ne odpira in ne zapira (posel »zadeva« teče samo na main).
+# Repozitorij je javen: brez skrivnosti, akcije pripete na SHA.
 name: Nočna matrika
 on:
   schedule:
@@ -122,10 +123,11 @@ jobs:
   # Zadeve v GitHubu, za vsak nočni preizkus svoja (j, 3. 12. 2026; AUDIT-156: padca »telefon WebKit« 7 noči ni videl
   # nihče, ker je zadevo odpirala samo matrika). Ob prvem padcu odpre zadevo; dokler pada, v njej vsako noč zamenja
   # besedilo z zadnjim zagonom (brez novega obvestila); ko je spet zeleno, jo zapre. Odprta zadeva = ta del še pada.
-  # Samo ta posel sme pisati zadeve.
+  # Samo ta posel sme pisati zadeve, in samo na main: zelen ročni zagon z druge veje ne sme zapreti zadeve, ki velja
+  # za main. Preklican preizkus šteje kot padec: tako se konča tudi posel, ki obvisi do svoje časovne meje.
   zadeva:
     needs: [matrika, nocni-preveri, lekcije]
-    if: always()
+    if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
