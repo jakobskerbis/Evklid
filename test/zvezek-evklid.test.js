@@ -675,20 +675,21 @@ test("Zvezek: Oznake zapisov (funkcija 23): laso → Označi → Ponovi; značka
       await okence.locator('[data-oznaka="ponovi"]').click();
       const znacka = p.locator('.zv-predmet[data-vrsta="oznaka"]');
       await znacka.waitFor({ state: "visible", timeout: 10000 });
-      assert.equal((await znacka.textContent()).trim(), "Ponovi");
+      assert.equal((await znacka.textContent()).trim(), "Za ponovitev");
       assert.equal(await okence.isVisible(), false, "izbor se zapre");
       // značka je nad zapisom (ne čez njega)
-      const [zb, zapis] = await p.evaluate(() => {
+      const zb = await p.evaluate(() => {
         const oder = document.querySelector(".zv-oder");
         const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
         const r = oder.getBoundingClientRect();
         const b = document.querySelector('.zv-predmet[data-vrsta="oznaka"]').getBoundingClientRect();
-        return [{ x: (b.left + b.width / 2 - r.left) / ks + kx, y: (b.top + b.height / 2 - r.top) / ks + ky, spodaj: (b.bottom - r.top) / ks + ky }, null];
+        return { x: (b.left + b.width / 2 - r.left) / ks + kx, y: (b.top + b.height / 2 - r.top) / ks + ky, spodaj: (b.bottom - r.top) / ks + ky };
       });
-      void zapis;
       assert.ok(zb.spodaj <= 562, JSON.stringify(zb));
-      // ista oznaka na istem mestu se ne podvoji
-      await izberi();
+      // ista oznaka na istem mestu se ne podvoji; nov izbor ima spet zaprto izbiro oznake
+      await poteza(p, elipsa(141, 575, 80, 45));
+      assert.equal(await okence.locator("[data-oznaci]").getAttribute("aria-expanded"), "false");
+      await okence.locator("[data-oznaci]").click();
       await okence.locator('[data-oznaka="ponovi"]').click();
       await p.locator("#toast", { hasText: "že označen" }).waitFor({ timeout: 10000 });
       assert.equal(await znacka.count(), 1);
@@ -706,7 +707,7 @@ test("Zvezek: Oznake zapisov (funkcija 23): laso → Označi → Ponovi; značka
       const seznam = p.locator(".zv-okence-kazalo .zv-oznake");
       await seznam.waitFor({ state: "visible", timeout: 10000 });
       assert.equal(await seznam.locator("[data-zv-na-stran]").count(), 2);
-      assert.deepEqual(await seznam.locator("h4 > span:first-of-type").allTextContents(), ["Ponovi", "Pomembno"]);
+      assert.deepEqual(await seznam.locator("h4 > span:first-of-type").allTextContents(), ["Za ponovitev", "Pomembno"]);
       const izrez = await seznam.locator("canvas.zv-oznaka-izrez").first().evaluate((cv) => {
         const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
         let crnilo = 0;
@@ -742,6 +743,22 @@ test("Zvezek: Oznake zapisov (funkcija 23): laso → Označi → Ponovi; značka
       assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), poteze, "zapis ostane");
       await p.locator("[data-razveljavi]").click();
       await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="oznaka"]').length === 2, null, { timeout: 10000 });
+      // znački gresta z zapisom: premik z lasom (en korak zgodovine), izbris
+      const yZnack = async () => (await streznik(p, a.sid, z.id)).strani[0].vsebina.predmeti.filter((x) => x.vrsta === "oznaka").map((x) => x.y);
+      const prejY = await yZnack();
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 575, 80, 45));
+      await okence.waitFor({ state: "visible" });
+      await poteza(p, crta([141, 575], [141, 775]));
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje !== "saved", null, { timeout: 5000 }).catch(() => {});
+      const potemY = await yZnack();
+      assert.deepEqual(potemY.map((y, k) => Math.round(y - prejY[k])), [200, 200], JSON.stringify({ prejY, potemY }));
+      await okence.locator('[data-uredi="izbrisi"]').click();
+      await p.waitForFunction(() => !document.querySelector('.zv-predmet[data-vrsta="oznaka"]'), null, { timeout: 10000 });
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="oznaka"]').length === 2, null, { timeout: 10000 });
+      await p.locator("[data-razveljavi]").click();
+      assert.deepEqual((await yZnack()).map((y, k) => Math.round(y - prejY[k])), [0, 0], "Razveljavi premik vrne tudi znački");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

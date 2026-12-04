@@ -29,8 +29,8 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
       <button type="button" class="zv-gumb" data-uredi="izbrisi" aria-label="${esc(t("zv.sel.delete"))}" title="${esc(t("zv.sel.delete"))}">${icon("trash-2")}</button>
     </div>
     <div class="zv-izbor-oznake" role="group" aria-label="${esc(t("zv.tag.btn"))}">
-      ${OZNAKE.map((v) => `<button type="button" class="zv-izbor-gumb" data-oznaka="${v}" style="--zv-oznaka:${BARVE_OZNAK[v]}">${icon(IKONE_OZNAK[v])}<span>${esc(t(`zv.tag.${v}`))}</span></button>`).join("")}
       <button type="button" class="zv-gumb" data-oznaci-nazaj aria-label="${esc(t("zv.tag.back"))}" title="${esc(t("zv.tag.back"))}">${icon("arrow-left")}</button>
+      ${OZNAKE.map((v) => `<button type="button" class="zv-izbor-gumb" data-oznaka="${v}" style="--zv-oznaka:${BARVE_OZNAK[v]}">${icon(IKONE_OZNAK[v])}<span>${esc(t(`zv.tag.${v}`))}</span></button>`).join("")}
     </div>
     <button type="button" class="zv-izbor-gumb zv-izbor-prilepi" data-uredi="prilepi">${PRILEPI_IKONA}<span>${esc(t("zv.sel.paste"))}</span></button>`;
   oder.append(el);
@@ -62,7 +62,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
     // r: okvir izbora na zaslonu (pogon.naZaslonu) ali null (skrij); prilepi: le gumb »Prilepi« (dotik na prazno mesto)
     postavi(r, { prilepi = false } = {}) {
       // nov izbor ali skrito okence: spet vsi gumbi (izbira oznake velja le za izbor, ob katerem se je odprla)
-      if (!r || prilepi || el.hidden) el.classList.remove("zv-izbor-izbiram");
+      if (!r || prilepi || el.hidden) (el.classList.remove("zv-izbor-izbiram"), el.querySelector("[data-oznaci]").setAttribute("aria-expanded", "false"));
       zadnjiR = r && !prilepi ? r : null;
       // mesto za lepljenje izven zaslona (premik strani): okence se skrije, ne ostane prilepljeno ob robu
       if (!r || (prilepi && (r.x < 0 || r.y < 0 || r.x > r.vw || r.y > r.vh))) return void (el.hidden = true);

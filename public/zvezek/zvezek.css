@@ -674,6 +674,15 @@ body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
   .zv-izbor-gumb[data-namen="latex"], .zv-izbor-gumb[data-oznaci] { padding: 0 10px; }
   .zv-izbor-gumb[data-namen="latex"] span, .zv-izbor-gumb[data-oznaci] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* najožji telefoni (320 px): »Zapri« kot okrogel gumb na zgornjem desnem robu okenca (ne vzame mesta v vrsti; okence
+   ni višje kot pred funkcijama 22 in 23) */
+@media (max-width: 359px) {
+  .zv-izbor-gumb { padding: 0 7px; }
+  .zv-izbor-okence > [data-namen=""] {
+    position: absolute; top: -14px; right: -6px; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 1px solid var(--border);
+    border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+}
 /* Oznake zapisov (funkcija 23): značka na strani (v točkah strani, pogon jo poveča s stranjo), izbira v okencu lasa in
    seznam »Označeno« v kazalu z izrezom označenega dela strani */
 .zv-predmet[data-vrsta="oznaka"] {
@@ -693,4 +702,6 @@ body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
 .zv-oznake-skupina h4 svg.i { width: 16px; height: 16px; }
 .zv-oznake-skupina h4 .muted { font-weight: 400; }
 .zv-oznaka-vnos { justify-content: space-between; border-inline-start: 4px solid var(--zv-oznaka); }
+body.zv-epapir .zv-izbor-oznake [data-oznaka], body.zv-epapir .zv-oznake-skupina h4 { color: #000; }
+body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-oznaka-izrez { flex: 0 1 auto; max-width: calc(100% - 5.5em); height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fffefb; }

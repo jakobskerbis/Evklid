@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cistPredmet, OZNAKE_ZAPISOV } from "../server/zvezek.js";
 import { predmetIzZapisa, zmoreIzbor } from "../public/zvezek/evklid.js";
-import { OZNAKE, mestoOznake, seznamOznak, htmlSeznamaOznak, izrisiOznako } from "../public/zvezek/oznake.js";
+import { OZNAKE, mestoOznake, sirinaZnacke, vIzboru, premakniOznako, seznamOznak, htmlSeznamaOznak, izrisiOznako } from "../public/zvezek/oznake.js";
 import { htmlKazala } from "../public/zvezek/kazalo.js";
 import { isci } from "../public/zvezek/iskanje.js";
 
@@ -29,15 +29,46 @@ test("oznaka: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta; ni n
   assert.equal(zmoreIzbor([{ o: "pero" }]).includes("oznaka"), false);
 });
 
-test("oznaka: značka nad levim zgornjim kotom izbora, ob vrhu strani pod njim; označeni del ostane zapisan", () => {
-  const m = mestoOznake({ x0: 100.04, y0: 200, x1: 340, y1: 260 });
+test("oznaka: značka na prostem mestu ob izboru (nad, levo, desno, pod), ne čez zapis ali druge značke", () => {
+  const ok = { x0: 100.04, y0: 200, x1: 340, y1: 260 };
+  const m = mestoOznake(ok, { w: 90 });
   assert.equal(m.x, 100);
   assert.ok(m.y + m.v / 2 <= 200, "nad izborom");
   assert.deepEqual(m.ob, [100, 200, 340, 260]);
-  const vrh = mestoOznake({ x0: 40, y0: 6, x1: 200, y1: 50 });
-  assert.ok(vrh.y - vrh.v / 2 >= 50, "pod izborom, ko zgoraj ni prostora");
-  assert.ok(mestoOznake({ x0: 790, y0: 300, x1: 799, y1: 320 }).x <= 660, "značka ostane na strani");
+  // zapis tik nad izborom: značka ne gre čezenj, ampak levo ob prvo vrstico
+  const crta = { x0: 60, y0: 172, x1: 400, y1: 192 };
+  const levo = mestoOznake(ok, { w: 90, ovire: [crta] });
+  assert.ok(levo.x + 90 <= 100 && levo.y - levo.v / 2 >= 200, JSON.stringify(levo));
+  // levo ni prostora (rob strani): desno ob prvi vrstici
+  const desno = mestoOznake({ ...ok, x0: 20 }, { w: 90, ovire: [crta] });
+  assert.ok(desno.x >= 340 && desno.y - desno.v / 2 >= 200, JSON.stringify(desno));
+  // tudi desno zaprto: pod izborom
+  const pod = mestoOznake({ ...ok, x0: 20, x1: 790 }, { w: 90, ovire: [{ ...crta, x0: 0, x1: 800 }] });
+  assert.ok(pod.y - pod.v / 2 >= 260, JSON.stringify(pod));
+  // druga značka nad istim izborom gre desno od prve
+  const prva = { x0: 100, y0: m.y - 10, x1: 190, y1: m.y + 10 };
+  const druga = mestoOznake(ok, { w: 90, ovire: [prva] });
+  assert.ok(druga.x >= 190 && Math.abs(druga.y - m.y) < 0.01, JSON.stringify(druga));
+  // ob vrhu strani: pod izborom; dolga značka ostane na strani
+  const vrh = mestoOznake({ x0: 40, y0: 6, x1: 200, y1: 50 }, { w: 90 });
+  assert.ok(vrh.y - vrh.v / 2 >= 2 && (vrh.x >= 200 || vrh.y - vrh.v / 2 >= 50), `ob vrhu strani desno ali pod izborom: ${JSON.stringify(vrh)}`);
+  assert.ok(mestoOznake({ x0: 700, y0: 300, x1: 799, y1: 320 }, { w: 180 }).x + 180 <= 800, "značka ostane na strani");
   assert.ok(cistPredmet({ vrsta: "oznaka", id: "a1", vnos: "pomembno", c: 0, ...m }));
+  // širina po besedilu (z merilom ali oceno)
+  assert.ok(sirinaZnacke("Za ponovitev") > sirinaZnacke("Važno"));
+  assert.equal(sirinaZnacke("ab", () => 10), 46);
+});
+
+test("oznaka: gre z izborom (premik, povečava) in z izbrisom, če je njen označeni del v izboru", () => {
+  const p = oznaka("ponovi", 120);
+  assert.equal(vIzboru(p, { x0: 58, y0: 130, x1: 302, y1: 204 }), true);
+  assert.equal(vIzboru(p, { x0: 100, y0: 130, x1: 302, y1: 204 }), false, "le del označenega");
+  assert.equal(vIzboru({ ...p, vrsta: "racun" }, { x0: 0, y0: 0, x1: 800, y1: 800 }), false);
+  const q = premakniOznako(p, { x0: 60, y0: 134, x1: 300, y1: 200 }, { x0: 60, y0: 334, x1: 300, y1: 400 });
+  assert.deepEqual([q.x, q.y, q.ob], [60, 320, [60, 334, 300, 400]]);
+  const v = premakniOznako(p, { x0: 60, y0: 134, x1: 300, y1: 200 }, { x0: 60, y0: 134, x1: 540, y1: 266 });
+  assert.deepEqual(v.ob, [60, 134, 540, 266]);
+  assert.equal(v.v, 20, "značka ostane enako velika");
 });
 
 test("oznaka: seznam v kazalu po vrsti oznak in strani z izrezom, prazen brez oznak; iskanje najde ime oznake", () => {

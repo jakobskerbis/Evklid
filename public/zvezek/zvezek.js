@@ -24,7 +24,7 @@ import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visina
 import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
-import { izrisiOznako, mestoOznake, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
+import { izrisiOznako, mestoOznake, sirinaZnacke, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
@@ -1566,24 +1566,39 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
   }
   // Oznaka zapisa (funkcija 23): značka nad izborom; ista oznaka na istem mestu se ne podvoji.
+  let merilo = null; // širina besedila značke (700 12px, kot v zvezek.css)
+  const sirinaOznake = (v) => {
+    merilo ||= document.createElement("canvas").getContext("2d");
+    merilo.font = "700 12px system-ui, sans-serif";
+    return sirinaZnacke(imeOznake(v, t), (s) => merilo.measureText(s).width);
+  };
+  // Ovire za značko: poteze in Evklidovi zapisi na strani (račun in korak ocenjeno po dolžini zapisa)
+  function ovireNaStrani(stran) {
+    const out = [];
+    for (const s of stran.poteze) {
+      const b = s.okvir;
+      if (b) out.push({ x0: b.x0 - 2, y0: b.y0 - 2, x1: b.x1 + 2, y1: b.y1 + 2 });
+    }
+    for (const p of stran.predmeti || []) {
+      if (p.vrsta === "oznaka") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + sirinaOznake(p.vnos), y1: p.y + p.v / 2 });
+      else if (Number.isFinite(p.w) && Number.isFinite(p.h)) out.push({ x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.h });
+      else if (Number.isFinite(p.v)) out.push({ x0: p.x, y0: p.y - p.v, x1: p.x + Math.max(60, String(p.vnos).length * p.v * 0.6), y1: p.y + p.v });
+    }
+    return out;
+  }
   function oznaci(oz) {
     const iz = pogon.izbor;
     if (samoBranje || !iz || !jeOznaka(oz)) return;
     const stran = strani[iz.i];
     if (!stran) return;
+    const vOkencu = platno.querySelector(".zv-izbor-okence")?.contains(document.activeElement);
     pogon.pocistiIzbor();
-    koren.querySelector('[data-orodje="laso"]')?.focus();
-    const mesto = mestoOznake(iz.okvir);
-    const isti = (p) => p.vrsta === "oznaka" && (p.ob ? p.ob.every((v, k) => Math.abs(v - mesto.ob[k]) < 12) : Math.abs(p.x - mesto.x) < 12 && Math.abs(p.y - mesto.y) < 12);
-    if (stran.predmeti.some((p) => isti(p) && p.vnos === oz)) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
-    // druga oznaka istega dela gre desno od prve (značke se ne prekrijejo)
-    const sirina = (v) => Math.ceil(30 + imeOznake(v, t).length * 7);
-    for (let k = 0; k < OZNAKE.length; k++) {
-      const ovira = stran.predmeti.find((p) => p.vrsta === "oznaka" && Math.abs(p.y - mesto.y) < mesto.v && mesto.x < p.x + sirina(p.vnos) + 4 && p.x < mesto.x + sirina(oz) + 4);
-      if (!ovira || ovira.x + sirina(ovira.vnos) + 6 + sirina(oz) > 796) break;
-      mesto.x = ovira.x + sirina(ovira.vnos) + 6;
-    }
+    if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
+    const ob = [iz.okvir.x0, iz.okvir.y0, iz.okvir.x1, iz.okvir.y1].map((n) => Math.round(n * 10) / 10);
+    if (stran.predmeti.some((p) => p.vrsta === "oznaka" && p.vnos === oz && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    // značka na prosto mesto ob izboru (ne čez zapis nad njim ali čez druge značke)
+    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran) });
     pogon.dodajPredmet(iz.i, { vrsta: "oznaka", id: noviId(), vnos: oz, c: comma ? 1 : 0, ...mesto });
     D.toast(t("zv.tag.done", { ime: imeOznake(oz, t) }));
   }
@@ -1887,7 +1902,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       if (zivoEl) zivoEl.textContent = t("zv.result.shown");
       return pogon.zamenjajPredmet(p, pokazan);
     }
-    if (!plosca || p.vrsta === "namig" || p.vrsta === "oznaka" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja") return; // namig se zbriše z radirko (Razveljavi ga vrne)
+    if (p.vrsta === "oznaka") return D.toast(t("zv.tag.remove")); // oznaka zapisa (funkcija 23): zbriše jo radirka
+    if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
       if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
