@@ -521,6 +521,9 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-tisk-stran[data-format="a5l"] .zv-tisk-list { width: 800px; height: 560px; }
 .zv-tisk-stran[data-format="siroka"] { page: zvezek-a4l; width: 252mm; height: 157.5mm; }
 .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { width: 1280px; height: 800px; transform: scale(0.74409); }
+/* tabla (ideja 44): 3200 × 2400 pomanjšana na A4 ležeče (240 × 180 mm) */
+.zv-tisk-stran[data-format="tabla"] { page: zvezek-a4l; width: 240mm; height: 180mm; }
+.zv-tisk-stran[data-format="tabla"] .zv-tisk-list { width: 3200px; height: 2400px; transform: scale(0.283465); }
 /* brskalnik brez listov z imenom (Safari: lastnost page ne deluje, vsi listi so A4 pokončno): ležeča in široka stran
    pomanjšani na širino 180 mm, da nič ni odrezano (tisk.js natisni doda razred) */
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] { width: 180mm; height: 128.57mm; }

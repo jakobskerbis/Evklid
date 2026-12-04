@@ -3254,3 +3254,47 @@ test("uredi diagram (ideja 43): skica sile na telo → pravokotnik in navpična 
     }
   });
 });
+
+test("tabla (ideja 44): velika ploskev se odpre na sredini v naravni velikosti, piše se kjer koli, pomanjša se na celo", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Miselni vzorec", format: "tabla", predloga: "tocke" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const kamera = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number));
+      const [kx, ky, ks] = await kamera();
+      // povečava kot pri strani A4 na tem zaslonu (pisava enako velika), ne cela tabla
+      assert.ok(Math.abs(ks - Math.min(1, (820 - 48) / 800)) < 0.01, `povečava ${ks}`);
+      const sredina = await p.evaluate(() => {
+        const r = document.querySelector(".zv-oder").getBoundingClientRect();
+        return [r.width / 2, r.height / 2];
+      });
+      assert.ok(Math.abs(kx + sredina[0] / ks - 1600) < 2 && Math.abs(ky + sredina[1] / ks - 1200) < 2, `sredina table ${kx},${ky}`);
+      // poteza na sredini table se shrani v točkah table
+      await poteza(p, crta([1500, 1150], [1700, 1250], 24, 1), { id: 71 });
+      let q = null;
+      for (let k = 0; k < 60 && !q?.length; k++) {
+        q = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+        if (!q.length) await p.waitForTimeout(150);
+      }
+      const t = izZapisa(q[0]).pts;
+      assert.ok(Math.abs(t[0][0] - 1500) < 3 && Math.abs(t[0][1] - 1150) < 3, `poteza na tabli ${t[0]}`);
+      // dva prsta pomanjšata do cele table (najmanjša povečava: tabla v celoti na zaslonu)
+      await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        oder.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 4000, ctrlKey: true, clientX: 410, clientY: 500 }));
+      });
+      await p.waitForFunction(() => Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[2]) < 0.3, null, { timeout: 3000 });
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/74-tabla.png` });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+  const imena = (await import("../public/zvezek/poteza.js")).IMENA_FORMATOV;
+  assert.ok(imena.includes("tabla"));
+});

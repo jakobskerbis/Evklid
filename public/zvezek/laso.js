@@ -167,7 +167,7 @@ export function stolpec(ok, predloga, { W = 800 } = {}) {
     const sx = (ok.x0 + ok.x1) / 2;
     return sx < PLAN_X[1] ? { x0: 0, x1: PLAN_X[1] } : sx < PLAN_X[2] ? { x0: PLAN_X[1], x1: PLAN_X[2] } : { x0: PLAN_X[2], x1: W };
   }
-  if (!imaDelitev(predloga)) return { x0: 0, x1: W };
+  if (!imaDelitev(predloga, W)) return { x0: 0, x1: W };
   return (ok.x0 + ok.x1) / 2 < delitevX(W) ? { x0: ROB_X, x1: delitevX(W) } : { x0: delitevX(W), x1: W };
 }
 

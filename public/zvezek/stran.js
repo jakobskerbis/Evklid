@@ -12,7 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
 import { mereStrani, FORMATI, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
-import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, crtaDelitve, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
 
@@ -262,7 +262,7 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
   if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw, temen });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
-  const xd = predloga === "stolpca" ? sredinaX(W) : imaDelitev(predloga) ? delitevX(W) : null;
+  const xd = crtaDelitve(predloga, W);
   if (xd != null && xd >= x0 && xd <= x1) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : temen ? "rgba(240, 110, 110, 0.55)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
@@ -554,7 +554,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const rob = vw < 600 ? 8 : 24;
     const prej = prilegaj;
     prilegaj = Math.min(1.5, (vw - 2 * rob) / sirinaVseh());
-    if (!sredina) {
+    if (!sredina && strani[0]?.format === "tabla") {
+      // tabla (ideja 44): odpre se na sredini s povečavo strani A4 na tem zaslonu (pisava enako velika), ne cela
+      const [W, H] = mere(0);
+      kam.s = Math.max(prilegaj, Math.min(1, prilegaj * 4));
+      kam.x = ox(0) + (W - vw / kam.s) / 2;
+      kam.y = oy(0) + (H - vh / kam.s) / 2;
+    } else if (!sredina) {
       kam.s = prilegaj;
       kam.x = -(vw / kam.s - sirinaVseh()) / 2;
       kam.y = -rob / kam.s;

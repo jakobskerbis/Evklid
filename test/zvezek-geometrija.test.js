@@ -558,3 +558,18 @@ test("velikost strani (funkcija 30): mere, delitev in izhodišče na kvadratkih,
     assert.ok(svg.includes(`viewBox="0 0 ${W} ${H}"`), svg.slice(0, 120));
   }
 });
+
+test("tabla (ideja 44): poteze daleč desno se ne odrežejo, tabla je brez delitve", async () => {
+  const { kodiraj, dekodiraj, mejeVsebine, FORMATI } = await import("../public/zvezek/poteza.js");
+  const { crtaDelitve, imaDelitev } = await import("../public/zvezek/oblike.js");
+  const pts = [[3000, 2200, 0.5], [3100, 2300, 0.5]];
+  assert.deepEqual(dekodiraj(kodiraj(pts, mejeVsebine("tabla"))).map(([x, y]) => [x, y]), [[3000, 2200], [3100, 2300]]);
+  // navadna stran: kot doslej do roba največje strani (strežnik dlje ne sprejme)
+  assert.deepEqual(dekodiraj(kodiraj(pts)).map(([x, y]) => [x, y]), [[1370, 1210], [1370, 1210]]);
+  assert.deepEqual(FORMATI.tabla, [3200, 2400]);
+  assert.equal(crtaDelitve("karo", 3200), null);
+  assert.equal(crtaDelitve("stolpca", 3200), null);
+  assert.equal(imaDelitev("karo", 3200), false);
+  assert.equal(crtaDelitve("karo", 800), 560);
+  assert.equal(crtaDelitve("stolpca", 800), 400);
+});
