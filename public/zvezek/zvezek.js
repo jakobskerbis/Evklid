@@ -129,7 +129,7 @@ export async function leaveZvezek() {
 }
 
 function ctx() {
-  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika, kartice: D.kartice, ponovi: (sklop) => D.ponoviKartice?.(sklop, t("zv.review.back")) };
+  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika, kartice: D.kartice, ponovi: (sklop) => D.ponoviKartice?.(sklop, t("zv.review.back")), pola: novaPola };
 }
 async function knjiznica() {
   const u = urejevalnik;
@@ -199,6 +199,82 @@ const oznakaPole = (id, papers) => {
   const e = papers?.find((x) => x.id === id);
   return e ? paperLabel(e, imePredmeta) : id;
 };
+// Izbira pole (gumb »Naloga« in »Reši polo«): po predmetu, vrsti izpita in letu (novejše najprej); leto in rok na
+// začetku: na telefonu izbira odreže konec oznake (vse pole matematike bi bile enake).
+const urejenePole = (papers) =>
+  papers.filter((e) => e.ours).sort((a, b) => imePredmeta(a.subject).localeCompare(imePredmeta(b.subject)) || String(a.exam).localeCompare(String(b.exam)) || b.year - a.year);
+const kratkaOznaka = (e) => `${e.year}, ${t(`pp.term.${e.term}`)}${e.session ? ` ${e.session}` : ""} · ${paperLabel(e, imePredmeta).split(", ")[0]}`;
+
+// Pola v zvezku (funkcija 13 iz seznama 50): Evklidova pola v slogu mature ali NPZ (ena pola ali cela) postane nov
+// zvezek, vsaka naloga na svoji strani (karo), rešuje se s pisalom kot na izpitu. Točkovnik je zaklenjen (pz), dokler
+// učenec pole ne odda; potem se pri vsaki nalogi odpre kot pri nalogi na strani (ideja 12), točke šteje sam.
+let izbiramPolo = false; // dvojni dotik »Reši polo« ne odpre dveh okenc (in ne ustvari dveh zvezkov)
+async function novaPola() {
+  if (izbiramPolo) return;
+  izbiramPolo = true;
+  try {
+    await izberiPolo();
+  } finally {
+    izbiramPolo = false;
+  }
+}
+async function izberiPolo() {
+  let papers;
+  try {
+    papers = urejenePole(await naloziKatalog());
+  } catch {
+    return D.toast(napakaBesedilo({ mreza: true }));
+  }
+  if (!papers.length) return D.toast(t("zv.task.none"));
+  const html = `<h2>${esc(t("zv.exam.new"))}</h2><p class="muted">${esc(t("zv.exam.intro"))}</p>
+    <label class="zv-polje"><span>${esc(t("zv.task.paper"))}</span><select name="pola" required>${papers.map((e) => `<option value="${esc(e.id)}">${esc(kratkaOznaka(e))}</option>`).join("")}</select></label>
+    <label class="zv-polje zv-n-izbira"><span>${esc(t("zv.exam.part"))}</span><select name="del" required disabled><option value="">${esc(t("zv.task.loading"))}</option></select></label>
+    <p class="zv-pola-orodja muted" dir="auto" hidden></p>`;
+  // pripomočki (»Računala ne smeš uporabljati …«) izbranega dela, kot na naslovnici pole
+  const orodja = (d, paper) => {
+    const el = d.querySelector(".zv-pola-orodja");
+    const del = Number(d.querySelector("[name=del]").value);
+    const besedilo = paper ? (paper.polas?.find((p) => p.pola === del)?.tools ?? (del ? "" : paper.tools)) || "" : "";
+    el.textContent = besedilo;
+    el.hidden = !besedilo;
+  };
+  const napolni = async (d) => {
+    const pola = d.querySelector("[name=pola]"), del = d.querySelector("[name=del]");
+    const id = pola.value;
+    del.disabled = true;
+    orodja(d, null);
+    try {
+      const paper = await naloziPolo(id);
+      if (pola.value !== id) return;
+      // vsak del pole posebej in cela pola (vsi deli zapored)
+      const deli = paper.polas?.length ? paper.polas.map((p) => [p.pola, t("zv.exam.pola", { n: p.pola, min: p.minutes })]) : [];
+      deli.push([0, t("zv.exam.whole", { min: paper.minutes || (paper.polas || []).reduce((s, p) => s + (p.minutes || 0), 0) })]);
+      del.innerHTML = deli.map(([v, ime]) => `<option value="${v}">${esc(ime)}</option>`).join("");
+      del.disabled = false;
+      del.onchange = () => orodja(d, paper);
+      orodja(d, paper);
+    } catch {
+      if (pola.value !== id) return;
+      del.innerHTML = `<option value="">${esc(t("zv.task.missing"))}</option>`;
+    }
+  };
+  const v = await okence(html, { t, esc, potrdi: t("zv.exam.start"), ob: (d) => (d.querySelector("[name=pola]").addEventListener("change", () => napolni(d)), napolni(d)) });
+  if (!v) return;
+  if (!v.pola || v.del === undefined || v.del === "") return D.toast(t("zv.task.missing")); // seznam delov se ni naložil
+  const paper = await naloziPolo(v.pola).catch(() => null);
+  const del = Number(v.del);
+  const naloge = paper?.tasks.filter((tk) => !del || tk.pola === del) || [];
+  if (!naloge.length) return D.toast(t("zv.task.missing"));
+  // dovolj prostih strani za vse naloge (meja strani velja za vse zvezke skupaj): sicer pola ne bi bila cela
+  const { meje: m } = await shramba.seznam();
+  const prostih = m?.strani ? m.strani.limit - m.strani.used : Infinity;
+  if (prostih < naloge.length) return D.toast(t("zv.exam.noRoom", { n: naloge.length, m: Math.max(0, prostih) }));
+  const e = papers.find((x) => x.id === v.pola);
+  // del najprej: v glavi zvezka se dolga oznaka pole odreže
+  const naslov = [del ? t("zv.task.pola", { n: del }) : "", e ? kratkaOznaka(e) : v.pola].filter(Boolean).join(" · ").slice(0, 80);
+  const { zvezek } = await shramba.ustvari(naslov, "karo", "vstavi");
+  await odpriZvezek(zvezek.id, { pola: naloge.map((tk) => `${v.pola}#${kljucNaloge(tk)}`) });
+}
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
 const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
@@ -211,7 +287,7 @@ function zacetniEpapir() {
   return !!(globalThis.matchMedia?.("(update: slow)").matches || globalThis.matchMedia?.("(monochrome)").matches);
 }
 
-async function odpriZvezek(zid, { stran: naStran = null } = {}) {
+async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   const c = ctx();
   const box = c.box;
   box.innerHTML = `<p class="zv-nalaganje muted" role="status">${esc(t("zv.loading"))}</p>`;
@@ -622,7 +698,7 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
       return;
     }
     const { paper, tk } = r;
-    el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {} }));
+    el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, zaklenjeno: p.pz === 1 }));
     el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
     // dotik gumba ne začne poteze na strani; dlan ob pisalu (iPad) pa ga ne pritisne (kot drsnik na grafu)
     for (const d of ["pointerdown", "touchstart"])
@@ -637,6 +713,7 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
       );
     el.addEventListener("click", (e) => {
       if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
+      if (e.target.closest("[data-n-oddaj]")) oddajPolo().catch((err) => c.napaka(err));
     });
   }
   // Velika naloga (ideja 12): pomanjšana na višino strani (m = merilo v odstotkih, izračunano ob lepljenju).
@@ -644,14 +721,20 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
   async function odpriTockovnik(p, tk) {
     let zdaj = p; // predmet po zadnji spremembi točk (zamenjajPredmet ustvari novega)
     const html = htmlTockovnika(tk, { rich: bogato, esc, t, tocke: p.tocke || {}, samoBranje });
-    await okence(html, {
+    // oddana pola (funkcija 13): pod vsoto naloge še vsota cele pole v tem zvezku
+    const paperId = p.vnos.split("#")[0];
+    const vsotaPole = async (d) => {
+      const s = p.pz === 2 ? await skupajPole(paperId) : null;
+      const el = d.querySelector(".zv-n-tpola");
+      if (el && s) (el.textContent = t("zv.exam.sum", { got: s.got, max: s.max })), (el.hidden = false);
+    };
+    await okence(`${html}<p class="zv-n-tpola" aria-live="polite" hidden></p>`, {
       t,
       esc,
       potrdi: t("zv.close"),
       brezPreklica: true,
       razred: "zv-okence-tockovnik",
-      ob: (d) =>
-        d.addEventListener("click", (e) => {
+      ob: (d) => (vsotaPole(d), d.addEventListener("click", (e) => {
           const b = e.target.closest("[data-n-d]");
           if (!b || b.disabled || samoBranje) return;
           const k = b.dataset.nDel;
@@ -669,7 +752,8 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
           (isti.disabled ? vrsta.querySelector("button:not(:disabled)") : isti)?.focus();
           const s = vsotaTock(tk, zdaj.tocke);
           d.querySelector(".zv-n-tvsota").textContent = t("zv.task.sum", { got: s.got, max: s.max });
-        }),
+          vsotaPole(d);
+        })),
     });
   }
   // Kazalo (ideja 16): skok na stran z jezičkom in jeziček tekoče strani (ime, barva; prazno ime ga odstrani).
@@ -931,14 +1015,11 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
   async function prilepiNalogo() {
     let papers;
     try {
-      papers = (await naloziKatalog()).filter((e) => e.ours);
+      papers = urejenePole(await naloziKatalog());
     } catch (e) {
       return D.toast(napakaBesedilo({ mreza: true }));
     }
     if (!papers.length) return D.toast(t("zv.task.none"));
-    papers.sort((a, b) => imePredmeta(a.subject).localeCompare(imePredmeta(b.subject)) || String(a.exam).localeCompare(String(b.exam)) || b.year - a.year);
-    // leto in rok na začetku: na telefonu izbira odreže konec oznake (vse pole matematike bi bile enake)
-    const kratkaOznaka = (e) => `${e.year}, ${t(`pp.term.${e.term}`)}${e.session ? ` ${e.session}` : ""} · ${paperLabel(e, imePredmeta).split(", ")[0]}`;
     const moznosti = papers.map((e) => `<option value="${esc(e.id)}">${esc(kratkaOznaka(e))}</option>`).join("");
     const html = `<h2>${esc(t("zv.task.pick"))}</h2>
       <label class="zv-polje"><span>${esc(t("zv.task.paper"))}</span><select name="pola" required>${moznosti}</select></label>
@@ -982,6 +1063,93 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
     const i = pogon.tekoca;
     await novaStranZa(i, [], [novo]);
     pogon.pojdiNaStran(i + 1);
+  }
+  // Pola v zvezku (funkcija 13): prva naloga na prvo (prazno) stran, vsaka naslednja na novo stran za zadnjo. Meja
+  // strani (strežnik) ustavi polnjenje z napako; že dodane naloge ostanejo.
+  // Prva naloga gre na prazno prvo stran brez koraka zgodovine (Razveljavi je ne odstrani, kot nalog na novih straneh).
+  // zc: začetek reševanja (minute od 1970), za porabljen čas ob oddaji.
+  let polnimPolo = false;
+  async function napolniPolo(vnosi) {
+    polnimPolo = true;
+    let dodanih = 0;
+    try {
+      const papers = await naloziKatalog().catch(() => null);
+      await katex;
+      const zc = Math.floor(Date.now() / 60000);
+      for (const vnos of vnosi) {
+        if (!koren.isConnected) return;
+        const r = await najdiNalogo(vnos).catch(() => null);
+        if (!r) continue;
+        const html = htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(r.paper.id, papers), zaklenjeno: true });
+        const mere = await mereNaloge("naloga", html);
+        const novo = predmetIzZapisa({ vrsta: "naloga", vnos, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0, pz: 1, zc });
+        if (!novo || !koren.isConnected) continue;
+        // prazna prva stran (učenec morda že piše: tedaj gre naloga na novo stran)
+        const prva = !dodanih && strani.length === 1 && !strani[0].poteze.length && !strani[0].predmeti.length;
+        try {
+          if (prva) {
+            strani[0].predmeti.push(novo);
+            pogon.osveziPredmete(0);
+            await shramba.shraniZdaj(zid, strani[0]);
+          } else await novaStranZa(strani.length - 1, [], [novo]);
+        } catch (e) {
+          c.napaka(e);
+          break;
+        }
+        dodanih++;
+      }
+    } finally {
+      polnimPolo = false;
+      if (koren.isConnected) {
+        oznaciPolo();
+        pogon.pojdiNaStran(0);
+        if (dodanih < vnosi.length)
+          await okence(`<h2>${esc(t("zv.exam.new"))}</h2><p>${esc(t("zv.exam.partial", { a: dodanih, b: vnosi.length }))}</p>`, { t, esc, potrdi: t("zv.close"), brezPreklica: true });
+      }
+    }
+  }
+  // Med reševanjem pole (naloga z zaklenjenim točkovnikom) namig in inštruktor nista na voljo, kot na izpitu.
+  const polaTece = () => strani.some((st) => st.predmeti.some((p) => p.vrsta === "naloga" && p.pz === 1));
+  const oznaciPolo = () => koren.classList.toggle("zv-pola-tece", polaTece());
+  // Skupaj točk oddane pole (pz 2) istega izpita v tem zvezku, za točkovnik.
+  async function skupajPole(paperId) {
+    const naloge = strani.flatMap((st) => st.predmeti.filter((p) => p.vrsta === "naloga" && p.pz === 2 && p.vnos.startsWith(`${paperId}#`)));
+    let got = 0, max = 0;
+    for (const p of naloge) {
+      const r = await najdiNalogo(p.vnos).catch(() => null);
+      if (!r) continue;
+      const v = vsotaTock(r.tk, p.tocke || {});
+      got += v.got;
+      max += v.max;
+    }
+    return naloge.length > 1 ? { got, max } : null;
+  }
+  // »Oddaj polo«: po potrditvi se točkovnik odklene pri vseh nalogah pole v tem zvezku (vsaka stran je en korak
+  // zgodovine; Razveljavi bi ga spet zaklenil).
+  async function oddajPolo() {
+    if (samoBranje) return D.toast(t("zv.readOnly"));
+    if (polnimPolo) return D.toast(t("zv.exam.filling"));
+    const ok = await okence(`<h2>${esc(t("zv.exam.submit"))}</h2><p>${esc(t("zv.exam.confirm"))}</p>`, { t, esc, potrdi: t("zv.exam.submit") });
+    if (!ok) return;
+    let zc = Infinity, prva = null;
+    for (const st of strani)
+      for (const p of [...st.predmeti])
+        if (p.vrsta === "naloga" && p.pz === 1) {
+          if (p.zc < zc) zc = p.zc;
+          prva ||= p;
+          pogon.zamenjajPredmet(p, { ...p, id: noviId(), pz: 2 });
+        }
+    oznaciPolo();
+    // porabljen čas glede na dovoljenega (minute dela pole ali cele pole)
+    let cas = "";
+    const r = prva && (await najdiNalogo(prva.vnos).catch(() => null));
+    if (r && Number.isFinite(zc)) {
+      const deli = new Set(strani.flatMap((st) => st.predmeti.filter((p) => p.vrsta === "naloga" && p.pz === 2 && p.vnos.startsWith(`${r.paper.id}#`)).map((p) => p.vnos.split("#")[1].split("-")[0])));
+      const dovoljeno = r.paper.polas?.length && deli.size === 1 ? r.paper.polas.find((x) => String(x.pola) === [...deli][0])?.minutes : r.paper.minutes;
+      const porabljeno = Math.max(0, Math.floor(Date.now() / 60000) - zc);
+      cas = dovoljeno ? t("zv.exam.time", { min: porabljeno, max: dovoljeno }) : "";
+    }
+    D.toast([t("zv.exam.done"), cas].filter(Boolean).join(" "));
   }
   // Fotografija naloge (ideja 13, j 3. 12. 2026): fotografija gre na branje kot kamera v Inštruktorju
   // (/scan/read-task, strežnik je ne shrani), učenec prepis pregleda, nato se prilepi na vrh nove strani.
@@ -1263,6 +1431,7 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
     if (!namen || !iz || !plosca) return;
     const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
+    if ((namen === "vprasaj" || namen === "namig") && polaTece()) return D.toast(t("zv.exam.noHelp")); // kot na izpitu
     if (namen === "vprasaj") return vprasaj(iz, stran); // na stran ne doda ničesar: meja predmetov ne velja
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const sid = D.getStudent()?.id;
@@ -1764,4 +1933,6 @@ async function odpriZvezek(zid, { stran: naStran = null } = {}) {
   const k = naStran == null ? -1 : strani.findIndex((x) => x.id === naStran);
   if (k > 0) pogon.pojdiNaStran(k);
   koren.querySelector(".zv-naslov").focus({ preventScroll: true });
+  oznaciPolo();
+  if (pola) await napolniPolo(pola);
 }

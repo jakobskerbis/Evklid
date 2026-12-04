@@ -2,7 +2,8 @@
 // GET /api/exam-papers/ours/:id) se prilepi na vrh nove strani, rešitev učenec piše pod njo. Točkovnik (odgovor in
 // točkovanje vsakega dela) se odpre z gumbom; učenec si točke šteje sam (kot pri poskusni poli, public/our-paper.js),
 // vsota se shrani v predmet (tocke: { del: točke }).
-// Predmet: { vrsta: "naloga", id, x, y, w, h, vnos: "<pola>#<naloga>", c, tocke? } (server/zvezek.js cistPredmet).
+// Predmet: { vrsta: "naloga", id, x, y, w, h, vnos: "<pola>#<naloga>", c, tocke?, pz? } (server/zvezek.js cistPredmet);
+// pz: naloga pole v zvezku (funkcija 13), 1 = točkovnik zaklenjen do oddaje, 2 = pola oddana; zc = začetek reševanja.
 import { partKey } from "../our-paper-key.js";
 import { zavrzi } from "../odgovor.js";
 
@@ -65,7 +66,8 @@ const slika = (svg) => (svg ? `<figure class="zv-n-slika">${cistaSlika(svg)}</fi
 
 // HTML naloge v zvezku. vir: oznaka pole (»Splošna matura – Matematika …«, nalogo je napisal Evklid, ne RIC).
 // Točkovnik (odgovor, točkovanje in štetje točk) je v okencu (htmlTockovnika), da ne prekrije učenčeve rešitve.
-export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {} }) {
+// zaklenjeno (pola v zvezku, funkcija 13): točkovnika še ni, namesto njega gumb »Oddaj polo«.
+export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {}, zaklenjeno = false }) {
   const v = vsotaTock(tk, tocke);
   const deli = tk.parts
     .map((p) => {
@@ -76,8 +78,8 @@ export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {} }) {
   return `<div class="zv-n-glava">
       <span class="zv-n-naslov">${esc(imeNaloge(tk, t))}</span>
       <span class="zv-n-vir">${esc(t("zv.task.source", { paper: vir || paper.id }))}</span>
-      ${v.ocenjeno ? `<span class="zv-n-vsota">${esc(t("zv.task.sum", { got: v.got, max: v.max }))}</span>` : ""}
-      <button type="button" class="zv-n-gumb" data-n-tockovnik aria-haspopup="dialog">${esc(t("zv.task.scoringBtn"))}</button>
+      ${v.ocenjeno && !zaklenjeno ? `<span class="zv-n-vsota">${esc(t("zv.task.sum", { got: v.got, max: v.max }))}</span>` : ""}
+      ${zaklenjeno ? `<button type="button" class="zv-n-gumb" data-n-oddaj aria-haspopup="dialog">${esc(t("zv.exam.submit"))}</button>` : `<button type="button" class="zv-n-gumb" data-n-tockovnik aria-haspopup="dialog">${esc(t("zv.task.scoringBtn"))}</button>`}
     </div>
     ${tk.intro ? `<div class="zv-n-uvod">${rich(tk.intro)}</div>` : ""}${slika(tk.figure)}
     <ol class="zv-n-deli">${deli}</ol>`;

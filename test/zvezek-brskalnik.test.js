@@ -651,6 +651,104 @@ test("šestilo in kotomer na telefonu s prstom: krak iz središča kotomera, maj
   });
 });
 
+test("pola v zvezku (funkcija 13): vsaka naloga na svoji strani, točkovnik po oddaji", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-pola]").click();
+      await p.locator(".zv-okence select[name=pola]").selectOption("MATURA-MAT-OR-2025-spomladanski");
+      await p.waitForFunction(() => {
+        const s = document.querySelector(".zv-okence select[name=del]");
+        return s && !s.disabled && [...s.options].some((o) => o.value === "2");
+      });
+      assert.deepEqual(await p.locator(".zv-okence select[name=del] option").allInnerTexts(), ["1. pola (90 min)", "2. pola (90 min)", "Cela pola (180 min)"]);
+      // pripomočki izbranega dela, kot na naslovnici pole
+      assert.match(await p.locator(".zv-pola-orodja").innerText(), /Računala ne smeš uporabljati/);
+      await p.locator(".zv-okence select[name=del]").selectOption("2");
+      assert.match(await p.locator(".zv-pola-orodja").innerText(), /računalo/);
+      await p.locator(".zv-okence select[name=del]").selectOption("1");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/37-pola-izbira.png` });
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // 14 nalog 1. pole: 14 strani, prva naloga na prvi strani
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 14, null, { timeout: 60000 });
+      const { zvezki } = await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid);
+      assert.equal(zvezki.length, 1);
+      assert.match(zvezki[0].naslov, /^1\. pola · 2025/, "del najprej (dolga oznaka se v glavi odreže)");
+      await p.waitForFunction(async ([sid, zid]) => {
+        const s = await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json();
+        return s.strani.length === 14 && s.strani.every((st) => st.vsebina?.predmeti?.length === 1);
+      }, [a.sid, zvezki[0].id], { timeout: 30000, polling: 500 });
+      const s = await streznik(p, a.sid, zvezki[0].id);
+      assert.deepEqual(s.strani.map((st) => st.vsebina.predmeti[0].vnos.split("#")[1]), ["1-A1", "1-A2", "1-A3", "1-A4", "1-A5", "1-A6", "1-A7", "1-A8", "1-B1", "1-B2", "1-B3", "1-B4", "1-B5", "1-B6"]);
+      assert.ok(s.strani.every((st) => st.vsebina.predmeti[0].pz === 1 && Number.isInteger(st.vsebina.predmeti[0].zc) && st.predloga === "karo"));
+      // prva naloga ni korak zgodovine: Razveljavi je ne odstrani
+      assert.equal(await p.locator("[data-razveljavi]").isDisabled(), true);
+      // med reševanjem ni namiga in inštruktorja (kot na izpitu)
+      assert.equal(await p.locator(".zv-urejevalnik.zv-pola-tece").count(), 1);
+      // pred oddajo ni točkovnika, le »Oddaj polo«
+      const n = p.locator(".zv-predmet[data-vrsta=naloga]").first();
+      await n.locator("[data-n-oddaj]").waitFor({ timeout: 15000 });
+      assert.equal(await p.locator("[data-n-tockovnik]").count(), 0);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/38-pola-naloga.png` });
+      // preklic oddaje ne spremeni ničesar
+      await n.locator("[data-n-oddaj]").click();
+      await p.locator(".zv-okence [data-zv-preklici]").click();
+      assert.equal(await p.locator("[data-n-tockovnik]").count(), 0);
+      // oddaja odklene točkovnik pri vseh nalogah
+      await n.locator("[data-n-oddaj]").click();
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator("#toast", { hasText: /Pola je oddana.*Porabljen čas: \d+ min od 90 min/ }).waitFor();
+      assert.equal(await p.locator(".zv-pola-tece").count(), 0, "po oddaji sta namig in inštruktor spet na voljo");
+      await p.locator(".zv-predmet[data-vrsta=naloga] [data-n-tockovnik]").first().waitFor({ timeout: 15000 });
+      await p.waitForFunction(async ([sid, zid]) => {
+        const s = await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json();
+        return s.strani.every((st) => st.vsebina.predmeti.every((pr) => pr.pz === 2));
+      }, [a.sid, zvezki[0].id], { timeout: 30000, polling: 500 });
+      await p.locator(".zv-predmet[data-vrsta=naloga] [data-n-tockovnik]").first().click();
+      await p.locator(".zv-okence-tockovnik .zv-n-odg").first().waitFor();
+      // vsota cele pole pod vsoto naloge, sproti
+      await p.locator(".zv-okence-tockovnik .zv-n-tpola:not([hidden])", { hasText: /Pola skupaj: 0 od \d+ t\./ }).waitFor();
+      await p.locator('.zv-okence-tockovnik [data-n-d="1"]').first().click();
+      await p.locator(".zv-okence-tockovnik .zv-n-tpola", { hasText: /Pola skupaj: 1 od / }).waitFor();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("pola v zvezku (funkcija 13): premalo prostih strani – zvezek se ne ustvari, učenec izve, koliko jih rabi", opts, async () => {
+  const prej = process.env.EVKLID_ZVEZEK_STRANI;
+  process.env.EVKLID_ZVEZEK_STRANI = "10";
+  try {
+    await withServer(async ({ base, signup }) => {
+      const a = await signup(A);
+      const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+      try {
+        await naJaz(p);
+        await p.locator("#me-zvezek").click();
+        await p.locator("[data-zv-pola]").click();
+        await p.locator(".zv-okence select[name=pola]").selectOption("MATURA-MAT-OR-2025-spomladanski");
+        await p.waitForFunction(() => !document.querySelector(".zv-okence select[name=del]")?.disabled);
+        await p.locator(".zv-okence button[type=submit]").click();
+        await p.locator("#toast", { hasText: "Za to polo potrebuješ 14 strani, prostih imaš 10." }).waitFor();
+        const { zvezki } = await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid);
+        assert.equal(zvezki.length, 0);
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    });
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_ZVEZEK_STRANI;
+    else process.env.EVKLID_ZVEZEK_STRANI = prej;
+  }
+});
+
 test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, točkovnik in štetje točk", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);

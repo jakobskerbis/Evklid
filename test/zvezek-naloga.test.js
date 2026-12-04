@@ -20,7 +20,16 @@ test("naloga: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () 
   // velika naloga: pomanjšana na višino strani (m v odstotkih)
   const m = { ...n, h: 1080, m: 45 };
   assert.deepEqual(cistPredmet(m), m);
-  for (const p of [n, t, m]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  // naloga pole v zvezku (funkcija 13): točkovnik zaklenjen do oddaje
+  const z = { ...n, pz: 1, zc: 29400000 };
+  assert.deepEqual(cistPredmet(z), z);
+  const od = { ...n, pz: 2, zc: 29400000, tocke: { a: 1 } };
+  assert.deepEqual(cistPredmet(od), od);
+  for (const p of [n, t, m, z, od]) assert.deepEqual(predmetIzZapisa(p), cistPredmet(p));
+  for (const slab of [{ pz: 0 }, { pz: 3 }, { pz: true }, { pz: "1" }, { zc: 5 }, { pz: 1, zc: -1 }, { pz: 1, zc: 1.5 }, { pz: 1, zc: "1" }]) {
+    assert.equal(cistPredmet({ ...n, ...slab }), null, JSON.stringify(slab));
+    assert.equal(predmetIzZapisa({ ...n, ...slab }), null, JSON.stringify(slab));
+  }
   const slabi = [
     { ...n, vnos: "MA#1" },
     { ...n, vnos: "MATURA-MAT#" },
@@ -129,4 +138,18 @@ test("prepis s fotografije: ukazi LaTeX, ki jih je JSON spremenil v krmilne znak
   assert.deepEqual(cistPredmet(f), f);
   assert.deepEqual(predmetIzZapisa(f), cistPredmet(f));
   assert.equal(cistPredmet({ ...f, m: 120 }), null);
+});
+
+test("pola v zvezku (funkcija 13): zaklenjena naloga ima »Oddaj polo« namesto točkovnika in brez vsote", () => {
+  const paper = pole.find((x) => x.id === "MATURA-MAT-OR-2025-spomladanski");
+  const tk = paper.tasks[0];
+  const o = { rich: (x) => x, esc: (x) => String(x), t: (k) => k };
+  const odprta = htmlNaloge(paper, tk, { ...o, tocke: { [kljucDela(tk.parts[0])]: 1 } });
+  assert.match(odprta, /data-n-tockovnik/);
+  assert.match(odprta, /zv-n-vsota/);
+  const zaprta = htmlNaloge(paper, tk, { ...o, tocke: { [kljucDela(tk.parts[0])]: 1 }, zaklenjeno: true });
+  assert.doesNotMatch(zaprta, /data-n-tockovnik|zv-n-vsota/);
+  assert.match(zaprta, /data-n-oddaj/);
+  // odgovori niso v besedilu naloge (le v točkovniku)
+  for (const del of tk.parts) if (del.answer) assert.ok(!zaprta.includes(del.answer), "odgovor ni viden");
 });

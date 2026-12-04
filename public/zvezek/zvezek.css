@@ -594,3 +594,9 @@ body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 
 .zv-ponovi-sklop:hover { border-color: var(--zv-evklid); }
 .zv-ponovi-sklop span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zv-ponovi-sklop b { min-width: 28px; padding: 3px 8px; border-radius: 999px; background: var(--zv-evklid); color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Pola v zvezku (funkcija 13): med reševanjem brez namiga in inštruktorja; pripomočki pole v okencu; vsota pole */
+.zv-pola-tece .zv-izbor-okence [data-namen="namig"], .zv-pola-tece .zv-izbor-okence [data-namen="vprasaj"] { display: none; }
+.zv-pola-orodja { margin: 4px 0 0; font-size: 0.9rem; }
+.zv-n-tpola { margin: 8px 0 0; font-weight: 700; }
+.zv-n-tpola[hidden] { display: none; }
