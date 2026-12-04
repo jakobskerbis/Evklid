@@ -21,7 +21,7 @@ import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
 import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
-import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja, nastaviNapisePredlog } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { izrisiPovezavo, imePovezave, MAX_W_POVEZAVE, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
@@ -375,6 +375,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     document.body.classList.toggle("zv-epapir", !!da);
   };
   uporabiEpapir(zacetniEpapir());
+  // napisi predlog strani (funkcija 25: Cornell, tedenski plan, laboratorijsko poročilo) v jeziku vmesnika
+  nastaviNapisePredlog((k) => t(`zv.tplL.${k}`));
   let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
   let lekcija = null; // lekcija ob zvezku (funkcija 18), preklopiLekcijo
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {

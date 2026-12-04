@@ -3,7 +3,7 @@
 // tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4.
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
 const f = (x) => String(Math.round(x * 100) / 100);
@@ -39,6 +39,28 @@ function potezaSvg(s) {
   if (s.r) return `<path d="${d}" fill="none" stroke="${barva}" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="round" stroke-linejoin="round"${alfa}/>`;
   return `<path d="${d}" fill="${barva}"${alfa}/>`;
 }
+// Predloga strani (funkcija 25) kot na zaslonu (stran.js risiPredlogo): karo, vrstice, okvir, napisi.
+function svgPredloge(p, modra) {
+  const d = delePredloge(p);
+  let mr = "";
+  for (const m of d.mreze) {
+    for (let x = m.x0; x <= m.x1; x += KARO) mr += `M${x} ${m.y0}V${m.y1}`;
+    for (let y = m.y0; y <= m.y1; y += KARO) mr += `M${m.x0} ${y}H${m.x1}`;
+  }
+  const vr = d.vrstice.map(([a, b, y]) => `M${a} ${y}H${b}`).join("");
+  const ok = d.crte.map(([a, g, b, h]) => `M${a} ${g}L${b} ${h}`).join("");
+  const esc = (s) => s.replace(/[&<>"]/g, (z) => `&#${z.charCodeAt(0)};`);
+  const napisi = d.napisi
+    .map((n) => {
+      const s = napisPredloge(n.k);
+      if (!s) return "";
+      // ocena širine (SVG brez merjenja): predolg napis se stisne v svoj stolpec
+      const stisni = s.length * n.v * 0.56 > n.w ? ` textLength="${n.w}" lengthAdjust="spacingAndGlyphs"` : "";
+      return `<text x="${n.x}" y="${n.y}" font-size="${n.v}"${n.b ? ' font-weight="700"' : ""}${stisni}>${esc(s)}</text>`;
+    })
+    .join("");
+  return modra(mr, 0.28) + modra(vr, 0.38) + modra(ok, 0.62, 1.2) + (napisi ? `<g fill="#4a6286" font-family="system-ui, sans-serif">${napisi}</g>` : "");
+}
 // Papir s predlogo (bel list, da tisk ne porabi barve za ozadje) in poteze: označevalnik pod črnilom.
 export function svgStrani(stran) {
   const p = stran.predloga;
@@ -69,6 +91,7 @@ export function svgStrani(stran) {
     papir += `<path d="M${k} ${oy}H${W - k}M${ox} ${H - k}V${k}M${W - k - a} ${oy - a / 2}L${W - k} ${oy}L${W - k - a} ${oy + a / 2}M${ox - a / 2} ${k + a}L${ox} ${k}L${ox + a / 2} ${k + a}" stroke="#2b4a75" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
     papir += `<g fill="#2b4a75" font-family="'Times New Roman', serif"><text x="${W - k - 10}" y="${oy + 18}" font-size="16" font-style="italic">x</text><text x="${ox + 7}" y="${k + 12}" font-size="16" font-style="italic">y</text><text x="${ox - 12}" y="${oy + 15}" font-size="14">0</text></g>`;
   }
+  if (PREDLOGE_STRANI.includes(p)) papir += svgPredloge(p, modra);
   const xd = p === "stolpca" ? SREDINA_X : imaDelitev(p) ? DELITEV_X : null;
   const delitev = xd != null ? `<path d="M${xd} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
   const poteze = stran.poteze || [];

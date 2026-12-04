@@ -2011,13 +2011,14 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
       const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
       const s = await streznik(p, a.sid, zid);
       assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm", "mm"]);
-      // vseh 8 papirjev (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
+      // vsi papirji in predloge strani (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
       const svg = await p.evaluate(async () => {
         const { svgStrani } = await import("/zvezek/tisk.js");
         const { PAPIRJI } = await import("/zvezek/oblike.js");
         return PAPIRJI.map((pr) => [pr, svgStrani({ predloga: pr, poteze: [] })]);
       });
-      assert.equal(new Set(svg.map(([, x]) => x)).size, 8, "vsak papir je drugačen");
+      assert.equal(new Set(svg.map(([, x]) => x)).size, 11, "vsak papir je drugačen");
+      assert.match(svg.find(([pr]) => pr === "cornell")[1], /Povzetek/, "napisi predlog v jeziku vmesnika");
       if (process.env.ZVEZEK_POSNETKI) {
         const q = await ctx.newPage();
         await q.setViewportSize({ width: 1240, height: 980 });

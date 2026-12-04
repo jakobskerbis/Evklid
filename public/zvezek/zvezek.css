@@ -74,6 +74,29 @@ body.zvezek-odprt { overflow: hidden; }
   background-size: 100% 100%, 6px 6px, 6px 6px;
 }
 body.zv-epapir .zv-p-stolpca { background-image: linear-gradient(90deg, transparent calc(50% - 0.5px), #000 calc(50% - 0.5px), #000 calc(50% + 0.5px), transparent calc(50% + 0.5px)), linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px); }
+/* predloge strani (funkcija 25): Cornell (stolpec vprašanj, povzetek spodaj), tedenski plan (tabela dni), laboratorijsko
+   poročilo (razdelki s črtami) */
+.zv-ovitek { --zv-okvir-predloge: color-mix(in srgb, #4a6286 75%, transparent); }
+body.zv-epapir .zv-ovitek { --zv-okvir-predloge: #000; }
+.zv-p-cornell {
+  background-image: linear-gradient(90deg, transparent calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% + 0.5px), transparent calc(30% + 0.5px)),
+    linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px), linear-gradient(var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 72%, 100% 100%, 100% 5px;
+  background-position: 0 8%, 0 80%, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.zv-p-plan {
+  background-image: linear-gradient(90deg, transparent calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% + 0.5px), transparent calc(28% + 0.5px)),
+    linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px);
+  background-size: 100% 84%, 100% 7px;
+  background-position: 0 100%, 0 8px;
+  background-repeat: no-repeat, repeat-y;
+}
+.zv-p-lab {
+  background-image: linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px), linear-gradient(var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 13px, 100% 4px;
+  background-position: 0 6px, 0 0;
+}
 
 /* --- okence --- */
 .zv-okence { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 20px; width: min(420px, calc(100vw - 32px)); }

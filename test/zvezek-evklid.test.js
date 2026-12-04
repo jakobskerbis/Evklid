@@ -891,6 +891,76 @@ test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka
   });
 });
 
+test("Zvezek: Predloge strani (funkcija 25): Cornellovi zapiski, tedenski plan, laboratorijsko poročilo", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Biologija", predloga: "cornell" } })).body.zvezek;
+    assert.equal(z.predloga, "cornell");
+    const zadnja = (await a.c(`${pot}/${z.id}`)).body.strani[0].id;
+    const s2 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: "plan", za: zadnja } })).body.stran;
+    await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: "lab", za: s2.id } });
+    const { ctx, p, napake } = await odpri(base, a);
+    // temnejša točka papirja okoli (x, y) strani (črta predloge ali napis): najmanjša rdeča komponenta
+    const temno = (x, y, r = 3) =>
+      p.evaluate(([x, y, r]) => {
+        const cv = document.querySelector(".zv-oder canvas");
+        const [kx, ky, ks] = document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number);
+        const dpr = cv.width / cv.clientWidth;
+        const c = cv.getContext("2d");
+        let naj = 255;
+        for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) naj = Math.min(naj, c.getImageData(Math.round((x - kx) * ks * dpr) + dx, Math.round((y - ky) * ks * dpr) + dy, 1, 1).data[0]);
+        return naj;
+      }, [x, y, r]);
+    const naStran = async (i) => {
+      await p.locator(`.zv-slicica[data-i="${i}"]`).click();
+      await p.waitForFunction((i) => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === String(i), i, { timeout: 10000 });
+      await p.waitForTimeout(300);
+    };
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // Cornell: stolpec vprašanj (x 240) in črta povzetka (y 900) temnejša od vrstic; napis nad stolpcem
+      assert.ok((await temno(240, 500)) < 170, "stolpec vprašanj");
+      assert.ok((await temno(500, 900, 1)) < 170, "povzetek");
+      assert.ok((await temno(400, 600, 6)) > 120 && (await temno(400, 615, 1)) > 230, "med vrsticami prazno");
+      assert.ok((await temno(60, 78, 4)) < 150, "napis »Vprašanja in ključne besede«");
+      // pisanje v stolpcu zapiskov (pero na predlogi deluje kot na vsakem papirju)
+      await napisiRacun(p, 300, 380);
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "4");
+      await posnetek(p, "50-cornell");
+      await naStran(1);
+      assert.ok((await temno(150, 600)) < 170, "plan: stolpec dni");
+      assert.ok((await temno(40, 156, 6)) < 150, "plan: napis »Ponedeljek«");
+      await posnetek(p, "51-tedenski-plan");
+      await naStran(2);
+      assert.ok((await temno(300, 330, 1)) < 170, "poročilo: razdelek »Postopek«");
+      assert.ok((await temno(300, 700, 1)) < 230, "poročilo: karo meritev");
+      await posnetek(p, "52-laboratorijsko-porocilo");
+      // nova stran s predlogo iz okenca papirjev
+      await p.locator("[data-zv-nova-papir]").click();
+      assert.equal(await p.locator('.zv-nova-stran input[name=predloga]:checked').getAttribute("value"), "lab");
+      await p.locator('.zv-nova-stran label:has(input[value="cornell"])').click();
+      await posnetek(p, "53-predloge-izbira");
+      await p.locator(".zv-nova-stran button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 4);
+      const s = await streznik(p, a.sid, z.id);
+      assert.deepEqual(s.strani.map((x) => x.predloga), ["cornell", "plan", "lab", "cornell"]);
+      // telefon: okence papirjev brez vodoravnega drsenja, vse predloge dosegljive
+      await p.setViewportSize({ width: 360, height: 740 });
+      await p.locator("[data-zv-nova-papir]").click();
+      assert.ok(await p.locator(".zv-nova-stran").evaluate((d) => d.scrollWidth <= d.clientWidth));
+      assert.equal(await p.locator(".zv-nova-stran input[name=predloga]").count(), 11);
+      await posnetek(p, "54-predloge-telefon");
+      await p.locator(".zv-nova-stran [data-zv-preklici]").click();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);

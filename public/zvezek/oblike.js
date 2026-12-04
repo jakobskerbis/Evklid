@@ -15,14 +15,84 @@ export const DELITEV_X = 560;
 // Matematični papirji (funkcija 8 iz seznama 50; strežnik: PREDLOGE v server/zvezek.js). Mali karo (karo) ≈ 5 mm,
 // veliki karo (sirok) ≈ 10 mm, milimetrski (mm: 1, 5 in 10 mm), pike na karu (tocke), koordinatni sistem na karu z
 // izhodiščem na sredini (koord), dva stolpca na karu (stolpca), črte, prazno.
-export const PAPIRJI = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno"];
+export const PAPIRJI = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno", "cornell", "plan", "lab"];
+// Predloge strani (funkcija 25): Cornellovi zapiski (črte, stolpec za vprašanja, povzetek spodaj), tedenski plan učenja
+// (tabela dni), laboratorijsko poročilo (razdelki s črtami, meritve na karu). Brez AI, le papir (delePredloge).
+export const PREDLOGE_STRANI = ["cornell", "plan", "lab"];
 // Kako se na papir postavijo Evklidovi zapisi in kam se pripenja: vsi mrežni papirji kot karo (5 mm; črte velikega
 // kara in milimetrskega papirja so na vsakem drugem kvadratku tega koraka), črte in prazno posebej.
 // neznan papir (novejša aplikacija) ali brez strani: kot prazno, brez pripenjanja
-export const vrstaPapirja = (p) => (p === "crte" ? "crte" : p !== "prazno" && PAPIRJI.includes(p) ? "karo" : "prazno");
+// Cornell in laboratorijsko poročilo pišeta v vrstice kot črte, tedenski plan kot prazno.
+export const vrstaPapirja = (p) => (p === "crte" || p === "cornell" || p === "lab" ? "crte" : p === "prazno" || p === "plan" || !PAPIRJI.includes(p) ? "prazno" : "karo");
 // rdeča delitev za stranske račune (DELITEV_X); dva stolpca imata črto na sredini, milimetrski in koordinatni nič
 export const imaDelitev = (p) => p === "karo" || p === "sirok" || p === "tocke" || p === "crte";
 export const SREDINA_X = 400;
+
+// --- predloge strani (funkcija 25): skupna geometrija za zaslon (stran.js risiPapir) in tisk (tisk.js svgStrani) ---
+export const CORNELL_X = 240; // stolpec za vprašanja in ključne besede (≈ 30 % širine, kot pri Cornellovi metodi)
+export const CORNELL_Y = 900; // povzetek spodaj (≈ 20 % višine)
+export const PLAN_X = [20, 150, 560, 680, 780]; // dan | snov in cilj | čas | opravljeno
+export const PLAN_Y = 90; // vrh tabele; glava 40, nato 7 dni po 130
+export const LAB_RAZDELKI = [
+  [90, "namen"],
+  [210, "pripomocki"],
+  [330, "postopek"],
+  [540, "meritve"],
+  [810, "izracun"],
+  [990, "ugotovitve"],
+];
+// Napisi predlog v jeziku vmesnika: zvezek.js nastavi prevod (ključ → besedilo); brez njega ni napisov.
+let prevodNapisa = () => "";
+export const nastaviNapisePredlog = (f) => (prevodNapisa = typeof f === "function" ? f : () => "");
+export const napisPredloge = (k) => String(prevodNapisa(k) || "");
+// Deli predloge p (točke strani): vrstice [x0, x1, y] (tanke črte za pisanje), mreze { x0, y0, x1, y1 } (karo),
+// crte [x0, y0, x1, y1] (okvir, močnejše), napisi { x, y, k (ključ napisa), v (velikost), b (krepko), w (največja
+// širina: daljši napis se stisne) }. Vse črte vrstic
+// so na večkratnikih CRTE (Evklidov zapis sede nanje kot na papirju s črtami).
+export function delePredloge(p, { W = 800, H = 1120 } = {}) {
+  const vrstice = [], mreze = [], crte = [], napisi = [];
+  const napis = (x, y, k, v, b = 0, w = W - ROB_X - x) => napisi.push({ x, y, k, v, b, w });
+  const vrsticeMed = (x0, x1, y0, y1) => {
+    for (let y = Math.ceil(y0 / CRTE) * CRTE; y <= y1; y += CRTE) vrstice.push([x0, x1, y]);
+  };
+  if (p === "cornell") {
+    vrsticeMed(0, W, 4 * CRTE, CORNELL_Y - CRTE);
+    vrsticeMed(0, W, CORNELL_Y + CRTE, H - 10);
+    crte.push([0, 3 * CRTE, W, 3 * CRTE], [CORNELL_X, 3 * CRTE, CORNELL_X, CORNELL_Y], [0, CORNELL_Y, W, CORNELL_Y]);
+    napis(ROB_X, 3 * CRTE - 8, "cornell.vprasanja", 12, 1, CORNELL_X - ROB_X - 8);
+    napis(CORNELL_X + 16, 3 * CRTE - 8, "cornell.zapiski", 12, 1);
+    napis(ROB_X, CORNELL_Y + 20, "cornell.povzetek", 12, 1);
+  } else if (p === "plan") {
+    const [xa, , , , xb] = PLAN_X;
+    const glava = PLAN_Y + 40, vrsta = 130, konec = glava + 7 * vrsta;
+    napis(xa, 52, "plan.naslov", 20, 1, 480);
+    napis(520, 52, "plan.teden", 13, 0, 64);
+    vrstice.push([590, xb, 56]);
+    for (const x of PLAN_X) crte.push([x, PLAN_Y, x, konec]);
+    crte.push([xa, PLAN_Y, xb, PLAN_Y], [xa, glava, xb, glava]);
+    ["plan.dan", "plan.snov", "plan.cas", "plan.opravljeno"].forEach((k, j) => napis(PLAN_X[j] + 10, glava - 14, k, 13, 1, PLAN_X[j + 1] - PLAN_X[j] - 16));
+    for (let d = 0; d < 7; d++) {
+      const y = glava + d * vrsta;
+      crte.push([xa, y + vrsta, xb, y + vrsta]);
+      napis(xa + 10, y + 26, `plan.d${d + 1}`, 14, 1, PLAN_X[1] - xa - 16);
+      for (let k = 1; k <= 3; k++) vrstice.push([PLAN_X[1], PLAN_X[3], y + 10 + 30 * k]);
+    }
+    napis(xa, konec + 26, "plan.opombe", 13, 1);
+    vrstice.push([xa, xb, konec + 60]);
+  } else if (p === "lab") {
+    napis(ROB_X, 48, "lab.naslov", 20, 1, 480);
+    napis(520, 78, "lab.datum", 13, 0, 64);
+    vrstice.push([590, W - ROB_X, 82]);
+    LAB_RAZDELKI.forEach(([y0, k], j) => {
+      const y1 = LAB_RAZDELKI[j + 1]?.[0] ?? H;
+      crte.push([0, y0, W, y0]);
+      napis(ROB_X, y0 + 20, `lab.${k}`, 12, 1);
+      if (k === "meritve") mreze.push({ x0: ROB_X, y0: Math.ceil((y0 + CRTE) / KARO) * KARO, x1: W - ROB_X, y1: Math.floor((y1 - 10) / KARO) * KARO });
+      else vrsticeMed(0, W, y0 + CRTE, Math.min(y1 - CRTE, H - 10));
+    });
+  }
+  return { vrstice, mreze, crte, napisi };
+}
 export const IZHODISCE = [400, 560];
 export const PRAG_TOCKE = KARO / 4;
 export const PRAG_KOTA = 7; // stopinj
