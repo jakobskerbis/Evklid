@@ -370,7 +370,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const l = lokalno[st.id];
     if (!l) continue;
     // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
-    if (l.razlicica === st.razlicica) {
+    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: tabla 2, druge velikosti 1), je obrezana na A4 meje:
+    // ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer obrezala tablo).
+    const pozna = (l.vsebina?.pf || 0) >= (st.format === "tabla" ? 2 : st.format && st.format !== "a4" ? 1 : 0);
+    if (l.razlicica === st.razlicica && pozna) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina, st.format);
       // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)

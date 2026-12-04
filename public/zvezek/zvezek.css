@@ -137,6 +137,7 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-format-ikona { box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 2px; background: var(--zv-papir, #fffefb); }
 .zv-format:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
 .zv-format-opomba { grid-column: 1 / -1; }
+.zv-format-opis { display: block; font-size: 0.8em; line-height: 1.2; }
 
 /* --- urejevalnik --- */
 .zv-urejevalnik { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -530,6 +531,8 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] .zv-tisk-list { transform: scale(0.60742); }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] { width: 180mm; height: 112.5mm; }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { transform: scale(0.53149); }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] { width: 180mm; height: 135mm; }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] .zv-tisk-list { transform: scale(0.212598); }
 .zv-tisk .zv-predmet { --zv-evklid: #1E7F4F; }
 .zv-tisk :is(.zv-n-gumb, .zv-drsniki) { display: none; }
 @media print {

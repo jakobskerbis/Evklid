@@ -35,6 +35,7 @@ export default {
   "zv.format.a5l": "A5 ležeče",
   "zv.format.siroka": "Široka (16 : 10)",
   "zv.format.tabla": "Velika tabla",
+  "zv.format.tablaOpis": "≈ 8 strani A4 · za miselne vzorce in skice",
   "zv.format.tplOnly": "Predloge strani so na voljo le v velikosti A4 pokončno.",
   "zv.tplL.cornell.vprasanja": "Vprašanja in ključne besede",
   "zv.tplL.cornell.zapiski": "Zapiski",

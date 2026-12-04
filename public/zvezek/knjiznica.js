@@ -59,7 +59,7 @@ export const izbiraFormata = (format, { t, esc }) => {
   const najvec = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").flatMap(([, v]) => v));
   const izbira = (f) => {
     const [w, h] = f === "tabla" ? [44, 33] : FORMATI[f].map((v) => Math.round((36 * v) / najvec));
-    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}</span></label>`;
+    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}${f === "tabla" ? `<small class="muted zv-format-opis">${esc(t("zv.format.tablaOpis"))}</small>` : ""}</span></label>`;
   };
   return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
 };

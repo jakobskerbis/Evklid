@@ -2122,7 +2122,7 @@ test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sr
       await p.locator("#me-zvezek").click();
       await p.locator("[data-zv-nov]").click();
       const formati = p.locator(".zv-okence input[name=format]");
-      assert.equal(await formati.count(), 5);
+      assert.equal(await formati.count(), 6, "5 velikosti in tabla (ideja 44)");
       assert.equal(await p.locator(".zv-okence input[name=format]:checked").getAttribute("value"), "a4", "privzeto A4 pokončno");
       // predloga strani (Cornell) je le na A4 pokončno: druge velikosti niso na voljo, opomba pove zakaj
       await p.locator('.zv-okence label:has(input[value="a4l"])').click();
@@ -3288,8 +3288,22 @@ test("tabla (ideja 44): velika ploskev se odpre na sredini v naravni velikosti, 
         const oder = document.querySelector(".zv-oder");
         oder.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 4000, ctrlKey: true, clientX: 410, clientY: 500 }));
       });
-      await p.waitForFunction(() => Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[2]) < 0.3, null, { timeout: 3000 });
+      // do cele table na zaslonu (ne le do pol prileganja)
+      await p.waitForFunction(() => {
+        const o = document.querySelector(".zv-oder"), r = o.getBoundingClientRect();
+        return Number(o.dataset.kamera.split(",")[2]) <= 0.95 * Math.min(r.width / 3200, r.height / 2400) + 0.002;
+      }, null, { timeout: 3000 });
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/74-tabla.png` });
+      // zvezek A4 z dodano tablo: strani A4 ostanejo v velikosti A4 (prej ¼ širine), tudi ob ponovnem odprtju
+      const z2 = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Mešan", predloga: "karo" } })).body.zvezek;
+      const r = await a.c(`/api/students/${a.sid}/zvezek/${z2.id}/strani`, { method: "POST", body: { format: "tabla" } });
+      assert.equal(r.status, 201);
+      await p.locator(".zv-nazaj").click();
+      await p.locator(`[data-zv-odpri="${z2.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.kamera);
+      const [, , ks2] = await kamera();
+      assert.ok(Math.abs(ks2 - Math.min(1.5, (820 - 48) / 800)) < 0.01, `povečava v mešanem zvezku ${ks2}`);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

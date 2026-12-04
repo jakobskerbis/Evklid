@@ -113,7 +113,6 @@ const cistFormat = (f, privzeto = "a4") => (Object.hasOwn(FORMATI, f) ? f : priv
 const MAX_NASLOV = 80;
 export const MAX_POTEZ = 6000; // na stran (odjemalec: public/zvezek/poteza.js MAX_POTEZ)
 export const MAX_TOCK = 4000; // na potezo (odjemalec daljše poteze razdeli: poteza.js razdeli)
-const X_MAX = MAX_W * 4 + 800, Y_MAX = MAX_H * 4 + 800;
 const env = (k, d) => {
   const n = Number(process.env[k]);
   return Number.isFinite(n) && n > 0 ? n : d;

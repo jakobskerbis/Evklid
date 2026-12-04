@@ -2,7 +2,7 @@
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
 import { okvir, polmer, zadene } from "./poteza.js";
-import { KARO, CRTE, ROB_X, delitevX, sredinaX, CORNELL_X, CORNELL_Y, PLAN_X, PLAN_Y, PLAN_KONEC, vrstaPapirja, imaDelitev } from "./oblike.js";
+import { KARO, CRTE, ROB_X, delitevX, sredinaX, CORNELL_X, CORNELL_Y, PLAN_X, PLAN_Y, PLAN_KONEC, vrstaPapirja, imaDelitev, SIRINA_TABLE } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
 export const DELEZ = 0.6;
@@ -153,6 +153,7 @@ export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12, x0 = 0
 
 // Stolpec strani, v katerem je izbor (sredina okvirja): levo do delitve ali desno od nje; prazna stran je en stolpec.
 export function stolpec(ok, predloga, { W = 800 } = {}) {
+  if (W >= SIRINA_TABLE) return { x0: 0, x1: W }; // tabla (ideja 44): brez stolpcev
   if (predloga === "stolpca") return (ok.x0 + ok.x1) / 2 < sredinaX(W) ? { x0: ROB_X, x1: sredinaX(W) } : { x0: sredinaX(W), x1: W };
   // predloge strani (funkcija 25): Cornell levo stolpec vprašanj, desno zapiski (glava in povzetek čez vso širino);
   // tedenski plan po stolpcih tabele (naslov in opombe čez vso širino)
@@ -313,7 +314,14 @@ export const naRocaju = (b, x, y, r) => Math.hypot(x - (b.x1 + ROB_IZBORA), y - 
 // Ali je točka v okvirju izbora (z robom in toleranco r).
 export const vOkvirju = (b, x, y, r = 0) => x >= b.x0 - ROB_IZBORA - r && x <= b.x1 + ROB_IZBORA + r && y >= b.y0 - ROB_IZBORA - r && y <= b.y1 + ROB_IZBORA + r;
 // Kam prilepiti: na (x, y) (levi zgornji kot, dotik z lasom) ali 20 točk desno in nižje od izvirnika, vedno na strani.
-export function mestoLepljenja(b, x, y, opt) {
+// Izbor s table (ideja 44, 3200 × 2400) na manjši strani: večji od strani se pomanjša, da je ves na njej (rob 20), in
+// izbor, ki bi bil zunaj strani (več kot 90 točk čez rob, kolikor smejo poteze), gre na stran; sicer kot prej.
+export function mestoLepljenja(b, x, y, opt = {}) {
+  const { W = 800, H = 1120 } = opt, rob = 20, cez = 90;
   const v = x == null ? { dx: 20, dy: 20 } : { dx: x - b.x0, dy: y - b.y0 };
-  return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
+  const f = Math.min(1, (W - 2 * rob) / Math.max(1, b.w), (H - 2 * rob) / Math.max(1, b.h));
+  const p = okvirPo(b, { ox: b.x0, oy: b.y0, f, ...v });
+  if (f === 1 && p.x0 >= -cez && p.y0 >= -cez && p.x1 <= W + cez && p.y1 <= H + cez) return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
+  const x0 = Math.max(rob, Math.min(p.x0, W - rob - p.w)), y0 = Math.max(rob, Math.min(p.y0, H - rob - p.h));
+  return { ox: b.x0, oy: b.y0, f, dx: v.dx + x0 - p.x0, dy: v.dy + y0 - p.y0 };
 }
