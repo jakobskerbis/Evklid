@@ -10,8 +10,8 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { mereStrani, FORMATI, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
+import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
 
@@ -45,7 +45,6 @@ const zabeleziPisalo = () => {
     localStorage.setItem(PEN_KEY, String(Date.now()));
   } catch {}
 };
-const oy = (i) => i * (H + RAZMIK);
 // graf, namig (ideja 3), tabela (ideja 8), naloga (ideja 12) in foto (ideja 13) so okvirji z levim zgornjim kotom (x, y);
 // ostali so vrstica s sredino na y (tudi izvoz v PDF, public/zvezek/tisk.js)
 export const okvirni = (p) => p.vrsta === "graf" || p.vrsta === "namig" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja";
@@ -220,7 +219,9 @@ export function risiPotezo(c, s) {
   }
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
-export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
+// mere: [W, H] strani (funkcija 30: velikost in lega strani; privzeto A4 pokončno)
+export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
+  okno ||= { x0: 0, y0: 0, x1: W, y1: H };
   const temen = jePapirTemen();
   c.fillStyle = epapir ? "#fff" : BARVE_PAPIRJA[papir];
   c.fillRect(0, 0, W, H);
@@ -256,11 +257,11 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
-  if (predloga === "koord") risiOsi(c, lw);
+  if (predloga === "koord") risiOsi(c, lw, W, H);
   if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw, temen });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
-  const xd = predloga === "stolpca" ? SREDINA_X : imaDelitev(predloga) ? DELITEV_X : null;
+  const xd = predloga === "stolpca" ? sredinaX(W) : imaDelitev(predloga) ? delitevX(W) : null;
   if (xd != null && xd >= x0 && xd <= x1) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : temen ? "rgba(240, 110, 110, 0.55)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
@@ -309,9 +310,9 @@ function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza,
   }
   c.restore();
 }
-// Koordinatni sistem (papir koord): osi skozi IZHODISCE s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
-function risiOsi(c, lw) {
-  const [ox, oy] = IZHODISCE;
+// Koordinatni sistem (papir koord): osi skozi izhodišče na sredini strani s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
+function risiOsi(c, lw, W, H) {
+  const [ox, oy] = izhodisce(W, H);
   const puscica = 8;
   c.save();
   c.strokeStyle = c.fillStyle = epapir ? "#000" : jePapirTemen() ? "#a9c1e6" : "#2b4a75";
@@ -333,7 +334,8 @@ function risiOsi(c, lw) {
 }
 // Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
 export function risiStran(c, stran, lw, okno) {
-  risiPapir(c, stran.predloga, lw, okno);
+  const [W, H] = mereStrani(stran);
+  risiPapir(c, stran.predloga, lw, okno, [W, H]);
   c.save();
   c.beginPath();
   c.rect(0, 0, W, H);
@@ -351,16 +353,26 @@ export function risiStran(c, stran, lw, okno) {
   for (const s of stran.poteze) if (s.o === "trak" && vidna(s)) risiPotezo(c, s);
   c.restore();
 }
-// Sličica strani (traku strani).
+// Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
+// sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
 export function narisiSlicico(platno, stran) {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const w = platno.clientWidth || 72;
-  const k = w / W;
+  const [W, H] = mereStrani(stran);
+  const w = platno.clientWidth || 72, h = platno.clientHeight || Math.round((w * H) / W);
+  const k = Math.min(w / W, h / H);
   platno.width = Math.round(w * dpr);
-  platno.height = Math.round(H * k * dpr);
+  platno.height = Math.round(h * dpr);
+  if (stran?.format && stran.format !== "a4") platno.dataset.format = stran.format;
+  else delete platno.dataset.format;
   const c = platno.getContext("2d");
-  c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+  const x = (w - W * k) / 2, y = (h - H * k) / 2;
+  c.setTransform(k * dpr, 0, 0, k * dpr, x * dpr, y * dpr);
   risiStran(c, stran, 1 / (k * dpr));
+  if (platno.dataset.format) {
+    c.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.5)" : "rgba(15, 23, 42, 0.3)";
+    c.lineWidth = 1 / (k * dpr);
+    c.strokeRect(0, 0, W, H);
+  }
 }
 
 // Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.
@@ -441,15 +453,41 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const r = oder.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   };
+  // Razpored strani (funkcija 30: velikost in lega strani): strani so ena pod drugo, vsaka na sredini najširše; mere(i)
+  // je [W, H] strani i, oy(i) in ox(i) njen levi zgornji kot v svetu. Točke strani i so (wx − ox(i), wy − oy(i)).
+  const mere = (i) => mereStrani(strani[i]);
+  const sirinaVseh = () => {
+    let m = 0;
+    for (const st of strani) m = Math.max(m, mereStrani(st)[0]);
+    return m || FORMATI.a4[0];
+  };
+  const oy = (i) => {
+    let y = 0;
+    for (let k = 0; k < i; k++) y += mereStrani(strani[k])[1] + RAZMIK;
+    return y;
+  };
+  const ox = (i) => (sirinaVseh() - mere(i)[0]) / 2;
+  // stran, v katere pas (z razmikom pod njo) pade višina wy; -1 nad prvo, strani.length pod zadnjo
+  const stranNaY = (wy) => {
+    if (wy < 0) return -1;
+    let y = 0;
+    for (let k = 0; k < strani.length; k++) {
+      y += mereStrani(strani[k])[1] + RAZMIK;
+      if (wy < y) return k;
+    }
+    return strani.length;
+  };
   const stranPri = (wx, wy) => {
-    const i = Math.floor(wy / (H + RAZMIK));
-    if (i < 0 || i >= strani.length || wx < -40 || wx > W + 40 || wy - oy(i) > H + 10) return -1;
+    const i = stranNaY(wy);
+    if (i < 0 || i >= strani.length) return -1;
+    const [W, H] = mere(i), x = wx - ox(i);
+    if (x < -40 || x > W + 40 || wy - oy(i) > H + 10) return -1;
     return i;
   };
-  const visina = () => strani.length * (H + RAZMIK) - RAZMIK;
+  const visina = () => oy(strani.length) - RAZMIK;
   function omeji() {
     kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s));
-    const ws = vw / kam.s, hs = vh / kam.s;
+    const ws = vw / kam.s, hs = vh / kam.s, W = sirinaVseh();
     kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
     kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
   }
@@ -465,10 +503,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     const rob = vw < 600 ? 8 : 24;
     const prej = prilegaj;
-    prilegaj = Math.min(1.5, (vw - 2 * rob) / W);
+    prilegaj = Math.min(1.5, (vw - 2 * rob) / sirinaVseh());
     if (!sredina) {
       kam.s = prilegaj;
-      kam.x = -(vw / kam.s - W) / 2;
+      kam.x = -(vw / kam.s - sirinaVseh()) / 2;
       kam.y = -rob / kam.s;
     } else {
       kam.s *= prilegaj / prej;
@@ -482,14 +520,15 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   const narisiKmalu = () => {
     if (!rafId) rafId = requestAnimationFrame(() => ((rafId = 0), narisi()));
   };
-  const transformacija = (c, i = 0) => c.setTransform(dpr * kam.s, 0, 0, dpr * kam.s, -kam.x * kam.s * dpr, (oy(i) - kam.y) * kam.s * dpr);
+  const transformacija = (c, i = 0) => c.setTransform(dpr * kam.s, 0, 0, dpr * kam.s, (ox(i) - kam.x) * kam.s * dpr, (oy(i) - kam.y) * kam.s * dpr);
   function narisi() {
     co.setTransform(1, 0, 0, 1, 0, 0);
     co.clearRect(0, 0, osnova.width, osnova.height);
     const [x0, y0] = vSvet(0, 0);
     const [x1, y1] = vSvet(vw, vh);
     const lw = 1 / kam.s;
-    for (let i = Math.max(0, Math.floor(y0 / (H + RAZMIK))); i < strani.length && oy(i) <= y1; i++) {
+    for (let i = Math.max(0, stranNaY(y0)), y = oy(i); i < strani.length && y <= y1; y += mere(i)[1] + RAZMIK, i++) {
+      const [W, H] = mere(i), x = ox(i);
       transformacija(co, i);
       // senca pod stranjo
       // na e-papirju namesto sence tanek črn rob
@@ -500,16 +539,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const k = kam.s * dpr;
       const sir = Math.max(1, Math.round(dpr * 0.75));
       const pol = sir % 2 ? 0.5 : 0;
-      const px = (x) => (Math.round((x - kam.x) * k - pol) + pol) / k + kam.x;
-      const py = (y) => (Math.round((y + oy(i) - kam.y) * k - pol) + pol) / k - oy(i) + kam.y;
-      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k, dp: 1 / k, pol });
+      const px = (u) => (Math.round((u + x - kam.x) * k - pol) + pol) / k - x + kam.x;
+      const py = (v) => (Math.round((v + y - kam.y) * k - pol) + pol) / k - y + kam.y;
+      risiStran(co, strani[i], lw, { x0: x0 - x, x1: x1 - x, y0: y0 - y, y1: y1 - y, px, py, lwMreza: sir / k, dp: 1 / k, pol });
     }
     risiSvezo();
     postaviRavnilo();
     postaviPredmete();
     obKamera();
     oder.dataset.kamera = `${kam.x.toFixed(2)},${kam.y.toFixed(2)},${kam.s.toFixed(4)}`; // za preizkuse in iskanje napak
-    const t = Math.max(0, Math.min(strani.length - 1, Math.floor(vSvet(vw / 2, vh / 2)[1] / (H + RAZMIK))));
+    const t = Math.max(0, Math.min(strani.length - 1, stranNaY(vSvet(vw / 2, vh / 2)[1])));
     if (t !== tekoca) {
       tekoca = t;
       obStrani(t);
@@ -519,7 +558,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     transformacija(co, i);
     co.save();
     co.beginPath();
-    co.rect(0, 0, W, H);
+    co.rect(0, 0, ...mere(i));
     co.clip();
     risiPotezo(co, s);
     co.restore();
@@ -636,7 +675,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         }
         el.hidden = !vidno;
         if (!vidno) continue;
-        const sx = (p.x - kam.x) * kam.s;
+        const sx = (ox(i) + p.x - kam.x) * kam.s;
         const sy = (oy(i) + p.y - kam.y) * kam.s;
         el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${okvirni(p) ? "" : " translateY(-50%)"}`;
       }
@@ -747,7 +786,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   const naKaru = (i) => vrstaPapirja(strani[i]?.predloga) === "karo";
   const lokalno = (e, i) => {
     const [x, y] = vSvet(...tockaDogodka(e));
-    return [x, y - oy(i)];
+    return [x - ox(i), y - oy(i)];
   };
 
   function zacniPotezo(e, tip, radirka) {
@@ -759,7 +798,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Vlek izbora (funkcija 1), le z lasom (kot v GoodNotes; pero v izboru piše naprej): iz okvirja premakne, z ročaja
     // zunaj spodnjega desnega kota poveča ali pomanjša. Znotraj samih potez vedno premik (majhen izbor na telefonu).
     if (izbor?.i === i && orodje === "laso") {
-      const [x, y] = [wx, wy - oy(i)];
+      const [x, y] = [wx - ox(i), wy - oy(i)];
       const b = izbor.okvir;
       const tol = (tip === "touch" ? 22 : 14) / kam.s;
       const vPotezah = x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
@@ -774,7 +813,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     if (orodje === "laso") {
       pocistiIzbor();
-      const [x, y] = [wx, wy - oy(i)];
+      const [x, y] = [wx - ox(i), wy - oy(i)];
       aktivna = { id: e.pointerId, tip, i, t0: performance.now(), laso: true, pts: [[x, y]], surove: [] };
       risiSvezo();
       return true;
@@ -808,6 +847,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (a.vlek) {
         if (!izbor) continue; // izbor je med vlekom izginil (vlek se prekliče)
         const b = izbor.okvir, g = a.vlek;
+        const [W, H] = mere(a.i);
         const v = g.nacin === "povecaj" ? { ...g.v, f: faktor(b, x, y, { W, H }) } : { ...g.v, dx: x - g.zacetek[0], dy: y - g.zacetek[1] };
         g.v = omejiPremik(b, v, { W, H });
         continue;
@@ -841,7 +881,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       } else if (a.ob && !(a.ob === "sestilo" ? sestilo : a.ob === "kotomer" ? kotomer : ravnilo)) {
         // pripomoček je med potezo izginil (izklopljen): poteza ostane, kot je bila
       } else if (a.ob) {
-        const svet = a.surove.map(([u, v]) => [u, v + oy(a.i)]);
+        const svet = a.surove.map(([u, v]) => [u + ox(a.i), v + oy(a.i)]);
         let d;
         if (a.ob === "sestilo") d = obSestilu(svet, sestilo, Infinity);
         else if (a.ob === "kotomer") {
@@ -850,7 +890,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
           pokaziKot(k.stopinje);
         } else d = obRavnilu(svet, ravnilo, Infinity);
         a.s.r = 1;
-        a.s.pts = d.map(([u, v]) => [u, v - oy(a.i), 0.5]);
+        a.s.pts = d.map(([u, v]) => [u - ox(a.i), v - oy(a.i), 0.5]);
       } else {
         const g = a.tip === "pen" ? zgladi(a.s.pts[a.s.pts.length - 1], x, y) : zgladi(a.s.pts[a.s.pts.length - 1], x, y, 0.3);
         a.s.pts.push([g[0], g[1], p]);
@@ -1207,8 +1247,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       v.surov.x += (z.cx - p.cx) / kam.s;
       v.surov.y += (z.cy - p.cy) / kam.s;
       const i = stranPri(v.surov.x, v.surov.y);
-      const [x, y] = i >= 0 && naKaru(i) ? pripniTocko([v.surov.x, v.surov.y - oy(i)]) : [v.surov.x, v.surov.y];
-      [c.x, c.y] = [x, i >= 0 && naKaru(i) ? y + oy(i) : y];
+      const na = i >= 0 && naKaru(i);
+      const [x, y] = na ? pripniTocko([v.surov.x - ox(i), v.surov.y - oy(i)]) : [v.surov.x, v.surov.y];
+      [c.x, c.y] = na ? [x + ox(i), y + oy(i)] : [x, y];
     } else {
       c.x += (z.cx - p.cx) / kam.s;
       c.y += (z.cy - p.cy) / kam.s;
@@ -1305,7 +1346,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const i = stranPri(wx, wy);
       const pot = i >= 0 ? strani[i].poteze : [];
       let b = null;
-      for (let k = pot.length - 1; k >= 0 && !b; k--) if (pot[k].o === "pero" && zadene(pot[k], wx, wy - oy(i), 8 / kam.s)) b = pot[k].b;
+      for (let k = pot.length - 1; k >= 0 && !b; k--) if (pot[k].o === "pero" && zadene(pot[k], wx - ox(i), wy - oy(i), 8 / kam.s)) b = pot[k].b;
       return void cb(b);
     }
     if (tip === "pen") {
@@ -1418,9 +1459,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (k && (samoBranje || (k.tip === "touch" && penOnly)) && e.type === "pointerup" && performance.now() - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size) {
       const [wx, wy] = vSvet(k.x, k.y);
       const i = stranPri(wx, wy);
-      if (i >= 0 && (preklopiTrak(i, wx, wy - oy(i)) || skritRezultat(i, wx, wy - oy(i)))) return void (zadnjiDotik = null);
+      if (i >= 0 && (preklopiTrak(i, wx - ox(i), wy - oy(i)) || skritRezultat(i, wx - ox(i), wy - oy(i)))) return void (zadnjiDotik = null);
       // okno za povečavo (funkcija 17): dotik s prstom na stran postavi okvir tja
-      if (i >= 0 && povecava && povecavaDotik && !samoBranje) return void ((zadnjiDotik = null), povecavaDotik(i, wx, wy - oy(i)));
+      if (i >= 0 && povecava && povecavaDotik && !samoBranje) return void ((zadnjiDotik = null), povecavaDotik(i, wx - ox(i), wy - oy(i)));
     }
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {
@@ -1482,8 +1523,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (aktivna) koncajPotezo(true);
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
       stran.predmeti ||= [];
+      const w0 = sirinaVseh();
       strani.splice(i, 0, stran);
-      narisi();
+      // nova najširša stran (funkcija 30): prileganje širini se preračuna
+      if (sirinaVseh() !== w0) velikost();
+      else narisi();
     },
     // funkcija 9: stran z mesta i na mesto j (zgodovina kaže na predmet strani, zato ostane pravilna)
     premakniStran(i, j) {
@@ -1496,9 +1540,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     odstraniStran(i) {
       if (izbor) pocistiIzbor();
+      const w0 = sirinaVseh();
       const [st] = strani.splice(i, 1);
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       obZgodovini();
+      if (sirinaVseh() !== w0) return velikost();
       omeji();
       narisi();
     },
@@ -1508,9 +1554,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (izbor?.i === i || aktivna?.vlek) pocistiIzbor();
       const st = strani[i];
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
+      const w0 = sirinaVseh();
       strani[i] = stran;
       obZgodovini();
-      narisi();
+      if (sirinaVseh() !== w0) velikost();
+      else narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
     get samoPisalo() {
@@ -1596,9 +1644,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     vidnoZgoraj() {
       const [wx, wy] = vSvet(Math.min(vw / 2, 24), 24);
       const [, sy] = vSvet(vw / 2, vh / 3);
-      const i = stranPri(Math.max(0, Math.min(W, wx)), Math.min(wy, sy));
+      const n = Math.max(0, Math.min(strani.length - 1, stranNaY(Math.min(wy, sy))));
+      const i = stranPri(Math.max(ox(n), Math.min(ox(n) + mere(n)[0], wx)), Math.min(wy, sy));
       const j = i >= 0 ? i : Math.max(0, Math.min(strani.length - 1, tekoca));
-      return { i: j, x: Math.max(0, wx), y: Math.max(0, Math.min(H, wy - oy(j))) };
+      return { i: j, x: Math.max(0, wx - ox(j)), y: Math.max(0, Math.min(mere(j)[1], wy - oy(j))) };
     },
     // Kamera pokaže okvir b strani i nad spodnjim robom (spodaj: višina okna povečave na zaslonu).
     pokazi(i, b, spodaj = 0) {
@@ -1607,7 +1656,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const zg = (oy(i) + b.y - kam.y) * kam.s, sp = (oy(i) + b.y + b.h - kam.y) * kam.s;
       if (sp > vh - spodaj - rob) kam.y += (sp - (vh - spodaj - rob)) / kam.s;
       else if (zg < rob) kam.y -= (rob - zg) / kam.s;
-      const le = (b.x - kam.x) * kam.s, de = (b.x + b.w - kam.x) * kam.s;
+      const le = (ox(i) + b.x - kam.x) * kam.s, de = (ox(i) + b.x + b.w - kam.x) * kam.s;
       if (de > vw - rob) kam.x += (de - (vw - rob)) / kam.s;
       else if (le < rob) kam.x -= (rob - le) / kam.s;
       omeji();
@@ -1634,8 +1683,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const b = okvirIzbora(nove);
       const [cx, cy] = vSvet(vw / 2, vh / 2);
       // sredina vidnega dela na strani i (med stranema: na njen rob)
-      const sy = Math.max(0, Math.min(H, cy - oy(i)));
-      const v = omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx: Math.round((cx - b.w / 2) / KARO) * KARO, dy: Math.round((sy - b.h / 2) / KARO) * KARO }, { W, H });
+      const [W, H] = mere(i);
+      const sx = cx - ox(i), sy = Math.max(0, Math.min(H, cy - oy(i)));
+      const v = omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx: Math.round((sx - b.w / 2) / KARO) * KARO, dy: Math.round((sy - b.h / 2) / KARO) * KARO }, { W, H });
       // ob robu strani premik omeji rob črte: navzdol na kvadratek, da točke ostanejo na mreži
       v.dx = Math.max(0, Math.floor(v.dx / KARO) * KARO);
       v.dy = Math.max(0, Math.floor(v.dy / KARO) * KARO);
@@ -1643,7 +1693,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {
-      return { x: (b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };
+      return { x: (ox(i) + b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };
     },
     get izbor() {
       return izbor;
@@ -1705,6 +1755,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Prilepi na stran i: na (x, y) (levi zgornji kot) ali zamaknjeno ob izvirniku. Vrne false, ko ni kaj prilepiti.
     prilepi(i, x = null, y = null) {
       if (!odlozisce?.poteze.length || !strani[i]) return false;
+      const [W, H] = mere(i);
       const v = mestoLepljenja(odlozisce.okvir, x, y, { W, H });
       return dodajIzbor(i, premakni(odlozisce.poteze, v));
     },

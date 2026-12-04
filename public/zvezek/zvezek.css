@@ -48,6 +48,7 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-kos-prazni { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; }
 .zv-kos-vrstica:hover { background: none; }
 .zv-kos-slicica { flex: none; width: 44px; height: 62px; border: 1px solid var(--border); border-radius: 3px; background: var(--zv-papir); }
+.zv-kos-slicica[data-format] { border-color: transparent; background: none; }
 .zv-ovitek {
   flex: none; width: 44px; height: 58px; border-radius: 4px 8px 8px 4px; border: 1px solid var(--border); background-color: var(--zv-papir);
   box-shadow: inset 4px 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
@@ -131,6 +132,11 @@ body.zv-epapir .zv-ovitek { --zv-okvir-predloge: #000; }
 .zv-skrit-rez { display: inline-block; padding: 0 0.3em; border: 2px dashed currentColor; border-radius: 0.25em; background: color-mix(in srgb, currentColor 10%, transparent); }
 body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff; }
 .zv-predloga:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* velikost strani (funkcija 30): pravokotnik v razmerju strani */
+.zv-format { justify-content: flex-end; }
+.zv-format-ikona { box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 2px; background: var(--zv-papir, #fffefb); }
+.zv-format:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+.zv-format-opomba { grid-column: 1 / -1; }
 
 /* --- urejevalnik --- */
 .zv-urejevalnik { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -257,6 +263,8 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-slicica { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px; border: 2px solid transparent; border-radius: var(--radius-sm); background: none; color: var(--muted); font-size: 0.75rem; }
 .zv-slicica canvas { display: block; width: 56px; height: 78px; border: 1px solid var(--border); border-radius: 2px; background: var(--zv-papir); }
 @media (min-width: 700px) { .zv-slicica canvas { width: 64px; height: 90px; } }
+/* stran druge velikosti (funkcija 30): pomanjšana v okvirju, rob nariše platno */
+.zv-slicica canvas[data-format] { border-color: transparent; background: none; }
 .zv-slicica[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 .zv-nalaganje { padding: 24px 16px; }
 
@@ -495,10 +503,23 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-tisk-stran:last-child { break-after: auto; }
 .zv-tisk-list { position: relative; width: 800px; height: 1120px; overflow: hidden; transform: scale(0.85039); transform-origin: 0 0; }
 .zv-tisk-list > svg { position: absolute; left: 0; top: 0; }
+/* velikost in lega strani (funkcija 30): isto merilo kot A4 pokončno (1 točka ≈ 0,225 mm) na listu svoje velikosti;
+   široka stran (1280 × 800) je pomanjšana na širino ležečega A4 */
+.zv-tisk-stran[data-format="a4l"] { page: zvezek-a4l; width: 252mm; height: 180mm; }
+.zv-tisk-stran[data-format="a4l"] .zv-tisk-list { width: 1120px; height: 800px; }
+.zv-tisk-stran[data-format="a5"] { page: zvezek-a5; width: 126mm; height: 180mm; }
+.zv-tisk-stran[data-format="a5"] .zv-tisk-list { width: 560px; height: 800px; }
+.zv-tisk-stran[data-format="a5l"] { page: zvezek-a5l; width: 180mm; height: 126mm; }
+.zv-tisk-stran[data-format="a5l"] .zv-tisk-list { width: 800px; height: 560px; }
+.zv-tisk-stran[data-format="siroka"] { page: zvezek-a4l; width: 252mm; height: 157.5mm; }
+.zv-tisk-stran[data-format="siroka"] .zv-tisk-list { width: 1280px; height: 800px; transform: scale(0.74409); }
 .zv-tisk .zv-predmet { --zv-evklid: #1E7F4F; }
 .zv-tisk :is(.zv-n-gumb, .zv-drsniki) { display: none; }
 @media print {
   @page zvezek { size: A4 portrait; margin: 22mm 15mm; }
+  @page zvezek-a4l { size: A4 landscape; margin: 15mm 22mm; }
+  @page zvezek-a5 { size: A5 portrait; margin: 15mm 11mm; }
+  @page zvezek-a5l { size: A5 landscape; margin: 11mm 15mm; }
   html:has(body.zv-tiskam), body.zv-tiskam { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
   body.zv-tiskam > :not(.zv-tisk) { display: none !important; }
   body.zv-tiskam .zv-tisk { position: static; transform: none; }
