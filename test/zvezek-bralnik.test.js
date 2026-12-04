@@ -1,7 +1,7 @@
 // Ideja 40: bralnik strani, matematični zapis v besede za govor (public/zvezek/bralnik.js).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { zaGlas, deliZaBranje, PISAVA } from "../public/zvezek/bralnik.js";
+import { zaGlas, deliZaBranje, PISAVA, kosi } from "../public/zvezek/bralnik.js";
 
 test("zaGlas: matematika v besede jezika vmesnika, besedilo ostane", () => {
   const sl = (s) => zaGlas(s, "sl");
@@ -20,9 +20,25 @@ test("zaGlas: matematika v besede jezika vmesnika, besedilo ostane", () => {
   assert.equal(zaGlas("x^2 = 4", "de"), "x zum Quadrat gleich 4");
   assert.equal(zaGlas("x^2 = 4", "fr"), "x squared equals 4"); // nepodprt jezik: angleško
   assert.equal(zaGlas("", "sl"), "");
+  // absolutna vrednost, deljenje z dvopičjem, limita, stopinje, približno
+  assert.equal(sl("|x-1| = 3"), "absolutna vrednost (x minus 1) je enako 3");
+  assert.equal(sl("10:2 = 5"), "10 deljeno z 2 je enako 5");
+  assert.equal(sl("x → ∞"), "x gre proti neskončno");
+  assert.equal(sl("α = 30°"), "α je enako 30 stopinj");
+  assert.equal(sl("π ≈ 3,14"), "pi je približno 3,14");
+  assert.equal(sl("a ⇒ b"), "a sledi b");
 });
 
 test("deliZaBranje: brez praznih delov; velikost pisave v mejah", () => {
   assert.deepEqual(deliZaBranje([{ vir: "rokopis", besedilo: "  a + b  " }, { vir: "racun", besedilo: " " }, { vir: "namig", besedilo: null }]), [{ vir: "rokopis", besedilo: "a + b" }]);
   assert.ok(PISAVA.min < PISAVA.privzeto && PISAVA.privzeto < PISAVA.max);
+});
+
+test("kosi: dolgo besedilo po stavkih, največ 200 znakov (glas sredi dolgega besedila ne utihne)", () => {
+  assert.deepEqual(kosi("Prvi. Drugi stavek!"), ["Prvi. Drugi stavek!"]);
+  const k = kosi("Uvod. " + "beseda ".repeat(80) + "Konec.");
+  assert.ok(k.length >= 3 && k.every((x) => x.length <= 200), JSON.stringify(k.map((x) => x.length)));
+  assert.equal(k.join(" ").replace(/\s+/g, " "), ("Uvod. " + "beseda ".repeat(80) + "Konec.").replace(/\s+/g, " ").trim());
+  assert.deepEqual(kosi("  "), []);
+  assert.equal(PISAVA.max % PISAVA.korak, PISAVA.min % PISAVA.korak, "A+ do največje velikosti v enakih korakih");
 });

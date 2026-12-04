@@ -2888,13 +2888,21 @@ test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisa
       // govor brskalnika: zapomni si izgovorjeno (brez zvoka)
       await p.evaluate(() => {
         window.__izreceno = [];
+        // kot Chrome: cancel() sproži onerror »interrupted« na izgovoru, ki teče
+        let tece = null;
         const ss = {
-          getVoices: () => [{ lang: "sl-SI", name: "Test" }],
+          getVoices: () => [{ lang: "sl-SI", name: "Test", localService: true }],
           addEventListener() {},
-          cancel() {},
+          removeEventListener() {},
+          cancel() {
+            const u = tece;
+            tece = null;
+            u?.onerror?.({ error: "interrupted" });
+          },
           speak(u) {
             window.__izreceno.push({ besedilo: u.text, jezik: u.lang });
-            setTimeout(() => (u.onstart?.(), setTimeout(() => u.onend?.(), 30)), 10);
+            tece = u;
+            setTimeout(() => tece === u && (u.onstart?.(), setTimeout(() => tece === u && ((tece = null), u.onend?.()), window.__trajanje || 30)), 10);
           },
         };
         Object.defineProperty(window, "speechSynthesis", { value: ss, configurable: true });
@@ -2916,7 +2924,8 @@ test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisa
       assert.match(await besedilo.locator("p").nth(1).textContent(), /Pomisli na razliko kvadratov\./);
       // račun kot formula (KaTeX), za bralnik zaslona zapis
       await besedilo.locator(".katex").first().waitFor({ timeout: 10000 });
-      assert.equal(await besedilo.locator('[data-k="0"] .zv-bralnik-del').getAttribute("aria-label"), "x^2 - 4 = 0");
+      // KaTeX z MathML (bralnik zaslona prebere formulo)
+      assert.equal(await besedilo.locator('[data-k="0"] .katex-mathml').count(), 1);
       assert.equal(await besedilo.evaluate((x) => x.style.fontSize), "26px");
       await okno.locator('[data-bralnik="vec"]').click();
       await okno.locator('[data-bralnik="vec"]').click();
@@ -2929,7 +2938,18 @@ test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisa
         { besedilo: "Pomisli na razliko kvadratov.", jezik: "sl-SI" },
       ]);
       // po koncu je gumb spet »Preberi na glas«
-      await p.waitForFunction(() => document.querySelector('[data-bralnik="glas"]')?.getAttribute("aria-pressed") === "false", null, { timeout: 5000 });
+      await p.waitForFunction(() => document.querySelector('[data-bralnik="glas"]')?.textContent.trim() === "Preberi na glas", null, { timeout: 5000 });
+      // dvojni dotik: drugi ustavi; branje ne teče naprej (tudi ne po zaprtju) in ne začne drugič
+      await p.evaluate(() => (window.__trajanje = 2000));
+      await okno.locator('[data-bralnik="glas"]').click();
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForTimeout(300);
+      assert.equal(await p.evaluate(() => window.__izreceno.length), 3, "po ustavitvi nič več");
+      assert.equal(await okno.locator('[data-bralnik="glas"]').textContent(), "Preberi na glas");
+      assert.equal(await besedilo.locator("p[aria-current]").count(), 0);
+      // orodja ostanejo na zaslonu, pomika se le besedilo
+      const orodja = await okno.locator(".zv-bralnik-orodja").boundingBox();
+      assert.ok(orodja.y >= 0, "orodja vidna");
       await okno.locator('button[value="ok"]').click();
       // velikost pisave ostane na napravi
       assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.bralnik")), "34");

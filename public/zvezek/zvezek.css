@@ -642,6 +642,9 @@ body.zv-epapir .zv-vzorec[aria-pressed="true"] span { outline: 3px solid #000; o
 
 /* možnosti strani (funkcija 9) */
 .zv-moznosti { display: grid; gap: 4px; }
+/* možnosti strani na majhnem telefonu (320 × 568): Zapri ostane dosegljiv */
+.zv-moznosti-okence { max-height: calc(100dvh - 24px); overflow-y: auto; }
+@media (max-height: 600px) { .zv-moznosti { gap: 0; } }
 .zv-moznost { display: flex; align-items: center; gap: 10px; min-height: 44px; justify-content: flex-start; text-align: start; width: 100%; }
 .zv-moznost .zv-ikona { display: inline-flex; flex: none; }
 .zv-zrcalno { transform: scaleX(-1); }
@@ -834,12 +837,18 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-razlicice-opis { margin: 0 0 10px; }
 
 /* Bralnik strani (ideja 40): velika pisava z ohlapnimi vrsticami, del, ki se bere, je označen */
-.zv-bralnik-okence { width: min(640px, calc(100vw - 32px)); }
+/* orodja in Zapri ostanejo na zaslonu, pomika se le besedilo */
+.zv-bralnik-okence { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+.zv-bralnik-okence > form { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); min-height: 0; }
+.zv-bralnik-okence > form > :not(.zv-bralnik-besedilo) { flex: none; }
 .zv-bralnik-orodja { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
 .zv-bralnik-orodja [data-bralnik="manj"], .zv-bralnik-orodja [data-bralnik="vec"] { min-width: 48px; font-weight: 700; }
 .zv-bralnik-orodja [data-bralnik="glas"] { display: inline-flex; align-items: center; gap: 6px; }
 .zv-bralnik-stanje:empty { display: none; }
-.zv-bralnik-besedilo { line-height: 1.6; letter-spacing: 0.02em; word-spacing: 0.08em; overflow-wrap: anywhere; }
-.zv-bralnik-besedilo p { margin: 0 0 0.6em; padding: 2px 6px; border-radius: var(--radius-sm); white-space: pre-line; }
-.zv-bralnik-besedilo p[aria-current] { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.zv-bralnik-vir { display: block; font-size: 0.55em; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.zv-bralnik-besedilo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; line-height: 1.6; letter-spacing: 0.02em; word-spacing: 0.08em; overflow-wrap: anywhere; }
+.zv-bralnik-del .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.zv-bralnik-besedilo p { margin: 0 0 0.6em; padding: 2px 6px; border-inline-start: 4px solid transparent; border-radius: var(--radius-sm); white-space: pre-line; }
+/* del, ki se bere: črta ob robu (vidna tudi brez barv) in rahlo ozadje */
+.zv-bralnik-besedilo p[aria-current] { border-inline-start-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+body.zv-epapir .zv-bralnik-besedilo p[aria-current] { background: none; border-inline-start-color: #000; outline: 2px solid #000; }
+.zv-bralnik-vir { display: block; font-size: max(0.55em, 0.8rem); font-weight: 600; color: var(--muted); letter-spacing: 0; }
