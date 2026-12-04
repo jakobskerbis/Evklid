@@ -110,6 +110,7 @@
   "zv.err.zvezek_stran_velika": "Ez az oldal megtelt. Folytasd egy új oldalon.",
   "zv.err.zvezek_poln": "A füzeteid megteltek. Törölj egy régi oldalt vagy füzetet.",
   "zv.err.zvezek_zadnja": "Egy füzetnek legalább egy oldala kell legyen.",
+  "zv.err.zvezek_posodobi": "Frissítsd az alkalmazást az oldal mentéséhez (töltsd újra az oldalt).",
   "zv.err.other": "Nem sikerült. Próbáld újra.",
   "zv.hint": "Tartsd mozdulatlanul a tollat a vonás végén, és a vonal, nyíl, kör, ellipszis, háromszög, téglalap vagy sokszög kiegyenesedik. Firkálj át az íráson, hogy kitöröld.",
   "zv.style": "Szín és vastagság",

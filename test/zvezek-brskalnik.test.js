@@ -2132,6 +2132,7 @@ test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sr
       assert.equal(await p.locator(".zv-format-opomba").isVisible(), true);
       await p.locator('.zv-okence label:has(input[value="karo"])').click();
       assert.equal(await p.locator('.zv-okence input[value="a4l"]').isDisabled(), false);
+      assert.equal(await p.locator(".zv-okence input[name=format]:checked").getAttribute("value"), "a4l", "spet izbrana velikost, ki jo je učenec izbral");
       assert.equal(await p.locator(".zv-format-opomba").isVisible(), false);
       await p.locator('.zv-okence label:has(input[value="a4l"])').click();
       await p.locator(".zv-okence input[name=naslov]").fill("Ležeči");
@@ -2163,6 +2164,34 @@ test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sr
       assert.deepEqual(s.strani.map((x) => x.format), ["a4l", "a5"]);
       const t2 = izZapisa(s.strani[1].vsebina.poteze[0]).pts;
       assert.ok(Math.abs(t2[0][0] - 100) < 2 && Math.abs(t2[0][1] - 100) < 2, JSON.stringify(t2[0]));
+      // radirka na A5 strani na sredini zadene potezo na njenem mestu; razveljavi jo vrne
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, crta([480, 900], [480, 960], 8), { id: 4 });
+      assert.equal(await poteze(p), 1);
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2);
+      // laso na ležeči strani: premik desno se ustavi ob njenem desnem robu (1120), ne ob robu A4
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[880, 370], [1100, 370], [1100, 430], [880, 430], [880, 372]], { id: 5 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await poteza(p, crta([990, 400], [1300, 400], 10), { id: 6 });
+      await p.waitForFunction(async ([sid, zid]) => {
+        const st = (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0];
+        return st.razlicica > 2;
+      }, [a.sid, zid]);
+      s = await streznik(p, a.sid, zid);
+      const xs2 = izZapisa(s.strani[0].vsebina.poteze[0]).pts.map((t) => t[0]);
+      assert.ok(Math.max(...xs2) > 1100 && Math.max(...xs2) <= 1121, JSON.stringify([Math.min(...xs2), Math.max(...xs2)]));
+      // tisk: ležeča stran na ležečem listu A4 (252 × 180 mm), A5 na A5 (126 × 180 mm); brskalnik pozna liste z imenom
+      const tisk = await p.evaluate(async () => {
+        const { natisni, pospraviTisk } = await import("/zvezek/tisk.js");
+        const r = await natisni([{ predloga: "karo", format: "a4l", poteze: [] }, { predloga: "karo", format: "a5", poteze: [] }, { predloga: "karo", poteze: [] }], { tiskaj: () => {} });
+        const mm = (px) => Math.round((px * 25.4) / 96);
+        const out = { listi: CSS.supports("page", "zvezek"), strani: [...r.box.querySelectorAll(".zv-tisk-stran")].map((el) => [el.dataset.format || "a4", mm(el.offsetWidth), mm(el.offsetHeight), getComputedStyle(el).page]) };
+        pospraviTisk();
+        return out;
+      });
+      assert.deepEqual(tisk, { listi: true, strani: [["a4l", 252, 180, "zvezek-a4l"], ["a5", 126, 180, "zvezek-a5"], ["a4", 180, 252, "zvezek"]] });
       // sličici: ležeča in A5 v okvirju sličice
       assert.deepEqual(await p.locator(".zv-slicica canvas").evaluateAll((c) => c.map((x) => x.dataset.format || "")), ["a4l", "a5"]);
       // ponovno odprt zvezek obdrži velikosti

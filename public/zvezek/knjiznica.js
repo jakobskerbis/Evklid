@@ -60,14 +60,17 @@ export const izbiraFormata = (format, { t, esc }) => {
     const [w, h] = FORMATI[f].map((v) => Math.round((36 * v) / najvec));
     return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}</span></label>`;
   };
-  return `<fieldset class="zv-predloge zv-formati"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
+  return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
 };
 export function poveziFormat(d) {
+  // zadnja velikost, ki jo je učenec izbral sam: vrne se, ko spet izbere navaden papir
+  let izbrana = d.querySelector("input[name=format]:checked")?.value || "a4";
+  d.addEventListener("change", (e) => e.target.name === "format" && (izbrana = e.target.value));
   const uskladi = () => {
     const predloga = PREDLOGE_STRANI.includes(d.querySelector("input[name=predloga]:checked")?.value);
     for (const r of d.querySelectorAll("input[name=format]")) {
       r.disabled = predloga && r.value !== "a4";
-      if (predloga && r.value === "a4") r.checked = true;
+      r.checked = predloga ? r.value === "a4" : r.value === izbrana;
     }
     const op = d.querySelector(".zv-format-opomba");
     if (op) op.hidden = !predloga;

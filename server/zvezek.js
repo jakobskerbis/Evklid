@@ -285,7 +285,8 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
   // pr: 1 = odjemalec pozna predmete (2. različica). Starejši odjemalec (odprt zavihek, vrsta na napravi) vedno pošlje
   // predmeti: [] in bi jih ob vsaki potezi izbrisal; zato PUT njegovemu zapisu pusti shranjene predmete.
-  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1 };
+  // pf: 1 = odjemalec pozna velikost strani (funkcija 30); starejši bi poteze ležeče ali široke strani stisnil na A4
+  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1, poznaFormat: raw.pf === 1 };
 }
 // Jeziček strani (public/zvezek/kazalo.js cistJezicek): ime brez krmilnih znakov, barva 0–5.
 export const MAX_JEZICEK = 40;
@@ -813,6 +814,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     const naslov = cistNaslov(req.body?.naslov);
     const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : "karo";
     const rezultat = REZULTAT.includes(req.body?.rezultat) ? req.body.rezultat : "vstavi";
+    if (req.body?.format !== undefined && !Object.hasOwn(FORMATI, req.body.format)) return res.status(400).json({ error: "Velikost strani ni v pravilni obliki." });
     // predloge strani (Cornell, plan, poročilo) so narisane za A4 pokončno
     const format = PREDLOGE_STRANI.includes(predloga) ? "a4" : cistFormat(req.body?.format);
     if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
@@ -882,6 +884,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     if (!o) return;
     const c = cistaVsebina(req.body?.vsebina);
     if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
+    // starejša aplikacija (pred funkcijo 30) strani druge velikosti ne shrani: zapis bi odrezal vse desno ali spodaj
+    if (!c.poznaFormat && cistFormat(o.st.format) !== "a4") return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
     if (!c.poznaPredmete || !c.poznaJezicek) {
       const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
       if (!c.poznaPredmete && prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });

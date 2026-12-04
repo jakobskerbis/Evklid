@@ -455,27 +455,65 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   };
   // Razpored strani (funkcija 30: velikost in lega strani): strani so ena pod drugo, vsaka na sredini najširše; mere(i)
   // je [W, H] strani i, oy(i) in ox(i) njen levi zgornji kot v svetu. Točke strani i so (wx − ox(i), wy − oy(i)).
+  // Razpored se izračuna enkrat in velja, dokler se strani ne dodajo, odstranijo, premaknejo ali zamenjajo
+  // (pozabiRazpored); oy, ox in stranNaY so tedaj O(1) oziroma O(log n) tudi pri 150 straneh.
   const mere = (i) => mereStrani(strani[i]);
-  const sirinaVseh = () => {
-    let m = 0;
-    for (const st of strani) m = Math.max(m, mereStrani(st)[0]);
-    return m || FORMATI.a4[0];
+  let raz = null; // { n, y: [vrh strani …, konec], w: [širina strani …], W: najširša }
+  const razpored = () => {
+    if (raz && raz.n === strani.length) return raz;
+    const y = [], w = [];
+    let vrh = 0, W = 0;
+    for (const st of strani) {
+      const [a, b] = mereStrani(st);
+      y.push(vrh);
+      w.push(a);
+      vrh += b + RAZMIK;
+      W = Math.max(W, a);
+    }
+    y.push(vrh);
+    return (raz = { n: strani.length, y, w, W: W || FORMATI.a4[0] });
   };
-  const oy = (i) => {
-    let y = 0;
-    for (let k = 0; k < i; k++) y += mereStrani(strani[k])[1] + RAZMIK;
-    return y;
+  const pozabiRazpored = () => (raz = null);
+  // Po dodani, odstranjeni ali zamenjani strani (strani so se že spremenile): ko se spremeni najširša stran, se vse
+  // strani premaknejo za pol razlike; pogled in pripomočki (ravnilo, šestilo, kotomer) gredo z njimi, prileganje
+  // širini se preračuna, lastna povečava učenca ostane.
+  function poSpremembiStrani(w0) {
+    pozabiRazpored();
+    const d = (sirinaVseh() - w0) / 2;
+    if (!d) return false;
+    kam.x += d;
+    for (const o of [ravnilo, sestilo, kotomer]) if (o) o.x += d;
+    const s0 = kam.s, prilegan = Math.abs(s0 - prilegaj) <= prilegaj * 0.01;
+    const sredina = vSvet(vw / 2, vh / 2);
+    velikost();
+    if (!prilegan) {
+      kam.s = s0;
+      kam.x = sredina[0] - vw / 2 / kam.s;
+      kam.y = sredina[1] - vh / 2 / kam.s;
+      omeji();
+      narisi();
+    }
+    postaviRavnilo();
+    return true;
+  }
+  const sirinaVseh = () => razpored().W;
+  const oy = (i) => razpored().y[Math.max(0, Math.min(i, strani.length))];
+  const ox = (i) => {
+    const r = razpored();
+    return i >= 0 && i < r.n ? (r.W - r.w[i]) / 2 : 0;
   };
-  const ox = (i) => (sirinaVseh() - mere(i)[0]) / 2;
   // stran, v katere pas (z razmikom pod njo) pade višina wy; -1 nad prvo, strani.length pod zadnjo
   const stranNaY = (wy) => {
     if (wy < 0) return -1;
-    let y = 0;
-    for (let k = 0; k < strani.length; k++) {
-      y += mereStrani(strani[k])[1] + RAZMIK;
-      if (wy < y) return k;
+    const y = razpored().y;
+    if (wy >= y[y.length - 1]) return strani.length;
+    let lo = 0, hi = y.length - 2;
+    while (lo < hi) {
+      const m = (lo + hi + 1) >> 1;
+      if (y[m] <= wy) lo = m;
+      else hi = m - 1;
     }
-    return strani.length;
+    return lo;
   };
   const stranPri = (wx, wy) => {
     const i = stranNaY(wy);
@@ -655,6 +693,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const [, y1] = vSvet(vw, vh);
     const videni = new Set();
     strani.forEach((st, i) => {
+      const vrh = oy(i), levo = ox(i);
       for (const p of st.predmeti || []) {
         videni.add(p);
         let el = elementi.get(p);
@@ -662,7 +701,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
         // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
         const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
-        const top = oy(i) + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
+        const top = vrh + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
         if (!el && !vidno) continue;
@@ -675,8 +714,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         }
         el.hidden = !vidno;
         if (!vidno) continue;
-        const sx = (ox(i) + p.x - kam.x) * kam.s;
-        const sy = (oy(i) + p.y - kam.y) * kam.s;
+        const sx = (levo + p.x - kam.x) * kam.s;
+        const sy = (vrh + p.y - kam.y) * kam.s;
         el.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${kam.s.toFixed(4)})${okvirni(p) ? "" : " translateY(-50%)"}`;
       }
     });
@@ -1526,8 +1565,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const w0 = sirinaVseh();
       strani.splice(i, 0, stran);
       // nova najširša stran (funkcija 30): prileganje širini se preračuna
-      if (sirinaVseh() !== w0) velikost();
-      else narisi();
+      if (!poSpremembiStrani(w0)) narisi();
     },
     // funkcija 9: stran z mesta i na mesto j (zgodovina kaže na predmet strani, zato ostane pravilna)
     premakniStran(i, j) {
@@ -1535,6 +1573,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (aktivna) koncajPotezo(true); // poteza se ne konča na drugi strani
       const [st] = strani.splice(i, 1);
       strani.splice(j, 0, st);
+      pozabiRazpored();
       omeji();
       narisi();
     },
@@ -1544,7 +1583,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const [st] = strani.splice(i, 1);
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       obZgodovini();
-      if (sirinaVseh() !== w0) return velikost();
+      if (poSpremembiStrani(w0)) return;
       omeji();
       narisi();
     },
@@ -1557,8 +1596,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const w0 = sirinaVseh();
       strani[i] = stran;
       obZgodovini();
-      if (sirinaVseh() !== w0) velikost();
-      else narisi();
+      if (!poSpremembiStrani(w0)) narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
     get samoPisalo() {

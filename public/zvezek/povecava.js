@@ -71,7 +71,13 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
   const PREMOR_MS = 700;
   const prekliciPremik = () => (clearTimeout(premik), (premik = 0));
   // nov okvir ali obvestilo, ko je stran polna
-  const pojdi = (nov) => (nov ? postavi(nov) : obSporocilo(t("zv.zoomWin.pageEnd")));
+  const pojdi = (nov) => {
+    if (!nov) return obSporocilo(t("zv.zoomWin.pageEnd"));
+    const druga = b && nov.i !== b.i;
+    postavi(nov);
+    // stran druge širine (funkcija 30): okvir spet tako širok, kot dovolita okno in ta stran
+    if (druga) prilagodi();
+  };
 
   function velikost() {
     const r = platno.getBoundingClientRect();

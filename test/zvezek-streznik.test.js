@@ -659,7 +659,7 @@ test("velikost in lega strani (funkcija 30): zvezek in nova stran, dedovanje, pr
     // privzeto A4 pokončno (tudi neznana velikost)
     const z0 = (await c(pot, { method: "POST", body: { naslov: "Navaden" } })).body.zvezek;
     assert.equal(z0.format, "a4");
-    assert.equal((await c(pot, { method: "POST", body: { naslov: "Čudna", format: "a3" } })).body.zvezek.format, "a4");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "Čudna", format: "a3" } })).status, 400);
     // ležeč zvezek: prva stran ležeča, nova stran za njo tudi
     const z = (await c(pot, { method: "POST", body: { naslov: "Ležeči", format: "a4l" } })).body.zvezek;
     assert.equal(z.format, "a4l");
@@ -678,11 +678,17 @@ test("velikost in lega strani (funkcija 30): zvezek in nova stran, dedovanje, pr
     assert.equal((await c(pot, { method: "POST", body: { naslov: "Plan", predloga: "plan", format: "a5" } })).body.zvezek.format, "a4");
     // poteza in predmet blizu desnega roba široke strani (1280 točk) se shranita; čez rob največje strani ne
     const s = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "siroka" } })).body.stran;
-    const vsebina = { ...stran([poteza(1250, 700)]), predmeti: [{ vrsta: "racun", id: "r1", x: 1200, y: 700, v: 20, vnos: "1+1", c: 0 }] };
+    const vsebina = { ...stran([poteza(1250, 700)]), predmeti: [{ vrsta: "racun", id: "r1", x: 1200, y: 700, v: 20, vnos: "1+1", c: 0 }], pr: 1, pj: 1, pf: 1 };
+    // starejša aplikacija (brez pf) strani druge velikosti ne shrani (poteze bi stisnila na A4); A4 stran pa
+    const staro = await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...vsebina, pf: undefined }, razlicica: 1 } });
+    assert.equal(staro.status, 400);
+    assert.equal(staro.body.code, "zvezek_posodobi");
+    const a4 = (await c(`${pot}/${z0.id}`)).body.strani[0];
+    assert.equal((await c(`${pot}/${z0.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } })).status, 200);
     assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina, razlicica: 1 } })).status, 200);
     const nazaj = (await c(`${pot}/${z.id}`)).body.strani.find((x) => x.id === s.id);
     assert.equal(nazaj.vsebina.predmeti[0].x, 1200);
-    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: stran([poteza(1500, 700)]), razlicica: 2 } })).status, 400);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(1500, 700)]), pf: 1 }, razlicica: 2 } })).status, 400);
     // podvojena in v drug zvezek kopirana stran obdrži velikost
     assert.equal((await c(`${pot}/${z.id}/strani/${s.id}/kopiraj`, { method: "POST", body: {} })).body.stran.format, "siroka");
     assert.equal((await c(`${pot}/${z.id}/strani/${s.id}/kopiraj`, { method: "POST", body: { v: z0.id } })).body.stran.format, "siroka");

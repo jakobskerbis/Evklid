@@ -110,6 +110,7 @@
   "zv.err.zvezek_stran_velika": "This page is full. Continue on a new page.",
   "zv.err.zvezek_poln": "Your notebooks are full. Delete an old page or notebook.",
   "zv.err.zvezek_zadnja": "A notebook needs at least one page.",
+  "zv.err.zvezek_posodobi": "Update the app to save this page (reload the page).",
   "zv.err.other": "That didn't work. Try again.",
   "zv.hint": "Hold the pen still at the end of a stroke and a line, arrow, circle, ellipse, triangle, rectangle or polygon straightens. Scribble over writing to erase it.",
   "zv.style": "Colour and width",

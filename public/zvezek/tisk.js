@@ -133,6 +133,8 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, izri
   document.querySelector(".zv-tisk")?.remove();
   const box = document.createElement("div");
   box.className = "zv-tisk";
+  // listi z imenom (@page zvezek-a4l …): brez njih ležeče strani pomanjšane na pokončen list (zvezek.css)
+  if (!globalThis.CSS?.supports?.("page", "zvezek")) box.classList.add("zv-tisk-brez-listov");
   box.setAttribute("aria-hidden", "true");
   const url = [];
   const prej = document.title;
