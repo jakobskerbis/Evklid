@@ -591,6 +591,14 @@ test("meri.yml: knjiga pred meritvijo in poravnava po njej; pisanje zadev samo v
   // Meritev čaka na knjigo; ker nima always(), se ob zavrnitvi (knjiga pade) preskoči.
   assert.match(meritev, /^    needs: knjiga\n    if: github\.ref == 'refs\/heads\/main'$/m);
   assert.deepEqual(meritev.match(/^    if: .*$/gm), ["    if: github.ref == 'refs/heads/main'"], "pogoj posla meritve je en sam in brez always()");
+  // Koraki do plačanega in plačani korak nimajo svojega pogoja in nobene napake ne pogoltnejo: plačani korak teče samo,
+  // če so uspeli vsi pred njim (isti poskus kot knjiga, vnosi, SymPy). Edini korak s pogojem je nalaganje artefakta.
+  assert.deepEqual(meritev.match(/^ {6}(?:- | {2})if: .*$/gm), ["        if: always() && steps.meritev.outputs.pregledano == 'da'"]);
+  assert.equal((meritev.match(/always\(\)|cancelled\(\)|failure\(\)/g) || []).length, 1, "funkcija stanja samo pri nalaganju artefakta");
+  assert.doesNotMatch(meritev, /continue-on-error/);
+  // Enako rezervacija: ko jo skripta zavrne (meja dosežena), mora pasti posel knjige, sicer bi meritev stekla.
+  assert.equal(knjiga.match(/^ {6}(?:- | {2})if: .*$/gm), null);
+  assert.doesNotMatch(knjiga, /continue-on-error|always\(\)|cancelled\(\)|failure\(\)/);
   assert.match(knjiga, /^    if: github\.ref == 'refs\/heads\/main'$/m);
   // Poravnava teče tudi ob napaki ali preklicu meritve, a samo, če je rezervacija uspela.
   assert.match(poravnava, /^    needs: \[knjiga, meritev\]\n    if: always\(\) && needs\.knjiga\.result == 'success'$/m);

@@ -181,8 +181,8 @@ jobs:
           # časa; skripte sproti zapisujejo data/meri-*.json, zato tak zagon pusti plačane izide.
           # »|| STATUS=$?«: lupina koraka teče z -e in bi se ob napaki meritve (tudi ob izteku 80 min) končala že v tej
           # vrstici, pred pregledom ključev.
-          # Ubit korak (preklic zagona, iztek 90 min posla) pregleda ne izvede: »pregledano=da« spodaj takrat ni
-          # zapisan, zato se artefakt ne naloži (nepregledan dnevnik ne gre v javni artefakt).
+          # Če je korak ustavljen od zunaj (preklic zagona, iztek 90 min posla), lupina do pregleda praviloma ne pride:
+          # »pregledano=da« spodaj takrat ni zapisan, zato se artefakt ne naloži (nepregledan dnevnik ne gre v javnost).
           STATUS=0
           timeout 80m node --disable-warning=ExperimentalWarning "$SKRIPTA" --max-usd "$MAX" $ARGS 2>&1 | tee meri.log || STATUS=$?
           # Ključ nikoli v artefakt ali povzetek.
