@@ -27,6 +27,7 @@ import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
+import { ustvariPovecavo } from "./povecava.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, htmlVaje, htmlResitveVaje, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge, poravnajVrstice } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -370,12 +371,15 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     document.body.classList.toggle("zv-epapir", !!da);
   };
   uporabiEpapir(zacetniEpapir());
+  let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
     t,
     icon,
     esc,
     samoBranje,
     okence,
+    // okno za povečavo (funkcija 17): ob vklopu se pero izbere samo (okno piše s peresom)
+    povecava: { je: () => !!povecava, nastavi: (da) => preklopiPovecavo(da) },
     // kapalka (funkcija 7): naslednji dotik strani vzame barvo poteze; obvestilo pove, kaj narediti
     // izberi = null: prekliči (drugo orodje, Esc, po 10 s)
     obKapalka: (izberi) => {
@@ -399,6 +403,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     // izbor ostane, ko učenec izbere laso (obkrožen zapis s peresom se tako lahko premakne), sicer izgine
     obOrodje: (o) => {
       skrijLepljenje();
+      // okno za povečavo piše s peresom: drugo orodje ga zapre
+      if (o !== "pero" && povecava) (preklopiPovecavo(false), orodja.osvezi());
       if (o !== "laso") pogon?.pocistiIzbor();
     },
     obEvklid: (da) => {
@@ -414,7 +420,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
           localStorage.setItem(EPAPIR_KEY, da ? "1" : "0");
         } catch {}
         pogon?.narisi();
-        izrisiSlicice();
+        izrisiSlicice(); // tudi okno za povečavo
         D.toast(t(da ? "zv.eink.on" : "zv.eink.off"));
         return da;
       },
@@ -440,6 +446,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
   // Sličice strani (osvežijo se z zamikom po spremembi).
   const izrisiSlicice = () => {
+    povecava?.osvezi(); // okno za povečavo: stran okvirja je morda drugje ali je ni več
     slicice.innerHTML = strani
       .map((s, i) => {
         const jz = cistJezicek(s.jz);
@@ -1441,6 +1448,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       podpisi.set(st, podpis);
       steviloPotez();
       osveziSlicico(st);
+      povecava?.osvezi();
       if (!samoBranje) shramba.shraniKasneje(zid, st);
       spremenjena.set(st, Date.now()); // prepis rokopisa šele, ko stran miruje (ideja 15)
     },
@@ -1456,6 +1464,26 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     obPokaziPredmete: () => orodja.pokaziEvklida(),
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
+  // Okno za povečavo (funkcija 17): spodaj na platnu; zapis gre v okvir na strani (povecava.js).
+  // zapri (gumb v oknu ali stran okvirja izbrisana): fokus z izginulega gumba nazaj na gumb okna (ali pripomočkov)
+  function zapriPovecavo() {
+    const vOknu = !document.activeElement || document.activeElement === document.body || povecava?.el.contains(document.activeElement);
+    preklopiPovecavo(false);
+    orodja.osvezi();
+    if (!vOknu) return;
+    const g = koren.querySelector("[data-povecava]");
+    (g?.offsetParent ? g : koren.querySelector("[data-prip]"))?.focus({ preventScroll: true });
+  }
+  function preklopiPovecavo(da) {
+    if (da && !povecava && !samoBranje) {
+      povecava = ustvariPovecavo(koren.querySelector(".zv-platno-ovoj"), { pogon, strani, nastavitve: () => orodja.nastavitve(), t, esc, icon, obZapri: zapriPovecavo, obSporocilo: (m) => D.toast(m) });
+      orodja.nastaviOrodje("pero");
+    } else if (!da && povecava) {
+      povecava.unici();
+      povecava = null;
+    }
+    return !!povecava;
+  }
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor });
   // izklop (funkcija 5): brez »Izračunaj« ob izboru (branje bi bilo zaman); graf, tabela, skica ostanejo
   if (nacinRezultata === "izklop") platno.querySelectorAll('.zv-izbor-okence [data-namen="racun"]').forEach((b) => (b.hidden = true));
@@ -1983,6 +2011,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       }
     },
     async zapri() {
+      povecava?.unici();
+      povecava = null;
       plosca?.zapri();
       okenceIzbora?.unici();
       document.removeEventListener("keydown", tipke);

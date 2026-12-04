@@ -143,8 +143,9 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-slog { display: flex; gap: 6px; }
 .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-/* pripomočki pod enim gumbom že do 639 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon) */
-@media (max-width: 639px) {
+/* pripomočki pod enim gumbom do 899 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
+   povečavo, funkcija 17, so štirje in vrstica pri 800–899 px, iPad pokonci, ne gre več v zaslon) */
+@media (max-width: 899px) {
   .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
@@ -160,6 +161,8 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
   .zv-barve [data-barva-tekoca] { display: none; }
   .zv-paleta-lastna .zv-paleta-pika { display: block; }
   .zv-paleta-lastna svg.i { display: none; }
+  /* okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
+  .zv-orodja { position: relative; overflow: visible; }
   .zv-orodja, .zv-slog { gap: 2px; }
   .zv-orodja { padding-inline: 4px; }
   .zv-skupina + .zv-skupina { padding-inline-start: 3px; }
@@ -608,3 +611,10 @@ body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 
 .zv-pola-orodja { margin: 4px 0 0; font-size: 0.9rem; }
 .zv-n-tpola { margin: 8px 0 0; font-weight: 700; }
 .zv-n-tpola[hidden] { display: none; }
+/* Okno za povečavo (funkcija 17): spodaj čez platno; levo okno za pisanje (bel papir), desno gumbi v stolpcu. */
+.zv-povecava { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; gap: 6px; height: clamp(96px, 28dvh, 240px); padding: 6px; background: var(--card, #fff); border-top: 1.5px solid #2563EB; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12); }
+.zv-povecava-platno { flex: 1; min-width: 0; height: 100%; border-radius: 6px; background: #fffefb; touch-action: none; cursor: crosshair; }
+.zv-povecava-gumbi { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.zv-povecava-gumbi .zv-gumb { width: 40px; height: 34px; min-height: 0; }
+body.zv-epapir .zv-povecava { box-shadow: none; border-top-color: #000; }
+body.zv-epapir .zv-povecava-platno { background: #fff; }

@@ -336,5 +336,11 @@
   "zv.similar.fail": "Impossibile preparare un esercizio simile. Riprova.",
   "zv.search.src.vaja": "Esercitazione",
   "zv.similar.answer": "Risposta:",
-  "zv.similar.steps": "Procedimento:"
+  "zv.similar.steps": "Procedimento:",
+  "zv.zoomWin": "Finestra di ingrandimento",
+  "zv.zoomWin.back": "Riquadro indietro",
+  "zv.zoomWin.next": "Riquadro avanti",
+  "zv.zoomWin.line": "Nuova riga",
+  "zv.zoomWin.close": "Chiudi la finestra di ingrandimento",
+  "zv.zoomWin.pageEnd": "La pagina è piena. Aggiungi una nuova pagina o tocca dove deve andare il riquadro."
 }

@@ -404,12 +404,27 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       cs.stroke();
       cs.restore();
     }
+    if (povecava && strani[povecava.i]) risiPovecavo();
     if (!aktivna || aktivna.radirka || aktivna.vlek) return;
     if (aktivna.laso) return risiLaso(aktivna);
     if (!aktivna.s.pts.length) return;
     transformacija(cs, aktivna.i);
     delete aktivna.s._pot;
     risiPotezo(cs, aktivna.s);
+  }
+  // Okno za povečavo (funkcija 17): okvir na strani, kamor gre zapis iz okna (modri pravokotnik, rahlo obarvan).
+  let povecava = null; // { i, x, y, w, h } v točkah strani
+  let povecavaDotik = null; // (i, x, y): kratek dotik strani, ko je okno odprto, postavi okvir
+  function risiPovecavo() {
+    const b = povecava;
+    transformacija(cs, b.i);
+    cs.save();
+    cs.fillStyle = "rgba(37, 99, 235, 0.06)";
+    cs.fillRect(b.x, b.y, b.w, b.h);
+    cs.lineWidth = 1.5 / kam.s;
+    cs.strokeStyle = "rgba(37, 99, 235, 0.8)";
+    cs.strokeRect(b.x, b.y, b.w, b.h);
+    cs.restore();
   }
   // Laso: črtkana sled; izbor: izbrane poteze poudarjene in črtkan okvir okoli njih.
   function risiLaso(a) {
@@ -810,6 +825,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (preklici || !a.s.pts.length) return risiSvezo();
     const s = a.s;
     pozabiPot(s);
+    // okno za povečavo (funkcija 17): kratek dotik na stran postavi okvir tja (pika ne nastane)
+    if (povecava && povecavaDotik && s.o !== "trak" && kratekDotik(a)) {
+      povecavaDotik(a.i, s.pts[0][0], s.pts[0][1]);
+      return risiSvezo();
+    }
     // Dotik traku (funkcija 3): z orodjem »Trak« ga odpre ali zapre (prekratek trak ne nastane); s peresom zaprt trak
     // odpre, na odprtem pa pero piše (pika, decimalna vejica pod trakom ostane), zapre ga orodje »Trak« ali prst.
     // Kratek dotik peresa ali označevalnika na zaprt trak (do 500 ms) ga vedno odpre, da pod trakom ne ostane skrita pika.
@@ -1240,6 +1260,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const [wx, wy] = vSvet(k.x, k.y);
       const i = stranPri(wx, wy);
       if (i >= 0 && (preklopiTrak(i, wx, wy - oy(i)) || skritRezultat(i, wx, wy - oy(i)))) return void (zadnjiDotik = null);
+      // okno za povečavo (funkcija 17): dotik s prstom na stran postavi okvir tja
+      if (i >= 0 && povecava && povecavaDotik && !samoBranje) return void ((zadnjiDotik = null), povecavaDotik(i, wx, wy - oy(i)));
     }
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {
@@ -1402,6 +1424,46 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         if (el) (el.remove(), elementi.delete(p));
       }
       narisi();
+    },
+    // --- okno za povečavo (funkcija 17) ---
+    // okvir { i, x, y, w, h } (točke strani i) ali null; nariše se na plasti svežega zapisa
+    nastaviPovecavo(b, obDotik = povecavaDotik) {
+      povecava = b && strani[b.i] ? { ...b } : null;
+      povecavaDotik = povecava ? obDotik : null;
+      risiSvezo();
+    },
+    // levi zgornji kot vidnega dela strani pod vrhom zaslona: { i, x, y } (točke strani) ali null
+    vidnoZgoraj() {
+      const [wx, wy] = vSvet(Math.min(vw / 2, 24), 24);
+      const [, sy] = vSvet(vw / 2, vh / 3);
+      const i = stranPri(Math.max(0, Math.min(W, wx)), Math.min(wy, sy));
+      const j = i >= 0 ? i : Math.max(0, Math.min(strani.length - 1, tekoca));
+      return { i: j, x: Math.max(0, wx), y: Math.max(0, Math.min(H, wy - oy(j))) };
+    },
+    // Kamera pokaže okvir b strani i nad spodnjim robom (spodaj: višina okna povečave na zaslonu).
+    pokazi(i, b, spodaj = 0) {
+      if (!strani[i]) return;
+      const rob = 12;
+      const zg = (oy(i) + b.y - kam.y) * kam.s, sp = (oy(i) + b.y + b.h - kam.y) * kam.s;
+      if (sp > vh - spodaj - rob) kam.y += (sp - (vh - spodaj - rob)) / kam.s;
+      else if (zg < rob) kam.y -= (rob - zg) / kam.s;
+      const le = (b.x - kam.x) * kam.s, de = (b.x + b.w - kam.x) * kam.s;
+      if (de > vw - rob) kam.x += (de - (vw - rob)) / kam.s;
+      else if (le < rob) kam.x -= (rob - le) / kam.s;
+      omeji();
+      narisi();
+    },
+    // Doda poteze na stran i (pisanje v oknu povečave): en korak zgodovine na potezo, brez izbora.
+    dodajPoteze(i, nove) {
+      const st = strani[i];
+      if (!st || !nove.length || samoBranje) return false;
+      if (st.poteze.length + nove.length > MAX_POTEZ) return false;
+      for (const s of nove) pozabiPot(s);
+      st.poteze.push(...nove);
+      zapisi({ stran: st, dodane: nove, odstranjene: [] });
+      narisi();
+      obSpremembi(st);
+      return true;
     },
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {

@@ -336,5 +336,11 @@
   "zv.similar.fail": "Sličan zadatak nije moguće pripremiti. Pokušaj ponovno.",
   "zv.search.src.vaja": "Vježba",
   "zv.similar.answer": "Odgovor:",
-  "zv.similar.steps": "Postupak:"
+  "zv.similar.steps": "Postupak:",
+  "zv.zoomWin": "Prozor za povećanje",
+  "zv.zoomWin.back": "Okvir natrag",
+  "zv.zoomWin.next": "Okvir naprijed",
+  "zv.zoomWin.line": "Novi red",
+  "zv.zoomWin.close": "Zatvori prozor za povećanje",
+  "zv.zoomWin.pageEnd": "Stranica je puna. Dodaj novu stranicu ili dodirni mjesto na koje treba ići okvir."
 }

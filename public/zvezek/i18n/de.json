@@ -336,5 +336,11 @@
   "zv.similar.fail": "Eine ähnliche Aufgabe konnte nicht erstellt werden. Versuche es erneut.",
   "zv.search.src.vaja": "Übung",
   "zv.similar.answer": "Antwort:",
-  "zv.similar.steps": "Lösungsweg:"
+  "zv.similar.steps": "Lösungsweg:",
+  "zv.zoomWin": "Zoomfenster",
+  "zv.zoomWin.back": "Rahmen zurück",
+  "zv.zoomWin.next": "Rahmen weiter",
+  "zv.zoomWin.line": "Neue Zeile",
+  "zv.zoomWin.close": "Zoomfenster schließen",
+  "zv.zoomWin.pageEnd": "Die Seite ist voll. Füge eine neue Seite hinzu oder tippe dorthin, wo der Rahmen hin soll."
 }

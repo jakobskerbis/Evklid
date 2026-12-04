@@ -336,5 +336,11 @@
   "zv.similar.fail": "Nem sikerült hasonló feladatot készíteni. Próbáld újra.",
   "zv.search.src.vaja": "Gyakorlás",
   "zv.similar.answer": "Válasz:",
-  "zv.similar.steps": "Megoldás menete:"
+  "zv.similar.steps": "Megoldás menete:",
+  "zv.zoomWin": "Nagyítóablak",
+  "zv.zoomWin.back": "Keret vissza",
+  "zv.zoomWin.next": "Keret előre",
+  "zv.zoomWin.line": "Új sor",
+  "zv.zoomWin.close": "Nagyítóablak bezárása",
+  "zv.zoomWin.pageEnd": "Az oldal megtelt. Adj hozzá új oldalt, vagy koppints oda, ahová a keret kerüljön."
 }

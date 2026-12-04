@@ -44,7 +44,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -69,6 +69,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
         ${gumb("data-sestilo", SESTILO_IKONA, t("zv.compass"))}
         ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
+        ${povecava ? gumb("data-povecava", icon("zoom-in"), t("zv.zoomWin")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span><span class="zv-slog-radirka"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -120,11 +121,12 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       else pal.setAttribute("aria-description", tek?.getAttribute("aria-label") || "");
     }
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
+    el.querySelector("[data-povecava]")?.setAttribute("aria-pressed", String(!!povecava?.je()));
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
     // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
-    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer);
+    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer || !!povecava?.je());
     const ev = el.querySelector("[data-evklid]");
     if (ev) {
       // stalno ime gumba, stanje v aria-pressed (vzorec preklopnega gumba); namig pove, kaj naredi dotik
@@ -157,9 +159,17 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (da) odpriPrip(false);
   };
   // Telefon: ravnilo, šestilo in kotomer pod enim gumbom (okence kot pri barvah).
+  // 800–899 px: slog je v vrstici, okence pripomočkov se odpre pod svojim gumbom (ne ob desnem robu kot na telefonu)
   const odpriPrip = (da) => {
     el.classList.toggle("zv-prip-odprt", da);
-    el.querySelector("[data-prip]")?.setAttribute("aria-expanded", String(da));
+    const g = el.querySelector("[data-prip]");
+    g?.setAttribute("aria-expanded", String(da));
+    const okno = el.querySelector(".zv-prip");
+    if (okno && g) {
+      const pod = da && matchMedia("(min-width: 800px)").matches;
+      okno.style.left = pod ? `${Math.max(4, g.offsetLeft - 8)}px` : "";
+      okno.style.right = pod ? "auto" : "";
+    }
     if (da) odpriSlog(false);
   };
   // Izbira v okencu (telefon) ga zapre; fokus gre nazaj na gumb okenca (izbrani gumb se skrije).
@@ -221,6 +231,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       nastavitve.odpri();
       return;
     }
+    else if (b.hasAttribute("data-povecava")) (povecava?.nastavi(!povecava.je()), zapriPrip(b));
     else if (b.hasAttribute("data-epapir")) {
       epapir?.nastavi(!epapir.je());
       // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«
