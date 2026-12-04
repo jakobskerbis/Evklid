@@ -1023,3 +1023,94 @@ test("pretvorjen zapis (funkcija 31): starejša aplikacija (brez pt) ga ob zapis
     assert.deepEqual(v.predmeti, []);
   });
 });
+
+test("zgodovina različic strani (funkcija 35): sproti na 15 minut in pred večjim brisanjem, vrnitev, meje, šifrirano, tuj profil ne", async () => {
+  const prej = process.env.EVKLID_DATA_KEY;
+  process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
+  try {
+    await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}` }, async ({ signup, store }) => {
+      const db = store.db;
+      const a = await signup(A);
+      const b = await signup(B);
+      const pot = `/api/students/${a.sid}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Različice" } })).body.zvezek;
+      const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+      const sp = `${pot}/${z.id}/strani/${s.id}`;
+      let r = 1;
+      const pisi = async (poteze) => {
+        const o = await a.c(sp, { method: "PUT", body: { vsebina: { ...stran(poteze), pr: 1, pj: 1, pf: 1 }, razlicica: r } });
+        assert.equal(o.status, 200, JSON.stringify(o.body));
+        r = o.body.razlicica;
+      };
+      const seznam = async () => (await a.c(`${sp}/razlicice`)).body.razlicice;
+      const postaraj = (min) => db.prepare(`UPDATE zvezek_razlicice SET created_at = datetime('now', '-${min} minutes')`).run();
+      // prazna stran ni različica; prvi zapis čez prejšnjo vsebino jo shrani, naslednji v 15 minutah ne
+      await pisi([poteza(10, 10)]);
+      assert.deepEqual(await seznam(), []);
+      await pisi([poteza(10, 10), poteza(20, 20)]);
+      await pisi([poteza(10, 10), poteza(20, 20), poteza(30, 30)]);
+      let l = await seznam();
+      assert.deepEqual(l.map((v) => v.razlicica), [2]);
+      assert.ok(Date.parse(l[0].cas) > Date.now() - 60_000, l[0].cas);
+      // po 15 minutah pisanja nova različica
+      postaraj(16);
+      await pisi([poteza(10, 10), poteza(20, 20), poteza(30, 30), poteza(40, 40)]);
+      assert.deepEqual((await seznam()).map((v) => v.razlicica), [4, 2]);
+      // večji izbris (več kot pol strani) se shrani takoj, tudi v 15 minutah
+      const veliko = Array.from({ length: 60 }, (_, k) => poteza(10 + k, 50 + k));
+      postaraj(20);
+      await pisi(veliko); // shrani različico 5 (stara vsebina)
+      await pisi([poteza(10, 10)]); // izbriše skoraj vse: različica 6 (60 potez) takoj
+      l = await seznam();
+      assert.deepEqual(l.map((v) => v.razlicica), [6, 5, 4, 2]);
+      // šifrirano v bazi, vsebina ene različice
+      assert.match(db.prepare("SELECT vsebina FROM zvezek_razlicice LIMIT 1").get().vsebina, /^enc1:/);
+      const v6 = (await a.c(`${sp}/razlicice/${l[0].id}`)).body;
+      assert.equal(v6.vsebina.poteze.length, 60);
+      // vrnitev: stara različica postane nova različica strani, trenutno stanje gre med različice
+      assert.equal((await a.c(`${sp}/razlicice/${l[0].id}/obnovi`, { method: "POST", body: { razlicica: r - 1 } })).status, 409);
+      const ob = await a.c(`${sp}/razlicice/${l[0].id}/obnovi`, { method: "POST", body: { razlicica: r } });
+      assert.equal(ob.status, 200, JSON.stringify(ob.body));
+      assert.equal(ob.body.stran.razlicica, r + 1);
+      assert.equal(ob.body.stran.vsebina.poteze.length, 60);
+      assert.equal((await a.c(`${pot}/${z.id}`)).body.strani[0].vsebina.poteze.length, 60);
+      l = await seznam();
+      assert.deepEqual(l.map((v) => v.razlicica), [r, 6, 5, 4, 2]);
+      assert.equal((await a.c(`${sp}/razlicice/${l[0].id}`)).body.vsebina.poteze.length, 1);
+      r += 1;
+      // tuj profil, tuja stran in neznana različica: 404
+      assert.equal((await b.c(`${sp}/razlicice`)).status, 404);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/${z.id}/strani/${s.id}/razlicice`)).status, 404);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/${z.id}/strani/${s.id}/razlicice/${l[0].id}/obnovi`, { method: "POST", body: { razlicica: r } })).status, 404);
+      const z2 = (await a.c(pot, { method: "POST", body: { naslov: "Drugi" } })).body.zvezek;
+      const s2 = (await a.c(`${pot}/${z2.id}`)).body.strani[0];
+      const tuja = await a.c(`${pot}/${z2.id}/strani/${s2.id}/razlicice/${l[0].id}`);
+      assert.equal(tuja.status, 404);
+      assert.equal(tuja.body.code, "zvezek_razlicica_ni");
+      // največ 20 na stran
+      for (let k = 0; k < 25; k++) {
+        postaraj(20);
+        await pisi([poteza(10, 10), poteza(12 + k, 12)]);
+      }
+      assert.equal((await seznam()).length, 20);
+      // izvoz računa zajame različice (odšifrirano)
+      const exp = await a.c("/api/account/export", { method: "POST", body: { password: "geslo1234" } });
+      assert.equal(exp.status, 200);
+      assert.match(exp.body.other.zvezek_razlicice[0].vsebina, /"poteze"/);
+      // po 30 dneh jih ni več (seznam in čiščenje ob odprtju koša); izbris strani za vedno jih pobriše
+      postaraj(31 * 24 * 60);
+      assert.deepEqual(await seznam(), []);
+      await a.c(`${pot}/kos`);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_razlicice").get().n, 0);
+      await pisi([poteza(10, 10)]);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_razlicice").get().n, 1);
+      await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} }); // zadnje strani zvezka ni mogoče izbrisati
+      assert.equal((await a.c(sp, { method: "DELETE" })).status, 200);
+      assert.equal((await a.c(`${pot}/kos/strani/${s.id}`, { method: "DELETE" })).status, 200);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_razlicice").get().n, 0);
+    });
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
+    else process.env.EVKLID_DATA_KEY = prej;
+  }
+});

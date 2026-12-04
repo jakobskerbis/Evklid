@@ -474,5 +474,14 @@
   "zv.typeset.noTex": "Ovo ne znam pretvoriti. Ispravi zapis.",
   "zv.typeset.done": "Rukopis je pretvoren u tiskani oblik. Poništi ga vraća.",
   "zv.search.src.tisk": "Pretvoreno",
-  "zv.typeset.changed": "Rukopis se u međuvremenu promijenio. Odaberi ga ponovno."
+  "zv.typeset.changed": "Rukopis se u međuvremenu promijenio. Odaberi ga ponovno.",
+  "zv.pageMenu.versions": "Prethodne inačice",
+  "zv.versions.title": "Prethodne inačice stranice {i}",
+  "zv.versions.about": "Evklid usput sprema prethodna stanja stranice: svakih 15 minuta pisanja i prije većeg brisanja. Čuvaju se 30 dana.",
+  "zv.versions.none": "Ova stranica još nema prethodnih inačica. Spremaju se dok pišeš.",
+  "zv.versions.restore": "Vrati ovu inačicu",
+  "zv.versions.restored": "Stranica je vraćena na inačicu ({cas}). Stanje prije vraćanja je među inačicama.",
+  "zv.versions.preview": "Pregled odabrane inačice",
+  "zv.err.zvezek_razlicica": "Stranica je u međuvremenu promijenjena na drugom uređaju. Pokušaj ponovno.",
+  "zv.err.zvezek_razlicica_ni": "Ove inačice više nema."
 }

@@ -683,6 +683,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         gumb("konec", "skip-forward", "zv.pageMenu.last", i === n - 1),
         gumb("podvoji", "copy", "zv.pageMenu.duplicate"),
         gumb("kopiraj", "notebook-pen", "zv.pageMenu.copyTo"),
+        gumb("razlicice", "rotate-ccw", "zv.pageMenu.versions"),
       ].join("")}</div>`,
       {
         t,
@@ -710,6 +711,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(kopija)}"]`)?.focus({ preventScroll: true });
       return;
     }
+    if (akcija === "razlicice") return razliciceStrani(st).finally(nazaj);
     if (akcija === "kopiraj") {
       const drugi = (await shramba.seznam()).zvezki.filter((z) => z.id !== zid);
       if (!drugi.length) return void (D.toast(t("zv.pageMenu.noOther")), nazaj());
@@ -740,6 +742,67 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const m = t("zv.pageMenu.moved", { i: strani.indexOf(st) + 1 });
     D.toast(m);
     nazaj();
+  }
+  // Zgodovina različic strani (funkcija 35): seznam prejšnjih stanj (strežnik jih shrani sproti), predogled izbrane in
+  // »Vrni to različico«. Trenutno stanje ostane med različicami (vrnitev se da preklicati z novo vrnitvijo).
+  const casRazlicice = (iso) => {
+    const d = new Date(iso);
+    const min = Math.round((Date.now() - d.getTime()) / 60_000);
+    try {
+      const rtf = new Intl.RelativeTimeFormat(locale() || "sl", { numeric: "auto" });
+      if (min < 60) return rtf.format(-Math.max(1, min), "minute");
+      if (min < 24 * 60) return rtf.format(-Math.round(min / 60), "hour");
+      return d.toLocaleString(locale() || "sl", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return d.toISOString().slice(0, 16).replace("T", " ");
+    }
+  };
+  async function razliciceStrani(st) {
+    const { razlicice } = await shramba.razlicice(zid, st.id);
+    if (strani.indexOf(st) < 0) return;
+    if (!razlicice.length) return void D.toast(t("zv.versions.none"));
+    const vsebine = new Map();
+    const v = await okence(
+      `<h2>${esc(t("zv.versions.title", { i: strani.indexOf(st) + 1 }))}</h2><p class="muted zv-razlicice-opis">${esc(t("zv.versions.about"))}</p><div class="zv-razlicice"><fieldset class="zv-rezultat-izbira zv-razlicice-seznam"><legend class="sr-only">${esc(t("zv.pageMenu.versions"))}</legend>${razlicice
+        .map((r, k) => `<label><input type="radio" name="v" value="${r.id}"${k ? "" : " checked"}><span><b>${esc(casRazlicice(r.cas))}</b></span></label>`)
+        .join("")}</fieldset><canvas class="zv-razlicica-predogled" role="img" aria-label="${esc(t("zv.versions.preview"))}"></canvas></div>`,
+      {
+        t,
+        esc,
+        potrdi: t("zv.versions.restore"),
+        razred: "zv-razlicice-okence",
+        ob: (d) => {
+          const cv = d.querySelector(".zv-razlicica-predogled");
+          const pokazi = async (rid) => {
+            cv.dataset.rid = rid;
+            cv.removeAttribute("data-nalozeno");
+            try {
+              if (!vsebine.has(rid)) vsebine.set(rid, shramba.razlicica(zid, st.id, rid).then((r) => r.vsebina));
+              const vs = await vsebine.get(rid);
+              if (cv.dataset.rid !== rid) return; // medtem izbrana druga
+              narisiSlicico(cv, { predloga: st.predloga, format: st.format, poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
+              cv.dataset.nalozeno = "1";
+            } catch (e) {
+              vsebine.delete(rid);
+              if (cv.dataset.rid === rid) D.toast(napakaBesedilo(e));
+            }
+          };
+          d.querySelectorAll("input[name=v]").forEach((x) => x.addEventListener("change", () => pokazi(x.value)));
+          const prvi = d.querySelector("input[name=v]:checked");
+          prvi?.focus();
+          if (prvi) pokazi(prvi.value);
+        },
+      },
+    );
+    if (!v?.v || strani.indexOf(st) < 0) return;
+    const izbrana = razlicice.find((r) => String(r.id) === v.v);
+    const { stran } = await shramba.obnoviRazlicico(zid, st, Number(v.v));
+    const i = strani.indexOf(st);
+    if (i < 0) return; // med čakanjem izbrisana
+    pogon.zamenjajStran(i, stranIzStreznika(stran));
+    izrisiSlicice();
+    steviloPotez();
+    D.toast(t("zv.versions.restored", { cas: izbrana ? casRazlicice(izbrana.cas) : "" }));
   }
   // dolg pritisk na sličico (iPhone in iPad ne sprožita contextmenu): 500 ms brez premika več kot 10 px
   let dolgPritisk = false, zadnjiSkok = -Infinity, pritisk = null;

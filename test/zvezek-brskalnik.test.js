@@ -2209,6 +2209,65 @@ test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sr
   });
 });
 
+test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje različice, predogled, vrni; trenutno stanje ostane med različicami", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Različice" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    // stran s 60 potezami, nato skoraj vse zbrisano: strežnik shrani različico pred večjim brisanjem
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    const pisi = (poteze, razlicica) => a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze, predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica } });
+    assert.equal((await pisi(Array.from({ length: 60 }, (_, k) => pz(60 + (k % 10) * 60, 100 + Math.floor(k / 10) * 80)), 1)).status, 200);
+    assert.equal((await pisi([pz(100, 100)], 2)).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "1");
+      // prvi dotik skoči na vrh strani, drugi (po 400 ms) odpre možnosti strani
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForTimeout(450);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="razlicice"]').click();
+      const okno = p.locator(".zv-razlicice-okence");
+      await okno.waitFor();
+      assert.equal(await okno.locator("input[name=v]").count(), 1);
+      assert.match(await okno.locator("label").first().textContent(), /min|zdaj/i);
+      // predogled izbrane različice (60 potez na sličici)
+      await p.waitForFunction(() => document.querySelector(".zv-razlicica-predogled")?.dataset.nalozeno === "1", null, { timeout: 10000 });
+      const crnilo = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-razlicica-predogled");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        // črnilo (temnejše od mreže papirja): vsota r + g + b pod 560
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] < 560) n++;
+        return n;
+      });
+      assert.ok(crnilo > 200, `modro črnilo na predogledu: ${crnilo}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/66-razlicice.png` });
+      await okno.locator('button[value="ok"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik").dataset.poteze === "60", null, { timeout: 10000 });
+      const sv = await streznik(p, a.sid, z.id);
+      assert.equal(sv.strani[0].vsebina.poteze.length, 60);
+      assert.equal(sv.strani[0].razlicica, 4);
+      // stanje pred vrnitvijo (ena poteza) je zdaj med različicami
+      const l = (await a.c(`${pot}/${z.id}/strani/${s.id}/razlicice`)).body.razlicice;
+      assert.deepEqual(l.map((v) => v.razlicica), [3, 2]);
+      // nadaljnje pisanje se shrani na vrnjeno stran (različica se ujema)
+      await poteza(p, crta([120, 900], [300, 920], 20, 3), { tip: "pen" });
+      const sv2 = await streznik(p, a.sid, z.id);
+      assert.equal(sv2.strani[0].vsebina.poteze.length, 61);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("možnosti strani (funkcija 9): premakni, podvoji, kopiraj v drug zvezek; dotik tekoče sličice ali dolg pritisk", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);

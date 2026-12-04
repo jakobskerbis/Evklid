@@ -474,5 +474,14 @@
   "zv.typeset.noTex": "I can't convert this. Fix it first.",
   "zv.typeset.done": "Handwriting converted to print. Undo brings it back.",
   "zv.search.src.tisk": "Converted",
-  "zv.typeset.changed": "The handwriting changed in the meantime. Select it again."
+  "zv.typeset.changed": "The handwriting changed in the meantime. Select it again.",
+  "zv.pageMenu.versions": "Earlier versions",
+  "zv.versions.title": "Earlier versions of page {i}",
+  "zv.versions.about": "Evklid keeps earlier states of the page as you go: every 15 minutes of writing and before a large deletion. They are kept for 30 days.",
+  "zv.versions.none": "This page has no earlier versions yet. They are saved as you write.",
+  "zv.versions.restore": "Restore this version",
+  "zv.versions.restored": "The page is back to the earlier version ({cas}). The state before restoring is among the versions.",
+  "zv.versions.preview": "Preview of the selected version",
+  "zv.err.zvezek_razlicica": "The page was changed on another device in the meantime. Try again.",
+  "zv.err.zvezek_razlicica_ni": "This version no longer exists."
 }
