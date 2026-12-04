@@ -44,7 +44,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -70,6 +70,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb("data-sestilo", SESTILO_IKONA, t("zv.compass"))}
         ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
         ${povecava ? gumb("data-povecava", icon("zoom-in"), t("zv.zoomWin")) : ""}
+        ${lekcija ? gumb("data-lekcija", icon("graduation-cap"), t("zv.lesson")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span><span class="zv-slog-radirka"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -122,6 +123,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     }
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
     el.querySelector("[data-povecava]")?.setAttribute("aria-pressed", String(!!povecava?.je()));
+    el.querySelector("[data-lekcija]")?.setAttribute("aria-pressed", String(!!lekcija?.je()));
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
@@ -232,6 +234,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       return;
     }
     else if (b.hasAttribute("data-povecava")) (povecava?.nastavi(!povecava.je()), zapriPrip(b));
+    else if (b.hasAttribute("data-lekcija")) (lekcija?.nastavi(!lekcija.je()), zapriPrip(b));
     else if (b.hasAttribute("data-epapir")) {
       epapir?.nastavi(!epapir.je());
       // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«

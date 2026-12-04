@@ -620,3 +620,38 @@ body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 
 .zv-povecava-gumbi .zv-gumb { width: 40px; height: 34px; min-height: 0; }
 body.zv-epapir .zv-povecava { box-shadow: none; border-top-color: #000; }
 body.zv-epapir .zv-povecava-platno { background: #fff; }
+
+/* Lekcija ob zvezku (funkcija 18): levo lekcija, desno zvezek; na ozkem zaslonu lekcija zgoraj. */
+.zv-lekcija { flex: 0 0 clamp(260px, 40%, 520px); min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--card, #fff); border-inline-end: 1.5px solid var(--border, #d6dbe3); }
+.zv-lk-glava { display: flex; gap: 6px; align-items: center; padding: 6px; border-bottom: 1px solid var(--border, #d6dbe3); }
+.zv-lk-iskanje { flex: 1; min-width: 0; margin: 0; }
+.zv-lk-iskanje input { width: 100%; box-sizing: border-box; min-height: 36px; padding: 6px 10px; font: inherit; font-size: 16px; border: 1px solid var(--border, #c9d0da); border-radius: 8px; background: var(--surface, #fff); color: inherit; }
+.zv-lk-zadetki { list-style: none; margin: 0; padding: 4px 6px; max-height: 45%; overflow-y: auto; border-bottom: 1px solid var(--border, #d6dbe3); scrollbar-width: none; }
+.zv-lk-zadetki::-webkit-scrollbar { display: none; }
+.zv-lk-zadetki[hidden] { display: none; }
+.zv-lk-zadetki button { display: block; width: 100%; text-align: start; padding: 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.zv-lk-zadetki button:hover, .zv-lk-zadetki button:focus-visible { background: var(--surface-2, #f1f4f8); }
+.zv-lk-zadetki span { display: block; font-size: 0.8rem; color: var(--muted, #64748b); }
+.zv-lk-vsebina { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 14px 24px; line-height: 1.5; overflow-wrap: anywhere; scrollbar-width: none; }
+.zv-lk-vsebina::-webkit-scrollbar { display: none; }
+.zv-lk-vsebina .katex-display { overflow-x: auto; overflow-y: hidden; }
+.zv-lk-vsebina img, .zv-lk-vsebina svg { max-width: 100%; height: auto; }
+.zv-lk-naslov { margin: 6px 0 2px; font-size: 1.2rem; }
+.zv-lk-pot { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted, #64748b); }
+.zv-lk-del h3 { margin: 16px 0 6px; font-size: 1rem; }
+.zv-lk-prazno { color: var(--muted, #64748b); padding: 8px 0; }
+/* gumb: v glavi; na ozkem telefonu (do 479 px) med pripomočki, da glava ostane v širini zaslona (brez pripomočkov,
+   samo branje, ostane v glavi) */
+.zv-prip [data-lekcija] { display: none; }
+@media (max-width: 479px) {
+  .zv-prip [data-lekcija] { display: inline-flex; }
+  .zv-urejevalnik:has(.zv-prip [data-lekcija]) .zv-glava [data-zv-lekcija] { display: none; }
+}
+@media (max-width: 699px) {
+  .zv-platno-ovoj.zv-z-lekcijo { flex-direction: column; }
+  .zv-lekcija { flex: 0 0 42%; border-inline-end: 0; border-bottom: 1.5px solid var(--border, #d6dbe3); }
+  .zv-z-lekcijo .zv-jezicki { display: none; }
+}
+body.zv-epapir .zv-lekcija, body.zv-epapir .zv-lk-glava, body.zv-epapir .zv-lk-zadetki { background: #fff; color: #000; border-color: #000; }
+body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-zadetki span { color: #000; }
+@media print { .zv-lekcija { display: none; } }

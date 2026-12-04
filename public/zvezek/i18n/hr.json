@@ -342,5 +342,13 @@
   "zv.zoomWin.next": "Okvir naprijed",
   "zv.zoomWin.line": "Novi red",
   "zv.zoomWin.close": "Zatvori prozor za povećanje",
-  "zv.zoomWin.pageEnd": "Stranica je puna. Dodaj novu stranicu ili dodirni mjesto na koje treba ići okvir."
+  "zv.zoomWin.pageEnd": "Stranica je puna. Dodaj novu stranicu ili dodirni mjesto na koje treba ići okvir.",
+  "zv.lesson": "Lekcija uz bilježnicu",
+  "zv.lesson.search": "Potraži lekciju",
+  "zv.lesson.close": "Zatvori lekciju",
+  "zv.lesson.loading": "Učitavam lekciju …",
+  "zv.lesson.fail": "Lekciju nije bilo moguće učitati. Pokušaj ponovno.",
+  "zv.lesson.none": "Ova lekcija još nema teksta.",
+  "zv.lesson.pick": "Gore potraži lekciju koju želiš čitati uz bilježnicu.",
+  "zv.lesson.noResults": "Nema rezultata."
 }

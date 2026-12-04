@@ -342,5 +342,13 @@
   "zv.zoomWin.next": "Keret előre",
   "zv.zoomWin.line": "Új sor",
   "zv.zoomWin.close": "Nagyítóablak bezárása",
-  "zv.zoomWin.pageEnd": "Az oldal megtelt. Adj hozzá új oldalt, vagy koppints oda, ahová a keret kerüljön."
+  "zv.zoomWin.pageEnd": "Az oldal megtelt. Adj hozzá új oldalt, vagy koppints oda, ahová a keret kerüljön.",
+  "zv.lesson": "Lecke a füzet mellett",
+  "zv.lesson.search": "Lecke keresése",
+  "zv.lesson.close": "Lecke bezárása",
+  "zv.lesson.loading": "Lecke betöltése …",
+  "zv.lesson.fail": "A leckét nem sikerült betölteni. Próbáld újra.",
+  "zv.lesson.none": "Ennek a leckének még nincs szövege.",
+  "zv.lesson.pick": "Fent keresd meg a leckét, amelyet a füzet mellett olvasnál.",
+  "zv.lesson.noResults": "Nincs találat."
 }
