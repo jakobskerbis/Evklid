@@ -855,14 +855,20 @@ body.zv-epapir .zv-bralnik-besedilo p[aria-current] { background: none; border-i
 
 /* Predstavitev (ideja 42): le stran čez cel zaslon na temni podlagi; laserski kazalec v plasti nad stranjo */
 .zv-urejevalnik.zv-predstavitev { position: fixed; inset: 0; z-index: 60; background: #15181d; }
-.zv-predstavitev :is(.zv-glava, .zv-orodja, .zv-trak, .zv-opomba, .zv-jezicki, .zv-zgodovina) { display: none !important; }
+.zv-predstavitev :is(.zv-glava, .zv-orodja, .zv-trak, .zv-opomba, .zv-jezicki, .zv-zgodovina, .zv-ravnilo, .zv-sestilo, .zv-kotomer) { display: none !important; }
 .zv-predstavitev .zv-platno-ovoj { position: absolute; inset: 0; }
 .zv-predstavitev .zv-drsniki { display: none; }
 .zv-predstavitev-plast { position: absolute; inset: 0; z-index: 5; }
 .zv-laser { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.zv-predstavitev-gumbi { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 999px; background: rgba(21, 24, 29, 0.72); color: #fff; opacity: 0.55; transition: opacity 0.2s; }
+.zv-predstavitev-gumbi { position: absolute; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 999px; background: rgba(21, 24, 29, 0.72); color: #fff; opacity: 0.55; transition: opacity 0.2s; }
 .zv-predstavitev-gumbi:is(:hover, :focus-within) { opacity: 1; }
 .zv-predstavitev-gumbi .zv-gumb { color: #fff; }
+.zv-predstavitev-gumbi .zv-gumb:hover { background: rgb(255 255 255 / 0.16); }
+/* e-papir: bel rob, poln trak gumbov (brez prosojnosti in prehodov) */
+body.zv-epapir .zv-urejevalnik.zv-predstavitev { background: #fff; }
+body.zv-epapir .zv-predstavitev-gumbi { background: #fff; color: #000; border: 2px solid #000; opacity: 1; transition: none; }
+body.zv-epapir .zv-predstavitev-gumbi .zv-gumb { color: #000; }
+body.zv-epapir .zv-predstavitev-gumbi .zv-gumb:hover { background: none; }
 .zv-predstavitev-gumbi .zv-gumb:disabled { opacity: 0.35; }
 .zv-predstavitev-stran { min-width: 3.5em; text-align: center; font: 600 14px var(--font); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .zv-predstavitev-gumbi { transition: none; } }

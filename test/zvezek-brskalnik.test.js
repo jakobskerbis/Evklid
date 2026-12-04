@@ -3075,6 +3075,13 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
           for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && d[i] > 200 && d[i + 1] < 120) n++;
           return n;
         });
+      await p.waitForFunction(() => {
+        const cv = document.querySelector(".zv-laser");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && d[i] > 200 && d[i + 1] < 120) n++;
+        return n > 100;
+      }, null, { timeout: 3000 });
       assert.ok((await rdecih()) > 100, "rdeča sled");
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/72-predstavitev.png` });
       await p.mouse.up();
@@ -3084,8 +3091,10 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
         for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return false;
         return true;
       }, null, { timeout: 3000 });
-      // naprej in nazaj
-      await p.keyboard.press("ArrowRight");
+      // naprej in nazaj; preslednica vedno naprej (tudi ko ima fokus gumb »nazaj«)
+      await p.keyboard.press(" ");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
+      await p.keyboard.press(" ");
       assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
       assert.equal(await p.locator('[data-pr="naprej"]').isDisabled(), true);
       await p.keyboard.press("PageUp");
@@ -3093,6 +3102,8 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
       // Esc konča; na strani se ni nič spremenilo, povečava je kot prej
       await p.keyboard.press("Escape");
       await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor({ state: "detached" });
+      // pogled se vrne po izhodu iz celega zaslona (asinhrono)
+      await p.waitForFunction((k) => document.querySelector(".zv-oder").dataset.kamera.split(",").filter((_, j) => j !== 1).join() === k, kameraPrej, { timeout: 3000 }).catch(() => {});
       assert.equal(await kamera(), kameraPrej);
       // glava in trak strani spet vidna (orodij na računalniku ni: zvezek je tam samo za gledanje)
       assert.equal(await p.locator(".zv-glava").isVisible(), true);

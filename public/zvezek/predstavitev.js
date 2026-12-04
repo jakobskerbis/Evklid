@@ -60,13 +60,16 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     g.clearRect(0, 0, cv.width, cv.height);
     g.lineCap = "round";
     g.lineJoin = "round";
-    g.shadowColor = LASER.barva;
-    g.shadowBlur = 12;
+    // e-papir: črna sled brez sija in brez postopnega bledenja (zaslon se ne osvežuje 60-krat na sekundo)
+    const ep = document.body.classList.contains("zv-epapir");
+    const barva = ep ? "#000" : LASER.barva;
+    g.shadowColor = barva;
+    g.shadowBlur = ep ? 0 : 12;
     for (let k = 1; k < vidne.length; k++) {
       const a = vidne[k - 1], b = vidne[k];
       if (b.cas - a.cas > 80 || b.poteza !== a.poteza) continue; // nova poteza: brez črte čez zaslon
-      g.globalAlpha = b.alfa;
-      g.strokeStyle = LASER.barva;
+      g.globalAlpha = ep ? 1 : b.alfa;
+      g.strokeStyle = barva;
       g.lineWidth = 6;
       g.beginPath();
       g.moveTo(a.x, a.y);
@@ -76,7 +79,7 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     const zadnja = vidne[vidne.length - 1];
     if (zadnja && kazem) {
       g.globalAlpha = 1;
-      g.fillStyle = LASER.barva;
+      g.fillStyle = barva;
       g.beginPath();
       g.arc(zadnja.x, zadnja.y, 7, 0, Math.PI * 2);
       g.fill();
@@ -123,14 +126,16 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   cv.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
   const tipke = (e) => {
     const k = e.key;
+    // okno nad predstavitvijo (zaklep profila, »Profil je odprt drugje«): tipke so njegove (geslo)
+    if (!plast.contains(e.target) && e.target?.closest?.('input, textarea, select, [contenteditable="true"], [role="dialog"], dialog')) return;
     if (k === "Escape") return e.preventDefault(), e.stopPropagation(), konec();
-    // Tab (fokus ostane v plasti) in bližnjice brskalnika (Alt+←, ⌘+R …) gredo naprej; Enter in preslednica na gumbu
-    // plasti ga pritisneta (✕ konča, ne obrne strani)
+    // Tab (fokus ostane v plasti) in bližnjice brskalnika (Alt+←, ⌘+R …) gredo naprej; Enter na gumbu plasti ga pritisne
+    // (✕ konča). Preslednica vedno naprej, ne glede na gumb s fokusom (kot v programih za predstavitve).
     if (k === "Tab" || e.altKey || e.ctrlKey || e.metaKey) {
       if (k !== "Tab") e.stopPropagation(); // ne do urejevalnika (Ctrl+Z, Ctrl+V …)
       return;
     }
-    if ((k === " " || k === "Enter") && e.target?.closest?.(".zv-predstavitev-plast button")) return e.stopPropagation();
+    if (k === "Enter" && e.target?.closest?.(".zv-predstavitev-plast button")) return e.stopPropagation();
     if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(k)) (i++, pokazi());
     else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(k)) (i--, pokazi());
     else if (k === "Home") ((i = 0), pokazi());
@@ -140,6 +145,9 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     e.stopPropagation();
   };
   document.addEventListener("keydown", tipke, true);
+  // preslednica sproži gumb ob spustu tipke: na gumbu plasti ga ne sme (že je obrnila stran)
+  const spust = (e) => e.key === " " && plast.contains(e.target) && (e.preventDefault(), e.stopPropagation());
+  document.addEventListener("keyup", spust, true);
   plast.querySelector('[data-pr="nazaj"]').addEventListener("click", () => (i--, pokazi()));
   plast.querySelector('[data-pr="naprej"]').addEventListener("click", () => (i++, pokazi()));
   plast.querySelector('[data-pr="konec"]').addEventListener("click", () => konec());
@@ -154,7 +162,11 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     else preoblikuj();
   };
   addEventListener("resize", preoblikuj);
+  // platno kazalca sledi svoji velikosti (iPhone ob obratu sproži resize prezgodaj)
+  const opazovalec = typeof ResizeObserver === "function" ? new ResizeObserver(() => !koncano && velikost()) : null;
+  opazovalec?.observe(cv);
   let celZaslon = false;
+  const odjavi = [];
   if (koren.requestFullscreen && !document.fullscreenElement) {
     koren
       .requestFullscreen({ navigationUI: "hide" })
@@ -166,6 +178,16 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
         preoblikuj();
       })
       .catch(() => {});
+  } else if (koren.webkitRequestFullscreen && !document.webkitFullscreenElement) {
+    // starejši Safari (iPad pred iPadOS 16.4): predpona, brez obljube
+    koren.webkitRequestFullscreen();
+    celZaslon = true;
+    const obIzhoduW = () => (document.webkitFullscreenElement ? preoblikuj() : konec());
+    document.addEventListener("webkitfullscreenchange", obIzhoduW);
+    odjavi.push(() => {
+      document.removeEventListener("webkitfullscreenchange", obIzhoduW);
+      if (document.webkitFullscreenElement) document.webkitExitFullscreen?.();
+    });
   }
   // velikost odra se spremeni (orodja skrita): prilagodi po izrisu
   const zacetniRaf = requestAnimationFrame(preoblikuj);
@@ -176,14 +198,22 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     koncano = true;
     cancelAnimationFrame(zacetniRaf);
     document.removeEventListener("keydown", tipke, true);
+    document.removeEventListener("keyup", spust, true);
     document.removeEventListener("fullscreenchange", obIzhodu);
     removeEventListener("resize", preoblikuj);
     cancelAnimationFrame(raf);
-    if (celZaslon && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    opazovalec?.disconnect();
+    for (const f of odjavi.splice(0)) f();
     plast.remove();
     koren.classList.remove("zv-predstavitev");
-    pogon.predstavi(null);
-    pogon.pojdiNaStran(i);
+    // pogled se vrne šele po izhodu iz celega zaslona (✕): na končni velikosti okna, ne na velikosti celega zaslona
+    const pogled = () => {
+      pogon.predstavi(null);
+      pogon.pojdiNaStran(i);
+    };
+    const izhod = celZaslon && document.fullscreenElement ? document.exitFullscreen?.() : null;
+    if (izhod?.then) izhod.then(pogled, pogled);
+    else pogled();
     sprostiFokus();
     obKoncu(i);
   }
