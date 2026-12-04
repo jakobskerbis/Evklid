@@ -535,7 +535,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       cs.save();
       cs.lineWidth = 1.2 / kam.s;
       cs.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.7)" : "rgba(15, 23, 42, 0.55)";
-      cs.fillStyle = jePapirTemen() ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.35)";
+      // radirka samo za označevalnik (funkcija 29): rumenkasto polnilo
+      cs.fillStyle = aktivna.ozn ? "rgba(250, 204, 21, 0.3)" : jePapirTemen() ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.35)";
       cs.beginPath();
       cs.arc(x, y, (aktivna.rZaslon ?? RADIRKA_PX[1]) / kam.s, 0, 2 * Math.PI);
       cs.fill();
@@ -779,7 +780,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     pocistiIzbor();
     aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], zbrisaniP: [], ravna: null, ob: false };
     // Radirka (funkcija 2): velikost (slikovne točke zaslona) in ali briše le del poteze; novi kosi te poteze radirke
-    if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
+    // funkcija 29: ozn = briše le poteze označevalnika (črnilo, trak in Evklidov zapis ostanejo)
+    if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, ozn: !!n.radirkaOzn, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : orodje === "trak" ? "trak" : "pero";
       aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, ...(o !== "trak" && n.sirina ? { w: n.sirina } : {}), ...(o === "pero" && n.vrsta ? { k: n.vrsta } : {}), pts: [] };
@@ -885,6 +887,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     let spremenjeno = false;
     for (let k = st.poteze.length - 1; k >= 0; k--) {
       const s = st.poteze[k];
+      if (a.ozn && s.o !== "oznacevalec") continue;
       if (a.del) {
         // le del poteze: poteza se zamenja s kosi zunaj radirke (na istem mestu v vrstnem redu)
         let kosi = razrezi(s, x, y, r);
@@ -908,7 +911,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     const zadnja = a.zadnjaRadirka;
     a.zadnjaRadirka = [x, y];
-    for (let k = (st.predmeti || []).length - 1; k >= 0; k--) {
+    for (let k = a.ozn ? -1 : (st.predmeti || []).length - 1; k >= 0; k--) {
       const p = st.predmeti[k];
       // naloga (ideja 12), naloga s fotografije (ideja 13) in vaja (funkcija 14) čez celo širino strani: radirka jih ne
       // zbriše (odstranijo se z brisanjem strani)

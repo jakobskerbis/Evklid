@@ -1570,6 +1570,65 @@ test("radirka (funkcija 2): briše le del poteze, tri velikosti, izbira ostane n
   });
 });
 
+test("radirka samo za označevalnik (funkcija 29): črnilo ostane, tudi z le delom poteze; izbira ostane na napravi", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Označevalnik" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    const vrste = async () => (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.map((q) => izZapisa(q));
+    try {
+      await vZvezek();
+      // črnilo in čezenj označevalnik
+      await poteza(p, crta([100, 300], [500, 300], 40), { id: 2 });
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      await poteza(p, crta([100, 302], [500, 302], 40), { id: 3 });
+      assert.equal(await poteze(p), 2);
+      await p.locator('[data-orodje="radirka"]').click();
+      const ozn = p.locator("[data-radirka-ozn]");
+      assert.equal(await ozn.getAttribute("aria-pressed"), "false", "privzeto radirka briše vse");
+      assert.equal(await ozn.getAttribute("aria-label"), "Briši le označevalnik (črnilo ostane)");
+      await ozn.click();
+      assert.equal(await ozn.getAttribute("aria-pressed"), "true");
+      // cele poteze: poteg čez obe zbriše le označevalnik
+      await poteza(p, crta([300, 270], [300, 330], 8), { id: 4 });
+      assert.equal(await poteze(p), 1);
+      let q = await vrste();
+      assert.deepEqual(q.map((s) => s.o), ["pero"], "črnilo ostane");
+      // razveljavi vrne označevalnik
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2);
+      // le del poteze: označevalnik v dveh kosih, črnilo celo
+      await p.locator("[data-radirka-del]").click();
+      await poteza(p, [[300, 250], [300, 350]], { id: 5 });
+      assert.equal(await poteze(p), 3);
+      q = await vrste();
+      assert.deepEqual(q.map((s) => s.o).sort(), ["oznacevalec", "oznacevalec", "pero"]);
+      const pero = q.find((s) => s.o === "pero").pts.map((t) => t[0]);
+      assert.ok(Math.min(...pero) < 120 && Math.max(...pero) > 480, "črnilo ni razrezano");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/60-radirka-oznacevalnik.png` });
+      // izbira ostane na napravi; izklopljena radirka spet briše črnilo
+      await p.reload();
+      await vZvezek();
+      await p.locator('[data-orodje="radirka"]').click();
+      assert.equal(await p.locator("[data-radirka-ozn]").getAttribute("aria-pressed"), "true");
+      await p.locator("[data-radirka-ozn]").click();
+      await p.locator("[data-radirka-del]").click();
+      await poteza(p, crta([450, 270], [450, 330], 8), { id: 6 });
+      q = await vrste();
+      assert.ok(!q.some((s) => s.o === "pero"), JSON.stringify(q.map((s) => s.o)));
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("trak (funkcija 3): skrije rešitev, dotik jo pokaže, shrani se, ob odprtju je spet zaprt, radirka ga zbriše", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);

@@ -332,6 +332,7 @@
   "zv.sel.full": "Ova stranica već ima najviše poteza. Zalijepi na novu stranicu.",
   "zv.eraser.opts": "Gumica",
   "zv.eraser.part": "Briši samo dio poteza",
+  "zv.eraser.hl": "Briši samo označivač (tinta ostaje)",
   "zv.eraser.size0": "Mala gumica",
   "zv.eraser.size1": "Srednja gumica",
   "zv.eraser.size2": "Velika gumica",

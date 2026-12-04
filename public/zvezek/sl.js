@@ -330,6 +330,7 @@ export default {
   "zv.sel.full": "Na tej strani je že največ potez. Prilepi na novo stran.",
   "zv.eraser.opts": "Radirka",
   "zv.eraser.part": "Briši le del poteze",
+  "zv.eraser.hl": "Briši le označevalnik (črnilo ostane)",
   "zv.eraser.size0": "Majhna radirka",
   "zv.eraser.size1": "Srednja radirka",
   "zv.eraser.size2": "Velika radirka",
