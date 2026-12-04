@@ -77,6 +77,7 @@ export default {
   "zv.ink.grafit": "Grafit",
   "zv.ink.rdeca": "Rdeče",
   "zv.addPage": "Nova stran",
+  "zv.quick.book": "Hitri zapiski",
   "zv.addPagePaper": "Nova stran z drugim papirjem",
   "zv.pageMenu": "Možnosti strani",
   "zv.pageMenu.title": "{i}. stran",

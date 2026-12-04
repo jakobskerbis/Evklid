@@ -220,10 +220,24 @@ function zvezekVprasaj({ text, image, oznaka, vrni }) {
     .catch(() => ({ media_type: "image/png", data: image.split(",")[1], url: image }))
     .then((img) => showImage(img));
 }
+// Hitri zapisek (funkcija 27): en dotik z Učne poti ali iz glave klepeta do prazne strani v zvezku »Hitri zapiski«
+// (zvezek.js hitriZapisek). Gumba vidi le, komur strežnik odpre Zvezek.
+let zvezekHitri = false;
+const syncZvezek = () => {
+  for (const id of ["me-zvezek", "path-hitri", "chat-hitri"]) $(`#${id}`).hidden = !zvezekOn();
+};
+function hitriZapisek() {
+  if (!zvezekOn()) return;
+  if (isFloating("chat")) closeWindow("chat", { keep: true });
+  zvezekHitri = true;
+  showView("zvezek");
+}
 const showZvezek = () => {
   if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
+  const hitri = zvezekHitri;
+  zvezekHitri = false;
   return zvezekMod.load().then(
-    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj,
+    (m) => (hitri && m.hitriZapisek(), m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj,
         // funkcija 11: kartice istega predmeta kot v pogledu Kartice; dotik sklopa ga odpre za ponavljanje
         kartice: () => (state.student?.id ? api(cardsUrl()) : Promise.resolve(null)),
         ponoviKartice: (sklop, oznaka) => {
@@ -232,7 +246,7 @@ const showZvezek = () => {
         },
         // funkcija 18: lekcija, odprta v Učbeniku, je prva ponujena ob zvezku
         odprtaLekcija: () => openLessonId(),
-      }),
+      })),
     () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
   );
 };
@@ -801,6 +815,7 @@ function showView(name) {
   }
   if (name === "games" && state.student && !gamesOn(state.student.settings)) name = "me"; // »Skrij igre«
   if (name === "zvezek" && !zvezekOn()) name = "me"; // Zvezek samo, ko ga strežnik odpre (server/zvezek.js)
+  syncZvezek();
   // »Moji zapiski« so del pogleda Kartice (nazaj po vaji iz testa, public/zapiski/vaja.js).
   const notes = name === "zapiski";
   if (notes) name = "cards";
@@ -1416,7 +1431,7 @@ function renderMe() {
   $("#me-streak").textContent = $("#xp-streak").textContent;
   $("#me-account").hidden = $("#account-tab").hidden;
   $("#me-feedback").hidden = $("#feedback-tab").hidden;
-  $("#me-zvezek").hidden = !zvezekOn();
+  syncZvezek();
   loadMeOverview();
 }
 // Pregled na strani Jaz (j, 4. 11. 2026: prazen spodnji del strani naj bo izkoriščen): koledar aktivnosti,
@@ -2250,6 +2265,9 @@ const openChatBug = (e, feature) => {
 };
 $("#chat-bug").addEventListener("click", (e) => openChatBug(e, false));
 $("#chat-idea").addEventListener("click", (e) => openChatBug(e, true));
+// Hitri zapisek (funkcija 27) z Učne poti in iz glave klepeta
+$("#path-hitri").addEventListener("click", hitriZapisek);
+$("#chat-hitri").addEventListener("click", hitriZapisek);
 
 $("#new-chat").addEventListener("click", () => {
   setSidebar(false);
