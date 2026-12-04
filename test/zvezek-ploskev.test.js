@@ -100,3 +100,32 @@ test("projekcija je desnosučna: x desno, y v globino (višje na zaslonu, dlje),
   const P = projekcija(0, 30);
   assert.ok(P(1, 0, 0).sx > P(-1, 0, 0).sx, "x desno");
 });
+
+test("pregled 39: x, y na strani (z = x + y je račun), koti po nastavitvi, ogromne vrednosti, pol, decimalna pika", async () => {
+  assert.equal(await ploskevIz("z = x + y", { x: 2, y: 3 }), null);
+  assert.equal((await izracunaj("z = x + y", { vars: { x: 2, y: 3 } })).rez, "= 5");
+  assert.equal(await ploskevIz("z = 5y", { y: 3 }), null);
+  // stopinje (privzeto): s kotno funkcijo x, y od −360° do 360°; radiani: od −3 do 3
+  const st = await ploskevIz("z = sin(x)*cos(y)");
+  assert.equal(st.rob, 360);
+  assert.ok(Math.abs(st.f(90, 0) - 1) < 1e-9);
+  const rad = await ploskevIz("z = sin(x)*cos(y)", {}, { rad: true });
+  assert.equal(rad.rob, 3);
+  assert.ok(Math.abs(rad.f(Math.PI / 2, 0) - 1) < 1e-9);
+  assert.equal((await izracunaj("z = sin(x)*cos(y)")).koti, true);
+  assert.equal((await ploskevIz("z = x*y")).rob, 3);
+  // ogromne vrednosti: ne ploska ploskev pri −1
+  const ogromno = vzorciPloskev((x, y) => 1e308 * x * y);
+  assert.ok(ogromno === null || Number.isFinite(ogromno.zmax - ogromno.zmin));
+  // pol (ob sosednjih točkah −∞ in +∞): brez navpične stene (ploskvice z vrednostmi pod in nad lestvico izpadejo)
+  const { g, klici } = lazenKontekst();
+  const blizu = (a, b) => Math.abs(a - b) < 1e-9;
+  narisiPloskev(g, 320, 240, { f: (x, y) => (blizu(y, 0) && blizu(x, 0) ? -1e6 : blizu(y, 0) && blizu(x, 0.1875) ? 1e6 : x + y) });
+  assert.ok(klici.fill < 32 * 32);
+  // decimalna pika v zapisu ostane pika
+  assert.equal((await izracunaj("z = 1.5x+y", { comma: false })).tex, "z = 1.5x+y");
+  // oznake v stopinjah
+  const s = lazenKontekst();
+  narisiPloskev(s.g, 320, 240, { f: (x, y) => Math.sin((x * Math.PI) / 180), rob: 360, stopinje: true, fmt: (v) => String(v).replace("-", "−") });
+  assert.ok(s.klici.besedila.includes("−360°") && s.klici.besedila.includes("360°"));
+});
