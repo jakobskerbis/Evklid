@@ -33,14 +33,18 @@ export const CORNELL_X = 240; // stolpec za vprašanja in ključne besede (≈ 3
 export const CORNELL_Y = 900; // povzetek spodaj (≈ 20 % višine)
 export const PLAN_X = [20, 150, 560, 680, 780]; // dan | snov in cilj | čas | opravljeno
 export const PLAN_Y = 90; // vrh tabele; glava 40, nato 7 dni po 130
+export const PLAN_KONEC = PLAN_Y + 40 + 7 * 130;
 export const LAB_RAZDELKI = [
   [90, "namen"],
   [210, "pripomocki"],
   [330, "postopek"],
-  [540, "meritve"],
+  [510, "meritve"], // meritve in graf na karu (Evklidov zapis tudi tu sede na črte po 30 točk, ne na karo)
   [810, "izracun"],
-  [990, "ugotovitve"],
+  [960, "ugotovitve"],
 ];
+// Papir nove strani za stranjo s papirjem p (gumb »+«, nova stran za nalogo, polna stran): Cornellovi zapiski se
+// nadaljujejo, za tedenskim planom in poročilom pride stran s črtami (ne nov obrazec z naslovom).
+export const naslednjiPapir = (p) => (p === "plan" || p === "lab" ? "crte" : p);
 // Napisi predlog v jeziku vmesnika: zvezek.js nastavi prevod (ključ → besedilo); brez njega ni napisov.
 let prevodNapisa = () => "";
 export const nastaviNapisePredlog = (f) => (prevodNapisa = typeof f === "function" ? f : () => "");
@@ -56,6 +60,9 @@ export function delePredloge(p, { W = 800, H = 1120 } = {}) {
     for (let y = Math.ceil(y0 / CRTE) * CRTE; y <= y1; y += CRTE) vrstice.push([x0, x1, y]);
   };
   if (p === "cornell") {
+    napis(ROB_X, 52, "cornell.tema", 13, 0, 56);
+    vrstice.push([80, 500, 56], [590, W - ROB_X, 56]);
+    napis(520, 52, "datum", 13, 0, 64);
     vrsticeMed(0, W, 4 * CRTE, CORNELL_Y - CRTE);
     vrsticeMed(0, W, CORNELL_Y + CRTE, H - 10);
     crte.push([0, 3 * CRTE, W, 3 * CRTE], [CORNELL_X, 3 * CRTE, CORNELL_X, CORNELL_Y], [0, CORNELL_Y, W, CORNELL_Y]);
@@ -80,9 +87,11 @@ export function delePredloge(p, { W = 800, H = 1120 } = {}) {
     napis(xa, konec + 26, "plan.opombe", 13, 1);
     vrstice.push([xa, xb, konec + 60]);
   } else if (p === "lab") {
-    napis(ROB_X, 48, "lab.naslov", 20, 1, 480);
-    napis(520, 78, "lab.datum", 13, 0, 64);
-    vrstice.push([590, W - ROB_X, 82]);
+    napis(ROB_X, 40, "lab.naslov", 20, 1, 480);
+    napis(520, 40, "lab.ime", 13, 0, 64);
+    napis(ROB_X, 76, "lab.vaja", 13, 0, 100);
+    napis(520, 76, "datum", 13, 0, 64);
+    vrstice.push([590, W - ROB_X, 44], [130, 500, 80], [590, W - ROB_X, 80]);
     LAB_RAZDELKI.forEach(([y0, k], j) => {
       const y1 = LAB_RAZDELKI[j + 1]?.[0] ?? H;
       crte.push([0, y0, W, y0]);

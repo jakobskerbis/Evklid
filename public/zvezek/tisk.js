@@ -55,7 +55,7 @@ function svgPredloge(p, modra) {
       const s = napisPredloge(n.k);
       if (!s) return "";
       // ocena širine (SVG brez merjenja): predolg napis se stisne v svoj stolpec
-      const stisni = s.length * n.v * 0.56 > n.w ? ` textLength="${n.w}" lengthAdjust="spacingAndGlyphs"` : "";
+      const stisni = s.length * n.v * 0.6 > n.w ? ` textLength="${n.w}" lengthAdjust="spacingAndGlyphs"` : "";
       return `<text x="${n.x}" y="${n.y}" font-size="${n.v}"${n.b ? ' font-weight="700"' : ""}${stisni}>${esc(s)}</text>`;
     })
     .join("");

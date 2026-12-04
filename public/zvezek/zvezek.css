@@ -81,12 +81,12 @@ body.zv-epapir .zv-ovitek { --zv-okvir-predloge: #000; }
 .zv-p-cornell {
   background-image: linear-gradient(90deg, transparent calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% + 0.5px), transparent calc(30% + 0.5px)),
     linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px), linear-gradient(var(--zv-karo) 1px, transparent 1px);
-  background-size: 100% 72%, 100% 100%, 100% 5px;
+  background-size: 100% 72%, 100% 1px, 100% 5px;
   background-position: 0 8%, 0 80%, 0 0;
   background-repeat: no-repeat, no-repeat, repeat;
 }
 .zv-p-plan {
-  background-image: linear-gradient(90deg, transparent calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% + 0.5px), transparent calc(28% + 0.5px)),
+  background-image: linear-gradient(90deg, transparent calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% + 0.5px), transparent calc(28% + 0.5px), transparent calc(72% - 0.5px), var(--zv-okvir-predloge) calc(72% - 0.5px), var(--zv-okvir-predloge) calc(72% + 0.5px), transparent calc(72% + 0.5px)),
     linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px);
   background-size: 100% 84%, 100% 7px;
   background-position: 0 100%, 0 8px;

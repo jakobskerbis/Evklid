@@ -457,7 +457,8 @@ test("matematični papirji (funkcija 8): vsi mrežni papirji se obnašajo kot ka
 });
 
 test("predloge strani (funkcija 25): Cornell, tedenski plan, laboratorijsko poročilo; vrstice na črtah, stolpci, napisi", async () => {
-  const { PAPIRJI, PREDLOGE_STRANI, vrstaPapirja, imaDelitev, delePredloge, CORNELL_X, CORNELL_Y, PLAN_X, CRTE, KARO, nastaviNapisePredlog, napisPredloge } = await import("../public/zvezek/oblike.js");
+  const { PAPIRJI, PREDLOGE_STRANI, vrstaPapirja, imaDelitev, delePredloge, naslednjiPapir, CORNELL_X, CORNELL_Y, PLAN_X, CRTE, KARO, nastaviNapisePredlog, napisPredloge } = await import("../public/zvezek/oblike.js");
+  const SL = (await import("../public/zvezek/sl.js")).default;
   const { stolpec, rezultatNaCrto } = await import("../public/zvezek/laso.js");
   assert.deepEqual(PREDLOGE_STRANI, ["cornell", "plan", "lab"]);
   assert.ok(PREDLOGE_STRANI.every((p) => PAPIRJI.includes(p)));
@@ -475,6 +476,9 @@ test("predloge strani (funkcija 25): Cornell, tedenski plan, laboratorijsko poro
     assert.ok(d.vrstice.every(([a, b, y]) => a >= 0 && b <= 800 && a < b && y > 0 && y < 1120), p);
     assert.ok(d.crte.every(([a, g, b, h]) => (a === b || g === h) && Math.min(a, b) >= 0 && Math.max(a, b) <= 800 && Math.max(g, h) <= 1120), p);
     assert.ok(d.napisi.every((n) => n.k && n.v >= 10 && n.w > 0 && n.x + n.w <= 800), p);
+    // vsak napis ima prevod (brez njega bi napis tiho izginil) in vsaka predloga ime v izbiri papirja
+    for (const n of d.napisi) assert.ok(`zv.tplL.${n.k}` in SL, `zv.tplL.${n.k}`);
+    assert.ok(`zv.tpl.${p}` in SL, p);
     // napis ne leži na vrstici (vrstica je za učenčevo pisanje)
     for (const n of d.napisi) assert.ok(!d.vrstice.some(([a, b, y]) => n.x < b && n.x + 20 > a && y > n.y - n.v && y < n.y + 2), `${p} ${n.k}`);
   }
@@ -486,13 +490,20 @@ test("predloge strani (funkcija 25): Cornell, tedenski plan, laboratorijsko poro
   const lab = delePredloge("lab");
   assert.equal(lab.mreze.length, 1);
   assert.ok(lab.mreze.every((m) => m.y0 % KARO === 0 && m.y1 % KARO === 0 && m.y1 > m.y0 + 100), "meritve na karu");
-  assert.deepEqual(["namen", "pripomocki", "postopek", "meritve", "izracun", "ugotovitve"].map((k) => lab.napisi.some((n) => n.k === `lab.${k}`)), [true, true, true, true, true, true]);
+  assert.deepEqual(["naslov", "ime", "vaja", "namen", "pripomocki", "postopek", "meritve", "izracun", "ugotovitve"].map((k) => lab.napisi.some((n) => n.k === `lab.${k}`)), Array(9).fill(true));
   assert.deepEqual(delePredloge("karo"), { vrstice: [], mreze: [], crte: [], napisi: [] });
   // stolpci: Cornell levo vprašanja, desno zapiski; plan po stolpcih tabele; poročilo en stolpec
-  assert.deepEqual(stolpec({ x0: 40, x1: 120 }, "cornell"), { x0: 20, x1: CORNELL_X });
-  assert.deepEqual(stolpec({ x0: 300, x1: 500 }, "cornell"), { x0: CORNELL_X, x1: 800 });
-  assert.deepEqual(stolpec({ x0: 200, x1: 300 }, "plan"), { x0: PLAN_X[1], x1: PLAN_X[2] });
-  assert.deepEqual(stolpec({ x0: 600, x1: 640 }, "plan"), { x0: PLAN_X[2], x1: PLAN_X[3] });
+  assert.deepEqual(stolpec({ x0: 40, x1: 120, y0: 300, y1: 330 }, "cornell"), { x0: 20, x1: CORNELL_X });
+  assert.deepEqual(stolpec({ x0: 300, x1: 500, y0: 300, y1: 330 }, "cornell"), { x0: CORNELL_X, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 200, x1: 300, y0: 300, y1: 320 }, "plan"), { x0: PLAN_X[1], x1: PLAN_X[2] });
+  assert.deepEqual(stolpec({ x0: 600, x1: 640, y0: 300, y1: 320 }, "plan"), { x0: PLAN_X[2], x1: 800 }, "čas in opravljeno skupaj");
+  assert.deepEqual(stolpec({ x0: 785, x1: 795, y0: 300, y1: 320 }, "plan"), { x0: PLAN_X[2], x1: 800 }, "desni rob k zadnjemu stolpcu");
+  assert.deepEqual(stolpec({ x0: 2, x1: 10, y0: 300, y1: 320 }, "plan"), { x0: 0, x1: PLAN_X[1] });
+  assert.deepEqual(stolpec({ x0: 300, x1: 500, y0: 1070, y1: 1100 }, "plan"), { x0: 0, x1: 800 }, "opombe čez vso širino");
+  assert.deepEqual(stolpec({ x0: 40, x1: 120, y0: 960, y1: 990 }, "cornell"), { x0: 0, x1: 800 }, "povzetek čez vso širino");
+  assert.deepEqual(stolpec({ x0: 40, x1: 120, y0: 30, y1: 60 }, "cornell"), { x0: 0, x1: 800 }, "glava čez vso širino");
+  // nova stran: Cornell se nadaljuje, za planom in poročilom stran s črtami (ne nov obrazec)
+  assert.deepEqual(["cornell", "plan", "lab", "karo", "mm"].map(naslednjiPapir), ["cornell", "crte", "crte", "karo", "mm"]);
   assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "lab"), { x0: 0, x1: 800 });
   // napisi: brez prevoda prazni, s prevodom v jeziku vmesnika
   assert.equal(napisPredloge("cornell.povzetek"), "");

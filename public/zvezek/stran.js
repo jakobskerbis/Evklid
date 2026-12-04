@@ -246,6 +246,7 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
 // Predloga strani (funkcija 25, oblike.js delePredloge): karo, vrstice, okvir in napisi v jeziku vmesnika.
 function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza }) {
   const d = delePredloge(predloga);
+  c.save();
   for (const m of d.mreze) {
     if (KARO / lw < 3) break;
     const a = Math.max(x0, m.x0), b = Math.min(x1, m.x1), g = Math.max(y0, m.y0), h = Math.min(y1, m.y1);
@@ -279,6 +280,7 @@ function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza 
     c.font = `${n.b ? "700 " : ""}${n.v}px system-ui, sans-serif`;
     c.fillText(besedilo, n.x, n.y, n.w); // predolg napis se stisne v svoj stolpec
   }
+  c.restore();
 }
 // Koordinatni sistem (papir koord): osi skozi IZHODISCE s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
 function risiOsi(c, lw) {
