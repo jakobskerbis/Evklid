@@ -2451,22 +2451,23 @@ test("vrste peresa (funkcija 20): kemični, nalivno, svinčnik v paleti; vrsta g
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
       // val s pritiskom od rahlega do močnega (pisalo), v vrsti y
-      const val = (y, id) =>
+      // stalen pritisk 0,5: vse vrste enako debele (razlika v temnosti je le zrno in prosojnost svinčnika)
+      const val = (y, id, stalen = false) =>
         p.evaluate(
-          async ({ y, id }) => {
+          async ({ y, id, stalen }) => {
             const oder = document.querySelector(".zv-oder"), r = oder.getBoundingClientRect();
             const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
             const ev = (type, x, yy, pr) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "pen", isPrimary: true, pressure: pr, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1, clientX: r.left + (x - kx) * ks, clientY: r.top + (yy - ky) * ks }));
             const n = 60;
-            ev("pointerdown", 80, y, 0.05);
+            ev("pointerdown", 80, y, stalen ? 0.5 : 0.05);
             for (let i = 1; i <= n; i++) {
               const x = 80 + (i / n) * 420;
-              ev("pointermove", x, y + 18 * Math.sin(i / 4), 0.05 + 0.95 * Math.sin((Math.PI * i) / n));
+              ev("pointermove", x, y + 18 * Math.sin(i / 4), stalen ? 0.5 : 0.05 + 0.95 * Math.sin((Math.PI * i) / n));
               await new Promise((ok) => setTimeout(ok, 4));
             }
             ev("pointerup", 500, y, 0);
           },
-          { y, id },
+          { y, id, stalen },
         );
       const strani = async (n) => {
         for (let k = 0; k < 100; k++) {
@@ -2488,14 +2489,14 @@ test("vrste peresa (funkcija 20): kemični, nalivno, svinčnik v paleti; vrsta g
       assert.equal(await p.locator(".zv-paleta-okence [data-p-vrsta]").count(), 3);
       assert.equal(await p.locator('.zv-paleta-okence [data-p-vrsta="0"]').getAttribute("aria-pressed"), "true");
       await p.locator(".zv-paleta-okence button[type=submit]").click();
-      await val(160, 31);
+      await val(160, 31, true);
       await izberi(1);
       if (process.env.ZVEZEK_POSNETKI) await p.locator(".zv-paleta-okence").screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/43-peresa-paleta.png` });
       await p.locator(".zv-paleta-okence button[type=submit]").click();
       await val(300, 32);
       await izberi(2);
       await p.locator(".zv-paleta-okence button[type=submit]").click();
-      await val(440, 33);
+      await val(440, 33, true);
       const pz = await strani(3);
       assert.deepEqual(pz.map((s) => s.k), [undefined, 1, 2]);
       // nalivno: debelina sledi pritisku (od tanke do debele)

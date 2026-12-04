@@ -16,7 +16,14 @@ test("peresa: debelina po pritisku; pri pritisku 0,5 (prst) vse vrste enako debe
   const razpon = (s) => polmer(s, 1) / polmer(s, 0);
   // nalivno se na pritisk odzove najmočneje, svinčnik najmanj (večje je bolj občutljivo)
   assert.ok(razpon(nal) > razpon(kem) && razpon(kem) > razpon(svi), `${razpon(nal)} ${razpon(kem)} ${razpon(svi)}`);
-  assert.ok(Math.abs(razpon(nal) - 1.7 / 0.3) < 1e-9);
+  assert.ok(Math.abs(razpon(nal) - 1.7 / 0.35) < 1e-9);
+  // kemični točno kot pred funkcijo 20 (obstoječi zapisi se ne spremenijo)
+  assert.ok(Math.abs(polmer(kem, 0) - 1.1 * 0.55) < 1e-9 && Math.abs(polmer(kem, 1) - 1.1 * 1.45) < 1e-9);
+  // nalivno pri običajnem pritisku pisala (0,2–0,35) ni las: vsaj 0,7 × izbrane debeline; nikoli pod 0,15 polmera
+  assert.ok(polmer(nal, 0.2) / 1.1 >= 0.7, `${polmer(nal, 0.2) / 1.1}`);
+  assert.ok(polmer({ ...nal, w: 1 }, 0) >= 0.15);
+  // nalivno narašča s pritiskom
+  for (let q = 0; q < 1; q += 0.05) assert.ok(polmer(nal, q + 0.05) >= polmer(nal, q));
   // ravna črta in označevalec ostaneta enakomerna
   assert.equal(polmer({ ...nal, r: 1 }, 0), polmer({ ...nal, r: 1 }, 1));
   assert.equal(cistaVrsta("oznacevalec", 1), 0);
@@ -42,6 +49,6 @@ test("peresa: vrsta v zapisu in nazaj; kemični brez k; strežnik sprejme 1 in 2
 
 test("peresa: tisk nariše svinčnik svetleje, drugi dve polno", () => {
   const svg = (k) => svgStrani({ predloga: "prazno", poteze: [{ o: "pero", b: "modra", d: 0, ...(k ? { k } : {}), pts }] });
-  assert.match(svg(2), /<path d="M[^"]+" fill="#[0-9A-Fa-f]{6}" opacity="0\.75"\/>/);
-  assert.ok(!svg(1).includes('opacity="0.75"') && !svg(0).includes('opacity="0.75"'));
+  assert.match(svg(2), /<path d="M[^"]+" fill="#[0-9A-Fa-f]{6}" opacity="0\.65"\/>/);
+  assert.ok(!svg(1).includes("opacity=") && !svg(0).includes("opacity="));
 });

@@ -139,7 +139,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
       platno.setPointerCapture(e.pointerId); // poteza ostane v oknu tudi, ko prst zdrsne čez rob
     } catch {}
     const n = nastavitve();
-    poteza = { o: "pero", b: n.barva, d: n.orodje === "pero" ? n.debelina : 0, ...(n.orodje === "pero" && n.sirina ? { w: n.sirina } : {}), ...(n.vrsta ? { k: n.vrsta } : {}), pts: [], _id: e.pointerId, _tip: e.pointerType };
+    poteza = { o: "pero", b: n.barva, d: n.orodje === "pero" ? n.debelina : 0, ...(n.orodje === "pero" && n.sirina ? { w: n.sirina } : {}), ...(n.orodje === "pero" && n.vrsta ? { k: n.vrsta } : {}), pts: [], _id: e.pointerId, _tip: e.pointerType };
     dodaj(e);
   });
   function dodaj(e) {

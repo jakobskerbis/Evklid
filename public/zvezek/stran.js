@@ -111,12 +111,22 @@ function zrnoSvincnika(c, hex) {
     }
     g.putImageData(img, 0, 0);
     vzorec = c.createPattern(k, "repeat") || hex;
-    if (vzorec !== hex && typeof DOMMatrix === "function") vzorec.setTransform?.(new DOMMatrix().scale(0.5));
   }
   m.set(hex, vzorec);
   return vzorec;
 }
-const crnilo = (c, s) => (s.k === 2 ? zrnoSvincnika(c, barvaCrnila(s.b)) : barvaCrnila(s.b));
+// zrno ostane pri vsaki povečavi (platno, sličica, gosta zaslonska mreža) okoli 1,5 slikovne točke naprave
+function zrnoVMerilu(c, vzorec) {
+  if (typeof vzorec === "string" || typeof vzorec.setTransform !== "function" || typeof DOMMatrix !== "function" || typeof c.getTransform !== "function") return vzorec;
+  try {
+    const m = c.getTransform(), a = Math.hypot(m.a, m.b) || 1;
+    vzorec.setTransform(new DOMMatrix().scale(1.5 / a));
+  } catch {}
+  return vzorec;
+}
+// e-papir: svinčnik brez zrna in prosojnosti (sivinski zaslon bi zrno pokazal kot pegice)
+const svincnik = (s) => s.k === 2 && !epapir;
+const crnilo = (c, s) => (svincnik(s) ? zrnoVMerilu(c, zrnoSvincnika(c, barvaCrnila(s.b))) : barvaCrnila(s.b));
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "trak") {
@@ -160,8 +170,8 @@ export function risiPotezo(c, s) {
     c.restore();
   } else if (s.r) {
     const a = c.globalAlpha;
-    if (s.k === 2) c.globalAlpha = a * SVINCNIK_ALFA;
     c.strokeStyle = crnilo(c, s);
+    if (svincnik(s)) c.globalAlpha = a * SVINCNIK_ALFA;
     c.lineWidth = polmer(s) * 2;
     c.lineCap = "round";
     c.lineJoin = "round";
@@ -169,8 +179,8 @@ export function risiPotezo(c, s) {
     c.globalAlpha = a;
   } else {
     const a = c.globalAlpha;
-    if (s.k === 2) c.globalAlpha = a * SVINCNIK_ALFA;
     c.fillStyle = crnilo(c, s);
+    if (svincnik(s)) c.globalAlpha = a * SVINCNIK_ALFA;
     c.fill(p);
     c.globalAlpha = a;
   }
