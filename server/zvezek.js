@@ -78,7 +78,7 @@ const PREDLOGE_STRANI = ["cornell", "plan", "lab"]; // public/zvezek/oblike.js P
 export const KOS_DNI = 30;
 // Zgodovina različic strani (funkcija 35): ob zapisu se prejšnja vsebina shrani kot različica, če je zadnja starejša od
 // minut ali če zapis odstrani večino strani (napačno brisanje, sinhronizacija). Hramba kot koš (KOS_DNI).
-export const RAZLICICE = Object.freeze({ naStran: 20, minut: 15, dni: KOS_DNI, delez: 1 / 3, velikBrisB: 2000 });
+export const RAZLICICE = Object.freeze({ naStran: 20, minut: 15, brisMinut: 2, dni: KOS_DNI, delez: 1 / 3, velikBrisB: 2000 });
 export const REZULTAT = ["vstavi", "predlagaj", "izklop"];
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
 // predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
@@ -517,24 +517,46 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   // natančnost). Brisanje drugih strani prepisa ne zavrže.
   const brisanja = new Map(); // student_id → Map(stran_id → število brisanj)
   const stBrisanj = (s, sid) => brisanja.get(s)?.get(sid) || 0;
-  // Različica strani (funkcija 35): st = vrstica strani pred zapisom (šifrirana vsebina se kopira, ne odpre). nujno: ne
-  // glede na čas zadnje (večji izbris, vrnitev). Prazna stran se ne shrani. Nato meje: na stran, starost, prostor učenca.
-  const shraniRazlicico = (st, { nujno = false } = {}) => {
+  // Različica strani (funkcija 35): st = vrstica strani pred zapisom (šifrirana vsebina se kopira, ne odpre). Shrani se,
+  // ko je zadnja starejša od RAZLICICE.minut; brisanje (nova vsebina manjša) shrani stanje pred njim, če je stran od zadnje
+  // različice zrasla: večji izbris takoj, manjši po RAZLICICE.brisMinut (tako tudi brisanje v več majhnih zapisih ohrani
+  // najpolnejše stanje, ponavljanje izbriši–razveljavi pa ne izrine zgodovine). nujno: vedno (vrnitev). Prazna stran ne.
+  const zadnjaRazlicica = (sid) => db.prepare("SELECT razlicica, velikost, (julianday('now') - julianday(created_at)) * 1440 AS min FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(sid);
+  const shraniRazlicico = (st, { nova = null, nujno = false } = {}) => {
     if (!st.velikost || st.velikost <= PRAZNA.length) return;
-    const zadnja = db.prepare("SELECT razlicica, created_at > datetime('now', ?) AS sveza FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(`-${RAZLICICE.minut} minutes`, st.id);
-    if (zadnja && (zadnja.razlicica === st.razlicica || (zadnja.sveza && !nujno))) return;
+    const z = zadnjaRazlicica(st.id);
+    if (z && z.razlicica === st.razlicica) return;
+    if (z && !nujno && z.min < RAZLICICE.minut) {
+      const brise = nova != null && nova < st.velikost && z.velikost < st.velikost;
+      const velik = brise && st.velikost >= RAZLICICE.velikBrisB && nova < st.velikost / 2;
+      if (!velik && !(brise && z.min >= RAZLICICE.brisMinut)) return;
+    }
     db.prepare("INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost) VALUES (?, ?, ?, ?, ?)").run(st.id, st.student_id, st.razlicica, st.vsebina, st.velikost);
-    db.prepare("DELETE FROM zvezek_razlicice WHERE stran_id = ? AND id NOT IN (SELECT id FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT ?)").run(st.id, st.id, RAZLICICE.naStran);
+    redciRazlicice(st.id);
     omejiRazlicice(st.student_id);
+  };
+  // Nad RAZLICICE.naStran na stran se ne izbriše najstarejša, ampak ena iz najgostejšega dela zgodovine: iz para
+  // najbližjih različic novejša (najnovejša ostane), tako da gosto shranjevanje ne izrine včerajšnjih različic.
+  const redciRazlicice = (sid) => {
+    const v = db.prepare("SELECT id, julianday(created_at) AS t FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id").all(sid);
+    const brisi = db.prepare("DELETE FROM zvezek_razlicice WHERE id = ?");
+    while (v.length > RAZLICICE.naStran) {
+      let k = 0;
+      for (let j = 1; j < v.length - 1; j++) if (v[j + 1].t - v[j].t < v[k + 1].t - v[k].t) k = j;
+      const x = k + 1 === v.length - 1 ? k : k + 1; // najnovejša ostane
+      brisi.run(v[x].id);
+      v.splice(x, 1);
+    }
   };
   // prostor različic učenca: najstarejše gredo, dokler niso pod deležem prostora zvezkov
   const omejiRazlicice = (sid) => {
     const meja = Math.floor(meje().skupajB * RAZLICICE.delez);
     let { b } = db.prepare("SELECT COALESCE(SUM(velikost), 0) AS b FROM zvezek_razlicice WHERE student_id = ?").get(sid);
     if (b <= meja) return;
+    const brisi = db.prepare("DELETE FROM zvezek_razlicice WHERE id = ?");
     for (const r of db.prepare("SELECT id, velikost FROM zvezek_razlicice WHERE student_id = ? ORDER BY id").all(sid)) {
       if (b <= meja) break;
-      db.prepare("DELETE FROM zvezek_razlicice WHERE id = ?").run(r.id);
+      brisi.run(r.id);
       b -= r.velikost;
     }
   };
@@ -952,9 +974,9 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     // Pogoj na različico tudi v zapisu: dva hkratna zapisa ne prepišeta drug drugega.
     const n = db.prepare("UPDATE zvezek_strani SET vsebina = ?, velikost = ?, razlicica = ?, updated_at = datetime('now') WHERE id = ? AND razlicica = ?").run(seal(c.json), c.json.length, razlicica, o.st.id, o.st.razlicica).changes;
     if (!n) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: db.prepare("SELECT razlicica FROM zvezek_strani WHERE id = ?").get(o.st.id).razlicica });
-    // prejšnja vsebina kot različica (funkcija 35); zapis, ki odstrani več kot pol strani, vedno
+    // prejšnja vsebina kot različica (funkcija 35)
     try {
-      shraniRazlicico(o.st, { nujno: o.st.velikost >= RAZLICICE.velikBrisB && c.json.length < o.st.velikost / 2 });
+      shraniRazlicico(o.st, { nova: c.json.length });
     } catch (e) {
       console.error("[evklid] različica strani:", e?.message || e);
     }
@@ -967,8 +989,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   r.get("/:zid/strani/:sid/razlicice", (req, res) => {
     const o = svojaStran(req, res);
     if (!o) return;
-    const vrstice = db.prepare(`SELECT id, razlicica, velikost, created_at FROM zvezek_razlicice WHERE stran_id = ? AND student_id = ? AND created_at > datetime('now', '-${RAZLICICE.dni} days') ORDER BY id DESC`).all(o.st.id, o.s.id);
-    res.json({ razlicice: vrstice.map((v) => ({ id: v.id, razlicica: v.razlicica, velikost: v.velikost, cas: `${v.created_at.replace(" ", "T")}Z` })) });
+    const vrstice = db.prepare(`SELECT id, razlicica, velikost, created_at FROM zvezek_razlicice WHERE stran_id = ? AND student_id = ? AND created_at > datetime('now', '-${RAZLICICE.dni} days') ORDER BY created_at DESC, id DESC`).all(o.st.id, o.s.id);
+    res.json({ razlicice: vrstice.map((v) => ({ id: v.id, razlicica: v.razlicica, velikost: v.velikost, cas: `${v.created_at.replace(" ", "T")}Z` })), minut: RAZLICICE.minut, dni: RAZLICICE.dni });
   });
   const svojaRazlicica = (req, res) => {
     const o = svojaStran(req, res);

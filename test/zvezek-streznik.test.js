@@ -1114,3 +1114,63 @@ test("zgodovina različic strani (funkcija 35): sproti na 15 minut in pred večj
     else process.env.EVKLID_DATA_KEY = prej;
   }
 });
+
+test("zgodovina različic (funkcija 35): brisanje v več majhnih zapisih ohrani najpolnejše stanje, izbriši–razveljavi in gosto shranjevanje ne izrineta stare zgodovine", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup, store }) => {
+    const db = store.db;
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Brisanje" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const sp = `${pot}/${z.id}/strani/${s.id}`;
+    let r = 1;
+    const pisi = async (n) => {
+      const poteze = Array.from({ length: n }, (_, k) => poteza(10 + k, 40 + k));
+      const o = await a.c(sp, { method: "PUT", body: { vsebina: { ...stran(poteze), pr: 1, pj: 1, pf: 1 }, razlicica: r } });
+      assert.equal(o.status, 200, JSON.stringify(o.body));
+      r = o.body.razlicica;
+    };
+    const dolzine = async () => {
+      const l = (await a.c(`${sp}/razlicice`)).body.razlicice;
+      const out = [];
+      for (const v of l) out.push((await a.c(`${sp}/razlicice/${v.id}`)).body.vsebina.poteze.length);
+      return out;
+    };
+    const postaraj = (min) => db.prepare(`UPDATE zvezek_razlicice SET created_at = datetime(created_at, '-${min} minutes')`).run();
+    await pisi(2);
+    await pisi(4); // različica s 2 potezama
+    assert.deepEqual(await dolzine(), [2]);
+    await pisi(40); // stran zraste (v 15 minutah brez različice)
+    await pisi(36); // majhen izbris takoj za različico: ne
+    assert.deepEqual(await dolzine(), [2]);
+    postaraj(3);
+    await pisi(30); // majhen izbris po 2 minutah: stanje pred njim (36)
+    assert.deepEqual(await dolzine(), [36, 2]);
+    postaraj(3);
+    await pisi(24); // brisanje naprej: zadnja različica je polnejša, ne
+    await pisi(18);
+    assert.deepEqual(await dolzine(), [36, 2]);
+    // večji izbris in razveljavitev, večkrat zapored: ena različica (polna stran), ne dvajset
+    postaraj(20);
+    await pisi(60);
+    for (let k = 0; k < 6; k++) {
+      await pisi(1);
+      await pisi(60);
+    }
+    const l = await dolzine();
+    assert.equal(l.filter((n) => n === 60).length, 1, JSON.stringify(l));
+    // nad 20 se redči najgostejši del: včerajšnja (najstarejša) različica ostane
+    postaraj(24 * 60);
+    const najstarejsa = db.prepare("SELECT id FROM zvezek_razlicice ORDER BY id LIMIT 1").get().id;
+    for (let k = 0; k < 30; k++) {
+      postaraj(16);
+      await pisi(k % 2 ? 5 : 6);
+    }
+    const ids = db.prepare("SELECT id FROM zvezek_razlicice ORDER BY id").all().map((x) => x.id);
+    assert.equal(ids.length, 20);
+    assert.equal(ids[0], najstarejsa);
+    // seznam pove pravila za besedilo v oknu
+    const sez = (await a.c(`${sp}/razlicice`)).body;
+    assert.deepEqual([sez.minut, sez.dni], [15, 30]);
+  });
+});

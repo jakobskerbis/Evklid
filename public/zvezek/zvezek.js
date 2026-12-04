@@ -697,7 +697,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         },
       },
     );
-    const nazaj = () => slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(st)}"]`)?.focus({ preventScroll: true });
+    const nazaj = (s = st) => slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(s)}"]`)?.focus({ preventScroll: true });
     if (!akcija) return nazaj();
     if (akcija === "podvoji") {
       const { stran } = await shramba.kopirajStran(zid, st.id);
@@ -711,7 +711,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(kopija)}"]`)?.focus({ preventScroll: true });
       return;
     }
-    if (akcija === "razlicice") return razliciceStrani(st).finally(nazaj);
+    if (akcija === "razlicice") return razliciceStrani(st).then((nova) => nazaj(nova || st), (e) => (nazaj(), Promise.reject(e)));
     if (akcija === "kopiraj") {
       const drugi = (await shramba.seznam()).zvezki.filter((z) => z.id !== zid);
       if (!drugi.length) return void (D.toast(t("zv.pageMenu.noOther")), nazaj());
@@ -745,27 +745,40 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   }
   // Zgodovina različic strani (funkcija 35): seznam prejšnjih stanj (strežnik jih shrani sproti), predogled izbrane in
   // »Vrni to različico«. Trenutno stanje ostane med različicami (vrnitev se da preklicati z novo vrnitvijo).
-  const casRazlicice = (iso) => {
+  // Čas različice: do ene ure »pred N minutami« z uro, nato »danes 14:05«, »včeraj 9:30«, starejše datum in ura. Enaki
+  // napisi (različici v isti minuti) dobijo še sekunde.
+  const casRazlicice = (iso, { sekunde = false } = {}) => {
     const d = new Date(iso);
-    const min = Math.round((Date.now() - d.getTime()) / 60_000);
+    const loc = locale() || "sl";
     try {
-      const rtf = new Intl.RelativeTimeFormat(locale() || "sl", { numeric: "auto" });
-      if (min < 60) return rtf.format(-Math.max(1, min), "minute");
-      if (min < 24 * 60) return rtf.format(-Math.round(min / 60), "hour");
-      return d.toLocaleString(locale() || "sl", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+      const ura = d.toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit", ...(sekunde ? { second: "2-digit" } : {}) });
+      const min = Math.round((Date.now() - d.getTime()) / 60_000);
+      const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
+      if (min < 60) return `${rtf.format(-Math.max(1, min), "minute")} (${ura})`;
+      const danes = new Date();
+      danes.setHours(0, 0, 0, 0);
+      const dni = Math.ceil((danes - d) / 86_400_000); // 0 = danes, 1 = včeraj
+      if (dni <= 1) return `${rtf.format(-dni, "day")} ${ura}`;
+      return `${d.toLocaleDateString(loc, { day: "numeric", month: "numeric" })} ${ura}`;
     } catch {
-      return d.toISOString().slice(0, 16).replace("T", " ");
+      return d.toISOString().slice(0, sekunde ? 19 : 16).replace("T", " ");
     }
   };
+  const napisiRazlicic = (razlicice) => {
+    const n = razlicice.map((r) => casRazlicice(r.cas));
+    return n.map((x, k) => (n.indexOf(x) !== n.lastIndexOf(x) ? casRazlicice(razlicice[k].cas, { sekunde: true }) : x));
+  };
+  // Vrne novo (vrnjeno) stran ali nič.
   async function razliciceStrani(st) {
-    const { razlicice } = await shramba.razlicice(zid, st.id);
+    const { razlicice, minut = 15, dni = 30 } = await shramba.razlicice(zid, st.id);
     if (strani.indexOf(st) < 0) return;
     if (!razlicice.length) return void D.toast(t("zv.versions.none"));
     const vsebine = new Map();
+    const napisi = napisiRazlicic(razlicice);
     const v = await okence(
-      `<h2>${esc(t("zv.versions.title", { i: strani.indexOf(st) + 1 }))}</h2><p class="muted zv-razlicice-opis">${esc(t("zv.versions.about"))}</p><div class="zv-razlicice"><fieldset class="zv-rezultat-izbira zv-razlicice-seznam"><legend class="sr-only">${esc(t("zv.pageMenu.versions"))}</legend>${razlicice
-        .map((r, k) => `<label><input type="radio" name="v" value="${r.id}"${k ? "" : " checked"}><span><b>${esc(casRazlicice(r.cas))}</b></span></label>`)
-        .join("")}</fieldset><canvas class="zv-razlicica-predogled" role="img" aria-label="${esc(t("zv.versions.preview"))}"></canvas></div>`,
+      `<h2>${esc(t("zv.versions.title", { i: strani.indexOf(st) + 1 }))}</h2><p class="muted zv-razlicice-opis">${esc(t("zv.versions.about", { min: minut, dni }))}</p><div class="zv-razlicice"><fieldset class="zv-rezultat-izbira zv-razlicice-seznam"><legend class="sr-only">${esc(t("zv.pageMenu.versions"))}</legend>${razlicice
+        .map((r, k) => `<label><input type="radio" name="v" value="${r.id}"${k ? "" : " checked"}><span><b>${esc(napisi[k])}</b></span></label>`)
+        .join("")}</fieldset><div class="zv-razlicica-ogled"><canvas class="zv-razlicica-predogled" role="img" aria-label="${esc(t("zv.versions.preview"))}"></canvas><p class="muted zv-razlicica-predmeti" hidden></p></div></div>`,
       {
         t,
         esc,
@@ -773,14 +786,22 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         razred: "zv-razlicice-okence",
         ob: (d) => {
           const cv = d.querySelector(".zv-razlicica-predogled");
+          const opomba = d.querySelector(".zv-razlicica-predmeti");
           const pokazi = async (rid) => {
             cv.dataset.rid = rid;
             cv.removeAttribute("data-nalozeno");
+            // stari predogled ne sme ostati ob novi izbiri (počasno nalaganje, napaka)
+            cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
+            opomba.hidden = true;
             try {
               if (!vsebine.has(rid)) vsebine.set(rid, shramba.razlicica(zid, st.id, rid).then((r) => r.vsebina));
               const vs = await vsebine.get(rid);
               if (cv.dataset.rid !== rid) return; // medtem izbrana druga
               narisiSlicico(cv, { predloga: st.predloga, format: st.format, poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
+              // sličica riše le poteze: predmeti (izračuni, grafi, slike, tiskano) se le preštejejo
+              const np = predmetiIz(vs).length;
+              opomba.hidden = !np;
+              opomba.textContent = np ? t("zv.versions.objects", { n: np }) : "";
               cv.dataset.nalozeno = "1";
             } catch (e) {
               vsebine.delete(rid);
@@ -795,14 +816,38 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       },
     );
     if (!v?.v || strani.indexOf(st) < 0) return;
-    const izbrana = razlicice.find((r) => String(r.id) === v.v);
-    const { stran } = await shramba.obnoviRazlicico(zid, st, Number(v.v));
+    const k = razlicice.findIndex((r) => String(r.id) === v.v);
+    // med vrnitvijo je zvezek zaklenjen: poteza na stari strani bi se izgubila, ko jo zamenja vrnjena
+    koren.inert = true;
+    koren.setAttribute("aria-busy", "true");
+    let stran;
+    try {
+      ({ stran } = await shramba.obnoviRazlicico(zid, st, Number(v.v)));
+    } catch (e) {
+      if (e?.status !== 409 || e?.code !== "zvezek_razlicica") throw e;
+      // stran je bila spremenjena drugje: naloži najnovejšo, da naslednji poskus ne dobi znova spora
+      const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
+      if (sveze && strani.indexOf(st) >= 0) {
+        const nova = stranIzStreznika(sveze);
+        pogon.zamenjajStran(strani.indexOf(st), nova);
+        izrisiSlicice();
+        steviloPotez();
+        D.toast(t("zv.versions.changed"));
+        return nova;
+      }
+      throw e;
+    } finally {
+      koren.inert = false;
+      koren.removeAttribute("aria-busy");
+    }
     const i = strani.indexOf(st);
     if (i < 0) return; // med čakanjem izbrisana
-    pogon.zamenjajStran(i, stranIzStreznika(stran));
+    const nova = stranIzStreznika(stran);
+    pogon.zamenjajStran(i, nova);
     izrisiSlicice();
     steviloPotez();
-    D.toast(t("zv.versions.restored", { cas: izbrana ? casRazlicice(izbrana.cas) : "" }));
+    D.toast(t("zv.versions.restored", { cas: k >= 0 ? napisi[k] : "" }));
+    return nova;
   }
   // dolg pritisk na sličico (iPhone in iPad ne sprožita contextmenu): 500 ms brez premika več kot 10 px
   let dolgPritisk = false, zadnjiSkok = -Infinity, pritisk = null;

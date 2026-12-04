@@ -56,7 +56,7 @@ async function withServer(fn, mozn = {}) {
     return { c, jar, sid: s.body.id };
   };
   try {
-    await fn({ base, signup });
+    await fn({ base, signup, store });
   } finally {
     await new Promise((r) => server.close(r));
     store.db.close();
@@ -2210,7 +2210,7 @@ test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sr
 });
 
 test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje različice, predogled, vrni; trenutno stanje ostane med različicami", opts, async () => {
-  await withServer(async ({ base, signup }) => {
+  await withServer(async ({ base, signup, store }) => {
     const a = await signup(A);
     const pot = `/api/students/${a.sid}/zvezek`;
     const z = (await a.c(pot, { method: "POST", body: { naslov: "Različice" } })).body.zvezek;
@@ -2236,7 +2236,7 @@ test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje r
       const okno = p.locator(".zv-razlicice-okence");
       await okno.waitFor();
       assert.equal(await okno.locator("input[name=v]").count(), 1);
-      assert.match(await okno.locator("label").first().textContent(), /min|zdaj/i);
+      assert.match(await okno.locator("label").first().textContent(), /min.*\(\d{1,2}[:.]\d{2}\)/i);
       // predogled izbrane različice (60 potez na sličici)
       await p.waitForFunction(() => document.querySelector(".zv-razlicica-predogled")?.dataset.nalozeno === "1", null, { timeout: 10000 });
       const crnilo = await p.evaluate(() => {
@@ -2251,6 +2251,9 @@ test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje r
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/66-razlicice.png` });
       await okno.locator('button[value="ok"]').click();
       await p.waitForFunction(() => document.querySelector(".zv-urejevalnik").dataset.poteze === "60", null, { timeout: 10000 });
+      // fokus nazaj na sličico vrnjene strani, zvezek po vrnitvi spet odklenjen
+      await p.waitForFunction(() => document.activeElement?.matches('.zv-slicica[data-i="0"]'), null, { timeout: 5000 });
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").inert), false);
       const sv = await streznik(p, a.sid, z.id);
       assert.equal(sv.strani[0].vsebina.poteze.length, 60);
       assert.equal(sv.strani[0].razlicica, 4);
@@ -2261,6 +2264,27 @@ test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje r
       await poteza(p, crta([120, 900], [300, 920], 20, 3), { tip: "pen" });
       const sv2 = await streznik(p, a.sid, z.id);
       assert.equal(sv2.strani[0].vsebina.poteze.length, 61);
+      // 20 različic na telefonu: predogled je nad seznamom in ostane viden, ko se okence pomakne do najstarejše
+      const vrsta = store.db.prepare("SELECT * FROM zvezek_razlicice ORDER BY id LIMIT 1").get();
+      for (let k = 0; k < 18; k++) store.db.prepare(`INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost, created_at) VALUES (?, ?, ?, ?, ?, datetime('now', '-${(k + 1) * 50} minutes'))`).run(vrsta.stran_id, vrsta.student_id, 100 + k, vrsta.vsebina, vrsta.velikost);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="razlicice"]').click();
+      await okno.waitFor();
+      assert.equal(await okno.locator("input[name=v]").count(), 20);
+      const napisi = await okno.locator("label").allTextContents();
+      assert.equal(new Set(napisi).size, 20, JSON.stringify(napisi));
+      await okno.locator("input[name=v]").last().check();
+      await okno.locator("label").last().scrollIntoViewIfNeeded();
+      const lega = await p.evaluate(() => {
+        const d = document.querySelector(".zv-razlicice-okence").getBoundingClientRect();
+        const cv = document.querySelector(".zv-razlicica-predogled").getBoundingClientRect();
+        return { vrh: cv.top - d.top, dno: d.bottom - cv.bottom, pomik: document.querySelector(".zv-razlicice-okence").scrollTop };
+      });
+      assert.ok(lega.pomik > 0 && lega.vrh >= 0 && lega.dno > 0, JSON.stringify(lega));
+      await p.waitForFunction(() => document.querySelector(".zv-razlicica-predogled")?.dataset.nalozeno === "1", null, { timeout: 10000 });
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/67-razlicice-telefon.png` });
+      await okno.locator("[data-zv-preklici]").click();
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

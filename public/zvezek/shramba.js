@@ -325,7 +325,14 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       await veriga.get(sid)?.catch(() => {});
       if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
       const r = await klic(`/${zid}/strani/${sid}/razlicice/${rid}/obnovi`, { method: "POST", body: { razlicica: stran.razlicica } });
+      // Stran na napravi zamenja vrnjena: zapis, ki bi čakal na staro stran (zvezek je med vrnitvijo zaklenjen, a za
+      // vsak primer), se zavrže, sicer bi dobil spor in staro stran ponudil kot novo.
+      const c2 = cakajo.get(sid);
+      if (c2) clearTimeout(c2.casovnik);
+      for (const m of [cakajo, zive, caka, zavrnjene]) m.delete(sid);
+      await veriga.get(sid)?.catch(() => {});
       await vrstaBrisi(kljuc(zid, sid)); // kopija na napravi je zdaj starejša od strežnika
+      stanje();
       return r;
     },
     izbrisiStran: async (zid, sid) => {

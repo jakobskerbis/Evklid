@@ -477,11 +477,13 @@
   "zv.typeset.changed": "Nel frattempo la scrittura è cambiata. Selezionala di nuovo.",
   "zv.pageMenu.versions": "Versioni precedenti",
   "zv.versions.title": "Versioni precedenti della pagina {i}",
-  "zv.versions.about": "Evklid salva man mano gli stati precedenti della pagina: ogni 15 minuti di scrittura e prima di una cancellazione grande. Restano per 30 giorni.",
+  "zv.versions.about": "Evklid salva man mano gli stati precedenti della pagina: ogni {min} minuti di scrittura e prima di cancellare. Restano per {dni} giorni.",
   "zv.versions.none": "Questa pagina non ha ancora versioni precedenti. Si salvano mentre scrivi.",
   "zv.versions.restore": "Ripristina questa versione",
   "zv.versions.restored": "La pagina è tornata alla versione ({cas}). Lo stato prima del ripristino è tra le versioni.",
   "zv.versions.preview": "Anteprima della versione scelta",
-  "zv.err.zvezek_razlicica": "Nel frattempo la pagina è stata modificata su un altro dispositivo. Riprova.",
-  "zv.err.zvezek_razlicica_ni": "Questa versione non esiste più."
+  "zv.err.zvezek_razlicica": "Nel frattempo la pagina è stata modificata su un altro dispositivo. Chiudi il quaderno e riaprilo.",
+  "zv.err.zvezek_razlicica_ni": "Questa versione non esiste più.",
+  "zv.versions.objects": "Oggetti (risultati, grafici, immagini): {n}",
+  "zv.versions.changed": "Nel frattempo la pagina è stata modificata su un altro dispositivo. È caricata la più recente; ora puoi scegliere di nuovo una versione."
 }
