@@ -495,7 +495,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       assert.equal(await p.locator("[data-slog] .zv-slog-radirka svg").count(), 1);
       await p.locator("[data-slog]").click();
       const radOkno = await vZaslonu(".zv-slog button");
-      assert.equal(radOkno.length, 7, "le del, tri velikosti, samo pisalo, e-papir, barva papirja");
+      assert.equal(radOkno.length, 8, "le del, samo označevalnik (funkcija 29), tri velikosti, samo pisalo, e-papir, barva papirja");
       for (const x of radOkno) assert.ok(x.ok, `okence radirke: ${x.sel}`);
       await p.locator('[data-radirka-v="0"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
