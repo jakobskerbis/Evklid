@@ -2867,3 +2867,75 @@ test("več oblik (funkcija 21): zadrži za ravno naredi elipso, mnogokotnik in p
     }
   });
 });
+
+test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisava (ostane na napravi), branje na glas z besedami za matematiko", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Branje" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const predmeti = [
+      { vrsta: "racun", id: "r1", x: 100, y: 200, vnos: "x^2 - 4 = 0", c: 1, v: 28 },
+      { vrsta: "namig", id: "n1", x: 100, y: 300, vnos: "Pomisli na razliko kvadratov.", c: 1, v: 20, w: 300 },
+    ];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti, pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // govor brskalnika: zapomni si izgovorjeno (brez zvoka)
+      await p.evaluate(() => {
+        window.__izreceno = [];
+        const ss = {
+          getVoices: () => [{ lang: "sl-SI", name: "Test" }],
+          addEventListener() {},
+          cancel() {},
+          speak(u) {
+            window.__izreceno.push({ besedilo: u.text, jezik: u.lang });
+            setTimeout(() => (u.onstart?.(), setTimeout(() => u.onend?.(), 30)), 10);
+          },
+        };
+        Object.defineProperty(window, "speechSynthesis", { value: ss, configurable: true });
+        window.SpeechSynthesisUtterance = class {
+          constructor(text) {
+            this.text = text;
+          }
+        };
+      });
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForTimeout(450);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="beri"]').click();
+      const okno = p.locator(".zv-bralnik-okence");
+      await okno.waitFor();
+      const besedilo = okno.locator(".zv-bralnik-besedilo");
+      assert.deepEqual(await besedilo.locator(".zv-bralnik-vir").allTextContents(), ["Račun", "Namig"]);
+      assert.match(await besedilo.locator("p").nth(1).textContent(), /Pomisli na razliko kvadratov\./);
+      // račun kot formula (KaTeX), za bralnik zaslona zapis
+      await besedilo.locator(".katex").first().waitFor({ timeout: 10000 });
+      assert.equal(await besedilo.locator('[data-k="0"] .zv-bralnik-del').getAttribute("aria-label"), "x^2 - 4 = 0");
+      assert.equal(await besedilo.evaluate((x) => x.style.fontSize), "26px");
+      await okno.locator('[data-bralnik="vec"]').click();
+      await okno.locator('[data-bralnik="vec"]').click();
+      assert.equal(await besedilo.evaluate((x) => x.style.fontSize), "34px");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/71-bralnik.png` });
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForFunction(() => window.__izreceno.length === 2, null, { timeout: 5000 });
+      assert.deepEqual(await p.evaluate(() => window.__izreceno), [
+        { besedilo: "x na kvadrat minus 4 je enako 0", jezik: "sl-SI" },
+        { besedilo: "Pomisli na razliko kvadratov.", jezik: "sl-SI" },
+      ]);
+      // po koncu je gumb spet »Preberi na glas«
+      await p.waitForFunction(() => document.querySelector('[data-bralnik="glas"]')?.getAttribute("aria-pressed") === "false", null, { timeout: 5000 });
+      await okno.locator('button[value="ok"]').click();
+      // velikost pisave ostane na napravi
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.bralnik")), "34");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

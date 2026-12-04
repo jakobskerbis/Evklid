@@ -20,7 +20,7 @@ import { VGRAJENI, zapisElementa, potezeElementa, potezeVgrajenega, narisiSlicic
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiTisk, pravaBarvaTiska, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { izracunaj, slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiTisk, pravaBarvaTiska, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { ZASUK } from "./ploskev.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 // stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
@@ -34,7 +34,8 @@ import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { izrisiPovezavo, imePovezave, MAX_W_POVEZAVE, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
 import { izrisiOznako, mestoOznake, sirinaZnacke, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
-import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
+import { isci, htmlZadetkov, kazaloIskanja, besedilaStrani, MIN_POTEZ, potezPeresa } from "./iskanje.js";
+import { deliZaBranje, velikostPisave, shraniVelikost, glasZa, preberi as preberiNaGlas, PISAVA } from "./bralnik.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
 import { ustvariPovecavo } from "./povecava.js";
 import { ustvariLekcijo } from "./lekcija.js";
@@ -685,6 +686,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         gumb("podvoji", "copy", "zv.pageMenu.duplicate"),
         gumb("kopiraj", "notebook-pen", "zv.pageMenu.copyTo"),
         gumb("razlicice", "rotate-ccw", "zv.pageMenu.versions"),
+        gumb("beri", "volume-2", "zv.pageMenu.read"),
       ].join("")}</div>`,
       {
         t,
@@ -712,6 +714,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(kopija)}"]`)?.focus({ preventScroll: true });
       return;
     }
+    if (akcija === "beri") return bralnikStrani(st).finally(() => nazaj());
     if (akcija === "razlicice") return razliciceStrani(st).then((nova) => nazaj(nova || st), (e) => (nazaj(), Promise.reject(e)));
     if (akcija === "kopiraj") {
       const drugi = (await shramba.seznam()).zvezki.filter((z) => z.id !== zid);
@@ -849,6 +852,108 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     steviloPotez();
     D.toast(t("zv.versions.restored", { cas: k >= 0 ? napisi[k] : "" }));
     return nova;
+  }
+  // Bralnik strani (ideja 40): besedilo strani v veliki pisavi (A− / A+, velikost ostane na napravi) in branje na glas
+  // z govorom brskalnika v jeziku vmesnika. Besedilo je isto kot za iskanje (public/zvezek/iskanje.js besedilaStrani):
+  // prepis rokopisa in Evklidovi zapisi. Rokopis te različice strani se prepiše takoj (učenec je branje zahteval), ne šele
+  // po minuti mirovanja; prepis je isti kot za iskanje (ena slika na spremenjeno stran, v mesečni meji AI).
+  const MATEMATIKA_BRALNIKA = new Set(["racun", "graf", "tabela", "tisk"]);
+  async function bralnikStrani(st) {
+    const jezik = uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl";
+    const rokopisZastarel = () => !samoBranje && potezPeresa(st) >= MIN_POTEZ && prepisi.get(st.id)?.razlicica !== st.razlicica;
+    const deli = () => deliZaBranje(besedilaStrani(st, null, prepisi, imenaOznak));
+    let velikost = velikostPisave();
+    let ustavi = null;
+    const imaGovor = typeof window.speechSynthesis?.speak === "function";
+    await okence(
+      `<h2>${esc(t("zv.reader.title", { i: strani.indexOf(st) + 1 }))}</h2><div class="zv-bralnik-orodja"><button type="button" class="ghost" data-bralnik="manj" aria-label="${esc(t("zv.reader.smaller"))}">A−</button><button type="button" class="ghost" data-bralnik="vec" aria-label="${esc(t("zv.reader.larger"))}">A+</button>${imaGovor ? `<button type="button" class="primary" data-bralnik="glas" aria-pressed="false"><span class="zv-ikona" aria-hidden="true">${icon("volume-2")}</span><span>${esc(t("zv.reader.aloud"))}</span></button>` : ""}</div><p class="muted zv-bralnik-stanje" aria-live="polite"></p><div class="zv-bralnik-besedilo" lang="${esc(jezik)}"></div>`,
+      {
+        t,
+        esc,
+        potrdi: t("zv.close"),
+        brezPreklica: true,
+        razred: "zv-bralnik-okence",
+        ob: (d) => {
+          const telo = d.querySelector(".zv-bralnik-besedilo");
+          const stanje = d.querySelector(".zv-bralnik-stanje");
+          const glas = d.querySelector('[data-bralnik="glas"]');
+          const izrisi = () => {
+            const dd = deli();
+            telo.style.fontSize = `${velikost}px`;
+            telo.innerHTML = dd.length ? dd.map((x, k) => `<p data-k="${k}"><span class="zv-bralnik-vir">${esc(t(`zv.search.src.${x.vir}`))}</span> <span class="zv-bralnik-del">${esc(x.besedilo)}</span></p>`).join("") : `<p class="muted">${esc(t("zv.reader.empty"))}</p>`;
+            if (glas) glas.disabled = !dd.length;
+            // Evklidovi zapisi kot formula (KaTeX), z besedilom za bralnik zaslona; brez rezultata (skrit rezultat ostane skrit)
+            dd.forEach((x, k) => {
+              if (!MATEMATIKA_BRALNIKA.has(x.vir)) return;
+              Promise.all([katex, izracunaj(x.besedilo, { comma, zaTex: true })])
+                .then(([, r]) => {
+                  const el = telo.querySelector(`[data-k="${k}"] .zv-bralnik-del`);
+                  if (!r?.tex || !el || el.textContent !== x.besedilo) return;
+                  el.innerHTML = izrisiTex(r.tex);
+                  el.setAttribute("aria-label", x.besedilo);
+                })
+                .catch(() => {});
+            });
+            return dd;
+          };
+          izrisi();
+          const pisava = (k) => {
+            velikost = Math.max(PISAVA.min, Math.min(PISAVA.max, velikost + k * PISAVA.korak));
+            shraniVelikost(velikost);
+            telo.style.fontSize = `${velikost}px`;
+            d.querySelector('[data-bralnik="manj"]').disabled = velikost <= PISAVA.min;
+            d.querySelector('[data-bralnik="vec"]').disabled = velikost >= PISAVA.max;
+          };
+          pisava(0);
+          d.querySelector('[data-bralnik="manj"]').addEventListener("click", () => pisava(-1));
+          d.querySelector('[data-bralnik="vec"]').addEventListener("click", () => pisava(1));
+          const konec = () => {
+            ustavi?.();
+            ustavi = null;
+          };
+          glas?.addEventListener("click", async () => {
+            if (ustavi) return konec();
+            const dd = izrisi();
+            if (!dd.length) return;
+            glas.setAttribute("aria-pressed", "true");
+            glas.querySelector("span:last-child").textContent = t("zv.reader.stop");
+            const g = await glasZa(jezik);
+            if (!d.isConnected) return;
+            ustavi = preberiNaGlas(dd, {
+              jezik,
+              glas: g,
+              obDelu: (k) => {
+                telo.querySelectorAll("[data-k]").forEach((p) => p.toggleAttribute("aria-current", Number(p.dataset.k) === k));
+                telo.querySelector(`[data-k="${k}"]`)?.scrollIntoView({ block: "nearest" });
+                if (k >= 0) return;
+                ustavi = null;
+                glas.setAttribute("aria-pressed", "false");
+                glas.querySelector("span:last-child").textContent = t("zv.reader.aloud");
+              },
+            });
+          });
+          d.addEventListener("close", konec);
+          // rokopis te različice še ni prepisan: prepiši zdaj (shranjena stran, s povezavo)
+          if (rokopisZastarel()) {
+            stanje.textContent = t("zv.reader.reading");
+            (async () => {
+              await naloziPrepise();
+              if (!rokopisZastarel()) return;
+              await shramba.izprazni().catch(() => {});
+              if (!shramba.shranjena(st.id) || navigator.onLine === false) throw new Error("ni shranjena");
+              const r = await shramba.prepisStrani(zid, st.id, st.razlicica, slikaRokopisa(st));
+              if (typeof r?.besedilo === "string") prepisi.set(st.id, { sid: st.id, razlicica: r.razlicica, besedilo: r.besedilo });
+            })()
+              .then(() => {
+                if (!d.isConnected) return;
+                stanje.textContent = "";
+                if (!ustavi) izrisi();
+              })
+              .catch(() => d.isConnected && (stanje.textContent = t("zv.reader.noHandwriting")));
+          }
+        },
+      },
+    );
   }
   // dolg pritisk na sličico (iPhone in iPad ne sprožita contextmenu): 500 ms brez premika več kot 10 px
   let dolgPritisk = false, zadnjiSkok = -Infinity, pritisk = null;
