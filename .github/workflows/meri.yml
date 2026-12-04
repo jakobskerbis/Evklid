@@ -6,6 +6,11 @@
 # Skrivnosti ANTHROPIC_API_KEY in PREIZKUS3_KLJUC (šifrirane naloge Preizkusa 3) dobi samo korak meritve; brez ključa API skripte končajo brez klica. Le ročni zagon z main
 # (nikoli PR ali push); commit (sha) mora biti v zgodovini main.
 # Meritve ne pišejo v bazo; EVKLID_DB vseeno kaže na začasno datoteko izven repozitorija.
+# Mesečna meja (j, 3. 12. 2026; pravilo j: plačane meritve največ 60 $ na mesec): posel »knjiga« pred meritvijo prebere
+# mesečno vsoto in rezervira mejo tega zagona; če bi mesec presegel mejo, se meritev ne začne. Posel »poravnava« po
+# meritvi vpiše strošek iz dnevnika. Knjiga je zadeva »Plačane meritve: mesečna poraba«; pravila in meja so v
+# scripts/meritve-knjiga.mjs (vedno iz zadnjega main, ne iz vnosa sha). Posla knjige nimata skrivnosti in ne poganjata
+# kode meritve; posel meritve ostane samo za branje.
 name: Meritev
 on:
   workflow_dispatch:
@@ -35,11 +40,51 @@ defaults:
   run:
     shell: bash
 jobs:
+  knjiga:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      poskus: ${{ steps.rezervacija.outputs.poskus }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/meritve-knjiga.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Mesečna meja in rezervacija
+        id: rezervacija
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_USD: ${{ inputs.max_usd }}
+          SKRIPTA: ${{ inputs.skripta }}
+        run: |
+          node scripts/meritve-knjiga.mjs rezerviraj
+          echo "poskus=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
   meritev:
+    needs: knjiga
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      placano: ${{ steps.placano.outputs.zacetek }}
     steps:
+      # »Re-run failed jobs« ponovi samo posel meritve, posla »knjiga« ne: meritev bi tekla brez preverjene mesečne meje
+      # in brez rezervacije. Zato teče samo v poskusu, v katerem je tekla tudi knjiga (»Re-run all jobs« ali nov zagon).
+      - name: Isti poskus kot knjiga
+        env:
+          POSKUS_KNJIGE: ${{ needs.knjiga.outputs.poskus }}
+        run: |
+          if [[ "$POSKUS_KNJIGE" != "$GITHUB_RUN_ATTEMPT" ]]; then
+            echo "::error::Mesečna meja za ta poskus ni bila preverjena (ponovljen je bil samo posel meritve). Uporabi »Re-run all jobs« ali nov zagon."; exit 1
+          fi
       - name: Preveri vnose
         id: vnosi
         env:
@@ -107,6 +152,10 @@ jobs:
       # Brez SymPy bi preverjanje s kodo teklo drugače in vseeno stalo: raje ustavi, preden kaj plačamo.
       - name: SymPy nameščen
         run: PYTHONPATH=.pylib python3 -c "import sympy; print('SymPy', sympy.__version__)"
+      # Od tu naprej je zagon lahko plačan: brez tega znaka posel »poravnava« rezervacijo sprosti (nič ni bilo poklicano).
+      - name: Plačani korak se začenja
+        id: placano
+        run: echo "zacetek=1" >> "$GITHUB_OUTPUT"
       - name: Meritev
         env:
           SKRIPTA: ${{ inputs.skripta }}
@@ -146,3 +195,39 @@ jobs:
             data/meri-*.json
           if-no-files-found: ignore
           retention-days: 30
+
+  # Teče tudi ob napaki ali preklicu meritve. Če ne steče (npr. izpad GitHuba), ostane v knjigi šteta cela meja zagona.
+  poravnava:
+    needs: [knjiga, meritev]
+    if: always() && needs.knjiga.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/meritve-knjiga.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      # Dnevnik meritve iz artefakta »meritev«. Če ga ni (meritev se ni začela ali je bil dnevnik zaradi ključa v izhodu
+      # izbrisan), korak pade in skripta šteje po pravilih brez dnevnika.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.meritev.outputs.placano == '1'
+        continue-on-error: true
+        with:
+          name: meritev
+          path: meritev
+      - name: Vpis stroška v mesečno knjigo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_USD: ${{ inputs.max_usd }}
+          SKRIPTA: ${{ inputs.skripta }}
+          PLACANO: ${{ needs.meritev.outputs.placano }}
+          IZID: ${{ needs.meritev.result }}
+          DNEVNIK: meritev/meri.log
+        run: node scripts/meritve-knjiga.mjs poravnaj
