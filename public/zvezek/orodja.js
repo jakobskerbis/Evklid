@@ -13,8 +13,8 @@ const EPAPIR_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cur
 const DEL_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-3 4-4 6-4"/><path d="M16 12c2 0 4 1 6 4"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
 // ozn (funkcija 29): radirka briše le označevalnik, krog ima rumeno polnilo označevalnika
 const velikostIkona = (r, crtkano = false, ozn = false) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="${ozn ? OZN_BARVA : "none"}"${ozn ? ' fill-opacity="0.55"' : ""} stroke="currentColor" stroke-width="2"${crtkano ? ' stroke-dasharray="3 2"' : ""}/></svg>`;
-// Radirka samo za označevalnik (funkcija 29): rumen pas označevalnika, prečrtan
-const OZN_RADIRKA_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="1" fill="${OZN_BARVA}" fill-opacity="0.55"/><path d="M5 19 19 5"/></svg>`;
+// Radirka samo za označevalnik (funkcija 29): rumen pas označevalnika z vrzeljo pod črtkanim krogom radirke (kot DEL_IKONA)
+const OZN_RADIRKA_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h6v6H2zM16 9h6v6h-6z" fill="${OZN_BARVA}" fill-opacity="0.6" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
 const RADIRKA_R = [4, 6.5, 9];
 // Trak (funkcija 3): pas lepilnega traku s črticami.
 const TRAK_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M7 8l-2 8M12 8l-2 8M17 8l-2 8"/></svg>`;

@@ -1588,28 +1588,39 @@ test("radirka samo za označevalnik (funkcija 29): črnilo ostane, tudi z le del
       await poteza(p, crta([100, 300], [500, 300], 40), { id: 2 });
       await p.locator('[data-orodje="oznacevalec"]').click();
       await poteza(p, crta([100, 302], [500, 302], 40), { id: 3 });
-      assert.equal(await poteze(p), 2);
+      // črnilo in čezenj trak (funkcija 3)
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, crta([100, 400], [500, 400], 40), { id: 30 });
+      await p.locator('[data-orodje="trak"]').click();
+      await poteza(p, [[150, 400], [450, 400]], { id: 31 });
+      assert.equal(await poteze(p), 4);
       await p.locator('[data-orodje="radirka"]').click();
       const ozn = p.locator("[data-radirka-ozn]");
       assert.equal(await ozn.getAttribute("aria-pressed"), "false", "privzeto radirka briše vse");
-      assert.equal(await ozn.getAttribute("aria-label"), "Briši le označevalnik (črnilo ostane)");
+      assert.equal(await ozn.getAttribute("aria-label"), "Briši le označevalnik");
       await ozn.click();
       assert.equal(await ozn.getAttribute("aria-pressed"), "true");
-      // cele poteze: poteg čez obe zbriše le označevalnik
+      // poteza radirke le čez črnilo in trak: nič se ne zbriše, obvestilo pove zakaj
+      await poteza(p, crta([300, 380], [300, 420], 8), { id: 32 });
+      assert.equal(await poteze(p), 4);
+      await p.getByText("Radirka briše le označevalnik.", { exact: false }).waitFor();
+      // cele poteze: poteg čez črnilo z označevalnikom zbriše le označevalnik
       await poteza(p, crta([300, 270], [300, 330], 8), { id: 4 });
-      assert.equal(await poteze(p), 1);
+      assert.equal(await poteze(p), 3);
       let q = await vrste();
-      assert.deepEqual(q.map((s) => s.o), ["pero"], "črnilo ostane");
-      // razveljavi vrne označevalnik
+      assert.deepEqual(q.map((s) => s.o).sort(), ["pero", "pero", "trak"], "črnilo in trak ostaneta");
+      // razveljavi vrne označevalnik, trak ostane
       await p.locator("[data-razveljavi]").click();
-      assert.equal(await poteze(p), 2);
+      assert.equal(await poteze(p), 4);
+      assert.ok((await vrste()).some((s) => s.o === "oznacevalec"));
+      assert.ok((await vrste()).some((s) => s.o === "trak"));
       // le del poteze: označevalnik v dveh kosih, črnilo celo
       await p.locator("[data-radirka-del]").click();
       await poteza(p, [[300, 250], [300, 350]], { id: 5 });
-      assert.equal(await poteze(p), 3);
+      assert.equal(await poteze(p), 5);
       q = await vrste();
-      assert.deepEqual(q.map((s) => s.o).sort(), ["oznacevalec", "oznacevalec", "pero"]);
-      const pero = q.find((s) => s.o === "pero").pts.map((t) => t[0]);
+      assert.deepEqual(q.map((s) => s.o).sort(), ["oznacevalec", "oznacevalec", "pero", "pero", "trak"]);
+      const pero = q.find((s) => s.o === "pero" && s.pts[0][1] < 350).pts.map((t) => t[0]);
       assert.ok(Math.min(...pero) < 120 && Math.max(...pero) > 480, "črnilo ni razrezano");
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/60-radirka-oznacevalnik.png` });
       // izbira ostane na napravi; izklopljena radirka spet briše črnilo
@@ -1617,11 +1628,11 @@ test("radirka samo za označevalnik (funkcija 29): črnilo ostane, tudi z le del
       await vZvezek();
       await p.locator('[data-orodje="radirka"]').click();
       assert.equal(await p.locator("[data-radirka-ozn]").getAttribute("aria-pressed"), "true");
+      // izklop samo tega stikala (le del poteze ostane vklopljen): radirka spet razreže črnilo
       await p.locator("[data-radirka-ozn]").click();
-      await p.locator("[data-radirka-del]").click();
-      await poteza(p, crta([450, 270], [450, 330], 8), { id: 6 });
+      await poteza(p, [[450, 270], [450, 330]], { id: 6 });
       q = await vrste();
-      assert.ok(!q.some((s) => s.o === "pero"), JSON.stringify(q.map((s) => s.o)));
+      assert.equal(q.filter((s) => s.o === "pero").length, 3, JSON.stringify(q.map((s) => s.o)));
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
