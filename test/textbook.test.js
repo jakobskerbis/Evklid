@@ -5,7 +5,7 @@ import path from "node:path";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { getTopic, listPaths, topicOrder, sameTopics } from "../server/curriculum.js";
-import { parseLesson, lessonView, searchTextbook, tocView, simsFor, LESSONS_DIR, lessonSummaryForPrompt, expandFormulaBlocks, hideSolutions, formulaSheetSections, hideQuickAnswers, splitQuickAnswer } from "../server/textbook.js";
+import { parseLesson, loadLesson, stripRacunBlocks, lessonView, searchTextbook, tocView, simsFor, LESSONS_DIR, lessonSummaryForPrompt, expandFormulaBlocks, hideSolutions, formulaSheetSections, hideQuickAnswers, splitQuickAnswer } from "../server/textbook.js";
 import { printPage } from "../server/textbook-print.js";
 import { checkLessonSource } from "../server/lesson-check.js";
 import { SIM_TOPICS, simsForTopic } from "../public/sim/katalog.js";
@@ -405,4 +405,25 @@ test("quick checks in all lessons: every explicit »Odgovor:« is hidden and no 
   }
   assert.deepEqual(missed, [], "vrstica z »Odgovor:« mora imeti odgovor za gumbom");
   assert.ok(hidden >= 550, `skritih odgovorov: ${hidden}`);
+});
+
+test("loadLesson hrani kopijo prek JSON (pol manj pomnilnika): pri vsaki lekciji so podatki enaki izidu parseLesson", () => {
+  // server/textbook.js readLesson: kopija nima rezin izvirnega besedila. Velja, dokler je lekcija sam JSON (nizi, števila,
+  // seznami, predmeti); undefined, datum ali Map bi kopija spremenila in ta test pade.
+  let lekcij = 0;
+  for (const p of fs.readdirSync(LESSONS_DIR)) {
+    const dir = path.join(LESSONS_DIR, p);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md"))) {
+      const razclenjena = parseLesson(stripRacunBlocks(fs.readFileSync(path.join(dir, f), "utf8")));
+      assert.deepStrictEqual(JSON.parse(JSON.stringify(razclenjena)), razclenjena, `${p}/${f}`);
+      const id = `${p}/${f.slice(0, -3)}`;
+      // lekcija teme, ki ima svojo datoteko (ne regijska tema z osnovno temo): loadLesson vrne iste podatke
+      if (getTopic(id) && !getTopic(id).base) assert.deepStrictEqual(loadLesson(id), razclenjena, id);
+      lekcij++;
+    }
+  }
+  assert.ok(lekcij >= 700, `lekcij ${lekcij}`);
+  const id = topicOrder(listPaths()[0].key).find((t) => loadLesson(t.id))?.id;
+  assert.equal(loadLesson(id), loadLesson(id), "ista lekcija iz predpomnilnika je isti predmet");
 });

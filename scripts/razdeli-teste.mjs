@@ -3,7 +3,9 @@
 // Prej --test-shard (enako število datotek na del): del z laboratorijskimi testi je trajal ~6,5 min, drugi ~4,5 min.
 // Zdaj: vsak del ima 3 hkratna mesta (node --test na 4-jedrnem stroju), datoteke gredo od najdaljše naprej na mesto,
 // ki se prej sprosti (LPT); del dobi datoteke svojih mest, urejene od najdaljše, da node začne z najdaljšimi.
-// Nova datoteka brez meritve šteje kot mediana. Vsaka datoteka test/*.test.js je v natanko enem delu.
+// Nova datoteka brez meritve šteje kot povprečje izmerjenih datotek iste vrste (z brskalnikom ali brez; prej mediana
+// vseh, 2 s: 31 novih brskalniških testov, povprečno ~15 s, je neopazno podaljšalo posamezne dele z ocenjenih 141 s na
+// 190–300 s). Vsaka datoteka test/*.test.js je v natanko enem delu.
 //   node scripts/razdeli-teste.mjs <del> <delov>            datoteke dela (1..delov), ločene s presledkom
 //   node scripts/razdeli-teste.mjs --pregled <delov>        ocena trajanja vsakega dela
 //   node scripts/razdeli-teste.mjs --iz-meritve <datoteka>  test/trajanja.json iz vrstic »<sekunde> <izhod> test/<ime>«
@@ -20,10 +22,39 @@ export function vseDatoteke(dir = path.join(ROOT, "test")) {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".test.js")).sort().map((f) => `test/${f}`);
 }
 
-export function razdeli(datoteke, trajanja, delov, mest = MEST_NA_DEL) {
-  const znane = datoteke.map((f) => trajanja[f]).filter((x) => typeof x === "number").sort((a, b) => a - b);
-  const mediana = znane.length ? znane[Math.floor(znane.length / 2)] : 1;
-  const cas = (f) => (typeof trajanja[f] === "number" ? trajanja[f] : mediana);
+// Test z brskalnikom: datoteka sama ali pomožna datoteka ob njej, ki jo uvozi, naloži Playwright.
+export function zBrskalnikom(f, root = ROOT) {
+  const beri = (p) => {
+    try {
+      return fs.readFileSync(p, "utf8");
+    } catch {
+      return "";
+    }
+  };
+  const src = beri(path.join(root, f));
+  if (/playwright/.test(src)) return true;
+  for (const m of src.matchAll(/from\s+["'](\.\/[^"']+)["']/g)) if (/playwright/.test(beri(path.join(root, path.dirname(f), m[1])))) return true;
+  return false;
+}
+
+export function razdeli(datoteke, trajanja, delov, mest = MEST_NA_DEL, brskalniski = zBrskalnikom) {
+  // Ocena datoteke brez meritve: povprečje izmerjenih iste vrste, zaokroženo na 0,1 s; brez izmerjenih te vrste
+  // povprečje vseh, brez meritev 1 s. Seštevamo po imenu urejene datoteke, da je ocena enaka ne glede na vrstni red.
+  const znane = datoteke.filter((f) => typeof trajanja[f] === "number").sort();
+  const povprecje = (d) => (d.length ? Math.round((d.reduce((v, f) => v + trajanja[f], 0) / d.length) * 10) / 10 : null);
+  const vrste = new Map();
+  const jeBrskalniski = (f) => {
+    if (!vrste.has(f)) vrste.set(f, !!brskalniski(f));
+    return vrste.get(f);
+  };
+  const vse = povprecje(znane) ?? 1;
+  let poVrsti = null; // izračunano šele, ko je res katera datoteka brez meritve (branje vseh testnih datotek)
+  const ocena = (f) => {
+    poVrsti ??= { true: povprecje(znane.filter(jeBrskalniski)) ?? vse, false: povprecje(znane.filter((x) => !jeBrskalniski(x))) ?? vse };
+    return poVrsti[jeBrskalniski(f)];
+  };
+  const casi = new Map(datoteke.map((f) => [f, typeof trajanja[f] === "number" ? trajanja[f] : ocena(f)]));
+  const cas = (f) => casi.get(f);
   // Od najdaljše; ob enakem času po imenu, da je razdelitev povsod enaka.
   const vrsta = [...datoteke].sort((a, b) => cas(b) - cas(a) || (a < b ? -1 : 1));
   const mesta = Array.from({ length: delov * mest }, (_, i) => ({ i, t: 0 }));

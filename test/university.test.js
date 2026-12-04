@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { Progress } from "../server/progress.js";
-import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFor, studyProgramPrompt, topicOrder, uniTopicIds } from "../server/curriculum.js";
+import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFor, slugify, studyProgramPrompt, topicOrder, uniTopicIds } from "../server/curriculum.js";
 import { PROGRAMS, UNI_PATHS } from "../server/university-data.js";
 import { COURSE_EXTENSIONS } from "../server/university-razsiritve.js";
 import { normalizeSettings } from "../server/settings.js";
@@ -184,4 +184,39 @@ test("syllabus extensions add topics without duplicates and keep the shared bloc
   assert.ok(UNI_PATHS["UNI-ULFKKT-SPLKEM"].units.length > 4);
   const others = Object.entries(UNI_PATHS).filter(([k, p]) => !COURSE_EXTENSIONS[k] && p.units.some(([u]) => u === "Zgradba snovi"));
   for (const [k, p] of others) assert.ok(!p.units.flatMap(([, t]) => t).some((t) => t.startsWith("Teorija molekulskih orbital |")), `${k}: razširitev je ušla v skupni blok`);
+});
+
+// uniTopicIds bere indeks naslov → id-ji, zgrajen enkrat (prej je vsak klic pregledal vse teme: ~380 ms zagona strežnika).
+// Referenca tukaj gre neposredno čez surove podatke (UNI_PATHS), neodvisno od indeksa.
+test("uniTopicIds: enaki id-ji in vrstni red kot pregled vseh fakultetnih tem", () => {
+  const vse = []; // [naslov, id] v vrstnem redu podatkov
+  for (const [key, p] of Object.entries(UNI_PATHS))
+    for (const [, teme] of p.units)
+      for (const t of teme) {
+        const ime = t.split("=>")[0].split("|")[0].trim();
+        vse.push([ime, `${key}/${slugify(ime)}`]);
+      }
+  assert.ok(vse.length > 10000);
+  const referenca = (...imena) => vse.filter(([ime]) => imena.includes(ime)).map(([, id]) => id);
+  const primeri = [
+    ["Odvod funkcije"],
+    ["Določeni integral"],
+    ["Limita in zveznost funkcije", "Zaporedja in limite"],
+    ["Slučajne spremenljivke in porazdelitve", "Klasična verjetnost", "Verjetnost in statistika"],
+    ["Vektorji", "Vektorji"], // ponovljen naslov ne podvoji id-jev
+    ["Zaporedja in limite", "Limita in zveznost funkcije"], // vrstni red naslovov ne vpliva na vrstni red id-jev
+    [vse[0][0], vse.at(-1)[0], vse[Math.floor(vse.length / 2)][0]],
+  ];
+  for (const imena of primeri) {
+    const dobljeno = uniTopicIds(...imena);
+    assert.deepEqual(dobljeno, referenca(...imena), imena.join(" + "));
+    assert.ok(dobljeno.length > 0, imena.join(" + "));
+    assert.equal(new Set(dobljeno).size, dobljeno.length);
+    for (const id of dobljeno.slice(0, 3)) assert.ok(imena.includes(getTopic(id).name));
+  }
+  // podedovana imena in neznani naslovi ne najdejo ničesar; brez argumentov prazno
+  for (const ime of ["toString", "__proto__", "constructor", "", "ni take teme"]) assert.deepEqual(uniTopicIds(ime), []);
+  assert.deepEqual(uniTopicIds(), []);
+  // naslov šolske (ne fakultetne) teme ne vrne šolskih id-jev
+  for (const id of uniTopicIds("Ulomki")) assert.equal(UNI_PATHS[getTopic(id).path]?.school, "UNI");
 });
