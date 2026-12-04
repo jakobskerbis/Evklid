@@ -474,6 +474,7 @@
   "zv.sel.diagram": "Uredi dijagram (ravni likovi, strelice na likove)",
   "zv.sel.diagramDone": "Dijagram je uređen. Poništi vraća skicu.",
   "zv.sel.diagramNone": "Ovdje nema ničega za uređivanje. Nacrtaj kutije, krugove i strelice pa ih odaberi lasom.",
+  "zv.sel.diagramTidy": "Dijagram je već uređen.",
   "zv.sel.fillNone": "Ispuniti možeš samo zatvoren, izravnan lik. Nacrtaj ga i na kraju zadrži olovku da se izravna.",
   "zv.search.parentOff": "Pretraživanje rukopisa je isključeno. Roditelj ga može uključiti u kartici Račun. Kartice i Evklidove bilješke ipak se pronalaze.",
   "zv.parent.title": "Pretraživanje rukopisa u Bilježnici",

@@ -506,6 +506,7 @@ export default {
   "zv.sel.diagram": "Uredi diagram (ravni liki, puščice na like)",
   "zv.sel.diagramDone": "Diagram je urejen. Razveljavi vrne skico.",
   "zv.sel.diagramNone": "Tu ni česa urediti. Nariši škatle, kroge in puščice ter jih izberi z lasom.",
+  "zv.sel.diagramTidy": "Diagram je že urejen.",
   "zv.sel.fillNone": "Zapolniš lahko le sklenjen raven lik. Nariši ga in na koncu pisalo zadrži, da se zravna.",
   "zv.search.parentOff": "Iskanje po rokopisu je izklopljeno. Vklopi ga lahko starš v zavihku Račun. Najdeš pa jezičke in Evklidove zapise.",
   "zv.parent.title": "Iskanje po rokopisu v Zvezku",

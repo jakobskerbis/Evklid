@@ -65,13 +65,17 @@ export function konicaOb(A, B, glava) {
   const g = xy(glava);
   if (g.length < 3) return null;
   const b = okvir(g);
-  const v = douglasPeucker(g, Math.max(2, 0.12 * Math.max(b.w, b.h)));
+  const v = douglasPeucker(g, Math.max(3, 0.15 * Math.max(b.w, b.h))); // majhna konica: tresenje roke ni oglišče
   if (v.length !== 3) return null;
   const [C, X, E] = v;
   for (const [od, k] of [[A, B], [B, A]]) {
     if (d2(X, k) > Math.max(10, 0.3 * Math.min(d2(X, C), d2(X, E)) + 6)) continue;
-    // sintetična puščica v eni potezi: daljica od..k (zgoščena), nato krak, nazaj v vrh in drugi krak
-    const L = Array.from({ length: 6 }, (_, i) => [od[0] + ((k[0] - od[0]) * i) / 6, od[1] + ((k[1] - od[1]) * i) / 6]);
+    // sintetična puščica v eni potezi: zadnji del daljice (do 5 krakov: dolga os z majhno konico), nato krak, nazaj v
+    // vrh in drugi krak
+    const dl = d2(od, k), krak = (d2(X, C) + d2(X, E)) / 2;
+    const f = Math.min(1, (5 * krak) / (dl || 1));
+    const o2 = [k[0] + (od[0] - k[0]) * f, k[1] + (od[1] - k[1]) * f];
+    const L = Array.from({ length: 6 }, (_, i) => [o2[0] + ((k[0] - o2[0]) * i) / 6, o2[1] + ((k[1] - o2[1]) * i) / 6]);
     // konica se premakne na konec daljice (ta je lahko pripet na karo)
     const z = [k[0] - X[0], k[1] - X[1]], T = (q) => [q[0] + z[0], q[1] + z[1]];
     const u = jePuscica([...L, k, T(C), k, T(E)]);
@@ -80,15 +84,16 @@ export function konicaOb(A, B, glava) {
   return null;
 }
 
-// Uredi izbrane poteze. poteze: poteze strani (z s.pts [x, y, tlak], s.o, s.r …). Vrne { nove, odstrani, spremenjenih }:
+// Uredi izbrane poteze. poteze: poteze strani (z s.pts [x, y, tlak], s.o, s.r …). Vrne { nove, odstrani, spremenjenih, oblik }:
 // nove ima isto dolžino kot poteze (null za potezo, ki se je zlila v drugo: konica puščice), odstrani so indeksi teh.
 export function urediDiagram(poteze, { karo = false } = {}) {
   const P = DIAGRAM;
   // 1. ravne oblike
   const dovolj = (vrsta, pts) => {
     if (vrsta === "lik") {
+      // upor (60 × 16) da, ničla (20 × 30) ne: daljša stranica vsaj 2 kara, krajša vsaj pol kara
       const b = okvir(pts);
-      return b.w >= P.lik && b.h >= P.lik;
+      return Math.max(b.w, b.h) >= P.lik && Math.min(b.w, b.h) >= P.lik / 4;
     }
     return !!vrsta && d2(pts[0], pts[1]) >= P.crta;
   };
@@ -109,18 +114,26 @@ export function urediDiagram(poteze, { karo = false } = {}) {
   });
   // 2. puščice iz dveh potez: daljica + majhna poteza »V« ob koncu
   const odstrani = new Set();
+  // kandidati za konico: okvir enkrat (polna stran ima do 6000 potez)
+  const kandidati = [];
+  el.forEach((g, k) => {
+    if (!g.vrsta && !g.ravna && g.s.o === "pero" && g.s.pts?.length >= 3) kandidati.push({ g, k, gb: okvir(g.s.pts) });
+  });
+  const blizu = (gb, P0) => {
+    const r = 10 + Math.max(gb.w, gb.h);
+    return P0[0] >= gb.x0 - r && P0[0] <= gb.x1 + r && P0[1] >= gb.y0 - r && P0[1] <= gb.y1 + r;
+  };
   for (const e of el) {
     if (e.vrsta !== "daljica") continue;
     const [A, B] = e.pts;
     let naj = null;
-    el.forEach((g, k) => {
-      if (g === e || odstrani.has(k) || g.vrsta || g.ravna || g.s.o !== "pero" || !g.s.pts) return;
-      const gb = okvir(g.s.pts);
-      if (Math.max(gb.w, gb.h) > 0.6 * d2(A, B)) return;
+    for (const { g, k, gb } of kandidati) {
+      if (g === e || odstrani.has(k) || (!blizu(gb, A) && !blizu(gb, B))) continue;
+      if (Math.max(gb.w, gb.h) > 0.6 * d2(A, B)) continue;
       const u = konicaOb(A, B, g.s.pts);
       const r = u && d2([(gb.x0 + gb.x1) / 2, (gb.y0 + gb.y1) / 2], u.do);
       if (u && (!naj || r < naj.r)) naj = { k, u, r };
-    });
+    }
     if (!naj) continue;
     odstrani.add(naj.k);
     e.vrsta = "puscica";
@@ -133,19 +146,26 @@ export function urediDiagram(poteze, { karo = false } = {}) {
     const b = okvir(e.pts);
     return [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
   };
+  // Na karu se ne poravnava: liki so že pripeti na črte (premik za manj kot kvadratek bi jih snel z mreže). Liki, ki se
+  // dotikajo ali prekrivajo (klanec in klada na njem), se ne premikajo. Skupine po urejenih središčih (sosedi v pragu),
+  // zato je drugi pritisk brez spremembe in vrstni red potez ne vpliva.
+  const dotika = (a, b) => {
+    const p = okvir(a.pts), q = okvir(b.pts);
+    return p.x0 <= q.x1 + 2 && q.x0 <= p.x1 + 2 && p.y0 <= q.y1 + 2 && q.y0 <= p.y1 + 2;
+  };
+  const prosti = karo ? [] : liki.filter((e) => !liki.some((f) => f !== e && dotika(e, f)));
   for (const os of [0, 1]) {
-    const ostali = [...liki];
-    while (ostali.length) {
-      const prvi = ostali.shift();
-      const skupina = [prvi, ...ostali.filter((e) => Math.abs(sredisce(e)[os] - sredisce(prvi)[os]) <= P.poravnaj)];
-      for (const e of skupina.slice(1)) ostali.splice(ostali.indexOf(e), 1);
+    const urejeni = [...prosti].sort((a, b) => sredisce(a)[os] - sredisce(b)[os]);
+    for (let i = 0; i < urejeni.length; ) {
+      let j = i + 1;
+      while (j < urejeni.length && sredisce(urejeni[j])[os] - sredisce(urejeni[j - 1])[os] <= P.poravnaj) j++;
+      const skupina = urejeni.slice(i, j);
+      i = j;
       if (skupina.length < 2) continue;
-      // na karu ostanejo liki na črtah: cilj je središče prvega, premik le za cele kvadratke
-      const cilj = karo ? sredisce(prvi)[os] : skupina.reduce((v, e) => v + sredisce(e)[os], 0) / skupina.length;
+      const cilj = skupina.reduce((v, e) => v + sredisce(e)[os], 0) / skupina.length;
       for (const e of skupina) {
         const z = cilj - sredisce(e)[os];
         if (Math.abs(z) < 1e-6) continue;
-        if (karo && Math.abs(z / KARO - Math.round(z / KARO)) > 1e-6) continue;
         e.pts = e.pts.map((p) => (os ? [p[0], p[1] + z] : [p[0] + z, p[1]]));
         e.nova = true;
       }
@@ -153,9 +173,10 @@ export function urediDiagram(poteze, { karo = false } = {}) {
   }
   // 4. konci daljic in puščic na like
   // { p, sredina, lik } ali null. sredina: le rep puščice (prijemališče sile), ne daljica (ulomkova črta v liku).
-  const pripni = (P0, drugi, { rep = false } = {}) => {
+  const pripni = (P0, drugi, { rep = false, razen = null } = {}) => {
     let naj = null;
     for (const l of liki) {
+      if (l === razen) continue;
       const b = okvir(l.pts);
       const c = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
       const notri = znotraj(P0, l.pts);
@@ -190,7 +211,8 @@ export function urediDiagram(poteze, { karo = false } = {}) {
     if (pa) A = pa.p;
     // smer na 0°, 45°, 90° (od pripetega začetka) le pri novi ravni črti, nato konec na rob lika
     if (!e.ravna && (!pa || pa.sredina)) B = pripniKot(A, B);
-    const pb = pripni(B, A);
+    // konica sile iz središča ne gre na rob istega telesa (kratka sila mg bi se skrajšala)
+    const pb = pripni(B, A, { razen: pa?.sredina ? pa.lik : null });
     if (pb) B = pb.p;
     if (karo && !pa && !e.ravna) A = pripniTocko(A);
     if (d2(A, B) < 4) continue;
@@ -208,5 +230,7 @@ export function urediDiagram(poteze, { karo = false } = {}) {
     n.okvir = okvir(n.pts);
     return n;
   });
-  return { nove, odstrani: [...odstrani].sort((a, b) => a - b), spremenjenih };
+  // oblik: koliko likov, daljic in puščic je v izboru (0 in nič spremenjenega: ni česa urediti; sicer je že urejen)
+  const oblik = el.filter((e) => e.vrsta).length;
+  return { nove, odstrani: [...odstrani].sort((a, b) => a - b), spremenjenih, oblik };
 }

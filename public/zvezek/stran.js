@@ -1825,12 +1825,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return liki.length;
     },
     // Uredi diagram (ideja 43): skica v izboru postane urejen diagram (diagram.js). Konice puščic, narisane posebej, se
-    // zlijejo s puščico (izbrišejo); vse je en korak zgodovine. Vrne število spremenjenih potez (0: ni česa urediti).
+    // zlijejo s puščico (izbrišejo); vse je en korak zgodovine. Vrne število spremenjenih potez; 0 brez sprememb, -1
+    // ko so v izboru liki ali puščice, a je diagram že urejen.
     izborDiagram() {
       const st = izbor && strani[izbor.i];
       if (!st) return 0;
-      const { nove, odstrani, spremenjenih } = urediDiagram(izbor.poteze, { karo: naKaru(izbor.i) });
-      if (!spremenjenih) return 0;
+      const { nove, odstrani, spremenjenih, oblik } = urediDiagram(izbor.poteze, { karo: naKaru(izbor.i) });
+      if (!spremenjenih) return oblik ? -1 : 0;
       const zamenjane = [], odstranjene = [];
       izbor.poteze.forEach((s, k) => {
         const j = st.poteze.indexOf(s);

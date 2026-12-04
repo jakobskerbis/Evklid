@@ -474,6 +474,7 @@
   "zv.sel.diagram": "Ábra rendezése (egyenes alakzatok, nyilak az alakzatokhoz)",
   "zv.sel.diagramDone": "Az ábra rendezve. A Visszavonás visszahozza a vázlatot.",
   "zv.sel.diagramNone": "Itt nincs mit rendezni. Rajzolj dobozokat, köröket és nyilakat, majd jelöld ki őket lasszóval.",
+  "zv.sel.diagramTidy": "Az ábra már rendezett.",
   "zv.sel.fillNone": "Csak zárt, kiegyenesített alakzatot tölthetsz ki. Rajzold meg, és a végén tartsd egy helyben a tollat, hogy kiegyenesedjen.",
   "zv.search.parentOff": "A kézírásban való keresés ki van kapcsolva. A szülő a Fiók lapon kapcsolhatja be. A fülek és Evklid jegyzetei így is kereshetők.",
   "zv.parent.title": "Keresés a kézírásban a Füzetben",

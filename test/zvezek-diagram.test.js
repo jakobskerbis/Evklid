@@ -107,3 +107,53 @@ test("ideja 43 (pregled): na karu poravnava le za cele kvadratke (liki ostanejo 
   const e = { ...a, pts: a.pts.map(([x, y]) => [x + 200, y + 0, 0.5]) };
   assert.equal(urediDiagram([a, e], { karo: true }).spremenjenih, 0, "že poravnana");
 });
+
+test("ideja 43 (drugi pregled): kratka sila mg ostane cela, dolga os z majhno konico, drugi pritisk brez sprememb", () => {
+  const telo = skatla(300, 300, 440, 380); // središče (370, 340)
+  const mg = pero(crta([[371, 341], [370, 395]]));
+  const glava = pero(crta([[363, 386], [370, 396], [377, 386]], 2));
+  const r = urediDiagram([telo, mg, glava]);
+  const p = r.nove[1].pts;
+  assert.equal(vrstaRavne(p), "puscica");
+  assert.ok(blizu(p[0], [370, 340], 2) && p[1][1] > 392, `mg ${p[0]} → ${p[1]}`);
+  // os y (dolga 295) z 12 px konico
+  const os = pero(crta([[401, 600], [400, 305]]));
+  const k = pero(crta([[392, 316], [400, 304], [408, 316]], 2));
+  const o = urediDiagram([os, k]);
+  assert.deepEqual(o.odstrani, [1]);
+  assert.equal(vrstaRavne(o.nove[0].pts), "puscica");
+  // tri škatle s središči 130, 138, 146: vse v vrsto naenkrat; drugi pritisk nič ne spremeni (oblik > 0)
+  const s3 = [100, 300, 500].map((x, i) => skatla(x, 100 + 8 * i, x + 100, 160 + 8 * i));
+  const prvic = urediDiagram(s3);
+  const cy = prvic.nove.map((s) => (s.okvir.y0 + s.okvir.y1) / 2);
+  assert.ok(Math.max(...cy) - Math.min(...cy) < 1e-6, JSON.stringify(cy));
+  const drugic = urediDiagram(prvic.nove);
+  assert.equal(drugic.spremenjenih, 0);
+  assert.ok(drugic.oblik >= 3);
+});
+
+test("ideja 43 (drugi pregled): klanec in klada se ne poravnata, upor se zravna, polna stran hitro", () => {
+  const klanec = pero(crta([[100, 500], [500, 500], [500, 270], [102, 498]]));
+  const klada = pero(crta([[380, 330], [440, 296], [460, 330], [400, 364], [381, 331]]));
+  const r = urediDiagram([klanec, klada]);
+  for (const s of r.nove) if (s.r) assert.ok(s.okvir.x1 > 0); // brez napake
+  const ok = (s) => [(s.okvir.x0 + s.okvir.x1) / 2, (s.okvir.y0 + s.okvir.y1) / 2];
+  const k0 = urediDiagram([klanec]).nove[0], k1 = r.nove[0];
+  assert.ok(blizu(ok(k0), ok(k1), 0.01), "klanec ni premaknjen zaradi klade");
+  // upor 60 × 16 postane pravokotnik
+  const upor = skatla(200, 200, 260, 216);
+  assert.equal(urediDiagram([upor]).nove[0].r, 1);
+  // 3000 potez (100 škatel, 400 črt, ostalo črke): pod 1,5 s tudi na počasnejši napravi
+  const poteze = [];
+  for (let i = 0; i < 100; i++) poteze.push(skatla(40 + (i % 10) * 70, 40 + Math.floor(i / 10) * 100, 90 + (i % 10) * 70, 90 + Math.floor(i / 10) * 100));
+  for (let i = 0; i < 400; i++) poteze.push(pero(crta([[20 + (i % 20) * 38, 20 + Math.floor(i / 20) * 50], [50 + (i % 20) * 38, 60 + Math.floor(i / 20) * 50]])));
+  while (poteze.length < 3000) {
+    const x = (poteze.length * 37) % 760, y = (poteze.length * 53) % 1080;
+    poteze.push(pero(crta([[x, y], [x + 4, y + 12], [x + 8, y]], 2)));
+  }
+  const t0 = performance.now();
+  urediDiagram(poteze);
+  const ms = performance.now() - t0;
+  console.log(`# uredi diagram, 3000 potez: ${Math.round(ms)} ms (manjše je boljše; cilj pod 500 ms)`);
+  assert.ok(ms < 1500, `${ms} ms`);
+});
