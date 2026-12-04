@@ -3031,3 +3031,75 @@ test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisa
     }
   });
 });
+
+test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipkami, laserski kazalec zbledi in se ne shrani", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Predstavitev" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [pz(100, 100), pz(200, 300)], predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).status, 200);
+    await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: {} });
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 1280, height: 720 } });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const shranjeno = async () => (await a.c(`${pot}/${z.id}`)).body.strani.map((x) => x.razlicica);
+      const prej = await shranjeno();
+      await p.locator("[data-zv-predstavi]").click();
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor();
+      assert.equal(await p.locator(".zv-glava").isVisible(), false);
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "1 / 2");
+      // cela pokončna stran na ležečem zaslonu (višina strani ≤ višina zaslona)
+      await p.waitForFunction(() => {
+        const s = Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[2]);
+        return s * 1120 <= innerHeight + 1 && s * 1120 > innerHeight * 0.9;
+      }, null, { timeout: 5000 });
+      // laser: rdeča sled, ki zbledi
+      const laser = p.locator(".zv-laser");
+      const box = await laser.boundingBox();
+      await p.mouse.move(box.x + 500, box.y + 300);
+      await p.mouse.down();
+      for (let k = 1; k <= 10; k++) await p.mouse.move(box.x + 500 + k * 20, box.y + 300 + k * 5);
+      const rdecih = () =>
+        p.evaluate(() => {
+          const cv = document.querySelector(".zv-laser");
+          const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+          let n = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && d[i] > 200 && d[i + 1] < 120) n++;
+          return n;
+        });
+      assert.ok((await rdecih()) > 100, "rdeča sled");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/72-predstavitev.png` });
+      await p.mouse.up();
+      await p.waitForFunction(() => {
+        const cv = document.querySelector(".zv-laser");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return false;
+        return true;
+      }, null, { timeout: 3000 });
+      // naprej in nazaj
+      await p.keyboard.press("ArrowRight");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
+      assert.equal(await p.locator('[data-pr="naprej"]').isDisabled(), true);
+      await p.keyboard.press("PageUp");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "1 / 2");
+      // Esc konča; na strani se ni nič spremenilo
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor({ state: "detached" });
+      // glava in trak strani spet vidna (orodij na računalniku ni: zvezek je tam samo za gledanje)
+      assert.equal(await p.locator(".zv-glava").isVisible(), true);
+      assert.equal(await p.locator(".zv-trak").isVisible(), true);
+      assert.equal(await p.locator(".zv-predstavitev-plast").count(), 0);
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "2");
+      await p.waitForTimeout(1500);
+      assert.deepEqual(await shranjeno(), prej);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

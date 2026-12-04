@@ -852,3 +852,17 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-bralnik-besedilo p[aria-current] { border-inline-start-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 body.zv-epapir .zv-bralnik-besedilo p[aria-current] { background: none; border-inline-start-color: #000; outline: 2px solid #000; }
 .zv-bralnik-vir { display: block; font-size: max(0.55em, 0.8rem); font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+/* Predstavitev (ideja 42): le stran čez cel zaslon na temni podlagi; laserski kazalec v plasti nad stranjo */
+.zv-urejevalnik.zv-predstavitev { position: fixed; inset: 0; z-index: 60; background: #15181d; }
+.zv-predstavitev :is(.zv-glava, .zv-orodja, .zv-trak, .zv-opomba, .zv-jezicki, .zv-zgodovina) { display: none !important; }
+.zv-predstavitev .zv-platno-ovoj { position: absolute; inset: 0; }
+.zv-predstavitev .zv-drsniki { display: none; }
+.zv-predstavitev-plast { position: absolute; inset: 0; z-index: 5; }
+.zv-laser { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.zv-predstavitev-gumbi { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 999px; background: rgba(21, 24, 29, 0.72); color: #fff; opacity: 0.55; transition: opacity 0.2s; }
+.zv-predstavitev-gumbi:is(:hover, :focus-within) { opacity: 1; }
+.zv-predstavitev-gumbi .zv-gumb { color: #fff; }
+.zv-predstavitev-gumbi .zv-gumb:disabled { opacity: 0.35; }
+.zv-predstavitev-stran { min-width: 3.5em; text-align: center; font: 600 14px var(--font); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .zv-predstavitev-gumbi { transition: none; } }
