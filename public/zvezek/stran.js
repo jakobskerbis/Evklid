@@ -1616,6 +1616,17 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       obSpremembi(st);
       return true;
     },
+    // Elementi (funkcija 28): poteze (levi zgornji kot točk v 0, 0) na sredino vidnega dela strani i, na kvadratek in
+    // na strani; en korak zgodovine, vstavljene so izbrane (premik in povečava z lasom). false: ni prostora.
+    vstavi(i, poteze) {
+      const st = strani[i];
+      if (!st || !poteze.length || samoBranje || st.poteze.length + poteze.length > MAX_POTEZ) return false;
+      const nove = poteze.map((s) => ({ ...s, pts: s.pts.map((p) => [...p]) }));
+      const b = okvirIzbora(nove);
+      const [cx, cy] = vSvet(vw / 2, vh / 2);
+      const dx = Math.round((cx - b.w / 2) / KARO) * KARO, dy = Math.round((cy - oy(i) - b.h / 2) / KARO) * KARO;
+      return dodajIzbor(i, premakni(nove, omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx, dy }, { W, H })));
+    },
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {
       return { x: (b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };

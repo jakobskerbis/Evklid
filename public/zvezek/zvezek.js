@@ -15,7 +15,8 @@ import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA, risiPotezo } from "./stran.js";
+import { VGRAJENI, zapisElementa, potezeElementa, potezeVgrajenega, narisiSlicico as slicicaElementa } from "./elementi.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
@@ -443,6 +444,77 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (prej !== jePapirTemen()) (pogon?.narisi(), izrisiSlicice());
   });
   temaOpazovalec.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  // Elementi (funkcija 28): pripravljeni in shranjeni narisi; dotik sličice vstavi element na vidno stran kot izbor.
+  // Ozadje sličic je papir na zaslonu (na temnem papirju je črnilo svetlo).
+  const ozadjeSlicic = () => (jePapirTemen() ? BARVE_PAPIRJA.temen : "#fffefb");
+  async function izberiElement() {
+    let moji = [], napakaSeznama = null;
+    try {
+      moji = (await shramba.elementi()).elementi || [];
+    } catch (e) {
+      napakaSeznama = e;
+    }
+    const ploscica = (v, ime, brisi = null) =>
+      `<span class="zv-element"><label class="zv-element-izbira"><input type="radio" name="element" value="${esc(v)}"><canvas aria-hidden="true" data-slicica="${esc(v)}"></canvas><span dir="auto">${esc(ime)}</span></label>${
+        brisi ? `<button type="button" class="ghost zv-gumb zv-element-brisi" data-element-brisi="${brisi}" aria-label="${esc(`${t("zv.elements.delete")}: ${ime}`)}" title="${esc(t("zv.elements.delete"))}">${icon("trash-2")}</button>` : ""
+      }</span>`;
+    const html = `<h2>${esc(t("zv.elements.title"))}</h2>
+      <fieldset class="zv-elementi"><legend>${esc(t("zv.elements.builtin"))}</legend>${Object.keys(VGRAJENI).map((k) => ploscica(`v:${k}`, t(`zv.el.${k}`))).join("")}</fieldset>
+      <fieldset class="zv-elementi" data-moji><legend>${esc(t("zv.elements.mine"))}</legend>${moji.map((e) => ploscica(`m:${e.id}`, e.ime, e.id)).join("")}
+      <p class="muted zv-elementi-prazno"${moji.length ? " hidden" : ""}>${esc(t(napakaSeznama ? "zv.elements.offline" : "zv.elements.none"))}</p></fieldset>`;
+    const poteze = (v) => (v.startsWith("v:") ? potezeVgrajenega(v.slice(2)) : potezeElementa(moji.find((e) => `m:${e.id}` === v)?.vsebina));
+    const r = await okence(html, {
+      t,
+      esc,
+      potrdi: t("zv.elements.insert"),
+      razred: "zv-okence-elementi",
+      ob: (d) => {
+        for (const cv of d.querySelectorAll("canvas[data-slicica]")) slicicaElementa(cv, poteze(cv.dataset.slicica), { risiPotezo, ozadje: ozadjeSlicic() });
+        d.addEventListener("click", async (e) => {
+          // dotik sličice (miška, prst) takoj vstavi; tipkovnica izbere s puščicami in potrdi z »Vstavi«
+          if (e.target.closest(".zv-element-izbira") && e.detail > 0) return void setTimeout(() => d.querySelector("form")?.requestSubmit(), 0);
+          const b = e.target.closest("[data-element-brisi]");
+          if (!b) return;
+          const el = moji.find((x) => String(x.id) === b.dataset.elementBrisi);
+          if (!el) return;
+          const da = await okence(`<p>${esc(t("zv.elements.deleteAsk", { name: el.ime }))}</p>`, { t, esc, potrdi: t("zv.elements.delete"), nevarno: true });
+          if (!da) return;
+          try {
+            await shramba.izbrisiElement(el.id);
+          } catch (err) {
+            return c.napaka(err);
+          }
+          moji = moji.filter((x) => x !== el);
+          b.closest(".zv-element").remove();
+          d.querySelector(".zv-elementi-prazno").hidden = moji.length > 0;
+          d.querySelector('input[name="element"]')?.focus();
+          D.toast(t("zv.elements.deleted"));
+        });
+      },
+    });
+    if (!r?.element) return;
+    const p = poteze(r.element);
+    if (!p.length) return;
+    if (!pogon.vstavi(pogon.tekoca, p)) return D.toast(t("zv.sel.full"));
+    fokusUredi();
+  }
+  // Izbor z lasom → »Shrani kot element« (funkcija 28): ime, nato na strežnik (vsi zvezki, vse naprave).
+  async function shraniKotElement() {
+    const izb = pogon.izbor;
+    const vsebina = izb && zapisElementa(izb.poteze);
+    if (!vsebina?.poteze.length) return D.toast(t("zv.element.empty"));
+    const v = await okence(
+      `<h2>${esc(t("zv.element.title"))}</h2><canvas class="zv-element-predogled" aria-hidden="true"></canvas><label class="zv-polje"><span>${esc(t("zv.element.name"))}</span><input name="naslov" maxlength="40" required placeholder="${esc(t("zv.element.namePh"))}" autocomplete="off"></label>`,
+      { t, esc, potrdi: t("zv.save"), ob: (d) => slicicaElementa(d.querySelector("canvas"), potezeElementa(vsebina), { risiPotezo, ozadje: ozadjeSlicic(), w: 160, h: 110 }) },
+    );
+    if (!v?.naslov?.trim()) return;
+    try {
+      await shramba.shraniElement(v.naslov.trim().slice(0, 40), vsebina);
+    } catch (err) {
+      return c.napaka(err);
+    }
+    D.toast(t("zv.element.saved"));
+  }
   async function izberiPapir() {
     const html = `<h2>${esc(t("zv.paper.title"))}</h2><p class="muted">${esc(t("zv.paper.note"))}</p><fieldset class="zv-papirji-barve"><legend class="sr-only">${esc(t("zv.paper.title"))}</legend>${IZBIRE_PAPIRJA.map(
       (v) => `<label class="zv-papir-barva"><input type="radio" name="papir" value="${v}"${v === izbranPapir ? " checked" : ""}><span class="zv-papir-vzorec zv-pv-${v}" aria-hidden="true"></span><span>${esc(t(`zv.paper.${v}`))}</span></label>`,
@@ -521,6 +593,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     // (miška na računalniku tega ne potrebuje).
     nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
     papir: { odpri: () => izberiPapir().catch((err) => c.napaka(err)) },
+    elementi: { odpri: () => izberiElement().catch((err) => c.napaka(err)) },
   });
   async function nastavitveZvezka() {
     if (!pogon) return;
@@ -1683,6 +1756,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (pogon.izborZapolni()) fokusUredi('[data-uredi="zapolni"]');
       else D.toast(t("zv.sel.fillNone"));
     }
+    else if (dejanje === "element") shraniKotElement().catch((err) => D.toast(napakaBesedilo(err)));
     else if (dejanje === "kopiraj") {
       pogon.izborKopiraj();
       D.toast(t("zv.sel.copied"));
