@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, BARVE_PAPIRJA } from "./stran.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
@@ -119,9 +119,11 @@ export async function showZvezek(deps) {
   }
   await knjiznica();
 }
-// E-papir velja le v odprtem zvezku; tudi če se urejevalnik ni odprl do konca (napaka med odpiranjem), ga ob odhodu ni.
+// E-papir in barva papirja veljata le v odprtem zvezku (sličice v knjižnici so vedno na kremnem papirju);
+// tudi če se urejevalnik ni odprl do konca (napaka med odpiranjem), ju ob odhodu ni.
 const brezEpapirja = () => {
   nastaviEpapir(false);
+  nastaviPapir("kremen");
   document.body.classList.remove("zv-epapir");
 };
 export async function leaveZvezek() {
@@ -388,9 +390,9 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   };
   uporabiEpapir(zacetniEpapir());
   // barva papirja (funkcija 26): razred za Evklidove zapise in ozadje sličic; »samodejno« sledi temi aplikacije
-  let izbiraPapirja = izbraniPapir();
+  let izbranPapir = izbraniPapir();
   const uporabiPapir = () => {
-    const p = dejanskiPapir(izbiraPapirja);
+    const p = dejanskiPapir(izbranPapir);
     nastaviPapir(p);
     koren.classList.toggle("zv-papir-temen", jePapirTemen());
     koren.style.setProperty("--zv-papir", jeEpapir() ? "#fff" : BARVE_PAPIRJA[p]);
@@ -398,21 +400,21 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   uporabiPapir();
   const temaOpazovalec = new MutationObserver(() => {
     if (!koren.isConnected) return temaOpazovalec.disconnect();
-    if (izbiraPapirja !== "auto") return;
+    if (izbranPapir !== "auto") return;
     const prej = jePapirTemen();
     uporabiPapir();
     if (prej !== jePapirTemen()) (pogon?.narisi(), izrisiSlicice());
   });
   temaOpazovalec.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   async function izberiPapir() {
-    const html = `<h2>${esc(t("zv.paper.title"))}</h2><p class="muted">${esc(t("zv.paper.note"))}</p><fieldset class="zv-papirji-barve">${IZBIRE_PAPIRJA.map(
-      (v) => `<label class="zv-papir-barva"><input type="radio" name="papir" value="${v}"${v === izbiraPapirja ? " checked" : ""}><span class="zv-papir-vzorec zv-pv-${v}" aria-hidden="true"></span><span>${esc(t(`zv.paper.${v}`))}</span></label>`,
+    const html = `<h2>${esc(t("zv.paper.title"))}</h2><p class="muted">${esc(t("zv.paper.note"))}</p><fieldset class="zv-papirji-barve"><legend class="sr-only">${esc(t("zv.paper.title"))}</legend>${IZBIRE_PAPIRJA.map(
+      (v) => `<label class="zv-papir-barva"><input type="radio" name="papir" value="${v}"${v === izbranPapir ? " checked" : ""}><span class="zv-papir-vzorec zv-pv-${v}" aria-hidden="true"></span><span>${esc(t(`zv.paper.${v}`))}</span></label>`,
     ).join("")}</fieldset>`;
     const r = await okence(html, { t, esc, potrdi: t("zv.save"), razred: "zv-okence-papir" });
-    if (!r || !IZBIRE_PAPIRJA.includes(r.papir) || r.papir === izbiraPapirja) return;
-    izbiraPapirja = r.papir;
+    if (!r || !IZBIRE_PAPIRJA.includes(r.papir) || r.papir === izbranPapir) return;
+    izbranPapir = r.papir;
     try {
-      localStorage.setItem(PAPIR_KEY, izbiraPapirja);
+      localStorage.setItem(PAPIR_KEY, izbranPapir);
     } catch {}
     uporabiPapir();
     pogon?.narisi();
@@ -971,13 +973,17 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     cv.width = STRAN_W;
     cv.height = STRAN_H;
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
+    // in na svetlem papirju (temni papir je le prikaz na tej napravi, prepis bere svetlo stran)
     const ep = jeEpapir();
+    const pp = papirZdaj();
     nastaviEpapir(false);
+    nastaviPapir("bel");
     try {
       // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
       risiStran(cv.getContext("2d"), { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
+      nastaviPapir(pp);
     }
     const url = cv.toDataURL("image/jpeg", 0.85);
     cv.width = cv.height = 0;
@@ -2269,6 +2275,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       }
     },
     async zapri() {
+      temaOpazovalec.disconnect();
       lekcija?.unici();
       lekcija = null;
       povecava?.unici();

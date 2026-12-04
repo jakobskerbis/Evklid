@@ -90,6 +90,7 @@ export const BARVE_PAPIRJA = Object.freeze({ kremen: "#fffefb", bel: "#ffffff", 
 let papir = "kremen";
 export const nastaviPapir = (p) => (papir = Object.hasOwn(BARVE_PAPIRJA, p) ? p : "kremen");
 export const jePapirTemen = () => papir === "temen" && !epapir;
+export const papirZdaj = () => papir;
 const svetlo = new Map();
 // temno črnilo svetlo za temen papir: svetlost L → max(L, 0,92 − 0,6 L) v prostoru HSL (črno → skoraj belo)
 export function crniloNaTemnem(hex) {
@@ -101,10 +102,10 @@ export function crniloNaTemnem(hex) {
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
   let h = 0;
-  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   const L = Math.max(l, 0.92 - 0.6 * l);
   const c = (1 - Math.abs(2 * L - 1)) * s, x = c * (1 - Math.abs(((h % 2) + 2) % 2 - 1)), o = L - c / 2;
-  const [r1, g1, b1] = h < 1 && h >= 0 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+  const [r1, g1, b1] = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
   const izhod = `#${[r1, g1, b1].map((v) => Math.round((v + o) * 255).toString(16).padStart(2, "0")).join("")}`;
   svetlo.set(hex, izhod);
   return izhod;
@@ -187,7 +188,7 @@ export function risiPotezo(c, s) {
     c.restore();
   } else if (s.o === "oznacevalec") {
     c.save();
-    c.globalAlpha = epapir ? 0.2 : 0.38;
+    c.globalAlpha = epapir ? 0.2 : jePapirTemen() ? 0.5 : 0.38;
     c.strokeStyle = epapir ? "#000" : OZN_BARVA;
     c.lineWidth = polmer(s) * 2;
     c.lineCap = s.r ? "butt" : "round";
@@ -533,8 +534,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       transformacija(cs, aktivna.i);
       cs.save();
       cs.lineWidth = 1.2 / kam.s;
-      cs.strokeStyle = "rgba(15, 23, 42, 0.55)";
-      cs.fillStyle = "rgba(255, 255, 255, 0.35)";
+      cs.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.7)" : "rgba(15, 23, 42, 0.55)";
+      cs.fillStyle = jePapirTemen() ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.35)";
       cs.beginPath();
       cs.arc(x, y, (aktivna.rZaslon ?? RADIRKA_PX[1]) / kam.s, 0, 2 * Math.PI);
       cs.fill();

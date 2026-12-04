@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE, zapolnljiva, razrezi } from "../public/zvezek/poteza.js";
 import { svgStrani } from "../public/zvezek/tisk.js";
+import { crniloNaTemnem } from "../public/zvezek/stran.js";
 import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, jeMnogokotnik, jeElipsa, jePuscica, tockePuscice, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
@@ -511,4 +512,25 @@ test("predloge strani (funkcija 25): Cornell, tedenski plan, laboratorijsko poro
   assert.equal(napisPredloge("cornell.povzetek"), "[cornell.povzetek]");
   nastaviNapisePredlog(null);
   assert.equal(napisPredloge("cornell.povzetek"), "");
+});
+
+test("barva papirja (funkcija 26): na temnem papirju črnilo obdrži odtenek, temno postane svetlo", () => {
+  const hsl = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: h * 60, l: (mx + mn) / 2, d };
+  };
+  for (const b of Object.values(PERO_BARVE)) {
+    const [a, z] = [hsl(b), hsl(crniloNaTemnem(b))];
+    assert.ok(z.l >= 0.55, `${b} svetlo na temnem (${z.l})`);
+    // pri sivih (malo barve) je odtenek le zaokrožitev
+    if (a.d > 0.2) assert.ok(Math.min(Math.abs(a.h - z.h), 360 - Math.abs(a.h - z.h)) < 3, `${b} isti odtenek (${a.h} → ${z.h})`);
+  }
+  // rdeča z več modre kot zelene (roza) ostane roza, ne postane zelena
+  assert.ok(hsl(crniloNaTemnem("#D81B60")).h > 300);
+  assert.equal(crniloNaTemnem("#000000"), "#ebebeb");
+  assert.equal(crniloNaTemnem("ni barva"), "ni barva");
 });

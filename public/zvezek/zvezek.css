@@ -766,4 +766,5 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-pv-bel { background-color: #fff; }
 .zv-pv-rumen { background-color: #fbf3d5; }
 .zv-pv-temen { background-color: #1d2330; background-image: linear-gradient(rgba(150, 180, 230, 0.45) 1px, transparent 1px); }
+.dark .zv-papir-vzorec { border-color: #6b7a90; }
 .zv-pv-auto { background: linear-gradient(135deg, #fffefb 50%, #1d2330 50%); }
