@@ -295,6 +295,20 @@ export function narisiSlicico(platno, stran) {
   risiStran(c, stran, 1 / (k * dpr));
 }
 
+// Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.
+export function narisiIzrez(platno, stran, ob, { sirina = 220, visina = 72 } = {}) {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const rob = 6;
+  const x0 = ob[0] - rob, y0 = ob[1] - rob, rw = ob[2] - ob[0] + 2 * rob, rh = ob[3] - ob[1] + 2 * rob;
+  const k = Math.min(sirina / rw, visina / rh, 1);
+  platno.style.width = `${Math.round(rw * k)}px`;
+  platno.width = Math.max(1, Math.round(rw * k * dpr));
+  platno.height = Math.max(1, Math.round(rh * k * dpr));
+  const c = platno.getContext("2d");
+  c.setTransform(k * dpr, 0, 0, k * dpr, -x0 * k * dpr, -y0 * k * dpr);
+  risiStran(c, stran, 1 / (k * dpr), { x0, y0, x1: x0 + rw, y1: y0 + rh });
+}
+
 // oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze, predmeti }] (poteze s pts).
 // nastavitve(): { orodje: "pero" | "oznacevalec" | "radirka" | "laso", barva, debelina }.
 // Živi predmeti Evklida (public/zvezek/evklid.js) so elementi v plasti nad osnovo; pogon jih postavlja ob vsakem izrisu,
@@ -1368,8 +1382,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
     naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
-    pojdiNaStran(i) {
-      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s;
+    // y: mesto na strani (oznaka zapisa, funkcija 23), ki naj bo v zgornji tretjini zaslona
+    pojdiNaStran(i, y = null) {
+      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - vh / 3 / kam.s) : 0);
       omeji();
       narisi();
     },

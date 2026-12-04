@@ -4,6 +4,7 @@
 import { configureKeyboard, hideKeyboard } from "../tipkovnica-lena.js";
 import { izracunaj, presodiKorak, MAX_VNOS, MAX_VRSTIC_IZPELJAVE } from "./evklid.js";
 import { PERO_BARVE, UCENCEVE_BARVE } from "./poteza.js";
+import { OZNAKE, BARVE_OZNAK, IKONE_OZNAK } from "./oznake.js";
 
 // lucide »clipboard-paste« (public/icons.js je skupen, ikona je le tu)
 // polnilo (funkcija 21): vedro z barvo
@@ -13,13 +14,13 @@ const PRILEPI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 // Okence ob izboru: postavi se nad izbor (ali pod njega, če zgoraj ni prostora), vedno na zaslonu. Spodnja vrsta ureja
 // izbor (funkcija 1: barva, kopiraj, izreži, izbriši; premik in povečava z vlekom). Dotik z lasom na prazno mesto, ko je
 // kaj kopirano, pokaže le »Prilepi«. obUredi(dejanje, barva).
-export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = () => {} }) {
+export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = () => {}, obOznaci = () => {} }) {
   const el = document.createElement("div");
   el.className = "zv-izbor-okence";
   el.setAttribute("role", "toolbar");
   el.setAttribute("aria-label", t("zv.lasso"));
   el.hidden = true;
-  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="skica">${icon("spline")}<span>${esc(t("zv.sketch"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="vprasaj">${icon("message-circle")}<span>${esc(t("zv.ask.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="latex" title="${esc(t("zv.copyAs.btn"))}">${icon("sigma")}<span>${esc(t("zv.copyAs.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>
+  el.innerHTML = `<button type="button" class="zv-izbor-gumb" data-namen="racun">${icon("calculator")}<span>${esc(t("zv.calc"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="graf">${icon("chart-spline")}<span>${esc(t("zv.graph"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="tabela">${icon("table")}<span>${esc(t("zv.table"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="skica">${icon("spline")}<span>${esc(t("zv.sketch"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="korak">${icon("list-checks")}<span>${esc(t("zv.step"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="namig">${icon("lightbulb")}<span>${esc(t("zv.hint.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="vprasaj">${icon("message-circle")}<span>${esc(t("zv.ask.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-namen="latex" title="${esc(t("zv.copyAs.btn"))}">${icon("sigma")}<span>${esc(t("zv.copyAs.btn"))}</span></button><button type="button" class="zv-izbor-gumb" data-oznaci aria-expanded="false" title="${esc(t("zv.tag.btn"))}">${icon("flag")}<span>${esc(t("zv.tag.btn"))}</span></button><button type="button" class="zv-gumb" data-namen="" aria-label="${esc(t("zv.close"))}" title="${esc(t("zv.close"))}">${icon("x")}</button>
     <div class="zv-izbor-uredi" role="group" aria-label="${esc(t("zv.sel.edit"))}">
       ${UCENCEVE_BARVE.map((b) => `<button type="button" class="zv-gumb" data-uredi="barva" data-barva-izbora="${b}" aria-label="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}" title="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}"><span class="zv-pika" style="background:${PERO_BARVE[b]}"></span></button>`).join("")}
       <button type="button" class="zv-gumb" data-uredi="zapolni" aria-label="${esc(t("zv.sel.fill"))}" title="${esc(t("zv.sel.fill"))}">${POLNILO_IKONA}</button>
@@ -27,23 +28,42 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
       <button type="button" class="zv-gumb" data-uredi="izrezi" aria-label="${esc(t("zv.sel.cut"))}" title="${esc(t("zv.sel.cut"))}">${icon("scissors")}</button>
       <button type="button" class="zv-gumb" data-uredi="izbrisi" aria-label="${esc(t("zv.sel.delete"))}" title="${esc(t("zv.sel.delete"))}">${icon("trash-2")}</button>
     </div>
+    <div class="zv-izbor-oznake" role="group" aria-label="${esc(t("zv.tag.btn"))}">
+      ${OZNAKE.map((v) => `<button type="button" class="zv-izbor-gumb" data-oznaka="${v}" style="--zv-oznaka:${BARVE_OZNAK[v]}">${icon(IKONE_OZNAK[v])}<span>${esc(t(`zv.tag.${v}`))}</span></button>`).join("")}
+      <button type="button" class="zv-gumb" data-oznaci-nazaj aria-label="${esc(t("zv.tag.back"))}" title="${esc(t("zv.tag.back"))}">${icon("arrow-left")}</button>
+    </div>
     <button type="button" class="zv-izbor-gumb zv-izbor-prilepi" data-uredi="prilepi">${PRILEPI_IKONA}<span>${esc(t("zv.sel.paste"))}</span></button>`;
   oder.append(el);
   // Dotik okenca ne sme začeti poteze na platnu pod njim.
   el.addEventListener("pointerdown", (e) => e.stopPropagation());
+  // Označi (funkcija 23): okence pokaže le izbiro oznake, »Nazaj« vrne vse gumbe
+  let zadnjiR = null;
+  const izbiram = (da) => {
+    el.classList.toggle("zv-izbor-izbiram", da);
+    el.querySelector("[data-oznaci]").setAttribute("aria-expanded", String(da));
+    if (zadnjiR) api.postavi(zadnjiR);
+    el.querySelector(da ? "[data-oznaka]" : "[data-oznaci]")?.focus();
+  };
   el.addEventListener("click", (e) => {
+    if (e.target.closest("button[data-oznaci]")) return izbiram(true);
+    if (e.target.closest("button[data-oznaci-nazaj]")) return izbiram(false);
+    const oz = e.target.closest("button[data-oznaka]");
+    if (oz) return obOznaci(oz.dataset.oznaka);
     const u = e.target.closest("button[data-uredi]");
     if (u) return obUredi(u.dataset.uredi, u.dataset.barvaIzbora || null);
     const b = e.target.closest("button[data-namen]");
     if (b) obIzberi(b.dataset.namen || null);
   });
   let lepim = false;
-  return {
+  const api = {
     get lepim() {
       return !el.hidden && lepim;
     },
     // r: okvir izbora na zaslonu (pogon.naZaslonu) ali null (skrij); prilepi: le gumb »Prilepi« (dotik na prazno mesto)
     postavi(r, { prilepi = false } = {}) {
+      // nov izbor ali skrito okence: spet vsi gumbi (izbira oznake velja le za izbor, ob katerem se je odprla)
+      if (!r || prilepi || el.hidden) el.classList.remove("zv-izbor-izbiram");
+      zadnjiR = r && !prilepi ? r : null;
       // mesto za lepljenje izven zaslona (premik strani): okence se skrije, ne ostane prilepljeno ob robu
       if (!r || (prilepi && (r.x < 0 || r.y < 0 || r.x > r.vw || r.y > r.vh))) return void (el.hidden = true);
       lepim = prilepi;
@@ -57,6 +77,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
     },
     unici: () => el.remove(),
   };
+  return api;
 }
 
 // Besedilo v odložišče (funkcija 22). besedilo je niz ali Promise niza: Safari dovoli kopiranje le med dotikom, zato

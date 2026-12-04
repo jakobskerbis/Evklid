@@ -647,6 +647,108 @@ test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odloži
   });
 });
 
+test("Zvezek: Oznake zapisov (funkcija 23): laso → Označi → Ponovi; značka, seznam v kazalu z izrezom, skok, radirka", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Oznake" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p, 100, 560);
+      await p.locator('[data-orodje="laso"]').click();
+      const izberi = async () => {
+        await poteza(p, elipsa(141, 575, 80, 45));
+        await p.locator(".zv-izbor-okence [data-oznaci]").click();
+      };
+      await izberi();
+      // izbira oznake: le tri oznake in »Nazaj«; »Nazaj« vrne vse gumbe
+      const okence = p.locator(".zv-izbor-okence");
+      await okence.locator('[data-oznaka="ponovi"]').waitFor({ state: "visible" });
+      assert.equal(await okence.locator('[data-namen="racun"]').isVisible(), false);
+      assert.equal(await okence.locator("[data-oznaci]").getAttribute("aria-expanded"), "true");
+      await okence.locator("[data-oznaci-nazaj]").click();
+      await okence.locator('[data-namen="racun"]').waitFor({ state: "visible" });
+      assert.equal(await okence.locator('[data-oznaka="ponovi"]').isVisible(), false);
+      await okence.locator("[data-oznaci]").click();
+      await okence.locator('[data-oznaka="ponovi"]').click();
+      const znacka = p.locator('.zv-predmet[data-vrsta="oznaka"]');
+      await znacka.waitFor({ state: "visible", timeout: 10000 });
+      assert.equal((await znacka.textContent()).trim(), "Ponovi");
+      assert.equal(await okence.isVisible(), false, "izbor se zapre");
+      // značka je nad zapisom (ne čez njega)
+      const [zb, zapis] = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const b = document.querySelector('.zv-predmet[data-vrsta="oznaka"]').getBoundingClientRect();
+        return [{ x: (b.left + b.width / 2 - r.left) / ks + kx, y: (b.top + b.height / 2 - r.top) / ks + ky, spodaj: (b.bottom - r.top) / ks + ky }, null];
+      });
+      void zapis;
+      assert.ok(zb.spodaj <= 562, JSON.stringify(zb));
+      // ista oznaka na istem mestu se ne podvoji
+      await izberi();
+      await okence.locator('[data-oznaka="ponovi"]').click();
+      await p.locator("#toast", { hasText: "že označen" }).waitFor({ timeout: 10000 });
+      assert.equal(await znacka.count(), 1);
+      // druga oznaka: Pomembno
+      await izberi();
+      await okence.locator('[data-oznaka="pomembno"]').click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="oznaka"]').length === 2, null, { timeout: 10000 });
+      await posnetek(p, "46-oznake");
+      const shranjeno = await streznik(p, a.sid, z.id);
+      const oz = shranjeno.strani[0].vsebina.predmeti.filter((x) => x.vrsta === "oznaka");
+      assert.deepEqual(oz.map((x) => x.vnos).sort(), ["pomembno", "ponovi"]);
+      assert.ok(oz.every((x) => Array.isArray(x.ob) && x.ob[1] < 570 && x.ob[3] > 580), JSON.stringify(oz));
+      // kazalo: seznam »Označeno« z izrezom označenega dela strani; dotik skoči na mesto oznake
+      await p.locator("[data-zv-kazalo]").click();
+      const seznam = p.locator(".zv-okence-kazalo .zv-oznake");
+      await seznam.waitFor({ state: "visible", timeout: 10000 });
+      assert.equal(await seznam.locator("[data-zv-na-stran]").count(), 2);
+      assert.deepEqual(await seznam.locator("h4 > span:first-of-type").allTextContents(), ["Ponovi", "Pomembno"]);
+      const izrez = await seznam.locator("canvas.zv-oznaka-izrez").first().evaluate((cv) => {
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let crnilo = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] < 120 && d[i + 2] > 80) crnilo++;
+        return { w: cv.width, h: cv.height, crnilo };
+      });
+      assert.ok(izrez.w > 40 && izrez.h > 10 && izrez.crnilo > 20, JSON.stringify(izrez));
+      await posnetek(p, "47-oznake-kazalo");
+      const ky = async () => Number((await p.locator(".zv-oder").getAttribute("data-kamera")).split(",")[1]);
+      const prej = await ky();
+      await seznam.locator("[data-zv-na-stran]").first().click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      await p.waitForFunction((prej) => Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[1]) > prej + 100, prej, { timeout: 10000 });
+      // iskanje najde ime oznake
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=q]").fill("pomembno");
+      await p.locator(".zv-okence-kazalo .zv-zadetek").waitFor({ timeout: 10000 });
+      assert.match(await p.locator(".zv-okence-kazalo .zv-zadetek").textContent(), /Oznaka/);
+      await p.locator('.zv-okence-kazalo button[value="ok"]').click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+      // radirka zbriše značko (zapis pod njo ostane), Razveljavi jo vrne
+      const poteze = await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze);
+      const prva = await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const b = document.querySelector('.zv-predmet[data-vrsta="oznaka"]').getBoundingClientRect();
+        return { x: (b.left + b.width / 2 - r.left) / ks + kx, y: (b.top + b.height / 2 - r.top) / ks + ky };
+      });
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, [[prva.x - 4, prva.y], [prva.x + 4, prva.y]]);
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="oznaka"]').length === 1, null, { timeout: 10000 });
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), poteze, "zapis ostane");
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="oznaka"]').length === 2, null, { timeout: 10000 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);
