@@ -469,7 +469,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 5);
+      assert.equal(okno.length, 6, "tri barve, dve debelini, samo pisalo");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -802,4 +802,153 @@ test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa
       await ctx.close();
     }
   }, { scanReadTaskFn });
+});
+
+// Nastavitve zvezka (ideja 18, j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno
+const pisanje = {
+  // odpre okence, vrne [izbrano, besedilo »Zdaj …«] in ga zapre (Prekliči)
+  async preberi(p) {
+    await p.locator("[data-nastavitve]").click();
+    const d = p.locator("dialog.zv-okence");
+    await d.waitFor();
+    const r = [await d.locator("input[name=pisanje]:checked").getAttribute("value"), await d.locator("[data-zv-pisanje-zdaj]").innerText()];
+    await d.locator("[data-zv-preklici]").click();
+    await d.waitFor({ state: "detached" });
+    return r;
+  },
+  async izberi(p, v) {
+    await p.locator("[data-nastavitve]").click();
+    const d = p.locator("dialog.zv-okence");
+    await d.locator(`input[name=pisanje][value="${v}"]`).check();
+    await d.locator('button[type="submit"]').click();
+    await d.waitFor({ state: "detached" });
+  },
+};
+
+test("samo pisalo (ideja 18): v nastavitvah zvezka; prst ne piše ampak premika stran, izbira ostane na napravi, »S prstom« vrne pisanje s prstom", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Pisalo" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const kamera = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera);
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    try {
+      await vZvezek();
+      assert.deepEqual(await pisanje.preberi(p), ["", SL["zv.write.nowFinger"]], "privzeto samodejno, brez pisala piše prst");
+      await poteza(p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
+      assert.equal(await poteze(p), 1);
+      await p.locator("[data-nastavitve]").click();
+      await p.locator('dialog.zv-okence input[name=pisanje][value="samo"]').check();
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/23-nastavitve-pisanje.png` });
+      await p.locator('dialog.zv-okence button[type="submit"]').click();
+      await p.locator("#toast", { hasText: "prst in dlan ne pišeta" }).waitFor();
+      assert.deepEqual(await pisanje.preberi(p), ["samo", SL["zv.write.nowPen"]]);
+      const prej = await kamera();
+      await poteza(p, crta([300, 700], [300, 400], 20), { tip: "touch", id: 4 });
+      assert.equal(await poteze(p), 1, "prst ne piše");
+      assert.notEqual(await kamera(), prej, "prst premakne stran");
+      await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
+      assert.equal(await poteze(p), 2, "pisalo piše");
+      // izbira ostane po ponovnem odprtju
+      await p.reload();
+      await vZvezek();
+      assert.equal((await pisanje.preberi(p))[0], "samo");
+      await poteza(p, crta([120, 450], [400, 500], 20, 5), { tip: "touch", id: 6 });
+      assert.equal(await poteze(p), 2);
+      // »S prstom ali s pisalom«: prst piše, tudi ko je naprava že videla pisalo
+      await pisanje.izberi(p, "prst");
+      await poteza(p, crta([120, 550], [400, 600], 20, 5), { tip: "touch", id: 7 });
+      assert.equal(await poteze(p), 3, "prst spet piše");
+      await poteza(p, crta([120, 650], [400, 700], 20, 5), { tip: "pen", id: 8 });
+      assert.deepEqual(await pisanje.preberi(p), ["prst", SL["zv.write.nowFinger"]], "pisalo izbire ne povozi");
+      await p.waitForTimeout(1600); // prst tik ob pisalu (1,5 s) je dlan
+      await poteza(p, crta([120, 750], [400, 800], 20, 5), { tip: "touch", id: 9 });
+      assert.equal(await poteze(p), 5);
+      // nazaj na samodejno: naprava je pisalo že videla, zato prst ne piše
+      await pisanje.izberi(p, "");
+      await p.locator("#toast", { hasText: SL["zv.write.autoPen"] }).waitFor();
+      await poteza(p, crta([120, 850], [400, 900], 20, 5), { tip: "touch", id: 10 });
+      assert.equal(await poteze(p), 5);
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.pisalo.nacin")), null, "samodejno ne shrani izbire");
+      // Prekliči ne spremeni ničesar
+      await p.locator("[data-nastavitve]").click();
+      await p.locator('dialog.zv-okence input[name=pisanje][value="prst"]').check();
+      await p.locator("dialog.zv-okence [data-zv-preklici]").click();
+      await p.locator("dialog.zv-okence").waitFor({ state: "detached" });
+      assert.equal((await pisanje.preberi(p))[0], "");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; računalnik z miško nastavitev pisanja nima", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Samodejno" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal((await pisanje.preberi(p))[1], SL["zv.write.nowFinger"]);
+      // »Samodejno« izbrano še pred pisalom: prst piše
+      await pisanje.izberi(p, "prst");
+      await pisanje.izberi(p, "");
+      await p.locator("#toast", { hasText: SL["zv.write.autoFinger"] }).waitFor();
+      await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
+      assert.deepEqual(await pisanje.preberi(p), ["", SL["zv.write.nowPen"]]);
+      // dlan na strani pred pisalom: pisalo vseeno piše (ne gre v kretnjo dlani)
+      await p.evaluate(() => {
+        const oder = document.querySelector(".zv-oder");
+        const r = oder.getBoundingClientRect();
+        oder.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 40, pointerType: "touch", isPrimary: true, clientX: r.left + 500, clientY: r.top + 800, buttons: 1 }));
+      });
+      await poteza(p, crta([120, 420], [400, 470], 20, 5), { tip: "pen", id: 41 });
+      await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 40, pointerType: "touch" })));
+      assert.equal(await poteze(p), 2, "pisalo ob dlani piše");
+      // vrstica orodij gre v zaslon tudi pri 640–700 px (iPad Split View, telefon ležeče)
+      for (const w of [640, 678, 700]) {
+        await p.setViewportSize({ width: w, height: 900 });
+        const o = await p.evaluate(() => {
+          const el = document.querySelector(".zv-orodja");
+          return [el.scrollWidth, el.clientWidth];
+        });
+        assert.ok(o[0] <= o[1] + 1, `${w} px: orodja ${o[0]} > ${o[1]}`);
+      }
+      // telefon: gumb nastavitev je v okencu »Slog«; okence nastavitev se odpre, »Slog« se zapre
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.locator("[data-slog]").click();
+      await p.locator("[data-nastavitve]").click();
+      await p.locator("dialog.zv-okence").waitFor();
+      assert.equal(await p.locator(".zv-orodja.zv-slog-odprt").count(), 0);
+      const vrstice = await p.locator("dialog.zv-okence .zv-izbira").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+      assert.equal(vrstice.length, 3);
+      assert.ok(vrstice.every((h) => h >= 44), `vrstice ${vrstice}`);
+      await p.locator("dialog.zv-okence [data-zv-preklici]").click();
+      await p.locator("dialog.zv-okence").waitFor({ state: "detached" });
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-slog")), true, "fokus nazaj na »Slog«");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+    // računalnik z miško: gumba ni
+    const pc = await odpri(base, a, { viewport: { width: 1280, height: 900 } });
+    try {
+      await naJaz(pc.p);
+      await pc.p.locator("#me-zvezek").click();
+      await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await pc.p.locator("[data-nastavitve]").count(), 0);
+    } finally {
+      await pc.ctx.close();
+    }
+  });
 });

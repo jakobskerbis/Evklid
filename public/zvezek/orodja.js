@@ -26,7 +26,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -60,6 +60,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           ${gumb('data-debelina="0"', '<span class="zv-crta zv-crta-0"></span>', t("zv.thin"))}
           ${gumb('data-debelina="1"', '<span class="zv-crta zv-crta-1"></span>', t("zv.thick"))}
         </div>
+        ${nastavitve ? `<div class="zv-skupina" role="group">${gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings"))}</div>` : ""}
       </div>`;
   elZ.innerHTML = samoBranje
     ? ""
@@ -136,6 +137,13 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), zapriPrip(b);
     else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), zapriPrip(b);
     else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
+    else if (b.hasAttribute("data-nastavitve")) {
+      // Nastavitve zvezka (j 5. 12. 2026: pisanje s prstom ali pisalom): okence; »Slog« se zapre, fokus se po okencu
+      // vrne na gumb »Slog« (na ozkem zaslonu je gumb v njem)
+      if (el.classList.contains("zv-slog-odprt")) (odpriSlog(false), el.querySelector("[data-slog]")?.focus());
+      nastavitve.odpri();
+      return;
+    }
     shrani();
     osvezi();
     if (st.orodje !== prej) obOrodje(st.orodje);

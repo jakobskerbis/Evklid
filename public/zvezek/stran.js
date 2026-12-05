@@ -27,6 +27,18 @@ export function pisaloZnano() {
     return false;
   }
 }
+// Samo pisalo (ideja 18): učenčeva izbira na tej napravi. »samo«: prst nikoli ne piše (tudi preden naprava zazna
+// pisalo), »prst«: prst vedno piše (dlan tik ob pisalu se še vedno prezre); brez izbire velja samodejno (zgoraj).
+const NACIN_KEY = "evklid.pisalo.nacin";
+const nacinPisala = () => {
+  try {
+    const n = localStorage.getItem(NACIN_KEY);
+    return n === "samo" || n === "prst" ? n : "";
+  } catch {
+    return "";
+  }
+};
+const zacetnoSamoPisalo = () => (nacinPisala() === "samo" ? true : nacinPisala() === "prst" ? false : pisaloZnano());
 const zabeleziPisalo = () => {
   try {
     localStorage.setItem(PEN_KEY, String(Date.now()));
@@ -419,7 +431,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
 
   // --- vnos ---
-  let penOnly = pisaloZnano();
+  let nacin = nacinPisala();
+  let penOnly = zacetnoSamoPisalo();
   let penZapisan = -Infinity;
   let lastPen = -Infinity;
   const kazalci = new Map(); // id → { x, y, tip }
@@ -809,8 +822,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const [x, y] = tockaDogodka(e);
     if (tip === "pen") {
       lastPen = zdaj;
-      if (!samoBranje && (!penOnly || zdaj - penZapisan > 60000)) {
-        penOnly = true;
+      if (!samoBranje && ((!penOnly && nacin !== "prst") || zdaj - penZapisan > 60000)) {
+        if (nacin !== "prst") penOnly = true; // samodejno vklopljeno (nastavitve zvezka to pokažejo)
         penZapisan = zdaj;
         zabeleziPisalo();
       }
@@ -840,6 +853,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       ravniloVlek.prej = { ...sredinaKretnje(ravniloVlek.ids), kot: koti(ravniloVlek.ids) };
       return;
     }
+    // Samo pisalo: dlan je na strani pred pisalom (kretnja samih dotikov); pisalo ne gre v kretnjo, ampak piše.
+    if (kretnja && tip === "pen" && kretnja.ids.every((id) => kazalci.get(id)?.tip === "touch")) kretnja = null;
     if (kretnja) return zacniKretnjo(e.pointerId);
     if (tip === "touch") {
       const w = vSvet(x, y), rob = SESTILO.rob / kam.s;
@@ -885,7 +900,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {
       const zdaj = performance.now();
-      const tap = zdaj - lastPen > 500 && zdaj - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size;
+      // le na napravi, ki je pisalo že videla (»Samo pisalo« brez pisala dvojni dotik ne zamenja orodja)
+      const tap = (lastPen > -Infinity || pisaloZnano()) && zdaj - lastPen > 500 && zdaj - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size;
       if (!tap) zadnjiDotik = null;
       else if (zadnjiDotik && zdaj - zadnjiDotik.t < 400 && Math.hypot(k.x - zadnjiDotik.x, k.y - zadnjiDotik.y) < 48) {
         zadnjiDotik = null;
@@ -958,6 +974,22 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
+    get samoPisalo() {
+      return penOnly;
+    },
+    // Pisanje (ideja 18, v nastavitvah zvezka): »samo« pisalo, »prst« tudi prst, "" samodejno; izbira ostane na napravi.
+    get nacinPisanja() {
+      return nacin;
+    },
+    nastaviNacinPisanja(n) {
+      nacin = n === "samo" || n === "prst" ? n : "";
+      try {
+        if (nacin) localStorage.setItem(NACIN_KEY, nacin);
+        else localStorage.removeItem(NACIN_KEY);
+      } catch {}
+      penOnly = nacin === "samo" || (nacin === "" && (pisaloZnano() || lastPen > -Infinity));
+      return penOnly;
+    },
     skrijPredmete(da) {
       skrito = !!da;
       plastPredmetov.hidden = skrito;

@@ -169,5 +169,16 @@
   "zv.print.go": "Tovább",
   "zv.print.preparing": "Előkészítem az oldalakat …",
   "zv.print.unsupported": "Ez a böngésző nem tud nyomtatni. Nyisd meg az Evklidet Chrome-ban, Safariban vagy az Evklid alkalmazásban.",
-  "zv.print.incomplete": "Evklid néhány jegyzete ({n}) nem készült el időben. Ha hiányoznak, próbáld újra."
+  "zv.print.incomplete": "Evklid néhány jegyzete ({n}) nem készült el időben. Ha hiányoznak, próbáld újra.",
+  "zv.penOnly.on": "Csak toll: az ujj és a tenyér nem ír, az ujj mozgatja az oldalt.",
+  "zv.penOnly.off": "Most már az ujj is ír.",
+  "zv.settings": "Füzet beállításai",
+  "zv.write.legend": "Ezzel írok",
+  "zv.write.pen": "Tollal (az ujj csak a lapot mozgatja)",
+  "zv.write.finger": "Ujjal vagy tollal",
+  "zv.write.auto": "Automatikus (toll, amint az eszköz érzékeli)",
+  "zv.write.nowPen": "Most csak a toll ír.",
+  "zv.write.nowFinger": "Most az ujj is ír.",
+  "zv.write.autoPen": "Automatikus: ennek az eszköznek van tolla, ezért az ujj csak a lapot mozgatja.",
+  "zv.write.autoFinger": "Automatikus: az ujj ír, amíg az eszköz nem érzékel tollat."
 }

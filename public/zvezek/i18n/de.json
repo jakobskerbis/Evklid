@@ -169,5 +169,16 @@
   "zv.print.go": "Weiter",
   "zv.print.preparing": "Seiten werden vorbereitet …",
   "zv.print.unsupported": "Dieser Browser kann nicht drucken. Öffne Evklid in Chrome, Safari oder in der Evklid-App.",
-  "zv.print.incomplete": "Einige von Evklids Notizen ({n}) wurden nicht rechtzeitig gezeichnet. Wenn sie fehlen, versuche es erneut."
+  "zv.print.incomplete": "Einige von Evklids Notizen ({n}) wurden nicht rechtzeitig gezeichnet. Wenn sie fehlen, versuche es erneut.",
+  "zv.penOnly.on": "Nur Stift: Finger und Handballen schreiben nicht, der Finger verschiebt die Seite.",
+  "zv.penOnly.off": "Jetzt schreibt auch der Finger.",
+  "zv.settings": "Heft-Einstellungen",
+  "zv.write.legend": "Ich schreibe",
+  "zv.write.pen": "Mit dem Stift (der Finger verschiebt nur die Seite)",
+  "zv.write.finger": "Mit dem Finger oder dem Stift",
+  "zv.write.auto": "Automatisch (Stift, sobald das Gerät einen erkennt)",
+  "zv.write.nowPen": "Gerade schreibt nur der Stift.",
+  "zv.write.nowFinger": "Gerade schreibt auch der Finger.",
+  "zv.write.autoPen": "Automatisch: Dieses Gerät hat einen Stift, der Finger verschiebt nur die Seite.",
+  "zv.write.autoFinger": "Automatisch: Der Finger schreibt, bis das Gerät einen Stift erkennt."
 }

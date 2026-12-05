@@ -66,6 +66,13 @@ function loadCss() {
   });
 }
 const esc = (s) => D.escapeHtml(String(s ?? ""));
+const naDotik = () => {
+  try {
+    return matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+  } catch {
+    return false;
+  }
+};
 // Piše se na napravi na dotik ali z znanim pisalom (evklid.pisalo); miška na računalniku samo gleda.
 export const lahkoPise = () => {
   try {
@@ -244,7 +251,24 @@ async function odpriZvezek(zid) {
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
       return skritiZapisi;
     },
+    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
+    // (miška na računalniku tega ne potrebuje).
+    nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
   });
+  async function nastavitveZvezka() {
+    if (!pogon) return;
+    const nacin = pogon.nacinPisanja;
+    const moznost = (v, kljuc) =>
+      `<label class="zv-izbira"><input type="radio" name="pisanje" value="${v}"${v === nacin ? " checked" : ""}><span>${esc(t(kljuc))}</span></label>`;
+    const zdaj = t(pogon.samoPisalo ? "zv.write.nowPen" : "zv.write.nowFinger");
+    const r = await okence(
+      `<h2>${esc(t("zv.settings"))}</h2><fieldset class="zv-izbire" aria-describedby="zv-pisanje-zdaj"><legend>${esc(t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" id="zv-pisanje-zdaj" data-zv-pisanje-zdaj>${esc(zdaj)}</p>`,
+      { t, esc, potrdi: t("zv.save") },
+    );
+    if (!r || r.pisanje === nacin || !koren.isConnected) return;
+    const je = pogon.nastaviNacinPisanja(r.pisanje);
+    D.toast(t(r.pisanje === "" ? (je ? "zv.write.autoPen" : "zv.write.autoFinger") : je ? "zv.penOnly.on" : "zv.penOnly.off"));
+  }
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
   // Sličice strani (osvežijo se z zamikom po spremembi).
   const izrisiSlicice = () => {

@@ -50,6 +50,12 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-okence-gumbi .danger { margin-top: 0; }
 .zv-polje { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
 .zv-polje :is(input, select) { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-weight: 400; min-height: 44px; }
+/* Nastavitve zvezka: izbira (radijski gumbi), vsaka vrstica 44 px za prst */
+.zv-izbire { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.zv-izbire legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
+.zv-izbira { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.zv-izbira:has(input:checked) { border-color: var(--accent); }
+.zv-izbira input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
 .zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
 .zv-predloge legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
 .zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 8px; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
@@ -99,7 +105,8 @@ body.zvezek-odprt { overflow: hidden; }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-@media (max-width: 599px) {
+/* do 699 px: z gumbom »Nastavitve zvezka« (ideja 18) vrstica pri 640–690 px ne gre več v zaslon */
+@media (max-width: 699px) {
   .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 8px; z-index: 2; flex-direction: column; gap: 6px; padding: 8px;
@@ -122,7 +129,7 @@ body.zvezek-odprt { overflow: hidden; }
 [data-evklid] .zv-oko-ne, [data-evklid][aria-pressed="true"] .zv-oko { display: none; }
 [data-evklid][aria-pressed="true"] .zv-oko-ne { display: inline-flex; }
 /* najožji telefoni (320 px): vrstica orodij ostane v širini zaslona */
-@media (max-width: 379px) { .zv-orodja .zv-gumb { width: 40px; } }
+@media (max-width: 379px) { .zv-orodja .zv-gumb:not(.zv-slog *) { width: 40px; } }
 .zv-zrcali { display: inline-flex; transform: scaleX(-1); }
 .zv-pika { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border); }
 .zv-gumb[aria-pressed="true"] .zv-pika { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
