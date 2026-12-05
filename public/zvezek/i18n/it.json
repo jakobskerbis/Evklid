@@ -159,5 +159,15 @@
   "zv.tab.c2": "giallo",
   "zv.tab.c3": "verde",
   "zv.tab.c4": "blu",
-  "zv.tab.c5": "viola"
+  "zv.tab.c5": "viola",
+  "zv.print": "PDF e stampa",
+  "zv.print.title": "Salva PDF o stampa",
+  "zv.print.range": "Cosa preparo",
+  "zv.print.page": "Questa pagina (pagina {i})",
+  "zv.print.all": "Tutto il quaderno ({n} p.)",
+  "zv.print.hint": "Si apre la finestra di stampa. Scegli una stampante o »Salva come PDF«. Le note di Evklid vengono stampate se non sono nascoste.",
+  "zv.print.go": "Avanti",
+  "zv.print.preparing": "Preparo le pagine …",
+  "zv.print.unsupported": "Questo browser non può stampare. Apri Evklid in Chrome, Safari o nell'app Evklid.",
+  "zv.print.incomplete": "Alcune note di Evklid ({n}) non sono state disegnate in tempo. Se mancano, riprova."
 }

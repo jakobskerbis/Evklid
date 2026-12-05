@@ -33,6 +33,9 @@ const zabeleziPisalo = () => {
   } catch {}
 };
 const oy = (i) => i * (H + RAZMIK);
+// graf, namig (ideja 3), tabela (ideja 8), naloga (ideja 12) in foto (ideja 13) so okvirji z levim zgornjim kotom (x, y);
+// ostali so vrstica s sredino na y (tudi izvoz v PDF, public/zvezek/tisk.js)
+export const okvirni = (p) => p.vrsta === "graf" || p.vrsta === "namig" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto";
 
 // --- izris ---
 function potZaPotezo(s) {
@@ -358,11 +361,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
-  // graf, namig (ideja 3), tabela (ideja 8) in naloga (ideja 12) so okvirji z levim zgornjim kotom (x, y); ostali so
-  // vrstica s sredino na y
-  function okvirni(p) {
-    return p.vrsta === "graf" || p.vrsta === "namig" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto";
-  }
+  // okvirni(p): modul zgoraj
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
     if (skrito) return false;
     const el = elementi.get(p);
