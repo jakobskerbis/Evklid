@@ -1,6 +1,6 @@
 // Zvezek: vrstica orodij (pero, označevalnik, radirka, ravnilo, šestilo, kotomer, barve, debeline, razveljavi in ponovi).
 // Izbira orodja ostane na napravi (localStorage evklid.zvezek.orodja; ni osebni podatek).
-import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA } from "./poteza.js";
+import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA, TRAK_BARVA } from "./poteza.js";
 
 const KLJUC = "evklid.zvezek.orodja";
 // Lucide nima označevalnika v naboru aplikacije (public/icons.js): majhna lastna risba v istem slogu.
@@ -13,6 +13,8 @@ const EPAPIR_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cur
 const DEL_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-3 4-4 6-4"/><path d="M16 12c2 0 4 1 6 4"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
 const velikostIkona = (r, crtkano = false) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="none" stroke="currentColor" stroke-width="2"${crtkano ? ' stroke-dasharray="3 2"' : ""}/></svg>`;
 const RADIRKA_R = [4, 6.5, 9];
+// Trak (funkcija 3): pas lepilnega traku s črticami.
+const TRAK_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M7 8l-2 8M12 8l-2 8M17 8l-2 8"/></svg>`;
 const SESTILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>`;
 const KOTOMER_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18 17 11"/><path d="M12 9v1.5M7.5 10.5l.8 1.2M16.5 10.5l-.8 1.2"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
@@ -22,15 +24,17 @@ function preberi() {
     const v = JSON.parse(localStorage.getItem(KLJUC) || "{}");
     return {
       // Laso se ne zapomni: ob odprtju zvezka prva poteza piše.
+      // trak (funkcija 3) se ne zapomni (kot laso): ob odprtju prva poteza piše
       orodje: ["pero", "oznacevalec", "radirka"].includes(v.orodje) ? v.orodje : "pero",
       barva: UCENCEVE_BARVE.includes(v.barva) ? v.barva : "modra",
       debelina: v.debelina === 1 ? 1 : 0,
+      trakD: v.trakD === 1 ? 1 : 0, // trak ima svojo širino (ožji pokrije eno vrstico)
       // radirka: privzeto cele poteze, srednja (kot prej)
       radirkaDel: v.radirkaDel === true,
       radirkaV: [0, 1, 2].includes(v.radirkaV) ? v.radirkaV : 1,
     };
   } catch {
-    return { orodje: "pero", barva: "modra", debelina: 0, radirkaDel: false, radirkaV: 1 };
+    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1 };
   }
 }
 
@@ -51,6 +55,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb('data-orodje="pero"', icon("pencil"), t("zv.pen"))}
         ${gumb('data-orodje="oznacevalec"', OZN_IKONA, t("zv.highlighter"))}
         ${gumb('data-orodje="radirka"', icon("eraser"), t("zv.eraser"))}
+        ${gumb('data-orodje="trak"', TRAK_IKONA, t("zv.tape"))}
         ${laso ? gumb('data-orodje="laso"', LASO_IKONA, t("zv.lasso")) : ""}
         ${laso ? gumb("data-evklid", `<span class="zv-oko">${icon("eye")}</span><span class="zv-oko-ne">${icon("eye-off")}</span>`, t("zv.hideEvklid")) : ""}
       </div>
@@ -78,10 +83,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   elZ.innerHTML = samoBranje
     ? ""
     : `${gumb("data-razveljavi disabled", icon("undo-2"), t("zv.undo"))}${gumb("data-ponovi disabled", `<span class="zv-zrcali">${icon("undo-2")}</span>`, t("zv.redo"))}`;
+  const deb = () => (st.orodje === "trak" ? st.trakD : st.debelina);
   const osvezi = () => {
     el.querySelectorAll("[data-orodje]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.orodje === st.orodje)));
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
-    el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
+    el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === deb())));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
@@ -103,8 +109,8 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     // Telefon: barva in debelina sta pod enim gumbom (zv-slog-gumb kaže trenutno izbiro, okence zv-slog izbiro).
     const sg = el.querySelector("[data-slog]");
     if (sg) {
-      sg.querySelector(".zv-pika").style.background = st.orodje === "oznacevalec" ? OZN_BARVA : PERO_BARVE[st.barva];
-      sg.querySelector(".zv-crta").className = `zv-crta zv-crta-${st.debelina}`;
+      sg.querySelector(".zv-pika").style.background = st.orodje === "oznacevalec" ? OZN_BARVA : st.orodje === "trak" ? TRAK_BARVA : PERO_BARVE[st.barva];
+      sg.querySelector(".zv-crta").className = `zv-crta zv-crta-${deb()}`;
       // radirka: gumb kaže velikost radirke (črtkano: le del poteze) in se imenuje »Možnosti radirke«
       const rad = st.orodje === "radirka";
       sg.querySelector(".zv-pika").style.display = sg.querySelector(".zv-crta").style.display = rad ? "none" : "";
@@ -156,7 +162,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     const prej = st.orodje;
     if (b.dataset.orodje) st.orodje = b.dataset.orodje;
     else if (b.dataset.barva) (st.barva = b.dataset.barva), (st.orodje = "pero");
-    else if (b.dataset.debelina) st.debelina = Number(b.dataset.debelina);
+    else if (b.dataset.debelina) st[st.orodje === "trak" ? "trakD" : "debelina"] = Number(b.dataset.debelina);
     else if (b.hasAttribute("data-radirka-del")) st.radirkaDel = !st.radirkaDel;
     else if (b.dataset.radirkaV) {
       st.radirkaV = Number(b.dataset.radirkaV);
@@ -193,7 +199,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   elZ.addEventListener("click", klik);
   osvezi();
   return {
-    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: st.debelina, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
+    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: deb(), radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");

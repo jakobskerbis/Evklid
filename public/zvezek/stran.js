@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
@@ -86,7 +86,37 @@ const EP_BARVE = { grafit: "#4a4a4a" };
 const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : PERO_BARVE[b] || PERO_BARVE.modra);
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
-  if (s.o === "oznacevalec") {
+  if (s.o === "trak") {
+    // trak: neprozoren pas; odprt (dotik) le tanek črtkan obris pasu, da učenec ve, kje je
+    c.save();
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    if (s._odkrit) {
+      // odprt: črtkan obris pasu (ne črta po sredini, ki bi rešitev prečrtala)
+      // pas z zaobljenima koncema: obris sega r čez prvo in zadnjo točko (kot zaprt trak)
+      const r = polmer(s);
+      const l = Math.hypot(s.pts.at(-1)[0] - s.pts[0][0], s.pts.at(-1)[1] - s.pts[0][1]) || 1;
+      const ux = (s.pts.at(-1)[0] - s.pts[0][0]) / l, uy = (s.pts.at(-1)[1] - s.pts[0][1]) / l;
+      const a = [s.pts[0][0] - ux * r, s.pts[0][1] - uy * r], b = [s.pts.at(-1)[0] + ux * r, s.pts.at(-1)[1] + uy * r];
+      const nx = -uy * r, ny = ux * r;
+      c.globalAlpha = 0.9;
+      c.strokeStyle = epapir ? "#000" : "#3F6FB5"; // temnejša od mreže karo
+      c.lineWidth = 1.5;
+      c.setLineDash([5, 4]);
+      c.beginPath();
+      c.moveTo(a[0] + nx, a[1] + ny);
+      c.lineTo(b[0] + nx, b[1] + ny);
+      c.lineTo(b[0] - nx, b[1] - ny);
+      c.lineTo(a[0] - nx, a[1] - ny);
+      c.closePath();
+      c.stroke();
+    } else {
+      c.strokeStyle = epapir ? "#8a8a8a" : TRAK_BARVA;
+      c.lineWidth = polmer(s) * 2;
+      c.stroke(p);
+    }
+    c.restore();
+  } else if (s.o === "oznacevalec") {
     c.save();
     c.globalAlpha = epapir ? 0.2 : 0.38;
     c.strokeStyle = epapir ? "#000" : OZN_BARVA;
@@ -152,7 +182,9 @@ export function risiStran(c, stran, lw, okno) {
   };
   // poteze izbora med vlekom (premik, povečava) riše pogon na plasti svežega zapisa
   for (const s of stran.poteze) if (s.o === "oznacevalec" && !s._vlek && vidna(s)) risiPotezo(c, s);
-  for (const s of stran.poteze) if (s.o !== "oznacevalec" && !s._vlek && vidna(s)) risiPotezo(c, s);
+  for (const s of stran.poteze) if (s.o === "pero" && !s._vlek && vidna(s)) risiPotezo(c, s);
+  // trakovi čez črnilo (skrijejo rešitev)
+  for (const s of stran.poteze) if (s.o === "trak" && vidna(s)) risiPotezo(c, s);
   c.restore();
 }
 // Sličica strani (traku strani).
@@ -202,7 +234,7 @@ export const RADIRKA_PX = [5, 9, 18];
 let odlozisce = null;
 export const imaOdlozisce = () => !!odlozisce?.poteze.length;
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -537,8 +569,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Radirka (funkcija 2): velikost (slikovne točke zaslona) in ali briše le del poteze; novi kosi te poteze radirke
     if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
     if (!aktivna.radirka) {
-      const o = orodje === "oznacevalec" ? "oznacevalec" : "pero";
-      aktivna.s = { o, b: o === "pero" ? n.barva : "rumena", d: n.debelina, pts: [] };
+      const o = orodje === "oznacevalec" ? "oznacevalec" : orodje === "trak" ? "trak" : "pero";
+      aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, pts: [] };
+      // trak: raven pas od začetka do pisala (vodoraven, ko je skoraj vodoraven), brez glajenja in pripomočkov
+      if (o === "trak") Object.assign(aktivna, { ravna: "trak" });
+      aktivna.s.r = o === "trak" ? 1 : undefined;
+      if (!aktivna.s.r) delete aktivna.s.r;
       // Ob ravnilu: poteza gre vzdolž roba. Ob šestilu: lok na njegovem razponu. Iz središča kotomera: poltrak pod celo
       // stopinjo.
       if (ravnilo && obRavnilu([[wx, wy]], ravnilo, 22 / kam.s)) aktivna.ob = true;
@@ -577,7 +613,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const zad = a.surove[a.surove.length - 1];
       if (zad && Math.hypot(x - zad[0], y - zad[1]) < 0.35 / Math.max(0.5, kam.s)) continue;
       a.surove.push([x, y, p]);
-      if (a.ravna === "daljica") {
+      if (a.ravna === "trak") {
+        const [x0, y0] = a.surove[0];
+        const vodoravno = Math.abs(y - y0) < 0.15 * Math.abs(x - x0);
+        a.s.pts = [[x0, y0, 0.5], [x, vodoravno ? y0 : y, 0.5]];
+      } else if (a.ravna === "daljica") {
         const [A, B] = daljica(a.s.pts[0], [x, y], { karo: naKaru(a.i) });
         a.s.pts = [[...A, 0.5], [...B, 0.5]];
       } else if (a.ravna) {
@@ -705,6 +745,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (preklici || !a.s.pts.length) return risiSvezo();
     const s = a.s;
     pozabiPot(s);
+    // Dotik traku (funkcija 3): z orodjem »Trak« ga odpre ali zapre (prekratek trak ne nastane); s peresom zaprt trak
+    // odpre, na odprtem pa pero piše (pika, decimalna vejica pod trakom ostane), zapre ga orodje »Trak« ali prst.
+    // Kratek dotik peresa ali označevalnika na zaprt trak (do 500 ms) ga vedno odpre, da pod trakom ne ostane skrita pika.
+    const kratekTrak = s.o === "trak" && Math.hypot(s.pts[1][0] - s.pts[0][0], s.pts[1][1] - s.pts[0][1]) * kam.s < 12;
+    if (kratekTrak || kratekDotik(a, 500)) {
+      if (preklopiTrak(a.i, s.pts[0][0], s.pts[0][1], { leZaprte: !kratekTrak })) return risiSvezo();
+      if (kratekTrak) return risiSvezo();
+    }
     // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
     // nenarisana, krog izgine (razveljavi ga vrne).
     if (s.o === "pero" && !s.r && tapPeresa(a)) {
@@ -748,18 +796,36 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     zapisi({ stran: st, dodane: deli, odstranjene: [] });
     risiSvezo();
-    if (s.o === "oznacevalec") narisi();
+    // označevalnik pod črnilom; zaprt trak (funkcija 3) ostane nad novim zapisom
+    if (s.o === "trak") obTrak("nov");
+    if (s.o === "oznacevalec" || st.poteze.some((t) => t.o === "trak" && !t._odkrit)) narisi();
     else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
+  }
+  // Trak pod točko (zadnji, ki je zgoraj): odpre ali zapre se le na tej napravi, ne shrani se (ob odprtju so zaprti).
+  function preklopiTrak(i, x, y, { leZaprte = false } = {}) {
+    const st = strani[i];
+    if (!st) return false;
+    for (let k = st.poteze.length - 1; k >= 0; k--) {
+      const s = st.poteze[k];
+      // dotik zadene trak vsaj 12 zaslonskih točk od sredine (tanek trak na telefonu)
+      if (s.o === "trak" && !(leZaprte && s._odkrit) && zadene(s, x, y, Math.max(2, 12 - polmer(s) * kam.s) / kam.s)) {
+        s._odkrit = !s._odkrit;
+        narisi();
+        obTrak(s._odkrit ? "odprt" : "zaprt");
+        return true;
+      }
+    }
+    return false;
   }
   // Poteza je dotik pisala (ali miške, ne prsta): kratka in na zaslonu manjša od 6 točk, da pika ali vejica ob krogu
   // ostane zapis.
   function tapPeresa(a) {
     return a.tip !== "touch" && kratekDotik(a);
   }
-  function kratekDotik(a) {
+  function kratekDotik(a, ms = 300) {
     const b = okvir(a.s.pts);
-    return performance.now() - a.t0 < 300 && Math.max(b.w, b.h) * kam.s < 6;
+    return performance.now() - a.t0 < ms && Math.max(b.w, b.h) * kam.s < 6;
   }
   // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
   function koncajLaso(a, preklici) {
@@ -1048,6 +1114,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         kretnja = null;
         narisi();
       } else kretnja.prej = sredinaKretnje(kretnja.ids);
+    }
+    // Dotik na trak ga odpre, ko dotik ne piše: prst ob »Samo pisalo«, branje (tudi miška na računalniku).
+    if (k && (samoBranje || (k.tip === "touch" && penOnly)) && e.type === "pointerup" && performance.now() - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size) {
+      const [wx, wy] = vSvet(k.x, k.y);
+      const i = stranPri(wx, wy);
+      if (i >= 0 && preklopiTrak(i, wx, wy - oy(i))) return void (zadnjiDotik = null);
     }
     // Dvojni dotik s prstom, ko piše pisalo: zamenja pero in radirko.
     if (k?.tip === "touch" && penOnly && !samoBranje && e.type === "pointerup") {

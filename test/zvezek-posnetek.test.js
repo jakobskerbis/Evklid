@@ -143,8 +143,8 @@ test("predvajalnik, cele poteze (E-papir): izris le ob novi celi potezi, brez de
       return { zacetek, n: platno.n, p };
     };
     const cele = pogon(true);
-    // začetna slika (papir) + ena slika ob vsaki celi potezi; dve plasti na sliko
-    assert.equal(cele.n.drawImage, cele.zacetek.drawImage + 2 * 2, `izrisi: ${cele.n.drawImage}`);
+    // začetna slika (papir) + ena slika ob vsaki celi potezi; tri plasti na sliko (označevalnik, črnilo, trak)
+    assert.equal(cele.n.drawImage, cele.zacetek.drawImage + 2 * 3, `izrisi: ${cele.n.drawImage}`);
     // poteza peresa se riše s fill(pot), ravna s stroke; papir »prazno« le s fillRect
     assert.equal((cele.n.stroke || 0) + (cele.n.fill || 0), 0, "na glavnem platnu ni delne poteze");
     const sproti = pogon(false);

@@ -24,6 +24,9 @@ test("svg strani: predloga, poteze v pravem vrstnem redu in barvah, pot za piko"
   assert.ok(/^M[\d.]+ [\d.]+(Q[\d. ]+)+Z$/.test(potSvg(poteze[0])), "obris s krivuljami");
   assert.equal(potSvg({ o: "pero", r: 1, pts: [[5, 6]] }), "M5 6L5.01 6");
   assert.equal(potSvg({ o: "pero", r: 1, pts: [] }), "");
+  // trak (funkcija 3) se ne natisne: rešitev pod njim je na papirju vidna, trak le na zaslonu
+  const sTrakom = svgStrani({ predloga: "prazno", poteze: [poteze[2], { o: "trak", b: "trak", d: 1, r: 1, pts: [[90, 300], [510, 300]] }] });
+  assert.equal((sTrakom.match(/<path /g) || []).length, 1, "le črta, brez traku");
   const prazno = svgStrani({ predloga: "prazno", poteze: [] });
   assert.ok(!prazno.includes("<path"), "prazen list brez črt");
   assert.equal((svgStrani({ predloga: "crte", poteze: [] }).match(/M0 \d+H800/g) || []).length, 35);

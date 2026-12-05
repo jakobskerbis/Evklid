@@ -190,6 +190,7 @@ const oznakaPole = (id, papers) => {
 };
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
+const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
 function zacetniEpapir() {
   try {
     const v = localStorage.getItem(EPAPIR_KEY);
@@ -232,7 +233,7 @@ async function odpriZvezek(zid) {
     <header class="zv-glava">
       <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
-      ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button><span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>`}
+      ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button>`}<span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>
       <button type="button" class="zv-gumb" data-zv-kazalo aria-haspopup="dialog" aria-label="${esc(t("zv.toc"))}" title="${esc(t("zv.toc"))}">${icon("book-open")}</button>
       <button type="button" class="zv-gumb" data-zv-tisk aria-haspopup="dialog" aria-label="${esc(t("zv.print"))}" title="${esc(t("zv.print"))}">${icon("download")}</button>
       <span class="zv-zgodovina"></span>
@@ -544,7 +545,8 @@ async function odpriZvezek(zid) {
     const ep = jeEpapir();
     nastaviEpapir(false);
     try {
-      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno" }, 1);
+      // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
+      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
     }
@@ -991,6 +993,17 @@ async function odpriZvezek(zid) {
       const iz = pogon?.izbor;
       if (iz) okenceIzbora?.postavi(pogon.naZaslonu(iz.i, iz.okvir));
       else if (prilepiNa) okenceIzbora?.postavi(pogon.naZaslonu(prilepiNa.i, prilepiNa.okvir), { prilepi: true });
+    },
+    // trak (funkcija 3): prvi narisan trak na napravi pove, da ga dotik odpre; odprtje in zaprtje se prebereta
+    obTrak: (dogodek) => {
+      if (dogodek === "nov") {
+        try {
+          if (localStorage.getItem(TRAK_NAMIG_KEY)) return;
+          localStorage.setItem(TRAK_NAMIG_KEY, "1");
+        } catch {}
+        return D.toast(t("zv.tape.hint"));
+      }
+      if (zivoEl) zivoEl.textContent = t(dogodek === "odprt" ? "zv.tape.shown" : "zv.tape.hidden");
     },
     // dotik z lasom na prazno mesto: »Prilepi«, ko je kaj kopirano (funkcija 1)
     obPrazenDotik: (i, x, y) => {
