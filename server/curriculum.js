@@ -281,12 +281,17 @@ export function listProgramPaths(programId) {
   ];
 }
 
-// Id-ji tem z danim naslovom v vseh fakultetnih predmetih (za generatorje nalog).
+// Id-ji tem z danim naslovom v vseh fakultetnih predmetih (za generatorje nalog), v vrstnem redu TOPICS.
+// Indeks se zgradi enkrat (zanka spodaj): generatorji (practice/generators/uni.js) to funkcijo ob nalaganju pokličejo
+// 68-krat in vsak klic je prej pregledal vseh ~13.900 tem (~380 ms zagona strežnika). Teme z istim naslovom so
+// povezane nazaj (UNI_PREJ), da indeks ne potrebuje seznama za vsak naslov (~0,6 MB namesto ~3 MB).
+const UNI_ID = []; // id-ji fakultetnih tem v vrstnem redu TOPICS
+const UNI_PREJ = []; // mesto prejšnje teme z istim naslovom v UNI_ID ali -1
+const UNI_ZADNJA = new Map(); // naslov → mesto zadnje teme s tem naslovom
 export function uniTopicIds(...names) {
-  const want = new Set(names);
-  return Object.values(TOPICS)
-    .filter((t) => BUILT[t.path].school === "UNI" && want.has(t.name))
-    .map((t) => t.id);
+  const mesta = [];
+  for (const ime of new Set(names)) for (let i = UNI_ZADNJA.get(ime) ?? -1; i >= 0; i = UNI_PREJ[i]) mesta.push(i);
+  return mesta.sort((a, b) => a - b).map((i) => UNI_ID[i]);
 }
 
 // Ista fakultetna tema (enak naslov in predmet) v drugih predmetih in programih.
@@ -297,6 +302,9 @@ for (const t of Object.values(TOPICS)) {
   const k = `${t.subject}|${slugify(t.name)}`;
   if (!SAME.has(k)) SAME.set(k, []);
   SAME.get(k).push(t.id);
+  UNI_PREJ.push(UNI_ZADNJA.get(t.name) ?? -1);
+  UNI_ZADNJA.set(t.name, UNI_ID.length);
+  UNI_ID.push(t.id);
 }
 export function sameTopics(id) {
   const t = TOPICS[id];
