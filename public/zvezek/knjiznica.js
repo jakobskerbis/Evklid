@@ -96,7 +96,7 @@ export async function prikaziKnjiznico(ctx) {
         : ""
     }
     <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]
-      .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
+      .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted zv-rezultat-opis">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
       .join("")}</fieldset>`;
   box.querySelector("[data-zv-nov]")?.addEventListener("click", async () => {
     const v = await okence(`<h2>${esc(t("zv.new"))}</h2>${imeHtml("", "karo")}`, { t, esc, potrdi: t("zv.create") });
