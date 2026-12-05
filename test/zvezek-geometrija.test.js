@@ -206,3 +206,42 @@ test("kotomer (ideja 11): stopinje od osnovnice, poteza iz središča je poltrak
   assert.ok(Math.abs(kotKotomera([400, 600], z)) < 1e-9);
   assert.ok(Math.abs(kotKotomera([500, 500], z) - 90) < 1e-9);
 });
+
+test("delna radirka (funkcija 2): poteza razpade na kose zunaj radirke, ravna črta se zgosti, pika izgine", async () => {
+  const { razrezi, polmer, okvir } = await import("../public/zvezek/poteza.js");
+  // ravna črta z dvema točkama: radirka na sredini (r 5 + pol debeline) jo razreže na dva kosa
+  const ravna = { o: "pero", b: "modra", d: 0, r: 1, pts: [[100, 100, 0.5], [300, 100, 0.5]], _pot: {} };
+  const kosi = razrezi(ravna, 200, 100, 5);
+  assert.equal(kosi.length, 2);
+  const rr = polmer(ravna, 1) + 5;
+  assert.ok(kosi.every((k) => k.r === 1 && k.b === "modra" && k._pot === undefined && k.okvir));
+  assert.ok(kosi[0].pts.every((p) => p[0] <= 200 - rr + 1e-9) && kosi[0].pts[0][0] === 100);
+  assert.ok(kosi[1].pts.every((p) => p[0] >= 200 + rr - 1e-9) && kosi[1].pts.at(-1)[0] === 300);
+  // odrezano le malo več od radirke (zgostitev ob krogu)
+  assert.ok(kosi[0].pts.at(-1)[0] > 200 - rr - 3 && kosi[1].pts[0][0] < 200 + rr + 3, JSON.stringify([kosi[0].pts.at(-1), kosi[1].pts[0]]));
+  assert.deepEqual(ravna.pts, [[100, 100, 0.5], [300, 100, 0.5]], "izvirnik ostane (razveljavi)");
+  // pritisk se prelije
+  const pr = razrezi({ o: "pero", b: "modra", d: 0, pts: [[0, 0, 0], [100, 0, 1]] }, 50, 0, 2);
+  assert.ok(pr[0].pts.at(-1)[2] > 0.3 && pr[0].pts.at(-1)[2] < 0.5);
+  // konec poteze: en kos; mimo: null; pika: prazen seznam
+  assert.equal(razrezi(ravna, 100, 100, 5).length, 1);
+  assert.equal(razrezi(ravna, 200, 150, 5), null);
+  assert.deepEqual(razrezi({ o: "pero", b: "modra", d: 0, pts: [[10, 10, 0.5]] }, 11, 10, 3), []);
+  // označevalnik se reže enako
+  const ozn = { o: "oznacevalec", b: "rumena", d: 0, pts: Array.from({ length: 21 }, (_, i) => [i * 10, 50, 0.5]) };
+  const ko = razrezi(ozn, 100, 50, 3);
+  assert.equal(ko.length, 2);
+  assert.ok(okvir(ko[0].pts).x1 < 100 && okvir(ko[1].pts).x0 > 100);
+  // pregled: dolga ravna črta se zgosti le ob radirki (vsak kos ima le nekaj točk), ne po vsej dolžini
+  const dolga = { o: "pero", b: "modra", d: 0, r: 1, pts: [[10, 100, 0.5], [790, 100, 0.5]] };
+  const dk = razrezi(dolga, 400, 100, 0.8);
+  assert.equal(dk.length, 2);
+  assert.ok(dk.every((k) => k.pts.length <= 8), JSON.stringify(dk.map((k) => k.pts.length)));
+  assert.ok(dk[0].pts.at(-1)[0] > 395 && dk[1].pts[0][0] < 405);
+  // kos ne preseže meje strežnika (MAX_TOCK točk): dolg kos se razdeli na zaporedne poteze, ki se stikajo
+  const { MAX_TOCK } = await import("../public/zvezek/poteza.js");
+  const gosta = { o: "pero", b: "modra", d: 0, pts: [...Array.from({ length: 3900 }, (_, i) => [10 + i * 0.05, 300, 0.5]), [600, 300, 0.5]] };
+  const gk = razrezi(gosta, 590, 300, 1);
+  assert.ok(gk.length >= 2 && gk.every((k) => k.pts.length <= MAX_TOCK - 100 && k.okvir), JSON.stringify(gk.map((k) => k.pts.length)));
+  assert.equal(gk.reduce((n, k) => n + k.pts.length, 0) <= 3901 + 30 + gk.length, true, "točke le ob radirki");
+});

@@ -89,6 +89,9 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-orodja:empty { display: none; }
 .zv-skupina { display: flex; gap: 2px; flex: none; }
 .zv-skupina + .zv-skupina { padding-inline-start: 6px; border-inline-start: 1px solid var(--border); }
+.zv-locilo { flex: none; width: 1px; margin: 6px 3px; background: var(--border); }
+.zv-slog-radirka:empty { display: none; }
+.zv-slog-radirka { display: inline-flex; }
 .zv-skupina[hidden] { display: none; }
 /* Barva in debelina: na tablici v vrstici, na telefonu pod enim gumbom v okencu (vrstica ostane v širini zaslona). */
 .zv-slog { display: flex; gap: 6px; }

@@ -217,5 +217,10 @@
   "zv.sel.delete": "Elimina selezione",
   "zv.sel.paste": "Incolla",
   "zv.sel.copied": "Copiato. Tocca un punto vuoto con il lazo e scegli Incolla.",
-  "zv.sel.full": "Questa pagina ha già il numero massimo di tratti. Incolla su una nuova pagina."
+  "zv.sel.full": "Questa pagina ha già il numero massimo di tratti. Incolla su una nuova pagina.",
+  "zv.eraser.opts": "Gomma",
+  "zv.eraser.part": "Cancella solo una parte del tratto",
+  "zv.eraser.size0": "Gomma piccola",
+  "zv.eraser.size1": "Gomma media",
+  "zv.eraser.size2": "Gomma grande"
 }

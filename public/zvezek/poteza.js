@@ -82,6 +82,52 @@ export function zadene(s, x, y, r) {
   return false;
 }
 
+// Delna radirka (funkcija 2 iz seznama 50): poteza brez delov v krogu (x, y, r) (r skupaj s pol debeline črte). Vrne
+// null, ko radirka poteze ne zadene, sicer kose (lahko prazen seznam: zbrisana cela). Dele daljših odsekov ob krogu najprej
+// zgosti (ravna črta ima le dve točki), da se odreže le zbrisani del; pritisk se vmes linearno prelije. Kos z več kot
+// MAX_TOCK točkami (strežnik ga zavrne) razdeli.
+export function razrezi(s, x, y, r) {
+  if (!zadene(s, x, y, r)) return null;
+  const rr = polmer(s, 1) + r;
+  const notri = (p) => Math.hypot(p[0] - x, p[1] - y) <= rr;
+  if (s.pts.length === 1) return notri(s.pts[0]) ? [] : null;
+  const korak = Math.max(0.5, rr / 3);
+  const pts = [s.pts[0]];
+  for (let i = 1; i < s.pts.length; i++) {
+    const a = s.pts[i - 1], b = s.pts[i];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l > korak && doDaljice(x, y, a, b) <= rr + korak) {
+      // Le del odseka znotraj kroga s polmerom rr + korak (preseka daljice s krogom), da se dolga ravna črta ne zgosti vsa.
+      const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - x, fy = a[1] - y, R = rr + korak;
+      const A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - R * R;
+      const D = Math.sqrt(Math.max(0, B * B - 4 * A * C));
+      const t0 = Math.max(0, (-B - D) / (2 * A)), t1 = Math.min(1, (-B + D) / (2 * A));
+      const n = Math.ceil(((t1 - t0) * l) / korak);
+      for (let k = 0; n > 0 && k <= n; k++) {
+        const t = t0 + ((t1 - t0) * k) / n;
+        if (t <= 0 || t >= 1) continue;
+        pts.push([a[0] + dx * t, a[1] + dy * t, (a[2] ?? 0.5) + ((b[2] ?? 0.5) - (a[2] ?? 0.5)) * t]);
+      }
+    }
+    pts.push(b);
+  }
+  if (!pts.some(notri)) return null; // le debelina črte se dotika kroga: nič za rezati
+  const kosi = [];
+  let kos = [];
+  for (const p of pts) {
+    if (!notri(p)) kos.push(p);
+    else if (kos.length) (kosi.push(kos), (kos = []));
+  }
+  if (kos.length) kosi.push(kos);
+  return kosi
+    .filter((k) => k.length >= 2 && dolzina(k) >= 0.5)
+    .flatMap((k) => {
+      const n = { ...s, pts: k, okvir: okvir(k) };
+      delete n._pot;
+      return razdeli(n).map((d) => (d === n ? d : { ...d, okvir: okvir(d.pts) }));
+    });
+}
+
 // Polmer poteze v točki s pritiskom p (pero: tanjše ob rahlem pritisku; poravnana oblika in označevalec enakomerno).
 export function polmer(s, p = 0.5) {
   const w = DEBELINE[s.o]?.[s.d] ?? 2.2;

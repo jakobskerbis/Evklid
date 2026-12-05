@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
@@ -194,6 +194,9 @@ function svgKotomera() {
   </svg><span class="zv-k-kot" hidden></span>`;
 }
 
+// Radirka (funkcija 2): polmer v slikovnih točkah zaslona za majhno, srednjo (prej edina) in veliko.
+export const RADIRKA_PX = [5, 9, 18];
+
 // Odložišče lasa (kopiraj, izreži, prilepi; funkcija 1): poteze s pts, okvir izvirnika. Ostane, dokler je stran odprta
 // (tudi v drugem zvezku), ne gre na strežnik.
 let odlozisce = null;
@@ -315,6 +318,20 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     cs.setTransform(1, 0, 0, 1, 0, 0);
     cs.clearRect(0, 0, sveze.width, sveze.height);
     if (izbor && strani[izbor.i]) risiIzbor();
+    if (aktivna?.radirka && aktivna.zadnjaRadirka) {
+      // krog radirke (njena velikost) pod pisalom
+      const [x, y] = aktivna.zadnjaRadirka;
+      transformacija(cs, aktivna.i);
+      cs.save();
+      cs.lineWidth = 1.2 / kam.s;
+      cs.strokeStyle = "rgba(15, 23, 42, 0.55)";
+      cs.fillStyle = "rgba(255, 255, 255, 0.35)";
+      cs.beginPath();
+      cs.arc(x, y, (aktivna.rZaslon ?? RADIRKA_PX[1]) / kam.s, 0, 2 * Math.PI);
+      cs.fill();
+      cs.stroke();
+      cs.restore();
+    }
     if (!aktivna || aktivna.radirka || aktivna.vlek) return;
     if (aktivna.laso) return risiLaso(aktivna);
     if (!aktivna.s.pts.length) return;
@@ -452,7 +469,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       for (const [k, o] of v.pOdstranjeni || []) q.splice(k, 0, o);
     } else {
       for (const [, s] of [...v.odstranjene].reverse()) p.splice(p.indexOf(s), 1);
-      for (const s of v.dodane) p.push(s);
+      if (v.dodaneNa) v.dodane.forEach((s, j) => p.splice(v.dodaneNa[j], 0, s)); // naraščajoča mesta: isti vrstni red
+      else for (const s of v.dodane) p.push(s);
       for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
       for (const o of v.pDodani || []) q.push(o);
     }
@@ -516,6 +534,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     pocistiIzbor();
     aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], radirka: orodje === "radirka", zbrisane: [], zbrisaniP: [], ravna: null, ob: false };
+    // Radirka (funkcija 2): velikost (slikovne točke zaslona) in ali briše le del poteze; novi kosi te poteze radirke
+    if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : "pero";
       aktivna.s = { o, b: o === "pero" ? n.barva : "rumena", d: n.debelina, pts: [] };
@@ -546,6 +566,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         continue;
       }
       if (a.radirka) {
+        // hiter vlek: vmesne točke na razmiku manj od polmera, da radirka ne preskoči dela poteze
+        const z = a.zadnjaRadirka, r = (a.rZaslon ?? RADIRKA_PX[1]) / kam.s;
+        const n = z ? Math.min(200, Math.floor(Math.hypot(x - z[0], y - z[1]) / (0.8 * r))) : 0;
+        for (let k = 1; k <= n; k++) brisiPri(a.i, z[0] + ((x - z[0]) * k) / (n + 1), z[1] + ((y - z[1]) * k) / (n + 1));
         brisiPri(a.i, x, y);
         continue;
       }
@@ -605,10 +629,24 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   function brisiPri(i, x, y) {
     const a = aktivna;
     const st = strani[i];
-    const r = 9 / kam.s;
+    const r = (a.rZaslon ?? RADIRKA_PX[1]) / kam.s;
     let spremenjeno = false;
     for (let k = st.poteze.length - 1; k >= 0; k--) {
       const s = st.poteze[k];
+      if (a.del) {
+        // le del poteze: poteza se zamenja s kosi zunaj radirke (na istem mestu v vrstnem redu)
+        let kosi = razrezi(s, x, y, r);
+        if (!kosi) continue;
+        // ob polni strani (strežnik sprejme največ MAX_POTEZ potez) se zbriše cela poteza namesto razreza
+        if (kosi.length > 1 && st.poteze.length - 1 + kosi.length > MAX_POTEZ) kosi = [];
+        a.prvotne ||= st.poteze.slice();
+        st.poteze.splice(k, 1, ...kosi);
+        if (a.kosi.has(s)) a.kosi.delete(s); // kos, ki je nastal med to potezo radirke
+        else a.zbrisane.push(s);
+        for (const n of kosi) a.kosi.add(n);
+        spremenjeno = true;
+        continue;
+      }
       if (zadene(s, x, y, r)) {
         a.prvotne ||= st.poteze.slice();
         st.poteze.splice(k, 1);
@@ -654,7 +692,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         // Prvotni indeksi (posnetek pred brisanjem), naraščajoče: vstavljanje po vrsti vrne prvotni vrstni red.
         const odstranjene = a.zbrisane.map((s) => [a.prvotne.indexOf(s), s]).sort((p, q) => p[0] - q[0]);
         const pOdstranjeni = a.zbrisaniP.map((p) => [a.prvotniP.indexOf(p), p]).sort((p, q) => p[0] - q[0]);
-        zapisi({ stran: st, dodane: [], odstranjene, pDodani: [], pOdstranjeni });
+        // delna radirka: kosi, ki so ostali (razveljavi jih odstrani in vrne cele poteze)
+        // (dodaneNa: njihova mesta, da jih »ponovi« vrne na isto mesto v vrstnem redu, ne na vrh)
+        const dodane = a.kosi ? st.poteze.filter((s) => a.kosi.has(s)) : [];
+        const dodaneNa = dodane.map((s) => st.poteze.indexOf(s));
+        zapisi({ stran: st, dodane, dodaneNa, odstranjene, pDodani: [], pOdstranjeni });
         obSpremembi(st);
       }
       risiSvezo();
