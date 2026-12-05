@@ -439,6 +439,15 @@ test("Zvezek: Preveri izpeljavo (tri vrstice → ocena ob vsaki, en korak zgodov
       await p.locator('.zv-izpeljava [data-dejanje="korak"]').click();
       await p.waitForFunction(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="korak"]')].map((e) => e.dataset.sodba).sort().join() === "narobe,prav", null, { timeout: 15000 });
       await posnetek(p, "9-izpeljava");
+      // kartice iz napak (ideja 19): napačni korak gre v ponavljanje, pravilni ne
+      await p.locator("#toast", { hasText: "kartic" }).waitFor({ timeout: 15000 });
+      await posnetek(p, "24-kartice-iz-napak");
+      const kartice = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/flashcards`)).json()).cards, a.sid);
+      assert.equal(kartice.length, 1, JSON.stringify(kartice));
+      assert.equal(kartice[0].source, "zvezek");
+      assert.equal(kartice[0].topic, "Zvezek: Izpeljava");
+      assert.match(kartice[0].front, /`2x=4` ⇒ `x=3`/);
+      assert.match(kartice[0].back, /ni pravilen.*Poišči napako/);
       // obe oceni sta en korak zgodovine
       await p.locator("[data-razveljavi]").click();
       await p.waitForFunction(() => !document.querySelector('.zv-predmet[data-vrsta="korak"]'), null, { timeout: 15000 });
@@ -1049,5 +1058,26 @@ test("Zvezek: PDF in tisk (stran kot vektorska slika z Evklidovim zapisom, cel z
     } finally {
       await ctx.close();
     }
+  });
+});
+
+test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezerviran sklop zavrnjen, drug vir ostane »own«", async () => {
+  await withServer([], async ({ signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/flashcards`;
+    let r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    assert.equal(r.body.source, "zvezek");
+    assert.equal(r.body.topic, "Zvezek: Analiza");
+    r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
+    assert.equal(r.status, 409, "isti korak drugič ne");
+    for (const topic of ["", "   ", "__own", undefined, 5]) {
+      r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic, front: `F ${String(topic)}`, back: "B" } });
+      assert.equal(r.status, 400, String(topic));
+    }
+    r = await a.c(pot, { method: "POST", body: { source: "tutor", topic: "Odvodi", front: "Kaj je odvod?", back: "Hitrost spreminjanja." } });
+    assert.equal(r.status, 201);
+    assert.equal(r.body.source, "own");
+    assert.equal(r.body.topic, null);
   });
 });

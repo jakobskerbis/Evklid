@@ -180,5 +180,9 @@
   "zv.write.nowPen": "Ora scrive solo la penna.",
   "zv.write.nowFinger": "Ora scrive anche il dito.",
   "zv.write.autoPen": "Automatico: questo dispositivo ha una penna, quindi il dito sposta solo la pagina.",
-  "zv.write.autoFinger": "Automatico: il dito scrive finché il dispositivo non rileva una penna."
+  "zv.write.autoFinger": "Automatico: il dito scrive finché il dispositivo non rileva una penna.",
+  "zv.card.set": "Quaderno: {name}",
+  "zv.card.front": "Questo passaggio è corretto?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Trova l'errore e rifai il passaggio.",
+  "zv.card.added": "Il passaggio sbagliato ora è nelle schede da ripassare."
 }

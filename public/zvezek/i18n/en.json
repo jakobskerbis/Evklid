@@ -180,5 +180,9 @@
   "zv.write.nowPen": "Right now only the pen writes.",
   "zv.write.nowFinger": "Right now your finger writes too.",
   "zv.write.autoPen": "Automatic: this device has a pen, so your finger only moves the page.",
-  "zv.write.autoFinger": "Automatic: your finger writes until the device detects a pen."
+  "zv.write.autoFinger": "Automatic: your finger writes until the device detects a pen.",
+  "zv.card.set": "Notebook: {name}",
+  "zv.card.front": "Is this step correct?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Find the mistake and do the step again.",
+  "zv.card.added": "The wrong step is now in your review cards."
 }

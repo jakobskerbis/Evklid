@@ -187,7 +187,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       front TEXT NOT NULL,                       -- vprašanje
       back TEXT NOT NULL,                        -- odgovor
       norm TEXT NOT NULL,                        -- vprašanje za iskanje podvojenih
-      source TEXT NOT NULL DEFAULT 'tutor',      -- tutor | own | zapiski
+      source TEXT NOT NULL DEFAULT 'tutor',      -- tutor | own | zapiski | zvezek
       box INTEGER NOT NULL DEFAULT 0,            -- 0 = novo ali pozabljeno, 1..6 = škatle (1, 3, 7, 16, 35, 90 dni)
       due TEXT NOT NULL DEFAULT (datetime('now')),
       reviews INTEGER NOT NULL DEFAULT 0,

@@ -180,5 +180,9 @@
   "zv.write.nowPen": "Most csak a toll ír.",
   "zv.write.nowFinger": "Most az ujj is ír.",
   "zv.write.autoPen": "Automatikus: ennek az eszköznek van tolla, ezért az ujj csak a lapot mozgatja.",
-  "zv.write.autoFinger": "Automatikus: az ujj ír, amíg az eszköz nem érzékel tollat."
+  "zv.write.autoFinger": "Automatikus: az ujj ír, amíg az eszköz nem érzékel tollat.",
+  "zv.card.set": "Füzet: {name}",
+  "zv.card.front": "Helyes ez a lépés?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Keresd meg a hibát, és csináld meg újra a lépést.",
+  "zv.card.added": "A hibás lépés most az ismétlőkártyáid között van."
 }

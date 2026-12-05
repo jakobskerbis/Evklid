@@ -864,6 +864,7 @@ async function odpriZvezek(zid) {
     const novi = [];
     let izpuscene = 0;
     let poln = false;
+    const zOceno = []; // vrstice, ki so dobile oceno (le iz teh nastanejo kartice)
     for (let k = 1; k < vrstice.length; k++) {
       const sodba = sodbe?.[k - 1];
       if (!sodba || !besedila[k - 1] || !besedila[k]) continue;
@@ -876,12 +877,41 @@ async function odpriZvezek(zid) {
         izpuscene++;
         continue;
       }
+      zOceno.push(k);
       novi.push({ vrsta: "korak", id: noviId(), vnos: besedila[k], pred: besedila[k - 1], c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}), ...m });
     }
     pogon.dodajPredmete(i, novi);
     if (poln) D.toast(t("zv.err.predmeti"));
     else if (izpuscene) D.toast(t("zv.step.noRoom"));
     orodja.nastaviOrodje("pero");
+    karticeIzNapak(besedila, sodbe, zOceno, { tiho: poln || izpuscene > 0 });
+  }
+  // Kartice iz napak (ideja 19): vsak korak, ki ga Evklid na strani označi kot napačen (narobe ali izgubljena rešitev;
+  // »dodatne« je dovoljen korak s kljukico), gre v ponavljanje (kartice, vir »zvezek«, sklop je ime zvezka); isti korak
+  // drugič ne (strežnik zavrne dvojnik). Razveljavitev ocene kartice ne izbriše (učenec jo lahko izbriše med karticami).
+  // Brez povezave se kartica ne zapiše (ocena na strani ostane).
+  const NAPAKE = new Set(["narobe", "izgubljene"]);
+  // zapis kalkulatorja kot koda (* _ ^ niso markdown, $ ni formula), vrstica do 110 znakov (sprednja stran do 300)
+  const koda = (x) => {
+    const s = String(x).replace(/`/g, "'").replace(/\$/g, "＄").replace(/\\\(/g, "(");
+    return `\`${s.length > 110 ? `${s.slice(0, 109)}…` : s}\``;
+  };
+  async function karticeIzNapak(besedila, sodbe, vrstice, { tiho = false } = {}) {
+    let dodane = 0;
+    for (const k of vrstice) {
+      const sodba = sodbe?.[k - 1];
+      if (!NAPAKE.has(sodba) || !besedila[k - 1] || !besedila[k]) continue;
+      try {
+        const res = await fetch(`/api/students/${encodeURIComponent(D.getStudent()?.id)}/flashcards`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ source: "zvezek", topic: t("zv.card.set", { name: data.zvezek.naslov }), front: t("zv.card.front", { pred: koda(besedila[k - 1]), vnos: koda(besedila[k]) }), back: `${t(`zv.step.${sodba}`)} ${t("zv.card.back")}` }),
+        });
+        if (res.status === 201) dodane++;
+      } catch {}
+    }
+    // opozorilo o prostoru (prej) ostane vidno
+    if (dodane && !tiho && koren.isConnected) D.toast(t("zv.card.added"));
   }
   // »Namig v robu« (ideja 3, kartica j »Haiku, vsem v limitu«): slika obkroženega zapisa → en kratek namig (strežnik,
   // Haiku), Evklid ga z zeleno pripiše desno od zapisa (rob) ali pod njim. Ni rešitev, le smer naslednjega koraka.

@@ -183,4 +183,8 @@ export default {
   "zv.write.autoFinger": "Samodejno: prst piše, dokler naprava ne zazna pisala.",
   "zv.penOnly.on": "Samo pisalo: prst in dlan ne pišeta, prst premika stran.",
   "zv.penOnly.off": "Zdaj piše tudi prst.",
+  "zv.card.set": "Zvezek: {name}",
+  "zv.card.front": "Je ta korak pravilen?\n\n{pred} ⇒ {vnos}",
+  "zv.card.back": "Poišči napako in korak naredi znova.",
+  "zv.card.added": "Napačni korak je zdaj v karticah za ponavljanje.",
 };
