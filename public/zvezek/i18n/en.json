@@ -209,5 +209,13 @@
   "zv.search.src.tabela": "Table",
   "zv.search.src.naloga": "Task",
   "zv.search.src.foto": "Task from a photo",
-  "zv.search.src.rokopis": "Handwriting"
+  "zv.search.src.rokopis": "Handwriting",
+  "zv.sel.edit": "Edit selection",
+  "zv.sel.color": "Colour: {barva}",
+  "zv.sel.copy": "Copy",
+  "zv.sel.cut": "Cut",
+  "zv.sel.delete": "Delete selection",
+  "zv.sel.paste": "Paste",
+  "zv.sel.copied": "Copied. Tap an empty spot with the lasso and choose Paste.",
+  "zv.sel.full": "This page already has the most strokes allowed. Paste on a new page."
 }

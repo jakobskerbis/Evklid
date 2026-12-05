@@ -12,7 +12,7 @@
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
-import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK } from "./laso.js";
+import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -150,8 +150,9 @@ export function risiStran(c, stran, lw, okno) {
     const r = polmer(s, 1) + 1;
     return !(b.x1 + r < okno.x0 || b.x0 - r > okno.x1 || b.y1 + r < okno.y0 || b.y0 - r > okno.y1);
   };
-  for (const s of stran.poteze) if (s.o === "oznacevalec" && vidna(s)) risiPotezo(c, s);
-  for (const s of stran.poteze) if (s.o !== "oznacevalec" && vidna(s)) risiPotezo(c, s);
+  // poteze izbora med vlekom (premik, povečava) riše pogon na plasti svežega zapisa
+  for (const s of stran.poteze) if (s.o === "oznacevalec" && !s._vlek && vidna(s)) risiPotezo(c, s);
+  for (const s of stran.poteze) if (s.o !== "oznacevalec" && !s._vlek && vidna(s)) risiPotezo(c, s);
   c.restore();
 }
 // Sličica strani (traku strani).
@@ -193,7 +194,12 @@ function svgKotomera() {
   </svg><span class="zv-k-kot" hidden></span>`;
 }
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {} }) {
+// Odložišče lasa (kopiraj, izreži, prilepi; funkcija 1): poteze s pts, okvir izvirnika. Ostane, dokler je stran odprta
+// (tudi v drugem zvezku), ne gre na strežnik.
+let odlozisce = null;
+export const imaOdlozisce = () => !!odlozisce?.poteze.length;
+
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -309,7 +315,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     cs.setTransform(1, 0, 0, 1, 0, 0);
     cs.clearRect(0, 0, sveze.width, sveze.height);
     if (izbor && strani[izbor.i]) risiIzbor();
-    if (!aktivna || aktivna.radirka) return;
+    if (!aktivna || aktivna.radirka || aktivna.vlek) return;
     if (aktivna.laso) return risiLaso(aktivna);
     if (!aktivna.s.pts.length) return;
     transformacija(cs, aktivna.i);
@@ -334,8 +340,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
   function risiIzbor() {
     transformacija(cs, izbor.i);
-    const b = izbor.okvir;
-    const r = 6;
+    const v = aktivna?.vlek?.v;
+    // med vlekom: poteze na novem mestu (na osnovi so skrite) in okvir po premiku
+    if (v) for (const s of premakni(izbor.poteze, v)) risiPotezo(cs, s);
+    const b = v ? okvirPo(izbor.okvir, v) : izbor.okvir;
+    const r = ROB_IZBORA;
     cs.save();
     cs.fillStyle = "rgba(30, 127, 79, 0.08)";
     cs.fillRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
@@ -343,6 +352,15 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     cs.lineWidth = 1.6 / kam.s;
     cs.strokeStyle = "#1E7F4F";
     cs.strokeRect(b.x0 - r, b.y0 - r, b.w + 2 * r, b.h + 2 * r);
+    // ročaj za povečavo v spodnjem desnem kotu
+    if (!samoBranje) {
+      cs.setLineDash([]);
+      cs.fillStyle = "#fff";
+      cs.beginPath();
+      cs.arc(b.x1 + r, b.y1 + r, 7 / kam.s, 0, 2 * Math.PI);
+      cs.fill();
+      cs.stroke();
+    }
     cs.restore();
   }
 
@@ -419,8 +437,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     obZgodovini();
   }
   function uporabi(v, nazaj) {
+    prekliciVlek();
     const p = v.stran.poteze;
     const q = v.stran.predmeti;
+    // zamenjane [stara, nova]: premik, povečava, barva izbora (poteza ostane na svojem mestu v vrstnem redu)
+    for (const [stara, nova] of v.zamenjane || []) {
+      const k = p.indexOf(nazaj ? nova : stara);
+      if (k >= 0) p[k] = nazaj ? stara : nova;
+    }
     if (nazaj) {
       for (const s of v.dodane) p.splice(p.indexOf(s), 1);
       for (const [k, s] of v.odstranjene) p.splice(k, 0, s);
@@ -467,6 +491,22 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (i < 0) return false;
     const n = nast();
     const orodje = radirka ? "radirka" : n.orodje;
+    // Vlek izbora (funkcija 1), le z lasom (kot v GoodNotes; pero v izboru piše naprej): iz okvirja premakne, z ročaja
+    // zunaj spodnjega desnega kota poveča ali pomanjša. Znotraj samih potez vedno premik (majhen izbor na telefonu).
+    if (izbor?.i === i && orodje === "laso") {
+      const [x, y] = [wx, wy - oy(i)];
+      const b = izbor.okvir;
+      const tol = (tip === "touch" ? 22 : 14) / kam.s;
+      const vPotezah = x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
+      const nacin = !vPotezah && naRocaju(b, x, y, tol) ? "povecaj" : vOkvirju(b, x, y, 4 / kam.s) ? "premik" : null;
+      if (nacin) {
+        for (const s of izbor.poteze) s._vlek = true;
+        aktivna = { id: e.pointerId, tip, i, t0: performance.now(), surove: [], vlek: { nacin, poteze: izbor.poteze, zacetek: [x, y], v: { ox: b.x0, oy: b.y0, f: 1, dx: 0, dy: 0 } } };
+        obIzbor(null); // okence se skrije med vlekom
+        narisi();
+        return true;
+      }
+    }
     if (orodje === "laso") {
       pocistiIzbor();
       const [x, y] = [wx, wy - oy(i)];
@@ -493,6 +533,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const evs = e.getCoalescedEvents?.() || [];
     for (const ev of evs.length ? evs : [e]) {
       const [x, y] = lokalno(ev, a.i);
+      if (a.vlek) {
+        if (!izbor) continue; // izbor je med vlekom izginil (vlek se prekliče)
+        const b = izbor.okvir, g = a.vlek;
+        const v = g.nacin === "povecaj" ? { ...g.v, f: faktor(b, x, y, { W, H }) } : { ...g.v, dx: x - g.zacetek[0], dy: y - g.zacetek[1] };
+        g.v = omejiPremik(b, v, { W, H });
+        continue;
+      }
       if (a.laso) {
         const z = a.pts[a.pts.length - 1];
         if (Math.hypot(x - z[0], y - z[1]) >= 1.5 / kam.s) a.pts.push([x, y]);
@@ -600,6 +647,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     clearTimeout(a.drzi);
     if (a.ob === "kotomer") pokaziKot(null);
     const st = strani[a.i];
+    if (a.vlek) return koncajVlek(a, preklici);
     if (a.laso) return koncajLaso(a, preklici);
     if (a.radirka) {
       if (a.zbrisane.length || a.zbrisaniP.length) {
@@ -679,6 +727,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       risiSvezo();
       const p = predmetPri(a.i, a.pts[0][0], a.pts[0][1]);
       if (p) obPredmet(a.i, p);
+      else obPrazenDotik(a.i, a.pts[0][0], a.pts[0][1]); // prazno mesto: »Prilepi«, ko je kaj v odložišču
       return;
     }
     const st = strani[a.i];
@@ -694,7 +743,58 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     risiSvezo();
     obIzbor(izbor);
   }
+  // Konec vleka izbora: poteze se zamenjajo s premaknjenimi (en korak zgodovine), izbor ostane na njih.
+  function koncajVlek(a, preklici) {
+    const st = strani[a.i];
+    for (const s of a.vlek.poteze) delete s._vlek;
+    const v = a.vlek.v;
+    const nic = Math.abs(v.dx) * kam.s < 2 && Math.abs(v.dy) * kam.s < 2 && Math.abs(v.f - 1) < 0.01;
+    if (preklici || nic || !izbor || !st) {
+      narisi();
+      if (izbor) obIzbor(izbor);
+      return;
+    }
+    zamenjajIzbor(st, premakni(izbor.poteze, v));
+  }
+  // Poteze izbora zamenja z novimi (premik, barva): en korak zgodovine, izbor gre na nove.
+  function zamenjajIzbor(st, nove) {
+    const zamenjane = [];
+    izbor.poteze.forEach((s, k) => {
+      const j = st.poteze.indexOf(s);
+      if (j < 0) return;
+      st.poteze[j] = nove[k];
+      zamenjane.push([s, nove[k]]);
+    });
+    if (!zamenjane.length) return;
+    zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
+    const poteze = zamenjane.map(([, n]) => n);
+    izbor = { i: izbor.i, poteze, okvir: okvirIzbora(poteze) };
+    narisi();
+    obSpremembi(st);
+    obIzbor(izbor);
+  }
+  // Doda poteze na stran i (prilepi): en korak zgodovine, nove so izbrane.
+  function dodajIzbor(i, nove) {
+    const st = strani[i];
+    if (!st || !nove.length) return false;
+    st.poteze.push(...nove);
+    zapisi({ stran: st, dodane: nove, odstranjene: [] });
+    izbor = { i, poteze: nove, okvir: okvirIzbora(nove) };
+    narisi();
+    obSpremembi(st);
+    obIzbor(izbor);
+    return true;
+  }
+  // Vlek izbora se prekliče, ko izbor izgine (razveljavi, brisanje, menjava orodja, menjava ali brisanje strani).
+  function prekliciVlek() {
+    if (!aktivna?.vlek) return;
+    const a = aktivna;
+    aktivna = null;
+    for (const s of a.vlek.poteze) delete s._vlek;
+    narisi();
+  }
   function pocistiIzbor() {
+    prekliciVlek();
     if (!izbor) return;
     izbor = null;
     risiSvezo();
@@ -849,7 +949,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const piseTa = !samoBranje && (tip === "pen" || tip === "mouse" ? e.button === 0 || e.button === 5 : !penOnly);
     if (tip === "touch" && aktivna?.tip === "touch" && !aktivna.radirka) {
       // Drugi prst: na začetku poteze je to kretnja (poteza se prekliče), pozneje se prezre.
-      if (zdaj - aktivna.t0 < 250 || aktivna.surove.length < 6) {
+      if (zdaj - aktivna.t0 < 250 || (!aktivna.vlek && aktivna.surove.length < 6)) {
         const prvi = aktivna.id;
         koncajPotezo(true);
         zacniKretnjo(prvi);
@@ -960,6 +1060,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       narisi();
     },
     dodajStran(stran, i) {
+      if (izbor) pocistiIzbor(); // izbor.i bi kazal na drugo stran
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
       stran.predmeti ||= [];
       strani.splice(i, 0, stran);
@@ -976,7 +1077,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     zamenjajStran(i, stran) {
       for (const p of stran.poteze) p.okvir ||= okvir(p.pts);
       stran.predmeti ||= [];
-      if (izbor?.i === i) pocistiIzbor();
+      if (izbor?.i === i || aktivna?.vlek) pocistiIzbor();
       const st = strani[i];
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       strani[i] = stran;
@@ -1064,6 +1165,43 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return izbor;
     },
     pocistiIzbor,
+    // --- urejanje izbora (funkcija 1) ---
+    izborKopiraj() {
+      if (!izbor) return false;
+      odlozisce = { poteze: izbor.poteze.map((s) => ({ ...s, pts: s.pts.map((p) => [...p]) })), okvir: { ...izbor.okvir } };
+      return true;
+    },
+    izborIzbrisi() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return false;
+      const odstranjene = izbor.poteze.map((s) => [st.poteze.indexOf(s), s]).filter(([k]) => k >= 0).sort((p, q) => p[0] - q[0]);
+      if (!odstranjene.length) return void pocistiIzbor();
+      for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
+      zapisi({ stran: st, dodane: [], odstranjene });
+      pocistiIzbor();
+      narisi();
+      obSpremembi(st);
+      return true;
+    },
+    izborPobarvaj(barva) {
+      const st = izbor && strani[izbor.i];
+      if (!st) return false;
+      const nove = izbor.poteze.map((s) => {
+        const n = { ...s, b: barva };
+        delete n._pot;
+        return n;
+      });
+      zamenjajIzbor(st, nove);
+      return true;
+    },
+    imaOdlozisce,
+    steviloOdlozisca: () => odlozisce?.poteze.length || 0,
+    // Prilepi na stran i: na (x, y) (levi zgornji kot) ali zamaknjeno ob izvirniku. Vrne false, ko ni kaj prilepiti.
+    prilepi(i, x = null, y = null) {
+      if (!odlozisce?.poteze.length || !strani[i]) return false;
+      const v = mestoLepljenja(odlozisce.okvir, x, y, { W, H });
+      return dodajIzbor(i, premakni(odlozisce.poteze, v));
+    },
     razveljavi() {
       const v = zgodovina.pop();
       if (v) (naprej.push(v), uporabi(v, true));

@@ -369,6 +369,26 @@ test("Zvezek: krog, narisan s peresom, ob dotiku postane laso (izbor brez kroga,
       // razveljavi vrne krog
       await p.locator("[data-razveljavi]").click();
       assert.equal(await potez(), "5");
+      // pero v izboru piše naprej (vlek izbora le z lasom, funkcija 1)
+      await poteza(p, [[216, 215]]);
+      await p.locator(".zv-izbor-okence").waitFor({ state: "visible" });
+      await poteza(p, crta([120, 205], [160, 205]));
+      assert.equal(await potez(), "5", "poteza peresa v izboru je zapis");
+      assert.equal(await p.locator(".zv-izbor-okence").isVisible(), false);
+      await p.locator("[data-razveljavi]").click();
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await potez(), "5", "krog spet tu");
+      // izbor s krogom ostane ob izbiri lasa in se z njim premakne
+      await poteza(p, [[216, 215]]);
+      await p.locator(".zv-izbor-okence").waitFor({ state: "visible" });
+      await p.locator('[data-orodje="laso"]').click();
+      assert.equal(await p.locator(".zv-izbor-okence").isVisible(), true, "laso obdrži izbor");
+      const prej = await p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
+      await poteza(p, crta([141, 215], [141, 415], 12));
+      await p.locator(".zv-izbor-okence").waitFor({ state: "visible" });
+      const potem = await p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
+      assert.ok(potem - prej > 50, `izbor premaknjen (${prej} → ${potem})`);
+      assert.equal(await potez(), "4");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

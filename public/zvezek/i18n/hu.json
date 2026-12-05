@@ -209,5 +209,13 @@
   "zv.search.src.tabela": "Táblázat",
   "zv.search.src.naloga": "Feladat",
   "zv.search.src.foto": "Feladat fotóról",
-  "zv.search.src.rokopis": "Kézírás"
+  "zv.search.src.rokopis": "Kézírás",
+  "zv.sel.edit": "Kijelölés szerkesztése",
+  "zv.sel.color": "Színezés: {barva}",
+  "zv.sel.copy": "Másolás",
+  "zv.sel.cut": "Kivágás",
+  "zv.sel.delete": "Kijelölés törlése",
+  "zv.sel.paste": "Beillesztés",
+  "zv.sel.copied": "Másolva. Érints meg egy üres helyet a lasszóval, és válaszd a Beillesztést.",
+  "zv.sel.full": "Ezen az oldalon már a legtöbb vonás van. Illeszd be egy új oldalra."
 }

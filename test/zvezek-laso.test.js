@@ -618,3 +618,36 @@ test("lastnosti grafa za preveri skico: robovi območja, asimptote, točke zunaj
   assert.match(await L("y=1/(x+500.1)"), /presečišče z osjo y: \(0, 0.002\)/);
   assert.equal(await lastnostiGrafa("y=a*x^2"), null); // parameter: ni enega pravega grafa
 });
+
+test("urejanje izbora (funkcija 1): premik, povečava ob levem zgornjem kotu, meje strani, ročaj, lepljenje", async () => {
+  const { premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja, MIN_F, MAX_F, ROB_IZBORA } = await import("../public/zvezek/laso.js");
+  const s = poteza([[100, 100], [200, 150]]);
+  s.okvir = { x0: 100, y0: 100, x1: 200, y1: 150, w: 100, h: 50 };
+  s._pot = {};
+  const b = s.okvir;
+  // premik in povečava: točka gre v ox + (x − ox)·f + dx; pritisk ostane, okvir je nov, shranjena pot ne
+  const [n] = premakni([s], { ox: 100, oy: 100, f: 2, dx: 10, dy: -5 });
+  assert.deepEqual(n.pts, [[110, 95, 0.5], [310, 195, 0.5]]);
+  assert.deepEqual([n.okvir.x0, n.okvir.y1], [110, 195]);
+  assert.equal(n._pot, undefined);
+  assert.notEqual(n, s, "nova poteza (zgodovina hrani staro)");
+  assert.deepEqual(s.pts[0], [100, 100, 0.5], "izvirnik ostane");
+  assert.deepEqual(okvirPo(b, { f: 2, dx: 10, dy: 0 }), { x0: 110, y0: 100, x1: 310, y1: 200, w: 200, h: 100 });
+  // ostane na strani 800 × 1120
+  assert.deepEqual(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: -500, dy: 2000 }), { ox: 100, oy: 100, f: 1, dx: -100, dy: 970 });
+  assert.equal(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: 650, dy: 0 }).dx, 600);
+  // povečava po diagonali; vlek vstran je ne spremeni; meje in rob strani
+  assert.equal(faktor(b, 300, 200), 2);
+  assert.ok(Math.abs(faktor(b, 300 + 50, 200 - 100) - faktor(b, 300, 200)) < 1e-9);
+  assert.equal(faktor(b, 100, 100), MIN_F);
+  assert.equal(faktor({ x0: 600, y0: 100, x1: 700, y1: 150, w: 100, h: 50 }, 5000, 5000), 2, "do desnega roba strani");
+  assert.equal(faktor({ x0: 0, y0: 0, x1: 10, y1: 10, w: 10, h: 10 }, 900, 900), MAX_F);
+  // ročaj v spodnjem desnem kotu okvirja z robom; okvir z robom
+  assert.ok(naRocaju(b, 200 + ROB_IZBORA + 3, 150 + ROB_IZBORA, 8));
+  assert.ok(!naRocaju(b, 150, 125, 8));
+  assert.ok(vOkvirju(b, 150, 125) && vOkvirju(b, 100 - ROB_IZBORA, 100) && !vOkvirju(b, 100 - ROB_IZBORA - 1, 100));
+  // lepljenje: zamik 20 ob izvirniku, ali na dotik (levi zgornji kot), vedno na strani
+  assert.deepEqual([mestoLepljenja(b).dx, mestoLepljenja(b).dy], [20, 20]);
+  assert.deepEqual([mestoLepljenja(b, 400, 600).dx, mestoLepljenja(b, 400, 600).dy], [300, 500]);
+  assert.deepEqual([mestoLepljenja(b, 790, 1110).dx, mestoLepljenja(b, 790, 1110).dy], [600, 970]);
+});

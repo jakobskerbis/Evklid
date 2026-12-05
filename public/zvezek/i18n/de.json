@@ -209,5 +209,13 @@
   "zv.search.src.tabela": "Tabelle",
   "zv.search.src.naloga": "Aufgabe",
   "zv.search.src.foto": "Aufgabe vom Foto",
-  "zv.search.src.rokopis": "Handschrift"
+  "zv.search.src.rokopis": "Handschrift",
+  "zv.sel.edit": "Auswahl bearbeiten",
+  "zv.sel.color": "Färben: {barva}",
+  "zv.sel.copy": "Kopieren",
+  "zv.sel.cut": "Ausschneiden",
+  "zv.sel.delete": "Auswahl löschen",
+  "zv.sel.paste": "Einfügen",
+  "zv.sel.copied": "Kopiert. Tippe mit dem Lasso auf eine leere Stelle und wähle Einfügen.",
+  "zv.sel.full": "Diese Seite hat schon die höchste Zahl an Strichen. Füge auf einer neuen Seite ein."
 }
