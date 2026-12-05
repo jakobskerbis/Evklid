@@ -2195,6 +2195,7 @@ test("navodila naloge so poravnana na karo (20) in na črte (30)", opts, async (
       };
       await dodajNalogo(1); // karo
       preveri(await vrhovi(), 20);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/41-poravnava-karo.png` });
       // nova stran s črtami, nato naloga (gre na novo stran s papirjem tekoče strani)
       await p.locator("[data-zv-nova-papir]").click();
       await p.locator('.zv-nova-stran label:has(input[value="crte"])').click();
@@ -2205,6 +2206,32 @@ test("navodila naloge so poravnana na karo (20) in na črte (30)", opts, async (
       await dodajNalogo(2);
       preveri((await vrhovi()).filter((n) => n.korak === 30), 30);
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/42-poravnava-crte.png` });
+      // glava je poravnana cela: naslov na vrhu glave, gumbi brez dodanega odmika (oblika gumba ostane)
+      const glave = await p.evaluate(() =>
+        [...document.querySelectorAll(".zv-predmet[data-vrsta=naloga].zv-n-poravnano .zv-n-glava")].filter((g) => g.offsetHeight > 0).map((g) => ({
+          zamik: g.querySelector(".zv-n-naslov").getBoundingClientRect().top - g.getBoundingClientRect().top - parseFloat(getComputedStyle(g).paddingTop),
+          odmiki: [...g.querySelectorAll("*")].filter((x) => x.style.paddingTop || x.style.paddingBottom).length,
+        })),
+      );
+      assert.ok(glave.length >= 1);
+      for (const g of glave) assert.ok(Math.abs(g.zamik) < 1 && g.odmiki === 0, JSON.stringify(g));
+      // naloga, shranjena pred poravnavo (nižja višina h): ostane neporavnana in ne zraste čez pisanje pod njo
+      const zid = (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki.find((z) => z.naslov === "Poravnava").id;
+      await streznik(p, a.sid, zid);
+      await p.locator("[data-zv-nazaj]").click(); // zaprt zvezek (sicer bi ga odjemalec ob zaprtju shranil po svoje)
+      await p.locator(".zv-seznam:not([aria-busy])").waitFor();
+      await p.waitForTimeout(1500);
+      const s = await p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [a.sid, zid]);
+      const st = s.strani.find((x) => x.predloga === "crte" && x.vsebina?.predmeti?.length);
+      const stara = { ...st.vsebina, predmeti: st.vsebina.predmeti.map((x) => ({ ...x, h: 150 })), pr: 1, pj: 1 };
+      assert.equal(await p.evaluate(async ([sid, zid, id, vsebina, razlicica]) => (await fetch(`/api/students/${sid}/zvezek/${zid}/strani/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vsebina, razlicica }) })).status, [a.sid, zid, st.id, stara, st.razlicica]), 200);
+      await p.locator(`[data-zv-odpri="${zid}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await p.locator(`.zv-slicica[data-i="${s.strani.indexOf(st)}"]`).click();
+      await p.waitForFunction(() => [...document.querySelectorAll(".zv-predmet[data-vrsta=naloga]")].filter((el) => el.offsetHeight === 150 && el.querySelector(".zv-n-glava")).length === 1, null, { timeout: 15000 });
+      await p.waitForTimeout(500);
+      const st150 = await p.evaluate(() => [...document.querySelectorAll(".zv-predmet[data-vrsta=naloga]")].filter((el) => el.offsetHeight === 150).map((el) => ({ por: el.classList.contains("zv-n-poravnano"), h: el.offsetHeight })));
+      assert.deepEqual(st150, [{ por: false, h: 150 }]);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

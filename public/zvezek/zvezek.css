@@ -387,7 +387,7 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
    črte postavi poravnajVrstice (naloga.js), zato bloki nimajo svojih robov; črta mreže loči glavo. */
 .zv-predmet.zv-n-poravnano { line-height: var(--zv-vr); }
 .zv-n-poravnano :is(p, figure, ol, ul, .zv-n-glava, .zv-n-uvod, .zv-n-deli, .zv-n-izbire, .zv-n-opomba, .katex-display) { margin-top: 0; margin-bottom: 0; }
-.zv-n-poravnano .zv-n-glava { padding-bottom: 0; border-bottom: 0; }
+.zv-n-poravnano .zv-n-glava { padding-bottom: 0; border-bottom: 0; align-items: flex-start; row-gap: 0; }
 .zv-n-poravnano .zv-n-deli { gap: 0; }
 /* na črtah besedilo sede na črto */
 .zv-n-crte > :not(.zv-n-vsebina), .zv-n-crte > .zv-n-vsebina > * { position: relative; top: var(--zv-dvig); }

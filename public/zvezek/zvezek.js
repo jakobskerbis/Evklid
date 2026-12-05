@@ -713,13 +713,13 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const { paper, tk } = r;
     el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, zaklenjeno: p.pz === 1, podobna: !samoBranje }));
     el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
-    await poravnajNalogo(el, p);
     gumbiNaPredmetu(el);
     el.addEventListener("click", (e) => {
       if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
       if (e.target.closest("[data-n-oddaj]")) oddajPolo().catch((err) => c.napaka(err));
       if (e.target.closest("[data-n-podobna]")) podobnaNaloga({ vnos: p.vnos }).catch((err) => c.napaka(err));
     });
+    await poravnajNalogo(el, p);
   }
   // dotik gumba na predmetu ne začne poteze na strani; dlan ob pisalu (iPad) pa ga ne pritisne (kot drsnik na grafu)
   function gumbiNaPredmetu(el) {
@@ -768,13 +768,22 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   // Velika naloga (ideja 12): pomanjšana na višino strani (m = merilo v odstotkih, izračunano ob lepljenju).
   // Navodila naloge na karo ali črte strani (j 5. 12. 2026, naloga.js poravnajVrstice); prazen papir brez poravnave.
   const korakPapirja = (predloga) => (vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0);
+  // Skrita naloga (stran izven pogleda) se poravna, ko dobi velikost. Naloga, shranjena pred poravnavo (njena višina h
+  // je izmerjena z nižjimi vrsticami), ostane neporavnana, če poravnana ne bi šla v svoj okvir (prekrila bi pisanje).
   async function poravnajNalogo(el, p) {
     await document.fonts?.ready;
     if (!el.isConnected) await new Promise((ok) => requestAnimationFrame(ok));
     const korak = korakPapirja(strani.find((st) => st.predmeti?.includes(p))?.predloga);
-    poravnajVrstice(el, { korak, y: p.y, m: p.m, crte: korak === CRTE });
-    // naloga, izmerjena pred poravnavo (višja vsebina): okvir zraste na cele vrstice, da se besedilo ne odreže
-    if (korak && el.isConnected && el.scrollHeight > el.clientHeight + 1) el.style.height = `${Math.ceil(el.scrollHeight / korak) * korak}px`;
+    if (!poravnajVrstice(el, { korak, y: p.y, m: p.m, crte: korak === CRTE })) {
+      if (!el.isConnected || typeof ResizeObserver !== "function") return;
+      const ro = new ResizeObserver(() => {
+        if (!el.isConnected) return ro.disconnect();
+        if (el.offsetHeight > 0) ro.disconnect(), poravnajNalogo(el, p);
+      });
+      ro.observe(el);
+      return;
+    }
+    if (korak && el.scrollHeight > el.clientHeight + 1) poravnajVrstice(el);
   }
   const vMerilu = (p, html) => (p.m ? `<div class="zv-n-vsebina" style="width:${((p.w * 100) / p.m).toFixed(1)}px;transform:scale(${p.m / 100})">${html}</div>` : html);
   async function odpriTockovnik(p, tk) {
@@ -1110,7 +1119,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const r = await najdiNalogo(vnos).catch(() => null);
     if (!r) return D.toast(t("zv.task.missing"));
     await katex;
-    await naVrhNoveStrani({ vrsta: "naloga", vnos }, htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(v.pola, papers) }));
+    await naVrhNoveStrani({ vrsta: "naloga", vnos }, htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(v.pola, papers), podobna: !samoBranje }));
   }
   // Naloga (ali naloga s fotografije) na vrhu nove strani za tekočo: mere po izrisu (html), predmet preverjen kot ob
   // branju s strežnika (stran, ki je strežnik ne sprejme, se ne bi več shranila).
@@ -1139,7 +1148,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         if (!koren.isConnected) return;
         const r = await najdiNalogo(vnos).catch(() => null);
         if (!r) continue;
-        const html = htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(r.paper.id, papers), zaklenjeno: true });
+        const html = htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(r.paper.id, papers), zaklenjeno: true, podobna: !samoBranje });
         const mere = await mereNaloge("naloga", html, strani.at(-1)?.predloga);
         const novo = predmetIzZapisa({ vrsta: "naloga", vnos, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0, pz: 1, zc });
         if (!novo || !koren.isConnected) continue;
