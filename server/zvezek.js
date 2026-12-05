@@ -138,7 +138,10 @@ export function cistPredmet(p) {
     if (!NALOGA_VNOS.test(p.vnos) || tocke === null || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H))) return null;
     // m: velika naloga, pomanjšana na višino strani (odstotki)
     if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
-    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}) };
+    // pola v zvezku (funkcija 13): pz 1 = točkovnik zaklenjen do oddaje, 2 = pola oddana; zc = začetek (minute od 1970)
+    if (!(p.pz === undefined || p.pz === 1 || p.pz === 2)) return null;
+    if (!(p.zc === undefined || (p.pz !== undefined && Number.isInteger(p.zc) && p.zc >= 0 && p.zc <= 1e9))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), ...(tocke ? { tocke } : {}), ...(p.pz ? { pz: p.pz } : {}), ...(p.zc !== undefined ? { zc: p.zc } : {}) };
   }
   // naloga s fotografije (ideja 13): besedilo (prepis Evklida, do 3000 znakov, z novimi vrsticami), vnos je kratek
   // povzetek (opis za bralnik zaslona); sl = naloga ima sliko, ki je prepis ne nadomesti

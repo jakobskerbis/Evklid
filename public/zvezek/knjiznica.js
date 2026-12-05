@@ -62,12 +62,13 @@ export async function prikaziKnjiznico(ctx) {
       <button type="button" class="ghost back" data-zv-nazaj>${icon("arrow-left")}<span>${esc(t("nav.me"))}</span></button>
       <h1 class="with-icon" tabindex="-1">${icon("notebook-pen")} <span>${esc(t("zv.title"))}</span></h1>
     </div>
-    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<div class="zv-knj-gumbi"><button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button><button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button></div><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
+    ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : `<div class="zv-knj-gumbi"><button type="button" class="primary zv-nov" data-zv-nov>${icon("plus")} ${esc(t("zv.new"))}</button>${ctx.pola ? `<button type="button" class="ghost zv-pola-gumb" data-zv-pola>${icon("file-text")} ${esc(t("zv.exam.new"))}</button>` : ""}<button type="button" class="ghost zv-kos-gumb" data-zv-kos>${icon("trash-2")} ${esc(t("zv.trash"))}</button></div><p class="zv-opomba">${icon("lightbulb")} <span dir="auto">${esc(t("zv.hint"))}</span></p>`}
     <section class="card zv-ponovi" aria-labelledby="zv-ponovi-h" hidden></section>
     <ul class="zv-seznam" aria-busy="true"></ul>
   </div>`;
   box.querySelector("[data-zv-nazaj]").addEventListener("click", nazaj);
   box.querySelector("[data-zv-kos]")?.addEventListener("click", () => prikaziKos(ctx));
+  box.querySelector("[data-zv-pola]")?.addEventListener("click", () => ctx.pola().catch((e) => napaka(e)));
   const seznam = box.querySelector(".zv-seznam");
   let zvezki = [];
   const izrisi = () => {
