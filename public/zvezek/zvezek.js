@@ -357,6 +357,9 @@ async function odpriZvezek(zid) {
   };
   const platno = koren.querySelector(".zv-platno");
   const comma = vejica();
+  // Rezultat samo na zahtevo (funkcija 5): »vstavi«, »predlagaj« (skrit, dotik ga pokaže) ali »izklop« (brez rezultata)
+  const nacinRezultata = ["predlagaj", "izklop"].includes(data.zvezek.rezultat) ? data.zvezek.rezultat : "vstavi";
+  const odkritiVBranju = new Set(); // id skritih rezultatov, pokazanih v branju (samo ta naprava, do zaprtja)
   // KaTeX za rezultate (rich.js); dokler se nalaga, predmet pokaže nadomestek in se izriše, ko je knjižnica tu.
   const katex = naloziKnjiznice().catch(() => {});
   const label = (k) => t(`gc.poi.${k}`);
@@ -422,6 +425,12 @@ async function odpriZvezek(zid) {
             });
         })
         .catch(() => (el.dataset.ok = "0"));
+    } else if (p.sk === 1 && !odkritiVBranju.has(p.id)) {
+      // skrit rezultat (funkcija 5): bled »= ?« v velikosti rezultata, dotik ga pokaže
+      el.style.fontSize = `${p.v}px`;
+      el.classList.add("zv-skrit");
+      el.innerHTML = `<span class="zv-skrit-rez" aria-hidden="true">= ?</span>`;
+      el.setAttribute("aria-label", t("zv.result.hiddenLabel", { vnos: p.vnos }));
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
       const st = strani.find((s) => s.predmeti?.includes(p));
@@ -1038,6 +1047,8 @@ async function odpriZvezek(zid) {
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor });
+  // izklop (funkcija 5): brez »Izračunaj« ob izboru (branje bi bilo zaman); graf, tabela, skica ostanejo
+  if (nacinRezultata === "izklop") platno.querySelectorAll('.zv-izbor-okence [data-namen="racun"]').forEach((b) => (b.hidden = true));
 
   // Urejanje izbora z lasom (funkcija 1 iz seznama 50): barva, kopiraj, izreži, izbriši, prilepi. Premik in povečava
   // gresta z vlekom na strani (stran.js). Vse gre v zgodovino (Razveljavi, Ponovi).
@@ -1098,12 +1109,13 @@ async function odpriZvezek(zid) {
     const berem = beri(image);
     // spremenljivke na mestu, kamor pride zapis (desno od izbora, v njegovi vrstici)
     const vars = await spremenljivkeNa(stran.predmeti, { x: iz.okvir.x1 + 12, y: (iz.okvir.y0 + iz.okvir.y1) / 2, v: visinaPisave(iz.okvir.h) }).catch(() => ({}));
-    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars });
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars, rezultat: nacinRezultata });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
     const ok = iz.okvir;
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
+    if (dejanje === "racun" && nacinRezultata === "izklop") return;
     if (dejanje === "skica") return preveriSkico(iz, stran, sid, { vnos, rad, vars });
     if (dejanje === "tabela") {
       const tab = await novaTabela(ok, stran, st, { vnos, rad, vars });
@@ -1155,7 +1167,7 @@ async function odpriZvezek(zid) {
       const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, x0: st.x0 });
       const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
-      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r });
+      pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r, ...(nacinRezultata === "predlagaj" ? { sk: 1 } : {}) });
     }
     orodja.nastaviOrodje("pero");
   }
@@ -1338,6 +1350,18 @@ async function odpriZvezek(zid) {
   }
   // Dotik predmeta z lasom: prepis se odpre za urejanje (zamenjaj, spremeni v graf ali račun, odstrani).
   async function urediPredmet(p) {
+    // skrit rezultat (funkcija 5): dotik ga pokaže (Razveljavi ga spet skrije)
+    // V branju (brez pisanja) se pokaže le na tej napravi, do zaprtja zvezka (nič se ne shrani).
+    if (p.vrsta === "racun" && p.sk === 1 && samoBranje) {
+      if (odkritiVBranju.has(p.id)) return;
+      odkritiVBranju.add(p.id);
+      return pogon.osveziPredmete(strani.findIndex((st) => st.predmeti?.includes(p)));
+    }
+    if (p.vrsta === "racun" && p.sk === 1) {
+      const { sk, ...pokazan } = p;
+      if (zivoEl) zivoEl.textContent = t("zv.result.shown");
+      return pogon.zamenjajPredmet(p, pokazan);
+    }
     if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
@@ -1348,7 +1372,7 @@ async function odpriZvezek(zid) {
     }
     // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
     const vars = await spremenljivkeNa(strani.find((st) => st.predmeti?.includes(p))?.predmeti, p).catch(() => ({}));
-    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars });
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen: p.vrsta, vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1, vars, rezultat: nacinRezultata });
     // parametri grafa: nov zapis ima svoje (ista črka obdrži vrednost drsnika)
     const parZa = (stari) => {
       const nov = (dejanje === "graf" || dejanje === "tabela") && izracun?.parametri ? Object.fromEntries(Object.entries(izracun.parametri).map(([l, v]) => [l, Number.isFinite(stari?.[l]) ? stari[l] : v])) : null;
@@ -1357,6 +1381,9 @@ async function odpriZvezek(zid) {
     if (!dejanje) return;
     if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
     if (!vnos) return;
+    // nastavitev zvezka velja tudi ob urejanju (funkcija 5): brez novega rezultata ali skrit
+    if (dejanje === "racun" && nacinRezultata === "izklop") return;
+    const skrij = dejanje === "racun" && nacinRezultata === "predlagaj" ? { sk: 1 } : {};
     const kot = rad ? { k: 1 } : {};
     // Račun ↔ graf ↔ tabela na istem mestu zapisa.
     const ok = p.vrsta === "graf" || p.vrsta === "tabela" ? { x0: p.x, x1: p.x + 40, y0: p.y - 30, y1: p.y - 12, w: 40, h: 18 } : { x0: p.x, x1: p.x, y0: p.y - p.v / 2, y1: p.y + p.v / 2, w: 0, h: p.v };
@@ -1373,7 +1400,7 @@ async function odpriZvezek(zid) {
       if (vnos !== p.vnos || rad !== (p.k === 1)) {
         // označene točke (oz) veljajo za staro krivuljo: nov zapis jih nima
         const { k, par, oz, ...brez } = p;
-        pogon.zamenjajPredmet(p, { ...brez, ...kot, id: noviId(), vnos, ...parZa(par) });
+        pogon.zamenjajPredmet(p, { ...brez, ...kot, ...skrij, id: noviId(), vnos, ...parZa(par) });
       }
       return;
     }
@@ -1384,7 +1411,7 @@ async function odpriZvezek(zid) {
     if (dejanje === "graf") {
       const { w, h } = velikostGrafa(st);
       pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, x0: st.x0 }), predloga, { W: st.x1, x0: st.x0 }), ...parZa(null) });
-    } else pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, x0: st.x0 }) });
+    } else pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...skrij, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, x0: st.x0 }) });
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).

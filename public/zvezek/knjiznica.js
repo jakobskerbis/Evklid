@@ -70,7 +70,7 @@ export async function prikaziKnjiznico(ctx) {
           ${
             samoBranje
               ? ""
-              : `<span class="zv-dejanja"><button type="button" class="ghost zv-gumb" data-zv-preimenuj="${z.id}" aria-label="${esc(t("zv.rename"))}: ${esc(z.naslov)}" title="${esc(t("zv.rename"))}">${icon("pencil")}</button><button type="button" class="ghost zv-gumb" data-zv-izbrisi="${z.id}" aria-label="${esc(t("zv.delete"))}: ${esc(z.naslov)}" title="${esc(t("zv.delete"))}">${icon("trash-2")}</button></span>`
+              : `<span class="zv-dejanja"><button type="button" class="ghost zv-gumb" data-zv-preimenuj="${z.id}" aria-label="${esc(t("zv.editNb"))}: ${esc(z.naslov)}" title="${esc(t("zv.editNb"))}">${icon("pencil")}</button><button type="button" class="ghost zv-gumb" data-zv-izbrisi="${z.id}" aria-label="${esc(t("zv.delete"))}: ${esc(z.naslov)}" title="${esc(t("zv.delete"))}">${icon("trash-2")}</button></span>`
           }
         </li>`,
       )
@@ -86,7 +86,7 @@ export async function prikaziKnjiznico(ctx) {
       if (!e.mreza) napaka(e);
     }
   };
-  const imeHtml = (naslov = "", predloga = null) => `
+  const imeHtml = (naslov = "", predloga = null, rezultat = "vstavi") => `
     <label class="zv-polje"><span>${esc(t("zv.name"))}</span><input name="naslov" maxlength="80" required value="${esc(naslov)}" placeholder="${esc(t("zv.namePh"))}" autocomplete="off"></label>
     ${
       predloga
@@ -94,12 +94,15 @@ export async function prikaziKnjiznico(ctx) {
             .map((p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`)
             .join("")}</fieldset>`
         : ""
-    }`;
+    }
+    <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]
+      .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted zv-rezultat-opis">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
+      .join("")}</fieldset>`;
   box.querySelector("[data-zv-nov]")?.addEventListener("click", async () => {
     const v = await okence(`<h2>${esc(t("zv.new"))}</h2>${imeHtml("", "karo")}`, { t, esc, potrdi: t("zv.create") });
     if (!v) return;
     try {
-      const { zvezek } = await shramba.ustvari(v.naslov.trim(), v.predloga);
+      const { zvezek } = await shramba.ustvari(v.naslov.trim(), v.predloga, v.rezultat);
       odpri(zvezek.id);
     } catch (e) {
       napaka(e);
@@ -113,9 +116,9 @@ export async function prikaziKnjiznico(ctx) {
     if (b.dataset.zvOdpri) return odpri(z.id);
     try {
       if (b.dataset.zvPreimenuj) {
-        const v = await okence(`<h2>${esc(t("zv.rename"))}</h2>${imeHtml(z.naslov)}`, { t, esc, potrdi: t("zv.save") });
+        const v = await okence(`<h2>${esc(t("zv.editNb"))}</h2>${imeHtml(z.naslov, null, z.rezultat)}`, { t, esc, potrdi: t("zv.save") });
         if (!v) return;
-        Object.assign(z, (await shramba.preimenuj(z.id, v.naslov.trim())).zvezek);
+        Object.assign(z, (await shramba.preimenuj(z.id, v.naslov.trim(), v.rezultat)).zvezek);
       } else {
         const v = await okence(`<p>${esc(t("zv.deleteAsk", { name: z.naslov, n: z.strani }))}</p>`, { t, esc, potrdi: t("zv.delete"), nevarno: true });
         if (!v) return;

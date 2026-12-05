@@ -7,8 +7,9 @@
 // viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
 //
 //   GET    /api/students/:id/zvezek                         → { zvezki, meje }
-//   POST   /api/students/:id/zvezek            { naslov, predloga }        → 201 { zvezek } (z eno prazno stranjo)
-//   PATCH  /api/students/:id/zvezek/:zid       { naslov }                   → { zvezek }
+//   POST   /api/students/:id/zvezek            { naslov, predloga, rezultat? } → 201 { zvezek } (z eno prazno stranjo)
+//   PATCH  /api/students/:id/zvezek/:zid       { naslov?, rezultat? }       → { zvezek }
+//   zvezek.rezultat (funkcija 5): »vstavi« (privzeto), »predlagaj« (rezultat skrit, dotik ga pokaže) ali »izklop«
 //   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi v koš)
 //   GET    /api/students/:id/zvezek/:zid                                    → { zvezek, strani: [{ …, vsebina }] }
 //   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za? }          → 201 { stran } (za = id strani, za katero)
@@ -31,7 +32,8 @@
 //   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
 //       prva točka absolutno, ostale kot razlike; p = pritisk 0–100.
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
-//     { vrsta: "racun", id, x, y, v, vnos, c }   rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave)
+//     { vrsta: "racun", id, x, y, v, vnos, c, sk? } rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave;
+//                                                  sk: 1 = skrit, dokler se ga učenec ne dotakne, funkcija 5)
 //     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz? } graf v okvirju (levi zgornji kot, širina, višina); par: parametri
 //                                                  za drsnik (y = a·x²: { a: 1 }), do 3 črke, ne x in y; oz: označene
 //                                                  posebne točke (»0ext0«), do 12
@@ -55,6 +57,7 @@ import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
 export const KOS_DNI = 30;
+export const REZULTAT = ["vstavi", "predlagaj", "izklop"];
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
 // predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
 export const PERO_BARVE = ["modra", "grafit", "rdeca"];
@@ -105,7 +108,7 @@ export function cistPredmet(p) {
   if (!stevilo(p.x, -100, STRAN_W + 100) || !stevilo(p.y, -100, STRAN_H + 100)) return null;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
-  if (p.vrsta === "racun") return stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v) } : null;
+  if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...osnova, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
   // korak (preveri korak): vnos je vrstica »potem«, pred vrstica »prej«
   if (p.vrsta === "korak") {
     const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);
@@ -277,6 +280,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     CREATE INDEX IF NOT EXISTS idx_zvezki_kos ON zvezki(izbrisan) WHERE izbrisan IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_zvezek_strani_kos ON zvezek_strani(izbrisan) WHERE izbrisan IS NOT NULL;
   `);
+  // Rezultat samo na zahtevo (funkcija 5): nastavitev zvezka.
+  if (!db.prepare("PRAGMA table_info(zvezki)").all().some((c) => c.name === "rezultat")) db.exec("ALTER TABLE zvezki ADD COLUMN rezultat TEXT NOT NULL DEFAULT 'vstavi'");
 
   // node:sqlite nima db.transaction: BEGIN / COMMIT, ob napaki ROLLBACK (gnezdeno v že odprti transakciji brez nje).
   const transakcija = (fn) => () => {
@@ -306,6 +311,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     id: z.id,
     naslov: unseal(z.naslov),
     predloga: z.predloga,
+    rezultat: REZULTAT.includes(z.rezultat) ? z.rezultat : "vstavi",
     strani: db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL").get(z.id).n,
     posodobljen: z.updated_at,
   });
@@ -624,12 +630,13 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     if (!s) return;
     const naslov = cistNaslov(req.body?.naslov);
     const predloga = PREDLOGE.includes(req.body?.predloga) ? req.body.predloga : "karo";
+    const rezultat = REZULTAT.includes(req.body?.rezultat) ? req.body.rezultat : "vstavi";
     if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
     const m = meje();
     if (stZvezkov(s.id) >= m.zvezki) return res.status(400).json({ error: "Imaš že največ zvezkov.", code: "zvezek_zvezki" });
     if (poraba(s.id).strani >= m.strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
     const zid = transakcija(() => {
-      const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga) VALUES (?, ?, ?)").run(s.id, seal(naslov), predloga).lastInsertRowid;
+      const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga, rezultat) VALUES (?, ?, ?, ?)").run(s.id, seal(naslov), predloga, rezultat).lastInsertRowid;
       novaStran(z, s.id, 1, predloga);
       return z;
     })();
@@ -644,9 +651,13 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   r.patch("/:zid", (req, res) => {
     const o = svoj(req, res);
     if (!o) return;
-    const naslov = cistNaslov(req.body?.naslov);
-    if (!naslov) return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
-    db.prepare("UPDATE zvezki SET naslov = ?, updated_at = datetime('now') WHERE id = ?").run(seal(naslov), o.z.id);
+    // ime in/ali nastavitev rezultata (funkcija 5); vsaj eno
+    const b = req.body || {};
+    if (b.rezultat !== undefined && !REZULTAT.includes(b.rezultat)) return res.status(400).json({ error: "Nastavitev ni v pravilni obliki." });
+    const naslov = b.naslov === undefined && b.rezultat !== undefined ? null : cistNaslov(b.naslov);
+    if (naslov === "") return res.status(400).json({ error: "Zvezek potrebuje ime.", code: "zvezek_ime" });
+    if (naslov) db.prepare("UPDATE zvezki SET naslov = ?, updated_at = datetime('now') WHERE id = ?").run(seal(naslov), o.z.id);
+    if (b.rezultat !== undefined) db.prepare("UPDATE zvezki SET rezultat = ? WHERE id = ?").run(b.rezultat, o.z.id);
     res.json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(o.z.id)) });
   });
   r.delete("/:zid", (req, res) => {

@@ -607,3 +607,24 @@ test("koš (funkcija 4): meja koša ne izbriše ravnokar izbrisanega zvezka, naj
     assert.equal((await c(`${pot}/${z.id}`)).body.strani.length, 4);
   });
 });
+
+test("rezultat samo na zahtevo (funkcija 5): nastavitev zvezka, skrit rezultat (sk) se shrani, neveljavno zavrne", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Vaja" } })).body.zvezek;
+    assert.equal(z.rezultat, "vstavi", "privzeto");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "X", rezultat: "kaj" } })).body.zvezek.rezultat, "vstavi");
+    assert.equal((await c(`${pot}/${z.id}`, { method: "PATCH", body: { rezultat: "predlagaj" } })).body.zvezek.rezultat, "predlagaj");
+    assert.equal((await c(`${pot}/${z.id}`)).body.zvezek.naslov, "Vaja", "ime ostane");
+    assert.equal((await c(`${pot}/${z.id}`, { method: "PATCH", body: { rezultat: "kaj" } })).status, 400);
+    assert.equal((await c(`${pot}/${z.id}`, { method: "PATCH", body: {} })).status, 400);
+    const r = (await c(`${pot}/${z.id}`, { method: "PATCH", body: { naslov: "Vaja 2", rezultat: "izklop" } })).body.zvezek;
+    assert.deepEqual([r.naslov, r.rezultat], ["Vaja 2", "izklop"]);
+    assert.equal((await c(pot)).body.zvezki.find((x) => x.id === z.id).rezultat, "izklop");
+    const racun = { vrsta: "racun", id: "r1", x: 100, y: 100, v: 20, vnos: "2+3", c: 1 };
+    assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, sk: 1 }], pr: 1 }).json.includes('"sk":1'), true);
+    assert.equal(cistaVsebina({ v: 1, poteze: [], predmeti: [racun], pr: 1 }).json.includes("sk"), false);
+    assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, sk: 2 }], pr: 1 }).napaka);
+  });
+});

@@ -6,7 +6,6 @@
   "zv.emptyRead": "Das sind deine Hefte. Du schreibst sie auf dem Tablet oder Handy, hier kannst du sie ansehen.",
   "zv.readOnly": "Auf diesem Gerät kannst du Hefte nur ansehen. Schreibe auf dem Tablet oder Handy.",
   "zv.pages": "{n} S.",
-  "zv.rename": "Umbenennen",
   "zv.delete": "Löschen",
   "zv.name": "Name des Hefts",
   "zv.namePh": "z. B. Mathematik",
@@ -245,5 +244,18 @@
   "zv.trash.deleted": "Gelöscht {date}",
   "zv.trash.loadErr": "Der Papierkorb konnte nicht geladen werden.",
   "zv.err.zvezek_v_kosu": "Dieses Heft ist im Papierkorb. Stelle es wieder her (Meine Hefte → Papierkorb), dann wird gespeichert.",
-  "zv.err.zvezek_stran_v_kosu": "Diese Seite ist im Papierkorb. Stelle sie wieder her (Meine Hefte → Papierkorb), dann wird gespeichert."
+  "zv.err.zvezek_stran_v_kosu": "Diese Seite ist im Papierkorb. Stelle sie wieder her (Meine Hefte → Papierkorb), dann wird gespeichert.",
+  "zv.editNb": "Heft bearbeiten",
+  "zv.result.mode": "Rechenergebnis",
+  "zv.result.vstavi": "Sofort zeigen",
+  "zv.result.vstavi.opis": "Ein Ergebnis, das Evklid schreibt (»Ergebnis eintragen«), ist sofort sichtbar.",
+  "zv.result.predlagaj": "Verdeckt bis zum Tippen",
+  "zv.result.predlagaj.opis": "Das Ergebnis bleibt verdeckt, bis du darauf tippst. Zum Üben. Gilt für neue Ergebnisse.",
+  "zv.result.izklop": "Kein Ergebnis",
+  "zv.result.izklop.opis": "Evklid schreibt in diesem Heft kein Ergebnis (Graph und Tabelle bleiben verfügbar).",
+  "zv.result.predlagaj.plosca": "Auf der Seite wird es verdeckt. Tippe dort darauf, wenn du es sehen willst.",
+  "zv.result.izklop.plosca": "In diesem Heft schreibt Evklid kein Ergebnis.",
+  "zv.result.hiddenLabel": "{vnos}: verdecktes Ergebnis, Tippen zeigt es",
+  "zv.result.hiddenShort": "verdecktes Ergebnis",
+  "zv.result.shown": "Ergebnis angezeigt."
 }
