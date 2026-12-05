@@ -471,7 +471,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 7, "tri barve, dve debelini, samo pisalo, e-papir");
+      assert.equal(okno.length, 8, "tri barve, dve debelini, paleta, samo pisalo, e-papir");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -1715,6 +1715,123 @@ test("dotik z dvema prstoma razveljavi, s tremi ponovi (funkcija 6); premik ali 
       assert.equal(await poteze(p), 2, "dva prsta s pisalom razveljavita");
       const s = await streznik(p, a.sid, z.id);
       assert.equal(s.strani[0].vsebina.poteze.length, 2);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik debeline; izbira ostane na napravi", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Barve" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const zadnja = async () => (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.at(-1);
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // paleta: 10 barv, izberem oranžno; četrta pika v vrstici jo pokaže
+      await p.locator("[data-paleta]").click();
+      assert.equal(await p.locator(".zv-paleta-okence [data-p-barva]").count(), 10);
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.pBarva), "modra", "fokus na izbrani barvi");
+      await p.locator('.zv-paleta-okence [data-p-barva="oranzna"]').click();
+      assert.equal(await p.locator('.zv-paleta-okence [data-p-barva="oranzna"]').getAttribute("aria-pressed"), "true");
+      // drsnik debeline: 6 točk
+      await p.locator(".zv-paleta-okence [name=sirina]").evaluate((r) => ((r.value = "6"), r.dispatchEvent(new Event("input", { bubbles: true }))));
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/33-paleta.png` });
+      // iPad pokonci z dotikom in barvo iz palete (četrta pika): vrstica orodij gre v zaslon brez drsenja vstran
+      for (const w of [800, 820, 834, 899, 900, 1024]) {
+        await p.setViewportSize({ width: w, height: 1180 });
+        const o = await p.evaluate(() => {
+          const el = document.querySelector(".zv-orodja");
+          return [el.scrollWidth, el.clientWidth, Math.round(Math.max(...[...el.querySelectorAll(".zv-gumb")].filter((g) => g.offsetParent).map((g) => g.getBoundingClientRect().right)))];
+        });
+        assert.ok(o[0] <= o[1] + 1 && o[2] <= w, `${w} px: orodja ${o[0]} > ${o[1]} ali gumb do ${o[2]}`);
+      }
+      await p.setViewportSize({ width: 820, height: 1180 });
+      await p.locator(".zv-paleta-okence button[type=submit]").click();
+      // pri 820 px (iPad pokonci) izbrano barvo iz palete pokaže gumb Paleta, širše je četrta pika ob osnovnih treh
+      assert.equal(await p.locator("[data-barva-tekoca]").isVisible(), false);
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), true);
+      assert.equal(await p.locator("[data-paleta]").getAttribute("aria-description"), SL["zv.palette.currentIs"].replace("{ime}", SL["zv.ink.oranzna"]));
+      await p.setViewportSize({ width: 1024, height: 1180 });
+      assert.equal(await p.locator("[data-barva-tekoca]").isVisible(), true);
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), false);
+      assert.equal(await p.locator("[data-barva-tekoca]").getAttribute("aria-label"), SL["zv.palette.currentIs"].replace("{ime}", SL["zv.ink.oranzna"]));
+      await p.setViewportSize({ width: 820, height: 1180 });
+      // označevalnik riše v svoji barvi: gumb Paleta ne kaže barve peresa
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), false);
+      assert.equal(await p.locator("[data-paleta]").getAttribute("aria-description"), null);
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, crta([100, 200], [400, 230], 20, 4), { tip: "pen", id: 21 });
+      let s = await zadnja();
+      assert.deepEqual([s.b, s.w, s.d], ["oranzna", 6, 1]);
+      // lastna barva: zelenkasta ni dovoljena (Evklidova), vijolično-rdeča je
+      await p.locator("[data-paleta]").click();
+      const lastna = p.locator(".zv-paleta-okence [name=lastna]");
+      await lastna.evaluate((i) => ((i.value = "#2e7d32"), i.dispatchEvent(new Event("input", { bubbles: true }))));
+      assert.equal(await p.locator(".zv-paleta-napaka").innerText(), SL["zv.palette.green"]);
+      await lastna.evaluate((i) => ((i.value = "#b0306a"), i.dispatchEvent(new Event("input", { bubbles: true })), i.dispatchEvent(new Event("change", { bubbles: true }))));
+      await p.locator(".zv-paleta-okence button[type=submit]").click();
+      await poteza(p, crta([100, 320], [400, 350], 20, 4), { tip: "pen", id: 22 });
+      s = await zadnja();
+      assert.equal(s.b, "#b0306a");
+      // gumb Tanko: širina z drsnika ne velja več
+      await p.locator('[data-debelina="0"]').click();
+      await poteza(p, crta([100, 440], [400, 470], 20, 4), { tip: "pen", id: 23 });
+      s = await zadnja();
+      assert.deepEqual([s.b, s.w, s.d], ["#b0306a", undefined, 0]);
+      // kapalka: barva prve poteze (oranžna); dotik ne nariše ničesar
+      await p.locator('[data-barva="modra"]').click();
+      await p.locator("[data-paleta]").click();
+      assert.equal(await p.locator('.zv-paleta-okence [data-p-barva="#b0306a"]').count(), 1, "zadnje lastne barve");
+      await p.locator(".zv-paleta-okence [data-kapalka]").click();
+      await p.locator("#toast", { hasText: SL["zv.palette.pickHint"] }).waitFor();
+      const n = await poteze(p);
+      await poteza(p, [[250, 215], [250.2, 215.2]], { tip: "pen", id: 24 });
+      assert.equal(await poteze(p), n, "kapalka ne riše");
+      await poteza(p, crta([100, 560], [400, 590], 20, 4), { tip: "pen", id: 25 });
+      assert.equal((await zadnja()).b, "oranzna");
+      // kapalka: dlan (samo pisalo je vklopljeno) je ne porabi; prazno mesto pove, da ni poteze
+      await p.locator("[data-paleta]").click();
+      await p.locator(".zv-paleta-okence [data-kapalka]").click();
+      await p.waitForTimeout(1600); // dlan šele po pravilu »takoj po pisalu«
+      await poteza(p, [[600, 900], [600.5, 900.5]], { tip: "touch", id: 26 });
+      await poteza(p, [[600, 1000], [600.2, 1000.2]], { tip: "pen", id: 27 });
+      await p.locator("#toast", { hasText: SL["zv.palette.none"] }).waitFor();
+      // Esc in drug gumb orodne vrstice kapalko prekličeta: naslednja poteza se nariše
+      for (const [ime, preklic] of [["Esc", () => p.keyboard.press("Escape")], ["orodje", () => p.locator('[data-orodje="pero"]').click()]]) {
+        await p.locator("[data-paleta]").click();
+        await p.locator(".zv-paleta-okence [data-kapalka]").click();
+        await p.locator(".zv-oder.zv-kapalka").waitFor();
+        await preklic();
+        await p.locator(".zv-oder.zv-kapalka").waitFor({ state: "detached" });
+        const m = await poteze(p);
+        await poteza(p, crta([100, 680], [400, 700], 20, 4), { tip: "pen", id: 28 });
+        assert.equal(await poteze(p), m + 1, `po preklicu kapalke (${ime}) pisalo spet piše`);
+      }
+      // ozek telefon: paleta brez vodoravnega drsenja
+      await p.setViewportSize({ width: 320, height: 640 });
+      await p.locator("[data-slog]").click();
+      await p.locator("[data-paleta]").click();
+      const preseg = await p.locator(".zv-paleta-okence").evaluate((d) => d.scrollWidth - d.clientWidth);
+      assert.ok(preseg <= 0, `paleta pri 320 px drsi vodoravno (${preseg} px)`);
+      await p.keyboard.press("Escape");
+      await p.waitForFunction(() => document.activeElement?.hasAttribute("data-slog"), null, { timeout: 3000 }); // fokus na gumbu sloga
+      await p.setViewportSize({ width: 820, height: 1180 });
+      // izbira ostane na napravi
+      await p.reload();
+      await p.waitForFunction(() => !document.documentElement.hasAttribute("data-zacetek"), null, { timeout: 60000 });
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), true);
+      assert.equal(await p.locator('[data-barva="modra"]').getAttribute("aria-pressed"), "false");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

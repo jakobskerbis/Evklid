@@ -26,7 +26,8 @@
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
-//   o = orodje ("pero" | "oznacevalec" | "trak"), b = barva (PERO_BARVE, oznacevalec samo "rumena", trak samo "trak"),
+//   o = orodje ("pero" | "oznacevalec" | "trak"), b = barva (PERO_BARVE ali pri peresu lastna »#rrggbb«, oznacevalec
+//   samo "rumena", trak samo "trak"), w? = širina z drsnika (pero 1–8, označevalnik 6–30; funkcija 7),
 //   d = debelina (0 | 1); trak (skrije rešitev, funkcija 3) je vedno ravna poteza (r = 1),
 //   r = 1 za poravnano obliko (daljica, pravokotnik, ob ravnilu: brez glajenja in pritiska),
 //   t = cela števila [x0, y0, p0, dx, dy, dp, …]: koordinate v četrtinah točke strani (stran je 800 × 1120),
@@ -60,7 +61,21 @@ export const KOS_DNI = 30;
 export const REZULTAT = ["vstavi", "predlagaj", "izklop"];
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi
 // predmeti s svojo potjo, zato je med potezami učenca strežnik ne sprejme.
-export const PERO_BARVE = ["modra", "grafit", "rdeca"];
+export const PERO_BARVE = ["modra", "grafit", "rdeca", "crna", "svetlomodra", "turkizna", "vijolicna", "roza", "oranzna", "rjava"];
+// lastna barva peresa (funkcija 7) in širina z drsnika (public/zvezek/poteza.js SIRINE)
+const LASTNA_BARVA = /^#[0-9a-f]{6}$/;
+// Zelena je Evklidova (ZELENA v public/zvezek/poteza.js): lastna barva peresa ji ne sme biti podobna (ista meja kot
+// podobnaZeleni na odjemalcu).
+function podobnaZeleni(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return false;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  const hue = (h + 360) % 360;
+  return hue >= 85 && hue <= 170 && s > 0.25 && l > 0.12 && l < 0.8;
+}
+const SIRINE = { pero: [1, 8], oznacevalec: [6, 30] };
 const OZN_BARVE = ["rumena"];
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
@@ -190,7 +205,9 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   for (const p of raw.poteze) {
     if (!p || typeof p !== "object") return { napaka: "Poteza ni v pravilni obliki." };
     const barve = p.o === "pero" ? PERO_BARVE : p.o === "oznacevalec" ? OZN_BARVE : p.o === "trak" ? ["trak"] : null;
-    if (!barve || !barve.includes(p.b) || !(p.d === 0 || p.d === 1) || (p.o === "trak" && p.r !== 1)) return { napaka: "Poteza ni v pravilni obliki." };
+    const barvaOk = barve && (barve.includes(p.b) || (p.o === "pero" && typeof p.b === "string" && LASTNA_BARVA.test(p.b) && !podobnaZeleni(p.b)));
+    if (!barvaOk || !(p.d === 0 || p.d === 1) || (p.o === "trak" && p.r !== 1)) return { napaka: "Poteza ni v pravilni obliki." };
+    if (p.w !== undefined && !(SIRINE[p.o] && Number.isFinite(p.w) && p.w >= SIRINE[p.o][0] && p.w <= SIRINE[p.o][1])) return { napaka: "Poteza ni v pravilni obliki." };
     const t = p.t;
     if (!Array.isArray(t) || t.length < 3 || t.length % 3 || t.length > 3 * MAX_TOCK) return { napaka: "Poteza ni v pravilni obliki." };
     // Vsaka točka (vsota razlik) na strani z robom 100 točk, pritisk 0–100.
@@ -202,7 +219,7 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
       pr += t[i + 2];
       if (x < -400 || x > STRAN_W * 4 + 400 || y < -400 || y > STRAN_H * 4 + 400 || pr < 0 || pr > 100) return { napaka: "Poteza ni v pravilni obliki." };
     }
-    poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
+    poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.w !== undefined ? { w: Math.round(p.w * 10) / 10 } : {}), ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
   }
   // jeziček strani (ideja 16): ime (do 40 znakov) in barva 0–5; pj: 1 = odjemalec pozna jezičke
   let jz;

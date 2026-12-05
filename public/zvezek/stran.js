@@ -10,7 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
-import { STRAN_W as W, STRAN_H as H, PERO_BARVE, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
+import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
@@ -83,7 +83,7 @@ let epapir = false;
 export const nastaviEpapir = (da) => (epapir = !!da);
 export const jeEpapir = () => epapir;
 const EP_BARVE = { grafit: "#4a4a4a" };
-const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : PERO_BARVE[b] || PERO_BARVE.modra);
+const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : barvaHex(b));
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "trak") {
@@ -531,6 +531,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   // Dotik z več prsti (funkcija 6 iz seznama 50): kratek dotik z dvema prstoma razveljavi, s tremi ponovi.
   // { t0, max: največ prstov hkrati, premik: kak prst se je premaknil }; prekine ga pisalo ali miška.
   let niz = null;
+  let kapalkaCb = null; // kapalka (funkcija 7): naslednji dotik vzame barvo
   const NIZ_MS = 400, NIZ_PREMIK = 20, NIZ_RAZMIK = 12, NIZ_SKUPAJ = 150, NIZ_PO_PISALU = 600;
   let penGor = -Infinity; // zadnji dvig pisala (dlan po dolgi potezi pride šele po njem)
   const razmikPrstov = () => {
@@ -588,7 +589,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : orodje === "trak" ? "trak" : "pero";
-      aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, pts: [] };
+      aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, ...(o !== "trak" && n.sirina ? { w: n.sirina } : {}), pts: [] };
       // trak: raven pas od začetka do pisala (vodoraven, ko je skoraj vodoraven), brez glajenja in pripomočkov
       if (o === "trak") Object.assign(aktivna, { ravna: "trak" });
       aktivna.s.r = o === "trak" ? 1 : undefined;
@@ -1074,6 +1075,20 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const tip = e.pointerType || "mouse";
     const zdaj = performance.now();
     const [x, y] = tockaDogodka(e);
+    // kapalka (funkcija 7): dotik vzame barvo poteze peresa pod njim (prazno mesto: null); nič se ne nariše
+    // dlan (samo pisalo ali takoj po pisalu) in desni gumb miške kapalke ne porabita
+    const dlan = tip === "touch" && (penOnly || zdaj - lastPen < 1500);
+    if (kapalkaCb && !samoBranje && !kazalci.size && !dlan && !(tip !== "touch" && e.button > 0)) {
+      e.preventDefault();
+      const cb = kapalkaCb;
+      kapalkaCb = null;
+      const [wx, wy] = vSvet(x, y);
+      const i = stranPri(wx, wy);
+      const pot = i >= 0 ? strani[i].poteze : [];
+      let b = null;
+      for (let k = pot.length - 1; k >= 0 && !b; k--) if (pot[k].o === "pero" && zadene(pot[k], wx, wy - oy(i), 8 / kam.s)) b = pot[k].b;
+      return void cb(b);
+    }
     if (tip === "pen") {
       lastPen = zdaj;
       if (!samoBranje && ((!penOnly && nacin !== "prst") || zdaj - penZapisan > 60000)) {
@@ -1383,6 +1398,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     razveljavi,
     ponovi,
+    // kapalka (funkcija 7): naslednji dotik strani vrne barvo poteze peresa pod njim (ali null); null prekliče
+    kapalka(cb) {
+      kapalkaCb = cb;
+      oder.classList.toggle("zv-kapalka", !!cb);
+      if (!cb) return;
+      const prej = cb;
+      kapalkaCb = (b) => (oder.classList.remove("zv-kapalka"), prej(b));
+    },
     lahkoRazveljavi: () => zgodovina.length > 0,
     lahkoPonovi: () => naprej.length > 0,
     preklopiRavnilo() {

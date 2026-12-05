@@ -1,17 +1,49 @@
 // Zvezek: čiste funkcije za poteze (brez platna, testi v test/zvezek-geometrija.test.js).
-// Poteza v pomnilniku: { o: "pero" | "oznacevalec", b: barva, d: 0 | 1, r?: 1, pts: [[x, y, p], …] }
+// Poteza v pomnilniku: { o: "pero" | "oznacevalec", b: barva, d: 0 | 1, w?: širina, r?: 1, pts: [[x, y, p], …] }
+// (b: ime iz PERO_BARVE ali lastna barva »#rrggbb«; w: širina z drsnika, sicer DEBELINE[o][d])
 // (x, y v točkah strani 800 × 1120, p = pritisk 0–1). Na strežnik gre kodirana (server/zvezek.js): t = cela števila
 // [x0·4, y0·4, p0·100, dx·4, dy·4, dp·100, …].
 
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
-export const PERO_BARVE = { modra: "#23408E", grafit: "#3A3D42", rdeca: "#C62828", zelena: "#1E7F4F" };
+export const PERO_BARVE = {
+  modra: "#23408E",
+  grafit: "#3A3D42",
+  rdeca: "#C62828",
+  zelena: "#1E7F4F",
+  // paleta (funkcija 7 iz seznama 50)
+  crna: "#17181C",
+  svetlomodra: "#1E88E5",
+  turkizna: "#00838F",
+  vijolicna: "#6A1B9A",
+  roza: "#D81B60",
+  oranzna: "#E65100",
+  rjava: "#6D4C41",
+};
 // Barve, ki jih izbere učenec; zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js).
 export const UCENCEVE_BARVE = ["modra", "grafit", "rdeca"];
+// Paleta (funkcija 7): 10 barv brez zelene; lastna barva je »#rrggbb«, ne sme biti podobna Evklidovi zeleni.
+export const PALETA = ["modra", "grafit", "crna", "rdeca", "svetlomodra", "turkizna", "vijolicna", "roza", "oranzna", "rjava"];
+export const LASTNA_BARVA = /^#[0-9a-f]{6}$/;
+export const barvaHex = (b) => PERO_BARVE[b] || (LASTNA_BARVA.test(b) ? b : PERO_BARVE.modra);
+// Zelenkasta barva (odtenek 85–170°, dovolj nasičena in ne skoraj črna ali bela) bi se zamenjala z Evklidovimi zapisi.
+export function podobnaZeleni(hex) {
+  if (!LASTNA_BARVA.test(hex)) return false;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return false;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  const hue = (h + 360) % 360;
+  return hue >= 85 && hue <= 170 && s > 0.25 && l > 0.12 && l < 0.8;
+}
 export const OZN_BARVA = "#F2C53D";
 // Trak (funkcija 3 iz seznama 50): neprozoren pas čez rešitev, dotik ga odpre (učenje s priklicem); ravna poteza z r: 1.
 export const TRAK_BARVA = "#A9C4EB";
 export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22], trak: [28, 44] };
+// Drsnik debeline (funkcija 7): meje širine w (točke strani); strežnik sprejme iste.
+export const SIRINE = { pero: [1, 8], oznacevalec: [6, 30] };
+export const cistaSirina = (o, w) => (SIRINE[o] && Number.isFinite(w) && w >= SIRINE[o][0] && w <= SIRINE[o][1] ? Math.round(w * 10) / 10 : null);
 // Meje strežnika (server/zvezek.js): točk na potezo, potez na stran, znakov zapisa strani.
 export const MAX_TOCK = 4000;
 export const MAX_POTEZ = 6000;
@@ -52,8 +84,9 @@ export function dekodiraj(t) {
   }
   return pts;
 }
-export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
-export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
+const sirinaZ = (s) => (cistaSirina(s.o, s.w) ? { w: cistaSirina(s.o, s.w) } : {});
+export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
+export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
 
 export function okvir(pts) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -132,7 +165,7 @@ export function razrezi(s, x, y, r) {
 
 // Polmer poteze v točki s pritiskom p (pero: tanjše ob rahlem pritisku; poravnana oblika in označevalec enakomerno).
 export function polmer(s, p = 0.5) {
-  const w = DEBELINE[s.o]?.[s.d] ?? 2.2;
+  const w = (Number.isFinite(s.w) ? s.w : DEBELINE[s.o]?.[s.d]) ?? 2.2;
   if (s.o !== "pero" || s.r) return w / 2;
   return (w / 2) * (0.55 + 0.9 * Math.max(0, Math.min(1, p)));
 }

@@ -2,7 +2,7 @@
 // »zadrži za ravno« s pripenjanjem na karo, pravokotnik na karo, ravnilo. Brez brskalnika.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK } from "../public/zvezek/poteza.js";
+import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE } from "../public/zvezek/poteza.js";
 import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
@@ -244,4 +244,43 @@ test("delna radirka (funkcija 2): poteza razpade na kose zunaj radirke, ravna č
   const gk = razrezi(gosta, 590, 300, 1);
   assert.ok(gk.length >= 2 && gk.every((k) => k.pts.length <= MAX_TOCK - 100 && k.okvir), JSON.stringify(gk.map((k) => k.pts.length)));
   assert.equal(gk.reduce((n, k) => n + k.pts.length, 0) <= 3901 + 30 + gk.length, true, "točke le ob radirki");
+});
+
+test("paleta (funkcija 7): lastna barva ni podobna Evklidovi zeleni, širina z drsnika se shrani in nariše", () => {
+  assert.equal(PALETA.length, 10);
+  assert.ok(!PALETA.includes("zelena"), "zelena je Evklidova");
+  for (const b of PALETA) assert.equal(podobnaZeleni(PERO_BARVE[b].toLowerCase()), false, b);
+  for (const z of ["#1e7f4f", "#00ff00", "#2e7d32", "#4caf50", "#00a86b"]) assert.equal(podobnaZeleni(z), true, z);
+  for (const n of ["#ff0000", "#0000ff", "#000000", "#ffffff", "#808080", "#00838f", "#ffeb3b"]) assert.equal(podobnaZeleni(n), false, n);
+  assert.equal(barvaHex("oranzna"), PERO_BARVE.oranzna);
+  assert.equal(barvaHex("#123abc"), "#123abc");
+  assert.equal(barvaHex("#XYZ"), PERO_BARVE.modra);
+  assert.equal(cistaSirina("pero", 3.14), 3.1);
+  assert.equal(cistaSirina("pero", 9), null);
+  assert.equal(cistaSirina("trak", 30), null);
+  const s = { o: "pero", b: "#123abc", d: 1, w: 5.55, pts: [[1, 2, 0.5], [3, 4, 0.5]] };
+  const z = vZapis(s);
+  assert.equal(z.w, 5.6);
+  assert.deepEqual(izZapisa(z).w, 5.6);
+  assert.equal(vZapis({ ...s, w: 99 }).w, undefined, "zunaj meja se ne zapiše");
+  assert.ok(polmer({ o: "pero", d: 0, w: 6, r: 1 }) === 3);
+  // strežnik: barve palete, lastna barva le pri peresu, širina v mejah
+  const t = [160, 160, 50, 8, 0, 0];
+  const ok = (p) => !cistaVsebina({ v: 1, poteze: [{ o: "pero", b: "modra", d: 0, t, ...p }], predmeti: [] }).napaka;
+  assert.ok(ok({ b: "vijolicna" }));
+  assert.ok(ok({ b: "#a1b2c3", w: 6.2 }));
+  assert.ok(!ok({ b: "#A1B2C3" }), "le male črke");
+  assert.ok(!ok({ b: "zelena" }));
+  assert.ok(!ok({ b: "#1e7f4f" }), "Evklidova zelena tudi na strežniku ne");
+  assert.ok(!ok({ b: "#2e7d32" }));
+  assert.ok(ok({ b: "#0f9fb3" }), "turkizna ni zelena");
+  assert.ok(!ok({ w: "6" }));
+  assert.ok(!ok({ w: null }));
+  assert.ok(ok({ w: 8 }) && !ok({ w: 8.01 }));
+  assert.ok(!ok({ w: 0.2 }));
+  assert.ok(!ok({ o: "oznacevalec", b: "#a1b2c3" }));
+  assert.ok(ok({ o: "oznacevalec", b: "rumena", w: 20 }));
+  assert.ok(!ok({ o: "trak", b: "trak", r: 1, w: 30 }));
+  const shranjena = JSON.parse(cistaVsebina({ v: 1, poteze: [{ o: "pero", b: "#a1b2c3", d: 1, w: 6.27, t }], predmeti: [] }).json).poteze[0];
+  assert.equal(shranjena.w, 6.3);
 });
