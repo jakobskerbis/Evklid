@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano, zacetnoSamoPisalo } from "./stran.js";
+import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
@@ -251,18 +251,24 @@ async function odpriZvezek(zid) {
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
       return skritiZapisi;
     },
-    // Samo pisalo (ideja 18): le na napravi na dotik (miška na računalniku tega ne potrebuje)
-    samoPisalo: naDotik()
-      ? {
-          je: () => pogon?.samoPisalo ?? zacetnoSamoPisalo(),
-          nastavi: (da) => {
-            const je = pogon?.nastaviSamoPisalo(da) ?? da;
-            D.toast(t(je ? "zv.penOnly.on" : "zv.penOnly.off"));
-            return je;
-          },
-        }
-      : null,
+    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
+    // (miška na računalniku tega ne potrebuje).
+    nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
   });
+  async function nastavitveZvezka() {
+    if (!pogon) return;
+    const nacin = pogon.nacinPisanja;
+    const moznost = (v, kljuc) =>
+      `<label class="zv-izbira"><input type="radio" name="pisanje" value="${v}"${v === nacin ? " checked" : ""}><span>${esc(t(kljuc))}</span></label>`;
+    const zdaj = t(pogon.samoPisalo ? "zv.write.nowPen" : "zv.write.nowFinger");
+    const r = await okence(
+      `<h2>${esc(t("zv.settings"))}</h2><fieldset class="zv-izbire"><legend>${esc(t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" data-zv-pisanje-zdaj>${esc(zdaj)}</p>`,
+      { t, esc, potrdi: t("zv.save") },
+    );
+    if (!r || r.pisanje === nacin || !koren.isConnected) return;
+    const je = pogon.nastaviNacinPisanja(r.pisanje);
+    D.toast(t(r.pisanje === "" ? (je ? "zv.write.autoPen" : "zv.write.autoFinger") : je ? "zv.penOnly.on" : "zv.penOnly.off"));
+  }
   const steviloPotez = () => (koren.dataset.poteze = String(strani.reduce((n, s) => n + s.poteze.length, 0)));
   // Sličice strani (osvežijo se z zamikom po spremembi).
   const izrisiSlicice = () => {
@@ -742,7 +748,6 @@ async function odpriZvezek(zid) {
     obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
     obDvojniDotik: () => orodja.preklopiRadirko(),
     obPokaziPredmete: () => orodja.pokaziEvklida(),
-    obSamoPisalo: () => orodja.osvezi(),
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen) });

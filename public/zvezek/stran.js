@@ -825,7 +825,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (!samoBranje && ((!penOnly && nacin !== "prst") || zdaj - penZapisan > 60000)) {
         if (nacin !== "prst" && !penOnly) {
           penOnly = true;
-          obSamoPisalo(true); // gumb »Samo pisalo« pokaže samodejno vklopljeno
+          obSamoPisalo(true); // samodejno vklopljeno (nastavitve to pokažejo)
         }
         penZapisan = zdaj;
         zabeleziPisalo();
@@ -980,13 +980,17 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get samoPisalo() {
       return penOnly;
     },
-    // Samo pisalo (ideja 18): izbira se zapomni na tej napravi.
-    nastaviSamoPisalo(da) {
-      nacin = da ? "samo" : "prst";
-      penOnly = !!da;
+    // Pisanje (ideja 18, v nastavitvah zvezka): »samo« pisalo, »prst« tudi prst, "" samodejno; izbira ostane na napravi.
+    get nacinPisanja() {
+      return nacin;
+    },
+    nastaviNacinPisanja(n) {
+      nacin = n === "samo" || n === "prst" ? n : "";
       try {
-        localStorage.setItem(NACIN_KEY, nacin);
+        if (nacin) localStorage.setItem(NACIN_KEY, nacin);
+        else localStorage.removeItem(NACIN_KEY);
       } catch {}
+      penOnly = nacin === "samo" || (nacin === "" && (pisaloZnano() || lastPen > -Infinity));
       return penOnly;
     },
     skrijPredmete(da) {

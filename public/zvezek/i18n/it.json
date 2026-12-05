@@ -170,7 +170,15 @@
   "zv.print.preparing": "Preparo le pagine …",
   "zv.print.unsupported": "Questo browser non può stampare. Apri Evklid in Chrome, Safari o nell'app Evklid.",
   "zv.print.incomplete": "Alcune note di Evklid ({n}) non sono state disegnate in tempo. Se mancano, riprova.",
-  "zv.penOnly": "Solo penna (il dito sposta solo la pagina)",
   "zv.penOnly.on": "Solo penna: dito e palmo non scrivono, il dito sposta la pagina.",
-  "zv.penOnly.off": "Ora scrive anche il dito."
+  "zv.penOnly.off": "Ora scrive anche il dito.",
+  "zv.settings": "Impostazioni del quaderno",
+  "zv.write.legend": "Scrivo",
+  "zv.write.pen": "Con la penna (il dito sposta solo la pagina)",
+  "zv.write.finger": "Con il dito o con la penna",
+  "zv.write.auto": "Automatico (penna quando il dispositivo la rileva)",
+  "zv.write.nowPen": "Ora scrive solo la penna.",
+  "zv.write.nowFinger": "Ora scrive anche il dito.",
+  "zv.write.autoPen": "Automatico: questo dispositivo ha una penna, quindi il dito sposta solo la pagina.",
+  "zv.write.autoFinger": "Automatico: il dito scrive finché il dispositivo non rileva una penna."
 }

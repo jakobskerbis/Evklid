@@ -170,7 +170,15 @@
   "zv.print.preparing": "Preparing pages …",
   "zv.print.unsupported": "This browser can't print. Open Evklid in Chrome, Safari or the Evklid app.",
   "zv.print.incomplete": "Some of Evklid's notes ({n}) did not finish drawing in time. If they are missing, try again.",
-  "zv.penOnly": "Pen only (finger only moves the page)",
   "zv.penOnly.on": "Pen only: finger and palm don't write, the finger moves the page.",
-  "zv.penOnly.off": "Your finger writes too now."
+  "zv.penOnly.off": "Your finger writes too now.",
+  "zv.settings": "Notebook settings",
+  "zv.write.legend": "I write",
+  "zv.write.pen": "With a pen (finger only moves the page)",
+  "zv.write.finger": "With my finger or a pen",
+  "zv.write.auto": "Automatic (pen once the device detects one)",
+  "zv.write.nowPen": "Right now only the pen writes.",
+  "zv.write.nowFinger": "Right now your finger writes too.",
+  "zv.write.autoPen": "Automatic: this device has a pen, so your finger only moves the page.",
+  "zv.write.autoFinger": "Automatic: your finger writes until the device detects a pen."
 }

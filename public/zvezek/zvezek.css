@@ -50,6 +50,12 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-okence-gumbi .danger { margin-top: 0; }
 .zv-polje { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
 .zv-polje :is(input, select) { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-weight: 400; min-height: 44px; }
+/* Nastavitve zvezka: izbira (radijski gumbi), vsaka vrstica 44 px za prst */
+.zv-izbire { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.zv-izbire legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
+.zv-izbira { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.zv-izbira:has(input:checked) { border-color: var(--accent); }
+.zv-izbira input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
 .zv-predloge { border: 0; padding: 0; margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
 .zv-predloge legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
 .zv-predloga { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 8px; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }

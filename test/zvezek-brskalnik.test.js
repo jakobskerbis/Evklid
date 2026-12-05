@@ -804,12 +804,32 @@ test("fotografija naloge (ideja 13): branje kot v Inštruktorju, pregled prepisa
   }, { scanReadTaskFn });
 });
 
-test("samo pisalo (ideja 18): prst ne piše ampak premika stran, izbira ostane na napravi, izklop vrne pisanje s prstom", opts, async () => {
+// Nastavitve zvezka (ideja 18, j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno
+const pisanje = {
+  // odpre okence, vrne [izbrano, besedilo »Zdaj …«] in ga zapre (Prekliči)
+  async preberi(p) {
+    await p.locator("[data-nastavitve]").click();
+    const d = p.locator("dialog.zv-okence");
+    await d.waitFor();
+    const r = [await d.locator("input[name=pisanje]:checked").getAttribute("value"), await d.locator("[data-zv-pisanje-zdaj]").innerText()];
+    await d.locator("[data-zv-preklici]").click();
+    await d.waitFor({ state: "detached" });
+    return r;
+  },
+  async izberi(p, v) {
+    await p.locator("[data-nastavitve]").click();
+    const d = p.locator("dialog.zv-okence");
+    await d.locator(`input[name=pisanje][value="${v}"]`).check();
+    await d.locator('button[type="submit"]').click();
+    await d.waitFor({ state: "detached" });
+  },
+};
+
+test("samo pisalo (ideja 18): v nastavitvah zvezka; prst ne piše ampak premika stran, izbira ostane na napravi, »S prstom« vrne pisanje s prstom", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);
     const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Pisalo" } })).body.zvezek;
     const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
-    const gumb = () => p.locator("[data-samo-pisalo]");
     const kamera = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera);
     const vZvezek = async () => {
       await naJaz(p);
@@ -819,13 +839,15 @@ test("samo pisalo (ideja 18): prst ne piše ampak premika stran, izbira ostane n
     };
     try {
       await vZvezek();
-      assert.equal(await gumb().getAttribute("aria-pressed"), "false", "brez pisala piše prst");
+      assert.deepEqual(await pisanje.preberi(p), ["", SL["zv.write.nowFinger"]], "privzeto samodejno, brez pisala piše prst");
       await poteza(p, crta([120, 200], [400, 260], 20, 5), { tip: "touch", id: 3 });
       assert.equal(await poteze(p), 1);
-      await gumb().click();
-      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      await p.locator("[data-nastavitve]").click();
+      await p.locator('dialog.zv-okence input[name=pisanje][value="samo"]').check();
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/23-nastavitve-pisanje.png` });
+      await p.locator('dialog.zv-okence button[type="submit"]').click();
       await p.locator("#toast", { hasText: "prst in dlan ne pišeta" }).waitFor();
-      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/23-samo-pisalo.png` });
+      assert.deepEqual(await pisanje.preberi(p), ["samo", SL["zv.write.nowPen"]]);
       const prej = await kamera();
       await poteza(p, crta([300, 700], [300, 400], 20), { tip: "touch", id: 4 });
       assert.equal(await poteze(p), 1, "prst ne piše");
@@ -835,19 +857,29 @@ test("samo pisalo (ideja 18): prst ne piše ampak premika stran, izbira ostane n
       // izbira ostane po ponovnem odprtju
       await p.reload();
       await vZvezek();
-      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      assert.equal((await pisanje.preberi(p))[0], "samo");
       await poteza(p, crta([120, 450], [400, 500], 20, 5), { tip: "touch", id: 6 });
       assert.equal(await poteze(p), 2);
-      // izklop: prst piše, tudi ko je naprava že videla pisalo
-      await gumb().click();
-      assert.equal(await gumb().getAttribute("aria-pressed"), "false");
+      // »S prstom ali s pisalom«: prst piše, tudi ko je naprava že videla pisalo
+      await pisanje.izberi(p, "prst");
       await poteza(p, crta([120, 550], [400, 600], 20, 5), { tip: "touch", id: 7 });
       assert.equal(await poteze(p), 3, "prst spet piše");
       await poteza(p, crta([120, 650], [400, 700], 20, 5), { tip: "pen", id: 8 });
-      assert.equal(await gumb().getAttribute("aria-pressed"), "false", "pisalo izbire ne povozi");
+      assert.deepEqual(await pisanje.preberi(p), ["prst", SL["zv.write.nowFinger"]], "pisalo izbire ne povozi");
       await p.waitForTimeout(1600); // prst tik ob pisalu (1,5 s) je dlan
       await poteza(p, crta([120, 750], [400, 800], 20, 5), { tip: "touch", id: 9 });
       assert.equal(await poteze(p), 5);
+      // nazaj na samodejno: naprava je pisalo že videla, zato prst ne piše
+      await pisanje.izberi(p, "");
+      await p.locator("#toast", { hasText: SL["zv.write.autoPen"] }).waitFor();
+      await poteza(p, crta([120, 850], [400, 900], 20, 5), { tip: "touch", id: 10 });
+      assert.equal(await poteze(p), 5);
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.pisalo.nacin")), null, "samodejno ne shrani izbire");
+      // Prekliči ne spremeni ničesar
+      await p.locator("[data-nastavitve]").click();
+      await p.locator('dialog.zv-okence input[name=pisanje][value="prst"]').check();
+      await p.locator("dialog.zv-okence [data-zv-preklici]").click();
+      assert.equal((await pisanje.preberi(p))[0], "");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -855,7 +887,7 @@ test("samo pisalo (ideja 18): prst ne piše ampak premika stran, izbira ostane n
   });
 });
 
-test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; računalnik z miško gumba nima", opts, async () => {
+test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; računalnik z miško nastavitev pisanja nima", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);
     const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Samodejno" } })).body.zvezek;
@@ -865,9 +897,9 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await p.locator("#me-zvezek").click();
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
-      assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "false");
+      assert.equal((await pisanje.preberi(p))[1], SL["zv.write.nowFinger"]);
       await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
-      assert.equal(await p.locator("[data-samo-pisalo]").getAttribute("aria-pressed"), "true");
+      assert.deepEqual(await pisanje.preberi(p), ["", SL["zv.write.nowPen"]]);
       // dlan na strani pred pisalom: pisalo vseeno piše (ne gre v kretnjo dlani)
       await p.evaluate(() => {
         const oder = document.querySelector(".zv-oder");
@@ -886,6 +918,16 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
         });
         assert.ok(o[0] <= o[1] + 1, `${w} px: orodja ${o[0]} > ${o[1]}`);
       }
+      // telefon: gumb nastavitev je v okencu »Slog«; okence nastavitev se odpre, »Slog« se zapre
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.locator("[data-slog]").click();
+      await p.locator("[data-nastavitve]").click();
+      await p.locator("dialog.zv-okence").waitFor();
+      assert.equal(await p.locator(".zv-orodja.zv-slog-odprt").count(), 0);
+      const vrstice = await p.locator("dialog.zv-okence .zv-izbira").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+      assert.equal(vrstice.length, 3);
+      assert.ok(vrstice.every((h) => h >= 44), `vrstice ${vrstice}`);
+      await p.locator("dialog.zv-okence [data-zv-preklici]").click();
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -897,7 +939,7 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await pc.p.locator("#me-zvezek").click();
       await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor();
-      assert.equal(await pc.p.locator("[data-samo-pisalo]").count(), 0);
+      assert.equal(await pc.p.locator("[data-nastavitve]").count(), 0);
     } finally {
       await pc.ctx.close();
     }
