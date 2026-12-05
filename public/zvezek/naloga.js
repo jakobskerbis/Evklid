@@ -62,6 +62,42 @@ export function cistaSlika(svg, purify = globalThis.DOMPurify) {
   box.append(frag);
   return box.innerHTML;
 }
+// Navodila naloge na karo ali črte (j 5. 12. 2026): vrstica besedila je visoka en kvadratek (na črtah razmik črt),
+// vsak blok (glava, odstavek, slika, del naloge, izbira, prikazana formula) se začne na črti mreže; blok, višji od
+// vrstic (ulomek, slika), zasede cele vrstice. korak: razmik mreže v točkah strani (0 = prazen papir, brez
+// poravnave); y: zgornji rob predmeta na strani; m: merilo pomanjšane naloge (odstotki, vsebina je izrisana širše).
+// Na črtah besedilo sede na črto (dvig, CSS .zv-n-crte), dvig se doda po merjenju. Vrne true, ko je poravnana;
+// skrit element (stran izven pogleda, skriti predmeti) ostane neporavnan (false), poravna se, ko ga spet vidiš.
+// Glava (naslov, vir, gumbi) je vrstica flex: poravna se cela, ne vsak njen del. Omejitev: visok ulomek sredi
+// odstavka (v vrstici) zamakne vrstice za njim do naslednjega bloka.
+const BLOKI = new Set(["block", "list-item", "flex", "grid", "table", "flow-root"]);
+export function poravnajVrstice(el, { korak = 0, y = 0, m = 0, crte = false } = {}) {
+  el.classList.remove("zv-n-crte");
+  const bloki = [...el.querySelectorAll("*")].filter((b) => !b.parentElement.closest(".katex, svg, .zv-n-glava") && b.tagName !== "svg" && b.tagName !== "BUTTON");
+  for (const b of bloki) b.style.paddingTop = b.style.paddingBottom = "";
+  const notri = m ? (korak * 100) / m : korak; // vrstica v točkah vsebine
+  const vidna = !!korak && el.isConnected && el.offsetHeight > 0;
+  el.classList.toggle("zv-n-poravnano", vidna);
+  el.style.setProperty("--zv-vr", vidna ? `${notri}px` : "");
+  if (!vidna) return !korak;
+  const s = el.getBoundingClientRect().height / el.offsetHeight; // točke strani → zaslon (povečava platna)
+  if (!s) return false;
+  for (const b of bloki) {
+    if (!BLOKI.has(getComputedStyle(b).display)) continue;
+    const yb = y + (b.getBoundingClientRect().top - el.getBoundingClientRect().top) / s;
+    const manjka = Math.ceil(yb / korak - 0.02) * korak - yb;
+    if (manjka > 0.5) b.style.paddingTop = `${(manjka * notri) / korak}px`;
+    // prikazana formula ali slika sredi odstavka: konča se na črti, da besedilo za njo spet sede v vrstico
+    if (b.matches(".katex-display, figure")) {
+      const h = b.getBoundingClientRect().height / s - (manjka > 0.5 ? manjka : 0);
+      const dno = Math.ceil(h / korak - 0.02) * korak - h;
+      if (dno > 0.5) b.style.paddingBottom = `${(dno * notri) / korak}px`;
+    }
+  }
+  el.style.setProperty("--zv-dvig", `${Math.round(notri * 0.22)}px`);
+  el.classList.toggle("zv-n-crte", crte);
+  return true;
+}
 const slika = (svg) => (svg ? `<figure class="zv-n-slika">${cistaSlika(svg)}</figure>` : "");
 
 // HTML naloge v zvezku. vir: oznaka pole (»Splošna matura – Matematika …«, nalogo je napisal Evklid, ne RIC).

@@ -383,6 +383,14 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
    točkovnika so dosegljivi prstu in pisalu; odprt točkovnik prekrije stran pod nalogo. */
 .zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) { z-index: 1; overflow: hidden; white-space: normal; overflow-wrap: anywhere; color: #1E293B; font: 400 15px/1.45 var(--font); }
 .zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) .katex { font-size: 1.08em; }
+/* Navodila naloge na karo ali črte (j 5. 12. 2026): vrstica je visoka en kvadratek ali razmik črt; začetke blokov na
+   črte postavi poravnajVrstice (naloga.js), zato bloki nimajo svojih robov; črta mreže loči glavo. */
+.zv-predmet.zv-n-poravnano { line-height: var(--zv-vr); }
+.zv-n-poravnano :is(p, figure, ol, ul, .zv-n-glava, .zv-n-uvod, .zv-n-deli, .zv-n-izbire, .zv-n-opomba, .katex-display) { margin-top: 0; margin-bottom: 0; }
+.zv-n-poravnano .zv-n-glava { padding-bottom: 0; border-bottom: 0; align-items: flex-start; row-gap: 0; }
+.zv-n-poravnano .zv-n-deli { gap: 0; }
+/* na črtah besedilo sede na črto */
+.zv-n-crte > :not(.zv-n-vsebina), .zv-n-crte > .zv-n-vsebina > * { position: relative; top: var(--zv-dvig); }
 .zv-n-glava { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1.5px solid #CBD5E1; }
 .zv-n-naslov { font-weight: 700; font-size: 17px; }
 .zv-n-vir { flex: 1 1 200px; color: #64748B; font-size: 12px; }
