@@ -336,5 +336,11 @@
   "zv.similar.fail": "Couldn't prepare a similar task. Try again.",
   "zv.search.src.vaja": "Practice",
   "zv.similar.answer": "Answer:",
-  "zv.similar.steps": "Steps:"
+  "zv.similar.steps": "Steps:",
+  "zv.zoomWin": "Zoom window",
+  "zv.zoomWin.back": "Move box back",
+  "zv.zoomWin.next": "Move box forward",
+  "zv.zoomWin.line": "New line",
+  "zv.zoomWin.close": "Close zoom window",
+  "zv.zoomWin.pageEnd": "The page is full. Add a new page or tap where the box should go."
 }

@@ -339,4 +339,10 @@ export default {
   "zv.search.src.vaja": "Vaja",
   "zv.similar.answer": "Odgovor:",
   "zv.similar.steps": "Postopek:",
+  "zv.zoomWin": "Okno za povečavo",
+  "zv.zoomWin.back": "Okvir nazaj",
+  "zv.zoomWin.next": "Okvir naprej",
+  "zv.zoomWin.line": "Nova vrstica",
+  "zv.zoomWin.close": "Zapri okno za povečavo",
+  "zv.zoomWin.pageEnd": "Stran je polna. Dodaj novo stran ali se dotakni strani, kamor naj gre okvir.",
 };
