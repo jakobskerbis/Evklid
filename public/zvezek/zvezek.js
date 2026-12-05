@@ -12,7 +12,7 @@ import { naloziKnjiznice, createRenderer } from "../rich.js";
 import { paperLabel } from "../exam-papers.js";
 import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
-import { zavrzi } from "../odgovor.js";
+import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
@@ -1671,7 +1671,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
           let r = null;
           try {
             const res = await fetch(`/api/textbook/search?q=${encodeURIComponent(q)}`);
-            r = res.ok ? await res.json() : null;
+            r = await jsonAliNic(res, null);
           } catch {}
           if (moj === st && d.isConnected) zadetki.innerHTML = htmlLekcijZaPovezavo(r, { esc, t, icon });
         };
