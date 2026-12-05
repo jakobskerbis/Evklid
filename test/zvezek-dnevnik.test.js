@@ -92,6 +92,9 @@ test("prepis vprašanja: samo s stikalom in odprtim zvezkom, skozi mejo porabe, 
       const a = await signup(A);
       assert.equal((await a.c(`/api/students/${a.sid}/zvezek/vprasanje`, { method: "POST", body: { image: SLIKA } })).status, 404);
       assert.equal(klici.length, 0);
+      const st = (await a.c("/api/account/status")).body;
+      assert.equal(st.zvezek, true);
+      assert.equal(st.zvezek_dnevnik, false, "brez stikala gumba ni");
     },
     { zvezekVprasanjeFn },
   );
@@ -99,6 +102,7 @@ test("prepis vprašanja: samo s stikalom in odprtim zvezkom, skozi mejo porabe, 
     { EVKLID_ZVEZEK_EMAILS: A, EVKLID_ZVEZEK_DNEVNIK: "1" },
     async ({ signup, store }) => {
       const a = await signup(A);
+      assert.equal((await a.c("/api/account/status")).body.zvezek_dnevnik, true, "gumb »Vprašaj Evklida« za račun z zvezkom");
       const pot = `/api/students/${a.sid}/zvezek/vprasanje`;
       assert.equal((await a.c(pot, { method: "POST", body: { image: "ni slika" } })).status, 400);
       let r = await a.c(pot, { method: "POST", body: { image: SLIKA } });
@@ -113,6 +117,7 @@ test("prepis vprašanja: samo s stikalom in odprtim zvezkom, skozi mejo porabe, 
       assert.deepEqual(r.body, { prepis: null, code: "neberljivo" });
       // račun brez zvezka: pot ne obstaja
       const b = await signup(B);
+      assert.equal((await b.c("/api/account/status")).body.zvezek_dnevnik, false, "račun brez zvezka");
       assert.equal((await b.c(`/api/students/${b.sid}/zvezek/vprasanje`, { method: "POST", body: { image: SLIKA } })).status, 404);
     },
     { zvezekVprasanjeFn },
