@@ -185,3 +185,23 @@ test("predpomnilnik odgovorov: sporočilo z opombo zvezka se ne shrani za druge"
     assert.equal(store.db.prepare("SELECT COUNT(*) n FROM answer_cache").get().n, pred + 1);
   });
 });
+
+test("done: oznaka odgovora (zavrnitev, fotografija …) gre odjemalcu, navaden odgovor je nima", async () => {
+  const z = (flag) => async ({ onText }) => {
+    const text = `Besedilo.\n<<META subject=MAT topic="-" error=0 mode=A flag=${flag}>>`;
+    onText(text);
+    return { content: [{ type: "text", text }], text, stopReason: "end_turn" };
+  };
+  for (const [flag, pricakovano] of [["none", undefined], ["unsafe", "unsafe"]])
+    await withServer(
+      { EVKLID_ZVEZEK_EMAILS: A, EVKLID_ZVEZEK_DNEVNIK: "1" },
+      async ({ signup }) => {
+        const a = await signup(A);
+        const conv = await a.c(`/api/students/${a.sid}/conversations`, { method: "POST", body: {} });
+        const r = await a.c(`/api/conversations/${conv.body.id}/messages`, { method: "POST", body: { text: `Vprašanje ${flag}`, zvezek: true } });
+        const done = JSON.parse(/event: done\ndata: (.*)/.exec(r.body)[1]);
+        assert.equal(done.flag, pricakovano, flag);
+      },
+      { streamFn: z(flag) },
+    );
+});

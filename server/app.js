@@ -2077,6 +2077,9 @@ export function createApp(store, opts = {}) {
         code: messageCode(assistantId),
         text: display,
         state: meta ? { subject: meta.subject, mode: meta.mode } : null,
+        // Oznaka odgovora, ki ni navadna razlaga (zavrnitev, stiska, fotografija …): dnevnik v zvezku ga ne zapiše na stran,
+        // ampak odpre klepet (public/zvezek/dnevnik.js).
+        flag: meta?.flag && meta.flag !== "none" ? meta.flag : undefined,
         title: store.getConversation(conv.id).title,
         // Brez ponovnega gumba »Razloži podrobneje«, tudi če je odgovor pripravil hitri model.
         deep: deep || req.body?.deep === true,
