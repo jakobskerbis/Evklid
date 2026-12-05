@@ -143,9 +143,9 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-slog { display: flex; gap: 6px; }
 .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-/* pripomočki pod enim gumbom do 899 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
-   povečavo, funkcija 17, so štirje in vrstica pri 800–899 px, iPad pokonci, ne gre več v zaslon) */
-@media (max-width: 899px) {
+/* pripomočki pod enim gumbom do 1023 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
+   povečavo, funkcija 17, so štirje in vrstica pri 800–1023 px, iPad pokonci, ne gre več v zaslon: pri 900 px 918 px) */
+@media (max-width: 1023px) {
   .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
@@ -154,6 +154,10 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
+/* 800–1023 px: okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
+@media (min-width: 800px) and (max-width: 1023px) {
+  .zv-orodja { position: relative; overflow: visible; }
+}
 /* 800–899 px (iPad pokonci): z gumbom »Paleta« (funkcija 7) gre vrstica v zaslon le z ožjimi presledki med skupinami */
 .zv-paleta-pika { display: none; background: var(--zv-tekoca); }
 @media (min-width: 800px) and (max-width: 899px) {
@@ -161,8 +165,6 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
   .zv-barve [data-barva-tekoca] { display: none; }
   .zv-paleta-lastna .zv-paleta-pika { display: block; }
   .zv-paleta-lastna svg.i { display: none; }
-  /* okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
-  .zv-orodja { position: relative; overflow: visible; }
   .zv-orodja, .zv-slog { gap: 2px; }
   .zv-orodja { padding-inline: 4px; }
   .zv-skupina + .zv-skupina { padding-inline-start: 3px; }

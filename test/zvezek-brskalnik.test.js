@@ -84,7 +84,7 @@ async function odpri(base, racun, kontekst) {
   return { ctx, p, napake, zahtevki };
 }
 // Na Jaz (telefon in tablica: zavihek spodaj; računalnik: zgoraj).
-// Ravnilo, šestilo, kotomer: do 899 px pod gumbom »Pripomočki« (okence), širše v vrstici.
+// Ravnilo, šestilo, kotomer: do 1023 px pod gumbom »Pripomočki« (okence), širše v vrstici.
 async function pripomocek(p, ime) {
   if ((await p.locator("[data-prip]").isVisible()) && !(await p.locator(".zv-orodja.zv-prip-odprt").count())) await p.locator("[data-prip]").click();
   await p.locator(`[data-${ime}]`).click();

@@ -159,7 +159,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (da) odpriPrip(false);
   };
   // Telefon: ravnilo, šestilo in kotomer pod enim gumbom (okence kot pri barvah).
-  // 800–899 px: slog je v vrstici, okence pripomočkov se odpre pod svojim gumbom (ne ob desnem robu kot na telefonu)
+  // 800–1023 px: slog je v vrstici, okence pripomočkov se odpre pod svojim gumbom (ne ob desnem robu kot na telefonu)
   const odpriPrip = (da) => {
     el.classList.toggle("zv-prip-odprt", da);
     const g = el.querySelector("[data-prip]");
@@ -344,6 +344,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       if (p) p.disabled = !lahkoP;
     },
     unici: () => document.removeEventListener("pointerdown", zunaj, true),
+    osvezi, // okno za povečavo (funkcija 17): stanje gumba po zaprtju okna
     // Dvojni dotik s prstom: pero ↔ radirka.
     preklopiRadirko() {
       st.orodje = st.orodje === "radirka" ? "pero" : "radirka";
