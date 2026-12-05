@@ -83,7 +83,7 @@ test("prepis vprašanja: samo s stikalom in odprtim zvezkom, skozi mejo porabe, 
   const klici = [];
   const zvezekVprasanjeFn = async ({ imageBase64, mediaType }) => {
     klici.push({ imageBase64, mediaType });
-    return klici.length === 2 ? { text: null, usage: null, model: "ponaredek" } : { text: "Kako rešim x^2 - 5x + 6 = 0?", usage: { input_tokens: 1200, output_tokens: 20 }, model: "claude-haiku-5-5" };
+    return klici.length === 3 ? { text: null, usage: null, model: "ponaredek" } : { text: "Kako rešim x^2 - 5x + 6 = 0?", usage: { input_tokens: 1200, output_tokens: 20 }, model: "claude-haiku-5-5" };
   };
   // brez stikala pot ne obstaja, tudi za račun z zvezkom
   await withServer(
@@ -106,6 +106,9 @@ test("prepis vprašanja: samo s stikalom in odprtim zvezkom, skozi mejo porabe, 
       assert.deepEqual(r.body, { prepis: "Kako rešim x^2 - 5x + 6 = 0?" });
       assert.equal(klici[0].mediaType, "image/png");
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-vprasanje'").get().n, 1, "strošek zapisan");
+      // slika večja od privzete meje telesa (100 kb): pot ima večjo mejo kot namig (sicer 413)
+      r = await a.c(pot, { method: "POST", body: { image: "data:image/png;base64," + "A".repeat(300_000) } });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
       r = await a.c(pot, { method: "POST", body: { image: SLIKA } });
       assert.deepEqual(r.body, { prepis: null, code: "neberljivo" });
       // račun brez zvezka: pot ne obstaja

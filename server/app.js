@@ -445,7 +445,7 @@ export function createApp(store, opts = {}) {
     // skener, zapiski, urnik s fotografije, zapis s prstom, fotografija naloge v pilotu
     [/^\/api\/students\/[^/]+\/(scan\/read(?:-task)?|zapiski\/preberi|schedule\/photo|tasks\/[^/]+\/read|pilot\/scan)$/i, "10mb"],
     [/^\/api\/students\/[^/]+\/calc\/read$/i, "3mb"], // okno »Piši« kalkulatorja (slika do 2 MB base64)
-    [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|prepis)$/i, "3mb"], // Namig v robu, Preveri skico in prepis strani v Zvezku (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|prepis|vprasanje)$/i, "3mb"], // Namig v robu, Preveri skico, prepis strani in vprašanja (dnevnik) v Zvezku (slika do 2 MB base64)
     [/^\/api\/students\/[^/]+\/schedule\/ics$/i, "4mb"], // vsebina datoteke .ics (do 3 MB)
     [/^\/api\/students\/[^/]+\/graphs(\/[^/]+)?$/i, "1mb"], // graf s sličico (MAX_DATA + MAX_THUMB)
     [/^\/api\/conversations\/[^/]+\/messages\/[^/]+\/report$/i, "1mb"], // prijava odgovora z izrisanim HTML (SHOWN_MAX)

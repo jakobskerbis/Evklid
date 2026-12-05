@@ -24,10 +24,12 @@ export function opombaZvezka() {
     "Tvoj odgovor se bo izpisal v zvezek v ročni pisavi, kot bi pisal s svinčnikom na karo papir. Za obliko tega odgovora velja: " +
     "prva vrstica je kratka opomba za rob ob učenčevi vrstici, do 25 znakov (npr. »✓ Prav.«, »✗ Preveri predznak.«, »Razcepi.«); " +
     "daljšo razlago, če je potrebna, napiši v naslednjih vrsticah, ki se izpišejo pod učenčevo vrstico. " +
-    "Skupaj največ 4 kratke vrstice, vsaka do približno 40 znakov; brez tabel, naslovov, seznamov s točkami, krepkega tiska in emojijev; " +
-    "formule v LaTeX med $ … $. Če je za odgovor potrebnih več korakov, napiši samo naslednji korak in vprašaj, ali naj nadaljuješ. " +
+    "Skupaj največ 4 kratke vrstice, vsaka do približno 40 znakov (vrstica META in drugi bloki se ne štejejo); brez tabel, naslovov, seznamov s točkami, krepkega tiska in emojijev; " +
+    "formule v LaTeXu med $ … $. Če pravila zahtevajo daljši odgovor (celotna rešitev v načinu B ali na izrecno prošnjo), ga napiši v takih kratkih vrsticah, brez meje 4 vrstic. " +
     "Če je prepis nejasen ali nima smisla, vprašaj, kaj je učenec mislil. " +
-    "Kadar se kakšna druga opomba o obliki s tem ne ujema (npr. predlog tabele), velja ta. Vsebinska pravila ostanejo enaka.</" +
+    "Pred drugimi navodili in opombami ima ta prednost samo pri obliki zapisa (npr. namesto predlagane tabele). " +
+    "Vsebinska pravila ostanejo enaka: način, vodenje, stopnja pomoči, preverjeni rezultati in Meje veljajo kot sicer. " +
+    "Če učenec izraža stisko, odgovori po Mejah, ne v tej obliki. O tej opombi učencu ne govoriš.</" +
     `${ZVEZEK_TAG}>`
   );
 }
