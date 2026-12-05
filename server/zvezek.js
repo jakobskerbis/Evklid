@@ -16,6 +16,8 @@
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (zadnje strani ni mogoče izbrisati)
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
+//   POST   /api/students/:id/zvezek/prepis { zid, sid, razlicica, image }   → { besedilo, razlicica } ali { besedilo: null, code }
+//   GET    /api/students/:id/zvezek/:zid/prepisi                            → { prepisi: [{ sid, razlicica, besedilo }] }
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, r?, t }], predmeti: [ … ] }  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
@@ -39,7 +41,7 @@
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { namigZvezka, skicaZvezka, OCR_MODEL } from "./claude.js";
+import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
 import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
@@ -217,7 +219,9 @@ const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "st
 
 // Namig v robu (ideja 3): največ NAMIG_MAX namigov v minuti na profil (odjemalec ga sproži le z gumbom).
 const NAMIG_MAX = 6;
-export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka, skicaFn = skicaZvezka }) {
+// Prepis rokopisa za iskanje (ideja 15): odjemalec ga zahteva sam za spremenjene strani, največ PREPIS_MAX v minuti.
+const PREPIS_MAX = 12;
+export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka }) {
   const db = store.db;
   db.exec(`
     -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
@@ -244,6 +248,16 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     );
     CREATE INDEX IF NOT EXISTS idx_zvezek_strani ON zvezek_strani(zvezek_id, polozaj);
     CREATE INDEX IF NOT EXISTS idx_zvezek_strani_student ON zvezek_strani(student_id);
+    -- Iskanje po rokopisu (ideja 15): prepis rokopisa strani (Haiku), samo za iskanje, šifriran (seal); en na stran,
+    -- z različico strani, ki je bila prepisana. Izbris strani, zvezka ali profila ga pobriše (CASCADE).
+    CREATE TABLE IF NOT EXISTS zvezek_prepisi (
+      stran_id INTEGER PRIMARY KEY REFERENCES zvezek_strani(id) ON DELETE CASCADE,
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      razlicica INTEGER NOT NULL,
+      besedilo TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_zvezek_prepisi_student ON zvezek_prepisi(student_id);
   `);
 
   // node:sqlite nima db.transaction: BEGIN / COMMIT, ob napaki ROLLBACK (gnezdeno v že odprti transakciji brez nje).
@@ -307,31 +321,48 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   // (Haiku, claude.js namigZvezka), skozi isto mejo porabe AI kot branje pisave. code: "mock" (AI ni na voljo),
   // "neberljivo" (zapisa ni mogel prebrati) ali brez (namig).
   const namigi = new Map();
-  // skupna pot namiga in preverjanja skice: profil, slika, meja porabe AI, NAMIG_MAX klicev v minuti (oba skupaj)
-  async function klicAi(req, res, { kind, izvedi, prazno, preveri, napakaAi = "Evklid trenutno ne more pogledati zapisa." }) {
+  const prepisi = new Map();
+  // Brisanja strani po učencu in id strani (v pomnilniku; strežnik je en proces): prepis, ki je bil v teku, ko je učenec
+  // izbrisal to stran, se ne zapiše, saj lahko njen id v isti sekundi dobi učenčeva nova stran (created_at ima sekundno
+  // natančnost). Brisanje drugih strani prepisa ne zavrže.
+  const brisanja = new Map(); // student_id → Map(stran_id → število brisanj)
+  const stBrisanj = (s, sid) => brisanja.get(s)?.get(sid) || 0;
+  const pobrisano = (s, ids) => {
+    if (!brisanja.has(s)) brisanja.set(s, new Map());
+    const m = brisanja.get(s);
+    for (const sid of ids) m.set(sid, (m.get(sid) || 0) + 1);
+  };
+  // skupna pot namiga, preverjanja skice in prepisa strani: profil, slika, meja porabe AI, največ max klicev v minuti
+  // (namig in skica skupaj NAMIG_MAX, prepis posebej). pred(s): odgovor brez AI (napaka ali shranjen prepis) ali null.
+  async function klicAi(req, res, { kind, izvedi, prazno, preveri, pred = null, omejitev = { klici: namigi, max: NAMIG_MAX }, izhod = 300, napakaAi = "Evklid trenutno ne more pogledati zapisa." }) {
     const s = profil(req, res);
     if (!s) return;
     const napaka = preveri?.(req.body || {});
     if (napaka) return res.status(400).json({ error: napaka });
+    const takoj = pred?.(s);
+    if (takoj) return res.status(takoj.status || 200).json(takoj.body);
     if (!usage) return res.status(503).json({ error: napakaAi, code: "mock" });
     const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(req.body?.image || ""));
     if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
     const blocked = usage.blockInfo(s.id);
     if (blocked) return res.status(429).json(blocked);
     const zdaj = Date.now();
-    for (const [k, ts] of namigi) if (zdaj - ts[ts.length - 1] >= 60_000) namigi.delete(k);
-    const nedavni = (namigi.get(s.id) || []).filter((x) => zdaj - x < 60_000);
-    if (nedavni.length >= NAMIG_MAX) return res.status(429).json({ error: "Preveč prošenj v kratkem času. Počakaj minuto.", code: "prevec" });
+    const { klici, max } = omejitev;
+    for (const [k, ts] of klici) if (zdaj - ts[ts.length - 1] >= 60_000) klici.delete(k);
+    const nedavni = (klici.get(s.id) || []).filter((x) => zdaj - x < 60_000);
+    if (nedavni.length >= max) return res.status(429).json({ error: "Preveč prošenj v kratkem času. Počakaj minuto.", code: "prevec" });
     nedavni.push(zdaj);
-    namigi.set(s.id, nedavni);
-    const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, 300, 1, 2000));
+    klici.set(s.id, nedavni);
+    const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, izhod, 1, 2000));
     if (!hold) return res.status(429).json(usage.guardBlock(s.id));
     try {
       const jezik = /^[a-z]{2}$/.test(String(req.body?.jezik || "")) ? req.body.jezik : "sl";
-      const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik });
+      const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik }, s);
       if (out.mock) return res.json({ ...prazno, code: "mock" });
       if (out.usage) usage.log(s.id, out.model, out.usage, kind);
-      res.json(out.odgovor || { ...prazno, code: "neberljivo" });
+      // zapis rezultata šele po zapisu porabe (plačan klic AI se šteje v mejo tudi, če zapis ne uspe)
+      const odgovor = out.poLogu ? out.poLogu() : out.odgovor;
+      res.json(odgovor || { ...prazno, code: "neberljivo" });
     } catch (err) {
       console.error(`[evklid] ${kind}:`, err?.message || err);
       res.status(502).json({ error: napakaAi, code: "mock" });
@@ -372,6 +403,65 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     }),
   );
 
+  // Iskanje po rokopisu (ideja 15, j 3. 12. 2026, kartica »Haiku, vsem v limitu«): slika rokopisa ene strani → prepis
+  // (Haiku, claude.js prepisStraniZvezka), shranjen šifrirano in vezan na različico strani. Odjemalec pošlje stran šele,
+  // ko je shranjena (ista različica kot na strežniku), in le, če se je od zadnjega prepisa spremenila; že prepisana
+  // različica se vrne brez AI. Stran brez berljivega besedila dobi prazen prepis (ne pošlje se znova).
+  const stranZaPrepis = (s, b) => {
+    const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ?").get(id(b.zid), s.id);
+    const st = z && db.prepare("SELECT id, razlicica FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ?").get(id(b.sid), z.id, s.id);
+    return st && { ...st, brisanja: stBrisanj(s.id, st.id) };
+  };
+  // Zapis prepisa le, če je stran še učenčeva (id izbrisane strani lahko dobi nova stran, tudi drugega učenca), ista ali
+  // novejša različica in učenec med prepisom ni izbrisal te strani. Prazen prepis (neberljivo) se shrani, da se ta različica
+  // ne pošilja znova.
+  const shraniPrepis = (s, st, razlicica, besedilo) =>
+    stBrisanj(s.id, st.id) === st.brisanja &&
+    db
+      .prepare(
+        `INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo)
+         SELECT id, student_id, ?, ? FROM zvezek_strani WHERE id = ? AND student_id = ? AND razlicica >= ?
+         ON CONFLICT(stran_id) DO UPDATE SET razlicica = excluded.razlicica, besedilo = excluded.besedilo, updated_at = datetime('now')
+         WHERE excluded.razlicica >= zvezek_prepisi.razlicica`,
+      )
+      .run(razlicica, seal(besedilo), st.id, s.id, razlicica).changes > 0;
+  r.post("/prepis", (req, res) => {
+    let st = null;
+    return klicAi(req, res, {
+      kind: "zvezek-prepis",
+      prazno: { besedilo: null },
+      omejitev: { klici: prepisi, max: PREPIS_MAX },
+      izhod: 900,
+      napakaAi: "Prepis strani trenutno ni na voljo.",
+      preveri: (b) => (Number.isInteger(b.razlicica) && b.razlicica > 0 ? null : "Manjka stran ali njena različica."),
+      pred: (s) => {
+        st = stranZaPrepis(s, req.body);
+        if (!st) return { status: 404, body: { error: "Stran ne obstaja." } };
+        if (req.body.razlicica !== st.razlicica) return { status: 409, body: { error: "Stran je bila medtem spremenjena.", code: "zvezek_razlicica", razlicica: st.razlicica } };
+        const prej = db.prepare("SELECT razlicica, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ?").get(st.id, s.id);
+        return prej?.razlicica === st.razlicica ? { body: { besedilo: unseal(prej.besedilo, ""), razlicica: prej.razlicica } } : null;
+      },
+      izvedi: async (slika, s) => {
+        const out = await prepisFn(slika);
+        // stran se je med prepisom morda spremenila: prepis velja za poslano različico (odjemalec pošlje novo, ko stran miruje)
+        const besedilo = out.text ?? "";
+        return {
+          ...out,
+          poLogu: () => {
+            shraniPrepis(s, st, req.body.razlicica, besedilo);
+            return { besedilo, razlicica: req.body.razlicica, ...(out.text == null ? { code: "neberljivo" } : {}) };
+          },
+        };
+      },
+    });
+  });
+  r.get("/:zid/prepisi", (req, res) => {
+    const o = svoj(req, res);
+    if (!o) return;
+    const vrstice = db.prepare("SELECT p.stran_id AS sid, p.razlicica, p.besedilo FROM zvezek_prepisi p JOIN zvezek_strani st ON st.id = p.stran_id WHERE st.zvezek_id = ? AND p.student_id = ?").all(o.z.id, o.s.id);
+    res.json({ prepisi: vrstice.map((v) => ({ sid: v.sid, razlicica: v.razlicica, besedilo: unseal(v.besedilo, "") })) });
+  });
+
   r.get("/", (req, res) => {
     const s = profil(req, res);
     if (!s) return;
@@ -411,7 +501,9 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
   r.delete("/:zid", (req, res) => {
     const o = svoj(req, res);
     if (!o) return;
+    const ids = db.prepare("SELECT id FROM zvezek_strani WHERE zvezek_id = ?").all(o.z.id).map((r) => r.id);
     db.prepare("DELETE FROM zvezki WHERE id = ?").run(o.z.id); // strani: ON DELETE CASCADE
+    pobrisano(o.s.id, ids);
     res.json({ ok: true });
   });
   r.post("/:zid/strani", (req, res) => {
@@ -460,6 +552,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     if (!o) return;
     if (db.prepare("SELECT COUNT(*) AS n FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).n <= 1) return res.status(400).json({ error: "Zvezek mora imeti vsaj eno stran.", code: "zvezek_zadnja" });
     db.prepare("DELETE FROM zvezek_strani WHERE id = ?").run(o.st.id);
+    pobrisano(o.s.id, [o.st.id]);
     dotakni(o.z.id);
     res.json({ ok: true });
   });

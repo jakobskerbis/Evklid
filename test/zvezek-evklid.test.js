@@ -27,7 +27,7 @@ const YEAR = new Date().getFullYear();
 const A = "zvezek@primer.si";
 const POSNETKI = process.env.ZVEZEK_POSNETKI || ""; // mapa za posnetke (ročni pregled), prazno = brez
 
-async function withServer(prepisi, fn, { namigi = [], skice = [] } = {}) {
+async function withServer(prepisi, fn, { namigi = [], skice = [], rokopisi = [] } = {}) {
   const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
   process.env.EVKLID_ZVEZEK_EMAILS = A;
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
@@ -46,7 +46,13 @@ async function withServer(prepisi, fn, { namigi = [], skice = [] } = {}) {
     if (o) o.dobil = { vnos, lastnosti };
     return { ocena: o?.ocena || null, text: o?.text || null, usage: null, model: "ponaredek" };
   };
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn });
+  // Ponaredek prepisa strani (iskanje po rokopisu): naslednji prepis iz seznama; zapomni si slike.
+  const strani = [];
+  const zvezekPrepisFn = async ({ imageBase64, mediaType }) => {
+    strani.push({ dolzina: imageBase64.length, mediaType });
+    return { text: rokopisi.length ? rokopisi.shift() : null, usage: null, model: "ponaredek" };
+  };
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn, zvezekPrepisFn });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const signup = async (email) => {
@@ -70,7 +76,7 @@ async function withServer(prepisi, fn, { namigi = [], skice = [] } = {}) {
     return { c, jar, sid: s.body.id };
   };
   try {
-    await fn({ base, signup, slike });
+    await fn({ base, signup, slike, strani });
   } finally {
     await new Promise((r) => server.close(r));
     store.db.close();
@@ -79,8 +85,8 @@ async function withServer(prepisi, fn, { namigi = [], skice = [] } = {}) {
   }
 }
 
-async function odpri(base, racun) {
-  const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+async function odpri(base, racun, kontekst = {}) {
+  const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, ...kontekst });
   await ctx.addCookies(Object.entries(racun.jar).map(([name, value]) => ({ name, value, url: base })));
   await ctx.addInitScript((id) => {
     localStorage.setItem("evklid.tour", "done");
@@ -1092,4 +1098,86 @@ test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezervi
     assert.equal(r.body.source, "own");
     assert.equal(r.body.topic, null);
   });
+});
+
+test("Zvezek: iskanje po rokopisu (ideja 15): stran, ki miruje, se v ozadju prepiše enkrat na različico, iskanje jo najde (tudi samo za branje)", opts, async () => {
+  const rokopisi = ["Kvadratna enačba ima dve rešitvi", "Odvod produkta"];
+  await withServer(
+    [],
+    async ({ base, signup, strani }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Algebra" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      const pocakajPrepis = async (n) => {
+        for (let k = 0; k < 100 && strani.length < n; k++) await p.waitForTimeout(100);
+        assert.equal(strani.length, n);
+      };
+      try {
+        await p.clock.install();
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await poteza(p, crta([100, 160], [400, 170]));
+        await poteza(p, crta([100, 200], [380, 210]));
+        await streznik(p, a.sid, z.id);
+        // dve potezi: premalo za prepis
+        await p.clock.runFor(70_000);
+        await p.waitForTimeout(300);
+        assert.equal(strani.length, 0, "stran z dvema potezama se ne pošlje");
+        await poteza(p, crta([100, 240], [300, 250]));
+        await streznik(p, a.sid, z.id);
+        // med pisanjem (manj kot minuto po zadnji potezi) se ne pošlje
+        await p.clock.runFor(31_000);
+        await p.waitForTimeout(300);
+        assert.equal(strani.length, 0, "stran, ki se je pravkar spremenila, se ne pošlje");
+        await p.clock.runFor(60_000); // pregled je vsakih 30 s
+        await pocakajPrepis(1);
+        assert.equal(strani[0].mediaType, "image/jpeg");
+        // iskanje: rokopis (brez strešic)
+        await p.locator("[data-zv-kazalo]").click();
+        await p.locator(".zv-okence-kazalo input[name=q]").fill("enacba resitvi");
+        await p.locator(".zv-zadetek").first().waitFor();
+        assert.equal(await p.locator(".zv-zadetek").count(), 1);
+        assert.match(await p.locator(".zv-zadetek").first().innerText(), /Rokopis[\s\S]*Kvadratna enačba/);
+        await posnetek(p, "26-iskanje-rokopis");
+        await p.locator(".zv-okence-kazalo [data-zv-preklici]").click();
+        await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
+        // nespremenjena stran se ne pošlje znova (ne strežniku, ne AI)
+        const poslano = [];
+        p.on("request", (r) => r.url().endsWith("/zvezek/prepis") && poslano.push(r.url()));
+        await p.clock.runFor(65_000);
+        await p.waitForTimeout(300);
+        assert.deepEqual(poslano, [], "nespremenjena stran se ne pošlje znova");
+        // sprememba: po minuti mirovanja nov prepis iste strani
+        await poteza(p, crta([100, 280], [300, 290]));
+        await streznik(p, a.sid, z.id);
+        await p.clock.runFor(95_000);
+        await pocakajPrepis(2);
+        await p.locator("[data-zv-kazalo]").click();
+        await p.locator(".zv-okence-kazalo input[name=q]").fill("kvadratna");
+        await p.locator(".zv-iskanje-zadetki", { hasText: "Ni zadetkov" }).waitFor();
+        await p.locator(".zv-okence-kazalo input[name=q]").fill("odvod");
+        await p.locator(".zv-zadetek").first().waitFor();
+        await p.locator(".zv-okence-kazalo [data-zv-preklici]").click();
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+      // računalnik (samo za branje): rokopis je najden, nič se ne pošlje
+      const pc = await odpri(base, a, { viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false });
+      try {
+        await vZvezek(pc.p);
+        await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        await pc.p.locator("[data-zv-kazalo]").click();
+        await pc.p.locator(".zv-okence-kazalo input[name=q]").fill("produkta");
+        await pc.p.locator(".zv-zadetek", { hasText: "Rokopis" }).waitFor();
+        assert.equal(strani.length, 2);
+        assert.deepEqual(pc.napake, []);
+      } finally {
+        await pc.ctx.close();
+      }
+    },
+    { rokopisi },
+  );
 });

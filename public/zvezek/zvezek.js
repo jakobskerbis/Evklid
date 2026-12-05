@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano } from "./stran.js";
+import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence } from "./knjiznica.js";
@@ -25,7 +25,7 @@ import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
-import { isci, htmlZadetkov, kazaloIskanja } from "./iskanje.js";
+import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
 
@@ -458,6 +458,85 @@ async function odpriZvezek(zid) {
     });
   }
   // Kazalo (ideja 16): skok na stran z jezičkom in jeziček tekoče strani (ime, barva; prazno ime ga odstrani).
+  // Iskanje po rokopisu (ideja 15, j 3. 12. 2026, kartica »Haiku, vsem v limitu«): rokopis strani se prepiše (Haiku na
+  // strežniku, v mesečni meji AI) enkrat na spremenjeno stran, ko je shranjena in je učenec ni spreminjal vsaj MIRUJE_MS
+  // (ne med pisanjem). Pregled vsakih 30 s in ob odprtju iskanja. Prepis je samo za iskanje. Ena stran naenkrat; samo
+  // za branje, brez povezave ali pri porabljeni meji AI se nič ne pošlje (do naslednjega odprtja zvezka).
+  const MIRUJE_MS = 60_000;
+  const prepisi = new Map(); // id strani → { razlicica, besedilo }
+  const spremenjena = new WeakMap(); // stran → čas zadnje spremembe na tej napravi
+  let prepisiNalozeni = null;
+  let poPrepisu = null; // odprto iskanje: osveži zadetke
+  const naloziPrepise = () => {
+    if (navigator.onLine === false) return Promise.resolve(); // brez povezave: znova ob naslednjem pregledu
+    return (prepisiNalozeni ||= shramba
+      .prepisi(zid)
+      .then((r) => {
+        for (const p of r?.prepisi || []) prepisi.set(p.sid, p);
+        poPrepisu?.();
+      })
+      .catch(() => {
+        prepisiNalozeni = null;
+      }));
+  };
+  const vrstaPrepisov = [];
+  let prepisujem = false;
+  let prepisStop = false;
+  const zavrnjena = new WeakMap(); // stran → različica, ki jo je strežnik zavrnil (409 spremenjena, 404 izbrisana)
+  const zaPrepis = (st) =>
+    !samoBranje &&
+    !prepisStop &&
+    koren.isConnected &&
+    strani.includes(st) &&
+    potezPeresa(st) >= MIN_POTEZ &&
+    st.razlicica > 0 &&
+    prepisi.get(st.id)?.razlicica !== st.razlicica &&
+    zavrnjena.get(st) !== st.razlicica &&
+    shramba.shranjena(st.id) &&
+    Date.now() - (spremenjena.get(st) || 0) >= MIRUJE_MS;
+  // slika samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec
+  function slikaRokopisa(st) {
+    const cv = document.createElement("canvas");
+    cv.width = STRAN_W;
+    cv.height = STRAN_H;
+    risiStran(cv.getContext("2d"), { ...st, predloga: "prazno" }, 1);
+    const url = cv.toDataURL("image/jpeg", 0.85);
+    cv.width = cv.height = 0;
+    return url;
+  }
+  const pocakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  async function prepisiVrsto() {
+    if (prepisujem || samoBranje) return;
+    prepisujem = true;
+    try {
+      await naloziPrepise();
+      if (!prepisiNalozeni) return; // seznam prepisov ni znan (brez povezave): ne pošiljaj znova že prepisanih strani
+      for (const st of strani) if (zaPrepis(st) && !vrstaPrepisov.includes(st)) vrstaPrepisov.push(st);
+      while (vrstaPrepisov.length && !prepisStop) {
+        const st = vrstaPrepisov.shift();
+        if (!zaPrepis(st)) continue;
+        try {
+          const r = await shramba.prepisStrani(zid, st.id, st.razlicica, slikaRokopisa(st));
+          if (r?.code === "mock") prepisStop = true;
+          else if (typeof r?.besedilo === "string") {
+            // tudi prazen prepis (stran brez berljivega besedila): ta različica se ne pošlje znova
+            prepisi.set(st.id, { sid: st.id, razlicica: r.razlicica, besedilo: r.besedilo });
+            poPrepisu?.();
+          }
+        } catch (e) {
+          if (e.status === 429 && e.code === "prevec") {
+            // preveč v minuti: počakaj in nadaljuj
+            vrstaPrepisov.unshift(st);
+            await pocakaj(61_000);
+          } else if ((e.status === 409 || e.status === 404) && !e.body?.taken) zavrnjena.set(st, st.razlicica); // ta različica ne gre znova
+          else prepisStop = true; // zvezek prevzela druga naprava, meja AI, brez povezave, napaka strežnika
+        }
+      }
+    } finally {
+      prepisujem = false;
+    }
+  }
+  const pregledPrepisov = samoBranje ? 0 : setInterval(() => (koren.isConnected ? prepisiVrsto() : clearInterval(pregledPrepisov)), 30_000);
   async function odpriKazalo() {
     const i = pogon.tekoca;
     const st = strani[i];
@@ -483,7 +562,15 @@ async function odpriZvezek(zid) {
         const stevilo = d.querySelector("[data-zv-stevilo]");
         const telo = d.querySelector(".zv-kazalo-telo");
         const naloge = new Map();
-        let kaz = kazaloIskanja(strani, naloge);
+        let kaz = kazaloIskanja(strani, naloge, prepisi);
+        // rokopis: spremenjene strani se prepišejo v ozadju, zadetki se ob vsakem novem prepisu osvežijo
+        poPrepisu = () => {
+          if (!d.isConnected) return;
+          kaz = kazaloIskanja(strani, naloge, prepisi);
+          if (q.value.trim()) poisci();
+        };
+        naloziPrepise();
+        prepisiVrsto();
         let cakam = 0;
         const poisci = () => {
           clearTimeout(cakam);
@@ -507,9 +594,7 @@ async function odpriZvezek(zid) {
                 const [v, { paper, tk }] = n;
                 naloge.set(v, `${imeNaloge(tk, t)} ${oznakaPole(paper.id, papers)} ${povzetek([tk.intro, ...tk.parts.map((x) => x.text)].filter(Boolean).join(" "), 3000)}`);
               }
-            if (!d.isConnected || !naloge.size) return;
-            kaz = kazaloIskanja(strani, naloge);
-            if (q.value.trim()) poisci();
+            if (naloge.size) poPrepisu?.();
           });
         q?.addEventListener("keydown", (e) => {
           if (e.key !== "Enter" || e.isComposing) return;
@@ -519,6 +604,7 @@ async function odpriZvezek(zid) {
         });
       },
     });
+    poPrepisu = null;
     if (v && !samoBranje && strani[i] === st) {
       const jz = cistJezicek({ ime: v.ime, b: Number(v.b) });
       if (JSON.stringify(jz) !== JSON.stringify(cistJezicek(st.jz))) {
@@ -854,6 +940,7 @@ async function odpriZvezek(zid) {
       steviloPotez();
       osveziSlicico(st);
       if (!samoBranje) shramba.shraniKasneje(zid, st);
+      spremenjena.set(st, Date.now()); // prepis rokopisa šele, ko stran miruje (ideja 15)
     },
     obStrani: oznaciTekoco,
     obZgodovini: () => orodja.zgodovina(pogon?.lahkoRazveljavi(), pogon?.lahkoPonovi()),
@@ -1287,6 +1374,7 @@ async function odpriZvezek(zid) {
       pogon.unici();
       orodja.unici();
       pospraviTisk();
+      clearInterval(pregledPrepisov);
       await shramba.izprazni();
       shramba.pozabiOdprte();
     },

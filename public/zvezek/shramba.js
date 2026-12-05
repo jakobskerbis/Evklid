@@ -251,6 +251,11 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shraniKasneje,
     shraniZdaj,
     izprazni,
+    // stran je na strežniku taka, kot je na napravi (ni čakajočega ali zavrnjenega zapisa)
+    shranjena: (sid) => !cakajo.has(sid) && !veriga.has(sid) && !caka.has(sid) && !zavrnjene.has(sid),
+    // iskanje po rokopisu (ideja 15): prepisi strani zvezka in prepis ene strani (slika rokopisa)
+    prepisi: (zid) => klic(`/${zid}/prepisi`),
+    prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.

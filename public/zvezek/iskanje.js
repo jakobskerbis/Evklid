@@ -13,10 +13,17 @@ export const normaliziraj = (s) =>
     .trim();
 
 // Besedila ene strani: [{ vir, besedilo }] (vir: jeziček, vrsta zapisa). naloge: Map vnos → besedilo naloge (oznaka
-// pole in naloge ter besedilo, ko je pola že naložena); brez nje se naloga najde po oznaki pole.
-export function besedilaStrani(st, naloge = null) {
+// pole in naloge ter besedilo, ko je pola že naložena); brez nje se naloga najde po oznaki pole. rokopis: Map id strani →
+// { besedilo } (prepis rokopisa, Haiku na strežniku; ideja 15).
+// Rokopis za prepis: poteze peresa brez ravnih črt; stran z manj kot MIN_POTEZ se ne pošlje in njen stari prepis se ne išče.
+export const MIN_POTEZ = 3;
+export const potezPeresa = (st) => (st.poteze || []).filter((s) => s.o === "pero" && !s.r).length;
+export function besedilaStrani(st, naloge = null, rokopis = null) {
   const out = [];
   if (st.jz?.ime) out.push({ vir: "jz", besedilo: st.jz.ime });
+  // prepis rokopisa velja, dokler je na strani dovolj rokopisa za prepis (zbrisano do 1–2 potez: stari prepis se ne išče)
+  const r = st.id != null && potezPeresa(st) >= MIN_POTEZ && rokopis?.get(st.id)?.besedilo;
+  if (r) out.push({ vir: "rokopis", besedilo: r });
   for (const p of st.predmeti || []) {
     if (p.vrsta === "foto")
       out.push({ vir: "foto", besedilo: povzetek(p.besedilo, 3000) });
@@ -50,9 +57,9 @@ function zNormo(besedilo) {
 }
 
 // Kazalo za iskanje: vsaka stran normalizirana enkrat (ob odprtju okenca), ne ob vsaki črki.
-export function kazaloIskanja(strani, naloge = null) {
+export function kazaloIskanja(strani, naloge = null, rokopis = null) {
   return strani.map((st) => {
-    const deli = besedilaStrani(st, naloge).map((b) => ({
+    const deli = besedilaStrani(st, naloge, rokopis).map((b) => ({
       ...zNormo(b.besedilo),
       vir: b.vir,
     }));
@@ -72,10 +79,10 @@ function odlomek(d, beseda, n = 70) {
 
 // Zadetki: strani, ki vsebujejo vse besede; za vsako do 3 odlomki (vir in besedilo). Prvi argument je seznam strani
 // ali že pripravljeno kazalo (kazaloIskanja).
-export function isci(strani, q, { naloge = null } = {}) {
+export function isci(strani, q, { naloge = null, rokopis = null } = {}) {
   const besede = normaliziraj(q).split(" ").filter(Boolean);
   if (!besede.length) return [];
-  const kaz = strani[0]?.deli ? strani : kazaloIskanja(strani, naloge);
+  const kaz = strani[0]?.deli ? strani : kazaloIskanja(strani, naloge, rokopis);
   const zadetki = [];
   kaz.forEach((st, i) => {
     if (!st.deli || !besede.every((b) => st.vse.includes(b))) return;

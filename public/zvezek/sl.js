@@ -208,4 +208,5 @@ export default {
   "zv.search.src.tabela": "Tabela",
   "zv.search.src.naloga": "Naloga",
   "zv.search.src.foto": "Naloga s fotografije",
+  "zv.search.src.rokopis": "Rokopis",
 };
