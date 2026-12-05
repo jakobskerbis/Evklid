@@ -27,7 +27,7 @@ import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
-import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, htmlVaje, htmlResitveVaje, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
+import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, htmlVaje, htmlResitveVaje, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge, poravnajVrstice } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -632,7 +632,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       el.setAttribute("aria-label", `${t("zv.similar.title")}: ${p.vnos}`);
       const narisi = () => (el.innerHTML = vMerilu(p, htmlVaje(p, { rich: bogato, esc, t, gumbi: !samoBranje && !za.tisk })));
       narisi();
-      gotovo = katex.then(narisi);
+      gotovo = katex.then(narisi).then(() => poravnajNalogo(el, p));
       gumbiNaPredmetu(el);
       el.addEventListener("click", (e) => {
         if (e.target.closest("[data-v-resitev]")) pokaziResitevVaje(p).catch((err) => c.napaka(err));
@@ -644,7 +644,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       el.setAttribute("role", "group");
       const narisi = () => (el.innerHTML = vMerilu(p, htmlFotoNaloge(p, { rich: bogato, esc, t })));
       narisi();
-      gotovo = katex.then(narisi);
+      gotovo = katex.then(narisi).then(() => poravnajNalogo(el, p));
     } else if (p.vrsta === "tabela") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
@@ -713,6 +713,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const { paper, tk } = r;
     el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, zaklenjeno: p.pz === 1, podobna: !samoBranje }));
     el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
+    await poravnajNalogo(el, p);
     gumbiNaPredmetu(el);
     el.addEventListener("click", (e) => {
       if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
@@ -765,6 +766,16 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     await okence(htmlResitveVaje(p, { rich: bogato, esc, t }), { t, esc, potrdi: t("zv.close"), brezPreklica: true, razred: "zv-okence-tockovnik" });
   }
   // Velika naloga (ideja 12): pomanjšana na višino strani (m = merilo v odstotkih, izračunano ob lepljenju).
+  // Navodila naloge na karo ali črte strani (j 5. 12. 2026, naloga.js poravnajVrstice); prazen papir brez poravnave.
+  const korakPapirja = (predloga) => (vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0);
+  async function poravnajNalogo(el, p) {
+    await document.fonts?.ready;
+    if (!el.isConnected) await new Promise((ok) => requestAnimationFrame(ok));
+    const korak = korakPapirja(strani.find((st) => st.predmeti?.includes(p))?.predloga);
+    poravnajVrstice(el, { korak, y: p.y, m: p.m, crte: korak === CRTE });
+    // naloga, izmerjena pred poravnavo (višja vsebina): okvir zraste na cele vrstice, da se besedilo ne odreže
+    if (korak && el.isConnected && el.scrollHeight > el.clientHeight + 1) el.style.height = `${Math.ceil(el.scrollHeight / korak) * korak}px`;
+  }
   const vMerilu = (p, html) => (p.m ? `<div class="zv-n-vsebina" style="width:${((p.w * 100) / p.m).toFixed(1)}px;transform:scale(${p.m / 100})">${html}</div>` : html);
   async function odpriTockovnik(p, tk) {
     let zdaj = p; // predmet po zadnji spremembi točk (zamenjajPredmet ustvari novega)
@@ -1105,7 +1116,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   // branju s strežnika (stran, ki je strežnik ne sprejme, se ne bi več shranila).
   async function naVrhNoveStrani(predmet, html) {
     if (!koren.isConnected) return; // zvezek je že zaprt (okence je ostalo čez knjižnico)
-    const mere = await mereNaloge(predmet.vrsta, html);
+    const mere = await mereNaloge(predmet.vrsta, html, strani[pogon.tekoca]?.predloga);
     const novo = predmetIzZapisa({ ...predmet, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0 });
     if (!novo) return D.toast(t(predmet.vrsta === "foto" ? "zv.photo.fail" : predmet.vrsta === "vaja" ? "zv.similar.fail" : "zv.task.missing"));
     const i = pogon.tekoca;
@@ -1129,7 +1140,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         const r = await najdiNalogo(vnos).catch(() => null);
         if (!r) continue;
         const html = htmlNaloge(r.paper, r.tk, { rich: bogato, esc, t, vir: oznakaPole(r.paper.id, papers), zaklenjeno: true });
-        const mere = await mereNaloge("naloga", html);
+        const mere = await mereNaloge("naloga", html, strani.at(-1)?.predloga);
         const novo = predmetIzZapisa({ vrsta: "naloga", vnos, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0, pz: 1, zc });
         if (!novo || !koren.isConnected) continue;
         // prazna prva stran (učenec morda že piše: tedaj gre naloga na novo stran)
@@ -1254,22 +1265,25 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   }
   // Mere naloge na strani: izris v nevidnem elementu iste širine, višina zaokrožena navzgor na cel kvadratek. Naloga,
   // daljša od strani, se pomanjša (m, v odstotkih, najmanj 30): izris v širšem stolpcu, pomanjšan na širino strani.
-  async function mereNaloge(vrsta, html) {
+  async function mereNaloge(vrsta, html, predloga) {
     const w = STRAN_W - 2 * ROB_NALOGE, najvec = STRAN_H - 2 * ROB_NALOGE;
+    const korak = korakPapirja(predloga);
     const el = document.createElement("div");
     el.className = "zv-predmet";
     el.dataset.vrsta = vrsta;
     Object.assign(el.style, { width: `${w}px`, visibility: "hidden", transform: "none" });
-    el.innerHTML = html;
     platno.append(el);
-    await document.fonts?.ready;
-    await new Promise((ok) => requestAnimationFrame(ok));
     const naKaro = (v) => Math.max(2 * KARO, Math.ceil((v + KARO / 2) / KARO) * KARO);
-    let mere = { h: naKaro(el.offsetHeight) };
-    for (let m = 95; mere.h > najvec && m >= 30; m -= 5) {
-      el.style.width = `${(w * 100) / m}px`;
-      mere = { h: naKaro((el.offsetHeight * m) / 100), m };
-    }
+    // izris kot na strani (pomanjšana v ovoju vMerilu), poravnan na vrstice papirja nove strani
+    const izmeri = async (m) => {
+      el.innerHTML = m ? vMerilu({ w, m }, html) : html;
+      await document.fonts?.ready;
+      await new Promise((ok) => requestAnimationFrame(ok));
+      poravnajVrstice(el, { korak, y: ROB_NALOGE, m, crte: korak === CRTE });
+      return naKaro(m ? (el.firstElementChild.offsetHeight * m) / 100 : el.offsetHeight);
+    };
+    let mere = { h: await izmeri(0) };
+    for (let m = 95; mere.h > najvec && m >= 30; m -= 5) mere = { h: await izmeri(m), m };
     el.remove();
     return { ...mere, h: Math.min(najvec, mere.h) };
   }

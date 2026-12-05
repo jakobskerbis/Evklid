@@ -2142,3 +2142,72 @@ test("podobna naloga za vajo (funkcija 14): gumb na nalogi, nova stran z vajo, r
     }
   });
 });
+
+// Navodila naloge na karo ali črte (j 5. 12. 2026): vrstica je visoka kvadratek ali razmik črt, vsak blok naloge
+// (glava, odstavek, ulomek, del, izbira) se začne na črti mreže strani.
+test("navodila naloge so poravnana na karo (20) in na črte (30)", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Poravnava");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const dodajNalogo = async (n) => {
+        await p.locator("[data-zv-naloga]").click();
+        await p.locator(".zv-okence select[name=pola]").selectOption("MATURA-MAT-OR-2025-spomladanski");
+        await p.waitForFunction(() => [...(document.querySelector(".zv-okence select[name=naloga]")?.options || [])].some((o) => o.value === "1-A1"));
+        await p.locator(".zv-okence select[name=naloga]").selectOption("1-A1");
+        await p.locator(".zv-okence button[type=submit]").click();
+        await p.waitForFunction((n) => [...document.querySelectorAll(".zv-predmet[data-vrsta=naloga].zv-n-poravnano")].length >= n, n, { timeout: 15000 });
+      };
+      // začetki vsebine blokov v točkah strani (naloga je na y = 20), brez dviga na črtah
+      const vrhovi = () =>
+        p.evaluate(() =>
+          [...document.querySelectorAll(".zv-predmet[data-vrsta=naloga].zv-n-poravnano")].filter((el) => el.offsetHeight > 0 && el.getBoundingClientRect().height > 0).map((el) => {
+            const s = el.getBoundingClientRect().height / el.offsetHeight;
+            const cs = getComputedStyle(el);
+            const korak = parseFloat(cs.getPropertyValue("--zv-vr"));
+            const dvig = el.classList.contains("zv-n-crte") ? parseFloat(cs.getPropertyValue("--zv-dvig")) : 0;
+            const y0 = el.getBoundingClientRect().top;
+            const bloki = [...el.querySelectorAll(".zv-n-glava, .zv-n-uvod > *, .zv-n-del, .zv-n-besedilo > *, .katex-display")].filter((b) => !b.parentElement.closest(".katex"));
+            return { korak, lh: parseFloat(getComputedStyle(el.querySelector(".zv-n-besedilo")).lineHeight), vrhovi: [
+                ...bloki.map((b) => 20 + (b.getBoundingClientRect().top - y0) / s + parseFloat(getComputedStyle(b).paddingTop) - dvig),
+                // prikazana formula se konča na črti (besedilo za njo v istem odstavku sede v vrstico)
+                ...[...el.querySelectorAll(".katex-display")].map((b) => 20 + (b.getBoundingClientRect().bottom - y0) / s - dvig),
+              ],
+            };
+          }),
+        );
+      const preveri = (vse, korak) => {
+        assert.ok(vse.some((n) => n.korak === korak), JSON.stringify(vse));
+        for (const n of vse) {
+          assert.equal(n.lh, n.korak, "vrstica je visoka kot kvadratek ali razmik črt");
+          assert.ok(n.vrhovi.length >= 3);
+          for (const y of n.vrhovi) {
+            const ostanek = ((y % n.korak) + n.korak) % n.korak;
+            assert.ok(Math.min(ostanek, n.korak - ostanek) < 1.01, `blok na ${y.toFixed(2)} ni na črti (${n.korak})`);
+          }
+        }
+      };
+      await dodajNalogo(1); // karo
+      preveri(await vrhovi(), 20);
+      // nova stran s črtami, nato naloga (gre na novo stran s papirjem tekoče strani)
+      await p.locator("[data-zv-nova-papir]").click();
+      await p.locator('.zv-nova-stran label:has(input[value="crte"])').click();
+      await p.locator(".zv-nova-stran button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 3);
+      if ((await p.locator('.zv-slicica[aria-current="page"]').getAttribute("data-i")) !== "2") await p.locator('.zv-slicica[data-i="2"]').click();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "2");
+      await dodajNalogo(2);
+      preveri((await vrhovi()).filter((n) => n.korak === 30), 30);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/42-poravnava-crte.png` });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
