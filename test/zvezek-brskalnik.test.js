@@ -698,6 +698,20 @@ test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, t
       await p.locator(".zv-predmet[data-vrsta=naloga] .zv-n-vsota").waitFor();
       assert.equal((await p.locator(".zv-predmet[data-vrsta=naloga] .zv-n-vsota").innerText()).trim(), "2 od 2 t.");
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/18-naloga.png` });
+      // iskanje po zvezku (ideja 15): naloga se najde po besedi iz svojega besedila, ne le po oznaki pole
+      const beseda = await p.evaluate(async () => {
+        const paper = await (await fetch("/api/exam-papers/ours/MATURA-MAT-OR-2025-spomladanski")).json();
+        const tk = paper.tasks.find((x) => `${x.pola ? `${x.pola}-` : ""}${x.section || ""}${x.n}` === "1-A1");
+        const besedilo = [tk.intro, ...tk.parts.map((x) => x.text)].filter(Boolean).join(" ").replace(/\$[^$]*\$/g, " ");
+        return besedilo.match(/[A-Za-zčšžČŠŽ]{6,}/g).sort((a, b) => b.length - a.length)[0];
+      });
+      await p.locator("[data-zv-kazalo]").click();
+      await p.locator(".zv-okence-kazalo input[name=q]").fill(beseda.toUpperCase());
+      await p.locator(".zv-zadetek", { hasText: "Naloga" }).first().waitFor();
+      assert.equal(await p.locator(".zv-zadetek").first().getAttribute("data-zv-na-stran"), "1", beseda);
+      assert.match(await p.locator(".zv-okence-kazalo [data-zv-stevilo]").textContent(), /^Zadetkov: [1-9]/);
+      await p.locator(".zv-okence-kazalo [data-zv-preklici]").click();
+      await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
       const s1 = await streznik(p, a.sid, zid);
       assert.deepEqual(s1.strani[1].vsebina.predmeti[0].tocke, { "-": 2 });
       // razveljavi vrne točko

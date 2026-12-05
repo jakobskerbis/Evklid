@@ -25,8 +25,9 @@ import { KARO, CRTE } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
+import { isci, htmlZadetkov, kazaloIskanja } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
-import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela } from "./naloga.js";
+import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -467,13 +468,56 @@ async function odpriZvezek(zid) {
       potrdi: t(samoBranje ? "zv.close" : "zv.save"),
       brezPreklica: samoBranje,
       razred: "zv-okence-kazalo",
-      ob: (d) =>
+      ob: (d) => {
         d.addEventListener("click", (e) => {
           const b = e.target.closest("[data-zv-na-stran]");
           if (!b) return;
           skok = Number(b.dataset.zvNaStran);
           d.querySelector("form").requestSubmit();
-        }),
+        });
+        // iskanje (ideja 15): zadetki sproti (strani se normalizirajo enkrat, iskanje 120 ms po zadnji črki); Enter skoči
+        // na prvi zadetek (ne shrani in ne zapre brez zadetka). Naloge na straneh se najdejo tudi po besedilu, ko se
+        // njihove pole naložijo (pole, ki jih je stran že izrisala, so v pomnilniku).
+        const q = d.querySelector("input[name=q]");
+        const zadetki = d.querySelector(".zv-iskanje-zadetki");
+        const stevilo = d.querySelector("[data-zv-stevilo]");
+        const telo = d.querySelector(".zv-kazalo-telo");
+        const naloge = new Map();
+        let kaz = kazaloIskanja(strani, naloge);
+        let cakam = 0;
+        const poisci = () => {
+          clearTimeout(cakam);
+          cakam = 0;
+          const iscem = !!q.value.trim();
+          zadetki.hidden = !iscem;
+          telo.hidden = iscem;
+          const z = iscem ? isci(kaz, q.value) : [];
+          zadetki.innerHTML = iscem ? htmlZadetkov(z, { esc, t }) : "";
+          stevilo.textContent = iscem ? t("zv.search.count", { n: z.length }) : "";
+        };
+        q?.addEventListener("input", () => {
+          clearTimeout(cakam);
+          cakam = setTimeout(poisci, 120);
+        });
+        const vnosi = new Set(strani.flatMap((st) => (st.predmeti || []).filter((p) => p.vrsta === "naloga").map((p) => p.vnos)));
+        if (vnosi.size)
+          Promise.all([naloziKatalog().catch(() => null), ...[...vnosi].map((v) => najdiNalogo(v).then((r) => r && [v, r], () => null))]).then(([papers, ...najdene]) => {
+            for (const n of najdene)
+              if (n) {
+                const [v, { paper, tk }] = n;
+                naloge.set(v, `${imeNaloge(tk, t)} ${oznakaPole(paper.id, papers)} ${povzetek([tk.intro, ...tk.parts.map((x) => x.text)].filter(Boolean).join(" "), 3000)}`);
+              }
+            if (!d.isConnected || !naloge.size) return;
+            kaz = kazaloIskanja(strani, naloge);
+            if (q.value.trim()) poisci();
+          });
+        q?.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" || e.isComposing) return;
+          e.preventDefault();
+          if (cakam) poisci(); // Enter pred iztekom zamika: zadetki za vpisano besedilo
+          zadetki.querySelector("[data-zv-na-stran]")?.click();
+        });
+      },
     });
     if (v && !samoBranje && strani[i] === st) {
       const jz = cistJezicek({ ime: v.ime, b: Number(v.b) });
@@ -486,7 +530,6 @@ async function odpriZvezek(zid) {
     }
     if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
   }
-  // PDF in tisk (ideja 17): tekoča stran ali cel zvezek; Evklidovi zapisi le, če niso skriti.
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
   async function odpriPosnetek() {
     const i = Math.max(0, pogon.tekoca);
@@ -553,6 +596,7 @@ async function odpriZvezek(zid) {
     });
     pred?.unici();
   }
+  // PDF in tisk (ideja 17): tekoča stran ali cel zvezek; Evklidovi zapisi le, če niso skriti.
   let tiskam = false; // ena priprava naenkrat (drugi klik med pripravo ne začne drugega tiska)
   async function izvozi() {
     if (tiskam) return;

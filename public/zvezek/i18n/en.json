@@ -193,5 +193,17 @@
   "zv.replay.again": "Again",
   "zv.replay.end": "To the end",
   "zv.replay.speed": "Speed",
-  "zv.replay.empty": "There is no writing on this page yet."
+  "zv.replay.empty": "There is no writing on this page yet.",
+  "zv.search": "Search the notebook",
+  "zv.search.ph": "e.g. quadratic equation",
+  "zv.search.none": "No results.",
+  "zv.search.count": "Results: {n}",
+  "zv.search.src.jz": "Tab",
+  "zv.search.src.racun": "Calculation",
+  "zv.search.src.graf": "Graph",
+  "zv.search.src.korak": "Step",
+  "zv.search.src.namig": "Hint",
+  "zv.search.src.tabela": "Table",
+  "zv.search.src.naloga": "Task",
+  "zv.search.src.foto": "Task from a photo"
 }

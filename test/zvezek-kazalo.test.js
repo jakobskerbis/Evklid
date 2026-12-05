@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cistaVsebina, cistJezicek as jezS, MAX_JEZICEK as MAX_S } from "../server/zvezek.js";
 import { cistJezicek, kazalo, htmlKazala, MAX_JEZICEK, BARVE_JEZICKOV } from "../public/zvezek/kazalo.js";
+import { isci, kazaloIskanja, normaliziraj, besedilaStrani, htmlZadetkov } from "../public/zvezek/iskanje.js";
 
 test("jeziček: strežnik in odjemalec sprejmeta isto obliko, drugo zavrneta", () => {
   assert.equal(MAX_JEZICEK, MAX_S);
@@ -51,4 +52,41 @@ test("kazalo: strani z jezički po vrsti, okence z ubežanim imenom, brez urejan
   const branje = htmlKazala(strani, 1, { esc, t, samoBranje: true });
   assert.ok(!branje.includes("<fieldset") && branje.includes("data-zv-na-stran"));
   assert.ok(htmlKazala([{}], 0, { esc, t }).includes("zv.toc.empty"));
+});
+
+test("iskanje po zvezku (ideja 15): vse besede, brez strešic in velikih črk, viri in odlomki", () => {
+  const strani = [
+    { jz: { ime: "Kvadratna enačba", b: 0 }, predmeti: [{ vrsta: "racun", vnos: "x^2-5x+6=0" }] },
+    { predmeti: [{ vrsta: "foto", besedilo: "Reši $\\frac{x}{2}=3$ in nariši graf funkcije $f$. Kvadratna funkcija ima teme." }, { vrsta: "korak", pred: "2x+3=7", vnos: "2x=4" }] },
+    { predmeti: [{ vrsta: "graf", vnos: "y=x^2" }, { vrsta: "naloga", vnos: "MATURA-MAT-OR-2025#1-A1" }] },
+    {},
+  ];
+  assert.equal(normaliziraj("  Enačba ŠČŽ "), "enacba scz");
+  assert.deepEqual(isci(strani, "ENACBA").map((z) => z.i), [0]);
+  assert.deepEqual(isci(strani, "kvadratna").map((z) => z.i), [0, 1]);
+  assert.deepEqual(isci(strani, "kvadratna teme").map((z) => z.i), [1], "vse besede");
+  assert.deepEqual(isci(strani, "2x=4").map((z) => z.i), [1]);
+  assert.deepEqual(isci(strani, "matura a1").map((z) => z.i), [2]);
+  assert.deepEqual(isci(strani, "   "), []);
+  const [z] = isci(strani, "teme");
+  assert.equal(z.odlomki[0].vir, "foto");
+  assert.ok(z.odlomki[0].besedilo.includes("teme") && !z.odlomki[0].besedilo.includes("$"), z.odlomki[0].besedilo);
+  assert.deepEqual(besedilaStrani(strani[1]).map((b) => b.vir), ["foto", "korak"]);
+  const t = (k, v) => (v ? `${k}(${Object.values(v).join("/")})` : k);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const h = htmlZadetkov(isci([{ jz: { ime: "<i>x</i>", b: 1 } }], "x"), { esc, t });
+  assert.ok(h.includes('data-zv-na-stran="0"') && h.includes("zv.search.src.jz") && !h.includes("<i>x"));
+  assert.ok(htmlZadetkov([], { esc, t }).includes("zv.search.none"));
+  assert.ok(htmlKazala([{}], 0, { esc, t }).includes('name="q"'));
+  // naloga po besedilu, ko je pola naložena; kazalo se pripravi enkrat
+  const naloge = new Map([["MATURA-MAT-OR-2025#1-A1", "1. pola · Naloga A1 Poenostavite izraz in izračunajte vrednost"]]);
+  assert.deepEqual(isci(strani, "poenostavite", { naloge }).map((z) => z.i), [2]);
+  assert.deepEqual(isci(kazaloIskanja(strani, naloge), "IZRACUNAJTE").map((z) => z.i), [2]);
+  assert.deepEqual(isci(strani, "poenostavite"), [], "brez naložene pole le po oznaki");
+  // odlomek na pravem mestu tudi pri razstavljenih strešicah (c + ˇ) in pri zelo dolgi besedi
+  const dolgo = [{ predmeti: [{ vrsta: "racun", vnos: `${"uvod ".repeat(20)}kvadratna enac\u030Cba ${"konec ".repeat(20)}` }] }];
+  const [o] = isci(dolgo, "enačba")[0].odlomki;
+  assert.ok(o.besedilo.includes("kvadratna enačba"), o.besedilo);
+  const dolga = "a".repeat(100);
+  assert.ok(isci([{ jz: { ime: `x ${dolga} y` } }], dolga)[0].odlomki[0].besedilo.includes(dolga));
 });

@@ -193,5 +193,17 @@
   "zv.replay.again": "Nochmal",
   "zv.replay.end": "Bis zum Ende",
   "zv.replay.speed": "Geschwindigkeit",
-  "zv.replay.empty": "Auf dieser Seite steht noch nichts."
+  "zv.replay.empty": "Auf dieser Seite steht noch nichts.",
+  "zv.search": "Im Heft suchen",
+  "zv.search.ph": "z. B. quadratische Gleichung",
+  "zv.search.none": "Keine Treffer.",
+  "zv.search.count": "Treffer: {n}",
+  "zv.search.src.jz": "Reiter",
+  "zv.search.src.racun": "Rechnung",
+  "zv.search.src.graf": "Graph",
+  "zv.search.src.korak": "Schritt",
+  "zv.search.src.namig": "Tipp",
+  "zv.search.src.tabela": "Tabelle",
+  "zv.search.src.naloga": "Aufgabe",
+  "zv.search.src.foto": "Aufgabe vom Foto"
 }

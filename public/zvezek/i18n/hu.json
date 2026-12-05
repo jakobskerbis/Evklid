@@ -193,5 +193,17 @@
   "zv.replay.again": "Újra",
   "zv.replay.end": "A végére",
   "zv.replay.speed": "Sebesség",
-  "zv.replay.empty": "Ezen az oldalon még nincs írás."
+  "zv.replay.empty": "Ezen az oldalon még nincs írás.",
+  "zv.search": "Keresés a füzetben",
+  "zv.search.ph": "pl. másodfokú egyenlet",
+  "zv.search.none": "Nincs találat.",
+  "zv.search.count": "Találatok: {n}",
+  "zv.search.src.jz": "Fül",
+  "zv.search.src.racun": "Számítás",
+  "zv.search.src.graf": "Grafikon",
+  "zv.search.src.korak": "Lépés",
+  "zv.search.src.namig": "Tipp",
+  "zv.search.src.tabela": "Táblázat",
+  "zv.search.src.naloga": "Feladat",
+  "zv.search.src.foto": "Feladat fotóról"
 }
