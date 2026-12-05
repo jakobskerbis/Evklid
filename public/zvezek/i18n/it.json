@@ -342,5 +342,13 @@
   "zv.zoomWin.next": "Riquadro avanti",
   "zv.zoomWin.line": "Nuova riga",
   "zv.zoomWin.close": "Chiudi la finestra di ingrandimento",
-  "zv.zoomWin.pageEnd": "La pagina è piena. Aggiungi una nuova pagina o tocca dove deve andare il riquadro."
+  "zv.zoomWin.pageEnd": "La pagina è piena. Aggiungi una nuova pagina o tocca dove deve andare il riquadro.",
+  "zv.lesson": "Lezione accanto al quaderno",
+  "zv.lesson.search": "Cerca una lezione",
+  "zv.lesson.close": "Chiudi lezione",
+  "zv.lesson.loading": "Caricamento della lezione …",
+  "zv.lesson.fail": "Impossibile caricare la lezione. Riprova.",
+  "zv.lesson.none": "Questa lezione non ha ancora testo.",
+  "zv.lesson.pick": "Cerca in alto la lezione da leggere accanto al quaderno.",
+  "zv.lesson.noResults": "Nessun risultato."
 }

@@ -2263,6 +2263,87 @@ test("okno za povečavo (funkcija 17): pišeš veliko spodaj, na stran gre drobn
   });
 });
 
+test("lekcija ob zvezku (funkcija 18): iskanje, lekcija levo in zvezek desno, pisanje ostane, zadnja lekcija ostane, na telefonu zgoraj", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Geometrija" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // brez klicev AI: plošča bere le lekcijo in iskanje Učbenika
+      const zahteve = [];
+      p.on("request", (r) => zahteve.push(new URL(r.url()).pathname));
+      // shranjena lekcija, ki je ni več: ponudi izbiro in je ne ponuja znova
+      await p.evaluate(() => localStorage.setItem("evklid.zvezek.lekcija", "MAT-OS-8/ni-te-lekcije"));
+      const gumb = p.locator("[data-zv-lekcija]");
+      await gumb.click();
+      const lk = p.locator(".zv-lekcija");
+      await lk.waitFor();
+      assert.equal(await gumb.getAttribute("aria-pressed"), "true");
+      await lk.locator(".zv-lk-prazno").filter({ hasText: SL["zv.lesson.pick"] }).waitFor();
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.lekcija")), null);
+      // iskanje in izbira
+      await lk.locator("input[type=search]").fill("pitagorov izrek");
+      await lk.locator("input[type=search]").press("Enter");
+      await lk.locator('[data-lk-id="MAT-OS-8/pitagorov-izrek"]').click();
+      await lk.locator(".zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor();
+      assert.ok(await lk.locator(".zv-lk-zadetki").isHidden());
+      assert.ok((await lk.locator(".zv-lk-del").count()) >= 2, "razdelki lekcije");
+      await p.waitForFunction(() => document.querySelector(".zv-lk-vsebina .katex"), null, { timeout: 15000 });
+      assert.equal(await lk.locator(".zv-lk-vsebina details[open]").count(), 0, "odgovori »Premisli« so skriti");
+      assert.ok((await lk.locator(".zv-lk-vsebina details").count()) >= 1, "lekcija ima skrite odgovore");
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.lekcija")), "MAT-OS-8/pitagorov-izrek");
+      // lekcija levo, zvezek desno, oba dovolj široka
+      const [l, z1] = await Promise.all([lk.boundingBox(), p.locator(".zv-platno").boundingBox()]);
+      assert.ok(l.x + l.width <= z1.x + 1 && l.width >= 260 && z1.width >= 500, `${l.width} | ${z1.width}`);
+      // zvezek ob lekciji še piše (kamera se prilagodi novi širini)
+      await poteza(p, crta([100, 100], [300, 160]));
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik").dataset.poteze === "1");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/42-lekcija.png` });
+      // zapri: fokus nazaj na gumb
+      await lk.locator("[data-lk-zapri]").click();
+      await lk.waitFor({ state: "detached" });
+      assert.equal(await gumb.getAttribute("aria-pressed"), "false");
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-zv-lekcija")), true);
+      // ponovno odpri: zadnja lekcija na tej napravi; Esc zapre
+      await gumb.click();
+      await lk.locator(".zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor();
+      await lk.locator("input[type=search]").press("Escape");
+      await lk.waitFor({ state: "detached" });
+      await gumb.click();
+      await lk.locator(".zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor();
+      // telefon: lekcija zgoraj, zvezek spodaj, glava v zaslonu
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.waitForFunction(() => {
+        const a = document.querySelector(".zv-lekcija").getBoundingClientRect(), b = document.querySelector(".zv-platno").getBoundingClientRect();
+        return a.bottom <= b.top + 1 && b.height >= 250 && a.width >= 380;
+      }, null, { timeout: 3000 }).catch(async () => assert.fail(JSON.stringify(await p.evaluate(() => [".zv-lekcija", ".zv-platno", ".zv-platno-ovoj"].map((s) => document.querySelector(s).getBoundingClientRect())))));
+      assert.ok(await gumb.isHidden(), "ozek telefon: gumb med pripomočki");
+      await p.locator("[data-prip]").click();
+      assert.equal(await p.locator(".zv-prip [data-lekcija]").getAttribute("aria-pressed"), "true");
+      await p.locator(".zv-prip [data-lekcija]").click();
+      await lk.waitFor({ state: "detached" });
+      await p.locator("[data-prip]").click();
+      await p.locator(".zv-prip [data-lekcija]").click();
+      await lk.locator(".zv-lk-naslov").filter({ hasText: "Pitagorov izrek" }).waitFor();
+      const glava = await p.evaluate(() => [...document.querySelectorAll(".zv-glava > button")].filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().right <= innerWidth));
+      assert.ok(glava, "glava v zaslonu");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/42-lekcija-telefon.png` });
+      const ai = zahteve.filter((z) => /\/(tutor|chat|ai|ask|prepis|skica|evklid)(\/|$)/i.test(z));
+      assert.deepEqual(ai, [], "brez klicev AI");
+      assert.ok(zahteve.includes("/api/lesson") && zahteve.includes("/api/textbook/search"));
+      // edina pričakovana napaka: 404 za lekcijo, ki je ni več
+      assert.deepEqual(napake.filter((n) => !/status of 404/.test(n)), []);
+      assert.ok(napake.length <= 1);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 // Navodila naloge na karo ali črte (j 5. 12. 2026): vrstica je visoka kvadratek ali razmik črt, vsak blok naloge
 // (glava, odstavek, ulomek, del, izbira) se začne na črti mreže strani.
 test("navodila naloge so poravnana na karo (20) in na črte (30)", opts, async () => {

@@ -230,6 +230,8 @@ const showZvezek = () => {
           cardsSklop = { sklop, nazaj: oznaka ? { oznaka, fn: () => showView("zvezek") } : null };
           showView("cards");
         },
+        // funkcija 18: lekcija, odprta v Učbeniku, je prva ponujena ob zvezku
+        odprtaLekcija: () => openLessonId(),
       }),
     () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
   );

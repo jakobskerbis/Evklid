@@ -345,4 +345,12 @@ export default {
   "zv.zoomWin.line": "Nova vrstica",
   "zv.zoomWin.close": "Zapri okno za povečavo",
   "zv.zoomWin.pageEnd": "Stran je polna. Dodaj novo stran ali se dotakni strani, kamor naj gre okvir.",
+  "zv.lesson": "Lekcija ob zvezku",
+  "zv.lesson.search": "Poišči lekcijo",
+  "zv.lesson.close": "Zapri lekcijo",
+  "zv.lesson.loading": "Nalagam lekcijo …",
+  "zv.lesson.fail": "Lekcije ni bilo mogoče naložiti. Poskusi znova.",
+  "zv.lesson.none": "Ta lekcija še nima besedila.",
+  "zv.lesson.pick": "Zgoraj poišči lekcijo, ki jo želiš brati ob zvezku.",
+  "zv.lesson.noResults": "Ni zadetkov.",
 };
