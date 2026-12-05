@@ -2,7 +2,7 @@
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
 import { okvir, polmer, zadene } from "./poteza.js";
-import { KARO, CRTE, ROB_X, DELITEV_X } from "./oblike.js";
+import { KARO, CRTE, ROB_X, DELITEV_X, SREDINA_X, vrstaPapirja, imaDelitev } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
 export const DELEZ = 0.6;
@@ -153,7 +153,8 @@ export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12, x0 = 0
 
 // Stolpec strani, v katerem je izbor (sredina okvirja): levo do delitve ali desno od nje; prazna stran je en stolpec.
 export function stolpec(ok, predloga, { W = 800 } = {}) {
-  if (predloga !== "karo" && predloga !== "crte") return { x0: 0, x1: W };
+  if (predloga === "stolpca") return (ok.x0 + ok.x1) / 2 < SREDINA_X ? { x0: ROB_X, x1: SREDINA_X } : { x0: SREDINA_X, x1: W };
+  if (!imaDelitev(predloga)) return { x0: 0, x1: W };
   return (ok.x0 + ok.x1) / 2 < DELITEV_X ? { x0: ROB_X, x1: DELITEV_X } : { x0: DELITEV_X, x1: W };
 }
 
@@ -184,6 +185,7 @@ export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12, 
 export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12, x0 = 0 } = {}) {
   // element KaTeX (line-height 1,25, translateY(−50 %)): osnovnica je ≈ 0,32 velikosti pod sredino; 2 točki nad črto
   const nadCrto = (crta, fs) => crta - 2 - 0.32 * fs;
+  predloga = vrstaPapirja(predloga);
   if (predloga === "karo") {
     const n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
     const fs = Math.round(n * KARO * 0.9);
@@ -202,6 +204,7 @@ export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirin
 
 // Graf leži na karu strani: levi zgornji kot na presečišču kara (na črtah: zgornji rob na črti), ves na strani.
 export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120, x0 = 0 } = {}) {
+  predloga = vrstaPapirja(predloga);
   const g = predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0;
   if (!g) return { x, y, w, h };
   const gx = predloga === "karo" ? KARO : 1;

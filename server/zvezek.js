@@ -56,7 +56,8 @@ import { emailList } from "./accounts/pilot-meja.js";
 import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
 import { imageCallReserveUsd } from "./meje-ai.js";
 
-export const PREDLOGE = ["karo", "crte", "prazno"];
+// matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js
+export const PREDLOGE = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno"];
 export const KOS_DNI = 30;
 export const REZULTAT = ["vstavi", "predlagaj", "izklop"];
 // Barve, ki jih zapiše učenec. Zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js): ti pridejo kot živi

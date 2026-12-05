@@ -284,3 +284,33 @@ test("paleta (funkcija 7): lastna barva ni podobna Evklidovi zeleni, širina z d
   const shranjena = JSON.parse(cistaVsebina({ v: 1, poteze: [{ o: "pero", b: "#a1b2c3", d: 1, w: 6.27, t }], predmeti: [] }).json).poteze[0];
   assert.equal(shranjena.w, 6.3);
 });
+
+test("matematični papirji (funkcija 8): vsi mrežni papirji se obnašajo kot karo, dva stolpca delita na sredini, strežnik pozna iste", async () => {
+  const { PAPIRJI, vrstaPapirja, imaDelitev, SREDINA_X, DELITEV_X } = await import("../public/zvezek/oblike.js");
+  const { stolpec, rezultatNaCrto, grafNaKaro } = await import("../public/zvezek/laso.js");
+  const { PREDLOGE } = await import("../server/zvezek.js");
+  assert.deepEqual([...PREDLOGE].sort(), [...PAPIRJI].sort(), "strežnik in odjemalec imata iste papirje");
+  for (const p of ["karo", "sirok", "mm", "tocke", "koord", "stolpca"]) {
+    assert.equal(vrstaPapirja(p), "karo", p);
+    assert.deepEqual(rezultatNaCrto({ x: 103, y: 207, v: 20 }, p), rezultatNaCrto({ x: 103, y: 207, v: 20 }, "karo"), p);
+    assert.deepEqual(grafNaKaro({ x: 107, y: 211, w: 200, h: 100 }, p), grafNaKaro({ x: 107, y: 211, w: 200, h: 100 }, "karo"), p);
+  }
+  assert.equal(vrstaPapirja("crte"), "crte");
+  assert.equal(vrstaPapirja("prazno"), "prazno");
+  assert.equal(vrstaPapirja(undefined), "prazno");
+  assert.equal(vrstaPapirja("novo"), "prazno");
+  // stolpci: dva stolpca delita na sredini, milimetrski in koordinatni sta en sam stolpec
+  assert.deepEqual(stolpec({ x0: 100, x1: 200 }, "stolpca"), { x0: 20, x1: SREDINA_X });
+  assert.deepEqual(stolpec({ x0: 500, x1: 600 }, "stolpca"), { x0: SREDINA_X, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "mm"), { x0: 0, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "koord"), { x0: 0, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "sirok"), { x0: DELITEV_X, x1: 800 });
+  assert.ok(imaDelitev("tocke") && !imaDelitev("mm") && !imaDelitev("prazno"));
+  // dolg rezultat se prelomi na robu svojega stolpca
+  const { robRacuna } = await import("../public/zvezek/evklid.js");
+  assert.equal(robRacuna(250, "karo"), DELITEV_X - 12);
+  assert.equal(robRacuna(250, "stolpca"), SREDINA_X - 12);
+  assert.equal(robRacuna(450, "stolpca"), 788);
+  assert.equal(robRacuna(450, "mm"), 788);
+  assert.equal(robRacuna(600, "karo"), 788);
+});

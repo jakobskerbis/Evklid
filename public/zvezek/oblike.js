@@ -11,6 +11,18 @@ export const ROB_X = 20; // levi rob za Evklidov zapis: en kvadratek od roba str
 // Delitev strani (j 3. 12. 2026): levo dve tretjini za besedilo nalog in rezultate, desno tretjina za račune in
 // stranske zapiske; črta na karu (28 kar od levega roba strani, desni stolpec 12 kar).
 export const DELITEV_X = 560;
+// Matematični papirji (funkcija 8 iz seznama 50; strežnik: PREDLOGE v server/zvezek.js). Mali karo (karo) ≈ 5 mm,
+// veliki karo (sirok) ≈ 10 mm, milimetrski (mm: 1, 5 in 10 mm), pike na karu (tocke), koordinatni sistem na karu z
+// izhodiščem na sredini (koord), dva stolpca na karu (stolpca), črte, prazno.
+export const PAPIRJI = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno"];
+// Kako se na papir postavijo Evklidovi zapisi in kam se pripenja: vsi mrežni papirji kot karo (5 mm; črte velikega
+// kara in milimetrskega papirja so na vsakem drugem kvadratku tega koraka), črte in prazno posebej.
+// neznan papir (novejša aplikacija) ali brez strani: kot prazno, brez pripenjanja
+export const vrstaPapirja = (p) => (p === "crte" ? "crte" : p !== "prazno" && PAPIRJI.includes(p) ? "karo" : "prazno");
+// rdeča delitev za stranske račune (DELITEV_X); dva stolpca imata črto na sredini, milimetrski in koordinatni nič
+export const imaDelitev = (p) => p === "karo" || p === "sirok" || p === "tocke" || p === "crte";
+export const SREDINA_X = 400;
+export const IZHODISCE = [400, 560];
 export const PRAG_TOCKE = KARO / 4;
 export const PRAG_KOTA = 7; // stopinj
 

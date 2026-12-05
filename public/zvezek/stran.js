@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 
 const PEN_KEY = "evklid.pisalo";
@@ -144,12 +144,27 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
-  if (predloga === "karo" && KARO / lw >= 3) {
-    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.42)" : "rgba(70, 110, 170, 0.28)";
+  const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : `rgba(70, 110, 170, ${a})`);
+  // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
+  const mreza = (k, a) => {
+    if (k / lw < 3) return;
+    c.strokeStyle = modra(a);
     c.beginPath();
-    for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
-    for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
+    for (let x = Math.ceil(x0 / k) * k; x <= x1; x += k) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
+    for (let y = Math.ceil(y0 / k) * k; y <= y1; y += k) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
+  };
+  if (predloga === "karo" || predloga === "koord" || predloga === "stolpca") mreza(KARO, 0.28);
+  if (predloga === "sirok") mreza(2 * KARO, 0.3);
+  if (predloga === "mm") (mreza(KARO / 5, 0.12), mreza(KARO, 0.26), mreza(2 * KARO, 0.42));
+  if (predloga === "tocke" && KARO / lw >= 6) {
+    // pika na vsakem presečišču kara: 2 × 2 slikovni točki zaslona, poravnana na točke naprave (ostra); od daleč
+    // (gosto) bledejša. dp: velikost točke naprave, pol: px/py vrneta sredino točke (liha širina črte).
+    const dp = okno.dp || lw, zamik = (okno.pol || 0) * dp;
+    const n = Math.max(2, Math.round((2 * lw) / dp)), s = n * dp, levo = Math.floor(n / 2) * dp;
+    c.fillStyle = modra(KARO / lw >= 12 ? 0.6 : 0.4);
+    for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO)
+      for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
   if (predloga === "crte") {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
@@ -157,15 +172,40 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
-  // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.)
-  if (predloga !== "prazno" && DELITEV_X >= x0 && DELITEV_X <= x1) {
+  if (predloga === "koord") risiOsi(c, lw);
+  // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
+  // dva stolpca: črta na sredini
+  const xd = predloga === "stolpca" ? SREDINA_X : imaDelitev(predloga) ? DELITEV_X : null;
+  if (xd != null && xd >= x0 && xd <= x1) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
     c.beginPath();
-    c.moveTo(px(DELITEV_X), y0);
-    c.lineTo(px(DELITEV_X), y1);
+    c.moveTo(px(xd), y0);
+    c.lineTo(px(xd), y1);
     c.stroke();
   }
+}
+// Koordinatni sistem (papir koord): osi skozi IZHODISCE s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
+function risiOsi(c, lw) {
+  const [ox, oy] = IZHODISCE;
+  const puscica = 8;
+  c.save();
+  c.strokeStyle = c.fillStyle = epapir ? "#000" : "#2b4a75";
+  c.lineWidth = Math.max(lw, 1.4);
+  c.lineCap = "round";
+  c.beginPath();
+  c.moveTo(KARO, oy), c.lineTo(W - KARO, oy);
+  c.moveTo(ox, H - KARO), c.lineTo(ox, KARO);
+  c.moveTo(W - KARO - puscica, oy - puscica / 2), c.lineTo(W - KARO, oy), c.lineTo(W - KARO - puscica, oy + puscica / 2);
+  c.moveTo(ox - puscica / 2, KARO + puscica), c.lineTo(ox, KARO), c.lineTo(ox + puscica / 2, KARO + puscica);
+  c.stroke();
+  c.font = "italic 16px 'Times New Roman', serif";
+  c.textBaseline = "alphabetic";
+  c.fillText("x", W - KARO - 10, oy + 18);
+  c.fillText("y", ox + 7, KARO + 12);
+  c.font = "14px 'Times New Roman', serif";
+  c.fillText("0", ox - 12, oy + 15);
+  c.restore();
 }
 // Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
 export function risiStran(c, stran, lw, okno) {
@@ -324,7 +364,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const pol = sir % 2 ? 0.5 : 0;
       const px = (x) => (Math.round((x - kam.x) * k - pol) + pol) / k + kam.x;
       const py = (y) => (Math.round((y + oy(i) - kam.y) * k - pol) + pol) / k - oy(i) + kam.y;
-      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k });
+      risiStran(co, strani[i], lw, { x0, x1, y0: y0 - oy(i), y1: y1 - oy(i), px, py, lwMreza: sir / k, dp: 1 / k, pol });
     }
     risiSvezo();
     postaviRavnilo();
@@ -548,7 +588,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let ravniloVlek = null; // { ids, prej, surovKot, cilj, nacin, surov }
   let zadnjiDotik = null;
   const nast = () => nastavitve();
-  const naKaru = (i) => strani[i]?.predloga === "karo";
+  const naKaru = (i) => vrstaPapirja(strani[i]?.predloga) === "karo";
   const lokalno = (e, i) => {
     const [x, y] = vSvet(...tockaDogodka(e));
     return [x, y - oy(i)];
