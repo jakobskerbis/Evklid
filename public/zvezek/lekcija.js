@@ -4,6 +4,7 @@
 // Lekcija se izbere z iskanjem (GET /api/textbook/search); zadnja izbrana ostane na tej napravi. Lekcija, ki je na
 // novo odprta v Učbeniku, je ponujena prva.
 import { withFormulaSubject } from "../formula-data.js";
+import { jsonAliNic } from "../odgovor.js";
 
 export const LEKCIJA_KEY = "evklid.zvezek.lekcija";
 const UCBENIK_KEY = "evklid.zvezek.lekcija.ucbenik"; // zadnja lekcija Učbenika, ki jo je plošča že ponudila
@@ -73,7 +74,7 @@ export function ustvariLekcijo(ovoj, { rich, esc, t, icon, zacetna = null, obZap
     try {
       const r = await fetch(`/api/lesson?id=${encodeURIComponent(id)}`);
       ni = r.status === 404;
-      v = r.ok ? await r.json() : null;
+      v = await jsonAliNic(r, null);
     } catch {
       v = null;
     }
@@ -97,7 +98,7 @@ export function ustvariLekcijo(ovoj, { rich, esc, t, icon, zacetna = null, obZap
     let r = [];
     try {
       const res = await fetch(`/api/textbook/search?q=${encodeURIComponent(q)}`);
-      r = res.ok ? await res.json() : [];
+      r = await jsonAliNic(res, []);
     } catch {
       r = null;
     }
