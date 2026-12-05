@@ -134,7 +134,12 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
 /* 800–899 px (iPad pokonci): z gumbom »Paleta« (funkcija 7) gre vrstica v zaslon le z ožjimi presledki med skupinami */
+.zv-paleta-pika { display: none; background: var(--zv-tekoca); }
 @media (min-width: 800px) and (max-width: 899px) {
+  /* izbrana barva iz palete: namesto četrte pike je na gumbu Paleta (s četrto piko je bila vrstica pri 800 px 42 px širša) */
+  .zv-barve [data-barva-tekoca] { display: none; }
+  .zv-paleta-lastna .zv-paleta-pika { display: block; }
+  .zv-paleta-lastna svg.i { display: none; }
   .zv-orodja, .zv-slog { gap: 2px; }
   .zv-orodja { padding-inline: 4px; }
   .zv-skupina + .zv-skupina { padding-inline-start: 3px; }

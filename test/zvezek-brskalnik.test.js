@@ -1742,9 +1742,26 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
       // drsnik debeline: 6 točk
       await p.locator(".zv-paleta-okence [name=sirina]").evaluate((r) => ((r.value = "6"), r.dispatchEvent(new Event("input", { bubbles: true }))));
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/33-paleta.png` });
+      // iPad pokonci z dotikom in barvo iz palete (četrta pika): vrstica orodij gre v zaslon brez drsenja vstran
+      for (const w of [800, 820, 834, 899, 900, 1024]) {
+        await p.setViewportSize({ width: w, height: 1180 });
+        const o = await p.evaluate(() => {
+          const el = document.querySelector(".zv-orodja");
+          return [el.scrollWidth, el.clientWidth, Math.round(Math.max(...[...el.querySelectorAll(".zv-gumb")].filter((g) => g.offsetParent).map((g) => g.getBoundingClientRect().right)))];
+        });
+        assert.ok(o[0] <= o[1] + 1 && o[2] <= w, `${w} px: orodja ${o[0]} > ${o[1]} ali gumb do ${o[2]}`);
+      }
+      await p.setViewportSize({ width: 820, height: 1180 });
       await p.locator(".zv-paleta-okence button[type=submit]").click();
+      // pri 820 px (iPad pokonci) izbrano barvo iz palete pokaže gumb Paleta, širše je četrta pika ob osnovnih treh
+      assert.equal(await p.locator("[data-barva-tekoca]").isVisible(), false);
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), true);
+      assert.equal(await p.locator("[data-paleta]").getAttribute("aria-description"), SL["zv.palette.currentIs"].replace("{ime}", SL["zv.ink.oranzna"]));
+      await p.setViewportSize({ width: 1024, height: 1180 });
       assert.equal(await p.locator("[data-barva-tekoca]").isVisible(), true);
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), false);
       assert.equal(await p.locator("[data-barva-tekoca]").getAttribute("aria-label"), SL["zv.palette.currentIs"].replace("{ime}", SL["zv.ink.oranzna"]));
+      await p.setViewportSize({ width: 820, height: 1180 });
       await poteza(p, crta([100, 200], [400, 230], 20, 4), { tip: "pen", id: 21 });
       let s = await zadnja();
       assert.deepEqual([s.b, s.w, s.d], ["oranzna", 6, 1]);
@@ -1808,7 +1825,7 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
       await p.locator("#me-zvezek").click();
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
-      assert.equal(await p.locator("[data-barva-tekoca]").isVisible(), true);
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), true);
       assert.equal(await p.locator('[data-barva="modra"]').getAttribute("aria-pressed"), "false");
       assert.deepEqual(napake, []);
     } finally {

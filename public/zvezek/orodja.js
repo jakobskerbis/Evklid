@@ -79,7 +79,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         <div class="zv-skupina zv-debeline" role="group">
           ${gumb('data-debelina="0"', '<span class="zv-crta zv-crta-0"></span>', t("zv.thin"))}
           ${gumb('data-debelina="1"', '<span class="zv-crta zv-crta-1"></span>', t("zv.thick"))}
-          ${okence ? gumb("data-paleta", icon("palette"), t("zv.palette")) : ""}
+          ${okence ? gumb("data-paleta", `${icon("palette")}<span class="zv-pika zv-paleta-pika" aria-hidden="true"></span>`, t("zv.palette")) : ""}
         </div>
         <div class="zv-skupina zv-radirka-moznosti" role="group" aria-label="${esc(t("zv.eraser.opts"))}" hidden>
           ${gumb("data-radirka-del", DEL_IKONA, t("zv.eraser.part"))}<span class="zv-locilo" aria-hidden="true"></span>
@@ -111,6 +111,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (pal) {
       pal.hidden = !SIRINE[st.orodje];
       pal.classList.toggle("zv-vklopljen", !!sir() || (st.orodje === "pero" && !osnovna()));
+      // iPad pokonci (800–899 px): četrta pika je skrita, izbrano barvo pokaže gumb Paleta (vrstica ostane v zaslonu)
+      pal.classList.toggle("zv-paleta-lastna", !osnovna());
+      pal.style.setProperty("--zv-tekoca", barvaHex(st.barva));
+      if (osnovna()) pal.removeAttribute("aria-description");
+      else pal.setAttribute("aria-description", tek?.getAttribute("aria-label") || "");
     }
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
