@@ -342,5 +342,13 @@
   "zv.zoomWin.next": "Rahmen weiter",
   "zv.zoomWin.line": "Neue Zeile",
   "zv.zoomWin.close": "Zoomfenster schließen",
-  "zv.zoomWin.pageEnd": "Die Seite ist voll. Füge eine neue Seite hinzu oder tippe dorthin, wo der Rahmen hin soll."
+  "zv.zoomWin.pageEnd": "Die Seite ist voll. Füge eine neue Seite hinzu oder tippe dorthin, wo der Rahmen hin soll.",
+  "zv.lesson": "Lektion neben dem Heft",
+  "zv.lesson.search": "Lektion suchen",
+  "zv.lesson.close": "Lektion schließen",
+  "zv.lesson.loading": "Lektion wird geladen …",
+  "zv.lesson.fail": "Die Lektion konnte nicht geladen werden. Versuche es erneut.",
+  "zv.lesson.none": "Diese Lektion hat noch keinen Text.",
+  "zv.lesson.pick": "Suche oben die Lektion, die du neben dem Heft lesen möchtest.",
+  "zv.lesson.noResults": "Keine Treffer."
 }

@@ -28,6 +28,7 @@ import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
 import { ustvariPovecavo } from "./povecava.js";
+import { ustvariLekcijo } from "./lekcija.js";
 import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, htmlVaje, htmlResitveVaje, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge, poravnajVrstice } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
@@ -323,6 +324,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
       ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button>`}<span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>
+      <button type="button" class="zv-gumb" data-zv-lekcija aria-pressed="false" aria-label="${esc(t("zv.lesson"))}" title="${esc(t("zv.lesson"))}">${icon("graduation-cap")}</button>
       <button type="button" class="zv-gumb" data-zv-kazalo aria-haspopup="dialog" aria-label="${esc(t("zv.toc"))}" title="${esc(t("zv.toc"))}">${icon("book-open")}</button>
       <button type="button" class="zv-gumb" data-zv-tisk aria-haspopup="dialog" aria-label="${esc(t("zv.print"))}" title="${esc(t("zv.print"))}">${icon("download")}</button>
       <span class="zv-zgodovina"></span>
@@ -372,6 +374,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   };
   uporabiEpapir(zacetniEpapir());
   let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
+  let lekcija = null; // lekcija ob zvezku (funkcija 18), preklopiLekcijo
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
     t,
     icon,
@@ -380,6 +383,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     okence,
     // okno za povečavo (funkcija 17): ob vklopu se pero izbere samo (okno piše s peresom)
     povecava: { je: () => !!povecava, nastavi: (da) => preklopiPovecavo(da) },
+    // lekcija ob zvezku (funkcija 18): na ozkem telefonu med pripomočki (glava ostane v širini zaslona)
+    lekcija: { je: () => !!lekcija, nastavi: (da) => preklopiLekcijo(da) },
     // kapalka (funkcija 7): naslednji dotik strani vzame barvo poteze; obvestilo pove, kaj narediti
     // izberi = null: prekliči (drugo orodje, Esc, po 10 s)
     obKapalka: (izberi) => {
@@ -1465,6 +1470,23 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   // Okno za povečavo (funkcija 17): spodaj na platnu; zapis gre v okvir na strani (povecava.js).
+  // Lekcija ob zvezku (funkcija 18): levo (na telefonu zgoraj) Evklidova lekcija, desno zvezek (lekcija.js).
+  // viden gumb lekcije: v glavi ali (ozek telefon) gumb pripomočkov, ker je gumb v okencu skrit
+  const gumbLekcije = () => [koren.querySelector("[data-zv-lekcija]"), koren.querySelector("[data-prip]")].find((g) => g?.offsetParent);
+  function preklopiLekcijo(da) {
+    const ovoj = koren.querySelector(".zv-platno-ovoj");
+    if (da && !lekcija) {
+      lekcija = ustvariLekcijo(ovoj, { rich: bogato, esc, t, icon, zacetna: D.odprtaLekcija?.() || null, obZapri: () => (preklopiLekcijo(false), gumbLekcije()?.focus({ preventScroll: true })) });
+      katex.then(() => lekcija?.osvezi());
+    } else if (!da && lekcija) {
+      lekcija.unici();
+      lekcija = null;
+    }
+    ovoj.classList.toggle("zv-z-lekcijo", !!lekcija);
+    koren.querySelector("[data-zv-lekcija]")?.setAttribute("aria-pressed", String(!!lekcija));
+    orodja?.osvezi();
+    return !!lekcija;
+  }
   // zapri (gumb v oknu ali stran okvirja izbrisana): fokus z izginulega gumba nazaj na gumb okna (ali pripomočkov)
   function zapriPovecavo() {
     const vOknu = !document.activeElement || document.activeElement === document.body || povecava?.el.contains(document.activeElement);
@@ -1904,6 +1926,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       }
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
       if (b.hasAttribute("data-zv-kazalo")) return await odpriKazalo();
+      if (b.hasAttribute("data-zv-lekcija")) return preklopiLekcijo(!lekcija);
       if (b.hasAttribute("data-zv-tisk")) return await izvozi();
       if (b.hasAttribute("data-zv-posnetek")) return await odpriPosnetek();
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
@@ -2011,6 +2034,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       }
     },
     async zapri() {
+      lekcija?.unici();
+      lekcija = null;
       povecava?.unici();
       povecava = null;
       plosca?.zapri();
