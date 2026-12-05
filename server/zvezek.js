@@ -17,6 +17,8 @@
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
 //   POST   /api/students/:id/zvezek/prepis { zid, sid, razlicica, image }   → { besedilo, razlicica } ali { besedilo: null, code }
+//   POST   /api/students/:id/zvezek/vprasanje { image }                    → { prepis } ali { prepis: null, code } (Haiku; dnevnik,
+//                                                                        samo z EVKLID_ZVEZEK_DNEVNIK=1, server/zvezek-dnevnik.js)
 //   GET    /api/students/:id/zvezek/:zid/prepisi                            → { prepisi: [{ sid, razlicica, besedilo }] }
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
@@ -41,7 +43,8 @@
 import express from "express";
 import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
+import { namigZvezka, skicaZvezka, prepisStraniZvezka, vprasanjeZvezka, OCR_MODEL } from "./claude.js";
+import { dnevnikOn } from "./zvezek-dnevnik.js";
 import { imageCallReserveUsd } from "./meje-ai.js";
 
 export const PREDLOGE = ["karo", "crte", "prazno"];
@@ -221,7 +224,7 @@ const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "st
 const NAMIG_MAX = 6;
 // Prepis rokopisa za iskanje (ideja 15): odjemalec ga zahteva sam za spremenjene strani, največ PREPIS_MAX v minuti.
 const PREPIS_MAX = 12;
-export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka }) {
+export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka, vprasanjeFn = vprasanjeZvezka }) {
   const db = store.db;
   db.exec(`
     -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
@@ -455,6 +458,21 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
       },
     });
   });
+  // Dnevnik (j, 5. 12. 2026, server/zvezek-dnevnik.js): slika z roko napisanega vprašanja → prepis, ki ga učenec potrdi
+  // in pošlje inštruktorju. Brez stikala pot ne obstaja (404 kot neznana pot). Šteje v isto mejo kot namig.
+  r.post("/vprasanje", (req, res, next) =>
+    !dnevnikOn()
+      ? next()
+      : klicAi(req, res, {
+          kind: "zvezek-vprasanje",
+          prazno: { prepis: null },
+          napakaAi: "Evklid trenutno ne more prebrati zapisa.",
+          izvedi: async (slika) => {
+            const out = await vprasanjeFn(slika);
+            return { ...out, odgovor: out.text ? { prepis: out.text } : null };
+          },
+        }),
+  );
   r.get("/:zid/prepisi", (req, res) => {
     const o = svoj(req, res);
     if (!o) return;
