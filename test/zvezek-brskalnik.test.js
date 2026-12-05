@@ -952,3 +952,123 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
     }
   });
 });
+
+test("posnetek pisanja (ideja 20): stran se predvaja potezo za potezo, ustavi, znova, hitrost; tudi samo za branje", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Posnetek" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    // črnilo na platnu posnetka (modri piksli), po želji le v pasu strani y0–y1
+    const crnilo = (y0 = 0, y1 = 1120) =>
+      p.evaluate(
+        ([y0, y1]) => {
+          const cv = document.querySelector(".zv-posnetek-platno");
+          const k = cv.height / 1120;
+          const d = cv.getContext("2d").getImageData(0, Math.floor(y0 * k), cv.width, Math.ceil((y1 - y0) * k)).data;
+          let n = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 100 && d[i] < 80 && d[i + 1] < 100) n++;
+          return n;
+        },
+        [y0, y1],
+      );
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await p.locator("[data-zv-posnetek]").click();
+      await p.locator("#toast", { hasText: "še ni pisanja" }).waitFor();
+      for (let k = 0; k < 4; k++) await poteza(p, crta([100, 150 + 120 * k], [600, 200 + 120 * k], 60, 6), { tip: "pen", id: 20 + k });
+      // označevalnik čez prvo črto (pozneje): na strani je pod črnilom, v posnetku tudi
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      await poteza(p, crta([100, 150], [600, 200], 30), { tip: "pen", id: 30 });
+      await p.locator('[data-orodje="pero"]').click();
+      await streznik(p, a.sid, z.id);
+      await p.locator("[data-zv-posnetek]").click();
+      await p.locator(".zv-okence-posnetek canvas").waitFor();
+      assert.equal(await p.locator('[data-pn-hitrost][aria-pressed="true"]').textContent(), "1×");
+      // zmanjšano gibanje (ta preizkus): posnetek se ne začne sam
+      await p.waitForTimeout(150);
+      assert.equal(await p.locator("[data-pn-igraj]").getAttribute("aria-label"), "Predvajaj");
+      assert.equal(await crnilo(), 0, "prazna stran pred predvajanjem");
+      await p.locator("[data-pn-igraj]").click();
+      await p.waitForFunction(() => document.querySelector("[data-pn-igraj]")?.classList.contains("zv-pn-igra"));
+      await p.waitForTimeout(500);
+      await p.locator("[data-pn-igraj]").click(); // ustavi
+      const delno = await crnilo();
+      await p.waitForTimeout(400);
+      assert.equal(await crnilo(), delno, "ustavljeno se ne riše naprej");
+      assert.ok(delno > 0, "nekaj je že narisano");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/25-posnetek.png` });
+      await p.locator('[data-pn-hitrost="16"]').click();
+      await p.locator("[data-pn-igraj]").click();
+      await p.waitForFunction(() => document.querySelector(".zv-okence-posnetek")?.dataset.konec === "1", null, { timeout: 15000 });
+      const vse = await crnilo();
+      assert.ok(vse > delno * 1.5, `${vse} > ${delno}`);
+      assert.ok((await crnilo(130, 220)) > 50, "črnilo prve črte je nad označevalnikom (kot na strani)");
+      assert.equal(await p.locator("[data-pn-igraj]").getAttribute("aria-label"), "Znova");
+      await p.locator('[data-pn-hitrost="1"]').click();
+      await p.locator("[data-pn-znova]").click();
+      await p.locator("[data-pn-igraj]").click(); // ustavi takoj
+      assert.ok((await crnilo()) < vse, "znova od začetka");
+      await p.locator("[data-pn-konec]").click();
+      assert.equal(await crnilo(), vse, "do konca: cela stran");
+      assert.equal(await p.locator("[data-pn-igraj]").getAttribute("aria-label"), "Znova");
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-okence-posnetek").waitFor({ state: "detached" });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+    // računalnik z miško (samo branje, brez zmanjšanega gibanja): posnetek se začne sam
+    const pc = await odpri(base, a, { viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
+    try {
+      await naJaz(pc.p);
+      await pc.p.locator("#me-zvezek").click();
+      await pc.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await pc.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await pc.p.locator("[data-zv-posnetek]").click();
+      await pc.p.waitForFunction(() => document.querySelector(".zv-okence-posnetek")?.dataset.konec === "1", null, { timeout: 30000 });
+      assert.deepEqual(pc.napake, []);
+    } finally {
+      await pc.ctx.close();
+    }
+    // telefon pokonci in ležeče, nizek računalniški zaslon: okence brez drsenja, gumbi in Zapri vidni
+    for (const viewport of [{ width: 740, height: 360 }, { width: 360, height: 640 }, { width: 1280, height: 700 }]) {
+      const m = viewport.width < 1000 ? { isMobile: true, hasTouch: true } : {};
+      const x = await odpri(base, a, { viewport, ...m });
+      try {
+        await naJaz(x.p);
+        await x.p.locator("#me-zvezek").click();
+        await x.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await x.p.locator(".zv-urejevalnik .zv-oder").waitFor();
+        await x.p.locator("[data-zv-posnetek]").click();
+        await x.p.locator(".zv-okence-posnetek canvas").waitFor();
+        const preveri = async (vp) => {
+          const r = await x.p.evaluate(() => {
+            const d = document.querySelector(".zv-okence-posnetek");
+            const dno = (s) => d.querySelector(s).getBoundingClientRect().bottom;
+            const cv = d.querySelector("canvas").getBoundingClientRect();
+            return { drsi: d.scrollHeight - d.clientHeight, igraj: dno("[data-pn-igraj]"), hitrost: dno('[data-pn-hitrost="16"]'), zapri: dno(".zv-okence-gumbi .primary"), razmerje: cv.height / cv.width, sirina: cv.width };
+          });
+          const ime = `${vp.width}×${vp.height}`;
+          assert.ok(r.drsi <= 1, `${ime}: okence ne drsi (${r.drsi})`);
+          for (const k of ["igraj", "hitrost", "zapri"]) assert.ok(r[k] <= vp.height, `${ime}: ${k} viden (${r[k]})`);
+          assert.ok(Math.abs(r.razmerje - 1.4) < 0.02, `${ime}: razmerje strani ${r.razmerje}`);
+          assert.ok(r.sirina >= 120, `${ime}: platno ${r.sirina}`);
+        };
+        await preveri(viewport);
+        if (process.env.ZVEZEK_POSNETKI && viewport.height === 360) await x.p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/25-posnetek-lezece.png` });
+        // obrat zaslona med odprtim posnetkom: platno se prilagodi
+        if (viewport.width === 360) {
+          await x.p.setViewportSize({ width: 640, height: 360 });
+          await x.p.waitForTimeout(100);
+          await preveri({ width: 640, height: 360 });
+        }
+        assert.deepEqual(x.napake, []);
+      } finally {
+        await x.ctx.close();
+      }
+    }
+  });
+});

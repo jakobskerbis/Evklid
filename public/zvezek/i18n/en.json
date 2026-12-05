@@ -184,5 +184,14 @@
   "zv.card.set": "Notebook: {name}",
   "zv.card.front": "Is this step correct?\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Find the mistake and do the step again.",
-  "zv.card.added": "The wrong step is now in your review cards."
+  "zv.card.added": "The wrong step is now in your review cards.",
+  "zv.replay": "Writing replay",
+  "zv.replay.title": "Writing replay · page {i}",
+  "zv.replay.canvas": "Replay of the writing on page {i}",
+  "zv.replay.play": "Play",
+  "zv.replay.pause": "Pause",
+  "zv.replay.again": "Again",
+  "zv.replay.end": "To the end",
+  "zv.replay.speed": "Speed",
+  "zv.replay.empty": "There is no writing on this page yet."
 }
