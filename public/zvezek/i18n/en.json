@@ -99,6 +99,8 @@
   "zv.step.noRoom": "Some lines have no room for a mark.",
   "zv.slider": "Value of {ime}",
   "zv.hint.btn": "Hint",
+  "zv.ask.btn": "Ask the tutor",
+  "zv.ask.text": "Can you help me with this from my notebook?",
   "zv.hint.wait": "Evklid is preparing a hint …",
   "zv.hint.none": "I can't give a hint. Circle the task and your working, or write larger.",
   "zv.hint.off": "Hints are not available right now.",

@@ -99,6 +99,8 @@
   "zv.step.noRoom": "Neben einigen Zeilen ist kein Platz für eine Bewertung.",
   "zv.slider": "Wert von {ime}",
   "zv.hint.btn": "Tipp",
+  "zv.ask.btn": "Tutor fragen",
+  "zv.ask.text": "Kannst du mir bei diesem Teil aus meinem Heft helfen?",
   "zv.hint.wait": "Evklid bereitet einen Tipp vor …",
   "zv.hint.none": "Ich kann keinen Tipp geben. Kreise die Aufgabe und deinen Rechenweg ein oder schreibe größer.",
   "zv.hint.off": "Tipps sind gerade nicht verfügbar.",

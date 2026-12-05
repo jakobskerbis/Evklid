@@ -209,10 +209,21 @@ const closeCalcOverlay = (o) => calcMod.now()?.closeCalcOverlay(o);
 // drugim ni vstopa pod Jaz in modul se nikoli ne naloži. Pogled je čez cel zaslon (brez spodnje vrstice).
 const zvezekOn = () => accountStatus()?.zvezek === true;
 const zvezekMod = lenModul("./zvezek/zvezek.js");
+// »Vprašaj inštruktorja« iz Zvezka (funkcija 10): klepet z vpisanim začetkom vprašanja in izrezom zapisa kot sliko;
+// pošlje ga učenec sam. »Nazaj na: <zvezek>« odpre Zvezek, vrni() pa pove, na katero stran (zvezek.js vrniNa).
+// Inštruktor v premičnem oknu bi ostal pod Zvezkom čez cel zaslon: gre v glavni del. Izrez zamenja prej priloženo
+// sliko (učenec je izrecno vprašal o tem zapisu).
+function zvezekVprasaj({ text, image, oznaka, vrni }) {
+  if (isFloating("chat")) closeWindow("chat", { keep: true });
+  askTutorFrom(text, { view: "zvezek", oznaka, open: vrni });
+  scaledImage(image)
+    .catch(() => ({ media_type: "image/png", data: image.split(",")[1], url: image }))
+    .then((img) => showImage(img));
+}
 const showZvezek = () => {
   if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
   return zvezekMod.load().then(
-    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml }),
+    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj }),
     () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
   );
 };
