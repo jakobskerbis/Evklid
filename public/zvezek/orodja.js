@@ -112,9 +112,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       pal.hidden = !SIRINE[st.orodje];
       pal.classList.toggle("zv-vklopljen", !!sir() || (st.orodje === "pero" && !osnovna()));
       // iPad pokonci (800–899 px): četrta pika je skrita, izbrano barvo pokaže gumb Paleta (vrstica ostane v zaslonu)
-      pal.classList.toggle("zv-paleta-lastna", !osnovna());
+      // samo za pero: označevalnik riše v svoji barvi
+      const lastnaPeresa = st.orodje === "pero" && !osnovna();
+      pal.classList.toggle("zv-paleta-lastna", lastnaPeresa);
       pal.style.setProperty("--zv-tekoca", barvaHex(st.barva));
-      if (osnovna()) pal.removeAttribute("aria-description");
+      if (!lastnaPeresa) pal.removeAttribute("aria-description");
       else pal.setAttribute("aria-description", tek?.getAttribute("aria-label") || "");
     }
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));

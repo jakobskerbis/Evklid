@@ -1762,6 +1762,11 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
       assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), false);
       assert.equal(await p.locator("[data-barva-tekoca]").getAttribute("aria-label"), SL["zv.palette.currentIs"].replace("{ime}", SL["zv.ink.oranzna"]));
       await p.setViewportSize({ width: 820, height: 1180 });
+      // označevalnik riše v svoji barvi: gumb Paleta ne kaže barve peresa
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      assert.equal(await p.locator("[data-paleta] .zv-paleta-pika").isVisible(), false);
+      assert.equal(await p.locator("[data-paleta]").getAttribute("aria-description"), null);
+      await p.locator('[data-orodje="pero"]').click();
       await poteza(p, crta([100, 200], [400, 230], 20, 4), { tip: "pen", id: 21 });
       let s = await zadnja();
       assert.deepEqual([s.b, s.w, s.d], ["oranzna", 6, 1]);
