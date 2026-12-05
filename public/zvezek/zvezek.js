@@ -118,7 +118,7 @@ export async function leaveZvezek() {
 }
 
 function ctx() {
-  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)) };
+  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika };
 }
 async function knjiznica() {
   const u = urejevalnik;
@@ -253,6 +253,7 @@ async function odpriZvezek(zid) {
   let stanjeZdaj = { s: "saved", koda: null };
   const slicice = koren.querySelector(".zv-slicice");
   let pogon = null;
+  let brisemStran = false;
   let skritiZapisi = false; // »Skrij Evklidove zapise« (izvoz v PDF jih takrat ne natisne)
   // Način E-papir (j 3. 12. 2026, kartica »Da, kot na sliki«): črno-belo, brez senc in animacij (zvezek.css
   // body.zv-epapir, stran.js nastaviEpapir). Izbira je na tej napravi; brez nje je vklopljen, ko brskalnik javi zaslon
@@ -1405,8 +1406,11 @@ async function odpriZvezek(zid) {
       if (b.hasAttribute("data-zv-stanje")) {
         const { s: st, koda } = stanjeZdaj;
         if (st !== "error" && st !== "offline") return;
-        const zakaj = st === "offline" ? t("zv.why.offline") : koda === "taken" ? t("zv.why.taken") : [koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "", t("zv.why.error")].filter(Boolean).join(" ");
-        if (await okence(`<h2>${esc(t(st === "offline" ? "zv.offline" : "zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.retry"), preklici: t("zv.close") })) shramba.poskusiZnova();
+        // v košu (druga naprava): ponovni poskus ne pomaga, pove le, kako zvezek ali stran vrniti
+        const vKosu = koda === "zvezek_v_kosu" || koda === "zvezek_stran_v_kosu";
+        const zakaj = st === "offline" ? t("zv.why.offline") : koda === "taken" ? t("zv.why.taken") : vKosu ? t(`zv.err.${koda}`) : [koda && SL[`zv.err.${koda}`] ? t(`zv.err.${koda}`) : "", t("zv.why.error")].filter(Boolean).join(" ");
+        if (vKosu) await okence(`<h2>${esc(t("zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.close"), brezPreklica: true });
+        else if (await okence(`<h2>${esc(t(st === "offline" ? "zv.offline" : "zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.retry"), preklici: t("zv.close") })) shramba.poskusiZnova();
         return;
       }
       if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
@@ -1421,13 +1425,23 @@ async function odpriZvezek(zid) {
         return pogon.pojdiNaStran(pogon.tekoca + 1);
       }
       if (b.hasAttribute("data-zv-brisi-stran")) {
+        if (brisemStran) return; // drugi dotik med brisanjem
         const i = pogon.tekoca;
         if (strani.length <= 1) return D.toast(t("zv.err.zvezek_zadnja"));
         if (!(await okence(`<p>${esc(t("zv.deletePageAsk", { i: i + 1 }))}</p>`, { t, esc, potrdi: t("zv.delete"), nevarno: true }))) return;
-        await shramba.izbrisiStran(zid, strani[i].id);
-        pogon.odstraniStran(i);
+        const id = strani[i].id;
+        brisemStran = true;
+        try {
+          await shramba.izbrisiStran(zid, id);
+        } finally {
+          brisemStran = false;
+        }
+        // med čakanjem je lahko učenec dodal stran: odstrani tisto z istim id
+        const j = strani.findIndex((x) => x.id === id);
+        if (j >= 0) pogon.odstraniStran(j);
         izrisiSlicice();
         steviloPotez();
+        D.toast(t("zv.trash.movedPage"));
       }
     } catch (err) {
       c.napaka(err);

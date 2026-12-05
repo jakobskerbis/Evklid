@@ -23,9 +23,10 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-knjiznica { width: min(760px, 100%); margin: 0 auto; padding: 12px 16px 32px; overflow-y: auto; flex: 1; }
 .zv-knj-glava { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 12px; }
 .zv-knj-glava h1 { margin: 0; }
-.zv-nov { margin-bottom: 16px; }
+.zv-knj-gumbi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
 .zv-opomba { display: flex; gap: 8px; align-items: center; color: var(--muted); margin: 0 0 12px; }
 .zv-seznam { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.zv-seznam > li { min-width: 0; }
 .zv-prazno { padding: 24px 4px; }
 .zv-zvezek { display: flex; align-items: center; gap: 4px; padding: 6px; }
 .zv-odpri { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-start; gap: 14px; background: none; border: 0; padding: 6px; text-align: start; border-radius: var(--radius-sm); min-height: 64px; }
@@ -34,6 +35,19 @@ body.zvezek-odprt { overflow: hidden; }
 .zv-opis b { overflow-wrap: anywhere; }
 .zv-opis small { font-weight: 400; }
 .zv-dejanja { display: flex; gap: 2px; }
+/* koš (funkcija 4) */
+.zv-kos-gumb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.zv-kos .back { min-height: 44px; }
+.zv-gumb.zv-vrni { width: auto; padding: 0 10px; gap: 6px; font-weight: 600; }
+.zv-kos .zv-prazno .ghost { min-height: 44px; }
+/* ozek telefon (dolgi prevodi »Vrni«): gumba pod besedilom, nikoli vodoravnega drsenja */
+@media (max-width: 479px) {
+  .zv-kos .zv-zvezek { flex-wrap: wrap; }
+  .zv-kos .zv-dejanja { margin-inline-start: auto; }
+}
+.zv-kos-prazni { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.zv-kos-vrstica:hover { background: none; }
+.zv-kos-slicica { flex: none; width: 44px; height: 62px; border: 1px solid var(--border); border-radius: 3px; background: var(--zv-papir); }
 .zv-ovitek {
   flex: none; width: 44px; height: 58px; border-radius: 4px 8px 8px 4px; border: 1px solid var(--border); background-color: var(--zv-papir);
   box-shadow: inset 4px 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
