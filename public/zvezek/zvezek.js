@@ -129,7 +129,7 @@ export async function leaveZvezek() {
 }
 
 function ctx() {
-  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika };
+  return { box: D.box(), t, esc, icon, shramba, samoBranje: !lahkoPise(), nazaj: () => D.back(), odpri: odpriZvezek, napaka: (e) => D.toast(napakaBesedilo(e)), toast: (m) => D.toast(m), stranIz: stranIzStreznika, kartice: D.kartice, ponovi: (sklop) => D.ponoviKartice?.(sklop, t("zv.review.back")) };
 }
 async function knjiznica() {
   const u = urejevalnik;

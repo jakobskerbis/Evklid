@@ -575,6 +575,51 @@ test("Zvezek: Vprašaj inštruktorja (funkcija 10): izrez gre v klepet kot slika
   });
 });
 
+test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const kartica = (topic, front) => a.c(`/api/students/${a.sid}/flashcards`, { method: "POST", body: { source: "zvezek", topic, front, back: "Poišči napako." } });
+    assert.equal((await kartica("Zvezek: Algebra", "Je ta korak pravilen? 2x = 6 ⇒ x = 4")).status, 201);
+    assert.equal((await kartica("Zvezek: Algebra", "Je ta korak pravilen? x² = 9 ⇒ x = 3")).status, 201);
+    assert.equal((await kartica("Zvezek: Geometrija", "Je ta korak pravilen? α + β = 90°")).status, 201);
+    // lastna kartica ni iz zvezka: ne šteje
+    assert.equal((await a.c(`/api/students/${a.sid}/flashcards`, { method: "POST", body: { front: "Lastna", back: "x" } })).status, 201);
+    await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Algebra" } });
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 } });
+    try {
+      await vZvezek(p);
+      const ponovi = p.locator(".zv-ponovi:not([hidden])");
+      await ponovi.waitFor({ timeout: 20000 });
+      assert.match(await ponovi.innerText(), /Na vrsti danes: 3\./);
+      const sklopi = ponovi.locator(".zv-ponovi-sklop");
+      assert.deepEqual(await sklopi.allInnerTexts(), ["Algebra\n2", "Geometrija\n1"].map((x) => x), "ime zvezka brez »Zvezek:«, največ kartic najprej");
+      assert.equal(await sklopi.first().getAttribute("aria-label"), "Algebra, na vrsti: 2");
+      await posnetek(p, "12-ponovi");
+      // dotik sklopa odpre Kartice in takoj začne ponavljati le ta sklop
+      await sklopi.first().click();
+      await p.waitForSelector("#view-cards:not([hidden]) .fc-front", { timeout: 20000 });
+      assert.match(await p.locator(".fc-count").innerText(), /^1 \/ 2$/);
+      assert.match(await p.locator(".fc-front").innerText(), /Je ta korak pravilen\?/);
+      await posnetek(p, "13-ponovi-kartica");
+      // »Končaj« vrne v zvezek (ne v pregled Kartic), knjižnica pa še vedno kaže oba sklopa (ocena ni bila dana)
+      assert.equal((await p.locator(".fc-exit").innerText()).trim(), "Končaj");
+      await p.locator(".fc-exit").click();
+      await p.locator(".zv-ponovi:not([hidden])").waitFor({ timeout: 20000 });
+      // dokončan sklop: gumb na koncu vaje pravi »Nazaj v zvezek«
+      await p.locator(".zv-ponovi-sklop").last().click();
+      await p.waitForSelector("#view-cards:not([hidden]) .fc-flip", { timeout: 20000 });
+      await p.locator(".fc-flip").click();
+      await p.locator('.fc-grade:not([inert]) [data-act="know"]').click();
+      await p.locator(".fc-done [data-back]", { hasText: "Nazaj v zvezek" }).click();
+      await p.locator(".zv-ponovi-sklop", { hasText: "Algebra" }).waitFor({ timeout: 20000 });
+      assert.equal(await p.locator(".zv-ponovi-sklop", { hasText: "Geometrija" }).count(), 0, "ponovljena kartica ni več na vrsti");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Preveri mojo skico (funkcija se prebere, lastnosti izračuna kalkulator, ocena v rob)", opts, async () => {
   const ocena = { ocena: "narobe", text: "Teme je pri (0, −4), na skici je nad osjo x." };
   await withServer(
