@@ -105,7 +105,7 @@ body.zvezek-odprt { overflow: hidden; }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-/* do 699 px: z gumbom »Samo pisalo« (ideja 18) vrstica pri 640–690 px ne gre več v zaslon */
+/* do 699 px: z gumbom »Nastavitve zvezka« (ideja 18) vrstica pri 640–690 px ne gre več v zaslon */
 @media (max-width: 699px) {
   .zv-gumb.zv-slog-gumb { display: inline-flex; }
   .zv-slog {

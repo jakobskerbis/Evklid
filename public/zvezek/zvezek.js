@@ -262,7 +262,7 @@ async function odpriZvezek(zid) {
       `<label class="zv-izbira"><input type="radio" name="pisanje" value="${v}"${v === nacin ? " checked" : ""}><span>${esc(t(kljuc))}</span></label>`;
     const zdaj = t(pogon.samoPisalo ? "zv.write.nowPen" : "zv.write.nowFinger");
     const r = await okence(
-      `<h2>${esc(t("zv.settings"))}</h2><fieldset class="zv-izbire"><legend>${esc(t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" data-zv-pisanje-zdaj>${esc(zdaj)}</p>`,
+      `<h2>${esc(t("zv.settings"))}</h2><fieldset class="zv-izbire" aria-describedby="zv-pisanje-zdaj"><legend>${esc(t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" id="zv-pisanje-zdaj" data-zv-pisanje-zdaj>${esc(zdaj)}</p>`,
       { t, esc, potrdi: t("zv.save") },
     );
     if (!r || r.pisanje === nacin || !koren.isConnected) return;

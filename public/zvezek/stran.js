@@ -38,7 +38,7 @@ const nacinPisala = () => {
     return "";
   }
 };
-export const zacetnoSamoPisalo = () => (nacinPisala() === "samo" ? true : nacinPisala() === "prst" ? false : pisaloZnano());
+const zacetnoSamoPisalo = () => (nacinPisala() === "samo" ? true : nacinPisala() === "prst" ? false : pisaloZnano());
 const zabeleziPisalo = () => {
   try {
     localStorage.setItem(PEN_KEY, String(Date.now()));
@@ -185,7 +185,7 @@ function svgKotomera() {
   </svg><span class="zv-k-kot" hidden></span>`;
 }
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obSamoPisalo = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -823,10 +823,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (tip === "pen") {
       lastPen = zdaj;
       if (!samoBranje && ((!penOnly && nacin !== "prst") || zdaj - penZapisan > 60000)) {
-        if (nacin !== "prst" && !penOnly) {
-          penOnly = true;
-          obSamoPisalo(true); // samodejno vklopljeno (nastavitve to pokažejo)
-        }
+        if (nacin !== "prst") penOnly = true; // samodejno vklopljeno (nastavitve zvezka to pokažejo)
         penZapisan = zdaj;
         zabeleziPisalo();
       }

@@ -160,7 +160,6 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       if (p) p.disabled = !lahkoP;
     },
     unici: () => document.removeEventListener("pointerdown", zunaj, true),
-    osvezi,
     // Dvojni dotik s prstom: pero ↔ radirka.
     preklopiRadirko() {
       st.orodje = st.orodje === "radirka" ? "pero" : "radirka";

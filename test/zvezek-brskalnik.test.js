@@ -879,6 +879,7 @@ test("samo pisalo (ideja 18): v nastavitvah zvezka; prst ne piše ampak premika 
       await p.locator("[data-nastavitve]").click();
       await p.locator('dialog.zv-okence input[name=pisanje][value="prst"]').check();
       await p.locator("dialog.zv-okence [data-zv-preklici]").click();
+      await p.locator("dialog.zv-okence").waitFor({ state: "detached" });
       assert.equal((await pisanje.preberi(p))[0], "");
       assert.deepEqual(napake, []);
     } finally {
@@ -898,6 +899,10 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await p.locator(`[data-zv-odpri="${z.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
       assert.equal((await pisanje.preberi(p))[1], SL["zv.write.nowFinger"]);
+      // »Samodejno« izbrano še pred pisalom: prst piše
+      await pisanje.izberi(p, "prst");
+      await pisanje.izberi(p, "");
+      await p.locator("#toast", { hasText: SL["zv.write.autoFinger"] }).waitFor();
       await poteza(p, crta([120, 300], [400, 360], 20, 5), { tip: "pen", id: 5 });
       assert.deepEqual(await pisanje.preberi(p), ["", SL["zv.write.nowPen"]]);
       // dlan na strani pred pisalom: pisalo vseeno piše (ne gre v kretnjo dlani)
@@ -928,6 +933,8 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       assert.equal(vrstice.length, 3);
       assert.ok(vrstice.every((h) => h >= 44), `vrstice ${vrstice}`);
       await p.locator("dialog.zv-okence [data-zv-preklici]").click();
+      await p.locator("dialog.zv-okence").waitFor({ state: "detached" });
+      assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute("data-slog")), true, "fokus nazaj na »Slog«");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
