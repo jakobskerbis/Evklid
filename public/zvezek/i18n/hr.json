@@ -257,5 +257,10 @@
   "zv.result.izklop.plosca": "U ovoj bilježnici Evklid ne zapisuje rezultat.",
   "zv.result.hiddenLabel": "{vnos}: skriven rezultat, dodir ga pokazuje",
   "zv.result.hiddenShort": "skriven rezultat",
-  "zv.result.shown": "Rezultat je prikazan."
+  "zv.result.shown": "Rezultat je prikazan.",
+  "zv.fingers.undone": "Poništeno",
+  "zv.fingers.redone": "Ponovljeno",
+  "zv.fingers.noUndo": "Nema se što poništiti",
+  "zv.fingers.noRedo": "Nema se što ponoviti",
+  "zv.fingers.hint": "Savjet: dodir s dva prsta poništava, s tri prsta ponavlja."
 }

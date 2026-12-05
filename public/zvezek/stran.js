@@ -234,7 +234,7 @@ export const RADIRKA_PX = [5, 9, 18];
 let odlozisce = null;
 export const imaOdlozisce = () => !!odlozisce?.poteze.length;
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {}, obKretnjaZgodovine = () => {} }) {
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -477,6 +477,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   }
 
   // --- zgodovina (razveljavi / ponovi) ---
+  function razveljavi() {
+    const v = zgodovina.pop();
+    if (v) (naprej.push(v), uporabi(v, true));
+  }
+  function ponovi() {
+    const v = naprej.pop();
+    if (v) (zgodovina.push(v), uporabi(v, false));
+  }
   const zgodovina = [];
   const naprej = [];
   function zapisi(v) {
@@ -520,6 +528,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let penZapisan = -Infinity;
   let lastPen = -Infinity;
   const kazalci = new Map(); // id → { x, y, tip }
+  // Dotik z več prsti (funkcija 6 iz seznama 50): kratek dotik z dvema prstoma razveljavi, s tremi ponovi.
+  // { t0, max: največ prstov hkrati, premik: kak prst se je premaknil }; prekine ga pisalo ali miška.
+  let niz = null;
+  const NIZ_MS = 400, NIZ_PREMIK = 20, NIZ_RAZMIK = 12, NIZ_SKUPAJ = 150, NIZ_PO_PISALU = 600;
+  let penGor = -Infinity; // zadnji dvig pisala (dlan po dolgi potezi pride šele po njem)
+  const razmikPrstov = () => {
+    const [a, b] = [...kazalci.values()].filter((k) => k.tip === "touch");
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const dotiki = () => [...kazalci.values()].filter((k) => k.tip === "touch").length;
   let aktivna = null; // { id, tip, i, s, surove, radirka, t0, ravna, ob, drzi, drziTocka, zbrisane }
   let kretnja = null; // { ids, prej }
   let ravnilo = null; // { x, y, kot } v točkah sveta (ne strani)
@@ -728,6 +746,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (a.vlek) return koncajVlek(a, preklici);
     if (a.laso) return koncajLaso(a, preklici);
     if (a.radirka) {
+      // preklicana radirka (drugi prst takoj za prvim, dlan pred pisalom, pointercancel): zbrisano se vrne
+      if (preklici) {
+        if (a.prvotne) st.poteze.splice(0, st.poteze.length, ...a.prvotne);
+        if (a.prvotniP) st.predmeti.splice(0, st.predmeti.length, ...a.prvotniP);
+        return narisi();
+      }
       if (a.zbrisane.length || a.zbrisaniP.length) {
         // Prvotni indeksi (posnetek pred brisanjem), naraščajoče: vstavljanje po vrsti vrne prvotni vrstni red.
         const odstranjene = a.zbrisane.map((s) => [a.prvotne.indexOf(s), s]).sort((p, q) => p[0] - q[0]);
@@ -1062,21 +1086,32 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     if (tip === "touch" && !penOnly && !samoBranje && zdaj - lastPen < 1500) return; // dlan ob pisalu
     kazalci.set(e.pointerId, { x, y, tip, t: zdaj, x0: x, y0: y });
+    if (tip !== "touch") niz = null;
+    // dlan ob pisalu (med pisanjem ali takoj po njem) ni dotik za razveljavi
+    else if (dotiki() === 1) niz = zdaj - Math.max(lastPen, penGor) > NIZ_PO_PISALU && aktivna?.tip !== "pen" ? { t0: zdaj, max: 1, premik: false } : null;
+    else if (niz) {
+      niz.max = Math.max(niz.max, dotiki());
+      // pravi dotik: prsti pristanejo skoraj hkrati (dlan se spušča počasi, prst za prstom)
+      if (zdaj - niz.t0 > NIZ_SKUPAJ) niz.premik = true;
+      if (dotiki() === 2) niz.d0 = razmikPrstov();
+    }
     try {
       oder.setPointerCapture(e.pointerId);
     } catch {}
     e.preventDefault();
     const piseTa = !samoBranje && (tip === "pen" || tip === "mouse" ? e.button === 0 || e.button === 5 : !penOnly);
-    if (tip === "touch" && aktivna?.tip === "touch" && !aktivna.radirka) {
-      // Drugi prst: na začetku poteze je to kretnja (poteza se prekliče), pozneje se prezre.
-      if (zdaj - aktivna.t0 < 250 || (!aktivna.vlek && aktivna.surove.length < 6)) {
+    if (tip === "touch" && aktivna?.tip === "touch") {
+      // Drugi prst: na začetku poteze (ali radirke) je to kretnja (poteza se prekliče, radirka vrne zbrisano), pozneje
+      // se prezre.
+      if (zdaj - aktivna.t0 < 250 || (!aktivna.vlek && !aktivna.radirka && aktivna.surove.length < 6)) {
         const prvi = aktivna.id;
         koncajPotezo(true);
         zacniKretnjo(prvi);
         zacniKretnjo(e.pointerId);
-      }
+      } else if (niz) niz.premik = true; // poteza teče naprej: ni dotik za razveljavi
       return;
     }
+    if (aktivna || ravniloVlek) niz && (niz.premik = true); // radirka ali ravnilo s prsti
     if (aktivna) return;
     if (ravniloVlek && tip === "touch") {
       ravniloVlek.ids = [...ravniloVlek.ids, e.pointerId].slice(-2);
@@ -1107,12 +1142,17 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const k = kazalci.get(e.pointerId);
     if (!k) return;
     [k.x, k.y] = tockaDogodka(e);
+    if (niz && k.tip === "touch" && Math.hypot(k.x - k.x0, k.y - k.y0) > NIZ_PREMIK) niz.premik = true;
+    // hitra majhna povečava: razmik med prstoma se spremeni (vsak prst se premakne malo)
+    if (niz?.d0 && dotiki() >= 2 && Math.abs(razmikPrstov() - niz.d0) > NIZ_RAZMIK) niz.premik = true;
     if (aktivna?.id === e.pointerId) return dodaj(e);
     if (ravniloVlek?.ids.includes(e.pointerId)) return premakniRavnilo();
     if (kretnja?.ids.includes(e.pointerId)) premakniKretnjo();
   }
   function gor(e) {
     const k = kazalci.get(e.pointerId);
+    if (k?.tip === "pen") penGor = performance.now();
+    if (niz && e.type !== "pointerup") niz.premik = true; // pointercancel (sistemska kretnja) ni dotik
     kazalci.delete(e.pointerId);
     if (aktivna?.id === e.pointerId) koncajPotezo(e.type === "pointercancel" && aktivna.tip === "touch");
     if (ravniloVlek?.ids.includes(e.pointerId)) {
@@ -1126,6 +1166,19 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         kretnja = null;
         narisi();
       } else kretnja.prej = sredinaKretnje(kretnja.ids);
+    }
+    // Zadnji prst kratkega dotika z dvema ali tremi prsti: razveljavi ali ponovi (premik ali pinch ne šteje).
+    if (k?.tip === "touch" && niz && !dotiki()) {
+      const v = niz;
+      niz = null;
+      if (!samoBranje && e.type === "pointerup" && Math.max(lastPen, penGor) < v.t0 && !v.premik && (v.max === 2 || v.max === 3) && performance.now() - v.t0 < NIZ_MS) {
+        const nazaj = v.max === 2;
+        if (nazaj ? zgodovina.length : naprej.length) {
+          (nazaj ? razveljavi : ponovi)();
+          obKretnjaZgodovine(nazaj ? "razveljavi" : "ponovi");
+        } else obKretnjaZgodovine(nazaj ? "nicNazaj" : "nicNaprej");
+        return void (zadnjiDotik = null);
+      }
     }
     // Dotik na trak ga odpre, ko dotik ne piše: prst ob »Samo pisalo«, branje (tudi miška na računalniku).
     if (k && (samoBranje || (k.tip === "touch" && penOnly)) && e.type === "pointerup" && performance.now() - k.t < 300 && Math.hypot(k.x - k.x0, k.y - k.y0) < 14 && !kazalci.size) {
@@ -1328,14 +1381,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const v = mestoLepljenja(odlozisce.okvir, x, y, { W, H });
       return dodajIzbor(i, premakni(odlozisce.poteze, v));
     },
-    razveljavi() {
-      const v = zgodovina.pop();
-      if (v) (naprej.push(v), uporabi(v, true));
-    },
-    ponovi() {
-      const v = naprej.pop();
-      if (v) (zgodovina.push(v), uporabi(v, false));
-    },
+    razveljavi,
+    ponovi,
     lahkoRazveljavi: () => zgodovina.length > 0,
     lahkoPonovi: () => naprej.length > 0,
     preklopiRavnilo() {
