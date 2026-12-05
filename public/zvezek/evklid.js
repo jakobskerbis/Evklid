@@ -23,7 +23,7 @@ import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -34,6 +34,7 @@ export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zele
 
 // Predmet iz zapisa (strežnik, naprava): samo znana polja v mejah strani, kot server/zvezek.js cistPredmet; sicer null.
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TEMA
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
 export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
@@ -64,6 +65,14 @@ export function predmetIzZapisa(p) {
     if (!(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120)) || !(p.sl === undefined || p.sl === 1)) return null;
     if (!(p.m === undefined || (Number.isInteger(p.m) && p.m >= 30 && p.m <= 99))) return null;
     return { ...o, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: b, ...(p.sl === 1 ? { sl: 1 } : {}) };
+  }
+  // podobna naloga za vajo (funkcija 14): besedilo, resitev, odgovor (en stavek) in tema Vadnice (server/zvezek-vaja.js)
+  if (p.vrsta === "vaja") {
+    const prav = (b) => typeof b === "string" && b.trim() && b.length <= MAX_BESEDILA && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(b);
+    if (!prav(p.besedilo) || !prav(p.resitev) || !(stevilo(p.w, 100, 800) && stevilo(p.h, 40, 1120))) return null;
+    if (!(typeof p.tema === "string" && TEMA_VAJE.test(p.tema)) || !(p.odgovor === undefined || (prav(p.odgovor) && p.odgovor.length <= 300 && !p.odgovor.includes("\n")))) return null;
+    if (!(p.m === undefined || (Number.isInteger(p.m) && p.m >= 30 && p.m <= 99))) return null;
+    return { ...o, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: p.besedilo, resitev: p.resitev, ...(p.odgovor !== undefined ? { odgovor: p.odgovor } : {}), tema: p.tema };
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
@@ -130,8 +139,8 @@ export function kljuciTock(tocke) {
 export const noviId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 // Ali Evklid iz izbranih potez kaj zna (pero; označevalnik ne).
-// naloga in naloga s fotografije se ne ustvarita iz izbora (gumba v traku strani)
-export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.filter((v) => v !== "naloga" && v !== "foto") : []);
+// naloga, naloga s fotografije in vaja se ne ustvarijo iz izbora (gumbi v traku strani in na nalogi)
+export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI_PREDMETI.filter((v) => v !== "naloga" && v !== "foto" && v !== "vaja") : []);
 
 // --- branje ---
 
@@ -207,6 +216,20 @@ export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
   if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
   const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
   return { namig: namig || null, code: data?.code || null };
+}
+// Podobna naloga za vajo (funkcija 14): telo { vnos } (naloga na strani) ali { tema } (še ena iste teme) →
+// { vaja: { tema, ime, besedilo, resitev, odgovor? } } ali { vaja: null } (naloga nima teme z generatorjem, 404).
+export async function zahtevajPodobno(studentId, telo, { jezik = "sl" } = {}) {
+  let res;
+  try {
+    res = await fetch(`/api/students/${studentId}/zvezek/podobna`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...telo, jezik }) });
+  } catch {
+    throw new NapakaBranja("", { mreza: true });
+  }
+  const data = await res.json().catch(() => null);
+  if (res.status === 404 && data?.code === "ni_teme") return { vaja: null };
+  if (!res.ok || !data?.vaja) throw new NapakaBranja(data?.error || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
+  return { vaja: data.vaja };
 }
 // Preveri mojo skico (ideja 9): { ocena: "prav" | "narobe" | null, opis, code }.
 export async function zahtevajSkico(studentId, image, { jezik = "sl", vnos, lastnosti }) {

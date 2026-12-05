@@ -325,5 +325,16 @@
   "zv.ink.vijolicna": "Purple",
   "zv.ink.roza": "Pink",
   "zv.ink.oranzna": "Orange",
-  "zv.ink.rjava": "Brown"
+  "zv.ink.rjava": "Brown",
+  "zv.similar.btn": "Similar task",
+  "zv.similar.title": "Similar practice task",
+  "zv.similar.source": "Topic: {tema} · task made by Evklid",
+  "zv.similar.show": "Show solution",
+  "zv.similar.another": "Another similar one",
+  "zv.similar.solution": "Solution",
+  "zv.similar.none": "Evklid has no similar tasks for this one yet.",
+  "zv.similar.fail": "Couldn't prepare a similar task. Try again.",
+  "zv.search.src.vaja": "Practice",
+  "zv.similar.answer": "Answer:",
+  "zv.similar.steps": "Steps:"
 }

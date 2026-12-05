@@ -57,6 +57,7 @@ import { seal, unseal } from "./crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
 import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
 import { imageCallReserveUsd } from "./meje-ai.js";
+import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
 
 // matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js
 export const PREDLOGE = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno"];
@@ -112,7 +113,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja"];
 export const MAX_PREDMETOV = 60;
 export const MAX_VNOS = 200;
 // Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
@@ -149,6 +150,14 @@ export function cistPredmet(p) {
     if (!pravoBesedilo(p.besedilo) || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H)) || !(p.sl === undefined || p.sl === 1)) return null;
     if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
     return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: p.besedilo, ...(p.sl === 1 ? { sl: 1 } : {}) };
+  }
+  // podobna naloga za vajo (funkcija 14): vnos = ime teme, besedilo naloge, resitev in odgovor (pokaže ju učenec),
+  // tema = tema Vadnice za »Še ena podobna« (server/zvezek-vaja.js)
+  if (p.vrsta === "vaja") {
+    if (!pravoBesedilo(p.besedilo) || !pravoBesedilo(p.resitev) || !(stevilo(p.w, 100, STRAN_W) && stevilo(p.h, 40, STRAN_H))) return null;
+    if (typeof p.tema !== "string" || !TEMA.test(p.tema) || !(p.odgovor === undefined || (pravoBesedilo(p.odgovor) && p.odgovor.length <= 300 && !p.odgovor.includes("\n")))) return null;
+    if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
+    return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: p.besedilo, resitev: p.resitev, ...(p.odgovor !== undefined ? { odgovor: p.odgovor } : {}), tema: p.tema };
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
@@ -428,6 +437,23 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
       hold.release();
     }
   }
+  // Podobna naloga za vajo (funkcija 14): { vnos: naloga na strani } ali { tema: tema prejšnje vaje } → { vaja }.
+  // Generator Vadnice na strežniku, brez AI (nič ne stane); 404 ni_teme, ko naloga nima teme z generatorjem.
+  r.post("/podobna", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const b = req.body || {};
+    const tema = typeof b.tema === "string" && TEMA.test(b.tema) ? b.tema : typeof b.vnos === "string" ? temaNaloge(b.vnos) : null;
+    const jezik = /^[a-z]{2}$/.test(String(b.jezik || "")) ? b.jezik : "sl";
+    let vaja = null;
+    try {
+      vaja = tema ? podobnaNaloga(tema, { jezik }) : null;
+    } catch (err) {
+      console.error("[evklid] zvezek-podobna:", err?.message || err);
+    }
+    if (!vaja) return res.status(404).json({ error: "Za to nalogo še ni podobnih nalog.", code: "ni_teme" });
+    res.json({ vaja });
+  });
   r.post("/namig", (req, res) =>
     klicAi(req, res, {
       kind: "zvezek-namig",

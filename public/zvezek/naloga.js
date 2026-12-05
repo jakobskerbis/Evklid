@@ -67,7 +67,8 @@ const slika = (svg) => (svg ? `<figure class="zv-n-slika">${cistaSlika(svg)}</fi
 // HTML naloge v zvezku. vir: oznaka pole (»Splošna matura – Matematika …«, nalogo je napisal Evklid, ne RIC).
 // Točkovnik (odgovor, točkovanje in štetje točk) je v okencu (htmlTockovnika), da ne prekrije učenčeve rešitve.
 // zaklenjeno (pola v zvezku, funkcija 13): točkovnika še ni, namesto njega gumb »Oddaj polo«.
-export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {}, zaklenjeno = false }) {
+// podobna (funkcija 14): gumb »Podobna naloga« (ne med polo in ne v branju)
+export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {}, zaklenjeno = false, podobna = true }) {
   const v = vsotaTock(tk, tocke);
   const deli = tk.parts
     .map((p) => {
@@ -80,6 +81,7 @@ export function htmlNaloge(paper, tk, { rich, esc, t, vir = "", tocke = {}, zakl
       <span class="zv-n-vir">${esc(t("zv.task.source", { paper: vir || paper.id }))}</span>
       ${v.ocenjeno && !zaklenjeno ? `<span class="zv-n-vsota">${esc(t("zv.task.sum", { got: v.got, max: v.max }))}</span>` : ""}
       ${zaklenjeno ? `<button type="button" class="zv-n-gumb" data-n-oddaj aria-haspopup="dialog">${esc(t("zv.exam.submit"))}</button>` : `<button type="button" class="zv-n-gumb" data-n-tockovnik aria-haspopup="dialog">${esc(t("zv.task.scoringBtn"))}</button>`}
+      ${podobna && !zaklenjeno ? `<button type="button" class="zv-n-gumb" data-n-podobna>${esc(t("zv.similar.btn"))}</button>` : ""}
     </div>
     ${tk.intro ? `<div class="zv-n-uvod">${rich(tk.intro)}</div>` : ""}${slika(tk.figure)}
     <ol class="zv-n-deli">${deli}</ol>`;
@@ -123,6 +125,22 @@ export function htmlFotoNaloge(p, { rich, esc, t }) {
     </div>
     <div class="zv-n-besedilo zv-n-foto">${rich(p.besedilo)}</div>
     ${p.sl === 1 ? `<p class="zv-n-opomba">${esc(t("zv.photo.figure"))}</p>` : ""}`;
+}
+// Podobna naloga za vajo (funkcija 14, server/zvezek-vaja.js): naloga iz generatorja Vadnice, vnos = ime teme.
+// Rešitev in odgovor sta v okencu (htmlResitveVaje), ki ga odpre »Pokaži rešitev«; »Še ena podobna« da novo nalogo
+// iste teme. gumbi = false: brez gumbov (branje).
+export function htmlVaje(p, { rich, esc, t, gumbi = true }) {
+  return `<div class="zv-n-glava">
+      <span class="zv-n-naslov">${esc(t("zv.similar.title"))}</span>
+      <span class="zv-n-vir">${esc(t("zv.similar.source", { tema: p.vnos }))}</span>
+      ${gumbi ? `<button type="button" class="zv-n-gumb" data-v-resitev aria-haspopup="dialog">${esc(t("zv.similar.show"))}</button><button type="button" class="zv-n-gumb" data-v-se>${esc(t("zv.similar.another"))}</button>` : ""}
+    </div>
+    <div class="zv-n-besedilo zv-n-foto">${rich(p.besedilo)}</div>`;
+}
+export function htmlResitveVaje(p, { rich, esc, t }) {
+  return `<h2>${esc(t("zv.similar.solution"))}</h2>
+    ${p.odgovor ? `<div class="zv-n-odg"><b>${esc(t("zv.similar.answer"))}</b> ${rich(p.odgovor)}</div>` : ""}
+    <div class="zv-n-tockovanje zv-n-foto"><b>${esc(t("zv.similar.steps"))}</b> ${rich(p.resitev)}</div>`;
 }
 // Kratek opis prepisa v eni vrstici (vnos predmeta, bralnik zaslona in izbira): brez $ in ukazov LaTeX.
 export const povzetek = (s, n = 120) =>

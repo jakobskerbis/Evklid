@@ -2081,3 +2081,64 @@ test("možnosti strani (funkcija 9): premakni, podvoji, kopiraj v drug zvezek; d
     }
   });
 });
+
+test("podobna naloga za vajo (funkcija 14): gumb na nalogi, nova stran z vajo, rešitev v okencu, še ena podobna", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Vaja");
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const zid = (await (await p.evaluate(async (sid) => (await fetch(`/api/students/${sid}/zvezek`)).json(), a.sid)).zvezki[0]).id;
+      await p.locator("[data-zv-naloga]").click();
+      await p.locator(".zv-okence select[name=pola]").selectOption("MATURA-MAT-OR-2025-spomladanski");
+      await p.waitForFunction(() => [...(document.querySelector(".zv-okence select[name=naloga]")?.options || [])].some((o) => o.value === "1-A1"));
+      await p.locator(".zv-okence select[name=naloga]").selectOption("1-A1");
+      await p.locator(".zv-okence button[type=submit]").click();
+      const n = p.locator(".zv-predmet[data-vrsta=naloga]");
+      await n.locator("[data-n-podobna]").waitFor({ timeout: 15000 });
+      assert.equal((await n.locator("[data-n-podobna]").innerText()).trim(), "Podobna naloga");
+      await n.locator("[data-n-podobna]").click();
+      const v = p.locator(".zv-predmet[data-vrsta=vaja]");
+      await v.locator(".zv-n-naslov").waitFor({ timeout: 15000 });
+      assert.equal((await v.locator(".zv-n-naslov").innerText()).trim(), "Podobna naloga za vajo");
+      assert.match(await v.locator(".zv-n-vir").innerText(), /^Tema: .+ · nalogo je sestavil Evklid$/);
+      assert.ok((await v.locator(".katex").count()) > 0, "formule so izrisane");
+      // vaja na novi strani za nalogo, rešitev v predmetu, ne na strani
+      let s = await streznik(p, a.sid, zid);
+      assert.equal(s.strani.length, 3);
+      const [pr] = s.strani[2].vsebina.predmeti;
+      assert.equal(pr.vrsta, "vaja");
+      assert.equal(pr.tema, "MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti");
+      assert.ok(pr.resitev && pr.besedilo && pr.h % 20 === 0);
+      const vis = await v.evaluate((el) => el.offsetHeight);
+      assert.ok(pr.h >= vis && pr.h <= vis + 40, `višina ${pr.h} za ${vis}`);
+      assert.equal(await v.locator(".zv-n-tockovanje").count(), 0);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/40-podobna.png` });
+      // »Pokaži rešitev«: odgovor in postopek v okencu
+      await v.locator("[data-v-resitev]").click();
+      const ok = p.locator(".zv-okence-tockovnik");
+      await ok.waitFor();
+      assert.match(await ok.innerText(), pr.odgovor ? /Rešitev\s+Odgovor:[\s\S]+Postopek:/ : /Rešitev\s+Postopek:/);
+      assert.ok((await ok.locator(".katex").count()) > 0);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/40-podobna-resitev.png` });
+      await ok.locator("button[type=submit]").click();
+      await ok.waitFor({ state: "detached" });
+      // »Še ena podobna«: nova vaja iste teme na naslednji strani
+      await v.locator("[data-v-se]").click();
+      await p.locator(".zv-predmet[data-vrsta=vaja]").nth(1).waitFor({ timeout: 15000 });
+      s = await streznik(p, a.sid, zid);
+      assert.equal(s.strani.length, 4);
+      assert.equal(s.strani[3].vsebina.predmeti[0].vrsta, "vaja");
+      assert.equal(s.strani[3].vsebina.predmeti[0].tema, pr.tema);
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "3");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

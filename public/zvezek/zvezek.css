@@ -381,8 +381,8 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-k-kot[hidden] { display: none; }
 /* Naloga na strani (ideja 12): natisnjena naloga na vrhu strani (stran ostane bela tudi v temnem načinu), gumbi
    točkovnika so dosegljivi prstu in pisalu; odprt točkovnik prekrije stran pod nalogo. */
-.zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"]) { z-index: 1; overflow: hidden; white-space: normal; overflow-wrap: anywhere; color: #1E293B; font: 400 15px/1.45 var(--font); }
-.zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"]) .katex { font-size: 1.08em; }
+.zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) { z-index: 1; overflow: hidden; white-space: normal; overflow-wrap: anywhere; color: #1E293B; font: 400 15px/1.45 var(--font); }
+.zv-predmet:is([data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) .katex { font-size: 1.08em; }
 .zv-n-glava { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1.5px solid #CBD5E1; }
 .zv-n-naslov { font-weight: 700; font-size: 17px; }
 .zv-n-vir { flex: 1 1 200px; color: #64748B; font-size: 12px; }

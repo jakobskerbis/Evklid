@@ -19,7 +19,7 @@ import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeE
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -27,7 +27,7 @@ import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
-import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
+import { najdiNalogo, naloziPolo, htmlNaloge, htmlTockovnika, htmlFotoNaloge, htmlVaje, htmlResitveVaje, stejDel, vsotaTock, povzetek, popraviPrepis, kljucNaloge, kljucDela, imeNaloge } from "./naloga.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -625,6 +625,19 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
       gotovo = izrisiNalogo(el, p);
+    } else if (p.vrsta === "vaja") {
+      el.style.width = `${p.w}px`;
+      el.style.height = `${p.h}px`;
+      el.setAttribute("role", "group");
+      el.setAttribute("aria-label", `${t("zv.similar.title")}: ${p.vnos}`);
+      const narisi = () => (el.innerHTML = vMerilu(p, htmlVaje(p, { rich: bogato, esc, t, gumbi: !samoBranje && !za.tisk })));
+      narisi();
+      gotovo = katex.then(narisi);
+      gumbiNaPredmetu(el);
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("[data-v-resitev]")) pokaziResitevVaje(p).catch((err) => c.napaka(err));
+        if (e.target.closest("[data-v-se]")) podobnaNaloga({ tema: p.tema }).catch((err) => c.napaka(err));
+      });
     } else if (p.vrsta === "foto") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
@@ -698,9 +711,17 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       return;
     }
     const { paper, tk } = r;
-    el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, zaklenjeno: p.pz === 1 }));
+    el.innerHTML = vMerilu(p, htmlNaloge(paper, tk, { rich: bogato, esc, t, vir: oznakaPole(paper.id, papers), tocke: p.tocke || {}, zaklenjeno: p.pz === 1, podobna: !samoBranje }));
     el.setAttribute("aria-label", el.querySelector(".zv-n-naslov")?.textContent || p.vnos);
-    // dotik gumba ne začne poteze na strani; dlan ob pisalu (iPad) pa ga ne pritisne (kot drsnik na grafu)
+    gumbiNaPredmetu(el);
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
+      if (e.target.closest("[data-n-oddaj]")) oddajPolo().catch((err) => c.napaka(err));
+      if (e.target.closest("[data-n-podobna]")) podobnaNaloga({ vnos: p.vnos }).catch((err) => c.napaka(err));
+    });
+  }
+  // dotik gumba na predmetu ne začne poteze na strani; dlan ob pisalu (iPad) pa ga ne pritisne (kot drsnik na grafu)
+  function gumbiNaPredmetu(el) {
     for (const d of ["pointerdown", "touchstart"])
       el.addEventListener(
         d,
@@ -711,10 +732,37 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         },
         { passive: false },
       );
-    el.addEventListener("click", (e) => {
-      if (e.target.closest("[data-n-tockovnik]")) odpriTockovnik(p, tk).catch((err) => c.napaka(err));
-      if (e.target.closest("[data-n-oddaj]")) oddajPolo().catch((err) => c.napaka(err));
-    });
+  }
+  // Podobna naloga za vajo (funkcija 14, j 3. 12. 2026): Evklid da novo nalogo iste teme iz generatorjev Vadnice
+  // (strežnik, brez AI) na vrh nove strani za tekočo. Rešitev je v predmetu, učenec jo odpre sam (»Pokaži rešitev«).
+  // Med reševanjem pole je ni (kot namiga in vprašanja inštruktorju).
+  let iscemPodobno = false;
+  async function podobnaNaloga(telo) {
+    if (samoBranje) return D.toast(t("zv.readOnly"));
+    if (polaTece()) return D.toast(t("zv.exam.noHelp"));
+    if (iscemPodobno) return;
+    iscemPodobno = true;
+    try {
+      let r;
+      try {
+        r = await zahtevajPodobno(D.getStudent()?.id, telo, { jezik: uiChain(currentLang()).find((c) => LIVE_UI_LANGUAGES.includes(c)) || "sl" });
+      } catch (e) {
+        return D.toast(e?.mreza ? t("off.noConnection") : t("zv.similar.fail"));
+      }
+      if (!r.vaja) return D.toast(t("zv.similar.none"));
+      if (!koren.isConnected) return;
+      const v = r.vaja;
+      const predmet = { vrsta: "vaja", vnos: String(v.ime || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, MAX_VNOS) || t("zv.similar.title"), besedilo: v.besedilo, resitev: v.resitev, ...(v.odgovor ? { odgovor: v.odgovor } : {}), tema: v.tema };
+      await katex;
+      await naVrhNoveStrani(predmet, htmlVaje(predmet, { rich: bogato, esc, t }));
+    } finally {
+      iscemPodobno = false;
+    }
+  }
+  async function pokaziResitevVaje(p) {
+    if (polaTece()) return D.toast(t("zv.exam.noHelp")); // med polo ne (kot namig in inštruktor)
+    await katex;
+    await okence(htmlResitveVaje(p, { rich: bogato, esc, t }), { t, esc, potrdi: t("zv.close"), brezPreklica: true, razred: "zv-okence-tockovnik" });
   }
   // Velika naloga (ideja 12): pomanjšana na višino strani (m = merilo v odstotkih, izračunano ob lepljenju).
   const vMerilu = (p, html) => (p.m ? `<div class="zv-n-vsebina" style="width:${((p.w * 100) / p.m).toFixed(1)}px;transform:scale(${p.m / 100})">${html}</div>` : html);
@@ -1059,7 +1107,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     if (!koren.isConnected) return; // zvezek je že zaprt (okence je ostalo čez knjižnico)
     const mere = await mereNaloge(predmet.vrsta, html);
     const novo = predmetIzZapisa({ ...predmet, id: noviId(), x: ROB_NALOGE, y: ROB_NALOGE, w: STRAN_W - 2 * ROB_NALOGE, ...mere, c: comma ? 1 : 0 });
-    if (!novo) return D.toast(t(predmet.vrsta === "foto" ? "zv.photo.fail" : "zv.task.missing"));
+    if (!novo) return D.toast(t(predmet.vrsta === "foto" ? "zv.photo.fail" : predmet.vrsta === "vaja" ? "zv.similar.fail" : "zv.task.missing"));
     const i = pogon.tekoca;
     await novaStranZa(i, [], [novo]);
     pogon.pojdiNaStran(i + 1);
@@ -1714,7 +1762,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       if (zivoEl) zivoEl.textContent = t("zv.result.shown");
       return pogon.zamenjajPredmet(p, pokazan);
     }
-    if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto") return; // namig se zbriše z radirko (Razveljavi ga vrne)
+    if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
       if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
