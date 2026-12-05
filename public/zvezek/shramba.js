@@ -251,6 +251,16 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     zaVednoStran: (sid) => klic(`/kos/strani/${sid}`, { method: "DELETE" }),
     izprazniKos: () => klic("/kos", { method: "DELETE" }),
     novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
+    // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
+    premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
+    kopirajStran: async (zid, sid, v = null) => {
+      const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
+      if (c) await shraniZdaj(c.zid, c.stran);
+      await veriga.get(sid)?.catch(() => {});
+      // zadnja različica ni na strežniku (ni povezave, polno, prevelika): kopija bi bila starejša, zato je ni
+      if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
+      return klic(`/${zid}/strani/${sid}/kopiraj`, { method: "POST", body: v == null ? {} : { v } });
+    },
     izbrisiStran: async (zid, sid) => {
       // v koš gre zadnja različica strani: čakajoči zapis se najprej shrani (ob napaki stran vseeno gre v koš)
       // (tudi zapis, ki je čakal na povezavo)

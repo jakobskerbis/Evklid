@@ -641,3 +641,75 @@ test("rezultat samo na zahtevo (funkcija 5): nastavitev zvezka, skrit rezultat (
     assert.ok(cistaVsebina({ v: 1, poteze: [], predmeti: [{ ...racun, sk: 2 }], pr: 1 }).napaka);
   });
 });
+
+test("prerazporedi, podvoji in kopiraj strani (funkcija 9): vrstni red, vsebina, meje, tuji zvezek ne", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}`, EVKLID_ZVEZEK_STRANI: "6" }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    // zvezek v košu (strani v košu ne štejejo v mejo)
+    const z3 = (await c(pot, { method: "POST", body: { naslov: "Koš" } })).body.zvezek;
+    await c(`${pot}/${z3.id}`, { method: "DELETE" });
+    const z = (await c(pot, { method: "POST", body: { naslov: "Algebra", predloga: "koord" } })).body.zvezek;
+    const s1 = (await c(`${pot}/${z.id}`)).body.strani[0];
+    const s2 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    const s3 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} })).body.stran;
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } })).status, 200);
+    const red = async (zid = z.id) => (await c(`${pot}/${zid}`)).body.strani.map((s) => s.id);
+    // premakni prvo na konec, nato tretjo na začetek; prevelik »na« gre na konec
+    assert.deepEqual((await c(`${pot}/${z.id}/strani/${s1.id}/premakni`, { method: "POST", body: { na: 2 } })).body.strani, [s2.id, s3.id, s1.id]);
+    assert.deepEqual(await red(), [s2.id, s3.id, s1.id]);
+    await c(`${pot}/${z.id}/strani/${s3.id}/premakni`, { method: "POST", body: { na: 0 } });
+    assert.deepEqual(await red(), [s3.id, s2.id, s1.id]);
+    await c(`${pot}/${z.id}/strani/${s3.id}/premakni`, { method: "POST", body: { na: 99 } });
+    assert.deepEqual(await red(), [s2.id, s1.id, s3.id]);
+    for (const na of [-1, 1.5, "1", null]) assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}/premakni`, { method: "POST", body: { na } })).status, 400, String(na));
+    // podvoji: kopija za izvirnikom, ista vsebina in papir
+    const d = await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: {} });
+    assert.equal(d.status, 201);
+    assert.equal(d.body.stran.predloga, "koord");
+    assert.equal(d.body.stran.vsebina.poteze.length, 1);
+    assert.deepEqual(await red(), [s2.id, s1.id, d.body.stran.id, s3.id]);
+    // kopiraj v drug zvezek: na konec
+    const z2 = (await c(pot, { method: "POST", body: { naslov: "Geometrija" } })).body.zvezek;
+    const k = await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: { v: z2.id } });
+    assert.equal(k.status, 201);
+    const v2 = (await c(`${pot}/${z2.id}`)).body.strani;
+    assert.equal(v2.length, 2);
+    assert.equal(v2[1].id, k.body.stran.id);
+    assert.equal(v2[1].vsebina.poteze.length, 1);
+    // neveljaven ali izbrisan ciljni zvezek
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: { v: "abc" } })).status, 400);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: { v: z3.id } })).status, 404);
+    // meja strani (6): podvojena bi bila sedma
+    const cez = await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: {} });
+    assert.equal(cez.body.code, "zvezek_strani");
+    // tuji zvezek: kopija ni mogoča, tuje strani ni mogoče premakniti
+    const b = await signup(B);
+    const potB = `/api/students/${b.sid}/zvezek`;
+    const zb = (await b.c(potB, { method: "POST", body: { naslov: "Tuj" } })).body.zvezek;
+    await c(`${pot}/${z.id}/strani/${s2.id}`, { method: "DELETE" });
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: { v: zb.id } })).status, 404);
+    assert.equal((await b.c(`${potB}/${z.id}/strani/${s1.id}/premakni`, { method: "POST", body: { na: 0 } })).status, 404);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s2.id}/premakni`, { method: "POST", body: { na: 0 } })).body.code, "zvezek_stran_v_kosu");
+  });
+});
+
+test("podvojena stran (funkcija 9) nima jezička, prepis za iskanje gre zraven brez novega klica AI", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup, store }) => {
+    const db = store.db;
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Jezički" } })).body.zvezek;
+    const s1 = (await c(`${pot}/${z.id}`)).body.strani[0];
+    assert.equal((await c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza()]), pr: 1, pj: 1, jz: { ime: "Odvodi", b: 1 } }, razlicica: 1 } })).status, 200);
+    db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) VALUES (?, ?, 2, 'x^2')").run(s1.id, sid);
+    const d = (await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: {} })).body.stran;
+    assert.equal(d.vsebina.jz, undefined, "brez jezička");
+    assert.equal(d.vsebina.poteze.length, 1);
+    const z2 = (await c(pot, { method: "POST", body: { naslov: "Drug" } })).body.zvezek;
+    const k = (await c(`${pot}/${z.id}/strani/${s1.id}/kopiraj`, { method: "POST", body: { v: z2.id } })).body.stran;
+    assert.equal(k.vsebina.jz?.ime, "Odvodi", "v drugem zvezku jeziček ostane");
+    const prepisi = db.prepare("SELECT stran_id, razlicica FROM zvezek_prepisi WHERE student_id = ? ORDER BY stran_id").all(sid);
+    assert.deepEqual(prepisi.map((x) => [x.stran_id, x.razlicica]), [[s1.id, 2], [d.id, 1], [k.id, 1]]);
+  });
+});

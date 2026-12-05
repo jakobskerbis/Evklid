@@ -15,6 +15,8 @@
 //   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za? }          → 201 { stran } (za = id strani, za katero)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (v koš; zadnje strani ni mogoče izbrisati)
+//   POST   /api/students/:id/zvezek/:zid/strani/:sid/premakni { na }        → { strani: [id, …] } (funkcija 9)
+//   POST   /api/students/:id/zvezek/:zid/strani/:sid/kopiraj { v? }         → 201 { stran, meje } (v = id zvezka; brez: podvoji)
 //   GET    /api/students/:id/zvezek/kos                                     → { zvezki, strani: [{ …, vsebina }], dni }
 //   POST   /api/students/:id/zvezek/kos/zvezki/:zid/obnovi                  → { zvezek }
 //   POST   /api/students/:id/zvezek/kos/strani/:sid/obnovi                  → { stran, zid }
@@ -728,6 +730,61 @@ export function mountZvezek(app, store, { loadStudent, usage = null, namigFn = n
     if (!n) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: db.prepare("SELECT razlicica FROM zvezek_strani WHERE id = ?").get(o.st.id).razlicica });
     dotakni(o.z.id);
     res.json({ razlicica });
+  });
+  // Prerazporedi (funkcija 9): stran gre na mesto »na« (0 = prva) med živimi stranmi zvezka; položaji se oštevilčijo
+  // znova (1 … n). Vrne nov vrstni red id-jev.
+  r.post("/:zid/strani/:sid/premakni", (req, res) => {
+    const o = svojaStran(req, res);
+    if (!o) return;
+    const na = req.body?.na;
+    if (!Number.isSafeInteger(na) || na < 0) return res.status(400).json({ error: "Mesto ni v pravilni obliki." });
+    const ids = transakcija(() => {
+      const ids = db.prepare("SELECT id FROM zvezek_strani WHERE zvezek_id = ? AND izbrisan IS NULL ORDER BY polozaj, id").all(o.z.id).map((x) => x.id);
+      ids.splice(ids.indexOf(o.st.id), 1);
+      ids.splice(Math.min(na, ids.length), 0, o.st.id);
+      const pos = db.prepare("UPDATE zvezek_strani SET polozaj = ? WHERE id = ?");
+      ids.forEach((id, k) => pos.run(k + 1, id));
+      dotakni(o.z.id);
+      return ids;
+    })();
+    res.json({ strani: ids });
+  });
+  // Podvoji ali kopiraj v drug zvezek (funkcija 9): kopija vsebine (šifrirana kot je) in papirja; v istem zvezku za
+  // izvirnikom (brez jezička), v drugem na koncu. Prepis za iskanje gre zraven, ko je za zadnjo različico. Šteje v meje
+  // kot nova stran.
+  r.post("/:zid/strani/:sid/kopiraj", (req, res) => {
+    const o = svojaStran(req, res);
+    if (!o) return;
+    const vId = req.body?.v == null ? o.z.id : idTelesa(req.body.v);
+    if (Number.isNaN(vId)) return res.status(400).json({ error: "Zvezek ni v pravilni obliki." });
+    const cilj = db.prepare("SELECT * FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NULL").get(vId, o.s.id);
+    if (!cilj) return res.status(404).json({ error: "Zvezek ne obstaja." });
+    const p = poraba(o.s.id);
+    if (p.strani >= meje().strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
+    if (p.bajti + o.st.velikost > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });
+    const sid = transakcija(() => {
+      let polozaj;
+      if (cilj.id === o.z.id) {
+        db.prepare("UPDATE zvezek_strani SET polozaj = polozaj + 1 WHERE zvezek_id = ? AND polozaj > ?").run(o.z.id, o.st.polozaj);
+        polozaj = o.st.polozaj + 1;
+      } else polozaj = (db.prepare("SELECT MAX(polozaj) AS m FROM zvezek_strani WHERE zvezek_id = ?").get(cilj.id).m || 0) + 1;
+      dotakni(cilj.id);
+      // podvojena stran v istem zvezku brez jezička (v kazalu bi bila dva enaka, kot pri sporu različic)
+      let vsebina = o.st.vsebina, velikost = o.st.velikost;
+      if (cilj.id === o.z.id) {
+        const v = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
+        if (v.jz) {
+          delete v.jz;
+          const json = JSON.stringify(v);
+          [vsebina, velikost] = [seal(json), json.length];
+        }
+      }
+      const nova = db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?)").run(cilj.id, o.s.id, polozaj, o.st.predloga, vsebina, velikost).lastInsertRowid;
+      // prepis za iskanje gre zraven (brez novega klica AI), če je bil narejen za to različico strani
+      db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) SELECT ?, student_id, 1, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ? AND razlicica = ?").run(nova, o.st.id, o.s.id, o.st.razlicica);
+      return nova;
+    })();
+    res.status(201).json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(sid)), meje: mejeZa(o.s.id) });
   });
   r.delete("/:zid/strani/:sid", (req, res) => {
     const o = svojaStran(req, res);

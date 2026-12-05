@@ -357,7 +357,7 @@ async function odpriZvezek(zid) {
       .map((s, i) => {
         const jz = cistJezicek(s.jz);
         const ime = jz ? `${t("zv.page", { i: i + 1 })}: ${jz.ime}` : t("zv.page", { i: i + 1 });
-        return `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(ime)}"${jz ? ` title="${esc(jz.ime)}"` : ""}><canvas aria-hidden="true"></canvas>${jz ? `<span class="zv-jez-trak" style="background:${BARVE_JEZICKOV[jz.b]}" aria-hidden="true"></span>` : ""}<span>${i + 1}</span></button></li>`;
+        return `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(ime)}"${jz ? ` title="${esc(jz.ime)}" data-jz="${esc(jz.ime)}"` : ""}><canvas aria-hidden="true"></canvas>${jz ? `<span class="zv-jez-trak" style="background:${BARVE_JEZICKOV[jz.b]}" aria-hidden="true"></span>` : ""}<span>${i + 1}</span></button></li>`;
       })
       .join("");
     slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, strani[i]));
@@ -374,9 +374,125 @@ async function odpriZvezek(zid) {
       .map((j) => `<button type="button" class="zv-jezicek" data-zv-na-stran="${j.i}" style="--jez:${BARVE_JEZICKOV[j.b]}" aria-label="${esc(`${t("zv.page", { i: j.i + 1 })}: ${j.ime}`)}"><span>${esc(j.ime)}</span></button>`)
       .join("");
   };
+  // Možnosti strani (funkcija 9): premakni, podvoji, kopiraj v drug zvezek. Odpre jih dotik sličice tekoče strani ali
+  // dolg pritisk (desni klik) na katero koli sličico.
+  async function moznostiStrani(i) {
+    const st = strani[i];
+    if (!st) return;
+    const n = strani.length;
+    // zrcalno: ikona v drugo smer (nabor ikon ima le puščice v desno)
+    const gumb = (akcija, ikona, kljuc, onemogocen = false, zrcalno = false) =>
+      `<button type="button" class="ghost zv-moznost" data-akcija="${akcija}"${onemogocen ? " disabled" : ""}><span class="zv-ikona${zrcalno ? " zv-zrcalno" : ""}" aria-hidden="true">${icon(ikona)}</span><span>${esc(t(kljuc))}</span></button>`;
+    let akcija = null;
+    await okence(
+      `<h2>${esc(t("zv.pageMenu.title", { i: i + 1 }))}</h2><div class="zv-moznosti">${[
+        gumb("zacetek", "skip-forward", "zv.pageMenu.first", i === 0, true),
+        gumb("prej", "chevron-right", "zv.pageMenu.earlier", i === 0, true),
+        gumb("pozneje", "chevron-right", "zv.pageMenu.later", i === n - 1),
+        gumb("konec", "skip-forward", "zv.pageMenu.last", i === n - 1),
+        gumb("podvoji", "copy", "zv.pageMenu.duplicate"),
+        gumb("kopiraj", "notebook-pen", "zv.pageMenu.copyTo"),
+      ].join("")}</div>`,
+      {
+        t,
+        esc,
+        potrdi: t("zv.close"),
+        brezPreklica: true,
+        razred: "zv-moznosti-okence",
+        ob: (d) => {
+          d.querySelectorAll("[data-akcija]").forEach((x) => x.addEventListener("click", () => ((akcija = x.dataset.akcija), d.close())));
+          d.querySelector("[data-akcija]:not([disabled])")?.focus();
+        },
+      },
+    );
+    const nazaj = () => slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(st)}"]`)?.focus({ preventScroll: true });
+    if (!akcija) return nazaj();
+    if (akcija === "podvoji") {
+      const { stran } = await shramba.kopirajStran(zid, st.id);
+      if (strani.indexOf(st) < 0) return; // med čakanjem izbrisana
+      const kopija = stranIzStreznika(stran);
+      pogon.dodajStran(kopija, strani.indexOf(st) + 1);
+      izrisiSlicice();
+      steviloPotez();
+      pogon.pojdiNaStran(strani.indexOf(kopija));
+      D.toast(t("zv.pageMenu.duplicated"));
+      slicice.querySelector(`.zv-slicica[data-i="${strani.indexOf(kopija)}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (akcija === "kopiraj") {
+      const drugi = (await shramba.seznam()).zvezki.filter((z) => z.id !== zid);
+      if (!drugi.length) return void (D.toast(t("zv.pageMenu.noOther")), nazaj());
+      const v = await okence(
+        `<h2>${esc(t("zv.pageMenu.copyTitle", { i: strani.indexOf(st) + 1 }))}</h2><fieldset class="zv-rezultat-izbira zv-kam"><legend class="sr-only">${esc(t("zv.pageMenu.copyTo"))}</legend>${drugi
+          .map((z, k) => `<label><input type="radio" name="v" value="${z.id}"${k ? "" : " checked"}><span><b dir="auto">${esc(z.naslov)}</b></span></label>`)
+          .join("")}</fieldset>`,
+        { t, esc, potrdi: t("zv.pageMenu.copy"), ob: (d) => d.querySelector("input[name=v]:checked")?.focus() },
+      );
+      if (!v?.v) return nazaj();
+      await shramba.kopirajStran(zid, st.id, Number(v.v));
+      // ime osamljeno (U+2068 … U+2069), da besedilo z desne na levo ne premeša narekovajev
+      D.toast(t("zv.pageMenu.copied", { ime: `\u2068${drugi.find((z) => String(z.id) === v.v)?.naslov || ""}\u2069` }));
+      return nazaj();
+    }
+    const od = strani.indexOf(st);
+    const na = { zacetek: 0, prej: od - 1, pozneje: od + 1, konec: strani.length - 1 }[akcija];
+    if (na == null || na === od || na < 0 || na >= strani.length) return nazaj();
+    const { strani: red } = await shramba.premakniStran(zid, st.id, na);
+    if (strani.indexOf(st) < 0) return; // med čakanjem izbrisana
+    // vrstni red s strežnika (tudi spremembe z druge naprave); strani, ki jih strežnik še nima, ostanejo na koncu
+    red.forEach((id, k) => {
+      const od = strani.findIndex((x) => x.id === id);
+      if (od >= 0 && od !== k && k < strani.length) pogon.premakniStran(od, k);
+    });
+    izrisiSlicice();
+    pogon.pojdiNaStran(strani.indexOf(st));
+    const m = t("zv.pageMenu.moved", { i: strani.indexOf(st) + 1 });
+    D.toast(m);
+    nazaj();
+  }
+  // dolg pritisk na sličico (iPhone in iPad ne sprožita contextmenu): 500 ms brez premika več kot 10 px
+  let dolgPritisk = false, zadnjiSkok = -Infinity, pritisk = null;
+  slicice.addEventListener("pointerdown", (e) => {
+    dolgPritisk = false; // nova kretnja (iOS po dolgem pritisku ne pošlje klika)
+    const b = e.target.closest(".zv-slicica");
+    if (!b || samoBranje || e.pointerType === "mouse") return;
+    clearTimeout(pritisk?.ura);
+    pritisk = {
+      x: e.clientX,
+      y: e.clientY,
+      ura: setTimeout(() => {
+        pritisk = null;
+        dolgPritisk = true;
+        const i = Number(b.dataset.i);
+        pogon.pojdiNaStran(i);
+        moznostiStrani(i).catch((err) => D.toast(napakaBesedilo(err)));
+      }, 500),
+    };
+  });
+  slicice.addEventListener("pointermove", (e) => {
+    if (pritisk && Math.hypot(e.clientX - pritisk.x, e.clientY - pritisk.y) > 10) (clearTimeout(pritisk.ura), (pritisk = null));
+  });
+  for (const tip of ["pointerup", "pointercancel"]) slicice.addEventListener(tip, () => pritisk && (clearTimeout(pritisk.ura), (pritisk = null)));
+  slicice.addEventListener("contextmenu", (e) => {
+    const b = e.target.closest(".zv-slicica");
+    if (!b || samoBranje) return;
+    e.preventDefault();
+    if (dolgPritisk || e.pointerType === "touch") return; // dotik: dolg pritisk zgoraj
+    const i = Number(b.dataset.i);
+    pogon.pojdiNaStran(i);
+    moznostiStrani(i).catch((err) => D.toast(napakaBesedilo(err)));
+  });
   const oznaciTekoco = (i) => {
     jezickiEl?.querySelectorAll(".zv-jezicek").forEach((b) => (Number(b.dataset.zvNaStran) === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    slicice.querySelectorAll(".zv-slicica").forEach((b) => (Number(b.dataset.i) === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    slicice.querySelectorAll(".zv-slicica").forEach((b) => {
+      const je = Number(b.dataset.i) === i;
+      je ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+      // tekoča sličica odpre možnosti strani (funkcija 9)
+      if (!samoBranje) je ? b.setAttribute("aria-haspopup", "dialog") : b.removeAttribute("aria-haspopup");
+      b.title = je && !samoBranje ? t("zv.pageMenu") : b.dataset.jz || "";
+      if (je && !samoBranje) b.setAttribute("aria-description", t("zv.pageMenu"));
+      else b.removeAttribute("aria-description");
+    });
     slicice.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
   const casovniki = new Map();
@@ -1484,7 +1600,17 @@ async function odpriZvezek(zid) {
         else if (await okence(`<h2>${esc(t(st === "offline" ? "zv.offline" : "zv.notSaved"))}</h2><p>${esc(zakaj)}</p>`, { t, esc, potrdi: t("zv.retry"), preklici: t("zv.close") })) shramba.poskusiZnova();
         return;
       }
-      if (b.classList.contains("zv-slicica")) return pogon.pojdiNaStran(Number(b.dataset.i));
+      if (b.classList.contains("zv-slicica")) {
+        const i = Number(b.dataset.i);
+        if (dolgPritisk) return void (dolgPritisk = false); // klik po dolgem pritisku: možnosti so že odprte
+        // dotik sličice tekoče strani, ko je pogled na njenem vrhu, odpre možnosti strani (funkcija 9); sicer skok na vrh
+        // (dvojni dotik druge sličice ne odpre možnosti: drugi dotik v 400 ms po skoku se prezre)
+        const zdaj = performance.now();
+        if (i === pogon.tekoca && zdaj - zadnjiSkok < 400) return;
+        if (!samoBranje && i === pogon.tekoca && pogon.naVrhuStrani(i)) return await moznostiStrani(i);
+        zadnjiSkok = zdaj;
+        return pogon.pojdiNaStran(i);
+      }
       if (b.hasAttribute("data-zv-naloga")) return await prilepiNalogo();
       if (b.hasAttribute("data-zv-kazalo")) return await odpriKazalo();
       if (b.hasAttribute("data-zv-tisk")) return await izvozi();
