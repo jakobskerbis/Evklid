@@ -76,52 +76,60 @@ export const pozabiPot = (s) => {
   delete s._pot;
   s.okvir = okvir(s.pts);
 };
+// Način E-papir (j 3. 12. 2026, kartica »Da, kot na sliki«): e-bralniki (Boox, …) kažejo le sivine, svetlo sivo
+// skoraj izbrišejo. Črnilo je črno (grafit temno siv), označevalnik svetlo siv, kvadratki in črte temnejši, list bel.
+// Shranjene barve ostanejo (na barvnem zaslonu se pokažejo kot prej). Izbira je na napravi (zvezek.js).
+let epapir = false;
+export const nastaviEpapir = (da) => (epapir = !!da);
+export const jeEpapir = () => epapir;
+const EP_BARVE = { grafit: "#4a4a4a" };
+const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : PERO_BARVE[b] || PERO_BARVE.modra);
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "oznacevalec") {
     c.save();
-    c.globalAlpha = 0.38;
-    c.strokeStyle = OZN_BARVA;
+    c.globalAlpha = epapir ? 0.2 : 0.38;
+    c.strokeStyle = epapir ? "#000" : OZN_BARVA;
     c.lineWidth = polmer(s) * 2;
     c.lineCap = s.r ? "butt" : "round";
     c.lineJoin = "round";
     c.stroke(p);
     c.restore();
   } else if (s.r) {
-    c.strokeStyle = PERO_BARVE[s.b] || PERO_BARVE.modra;
+    c.strokeStyle = barvaCrnila(s.b);
     c.lineWidth = polmer(s) * 2;
     c.lineCap = "round";
     c.lineJoin = "round";
     c.stroke(p);
   } else {
-    c.fillStyle = PERO_BARVE[s.b] || PERO_BARVE.modra;
+    c.fillStyle = barvaCrnila(s.b);
     c.fill(p);
   }
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
 export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
-  c.fillStyle = "#fffefb";
+  c.fillStyle = epapir ? "#fff" : "#fffefb";
   c.fillRect(0, 0, W, H);
   const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
   if (predloga === "karo" && KARO / lw >= 3) {
-    c.strokeStyle = "rgba(70, 110, 170, 0.28)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.42)" : "rgba(70, 110, 170, 0.28)";
     c.beginPath();
     for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
     for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "crte") {
-    c.strokeStyle = "rgba(70, 110, 170, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
     c.beginPath();
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.)
   if (predloga !== "prazno" && DELITEV_X >= x0 && DELITEV_X <= x1) {
-    c.strokeStyle = "rgba(210, 55, 55, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
     c.beginPath();
     c.moveTo(px(DELITEV_X), y0);
@@ -265,8 +273,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     for (let i = Math.max(0, Math.floor(y0 / (H + RAZMIK))); i < strani.length && oy(i) <= y1; i++) {
       transformacija(co, i);
       // senca pod stranjo
-      co.fillStyle = "rgba(15, 23, 42, 0.10)";
-      co.fillRect(2 * lw, 3 * lw, W, H);
+      // na e-papirju namesto sence tanek črn rob
+      co.fillStyle = epapir ? "#000" : "rgba(15, 23, 42, 0.10)";
+      if (epapir) co.fillRect(-lw, -lw, W + 2 * lw, H + 2 * lw);
+      else co.fillRect(2 * lw, 3 * lw, W, H);
       // Ena (pri dpr ≥ 2 dve) slikovni točki naprave; liha širina gre na sredino točke (+0,5).
       const k = kam.s * dpr;
       const sir = Math.max(1, Math.round(dpr * 0.75));

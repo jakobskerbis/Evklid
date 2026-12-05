@@ -469,7 +469,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 6, "tri barve, dve debelini, samo pisalo");
+      assert.equal(okno.length, 7, "tri barve, dve debelini, samo pisalo, e-papir");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -928,8 +928,8 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await poteza(p, crta([120, 420], [400, 470], 20, 5), { tip: "pen", id: 41 });
       await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 40, pointerType: "touch" })));
       assert.equal(await poteze(p), 2, "pisalo ob dlani piše");
-      // vrstica orodij gre v zaslon tudi pri 640–700 px (iPad Split View, telefon ležeče)
-      for (const w of [640, 678, 700]) {
+      // vrstica orodij gre v zaslon tudi pri 640–760 px (iPad Split View, telefon ležeče)
+      for (const w of [640, 678, 700, 739, 740, 760]) {
         await p.setViewportSize({ width: w, height: 900 });
         const o = await p.evaluate(() => {
           const el = document.querySelector(".zv-orodja");
@@ -1083,6 +1083,110 @@ test("posnetek pisanja (ideja 20): stran se predvaja potezo za potezo, ustavi, z
       } finally {
         await x.ctx.close();
       }
+    }
+  });
+});
+
+test("način E-papir: črno-belo črnilo in temnejši kvadratki, gumb ostane na napravi, posnetek le cele poteze, ob zaprtju zvezka izklopljen", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "E-papir" } })).body.zvezek;
+    // 10,3-palčni e-bralnik (Boox Note Air): 702 × 936 točk
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 702, height: 936 }, isMobile: true, hasTouch: true });
+    const gumb = () => p.locator("[data-epapir]");
+    // pri 702 px sta barva, debelina in E-papir v okencu za gumbom »Slog« (klik na E-papir okence zapre)
+    const preklopi = async () => {
+      await p.locator("[data-slog]").click();
+      // okence se odpre tik pod vrstico orodij in je v zaslonu (pri 640–739 px ga vrstica prej ni držala)
+      const [vrsta, gb] = await p.evaluate(() => [document.querySelector(".zv-orodja").getBoundingClientRect().bottom, document.querySelector("[data-epapir]").getBoundingClientRect().toJSON()]);
+      assert.ok(gb.top > vrsta && gb.bottom <= 936 && gb.right <= 702, `E-papir v okencu ${JSON.stringify(gb)}`);
+      await gumb().click();
+      assert.equal(await p.locator(".zv-slog").isVisible(), false);
+    };
+    // barva prve plasti platna v točki strani (x, y)
+    const barva = (x, y) =>
+      p.evaluate(
+        ([x, y]) => {
+          const oder = document.querySelector(".zv-oder");
+          const cv = oder.querySelector("canvas");
+          const r = cv.getBoundingClientRect();
+          const or = oder.getBoundingClientRect();
+          const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+          const k = cv.width / r.width;
+          const px = Math.round((or.left - r.left + (x - kx) * ks) * k), py = Math.round((or.top - r.top + (y - ky) * ks) * k);
+          return [...cv.getContext("2d").getImageData(px, py, 1, 1).data.slice(0, 3)];
+        },
+        [x, y],
+      );
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    try {
+      await vZvezek();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "false", "brez izbire je zvezek barven");
+      await poteza(p, crta([100, 300], [500, 300], 40), { tip: "pen", id: 3 });
+      const modra = await barva(300, 300);
+      assert.ok(modra[2] > modra[0] + 40, `modro črnilo ${modra}`);
+      await preklopi();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      await p.locator("#toast", { hasText: "črno-belo" }).waitFor();
+      assert.equal(await p.evaluate(() => document.body.classList.contains("zv-epapir")), true);
+      // kopija za tisk in PDF (tisk.js, .zv-tisk pod body) ostane barvna; sivine le na zaslonu urejevalnika
+      assert.deepEqual(
+        await p.evaluate(() => {
+          const t = document.createElement("div");
+          t.className = "zv-tisk";
+          t.innerHTML = '<div class="zv-predmet"></div>';
+          document.body.append(t);
+          const u = document.createElement("div");
+          u.className = "zv-predmet";
+          document.querySelector(".zv-urejevalnik").append(u);
+          const f = [getComputedStyle(t.firstChild).filter, getComputedStyle(u).filter === "none" ? "none" : "sivine"];
+          t.remove();
+          u.remove();
+          return f;
+        }),
+        ["none", "sivine"],
+      );
+      const crna = await barva(300, 300);
+      assert.ok(Math.max(...crna) < 60, `črno črnilo ${crna}`);
+      // kvadratek (x = 200) temnejši kot prej, list bel
+      let mreza = [255, 255, 255];
+      for (let x = 198; x <= 202; x += 0.25) {
+        const b = await barva(x, 410);
+        if (b[0] < mreza[0]) mreza = b;
+      }
+      assert.ok(Math.max(...mreza) < 190 && Math.abs(mreza[0] - mreza[2]) < 8, `siva mreža ${mreza}`);
+      assert.deepEqual(await barva(210, 410), [255, 255, 255]);
+      // gumbi brez senc, izbran gumb črn
+      assert.equal(await p.locator('[data-orodje="pero"]').evaluate((b) => getComputedStyle(b).backgroundColor), "rgb(0, 0, 0)");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/27-epapir.png` });
+      // posnetek pisanja: le cele poteze (brez delnih slik)
+      await p.locator("[data-zv-posnetek]").click();
+      await p.locator(".zv-okence-posnetek canvas").waitFor();
+      assert.equal(await p.locator(".zv-okence-posnetek").evaluate((d) => getComputedStyle(d).boxShadow), "none");
+      await p.locator(".zv-okence-posnetek .primary").click();
+      // izbira ostane na napravi
+      await p.reload();
+      await vZvezek();
+      assert.equal(await gumb().getAttribute("aria-pressed"), "true");
+      assert.ok(Math.max(...(await barva(300, 300))) < 60);
+      // izklop: spet modro
+      await preklopi();
+      assert.equal(await p.evaluate(() => document.body.classList.contains("zv-epapir")), false);
+      const spet = await barva(300, 300);
+      assert.ok(spet[2] > spet[0] + 40, `spet modro ${spet}`);
+      // ob zaprtju zvezka ostane aplikacija kot prej
+      await preklopi();
+      await p.locator(".zv-glava .back").click();
+      await p.waitForFunction(() => !document.querySelector(".zv-urejevalnik"));
+      assert.equal(await p.evaluate(() => document.body.classList.contains("zv-epapir")), false);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
     }
   });
 });

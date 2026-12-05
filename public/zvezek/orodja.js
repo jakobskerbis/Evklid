@@ -7,6 +7,8 @@ const KLJUC = "evklid.zvezek.orodja";
 // Laso (Lucide »lasso-select«, ni v naboru aplikacije): obkroži zapis, da ga Evklid prebere in izračuna.
 const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z"/></svg>`;
 // Šestilo (Lucide »drafting-compass«) in kotomer: nista v naboru aplikacije, lastni risbi v istem slogu.
+// E-papir (j 3. 12. 2026): e-bralnik (Lucide »tablet« s črtami besedila).
+const EPAPIR_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`;
 const SESTILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>`;
 const KOTOMER_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18 17 11"/><path d="M12 9v1.5M7.5 10.5l.8 1.2M16.5 10.5l-.8 1.2"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
@@ -26,7 +28,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -60,7 +62,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           ${gumb('data-debelina="0"', '<span class="zv-crta zv-crta-0"></span>', t("zv.thin"))}
           ${gumb('data-debelina="1"', '<span class="zv-crta zv-crta-1"></span>', t("zv.thick"))}
         </div>
-        ${nastavitve ? `<div class="zv-skupina" role="group">${gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings"))}</div>` : ""}
+        ${nastavitve || epapir ? `<div class="zv-skupina" role="group">${nastavitve ? gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings")) : ""}${epapir ? gumb("data-epapir", EPAPIR_IKONA, t("zv.eink")) : ""}</div>` : ""}
       </div>`;
   elZ.innerHTML = samoBranje
     ? ""
@@ -70,6 +72,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelectorAll("[data-barva]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.barva === st.barva)));
     el.querySelectorAll("[data-debelina]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.debelina) === st.debelina)));
     el.querySelector("[data-ravnilo]")?.setAttribute("aria-pressed", String(ravnilo));
+    el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
     // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
@@ -143,6 +146,13 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       if (el.classList.contains("zv-slog-odprt")) (odpriSlog(false), el.querySelector("[data-slog]")?.focus());
       nastavitve.odpri();
       return;
+    }
+    else if (b.hasAttribute("data-epapir")) {
+      epapir?.nastavi(!epapir.je());
+      // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«
+      const odprto = el.classList.contains("zv-slog-odprt");
+      odpriSlog(false);
+      if (odprto && b.contains(document.activeElement)) el.querySelector("[data-slog]")?.focus();
     }
     shrani();
     osvezi();
