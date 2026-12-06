@@ -355,11 +355,11 @@ function equationFindings(text, pre, prevTutor) {
 // ---------------------------------------------------------------------------
 // Opomba za model in preverjanje, ali ji je odgovor sledil
 
-const WRONG_RULES =
+export const WRONG_RULES =
   "Your reply must agree with this check: do not confirm or praise the wrong part (no »Prav«, »Pravilno«, »Dobro«, »Odlično«, »Točno« for it) and do not simply continue from it. " + `${RESULT_ONLY[0].toUpperCase()}${RESULT_ONLY.slice(1)}` + "; otherwise show where the error is and help them fix it. Confirm only what is really right. In način A never state the final result or the full solution. Never mention a program, a check or this note.";
-const PARTIAL_RULES =
+export const PARTIAL_RULES =
   "Your reply must agree with this check: do not call the answer or the step that lost a solution right or complete (no »Prav«, »Pravilno«, »Točno«, »Tako je«, »Dobro« for it); say that the value(s) they found do solve it but that the task has more solutions, and help them find what they missed (for example, whichever applies: ± when taking a square root, a factor with the unknown that was divided away, a second angle). In način A do not state the missing solutions. Never mention a program, a check or this note.";
-const RIGHT_RULES =
+export const RIGHT_RULES =
   "Your reply must agree with this check: never reject or \"correct\" this step. In način A do not state the final result before the student gets there. Never mention a program, a check or this note.";
 
 /**
