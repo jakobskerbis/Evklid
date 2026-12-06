@@ -935,13 +935,13 @@ theorem vec_002 (A B v : EuclideanSpace ℝ (Fin 3)) : A+v=B ↔ v=B-A := (Evkli
 
 /-- VEC-004: Norma in skalarni produkt. -/
 theorem vec_004 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u : V) : ‖u‖=Real.sqrt (inner ℝ u u) := by
-  rw [(Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija u u).2.2.2, Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg u)]
+  rw [(Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija u u).2.2.2.2, Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg u)]
 
 /-- VEC-005: Kosinus kota med neničelnima vektorjema. -/
-theorem vec_005 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : Real.cos (InnerProductGeometry.angle u v)=inner ℝ u v/(‖u‖*‖v‖) := (Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija u v).2.2.1
+theorem vec_005 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : Real.cos (InnerProductGeometry.angle u v)=inner ℝ u v/(‖u‖*‖v‖) := (Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija u v).2.2.2.1
 
 /-- VEC-007: Ortogonalnost ostanka projekcije; imenovalec je kvadrat norme. -/
-theorem vec_007 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (hv : v≠0) : inner ℝ v (u-(inner ℝ v u/‖v‖^2) • v)=0 ∧ inner ℝ v v=‖v‖^2 := ⟨(Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.projekcija v u hv).1, (Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija v v).2.2.2⟩
+theorem vec_007 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (hv : v≠0) : inner ℝ v (u-(inner ℝ v u/‖v‖^2) • v)=0 ∧ inner ℝ v v=‖v‖^2 := ⟨(Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.projekcija v u hv).1, (Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija v v).2.2.2.2⟩
 
 /-- VEC-010: Delilno razmerje, afini zapis; notranja delitev zahteva pozitivni uteži. -/
 theorem vec_010 {V : Type} [AddCommGroup V] [Module ℝ V] (A B D : V) (m n : ℝ) (h : m+n≠0) : (n • (D-A)=m • (B-D) ↔ D=A+(m/(m+n)) • (B-A)) ∧ A+(m/(m+n)) • (B-A)=(m+n)⁻¹ • (n • A+m • B) := Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.delilno_razmerje A B D m n h
