@@ -1912,4 +1912,60 @@ theorem dopolnitev_sta_009_iqr_afina (q1 q3 a b : ℝ) (ha : 0≤a) (hq : q1≤q
 
 end
 
+section
+
+/-! Zaprti konkretni primeri za prednostne šolske pogoje. -/
+
+example : ¬ ((1:ℝ)=2 ↔ 1*0=2*0) := by norm_num
+
+example := (alg_013 2 4 (-2)).1 (by norm_num)
+
+example := (alg_013 0 0 7).2 rfl
+
+example := (alg_013 0 1 7).2 rfl
+
+example := (alg_014 1 2 (-3)).2.2 (by norm_num)
+
+example : ¬ ((1:ℝ)<2 ↔ 1*0<2*0) := by norm_num
+
+example := (alg_015 0 0 7).2.2 rfl
+
+example : ¬ (((-3:ℝ)^2=3^2) ↔ (-3:ℝ)=3) := by norm_num
+
+example : ¬ (0 ≤ (-1:ℝ)) := by norm_num
+
+example : Real.sqrt ((-3:ℝ)^2) ≠ -3 := by rw [Real.sqrt_sq_eq_abs]; norm_num
+
+example := pow_013 4 (-2)
+
+example := pow_013 0 0
+
+example := (fun_017 1 0 (-1) 1 (by norm_num)).1 (by norm_num)
+
+example := (fun_017 1 2 1 (-1) (by norm_num)).2.1 (by norm_num)
+
+example := (fun_017 1 0 1 0 (by norm_num)).2.2.1 (by norm_num)
+
+example := fun_024 (1/2) 1 0 (by norm_num) (by norm_num) (by norm_num)
+
+example := fun_026 2 8 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+example := fun_027 2 4 (-1) (by norm_num) (by norm_num) (by norm_num)
+
+example := fun_037 (fun t => t) (fun _ => 1) (fun t => t) 2 (by norm_num) (by norm_num)
+
+example := (fun_056 0 0).1 (by norm_num) (by norm_num)
+
+example := (fun_057 0 0).1 (by norm_num) (by norm_num)
+
+example := fun_058 0 0
+
+example : Real.cos (Real.pi/2)=0 := Real.cos_pi_div_two
+
+example := int_004 0 (-1) (by norm_num)
+
+example := int_004 3 1 (by norm_num)
+
+end
+
 end Evklid.Jedro.MaturaVR
