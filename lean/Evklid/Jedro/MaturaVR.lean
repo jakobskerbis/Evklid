@@ -126,8 +126,8 @@ example := num_018 1 2 2 4 (by norm_num) (by norm_num)
 theorem num_021 (x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x) := ⟨fun h => abs_of_nonneg h, fun h => abs_of_neg h⟩
 
 /-- NUM-022: Kandidat za formalno referenčno trditev. -/
-theorem num_022 (x y : ℝ) (_hy : y ≠ 0) : |x*y|=|x|*|y| ∧ |x/y|=|x|/|y| := ⟨abs_mul x y, abs_div x y⟩
-example := num_022 (-3) 2 (by norm_num)
+theorem num_022 (x y : ℝ) : |x*y|=|x|*|y| ∧ (y ≠ 0 → |x/y|=|x|/|y|) := ⟨abs_mul x y, fun _ => abs_div x y⟩
+example : |(-3 : ℝ)*0| = |-3|*|0| := (num_022 (-3) 0).1
 
 /-- NUM-023: Kandidat za formalno referenčno trditev. -/
 theorem num_023 (x y : ℝ) : |x+y| ≤ |x|+|y| := abs_add_le x y
@@ -170,20 +170,21 @@ theorem alg_007 (a b : ℝ) : a^3-b^3=(a-b)*(a^2+a*b+b^2) := Evklid.Lekcije.MAT_
 theorem alg_010 (a b c x y : ℝ) : a*b+a*c=a*(b+c) ∧ a*x+a*y+b*x+b*y=(a+b)*(x+y) := by constructor <;> ring
 
 /-- ALG-011: Kandidat za formalno referenčno trditev. -/
-theorem alg_011 (a b : ℝ) : a*b=0 ↔ a=0 ∨ b=0 := mul_eq_zero
+theorem alg_011 (K : Type) [Field K] (a b : K) : a*b=0 ↔ a=0 ∨ b=0 := mul_eq_zero
 
 /-- ALG-012: Kandidat za formalno referenčno trditev. -/
-theorem alg_012 (a b c : ℝ) (hc : c ≠ 0) : (a=b ↔ a+c=b+c) ∧ (a=b ↔ a*c=b*c) := by
+theorem alg_012 (a b c : ℝ) : (a=b ↔ a+c=b+c) ∧ (c ≠ 0 → (a=b ↔ a*c=b*c)) := by
   constructor
   · constructor <;> intro h <;> linarith
-  · constructor
+  · intro hc
+    constructor
     · intro h; rw [h]
     · intro h
       have he : (a-b)*c=0 := by nlinarith
       rcases mul_eq_zero.mp he with hz | hz
       · linarith
       · exact (hc hz).elim
-example := alg_012 2 2 3 (by norm_num)
+example : (2 : ℝ) = 2 ↔ 2 + 0 = 2 + 0 := (alg_012 2 2 0).1
 
 /-- ALG-013: Kandidat za formalno referenčno trditev. -/
 theorem alg_013 (a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0)) := by
@@ -221,8 +222,7 @@ theorem pow_001 (a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n) := Evklid.Lekcije.MAT_SS
 theorem pow_003 (a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n) := (pow_mul a m n).symm
 
 /-- POW-004: Kandidat za formalno referenčno trditev. -/
-theorem pow_004 (a b : ℝ) (n : ℕ) (_hb : b ≠ 0) : (a*b)^n=a^n*b^n ∧ (a/b)^n=a^n/b^n := ⟨mul_pow a b n, div_pow a b n⟩
-example := pow_004 2 3 4 (by norm_num)
+theorem pow_004 (a b : ℝ) (n : ℕ) : (a*b)^n=a^n*b^n ∧ (b ≠ 0 → (a/b)^n=a^n/b^n) := ⟨mul_pow a b n, fun _ => div_pow a b n⟩
 
 /-- POW-006: Kandidat za formalno referenčno trditev. -/
 theorem pow_006 (a : ℝ) (ha : 0 ≤ a) : (Real.sqrt a)^2=a := Evklid.Lekcije.MAT_SS_2.Koreni.kvadrat_korena ha
@@ -352,5 +352,13 @@ theorem der_012_arctan (x : ℝ) : HasDerivAt Real.arctan (1/(1+x^2)) x := Real.
 
 /-- INT-008: lokalni odvod primitive arktangensa. -/
 theorem int_008_arctan (C x : ℝ) : HasDerivAt (fun t => Real.arctan t+C) (1/(1+x^2)) x := (der_012_arctan x).add_const C
+
+/-- POW-001: cela eksponenta, neničelna osnova. -/
+theorem pow_001_zpow (a : ℝ) (m n : ℤ) (ha : a ≠ 0) : a^m*a^n=a^(m+n) := (zpow_add₀ ha m n).symm
+example := pow_001_zpow 2 (-2) 3 (by norm_num)
+
+/-- POW-003: realna eksponenta, pozitivna osnova. -/
+theorem pow_003_rpow (a m n : ℝ) (ha : 0 < a) : (a^m)^n=a^(m*n) := (Real.rpow_mul (le_of_lt ha) m n).symm
+example := pow_003_rpow 2 3 4 (by norm_num)
 
 end Evklid.Jedro.MaturaVR
