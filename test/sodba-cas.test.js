@@ -131,7 +131,7 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   const izid = povzemiCas(await izmeriCas(nabori({ isto: true })));
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
-  assert.ok(izid.matura.sodba >= 45, `matura ${izid.matura.sodba}/121`);
+  assert.ok(izid.matura.sodba >= 37, `matura ${izid.matura.sodba}/121`);
   assert.ok(izid["v2-isto"].sodba >= 12, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
 });
@@ -210,7 +210,9 @@ test("pregled 2: stara naloga po novi nalogi se ne sodi; hipoteza ni trditev; en
 });
 
 test("pregled 2: zaokrožen rezultat točne naloge", { skip }, async () => {
-  assert.equal(vrsta(await kasneje("Izračunaj √50.", "7,07")), "pravilno");
+  // zaokrožen rezultat potrdimo le, ko naloga zaokroževanje zahteva (šesti pregled)
+  assert.notEqual(vrsta(await kasneje("Izračunaj √50.", "7,07")), "pravilno");
+  assert.equal(vrsta(await kasneje("Izračunaj √50 na dve decimalki.", "7,07")), "pravilno");
   // ena decimalka pri nalogi, ki zaokroževanja ne zahteva: brez potrditve (peti pregled)
   assert.notEqual(vrsta(await kasneje("Izračunaj √50.", "√50 = 5√2 ≈ 7,1")), "pravilno");
   assert.equal(vrsta(await kasneje("Izračunaj √50.", "7,08")), "napacno");
@@ -343,4 +345,33 @@ test("peti pregled: vsak sprejet del odgovora mora biti preverjen; zahtevana obl
   assert.equal(vrsta(await kasneje("Reši enačbo log_10(x) = 3.", "x = 1000")), "pravilno");
   assert.equal(vrsta(await kasneje("Razstavi x^2 - 6x + 5.", "(x - 5)(x - 1)")), "pravilno");
   assert.equal(vrsta(await kasneje("Pretvori 5 km v m.", "5 km = 5000 m")), "pravilno");
+});
+
+test("šesti pregled: interval, zožen odgovor, drugo vprašanje inštruktorja, oblika rešitev", { skip }, async () => {
+  const K = "Reši enačbo x^2 - 5x + 6 = 0.";
+  const nePravilno = [
+    prvo("Reši x^2 = 4 na intervalu [0, 5]. Dobil sem x = 2 ali x = -2"), prvo("Reši 2^x = 8 na intervalu [0, 2]. Dobil sem x = 3"),
+    prvo(`${K} Dobil sem x = 2 ali x = 3, torej x = 2`), prvo(`${K} Dobil sem x = 2 ali x = 3, rešitev je x = 2`),
+    prvo(`${K} Dobil sem x = 2 ali x = 3, rešitev je večja od 2`), prvo(`${K}\npogoj: x ≠ 3\nx = 2 ali x = 3`),
+    prvo("Določi drugi odvod f(x) = x^3. Dobil sem 3x^2"), prvo("Odvajaj f(x) = x^3 - 2x, g(x) = x^2. Dobil sem f'(x) = 3x^2 - 2"),
+    prvo("Pretvori 5 km v m in cm. Dobil sem 5000 m"), prvo("Okrajšaj 12/16. Dobil sem 0,75"), prvo("Racionaliziraj 1/√2. Dobil sem 0,71"),
+    prvo("Pretvori 90° v radiane. Dobil sem 90π/180"), prvo("Poenostavi 2a + 3b - a. Dobil sem a·1 + 3b"),
+    prvo("Reši 3x = 18. Dobil sem x = 18/3"), prvo("Reši 2^x = 8. Dobil sem x = log_2 8"), prvo(`${K} Dobil sem x = 2 ali x = 3 ali x = 3/0`),
+    prvo("Izračunaj √50. Dobil sem 7,07"), prvo("Razstavi x^2 + 4x + 4. Dobil sem (x+2)(x+2)"),
+    prvo("Izračunaj ∫ 2x dx.\n= 2·x^2/2 + C = x^2 + 2 + C"),
+    kasneje(K, "x = 2 ali x = 3", "Kolikšna je vsota rešitev?"), kasneje(K, "x = 2 ali x = 3", "Kaj dobiš za diskriminanto?"),
+    kasneje(K, "x = 2 ali x = 3", "Kateri od kandidatov je manjši?"), kasneje(K, "x = 2 ali x = 3", "Kaj dobiš, ko enačbo pomnožiš z 2? Zapiši novo enačbo."),
+    kasneje("Poenostavi (x+1)^2 - x^2.", "2x + 1", "Poenostavi še $(x+2)^2 - x^2$."),
+    kasneje("Poenostavi (x+1)^2 - x^2.", "2x + 1", "Kaj dobiš pri x = 3?"),
+    kasneje("Izračunaj ∫ 2x dx.", "x^2 + C", "Integriraj še $2x + 1$."),
+    kasneje("Izračunaj 3/4 + 1/6.", "11/12", "Koliko je to v odstotkih?"),
+    kasneje("Izračunaj 3/4 + 1/6.", "11/12", "Zapiši rezultat kot decimalno število."),
+    kasneje(K, "x = 2 ali x = 3", "Napiši, kaj ti je povedala sošolka."),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // brez lažne zavrnitve: »a + 3b« (enočrkovna beseda pred operatorjem je spremenljivka)
+  assert.equal(vrsta(await prvo("Poenostavi 2a + 3b - a. Dobil sem a + 3b")), "pravilno");
+  // splošno vprašanje ali namig o metodi: sodba ostane
+  assert.equal(vrsta(await kasneje(K, "x = 2 ali x = 3", "Uporabi Vietovo pravilo. Kaj dobiš?")), "pravilno");
+  assert.equal(vrsta(await kasneje("Reši sistem enačb x + y = 5 in x - y = 1.", "y = 3", "Odlično. Izračunaj še $y$.")), "napacno");
 });

@@ -201,7 +201,8 @@ function izlusci(p) {
     return BESEDA.test(c) && !new RegExp(`^(?:${FN_RE}|tg|ctg|lg|log)$`).test(c) && !/^[a-zA-Z]{2,4}$/.test(c);
   };
   // slovenski enočrkovni predlogi in vezniki pred zapisom (»z 2«, »v točki«)
-  while (toks.length && (jeBeseda(toks[0]) || /^[zsvkoaiu]$/i.test(toks[0]) && toks.length > 1 && !/^[=<>≤≥(]/.test(toks[1]))) pred.push(toks.shift());
+  // (ne pred operatorjem: »a + 3b« je izraz)
+  while (toks.length && (jeBeseda(toks[0]) || /^[zsvkoaiu]$/i.test(toks[0]) && toks.length > 1 && !/^[=<>≤≥(+\-−*/·:^]/.test(toks[1]))) pred.push(toks.shift());
   // zadaj besede (tudi kratke »ni«, »je« in predlog pred besedo: »x = -3 ni v definicijskem območju«)
   while (toks.length > 1) {
     const w = toks.at(-1);
