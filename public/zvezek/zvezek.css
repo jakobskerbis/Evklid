@@ -545,7 +545,7 @@ body.zv-epapir .zv-slicica { border: 1.5px solid #000; }
 body.zv-epapir .zv-slicica[aria-current="page"] { outline: 3px solid #000; outline-offset: 0; }
 body.zv-epapir .zv-oder.zv-pripeto .zv-sveze { filter: none; }
 /* Urejanje izbora z lasom (funkcija 1): vrsta pod gumbi Evklida; način »Prilepi« pokaže le ta gumb. */
-.zv-izbor-uredi { display: flex; flex-basis: 100%; align-items: center; gap: 4px; padding-top: 4px; border-top: 1px solid var(--border); }
+.zv-izbor-uredi { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 4px; padding-top: 4px; border-top: 1px solid var(--border); }
 .zv-izbor-prilepi { display: none; }
 .zv-izbor-okence.zv-izbor-lepi > :not(.zv-izbor-prilepi) { display: none; }
 .zv-izbor-okence.zv-izbor-lepi > .zv-izbor-prilepi { display: inline-flex; }

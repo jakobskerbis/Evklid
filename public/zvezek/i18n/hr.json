@@ -71,7 +71,7 @@
   "zv.err.zvezek_poln": "Bilježnice su pune. Izbriši neku staru stranicu ili bilježnicu.",
   "zv.err.zvezek_zadnja": "Bilježnica mora imati barem jednu stranicu.",
   "zv.err.other": "Nije uspjelo. Pokušaj ponovno.",
-  "zv.hint": "Zadrži olovku na kraju poteza i crta, krug, trokut ili pravokutnik se izravna. Išaraj preko napisanog da ga izbrišeš.",
+  "zv.hint": "Zadrži olovku na kraju poteza i crta, strelica, krug, elipsa, trokut, pravokutnik ili mnogokut se izravna. Išaraj preko napisanog da ga izbrišeš.",
   "zv.style": "Boja i debljina",
   "zv.retry": "Pokušaj ponovno",
   "zv.close": "Zatvori",
@@ -354,5 +354,7 @@
   "zv.pen.kind": "Vrsta olovke",
   "zv.pen.kemicni": "Kemijska",
   "zv.pen.nalivno": "Nalivpero",
-  "zv.pen.svincnik": "Grafitna olovka"
+  "zv.pen.svincnik": "Grafitna olovka",
+  "zv.sel.fill": "Ispuni lik ili ukloni ispunu",
+  "zv.sel.fillNone": "Ispuniti možeš samo zatvoren, izravnan lik. Nacrtaj ga i na kraju zadrži olovku da se izravna."
 }

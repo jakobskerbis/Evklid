@@ -71,7 +71,7 @@
   "zv.err.zvezek_poln": "Your notebooks are full. Delete an old page or notebook.",
   "zv.err.zvezek_zadnja": "A notebook needs at least one page.",
   "zv.err.other": "That didn't work. Try again.",
-  "zv.hint": "Hold the pen still at the end of a stroke and a line, circle, triangle or rectangle straightens. Scribble over writing to erase it.",
+  "zv.hint": "Hold the pen still at the end of a stroke and a line, arrow, circle, ellipse, triangle, rectangle or polygon straightens. Scribble over writing to erase it.",
   "zv.style": "Colour and width",
   "zv.retry": "Try again",
   "zv.close": "Close",
@@ -354,5 +354,7 @@
   "zv.pen.kind": "Pen type",
   "zv.pen.kemicni": "Ballpoint",
   "zv.pen.nalivno": "Fountain pen",
-  "zv.pen.svincnik": "Pencil"
+  "zv.pen.svincnik": "Pencil",
+  "zv.sel.fill": "Fill shape or remove fill",
+  "zv.sel.fillNone": "Only a closed straightened shape can be filled. Draw it and hold the pen at the end so it straightens."
 }

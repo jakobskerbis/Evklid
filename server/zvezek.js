@@ -27,7 +27,7 @@
 //   GET    /api/students/:id/zvezek/:zid/prepisi                            → { prepisi: [{ sid, razlicica, besedilo }] }
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
-//   { v: 1, poteze: [{ o, b, d, w?, k?, r?, t }], predmeti: [ … ] }  (k: vrsta peresa, 1 nalivno, 2 svinčnik)  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
+//   { v: 1, poteze: [{ o, b, d, w?, k?, r?, f?, t }], predmeti: [ … ] }  (k: vrsta peresa, 1 nalivno, 2 svinčnik; f: 1 polnilo)  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
 //   o = orodje ("pero" | "oznacevalec" | "trak"), b = barva (PERO_BARVE ali pri peresu lastna »#rrggbb«, oznacevalec
 //   samo "rumena", trak samo "trak"), w? = širina z drsnika (pero 1–8, označevalnik 6–30; funkcija 7),
 //   d = debelina (0 | 1); trak (skrije rešitev, funkcija 3) je vedno ravna poteza (r = 1),
@@ -225,6 +225,8 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
     if (p.w !== undefined && !(SIRINE[p.o] && Number.isFinite(p.w) && p.w >= SIRINE[p.o][0] && p.w <= SIRINE[p.o][1])) return { napaka: "Poteza ni v pravilni obliki." };
     // vrsta peresa (funkcija 20): 1 nalivno, 2 svinčnik; brez nje kemični
     if (p.k !== undefined && !(p.o === "pero" && (p.k === 1 || p.k === 2))) return { napaka: "Poteza ni v pravilni obliki." };
+    // polnilo (funkcija 21): samo raven lik peresa
+    if (p.f !== undefined && !(p.f === 1 && p.o === "pero" && p.r === 1)) return { napaka: "Poteza ni v pravilni obliki." };
     const t = p.t;
     if (!Array.isArray(t) || t.length < 3 || t.length % 3 || t.length > 3 * MAX_TOCK) return { napaka: "Poteza ni v pravilni obliki." };
     // Vsaka točka (vsota razlik) na strani z robom 100 točk, pritisk 0–100.
@@ -236,7 +238,7 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
       pr += t[i + 2];
       if (x < -400 || x > STRAN_W * 4 + 400 || y < -400 || y > STRAN_H * 4 + 400 || pr < 0 || pr > 100) return { napaka: "Poteza ni v pravilni obliki." };
     }
-    poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.w !== undefined ? { w: Math.round(p.w * 10) / 10 } : {}), ...(p.k !== undefined ? { k: p.k } : {}), ...(p.r === 1 ? { r: 1 } : {}), t: t.slice() });
+    poteze.push({ o: p.o, b: p.b, d: p.d, ...(p.w !== undefined ? { w: Math.round(p.w * 10) / 10 } : {}), ...(p.k !== undefined ? { k: p.k } : {}), ...(p.r === 1 ? { r: 1 } : {}), ...(p.f === 1 ? { f: 1 } : {}), t: t.slice() });
   }
   // jeziček strani (ideja 16): ime (do 40 znakov) in barva 0–5; pj: 1 = odjemalec pozna jezičke
   let jz;

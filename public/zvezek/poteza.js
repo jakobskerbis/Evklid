@@ -89,8 +89,13 @@ const sirinaZ = (s) => (cistaSirina(s.o, s.w) ? { w: cistaSirina(s.o, s.w) } : {
 export const VRSTE_PERESA = ["kemicni", "nalivno", "svincnik"];
 export const cistaVrsta = (o, k) => (o === "pero" && (k === 1 || k === 2) ? k : 0);
 const vrstaZ = (s) => (cistaVrsta(s.o, s.k) ? { k: s.k } : {});
-export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
-export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
+// Polnilo (funkcija 21): sklenjen raven lik peresa (pravokotnik, trikotnik, krog, mnogokotnik, elipsa) je lahko
+// zapolnjen s prosojno barvo črte (f: 1).
+export const zapolnljiva = (s) => s.o === "pero" && !!s.r && s.pts?.length >= 4 && Math.hypot(s.pts[0][0] - s.pts.at(-1)[0], s.pts[0][1] - s.pts.at(-1)[1]) <= 1;
+export const POLNILO_ALFA = 0.22;
+const polniloZ = (s) => (s.f === 1 && s.o === "pero" && s.r ? { f: 1 } : {});
+export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), ...polniloZ(s), t: kodiraj(s.pts) });
+export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), ...polniloZ(z), pts: dekodiraj(z.t) });
 
 export function okvir(pts) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -163,6 +168,7 @@ export function razrezi(s, x, y, r) {
     .flatMap((k) => {
       const n = { ...s, pts: k, okvir: okvir(k) };
       delete n._pot;
+      delete n.f; // kos lika ni več sklenjen: brez polnila (funkcija 21)
       return razdeli(n).map((d) => (d === n ? d : { ...d, okvir: okvir(d.pts) }));
     });
 }

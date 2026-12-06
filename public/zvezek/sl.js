@@ -78,7 +78,7 @@ export default {
   "zv.err.zvezek_poln": "Zvezki so polni. Izbriši kakšno staro stran ali zvezek.",
   "zv.err.zvezek_zadnja": "Zvezek mora imeti vsaj eno stran.",
   "zv.err.other": "Ni uspelo. Poskusi znova.",
-  "zv.hint": "Zadrži pisalo na koncu poteze in črta, krog, trikotnik ali pravokotnik se zravna. Počečkaj čez zapisano, da ga zbrišeš.",
+  "zv.hint": "Zadrži pisalo na koncu poteze in črta, puščica, krog, elipsa, trikotnik, pravokotnik ali mnogokotnik se zravna. Počečkaj čez zapisano, da ga zbrišeš.",
   "zv.style": "Barva in debelina",
   "zv.palette": "Več barv in debelina",
   "zv.palette.title": "Barva in debelina",
@@ -357,4 +357,6 @@ export default {
   "zv.pen.kemicni": "Kemični",
   "zv.pen.nalivno": "Nalivno pero",
   "zv.pen.svincnik": "Svinčnik",
+  "zv.sel.fill": "Zapolni lik ali odstrani polnilo",
+  "zv.sel.fillNone": "Zapolniš lahko le sklenjen raven lik. Nariši ga in na koncu pisalo zadrži, da se zravna.",
 };
