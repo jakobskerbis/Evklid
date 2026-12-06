@@ -17,28 +17,39 @@ namespace Evklid.Jedro.MaturaVR
 open MeasureTheory intervalIntegral
 
 /-- LOG-001: Kandidat za formalno referenčno trditev. -/
-theorem log_001 (P : Prop) : ¬¬P ↔ P := by classical; tauto
+theorem log_001 (P : Prop) : ¬¬P ↔ P := by
+  classical
+  tauto
 
 /-- LOG-002: Kandidat za formalno referenčno trditev. -/
-theorem log_002 (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by classical; tauto
+theorem log_002 (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by
+  classical
+  tauto
 
 /-- LOG-003: Kandidat za formalno referenčno trditev. -/
 theorem log_003 (P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q := by tauto
 
 /-- LOG-004: Kandidat za formalno referenčno trditev. -/
-theorem log_004 (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by classical; tauto
+theorem log_004 (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by
+  classical
+  tauto
 
 /-- LOG-005: Kandidat za formalno referenčno trditev. -/
-theorem log_005 (P Q : Prop) : (P → Q) ↔ (¬Q → ¬P) := by classical; tauto
+theorem log_005 (P Q : Prop) : (P → Q) ↔ (¬Q → ¬P) := by
+  classical
+  tauto
 
 /-- LOG-006: Kandidat za formalno referenčno trditev. -/
 theorem log_006 (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by tauto
 
 /-- LOG-007: Kandidat za formalno referenčno trditev. -/
-theorem log_007 (α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x := by classical; push_neg <;> rfl
+theorem log_007 (α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x := by
+  classical
+  push Not
 
 /-- LOG-008: Kandidat za formalno referenčno trditev. -/
-theorem log_008 (α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := by push_neg <;> rfl
+theorem log_008 (α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := by
+  push Not
 
 /-- LOG-009: Kandidat za formalno referenčno trditev. -/
 theorem log_009 (P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R)) := by tauto
@@ -103,7 +114,7 @@ theorem num_013 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b+c/d=(a*d+b*c
 example := num_013 1 2 1 3 (by norm_num) (by norm_num)
 
 /-- NUM-014: Kandidat za formalno referenčno trditev. -/
-theorem num_014 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d) := by field_simp [hb, hd] <;> ring
+theorem num_014 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d) := by field_simp [hb, hd]
 example := num_014 3 4 1 2 (by norm_num) (by norm_num)
 
 /-- NUM-015: Kandidat za formalno referenčno trditev. -/
@@ -111,7 +122,7 @@ theorem num_015 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : (a/b)*(c/d)=a*c/
 example := num_015 1 2 2 3 (by norm_num) (by norm_num)
 
 /-- NUM-016: Kandidat za formalno referenčno trditev. -/
-theorem num_016 (a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c) := by field_simp [hb, hc, hd] <;> ring
+theorem num_016 (a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c) := by field_simp [hb, hc, hd]
 example := num_016 3 4 1 2 (by norm_num) (by norm_num)
 
 /-- NUM-017: Kandidat za formalno referenčno trditev. -/
@@ -119,15 +130,16 @@ theorem num_017 (a b c : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) : a*c/(b*c)=a/b := (
 example := num_017 1 2 3 (by norm_num) (by norm_num)
 
 /-- NUM-018: Kandidat za formalno referenčno trditev. -/
-theorem num_018 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c := div_eq_div_iff hb hd
+theorem num_018 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c := by
+  simpa only [mul_comm c b] using (div_eq_div_iff hb hd : a / b = c / d ↔ a*d = c*b)
 example := num_018 1 2 2 4 (by norm_num) (by norm_num)
 
 /-- NUM-021: Kandidat za formalno referenčno trditev. -/
 theorem num_021 (x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x) := ⟨fun h => abs_of_nonneg h, fun h => abs_of_neg h⟩
 
 /-- NUM-022: Kandidat za formalno referenčno trditev. -/
-theorem num_022 (x y : ℝ) : |x*y|=|x|*|y| ∧ (y ≠ 0 → |x/y|=|x|/|y|) := ⟨abs_mul x y, fun _ => abs_div x y⟩
-example : |(-3 : ℝ)*0| = |-3|*|0| := (num_022 (-3) 0).1
+theorem num_022 (x y : ℝ) : |x*y| = |x| * |y| ∧ (y ≠ 0 → |x/y| = |x| / |y|) := ⟨abs_mul x y, fun _ => abs_div x y⟩
+example : |(-3 : ℝ)*0| = |(-3 : ℝ)| * |(0 : ℝ)| := (num_022 (-3) 0).1
 
 /-- NUM-023: Kandidat za formalno referenčno trditev. -/
 theorem num_023 (x y : ℝ) : |x+y| ≤ |x|+|y| := abs_add_le x y
@@ -142,8 +154,15 @@ theorem num_025 (x a : ℝ) : (0 ≤ a → (|x| = a ↔ x=a ∨ x= -a)) ∧ (a <
 /-- NUM-026: Kandidat za formalno referenčno trditev. -/
 theorem num_026 (x a : ℝ) : (|x| < a ↔ -a < x ∧ x < a) ∧ (|x| ≤ a ↔ -a ≤ x ∧ x ≤ a) ∧ (a < |x| ↔ x < -a ∨ a < x) ∧ (a ≤ |x| ↔ x ≤ -a ∨ a ≤ x) := by
   refine ⟨abs_lt, abs_le, ?_, ?_⟩
-  · rw [lt_abs]; tauto
-  · rw [le_abs']; tauto
+  · rw [lt_abs]
+    constructor
+    · rintro (h | h)
+      · exact Or.inr h
+      · exact Or.inl (by linarith)
+    · rintro (h | h)
+      · exact Or.inr (by linarith)
+      · exact Or.inl h
+  · rw [le_abs']
 
 /-- ALG-001: Kandidat za formalno referenčno trditev. -/
 theorem alg_001 (a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2 := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kvadrat_vsote a b
@@ -184,7 +203,7 @@ theorem alg_012 (a b c : ℝ) : (a=b ↔ a+c=b+c) ∧ (c ≠ 0 → (a=b ↔ a*c=
       rcases mul_eq_zero.mp he with hz | hz
       · linarith
       · exact (hc hz).elim
-example : (2 : ℝ) = 2 ↔ 2 + 0 = 2 + 0 := (alg_012 2 2 0).1
+example : (2 : ℝ) = 2 ↔ (2 : ℝ) + 0 = 2 + 0 := (alg_012 2 2 0).1
 
 /-- ALG-013: Kandidat za formalno referenčno trditev. -/
 theorem alg_013 (a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0)) := by
@@ -252,7 +271,9 @@ theorem pow_013 (u v : ℝ) : (0 ≤ u ∧ Real.sqrt u = v) ↔ (u=v^2 ∧ 0 ≤
 
 /-- FUN-004: Kandidat za formalno referenčno trditev. -/
 theorem fun_004 (f : ℝ → ℝ) (a b h k u : ℝ) (hb : b ≠ 0) : a*f (b*((u/b+h)-h))+k = a*f u+k := by
-  have he : b*((u/b+h)-h)=u := by field_simp [hb] <;> ring
+  have he : b*((u/b+h)-h)=u := by
+    field_simp [hb]
+    ring
   rw [he]
 example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)
 
@@ -260,7 +281,9 @@ example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)
 theorem fun_015 (α : Type) (P Q : α → Prop) (x : α) : x ∈ ({x | P x} ∩ {x | Q x} : Set α) ↔ P x ∧ Q x := Iff.rfl
 
 /-- FUN-018: Kandidat za formalno referenčno trditev. -/
-theorem fun_018 (a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a) := by field_simp [ha] <;> ring
+theorem fun_018 (a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a) := by
+  field_simp [ha]
+  ring
 example := fun_018 2 4 1 3 (by norm_num)
 
 /-- FUN-040: Kandidat za formalno referenčno trditev. -/
@@ -323,7 +346,7 @@ theorem fun_050 (x : ℝ) (hx : Real.cos (x/2) ≠ 0) : Real.tan (x/2) = Real.si
       (congrArg Real.cos he).trans (Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega (x/2)).1
     nlinarith [Real.sin_sq_add_cos_sq (x/2)]
   rw [Real.tan_eq_sin_div_cos, hs, hc]
-  field_simp [hx] <;> ring
+  field_simp [hx]
 example := fun_050 0 (by simp)
 
 /-- DER-012: Arksinus in arkus kosinus; arktangens ima ločen izrek. -/
@@ -360,5 +383,126 @@ example := pow_001_zpow 2 (-2) 3 (by norm_num)
 /-- POW-003: realna eksponenta, pozitivna osnova. -/
 theorem pow_003_rpow (a m n : ℝ) (ha : 0 < a) : (a^m)^n=a^(m*n) := (Real.rpow_mul (le_of_lt ha) m n).symm
 example := pow_003_rpow 2 3 4 (by norm_num)
+
+/-- NUM-006: Celoštevilsko deljenje in enoličnost količnika ter ostanka. -/
+theorem num_006 (a b q r : ℤ) (hb : 0 < b) : (a / b = q ∧ a % b = r) ↔ (a = b*q+r ∧ 0 ≤ r ∧ r < b) := by
+  constructor
+  · intro h
+    obtain ⟨he, hn, hl⟩ := (Int.ediv_emod_unique hb).mp h
+    exact ⟨by linarith, hn, hl⟩
+  · rintro ⟨he, hn, hl⟩
+    exact (Int.ediv_emod_unique hb).mpr ⟨by linarith, hn, hl⟩
+example := num_006 (-17) 5 (-4) 3 (by norm_num)
+
+/-- NUM-007: Delno: naravna števila, celoštevilska razširitev odprta. -/
+theorem num_007 (a b : ℕ) (_hb : 0 < b) : Nat.gcd a b = Nat.gcd b (a % b) := by
+  calc
+    Nat.gcd a b = Nat.gcd b a := Nat.gcd_comm a b
+    _ = Nat.gcd (a % b) b := Nat.gcd_rec b a
+    _ = Nat.gcd b (a % b) := Nat.gcd_comm _ _
+example := num_007 48 18 (by norm_num)
+
+/-- NUM-020: Odstotna sprememba, predznačen p. -/
+theorem num_020 (C p : ℝ) : C + C*p/100 = C*(1+p/100) := by ring
+
+
+/-- NUM-027: Delno: absolutna napaka, relativna še odprta. -/
+theorem num_027 (a x e : ℝ) : |a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e := by
+  rw [abs_le]
+  constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
+
+
+/-- NUM-028: Splošni meji vsote in produkta; ne velja kot pravilo za količnik. -/
+theorem num_028 (x y dx dy : ℝ) : |dx+dy| ≤ |dx| + |dy| ∧ |(x+dx)*(y+dy)-x*y| ≤ |x| * |dy| + |y| * |dx| + |dx*dy| := by
+  refine ⟨abs_add_le dx dy, ?_⟩
+  have he : (x+dx)*(y+dy)-x*y = (x*dy+y*dx)+dx*dy := by ring
+  rw [he]
+  calc
+    |(x*dy+y*dx)+dx*dy| ≤ |x*dy+y*dx| + |dx*dy| := abs_add_le _ _
+    _ ≤ (|x*dy| + |y*dx|) + |dx*dy| := by linarith [abs_add_le (x*dy) (y*dx)]
+    _ = |x| * |dy| + |y| * |dx| + |dx*dy| := by rw [abs_mul x dy, abs_mul y dx]
+
+
+/-- ALG-014: Stroga in nestriktna neenakost; znak faktorja. -/
+theorem alg_014 (a b c : ℝ) : (a<b ↔ a+c<b+c) ∧ (a≤b ↔ a+c≤b+c) ∧ (0<c → ((a<b ↔ a*c<b*c) ∧ (a≤b ↔ a*c≤b*c))) ∧ (c<0 → ((a<b ↔ b*c<a*c) ∧ (a≤b ↔ b*c≤a*c))) := by
+  refine ⟨(add_lt_add_iff_right c).symm, (add_le_add_iff_right c).symm, ?_, ?_⟩
+  · intro hc
+    exact ⟨(mul_lt_mul_right₀ hc).symm, (mul_le_mul_right₀ hc).symm⟩
+  · intro hc
+    exact ⟨(mul_lt_mul_right_of_neg hc).symm, (mul_le_mul_right_of_neg hc).symm⟩
+
+
+/-- ALG-015: Vseh 12 kombinacij znaka koeficienta in neenakosti. -/
+theorem alg_015 (a b x : ℝ) :
+    (0<a → ((0<a*x+b ↔ -b/a<x) ∧ (0≤a*x+b ↔ -b/a≤x) ∧ (a*x+b<0 ↔ x< -b/a) ∧ (a*x+b≤0 ↔ x≤ -b/a))) ∧
+    (a<0 → ((0<a*x+b ↔ x< -b/a) ∧ (0≤a*x+b ↔ x≤ -b/a) ∧ (a*x+b<0 ↔ -b/a<x) ∧ (a*x+b≤0 ↔ -b/a≤x))) ∧
+    (a=0 → ((0<a*x+b ↔ 0<b) ∧ (0≤a*x+b ↔ 0≤b) ∧ (a*x+b<0 ↔ b<0) ∧ (a*x+b≤0 ↔ b≤0))) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ha
+    rw [div_lt_iff₀ ha, div_le_iff₀ ha, lt_div_iff₀ ha, le_div_iff₀ ha]
+    constructor
+    · constructor <;> intro h <;> linarith
+    · constructor
+      · constructor <;> intro h <;> linarith
+      · constructor <;> constructor <;> intro h <;> linarith
+  · intro ha
+    rw [lt_div_iff_of_neg ha, le_div_iff_of_neg ha, div_lt_iff_of_neg ha, div_le_iff_of_neg ha]
+    constructor
+    · constructor <;> intro h <;> linarith
+    · constructor
+      · constructor <;> intro h <;> linarith
+      · constructor <;> constructor <;> intro h <;> linarith
+  · intro ha
+    simp [ha]
+
+
+/-- ALG-018: Vsi štirje znaki racionalne neenakosti. -/
+theorem alg_018 (p q : ℝ) (hq : q ≠ 0) :
+    (0<p/q ↔ (0<p ∧ 0<q) ∨ (p<0 ∧ q<0)) ∧
+    (p/q<0 ↔ (p<0 ∧ 0<q) ∨ (0<p ∧ q<0)) ∧
+    (0≤p/q ↔ (0≤p ∧ 0<q) ∨ (p≤0 ∧ q<0)) ∧
+    (p/q≤0 ↔ (p≤0 ∧ 0<q) ∨ (0≤p ∧ q<0)) := by
+  rcases lt_or_gt_of_ne hq with hn | hp
+  · rw [lt_div_iff_of_neg hn, div_lt_iff_of_neg hn, le_div_iff_of_neg hn, div_le_iff_of_neg hn]
+    simp [hn, not_lt_of_ge (le_of_lt hn)]
+  · rw [lt_div_iff₀ hp, div_lt_iff₀ hp, le_div_iff₀ hp, div_le_iff₀ hp]
+    simp [hp, not_lt_of_ge (le_of_lt hp)]
+example := alg_018 0 (-2) (by norm_num)
+
+/-- POW-002: Količnik potenc s celima eksponentoma. -/
+theorem pow_002 (a : ℝ) (m n : ℤ) (ha : a ≠ 0) : a^m/a^n=a^(m-n) := (zpow_sub₀ ha m n).symm
+example := pow_002 2 1 3 (by norm_num)
+
+/-- POW-012: Racionalizacija vsote korenov. -/
+theorem pow_012 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≠ b) : 1/(Real.sqrt a+Real.sqrt b)=(Real.sqrt a-Real.sqrt b)/(a-b) := by
+  have h₁ := Real.sq_sqrt ha
+  have h₂ := Real.sq_sqrt hb
+  have hsum : Real.sqrt a+Real.sqrt b ≠ 0 := by
+    intro h
+    have hza : Real.sqrt a=0 := by linarith [Real.sqrt_nonneg a, Real.sqrt_nonneg b]
+    have hzb : Real.sqrt b=0 := by linarith [Real.sqrt_nonneg a, Real.sqrt_nonneg b]
+    apply hab
+    rw [hza] at h₁
+    rw [hzb] at h₂
+    linarith
+  field_simp [hsum, sub_ne_zero.mpr hab]
+  nlinarith [h₁,h₂]
+example := pow_012 4 1 (by norm_num) (by norm_num) (by norm_num)
+
+/-- FUN-013: Cramer pri neničelni determinanti; degenerirani sistem ločeno. -/
+theorem fun_013 (a b c d e f x y : ℝ) (hD : a*c-b*d ≠ 0) :
+    (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e*c-b*f)/(a*c-b*d) ∧ y=(a*f-d*e)/(a*c-b*d)) := by
+  rw [eq_div_iff hD, eq_div_iff hD]
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    constructor
+    · linear_combination c*h₁-b*h₂
+    · linear_combination a*h₂-d*h₁
+  · rintro ⟨h₁,h₂⟩
+    have he : (a*x+b*y-e)*(a*c-b*d)=0 := by linear_combination a*h₁+b*h₂
+    have hf : (d*x+c*y-f)*(a*c-b*d)=0 := by linear_combination d*h₁+c*h₂
+    exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_right hD), sub_eq_zero.mp ((mul_eq_zero.mp hf).resolve_right hD)⟩
+example := fun_013 1 0 1 0 2 3 2 3 (by norm_num)
+
 
 end Evklid.Jedro.MaturaVR
