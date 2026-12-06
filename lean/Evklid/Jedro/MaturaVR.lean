@@ -1,0 +1,313 @@
+module
+
+public import Mathlib
+public import Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi
+public import Evklid.Lekcije.MAT_SS_1.Mnozice
+public import Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc
+public import Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi
+public import Evklid.Lekcije.MAT_SS_2.Koreni
+public import Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki
+public import Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral
+public import Evklid.Lekcije.MAT_SS_4.Odvod
+
+public section
+
+namespace Evklid.Jedro.MaturaVR
+
+/-- LOG-001: Kandidat za formalno referenčno trditev. -/
+theorem log_001 (P : Prop) : ¬¬P ↔ P := by classical; tauto
+
+/-- LOG-002: Kandidat za formalno referenčno trditev. -/
+theorem log_002 (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by classical; tauto
+
+/-- LOG-003: Kandidat za formalno referenčno trditev. -/
+theorem log_003 (P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q := by tauto
+
+/-- LOG-004: Kandidat za formalno referenčno trditev. -/
+theorem log_004 (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by classical; tauto
+
+/-- LOG-005: Kandidat za formalno referenčno trditev. -/
+theorem log_005 (P Q : Prop) : (P → Q) ↔ (¬Q → ¬P) := by classical; tauto
+
+/-- LOG-006: Kandidat za formalno referenčno trditev. -/
+theorem log_006 (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by tauto
+
+/-- LOG-007: Kandidat za formalno referenčno trditev. -/
+theorem log_007 (α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x := by classical; push_neg <;> rfl
+
+/-- LOG-008: Kandidat za formalno referenčno trditev. -/
+theorem log_008 (α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := by push_neg <;> rfl
+
+/-- LOG-009: Kandidat za formalno referenčno trditev. -/
+theorem log_009 (P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R)) := by tauto
+
+/-- LOG-010: Kandidat za formalno referenčno trditev. -/
+theorem log_010 (α : Type) (P : α → Prop) (h : ∃ x, ¬ P x) : ¬ ∀ x, P x := by
+  intro hall
+  obtain ⟨x, hx⟩ := h
+  exact hx (hall x)
+example := log_010 ℕ (fun n => n = 1) ⟨0, by norm_num⟩
+
+/-- SET-001: Kandidat za formalno referenčno trditev. -/
+theorem set_001 (α : Type) (A B : Set α) (x : α) : (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B) := ⟨Iff.rfl, Iff.rfl⟩
+
+/-- SET-002: Kandidat za formalno referenčno trditev. -/
+theorem set_002 (α : Type) (A B : Set α) (x : α) : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B := Iff.rfl
+
+/-- SET-003: Kandidat za formalno referenčno trditev. -/
+theorem set_003 (α : Type) (A B : Set α) : A ⊆ B ↔ ∀ x ∈ A, x ∈ B := by
+  constructor
+  · intro h x hx
+    exact h hx
+  · intro h x hx
+    exact h x hx
+
+/-- SET-004: Kandidat za formalno referenčno trditev. -/
+theorem set_004 (α : Type) (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A := (Evklid.Lekcije.MAT_SS_1.Mnozice.enakost_podmnozica A B).1
+
+/-- SET-005: Kandidat za formalno referenčno trditev. -/
+theorem set_005 (α : Type) (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := Evklid.Lekcije.MAT_SS_1.Mnozice.de_morgan A B
+
+/-- SET-006: Kandidat za formalno referenčno trditev. -/
+theorem set_006 (α : Type) (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := (Evklid.Lekcije.MAT_SS_1.Mnozice.distributivnost A B C).1
+
+/-- SET-009: Kandidat za formalno referenčno trditev. -/
+theorem set_009 (a b x : ℝ) : (x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b) ∧ (x ∈ Set.Ioo a b ↔ a < x ∧ x < b) := ⟨Iff.rfl, Iff.rfl⟩
+
+/-- NUM-001: Kandidat za formalno referenčno trditev. -/
+theorem num_001 (R : Type) [CommRing R] (a b c : R) : a+b=b+a ∧ a*b=b*a ∧ (a+b)+c=a+(b+c) ∧ (a*b)*c=a*(b*c) := ⟨add_comm a b, mul_comm a b, add_assoc a b c, mul_assoc a b c⟩
+
+/-- NUM-002: Kandidat za formalno referenčno trditev. -/
+theorem num_002 (R : Type) [CommRing R] (a b c : R) : a*(b+c)=a*b+a*c := mul_add a b c
+
+/-- NUM-003: Kandidat za formalno referenčno trditev. -/
+theorem num_003 (R : Type) [CommRing R] (a : R) : a+0=a ∧ a*1=a ∧ a+(-a)=0 := by simp
+
+/-- NUM-004: Kandidat za formalno referenčno trditev. -/
+theorem num_004 (a b : ℤ) : a ∣ b ↔ ∃ k : ℤ, b = a*k := Iff.rfl
+
+/-- NUM-005: Kandidat za formalno referenčno trditev. -/
+theorem num_005 (a b c : ℤ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c := dvd_trans hab hbc
+example := num_005 2 4 8 (by decide) (by decide)
+
+/-- NUM-011: Kandidat za formalno referenčno trditev. -/
+theorem num_011 (P : ℕ → Prop) (h0 : P 0) (hs : ∀ n : ℕ, P n → P (n+1)) (n : ℕ) : P n := by induction n with
+  | zero => exact h0
+  | succ n ih => exact hs n ih
+example := num_011 (fun n => n = n) rfl (fun _ _ => rfl) 5
+
+/-- NUM-013: Kandidat za formalno referenčno trditev. -/
+theorem num_013 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b+c/d=(a*d+b*c)/(b*d) := (Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.razlicna_imenovalca a b c d hb hd).2
+example := num_013 1 2 1 3 (by norm_num) (by norm_num)
+
+/-- NUM-014: Kandidat za formalno referenčno trditev. -/
+theorem num_014 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d) := by field_simp [hb, hd] <;> ring
+example := num_014 3 4 1 2 (by norm_num) (by norm_num)
+
+/-- NUM-015: Kandidat za formalno referenčno trditev. -/
+theorem num_015 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : (a/b)*(c/d)=a*c/(b*d) := Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.mnozenje a b c d hb hd
+example := num_015 1 2 2 3 (by norm_num) (by norm_num)
+
+/-- NUM-016: Kandidat za formalno referenčno trditev. -/
+theorem num_016 (a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c) := by field_simp [hb, hc, hd] <;> ring
+example := num_016 3 4 1 2 (by norm_num) (by norm_num)
+
+/-- NUM-017: Kandidat za formalno referenčno trditev. -/
+theorem num_017 (a b c : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) : a*c/(b*c)=a/b := (Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.krajsanje a b c hb hc).2.2
+example := num_017 1 2 3 (by norm_num) (by norm_num)
+
+/-- NUM-018: Kandidat za formalno referenčno trditev. -/
+theorem num_018 (a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c := div_eq_div_iff hb hd
+example := num_018 1 2 2 4 (by norm_num) (by norm_num)
+
+/-- NUM-021: Kandidat za formalno referenčno trditev. -/
+theorem num_021 (x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x) := ⟨fun h => abs_of_nonneg h, fun h => abs_of_neg h⟩
+
+/-- NUM-022: Kandidat za formalno referenčno trditev. -/
+theorem num_022 (x y : ℝ) (_hy : y ≠ 0) : |x*y|=|x|*|y| ∧ |x/y|=|x|/|y| := ⟨abs_mul x y, abs_div x y⟩
+example := num_022 (-3) 2 (by norm_num)
+
+/-- NUM-023: Kandidat za formalno referenčno trditev. -/
+theorem num_023 (x y : ℝ) : |x+y| ≤ |x|+|y| := abs_add_le x y
+
+/-- NUM-024: Kandidat za formalno referenčno trditev. -/
+theorem num_024 (x y : ℝ) : dist x y = |x-y| := Real.dist_eq x y
+
+/-- NUM-025: Kandidat za formalno referenčno trditev. -/
+theorem num_025 (x a : ℝ) : (0 ≤ a → (|x| = a ↔ x=a ∨ x= -a)) ∧ (a < 0 → |x| ≠ a) := by
+  exact ⟨fun ha => abs_eq ha, fun ha h => by linarith [abs_nonneg x]⟩
+
+/-- NUM-026: Kandidat za formalno referenčno trditev. -/
+theorem num_026 (x a : ℝ) : (|x| < a ↔ -a < x ∧ x < a) ∧ (|x| ≤ a ↔ -a ≤ x ∧ x ≤ a) ∧ (a < |x| ↔ x < -a ∨ a < x) ∧ (a ≤ |x| ↔ x ≤ -a ∨ a ≤ x) := by
+  refine ⟨abs_lt, abs_le, ?_, ?_⟩
+  · rw [lt_abs]; tauto
+  · rw [le_abs']; tauto
+
+/-- ALG-001: Kandidat za formalno referenčno trditev. -/
+theorem alg_001 (a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2 := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kvadrat_vsote a b
+
+/-- ALG-002: Kandidat za formalno referenčno trditev. -/
+theorem alg_002 (a b : ℝ) : (a-b)^2=a^2-2*a*b+b^2 := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kvadrat_razlike a b
+
+/-- ALG-003: Kandidat za formalno referenčno trditev. -/
+theorem alg_003 (a b : ℝ) : a^2-b^2=(a-b)*(a+b) := by rw [mul_comm (a-b), Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.vsota_krat_razlika]
+
+/-- ALG-004: Kandidat za formalno referenčno trditev. -/
+theorem alg_004 (a b : ℝ) : (a+b)^3=a^3+3*a^2*b+3*a*b^2+b^3 := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kub_vsote a b
+
+/-- ALG-005: Kandidat za formalno referenčno trditev. -/
+theorem alg_005 (a b : ℝ) : (a-b)^3=a^3-3*a^2*b+3*a*b^2-b^3 := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kub_razlike a b
+
+/-- ALG-006: Kandidat za formalno referenčno trditev. -/
+theorem alg_006 (a b : ℝ) : a^3+b^3=(a+b)*(a^2-a*b+b^2) := (Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.vsota_kubov a b).2.2
+
+/-- ALG-007: Kandidat za formalno referenčno trditev. -/
+theorem alg_007 (a b : ℝ) : a^3-b^3=(a-b)*(a^2+a*b+b^2) := Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.razlika_kubov a b
+
+/-- ALG-010: Kandidat za formalno referenčno trditev. -/
+theorem alg_010 (a b c x y : ℝ) : a*b+a*c=a*(b+c) ∧ a*x+a*y+b*x+b*y=(a+b)*(x+y) := by constructor <;> ring
+
+/-- ALG-011: Kandidat za formalno referenčno trditev. -/
+theorem alg_011 (a b : ℝ) : a*b=0 ↔ a=0 ∨ b=0 := mul_eq_zero
+
+/-- ALG-012: Kandidat za formalno referenčno trditev. -/
+theorem alg_012 (a b c : ℝ) (hc : c ≠ 0) : (a=b ↔ a+c=b+c) ∧ (a=b ↔ a*c=b*c) := by
+  constructor
+  · constructor <;> intro h <;> linarith
+  · constructor
+    · intro h; rw [h]
+    · intro h
+      have he : (a-b)*c=0 := by nlinarith
+      rcases mul_eq_zero.mp he with hz | hz
+      · linarith
+      · exact (hc hz).elim
+example := alg_012 2 2 3 (by norm_num)
+
+/-- ALG-013: Kandidat za formalno referenčno trditev. -/
+theorem alg_013 (a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0)) := by
+  constructor
+  · intro ha
+    constructor
+    · intro h
+      apply (eq_div_iff ha).2
+      nlinarith
+    · intro h
+      have hh := (eq_div_iff ha).1 h
+      nlinarith
+  · intro ha; simp [ha]
+
+/-- ALG-016: Kandidat za formalno referenčno trditev. -/
+theorem alg_016 (a b : ℝ) : (a=b → a^2=b^2) ∧ (a^2=b^2 ↔ a=b ∨ a= -b) := by
+  constructor
+  · intro h; rw [h]
+  · constructor
+    · intro h
+      have hh : (a-b)*(a+b)=0 := by nlinarith
+      rcases mul_eq_zero.mp hh with h₁ | h₂
+      · left; linarith
+      · right; linarith
+    · rintro (rfl | rfl) <;> ring
+
+/-- ALG-017: Kandidat za formalno referenčno trditev. -/
+theorem alg_017 (p q r s : ℝ) (hq : q ≠ 0) (hs : s ≠ 0) : p/q=r/s ↔ p*s=r*q := div_eq_div_iff hq hs
+example := alg_017 1 2 2 4 (by norm_num) (by norm_num)
+
+/-- POW-001: delno: naravni eksponenti -/
+theorem pow_001 (a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n) := Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.potenci a m n
+
+/-- POW-003: delno: naravni eksponenti -/
+theorem pow_003 (a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n) := (pow_mul a m n).symm
+
+/-- POW-004: Kandidat za formalno referenčno trditev. -/
+theorem pow_004 (a b : ℝ) (n : ℕ) (_hb : b ≠ 0) : (a*b)^n=a^n*b^n ∧ (a/b)^n=a^n/b^n := ⟨mul_pow a b n, div_pow a b n⟩
+example := pow_004 2 3 4 (by norm_num)
+
+/-- POW-006: Kandidat za formalno referenčno trditev. -/
+theorem pow_006 (a : ℝ) (ha : 0 ≤ a) : (Real.sqrt a)^2=a := Evklid.Lekcije.MAT_SS_2.Koreni.kvadrat_korena ha
+example := pow_006 0 (by norm_num)
+
+/-- POW-007: Kandidat za formalno referenčno trditev. -/
+theorem pow_007 (x : ℝ) : Real.sqrt (x^2)=|x| := Evklid.Lekcije.MAT_SS_2.Koreni.koren_kvadrata x
+
+/-- POW-008: Kandidat za formalno referenčno trditev. -/
+theorem pow_008 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt (a*b)=Real.sqrt a*Real.sqrt b := Evklid.Lekcije.MAT_SS_2.Koreni.koren_produkta ha hb
+example := pow_008 0 4 (by norm_num) (by norm_num)
+
+/-- POW-009: Kandidat za formalno referenčno trditev. -/
+theorem pow_009 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) : Real.sqrt (a/b)=Real.sqrt a/Real.sqrt b := Evklid.Lekcije.MAT_SS_2.Koreni.koren_kolicnika ha hb
+example := pow_009 4 9 (by norm_num) (by norm_num)
+
+/-- POW-013: Kandidat za formalno referenčno trditev. -/
+theorem pow_013 (u v : ℝ) : (0 ≤ u ∧ Real.sqrt u = v) ↔ (u=v^2 ∧ 0 ≤ v) := by
+  constructor
+  · rintro ⟨hu, h⟩
+    refine ⟨?_, ?_⟩
+    · calc u = (Real.sqrt u)^2 := (Real.sq_sqrt hu).symm
+           _ = v^2 := by rw [h]
+    · rw [← h]; exact Real.sqrt_nonneg u
+  · rintro ⟨rfl, hv⟩
+    exact ⟨sq_nonneg v, by rw [Real.sqrt_sq_eq_abs, abs_of_nonneg hv]⟩
+
+/-- FUN-004: Kandidat za formalno referenčno trditev. -/
+theorem fun_004 (f : ℝ → ℝ) (a b h k u : ℝ) (hb : b ≠ 0) : a*f (b*((u/b+h)-h))+k = a*f u+k := by
+  have he : b*((u/b+h)-h)=u := by field_simp [hb] <;> ring
+  rw [he]
+example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)
+
+/-- FUN-015: Kandidat za formalno referenčno trditev. -/
+theorem fun_015 (α : Type) (P Q : α → Prop) (x : α) : x ∈ ({x | P x} ∩ {x | Q x} : Set α) ↔ P x ∧ Q x := Iff.rfl
+
+/-- FUN-018: Kandidat za formalno referenčno trditev. -/
+theorem fun_018 (a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a) := by field_simp [ha] <;> ring
+example := fun_018 2 4 1 3 (by norm_num)
+
+/-- FUN-040: Kandidat za formalno referenčno trditev. -/
+theorem fun_040 (x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := Real.sin_sq_add_cos_sq x
+
+/-- FUN-045: Kandidat za formalno referenčno trditev. -/
+theorem fun_045 (x y : ℝ) : Real.sin (x+y)=Real.sin x*Real.cos y+Real.cos x*Real.sin y ∧ Real.sin (x-y)=Real.sin x*Real.cos y-Real.cos x*Real.sin y := ⟨Real.sin_add x y, Real.sin_sub x y⟩
+
+/-- FUN-046: Kandidat za formalno referenčno trditev. -/
+theorem fun_046 (x y : ℝ) : Real.cos (x+y)=Real.cos x*Real.cos y-Real.sin x*Real.sin y ∧ Real.cos (x-y)=Real.cos x*Real.cos y+Real.sin x*Real.sin y := ⟨Real.cos_add x y, Real.cos_sub x y⟩
+
+/-- FUN-048: Kandidat za formalno referenčno trditev. -/
+theorem fun_048 (x : ℝ) : Real.sin (2*x)=2*Real.sin x*Real.cos x ∧ Real.cos (2*x)=Real.cos x^2-Real.sin x^2 ∧ Real.cos (2*x)=1-2*Real.sin x^2 ∧ Real.cos (2*x)=2*Real.cos x^2-1 := by
+  have hc := Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega x
+  exact ⟨Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_dvojnega x, hc.1, hc.1.trans hc.2.1, (hc.1.trans hc.2.1).trans hc.2.2⟩
+
+/-- FUN-051: Kandidat za formalno referenčno trditev. -/
+theorem fun_051 (x y : ℝ) : Real.sin x+Real.sin y=2*Real.sin ((x+y)/2)*Real.cos ((x-y)/2) ∧ Real.sin x-Real.sin y=2*Real.cos ((x+y)/2)*Real.sin ((x-y)/2) := ⟨Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_plus_sin x y, Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_minus_sin x y⟩
+
+/-- FUN-052: Kandidat za formalno referenčno trditev. -/
+theorem fun_052 (x y : ℝ) : Real.cos x+Real.cos y=2*Real.cos ((x+y)/2)*Real.cos ((x-y)/2) := Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.cos_plus_cos x y
+
+/-- FUN-053: Kandidat za formalno referenčno trditev. -/
+theorem fun_053 (x y : ℝ) : Real.cos x-Real.cos y= -2*Real.sin ((x+y)/2)*Real.sin ((x-y)/2) := Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.cos_minus_cos x y
+
+/-- FUN-054: Kandidat za formalno referenčno trditev. -/
+theorem fun_054 (x y : ℝ) : 2*Real.sin x*Real.cos y=Real.sin (x+y)+Real.sin (x-y) ∧ 2*Real.cos x*Real.cos y=Real.cos (x+y)+Real.cos (x-y) ∧ 2*Real.sin x*Real.sin y=Real.cos (x-y)-Real.cos (x+y) := by
+  rw [Real.sin_add, Real.sin_sub, Real.cos_add, Real.cos_sub]
+  constructor
+  · ring
+  · constructor <;> ring
+
+/-- DER-002: Kandidat za formalno referenčno trditev. -/
+theorem der_002 (c x : ℝ) : HasDerivAt (fun x : ℝ => x) 1 x ∧ HasDerivAt (fun _ : ℝ => c) 0 x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_x_in_konstante c x
+
+/-- INT-006: delno: lokalni odvod primitive; enolicnost na intervalu ločeno -/
+theorem int_006 (C x : ℝ) : HasDerivAt (fun x => -Real.cos x+C) (Real.sin x) x ∧ HasDerivAt (fun x => Real.sin x+C) (Real.cos x) x := ⟨Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_sin C x, Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_cos C x⟩
+
+/-- STA-008: delno: lastnost korena, povezava s podatki se manjka -/
+theorem sta_008 (v : ℝ) (hv : 0 ≤ v) : 0 ≤ Real.sqrt v ∧ (Real.sqrt v)^2=v := ⟨Real.sqrt_nonneg v, Real.sq_sqrt hv⟩
+example := sta_008 0 (by norm_num)
+
+-- Robni in negativni primeri: šolske delne operacije niso totalne Leanove operacije.
+example : ¬ ((0 : ℝ) ≠ 0) := by norm_num
+example : ¬ (0 ≤ (-1 : ℝ) ∧ Real.sqrt (-1) = 0) := by norm_num
+example : Real.sqrt ((-3 : ℝ)^2) = 3 := by rw [Real.sqrt_sq_eq_abs]; norm_num
+example : ¬ ((-3 : ℝ)^2 = 3^2 ∧ (-3 : ℝ) = 3) := by norm_num
+example : ¬ ((2 : ℝ)^2 + (3 : ℝ)^2 = (2+3)^2) := by norm_num
+example : (0 : ℝ) / 0 = 0 := by simp
+example : ¬ ((0 : ℝ) ≠ 0 ∧ (0 : ℝ) / 0 = 0) := by norm_num
+
+end Evklid.Jedro.MaturaVR
