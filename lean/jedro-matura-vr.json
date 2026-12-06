@@ -1597,6 +1597,14 @@
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
         }
+      ],
+      "dodatni_podpisi": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_001_zpow",
+          "formalni_tip": "(a : ℝ) (m n : ℤ) (ha : a ≠ 0) : a^m*a^n=a^(m+n)",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
       ]
     },
     {
@@ -1651,6 +1659,14 @@
           "formalni_tip": "(a : ℝ) (m n : ℤ) : (a^m)^n=a^(m*n)",
           "obseg_osnutka": "Potenca potence tudi pri celoštevilskih eksponentih.",
           "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ],
+      "dodatni_podpisi": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_003_rpow",
+          "formalni_tip": "(a m n : ℝ) (ha : 0 < a) : (a^m)^n=a^(m*n)",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
         }
@@ -1806,7 +1822,7 @@
       "dopolnitve_osnutka": [
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_racionalni_stevec",
-          "formalni_tip": "(a : ℝ) (m n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m",
+          "formalni_tip": "(a : ℝ) (m n : ℕ) (ha : 0<a) (_hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m",
           "obseg_osnutka": "Splošni števec racionalnega eksponenta, pozitivna osnova.",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
@@ -5378,6 +5394,14 @@
       "prica": "example := der_012 0 (by norm_num)",
       "dodatni_izreki": [
         "Evklid.Jedro.MaturaVR.der_012_arctan"
+      ],
+      "dodatni_podpisi": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.der_012_arctan",
+          "formalni_tip": "(x : ℝ) : HasDerivAt Real.arctan (1/(1+x^2)) x",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
       ]
     },
     {
@@ -5825,6 +5849,14 @@
       "prica": "example := int_008 0 0 (by norm_num)",
       "dodatni_izreki": [
         "Evklid.Jedro.MaturaVR.int_008_arctan"
+      ],
+      "dodatni_podpisi": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.int_008_arctan",
+          "formalni_tip": "(C x : ℝ) : HasDerivAt (fun t => Real.arctan t+C) (1/(1+x^2)) x",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
       ]
     },
     {
@@ -6721,7 +6753,7 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(s : Finset ℝ) (h : s.Nonempty) : 0≤s.max' h-s.min' h ∧ ∀ x∈s, ∀ y∈s, x-y≤s.max' h-s.min' h",
+      "formalni_tip": "(s : Finset ℝ) (h : s.Nonempty) : 0 ≤ Finset.max' s h - Finset.min' s h ∧ ∀ x∈s, ∀ y∈s, x-y ≤ Finset.max' s h - Finset.min' s h",
       "obseg_osnutka": "Variacijski razmik nepraznega nabora, nenegativen in zgornja meja vseh razlik.",
       "prica": null
     },
@@ -6836,7 +6868,7 @@
       "dopolnitve_osnutka": [
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sredina",
-          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i,a*x i+b)/n=a*((∑ i,x i)/n)+b",
+          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i, (a*x i+b))/n=a*((∑ i,x i)/n)+b",
           "obseg_osnutka": "Aritmetična sredina po afini transformaciji podatkov, tudi za negativni faktor.",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",

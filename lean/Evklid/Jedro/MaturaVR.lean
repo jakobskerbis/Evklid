@@ -1640,7 +1640,7 @@ theorem dopolnitev_pow_001_celo_eksponenti (a : ℝ) (m n : ℤ) (ha : a≠0) : 
 theorem dopolnitev_pow_003_celo_potenca (a : ℝ) (m n : ℤ) : (a^m)^n=a^(m*n) := by exact (zpow_mul a m n).symm
 
 /-- POW-010: Splošni števec racionalnega eksponenta, pozitivna osnova. -/
-theorem dopolnitev_pow_010_racionalni_stevec (a : ℝ) (m n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m := by
+theorem dopolnitev_pow_010_racionalni_stevec (a : ℝ) (m n : ℕ) (ha : 0<a) (_hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m := by
   have he : (m:ℝ)/n=((1:ℝ)/n)*(m:ℝ) := by ring
   rw [he, Real.rpow_mul ha.le, Real.rpow_natCast]
 
@@ -1649,7 +1649,7 @@ theorem dopolnitev_geo_006_razteg_razdalje {V : Type} [NormedAddCommGroup V] [No
   rw [dist_eq_norm,dist_eq_norm,← smul_sub,norm_smul,Real.norm_eq_abs]
 
 /-- GEO-016: Pravokotnost ostanka projekcije na dani neničelni normalni vektor v koordinatah. -/
-theorem dopolnitev_geo_016_projekcija_ostanek (a b x y : ℝ) (h : a^2+b^2≠0) : a*(x-a*(a*x+b*y)/(a^2+b^2))+b*(y-b*(a*x+b*y)/(a^2+b^2))=0 := by field_simp [h] <;> ring
+theorem dopolnitev_geo_016_projekcija_ostanek (a b x y : ℝ) (h : a^2+b^2≠0) : a*(x-a*(a*x+b*y)/(a^2+b^2))+b*(y-b*(a*x+b*y)/(a^2+b^2))=0 := by field_simp [h]; ring
 
 /-- SOL-001: Sinusni zapis ploščine ob geometrijsko podani višini b sin γ; identifikacija višine iz geometrije še ni dokazana. -/
 theorem dopolnitev_sol_001_sinus_visina (a b γ s : ℝ) (ha : 0<a) (hh : 0<b*Real.sin γ) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a (b*Real.sin γ) s)=ENNReal.ofReal (a*b*Real.sin γ/2) := by
@@ -1670,7 +1670,7 @@ theorem dopolnitev_sol_007_lok_izsek (r θ : ℝ) : r^2*θ/2=r*(r*θ)/2 := by ri
 theorem dopolnitev_sol_008_povrsina_prizme {n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : B+B+(∑ i, e i*h)=2*B+(∑ i,e i)*h := by rw [Finset.sum_mul]; ring
 
 /-- SOL-010: Površina pravilne kvadratne piramide kot vsota kvadratne osnove in štirih trikotnikov (model ploskev). -/
-theorem dopolnitev_sol_010_piramida_kvadratna (a s : ℝ) : a^2+(∑ _i : Fin 4,a*s/2)=a^2+2*a*s := by simp [Finset.sum_const,nsmul_eq_mul] <;> ring
+theorem dopolnitev_sol_010_piramida_kvadratna (a s : ℝ) : a^2+(∑ _i : Fin 4,a*s/2)=a^2+2*a*s := by simp [Finset.sum_const,nsmul_eq_mul]; ring
 
 /-- SOL-011: Pitagorova identiteta tvorilke pokončnega stožca, izražene kot koordinatna razdalja. -/
 theorem dopolnitev_sol_011_tvorilka (r h : ℝ) : (dist (!₂[0,0] : EuclideanSpace ℝ (Fin 2)) !₂[r,h])^2=r^2+h^2 := by
@@ -1714,7 +1714,7 @@ theorem dopolnitev_fun_011_vzporedni_razlicni (k l b c : ℝ) : (k≠l → ∃ x
   · intro h
     refine ⟨(c-b)/(k-l),?_⟩
     have hn : k-l≠0 := sub_ne_zero.mpr h
-    field_simp [hn] <;> ring
+    field_simp [hn]; ring
   · intro hk hb
     rintro ⟨x,hx⟩
     rw [hk] at hx
@@ -1722,10 +1722,10 @@ theorem dopolnitev_fun_011_vzporedni_razlicni (k l b c : ℝ) : (k≠l → ∃ x
     linarith
 
 /-- FUN-012: Eksplicitna koordinata projekcije točke na splošno premico izpolnjuje enačbo premice. -/
-theorem dopolnitev_fun_012_projekcija_premica (A B C x y : ℝ) (h : A^2+B^2≠0) : A*(x-A*(A*x+B*y+C)/(A^2+B^2))+B*(y-B*(A*x+B*y+C)/(A^2+B^2))+C=0 := by field_simp [h] <;> ring
+theorem dopolnitev_fun_012_projekcija_premica (A B C x y : ℝ) (h : A^2+B^2≠0) : A*(x-A*(A*x+B*y+C)/(A^2+B^2))+B*(y-B*(A*x+B*y+C)/(A^2+B^2))+C=0 := by field_simp [h]; ring
 
 /-- FUN-012: Kvadrat dolžine projekcijskega premika je (Ax+By+C)^2/(A²+B²); minimalnost še ločeno. -/
-theorem dopolnitev_fun_012_projekcija_razdalja (A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2) := by field_simp [h] <;> ring
+theorem dopolnitev_fun_012_projekcija_razdalja (A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2) := by field_simp [h]
 
 /-- FUN-013: Ničelna determinanta in neničelni Cramerjev števec izključita rešitev sistema. -/
 theorem dopolnitev_fun_013_singularni_nezdruzljiv (a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : e*c-b*f≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f := by
@@ -1814,7 +1814,7 @@ theorem dopolnitev_int_011_linearna_faktorja (m n a b x : ℝ) (hab : a≠b) (ha
   have h2 : b-a≠0 := sub_ne_zero.mpr hab.symm
   have h3 : x-a≠0 := sub_ne_zero.mpr ha
   have h4 : x-b≠0 := sub_ne_zero.mpr hb
-  field_simp [h1,h2,h3,h4] <;> ring
+  field_simp [h1,h2,h3,h4]; ring
 
 /-- INT-016: Absolutna razlika krivulj se na urejenem intervalu ujema z zgornjo minus spodnjo funkcijo. -/
 theorem dopolnitev_int_016_absolutna_razlika (f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,f x≤g x) : (∫ x in a..b,|f x-g x|)=∫ x in a..b,g x-f x := by
@@ -1866,7 +1866,7 @@ theorem dopolnitev_sta_003_utezena_afina {ι : Type} [Fintype ι] (w x : ι → 
       _=∑ i,(a*(w i*x i)+b*w i) := by apply Finset.sum_congr rfl; intro i _; ring
       _=_ := by rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum]
   rw [h]
-  field_simp [hw] <;> ring
+  field_simp [hw]
 
 /-- STA-004: Veljavnost srednjega indeksa lihega in obeh srednjih indeksov sodega nepraznega vzorca (ničelno indeksiranje). -/
 theorem dopolnitev_sta_004_indeksi_mediane (m : ℕ) : m < 2*m+1 ∧ (0 < m → m-1 < 2*m ∧ m < 2*m) := by omega
@@ -1887,10 +1887,10 @@ theorem dopolnitev_sta_007_racunska_varianca (n : ℕ) (x : Fin n → ℝ) (m : 
       _=_ := by rw [hm]; ring
   rw [h]
   have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
-  field_simp [hn'] <;> ring
+  field_simp [hn']
 
 /-- STA-010: Aritmetična sredina po afini transformaciji podatkov, tudi za negativni faktor. -/
-theorem dopolnitev_sta_010_afina_sredina (n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i,a*x i+b)/n=a*((∑ i,x i)/n)+b := by
+theorem dopolnitev_sta_010_afina_sredina (n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i, (a*x i+b))/n=a*((∑ i,x i)/n)+b := by
   have hs : (∑ i, (a*x i+b)) = (∑ i, a*x i)+(∑ _i : Fin n, b) := Finset.sum_add_distrib
   rw [hs,← Finset.mul_sum]
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
