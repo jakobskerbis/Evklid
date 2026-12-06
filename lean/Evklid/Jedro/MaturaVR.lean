@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_3.GrafPolinoma
 public import Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini
 public import Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe
 public import Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku
@@ -1310,6 +1311,72 @@ theorem vec_008 {V : Type} [AddCommGroup V] [Module ℝ V] (u v : V) : ¬ Linear
 
 /-- XY-002: Koordinatna sredina in enakost obeh polovičnih razlik. -/
 theorem xy_002 (xA yA xB yB : ℝ) : (xA+xB)/2-xA=xB-(xA+xB)/2 ∧ (yA+yB)/2-yA=yB-(yA+yB)/2 := ⟨by ring,by ring⟩
+
+end
+
+section
+open Polynomial Filter Topology Set Finset
+open scoped BigOperators
+
+/-- VEC-003: Koordinatni skalarni produkt v dveh in treh dimenzijah; splošna končna dimenzija posebej. -/
+theorem vec_003 (a b c d e f : ℝ) : inner ℝ (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[d,e]=a*d+b*e ∧ inner ℝ (!₂[a,b,c] : EuclideanSpace ℝ (Fin 3)) !₂[d,e,f]=a*d+b*e+c*f := ⟨Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.skalarni2 a b d e, Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.skalarni3 a b c d e f⟩
+
+/-- VEC-006: Pravokotnost neničelnih vektorjev. -/
+theorem vec_006 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : inner ℝ u v=0 ↔ InnerProductGeometry.angle u v=Real.pi/2 := InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two u v
+
+/-- XY-001: Delno: geometrijska razdalja je enaka obstoječi koordinatni definiciji d; izrecno razkritje definicije d še odprto. -/
+theorem xy_001 (a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d a b c d := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska a b c d
+
+/-- XY-003: Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta. -/
+theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
+
+/-- FUN-012: Delno: razdalja od središča krožnice do tangente; splošni izrek o razdalji točke do premice še odprt. -/
+theorem fun_012 (p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r := Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_razdalja p q r x y hr h
+
+/-- FUN-033: Delno: Hornerjev postopek za kubični polinom; poljubna stopnja še odprta. -/
+theorem fun_033 (a b c d t x : ℝ) : a*x^3+b*x^2+c*x+d=(x-t)*(a*x^2+(a*t+b)*x+((a*t+b)*t+c))+(((a*t+b)*t+c)*t+d) ∧ ((a*t+b)*t+c)*t+d=a*t^3+b*t^2+c*t+d := Evklid.Lekcije.MAT_SS_3.Polinomi.horner_3 a b c d t x
+
+/-- FUN-035: Delno: stalen predznak med ničlami; pariteta večkratnosti in sprememba predznaka posebej. -/
+theorem fun_035 (p : ℝ[X]) (a b : ℝ) (h : ∀ x∈Set.Ioo a b, p.eval x≠0) (x y : ℝ) (hx : x∈Set.Ioo a b) (hy : y∈Set.Ioo a b) : 0<p.eval x*p.eval y := Evklid.Lekcije.MAT_SS_3.GrafPolinoma.predznak_stalen p a b h x y hx hy
+
+/-- FUN-066: Delno: konkretna splošna družina hiperbol; kriterij poševne asimptote za poljubno funkcijo še odprt. -/
+theorem fun_066 (a b : ℝ) (ha : 0<a) (hb : 0<b) : Tendsto (fun x => b/a*x-b/a*Real.sqrt (x^2-a^2)) atTop (𝓝 0) := (Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptota_limita a b ha hb).1
+
+/-- SEQ-009: Konvergenca navzgor omejenega nepadajočega in navzdol omejenega nenaraščajočega zaporedja. -/
+theorem seq_009 (a : ℕ → ℝ) : (Monotone a → BddAbove (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) ∧ (Antitone a → BddBelow (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) := ⟨fun h hb => ⟨⨆ i,a i,tendsto_atTop_ciSup h hb⟩, fun h hb => ⟨⨅ i,a i,tendsto_atTop_ciInf h hb⟩⟩
+
+/-- DER-001: Definicija odvoda z limito diferenčnega količnika. -/
+theorem der_001 (f : ℝ → ℝ) (x v : ℝ) : HasDerivAt f v x ↔ Tendsto (fun t : ℝ => (f (x+t)-f x)/t) (𝓝[≠] 0) (𝓝 v) := by
+  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using (hasDerivAt_iff_tendsto_slope_zero (f := f) (f' := v) (x := x))
+
+/-- DER-010: Odvod kvadratnega korena na pozitivni domeni. -/
+theorem der_010 (x : ℝ) (hx : 0<x) : HasDerivAt Real.sqrt (1/(2*Real.sqrt x)) x := Real.hasDerivAt_sqrt hx.ne'
+
+/-- INT-011: Delno: razcep konkretne racionalne funkcije; splošni izrek o parcialnih ulomkih še odprt. -/
+theorem int_011 (x : ℝ) (h1 : x-1≠0) (h2 : x+1≠0) : (x^2+1)/(x^2-1)=1+2/(x^2-1) ∧ 2/(x^2-1)=1/(x-1)-1/(x+1) := Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.deljenje x h1 h2
+
+/-- INT-016: Delno: predznak integrala med urejenima krivuljama; absolutna razlika in geometrijska ploščina posebej. -/
+theorem int_016 (f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b, f x≤g x) : 0≤(∫ x in a..b, (g x-f x)) ∧ (∫ x in a..b, (f x-g x))≤0 := Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.med_krivuljama f g a b hab h
+
+/-- INT-017: Delno: integral presekov stožca; splošni kolobarji še odprti. -/
+theorem int_017 (r h : ℝ) (hh : 0<h) : Real.pi*(∫ x in (0:ℝ)..h, (r*x/h)^2)=Real.pi*r^2*h/3 := Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.stozec r h hh
+
+/-- PRO-010: Delno: integral standardne gostote in standardizacija; verjetnostni model in zamenjava spremenljivke posebej. -/
+theorem pro_010 (a b μ σ k : ℝ) (hσ : 0<σ) : (∫ x in a..b, Evklid.Lekcije.MAT_SS_4.Statistika.φ x)=Evklid.Lekcije.MAT_SS_4.Statistika.Φ b-Evklid.Lekcije.MAT_SS_4.Statistika.Φ a ∧ ((μ+k*σ)-μ)/σ=k := ⟨Evklid.Lekcije.MAT_SS_4.Statistika.P_med a b, Evklid.Lekcije.MAT_SS_4.Statistika.z_vrednost μ σ k hσ.ne'⟩
+
+/-- STA-001: Vsota relativnih frekvenc pri pozitivnem skupnem številu. -/
+theorem sta_001 {ι : Type} [Fintype ι] (n : ι → ℕ) (h : (∑ i,n i)≠0) : (∑ i,(n i:ℝ)/(∑ j,(n j:ℝ)))=1 := by
+  classical
+  have hn : (∑ j,(n j:ℝ))≠0 := by exact_mod_cast h
+  rw [← Finset.sum_div, div_self hn]
+
+/-- STA-007: Delno: nenegativnost variance in zveza s standardnim odklonom; računska identiteta E[X²]−E[X]² posebej. -/
+theorem sta_007 (n : ℕ) (x : Fin n → ℝ) (m : ℝ) : 0≤(∑ i,(x i-m)^2)/n ∧ (Real.sqrt ((∑ i,(x i-m)^2)/n))^2=(∑ i,(x i-m)^2)/n := by
+  have h := Evklid.Lekcije.MAT_SS_4.Statistika.varianca_nenegativna n x m
+  exact ⟨h.1,h.2.2⟩
+
+/-- STA-010: Delno: premik povprečja; skaliranje in standardni odklon posebej. -/
+theorem sta_010 {n : ℕ} (hn : n≠0) (x : Fin n → ℝ) (k : ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M (fun i => x i+k)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x+k := Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.pristej_vsem hn x k
 
 end
 

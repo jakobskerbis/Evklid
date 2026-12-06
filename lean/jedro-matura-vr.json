@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 265,
+      "novi_osnutki": 283,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -2511,8 +2511,8 @@
       "trditev": "u·v=Σuᵢvᵢ",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija",
@@ -2521,7 +2521,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d e f : ℝ) : inner ℝ (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[d,e]=a*d+b*e ∧ inner ℝ (!₂[a,b,c] : EuclideanSpace ℝ (Fin 3)) !₂[d,e,f]=a*d+b*e+c*f",
+      "obseg_osnutka": "Koordinatni skalarni produkt v dveh in treh dimenzijah; splošna končna dimenzija posebej.",
+      "prica": null
     },
     {
       "id": "VEC-004",
@@ -2574,8 +2577,8 @@
       "trditev": "u·v=0 ↔ θ=π/2",
       "pogoji": "oba neničelna za kot",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija",
@@ -2585,7 +2588,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : inner ℝ u v=0 ↔ InnerProductGeometry.angle u v=Real.pi/2",
+      "obseg_osnutka": "Pravokotnost neničelnih vektorjev.",
+      "prica": null
     },
     {
       "id": "VEC-007",
@@ -2703,15 +2709,18 @@
       "trditev": "d(A,B)=√((x₂−x₁)²+(y₂−y₁)²)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.xy_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d a b c d",
+      "obseg_osnutka": "Delno: geometrijska razdalja je enaka obstoječi koordinatni definiciji d; izrecno razkritje definicije d še odprto.",
+      "prica": null
     },
     {
       "id": "XY-002",
@@ -2742,15 +2751,18 @@
       "trditev": "S=abs((x₂−x₁)(y₃−y₁)−(x₃−x₁)(y₂−y₁))/2",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.xy_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f",
+      "obseg_osnutka": "Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta.",
+      "prica": null
     },
     {
       "id": "XY-004",
@@ -3012,15 +3024,18 @@
       "trditev": "d=abs(Ax₀+By₀+C)/√(A²+B²)",
       "pogoji": "(A,B)≠(0,0); uporabna dopolnitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_razdalja"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r",
+      "obseg_osnutka": "Delno: razdalja od središča krožnice do tangente; splošni izrek o razdalji točke do premice še odprt.",
+      "prica": null
     },
     {
       "id": "FUN-013",
@@ -3464,8 +3479,8 @@
       "trditev": "b_n=a_n; b_k=a_k+t b_(k+1); p(t)=b_0",
       "pogoji": "n≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_033",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.Polinomi.horner_3",
@@ -3473,7 +3488,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d t x : ℝ) : a*x^3+b*x^2+c*x+d=(x-t)*(a*x^2+(a*t+b)*x+((a*t+b)*t+c))+(((a*t+b)*t+c)*t+d) ∧ ((a*t+b)*t+c)*t+d=a*t^3+b*t^2+c*t+d",
+      "obseg_osnutka": "Delno: Hornerjev postopek za kubični polinom; poljubna stopnja še odprta.",
+      "prica": null
     },
     {
       "id": "FUN-034",
@@ -3504,8 +3522,8 @@
       "trditev": "predznak preide čez ničlo lihe večkratnosti, ne čez sodo",
       "pogoji": "lokalno okoli izolirane ničle",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_035",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.GrafPolinoma.dotik_soda_stopnja",
@@ -3517,7 +3535,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(p : ℝ[X]) (a b : ℝ) (h : ∀ x∈Set.Ioo a b, p.eval x≠0) (x y : ℝ) (hx : x∈Set.Ioo a b) (hy : y∈Set.Ioo a b) : 0<p.eval x*p.eval y",
+      "obseg_osnutka": "Delno: stalen predznak med ničlami; pariteta večkratnosti in sprememba predznaka posebej.",
+      "prica": null
     },
     {
       "id": "FUN-036",
@@ -4176,15 +4197,18 @@
       "trditev": "k=lim(x→±∞) f(x)/x; n=lim(x→±∞)(f(x)−kx)",
       "pogoji": "obe končni na isti strani; k=0 vodoravna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_066",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptota_limita"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) (ha : 0<a) (hb : 0<b) : Tendsto (fun x => b/a*x-b/a*Real.sqrt (x^2-a^2)) atTop (𝓝 0)",
+      "obseg_osnutka": "Delno: konkretna splošna družina hiperbol; kriterij poševne asimptote za poljubno funkcijo še odprt.",
+      "prica": null
     },
     {
       "id": "CON-001",
@@ -4605,8 +4629,8 @@
       "trditev": "monotono in omejeno ⇒ konvergentno",
       "pogoji": "realno zaporedje",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Zaporedja.konvergentno_omejeno",
@@ -4614,7 +4638,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a : ℕ → ℝ) : (Monotone a → BddAbove (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) ∧ (Antitone a → BddBelow (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L))",
+      "obseg_osnutka": "Konvergenca navzgor omejenega nepadajočega in navzdol omejenega nenaraščajočega zaporedja.",
+      "prica": null
     },
     {
       "id": "SEQ-010",
@@ -4712,8 +4739,8 @@
       "trditev": "f′(x)=lim(h→0)(f(x+h)−f(x))/h",
       "pogoji": "če limita obstaja",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.produkt_iz_definicije",
@@ -4721,7 +4748,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f : ℝ → ℝ) (x v : ℝ) : HasDerivAt f v x ↔ Tendsto (fun t : ℝ => (f (x+t)-f x)/t) (𝓝[≠] 0) (𝓝 v)",
+      "obseg_osnutka": "Definicija odvoda z limito diferenčnega količnika.",
+      "prica": null
     },
     {
       "id": "DER-002",
@@ -4903,8 +4933,8 @@
       "trditev": "D(√x)=1/(2√x)",
       "pogoji": "x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi",
@@ -4912,7 +4942,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.sqrt (1/(2*Real.sqrt x)) x",
+      "obseg_osnutka": "Odvod kvadratnega korena na pozitivni domeni.",
+      "prica": null
     },
     {
       "id": "DER-011",
@@ -5445,8 +5478,8 @@
       "trditev": "racionalno funkcijo razstavi na polinomski del in ulomke z linearnimi ali nerazcepnimi kvadratnimi faktorji",
       "pogoji": "imenovalec≠0; večkratnosti; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.deljenje",
@@ -5455,7 +5488,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) (h1 : x-1≠0) (h2 : x+1≠0) : (x^2+1)/(x^2-1)=1+2/(x^2-1) ∧ 2/(x^2-1)=1/(x-1)-1/(x+1)",
+      "obseg_osnutka": "Delno: razcep konkretne racionalne funkcije; splošni izrek o parcialnih ulomkih še odprt.",
+      "prica": null
     },
     {
       "id": "INT-012",
@@ -5546,15 +5582,18 @@
       "trditev": "S=∫_a^b abs(f−g) dx",
       "pogoji": "a≤b; integrabilnost, razdeli po presečiščih",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_016",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.med_krivuljama"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b, f x≤g x) : 0≤(∫ x in a..b, (g x-f x)) ∧ (∫ x in a..b, (f x-g x))≤0",
+      "obseg_osnutka": "Delno: predznak integrala med urejenima krivuljama; absolutna razlika in geometrijska ploščina posebej.",
+      "prica": null
     },
     {
       "id": "INT-017",
@@ -5564,15 +5603,18 @@
       "trditev": "V=π∫_a^b (R(x)²−r(x)²) dx",
       "pogoji": "0≤r≤R, prerezi pravokotni na os; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_017",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.stozec"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(r h : ℝ) (hh : 0<h) : Real.pi*(∫ x in (0:ℝ)..h, (r*x/h)^2)=Real.pi*r^2*h/3",
+      "obseg_osnutka": "Delno: integral presekov stožca; splošni kolobarji še odprti.",
+      "prica": null
     },
     {
       "id": "INT-018",
@@ -6025,8 +6067,8 @@
       "trditev": "Z=(X−μ)/σ; P(a≤X≤b)=Φ((b−μ)/σ)−Φ((a−μ)/σ)",
       "pogoji": "X normalno, σ>0; uporabna računska oblika",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Statistika.P_med",
@@ -6034,7 +6076,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b μ σ k : ℝ) (hσ : 0<σ) : (∫ x in a..b, Evklid.Lekcije.MAT_SS_4.Statistika.φ x)=Evklid.Lekcije.MAT_SS_4.Statistika.Φ b-Evklid.Lekcije.MAT_SS_4.Statistika.Φ a ∧ ((μ+k*σ)-μ)/σ=k",
+      "obseg_osnutka": "Delno: integral standardne gostote in standardizacija; verjetnostni model in zamenjava spremenljivke posebej.",
+      "prica": null
     },
     {
       "id": "STA-001",
@@ -6044,8 +6089,8 @@
       "trditev": "f_i=n_i/n; Σf_i=1",
       "pogoji": "n>0, popolna razdelitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.frekvence",
@@ -6053,7 +6098,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{ι : Type} [Fintype ι] (n : ι → ℕ) (h : (∑ i,n i)≠0) : (∑ i,(n i:ℝ)/(∑ j,(n j:ℝ)))=1",
+      "obseg_osnutka": "Vsota relativnih frekvenc pri pozitivnem skupnem številu.",
+      "prica": null
     },
     {
       "id": "STA-002",
@@ -6161,8 +6209,8 @@
       "trditev": "σ²=Σ(x_i−x̄)²/n=Σx_i²/n−x̄²",
       "pogoji": "opisna populacijska formula n>0; vzorčna n−1 ločeno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Statistika.varianca_nenegativna",
@@ -6170,7 +6218,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m : ℝ) : 0≤(∑ i,(x i-m)^2)/n ∧ (Real.sqrt ((∑ i,(x i-m)^2)/n))^2=(∑ i,(x i-m)^2)/n",
+      "obseg_osnutka": "Delno: nenegativnost variance in zveza s standardnim odklonom; računska identiteta E[X²]−E[X]² posebej.",
+      "prica": null
     },
     {
       "id": "STA-008",
@@ -6221,8 +6272,8 @@
       "trditev": "mean(ax+b)=a mean(x)+b; sd(ax+b)=abs(a)sd(x)",
       "pogoji": "neprazni podatki; ista definicija SD",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.premik_enega_podatka",
@@ -6231,7 +6282,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{n : ℕ} (hn : n≠0) (x : Fin n → ℝ) (k : ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M (fun i => x i+k)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x+k",
+      "obseg_osnutka": "Delno: premik povprečja; skaliranje in standardni odklon posebej.",
+      "prica": null
     },
     {
       "id": "STA-011",
