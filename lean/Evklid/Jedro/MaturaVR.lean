@@ -1,6 +1,10 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_4.DoloceniIntegral
+public import Evklid.Lekcije.MAT_SS_4.Zaporedja
+public import Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta
+public import Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje
 public import Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij
 public import Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba
 public import Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija
@@ -683,5 +687,85 @@ example := fun_025 2 2 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := fun_017 1 0 1 0 (by norm_num)
 example : ¬ (0 < (0 : ℝ)) := by norm_num
 example : ¬ ((1 : ℝ) ≠ 1) := by norm_num
+
+section
+open Filter Topology Finset
+open scoped BigOperators
+
+/-- SEQ-001: Splošni člen aritmetičnega zaporedja. -/
+theorem seq_001 (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=d) (n : ℕ) (hn : 1 ≤ n) : a n=a 1+((n:ℝ)-1)*d := Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.aritm_splosni a d h n hn
+
+/-- SEQ-002: Vsota aritmetičnega zaporedja. -/
+theorem seq_002 (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=d) (n : ℕ) (hn : 1 ≤ n) : ∑ k ∈ Finset.range n, a (k+1) = n/2*(a 1+a n) := Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.aritm_vsota a d h n hn
+
+/-- SEQ-003: Delno: neničelni členi; ničelne primere je treba dodati z rekurzijo. -/
+theorem seq_003 (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1) := Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_splosni a q h0 h n hn
+
+/-- SEQ-004: Delno: neničelni členi in obe veji količnika; zapis z obrnjenima predznakoma. -/
+theorem seq_004 (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((q^n-1)/(q-1))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1) := by
+  constructor
+  · intro hq
+    exact Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_vsota a q h0 h hq n
+  · intro hq
+    subst q
+    exact Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_vsota_q1 a h0 h n
+
+/-- SEQ-005: Geometrijska vrsta: konvergenca, vsota in trivialni primer. -/
+theorem seq_005 (a q : ℝ) : (|q| < 1 → Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 (a/(1-q)))) ∧ (a ≠ 0 → ((∃ L, Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 L)) ↔ |q| < 1)) ∧ Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S 0 q) atTop (𝓝 0) := ⟨fun h => Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.vsota a q h, fun h => Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.konvergira_iff a q h, Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.trivialni q⟩
+
+/-- SEQ-006: Delno: konvergentni primer; ostale vrednosti količnika ločeno. -/
+theorem seq_006 (q : ℝ) (hq : |q| < 1) : Tendsto (fun n : ℕ => q^n) atTop (𝓝 0) := Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.pot_nic q hq
+
+/-- SEQ-007: Limita recipročnega zaporedja. -/
+theorem seq_007 : Tendsto (fun n : ℕ => 1/(n:ℝ)) atTop (𝓝 0) := Evklid.Lekcije.MAT_SS_4.Zaporedja.lim_1_n
+
+/-- DER-003: Naravni, celi in realni eksponenti z ločenimi pogoji. -/
+theorem der_003 (n : ℕ) (k : ℤ) (p x : ℝ) : HasDerivAt (fun t : ℝ => t^n) (n*x^(n-1)) x ∧ (x ≠ 0 → HasDerivAt (fun t : ℝ => t^k) (k*x^(k-1)) x) ∧ (0 < x → HasDerivAt (fun t : ℝ => t^p) (p*x^(p-1)) x) := ⟨Evklid.Lekcije.MAT_SS_4.Odvod.potenca_naravna n x, fun h => Evklid.Lekcije.MAT_SS_4.Odvod.potenca_cela k x h, fun h => Evklid.Lekcije.MAT_SS_4.Odvod.potenca_realna p x h⟩
+
+/-- DER-004: Linearnost odvoda. -/
+theorem der_004 {f g : ℝ → ℝ} {u v x : ℝ} (a b : ℝ) (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) : HasDerivAt (fun t => a*f t+b*g t) (a*u+b*v) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_vsote (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_konstanta_krat a hf) (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_konstanta_krat b hg)
+
+/-- DER-005: Produktno pravilo. -/
+theorem der_005 {f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) : HasDerivAt (fun t => f t*g t) (u*g x+f x*v) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_produkta hf hg
+
+/-- DER-006: Kvocientno pravilo, neničelni imenovalec. -/
+theorem der_006 {f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) (h : g x ≠ 0) : HasDerivAt (fun t => f t/g t) ((u*g x-f x*v)/g x^2) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_kvocienta hf hg h
+
+/-- DER-007: Verižno pravilo. -/
+theorem der_007 {f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u (g x)) (hg : HasDerivAt g v x) : HasDerivAt (fun t => f (g t)) (u*v) x := Evklid.Lekcije.MAT_SS_4.Odvod.verizno_pravilo hf hg
+
+/-- DER-008: Odvoda eksponentnih funkcij. -/
+theorem der_008 (a x : ℝ) : HasDerivAt Real.exp (Real.exp x) x ∧ (0 < a → HasDerivAt (fun t : ℝ => a^t) (a^x*Real.log a) x) := by
+  refine ⟨(Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).2.2, ?_⟩
+  intro ha
+  have h := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_eksponentne a ha x
+  rw [← h.2.2]
+  exact h.2.1
+
+/-- DER-023: Odvedljivost implicira zveznost. -/
+theorem der_023 {f : ℝ → ℝ} {v x : ℝ} (h : HasDerivAt f v x) : ContinuousAt f x := h.continuousAt
+
+/-- INT-001: Enoličnost primitive do konstante na odprtem intervalu; dodajanje konstante. -/
+theorem int_001 (F G f : ℝ → ℝ) (a b : ℝ) (hF : ∀ x ∈ Set.Ioo a b, HasDerivAt F (f x) x) (hG : ∀ x ∈ Set.Ioo a b, HasDerivAt G (f x) x) : (∃ C, ∀ x ∈ Set.Ioo a b, G x=F x+C) ∧ (∀ C, ∀ x ∈ Set.Ioo a b, HasDerivAt (fun t => F t+C) (f x) x) := ⟨Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.primitivni_razlika_konstanta F G f a b hF hG, fun C x hx => Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.primitivna_plus_C F f C x (hF x hx)⟩
+
+/-- INT-002: Linearnost primitive; enoličnost iz INT-001. -/
+theorem int_002 (F G f g : ℝ → ℝ) (a b x : ℝ) (hf : HasDerivAt F (f x) x) (hg : HasDerivAt G (g x) x) : HasDerivAt (fun t => a*F t+b*G t) (a*f x+b*g x) x := Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.linearnost F G f g a b x hf hg
+
+/-- INT-003: Primitiva potence za tri vrste eksponentov, z domenami. -/
+theorem int_003 (n : ℕ) (k : ℤ) (p C x : ℝ) : HasDerivAt (fun t : ℝ => t^(n+1)/(n+1)+C) (x^n) x ∧ (k ≠ -1 → x ≠ 0 → HasDerivAt (fun t : ℝ => t^(k+1)/(k+1)+C) (x^k) x) ∧ (p ≠ -1 → 0 < x → HasDerivAt (fun t : ℝ => t^(p+1)/(p+1)+C) (x^p) x) := ⟨(Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_nat n x).add_const C, fun hk hx => (Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_cela k hk x hx).add_const C, fun hp hx => Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_realna p hp C x hx⟩
+
+/-- INT-004: Primitiva 1/x, interval brez ničle. -/
+theorem int_004 (C x : ℝ) (hx : x ≠ 0) : HasDerivAt (fun t : ℝ => Real.log |t|+C) (1/x) x := Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_1_x C x hx
+
+/-- INT-009: Substitucija, lokalni odvod primitive. -/
+theorem int_009 (F f g g' : ℝ → ℝ) (C x : ℝ) (hF : HasDerivAt F (f (g x)) (g x)) (hg : HasDerivAt g (g' x) x) : HasDerivAt (fun t => F (g t)+C) (f (g x)*g' x) x := (Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.nova_spremenljivka F f g g' x hF hg).add_const C
+
+/-- INT-013: Delno: močnejša predpostavka odvoda na robovih od šolskega kataloga. -/
+theorem int_013 (f F : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.uIcc a b)) (hF : ∀ x ∈ Set.uIcc a b, HasDerivAt F (f x) x) : (∫ x in a..b, f x)=F b-F a := Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.newton_leibniz f F a b hf hF
+
+/-- INT-014: Delno: aditivnost za zvezne funkcije; splošna integrabilnost še odprta. -/
+theorem int_014 (f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (Continuous f → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x) := ⟨Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.enaki_meji f a, Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej f b a, fun h => Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.aditivnost f h a c b⟩
+
+end
 
 end Evklid.Jedro.MaturaVR
