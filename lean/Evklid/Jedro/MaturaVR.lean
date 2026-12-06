@@ -1601,4 +1601,313 @@ theorem sta_009 (q1 q3 : ℝ) (h : q1≤q3) : 0≤q3-q1 := sub_nonneg.mpr h
 
 end
 
+section
+open Finset Filter Topology Set Polynomial Complex ComplexConjugate MeasureTheory intervalIntegral
+open scoped BigOperators
+
+/-! Dodatne formalizacije: izreki so osnutki do uspešnega CI in vsebinske recenzije. -/
+
+/-- NUM-012: Mestna vrednost naslednje števke v poljubni osnovi, ne le dvojiški. -/
+theorem dopolnitev_num_012_mestna_osnova (b n : ℕ) (d : ℕ → ℕ) : (∑ i ∈ Finset.range (n+1), d i*b^i)=(∑ i ∈ Finset.range n, d i*b^i)+d n*b^n := by rw [Finset.sum_range_succ]
+
+/-- NUM-019: Konvergenca zapisa z geometrijskim ostankom, splošni količnik z absolutno vrednostjo pod ena. -/
+theorem dopolnitev_num_019_limita_ostanka (x q : ℝ) (hq : |q|<1) : Tendsto (fun n : ℕ => x*(1-q^n)) atTop (𝓝 x) := by
+  have h := seq_006 q hq
+  have h' := (tendsto_const_nhds.sub h).const_mul x
+  simpa using h'
+
+/-- NUM-034: Inverz poljubnega neničelnega kompleksnega števila prek konjugirane vrednosti in normSq. -/
+theorem dopolnitev_num_034_konjugiran_inverz (z : ℂ) (hz : z≠0) : 1/z=conj z/(Complex.normSq z : ℂ) := by
+  have hm := Complex.mul_conj z
+  have hn : (Complex.normSq z : ℂ)≠0 := by
+    rw [← hm]
+    exact mul_ne_zero hz (by simpa using hz)
+  apply (eq_div_iff hn).2
+  rw [← hm]
+  field_simp [hz]
+
+/-- NUM-035: Deljenje kompleksnih števil v splošnem konjugiranem zapisu. -/
+theorem dopolnitev_num_035_deljenje_konj (z w : ℂ) (hw : w≠0) : z/w=z*conj w/(Complex.normSq w : ℂ) := by
+  calc
+    z/w=z*(1/w) := by ring
+    _=z*(conj w/(Complex.normSq w : ℂ)) := by rw [dopolnitev_num_034_konjugiran_inverz w hw]
+    _=_ := by ring
+
+/-- POW-001: Potenca z negativnimi in pozitivnimi celoštevilskimi eksponenti, neničelna osnova. -/
+theorem dopolnitev_pow_001_celo_eksponenti (a : ℝ) (m n : ℤ) (ha : a≠0) : a^m*a^n=a^(m+n) := by exact (zpow_add₀ ha m n).symm
+
+/-- POW-003: Potenca potence tudi pri celoštevilskih eksponentih. -/
+theorem dopolnitev_pow_003_celo_potenca (a : ℝ) (m n : ℤ) : (a^m)^n=a^(m*n) := by exact (zpow_mul a m n).symm
+
+/-- POW-010: Splošni števec racionalnega eksponenta, pozitivna osnova. -/
+theorem dopolnitev_pow_010_racionalni_stevec (a : ℝ) (m n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m := by
+  have he : (m:ℝ)/n=((1:ℝ)/n)*(m:ℝ) := by ring
+  rw [he, Real.rpow_mul ha.le, Real.rpow_natCast]
+
+/-- GEO-006: Splošna dolžinska komponenta podobnosti v realnem normiranem prostoru. -/
+theorem dopolnitev_geo_006_razteg_razdalje {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)=|k|*dist x y := by
+  rw [dist_eq_norm,dist_eq_norm,← smul_sub,norm_smul,Real.norm_eq_abs]
+
+/-- GEO-016: Pravokotnost ostanka projekcije na dani neničelni normalni vektor v koordinatah. -/
+theorem dopolnitev_geo_016_projekcija_ostanek (a b x y : ℝ) (h : a^2+b^2≠0) : a*(x-a*(a*x+b*y)/(a^2+b^2))+b*(y-b*(a*x+b*y)/(a^2+b^2))=0 := by field_simp [h] <;> ring
+
+/-- SOL-001: Sinusni zapis ploščine ob geometrijsko podani višini b sin γ; identifikacija višine iz geometrije še ni dokazana. -/
+theorem dopolnitev_sol_001_sinus_visina (a b γ s : ℝ) (ha : 0<a) (hh : 0<b*Real.sin γ) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a (b*Real.sin γ) s)=ENNReal.ofReal (a*b*Real.sin γ/2) := by
+  have h := sol_001 a (b*Real.sin γ) s ha hh
+  rw [show a*(b*Real.sin γ)/2=a*b*Real.sin γ/2 by ring] at h
+  exact h
+
+/-- SOL-002: Heronova formula iz sinusne ploščine in kosinusnega izreka; pogoji obeh identitet ostanejo izrecni. -/
+theorem dopolnitev_sol_002_heron_sinus (a b c S γ : ℝ) (hS : 0≤S) (hs : S=a*b*Real.sin γ/2) (hc : a^2+b^2-c^2=2*a*b*Real.cos γ) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c)) := by
+  apply sol_002 a b c S hS
+  rw [hs,hc]
+  nlinarith [mul_nonneg (sq_nonneg a) (sq_nonneg b), Real.sin_sq_add_cos_sq γ, congrArg (fun t : ℝ => 4*a^2*b^2*t) (Real.sin_sq_add_cos_sq γ)]
+
+/-- SOL-007: Povezava med dolžino loka in ploščino izseka za isti radian­ski kot (algebrajski del). -/
+theorem dopolnitev_sol_007_lok_izsek (r θ : ℝ) : r^2*θ/2=r*(r*θ)/2 := by ring
+
+/-- SOL-008: Seštevek obeh osnov in plašča pokončne prizme z danimi dolžinami robov. -/
+theorem dopolnitev_sol_008_povrsina_prizme {n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : B+B+(∑ i, e i*h)=2*B+(∑ i,e i)*h := by rw [Finset.sum_mul]; ring
+
+/-- SOL-010: Površina pravilne kvadratne piramide kot vsota kvadratne osnove in štirih trikotnikov (model ploskev). -/
+theorem dopolnitev_sol_010_piramida_kvadratna (a s : ℝ) : a^2+(∑ _i : Fin 4,a*s/2)=a^2+2*a*s := by simp [Finset.sum_const,nsmul_eq_mul] <;> ring
+
+/-- SOL-011: Pitagorova identiteta tvorilke pokončnega stožca, izražene kot koordinatna razdalja. -/
+theorem dopolnitev_sol_011_tvorilka (r h : ℝ) : (dist (!₂[0,0] : EuclideanSpace ℝ (Fin 2)) !₂[r,h])^2=r^2+h^2 := by
+  rw [xy_001 0 0 r h]
+  simp only [sub_zero]
+  exact Real.sq_sqrt (by positivity)
+
+/-- VEC-003: Koordinatni skalarni produkt za poljubno končno dimenzijo. -/
+theorem dopolnitev_vec_003_skalarni_n (n : ℕ) (u v : EuclideanSpace ℝ (Fin n)) : inner ℝ u v=∑ i,u i*v i := by simp [EuclideanSpace.inner_eq_star_dotProduct,dotProduct]
+
+/-- VEC-009: Ekvivalenca linearne neodvisnosti in trivialnosti homogenega sistema koeficientov. -/
+theorem dopolnitev_vec_009_nicelni_sistem {V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : LinearIndependent ℝ v ↔ ∀ a : Fin n → ℝ, (∑ i,a i • v i)=0 → ∀ i,a i=0 := by exact?
+
+/-- VEC-011: Razpolovišči obeh diagonal poljubno premaknjenega paralelograma sovpadata, tudi v degeneriranem primeru. -/
+theorem dopolnitev_vec_011_razpolovisce {V : Type} [AddCommGroup V] [Module ℝ V] (p a b : V) : (1/2:ℝ) • (p+(p+a+b))=(1/2:ℝ) • ((p+a)+(p+b)) := by
+  congr 1
+  abel
+
+/-- XY-003: Absolutni koordinatni determinant ostane enak po zamenjavi dveh oglišč. -/
+theorem dopolnitev_xy_003_determinanta_zamenjava (a b c d e f : ℝ) : |(c-a)*(f-b)-(d-b)*(e-a)|/2=|(e-a)*(d-b)-(f-b)*(c-a)|/2 := by
+  rw [show (e-a)*(d-b)-(f-b)*(c-a)=-((c-a)*(f-b)-(d-b)*(e-a)) by ring,abs_neg]
+
+/-- XY-003: Ničelna determinantna ploščina, ko je tretja točka podana kot afina kombinacija prvih dveh. -/
+theorem dopolnitev_xy_003_kolinearnost (a b c d t : ℝ) : |(c-a)*((b+t*(d-b))-b)-(d-b)*((a+t*(c-a))-a)|/2=0 := by rw [show (c-a)*((b+t*(d-b))-b)-(d-b)*((a+t*(c-a))-a)=0 by ring]; norm_num
+
+/-- FUN-003: Produkt sode in lihe funkcije je lih tudi pri simetrično omejeni domeni. -/
+theorem dopolnitev_fun_003_soda_liha_produkt (S : Set ℝ) (f g : ℝ → ℝ) (hf : ∀ x∈S,f (-x)=f x) (hg : ∀ x∈S,g (-x)= -g x) : ∀ x∈S,f (-x)*g (-x)= -(f x*g x) := by
+  intro x hx
+  rw [hf x hx,hg x hx,mul_neg]
+
+/-- FUN-008: Navpična premica ni graf realne funkcije y=f(x). -/
+theorem dopolnitev_fun_008_navpicna_ni_graf (a : ℝ) : ¬∃ f : ℝ → ℝ, ∀ x y : ℝ, x=a ↔ y=f x := by
+  rintro ⟨f,h⟩
+  have h0 := (h a 0).1 rfl
+  have h1 := (h a 1).1 rfl
+  linarith
+
+/-- FUN-011: Različna naklona zagotavljata presečišče; enaka naklona in različna odseka ga izključita. -/
+theorem dopolnitev_fun_011_vzporedni_razlicni (k l b c : ℝ) : (k≠l → ∃ x : ℝ,k*x+b=l*x+c) ∧ (k=l → b≠c → ¬∃ x : ℝ,k*x+b=l*x+c) := by
+  constructor
+  · intro h
+    refine ⟨(c-b)/(k-l),?_⟩
+    have hn : k-l≠0 := sub_ne_zero.mpr h
+    field_simp [hn] <;> ring
+  · intro hk hb
+    rintro ⟨x,hx⟩
+    rw [hk] at hx
+    apply hb
+    linarith
+
+/-- FUN-012: Eksplicitna koordinata projekcije točke na splošno premico izpolnjuje enačbo premice. -/
+theorem dopolnitev_fun_012_projekcija_premica (A B C x y : ℝ) (h : A^2+B^2≠0) : A*(x-A*(A*x+B*y+C)/(A^2+B^2))+B*(y-B*(A*x+B*y+C)/(A^2+B^2))+C=0 := by field_simp [h] <;> ring
+
+/-- FUN-012: Kvadrat dolžine projekcijskega premika je (Ax+By+C)^2/(A²+B²); minimalnost še ločeno. -/
+theorem dopolnitev_fun_012_projekcija_razdalja (A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2) := by field_simp [h] <;> ring
+
+/-- FUN-013: Ničelna determinanta in neničelni Cramerjev števec izključita rešitev sistema. -/
+theorem dopolnitev_fun_013_singularni_nezdruzljiv (a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : e*c-b*f≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f := by
+  rintro ⟨x,y,h1,h2⟩
+  apply hn
+  calc
+    e*c-b*f=(a*c-b*d)*x := by rw [← h1,← h2]; ring
+    _=0 := by rw [hD,zero_mul]
+
+/-- FUN-014: Prištevanje večkratnika druge vrstice ohranja rešitve linearnega sistema v poljubni končni dimenziji. -/
+theorem dopolnitev_fun_014_vrstice_n (n : ℕ) (a b x : Fin n → ℝ) (u v k : ℝ) : ((∑ i,a i*x i)=u ∧ (∑ i,b i*x i)=v) ↔ ((∑ i,a i*x i)=u ∧ (∑ i,(b i+k*a i)*x i)=v+k*u) := by
+  have h : (∑ i,(b i+k*a i)*x i)=(∑ i,b i*x i)+k*(∑ i,a i*x i) := by
+    calc
+      _=∑ i,(b i*x i+k*(a i*x i)) := by apply Finset.sum_congr rfl; intro i _; ring
+      _=_ := by rw [Finset.sum_add_distrib,← Finset.mul_sum]
+  rw [h]
+  constructor <;> rintro ⟨h1,h2⟩ <;> refine ⟨h1,?_⟩ <;> rw [h1] at * <;> linarith
+
+/-- FUN-020: Vse štiri predznakovne veje kvadratne funkcije z negativnim vodilnim koeficientom in različnima ničlama. -/
+theorem dopolnitev_fun_020_negativni_vodilni (a x1 x2 x : ℝ) (ha : a<0) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x1<x ∧ x<x2) ∧ (0≤a*(x-x1)*(x-x2) ↔ x1≤x ∧ x≤x2) ∧ (a*(x-x1)*(x-x2)<0 ↔ x<x1 ∨ x2<x) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x≤x1 ∨ x2≤x) := Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.med_nicla_neg a x1 x2 x ha h12
+
+/-- FUN-020: Stalen strogi predznak kvadratne funkcije pri negativni diskriminanti. -/
+theorem dopolnitev_fun_020_diskriminanta_neg (a b c : ℝ) (hD : b^2-4*a*c<0) : (0<a → ∀ x,0<a*x^2+b*x+c) ∧ (a<0 → ∀ x,a*x^2+b*x+c<0) := Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.D_neg_predznak a b c hD
+
+/-- FUN-020: Predznakovne veje za dvojno ničlo in pozitivni vodilni koeficient. -/
+theorem dopolnitev_fun_020_dvojna_nicla (a p x : ℝ) (ha : 0<a) : (0<a*(x-p)^2 ↔ x≠p) ∧ 0≤a*(x-p)^2 ∧ ¬a*(x-p)^2<0 ∧ (a*(x-p)^2≤0 ↔ x=p) := Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.dvojna_nicla a p x ha
+
+/-- FUN-033: Splošni Hornerjev korak za polinom poljubne stopnje, ne le kubični polinom. -/
+theorem dopolnitev_fun_033_horner_korak (p : ℝ[X]) (a t : ℝ) : (p*Polynomial.X+Polynomial.C a).eval t=p.eval t*t+a := by simp
+
+/-- FUN-035: Soda večkratnost ne spremeni predznaka lokalnega faktorja z neničelno osnovo. -/
+theorem dopolnitev_fun_035_soda_potenca (x r : ℝ) (n : ℕ) (hx : x≠r) : 0<(x-r)^(2*n) := by
+  rw [pow_mul]
+  exact pow_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hx)) n
+
+/-- FUN-036: Pri strogem nasprotnem predznaku je ničla v odprtem intervalu. -/
+theorem dopolnitev_fun_036_stroga_nicla (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b<0) : ∃ c∈Set.Ioo a b,f c=0 := Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.izrek_o_nicli f a b hab hf h
+
+/-- CON-002: Zamenjava koordinatnih osi in polosi pri premaknjeni elipsi. -/
+theorem dopolnitev_con_002_zamenjava_osi (h k a b x y : ℝ) : ((x-h)^2/a^2+(y-k)^2/b^2=1) ↔ ((y-k)^2/b^2+(x-h)^2/a^2=1) := by rw [add_comm]
+
+/-- CON-006: Obrat goriščno-vodniške karakterizacije parabole. -/
+theorem dopolnitev_con_006_gorisce_vodnica_obrat (h k p x y : ℝ) (he : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|) : (y-k)^2=4*p*(x-h) := by
+  have hh := congrArg (fun t : ℝ => t^2) he
+  change (Real.sqrt ((x-(h+p))^2+(y-k)^2))^2=|x-(h-p)|^2 at hh
+  rw [Real.sq_sqrt (by positivity),sq_abs] at hh
+  nlinarith
+
+/-- SEQ-006: Robna količnika q=1 in q=−1; pri slednjem sta podani sodi in lihi podzaporedji. -/
+theorem dopolnitev_seq_006_robna_kolicnika (n : ℕ) : (1:ℝ)^n=1 ∧ (-1:ℝ)^(2*n)=1 ∧ (-1:ℝ)^(2*n+1)= -1 := by
+  refine ⟨one_pow n,?_,?_⟩
+  · rw [pow_mul]; norm_num
+  · rw [pow_succ,pow_mul]; norm_num
+
+/-- SEQ-008: Ekvivalenca pozitivnih zaporednih razlik in strogo naraščajočega zaporedja. -/
+theorem dopolnitev_seq_008_stroga_monotonost (a : ℕ → ℝ) : (∀ n,0<a (n+1)-a n) ↔ StrictMono a := by
+  constructor
+  · intro h
+    exact strictMono_nat_of_lt_succ (fun n => by linarith [h n])
+  · intro h n
+    have hn := h (Nat.lt_succ_self n)
+    linarith
+
+/-- SEQ-008: Ekvivalenca negativnih zaporednih razlik in strogo padajočega zaporedja. -/
+theorem dopolnitev_seq_008_strogo_padanje (a : ℕ → ℝ) : (∀ n,a (n+1)-a n<0) ↔ StrictAnti a := by
+  constructor
+  · intro h
+    have hm : StrictMono (fun n => -a n) := strictMono_nat_of_lt_succ (fun n => by linarith [h n])
+    intro i k hik
+    have hk := hm hik
+    dsimp at hk
+    linarith
+  · intro h n
+    have hn := h (Nat.lt_succ_self n)
+    linarith
+
+/-- DER-015: Normala pri ničelnem naklonu tangente: pravokotnost smeri in prehod skozi dano točko. -/
+theorem dopolnitev_der_015_navpicna_normala (a fa t : ℝ) : inner ℝ (!₂[1,0] : EuclideanSpace ℝ (Fin 2)) !₂[0,1]=0 ∧ (a,fa+t).1=a := by
+  constructor
+  · simp [EuclideanSpace.inner_eq_star_dotProduct,dotProduct,Fin.sum_univ_two]
+  · rfl
+
+/-- INT-011: Parcialni ulomki za splošni linearni števec in dva različna linearna faktorja. -/
+theorem dopolnitev_int_011_linearna_faktorja (m n a b x : ℝ) (hab : a≠b) (ha : x≠a) (hb : x≠b) : (m*x+n)/((x-a)*(x-b))=((m*a+n)/(a-b))/(x-a)+((m*b+n)/(b-a))/(x-b) := by
+  have h1 : a-b≠0 := sub_ne_zero.mpr hab
+  have h2 : b-a≠0 := sub_ne_zero.mpr hab.symm
+  have h3 : x-a≠0 := sub_ne_zero.mpr ha
+  have h4 : x-b≠0 := sub_ne_zero.mpr hb
+  field_simp [h1,h2,h3,h4] <;> ring
+
+/-- INT-016: Absolutna razlika krivulj se na urejenem intervalu ujema z zgornjo minus spodnjo funkcijo. -/
+theorem dopolnitev_int_016_absolutna_razlika (f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,f x≤g x) : (∫ x in a..b,|f x-g x|)=∫ x in a..b,g x-f x := by
+  apply intervalIntegral.integral_congr
+  intro x hx
+  rw [Set.uIcc_of_le hab] at hx
+  rw [abs_of_nonpos (sub_nonpos.mpr (h x hx))]
+  ring
+
+/-- INT-017: Nenegativnost integrala ploščin kolobarjev pri urejenih nenegativnih polmerih. -/
+theorem dopolnitev_int_017_kolobar_neneg (R r : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,0≤r x ∧ r x≤R x) : 0≤Real.pi*(∫ x in a..b,R x^2-r x^2) := by
+  apply mul_nonneg Real.pi_pos.le
+  apply intervalIntegral.integral_nonneg hab
+  intro x hx
+  have h0 := (h x hx).1
+  have h1 := (h x hx).2
+  nlinarith [mul_nonneg (sub_nonneg.mpr h1) (show 0≤R x+r x by linarith)]
+
+/-- COM-002: Pravilo produkta za poljubno končno indeksirano družino izbir. -/
+theorem dopolnitev_com_002_produkt_druzin (n : ℕ) (α : Fin n → Type) [∀ i,Fintype (α i)] : Fintype.card ((i : Fin n) → α i)=∏ i,Fintype.card (α i) := by exact Fintype.card_pi
+
+/-- COM-003: Pravilo vsote za tri paroma disjunktne končne množice. -/
+theorem dopolnitev_com_003_tri_disjunktne {α : Type} [DecidableEq α] (A B C : Finset α) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C) : (A∪B∪C).card=A.card+B.card+C.card := by
+  have h : Disjoint (A∪B) C := by exact Finset.disjoint_union_left.mpr ⟨hAC,hBC⟩
+  rw [Finset.card_union_of_disjoint h,Finset.card_union_of_disjoint hAB]
+
+/-- COM-005: Eksplicitni multinomski količnik z dokazano neničelnostjo produkta fakultet, v realnem zapisu. -/
+theorem dopolnitev_com_005_multinom_deljenje {ι : Type} (s : Finset ι) (k : ι → ℕ) : (Nat.multinomial s k:ℝ)=(Nat.factorial (∑ i∈s,k i):ℝ)/(∏ i∈s,(Nat.factorial (k i):ℝ)) := by
+  have h := com_005 s k
+  have h' : (∏ i∈s,(Nat.factorial (k i):ℝ))*(Nat.multinomial s k:ℝ)=(Nat.factorial (∑ i∈s,k i):ℝ) := by exact_mod_cast h
+  apply (eq_div_iff (by positivity)).2
+  rw [mul_comm]
+  exact h'
+
+/-- PRO-008: Vsota mas binomske porazdelitve od 0 do n je 1. -/
+theorem dopolnitev_pro_008_normalizacija (n : ℕ) (p : ℝ) : (∑ k∈Finset.range (n+1),Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n k p)=1 := Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsota_ena n p
+
+/-- PRO-009: Verjetnost vsaj enega uspeha je v [0,1] tudi za n=0 in robna p. -/
+theorem dopolnitev_pro_009_meje_uspeha (n : ℕ) (p : ℝ) (hp : 0≤p) (hp1 : p≤1) : 0≤1-(1-p)^n ∧ 1-(1-p)^n≤1 := by
+  have h0 : 0≤(1-p)^n := pow_nonneg (by linarith) _
+  have h1 : (1-p)^n≤1 := pow_le_one₀ (by linarith) (by linarith)
+  constructor <;> linarith
+
+/-- STA-003: Afina transformacija splošne realno utežene sredine pri neničelni vsoti uteži. -/
+theorem dopolnitev_sta_003_utezena_afina {ι : Type} [Fintype ι] (w x : ι → ℝ) (a b : ℝ) (hw : (∑ i,w i)≠0) : (∑ i,w i*(a*x i+b))/(∑ i,w i)=a*((∑ i,w i*x i)/(∑ i,w i))+b := by
+  have h : (∑ i,w i*(a*x i+b))=a*(∑ i,w i*x i)+b*(∑ i,w i) := by
+    calc
+      _=∑ i,(a*(w i*x i)+b*w i) := by apply Finset.sum_congr rfl; intro i _; ring
+      _=_ := by rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum]
+  rw [h]
+  field_simp [hw] <;> ring
+
+/-- STA-004: Veljavnost srednjega indeksa lihega in obeh srednjih indeksov sodega nepraznega vzorca (ničelno indeksiranje). -/
+theorem dopolnitev_sta_004_indeksi_mediane (m : ℕ) : m<2*m+1 ∧ (0<m → m-1<2*m ∧ m<2*m) := by omega
+
+/-- STA-005: Obstoj modusa iz dejanskega štetja končnega nepraznega vzorca, z dovoljenimi vezavami. -/
+theorem dopolnitev_sta_005_modus_vzorca {α : Type} [DecidableEq α] {n : ℕ} (hn : n≠0) (x : Fin n → α) : ∃ v∈Finset.univ.image x, ∀ w∈Finset.univ.image x,(Finset.univ.filter (fun i => x i=w)).card≤(Finset.univ.filter (fun i => x i=v)).card := by
+  have h : (Finset.univ.image x).Nonempty := ⟨x ⟨0,Nat.pos_of_ne_zero hn⟩,Finset.mem_image.mpr ⟨⟨0,Nat.pos_of_ne_zero hn⟩,Finset.mem_univ _,rfl⟩⟩
+  exact Finset.exists_max_image _ (fun v => (Finset.univ.filter (fun i => x i=v)).card) h
+
+/-- STA-007: Računska identiteta populacijske variance E[X²]−E[X]² ob neničelnem številu podatkov in definiciji sredine. -/
+theorem dopolnitev_sta_007_racunska_varianca (n : ℕ) (x : Fin n → ℝ) (m : ℝ) (hn : n≠0) (hm : (∑ i,x i)=(n:ℝ)*m) : (∑ i,(x i-m)^2)/n=(∑ i,x i^2)/n-m^2 := by
+  have h : (∑ i,(x i-m)^2)=(∑ i,x i^2)-(n:ℝ)*m^2 := by
+    calc
+      _=∑ i,(x i^2-2*m*x i+m^2) := by apply Finset.sum_congr rfl; intro i _; ring
+      _=(∑ i,x i^2)-2*m*(∑ i,x i)+(n:ℝ)*m^2 := by
+        rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum]
+        simp [Finset.sum_const,nsmul_eq_mul]
+      _=_ := by rw [hm]; ring
+  rw [h]
+  have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
+  field_simp [hn'] <;> ring
+
+/-- STA-010: Aritmetična sredina po afini transformaciji podatkov, tudi za negativni faktor. -/
+theorem dopolnitev_sta_010_afina_sredina (n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i,a*x i+b)/n=a*((∑ i,x i)/n)+b := by
+  rw [Finset.sum_add_distrib,← Finset.mul_sum]
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
+  field_simp [hn'] <;> ring
+
+/-- STA-010: Standardni odklon po afini transformaciji glede na transformirano sredino; faktor je absolutna vrednost a. -/
+theorem dopolnitev_sta_010_afina_sd (n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)=|a|*Real.sqrt ((∑ i,(x i-m)^2)/n) := by
+  have h : (∑ i,(a*x i+b-(a*m+b))^2)=a^2*(∑ i,(x i-m)^2) := by
+    calc
+      _=∑ i,a^2*(x i-m)^2 := by apply Finset.sum_congr rfl; intro i _; ring
+      _=_ := by rw [Finset.mul_sum]
+  rw [h,mul_div_assoc,Real.sqrt_mul (sq_nonneg a),Real.sqrt_sq_eq_abs]
+
+/-- STA-009: Interkvartilni razmik se pri pozitivnem afin­em preoblikovanju obeh kvartilov pomnoži s faktorjem. -/
+theorem dopolnitev_sta_009_iqr_afina (q1 q3 a b : ℝ) (ha : 0≤a) (hq : q1≤q3) : (a*q3+b)-(a*q1+b)=a*(q3-q1) ∧ 0≤(a*q3+b)-(a*q1+b) := by
+  have h : (a*q3+b)-(a*q1+b)=a*(q3-q1) := by ring
+  exact ⟨h,by rw [h]; exact mul_nonneg ha (sub_nonneg.mpr hq)⟩
+
+end
+
 end Evklid.Jedro.MaturaVR

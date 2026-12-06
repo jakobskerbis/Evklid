@@ -11,7 +11,8 @@
       "vrzeli": 0,
       "razlicni_kandidati": 433,
       "novi_osnutki": 295,
-      "druzine_s_kandidatom_ali_osnutkom": 295
+      "druzine_s_kandidatom_ali_osnutkom": 295,
+      "dodatne_deklaracije_osnutka": 54
     }
   },
   "pravila": [
@@ -643,7 +644,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(L : List ℕ) (_h : ∀ d∈L, d<2) : Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.dv L=(L.reverse.mapIdx fun i a => a*2^i).sum",
       "obseg_osnutka": "Delno: dvojiška osnova; splošna osnova še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_mestna_osnova",
+          "formalni_tip": "(b n : ℕ) (d : ℕ → ℕ) : (∑ i ∈ Finset.range (n+1), d i*b^i)=(∑ i ∈ Finset.range n, d i*b^i)+d n*b^n",
+          "obseg_osnutka": "Mestna vrednost naslednje števke v poljubni osnovi, ne le dvojiški.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "NUM-013",
@@ -787,7 +798,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(d k : ℕ) (hk : 0 < k) (_hd : d < 10^k) (x : ℝ) : (x = ((d : ℝ)+x)/(10:ℝ)^k) ↔ x = (d : ℝ)/((10:ℝ)^k-1)",
       "obseg_osnutka": "Delno: algebrska enoličnost periodičnega zapisa; konvergenca vrste še odprta.",
-      "prica": "example := num_019 45 2 (by decide) (by decide) (5/11)"
+      "prica": "example := num_019 45 2 (by decide) (by decide) (5/11)",
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_limita_ostanka",
+          "formalni_tip": "(x q : ℝ) (hq : |q|<1) : Tendsto (fun n : ℕ => x*(1-q^n)) atTop (𝓝 x)",
+          "obseg_osnutka": "Konvergenca zapisa z geometrijskim ostankom, splošni količnik z absolutno vrednostjo pod ena.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "NUM-020",
@@ -1098,7 +1119,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b : ℝ) (h : (a:ℂ)+b*I ≠ 0) : 1/((a:ℂ)+b*I)=(a-b*I)/(a^2+b^2)",
       "obseg_osnutka": "Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna.",
-      "prica": "example := num_034 1 0 (by norm_num)"
+      "prica": "example := num_034 1 0 (by norm_num)",
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_034_konjugiran_inverz",
+          "formalni_tip": "(z : ℂ) (hz : z≠0) : 1/z=conj z/(Complex.normSq z : ℂ)",
+          "obseg_osnutka": "Inverz poljubnega neničelnega kompleksnega števila prek konjugirane vrednosti in normSq.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "NUM-035",
@@ -1119,7 +1150,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c d : ℝ) (h : (c:ℂ)+d*I ≠ 0) : ((a:ℂ)+b*I)/(c+d*I)=(a+b*I)*(c-d*I)/(c^2+d^2)",
       "obseg_osnutka": "Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna.",
-      "prica": "example := num_035 1 0 1 0 (by norm_num)"
+      "prica": "example := num_035 1 0 1 0 (by norm_num)",
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_035_deljenje_konj",
+          "formalni_tip": "(z w : ℂ) (hw : w≠0) : z/w=z*conj w/(Complex.normSq w : ℂ)",
+          "obseg_osnutka": "Deljenje kompleksnih števil v splošnem konjugiranem zapisu.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "NUM-036",
@@ -1546,6 +1587,16 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "dodatni_izreki": [
         "Evklid.Jedro.MaturaVR.pow_001_zpow"
+      ],
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_001_celo_eksponenti",
+          "formalni_tip": "(a : ℝ) (m n : ℤ) (ha : a≠0) : a^m*a^n=a^(m+n)",
+          "obseg_osnutka": "Potenca z negativnimi in pozitivnimi celoštevilskimi eksponenti, neničelna osnova.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
       ]
     },
     {
@@ -1593,6 +1644,16 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "dodatni_izreki": [
         "Evklid.Jedro.MaturaVR.pow_003_rpow"
+      ],
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_003_celo_potenca",
+          "formalni_tip": "(a : ℝ) (m n : ℤ) : (a^m)^n=a^(m*n)",
+          "obseg_osnutka": "Potenca potence tudi pri celoštevilskih eksponentih.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
       ]
     },
     {
@@ -1741,7 +1802,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a : ℝ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((1:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^n=a",
       "obseg_osnutka": "Delno: eksponent 1/n; splošni števec m posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_racionalni_stevec",
+          "formalni_tip": "(a : ℝ) (m n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m",
+          "obseg_osnutka": "Splošni števec racionalnega eksponenta, pozitivna osnova.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "POW-011",
@@ -1943,7 +2014,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X",
       "obseg_osnutka": "Ploščina trikotnika in prostornina merljivega modela pri raztegu; splošni ploščinski in dolžinski del ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_geo_006_razteg_razdalje",
+          "formalni_tip": "{V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)=|k|*dist x y",
+          "obseg_osnutka": "Splošna dolžinska komponenta podobnosti v realnem normiranem prostoru.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "GEO-007",
@@ -2165,7 +2246,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (n u v : V) : (inner ℝ n u=0 ∧ inner ℝ n v=0) ↔ ∀ a b : ℝ, inner ℝ n (a • u+b • v)=0",
       "obseg_osnutka": "Delno: pravokotnost na linearno ogrinjačo dveh vektorjev; lega premic in projekcija posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_geo_016_projekcija_ostanek",
+          "formalni_tip": "(a b x y : ℝ) (h : a^2+b^2≠0) : a*(x-a*(a*x+b*y)/(a^2+b^2))+b*(y-b*(a*x+b*y)/(a^2+b^2))=0",
+          "obseg_osnutka": "Pravokotnost ostanka projekcije na dani neničelni normalni vektor v koordinatah.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-001",
@@ -2187,7 +2278,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a h s : ℝ) (ha : 0<a) (hh : 0<h) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a h s)=ENNReal.ofReal (a*h/2)",
       "obseg_osnutka": "Delno: osnovnica in višina; sinusni zapis še odprt.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_001_sinus_visina",
+          "formalni_tip": "(a b γ s : ℝ) (ha : 0<a) (hh : 0<b*Real.sin γ) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a (b*Real.sin γ) s)=ENNReal.ofReal (a*b*Real.sin γ/2)",
+          "obseg_osnutka": "Sinusni zapis ploščine ob geometrijsko podani višini b sin γ; identifikacija višine iz geometrije še ni dokazana.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-002",
@@ -2209,7 +2310,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c S : ℝ) (hS : 0≤S) (he : 16*S^2=4*a^2*b^2-(a^2+b^2-c^2)^2) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))",
       "obseg_osnutka": "Delno: algebrski korak Heronove formule iz kvadrata ploščine. Geometrijski dokaz predpostavke he še odprt.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_002_heron_sinus",
+          "formalni_tip": "(a b c S γ : ℝ) (hS : 0≤S) (hs : S=a*b*Real.sin γ/2) (hc : a^2+b^2-c^2=2*a*b*Real.cos γ) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))",
+          "obseg_osnutka": "Heronova formula iz sinusne ploščine in kosinusnega izreka; pogoji obeh identitet ostanejo izrecni.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-003",
@@ -2319,7 +2430,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(r θ : ℝ) : θ/(2*Real.pi)*(2*Real.pi*r)=r*θ ∧ θ/(2*Real.pi)*(Real.pi*r^2)=r^2*θ/2",
       "obseg_osnutka": "Pretvorba deleža polnega kota v radiane za lok in izsek; geometrijska identifikacija dolžine in ploščine ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_007_lok_izsek",
+          "formalni_tip": "(r θ : ℝ) : r^2*θ/2=r*(r*θ)/2",
+          "obseg_osnutka": "Povezava med dolžino loka in ploščino izseka za isti radian­ski kot (algebrajski del).",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-008",
@@ -2341,7 +2462,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∑ i, e i*h)=(∑ i, e i)*h",
       "obseg_osnutka": "Delno: integral presekov in plašč pokončne prizme; celotna površina še ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_008_povrsina_prizme",
+          "formalni_tip": "{n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : B+B+(∑ i, e i*h)=2*B+(∑ i,e i)*h",
+          "obseg_osnutka": "Seštevek obeh osnov in plašča pokončne prizme z danimi dolžinami robov.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-009",
@@ -2384,7 +2515,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(B h : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3",
       "obseg_osnutka": "Delno: integral presekov piramide; površina in geometrijski model ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_010_piramida_kvadratna",
+          "formalni_tip": "(a s : ℝ) : a^2+(∑ _i : Fin 4,a*s/2)=a^2+2*a*s",
+          "obseg_osnutka": "Površina pravilne kvadratne piramide kot vsota kvadratne osnove in štirih trikotnikov (model ploskev).",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-011",
@@ -2406,7 +2547,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(r h s : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, Real.pi*(r*(h-x)/h)^2)=Real.pi*r^2*h/3 ∧ Real.pi*r^2+Real.pi*r*s=Real.pi*r*(r+s)",
       "obseg_osnutka": "Delno: prostornina iz presekov in algebra površine; tvorilka posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_011_tvorilka",
+          "formalni_tip": "(r h : ℝ) : (dist (!₂[0,0] : EuclideanSpace ℝ (Fin 2)) !₂[r,h])^2=r^2+h^2",
+          "obseg_osnutka": "Pitagorova identiteta tvorilke pokončnega stožca, izražene kot koordinatna razdalja.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SOL-012",
@@ -2539,7 +2690,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c d e f : ℝ) : inner ℝ (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[d,e]=a*d+b*e ∧ inner ℝ (!₂[a,b,c] : EuclideanSpace ℝ (Fin 3)) !₂[d,e,f]=a*d+b*e+c*f",
       "obseg_osnutka": "Koordinatni skalarni produkt v dveh in treh dimenzijah; splošna končna dimenzija posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_003_skalarni_n",
+          "formalni_tip": "(n : ℕ) (u v : EuclideanSpace ℝ (Fin n)) : inner ℝ u v=∑ i,u i*v i",
+          "obseg_osnutka": "Koordinatni skalarni produkt za poljubno končno dimenzijo.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "VEC-004",
@@ -2672,7 +2833,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : ¬ LinearIndependent ℝ v ↔ Set.finrank ℝ (Set.range v)<n",
       "obseg_osnutka": "Delno: kriterij razsežnosti; ekvivalenca z ničelno rešitvijo sistema še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_009_nicelni_sistem",
+          "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : LinearIndependent ℝ v ↔ ∀ a : Fin n → ℝ, (∑ i,a i • v i)=0 → ∀ i,a i=0",
+          "obseg_osnutka": "Ekvivalenca linearne neodvisnosti in trivialnosti homogenega sistema koeficientov.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "VEC-010",
@@ -2714,7 +2885,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (a b : V) (h : LinearIndependent ℝ ![a,b]) (s t : ℝ) : a+t • (b-a)=(1-t) • a+t • b ∧ (s • (a+b)=(1-t) • a+t • b ↔ s=1/2 ∧ t=1/2)",
       "obseg_osnutka": "Delno: razpolavljanje diagonal v nedegeneriranem paralelogramu.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_011_razpolovisce",
+          "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (p a b : V) : (1/2:ℝ) • (p+(p+a+b))=(1/2:ℝ) • ((p+a)+(p+b))",
+          "obseg_osnutka": "Razpolovišči obeh diagonal poljubno premaknjenega paralelograma sovpadata, tudi v degeneriranem primeru.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "XY-001",
@@ -2777,7 +2958,25 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f",
       "obseg_osnutka": "Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_xy_003_determinanta_zamenjava",
+          "formalni_tip": "(a b c d e f : ℝ) : |(c-a)*(f-b)-(d-b)*(e-a)|/2=|(e-a)*(d-b)-(f-b)*(c-a)|/2",
+          "obseg_osnutka": "Absolutni koordinatni determinant ostane enak po zamenjavi dveh oglišč.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_xy_003_kolinearnost",
+          "formalni_tip": "(a b c d t : ℝ) : |(c-a)*((b+t*(d-b))-b)-(d-b)*((a+t*(c-a))-a)|/2=0",
+          "obseg_osnutka": "Ničelna determinantna ploščina, ko je tretja točka podana kot afina kombinacija prvih dveh.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "XY-004",
@@ -2861,7 +3060,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(f : ℝ → ℝ) : (Function.Even f ↔ ∀ x, f (-x)=f x) ∧ (Function.Odd f ↔ ∀ x, f (-x)= -f x)",
       "obseg_osnutka": "Definiciji sodosti in lihosti na celotni ℝ; omejena simetrična domena posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_003_soda_liha_produkt",
+          "formalni_tip": "(S : Set ℝ) (f g : ℝ → ℝ) (hf : ∀ x∈S,f (-x)=f x) (hg : ∀ x∈S,g (-x)= -g x) : ∀ x∈S,f (-x)*g (-x)= -(f x*g x)",
+          "obseg_osnutka": "Produkt sode in lihe funkcije je lih tudi pri simetrično omejeni domeni.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-004",
@@ -2966,7 +3175,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(x y x0 y0 k : ℝ) : y-y0=k*(x-x0) ↔ y=k*x+(y0-k*x0)",
       "obseg_osnutka": "Ekvivalentni obliki enačbe premice; navpična posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_008_navpicna_ni_graf",
+          "formalni_tip": "(a : ℝ) : ¬∃ f : ℝ → ℝ, ∀ x y : ℝ, x=a ↔ y=f x",
+          "obseg_osnutka": "Navpična premica ni graf realne funkcije y=f(x).",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-009",
@@ -3032,7 +3251,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(k l : ℝ) : Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k k=0 ∧ (Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k l=Real.pi/2 ↔ 1+k*l=0)",
       "obseg_osnutka": "Delno: enaki nakloni in pravokotnost; obrat vzporednosti posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_011_vzporedni_razlicni",
+          "formalni_tip": "(k l b c : ℝ) : (k≠l → ∃ x : ℝ,k*x+b=l*x+c) ∧ (k=l → b≠c → ¬∃ x : ℝ,k*x+b=l*x+c)",
+          "obseg_osnutka": "Različna naklona zagotavljata presečišče; enaka naklona in različna odseka ga izključita.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-012",
@@ -3053,7 +3282,25 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r",
       "obseg_osnutka": "Delno: razdalja od središča krožnice do tangente; splošni izrek o razdalji točke do premice še odprt.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_projekcija_premica",
+          "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : A*(x-A*(A*x+B*y+C)/(A^2+B^2))+B*(y-B*(A*x+B*y+C)/(A^2+B^2))+C=0",
+          "obseg_osnutka": "Eksplicitna koordinata projekcije točke na splošno premico izpolnjuje enačbo premice.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_projekcija_razdalja",
+          "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2)",
+          "obseg_osnutka": "Kvadrat dolžine projekcijskega premika je (Ax+By+C)^2/(A²+B²); minimalnost še ločeno.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-013",
@@ -3074,7 +3321,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c d e f x y : ℝ) (hD : a*c-b*d ≠ 0) :\n    (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e*c-b*f)/(a*c-b*d) ∧ y=(a*f-d*e)/(a*c-b*d))",
       "obseg_osnutka": "Cramer pri neničelni determinanti; degenerirani sistem ločeno.",
-      "prica": "example := fun_013 1 0 1 0 2 3 2 3 (by norm_num)"
+      "prica": "example := fun_013 1 0 1 0 2 3 2 3 (by norm_num)",
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_nezdruzljiv",
+          "formalni_tip": "(a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : e*c-b*f≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f",
+          "obseg_osnutka": "Ničelna determinanta in neničelni Cramerjev števec izključita rešitev sistema.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-014",
@@ -3098,7 +3355,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(P Q : Prop) (a b c d l x y z : ℝ) (hl : l≠0) : (P∧Q ↔ Q∧P) ∧ (a*x+b*y+c*z=d ↔ (l*a)*x+(l*b)*y+(l*c)*z=l*d) ∧ (∀ a2 b2 c2 d2 k : ℝ, (a*x+b*y+c*z=d ∧ a2*x+b2*y+c2*z=d2) ↔ (a*x+b*y+c*z=d ∧ (a2-k*a)*x+(b2-k*b)*y+(c2-k*c)*z=d2-k*d))",
       "obseg_osnutka": "Tri elementarne operacije na enačbah; rang in splošne matrike ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_014_vrstice_n",
+          "formalni_tip": "(n : ℕ) (a b x : Fin n → ℝ) (u v k : ℝ) : ((∑ i,a i*x i)=u ∧ (∑ i,b i*x i)=v) ↔ ((∑ i,a i*x i)=u ∧ (∑ i,(b i+k*a i)*x i)=v+k*u)",
+          "obseg_osnutka": "Prištevanje večkratnika druge vrstice ohranja rešitve linearnega sistema v poljubni končni dimenziji.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-015",
@@ -3227,7 +3494,33 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a x1 x2 x : ℝ) (ha : 0<a) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x<x1 ∨ x2<x) ∧ (0≤a*(x-x1)*(x-x2) ↔ x≤x1 ∨ x2≤x) ∧ (a*(x-x1)*(x-x2)<0 ↔ x1<x ∧ x<x2) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x1≤x ∧ x≤x2)",
       "obseg_osnutka": "Delno: pozitivni vodilni koeficient in dve različni ničli; ostale veje ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_negativni_vodilni",
+          "formalni_tip": "(a x1 x2 x : ℝ) (ha : a<0) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x1<x ∧ x<x2) ∧ (0≤a*(x-x1)*(x-x2) ↔ x1≤x ∧ x≤x2) ∧ (a*(x-x1)*(x-x2)<0 ↔ x<x1 ∨ x2<x) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x≤x1 ∨ x2≤x)",
+          "obseg_osnutka": "Vse štiri predznakovne veje kvadratne funkcije z negativnim vodilnim koeficientom in različnima ničlama.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_diskriminanta_neg",
+          "formalni_tip": "(a b c : ℝ) (hD : b^2-4*a*c<0) : (0<a → ∀ x,0<a*x^2+b*x+c) ∧ (a<0 → ∀ x,a*x^2+b*x+c<0)",
+          "obseg_osnutka": "Stalen strogi predznak kvadratne funkcije pri negativni diskriminanti.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_dvojna_nicla",
+          "formalni_tip": "(a p x : ℝ) (ha : 0<a) : (0<a*(x-p)^2 ↔ x≠p) ∧ 0≤a*(x-p)^2 ∧ ¬a*(x-p)^2<0 ∧ (a*(x-p)^2≤0 ↔ x=p)",
+          "obseg_osnutka": "Predznakovne veje za dvojno ničlo in pozitivni vodilni koeficient.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-021",
@@ -3509,7 +3802,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a b c d t x : ℝ) : a*x^3+b*x^2+c*x+d=(x-t)*(a*x^2+(a*t+b)*x+((a*t+b)*t+c))+(((a*t+b)*t+c)*t+d) ∧ ((a*t+b)*t+c)*t+d=a*t^3+b*t^2+c*t+d",
       "obseg_osnutka": "Delno: Hornerjev postopek za kubični polinom; poljubna stopnja še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_033_horner_korak",
+          "formalni_tip": "(p : ℝ[X]) (a t : ℝ) : (p*Polynomial.X+Polynomial.C a).eval t=p.eval t*t+a",
+          "obseg_osnutka": "Splošni Hornerjev korak za polinom poljubne stopnje, ne le kubični polinom.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-034",
@@ -3556,7 +3859,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(p : ℝ[X]) (a b : ℝ) (h : ∀ x∈Set.Ioo a b, p.eval x≠0) (x y : ℝ) (hx : x∈Set.Ioo a b) (hy : y∈Set.Ioo a b) : 0<p.eval x*p.eval y",
       "obseg_osnutka": "Delno: stalen predznak med ničlami; pariteta večkratnosti in sprememba predznaka posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_035_soda_potenca",
+          "formalni_tip": "(x r : ℝ) (n : ℕ) (hx : x≠r) : 0<(x-r)^(2*n)",
+          "obseg_osnutka": "Soda večkratnost ne spremeni predznaka lokalnega faktorja z neničelno osnovo.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-036",
@@ -3578,7 +3891,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b≤0) (n : ℕ) : (∃ z ∈ Set.Icc (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1 (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2, f z=0) ∧ (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2-(Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1=(b-a)/2^n",
       "obseg_osnutka": "Bisekcija in dolžina intervala; odprti interval pri strogem predznaku še posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_036_stroga_nicla",
+          "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b<0) : ∃ c∈Set.Ioo a b,f c=0",
+          "obseg_osnutka": "Pri strogem nasprotnem predznaku je ničla v odprtem intervalu.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-037",
@@ -4268,7 +4591,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(h k a b x y : ℝ) (_ha : 0<a) (_hb : 0<b) : (x-h)^2/a^2+(y-k)^2/b^2=1 ↔ ∃ u v : ℝ, u^2/a^2+v^2/b^2=1 ∧ x=u+h ∧ y=v+k",
       "obseg_osnutka": "Premik elipse; zamenjava osi še ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_con_002_zamenjava_osi",
+          "formalni_tip": "(h k a b x y : ℝ) : ((x-h)^2/a^2+(y-k)^2/b^2=1) ↔ ((y-k)^2/b^2+(x-h)^2/a^2=1)",
+          "obseg_osnutka": "Zamenjava koordinatnih osi in polosi pri premaknjeni elipsi.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "CON-003",
@@ -4356,7 +4689,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(h k p x y : ℝ) (_hp : p≠0) (he : (y-k)^2=4*p*(x-h)) : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|",
       "obseg_osnutka": "Gorišče in vodnica, pretvorba parametra iz 2p v 4p; obrat še odprt.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_con_006_gorisce_vodnica_obrat",
+          "formalni_tip": "(h k p x y : ℝ) (he : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|) : (y-k)^2=4*p*(x-h)",
+          "obseg_osnutka": "Obrat goriščno-vodniške karakterizacije parabole.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "CON-007",
@@ -4595,7 +4938,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(q : ℝ) (hq : |q| < 1) : Tendsto (fun n : ℕ => q^n) atTop (𝓝 0)",
       "obseg_osnutka": "Delno: konvergentni primer; ostale vrednosti količnika ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_006_robna_kolicnika",
+          "formalni_tip": "(n : ℕ) : (1:ℝ)^n=1 ∧ (-1:ℝ)^(2*n)=1 ∧ (-1:ℝ)^(2*n+1)= -1",
+          "obseg_osnutka": "Robna količnika q=1 in q=−1; pri slednjem sta podani sodi in lihi podzaporedji.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SEQ-007",
@@ -4637,7 +4990,25 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(a : ℕ → ℝ) : ((∀ n, 0≤a (n+1)-a n) ↔ Monotone a) ∧ ((∀ n, a (n+1)-a n≤0) ↔ Antitone a)",
       "obseg_osnutka": "Ekvivalenci predznaka zaporednih razlik z nepadajočo in nenaraščajočo monotonostjo. Stroga monotonost še ločeno.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_008_stroga_monotonost",
+          "formalni_tip": "(a : ℕ → ℝ) : (∀ n,0<a (n+1)-a n) ↔ StrictMono a",
+          "obseg_osnutka": "Ekvivalenca pozitivnih zaporednih razlik in strogo naraščajočega zaporedja.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_008_strogo_padanje",
+          "formalni_tip": "(a : ℕ → ℝ) : (∀ n,a (n+1)-a n<0) ↔ StrictAnti a",
+          "obseg_osnutka": "Ekvivalenca negativnih zaporednih razlik in strogo padajočega zaporedja.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SEQ-009",
@@ -5074,7 +5445,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(fa k a : ℝ) (hk : k≠0) : fa-(a-a)/k=fa ∧ (∀ x, fa-(x-a)/k=fa+(-1/k)*(x-a)) ∧ (1:ℝ)*1+k*(-1/k)=0",
       "obseg_osnutka": "Delno: normala za neničelni naklon; navpični primer posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_der_015_navpicna_normala",
+          "formalni_tip": "(a fa t : ℝ) : inner ℝ (!₂[1,0] : EuclideanSpace ℝ (Fin 2)) !₂[0,1]=0 ∧ (a,fa+t).1=a",
+          "obseg_osnutka": "Normala pri ničelnem naklonu tangente: pravokotnost smeri in prehod skozi dano točko.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "DER-016",
@@ -5509,7 +5890,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(x : ℝ) (h1 : x-1≠0) (h2 : x+1≠0) : (x^2+1)/(x^2-1)=1+2/(x^2-1) ∧ 2/(x^2-1)=1/(x-1)-1/(x+1)",
       "obseg_osnutka": "Delno: razcep konkretne racionalne funkcije; splošni izrek o parcialnih ulomkih še odprt.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_011_linearna_faktorja",
+          "formalni_tip": "(m n a b x : ℝ) (hab : a≠b) (ha : x≠a) (hb : x≠b) : (m*x+n)/((x-a)*(x-b))=((m*a+n)/(a-b))/(x-a)+((m*b+n)/(b-a))/(x-b)",
+          "obseg_osnutka": "Parcialni ulomki za splošni linearni števec in dva različna linearna faktorja.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "INT-012",
@@ -5614,7 +6005,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b, f x≤g x) : 0≤(∫ x in a..b, (g x-f x)) ∧ (∫ x in a..b, (f x-g x))≤0",
       "obseg_osnutka": "Delno: predznak integrala med urejenima krivuljama; absolutna razlika in geometrijska ploščina posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_016_absolutna_razlika",
+          "formalni_tip": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,f x≤g x) : (∫ x in a..b,|f x-g x|)=∫ x in a..b,g x-f x",
+          "obseg_osnutka": "Absolutna razlika krivulj se na urejenem intervalu ujema z zgornjo minus spodnjo funkcijo.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "INT-017",
@@ -5635,7 +6036,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(r h : ℝ) (hh : 0<h) : Real.pi*(∫ x in (0:ℝ)..h, (r*x/h)^2)=Real.pi*r^2*h/3",
       "obseg_osnutka": "Delno: integral presekov stožca; splošni kolobarji še odprti.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_017_kolobar_neneg",
+          "formalni_tip": "(R r : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,0≤r x ∧ r x≤R x) : 0≤Real.pi*(∫ x in a..b,R x^2-r x^2)",
+          "obseg_osnutka": "Nenegativnost integrala ploščin kolobarjev pri urejenih nenegativnih polmerih.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "INT-018",
@@ -5698,7 +6109,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card=A.card*B.card",
       "obseg_osnutka": "Dve neodvisni stopnji izbire; posplošitev na več stopenj še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_002_produkt_druzin",
+          "formalni_tip": "(n : ℕ) (α : Fin n → Type) [∀ i,Fintype (α i)] : Fintype.card ((i : Fin n) → α i)=∏ i,Fintype.card (α i)",
+          "obseg_osnutka": "Pravilo produkta za poljubno končno indeksirano družino izbir.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "COM-003",
@@ -5719,7 +6140,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{α : Type} [DecidableEq α] (A B : Finset α) (h : Disjoint A B) : (A ∪ B).card=A.card+B.card",
       "obseg_osnutka": "Dve disjunktni množici; več razredov še odprto.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_003_tri_disjunktne",
+          "formalni_tip": "{α : Type} [DecidableEq α] (A B C : Finset α) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C) : (A∪B∪C).card=A.card+B.card+C.card",
+          "obseg_osnutka": "Pravilo vsote za tri paroma disjunktne končne množice.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "COM-004",
@@ -5761,7 +6192,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{ι : Type} (s : Finset ι) (k : ι → ℕ) : (∏ i ∈ s, Nat.factorial (k i))*Nat.multinomial s k=Nat.factorial (∑ i ∈ s, k i)",
       "obseg_osnutka": "Multinomska identiteta; deljenje in bijekcija z razvrstitvami posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_005_multinom_deljenje",
+          "formalni_tip": "{ι : Type} (s : Finset ι) (k : ι → ℕ) : (Nat.multinomial s k:ℝ)=(Nat.factorial (∑ i∈s,k i):ℝ)/(∏ i∈s,(Nat.factorial (k i):ℝ))",
+          "obseg_osnutka": "Eksplicitni multinomski količnik z dokazano neničelnostjo produkta fakultet, v realnem zapisu.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "COM-006",
@@ -6060,7 +6501,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(n k : ℕ) (p : ℝ) (_hk : k≤n) (_hp : 0≤p) (_hp1 : p≤1) : (∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard k, (∏ _i ∈ s, p)*∏ _i ∈ Finset.univ \\ s, (1-p))=(Nat.choose n k:ℝ)*p^k*(1-p)^(n-k)",
       "obseg_osnutka": "Vsota uteži potekov Bernoullijevih poskusov; povezava z naključno spremenljivko še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pro_008_normalizacija",
+          "formalni_tip": "(n : ℕ) (p : ℝ) : (∑ k∈Finset.range (n+1),Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n k p)=1",
+          "obseg_osnutka": "Vsota mas binomske porazdelitve od 0 do n je 1.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "PRO-009",
@@ -6081,7 +6532,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(n : ℕ) (p : ℝ) (_hp : 0≤p) (_hp1 : p≤1) : 1-Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n 0 p=1-(1-p)^n",
       "obseg_osnutka": "Komplement nič uspehov; povezava s prostorom poskusov posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pro_009_meje_uspeha",
+          "formalni_tip": "(n : ℕ) (p : ℝ) (hp : 0≤p) (hp1 : p≤1) : 0≤1-(1-p)^n ∧ 1-(1-p)^n≤1",
+          "obseg_osnutka": "Verjetnost vsaj enega uspeha je v [0,1] tudi za n=0 in robna p.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "PRO-010",
@@ -6169,7 +6630,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{n : ℕ} (_hn : n≠0) (x : Fin n → ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x=(∑ v ∈ Finset.univ.image x, ((Finset.univ.filter (fun i => x i=v)).card:ℝ)*v)/n",
       "obseg_osnutka": "Frekvenčno utežena sredina; splošne realne uteži še odprte.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_003_utezena_afina",
+          "formalni_tip": "{ι : Type} [Fintype ι] (w x : ι → ℝ) (a b : ℝ) (hw : (∑ i,w i)≠0) : (∑ i,w i*(a*x i+b))/(∑ i,w i)=a*((∑ i,w i*x i)/(∑ i,w i))+b",
+          "obseg_osnutka": "Afina transformacija splošne realno utežene sredine pri neničelni vsoti uteži.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-004",
@@ -6190,7 +6661,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(m : ℕ) (x : ℕ → ℝ) (hx : Monotone x) : x m≤(x m+x (m+1))/2 ∧ (x m+x (m+1))/2≤x (m+1)",
       "obseg_osnutka": "Delno: povprečje dveh srednjih členov urejenega vzorca je med njima. Definicija mediane za liho/sodo dolžino in preverjanje indeksov še odprta.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_004_indeksi_mediane",
+          "formalni_tip": "(m : ℕ) : m<2*m+1 ∧ (0<m → m-1<2*m ∧ m<2*m)",
+          "obseg_osnutka": "Veljavnost srednjega indeksa lihega in obeh srednjih indeksov sodega nepraznega vzorca (ničelno indeksiranje).",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-005",
@@ -6211,7 +6692,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{α : Type} (s : Finset α) (h : s.Nonempty) (freq : α → ℕ) : ∃ x∈s, ∀ y∈s, freq y≤freq x",
       "obseg_osnutka": "Obstoj modusa pri končni neprazni množici vrednosti in podanih frekvencah. Vezave dovoljene; povezava s štetjem vzorca še posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_005_modus_vzorca",
+          "formalni_tip": "{α : Type} [DecidableEq α] {n : ℕ} (hn : n≠0) (x : Fin n → α) : ∃ v∈Finset.univ.image x, ∀ w∈Finset.univ.image x,(Finset.univ.filter (fun i => x i=w)).card≤(Finset.univ.filter (fun i => x i=v)).card",
+          "obseg_osnutka": "Obstoj modusa iz dejanskega štetja končnega nepraznega vzorca, z dovoljenimi vezavami.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-006",
@@ -6254,7 +6745,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m : ℝ) : 0≤(∑ i,(x i-m)^2)/n ∧ (Real.sqrt ((∑ i,(x i-m)^2)/n))^2=(∑ i,(x i-m)^2)/n",
       "obseg_osnutka": "Delno: nenegativnost variance in zveza s standardnim odklonom; računska identiteta E[X²]−E[X]² posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_007_racunska_varianca",
+          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m : ℝ) (hn : n≠0) (hm : (∑ i,x i)=(n:ℝ)*m) : (∑ i,(x i-m)^2)/n=(∑ i,x i^2)/n-m^2",
+          "obseg_osnutka": "Računska identiteta populacijske variance E[X²]−E[X]² ob neničelnem številu podatkov in definiciji sredine.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-008",
@@ -6298,7 +6799,17 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "(q1 q3 : ℝ) (h : q1≤q3) : 0≤q3-q1",
       "obseg_osnutka": "Delno: nenegativnost interkvartilnega razmika pri urejenih kvartilih. Konvencija izbire kvartilov in njihove lastnosti še odprte.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_afina",
+          "formalni_tip": "(q1 q3 a b : ℝ) (ha : 0≤a) (hq : q1≤q3) : (a*q3+b)-(a*q1+b)=a*(q3-q1) ∧ 0≤(a*q3+b)-(a*q1+b)",
+          "obseg_osnutka": "Interkvartilni razmik se pri pozitivnem afin­em preoblikovanju obeh kvartilov pomnoži s faktorjem.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-010",
@@ -6321,7 +6832,25 @@
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "formalni_tip": "{n : ℕ} (hn : n≠0) (x : Fin n → ℝ) (k : ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M (fun i => x i+k)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x+k",
       "obseg_osnutka": "Delno: premik povprečja; skaliranje in standardni odklon posebej.",
-      "prica": null
+      "prica": null,
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sredina",
+          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i,a*x i+b)/n=a*((∑ i,x i)/n)+b",
+          "obseg_osnutka": "Aritmetična sredina po afini transformaciji podatkov, tudi za negativni faktor.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sd",
+          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)=|a|*Real.sqrt ((∑ i,(x i-m)^2)/n)",
+          "obseg_osnutka": "Standardni odklon po afini transformaciji glede na transformirano sredino; faktor je absolutna vrednost a.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "STA-011",
