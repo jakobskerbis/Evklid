@@ -1,6 +1,11 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba
+public import Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija
+public import Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije
+public import Evklid.Lekcije.MAT_SS_3.KrozneFunkcije
+public import Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe
 public import Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru
 public import Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga
 public import Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika
@@ -1053,6 +1058,92 @@ theorem con_010 (h k p x0 y0 x y : ℝ) (hp : p≠0) (hT : (y0-k)^2=4*p*(x0-h)) 
 
 /-- CON-011: Delno: klasifikacija kvadratne eliminacijske enačbe; preverjanje izvirnega sistema ločeno. -/
 theorem con_011 (A B C : ℝ) (hA : A≠0) : (B^2-4*A*C<0 → ∀ x, A*(x*x)+B*x+C≠0) ∧ (B^2-4*A*C=0 → ∀ x, A*(x*x)+B*x+C=0 ↔ x= -B/(2*A)) ∧ (0<B^2-4*A*C → ∃ x1 x2, x1≠x2 ∧ ∀ x, A*(x*x)+B*x+C=0 ↔ x=x1 ∨ x=x2) := Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.lega_po_diskriminanti A B C hA
+
+end
+
+section
+open Polynomial Filter Topology Set
+
+/-- POW-010: Delno: eksponent 1/n; splošni števec m posebej. -/
+theorem pow_010 (a : ℝ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((1:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^n=a := ⟨Evklid.Lekcije.MAT_SS_2.Koreni.potenca_1_n ha.le, Evklid.Lekcije.MAT_SS_2.Koreni.koren_pot hn ha.le⟩
+
+/-- POW-011: Ločeni primeri lihih in sodih korenov, tudi nič in negativna desna stran. -/
+theorem pow_011 (n : ℕ) (a : ℝ) (hn : n≠0) :
+    (Odd n → ∃! x : ℝ, x^n=a) ∧
+    (Even n → 0<a → ∀ x : ℝ, x^n=a ↔ x=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∨ x= -Evklid.Lekcije.MAT_SS_2.Koreni.koren n a) ∧
+    (a=0 → ∀ x : ℝ, x^n=a ↔ x=0) ∧
+    (Even n → a<0 → ¬ ∃ x : ℝ, x^n=a) := by
+  refine ⟨fun h => Evklid.Lekcije.MAT_SS_2.Koreni.enacba_lih h a, fun h ha x => Evklid.Lekcije.MAT_SS_2.Koreni.enacba_sod_poz h hn ha x, ?_, fun h ha => Evklid.Lekcije.MAT_SS_2.Koreni.enacba_sod_neg h ha⟩
+  intro ha x
+  subst a
+  exact Evklid.Lekcije.MAT_SS_2.Koreni.enacba_sod_nic hn x
+
+/-- XY-004: Razdalja v koordinatnem zapisu in enačba krožnice. -/
+theorem xy_004 (x y s t r : ℝ) (hr : 0≤r) : Real.sqrt ((x-s)^2+(y-t)^2)=r ↔ (x-s)^2+(y-t)^2=r^2 := Evklid.Lekcije.MAT_SS_3.Kroznica.srediscna_oblika x y s t r hr
+
+/-- FUN-002: Inverz bijekcije med tipoma; omejene domene s podtipi. -/
+theorem fun_002 {α β : Type} (f : α ≃ β) : (∀ x, f.symm (f x)=x) ∧ (∀ y, f (f.symm y)=y) := ⟨f.symm_apply_apply, f.apply_symm_apply⟩
+
+/-- FUN-007: Algebrski kriterij smernega koeficienta, nenavpična premica. -/
+theorem fun_007 (x1 x2 y1 y2 k : ℝ) (h : x2-x1≠0) : k=(y2-y1)/(x2-x1) ↔ k*(x2-x1)=y2-y1 := eq_div_iff h
+
+/-- FUN-008: Ekvivalentni obliki enačbe premice; navpična posebej. -/
+theorem fun_008 (x y x0 y0 k : ℝ) : y-y0=k*(x-x0) ↔ y=k*x+(y0-k*x0) := by constructor <;> intro h <;> linarith
+
+/-- FUN-009: Splošna enačba premice, nenavpični in navpični primer. -/
+theorem fun_009 (A B C x y : ℝ) : (B≠0 → (A*x+B*y+C=0 ↔ y= -(A*x+C)/B)) ∧ (B=0 → A≠0 → (A*x+B*y+C=0 ↔ x= -C/A)) := by
+  constructor
+  · intro h
+    rw [eq_div_iff h]
+    constructor <;> intro he <;> linarith
+  · intro hB hA
+    rw [eq_div_iff hA, hB]
+    constructor <;> intro he <;> linarith
+
+/-- FUN-020: Delno: pozitivni vodilni koeficient in dve različni ničli; ostale veje ločeno. -/
+theorem fun_020 (a x1 x2 x : ℝ) (ha : 0<a) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x<x1 ∨ x2<x) ∧ (0≤a*(x-x1)*(x-x2) ↔ x≤x1 ∨ x2≤x) ∧ (a*(x-x1)*(x-x2)<0 ↔ x1<x ∧ x<x2) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x1≤x ∧ x≤x2) := Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.med_nicla a x1 x2 x ha h12
+
+/-- FUN-030: Obstoj in enoličnost deljenja polinomov nad realnimi števili. -/
+theorem fun_030 (p q : ℝ[X]) (hq : q≠0) : (∃ k r : ℝ[X], p=q*k+r ∧ (r=0 ∨ r.degree<q.degree)) ∧ ∀ k r k' r' : ℝ[X], p=q*k+r → (r=0 ∨ r.degree<q.degree) → p=q*k'+r' → (r'=0 ∨ r'.degree<q.degree) → k=k' ∧ r=r' := Evklid.Lekcije.MAT_SS_3.Polinomi.izrek_o_deljenju p q hq
+
+/-- FUN-031: Izrek o ostanku, polinomski zapis. -/
+theorem fun_031 (p : ℝ[X]) (a : ℝ) : p %ₘ (X-C a)=C (p.eval a) ∧ p=(X-C a)*(p /ₘ (X-C a))+C (p.eval a) := Evklid.Lekcije.MAT_SS_3.Polinomi.izrek_o_ostanku p a
+
+/-- FUN-032: Izrek o ničli in deljivosti. -/
+theorem fun_032 (p : ℝ[X]) (a : ℝ) : p.eval a=0 ↔ X-C a ∣ p := Evklid.Lekcije.MAT_SS_3.Polinomi.nicla_iff_deljiv p a
+
+/-- FUN-034: Delno: obstoj kompleksne ničle; število ničel z večkratnostjo še odprto. -/
+theorem fun_034 (p : ℂ[X]) (hp : 1≤p.natDegree) : ∃ z : ℂ, p.eval z=0 := Evklid.Lekcije.MAT_SS_3.Polinomi.osnovni_izrek_algebre p hp
+
+/-- FUN-036: Bisekcija in dolžina intervala; odprti interval pri strogem predznaku še posebej. -/
+theorem fun_036 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b≤0) (n : ℕ) : (∃ z ∈ Set.Icc (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1 (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2, f z=0) ∧ (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2-(Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1=(b-a)/2^n := ⟨Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija_nicla f a b hab hf h n, Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.dolzina f a b n⟩
+
+/-- FUN-056: Obe družini rešitev sinusa in primer brez rešitev. -/
+theorem fun_056 (a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1<|a| → Real.sin x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.sin_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).1⟩
+
+/-- FUN-057: Obe družini rešitev kosinusa in primer brez rešitev. -/
+theorem fun_057 (a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1<|a| → Real.cos x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.cos_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).2⟩
+
+/-- FUN-058: Splošna rešitev tangensa z izrecno domeno. -/
+theorem fun_058 (a x : ℝ) : (Real.tan x=a ∧ Real.cos x≠0) ↔ ∃ k : ℤ, x=Real.arctan a+k*Real.pi := Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.tan_splosna a x
+
+/-- FUN-059: Delno: omejitve arcsin in arccos, inverzni zvezi; arctan še ločeno. -/
+theorem fun_059 (x : ℝ) (hx : x∈Set.Icc (-1:ℝ) 1) : Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x := by
+  have hs := Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.sinus_zozen.2 x hx
+  have hc := Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.kosinus_zozen.2.2 x hx
+  exact ⟨hs.1, hs.2.1, hc.1, hc.2.1⟩
+
+/-- FUN-061: Računska pravila končnih limit. -/
+theorem fun_061 (f g : ℝ → ℝ) (a A B : ℝ) (hf : Tendsto f (𝓝[≠] a) (𝓝 A)) (hg : Tendsto g (𝓝[≠] a) (𝓝 B)) : Tendsto (fun x => f x+g x) (𝓝[≠] a) (𝓝 (A+B)) ∧ Tendsto (fun x => f x-g x) (𝓝[≠] a) (𝓝 (A-B)) ∧ Tendsto (fun x => f x*g x) (𝓝[≠] a) (𝓝 (A*B)) ∧ (B≠0 → Tendsto (fun x => f x/g x) (𝓝[≠] a) (𝓝 (A/B))) := Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.pravila f g a A B hf hg
+
+/-- FUN-063: Dvostranska in enostranski limiti. -/
+theorem fun_063 (f : ℝ → ℝ) (a L : ℝ) : Tendsto f (𝓝[≠] a) (𝓝 L) ↔ Tendsto f (𝓝[<] a) (𝓝 L) ∧ Tendsto f (𝓝[>] a) (𝓝 L) := Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.leva_desna f a L
+
+/-- FUN-064: Delno: sinusna limita; eksponentna in logaritemska posebej. -/
+theorem fun_064 : Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) := Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.limita_sinc
+
+/-- FUN-065: Vmesna vrednost in ekstremi na zaprtem intervalu. -/
+theorem fun_065 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∀ y∈Set.uIcc (f a) (f b), ∃ x∈Set.Icc a b, f x=y) ∧ (∃ m M : ℝ, (∃ x∈Set.Icc a b, f x=m) ∧ (∃ x∈Set.Icc a b, f x=M) ∧ f '' Set.Icc a b=Set.Icc m M) := ⟨fun y hy => Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.vmesne_vrednosti f a b hab hf y hy, Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.najmanjsa_najvecja f a b hab hf⟩
 
 end
 
