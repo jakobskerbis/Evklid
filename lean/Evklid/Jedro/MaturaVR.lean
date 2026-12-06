@@ -1895,7 +1895,7 @@ theorem dopolnitev_sta_010_afina_sredina (n : ℕ) (x : Fin n → ℝ) (a b : �
   rw [hs,← Finset.mul_sum]
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
-  field_simp [hn'] <;> ring
+  field_simp [hn']
 
 /-- STA-010: Standardni odklon po afini transformaciji glede na transformirano sredino; faktor je absolutna vrednost a. -/
 theorem dopolnitev_sta_010_afina_sd (n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)= |a| * Real.sqrt ((∑ i,(x i-m)^2)/n) := by
