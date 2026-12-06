@@ -474,7 +474,7 @@ theorem num_027 (a x e : ℝ) : (|a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e) ∧ (x
   · rw [abs_le]
     constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
   · intro hx
-    have hp : 0<|x| := abs_pos.mpr hx
+    have hp : 0 < |x| := abs_pos.mpr hx
     exact ⟨div_nonneg (abs_nonneg _) hp.le, div_le_iff₀ hp⟩
 
 
