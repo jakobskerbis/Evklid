@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 183,
+      "novi_osnutki": 203,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -1825,8 +1825,8 @@
       "trditev": "zunanji kot=vsota nepriležnih notranjih kotov",
       "pogoji": "trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.vsota_zunanjih",
@@ -1834,7 +1834,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C D : P) (h : B≠A) (hd : ∠ B C D=Real.pi) : Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A C D)=Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ B A C)+Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A B C)",
+      "obseg_osnutka": "Zunanji kot v stopinjah.",
+      "prica": null
     },
     {
       "id": "GEO-003",
@@ -1886,8 +1889,8 @@
       "trditev": "SSS, SKS, KSK; KK in sorazmerne stranice",
       "pogoji": "pravilna korespondenca; veljavni trikotniki",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.ksk",
@@ -1899,7 +1902,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C A' B' C' : P) (h : ¬ Collinear ℝ ({A,B,C}:Set P)) (h' : ¬ Collinear ℝ ({A',B',C'}:Set P)) :\n    (dist A B=dist A' B' → dist B C=dist B' C' → dist C A=dist C' A' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ B A C=∠ B' A' C' → dist A B=dist A' B' → dist A C=dist A' C' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ C A B=∠ C' A' B' → dist A B=dist A' B' → ∠ A B C=∠ A' B' C' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ A B C=∠ A' B' C' → ∠ B C A=∠ B' C' A' → Similar ![A,B,C] ![A',B',C']) ∧\n    (dist A B≠0 → dist A' B'≠0 → dist A B*dist B' C'=dist B C*dist A' B' → dist A B*dist C' A'=dist C A*dist A' B' → Similar ![A,B,C] ![A',B',C']) ∧\n    (∠ A B C=∠ A' B' C' → dist A B*dist B' C'=dist B C*dist A' B' → Similar ![A,B,C] ![A',B',C'])",
+      "obseg_osnutka": "Tri skladnostna in tri podobnostna merila z navedeno korespondenco.",
+      "prica": null
     },
     {
       "id": "GEO-006",
@@ -1909,8 +1915,8 @@
       "trditev": "razmerje dolžin k; ploščin k²; prostornin k³",
       "pogoji": "k>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Podobnost.ploscina_k2",
@@ -1919,7 +1925,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X",
+      "obseg_osnutka": "Ploščina trikotnika in prostornina merljivega modela pri raztegu; splošni ploščinski in dolžinski del ločeno.",
+      "prica": null
     },
     {
       "id": "GEO-007",
@@ -2077,8 +2086,8 @@
       "trditev": "presek simetral stranic, kotov, višin, težiščnic",
       "pogoji": "nedegeneriran trikotnik; vsako središče posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_014",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.ocrtana",
@@ -2088,7 +2097,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) : dist (t.points 0) t.circumcenter=t.circumradius ∧ dist (t.points 1) t.circumcenter=t.circumradius ∧ dist (t.points 2) t.circumcenter=t.circumradius ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 1) (t.points 2) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 2)",
+      "obseg_osnutka": "Delno: središče očrtane krožnice; ostala središča ločeno.",
+      "prica": null
     },
     {
       "id": "GEO-015",
@@ -2098,8 +2110,8 @@
       "trditev": "d(TA,TB)=d(A,B)",
       "pogoji": "translacija, zrcaljenje, rotacija",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_015",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik_koord",
@@ -2108,7 +2120,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(z w S a u e : ℂ) (p q : ℝ) (hu : ‖u‖=1) (he : ‖e‖=1) : dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S w)=dist z w",
+      "obseg_osnutka": "Togi premiki v kompleksni ravnini, ohranitev razdalje.",
+      "prica": null
     },
     {
       "id": "GEO-016",
@@ -2118,8 +2133,8 @@
       "trditev": "vzporednost, pravokotnost in pravokotna projekcija premice na ravnino",
       "pogoji": "razlikuj sekanje, mimobežnost, vzporednost; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_016",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kot_s_projekcijo_najmanjsi",
@@ -2129,7 +2144,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (n u v : V) : (inner ℝ n u=0 ∧ inner ℝ n v=0) ↔ ∀ a b : ℝ, inner ℝ n (a • u+b • v)=0",
+      "obseg_osnutka": "Delno: pravokotnost na linearno ogrinjačo dveh vektorjev; lega premic in projekcija posebej.",
+      "prica": null
     },
     {
       "id": "SOL-001",
@@ -2139,8 +2157,8 @@
       "trditev": "S=ah_a/2=ab sin γ/2",
       "pogoji": "γ med a in b",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.ploscina",
@@ -2148,7 +2166,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a h s : ℝ) (ha : 0<a) (hh : 0<h) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a h s)=ENNReal.ofReal (a*h/2)",
+      "obseg_osnutka": "Delno: osnovnica in višina; sinusni zapis še odprt.",
+      "prica": null
     },
     {
       "id": "SOL-002",
@@ -2196,8 +2217,8 @@
       "trditev": "S=ah; S=(a+c)h/2",
       "pogoji": "pozitivne mere, vzporedni osnovnici trapeza",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_paralelograma",
@@ -2205,7 +2226,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a c h t : ℝ) (ha : 0≤a) (hc : 0≤c) (hh : 0<h) : volume (regionBetween (fun y => t*y) (fun y => t*y+a) (Set.Ioc 0 h))=ENNReal.ofReal (a*h) ∧ volume (regionBetween (fun y => t*y) (fun y => t*y+a-(a-c)*y/h) (Set.Ioc 0 h))=ENNReal.ofReal ((a+c)*h/2)",
+      "obseg_osnutka": "Ploščini paralelograma in trapeza v modelu presekov.",
+      "prica": null
     },
     {
       "id": "SOL-005",
@@ -2215,8 +2239,8 @@
       "trditev": "S=e f/2",
       "pogoji": "diagonali e,f",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_diagonali",
@@ -2224,7 +2248,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(e f1 f2 h : ℝ) (he : 0≤e) (h1 : 0<f1) (h2 : 0<f2) : volume (regionBetween (fun y => h*y/f2) (fun y => e-(e-h)*y/f2) (Set.Ioc 0 f2) ∪ regionBetween (fun y => h*(-y)/f1) (fun y => e-(e-h)*(-y)/f1) (Set.Ioc (-f1) 0))=ENNReal.ofReal (e*(f1+f2)/2)",
+      "obseg_osnutka": "Ploščina modela štirikotnika s pravokotnima diagonalama.",
+      "prica": null
     },
     {
       "id": "SOL-006",
@@ -2234,8 +2261,8 @@
       "trditev": "O=2πr; S=πr²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.arhimed",
@@ -2244,7 +2271,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (hr : 0<r) : volume (Metric.closedBall x r)=ENNReal.ofReal (Real.pi*r^2) ∧ Real.pi*(2*r)=2*Real.pi*r",
+      "obseg_osnutka": "Ploščina diska, algebra obsega; dolžina krožnice kot geometrijski objekt še odprta.",
+      "prica": null
     },
     {
       "id": "SOL-007",
@@ -2272,8 +2302,8 @@
       "trditev": "V=Bh; P=2B+plašč",
       "pogoji": "h pravokotna višina; pri pokončni prizmi plašč=obseg osnove·h",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.prizma_V",
@@ -2281,7 +2311,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∑ i, e i*h)=(∑ i, e i)*h",
+      "obseg_osnutka": "Delno: integral presekov in plašč pokončne prizme; celotna površina še ločeno.",
+      "prica": null
     },
     {
       "id": "SOL-009",
@@ -2312,8 +2345,8 @@
       "trditev": "V=Bh/3; P=B+vsota stranskih ploskev",
       "pogoji": "h pravokotna višina",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V",
@@ -2321,7 +2354,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(B h : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3",
+      "obseg_osnutka": "Delno: integral presekov piramide; površina in geometrijski model ločeno.",
+      "prica": null
     },
     {
       "id": "SOL-011",
@@ -2331,8 +2367,8 @@
       "trditev": "V=πr²h/3; P=πr(r+s); s²=r²+h²",
       "pogoji": "pokončni krožni stožec",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.povrsina_stozca",
@@ -2340,7 +2376,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(r h s : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, Real.pi*(r*(h-x)/h)^2)=Real.pi*r^2*h/3 ∧ Real.pi*r^2+Real.pi*r*s=Real.pi*r*(r+s)",
+      "obseg_osnutka": "Delno: prostornina iz presekov in algebra površine; tvorilka posebej.",
+      "prica": null
     },
     {
       "id": "SOL-012",
@@ -2585,8 +2624,8 @@
       "trditev": "linearni sistem Σλᵢvᵢ=0 ima le ničelno rešitev ↔ neodvisnost",
       "pogoji": "[VR] za neodvisnost",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.koplanarni",
@@ -2594,7 +2633,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : ¬ LinearIndependent ℝ v ↔ Set.finrank ℝ (Set.range v)<n",
+      "obseg_osnutka": "Delno: kriterij razsežnosti; ekvivalenca z ničelno rešitvijo sistema še odprta.",
+      "prica": null
     },
     {
       "id": "VEC-010",
@@ -2625,15 +2667,18 @@
       "trditev": "AC=AB+AD; A+C=B+D",
       "pogoji": "vrhovi v zaporedju; [VR] uporaba",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.diagonali_paralelograma"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (a b : V) (h : LinearIndependent ℝ ![a,b]) (s t : ℝ) : a+t • (b-a)=(1-t) • a+t • b ∧ (s • (a+b)=(1-t) • a+t • b ↔ s=1/2 ∧ t=1/2)",
+      "obseg_osnutka": "Delno: razpolavljanje diagonal v nedegeneriranem paralelogramu.",
+      "prica": null
     },
     {
       "id": "XY-001",
@@ -4156,8 +4201,8 @@
       "trditev": "(x₀−h)(x−h)+(y₀−k)(y−k)=r²",
       "pogoji": "točka (x₀,y₀) na krožnici; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_iff",
@@ -4165,7 +4210,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k r x0 y0 x y : ℝ) (_hr : 0<r) (hT : (x0-h)^2+(y0-k)^2=r^2) : ((x-h)^2+(y-k)^2=r^2 ∧ (x0-h)*(x-h)+(y0-k)*(y-k)=r^2) ↔ x=x0 ∧ y=y0",
+      "obseg_osnutka": "Krožnica in tangenta v dani točki, enolično presečišče.",
+      "prica": null
     },
     {
       "id": "CON-008",
@@ -4175,15 +4223,18 @@
       "trditev": "(x₀−h)(x−h)/a²+(y₀−k)(y−k)/b²=1",
       "pogoji": "točka na elipsi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_elipse"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2+(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2+(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2+(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0",
+      "obseg_osnutka": "Tangenta elipse: enolično presečišče z elipso.",
+      "prica": null
     },
     {
       "id": "CON-009",
@@ -4193,8 +4244,8 @@
       "trditev": "(x₀−h)(x−h)/a²−(y₀−k)(y−k)/b²=1",
       "pogoji": "točka na hiperboli; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_hiperbole",
@@ -4202,7 +4253,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2-(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2-(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2-(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0",
+      "obseg_osnutka": "Tangenta hiperbole: enolično presečišče.",
+      "prica": null
     },
     {
       "id": "CON-010",
@@ -4212,15 +4266,18 @@
       "trditev": "(y₀−k)(y−k)=2p(x+x₀−2h)",
       "pogoji": "točka na paraboli; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_parabole"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k p x0 y0 x y : ℝ) (hp : p≠0) (hT : (y0-k)^2=4*p*(x0-h)) (hE : (y-k)^2=4*p*(x-h)) (hl : (y0-k)*(y-k)=2*p*(x+x0-2*h)) : x=x0 ∧ y=y0",
+      "obseg_osnutka": "Tangenta parabole: pretvorba parametra in enolično presečišče.",
+      "prica": null
     },
     {
       "id": "CON-011",
@@ -4230,8 +4287,8 @@
       "trditev": "reši sistem enačb in preveri obe izvirni enačbi",
       "pogoji": "izločitve, tangenca in degeneracije",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.lega_po_diskriminanti",
@@ -4240,7 +4297,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(A B C : ℝ) (hA : A≠0) : (B^2-4*A*C<0 → ∀ x, A*(x*x)+B*x+C≠0) ∧ (B^2-4*A*C=0 → ∀ x, A*(x*x)+B*x+C=0 ↔ x= -B/(2*A)) ∧ (0<B^2-4*A*C → ∃ x1 x2, x1≠x2 ∧ ∀ x, A*(x*x)+B*x+C=0 ↔ x=x1 ∨ x=x2)",
+      "obseg_osnutka": "Delno: klasifikacija kvadratne eliminacijske enačbe; preverjanje izvirnega sistema ločeno.",
+      "prica": null
     },
     {
       "id": "SEQ-001",

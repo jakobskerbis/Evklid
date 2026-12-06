@@ -1,6 +1,13 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru
+public import Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga
+public import Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika
+public import Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov
+public import Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti
+public import Evklid.Lekcije.MAT_SS_1.TogiPremiki
+public import Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika
 public import Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles
 public import Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine
 public import Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente
@@ -960,6 +967,92 @@ theorem sol_013 (A B : ℝ → ℝ) (h : ℝ) (hh : 0≤h) (he : ∀ x ∈ Set.I
 
 /-- SOL-014: Prizma in piramida kot integrala presekov; geometrijska identifikacija presekov ločeno. -/
 theorem sol_014 (B h : ℝ) (hh : 0<h) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3 := ⟨Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.prizma_V B h, Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V B h hh⟩
+
+end
+
+section
+open EuclideanGeometry InnerProductGeometry MeasureTheory Finset
+open scoped Congruent Pointwise BigOperators
+
+/-- GEO-002: Zunanji kot v stopinjah. -/
+theorem geo_002 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C D : P) (h : B≠A) (hd : ∠ B C D=Real.pi) : Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A C D)=Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ B A C)+Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A B C) := (Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.zunanji_kot A B C D h hd).2
+
+/-- GEO-005: Tri skladnostna in tri podobnostna merila z navedeno korespondenco. -/
+theorem geo_005 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C A' B' C' : P) (h : ¬ Collinear ℝ ({A,B,C}:Set P)) (h' : ¬ Collinear ℝ ({A',B',C'}:Set P)) :
+    (dist A B=dist A' B' → dist B C=dist B' C' → dist C A=dist C' A' → ![A,B,C] ≅ ![A',B',C']) ∧
+    (∠ B A C=∠ B' A' C' → dist A B=dist A' B' → dist A C=dist A' C' → ![A,B,C] ≅ ![A',B',C']) ∧
+    (∠ C A B=∠ C' A' B' → dist A B=dist A' B' → ∠ A B C=∠ A' B' C' → ![A,B,C] ≅ ![A',B',C']) ∧
+    (∠ A B C=∠ A' B' C' → ∠ B C A=∠ B' C' A' → Similar ![A,B,C] ![A',B',C']) ∧
+    (dist A B≠0 → dist A' B'≠0 → dist A B*dist B' C'=dist B C*dist A' B' → dist A B*dist C' A'=dist C A*dist A' B' → Similar ![A,B,C] ![A',B',C']) ∧
+    (∠ A B C=∠ A' B' C' → dist A B*dist B' C'=dist B C*dist A' B' → Similar ![A,B,C] ![A',B',C']) := ⟨fun h1 h2 h3 => (Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.sss h1 h2 h3).1,
+    fun h1 h2 h3 => Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.sks h1 h2 h3,
+    fun h1 h2 h3 => Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.ksk h h1 h2 h3,
+    fun h1 h2 => (Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_KK h h1 h2).1,
+    fun h1 h2 h3 h4 => Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_SSS h1 h2 h3 h4,
+    fun h1 h2 => Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_SKS h h' h1 h2⟩
+
+/-- GEO-006: Ploščina trikotnika in prostornina merljivega modela pri raztegu; splošni ploščinski in dolžinski del ločeno. -/
+theorem geo_006 (k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X := ⟨(Evklid.Lekcije.MAT_SS_2.Podobnost.ploscina_k2).1 k a h, Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.podobno_telo_prostornina X k hk.le⟩
+
+/-- GEO-014: Delno: središče očrtane krožnice; ostala središča ločeno. -/
+theorem geo_014 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) : dist (t.points 0) t.circumcenter=t.circumradius ∧ dist (t.points 1) t.circumcenter=t.circumradius ∧ dist (t.points 2) t.circumcenter=t.circumradius ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 1) (t.points 2) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 2) := Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.ocrtana t
+
+/-- GEO-015: Togi premiki v kompleksni ravnini, ohranitev razdalje. -/
+theorem geo_015 (z w S a u e : ℂ) (p q : ℝ) (hu : ‖u‖=1) (he : ‖e‖=1) : dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S w)=dist z w := ⟨Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik_razdalje z w p q, Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez_razdalje S e he z w, Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrc_razdalje a u hu z w, Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka_razdalje S z w⟩
+
+/-- GEO-016: Delno: pravokotnost na linearno ogrinjačo dveh vektorjev; lega premic in projekcija posebej. -/
+theorem geo_016 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (n u v : V) : (inner ℝ n u=0 ∧ inner ℝ n v=0) ↔ ∀ a b : ℝ, inner ℝ n (a • u+b • v)=0 := ⟨fun h a b => Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kriterij n u v h.1 h.2 a b, Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kriterij_obratno n u v⟩
+
+/-- SOL-001: Delno: osnovnica in višina; sinusni zapis še odprt. -/
+theorem sol_001 (a h s : ℝ) (ha : 0<a) (hh : 0<h) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a h s)=ENNReal.ofReal (a*h/2) := Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.ploscina a h s ha hh
+
+/-- SOL-004: Ploščini paralelograma in trapeza v modelu presekov. -/
+theorem sol_004 (a c h t : ℝ) (ha : 0≤a) (hc : 0≤c) (hh : 0<h) : volume (regionBetween (fun y => t*y) (fun y => t*y+a) (Set.Ioc 0 h))=ENNReal.ofReal (a*h) ∧ volume (regionBetween (fun y => t*y) (fun y => t*y+a-(a-c)*y/h) (Set.Ioc 0 h))=ENNReal.ofReal ((a+c)*h/2) := ⟨Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_paralelograma a h t ha hh.le, Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_trapeza a c h t ha hc hh⟩
+
+/-- SOL-005: Ploščina modela štirikotnika s pravokotnima diagonalama. -/
+theorem sol_005 (e f1 f2 h : ℝ) (he : 0≤e) (h1 : 0<f1) (h2 : 0<f2) : volume (regionBetween (fun y => h*y/f2) (fun y => e-(e-h)*y/f2) (Set.Ioc 0 f2) ∪ regionBetween (fun y => h*(-y)/f1) (fun y => e-(e-h)*(-y)/f1) (Set.Ioc (-f1) 0))=ENNReal.ofReal (e*(f1+f2)/2) := Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_diagonali e f1 f2 h he h1 h2
+
+/-- SOL-006: Ploščina diska, algebra obsega; dolžina krožnice kot geometrijski objekt še odprta. -/
+theorem sol_006 (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (hr : 0<r) : volume (Metric.closedBall x r)=ENNReal.ofReal (Real.pi*r^2) ∧ Real.pi*(2*r)=2*Real.pi*r := ⟨Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.ploscina x r hr.le, Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.obseg_s_premerom r⟩
+
+/-- SOL-008: Delno: integral presekov in plašč pokončne prizme; celotna površina še ločeno. -/
+theorem sol_008 {n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∑ i, e i*h)=(∑ i, e i)*h := ⟨Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.prizma_V B h, Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.plasc_prizme e h⟩
+
+/-- SOL-010: Delno: integral presekov piramide; površina in geometrijski model ločeno. -/
+theorem sol_010 (B h : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3 := Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V B h hh
+
+/-- SOL-011: Delno: prostornina iz presekov in algebra površine; tvorilka posebej. -/
+theorem sol_011 (r h s : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, Real.pi*(r*(h-x)/h)^2)=Real.pi*r^2*h/3 ∧ Real.pi*r^2+Real.pi*r*s=Real.pi*r*(r+s) := ⟨Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.stozec_plasti r h hh, Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.povrsina_stozca r s⟩
+
+/-- VEC-009: Delno: kriterij razsežnosti; ekvivalenca z ničelno rešitvijo sistema še odprta. -/
+theorem vec_009 {V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : ¬ LinearIndependent ℝ v ↔ Set.finrank ℝ (Set.range v)<n := Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.odvisni_iff_razseznost n v
+
+/-- VEC-011: Delno: razpolavljanje diagonal v nedegeneriranem paralelogramu. -/
+theorem vec_011 {V : Type} [AddCommGroup V] [Module ℝ V] (a b : V) (h : LinearIndependent ℝ ![a,b]) (s t : ℝ) : a+t • (b-a)=(1-t) • a+t • b ∧ (s • (a+b)=(1-t) • a+t • b ↔ s=1/2 ∧ t=1/2) := Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.diagonali_paralelograma a b h s t
+
+/-- CON-007: Krožnica in tangenta v dani točki, enolično presečišče. -/
+theorem con_007 (h k r x0 y0 x y : ℝ) (_hr : 0<r) (hT : (x0-h)^2+(y0-k)^2=r^2) : ((x-h)^2+(y-k)^2=r^2 ∧ (x0-h)*(x-h)+(y0-k)*(y-k)=r^2) ↔ x=x0 ∧ y=y0 := by
+  have he : (x0-h)*(x-h)+(y0-k)*(y-k) = r^2 ↔ (x0-h)*(x-x0)+(y0-k)*(y-y0)=0 := by
+    constructor <;> intro hh <;> nlinarith
+  rw [he]
+  exact Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_v_tocki h k r x0 y0 hT x y
+
+/-- CON-008: Tangenta elipse: enolično presečišče z elipso. -/
+theorem con_008 (h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2+(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2+(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2+(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0 := (Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_elipse h k a b x0 y0 ha.ne' hb.ne' hT).2.2 x y hE hl
+
+/-- CON-009: Tangenta hiperbole: enolično presečišče. -/
+theorem con_009 (h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2-(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2-(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2-(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0 := Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_hiperbole_edina h k a b x0 y0 ha.ne' hb.ne' hT x y hE hl
+
+/-- CON-010: Tangenta parabole: pretvorba parametra in enolično presečišče. -/
+theorem con_010 (h k p x0 y0 x y : ℝ) (hp : p≠0) (hT : (y0-k)^2=4*p*(x0-h)) (hE : (y-k)^2=4*p*(x-h)) (hl : (y0-k)*(y-k)=2*p*(x+x0-2*h)) : x=x0 ∧ y=y0 := by
+  have hp2 : 2*p≠0 := mul_ne_zero (by norm_num) hp
+  have ht : (y0-k)^2=2*(2*p)*(x0-h) := by linarith
+  have he : (y-k)^2=2*(2*p)*(x-h) := by linarith
+  have hh : (y0-k)*(y-k)=(2*p)*((x-h)+(x0-h)) := by linarith
+  exact (Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_parabole h k (2*p) x0 y0 ht).2.2 hp2 x y he hh
+
+/-- CON-011: Delno: klasifikacija kvadratne eliminacijske enačbe; preverjanje izvirnega sistema ločeno. -/
+theorem con_011 (A B C : ℝ) (hA : A≠0) : (B^2-4*A*C<0 → ∀ x, A*(x*x)+B*x+C≠0) ∧ (B^2-4*A*C=0 → ∀ x, A*(x*x)+B*x+C=0 ↔ x= -B/(2*A)) ∧ (0<B^2-4*A*C → ∃ x1 x2, x1≠x2 ∧ ∀ x, A*(x*x)+B*x+C=0 ↔ x=x1 ∨ x=x2) := Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.lega_po_diskriminanti A B C hA
 
 end
 
