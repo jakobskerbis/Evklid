@@ -1380,4 +1380,70 @@ theorem sta_010 {n : ℕ} (hn : n≠0) (x : Fin n → ℝ) (k : ℝ) : Evklid.Le
 
 end
 
+section
+open Finset Filter Topology
+open scoped BigOperators EuclideanGeometry
+
+/-- GEO-003: Delno: vsota kotov po triangulaciji na n−2 trikotnikov. Obstoj triangulacije in geometrijska identifikacija vsote še odprta. -/
+theorem geo_003 (n : ℕ) (hn : 3≤n) (angles : Fin (n-2) → ℝ) (h : ∀ i, angles i=180) : (∑ i,angles i)=((n:ℝ)-2)*180 := by
+  simp only [h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [Nat.cast_sub (by omega : 2≤n)]
+  norm_num
+
+/-- GEO-011: Središčni in obodni orientirani kot, krožnica s središčem v izhodišču. Prehod na neorientirani kot in izbira loka še posebej. -/
+theorem geo_011 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (Module.finrank ℝ V=2)] (o : Orientation ℝ V (Fin 2)) {x y z : V} (hxy : x≠y) (hxz : x≠z) (hy : ‖x‖=‖y‖) (hz : ‖x‖=‖z‖) : o.oangle y z=(2:ℤ) • o.oangle (y-x) (z-x) := o.oangle_eq_two_zsmul_oangle_sub_of_norm_eq hxy hxz hy hz
+
+/-- SOL-002: Delno: algebrski korak Heronove formule iz kvadrata ploščine. Geometrijski dokaz predpostavke he še odprt. -/
+theorem sol_002 (a b c S : ℝ) (hS : 0≤S) (he : 16*S^2=4*a^2*b^2-(a^2+b^2-c^2)^2) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c)) := by
+  have hh : ((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c)=S^2 := by
+    calc
+      _ = (4*a^2*b^2-(a^2+b^2-c^2)^2)/16 := by ring
+      _ = S^2 := by linarith
+  rw [hh, Real.sqrt_sq_eq_abs, abs_of_nonneg hS]
+
+/-- SOL-003: Delno: izolacija polmerov iz ploščinskih identitet. Geometrijski dokaz identitet še odprt. -/
+theorem sol_003 (a b c S r R : ℝ) (hS : 0<S) (hs : 0<(a+b+c)/2) (hr : S=r*((a+b+c)/2)) (hR : 4*S*R=a*b*c) : r=S/((a+b+c)/2) ∧ R=a*b*c/(4*S) := by
+  constructor
+  · apply (eq_div_iff hs.ne').2
+    exact hr.symm
+  · apply (eq_div_iff (by positivity : 4*S≠0)).2
+    simpa [mul_comm] using hR
+
+/-- SOL-007: Pretvorba deleža polnega kota v radiane za lok in izsek; geometrijska identifikacija dolžine in ploščine ločeno. -/
+theorem sol_007 (r θ : ℝ) : θ/(2*Real.pi)*(2*Real.pi*r)=r*θ ∧ θ/(2*Real.pi)*(Real.pi*r^2)=r^2*θ/2 := by
+  constructor <;> field_simp [Real.pi_ne_zero] <;> ring
+
+/-- FUN-010: Delno: absolutna vrednost tangensa razlike naklonov; povezava z manjšim kotom premic posebej. -/
+theorem fun_010 (α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) (_h : 1+k*l≠0) : |Real.tan (β-α)|=|(l-k)/(1+k*l)| := congrArg abs (Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.presecni_kot α β k l hα hβ hk hl).1
+
+/-- INT-012: Primitiva 1/(x²+a²), a>0, s konstanto integracije. -/
+theorem int_012 (a x C : ℝ) (ha : 0<a) : HasDerivAt (fun t => (1/a)*Real.arctan (t/a)+C) (1/(x^2+a^2)) x := by
+  have h := ((Real.hasDerivAt_arctan (x/a)).comp x ((hasDerivAt_id x).div_const a)).const_mul (1/a) |>.add_const C
+  convert h using 1
+  field_simp [ha.ne'] <;> ring
+
+/-- INT-018: Substitucija v določenem integralu z zveznim odvodom in zveznostjo na sliki intervala. -/
+theorem int_018 (f g dg : ℝ → ℝ) (a b : ℝ) (hg : ∀ x∈Set.uIcc a b, HasDerivAt g (dg x) x) (hdg : ContinuousOn dg (Set.uIcc a b)) (hf : ContinuousOn f (g '' Set.uIcc a b)) : (∫ x in a..b, f (g x)*dg x)=∫ u in g a..g b, f u := intervalIntegral.integral_comp_mul_deriv' hg hdg hf
+
+/-- STA-004: Delno: povprečje dveh srednjih členov urejenega vzorca je med njima. Definicija mediane za liho/sodo dolžino in preverjanje indeksov še odprta. -/
+theorem sta_004 (m : ℕ) (x : ℕ → ℝ) (hx : Monotone x) : x m≤(x m+x (m+1))/2 ∧ (x m+x (m+1))/2≤x (m+1) := by
+  have h := hx (Nat.le_succ m)
+  constructor <;> linarith
+
+/-- STA-005: Obstoj modusa pri končni neprazni množici vrednosti in podanih frekvencah. Vezave dovoljene; povezava s štetjem vzorca še posebej. -/
+theorem sta_005 {α : Type} (s : Finset α) (h : s.Nonempty) (freq : α → ℕ) : ∃ x∈s, ∀ y∈s, freq y≤freq x := Finset.exists_max_image s freq h
+
+/-- STA-006: Variacijski razmik nepraznega nabora, nenegativen in zgornja meja vseh razlik. -/
+theorem sta_006 (s : Finset ℝ) (h : s.Nonempty) : 0≤s.max' h-s.min' h ∧ ∀ x∈s, ∀ y∈s, x-y≤s.max' h-s.min' h := by
+  refine ⟨sub_nonneg.mpr (Finset.min'_le_max' h), ?_⟩
+  intro x hx y hy
+  have h1 := s.le_max' x hx
+  have h2 := s.min'_le y hy
+  linarith
+
+/-- STA-009: Delno: nenegativnost interkvartilnega razmika pri urejenih kvartilih. Konvencija izbire kvartilov in njihove lastnosti še odprte. -/
+theorem sta_009 (q1 q3 : ℝ) (h : q1≤q3) : 0≤q3-q1 := sub_nonneg.mpr h
+
+end
+
 end Evklid.Jedro.MaturaVR
