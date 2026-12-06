@@ -763,6 +763,7 @@ theorem seq_003 (a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*
     | zero => simp
     | succ k ih =>
       rw [h (k+1) (by omega), ih, pow_succ]
+      exact mul_assoc _ _ _
   have hk := aux (n-1)
   rw [show n-1+1=n by omega] at hk
   exact hk
@@ -1270,7 +1271,9 @@ theorem int_007 (C x : ℝ) : (Real.cos x≠0 → HasDerivAt (fun t => Real.tan 
   refine ⟨fun h => ((Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2).add_const C, ?_⟩
   intro h
   have hd := ((Evklid.Lekcije.MAT_SS_4.Odvod.primer4_odvod x h).2.2.2.neg).add_const C
-  simpa using hd
+  have he : -(-1/Real.sin x^2)=1/Real.sin x^2 := by ring
+  rw [he] at hd
+  exact hd
 
 /-- INT-010: Integracija per partes z lokalnim odvodom primitive. -/
 theorem int_010 (u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x := (Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes u v du dv G x hu hv hG).add_const C
