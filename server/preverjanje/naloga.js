@@ -227,7 +227,7 @@ const GLAGOL = /(?<!\p{L})(?:reši|rešite|rešimo|izračunaj|izračunajte|poeno
 // Definicije funkcij v besedilu naloge: »f(x) = x^2 + 1, g(x) = 2x - 3.« → { f: "x^2+1", g: "2*x-3" }.
 export function definicije(text) {
   const t = izTeX(text).replace(/[−–—]/g, "-");
-  const out = {};
+  const out = Object.create(null); // ime funkcije iz besedila: brez prototipa (CodeQL)
   for (const m of t.matchAll(/(?<![\p{L}\d])([a-hk-z])\s*\(\s*x\s*\)\s*=\s*([^=\n;]+?)(?=(?:\s*[,;]\s+(?:\p{L}|[a-z]\s*\()|\.\s|\.$|\s+(?:in|na|v|za|ter|pri|je|ki|med|z|s|ali|and|for|on)\s|\?|\n|$))/gu)) {
     const sym = vSympy(m[2].trim());
     if (sym && !out[m[1]]) out[m[1]] = sym;
@@ -343,7 +343,7 @@ export function prepoznajNalogo(text) {
     }
     if ((s.match(/=/g) || []).length !== 1) return null;
     // že rešena oblika (»x = 5«) ni naloga
-    if (new RegExp(`^\\s*${vars[0]}\\s*=\\s*[-+]?[\\d.]+\\s*$`).test(s)) return null;
+    if (new RegExp(`^\\s*${vars[0].replace(/[^a-zA-Z]/g, "")}\\s*=\\s*[-+]?[\\d.]+\\s*$`).test(s)) return null;
     return { ...out, vrsta: "enacba", enacba: s, x: vars[0], obm };
   }
 

@@ -49,14 +49,14 @@ function casKlic(cas, rok) {
 // Številska vrednost zapisa za worker v JS (math.js kalkulatorja), za zaokroževanje in koeficiente. null ob dvomu.
 function jsVrednost(sym, scope = {}) {
   try {
-    const t = String(sym).replace(/\blg\(/g, "log10(").replace(/\bln\(/g, "ln(").replace(/\*\*/g, "^");
+    const t = String(sym).replace(/\blg\(/g, "log10(").replace(/\*\*/g, "^");
     const v = mcompile(mparse(t))(scope);
     return typeof v === "number" && Number.isFinite(v) ? v : null;
   } catch {
     return null;
   }
 }
-const zamenjaj = (sym, x, a) => String(sym).replace(new RegExp(`(?<![a-zA-Z_])${x}(?![a-zA-Z_(])`, "g"), `(${a})`);
+const zamenjaj = (sym, x, a) => String(sym).replace(new RegExp(`(?<![a-zA-Z_])${ubezi(x)}(?![a-zA-Z_(])`, "g"), `(${a})`);
 
 // Koeficienti kvadratne funkcije (a, b, c) iz vrednosti v točkah; null, če ni kvadratna (ali ni polinom).
 function kvadratna(sym, x = "x") {
@@ -130,8 +130,11 @@ function trditve(text) {
 const GOLO_STEVILO = /^\s*[-−+]?\d+(?:[.,]\d+)?\s*(?:[,.]?\s*(?:ne|kajne|a ne|je (?:to )?prav|prav|ok)?\s*\??)?\s*$/iu;
 
 // Ali je zapis rešena oblika »x = 5«, »x1 = 2«, »x = π/2 + 2kπ«?
+// Ime spremenljivke v regularnem izrazu (enočrkovno iz neznanke(), a vseeno ubežano).
+const ubezi = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 function resena(zapis, x) {
-  const m = new RegExp(`^\\s*${x}(?:_?\\{?\\d\\}?)?\\s*=\\s*(.+)$`).exec(zapis);
+  const m = new RegExp(`^\\s*${ubezi(x)}(?:_?\\{?\\d\\}?)?\\s*=\\s*(.+)$`).exec(zapis);
   if (!m || /=/.test(m[1])) return null;
   const v = vSympy(m[1]);
   if (!v) return null;
@@ -550,7 +553,7 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     const sym = vSympy(z.replace(/≤/g, "<=").replace(/≥/g, ">="));
     if (!sym || neznanke(sym).join() !== x) continue;
     // rešena neenačba (»x < 3«, »1 < x < 7«) je končni odgovor; združimo dele istega stavka (»x < -2 ali x > 3«)
-    if (n.vrsta === "neenacba" && new RegExp(`^(?:[-+\\d.\\s/a-z()*^]*[<>]=?\\s*)?${x}\\s*[<>]=?\\s*[-+\\d.\\s/()*^a-z]+$|^[-+\\d.\\s/()*^]+[<>]=?\\s*${x}$`).test(sym) && neznanke(sym.replace(new RegExp(`(?<![a-z])${x}(?![a-z])`, "g"), "")).length === 0) {
+    if (n.vrsta === "neenacba" && new RegExp(`^(?:[-+\\d.\\s/a-z()*^]*[<>]=?\\s*)?${ubezi(x)}\\s*[<>]=?\\s*[-+\\d.\\s/()*^a-z]+$|^[-+\\d.\\s/()*^]+[<>]=?\\s*${ubezi(x)}$`).test(sym) && neznanke(sym.replace(new RegExp(`(?<![a-z])${ubezi(x)}(?![a-z])`, "g"), "")).length === 0) {
       koncne.push({ rel: sym, del: d.del });
       continue;
     }
@@ -570,7 +573,7 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     // varovalo: vsaka rešena oblika »x = število« v besedilu mora biti prebrana (končna ali zavrnjena); sicer je del
     // odgovora ostal neprebran in sodba o celoti ni zanesljiva (pregled 2, »Dobil sem x = 6 in x = 8«)
     const prebrane = new Set([...koncne, ...zavrnjeni]);
-    for (const m of izTeX(besedilo).replace(/[−–—]/g, "-").matchAll(new RegExp(`(?<![\\p{L}\\d'])${x}(?:_?\\{?\\d\\}?)?\\s*=\\s*(-?\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+)?)(?![\\d.,/]|\\s*[a-zA-Z(√^·*])`, "gu"))) {
+    for (const m of izTeX(besedilo).replace(/[−–—]/g, "-").matchAll(new RegExp(`(?<![\\p{L}\\d'])${ubezi(x)}(?:_?\\{?\\d\\}?)?\\s*=\\s*(-?\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+)?)(?![\\d.,/]|\\s*[a-zA-Z(√^·*])`, "gu"))) {
       const v = vSympy(m[1]);
       if (v && !prebrane.has(v)) return false;
     }
@@ -791,9 +794,9 @@ function zEnoto(p) {
   if (!/^(?:k|c|m|d|µ|u)?(?:m|g|s|L|l|N|J|W|V|A|Pa)(?:\^[23])?$|^km\/h$|^m\/s$|^h$|^min$/.test(e)) return null;
   const num = vSympy(m[1]);
   if (!num || neznanke(num).length) return null;
-  return { num, e: e.replace("km/h", "km/h").replace(/^l$/, "L") };
+  return { num, e: e.replace(/^l$/, "L") };
 }
-const enotaZapis = (e) => e.replace(/\^/g, "**").replace("km/h", "km/h");
+const enotaZapis = (e) => e.replace(/\^/g, "**");
 async function enote({ deli, cas, dodaj, ug }) {
   if (ug.some((u) => u.ok === false)) return;
   for (const d of deli) {
