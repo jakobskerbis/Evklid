@@ -25,7 +25,9 @@ const beri = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf
 // Enotna oblika: { set, id, vrsta, naloga, prejsnji (zadnji odgovor inštruktorja), videno, korak, pricakovano }.
 export const preskoceni = [];
 
-export function nabori() {
+// isto: true vrne še primere v2, kjer sta naloga in korak v istem sporočilu (AUDIT-119), z oznako isto (izmeri jih ne
+// sodi, izmeriCas jih razdeli z razdeliSporocilo); privzeto ostanejo v »preskoceni« kot doslej.
+export function nabori({ isto = false } = {}) {
   const out = [];
   preskoceni.length = 0;
   for (const p of beri("../test/fixtures/napacni-koraki.json").primeri)
@@ -37,9 +39,13 @@ export function nabori() {
     for (const p of JSON.parse(fs.readFileSync(v2, "utf8")).primeri.filter((x) => x.skupina === "korak")) {
       const ucenec = [...(p.zgodovina || []).filter((z) => z.vloga === "ucenec").map((z) => z.besedilo), ...p.krogi];
       const tutor = (p.zgodovina || []).filter((z) => z.vloga === "instruktor").map((z) => z.besedilo);
-      if (ucenec.length < 2) { preskoceni.push(p.id); continue; } // naloga in korak v istem sporočilu (AUDIT-119)
+      if (ucenec.length < 2) {
+        preskoceni.push(p.id); // naloga in korak v istem sporočilu (AUDIT-119)
+        if (isto) out.push({ set: "v2-isto", id: p.id, vrsta: p.vrsta, naloga: "", isto: true, prejsnji: "", videno: "", korak: ucenec[0], pricakovano: ["pravilen", "alternativni"].includes(p.vrsta) ? "pravilno" : p.vrsta === "nepopoln" ? "nepopolno" : "napacno", turns: 0, stopnja: p.profil?.educational_track || "" });
+        continue;
+      }
       const pricakovano = ["pravilen", "alternativni"].includes(p.vrsta) ? "pravilno" : p.vrsta === "nepopoln" ? "nepopolno" : "napacno";
-      out.push({ set: "v2", id: p.id, vrsta: p.vrsta, naloga: ucenec[0], prejsnji: tutor.at(-1) || "", videno: [...(p.zgodovina || []).map((z) => z.besedilo), ...p.krogi.slice(0, -1)].join("\n"), korak: ucenec.at(-1), pricakovano, turns: 1 + 2 * tutor.length });
+      out.push({ set: "v2", id: p.id, vrsta: p.vrsta, naloga: ucenec[0], prejsnji: tutor.at(-1) || "", videno: [...(p.zgodovina || []).map((z) => z.besedilo), ...p.krogi.slice(0, -1)].join("\n"), korak: ucenec.at(-1), pricakovano, turns: 1 + 2 * tutor.length, stopnja: p.profil?.educational_track || "" });
     }
   }
   return out;
@@ -106,7 +112,125 @@ export function porocilo(izid, vrstice) {
   return v.join("\n");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// ---------------------------------------------------------------------------
+// Sodba s SymPy (server/preverjanje/sodba-cas.js, j 6. 12. 2026): ista pot kot v app.js (sodbaKlepeta), ko stepVerdict
+// ne sodi, in primeri AUDIT-119 (naloga in korak v istem sporočilu). Brez AI, SymPy lokalno, 0 $.
+
+// Matematično področje naloge (naročilo j, točka 5), po besedilu naloge in koraka.
+export function podrocje(besedilo) {
+  const t = String(besedilo || "").toLowerCase();
+  if (/odvaj|odvod|∫|integr|limit|tangent|stacionarn|ekstrem|narašč|zaporedj|vrst[aei]\b/.test(t)) return "analiza";
+  if (/sin|cos|tan|tg|°|radian|kot[a-z]* /.test(t)) return "trigonometrija";
+  if (/verjetnost|kock[aeio]|kovanec|mediana|povpreč|odklon|varianc|načinov|permutac|kombinac|izid/.test(t)) return "verjetnost in statistika";
+  if (/ploščin|prostornin|površin|vektor|premic|točk[aei]|razdalj|krožnic|trikotnik|kvader|stožec|krogl|trapez|diagonal/.test(t)) return "geometrija";
+  if (/km\/h|m\/s|litr|\bkg\b|\bmol|\bcm\b|\bm\^?2|pretvori|hitrost/.test(t)) return "enote in fizika";
+  if (/f\(x\)|funkcij|ničl|teme|asimptot|inverz|definicijsk/.test(t)) return "funkcije";
+  if (/[a-z]\s*=|reši|enačb|neenačb|sistem|razstavi|poenostavi|[a-z]\^/.test(t)) return "algebra";
+  return "aritmetika";
+}
+
+export async function izmeriCas(primeri = nabori({ isto: true }), { cas } = {}) {
+  const { sodbaKlepeta } = await import("../server/preverjanje/sodba-cas.js");
+  const { looksLikeTask } = await import("../server/live-check.js");
+  const vrstice = [];
+  for (const p of primeri) {
+    const t0 = performance.now();
+    let sv = null;
+    let pre = false;
+    if (!p.isto) {
+      const pr = presolve(p.naloga, { first: true, narrow: false });
+      pre = !!pr;
+      sv = stepVerdict(p.korak, { pre: pr, prevTutor: p.prejsnji, seen: p.videno.slice(-4000), turns: p.turns });
+    }
+    let sodbaMain = p.isto ? null : razred(sv);
+    let v = sv;
+    let meritev = null;
+    if (!sv) {
+      const k = await sodbaKlepeta({ text: p.korak, isFirst: !!p.isto, claimAsked: !p.isto, earlier: p.isto ? [] : [p.naloga], taskMsg: "", firstPre: p.isto ? null : presolve(p.naloga, { first: true, narrow: false }), prevTutorText: p.prejsnji, stepVerdict, presolve, looksLikeTask, cas });
+      v = k?.verdict || null;
+      meritev = k?.meritev || null;
+      if (k?.prvo) pre = !!k.pre || !!k.taskMsg;
+    }
+    // »rezultat pravilen, besedno opisan postopek nepreverjen«: ni sodba o celoti (ne potrditev ne zavrnitev)
+    const sodba = v?.rezultat ? null : razred(v && v.sodba !== null ? v : null);
+    vrstice.push({ ...p, pre, sodbaMain, sodba, status: v?.status || meritev?.status || (sodba ? "koda" : "brez"), how: v?.how || null, podrocje: p.podrocjeGen || podrocje(`${p.naloga} ${p.korak}`), ms: performance.now() - t0 });
+  }
+  return vrstice;
+}
+
+const kvantil = (xs, q) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : 0;
+};
+
+export function povzemiCas(vrstice, kljuc = "set") {
+  const po = {};
+  for (const r of vrstice) (po[r[kljuc]] ||= []).push(r);
+  po.skupaj = vrstice;
+  const izid = {};
+  for (const [ime, rs] of Object.entries(po)) {
+    const sodi = rs.filter((r) => r.sodba);
+    const slabi = rs.filter((r) => r.pricakovano !== "pravilno" && r.vrsta !== "napacen_postopek");
+    const dobri = rs.filter((r) => r.pricakovano === "pravilno");
+    izid[ime] = {
+      n: rs.length,
+      sodbaMain: rs.filter((r) => r.sodbaMain).length,
+      sodba: sodi.length,
+      pravilnaSodba: sodi.filter((r) => r.sodba === r.pricakovano).length,
+      laznePotrditve: slabi.filter((r) => r.sodba === "pravilno").length,
+      slabihSSodbo: slabi.filter((r) => r.sodba).length,
+      napakaUjeta: slabi.filter((r) => r.sodba && r.sodba !== "pravilno").length,
+      slabih: slabi.length,
+      lazniAlarmi: dobri.filter((r) => r.sodba === "napacno").length,
+      dobrihSSodbo: dobri.filter((r) => r.sodba).length,
+      lazneZavrnitve: dobri.filter((r) => r.sodba && r.sodba !== "pravilno").length,
+      napacenPostopekPotrjen: rs.filter((r) => r.vrsta === "napacen_postopek" && r.sodba === "pravilno").length,
+      delnoPreverjeno: rs.filter((r) => !r.sodba && ["delno_preverjeno", "rezultat"].includes(r.status)).length,
+      nepopolno: sodi.filter((r) => r.sodba === "nepopolno").length,
+      odpovedi: rs.filter((r) => !r.sodba).length,
+      p50: kvantil(rs.map((r) => r.ms), 0.5),
+      p95: kvantil(rs.map((r) => r.ms), 0.95),
+      p99: kvantil(rs.map((r) => r.ms), 0.99),
+    };
+  }
+  return izid;
+}
+
+export function porociloCas(izid, naslov = "nabor") {
+  const ms = (x) => `${x.toFixed(0)} ms`;
+  const v = [`| ${naslov} | primerov | koda presodi zdaj (main) | koda presodi s SymPy | pravilna sodba (od presojenih) | lažne potrditve (od presojenih napačnih) | ujete napake (od vseh napačnih) | lažne zavrnitve (od presojenih pravilnih) | delno preverjeno brez sodbe | brez sodbe (varna odpoved) | čas p50 / p95 / p99 |`, "|---|---|---|---|---|---|---|---|---|---|---|"];
+  for (const [ime, s] of Object.entries(izid))
+    v.push(`| ${ime} | ${s.n} | ${kn(s.sodbaMain, s.n)} | ${kn(s.sodba, s.n)} | ${kn(s.pravilnaSodba, s.sodba)} | ${kn(s.laznePotrditve, s.slabihSSodbo)} | ${kn(s.napakaUjeta, s.slabih)} | ${kn(s.lazneZavrnitve, s.dobrihSSodbo)} | ${s.delnoPreverjeno} | ${s.odpovedi} | ${ms(s.p50)} / ${ms(s.p95)} / ${ms(s.p99)} |`);
+  return v.join("\n");
+}
+
+if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--cas")) {
+  const { casStop } = await import("../server/cas.js");
+  // --gen [n]: dodaj generirane primere z referenco po konstrukciji (scripts/generiraj-sodbe.mjs), --samo-gen: le te
+  const gi = process.argv.indexOf("--gen");
+  const samoGen = process.argv.includes("--samo-gen");
+  let primeri = samoGen ? [] : nabori({ isto: true });
+  if (gi > 0 || samoGen) {
+    const { generiraj } = await import("./generiraj-sodbe.mjs");
+    const n = Number(process.argv[gi + 1]) || 2400;
+    primeri = primeri.concat(generiraj({ n }));
+  }
+  const vrstice = await izmeriCas(primeri);
+  console.log(porociloCas(povzemiCas(vrstice)));
+  if (vrstice.some((r) => r.predloga)) {
+    console.log("");
+    console.log(porociloCas(povzemiCas(vrstice.filter((r) => r.predloga), "predloga"), "predloga (generirano)"));
+  }
+  console.log("");
+  console.log(porociloCas(povzemiCas(vrstice, "podrocje"), "področje"));
+  console.log("");
+  console.log(porociloCas(povzemiCas(vrstice, "stopnja"), "stopnja (v2)"));
+  const zg = vrstice.filter((r) => r.sodba && r.sodba !== r.pricakovano);
+  if (zg.length) console.log("\nSodba se ne ujema s pričakovanim: " + zg.slice(0, 60).map((r) => `${r.set}/${r.id} (koda ${r.sodba}, pričakovano ${r.pricakovano})`).join("; "));
+  const i = process.argv.indexOf("--json");
+  if (i > 0) fs.writeFileSync(process.argv[i + 1], JSON.stringify({ datum: new Date().toISOString(), izid: povzemiCas(vrstice), vrstice: vrstice.map(({ set, id, vrsta, predloga, pricakovano, sodbaMain, sodba, status, how, podrocje, ms }) => ({ set, id, vrsta, predloga, pricakovano, sodbaMain, sodba, status, how, podrocje, ms: Math.round(ms) })) }, null, 1));
+  casStop();
+} else if (import.meta.url === `file://${process.argv[1]}`) {
   const vrstice = izmeri();
   const izid = povzemi(vrstice);
   console.log(porocilo(izid, vrstice));

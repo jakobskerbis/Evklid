@@ -1,0 +1,190 @@
+// Sodba s SymPy (server/preverjanje/sodba-cas.js, naloga.js), j 6. 12. 2026: pokritost matematičnega preverjanja.
+// Stikalo EVKLID_SODBA_CAS=1 (privzeto izklopljeno). Načelo: nikoli lažna potrditev; ob dvomu brez sodbe.
+import { test, after } from "node:test";
+import assert from "node:assert/strict";
+import { casAvailable, casStop } from "../server/cas.js";
+import { presolve, looksLikeTask } from "../server/live-check.js";
+import { stepVerdict } from "../server/sodba-koraka.js";
+import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../server/preverjanje/naloga.js";
+import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV } from "../server/preverjanje/sodba-cas.js";
+import { generiraj } from "../scripts/generiraj-sodbe.mjs";
+import { nabori, izmeriCas, povzemiCas } from "../scripts/pokritost-sodbe.mjs";
+
+const HAVE = await casAvailable();
+after(() => casStop());
+const skip = !HAVE && "SymPy ni na voljo";
+
+// --- branje zapisa (brez SymPy) ---
+test("vSympy: slovenski zapis", () => {
+  const v = (x) => vSympy(x)?.replace(/\s+/g, "");
+  assert.equal(v("2,5 · 4"), "2.5*4");
+  assert.equal(v("−3x + 1"), v("-3x + 1")); // U+2212 (lastnik kalkulatorja, 6. 12.)
+  assert.equal(v("6/8 : 4/9"), "(6/8)/(4/9)"); // ulomkova črta veže močneje kot »:«
+  assert.equal(v("6/8 ÷ 4/9"), "(6/8)/(4/9)");
+  assert.equal(vSympy("2 1/2 + 1"), null); // mešano število (AUDIT-105): brez sodbe
+  assert.equal(vSympy("1,2,3"), null);
+  assert.match(vSympy("log(x) + 1"), /^lg\(/); // »log« je desetiški
+});
+
+test("deliTrditev: predznak ostane, alineja ne; puščica loči; pogoj je označen", () => {
+  const d = deliTrditev("-x - 3y = 14\n- x = 3");
+  assert.equal(d[0].zapis, "-x - 3y = 14");
+  assert.equal(d[1].zapis, "x = 3");
+  assert.deepEqual(deliTrditev("x = (7 ± 3)/2 → x = 5").map((x) => x.zapis), ["x = (7 ± 3)/2", "x = 5"]);
+  const p = deliTrditev("pogoj: x > 1\nx = 7/3");
+  assert.equal(p[0].pogoj, true);
+  assert.ok(!p[1].pogoj);
+});
+
+test("razdeliSporocilo (AUDIT-119): glagol, prva oseba, gola enačba, pripone", () => {
+  assert.equal(razdeliSporocilo("Izračunaj 6 : 1/2. Dobil sem 3. Je prav?").n.vrsta, "vrednost");
+  assert.equal(razdeliSporocilo("Odvajam f(x) = x^3\nf'(x) = 3x^2").n.vrsta, "odvod");
+  const g = razdeliSporocilo("4^(x+1) = 8^(x-1)\n\n(2^2)^(x+1) = (2^3)^(x-1)\nx = 5");
+  assert.equal(g.n.vrsta, "enacba");
+  assert.equal(g.implicitna, true);
+  assert.equal(razdeliSporocilo("tan x = √3, vse rešitve\nx = π/3 + kπ").n.vrsta, "enacba");
+  assert.match(razdeliSporocilo("sin 2x = 1/2 na [0, 2π)\nx = π/12").n.obm, /^\[0, 2\*?pi\)$/);
+  // že rešena oblika ali definicija funkcije ni naloga
+  assert.equal(razdeliSporocilo("x = 5\nx + 1 = 6"), null);
+  assert.equal(razdeliSporocilo("f(x) = x^2\nf(2) = 4"), null);
+});
+
+test("besedni korak postopka se prepozna", () => {
+  assert.deepEqual(besedniKoraki("prečrtam 9 zgoraj in spodaj\n19/95 = 1/5\nje prav?"), ["prečrtam 9 zgoraj in spodaj"]);
+  assert.deepEqual(besedniKoraki("3x = 6\nx = 2"), []);
+});
+
+test("stikalo je privzeto izklopljeno", () => {
+  const prej = process.env.EVKLID_SODBA_CAS;
+  delete process.env.EVKLID_SODBA_CAS;
+  assert.equal(sodbaCasOn(), false);
+  process.env.EVKLID_SODBA_CAS = "1";
+  assert.equal(sodbaCasOn(), true);
+  if (prej === undefined) delete process.env.EVKLID_SODBA_CAS;
+  else process.env.EVKLID_SODBA_CAS = prej;
+});
+
+test("zabeleziSodbo: anonimen dnevni števec brez besedila", () => {
+  const rows = new Map();
+  const db = { prepare: (sql) => ({ get: (k) => (rows.has(k) ? { value: rows.get(k) } : undefined), run: (k, v) => rows.set(k, v) }) };
+  zabeleziSodbo(db, { vir: "prvo", status: "napaka", ms: 12 });
+  zabeleziSodbo(db, { vir: "prvo", status: "napaka", ms: 30 });
+  const dan = Object.values(JSON.parse(rows.get(SODBE_KV)))[0];
+  assert.equal(dan.prvo.napaka, 2);
+  assert.deepEqual(dan.prvo.ms, [42, 30]);
+});
+
+// --- sodbe (SymPy) ---
+const prvo = (text) => sodbaKlepeta({ text, isFirst: true, stepVerdict, presolve, looksLikeTask });
+const kasneje = (naloga, text, prevTutorText = "Kaj dobiš?") =>
+  sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier: [naloga], firstPre: presolve(naloga, { first: true, narrow: false }), prevTutorText, stepVerdict, presolve, looksLikeTask });
+const vrsta = (k) => (!k?.verdict ? null : k.verdict.wrong ? "napacno" : k.verdict.partial ? "nepopolno" : "pravilno");
+
+test("AUDIT-119: naloga in odgovor v istem sporočilu", { skip }, async () => {
+  assert.equal(vrsta(await prvo("Reši enačbo 3x - 7 = 11.\nDobil sem x = 5. Je prav?")), "napacno");
+  assert.equal(vrsta(await prvo("Reši enačbo 3x - 7 = 11.\n3x = 18\nx = 6")), "pravilno");
+  assert.equal(vrsta(await prvo("Reši enačbo x^2 - 5x - 14 = 0.\nRešitev: x = 7")), "nepopolno");
+});
+
+test("pravi rezultat z napačnim vmesnim rezultatom: napaka, ne potrditev", { skip }, async () => {
+  const k = await prvo("x^2 - 7x + 10 = 0\na = 1, b = -7, c = 10\nD = 49 - 40 = 9\nx = (-7 ± 3)/2 → x = -2, x = -5\nker je b negativen, obrnem predznaka: x = 2, x = 5");
+  assert.equal(vrsta(k), "napacno");
+  assert.match(k.verdict.finding, /intermediate result/);
+});
+
+test("odvečni kandidat po kvadriranju ni napaka; pogoj ni korak", { skip }, async () => {
+  assert.equal(vrsta(await prvo("Reši √(x+3) = x - 3\nx + 3 = x^2 - 6x + 9\nx = 1, x = 6\npreizkus: x = 6")), "pravilno");
+  assert.equal(vrsta(await prvo("log_2(x+3) - log_2(x-1) = 2\npogoj: x > 1\nlog_2((x+3)/(x-1)) = 2\n(x+3)/(x-1) = 4\nx + 3 = 4x - 4\nx = 7/3, je večje od 1, torej ok. je prav?")), "pravilno");
+});
+
+test("besedno opisan korak: potrdi se le rezultat", { skip }, async () => {
+  const k = await prvo("Okrajšaj 19/95\nprečrtam 9 zgoraj in spodaj\n19/95 = 1/5\nje prav?");
+  assert.equal(k.verdict?.rezultat, true);
+  assert.notEqual(k.verdict?.status, "izracunano");
+  assert.match(k.verdict.note, /NOT checked/);
+});
+
+test("deljenje z »:« in vprašanje na koncu", { skip }, async () => {
+  assert.equal(vrsta(await kasneje("Izračunaj 2/5 : 1/7.", "2/5 : 1/7 = 14/5")), "pravilno");
+  assert.equal(vrsta(await kasneje("Izračunaj 2/5 : 1/7.", "2/5 : 1/7 = 2/35 Je prav?")), "napacno");
+  // »a je to to?« ni izraz t·o·t·o
+  assert.notEqual(vrsta(await kasneje("Razstavi x^2 + 5x + 6.", "(x + 3)(x + 2) a je to to?")), "napacno");
+  assert.equal(vrsta(await kasneje("Razstavi x^2 - x - 2.", "(x + 1)(x - 2) ok?")), "pravilno");
+});
+
+test("dogovor z lastnikom kalkulatorja: golo število na vprašanje z računom ni sojeno; citat z zavrnitvijo ni trditev", { skip }, async () => {
+  assert.equal(await kasneje("Izračunaj 7 · 8 + 2.", "54", "Koliko je $7 \\cdot 8$?"), null);
+  const k = await kasneje("Reši enačbo 2x + 1 = 7.", "Sošolec je napisal »x = 4«, kar je narobe, jaz imam x = 3");
+  assert.notEqual(vrsta(k), "napacno");
+});
+
+test("generirani nabor (vzorec 240 od 2400): 0 lažnih potrditev, 0 lažnih zavrnitev, pokritost ≥ 80 %", { skip }, async () => {
+  const vzorec = generiraj({ n: 2400 }).filter((_, i) => i % 10 === 0);
+  const s = povzemiCas(await izmeriCas(vzorec)).skupaj;
+  assert.equal(s.laznePotrditve, 0, "lažne potrditve");
+  assert.equal(s.lazneZavrnitve, 0, "lažne zavrnitve");
+  assert.equal(s.napacenPostopekPotrjen, 0);
+  assert.ok(s.sodba / s.n >= 0.8, `pokritost ${s.sodba}/${s.n}`);
+});
+
+test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev, brez regresije pokritosti", { skip }, async () => {
+  const izid = povzemiCas(await izmeriCas(nabori({ isto: true })));
+  assert.equal(izid.skupaj.laznePotrditve, 0);
+  assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
+  assert.ok(izid.matura.sodba >= 46, `matura ${izid.matura.sodba}/121`);
+  assert.ok(izid["v2-isto"].sodba >= 15, `v2-isto ${izid["v2-isto"].sodba}/55`);
+  assert.equal(izid.matura.lazneZavrnitve, 0);
+});
+
+test("prepoznajNalogo: ime količine ni izraz", () => {
+  assert.equal(prepoznajNalogo("Izračunaj c."), null);
+});
+
+// --- pot v aplikaciji (server/app.js): stikalo izklopljeno = kot main; vklopljeno = opomba kode, brez plačanega pregleda ---
+async function klepet(sporocila, { stikalo }) {
+  const { openDb } = await import("../server/db.js");
+  const { createApp } = await import("../server/app.js");
+  const { modeParams } = await import("../server/claude.js");
+  const prej = process.env.EVKLID_SODBA_CAS;
+  if (stikalo) process.env.EVKLID_SODBA_CAS = "1";
+  else delete process.env.EVKLID_SODBA_CAS;
+  const store = openDb(":memory:");
+  const klici = [];
+  const streamFn = async ({ system, mode, onText, messages }) => {
+    klici.push({ vrsta: String(system).startsWith("You fix the mistakes") ? "fix" : "chat", vsebina: JSON.stringify(messages) });
+    const text = "V redu." + '\n<<META subject=MAT topic="x" error=0 mode=B flag=none done=0>>';
+    onText(text);
+    return { content: [{ type: "text", text }], text, stopReason: "end_turn", model: modeParams(mode).model, usage: { input_tokens: 100, output_tokens: 20 } };
+  };
+  const reviewCreateFn = async (p) => {
+    klici.push({ vrsta: "review" });
+    return { content: [{ type: "text", text: "OK" }], stop_reason: "end_turn", model: p.model, usage: { input_tokens: 10, output_tokens: 1 } };
+  };
+  const server = createApp(store, { streamFn, reviewCreateFn }).listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (p, b) => (await fetch(base + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) })).text();
+  try {
+    const s = JSON.parse(await call("/api/students", { name: "Ana", settings: {} }));
+    const c = JSON.parse(await call(`/api/students/${s.id}/conversations`, {}));
+    for (const t of sporocila) await call(`/api/conversations/${c.id}/messages`, { text: t });
+    const kv = store.db.prepare("SELECT value FROM kv WHERE key = ?").get(SODBE_KV)?.value || null;
+    return { klici, kv };
+  } finally {
+    server.close();
+    if (prej === undefined) delete process.env.EVKLID_SODBA_CAS;
+    else process.env.EVKLID_SODBA_CAS = prej;
+  }
+}
+
+test("app.js: AUDIT-119 s stikalom pošlje opombo kode; brez stikala kot main", { skip }, async () => {
+  const msg = ["Reši enačbo 3x - 7 = 11. Dobil sem x = 5. Je prav?"];
+  const on = await klepet(msg, { stikalo: true });
+  const chat = on.klici.find((k) => k.vrsta === "chat");
+  assert.match(chat.vsebina, /preverjen_racun/, "opomba kode gre modelu");
+  assert.match(chat.vsebina, /x = 5/);
+  assert.ok(!on.klici.some((k) => k.vrsta === "review"), "sodba kode nadomesti plačani pregled sodbe");
+  assert.match(on.kv, /"prvo"/, "anonimna meritev zapisana");
+  const off = await klepet(msg, { stikalo: false });
+  assert.doesNotMatch(off.klici.find((k) => k.vrsta === "chat").vsebina, /An exact check \(computer algebra\)/);
+  assert.equal(off.kv, null, "brez stikala brez meritve");
+});
