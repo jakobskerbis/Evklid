@@ -56,10 +56,12 @@ theorem log_006 (P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P)) := by tau
 theorem log_007 (α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x := by
   classical
   push Not
+  rfl
 
 /-- LOG-008: Kandidat za formalno referenčno trditev. -/
 theorem log_008 (α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x := by
   push Not
+  rfl
 
 /-- LOG-009: Kandidat za formalno referenčno trditev. -/
 theorem log_009 (P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R)) := by tauto
@@ -437,7 +439,21 @@ theorem num_028 (x y dx dy : ℝ) : |dx+dy| ≤ |dx| + |dy| ∧ |(x+dx)*(y+dy)-x
 theorem alg_014 (a b c : ℝ) : (a<b ↔ a+c<b+c) ∧ (a≤b ↔ a+c≤b+c) ∧ (0<c → ((a<b ↔ a*c<b*c) ∧ (a≤b ↔ a*c≤b*c))) ∧ (c<0 → ((a<b ↔ b*c<a*c) ∧ (a≤b ↔ b*c≤a*c))) := by
   refine ⟨(add_lt_add_iff_right c).symm, (add_le_add_iff_right c).symm, ?_, ?_⟩
   · intro hc
-    exact ⟨(mul_lt_mul_right₀ hc).symm, (mul_le_mul_right₀ hc).symm⟩
+    constructor
+    · constructor
+      · intro h
+        exact mul_lt_mul_of_pos_right h hc
+      · intro h
+        by_contra hn
+        have hle : b ≤ a := le_of_not_gt hn
+        exact (not_lt_of_ge (mul_le_mul_of_nonneg_right hle hc.le)) h
+    · constructor
+      · intro h
+        exact mul_le_mul_of_nonneg_right h hc.le
+      · intro h
+        by_contra hn
+        have hlt : b < a := lt_of_not_ge hn
+        exact (not_lt_of_ge h) (mul_lt_mul_of_pos_right hlt hc)
   · intro hc
     exact ⟨(mul_lt_mul_right_of_neg hc).symm, (mul_le_mul_right_of_neg hc).symm⟩
 
