@@ -1,6 +1,10 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij
+public import Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba
+public import Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija
+public import Evklid.Lekcije.MAT_SS_2.Logaritem
 public import Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti
 public import Evklid.Lekcije.MAT_SS_3.Polinomi
 public import Evklid.Lekcije.MAT_SS_2.KompleksnaStevila
@@ -594,5 +598,74 @@ theorem pow_005 (a : ℝ) (n : ℕ) (ha : a ≠ 0) : a^(0 : ℤ)=1 ∧ a^(-(n : 
 example := pow_005 2 3 (by norm_num)
 
 end
+
+/-- FUN-001: Kompozitum totalnih funkcij; omejene domene potrebujejo ustrezne podtipe. -/
+theorem fun_001 {α β γ : Type} (f : β → γ) (g : α → β) (x : α) : (f ∘ g) x = f (g x) := rfl
+
+/-- FUN-005: Absolutna vrednost grafa. -/
+theorem fun_005 (f : ℝ → ℝ) (x : ℝ) : (0 ≤ f x → |f x| = f x) ∧ (f x < 0 → |f x| = -f x) := num_021 (f x)
+
+/-- FUN-017: Obe realni veji, dvojna ničla, odsotnost realnih rešitev in kompleksni primer negativne diskriminante. -/
+theorem fun_017 (a b c x : ℝ) (ha : a ≠ 0) :
+    (0 ≤ b^2-4*a*c → (a*x^2+b*x+c=0 ↔
+      x=(-b+Real.sqrt (b^2-4*a*c))/(2*a) ∨ x=(-b-Real.sqrt (b^2-4*a*c))/(2*a))) ∧
+    (b^2-4*a*c=0 → (a*x^2+b*x+c=0 ↔ x= -b/(2*a))) ∧
+    (b^2-4*a*c<0 → a*x^2+b*x+c ≠ 0) ∧
+    (b^2-4*a*c<0 → ∀ z : ℂ, ((a:ℂ)*z^2+b*z+c=0 ↔
+      z=(-b+Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a) ∨
+      z=(-b-Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a))) := ⟨fun h => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec a b c x ha h,
+    fun h => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_nic a b c x ha h,
+    fun h => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_neg a b c h x,
+    fun h z => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec_kompleksno a b c ha h z⟩
+
+/-- FUN-019: Vietovi formuli za korena iz obrazca z večkratnostjo; neposredna povezava s faktorizacijo še za pregled. -/
+theorem fun_019 {K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :
+    (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧
+    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a := by
+  have h := Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.vieta a b c d ha hd
+  exact ⟨h.1, h.2.1.trans h.2.2⟩
+
+/-- FUN-021: Injektivnost eksponentne funkcije. -/
+theorem fun_021 (a u v : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : a^u = a^v ↔ u=v := Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.injektivna a ha ha1 u v
+
+/-- FUN-022: Oba intervala osnove, obrnjena neenakost. -/
+theorem fun_022 (a u v : ℝ) : (1 < a → (a^u < a^v ↔ u<v)) ∧ (0 < a → a < 1 → (a^u < a^v ↔ v<u)) := ⟨fun h => (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.narasca a h).lt_iff_lt,
+    fun h0 h1 => (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.pada a h0 h1).lt_iff_lt⟩
+
+/-- FUN-024: Definicija logaritma. -/
+theorem fun_024 (a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a x = y ↔ a^y=x := Evklid.Lekcije.MAT_SS_2.Logaritem.definicija a x y ha ha1 hx
+
+/-- FUN-025: Logaritem produkta. -/
+theorem fun_025 (a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x*y)=Real.logb a x+Real.logb a y := (Evklid.Lekcije.MAT_SS_2.Logaritem.pravila a x y 1 ha ha1 hx hy).1
+
+/-- FUN-026: Logaritem količnika. -/
+theorem fun_026 (a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x/y)=Real.logb a x-Real.logb a y := (Evklid.Lekcije.MAT_SS_2.Logaritem.pravila a x y 1 ha ha1 hx hy).2.1
+
+/-- FUN-027: Logaritem realne potence s pozitivno osnovo. -/
+theorem fun_027 (a x n : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a (x^n)=n*Real.logb a x := (Evklid.Lekcije.MAT_SS_2.Logaritem.pravila a x x n ha ha1 hx hx).2.2.1
+
+/-- FUN-028: Menjava logaritemske osnove. -/
+theorem fun_028 (a b x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hb : 0 < b) (hb1 : b ≠ 1) (hx : 0 < x) : Real.logb a x=Real.logb b x / Real.logb b a := (Evklid.Lekcije.MAT_SS_2.Logaritem.prehod a x b hb hb1 ha ha1 hx).1
+
+/-- FUN-041: Tangens in kotangens, šolske domene. -/
+theorem fun_041 (x : ℝ) : (Real.cos x ≠ 0 → Real.tan x=Real.sin x/Real.cos x) ∧ (Real.sin x ≠ 0 → Real.cot x=Real.cos x/Real.sin x) := ⟨fun _ => Real.tan_eq_sin_div_cos x, fun _ => Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.kotangens.1 x⟩
+
+/-- FUN-047: Obe adicijski formuli tangensa; izrecno vsi šolski pogoji. -/
+theorem fun_047 (x y : ℝ) (hx : Real.cos x ≠ 0) (hy : Real.cos y ≠ 0) :
+    (Real.cos (x+y) ≠ 0 → 1-Real.tan x*Real.tan y ≠ 0 →
+      Real.tan (x+y)=(Real.tan x+Real.tan y)/(1-Real.tan x*Real.tan y)) ∧
+    (Real.cos (x-y) ≠ 0 → 1+Real.tan x*Real.tan y ≠ 0 →
+      Real.tan (x-y)=(Real.tan x-Real.tan y)/(1+Real.tan x*Real.tan y)) := ⟨fun h _ => Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_vsote x y hx hy h,
+    fun h _ => Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_razlike x y hx hy h⟩
+
+/-- FUN-049: Kvadrata polovičnega kota; izbira predznaka korena ločeno. -/
+theorem fun_049 (x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2 := (Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.polovicni x).2.2
+
+-- Priče in negativni primeri za nove domenske pogoje.
+example := fun_024 2 8 3 (by norm_num) (by norm_num) (by norm_num)
+example := fun_025 2 2 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := fun_017 1 0 1 0 (by norm_num)
+example : ¬ (0 < (0 : ℝ)) := by norm_num
+example : ¬ ((1 : ℝ) ≠ 1) := by norm_num
 
 end Evklid.Jedro.MaturaVR

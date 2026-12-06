@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 102,
+      "novi_osnutki": 116,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -2661,15 +2661,18 @@
       "trditev": "(f∘g)(x)=f(g(x))",
       "pogoji": "x∈D_g, g(x)∈D_f",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.FunkcijeInNjihoveLastnosti.sestavljena"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α β γ : Type} (f : β → γ) (g : α → β) (x : α) : (f ∘ g) x = f (g x)",
+      "obseg_osnutka": "Kompozitum totalnih funkcij; omejene domene potrebujejo ustrezne podtipe.",
+      "prica": null
     },
     {
       "id": "FUN-002",
@@ -2734,8 +2737,8 @@
       "trditev": "abs(f(x))=f(x) pri f(x)≥0, sicer −f(x)",
       "pogoji": "[VR] analiza grafov",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.GrafiZAbsolutnoVrednostjoInStopnicasteFunkcije.dve_temeni",
@@ -2743,7 +2746,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f : ℝ → ℝ) (x : ℝ) : (0 ≤ f x → |f x| = f x) ∧ (f x < 0 → |f x| = -f x)",
+      "obseg_osnutka": "Absolutna vrednost grafa.",
+      "prica": null
     },
     {
       "id": "FUN-006",
@@ -2964,8 +2970,8 @@
       "trditev": "x=(−b±√D)/(2a)",
       "pogoji": "a≠0, D≥0 v ℝ; D<0 brez realnih rešitev; kompleksno ločeno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_017",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_neg",
@@ -2975,7 +2981,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c x : ℝ) (ha : a ≠ 0) :\n    (0 ≤ b^2-4*a*c → (a*x^2+b*x+c=0 ↔\n      x=(-b+Real.sqrt (b^2-4*a*c))/(2*a) ∨ x=(-b-Real.sqrt (b^2-4*a*c))/(2*a))) ∧\n    (b^2-4*a*c=0 → (a*x^2+b*x+c=0 ↔ x= -b/(2*a))) ∧\n    (b^2-4*a*c<0 → a*x^2+b*x+c ≠ 0) ∧\n    (b^2-4*a*c<0 → ∀ z : ℂ, ((a:ℂ)*z^2+b*z+c=0 ↔\n      z=(-b+Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a) ∨\n      z=(-b-Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a)))",
+      "obseg_osnutka": "Obe realni veji, dvojna ničla, odsotnost realnih rešitev in kompleksni primer negativne diskriminante.",
+      "prica": null
     },
     {
       "id": "FUN-018",
@@ -3004,15 +3013,18 @@
       "trditev": "x₁+x₂=−b/a; x₁x₂=c/a",
       "pogoji": "a≠0; korena z večkratnostjo",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_019",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.vieta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :\n    (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧\n    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a",
+      "obseg_osnutka": "Vietovi formuli za korena iz obrazca z večkratnostjo; neposredna povezava s faktorizacijo še za pregled.",
+      "prica": null
     },
     {
       "id": "FUN-020",
@@ -3042,15 +3054,18 @@
       "trditev": "a^u=a^v ↔ u=v",
       "pogoji": "a>0, a≠1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_021",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.injektivna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a u v : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : a^u = a^v ↔ u=v",
+      "obseg_osnutka": "Injektivnost eksponentne funkcije.",
+      "prica": null
     },
     {
       "id": "FUN-022",
@@ -3060,8 +3075,8 @@
       "trditev": "a^u<a^v ↔ u<v",
       "pogoji": "a>1; pri 0<a<1 obratno; [VR] neenačbe",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_022",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.narasca",
@@ -3069,7 +3084,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a u v : ℝ) : (1 < a → (a^u < a^v ↔ u<v)) ∧ (0 < a → a < 1 → (a^u < a^v ↔ v<u))",
+      "obseg_osnutka": "Oba intervala osnove, obrnjena neenakost.",
+      "prica": null
     },
     {
       "id": "FUN-023",
@@ -3098,8 +3116,8 @@
       "trditev": "log_a x=y ↔ a^y=x",
       "pogoji": "a>0,a≠1,x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_024",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Logaritem.definicija",
@@ -3108,7 +3126,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a x = y ↔ a^y=x",
+      "obseg_osnutka": "Definicija logaritma.",
+      "prica": null
     },
     {
       "id": "FUN-025",
@@ -3118,8 +3139,8 @@
       "trditev": "log_a(xy)=log_a x+log_a y",
       "pogoji": "a>0,a≠1,x,y>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_025",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Logaritem.dokaz_produkta",
@@ -3127,7 +3148,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x*y)=Real.logb a x+Real.logb a y",
+      "obseg_osnutka": "Logaritem produkta.",
+      "prica": null
     },
     {
       "id": "FUN-026",
@@ -3137,15 +3161,18 @@
       "trditev": "log_a(x/y)=log_a x−log_a y",
       "pogoji": "a>0,a≠1,x,y>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_026",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Logaritem.pravila"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x/y)=Real.logb a x-Real.logb a y",
+      "obseg_osnutka": "Logaritem količnika.",
+      "prica": null
     },
     {
       "id": "FUN-027",
@@ -3155,8 +3182,8 @@
       "trditev": "log_a(x^r)=r log_a x",
       "pogoji": "a>0,a≠1,x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_027",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Logaritem.dokaz_potence",
@@ -3164,7 +3191,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a x n : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a (x^n)=n*Real.logb a x",
+      "obseg_osnutka": "Logaritem realne potence s pozitivno osnovo.",
+      "prica": null
     },
     {
       "id": "FUN-028",
@@ -3174,8 +3204,8 @@
       "trditev": "log_a x=log_b x/log_b a",
       "pogoji": "a,b>0, a,b≠1,x>0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_028",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Logaritem.prehod",
@@ -3183,7 +3213,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hb : 0 < b) (hb1 : b ≠ 1) (hx : 0 < x) : Real.logb a x=Real.logb b x / Real.logb b a",
+      "obseg_osnutka": "Menjava logaritemske osnove.",
+      "prica": null
     },
     {
       "id": "FUN-029",
@@ -3422,8 +3455,8 @@
       "trditev": "tan x=sin x/cos x; cot x=cos x/sin x",
       "pogoji": "ustrezni imenovalec≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_041",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.kotangens",
@@ -3432,7 +3465,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) : (Real.cos x ≠ 0 → Real.tan x=Real.sin x/Real.cos x) ∧ (Real.sin x ≠ 0 → Real.cot x=Real.cos x/Real.sin x)",
+      "obseg_osnutka": "Tangens in kotangens, šolske domene.",
+      "prica": null
     },
     {
       "id": "FUN-042",
@@ -3542,8 +3578,8 @@
       "trditev": "tan(x±y)=(tan x±tan y)/(1∓tan x tan y)",
       "pogoji": "vsi tangensi definirani in imenovalec≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_047",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_razlike",
@@ -3551,7 +3587,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x y : ℝ) (hx : Real.cos x ≠ 0) (hy : Real.cos y ≠ 0) :\n    (Real.cos (x+y) ≠ 0 → 1-Real.tan x*Real.tan y ≠ 0 →\n      Real.tan (x+y)=(Real.tan x+Real.tan y)/(1-Real.tan x*Real.tan y)) ∧\n    (Real.cos (x-y) ≠ 0 → 1+Real.tan x*Real.tan y ≠ 0 →\n      Real.tan (x-y)=(Real.tan x-Real.tan y)/(1+Real.tan x*Real.tan y))",
+      "obseg_osnutka": "Obe adicijski formuli tangensa; izrecno vsi šolski pogoji.",
+      "prica": null
     },
     {
       "id": "FUN-048",
@@ -3583,15 +3622,18 @@
       "trditev": "sin²(x/2)=(1−cos x)/2; cos²(x/2)=(1+cos x)/2",
       "pogoji": "predznak pri korenjenju glede na kvadrant; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_049",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.polovicni"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2",
+      "obseg_osnutka": "Kvadrata polovičnega kota; izbira predznaka korena ločeno.",
+      "prica": null
     },
     {
       "id": "FUN-050",
