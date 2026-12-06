@@ -814,9 +814,9 @@
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "formalni_tip": "(x y : ℝ) (_hy : y ≠ 0) : |x*y|=|x|*|y| ∧ |x/y|=|x|/|y|",
-      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_022 (-3) 2 (by norm_num)",
+      "formalni_tip": "(x y : ℝ) : |x*y|=|x|*|y| ∧ (y ≠ 0 → |x/y|=|x|/|y|)",
+      "obseg_osnutka": "Popravljena domena ali pogoj; potreben Lean CI in vsebinski pregled.",
+      "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
@@ -1303,8 +1303,8 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "formalni_tip": "(a b : ℝ) : a*b=0 ↔ a=0 ∨ b=0",
-      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "formalni_tip": "(K : Type) [Field K] (a b : K) : a*b=0 ↔ a=0 ∨ b=0",
+      "obseg_osnutka": "Popravljena domena ali pogoj; potreben Lean CI in vsebinski pregled.",
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
@@ -1322,9 +1322,9 @@
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "formalni_tip": "(a b c : ℝ) (hc : c ≠ 0) : (a=b ↔ a+c=b+c) ∧ (a=b ↔ a*c=b*c)",
-      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := alg_012 2 2 3 (by norm_num)",
+      "formalni_tip": "(a b c : ℝ) : (a=b ↔ a+c=b+c) ∧ (c ≠ 0 → (a=b ↔ a*c=b*c))",
+      "obseg_osnutka": "Popravljena domena ali pogoj; potreben Lean CI in vsebinski pregled.",
+      "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
@@ -1464,9 +1464,12 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n)",
-      "obseg_osnutka": "delno: naravni eksponenti",
+      "obseg_osnutka": "Naravni eksponenti in dodatni zahtevani primer; še ni potrjeno.",
       "prica": null,
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "dodatni_izreki": [
+        "Evklid.Jedro.MaturaVR.pow_001_zpow"
+      ]
     },
     {
       "id": "POW-002",
@@ -1505,9 +1508,12 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n)",
-      "obseg_osnutka": "delno: naravni eksponenti",
+      "obseg_osnutka": "Naravni eksponenti in dodatni zahtevani primer; še ni potrjeno.",
       "prica": null,
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "dodatni_izreki": [
+        "Evklid.Jedro.MaturaVR.pow_003_rpow"
+      ]
     },
     {
       "id": "POW-004",
@@ -1523,9 +1529,9 @@
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "formalni_tip": "(a b : ℝ) (n : ℕ) (_hb : b ≠ 0) : (a*b)^n=a^n*b^n ∧ (a/b)^n=a^n/b^n",
-      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := pow_004 2 3 4 (by norm_num)",
+      "formalni_tip": "(a b : ℝ) (n : ℕ) : (a*b)^n=a^n*b^n ∧ (b ≠ 0 → (a/b)^n=a^n/b^n)",
+      "obseg_osnutka": "Popravljena domena ali pogoj; potreben Lean CI in vsebinski pregled.",
+      "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
