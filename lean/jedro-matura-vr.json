@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 86,
+      "novi_osnutki": 102,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -333,8 +333,8 @@
       "trditev": "#(A∪B)=#A+#B−#(A∩B)",
       "pogoji": "končni množici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.Mnozice.disjunktni",
@@ -342,7 +342,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} [DecidableEq α] (A B : Finset α) : (A ∪ B).card = A.card + B.card - (A ∩ B).card",
+      "obseg_osnutka": "Moč unije končnih množic.",
+      "prica": null
     },
     {
       "id": "SET-008",
@@ -352,15 +355,18 @@
       "trditev": "#(A×B)=#A·#B",
       "pogoji": "končni množici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.KartezicniProduktInPotencnaMnozica.moc_produkta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card",
+      "obseg_osnutka": "Moč kartezičnega produkta.",
+      "prica": null
     },
     {
       "id": "SET-009",
@@ -530,8 +536,8 @@
       "trditev": "gcd(a,b)·lcm(a,b)=ab",
       "pogoji": "a,b pozitivni celi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik.D_krat_v",
@@ -541,7 +547,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℕ) : Nat.gcd a b * Nat.lcm a b = a * b",
+      "obseg_osnutka": "NSD in NSV naravnih števil; šolski pozitivni primer je podmnožica domene.",
+      "prica": null
     },
     {
       "id": "NUM-009",
@@ -551,8 +560,8 @@
       "trditev": "2,3,4,5,6,8,9,10: pravila zadnjih števk oziroma vsote števk",
       "pogoji": "desetiški zapis; 6: hkrati 2 in 3",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.deljivost_2",
@@ -566,7 +575,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) : ((3 ∣ n ↔ 3 ∣ (Nat.digits 10 n).sum) ∧ (9 ∣ n ↔ 9 ∣ (Nat.digits 10 n).sum)) ∧ ((2 ∣ n ↔ 2 ∣ n % 10) ∧ (5 ∣ n ↔ 5 ∣ n % 10) ∧ (10 ∣ n ↔ n % 10 = 0) ∧ (4 ∣ n ↔ 4 ∣ n % 100) ∧ (8 ∣ n ↔ 8 ∣ n % 1000)) ∧ (6 ∣ n ↔ 2 ∣ n ∧ 3 ∣ n)",
+      "obseg_osnutka": "Vseh osem meril na naravnih številih; negativna cela števila potrebujejo most prek absolutne vrednosti.",
+      "prica": null
     },
     {
       "id": "NUM-010",
@@ -757,8 +769,8 @@
       "trditev": "0.overline(d)=d/(10^k−1)",
       "pogoji": "d je blok k števk, vključuje začetne ničle",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_019",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.RacionalnaStevila.periodicni_primeri",
@@ -766,7 +778,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(d k : ℕ) (hk : 0 < k) (_hd : d < 10^k) (x : ℝ) : (x = ((d : ℝ)+x)/(10:ℝ)^k) ↔ x = (d : ℝ)/((10:ℝ)^k-1)",
+      "obseg_osnutka": "Delno: algebrska enoličnost periodičnega zapisa; konvergenca vrste še odprta.",
+      "prica": "example := num_019 45 2 (by decide) (by decide) (5/11)"
     },
     {
       "id": "NUM-020",
@@ -956,8 +971,8 @@
       "trditev": "a+bi=c+di ↔ a=c ∧ b=d",
       "pogoji": "a,b,c,d realni",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_029",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.enakost",
@@ -965,7 +980,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d : ℝ) : (a : ℂ) + b*Complex.I = c+d*Complex.I ↔ a=c ∧ b=d",
+      "obseg_osnutka": "Enakost kompleksnih števil v koordinatah.",
+      "prica": null
     },
     {
       "id": "NUM-030",
@@ -975,8 +993,8 @@
       "trditev": "i²=−1; i⁴=1; i^(n+4)=i^n",
       "pogoji": "n∈ℕ",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_030",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.i_kvadrat",
@@ -984,7 +1002,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) : Complex.I^2 = -1 ∧ Complex.I^4 = 1 ∧ Complex.I^(n+4)=Complex.I^n",
+      "obseg_osnutka": "Imaginarna enota, periodičnost potenc.",
+      "prica": null
     },
     {
       "id": "NUM-031",
@@ -994,15 +1015,18 @@
       "trditev": "(a+bi)(c+di)=(ac−bd)+(ad+bc)i",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_031",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.mnozenje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d : ℝ) : ((a : ℂ)+b*Complex.I)*(c+d*Complex.I) = (a*c-b*d : ℝ)+(a*d+b*c : ℝ)*Complex.I",
+      "obseg_osnutka": "Kompleksni produkt.",
+      "prica": null
     },
     {
       "id": "NUM-032",
@@ -1012,8 +1036,8 @@
       "trditev": "conj(a+bi)=a−bi; conj(zw)=conj(z)conj(w)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_032",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugiranje_lastnosti",
@@ -1021,7 +1045,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) (z w : ℂ) : conj ((a:ℂ)+b*I)=a-b*I ∧ conj (z*w)=conj z*conj w",
+      "obseg_osnutka": "Konjugiranje in produkt.",
+      "prica": null
     },
     {
       "id": "NUM-033",
@@ -1031,8 +1058,8 @@
       "trditev": "abs(z)=√(a²+b²); z·conj(z)=abs(z)²",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_033",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.abs_ab",
@@ -1041,7 +1068,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) : ‖(a:ℂ)+b*I‖=Real.sqrt (a^2+b^2) ∧ ((a:ℂ)+b*I)*conj ((a:ℂ)+b*I)=(‖(a:ℂ)+b*I‖^2 : ℝ)",
+      "obseg_osnutka": "Modul in produkt s konjugiranim.",
+      "prica": null
     },
     {
       "id": "NUM-034",
@@ -1051,15 +1081,18 @@
       "trditev": "1/z=conj(z)/abs(z)²",
       "pogoji": "z≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_034",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.obratna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) (h : (a:ℂ)+b*I ≠ 0) : 1/((a:ℂ)+b*I)=(a-b*I)/(a^2+b^2)",
+      "obseg_osnutka": "Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna.",
+      "prica": "example := num_034 1 0 (by norm_num)"
     },
     {
       "id": "NUM-035",
@@ -1069,15 +1102,18 @@
       "trditev": "z/w=z·conj(w)/abs(w)²",
       "pogoji": "w≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_035",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.deljenje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b c d : ℝ) (h : (c:ℂ)+d*I ≠ 0) : ((a:ℂ)+b*I)/(c+d*I)=(a+b*I)*(c-d*I)/(c^2+d^2)",
+      "obseg_osnutka": "Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna.",
+      "prica": "example := num_035 1 0 1 0 (by norm_num)"
     },
     {
       "id": "NUM-036",
@@ -1087,8 +1123,8 @@
       "trditev": "p(z)=0 ⇒ p(conj(z))=0",
       "pogoji": "p ima realne koeficiente",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_036",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugirani_resitvi",
@@ -1096,7 +1132,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(p : ℝ[X]) (z : ℂ) (h : aeval z p = 0) : aeval (starRingEnd ℂ z) p = 0",
+      "obseg_osnutka": "Konjugirane ničle polinoma z realnimi koeficienti.",
+      "prica": "example := num_036 (0 : ℝ[X]) 0 (by simp)"
     },
     {
       "id": "ALG-001",
@@ -1253,15 +1292,18 @@
       "trditev": "a^n−b^n=(a−b)Σ(k=0..n−1) a^(n−1−k)b^k",
       "pogoji": "n≥1; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.razlika_potenc"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) (n : ℕ) (_hn : 1 ≤ n) : a^n-b^n=(a-b)*∑ i ∈ range n, a^(n-1-i)*b^i",
+      "obseg_osnutka": "Razlika potenc, n≥1.",
+      "prica": "example := alg_008 3 2 2 (by decide)"
     },
     {
       "id": "ALG-009",
@@ -1271,15 +1313,18 @@
       "trditev": "a^n+b^n=(a+b)Σ(k=0..n−1)(−1)^k a^(n−1−k)b^k",
       "pogoji": "n pozitivno liho; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.vsota_lihih"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a b : ℝ) (n : ℕ) (hn : Odd n) : a^n+b^n=(a+b)*∑ i ∈ range n, (-1)^i*a^(n-1-i)*b^i",
+      "obseg_osnutka": "Vsota potenc, n liho.",
+      "prica": "example := alg_009 2 3 3 (by decide)"
     },
     {
       "id": "ALG-010",
@@ -1571,8 +1616,8 @@
       "trditev": "a^0=1; a^(−n)=1/a^n",
       "pogoji": "a≠0 v šolski semantiki",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.dogovor",
@@ -1581,7 +1626,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a : ℝ) (n : ℕ) (ha : a ≠ 0) : a^(0 : ℤ)=1 ∧ a^(-(n : ℤ))=1/a^n",
+      "obseg_osnutka": "Ničelna in negativna potenca; neničelna osnova.",
+      "prica": "example := pow_005 2 3 (by norm_num)"
     },
     {
       "id": "POW-006",

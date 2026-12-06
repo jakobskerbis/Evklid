@@ -1,6 +1,12 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti
+public import Evklid.Lekcije.MAT_SS_3.Polinomi
+public import Evklid.Lekcije.MAT_SS_2.KompleksnaStevila
+public import Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik
+public import Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila
+public import Evklid.Lekcije.MAT_SS_1.KartezicniProduktInPotencnaMnozica
 public import Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi
 public import Evklid.Lekcije.MAT_SS_1.Mnozice
 public import Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc
@@ -504,5 +510,89 @@ theorem fun_013 (a b c d e f x y : ℝ) (hD : a*c-b*d ≠ 0) :
     exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_right hD), sub_eq_zero.mp ((mul_eq_zero.mp hf).resolve_right hD)⟩
 example := fun_013 1 0 1 0 2 3 2 3 (by norm_num)
 
+
+section
+
+open Complex ComplexConjugate Finset Polynomial
+open scoped BigOperators
+
+/-- SET-007: Moč unije končnih množic. -/
+theorem set_007 {α : Type} [DecidableEq α] (A B : Finset α) : (A ∪ B).card = A.card + B.card - (A ∩ B).card := Finset.card_union A B
+
+
+/-- SET-008: Moč kartezičnega produkta. -/
+theorem set_008 {α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card := Evklid.Lekcije.MAT_SS_1.KartezicniProduktInPotencnaMnozica.moc_produkta A B
+
+
+/-- NUM-008: NSD in NSV naravnih števil; šolski pozitivni primer je podmnožica domene. -/
+theorem num_008 (a b : ℕ) : Nat.gcd a b * Nat.lcm a b = a * b := Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik.D_krat_v a b
+
+
+/-- NUM-009: Vseh osem meril na naravnih številih; negativna cela števila potrebujejo most prek absolutne vrednosti. -/
+theorem num_009 (n : ℕ) : ((3 ∣ n ↔ 3 ∣ (Nat.digits 10 n).sum) ∧ (9 ∣ n ↔ 9 ∣ (Nat.digits 10 n).sum)) ∧ ((2 ∣ n ↔ 2 ∣ n % 10) ∧ (5 ∣ n ↔ 5 ∣ n % 10) ∧ (10 ∣ n ↔ n % 10 = 0) ∧ (4 ∣ n ↔ 4 ∣ n % 100) ∧ (8 ∣ n ↔ 8 ∣ n % 1000)) ∧ (6 ∣ n ↔ 2 ∣ n ∧ 3 ∣ n) := ⟨Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merila_vsota n, Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merila_zadnje n, (Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merilo6_36 n).1⟩
+
+
+/-- NUM-019: Delno: algebrska enoličnost periodičnega zapisa; konvergenca vrste še odprta. -/
+theorem num_019 (d k : ℕ) (hk : 0 < k) (_hd : d < 10^k) (x : ℝ) : (x = ((d : ℝ)+x)/(10:ℝ)^k) ↔ x = (d : ℝ)/((10:ℝ)^k-1) := by
+  have h : (1 : ℝ) < 10^k := one_lt_pow₀ (by norm_num) hk.ne'
+  have hp : (10:ℝ)^k ≠ 0 := by positivity
+  have hn : (10:ℝ)^k-1 ≠ 0 := by linarith
+  rw [eq_div_iff hp, eq_div_iff hn]
+  constructor <;> intro hx <;> linarith
+example := num_019 45 2 (by decide) (by decide) (5/11)
+
+/-- NUM-029: Enakost kompleksnih števil v koordinatah. -/
+theorem num_029 (a b c d : ℝ) : (a : ℂ) + b*Complex.I = c+d*Complex.I ↔ a=c ∧ b=d := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.enakost a b c d
+
+
+/-- NUM-030: Imaginarna enota, periodičnost potenc. -/
+theorem num_030 (n : ℕ) : Complex.I^2 = -1 ∧ Complex.I^4 = 1 ∧ Complex.I^(n+4)=Complex.I^n := by
+  have h₂ := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.i_kvadrat.2.2
+  have h₄ := (Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.potence_i 0 0).2.1
+  refine ⟨h₂, h₄, ?_⟩
+  rw [pow_add, h₄, mul_one]
+
+
+/-- NUM-031: Kompleksni produkt. -/
+theorem num_031 (a b c d : ℝ) : ((a : ℂ)+b*Complex.I)*(c+d*Complex.I) = (a*c-b*d : ℝ)+(a*d+b*c : ℝ)*Complex.I := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.mnozenje a b c d
+
+
+/-- NUM-032: Konjugiranje in produkt. -/
+theorem num_032 (a b : ℝ) (z w : ℂ) : conj ((a:ℂ)+b*I)=a-b*I ∧ conj (z*w)=conj z*conj w := ⟨Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugirano a b, (Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugiranje_lastnosti z w).2.1⟩
+
+
+/-- NUM-033: Modul in produkt s konjugiranim. -/
+theorem num_033 (a b : ℝ) : ‖(a:ℂ)+b*I‖=Real.sqrt (a^2+b^2) ∧ ((a:ℂ)+b*I)*conj ((a:ℂ)+b*I)=(‖(a:ℂ)+b*I‖^2 : ℝ) := by
+  refine ⟨Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.abs_ab a b, ?_⟩
+  have h := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.ustno1 a b
+  rw [h.2.1, h.2.2]
+
+
+/-- NUM-034: Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna. -/
+theorem num_034 (a b : ℝ) (h : (a:ℂ)+b*I ≠ 0) : 1/((a:ℂ)+b*I)=(a-b*I)/(a^2+b^2) := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.obratna a b h
+example := num_034 1 0 (by norm_num)
+
+/-- NUM-035: Koordinatni zapis; eksplicitna povezava s konjugiranjem in normo še potrebna. -/
+theorem num_035 (a b c d : ℝ) (h : (c:ℂ)+d*I ≠ 0) : ((a:ℂ)+b*I)/(c+d*I)=(a+b*I)*(c-d*I)/(c^2+d^2) := Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.deljenje a b c d h
+example := num_035 1 0 1 0 (by norm_num)
+
+/-- NUM-036: Konjugirane ničle polinoma z realnimi koeficienti. -/
+theorem num_036 (p : ℝ[X]) (z : ℂ) (h : aeval z p = 0) : aeval (starRingEnd ℂ z) p = 0 := Evklid.Lekcije.MAT_SS_3.Polinomi.konjugirana_nicla p z h
+example := num_036 (0 : ℝ[X]) 0 (by simp)
+
+/-- ALG-008: Razlika potenc, n≥1. -/
+theorem alg_008 (a b : ℝ) (n : ℕ) (_hn : 1 ≤ n) : a^n-b^n=(a-b)*∑ i ∈ range n, a^(n-1-i)*b^i := Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.razlika_potenc a b n
+example := alg_008 3 2 2 (by decide)
+
+/-- ALG-009: Vsota potenc, n liho. -/
+theorem alg_009 (a b : ℝ) (n : ℕ) (hn : Odd n) : a^n+b^n=(a+b)*∑ i ∈ range n, (-1)^i*a^(n-1-i)*b^i := Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.vsota_lihih a b n hn
+example := alg_009 2 3 3 (by decide)
+
+/-- POW-005: Ničelna in negativna potenca; neničelna osnova. -/
+theorem pow_005 (a : ℝ) (n : ℕ) (ha : a ≠ 0) : a^(0 : ℤ)=1 ∧ a^(-(n : ℤ))=1/a^n := by
+  exact ⟨by simp, (Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.negativni a ha n).1⟩
+example := pow_005 2 3 (by norm_num)
+
+end
 
 end Evklid.Jedro.MaturaVR
