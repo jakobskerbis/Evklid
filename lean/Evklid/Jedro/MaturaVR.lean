@@ -1,6 +1,15 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini
+public import Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe
+public import Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku
+public import Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota
+public import Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije
+public import Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama
+public import Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb
+public import Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav
+public import Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep
 public import Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge
 public import Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt
 public import Evklid.Lekcije.MAT_SS_4.ObrestniRacun
@@ -1222,6 +1231,85 @@ theorem int_007 (C x : ℝ) (hx : Real.cos x≠0) : HasDerivAt (fun t => Real.ta
 
 /-- INT-010: Integracija per partes z lokalnim odvodom primitive. -/
 theorem int_010 (u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x := (Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes u v du dv G x hu hv hG).add_const C
+
+end
+
+section
+open Polynomial Filter Topology Set
+
+/-- NUM-010: Prarazcep z večkratnostjo in enoličnostjo do permutacije. -/
+theorem num_010 (n : ℕ) (hn : 2≤n) : (Nat.primeFactorsList n).prod=n ∧ (∀ p∈Nat.primeFactorsList n, Nat.Prime p) ∧ (∀ l : List ℕ, l.prod=n → (∀ p∈l, Nat.Prime p) → l.Perm (Nat.primeFactorsList n)) := by
+  have h := Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.obstoj_razcepa n (by omega)
+  exact ⟨h.1,h.2,fun l hl hp => Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.razcep_enolicen n l hl hp⟩
+
+/-- NUM-012: Delno: dvojiška osnova; splošna osnova še odprta. -/
+theorem num_012 (L : List ℕ) (_h : ∀ d∈L, d<2) : Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.dv L=(L.reverse.mapIdx fun i a => a*2^i).sum := Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.vrednost_zapisa L
+
+/-- FUN-003: Definiciji sodosti in lihosti na celotni ℝ; omejena simetrična domena posebej. -/
+theorem fun_003 (f : ℝ → ℝ) : (Function.Even f ↔ ∀ x, f (-x)=f x) ∧ (Function.Odd f ↔ ∀ x, f (-x)= -f x) := ⟨Iff.rfl,Iff.rfl⟩
+
+/-- FUN-006: Cel del z obema mejama. -/
+theorem fun_006 (x : ℝ) (n : ℤ) : ⌊x⌋=n ↔ (n:ℝ)≤x ∧ x<(n:ℝ)+1 := Int.floor_eq_iff
+
+/-- FUN-011: Delno: enaki nakloni in pravokotnost; obrat vzporednosti posebej. -/
+theorem fun_011 (k l : ℝ) : Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k k=0 ∧ (Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k l=Real.pi/2 ↔ 1+k*l=0) := ⟨Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kot_vzporedni k, Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kot_pravokotni k l⟩
+
+/-- FUN-014: Tri elementarne operacije na enačbah; rang in splošne matrike ločeno. -/
+theorem fun_014 (P Q : Prop) (a b c d l x y z : ℝ) (hl : l≠0) : (P∧Q ↔ Q∧P) ∧ (a*x+b*y+c*z=d ↔ (l*a)*x+(l*b)*y+(l*c)*z=l*d) ∧ (∀ a2 b2 c2 d2 k : ℝ, (a*x+b*y+c*z=d ∧ a2*x+b2*y+c2*z=d2) ↔ (a*x+b*y+c*z=d ∧ (a2-k*a)*x+(b2-k*b)*y+(c2-k*c)*z=d2-k*d)) := ⟨Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.zamenjaj P Q, Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.pomnozi a b c d l x y z hl, fun a2 b2 c2 d2 k => Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.odstej_veckratnik a b c d a2 b2 c2 d2 k x y z⟩
+
+/-- FUN-016: Diskriminanta iz dopolnjevanja kvadrata. -/
+theorem fun_016 (a b c x : ℝ) : (2*a*x+b)^2-4*a*(a*x^2+b*x+c)=b^2-4*a*c := by ring
+
+/-- FUN-023: Eksponentna rast v ekvivalentnih zapisih. -/
+theorem fun_023 (N q t : ℝ) (hq : 0<q) : N*Real.exp (t*Real.log q)=N*q^t := by
+  rw [← (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.odvod_eksponentne q hq t).1]
+
+/-- FUN-029: Monotonost logaritma na pozitivni domeni v obeh primerih. -/
+theorem fun_029 (a : ℝ) : (1<a → StrictMonoOn (Real.logb a) (Set.Ioi 0)) ∧ (0<a → a<1 → StrictAntiOn (Real.logb a) (Set.Ioi 0)) := ⟨fun h => (Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_vecja a h).1, fun h0 h1 => (Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_manjsa a h0 h1).1⟩
+
+/-- FUN-037: Krajšanje ob izrecno neničelnem izvirnem imenovalcu; domena se ne razširi. -/
+theorem fun_037 (p q g : ℝ → ℝ) (x : ℝ) (hp : q x≠0) (hg : g x≠0) : (p x*g x)/(q x*g x)=p x/q x := by field_simp
+
+/-- FUN-038: Delno: vodoravni asimptoti; poli in luknje posebej. -/
+theorem fun_038 (P Q : ℝ[X]) : (P.degree<Q.degree → Tendsto (fun x => P.eval x/Q.eval x) atTop (𝓝 0) ∧ Tendsto (fun x => P.eval x/Q.eval x) atBot (𝓝 0)) ∧ (P.degree=Q.degree → Tendsto (fun x => P.eval x/Q.eval x) atTop (𝓝 (P.leadingCoeff/Q.leadingCoeff)) ∧ Tendsto (fun x => P.eval x/Q.eval x) atBot (𝓝 (P.leadingCoeff/Q.leadingCoeff))) := ⟨fun h => Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_nizja_stopnja P Q h, fun h => Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_enaki_stopnji P Q h⟩
+
+/-- FUN-039: Asimptota količnika na obeh neskončnih koncih. -/
+theorem fun_039 (P Q K R : ℝ[X]) (h : P=Q*K+R) (hd : R.degree<Q.degree) : Tendsto (fun x => P.eval x/Q.eval x-K.eval x) atTop (𝓝 0) ∧ Tendsto (fun x => P.eval x/Q.eval x-K.eval x) atBot (𝓝 0) := Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_kolicnik P Q K R h hd
+
+/-- FUN-042: Tangensova identiteta s pogojem domene. -/
+theorem fun_042 (x : ℝ) (hx : Real.cos x≠0) : 1+Real.tan x^2=1/Real.cos x^2 := by
+  rw [Real.tan_eq_sin_div_cos]
+  field_simp
+  nlinarith [Real.sin_sq_add_cos_sq x]
+
+/-- FUN-043: Delno: sodost/lihost in perioda sinusa ter kosinusa; tangens posebej. -/
+theorem fun_043 (x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x := by
+  have h := Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.periodicnost x 1
+  refine ⟨Real.sin_neg x,Real.cos_neg x,?_,?_⟩
+  · simpa using h.1
+  · simpa using h.2
+
+/-- FUN-044: Komplementarna kota. -/
+theorem fun_044 (x : ℝ) : Real.sin (Real.pi/2-x)=Real.cos x ∧ Real.cos (Real.pi/2-x)=Real.sin x := by
+  have h := Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.komplementarna.1 x
+  exact ⟨h.2.symm,h.1.symm⟩
+
+/-- FUN-055: Delno: posebni ostri koti; nič in π/2 posebej. -/
+theorem fun_055 : Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3 := by
+  have h := Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.posebne_vrednosti
+  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.1⟩
+
+/-- FUN-060: Amplituda, osnovna perioda in zaloga vrednosti v ekvivalentnem zapisu faze. -/
+theorem fun_060 (A b c d : ℝ) (hA : A≠0) (hb : b≠0) : Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.OsnovnaPerioda (fun x => A*Real.sin (b*(x-c))+d) (2*Real.pi/|b|) ∧ (∀ x, A*Real.sin (b*(x-c))+d∈Set.Icc (d-|A|) (d+|A|)) ∧ ∀ y∈Set.Icc (d-|A|) (d+|A|), ∃ x, A*Real.sin (b*(x-c))+d=y := Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.splosna_sinus A b c d hA hb
+
+/-- FUN-062: Zveznost v točki. -/
+theorem fun_062 (f : ℝ → ℝ) (a : ℝ) (hf : ContinuousAt f a) : Tendsto f (𝓝 a) (𝓝 (f a)) := hf
+
+/-- VEC-008: Linearna odvisnost dveh vektorjev, vključno z ničelnimi. -/
+theorem vec_008 {V : Type} [AddCommGroup V] [Module ℝ V] (u v : V) : ¬ LinearIndependent ℝ ![u,v] ↔ (∃ k : ℝ, v=k • u) ∨ (∃ k : ℝ, u=k • v) := Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.dva_odvisna u v
+
+/-- XY-002: Koordinatna sredina in enakost obeh polovičnih razlik. -/
+theorem xy_002 (xA yA xB yB : ℝ) : (xA+xB)/2-xA=xB-(xA+xB)/2 ∧ (yA+yB)/2-yA=yB-(yA+yB)/2 := ⟨by ring,by ring⟩
 
 end
 
