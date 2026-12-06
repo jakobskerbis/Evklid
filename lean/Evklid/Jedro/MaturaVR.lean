@@ -688,12 +688,26 @@ theorem fun_017 (a b c x : ℝ) (ha : a ≠ 0) :
     fun h => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_neg a b c h x,
     fun h z => Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec_kompleksno a b c ha h z⟩
 
-/-- FUN-019: Vietovi formuli za korena iz obrazca z večkratnostjo; neposredna povezava s faktorizacijo še za pregled. -/
+/-- FUN-019: Vietovi formuli za oba korena iz obrazca z večkratnostjo in faktorizacija kvadratnega polinoma nad poljem, če obstaja kvadratni koren diskriminante. -/
 theorem fun_019 {K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :
     (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧
-    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a := by
+    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a ∧
+    (∀ x : K, a*x^2+b*x+c=a*(x-(-b+d)/(2*a))*(x-(-b-d)/(2*a))) := by
   have h := Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.vieta a b c d ha hd
-  exact ⟨h.1, h.2.1.trans h.2.2⟩
+  have hs := h.1
+  have hp := h.2.1.trans h.2.2
+  refine ⟨hs,hp,?_⟩
+  intro x
+  have hb : a*((-b+d)/(2*a)+(-b-d)/(2*a)) = -b := by
+    rw [hs,mul_comm]
+    exact div_mul_cancel₀ _ ha
+  have hc : a*(((-b+d)/(2*a))*((-b-d)/(2*a))) = c := by
+    rw [hp,mul_comm]
+    exact div_mul_cancel₀ _ ha
+  symm
+  calc
+    _ = a*x^2-(a*((-b+d)/(2*a)+(-b-d)/(2*a)))*x+a*(((-b+d)/(2*a))*((-b-d)/(2*a))) := by ring
+    _ = _ := by rw [hb,hc]; ring
 
 /-- FUN-021: Injektivnost eksponentne funkcije. -/
 theorem fun_021 (a u v : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : a^u = a^v ↔ u=v := Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.injektivna a ha ha1 u v
@@ -1191,8 +1205,16 @@ theorem fun_061 (f g : ℝ → ℝ) (a A B : ℝ) (hf : Tendsto f (𝓝[≠] a) 
 /-- FUN-063: Dvostranska in enostranski limiti. -/
 theorem fun_063 (f : ℝ → ℝ) (a L : ℝ) : Tendsto f (𝓝[≠] a) (𝓝 L) ↔ Tendsto f (𝓝[<] a) (𝓝 L) ∧ Tendsto f (𝓝[>] a) (𝓝 L) := Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.leva_desna f a L
 
-/-- FUN-064: Delno: sinusna limita; eksponentna in logaritemska posebej. -/
-theorem fun_064 : Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) := Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.limita_sinc
+/-- FUN-064: Tri standardne limite pri ničli: sinus, naravna eksponentna funkcija in logaritem 1+x; dokaz zadnjih dveh prek odvoda. -/
+theorem fun_064 : Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => (Real.exp x-1)/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => Real.log (1+x)/x) (𝓝[≠] 0) (𝓝 1) := by
+  have slope (f : ℝ → ℝ) (x v : ℝ) (h : HasDerivAt f v x) :
+      Tendsto (fun t : ℝ => (f (x+t)-f x)/t) (𝓝[≠] 0) (𝓝 v) := by
+    simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using (hasDerivAt_iff_tendsto_slope_zero (f := f) (f' := v) (x := x)).mp h
+  have he : HasDerivAt Real.exp 1 0 := by simpa using Real.hasDerivAt_exp 0
+  have hl : HasDerivAt Real.log 1 1 := by simpa using Real.hasDerivAt_log (by norm_num : (1:ℝ) ≠ 0)
+  refine ⟨Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.limita_sinc,?_,?_⟩
+  · simpa only [zero_add,Real.exp_zero] using slope Real.exp 0 1 he
+  · simpa only [Real.log_one,sub_zero] using slope Real.log 1 1 hl
 
 /-- FUN-065: Vmesna vrednost in ekstremi na zaprtem intervalu. -/
 theorem fun_065 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∀ y∈Set.uIcc (f a) (f b), ∃ x∈Set.Icc a b, f x=y) ∧ (∃ m M : ℝ, (∃ x∈Set.Icc a b, f x=m) ∧ (∃ x∈Set.Icc a b, f x=M) ∧ f '' Set.Icc a b=Set.Icc m M) := ⟨fun y hy => Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.vmesne_vrednosti f a b hab hf y hy, Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.najmanjsa_najvecja f a b hab hf⟩
@@ -1225,8 +1247,11 @@ theorem seq_008 (a : ℕ → ℝ) : ((∀ n, 0≤a (n+1)-a n) ↔ Monotone a) �
 /-- SEQ-010: Enostavno in obrestnoobrestno računanje. -/
 theorem seq_010 (G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : ℕ) : G n=G 0*(1+i)^n ∧ G 0+(n:ℝ)*(G 0*i)=G 0*(1+(n:ℝ)*i) := ⟨Evklid.Lekcije.MAT_SS_4.ObrestniRacun.obrestno_stanje G (1+i) h n, by ring⟩
 
-/-- SEQ-011: Delno: konformna mera; relativna mera in primerjava posebej. -/
-theorem seq_011 (G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n := Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let G r m n hr.le hm
+/-- SEQ-011: Konformna obrestna mera in relativna mera, ki v m enakih periodah sešteje letno mero; primerjava sestavljenih obresti še odprta. -/
+theorem seq_011 (G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n ∧ ((r-1)/(m:ℝ))*(m:ℝ)=r-1 := by
+  refine ⟨Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let G r m n hr.le hm,?_⟩
+  have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast hm
+  exact div_mul_cancel₀ _ hm'
 
 /-- SEQ-012: Anuiteta pri pozitivni obrestni meri in primer brez obresti za n≥1; ekvivalentni algebrski zapis. -/
 theorem seq_012 (G r a : ℝ) (n : ℕ) (hn : n≠0) : (1<r → (G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)))) ∧ (G=(n:ℝ)*a ↔ a=G/n) := by
@@ -1309,8 +1334,16 @@ theorem der_021 {f g h : ℝ → ℝ} {a : ℝ} (h1 : ∀ x, HasDerivAt f (g x) 
 /-- DER-022: Delno: potrebni pogoj pri strogi spremembi predznaka in obstoju drugega odvoda. -/
 theorem der_022 {f : ℝ → ℝ} {a δ : ℝ} (hδ : 0<δ) (hd : ∀ x∈Set.Ioo (a-δ) (a+δ), DifferentiableAt ℝ (deriv f) x) (hs : ((∀ x∈Set.Ioo (a-δ) a, deriv (deriv f) x<0) ∧ ∀ x∈Set.Ioo a (a+δ), 0<deriv (deriv f) x) ∨ ((∀ x∈Set.Ioo (a-δ) a, 0<deriv (deriv f) x) ∧ ∀ x∈Set.Ioo a (a+δ), deriv (deriv f) x<0)) : deriv (deriv f) a=0 := Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.prevoj_potrebni_pogoj hδ hd hs
 
-/-- DER-024: Delno: globalni maksimum; minimum ločeno. -/
-theorem der_024 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : ∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0))) := Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu f a b hab hf
+/-- DER-024: Obstoj globalnega maksimuma in minimuma zvezne funkcije na nepraznem zaprtem intervalu; vsak ekstrem je na robu ali v notranjosti, kjer odvedljivost implicira ničelni odvod. -/
+theorem der_024 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))) ∧ (∃ c∈Set.Icc a b, IsMinOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))) := by
+  refine ⟨Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu f a b hab hf,?_⟩
+  obtain ⟨c,hc,hm⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hab) hf
+  refine ⟨c,hc,hm,?_⟩
+  rcases eq_or_lt_of_le hc.1 with h1 | h1
+  · exact Or.inl h1.symm
+  rcases eq_or_lt_of_le hc.2 with h2 | h2
+  · exact Or.inr (Or.inl h2)
+  exact Or.inr (Or.inr ⟨⟨h1,h2⟩,fun hd => der_018 f a b c _ ⟨h1,h2⟩ hd.hasDerivAt (Or.inr hm)⟩)
 
 /-- INT-005: Primitiva naravne eksponentne funkcije in splošne pozitivne osnove, različne od ena; lokalna odvodna oblika. -/
 theorem int_005 (C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t : ℝ => a^t/Real.log a+C) (a^x) x) := by

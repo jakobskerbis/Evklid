@@ -3202,8 +3202,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "{K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :\n    (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧\n    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a",
-      "obseg_osnutka": "Vietovi formuli za korena iz obrazca z večkratnostjo; neposredna povezava s faktorizacijo še za pregled.",
+      "formalni_tip": "{K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :\n    (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧\n    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a ∧\n    (∀ x : K, a*x^2+b*x+c=a*(x-(-b+d)/(2*a))*(x-(-b-d)/(2*a)))",
+      "obseg_osnutka": "Vietovi formuli za oba korena iz obrazca z večkratnostjo in faktorizacija kvadratnega polinoma nad poljem, če obstaja kvadratni koren diskriminante.",
       "prica": null
     },
     {
@@ -4181,8 +4181,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": ": Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1)",
-      "obseg_osnutka": "Delno: sinusna limita; eksponentna in logaritemska posebej.",
+      "formalni_tip": ": Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => (Real.exp x-1)/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => Real.log (1+x)/x) (𝓝[≠] 0) (𝓝 1)",
+      "obseg_osnutka": "Tri standardne limite pri ničli: sinus, naravna eksponentna funkcija in logaritem 1+x; dokaz zadnjih dveh prek odvoda.",
       "prica": null
     },
     {
@@ -4702,8 +4702,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n",
-      "obseg_osnutka": "Delno: konformna mera; relativna mera in primerjava posebej.",
+      "formalni_tip": "(G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n ∧ ((r-1)/(m:ℝ))*(m:ℝ)=r-1",
+      "obseg_osnutka": "Konformna obrestna mera in relativna mera, ki v m enakih periodah sešteje letno mero; primerjava sestavljenih obresti še odprta.",
       "prica": null
     },
     {
@@ -5269,8 +5269,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : ∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))",
-      "obseg_osnutka": "Delno: globalni maksimum; minimum ločeno.",
+      "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))) ∧ (∃ c∈Set.Icc a b, IsMinOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0))))",
+      "obseg_osnutka": "Obstoj globalnega maksimuma in minimuma zvezne funkcije na nepraznem zaprtem intervalu; vsak ekstrem je na robu ali v notranjosti, kjer odvedljivost implicira ničelni odvod.",
       "prica": null
     },
     {
