@@ -1285,10 +1285,9 @@ theorem fun_042 (x : ℝ) (hx : Real.cos x≠0) : 1+Real.tan x^2=1/Real.cos x^2 
 
 /-- FUN-043: Delno: sodost/lihost in perioda sinusa ter kosinusa; tangens posebej. -/
 theorem fun_043 (x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x := by
-  have h := Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.periodicnost x 1
   refine ⟨Real.sin_neg x,Real.cos_neg x,?_,?_⟩
-  · simpa using h.1
-  · simpa using h.2
+  · simp
+  · simp
 
 /-- FUN-044: Komplementarna kota. -/
 theorem fun_044 (x : ℝ) : Real.sin (Real.pi/2-x)=Real.cos x ∧ Real.cos (Real.pi/2-x)=Real.sin x := by
@@ -1413,7 +1412,7 @@ theorem sol_003 (a b c S r R : ℝ) (hS : 0<S) (hs : 0<(a+b+c)/2) (hr : S=r*((a+
 
 /-- SOL-007: Pretvorba deleža polnega kota v radiane za lok in izsek; geometrijska identifikacija dolžine in ploščine ločeno. -/
 theorem sol_007 (r θ : ℝ) : θ/(2*Real.pi)*(2*Real.pi*r)=r*θ ∧ θ/(2*Real.pi)*(Real.pi*r^2)=r^2*θ/2 := by
-  constructor <;> field_simp [Real.pi_ne_zero] <;> ring
+  constructor <;> field_simp [Real.pi_ne_zero]
 
 /-- FUN-010: Delno: absolutna vrednost tangensa razlike naklonov; povezava z manjšim kotom premic posebej. -/
 theorem fun_010 (α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) (_h : 1+k*l≠0) : |Real.tan (β-α)|=|(l-k)/(1+k*l)| := congrArg abs (Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.presecni_kot α β k l hα hβ hk hl).1
@@ -1421,8 +1420,14 @@ theorem fun_010 (α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0
 /-- INT-012: Primitiva 1/(x²+a²), a>0, s konstanto integracije. -/
 theorem int_012 (a x C : ℝ) (ha : 0<a) : HasDerivAt (fun t => (1/a)*Real.arctan (t/a)+C) (1/(x^2+a^2)) x := by
   have h := ((Real.hasDerivAt_arctan (x/a)).comp x ((hasDerivAt_id x).div_const a)).const_mul (1/a) |>.add_const C
-  convert h using 1
-  field_simp [ha.ne'] <;> ring
+  have h' : HasDerivAt (fun t => (1/a)*Real.arctan (t/a)+C) ((1/a)*(1/(1+(x/a)^2)*(1/a))) x := by
+    simpa only [Function.comp_apply, id_eq] using h
+  have he : (1/a)*(1/(1+(x/a)^2)*(1/a)) = 1/(x^2+a^2) := by
+    have h₁ : 1 + (x/a)^2 ≠ 0 := by positivity
+    have h₂ : x^2+a^2 ≠ 0 := by positivity
+    field_simp [ha.ne', h₁, h₂] <;> ring
+  rw [he] at h'
+  exact h'
 
 /-- INT-018: Substitucija v določenem integralu z zveznim odvodom in zveznostjo na sliki intervala. -/
 theorem int_018 (f g dg : ℝ → ℝ) (a b : ℝ) (hg : ∀ x∈Set.uIcc a b, HasDerivAt g (dg x) x) (hdg : ContinuousOn dg (Set.uIcc a b)) (hf : ContinuousOn f (g '' Set.uIcc a b)) : (∫ x in a..b, f (g x)*dg x)=∫ u in g a..g b, f u := intervalIntegral.integral_comp_mul_deriv' hg hdg hf
@@ -1436,8 +1441,8 @@ theorem sta_004 (m : ℕ) (x : ℕ → ℝ) (hx : Monotone x) : x m≤(x m+x (m+
 theorem sta_005 {α : Type} (s : Finset α) (h : s.Nonempty) (freq : α → ℕ) : ∃ x∈s, ∀ y∈s, freq y≤freq x := Finset.exists_max_image s freq h
 
 /-- STA-006: Variacijski razmik nepraznega nabora, nenegativen in zgornja meja vseh razlik. -/
-theorem sta_006 (s : Finset ℝ) (h : s.Nonempty) : 0≤s.max' h-s.min' h ∧ ∀ x∈s, ∀ y∈s, x-y≤s.max' h-s.min' h := by
-  refine ⟨sub_nonneg.mpr (Finset.min'_le_max' h), ?_⟩
+theorem sta_006 (s : Finset ℝ) (h : s.Nonempty) : 0 ≤ Finset.max' s h - Finset.min' s h ∧ ∀ x∈s, ∀ y∈s, x-y ≤ Finset.max' s h - Finset.min' s h := by
+  refine ⟨sub_nonneg.mpr (Finset.min'_le_max' s h), ?_⟩
   intro x hx y hy
   have h1 := s.le_max' x hx
   have h2 := s.min'_le y hy
