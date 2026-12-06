@@ -826,7 +826,14 @@ theorem com_011 {R : Type} [CommRing R] (a b : R) (n : ℕ) : (a+b)^n=∑ k ∈ 
 theorem pro_001 {α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω Ω=1 ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω ∅=0 ∧ 0≤Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A≤1 := Evklid.Lekcije.MAT_SS_4.Verjetnost.gotov_nemogoc Ω A hΩ hA
 
 /-- PRO-002: Definicija končne enakomerne verjetnosti. -/
-theorem pro_002 {α : Type} (Ω A : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card := rfl
+theorem pro_002 {α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card := by
+  classical
+  have hOne := (Evklid.Lekcije.MAT_SS_4.Verjetnost.gotov_nemogoc Ω A hΩ hA).1
+  have hPos : 0 < Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω Ω := by rw [hOne]; norm_num
+  have hProd := Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta Ω A Ω hPos
+  have hCount := Evklid.Lekcije.MAT_SS_4.Verjetnost.pogojna_stetje Ω A Ω hΩ
+  rw [hOne, one_mul, hCount, Finset.inter_eq_left.mpr hA] at hProd
+  exact hProd
 
 /-- PRO-003: Nasprotni dogodek v splošnem merljivem prostoru. -/
 theorem pro_003 {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A : Set Ω) (hA : MeasurableSet A) : μ Aᶜ=1-μ A := Evklid.Lekcije.MAT_SS_4.Verjetnost.nasprotni_mera μ A hA
@@ -835,7 +842,10 @@ theorem pro_003 {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
 theorem pro_004 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∪B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A+Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B-Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B) := Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_vsote Ω A B
 
 /-- PRO-005: Pogojna verjetnost v končnem modelu; pozitivni imenovalec. -/
-theorem pro_005 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (_hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B := rfl
+theorem pro_005 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B := by
+  apply (eq_div_iff (ne_of_gt hp)).2
+  rw [mul_comm]
+  exact (Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta Ω A B hp).symm
 
 /-- PRO-006: Produktno pravilo v končnem modelu. -/
 theorem pro_006 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B*Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B := Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta Ω A B hp

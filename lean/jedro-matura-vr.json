@@ -5546,7 +5546,7 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "{α : Type} (Ω A : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card",
+      "formalni_tip": "{α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card",
       "obseg_osnutka": "Definicija končne enakomerne verjetnosti.",
       "prica": null
     },
@@ -5609,7 +5609,7 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (_hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B",
+      "formalni_tip": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B",
       "obseg_osnutka": "Pogojna verjetnost v končnem modelu; pozitivni imenovalec.",
       "prica": null
     },
