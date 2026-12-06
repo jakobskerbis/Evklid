@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 159,
+      "novi_osnutki": 183,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -1804,15 +1804,18 @@
       "trditev": "α+β+γ=180°",
       "pogoji": "nedegeneriran evklidski trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.vsota_kotov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (h : B ≠ A) : ∠ A B C + ∠ B C A + ∠ C A B = Real.pi",
+      "obseg_osnutka": "Vsota notranjih kotov v radianih; nedegeneriranost je močnejša od B ≠ A.",
+      "prica": null
     },
     {
       "id": "GEO-002",
@@ -1860,8 +1863,8 @@
       "trditev": "a+b>c; a+c>b; b+c>a",
       "pogoji": "pozitivne stranice, nedegeneriran trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.obstoj_trikotnika",
@@ -1870,7 +1873,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] {A B C : P} (h : ¬ Collinear ℝ ({A,B,C} : Set P)) : dist B C < dist C A + dist A B ∧ dist C A < dist B C + dist A B ∧ dist A B < dist B C + dist C A",
+      "obseg_osnutka": "Stroge trikotniške neenakosti.",
+      "prica": null
     },
     {
       "id": "GEO-005",
@@ -1923,8 +1929,8 @@
       "trditev": "c²=a²+b² ↔ kot nasproti c je 90°",
       "pogoji": "nedegeneriran trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.Trikotnik.pitagora",
@@ -1932,7 +1938,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (_h : ¬ Collinear ℝ ({A,B,C} : Set P)) : dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2 ↔ ∠ A C B = Real.pi / 2",
+      "obseg_osnutka": "Pitagorov izrek in obrat; nedegeneriran trikotnik.",
+      "prica": null
     },
     {
       "id": "GEO-008",
@@ -1942,15 +1951,18 @@
       "trditev": "a²=cp; b²=cq; h²=pq; p+q=c",
       "pogoji": "pravokotni trikotnik, projekciji p,q na hipotenuzo c",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Podobnost.evklid_visinski"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] {A B C D : P} (hD : Sbtw ℝ A D B) (hCD : ∠ A D C = Real.pi/2) (hC : ∠ A C B = Real.pi/2) : dist B C^2=dist A B*dist D B ∧ dist A C^2=dist A B*dist A D ∧ dist C D^2=dist D B*dist A D ∧ dist A B=dist D B+dist A D",
+      "obseg_osnutka": "Evklidova izreka in višinski izrek, projekciji na hipotenuzo.",
+      "prica": null
     },
     {
       "id": "GEO-009",
@@ -1960,8 +1972,8 @@
       "trditev": "a/sin α=b/sin β=c/sin γ=2R",
       "pogoji": "nedegeneriran trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.sinusni_izrek",
@@ -1969,7 +1981,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) {i j k : Fin 3} (hij : i≠j) (hik : i≠k) (hjk : j≠k) : dist (t.points i) (t.points k)/Real.sin (∠ (t.points i) (t.points j) (t.points k))=2*t.circumradius",
+      "obseg_osnutka": "Sinusni izrek z očrtanim polmerom, poljubna permutacija vrhov.",
+      "prica": null
     },
     {
       "id": "GEO-010",
@@ -1979,15 +1994,18 @@
       "trditev": "c²=a²+b²−2ab cos γ",
       "pogoji": "γ med a in b",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.kosinusni_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) : dist A B^2=dist B C^2+dist C A^2-2*dist B C*dist C A*Real.cos (∠ A C B)",
+      "obseg_osnutka": "Kosinusni izrek.",
+      "prica": null
     },
     {
       "id": "GEO-011",
@@ -2016,8 +2034,8 @@
       "trditev": "kot nad premerom je 90°",
       "pogoji": "točka na krožnici ni krajišče premera",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.StirikotnikiInKrog.tales",
@@ -2025,7 +2043,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (_hAB : A≠B) (_hCA : C≠A) (_hCB : C≠B) (h : dist C (midpoint ℝ A B)=dist A B/2) : ∠ A C B=Real.pi/2",
+      "obseg_osnutka": "Talesov izrek.",
+      "prica": null
     },
     {
       "id": "GEO-013",
@@ -2035,15 +2056,18 @@
       "trditev": "G=(A+B+C)/3; razmerje na težiščnici 2:1",
       "pogoji": "afini zapis; nedegeneriran trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.geo_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.tezisce"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (A B C : V) : (1/3:ℝ) • (A+B+C)-C=(2/3:ℝ) • (midpoint ℝ A B-C) ∧ (1/3:ℝ) • (A+B+C)-A=(2/3:ℝ) • (midpoint ℝ B C-A) ∧ (1/3:ℝ) • (A+B+C)-B=(2/3:ℝ) • (midpoint ℝ C A-B)",
+      "obseg_osnutka": "Težišče v vektorskem zapisu in vse tri težiščnice.",
+      "prica": null
     },
     {
       "id": "GEO-014",
@@ -2267,15 +2291,18 @@
       "trditev": "V=πr²h; P=2πr(r+h)",
       "pogoji": "pokončni krožni valj",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.povrsina_valja"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(r h : ℝ) (_hr : 0<r) (_hh : 0<h) : (∫ _ in (0:ℝ)..h, Real.pi*r^2)=Real.pi*r^2*h ∧ 2*Real.pi*r^2+2*Real.pi*r*h=2*Real.pi*r*(r+h)",
+      "obseg_osnutka": "Valj: integral konstantnega prereza in algebra površine; geometrijski model prereza ločeno.",
+      "prica": null
     },
     {
       "id": "SOL-010",
@@ -2323,8 +2350,8 @@
       "trditev": "V=4πr³/3; P=4πr²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.polkrogla",
@@ -2332,7 +2359,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : EuclideanSpace ℝ (Fin 3)) (r : ℝ) (hr : 0<r) : (MeasureTheory.volume (Metric.closedBall x r)).toReal=4*Real.pi*r^3/3",
+      "obseg_osnutka": "Delno: prostornina krogle; površina še odprta.",
+      "prica": null
     },
     {
       "id": "SOL-013",
@@ -2342,15 +2372,18 @@
       "trditev": "enaki preseki na vsaki višini ⇒ enaki prostornini",
       "pogoji": "enaka višina in ustrezni prerezi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.cavalieri"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(A B : ℝ → ℝ) (h : ℝ) (hh : 0≤h) (he : ∀ x ∈ Set.Icc 0 h, A x=B x) : (∫ x in (0:ℝ)..h, A x)=∫ x in (0:ℝ)..h, B x",
+      "obseg_osnutka": "Cavalierijevo načelo na ravni integrala presekov.",
+      "prica": null
     },
     {
       "id": "SOL-014",
@@ -2360,8 +2393,8 @@
       "trditev": "V=Bh (prizma/valj); V=Bh/3 (piramida/stožec)",
       "pogoji": "h pravokotna višina, ne poševna stranica; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sol_014",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V",
@@ -2369,7 +2402,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(B h : ℝ) (hh : 0<h) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3",
+      "obseg_osnutka": "Prizma in piramida kot integrala presekov; geometrijska identifikacija presekov ločeno.",
+      "prica": null
     },
     {
       "id": "VEC-001",
@@ -2379,8 +2415,8 @@
       "trditev": "u+v=(uᵢ+vᵢ); λu=(λuᵢ)",
       "pogoji": "ista dimenzija",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.produkt2",
@@ -2390,7 +2426,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(u v : ℝ × ℝ) (k : ℝ) : (u+v).1=u.1+v.1 ∧ (u+v).2=u.2+v.2 ∧ (k • u).1=k*u.1 ∧ (k • u).2=k*u.2",
+      "obseg_osnutka": "Delno: koordinatna pravila v dveh dimenzijah.",
+      "prica": null
     },
     {
       "id": "VEC-002",
@@ -2400,15 +2439,18 @@
       "trditev": "AB=B−A",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.vektor_med_tockama"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(A B v : EuclideanSpace ℝ (Fin 3)) : A+v=B ↔ v=B-A",
+      "obseg_osnutka": "Vektor med točkama v tridimenzionalnem prostoru.",
+      "prica": null
     },
     {
       "id": "VEC-003",
@@ -2438,15 +2480,18 @@
       "trditev": "norm(u)=√(u·u)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.dolzina2"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u : V) : ‖u‖=Real.sqrt (inner ℝ u u)",
+      "obseg_osnutka": "Norma in skalarni produkt.",
+      "prica": null
     },
     {
       "id": "VEC-005",
@@ -2456,8 +2501,8 @@
       "trditev": "cos θ=(u·v)/(norm(u)norm(v))",
       "pogoji": "oba neničelna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija",
@@ -2465,7 +2510,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : Real.cos (InnerProductGeometry.angle u v)=inner ℝ u v/(‖u‖*‖v‖)",
+      "obseg_osnutka": "Kosinus kota med neničelnima vektorjema.",
+      "prica": null
     },
     {
       "id": "VEC-006",
@@ -2496,8 +2544,8 @@
       "trditev": "proj_v(u)=(u·v)/(v·v)·v",
       "pogoji": "v≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.projekcija",
@@ -2505,7 +2553,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (hv : v≠0) : inner ℝ v (u-(inner ℝ v u/‖v‖^2) • v)=0 ∧ inner ℝ v v=‖v‖^2",
+      "obseg_osnutka": "Ortogonalnost ostanka projekcije; imenovalec je kvadrat norme.",
+      "prica": null
     },
     {
       "id": "VEC-008",
@@ -2553,15 +2604,18 @@
       "trditev": "T=(1−t)A+tB",
       "pogoji": "0≤t≤1 za notranjo delitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.vec_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.delilno_razmerje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (A B D : V) (m n : ℝ) (h : m+n≠0) : (n • (D-A)=m • (B-D) ↔ D=A+(m/(m+n)) • (B-A)) ∧ A+(m/(m+n)) • (B-A)=(m+n)⁻¹ • (n • A+m • B)",
+      "obseg_osnutka": "Delilno razmerje, afini zapis; notranja delitev zahteva pozitivni uteži.",
+      "prica": null
     },
     {
       "id": "VEC-011",
@@ -3972,15 +4026,18 @@
       "trditev": "(x−h)²+(y−k)²=r²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.Kroznica.srediscna_oblika"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x y h k r : ℝ) (hr : 0<r) : Real.sqrt ((x-h)^2+(y-k)^2)=r ↔ (x-h)^2+(y-k)^2=r^2",
+      "obseg_osnutka": "Središčna enačba krožnice.",
+      "prica": null
     },
     {
       "id": "CON-002",
@@ -3990,15 +4047,18 @@
       "trditev": "(x−h)²/a²+(y−k)²/b²=1",
       "pogoji": "a≥b>0; glavna os vodoravna, za navpično zamenjaj osi",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_elipse"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x y : ℝ) (_ha : 0<a) (_hb : 0<b) : (x-h)^2/a^2+(y-k)^2/b^2=1 ↔ ∃ u v : ℝ, u^2/a^2+v^2/b^2=1 ∧ x=u+h ∧ y=v+k",
+      "obseg_osnutka": "Premik elipse; zamenjava osi še ločeno.",
+      "prica": null
     },
     {
       "id": "CON-003",
@@ -4008,8 +4068,8 @@
       "trditev": "c²=a²−b²; F=(h±c,k); d(P,F₁)+d(P,F₂)=2a",
       "pogoji": "a≥b>0, P na elipsi",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisci_elipse",
@@ -4017,7 +4077,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x y : ℝ) (ha : 0<a) (hb : 0<b) (hab : b≤a) : (x-h)^2/a^2+(y-k)^2/b^2=1 ↔ Real.sqrt ((x-(h-Real.sqrt (a^2-b^2)))^2+(y-k)^2)+Real.sqrt ((x-(h+Real.sqrt (a^2-b^2)))^2+(y-k)^2)=2*a",
+      "obseg_osnutka": "Goriščna lastnost elipse.",
+      "prica": null
     },
     {
       "id": "CON-004",
@@ -4027,15 +4090,18 @@
       "trditev": "(x−h)²/a²−(y−k)²/b²=1",
       "pogoji": "a,b>0, vodoravna; premaknjena [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_hiperbole"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x y : ℝ) (_ha : 0<a) (_hb : 0<b) : (x-h)^2/a^2-(y-k)^2/b^2=1 ↔ ∃ u v : ℝ, u^2/a^2-v^2/b^2=1 ∧ x=u+h ∧ y=v+k",
+      "obseg_osnutka": "Premaknjena hiperbola.",
+      "prica": null
     },
     {
       "id": "CON-005",
@@ -4045,8 +4111,8 @@
       "trditev": "c²=a²+b²; F=(h±c,k); y−k=±b/a(x−h)",
       "pogoji": "a,b>0; abs(d(P,F₁)−d(P,F₂))=2a",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptoti",
@@ -4055,7 +4121,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k a b x y : ℝ) (ha : 0<a) (hb : 0<b) : (x-h)^2/a^2-(y-k)^2/b^2=1 ↔ |Real.sqrt ((x-(h-Real.sqrt (a^2+b^2)))^2+(y-k)^2)-Real.sqrt ((x-(h+Real.sqrt (a^2+b^2)))^2+(y-k)^2)|=2*a",
+      "obseg_osnutka": "Delno: goriščna lastnost; asimptoti še ločeno.",
+      "prica": null
     },
     {
       "id": "CON-006",
@@ -4065,8 +4134,8 @@
       "trditev": "(y−k)²=4p(x−h); F=(h+p,k), vodnica x=h−p",
       "pogoji": "p≠0; navpična z zamenjavo osi; premaknjena [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.con_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisce_vodnica_parabole",
@@ -4074,7 +4143,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(h k p x y : ℝ) (_hp : p≠0) (he : (y-k)^2=4*p*(x-h)) : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|",
+      "obseg_osnutka": "Gorišče in vodnica, pretvorba parametra iz 2p v 4p; obrat še odprt.",
+      "prica": null
     },
     {
       "id": "CON-007",
