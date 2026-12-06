@@ -655,8 +655,19 @@ theorem fun_019 {K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 
 theorem fun_021 (a u v : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : a^u = a^v ↔ u=v := Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.injektivna a ha ha1 u v
 
 /-- FUN-022: Oba intervala osnove, obrnjena neenakost. -/
-theorem fun_022 (a u v : ℝ) : (1 < a → (a^u < a^v ↔ u<v)) ∧ (0 < a → a < 1 → (a^u < a^v ↔ v<u)) := ⟨fun h => (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.narasca a h).lt_iff_lt,
-    fun h0 h1 => (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.pada a h0 h1).lt_iff_lt⟩
+theorem fun_022 (a u v : ℝ) : (1 < a → (a^u < a^v ↔ u<v)) ∧ (0 < a → a < 1 → (a^u < a^v ↔ v<u)) := by
+  refine ⟨fun h => (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.narasca a h).lt_iff_lt, ?_⟩
+  intro h0 h1
+  have ha := Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.pada a h0 h1
+  constructor
+  · intro h
+    rcases lt_trichotomy u v with huv | he | hvu
+    · exact (lt_asymm h (ha huv)).elim
+    · subst v
+      exact (lt_irrefl _ h).elim
+    · exact hvu
+  · intro h
+    exact ha h
 
 /-- FUN-024: Definicija logaritma. -/
 theorem fun_024 (a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a x = y ↔ a^y=x := Evklid.Lekcije.MAT_SS_2.Logaritem.definicija a x y ha ha1 hx
