@@ -1613,8 +1613,8 @@ theorem dopolnitev_num_012_mestna_osnova (b n : ℕ) (d : ℕ → ℕ) : (∑ i 
 /-- NUM-019: Konvergenca zapisa z geometrijskim ostankom, splošni količnik z absolutno vrednostjo pod ena. -/
 theorem dopolnitev_num_019_limita_ostanka (x q : ℝ) (hq : |q|<1) : Tendsto (fun n : ℕ => x*(1-q^n)) atTop (𝓝 x) := by
   have h := seq_006 q hq
-  have h' := (tendsto_const_nhds.sub h).const_mul x
-  simpa using h'
+  have hc : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  simpa using (hc.sub h).const_mul x
 
 /-- NUM-034: Inverz poljubnega neničelnega kompleksnega števila prek konjugirane vrednosti in normSq. -/
 theorem dopolnitev_num_034_konjugiran_inverz (z : ℂ) (hz : z≠0) : 1/z=conj z/(Complex.normSq z : ℂ) := by
@@ -1645,7 +1645,7 @@ theorem dopolnitev_pow_010_racionalni_stevec (a : ℝ) (m n : ℕ) (ha : 0<a) (h
   rw [he, Real.rpow_mul ha.le, Real.rpow_natCast]
 
 /-- GEO-006: Splošna dolžinska komponenta podobnosti v realnem normiranem prostoru. -/
-theorem dopolnitev_geo_006_razteg_razdalje {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)=|k|*dist x y := by
+theorem dopolnitev_geo_006_razteg_razdalje {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)= |k| * dist x y := by
   rw [dist_eq_norm,dist_eq_norm,← smul_sub,norm_smul,Real.norm_eq_abs]
 
 /-- GEO-016: Pravokotnost ostanka projekcije na dani neničelni normalni vektor v koordinatah. -/
@@ -1679,10 +1679,10 @@ theorem dopolnitev_sol_011_tvorilka (r h : ℝ) : (dist (!₂[0,0] : EuclideanSp
   exact Real.sq_sqrt (by positivity)
 
 /-- VEC-003: Koordinatni skalarni produkt za poljubno končno dimenzijo. -/
-theorem dopolnitev_vec_003_skalarni_n (n : ℕ) (u v : EuclideanSpace ℝ (Fin n)) : inner ℝ u v=∑ i,u i*v i := by simp [EuclideanSpace.inner_eq_star_dotProduct,dotProduct]
+theorem dopolnitev_vec_003_skalarni_n (n : ℕ) (u v : EuclideanSpace ℝ (Fin n)) : inner ℝ u v=∑ i,u i*v i := by simp [EuclideanSpace.inner_eq_star_dotProduct,dotProduct,mul_comm]
 
 /-- VEC-009: Ekvivalenca linearne neodvisnosti in trivialnosti homogenega sistema koeficientov. -/
-theorem dopolnitev_vec_009_nicelni_sistem {V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : LinearIndependent ℝ v ↔ ∀ a : Fin n → ℝ, (∑ i,a i • v i)=0 → ∀ i,a i=0 := by exact?
+theorem dopolnitev_vec_009_nicelni_sistem {V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : LinearIndependent ℝ v ↔ ∀ a : Fin n → ℝ, (∑ i,a i • v i)=0 → ∀ i,a i=0 := Fintype.linearIndependent_iff
 
 /-- VEC-011: Razpolovišči obeh diagonal poljubno premaknjenega paralelograma sovpadata, tudi v degeneriranem primeru. -/
 theorem dopolnitev_vec_011_razpolovisce {V : Type} [AddCommGroup V] [Module ℝ V] (p a b : V) : (1/2:ℝ) • (p+(p+a+b))=(1/2:ℝ) • ((p+a)+(p+b)) := by
@@ -1821,6 +1821,7 @@ theorem dopolnitev_int_016_absolutna_razlika (f g : ℝ → ℝ) (a b : ℝ) (ha
   apply intervalIntegral.integral_congr
   intro x hx
   rw [Set.uIcc_of_le hab] at hx
+  change |f x-g x| = g x-f x
   rw [abs_of_nonpos (sub_nonpos.mpr (h x hx))]
   ring
 
@@ -1868,7 +1869,7 @@ theorem dopolnitev_sta_003_utezena_afina {ι : Type} [Fintype ι] (w x : ι → 
   field_simp [hw] <;> ring
 
 /-- STA-004: Veljavnost srednjega indeksa lihega in obeh srednjih indeksov sodega nepraznega vzorca (ničelno indeksiranje). -/
-theorem dopolnitev_sta_004_indeksi_mediane (m : ℕ) : m<2*m+1 ∧ (0<m → m-1<2*m ∧ m<2*m) := by omega
+theorem dopolnitev_sta_004_indeksi_mediane (m : ℕ) : m < 2*m+1 ∧ (0 < m → m-1 < 2*m ∧ m < 2*m) := by omega
 
 /-- STA-005: Obstoj modusa iz dejanskega štetja končnega nepraznega vzorca, z dovoljenimi vezavami. -/
 theorem dopolnitev_sta_005_modus_vzorca {α : Type} [DecidableEq α] {n : ℕ} (hn : n≠0) (x : Fin n → α) : ∃ v∈Finset.univ.image x, ∀ w∈Finset.univ.image x,(Finset.univ.filter (fun i => x i=w)).card≤(Finset.univ.filter (fun i => x i=v)).card := by
@@ -1890,13 +1891,14 @@ theorem dopolnitev_sta_007_racunska_varianca (n : ℕ) (x : Fin n → ℝ) (m : 
 
 /-- STA-010: Aritmetična sredina po afini transformaciji podatkov, tudi za negativni faktor. -/
 theorem dopolnitev_sta_010_afina_sredina (n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i,a*x i+b)/n=a*((∑ i,x i)/n)+b := by
-  rw [Finset.sum_add_distrib,← Finset.mul_sum]
+  have hs : (∑ i, (a*x i+b)) = (∑ i, a*x i)+(∑ _i : Fin n, b) := Finset.sum_add_distrib
+  rw [hs,← Finset.mul_sum]
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
   field_simp [hn'] <;> ring
 
 /-- STA-010: Standardni odklon po afini transformaciji glede na transformirano sredino; faktor je absolutna vrednost a. -/
-theorem dopolnitev_sta_010_afina_sd (n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)=|a|*Real.sqrt ((∑ i,(x i-m)^2)/n) := by
+theorem dopolnitev_sta_010_afina_sd (n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)= |a| * Real.sqrt ((∑ i,(x i-m)^2)/n) := by
   have h : (∑ i,(a*x i+b-(a*m+b))^2)=a^2*(∑ i,(x i-m)^2) := by
     calc
       _=∑ i,a^2*(x i-m)^2 := by apply Finset.sum_congr rfl; intro i _; ring

@@ -2018,7 +2018,7 @@
       "dopolnitve_osnutka": [
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_geo_006_razteg_razdalje",
-          "formalni_tip": "{V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)=|k|*dist x y",
+          "formalni_tip": "{V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)= |k| * dist x y",
           "obseg_osnutka": "Splošna dolžinska komponenta podobnosti v realnem normiranem prostoru.",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
@@ -6665,7 +6665,7 @@
       "dopolnitve_osnutka": [
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_004_indeksi_mediane",
-          "formalni_tip": "(m : ℕ) : m<2*m+1 ∧ (0<m → m-1<2*m ∧ m<2*m)",
+          "formalni_tip": "(m : ℕ) : m < 2*m+1 ∧ (0 < m → m-1 < 2*m ∧ m < 2*m)",
           "obseg_osnutka": "Veljavnost srednjega indeksa lihega in obeh srednjih indeksov sodega nepraznega vzorca (ničelno indeksiranje).",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
@@ -6844,7 +6844,7 @@
         },
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sd",
-          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)=|a|*Real.sqrt ((∑ i,(x i-m)^2)/n)",
+          "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)= |a| * Real.sqrt ((∑ i,(x i-m)^2)/n)",
           "obseg_osnutka": "Standardni odklon po afini transformaciji glede na transformirano sredino; faktor je absolutna vrednost a.",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
