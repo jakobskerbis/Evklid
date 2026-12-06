@@ -1,6 +1,12 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina
+public import Evklid.Lekcije.MAT_SS_4.Statistika
+public import Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov
+public import Evklid.Lekcije.MAT_SS_4.Verjetnost
+public import Evklid.Lekcije.MAT_SS_4.BinomskiIzrek
+public import Evklid.Lekcije.MAT_SS_4.Kombinatorika
 public import Evklid.Lekcije.MAT_SS_4.DoloceniIntegral
 public import Evklid.Lekcije.MAT_SS_4.Zaporedja
 public import Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta
@@ -765,6 +771,78 @@ theorem int_013 (f F : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.uIcc a
 
 /-- INT-014: Delno: aditivnost za zvezne funkcije; splošna integrabilnost še odprta. -/
 theorem int_014 (f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (Continuous f → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x) := ⟨Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.enaki_meji f a, Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej f b a, fun h => Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.aditivnost f h a c b⟩
+
+end
+
+section
+open Finset
+open scoped BigOperators
+
+/-- COM-001: Fakulteta nič in rekurzija. -/
+theorem com_001 (n : ℕ) : Nat.factorial 0=1 ∧ Nat.factorial (n+1)=(n+1)*Nat.factorial n := ⟨rfl, Nat.factorial_succ n⟩
+
+/-- COM-002: Dve neodvisni stopnji izbire; posplošitev na več stopenj še odprta. -/
+theorem com_002 {α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card=A.card*B.card := Evklid.Lekcije.MAT_SS_4.Kombinatorika.osnovni_izrek A B
+
+/-- COM-003: Dve disjunktni množici; več razredov še odprto. -/
+theorem com_003 {α : Type} [DecidableEq α] (A B : Finset α) (h : Disjoint A B) : (A ∪ B).card=A.card+B.card := Evklid.Lekcije.MAT_SS_4.Kombinatorika.pravilo_vsote A B h
+
+/-- COM-004: Permutacije različnih elementov. -/
+theorem com_004 (n : ℕ) : Fintype.card (Equiv.Perm (Fin n))=Nat.factorial n := Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije n
+
+/-- COM-005: Multinomska identiteta; deljenje in bijekcija z razvrstitvami posebej. -/
+theorem com_005 {ι : Type} (s : Finset ι) (k : ι → ℕ) : (∏ i ∈ s, Nat.factorial (k i))*Nat.multinomial s k=Nat.factorial (∑ i ∈ s, k i) := Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije_s_ponavljanjem s k
+
+/-- COM-006: Variacije brez ponavljanja. -/
+theorem com_006 (n k : ℕ) (hk : k≤n) : Fintype.card (Fin k ↪ Fin n)=Nat.factorial n/Nat.factorial (n-k) := (Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije n k hk).2
+
+/-- COM-007: Variacije s ponavljanjem; šolski pogoj n≥1. -/
+theorem com_007 (n k : ℕ) : Fintype.card (Fin k → Fin n)=n^k := Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije_s_ponavljanjem n k
+
+/-- COM-008: Kombinacije in obrazec. -/
+theorem com_008 (n k : ℕ) (hk : k≤n) : ((Finset.range n).powersetCard k).card=Nat.choose n k ∧ Nat.choose n k=Nat.factorial n/(Nat.factorial k*Nat.factorial (n-k)) := Evklid.Lekcije.MAT_SS_4.Kombinatorika.kombinacije n k hk
+
+/-- COM-009: Simetrija binomskih koeficientov. -/
+theorem com_009 (n k : ℕ) (hk : k≤n) : Nat.choose n k=Nat.choose n (n-k) := Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.simetrija n k hk
+
+/-- COM-010: Pascalovo pravilo v indeksiranju n+1,k+1. -/
+theorem com_010 (n k : ℕ) : Nat.choose (n+1) (k+1)=Nat.choose n k+Nat.choose n (k+1) := (Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.pravilo_sosedov n k).symm
+
+/-- COM-011: Binomski izrek. -/
+theorem com_011 {R : Type} [CommRing R] (a b : R) (n : ℕ) : (a+b)^n=∑ k ∈ Finset.range (n+1), (Nat.choose n k:R)*a^(n-k)*b^k := Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_izrek a b n
+
+/-- PRO-001: Končni enakomerni model; splošni verjetnostni prostor ločeno. -/
+theorem pro_001 {α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω Ω=1 ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω ∅=0 ∧ 0≤Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A≤1 := Evklid.Lekcije.MAT_SS_4.Verjetnost.gotov_nemogoc Ω A hΩ hA
+
+/-- PRO-002: Definicija končne enakomerne verjetnosti. -/
+theorem pro_002 {α : Type} (Ω A : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card := rfl
+
+/-- PRO-003: Nasprotni dogodek v splošnem merljivem prostoru. -/
+theorem pro_003 {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A : Set Ω) (hA : MeasurableSet A) : μ Aᶜ=1-μ A := Evklid.Lekcije.MAT_SS_4.Verjetnost.nasprotni_mera μ A hA
+
+/-- PRO-004: Inkluzija-ekskluzija v končnem modelu. -/
+theorem pro_004 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∪B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A+Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B-Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B) := Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_vsote Ω A B
+
+/-- PRO-005: Pogojna verjetnost v končnem modelu; pozitivni imenovalec. -/
+theorem pro_005 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (_hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B := rfl
+
+/-- PRO-006: Produktno pravilo v končnem modelu. -/
+theorem pro_006 {α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B*Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B := Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta Ω A B hp
+
+/-- PRO-007: Neodvisnost dogodkov v splošnem prostoru. -/
+theorem pro_007 {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hA : MeasurableSet A) (hB : MeasurableSet B) : ProbabilityTheory.IndepSet A B μ ↔ μ (A∩B)=μ A*μ B := Evklid.Lekcije.MAT_SS_4.Verjetnost.neodvisnost_mera μ A B hA hB
+
+/-- PRO-008: Vsota uteži potekov Bernoullijevih poskusov; povezava z naključno spremenljivko še odprta. -/
+theorem pro_008 (n k : ℕ) (p : ℝ) (_hk : k≤n) (_hp : 0≤p) (_hp1 : p≤1) : (∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard k, (∏ _i ∈ s, p)*∏ _i ∈ Finset.univ \ s, (1-p))=(Nat.choose n k:ℝ)*p^k*(1-p)^(n-k) := Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsota_potekov n k p (1-p)
+
+/-- PRO-009: Komplement nič uspehov; povezava s prostorom poskusov posebej. -/
+theorem pro_009 (n : ℕ) (p : ℝ) (_hp : 0≤p) (_hp1 : p≤1) : 1-Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n 0 p=1-(1-p)^n := Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsaj_en n p
+
+/-- STA-002: Aritmetična sredina in vsota nepraznih podatkov. -/
+theorem sta_002 {n : ℕ} (hn : n≠0) (x : Fin n → ℝ) : (∑ i, x i)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x*n := Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.vsota_je_sredina_krat_n hn x
+
+/-- STA-003: Frekvenčno utežena sredina; splošne realne uteži še odprte. -/
+theorem sta_003 {n : ℕ} (_hn : n≠0) (x : Fin n → ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x=(∑ v ∈ Finset.univ.image x, ((Finset.univ.filter (fun i => x i=v)).card:ℝ)*v)/n := Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.frekvence x
 
 end
 

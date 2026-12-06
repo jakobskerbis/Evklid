@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 137,
+      "novi_osnutki": 159,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -5282,15 +5282,18 @@
       "trditev": "0!=1; n!=n(n−1)!",
       "pogoji": "n≥1 za rekurzijo",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.fakulteta_produkt"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) : Nat.factorial 0=1 ∧ Nat.factorial (n+1)=(n+1)*Nat.factorial n",
+      "obseg_osnutka": "Fakulteta nič in rekurzija.",
+      "prica": null
     },
     {
       "id": "COM-002",
@@ -5300,15 +5303,18 @@
       "trditev": "število izbir=n₁n₂…n_k",
       "pogoji": "konstantno število nadaljevanj na vsaki stopnji",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.osnovni_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card=A.card*B.card",
+      "obseg_osnutka": "Dve neodvisni stopnji izbire; posplošitev na več stopenj še odprta.",
+      "prica": null
     },
     {
       "id": "COM-003",
@@ -5318,15 +5324,18 @@
       "trditev": "število možnosti=n₁+…+n_k",
       "pogoji": "medsebojno disjunktni razredi",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.pravilo_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} [DecidableEq α] (A B : Finset α) (h : Disjoint A B) : (A ∪ B).card=A.card+B.card",
+      "obseg_osnutka": "Dve disjunktni množici; več razredov še odprto.",
+      "prica": null
     },
     {
       "id": "COM-004",
@@ -5336,15 +5345,18 @@
       "trditev": "P_n=n!",
       "pogoji": "n različnih objektov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) : Fintype.card (Equiv.Perm (Fin n))=Nat.factorial n",
+      "obseg_osnutka": "Permutacije različnih elementov.",
+      "prica": null
     },
     {
       "id": "COM-005",
@@ -5354,15 +5366,18 @@
       "trditev": "P=n!/(n₁!…n_k!)",
       "pogoji": "Σnᵢ=n",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije_s_ponavljanjem"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{ι : Type} (s : Finset ι) (k : ι → ℕ) : (∏ i ∈ s, Nat.factorial (k i))*Nat.multinomial s k=Nat.factorial (∑ i ∈ s, k i)",
+      "obseg_osnutka": "Multinomska identiteta; deljenje in bijekcija z razvrstitvami posebej.",
+      "prica": null
     },
     {
       "id": "COM-006",
@@ -5372,15 +5387,18 @@
       "trditev": "V(n,k)=n!/(n−k)!",
       "pogoji": "0≤k≤n, brez ponavljanja",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) (hk : k≤n) : Fintype.card (Fin k ↪ Fin n)=Nat.factorial n/Nat.factorial (n-k)",
+      "obseg_osnutka": "Variacije brez ponavljanja.",
+      "prica": null
     },
     {
       "id": "COM-007",
@@ -5390,15 +5408,18 @@
       "trditev": "V′(n,k)=n^k",
       "pogoji": "n≥1,k≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije_s_ponavljanjem"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) : Fintype.card (Fin k → Fin n)=n^k",
+      "obseg_osnutka": "Variacije s ponavljanjem; šolski pogoj n≥1.",
+      "prica": null
     },
     {
       "id": "COM-008",
@@ -5408,8 +5429,8 @@
       "trditev": "C(n,k)=n!/(k!(n−k)!)",
       "pogoji": "0≤k≤n",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_simbol",
@@ -5417,7 +5438,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) (hk : k≤n) : ((Finset.range n).powersetCard k).card=Nat.choose n k ∧ Nat.choose n k=Nat.factorial n/(Nat.factorial k*Nat.factorial (n-k))",
+      "obseg_osnutka": "Kombinacije in obrazec.",
+      "prica": null
     },
     {
       "id": "COM-009",
@@ -5427,15 +5451,18 @@
       "trditev": "C(n,k)=C(n,n−k)",
       "pogoji": "0≤k≤n",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.simetrija"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) (hk : k≤n) : Nat.choose n k=Nat.choose n (n-k)",
+      "obseg_osnutka": "Simetrija binomskih koeficientov.",
+      "prica": null
     },
     {
       "id": "COM-010",
@@ -5445,15 +5472,18 @@
       "trditev": "C(n,k)=C(n−1,k−1)+C(n−1,k)",
       "pogoji": "1≤k<n",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.pravilo_sosedov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) : Nat.choose (n+1) (k+1)=Nat.choose n k+Nat.choose n (k+1)",
+      "obseg_osnutka": "Pascalovo pravilo v indeksiranju n+1,k+1.",
+      "prica": null
     },
     {
       "id": "COM-011",
@@ -5463,15 +5493,18 @@
       "trditev": "(a+b)^n=Σ(k=0..n) C(n,k)a^(n−k)b^k",
       "pogoji": "n naravno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.com_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{R : Type} [CommRing R] (a b : R) (n : ℕ) : (a+b)^n=∑ k ∈ Finset.range (n+1), (Nat.choose n k:R)*a^(n-k)*b^k",
+      "obseg_osnutka": "Binomski izrek.",
+      "prica": null
     },
     {
       "id": "PRO-001",
@@ -5481,8 +5514,8 @@
       "trditev": "0≤P(A)≤1; P(Ω)=1; P(∅)=0",
       "pogoji": "verjetnostni prostor",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_9.Verjetnost.med_0_in_1",
@@ -5490,7 +5523,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω Ω=1 ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω ∅=0 ∧ 0≤Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A≤1",
+      "obseg_osnutka": "Končni enakomerni model; splošni verjetnostni prostor ločeno.",
+      "prica": null
     },
     {
       "id": "PRO-002",
@@ -5500,8 +5536,8 @@
       "trditev": "P(A)=#A/#Ω",
       "pogoji": "končno neprazno, enako verjetni izidi",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.pogojna_stetje",
@@ -5509,7 +5545,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} (Ω A : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card",
+      "obseg_osnutka": "Definicija končne enakomerne verjetnosti.",
+      "prica": null
     },
     {
       "id": "PRO-003",
@@ -5519,15 +5558,18 @@
       "trditev": "P(Aᶜ)=1−P(A)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.nasprotni_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A : Set Ω) (hA : MeasurableSet A) : μ Aᶜ=1-μ A",
+      "obseg_osnutka": "Nasprotni dogodek v splošnem merljivem prostoru.",
+      "prica": null
     },
     {
       "id": "PRO-004",
@@ -5537,15 +5579,18 @@
       "trditev": "P(A∪B)=P(A)+P(B)−P(A∩B)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.vsota_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∪B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A+Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B-Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)",
+      "obseg_osnutka": "Inkluzija-ekskluzija v končnem modelu.",
+      "prica": null
     },
     {
       "id": "PRO-005",
@@ -5555,15 +5600,18 @@
       "trditev": "P(A given B)=P(A∩B)/P(B)",
       "pogoji": "P(B)>0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.pogojna_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (_hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B",
+      "obseg_osnutka": "Pogojna verjetnost v končnem modelu; pozitivni imenovalec.",
+      "prica": null
     },
     {
       "id": "PRO-006",
@@ -5573,15 +5621,18 @@
       "trditev": "P(A∩B)=P(B)P(A given B)",
       "pogoji": "P(B)>0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B*Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B",
+      "obseg_osnutka": "Produktno pravilo v končnem modelu.",
+      "prica": null
     },
     {
       "id": "PRO-007",
@@ -5591,15 +5642,18 @@
       "trditev": "P(A∩B)=P(A)P(B)",
       "pogoji": "definicija; ne zamenjaj z nezdružljivostjo; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.neodvisnost_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hA : MeasurableSet A) (hB : MeasurableSet B) : ProbabilityTheory.IndepSet A B μ ↔ μ (A∩B)=μ A*μ B",
+      "obseg_osnutka": "Neodvisnost dogodkov v splošnem prostoru.",
+      "prica": null
     },
     {
       "id": "PRO-008",
@@ -5609,8 +5663,8 @@
       "trditev": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
       "pogoji": "neodvisni poskusi, isti p, 0≤k≤n; robna p=0,1 posebej; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.razlaga1",
@@ -5619,7 +5673,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n k : ℕ) (p : ℝ) (_hk : k≤n) (_hp : 0≤p) (_hp1 : p≤1) : (∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard k, (∏ _i ∈ s, p)*∏ _i ∈ Finset.univ \\ s, (1-p))=(Nat.choose n k:ℝ)*p^k*(1-p)^(n-k)",
+      "obseg_osnutka": "Vsota uteži potekov Bernoullijevih poskusov; povezava z naključno spremenljivko še odprta.",
+      "prica": null
     },
     {
       "id": "PRO-009",
@@ -5629,15 +5686,18 @@
       "trditev": "P(X≥1)=1−(1−p)^n",
       "pogoji": "neodvisni enaki poskusi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pro_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsaj_en"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(n : ℕ) (p : ℝ) (_hp : 0≤p) (_hp1 : p≤1) : 1-Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n 0 p=1-(1-p)^n",
+      "obseg_osnutka": "Komplement nič uspehov; povezava s prostorom poskusov posebej.",
+      "prica": null
     },
     {
       "id": "PRO-010",
@@ -5685,8 +5745,8 @@
       "trditev": "x̄=Σx_i/n",
       "pogoji": "n>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.enaka_delitev",
@@ -5694,7 +5754,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{n : ℕ} (hn : n≠0) (x : Fin n → ℝ) : (∑ i, x i)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x*n",
+      "obseg_osnutka": "Aritmetična sredina in vsota nepraznih podatkov.",
+      "prica": null
     },
     {
       "id": "STA-003",
@@ -5704,8 +5767,8 @@
       "trditev": "x̄=Σw_i x_i/Σw_i",
       "pogoji": "w_i≥0, vsota pozitivna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.frekvence",
@@ -5713,7 +5776,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{n : ℕ} (_hn : n≠0) (x : Fin n → ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x=(∑ v ∈ Finset.univ.image x, ((Finset.univ.filter (fun i => x i=v)).card:ℝ)*v)/n",
+      "obseg_osnutka": "Frekvenčno utežena sredina; splošne realne uteži še odprte.",
+      "prica": null
     },
     {
       "id": "STA-004",
