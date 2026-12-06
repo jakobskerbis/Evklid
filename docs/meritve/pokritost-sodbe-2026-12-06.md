@@ -42,7 +42,7 @@ potrditvami; brez višjega stroška AI na učenca.
 - `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
 - `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
   obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (31 testov).
+- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (32 testov).
 
 ## Izid
 
@@ -60,7 +60,7 @@ manjše je boljše, pričakovano 0.
 | Lažne zavrnitve | – | 3/24 (2 od teh že na `main`, v `stepVerdict`) |
 
 Napake te meritve so popravljene (napačno splošno pravilo, `\sqrt3`, opisan postopek v vrstici z enačbo). Po popravkih
-in po popravkih četrtega do sedmega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji):
+in po popravkih četrtega do osmega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji):
 56/300 (18,7 %; 14,7–23,5 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
 (s-140 sinusni izrek, s-199 kot med vektorjema; prijavljeno lastniku).
 
@@ -113,6 +113,27 @@ sam označil za napačna, sta pravilna), 0 lažnih zavrnitev na pravilnih (prič
 2.320/2.400); slepi nabor 57 → 56/300 (s-066 »Uganil sem x = 2, ker 4 − 10 + 6 = 0« nima več sodbe: račun v utemeljitvi ni
 prebran; »Katere so?« šteje kot splošno vprašanje).
 
+### Osmi neodvisni pregled (Opus): 521 novih primerov
+
+Na `ef177be4` je pregledovalec našel ~98 lažnih potrditev v desetih skupinah in 3 lažne zavrnitve. Glavni vzrok:
+besedilo naloge je bilo brano odprto (iskali smo znane dodatke), zato so ušli novi: pogoj ali interval pri ničlah
+(»na [0, 3]«, », x ≥ 0«), »v ℕ:«, drugo vprašanje v nalogi (»Koliko je f'(2)?«, »F(0) = 3«), zahteva oblike (»Rezultat
+zapiši z ulomkom.«, »v stopinjah«, »z intervalom«, »Zaokroži na stotinke.«) in učenčev postopek pred »dobim« (»Ker je
+(x+1)^2 = x^2 + 1, dobim …«), ki je bil prebran kot del naloge. Popravki:
+- **zaprto branje naloge**: vsako besedilo naloge mora biti prebrano (besede le s seznama navodil, en sam matematični
+  zapis, pri sistemu en na enačbo; interval in »na N decimalk« le, kjer ju sodba upošteva); sicer ni nobene sodbe kode;
+- končna oblika še pri odvodu (»3x^(3-1)«, »2x^1 + 0«), nedoločenem in določenem integralu (»2x^2/2 + C«, »16/6«,
+  »8/3 − 0«), temenu (»p = 4/2«; obe koordinati, ne dvakrat p), pretvorbi (»2 · 1000 m«; vsi deli verige v radiane
+  enaki; zaokrožena pretvorba »27,8 m/s« le, ko naloga zahteva zaokroževanje) in pri vprašanju »Koliko je $…$?«
+  (»6/8«, »2^10«);
+- »2^3 x^2« ni poenostavljeno, »2/ab« je dvoumno deljenje, oznaka »g'(x)« pri nalogi s f ni odvod naloge;
+- lažne zavrnitve: »(x^2)' = 2x« je odvod dela (ni prebran), dva para rešitev sistema, »x_1 + x_2«.
+
+Po popravkih na njegovih primerih: 0 resničnih lažnih potrditev (pričakovano 0; manjše je boljše; ostane »(x + 1)^2/2
++ C«, ki je pravilna primitivna funkcija), 0 lažnih zavrnitev (pričakovano 0), potrjenih 155 od 195 pravilnih (večje je
+boljše). Pregledi 4–7 ostanejo čisti. Cena: v2-isto 12 → 11/55 (naloga s pripisom »rad bi celo rešitev da preverim
+svojo:« ni zaprto prebrana), drugi nabori brez izgube (matura 38/121, slepi 56/300, generirano 2.320/2.400).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
@@ -133,7 +154,7 @@ prebran; »Katere so?« šteje kot splošno vprašanje).
 |---|---|---|---|---|---|
 | matura (razvojni) | 121 | 8 (6,6 %) | 38 (31,4 %; 23,8–40,1 %) | 0/27 | 0/11 |
 | koraki (razvojni) | 28 | 14 | 14 | 0/10 | 0/4 |
-| v2, naloga in odgovor v istem sporočilu (AUDIT-119) | 55 | 0 | 12 (21,8 %; 12,9–34,4 %) | 0/10 | 0/1 |
+| v2, naloga in odgovor v istem sporočilu (AUDIT-119) | 55 | 0 | 11 (20,0 %; 11,6–32,4 %) | 0/10 | 0/1 |
 | generirano (referenca po konstrukciji) | 2.400 | 367 (15,3 %) | 2.320 (96,7 %; 95,9–97,3 %) | 0/1.359 | 0/900 |
 
 Edina neujemajoča sodba v razvojnih naborih: `matura/log-definicijsko` (koda »napačno«, nabor »nepopolno«): učenec
@@ -141,7 +162,7 @@ navede tudi tujo rešitev zunaj definicijskega območja, zato je »napačno« ma
 
 **Pridržki:** matura, koraki, v2 in generirani nabor so razvojni (generirani nabor je pisala ista seja, zato so oblike
 zapisa ugodnejše kot pri pravih učencih: 96,7 % tam proti 18,7 % na slepem naboru). Skriti kontrolni nabor
-(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (7 neodvisnih
+(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (8 neodvisnih
 pregledov Opus, lastnik kalkulatorja, slepi nabor Opus).
 
 ## Strošek in obremenitev (j 6. 12.: »ne poveča stroškov AI na učenca«)
