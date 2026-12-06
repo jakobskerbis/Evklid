@@ -1624,7 +1624,8 @@ export function createApp(store, opts = {}) {
       // plačanega pregleda sodbe in brez zadrževanja odgovora (pregled prevzema 2 in 5).
       // Prvo sporočilo (AUDIT-119): opomba kode gre modelu, sporočilo pa ni trditev (brez zadržanega odgovora in
       // brez ponovnega odgovora ob prezrti sodbi: to bi bil nov strošek AI, j 6. 12.; vklop le s kartico j).
-      const claim = claimAsked && (!/\?\s*$/.test(text) || !!codeVerdict);
+      // Sodba SymPy na vprašanje (»x = 5?«) ne naredi trditve: brez zadržanega in ponovnega odgovora (nov strošek AI).
+      const claim = claimAsked && (!/\?\s*$/.test(text) || (!!codeVerdict && codeVerdict.vir !== "sympy"));
       const notes = [pre?.note, codeVerdict?.note].filter(Boolean).join("\n");
       const held = []; // zadržani deli odgovora, dokler sodba ni preverjena
       // Poskus brez razmišljanja za lahek prvi korak (privzeto izklopljen, server/hitri-korak.js).

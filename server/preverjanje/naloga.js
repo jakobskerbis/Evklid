@@ -127,7 +127,7 @@ export function neznanke(sym) {
 // Besede, ob katerih zapis ni učenčeva trditev (hipoteza, primer, dvom, citat napake).
 const NI_TRDITEV = /(?<!\p{L})(?:če|ko bi|recimo|denimo|npr|na primer|mislil[a]? sem|ne vem|ne razumem|zakaj|kako|ampak sem|namesto|ali je|a je|kaj če)(?!\p{L})/iu;
 // Zavrnitev kandidata (»x = -3 ni v definicijskem območju«, »-2 odpade«).
-export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča)|odpade|odpadeta|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
+export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča|gre|šteje|pride)|odpade|odpadeta|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
 // Vezniki, ki ločijo trditve (»…, torej x = 3«, »… in x = 6«).
 const VEZNIK = /\s+(?:torej|zato|potem|nato|tako|in|ali|pa|ter|dobim|dobimo|dobiš|sledi|ostane|ostaneta|skupaj|oziroma|tj\.?|so|sta|je)\s+/giu;
 
@@ -168,9 +168,13 @@ export function deliTrditev(text) {
     for (const kos of kosi) {
       const dvom = NI_TRDITEV.test(kos);
       // zavrnjen je kandidat, ob katerem stoji zavrnitev (»x = -3 ni v definicijskem območju, zato je rešitev x = 3«)
+      let zadnji = -1;
       for (const p of kos.split(VEZNIK)) {
         const z = izlusci(p);
-        if (z) out.push({ ...z, zavrnjen: ZAVRNE.test(p), dvom, del, vr, ...(pogoj ? { pogoj: true } : {}) });
+        if (z) {
+          out.push({ ...z, zavrnjen: ZAVRNE.test(p), dvom, del, vr, ...(pogoj ? { pogoj: true } : {}) });
+          zadnji = out.length - 1;
+        } else if (zadnji >= 0 && ZAVRNE.test(p)) out[zadnji].zavrnjen = true; // »x = -3 pa ne velja«
       }
       del++;
     }
@@ -200,7 +204,7 @@ function izlusci(p) {
   // zadaj besede (tudi kratke »ni«, »je« in predlog pred besedo: »x = -3 ni v definicijskem območju«)
   while (toks.length > 1) {
     const w = toks.at(-1);
-    if ((jeBeseda(w) && !ENOTA.test(w)) || ((/^(?:ni|je|so|sta|ne|da|pa|in|ok|okej|oke|ja|aha|a)$/i.test(w) || (/^\p{L}$/u.test(w) && za.length)) && /[\d)=a-zA-Z]$/.test(toks.at(-2)))) za.unshift(toks.pop());
+    if ((jeBeseda(w) && !ENOTA.test(w)) || ((/^(?:ni|je|so|sta|ne|da|pa|in|ok|okej|oke|ja|aha)$/i.test(w) || (/^\p{L}$/u.test(w) && za.length)) && /[\d)=a-zA-Z]$/.test(toks.at(-2)))) za.unshift(toks.pop());
     else break;
   }
   // kratke angleške ali slovenske besede (»je«, »in«) med zapisom pomenijo, da to ni čist zapis

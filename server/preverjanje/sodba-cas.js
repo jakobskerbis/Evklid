@@ -15,7 +15,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "../besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
-import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo } from "./naloga.js";
+import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE } from "./naloga.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -210,6 +210,7 @@ export async function sodbaCas(text, opts = {}) {
   // v spremenljivkah, ki niso v nalogi, z enakimi spremenljivkami na obeh straneh. Protiprimer SymPy (equal: false) je
   // zanesljiv; »pravilo velja« ne potrdi ničesar. Ime količine na levi (»b = a·sin β/sin α«, »v = s/t«) ni pravilo.
   const nvNaloge = nalogaVars(n);
+  let nepreverjenoPravilo = "";
   for (const d of deli) {
     if (d.zavrnjen) continue;
     const r = relacija(d.zapis);
@@ -217,6 +218,12 @@ export async function sodbaCas(text, opts = {}) {
     if (/^\s*[a-zA-Z](?:_?\w)?\s*(?:\([^()]*\))?\s*$/.test(r.deli[0])) continue;
     // enote (»0,1 m = 100 mm«) niso spremenljivke
     if (n.vrsta === "pretvori" || /\d\s*(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|K)(?:\^?[23²³])?(?![a-zA-Z(])/.test(d.zapis)) continue;
+    // dvoumen zapis (»a^mn«, »1/ab«, »√ab«) in kotne funkcije v nalogi s stopinjami (»sin(90 - b)« brez °): ne sodimo
+    // (pravilo ostane nepreverjeno: potrdi se le rezultat)
+    if (r.deli.some((p) => dvoumnoDeljenje(p) || /\^\s*[a-zA-Z]{2,}|\^\s*\d+[a-zA-Z]|√\s*[a-zA-Z]{2,}|\/\s*[a-zA-Z]{2,}/.test(p)) || (st && /sin|cos|tan|tg|cot|ctg/.test(d.zapis) && /\d/.test(d.zapis))) {
+      if (/[a-zA-Z]/.test(d.zapis.replace(/sin|cos|tan|tg|cot|ctg|log|ln|sqrt/g, "")) && !neznanke(vSympy(r.deli[0].replace(/\^\s*([a-zA-Z]{2,})/g, "^($1)")) || "").some((c) => nvNaloge.includes(c))) nepreverjenoPravilo = d.zapis;
+      continue;
+    }
     const [L, R] = r.deli.map((p) => vSympy(p, { stopinje: st }));
     if (!L || !R) continue;
     const vl = neznanke(L);
@@ -227,6 +234,8 @@ export async function sodbaCas(text, opts = {}) {
       dodaj({ ok: false, kaj: `the general rule $${d.zapis}$ the student wrote is not valid (a counterexample exists)`, how: c.how });
       break;
     }
+    // pravila, ki ga SymPy ne zna ne potrditi ne ovreči (»|a + b| = |a| + |b|«, »√(a^2) = a«), ni preverjeno: potrdi se le rezultat
+    if (c.ok !== true) nepreverjenoPravilo = d.zapis;
   }
 
   // 3. Po vrsti naloge.
@@ -268,7 +277,7 @@ export async function sodbaCas(text, opts = {}) {
   await diskriminanta(opts2, besedilo);
   // 5. Verige z enotami (»72 km/h = 72 · 3,6 = 259,2 m/s«): le napaka, nikoli potrditev.
   await enote(opts2);
-  return sklep(ug, deli, { koncni, besedilo }, t0);
+  return sklep(ug, deli, { koncni, besedilo, nepreverjenoPravilo }, t0);
 }
 
 // Izid iz ugotovitev: prva napaka odloči; sicer nepopolno; »pravilno« le s potrjenim končnim odgovorom proti nalogi.
@@ -282,7 +291,7 @@ export function besedniKoraki(text) {
     .filter((v) => v && BESEDNI_KORAK.test(v.replace(/[^:]*$/, (m) => (/[=<>≤≥]/.test(m) ? "" : m)) || v));
 }
 
-function sklep(ug, deli, { koncni, besedilo = "" }, t0) {
+function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "" }, t0) {
   const napaka = ug.find((u) => u.ok === false);
   const how = (us) => (us.some((u) => u.how === "sampled") ? "sampled" : us.some((u) => u.how === "numeric") ? "numeric" : "symbolic");
   const ms = Date.now() - t0;
@@ -300,7 +309,7 @@ function sklep(ug, deli, { koncni, besedilo = "" }, t0) {
   if (koncni && ref.length && ref.every((u) => u.how === "symbolic" || u.zaokrozeno)) {
     const finding = ref.map((u) => u.kaj).slice(0, 2).join("; ");
     const h = how(ref);
-    const opis = besedniKoraki(besedilo);
+    const opis = nepreverjenoPravilo ? [nepreverjenoPravilo] : besedniKoraki(besedilo);
     if (opis.length) {
       // rezultat je preverjen, besedno opisan postopek pa ne: ni potrditve celote
       const korak = opis[0].slice(0, 120);
@@ -573,10 +582,17 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     // varovalo: vsaka rešena oblika »x = število« v besedilu mora biti prebrana (končna ali zavrnjena); sicer je del
     // odgovora ostal neprebran in sodba o celoti ni zanesljiva (pregled 2, »Dobil sem x = 6 in x = 8«)
     const prebrane = new Set([...koncne, ...zavrnjeni]);
-    for (const m of izTeX(besedilo).replace(/[−–—]/g, "-").matchAll(new RegExp(`(?<![\\p{L}\\d'])${ubezi(x)}(?:_?\\{?\\d\\}?)?\\s*=\\s*(-?\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+)?)(?![\\d.,/]|\\s*[a-zA-Z(√^·*])`, "gu"))) {
-      const v = vSympy(m[1]);
-      if (v && !prebrane.has(v)) return false;
+    // tudi golo število v naštevanju za njo (»x = 8 ali 6«, »x = 8, 6«, »x = 8 in -8«)
+    const STEV = "-?\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+)?";
+    const besedilo2 = izTeX(besedilo).replace(/[−–—]/g, "-");
+    for (const m of besedilo2.matchAll(new RegExp(`(?<![\\p{L}\\d'])${ubezi(x)}(?:_?\\{?\\d\\}?)?\\s*=\\s*(${STEV}(?:(?:\\s*,\\s*|\\s+(?:ali|in|oziroma|ter|pa|ozr\\.?)\\s+)${STEV})*)(?![\\d.,/]|\\s*[a-zA-Z(√^·*])`, "giu"))) {
+      for (const st of m[1].split(/\s*,\s+|\s*,(?=\s*-?\d+(?:[.,]\d+)?\s*(?:$|,|\s))|\s+(?:ali|in|oziroma|ter|pa|ozr\.?)\s+/iu)) {
+        const v = vSympy(st);
+        if (v && !prebrane.has(v)) return false;
+      }
     }
+    // zavrnitev v besedilu, ki je nismo pripisali nobenemu kandidatu (»…, ampak tisti drugi ne gre«): brez sodbe
+    if (ZAVRNE.test(besedilo2) && !deli.some((d) => d.zavrnjen)) return false;
     claim = koncne.map((v) => `${x} = ${v}`).join(" ali ");
     if (koncne.some((v) => /\bk\b|\bn\b/.test(v))) {
       const c = await cas("solve", [naloga, x, koncne.join(", ")]);
@@ -630,7 +646,7 @@ function zabelezi(c, claim, dodaj, { druzina = false, prevTutor = "", delNaloge 
   const manjka = (c.ok === false && c.vrsta === "izguba") || (druzina && c.ok === false && /manjka/.test(c.why || ""));
   if (manjka) {
     // inštruktor je vprašal po eni rešitvi ali kandidatu: nepopolnost ne velja
-    if (/(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|eno|ena|en\p{L}*\s+(?:od\s+)?rešit\p{L}*|kandidat\p{L}*|preveri|vstavi)(?!\p{L})/iu.test(prevTutor) || delNaloge) return false;
+    if (/(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|eno|ena|en\p{L}*\s+(?:od\s+)?rešit\p{L}*|kandidat\p{L}*|preveri|vstavi|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|pozitivn\p{L}*|negativn\p{L}*)(?!\p{L})/iu.test(prevTutor) || delNaloge) return false;
     dodaj({ ok: "delno", kaj: `the student's answer $${claim}$ is correct but INCOMPLETE: ${c.why}`, how: c.how });
     return false;
   }
@@ -897,7 +913,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // nepopolno (izgubljena rešitev) in »le rezultat« (besedno opisan korak) imata prednost pred sv »pravilno«
     if (vs?.partial) return izid(vs, v);
     // zavrnjen kandidat (»x = -3 ni rešitev«): stepVerdict zavrnitev prezre; potrdi le SymPy
-    if (sv && deliTrditev(r.odgovor).some((d) => d.zavrnjen)) return izid(vs, v);
+    if (sv && (deliTrditev(r.odgovor).some((d) => d.zavrnjen) || ZAVRNE.test(izTeX(r.odgovor)))) return izid(vs, v);
     return izid(sv || vs, v);
   }
   if (!claimAsked) return null;

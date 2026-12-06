@@ -153,6 +153,8 @@ async function casCheckNow(op, args, opts = {}) {
     izpadi.ni_na_voljo++;
     return { ok: null, why: "preverjevalnik ni na voljo" };
   }
+  // zagon procesa je lahko porabil proračun klicatelja: zahteve ne pošljemo (sicer bi nov proces takoj ubili)
+  if (opts.rok && opts.rok - Date.now() < 50) return { ok: null, why: "proračun časa" };
   const id = ++seq;
   const p = proc;
   // proračun klicatelja, krajši od roka: ob izteku je to odpoved klicatelja, ne izpad preverjevalnika (Straža)

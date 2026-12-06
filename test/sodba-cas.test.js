@@ -236,3 +236,24 @@ test("app.js: prvo sporočilo s sodbo kode ne sproži ponovnega odgovora (brez n
   const on = await klepet(["Reši enačbo 3x - 7 = 11. Dobil sem x = 5. Je prav?"], { stikalo: true });
   assert.equal(on.klici.filter((k) => k.vrsta === "chat").length, 1, "en klic odgovora (prej: ponovni ob prezrti sodbi)");
 });
+
+test("ponovni pregled: golo drugo število, zavrnitev z »pa ne velja«/»ne gre«, nepreverljivo ali dvoumno pravilo", { skip }, async () => {
+  const L = "Reši enačbo log_2(x) = 3.";
+  for (const t of ["x = 8 ali 6", "x = 8 in 6", "x = 8, 6", "x = 8 ali -8"]) assert.notEqual(vrsta(await kasneje(L, t)), "pravilno", t);
+  assert.notEqual(vrsta(await prvo(L + " Dobil sem x = 8 ali 6")), "pravilno");
+  assert.equal(vrsta(await kasneje("Reši enačbo x^2 = 9.", "x = 3, x = -3 pa ne velja")), "nepopolno");
+  assert.notEqual(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\nx = 2 ali x = 3, ampak x = 3 ne gre")), "pravilno");
+  // pravilo, ki ga SymPy ne ovrže ne potrdi, ali dvoumen zapis: le rezultat, nikoli potrditev celote ali lažna napaka
+  for (const t of ["|a + b| = |a| + |b|\n16", "√(a^2) = a\n16", "(a^m)^n = a^mn\n(2²)² = 2^4 = 16"]) {
+    const k = await kasneje("Izračunaj (2²)².", t);
+    assert.ok(k?.verdict?.rezultat, t);
+  }
+  assert.notEqual(vrsta(await kasneje("Izračunaj 1/6.", "1/ab = 1/a · 1/b\n1/6 = 1/2 · 1/3")), "napacno");
+  assert.equal(vrsta(await kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2", "Katera je manjša rešitev?")), null);
+});
+
+test("app.js: sodba SymPy na vprašanje ne naredi trditve (brez ponovnega odgovora)", { skip }, async () => {
+  const on = await klepet(["Reši enačbo 3x - 7 = 11.", "x = 5?"], { stikalo: true });
+  assert.equal(on.klici.filter((k) => k.vrsta === "chat").length, 2, "en odgovor na sporočilo");
+  assert.match(on.klici.at(-1).vsebina, /preverjen_racun/);
+});
