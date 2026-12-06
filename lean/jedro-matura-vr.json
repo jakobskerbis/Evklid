@@ -10,7 +10,7 @@
       "z_referencnimi_kandidati": 253,
       "vrzeli": 0,
       "razlicni_kandidati": 433,
-      "novi_osnutki": 224,
+      "novi_osnutki": 245,
       "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
@@ -4524,15 +4524,18 @@
       "trditev": "a_(n+1)−a_n≥0 ⇒ nepadajoče",
       "pogoji": "za vsak n; strogi in obratni znaki posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Zaporedja.narasca"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(a : ℕ → ℝ) (h : ∀ n, 0≤a (n+1)-a n) : Monotone a",
+      "obseg_osnutka": "Delno: nepadajoča zaporedja; strogi in obratni znaki posebej.",
+      "prica": null
     },
     {
       "id": "SEQ-009",
@@ -4561,8 +4564,8 @@
       "trditev": "K_n=K₀(1+ni) enostavno; K_n=K₀(1+i)^n obrestnoobrestno",
       "pogoji": "i periodna mera, n period",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.navadno_formula",
@@ -4570,7 +4573,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : ℕ) : G n=G 0*(1+i)^n ∧ G 0+(n:ℝ)*(G 0*i)=G 0*(1+(n:ℝ)*i)",
+      "obseg_osnutka": "Enostavno in obrestnoobrestno računanje.",
+      "prica": null
     },
     {
       "id": "SEQ-011",
@@ -4580,8 +4586,8 @@
       "trditev": "i_rel=i_letna/m; i_konf=(1+i_letna)^(1/m)−1",
       "pogoji": "m>0 celo, 1+i_letna>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let",
@@ -4590,7 +4596,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n",
+      "obseg_osnutka": "Delno: konformna mera; relativna mera in primerjava posebej.",
+      "prica": null
     },
     {
       "id": "SEQ-012",
@@ -4600,15 +4609,18 @@
       "trditev": "A=K₀ i/(1−(1+i)^(−n))",
       "pogoji": "n≥1, i>0, plačilo ob koncu periode; i=0: K₀/n",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.anuiteta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(G r a : ℝ) (n : ℕ) (hr : 1<r) (hn : n≠0) : G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1))",
+      "obseg_osnutka": "Delno: ekvivalentna oblika anuitete za r=1+i>1; i=0 ločeno.",
+      "prica": null
     },
     {
       "id": "SEQ-013",
@@ -4618,8 +4630,8 @@
       "trditev": "B_(k+1)=B_k(1+i)−A; obresti=iB_k",
       "pogoji": "enaka mera in perioda, brez dodatnih stroškov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.seq_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.dolg",
@@ -4627,7 +4639,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : D n=G*r^n-a*((r^n-1)/(r-1))",
+      "obseg_osnutka": "Delno: rekurzija in zaprta oblika dolga pri r≠1.",
+      "prica": null
     },
     {
       "id": "DER-001",
@@ -4807,15 +4822,18 @@
       "trditev": "D(ln x)=1/x; D(log_a x)=1/(x ln a)",
       "pogoji": "x>0,a>0,a≠1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x",
+      "obseg_osnutka": "Delno: naravni logaritem; logaritem z drugo osnovo posebej.",
+      "prica": null
     },
     {
       "id": "DER-010",
@@ -4844,8 +4862,8 @@
       "trditev": "D(sin x)=cos x; D(cos x)=−sin x; D(tan x)=1/cos²x; D(cot x)=−1/sin²x",
       "pogoji": "radiani; imenovalci≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi",
@@ -4853,7 +4871,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x)",
+      "obseg_osnutka": "Delno: sinus, kosinus in tangens; kotangens posebej.",
+      "prica": null
     },
     {
       "id": "DER-012",
@@ -4885,8 +4906,8 @@
       "trditev": "F(x,y(x))=0 ⇒ y′=−F_x/F_y",
       "pogoji": "diferenciabilnost, F_y≠0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.elipsa_implicitno",
@@ -4894,7 +4915,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{y : ℝ → ℝ} {x v C : ℝ} (hy : HasDerivAt y v x) (he : ∀ᶠ t in 𝓝 x, t^2+y t^2=C) : 2*x+2*y x*v=0 ∧ (y x≠0 → v= -x/y x)",
+      "obseg_osnutka": "Delno: implicitni odvod krožnice; splošni izrek z parcialnima odvodoma še odprt.",
+      "prica": null
     },
     {
       "id": "DER-014",
@@ -4904,8 +4928,8 @@
       "trditev": "y=f(a)+f′(a)(x−a)",
       "pogoji": "končen odvod",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_014",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.krog_tangenta",
@@ -4913,7 +4937,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f : ℝ → ℝ) (a v : ℝ) (_h : HasDerivAt f v a) : (fun x => f a+v*(x-a)) a=f a ∧ HasDerivAt (fun x => f a+v*(x-a)) v a",
+      "obseg_osnutka": "Tangenta kot afina funkcija skozi točko z danim naklonom.",
+      "prica": null
     },
     {
       "id": "DER-015",
@@ -4923,8 +4950,8 @@
       "trditev": "y=f(a)−(x−a)/f′(a)",
       "pogoji": "f′(a)≠0; pri f′(a)=0 navpična",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_015",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.normala",
@@ -4933,7 +4960,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(fa k a : ℝ) (hk : k≠0) : fa-(a-a)/k=fa ∧ (∀ x, fa-(x-a)/k=fa+(-1/k)*(x-a)) ∧ (1:ℝ)*1+k*(-1/k)=0",
+      "obseg_osnutka": "Delno: normala za neničelni naklon; navpični primer posebej.",
+      "prica": null
     },
     {
       "id": "DER-016",
@@ -4943,15 +4973,18 @@
       "trditev": "kot med njunima tangentama v presečišču",
       "pogoji": "uporabi pravilo za premici, kjer sta tangenti določeni",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_016",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.presecni_kot"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) : Real.tan (β-α)=(l-k)/(1+k*l) ∧ (k*l= -1 → Real.cos (β-α)=0)",
+      "obseg_osnutka": "Delno: razlika kotov tangent in pravokotnost; manjši kot in izključitev pola posebej.",
+      "prica": null
     },
     {
       "id": "DER-017",
@@ -4961,8 +4994,8 @@
       "trditev": "f′>0 na intervalu ⇒ strogo naraščanje; f′<0 ⇒ strogo padanje",
       "pogoji": "zveznost na robovih, odvedljivost v notranjosti",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_017",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.narasca",
@@ -4970,7 +5003,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{f g : ℝ → ℝ} {S : Set ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<g x) → StrictMonoOn f S) ∧ ((∀ x∈interior S, g x<0) → StrictAntiOn f S)",
+      "obseg_osnutka": "Delno: močnejša predpostavka globalnega odvoda; predznak odvoda.",
+      "prica": null
     },
     {
       "id": "DER-018",
@@ -4980,8 +5016,8 @@
       "trditev": "lokalni ekstrem v notranjosti in odvedljivost ⇒ f′=0",
       "pogoji": "obrat ne velja",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_018",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum",
@@ -4989,7 +5025,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hm : IsMaxOn f (Set.Icc a b) c) (hf : HasDerivAt f v c) : v=0",
+      "obseg_osnutka": "Delno: notranji maksimum na intervalu; minimum in splošni lokalni ekstrem ločeno.",
+      "prica": null
     },
     {
       "id": "DER-019",
@@ -4999,8 +5038,8 @@
       "trditev": "f′ preide + v − ⇒ lokalni maksimum; − v + ⇒ minimum",
       "pogoji": "zveznost v točki in ustrezna predznaka v okolici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_019",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum",
@@ -5008,7 +5047,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{f g : ℝ → ℝ} {a b c : ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hab : a<b) (hbc : b<c) : ((∀ x∈Set.Ioo a b, 0≤g x) → (∀ x∈Set.Ioo b c, g x≤0) → IsLocalMax f b) ∧ ((∀ x∈Set.Ioo a b, g x≤0) → (∀ x∈Set.Ioo b c, 0≤g x) → IsLocalMin f b)",
+      "obseg_osnutka": "Predznak prvega odvoda; močnejša predpostavka globalne odvedljivosti.",
+      "prica": null
     },
     {
       "id": "DER-020",
@@ -5018,8 +5060,8 @@
       "trditev": "f′′>0 ⇒ stroga konveksnost; f′′<0 ⇒ stroga konkavnost",
       "pogoji": "na intervalu; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_020",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konkavna",
@@ -5027,7 +5069,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{f g h : ℝ → ℝ} {S : Set ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<h x) → StrictConvexOn ℝ S f) ∧ ((∀ x∈interior S, h x<0) → StrictConcaveOn ℝ S f)",
+      "obseg_osnutka": "Konveksnost in konkavnost; močnejša globalna odvedljivost.",
+      "prica": null
     },
     {
       "id": "DER-021",
@@ -5037,8 +5082,8 @@
       "trditev": "f′(a)=0, f′′(a)>0 ⇒ lokalni min; f′′(a)<0 ⇒ lokalni max",
       "pogoji": "f dvakrat odvedljiva v okolici; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_021",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_maksimum",
@@ -5046,7 +5091,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{f g h : ℝ → ℝ} {a : ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (ha : g a=0) : (0<h a → IsLocalMin f a) ∧ (h a<0 → IsLocalMax f a)",
+      "obseg_osnutka": "Test drugega odvoda; močnejši globalni predpostavki.",
+      "prica": null
     },
     {
       "id": "DER-022",
@@ -5056,15 +5104,18 @@
       "trditev": "sprememba konveksnosti/konkavnosti v točki",
       "pogoji": "f zvezna; f′′=0 samo kandidat; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_022",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.prevoj_potrebni_pogoj"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "{f : ℝ → ℝ} {a δ : ℝ} (hδ : 0<δ) (hd : ∀ x∈Set.Ioo (a-δ) (a+δ), DifferentiableAt ℝ (deriv f) x) (hs : ((∀ x∈Set.Ioo (a-δ) a, deriv (deriv f) x<0) ∧ ∀ x∈Set.Ioo a (a+δ), 0<deriv (deriv f) x) ∨ ((∀ x∈Set.Ioo (a-δ) a, 0<deriv (deriv f) x) ∧ ∀ x∈Set.Ioo a (a+δ), deriv (deriv f) x<0)) : deriv (deriv f) a=0",
+      "obseg_osnutka": "Delno: potrebni pogoj pri strogi spremembi predznaka in obstoju drugega odvoda.",
+      "prica": null
     },
     {
       "id": "DER-023",
@@ -5095,8 +5146,8 @@
       "trditev": "na [a,b] primerjaj robove, stacionarne in neodvedljive točke",
       "pogoji": "zvezna f; če kandidatov neskončno, potreben dodaten dokaz",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_024",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu",
@@ -5106,7 +5157,10 @@
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : ∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))",
+      "obseg_osnutka": "Delno: globalni maksimum; minimum ločeno.",
+      "prica": null
     },
     {
       "id": "INT-001",
@@ -5203,15 +5257,18 @@
       "trditev": "∫e^x dx=e^x+C; ∫a^x dx=a^x/ln a+C",
       "pogoji": "a>0,a≠1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_exp"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x",
+      "obseg_osnutka": "Delno: primitiva e^x; splošna osnova posebej.",
+      "prica": null
     },
     {
       "id": "INT-006",
@@ -5243,15 +5300,18 @@
       "trditev": "∫1/cos²x dx=tan x+C; ∫1/sin²x dx=−cot x+C",
       "pogoji": "interval brez polov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(C x : ℝ) (hx : Real.cos x≠0) : HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x",
+      "obseg_osnutka": "Delno: primitiva sec²; csc² posebej.",
+      "prica": null
     },
     {
       "id": "INT-008",
@@ -5304,15 +5364,18 @@
       "trditev": "∫u v′ dx=uv−∫u′v dx",
       "pogoji": "ustrezno odvedljivi funkciji; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x",
+      "obseg_osnutka": "Integracija per partes z lokalnim odvodom primitive.",
+      "prica": null
     },
     {
       "id": "INT-011",

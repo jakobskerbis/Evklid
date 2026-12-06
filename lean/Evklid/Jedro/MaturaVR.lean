@@ -1,6 +1,13 @@
 module
 
 public import Mathlib
+public import Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge
+public import Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt
+public import Evklid.Lekcije.MAT_SS_4.ObrestniRacun
+public import Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij
+public import Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod
+public import Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost
+public import Evklid.Lekcije.MAT_SS_4.UporabaOdvoda
 public import Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba
 public import Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija
 public import Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije
@@ -1144,6 +1151,77 @@ theorem fun_064 : Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) :
 
 /-- FUN-065: Vmesna vrednost in ekstremi na zaprtem intervalu. -/
 theorem fun_065 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∀ y∈Set.uIcc (f a) (f b), ∃ x∈Set.Icc a b, f x=y) ∧ (∃ m M : ℝ, (∃ x∈Set.Icc a b, f x=m) ∧ (∃ x∈Set.Icc a b, f x=M) ∧ f '' Set.Icc a b=Set.Icc m M) := ⟨fun y hy => Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.vmesne_vrednosti f a b hab hf y hy, Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.najmanjsa_najvecja f a b hab hf⟩
+
+end
+
+section
+open Filter Topology Set
+
+/-- SEQ-008: Delno: nepadajoča zaporedja; strogi in obratni znaki posebej. -/
+theorem seq_008 (a : ℕ → ℝ) (h : ∀ n, 0≤a (n+1)-a n) : Monotone a := monotone_nat_of_le_succ (fun n => by linarith [h n])
+
+/-- SEQ-010: Enostavno in obrestnoobrestno računanje. -/
+theorem seq_010 (G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : ℕ) : G n=G 0*(1+i)^n ∧ G 0+(n:ℝ)*(G 0*i)=G 0*(1+(n:ℝ)*i) := ⟨Evklid.Lekcije.MAT_SS_4.ObrestniRacun.obrestno_stanje G (1+i) h n, by ring⟩
+
+/-- SEQ-011: Delno: konformna mera; relativna mera in primerjava posebej. -/
+theorem seq_011 (G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n := Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let G r m n hr.le hm
+
+/-- SEQ-012: Delno: ekvivalentna oblika anuitete za r=1+i>1; i=0 ločeno. -/
+theorem seq_012 (G r a : ℝ) (n : ℕ) (hr : 1<r) (hn : n≠0) : G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)) := (Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.anuiteta G r a n hr hn).2
+
+/-- SEQ-013: Delno: rekurzija in zaprta oblika dolga pri r≠1. -/
+theorem seq_013 (D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : D n=G*r^n-a*((r^n-1)/(r-1)) := Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.dolg D G r a hr h0 h n
+
+/-- DER-009: Delno: naravni logaritem; logaritem z drugo osnovo posebej. -/
+theorem der_009 (x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln x hx
+
+/-- DER-011: Delno: sinus, kosinus in tangens; kotangens posebej. -/
+theorem der_011 (x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) := ⟨(Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).1, (Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).2.1, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2⟩
+
+/-- DER-013: Delno: implicitni odvod krožnice; splošni izrek z parcialnima odvodoma še odprt. -/
+theorem der_013 {y : ℝ → ℝ} {x v C : ℝ} (hy : HasDerivAt y v x) (he : ∀ᶠ t in 𝓝 x, t^2+y t^2=C) : 2*x+2*y x*v=0 ∧ (y x≠0 → v= -x/y x) := Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.krog_implicitno hy he
+
+/-- DER-014: Tangenta kot afina funkcija skozi točko z danim naklonom. -/
+theorem der_014 (f : ℝ → ℝ) (a v : ℝ) (_h : HasDerivAt f v a) : (fun x => f a+v*(x-a)) a=f a ∧ HasDerivAt (fun x => f a+v*(x-a)) v a := by
+  constructor
+  · simp
+  · convert ((hasDerivAt_id a).sub_const a).const_mul v |>.const_add (f a) using 1 <;> simp
+
+/-- DER-015: Delno: normala za neničelni naklon; navpični primer posebej. -/
+theorem der_015 (fa k a : ℝ) (hk : k≠0) : fa-(a-a)/k=fa ∧ (∀ x, fa-(x-a)/k=fa+(-1/k)*(x-a)) ∧ (1:ℝ)*1+k*(-1/k)=0 := Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.normala_enacba fa k a hk
+
+/-- DER-016: Delno: razlika kotov tangent in pravokotnost; manjši kot in izključitev pola posebej. -/
+theorem der_016 (α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) : Real.tan (β-α)=(l-k)/(1+k*l) ∧ (k*l= -1 → Real.cos (β-α)=0) := Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.presecni_kot α β k l hα hβ hk hl
+
+/-- DER-017: Delno: močnejša predpostavka globalnega odvoda; predznak odvoda. -/
+theorem der_017 {f g : ℝ → ℝ} {S : Set ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<g x) → StrictMonoOn f S) ∧ ((∀ x∈interior S, g x<0) → StrictAntiOn f S) := ⟨fun h => Evklid.Lekcije.MAT_SS_4.Odvod.narasca hd hS h, fun h => Evklid.Lekcije.MAT_SS_4.Odvod.pada hd hS h⟩
+
+/-- DER-018: Delno: notranji maksimum na intervalu; minimum in splošni lokalni ekstrem ločeno. -/
+theorem der_018 (f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hm : IsMaxOn f (Set.Icc a b) c) (hf : HasDerivAt f v c) : v=0 := Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.notranji_maksimum f a b c v hc hm hf
+
+/-- DER-019: Predznak prvega odvoda; močnejša predpostavka globalne odvedljivosti. -/
+theorem der_019 {f g : ℝ → ℝ} {a b c : ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hab : a<b) (hbc : b<c) : ((∀ x∈Set.Ioo a b, 0≤g x) → (∀ x∈Set.Ioo b c, g x≤0) → IsLocalMax f b) ∧ ((∀ x∈Set.Ioo a b, g x≤0) → (∀ x∈Set.Ioo b c, 0≤g x) → IsLocalMin f b) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum hd hab hbc h1 h2, fun h1 h2 => Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_minimum hd hab hbc h1 h2⟩
+
+/-- DER-020: Konveksnost in konkavnost; močnejša globalna odvedljivost. -/
+theorem der_020 {f g h : ℝ → ℝ} {S : Set ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<h x) → StrictConvexOn ℝ S f) ∧ ((∀ x∈interior S, h x<0) → StrictConcaveOn ℝ S f) := ⟨fun hp => Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konveksna h1 h2 hS hp, fun hn => Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konkavna h1 h2 hS hn⟩
+
+/-- DER-021: Test drugega odvoda; močnejši globalni predpostavki. -/
+theorem der_021 {f g h : ℝ → ℝ} {a : ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (ha : g a=0) : (0<h a → IsLocalMin f a) ∧ (h a<0 → IsLocalMax f a) := ⟨fun hp => Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_minimum h1 h2 ha hp, fun hn => Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_maksimum h1 h2 ha hn⟩
+
+/-- DER-022: Delno: potrebni pogoj pri strogi spremembi predznaka in obstoju drugega odvoda. -/
+theorem der_022 {f : ℝ → ℝ} {a δ : ℝ} (hδ : 0<δ) (hd : ∀ x∈Set.Ioo (a-δ) (a+δ), DifferentiableAt ℝ (deriv f) x) (hs : ((∀ x∈Set.Ioo (a-δ) a, deriv (deriv f) x<0) ∧ ∀ x∈Set.Ioo a (a+δ), 0<deriv (deriv f) x) ∨ ((∀ x∈Set.Ioo (a-δ) a, 0<deriv (deriv f) x) ∧ ∀ x∈Set.Ioo a (a+δ), deriv (deriv f) x<0)) : deriv (deriv f) a=0 := Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.prevoj_potrebni_pogoj hδ hd hs
+
+/-- DER-024: Delno: globalni maksimum; minimum ločeno. -/
+theorem der_024 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : ∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0))) := Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu f a b hab hf
+
+/-- INT-005: Delno: primitiva e^x; splošna osnova posebej. -/
+theorem int_005 (C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x := Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_exp C x
+
+/-- INT-007: Delno: primitiva sec²; csc² posebej. -/
+theorem int_007 (C x : ℝ) (hx : Real.cos x≠0) : HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x := ((Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x hx).2.2).add_const C
+
+/-- INT-010: Integracija per partes z lokalnim odvodom primitive. -/
+theorem int_010 (u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x := (Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes u v du dv G x hu hv hG).add_const C
 
 end
 
