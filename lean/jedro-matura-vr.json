@@ -2493,8 +2493,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(u v : ℝ × ℝ) (k : ℝ) : (u+v).1=u.1+v.1 ∧ (u+v).2=u.2+v.2 ∧ (k • u).1=k*u.1 ∧ (k • u).2=k*u.2",
-      "obseg_osnutka": "Delno: koordinatna pravila v dveh dimenzijah.",
+      "formalni_tip": "(ι : Type) (u v : ι → ℝ) (k : ℝ) (i : ι) : (u+v) i=u i+v i ∧ (k • u) i=k*u i",
+      "obseg_osnutka": "Koordinatno seštevanje in skalarno množenje za poljuben indeksni tip, vključno z vsako končno dimenzijo.",
       "prica": null
     },
     {
@@ -4723,8 +4723,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(G r a : ℝ) (n : ℕ) (hr : 1<r) (hn : n≠0) : G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1))",
-      "obseg_osnutka": "Delno: ekvivalentna oblika anuitete za r=1+i>1; i=0 ločeno.",
+      "formalni_tip": "(G r a : ℝ) (n : ℕ) (hn : n≠0) : (1<r → (G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)))) ∧ (G=(n:ℝ)*a ↔ a=G/n)",
+      "obseg_osnutka": "Anuiteta pri pozitivni obrestni meri in primer brez obresti za n≥1; ekvivalentni algebrski zapis.",
       "prica": null
     },
     {
@@ -4745,8 +4745,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : D n=G*r^n-a*((r^n-1)/(r-1))",
-      "obseg_osnutka": "Delno: rekurzija in zaprta oblika dolga pri r≠1.",
+      "formalni_tip": "(D : ℕ → ℝ) (G r a : ℝ) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : (r≠1 → D n=G*r^n-a*((r^n-1)/(r-1))) ∧ (r=1 → D n=G-(n:ℝ)*a)",
+      "obseg_osnutka": "Rekurzija in zaprta oblika dolga pri r≠1 ter linearno zmanjševanje dolga pri r=1.",
       "prica": null
     },
     {
@@ -5137,8 +5137,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hm : IsMaxOn f (Set.Icc a b) c) (hf : HasDerivAt f v c) : v=0",
-      "obseg_osnutka": "Delno: notranji maksimum na intervalu; minimum in splošni lokalni ekstrem ločeno.",
+      "formalni_tip": "(f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hf : HasDerivAt f v c) : (IsMaxOn f (Set.Icc a b) c ∨ IsMinOn f (Set.Icc a b) c) → v=0",
+      "obseg_osnutka": "Fermatov potrebni pogoj za notranji maksimum ali minimum na intervalu; obrat ni zatrjevan.",
       "prica": null
     },
     {
@@ -5572,8 +5572,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (Continuous f → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x)",
-      "obseg_osnutka": "Delno: aditivnost za zvezne funkcije; splošna integrabilnost še odprta.",
+      "formalni_tip": "(f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (IntervalIntegrable f MeasureTheory.volume a c → IntervalIntegrable f MeasureTheory.volume c b → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x)",
+      "obseg_osnutka": "Enaki in obrnjeni meji ter aditivnost ob integrabilnosti na obeh sosednjih intervalih; zveznost ni zahtevana.",
       "prica": null
     },
     {

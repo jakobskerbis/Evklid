@@ -853,8 +853,8 @@ theorem int_009 (F f g g' : ℝ → ℝ) (C x : ℝ) (hF : HasDerivAt F (f (g x)
 /-- INT-013: Delno: močnejša predpostavka odvoda na robovih od šolskega kataloga. -/
 theorem int_013 (f F : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.uIcc a b)) (hF : ∀ x ∈ Set.uIcc a b, HasDerivAt F (f x) x) : (∫ x in a..b, f x)=F b-F a := Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.newton_leibniz f F a b hf hF
 
-/-- INT-014: Delno: aditivnost za zvezne funkcije; splošna integrabilnost še odprta. -/
-theorem int_014 (f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (Continuous f → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x) := ⟨Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.enaki_meji f a, Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej f b a, fun h => Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.aditivnost f h a c b⟩
+/-- INT-014: Enaki in obrnjeni meji ter aditivnost ob integrabilnosti na obeh sosednjih intervalih; zveznost ni zahtevana. -/
+theorem int_014 (f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (IntervalIntegrable f MeasureTheory.volume a c → IntervalIntegrable f MeasureTheory.volume c b → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x) := ⟨Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.enaki_meji f a, Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej f b a, fun h₁ h₂ => intervalIntegral.integral_add_adjacent_intervals h₁ h₂⟩
 
 end
 
@@ -970,8 +970,8 @@ theorem geo_012 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [M
 /-- GEO-013: Težišče v vektorskem zapisu in vse tri težiščnice. -/
 theorem geo_013 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (A B C : V) : (1/3:ℝ) • (A+B+C)-C=(2/3:ℝ) • (midpoint ℝ A B-C) ∧ (1/3:ℝ) • (A+B+C)-A=(2/3:ℝ) • (midpoint ℝ B C-A) ∧ (1/3:ℝ) • (A+B+C)-B=(2/3:ℝ) • (midpoint ℝ C A-B) := Evklid.Lekcije.MAT_SS_1.Trikotnik.tezisce A B C
 
-/-- VEC-001: Delno: koordinatna pravila v dveh dimenzijah. -/
-theorem vec_001 (u v : ℝ × ℝ) (k : ℝ) : (u+v).1=u.1+v.1 ∧ (u+v).2=u.2+v.2 ∧ (k • u).1=k*u.1 ∧ (k • u).2=k*u.2 := ⟨rfl,rfl,rfl,rfl⟩
+/-- VEC-001: Koordinatno seštevanje in skalarno množenje za poljuben indeksni tip, vključno z vsako končno dimenzijo. -/
+theorem vec_001 (ι : Type) (u v : ι → ℝ) (k : ℝ) (i : ι) : (u+v) i=u i+v i ∧ (k • u) i=k*u i := ⟨rfl,rfl⟩
 
 /-- VEC-002: Vektor med točkama v tridimenzionalnem prostoru. -/
 theorem vec_002 (A B v : EuclideanSpace ℝ (Fin 3)) : A+v=B ↔ v=B-A := (Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.vektor_med_tockama A B A B v).2
@@ -1228,11 +1228,30 @@ theorem seq_010 (G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : 
 /-- SEQ-011: Delno: konformna mera; relativna mera in primerjava posebej. -/
 theorem seq_011 (G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n := Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let G r m n hr.le hm
 
-/-- SEQ-012: Delno: ekvivalentna oblika anuitete za r=1+i>1; i=0 ločeno. -/
-theorem seq_012 (G r a : ℝ) (n : ℕ) (hr : 1<r) (hn : n≠0) : G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)) := (Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.anuiteta G r a n hr hn).2
+/-- SEQ-012: Anuiteta pri pozitivni obrestni meri in primer brez obresti za n≥1; ekvivalentni algebrski zapis. -/
+theorem seq_012 (G r a : ℝ) (n : ℕ) (hn : n≠0) : (1<r → (G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)))) ∧ (G=(n:ℝ)*a ↔ a=G/n) := by
+  refine ⟨fun hr => (Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.anuiteta G r a n hr hn).2, ?_⟩
+  have hn' : (n:ℝ)≠0 := by exact_mod_cast hn
+  rw [eq_div_iff hn']
+  constructor
+  · intro h
+    calc
+      a*(n:ℝ) = (n:ℝ)*a := mul_comm _ _
+      _ = G := h.symm
+  · intro h
+    calc
+      G = a*(n:ℝ) := h.symm
+      _ = (n:ℝ)*a := mul_comm _ _
 
-/-- SEQ-013: Delno: rekurzija in zaprta oblika dolga pri r≠1. -/
-theorem seq_013 (D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : D n=G*r^n-a*((r^n-1)/(r-1)) := Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.dolg D G r a hr h0 h n
+/-- SEQ-013: Rekurzija in zaprta oblika dolga pri r≠1 ter linearno zmanjševanje dolga pri r=1. -/
+theorem seq_013 (D : ℕ → ℝ) (G r a : ℝ) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : (r≠1 → D n=G*r^n-a*((r^n-1)/(r-1))) ∧ (r=1 → D n=G-(n:ℝ)*a) := by
+  refine ⟨fun hr => Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.dolg D G r a hr h0 h n, ?_⟩
+  intro hr
+  induction n with
+  | zero => simpa using h0
+  | succ n ih =>
+    rw [h n, ih, hr, mul_one, Nat.cast_succ]
+    ring
 
 /-- DER-009: Odvod naravnega logaritma in logaritma s pozitivno osnovo, različno od 1, v zapisu ln x / ln a. -/
 theorem der_009 (x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t => Real.log t/Real.log a) (1/(x*Real.log a)) x) := by
@@ -1271,8 +1290,12 @@ theorem der_016 (α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0
 /-- DER-017: Delno: močnejša predpostavka globalnega odvoda; predznak odvoda. -/
 theorem der_017 {f g : ℝ → ℝ} {S : Set ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<g x) → StrictMonoOn f S) ∧ ((∀ x∈interior S, g x<0) → StrictAntiOn f S) := ⟨fun h => Evklid.Lekcije.MAT_SS_4.Odvod.narasca hd hS h, fun h => Evklid.Lekcije.MAT_SS_4.Odvod.pada hd hS h⟩
 
-/-- DER-018: Delno: notranji maksimum na intervalu; minimum in splošni lokalni ekstrem ločeno. -/
-theorem der_018 (f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hm : IsMaxOn f (Set.Icc a b) c) (hf : HasDerivAt f v c) : v=0 := Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.notranji_maksimum f a b c v hc hm hf
+/-- DER-018: Fermatov potrebni pogoj za notranji maksimum ali minimum na intervalu; obrat ni zatrjevan. -/
+theorem der_018 (f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hf : HasDerivAt f v c) : (IsMaxOn f (Set.Icc a b) c ∨ IsMinOn f (Set.Icc a b) c) → v=0 := by
+  intro hm
+  rcases hm with hm | hm
+  · exact Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.notranji_maksimum f a b c v hc hm hf
+  · exact (hm.isLocalMin (Icc_mem_nhds hc.1 hc.2)).hasDerivAt_eq_zero hf
 
 /-- DER-019: Predznak prvega odvoda; močnejša predpostavka globalne odvedljivosti. -/
 theorem der_019 {f g : ℝ → ℝ} {a b c : ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hab : a<b) (hbc : b<c) : ((∀ x∈Set.Ioo a b, 0≤g x) → (∀ x∈Set.Ioo b c, g x≤0) → IsLocalMax f b) ∧ ((∀ x∈Set.Ioo a b, g x≤0) → (∀ x∈Set.Ioo b c, 0≤g x) → IsLocalMin f b) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum hd hab hbc h1 h2, fun h1 h2 => Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_minimum hd hab hbc h1 h2⟩
