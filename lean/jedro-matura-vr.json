@@ -8,8 +8,10 @@
     "stats": {
       "druzine": 295,
       "z_referencnimi_kandidati": 122,
-      "vrzeli": 173,
-      "razlicni_kandidati": 172
+      "vrzeli": 135,
+      "razlicni_kandidati": 172,
+      "novi_osnutki": 70,
+      "druzine_s_kandidatom_ali_osnutkom": 160
     }
   },
   "pravila": [
@@ -21,12 +23,15 @@
       "trditev": "¬¬P ↔ P",
       "pogoji": "klasična logika",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P : Prop) : ¬¬P ↔ P",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-002",
@@ -36,12 +41,15 @@
       "trditev": "¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
       "pogoji": "klasična logika",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-003",
@@ -51,12 +59,15 @@
       "trditev": "¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-004",
@@ -66,12 +77,15 @@
       "trditev": "P → Q ↔ ¬P ∨ Q",
       "pogoji": "klasična logika; oklepaji okoli implikacije",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-005",
@@ -81,12 +95,15 @@
       "trditev": "(P → Q) ↔ (¬Q → ¬P)",
       "pogoji": "klasična logika",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q : Prop) : (P → Q) ↔ (¬Q → ¬P)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-006",
@@ -96,12 +113,15 @@
       "trditev": "(P ↔ Q) ↔ ((P → Q) ∧ (Q → P))",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P))",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-007",
@@ -111,12 +131,15 @@
       "trditev": "¬(∀x P(x)) ↔ ∃x ¬P(x)",
       "pogoji": "klasična logika",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-008",
@@ -126,12 +149,15 @@
       "trditev": "¬(∃x P(x)) ↔ ∀x ¬P(x)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-009",
@@ -141,12 +167,15 @@
       "trditev": "P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "LOG-010",
@@ -156,12 +185,15 @@
       "trditev": "∃x ¬P(x) ⇒ ¬∀x P(x)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.log_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (P : α → Prop) (h : ∃ x, ¬ P x) : ¬ ∀ x, P x",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := log_010 ℕ (fun n => n = 1) ⟨0, by norm_num⟩"
     },
     {
       "id": "SET-001",
@@ -171,12 +203,15 @@
       "trditev": "x∈A∪B ↔ x∈A ∨ x∈B; x∈A∩B ↔ x∈A ∧ x∈B",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B : Set α) (x : α) : (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-002",
@@ -186,12 +221,15 @@
       "trditev": "x∈A\\\\B ↔ x∈A ∧ x∉B",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B : Set α) (x : α) : x ∈ A \\ B ↔ x ∈ A ∧ x ∉ B",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-003",
@@ -201,12 +239,15 @@
       "trditev": "A⊆B ↔ ∀x∈A: x∈B",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B : Set α) : A ⊆ B ↔ ∀ x ∈ A, x ∈ B",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-004",
@@ -216,14 +257,17 @@
       "trditev": "A=B ↔ A⊆B ∧ B⊆A",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.Mnozice.enakost_podmnozica"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-005",
@@ -233,14 +277,17 @@
       "trditev": "(A∪B)ᶜ=Aᶜ∩Bᶜ; (A∩B)ᶜ=Aᶜ∪Bᶜ",
       "pogoji": "ista univerzalna množica",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.Mnozice.de_morgan"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-006",
@@ -250,14 +297,17 @@
       "trditev": "A∩(B∪C)=(A∩B)∪(A∩C)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.Mnozice.distributivnost"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "SET-007",
@@ -297,12 +347,15 @@
       "trditev": "x∈[a,b] ↔ a≤x≤b; x∈(a,b) ↔ a<x<b",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.set_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b x : ℝ) : (x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b) ∧ (x ∈ Set.Ioo a b ↔ a < x ∧ x < b)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-001",
@@ -312,12 +365,15 @@
       "trditev": "a+b=b+a; ab=ba; (a+b)+c=a+(b+c); (ab)c=a(bc)",
       "pogoji": "v komutativnem kolobarju",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(R : Type) [CommRing R] (a b c : R) : a+b=b+a ∧ a*b=b*a ∧ (a+b)+c=a+(b+c) ∧ (a*b)*c=a*(b*c)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-002",
@@ -327,14 +383,17 @@
       "trditev": "a(b+c)=ab+ac",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.distributivnost"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(R : Type) [CommRing R] (a b c : R) : a*(b+c)=a*b+a*c",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-003",
@@ -344,12 +403,15 @@
       "trditev": "a+0=a; a·1=a; a+(−a)=0",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(R : Type) [CommRing R] (a : R) : a+0=a ∧ a*1=a ∧ a+(-a)=0",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-004",
@@ -359,12 +421,15 @@
       "trditev": "a∣b ↔ ∃k∈ℤ: b=ak",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℤ) : a ∣ b ↔ ∃ k : ℤ, b = a*k",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-005",
@@ -374,12 +439,15 @@
       "trditev": "a∣b ∧ b∣c ⇒ a∣c",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c : ℤ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_005 2 4 8 (by decide) (by decide)"
     },
     {
       "id": "NUM-006",
@@ -464,14 +532,17 @@
       "trditev": "P(0) ∧ (∀n P(n)→P(n+1)) ⇒ ∀n P(n)",
       "pogoji": "n∈ℕ; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.MatematicnaIndukcija.nacelo"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(P : ℕ → Prop) (h0 : P 0) (hs : ∀ n : ℕ, P n → P (n+1)) (n : ℕ) : P n",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_011 (fun n => n = n) rfl (fun _ _ => rfl) 5"
     },
     {
       "id": "NUM-012",
@@ -496,14 +567,17 @@
       "trditev": "a/b+c/d=(ad+bc)/(bd)",
       "pogoji": "b,d≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.razlicna_imenovalca"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b+c/d=(a*d+b*c)/(b*d)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_013 1 2 1 3 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-014",
@@ -513,12 +587,15 @@
       "trditev": "a/b−c/d=(ad−bc)/(bd)",
       "pogoji": "b,d≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_014",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_014 3 4 1 2 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-015",
@@ -528,14 +605,17 @@
       "trditev": "(a/b)(c/d)=ac/(bd)",
       "pogoji": "b,d≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_015",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.mnozenje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : (a/b)*(c/d)=a*c/(b*d)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_015 1 2 2 3 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-016",
@@ -545,14 +625,17 @@
       "trditev": "(a/b)/(c/d)=ad/(bc)",
       "pogoji": "b,c,d≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_016",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.deljenje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_016 3 4 1 2 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-017",
@@ -562,14 +645,17 @@
       "trditev": "ac/bc=a/b",
       "pogoji": "b,c≠0; imenovalec bc",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_017",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.UlomljeniIzrazi.krajsanje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) : a*c/(b*c)=a/b",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_017 1 2 3 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-018",
@@ -579,12 +665,15 @@
       "trditev": "a/b=c/d ↔ ad=bc",
       "pogoji": "b,d≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_018",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_018 1 2 2 4 (by norm_num) (by norm_num)"
     },
     {
       "id": "NUM-019",
@@ -624,12 +713,15 @@
       "trditev": "abs(x)=x če x≥0, sicer −x",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_021",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-022",
@@ -639,12 +731,15 @@
       "trditev": "abs(xy)=abs(x)abs(y); abs(x/y)=abs(x)/abs(y)",
       "pogoji": "za količnik y≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_022",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) (_hy : y ≠ 0) : |x*y|=|x|*|y| ∧ |x/y|=|x|/|y|",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := num_022 (-3) 2 (by norm_num)"
     },
     {
       "id": "NUM-023",
@@ -654,12 +749,15 @@
       "trditev": "abs(x+y)≤abs(x)+abs(y)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_023",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : |x+y| ≤ |x|+|y|",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-024",
@@ -669,12 +767,15 @@
       "trditev": "d(x,y)=abs(x−y)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_024",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : dist x y = |x-y|",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-025",
@@ -684,12 +785,15 @@
       "trditev": "abs(x)=a ↔ x=a ∨ x=−a",
       "pogoji": "a≥0; pri a<0 brez rešitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_025",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x a : ℝ) : (0 ≤ a → (|x| = a ↔ x=a ∨ x= -a)) ∧ (a < 0 → |x| ≠ a)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-026",
@@ -699,12 +803,15 @@
       "trditev": "abs(x)<a ↔ −a<x<a; abs(x)>a ↔ x<−a ∨ x>a",
       "pogoji": "a>0; ločeno ≤ in ≥ ter a=0, a<0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.num_026",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x a : ℝ) : (|x| < a ↔ -a < x ∧ x < a) ∧ (|x| ≤ a ↔ -a ≤ x ∧ x ≤ a) ∧ (a < |x| ↔ x < -a ∨ a < x) ∧ (a ≤ |x| ↔ x ≤ -a ∨ a ≤ x)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "NUM-027",
@@ -864,14 +971,17 @@
       "trditev": "(a+b)²=a²+2ab+b²",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kvadrat_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-002",
@@ -881,14 +991,17 @@
       "trditev": "(a−b)²=a²−2ab+b²",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kvadrat_razlike"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : (a-b)^2=a^2-2*a*b+b^2",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-003",
@@ -898,14 +1011,17 @@
       "trditev": "a²−b²=(a−b)(a+b)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.vsota_krat_razlika"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : a^2-b^2=(a-b)*(a+b)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-004",
@@ -915,14 +1031,17 @@
       "trditev": "(a+b)³=a³+3a²b+3ab²+b³",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kub_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : (a+b)^3=a^3+3*a^2*b+3*a*b^2+b^3",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-005",
@@ -932,14 +1051,17 @@
       "trditev": "(a−b)³=a³−3a²b+3ab²−b³",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_005",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.kub_razlike"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : (a-b)^3=a^3-3*a^2*b+3*a*b^2-b^3",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-006",
@@ -949,14 +1071,17 @@
       "trditev": "a³+b³=(a+b)(a²−ab+b²)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.vsota_kubov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : a^3+b^3=(a+b)*(a^2-a*b+b^2)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-007",
@@ -966,14 +1091,17 @@
       "trditev": "a³−b³=(a−b)(a²+ab+b²)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.razlika_kubov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : a^3-b^3=(a-b)*(a^2+a*b+b^2)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-008",
@@ -1017,15 +1145,18 @@
       "trditev": "ab+ac=a(b+c); ax+ay+bx+by=(a+b)(x+y)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_010",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.distributivnost",
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.vsak_z_vsakim"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c x y : ℝ) : a*b+a*c=a*(b+c) ∧ a*x+a*y+b*x+b*y=(a+b)*(x+y)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-011",
@@ -1035,14 +1166,17 @@
       "trditev": "ab=0 ↔ a=0 ∨ b=0",
       "pogoji": "ℝ ali ℂ",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.produkt_nic"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : a*b=0 ↔ a=0 ∨ b=0",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-012",
@@ -1052,12 +1186,15 @@
       "trditev": "a=b ↔ a+c=b+c; a=b ↔ ac=bc",
       "pogoji": "za drugo c≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c : ℝ) (hc : c ≠ 0) : (a=b ↔ a+c=b+c) ∧ (a=b ↔ a*c=b*c)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := alg_012 2 2 3 (by norm_num)"
     },
     {
       "id": "ALG-013",
@@ -1067,12 +1204,15 @@
       "trditev": "ax+b=0 ↔ x=−b/a",
       "pogoji": "a≠0; a=0: vse ali nobena glede na b; parametri [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0))",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-014",
@@ -1112,12 +1252,15 @@
       "trditev": "a=b ⇒ a²=b²; a²=b² ↔ a=b ∨ a=−b",
       "pogoji": "realno; povratna smer a=b le z istim predznakom",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_016",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) : (a=b → a^2=b^2) ∧ (a^2=b^2 ↔ a=b ∨ a= -b)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "ALG-017",
@@ -1127,12 +1270,15 @@
       "trditev": "p(x)/q(x)=r(x)/s(x) ↔ p(x)s(x)=r(x)q(x)",
       "pogoji": "q(x),s(x)≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.alg_017",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(p q r s : ℝ) (hq : q ≠ 0) (hs : s ≠ 0) : p/q=r/s ↔ p*s=r*q",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := alg_017 1 2 2 4 (by norm_num) (by norm_num)"
     },
     {
       "id": "ALG-018",
@@ -1157,14 +1303,17 @@
       "trditev": "a^m a^n=a^(m+n)",
       "pogoji": "naravni eksponenti; za cele a≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.potenci"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n)",
+      "obseg_osnutka": "delno: naravni eksponenti",
+      "prica": null
     },
     {
       "id": "POW-002",
@@ -1189,12 +1338,15 @@
       "trditev": "(a^m)^n=a^(mn)",
       "pogoji": "naravni eksponenti; za realne eksponente a>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_003",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n)",
+      "obseg_osnutka": "delno: naravni eksponenti",
+      "prica": null
     },
     {
       "id": "POW-004",
@@ -1204,12 +1356,15 @@
       "trditev": "(ab)^n=a^n b^n; (a/b)^n=a^n/b^n",
       "pogoji": "n naraven; b≠0 za količnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) (n : ℕ) (_hb : b ≠ 0) : (a*b)^n=a^n*b^n ∧ (a/b)^n=a^n/b^n",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := pow_004 2 3 4 (by norm_num)"
     },
     {
       "id": "POW-005",
@@ -1234,14 +1389,17 @@
       "trditev": "(√a)²=a",
       "pogoji": "a≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Koreni.kvadrat_korena"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a : ℝ) (ha : 0 ≤ a) : (Real.sqrt a)^2=a",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := pow_006 0 (by norm_num)"
     },
     {
       "id": "POW-007",
@@ -1251,14 +1409,17 @@
       "trditev": "√(a²)=abs(a)",
       "pogoji": "a realen",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_007",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Koreni.koren_kvadrata"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x : ℝ) : Real.sqrt (x^2)=|x|",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "POW-008",
@@ -1268,14 +1429,17 @@
       "trditev": "√(ab)=√a√b",
       "pogoji": "a,b≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Koreni.koren_produkta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt (a*b)=Real.sqrt a*Real.sqrt b",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := pow_008 0 4 (by norm_num) (by norm_num)"
     },
     {
       "id": "POW-009",
@@ -1285,14 +1449,17 @@
       "trditev": "√(a/b)=√a/√b",
       "pogoji": "a≥0, b>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_009",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_2.Koreni.koren_kolicnika"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) : Real.sqrt (a/b)=Real.sqrt a/Real.sqrt b",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := pow_009 4 9 (by norm_num) (by norm_num)"
     },
     {
       "id": "POW-010",
@@ -1357,12 +1524,15 @@
       "trditev": "√u=v ↔ u=v² ∧ v≥0",
       "pogoji": "u,v realna; šolski pogoj u≥0 sledi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.pow_013",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(u v : ℝ) : (0 ≤ u ∧ Real.sqrt u = v) ↔ (u=v^2 ∧ 0 ≤ v)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "GEO-001",
@@ -2122,12 +2292,15 @@
       "trditev": "g(x)=a f(b(x−h))+k",
       "pogoji": "b≠0; preslikava točke (u,v)→(u/b+h,av+k)",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_004",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(f : ℝ → ℝ) (a b h k u : ℝ) (hb : b ≠ 0) : a*f (b*((u/b+h)-h))+k = a*f u+k",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)"
     },
     {
       "id": "FUN-005",
@@ -2287,12 +2460,15 @@
       "trditev": "rešitve so presek množic rešitev",
       "pogoji": "[VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_015",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(α : Type) (P Q : α → Prop) (x : α) : x ∈ ({x | P x} ∩ {x | Q x} : Set α) ↔ P x ∧ Q x",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-016",
@@ -2337,12 +2513,15 @@
       "trditev": "ax²+bx+c=a(x+b/(2a))²−D/(4a)",
       "pogoji": "a≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_018",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": "example := fun_018 2 4 1 3 (by norm_num)"
     },
     {
       "id": "FUN-019",
@@ -2672,12 +2851,15 @@
       "trditev": "sin²x+cos²x=1",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_040",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-041",
@@ -2749,15 +2931,18 @@
       "trditev": "sin(x±y)=sin x cos y±cos x sin y",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_045",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_vsote",
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_razlike"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : Real.sin (x+y)=Real.sin x*Real.cos y+Real.cos x*Real.sin y ∧ Real.sin (x-y)=Real.sin x*Real.cos y-Real.cos x*Real.sin y",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-046",
@@ -2767,15 +2952,18 @@
       "trditev": "cos(x±y)=cos x cos y∓sin x sin y",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_046",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_vsote",
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_razlike"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : Real.cos (x+y)=Real.cos x*Real.cos y-Real.sin x*Real.sin y ∧ Real.cos (x-y)=Real.cos x*Real.cos y+Real.sin x*Real.sin y",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-047",
@@ -2803,15 +2991,18 @@
       "trditev": "sin 2x=2sin x cos x; cos 2x=cos²x−sin²x=1−2sin²x=2cos²x−1",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_048",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_dvojnega",
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x : ℝ) : Real.sin (2*x)=2*Real.sin x*Real.cos x ∧ Real.cos (2*x)=Real.cos x^2-Real.sin x^2 ∧ Real.cos (2*x)=1-2*Real.sin x^2 ∧ Real.cos (2*x)=2*Real.cos x^2-1",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-049",
@@ -2853,15 +3044,18 @@
       "trditev": "sin x+sin y=2sin((x+y)/2)cos((x−y)/2)",
       "pogoji": "razlika sinusov analogno; [VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_051",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_plus_sin",
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_minus_sin"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : Real.sin x+Real.sin y=2*Real.sin ((x+y)/2)*Real.cos ((x-y)/2) ∧ Real.sin x-Real.sin y=2*Real.cos ((x+y)/2)*Real.sin ((x-y)/2)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-052",
@@ -2871,14 +3065,17 @@
       "trditev": "cos x+cos y=2cos((x+y)/2)cos((x−y)/2)",
       "pogoji": "[VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_052",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.cos_plus_cos"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : Real.cos x+Real.cos y=2*Real.cos ((x+y)/2)*Real.cos ((x-y)/2)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-053",
@@ -2888,14 +3085,17 @@
       "trditev": "cos x−cos y=−2sin((x+y)/2)sin((x−y)/2)",
       "pogoji": "[VR]",
       "oznaka": "VR poudarek",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_053",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.cos_minus_cos"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : Real.cos x-Real.cos y= -2*Real.sin ((x+y)/2)*Real.sin ((x-y)/2)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-054",
@@ -2905,12 +3105,15 @@
       "trditev": "2sin x cos y=sin(x+y)+sin(x−y); 2cos x cos y=cos(x+y)+cos(x−y); 2sin x sin y=cos(x−y)−cos(x+y)",
       "pogoji": "[VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_054",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(x y : ℝ) : 2*Real.sin x*Real.cos y=Real.sin (x+y)+Real.sin (x-y) ∧ 2*Real.cos x*Real.cos y=Real.cos (x+y)+Real.cos (x-y) ∧ 2*Real.sin x*Real.sin y=Real.cos (x-y)-Real.cos (x+y)",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "FUN-055",
@@ -3536,14 +3739,17 @@
       "trditev": "D(c)=0; D(x)=1",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_002",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_x_in_konstante"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(c x : ℝ) : HasDerivAt (fun x : ℝ => x) 1 x ∧ HasDerivAt (fun _ : ℝ => c) 0 x",
+      "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
+      "prica": null
     },
     {
       "id": "DER-003",
@@ -4005,15 +4211,18 @@
       "trditev": "∫sin x dx=−cos x+C; ∫cos x dx=sin x+C",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_006",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_cos",
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_sin"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(C x : ℝ) : HasDerivAt (fun x => -Real.cos x+C) (Real.sin x) x ∧ HasDerivAt (fun x => Real.sin x+C) (Real.cos x) x",
+      "obseg_osnutka": "delno: lokalni odvod primitive; enolicnost na intervalu ločeno",
+      "prica": null
     },
     {
       "id": "INT-007",
@@ -4679,15 +4888,18 @@
       "trditev": "σ=√σ²",
       "pogoji": "varianca≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "kandidat_nepregledan",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.Statistika.sigma_iz_variance",
         "Evklid.Lekcije.MAT_SS_4.Statistika.varianca_nenegativna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "formalni_tip": "(v : ℝ) (hv : 0 ≤ v) : 0 ≤ Real.sqrt v ∧ (Real.sqrt v)^2=v",
+      "obseg_osnutka": "delno: lastnost korena, povezava s podatki se manjka",
+      "prica": "example := sta_008 0 (by norm_num)"
     },
     {
       "id": "STA-009",
