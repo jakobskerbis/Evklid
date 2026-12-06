@@ -140,27 +140,56 @@ function start() {
 // Zahteve gredo v proces po vrsti: rok vsake teče šele, ko je poslana (sicer bi čakajoče v vrsti, npr. kartice
 // iz zapiskov s Promise.all, potekle in ubile proces sredi dela).
 let queue = Promise.resolve();
-// opts.rok (ms od epohe, neobvezno): klic, ki pride na vrsto po roku, se ne izvede; med izvajanjem velja krajši od
-// rokov (klicatelj s proračunom, npr. sodba v klepetu, tako ne zadrži skupne vrste drugim učencem do 9 s).
+// opts.rok (ms od epohe, neobvezno): klic, ki pride na vrsto po roku, se ne izvede. Klicatelj s proračunom (sodba v
+// klepetu) dobi ob izteku proračuna »brez sodbe«, proces pa računa naprej: ne ubijemo ga (ponovni zagon SymPy bi stal
+// naslednjega učenca), vrsta pa počaka na njegov odgovor ali na skupni rok (pregled 4, P2).
 export function casCheck(op, args, opts = {}) {
-  const r = queue.then(() => (opts.rok && opts.rok - Date.now() < 50 ? { ok: null, why: "proračun časa" } : casCheckNow(op, args, opts)));
-  queue = r.catch(() => {});
-  return r;
+  let konec;
+  const koncano = new Promise((res) => (konec = res));
+  const r = queue.then(() => {
+    if (opts.rok && opts.rok - Date.now() < 50) {
+      konec();
+      return { ok: null, why: "proračun časa" };
+    }
+    return casCheckNow(op, args, opts, konec);
+  });
+  queue = r.then(() => koncano, () => konec()).catch(() => {});
+  if (!opts.rok) return r;
+  // klicatelj s proračunom ne čaka v vrsti dlje od roka (ko pride na vrsto, se zahteva po roku ne izvede)
+  let t;
+  const rok = new Promise((res) => (t = setTimeout(() => res({ ok: null, why: "proračun časa" }), Math.max(0, opts.rok - Date.now()))));
+  return Promise.race([r, rok]).finally(() => clearTimeout(t));
 }
 
-async function casCheckNow(op, args, opts = {}) {
+async function casCheckNow(op, args, opts = {}, konec = () => {}) {
   if (!(await start()) || !proc) {
     izpadi.ni_na_voljo++;
+    konec();
     return { ok: null, why: "preverjevalnik ni na voljo" };
   }
-  // zagon procesa je lahko porabil proračun klicatelja: zahteve ne pošljemo (sicer bi nov proces takoj ubili)
-  if (opts.rok && opts.rok - Date.now() < 50) return { ok: null, why: "proračun časa" };
+  // zagon procesa je lahko porabil proračun klicatelja: zahteve ne pošljemo
+  if (opts.rok && opts.rok - Date.now() < 50) {
+    konec();
+    return { ok: null, why: "proračun časa" };
+  }
   const id = ++seq;
   const p = proc;
   // proračun klicatelja, krajši od roka: ob izteku je to odpoved klicatelja, ne izpad preverjevalnika (Straža)
   const proracun = opts.rok ? opts.rok - Date.now() : Infinity;
-  const kratek = proracun < TIMEOUT_MS();
   return new Promise((resolve) => {
+    let odgovorjeno = false;
+    const odgovori = (v) => {
+      if (!odgovorjeno) {
+        odgovorjeno = true;
+        resolve(v);
+      }
+    };
+    const proracunTimer = proracun < TIMEOUT_MS() ? setTimeout(() => odgovori({ ok: null, why: "proračun časa" }), Math.max(50, proracun)) : null;
+    const koncaj = (v) => {
+      clearTimeout(proracunTimer);
+      odgovori(v);
+      konec();
+    };
     const timer = setTimeout(() => {
       waiting.delete(id);
       // Zataknjen proces (npr. ogromen izraz): ubijemo ga, naslednji klic zažene novega.
@@ -169,20 +198,18 @@ async function casCheckNow(op, args, opts = {}) {
         proc = null;
         ready = null;
       }
-      if (!kratek) {
-        neuspeh("rok");
-        izpadi.rok++;
-      }
-      resolve({ ok: null, why: kratek ? "proračun časa" : "prepočasno" });
-    }, kratek ? Math.max(50, proracun) : TIMEOUT_MS());
-    waiting.set(id, { resolve, timer });
+      neuspeh("rok");
+      izpadi.rok++;
+      koncaj({ ok: null, why: "prepočasno" });
+    }, TIMEOUT_MS());
+    waiting.set(id, { resolve: koncaj, timer });
     try {
       p.stdin.write(JSON.stringify({ id, op, args: args.map(String) }) + "\n");
     } catch {
       clearTimeout(timer);
       waiting.delete(id);
       izpadi.ni_na_voljo++;
-      resolve({ ok: null, why: "preverjevalnik ni na voljo" });
+      koncaj({ ok: null, why: "preverjevalnik ni na voljo" });
     }
   });
 }

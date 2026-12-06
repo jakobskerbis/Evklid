@@ -2,7 +2,7 @@
 // Stikalo EVKLID_SODBA_CAS=1 (privzeto izklopljeno). Načelo: nikoli lažna potrditev; ob dvomu brez sodbe.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { casAvailable, casStop } from "../server/cas.js";
+import { casAvailable, casStop, casCheck, casIzpadi } from "../server/cas.js";
 import { presolve, looksLikeTask } from "../server/live-check.js";
 import { stepVerdict } from "../server/sodba-koraka.js";
 import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../server/preverjanje/naloga.js";
@@ -131,8 +131,8 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   const izid = povzemiCas(await izmeriCas(nabori({ isto: true })));
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
-  assert.ok(izid.matura.sodba >= 46, `matura ${izid.matura.sodba}/121`);
-  assert.ok(izid["v2-isto"].sodba >= 14, `v2-isto ${izid["v2-isto"].sodba}/55`);
+  assert.ok(izid.matura.sodba >= 45, `matura ${izid.matura.sodba}/121`);
+  assert.ok(izid["v2-isto"].sodba >= 12, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
 });
 
@@ -256,4 +256,46 @@ test("app.js: sodba SymPy na vprašanje ne naredi trditve (brez ponovnega odgovo
   const on = await klepet(["Reši enačbo 3x - 7 = 11.", "x = 5?"], { stikalo: true });
   assert.equal(on.klici.filter((k) => k.vrsta === "chat").length, 2, "en odgovor na sporočilo");
   assert.match(on.klici.at(-1).vsebina, /preverjen_racun/);
+});
+
+test("četrti pregled: potrditev le, ko je prebrano vse besedilo (neprebrano število ali beseda → brez potrditve)", { skip }, async () => {
+  const L = "Reši enačbo log_2(x) = 3.";
+  const K = "Reši enačbo x^2 - 5x + 6 = 0.";
+  const S = "Reši sistem enačb x + y = 5 in x - y = 1.";
+  const nePravilno = [
+    kasneje(L, "x = 8 ali pa 6"), kasneje(L, "x = 8; 6"), kasneje(L, "x = 8\n6"), kasneje(L, "x je 8 ali 6"),
+    kasneje(L, "x = 8, mogoče tudi 6"), kasneje(L, "x = 8 ali x = \\frac{12}{2}"),
+    kasneje("Reši enačbo 2^x = 8.", "x = 3\nx = log_2 8 = 4"),
+    prvo(`${L} Dobil sem x = 8 ali pa 6`),
+    prvo(`${K}\nx = 2 ali x = 3, a 3 ne pride v poštev`),
+    prvo(`${K}\nx = 2 ali x = 3\nkončna rešitev: x = 2`), prvo(`${K}\nx = 2 ali x = 3\nR: x = 2`),
+    prvo(`${K}\nx = 2 ali x = 3\nodgovor: 2`),
+    prvo("Reši enačbo x^2 = 9.\nx = 3\nx = -3 ni ok"), prvo("Reši enačbo x^2 = 9.\nx = ±3 ali 4"),
+    prvo("Reši enačbo x^2 = 9.\nx = 3, -3 in 0"),
+    prvo("Reši enačbo 2x + 3 = 11. x = 4 ali 5?"), prvo("Reši enačbo 2x + 3 = 11. Jaz imam x = 5, sošolka x = 4."),
+    prvo("Reši neenačbo x^2 > 4.\nx > 2 in x < -2"), prvo("Reši neenačbo x^2 > 4.\nx > 2 ali x < -2, x < -2 ne velja"),
+    prvo(`${S}\nx = 3\ny = 2 ali 4`), prvo(`${S}\nx = 3, y = 2 ali x = 1, y = 4`),
+    kasneje("Odvajaj f(x) = x^3 - 2x.", "f'(x) = 3x^2 - 2, f''(x) = 3"),
+    kasneje("Odvajaj f(x) = x^2 sin x.", "(uv)' = u'v' \nf'(x) = 2x sin x + x^2 cos x"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // presek »in« ni napaka (lažna zavrnitev, P1): brez sodbe
+  assert.notEqual(vrsta(await kasneje("Reši neenačbo x^2 - 4 < 0.", "x > -2 in x < 2")), "napacno");
+  // pravilni odgovori ostanejo potrjeni
+  assert.equal(vrsta(await prvo(`${K}\n(x-2)(x-3)=0 → x = 2, x = 3`)), "pravilno");
+  assert.equal(vrsta(await kasneje(K, "x1 = 2, x2 = 3")), "pravilno");
+  assert.equal(vrsta(await prvo("Reši neenačbo x^2 > 4.\nx > 2 ali x < -2")), "pravilno");
+});
+
+test("pregled 4 (P2): iztek proračuna klicatelja ne ubije skupnega procesa SymPy in ni izpad", { skip }, async () => {
+  const pred = casIzpadi();
+  // izraz, ki ga SymPy ne izračuna v 60 ms
+  const r = await casCheck("equal", ["sin(x)**40*cos(x)**40 - (sin(2*x)/2)**40", "0"], { rok: Date.now() + 60 });
+  assert.ok(r.ok === null || r.ok === true, JSON.stringify(r));
+  const z = await casCheck("equal", ["(x+1)**2", "x**2+2*x+1"]);
+  assert.equal(z.ok, true);
+  const po = casIzpadi();
+  assert.equal(po.rok, pred.rok);
+  assert.equal(po.sesutje, pred.sesutje);
+  assert.equal((await casCheck("equal", ["1", "1"], { rok: Date.now() - 1 })).why, "proračun časa");
 });

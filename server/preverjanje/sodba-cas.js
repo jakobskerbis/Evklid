@@ -108,14 +108,7 @@ function nalogaVars(n) {
 
 // Učenčeve trditve: verige (»a = b = c«) in relacije; dvomljive in hipotetične izpustimo.
 function trditve(text) {
-  // »8 je 2^3«, »f(-x) je -x^3 - x«: »je« med zapisoma je enačaj
-  // vrstica, ki se začne z »=«, nadaljuje verigo prejšnje (»f'(x) = …\n= …«)
-  const t = izTeX(text)
-    .replace(/\n[ \t]*(?==)/g, " ")
-    // vprašanje na koncu vrstice (»… a je to to?«, »… je prav?«, »… ok?«) ni del zapisa
-    .replace(/[,\s]+(?:(?:a|ali)\s+)?(?:je\s+)?(?:to\s+)?(?:to|prav|pravilno|ok|okej|res|kajne|ne)\s*\?+[ \t]*$/gimu, "?")
-    // »je« med zapisoma je enačaj, za besedo (»rezultat je f'(x) = …«) pa ne
-    .replace(/(\S*[\d)a-zA-Z²³^])\s+je\s+(?=[-+(]?[\d(a-zA-Z√π])/g, (m, pred) => (/\p{L}{3,}$/u.test(pred) ? m : `${pred} = `));
+  const t = normaliziraj(text);
   // citat z zavrnitvijo (»sošolec je napisal »x = 5«, kar je narobe«): ni učenčeva trditev (kot SKIP_LINE v live-check)
   const vrstice = t.split(/\n+/);
   return deliTrditev(t).filter((d) => {
@@ -123,6 +116,75 @@ function trditve(text) {
     const vr = vrstice[d.vr ?? 0] || "";
     return d.zavrnjen || !(/[»«"„“”]/.test(vr) && SKIP_LINE.test(vr));
   });
+}
+
+function normaliziraj(text) {
+  // »8 je 2^3«, »f(-x) je -x^3 - x«: »je« med zapisoma je enačaj
+  // vrstica, ki se začne z »=«, nadaljuje verigo prejšnje (»f'(x) = …\n= …«)
+  return izTeX(text)
+    .replace(/\n[ \t]*(?==)/g, " ")
+    // vprašanje na koncu vrstice (»… a je to to?«, »… je prav?«, »… ok?«) ni del zapisa
+    .replace(/[,\s]+(?:(?:a|ali)\s+)?(?:je\s+)?(?:to\s+)?(?:to|prav|pravilno|ok|okej|res|kajne|ne)\s*\?+[ \t]*$/gimu, "?")
+    // »je« med zapisoma je enačaj, za besedo (»rezultat je f'(x) = …«) pa ne
+    .replace(/(\S*[\d)a-zA-Z²³^])\s+je\s+(?=[-+(]?[\d(a-zA-Z√π])/g, (m, pred) => (/\p{L}{3,}$/u.test(pred) ? m : `${pred} = `));
+}
+
+// Potrditev celote (»pravilno«) le, ko je prebrano VSE učenčevo besedilo (četrti neodvisni pregled: krpanje posameznih
+// besed ne zadošča). Vsak zapis mora biti razumljen, vsako število mora biti v zapisu, ki smo ga prebrali, vsaka beseda
+// zunaj zapisov pa nevtralna (uvod, vezniki, imena nalog). Karkoli drugega (»sošolka x = 4«, »x = 8 ali pa 6«,
+// »x = ±3«, »f''(x) = 3«, »mogoče«, »izpade«) pomeni: brez potrditve. Napake (»napačno«) to ne omejuje.
+const NEVTRALNE = new Set(("dobil dobila dobili dobim dobimo dobiš dobi sem si je so sta smo ste imam mam ima imaš rezultat rezultata " +
+  "rezultati moj moja moje moji moj rešitev rešitvi rešitve odgovor odgovora torej zato potem nato tako in ali oziroma ozr pa ter " +
+  "sledi ostane ostaneta skupaj prav pravilno ok okej oke a to tega kajne res mislim da prišel prišla izšlo mi končno končni " +
+  "končna končen enačba enačbe enačbo neenačba neenačbe sistem sistema odvod odvoda integral integrala zdaj najprej preizkus " +
+  "pogoj pogoji kandidat kandidata kandidati vstavim vstavimo rešujem računam izračunam rešim odvajam integriram poenostavim " +
+  "razstavim izračunal izračunala rešil rešila za tudi še že hvala prosim lahko preveriš preveri vrednost vrednosti funkcija " +
+  "funkcije ničla ničle ničli teme ekstrem definicijsko definicijskem območje območju v na ga jo je pravilen pravilna " +
+  "večje večji večja manjše manjši manjša od").split(/\s+/));
+const IMENA_FN = /^(?:sin|cos|tan|tg|cot|ctg|log|ln|lg|sqrt|exp|arcsin|arccos|arctan|arctg|abs|π|pi)$/i;
+const ENOTA_BESEDA = /^(?:[kcmdµ]?(?:m|g|s|l|L)|h|min|t|ha|mol|N|J|W|V|A|Pa|Hz|K|eur\p{L}*|evr\p{L}*|lit\p{L}*)$/u;
+function vsePrebrano(besedilo, deli, n) {
+  // besedno opisan korak (»prečrtam 9 zgoraj in spodaj«) da le sodbo »rezultat«: ni del branja odgovora
+  const besedni = new Set(besedniKoraki(besedilo));
+  const vrstice = String(besedilo).split("\n");
+  deli = deli.filter((d) => !besedni.has((vrstice[d.vr ?? 0] || "").trim()));
+  besedilo = vrstice.filter((v) => !besedni.has(v.trim())).join("\n");
+  // primerjava kandidata z mejo (»x = 7/3, je večje od 1«) je preizkus pogoja, ne odgovor
+  deli = deli.map((d) => (/^od\s/.test(d.zapis) && /(?:večj|manjš)\p{L}*$/u.test(d.pred) ? { ...d, pogoj: true } : d));
+  let ostanek = izTeX(normaliziraj(besedilo)).replace(/[−–—]/g, "-").replace(/\s*(?:→|⇒|⟹|=>)\s*/g, ", ");
+  // daljši zapisi najprej, da »9« ne odreže dela »19/95«
+  for (const d of [...deli].sort((a, b) => b.zapis.length - a.zapis.length)) {
+    const i = ostanek.indexOf(d.zapis);
+    if (i >= 0) ostanek = `${ostanek.slice(0, i)} ${ostanek.slice(i + d.zapis.length)}`;
+  }
+  if (/\d/.test(ostanek)) return false;
+  if (deli.some((d) => d.zavrnjen)) ostanek = ostanek.replace(new RegExp(ZAVRNE.source, "giu"), " ");
+  const nv = nalogaVars(n);
+  for (const w of ostanek.match(/\p{L}+/gu) || []) {
+    if (NEVTRALNE.has(w.toLowerCase()) || IMENA_FN.test(w) || ENOTA_BESEDA.test(w)) continue;
+    if (/^[a-zA-Z]$/.test(w) && (nv.includes(w) || /[knC]/.test(w))) continue;
+    return false;
+  }
+  const enacbe = ["enacba", "neenacba", "sistem"].includes(n.vrsta);
+  // zavrnjen kandidat, ki je hkrati v odgovoru (»x = 2 ali x = 3, a 3 ne pride v poštev«): odgovor si nasprotuje
+  const vrednost = (z) => (n.x && resena(z, n.x)) || vSympy(z) || z.replace(/\s+/g, "");
+  const sprejete = new Set(deli.filter((d) => !d.zavrnjen && !d.pogoj).map((d) => vrednost(d.zapis)));
+  if (enacbe && deli.some((d) => d.zavrnjen && sprejete.has(vrednost(d.zapis)))) return false;
+  for (const d of deli) {
+    if (d.zavrnjen || d.pogoj) continue;
+    const r = relacija(d.zapis);
+    if (!r) return false;
+    // golo število pri enačbi (»x = 8 ali pa 6«, »odgovor: 2«, »y = 2 ali 4«): ne vemo, čemu pripada
+    if (enacbe && !r.rels.length) return false;
+    for (const p of r.rels.length ? r.deli : [d.zapis]) {
+      // oznake »f'(x)«, »y'«, »f(2)«; drugi odvod (»f''(x)«) in pravila s črtico (»(uv)'«) niso prebrani
+      if (/^\s*(?:[a-z]\s*'\s*\(\s*x\s*\)|y\s*'|[a-z]\s*\([^()']*\))\s*$/.test(p)) continue;
+      if (!vSympy(p.replace(/≤/g, "<=").replace(/≥/g, ">="), { stopinje: n.stopinje })) return false;
+    }
+    // rešena oblika neznanke z več deli (»x = log_2 8 = 4«) ni končni odgovor, ki bi ga prebrali
+    if (["enacba", "neenacba", "sistem"].includes(n.vrsta) && r.deli.length > 2 && nv.includes(r.deli[0].trim())) return false;
+  }
+  return true;
 }
 
 // Golo število (»58«, »58?«, »58, ne?«) na inštruktorjevo vprašanje z računom (»Koliko je $7 \\cdot 8$?«): sodba-koraka ga
@@ -181,7 +243,7 @@ export async function sodbaCas(text, opts = {}) {
       if (c.ok === false) dodaj({ ok: false, kaj: `the student's value $${kandidat}$ for $${vz}$ is wrong`, how: c.how });
       else if (c.ok === true && c.how === "symbolic") dodaj({ ok: true, kaj: `the student's value $${kandidat}$ for $${vz}$ is correct`, how: c.how, ref: true });
     }
-    return sklep(ug, deli, { koncni: true, besedilo }, t0);
+    return sklep(ug, deli, { koncni: true, besedilo, n }, t0);
   }
 
   // 2. Definicije funkcij (»f(2) = 8 - 16 + 3 = -5«, »f(-x) = x^2 - 3«): vrednost proti definiciji naloge.
@@ -277,7 +339,7 @@ export async function sodbaCas(text, opts = {}) {
   await diskriminanta(opts2, besedilo);
   // 5. Verige z enotami (»72 km/h = 72 · 3,6 = 259,2 m/s«): le napaka, nikoli potrditev.
   await enote(opts2);
-  return sklep(ug, deli, { koncni, besedilo, nepreverjenoPravilo }, t0);
+  return sklep(ug, deli, { koncni, besedilo, nepreverjenoPravilo, n }, t0);
 }
 
 // Izid iz ugotovitev: prva napaka odloči; sicer nepopolno; »pravilno« le s potrjenim končnim odgovorom proti nalogi.
@@ -291,7 +353,7 @@ export function besedniKoraki(text) {
     .filter((v) => v && BESEDNI_KORAK.test(v.replace(/[^:]*$/, (m) => (/[=<>≤≥]/.test(m) ? "" : m)) || v));
 }
 
-function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "" }, t0) {
+function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = null }, t0) {
   const napaka = ug.find((u) => u.ok === false);
   const how = (us) => (us.some((u) => u.how === "sampled") ? "sampled" : us.some((u) => u.how === "numeric") ? "numeric" : "symbolic");
   const ms = Date.now() - t0;
@@ -309,6 +371,8 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "" }, t0
   if (koncni && ref.length && ref.every((u) => u.how === "symbolic" || u.zaokrozeno)) {
     const finding = ref.map((u) => u.kaj).slice(0, 2).join("; ");
     const h = how(ref);
+    // brez potrditve, ko ni prebrano vse besedilo (vsePrebrano)
+    if (n && !vsePrebrano(besedilo, deli, n)) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
     const opis = nepreverjenoPravilo ? [nepreverjenoPravilo] : besedniKoraki(besedilo);
     if (opis.length) {
       // rezultat je preverjen, besedno opisan postopek pa ne: ni potrditve celote
@@ -606,6 +670,10 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
       const zadnja = skupine.at(-1);
       const zc = zadnja.map((v) => `${x} = ${v}`).join(" ali ");
       const cz = await cas("korak", [naloga, zc, x, obm]);
+      // vrstice se prekrivajo (»x = 2 ali x = 3« … »končna rešitev: x = 2«), zadnja pa ni množica rešitev: ne
+      // združujemo (združimo le dopolnjujoče se vrstice »x1 = 2« / »x2 = 5«)
+      const prekrivanje = skupine.some((g, i) => skupine.slice(i + 1).some((h) => h.some((v) => g.includes(v))));
+      if (prekrivanje && !(cz.ok === true && cz.vrsta === "ekvivalenca")) return false;
       if (cz.ok === true && cz.vrsta === "ekvivalenca") {
         for (const g of skupine.slice(0, -1)) {
           if (g.every((v) => zadnja.includes(v))) continue;
@@ -632,6 +700,8 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     if (koncne.some((k) => typeof k === "string")) return false;
     const dels = new Set(koncne.map((k) => k.del));
     if (dels.size !== 1) return false; // končni odgovor mora biti v enem delu sporočila
+    // »x > 2 in x < -2« je presek, ne unija: ne beremo ga kot »ali«
+    if (koncne.length > 1 && /(?<!\p{L})(?:in|ter|and|hkrati)(?!\p{L})|∧/iu.test(normaliziraj(besedilo))) return false;
     claim = koncne.map((k) => k.rel).join(" ali ");
   }
   const c = await cas("korak", [naloga, claim, x, obm]);
@@ -660,12 +730,18 @@ function zabelezi(c, claim, dodaj, { druzina = false, prevTutor = "", delNaloge 
 async function sistem({ n, deli, cas, dodaj, drugaNaloga, pre }) {
   if (drugaNaloga) return false;
   const vals = {};
+  let nepreverjeno = false; // nasprotujoči si vrednosti (»y = 2 … y = 4«) ali korak, ki ga ne preverimo (»2x = 7«)
   for (const d of deli) {
     if (d.zavrnjen) continue;
+    let resen = false;
     for (const v of n.vars) {
       const r = resena(d.zapis, v);
-      if (r !== null && !(v in vals)) vals[v] = r;
+      if (r === null) continue;
+      resen = true;
+      if (!(v in vals)) vals[v] = r;
+      else if (vals[v] !== r) nepreverjeno = true;
     }
+    if (!resen && /[=<>]/.test(d.zapis)) nepreverjeno = true;
   }
   const imena = Object.keys(vals);
   if (!imena.length) return false;
@@ -673,6 +749,7 @@ async function sistem({ n, deli, cas, dodaj, drugaNaloga, pre }) {
     const claim = n.vars.map((v) => `${v}=${vals[v]}`).join(", ");
     const c = await cas("solve", [n.enacbe.join(", "), n.vars.join(", "), claim]);
     if (c.ok === true && c.how === "symbolic") {
+      if (nepreverjeno) return false;
       dodaj({ ok: true, kaj: `the student's solution ${claim} is the solution of the system`, how: c.how, ref: true });
       return true;
     }
@@ -912,8 +989,12 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     if (vs?.wrong) return sv && vs.how !== "symbolic" ? izid(null, v) : izid(vs, v);
     // nepopolno (izgubljena rešitev) in »le rezultat« (besedno opisan korak) imata prednost pred sv »pravilno«
     if (vs?.partial) return izid(vs, v);
+    // »nepopolno« iz stepVerdict na prvem sporočilu (»x = 3, -3 in 0«) velja le, ko ga potrdi SymPy
+    if (sv?.partial) return izid(null, v);
     // zavrnjen kandidat (»x = -3 ni rešitev«): stepVerdict zavrnitev prezre; potrdi le SymPy
     if (sv && (deliTrditev(r.odgovor).some((d) => d.zavrnjen) || ZAVRNE.test(izTeX(r.odgovor)))) return izid(vs, v);
+    // stepVerdict na prvem sporočilu prej ni tekel: njegov »pravilno« velja le, ko ga potrdi tudi SymPy (z vsePrebrano)
+    if (sv && !sv.wrong && !sv.partial) return izid(vs && !vs.wrong && !vs.partial ? vs : null, v);
     return izid(sv || vs, v);
   }
   if (!claimAsked) return null;
