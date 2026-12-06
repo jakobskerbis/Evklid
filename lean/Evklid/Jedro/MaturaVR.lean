@@ -468,10 +468,14 @@ example := num_007 48 18 (by norm_num)
 theorem num_020 (C p : ℝ) : C + C*p/100 = C*(1+p/100) := by ring
 
 
-/-- NUM-027: Delno: absolutna napaka, relativna še odprta. -/
-theorem num_027 (a x e : ℝ) : |a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e := by
-  rw [abs_le]
-  constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
+/-- NUM-027: Absolutna napaka kot interval in relativna napaka kot nenegativni količnik; ekvivalentna absolutna meja pri neničelni pravi vrednosti. -/
+theorem num_027 (a x e : ℝ) : (|a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e) ∧ (x≠0 → 0≤|a-x|/|x| ∧ (|a-x|/|x|≤e ↔ |a-x|≤e*|x|)) := by
+  constructor
+  · rw [abs_le]
+    constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
+  · intro hx
+    have hp : 0<|x| := abs_pos.mpr hx
+    exact ⟨div_nonneg (abs_nonneg _) hp.le, div_le_iff₀ hp⟩
 
 
 /-- NUM-028: Splošni meji vsote in produkta; ne velja kot pravilo za količnik. -/
@@ -735,8 +739,12 @@ theorem fun_047 (x y : ℝ) (hx : Real.cos x ≠ 0) (hy : Real.cos y ≠ 0) :
       Real.tan (x-y)=(Real.tan x-Real.tan y)/(1+Real.tan x*Real.tan y)) := ⟨fun h _ => Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_vsote x y hx hy h,
     fun h _ => Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_razlike x y hx hy h⟩
 
-/-- FUN-049: Kvadrata polovičnega kota; izbira predznaka korena ločeno. -/
-theorem fun_049 (x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2 := (Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.polovicni x).2.2
+/-- FUN-049: Kvadrata polovičnega kota in absolutni vrednosti kot kvadratna korena; predznak določa kvadrant. -/
+theorem fun_049 (x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2 ∧ Real.sqrt ((1-Real.cos x)/2)=|Real.sin (x/2)| ∧ Real.sqrt ((1+Real.cos x)/2)=|Real.cos (x/2)| := by
+  have h := (Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.polovicni x).2.2
+  refine ⟨h.1,h.2,?_,?_⟩
+  · rw [← h.1, Real.sqrt_sq_eq_abs]
+  · rw [← h.2, Real.sqrt_sq_eq_abs]
 
 -- Priče in negativni primeri za nove domenske pogoje.
 example := fun_024 2 8 3 (by norm_num) (by norm_num) (by norm_num)
@@ -1194,8 +1202,25 @@ end
 section
 open Filter Topology Set
 
-/-- SEQ-008: Delno: nepadajoča zaporedja; strogi in obratni znaki posebej. -/
-theorem seq_008 (a : ℕ → ℝ) (h : ∀ n, 0≤a (n+1)-a n) : Monotone a := monotone_nat_of_le_succ (fun n => by linarith [h n])
+/-- SEQ-008: Ekvivalenci predznaka zaporednih razlik z nepadajočo in nenaraščajočo monotonostjo. Stroga monotonost še ločeno. -/
+theorem seq_008 (a : ℕ → ℝ) : ((∀ n, 0≤a (n+1)-a n) ↔ Monotone a) ∧ ((∀ n, a (n+1)-a n≤0) ↔ Antitone a) := by
+  constructor
+  · constructor
+    · intro h
+      exact monotone_nat_of_le_succ (fun n => by linarith [h n])
+    · intro h n
+      have hn := h (Nat.le_succ n)
+      linarith
+  · constructor
+    · intro h
+      have hm : Monotone (fun n => -a n) := monotone_nat_of_le_succ (fun n => by linarith [h n])
+      intro i k hik
+      have hk := hm hik
+      dsimp at hk
+      linarith
+    · intro h n
+      have hn := h (Nat.le_succ n)
+      linarith
 
 /-- SEQ-010: Enostavno in obrestnoobrestno računanje. -/
 theorem seq_010 (G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : ℕ) : G n=G 0*(1+i)^n ∧ G 0+(n:ℝ)*(G 0*i)=G 0*(1+(n:ℝ)*i) := ⟨Evklid.Lekcije.MAT_SS_4.ObrestniRacun.obrestno_stanje G (1+i) h n, by ring⟩
@@ -1209,8 +1234,21 @@ theorem seq_012 (G r a : ℝ) (n : ℕ) (hr : 1<r) (hn : n≠0) : G*r^n=a*((r^n-
 /-- SEQ-013: Delno: rekurzija in zaprta oblika dolga pri r≠1. -/
 theorem seq_013 (D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : D n=G*r^n-a*((r^n-1)/(r-1)) := Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.dolg D G r a hr h0 h n
 
-/-- DER-009: Delno: naravni logaritem; logaritem z drugo osnovo posebej. -/
-theorem der_009 (x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln x hx
+/-- DER-009: Odvod naravnega logaritma in logaritma s pozitivno osnovo, različno od 1, v zapisu ln x / ln a. -/
+theorem der_009 (x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t => Real.log t/Real.log a) (1/(x*Real.log a)) x) := by
+  have hd := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln x hx
+  refine ⟨hd, ?_⟩
+  intro a ha hne
+  have hl : Real.log a≠0 := by
+    intro hz
+    have he := Real.exp_log ha
+    rw [hz, Real.exp_zero] at he
+    exact hne he.symm
+  have h := hd.div_const (Real.log a)
+  have he : (1/x)/Real.log a=1/(x*Real.log a) := by
+    rw [div_div]
+  rw [he] at h
+  exact h
 
 /-- DER-011: Odvodi sinusa, kosinusa, tangensa in kotangensa z izrecnima pogojema imenovalcev. -/
 theorem der_011 (x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt Real.cot (-1/Real.sin x^2) x) := ⟨(Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).1, (Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).2.1, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.primer4_odvod x h).2.2.2⟩

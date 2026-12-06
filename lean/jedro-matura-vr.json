@@ -943,8 +943,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a x e : ℝ) : |a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e",
-      "obseg_osnutka": "Delno: absolutna napaka, relativna še odprta.",
+      "formalni_tip": "(a x e : ℝ) : (|a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e) ∧ (x≠0 → 0≤|a-x|/|x| ∧ (|a-x|/|x|≤e ↔ |a-x|≤e*|x|))",
+      "obseg_osnutka": "Absolutna napaka kot interval in relativna napaka kot nenegativni količnik; ekvivalentna absolutna meja pri neničelni pravi vrednosti.",
       "prica": null
     },
     {
@@ -3859,8 +3859,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2",
-      "obseg_osnutka": "Kvadrata polovičnega kota; izbira predznaka korena ločeno.",
+      "formalni_tip": "(x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2 ∧ Real.sqrt ((1-Real.cos x)/2)=|Real.sin (x/2)| ∧ Real.sqrt ((1+Real.cos x)/2)=|Real.cos (x/2)|",
+      "obseg_osnutka": "Kvadrata polovičnega kota in absolutni vrednosti kot kvadratna korena; predznak določa kvadrant.",
       "prica": null
     },
     {
@@ -4635,8 +4635,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a : ℕ → ℝ) (h : ∀ n, 0≤a (n+1)-a n) : Monotone a",
-      "obseg_osnutka": "Delno: nepadajoča zaporedja; strogi in obratni znaki posebej.",
+      "formalni_tip": "(a : ℕ → ℝ) : ((∀ n, 0≤a (n+1)-a n) ↔ Monotone a) ∧ ((∀ n, a (n+1)-a n≤0) ↔ Antitone a)",
+      "obseg_osnutka": "Ekvivalenci predznaka zaporednih razlik z nepadajočo in nenaraščajočo monotonostjo. Stroga monotonost še ločeno.",
       "prica": null
     },
     {
@@ -4939,8 +4939,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x",
-      "obseg_osnutka": "Delno: naravni logaritem; logaritem z drugo osnovo posebej.",
+      "formalni_tip": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t => Real.log t/Real.log a) (1/(x*Real.log a)) x)",
+      "obseg_osnutka": "Odvod naravnega logaritma in logaritma s pozitivno osnovo, različno od 1, v zapisu ln x / ln a.",
       "prica": null
     },
     {
