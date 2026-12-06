@@ -1425,7 +1425,8 @@ theorem int_012 (a x C : ℝ) (ha : 0<a) : HasDerivAt (fun t => (1/a)*Real.arcta
   have he : (1/a)*(1/(1+(x/a)^2)*(1/a)) = 1/(x^2+a^2) := by
     have h₁ : 1 + (x/a)^2 ≠ 0 := by positivity
     have h₂ : x^2+a^2 ≠ 0 := by positivity
-    field_simp [ha.ne', h₁, h₂] <;> ring
+    field_simp [ha.ne', h₁, h₂]
+    ring
   rw [he] at h'
   exact h'
 
