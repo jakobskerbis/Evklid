@@ -2775,8 +2775,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f=|(c-a)*(f-b)-(d-b)*(e-a)|/2",
-      "obseg_osnutka": "Eksplicitni determinantni obrazec in ciklična neodvisnost koordinatno definirane ploščine. Neodvisna identifikacija z geometrijsko mero še odprta.",
+      "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f",
+      "obseg_osnutka": "Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta.",
       "prica": null
     },
     {

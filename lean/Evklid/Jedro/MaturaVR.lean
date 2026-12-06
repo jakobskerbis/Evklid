@@ -781,7 +781,7 @@ theorem seq_004 (a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*
   constructor
   · intro hq
     have hden : 1-q≠0 := sub_ne_zero.mpr (Ne.symm hq)
-    rw [mul_div_assoc]
+    rw [← mul_div_assoc]
     exact (eq_div_iff hden).2 he
   · intro hq
     calc
@@ -1371,14 +1371,13 @@ theorem vec_006 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v
 
 /-- XY-001: Eksplicitni obrazec evklidske razdalje v dveh koordinatah, tudi za enaki točki. -/
 theorem xy_001 (a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Real.sqrt ((c-a)^2+(d-b)^2) := by
-  simpa only [Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d] using Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska a b c d
-
-/-- XY-003: Eksplicitni determinantni obrazec in ciklična neodvisnost koordinatno definirane ploščine. Neodvisna identifikacija z geometrijsko mero še odprta. -/
-theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f=|(c-a)*(f-b)-(d-b)*(e-a)|/2 := by
-  have h := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
-  refine ⟨h.1,h.2,?_⟩
-  unfold Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina
+  rw [EuclideanSpace.dist_eq]
+  congr 1
+  simp [Fin.sum_univ_two, Real.dist_eq, sq_abs]
   ring
+
+/-- XY-003: Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta. -/
+theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
 
 /-- FUN-012: Delno: razdalja od središča krožnice do tangente; splošni izrek o razdalji točke do premice še odprt. -/
 theorem fun_012 (p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r := Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_razdalja p q r x y hr h
