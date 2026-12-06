@@ -7,11 +7,11 @@
     "stanje": "osnutek; kandidati niso dokaz vsebinske pokritosti",
     "stats": {
       "druzine": 295,
-      "z_referencnimi_kandidati": 122,
-      "vrzeli": 135,
-      "razlicni_kandidati": 172,
+      "z_referencnimi_kandidati": 253,
+      "vrzeli": 5,
+      "razlicni_kandidati": 429,
       "novi_osnutki": 70,
-      "druzine_s_kandidatom_ali_osnutkom": 160
+      "druzine_s_kandidatom_ali_osnutkom": 290
     }
   },
   "pravila": [
@@ -31,7 +31,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P : Prop) : ¬¬P ↔ P",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-002",
@@ -49,7 +50,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-003",
@@ -67,7 +69,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-004",
@@ -85,7 +88,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-005",
@@ -103,7 +107,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q : Prop) : (P → Q) ↔ (¬Q → ¬P)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-006",
@@ -121,7 +126,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P))",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-007",
@@ -139,7 +145,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-008",
@@ -157,7 +164,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-009",
@@ -175,7 +183,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "LOG-010",
@@ -193,7 +202,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (P : α → Prop) (h : ∃ x, ¬ P x) : ¬ ∀ x, P x",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := log_010 ℕ (fun n => n = 1) ⟨0, by norm_num⟩"
+      "prica": "example := log_010 ℕ (fun n => n = 1) ⟨0, by norm_num⟩",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-001",
@@ -211,7 +221,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B : Set α) (x : α) : (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-002",
@@ -229,7 +240,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B : Set α) (x : α) : x ∈ A \\ B ↔ x ∈ A ∧ x ∉ B",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-003",
@@ -247,7 +259,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B : Set α) : A ⊆ B ↔ ∀ x ∈ A, x ∈ B",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-004",
@@ -267,7 +280,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-005",
@@ -287,7 +301,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-006",
@@ -307,7 +322,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-007",
@@ -317,12 +333,16 @@
       "trditev": "#(A∪B)=#A+#B−#(A∩B)",
       "pogoji": "končni množici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.Mnozice.disjunktni",
+        "Evklid.Lekcije.MAT_SS_1.Mnozice.moc_unije3"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-008",
@@ -332,12 +352,15 @@
       "trditev": "#(A×B)=#A·#B",
       "pogoji": "končni množici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.KartezicniProduktInPotencnaMnozica.moc_produkta"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SET-009",
@@ -355,7 +378,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b x : ℝ) : (x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b) ∧ (x ∈ Set.Ioo a b ↔ a < x ∧ x < b)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-001",
@@ -373,7 +397,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(R : Type) [CommRing R] (a b c : R) : a+b=b+a ∧ a*b=b*a ∧ (a+b)+c=a+(b+c) ∧ (a*b)*c=a*(b*c)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-002",
@@ -393,7 +418,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(R : Type) [CommRing R] (a b c : R) : a*(b+c)=a*b+a*c",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-003",
@@ -411,7 +437,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(R : Type) [CommRing R] (a : R) : a+0=a ∧ a*1=a ∧ a+(-a)=0",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-004",
@@ -429,7 +456,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℤ) : a ∣ b ↔ ∃ k : ℤ, b = a*k",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-005",
@@ -447,7 +475,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c : ℤ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_005 2 4 8 (by decide) (by decide)"
+      "prica": "example := num_005 2 4 8 (by decide) (by decide)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-006",
@@ -457,12 +486,16 @@
       "trditev": "a=bq+r; 0≤r<b",
       "pogoji": "a celo, b pozitivno celo; enoličnost q,r",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.deli_ostanek_nic",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.ostanki"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-007",
@@ -472,12 +505,16 @@
       "trditev": "gcd(a,b)=gcd(b,a mod b)",
       "pogoji": "b>0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.evklid_35_21",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.evklid_48_18"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-008",
@@ -487,12 +524,18 @@
       "trditev": "gcd(a,b)·lcm(a,b)=ab",
       "pogoji": "a,b pozitivni celi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik.D_krat_v",
+        "Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik.D_najvecji",
+        "Evklid.Lekcije.MAT_OS_7.NajvecjiSkupniDeliteljInNajmanjsiSkupniVeckratnik.v_najmanjsi",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.d_krat_v"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-009",
@@ -502,12 +545,22 @@
       "trditev": "2,3,4,5,6,8,9,10: pravila zadnjih števk oziroma vsote števk",
       "pogoji": "desetiški zapis; 6: hkrati 2 in 3",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.deljivost_2",
+        "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.deljivost_3",
+        "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.deljivost_5",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merila_vsota",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merila_zadnje",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merilo4_razlog",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merilo6_36",
+        "Evklid.Lekcije.MAT_SS_1.NaravnaInCelaStevila.merilo9_razlog"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-010",
@@ -517,12 +570,16 @@
       "trditev": "n=∏pᵢ^eᵢ; enoličnost razcepa do vrstnega reda",
       "pogoji": "n≥2 naravno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.obstoj_razcepa",
+        "Evklid.Lekcije.MAT_OS_7.PrastevilaInRazcep.razcep_enolicen"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-011",
@@ -542,7 +599,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(P : ℕ → Prop) (h0 : P 0) (hs : ∀ n : ℕ, P n → P (n+1)) (n : ℕ) : P n",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_011 (fun n => n = n) rfl (fun _ _ => rfl) 5"
+      "prica": "example := num_011 (fun n => n = n) rfl (fun _ _ => rfl) 5",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-012",
@@ -552,12 +610,16 @@
       "trditev": "n=Σdᵢb^i; 0≤dᵢ<b",
       "pogoji": "b celo ≥2; dvojiska osnova [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.mestne_vrednosti",
+        "Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.vrednost_zapisa"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-013",
@@ -577,7 +639,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b+c/d=(a*d+b*c)/(b*d)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_013 1 2 1 3 (by norm_num) (by norm_num)"
+      "prica": "example := num_013 1 2 1 3 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-014",
@@ -595,7 +658,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_014 3 4 1 2 (by norm_num) (by norm_num)"
+      "prica": "example := num_014 3 4 1 2 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-015",
@@ -615,7 +679,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : (a/b)*(c/d)=a*c/(b*d)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_015 1 2 2 3 (by norm_num) (by norm_num)"
+      "prica": "example := num_015 1 2 2 3 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-016",
@@ -635,7 +700,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_016 3 4 1 2 (by norm_num) (by norm_num)"
+      "prica": "example := num_016 3 4 1 2 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-017",
@@ -655,7 +721,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) : a*c/(b*c)=a/b",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_017 1 2 3 (by norm_num) (by norm_num)"
+      "prica": "example := num_017 1 2 3 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-018",
@@ -673,7 +740,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_018 1 2 2 4 (by norm_num) (by norm_num)"
+      "prica": "example := num_018 1 2 2 4 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-019",
@@ -683,12 +751,16 @@
       "trditev": "0.overline(d)=d/(10^k−1)",
       "pogoji": "d je blok k števk, vključuje začetne ničle",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.RacionalnaStevila.periodicni_primeri",
+        "Evklid.Lekcije.MAT_SS_1.RacionalnaStevila.primer3_periodicno"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-020",
@@ -698,12 +770,16 @@
       "trditev": "novo=staro·(1+p/100)",
       "pogoji": "p predznačena sprememba v odstotkih",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.povecanje",
+        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.zmanjsanje"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-021",
@@ -721,7 +797,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-022",
@@ -739,7 +816,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) (_hy : y ≠ 0) : |x*y|=|x|*|y| ∧ |x/y|=|x|/|y|",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := num_022 (-3) 2 (by norm_num)"
+      "prica": "example := num_022 (-3) 2 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-023",
@@ -757,7 +835,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : |x+y| ≤ |x|+|y|",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-024",
@@ -775,7 +854,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : dist x y = |x-y|",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-025",
@@ -793,7 +873,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x a : ℝ) : (0 ≤ a → (|x| = a ↔ x=a ∨ x= -a)) ∧ (a < 0 → |x| ≠ a)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-026",
@@ -811,7 +892,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x a : ℝ) : (|x| < a ↔ -a < x ∧ x < a) ∧ (|x| ≤ a ↔ -a ≤ x ∧ x ≤ a) ∧ (a < |x| ↔ x < -a ∨ a < x) ∧ (a ≤ |x| ↔ x ≤ -a ∨ a ≤ x)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-027",
@@ -821,12 +903,16 @@
       "trditev": "Δ=abs(približek−prava vrednost); r=Δ/abs(prava vrednost)",
       "pogoji": "prava vrednost≠0 za relativno napako",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PriblizkiTerAbsolutnaInRelativnaNapaka.interval",
+        "Evklid.Lekcije.MAT_SS_1.PriblizkiTerAbsolutnaInRelativnaNapaka.intervali"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-028",
@@ -836,12 +922,16 @@
       "trditev": "abs(δx+δy)≤abs(δx)+abs(δy); abs(δ(xy))≤abs(x)abs(δy)+abs(y)abs(δx)+abs(δxδy)",
       "pogoji": "preveri referenčne vrednosti; količnik zahteva mejo stran od 0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PriblizkiTerAbsolutnaInRelativnaNapaka.produkt_identiteta",
+        "Evklid.Lekcije.MAT_SS_1.PriblizkiTerAbsolutnaInRelativnaNapaka.r5_primera"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-029",
@@ -851,12 +941,16 @@
       "trditev": "a+bi=c+di ↔ a=c ∧ b=d",
       "pogoji": "a,b,c,d realni",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.enakost",
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.re_in_im"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-030",
@@ -866,12 +960,16 @@
       "trditev": "i²=−1; i⁴=1; i^(n+4)=i^n",
       "pogoji": "n∈ℕ",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.i_kvadrat",
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.potence_i"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-031",
@@ -881,12 +979,15 @@
       "trditev": "(a+bi)(c+di)=(ac−bd)+(ad+bc)i",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.mnozenje"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-032",
@@ -896,12 +997,16 @@
       "trditev": "conj(a+bi)=a−bi; conj(zw)=conj(z)conj(w)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugiranje_lastnosti",
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugirano"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-033",
@@ -911,12 +1016,16 @@
       "trditev": "abs(z)=√(a²+b²); z·conj(z)=abs(z)²",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.abs_ab",
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.z_krat_konj"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-034",
@@ -926,12 +1035,15 @@
       "trditev": "1/z=conj(z)/abs(z)²",
       "pogoji": "z≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.obratna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-035",
@@ -941,12 +1053,15 @@
       "trditev": "z/w=z·conj(w)/abs(w)²",
       "pogoji": "w≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.deljenje"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "NUM-036",
@@ -956,12 +1071,16 @@
       "trditev": "p(z)=0 ⇒ p(conj(z))=0",
       "pogoji": "p ima realne koeficiente",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KompleksnaStevila.konjugirani_resitvi",
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.konjugirana_nicla"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-001",
@@ -981,7 +1100,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-002",
@@ -1001,7 +1121,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : (a-b)^2=a^2-2*a*b+b^2",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-003",
@@ -1021,7 +1142,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : a^2-b^2=(a-b)*(a+b)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-004",
@@ -1041,7 +1163,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : (a+b)^3=a^3+3*a^2*b+3*a*b^2+b^3",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-005",
@@ -1061,7 +1184,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : (a-b)^3=a^3-3*a^2*b+3*a*b^2-b^3",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-006",
@@ -1081,7 +1205,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : a^3+b^3=(a+b)*(a^2-a*b+b^2)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-007",
@@ -1101,7 +1226,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : a^3-b^3=(a-b)*(a^2+a*b+b^2)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-008",
@@ -1118,7 +1244,8 @@
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.razlika_potenc"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-009",
@@ -1135,7 +1262,8 @@
         "Evklid.Lekcije.MAT_SS_1.RazstavljanjeVsoteInRazlikePotenc.vsota_lihih"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-010",
@@ -1156,7 +1284,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c x y : ℝ) : a*b+a*c=a*(b+c) ∧ a*x+a*y+b*x+b*y=(a+b)*(x+y)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-011",
@@ -1176,7 +1305,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : a*b=0 ↔ a=0 ∨ b=0",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-012",
@@ -1194,7 +1324,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c : ℝ) (hc : c ≠ 0) : (a=b ↔ a+c=b+c) ∧ (a=b ↔ a*c=b*c)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := alg_012 2 2 3 (by norm_num)"
+      "prica": "example := alg_012 2 2 3 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-013",
@@ -1212,7 +1343,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0))",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-014",
@@ -1222,12 +1354,18 @@
       "trditev": "a<b ↔ a+c<b+c; a<b ↔ ac<bc",
       "pogoji": "c>0 za množenje; pri c<0 obrniti znak",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_9.LinearneNeenacbe.korak",
+        "Evklid.Lekcije.MAT_SS_1.LinearneNeenacbe.korak",
+        "Evklid.Lekcije.MAT_SS_1.LinearneNeenacbe.obrnitev",
+        "Evklid.Lekcije.MAT_SS_1.LinearneNeenacbe.razlaga2"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-015",
@@ -1237,12 +1375,19 @@
       "trditev": "ax+b>0 ↔ x>−b/a (a>0) oziroma x<−b/a (a<0)",
       "pogoji": "a=0 posebej; tudi ≥,<,≤; parametri [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbeNeenacbeInSistemiSParametrom.neen_nestroga_nic",
+        "Evklid.Lekcije.MAT_SS_1.EnacbeNeenacbeInSistemiSParametrom.r4_m1",
+        "Evklid.Lekcije.MAT_SS_1.EnacbeNeenacbeInSistemiSParametrom.r4_m2",
+        "Evklid.Lekcije.MAT_SS_1.EnacbeNeenacbeInSistemiSParametrom.r4_m_minus1",
+        "Evklid.Lekcije.MAT_SS_1.LinearneNeenacbe.splosna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-016",
@@ -1260,7 +1405,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) : (a=b → a^2=b^2) ∧ (a^2=b^2 ↔ a=b ∨ a= -b)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-017",
@@ -1278,7 +1424,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(p q r s : ℝ) (hq : q ≠ 0) (hs : s ≠ 0) : p/q=r/s ↔ p*s=r*q",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := alg_017 1 2 2 4 (by norm_num) (by norm_num)"
+      "prica": "example := alg_017 1 2 2 4 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "ALG-018",
@@ -1288,12 +1435,16 @@
       "trditev": "p/q>0 ↔ (p>0∧q>0)∨(p<0∧q<0)",
       "pogoji": "q≠0; analogno drugi znaki; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.RacionalneNeenacbe.kolicnik_nenegativen",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneNeenacbe.kolicnik_poz"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-001",
@@ -1307,13 +1458,15 @@
       "lean_izrek": "Evklid.Jedro.MaturaVR.pow_001",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.potenci"
+        "Evklid.Lekcije.MAT_SS_1.AlgebrskiIzrazi.potenci",
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.pravila_cela"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n)",
       "obseg_osnutka": "delno: naravni eksponenti",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-002",
@@ -1323,12 +1476,16 @@
       "trditev": "a^m/a^n=a^(m−n)",
       "pogoji": "a≠0; celoštevilska razlika eksponentov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.pravila_cela",
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.pravila_naravni"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-003",
@@ -1341,12 +1498,16 @@
       "status": "osnutek_formalizacije",
       "lean_izrek": "Evklid.Jedro.MaturaVR.pow_003",
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.pravila_cela",
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.pravila_naravni"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n)",
       "obseg_osnutka": "delno: naravni eksponenti",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-004",
@@ -1364,7 +1525,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) (n : ℕ) (_hb : b ≠ 0) : (a*b)^n=a^n*b^n ∧ (a/b)^n=a^n/b^n",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := pow_004 2 3 4 (by norm_num)"
+      "prica": "example := pow_004 2 3 4 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-005",
@@ -1374,12 +1536,17 @@
       "trditev": "a^0=1; a^(−n)=1/a^n",
       "pogoji": "a≠0 v šolski semantiki",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.dogovor",
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.negativni",
+        "Evklid.Lekcije.MAT_SS_1.PotenceZNaravnimiInCelimiEksponenti.nicta"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-006",
@@ -1399,7 +1566,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a : ℝ) (ha : 0 ≤ a) : (Real.sqrt a)^2=a",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := pow_006 0 (by norm_num)"
+      "prica": "example := pow_006 0 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-007",
@@ -1419,7 +1587,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x : ℝ) : Real.sqrt (x^2)=|x|",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-008",
@@ -1439,7 +1608,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt (a*b)=Real.sqrt a*Real.sqrt b",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := pow_008 0 4 (by norm_num) (by norm_num)"
+      "prica": "example := pow_008 0 4 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-009",
@@ -1459,7 +1629,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) : Real.sqrt (a/b)=Real.sqrt a/Real.sqrt b",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := pow_009 4 9 (by norm_num) (by norm_num)"
+      "prica": "example := pow_009 4 9 (by norm_num) (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-010",
@@ -1473,11 +1644,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_2.Koreni.potenca_1_n",
-        "Evklid.Lekcije.MAT_SS_2.Koreni.koren_pot"
+        "Evklid.Lekcije.MAT_SS_2.Koreni.koren_pot",
+        "Evklid.Lekcije.MAT_SS_2.Koreni.potenca_1_n"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-011",
@@ -1497,7 +1669,8 @@
         "Evklid.Lekcije.MAT_SS_2.Koreni.enacba_sod_poz"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-012",
@@ -1514,7 +1687,8 @@
         "Evklid.Lekcije.MAT_SS_2.Koreni.racionalizacija_razlike"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "POW-013",
@@ -1532,7 +1706,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(u v : ℝ) : (0 ≤ u ∧ Real.sqrt u = v) ↔ (u=v^2 ∧ 0 ≤ v)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-001",
@@ -1549,7 +1724,8 @@
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.vsota_kotov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-002",
@@ -1559,12 +1735,16 @@
       "trditev": "zunanji kot=vsota nepriležnih notranjih kotov",
       "pogoji": "trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.vsota_zunanjih",
+        "Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.zunanji_kot"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-003",
@@ -1574,12 +1754,16 @@
       "trditev": "(n−2)·180°",
       "pogoji": "enostaven ravninski n-kotnik; n≥3",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.Trikotnik.diagonale",
+        "Evklid.Lekcije.MAT_SS_1.Trikotnik.vecko_vrednosti"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-004",
@@ -1589,12 +1773,17 @@
       "trditev": "a+b>c; a+c>b; b+c>a",
       "pogoji": "pozitivne stranice, nedegeneriran trikotnik",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.obstoj_trikotnika",
+        "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.trikotniska_neenakost",
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.trikotniska_neenakost"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-005",
@@ -1604,12 +1793,20 @@
       "trditev": "SSS, SKS, KSK; KK in sorazmerne stranice",
       "pogoji": "pravilna korespondenca; veljavni trikotniki",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.ksk",
+        "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.sks",
+        "Evklid.Lekcije.MAT_OS_7.KonstrukcijeTrikotnikov.sss",
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_KK",
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_SKS",
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_SSS"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-006",
@@ -1619,12 +1816,17 @@
       "trditev": "razmerje dolžin k; ploščin k²; prostornin k³",
       "pogoji": "k>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.ploscina_k2",
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.razteg_podobnost",
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.podobno_telo_prostornina"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-007",
@@ -1641,7 +1843,8 @@
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.pitagora"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-008",
@@ -1651,12 +1854,15 @@
       "trditev": "a²=cp; b²=cq; h²=pq; p+q=c",
       "pogoji": "pravokotni trikotnik, projekciji p,q na hipotenuzo c",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Podobnost.evklid_visinski"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-009",
@@ -1674,7 +1880,8 @@
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.sinusni_izrek_2R"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-010",
@@ -1691,7 +1898,8 @@
         "Evklid.Lekcije.MAT_SS_3.SinusniInKosinusniIzrek.kosinusni_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-011",
@@ -1701,12 +1909,16 @@
       "trditev": "obodni kot=polovica ustreznega središčnega kota",
       "pogoji": "isti lok, pravilna lega",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.StirikotnikiInKrog.premer",
+        "Evklid.Lekcije.MAT_SS_1.StirikotnikiInKrog.razlaga6"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-012",
@@ -1716,12 +1928,16 @@
       "trditev": "kot nad premerom je 90°",
       "pogoji": "točka na krožnici ni krajišče premera",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.StirikotnikiInKrog.tales",
+        "Evklid.Lekcije.MAT_SS_1.Trikotnik.tales"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-013",
@@ -1738,7 +1954,8 @@
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.tezisce"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-014",
@@ -1748,12 +1965,18 @@
       "trditev": "presek simetral stranic, kotov, višin, težiščnic",
       "pogoji": "nedegeneriran trikotnik; vsako središče posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.ocrtana",
+        "Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.simetrale_sekajo",
+        "Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.tezisce_na_tezisnicah",
+        "Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.visine_sekajo"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-015",
@@ -1763,12 +1986,17 @@
       "trditev": "d(TA,TB)=d(A,B)",
       "pogoji": "translacija, zrcaljenje, rotacija",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik_koord",
+        "Evklid.Lekcije.MAT_SS_1.TogiPremiki.simetrala_yx",
+        "Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka_lastnosti"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "GEO-016",
@@ -1778,12 +2006,18 @@
       "trditev": "vzporednost, pravokotnost in pravokotna projekcija premice na ravnino",
       "pogoji": "razlikuj sekanje, mimobežnost, vzporednost; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kot_s_projekcijo_najmanjsi",
+        "Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kriterij",
+        "Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.kriterij_obratno",
+        "Evklid.Lekcije.MAT_SS_3.PremiceInRavnineVProstoru.nozisce_enolicno"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-001",
@@ -1793,12 +2027,16 @@
       "trditev": "S=ah_a/2=ab sin γ/2",
       "pogoji": "γ med a in b",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.ploscina",
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.razrez_z_visino"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-002",
@@ -1808,12 +2046,16 @@
       "trditev": "S=√(s(s−a)(s−b)(s−c)); s=(a+b+c)/2",
       "pogoji": "veljavne stranice",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.HeronovaFormulaTerPolmeraOcrtanegaInVcrtanegaKroga.heron_izrojen",
+        "Evklid.Lekcije.MAT_SS_1.HeronovaFormulaTerPolmeraOcrtanegaInVcrtanegaKroga.razlaga1"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-003",
@@ -1823,12 +2065,16 @@
       "trditev": "r=S/s; R=abc/(4S)",
       "pogoji": "S>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.HeronovaFormulaTerPolmeraOcrtanegaInVcrtanegaKroga.razlaga2",
+        "Evklid.Lekcije.MAT_SS_1.HeronovaFormulaTerPolmeraOcrtanegaInVcrtanegaKroga.razlaga4"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-004",
@@ -1838,12 +2084,16 @@
       "trditev": "S=ah; S=(a+c)h/2",
       "pogoji": "pozitivne mere, vzporedni osnovnici trapeza",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_paralelograma",
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_trapeza"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-005",
@@ -1853,12 +2103,16 @@
       "trditev": "S=e f/2",
       "pogoji": "diagonali e,f",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.ploscina_diagonali",
+        "Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaStirikotnikov.romb_diagonali"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-006",
@@ -1868,12 +2122,17 @@
       "trditev": "O=2πr; S=πr²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.arhimed",
+        "Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.obseg_s_premerom",
+        "Evklid.Lekcije.MAT_OS_8.ObsegInPloscinaKroga.pravokotnik_iz_izsekov"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-007",
@@ -1883,12 +2142,15 @@
       "trditev": "l=rθ; S=r²θ/2",
       "pogoji": "θ v radianih, 0≤θ≤2π",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.StirikotnikiInKrog.lok_izsek"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-008",
@@ -1898,12 +2160,16 @@
       "trditev": "V=Bh; P=2B+plašč",
       "pogoji": "h pravokotna višina; pri pokončni prizmi plašč=obseg osnove·h",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.prizma_V",
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.plasc_prizme"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-009",
@@ -1913,12 +2179,15 @@
       "trditev": "V=πr²h; P=2πr(r+h)",
       "pogoji": "pokončni krožni valj",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.povrsina_valja"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-010",
@@ -1928,12 +2197,16 @@
       "trditev": "V=Bh/3; P=B+vsota stranskih ploskev",
       "pogoji": "h pravokotna višina",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V",
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.piramida_plasti"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-011",
@@ -1943,12 +2216,16 @@
       "trditev": "V=πr²h/3; P=πr(r+s); s²=r²+h²",
       "pogoji": "pokončni krožni stožec",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.povrsina_stozca",
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.stozec_plasti"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-012",
@@ -1958,12 +2235,16 @@
       "trditev": "V=4πr³/3; P=4πr²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.polkrogla",
+        "Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.prostornina_krogle"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-013",
@@ -1973,12 +2254,15 @@
       "trditev": "enaki preseki na vsaki višini ⇒ enaki prostornini",
       "pogoji": "enaka višina in ustrezni prerezi; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.cavalieri"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SOL-014",
@@ -1988,12 +2272,16 @@
       "trditev": "V=Bh (prizma/valj); V=Bh/3 (piramida/stožec)",
       "pogoji": "h pravokotna višina, ne poševna stranica; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.piramida_V",
+        "Evklid.Lekcije.MAT_SS_3.PosevnaTelesaInVrtenine.prizma_V"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-001",
@@ -2003,12 +2291,18 @@
       "trditev": "u+v=(uᵢ+vᵢ); λu=(λuᵢ)",
       "pogoji": "ista dimenzija",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.produkt2",
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.produkt3",
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.vsota2",
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.vsota3"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-002",
@@ -2018,12 +2312,15 @@
       "trditev": "AB=B−A",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.vektor_med_tockama"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-003",
@@ -2042,7 +2339,8 @@
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.skalarni3"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-004",
@@ -2059,7 +2357,8 @@
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.dolzina2"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-005",
@@ -2069,12 +2368,16 @@
       "trditev": "cos θ=(u·v)/(norm(u)norm(v))",
       "pogoji": "oba neničelna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija",
+        "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.napacen_kot"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-006",
@@ -2084,12 +2387,18 @@
       "trditev": "u·v=0 ↔ θ=π/2",
       "pogoji": "oba neničelna za kot",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.definicija",
+        "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.pravila",
+        "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.pravokotno_na_ravnino",
+        "Evklid.Lekcije.MAT_SS_3.VektorjiVRavniniInProstoru.pravokotni_smeri"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-007",
@@ -2107,7 +2416,8 @@
         "Evklid.Lekcije.MAT_SS_3.SkalarniProdukt.projekcija_nazaj"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-008",
@@ -2125,7 +2435,8 @@
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.kolinearnost_ravnina"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-009",
@@ -2143,7 +2454,8 @@
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.odvisni_iff_razseznost"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-010",
@@ -2160,7 +2472,8 @@
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.delilno_razmerje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "VEC-011",
@@ -2177,7 +2490,8 @@
         "Evklid.Lekcije.MAT_SS_3.VektorjiVGeometriji.diagonali_paralelograma"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "XY-001",
@@ -2187,12 +2501,15 @@
       "trditev": "d(A,B)=√((x₂−x₁)²+(y₂−y₁)²)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "XY-002",
@@ -2202,12 +2519,15 @@
       "trditev": "M=((x₁+x₂)/2,(y₁+y₂)/2)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razpolovisce"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "XY-003",
@@ -2217,12 +2537,15 @@
       "trditev": "S=abs((x₂−x₁)(y₃−y₁)−(x₃−x₁)(y₂−y₁))/2",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "XY-004",
@@ -2232,12 +2555,15 @@
       "trditev": "d(P,S)=r ↔ (x−s)²+(y−t)²=r²",
       "pogoji": "r≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Kroznica.srediscna_oblika"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-001",
@@ -2247,12 +2573,15 @@
       "trditev": "(f∘g)(x)=f(g(x))",
       "pogoji": "x∈D_g, g(x)∈D_f",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.FunkcijeInNjihoveLastnosti.sestavljena"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-002",
@@ -2262,12 +2591,15 @@
       "trditev": "f⁻¹(f(x))=x; f(f⁻¹(y))=y",
       "pogoji": "f bijektivna med izbranima množicama",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.FunkcijeInNjihoveLastnosti.inverz_bij"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-003",
@@ -2277,12 +2609,15 @@
       "trditev": "f(−x)=f(x); f(−x)=−f(x)",
       "pogoji": "simetrična domena; ločeni lastnosti",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.FunkcijeInNjihoveLastnosti.kvadrat_ABC"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-004",
@@ -2300,7 +2635,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(f : ℝ → ℝ) (a b h k u : ℝ) (hb : b ≠ 0) : a*f (b*((u/b+h)-h))+k = a*f u+k",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)"
+      "prica": "example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-005",
@@ -2310,12 +2646,16 @@
       "trditev": "abs(f(x))=f(x) pri f(x)≥0, sicer −f(x)",
       "pogoji": "[VR] analiza grafov",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.GrafiZAbsolutnoVrednostjoInStopnicasteFunkcije.dve_temeni",
+        "Evklid.Lekcije.MAT_SS_2.GrafiZAbsolutnoVrednostjoInStopnicasteFunkcije.napake_abs"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-006",
@@ -2325,12 +2665,15 @@
       "trditev": "floor(x)=n ↔ n≤x<n+1",
       "pogoji": "n celo",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.GrafiZAbsolutnoVrednostjoInStopnicasteFunkcije.celi_del"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-007",
@@ -2340,12 +2683,15 @@
       "trditev": "k=(y₂−y₁)/(x₂−x₁)",
       "pogoji": "x₂≠x₁",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.naklon_tan"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-008",
@@ -2355,12 +2701,16 @@
       "trditev": "y−y₀=k(x−x₀)",
       "pogoji": "navpična premica posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.navpicna",
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.skozi_tocko"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-009",
@@ -2370,12 +2720,16 @@
       "trditev": "Ax+By+C=0",
       "pogoji": "(A,B)≠(0,0)",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.r2_splosna",
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.splosna_navpicna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-010",
@@ -2385,12 +2739,16 @@
       "trditev": "tan θ=abs((k₂−k₁)/(1+k₁k₂))",
       "pogoji": "manjši kot; 1+k₁k₂≠0, navpične posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed_meje",
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.naklon_tan"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-011",
@@ -2400,12 +2758,16 @@
       "trditev": "k₁=k₂; k₁k₂=−1",
       "pogoji": "nenavpični premici; sovpadanje posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kot_pravokotni",
+        "Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kot_vzporedni"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-012",
@@ -2415,12 +2777,15 @@
       "trditev": "d=abs(Ax₀+By₀+C)/√(A²+B²)",
       "pogoji": "(A,B)≠(0,0); uporabna dopolnitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_razdalja"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-013",
@@ -2430,12 +2795,15 @@
       "trditev": "x=(ec−bf)/(ac−bd), y=(af−de)/(ac−bd)",
       "pogoji": "za enačbi ax+by=e, dx+cy=f; ac−bd≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.EnacbeNeenacbeInSistemiSParametrom.det_p3"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-014",
@@ -2445,12 +2813,18 @@
       "trditev": "zamenjava vrstic, množenje vrstice z neničelnim skalarjem, prištevanje večkratnika druge vrstice ohrani rešitve",
       "pogoji": "[VR]; obravnava ranga in degeneracije",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.odstej_veckratnik",
+        "Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.r3_neskoncno",
+        "Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.vrstica_nic",
+        "Evklid.Lekcije.MAT_SS_1.GaussovaMetodaInSistemiLinearnihNeenacb.zamenjaj"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-015",
@@ -2468,7 +2842,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(α : Type) (P Q : α → Prop) (x : α) : x ∈ ({x | P x} ∩ {x | Q x} : Set α) ↔ P x ∧ Q x",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-016",
@@ -2478,12 +2853,17 @@
       "trditev": "D=b²−4ac",
       "pogoji": "a≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_neg",
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_nic",
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_poz_razlicni"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-017",
@@ -2497,13 +2877,14 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec",
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_neg",
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.D_nic",
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec",
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.obrazec_kompleksno"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-018",
@@ -2521,7 +2902,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": "example := fun_018 2 4 1 3 (by norm_num)"
+      "prica": "example := fun_018 2 4 1 3 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-019",
@@ -2538,7 +2920,8 @@
         "Evklid.Lekcije.MAT_SS_2.KvadratnaEnacba.vieta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-020",
@@ -2548,12 +2931,17 @@
       "trditev": "pri dveh različnih ničlah ima predznak a zunaj korenov in nasprotni med njima",
       "pogoji": "D>0; D=0 in D<0 posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.D_neg_predznak",
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.dvojna_nicla",
+        "Evklid.Lekcije.MAT_SS_2.KvadratnaNeenacba.med_nicla"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-021",
@@ -2563,12 +2951,15 @@
       "trditev": "a^u=a^v ↔ u=v",
       "pogoji": "a>0, a≠1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.injektivna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-022",
@@ -2578,12 +2969,16 @@
       "trditev": "a^u<a^v ↔ u<v",
       "pogoji": "a>1; pri 0<a<1 obratno; [VR] neenačbe",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.narasca",
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.pada"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-023",
@@ -2593,12 +2988,16 @@
       "trditev": "N(t)=N₀e^(kt)=N₀q^t",
       "pogoji": "N₀>0,q>0,k=ln q",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.obresti_e",
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.produkt"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-024",
@@ -2608,12 +3007,17 @@
       "trditev": "log_a x=y ↔ a^y=x",
       "pogoji": "a>0,a≠1,x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.definicija",
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.dobro_definiran",
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.obratna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-025",
@@ -2623,12 +3027,16 @@
       "trditev": "log_a(xy)=log_a x+log_a y",
       "pogoji": "a>0,a≠1,x,y>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.dokaz_produkta",
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.pravila"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-026",
@@ -2638,12 +3046,15 @@
       "trditev": "log_a(x/y)=log_a x−log_a y",
       "pogoji": "a>0,a≠1,x,y>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.pravila"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-027",
@@ -2653,12 +3064,16 @@
       "trditev": "log_a(x^r)=r log_a x",
       "pogoji": "a>0,a≠1,x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.dokaz_potence",
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.pravila"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-028",
@@ -2668,12 +3083,16 @@
       "trditev": "log_a x=log_b x/log_b a",
       "pogoji": "a,b>0, a,b≠1,x>0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.prehod",
+        "Evklid.Lekcije.MAT_SS_2.Logaritem.prehod_izpeljava"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-029",
@@ -2683,12 +3102,16 @@
       "trditev": "log_a u<log_a v ↔ u<v",
       "pogoji": "u,v>0,a>1; pri 0<a<1 obratno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_manjsa",
+        "Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_vecja"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-030",
@@ -2698,12 +3121,15 @@
       "trditev": "p=q·s+r; deg r<deg q ali r=0",
       "pogoji": "q≠0; koeficienti nad poljem",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.izrek_o_deljenju"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-031",
@@ -2713,12 +3139,15 @@
       "trditev": "p(x)=(x−a)q(x)+p(a)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.izrek_o_ostanku"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-032",
@@ -2728,12 +3157,15 @@
       "trditev": "p(a)=0 ↔ (x−a) deli p(x)",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.nicla_iff_deljiv"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-033",
@@ -2743,12 +3175,16 @@
       "trditev": "b_n=a_n; b_k=a_k+t b_(k+1); p(t)=b_0",
       "pogoji": "n≥0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.horner_3",
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.primer1_horner"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-034",
@@ -2758,12 +3194,15 @@
       "trditev": "polinom stopnje n ima n kompleksnih ničel z večkratnostjo",
       "pogoji": "n≥1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Polinomi.osnovni_izrek_algebre"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-035",
@@ -2773,12 +3212,20 @@
       "trditev": "predznak preide čez ničlo lihe večkratnosti, ne čez sodo",
       "pogoji": "lokalno okoli izolirane ničle",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.GrafPolinoma.dotik_soda_stopnja",
+        "Evklid.Lekcije.MAT_SS_3.GrafPolinoma.liha_stopnja",
+        "Evklid.Lekcije.MAT_SS_3.GrafPolinoma.predznak_stalen",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneNeenacbe.predznak_ob_tocki_liha",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneNeenacbe.predznak_ob_tocki_soda",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneNeenacbe.predznak_stalen"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-036",
@@ -2796,7 +3243,8 @@
         "Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.dolzina"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-037",
@@ -2806,12 +3254,16 @@
       "trditev": "D={x:q(x)≠0}",
       "pogoji": "izvirni imenovalec; krajšanje ne doda izključenih točk",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.FunkcijeInNjihoveLastnosti.D_ulomek",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.luknja"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-038",
@@ -2821,12 +3273,18 @@
       "trditev": "pri okrajšanem p/q: navpične pri realnih ničlah q; vodoravna 0 pri deg p<deg q, razmerje vodilnih koeficientov pri enakih stopnjah",
       "pogoji": "p,q brez skupnih faktorjev; luknje iz izvirne domene ločeno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_enaki_stopnji",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_nizja_stopnja",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.pol_liha_stopnja",
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.pol_soda_stopnja"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-039",
@@ -2836,12 +3294,15 @@
       "trditev": "p/q=s+r/q ⇒ f(x)−s(x)→0 pri x→±∞",
       "pogoji": "deg r<deg q; za poševno asimptoto deg s=1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.RacionalneFunkcije.asimptota_kolicnik"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-040",
@@ -2859,7 +3320,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-041",
@@ -2869,12 +3331,17 @@
       "trditev": "tan x=sin x/cos x; cot x=cos x/sin x",
       "pogoji": "ustrezni imenovalec≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.kotangens",
+        "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.tangens",
+        "Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.enotska_kroznica"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-042",
@@ -2884,12 +3351,15 @@
       "trditev": "1+tan²x=1/cos²x",
       "pogoji": "cos x≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.osnovna_zveza"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-043",
@@ -2903,10 +3373,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.nasprotni_kot"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.nasprotni_kot",
+        "Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.periodicnost",
+        "Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.pripadajoci"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-044",
@@ -2916,12 +3389,15 @@
       "trditev": "sin(π/2−x)=cos x; cos(π/2−x)=sin x",
       "pogoji": "",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.komplementarna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-045",
@@ -2935,14 +3411,15 @@
       "lean_izrek": "Evklid.Jedro.MaturaVR.fun_045",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_vsote",
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_razlike"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_razlike",
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : Real.sin (x+y)=Real.sin x*Real.cos y+Real.cos x*Real.sin y ∧ Real.sin (x-y)=Real.sin x*Real.cos y-Real.cos x*Real.sin y",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-046",
@@ -2956,14 +3433,15 @@
       "lean_izrek": "Evklid.Jedro.MaturaVR.fun_046",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_vsote",
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_razlike"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_razlike",
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : Real.cos (x+y)=Real.cos x*Real.cos y-Real.sin x*Real.sin y ∧ Real.cos (x-y)=Real.cos x*Real.cos y+Real.sin x*Real.sin y",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-047",
@@ -2977,11 +3455,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_vsote",
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_razlike"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_razlike",
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.tangens_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-048",
@@ -2995,14 +3474,15 @@
       "lean_izrek": "Evklid.Jedro.MaturaVR.fun_048",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_dvojnega",
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega",
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_dvojnega"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x : ℝ) : Real.sin (2*x)=2*Real.sin x*Real.cos x ∧ Real.cos (2*x)=Real.cos x^2-Real.sin x^2 ∧ Real.cos (2*x)=1-2*Real.sin x^2 ∧ Real.cos (2*x)=2*Real.cos x^2-1",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-049",
@@ -3019,7 +3499,8 @@
         "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.polovicni"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-050",
@@ -3034,7 +3515,8 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-051",
@@ -3048,14 +3530,15 @@
       "lean_izrek": "Evklid.Jedro.MaturaVR.fun_051",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_plus_sin",
-        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_minus_sin"
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_minus_sin",
+        "Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sin_plus_sin"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : Real.sin x+Real.sin y=2*Real.sin ((x+y)/2)*Real.cos ((x-y)/2) ∧ Real.sin x-Real.sin y=2*Real.cos ((x+y)/2)*Real.sin ((x-y)/2)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-052",
@@ -3075,7 +3558,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : Real.cos x+Real.cos y=2*Real.cos ((x+y)/2)*Real.cos ((x-y)/2)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-053",
@@ -3095,7 +3579,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : Real.cos x-Real.cos y= -2*Real.sin ((x+y)/2)*Real.sin ((x-y)/2)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-054",
@@ -3113,7 +3598,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(x y : ℝ) : 2*Real.sin x*Real.cos y=Real.sin (x+y)+Real.sin (x-y) ∧ 2*Real.cos x*Real.cos y=Real.cos (x+y)+Real.cos (x-y) ∧ 2*Real.sin x*Real.sin y=Real.cos (x-y)-Real.cos (x+y)",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-055",
@@ -3123,12 +3609,16 @@
       "trditev": "sin in cos pri 0,π/6,π/4,π/3,π/2; tangens iz količnika",
       "pogoji": "tangens pri π/2 ni definiran",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.posebne_vrednosti",
+        "Evklid.Lekcije.MAT_SS_3.KotneFunkcijePoljubnegaKota.posebni_koti"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-056",
@@ -3142,11 +3632,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.sin_splosna",
-        "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev"
+        "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev",
+        "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.sin_splosna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-057",
@@ -3163,7 +3654,8 @@
         "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.cos_splosna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-058",
@@ -3180,7 +3672,8 @@
         "Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.tan_splosna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-059",
@@ -3190,12 +3683,19 @@
       "trditev": "arcsin: [−1,1]→[−π/2,π/2]; arccos: [−1,1]→[0,π]; arctan: ℝ→(−π/2,π/2)",
       "pogoji": "inverz na omejenih vejah; grafi [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.kosinus_zozen",
+        "Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.razlaga1",
+        "Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.razlaga2",
+        "Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.resitve_tan",
+        "Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.sinus_zozen"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-060",
@@ -3205,12 +3705,17 @@
       "trditev": "A sin(Bx+C)+D: amplituda abs(A), perioda 2π/abs(B), srednica D",
       "pogoji": "A,B≠0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.amplitude",
+        "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.periode",
+        "Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.splosna_sinus"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-061",
@@ -3227,7 +3732,8 @@
         "Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.pravila"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-062",
@@ -3237,12 +3743,16 @@
       "trditev": "lim(x→a) f(x)=f(a)",
       "pogoji": "f zvezna v a",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.polinom",
+        "Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.sqrt_zvezna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-063",
@@ -3259,7 +3769,8 @@
         "Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.leva_desna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-064",
@@ -3269,12 +3780,16 @@
       "trditev": "lim(x→0) sin x/x=1; lim(x→0)(e^x−1)/x=1; lim(x→0) ln(1+x)/x=1",
       "pogoji": "radiani; v ustrezni domeni",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.limita_e",
+        "Evklid.Lekcije.MAT_SS_4.LimitaInZveznostFunkcije.limita_sinc"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-065",
@@ -3288,11 +3803,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.vmesne_vrednosti",
-        "Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.najmanjsa_najvecja"
+        "Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.najmanjsa_najvecja",
+        "Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.vmesne_vrednosti"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "FUN-066",
@@ -3302,12 +3818,15 @@
       "trditev": "k=lim(x→±∞) f(x)/x; n=lim(x→±∞)(f(x)−kx)",
       "pogoji": "obe končni na isti strani; k=0 vodoravna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptota_limita"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-001",
@@ -3317,12 +3836,15 @@
       "trditev": "(x−h)²+(y−k)²=r²",
       "pogoji": "r>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Kroznica.srediscna_oblika"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-002",
@@ -3339,7 +3861,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_elipse"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-003",
@@ -3357,7 +3880,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisci_elipse_navpicno"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-004",
@@ -3374,7 +3898,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_hiperbole"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-005",
@@ -3388,12 +3913,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptoti",
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisci_hiperbole",
-        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisci_hiperbole_iff",
-        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.asimptoti"
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisci_hiperbole_iff"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-006",
@@ -3407,11 +3933,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_parabole",
-        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisce_vodnica_parabole"
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.gorisce_vodnica_parabole",
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.premik_parabole"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-007",
@@ -3421,12 +3948,16 @@
       "trditev": "(x₀−h)(x−h)+(y₀−k)(y−k)=r²",
       "pogoji": "točka (x₀,y₀) na krožnici; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_iff",
+        "Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_v_tocki"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-008",
@@ -3443,7 +3974,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_elipse"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-009",
@@ -3461,7 +3993,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_hiperbole_edina"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-010",
@@ -3478,7 +4011,8 @@
         "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.tangenta_parabole"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "CON-011",
@@ -3488,12 +4022,17 @@
       "trditev": "reši sistem enačb in preveri obe izvirni enačbi",
       "pogoji": "izločitve, tangenca in degeneracije",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.lega_po_diskriminanti",
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.presecisci_preizkus",
+        "Evklid.Lekcije.MAT_SS_3.StozniceVPremaknjeniLegiInTangente.presecisci_primer"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-001",
@@ -3510,7 +4049,8 @@
         "Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.aritm_splosni"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-002",
@@ -3528,7 +4068,8 @@
         "Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.aritm_vsota'"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-003",
@@ -3545,7 +4086,8 @@
         "Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_splosni"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-004",
@@ -3563,7 +4105,8 @@
         "Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_vsota_q1"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-005",
@@ -3578,11 +4121,12 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
         "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.konvergira_iff",
-        "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.vsota",
-        "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.trivialni"
+        "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.trivialni",
+        "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.vsota"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-006",
@@ -3599,7 +4143,8 @@
         "Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.pot_nic"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-007",
@@ -3609,12 +4154,15 @@
       "trditev": "1/n→0",
       "pogoji": "n→∞",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Zaporedja.lim_1_n"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-008",
@@ -3624,12 +4172,15 @@
       "trditev": "a_(n+1)−a_n≥0 ⇒ nepadajoče",
       "pogoji": "za vsak n; strogi in obratni znaki posebej",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Zaporedja.narasca"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-009",
@@ -3639,12 +4190,16 @@
       "trditev": "monotono in omejeno ⇒ konvergentno",
       "pogoji": "realno zaporedje",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Zaporedja.konvergentno_omejeno",
+        "Evklid.Lekcije.MAT_SS_4.Zaporedja.omejeno"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-010",
@@ -3662,7 +4217,8 @@
         "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.obrestno_stanje"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-011",
@@ -3676,10 +4232,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformni_faktor"
+        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformna_n_let",
+        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.konformni_faktor",
+        "Evklid.Lekcije.MAT_SS_4.ObrestniRacun.relativna_vec"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-012",
@@ -3696,7 +4255,8 @@
         "Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.anuiteta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "SEQ-013",
@@ -3714,7 +4274,8 @@
         "Evklid.Lekcije.MAT_SS_4.AnuiteteInAmortizacijskiNacrt.vrstica"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-001",
@@ -3724,12 +4285,16 @@
       "trditev": "f′(x)=lim(h→0)(f(x+h)−f(x))/h",
       "pogoji": "če limita obstaja",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Odvod.produkt_iz_definicije",
+        "Evklid.Lekcije.MAT_SS_4.Odvod.vsota_iz_definicije"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-002",
@@ -3749,7 +4314,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(c x : ℝ) : HasDerivAt (fun x : ℝ => x) 1 x ∧ HasDerivAt (fun _ : ℝ => c) 0 x",
       "obseg_osnutka": "predvidena_celota; vsebinski pregled se ni koncan",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-003",
@@ -3763,12 +4329,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.Odvod.potenca_naravna",
         "Evklid.Lekcije.MAT_SS_4.Odvod.potenca_cela",
+        "Evklid.Lekcije.MAT_SS_4.Odvod.potenca_naravna",
         "Evklid.Lekcije.MAT_SS_4.Odvod.potenca_realna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-004",
@@ -3782,11 +4349,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_vsote",
-        "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_konstanta_krat"
+        "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_konstanta_krat",
+        "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-005",
@@ -3803,7 +4371,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_produkta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-006",
@@ -3820,7 +4389,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_kvocienta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-007",
@@ -3837,7 +4407,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.verizno_pravilo"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-008",
@@ -3855,7 +4426,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_eksponentne"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-009",
@@ -3872,7 +4444,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-010",
@@ -3882,12 +4455,16 @@
       "trditev": "D(√x)=1/(2√x)",
       "pogoji": "x>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi",
+        "Evklid.Lekcije.MAT_SS_4.Odvod.potenca_realna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-011",
@@ -3905,7 +4482,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-012",
@@ -3920,7 +4498,8 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-013",
@@ -3930,12 +4509,16 @@
       "trditev": "F(x,y(x))=0 ⇒ y′=−F_x/F_y",
       "pogoji": "diferenciabilnost, F_y≠0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.elipsa_implicitno",
+        "Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.krog_implicitno"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-014",
@@ -3945,12 +4528,16 @@
       "trditev": "y=f(a)+f′(a)(x−a)",
       "pogoji": "končen odvod",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.krog_tangenta",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.rogljicki_tangenta"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-015",
@@ -3960,12 +4547,17 @@
       "trditev": "y=f(a)−(x−a)/f′(a)",
       "pogoji": "f′(a)≠0; pri f′(a)=0 navpična",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.normala",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.normala_enacba",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.normala_navpicna"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-016",
@@ -3975,12 +4567,15 @@
       "trditev": "kot med njunima tangentama v presečišču",
       "pogoji": "uporabi pravilo za premici, kjer sta tangenti določeni",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.presecni_kot"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-017",
@@ -3998,7 +4593,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.pada"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-018",
@@ -4008,12 +4604,16 @@
       "trditev": "lokalni ekstrem v notranjosti in odvedljivost ⇒ f′=0",
       "pogoji": "obrat ne velja",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_minimum"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-019",
@@ -4023,12 +4623,16 @@
       "trditev": "f′ preide + v − ⇒ lokalni maksimum; − v + ⇒ minimum",
       "pogoji": "zveznost v točki in ustrezna predznaka v okolici",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_maksimum",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.lokalni_minimum"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-020",
@@ -4042,11 +4646,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konveksna",
-        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konkavna"
+        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konkavna",
+        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.konveksna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-021",
@@ -4060,11 +4665,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_minimum",
-        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_maksimum"
+        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_maksimum",
+        "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.test_minimum"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-022",
@@ -4081,7 +4687,8 @@
         "Evklid.Lekcije.MAT_SS_4.DrugiOdvodPrevojInKonveksnost.prevoj_potrebni_pogoj"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-023",
@@ -4098,7 +4705,8 @@
         "Evklid.Lekcije.MAT_SS_4.Odvod.odvedljiva_zvezna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "DER-024",
@@ -4108,12 +4716,18 @@
       "trditev": "na [a,b] primerjaj robove, stacionarne in neodvedljive točke",
       "pogoji": "zvezna f; če kandidatov neskončno, potreben dodaten dokaz",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu",
+        "Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.notranji_maksimum",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.primer2_ekstrema",
+        "Evklid.Lekcije.MAT_SS_4.UporabaOdvoda.primer3_maksimum"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-001",
@@ -4131,7 +4745,8 @@
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.primitivni_razlika_konstanta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-002",
@@ -4148,7 +4763,8 @@
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.linearnost"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-003",
@@ -4162,12 +4778,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_nat",
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_cela",
+        "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_nat",
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.potenca_realna"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-004",
@@ -4184,7 +4801,8 @@
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_1_x"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-005",
@@ -4201,7 +4819,8 @@
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_exp"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-006",
@@ -4222,7 +4841,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(C x : ℝ) : HasDerivAt (fun x => -Real.cos x+C) (Real.sin x) x ∧ HasDerivAt (fun x => Real.sin x+C) (Real.cos x) x",
       "obseg_osnutka": "delno: lokalni odvod primitive; enolicnost na intervalu ločeno",
-      "prica": null
+      "prica": null,
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-007",
@@ -4232,12 +4852,15 @@
       "trditev": "∫1/cos²x dx=tan x+C; ∫1/sin²x dx=−cot x+C",
       "pogoji": "interval brez polov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-008",
@@ -4252,7 +4875,8 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-009",
@@ -4269,7 +4893,8 @@
         "Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.nova_spremenljivka"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-010",
@@ -4286,7 +4911,8 @@
         "Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-011",
@@ -4305,7 +4931,8 @@
         "Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.tabela_ulomkov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-012",
@@ -4315,12 +4942,15 @@
       "trditev": "∫1/(x²+a²) dx=(1/a)arctan(x/a)+C",
       "pogoji": "a>0; uporabna osnovna oblika [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.integral_x2_1"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-013",
@@ -4337,7 +4967,8 @@
         "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.newton_leibniz"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-014",
@@ -4351,12 +4982,13 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.aditivnost",
         "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.enaki_meji",
-        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej",
-        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.aditivnost"
+        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.zamenjava_mej"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-015",
@@ -4371,7 +5003,8 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-016",
@@ -4388,7 +5021,8 @@
         "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.med_krivuljama"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-017",
@@ -4398,12 +5032,15 @@
       "trditev": "V=π∫_a^b (R(x)²−r(x)²) dx",
       "pogoji": "0≤r≤R, prerezi pravokotni na os; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.stozec"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "INT-018",
@@ -4413,12 +5050,15 @@
       "trditev": "∫_a^b f(g(x))g′(x) dx=∫_(g(a))^(g(b)) f(u) du",
       "pogoji": "zveznost f, g gladka na ustreznem intervalu; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.DoloceniIntegral.newton_leibniz"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-001",
@@ -4435,7 +5075,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.fakulteta_produkt"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-002",
@@ -4452,7 +5093,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.osnovni_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-003",
@@ -4469,7 +5111,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.pravilo_vsote"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-004",
@@ -4486,7 +5129,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-005",
@@ -4503,7 +5147,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.permutacije_s_ponavljanjem"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-006",
@@ -4520,7 +5165,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-007",
@@ -4537,7 +5183,8 @@
         "Evklid.Lekcije.MAT_SS_4.Kombinatorika.variacije_s_ponavljanjem"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-008",
@@ -4551,11 +5198,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.Kombinatorika.kombinacije",
-        "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_simbol"
+        "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_simbol",
+        "Evklid.Lekcije.MAT_SS_4.Kombinatorika.kombinacije"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-009",
@@ -4572,7 +5220,8 @@
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.simetrija"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-010",
@@ -4589,7 +5238,8 @@
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.pravilo_sosedov"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "COM-011",
@@ -4606,7 +5256,8 @@
         "Evklid.Lekcije.MAT_SS_4.BinomskiIzrek.binomski_izrek"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-001",
@@ -4620,10 +5271,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_9.Verjetnost.med_0_in_1",
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.gotov_nemogoc"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-002",
@@ -4633,12 +5286,16 @@
       "trditev": "P(A)=#A/#Ω",
       "pogoji": "končno neprazno, enako verjetni izidi",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Verjetnost.pogojna_stetje",
+        "Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_vsote"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-003",
@@ -4655,7 +5312,8 @@
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.nasprotni_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-004",
@@ -4672,7 +5330,8 @@
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.vsota_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-005",
@@ -4689,7 +5348,8 @@
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.pogojna_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-006",
@@ -4706,7 +5366,8 @@
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.verjetnost_produkta"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-007",
@@ -4723,7 +5384,8 @@
         "Evklid.Lekcije.MAT_SS_4.Verjetnost.neodvisnost_mera"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-008",
@@ -4733,12 +5395,17 @@
       "trditev": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
       "pogoji": "neodvisni poskusi, isti p, 0≤k≤n; robna p=0,1 posebej; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.razlaga1",
+        "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.razlaga4",
+        "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsota_potekov"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-009",
@@ -4755,7 +5422,8 @@
         "Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.vsaj_en"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "PRO-010",
@@ -4769,11 +5437,12 @@
       "lean_izrek": null,
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [
-        "Evklid.Lekcije.MAT_SS_4.Statistika.z_vrednost",
-        "Evklid.Lekcije.MAT_SS_4.Statistika.P_med"
+        "Evklid.Lekcije.MAT_SS_4.Statistika.P_med",
+        "Evklid.Lekcije.MAT_SS_4.Statistika.z_vrednost"
       ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-001",
@@ -4783,12 +5452,16 @@
       "trditev": "f_i=n_i/n; Σf_i=1",
       "pogoji": "n>0, popolna razdelitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.frekvence",
+        "Evklid.Lekcije.MAT_SS_1.ObdelavaPodatkov.rel_frekvenca"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-002",
@@ -4798,12 +5471,16 @@
       "trditev": "x̄=Σx_i/n",
       "pogoji": "n>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.enaka_delitev",
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.vsota_je_sredina_krat_n"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-003",
@@ -4813,12 +5490,16 @@
       "trditev": "x̄=Σw_i x_i/Σw_i",
       "pogoji": "w_i≥0, vsota pozitivna",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.frekvence",
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.povprecje_povprecij"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-004",
@@ -4828,12 +5509,15 @@
       "trditev": "urejeni podatki: srednji člen pri lihem n, povprečje dveh srednjih pri sodem n",
       "pogoji": "n>0",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Statistika.igrice_mediana"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-005",
@@ -4843,12 +5527,15 @@
       "trditev": "vrednost z največjo frekvenco",
       "pogoji": "možnih več modusov; dogovor za vezave",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Statistika.igrice_modus"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-006",
@@ -4858,12 +5545,15 @@
       "trditev": "R=max x−min x",
       "pogoji": "neprazni podatki",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Statistika.pasovi"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-007",
@@ -4873,12 +5563,16 @@
       "trditev": "σ²=Σ(x_i−x̄)²/n=Σx_i²/n−x̄²",
       "pogoji": "opisna populacijska formula n>0; vzorčna n−1 ločeno",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Statistika.varianca_nenegativna",
+        "Evklid.Lekcije.MAT_SS_4.Statistika.vsota_odklonov"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-008",
@@ -4899,7 +5593,8 @@
       "preverjanje_pogojev": "ni_implementirano",
       "formalni_tip": "(v : ℝ) (hv : 0 ≤ v) : 0 ≤ Real.sqrt v ∧ (Real.sqrt v)^2=v",
       "obseg_osnutka": "delno: lastnost korena, povezava s podatki se manjka",
-      "prica": "example := sta_008 0 (by norm_num)"
+      "prica": "example := sta_008 0 (by norm_num)",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-009",
@@ -4909,12 +5604,16 @@
       "trditev": "IQR=Q₃−Q₁",
       "pogoji": "navedi konvencijo kvartilov",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_SS_4.Statistika.igrice_kvartili",
+        "Evklid.Lekcije.MAT_SS_4.Statistika.matura1_kvartili"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-010",
@@ -4924,12 +5623,17 @@
       "trditev": "mean(ax+b)=a mean(x)+b; sd(ax+b)=abs(a)sd(x)",
       "pogoji": "neprazni podatki; ista definicija SD",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
+      "status": "kandidat_nepregledan",
       "lean_izrek": null,
       "odobreno_za_runtime": false,
-      "kandidati_izrekov": [],
+      "kandidati_izrekov": [
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.premik_enega_podatka",
+        "Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.pristej_vsem",
+        "Evklid.Lekcije.MAT_SS_4.Statistika.vsota_odklonov"
+      ],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     },
     {
       "id": "STA-011",
@@ -4944,7 +5648,8 @@
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
-      "preverjanje_pogojev": "ni_implementirano"
+      "preverjanje_pogojev": "ni_implementirano",
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
     }
   ]
 }
