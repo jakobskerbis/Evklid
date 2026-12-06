@@ -14,6 +14,8 @@ public section
 
 namespace Evklid.Jedro.MaturaVR
 
+open MeasureTheory intervalIntegral
+
 /-- LOG-001: Kandidat za formalno referenčno trditev. -/
 theorem log_001 (P : Prop) : ¬¬P ↔ P := by classical; tauto
 
@@ -309,5 +311,46 @@ example : ¬ ((-3 : ℝ)^2 = 3^2 ∧ (-3 : ℝ) = 3) := by norm_num
 example : ¬ ((2 : ℝ)^2 + (3 : ℝ)^2 = (2+3)^2) := by norm_num
 example : (0 : ℝ) / 0 = 0 := by simp
 example : ¬ ((0 : ℝ) ≠ 0 ∧ (0 : ℝ) / 0 = 0) := by norm_num
+
+/-- FUN-050: Identiteta in pogoj za šolsko deljenje. -/
+theorem fun_050 (x : ℝ) (hx : Real.cos (x/2) ≠ 0) : Real.tan (x/2) = Real.sin x / (1 + Real.cos x) := by
+  have he : x = 2 * (x/2) := by ring
+  have hs : Real.sin x = 2 * Real.sin (x/2) * Real.cos (x/2) := by
+    calc Real.sin x = Real.sin (2*(x/2)) := congrArg Real.sin he
+         _ = 2 * Real.sin (x/2) * Real.cos (x/2) := Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.sinus_dvojnega (x/2)
+  have hc : 1 + Real.cos x = 2 * (Real.cos (x/2))^2 := by
+    have hc' : Real.cos x = Real.cos (x/2)^2 - Real.sin (x/2)^2 :=
+      (congrArg Real.cos he).trans (Evklid.Lekcije.MAT_SS_3.AdicijskiIzreki.kosinus_dvojnega (x/2)).1
+    nlinarith [Real.sin_sq_add_cos_sq (x/2)]
+  rw [Real.tan_eq_sin_div_cos, hs, hc]
+  field_simp [hx] <;> ring
+example := fun_050 0 (by simp)
+
+/-- DER-012: Arksinus in arkus kosinus; arktangens ima ločen izrek. -/
+theorem der_012 (x : ℝ) (h : |x| < 1) : HasDerivAt Real.arcsin (1 / Real.sqrt (1-x^2)) x ∧ HasDerivAt Real.arccos (-(1 / Real.sqrt (1-x^2))) x := by
+  have hb := abs_lt.mp h
+  exact ⟨Real.hasDerivAt_arcsin (by linarith [hb.1]) (by linarith [hb.2]), Real.hasDerivAt_arccos (by linarith [hb.1]) (by linarith [hb.2])⟩
+example := der_012 0 (by norm_num)
+
+/-- INT-008: Lokalni odvod primitive; arktangens ločeno, enoličnost na intervalu še ni dokazana. -/
+theorem int_008 (C x : ℝ) (h : |x| < 1) : HasDerivAt (fun t => Real.arcsin t + C) (1 / Real.sqrt (1-x^2)) x := by exact (der_012 x h).1.add_const C
+example := int_008 0 0 (by norm_num)
+
+/-- INT-015: Monotonost za integrabilni funkciji na intervalu. -/
+theorem int_015 (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : IntervalIntegrable f MeasureTheory.volume a b) (hg : IntervalIntegrable g MeasureTheory.volume a b) (h : ∀ x ∈ Set.Icc a b, f x ≤ g x) : (∫ x in a..b, f x) ≤ ∫ x in a..b, g x := by exact intervalIntegral.integral_mono_on hab hf hg h
+example := int_015 (fun _ => 0) (fun _ => 1) 0 1 (by norm_num) (continuous_const.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) (by intro x hx; norm_num)
+
+/-- STA-011: Računska lastnost gostote in ploščine, ne dokaz pravilnosti grafičnega izrisa. -/
+theorem sta_011 (f w k : ℝ) (hw : 0 < w) (hf : 0 ≤ f) (hk : 0 < k) : w * (k * f / w) = k * f ∧ 0 ≤ k * f / w := by
+  constructor
+  · field_simp [ne_of_gt hw]
+  · exact div_nonneg (mul_nonneg (le_of_lt hk) hf) (le_of_lt hw)
+example := sta_011 5 2 1 (by norm_num) (by norm_num) (by norm_num)
+
+/-- DER-012: arktangens je odvedljiv za vsak realni argument. -/
+theorem der_012_arctan (x : ℝ) : HasDerivAt Real.arctan (1/(1+x^2)) x := Real.hasDerivAt_arctan x
+
+/-- INT-008: lokalni odvod primitive arktangensa. -/
+theorem int_008_arctan (C x : ℝ) : HasDerivAt (fun t => Real.arctan t+C) (1/(1+x^2)) x := (der_012_arctan x).add_const C
 
 end Evklid.Jedro.MaturaVR
