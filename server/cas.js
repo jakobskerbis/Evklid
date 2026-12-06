@@ -140,19 +140,24 @@ function start() {
 // Zahteve gredo v proces po vrsti: rok vsake teče šele, ko je poslana (sicer bi čakajoče v vrsti, npr. kartice
 // iz zapiskov s Promise.all, potekle in ubile proces sredi dela).
 let queue = Promise.resolve();
-export function casCheck(op, args) {
-  const r = queue.then(() => casCheckNow(op, args));
+// opts.rok (ms od epohe, neobvezno): klic, ki pride na vrsto po roku, se ne izvede; med izvajanjem velja krajši od
+// rokov (klicatelj s proračunom, npr. sodba v klepetu, tako ne zadrži skupne vrste drugim učencem do 9 s).
+export function casCheck(op, args, opts = {}) {
+  const r = queue.then(() => (opts.rok && opts.rok - Date.now() < 50 ? { ok: null, why: "proračun časa" } : casCheckNow(op, args, opts)));
   queue = r.catch(() => {});
   return r;
 }
 
-async function casCheckNow(op, args) {
+async function casCheckNow(op, args, opts = {}) {
   if (!(await start()) || !proc) {
     izpadi.ni_na_voljo++;
     return { ok: null, why: "preverjevalnik ni na voljo" };
   }
   const id = ++seq;
   const p = proc;
+  // proračun klicatelja, krajši od roka: ob izteku je to odpoved klicatelja, ne izpad preverjevalnika (Straža)
+  const proracun = opts.rok ? opts.rok - Date.now() : Infinity;
+  const kratek = proracun < TIMEOUT_MS();
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
       waiting.delete(id);
@@ -162,10 +167,12 @@ async function casCheckNow(op, args) {
         proc = null;
         ready = null;
       }
-      neuspeh("rok");
-      izpadi.rok++;
-      resolve({ ok: null, why: "prepočasno" });
-    }, TIMEOUT_MS());
+      if (!kratek) {
+        neuspeh("rok");
+        izpadi.rok++;
+      }
+      resolve({ ok: null, why: kratek ? "proračun časa" : "prepočasno" });
+    }, kratek ? Math.max(50, proracun) : TIMEOUT_MS());
     waiting.set(id, { resolve, timer });
     try {
       p.stdin.write(JSON.stringify({ id, op, args: args.map(String) }) + "\n");

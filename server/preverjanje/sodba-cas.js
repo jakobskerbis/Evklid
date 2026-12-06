@@ -36,7 +36,7 @@ function casKlic(cas, rok) {
     if (ostane <= 50) return { ok: null, why: "proračun časa" };
     stevec.klicev++;
     let timer;
-    const r = await Promise.race([cas(op, args), new Promise((res) => (timer = setTimeout(() => res({ ok: null, why: "proračun časa" }), ostane)))]);
+    const r = await Promise.race([cas(op, args, { rok }), new Promise((res) => (timer = setTimeout(() => res({ ok: null, why: "proračun časa" }), ostane)))]);
     clearTimeout(timer);
     if (r && r.ok !== null && r.ok !== undefined) {
       if (PREDPOMNILNIK.size >= MAX_PP) PREDPOMNILNIK.delete(PREDPOMNILNIK.keys().next().value);
@@ -203,8 +203,31 @@ export async function sodbaCas(text, opts = {}) {
     }
   }
 
+  // 2b. Splošno pravilo, ki ga učenec zapiše (»(a^m)^n = a^(m^n)«, »cos(-x) = -cos x«, »tg x = cos x / sin x«): enakost
+  // v spremenljivkah, ki niso v nalogi, z enakimi spremenljivkami na obeh straneh. Protiprimer SymPy (equal: false) je
+  // zanesljiv; »pravilo velja« ne potrdi ničesar. Ime količine na levi (»b = a·sin β/sin α«, »v = s/t«) ni pravilo.
+  const nvNaloge = nalogaVars(n);
+  for (const d of deli) {
+    if (d.zavrnjen) continue;
+    const r = relacija(d.zapis);
+    if (!r || r.rels.length !== 1 || r.rels[0] !== "=") continue;
+    if (/^\s*[a-zA-Z](?:_?\w)?\s*(?:\([^()]*\))?\s*$/.test(r.deli[0])) continue;
+    // enote (»0,1 m = 100 mm«) niso spremenljivke
+    if (n.vrsta === "pretvori" || /\d\s*(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|K)(?:\^?[23²³])?(?![a-zA-Z(])/.test(d.zapis)) continue;
+    const [L, R] = r.deli.map((p) => vSympy(p, { stopinje: st }));
+    if (!L || !R) continue;
+    const vl = neznanke(L);
+    const vd = neznanke(R);
+    if (!vl.length || vl.some((c) => nvNaloge.includes(c)) || [...vl].sort().join() !== [...vd].sort().join()) continue;
+    const c = await cas("equal", [L, R]);
+    if (c.ok === false) {
+      dodaj({ ok: false, kaj: `the general rule $${d.zapis}$ the student wrote is not valid (a counterexample exists)`, how: c.how });
+      break;
+    }
+  }
+
   // 3. Po vrsti naloge.
-  const opts2 = { n, deli, cas, dodaj, ug, prevTutor, drugaNaloga, delNaloge, prvo: !!opts.prvo, pre: opts.pre, st };
+  const opts2 = { n, deli, cas, dodaj, ug, prevTutor, drugaNaloga, delNaloge, prvo: !!opts.prvo, pre: opts.pre, st, besedilo };
   let koncni = false;
   switch (n.vrsta) {
     case "odvod":
@@ -253,7 +276,7 @@ export function besedniKoraki(text) {
   return String(text || "")
     .split(/\n+/)
     .map((v) => v.trim())
-    .filter((v) => v && !/[=<>≤≥]/.test(v) && BESEDNI_KORAK.test(v));
+    .filter((v) => v && BESEDNI_KORAK.test(v.replace(/[^:]*$/, (m) => (/[=<>≤≥]/.test(m) ? "" : m)) || v));
 }
 
 function sklep(ug, deli, { koncni, besedilo = "" }, t0) {
@@ -431,6 +454,21 @@ async function izraz({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, p
       koncni = true;
       continue;
     }
+    // zaokrožen rezultat (»7,07«, »≈ 7,1«) pri točni nalogi (»Izračunaj √50.«): primerjava z dovoljeno zaokrožitvijo
+    const zaokrozen = r.rels.at(-1) === "≈" || /^[-+]?\d+[.,]\d+$/.test(p.trim());
+    if (zaokrozen) {
+      if (neznanke(sym).length || neznanke(ref).length) continue;
+      const cv = await cas("value", [ref, sym]);
+      if (cv.ok === false) {
+        dodaj({ ok: false, kaj: `the student's rounded result ${p} is wrong: it does not round from the exact value of the task`, how: "numeric" });
+        return false;
+      }
+      if (cv.ok === true) {
+        dodaj({ ok: true, kaj: `the student's rounded result ${p} agrees with the exact value of the task`, how: "numeric", ref: true, zaokrozeno: true });
+        if (zadnja) koncni = true;
+      }
+      continue;
+    }
     const c = await cas("equal", [ref, sym]);
     if (c.ok === false) {
       dodaj({ ok: false, kaj: `the student's result $${p}$ is wrong: it is not equal to the task expression`, how: c.how });
@@ -465,7 +503,7 @@ function razstavljeno(sym) {
 }
 
 // Enačba ali neenačba z eno neznanko: koraki (relacije z neznanko) in končni odgovor (rešena oblika) s PV-06 »korak«.
-async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, prvo }) {
+async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, prvo, besedilo = "" }) {
   if (drugaNaloga) return false;
   const x = n.x;
   const naloga = n.vrsta === "enacba" ? n.enacba : n.neenacba;
@@ -529,6 +567,13 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
   let claim;
   if (n.vrsta === "enacba") {
     if (koncne.some((k) => typeof k !== "string")) return false;
+    // varovalo: vsaka rešena oblika »x = število« v besedilu mora biti prebrana (končna ali zavrnjena); sicer je del
+    // odgovora ostal neprebran in sodba o celoti ni zanesljiva (pregled 2, »Dobil sem x = 6 in x = 8«)
+    const prebrane = new Set([...koncne, ...zavrnjeni]);
+    for (const m of izTeX(besedilo).replace(/[−–—]/g, "-").matchAll(new RegExp(`(?<![\\p{L}\\d'])${x}(?:_?\\{?\\d\\}?)?\\s*=\\s*(-?\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+)?)(?![\\d.,/]|\\s*[a-zA-Z(√^·*])`, "gu"))) {
+      const v = vSympy(m[1]);
+      if (v && !prebrane.has(v)) return false;
+    }
     claim = koncne.map((v) => `${x} = ${v}`).join(" ali ");
     if (koncne.some((v) => /\bk\b|\bn\b/.test(v))) {
       const c = await cas("solve", [naloga, x, koncne.join(", ")]);
@@ -582,7 +627,7 @@ function zabelezi(c, claim, dodaj, { druzina = false, prevTutor = "", delNaloge 
   const manjka = (c.ok === false && c.vrsta === "izguba") || (druzina && c.ok === false && /manjka/.test(c.why || ""));
   if (manjka) {
     // inštruktor je vprašal po eni rešitvi ali kandidatu: nepopolnost ne velja
-    if (/(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|eno|en\p{L}*\s+rešit\p{L}*|kandidat\p{L}*|preveri|vstavi)(?!\p{L})/iu.test(prevTutor) || delNaloge) return false;
+    if (/(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|eno|ena|en\p{L}*\s+(?:od\s+)?rešit\p{L}*|kandidat\p{L}*|preveri|vstavi)(?!\p{L})/iu.test(prevTutor) || delNaloge) return false;
     dodaj({ ok: "delno", kaj: `the student's answer $${claim}$ is correct but INCOMPLETE: ${c.why}`, how: c.how });
     return false;
   }
@@ -817,21 +862,49 @@ export { razdeliSporocilo, prepoznajNalogo };
  *    prepoznano nalogo, za katero ni bilo nove naloge).
  * Vrne { verdict, prvo } ali null. verdict ima obliko stepVerdict (wrong/partial/finding/note) ali je null.
  */
+// Hipoteza v učenčevem sporočilu (»Če je x = 4, potem …«): sodba-koraka nima filtra dvoma, zato je na prvem
+// sporočilu ne uporabimo; pot SymPy take dele izpusti sama (NI_TRDITEV v naloga.js).
+const HIPOTEZA = /(?<!\p{L})(?:če|recimo|denimo|npr|predpostavim|kaj če|ali bi|bi bil\p{L}*)(?!\p{L})/iu;
+
+// Kot stepVerdict (sodba-koraka.js, AUDIT-059): sporočilo z vprašajem je predlog; »asked« in »vals« omilita
+// verdictIgnored (inštruktorjevo »Kako si prišel do tega?« ni prezrta sodba).
+const stevilo = (s) => Number(String(s).replace("−", "-").replace(",", "."));
+function oznaciVprasanje(v, text) {
+  if (!v || v.sodba === null) return v;
+  const core = izTeX(String(text || "")).trim();
+  if (!/\?\s*$/.test(core)) return v;
+  const vals = [...core.matchAll(/(?<![\p{L}\d])([a-zA-Z])(?:_?\d)?\s*=\s*([-−]?\d+(?:[.,]\d+)?)(?!\d|[.,]\d)/gu)].map((m) => ({ v: m[1], x: stevilo(m[2]) }));
+  return { ...v, asked: true, vals };
+}
+
 export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], taskMsg = "", firstPre = null, prevTutorText = "", stepVerdict, presolve, looksLikeTask, cas }) {
   if (isFirst) {
     const r = razdeliSporocilo(text);
     if (!r) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
-    const sv = stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
-    const v = sv?.wrong ? null : await sodbaCas(r.odgovor, { n: r.n, prvo: true, pre, cas });
-    // pravilen rezultat z napačnim vmesnim korakom: napaka v postopku ima prednost pred »rezultat je pravilen«
-    // enako pri besedno opisanem koraku (»prečrtam 9 zgoraj in spodaj«): potrdi se le rezultat, ne celota
-    if (sv && !v?.wrong && !v?.rezultat) return { verdict: sv, meritev: v, prvo: true, taskMsg: r.naloga, pre };
-    return { verdict: v && v.sodba !== null ? v : null, meritev: v, prvo: true, taskMsg: r.naloga, pre };
+    const svRaw = stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
+    const sv = svRaw && !HIPOTEZA.test(r.odgovor) ? svRaw : null;
+    const izid = (verdict, meritev) => ({ verdict: oznaciVprasanje(verdict, text), meritev, prvo: true, taskMsg: r.naloga, pre });
+    if (sv?.wrong) return izid(sv, null);
+    const v = await sodbaCas(r.odgovor, { n: r.n, prvo: true, pre, cas });
+    const vs = v && v.sodba !== null ? v : null;
+    // pravilen rezultat z napačnim vmesnim korakom: napaka SymPy ima prednost pred »rezultat je pravilen« iz stepVerdict,
+    // a le simbolna (lastnik kalkulatorja 6. 12.); številčna ob sv »pravilno«: brez sodbe
+    if (vs?.wrong) return sv && vs.how !== "symbolic" ? izid(null, v) : izid(vs, v);
+    // nepopolno (izgubljena rešitev) in »le rezultat« (besedno opisan korak) imata prednost pred sv »pravilno«
+    if (vs?.partial) return izid(vs, v);
+    // zavrnjen kandidat (»x = -3 ni rešitev«): stepVerdict zavrnitev prezre; potrdi le SymPy
+    if (sv && deliTrditev(r.odgovor).some((d) => d.zavrnjen)) return izid(vs, v);
+    return izid(sv || vs, v);
   }
   if (!claimAsked) return null;
   if (GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) return null;
-  let naloga = taskMsg;
+  // taskMsg velja le skupaj s firstPre: app.js počisti firstPre, ko je za nalogo nova naloga (pregled 2)
+  let naloga = firstPre ? taskMsg : "";
+  if (naloga) {
+    const i = earlier.lastIndexOf(naloga);
+    if (i >= 0 && earlier.slice(i + 1).some(looksLikeTask)) naloga = "";
+  }
   let n = naloga ? prepoznajNalogo(naloga) : null;
   if (!n?.vrsta) {
     // zadnje učenčevo sporočilo z nalogo, ki jo prepoznamo; za njim ne sme biti nove naloge
@@ -848,7 +921,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
   }
   if (!n?.vrsta) return null;
   const v = await sodbaCas(text, { n, prevTutor: prevTutorText, pre: firstPre, cas });
-  return { verdict: v && v.sodba !== null ? v : null, meritev: v, prvo: false, taskMsg: naloga, pre: firstPre };
+  return { verdict: v && v.sodba !== null ? oznaciVprasanje(v, text) : null, meritev: v, prvo: false, taskMsg: naloga, pre: firstPre };
 }
 
 // Anonimna dnevna meritev (brez besedila in učenca): koliko sporočil je koda presodila in kako (j: »Zabeleži anonimne

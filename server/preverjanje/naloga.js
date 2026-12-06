@@ -14,6 +14,9 @@ const TEX_PRE = [
   [/\\int(?:\\limits)?\s*_\s*\{([^{}]*)\}\s*\^\s*\{([^{}]*)\}/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?\s*_\s*([^\s{}^]+)\s*\^\s*([^\s{}]+)/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?/g, " ∫ "],
+  // ukaz brez zavitih oklepajev vzame en znak, kot v TeX-u (»\\sqrt3« = √3, »\\frac12« = 1/2); texToText bi ga izgubil
+  [/\\sqrt\s*([0-9a-zA-Z])/g, "\\sqrt{$1}"],
+  [/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}"],
   [/\\(?:left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, ""],
   [/\\[,;:!]|\\quad|\\qquad|~/g, " "],
   [/\\(?:le|leq|leqslant)(?![a-zA-Z])/g, "≤"],
@@ -178,6 +181,8 @@ export function deliTrditev(text) {
 // Iz dela besedila odreže besede spredaj in zadaj; ostane čista matematika ali null.
 const BESEDA = /^\p{L}{2,}$/u;
 const ENOTA = /^(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|°C|K|€|eur\p{L}*|evr\p{L}*|%|cm\^?[23]|m\^?[23]|dm\^?[23]|mm\^?[23]|km\/h|m\/s|lit\p{L}*)$/u;
+// Kratke slovenske besede (2–4 črke), ki jih jeBeseda sicer ne odreže, ker so lahko zmnožek spremenljivk (»xy«, »abc«).
+const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri)$/i;
 function izlusci(p) {
   // alineja (»- x = 3«, »• …«) se odreže; predznak (»-x - 3y = 14«, »- 3«, »-(x+1)«) ostane
   let s = p.trim().replace(/^[\s\-–•*>]+(?=\S)/, (m) => (/^\s*-(?:\s*\d|[\p{L}(√|])/u.test(p) ? m : "")).trim();
@@ -187,6 +192,7 @@ function izlusci(p) {
   let toks = s.split(/\s+/);
   const jeBeseda = (w) => {
     const c = w.replace(/^[(„"»«]+|[)"«».,:]+$/g, "");
+    if (KRATKE.test(c)) return true; // »Dobil sem x = 6«, »Imam x = 8«: kratke slovenske besede niso spremenljivke
     return BESEDA.test(c) && !new RegExp(`^(?:${FN_RE}|tg|ctg|lg|log)$`).test(c) && !/^[a-zA-Z]{2,4}$/.test(c);
   };
   // slovenski enočrkovni predlogi in vezniki pred zapisom (»z 2«, »v točki«)

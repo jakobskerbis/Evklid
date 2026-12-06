@@ -129,6 +129,15 @@ export function podrocje(besedilo) {
   return "aritmetika";
 }
 
+// Slepi nabor v obliki nabora za izmeriCas.
+export function slepiNabor(d) {
+  return d.primeri.map((p) =>
+    p.oblika === "isto"
+      ? { set: "slepi", id: p.id, vrsta: p.vrsta, naloga: "", isto: true, prejsnji: "", videno: "", korak: p.ucenec, pricakovano: p.pricakovano, turns: 0, podrocjeGen: p.podrocje }
+      : { set: "slepi", id: p.id, vrsta: p.vrsta, naloga: p.naloga, prejsnji: p.tutor || "", videno: [p.naloga, p.tutor].join("\n"), korak: p.ucenec, pricakovano: p.pricakovano, turns: 3, podrocjeGen: p.podrocje },
+  );
+}
+
 export async function izmeriCas(primeri = nabori({ isto: true }), { cas } = {}) {
   const { sodbaKlepeta } = await import("../server/preverjanje/sodba-cas.js");
   const { looksLikeTask } = await import("../server/live-check.js");
@@ -215,6 +224,12 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--
     const n = Number(process.argv[gi + 1]) || 2400;
     primeri = primeri.concat(generiraj({ n }));
   }
+  // --slepi [pot]: slepi nabor (napisal ločen agent, ki ni videl kode; test/fixtures/slepi-nabor-v1.json)
+  const si = process.argv.indexOf("--slepi");
+  if (si > 0) {
+    const pot = process.argv[si + 1] && !process.argv[si + 1].startsWith("--") ? process.argv[si + 1] : new URL("../test/fixtures/slepi-nabor-v1.json", import.meta.url);
+    primeri = primeri.concat(slepiNabor(JSON.parse(fs.readFileSync(pot, "utf8"))));
+  }
   const vrstice = await izmeriCas(primeri);
   console.log(porociloCas(povzemiCas(vrstice)));
   if (vrstice.some((r) => r.predloga)) {
@@ -224,7 +239,7 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--
   console.log("");
   console.log(porociloCas(povzemiCas(vrstice, "podrocje"), "področje"));
   console.log("");
-  console.log(porociloCas(povzemiCas(vrstice, "stopnja"), "stopnja (v2)"));
+  console.log(porociloCas(povzemiCas(vrstice.map((r) => ({ ...r, stopnja: r.stopnja || "brez oznake" })), "stopnja"), "stopnja (v2)"));
   const zg = vrstice.filter((r) => r.sodba && r.sodba !== r.pricakovano);
   if (zg.length) console.log("\nSodba se ne ujema s pričakovanim: " + zg.slice(0, 60).map((r) => `${r.set}/${r.id} (koda ${r.sodba}, pričakovano ${r.pricakovano})`).join("; "));
   const i = process.argv.indexOf("--json");

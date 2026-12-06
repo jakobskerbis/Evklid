@@ -4,58 +4,80 @@ Naročilo j (6. 12. 2026, nit »Povečaj pokritost matematičnega preverjanja«)
 korakov in odgovorov naj preveri deterministična koda, neodvisno od jezikovnega modela; nikoli z nezanesljivimi
 potrditvami; brez višjega stroška AI na učenca.
 
-## Kaj je novo (PR 1)
+## Kaj je novo (PR #1384)
 
 - `server/preverjanje/naloga.js`: prepozna nalogo (enačba, neenačba, sistem, odvod, določeni in nedoločeni integral,
   vrednost, izraz, razstavljanje, ničle, stacionarne točke, ekstrem, teme, pretvorba enot) in prevede slovenski zapis
-  (decimalna vejica, »:«, U+2212, »log« = lg, »tg«, stopinje, LaTeX) v zapis za SymPy. Razdeli sporočilo z nalogo in
-  odgovorom (AUDIT-119): glagol, prva oseba (»Odvajam …«), gola enačba v prvi vrstici, pripone »vse rešitve«, »na [a, b)«.
+  (decimalna vejica, »:« in »÷« z ulomki, U+2212, »log« = lg, »tg«, stopinje, LaTeX, tudi `\sqrt3`) v zapis za SymPy.
+  Razdeli prvo sporočilo z nalogo in odgovorom (AUDIT-119).
 - `server/preverjanje/sodba-cas.js`: sodba z obstoječim delavcem SymPy (`server/cas/worker.py`, ukazi korak, solve,
-  equal, diff, int, value, units), ko `stepVerdict` ne sodi. Statusi: `izracunano` (simbolno), `numericno`
-  (zaokroženo), `delno`, `napaka`, `rezultat` (pravilen rezultat, besedno opisan postopek nepreverjen), brez sodbe.
-  Potrditev samo, ko se končni odgovor ujema z referenco iz naloge (simbolno ali z dovoljeno zaokrožitvijo); notranja
-  skladnost verige nikoli ne da »pravilno«.
-- `server/app.js`: klic za stikalom `EVKLID_SODBA_CAS=1` (**privzeto izklopljeno**: brez stikala je vedenje enako
-  kot na `main`); anonimni dnevni števec `kv.sodbe_kode` (brez besedila in učenca, 60 dni).
-- `server/sodba-koraka.js` (datoteka kalkulatorja, po dogovoru z nitjo »Prevzemi kalkulator«): samo izvoz
-  `WRONG_RULES`, `PARTIAL_RULES`, `RIGHT_RULES`, da je besedilo opomb eno.
-- `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (rešitev izberemo najprej, nalogo in
-  napačne odgovore sestavimo iz nje; ulomki z BigInt, brez SymPy), 13 predlog, polovica v istem sporočilu.
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400]`: tabele po naboru, predlogi, področju, stopnji.
-- `test/sodba-cas.test.js`: 16 testov (branje zapisa, razdelitev, regresije, vzorec 240 generiranih primerov, razvojni
-  nabori, pot v `app.js` s stikalom in brez).
+  equal, diff, int, value, units), ko `stepVerdict` ne sodi. Potrditev samo, ko se končni odgovor ujema z referenco iz
+  naloge (simbolno ali z dovoljeno zaokrožitvijo) in je prebrana vsaka rešena oblika v sporočilu; notranja skladnost
+  verige nikoli ne da »pravilno«. Napaka: napačen korak, napačen vmesni rezultat ob pravem končnem, napačno splošno
+  pravilo (»(a^m)^n = a^(m^n)«, protiprimer SymPy). Besedno opisan postopek (»prečrtam 9 zgoraj in spodaj«) potrdi le
+  rezultat (status `rezultat`). Hipoteze (»Če je x = 4 …«), zavrnjeni kandidati, pogoji (»pogoj: x > 1«) in vprašanja
+  na koncu (»a je to to?«) niso trditve.
+- `server/app.js`: en blok za stikalom `EVKLID_SODBA_CAS=1` (**privzeto izklopljeno**: brez stikala je vedenje enako
+  kot na `main`). Prvo sporočilo s sodbo kode ni »trditev«: opomba gre modelu, odgovor ni zadržan in ni ponovnega
+  odgovora (nov strošek AI bi zahteval kartico j). Anonimni dnevni števec `kv.sodbe_kode` (brez besedila in učenca).
+- `server/cas.js`: neobvezen rok klica (`opts.rok`); klic po roku se ne izvede, med izvajanjem velja krajši rok, iztek
+  proračuna se ne šteje kot izpad za Stražo. Sodba v klepetu tako ne zadrži skupne vrste SymPy drugim učencem do 9 s.
+- `server/sodba-koraka.js` (datoteka kalkulatorja; lastnik, nit »Prevzemi kalkulator«, odobril 6. 12.): samo izvoz
+  `WRONG_RULES`, `PARTIAL_RULES`, `RIGHT_RULES`.
+- `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
+- `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
+  obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
+- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (23 testov).
 
-Dogovor z lastnikom kalkulatorja (6. 12.): pot SymPy ne sodi tam, kjer `stepVerdict` namenoma ne sodi (golo število na
-inštruktorjevo vprašanje z računom, mešana števila AUDIT-105, citat z zavrnitvijo); U+2212 se bere kot minus.
-
-## Izid (ukaz: `node scripts/pokritost-sodbe.mjs --cas --gen 2400`)
+## Izid
 
 k/n z 95-% intervalom (Wilson). Pokritost in pravilne sodbe: večje je boljše. Lažne potrditve in lažne zavrnitve:
 manjše je boljše, pričakovano 0.
 
-| Nabor | Primerov | Koda presodi zdaj (main) | S SymPy | Pravilna sodba | Lažne potrditve | Lažne zavrnitve |
+### Slepi nabor, prva meritev (neodvisna, na `67ea6f4b`)
+
+| Meritev | Main | S SymPy |
+|---|---|---|
+| Pokritost | 9/300 (3,0 %) | 71/300 (23,7 %; 19,2–28,8 %) |
+| Pravilna sodba od presojenih | – | 64/71 (90,1 %) |
+| Lažne potrditve | – | 0/36 |
+| Napačen postopek potrjen kot pravilen | – | 4 |
+| Lažne zavrnitve | – | 3/24 (2 od teh že na `main`, v `stepVerdict`) |
+
+Napake te meritve so popravljene (napačno splošno pravilo, `\sqrt3`, opisan postopek v vrstici z enačbo). Po popravkih
+(slepi nabor je odslej razvojni): 68/300 (22,7 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni
+zavrnitvi, obe iz `stepVerdict` na `main` (s-140 sinusni izrek, s-199 kot med vektorjema; prijavljeno lastniku).
+
+### Po področju (slepi nabor po popravkih)
+
+| Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
 |---|---|---|---|---|---|---|
-| matura (razvojni) | 121 | 8 (6,6 %) | 48 (39,7 %; 31,4–48,6 %) | 47/48 | 0/33 | 0/15 |
-| koraki (razvojni) | 28 | 14 | 15 | 15/15 | 0/11 | 0/4 |
-| v2, naloga in odgovor v istem sporočilu (AUDIT-119) | 55 | 0 | 17 (30,9 %) | 17/17 | 0/14 | 0/2 |
-| generirano (novo, referenca po konstrukciji) | 2.400 | 367 (15,3 %) | 2.159 (90,0 %; 88,7–91,1 %) | 2.159/2.159 | 0/1.263 | 0/835 |
-| skupaj | 2.607 | 389 (14,9 %) | 2.239 (85,9 %) | 2.238/2.239 | 0/1.321 | 0/856 |
+| aritmetika | 3 | 12 | 37 | 0 | 0 | odstotki, besedilne naloge |
+| algebra | 3 | 24 | 41 | 0 | 0 | absolutna vrednost, parametri |
+| funkcije | 0 | 10 | 37 | 0 | 0 | definicijsko območje, asimptote, inverz kot odgovor |
+| trigonometrija | 1 | 9 | 36 | 0 | 1 (main) | periodične množice v stopinjah, intervali |
+| analiza | 0 | 4 | 39 | 0 | 0 | limite, tangente, zaporedja v besedilu |
+| geometrija | 2 | 2 | 38 | 0 | 1 (main) | vektorji, razdalje, ploščine: ni preverjevalnika |
+| verjetnost in statistika | 0 | 0 | 36 | 0 | 0 | ni preverjevalnika |
+| enote in fizika | 0 | 7 | 36 | 0 | 0 | formule z imeni količin |
+| skupaj | 9 | 68 | 300 | 0 | 2 (main) | |
 
-Edina neujemajoča sodba: `matura/log-definicijsko` (koda »napačno«, nabor pričakuje »nepopolno«): učenec navede tudi
-tujo rešitev zunaj definicijskega območja, zato je »napačno« matematično pravilno; nabora ne uglašujemo.
+### Razvojni in generirani nabori (`node scripts/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
 
-Po področju (vsi nabori skupaj; pokritost, večje je boljše): algebra 23,7 → 88,7 %, aritmetika 13,5 → 83,4 %,
-analiza 0 → 90,8 %, enote 0 → 74,2 %, trigonometrija 0 → 27,8 %, funkcije 0 → 25,0 %, geometrija 0 → 0 %,
-verjetnost in statistika 0 → 0 %. Lažne potrditve v vseh področjih 0.
+| Nabor | Primerov | Main | S SymPy | Lažne potrditve | Lažne zavrnitve |
+|---|---|---|---|---|---|
+| matura (razvojni) | 121 | 8 (6,6 %) | 48 (39,7 %; 31,4–48,6 %) | 0/33 | 0/15 |
+| koraki (razvojni) | 28 | 14 | 15 | 0/11 | 0/4 |
+| v2, naloga in odgovor v istem sporočilu (AUDIT-119) | 55 | 0 | 14 (25,5 %) | 0/12 | 0/1 |
+| generirano (referenca po konstrukciji) | 2.400 | 367 (15,3 %) | 2.302 (95,9 %) | 0/1.335 | 0/906 |
 
-**Pridržki (pošteno):**
-- Matura, koraki in v2 so razvojni nabori: na njih je bila koda razvita, zato izid ni neodvisen dokaz.
-- Generirani nabor je pisala ista seja kot kodo; oblike zapisa so zato verjetno ugodnejše kot pri pravih učencih.
-  Na njem je meritev ujela 1 lažno potrditev in 27 lažnih zavrnitev (deljenje »6/8 : 4/9«, izgubljen predznak
-  »-x - 3y«, »a je to to?« kot izraz, napaka generatorja pri odvodu), vse popravljene pred tem izidom.
-- Neodvisni slepi nabor (napiše ločen agent Opus, preden vidi kodo) je naslednji korak, prav tako geometrija,
-  verjetnost in statistika. Skriti kontrolni nabor (`v2-skrito.enc`) ni bil uporabljen.
-- Noben pregled ni človeški: vse ocene so avtomatske ali modelske.
+Edina neujemajoča sodba v razvojnih naborih: `matura/log-definicijsko` (koda »napačno«, nabor »nepopolno«): učenec
+navede tudi tujo rešitev zunaj definicijskega območja, zato je »napačno« matematično pravilno; nabora ne uglašujemo.
+
+**Pridržki:** matura, koraki, v2 in generirani nabor so razvojni (generirani nabor je pisala ista seja, zato so oblike
+zapisa ugodnejše kot pri pravih učencih: 95,9 % tam proti 22,7 % na slepem naboru). Skriti kontrolni nabor
+(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (2 neodvisna
+pregledovalca Opus, lastnik kalkulatorja, slepi nabor Opus).
 
 ## Strošek in obremenitev (j 6. 12.: »ne poveča stroškov AI na učenca«)
 
@@ -63,23 +85,30 @@ S stikalom izklopljenim: 0 sprememb (0 dodatnih žetonov, 0 dodatnih klicev AI).
 
 S stikalom vklopljenim, ocena brez živega prometa (manjše je boljše):
 
-| Meritev | Vrednost | Opomba |
-|---|---|---|
-| Dodatni klici AI na sodbo kode | 0 | SymPy je lokalen |
-| Vhodni žetoni opombe | povprečno 716 znakov ≈ 180 žetonov, največ 1.366 znakov ≈ 340 | le v klicu tega odgovora |
-| Strošek opombe (Haiku, 0,10 $/M vhod) | ≈ 0,002 $ na 100 presojenih odgovorov | |
-| Prihranek: odpade plačani pregled sodbe (Sonnet) | ≈ 0,002 $ na pregled (≈ 800 vhodnih + 60 izhodnih žetonov) | `modelReview` teče le, ko koda ne sodi (`app.js`) |
-| Neto na 100 učenčevih trditev (matura: +40 sodb kode) | ≈ −0,08 $ (prihranek), če bi inštruktor ob vseh dal sodbo | zgornja meja; dejanski delež izmeri zlati nabor |
-| Ponovni odgovor, ko inštruktor prezre sodbo kode | ≈ 0,0005 $ na ponovitev (Haiku) | obstaja že na `main`; pogostost izmeri zlati nabor 3 + 3 |
-| CPU (Node) | 1,8 ms na primer | 807 primerov |
-| Pomnilnik | Node +23 MB (predpomnilnik 2.000 zapisov); delavec SymPy ≈ 59 MB RSS | delavec že obstaja na `main` |
-| Čas sodbe p50 / p95 / p99 | 2 / 26 / 55 ms (vsi nabori); najdlje 534 ms | proračun 2.500 ms (`EVKLID_SODBA_CAS_MS`) |
+| Meritev | Vrednost |
+|---|---|
+| Dodatni klici AI na sodbo kode | 0 (SymPy je lokalen) |
+| Prvo sporočilo (AUDIT-119) | samo opomba modelu; brez zadržanega in brez ponovnega odgovora |
+| Vhodni žetoni opombe | povprečno ≈ 180 (716 znakov), največ ≈ 340; le v klicu tega odgovora |
+| Strošek opombe na 100 sodb | Haiku ≈ 0,002 $; Sonnet (način mid) ≈ 0,04 $; Opus (»Razloži podrobneje«) ≈ 0,07 $ |
+| Prihranek na poznejšem sporočilu | odpade pregled sodbe Sonnet (≈ 0,002 $), ker `modelReview` teče le brez sodbe kode |
+| Premik pregleda | brez `verdictChecked` lahko pri plačljivih učencih na Haiku teče `reviewAnswer` (obstaja na `main`) |
+| Ponovni odgovor, ko inštruktor prezre sodbo kode (le poznejša sporočila, kot na `main`) | Haiku ≈ 0,0005 $, Sonnet ali Opus ≈ 0,02–0,05 $ na ponovitev; sodba SymPy nosi `asked`/`vals` kot `stepVerdict`, da vprašanje »Kako si prišel do tega?« ne šteje kot prezrta sodba |
+| CPU (Node) | 1,8 ms na primer |
+| Pomnilnik | Node +23 MB (predpomnilnik 2.000 zapisov); delavec SymPy ≈ 59 MB RSS (že na `main`) |
+| Čas sodbe p50 / p95 / p99 | 2 / 26 / 59 ms (vsi nabori); proračun 2.500 ms pred prvim žetonom odgovora |
 
 Pravo meritev žetonov, klicev AI in stroška na 100 odgovorov naredi nit »Dvigni kakovost AI-inštruktorja na 8,8« z
 zlatim naborom 3 + 3 (stikalo vklopljeno proti izklopljenemu), po združitvi in samo s kartico j.
 
+## Najdbe za lastnika kalkulatorja (`stepVerdict`, že na `main`)
+
+- s-140: »b = a·sin β/sin α = 10 · (√2/2)/(1/2) = 10√2 ≈ 14,14« → napačno (pravilno je).
+- s-199: »cos φ = 1/(1·√2) = √2/2, φ = 45°« → napačno (pravilno je).
+- Poznejše sporočilo »x = 3, x = -3 ni rešitev« pri x² = 9: `stepVerdict` zavrnitev prezre in reče »pravilno«.
+
 ## Kaj ostane
 
-Geometrija (vektorji, razdalje), verjetnost in statistika, zaporedja, definicijsko območje in asimptote kot samostojni
-odgovori, več oblik prve vrstice (vektorji, množice), trigonometrija v stopinjah s periodo, slepi nabor, Lean (le
-raziskava, zamrznjeno).
+Geometrija (vektorji, razdalje, ploščine), verjetnost in statistika, zaporedja, limite v besedilu, definicijsko
+območje in asimptote kot samostojni odgovori, trigonometrija s periodo v stopinjah, formule z imeni količin, Lean
+(le raziskava, zamrznjeno).

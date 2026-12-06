@@ -1603,7 +1603,6 @@ export function createApp(store, opts = {}) {
       let codeVerdict = claimAsked ? stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen: seenText, turns: fullHistory.length - 1 }) : null;
       // Sodba s SymPy (server/preverjanje/sodba-cas.js, j 6. 12. 2026), ko stepVerdict ne sodi, in AUDIT-119: prvo
       // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Stikalo EVKLID_SODBA_CAS=1, privzeto izklopljeno.
-      let prvaSodba = false;
       if (sodbaCasOn() && !codeVerdict && liveCheckOn() && !cached && !image && !win && !hinted && (claimAsked || (isFirst && !vajaNote))) {
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
@@ -1612,7 +1611,6 @@ export function createApp(store, opts = {}) {
           if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
-            prvaSodba = k.prvo;
             if (k.prvo) {
               taskMsg = k.taskMsg;
               firstPre = k.pre;
@@ -1624,7 +1622,9 @@ export function createApp(store, opts = {}) {
       }
       // Vprašanje-predlog (»x = 5?«, AUDIT-059) je trditev le, ko o njem sodi koda; sicer kot na main (vprašanje): brez
       // plačanega pregleda sodbe in brez zadrževanja odgovora (pregled prevzema 2 in 5).
-      const claim = (claimAsked && (!/\?\s*$/.test(text) || !!codeVerdict)) || (prvaSodba && !!codeVerdict);
+      // Prvo sporočilo (AUDIT-119): opomba kode gre modelu, sporočilo pa ni trditev (brez zadržanega odgovora in
+      // brez ponovnega odgovora ob prezrti sodbi: to bi bil nov strošek AI, j 6. 12.; vklop le s kartico j).
+      const claim = claimAsked && (!/\?\s*$/.test(text) || !!codeVerdict);
       const notes = [pre?.note, codeVerdict?.note].filter(Boolean).join("\n");
       const held = []; // zadržani deli odgovora, dokler sodba ni preverjena
       // Poskus brez razmišljanja za lahek prvi korak (privzeto izklopljen, server/hitri-korak.js).
