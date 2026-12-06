@@ -179,3 +179,14 @@ Vrstice so v registru (`node scripts/revizija-stanje.mjs --odprte AUDIT-15` ozir
 - AUDIT-166 (P3), nadzor: Straža po objavi teče dvakrat in preden je nova različica živa; 3. 12. trije padci z e-pošto (502 ob preklopu, 2× »SymPy ne teče«, vzrok neugotovljen).
 
 **Za vse niti (preverjeno 3. 12.):** dnevnik posameznega posla v CI se iz oblačne seje da prebrati z `gh api repos/jakobskerbis/Evklid/actions/jobs/<id posla>/logs` (id posla iz `…/actions/runs/<id zagona>/jobs`). Artefakti (posnetki) in zip dnevnikov celega zagona so blokirani.
+
+---
+
+## ChatGPT – formalno matematično jedro (zunanja nit; ureja samo ta nit)
+
+**Prevzem:** 6. 12. 2026, dokazljivo najpozneje 12.47 UTC (13.47 CET), prvi commit `4454e319`; na naročilo j. Najava: [#539](https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7458063440).
+
+- Veja `chatgpt/lean-matematicno-jedro`, osnutek [#1386](https://github.com/jakobskerbis/Evklid/pull/1386). Izključno katalog 295 družin pravil za maturo VR, formalizacija, reference, pogoji in testi jedra.
+- Datoteke: `lean/Evklid/Jedro/**`, `lean/jedro-matura-vr.json`, `lean/Evklid.lean` samo uvoz jedra. Drugi naj se izognejo podvajanju, predloge naj zapišejo v #1386; ob prekrivanju uvoza uskladitev. Morebitne druge datoteke najavljene posebej.
+- L2/L3/L5 (#1198, #1195, #1172), PV-09 in druge zamrznitve ostajajo nespremenjene. Brez posegov v obstoječe lekcije, prevajalnik, CI varovala, kalkulator, inštruktor in produkcijo; brez plačanih AI klicev.
+- Vsebinski pregled 1 na `638c6449`: [komentar](https://github.com/jakobskerbis/Evklid/pull/1386#issuecomment-7458033381). Začetna pokritost ni dokazana pokritost. Trenutni CI in SHA: GitHub. Združitev samo po vseh pregledih, zelenem CI in izrecni odobritvi j. ChatGPT ne izvaja razvoja med uporabnikovimi sporočili.
