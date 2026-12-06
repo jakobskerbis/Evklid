@@ -755,17 +755,41 @@ theorem seq_001 (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=
 /-- SEQ-002: Vsota aritmetičnega zaporedja. -/
 theorem seq_002 (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=d) (n : ℕ) (hn : 1 ≤ n) : ∑ k ∈ Finset.range n, a (k+1) = n/2*(a 1+a n) := Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.aritm_vsota a d h n hn
 
-/-- SEQ-003: Delno: neničelni členi; ničelne primere je treba dodati z rekurzijo. -/
-theorem seq_003 (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1) := Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_splosni a q h0 h n hn
+/-- SEQ-003: Splošni člen iz multiplikativne rekurzije, tudi pri q=0 in ničelnih členih. -/
+theorem seq_003 (a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1) := by
+  have aux : ∀ k : ℕ, a (k+1)=a 1*q^k := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [h (k+1) (by omega), ih, pow_succ]
+  have hk := aux (n-1)
+  rw [show n-1+1=n by omega] at hk
+  exact hk
 
-/-- SEQ-004: Delno: neničelni členi in obe veji količnika; zapis z obrnjenima predznakoma. -/
-theorem seq_004 (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((q^n-1)/(q-1))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1) := by
+/-- SEQ-004: Končna geometrijska vsota iz rekurzije; q≠1 in q=1, tudi ničelni členi. -/
+theorem seq_004 (a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((1-q^n)/(1-q))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1) := by
+  have aux : ∀ k : ℕ, a (k+1)=a 1*q^k := by
+    intro k
+    simpa using seq_003 a q h (k+1) (by omega)
+  have he : (∑ k ∈ Finset.range n, a (k+1))*(1-q)=a 1*(1-q^n) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, add_mul, ih, aux n, pow_succ]
+      ring
   constructor
   · intro hq
-    exact Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_vsota a q h0 h hq n
+    have hden : 1-q≠0 := sub_ne_zero.mpr (Ne.symm hq)
+    rw [mul_div_assoc]
+    exact (eq_div_iff hden).2 he
   · intro hq
-    subst q
-    exact Evklid.Lekcije.MAT_SS_4.AritmeticnoInGeometrijskoZaporedje.geom_vsota_q1 a h0 h n
+    calc
+      (∑ k ∈ Finset.range n, a (k+1)) = ∑ k ∈ Finset.range n, a 1 := by
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [aux k, hq, one_pow, mul_one]
+      _ = n*a 1 := by simp [nsmul_eq_mul]
 
 /-- SEQ-005: Geometrijska vrsta: konvergenca, vsota in trivialni primer. -/
 theorem seq_005 (a q : ℝ) : (|q| < 1 → Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 (a/(1-q)))) ∧ (a ≠ 0 → ((∃ L, Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 L)) ↔ |q| < 1)) ∧ Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S 0 q) atTop (𝓝 0) := ⟨fun h => Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.vsota a q h, fun h => Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.konvergira_iff a q h, Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.trivialni q⟩
@@ -1144,8 +1168,10 @@ theorem fun_057 (a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : �
 /-- FUN-058: Splošna rešitev tangensa z izrecno domeno. -/
 theorem fun_058 (a x : ℝ) : (Real.tan x=a ∧ Real.cos x≠0) ↔ ∃ k : ℤ, x=Real.arctan a+k*Real.pi := Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.tan_splosna a x
 
-/-- FUN-059: Delno: omejitve arcsin in arccos, inverzni zvezi; arctan še ločeno. -/
-theorem fun_059 (x : ℝ) (hx : x∈Set.Icc (-1:ℝ) 1) : Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x := by
+/-- FUN-059: Omejene inverzne veje sinusa in kosinusa ter arkustangens na celotni ℝ. -/
+theorem fun_059 (x : ℝ) : (x∈Set.Icc (-1:ℝ) 1 → Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x) ∧ Real.arctan x∈Set.Ioo (-(Real.pi/2)) (Real.pi/2) ∧ Real.tan (Real.arctan x)=x := by
+  refine ⟨?_, Real.arctan_mem_Ioo x, Real.tan_arctan x⟩
+  intro hx
   have hs := Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.sinus_zozen.2 x hx
   have hc := Evklid.Lekcije.MAT_SS_3.KrozneFunkcije.kosinus_zozen.2.2 x hx
   exact ⟨hs.1, hs.2.1, hc.1, hc.2.1⟩
@@ -1185,8 +1211,8 @@ theorem seq_013 (D : ℕ → ℝ) (G r a : ℝ) (hr : r≠1) (h0 : D 0=G) (h : �
 /-- DER-009: Delno: naravni logaritem; logaritem z drugo osnovo posebej. -/
 theorem der_009 (x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x := Evklid.Lekcije.MAT_SS_4.Odvod.odvod_ln x hx
 
-/-- DER-011: Delno: sinus, kosinus in tangens; kotangens posebej. -/
-theorem der_011 (x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) := ⟨(Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).1, (Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).2.1, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2⟩
+/-- DER-011: Odvodi sinusa, kosinusa, tangensa in kotangensa z izrecnima pogojema imenovalcev. -/
+theorem der_011 (x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt Real.cot (-1/Real.sin x^2) x) := ⟨(Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).1, (Evklid.Lekcije.MAT_SS_4.Odvod.elementarni_odvodi x).2.1, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2, fun h => (Evklid.Lekcije.MAT_SS_4.Odvod.primer4_odvod x h).2.2.2⟩
 
 /-- DER-013: Delno: implicitni odvod krožnice; splošni izrek z parcialnima odvodoma še odprt. -/
 theorem der_013 {y : ℝ → ℝ} {x v C : ℝ} (hy : HasDerivAt y v x) (he : ∀ᶠ t in 𝓝 x, t^2+y t^2=C) : 2*x+2*y x*v=0 ∧ (y x≠0 → v= -x/y x) := Evklid.Lekcije.MAT_SS_4.OdvedljivostInImplicitniOdvod.krog_implicitno hy he
@@ -1224,11 +1250,27 @@ theorem der_022 {f : ℝ → ℝ} {a δ : ℝ} (hδ : 0<δ) (hd : ∀ x∈Set.Io
 /-- DER-024: Delno: globalni maksimum; minimum ločeno. -/
 theorem der_024 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : ∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0))) := Evklid.Lekcije.MAT_SS_4.MesaneMaturitetneNaloge.maksimum_na_intervalu f a b hab hf
 
-/-- INT-005: Delno: primitiva e^x; splošna osnova posebej. -/
-theorem int_005 (C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x := Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_exp C x
+/-- INT-005: Primitiva naravne eksponentne funkcije in splošne pozitivne osnove, različne od ena; lokalna odvodna oblika. -/
+theorem int_005 (C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t : ℝ => a^t/Real.log a+C) (a^x) x) := by
+  refine ⟨Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral.integral_exp C x, ?_⟩
+  intro a ha hne
+  have hl : Real.log a≠0 := by
+    intro hz
+    have he := Real.exp_log ha
+    rw [hz, Real.exp_zero] at he
+    exact hne he.symm
+  have hd := (((der_008 a x).2 ha).div_const (Real.log a)).add_const C
+  have he : a^x*Real.log a/Real.log a=a^x := by
+    field_simp [hl]
+  rw [he] at hd
+  exact hd
 
-/-- INT-007: Delno: primitiva sec²; csc² posebej. -/
-theorem int_007 (C x : ℝ) (hx : Real.cos x≠0) : HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x := ((Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x hx).2.2).add_const C
+/-- INT-007: Primitivi sekansa na kvadrat in kosekansa na kvadrat z ločenima pogojema; lokalna odvodna oblika. -/
+theorem int_007 (C x : ℝ) : (Real.cos x≠0 → HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt (fun t => -Real.cot t+C) (1/Real.sin x^2) x) := by
+  refine ⟨fun h => ((Evklid.Lekcije.MAT_SS_4.Odvod.odvod_tangensa x h).2.2).add_const C, ?_⟩
+  intro h
+  have hd := ((Evklid.Lekcije.MAT_SS_4.Odvod.primer4_odvod x h).2.2.2.neg).add_const C
+  simpa using hd
 
 /-- INT-010: Integracija per partes z lokalnim odvodom primitive. -/
 theorem int_010 (u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x := (Evklid.Lekcije.MAT_SS_4.IntegracijaPerPartesInRacionalnihFunkcij.per_partes u v du dv G x hu hv hG).add_const C
@@ -1331,8 +1373,12 @@ theorem vec_006 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v
 theorem xy_001 (a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Real.sqrt ((c-a)^2+(d-b)^2) := by
   simpa only [Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d] using Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska a b c d
 
-/-- XY-003: Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta. -/
-theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
+/-- XY-003: Eksplicitni determinantni obrazec in ciklična neodvisnost koordinatno definirane ploščine. Neodvisna identifikacija z geometrijsko mero še odprta. -/
+theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f=|(c-a)*(f-b)-(d-b)*(e-a)|/2 := by
+  have h := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
+  refine ⟨h.1,h.2,?_⟩
+  unfold Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina
+  ring
 
 /-- FUN-012: Delno: razdalja od središča krožnice do tangente; splošni izrek o razdalji točke do premice še odprt. -/
 theorem fun_012 (p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r := Evklid.Lekcije.MAT_SS_3.Kroznica.tangenta_razdalja p q r x y hr h

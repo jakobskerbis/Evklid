@@ -2775,8 +2775,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f",
-      "obseg_osnutka": "Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta.",
+      "formalni_tip": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f=|(c-a)*(f-b)-(d-b)*(e-a)|/2",
+      "obseg_osnutka": "Eksplicitni determinantni obrazec in ciklična neodvisnost koordinatno definirane ploščine. Neodvisna identifikacija z geometrijsko mero še odprta.",
       "prica": null
     },
     {
@@ -4072,8 +4072,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(x : ℝ) (hx : x∈Set.Icc (-1:ℝ) 1) : Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x",
-      "obseg_osnutka": "Delno: omejitve arcsin in arccos, inverzni zvezi; arctan še ločeno.",
+      "formalni_tip": "(x : ℝ) : (x∈Set.Icc (-1:ℝ) 1 → Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x) ∧ Real.arctan x∈Set.Ioo (-(Real.pi/2)) (Real.pi/2) ∧ Real.tan (Real.arctan x)=x",
+      "obseg_osnutka": "Omejene inverzne veje sinusa in kosinusa ter arkustangens na celotni ℝ.",
       "prica": null
     },
     {
@@ -4527,8 +4527,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1)",
-      "obseg_osnutka": "Delno: neničelni členi; ničelne primere je treba dodati z rekurzijo.",
+      "formalni_tip": "(a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1)",
+      "obseg_osnutka": "Splošni člen iz multiplikativne rekurzije, tudi pri q=0 in ničelnih členih.",
       "prica": null
     },
     {
@@ -4549,8 +4549,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h : ∀ n, 1 ≤ n → a (n+1)/a n=q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((q^n-1)/(q-1))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1)",
-      "obseg_osnutka": "Delno: neničelni členi in obe veji količnika; zapis z obrnjenima predznakoma.",
+      "formalni_tip": "(a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((1-q^n)/(1-q))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1)",
+      "obseg_osnutka": "Končna geometrijska vsota iz rekurzije; q≠1 in q=1, tudi ničelni členi.",
       "prica": null
     },
     {
@@ -4983,8 +4983,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x)",
-      "obseg_osnutka": "Delno: sinus, kosinus in tangens; kotangens posebej.",
+      "formalni_tip": "(x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt Real.cot (-1/Real.sin x^2) x)",
+      "obseg_osnutka": "Odvodi sinusa, kosinusa, tangensa in kotangensa z izrecnima pogojema imenovalcev.",
       "prica": null
     },
     {
@@ -5377,8 +5377,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x",
-      "obseg_osnutka": "Delno: primitiva e^x; splošna osnova posebej.",
+      "formalni_tip": "(C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t : ℝ => a^t/Real.log a+C) (a^x) x)",
+      "obseg_osnutka": "Primitiva naravne eksponentne funkcije in splošne pozitivne osnove, različne od ena; lokalna odvodna oblika.",
       "prica": null
     },
     {
@@ -5420,8 +5420,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(C x : ℝ) (hx : Real.cos x≠0) : HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x",
-      "obseg_osnutka": "Delno: primitiva sec²; csc² posebej.",
+      "formalni_tip": "(C x : ℝ) : (Real.cos x≠0 → HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt (fun t => -Real.cot t+C) (1/Real.sin x^2) x)",
+      "obseg_osnutka": "Primitivi sekansa na kvadrat in kosekansa na kvadrat z ločenima pogojema; lokalna odvodna oblika.",
       "prica": null
     },
     {
