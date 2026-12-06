@@ -15,7 +15,13 @@ potrditvami; brez višjega stroška AI na učenca.
   naloge (simbolno ali z dovoljeno zaokrožitvijo) in je prebrano **vse** učenčevo besedilo (`vsePrebrano`, četrti
   pregled): vsak zapis razumljen, nobeno število zunaj prebranih zapisov, vsaka beseda zunaj zapisov z majhnega seznama
   nevtralnih besed, pri enačbah nobeno golo število (»x = 8 ali pa 6«, »odgovor: 2«), noben kandidat hkrati sprejet in
-  zavrnjen, nobena veriga »x = log_2 8 = 4«; sicer brez sodbe. Notranja skladnost verige nikoli ne da »pravilno«. Napaka: napačen korak, napačen vmesni rezultat ob pravem končnem, napačno splošno
+  zavrnjen, nobena veriga »x = log_2 8 = 4«; sicer brez sodbe. Poleg tega mora biti vsak sprejet del odgovora res
+  preverjen (`vsiDeliPrebrani`, peti pregled): drugi zapis ob pravem (»1000 ali pa 1024«, »x = 6, y = 2«), korak, ki ga
+  ne preverimo, ali pogoj, ki ga končne vrednosti ne izpolnjujejo, pomeni: brez sodbe. Končni odgovor mora biti v
+  zahtevani obliki (izračunan, okrajšan, do konca razstavljen nad celimi števili, poenostavljen, v zahtevani enoti);
+  zaokrožen le, ko naloga zaokroževanje zahteva ali je točna vrednost iracionalna (vsaj 2 decimalki). Naloge z dodatnim
+  pogojem ali delom (»kjer je x pozitiven«, »v točki«, »in zapiši vsoto«, »nato še«) in odgovori z zapisom druge osebe
+  (»sošolec pa x = 5«) niso sojeni. Notranja skladnost verige nikoli ne da »pravilno«. Napaka: napačen korak, napačen vmesni rezultat ob pravem končnem, napačno splošno
   pravilo (»(a^m)^n = a^(m^n)«, protiprimer SymPy). Besedno opisan postopek (»prečrtam 9 zgoraj in spodaj«) potrdi le
   rezultat (status `rezultat`); enako pravilo, ki ga SymPy ne zna ne potrditi ne ovreči, ali dvoumno zapisano pravilo
   (»a^mn«, »1/ab«). Hipoteze (»Če je x = 4 …«), zavrnjeni kandidati, pogoji (»pogoj: x > 1«) in vprašanja
@@ -32,7 +38,7 @@ potrditvami; brez višjega stroška AI na učenca.
 - `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
 - `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
   obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (27 testov).
+- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (29 testov).
 
 ## Izid
 
@@ -50,8 +56,8 @@ manjše je boljše, pričakovano 0.
 | Lažne zavrnitve | – | 3/24 (2 od teh že na `main`, v `stepVerdict`) |
 
 Napake te meritve so popravljene (napačno splošno pravilo, `\sqrt3`, opisan postopek v vrstici z enačbo). Po popravkih
-in po zaprtem branju iz četrtega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji): 61/300 (20,3 %;
-16,2–25,2 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
+in po zaprtem branju iz četrtega in petega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji): 56/300
+(18,7 %; 14,7–23,5 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
 (s-140 sinusni izrek, s-199 kot med vektorjema; prijavljeno lastniku).
 
 ### Četrti neodvisni pregled (Opus): krpanje besed ne zadošča
@@ -64,19 +70,30 @@ sporočilih, kot na `main`, ni del tega PR in je prijavljen lastniku). Cena: pok
 v2 isto sporočilo 14 → 12, slepi 67 → 61; večje je boljše), lažnih potrditev pa ostaja 0 (pričakovano 0). Presek
 »x > -2 in x < 2« ni več lažna zavrnitev (brez sodbe).
 
+### Peti neodvisni pregled (Opus): 275 novih primerov
+
+Pregledovalec je napisal 199 napačnih, nepopolnih ali omahujočih odgovorov in 76 pravilnih. Na `5ed20d50` je koda
+92 od 199 označila »pravilno« (glavni vzroki: drug zapis ob pravem ni bil preverjen, preverjena le zadnja alternativa,
+rezultat enak nalogi, a ne izračunan ali razstavljen, zaokrožitev pri točni nalogi, prezrt dodatni pogoj naloge).
+Po popravkih: 0 resničnih lažnih potrditev na istih 199 primerih (pričakovano 0; manjše je boljše). Ostanejo trije,
+ki jih pregledovalec šteje za napačne, mi pa jih puščamo: »4^(x+1) = 8^(x-1) … x = 5« je pravilno; »x > 3 ali x > 4«
+je točno množica rešitev (odvečen zapis); »2^3/2 - 0 = 4« pri ∫₀² 2x dx ima pravo vrednost po napačni poti, česar iz
+vrednosti ni mogoče ločiti (omejitev, zapisana spodaj). Pravilni odgovori: 69 od 76 potrjenih, 0 lažnih zavrnitev
+(večje je boljše oziroma pričakovano 0). Popravljeno je še branje `log_10(x)` (prej `log_1(0)(x)`).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
 |---|---|---|---|---|---|---|
-| aritmetika | 3 | 11 | 37 | 0 | 0 | odstotki, besedilne naloge |
+| aritmetika | 3 | 9 | 37 | 0 | 0 | odstotki, besedilne naloge |
 | algebra | 3 | 22 | 41 | 0 | 0 | absolutna vrednost, parametri |
-| funkcije | 0 | 8 | 37 | 0 | 0 | definicijsko območje, asimptote, inverz kot odgovor |
+| funkcije | 0 | 7 | 37 | 0 | 0 | definicijsko območje, asimptote, inverz kot odgovor |
 | trigonometrija | 1 | 8 | 36 | 0 | 1 (main) | periodične množice v stopinjah, intervali |
-| analiza | 0 | 4 | 39 | 0 | 0 | limite, tangente, zaporedja v besedilu |
+| analiza | 0 | 3 | 39 | 0 | 0 | limite, tangente, zaporedja v besedilu |
 | geometrija | 2 | 2 | 38 | 0 | 1 (main) | vektorji, razdalje, ploščine: ni preverjevalnika |
 | verjetnost in statistika | 0 | 0 | 36 | 0 | 0 | ni preverjevalnika |
-| enote in fizika | 0 | 6 | 36 | 0 | 0 | formule z imeni količin |
-| skupaj | 9 | 61 | 300 | 0 | 2 (main) | |
+| enote in fizika | 0 | 5 | 36 | 0 | 0 | formule z imeni količin |
+| skupaj | 9 | 56 | 300 | 0 | 2 (main) | |
 
 ### Razvojni in generirani nabori (`node scripts/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
 
@@ -85,15 +102,15 @@ v2 isto sporočilo 14 → 12, slepi 67 → 61; večje je boljše), lažnih potrd
 | matura (razvojni) | 121 | 8 (6,6 %) | 45 (37,2 %; 29,1–46,1 %) | 0/33 | 0/12 |
 | koraki (razvojni) | 28 | 14 | 15 | 0/11 | 0/4 |
 | v2, naloga in odgovor v istem sporočilu (AUDIT-119) | 55 | 0 | 12 (21,8 %; 12,9–34,4 %) | 0/10 | 0/1 |
-| generirano (referenca po konstrukciji) | 2.400 | 367 (15,3 %) | 2.288 (95,3 %; 94,4–96,1 %) | 0/1.335 | 0/892 |
+| generirano (referenca po konstrukciji) | 2.400 | 367 (15,3 %) | 2.324 (96,8 %; 96,1–97,5 %) | 0/1.359 | 0/904 |
 
 Edina neujemajoča sodba v razvojnih naborih: `matura/log-definicijsko` (koda »napačno«, nabor »nepopolno«): učenec
 navede tudi tujo rešitev zunaj definicijskega območja, zato je »napačno« matematično pravilno; nabora ne uglašujemo.
 
 **Pridržki:** matura, koraki, v2 in generirani nabor so razvojni (generirani nabor je pisala ista seja, zato so oblike
-zapisa ugodnejše kot pri pravih učencih: 95,3 % tam proti 20,3 % na slepem naboru). Skriti kontrolni nabor
-(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (4 neodvisni
-pregledi Opus, lastnik kalkulatorja, slepi nabor Opus).
+zapisa ugodnejše kot pri pravih učencih: 96,8 % tam proti 18,7 % na slepem naboru). Skriti kontrolni nabor
+(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (5 neodvisnih
+pregledov Opus, lastnik kalkulatorja, slepi nabor Opus).
 
 ## Strošek in obremenitev (j 6. 12.: »ne poveča stroškov AI na učenca«)
 
@@ -112,7 +129,7 @@ S stikalom vklopljenim, ocena brez živega prometa (manjše je boljše):
 | Ponovni odgovor, ko inštruktor prezre sodbo kode (le poznejša sporočila, kot na `main`) | Haiku ≈ 0,0005 $, Sonnet ali Opus ≈ 0,02–0,05 $ na ponovitev; sodba SymPy nosi `asked`/`vals` kot `stepVerdict`, da vprašanje »Kako si prišel do tega?« ne šteje kot prezrta sodba |
 | CPU (Node) | 1,8 ms na primer |
 | Pomnilnik | Node +23 MB (predpomnilnik 2.000 zapisov); delavec SymPy ≈ 59 MB RSS (že na `main`) |
-| Čas sodbe p50 / p95 / p99 | 2 / 29 / 64 ms (vsi nabori); proračun 2.500 ms pred prvim žetonom odgovora |
+| Čas sodbe p50 / p95 / p99 | 3 / 31 / 62 ms (vsi nabori); proračun 2.500 ms pred prvim žetonom odgovora |
 
 Pravo meritev žetonov, klicev AI in stroška na 100 odgovorov naredi nit »Dvigni kakovost AI-inštruktorja na 8,8« z
 zlatim naborom 3 + 3 (stikalo vklopljeno proti izklopljenemu), po združitvi in samo s kartico j.
@@ -124,6 +141,8 @@ zlatim naborom 3 + 3 (stikalo vklopljeno proti izklopljenemu), po združitvi in 
 - Poznejše sporočilo »x = 3, x = -3 ni rešitev« pri x² = 9: `stepVerdict` zavrnitev prezre in reče »pravilno«.
 
 ## Kaj ostane
+
+Prava vrednost po napačni poti v verigi števil (»2^3/2 - 0 = 4«) ni ločljiva od pravilne poti.
 
 Geometrija (vektorji, razdalje, ploščine), verjetnost in statistika, zaporedja, limite v besedilu, definicijsko
 območje in asimptote kot samostojni odgovori, trigonometrija s periodo v stopinjah, formule z imeni količin, Lean

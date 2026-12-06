@@ -84,7 +84,8 @@ export function vSympy(src, opts = {}) {
   s = s.replace(/[√]\s*\(/g, "sqrt(").replace(/[√]\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, "sqrt($1)").replace(/[∛]\s*(\d+(?:\.\d+)?|[a-zA-Z]|\([^()]*\))/g, "cbrt($1)");
   s = s.replace(/\bsqrt\s*(\d+(?:\.\d+)?|[a-zA-Z])(?![a-zA-Z(])/g, "sqrt($1)");
   // »log_2 8«, »log_{2}(x)«, »log2 8«: osnova z indeksom
-  s = s.replace(/\blog_\{?(\d+(?:\.\d+)?|[a-z])\}?\s*(?!\()([+-]?\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))/g, "log_$1($2)");
+  // osnova brez vračanja (»log_10(x)« ni »log_1(0)(x)«)
+  s = s.replace(/\blog_\{?(\d+(?:\.\d+)?(?![\d.])|[a-z])\}?\s*(?!\()([+-]?\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))/g, "log_$1($2)");
   s = s.replace(/\blog_\{?(\d+(?:\.\d+)?|[a-z])\}?\s+\(/g, "log_$1(").replace(/\blog_\{(\d+(?:\.\d+)?|[a-z])\}\s*\(/g, "log_$1(");
   // funkcija brez oklepajev: »sin x«, »sin 2x«, »ln 7«, »cos120«, »sin^2 x« (tega ne: dvoumno)
   if (new RegExp(`\\b(?:${FN_RE})\\s*\\^`).test(s)) return null;

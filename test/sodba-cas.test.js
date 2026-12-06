@@ -6,7 +6,7 @@ import { casAvailable, casStop, casCheck, casIzpadi } from "../server/cas.js";
 import { presolve, looksLikeTask } from "../server/live-check.js";
 import { stepVerdict } from "../server/sodba-koraka.js";
 import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../server/preverjanje/naloga.js";
-import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV } from "../server/preverjanje/sodba-cas.js";
+import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../server/preverjanje/sodba-cas.js";
 import { generiraj } from "../scripts/generiraj-sodbe.mjs";
 import { nabori, izmeriCas, povzemiCas } from "../scripts/pokritost-sodbe.mjs";
 
@@ -211,7 +211,8 @@ test("pregled 2: stara naloga po novi nalogi se ne sodi; hipoteza ni trditev; en
 
 test("pregled 2: zaokrožen rezultat točne naloge", { skip }, async () => {
   assert.equal(vrsta(await kasneje("Izračunaj √50.", "7,07")), "pravilno");
-  assert.equal(vrsta(await kasneje("Izračunaj √50.", "√50 = 5√2 ≈ 7,1")), "pravilno");
+  // ena decimalka pri nalogi, ki zaokroževanja ne zahteva: brez potrditve (peti pregled)
+  assert.notEqual(vrsta(await kasneje("Izračunaj √50.", "√50 = 5√2 ≈ 7,1")), "pravilno");
   assert.equal(vrsta(await kasneje("Izračunaj √50.", "7,08")), "napacno");
 });
 
@@ -298,4 +299,48 @@ test("pregled 4 (P2): iztek proračuna klicatelja ne ubije skupnega procesa SymP
   assert.equal(po.rok, pred.rok);
   assert.equal(po.sesutje, pred.sesutje);
   assert.equal((await casCheck("equal", ["1", "1"], { rok: Date.now() - 1 })).why, "proračun časa");
+});
+
+test("peti pregled: oblika končnega odgovora (brez SymPy)", () => {
+  const { polnoRazstavljeno: r, poenostavljeno: p, steviloKoncno: s } = _oblika;
+  const v = (x) => vSympy(x);
+  assert.ok(r(v("(x + 1)(x - 2)")) && r(v("2(x-2)(x+2)")) && r(v("(a-b)(a+b)")) && r(v("(x^2+1)(x-1)(x+1)")));
+  assert.ok(!r(v("x(x^2 - 1)")) && !r(v("(2x-4)(x+2)")) && !r(v("(x^2-1)(x^2+1)")) && !r(v("2(x^2 - 4)")));
+  assert.ok(p(v("a^2 + 2a + 1")) && p(v("a^5 b^3")) && p(v("2x + 1")));
+  assert.ok(!p(v("2a + 3a")) && !p(v("(a+1)(a+1)")) && !p(v("3ab - 2ba")));
+  for (const x of ["11/12", "5√2", "-1/2", "7,07", "π/6", "√3/2", "i"]) assert.ok(s(x), x);
+  for (const x of ["6/8", "√50", "2^10", "8·7", "½"]) assert.ok(!s(x), x);
+});
+
+test("peti pregled: vsak sprejet del odgovora mora biti preverjen; zahtevana oblika; zaokroževanje; dodatni pogoji naloge", { skip }, async () => {
+  const L = "Reši 3x - 7 = 11.";
+  const nePravilno = [
+    prvo(`${L} Dobil sem x = 6, y = 2.`), prvo(`${L} Dobil sem x = 6 ali a = 7.`), prvo(`${L} Dobil sem x = 6 ali x > 6.`),
+    prvo(`${L} Dobil sem x = 6, x ≈ 5,9.`), prvo(`${L} Dobil sem x = 6, x ≠ 6.`), prvo(`${L} Dobil sem x = 6 ali ½.`),
+    kasneje(L, "x = 6 oziroma x ≤ 6"), prvo("Reši 2x - 6 > 0. Dobil sem x > 3, x ≠ 5."),
+    prvo("Reši 2(x + 3) = 14.\n2(x + 3) = 2x + 3 = 14\nx = 4"), prvo("Izračunaj 2 + 3 · 4. Dobil sem 2 + 3 · 4 = 5 · 4 = 14."),
+    prvo("Izračunaj 2^10. Dobil sem 1000 ali pa 1024."), kasneje("Poenostavi (a+1)^2.", "a^2 + 1 ali pa a^2 + 2a + 1"),
+    prvo("Razstavi x^2 - 5x + 6. Dobil sem (x - 1)(x - 6) ali (x - 2)(x - 3)."),
+    kasneje("Pretvori 5 km v m.", "500 m ali 5000 m"), kasneje("Odvajaj f(x) = x^3 + 2x.", "f'(x) = 3x^2 + 2 ali pa 3x^2"),
+    kasneje("Izračunaj ∫ 2x dx.", "5 ali x^2 + C"),
+    kasneje("Poenostavi 2a + 3a.", "2a + 3a"), kasneje("Izračunaj 2^10.", "2^10"), kasneje("Okrajšaj 12/16.", "6/8"),
+    kasneje("Razstavi x^3 - x.", "x(x^2 - 1)"), kasneje("Pretvori 5 km v m.", "5 km"), kasneje("Pretvori 2 h v min.", "7200 s"),
+    kasneje("Izračunaj 0,1 + 0,02.", "0,1"), kasneje("Izračunaj 3/4 + 1/6.", "0,9"),
+    prvo("Reši x^2 = 9, kjer je x pozitiven. Dobil sem x = 3 in x = -3."),
+    prvo("Odvajaj f(x) = x^3 in g(x) = x^2. Dobil sem f'(x) = 3x^2."),
+    prvo("Določi teme parabole f(x) = x^2 - 4x + 3. Dobil sem p = 2."),
+    kasneje(L, "x = 6", "Koliko je 3x, če je x = 7?"),
+    kasneje("Odvajaj f(x) = x^3 + 2x.", "f'(x) = 3x^2 + 2", "Koliko je f'(1)?"),
+    prvo(`${L} Dobil sem x = 6, sošolec pa x = 5.`),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno.map((p) => p))).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // brez lažne zavrnitve
+  assert.notEqual(vrsta(await prvo("Izračunaj odvod f(x) = x^2 v točki x = 3. Dobil sem 6.")), "napacno");
+  assert.notEqual(vrsta(await kasneje(L, "x = 7", "Odlično. Zdaj reši še 3x - 7 = 14.")), "napacno");
+  // pravilni v zahtevani obliki ostanejo potrjeni
+  assert.equal(vrsta(await kasneje("Izračunaj 6/8 : 4/9.", "1,6875")), "pravilno");
+  assert.equal(vrsta(await kasneje("Poenostavi 3^6 · 3^3.", "3^6 · 3^3 = 3^9")), "pravilno");
+  assert.equal(vrsta(await kasneje("Reši enačbo log_10(x) = 3.", "x = 1000")), "pravilno");
+  assert.equal(vrsta(await kasneje("Razstavi x^2 - 6x + 5.", "(x - 5)(x - 1)")), "pravilno");
+  assert.equal(vrsta(await kasneje("Pretvori 5 km v m.", "5 km = 5000 m")), "pravilno");
 });
