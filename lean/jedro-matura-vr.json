@@ -2733,8 +2733,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d a b c d",
-      "obseg_osnutka": "Delno: geometrijska razdalja je enaka obstoječi koordinatni definiciji d; izrecno razkritje definicije d še odprto.",
+      "formalni_tip": "(a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Real.sqrt ((c-a)^2+(d-b)^2)",
+      "obseg_osnutka": "Eksplicitni obrazec evklidske razdalje v dveh koordinatah, tudi za enaki točki.",
       "prica": null
     },
     {
@@ -3729,8 +3729,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x",
-      "obseg_osnutka": "Delno: sodost/lihost in perioda sinusa ter kosinusa; tangens posebej.",
+      "formalni_tip": "(x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x ∧ (Real.cos x ≠ 0 → Real.cos (x+Real.pi) ≠ 0 ∧ Real.tan (x+Real.pi)=Real.tan x)",
+      "obseg_osnutka": "Sodost/lihost in perioda sinusa ter kosinusa; perioda tangensa z neničelnim kosinusom v obeh točkah.",
       "prica": null
     },
     {
@@ -3983,8 +3983,8 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": ": Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3",
-      "obseg_osnutka": "Delno: posebni ostri koti; nič in π/2 posebej.",
+      "formalni_tip": ": Real.sin 0=0 ∧ Real.cos 0=1 ∧ Real.tan 0=0 ∧ Real.sin (Real.pi/2)=1 ∧ Real.cos (Real.pi/2)=0 ∧ Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3",
+      "obseg_osnutka": "Vrednosti sinusa in kosinusa v vseh petih kotih ter tangensa v štirih definiranih kotih; pri π/2 je kosinus nič.",
       "prica": null
     },
     {

@@ -1283,21 +1283,25 @@ theorem fun_042 (x : ℝ) (hx : Real.cos x≠0) : 1+Real.tan x^2=1/Real.cos x^2 
   field_simp
   nlinarith [Real.sin_sq_add_cos_sq x]
 
-/-- FUN-043: Delno: sodost/lihost in perioda sinusa ter kosinusa; tangens posebej. -/
-theorem fun_043 (x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x := by
-  refine ⟨Real.sin_neg x,Real.cos_neg x,?_,?_⟩
+/-- FUN-043: Sodost/lihost in perioda sinusa ter kosinusa; perioda tangensa z neničelnim kosinusom v obeh točkah. -/
+theorem fun_043 (x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x ∧ (Real.cos x ≠ 0 → Real.cos (x+Real.pi) ≠ 0 ∧ Real.tan (x+Real.pi)=Real.tan x) := by
+  refine ⟨Real.sin_neg x,Real.cos_neg x,?_,?_,?_⟩
   · simp
   · simp
+  · intro hx
+    refine ⟨?_, Real.tan_add_pi x⟩
+    rw [Real.cos_add_pi]
+    exact neg_ne_zero.mpr hx
 
 /-- FUN-044: Komplementarna kota. -/
 theorem fun_044 (x : ℝ) : Real.sin (Real.pi/2-x)=Real.cos x ∧ Real.cos (Real.pi/2-x)=Real.sin x := by
   have h := Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.komplementarna.1 x
   exact ⟨h.2.symm,h.1.symm⟩
 
-/-- FUN-055: Delno: posebni ostri koti; nič in π/2 posebej. -/
-theorem fun_055 : Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3 := by
+/-- FUN-055: Vrednosti sinusa in kosinusa v vseh petih kotih ter tangensa v štirih definiranih kotih; pri π/2 je kosinus nič. -/
+theorem fun_055 : Real.sin 0=0 ∧ Real.cos 0=1 ∧ Real.tan 0=0 ∧ Real.sin (Real.pi/2)=1 ∧ Real.cos (Real.pi/2)=0 ∧ Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3 := by
   have h := Evklid.Lekcije.MAT_SS_2.KotneFunkcijeVPravokotnemTrikotniku.posebne_vrednosti
-  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨by simp,by simp,by simp,by simp,by simp,h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.1⟩
 
 /-- FUN-060: Amplituda, osnovna perioda in zaloga vrednosti v ekvivalentnem zapisu faze. -/
 theorem fun_060 (A b c d : ℝ) (hA : A≠0) (hb : b≠0) : Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.OsnovnaPerioda (fun x => A*Real.sin (b*(x-c))+d) (2*Real.pi/|b|) ∧ (∀ x, A*Real.sin (b*(x-c))+d∈Set.Icc (d-|A|) (d+|A|)) ∧ ∀ y∈Set.Icc (d-|A|) (d+|A|), ∃ x, A*Real.sin (b*(x-c))+d=y := Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.splosna_sinus A b c d hA hb
@@ -1323,8 +1327,9 @@ theorem vec_003 (a b c d e f : ℝ) : inner ℝ (!₂[a,b] : EuclideanSpace ℝ 
 /-- VEC-006: Pravokotnost neničelnih vektorjev. -/
 theorem vec_006 {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : inner ℝ u v=0 ↔ InnerProductGeometry.angle u v=Real.pi/2 := InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two u v
 
-/-- XY-001: Delno: geometrijska razdalja je enaka obstoječi koordinatni definiciji d; izrecno razkritje definicije d še odprto. -/
-theorem xy_001 (a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d a b c d := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska a b c d
+/-- XY-001: Eksplicitni obrazec evklidske razdalje v dveh koordinatah, tudi za enaki točki. -/
+theorem xy_001 (a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Real.sqrt ((c-a)^2+(d-b)^2) := by
+  simpa only [Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.d] using Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.razdalja_evklidska a b c d
 
 /-- XY-003: Delno: ciklična neodvisnost determinante in ploščine; eksplicitna identifikacija ploščine z absolutno determinanto še odprta. -/
 theorem xy_003 (a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f := Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina_neodvisna a b c d e f
