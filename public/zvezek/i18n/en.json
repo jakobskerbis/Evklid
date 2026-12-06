@@ -350,5 +350,9 @@
   "zv.lesson.fail": "The lesson could not be loaded. Try again.",
   "zv.lesson.none": "This lesson has no text yet.",
   "zv.lesson.pick": "Search above for the lesson you want to read beside your notebook.",
-  "zv.lesson.noResults": "No results."
+  "zv.lesson.noResults": "No results.",
+  "zv.pen.kind": "Pen type",
+  "zv.pen.kemicni": "Ballpoint",
+  "zv.pen.nalivno": "Fountain pen",
+  "zv.pen.svincnik": "Pencil"
 }

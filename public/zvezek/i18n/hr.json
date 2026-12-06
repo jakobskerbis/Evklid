@@ -350,5 +350,9 @@
   "zv.lesson.fail": "Lekciju nije bilo moguće učitati. Pokušaj ponovno.",
   "zv.lesson.none": "Ova lekcija još nema teksta.",
   "zv.lesson.pick": "Gore potraži lekciju koju želiš čitati uz bilježnicu.",
-  "zv.lesson.noResults": "Nema rezultata."
+  "zv.lesson.noResults": "Nema rezultata.",
+  "zv.pen.kind": "Vrsta olovke",
+  "zv.pen.kemicni": "Kemijska",
+  "zv.pen.nalivno": "Nalivpero",
+  "zv.pen.svincnik": "Grafitna olovka"
 }

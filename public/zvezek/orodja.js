@@ -1,6 +1,6 @@
 // Zvezek: vrstica orodij (pero, označevalnik, radirka, ravnilo, šestilo, kotomer, barve, debeline, razveljavi in ponovi).
 // Izbira orodja ostane na napravi (localStorage evklid.zvezek.orodja; ni osebni podatek).
-import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA, TRAK_BARVA, PALETA, LASTNA_BARVA, barvaHex, podobnaZeleni, DEBELINE, SIRINE, cistaSirina } from "./poteza.js";
+import { PERO_BARVE, UCENCEVE_BARVE, OZN_BARVA, TRAK_BARVA, PALETA, LASTNA_BARVA, barvaHex, podobnaZeleni, DEBELINE, SIRINE, cistaSirina, VRSTE_PERESA, cistaVrsta } from "./poteza.js";
 
 const KLJUC = "evklid.zvezek.orodja";
 // Lucide nima označevalnika v naboru aplikacije (public/icons.js): majhna lastna risba v istem slogu.
@@ -19,6 +19,13 @@ const SESTILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 const KOTOMER_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18 17 11"/><path d="M12 9v1.5M7.5 10.5l.8 1.2M16.5 10.5l-.8 1.2"/></svg>`;
 // Kapalka (Lucide »pipette«, ni v naboru aplikacije).
 const PIPETA_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>`;
+// Vrste peresa (funkcija 20): vzorec sledi (kemični enakomerno, nalivno od tanke do debele, svinčnik zrnato).
+const VZOREC = "M2 11c6-8 10 4 14-2s8 4 14-4";
+const VRSTA_IKONE = [
+  `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="M2 11.5c6-8 10 4 14-2.5s8 4 14-4.5l.2 1.6c-6 6-8-2-13.6 3.4S6 5 2.4 11.8z" fill="currentColor"/><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/></svg>`,
+  `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.2 0.8" opacity="0.7"/></svg>`,
+];
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
 
 function preberi() {
@@ -37,9 +44,10 @@ function preberi() {
       // radirka: privzeto cele poteze, srednja (kot prej)
       radirkaDel: v.radirkaDel === true,
       radirkaV: [0, 1, 2].includes(v.radirkaV) ? v.radirkaV : 1,
+      vrsta: cistaVrsta("pero", v.vrsta), // funkcija 20: 0 kemični, 1 nalivno, 2 svinčnik
     };
   } catch {
-    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1, sirina: { pero: null, oznacevalec: null }, zadnje: [] };
+    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1, vrsta: 0, sirina: { pero: null, oznacevalec: null }, zadnje: [] };
   }
 }
 
@@ -274,7 +282,9 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           <label class="zv-lastna"><input type="color" name="lastna" value="${esc(barvaHex(st.barva))}"><span>${esc(t("zv.palette.own"))}</span></label>
           ${obKapalka ? `<button type="button" class="ghost zv-kapalka-gumb" data-kapalka>${PIPETA_IKONA}<span>${esc(t("zv.palette.pick"))}</span></button>` : ""}
         </div>
-        <p class="zv-paleta-napaka" role="status" aria-live="polite"></p>`
+        <p class="zv-paleta-napaka" role="status" aria-live="polite"></p>
+        <p class="zv-paleta-nas" id="zv-vrsta-nas">${esc(t("zv.pen.kind"))}</p>
+        <div class="zv-vrste" role="group" aria-labelledby="zv-vrsta-nas">${VRSTE_PERESA.map((v, i) => `<button type="button" class="ghost" data-p-vrsta="${i}" aria-pressed="${i === st.vrsta}">${VRSTA_IKONE[i]}<span>${esc(t(`zv.pen.${v}`))}</span></button>`).join("")}</div>`
           : ""
       }
       <label class="zv-sirina"><span>${esc(t("zv.palette.width"))}</span><input type="range" name="sirina" min="${lo}" max="${hi}" step="${o === "pero" ? 0.2 : 1}" value="${w0}"></label>
@@ -297,6 +307,9 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           drsnik.setAttribute("aria-valuetext", Number(drsnik.value).toLocaleString(document.documentElement.lang || "sl"));
           if (lastna && LASTNA_BARVA.test(barvaHex(st.barva).toLowerCase())) lastna.value = barvaHex(st.barva).toLowerCase();
           d.querySelectorAll("[data-p-barva]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pBarva === st.barva)));
+          d.querySelectorAll("[data-p-vrsta]").forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.pVrsta) === st.vrsta)));
+          // predogled: nalivno tanjše in debelejše po krivulji ni mogoče v eni črti SVG; svinčnik svetlejši
+          if (o === "pero") pot.setAttribute("stroke-opacity", st.vrsta === 2 ? "0.7" : "1");
         };
         const lastna = d.querySelector("[name=lastna]");
         predogled();
@@ -308,6 +321,13 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           predogled();
         });
         d.querySelectorAll("[data-p-barva]").forEach((x) => x.addEventListener("click", () => (izberiBarvo(x.dataset.pBarva), (napaka.textContent = ""), predogled())));
+        d.querySelectorAll("[data-p-vrsta]").forEach((x) =>
+          x.addEventListener("click", () => {
+            st.vrsta = cistaVrsta("pero", Number(x.dataset.pVrsta));
+            izberiBarvo(st.barva, false); // pero postane izbrano orodje (shrani in osveži)
+            predogled();
+          }),
+        );
         lastna?.addEventListener("input", () => {
           const hex = lastna.value.toLowerCase();
           if (podobnaZeleni(hex)) return void (napaka.textContent = t("zv.palette.green"));
@@ -339,7 +359,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   osvezi();
   return {
     // debelina z drsnika: še najbližji gumb (d), da jo starejša aplikacija nariše podobno
-    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
+    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), vrsta: st.vrsta, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");

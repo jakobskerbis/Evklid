@@ -33,8 +33,9 @@ function potezaSvg(s) {
   if (s.o === "oznacevalec")
     return `<path d="${d}" fill="none" stroke="${OZN_BARVA}" stroke-opacity="0.38" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="${s.r ? "butt" : "round"}" stroke-linejoin="round"/>`;
   const barva = barvaHex(s.b);
-  if (s.r) return `<path d="${d}" fill="none" stroke="${barva}" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  return `<path d="${d}" fill="${barva}"/>`;
+  const alfa = s.k === 2 ? ` opacity="0.65"` : ""; // svinčnik (funkcija 20): svetlejša sled, kot na zaslonu (zrno × prosojnost)
+  if (s.r) return `<path d="${d}" fill="none" stroke="${barva}" stroke-width="${f(polmer(s) * 2)}" stroke-linecap="round" stroke-linejoin="round"${alfa}/>`;
+  return `<path d="${d}" fill="${barva}"${alfa}/>`;
 }
 // Papir s predlogo (bel list, da tisk ne porabi barve za ozadje) in poteze: označevalnik pod črnilom.
 export function svgStrani(stran) {

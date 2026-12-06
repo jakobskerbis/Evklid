@@ -350,5 +350,9 @@
   "zv.lesson.fail": "Die Lektion konnte nicht geladen werden. Versuche es erneut.",
   "zv.lesson.none": "Diese Lektion hat noch keinen Text.",
   "zv.lesson.pick": "Suche oben die Lektion, die du neben dem Heft lesen möchtest.",
-  "zv.lesson.noResults": "Keine Treffer."
+  "zv.lesson.noResults": "Keine Treffer.",
+  "zv.pen.kind": "Stiftart",
+  "zv.pen.kemicni": "Kugelschreiber",
+  "zv.pen.nalivno": "Füller",
+  "zv.pen.svincnik": "Bleistift"
 }

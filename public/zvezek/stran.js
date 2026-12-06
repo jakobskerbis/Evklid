@@ -84,6 +84,49 @@ export const nastaviEpapir = (da) => (epapir = !!da);
 export const jeEpapir = () => epapir;
 const EP_BARVE = { grafit: "#4a4a4a" };
 const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : barvaHex(b));
+// Svinčnik (funkcija 20): zrnata sled (vzorec 64 × 64 z naključno prosojnostjo, isti za vsako barvo), nekoliko
+// prosojna; vzorec je na kontekst (platno, sličica, okno za povečavo) in barvo.
+const zrnje = new WeakMap();
+const SVINCNIK_ALFA = 0.85;
+function zrnoSvincnika(c, hex) {
+  if (typeof c.createPattern !== "function" || typeof document === "undefined") return hex;
+  let m = zrnje.get(c);
+  if (!m) zrnje.set(c, (m = new Map()));
+  if (m.has(hex)) return m.get(hex);
+  const N = 64, k = document.createElement("canvas");
+  k.width = k.height = N;
+  const g = k.getContext("2d");
+  let vzorec = hex;
+  if (g) {
+    const img = g.createImageData(N, N), d = img.data;
+    const [r, gg, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) || 0);
+    let x = 12345; // stalno seme: enaka sled ob vsakem izrisu
+    for (let i = 0; i < d.length; i += 4) {
+      x = (x * 1103515245 + 12345) & 0x7fffffff;
+      const n = x / 0x7fffffff;
+      d[i] = r;
+      d[i + 1] = gg;
+      d[i + 2] = b;
+      d[i + 3] = Math.round(255 * (n < 0.18 ? 0.25 : 0.6 + 0.4 * n));
+    }
+    g.putImageData(img, 0, 0);
+    vzorec = c.createPattern(k, "repeat") || hex;
+  }
+  m.set(hex, vzorec);
+  return vzorec;
+}
+// zrno ostane pri vsaki povečavi (platno, sličica, gosta zaslonska mreža) okoli 1,5 slikovne točke naprave
+function zrnoVMerilu(c, vzorec) {
+  if (typeof vzorec === "string" || typeof vzorec.setTransform !== "function" || typeof DOMMatrix !== "function" || typeof c.getTransform !== "function") return vzorec;
+  try {
+    const m = c.getTransform(), a = Math.hypot(m.a, m.b) || 1;
+    vzorec.setTransform(new DOMMatrix().scale(1.5 / a));
+  } catch {}
+  return vzorec;
+}
+// e-papir: svinčnik brez zrna in prosojnosti (sivinski zaslon bi zrno pokazal kot pegice)
+const svincnik = (s) => s.k === 2 && !epapir;
+const crnilo = (c, s) => (svincnik(s) ? zrnoVMerilu(c, zrnoSvincnika(c, barvaCrnila(s.b))) : barvaCrnila(s.b));
 export function risiPotezo(c, s) {
   const p = potZaPotezo(s);
   if (s.o === "trak") {
@@ -126,14 +169,20 @@ export function risiPotezo(c, s) {
     c.stroke(p);
     c.restore();
   } else if (s.r) {
-    c.strokeStyle = barvaCrnila(s.b);
+    const a = c.globalAlpha;
+    c.strokeStyle = crnilo(c, s);
+    if (svincnik(s)) c.globalAlpha = a * SVINCNIK_ALFA;
     c.lineWidth = polmer(s) * 2;
     c.lineCap = "round";
     c.lineJoin = "round";
     c.stroke(p);
+    c.globalAlpha = a;
   } else {
-    c.fillStyle = barvaCrnila(s.b);
+    const a = c.globalAlpha;
+    c.fillStyle = crnilo(c, s);
+    if (svincnik(s)) c.globalAlpha = a * SVINCNIK_ALFA;
     c.fill(p);
+    c.globalAlpha = a;
   }
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
@@ -644,7 +693,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     if (aktivna.radirka) Object.assign(aktivna, { del: !!n.radirkaDel, rZaslon: RADIRKA_PX[n.radirkaV] ?? RADIRKA_PX[1], kosi: new Set() });
     if (!aktivna.radirka) {
       const o = orodje === "oznacevalec" ? "oznacevalec" : orodje === "trak" ? "trak" : "pero";
-      aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, ...(o !== "trak" && n.sirina ? { w: n.sirina } : {}), pts: [] };
+      aktivna.s = { o, b: o === "pero" ? n.barva : o === "trak" ? "trak" : "rumena", d: n.debelina, ...(o !== "trak" && n.sirina ? { w: n.sirina } : {}), ...(o === "pero" && n.vrsta ? { k: n.vrsta } : {}), pts: [] };
       // trak: raven pas od začetka do pisala (vodoraven, ko je skoraj vodoraven), brez glajenja in pripomočkov
       if (o === "trak") Object.assign(aktivna, { ravna: "trak" });
       aktivna.s.r = o === "trak" ? 1 : undefined;

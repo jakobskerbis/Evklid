@@ -85,8 +85,12 @@ export function dekodiraj(t) {
   return pts;
 }
 const sirinaZ = (s) => (cistaSirina(s.o, s.w) ? { w: cistaSirina(s.o, s.w) } : {});
-export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
-export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
+// Vrsta peresa (funkcija 20): brez k kemični (kot doslej), k: 1 nalivno (debelina močno po pritisku), k: 2 svinčnik.
+export const VRSTE_PERESA = ["kemicni", "nalivno", "svincnik"];
+export const cistaVrsta = (o, k) => (o === "pero" && (k === 1 || k === 2) ? k : 0);
+const vrstaZ = (s) => (cistaVrsta(s.o, s.k) ? { k: s.k } : {});
+export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
+export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
 
 export function okvir(pts) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -164,10 +168,16 @@ export function razrezi(s, x, y, r) {
 }
 
 // Polmer poteze v točki s pritiskom p (pero: tanjše ob rahlem pritisku; poravnana oblika in označevalec enakomerno).
+// Nalivno pero se na pritisk odzove močneje (rahlo 0,35 ×, močno 1,7 ×), svinčnik komaj; pri pritisku 0,5 (prst,
+// miška) so vse vrste enako debele kot izbrana debelina. Nalivno je pod 0,5 izbočeno (običajen pritisk pisala
+// 0,2–0,35 da 0,7–0,9 ×, ne lasu) in nikoli tanjše od 0,3 točke.
 export function polmer(s, p = 0.5) {
   const w = (Number.isFinite(s.w) ? s.w : DEBELINE[s.o]?.[s.d]) ?? 2.2;
   if (s.o !== "pero" || s.r) return w / 2;
-  return (w / 2) * (0.55 + 0.9 * Math.max(0, Math.min(1, p)));
+  const q = Math.max(0, Math.min(1, p));
+  if (s.k === 1) return Math.max(0.15, (w / 2) * (q < 0.5 ? 0.35 + 0.65 * (q / 0.5) ** 0.6 : 1 + 0.7 * ((q - 0.5) / 0.5)));
+  if (s.k === 2) return (w / 2) * (0.85 + 0.3 * q);
+  return (w / 2) * (0.55 + 0.9 * q);
 }
 
 // Gladenje vhoda (drseče povprečje s prejšnjo zglajeno točko): manj tresenja roke, brez zamika na koncu poteze.
