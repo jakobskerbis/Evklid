@@ -322,10 +322,12 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-prepis-polje input:focus { border-color: var(--zv-evklid); outline: none; }
 .zv-berem .zv-prepis-polje input { opacity: 0.5; }
 .zv-prepis-predogled { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; min-height: 1.6em; font-size: 1.1rem; overflow-x: auto; scrollbar-width: none; }
-.zv-prepis-predogled:has(span:empty + span:empty) { display: none; }
+.zv-prepis-predogled:has(> .zv-prepis-vnos:empty + .zv-prepis-rez:empty) { display: none; }
 .zv-prepis-rez { color: var(--zv-evklid); font-weight: 700; }
 .dark .zv-prepis-rez { color: color-mix(in srgb, var(--zv-evklid) 55%, #fff); }
 .zv-prepis-gumbi { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+/* Kopiraj zapis (funkcija 22): LaTeX, ko ga odložišče ne sprejme (označen, da ga učenec kopira sam) */
+.zv-prepis-tex { width: 100%; box-sizing: border-box; font: 16px/1.4 ui-monospace, monospace; resize: none; }
 .zv-prepis-gumbi button { display: inline-flex; align-items: center; gap: 6px; margin: 0; min-height: 44px; }
 .zv-prepis-gumbi .zv-odstrani { margin-inline-end: auto; color: var(--danger); }
 .zv-prepis-gumbi svg.i { width: 18px; height: 18px; }
@@ -614,7 +616,7 @@ body.zv-epapir .zv-okence .zv-moznost:disabled { border-style: dashed; opacity: 
 .zv-ponovi-sklop b { min-width: 28px; padding: 3px 8px; border-radius: 999px; background: var(--zv-evklid); color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Pola v zvezku (funkcija 13): med reševanjem brez namiga in inštruktorja; pripomočki pole v okencu; vsota pole */
-.zv-pola-tece .zv-izbor-okence [data-namen="namig"], .zv-pola-tece .zv-izbor-okence [data-namen="vprasaj"] { display: none; }
+.zv-pola-tece .zv-izbor-okence [data-namen="namig"], .zv-pola-tece .zv-izbor-okence [data-namen="vprasaj"], .zv-pola-tece .zv-izbor-okence [data-namen="latex"] { display: none; }
 .zv-pola-orodja { margin: 4px 0 0; font-size: 0.9rem; }
 .zv-n-tpola { margin: 8px 0 0; font-weight: 700; }
 .zv-n-tpola[hidden] { display: none; }
@@ -665,3 +667,8 @@ body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-z
 /* e-papir: okvirji »Premisli«, rešitve in podrobnosti v lekciji brez sivih in barvnih ozadij */
 body.zv-epapir .zv-lekcija .tb-think, body.zv-epapir .zv-lekcija .tb-solution, body.zv-epapir .zv-lekcija details, body.zv-epapir .zv-lekcija summary { background: #fff; color: #000; border-color: #000; }
 body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
+/* Kopiraj zapis (funkcija 22): na telefonu le ikona, da okence laso ne dobi nove vrste (ime ostane za bralnik in namig) */
+@media (max-width: 419px) {
+  .zv-izbor-gumb[data-namen="latex"] { padding: 0 10px; }
+  .zv-izbor-gumb[data-namen="latex"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
