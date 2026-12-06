@@ -1136,10 +1136,10 @@ theorem fun_034 (p : ℂ[X]) (hp : 1≤p.natDegree) : ∃ z : ℂ, p.eval z=0 :=
 theorem fun_036 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b≤0) (n : ℕ) : (∃ z ∈ Set.Icc (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1 (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2, f z=0) ∧ (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2-(Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1=(b-a)/2^n := ⟨Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija_nicla f a b hab hf h n, Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.dolzina f a b n⟩
 
 /-- FUN-056: Obe družini rešitev sinusa in primer brez rešitev. -/
-theorem fun_056 (a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1<|a| → Real.sin x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.sin_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).1⟩
+theorem fun_056 (a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1 < |a| → Real.sin x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.sin_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).1⟩
 
 /-- FUN-057: Obe družini rešitev kosinusa in primer brez rešitev. -/
-theorem fun_057 (a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1<|a| → Real.cos x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.cos_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).2⟩
+theorem fun_057 (a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1 < |a| → Real.cos x≠a) := ⟨fun h1 h2 => Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.cos_splosna a x h1 h2, fun h => (Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.brez_resitev a x h).2⟩
 
 /-- FUN-058: Splošna rešitev tangensa z izrecno domeno. -/
 theorem fun_058 (a x : ℝ) : (Real.tan x=a ∧ Real.cos x≠0) ↔ ∃ k : ℤ, x=Real.arctan a+k*Real.pi := Evklid.Lekcije.MAT_SS_3.TrigonometrijskeEnacbe.tan_splosna a x
@@ -1263,7 +1263,7 @@ theorem fun_016 (a b c x : ℝ) : (2*a*x+b)^2-4*a*(a*x^2+b*x+c)=b^2-4*a*c := by 
 
 /-- FUN-023: Eksponentna rast v ekvivalentnih zapisih. -/
 theorem fun_023 (N q t : ℝ) (hq : 0<q) : N*Real.exp (t*Real.log q)=N*q^t := by
-  rw [← (Evklid.Lekcije.MAT_SS_2.EksponentnaFunkcija.odvod_eksponentne q hq t).1]
+  rw [← (Evklid.Lekcije.MAT_SS_4.Odvod.odvod_eksponentne q hq t).1]
 
 /-- FUN-029: Monotonost logaritma na pozitivni domeni v obeh primerih. -/
 theorem fun_029 (a : ℝ) : (1<a → StrictMonoOn (Real.logb a) (Set.Ioi 0)) ∧ (0<a → a<1 → StrictAntiOn (Real.logb a) (Set.Ioi 0)) := ⟨fun h => (Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_vecja a h).1, fun h0 h1 => (Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe.lastnosti_manjsa a h0 h1).1⟩
@@ -1407,7 +1407,9 @@ theorem sol_003 (a b c S r R : ℝ) (hS : 0<S) (hs : 0<(a+b+c)/2) (hr : S=r*((a+
   · apply (eq_div_iff hs.ne').2
     exact hr.symm
   · apply (eq_div_iff (by positivity : 4*S≠0)).2
-    simpa [mul_comm] using hR
+    calc
+      R * (4*S) = 4*S*R := by ring
+      _ = a*b*c := hR
 
 /-- SOL-007: Pretvorba deleža polnega kota v radiane za lok in izsek; geometrijska identifikacija dolžine in ploščine ločeno. -/
 theorem sol_007 (r θ : ℝ) : θ/(2*Real.pi)*(2*Real.pi*r)=r*θ ∧ θ/(2*Real.pi)*(Real.pi*r^2)=r^2*θ/2 := by

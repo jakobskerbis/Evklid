@@ -4005,7 +4005,7 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1<|a| → Real.sin x≠a)",
+      "formalni_tip": "(a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1 < |a| → Real.sin x≠a)",
       "obseg_osnutka": "Obe družini rešitev sinusa in primer brez rešitev.",
       "prica": null
     },
@@ -4026,7 +4026,7 @@
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
-      "formalni_tip": "(a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1<|a| → Real.cos x≠a)",
+      "formalni_tip": "(a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1 < |a| → Real.cos x≠a)",
       "obseg_osnutka": "Obe družini rešitev kosinusa in primer brez rešitev.",
       "prica": null
     },
