@@ -8,10 +8,10 @@
     "stats": {
       "druzine": 295,
       "z_referencnimi_kandidati": 253,
-      "vrzeli": 5,
+      "vrzeli": 0,
       "razlicni_kandidati": 429,
-      "novi_osnutki": 70,
-      "druzine_s_kandidatom_ali_osnutkom": 290
+      "novi_osnutki": 75,
+      "druzine_s_kandidatom_ali_osnutkom": 295
     }
   },
   "pravila": [
@@ -3510,13 +3510,16 @@
       "trditev": "tan(x/2)=sin x/(1+cos x)",
       "pogoji": "cos(x/2)≠0; [VR]",
       "oznaka": "VR poudarek",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.fun_050",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) (hx : Real.cos (x/2) ≠ 0) : Real.tan (x/2) = Real.sin x / (1 + Real.cos x)",
+      "obseg_osnutka": "Identiteta in pogoj za šolsko deljenje.",
+      "prica": "example := fun_050 0 (by simp)"
     },
     {
       "id": "FUN-051",
@@ -4493,13 +4496,19 @@
       "trditev": "D(arcsin x)=1/√(1−x²); D(arccos x)=−1/√(1−x²); D(arctan x)=1/(1+x²)",
       "pogoji": "prvi dve abs(x)<1; uporabna dopolnitev",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.der_012",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(x : ℝ) (h : |x| < 1) : HasDerivAt Real.arcsin (1 / Real.sqrt (1-x^2)) x ∧ HasDerivAt Real.arccos (-(1 / Real.sqrt (1-x^2))) x",
+      "obseg_osnutka": "Arksinus in arkus kosinus; arktangens ima ločen izrek.",
+      "prica": "example := der_012 0 (by norm_num)",
+      "dodatni_izreki": [
+        "Evklid.Jedro.MaturaVR.der_012_arctan"
+      ]
     },
     {
       "id": "DER-013",
@@ -4870,13 +4879,19 @@
       "trditev": "∫1/(1+x²) dx=arctan x+C; ∫1/√(1−x²) dx=arcsin x+C",
       "pogoji": "za drugo abs(x)<1",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_008",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(C x : ℝ) (h : |x| < 1) : HasDerivAt (fun t => Real.arcsin t + C) (1 / Real.sqrt (1-x^2)) x",
+      "obseg_osnutka": "Lokalni odvod primitive; arktangens ločeno, enoličnost na intervalu še ni dokazana.",
+      "prica": "example := int_008 0 0 (by norm_num)",
+      "dodatni_izreki": [
+        "Evklid.Jedro.MaturaVR.int_008_arctan"
+      ]
     },
     {
       "id": "INT-009",
@@ -4998,13 +5013,16 @@
       "trditev": "f≤g ⇒ ∫_a^b f≤∫_a^b g",
       "pogoji": "a≤b, integrabilnost",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.int_015",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : IntervalIntegrable f MeasureTheory.volume a b) (hg : IntervalIntegrable g MeasureTheory.volume a b) (h : ∀ x ∈ Set.Icc a b, f x ≤ g x) : (∫ x in a..b, f x) ≤ ∫ x in a..b, g x",
+      "obseg_osnutka": "Monotonost za integrabilni funkciji na intervalu.",
+      "prica": "example := int_015 (fun _ => 0) (fun _ => 1) 0 1 (by norm_num) (continuous_const.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) (by intro x hx; norm_num)"
     },
     {
       "id": "INT-016",
@@ -5643,13 +5661,16 @@
       "trditev": "ploščina stolpca sorazmerna frekvenci",
       "pogoji": "pri neenakih širinah gostota=frekvenca/širina",
       "oznaka": "skupno ali uporabna dopolnitev",
-      "status": "vrzel",
-      "lean_izrek": null,
+      "status": "osnutek_formalizacije",
+      "lean_izrek": "Evklid.Jedro.MaturaVR.sta_011",
       "odobreno_za_runtime": false,
       "kandidati_izrekov": [],
       "vsebinsko_ujemanje": "ni_potrjeno",
       "preverjanje_pogojev": "ni_implementirano",
-      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti."
+      "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
+      "formalni_tip": "(f w k : ℝ) (hw : 0 < w) (hf : 0 ≤ f) (hk : 0 < k) : w * (k * f / w) = k * f ∧ 0 ≤ k * f / w",
+      "obseg_osnutka": "Računska lastnost gostote in ploščine, ne dokaz pravilnosti grafičnega izrisa.",
+      "prica": "example := sta_011 5 2 1 (by norm_num) (by norm_num) (by norm_num)"
     }
   ]
 }
