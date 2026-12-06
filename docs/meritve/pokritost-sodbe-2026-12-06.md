@@ -60,8 +60,8 @@ manjše je boljše, pričakovano 0.
 | Lažne zavrnitve | – | 3/24 (2 od teh že na `main`, v `stepVerdict`) |
 
 Napake te meritve so popravljene (napačno splošno pravilo, `\sqrt3`, opisan postopek v vrstici z enačbo). Po popravkih
-in po popravkih četrtega, petega in šestega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji):
-57/300 (19,0 %; 15,0–23,8 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
+in po popravkih četrtega do sedmega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji):
+56/300 (18,7 %; 14,7–23,5 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
 (s-140 sinusni izrek, s-199 kot med vektorjema; prijavljeno lastniku).
 
 ### Četrti neodvisni pregled (Opus): krpanje besed ne zadošča
@@ -95,19 +95,37 @@ primerov, ki jih je sam označil za napačne, so pravilni, npr. »2 < x«, »5!/
 0 lažnih zavrnitev. Cena: zaokrožen rezultat potrdimo le, ko ga naloga zahteva (»Izračunaj √50.« → »7,07« ni več
 potrjen), zato je pokritost na maturi 38/121 (prej 45; večje je boljše; cilj prve faze 30 % dosežen).
 
+### Sedmi neodvisni pregled (Opus): 486 novih primerov
+
+Na `207ad9fd` je pregledovalec našel 36 lažnih potrditev v treh skupinah in 11 lažnih zavrnitev:
+- naloga omeji množico števil (»naravna števila«, »celoštevilske rešitve«, »x ∈ N«): taka naloga zdaj nima sodbe kode;
+- napačen pogoj (»log(x − 1) = 1, pogoj x > 0«): pogoj je prebran le, če res opiše mejo definicijskega območja
+  (numerična preizkušnja levo in desno od meje), sicer ni potrditve;
+- inštruktor je vprašal nekaj drugega (»Koliko je odvod pri x = 2?«, »Katera rešitev je liha?«, »Zdaj razstavi
+  levo stran.«): potrditev je odslej mogoča le na splošno vprašanje (»Je prav?«, »Kaj dobiš?«) ali namig o metodi
+  (»Uporabi Vietovo pravilo.«); vprašanje o drugi količini ali drugem izrazu ne da nobene sodbe;
+- lažne zavrnitve: zapis »f(x) = x^2 − 4 = 0«, podkorak integrala na namig inštruktorja, periodična decimalka
+  »0,8(3)«, ločilo tisočic »1.000«: zdaj brez zavrnitve.
+
+Po popravkih na njegovih primerih: 0 resničnih lažnih potrditev (pričakovano 0; manjše je boljše; 2 primera, ki ju je
+sam označil za napačna, sta pravilna), 0 lažnih zavrnitev na pravilnih (pričakovano 0), potrjenih 78 od 117 pravilnih
+(večje je boljše). Prejšnji pregledi (4.–6.) ostanejo čisti. Cena na razvojnih naborih: nič (matura 38/121, generirano
+2.320/2.400); slepi nabor 57 → 56/300 (s-066 »Uganil sem x = 2, ker 4 − 10 + 6 = 0« nima več sodbe: račun v utemeljitvi ni
+prebran; »Katere so?« šteje kot splošno vprašanje).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
 |---|---|---|---|---|---|---|
 | aritmetika | 3 | 9 | 37 | 0 | 0 | odstotki, besedilne naloge |
-| algebra | 3 | 22 | 41 | 0 | 0 | absolutna vrednost, parametri |
+| algebra | 3 | 21 | 41 | 0 | 0 | absolutna vrednost, parametri |
 | funkcije | 0 | 7 | 37 | 0 | 0 | definicijsko območje, asimptote, inverz kot odgovor |
 | trigonometrija | 1 | 9 | 36 | 0 | 1 (main) | periodične množice v stopinjah, intervali |
 | analiza | 0 | 3 | 39 | 0 | 0 | limite, tangente, zaporedja v besedilu |
 | geometrija | 2 | 2 | 38 | 0 | 1 (main) | vektorji, razdalje, ploščine: ni preverjevalnika |
 | verjetnost in statistika | 0 | 0 | 36 | 0 | 0 | ni preverjevalnika |
 | enote in fizika | 0 | 5 | 36 | 0 | 0 | formule z imeni količin |
-| skupaj | 9 | 57 | 300 | 0 | 2 (main) | |
+| skupaj | 9 | 56 | 300 | 0 | 2 (main) | |
 
 ### Razvojni in generirani nabori (`node scripts/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
 
@@ -122,8 +140,8 @@ Edina neujemajoča sodba v razvojnih naborih: `matura/log-definicijsko` (koda »
 navede tudi tujo rešitev zunaj definicijskega območja, zato je »napačno« matematično pravilno; nabora ne uglašujemo.
 
 **Pridržki:** matura, koraki, v2 in generirani nabor so razvojni (generirani nabor je pisala ista seja, zato so oblike
-zapisa ugodnejše kot pri pravih učencih: 96,7 % tam proti 19,0 % na slepem naboru). Skriti kontrolni nabor
-(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (6 neodvisnih
+zapisa ugodnejše kot pri pravih učencih: 96,7 % tam proti 18,7 % na slepem naboru). Skriti kontrolni nabor
+(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (7 neodvisnih
 pregledov Opus, lastnik kalkulatorja, slepi nabor Opus).
 
 ## Strošek in obremenitev (j 6. 12.: »ne poveča stroškov AI na učenca«)

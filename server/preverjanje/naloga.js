@@ -74,6 +74,8 @@ export function vSympy(src, opts = {}) {
   for (const [re, to] of FN_SL) s = s.replace(re, to);
   // tisočice s presledkom (»50 000«) in decimalna vejica (»0,64«); »1,2,3« je seznam: ne
   if (/\d,\d+,\d/.test(s)) return null;
+  // periodično decimalno število (»0,8(3)«) in pika kot ločilo tisočic (»1.000«): dvoumno
+  if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])/.test(s)) return null;
   s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?![\d.,])/g, (m) => m.replace(/[  ]/g, ""));
   s = s.replace(/(\d),(\d)/g, "$1.$2");
   if (/,/.test(s)) return null;

@@ -80,7 +80,7 @@ const DEL_NALOGE = /(?<!\p{L})(?:števec|števc\p{L}*|imenovalec|imenovalc\p{L}*
 // Hipoteza ali nova naloga v inštruktorjevem sporočilu: sodba proti nalogi ne velja.
 const DRUGA_NALOGA = /(?<!\p{L})(?:če je|reši še|zdaj reši|naslednj\p{L}*|recimo|denimo|kaj če|kaj pa|namesto|predstavljaj si|na primer|npr|podobn\p{L}*|vaja|dodatna|zdaj pa|še ena|nova naloga|let's try|what if)(?!\p{L})|(?:^|\n)[ \t>*_]*(?:dodatna vaja|vaja|za vajo)[*_ \t]*[:：]/iu;
 // »Koliko je $(2a - 3)^2$?«, »Kaj dobiš za $\sin 150^\circ$?«: vprašanje po vrednosti enega zapisa.
-const DODATNO = /(?<!\p{L})(?:drug\p{L}*|tretj\p{L}*|inverz\p{L}*|višj\p{L}*|ploščin\p{L}*|pol(?:e|i|ov|ih)|kjer|pri čemer|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|nato|potem|še|v točk\p{L}*|največj\p{L}*|najmanjš\p{L}*|manjš\p{L}*|večj\p{L}*|samo|edin\p{L}*|nariši|skiciraj|utemelji|pojasni|preveri|ki)(?!\p{L})|[,\s](?:in|ter)\s+(?:izračunaj|zapiši|določi|odvajaj|reši|poišči|nariši|preveri|[a-z]\s*\()/iu;
+const DODATNO = /[∈∊]\s*[NZQRCℕℤℚℝℂ]|(?<!\p{L})(?:celoštevil\p{L}*|racionaln\p{L}*|iracionaln\p{L}*|realn\p{L}*|kompleksn\p{L}*|množic\p{L}*|drug\p{L}*|tretj\p{L}*|inverz\p{L}*|višj\p{L}*|ploščin\p{L}*|pol(?:e|i|ov|ih)|kjer|pri čemer|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|nato|potem|še|v točk\p{L}*|največj\p{L}*|najmanjš\p{L}*|manjš\p{L}*|večj\p{L}*|samo|edin\p{L}*|nariši|skiciraj|utemelji|pojasni|preveri|ki)(?!\p{L})|[,\s](?:in|ter)\s+(?:izračunaj|zapiši|določi|odvajaj|reši|poišči|nariši|preveri|[a-z]\s*\()/iu;
 const DRUGA_OSEBA = /(?<!\p{L})(?:sošol\p{L}*|učitelj\p{L}*|profesor\p{L}*|prijatelj\p{L}*|brat\p{L}*|sestr\p{L}*|mami|mama|oči|ata|knjig\p{L}*|rešitv\p{L}* (?:pravi|piše)|v rešitvah|piše|rekel|rekla|chatgpt|internet\p{L}*)(?!\p{L})/iu;
 const VPRASA_ZAPIS = /(?:koliko je|koliko znaša|koliko dobiš za|kaj dobiš za|izračunaj|what is|compute)\s*\$([^$\n]{1,120})\$\s*\?*[*_\s]*$/iu;
 
@@ -100,8 +100,8 @@ function vprasanZapis(prevTutor, stopinje, vars) {
 // odvod kvocienta.«, »Izračunaj še $y$.«), »del« (zapis, ki je del naloge: »Prenesi $-7$ na desno.«, »Razširi
 // $(x+1)^2$.«: učenčev izraz je morda le ta del) ali »drugo« (druga količina ali nov račun: »Kolikšna je vsota
 // rešitev?«, »Integriraj še $2x + 1$.«, »Kje so ničle?«, »Kaj dobiš pri x = 3?«): pri »drugo« ne sodimo (šesti pregled).
-const DRUGA_KOLICINA = /(?<!\p{L})(?:vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b/iu;
-const PODROCNE = { teme: /(?<!\p{L})(?:tem\p{L}*|koordinat\p{L}*)(?!\p{L})/giu, odvod: /(?<!\p{L})odvod\p{L}*(?!\p{L})/giu, integral: /(?<!\p{L})integral\p{L}*(?!\p{L})/giu, dolocen: /(?<!\p{L})(?:integral\p{L}*|določen\p{L}*)(?!\p{L})/giu };
+const DRUGA_KOLICINA = /(?<!\p{L})(?:vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)/iu;
+const PODROCNE = { teme: /(?<!\p{L})(?:tem\p{L}*|koordinat\p{L}*)(?!\p{L})/giu, odvod: /(?<!\p{L})(?:odvod\p{L}*|odvaja\p{L}*)(?!\p{L})/giu, integral: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*)(?!\p{L})/giu, dolocen: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*|določen\p{L}*)(?!\p{L})/giu };
 const plosko = (x) => izTeX(String(x)).replace(/[\s(){}*·]/g, "").replace(/\^/g, "").replace(/[−–—]/g, "-");
 function vprasanjeInstruktorja(prevTutor, n) {
   const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
@@ -123,6 +123,13 @@ function vprasanjeInstruktorja(prevTutor, n) {
   }
   const proza = stavki.replace(/\$[^$]+\$/g, " ");
   if (DRUGA_OSEBA.test(proza)) return "drugo";
+  // zapis v besedilu brez $ (»ko integriraš 2x«, »3/4 kot dvanajstine«): del naloge ali drugo
+  const OP = String.raw`(?<![\p{L}\d])(?:\d+(?:[.,]\d+)?[a-z]?|[a-z])(?:\^\d+)?(?!\p{L})`;
+  for (const m of proza.matchAll(new RegExp(String.raw`${OP}(?:\s*[-+*/·:]\s*${OP})+|(?<![\p{L}\d])\d+[a-z](?:\^\d+)?(?!\p{L})|(?<!\p{L})[a-z]\^\d+`, "gu"))) {
+    const z = plosko(m[0]);
+    if (!naloga.includes(z)) return "drugo";
+    izid = "del";
+  }
   // število v besedilu mora biti samostojno število naloge (»z 2« ni »x^2«)
   const nalogaT = izTeX(n.besedilo || "").replace(/[−–—]/g, "-");
   for (const d of proza.match(/\d+(?:[.,]\d+)?/g) || []) {
@@ -134,6 +141,45 @@ function vprasanjeInstruktorja(prevTutor, n) {
   // »še« brez neznanke naloge (»Integriraj še …«, »Zdaj izračunaj še določeni integral.«): nov račun
   if (/(?<!\p{L})še(?!\p{L})/u.test(proza) && !spremenljivka) return "drugo";
   return izid;
+}
+
+// Potrditev na poznejšem sporočilu le na splošno vprašanje (zaprt seznam besed: »Kaj dobiš?«, »Kako bi nadaljeval?«,
+// »Odlično, kar izračunaj.«, »Izračunaj še $y$.«): pri »Katera rešitev je liha?«, »Zdaj razstavi levo stran.« učenčev
+// odgovor na nalogo ni odgovor na vprašanje (sedmi pregled). Napake in nepopolnost sodi vprasanjeInstruktorja zgoraj.
+const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva kako bi nadaljeval nadaljevala nadaljuješ nadaljuj " +
+  "nadaljujva začel začela začneš začni pokaži pokažeš odlično dobro super lepo prav tako točno je to kar izračunaj izračunaš " +
+  "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši a ali si da " +
+  "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
+  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so").split(/\s+/));
+const METODA = /^(?:\p{L}+[.!,]\s+){0,2}(?:kako\s+(?:bi\s+)?(?:zdaj\s+)?(?:izračunaš|pretvoriš|rešiš|odvajaš|integriraš|poenostaviš|razstaviš|nadaljuješ|začneš)|uporabi\s|katero pravilo|kateri obrazec|razširi ulomek)/iu;
+function splosnoVprasanje(prevTutor, n) {
+  const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
+  if (!t) return true;
+  const stavki = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const dovoljene = new Set([...nalogaVars(n), ...(n.vars || []), ...(n.vrsta === "teme" ? ["p", "q"] : [])]);
+  const brezVar = (x) => x.replace(/\$([^$]{1,6})\$/g, (m, v) => (dovoljene.has(v.trim()) ? " VAR " : m));
+  // stavek pred vprašanjem z zapisom (»Razširi $(x+1)^2$. Kaj dobiš?«): vprašanje velja za tisti zapis
+  if (stavki.length > 1 && /\$/.test(brezVar(stavki.at(-2)))) return false;
+  const z = brezVar(stavki.at(-1) || "");
+  if (/[$\d=<>+*/^√∫]/.test(z)) return false;
+  return (z.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase()));
+}
+
+// Pogoj, ki ga učenec zapiše (»pogoj: x > 1«), je pravi rob definicijskega območja naloge: tik ob meji na dovoljeni
+// strani je naloga definirana, na drugi ne (sedmi pregled: »log(x - 1) = 1, pogoj x > 0« ni prebran pogoj).
+function pravPogoj(n, rel, a) {
+  const e = n.enacba || n.neenacba || "";
+  const [l, d] = e.split(/<=|>=|=|<|>|≤|≥/);
+  if (!l || !d || a === null) return false;
+  const f = (t) => jsVrednost(zamenjaj(`(${l}) - (${d})`, n.x || "x", t));
+  const h = 1e-6 * Math.max(1, Math.abs(a));
+  const ok = (t) => f(t) !== null;
+  if (rel === ">") return ok(a + h) && !ok(a - h);
+  if (rel === "<") return ok(a - h) && !ok(a + h);
+  if (rel === "≥") return ok(a) && ok(a + h) && !ok(a - h);
+  if (rel === "≤") return ok(a) && ok(a - h) && !ok(a + h);
+  if (rel === "≠") return !ok(a) && ok(a - h) && ok(a + h);
+  return false;
 }
 
 // Interval naloge (»na [0, 5]«): vse končne vrednosti morajo biti v njem (worker »korak« zunanje tiho izpusti).
@@ -291,6 +337,10 @@ export async function sodbaCas(text, opts = {}) {
   if (n.vrsta !== "sistem" && (/(?<!\p{L})(?:in|ter)(?!\p{L})|''/u.test(n.besedilo || "") || Object.keys(n.def || {}).length > 1 || (String(n.besedilo).match(/∫/g) || []).length > 1)) return null;
   const drugaNaloga = DRUGA_NALOGA.test(prevTutor);
   const vprasanje = opts.prvo ? "splosno" : vprasanjeInstruktorja(prevTutor, n);
+  // namig o metodi za to nalogo (»Uporabi pravilo za odvod kvocienta.«, »Kako izračunaš prvo koordinato temena $p$?«):
+  // učenec nadaljuje nalogo; potrditev, če vprašanje ni o drugi količini (vprasanjeInstruktorja)
+  const metoda = vprasanje === "splosno" && METODA.test(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).at(-1) || "");
+  const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");
   const ug = []; // ugotovitve: { ok: true|false|"delno", kaj, how, ref }
   const dodaj = (u) => ug.push(u);
@@ -329,6 +379,8 @@ export async function sodbaCas(text, opts = {}) {
     const i = r.deli.findIndex((p) => /^([a-z])\s*\(([^()]+)\)$/.test(p) && n.def[p[0]] && !/'/.test(p));
     if (i < 0) continue;
     const [, fn, arg] = /^([a-z])\s*\(([^()]+)\)$/.exec(r.deli[i]);
+    // »f(x) = x^2 - 4 = 0«: oznaka funkcije, ne vrednost (»= 0« je enačba)
+    if (/^\s*[a-z]\s*$/.test(arg)) continue;
     const a = vSympy(arg, { stopinje: st });
     if (!a) continue;
     const ref = zamenjaj(n.def[fn], "x", a);
@@ -385,7 +437,7 @@ export async function sodbaCas(text, opts = {}) {
   }
 
   // 3. Po vrsti naloge.
-  const opts2 = { n, deli, cas, dodaj, ug, prevTutor, drugaNaloga, delNaloge, prvo: !!opts.prvo, pre: opts.pre, st, besedilo, beri };
+  const opts2 = { n, deli, cas, dodaj, ug, prevTutor, drugaNaloga, delNaloge, delZapis: vprasanje === "del", prvo: !!opts.prvo, pre: opts.pre, st, besedilo, beri };
   let koncni = false;
   switch (n.vrsta) {
     case "odvod":
@@ -423,7 +475,7 @@ export async function sodbaCas(text, opts = {}) {
   await diskriminanta(opts2, besedilo);
   // 5. Verige z enotami (»72 km/h = 72 · 3,6 = 259,2 m/s«): le napaka, nikoli potrditev.
   await enote(opts2);
-  return sklep(ug, deli, { koncni, besedilo, nepreverjenoPravilo, n, prebrani }, t0);
+  return sklep(ug, deli, { koncni, besedilo, nepreverjenoPravilo, n, prebrani, potrdi }, t0);
 }
 
 // Izid iz ugotovitev: prva napaka odloči; sicer nepopolno; »pravilno« le s potrjenim končnim odgovorom proti nalogi.
@@ -437,7 +489,7 @@ export function besedniKoraki(text) {
     .filter((v) => v && BESEDNI_KORAK.test(v.replace(/[^:]*$/, (m) => (/[=<>≤≥]/.test(m) ? "" : m)) || v));
 }
 
-function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = null, prebrani = null }, t0) {
+function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = null, prebrani = null, potrdi = true }, t0) {
   const napaka = ug.find((u) => u.ok === false);
   const how = (us) => (us.some((u) => u.how === "sampled") ? "sampled" : us.some((u) => u.how === "numeric") ? "numeric" : "symbolic");
   const ms = Date.now() - t0;
@@ -447,6 +499,8 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
       note: `<${NOTE_TAG}>\nAn exact check (computer algebra) found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
   }
   const delno = ug.find((u) => u.ok === "delno");
+  // »nepopolno« le, ko ni neprebranega števila (»f(x) = 0 pri x = 2 ali x = -2«: »x = 2« ni bil prebran)
+  if (delno && n && !vsePrebrano(besedilo, deli, n)) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
   if (delno) {
     return { wrong: false, partial: true, finding: delno.kaj, fact: null, how: delno.how || "symbolic", status: "delno", ugotovitve: ug, ms, vir: "sympy",
       note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's last message with the task: ${delno.kaj}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
@@ -456,7 +510,7 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
     const finding = ref.map((u) => u.kaj).slice(0, 2).join("; ");
     const h = how(ref);
     // brez potrditve, ko ni prebrano vse besedilo (vsePrebrano)
-    if (n && (!vsePrebrano(besedilo, deli, n) || (prebrani && !vsiDeliPrebrani(besedilo, deli.filter((d) => d.zapis !== nepreverjenoPravilo), prebrani)))) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
+    if (!potrdi || (n && (!vsePrebrano(besedilo, deli, n) || (prebrani && !vsiDeliPrebrani(besedilo, deli.filter((d) => d.zapis !== nepreverjenoPravilo), prebrani))))) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
     const opis = nepreverjenoPravilo ? [nepreverjenoPravilo] : besedniKoraki(besedilo);
     if (opis.length) {
       // rezultat je preverjen, besedno opisan postopek pa ne: ni potrditve celote
@@ -525,8 +579,9 @@ async function odvod({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, p
   return koncni;
 }
 
-async function integral({ n, deli, cas, dodaj, drugaNaloga, beri }) {
-  if (drugaNaloga) return false;
+async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, beri }) {
+  // inštruktor je vprašal po delu naloge (»Integriraj najprej $2x$.«, »ko integriraš 2x«): odgovor ni integral naloge
+  if (drugaNaloga || delZapis) return false;
   let koncni = false;
   let brezC = false;
   for (const d of deli) {
@@ -990,7 +1045,8 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     if (!d.pogoj) continue;
     const r = relacija(d.zapis);
     if (!r || r.rels.length !== 1 || !/[<>≤≥≠]/.test(r.rels[0]) || r.deli[0].trim() !== x) continue;
-    if (izpolni(r.rels[0], jsVrednost(vSympy(r.deli[1]) || ""))) beri(d);
+    const meja = jsVrednost(vSympy(r.deli[1]) || "");
+    if (izpolni(r.rels[0], meja) && pravPogoj(n, r.rels[0], meja)) beri(d);
   }
   // končni odgovor
   let claim;
@@ -1285,7 +1341,7 @@ async function pretvori({ n, deli, cas, dodaj, beri }) {
   if (/radian/i.test(n.enota)) {
     const sym = vSympy(p);
     const [num] = n.kolicina.split(" ");
-    if (!sym || neznanke(sym).length || !/°/.test(n.kolicina)) return false;
+    if (!sym || neznanke(sym).length || !/°/.test(n.kolicina) || /\d[.,]\d/.test(p)) return false;
     const c = await cas("equal", [`${num}*pi/180`, sym]);
     if (c.ok === false) dodaj({ ok: false, kaj: `the conversion $${p}$ is wrong`, how: c.how });
     // v radianih: brez stopinj (»90°« je enako, a ni pretvorjeno)

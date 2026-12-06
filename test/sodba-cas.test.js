@@ -375,3 +375,30 @@ test("šesti pregled: interval, zožen odgovor, drugo vprašanje inštruktorja, 
   assert.equal(vrsta(await kasneje(K, "x = 2 ali x = 3", "Uporabi Vietovo pravilo. Kaj dobiš?")), "pravilno");
   assert.equal(vrsta(await kasneje("Reši sistem enačb x + y = 5 in x - y = 1.", "y = 3", "Odlično. Izračunaj še $y$.")), "napacno");
 });
+
+test("sedmi pregled: množice števil v nalogi, napačen pogoj, inštruktor sprašuje drugo, brez lažnih zavrnitev", { skip }, async () => {
+  const K = "Reši enačbo x^2 - 5x + 6 = 0.";
+  const nePravilno = [
+    prvo("Reši enačbo x^2 = 4 v množici naravnih števil. Dobil sem x = 2 ali x = -2"),
+    prvo("Poišči celoštevilske rešitve enačbe x^2 = 2,25. Dobil sem x = 1,5 ali x = -1,5"),
+    prvo("Reši x^2 = 4, x ∈ N. Dobil sem x = 2 ali x = -2"),
+    prvo("Reši enačbo log(x - 1) = 1.\nPogoj: x > 0\nx - 1 = 10\nx = 11"),
+    kasneje("Odvajaj f(x) = x^3.", "f'(x) = 3x^2", "Koliko je odvod pri x = 2?"),
+    kasneje("Izračunaj ∫ 2x dx.", "x^2 + C", "Koliko je ta integral od 1 do 2?"),
+    kasneje("Poenostavi (x+1)^2 - x^2.", "2x + 1", "Kdaj je ta izraz enak nič?"),
+    kasneje(K, "x = 2 ali x = 3", "Katera rešitev je liha?"),
+    kasneje(K, "x = 2 ali x = 3", "Zdaj razstavi levo stran enačbe."),
+    kasneje(K, "x = 2 ali x = 3", "Kaj dobiš, če rešitvi zmnožiš?"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // brez lažne zavrnitve: zapis f(x) = …, podkorak integrala, periodična decimalka, ločilo tisočic
+  const neNapacno = [
+    prvo("Reši enačbo x^2 - 4 = 0.\nf(x) = x^2 - 4 = 0\nx = 2 ali x = -2"),
+    kasneje("Izračunaj ∫ (2x + 1) dx.", "x^2", "Integriraj najprej $2x$."),
+    prvo("Izračunaj 5/6 kot decimalno število. Dobil sem 5/6 = 0,8(3)"),
+    prvo("Pretvori 1 km v m. Dobil sem 1.000 m"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `primer ${i}`);
+  // »Katere so?« je splošno vprašanje: sodba ostane
+  assert.equal(vrsta(await kasneje("Določi ničle funkcije f(x) = x³ − 4x.", "x(x² − 4) = 0\nx(x−2)(x+2) = 0\nx = 0, x = 2, x = −2", "Katere so?")), "pravilno");
+});
