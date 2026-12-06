@@ -1924,7 +1924,7 @@ example := (alg_013 0 0 7).2 rfl
 
 example := (alg_013 0 1 7).2 rfl
 
-example := (alg_014 1 2 (-3)).2.2 (by norm_num)
+example := (alg_014 1 2 (-3)).2.2.2 (by norm_num)
 
 example : ¬ ((1:ℝ)<2 ↔ 1*0<2*0) := by norm_num
 

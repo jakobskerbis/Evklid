@@ -2621,7 +2621,7 @@
           }
         ],
         "prica_lean": [
-          "example := (alg_014 1 2 (-3)).2.2 (by norm_num)",
+          "example := (alg_014 1 2 (-3)).2.2.2 (by norm_num)",
           "example : ¬ ((1:ℝ)<2 ↔ 1*0<2*0) := by norm_num"
         ],
         "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
