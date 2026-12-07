@@ -37,18 +37,45 @@ function compare(x,y){
 const encode=r=>r===null?null:{p:str(r.p),q:str(r.q),d:str(r.d)};
 const rels=new Set(["eq","ne","lt","le","gt","ge"]);
 const holds=(op,s)=>({eq:s===0,ne:s!==0,lt:s<0,le:s<=0,gt:s>0,ge:s>=0})[op];
+function polinom(a,b,c){
+ const as=sign(a),bs=sign(b),cs=sign(c),roots=[];
+ if(as===0){if(bs!==0)roots.push(real(div(neg(c),b)));}
+ else{
+  const D=sub(sq(b),mul(F,mul(a,c))),ds=sign(D);
+  if(ds===0)roots.push(real(div(neg(b),mul(T,a))));
+  if(ds>0){
+   const p=div(neg(b),mul(T,a)),q=div(I,mul(T,as>0?a:neg(a)));
+   roots.push(real(p,neg(q),D),real(p,q,D));
+  }
+ }
+ return {as,bs,cs,roots};
+}
+function predznak(p,ri,i){
+ if(p.as===0)return p.bs===0?p.cs:i===ri[0]?0:i<ri[0]?-p.bs:p.bs;
+ if(ri.includes(i))return 0;
+ return ri.length===2&&ri[0]<i&&i<ri[1]?-p.as:p.as;
+}
 function unknown(){return {diagnostika:"brez_sodbe",razlog:"nepodprt_ali_neveljaven_vhod",dokazi:[]};}
 /** JSON {a,b,c,relacija,obmocje:"R",intervali:[{levo,desno,zaprtoLevo,zaprtoDesno}]}.
  *  Meje p+q√d ali null za ustrezno neskončnost. Prazna unija je [].
  *  Singleton je interval z enakima zaprtima mejama. Obrnjeni/prazni intervali niso veljaven vhod.
  *  Vsi koeficienti in meje se preverijo pred sodbo; unija lahko vsebuje prekrivanja.
  */
-export function preveriKvadratneIntervale(json){
+function preveriIntervale(json,racionalna){
  if(typeof json!=="string"||json.length>8192)return unknown();
  try{
   const x=JSON.parse(json);
-  if(!keys(x,"a","b","c","relacija","obmocje","intervali")||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
-  const a=read(x.a),b=read(x.b),c=read(x.c),as=sign(a),bs=sign(b);
+  if(!(racionalna?keys(x,"a","b","c","imenovalec","izlocitve","relacija","obmocje","intervali"):keys(x,"a","b","c","relacija","obmocje","intervali"))||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
+  const a=read(x.a),b=read(x.b),c=read(x.c);
+  const num=polinom(a,b,c);
+  let den=polinom(Z,Z,I),excluded=[];
+  if(racionalna){
+   const d=x.imenovalec;
+   if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>16)return unknown();
+   den=polinom(read(d.a),read(d.b),read(d.c));
+   if(den.as===0&&den.bs===0&&den.cs===0)return unknown();
+   excluded=x.izlocitve.map(t=>{const v=endpoint(t);if(v===null)throw Error("izlocitev");return v;});
+  }
   const intervals=x.intervali.map(t=>{
    if(!keys(t,"levo","desno","zaprtoLevo","zaprtoDesno")||typeof t.zaprtoLevo!=="boolean"||typeof t.zaprtoDesno!=="boolean")throw Error("interval");
    const l=endpoint(t.levo),r=endpoint(t.desno),lc=t.zaprtoLevo,rc=t.zaprtoDesno;
@@ -56,36 +83,32 @@ export function preveriKvadratneIntervale(json){
    if(l!==null&&r!==null){const cmp=compare(l,r);if(cmp>0||cmp===0&&!(lc&&rc))throw Error("prazen ali obrnjen");}
    return {l,r,lc,rc};
   });
-  const roots=[];
-  if(as===0){if(bs!==0)roots.push(real(div(neg(c),b)));}
-  else{
-   const D=sub(sq(b),mul(F,mul(a,c))),ds=sign(D);
-   if(ds===0)roots.push(real(div(neg(b),mul(T,a))));
-   if(ds>0){
-    const p=div(neg(b),mul(T,a)),q=div(I,mul(T,as>0?a:neg(a)));
-    roots.push(real(p,neg(q),D),real(p,q,D));
-   }
-  }
-  const ends=[...roots,...intervals.flatMap(t=>[t.l,t.r]).filter(t=>t!==null)].sort(compare);
+  const ends=[...num.roots,...den.roots,...excluded,...intervals.flatMap(t=>[t.l,t.r]).filter(t=>t!==null)].sort(compare);
   const unique=ends.filter((v,i)=>i===0||compare(v,ends[i-1])!==0);
   const idx=v=>{const i=unique.findIndex(u=>compare(u,v)===0);if(i<0)throw Error("meja");return 2*i+1;};
-  const ri=roots.map(idx),ii=intervals.map(t=>({...t,L:t.l===null?-1:idx(t.l),U:t.r===null?2*unique.length+1:idx(t.r)}));
+  const nr=num.roots.map(idx),dr=den.roots.map(idx),ex=excluded.map(idx),ii=intervals.map(t=>({...t,L:t.l===null?-1:idx(t.l),U:t.r===null?2*unique.length+1:idx(t.r)}));
   // 2n+1 celic: odprti deli in enotočkovne meje. Predznak polinoma
   // in članstvo v uniji sta na vsaki celici konstantna. Brez numeričnega vzorčenja.
-  const manjka=[],dodatne=[];
+  const manjka=[],dodatne=[],nedovoljene=[];
   function cell(i){
    if(i%2===1){const v=encode(unique[(i-1)/2]);return {levo:v,desno:v,zaprtoLevo:true,zaprtoDesno:true};}
    return {levo:encode(unique[i/2-1]??null),desno:encode(unique[i/2]??null),zaprtoLevo:false,zaprtoDesno:false};
   }
   for(let i=0;i<=2*unique.length;i++){
-   let s;
-   if(as===0)s=bs===0?sign(c):i===ri[0]?0:i<ri[0]?-bs:bs;
-   else if(ri.includes(i))s=0;
-   else s=ri.length===2&&ri[0]<i&&i<ri[1]?-as:as;
-   const expected=holds(x.relacija,s),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
+   const ns=predznak(num,nr,i),ds=predznak(den,dr,i);
+   const domain=ds!==0&&!ex.includes(i);
+   const expected=domain&&holds(x.relacija,ns*ds),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
+   if(!domain&&actual)nedovoljene.push(cell(i));
    if(expected&&!actual)manjka.push(cell(i));
    if(!expected&&actual)dodatne.push(cell(i));
   }
-  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:"popolnost_intervalov_R",manjka,dodatne,celic:2*unique.length+1,dokazi:[]};
+  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:racionalna?"popolnost_racionalnih_intervalov_R":"popolnost_intervalov_R",manjka,dodatne,...(racionalna?{nedovoljene}:{}),celic:2*unique.length+1,dokazi:[]};
  }catch{return unknown();}
 }
+
+// Dve vstopni točki, skupno jedro razdelitve realne osi.
+export function preveriKvadratneIntervale(json){return preveriIntervale(json,false);}
+// Števec in imenovalec sta polinoma stopnje največ 2. Izlocitve so dodatne
+// izvirne domenske luknje, ki jih mora posredovati zanesljiva ekstrakcija.
+// To NI dokaz, da je bil poenostavljeni zapis pravilno izpeljan iz izvirnika.
+export function preveriRacionalneIntervale(json){return preveriIntervale(json,true);}
