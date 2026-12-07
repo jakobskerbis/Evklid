@@ -27,7 +27,8 @@ const required=[
  'jedro-matura-vr-eksponentno-trig-analiza.test.mjs',
  'jedro-matura-vr-racionalno-log-analiza.test.mjs',
  'jedro-matura-vr-analiza-adapter.test.mjs',
- 'jedro-matura-vr-enotno-jedro.test.mjs'
+ 'jedro-matura-vr-enotno-jedro.test.mjs',
+ 'jedro-matura-vr-pv-senca.test.mjs'
 ];
 const actual=new Set(readdirSync(cwd,{withFileTypes:true}).filter(e=>e.isFile()).map(e=>e.name));
 const missing=required.filter(name=>!actual.has(name));
