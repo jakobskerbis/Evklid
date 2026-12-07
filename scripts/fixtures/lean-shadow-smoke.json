@@ -1,0 +1,206 @@
+[
+  {
+    "claim": {
+      "id": "shadow-1",
+      "vrsta": "racun",
+      "besedilo": "2+3=5",
+      "zapis": "2+3=5",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-2",
+      "vrsta": "racun",
+      "besedilo": "7*8=54",
+      "zapis": "7*8=54",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-3",
+      "vrsta": "racun",
+      "besedilo": "2+3=5",
+      "zapis": "2+3=6",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-4",
+      "vrsta": "enacba",
+      "besedilo": "x^2=4; x in {-2,2}",
+      "zapis": "resi: x^2=4 | x | -2,2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-5",
+      "vrsta": "enacba",
+      "besedilo": "x^2=4; x in {2}",
+      "zapis": "resi: x^2=4 | x | 2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-6",
+      "vrsta": "enacba",
+      "besedilo": "x/x=1; x in R",
+      "zapis": "resi: x/x=1 | x | all",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-7",
+      "vrsta": "enacba",
+      "besedilo": "sqrt(x)=-1; x in {}",
+      "zapis": "resi: sqrt(x)=-1 | x | none",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-8",
+      "vrsta": "enacba",
+      "besedilo": "log_(2)(x)=3; x in {8}",
+      "zapis": "resi: log(x,2)=3 | x | 8",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-9",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<4; x in (-2,2)",
+      "zapis": "neenacba: x^2<4 | x | (-2,2)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-10",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<4; x in [-2,2]",
+      "zapis": "neenacba: x^2<4 | x | [-2,2]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-11",
+      "vrsta": "korak",
+      "besedilo": "x=2 <=> x^2=4; x in R",
+      "zapis": "korak: x=2 | x^2=4 | x | R",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "shadow-12",
+      "vrsta": "racun",
+      "besedilo": "1/0=0",
+      "zapis": "1/0=0",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null,
+      "izid": "nepreverjeno"
+    },
+    "truth": "ne_drzi"
+  }
+]
