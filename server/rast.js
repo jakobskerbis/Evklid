@@ -7,6 +7,7 @@ import { BOT } from "./pilot.js";
 import { EUR_PER_USD } from "./usage.js";
 import { unseal } from "./crypto-polje.js";
 import { TEST_KINDS } from "./schedule.js";
+import { predprijavaCount } from "./accounts/predprijava.js";
 
 export const D7_TARGET = 0.4; // pogoj pilota v načrtu rasti: vsaj 40 % se vrne po 7 dneh
 const MIN_D7 = 5; // manj profilov, starejših od 7 dni = premalo za oceno
@@ -416,6 +417,8 @@ function accountFunnel(db, { from, today, active, counted, adminEmails, schoolId
   };
   const age = (p) => dayDiff(today, p.d0);
   return {
+    // Predprijave na naročnino skupaj (vsi računi, ne samo kohorta; server/accounts/predprijava.js).
+    preregistered: predprijavaCount(db, { adminEmails }),
     registered: accounts.length,
     verified: share(accounts, (p) => !!p.email_verified_at),
     task24: share(accounts, (p) => taskWithin(p, 1)),
