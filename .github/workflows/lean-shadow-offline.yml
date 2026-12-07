@@ -113,3 +113,7 @@ jobs:
       - name: Measure real core in isolated cgroup (cold process per claim)
         run: |
           docker run --rm --network none --memory 256m --memory-swap 256m --cpus 1 --pids-limit 64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -v "$PWD:/work:ro" -w /work node:22-bookworm sh -ec 'python3 scripts/lean-shadow-core-bench.py core-checkout'
+      - name: Measure 300 development claims under the same isolated limit
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          docker run --rm --network none --memory 256m --memory-swap 256m --cpus 1 --pids-limit 64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -v "$PWD:/work:ro" -w /work node:22-bookworm sh -ec 'python3 scripts/lean-shadow-core-bench.py core-checkout development'
