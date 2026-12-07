@@ -2560,4 +2560,152 @@ example := dopolnitev_num_019_decimalni_blok 5 2 (by norm_num) (by norm_num)
 example := dopolnitev_pow_010_celi_stevec 4 (-1) 2 (by norm_num) (by norm_num)
 example := dopolnitev_pow_011_razlicna_korena 2 9 (by norm_num) (by norm_num)
 
+
+/-! ## Nadaljnje dopolnitve po vsebinskem predpregledu (čakajo strogi CI) -/
+
+/-- FUN-037: Izvirna domena produktnega imenovalca je presek domen obeh neničelnih faktorjev. -/
+theorem dopolnitev_fun_037_domena (q g : ℝ → ℝ) : ({x : ℝ | q x*g x≠0} : Set ℝ)= {x | q x≠0 ∧ g x≠0} := by
+  ext x
+  change (q x*g x≠0) ↔ q x≠0 ∧ g x≠0
+  constructor
+  · intro h
+    exact ⟨fun hq => h (by rw [hq, zero_mul]), fun hg => h (by rw [hg, mul_zero])⟩
+  · rintro ⟨hq,hg⟩
+    exact mul_ne_zero hq hg
+
+/-- FUN-037: Krajšanje ohrani celotno množico rešitev samo ob ohranitvi prvotnih domenskih pogojev. -/
+theorem dopolnitev_fun_037_mnozica_resitev (p q g : ℝ → ℝ) (y : ℝ) : ({x : ℝ | q x*g x≠0 ∧ (p x*g x)/(q x*g x)=y} : Set ℝ)= {x | q x≠0 ∧ g x≠0 ∧ p x/q x=y} := by
+  ext x
+  change (q x*g x≠0 ∧ (p x*g x)/(q x*g x)=y) ↔ (q x≠0 ∧ g x≠0 ∧ p x/q x=y)
+  constructor
+  · rintro ⟨h,he⟩
+    have hq : q x≠0 := fun hq => h (by rw [hq, zero_mul])
+    have hg : g x≠0 := fun hg => h (by rw [hg, mul_zero])
+    exact ⟨hq,hg,(fun_037 p q g x hq hg).symm.trans he⟩
+  · rintro ⟨hq,hg,he⟩
+    exact ⟨mul_ne_zero hq hg,(fun_037 p q g x hq hg).trans he⟩
+
+/-- FUN-012: Kvadrat razdalje do projekcije je spodnja meja kvadrata razdalje do vsake točke premice. -/
+theorem dopolnitev_fun_012_minimalnost (A B C x y u v : ℝ) (h : A^2+B^2≠0) (hline : A*u+B*v+C=0) : (A*x+B*y+C)^2/(A^2+B^2)≤(x-u)^2+(y-v)^2 := by
+  have hd : 0<A^2+B^2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
+  apply (div_le_iff₀ hd).2
+  have he : A*x+B*y+C=A*(x-u)+B*(y-v) := by linarith
+  rw [he]
+  nlinarith only [sq_nonneg (A*(y-v)-B*(x-u))]
+
+/-- FUN-012: Eksplicitni korenski obrazec za dolžino projekcijskega premika; s spodnjo mejo in lego projekcije tvori koordinatni dokaz razdalje. -/
+theorem dopolnitev_fun_012_razdalja_koren (A B C x y : ℝ) (h : A^2+B^2≠0) : Real.sqrt ((A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2)=|A*x+B*y+C|/Real.sqrt (A^2+B^2) := by
+  rw [dopolnitev_fun_012_projekcija_razdalja A B C x y h, Real.sqrt_div (sq_nonneg _), Real.sqrt_sq_eq_abs]
+
+/-- FUN-013: Drugi neničelni Cramerjev števec izključi rešitev singularnega sistema. -/
+theorem dopolnitev_fun_013_singularni_drugi_stevec (a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : a*f-d*e≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f := by
+  rintro ⟨x,y,h1,h2⟩
+  apply hn
+  calc
+    a*f-d*e=(a*c-b*d)*y := by rw [← h1,← h2]; ring
+    _=0 := by rw [hD,zero_mul]
+
+/-- FUN-013: Singularni sistem z a≠0: popolna parametrizacija s prostim y in pogoj združljivosti. -/
+theorem dopolnitev_fun_013_singularni_pivot_a (a b c d e f x y : ℝ) (ha : a≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e-b*y)/a ∧ a*f=d*e) := by
+  constructor
+  · rintro ⟨h1,h2⟩
+    constructor
+    · apply (eq_div_iff ha).2
+      linear_combination h1
+    · linear_combination d*h1-a*h2+y*hD
+  · rintro ⟨hx,hN⟩
+    have he := (eq_div_iff ha).1 hx
+    have h1 : a*x+b*y=e := by linear_combination he
+    have h2 : a*(d*x+c*y-f)=0 := by linear_combination d*h1+y*hD-hN
+    exact ⟨h1,sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left ha)⟩
+
+/-- FUN-013: Singularni sistem z b≠0: popolna parametrizacija s prostim x in pogoj združljivosti. -/
+theorem dopolnitev_fun_013_singularni_pivot_b (a b c d e f x y : ℝ) (hb : b≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (y=(e-a*x)/b ∧ b*f=c*e) := by
+  have hD' : b*d-a*c=0 := by linarith
+  have h := dopolnitev_fun_013_singularni_pivot_a b a d c e f y x hb hD'
+  simpa only [add_comm (b*y) (a*x),add_comm (c*y) (d*x)] using h
+
+/-- FUN-013: Ničelna prva vrstica je združljiva natanko pri ničelnem desnem členu; druga vrstica ostane. -/
+theorem dopolnitev_fun_013_nicelna_vrstica (c d e f x y : ℝ) : ((0:ℝ)*x+0*y=e ∧ d*x+c*y=f) ↔ (e=0 ∧ d*x+c*y=f) := by
+  simp [eq_comm]
+
+/-- FUN-020: Vse štiri predznakovne veje pri negativnem vodilnem koeficientu in dvojni ničli. -/
+theorem dopolnitev_fun_020_dvojna_nicla_neg (a p x : ℝ) (ha : a<0) : (a*(x-p)^2<0 ↔ x≠p) ∧ a*(x-p)^2≤0 ∧ ¬0<a*(x-p)^2 ∧ (0≤a*(x-p)^2 ↔ x=p) := by
+  have hp := dopolnitev_fun_020_dvojna_nicla (-a) p x (by linarith)
+  have he : (-a)*(x-p)^2= -(a*(x-p)^2) := by ring
+  rw [he] at hp
+  rcases hp with ⟨hpos,hn,_,hz⟩
+  have hnon : a*(x-p)^2≤0 := by linarith
+  refine ⟨?_,hnon,not_lt_of_ge hnon,?_⟩
+  · constructor
+    · intro h
+      exact hpos.mp (by linarith)
+    · intro h
+      have hh := hpos.mpr h
+      linarith
+  · constructor
+    · intro h
+      exact hz.mp (by linarith)
+    · intro h
+      have hh := hz.mpr h
+      linarith
+
+/-- FUN-050: Neničelnost imenovalca polovičnega tangensa je ekvivalentna neničelnosti kosinusa polovičnega kota. -/
+theorem dopolnitev_fun_050_domena (x : ℝ) : (1+Real.cos x≠0) ↔ Real.cos (x/2)≠0 := by
+  have hc := (fun_048 (x/2)).2.2.2
+  rw [show 2*(x/2)=x by ring] at hc
+  have he : 1+Real.cos x=2*Real.cos (x/2)^2 := by linarith
+  rw [he]
+  constructor
+  · intro h hz
+    apply h
+    rw [hz]
+    norm_num
+  · intro h
+    exact mul_ne_zero (by norm_num) (pow_ne_zero 2 h)
+
+/-- STA-003: Nenegativne uteži in pozitivna vsota zagotavljajo, da je tehtano povprečje med spodnjo in zgornjo mejo podatkov. -/
+theorem dopolnitev_sta_003_meje {ι : Type} [Fintype ι] (w x : ι → ℝ) (l u : ℝ) (hw : ∀ i,0≤w i) (hs : 0<∑ i,w i) (hx : ∀ i,l≤x i ∧ x i≤u) : l≤(∑ i,w i*x i)/(∑ i,w i) ∧ (∑ i,w i*x i)/(∑ i,w i)≤u := by
+  constructor
+  · apply (le_div_iff₀ hs).2
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    calc
+      l*w i=w i*l := mul_comm _ _
+      _≤w i*x i := mul_le_mul_of_nonneg_left (hx i).1 (hw i)
+  · apply (div_le_iff₀ hs).2
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hx i).2 (hw i))
+
+/-- STA-009: Pri negativnem afin­em faktorju se urejenost kvartilov obrne; razlika transformiranih mej se skalira z absolutno vrednostjo. -/
+theorem dopolnitev_sta_009_iqr_neg (q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b) := by
+  have he : (a*q1+b)-(a*q3+b)=(-a)*(q3-q1) := by ring
+  rw [he,abs_of_nonpos ha]
+  exact ⟨rfl,mul_nonneg (neg_nonneg.mpr ha) (sub_nonneg.mpr hq)⟩
+
+/-- SEQ-003: Pri količniku nič so vsi členi od drugega dalje nič; prvi člen ostaja podatek in ne potrebuje zapisa 0^0. -/
+theorem dopolnitev_seq_003_nicelna (a : ℕ → ℝ) (h : ∀ n,1≤n → a (n+1)=a n*0) : ∀ n,2≤n → a n=0 := by
+  intro n hn
+  have hn' : 1≤n-1 := by omega
+  have he : n-1+1=n := by omega
+  have hh := h (n-1) hn'
+  rw [he,mul_zero] at hh
+  exact hh
+
+-- Konkretne uporabe novih izrekov; brez lokalnih predpostavk.
+example := dopolnitev_fun_037_domena (fun _ => 1) (fun x => x)
+example := dopolnitev_fun_037_mnozica_resitev (fun _ => 1) (fun _ => 1) (fun x => x) 1
+example := dopolnitev_fun_012_minimalnost 1 0 0 2 3 0 3 (by norm_num) (by norm_num)
+example := dopolnitev_fun_012_razdalja_koren 1 0 0 2 3 (by norm_num)
+example := dopolnitev_fun_013_singularni_drugi_stevec 1 1 1 1 0 1 (by norm_num) (by norm_num)
+example := dopolnitev_fun_013_singularni_pivot_a 1 1 1 1 2 2 1 1 (by norm_num) (by norm_num)
+example := dopolnitev_fun_013_singularni_pivot_b 1 1 1 1 2 2 1 1 (by norm_num) (by norm_num)
+example := dopolnitev_fun_013_nicelna_vrstica 1 1 0 2 1 1
+example := dopolnitev_fun_020_dvojna_nicla_neg (-2) 1 3 (by norm_num)
+example := dopolnitev_fun_050_domena 0
+example := dopolnitev_sta_003_meje (fun _ : Fin 1 => (1:ℝ)) (fun _ => 2) 1 3 (by intro i; norm_num) (by norm_num) (by intro i; norm_num)
+example := dopolnitev_sta_009_iqr_neg 1 3 (-2) 5 (by norm_num) (by norm_num)
+example := dopolnitev_seq_003_nicelna (fun _ => 0) (by intro n hn; norm_num)
+
 end Evklid.Jedro.MaturaVR
