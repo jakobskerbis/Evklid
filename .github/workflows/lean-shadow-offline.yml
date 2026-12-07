@@ -103,3 +103,7 @@ jobs:
           assert.equal(advancedDiagnostics.byTopic.neenacbe.casCorrect,16);
           assert.equal(Number(process.argv[3]),metrics.disagreement?1:0);
           JS
+      - name: Run 300 development cases (not independent holdout)
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = 0e367c0559a7e093975c7d3f1fddeb8a8877e533
+          timeout 45s node --max-old-space-size=256 scripts/lean-shadow-development.mjs core-checkout scripts/fixtures/lean-shadow-development.json scripts/fixtures/lean-shadow-development-extra.json
