@@ -1,7 +1,7 @@
 name: Lean shadow offline integration
 on:
   push:
-    branches: [chatgpt/lean-jedro-integracija]
+    branches: [chatgpt/lean-jedro-integracija-rev]
     paths:
       - 'scripts/lean-shadow-*.mjs'
       - 'scripts/fixtures/lean-shadow-*.json'
@@ -76,6 +76,7 @@ jobs:
           import { readFileSync } from 'node:fs';
           const { metrics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
           assert.equal(metrics.total,84);
+          assert.ok(metrics.decided>=83, 'regression: baseline coverage 83/84');
           assert.equal(metrics.invalid,0);
           assert.equal(metrics.incorrect,0);
           assert.equal(metrics.decided+metrics.abstained,84);
