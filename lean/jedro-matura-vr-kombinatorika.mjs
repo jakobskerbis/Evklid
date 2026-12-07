@@ -1,6 +1,7 @@
 // Isolated prototype, not a PV proof or production verifier.
 // COM-001/004/005/006/007/008/009/010. COM-005 multiplicities are the full list.
 // School-domain policy: n,k natural, k<=n for non-repeating selections.
+// COM-007 requires n>=1; COM-010 uses shifted indices with k<n.
 const LIMIT = 256;
 const nat = x => Number.isSafeInteger(x) && x >= 0 && x <= LIMIT;
 const fact = n => { let v=1n; for(let i=2;i<=n;i++) v*=BigInt(i); return v; };
@@ -25,11 +26,11 @@ export function preveriKombinatoriko(id, args, candidate) {
       if(args.length!==2 || k>n) return unknown('domena');
       v=id==='COM-006'?fact(n)/fact(n-k):choose(n,id==='COM-009'?n-k:k); break;
     case 'COM-007':
-      if(args.length!==2) return unknown('ar_nost'); v=BigInt(n)**BigInt(k); break;
+      if(args.length!==2 || n===0) return unknown('domena'); v=BigInt(n)**BigInt(k); break;
     case 'COM-010':
       // Lean formulation: choose(n+1,k+1)=choose(n,k)+choose(n,k+1).
-      if(args.length!==2 || n>=LIMIT || k>n) return unknown('domena');
-      v=choose(n,k)+(k===n?0n:choose(n,k+1)); break;
+      if(args.length!==2 || n>=LIMIT || k>=n) return unknown('domena');
+      v=choose(n,k)+choose(n,k+1); break;
     default: return unknown('nepodprto_pravilo');
   }
   return {sodba:v.toString()===candidate?'drzi':'ne_drzi', vrednost:v.toString()};
