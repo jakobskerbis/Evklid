@@ -5,10 +5,10 @@ name: lean
 
 on:
   pull_request:
-    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs"]
+    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs", "server/cas/worker.py", "scripts/namesti-sympy.cjs"]
   push:
     branches: [main]
-    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs"]
+    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs", "server/cas/worker.py", "scripts/namesti-sympy.cjs"]
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,14 @@ jobs:
           node-version: 22
       - name: Preveri celoten namenski JS nabor matematičnega jedra
         run: node jedro-matura-vr-integracijski-testi.mjs
+      - name: Namesti in preveri SymPy za diferencialne teste
+        run: |
+          node ../scripts/namesti-sympy.cjs
+          PYTHONPATH=../.pylib python3 -c 'import sympy; assert sympy.__version__ == "1.14.0", sympy.__version__'
+      - name: Diferencialni testi kombinatorike, verjetnosti in statistike
+        run: |
+          PYTHONPATH=../.pylib node jedro-matura-vr-kombinatorika-cas.mjs
+          PYTHONPATH=../.pylib node jedro-matura-vr-verjetnost-statistika-cas.mjs
       - name: Preveri vse dokaze (opozorilo, npr. »declaration uses 'sorry'«, je napaka)
         run: lake build --wfail
       - name: Vsak dokaz stoji samo na propext, Classical.choice in Quot.sound
