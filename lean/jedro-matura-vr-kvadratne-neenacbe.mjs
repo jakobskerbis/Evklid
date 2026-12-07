@@ -61,14 +61,20 @@ function unknown(){return {diagnostika:"brez_sodbe",razlog:"nepodprt_ali_nevelja
  *  Singleton je interval z enakima zaprtima mejama. Obrnjeni/prazni intervali niso veljaven vhod.
  *  Vsi koeficienti in meje se preverijo pred sodbo; unija lahko vsebuje prekrivanja.
  */
-function preveriIntervale(json,racionalna){
+function preveriIntervale(json,racionalna,korenska=false){
  if(typeof json!=="string"||json.length>8192)return unknown();
  try{
   const x=JSON.parse(json);
-  if(!(racionalna?keys(x,"a","b","c","imenovalec","izlocitve","relacija","obmocje","intervali"):keys(x,"a","b","c","relacija","obmocje","intervali"))||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
+  if(!(korenska?keys(x,"a","b","c","desna","relacija","obmocje","intervali"):racionalna?keys(x,"a","b","c","imenovalec","izlocitve","relacija","obmocje","intervali"):keys(x,"a","b","c","relacija","obmocje","intervali"))||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
   const a=read(x.a),b=read(x.b),c=read(x.c);
   const num=polinom(a,b,c);
-  let den=polinom(Z,Z,I),excluded=[];
+  let den=polinom(Z,Z,I),excluded=[],difference=null;
+  if(korenska){
+   if(!keys(x.desna,"b","c"))return unknown();
+   const v=read(x.desna.b),w=read(x.desna.c);
+   den=polinom(Z,v,w);
+   difference=polinom(sub(a,sq(v)),sub(b,mul(T,mul(v,w))),sub(c,sq(w)));
+  }
   if(racionalna){
    const d=x.imenovalec;
    if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>16)return unknown();
@@ -83,10 +89,10 @@ function preveriIntervale(json,racionalna){
    if(l!==null&&r!==null){const cmp=compare(l,r);if(cmp>0||cmp===0&&!(lc&&rc))throw Error("prazen ali obrnjen");}
    return {l,r,lc,rc};
   });
-  const ends=[...num.roots,...den.roots,...excluded,...intervals.flatMap(t=>[t.l,t.r]).filter(t=>t!==null)].sort(compare);
+  const ends=[...num.roots,...den.roots,...(difference?.roots??[]),...excluded,...intervals.flatMap(t=>[t.l,t.r]).filter(t=>t!==null)].sort(compare);
   const unique=ends.filter((v,i)=>i===0||compare(v,ends[i-1])!==0);
   const idx=v=>{const i=unique.findIndex(u=>compare(u,v)===0);if(i<0)throw Error("meja");return 2*i+1;};
-  const nr=num.roots.map(idx),dr=den.roots.map(idx),ex=excluded.map(idx),ii=intervals.map(t=>({...t,L:t.l===null?-1:idx(t.l),U:t.r===null?2*unique.length+1:idx(t.r)}));
+  const nr=num.roots.map(idx),dr=den.roots.map(idx),kr=difference?.roots.map(idx)??[],ex=excluded.map(idx),ii=intervals.map(t=>({...t,L:t.l===null?-1:idx(t.l),U:t.r===null?2*unique.length+1:idx(t.r)}));
   // 2n+1 celic: odprti deli in enotočkovne meje. Predznak polinoma
   // in članstvo v uniji sta na vsaki celici konstantna. Brez numeričnega vzorčenja.
   const manjka=[],dodatne=[],nedovoljene=[];
@@ -96,13 +102,16 @@ function preveriIntervale(json,racionalna){
   }
   for(let i=0;i<=2*unique.length;i++){
    const ns=predznak(num,nr,i),ds=predznak(den,dr,i);
-   const domain=ds!==0&&!ex.includes(i);
-   const expected=domain&&holds(x.relacija,ns*ds),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
+   const domain=korenska?ns>=0:ds!==0&&!ex.includes(i);
+   // sqrt(U) - V is positive for V<0 whenever U>=0.
+   // Otherwise the sign of U-V² is exactly its sign (including both zero).
+   const s=korenska?(ds<0?1:predznak(difference,kr,i)):ns*ds;
+   const expected=domain&&holds(x.relacija,s),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
    if(!domain&&actual)nedovoljene.push(cell(i));
    if(expected&&!actual)manjka.push(cell(i));
    if(!expected&&actual)dodatne.push(cell(i));
   }
-  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:racionalna?"popolnost_racionalnih_intervalov_R":"popolnost_intervalov_R",manjka,dodatne,...(racionalna?{nedovoljene}:{}),celic:2*unique.length+1,dokazi:[]};
+  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:korenska?"popolnost_korenskih_intervalov_R":racionalna?"popolnost_racionalnih_intervalov_R":"popolnost_intervalov_R",manjka,dodatne,...(racionalna||korenska?{nedovoljene}:{}),celic:2*unique.length+1,dokazi:[]};
  }catch{return unknown();}
 }
 
@@ -121,3 +130,7 @@ export function izlocitvePolinoma(p){
  if(q.as===0&&q.bs===0&&q.cs===0)throw Error("prazna domena");
  return q.roots.map(encode);
 }
+
+// sqrt(a*x²+b*x+c) relacija (desna.b*x+desna.c), na celotni R.
+// Ne predpostavi nenegativnosti desne strani pri kvadriranju.
+export function preveriKorenskeIntervale(json){return preveriIntervale(json,false,true);}
