@@ -40,4 +40,40 @@ for(const [id,args] of [
  ['STA-009',['1','2','unknown']],['STA-011',['1','0']],['STA-005',[['1']]],
  ['PRO-010',[]],['STA-008',['2']],['STA-010',[]]])expect(id,args,'0','brez_sodbe');
 for(const c of ['01','1/0','1.0','1e0','-0',' 1',1,'1\n','1'.repeat(129)])expect('PRO-002',[1,1],c,'brez_sodbe');
+// Independent count oracle, including all-distinct ties and rational aliases.
+for(let len=1;len<=5;len++)for(let code=0;code<3**len;code++){
+  let t=code;const x=[];for(let i=0;i<len;i++){x.push(String(t%3-1));t=Math.floor(t/3);}
+  const counts=[-1,0,1].map(v=>x.filter(s=>s===String(v)).length);
+  const modes=[-1,0,1].filter((v,i)=>counts[i]===Math.max(...counts)).map(String);
+  expect('STA-005',[x,'all_maxima'],[...modes].reverse(),'drzi');
+  expect('STA-005',[x,'all_maxima'],modes.slice(1),'ne_drzi');
+}
+expect('STA-005',[['1/2','2/4','1'],'all_maxima'],['3/6'],'drzi');
+expect('STA-005',[['1','2'],'all_maxima'],['1','1'],'brez_sodbe');
+expect('STA-005',[['1','2'],'no_mode_if_distinct'],[],'brez_sodbe');
+expect('STA-005',[['1','2'],'all_maxima'],[,'2'],'brez_sodbe');
+for(let x=0;x<=16;x++)for(let y=1;y<=8;y++){
+  expect('STA-008',[x+'/'+y,'variance'],'sqrt('+x+'/'+y+')','drzi');
+  expect('STA-008',[x+'/'+y,'variance'],'sqrt('+(x+y)+'/'+y+')','ne_drzi');
+  expect('STA-008',[x+'/'+y,'variance'],'-sqrt('+x+'/'+y+')',x===0?'drzi':'ne_drzi');
+}
+expect('STA-008',['12','variance'],'2*sqrt(3)','drzi');
+expect('STA-008',['1/4','variance'],'1/2','drzi');
+expect('STA-008',['1/4','variance'],'-1/2','ne_drzi');
+expect('STA-008',['0','variance'],'-2*sqrt(0)','drzi');
+expect('STA-008',['-1','variance'],'1','brez_sodbe');
+expect('STA-008',['1','variance'],'sqrt(-1)','brez_sodbe');
+expect('STA-008',['2','variance'],'1.414','brez_sodbe');
+expect('STA-008',['2','sample_variance'],'sqrt(2)','brez_sodbe');
+// Two-point population SD = half the distance. Transform the original data directly.
+for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)for(let a=-2;a<=2;a++)for(let b=-1;b<=1;b++){
+  const args=[[String(x),String(y)],String(a),String(b)];
+  const u=a*x+b,v=a*y+b;
+  pair('STA-010',[...args,'mean'],u+v,2);
+  pair('STA-010',[...args,'population_sd'],Math.abs(u-v),2);
+}
+expect('STA-010',[['-1','0','1'],'3','100','population_sd'],'sqrt(6)','drzi');
+expect('STA-010',[['-1','0','1'],'-3','100','population_sd'],'-sqrt(6)','ne_drzi');
+expect('STA-010',[['1/2','3/2'],'-2','1/3','mean'],'-5/3','drzi');
+expect('STA-010',[['1'],'1','0','sample_sd'],'0','brez_sodbe');
 console.log(JSON.stringify({n,counts}));

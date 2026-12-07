@@ -1,5 +1,6 @@
 // Isolated exact arithmetic prototype. Not a formal proof or production verifier.
-// All inputs are structured canonical integer/fraction strings; no inferred assumptions.
+// All inputs are structured integer/fraction strings; no inferred assumptions.
+// STA-005 requires an explicit all-maxima convention. STA-008/010 use population SD.
 const LIMIT=64;
 const gcd=(a,b)=>{a=a<0n?-a:a; while(b){[a,b]=[b,a%b]}return a;};
 function q(n,d=1n){if(d<=0n)throw Error('denominator');const g=gcd(n,d);return [n/g,d/g];}
@@ -11,6 +12,8 @@ const div=(a,b)=>{if(b[0]===0n)throw Error('zero');return q(a[0]*b[1]*(b[0]<0n?-
 const cmp=(a,b)=>{const x=a[0]*b[1]-b[0]*a[1];return x<0n?-1:x>0n?1:0;};
 const Z=q(0n), O=q(1n), I=n=>q(BigInt(n));
 const sum=a=>a.reduce(add,Z), avg=a=>div(sum(a),I(a.length));
+const variance=x=>{const m=avg(x);return avg(x.map(v=>pow(sub(v,m),2)));};
+const fmt=v=>v[1]===1n?String(v[0]):v.join('/');
 const pow=(a,n)=>q(a[0]**BigInt(n),a[1]**BigInt(n));
 const choose=(n,k)=>{let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return q(r);};
 function list(a){if(!Array.isArray(a)||a.length===0||a.length>LIMIT)throw Error('list');return Array.from(a,parse);}
@@ -36,18 +39,52 @@ function value(id,a){
     case 'STA-003':{ar(a,2);const x=list(a[0]),w=list(a[1]);if(x.length!==w.length||w.some(v=>cmp(v,Z)<0)||cmp(sum(w),Z)<=0)throw Error('weights');return div(sum(x.map((v,i)=>mul(v,w[i]))),sum(w));}
     case 'STA-004':{ar(a,1);const x=list(a[0]).sort(cmp),m=Math.floor(x.length/2);return x.length%2?x[m]:avg([x[m-1],x[m]]);}
     case 'STA-006':{ar(a,1);const x=list(a[0]).sort(cmp);return sub(x.at(-1),x[0]);}
-    case 'STA-007':{ar(a,1);const x=list(a[0]),m=avg(x);return avg(x.map(v=>pow(sub(v,m),2)));}
+    case 'STA-007':ar(a,1);return variance(list(a[0]));
     // Quartiles must already be supplied under a declared convention. No quartile inference.
     case 'STA-009':{ar(a,3);if(a[2]!=='supplied_quartiles')throw Error('convention');const x=parse(a[0]),y=parse(a[1]);if(cmp(x,y)>0)throw Error('quartiles');return sub(y,x);}
     case 'STA-011':{ar(a,2);const f=parse(a[0]),w=parse(a[1]);if(cmp(f,Z)<0||cmp(w,Z)<=0)throw Error('histogram');return div(f,w);}
     default:throw Error('unsupported');
   }
 }
+// A supported root claim is an exact rational or c*sqrt(r), with r>=0.
+// Sign is checked independently of squaring; no floating point or expression evaluation.
+function rootClaim(s,v){
+  if(typeof s!=='string'||s.length>270||cmp(v,Z)<0)throw Error('root');
+  const m=/^(-?)(?:(\d+(?:\/[1-9]\d*)?)\*)?sqrt\(([^()]*)\)$/.exec(s);
+  let c,r;
+  if(m){c=parse((m[1]||'')+(m[2]||'1'));r=parse(m[3]);if(cmp(r,Z)<0)throw Error('radicand');}
+  else {c=parse(s);r=O;}
+  return (cmp(c,Z)>=0||cmp(r,Z)===0)&&cmp(mul(pow(c,2),r),v)===0;
+}
+function rootResult(candidate,v){
+  return {sodba:rootClaim(candidate,v)?'drzi':'ne_drzi',vrednost:'sqrt('+fmt(v)+')'};
+}
+function modeResult(a,candidate){
+  ar(a,2);
+  if(a[1]!=='all_maxima')throw Error('mode convention');
+  const x=list(a[0]),freq=new Map();
+  for(const v of x){const k=fmt(v);freq.set(k,(freq.get(k)||0)+1);}
+  const max=Math.max(...freq.values());
+  const modes=[...freq].filter(([,n])=>n===max).map(([v])=>parse(v)).sort(cmp).map(fmt);
+  if(!Array.isArray(candidate)||candidate.length>LIMIT)throw Error('candidate list');
+  const c=Array.from(candidate,parse).sort(cmp).map(fmt);
+  if(new Set(c).size!==c.length)throw Error('duplicate candidate');
+  return {sodba:c.length===modes.length&&c.every((v,i)=>v===modes[i])?'drzi':'ne_drzi',vrednost:modes};
+}
 export function preveriVerjetnostStatistiko(id,args,candidate){
   try{
     if(!Array.isArray(args)||args.length>4)throw Error('args');
     for(let i=0;i<args.length;i++)if(!Object.hasOwn(args,i))throw Error('sparse');
+    if(id==='STA-005')return modeResult(args,candidate);
+    if(id==='STA-008'){ar(args,2);if(args[1]!=='variance')throw Error('SD convention');return rootResult(candidate,parse(args[0]));}
+    if(id==='STA-010'){
+      ar(args,4);const x=list(args[0]),a=parse(args[1]),b=parse(args[2]);
+      if(args[3]==='population_sd')return rootResult(candidate,mul(pow(a,2),variance(x)));
+      if(args[3]!=='mean')throw Error('transform convention');
+      const v=add(mul(a,avg(x)),b);
+      return {sodba:cmp(parse(candidate),v)===0?'drzi':'ne_drzi',vrednost:fmt(v)};
+    }
     const c=parse(candidate),v=value(id,args);
-    return {sodba:cmp(c,v)===0?'drzi':'ne_drzi',vrednost:v[1]===1n?String(v[0]):v.join('/')};
+    return {sodba:cmp(c,v)===0?'drzi':'ne_drzi',vrednost:fmt(v)};
   }catch{return {sodba:'brez_sodbe'};}
 }
