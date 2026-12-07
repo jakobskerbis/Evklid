@@ -1,0 +1,28 @@
+name: Lean shadow offline integration
+on:
+  push:
+    branches: [chatgpt/lean-jedro-integracija]
+    paths:
+      - 'scripts/lean-shadow-*.mjs'
+      - 'scripts/fixtures/lean-shadow-smoke.json'
+      - '.github/workflows/lean-shadow-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: 0e367c0559a7e093975c7d3f1fddeb8a8877e533
+          path: core-checkout
+          persist-credentials: false
+      - run: node --test scripts/lean-shadow-metrics.test.mjs
+      - run: node scripts/lean-shadow-bounded.mjs core-checkout 0e367c0559a7e093975c7d3f1fddeb8a8877e533 scripts/fixtures/lean-shadow-smoke.json
