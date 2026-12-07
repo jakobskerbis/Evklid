@@ -302,7 +302,7 @@ function astNapake(p){
  }else napake.push("neznana razlicica AST "+p.id);
  return napake;
 }
-function racunAST(p,values,veja=null){
+function racionalniOrodja(values){
  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b!==0n){const t=a%b;a=b;b=t;}return a;}
  function rat(n,d){if(d===0n)throw Error("domena");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];}
  function read(x){if(typeof x!=="string"||x.length>80||! /^-?\d+(?:\/[1-9]\d*)?$/.test(x))throw Error("neznano");const [n,d="1"]=x.split("/");return rat(BigInt(n),BigInt(d));}
@@ -329,6 +329,10 @@ function racunAST(p,values,veja=null){
    case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;case "lt":return n*e<m*d;case "le":return n*e<=m*d;case "gt":return n*e>m*d;case "ge":return n*e>=m*d;default:throw Error("neznano");
   }
  }
+ return {read,ev};
+}
+function racunAST(p,values,veja=null){
+ const {read,ev}=racionalniOrodja(values);
  try{
   if(astNapake(p).length)return "brez_sodbe";
   const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";
@@ -511,7 +515,7 @@ function samopreizkus(d,src){
  ];
  return cases.map(([name,mutate])=>{const copy=JSON.parse(JSON.stringify(d));mutate(copy);return {name,uspeh:preglej(copy,src).errors.length>0};});
 }
-export { racunAST, preglej, preveriMost, preveriPrice, pogodbeneNapake };
+export { racunAST, racionalniOrodja, preglej, preveriMost, preveriPrice, pogodbeneNapake };
 
 // Import iz izoliranega adapterja ne zažene CLI ali bere datotek.
 if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
