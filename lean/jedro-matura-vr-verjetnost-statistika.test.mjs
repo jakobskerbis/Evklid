@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {preveriVerjetnostStatistiko as check} from './jedro-matura-vr-verjetnost-statistika.mjs';
+let n=0;const counts={drzi:0,ne_drzi:0,brez_sodbe:0};
+function expect(id,args,c,w){assert.equal(check(id,args,c).sodba,w,JSON.stringify([id,args,c]));n++;counts[w]++;}
+function pair(id,args,x,y=1){expect(id,args,y===1?String(x):x+'/'+y,'drzi');expect(id,args,y===1?String(x+1):(x+y)+'/'+y,'ne_drzi');}
+// Exhaustive finite equally likely event sets: independent bit membership counts.
+function card(x){return x.toString(2).replaceAll('0','').length;}
+for(let N=1;N<=5;N++)for(let A=0;A<2**N;A++){
+  const a=card(A);pair('PRO-002',[N,a],a,N);pair('PRO-003',[a+'/'+N],N-a,N);
+  for(let B=0;B<2**N;B++){
+    const b=card(B),z=card(A&B);const args=[N,a,b,z];
+    pair('PRO-004',args,card(A|B),N);
+    if(b){pair('PRO-005',args,z,b);pair('PRO-006',args,z,N);}
+    else {expect('PRO-005',args,'0','brez_sodbe');expect('PRO-006',args,'0','brez_sodbe');}
+  }
+}
+// Exhaustive weighted Bernoulli words with integer weights, independent of binomial formula.
+for(let N=0;N<=7;N++)for(let p=0;p<=3;p++){
+  const weights=Array(N+1).fill(0);
+  for(let m=0;m<2**N;m++){let k=card(m);weights[k]+=p**k*(3-p)**(N-k);}
+  for(let k=0;k<=N;k++)pair('PRO-008',[N,k,p+'/3'],weights[k],3**N);
+  pair('PRO-009',[N,p+'/3'],weights.slice(1).reduce((a,b)=>a+b,0),3**N);
+}
+for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){
+  const x=[String(a),String(b)];
+  pair('STA-002',[x],a+b,2);pair('STA-004',[x],a+b,2);
+  pair('STA-006',[x],Math.abs(a-b));pair('STA-007',[x],(a-b)**2,4);
+  pair('STA-003',[x,['1','2']],a+2*b,3);
+  for(let c=-2;c<=2;c++)pair('STA-004',[[String(c),...x]],[a,b,c].sort((a,b)=>a-b)[1]);
+}
+for(let a=0;a<=5;a++)for(let b=0;b<=5;b++)if(a+b)pair('STA-001',[[String(a),String(b)],0],a,a+b);
+pair('STA-002',[['1/2','1/3']],5,12);pair('STA-007',[['1/2','3/2']],1,4);
+pair('STA-009',['-1/2','3/2','supplied_quartiles'],2);pair('STA-011',['3/2','1/4'],6);
+for(const [id,args] of [
+ ['PRO-002',[0,0]],['PRO-002',[3,4]],['PRO-003',['2']],['PRO-004',[3,2,2,0]],
+ ['PRO-005',[3,0,0,0]],['PRO-008',[2,3,'1/2']],['PRO-009',[2,'-1/2']],
+ ['STA-001',[['0','0'],0]],['STA-002',[[]]],['STA-002',[[,]]],
+ ['STA-003',[['1'],['0']]],['STA-003',[['1'],['-1']]],['STA-004',[[]]],
+ ['STA-006',[[]]],['STA-007',[[]]],['STA-009',['2','1','supplied_quartiles']],
+ ['STA-009',['1','2','unknown']],['STA-011',['1','0']],['STA-005',[['1']]],
+ ['PRO-010',[]],['STA-008',['2']],['STA-010',[]]])expect(id,args,'0','brez_sodbe');
+for(const c of ['01','1/0','1.0','1e0','-0',' 1',1,'1\n','1'.repeat(129)])expect('PRO-002',[1,1],c,'brez_sodbe');
+console.log(JSON.stringify({n,counts}));
