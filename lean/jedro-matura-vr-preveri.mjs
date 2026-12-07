@@ -1,9 +1,43 @@
 // Namenski offline pregled osnutka; ne produkcijski preverjevalnik in ne Lean elaborator.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+function astV3Napake(p){
+ const ast=p.predlog_runtime?.matematicni_ast,errors=[],env={...p.predlog_runtime.domene};
+ const expected={"POW-005":["negativna","nicelna"],"POW-006":["kvadrat_korena"],"POW-007":["koren_kvadrata"],"POW-008":["produkt"],"POW-009":["kolicnik"],"POW-013":["iracionalna"],"FUN-017":["realni","dvojna","brez_realnih"],"FUN-024":["definicija"],"FUN-025":["produkt"],"FUN-026":["kolicnik"],"FUN-027":["potenca"],"FUN-037":["krajsanje"],"FUN-056":["periodicni","brez_resitev"],"FUN-057":["periodicni","brez_resitev"],"FUN-058":["periodicni"],"DER-006":["kolicnik"],"INT-004":["lokalna_primitiva"]}[p.id];
+ function type(t,scope,depth=0){
+  if(!t||typeof t!=="object"||depth>32)return "bad";
+  if(t.op==="var")return Object.hasOwn(scope,t.ime)?(scope[t.ime]==="R_to_R"?"fn":["R","N","Z"].includes(scope[t.ime])?"num":"bad"):"bad";
+  if(t.op==="rat")return typeof t.vrednost==="string"&&t.vrednost.length<=80&&/^-?\d+(?:\/[1-9]\d*)?$/.test(t.vrednost)?"num":"bad";
+  if(t.op==="pi")return "num";
+  if(!Array.isArray(t.args))return "bad";
+  if(t.op==="exists"||t.op==="lambda"){
+   const b=t.vezava;
+   if(!b||!["R","Z"].includes(b.domena)||! /^[a-z][a-z0-9_]*$/.test(b.ime)||t.args.length!==1)return "bad";
+   const local={...scope,[b.ime]:b.domena};
+   const ty=type(t.args[0],local,depth+1);
+   return t.op==="exists"&&ty==="bool"?"bool":t.op==="lambda"&&b.domena==="R"&&ty==="num"?"fn":"bad";
+  }
+  const tys=t.args.map(a=>type(a,scope,depth+1)).join(",");
+  if(["add","sub","mul","div","pow","log"].includes(t.op)&&tys==="num,num")return "num";
+  if(["neg","abs","sqrt","ln","sin","cos","tan","asin","acos","atan"].includes(t.op)&&tys==="num")return "num";
+  if(["eq","ne","lt","le","gt","ge"].includes(t.op)&&tys==="num,num")return "bool";
+  if(["and","or","iff","implies"].includes(t.op)&&tys==="bool,bool")return "bool";
+  if(t.op==="apply"&&tys==="fn,num")return "num";
+  if(t.op==="has_deriv_at"&&tys==="fn,num,num")return "bool";
+  return "bad";
+ }
+ if(!expected||ast.razlicica!==3||ast.odobreno!==false||ast.lean_izrek!==p.lean_izrek||!Array.isArray(ast.veje)){return ["neveljaven AST v3 "+p.id];}
+ if(JSON.stringify(ast.veje.map(v=>v.id).sort())!==JSON.stringify(expected.slice().sort()))errors.push("manjkajoca ali podvojena veja "+p.id);
+ const symbolic=["FUN-037","FUN-056","FUN-057","FUN-058","DER-006","INT-004"].includes(p.id);
+ for(const b of ast.veje){
+  if(b.motor!==(symbolic?"simbolni":"racionalni_delni")||!Array.isArray(b.pogoji)||b.pogoji.some(t=>type(t,env)!=="bool")||type(b.trditev,env)!=="bool")errors.push("neveljavna veja "+p.id+"/"+b.id);
+ }
+ return errors;
+}
 function astNapake(p){
  const ast=p.predlog_runtime?.matematicni_ast;
  if(ast===null||ast===undefined)return [];
+ if(ast.razlicica===3)return astV3Napake(p);
  const napake=[],vars=p.predlog_runtime.domene,arith=["add","sub","mul","div"];
  function tip(t,depth=0){
   if(!t||typeof t!=="object"||depth>32)return "bad";
@@ -31,20 +65,73 @@ function astNapake(p){
  return napake;
 }
 function racunAST(p,values,veja=null){
- // Closed arithmetic only, exact rationals with BigInt. No parser or evaluation of user strings.
  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b!==0n){const t=a%b;a=b;b=t;}return a;}
  function rat(n,d){if(d===0n)throw Error("domena");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];}
  function read(x){if(typeof x!=="string"||x.length>80||! /^-?\d+(?:\/[1-9]\d*)?$/.test(x))throw Error("neznano");const [n,d="1"]=x.split("/");return rat(BigInt(n),BigInt(d));}
- function ev(t){if(t.op==="var"){if(!Object.hasOwn(values,t.ime))throw Error("neznano");return read(values[t.ime]);}if(t.op==="rat")return read(t.vrednost);
-  const a=ev(t.args[0]),b=ev(t.args[1]);
+ function power(a,b){const [n,d]=a,[m,e]=b;if(e!==1n||m>64n||m< -64n)throw Error("neznano");if(n===0n&&m<=0n)throw Error("domena");return m<0n?rat(d**(-m),n**(-m)):rat(n**m,d**m);}
+ function isqrt(n){if(n<0n)throw Error("domena");if(n<2n)return n;let a=n,b=(a+1n)/2n;while(b<a){a=b;b=(a+n/a)/2n;}if(a*a!==n)throw Error("neznano");return a;}
+ function ev(t){
+  if(t.op==="var"){if(!Object.hasOwn(values,t.ime))throw Error("neznano");return read(values[t.ime]);}
+  if(t.op==="rat")return read(t.vrednost);
+  if(!["add","sub","mul","div","pow","log","neg","abs","sqrt","eq","ne","lt","le","gt","ge","iff","implies","and","or"].includes(t.op))throw Error("neznano");
+  const a=ev(t.args[0]);
+  if(t.op==="neg")return [-a[0],a[1]];
+  if(t.op==="abs")return [a[0]<0n?-a[0]:a[0],a[1]];
+  if(t.op==="sqrt")return rat(isqrt(a[0]),isqrt(a[1]));
+  const b=ev(t.args[1]);
   if(t.op==="iff")return a===b;
   if(t.op==="implies")return !a||b;
   if(t.op==="or")return a||b;
   if(t.op==="and")return a&&b;
   const [n,d]=a,[m,e]=b;
-  switch(t.op){case "add":return rat(n*e+m*d,d*e);case "sub":return rat(n*e-m*d,d*e);case "mul":return rat(n*m,d*e);case "div":return rat(n*e,d*m);case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;case "lt":return n*e<m*d;case "le":return n*e<=m*d;case "gt":return n*e>m*d;case "ge":return n*e>=m*d;default:throw Error("neznano");}}
- try{if(astNapake(p).length)return "brez_sodbe";const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";if(!Object.keys(p.predlog_runtime.domene).every(k=>Object.hasOwn(values,k)))return "brez_sodbe";for(const v of Object.keys(p.predlog_runtime.domene))read(values[v]);const rule=ast.razlicica===1?ast:ast.veje.find(v=>v.id===veja);if(!rule)return "brez_sodbe";if(!rule.pogoji.every(t=>ev(t)===true))return ast.razlicica===1?"neveljavna_domena":"pogoj_ne_drzi";return ev(rule.trditev)===true?"drzi":"ne_drzi";}
- catch(e){return e.message==="domena"?"neveljavna_domena":"brez_sodbe";}
+  switch(t.op){
+   case "add":return rat(n*e+m*d,d*e);case "sub":return rat(n*e-m*d,d*e);case "mul":return rat(n*m,d*e);case "div":return rat(n*e,d*m);
+   case "pow":return power(a,b);
+   case "log":{if(n<=0n||n===d||m<=0n)throw Error("domena");for(let j=-12;j<=12;j++){const v=power(a,[BigInt(j),1n]);if(v[0]===m&&v[1]===e)return [BigInt(j),1n];}throw Error("neznano");}
+   case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;case "lt":return n*e<m*d;case "le":return n*e<=m*d;case "gt":return n*e>m*d;case "ge":return n*e>=m*d;default:throw Error("neznano");
+  }
+ }
+ try{
+  if(astNapake(p).length)return "brez_sodbe";
+  const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";
+  const rule=ast.razlicica===1?ast:ast.veje.find(v=>v.id===veja);if(!rule||rule.motor==="simbolni")return "brez_sodbe";
+  for(const [k,dom] of Object.entries(p.predlog_runtime.domene)){if(!Object.hasOwn(values,k)||dom==="R_to_R")return "brez_sodbe";const [n,d]=read(values[k]);if((dom==="N"||dom==="Z")&&d!==1n||dom==="N"&&n<0n)return "brez_sodbe";}
+  if(!rule.pogoji.every(t=>ev(t)===true))return ast.razlicica===1?"neveljavna_domena":"pogoj_ne_drzi";
+  return ev(rule.trditev)===true?"drzi":"ne_drzi";
+ }catch(e){return e.message==="domena"?"neveljavna_domena":"brez_sodbe";}
+}
+function testV3(d){
+ const cases=[
+ ["POW-005","negativna",{a:"-2",n:"3"},"drzi"],["POW-005","negativna",{a:"0",n:"2"},"pogoj_ne_drzi"],["POW-005","negativna",{a:"2",n:"-1"},"brez_sodbe"],["POW-005","nicelna",{a:"-2",n:"0"},"drzi"],["POW-005","nicelna",{a:"0",n:"0"},"pogoj_ne_drzi"],
+ ["POW-006","kvadrat_korena",{a:"9/4"},"drzi"],["POW-006","kvadrat_korena",{a:"-1"},"pogoj_ne_drzi"],["POW-006","kvadrat_korena",{a:"2"},"brez_sodbe"],["POW-006","kvadrat_korena",{a:"0"},"drzi"],
+ ["POW-007","koren_kvadrata",{x:"-3/2"},"drzi"],["POW-007","koren_kvadrata",{x:"0"},"drzi"],
+ ["POW-008","produkt",{a:"4",b:"9"},"drzi"],["POW-008","produkt",{a:"-1",b:"-1"},"pogoj_ne_drzi"],["POW-008","produkt",{a:"2",b:"8"},"brez_sodbe"],["POW-008","produkt",{a:"0",b:"4"},"drzi"],
+ ["POW-009","kolicnik",{a:"4",b:"9"},"drzi"],["POW-009","kolicnik",{a:"0",b:"0"},"pogoj_ne_drzi"],["POW-009","kolicnik",{a:"0",b:"9"},"drzi"],
+ ["POW-013","iracionalna",{u:"4",v:"-2"},"drzi"],["POW-013","iracionalna",{u:"4",v:"2"},"drzi"],["POW-013","iracionalna",{u:"-1",v:"0"},"pogoj_ne_drzi"],["POW-013","iracionalna",{u:"0",v:"0"},"drzi"],
+ ["FUN-017","realni",{a:"1",b:"0",c:"-1",x:"-1"},"drzi"],["FUN-017","realni",{a:"1",b:"0",c:"-1",x:"1"},"drzi"],["FUN-017","realni",{a:"1",b:"0",c:"-1",x:"2"},"drzi"],["FUN-017","realni",{a:"0",b:"2",c:"1",x:"1"},"pogoj_ne_drzi"],["FUN-017","realni",{a:"1",b:"0",c:"-2",x:"0"},"brez_sodbe"],["FUN-017","dvojna",{a:"1",b:"2",c:"1",x:"-1"},"drzi"],["FUN-017","brez_realnih",{a:"1",b:"0",c:"1",x:"0"},"drzi"],
+ ["FUN-024","definicija",{a:"2",x:"8",y:"3"},"drzi"],["FUN-024","definicija",{a:"1",x:"8",y:"3"},"pogoj_ne_drzi"],["FUN-024","definicija",{a:"2",x:"3",y:"1"},"brez_sodbe"],["FUN-024","definicija",{a:"1/2",x:"1",y:"0"},"drzi"],
+ ["FUN-025","produkt",{a:"2",x:"8",y:"2"},"drzi"],["FUN-025","produkt",{a:"2",x:"-8",y:"-2"},"pogoj_ne_drzi"],
+ ["FUN-026","kolicnik",{a:"2",x:"8",y:"2"},"drzi"],["FUN-026","kolicnik",{a:"2",x:"-8",y:"-2"},"pogoj_ne_drzi"],
+ ["FUN-027","potenca",{a:"2",x:"4",n:"-1"},"drzi"],["FUN-027","potenca",{a:"2",x:"-2",n:"2"},"pogoj_ne_drzi"],["FUN-027","potenca",{a:"2",x:"4",n:"1/2"},"brez_sodbe"],
+ ["FUN-037","krajsanje",{x:"0"},"brez_sodbe"],["FUN-056","periodicni",{a:"0",x:"0"},"brez_sodbe"],["FUN-057","brez_resitev",{a:"2",x:"0"},"brez_sodbe"],["FUN-058","periodicni",{a:"0",x:"0"},"brez_sodbe"],["DER-006","kolicnik",{x:"0"},"brez_sodbe"],["INT-004","lokalna_primitiva",{x:"0",C:"0"},"brez_sodbe"]
+ ];
+ const out={primeri:0,drzi:0,pogoj_ne_drzi:0,brez_sodbe:0,ne_drzi:0,napake:[],mutacije:0};
+ const get=id=>d.pravila.find(p=>p.id===id);
+ function check(id,branch,v,expected,custom=null){const got=racunAST(custom||get(id),v,branch);out.primeri++;if(Object.hasOwn(out,got))out[got]++;if(got!==expected)out.napake.push({id,branch,v,expected,got});}
+ for(const e of cases)check(...e);
+ for(const a of ["-4","-1","0","1","4","9/4"])for(const n of ["0","1","2","3"]){check("POW-005","negativna",{a,n},a==="0"?"pogoj_ne_drzi":"drzi");check("POW-005","nicelna",{a,n},a==="0"?"pogoj_ne_drzi":"drzi");}
+ for(const x of ["-5/2","-1/3","-1","0","1","2/3","3"])check("POW-007","koren_kvadrata",{x},"drzi");
+ for(const a of ["-1","0","1","4","9/4"])for(const b of ["-1","0","1","4","9/4"]){
+  check("POW-008","produkt",{a,b},a.startsWith("-")||b.startsWith("-")?"pogoj_ne_drzi":"drzi");
+  check("POW-009","kolicnik",{a,b},a.startsWith("-")||b.startsWith("-")||b==="0"?"pogoj_ne_drzi":"drzi");
+ }
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast?.razlicica===3)){
+  const q=JSON.parse(JSON.stringify(p));q.predlog_runtime.matematicni_ast.veje.pop();out.mutacije++;if(!astV3Napake(q).length)out.napake.push({id:p.id,mutation:"missing branch"});
+  const r=JSON.parse(JSON.stringify(p));r.predlog_runtime.matematicni_ast.veje[0].trditev={op:"var",ime:"unbound"};out.mutacije++;if(!astV3Napake(r).length)out.napake.push({id:p.id,mutation:"type"});
+ }
+ // A false but well-typed proposed identity is not a proof.
+ const q=JSON.parse(JSON.stringify(get("POW-007")));q.predlog_runtime.matematicni_ast.veje[0].trditev.args[1]={op:"var",ime:"x"};check("POW-007","koren_kvadrata",{x:"-3"},"ne_drzi",q);
+ return out;
 }
 function testAlgebra(d){
  const out={primeri:0,veljavni:0,pogoj_ne_drzi:0,napake:[],po_pravilih:{},dodatni:0};
@@ -178,5 +265,6 @@ const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:n
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
 const algebra=testAlgebra(data);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length)process.exitCode=1;
+const nadaljevanje=testV3(data);
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length)process.exitCode=1;

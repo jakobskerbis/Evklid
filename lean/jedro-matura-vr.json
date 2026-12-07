@@ -23,7 +23,9 @@
       "status": "osnutek_nepreveden",
       "ast_ulomki": 6,
       "ast_algebra": 7,
-      "ast_algebra_veje": 33
+      "ast_algebra_veje": 33,
+      "ast_nadaljevanje": 17,
+      "ast_skupaj": 30
     }
   },
   "pravila": [
@@ -6135,7 +6137,118 @@
           "desno": "1/a^n",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "negativna",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "pow",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "neg",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "n"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "vrednost": "1"
+                      },
+                      {
+                        "op": "pow",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "n"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            },
+            {
+              "id": "nicelna",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "pow",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "rat",
+                    "vrednost": "1"
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_005",
+          "odobreno": false
+        },
         "opomba": "0^0 v šolski semantiki ni samodejno potrjen.",
         "primeri": [
           {
@@ -6160,7 +6273,7 @@
         "prica_lean": [
           "example := pow_005 2 3 (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -6215,7 +6328,64 @@
           "desno": "a",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "kvadrat_korena",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "ime": "a"
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_006",
+          "odobreno": false
+        },
         "opomba": "Leanov totalizirani sqrt ne določa šolske domene.",
         "primeri": [
           {
@@ -6241,7 +6411,7 @@
           "example := pow_006 0 (by norm_num)",
           "example : ¬ (0 ≤ (-1:ℝ)) := by norm_num"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -6288,7 +6458,50 @@
           "desno": "abs(x)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "koren_kvadrata",
+              "pogoji": [],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "abs",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_007",
+          "odobreno": false
+        },
         "opomba": "Zamenjava abs(x) z x zahteva x≥0.",
         "primeri": [
           {
@@ -6313,7 +6526,7 @@
         "prica_lean": [
           "example : Real.sqrt ((-3:ℝ)^2) ≠ -3 := by rw [Real.sqrt_sq_eq_abs]; norm_num"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -6377,7 +6590,91 @@
           "desno": "sqrt(a)*sqrt(b)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "produkt",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "b"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_008",
+          "odobreno": false
+        },
         "opomba": "Pozitiven produkt negativnih radikandov ne zadošča.",
         "primeri": [
           {
@@ -6402,7 +6699,7 @@
         "prica_lean": [
           "example := pow_008 0 4 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -6466,7 +6763,91 @@
           "desno": "sqrt(a)/sqrt(b)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "kolicnik",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "b"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_009",
+          "odobreno": false
+        },
         "opomba": "Drugi radikand mora biti strogo pozitiven.",
         "primeri": [
           {
@@ -6491,7 +6872,7 @@
         "prica_lean": [
           "example := pow_009 4 9 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -6653,7 +7034,95 @@
           "desno": "u=v^2 and v>=0",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "iracionalna",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "u"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "u"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "v"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "u"
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "v"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "v"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "ge",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "v"
+                          },
+                          {
+                            "op": "rat",
+                            "vrednost": "0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.pow_013",
+          "odobreno": false
+        },
         "opomba": "Pogoj v≥0 v desni strani ni neobvezna predpostavka.",
         "primeri": [
           {
@@ -6679,7 +7148,7 @@
           "example := pow_013 4 (-2)",
           "example := pow_013 0 0"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Šolska enačba se uporablja samo za u≥0; negativni u se zavrne pred računanjem.",
         "odobreno": false
       }
     },
@@ -8920,7 +9389,614 @@
           "desno": "x=(-b+sqrt(D))/(2*a) or x=(-b-sqrt(D))/(2*a)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "realni",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            },
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "rat",
+                                  "vrednost": "4"
+                                },
+                                {
+                                  "op": "var",
+                                  "ime": "a"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "var",
+                              "ime": "c"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "add",
+                            "args": [
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "a"
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "x"
+                                      },
+                                      {
+                                        "op": "var",
+                                        "ime": "x"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "b"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "div",
+                            "args": [
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "neg",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "b"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "sqrt",
+                                    "args": [
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "op": "mul",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "ime": "b"
+                                              },
+                                              {
+                                                "op": "var",
+                                                "ime": "b"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "op": "mul",
+                                            "args": [
+                                              {
+                                                "op": "mul",
+                                                "args": [
+                                                  {
+                                                    "op": "rat",
+                                                    "vrednost": "4"
+                                                  },
+                                                  {
+                                                    "op": "var",
+                                                    "ime": "a"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "op": "var",
+                                                "ime": "c"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "rat",
+                                    "vrednost": "2"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "a"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "div",
+                            "args": [
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "neg",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "b"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "sqrt",
+                                    "args": [
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "op": "mul",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "ime": "b"
+                                              },
+                                              {
+                                                "op": "var",
+                                                "ime": "b"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "op": "mul",
+                                            "args": [
+                                              {
+                                                "op": "mul",
+                                                "args": [
+                                                  {
+                                                    "op": "rat",
+                                                    "vrednost": "4"
+                                                  },
+                                                  {
+                                                    "op": "var",
+                                                    "ime": "a"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "op": "var",
+                                                "ime": "c"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "rat",
+                                    "vrednost": "2"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "a"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            },
+            {
+              "id": "dvojna",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            },
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "rat",
+                                  "vrednost": "4"
+                                },
+                                {
+                                  "op": "var",
+                                  "ime": "a"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "var",
+                              "ime": "c"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "add",
+                            "args": [
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "a"
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "x"
+                                      },
+                                      {
+                                        "op": "var",
+                                        "ime": "x"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "b"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "neg",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "2"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            },
+            {
+              "id": "brez_realnih",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            },
+                            {
+                              "op": "var",
+                              "ime": "b"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "rat",
+                                  "vrednost": "4"
+                                },
+                                {
+                                  "op": "var",
+                                  "ime": "a"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "var",
+                              "ime": "c"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "ne",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "c"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "rat",
+                    "vrednost": "0"
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_017",
+          "odobreno": false
+        },
         "opomba": "D=b^2-4*a*c; loči D<0 in a=0; kompleksna veja ni začetna izvedba.",
         "primeri": [
           {
@@ -8947,7 +10023,7 @@
           "example := (fun_017 1 2 1 (-1) (by norm_num)).2.1 (by norm_num)",
           "example := (fun_017 1 0 1 0 (by norm_num)).2.2.1 (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Kompleksna veja ni implementirana; a=0 obravnava ALG-013.",
         "odobreno": false
       }
     },
@@ -9234,7 +10310,107 @@
           "desno": "a^y=x",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "definicija",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "y"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "pow",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "y"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_024",
+          "odobreno": false
+        },
         "opomba": "Osnova pozitivna, različna od ena; argument strogo pozitiven.",
         "primeri": [
           {
@@ -9259,7 +10435,7 @@
         "prica_lean": [
           "example := fun_024 (1/2) 1 0 (by norm_num) (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -9342,7 +10518,129 @@
           "desno": "log_a(x)+log_a(y)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "produkt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "y"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "log",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "y"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "y"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_025",
+          "odobreno": false
+        },
         "opomba": "Posamezna argumenta morata biti pozitivna.",
         "primeri": [
           {
@@ -9365,7 +10663,7 @@
           }
         ],
         "prica_lean": [],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -9447,7 +10745,129 @@
           "desno": "log_a(x)-log_a(y)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "kolicnik",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "y"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "log",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "y"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "y"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_026",
+          "odobreno": false
+        },
         "opomba": "Pozitiven količnik negativnih argumentov ne dovoljuje razcepa.",
         "primeri": [
           {
@@ -9472,7 +10892,7 @@
         "prica_lean": [
           "example := fun_026 2 8 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -9547,7 +10967,107 @@
           "desno": "n*log_a(x)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "potenca",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "log",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "pow",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "n"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "n"
+                      },
+                      {
+                        "op": "log",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "racionalni_delni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_027",
+          "odobreno": false
+        },
         "opomba": "Ne izgubi negativne veje pri log(x²).",
         "primeri": [
           {
@@ -9572,7 +11092,7 @@
         "prica_lean": [
           "example := fun_027 2 4 (-1) (by norm_num) (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -9957,7 +11477,166 @@
           "desno": "p(x)/q(x)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "krajsanje",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "apply",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "q"
+                        },
+                        {
+                          "op": "var",
+                          "ime": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "apply",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "g"
+                        },
+                        {
+                          "op": "var",
+                          "ime": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "p"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "g"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "q"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "g"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "apply",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "apply",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_037",
+          "odobreno": false
+        },
         "opomba": "Domeno preberi iz prvotnega izraza.",
         "primeri": [
           {
@@ -9982,7 +11661,7 @@
         "prica_lean": [
           "example := fun_037 (fun t => t) (fun _ => 1) (fun t => t) 2 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -10608,7 +12287,220 @@
           "desno": "x=asin(a)+2*pi*k or x=pi-asin(a)+2*pi*k",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "periodicni",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "-1"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "sin",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "exists",
+                    "vezava": {
+                      "ime": "k",
+                      "domena": "Z"
+                    },
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              },
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "asin",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "a"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "k"
+                                      },
+                                      {
+                                        "op": "mul",
+                                        "args": [
+                                          {
+                                            "op": "rat",
+                                            "vrednost": "2"
+                                          },
+                                          {
+                                            "op": "pi"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              },
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "pi"
+                                      },
+                                      {
+                                        "op": "asin",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "ime": "a"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "k"
+                                      },
+                                      {
+                                        "op": "mul",
+                                        "args": [
+                                          {
+                                            "op": "rat",
+                                            "vrednost": "2"
+                                          },
+                                          {
+                                            "op": "pi"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            },
+            {
+              "id": "brez_resitev",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "abs",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "ne",
+                "args": [
+                  {
+                    "op": "sin",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "ime": "a"
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_056",
+          "odobreno": false
+        },
         "opomba": "Radiani, celoštevilski k, omejeni interval; |a|>1 ločeno.",
         "primeri": [
           {
@@ -10633,7 +12525,7 @@
         "prica_lean": [
           "example := (fun_056 0 0).1 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
         "odobreno": false
       }
     },
@@ -10698,7 +12590,217 @@
           "desno": "x=acos(a)+2*pi*k or x=-acos(a)+2*pi*k",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "periodicni",
+              "pogoji": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "-1"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "cos",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "exists",
+                    "vezava": {
+                      "ime": "k",
+                      "domena": "Z"
+                    },
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              },
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "acos",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "a"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "k"
+                                      },
+                                      {
+                                        "op": "mul",
+                                        "args": [
+                                          {
+                                            "op": "rat",
+                                            "vrednost": "2"
+                                          },
+                                          {
+                                            "op": "pi"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              },
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "neg",
+                                    "args": [
+                                      {
+                                        "op": "acos",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "ime": "a"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "ime": "k"
+                                      },
+                                      {
+                                        "op": "mul",
+                                        "args": [
+                                          {
+                                            "op": "rat",
+                                            "vrednost": "2"
+                                          },
+                                          {
+                                            "op": "pi"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            },
+            {
+              "id": "brez_resitev",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "abs",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "1"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "ne",
+                "args": [
+                  {
+                    "op": "cos",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "ime": "a"
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_057",
+          "odobreno": false
+        },
         "opomba": "Radiani, celoštevilski k, omejeni interval; |a|>1 ločeno.",
         "primeri": [
           {
@@ -10723,7 +12825,7 @@
         "prica_lean": [
           "example := (fun_057 0 0).1 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
         "odobreno": false
       }
     },
@@ -10781,7 +12883,104 @@
           "desno": "x=atan(a)+pi*k",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "periodicni",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "cos",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "tan",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "exists",
+                    "vezava": {
+                      "ime": "k",
+                      "domena": "Z"
+                    },
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "x"
+                          },
+                          {
+                            "op": "add",
+                            "args": [
+                              {
+                                "op": "atan",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "a"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "k"
+                                  },
+                                  {
+                                    "op": "pi"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.fun_058",
+          "odobreno": false
+        },
         "opomba": "Poli izključeni, ne le glavna rešitev.",
         "primeri": [
           {
@@ -10807,7 +13006,7 @@
           "example := fun_058 0 0",
           "example : Real.cos (Real.pi/2)=0 := Real.cos_pi_div_two"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
         "odobreno": false
       }
     },
@@ -12107,9 +14306,211 @@
           "relacija": "eq",
           "levo": "deriv(f/g,x)",
           "desno": "(u*g(x)-f(x)*v)/g(x)^2",
-          "smer": "obe"
+          "smer": "naprej"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "kolicnik",
+              "pogoji": [
+                {
+                  "op": "has_deriv_at",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "f"
+                    },
+                    {
+                      "op": "var",
+                      "ime": "u"
+                    },
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "has_deriv_at",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "g"
+                    },
+                    {
+                      "op": "var",
+                      "ime": "v"
+                    },
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "apply",
+                      "args": [
+                        {
+                          "op": "var",
+                          "ime": "g"
+                        },
+                        {
+                          "op": "var",
+                          "ime": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "has_deriv_at",
+                "args": [
+                  {
+                    "op": "lambda",
+                    "vezava": {
+                      "ime": "t",
+                      "domena": "R"
+                    },
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "f"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "t"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "g"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "t"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "u"
+                              },
+                              {
+                                "op": "apply",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "g"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "apply",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "f"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "ime": "x"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "var",
+                                "ime": "v"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "g"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "apply",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "g"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "ime": "x"
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.der_006",
+          "odobreno": false
+        },
         "opomba": "Odvedljivost obeh funkcij in neničelni imenovalec.",
         "primeri": [
           {
@@ -12132,7 +14533,7 @@
           }
         ],
         "prica_lean": [],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
@@ -12878,9 +15279,88 @@
           "relacija": "eq",
           "levo": "deriv(ln(abs(x))+C,x)",
           "desno": "1/x",
-          "smer": "obe"
+          "smer": "naprej"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 3,
+          "veje": [
+            {
+              "id": "lokalna_primitiva",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "x"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "has_deriv_at",
+                "args": [
+                  {
+                    "op": "lambda",
+                    "vezava": {
+                      "ime": "t",
+                      "domena": "R"
+                    },
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "ln",
+                            "args": [
+                              {
+                                "op": "abs",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "ime": "t"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "C"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "rat",
+                        "vrednost": "1"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "ime": "x"
+                  }
+                ]
+              },
+              "motor": "simbolni"
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.int_004",
+          "odobreno": false
+        },
         "opomba": "Lokalni odvod primitive; konstante na ločenih komponentah in integrabilnost posebej.",
         "primeri": [
           {
@@ -12906,7 +15386,7 @@
           "example := int_004 0 (-1) (by norm_num)",
           "example := int_004 3 1 (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
         "odobreno": false
       }
     },
