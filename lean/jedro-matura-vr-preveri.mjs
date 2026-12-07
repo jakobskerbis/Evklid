@@ -442,6 +442,7 @@ function preglej(d,src,preveriKandidata=null){
   if(typeof p.id!=="string"||!/^[A-Z]+-\d{3}$/.test(p.id)||ids.has(p.id))fail("neveljaven/podvojen ID "+p.id);ids.add(p.id);
   if(p.predpregled?.pregledani_podpis!==p.formalni_tip)fail("zastarel predpregled "+p.id);
   const review=p.predpregled?.vsebinski_zapis;
+  if(!review)fail("manjka vsebinski zapis "+p.id);
   if(review){
    if(p.predpregled.status!=="avtorski_predpregled_podpisa"||!["ustreza","ustreza_z_opombo","delno"].includes(review.ocena)||!review.opomba||review.pregledana_trditev!==p.trditev||review.pregledani_pogoji!==p.pogoji||JSON.stringify(review.pregledani_dodatni_podpisi)!==JSON.stringify([...(p.dodatni_podpisi||[]),...(p.dopolnitve_osnutka||[])].map(e=>({lean_izrek:e.lean_izrek,formalni_tip:e.formalni_tip}))))fail("zastarel vsebinski zapis "+p.id);
   }
@@ -470,6 +471,16 @@ function preglej(d,src,preveriKandidata=null){
  for(const name of declarations)if(!registry.has(name))fail("neevidentirana deklaracija "+name);
  for(const name of registry.keys())if(!declarations.includes(name))fail("neobstoječa deklaracija "+name);
  if(d.meta.stevilo!==ids.size)fail("napačno število družin");
+ const overview=d.meta.predpregled.vsebinski_skupaj;
+ const totals={ustreza:0,ustreza_z_opombo:0,delno:0};
+ for(const p of d.pravila){
+  const k=p.predpregled?.vsebinski_zapis?.ocena;
+  if(Object.hasOwn(totals,k))totals[k]++;
+ }
+ if(!overview||overview.druzine!==ids.size||overview.neodvisni_pregled!=="ni_izveden"||
+  Object.keys(totals).some(k=>overview.ocena?.[k]!==totals[k])||
+  Object.values(totals).reduce((a,b)=>a+b,0)!==ids.size||
+  Object.keys(overview.ocena||{}).length!==3)fail("neskladni števci vsebinskega predpregleda");
  if(d.meta.predpregled.avtorski_predpregled_podpisa!==d.pravila.filter(p=>p.predpregled?.status==="avtorski_predpregled_podpisa").length)fail("napačno število predpregledov");
  if(d.meta.stats.razlicni_kandidati!==candidates.size)fail("napačno število kandidatov");
  if(d.meta.predpregled.predlogi_runtime!==d.pravila.filter(p=>p.predlog_runtime).length)fail("napačno število predlogov");
@@ -489,7 +500,13 @@ function samopreizkus(d,src){
  ["manjkajoča priča",x=>{x.pravila.find(p=>p.predlog_runtime).predlog_runtime.prica_lean.push("example := ne_obstaja");}],
  ["manjkajoči robni primer",x=>{x.pravila.find(p=>p.predlog_runtime).predlog_runtime.primeri.pop();}],
  ["zastarel predpregled",x=>{x.pravila[0].predpregled.pregledani_podpis="spremenjen";}],
- ["neznan pogoj",x=>{x.pravila.find(p=>p.predlog_runtime).predlog_runtime.glavna_veja.predpostavke.push({op:"unknown"});}]
+ ["neznan pogoj",x=>{x.pravila.find(p=>p.predlog_runtime).predlog_runtime.glavna_veja.predpostavke.push({op:"unknown"});}],
+ ["odstranjen vsebinski zapis",x=>{delete x.pravila[0].predpregled.vsebinski_zapis;}],
+ ["odstranjen povzetek predpregleda",x=>{delete x.meta.predpregled.vsebinski_skupaj;}],
+ ["napačen števec vsebine",x=>{x.meta.predpregled.vsebinski_skupaj.ocena.ustreza++;}],
+ ["neupravičeno neodvisen povzetek",x=>{x.meta.predpregled.vsebinski_skupaj.neodvisni_pregled="potrjeno";}],
+ ["zastareli dodatni podpisi",x=>{x.pravila.find(p=>p.predpregled.vsebinski_zapis.pregledani_dodatni_podpisi.length).predpregled.vsebinski_zapis.pregledani_dodatni_podpisi.pop();}],
+ ["zastarela šolska trditev",x=>{x.pravila[0].trditev+=" (spremenjeno)";}]
  ];
  return cases.map(([name,mutate])=>{const copy=JSON.parse(JSON.stringify(d));mutate(copy);return {name,uspeh:preglej(copy,src).errors.length>0};});
 }
