@@ -112,6 +112,28 @@ function pripraviPosebno(x,state){
   if(!zero(v[2]))throw Error("neafina desna");
   return preveriKorenskeIntervale(request(u,{desna:{b:str(v[1]),c:str(v[0])}}));
  }
+ // Natural logarithm: for real positive arguments, comparison of ln
+ // is identical to comparison of log_2. Only ln(u) vs ln(v) or 0
+ // is reduced; a nonzero constant would require transcendental values.
+ if(isop(l,"ln",1)||isop(r,"ln",1)){
+  if(!isop(l,"ln",1)){[l,r]=[r,l];relacija=flip[relacija];}
+  const u=totalniPolinom(l.args[0],variable,state);
+  let v;
+  if(isop(r,"ln",1))v=totalniPolinom(r.args[0],variable,state);
+  else {if(!zero(konstanta(r,variable,state)))throw Error("nepodprta konstanta ln");v=constant(I);}
+  return preveriLogaritemskeIntervale(request(u,{osnova:"2",desna:enc(v)}));
+ }
+ // exp is positive and strictly increasing on R. For exp(u) vs 1
+ // compare u vs 0; for nonpositive constants the sign is fixed. Other
+ // constants require an exact representation of ln(c), not guessing.
+ if(isop(l,"exp",1)||isop(r,"exp",1)){
+  if(!isop(l,"exp",1)){[l,r]=[r,l];relacija=flip[relacija];}
+  const u=totalniPolinom(l.args[0],variable,state);
+  let p;
+  if(isop(r,"exp",1))p=psub(u,totalniPolinom(r.args[0],variable,state));
+  else {const k=konstanta(r,variable,state);if(k[0]<=0n)p=constant(I);else if(same(k,I))p=u;else throw Error("nepodprta konstanta exp");}
+  return preveriRacionalneIntervale(request(p,{imenovalec:enc(one),izlocitve:[]}));
+ }
  // Ista osnova logaritmov ali logaritem proti racionalni konstanti, ki je
  // celo število v [-12,12]. Pretvorba k = log_a(a^k) je natančna.
  if(isop(l,"log",2)||isop(r,"log",2)){

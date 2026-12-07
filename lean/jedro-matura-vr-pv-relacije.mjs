@@ -24,7 +24,7 @@ export function relacija(s,x,analiza=false,logStyle=null){
   }else if(t==="log"&&logStyle==="machine"){
    if(ts[i++]!=="(")throw Error();const arg=expr(0,d+1);if(ts[i++]!==",")throw Error();const b=expr(0,d+1);if(ts[i++]!==")")throw Error();a=O("log",b,arg);
   }
-  else if(t==="("||t==="sqrt"||t==="abs"||analiza&&["sin","cos","exp","ln"].includes(t)){
+  else if(t==="("||["sqrt","abs","ln","exp"].includes(t)||analiza&&["sin","cos"].includes(t)){
    if(t!=="("&&ts[i++]!=="(")throw Error();
    a=expr(0,d+1);if(ts[i++]!==")")throw Error();
    if(t!=="(")a=O(t,a);

@@ -132,6 +132,30 @@ function testAnalizaPV(registry,source){
   test("polinomi-visje-nepodprto",absRel(eq,sol,false,eq==="x^3=2"?"sqrt(2)":"none"),"brez_sodbe");
  }
  test("polinomi-visje-nepodprto",{...absRel("x^3=8","{2}",false,"2"),zapis:"resi: x^3=9 | x | 2"},"brez_sodbe");
+ // Natural log and exp: exact reductions preserving original real domain.
+ for(const [eq,sol,mach,e] of [
+ ["exp(x)=1","{0}","0","drzi"],["exp(x)=1","{1}","1","ne_drzi"],
+ ["ln(x)=0","{1}","1","drzi"],["ln(x)=0","{0}","0","ne_drzi"],
+ ["ln(x)=ln(2)","{2}","2","drzi"],["ln(x)=ln(2)","{-2,2}","-2,2","ne_drzi"],
+ ["ln(x-2)=0","{3}","3","drzi"],["ln(x-2)=0","{1,3}","1,3","ne_drzi"],
+ ["ln(x^2)=0","{-1,1}","-1,1","drzi"],["ln(x^2)=0","{1}","1","ne_drzi"],
+ ["exp(x)=0","{}","none","drzi"],["exp(x)=-1","{}","none","drzi"],
+ ["0=ln(2*x)","{1/2}","1/2","drzi"],
+ ["exp(x^2)=exp(4)","{-2,2}","-2,2","drzi"],
+ ["ln(x-1)=ln(x-2)","{}","none","drzi"]
+ ])test("ln-exp-enacbe",absRel(eq,sol,false,mach),e);
+ for(const [eq,sol,mach,e] of [
+ ["ln(x)<0","(0,1)","(0,1)","drzi"],["ln(x)<0","(-oo,1)","(-oo,1)","ne_drzi"],
+ ["exp(x)<=1","(-oo,0]","(-oo,0]","drzi"],["exp(x)<=1","(-oo,0)","(-oo,0)","ne_drzi"],
+ ["ln(x)>=ln(2)","[2,oo)","[2,oo)","drzi"],["ln(x)>=ln(2)","(2,oo)","(2,oo)","ne_drzi"],
+ ["ln(x^2)>=0","(-oo,-1] U [1,oo)","(-oo,-1] U [1,oo)","drzi"],
+ ["ln(x^2)<0","(-1,0) U (0,1)","(-1,0) U (0,1)","drzi"],
+ ["ln(x)>=ln(x)","(0,oo)","(0,oo)","drzi"],
+ ["exp(x)>0","R","all","drzi"],["0>exp(x)","{}","none","drzi"],
+ ["1>=exp(-x)","[0,oo)","[0,oo)","drzi"]
+ ])test("ln-exp-neenacbe",absRel(eq,sol,true,mach),e);
+ for(const eq of ["exp(x)=2","ln(x)=1","ln(x/x)=0","exp(1/x)=0","exp(0*(1/x))=-1","ln(exp(x))=x","exp(ln(x))=x"])test("ln-exp-nepodprto",absRel(eq,"{}",false,"none"),"brez_sodbe");
+ test("ln-exp-nepodprto",{...absRel("ln(x)=0","{1}",false,"1"),zapis:"resi: ln(x)=1 | x | 1"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
