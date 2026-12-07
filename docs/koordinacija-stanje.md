@@ -93,6 +93,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 - Lastništvo: kalkulator ostane pri seji »Kalkulator (profil B)«; skener se ob vrnitvi profila A vrne k niti A »Naredi skener zanesljiv«, B preda AUDIT-127–133.
 - #1288 (plošča) združen; obvestilo na #539 (issuecomment-7336716336), uvod #539 zamenjan s kazalcem na ploščo.
 - Združitve v vrsti: #1289–#1293 (B), #1283, #1282, #1284–#1287, #1280 (UI/UX, j že odločil na njeni kartici).
+- Lean odmrznjen (j, 7. 12. 2026: »lean odmrzni«; zamrznjen 1. 12.). Lean dela ChatGPT (#1386, #1388, veje `chatgpt/*`); osnutki ostanejo osnutki, združitev samo na kartici j, pregled po `docs/pregled.md`. Do 10. 12. ima prednost pot člana pilota (P0/P1).
 
 ### Čaka j
 
