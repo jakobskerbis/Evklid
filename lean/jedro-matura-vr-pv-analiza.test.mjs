@@ -51,6 +51,20 @@ function testAnalizaPV(registry,source){
  test("periodicne",trig("tan(x)=0","1/2*pi+1*k*pi"),"ne_drzi");
  test("periodicne",trig("cos(x)=2","none"),"drzi");
  test("periodicne",trig("cos(x)=2","0*pi+2*k*pi"),"ne_drzi");
+ // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
+ for(const ws of [""," ","  ","\t"," \t "]){
+  const suffix=";"+ws+"C in R";
+  const single=integral("x","x^2/2");
+  const full=integral("x","x^2/2+C");
+  test("JEDRO-REV-002",{...single,besedilo:single.besedilo+suffix},"brez_sodbe");
+  test("JEDRO-REV-002",{...full,besedilo:full.besedilo+suffix},"drzi");
+  const wrong=integral("x","x^2/2+x+C");
+  test("JEDRO-REV-002",{...wrong,besedilo:wrong.besedilo+suffix},"ne_drzi");
+  test("JEDRO-REV-002",{...full,besedilo:full.besedilo+suffix,zapis:single.zapis},"brez_sodbe");
+  const d=diff("x","1");test("JEDRO-REV-002",{...d,besedilo:d.besedilo+suffix},"brez_sodbe");
+  const i=definite("x","0","2","2");test("JEDRO-REV-002",{...i,besedilo:i.besedilo+suffix},"brez_sodbe");
+ }
+ test("JEDRO-REV-002",integral("x","x^2/2"),"drzi");
  const proof={motor:"algebra",holds:true,how:"exact",complete:"na"};
  test("status",{...diff("x","1"),dokazi:[proof]},"drzi","ujemanje");
  test("status",{...diff("x","2"),dokazi:[proof]},"ne_drzi","neskladje");

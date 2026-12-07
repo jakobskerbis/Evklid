@@ -31,8 +31,8 @@ function value(id,a){
     // Finite equally likely model only. The count of the event is supplied explicitly.
     case 'PRO-001':{
       ar(a,3);const n=nat(a[0]),x=nat(a[1]);if(!n||x>n)throw Error('events');
-      if(a[2]==='empty')return Z;
-      if(a[2]==='universe')return O;
+      if(a[2]==='empty'){if(x!==0)throw Error('event cardinality');return Z;}
+      if(a[2]==='universe'){if(x!==n)throw Error('event cardinality');return O;}
       if(a[2]==='event')return frac(x,n);
       throw Error('axiom query');
     }

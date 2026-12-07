@@ -10,11 +10,11 @@ function bounds(t){return typeof t.besedilo==="string"&&typeof t.zapis==="string
 export function zahtevaAnalize(t){
  try{
   if(!bounds(t)||!["odvod","integral"].includes(t.vrsta))return null;
-  const v=/^(diff|int)\((.+)\)[ \t]*=[ \t]*([^;]+);[ \t]*([a-z]) in R(?:;[ \t]*C in R)?$/.exec(t.besedilo);
+  const v=/^(diff|int)\((.+)\)[ \t]*=[ \t]*([^;]+);[ \t]*([a-z]) in R(;[ \t]*C in R)?$/.exec(t.besedilo);
   const m=/^(odvod|diff|derivative|integral|int):[ \t]*(.+)$/.exec(t.zapis);
   if(!v||!m)return null;
   const x=v[4],a=split(v[2]),b=m[2].split("|").map(s=>s.trim());
-  const family=t.besedilo.endsWith("; C in R"),der=t.vrsta==="odvod";
+  const family=v[5]!==undefined,der=t.vrsta==="odvod";
   if(der!==(v[1]==="diff")||der!==["odvod","diff","derivative"].includes(m[1])||a[1]!==x||b[1]!==x)return null;
   const definite=!der&&a.length===4;
   if(a.length!==(definite?4:2)||b.length!==(definite?5:3)||family&&(der||definite))return null;

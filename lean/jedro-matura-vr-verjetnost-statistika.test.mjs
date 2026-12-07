@@ -79,8 +79,10 @@ expect('STA-010',[['1'],'1','0','sample_sd'],'0','brez_sodbe');
 // Finite event axioms and independence using explicit enumeration of ordered pairs.
 for(let N=1;N<=5;N++)for(let A=0;A<2**N;A++){
   const a=card(A);
-  pair('PRO-001',[N,a,'empty'],0);
-  pair('PRO-001',[N,a,'universe'],1);
+  if(a===0)pair('PRO-001',[N,a,'empty'],0);
+  else for(const c of ['0','1'])expect('PRO-001',[N,a,'empty'],c,'brez_sodbe');
+  if(a===N)pair('PRO-001',[N,a,'universe'],1);
+  else for(const c of ['0','1'])expect('PRO-001',[N,a,'universe'],c,'brez_sodbe');
   pair('PRO-001',[N,a,'event'],a,N);
   for(let B=0;B<2**N;B++){
     const b=card(B),z=card(A&B);
@@ -105,6 +107,17 @@ for(const [id,args,c] of [
  ['PRO-010',['1','0','0','z_score'],'0'],['PRO-010',['1','0','-1','z_score'],'-1'],
  ['PRO-010',['1','0','1','cdf'],'1'],['PRO-010',['1','0','1','z_score'],'0.5']
 ])expect(id,args,c,'brez_sodbe');
+// JEDRO-REV-001: inconsistent cardinality is never a mathematical verdict.
+for(const N of [1,6,64]){
+  pair('PRO-001',[N,0,'empty'],0);
+  pair('PRO-001',[N,N,'universe'],1);
+  pair('PRO-001',[N,0,'event'],0);
+  pair('PRO-001',[N,N,'event'],1);
+  for(const a of [1,N])for(const c of ['0','1'])expect('PRO-001',[N,a,'empty'],c,'brez_sodbe');
+  for(const a of [0,N-1])for(const c of ['0','1'])expect('PRO-001',[N,a,'universe'],c,'brez_sodbe');
+}
+expect('PRO-001',[6,3,'empty'],'0','brez_sodbe');
+expect('PRO-001',[6,0,'universe'],'1','brez_sodbe');
 // Round-trip exact outputs, including results larger than the operand budget.
 function roundtrip(id,args,expected){
   const r=check(id,args,'0');

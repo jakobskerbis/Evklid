@@ -23,8 +23,11 @@ function exact(rule,args,expr){
   pair(rule,args,expr,right,wrong);
 }
 for(let n=1;n<=6;n++)for(let a=0;a<=n;a++){
-  for(const [kind,expr] of [['empty','0'],['universe','1'],['event',a+'/'+n]])
-    exact('PRO-001',[n,a,kind],expr);
+  if(a===0)exact('PRO-001',[n,a,'empty'],'0');
+  else for(const c of ['0','1'])assert.equal(check('PRO-001',[n,a,'empty'],c).sodba,'brez_sodbe');
+  if(a===n)exact('PRO-001',[n,a,'universe'],'1');
+  else for(const c of ['0','1'])assert.equal(check('PRO-001',[n,a,'universe'],c).sodba,'brez_sodbe');
+  exact('PRO-001',[n,a,'event'],a+'/'+n);
   exact('PRO-002',[n,a],a+'/'+n);
   exact('PRO-003',[a+'/'+n],'(('+n+'-'+a+')/'+n+')');
   for(let b=0;b<=n;b++)for(let z=Math.max(0,a+b-n);z<=Math.min(a,b);z++){
