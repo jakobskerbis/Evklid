@@ -1,7 +1,7 @@
 // Izvirni racionalni AST -> eksaktna relacija z ohranjenimi domenskimi luknjami.
 // Izoliran senčni adapter; NI produkcijski parser ali formalni certifikat.
 import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
-import { izlocitvePolinoma, preveriRacionalneIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
+import { izlocitvePolinoma, preveriRacionalneIntervale, preveriKorenskeIntervale, preveriEksponentneIntervale, preveriLogaritemskeIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
 const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
@@ -68,5 +68,93 @@ export function preveriIzvirneRacionalneIntervale(json){
   const normalized={...enc(n),imenovalec:enc(d),izlocitve:state.holes,relacija:t.op,obmocje:"R",intervali:x.intervali};
   const result=preveriRacionalneIntervale(JSON.stringify(normalized));
   return result.diagnostika==="brez_sodbe"?result:{...result,izpeljaneIzlocitve:state.holes};
+ }catch{return unknown();}
+}
+
+// Polinomski argument MORA imeti celotno realno domeno: brez lukenj in
+// brez spremenljivega imenovalca. Zgolj algebrajska okrajšava ni dovolj.
+function totalniPolinom(t,x,state){
+ const a=expr(t,x,state);
+ if(state.holes.length||!zero(a.d[1])||!zero(a.d[2])||zero(a.d[0]))throw Error("domena");
+ return a.n.map(r=>C("div",r,a.d[0]));
+}
+function konstanta(t,x,state){
+ const p=totalniPolinom(t,x,state);
+ if(!zero(p[1])||!zero(p[2]))throw Error("ni konstanta");
+ return p[0];
+}
+const flip={eq:"eq",ne:"ne",lt:"gt",le:"ge",gt:"lt",ge:"le"};
+const isop=(t,op,n)=>keys(t,"op","args")&&t.op===op&&Array.isArray(t.args)&&t.args.length===n;
+const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function pozitivnaOsnova(t,x,state,log){
+ const a=konstanta(t,x,state);
+ if(a[0]<=0n||log&&same(a,I))throw Error("osnova");
+ return a;
+}
+function pripraviPosebno(x,state){
+ const t=x.trditev,rel=t.op,variable=x.neznanka;
+ let [l,r]=t.args,relacija=rel;
+ const request=(p,more)=>JSON.stringify({...enc(p),relacija,obmocje:"R",intervali:x.intervali,...more});
+ // Korenski izraz na katerikoli strani. Obrnemo relacijo, ne predznaka radikanda.
+ if(isop(l,"sqrt",1)||isop(r,"sqrt",1)){
+  if(!isop(l,"sqrt",1)){[l,r]=[r,l];relacija=flip[relacija];}
+  const u=totalniPolinom(l.args[0],variable,state),v=totalniPolinom(r,variable,state);
+  if(!zero(v[2]))throw Error("neafina desna");
+  return preveriKorenskeIntervale(request(u,{desna:{b:str(v[1]),c:str(v[0])}}));
+ }
+ // Ista osnova logaritmov ali logaritem proti racionalni konstanti, ki je
+ // celo število v [-12,12]. Pretvorba k = log_a(a^k) je natančna.
+ if(isop(l,"log",2)||isop(r,"log",2)){
+  if(!isop(l,"log",2)){[l,r]=[r,l];relacija=flip[relacija];}
+  const base=pozitivnaOsnova(l.args[0],variable,state,true),u=totalniPolinom(l.args[1],variable,state);
+  let v;
+  if(isop(r,"log",2)){
+   const b=pozitivnaOsnova(r.args[0],variable,state,true);
+   if(!same(base,b))throw Error("razlicni osnovi");
+   v=totalniPolinom(r.args[1],variable,state);
+  }else{
+   const k=konstanta(r,variable,state);
+   if(k[1]!==1n||k[0]< -12n||k[0]>12n)throw Error("eksponent");
+   v=constant(C("pow",base,k));
+  }
+  return preveriLogaritemskeIntervale(request(u,{osnova:str(base),desna:enc(v)}));
+ }
+ // Eksponentna relacija s pozitivno konstantno osnovo, oba eksponenta
+ // polinoma ali ena stran racionalna konstanta. Brez numeričnega logaritma.
+ if(isop(l,"pow",2)||isop(r,"pow",2)){
+  if(!isop(l,"pow",2)){[l,r]=[r,l];relacija=flip[relacija];}
+  const base=pozitivnaOsnova(l.args[0],variable,state,false),u=totalniPolinom(l.args[1],variable,state);
+  let v;
+  if(isop(r,"pow",2)){
+   const b=pozitivnaOsnova(r.args[0],variable,state,false);
+   if(!same(base,b))throw Error("razlicni osnovi");
+   v=totalniPolinom(r.args[1],variable,state);
+  }else{
+   const k=konstanta(r,variable,state);
+   // Pozitivnost eksponentne funkcije oziroma konstantna osnova 1.
+   if(k[0]<=0n||same(base,I)){
+    const diff=same(base,I)?sub(I,k):I;
+    return preveriRacionalneIntervale(request(constant(diff),{imenovalec:enc(one),izlocitve:[]}));
+   }
+   // R.ev("log") vrne le eksaktne cele eksponente v [-12,12], sicer odpove.
+   v=constant(C("log",base,k));
+  }
+  return preveriEksponentneIntervale(request(u,{osnova:str(base),desna:enc(v)}));
+ }
+ return unknown();
+}
+/** Enotna vstopna točka za izvirne strukturirane relacije. Brez ročno
+ *  podanih koeficientov ali izločitev. Vse izpeljane sodbe so senčne.
+ *  Racionalna veja ostane nespremenjena; posebne veje zavrnejo netotalne
+ *  argumente. Ne podpira več neznank ali splošnega LaTeX/besedilnega parserja.
+ */
+export function preveriIzvirneIntervale(json){
+ if(typeof json!=="string"||json.length>8192)return unknown();
+ try{
+  const x=JSON.parse(json),t=x?.trditev;
+  if(!keys(x,"trditev","neznanka","obmocje","intervali")||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka)||!keys(t,"op","args")||!Object.hasOwn(flip,t.op)||!Array.isArray(t.args)||t.args.length!==2)return unknown();
+  const rational=preveriIzvirneRacionalneIntervale(json);
+  if(rational.diagnostika!=="brez_sodbe")return rational;
+  return pripraviPosebno(x,{budget:64,holes:[],seen:new Set()});
  }catch{return unknown();}
 }
