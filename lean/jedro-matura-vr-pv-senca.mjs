@@ -4,7 +4,7 @@
 import { napakeZapisa, izidTrditve } from '../public/preverjanje/trditev.js';
 import { jePotrjeno } from '../public/preverjanje/statusi.js';
 import { razcleniObicajniZapis } from './jedro-matura-vr-obicajni-zapis.mjs';
-import { zahtevaRelacije, zahtevaKoraka } from './jedro-matura-vr-pv-relacije.mjs';
+import { relacija, zahtevaRelacije, zahtevaKoraka } from './jedro-matura-vr-pv-relacije.mjs';
 import { zahtevaAnalize, zahtevaTrig } from './jedro-matura-vr-pv-analiza.mjs';
 import { ustvariMatematicnoJedro } from './jedro-matura-vr-enotno-jedro.mjs';
 
@@ -24,6 +24,16 @@ function machineEquation(s){
  if(!m||!ascii.test(m[1])||!ascii.test(m[2])||m[1].includes("=")||m[2].includes("="))return null;
  return parseEquation(m[1]+"="+m[2]);
 }
+// Identity is an explicit universal assertion on R, not an ordinary equation.
+function identityRequest(t){
+ if(typeof t.besedilo!=="string"||typeof t.zapis!=="string"||t.besedilo.length>2048||t.zapis.length>2048||/[\r\n]/.test(t.besedilo+t.zapis))return null;
+ const v=/^([^;]+);[ \t]*([a-z]) in R$/.exec(t.besedilo);
+ const m=/^identiteta:[ \t]*([^|]+)\|[ \t]*([a-z])[ \t]*\|[ \t]*R[ \t]*$/.exec(t.zapis);
+ if(!v||!m||v[2]!==m[2])return null;
+ const a=relacija(v[1],v[2],true),b=relacija(m[1],m[2],true);
+ if(a?.op!=="eq"||JSON.stringify(a)!==JSON.stringify(b))return null;
+ return {verzija:1,vrsta:"identiteta",vhod:{izraz:a.args[0],odgovor:a.args[1],neznanka:v[2],obmocje:"R"}};
+}
 export function ustvariPVSenčniMost(registryJson,leanSource){
  const jedro=ustvariMatematicnoJedro(registryJson,leanSource);
  // Sprejme obstoječi PV zapis trditve (ne novo trditev ali dokaz).
@@ -40,6 +50,8 @@ export function ustvariPVSenčniMost(registryJson,leanSource){
     if(!visible||!machine)return unknown("nepodprt_prikaz_ali_strojni_zapis",current);
     if(JSON.stringify(visible)!==JSON.stringify(machine))return unknown("razlicen_prikaz_in_zapis",current);
     request={verzija:1,vrsta:"racun",vhod:visible};
+   }else if(t.vrsta==="identiteta"){
+    request=identityRequest(t);if(!request)return unknown("neujemanje_ali_nepodprta_identiteta",current);
    }else if(["enacba","neenacba","korak"].includes(t.vrsta)&&t.besedilo.includes(";")){
     request=t.vrsta==="korak"?zahtevaKoraka(t):zahtevaRelacije(t)??zahtevaTrig(t);
     if(!request)return unknown("neujemanje_ali_nepodprta_relacija",current);

@@ -7,6 +7,7 @@ import { preveriKvadratneResitve } from './jedro-matura-vr-kvadratne-resitve.mjs
 import { preveriIzvirneIntervale } from './jedro-matura-vr-domena-ast.mjs';
 import { preveriPeriodicneResitve, preveriTrigInterval } from './jedro-matura-vr-trig-periodicnost.mjs';
 import { preveriAnalizo } from './jedro-matura-vr-analiza-adapter.mjs';
+import { preveriEksponentnoTrigAnalizo } from './jedro-matura-vr-eksponentno-trig-analiza.mjs';
 const keys=(o,...k)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const unknown=razlog=>({diagnostika:"brez_sodbe",razlog,dokazi:[]});
 // JSON.parse sam prepiše ponovljene ključe. Zavrnemo dvoumne ovojnice in
@@ -52,6 +53,7 @@ export function ustvariMatematicnoJedro(registryJson,leanSource){
   intervali:preveriIzvirneIntervale,
   trig_periodicno:preveriPeriodicneResitve,
   trig_interval:preveriTrigInterval,
+  identiteta:json=>{const x=JSON.parse(json);if(!keys(x,"izraz","odgovor","neznanka","obmocje")||x.obmocje!=="R")return unknown("nepodprta_identiteta");return preveriEksponentnoTrigAnalizo(JSON.stringify({vrsta:"identiteta",...x}));},
   analiza:preveriAnalizo
  });
  function preveri(json){

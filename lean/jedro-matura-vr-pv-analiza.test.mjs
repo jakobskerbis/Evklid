@@ -70,6 +70,27 @@ function testAnalizaPV(registry,source){
  test("periodicne-obicajne",{...trig("sin(3*x)=0","k*pi/3"),zapis:"resi: sin(3*x)=0 | x | 0*pi+1/3*k*pi"},"drzi");
  test("periodicne-obicajne",{...trig("sin(3*x)=0","k*pi/3"),zapis:"resi: sin(3*x)=0 | x | 2*k*pi/3"},"brez_sodbe");
  for(const v of ["k*pi/0","-k*pi","k*pi/3+pi","1 2*k*pi","k*p i","k*pi/3/2","pi/2+0*k*pi","pi/2+1*k*pi+pi","k*pi/1000000000000","k*pi/2.5","k*pi/(2)"])test("periodicne-nepodprto",trig("sin(x)=0",v),"brez_sodbe");
+ // Explicit universally quantified identity (not a reclassification of old racun fixtures).
+ const identity=(eq)=>({vrsta:"identiteta",besedilo:eq+"; x in R",zapis:"identiteta: "+eq+" | x | R"});
+ for(const [eq,truth] of [
+ ["sin(x)^2+cos(x)^2=1","drzi"],["sin(x)^2+cos(x)^2=0","ne_drzi"],
+ ["(x+1)^2=x^2+2*x+1","drzi"],["(x+1)^2=x^2+1","ne_drzi"],
+ ["(x-1)*(x+1)=x^2-1","drzi"],["(x-1)*(x+1)=x^2+1","ne_drzi"],
+ ["exp(x)*exp(-x)=1","drzi"],["exp(x)*exp(-x)=exp(2*x)","ne_drzi"],
+ ["cos(-x)=cos(x)","drzi"],["cos(-x)=-cos(x)","ne_drzi"],
+ ["sin(-x)=-sin(x)","drzi"],["sin(-x)=sin(x)","ne_drzi"],
+ ["abs(x)^2=x^2","drzi"],["abs(x)^2=x","ne_drzi"],
+ ["sin(2*x)=2*sin(x)*cos(x)","drzi"],["sin(2*x)=sin(x)*cos(x)","ne_drzi"],
+ ["cos(2*x)=cos(x)^2-sin(x)^2","drzi"],["cos(2*x)=cos(x)^2+sin(x)^2","ne_drzi"],
+ ["(2*x+3)-(x-2)=x+5","drzi"],["(2*x+3)-(x-2)=x+1","ne_drzi"],
+ ["x=0","ne_drzi"],["x^3-x=x*(x^2-1)","drzi"]
+ ])test("identiteta-R",identity(eq),truth);
+ for(const eq of ["x/x=1","0*(1/x)=0","abs(1/x)^2=1/x^2","x^0=1","sqrt(x)^2=x","ln(x)-ln(x)=0","sin(x+1)=sin(x+1)"])test("identiteta-varnost",identity(eq),"brez_sodbe");
+ test("identiteta-varnost",{...identity("x=x"),besedilo:"x=x"},"brez_sodbe");
+ test("identiteta-varnost",{...identity("x=x"),zapis:"identiteta: x=0 | x | R"},"brez_sodbe");
+ test("identiteta-varnost",{...identity("x=x"),vrsta:"racun"},"brez_sodbe");
+ test("identiteta-varnost",{...identity("x=x"),obmocje:"x>0"},"brez_sodbe");
+ test("identiteta-varnost",{...identity("x=x"),zapis:"identiteta: x=x | x | C"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
