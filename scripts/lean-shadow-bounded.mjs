@@ -22,8 +22,27 @@ let metrics;
 try { metrics=JSON.parse(result.stdout); } catch { throw Error("invalid worker output"); }
 const keys=["total","decided","abstained","agreement","disagreement","incomparable","invalid","correct","incorrect","unlabelled","labelledAbstained"];
 if (!metrics || Object.keys(metrics).length !== keys.length || keys.some(k=>!Number.isSafeInteger(metrics[k])||metrics[k]<0||metrics[k]>10000)) throw Error("invalid metrics");
-let reasons;
-try { reasons=JSON.parse(result.stderr).abstentionReasons; } catch { throw Error("invalid worker diagnostics"); }
+let reasons, advancedDiagnostics;
+try { ({abstentionReasons:reasons,advancedDiagnostics}=JSON.parse(result.stderr)); } catch { throw Error("invalid worker diagnostics"); }
 if (!reasons || typeof reasons !== "object" || Array.isArray(reasons) || Object.entries(reasons).some(([k,v])=>!/^[a-z_]{1,80}$/.test(k)||!Number.isSafeInteger(v)||v<0||v>10000) || Object.values(reasons).reduce((a,b)=>a+b,0)!==metrics.abstained) throw Error("invalid abstention counters");
-console.log(JSON.stringify({coreSha:sha,metrics,abstentionReasons:reasons},null,2));
+if(advancedDiagnostics!==undefined){
+  const fields=["total","shadowCorrect","shadowIncorrect","shadowAbstained","casCorrect","casIncorrect","casUndecided"];
+  function validateBuckets(buckets,allowed){
+    if(!buckets||typeof buckets!=="object"||Array.isArray(buckets))throw Error("invalid diagnostic buckets");
+    const sums=Object.fromEntries(fields.map(k=>[k,0]));
+    for(const [key,b] of Object.entries(buckets)){
+      if(!allowed.includes(key)||!b||Object.keys(b).length!==fields.length||fields.some(k=>!Number.isSafeInteger(b[k])||b[k]<0||b[k]>84)||b.total!==b.shadowCorrect+b.shadowIncorrect+b.shadowAbstained||b.total!==b.casCorrect+b.casIncorrect+b.casUndecided)throw Error("invalid diagnostic bucket");
+      for(const k of fields)sums[k]+=b[k];
+    }
+    if(sums.total!==84||sums.shadowCorrect!==metrics.correct||sums.shadowIncorrect!==metrics.incorrect||sums.shadowAbstained!==metrics.abstained)throw Error("diagnostic totals disagree");
+    return sums;
+  }
+  if(metrics.total!==84||!advancedDiagnostics||Object.keys(advancedDiagnostics).length!==3)throw Error("invalid advanced diagnostics");
+  const a=validateBuckets(advancedDiagnostics.byTopic,["enacbe","neenacbe","odvodi","primitive","domena","trigonometrija"]);
+  const b=validateBuckets(advancedDiagnostics.byCasMode,["symbolic","numeric","sampled","unknown","other"]);
+  if(fields.some(k=>a[k]!==b[k]))throw Error("inconsistent diagnostic totals");
+  const ids=advancedDiagnostics.abstainedCaseIds;
+  if(!Array.isArray(ids)||ids.length!==metrics.abstained||new Set(ids).size!==ids.length||ids.some(x=>typeof x!=="string"||!/^advanced-(?:[1-9]|[1-7][0-9]|8[0-4])$/.test(x)))throw Error("invalid synthetic case ids");
+}
+console.log(JSON.stringify({coreSha:sha,metrics,abstentionReasons:reasons,...(advancedDiagnostics===undefined?{}:{advancedDiagnostics})},null,2));
 process.exitCode=result.status;
