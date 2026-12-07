@@ -96,6 +96,13 @@
         },
         "neodvisni_pregled": "ni_izveden",
         "obseg": "avtorska primerjava podpisov in kataloških formulacij; ne popolna recenzija ali presoja dokazov"
+      },
+      "dopolnitve_sklop_2": {
+        "stevilo": 13,
+        "druzine": 8,
+        "novi_zaprti_primeri": 13,
+        "status": "osnutek_nepreveden",
+        "izhodisce": "9d32faeda7d7a4fa532b07951aa3e643868db085"
       }
     }
   },
@@ -128,7 +135,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza",
-          "opomba": "Klasična eliminacija dvojne negacije; konstruktivna smer nazaj ne velja brez dodatka.",
+          "opomba": "P→¬¬P je konstruktivna smer; ¬¬P→P uporablja klasično logiko.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "¬¬P ↔ P",
           "pregledani_pogoji": "klasična logika",
@@ -9174,7 +9181,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Dokazani obseg opisane krožnice in pripadnost simetralam stranic. Manjkajo enoličnost presečišča ter formalna središča včrtane krožnice, višine in težiščnice.",
+          "opomba": "Dokazane enake razdalje do središča opisane krožnice in pripadnost simetralam stranic. Manjkajo enoličnost presečišča ter formalna središča včrtane krožnice, višine in težiščnice.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "presek simetral stranic, kotov, višin, težiščnic",
           "pregledani_pogoji": "nedegeneriran trikotnik; vsako središče posebej",
@@ -11132,6 +11139,22 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_minimalnost",
+          "formalni_tip": "(A B C x y u v : ℝ) (h : A^2+B^2≠0) (hline : A*u+B*v+C=0) : (A*x+B*y+C)^2/(A^2+B^2)≤(x-u)^2+(y-v)^2",
+          "obseg_osnutka": "Kvadrat razdalje do projekcije je spodnja meja kvadrata razdalje do vsake točke premice.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_razdalja_koren",
+          "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : Real.sqrt ((A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2)=|A*x+B*y+C|/Real.sqrt (A^2+B^2)",
+          "obseg_osnutka": "Eksplicitni korenski obrazec za dolžino projekcijskega premika; s spodnjo mejo in lego projekcije tvori koordinatni dokaz razdalje.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -11146,7 +11169,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Dodatka dokazujeta, da projekcijska točka leži na premici in kvadrat razdalje. Glavni podpis je poseben krožni primer; manjka minimum razdalje do vseh točk premice in končni splošni korenski obrazec.",
+          "opomba": "Dodatka dokazujeta, da projekcijska točka leži na premici in kvadrat razdalje. Glavni podpis je poseben krožni primer; manjka minimum razdalje do vseh točk premice in končni splošni korenski obrazec. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "d=abs(Ax₀+By₀+C)/√(A²+B²)",
           "pregledani_pogoji": "(A,B)≠(0,0); uporabna dopolnitev",
@@ -11158,6 +11181,14 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_projekcija_razdalja",
               "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_minimalnost",
+              "formalni_tip": "(A B C x y u v : ℝ) (h : A^2+B^2≠0) (hline : A*u+B*v+C=0) : (A*x+B*y+C)^2/(A^2+B^2)≤(x-u)^2+(y-v)^2"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_razdalja_koren",
+              "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : Real.sqrt ((A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2)=|A*x+B*y+C|/Real.sqrt (A^2+B^2)"
             }
           ]
         }
@@ -11191,6 +11222,38 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_drugi_stevec",
+          "formalni_tip": "(a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : a*f-d*e≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f",
+          "obseg_osnutka": "Drugi neničelni Cramerjev števec izključi rešitev singularnega sistema.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_pivot_a",
+          "formalni_tip": "(a b c d e f x y : ℝ) (ha : a≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e-b*y)/a ∧ a*f=d*e)",
+          "obseg_osnutka": "Singularni sistem z a≠0: popolna parametrizacija s prostim y in pogoj združljivosti.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_pivot_b",
+          "formalni_tip": "(a b c d e f x y : ℝ) (hb : b≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (y=(e-a*x)/b ∧ b*f=c*e)",
+          "obseg_osnutka": "Singularni sistem z b≠0: popolna parametrizacija s prostim x in pogoj združljivosti.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_nicelna_vrstica",
+          "formalni_tip": "(c d e f x y : ℝ) : ((0:ℝ)*x+0*y=e ∧ d*x+c*y=f) ↔ (e=0 ∧ d*x+c*y=f)",
+          "obseg_osnutka": "Ničelna prva vrstica je združljiva natanko pri ničelnem desnem členu; druga vrstica ostane.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -11204,7 +11267,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Neničelna determinanta da ekvivalenco z obema Cramerjevima vrednostma. Ničelna determinanta obravnava le en protislovni števec; manjka simetrični primer in neskončno mnogo rešitev.",
+          "opomba": "Neničelna determinanta da ekvivalenco z obema Cramerjevima vrednostma. Ničelna determinanta obravnava le en protislovni števec; manjka simetrični primer in neskončno mnogo rešitev. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "x=(ec−bf)/(ac−bd), y=(af−de)/(ac−bd)",
           "pregledani_pogoji": "za enačbi ax+by=e, dx+cy=f; ac−bd≠0",
@@ -11212,6 +11275,22 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_nezdruzljiv",
               "formalni_tip": "(a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : e*c-b*f≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_drugi_stevec",
+              "formalni_tip": "(a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : a*f-d*e≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_pivot_a",
+              "formalni_tip": "(a b c d e f x y : ℝ) (ha : a≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e-b*y)/a ∧ a*f=d*e)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_pivot_b",
+              "formalni_tip": "(a b c d e f x y : ℝ) (hb : b≠0) (hD : a*c-b*d=0) : (a*x+b*y=e ∧ d*x+c*y=f) ↔ (y=(e-a*x)/b ∧ b*f=c*e)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_nicelna_vrstica",
+              "formalni_tip": "(c d e f x y : ℝ) : ((0:ℝ)*x+0*y=e ∧ d*x+c*y=f) ↔ (e=0 ∧ d*x+c*y=f)"
             }
           ]
         }
@@ -12218,6 +12297,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_dvojna_nicla_neg",
+          "formalni_tip": "(a p x : ℝ) (ha : a<0) : (a*(x-p)^2<0 ↔ x≠p) ∧ a*(x-p)^2≤0 ∧ ¬0<a*(x-p)^2 ∧ (0≤a*(x-p)^2 ↔ x=p)",
+          "obseg_osnutka": "Vse štiri predznakovne veje pri negativnem vodilnem koeficientu in dvojni ničli.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -12231,7 +12318,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Oba predznaka pri različnih korenih in D<0 sta pokrita; dvojna ničla je eksplicitno obravnavana le za pozitiven a. Manjkata negativna veja in povezava s faktorizacijo konkretnega polinoma.",
+          "opomba": "Oba predznaka pri različnih korenih in D<0 sta pokrita; dvojna ničla je eksplicitno obravnavana le za pozitiven a. Manjkata negativna veja in povezava s faktorizacijo konkretnega polinoma. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "pri dveh različnih ničlah ima predznak a zunaj korenov in nasprotni med njima",
           "pregledani_pogoji": "D>0; D=0 in D<0 posebej",
@@ -12247,6 +12334,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_dvojna_nicla",
               "formalni_tip": "(a p x : ℝ) (ha : 0<a) : (0<a*(x-p)^2 ↔ x≠p) ∧ 0≤a*(x-p)^2 ∧ ¬a*(x-p)^2<0 ∧ (a*(x-p)^2≤0 ↔ x=p)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_dvojna_nicla_neg",
+              "formalni_tip": "(a p x : ℝ) (ha : a<0) : (a*(x-p)^2<0 ↔ x≠p) ∧ a*(x-p)^2≤0 ∧ ¬0<a*(x-p)^2 ∧ (0≤a*(x-p)^2 ↔ x=p)"
             }
           ]
         }
@@ -13743,11 +13834,20 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Dokaz krajšanja v točki ob obeh neničelnih faktorjih; manjka formalna enakost omejenih funkcij in eksplicitni zapis celotne prvotne domene po krajšanju.",
+          "opomba": "Dokaz krajšanja v točki ob obeh neničelnih faktorjih; manjka formalna enakost omejenih funkcij in eksplicitni zapis celotne prvotne domene po krajšanju. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "D={x:q(x)≠0}",
           "pregledani_pogoji": "izvirni imenovalec; krajšanje ne doda izključenih točk",
-          "pregledani_dodatni_podpisi": []
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_037_domena",
+              "formalni_tip": "(q g : ℝ → ℝ) : ({x : ℝ | q x*g x≠0} : Set ℝ)= {x | q x≠0 ∧ g x≠0}"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_037_mnozica_resitev",
+              "formalni_tip": "(p q g : ℝ → ℝ) (y : ℝ) : ({x : ℝ | q x*g x≠0 ∧ (p x*g x)/(q x*g x)=y} : Set ℝ)= {x | q x≠0 ∧ g x≠0 ∧ p x/q x=y}"
+            }
+          ]
         }
       },
       "predlog_runtime": {
@@ -13982,7 +14082,25 @@
             "lean": "-- FUN-037/krajsanje\nexample : (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) ∧ (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) := by\n  norm_num"
           }
         ]
-      }
+      },
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_037_domena",
+          "formalni_tip": "(q g : ℝ → ℝ) : ({x : ℝ | q x*g x≠0} : Set ℝ)= {x | q x≠0 ∧ g x≠0}",
+          "obseg_osnutka": "Izvirna domena produktnega imenovalca je presek domen obeh neničelnih faktorjev.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_037_mnozica_resitev",
+          "formalni_tip": "(p q g : ℝ → ℝ) (y : ℝ) : ({x : ℝ | q x*g x≠0 ∧ (p x*g x)/(q x*g x)=y} : Set ℝ)= {x | q x≠0 ∧ g x≠0 ∧ p x/q x=y}",
+          "obseg_osnutka": "Krajšanje ohrani celotno množico rešitev samo ob ohranitvi prvotnih domenskih pogojev.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-038",
@@ -14486,13 +14604,28 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza_z_opombo",
-          "opomba": "Formula je pogojena s cos(x/2)≠0; za izvajalnik je koristno eksplicitno dokazati ekvivalentni pogoj 1+cos x≠0.",
+          "opomba": "Formula je pogojena s cos(x/2)≠0; za izvajalnik je koristno eksplicitno dokazati ekvivalentni pogoj 1+cos x≠0. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "tan(x/2)=sin x/(1+cos x)",
           "pregledani_pogoji": "cos(x/2)≠0; [VR]",
-          "pregledani_dodatni_podpisi": []
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_050_domena",
+              "formalni_tip": "(x : ℝ) : (1+Real.cos x≠0) ↔ Real.cos (x/2)≠0"
+            }
+          ]
         }
-      }
+      },
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_050_domena",
+          "formalni_tip": "(x : ℝ) : (1+Real.cos x≠0) ↔ Real.cos (x/2)≠0",
+          "obseg_osnutka": "Neničelnost imenovalca polovičnega tangensa je ekvivalentna neničelnosti kosinusa polovičnega kota.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "FUN-051",
@@ -16451,13 +16584,28 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza_z_opombo",
-          "opomba": "Rekurzija tudi za q=0 je dokazana z naravno potenco; pri n=1 in q=0 izpiši a1, ne šolsko nedovoljeno 0^0.",
+          "opomba": "Rekurzija tudi za q=0 je dokazana z naravno potenco; pri n=1 in q=0 izpiši a1, ne šolsko nedovoljeno 0^0. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "a_n=a₁q^(n−1)",
           "pregledani_pogoji": "n≥1; q=0 in n=1 posebej v šolski semantiki",
-          "pregledani_dodatni_podpisi": []
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_003_nicelna",
+              "formalni_tip": "(a : ℕ → ℝ) (h : ∀ n,1≤n → a (n+1)=a n*0) : ∀ n,2≤n → a n=0"
+            }
+          ]
         }
-      }
+      },
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_003_nicelna",
+          "formalni_tip": "(a : ℕ → ℝ) (h : ∀ n,1≤n → a (n+1)=a n*0) : ∀ n,2≤n → a n=0",
+          "obseg_osnutka": "Pri količniku nič so vsi členi od drugega dalje nič; prvi člen ostaja podatek in ne potrebuje zapisa 0^0.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "SEQ-004",
@@ -20098,6 +20246,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_003_meje",
+          "formalni_tip": "{ι : Type} [Fintype ι] (w x : ι → ℝ) (l u : ℝ) (hw : ∀ i,0≤w i) (hs : 0<∑ i,w i) (hx : ∀ i,l≤x i ∧ x i≤u) : l≤(∑ i,w i*x i)/(∑ i,w i) ∧ (∑ i,w i*x i)/(∑ i,w i)≤u",
+          "obseg_osnutka": "Nenegativne uteži in pozitivna vsota zagotavljajo, da je tehtano povprečje med spodnjo in zgornjo mejo podatkov.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -20113,7 +20269,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Frekvenčno utežena sredina in afina identiteta količnika; manjka splošna definicija tehtanega povprečja z nenegativnimi utežmi in pozitivno vsoto ter njegove meje.",
+          "opomba": "Frekvenčno utežena sredina in afina identiteta količnika; manjka splošna definicija tehtanega povprečja z nenegativnimi utežmi in pozitivno vsoto ter njegove meje. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "x̄=Σw_i x_i/Σw_i",
           "pregledani_pogoji": "w_i≥0, vsota pozitivna",
@@ -20121,6 +20277,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_003_utezena_afina",
               "formalni_tip": "{ι : Type} [Fintype ι] (w x : ι → ℝ) (a b : ℝ) (hw : (∑ i,w i)≠0) : (∑ i,w i*(a*x i+b))/(∑ i,w i)=a*((∑ i,w i*x i)/(∑ i,w i))+b"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_003_meje",
+              "formalni_tip": "{ι : Type} [Fintype ι] (w x : ι → ℝ) (l u : ℝ) (hw : ∀ i,0≤w i) (hs : 0<∑ i,w i) (hx : ∀ i,l≤x i ∧ x i≤u) : l≤(∑ i,w i*x i)/(∑ i,w i) ∧ (∑ i,w i*x i)/(∑ i,w i)≤u"
             }
           ]
         }
@@ -20403,6 +20563,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_neg",
+          "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)",
+          "obseg_osnutka": "Pri negativnem afin­em faktorju se urejenost kvartilov obrne; razlika transformiranih mej se skalira z absolutno vrednostjo.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -20417,7 +20585,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Nenegativnost razlike kvartilov in pozitivna afina transformacija. Manjka definicija kvartilov iz urejenega vzorca, konvencija in negativna transformacija z menjavo kvartilov.",
+          "opomba": "Nenegativnost razlike kvartilov in pozitivna afina transformacija. Manjka definicija kvartilov iz urejenega vzorca, konvencija in negativna transformacija z menjavo kvartilov. Dodana ciljna dokazna dopolnitev v naslednjem sklopu; čaka strogi Lean CI in vsebinsko recenzijo, zato ocena še ni zvišana.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "IQR=Q₃−Q₁",
           "pregledani_pogoji": "navedi konvencijo kvartilov",
@@ -20425,6 +20593,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_afina",
               "formalni_tip": "(q1 q3 a b : ℝ) (ha : 0≤a) (hq : q1≤q3) : (a*q3+b)-(a*q1+b)=a*(q3-q1) ∧ 0≤(a*q3+b)-(a*q1+b)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_neg",
+              "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)"
             }
           ]
         }
