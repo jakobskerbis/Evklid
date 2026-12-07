@@ -4,15 +4,16 @@ function testAfini(){
  const N=v=>({op:"rat",vrednost:String(v)}),X={op:"var",ime:"x"},O=(op,...args)=>({op,args});
  const p=(a,b,op)=>O(op,O("add",O("mul",N(a),X),N(b)),N(0));
  const out={total:0,drzi:0,ne_drzi:0,brez_sodbe:0,errors:[]};
- function check(name,prej,potem,e,extra={}){
+ function check(name,prej,potem,e,extra={},oracle=null){
   const input={prej,potem,neznanka:"x",obmocje:"",...extra};
-  run(name,JSON.stringify(input),e);
+  run(name,JSON.stringify(input),e,oracle);
  }
- function run(name,input,e){
+ function run(name,input,e,oracle=null){
   out.total++;
   const r=preveriAfiniKorak(input);
   if(r.diagnostika!==e||!Array.isArray(r.dokazi)||r.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(r,k)))out.errors.push({name,input,e,r});
   if(Object.hasOwn(out,r.diagnostika))out[r.diagnostika]++;
+  if(oracle&&!oracle(r))out.errors.push({name:"napačna smer ali priča",input,r});
  }
  // Neodvisni orakelj na izrecno zgrajenih tipih množic. Meje so cela števila,
  // zato sta tip in meja enoličen opis; to ni vzorčenje točk.
@@ -21,7 +22,27 @@ function testAfini(){
  for(const root of [-3,-1,0,1,3])for(const k of rs)sets.push({k,root,v:O(k,X,N(root))});
  for(const s of sets)for(const t of sets)for(const scale of [-3,-1,1,2]){
   const lhs=s.root===undefined?(s.k==="vse"?p(0,0,"eq"):p(0,scale,"eq")):p(scale,-scale*s.root,scale<0?rev[s.k]:s.k);
-  check("mnozici",lhs,t.v,s.k===t.k&&s.root===t.root?"drzi":"ne_drzi");
+  // Neodvisni orakelj: mreža vsebuje vsako celo mejo in vsaj eno točko
+  // vsakega odprtega območja izbranih petih celih mej.
+  function member(set,n,d=1n){
+   if(set.k==="vse")return true;if(set.k==="prazna")return false;
+   const a=n-BigInt(set.root)*d;
+   return {eq:a===0n,ne:a!==0n,lt:a<0n,le:a<=0n,gt:a>0n,ge:a>=0n}[set.k];
+  }
+  let loss=false,extra=false;
+  for(let n=-8n;n<=8n;n++){const a=member(s,n,2n),b=member(t,n,2n);loss||=a&&!b;extra||=!a&&b;}
+  function witness(v,lost){
+   if(typeof v!=="string")return false;
+   try{
+    const parts=v.split("/");if(parts.length>2||parts.some(p=>!p.length))return false;
+    const n=BigInt(parts[0]),den=parts.length===2?BigInt(parts[1]):1n;
+    if(den<=0n)return false;
+    return lost?member(s,n,den)&&!member(t,n,den):!member(s,n,den)&&member(t,n,den);
+   }catch{return false;}
+  }
+  const rel=loss?(extra?"neprimerljivi":"zozitev"):(extra?"razsiritev":"enaki");
+  check("mnozici",lhs,t.v,s.k===t.k&&s.root===t.root?"drzi":"ne_drzi",{},r=>
+   r.razmerje===rel&&(loss?witness(r.izgubljena,true):r.izgubljena===null)&&(extra?witness(r.dodatna,false):r.dodatna===null));
  }
  // Izčrpni ničelni koeficient za vseh šest relacij in tri predznake.
  for(const b of [-2,0,2])for(const k of rs){
