@@ -218,6 +218,9 @@ async function newPage(browser, phone, label, base) {
     if (m.type() !== "error") return;
     const txt = m.text();
     if (/Failed to load resource/.test(txt)) return; // zabeleži že odgovor ≥ 400
+    // WebKit ne pozna ključa interactive-widget v <meta name="viewport"> (index.html) in ga prezre. Ključ potrebuje Chrome
+    // na Androidu (tipkovnica skrči vsebino), zato ostane; to sporočilo ni napaka aplikacije (nočna matrika, 4. 12. 2026).
+    if (WEBKIT && /^Viewport argument key "interactive-widget" not recognized and ignored\.?$/.test(txt)) return;
     problem(`${label} ${p.where}`, `konzola: ${txt.slice(0, 160)}`);
   });
   p.on("requestfailed", (r) => {

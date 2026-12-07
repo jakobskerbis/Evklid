@@ -255,7 +255,10 @@ async function zbirka(param) {
     };
     vrsta.addEventListener("scroll", osvezi, { passive: true });
     requestAnimationFrame(osvezi);
-    new ResizeObserver(osvezi).observe(vrsta);
+    // V naslednji sličici: skrita ali prikazana puščica spremeni širino opazovane vrste, kar WebKit v isti sličici javi kot
+    // napako zanke ResizeObserver (nočna matrika, telefon WebKit, »uci-3d-vprasaj«).
+    let caka = 0;
+    new ResizeObserver(() => (caka ||= requestAnimationFrame(() => ((caka = 0), osvezi())))).observe(vrsta);
     ovoj.append(lb, vrsta, db);
     s.append(glava, ovoj);
     return s;

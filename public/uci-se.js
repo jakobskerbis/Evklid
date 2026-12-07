@@ -96,9 +96,19 @@ export function initUci(deps) {
   const head = row.closest(".uci-head");
   const view = head?.closest(".uci-view");
   if (head && view) {
-    const meri = () => view.style.setProperty("--uci-head-h", `${head.offsetHeight}px`);
+    // Opazovalnik nastavi višino v naslednji sličici in le, ko se spremeni: nova vrednost spremeni odmik zavihka (uci.css),
+    // to lahko pokaže ali skrije drsnik in spremeni širino ter višino glave v isti sličici. WebKit to javi kot napako
+    // »ResizeObserver loop completed with undelivered notifications« (nočna matrika, telefon WebKit, od 4. 12. 2026).
+    let h = -1;
+    const meri = () => {
+      const nova = head.offsetHeight;
+      if (nova === h) return;
+      h = nova;
+      view.style.setProperty("--uci-head-h", `${nova}px`);
+    };
     meri();
-    if (typeof ResizeObserver === "function") new ResizeObserver(meri).observe(head);
+    let caka = 0;
+    if (typeof ResizeObserver === "function") new ResizeObserver(() => (caka ||= requestAnimationFrame(() => ((caka = 0), meri())))).observe(head);
   }
   row.addEventListener("click", (e) => {
     const b = e.target.closest("[data-uci-tab]");
