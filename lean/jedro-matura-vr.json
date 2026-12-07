@@ -15,7 +15,7 @@
       "dodatne_deklaracije_osnutka": 54
     },
     "predpregled": {
-      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_97; neodvisna_recenzija_ni_izvedena",
+      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_207; neodvisna_recenzija_ni_izvedena",
       "izhodisce": "0f6ed2ef6196d1803751c0529fc82acc81bd91c6",
       "predlogi_runtime": 30,
       "novi_zaprti_primeri": 25,
@@ -41,7 +41,7 @@
         "brez_predpostavk": 6,
         "status": "osnutek_nepreveden"
       },
-      "avtorski_predpregled_podpisa": 97,
+      "avtorski_predpregled_podpisa": 207,
       "vsebinski_sklop_1": {
         "druzine": 67,
         "ocena": {
@@ -58,6 +58,16 @@
         "novi_zaprti_primeri": 8,
         "status": "osnutek_nepreveden",
         "izhodisce": "6a965632730b974e29e08ac0d4af284a32beed17"
+      },
+      "vsebinski_sklop_2": {
+        "druzine": 110,
+        "ocena": {
+          "ustreza": 46,
+          "ustreza_z_opombo": 46,
+          "delno": 18
+        },
+        "obseg": "FUN, SEQ, DER, INT; prej nepregledane družine",
+        "neodvisni_pregled": "ni_izveden"
       }
     }
   },
@@ -10029,13 +10039,21 @@
       "obseg_osnutka": "Kompozitum totalnih funkcij; omejene domene potrebujejo ustrezne podtipe.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α β γ : Type} (f : β → γ) (g : α → β) (x : α) : (f ∘ g) x = f (g x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Kompozicija totalnih funkcij je pravilna; pri delnih šolskih funkcijah je treba posebej dokazati x∈Dg in g(x)∈Df.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(f∘g)(x)=f(g(x))",
+          "pregledani_pogoji": "x∈D_g, g(x)∈D_f",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10059,13 +10077,21 @@
       "obseg_osnutka": "Inverz bijekcije med tipoma; omejene domene s podtipi.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α β : Type} (f : α ≃ β) : (∀ x, f.symm (f x)=x) ∧ (∀ y, f (f.symm y)=y)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Equiv zagotavlja obe smeri in bijektivnost na tipih; izbrano omejeno domeno in zalogo vrednosti je treba predstaviti s podtipoma.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f⁻¹(f(x))=x; f(f⁻¹(y))=y",
+          "pregledani_pogoji": "f bijektivna med izbranima množicama",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10099,14 +10125,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) : (Function.Even f ↔ ∀ x, f (-x)=f x) ∧ (Function.Odd f ↔ ∀ x, f (-x)= -f x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Globalni definiciji sodosti in lihosti sta ekvivalentni točkovnima formulama; pri omejeni domeni zahtevaj simetrijo. Dodatni produkt je lokalna identiteta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f(−x)=f(x); f(−x)=−f(x)",
+          "pregledani_pogoji": "simetrična domena; ločeni lastnosti",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_003_soda_liha_produkt",
+              "formalni_tip": "(S : Set ℝ) (f g : ℝ → ℝ) (hf : ∀ x∈S,f (-x)=f x) (hg : ∀ x∈S,g (-x)= -g x) : ∀ x∈S,f (-x)*g (-x)= -(f x*g x)"
+            }
+          ]
+        }
       }
     },
     {
@@ -10128,13 +10167,21 @@
       "prica": "example := fun_004 (fun x => x^2) 2 3 1 0 6 (by norm_num)",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b h k u : ℝ) (hb : b ≠ 0) : a*f (b*((u/b+h)-h))+k = a*f u+k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokaz vsebuje koordinatno preslikavo točke za b≠0; manjka ekvivalenca grafov na izvirni domeni in primer b=0, če ga želimo podpreti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "g(x)=a f(b(x−h))+k",
+          "pregledani_pogoji": "b≠0; preslikava točke (u,v)→(u/b+h,av+k)",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10159,13 +10206,21 @@
       "obseg_osnutka": "Absolutna vrednost grafa.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (x : ℝ) : (0 ≤ f x → |f x| = f x) ∧ (f x < 0 → |f x| = -f x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Oba predznaka absolutne vrednosti sta pokrita, ničla v nenegativni veji; ohrani domeno f.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(f(x))=f(x) pri f(x)≥0, sicer −f(x)",
+          "pregledani_pogoji": "[VR] analiza grafov",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10189,13 +10244,21 @@
       "obseg_osnutka": "Cel del z obema mejama.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x : ℝ) (n : ℤ) : ⌊x⌋=n ↔ (n:ℝ)≤x ∧ x<(n:ℝ)+1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe smeri karakterizacije floor, spodnja meja vključena, zgornja izključena, n celo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "floor(x)=n ↔ n≤x<n+1",
+          "pregledani_pogoji": "n celo",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10219,14 +10282,22 @@
       "obseg_osnutka": "Algebrski kriterij smernega koeficienta, nenavpična premica.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x1 x2 y1 y2 k : ℝ) (h : x2-x1≠0) : k=(y2-y1)/(x2-x1) ↔ k*(x2-x1)=y2-y1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Količnik in križni produkt sta ekvivalentna pri različni abscisi; navpični primer je zunaj pravila.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "k=(y₂−y₁)/(x₂−x₁)",
+          "pregledani_pogoji": "x₂≠x₁",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10261,14 +10332,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y x0 y0 k : ℝ) : y-y0=k*(x-x0) ↔ y=k*x+(y0-k*x0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Oblika skozi točko in smerna oblika sta ekvivalentni; dodatni izrek izključi funkcijski graf navpičnice, ki jo je treba obravnavati kot relacijo x=x0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "y−y₀=k(x−x₀)",
+          "pregledani_pogoji": "navpična premica posebej",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_008_navpicna_ni_graf",
+              "formalni_tip": "(a : ℝ) : ¬∃ f : ℝ → ℝ, ∀ x y : ℝ, x=a ↔ y=f x"
+            }
+          ]
+        }
       }
     },
     {
@@ -10293,14 +10377,22 @@
       "obseg_osnutka": "Splošna enačba premice, nenavpični in navpični primer.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(A B C x y : ℝ) : (B≠0 → (A*x+B*y+C=0 ↔ y= -(A*x+C)/B)) ∧ (B=0 → A≠0 → (A*x+B*y+C=0 ↔ x= -C/A))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe veji za B≠0 oziroma B=0 in A≠0 sta ekvivalentni; nedovoljeni par A=B=0 ne dobi sodbe o premici.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "Ax+By+C=0",
+          "pregledani_pogoji": "(A,B)≠(0,0)",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10325,7 +10417,7 @@
       "obseg_osnutka": "Delno: absolutna vrednost tangensa razlike naklonov; povezava z manjšim kotom premic posebej.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -10333,7 +10425,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) (_h : 1+k*l≠0) : |Real.tan (β-α)|=|(l-k)/(1+k*l)|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazana absolutna vrednost tangensa razlike smernih kotov; ni še dokaz izbire manjšega kota, pravokotne veje ali navpičnic.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "tan θ=abs((k₂−k₁)/(1+k₁k₂))",
+          "pregledani_pogoji": "manjši kot; 1+k₁k₂≠0, navpične posebej",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10368,7 +10468,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -10376,7 +10476,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(k l : ℝ) : Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k k=0 ∧ (Evklid.Lekcije.MAT_SS_1.EnacbePremiceInKotMedPremicama.kotMed k l=Real.pi/2 ↔ 1+k*l=0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Definicija kota in pogoj za pravokotnost sta pokrita za smerne koeficiente; dodatni podpis razloči sekajoči in različni vzporedni premici. Sovpadanje in navpičnice zahtevajo ločeno relacijo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "k₁=k₂; k₁k₂=−1",
+          "pregledani_pogoji": "nenavpični premici; sovpadanje posebej",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_011_vzporedni_razlicni",
+              "formalni_tip": "(k l b c : ℝ) : (k≠l → ∃ x : ℝ,k*x+b=l*x+c) ∧ (k=l → b≠c → ¬∃ x : ℝ,k*x+b=l*x+c)"
+            }
+          ]
+        }
       }
     },
     {
@@ -10418,7 +10531,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -10426,7 +10539,24 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(p q r x y : ℝ) (hr : 0<r) (h : (x-p)^2+(y-q)^2=r^2) : |(x-p)*(p-x)+(y-q)*(q-y)|/Real.sqrt ((x-p)^2+(y-q)^2)=r",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dodatka dokazujeta, da projekcijska točka leži na premici in kvadrat razdalje. Glavni podpis je poseben krožni primer; manjka minimum razdalje do vseh točk premice in končni splošni korenski obrazec.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "d=abs(Ax₀+By₀+C)/√(A²+B²)",
+          "pregledani_pogoji": "(A,B)≠(0,0); uporabna dopolnitev",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_projekcija_premica",
+              "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : A*(x-A*(A*x+B*y+C)/(A^2+B^2))+B*(y-B*(A*x+B*y+C)/(A^2+B^2))+C=0"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_012_projekcija_razdalja",
+              "formalni_tip": "(A B C x y : ℝ) (h : A^2+B^2≠0) : (A*(A*x+B*y+C)/(A^2+B^2))^2+(B*(A*x+B*y+C)/(A^2+B^2))^2=(A*x+B*y+C)^2/(A^2+B^2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -10460,14 +10590,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d e f x y : ℝ) (hD : a*c-b*d ≠ 0) :\n    (a*x+b*y=e ∧ d*x+c*y=f) ↔ (x=(e*c-b*f)/(a*c-b*d) ∧ y=(a*f-d*e)/(a*c-b*d))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Neničelna determinanta da ekvivalenco z obema Cramerjevima vrednostma. Ničelna determinanta obravnava le en protislovni števec; manjka simetrični primer in neskončno mnogo rešitev.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x=(ec−bf)/(ac−bd), y=(af−de)/(ac−bd)",
+          "pregledani_pogoji": "za enačbi ax+by=e, dx+cy=f; ac−bd≠0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_013_singularni_nezdruzljiv",
+              "formalni_tip": "(a b c d e f : ℝ) (hD : a*c-b*d=0) (hn : e*c-b*f≠0) : ¬∃ x y : ℝ,a*x+b*y=e ∧ d*x+c*y=f"
+            }
+          ]
+        }
       }
     },
     {
@@ -10504,14 +10647,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) (a b c d l x y z : ℝ) (hl : l≠0) : (P∧Q ↔ Q∧P) ∧ (a*x+b*y+c*z=d ↔ (l*a)*x+(l*b)*y+(l*c)*z=l*d) ∧ (∀ a2 b2 c2 d2 k : ℝ, (a*x+b*y+c*z=d ∧ a2*x+b2*y+c2*z=d2) ↔ (a*x+b*y+c*z=d ∧ (a2-k*a)*x+(b2-k*b)*y+(c2-k*c)*z=d2-k*d))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Tri elementarne vrste operacij so dokazane za nekaj vrstic; dodatek posploši prištevanje na Fin n. Ni klasifikacije ranga ali polnega algoritma na poljubnem sistemu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "zamenjava vrstic, množenje vrstice z neničelnim skalarjem, prištevanje večkratnika druge vrstice ohrani rešitve",
+          "pregledani_pogoji": "[VR]; obravnava ranga in degeneracije",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_014_vrstice_n",
+              "formalni_tip": "(n : ℕ) (a b x : Fin n → ℝ) (u v k : ℝ) : ((∑ i,a i*x i)=u ∧ (∑ i,b i*x i)=v) ↔ ((∑ i,a i*x i)=u ∧ (∑ i,(b i+k*a i)*x i)=v+k*u)"
+            }
+          ]
+        }
       }
     },
     {
@@ -10533,13 +10689,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (P Q : α → Prop) (x : α) : x ∈ ({x | P x} ∩ {x | Q x} : Set α) ↔ P x ∧ Q x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Presek dveh množic je logična konjunkcija; iteracija na končno mnogo pogojev je ločena razširitev.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "rešitve so presek množic rešitev",
+          "pregledani_pogoji": "[VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -10565,13 +10729,21 @@
       "obseg_osnutka": "Diskriminanta iz dopolnjevanja kvadrata.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c x : ℝ) : (2*a*x+b)^2-4*a*(a*x^2+b*x+c)=b^2-4*a*c",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Algebrajska diskriminantna identiteta je splošna; a≠0 je potreben za interpretacijo kvadratne enačbe, ne za identiteto.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D=b²−4ac",
+          "pregledani_pogoji": "a≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -11332,13 +11504,21 @@
       "prica": "example := fun_018 2 4 1 3 (by norm_num)",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c x : ℝ) (ha : a ≠ 0) : a*x^2+b*x+c=a*(x+b/(2*a))^2-(b^2-4*a*c)/(4*a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Temenska oblika z neničelnim vodilnim koeficientom je dokazana; interpretacija ekstremov je ločena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ax²+bx+c=a(x+b/(2a))²−D/(4a)",
+          "pregledani_pogoji": "a≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -11362,14 +11542,22 @@
       "obseg_osnutka": "Vietovi formuli za oba korena iz obrazca z večkratnostjo in faktorizacija kvadratnega polinoma nad poljem, če obstaja kvadratni koren diskriminante.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{K : Type} [Field K] [NeZero (2 : K)] (a b c d : K) (ha : a ≠ 0) (hd : d*d = b^2-4*a*c) :\n    (-b+d)/(2*a)+(-b-d)/(2*a)= -b/a ∧\n    ((-b+d)/(2*a))*((-b-d)/(2*a))=c/a ∧\n    (∀ x : K, a*x^2+b*x+c=a*(x-(-b+d)/(2*a))*(x-(-b-d)/(2*a)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vietovi formuli in faktorizacija za izbrani koren diskriminante, tudi d=0. Pri realni domeni je treba preveriti obstoj d in pri uporabi obrat povezati z ničlami.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x₁+x₂=−b/a; x₁x₂=c/a",
+          "pregledani_pogoji": "a≠0; korena z večkratnostjo",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -11421,14 +11609,35 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a x1 x2 x : ℝ) (ha : 0<a) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x<x1 ∨ x2<x) ∧ (0≤a*(x-x1)*(x-x2) ↔ x≤x1 ∨ x2≤x) ∧ (a*(x-x1)*(x-x2)<0 ↔ x1<x ∧ x<x2) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x1≤x ∧ x≤x2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Oba predznaka pri različnih korenih in D<0 sta pokrita; dvojna ničla je eksplicitno obravnavana le za pozitiven a. Manjkata negativna veja in povezava s faktorizacijo konkretnega polinoma.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "pri dveh različnih ničlah ima predznak a zunaj korenov in nasprotni med njima",
+          "pregledani_pogoji": "D>0; D=0 in D<0 posebej",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_negativni_vodilni",
+              "formalni_tip": "(a x1 x2 x : ℝ) (ha : a<0) (h12 : x1<x2) : (0<a*(x-x1)*(x-x2) ↔ x1<x ∧ x<x2) ∧ (0≤a*(x-x1)*(x-x2) ↔ x1≤x ∧ x≤x2) ∧ (a*(x-x1)*(x-x2)<0 ↔ x<x1 ∨ x2<x) ∧ (a*(x-x1)*(x-x2)≤0 ↔ x≤x1 ∨ x2≤x)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_diskriminanta_neg",
+              "formalni_tip": "(a b c : ℝ) (hD : b^2-4*a*c<0) : (0<a → ∀ x,0<a*x^2+b*x+c) ∧ (a<0 → ∀ x,a*x^2+b*x+c<0)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_020_dvojna_nicla",
+              "formalni_tip": "(a p x : ℝ) (ha : 0<a) : (0<a*(x-p)^2 ↔ x≠p) ∧ 0≤a*(x-p)^2 ∧ ¬a*(x-p)^2<0 ∧ (a*(x-p)^2≤0 ↔ x=p)"
+            }
+          ]
+        }
       }
     },
     {
@@ -11452,13 +11661,21 @@
       "obseg_osnutka": "Injektivnost eksponentne funkcije.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a u v : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : a^u = a^v ↔ u=v",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Injektivnost realne potence za pozitivno osnovo različno od 1, obe smeri.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^u=a^v ↔ u=v",
+          "pregledani_pogoji": "a>0, a≠1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -11483,13 +11700,21 @@
       "obseg_osnutka": "Oba intervala osnove, obrnjena neenakost.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a u v : ℝ) : (1 < a → (a^u < a^v ↔ u<v)) ∧ (0 < a → a < 1 → (a^u < a^v ↔ v<u))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Stroga primerjava pri osnovi večji od 1 in med 0 ter 1 z obratom smeri.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^u<a^v ↔ u<v",
+          "pregledani_pogoji": "a>1; pri 0<a<1 obratno; [VR] neenačbe",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -11514,14 +11739,22 @@
       "obseg_osnutka": "Eksponentna rast v ekvivalentnih zapisih.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(N q t : ℝ) (hq : 0<q) : N*Real.exp (t*Real.log q)=N*q^t",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Eksponentni in potenčni zapis sta enaka za q>0; N>0 je modelni pogoj, rast/padanje zahteva primerjavo q z 1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "N(t)=N₀e^(kt)=N₀q^t",
+          "pregledani_pogoji": "N₀>0,q>0,k=ln q",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12452,14 +12685,22 @@
       "obseg_osnutka": "Menjava logaritemske osnove.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hb : 0 < b) (hb1 : b ≠ 1) (hx : 0 < x) : Real.logb a x=Real.logb b x / Real.logb b a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Menjava obeh pozitivnih osnov, različnih od 1, za pozitiven argument.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a x=log_b x/log_b a",
+          "pregledani_pogoji": "a,b>0, a,b≠1,x>0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12484,14 +12725,22 @@
       "obseg_osnutka": "Monotonost logaritma na pozitivni domeni v obeh primerih.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℝ) : (1<a → StrictMonoOn (Real.logb a) (Set.Ioi 0)) ∧ (0<a → a<1 → StrictAntiOn (Real.logb a) (Set.Ioi 0))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Stroga monotonost oziroma antitonost na pozitivni polosi implicira primerjalno pravilo; pri runtime izpelji obe smeri z dokazom članstva v domeni.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a u<log_a v ↔ u<v",
+          "pregledani_pogoji": "u,v>0,a>1; pri 0<a<1 obratno",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12515,13 +12764,21 @@
       "obseg_osnutka": "Obstoj in enoličnost deljenja polinomov nad realnimi števili.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(p q : ℝ[X]) (hq : q≠0) : (∃ k r : ℝ[X], p=q*k+r ∧ (r=0 ∨ r.degree<q.degree)) ∧ ∀ k r k' r' : ℝ[X], p=q*k+r → (r=0 ∨ r.degree<q.degree) → p=q*k'+r' → (r'=0 ∨ r'.degree<q.degree) → k=k' ∧ r=r'",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obstoj in enoličnost kvocienta/ostanka nad realnimi polinomi z neničelnim deliteljem; za splošno polje je podpis ožji od besedila.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p=q·s+r; deg r<deg q ali r=0",
+          "pregledani_pogoji": "q≠0; koeficienti nad poljem",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12545,14 +12802,22 @@
       "obseg_osnutka": "Izrek o ostanku, polinomski zapis.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(p : ℝ[X]) (a : ℝ) : p %ₘ (X-C a)=C (p.eval a) ∧ p=(X-C a)*(p /ₘ (X-C a))+C (p.eval a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Ostanek pri deljenju z moničnim linearnim faktorjem in razcep polinoma sta eksplicitna.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p(x)=(x−a)q(x)+p(a)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12576,13 +12841,21 @@
       "obseg_osnutka": "Izrek o ničli in deljivosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(p : ℝ[X]) (a : ℝ) : p.eval a=0 ↔ X-C a ∣ p",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Faktorski izrek v obe smeri nad realnimi polinomi.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p(a)=0 ↔ (x−a) deli p(x)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12617,14 +12890,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c d t x : ℝ) : a*x^3+b*x^2+c*x+d=(x-t)*(a*x^2+(a*t+b)*x+((a*t+b)*t+c))+(((a*t+b)*t+c)*t+d) ∧ ((a*t+b)*t+c)*t+d=a*t^3+b*t^2+c*t+d",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Kubični Horner in splošni eval korak sta dokazana; manjka izrek o celotni rekurziji po seznamu koeficientov in natančni interpretaciji končnega ostanka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "b_n=a_n; b_k=a_k+t b_(k+1); p(t)=b_0",
+          "pregledani_pogoji": "n≥0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_033_horner_korak",
+              "formalni_tip": "(p : ℝ[X]) (a t : ℝ) : (p*Polynomial.X+Polynomial.C a).eval t=p.eval t*t+a"
+            }
+          ]
+        }
       }
     },
     {
@@ -12648,14 +12934,22 @@
       "obseg_osnutka": "Delno: obstoj kompleksne ničle; število ničel z večkratnostjo še odprto.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(p : ℂ[X]) (hp : 1≤p.natDegree) : ∃ z : ℂ, p.eval z=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazan obstoj kompleksne ničle pri pozitivni stopnji, ne n ničel z večkratnostjo ali popolna faktorizacija.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "polinom stopnje n ima n kompleksnih ničel z večkratnostjo",
+          "pregledani_pogoji": "n≥1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -12694,14 +12988,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(p : ℝ[X]) (a b : ℝ) (h : ∀ x∈Set.Ioo a b, p.eval x≠0) (x y : ℝ) (hx : x∈Set.Ioo a b) (hy : y∈Set.Ioo a b) : 0<p.eval x*p.eval y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Stalen predznak na intervalu brez ničel in pozitivnost sode potence; manjka lokalni razcep s faktorjem (x-r)^m, lih primer in povezava z večkratnostjo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "predznak preide čez ničlo lihe večkratnosti, ne čez sodo",
+          "pregledani_pogoji": "lokalno okoli izolirane ničle",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_035_soda_potenca",
+              "formalni_tip": "(x r : ℝ) (n : ℕ) (hx : x≠r) : 0<(x-r)^(2*n)"
+            }
+          ]
+        }
       }
     },
     {
@@ -12736,7 +13043,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -12744,7 +13051,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b≤0) (n : ℕ) : (∃ z ∈ Set.Icc (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1 (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2, f z=0) ∧ (Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).2-(Evklid.Lekcije.MAT_SS_4.ZvezneFunkcijeInBisekcija.bisekcija f a b n).1=(b-a)/2^n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Bisekcija ohrani obstoj ničle in dolžino; dodatno strogi predznak zagotovi notranjo ničlo. Pred uporabo preveri zveznost in začetni interval.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f(a)f(b)<0 ⇒ obstaja ničla v (a,b); po n razpolovitvah dolžina (b−a)/2^n",
+          "pregledani_pogoji": "a<b, zveznost na [a,b]; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_fun_036_stroga_nicla",
+              "formalni_tip": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) (h : f a*f b<0) : ∃ c∈Set.Ioo a b,f c=0"
+            }
+          ]
+        }
       }
     },
     {
@@ -13036,7 +13356,7 @@
       "obseg_osnutka": "Delno: vodoravni asimptoti; poli in luknje posebej.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -13044,7 +13364,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(P Q : ℝ[X]) : (P.degree<Q.degree → Tendsto (fun x => P.eval x/Q.eval x) atTop (𝓝 0) ∧ Tendsto (fun x => P.eval x/Q.eval x) atBot (𝓝 0)) ∧ (P.degree=Q.degree → Tendsto (fun x => P.eval x/Q.eval x) atTop (𝓝 (P.leadingCoeff/Q.leadingCoeff)) ∧ Tendsto (fun x => P.eval x/Q.eval x) atBot (𝓝 (P.leadingCoeff/Q.leadingCoeff)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Limiti pri obeh neskončnostih za nižjo ali enako stopnjo sta dokazana, vendar ni navpičnih asimptot, odstranljivih lukenj ali varovala Q≠0 za šolsko uporabo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "pri okrajšanem p/q: navpične pri realnih ničlah q; vodoravna 0 pri deg p<deg q, razmerje vodilnih koeficientov pri enakih stopnjah",
+          "pregledani_pogoji": "p,q brez skupnih faktorjev; luknje iz izvirne domene ločeno",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13068,14 +13396,22 @@
       "obseg_osnutka": "Asimptota količnika na obeh neskončnih koncih.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(P Q K R : ℝ[X]) (h : P=Q*K+R) (hd : R.degree<Q.degree) : Tendsto (fun x => P.eval x/Q.eval x-K.eval x) atTop (𝓝 0) ∧ Tendsto (fun x => P.eval x/Q.eval x-K.eval x) atBot (𝓝 0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Pri polinomski delitvi in nižji stopnji ostanka sta dokazani obe limiti razlike; za poševno asimptoto dodatno preveri Q≠0 in deg K=1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p/q=s+r/q ⇒ f(x)−s(x)→0 pri x→±∞",
+          "pregledani_pogoji": "deg r<deg q; za poševno asimptoto deg s=1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13097,13 +13433,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Osnovna trigonometrična identiteta za vse realne kote.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin²x+cos²x=1",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13129,14 +13473,22 @@
       "obseg_osnutka": "Tangens in kotangens, šolske domene.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : (Real.cos x ≠ 0 → Real.tan x=Real.sin x/Real.cos x) ∧ (Real.sin x ≠ 0 → Real.cot x=Real.cos x/Real.sin x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Oba količnika sta pogojena z neničelnim imenovalcem; poli ostanejo brez vrednosti v šolski semantiki.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "tan x=sin x/cos x; cot x=cos x/sin x",
+          "pregledani_pogoji": "ustrezni imenovalec≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13160,14 +13512,22 @@
       "obseg_osnutka": "Tangensova identiteta s pogojem domene.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (hx : Real.cos x≠0) : 1+Real.tan x^2=1/Real.cos x^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Identiteta velja ob cos x≠0, kar tudi varuje kvadrat imenovalca.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "1+tan²x=1/cos²x",
+          "pregledani_pogoji": "cos x≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13193,14 +13553,22 @@
       "obseg_osnutka": "Sodost/lihost in perioda sinusa ter kosinusa; perioda tangensa z neničelnim kosinusom v obeh točkah.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sin (-x)= -Real.sin x ∧ Real.cos (-x)=Real.cos x ∧ Real.sin (x+2*Real.pi)=Real.sin x ∧ Real.cos (x+2*Real.pi)=Real.cos x ∧ (Real.cos x ≠ 0 → Real.cos (x+Real.pi) ≠ 0 ∧ Real.tan (x+Real.pi)=Real.tan x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Sodost/lihost in korak periode 2π oziroma π s prenosom domene tangensa; celoštevilske večkratnike je treba izpeljati, ne samodejno predpostaviti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin(−x)=−sin x; cos(−x)=cos x; sin(x+2π)=sin x; cos(x+2π)=cos x; tan(x+π)=tan x",
+          "pregledani_pogoji": "tangens le kjer definiran",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13224,14 +13592,22 @@
       "obseg_osnutka": "Komplementarna kota.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sin (Real.pi/2-x)=Real.cos x ∧ Real.cos (Real.pi/2-x)=Real.sin x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe identiteti komplementarnega kota v radianih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin(π/2−x)=cos x; cos(π/2−x)=sin x",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13256,13 +13632,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y : ℝ) : Real.sin (x+y)=Real.sin x*Real.cos y+Real.cos x*Real.sin y ∧ Real.sin (x-y)=Real.sin x*Real.cos y-Real.cos x*Real.sin y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Adicijski formuli sinusa za vsoto in razliko.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin(x±y)=sin x cos y±cos x sin y",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13287,13 +13671,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y : ℝ) : Real.cos (x+y)=Real.cos x*Real.cos y-Real.sin x*Real.sin y ∧ Real.cos (x-y)=Real.cos x*Real.cos y+Real.sin x*Real.sin y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Adicijski formuli kosinusa z ustreznima predznakoma.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "cos(x±y)=cos x cos y∓sin x sin y",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13318,14 +13710,22 @@
       "obseg_osnutka": "Obe adicijski formuli tangensa; izrecno vsi šolski pogoji.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y : ℝ) (hx : Real.cos x ≠ 0) (hy : Real.cos y ≠ 0) :\n    (Real.cos (x+y) ≠ 0 → 1-Real.tan x*Real.tan y ≠ 0 →\n      Real.tan (x+y)=(Real.tan x+Real.tan y)/(1-Real.tan x*Real.tan y)) ∧\n    (Real.cos (x-y) ≠ 0 → 1+Real.tan x*Real.tan y ≠ 0 →\n      Real.tan (x-y)=(Real.tan x-Real.tan y)/(1+Real.tan x*Real.tan y))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vsota in razlika z eksplicitnimi domenami vseh tangensov in imenovalcev; ne uporabljaj totaliziranega tangensa pri polu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "tan(x±y)=(tan x±tan y)/(1∓tan x tan y)",
+          "pregledani_pogoji": "vsi tangensi definirani in imenovalec≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13350,13 +13750,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sin (2*x)=2*Real.sin x*Real.cos x ∧ Real.cos (2*x)=Real.cos x^2-Real.sin x^2 ∧ Real.cos (2*x)=1-2*Real.sin x^2 ∧ Real.cos (2*x)=2*Real.cos x^2-1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Dvojni kot sinusa in vse tri oblike kosinusa.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin 2x=2sin x cos x; cos 2x=cos²x−sin²x=1−2sin²x=2cos²x−1",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13380,14 +13788,22 @@
       "obseg_osnutka": "Kvadrata polovičnega kota in absolutni vrednosti kot kvadratna korena; predznak določa kvadrant.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sin (x/2)^2=(1-Real.cos x)/2 ∧ Real.cos (x/2)^2=(1+Real.cos x)/2 ∧ Real.sqrt ((1-Real.cos x)/2)=|Real.sin (x/2)| ∧ Real.sqrt ((1+Real.cos x)/2)=|Real.cos (x/2)|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Kvadratni formuli in nenegativni koren kot absolutna vrednost; za izbiro podpisanega sinusa/kosinusa ostaja potreben predznak na konkretnem intervalu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin²(x/2)=(1−cos x)/2; cos²(x/2)=(1+cos x)/2",
+          "pregledani_pogoji": "predznak pri korenjenju glede na kvadrant; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13409,13 +13825,21 @@
       "obseg_osnutka": "Identiteta in pogoj za šolsko deljenje.",
       "prica": "example := fun_050 0 (by simp)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (hx : Real.cos (x/2) ≠ 0) : Real.tan (x/2) = Real.sin x / (1 + Real.cos x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Formula je pogojena s cos(x/2)≠0; za izvajalnik je koristno eksplicitno dokazati ekvivalentni pogoj 1+cos x≠0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "tan(x/2)=sin x/(1+cos x)",
+          "pregledani_pogoji": "cos(x/2)≠0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13440,14 +13864,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y : ℝ) : Real.sin x+Real.sin y=2*Real.sin ((x+y)/2)*Real.cos ((x-y)/2) ∧ Real.sin x-Real.sin y=2*Real.cos ((x+y)/2)*Real.sin ((x-y)/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota in razlika sinusov sta pokriti z ustreznima faktorjema.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin x+sin y=2sin((x+y)/2)cos((x−y)/2)",
+          "pregledani_pogoji": "razlika sinusov analogno; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13471,14 +13903,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y : ℝ) : Real.cos x+Real.cos y=2*Real.cos ((x+y)/2)*Real.cos ((x-y)/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota kosinusov za poljubna realna kota.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "cos x+cos y=2cos((x+y)/2)cos((x−y)/2)",
+          "pregledani_pogoji": "[VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13502,14 +13942,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y : ℝ) : Real.cos x-Real.cos y= -2*Real.sin ((x+y)/2)*Real.sin ((x-y)/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razlika kosinusov z negativnim predznakom.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "cos x−cos y=−2sin((x+y)/2)sin((x−y)/2)",
+          "pregledani_pogoji": "[VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13531,13 +13979,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y : ℝ) : 2*Real.sin x*Real.cos y=Real.sin (x+y)+Real.sin (x-y) ∧ 2*Real.cos x*Real.cos y=Real.cos (x+y)+Real.cos (x-y) ∧ 2*Real.sin x*Real.sin y=Real.cos (x-y)-Real.cos (x+y)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vse tri produktne formule so dokazljive za realne kote.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "2sin x cos y=sin(x+y)+sin(x−y); 2cos x cos y=cos(x+y)+cos(x−y); 2sin x sin y=cos(x−y)−cos(x+y)",
+          "pregledani_pogoji": "[VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -13562,14 +14018,22 @@
       "obseg_osnutka": "Vrednosti sinusa in kosinusa v vseh petih kotih ter tangensa v štirih definiranih kotih; pri π/2 je kosinus nič.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": ": Real.sin 0=0 ∧ Real.cos 0=1 ∧ Real.tan 0=0 ∧ Real.sin (Real.pi/2)=1 ∧ Real.cos (Real.pi/2)=0 ∧ Real.sin (Real.pi/6)=1/2 ∧ Real.cos (Real.pi/6)=Real.sqrt 3/2 ∧ Real.tan (Real.pi/6)=Real.sqrt 3/3 ∧ Real.sin (Real.pi/4)=Real.sqrt 2/2 ∧ Real.cos (Real.pi/4)=Real.sqrt 2/2 ∧ Real.tan (Real.pi/4)=1 ∧ Real.sin (Real.pi/3)=Real.sqrt 3/2 ∧ Real.cos (Real.pi/3)=1/2 ∧ Real.tan (Real.pi/3)=Real.sqrt 3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Sinus in kosinus vseh navedenih posebnih kotov ter tangens, razen nedovoljene vrednosti π/2.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin in cos pri 0,π/6,π/4,π/3,π/2; tangens iz količnika",
+          "pregledani_pogoji": "tangens pri π/2 ni definiran",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14438,14 +14902,22 @@
       "obseg_osnutka": "Omejene inverzne veje sinusa in kosinusa ter arkustangens na celotni ℝ.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : (x∈Set.Icc (-1:ℝ) 1 → Real.arcsin x∈Set.Icc (-(Real.pi/2)) (Real.pi/2) ∧ Real.sin (Real.arcsin x)=x ∧ Real.arccos x∈Set.Icc 0 Real.pi ∧ Real.cos (Real.arccos x)=x) ∧ Real.arctan x∈Set.Ioo (-(Real.pi/2)) (Real.pi/2) ∧ Real.tan (Real.arctan x)=x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Območja vrednosti in desne inverzije so pokriti. Za poln bijektivni opis na omejenih vejah potrebujemo še leve inverzije in monotonost.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "arcsin: [−1,1]→[−π/2,π/2]; arccos: [−1,1]→[0,π]; arctan: ℝ→(−π/2,π/2)",
+          "pregledani_pogoji": "inverz na omejenih vejah; grafi [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14471,14 +14943,22 @@
       "obseg_osnutka": "Amplituda, osnovna perioda in zaloga vrednosti v ekvivalentnem zapisu faze.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(A b c d : ℝ) (hA : A≠0) (hb : b≠0) : Evklid.Lekcije.MAT_SS_3.GrafiKotnihFunkcij.OsnovnaPerioda (fun x => A*Real.sin (b*(x-c))+d) (2*Real.pi/|b|) ∧ (∀ x, A*Real.sin (b*(x-c))+d∈Set.Icc (d-|A|) (d+|A|)) ∧ ∀ y∈Set.Icc (d-|A|) (d+|A|), ∃ x, A*Real.sin (b*(x-c))+d=y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Perioda in točna zaloga vrednosti za A sin(b(x−c))+d; zapis faze se razlikuje od Bx+C, zato mora adapter pravilno pretvoriti C v −B c.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "A sin(Bx+C)+D: amplituda abs(A), perioda 2π/abs(B), srednica D",
+          "pregledani_pogoji": "A,B≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14502,14 +14982,22 @@
       "obseg_osnutka": "Računska pravila končnih limit.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f g : ℝ → ℝ) (a A B : ℝ) (hf : Tendsto f (𝓝[≠] a) (𝓝 A)) (hg : Tendsto g (𝓝[≠] a) (𝓝 B)) : Tendsto (fun x => f x+g x) (𝓝[≠] a) (𝓝 (A+B)) ∧ Tendsto (fun x => f x-g x) (𝓝[≠] a) (𝓝 (A-B)) ∧ Tendsto (fun x => f x*g x) (𝓝[≠] a) (𝓝 (A*B)) ∧ (B≠0 → Tendsto (fun x => f x/g x) (𝓝[≠] a) (𝓝 (A/B)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Štiri pravila končnih punktiranih limit, količnik le ob B≠0; ne posplošuj na nedoločene oblike ali neskončne limite.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "lim(f±g)=F±G; lim(fg)=FG; lim(f/g)=F/G",
+          "pregledani_pogoji": "končni limiti F,G; G≠0 za količnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14534,14 +15022,22 @@
       "obseg_osnutka": "Zveznost v točki.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a : ℝ) (hf : ContinuousAt f a) : Tendsto f (𝓝 a) (𝓝 (f a))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Zveznost v a da limito f(a); punktirano šolsko limito dobimo z omejitvijo filtra.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "lim(x→a) f(x)=f(a)",
+          "pregledani_pogoji": "f zvezna v a",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14565,14 +15061,22 @@
       "obseg_osnutka": "Dvostranska in enostranski limiti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a L : ℝ) : Tendsto f (𝓝[≠] a) (𝓝 L) ↔ Tendsto f (𝓝[<] a) (𝓝 L) ∧ Tendsto f (𝓝[>] a) (𝓝 L)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Ekvivalenca dvostranske in obeh enostranskih limit na ℝ z isto vrednostjo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "dvostranska limita obstaja ↔ enostranski obstajata in sta enaki",
+          "pregledani_pogoji": "a je stekališče z obeh strani",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14597,14 +15101,22 @@
       "obseg_osnutka": "Tri standardne limite pri ničli: sinus, naravna eksponentna funkcija in logaritem 1+x; dokaz zadnjih dveh prek odvoda.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": ": Tendsto (fun x : ℝ => Real.sin x/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => (Real.exp x-1)/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => Real.log (1+x)/x) (𝓝[≠] 0) (𝓝 1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vse tri posebne limite pri 0; logaritemski argument mora biti pozitiven v okolici, kot v radianih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "lim(x→0) sin x/x=1; lim(x→0)(e^x−1)/x=1; lim(x→0) ln(1+x)/x=1",
+          "pregledani_pogoji": "radiani; v ustrezni domeni",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14629,13 +15141,21 @@
       "obseg_osnutka": "Vmesna vrednost in ekstremi na zaprtem intervalu.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∀ y∈Set.uIcc (f a) (f b), ∃ x∈Set.Icc a b, f x=y) ∧ (∃ m M : ℝ, (∃ x∈Set.Icc a b, f x=m) ∧ (∃ x∈Set.Icc a b, f x=M) ∧ f '' Set.Icc a b=Set.Icc m M)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vmesna vrednost in dosežena minimum/maksimum na nepraznem kompaktnem intervalu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "vmesna vrednost in obstoj maksimuma/minimuma",
+          "pregledani_pogoji": "zvezna funkcija na zaprtem omejenem nepraznem intervalu; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -14659,7 +15179,7 @@
       "obseg_osnutka": "Delno: konkretna splošna družina hiperbol; kriterij poševne asimptote za poljubno funkcijo še odprt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -14667,7 +15187,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (ha : 0<a) (hb : 0<b) : Tendsto (fun x => b/a*x-b/a*Real.sqrt (x^2-a^2)) atTop (𝓝 0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazan zgolj konkreten hiperbolični primer na +∞; splošna nujnost/zadostnost formul za k,n in veja −∞ manjkajo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "k=lim(x→±∞) f(x)/x; n=lim(x→±∞)(f(x)−kx)",
+          "pregledani_pogoji": "obe končni na isti strani; k=0 vodoravna",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15062,13 +15590,21 @@
       "obseg_osnutka": "Splošni člen aritmetičnega zaporedja.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=d) (n : ℕ) (hn : 1 ≤ n) : a n=a 1+((n:ℝ)-1)*d",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Aritmetična rekurzija od indeksa 1 da splošni člen, s pravilno realno pretvorbo n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a_n=a₁+(n−1)d",
+          "pregledani_pogoji": "n≥1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15093,14 +15629,22 @@
       "obseg_osnutka": "Vsota aritmetičnega zaporedja.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)-a n=d) (n : ℕ) (hn : 1 ≤ n) : ∑ k ∈ Finset.range n, a (k+1) = n/2*(a 1+a n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota od a1 do an z n≥1; n=0 ni v deklarirani šolski domeni.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S_n=n(a₁+a_n)/2",
+          "pregledani_pogoji": "n≥1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15124,13 +15668,21 @@
       "obseg_osnutka": "Splošni člen iz multiplikativne rekurzije, tudi pri q=0 in ničelnih členih.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) (hn : 1 ≤ n) : a n=a 1*q^(n-1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Rekurzija tudi za q=0 je dokazana z naravno potenco; pri n=1 in q=0 izpiši a1, ne šolsko nedovoljeno 0^0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a_n=a₁q^(n−1)",
+          "pregledani_pogoji": "n≥1; q=0 in n=1 posebej v šolski semantiki",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15155,14 +15707,22 @@
       "obseg_osnutka": "Končna geometrijska vsota iz rekurzije; q≠1 in q=1, tudi ničelni členi.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n+1)=a n*q) (n : ℕ) : (q ≠ 1 → (∑ k ∈ Finset.range n, a (k+1))=a 1*((1-q^n)/(1-q))) ∧ (q=1 → (∑ k ∈ Finset.range n, a (k+1))=n*a 1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obe veji q=1 in q≠1 ter prazna vsota; pri n=0 obravnavaj neposredno 0 in ne prikazuj 0^0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S_n=a₁(1−q^n)/(1−q)",
+          "pregledani_pogoji": "q≠1; pri q=1 je n a₁",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15188,14 +15748,22 @@
       "obseg_osnutka": "Geometrijska vrsta: konvergenca, vsota in trivialni primer.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a q : ℝ) : (|q| < 1 → Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 (a/(1-q)))) ∧ (a ≠ 0 → ((∃ L, Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S a q) atTop (𝓝 L)) ↔ |q| < 1)) ∧ Tendsto (Evklid.Lekcije.MAT_SS_4.GeometrijskaVrsta.S 0 q) atTop (𝓝 0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Konvergenca in njena nujnost pri a≠0 ter posebna ničelna vrsta sta pokriti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=a₁/(1−q)",
+          "pregledani_pogoji": "abs(q)<1; če a₁=0 trivialno konvergira za vsak q",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15229,7 +15797,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15237,7 +15805,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(q : ℝ) (hq : |q| < 1) : Tendsto (fun n : ℕ => q^n) atTop (𝓝 0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Konvergenca pri |q|<1 ter eksplicitni sodi/lihi členi pri ±1; manjka formalni dokaz neobstoja limite pri q=−1 in divergiranja pri |q|>1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "q^n→0",
+          "pregledani_pogoji": "abs(q)<1; q=±1 in abs(q)>1 ločeno",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_006_robna_kolicnika",
+              "formalni_tip": "(n : ℕ) : (1:ℝ)^n=1 ∧ (-1:ℝ)^(2*n)=1 ∧ (-1:ℝ)^(2*n+1)= -1"
+            }
+          ]
+        }
       }
     },
     {
@@ -15261,14 +15842,22 @@
       "obseg_osnutka": "Limita recipročnega zaporedja.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": ": Tendsto (fun n : ℕ => 1/(n:ℝ)) atTop (𝓝 0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Limita recipročne vrednosti naravnih indeksov; indeks 0 je v Lean totaliziran, pri šolskem zapisu začni z n≥1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "1/n→0",
+          "pregledani_pogoji": "n→∞",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15310,14 +15899,31 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) : ((∀ n, 0≤a (n+1)-a n) ↔ Monotone a) ∧ ((∀ n, a (n+1)-a n≤0) ↔ Antitone a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vse štiri ekvivalence med sosednjimi razlikami in globalno monotonostjo so pokrite.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a_(n+1)−a_n≥0 ⇒ nepadajoče",
+          "pregledani_pogoji": "za vsak n; strogi in obratni znaki posebej",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_008_stroga_monotonost",
+              "formalni_tip": "(a : ℕ → ℝ) : (∀ n,0<a (n+1)-a n) ↔ StrictMono a"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_seq_008_strogo_padanje",
+              "formalni_tip": "(a : ℕ → ℝ) : (∀ n,a (n+1)-a n<0) ↔ StrictAnti a"
+            }
+          ]
+        }
       }
     },
     {
@@ -15342,14 +15948,22 @@
       "obseg_osnutka": "Konvergenca navzgor omejenega nepadajočega in navzdol omejenega nenaraščajočega zaporedja.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℕ → ℝ) : (Monotone a → BddAbove (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) ∧ (Antitone a → BddBelow (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe različici izreka monotonosti in omejenosti realnega zaporedja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "monotono in omejeno ⇒ konvergentno",
+          "pregledani_pogoji": "realno zaporedje",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15374,13 +15988,21 @@
       "obseg_osnutka": "Enostavno in obrestnoobrestno računanje.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(G : ℕ → ℝ) (i : ℝ) (h : ∀ n, G (n+1)=G n*(1+i)) (n : ℕ) : G n=G 0*(1+i)^n ∧ G 0+(n:ℝ)*(G 0*i)=G 0*(1+(n:ℝ)*i)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Sestavljena rast iz rekurzije in algebra enostavnih obresti; finančno domeno, vključno s pozitivnim rastnim faktorjem, mora adapter preveriti ločeno.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "K_n=K₀(1+ni) enostavno; K_n=K₀(1+i)^n obrestnoobrestno",
+          "pregledani_pogoji": "i periodna mera, n period",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15406,7 +16028,7 @@
       "obseg_osnutka": "Konformna obrestna mera in relativna mera, ki v m enakih periodah sešteje letno mero; primerjava sestavljenih obresti še odprta.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15414,7 +16036,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(G r : ℝ) (m n : ℕ) (hr : 0<r) (hm : m≠0) : G*(r^((1:ℝ)/m))^(m*n)=G*r^n ∧ ((r-1)/(m:ℝ))*(m:ℝ)=r-1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Dokazana ekvivalenca konformnega faktorja po m·n periodah ter relativna mera; eksplicitna stopnja je faktor minus 1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "i_rel=i_letna/m; i_konf=(1+i_letna)^(1/m)−1",
+          "pregledani_pogoji": "m>0 celo, 1+i_letna>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15438,14 +16068,22 @@
       "obseg_osnutka": "Anuiteta pri pozitivni obrestni meri in primer brez obresti za n≥1; ekvivalentni algebrski zapis.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(G r a : ℝ) (n : ℕ) (hn : n≠0) : (1<r → (G*r^n=a*((r^n-1)/(r-1)) ↔ a=G*(r^n*(r-1)/(r^n-1)))) ∧ (G=(n:ℝ)*a ↔ a=G/n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Formula za anuiteto pri r>1 in ničelni meri; izvirno časovno zaporedje plačil in povezava r=1+i naj bosta del modela, ne zgolj algebra.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "A=K₀ i/(1−(1+i)^(−n))",
+          "pregledani_pogoji": "n≥1, i>0, plačilo ob koncu periode; i=0: K₀/n",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15470,14 +16108,22 @@
       "obseg_osnutka": "Rekurzija in zaprta oblika dolga pri r≠1 ter linearno zmanjševanje dolga pri r=1.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(D : ℕ → ℝ) (G r a : ℝ) (h0 : D 0=G) (h : ∀ k, D (k+1)=D k*r-a) (n : ℕ) : (r≠1 → D n=G*r^n-a*((r^n-1)/(r-1))) ∧ (r=1 → D n=G-(n:ℝ)*a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Rekurzija dolga in zaprti obliki pri r=1 oziroma r≠1; obrestni del in finančne omejitve salda še potrebujejo izrecen zapis.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "B_(k+1)=B_k(1+i)−A; obresti=iB_k",
+          "pregledani_pogoji": "enaka mera in perioda, brez dodatnih stroškov",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15502,14 +16148,22 @@
       "obseg_osnutka": "Definicija odvoda z limito diferenčnega količnika.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (x v : ℝ) : HasDerivAt f v x ↔ Tendsto (fun t : ℝ => (f (x+t)-f x)/t) (𝓝[≠] 0) (𝓝 v)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Odvod je ekvivalenten limiti diferenčnega količnika na punktiranem filtru.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f′(x)=lim(h→0)(f(x+h)−f(x))/h",
+          "pregledani_pogoji": "če limita obstaja",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15533,14 +16187,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(c x : ℝ) : HasDerivAt (fun x : ℝ => x) 1 x ∧ HasDerivAt (fun _ : ℝ => c) 0 x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Konstanta in identiteta s pravilnima odvodoma v vseh realnih točkah.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(c)=0; D(x)=1",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15566,14 +16228,22 @@
       "obseg_osnutka": "Naravni, celi in realni eksponenti z ločenimi pogoji.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(n : ℕ) (k : ℤ) (p x : ℝ) : HasDerivAt (fun t : ℝ => t^n) (n*x^(n-1)) x ∧ (x ≠ 0 → HasDerivAt (fun t : ℝ => t^k) (k*x^(k-1)) x) ∧ (0 < x → HasDerivAt (fun t : ℝ => t^p) (p*x^(p-1)) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Naravne, celoštevilske in realne potence s potrebnimi pogoji; pri n=0 posebej izpiši odvod konstante 0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(x^n)=n x^(n−1)",
+          "pregledani_pogoji": "n≥1 naraven; za negativni celi x≠0; za realni eksponent x>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15598,14 +16268,22 @@
       "obseg_osnutka": "Linearnost odvoda.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {u v x : ℝ} (a b : ℝ) (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) : HasDerivAt (fun t => a*f t+b*g t) (a*u+b*v) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Linearna kombinacija obeh odvedljivih funkcij v isti točki.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(af+bg)=af′+bg′",
+          "pregledani_pogoji": "f,g odvedljivi",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15629,14 +16307,22 @@
       "obseg_osnutka": "Produktno pravilo.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) : HasDerivAt (fun t => f t*g t) (u*g x+f x*v) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Produktno pravilo s pravilno vrednostjo obeh funkcij v točki.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(fg)=f′g+fg′",
+          "pregledani_pogoji": "f,g odvedljivi",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15975,14 +16661,22 @@
       "obseg_osnutka": "Verižno pravilo.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u (g x)) (hg : HasDerivAt g v x) : HasDerivAt (fun t => f (g t)) (u*v) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Verižno pravilo z odvodom zunanje funkcije v g(x).",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(f∘g)(x)=f′(g(x))g′(x)",
+          "pregledani_pogoji": "odvedljivost na ustreznih mestih",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16007,14 +16701,22 @@
       "obseg_osnutka": "Odvoda eksponentnih funkcij.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x : ℝ) : HasDerivAt Real.exp (Real.exp x) x ∧ (0 < a → HasDerivAt (fun t : ℝ => a^t) (a^x*Real.log a) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Eksponentni odvod tudi pri a=1; splošna baza mora biti pozitivna, pri a=1 je odvod 0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(e^x)=e^x; D(a^x)=a^x ln a",
+          "pregledani_pogoji": "a>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16038,14 +16740,22 @@
       "obseg_osnutka": "Odvod naravnega logaritma in logaritma s pozitivno osnovo, različno od 1, v zapisu ln x / ln a.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.log (1/x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t => Real.log t/Real.log a) (1/(x*Real.log a)) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Naravni logaritem pri x>0 in splošna pozitivna osnova a≠1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(ln x)=1/x; D(log_a x)=1/(x ln a)",
+          "pregledani_pogoji": "x>0,a>0,a≠1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16070,14 +16780,22 @@
       "obseg_osnutka": "Odvod kvadratnega korena na pozitivni domeni.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (hx : 0<x) : HasDerivAt Real.sqrt (1/(2*Real.sqrt x)) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Odvod realnega korena pri x>0; x=0 ni dovoljena točka te formule.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(√x)=1/(2√x)",
+          "pregledani_pogoji": "x>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16102,14 +16820,22 @@
       "obseg_osnutka": "Odvodi sinusa, kosinusa, tangensa in kotangensa z izrecnima pogojema imenovalcev.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x ∧ (Real.cos x≠0 → HasDerivAt Real.tan (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt Real.cot (-1/Real.sin x^2) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsi štirje odvodi z varovali pri tan/cot; radiani.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(sin x)=cos x; D(cos x)=−sin x; D(tan x)=1/cos²x; D(cot x)=−1/sin²x",
+          "pregledani_pogoji": "radiani; imenovalci≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16142,13 +16868,26 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (h : |x| < 1) : HasDerivAt Real.arcsin (1 / Real.sqrt (1-x^2)) x ∧ HasDerivAt Real.arccos (-(1 / Real.sqrt (1-x^2))) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Arcsin in arccos le v notranjosti [-1,1], arctan na celotni ℝ.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(arcsin x)=1/√(1−x²); D(arccos x)=−1/√(1−x²); D(arctan x)=1/(1+x²)",
+          "pregledani_pogoji": "prvi dve abs(x)<1; uporabna dopolnitev",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.der_012_arctan",
+              "formalni_tip": "(x : ℝ) : HasDerivAt Real.arctan (1/(1+x^2)) x"
+            }
+          ]
+        }
       }
     },
     {
@@ -16173,7 +16912,7 @@
       "obseg_osnutka": "Delno: implicitni odvod krožnice; splošni izrek z parcialnima odvodoma še odprt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16181,7 +16920,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{y : ℝ → ℝ} {x v C : ℝ} (hy : HasDerivAt y v x) (he : ∀ᶠ t in 𝓝 x, t^2+y t^2=C) : 2*x+2*y x*v=0 ∧ (y x≠0 → v= -x/y x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Implicitni odvod samo krožne enačbe x²+y²=C; manjka splošna verižna formula za F in dokaz pogoja parcialnega odvoda.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "F(x,y(x))=0 ⇒ y′=−F_x/F_y",
+          "pregledani_pogoji": "diferenciabilnost, F_y≠0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16206,14 +16953,22 @@
       "obseg_osnutka": "Tangenta kot afina funkcija skozi točko z danim naklonom.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a v : ℝ) (_h : HasDerivAt f v a) : (fun x => f a+v*(x-a)) a=f a ∧ HasDerivAt (fun x => f a+v*(x-a)) v a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Afina funkcija ima vrednost in odvod kot f v a; šolsko interpretacijo tangente kot lokalnega linearnega približka je treba povezati z definicijo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "y=f(a)+f′(a)(x−a)",
+          "pregledani_pogoji": "končen odvod",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16249,7 +17004,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16257,7 +17012,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(fa k a : ℝ) (hk : k≠0) : fa-(a-a)/k=fa ∧ (∀ x, fa-(x-a)/k=fa+(-1/k)*(x-a)) ∧ (1:ℝ)*1+k*(-1/k)=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Enačba normale pri k≠0 in algebra pravokotnosti; dodatni primer navpične normale ima koordinatno obliko, ne splošnega geometrijskega dokaza enoličnosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "y=f(a)−(x−a)/f′(a)",
+          "pregledani_pogoji": "f′(a)≠0; pri f′(a)=0 navpična",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_der_015_navpicna_normala",
+              "formalni_tip": "(a fa t : ℝ) : inner ℝ (!₂[1,0] : EuclideanSpace ℝ (Fin 2)) !₂[0,1]=0 ∧ (a,fa+t).1=a"
+            }
+          ]
+        }
       }
     },
     {
@@ -16281,7 +17049,7 @@
       "obseg_osnutka": "Delno: razlika kotov tangent in pravokotnost; manjši kot in izključitev pola posebej.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16289,7 +17057,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(α β k l : ℝ) (hα : Real.cos α≠0) (hβ : Real.cos β≠0) (hk : Real.tan α=k) (hl : Real.tan β=l) : Real.tan (β-α)=(l-k)/(1+k*l) ∧ (k*l= -1 → Real.cos (β-α)=0)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Tangens razlike in pravokotna veja; v šolski rabi prvi količnik ni definiran pri 1+kl=0, manjkata manjši kot in navpična tangenta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "kot med njunima tangentama v presečišču",
+          "pregledani_pogoji": "uporabi pravilo za premici, kjer sta tangenti določeni",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16314,7 +17090,7 @@
       "obseg_osnutka": "Delno: močnejša predpostavka globalnega odvoda; predznak odvoda.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16322,7 +17098,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {S : Set ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<g x) → StrictMonoOn f S) ∧ ((∀ x∈interior S, g x<0) → StrictAntiOn f S)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obe smeri zadostnega kriterija monotonosti; podpis zahteva odvedljivost povsod, močnejše od zveznosti na robovih in odvoda v notranjosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f′>0 na intervalu ⇒ strogo naraščanje; f′<0 ⇒ strogo padanje",
+          "pregledani_pogoji": "zveznost na robovih, odvedljivost v notranjosti",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16347,14 +17131,22 @@
       "obseg_osnutka": "Fermatov potrebni pogoj za notranji maksimum ali minimum na intervalu; obrat ni zatrjevan.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b c v : ℝ) (hc : c∈Set.Ioo a b) (hf : HasDerivAt f v c) : (IsMaxOn f (Set.Icc a b) c ∨ IsMinOn f (Set.Icc a b) c) → v=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Notranji ekstrem na zaprtem intervalu implicira v=0; lokalni ekstrem se zajame z dovolj majhnim intervalom, obrat ne velja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "lokalni ekstrem v notranjosti in odvedljivost ⇒ f′=0",
+          "pregledani_pogoji": "obrat ne velja",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16379,14 +17171,22 @@
       "obseg_osnutka": "Predznak prvega odvoda; močnejša predpostavka globalne odvedljivosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {a b c : ℝ} (hd : ∀ x, HasDerivAt f (g x) x) (hab : a<b) (hbc : b<c) : ((∀ x∈Set.Ioo a b, 0≤g x) → (∀ x∈Set.Ioo b c, g x≤0) → IsLocalMax f b) ∧ ((∀ x∈Set.Ioo a b, g x≤0) → (∀ x∈Set.Ioo b c, 0≤g x) → IsLocalMin f b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Nestroga predznaka dajeta lokalni ekstrem; zahtevana globalna odvedljivost je močnejša od šolske lokalne zveznosti/odvedljivosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f′ preide + v − ⇒ lokalni maksimum; − v + ⇒ minimum",
+          "pregledani_pogoji": "zveznost v točki in ustrezna predznaka v okolici",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16411,14 +17211,22 @@
       "obseg_osnutka": "Konveksnost in konkavnost; močnejša globalna odvedljivost.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g h : ℝ → ℝ} {S : Set ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (hS : Convex ℝ S) : ((∀ x∈interior S, 0<h x) → StrictConvexOn ℝ S f) ∧ ((∀ x∈interior S, h x<0) → StrictConcaveOn ℝ S f)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Stroga konveksnost in konkavnost iz predznaka drugega odvoda; globalna dvakratna odvedljivost je močnejša od lokalne.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f′′>0 ⇒ stroga konveksnost; f′′<0 ⇒ stroga konkavnost",
+          "pregledani_pogoji": "na intervalu; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16443,14 +17251,22 @@
       "obseg_osnutka": "Test drugega odvoda; močnejši globalni predpostavki.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g h : ℝ → ℝ} {a : ℝ} (h1 : ∀ x, HasDerivAt f (g x) x) (h2 : ∀ x, HasDerivAt g (h x) x) (ha : g a=0) : (0<h a → IsLocalMin f a) ∧ (h a<0 → IsLocalMax f a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Oba zadostna pogoja drugega odvoda; globalne predpostavke so močnejše od odvedljivosti v okolici.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f′(a)=0, f′′(a)>0 ⇒ lokalni min; f′′(a)<0 ⇒ lokalni max",
+          "pregledani_pogoji": "f dvakrat odvedljiva v okolici; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16474,14 +17290,22 @@
       "obseg_osnutka": "Delno: potrebni pogoj pri strogi spremembi predznaka in obstoju drugega odvoda.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{f : ℝ → ℝ} {a δ : ℝ} (hδ : 0<δ) (hd : ∀ x∈Set.Ioo (a-δ) (a+δ), DifferentiableAt ℝ (deriv f) x) (hs : ((∀ x∈Set.Ioo (a-δ) a, deriv (deriv f) x<0) ∧ ∀ x∈Set.Ioo a (a+δ), 0<deriv (deriv f) x) ∨ ((∀ x∈Set.Ioo (a-δ) a, 0<deriv (deriv f) x) ∧ ∀ x∈Set.Ioo a (a+δ), deriv (deriv f) x<0)) : deriv (deriv f) a=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazan nujni pogoj ničelnega drugega odvoda ob spremembi njegovega predznaka; ni dokaz definicije prevoja kot spremembe konveksnosti ali primerov, kjer drugi odvod ne obstaja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sprememba konveksnosti/konkavnosti v točki",
+          "pregledani_pogoji": "f zvezna; f′′=0 samo kandidat; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16505,14 +17329,22 @@
       "obseg_osnutka": "Odvedljivost implicira zveznost.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f : ℝ → ℝ} {v x : ℝ} (h : HasDerivAt f v x) : ContinuousAt f x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Odvedljivost implicira zveznost; nasprotna smer ni trditev izreka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "odvedljivost v a ⇒ zveznost v a",
+          "pregledani_pogoji": "obrat ne velja; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16539,13 +17371,21 @@
       "obseg_osnutka": "Obstoj globalnega maksimuma in minimuma zvezne funkcije na nepraznem zaprtem intervalu; vsak ekstrem je na robu ali v notranjosti, kjer odvedljivost implicira ničelni odvod.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (hf : ContinuousOn f (Set.Icc a b)) : (∃ c∈Set.Icc a b, IsMaxOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0)))) ∧ (∃ c∈Set.Icc a b, IsMinOn f (Set.Icc a b) c ∧ (c=a ∨ c=b ∨ (c∈Set.Ioo a b ∧ (DifferentiableAt ℝ f c → deriv f c=0))))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obstoj globalnega ekstrema in klasifikacija notranjega kandidata; ne dokazuje algoritma naštevanja in primerjave vseh kandidatov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "na [a,b] primerjaj robove, stacionarne in neodvedljive točke",
+          "pregledani_pogoji": "zvezna f; če kandidatov neskončno, potreben dodaten dokaz",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16570,7 +17410,7 @@
       "obseg_osnutka": "Enoličnost primitive do konstante na odprtem intervalu; dodajanje konstante.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16578,7 +17418,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(F G f : ℝ → ℝ) (a b : ℝ) (hF : ∀ x ∈ Set.Ioo a b, HasDerivAt F (f x) x) (hG : ∀ x ∈ Set.Ioo a b, HasDerivAt G (f x) x) : (∃ C, ∀ x ∈ Set.Ioo a b, G x=F x+C) ∧ (∀ C, ∀ x ∈ Set.Ioo a b, HasDerivAt (fun t => F t+C) (f x) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Primitivni funkciji se razlikujeta za konstanto na povezanem odprtem intervalu. Potrebna je ločena konstanta na vsaki komponenti domene.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "F′=f ⇒ ∫f dx=F+C",
+          "pregledani_pogoji": "na povezanem intervalu",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16602,14 +17450,22 @@
       "obseg_osnutka": "Linearnost primitive; enoličnost iz INT-001.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(F G f g : ℝ → ℝ) (a b x : ℝ) (hf : HasDerivAt F (f x) x) (hg : HasDerivAt G (g x) x) : HasDerivAt (fun t => a*F t+b*G t) (a*f x+b*g x) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Točkovna linearnost primitivnih funkcij; za integralski zapis preveri pogoje na celotnem povezanem intervalu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫(af+bg)=a∫f+b∫g",
+          "pregledani_pogoji": "primitivne funkcije na intervalu; konstanto združi",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16635,14 +17491,22 @@
       "obseg_osnutka": "Primitiva potence za tri vrste eksponentov, z domenami.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(n : ℕ) (k : ℤ) (p C x : ℝ) : HasDerivAt (fun t : ℝ => t^(n+1)/(n+1)+C) (x^n) x ∧ (k ≠ -1 → x ≠ 0 → HasDerivAt (fun t : ℝ => t^(k+1)/(k+1)+C) (x^k) x) ∧ (p ≠ -1 → 0 < x → HasDerivAt (fun t : ℝ => t^(p+1)/(p+1)+C) (x^p) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Naravni, celi in realni eksponenti z izločenim −1; x≠0 pri celih je strožji pogoj za nenegativne eksponente.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫x^n dx=x^(n+1)/(n+1)+C",
+          "pregledani_pogoji": "n≠−1; ustrezna domena",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16839,14 +17703,22 @@
       "obseg_osnutka": "Primitiva naravne eksponentne funkcije in splošne pozitivne osnove, različne od ena; lokalna odvodna oblika.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C x : ℝ) : HasDerivAt (fun t => Real.exp t+C) (Real.exp x) x ∧ (∀ a : ℝ, 0<a → a≠1 → HasDerivAt (fun t : ℝ => a^t/Real.log a+C) (a^x) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Eksponentna primitiva ter splošna osnova a>0, a≠1; a=1 se obravnava kot konstanta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫e^x dx=e^x+C; ∫a^x dx=a^x/ln a+C",
+          "pregledani_pogoji": "a>0,a≠1",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16871,7 +17743,7 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -16879,7 +17751,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C x : ℝ) : HasDerivAt (fun x => -Real.cos x+C) (Real.sin x) x ∧ HasDerivAt (fun x => Real.sin x+C) (Real.cos x) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe trigonometrični primitivi v radianih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫sin x dx=−cos x+C; ∫cos x dx=sin x+C",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16903,14 +17783,22 @@
       "obseg_osnutka": "Primitivi sekansa na kvadrat in kosekansa na kvadrat z ločenima pogojema; lokalna odvodna oblika.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C x : ℝ) : (Real.cos x≠0 → HasDerivAt (fun t => Real.tan t+C) (1/Real.cos x^2) x) ∧ (Real.sin x≠0 → HasDerivAt (fun t => -Real.cot t+C) (1/Real.sin x^2) x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obe primitivi s točkovnim pogojem; šolska konstanta zahteva povezan interval brez polov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫1/cos²x dx=tan x+C; ∫1/sin²x dx=−cot x+C",
+          "pregledani_pogoji": "interval brez polov",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -16943,14 +17831,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C x : ℝ) (h : |x| < 1) : HasDerivAt (fun t => Real.arcsin t + C) (1 / Real.sqrt (1-x^2)) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Arcsin pri |x|<1 in arctan brez omejitve; krajišča arcsina niso vključena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫1/(1+x²) dx=arctan x+C; ∫1/√(1−x²) dx=arcsin x+C",
+          "pregledani_pogoji": "za drugo abs(x)<1",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.int_008_arctan",
+              "formalni_tip": "(C x : ℝ) : HasDerivAt (fun t => Real.arctan t+C) (1/(1+x^2)) x"
+            }
+          ]
+        }
       }
     },
     {
@@ -16974,14 +17875,22 @@
       "obseg_osnutka": "Substitucija, lokalni odvod primitive.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(F f g g' : ℝ → ℝ) (C x : ℝ) (hF : HasDerivAt F (f (g x)) (g x)) (hg : HasDerivAt g (g' x) x) : HasDerivAt (fun t => F (g t)+C) (f (g x)*g' x) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Verižno pravilo za primitivo po substituciji; točkovne predpostavke je treba dvigniti na ustrezen interval.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫f(g(x))g′(x) dx=F(g(x))+C",
+          "pregledani_pogoji": "F′=f; veljavna domena; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17005,14 +17914,22 @@
       "obseg_osnutka": "Integracija per partes z lokalnim odvodom primitive.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(u v du dv G : ℝ → ℝ) (x C : ℝ) (hu : HasDerivAt u (du x) x) (hv : HasDerivAt v (dv x) x) (hG : HasDerivAt G (du x*v x) x) : HasDerivAt (fun t => u t*v t-G t+C) (u x*dv x) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Točkovni dokaz integriranja po delih iz produktnega pravila; za šolsko primitivo preveri domene na intervalu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫u v′ dx=uv−∫u′v dx",
+          "pregledani_pogoji": "ustrezno odvedljivi funkciji; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17048,7 +17965,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -17056,7 +17973,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) (h1 : x-1≠0) (h2 : x+1≠0) : (x^2+1)/(x^2-1)=1+2/(x^2-1) ∧ 2/(x^2-1)=1/(x-1)-1/(x+1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Poseben razcep in splošna dva različna linearna faktorja; večkratni in nerazcepni kvadratni faktorji ter splošna razgradnja manjkajo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "racionalno funkcijo razstavi na polinomski del in ulomke z linearnimi ali nerazcepnimi kvadratnimi faktorji",
+          "pregledani_pogoji": "imenovalec≠0; večkratnosti; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_011_linearna_faktorja",
+              "formalni_tip": "(m n a b x : ℝ) (hab : a≠b) (ha : x≠a) (hb : x≠b) : (m*x+n)/((x-a)*(x-b))=((m*a+n)/(a-b))/(x-a)+((m*b+n)/(b-a))/(x-b)"
+            }
+          ]
+        }
       }
     },
     {
@@ -17080,14 +18010,22 @@
       "obseg_osnutka": "Primitiva 1/(x²+a²), a>0, s konstanto integracije.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x C : ℝ) (ha : 0<a) : HasDerivAt (fun t => (1/a)*Real.arctan (t/a)+C) (1/(x^2+a^2)) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Primitiva 1/(x²+a²) pri a>0 in vseh realnih x.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫1/(x²+a²) dx=(1/a)arctan(x/a)+C",
+          "pregledani_pogoji": "a>0; uporabna osnovna oblika [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17111,7 +18049,7 @@
       "obseg_osnutka": "Delno: močnejša predpostavka odvoda na robovih od šolskega kataloga.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -17119,7 +18057,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f F : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.uIcc a b)) (hF : ∀ x ∈ Set.uIcc a b, HasDerivAt F (f x) x) : (∫ x in a..b, f x)=F b-F a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Newton–Leibniz tudi za obrnjen interval; zahteva odvod tudi na robovih, močnejše od šolskega pogoja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫_a^b f(x) dx=F(b)−F(a)",
+          "pregledani_pogoji": "f zvezna na [a,b], F′=f v notranjosti, F zvezna na robovih",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17145,14 +18091,22 @@
       "obseg_osnutka": "Enaki in obrnjeni meji ter aditivnost ob integrabilnosti na obeh sosednjih intervalih; zveznost ni zahtevana.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f : ℝ → ℝ) (a b c : ℝ) : (∫ x in a..a, f x)=0 ∧ (∫ x in a..b, f x)= -(∫ x in b..a, f x) ∧ (IntervalIntegrable f MeasureTheory.volume a c → IntervalIntegrable f MeasureTheory.volume c b → (∫ x in a..c, f x)+(∫ x in c..b, f x)=∫ x in a..b, f x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Ničelni in obrnjeni integral ter aditivnost ob integrabilnosti. Prvi dve formalni identiteti sta totalizirani, zato šolski izvajalnik ne sme preskočiti integrabilnosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫_a^a f=0; ∫_a^b f=−∫_b^a f; ∫_a^c f+∫_c^b f=∫_a^b f",
+          "pregledani_pogoji": "integrabilnost na celotnem potrebnem intervalu",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17174,13 +18128,21 @@
       "obseg_osnutka": "Monotonost za integrabilni funkciji na intervalu.",
       "prica": "example := int_015 (fun _ => 0) (fun _ => 1) 0 1 (by norm_num) (continuous_const.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) (by intro x hx; norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : IntervalIntegrable f MeasureTheory.volume a b) (hg : IntervalIntegrable g MeasureTheory.volume a b) (h : ∀ x ∈ Set.Icc a b, f x ≤ g x) : (∫ x in a..b, f x) ≤ ∫ x in a..b, g x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Monotonost ob urejenem intervalu, integrabilnosti obeh funkcij in točkovni neenakosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f≤g ⇒ ∫_a^b f≤∫_a^b g",
+          "pregledani_pogoji": "a≤b, integrabilnost",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -17214,7 +18176,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -17222,7 +18184,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b, f x≤g x) : 0≤(∫ x in a..b, (g x-f x)) ∧ (∫ x in a..b, (f x-g x))≤0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Predznak in absolutna razlika za globalno urejeni krivulji; ni dokaz geometrijske ploščine, splošnega prečkanja ali integrabilnosti. Totaliziran integral zahteva varovalo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=∫_a^b abs(f−g) dx",
+          "pregledani_pogoji": "a≤b; integrabilnost, razdeli po presečiščih",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_016_absolutna_razlika",
+              "formalni_tip": "(f g : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,f x≤g x) : (∫ x in a..b,|f x-g x|)=∫ x in a..b,g x-f x"
+            }
+          ]
+        }
       }
     },
     {
@@ -17256,7 +18231,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -17264,7 +18239,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(r h : ℝ) (hh : 0<h) : Real.pi*(∫ x in (0:ℝ)..h, (r*x/h)^2)=Real.pi*r^2*h/3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Poseben stožčasti integral in nenegativnost razlike kvadratov; manjka splošni dokaz prostornine kot mere telesa ter integrabilnost prerezov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=π∫_a^b (R(x)²−r(x)²) dx",
+          "pregledani_pogoji": "0≤r≤R, prerezi pravokotni na os; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_int_017_kolobar_neneg",
+              "formalni_tip": "(R r : ℝ → ℝ) (a b : ℝ) (hab : a≤b) (h : ∀ x∈Set.Icc a b,0≤r x ∧ r x≤R x) : 0≤Real.pi*(∫ x in a..b,R x^2-r x^2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -17288,14 +18276,22 @@
       "obseg_osnutka": "Substitucija v določenem integralu z zveznim odvodom in zveznostjo na sliki intervala.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(f g dg : ℝ → ℝ) (a b : ℝ) (hg : ∀ x∈Set.uIcc a b, HasDerivAt g (dg x) x) (hdg : ContinuousOn dg (Set.uIcc a b)) (hf : ContinuousOn f (g '' Set.uIcc a b)) : (∫ x in a..b, f (g x)*dg x)=∫ u in g a..g b, f u",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Substitucija ob gladkosti g in zveznosti f na sliki intervala; orientirani integral ohrani tudi padajočo substitucijo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫_a^b f(g(x))g′(x) dx=∫_(g(a))^(g(b)) f(u) du",
+          "pregledani_pogoji": "zveznost f, g gladka na ustreznem intervalu; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
