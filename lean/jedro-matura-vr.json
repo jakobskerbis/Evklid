@@ -27,7 +27,14 @@
       "ast_nadaljevanje": 17,
       "ast_skupaj": 30,
       "ast_most_primeri": 61,
-      "ast_most_status": "osnutek_nepreveden"
+      "ast_most_status": "osnutek_nepreveden",
+      "ast_offline_preizkus": {
+        "konkretni_in_mutirani_izidi": 13956,
+        "strukturne_mutacije": 54,
+        "odstopanja": 0,
+        "okolje": "izolirana izvedba funkcij JavaScript; ne Lean prevod ali neodvisni nabor",
+        "odobreno_za_runtime": false
+      }
     }
   },
   "pravila": [

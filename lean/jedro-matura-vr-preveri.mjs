@@ -89,6 +89,31 @@ function bridgeBlock(d){
  const parts=d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast).map(leanMost);
  return "-- JEDRO_AST_MOST_ZACETEK\nsection\n\n"+parts.join("\n\n")+"\n\nend\n-- JEDRO_AST_MOST_KONEC";
 }
+function preveriMost(d,source){
+ const errors=[],start="-- JEDRO_AST_MOST_ZACETEK",end="-- JEDRO_AST_MOST_KONEC";
+ const count=(d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)).length;
+ if(count!==30||d.meta.predpregled.ast_skupaj!==30)errors.push("manjkajoci AST");
+ try{
+  const generated=bridgeBlock(d),a=source.indexOf(start),b=source.indexOf(end);
+  if(a<0||b<a||source.lastIndexOf(start)!==a||source.lastIndexOf(end)!==b||source.slice(a,b+end.length)!==generated)errors.push("AST/Lean most ni usklajen z registrom");
+  if((generated.match(/^example /gm)||[]).length!==61||d.meta.predpregled.ast_most_primeri!==61)errors.push("napacno stevilo vej mostu");
+ }catch(e){errors.push("most ni prevedljiv: "+String(e.message));}
+ return errors;
+}
+function testMost(d,src){
+ const cases=[
+ ["spremenjen operand v tipizirani trditvi",x=>{x.pravila.find(p=>p.id==="NUM-013").predlog_runtime.matematicni_ast.trditev.args[1]={op:"rat",vrednost:"1"};}],
+ ["odstranjen pogoj",x=>{x.pravila.find(p=>p.id==="POW-008").predlog_runtime.matematicni_ast.veje[0].pogoji.pop();}],
+ ["odstranjena algebrajska veja",x=>{x.pravila.find(p=>p.id==="ALG-015").predlog_runtime.matematicni_ast.veje.pop();}],
+ ["manjka AST",x=>{x.pravila.find(p=>p.id==="FUN-025").predlog_runtime.matematicni_ast=null;}],
+ ["spremenjen tip vezane spremenljivke",x=>{x.pravila.find(p=>p.id==="FUN-056").predlog_runtime.matematicni_ast.veje[0].trditev.args[1].vezava.domena="R";}],
+ ["spremenjena derivacija",x=>{x.pravila.find(p=>p.id==="INT-004").predlog_runtime.matematicni_ast.veje[0].trditev.args[1]={op:"rat",vrednost:"0"};}]
+ ];
+ const results=cases.map(([name,mutate])=>{const x=JSON.parse(JSON.stringify(d));mutate(x);return {name,uspeh:preveriMost(x,src).length>0};});
+ results.push({name:"odstranjen izvorni dokaz",uspeh:preveriMost(d,src.replace("exact num_013 a b c d h0 h1","exact num_014 a b c d h0 h1")).length>0});
+ results.push({name:"podvojena oznaka mostu",uspeh:preveriMost(d,src+"\n-- JEDRO_AST_MOST_ZACETEK").length>0});
+ return results;
+}
 function astV3Napake(p){
  const ast=p.predlog_runtime?.matematicni_ast,errors=[],env={...p.predlog_runtime.domene};
  const expected={"POW-005":["negativna","nicelna"],"POW-006":["kvadrat_korena"],"POW-007":["koren_kvadrata"],"POW-008":["produkt"],"POW-009":["kolicnik"],"POW-013":["iracionalna"],"FUN-017":["realni","dvojna","brez_realnih"],"FUN-024":["definicija"],"FUN-025":["produkt"],"FUN-026":["kolicnik"],"FUN-027":["potenca"],"FUN-037":["krajsanje"],"FUN-056":["periodicni","brez_resitev"],"FUN-057":["periodicni","brez_resitev"],"FUN-058":["periodicni"],"DER-006":["kolicnik"],"INT-004":["lokalna_primitiva"]}[p.id];
@@ -350,10 +375,11 @@ function kandidat(name){
  return cache.get(path).split(/\r?\n/).some(line=>new RegExp('^\\s*(?:(?:private|protected|noncomputable)\\s+)*(?:theorem|lemma)\\s+'+decl.replace(/[$]/g,'\\$')+'(?:\\s|:|$)').test(line));
 }
 const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:null);
-if(!source.includes(bridgeBlock(data)))result.errors.push('AST/Lean most ni usklajen z registrom');
+result.errors.push(...preveriMost(data,source));
+const most=testMost(data,source);
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
 const algebra=testAlgebra(data);
 const nadaljevanje=testV3(data);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length)process.exitCode=1;
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh))process.exitCode=1;
