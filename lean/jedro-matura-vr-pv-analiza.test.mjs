@@ -113,6 +113,25 @@ function testAnalizaPV(registry,source){
  for(const eq of ["abs(1/x)=1","abs(0*(1/x))=-1","abs(x^2)=1","abs(x)=x","abs(sqrt(x))=1","abs(x)^2=1"])test("abs-nepodprto",absRel(eq,"{} ",false,"none"),"brez_sodbe");
  test("abs-nepodprto",{...absRel("abs(x)=3","{-3,3}",false,"-3,3"),zapis:"resi: abs(x)=2 | x | -3,3"},"brez_sodbe");
  test("abs-nepodprto",{...absRel("abs(x)=3","{-3,3}",false,"-3,3"),obmocje:"x>0"},"brez_sodbe");
+ // Exact higher-degree root completeness; no approximate root finding.
+ for(const [eq,sol,mach,e] of [
+ ["x^3=8","{2}","2","drzi"],["x^3=8","{-2,2}","-2,2","ne_drzi"],
+ ["x^4=16","{-2,2}","-2,2","drzi"],["x^4=16","{2}","2","ne_drzi"],
+ ["x*(x-1)*(x+1)=0","{-1,0,1}","-1,0,1","drzi"],["x*(x-1)*(x+1)=0","{-1,1}","-1,1","ne_drzi"],
+ ["x^4-5*x^2+4=0","{-2,-1,1,2}","-2,-1,1,2","drzi"],["x^4-5*x^2+4=0","{-2,1,2}","-2,1,2","ne_drzi"],
+ ["(x-2)^4=0","{2}","2","drzi"],["(x-2)^4=0","{2,2}","2,2","drzi"],
+ ["(x-2)^2*(x+3)^3=0","{-3,2}","-3,2","drzi"],
+ ["(x-2)^2*(x+3)^3=0","{-3}","-3","ne_drzi"],
+ ["x^4+1=0","{}","none","drzi"],["x^4+1=0","{0}","0","ne_drzi"],
+ ["(x^2-2)*(x-1)=0","{1}","1","ne_drzi"],
+ ["x^3=2","{}","none","ne_drzi"],["(2*x-1)^3=0","{1/2}","1/2","drzi"],
+ ["(x^2+1)^2=0","{}","none","drzi"],["x^16=1","{-1,1}","-1,1","drzi"]
+ ])test("polinomi-visje-stopnje",absRel(eq,sol,false,mach),e);
+ for(const eq of ["x^17=1","x^3/x=0","x^3+0*(1/x)=0","x^3+x^0=0","x^3=2"]) {
+  const sol=eq==="x^3=2"?"{sqrt(2)}":"{}";
+  test("polinomi-visje-nepodprto",absRel(eq,sol,false,eq==="x^3=2"?"sqrt(2)":"none"),"brez_sodbe");
+ }
+ test("polinomi-visje-nepodprto",{...absRel("x^3=8","{2}",false,"2"),zapis:"resi: x^3=9 | x | 2"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";

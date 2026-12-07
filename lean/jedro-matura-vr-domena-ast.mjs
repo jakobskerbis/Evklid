@@ -1,5 +1,6 @@
 // Izvirni racionalni AST -> eksaktna relacija z ohranjenimi domenskimi luknjami.
 // Izoliran senčni adapter; NI produkcijski parser ali formalni certifikat.
+import { preveriPolinomskeResitve } from './jedro-matura-vr-polinomska-analiza.mjs';
 import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
 import { izlocitvePolinoma, preveriRacionalneIntervale, preveriKorenskeIntervale, preveriEksponentneIntervale, preveriLogaritemskeIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
 const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n];
@@ -164,6 +165,8 @@ export function preveriIzvirneIntervale(json){
   if(!keys(x,"trditev","neznanka","obmocje","intervali")||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka)||!keys(t,"op","args")||!Object.hasOwn(flip,t.op)||!Array.isArray(t.args)||t.args.length!==2)return unknown();
   const rational=preveriIzvirneRacionalneIntervale(json);
   if(rational.diagnostika!=="brez_sodbe")return rational;
+  const polynomial=preveriPolinomskeResitve(json);
+  if(polynomial.diagnostika!=="brez_sodbe")return polynomial;
   return pripraviPosebno(x,{budget:64,holes:[],seen:new Set()});
  }catch{return unknown();}
 }

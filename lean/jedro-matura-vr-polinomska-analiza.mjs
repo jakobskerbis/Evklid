@@ -69,3 +69,60 @@ export function preveriPolinomskoAnalizo(json){
 
 // Interna ponovno uporabna polinomska aritmetika senčnih analiz.
 export { trim, plus, times, derivative, evaluate };
+
+// Sturm sequence: exact count of DISTINCT real roots, including repeated roots.
+// Only total rational polynomials of degree 3..16 and rational point candidates.
+// A valid list with too few roots is false, even if the missing roots are irrational.
+function remainder(a,b){
+ let r=a.slice(),steps=0;
+ if(b.every(zero))throw Error("deljenje");
+ while(!r.every(zero)&&r.length>=b.length){
+  if(++steps>MAX+1)throw Error("sturm budget");
+  const shift=r.length-b.length,c=div(r.at(-1),b.at(-1));
+  for(let i=0;i<b.length;i++)r[i+shift]=sub(r[i+shift],mul(c,b[i]));
+  const before=r.length;trim(r);if(!r.every(zero)&&r.length>=before)throw Error("sturm stopnja");
+ }
+ return r;
+}
+function variations(seq,negativeInfinity){
+ let prev=0,count=0;
+ for(const p of seq){
+  const n=p.at(-1)[0];if(n===0n)throw Error("sturm nic");
+  const sign=(n<0n?-1:1)*(negativeInfinity&&(p.length-1)%2?-1:1);
+  if(prev&&prev!==sign)count++;
+  prev=sign;
+ }
+ return count;
+}
+export function preveriPolinomskeResitve(json){
+ if(typeof json!=="string"||json.length>8192)return unknown();
+ try{
+  const x=JSON.parse(json),t=x?.trditev;
+  if(!keys(x,"trditev","neznanka","obmocje","intervali")||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka)||!keys(t,"op","args")||t.op!=="eq"||!Array.isArray(t.args)||t.args.length!==2||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
+  const state={budget:128},f=diff(polynomial(t.args[0],x.neznanka,state),polynomial(t.args[1],x.neznanka,state));
+  if(f.length<4||f.length>MAX+1)return unknown();
+  const rationalPoint=p=>{
+   if(!keys(p,"p","q","d"))throw Error("meja");
+   const q=read(p.q),d=read(p.d);if(!zero(q)||!zero(d))throw Error("iracionalna meja");
+   return read(p.p);
+  };
+  const points=new Map();
+  for(const i of x.intervali){
+   if(!keys(i,"levo","desno","zaprtoLevo","zaprtoDesno")||i.zaprtoLevo!==true||i.zaprtoDesno!==true)return unknown();
+   const lo=rationalPoint(i.levo),hi=rationalPoint(i.desno);
+   if(!zero(sub(lo,hi)))return unknown();
+   points.set(str(lo),lo);
+  }
+  const seq=[f,derivative(f)];
+  for(let j=0;j<=MAX;j++){
+   const r=remainder(seq.at(-2),seq.at(-1)).map(c=>sub(Z,c));
+   if(r.every(zero))break;
+   if(r.length>=seq.at(-1).length||j===MAX)throw Error("sturm");
+   seq.push(r);
+  }
+  const distinct=variations(seq,true)-variations(seq,false);
+  if(distinct<0||distinct>f.length-1)throw Error("sturm count");
+  const extra=[...points].filter(([,v])=>!zero(evaluate(f,v))).map(([k])=>k);
+  return {diagnostika:extra.length===0&&points.size===distinct?"drzi":"ne_drzi",obseg:"polinomske_resitve_R",steviloRazlicnihRealnihNicel:distinct,steviloPredlaganih:points.size,dodatne:extra,dokazi:[]};
+ }catch{return unknown();}
+}
