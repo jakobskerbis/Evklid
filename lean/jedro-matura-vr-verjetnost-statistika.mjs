@@ -2,9 +2,12 @@
 // All inputs are structured integer/fraction strings; no inferred assumptions.
 // STA-005 requires an explicit all-maxima convention. STA-008/010 use population SD.
 const LIMIT=64;
+// Keep operands bounded; allow larger exact answers produced by those operands.
+const INPUT_LIMIT=128, ANSWER_LIMIT=32768;
 const gcd=(a,b)=>{a=a<0n?-a:a; while(b){[a,b]=[b,a%b]}return a;};
 function q(n,d=1n){if(d<=0n)throw Error('denominator');const g=gcd(n,d);return [n/g,d/g];}
-function parse(s){if(typeof s!=='string'||s.length>128||!(/^(?:0|-?[1-9][0-9]*)(?:\/[1-9][0-9]*)?$/.test(s)))throw Error('rational');const [n,d='1']=s.split('/');return q(BigInt(n),BigInt(d));}
+function rational(s,limit){if(typeof s!=='string'||s.length>limit||!(/^(?:0|-?[1-9][0-9]*)(?:\/[1-9][0-9]*)?$/.test(s)))throw Error('rational');const [n,d='1']=s.split('/');return q(BigInt(n),BigInt(d));}
+const parse=s=>rational(s,INPUT_LIMIT), parseAnswer=s=>rational(s,ANSWER_LIMIT);
 const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
 const neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b));
 const mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]);
@@ -64,15 +67,17 @@ function value(id,a){
 // A supported root claim is an exact rational or c*sqrt(r), with r>=0.
 // Sign is checked independently of squaring; no floating point or expression evaluation.
 function rootClaim(s,v){
-  if(typeof s!=='string'||s.length>270||cmp(v,Z)<0)throw Error('root');
+  if(typeof s!=='string'||s.length>ANSWER_LIMIT||cmp(v,Z)<0)throw Error('root');
   const m=/^(-?)(?:(\d+(?:\/[1-9]\d*)?)\*)?sqrt\(([^()]*)\)$/.exec(s);
   let c,r;
-  if(m){c=parse((m[1]||'')+(m[2]||'1'));r=parse(m[3]);if(cmp(r,Z)<0)throw Error('radicand');}
-  else {c=parse(s);r=O;}
+  if(m){c=parseAnswer((m[1]||'')+(m[2]||'1'));r=parseAnswer(m[3]);if(cmp(r,Z)<0)throw Error('radicand');}
+  else {c=parseAnswer(s);r=O;}
   return (cmp(c,Z)>=0||cmp(r,Z)===0)&&cmp(mul(pow(c,2),r),v)===0;
 }
 function rootResult(candidate,v){
-  return {sodba:rootClaim(candidate,v)?'drzi':'ne_drzi',vrednost:'sqrt('+fmt(v)+')'};
+  const rendered='sqrt('+fmt(v)+')';
+  if(rendered.length>ANSWER_LIMIT)throw Error('answer budget');
+  return {sodba:rootClaim(candidate,v)?'drzi':'ne_drzi',vrednost:rendered};
 }
 function modeResult(a,candidate){
   ar(a,2);
@@ -85,6 +90,11 @@ function modeResult(a,candidate){
   const c=Array.from(candidate,parse).sort(cmp).map(fmt);
   if(new Set(c).size!==c.length)throw Error('duplicate candidate');
   return {sodba:c.length===modes.length&&c.every((v,i)=>v===modes[i])?'drzi':'ne_drzi',vrednost:modes};
+}
+function scalarResult(candidate,v){
+  const rendered=fmt(v);
+  if(rendered.length>ANSWER_LIMIT)throw Error('answer budget');
+  return {sodba:cmp(parseAnswer(candidate),v)===0?'drzi':'ne_drzi',vrednost:rendered};
 }
 export function preveriVerjetnostStatistiko(id,args,candidate){
   try{
@@ -104,9 +114,8 @@ export function preveriVerjetnostStatistiko(id,args,candidate){
       if(args[3]==='population_sd')return rootResult(candidate,mul(pow(a,2),variance(x)));
       if(args[3]!=='mean')throw Error('transform convention');
       const v=add(mul(a,avg(x)),b);
-      return {sodba:cmp(parse(candidate),v)===0?'drzi':'ne_drzi',vrednost:fmt(v)};
+      return scalarResult(candidate,v);
     }
-    const c=parse(candidate),v=value(id,args);
-    return {sodba:cmp(c,v)===0?'drzi':'ne_drzi',vrednost:fmt(v)};
+    return scalarResult(candidate,value(id,args));
   }catch{return {sodba:'brez_sodbe'};}
 }

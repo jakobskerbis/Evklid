@@ -39,7 +39,7 @@ for(const [id,args] of [
  ['STA-006',[[]]],['STA-007',[[]]],['STA-009',['2','1','supplied_quartiles']],
  ['STA-009',['1','2','unknown']],['STA-011',['1','0']],['STA-005',[['1']]],
  ['PRO-010',[]],['STA-008',['2']],['STA-010',[]]])expect(id,args,'0','brez_sodbe');
-for(const c of ['01','1/0','1.0','1e0','-0',' 1',1,'1\n','1'.repeat(129)])expect('PRO-002',[1,1],c,'brez_sodbe');
+for(const c of ['01','1/0','1.0','1e0','-0',' 1',1,'1\n','1'.repeat(32769)])expect('PRO-002',[1,1],c,'brez_sodbe');
 // Independent count oracle, including all-distinct ties and rational aliases.
 for(let len=1;len<=5;len++)for(let code=0;code<3**len;code++){
   let t=code;const x=[];for(let i=0;i<len;i++){x.push(String(t%3-1));t=Math.floor(t/3);}
@@ -105,4 +105,20 @@ for(const [id,args,c] of [
  ['PRO-010',['1','0','0','z_score'],'0'],['PRO-010',['1','0','-1','z_score'],'-1'],
  ['PRO-010',['1','0','1','cdf'],'1'],['PRO-010',['1','0','1','z_score'],'0.5']
 ])expect(id,args,c,'brez_sodbe');
+// Round-trip exact outputs, including results larger than the operand budget.
+function roundtrip(id,args,expected){
+  const r=check(id,args,'0');
+  if(expected!==undefined)assert.equal(r.vrednost,expected,id);
+  assert.equal(typeof r.vrednost,'string',id);
+  expect(id,args,r.vrednost,'drzi');
+}
+roundtrip('PRO-008',[64,64,'1/97'],'1/'+(97n**64n));
+roundtrip('PRO-009',[64,'1/97'],(97n**64n-96n**64n)+'/'+(97n**64n));
+const d=BigInt('9'.repeat(125));
+roundtrip('PRO-008',[64,64,'1/'+d],'1/'+(d**64n));
+roundtrip('PRO-009',[64,'1/'+d],(d**64n-(d-1n)**64n)+'/'+(d**64n));
+roundtrip('STA-010',[[String(d),'-'+d],'2','0','population_sd'],'sqrt('+(4n*d*d)+')');
+expect('PRO-003',['1/'+ '9'.repeat(127)],'0','brez_sodbe');
+expect('STA-008',['1','variance'],'sqrt('+ '1'.repeat(32769)+')','brez_sodbe');
+expect('PRO-002',[1,1],'1'.repeat(129),'ne_drzi');
 console.log(JSON.stringify({n,counts}));
