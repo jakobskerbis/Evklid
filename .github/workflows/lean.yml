@@ -44,6 +44,7 @@ jobs:
           node jedro-matura-vr-preveri.mjs
           node jedro-matura-vr-adapter.test.mjs
           node jedro-matura-vr-zapis.test.mjs
+          node jedro-matura-vr-obicajni-zapis.test.mjs
       - name: Preveri vse dokaze (opozorilo, npr. »declaration uses 'sorry'«, je napaka)
         run: lake build --wfail
       - name: Vsak dokaz stoji samo na propext, Classical.choice in Quot.sound
