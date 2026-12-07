@@ -1,6 +1,7 @@
 // Namenski offline pregled osnutka; ne produkcijski preverjevalnik in ne Lean elaborator.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 function leanMost(p){
  const ast=p.predlog_runtime.matematicni_ast,env=p.predlog_runtime.domene,base=p.lean_izrek.split(".").pop();
  const branches=ast.razlicica===1?[{...ast,id:"glavna"}]:ast.veje;
@@ -510,6 +511,10 @@ function samopreizkus(d,src){
  ];
  return cases.map(([name,mutate])=>{const copy=JSON.parse(JSON.stringify(d));mutate(copy);return {name,uspeh:preglej(copy,src).errors.length>0};});
 }
+export { racunAST, preglej, preveriMost, preveriPrice, pogodbeneNapake };
+
+// Import iz izoliranega adapterja ne zažene CLI ali bere datotek.
+if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
 const root=new URL('./',import.meta.url);
 const source=readFileSync(new URL('Evklid/Jedro/MaturaVR.lean',root),'utf8');
 const json=readFileSync(new URL('jedro-matura-vr.json',root),'utf8');
@@ -531,3 +536,5 @@ const algebra=testAlgebra(data);
 const nadaljevanje=testV3(data);
 console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most,pogodbe,price},null,2));
 if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh)||pogodbe.napake.length||price.errors.length)process.exitCode=1;
+
+}
