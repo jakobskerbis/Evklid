@@ -34,6 +34,12 @@
         "odstopanja": 0,
         "okolje": "izolirana izvedba funkcij JavaScript; ne Lean prevod ali neodvisni nabor",
         "odobreno_za_runtime": false
+      },
+      "price_vej": {
+        "skupaj": 61,
+        "zaprti_lean_primeri": 55,
+        "brez_predpostavk": 6,
+        "status": "osnutek_nepreveden"
       }
     }
   },
@@ -1157,7 +1163,20 @@
           "example := num_013 1 2 1 3 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            },
+            "lean": "-- NUM-013/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -1363,7 +1382,20 @@
           "example := num_014 3 4 1 2 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            },
+            "lean": "-- NUM-014/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -1553,7 +1585,20 @@
           "example := num_015 1 2 2 3 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            },
+            "lean": "-- NUM-015/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -1764,7 +1809,20 @@
           "example := num_016 3 4 1 2 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            },
+            "lean": "-- NUM-016/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -1935,7 +1993,19 @@
           "example := num_017 1 2 3 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            },
+            "lean": "-- NUM-017/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -2123,7 +2193,20 @@
           "example := num_018 1 2 2 4 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja AST z elaboriranim Lean tipom, simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija; offline preizkus le na racionalnih vrednostih",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "glavna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            },
+            "lean": "-- NUM-018/glavna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -3220,7 +3303,23 @@
           "example : ¬ ((1:ℝ)=2 ↔ 1*0=2*0) := by norm_num"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "pristevanje",
+            "status": "brez_predpostavk"
+          },
+          {
+            "veja": "mnozenje",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            },
+            "lean": "-- ALG-012/mnozenje\nexample : ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -3461,7 +3560,29 @@
           "example := (alg_013 0 1 7).2 rfl"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "nenicelni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-013/nenicelni\nexample : ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nicelni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-013/nicelni\nexample : ((0 : ℝ) = (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -3928,7 +4049,57 @@
           "example : ¬ ((1:ℝ)<2 ↔ 1*0<2*0) := by norm_num"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "mnozenje_poz_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            },
+            "lean": "-- ALG-014/mnozenje_poz_lt\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "pristevanje_lt",
+            "status": "brez_predpostavk"
+          },
+          {
+            "veja": "mnozenje_neg_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "-1"
+            },
+            "lean": "-- ALG-014/mnozenje_neg_lt\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "pristevanje_le",
+            "status": "brez_predpostavk"
+          },
+          {
+            "veja": "mnozenje_poz_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            },
+            "lean": "-- ALG-014/mnozenje_poz_le\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "mnozenje_neg_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "c": "-1"
+            },
+            "lean": "-- ALG-014/mnozenje_neg_le\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -4969,7 +5140,129 @@
           "example := (alg_015 0 0 7).2.2 rfl"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "poz_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/poz_lt\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/poz_le\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_gt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/poz_gt\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_ge",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/poz_ge\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "-1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/neg_lt\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "-1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/neg_le\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_gt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "-1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/neg_gt\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_ge",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "-1",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/neg_ge\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nic_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/nic_lt\nexample : ((0 : ℝ) = (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nic_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/nic_le\nexample : ((0 : ℝ) = (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nic_gt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/nic_gt\nexample : ((0 : ℝ) = (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nic_ge",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "b": "1",
+              "x": "1"
+            },
+            "lean": "-- ALG-015/nic_ge\nexample : ((0 : ℝ) = (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -5178,7 +5471,17 @@
           "example : ¬ (((-3:ℝ)^2=3^2) ↔ (-3:ℝ)=3) := by norm_num"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "naprej",
+            "status": "brez_predpostavk"
+          },
+          {
+            "veja": "obe_veji",
+            "status": "brez_predpostavk"
+          }
+        ]
       }
     },
     {
@@ -5371,7 +5674,20 @@
           "example := alg_017 1 2 2 4 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "krizni_produkt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "1",
+              "r": "1",
+              "s": "1"
+            },
+            "lean": "-- ALG-017/krizni_produkt\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -5923,7 +6239,81 @@
           "example := alg_018 0 (-2) (by norm_num)"
         ],
         "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "poz_gt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "1"
+            },
+            "lean": "-- ALG-018/poz_gt\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "1"
+            },
+            "lean": "-- ALG-018/poz_lt\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "1"
+            },
+            "lean": "-- ALG-018/poz_le\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "poz_ge",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "1"
+            },
+            "lean": "-- ALG-018/poz_ge\nexample : ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_lt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "-1"
+            },
+            "lean": "-- ALG-018/neg_lt\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_le",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "-1"
+            },
+            "lean": "-- ALG-018/neg_le\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_gt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "-1"
+            },
+            "lean": "-- ALG-018/neg_gt\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "neg_ge",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "1",
+              "q": "-1"
+            },
+            "lean": "-- ALG-018/neg_ge\nexample : ((-1 : ℝ) < (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -6283,7 +6673,27 @@
           "example := pow_005 2 3 (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "negativna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "n": "1"
+            },
+            "lean": "-- POW-005/negativna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "nicelna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "n": "1"
+            },
+            "lean": "-- POW-005/nicelna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -6421,7 +6831,17 @@
           "example : ¬ (0 ≤ (-1:ℝ)) := by norm_num"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "kvadrat_korena",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1"
+            },
+            "lean": "-- POW-006/kvadrat_korena\nexample : ((1 : ℝ) ≥ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -6536,7 +6956,13 @@
           "example : Real.sqrt ((-3:ℝ)^2) ≠ -3 := by rw [Real.sqrt_sq_eq_abs]; norm_num"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "koren_kvadrata",
+            "status": "brez_predpostavk"
+          }
+        ]
       }
     },
     {
@@ -6709,7 +7135,18 @@
           "example := pow_008 0 4 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "produkt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1"
+            },
+            "lean": "-- POW-008/produkt\nexample : ((1 : ℝ) ≥ (0 : ℝ)) ∧ ((1 : ℝ) ≥ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -6882,7 +7319,18 @@
           "example := pow_009 4 9 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "kolicnik",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "1"
+            },
+            "lean": "-- POW-009/kolicnik\nexample : ((1 : ℝ) ≥ (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -7158,7 +7606,18 @@
           "example := pow_013 0 0"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Šolska enačba se uporablja samo za u≥0; negativni u se zavrne pred računanjem.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "iracionalna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "u": "1",
+              "v": "1"
+            },
+            "lean": "-- POW-013/iracionalna\nexample : ((1 : ℝ) ≥ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -10033,7 +10492,42 @@
           "example := (fun_017 1 0 1 0 (by norm_num)).2.2.1 (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Kompleksna veja ni implementirana; a=0 obravnava ALG-013.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "realni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "0",
+              "c": "-1",
+              "x": "1"
+            },
+            "lean": "-- FUN-017/realni\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (-1 : ℝ))) ≥ (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "dvojna",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "0",
+              "c": "0",
+              "x": "1"
+            },
+            "lean": "-- FUN-017/dvojna\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (0 : ℝ))) = (0 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "brez_realnih",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "b": "0",
+              "c": "1",
+              "x": "1"
+            },
+            "lean": "-- FUN-017/brez_realnih\nexample : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (1 : ℝ))) < (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -10445,7 +10939,19 @@
           "example := fun_024 (1/2) 1 0 (by norm_num) (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "definicija",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "y": "1"
+            },
+            "lean": "-- FUN-024/definicija\nexample : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -10673,7 +11179,19 @@
         ],
         "prica_lean": [],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "produkt",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "y": "1"
+            },
+            "lean": "-- FUN-025/produkt\nexample : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -10902,7 +11420,19 @@
           "example := fun_026 2 8 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "kolicnik",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "y": "1"
+            },
+            "lean": "-- FUN-026/kolicnik\nexample : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -11102,7 +11632,19 @@
           "example := fun_027 2 4 (-1) (by norm_num) (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "potenca",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "n": "1"
+            },
+            "lean": "-- FUN-027/potenca\nexample : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -11671,7 +12213,20 @@
           "example := fun_037 (fun t => t) (fun _ => 1) (fun t => t) 2 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "krajsanje",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "p": "identity",
+              "q": "identity",
+              "g": "identity",
+              "x": "1"
+            },
+            "lean": "-- FUN-037/krajsanje\nexample : (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) ∧ (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -12535,7 +13090,29 @@
           "example := (fun_056 0 0).1 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "periodicni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "x": "1",
+              "k": "1"
+            },
+            "lean": "-- FUN-056/periodicni\nexample : ((0 : ℝ) ≥ (-1 : ℝ)) ∧ ((0 : ℝ) ≤ (1 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "brez_resitev",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "k": "1"
+            },
+            "lean": "-- FUN-056/brez_resitev\nexample : (|(2 : ℝ)| > (1 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -12835,7 +13412,29 @@
           "example := (fun_057 0 0).1 (by norm_num) (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "periodicni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "0",
+              "x": "1",
+              "k": "1"
+            },
+            "lean": "-- FUN-057/periodicni\nexample : ((0 : ℝ) ≥ (-1 : ℝ)) ∧ ((0 : ℝ) ≤ (1 : ℝ)) := by\n  norm_num"
+          },
+          {
+            "veja": "brez_resitev",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "2",
+              "x": "1",
+              "k": "1"
+            },
+            "lean": "-- FUN-057/brez_resitev\nexample : (|(2 : ℝ)| > (1 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -13016,7 +13615,19 @@
           "example : Real.cos (Real.pi/2)=0 := Real.cos_pi_div_two"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe. Omejeni intervali, stopinje in deduplikacija rešitev še niso izvedeni.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "periodicni",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "a": "1",
+              "x": "0",
+              "k": "1"
+            },
+            "lean": "-- FUN-058/periodicni\nexample : ((Real.cos (0 : ℝ)) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {
@@ -14543,7 +15154,21 @@
         ],
         "prica_lean": [],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "kolicnik",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "f": "identity",
+              "g": "identity",
+              "u": "1",
+              "v": "1",
+              "x": "1"
+            },
+            "lean": "-- DER-006/kolicnik\nexample : (HasDerivAt (fun t : ℝ => t) (1 : ℝ) (1 : ℝ)) ∧ (HasDerivAt (fun t : ℝ => t) (1 : ℝ) (1 : ℝ)) ∧ (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) := by\n  exact ⟨hasDerivAt_id (1 : ℝ), hasDerivAt_id (1 : ℝ), by norm_num⟩"
+          }
+        ]
       }
     },
     {
@@ -15396,7 +16021,18 @@
           "example := int_004 3 1 (by norm_num)"
         ],
         "manjkajo": "Neodvisna vsebinska recenzija, dokaz ujemanja z elaboriranim Lean tipom in preverjanje simbolnih pogojev. Racionalni motor je delni; simbolne veje brez sodbe.",
-        "odobreno": false
+        "odobreno": false,
+        "price_vej": [
+          {
+            "veja": "lokalna_primitiva",
+            "status": "pripravljena_lean_prica",
+            "prireditve": {
+              "C": "1",
+              "x": "1"
+            },
+            "lean": "-- INT-004/lokalna_primitiva\nexample : ((1 : ℝ) ≠ (0 : ℝ)) := by\n  norm_num"
+          }
+        ]
       }
     },
     {

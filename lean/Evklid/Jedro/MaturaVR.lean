@@ -2220,4 +2220,231 @@ example (C : ℝ) (x : ℝ) (h0 : (x ≠ (0 : ℝ))) : (HasDerivAt (fun t : ℝ 
 end
 -- JEDRO_AST_MOST_KONEC
 
+
+-- JEDRO_AST_PRICE_ZACETEK
+section
+
+-- NUM-013/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- NUM-014/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- NUM-015/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- NUM-016/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- NUM-017/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- NUM-018/glavna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- ALG-012/mnozenje
+example : ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- ALG-013/nenicelni
+example : ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- ALG-013/nicelni
+example : ((0 : ℝ) = (0 : ℝ)) := by
+  norm_num
+
+-- ALG-014/mnozenje_poz_lt
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-014/mnozenje_neg_lt
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-014/mnozenje_poz_le
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-014/mnozenje_neg_le
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/poz_lt
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/poz_le
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/poz_gt
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/poz_ge
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/neg_lt
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/neg_le
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/neg_gt
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/neg_ge
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/nic_lt
+example : ((0 : ℝ) = (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/nic_le
+example : ((0 : ℝ) = (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/nic_gt
+example : ((0 : ℝ) = (0 : ℝ)) := by
+  norm_num
+
+-- ALG-015/nic_ge
+example : ((0 : ℝ) = (0 : ℝ)) := by
+  norm_num
+
+-- ALG-017/krizni_produkt
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/poz_gt
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/poz_lt
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/poz_le
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/poz_ge
+example : ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/neg_lt
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/neg_le
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/neg_gt
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- ALG-018/neg_ge
+example : ((-1 : ℝ) < (0 : ℝ)) := by
+  norm_num
+
+-- POW-005/negativna
+example : ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- POW-005/nicelna
+example : ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- POW-006/kvadrat_korena
+example : ((1 : ℝ) ≥ (0 : ℝ)) := by
+  norm_num
+
+-- POW-008/produkt
+example : ((1 : ℝ) ≥ (0 : ℝ)) ∧ ((1 : ℝ) ≥ (0 : ℝ)) := by
+  norm_num
+
+-- POW-009/kolicnik
+example : ((1 : ℝ) ≥ (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- POW-013/iracionalna
+example : ((1 : ℝ) ≥ (0 : ℝ)) := by
+  norm_num
+
+-- FUN-017/realni
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (-1 : ℝ))) ≥ (0 : ℝ)) := by
+  norm_num
+
+-- FUN-017/dvojna
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (0 : ℝ))) = (0 : ℝ)) := by
+  norm_num
+
+-- FUN-017/brez_realnih
+example : ((1 : ℝ) ≠ (0 : ℝ)) ∧ ((((0 : ℝ) * (0 : ℝ)) - (((4 : ℝ) * (1 : ℝ)) * (1 : ℝ))) < (0 : ℝ)) := by
+  norm_num
+
+-- FUN-024/definicija
+example : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- FUN-025/produkt
+example : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- FUN-026/kolicnik
+example : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- FUN-027/potenca
+example : ((2 : ℝ) > (0 : ℝ)) ∧ ((2 : ℝ) ≠ (1 : ℝ)) ∧ ((1 : ℝ) > (0 : ℝ)) := by
+  norm_num
+
+-- FUN-037/krajsanje
+example : (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) ∧ (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- FUN-056/periodicni
+example : ((0 : ℝ) ≥ (-1 : ℝ)) ∧ ((0 : ℝ) ≤ (1 : ℝ)) := by
+  norm_num
+
+-- FUN-056/brez_resitev
+example : (|(2 : ℝ)| > (1 : ℝ)) := by
+  norm_num
+
+-- FUN-057/periodicni
+example : ((0 : ℝ) ≥ (-1 : ℝ)) ∧ ((0 : ℝ) ≤ (1 : ℝ)) := by
+  norm_num
+
+-- FUN-057/brez_resitev
+example : (|(2 : ℝ)| > (1 : ℝ)) := by
+  norm_num
+
+-- FUN-058/periodicni
+example : ((Real.cos (0 : ℝ)) ≠ (0 : ℝ)) := by
+  norm_num
+
+-- DER-006/kolicnik
+example : (HasDerivAt (fun t : ℝ => t) (1 : ℝ) (1 : ℝ)) ∧ (HasDerivAt (fun t : ℝ => t) (1 : ℝ) (1 : ℝ)) ∧ (((fun t : ℝ => t) (1 : ℝ)) ≠ (0 : ℝ)) := by
+  exact ⟨hasDerivAt_id (1 : ℝ), hasDerivAt_id (1 : ℝ), by norm_num⟩
+
+-- INT-004/lokalna_primitiva
+example : ((1 : ℝ) ≠ (0 : ℝ)) := by
+  norm_num
+
+end
+-- JEDRO_AST_PRICE_KONEC
+
 end Evklid.Jedro.MaturaVR

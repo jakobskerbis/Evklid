@@ -180,6 +180,63 @@ function testPogodbe(d){
  }
  return result;
 }
+function pricaVeje(p,b){
+ const vars={...p.predlog_runtime.domene};
+ const guards=b.pogoji;
+ if(!guards.length)return {veja:b.id,status:"brez_predpostavk"};
+ const vals=Object.fromEntries(Object.entries(vars).map(([v,t])=>[v,t==="R_to_R"?"identity":"1"]));
+ const ops={add:"+",sub:"-",mul:"*",div:"/",eq:"=",ne:"≠",lt:"<",le:"≤",gt:">",ge:"≥",and:"∧"};
+ if(p.id==="ALG-013"&&b.id==="nicelni")vals.a="0";
+ if(p.id==="ALG-014"&&b.id.includes("_neg_"))vals.c="-1";
+ if(p.id==="ALG-015")vals.a=b.id.startsWith("nic_")?"0":b.id.startsWith("neg_")?"-1":"1";
+ if(p.id==="ALG-018"&&b.id.startsWith("neg_"))vals.q="-1";
+ if(p.id==="FUN-017"){vals.a="1";vals.b="0";vals.c=b.id==="realni"?"-1":b.id==="dvojna"?"0":"1";}
+ if(["FUN-024","FUN-025","FUN-026","FUN-027"].includes(p.id))vals.a="2";
+ if(["FUN-056","FUN-057"].includes(p.id))vals.a=b.id==="brez_resitev"?"2":"0";
+ if(p.id==="FUN-058")vals.x="0";
+ // Both functions are the identity; at 1 the denominator is nonzero and both derivatives are 1.
+ function render(t){
+  if(t.op==="var"){if(!Object.hasOwn(vals,t.ime))throw Error("unbound "+t.ime);return vars[t.ime]==="R_to_R"?"(fun t : ℝ => t)":`(${vals[t.ime]} : ℝ)`;}
+  if(t.op==="rat"){if(!/^-?\d+$/.test(t.vrednost))throw Error("unsupported constant");return `(${t.vrednost} : ℝ)`;}
+  const a=t.args?.map(render);
+  if(Object.hasOwn(ops,t.op))return `(${a[0]} ${ops[t.op]} ${a[1]})`;
+  if(t.op==="abs")return `|${a[0]}|`;
+  if(t.op==="cos")return `(Real.cos ${a[0]})`;
+  if(t.op==="apply")return `(${a[0]} ${a[1]})`;
+  if(t.op==="has_deriv_at")return `(HasDerivAt ${a[0]} ${a[1]} ${a[2]})`;
+  throw Error("unsupported guard "+t.op);
+ }
+ function test(t){
+  if(t.op==="var")return vars[t.ime]==="R_to_R"?{fn:"id"}:BigInt(vals[t.ime]);
+  if(t.op==="rat")return BigInt(t.vrednost);
+  const a=t.args.map(test),x=a[0],y=a[1];
+  switch(t.op){case "add":return x+y;case "sub":return x-y;case "mul":return x*y;case "eq":return x===y;case "ne":return x!==y;case "lt":return x<y;case "le":return x<=y;case "gt":return x>y;case "ge":return x>=y;case "abs":return x<0n?-x:x;case "apply":if(x.fn==="id")return y;break;case "cos":if(x===0n)return 1n;break;case "has_deriv_at":if(x.fn==="id")return y===1n;break;}
+  throw Error("unsupported test "+t.op);
+ }
+ if(!guards.every(t=>test(t)===true))throw Error("unsatisfied witness "+p.id+"/"+b.id);
+ const prop=guards.map(render).join(" ∧ ");
+ const proof=p.id==="DER-006"?"  exact ⟨hasDerivAt_id (1 : ℝ), hasDerivAt_id (1 : ℝ), by norm_num⟩":"  norm_num";
+ return {veja:b.id,status:"pripravljena_lean_prica",prireditve:vals,lean:`-- ${p.id}/${b.id}\nexample : ${prop} := by\n${proof}`};
+}
+function priceBlock(d){
+ const examples=[];
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)){
+  const a=p.predlog_runtime.matematicni_ast,bs=a.razlicica===1?[{...a,id:"glavna"}]:a.veje;
+  for(const b of bs){const w=pricaVeje(p,b);if(w.lean)examples.push(w.lean);}
+ }
+ return "-- JEDRO_AST_PRICE_ZACETEK\nsection\n\n"+examples.join("\n\n")+"\n\nend\n-- JEDRO_AST_PRICE_KONEC";
+}
+function preveriPrice(d,source){
+ const errors=[];let total=0,closed=0,unconditional=0;
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)){
+  const a=p.predlog_runtime.matematicni_ast,bs=a.razlicica===1?[{...a,id:"glavna"}]:a.veje;
+  try{const expected=bs.map(b=>pricaVeje(p,b));total+=expected.length;closed+=expected.filter(w=>w.lean).length;unconditional+=expected.filter(w=>!w.lean).length;if(JSON.stringify(expected)!==JSON.stringify(p.predlog_runtime.price_vej))errors.push("neskladne price "+p.id);}
+  catch(e){errors.push(String(e.message));}
+ }
+ try{const block=priceBlock(d),a=source.indexOf("-- JEDRO_AST_PRICE_ZACETEK"),b=source.indexOf("-- JEDRO_AST_PRICE_KONEC");if(a<0||b<a||source.slice(a,b+"-- JEDRO_AST_PRICE_KONEC".length)!==block)errors.push("neskladen blok pric");}catch(e){errors.push(String(e.message));}
+ if(total!==61||closed+unconditional!==61)errors.push("nepopoln popis pric");
+ return {total,closed,unconditional,errors};
+}
 function astV3Napake(p){
  const ast=p.predlog_runtime?.matematicni_ast,errors=[],env={...p.predlog_runtime.domene};
  const expected={"POW-005":["negativna","nicelna"],"POW-006":["kvadrat_korena"],"POW-007":["koren_kvadrata"],"POW-008":["produkt"],"POW-009":["kolicnik"],"POW-013":["iracionalna"],"FUN-017":["realni","dvojna","brez_realnih"],"FUN-024":["definicija"],"FUN-025":["produkt"],"FUN-026":["kolicnik"],"FUN-027":["potenca"],"FUN-037":["krajsanje"],"FUN-056":["periodicni","brez_resitev"],"FUN-057":["periodicni","brez_resitev"],"FUN-058":["periodicni"],"DER-006":["kolicnik"],"INT-004":["lokalna_primitiva"]}[p.id];
@@ -444,9 +501,10 @@ const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:n
 result.errors.push(...preveriMost(data,source));
 const most=testMost(data,source);
 const pogodbe=testPogodbe(data);
+const price=preveriPrice(data,source);
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
 const algebra=testAlgebra(data);
 const nadaljevanje=testV3(data);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most,pogodbe},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh)||pogodbe.napake.length)process.exitCode=1;
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most,pogodbe,price},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh)||pogodbe.napake.length||price.errors.length)process.exitCode=1;
