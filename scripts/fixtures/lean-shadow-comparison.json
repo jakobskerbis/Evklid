@@ -1,0 +1,922 @@
+[
+  {
+    "claim": {
+      "id": "comparison-1-false",
+      "vrsta": "racun",
+      "besedilo": "3+8=11",
+      "zapis": "3+8=11",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-1-true",
+      "vrsta": "racun",
+      "besedilo": "3+8=12",
+      "zapis": "3+8=12",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-2-false",
+      "vrsta": "racun",
+      "besedilo": "6+9=15",
+      "zapis": "6+9=15",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-2-true",
+      "vrsta": "racun",
+      "besedilo": "6+9=16",
+      "zapis": "6+9=16",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-3-false",
+      "vrsta": "racun",
+      "besedilo": "9+10=19",
+      "zapis": "9+10=19",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-3-true",
+      "vrsta": "racun",
+      "besedilo": "9+10=20",
+      "zapis": "9+10=20",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-4-false",
+      "vrsta": "racun",
+      "besedilo": "12+11=23",
+      "zapis": "12+11=23",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-4-true",
+      "vrsta": "racun",
+      "besedilo": "12+11=24",
+      "zapis": "12+11=24",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-5-false",
+      "vrsta": "racun",
+      "besedilo": "15+12=27",
+      "zapis": "15+12=27",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-5-true",
+      "vrsta": "racun",
+      "besedilo": "15+12=28",
+      "zapis": "15+12=28",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-6-false",
+      "vrsta": "racun",
+      "besedilo": "18+13=31",
+      "zapis": "18+13=31",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-6-true",
+      "vrsta": "racun",
+      "besedilo": "18+13=32",
+      "zapis": "18+13=32",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-7-false",
+      "vrsta": "racun",
+      "besedilo": "21+14=35",
+      "zapis": "21+14=35",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-7-true",
+      "vrsta": "racun",
+      "besedilo": "21+14=36",
+      "zapis": "21+14=36",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-8-false",
+      "vrsta": "racun",
+      "besedilo": "24+15=39",
+      "zapis": "24+15=39",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-8-true",
+      "vrsta": "racun",
+      "besedilo": "24+15=40",
+      "zapis": "24+15=40",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-9-false",
+      "vrsta": "racun",
+      "besedilo": "27+16=43",
+      "zapis": "27+16=43",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-9-true",
+      "vrsta": "racun",
+      "besedilo": "27+16=44",
+      "zapis": "27+16=44",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-10-false",
+      "vrsta": "racun",
+      "besedilo": "30+17=47",
+      "zapis": "30+17=47",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-10-true",
+      "vrsta": "racun",
+      "besedilo": "30+17=48",
+      "zapis": "30+17=48",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-11-false",
+      "vrsta": "racun",
+      "besedilo": "33+18=51",
+      "zapis": "33+18=51",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-11-true",
+      "vrsta": "racun",
+      "besedilo": "33+18=52",
+      "zapis": "33+18=52",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-12-false",
+      "vrsta": "racun",
+      "besedilo": "36+19=55",
+      "zapis": "36+19=55",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-12-true",
+      "vrsta": "racun",
+      "besedilo": "36+19=56",
+      "zapis": "36+19=56",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-13-false",
+      "vrsta": "racun",
+      "besedilo": "39+20=59",
+      "zapis": "39+20=59",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-13-true",
+      "vrsta": "racun",
+      "besedilo": "39+20=60",
+      "zapis": "39+20=60",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-14-false",
+      "vrsta": "racun",
+      "besedilo": "42+21=63",
+      "zapis": "42+21=63",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-14-true",
+      "vrsta": "racun",
+      "besedilo": "42+21=64",
+      "zapis": "42+21=64",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-15-false",
+      "vrsta": "racun",
+      "besedilo": "45+22=67",
+      "zapis": "45+22=67",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-15-true",
+      "vrsta": "racun",
+      "besedilo": "45+22=68",
+      "zapis": "45+22=68",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-16-false",
+      "vrsta": "racun",
+      "besedilo": "48+23=71",
+      "zapis": "48+23=71",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-16-true",
+      "vrsta": "racun",
+      "besedilo": "48+23=72",
+      "zapis": "48+23=72",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-17-false",
+      "vrsta": "racun",
+      "besedilo": "51+24=75",
+      "zapis": "51+24=75",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-17-true",
+      "vrsta": "racun",
+      "besedilo": "51+24=76",
+      "zapis": "51+24=76",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-18-false",
+      "vrsta": "racun",
+      "besedilo": "54+25=79",
+      "zapis": "54+25=79",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-18-true",
+      "vrsta": "racun",
+      "besedilo": "54+25=80",
+      "zapis": "54+25=80",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-19-false",
+      "vrsta": "racun",
+      "besedilo": "57+26=83",
+      "zapis": "57+26=83",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-19-true",
+      "vrsta": "racun",
+      "besedilo": "57+26=84",
+      "zapis": "57+26=84",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-20-false",
+      "vrsta": "racun",
+      "besedilo": "60+27=87",
+      "zapis": "60+27=87",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "comparison-20-true",
+      "vrsta": "racun",
+      "besedilo": "60+27=88",
+      "zapis": "60+27=88",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  }
+]
