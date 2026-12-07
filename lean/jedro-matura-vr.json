@@ -25,7 +25,9 @@
       "ast_algebra": 7,
       "ast_algebra_veje": 33,
       "ast_nadaljevanje": 17,
-      "ast_skupaj": 30
+      "ast_skupaj": 30,
+      "ast_most_primeri": 61,
+      "ast_most_status": "osnutek_nepreveden"
     }
   },
   "pravila": [

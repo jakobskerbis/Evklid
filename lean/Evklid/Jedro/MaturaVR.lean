@@ -1968,4 +1968,256 @@ example := int_004 3 1 (by norm_num)
 
 end
 
+
+-- JEDRO_AST_MOST_ZACETEK
+section
+
+-- NUM-013/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (d ≠ (0 : ℝ))) : (((a / b) + (c / d)) = (((a * d) + (b * c)) / (b * d))) := by
+  exact num_013 a b c d h0 h1
+
+-- NUM-014/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (d ≠ (0 : ℝ))) : (((a / b) - (c / d)) = (((a * d) - (b * c)) / (b * d))) := by
+  exact num_014 a b c d h0 h1
+
+-- NUM-015/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (d ≠ (0 : ℝ))) : (((a / b) * (c / d)) = ((a * c) / (b * d))) := by
+  exact num_015 a b c d h0 h1
+
+-- NUM-016/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (c ≠ (0 : ℝ))) (h2 : (d ≠ (0 : ℝ))) : (((a / b) / (c / d)) = ((a * d) / (b * c))) := by
+  exact num_016 a b c d h0 h1 h2
+
+-- NUM-017/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (c ≠ (0 : ℝ))) : (((a * c) / (b * c)) = (a / b)) := by
+  exact num_017 a b c h0 h1
+
+-- NUM-018/glavna
+example (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) (h0 : (b ≠ (0 : ℝ))) (h1 : (d ≠ (0 : ℝ))) : (((a / b) = (c / d)) ↔ ((a * d) = (b * c))) := by
+  exact num_018 a b c d h0 h1
+
+-- ALG-012/pristevanje
+example (a : ℝ) (b : ℝ) (c : ℝ) : ((a = b) ↔ ((a + c) = (b + c))) := by
+  exact (alg_012 a b c).1
+
+-- ALG-012/mnozenje
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (c ≠ (0 : ℝ))) : ((a = b) ↔ ((a * c) = (b * c))) := by
+  exact (alg_012 a b c).2 h0
+
+-- ALG-013/nenicelni
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a ≠ (0 : ℝ))) : ((((a * x) + b) = (0 : ℝ)) ↔ (x = (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using (alg_013 a b x).1 h0
+
+-- ALG-013/nicelni
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a = (0 : ℝ))) : ((((a * x) + b) = (0 : ℝ)) ↔ (b = (0 : ℝ))) := by
+  exact (alg_013 a b x).2 h0
+
+-- ALG-014/mnozenje_poz_lt
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (c > (0 : ℝ))) : ((a < b) ↔ ((a * c) < (b * c))) := by
+  exact ((alg_014 a b c).2.2.1 h0).1
+
+-- ALG-014/pristevanje_lt
+example (a : ℝ) (b : ℝ) (c : ℝ) : ((a < b) ↔ ((a + c) < (b + c))) := by
+  exact (alg_014 a b c).1
+
+-- ALG-014/mnozenje_neg_lt
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (c < (0 : ℝ))) : ((a < b) ↔ ((a * c) > (b * c))) := by
+  exact ((alg_014 a b c).2.2.2 h0).1
+
+-- ALG-014/pristevanje_le
+example (a : ℝ) (b : ℝ) (c : ℝ) : ((a ≤ b) ↔ ((a + c) ≤ (b + c))) := by
+  exact (alg_014 a b c).2.1
+
+-- ALG-014/mnozenje_poz_le
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (c > (0 : ℝ))) : ((a ≤ b) ↔ ((a * c) ≤ (b * c))) := by
+  exact ((alg_014 a b c).2.2.1 h0).2
+
+-- ALG-014/mnozenje_neg_le
+example (a : ℝ) (b : ℝ) (c : ℝ) (h0 : (c < (0 : ℝ))) : ((a ≤ b) ↔ ((a * c) ≥ (b * c))) := by
+  exact ((alg_014 a b c).2.2.2 h0).2
+
+-- ALG-015/poz_lt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a > (0 : ℝ))) : ((((a * x) + b) < (0 : ℝ)) ↔ (x < (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).1 h0).2.2.1
+
+-- ALG-015/poz_le
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a > (0 : ℝ))) : ((((a * x) + b) ≤ (0 : ℝ)) ↔ (x ≤ (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).1 h0).2.2.2
+
+-- ALG-015/poz_gt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a > (0 : ℝ))) : ((((a * x) + b) > (0 : ℝ)) ↔ (x > (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).1 h0).1
+
+-- ALG-015/poz_ge
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a > (0 : ℝ))) : ((((a * x) + b) ≥ (0 : ℝ)) ↔ (x ≥ (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).1 h0).2.1
+
+-- ALG-015/neg_lt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a < (0 : ℝ))) : ((((a * x) + b) < (0 : ℝ)) ↔ (x > (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).2.1 h0).2.2.1
+
+-- ALG-015/neg_le
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a < (0 : ℝ))) : ((((a * x) + b) ≤ (0 : ℝ)) ↔ (x ≥ (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).2.1 h0).2.2.2
+
+-- ALG-015/neg_gt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a < (0 : ℝ))) : ((((a * x) + b) > (0 : ℝ)) ↔ (x < (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).2.1 h0).1
+
+-- ALG-015/neg_ge
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a < (0 : ℝ))) : ((((a * x) + b) ≥ (0 : ℝ)) ↔ (x ≤ (((0 : ℝ) - b) / a))) := by
+  simpa only [zero_sub] using ((alg_015 a b x).2.1 h0).2.1
+
+-- ALG-015/nic_lt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a = (0 : ℝ))) : ((((a * x) + b) < (0 : ℝ)) ↔ (b < (0 : ℝ))) := by
+  exact ((alg_015 a b x).2.2 h0).2.2.1
+
+-- ALG-015/nic_le
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a = (0 : ℝ))) : ((((a * x) + b) ≤ (0 : ℝ)) ↔ (b ≤ (0 : ℝ))) := by
+  exact ((alg_015 a b x).2.2 h0).2.2.2
+
+-- ALG-015/nic_gt
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a = (0 : ℝ))) : ((((a * x) + b) > (0 : ℝ)) ↔ (b > (0 : ℝ))) := by
+  exact ((alg_015 a b x).2.2 h0).1
+
+-- ALG-015/nic_ge
+example (a : ℝ) (b : ℝ) (x : ℝ) (h0 : (a = (0 : ℝ))) : ((((a * x) + b) ≥ (0 : ℝ)) ↔ (b ≥ (0 : ℝ))) := by
+  exact ((alg_015 a b x).2.2 h0).2.1
+
+-- ALG-016/naprej
+example (a : ℝ) (b : ℝ) : ((a = b) → ((a * a) = (b * b))) := by
+  simpa only [pow_two] using (alg_016 a b).1
+
+-- ALG-016/obe_veji
+example (a : ℝ) (b : ℝ) : (((a * a) = (b * b)) ↔ ((a = b) ∨ (a = ((0 : ℝ) - b)))) := by
+  simpa only [pow_two, zero_sub] using (alg_016 a b).2
+
+-- ALG-017/krizni_produkt
+example (p : ℝ) (q : ℝ) (r : ℝ) (s : ℝ) (h0 : (q ≠ (0 : ℝ))) (h1 : (s ≠ (0 : ℝ))) : (((p / q) = (r / s)) ↔ ((p * s) = (r * q))) := by
+  exact alg_017 p q r s h0 h1
+
+-- ALG-018/poz_gt
+example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) > (0 : ℝ)) ↔ (p > (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_gt h0)).1
+
+-- ALG-018/poz_lt
+example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) < (0 : ℝ)) ↔ (p < (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_gt h0)).2.1
+
+-- ALG-018/poz_le
+example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) ≤ (0 : ℝ)) ↔ (p ≤ (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_gt h0)).2.2.2
+
+-- ALG-018/poz_ge
+example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) ≥ (0 : ℝ)) ↔ (p ≥ (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_gt h0)).2.2.1
+
+-- ALG-018/neg_lt
+example (p : ℝ) (q : ℝ) (h0 : (q < (0 : ℝ))) : (((p / q) < (0 : ℝ)) ↔ (p > (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_lt h0)).2.1
+
+-- ALG-018/neg_le
+example (p : ℝ) (q : ℝ) (h0 : (q < (0 : ℝ))) : (((p / q) ≤ (0 : ℝ)) ↔ (p ≥ (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_lt h0)).2.2.2
+
+-- ALG-018/neg_gt
+example (p : ℝ) (q : ℝ) (h0 : (q < (0 : ℝ))) : (((p / q) > (0 : ℝ)) ↔ (p < (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_lt h0)).1
+
+-- ALG-018/neg_ge
+example (p : ℝ) (q : ℝ) (h0 : (q < (0 : ℝ))) : (((p / q) ≥ (0 : ℝ)) ↔ (p ≤ (0 : ℝ))) := by
+  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_lt h0)).2.2.1
+
+-- POW-005/negativna
+example (a : ℝ) (n : ℕ) (h0 : (a ≠ (0 : ℝ))) : ((a ^ (-(n : ℤ))) = ((1 : ℝ) / (a ^ n))) := by
+  exact (pow_005 a n h0).2
+
+-- POW-005/nicelna
+example (a : ℝ) (n : ℕ) (h0 : (a ≠ (0 : ℝ))) : ((a ^ (0 : ℤ)) = (1 : ℝ)) := by
+  exact (pow_005 a n h0).1
+
+-- POW-006/kvadrat_korena
+example (a : ℝ) (h0 : (a ≥ (0 : ℝ))) : (((Real.sqrt a) * (Real.sqrt a)) = a) := by
+  simpa only [pow_two] using pow_006 a h0
+
+-- POW-007/koren_kvadrata
+example (x : ℝ) : ((Real.sqrt (x * x)) = |x|) := by
+  simpa only [pow_two] using pow_007 x
+
+-- POW-008/produkt
+example (a : ℝ) (b : ℝ) (h0 : (a ≥ (0 : ℝ))) (h1 : (b ≥ (0 : ℝ))) : ((Real.sqrt (a * b)) = ((Real.sqrt a) * (Real.sqrt b))) := by
+  exact pow_008 a b h0 h1
+
+-- POW-009/kolicnik
+example (a : ℝ) (b : ℝ) (h0 : (a ≥ (0 : ℝ))) (h1 : (b > (0 : ℝ))) : ((Real.sqrt (a / b)) = ((Real.sqrt a) / (Real.sqrt b))) := by
+  exact pow_009 a b h0 h1
+
+-- POW-013/iracionalna
+example (u : ℝ) (v : ℝ) (h0 : (u ≥ (0 : ℝ))) : (((Real.sqrt u) = v) ↔ ((u = (v * v)) ∧ (v ≥ (0 : ℝ)))) := by
+  simpa only [h0, true_and, pow_two] using pow_013 u v
+
+-- FUN-017/realni
+example (a : ℝ) (b : ℝ) (c : ℝ) (x : ℝ) (h0 : (a ≠ (0 : ℝ))) (h1 : (((b * b) - (((4 : ℝ) * a) * c)) ≥ (0 : ℝ))) : (((((a * (x * x)) + (b * x)) + c) = (0 : ℝ)) ↔ ((x = (((-b) + (Real.sqrt ((b * b) - (((4 : ℝ) * a) * c)))) / ((2 : ℝ) * a))) ∨ (x = (((-b) - (Real.sqrt ((b * b) - (((4 : ℝ) * a) * c)))) / ((2 : ℝ) * a))))) := by
+  simpa only [pow_two] using (fun_017 a b c x h0).1 (by simpa only [pow_two] using h1)
+
+-- FUN-017/dvojna
+example (a : ℝ) (b : ℝ) (c : ℝ) (x : ℝ) (h0 : (a ≠ (0 : ℝ))) (h1 : (((b * b) - (((4 : ℝ) * a) * c)) = (0 : ℝ))) : (((((a * (x * x)) + (b * x)) + c) = (0 : ℝ)) ↔ (x = ((-b) / ((2 : ℝ) * a)))) := by
+  simpa only [pow_two] using (fun_017 a b c x h0).2.1 (by simpa only [pow_two] using h1)
+
+-- FUN-017/brez_realnih
+example (a : ℝ) (b : ℝ) (c : ℝ) (x : ℝ) (h0 : (a ≠ (0 : ℝ))) (h1 : (((b * b) - (((4 : ℝ) * a) * c)) < (0 : ℝ))) : ((((a * (x * x)) + (b * x)) + c) ≠ (0 : ℝ)) := by
+  simpa only [pow_two] using (fun_017 a b c x h0).2.2.1 (by simpa only [pow_two] using h1)
+
+-- FUN-024/definicija
+example (a : ℝ) (x : ℝ) (y : ℝ) (h0 : (a > (0 : ℝ))) (h1 : (a ≠ (1 : ℝ))) (h2 : (x > (0 : ℝ))) : (((Real.logb a x) = y) ↔ ((a ^ y) = x)) := by
+  exact fun_024 a x y h0 h1 h2
+
+-- FUN-025/produkt
+example (a : ℝ) (x : ℝ) (y : ℝ) (h0 : (a > (0 : ℝ))) (h1 : (a ≠ (1 : ℝ))) (h2 : (x > (0 : ℝ))) (h3 : (y > (0 : ℝ))) : ((Real.logb a (x * y)) = ((Real.logb a x) + (Real.logb a y))) := by
+  exact fun_025 a x y h0 h1 h2 h3
+
+-- FUN-026/kolicnik
+example (a : ℝ) (x : ℝ) (y : ℝ) (h0 : (a > (0 : ℝ))) (h1 : (a ≠ (1 : ℝ))) (h2 : (x > (0 : ℝ))) (h3 : (y > (0 : ℝ))) : ((Real.logb a (x / y)) = ((Real.logb a x) - (Real.logb a y))) := by
+  exact fun_026 a x y h0 h1 h2 h3
+
+-- FUN-027/potenca
+example (a : ℝ) (x : ℝ) (n : ℝ) (h0 : (a > (0 : ℝ))) (h1 : (a ≠ (1 : ℝ))) (h2 : (x > (0 : ℝ))) : ((Real.logb a (x ^ n)) = (n * (Real.logb a x))) := by
+  exact fun_027 a x n h0 h1 h2
+
+-- FUN-037/krajsanje
+example (p : ℝ → ℝ) (q : ℝ → ℝ) (g : ℝ → ℝ) (x : ℝ) (h0 : ((q x) ≠ (0 : ℝ))) (h1 : ((g x) ≠ (0 : ℝ))) : ((((p x) * (g x)) / ((q x) * (g x))) = ((p x) / (q x))) := by
+  exact fun_037 p q g x h0 h1
+
+-- FUN-056/periodicni
+example (a : ℝ) (x : ℝ) (h0 : (a ≥ (-1 : ℝ))) (h1 : (a ≤ (1 : ℝ))) : (((Real.sin x) = a) ↔ (∃ k : ℤ, ((x = ((Real.arcsin a) + ((k : ℝ) * ((2 : ℝ) * Real.pi)))) ∨ (x = ((Real.pi - (Real.arcsin a)) + ((k : ℝ) * ((2 : ℝ) * Real.pi))))))) := by
+  exact (fun_056 a x).1 h0 h1
+
+-- FUN-056/brez_resitev
+example (a : ℝ) (x : ℝ) (h0 : (|a| > (1 : ℝ))) : ((Real.sin x) ≠ a) := by
+  exact (fun_056 a x).2 h0
+
+-- FUN-057/periodicni
+example (a : ℝ) (x : ℝ) (h0 : (a ≥ (-1 : ℝ))) (h1 : (a ≤ (1 : ℝ))) : (((Real.cos x) = a) ↔ (∃ k : ℤ, ((x = ((Real.arccos a) + ((k : ℝ) * ((2 : ℝ) * Real.pi)))) ∨ (x = ((-(Real.arccos a)) + ((k : ℝ) * ((2 : ℝ) * Real.pi))))))) := by
+  exact (fun_057 a x).1 h0 h1
+
+-- FUN-057/brez_resitev
+example (a : ℝ) (x : ℝ) (h0 : (|a| > (1 : ℝ))) : ((Real.cos x) ≠ a) := by
+  exact (fun_057 a x).2 h0
+
+-- FUN-058/periodicni
+example (a : ℝ) (x : ℝ) (h0 : ((Real.cos x) ≠ (0 : ℝ))) : (((Real.tan x) = a) ↔ (∃ k : ℤ, (x = ((Real.arctan a) + ((k : ℝ) * Real.pi))))) := by
+  rw [← fun_058 a x]
+  simp [h0]
+
+-- DER-006/kolicnik
+example (f : ℝ → ℝ) (g : ℝ → ℝ) (u : ℝ) (v : ℝ) (x : ℝ) (h0 : (HasDerivAt f u x)) (h1 : (HasDerivAt g v x)) (h2 : ((g x) ≠ (0 : ℝ))) : (HasDerivAt (fun t : ℝ => ((f t) / (g t))) (((u * (g x)) - ((f x) * v)) / ((g x) * (g x))) x) := by
+  simpa only [pow_two] using der_006 h0 h1 h2
+
+-- INT-004/lokalna_primitiva
+example (C : ℝ) (x : ℝ) (h0 : (x ≠ (0 : ℝ))) : (HasDerivAt (fun t : ℝ => ((Real.log |t|) + C)) ((1 : ℝ) / x) x) := by
+  exact int_004 C x h0
+
+end
+-- JEDRO_AST_MOST_KONEC
+
 end Evklid.Jedro.MaturaVR

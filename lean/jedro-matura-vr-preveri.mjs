@@ -1,6 +1,94 @@
 // Namenski offline pregled osnutka; ne produkcijski preverjevalnik in ne Lean elaborator.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+function leanMost(p){
+ const ast=p.predlog_runtime.matematicni_ast,env=p.predlog_runtime.domene,base=p.lean_izrek.split(".").pop();
+ const branches=ast.razlicica===1?[{...ast,id:"glavna"}]:ast.veje;
+ const op={add:"+",sub:"-",mul:"*",div:"/",eq:"=",ne:"≠",lt:"<",le:"≤",gt:">",ge:"≥",iff:"↔",implies:"→",or:"∨",and:"∧"};
+ const funcs={sqrt:"Real.sqrt",abs:null,ln:"Real.log",sin:"Real.sin",cos:"Real.cos",tan:"Real.tan",asin:"Real.arcsin",acos:"Real.arccos",atan:"Real.arctan"};
+ function expr(t,scope){
+  if(t.op==="var"){const dom=scope[t.ime];if(!dom)throw Error("unbound "+t.ime);return dom==="N"||dom==="Z"?`(${t.ime} : ℝ)`:t.ime;}
+  if(t.op==="rat"){const [a,b]=t.vrednost.split("/");return b?`((${a} : ℝ) / ${b})`:`(${a} : ℝ)`;}
+  if(t.op==="pi")return "Real.pi";
+  if(t.op==="exists"||t.op==="lambda"){
+   const {ime,domena}=t.vezava,ty={R:"ℝ",Z:"ℤ"}[domena];if(!ty)throw Error("binder");
+   const body=expr(t.args[0],{...scope,[ime]:domena});
+   return t.op==="exists"?`(∃ ${ime} : ${ty}, ${body})`:`(fun ${ime} : ${ty} => ${body})`;
+  }
+  const a=t.args?.map(v=>expr(v,scope));
+  if(Object.hasOwn(op,t.op))return `(${a[0]} ${op[t.op]} ${a[1]})`;
+  if(t.op==="neg")return `(-${a[0]})`;
+  if(t.op==="abs")return `|${a[0]}|`;
+  if(Object.hasOwn(funcs,t.op))return `(${funcs[t.op]} ${a[0]})`;
+  if(t.op==="apply")return `(${a[0]} ${a[1]})`;
+  if(t.op==="has_deriv_at")return `(HasDerivAt ${a[0]} ${a[1]} ${a[2]})`;
+  if(t.op==="log")return `(Real.logb ${a[0]} ${a[1]})`;
+  if(t.op==="pow"){
+   // Explicit school exponent sorts, not inferred from the real-valued tree.
+   const e=t.args[1];
+   if(p.id==="POW-005"){
+    if(e.op==="rat"&&e.vrednost==="0")return `(${a[0]} ^ (0 : ℤ))`;
+    if(e.op==="neg"&&e.args[0].op==="var"&&scope[e.args[0].ime]==="N")return `(${a[0]} ^ (-(${e.args[0].ime} : ℤ)))`;
+    if(e.op==="var"&&scope[e.ime]==="N")return `(${a[0]} ^ ${e.ime})`;
+    throw Error("power sort");
+   }
+   return `(${a[0]} ^ ${a[1]})`;
+  }
+  throw Error("operator "+t.op);
+ }
+ function proof(v){
+  const b=v.id, call=`${base} ${Object.keys(env).filter(k=>!(k==="k"&&["FUN-056","FUN-057","FUN-058"].includes(p.id))).join(" ")}`;
+  const projection=(n)=>`${"("+call+")"+n}`;
+  const pr={lt:".2.2.1",le:".2.2.2",gt:".1",ge:".2.1"};
+  if(/^NUM-01[3-8]$/.test(p.id))return `exact ${call} ${v.pogoji.map((_,i)=>"h"+i).join(" ")}`;
+  switch(p.id){
+   case "ALG-012":return b==="pristevanje"?`exact ${projection(".1")}`:`exact ${projection(".2")} h0`;
+   case "ALG-013":return b==="nenicelni"?`simpa only [zero_sub] using ${projection(".1")} h0`:`exact ${projection(".2")} h0`;
+   case "ALG-014":{
+    if(b==="pristevanje_lt")return `exact ${projection(".1")}`;
+    if(b==="pristevanje_le")return `exact ${projection(".2.1")}`;
+    const q=b.includes("_poz_")?".2.2.1":".2.2.2",r=b.endsWith("_lt")?".1":".2";
+    return `exact (${projection(q)} h0)${r}`;
+   }
+   case "ALG-015":{
+    const [sign,rel]=b.split("_"),q={poz:".1",neg:".2.1",nic:".2.2"}[sign];
+    const term=`(${projection(q)} h0)${pr[rel]}`;
+    return sign==="nic"?`exact ${term}`:`simpa only [zero_sub] using ${term}`;
+   }
+   case "ALG-016":return b==="naprej"?`simpa only [pow_two] using ${projection(".1")}`:`simpa only [pow_two, zero_sub] using ${projection(".2")}`;
+   case "ALG-017":return `exact ${call} h0 h1`;
+   case "ALG-018":{
+    const [sign,rel]=b.split("_");
+    const q={gt:".1",lt:".2.1",ge:".2.2.1",le:".2.2.2"}[rel];
+    const nz=sign==="poz"?"ne_of_gt h0":"ne_of_lt h0";
+    return `simpa [h0, not_lt_of_ge (le_of_lt h0)] using (${call} (${nz}))${q}`;
+   }
+   case "POW-005":return `exact (${call} h0)${b==="negativna"?".2":".1"}`;
+   case "POW-006":return `simpa only [pow_two] using ${call} h0`;
+   case "POW-007":return `simpa only [pow_two] using ${call}`;
+   case "POW-008":case "POW-009":return `exact ${call} h0 h1`;
+   case "POW-013":return `simpa only [h0, true_and, pow_two] using ${call}`;
+   case "FUN-017":{
+    const q={realni:".1",dvojna:".2.1",brez_realnih:".2.2.1"}[b];
+    return `simpa only [pow_two] using (${call} h0)${q} (by simpa only [pow_two] using h1)`;
+   }
+   case "FUN-024":case "FUN-027":return `exact ${call} h0 h1 h2`;
+   case "FUN-025":case "FUN-026":return `exact ${call} h0 h1 h2 h3`;
+   case "FUN-037":return `exact ${call} h0 h1`;
+   case "FUN-056":case "FUN-057":return b==="periodicni"?`exact ${projection(".1")} h0 h1`:`exact ${projection(".2")} h0`;
+   case "FUN-058":return `rw [← ${call}]\n  simp [h0]`;
+   case "DER-006":return `simpa only [pow_two] using ${base} h0 h1 h2`;
+   case "INT-004":return `exact ${call} h0`;
+   default:throw Error(p.id);
+  }
+ }
+ const bind=Object.entries(env).filter(([k])=>!(k==="k"&&["FUN-056","FUN-057","FUN-058"].includes(p.id))).map(([k,dom])=>`(${k} : ${{R:"ℝ",N:"ℕ",Z:"ℤ",R_to_R:"ℝ → ℝ"}[dom]})`).join(" ");
+ return branches.map(v=>`-- ${p.id}/${v.id}\nexample ${bind}${v.pogoji.map((h,i)=>` (h${i} : ${expr(h,env)})`).join("")} : ${expr(v.trditev,env)} := by\n  ${proof(v)}`).join("\n\n");
+}
+function bridgeBlock(d){
+ const parts=d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast).map(leanMost);
+ return "-- JEDRO_AST_MOST_ZACETEK\nsection\n\n"+parts.join("\n\n")+"\n\nend\n-- JEDRO_AST_MOST_KONEC";
+}
 function astV3Napake(p){
  const ast=p.predlog_runtime?.matematicni_ast,errors=[],env={...p.predlog_runtime.domene};
  const expected={"POW-005":["negativna","nicelna"],"POW-006":["kvadrat_korena"],"POW-007":["koren_kvadrata"],"POW-008":["produkt"],"POW-009":["kolicnik"],"POW-013":["iracionalna"],"FUN-017":["realni","dvojna","brez_realnih"],"FUN-024":["definicija"],"FUN-025":["produkt"],"FUN-026":["kolicnik"],"FUN-027":["potenca"],"FUN-037":["krajsanje"],"FUN-056":["periodicni","brez_resitev"],"FUN-057":["periodicni","brez_resitev"],"FUN-058":["periodicni"],"DER-006":["kolicnik"],"INT-004":["lokalna_primitiva"]}[p.id];
@@ -262,6 +350,7 @@ function kandidat(name){
  return cache.get(path).split(/\r?\n/).some(line=>new RegExp('^\\s*(?:(?:private|protected|noncomputable)\\s+)*(?:theorem|lemma)\\s+'+decl.replace(/[$]/g,'\\$')+'(?:\\s|:|$)').test(line));
 }
 const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:null);
+if(!source.includes(bridgeBlock(data)))result.errors.push('AST/Lean most ni usklajen z registrom');
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
 const algebra=testAlgebra(data);
