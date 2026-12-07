@@ -121,4 +121,12 @@ roundtrip('STA-010',[[String(d),'-'+d],'2','0','population_sd'],'sqrt('+(4n*d*d)
 expect('PRO-003',['1/'+ '9'.repeat(127)],'0','brez_sodbe');
 expect('STA-008',['1','variance'],'sqrt('+ '1'.repeat(32769)+')','brez_sodbe');
 expect('PRO-002',[1,1],'1'.repeat(129),'ne_drzi');
+// Input budgets remain conservative even when candidate answers are large.
+const longList=Array.from({length:64},(_,i)=>'1/'+(d-BigInt(i)));
+expect('STA-007',[longList],'0','brez_sodbe');
+expect('STA-010',[longList,'2','0','population_sd'],'0','brez_sodbe');
+expect('STA-002',[Array(64).fill('1')],'1','drzi');
+expect('STA-008',['1','variance'],'sqrt('+ '9'.repeat(32762)+')','ne_drzi');
+expect('STA-008',['1','variance'],'sqrt('+ '9'.repeat(10000)+'/'+ '9'.repeat(10000)+')','drzi');
+expect('PRO-002',[1,1],'9'.repeat(15000)+'/'+ '9'.repeat(15000),'drzi');
 console.log(JSON.stringify({n,counts}));

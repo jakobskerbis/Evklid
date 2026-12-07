@@ -3,11 +3,11 @@
 // STA-005 requires an explicit all-maxima convention. STA-008/010 use population SD.
 const LIMIT=64;
 // Keep operands bounded; allow larger exact answers produced by those operands.
-const INPUT_LIMIT=128, ANSWER_LIMIT=32768;
+const INPUT_LIMIT=128, ANSWER_LIMIT=32768, LIST_LIMIT=2048;
 const gcd=(a,b)=>{a=a<0n?-a:a; while(b){[a,b]=[b,a%b]}return a;};
 function q(n,d=1n){if(d<=0n)throw Error('denominator');const g=gcd(n,d);return [n/g,d/g];}
-function rational(s,limit){if(typeof s!=='string'||s.length>limit||!(/^(?:0|-?[1-9][0-9]*)(?:\/[1-9][0-9]*)?$/.test(s)))throw Error('rational');const [n,d='1']=s.split('/');return q(BigInt(n),BigInt(d));}
-const parse=s=>rational(s,INPUT_LIMIT), parseAnswer=s=>rational(s,ANSWER_LIMIT);
+function rational(s,limit,reduce=true){if(typeof s!=='string'||s.length>limit||!(/^(?:0|-?[1-9][0-9]*)(?:\/[1-9][0-9]*)?$/.test(s)))throw Error('rational');const [n,d='1']=s.split('/');return reduce?q(BigInt(n),BigInt(d)):[BigInt(n),BigInt(d)];}
+const parse=s=>rational(s,INPUT_LIMIT), parseAnswer=s=>rational(s,ANSWER_LIMIT,false);
 const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
 const neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b));
 const mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]);
@@ -15,11 +15,12 @@ const div=(a,b)=>{if(b[0]===0n)throw Error('zero');return q(a[0]*b[1]*(b[0]<0n?-
 const cmp=(a,b)=>{const x=a[0]*b[1]-b[0]*a[1];return x<0n?-1:x>0n?1:0;};
 const Z=q(0n), O=q(1n), I=n=>q(BigInt(n));
 const sum=a=>a.reduce(add,Z), avg=a=>div(sum(a),I(a.length));
-const variance=x=>{const m=avg(x);return avg(x.map(v=>pow(sub(v,m),2)));};
+// Exact second moment identity avoids repeatedly squaring a large common mean.
+const variance=x=>sub(avg(x.map(v=>pow(v,2))),pow(avg(x),2));
 const fmt=v=>v[1]===1n?String(v[0]):v.join('/');
 const pow=(a,n)=>q(a[0]**BigInt(n),a[1]**BigInt(n));
 const choose=(n,k)=>{let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return q(r);};
-function list(a){if(!Array.isArray(a)||a.length===0||a.length>LIMIT)throw Error('list');return Array.from(a,parse);}
+function list(a){if(!Array.isArray(a)||a.length===0||a.length>LIMIT)throw Error('list');let size=0;for(let i=0;i<a.length;i++){if(!Object.hasOwn(a,i)||typeof a[i]!=='string'||a[i].length>INPUT_LIMIT||(size+=a[i].length)>LIST_LIMIT)throw Error('list budget');}return Array.from(a,parse);}
 function nat(n){if(!Number.isSafeInteger(n)||n<0||n>LIMIT)throw Error('natural');return n;}
 function ar(a,n){if(a.length!==n)throw Error('arity');}
 function counts(a){ar(a,4);const [n,x,y,z]=a.map(nat);if(!n||z>x||z>y||x+y-z>n)throw Error('events');return [n,x,y,z];}
@@ -72,7 +73,7 @@ function rootClaim(s,v){
   let c,r;
   if(m){c=parseAnswer((m[1]||'')+(m[2]||'1'));r=parseAnswer(m[3]);if(cmp(r,Z)<0)throw Error('radicand');}
   else {c=parseAnswer(s);r=O;}
-  return (cmp(c,Z)>=0||cmp(r,Z)===0)&&cmp(mul(pow(c,2),r),v)===0;
+  return (cmp(c,Z)>=0||cmp(r,Z)===0)&&cmp([c[0]*c[0]*r[0],c[1]*c[1]*r[1]],v)===0;
 }
 function rootResult(candidate,v){
   const rendered='sqrt('+fmt(v)+')';
