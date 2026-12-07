@@ -110,3 +110,6 @@ jobs:
         run: |
           test "$(git -C core-checkout rev-parse HEAD)" = 0e367c0559a7e093975c7d3f1fddeb8a8877e533
           timeout 45s node --max-old-space-size=256 scripts/lean-shadow-development.mjs core-checkout scripts/fixtures/lean-shadow-development.json scripts/fixtures/lean-shadow-development-extra.json
+      - name: Measure real core in isolated cgroup (cold process per claim)
+        run: |
+          docker run --rm --network none --memory 256m --memory-swap 256m --cpus 1 --pids-limit 64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -v "$PWD:/work:ro" -w /work node:22-bookworm sh -ec 'python3 scripts/lean-shadow-core-bench.py core-checkout'
