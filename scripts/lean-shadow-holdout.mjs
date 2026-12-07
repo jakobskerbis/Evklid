@@ -3,15 +3,15 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
-import {resolve,join} from "node:path";
-import {pathToFileURL} from "node:url";
-import {readBounded} from "./lean-shadow-input.mjs";
+import {resolve,join,dirname} from "node:path";
+import {pathToFileURL,fileURLToPath} from "node:url";
+import {readBounded,readBoundedBytes} from "./lean-shadow-input.mjs";
 const hash=s=>createHash("sha256").update(s).digest("hex");
 const topics=["enacbe","neenacbe","odvodi","primitive","trigonometrija","domena","ekvivalence","dvoumnost","nepodprto"];
 const key=c=>JSON.stringify([c.vrsta,c.besedilo,c.zapis,c.predpostavke,c.obmocje,c.enote,c.prejsnji,c.pravilo]);
 export function validateHoldout(raw,digest,development){
  assert.match(digest,/^[0-9a-f]{64}$/);assert.equal(hash(raw),digest,"holdout digest mismatch");
- const rows=JSON.parse(raw);assert.ok(Array.isArray(rows)&&rows.length>=120&&rows.length<=1000);
+ const rows=JSON.parse(typeof raw==="string"?raw:new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(raw));assert.ok(Array.isArray(rows)&&rows.length>=120&&rows.length<=1000);
  const seen=new Set(development.map(r=>key(r.claim))),ids=new Set(),counts=Object.fromEntries(topics.map(t=>[t,0]));
  let positive=0,negative=0,abstain=0;
  for(const r of rows){
@@ -48,12 +48,15 @@ export function summarize(rows,check){
  return {total,byTopic,coverage:labelled?decided/labelled:null,accuracy:decided?total.correct/decided:null,cases};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- const [rootArg,sha,file,digest,...devFiles]=process.argv.slice(2);
- assert.ok(rootArg&&file&&devFiles.length>=2);assert.match(sha,/^[0-9a-f]{40}$/);
+ const [rootArg,sha,file,digest,...extra]=process.argv.slice(2);
+ assert.ok(rootArg&&file&&digest&&extra.length===0);assert.match(sha,/^[0-9a-f]{40}$/);
  const root=resolve(rootArg);assert.equal(execFileSync("git",["-C",root,"rev-parse","HEAD"],{encoding:"utf8"}).trim(),sha);
  assert.equal(execFileSync("git",["-C",root,"status","--porcelain"],{encoding:"utf8"}).trim(),"","core checkout must be clean");
- const development=devFiles.flatMap(f=>JSON.parse(readBounded(f,4*1024*1024)));
- const rows=validateHoldout(readBounded(file,4*1024*1024),digest,development);
+ const fixtures=join(dirname(fileURLToPath(import.meta.url)),"fixtures");
+ const names=["smoke","comparison","conflict","advanced","development","development-extra"];
+ const development=names.flatMap(n=>JSON.parse(readBounded(join(fixtures,"lean-shadow-"+n+".json"),4*1024*1024)));
+ assert.equal(development.length,516,"baseline fixture count");
+ const rows=validateHoldout(readBoundedBytes(file,4*1024*1024),digest,development);
  const {ustvariPVSenčniMost}=await import(pathToFileURL(join(root,"lean/jedro-matura-vr-pv-senca.mjs")).href);
  const bridge=ustvariPVSenčniMost(readBounded(join(root,"lean/jedro-matura-vr.json"),16*1024*1024),readBounded(join(root,"lean/Evklid/Jedro/MaturaVR.lean"),16*1024*1024));
  const result=summarize(rows,c=>bridge.preveri(c));

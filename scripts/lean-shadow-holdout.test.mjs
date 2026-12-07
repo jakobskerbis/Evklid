@@ -16,3 +16,5 @@ test("reject label ambiguity",()=>assert.throws(()=>validate(rows.map((r,i)=>i==
 test("reject existing evidence",()=>assert.throws(()=>validate(rows.map((r,i)=>i===0?{...r,claim:{...r.claim,dokazi:[{}]}}:r))));
 test("distinguish safe abstention from coverage",()=>{const r=summarize(rows,()=>({diagnostika:"brez_sodbe",dokazi:[]}));assert.equal(r.total.safeAbstention,42);assert.equal(r.total.abstained,84);assert.equal(r.coverage,0);assert.equal(r.accuracy,null)});
 test("count unsafe decisions and errors",()=>{const r=summarize(rows,()=>({diagnostika:"drzi",dokazi:[]}));assert.equal(r.total.unsafeDecision,42);assert.equal(r.total.incorrect,42);assert.equal(r.accuracy,.5)});
+
+test("byte commitment and strict UTF-8",()=>{const good=Buffer.from(raw(rows));assert.equal(validateHoldout(good,hash(good),[]).length,126);const bad=Buffer.concat([good.subarray(0,good.length-1),Buffer.from([255]),good.subarray(good.length-1)]);assert.throws(()=>validateHoldout(bad,hash(bad),[]));});
