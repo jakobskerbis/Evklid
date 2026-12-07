@@ -21,9 +21,16 @@ const bridge = ustvariPVSenčniMost(
   readBounded(join(root,"lean/jedro-matura-vr.json"), 16 * 1024 * 1024),
   readBounded(join(root,"lean/Evklid/Jedro/MaturaVR.lean"), 16 * 1024 * 1024)
 );
+const reasons = new Map();
 const metrics = summarizeShadow(rows.map(row => {
   if (!row || typeof row.claim !== "object" || row.claim === null) return null;
-  return {result: bridge.preveri(row.claim), truth: row.truth};
+  const result = bridge.preveri(row.claim);
+  if (result.diagnostika === 'brez_sodbe') {
+    const reason = typeof result.razlog === 'string' && /^[a-z_]{1,80}$/.test(result.razlog) ? result.razlog : 'unknown';
+    reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
+  }
+  return {result, truth: row.truth};
 }));
+console.error(JSON.stringify({abstentionReasons:Object.fromEntries(reasons)}));
 console.log(JSON.stringify(metrics,null,2));
 if (metrics.invalid || metrics.incorrect || metrics.disagreement) process.exitCode = 1;
