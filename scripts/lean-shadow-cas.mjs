@@ -40,7 +40,7 @@ assert.equal(handshake.sympy,"1.14.0");
 assert.equal(replies.length,requests.length);
 let correct=0,incorrect=0,abstained=0;
 const byTopic=Object.create(null);
-const measured=rows.map(({claim,truth},i)=>{
+const measured=rows.map(({claim,truth,topic},i)=>{
   const reply=replies[i];
   assert.equal(reply.id,requests[i].id);
   const exact=reply.how==="symbolic" && typeof reply.ok==="boolean";
