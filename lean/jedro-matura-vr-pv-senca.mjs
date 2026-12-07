@@ -4,6 +4,7 @@
 import { napakeZapisa, izidTrditve } from '../public/preverjanje/trditev.js';
 import { jePotrjeno } from '../public/preverjanje/statusi.js';
 import { razcleniObicajniZapis } from './jedro-matura-vr-obicajni-zapis.mjs';
+import { zahtevaRelacije, zahtevaKoraka } from './jedro-matura-vr-pv-relacije.mjs';
 import { ustvariMatematicnoJedro } from './jedro-matura-vr-enotno-jedro.mjs';
 
 const unknown=(razlog,obstojeciStatus=null)=>({diagnostika:"brez_sodbe",razlog,obstojeciStatus,primerjava:"ni_primerljivo",dokazi:[]});
@@ -31,15 +32,24 @@ export function ustvariPVSenčniMost(registryJson,leanSource){
   try{
    if(napakeZapisa(t).length)return unknown("neveljaven_pv_zapis");
    current=izidTrditve(t);
-   if(!["racun","vrednost"].includes(t.vrsta)||!Array.isArray(t.predpostavke)||t.predpostavke.length||t.obmocje!==""||t.enote!==""||t.prejsnji!==null)return unknown("nepodprta_vrsta_ali_pogoji",current);
-   const visible=parseEquation(t.besedilo),machine=machineEquation(t.zapis);
-   if(!visible||!machine)return unknown("nepodprt_prikaz_ali_strojni_zapis",current);
-   if(JSON.stringify(visible)!==JSON.stringify(machine))return unknown("razlicen_prikaz_in_zapis",current);
-   const result=jedro.preveri(JSON.stringify({verzija:1,vrsta:"racun",vhod:visible}));
+   if(!Array.isArray(t.predpostavke)||t.predpostavke.length||t.obmocje!==""||t.enote!==""||t.prejsnji!==null)return unknown("nepodprta_vrsta_ali_pogoji",current);
+   let request;
+   if(["racun","vrednost"].includes(t.vrsta)){
+    const visible=parseEquation(t.besedilo),machine=machineEquation(t.zapis);
+    if(!visible||!machine)return unknown("nepodprt_prikaz_ali_strojni_zapis",current);
+    if(JSON.stringify(visible)!==JSON.stringify(machine))return unknown("razlicen_prikaz_in_zapis",current);
+    request={verzija:1,vrsta:"racun",vhod:visible};
+   }else if(["enacba","neenacba","korak"].includes(t.vrsta)&&t.besedilo.includes(";")){
+    request=t.vrsta==="korak"?zahtevaKoraka(t):zahtevaRelacije(t);
+    if(!request)return unknown("neujemanje_ali_nepodprta_relacija",current);
+   }else return unknown("nepodprta_vrsta_ali_pogoji",current);
+   const result=jedro.preveri(JSON.stringify(request));
    if(result.diagnostika==="brez_sodbe")return unknown("jedro_brez_sodbe",current);
    // Primerjava z obstoječim statusom je le meritev, nikoli nov dokaz.
    // Numericno/delno/nepreverjeno ni enakovredno točni potrditvi/zavrnitvi.
-   const old=jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
+   // PV korak sme biti tudi enosmerna posledica, zato ga ne primerjamo
+   // z zahtevo po ekvivalenci.
+   const old=t.vrsta==="korak"?null:jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
    return {diagnostika:result.diagnostika,obstojeciStatus:current,primerjava:old===null?"ni_primerljivo":old===result.diagnostika?"ujemanje":"neskladje",dokazi:[]};
   }catch{return unknown("neveljaven_ali_nepodprt_vhod",current);}
  }
