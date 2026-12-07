@@ -95,6 +95,15 @@ function pripraviPosebno(x,state){
  const t=x.trditev,rel=t.op,variable=x.neznanka;
  let [l,r]=t.args,relacija=rel;
  const request=(p,more)=>JSON.stringify({...enc(p),relacija,obmocje:"R",intervali:x.intervali,...more});
+ // |a*x+b| compared with a real rational constant. Establish totality
+ // on R BEFORE squaring or replacing a negative-bound relation.
+ if(isop(l,"abs",1)||isop(r,"abs",1)){
+  if(!isop(l,"abs",1)){[l,r]=[r,l];relacija=flip[relacija];}
+  const u=totalniPolinom(l.args[0],variable,state),v=konstanta(r,variable,state);
+  if(!zero(u[2]))throw Error("neafini argument abs");
+  const p=v[0]<0n?constant(I):psub(pmul(u,u),constant(mul(v,v)));
+  return preveriRacionalneIntervale(request(p,{imenovalec:enc(one),izlocitve:[]}));
+ }
  // Korenski izraz na katerikoli strani. Obrnemo relacijo, ne predznaka radikanda.
  if(isop(l,"sqrt",1)||isop(r,"sqrt",1)){
   if(!isop(l,"sqrt",1)){[l,r]=[r,l];relacija=flip[relacija];}

@@ -91,6 +91,28 @@ function testAnalizaPV(registry,source){
  test("identiteta-varnost",{...identity("x=x"),vrsta:"racun"},"brez_sodbe");
  test("identiteta-varnost",{...identity("x=x"),obmocje:"x>0"},"brez_sodbe");
  test("identiteta-varnost",{...identity("x=x"),zapis:"identiteta: x=x | x | C"},"brez_sodbe");
+ // Absolute value: affine argument, rational threshold, complete real solution set.
+ const absRel=(eq,sol,ineq=false,machine=sol)=>({vrsta:ineq?"neenacba":"enacba",besedilo:eq+"; x in "+sol,zapis:(ineq?"neenacba: ":"resi: ")+eq+" | x | "+machine});
+ for(const [eq,sol,mach,e] of [
+ ["abs(x)=3","{-3,3}","-3,3","drzi"],["abs(x)=3","{3}","3","ne_drzi"],
+ ["abs(x)=-1","{}","none","drzi"],["abs(x)=-1","{-1,1}","-1,1","ne_drzi"],
+ ["abs(2*x-1)=3","{-1,2}","-1,2","drzi"],["3=abs(2*x-1)","{-1,2}","-1,2","drzi"],
+ ["abs(x)=0","{0}","0","drzi"],["abs(x)=0","{}","none","ne_drzi"],
+ ["abs(2*x-1)=1/2","{1/4,3/4}","1/4,3/4","drzi"],
+ ["abs(0*x+2)=2","R","all","drzi"],["abs(0*x+2)=1","{}","none","drzi"]
+ ])test("abs-enacbe",absRel(eq,sol,false,mach),e);
+ for(const [eq,sol,mach,e] of [
+ ["abs(x)<2","(-2,2)","(-2,2)","drzi"],["abs(x)<2","(0,2)","(0,2)","ne_drzi"],
+ ["abs(x)>=1","(-oo,-1] U [1,oo)","(-oo,-1] U [1,oo)","drzi"],["abs(x)>=1","(-1,1)","(-1,1)","ne_drzi"],
+ ["abs(x)<0","{}","none","drzi"],["abs(x)<=0","{0}","{0}","drzi"],
+ ["abs(x)>0","(-oo,0) U (0,oo)","(-oo,0) U (0,oo)","drzi"],
+ ["abs(x)>=0","R","all","drzi"],["abs(x)<-1","{}","none","drzi"],
+ ["abs(x)>-1","R","all","drzi"],["-1<abs(x)","R","all","drzi"],
+ ["abs(2*x-1)<=3","[-1,2]","[-1,2]","drzi"],["3>=abs(2*x-1)","[-1,2]","[-1,2]","drzi"]
+ ])test("abs-neenacbe",absRel(eq,sol,true,mach),e);
+ for(const eq of ["abs(1/x)=1","abs(0*(1/x))=-1","abs(x^2)=1","abs(x)=x","abs(sqrt(x))=1","abs(x)^2=1"])test("abs-nepodprto",absRel(eq,"{} ",false,"none"),"brez_sodbe");
+ test("abs-nepodprto",{...absRel("abs(x)=3","{-3,3}",false,"-3,3"),zapis:"resi: abs(x)=2 | x | -3,3"},"brez_sodbe");
+ test("abs-nepodprto",{...absRel("abs(x)=3","{-3,3}",false,"-3,3"),obmocje:"x>0"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
