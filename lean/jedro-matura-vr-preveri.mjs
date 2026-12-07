@@ -114,6 +114,72 @@ function testMost(d,src){
  results.push({name:"podvojena oznaka mostu",uspeh:preveriMost(d,src+"\n-- JEDRO_AST_MOST_ZACETEK").length>0});
  return results;
 }
+function pogodba(p){
+ const V=ime=>({op:"var",ime}),R=vrednost=>({op:"rat",vrednost:String(vrednost)}),O=(op,...args)=>({op,args}),Z=R(0),I=R(1);
+ const [a,b,c,x,y,q,t,g,f,u,v]=["a","b","c","x","y","q","s","g","f","u","v"].map(V);
+ const cmp=(op,a,b=Z)=>O(op,a,b),ne=a=>cmp("ne",a),ge=a=>cmp("ge",a),gt=a=>cmp("gt",a),lt=a=>cmp("lt",a),eq=a=>cmp("eq",a);
+ const D=O("sub",O("mul",b,b),O("mul",O("mul",R(4),a),c)),L=[gt(a),cmp("ne",a,I),gt(x)],rels=["lt","le","gt","ge"],GX=O("apply",g,x);
+ const domains={
+ "NUM-013":"a:R b:R c:R d:R","NUM-014":"a:R b:R c:R d:R","NUM-015":"a:R b:R c:R d:R","NUM-016":"a:R b:R c:R d:R","NUM-017":"a:R b:R c:R","NUM-018":"a:R b:R c:R d:R",
+ "ALG-012":"a:R b:R c:R","ALG-013":"a:R b:R x:R","ALG-014":"a:R b:R c:R","ALG-015":"a:R b:R x:R","ALG-016":"a:R b:R","ALG-017":"p:R q:R r:R s:R","ALG-018":"p:R q:R",
+ "POW-005":"a:R n:N","POW-006":"a:R","POW-007":"x:R","POW-008":"a:R b:R","POW-009":"a:R b:R","POW-013":"u:R v:R",
+ "FUN-017":"a:R b:R c:R x:R","FUN-024":"a:R x:R y:R","FUN-025":"a:R x:R y:R","FUN-026":"a:R x:R y:R","FUN-027":"a:R x:R n:R","FUN-037":"p:R_to_R q:R_to_R g:R_to_R x:R","FUN-056":"a:R x:R k:Z","FUN-057":"a:R x:R k:Z","FUN-058":"a:R x:R k:Z","DER-006":"f:R_to_R g:R_to_R u:R v:R x:R","INT-004":"C:R x:R"
+ }[p.id];
+ const guards={
+ "NUM-013":{glavna:[ne(b),ne(V("d"))]},"NUM-014":{glavna:[ne(b),ne(V("d"))]},"NUM-015":{glavna:[ne(b),ne(V("d"))]},"NUM-016":{glavna:[ne(b),ne(c),ne(V("d"))]},"NUM-017":{glavna:[ne(b),ne(c)]},"NUM-018":{glavna:[ne(b),ne(V("d"))]},
+ "ALG-012":{pristevanje:[],mnozenje:[ne(c)]},"ALG-013":{nenicelni:[ne(a)],nicelni:[eq(a)]},
+ "ALG-014":Object.fromEntries(["lt","le"].flatMap(r=>[["pristevanje_"+r,[]],["mnozenje_poz_"+r,[gt(c)]],["mnozenje_neg_"+r,[lt(c)]]])),
+ "ALG-015":Object.fromEntries(["poz","neg","nic"].flatMap(sign=>rels.map(r=>[sign+"_"+r,[sign==="poz"?gt(a):sign==="neg"?lt(a):eq(a)]]))),
+ "ALG-016":{naprej:[],obe_veji:[]},"ALG-017":{krizni_produkt:[ne(q),ne(t)]},
+ "ALG-018":Object.fromEntries(["poz","neg"].flatMap(sign=>rels.map(r=>[sign+"_"+r,[sign==="poz"?gt(q):lt(q)]]))),
+ "POW-005":{negativna:[ne(a)],nicelna:[ne(a)]},"POW-006":{kvadrat_korena:[ge(a)]},"POW-007":{koren_kvadrata:[]},"POW-008":{produkt:[ge(a),ge(b)]},"POW-009":{kolicnik:[ge(a),gt(b)]},"POW-013":{iracionalna:[ge(u)]},
+ "FUN-017":{realni:[ne(a),ge(D)],dvojna:[ne(a),eq(D)],brez_realnih:[ne(a),lt(D)]},
+ "FUN-024":{definicija:L},"FUN-025":{produkt:[...L,gt(y)]},"FUN-026":{kolicnik:[...L,gt(y)]},"FUN-027":{potenca:L},
+ "FUN-037":{krajsanje:[ne(O("apply",q,x)),ne(GX)]},
+ "FUN-056":{periodicni:[cmp("ge",a,R(-1)),cmp("le",a,I)],brez_resitev:[cmp("gt",O("abs",a),I)]},
+ "FUN-057":{periodicni:[cmp("ge",a,R(-1)),cmp("le",a,I)],brez_resitev:[cmp("gt",O("abs",a),I)]},
+ "FUN-058":{periodicni:[ne(O("cos",x))]},
+ "DER-006":{kolicnik:[O("has_deriv_at",f,u,x),O("has_deriv_at",g,v,x),ne(GX)]},
+ "INT-004":{lokalna_primitiva:[ne(x)]}
+ }[p.id];
+ if(!domains||!guards)return null;
+ return {domains:Object.fromEntries(domains.split(" ").map(x=>x.split(":"))),guards};
+}
+function pogodbeneNapake(p){
+ const ast=p.predlog_runtime?.matematicni_ast,expected=pogodba(p);
+ if(!ast)return expected?["manjka pogodba "+p.id]:[];
+ if(!expected)return ["neznana pogodba "+p.id];
+ const errors=[],canonical=x=>JSON.stringify(x,Object.keys(x||{}).sort());
+ const actual=p.predlog_runtime.domene;
+ if(!actual||canonical(actual)!==canonical(expected.domains))errors.push("neskladne domene "+p.id);
+ const branches=ast.razlicica===1?[{...ast,id:"glavna"}]:ast.veje;
+ if(!Array.isArray(branches))return [...errors,"manjkajo veje "+p.id];
+ if(JSON.stringify(branches.map(b=>b.id).sort())!==JSON.stringify(Object.keys(expected.guards).sort()))errors.push("neskladne veje "+p.id);
+ for(const b of branches){
+  if(JSON.stringify(b.pogoji)!==JSON.stringify(expected.guards[b.id]))errors.push("neskladni pogodbeni pogoji "+p.id+"/"+b.id);
+  const op=p.id==="ALG-016"&&b.id==="naprej"?"implies":p.id==="FUN-017"&&b.id==="brez_realnih"||["FUN-056","FUN-057"].includes(p.id)&&b.id==="brez_resitev"?"ne":["DER-006","INT-004"].includes(p.id)?"has_deriv_at":["NUM-018","POW-013","FUN-017","FUN-024","FUN-056","FUN-057","FUN-058"].includes(p.id)||p.id.startsWith("ALG-")?"iff":"eq";
+  if(b.trditev?.op!==op)errors.push("neskladna smer ali relacija "+p.id+"/"+b.id);
+ }
+ return errors;
+}
+function testPogodbe(d){
+ const result={veje:0,mutacije:0,napake:[]};
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)){
+  const ast=p.predlog_runtime.matematicni_ast,bs=ast.razlicica===1?[{...ast,id:"glavna"}]:ast.veje;
+  result.napake.push(...pogodbeneNapake(p));
+  for(let i=0;i<bs.length;i++){
+   result.veje++;
+   for(const action of ["guard","relation"]){
+    const cp=JSON.parse(JSON.stringify(p)),a=cp.predlog_runtime.matematicni_ast,b=a.razlicica===1?a:a.veje[i];
+    if(action==="guard"){if(b.pogoji.length)b.pogoji.pop();else b.pogoji.push({op:"eq",args:[{op:"rat",vrednost:"0"},{op:"rat",vrednost:"1"}]});}
+    else b.trditev.op=b.trditev.op==="iff"?"implies":"iff";
+    result.mutacije++;if(!pogodbeneNapake(cp).length)result.napake.push(p.id+"/"+bs[i].id+"/"+action);
+   }
+  }
+  const cp=JSON.parse(JSON.stringify(p)),k=Object.keys(cp.predlog_runtime.domene)[0];cp.predlog_runtime.domene[k]="Z";result.mutacije++;if(!pogodbeneNapake(cp).length)result.napake.push(p.id+"/domain");
+ }
+ return result;
+}
 function astV3Napake(p){
  const ast=p.predlog_runtime?.matematicni_ast,errors=[],env={...p.predlog_runtime.domene};
  const expected={"POW-005":["negativna","nicelna"],"POW-006":["kvadrat_korena"],"POW-007":["koren_kvadrata"],"POW-008":["produkt"],"POW-009":["kolicnik"],"POW-013":["iracionalna"],"FUN-017":["realni","dvojna","brez_realnih"],"FUN-024":["definicija"],"FUN-025":["produkt"],"FUN-026":["kolicnik"],"FUN-027":["potenca"],"FUN-037":["krajsanje"],"FUN-056":["periodicni","brez_resitev"],"FUN-057":["periodicni","brez_resitev"],"FUN-058":["periodicni"],"DER-006":["kolicnik"],"INT-004":["lokalna_primitiva"]}[p.id];
@@ -332,7 +398,7 @@ function preglej(d,src,preveriKandidata=null){
   const s=p.predlog_runtime;
   if(s){
    if(s.odobreno!==false||s.status!=="osnutek_neizveden")fail("neodobrena runtime specifikacija "+p.id);
-   errors.push(...astNapake(p));
+   errors.push(...astNapake(p),...pogodbeneNapake(p));
    if(!s.domene||!s.glavna_veja||!Array.isArray(s.glavna_veja.predpostavke))fail("nepopoln predlog "+p.id);
    for(const g of s.glavna_veja?.predpostavke||[])if(!["eq","ne","lt","le","gt","ge","has_deriv_at"].includes(g.op))fail("neznan operator predpostavke "+p.id);
    if(!Array.isArray(s.primeri)||s.primeri.length!==3||!["pozitivni","negativni","robni"].every(k=>s.primeri.some(x=>x.vrsta===k&&x.status==="opis_neizvedeno")))fail("nepopolni testni opisi "+p.id);
@@ -377,9 +443,10 @@ function kandidat(name){
 const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:null);
 result.errors.push(...preveriMost(data,source));
 const most=testMost(data,source);
+const pogodbe=testPogodbe(data);
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
 const algebra=testAlgebra(data);
 const nadaljevanje=testV3(data);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh))process.exitCode=1;
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra,nadaljevanje,most,pogodbe},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length||nadaljevanje.napake.length||most.some(t=>!t.uspeh)||pogodbe.napake.length)process.exitCode=1;
