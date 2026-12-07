@@ -24,7 +24,7 @@ jobs:
           ref: 0e367c0559a7e093975c7d3f1fddeb8a8877e533
           path: core-checkout
           persist-credentials: false
-      - run: node --test scripts/lean-shadow-metrics.test.mjs
+      - run: node --test scripts/lean-shadow-metrics.test.mjs scripts/lean-shadow-interval.test.mjs
       - run: node scripts/lean-shadow-bounded.mjs core-checkout 0e367c0559a7e093975c7d3f1fddeb8a8877e533 scripts/fixtures/lean-shadow-smoke.json
 
       - run: node scripts/lean-shadow-bounded.mjs core-checkout 0e367c0559a7e093975c7d3f1fddeb8a8877e533 scripts/fixtures/lean-shadow-comparison.json
@@ -82,5 +82,24 @@ jobs:
           assert.equal(metrics.decided+metrics.abstained,84);
           assert.equal(metrics.correct,metrics.decided);
           assert.equal(metrics.agreement+metrics.disagreement+metrics.incomparable,84);
+          assert.equal(Number(process.argv[3]),metrics.disagreement?1:0);
+          JS
+      - name: Compare interval-normalized CAS separately from original baseline
+        run: |
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/lean-shadow-cas.mjs core-checkout scripts/fixtures/lean-shadow-advanced.json "$work/measured.json" --normalize-intervals
+          rc=0
+          node scripts/lean-shadow-bounded.mjs core-checkout 0e367c0559a7e093975c7d3f1fddeb8a8877e533 "$work/measured.json" > "$work/result.json" || rc=$?
+          cat "$work/result.json"
+          node --input-type=module - "$work/result.json" "$rc" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { metrics, advancedDiagnostics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.equal(metrics.total,84);
+          assert.equal(metrics.invalid,0);
+          assert.equal(metrics.incorrect,0);
+          assert.ok(metrics.decided>=83);
+          assert.equal(advancedDiagnostics.byTopic.neenacbe.casCorrect,16);
           assert.equal(Number(process.argv[3]),metrics.disagreement?1:0);
           JS

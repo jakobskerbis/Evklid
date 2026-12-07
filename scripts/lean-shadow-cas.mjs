@@ -1,10 +1,12 @@
 // Offline only: replace simulated evidence with actual pinned CAS worker results.
 import assert from "node:assert/strict";
+import { normalizeIntervalUnion } from "./lean-shadow-interval.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve, join } from "node:path";
-const [root, fixture, output] = process.argv.slice(2);
-assert.equal(process.argv.length,5);
+const [root, fixture, output, modeArg] = process.argv.slice(2);
+assert.ok(process.argv.length===5||process.argv.length===6&&modeArg==="--normalize-intervals");
+const normalized=modeArg==="--normalize-intervals";
 const rows=JSON.parse(readFileSync(fixture,"utf8"));
 const advanced=rows.length===84 && rows.every(r=>r.cas && typeof r.topic==="string");
 assert.ok(advanced || rows.length===80);
@@ -19,7 +21,7 @@ const requests=rows.map(({claim,truth,cas},i)=>{
     assert.equal(args.length,3);
     assert.ok(args.every(a=>a.length<=100 && /^[0-9a-z+*/^=<>(),\[\] .-]+$/i.test(a)));
     assert.deepEqual(cas,{op,args});
-    return {id:i+1,op,args};
+    return {id:i+1,op,args:normalized&&op==="ineq"?[args[0],args[1],normalizeIntervalUnion(args[2])]:args};
   }
   assert.equal(claim.vrsta,"racun");
   const parts=claim.besedilo.split("=");
@@ -65,6 +67,6 @@ const measured=rows.map(({claim,truth,topic},i)=>{
   const {izid,dokaz,dokazi,...rest}=claim;
   return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic,casMode:mode,casVerdict:rawTruth}:{})};
 });
-console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,byTopic,byMode,...(advanced?{syntheticExceptions}:{})}}));
+console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,normalized,byTopic,byMode,...(advanced?{syntheticExceptions}:{})}}));
 writeFileSync(output,JSON.stringify(measured),{flag:"wx"});
 if(!advanced&&(incorrect||abstained))process.exitCode=1;
