@@ -40,18 +40,26 @@ assert.equal(handshake.sympy,"1.14.0");
 assert.equal(replies.length,requests.length);
 let correct=0,incorrect=0,abstained=0;
 const byTopic=Object.create(null);
+const byMode=Object.create(null);
 const measured=rows.map(({claim,truth,topic},i)=>{
   const reply=replies[i];
   assert.equal(reply.id,requests[i].id);
-  const exact=reply.how==="symbolic" && typeof reply.ok==="boolean";
+  const mode=typeof reply.ok!=="boolean"?"unknown":["symbolic","numeric","sampled"].includes(reply.how)?reply.how:"other";
+  const exact=mode==="symbolic";
+  const rawTruth=typeof reply.ok==="boolean"?(reply.ok?"drzi":"ne_drzi"):null;
+  const modeStats=byMode[mode]??={total:0,correct:0,incorrect:0,undecided:0};
+  modeStats.total++;
+  if(rawTruth===null)modeStats.undecided++;
+  else if(rawTruth===truth)modeStats.correct++;
+  else modeStats.incorrect++;
   const bucket=byTopic[topic??"arithmetic"]??={total:0,correct:0,incorrect:0,abstained:0};
   bucket.total++;
   if(!exact){abstained++;bucket.abstained++;}
   else if(reply.ok===(truth==="drzi")){correct++;bucket.correct++;}
   else {incorrect++;bucket.incorrect++;}
   const {izid,dokaz,dokazi,...rest}=claim;
-  return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic}:{})};
+  return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic,casMode:mode,casVerdict:rawTruth}:{})};
 });
-console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,byTopic}}));
+console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,byTopic,byMode}}));
 writeFileSync(output,JSON.stringify(measured),{flag:"wx"});
 if(!advanced&&(incorrect||abstained))process.exitCode=1;
