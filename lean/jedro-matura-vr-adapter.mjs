@@ -16,16 +16,21 @@ function validate(t,depth=0,budget={n:64}){
  if(!own(arity,t.op)||!keys(t,"op","args")||!Array.isArray(t.args)||t.args.length!==arity[t.op]||t.op==="eq"&&depth!==0)return false;
  return t.args.every(a=>validate(a,depth+1,budget));
 }
-function match(pattern,node,bindings){
+function match(pattern,node,bindings,kvadrat=false){
  if(pattern.op==="var"){
   if(node.op!=="rat")return false;
   const v=value(node),canon=v[0].toString()+(v[1]===1n?"":"/"+v[1].toString());
   if(own(bindings,pattern.ime))return same(rational.read(bindings[pattern.ime]),v);
   bindings[pattern.ime]=canon;return true;
  }
+ // Samo pri pravilih za koren kvadrata: x*x in x^2 imata isto vrednost
+ // na šolski realni domeni. Izvirni AST se vseeno ponovno ovrednoti.
+ if(kvadrat&&pattern.op==="mul"&&node.op==="pow"&&node.args[1].op==="rat"&&same(value(node.args[1]),[2n,1n])){
+  return match(pattern.args[0],node.args[0],bindings,kvadrat)&&match(pattern.args[1],node.args[0],bindings,kvadrat);
+ }
  if(pattern.op!==node.op)return false;
  if(pattern.op==="rat")return same(value(pattern),value(node));
- return Array.isArray(pattern.args)&&Array.isArray(node.args)&&pattern.args.length===node.args.length&&pattern.args.every((p,i)=>match(p,node.args[i],bindings));
+ return Array.isArray(pattern.args)&&Array.isArray(node.args)&&pattern.args.length===node.args.length&&pattern.args.every((p,i)=>match(p,node.args[i],bindings,kvadrat));
 }
 function unknown(razlog){return {diagnostika:"brez_sodbe",razlog,dokazi:[]};}
 /** Pripravi izoliran adapter na zaupanja vredni lokalni kopiji osnutka.
@@ -59,11 +64,12 @@ export function ustvariSencniAdapter(registryJson,leanSource){
   let matched=false,guardFailed=false;
   for(const {p,b} of rules){
    const bindings=Object.create(null);
-   if(!match(b.trditev.args[0],t.args[0],bindings))continue;
+   const kvadrat=["POW-006","POW-007"].includes(p.id);
+   if(!match(b.trditev.args[0],t.args[0],bindings,kvadrat))continue;
    matched=true;
    // Desna stran sme biti racionalni rezultat ali natančen instanciran izraz pravila.
    // Ujemanje desne strani NE SME uvesti novih ali spremeniti starih prireditev.
-   if(t.args[1].op!=="rat"&&!match(b.trditev.args[1],t.args[1],{...bindings}))continue;
+   if(t.args[1].op!=="rat"&&!match(b.trditev.args[1],t.args[1],{...bindings},kvadrat))continue;
    const ruleResult=racunAST(p,bindings,b.id);
    if(["pogoj_ne_drzi","neveljavna_domena"].includes(ruleResult)){guardFailed=true;continue;}
    if(ruleResult!=="drzi")continue;
