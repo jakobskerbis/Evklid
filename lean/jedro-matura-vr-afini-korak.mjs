@@ -39,6 +39,30 @@ function solution(t,x){
  const root=calc("div",neg(B),A);
  return {tip:A[0]<0n?flip[t.op]:t.op,meja:str(root)};
 }
+// Celotna realna os se razdeli po največ dveh mejah. Članstvo je konstantno
+// v vsakem odprtem delu; meji preverimo posebej. To ni naključno vzorčenje.
+function razlika(prej,potem){
+ const limits=[prej,potem].filter(s=>s.meja!==undefined).map(s=>R.read(s.meja));
+ limits.sort((a,b)=>calc("lt",a,b)?-1:calc("gt",a,b)?1:0);
+ const unique=limits.filter((v,i)=>i===0||!same(v,limits[i-1]));
+ const reps=unique.length?[calc("sub",unique[0],one),unique[0]]:[zero];
+ for(let i=1;i<unique.length;i++){
+  reps.push(calc("div",calc("add",unique[i-1],unique[i]),[2n,1n]),unique[i]);
+ }
+ if(unique.length)reps.push(calc("add",unique[unique.length-1],one));
+ function contains(s,x){
+  if(s.tip==="vse")return true;
+  if(s.tip==="prazna")return false;
+  return calc(s.tip,x,R.read(s.meja))===true;
+ }
+ let izgubljena=null,dodatna=null;
+ for(const x of reps){
+  const a=contains(prej,x),b=contains(potem,x);
+  if(a&&!b&&izgubljena===null)izgubljena=str(x);
+  if(!a&&b&&dodatna===null)dodatna=str(x);
+ }
+ return {razmerje:izgubljena!==null?(dodatna!==null?"neprimerljivi":"zozitev"):(dodatna!==null?"razsiritev":"enaki"),izgubljena,dodatna};
+}
 function unknown(razlog){return {diagnostika:"brez_sodbe",razlog,dokazi:[]};}
 /** Pogodba: JSON {prej, potem, neznanka, obmocje:""}.
  *  Polje obmocje mora biti eksplicitno prazno. Omejena območja še niso podprta.
@@ -50,6 +74,9 @@ export function preveriAfiniKorak(json){
   const p=JSON.parse(json);
   if(!keys(p,"prej","potem","neznanka","obmocje")||typeof p.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(p.neznanka)||p.obmocje!=="")return unknown("nepodprto_obmocje_ali_zapis");
   const prej=solution(p.prej,p.neznanka),potem=solution(p.potem,p.neznanka);
-  return {diagnostika:prej.tip===potem.tip&&prej.meja===potem.meja?"drzi":"ne_drzi",obseg:"enakost_mnozic_resitev_R",prej,potem,dokazi:[]};
+  const equal=prej.tip===potem.tip&&prej.meja===potem.meja;
+  const raz=equal?{razmerje:"enaki",izgubljena:null,dodatna:null}:razlika(prej,potem);
+  if(equal!==(raz.razmerje==="enaki"))return unknown("neskladje");
+  return {diagnostika:equal?"drzi":"ne_drzi",obseg:"enakost_mnozic_resitev_R",prej,potem,...raz,dokazi:[]};
  }catch{return unknown("nepodprta_ali_nedefinirana_relacija");}
 }
