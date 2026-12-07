@@ -3,7 +3,7 @@
 const rels={"=":"eq","<":"lt","<=":"le",">":"gt",">=":"ge"};
 const literal=/^-?\d{1,18}(?:\/[1-9]\d{0,17})?$/;
 const N=v=>({op:"rat",vrednost:v});
-export function relacija(s,x){
+export function relacija(s,x,analiza=false){
  if(typeof s!=="string"||s.length>1024||! /^[0-9a-z()+*/^=<>\- \t]+$/.test(s)||!/^[a-z]$/.test(x))return null;
  const ts=s.match(/\d+|[a-z]+|<=|>=|[()+*/^=<>\-]/g)||[];
  if(ts.length>128||ts.join("")!==s.replace(/[ \t]/g,""))return null;
@@ -16,10 +16,10 @@ export function relacija(s,x){
   if(t==="-"){const b=expr(3,d+1);a=b.op==="rat"?node(N(b.vrednost.startsWith("-")?b.vrednost.slice(1):"-"+b.vrednost)):O("neg",b);}
   else if(/^\d{1,18}$/.test(t??""))a=node(N(t));
   else if(t===x)a=node({op:"var",ime:x});
-  else if(t==="("||t==="sqrt"){
-   if(t==="sqrt"&&ts[i++]!=="(")throw Error();
+  else if(t==="("||t==="sqrt"||analiza&&["sin","cos","exp","ln","abs"].includes(t)){
+   if(t!=="("&&ts[i++]!=="(")throw Error();
    a=expr(0,d+1);if(ts[i++]!==")")throw Error();
-   if(t==="sqrt")a=O("sqrt",a);
+   if(t!=="(")a=O(t,a);
   }else throw Error();
   while(Object.hasOwn(ops,ts[i])){
    const [op,p]=ops[ts[i]];if(p<min)break;i++;a=O(op,a,expr(op==="pow"?p:p+1,d+1));
