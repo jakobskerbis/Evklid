@@ -76,4 +76,33 @@ expect('STA-010',[['-1','0','1'],'3','100','population_sd'],'sqrt(6)','drzi');
 expect('STA-010',[['-1','0','1'],'-3','100','population_sd'],'-sqrt(6)','ne_drzi');
 expect('STA-010',[['1/2','3/2'],'-2','1/3','mean'],'-5/3','drzi');
 expect('STA-010',[['1'],'1','0','sample_sd'],'0','brez_sodbe');
+// Finite event axioms and independence using explicit enumeration of ordered pairs.
+for(let N=1;N<=5;N++)for(let A=0;A<2**N;A++){
+  const a=card(A);
+  pair('PRO-001',[N,a,'empty'],0);
+  pair('PRO-001',[N,a,'universe'],1);
+  pair('PRO-001',[N,a,'event'],a,N);
+  for(let B=0;B<2**N;B++){
+    const b=card(B),z=card(A&B);
+    let product=0,intersectionTimesSpace=0;
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+      if((A&(1<<i))&&(B&(1<<j)))product++;
+      if((A&(1<<i))&&(B&(1<<i)))intersectionTimesSpace++;
+    }
+    const expected=product===intersectionTimesSpace;
+    expect('PRO-007',[N,a,b,z],expected,'drzi');
+    expect('PRO-007',[N,a,b,z],!expected,'ne_drzi');
+  }
+}
+for(let mu=-3;mu<=3;mu++)for(let sd=1;sd<=5;sd++)for(let z=-4;z<=4;z++)
+  pair('PRO-010',[String(mu+sd*z),String(mu),String(sd),'z_score'],z);
+pair('PRO-010',['1/2','1/3','1/6','z_score'],1);
+pair('PRO-010',['1/3','1/2','1/4','z_score'],-2,3);
+for(const [id,args,c] of [
+ ['PRO-001',[0,0,'empty'],'0'],['PRO-001',[2,3,'universe'],'1'],
+ ['PRO-001',[2,1,'other'],'1'],['PRO-007',[0,0,0,0],true],
+ ['PRO-007',[3,2,2,0],false],['PRO-007',[3,1,1,0],'false'],
+ ['PRO-010',['1','0','0','z_score'],'0'],['PRO-010',['1','0','-1','z_score'],'-1'],
+ ['PRO-010',['1','0','1','cdf'],'1'],['PRO-010',['1','0','1','z_score'],'0.5']
+])expect(id,args,c,'brez_sodbe');
 console.log(JSON.stringify({n,counts}));

@@ -24,6 +24,21 @@ function frac(x,n){return div(I(x),I(n));}
 function probability(p){const v=parse(p);if(cmp(v,Z)<0||cmp(v,O)>0)throw Error('probability');return v;}
 function value(id,a){
   switch(id){
+    // Finite equally likely model only. The count of the event is supplied explicitly.
+    case 'PRO-001':{
+      ar(a,3);const n=nat(a[0]),x=nat(a[1]);if(!n||x>n)throw Error('events');
+      if(a[2]==='empty')return Z;
+      if(a[2]==='universe')return O;
+      if(a[2]==='event')return frac(x,n);
+      throw Error('axiom query');
+    }
+    // Standardization only: no numerical CDF or inferred distribution.
+    case 'PRO-010':{
+      ar(a,4);if(a[3]!=='z_score')throw Error('normal query');
+      const x=parse(a[0]),mu=parse(a[1]),sd=parse(a[2]);
+      if(cmp(sd,Z)<=0)throw Error('sigma');
+      return div(sub(x,mu),sd);
+    }
     case 'PRO-002':{ar(a,2);const [n,x]=a.map(nat);if(!n||x>n)throw Error('events');return frac(x,n);}
     case 'PRO-003': ar(a,1);return sub(O,probability(a[0]));
     case 'PRO-004':{const [n,x,y,z]=counts(a);return frac(x+y-z,n);}
@@ -75,6 +90,13 @@ export function preveriVerjetnostStatistiko(id,args,candidate){
   try{
     if(!Array.isArray(args)||args.length>4)throw Error('args');
     for(let i=0;i<args.length;i++)if(!Object.hasOwn(args,i))throw Error('sparse');
+    // Independence of two specified events, not mutual independence of a family.
+    if(id==='PRO-007'){
+      const [n,x,y,z]=counts(args);
+      if(typeof candidate!=='boolean')throw Error('boolean claim');
+      const independent=BigInt(z)*BigInt(n)===BigInt(x)*BigInt(y);
+      return {sodba:candidate===independent?'drzi':'ne_drzi',vrednost:independent};
+    }
     if(id==='STA-005')return modeResult(args,candidate);
     if(id==='STA-008'){ar(args,2);if(args[1]!=='variance')throw Error('SD convention');return rootResult(candidate,parse(args[0]));}
     if(id==='STA-010'){
