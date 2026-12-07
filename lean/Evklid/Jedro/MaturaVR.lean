@@ -2450,6 +2450,10 @@ end
 
 /-! ## Dopolnitve po vsebinskem predpregledu (osnutki do strogega CI) -/
 
+section
+open Filter Topology Finset Complex ComplexConjugate
+open scoped BigOperators
+
 /-- NUM-007: Zaključni primer Evklidovega algoritma. -/
 theorem dopolnitev_num_007_osnova (a : ℕ) : Nat.gcd a 0=a := by
   simp
@@ -2554,7 +2558,7 @@ theorem dopolnitev_pow_011_razlicna_korena (n : ℕ) (a : ℝ) (hn : n≠0) (ha 
 example := dopolnitev_num_007_padec 48 18 (by norm_num)
 example := dopolnitev_num_007_celi (-48) 18 (by norm_num)
 example := dopolnitev_num_012_obstoj 16 255 (by norm_num)
-example := dopolnitev_num_012_meja 3 [2,0,1] (by norm_num) (by simp)
+example := dopolnitev_num_012_meja 3 (by norm_num) [2,0,1] (by intro x hx; simp at hx; omega)
 example := dopolnitev_num_019_decimalni_blok 9 1 (by norm_num) (by norm_num)
 example := dopolnitev_num_019_decimalni_blok 5 2 (by norm_num) (by norm_num)
 example := dopolnitev_pow_010_celi_stevec 4 (-1) 2 (by norm_num) (by norm_num)
@@ -2659,8 +2663,7 @@ theorem dopolnitev_fun_050_domena (x : ℝ) : (1+Real.cos x≠0) ↔ Real.cos (x
   constructor
   · intro h hz
     apply h
-    rw [hz]
-    norm_num
+    simp [hz]
   · intro h
     exact mul_ne_zero (by norm_num) (pow_ne_zero 2 h)
 
@@ -2706,6 +2709,8 @@ example := dopolnitev_fun_020_dvojna_nicla_neg (-2) 1 3 (by norm_num)
 example := dopolnitev_fun_050_domena 0
 example := dopolnitev_sta_003_meje (fun _ : Fin 1 => (1:ℝ)) (fun _ => 2) 1 3 (by intro i; norm_num) (by norm_num) (by intro i; norm_num)
 example := dopolnitev_sta_009_iqr_neg 1 3 (-2) 5 (by norm_num) (by norm_num)
-example := dopolnitev_seq_003_nicelna (fun _ => 0) (by intro n hn; norm_num)
+example := dopolnitev_seq_003_nicelna (fun _ => 0) (by intro n _; norm_num)
+
+end
 
 end Evklid.Jedro.MaturaVR
