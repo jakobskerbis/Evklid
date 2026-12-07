@@ -11,7 +11,7 @@
 // skrito ugotovitvijo (brez modela za pregled). Ob dvomu koda ne sodi: raje brez sodbe kot napačna sodba.
 import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, compile, calcText, joinThousands, digitGap } from "../public/graph/math.js";
-import { NOTE_TAG, RESULT_ONLY, slipNote, claimNote, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
+import { NOTE_TAG, RESULT_ONLY, slipNote, claimNote, rejectedAfter, hasExercise, solverValues, noSolution, wordProblemResult, taskModified } from "./live-check.js";
 import { plainToTex, AMBIGUOUS_NUM, NOTE_AMBIGUOUS_NUM, OTHER_SYSTEM, noteLine } from "./besedilo-trditev.js";
 
 // Vrstica inštruktorja, ki navaja učenčevo (morda napačno) enačbo ali kandidata: ni enačba, ki se rešuje.
@@ -112,6 +112,12 @@ export function value(part) {
     const t = calcText(prep(s));
     if (t.includes(",")) return null; // »1, 2«: dve števili, ne eno
     const v = compile(parse(t))({});
+    // »√2/2« je lahko √2 / 2 ali √(2/2) (slepi nabor 6. 12.: »10 · (√2/2)/(1/2) = 10√2« je bil lažno »napačno«; učenec
+    // pa »√9/4 = 3/2« zapiše za √(9/4)). Ko se branji razlikujeta, koda ne sodi.
+    if (/[√∛∜]\s*\d+(?:[.,]\d+)?\s*\//.test(s)) {
+      const w = compile(parse(calcText(prep(s.replace(/([√∛∜])\s*(\d+(?:[.,]\d+)?)(?=\s*\/)/g, "$1($2)")))))({});
+      if (!(Math.abs(w - v) <= 1e-12 * Math.max(1, Math.abs(v)))) return null;
+    }
     return Number.isFinite(v) ? v : null;
   } catch {
     return null;
@@ -236,7 +242,8 @@ function rootList(text, v) {
   const t = plain(text);
   const found = [...t.matchAll(new RegExp(`(?<![\\p{L}\\d])${v}_?\\{?\\(?([1-9])\\)?\\}?\\s*=\\s*([-−+]?\\d+(?:[.,]\\d+)?)(?![\\d\\p{L}]|[ \\t]*[-+*/:·×÷^(=])`, "gu"))];
   if (found.length < 2 || new Set(found.map((m) => m[1])).size !== found.length) return null;
-  return found.map((m) => ({ src: `${v}_${m[1]} = ${m[2]}`, x: Number(m[2].replace("−", "-").replace(",", ".")) }));
+  // zavrnjena vrednost (»x_2 = -3 ni rešitev«) ni rešitev v odgovoru
+  return found.filter((m) => !rejectedAfter(t, m.index + m[0].length)).map((m) => ({ src: `${v}_${m[1]} = ${m[2]}`, x: Number(m[2].replace("−", "-").replace(",", ".")) }));
 }
 
 // Inštruktor sprašuje po drugi količini kot rešitvah enačbe (teme, ekstrem, odvod, vsota rešitev, »Koliko je $x + 1$?«):
@@ -379,7 +386,8 @@ export const texBraces = (s) =>
 export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
   // verdictIgnored ga šteje za prezrtega le ob izrecni potrditvi (pregled prevzema 5).
-  const t = texBraces(text || "");
+  // AUDIT-155: Evklidova tipkovnica v Inštruktorju vpiše dolgi minus U+2212; vrstica se bere enako kot z »-«.
+  const t = texBraces(String(text || "").replace(/\u2212/g, "-"));
   // Mešano število v UČENČEVI vrstici (»x = 2 1/2«, »$x = 4 - 1\frac{1}{2}$«) je nejasno (1 + ½ ali 1 · ½?, pregled #976):
   // brez sodbe. Naloga ga bere kot vsoto (presolve), zato bi branje vrstice kot zmnožek dalo lažen WRONG (AUDIT-105).
   // Tudi s TeX presledkom ali za ukazom (»1\,\frac{1}{2}«, »\cdot1\frac{1}{2}«), kot value() (pregled #1246).
@@ -392,6 +400,8 @@ export function stepVerdict(text, opts = {}) {
     .replace(/^\s*(?:(?:a|ali)\s+)?(?:je\s+)?(?:(?:mogoče|morda|menda|torej|potem|rezultat(?:\s+je)?|to\s+je)\s+)?/iu, "")
     .replace(/\s*\?+\s*$/, "")
     .replace(ASK_TAIL, ""); // »7 · 8 = 54, ne?«, »x = 5, kajne?« (AUDIT-059, dokončanje)
+  // »x = 3, x = -3 ni pravilno?«: dvom o vrednosti, ne zavrnitev in ne trditev; brez sodbe kode (pregled)
+  if ([...core.matchAll(/\d+(?:[.,]\d+)?/g)].some((m) => rejectedAfter(core, m.index + m[0].length))) return null;
   // »7 · 8 je 54?« → »7 · 8 = 54«
   if (!core.includes("=")) core = core.replace(/^([\d(][\d\s.,+\-−*·×:/()^]*?[\d)])\s+je\s+([-−+]?\d+(?:[.,]\d+)?)$/u, "$1 = $2");
   // Golo število (»58?«) na inštruktorjevo vprašanje z računom (»Koliko je $7 \\cdot 8$?«) sodi le proti temu računu,
@@ -614,7 +624,8 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     // brezplačni paket, (x - 2)^2 = 9 → »x = 5«). Opomba zato pove, da je odgovor nepopoln.
     // rootList bere le oštevilčene rešitve (x1 = …, x2 = …): »x = 5 ali x = -1« je zanj tudi partial. Opomba
     // »INCOMPLETE« bi tedaj zavrnila popoln odgovor, zato le, ko kakšne rešitve ni nikjer med števili v sporočilu.
-    const nums = [...plain(text).matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
+    const pt = plain(text);
+    const nums = [...pt.matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].filter((m) => !rejectedAfter(pt, m.index + m[0].length)).map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
     const incomplete = partial && sols.some((s) => !nums.some((n) => has([n.x], s.x, n.tol)));
     if (incomplete) {
       const finding = `the student's value is one of the solutions, but the answer is INCOMPLETE: the task has ${sols.length} solutions (exact result of the task: ${/is CORRECT \(exact result of the task: (.+?)\)\.\n/.exec(claim)?.[1] || "several values"})`;
@@ -636,6 +647,7 @@ function statedRoots(text, v) {
   const re = new RegExp(`(?<![\\p{L}\\d\\\\])${v}(?:_?\\{?\\d\\}?)?\\s*=\\s*(?:(±|\\\\pm|\\+-|\\+\\/-)\\s*)?([-+]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?)(?![\\d\\/\\p{L}]|[.,]\\d)(?![ \\t]*(?:[-+*/:·×÷^=(\\\\±]|i(?!\\p{L})))`, "gu");
   const out = [];
   for (const m of t.matchAll(re)) {
+    if (rejectedAfter(t, m.index + m[0].length)) continue; // »x = -3 ni rešitev«
     const [a, b] = m[2].replace(",", ".").split("/");
     const x = Number(a) / (b ? Number(b) : 1);
     if (!Number.isFinite(x)) return [];

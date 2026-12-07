@@ -1,15 +1,49 @@
 // Zvezek: čiste funkcije za poteze (brez platna, testi v test/zvezek-geometrija.test.js).
-// Poteza v pomnilniku: { o: "pero" | "oznacevalec", b: barva, d: 0 | 1, r?: 1, pts: [[x, y, p], …] }
+// Poteza v pomnilniku: { o: "pero" | "oznacevalec", b: barva, d: 0 | 1, w?: širina, r?: 1, pts: [[x, y, p], …] }
+// (b: ime iz PERO_BARVE ali lastna barva »#rrggbb«; w: širina z drsnika, sicer DEBELINE[o][d])
 // (x, y v točkah strani 800 × 1120, p = pritisk 0–1). Na strežnik gre kodirana (server/zvezek.js): t = cela števila
 // [x0·4, y0·4, p0·100, dx·4, dy·4, dp·100, …].
 
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
-export const PERO_BARVE = { modra: "#23408E", grafit: "#3A3D42", rdeca: "#C62828", zelena: "#1E7F4F" };
+export const PERO_BARVE = {
+  modra: "#23408E",
+  grafit: "#3A3D42",
+  rdeca: "#C62828",
+  zelena: "#1E7F4F",
+  // paleta (funkcija 7 iz seznama 50)
+  crna: "#17181C",
+  svetlomodra: "#1E88E5",
+  turkizna: "#00838F",
+  vijolicna: "#6A1B9A",
+  roza: "#D81B60",
+  oranzna: "#E65100",
+  rjava: "#6D4C41",
+};
 // Barve, ki jih izbere učenec; zelena je pridržana za dodatke Evklida (public/zvezek/evklid.js).
 export const UCENCEVE_BARVE = ["modra", "grafit", "rdeca"];
+// Paleta (funkcija 7): 10 barv brez zelene; lastna barva je »#rrggbb«, ne sme biti podobna Evklidovi zeleni.
+export const PALETA = ["modra", "grafit", "crna", "rdeca", "svetlomodra", "turkizna", "vijolicna", "roza", "oranzna", "rjava"];
+export const LASTNA_BARVA = /^#[0-9a-f]{6}$/;
+export const barvaHex = (b) => PERO_BARVE[b] || (LASTNA_BARVA.test(b) ? b : PERO_BARVE.modra);
+// Zelenkasta barva (odtenek 85–170°, dovolj nasičena in ne skoraj črna ali bela) bi se zamenjala z Evklidovimi zapisi.
+export function podobnaZeleni(hex) {
+  if (!LASTNA_BARVA.test(hex)) return false;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return false;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  const hue = (h + 360) % 360;
+  return hue >= 85 && hue <= 170 && s > 0.25 && l > 0.12 && l < 0.8;
+}
 export const OZN_BARVA = "#F2C53D";
-export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22] };
+// Trak (funkcija 3 iz seznama 50): neprozoren pas čez rešitev, dotik ga odpre (učenje s priklicem); ravna poteza z r: 1.
+export const TRAK_BARVA = "#A9C4EB";
+export const DEBELINE = { pero: [2.2, 4], oznacevalec: [12, 22], trak: [28, 44] };
+// Drsnik debeline (funkcija 7): meje širine w (točke strani); strežnik sprejme iste.
+export const SIRINE = { pero: [1, 8], oznacevalec: [6, 30] };
+export const cistaSirina = (o, w) => (SIRINE[o] && Number.isFinite(w) && w >= SIRINE[o][0] && w <= SIRINE[o][1] ? Math.round(w * 10) / 10 : null);
 // Meje strežnika (server/zvezek.js): točk na potezo, potez na stran, znakov zapisa strani.
 export const MAX_TOCK = 4000;
 export const MAX_POTEZ = 6000;
@@ -50,8 +84,18 @@ export function dekodiraj(t) {
   }
   return pts;
 }
-export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...(s.r ? { r: 1 } : {}), t: kodiraj(s.pts) });
-export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...(z.r ? { r: 1 } : {}), pts: dekodiraj(z.t) });
+const sirinaZ = (s) => (cistaSirina(s.o, s.w) ? { w: cistaSirina(s.o, s.w) } : {});
+// Vrsta peresa (funkcija 20): brez k kemični (kot doslej), k: 1 nalivno (debelina močno po pritisku), k: 2 svinčnik.
+export const VRSTE_PERESA = ["kemicni", "nalivno", "svincnik"];
+export const cistaVrsta = (o, k) => (o === "pero" && (k === 1 || k === 2) ? k : 0);
+const vrstaZ = (s) => (cistaVrsta(s.o, s.k) ? { k: s.k } : {});
+// Polnilo (funkcija 21): sklenjen raven lik peresa (pravokotnik, trikotnik, krog, mnogokotnik, elipsa) je lahko
+// zapolnjen s prosojno barvo črte (f: 1).
+export const zapolnljiva = (s) => s.o === "pero" && !!s.r && s.pts?.length >= 4 && Math.hypot(s.pts[0][0] - s.pts.at(-1)[0], s.pts[0][1] - s.pts.at(-1)[1]) <= 1;
+export const POLNILO_ALFA = 0.22;
+const polniloZ = (s) => (s.f === 1 && s.o === "pero" && s.r ? { f: 1 } : {});
+export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), ...polniloZ(s), t: kodiraj(s.pts) });
+export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), ...polniloZ(z), pts: dekodiraj(z.t) });
 
 export function okvir(pts) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -82,11 +126,64 @@ export function zadene(s, x, y, r) {
   return false;
 }
 
+// Delna radirka (funkcija 2 iz seznama 50): poteza brez delov v krogu (x, y, r) (r skupaj s pol debeline črte). Vrne
+// null, ko radirka poteze ne zadene, sicer kose (lahko prazen seznam: zbrisana cela). Dele daljših odsekov ob krogu najprej
+// zgosti (ravna črta ima le dve točki), da se odreže le zbrisani del; pritisk se vmes linearno prelije. Kos z več kot
+// MAX_TOCK točkami (strežnik ga zavrne) razdeli.
+export function razrezi(s, x, y, r) {
+  if (!zadene(s, x, y, r)) return null;
+  const rr = polmer(s, 1) + r;
+  const notri = (p) => Math.hypot(p[0] - x, p[1] - y) <= rr;
+  if (s.pts.length === 1) return notri(s.pts[0]) ? [] : null;
+  const korak = Math.max(0.5, rr / 3);
+  const pts = [s.pts[0]];
+  for (let i = 1; i < s.pts.length; i++) {
+    const a = s.pts[i - 1], b = s.pts[i];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l > korak && doDaljice(x, y, a, b) <= rr + korak) {
+      // Le del odseka znotraj kroga s polmerom rr + korak (preseka daljice s krogom), da se dolga ravna črta ne zgosti vsa.
+      const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - x, fy = a[1] - y, R = rr + korak;
+      const A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - R * R;
+      const D = Math.sqrt(Math.max(0, B * B - 4 * A * C));
+      const t0 = Math.max(0, (-B - D) / (2 * A)), t1 = Math.min(1, (-B + D) / (2 * A));
+      const n = Math.ceil(((t1 - t0) * l) / korak);
+      for (let k = 0; n > 0 && k <= n; k++) {
+        const t = t0 + ((t1 - t0) * k) / n;
+        if (t <= 0 || t >= 1) continue;
+        pts.push([a[0] + dx * t, a[1] + dy * t, (a[2] ?? 0.5) + ((b[2] ?? 0.5) - (a[2] ?? 0.5)) * t]);
+      }
+    }
+    pts.push(b);
+  }
+  if (!pts.some(notri)) return null; // le debelina črte se dotika kroga: nič za rezati
+  const kosi = [];
+  let kos = [];
+  for (const p of pts) {
+    if (!notri(p)) kos.push(p);
+    else if (kos.length) (kosi.push(kos), (kos = []));
+  }
+  if (kos.length) kosi.push(kos);
+  return kosi
+    .filter((k) => k.length >= 2 && dolzina(k) >= 0.5)
+    .flatMap((k) => {
+      const n = { ...s, pts: k, okvir: okvir(k) };
+      delete n._pot;
+      delete n.f; // kos lika ni več sklenjen: brez polnila (funkcija 21)
+      return razdeli(n).map((d) => (d === n ? d : { ...d, okvir: okvir(d.pts) }));
+    });
+}
+
 // Polmer poteze v točki s pritiskom p (pero: tanjše ob rahlem pritisku; poravnana oblika in označevalec enakomerno).
+// Nalivno pero se na pritisk odzove močneje (rahlo 0,35 ×, močno 1,7 ×), svinčnik komaj; pri pritisku 0,5 (prst,
+// miška) so vse vrste enako debele kot izbrana debelina. Nalivno je pod 0,5 izbočeno (običajen pritisk pisala
+// 0,2–0,35 da 0,7–0,9 ×, ne lasu) in nikoli tanjše od 0,3 točke.
 export function polmer(s, p = 0.5) {
-  const w = DEBELINE[s.o]?.[s.d] ?? 2.2;
+  const w = (Number.isFinite(s.w) ? s.w : DEBELINE[s.o]?.[s.d]) ?? 2.2;
   if (s.o !== "pero" || s.r) return w / 2;
-  return (w / 2) * (0.55 + 0.9 * Math.max(0, Math.min(1, p)));
+  const q = Math.max(0, Math.min(1, p));
+  if (s.k === 1) return Math.max(0.15, (w / 2) * (q < 0.5 ? 0.35 + 0.65 * (q / 0.5) ** 0.6 : 1 + 0.7 * ((q - 0.5) / 0.5)));
+  if (s.k === 2) return (w / 2) * (0.85 + 0.3 * q);
+  return (w / 2) * (0.55 + 0.9 * q);
 }
 
 // Gladenje vhoda (drseče povprečje s prejšnjo zglajeno točko): manj tresenja roke, brez zamika na koncu poteze.

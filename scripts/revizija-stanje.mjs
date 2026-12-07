@@ -11,6 +11,11 @@
 //   node scripts/revizija-stanje.mjs --repo lastnik/ime    drug repozitorij za --github (privzeto jakobskerbis/Evklid)
 //   node scripts/revizija-stanje.mjs --main <ref>          druga veja ali commit namesto origin/main
 //   node scripts/revizija-stanje.mjs --strogo              izhod 1, če je katera razlika (zahteva --github ali --pr-json)
+//   node scripts/revizija-stanje.mjs --odprte [niz]        samo kratek seznam odprtih ugotovitev (ena vrstica na ugotovitev,
+//                                                          opis do 160 znakov) in štetje po prioriteti; z nizom samo tiste, ki
+//                                                          ga vsebujejo (npr. »kalkulator«, »UI/UX«; »P1« = samo prioriteta P1).
+//                                                          Register ima >130 KB: vse odprte so ~20 KB, vrstice ene niti ~2 KB.
+//                                                          Ne bere zgodovine main.
 // Izhod 2 = napaka (ni registra, zgodovine ali odprtih PR-jev). Skripta ne dela fetch: refa najprej osveži sam.
 // V oblaku Node fetch ne uporabi HTTPS_PROXY brez NODE_USE_ENV_PROXY=1 (za --github).
 //
@@ -112,6 +117,33 @@ export function preberiRegister(md) {
     });
   }
   return { vrstice, napake };
+}
+
+const ZAPRTI = new Set(["ZAKLJUČENO", "ZAVRNJENO Z DOKAZI"]);
+
+/**
+ * Kratek seznam odprtih ugotovitev (status ni »ZAKLJUČENO« ali »ZAVRNJENO Z DOKAZI«). Z nizom samo vrstice, ki ga
+ * vsebujejo v ID-ju, prioriteti, področju, opisu ali statusu (brez razlikovanja velikih in malih črk); lastnik je
+ * zapisan v opisu (»Lastnik: seja kalkulatorja«). Niz »P0« do »P3« primerja samo prioriteto.
+ * Vrne { vrstice, izpis, stetje } (štetje po P0–P3).
+ */
+export function odprte(register, niz = "") {
+  const isci = String(niz || "").toLowerCase();
+  // »P1« pomeni prioriteto, ne besedila: ugotovitev P3, ki v opisu omenja P1, ne sodi na seznam P1.
+  const ustreza = /^p[0-3]$/.test(isci)
+    ? (v) => v.prioriteta.toLowerCase().startsWith(isci)
+    : (v) => `${v.id} ${v.prioriteta} ${v.podrocje} ${v.opis} ${v.status}`.toLowerCase().includes(isci);
+  const vrstice = register.vrstice.filter((v) => !ZAPRTI.has(v.status) && (!isci || ustreza(v)));
+  const kratko = (besedilo, n) => (besedilo.length > n ? `${besedilo.slice(0, n - 1).trimEnd()}…` : besedilo);
+  const izpis = vrstice.map(
+    (v) => `${v.id} | ${v.prioriteta} | ${v.status} | ${v.podrocje} | ${kratko(v.opis, 160)} | PR ${v.pr.length ? v.pr.map((n) => `#${n}`).join(", ") : "–"}`,
+  );
+  const stetje = {};
+  for (const v of vrstice) {
+    const p = /^P[0-3]/.exec(v.prioriteta)?.[0] || "brez";
+    stetje[p] = (stetje[p] || 0) + 1;
+  }
+  return { vrstice, izpis, stetje };
 }
 
 /**
@@ -287,6 +319,14 @@ async function main() {
     koncaj(`Registra ni. Najprej: git fetch origin review/chatgpt-audit  (ali --register pot.md)`);
   }
   const register = preberiRegister(md);
+  if (process.argv.includes("--odprte")) {
+    const niz = arg("--odprte");
+    const o = odprte(register, niz && !niz.startsWith("--") ? niz : "");
+    for (const v of o.izpis) console.log(v);
+    console.log(`Odprtih: ${o.vrstice.length} (${Object.keys(o.stetje).sort().map((p) => `${p}: ${o.stetje[p]}`).join(", ") || "nič"})`);
+    for (const n of register.napake) console.log(`OPOZORILO ${n}`);
+    return;
+  }
   const vrh = arg("--main") || "origin/main";
   let log;
   try {

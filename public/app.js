@@ -209,10 +209,30 @@ const closeCalcOverlay = (o) => calcMod.now()?.closeCalcOverlay(o);
 // drugim ni vstopa pod Jaz in modul se nikoli ne naloži. Pogled je čez cel zaslon (brez spodnje vrstice).
 const zvezekOn = () => accountStatus()?.zvezek === true;
 const zvezekMod = lenModul("./zvezek/zvezek.js");
+// »Vprašaj inštruktorja« iz Zvezka (funkcija 10): klepet z vpisanim začetkom vprašanja in izrezom zapisa kot sliko;
+// pošlje ga učenec sam. »Nazaj na: <zvezek>« odpre Zvezek, vrni() pa pove, na katero stran (zvezek.js vrniNa).
+// Inštruktor v premičnem oknu bi ostal pod Zvezkom čez cel zaslon: gre v glavni del. Izrez zamenja prej priloženo
+// sliko (učenec je izrecno vprašal o tem zapisu).
+function zvezekVprasaj({ text, image, oznaka, vrni }) {
+  if (isFloating("chat")) closeWindow("chat", { keep: true });
+  askTutorFrom(text, { view: "zvezek", oznaka, open: vrni });
+  scaledImage(image)
+    .catch(() => ({ media_type: "image/png", data: image.split(",")[1], url: image }))
+    .then((img) => showImage(img));
+}
 const showZvezek = () => {
   if (!zvezekMod.now()) viewNote("#view-zvezek .zv-body", "common.loading", true);
   return zvezekMod.load().then(
-    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml }),
+    (m) => m.showZvezek({ box: () => $("#view-zvezek .zv-body"), getStudent: () => state.student, back: () => showView("me"), toast, escapeHtml, askTutor: zvezekVprasaj,
+        // funkcija 11: kartice istega predmeta kot v pogledu Kartice; dotik sklopa ga odpre za ponavljanje
+        kartice: () => (state.student?.id ? api(cardsUrl()) : Promise.resolve(null)),
+        ponoviKartice: (sklop, oznaka) => {
+          cardsSklop = { sklop, nazaj: oznaka ? { oznaka, fn: () => showView("zvezek") } : null };
+          showView("cards");
+        },
+        // funkcija 18: lekcija, odprta v Učbeniku, je prva ponujena ob zvezku
+        odprtaLekcija: () => openLessonId(),
+      }),
     () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
   );
 };
@@ -245,10 +265,15 @@ const openLabExperiment = (key) => labMod.load().then((m) => m.openLabExperiment
 const cardsMod = lenModul("./flashcards.js", (m) => cardsDeps && m.initFlashcards(cardsDeps));
 let cardsDeps = null;
 const initFlashcards = (d) => ((cardsDeps = d), cardsMod.now()?.initFlashcards(d));
+const cardsUrl = () => `/api/students/${state.student.id}/flashcards${state.pathKey ? `?path=${encodeURIComponent(state.pathKey)}` : ""}`; // kot flashcards.js
+// »Danes ponovi« v Zvezku (funkcija 11): sklop, ki ga naslednji prikaz Kartic takoj začne ponavljati (null: pregled).
+let cardsSklop = null; // { sklop, nazaj }
 const showFlashcards = () => {
+  const { sklop = null, nazaj = null } = cardsSklop || {};
+  cardsSklop = null;
   if (!cardsMod.now()) viewNote("#view-cards", "common.loading");
-  if (state.student?.id) zModulom(cardsMod, `/api/students/${state.student.id}/flashcards${state.pathKey ? `?path=${encodeURIComponent(state.pathKey)}` : ""}`); // kot flashcards.js
-  return cardsMod.load().then((m) => m.showFlashcards(), () => cardsMod.now() || viewNote("#view-cards", "off.noConnection", true));
+  if (state.student?.id) zModulom(cardsMod, cardsUrl());
+  return cardsMod.load().then((m) => m.showFlashcards({ sklop, nazaj }), () => cardsMod.now() || viewNote("#view-cards", "off.noConnection", true));
 };
 // Opomba o novih karticah pod odgovorom inštruktorja: ob prihodu modula, če še ni naložen.
 const addCardsNote = (bubble, data) => cardsMod.load().then((m) => bubble.isConnected && m.addCardsNote(bubble, data)).catch(() => {});

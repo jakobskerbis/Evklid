@@ -20,6 +20,7 @@ import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImag
 import { pricingAdvice } from "./advice.js";
 import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
+import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
 import { mountLeagues } from "./leagues.js";
 import { mountClassShowcase } from "./vitrina.js";
@@ -443,6 +444,7 @@ export function createApp(store, opts = {}) {
     // skener, zapiski, urnik s fotografije, zapis s prstom, fotografija naloge v pilotu
     [/^\/api\/students\/[^/]+\/(scan\/read(?:-task)?|zapiski\/preberi|schedule\/photo|tasks\/[^/]+\/read|pilot\/scan)$/i, "10mb"],
     [/^\/api\/students\/[^/]+\/calc\/read$/i, "3mb"], // okno »Piši« kalkulatorja (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|prepis)$/i, "3mb"], // Namig v robu, Preveri skico in prepis strani v Zvezku (slika do 2 MB base64)
     [/^\/api\/students\/[^/]+\/schedule\/ics$/i, "4mb"], // vsebina datoteke .ics (do 3 MB)
     [/^\/api\/students\/[^/]+\/graphs(\/[^/]+)?$/i, "1mb"], // graf s sličico (MAX_DATA + MAX_THUMB)
     [/^\/api\/conversations\/[^/]+\/messages\/[^/]+\/report$/i, "1mb"], // prijava odgovora z izrisanim HTML (SHOWN_MAX)
@@ -1283,6 +1285,24 @@ export function createApp(store, opts = {}) {
     const modeBefore = isFirst ? null : conv.solving_mode || store.lastEvent(conv.id)?.mode || null;
     const modeNote = modeSwitchNote(modeBefore, solvingMode);
     if (modeNote) userContent.push({ type: "text", text: modeNote });
+    // Lestvica pomoči in zaporedno »ne razumem« (server/stopnja-namiga.js, F4): koda prešteje zatike in nerazumevanja
+    // pri trenutni nalogi in v skriti opombi pove stopničko in da je potreben nov pristop. Izklop: EVKLID_OPOMBE_POMOCI=0.
+    // Fotografija je nova naloga (lestvica se začne znova); zgodovina se prebere enkrat (spodaj zgodovina, D3).
+    // Gumb »Razloži podrobneje« (again) ostane brez opombe: tam odgovori močnejši model po lestvici zgoraj, rezerva in
+    // izbira modela pa ostaneta enaki kot pred vklopom (opomba bi rezervo dvignila čez mejo, npr. 0,5 $, in Opus
+    // tiho zamenjala s cenejšim; meritev #1337 tega dela ni zajela).
+    let shranjena = null;
+    const preberiShranjeno = () => (shranjena ??= store.listMessages(conv.id));
+    let pomocNote = "";
+    if (opombePomociOn() && !again && !isFirst && !image && text) {
+      try {
+        const nizjiRazredi = jeOs(student.settings) && /^[1-5]\.\s*razred/.test(String(student.settings.curriculum_level || ""));
+        pomocNote = opombaPomoci(preberiShranjeno().slice(-40).map((m) => ({ role: m.role, content: m.api_content })), { besedilo: text, nacin: solvingMode, resi: solveAsk, nizjiRazredi });
+      } catch (err) {
+        console.warn(`[evklid] opomba pomoči ni uspela: ${err?.name || "Error"}`);
+      }
+    }
+    if (pomocNote) userContent.push({ type: "text", text: pomocNote });
     // Tudi ob zamenjavi v A v istem sporočilu: opomba o prošnji gre zadnja in velja za to nalogo (pregled #879).
     if (solveAsk) userContent.push({ type: "text", text: solveRequestNote() });
     userContent.push({ type: "text", text: text || "(Pošiljam fotografijo naloge.)" });
@@ -1290,7 +1310,7 @@ export function createApp(store, opts = {}) {
     // skupaj s klici v teku; sicer cenejši način, brez prostora niti zanj pa 429 (strošek nikoli čez 25 % plačila).
     // Odgovori inštruktorja iz časa, ko je model ime še poznal: ime → oznaka (server/ime-oznaka.js).
     const meja = nameCutoff();
-    const zgodovina = maskHistory(store.listMessages(conv.id).map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
+    const zgodovina = maskHistory(preberiShranjeno().map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
     // Učenčev korak v načinu brez razmisleka (brezplačni paket SŠ in faks): sodbo naj izreče hitri model z več
     // razmisleka, kot v plačljivem paketu (LIMITS.stepThink, j 19. 11.). Meja porabe velja kot vedno: če rezerva za
     // razmislek ne gre pod mejo, spodaj odgovori cenejši način (FALLBACK_MODES).
@@ -2293,7 +2313,12 @@ export function createApp(store, opts = {}) {
     const front = typeof req.body?.front === "string" ? req.body.front : "";
     const back = typeof req.body?.back === "string" ? req.body.back : "";
     if (!front.trim() || !back.trim()) return res.status(400).json({ error: "Kartica potrebuje vprašanje in odgovor." });
-    const [card] = store.cards.add(s.id, [{ front, back }], { source: "own", subject: subjectFor(s, req.body?.path) });
+    // Kartica iz napake v zvezku (ideja 19, public/zvezek/zvezek.js): svoj vir, sklop je ime zvezka.
+    const izZvezka = req.body?.source === "zvezek";
+    const topic = izZvezka && typeof req.body?.topic === "string" ? req.body.topic.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 80) : null;
+    // sklop iz zvezka: neprazno ime, ne rezervirani ključ sklopov (public/kartice-sklopi.js »__own«, »__other«)
+    if (izZvezka && (!topic || topic.startsWith("__"))) return res.status(400).json({ error: "Kartica iz zvezka potrebuje ime sklopa." });
+    const [card] = store.cards.add(s.id, [{ front, back }], { source: izZvezka ? "zvezek" : "own", topic, subject: subjectFor(s, req.body?.path) });
     if (!card) return res.status(409).json({ error: "Kartico s tem vprašanjem že imaš." });
     res.status(201).json(card);
   });
@@ -2621,7 +2646,7 @@ export function createApp(store, opts = {}) {
   ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/ustno.js)
   // Uči se iz svojih zapiskov (korak 1): meja strani po paketu, vsak klic skozi trdo mejo AI.
   // Zvezek (server/zvezek.js): samo računi s potrjenim e-naslovom v EVKLID_ZVEZEK_EMAILS, za ostale poti ne obstajajo.
-  mountZvezek(app, store, { loadStudent });
+  mountZvezek(app, store, { loadStudent, usage, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}) });
   mountZapiski(app, store, { loadStudent, usage, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, readFn: opts.zapiskiReadFn, cardsFn: opts.zapiskiCardsFn });
   // Vaja iz testa ali domače naloge (faza 1): veščine nalog → naše naloge iz Vadnice; strani iz iste meje kot zapiski.
   mountVajaIzLista(app, store, { loadStudent, usage, progress, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, ...(opts.vajaPickFn ? { pickFn: opts.vajaPickFn } : {}) });

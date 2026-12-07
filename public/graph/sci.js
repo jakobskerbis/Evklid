@@ -14,6 +14,7 @@ import { pomanjsaj, prilagodiSirini } from "../sirina.js";
 import { izrisi } from "../mat/izris.js";
 import { createWriter, writerDefaultOpen } from "./pisi.js";
 import { infoFor, plotSvg, INFO_FIRST, axisLabel } from "./sci-info.js";
+import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const isTouch = () => typeof matchMedia !== "undefined" && matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -214,7 +215,8 @@ export function createScientific(root, opts) {
     const { width: w, height: h } = root.getBoundingClientRect();
     if (!w || !h) return;
     root.classList.toggle("sc-c", w >= 861 && h >= 600 && w > h);
-    root.classList.toggle("sc-tall", w >= 861 && h > w);
+    // pokončna tablica (iPad mini 744, iPad 820, iPad 11 834 …): večje tipke čez vso širino (predlog 10; prej šele od 861)
+    root.classList.toggle("sc-tall", w >= 740 && h > w);
     // pokončno, tablica in telefon (j, 28. 11.): podatki (graf, ničle, perioda …) tudi tu, nad zapisom, če je prostor
     root.classList.toggle("sc-p", w >= 300 && h >= 560 && h > w);
     const pn0 = root.classList.contains("sc-pn");
@@ -382,6 +384,18 @@ export function createScientific(root, opts) {
           layout();
         });
     }).observe(root);
+  // velikost pisave (predlog 10): nastavljena pred prvo postavitvijo; ob spremembi (tudi v Grafičnem) znova izmeri tipke
+  uporabiPisavo();
+  window.addEventListener("evklid:kalkPisava", () => {
+    // zapis in zgodovina se znova prilagodita širini (pomanjsaj nastavi velikost v px)
+    showEntry();
+    renderHistory(false);
+    if (!layoutRaf)
+      layoutRaf = requestAnimationFrame(() => {
+        layoutRaf = 0;
+        layout();
+      });
+  });
   // prva postavitev takoj (pregled #1297): sicer bi se prva sličica izrisala brez sc-c, --sc-h …
   if (root.isConnected) layout();
   // ob vsaki spremembi zapisa ali izida (tipkanje, =, napaka); slog na root ni opazovan, zato brez zanke
@@ -1467,7 +1481,8 @@ export function createScientific(root, opts) {
   }
   function renderMore() {
     more.innerHTML = `<div class="sc-consts-h"><b>${esc(t("sc.functions"))}</b><button type="button" class="ghost icon-only sc-more-x" aria-label="${esc(t("pad.close"))}">${icon("x")}</button></div>
-      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}`;
+      ${MORE.map(([g, keys]) => [g, keys || (g === "alg" ? algKeys() : anaKeys())]).map(([g, keys]) => `<div class="sc-more-g" data-g="${g}"><div class="sc-more-h">${esc(t(`sc.grp.${g}`))}</div><div class="sc-more-keys">${keys.map(([l, ins]) => `<button type="button" class="sc-mk" data-ins="${esc(ins)}"${g === "mem" ? ` title="${esc(t(MEM_LABEL[ins]))}" aria-label="${esc(t(MEM_LABEL[ins]))}"` : ""}>${texHtml(l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="sc-more-g" data-g="pisava"><div class="sc-more-h">${esc(t("gc.fontSize"))}</div>${izbiraPisave(t, esc)}</div>`;
   }
   // plošča »Enote«: vse enote po količinah (kot pretvornik) in pretvorba »→«; enota je en žeton ⟦km⟧ (enote.js)
   function renderUnits() {
@@ -1518,10 +1533,25 @@ export function createScientific(root, opts) {
     clearInterval(hold.iv);
     hold.t = hold.iv = 0;
   };
+  // predlog 10: pritisnjena tipka se pogrezne (graph.css .sc-key.down), vidno vsaj 90 ms tudi ob hitrem dotiku
+  const press = { b: null, id: null, at: 0, t: 0 };
+  const release = (e) => {
+    const b = press.b;
+    if (!b || (e?.pointerId != null && press.id != null && e.pointerId !== press.id)) return; // drug prst
+    press.b = null;
+    clearTimeout(press.t);
+    press.t = setTimeout(() => b.classList.remove("down"), Math.max(0, 90 - (performance.now() - press.at)));
+  };
   root.querySelector(".sc-keys").addEventListener("pointerdown", (e) => {
     const b = e.target.closest(".sc-key");
     if (!b) return;
     e.preventDefault();
+    clearTimeout(press.t);
+    for (const x of root.querySelectorAll(".sc-key.down")) x.classList.remove("down");
+    press.b = b;
+    press.id = e.pointerId ?? null;
+    press.at = performance.now();
+    b.classList.add("down");
     stopHold();
     hold.b = null;
     const step = { "#left": () => move(-1), "#right": () => move(1), "#del": () => del() }[b.dataset.ins];
@@ -1535,8 +1565,15 @@ export function createScientific(root, opts) {
       hold.iv = setInterval(tick, 75);
     }, 450);
   });
-  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) root.querySelector(".sc-keys").addEventListener(ev, stopHold);
-  window.addEventListener("blur", stopHold);
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"])
+    root.querySelector(".sc-keys").addEventListener(ev, (e) => {
+      stopHold();
+      release(e);
+    });
+  window.addEventListener("blur", () => {
+    stopHold();
+    release();
+  });
   root.querySelector(".sc-keys").addEventListener("contextmenu", (e) => e.target.closest(".sc-key") && e.preventDefault());
   more.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".sc-mk")) e.preventDefault();
@@ -1582,6 +1619,7 @@ export function createScientific(root, opts) {
   });
   more.addEventListener("click", (e) => {
     if (e.target.closest(".sc-more-x")) return showPanel(null);
+    if (izberiPisavo(e)) return; // plošča ostane odprta: učenec vidi, kako velika je pisava
     const b = e.target.closest(".sc-mk");
     if (!b) return;
     if (b.dataset.ins === "#units") return showPanel("units");

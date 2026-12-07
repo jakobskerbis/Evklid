@@ -2,8 +2,9 @@
 // »zadrži za ravno« s pripenjanjem na karo, pravokotnik na karo, ravnilo. Brez brskalnika.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK } from "../public/zvezek/poteza.js";
-import { KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
+import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE, zapolnljiva, razrezi } from "../public/zvezek/poteza.js";
+import { svgStrani } from "../public/zvezek/tisk.js";
+import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, jeMnogokotnik, jeElipsa, jePuscica, tockePuscice, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
 
 // Ročna poteza od a do b s tresljaji (deterministično).
@@ -79,6 +80,200 @@ test("zadrži za ravno: pravokotnik postane čist pravokotnik na črtah kara; el
   assert.equal(KARO, 20);
 });
 
+// Prostoročen sklenjen lik po ogliščih (tresoča roka), začetek lahko sredi stranice.
+const lik = (ogl) => ogl.slice(1).flatMap((b, i) => roka(ogl[i], b, 15, 1.2).slice(i ? 1 : 0));
+const krogRoka = (cx, cy, r, { od = 0.3, do_ = 2 * Math.PI + 0.45, sx = 1, sy = 1, n = 80 } = {}) =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const t = od + ((do_ - od) * i) / n;
+    const q = r * (1 + 0.04 * Math.sin(5 * t));
+    return [cx + sx * q * Math.cos(t), cy + sy * q * Math.sin(t), 0.5];
+  });
+
+test("zravnaj like (ideja 10): trikotnik postane trikotnik z oglišči na presečiščih kara", () => {
+  const p = lik([[80, 161], [61, 99], [181, 121], [99, 219], [80, 161]]); // začne sredi stranice CA (4 »oglišča«)
+  const t = jeTrikotnik(lik([[60, 101], [181, 117], [99, 219], [60, 101]]));
+  assert.equal(t.length, 3);
+  const o = ravnaOblika(lik([[60, 101], [181, 117], [99, 219], [60, 101]]), { karo: true });
+  assert.equal(o.vrsta, "trikotnik");
+  assert.deepEqual(o.pts, [[60, 100], [180, 120], [100, 220], [60, 100]]);
+  assert.equal(jeTrikotnik(p)?.length, 3, "začetek sredi stranice");
+  // pravokotnik ostane pravokotnik, odprt »V« ni trikotnik, krog ni trikotnik
+  assert.equal(ravnaOblika(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]]), { karo: true }).vrsta, "pravokotnik");
+  assert.equal(jeTrikotnik(lik([[60, 100], [120, 220], [180, 100]])), null);
+  assert.equal(jeTrikotnik(krogRoka(200, 200, 60)), null);
+  // majhen trikotnik (24 × 20) je trikotnik, ne pravokotnik; na karu se ne sesede v daljico
+  assert.equal(ravnaOblika(lik([[100, 100], [124, 104], [108, 120], [100, 100]]))?.vrsta, "trikotnik");
+  const majhen = ravnaOblika(lik([[242, 215], [223, 210], [240, 221], [242, 215]]), { karo: true });
+  if (majhen?.vrsta === "trikotnik") assert.ok(new Set(majhen.pts.slice(0, 3).map(String)).size === 3, "tri različna oglišča");
+  // presploščen trikotnik (skoraj daljica) ni trikotnik
+  assert.equal(jeTrikotnik(lik([[60, 100], [260, 104], [160, 108], [60, 100]])), null);
+});
+
+test("zravnaj like (ideja 10): krog postane krog, na karu središče na presečišču in polmer na kvadratke; elipsa in lok ne", () => {
+  const k = jeKrog(krogRoka(201, 198, 61));
+  assert.ok(k && Math.abs(k.x - 201) < 3 && Math.abs(k.y - 198) < 3 && Math.abs(k.r - 61) < 3, JSON.stringify(k));
+  const o = ravnaOblika(krogRoka(201, 198, 61), { karo: true });
+  assert.equal(o.vrsta, "krog");
+  assert.equal(o.pts.length, 73);
+  assert.ok(o.pts.every(([x, y]) => Math.abs(Math.hypot(x - 200, y - 200) - 60) < 1e-9), "središče (200, 200), polmer 3 kvadratke");
+  assert.ok(blizu(o.pts[0], o.pts[72]), "sklenjen");
+  // brez kara ostane, kot je narisan
+  const b = ravnaOblika(krogRoka(201, 198, 61));
+  assert.ok(Math.abs(Math.hypot(b.pts[0][0] - 201, b.pts[0][1] - 198) - 61) < 3);
+  assert.equal(jeKrog(krogRoka(200, 200, 60, { sx: 1.6 })), null, "elipsa");
+  assert.equal(jeKrog(krogRoka(200, 200, 60, { od: 0, do_: 4.5 })), null, "lok");
+  assert.equal(jeKrog(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]])), null, "pravokotnik");
+  assert.equal(jeKrog(lik([[60, 101], [181, 117], [99, 219], [60, 101]])), null, "trikotnik");
+  // mnogokotniki in kvadrati niso krog (pregled): kvadrat ostane pravokotnik, šest- in osemkotnik ostaneta prostoročna
+  const ngon = (n, R) => lik(Array.from({ length: n + 1 }, (_, i) => [300 + R * Math.cos(0.3 + (i * 2 * Math.PI) / n), 300 + R * Math.sin(0.3 + (i * 2 * Math.PI) / n)]));
+  assert.equal(ravnaOblika(lik([[101, 99], [131, 101], [130, 129], [100, 131], [101, 99]]))?.vrsta, "pravokotnik", "kvadrat 30");
+  assert.equal(jeKrog(ngon(6, 60)), null, "šestkotnik");
+  assert.equal(jeKrog(ngon(8, 60)), null, "osemkotnik");
+  assert.equal(jeKrog(ngon(5, 60)), null, "peterokotnik");
+  // majhen krog (obkrožen odgovor, 1 kvadratek) se tudi zravna
+  assert.equal(ravnaOblika(krogRoka(100, 100, 12, { n: 40 }))?.vrsta, "krog");
+});
+
+test("več oblik (funkcija 21): nagnjen štirikotnik, peterokotnik in šestkotnik postanejo mnogokotnik", () => {
+  const vrt = (ogl, kot, c = [300, 300]) => ogl.map(([x, y]) => [c[0] + (x - c[0]) * Math.cos(kot) - (y - c[1]) * Math.sin(kot), c[1] + (x - c[0]) * Math.sin(kot) + (y - c[1]) * Math.cos(kot)]);
+  const kv = vrt([[240, 240], [360, 240], [360, 360], [240, 360], [240, 240]], Math.PI / 6);
+  const o = ravnaOblika(lik(kv));
+  assert.equal(o?.vrsta, "mnogokotnik");
+  assert.equal(o.pts.length, 5);
+  assert.ok(o.pts.slice(0, 4).every((p) => kv.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)), JSON.stringify(o.pts));
+  const ngon = (n, R) => lik(Array.from({ length: n + 1 }, (_, i) => [300 + R * Math.cos(0.3 + (i * 2 * Math.PI) / n), 300 + R * Math.sin(0.3 + (i * 2 * Math.PI) / n)]));
+  for (const n of [5, 6]) {
+    const m = ravnaOblika(ngon(n, 80));
+    assert.equal(m?.vrsta, "mnogokotnik", `${n}-kotnik`);
+    assert.equal(m.pts.length, n + 1);
+  }
+  // na karu oglišča na presečišča
+  const k = ravnaOblika(lik([[101, 59], [219, 81], [242, 181], [119, 199], [61, 121], [101, 59]]), { karo: true });
+  assert.equal(k.vrsta, "mnogokotnik");
+  assert.deepEqual(k.pts, [[100, 60], [220, 80], [240, 180], [120, 200], [60, 120], [100, 60]]);
+  // pravokotnik, trikotnik in krog ostanejo, kar so bili; krog ni mnogokotnik
+  assert.equal(ravnaOblika(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]]))?.vrsta, "pravokotnik");
+  assert.equal(ravnaOblika(lik([[60, 101], [181, 117], [99, 219], [60, 101]]))?.vrsta, "trikotnik");
+  assert.equal(jeMnogokotnik(krogRoka(200, 200, 60)), null);
+  assert.equal(ravnaOblika(krogRoka(200, 200, 60))?.vrsta, "krog");
+});
+
+test("več oblik (funkcija 21): trapez, paralelogram in hiša niso pravokotnik; »4« in »A« nista lik; stranice ravne", () => {
+  // tresoča roka s točko na 1,5 enote (kot pisalo), deterministično
+  let seme = 7;
+  const sum = () => ((seme = (seme * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff - 0.5) * 1.5;
+  const crte = (o) => o.slice(1).flatMap((q, i) => {
+    const n = Math.ceil(Math.hypot(q[0] - o[i][0], q[1] - o[i][1]) / 1.5);
+    return Array.from({ length: n + 1 }, (_, k) => [o[i][0] + ((q[0] - o[i][0]) * k) / n + sum(), o[i][1] + ((q[1] - o[i][1]) * k) / n + sum(), 0.5]).slice(i ? 1 : 0);
+  });
+  const liki = {
+    trapez: [[100, 100], [200, 100], [230, 200], [100, 200], [100, 100]],
+    paralelogram: [[120, 100], [240, 100], [220, 200], [100, 200], [120, 100]],
+    hisa: [[100, 150], [150, 100], [200, 150], [200, 220], [100, 220], [100, 150]],
+  };
+  for (const [ime, o] of Object.entries(liki)) {
+    const r = ravnaOblika(crte(o), { karo: true });
+    assert.equal(r?.vrsta, "mnogokotnik", ime);
+    assert.equal(r.pts.length, o.length, ime);
+    assert.ok(r.pts.every((q, i) => Math.hypot(q[0] - o[i][0], q[1] - o[i][1]) < 1.5), `${ime} ${JSON.stringify(r.pts)}`);
+  }
+  // vodoravni stranici trapeza sta točno vodoravni (poravnana smer), čeprav oglišča niso vsa na karu
+  const t = ravnaOblika(crte(liki.trapez), { karo: true }).pts;
+  assert.ok(Math.abs(t[0][1] - t[1][1]) < 1e-9 && Math.abs(t[2][1] - t[3][1]) < 1e-9);
+  assert.equal(ravnaOblika(crte([[60, 100], [60, 0], [0, 70], [80, 70]])), null, "4");
+  assert.equal(ravnaOblika(crte([[0, 100], [40, 0], [80, 100], [60, 50], [20, 50]])), null, "A");
+  assert.equal(ravnaOblika(crte([[100, 100], [260, 100], [260, 180], [100, 180], [100, 100]]))?.vrsta, "pravokotnik");
+  // nagnjen podolgovat pravokotnik (200 × 50, 17° in 29°)
+  const vrt = (o, k) => o.map(([x, y]) => [300 + (x - 300) * Math.cos(k) - (y - 300) * Math.sin(k), 300 + (x - 300) * Math.sin(k) + (y - 300) * Math.cos(k)]);
+  for (const st of [17, 29]) assert.equal(ravnaOblika(crte(vrt([[200, 275], [400, 275], [400, 325], [200, 325], [200, 275]], (st * Math.PI) / 180)))?.vrsta, "mnogokotnik", `${st}°`);
+  // srednje velike elipse z gladkim tresljajem ostanejo elipse (ne 7- ali 8-kotnik)
+  for (const [a, b] of [[25, 15], [40, 20], [30, 22], [60, 30]]) {
+    let nx = 0, ny = 0;
+    const N = Math.ceil((Math.PI * (a + b) * 1.1) / 1.5);
+    const e = Array.from({ length: N + 1 }, (_, i) => {
+      const u = 0.3 + (i / N) * (2 * Math.PI + 0.1);
+      nx = 0.8 * nx + 0.27 * sum();
+      ny = 0.8 * ny + 0.27 * sum();
+      return [200 + a * Math.cos(u) + nx, 200 + b * Math.sin(u) + ny, 0.5];
+    });
+    assert.equal(ravnaOblika(e)?.vrsta, "elipsa", `${a} × ${b}`);
+  }
+});
+
+test("več oblik (funkcija 21): elipsa (tudi nagnjena) postane elipsa; skoraj vodoravna se poravna, na karu na kvadratke", () => {
+  const e = jeElipsa(krogRoka(300, 300, 50, { sx: 1.6 }));
+  assert.ok(e && Math.abs(e.x - 300) < 4 && Math.abs(e.y - 300) < 4 && Math.abs(Math.max(e.a, e.b) - 80) < 6 && Math.abs(Math.min(e.a, e.b) - 50) < 5, JSON.stringify(e));
+  const o = ravnaOblika(krogRoka(301, 299, 50, { sx: 1.6 }), { karo: true });
+  assert.equal(o.vrsta, "elipsa");
+  assert.equal(o.pts.length, 73);
+  // osi vzporedni robovom, središče (300, 300), polosi 80 in 50 → 80 in 40/60? na kvadratke le, ko sta blizu
+  const xs = o.pts.map((p) => p[0]), ys = o.pts.map((p) => p[1]);
+  assert.ok(Math.abs(Math.max(...xs) - 380) < 1e-6 && Math.abs(Math.min(...xs) - 220) < 1e-6, `${Math.min(...xs)}–${Math.max(...xs)}`);
+  assert.ok(Math.abs((Math.max(...ys) + Math.min(...ys)) / 2 - 300) < 1e-6);
+  // nagnjena za 35°: ostane nagnjena
+  const nag = krogRoka(300, 300, 50, { sx: 1.7 }).map(([x, y]) => [300 + (x - 300) * Math.cos(0.61) - (y - 300) * Math.sin(0.61), 300 + (x - 300) * Math.sin(0.61) + (y - 300) * Math.cos(0.61), 0.5]);
+  const n = jeElipsa(nag);
+  assert.ok(n && Math.abs(((n.kot * 180) / Math.PI + 180) % 180 - 35) < 4, JSON.stringify(n));
+  assert.equal(ravnaOblika(nag)?.vrsta, "elipsa");
+  // krog ostane krog, pravokotnik in lok nista elipsa
+  assert.equal(ravnaOblika(krogRoka(200, 200, 60))?.vrsta, "krog");
+  assert.equal(jeElipsa(lik([[43, 38], [178, 42], [181, 123], [39, 118], [43, 38]])), null);
+  assert.equal(jeElipsa(krogRoka(200, 200, 60, { od: 0, do_: 4.5, sx: 1.5 })), null);
+});
+
+test("več oblik (funkcija 21): puščica v eni potezi postane puščica (vektor); na karu krajišča na presečišča", () => {
+  // daljica A → B, krak do C, nazaj v B, krak do D
+  const pot = [[61, 302], [279, 298], [252, 281], [280, 300], [251, 318]];
+  const p = pot.slice(1).flatMap((b, i) => roka(pot[i], b, i ? 8 : 30, 0.8).slice(i ? 1 : 0));
+  const u = jePuscica(p);
+  assert.ok(u, "prepoznana");
+  const o = ravnaOblika(p, { karo: true });
+  assert.equal(o.vrsta, "puscica");
+  assert.equal(o.pts.length, 5);
+  assert.deepEqual(o.pts[0], [60, 300]);
+  assert.deepEqual(o.pts[1], [280, 300]);
+  assert.deepEqual(o.pts[3], [280, 300]);
+  // kraka simetrična, 28° od daljice, nazaj proti A
+  const [, B, C, , D] = o.pts;
+  assert.ok(Math.abs(C[1] - 300 + (D[1] - 300)) < 1e-9 && C[0] < 280 && D[0] < 280);
+  assert.ok(Math.abs((Math.atan2(Math.abs(C[1] - B[1]), B[0] - C[0]) * 180) / Math.PI - 28) < 1e-6);
+  // kraka na isti strani, sklenjena poteza, črka Z in lok niso puščica
+  const ista = [[61, 302], [279, 298], [252, 281], [280, 300], [252, 284]];
+  assert.equal(jePuscica(ista.slice(1).flatMap((b, i) => roka(ista[i], b, 10, 0.5).slice(i ? 1 : 0))), null);
+  assert.equal(jePuscica(lik([[100, 100], [200, 100], [100, 200], [200, 200]])), null);
+  assert.equal(ravnaOblika(Array.from({ length: 30 }, (_, i) => [100 + 80 * Math.cos(i / 10), 100 + 80 * Math.sin(i / 10), 0.5])), null);
+  assert.ok(Math.abs(tockePuscice([0, 0], [100, 0], 500)[2][0] - (100 - 40 * Math.cos((28 * Math.PI) / 180))) < 1e-9, "krak največ 40 % daljice");
+});
+
+test("polnilo (funkcija 21): le sklenjen raven lik peresa; zapis in strežnik, tisk s prosojno barvo", () => {
+  const o = ravnaOblika(krogRoka(301, 299, 50, { sx: 1.6 }), { karo: true });
+  const lik1 = { o: "pero", b: "rdeca", d: 0, r: 1, f: 1, pts: o.pts.map(([x, y]) => [x, y, 0.5]) };
+  assert.ok(zapolnljiva(lik1));
+  assert.ok(!zapolnljiva({ ...lik1, r: undefined }), "prostoročna");
+  assert.ok(!zapolnljiva({ ...lik1, pts: [[0, 0, 0.5], [10, 0, 0.5], [10, 10, 0.5], [0, 10, 0.5]] }), "odprta");
+  assert.ok(!zapolnljiva({ ...lik1, o: "oznacevalec" }));
+  const z = vZapis(lik1);
+  assert.equal(z.f, 1);
+  assert.equal(izZapisa(z).f, 1);
+  assert.ok(!("f" in vZapis({ ...lik1, r: undefined })));
+  assert.equal(JSON.parse(cistaVsebina({ v: 1, poteze: [z], predmeti: [] }).json).poteze[0].f, 1);
+  for (const slab of [{ f: 2 }, { f: true }, { r: undefined }, { o: "oznacevalec", b: "rumena" }]) {
+    const q = { ...z, ...slab };
+    if (q.r === undefined) delete q.r;
+    assert.ok(cistaVsebina({ v: 1, poteze: [q], predmeti: [] }).napaka, JSON.stringify(slab));
+  }
+  // radirka razreže lik: kosi niso sklenjeni in nimajo polnila
+  const kosi = razrezi(lik1, lik1.pts[10][0], lik1.pts[10][1], 6);
+  assert.ok(kosi.length >= 1 && kosi.every((k) => k.f === undefined && k.r === 1), JSON.stringify(kosi.map((k) => [k.f, k.r])));
+  // odprta poteza z f (star zapis) se v tisku ne zapolni
+  assert.ok(!svgStrani({ predloga: "prazno", poteze: [{ ...lik1, pts: lik1.pts.slice(0, 30) }] }).includes("fill-opacity"));
+  // svinčnik: prosojnost le na črti, polnilo kot na zaslonu
+  assert.match(svgStrani({ predloga: "prazno", poteze: [{ ...lik1, k: 2 }] }), /fill-opacity="0\.22"[^>]*stroke-opacity="0\.65"/);
+  const svg = svgStrani({ predloga: "prazno", poteze: [lik1] });
+  assert.match(svg, /fill="#[0-9A-Fa-f]{6}" fill-opacity="0\.22" stroke="#/);
+  assert.ok(!svgStrani({ predloga: "prazno", poteze: [{ ...lik1, f: undefined }] }).includes("fill-opacity"));
+});
+
 test("ravnilo: poteza ob robu postane daljica vzdolž roba; vrtenje pripne na 15°", () => {
   const rv = { x: 400, y: 300, kot: 0 };
   const [zg] = robovaRavnila(rv);
@@ -108,4 +303,155 @@ test("razdeli: poteza z več kot 4000 točkami postane zaporedne poteze, ki jih 
   assert.ok(cistaVsebina({ v: 1, poteze: deli.map(vZapis), predmeti: [] }).json);
   assert.ok(cistaVsebina({ v: 1, poteze: [vZapis(s)], predmeti: [] }).napaka, "cela poteza bi bila zavrnjena");
   assert.deepEqual(razdeli({ ...s, pts: s.pts.slice(0, 50) }).length, 1);
+});
+
+test("šestilo (ideja 11): poteza ob krogu postane lok na razponu v smeri pisala; razpon na cel milimeter", () => {
+  const s = { x: 300, y: 300, r: 120 };
+  assert.equal(SESTILO.r, 30 * MM, "privzeto 3 cm");
+  assert.equal(MM, 4);
+  assert.equal(pripniRazpon(121.7), 120);
+  assert.equal(pripniRazpon(1), 8, "najmanj 2 mm");
+  assert.deepEqual(rocajSestila(s), [420, 300]);
+  // začne dlje od kroga: ni lok
+  assert.equal(obSestilu([[300, 300], [350, 300]], s), null);
+  // četrt kroga v smeri urinega kazalca na zaslonu (od 0 do 90°), pisalo malo niha
+  const pot = Array.from({ length: 30 }, (_, i) => {
+    const t = (i / 29) * (Math.PI / 2);
+    const q = 120 + 6 * Math.sin(i);
+    return [300 + q * Math.cos(t), 300 + q * Math.sin(t)];
+  });
+  const lok = obSestilu(pot, s);
+  assert.ok(lok.every(([x, y]) => Math.abs(Math.hypot(x - 300, y - 300) - 120) < 1e-9), "vse točke na razponu");
+  assert.ok(Math.abs(lok[0][0] - 420) < 1e-9 && Math.abs(lok[lok.length - 1][1] - 420) < 1e-6, "od 0° do 90°");
+  // nazaj in čez cel krog: največ cel krog
+  const vec = Array.from({ length: 200 }, (_, i) => [300 + 120 * Math.cos(-i / 20), 300 + 120 * Math.sin(-i / 20)]);
+  const cel = obSestilu(vec, s);
+  assert.ok(Math.hypot(cel[0][0] - cel[cel.length - 1][0], cel[0][1] - cel[cel.length - 1][1]) < 1e-6, "cel krog, sklenjen");
+});
+
+test("kotomer (ideja 11): stopinje od osnovnice, poteza iz središča je poltrak pod celo stopinjo; zasukan kotomer", () => {
+  const k = { x: 400, y: 500, kot: 0 };
+  assert.equal(KOTOMER.r, 160);
+  assert.ok(Math.abs(kotKotomera([500, 500], k)) < 1e-9);
+  assert.ok(Math.abs(kotKotomera([400, 400], k) - 90) < 1e-9, "navzgor je 90°");
+  assert.ok(naKotomeru([400, 400], k) && !naKotomeru([400, 600], k) && !naKotomeru([400, 300], k));
+  // poteza pod približno 37,4° postane poltrak pod 37°
+  const a = (37.4 * Math.PI) / 180;
+  const o = obKotomeru([[401, 499], [400 + 50 * Math.cos(a), 500 - 50 * Math.sin(a)], [400 + 100 * Math.cos(a), 500 - 100 * Math.sin(a)]], k);
+  assert.equal(o.stopinje, 37);
+  const [, B] = o.pts;
+  assert.ok(Math.abs(Math.atan2(500 - B[1], B[0] - 400) - (37 * Math.PI) / 180) < 1e-9 && Math.abs(Math.hypot(B[0] - 400, B[1] - 500) - 100) < 1e-6);
+  assert.equal(obKotomeru([[450, 450], [500, 400]], k), null, "ne začne pri središču");
+  // kotomer, zasukan za 90° (osnovnica navzdol po zaslonu): 0° gleda navzdol
+  const z = { x: 400, y: 500, kot: Math.PI / 2 };
+  assert.ok(Math.abs(kotKotomera([400, 600], z)) < 1e-9);
+  assert.ok(Math.abs(kotKotomera([500, 500], z) - 90) < 1e-9);
+});
+
+test("delna radirka (funkcija 2): poteza razpade na kose zunaj radirke, ravna črta se zgosti, pika izgine", async () => {
+  const { razrezi, polmer, okvir } = await import("../public/zvezek/poteza.js");
+  // ravna črta z dvema točkama: radirka na sredini (r 5 + pol debeline) jo razreže na dva kosa
+  const ravna = { o: "pero", b: "modra", d: 0, r: 1, pts: [[100, 100, 0.5], [300, 100, 0.5]], _pot: {} };
+  const kosi = razrezi(ravna, 200, 100, 5);
+  assert.equal(kosi.length, 2);
+  const rr = polmer(ravna, 1) + 5;
+  assert.ok(kosi.every((k) => k.r === 1 && k.b === "modra" && k._pot === undefined && k.okvir));
+  assert.ok(kosi[0].pts.every((p) => p[0] <= 200 - rr + 1e-9) && kosi[0].pts[0][0] === 100);
+  assert.ok(kosi[1].pts.every((p) => p[0] >= 200 + rr - 1e-9) && kosi[1].pts.at(-1)[0] === 300);
+  // odrezano le malo več od radirke (zgostitev ob krogu)
+  assert.ok(kosi[0].pts.at(-1)[0] > 200 - rr - 3 && kosi[1].pts[0][0] < 200 + rr + 3, JSON.stringify([kosi[0].pts.at(-1), kosi[1].pts[0]]));
+  assert.deepEqual(ravna.pts, [[100, 100, 0.5], [300, 100, 0.5]], "izvirnik ostane (razveljavi)");
+  // pritisk se prelije
+  const pr = razrezi({ o: "pero", b: "modra", d: 0, pts: [[0, 0, 0], [100, 0, 1]] }, 50, 0, 2);
+  assert.ok(pr[0].pts.at(-1)[2] > 0.3 && pr[0].pts.at(-1)[2] < 0.5);
+  // konec poteze: en kos; mimo: null; pika: prazen seznam
+  assert.equal(razrezi(ravna, 100, 100, 5).length, 1);
+  assert.equal(razrezi(ravna, 200, 150, 5), null);
+  assert.deepEqual(razrezi({ o: "pero", b: "modra", d: 0, pts: [[10, 10, 0.5]] }, 11, 10, 3), []);
+  // označevalnik se reže enako
+  const ozn = { o: "oznacevalec", b: "rumena", d: 0, pts: Array.from({ length: 21 }, (_, i) => [i * 10, 50, 0.5]) };
+  const ko = razrezi(ozn, 100, 50, 3);
+  assert.equal(ko.length, 2);
+  assert.ok(okvir(ko[0].pts).x1 < 100 && okvir(ko[1].pts).x0 > 100);
+  // pregled: dolga ravna črta se zgosti le ob radirki (vsak kos ima le nekaj točk), ne po vsej dolžini
+  const dolga = { o: "pero", b: "modra", d: 0, r: 1, pts: [[10, 100, 0.5], [790, 100, 0.5]] };
+  const dk = razrezi(dolga, 400, 100, 0.8);
+  assert.equal(dk.length, 2);
+  assert.ok(dk.every((k) => k.pts.length <= 8), JSON.stringify(dk.map((k) => k.pts.length)));
+  assert.ok(dk[0].pts.at(-1)[0] > 395 && dk[1].pts[0][0] < 405);
+  // kos ne preseže meje strežnika (MAX_TOCK točk): dolg kos se razdeli na zaporedne poteze, ki se stikajo
+  const { MAX_TOCK } = await import("../public/zvezek/poteza.js");
+  const gosta = { o: "pero", b: "modra", d: 0, pts: [...Array.from({ length: 3900 }, (_, i) => [10 + i * 0.05, 300, 0.5]), [600, 300, 0.5]] };
+  const gk = razrezi(gosta, 590, 300, 1);
+  assert.ok(gk.length >= 2 && gk.every((k) => k.pts.length <= MAX_TOCK - 100 && k.okvir), JSON.stringify(gk.map((k) => k.pts.length)));
+  assert.equal(gk.reduce((n, k) => n + k.pts.length, 0) <= 3901 + 30 + gk.length, true, "točke le ob radirki");
+});
+
+test("paleta (funkcija 7): lastna barva ni podobna Evklidovi zeleni, širina z drsnika se shrani in nariše", () => {
+  assert.equal(PALETA.length, 10);
+  assert.ok(!PALETA.includes("zelena"), "zelena je Evklidova");
+  for (const b of PALETA) assert.equal(podobnaZeleni(PERO_BARVE[b].toLowerCase()), false, b);
+  for (const z of ["#1e7f4f", "#00ff00", "#2e7d32", "#4caf50", "#00a86b"]) assert.equal(podobnaZeleni(z), true, z);
+  for (const n of ["#ff0000", "#0000ff", "#000000", "#ffffff", "#808080", "#00838f", "#ffeb3b"]) assert.equal(podobnaZeleni(n), false, n);
+  assert.equal(barvaHex("oranzna"), PERO_BARVE.oranzna);
+  assert.equal(barvaHex("#123abc"), "#123abc");
+  assert.equal(barvaHex("#XYZ"), PERO_BARVE.modra);
+  assert.equal(cistaSirina("pero", 3.14), 3.1);
+  assert.equal(cistaSirina("pero", 9), null);
+  assert.equal(cistaSirina("trak", 30), null);
+  const s = { o: "pero", b: "#123abc", d: 1, w: 5.55, pts: [[1, 2, 0.5], [3, 4, 0.5]] };
+  const z = vZapis(s);
+  assert.equal(z.w, 5.6);
+  assert.deepEqual(izZapisa(z).w, 5.6);
+  assert.equal(vZapis({ ...s, w: 99 }).w, undefined, "zunaj meja se ne zapiše");
+  assert.ok(polmer({ o: "pero", d: 0, w: 6, r: 1 }) === 3);
+  // strežnik: barve palete, lastna barva le pri peresu, širina v mejah
+  const t = [160, 160, 50, 8, 0, 0];
+  const ok = (p) => !cistaVsebina({ v: 1, poteze: [{ o: "pero", b: "modra", d: 0, t, ...p }], predmeti: [] }).napaka;
+  assert.ok(ok({ b: "vijolicna" }));
+  assert.ok(ok({ b: "#a1b2c3", w: 6.2 }));
+  assert.ok(!ok({ b: "#A1B2C3" }), "le male črke");
+  assert.ok(!ok({ b: "zelena" }));
+  assert.ok(!ok({ b: "#1e7f4f" }), "Evklidova zelena tudi na strežniku ne");
+  assert.ok(!ok({ b: "#2e7d32" }));
+  assert.ok(ok({ b: "#0f9fb3" }), "turkizna ni zelena");
+  assert.ok(!ok({ w: "6" }));
+  assert.ok(!ok({ w: null }));
+  assert.ok(ok({ w: 8 }) && !ok({ w: 8.01 }));
+  assert.ok(!ok({ w: 0.2 }));
+  assert.ok(!ok({ o: "oznacevalec", b: "#a1b2c3" }));
+  assert.ok(ok({ o: "oznacevalec", b: "rumena", w: 20 }));
+  assert.ok(!ok({ o: "trak", b: "trak", r: 1, w: 30 }));
+  const shranjena = JSON.parse(cistaVsebina({ v: 1, poteze: [{ o: "pero", b: "#a1b2c3", d: 1, w: 6.27, t }], predmeti: [] }).json).poteze[0];
+  assert.equal(shranjena.w, 6.3);
+});
+
+test("matematični papirji (funkcija 8): vsi mrežni papirji se obnašajo kot karo, dva stolpca delita na sredini, strežnik pozna iste", async () => {
+  const { PAPIRJI, vrstaPapirja, imaDelitev, SREDINA_X, DELITEV_X } = await import("../public/zvezek/oblike.js");
+  const { stolpec, rezultatNaCrto, grafNaKaro } = await import("../public/zvezek/laso.js");
+  const { PREDLOGE } = await import("../server/zvezek.js");
+  assert.deepEqual([...PREDLOGE].sort(), [...PAPIRJI].sort(), "strežnik in odjemalec imata iste papirje");
+  for (const p of ["karo", "sirok", "mm", "tocke", "koord", "stolpca"]) {
+    assert.equal(vrstaPapirja(p), "karo", p);
+    assert.deepEqual(rezultatNaCrto({ x: 103, y: 207, v: 20 }, p), rezultatNaCrto({ x: 103, y: 207, v: 20 }, "karo"), p);
+    assert.deepEqual(grafNaKaro({ x: 107, y: 211, w: 200, h: 100 }, p), grafNaKaro({ x: 107, y: 211, w: 200, h: 100 }, "karo"), p);
+  }
+  assert.equal(vrstaPapirja("crte"), "crte");
+  assert.equal(vrstaPapirja("prazno"), "prazno");
+  assert.equal(vrstaPapirja(undefined), "prazno");
+  assert.equal(vrstaPapirja("novo"), "prazno");
+  // stolpci: dva stolpca delita na sredini, milimetrski in koordinatni sta en sam stolpec
+  assert.deepEqual(stolpec({ x0: 100, x1: 200 }, "stolpca"), { x0: 20, x1: SREDINA_X });
+  assert.deepEqual(stolpec({ x0: 500, x1: 600 }, "stolpca"), { x0: SREDINA_X, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "mm"), { x0: 0, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "koord"), { x0: 0, x1: 800 });
+  assert.deepEqual(stolpec({ x0: 600, x1: 700 }, "sirok"), { x0: DELITEV_X, x1: 800 });
+  assert.ok(imaDelitev("tocke") && !imaDelitev("mm") && !imaDelitev("prazno"));
+  // dolg rezultat se prelomi na robu svojega stolpca
+  const { robRacuna } = await import("../public/zvezek/evklid.js");
+  assert.equal(robRacuna(250, "karo"), DELITEV_X - 12);
+  assert.equal(robRacuna(250, "stolpca"), SREDINA_X - 12);
+  assert.equal(robRacuna(450, "stolpca"), 788);
+  assert.equal(robRacuna(450, "mm"), 788);
+  assert.equal(robRacuna(600, "karo"), 788);
 });
