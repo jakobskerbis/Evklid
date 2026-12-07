@@ -18,7 +18,16 @@ const required=[
  'jedro-matura-vr-domena-ast.test.mjs',
  'jedro-matura-vr-korenske-relacije.test.mjs',
  'jedro-matura-vr-log-eksponent.test.mjs',
- 'jedro-matura-vr-posebni-ast.test.mjs'
+ 'jedro-matura-vr-posebni-ast.test.mjs',
+ 'jedro-matura-vr-monotoni-adversarial.test.mjs',
+ 'jedro-matura-vr-ucni-benchmark.test.mjs',
+ 'jedro-matura-vr-trig-periodicnost.test.mjs',
+ 'jedro-matura-vr-trig-intervali.test.mjs',
+ 'jedro-matura-vr-polinomska-analiza.test.mjs',
+ 'jedro-matura-vr-eksponentno-trig-analiza.test.mjs',
+ 'jedro-matura-vr-racionalno-log-analiza.test.mjs',
+ 'jedro-matura-vr-analiza-adapter.test.mjs',
+ 'jedro-matura-vr-enotno-jedro.test.mjs'
 ];
 const actual=new Set(readdirSync(cwd,{withFileTypes:true}).filter(e=>e.isFile()).map(e=>e.name));
 const missing=required.filter(name=>!actual.has(name));
