@@ -440,6 +440,10 @@ function preglej(d,src,preveriKandidata=null){
  for(const p of d.pravila){
   if(typeof p.id!=="string"||!/^[A-Z]+-\d{3}$/.test(p.id)||ids.has(p.id))fail("neveljaven/podvojen ID "+p.id);ids.add(p.id);
   if(p.predpregled?.pregledani_podpis!==p.formalni_tip)fail("zastarel predpregled "+p.id);
+  const review=p.predpregled?.vsebinski_zapis;
+  if(review){
+   if(p.predpregled.status!=="avtorski_predpregled_podpisa"||!["ustreza","ustreza_z_opombo","delno"].includes(review.ocena)||!review.opomba||review.pregledana_trditev!==p.trditev||review.pregledani_pogoji!==p.pogoji||JSON.stringify(review.pregledani_dodatni_podpisi)!==JSON.stringify([...(p.dodatni_podpisi||[]),...(p.dopolnitve_osnutka||[])].map(e=>({lean_izrek:e.lean_izrek,formalni_tip:e.formalni_tip}))))fail("zastarel vsebinski zapis "+p.id);
+  }
   if(p.vsebinsko_ujemanje!=="ni_potrjeno")fail("neupravičen status vsebine "+p.id);
   if(p.predpregled?.neodvisni_pregled!=="ni_izveden")fail("neupravičen neodvisni pregled "+p.id);
   const extra=p.dodatni_podpisi||[];
@@ -465,6 +469,7 @@ function preglej(d,src,preveriKandidata=null){
  for(const name of declarations)if(!registry.has(name))fail("neevidentirana deklaracija "+name);
  for(const name of registry.keys())if(!declarations.includes(name))fail("neobstoječa deklaracija "+name);
  if(d.meta.stevilo!==ids.size)fail("napačno število družin");
+ if(d.meta.predpregled.avtorski_predpregled_podpisa!==d.pravila.filter(p=>p.predpregled?.status==="avtorski_predpregled_podpisa").length)fail("napačno število predpregledov");
  if(d.meta.stats.razlicni_kandidati!==candidates.size)fail("napačno število kandidatov");
  if(d.meta.predpregled.predlogi_runtime!==d.pravila.filter(p=>p.predlog_runtime).length)fail("napačno število predlogov");
  if(preveriKandidata)for(const name of candidates)if(!preveriKandidata(name))fail("kandidat ni najden v viru "+name);

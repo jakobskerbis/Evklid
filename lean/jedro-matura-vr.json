@@ -15,7 +15,7 @@
       "dodatne_deklaracije_osnutka": 54
     },
     "predpregled": {
-      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_30; neodvisna_recenzija_ni_izvedena",
+      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_97; neodvisna_recenzija_ni_izvedena",
       "izhodisce": "0f6ed2ef6196d1803751c0529fc82acc81bd91c6",
       "predlogi_runtime": 30,
       "novi_zaprti_primeri": 25,
@@ -40,6 +40,17 @@
         "zaprti_lean_primeri": 55,
         "brez_predpostavk": 6,
         "status": "osnutek_nepreveden"
+      },
+      "avtorski_predpregled_podpisa": 97,
+      "vsebinski_sklop_1": {
+        "druzine": 67,
+        "ocena": {
+          "ustreza": 52,
+          "ustreza_z_opombo": 11,
+          "delno": 4
+        },
+        "obseg": "LOG, SET, NUM, ALG, POW; preostale družine v teh področjih",
+        "neodvisni_pregled": "ni_izveden"
       }
     }
   },
@@ -63,13 +74,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P : Prop) : ¬¬P ↔ P",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Klasična eliminacija dvojne negacije; konstruktivna smer nazaj ne velja brez dodatka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "¬¬P ↔ P",
+          "pregledani_pogoji": "klasična logika",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -91,13 +110,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "De Morgan za konjunkcijo v klasični logiki; ne zamenjati ali z in.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+          "pregledani_pogoji": "klasična logika",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -119,13 +146,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe negaciji morata veljati; vključujoča disjunkcija.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -147,13 +182,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Implikacija v klasični logiki; ne pomeni obrata Q→P.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P → Q ↔ ¬P ∨ Q",
+          "pregledani_pogoji": "klasična logika; oklepaji okoli implikacije",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -175,13 +218,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) : (P → Q) ↔ (¬Q → ¬P)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kontrapozicija je ekvivalentna, obrat ni.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(P → Q) ↔ (¬Q → ¬P)",
+          "pregledani_pogoji": "klasična logika",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -203,13 +254,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q : Prop) : (P ↔ Q) ↔ ((P → Q) ∧ (Q → P))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Ekvivalenca zahteva obe smeri, ne ene.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(P ↔ Q) ↔ ((P → Q) ∧ (Q → P))",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -231,13 +290,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (P : α → Prop) : (¬ ∀ x, P x) ↔ ∃ x, ¬ P x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Negacija univerzalnega kvantifikatorja zahteva obstoj protiprimera; klasična logika.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "¬(∀x P(x)) ↔ ∃x ¬P(x)",
+          "pregledani_pogoji": "klasična logika",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -259,13 +326,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (P : α → Prop) : (¬ ∃ x, P x) ↔ ∀ x, ¬ P x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Negacija obstoja pomeni negacijo za vsak element; velja tudi za prazno domeno.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "¬(∃x P(x)) ↔ ∀x ¬P(x)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -287,13 +362,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(P Q R : Prop) : (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Dokazana navedena distributivna smer; dualna identiteta ni del tega podpisa.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -315,11 +398,19 @@
       "prica": "example := log_010 ℕ (fun n => n = 1) ⟨0, by norm_num⟩",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(α : Type) (P : α → Prop) (h : ∃ x, ¬ P x) : ¬ ∀ x, P x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "En protiprimer zavrne univerzalno trditev; ni dovolj neuspeh iskanja dokaza.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∃x ¬P(x) ⇒ ¬∀x P(x)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -341,13 +432,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B : Set α) (x : α) : (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧ (x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Članstvo v uniji je vključujoči ali, v preseku in.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x∈A∪B ↔ x∈A ∨ x∈B; x∈A∩B ↔ x∈A ∧ x∈B",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -369,13 +468,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B : Set α) (x : α) : x ∈ A \\ B ↔ x ∈ A ∧ x ∉ B",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razlika je usmerjena: član A, ne član B.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x∈A\\\\B ↔ x∈A ∧ x∉B",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -397,13 +504,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B : Set α) : A ⊆ B ↔ ∀ x ∈ A, x ∈ B",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Podmnožica vključuje enakost; prazna množica je podmnožica.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "A⊆B ↔ ∀x∈A: x∈B",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -427,13 +542,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B : Set α) : A = B ↔ A ⊆ B ∧ B ⊆ A",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obojestranska vsebovanost; vrstni red elementov ni pomemben.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "A=B ↔ A⊆B ∧ B⊆A",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -457,13 +580,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B : Set α) : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Komplement glede na isti univerzum α.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(A∪B)ᶜ=Aᶜ∩Bᶜ; (A∩B)ᶜ=Aᶜ∪Bᶜ",
+          "pregledani_pogoji": "ista univerzalna množica",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -487,13 +618,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(α : Type) (A B C : Set α) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Dokazana distribucija preseka preko unije, ne posebej dualna.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "A∩(B∪C)=(A∩B)∪(A∩C)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -518,13 +657,21 @@
       "obseg_osnutka": "Moč unije končnih množic.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α : Type} [DecidableEq α] (A B : Finset α) : (A ∪ B).card = A.card + B.card - (A ∩ B).card",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Končni množici; naravno odštevanje je varno, ker presek ne presega vsote moči.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "#(A∪B)=#A+#B−#(A∩B)",
+          "pregledani_pogoji": "končni množici",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -548,13 +695,21 @@
       "obseg_osnutka": "Moč kartezičnega produkta.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Končni množici, urejeni pari; prazna množica da produkt moči 0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "#(A×B)=#A·#B",
+          "pregledani_pogoji": "končni množici",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -576,13 +731,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b x : ℝ) : (x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b) ∧ (x ∈ Set.Ioo a b ↔ a < x ∧ x < b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Zaprti in odprti interval; pri a=b je prvi singleton, drugi prazen; polodprta nista navedena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x∈[a,b] ↔ a≤x≤b; x∈(a,b) ↔ a<x<b",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -604,13 +767,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(R : Type) [CommRing R] (a b c : R) : a+b=b+a ∧ a*b=b*a ∧ (a+b)+c=a+(b+c) ∧ (a*b)*c=a*(b*c)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Komutativni kolobar; obseg ne vključuje odštevanja in deljenja kot komutativnih operacij.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a+b=b+a; ab=ba; (a+b)+c=a+(b+c); (ab)c=a(bc)",
+          "pregledani_pogoji": "v komutativnem kolobarju",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -634,13 +805,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(R : Type) [CommRing R] (a b c : R) : a*(b+c)=a*b+a*c",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Distributivnost v komutativnem kolobarju, ne splošno poljubne operacije.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a(b+c)=ab+ac",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -662,13 +841,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(R : Type) [CommRing R] (a : R) : a+0=a ∧ a*1=a ∧ a+(-a)=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Nevtralnost 0 pri vsoti in 1 pri produktu, nasprotno število; inverz ni del pravila.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a+0=a; a·1=a; a+(−a)=0",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -690,13 +877,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℤ) : a ∣ b ↔ ∃ k : ℤ, b = a*k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Definicija deljivosti v ℤ vključuje 0∣0, če šolska konvencija zahteva neničeln delitelj, dodaj guard.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a∣b ↔ ∃k∈ℤ: b=ak",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -718,11 +913,19 @@
       "prica": "example := num_005 2 4 8 (by decide) (by decide)",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(a b c : ℤ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Tranzitivnost deljivosti v ℤ; pri šolskem delitelju ohrani morebitno zahtevo neničelnosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a∣b ∧ b∣c ⇒ a∣c",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -747,13 +950,21 @@
       "obseg_osnutka": "Celoštevilsko deljenje in enoličnost količnika ter ostanka.",
       "prica": "example := num_006 (-17) 5 (-4) 3 (by norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b q r : ℤ) (hb : 0 < b) : (a / b = q ∧ a % b = r) ↔ (a = b*q+r ∧ 0 ≤ r ∧ r < b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pozitivni delitelj in 0≤r<b; velja tudi za negativni deljenec. Ne zamenjati s trunciranjem proti nič.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a=bq+r; 0≤r<b",
+          "pregledani_pogoji": "a celo, b pozitivno celo; enoličnost q,r",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -778,13 +989,21 @@
       "obseg_osnutka": "Delno: naravna števila, celoštevilska razširitev odprta.",
       "prica": "example := num_007 48 18 (by norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel"
         ],
         "pregledani_podpis": "(a b : ℕ) (_hb : 0 < b) : Nat.gcd a b = Nat.gcd b (a % b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Rekurzivni korak za ℕ in b>0; zaključni primer, dokaz algoritma in celoštevilska razširitev niso v podpisu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "gcd(a,b)=gcd(b,a mod b)",
+          "pregledani_pogoji": "b>0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -811,13 +1030,21 @@
       "obseg_osnutka": "NSD in NSV naravnih števil; šolski pozitivni primer je podmnožica domene.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℕ) : Nat.gcd a b * Nat.lcm a b = a * b",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pozitivni celi šolski primer se vloži v ℕ. Za predznačena cela števila bi na desni potrebovali |ab|.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "gcd(a,b)·lcm(a,b)=ab",
+          "pregledani_pogoji": "a,b pozitivni celi; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -848,13 +1075,21 @@
       "obseg_osnutka": "Vseh osem meril na naravnih številih; negativna cela števila potrebujejo most prek absolutne vrednosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) : ((3 ∣ n ↔ 3 ∣ (Nat.digits 10 n).sum) ∧ (9 ∣ n ↔ 9 ∣ (Nat.digits 10 n).sum)) ∧ ((2 ∣ n ↔ 2 ∣ n % 10) ∧ (5 ∣ n ↔ 5 ∣ n % 10) ∧ (10 ∣ n ↔ n % 10 = 0) ∧ (4 ∣ n ↔ 4 ∣ n % 100) ∧ (8 ∣ n ↔ 8 ∣ n % 1000)) ∧ (6 ∣ n ↔ 2 ∣ n ∧ 3 ∣ n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vseh osem meril v ℕ; pri negativnih celih številih uporabiti absolutno vrednost in posebej utemeljiti most.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "2,3,4,5,6,8,9,10: pravila zadnjih števk oziroma vsote števk",
+          "pregledani_pogoji": "desetiški zapis; 6: hkrati 2 in 3",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -879,13 +1114,21 @@
       "obseg_osnutka": "Prarazcep z večkratnostjo in enoličnostjo do permutacije.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) (hn : 2≤n) : (Nat.primeFactorsList n).prod=n ∧ (∀ p∈Nat.primeFactorsList n, Nat.Prime p) ∧ (∀ l : List ℕ, l.prod=n → (∀ p∈l, Nat.Prime p) → l.Perm (Nat.primeFactorsList n))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razcep z večkratnostjo in enoličnostjo do permutacije; eksponentni zapis grupira ponovitve; n≥2.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "n=∏pᵢ^eᵢ; enoličnost razcepa do vrstnega reda",
+          "pregledani_pogoji": "n≥2 naravno",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -909,11 +1152,19 @@
       "prica": "example := num_011 (fun n => n = n) rfl (fun _ _ => rfl) 5",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(P : ℕ → Prop) (h0 : P 0) (hs : ∀ n : ℕ, P n → P (n+1)) (n : ℕ) : P n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Indukcija od 0; za začetek pri 1 ali drugem n potrebna premestitev.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(0) ∧ (∀n P(n)→P(n+1)) ⇒ ∀n P(n)",
+          "pregledani_pogoji": "n∈ℕ; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -948,14 +1199,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(L : List ℕ) (_h : ∀ d∈L, d<2) : Evklid.Lekcije.MAT_SS_1.DvojiskiStevilskiSestav.dv L=(L.reverse.mapIdx fun i a => a*2^i).sum",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dvojiški zapis in rekurzija splošne vsote; splošni mestni zapis z veljavnimi števkami in enoličnostjo ni dokazan.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "n=Σdᵢb^i; 0≤dᵢ<b",
+          "pregledani_pogoji": "b celo ≥2; dvojiska osnova [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_mestna_osnova",
+              "formalni_tip": "(b n : ℕ) (d : ℕ → ℕ) : (∑ i ∈ Finset.range (n+1), d i*b^i)=(∑ i ∈ Finset.range n, d i*b^i)+d n*b^n"
+            }
+          ]
+        }
       }
     },
     {
@@ -2241,14 +2505,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(d k : ℕ) (hk : 0 < k) (_hd : d < 10^k) (x : ℝ) : (x = ((d : ℝ)+x)/(10:ℝ)^k) ↔ x = (d : ℝ)/((10:ℝ)^k-1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Ekvivalentna algebrska enačba za ponavljajoči blok; dodatek dokazuje limito geometrijske oblike, ne eksplicitne povezave z decimalnim zapisom; tudi 0,999…=1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "0.overline(d)=d/(10^k−1)",
+          "pregledani_pogoji": "d je blok k števk, vključuje začetne ničle",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_limita_ostanka",
+              "formalni_tip": "(x q : ℝ) (hq : |q|<1) : Tendsto (fun n : ℕ => x*(1-q^n)) atTop (𝓝 x)"
+            }
+          ]
+        }
       }
     },
     {
@@ -2273,14 +2550,22 @@
       "obseg_osnutka": "Odstotna sprememba, predznačen p.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C p : ℝ) : C + C*p/100 = C*(1+p/100)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Predznačena sprememba; pri izračunu p iz stare in nove vrednosti zahteva C≠0, fizikalna ali denarna domena je ločena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "novo=staro·(1+p/100)",
+          "pregledani_pogoji": "p predznačena sprememba v odstotkih",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2302,13 +2587,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Veji x≥0 in x<0 sta izčrpni; nič je vključena v prvo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(x)=x če x≥0, sicer −x",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2330,14 +2623,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y : ℝ) : |x*y| = |x| * |y| ∧ (y ≠ 0 → |x/y| = |x| / |y|)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Produkt brez omejitve, količnik samo pri y≠0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(xy)=abs(x)abs(y); abs(x/y)=abs(x)/abs(y)",
+          "pregledani_pogoji": "za količnik y≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2359,13 +2660,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y : ℝ) : |x+y| ≤ |x|+|y|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Trikotniška neenakost; enakost ni splošna.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(x+y)≤abs(x)+abs(y)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2387,13 +2696,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y : ℝ) : dist x y = |x-y|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razdalja je nenegativna in simetrična; ne predznačena razlika.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "d(x,y)=abs(x−y)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2415,13 +2732,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x a : ℝ) : (0 ≤ a → (|x| = a ↔ x=a ∨ x= -a)) ∧ (a < 0 → |x| ≠ a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe veji za a≥0, pri a=0 sovpadata, a<0 brez rešitve.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(x)=a ↔ x=a ∨ x=−a",
+          "pregledani_pogoji": "a≥0; pri a<0 brez rešitev",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2443,13 +2768,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x a : ℝ) : (|x| < a ↔ -a < x ∧ x < a) ∧ (|x| ≤ a ↔ -a ≤ x ∧ x ≤ a) ∧ (a < |x| ↔ x < -a ∨ a < x) ∧ (a ≤ |x| ↔ x ≤ -a ∨ a ≤ x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Štiri neenačbe veljajo za vse realne a, tudi nič in negativne; ohraniti odprtost oziroma zaprtost mej.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(x)<a ↔ −a<x<a; abs(x)>a ↔ x<−a ∨ x>a",
+          "pregledani_pogoji": "a>0; ločeno ≤ in ≥ ter a=0, a<0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2474,14 +2807,22 @@
       "obseg_osnutka": "Absolutna napaka kot interval in relativna napaka kot nenegativni količnik; ekvivalentna absolutna meja pri neničelni pravi vrednosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x e : ℝ) : (|a-x| ≤ e ↔ x-e ≤ a ∧ a ≤ x+e) ∧ (x≠0 → 0≤|a-x|/|x| ∧ (|a-x|/|x|≤e ↔ |a-x|≤e*|x|))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Intervalna karakterizacija absolutne napake in relativna meja pri x≠0; odstotek zahteva faktor 100, ni del podpisa.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "Δ=abs(približek−prava vrednost); r=Δ/abs(prava vrednost)",
+          "pregledani_pogoji": "prava vrednost≠0 za relativno napako",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2506,13 +2847,21 @@
       "obseg_osnutka": "Splošni meji vsote in produkta; ne velja kot pravilo za količnik.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(x y dx dy : ℝ) : |dx+dy| ≤ |dx| + |dy| ∧ |(x+dx)*(y+dy)-x*y| ≤ |x| * |dy| + |y| * |dx| + |dx*dy|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Meji vsote in produkta z mešanim členom; ne prenašati na količnik brez spodnje meje imenovalca.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(δx+δy)≤abs(δx)+abs(δy); abs(δ(xy))≤abs(x)abs(δy)+abs(y)abs(δx)+abs(δxδy)",
+          "pregledani_pogoji": "preveri referenčne vrednosti; količnik zahteva mejo stran od 0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2537,13 +2886,21 @@
       "obseg_osnutka": "Enakost kompleksnih števil v koordinatah.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c d : ℝ) : (a : ℂ) + b*Complex.I = c+d*Complex.I ↔ a=c ∧ b=d",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Enakost realnih in imaginarnih komponent, ne le modula.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a+bi=c+di ↔ a=c ∧ b=d",
+          "pregledani_pogoji": "a,b,c,d realni",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2568,13 +2925,21 @@
       "obseg_osnutka": "Imaginarna enota, periodičnost potenc.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) : Complex.I^2 = -1 ∧ Complex.I^4 = 1 ∧ Complex.I^(n+4)=Complex.I^n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "i²=-1, i⁴=1 in periodičnost za naravne eksponente; celoštevilske negativne potence niso navedene.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "i²=−1; i⁴=1; i^(n+4)=i^n",
+          "pregledani_pogoji": "n∈ℕ",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2598,13 +2963,21 @@
       "obseg_osnutka": "Kompleksni produkt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c d : ℝ) : ((a : ℂ)+b*Complex.I)*(c+d*Complex.I) = (a*c-b*d : ℝ)+(a*d+b*c : ℝ)*Complex.I",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pravilni realni in imaginarni del produkta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a+bi)(c+di)=(ac−bd)+(ad+bc)i",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2629,13 +3002,21 @@
       "obseg_osnutka": "Konjugiranje in produkt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) (z w : ℂ) : conj ((a:ℂ)+b*I)=a-b*I ∧ conj (z*w)=conj z*conj w",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Koordinatno konjugiranje in produkt; ne zamenjati s spremembo predznaka realnega dela.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "conj(a+bi)=a−bi; conj(zw)=conj(z)conj(w)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2661,14 +3042,22 @@
       "obseg_osnutka": "Modul in produkt s konjugiranim.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) : ‖(a:ℂ)+b*I‖=Real.sqrt (a^2+b^2) ∧ ((a:ℂ)+b*I)*conj ((a:ℂ)+b*I)=(‖(a:ℂ)+b*I‖^2 : ℝ)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Modul kompleksnega števila in produkt s konjugiranim; normni kvadrat je realen.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "abs(z)=√(a²+b²); z·conj(z)=abs(z)²",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2702,14 +3091,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (h : (a:ℂ)+b*I ≠ 0) : 1/((a:ℂ)+b*I)=(a-b*I)/(a^2+b^2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Koordinatni in splošni inverz prek normSq; neničelni z. Šolski zapis |z|² potrebuje ekspliciten most normSq=‖z‖².",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "1/z=conj(z)/abs(z)²",
+          "pregledani_pogoji": "z≠0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_034_konjugiran_inverz",
+              "formalni_tip": "(z : ℂ) (hz : z≠0) : 1/z=conj z/(Complex.normSq z : ℂ)"
+            }
+          ]
+        }
       }
     },
     {
@@ -2743,14 +3145,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (h : (c:ℂ)+d*I ≠ 0) : ((a:ℂ)+b*I)/(c+d*I)=(a+b*I)*(c-d*I)/(c^2+d^2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Koordinatni in splošni količnik prek normSq; w≠0. Most med normSq in kvadratom modula naj bo ekspliciten.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "z/w=z·conj(w)/abs(w)²",
+          "pregledani_pogoji": "w≠0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_035_deljenje_konj",
+              "formalni_tip": "(z w : ℂ) (hw : w≠0) : z/w=z*conj w/(Complex.normSq w : ℂ)"
+            }
+          ]
+        }
       }
     },
     {
@@ -2775,11 +3190,19 @@
       "obseg_osnutka": "Konjugirane ničle polinoma z realnimi koeficienti.",
       "prica": "example := num_036 (0 : ℝ[X]) 0 (by simp)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(p : ℝ[X]) (z : ℂ) (h : aeval z p = 0) : aeval (starRingEnd ℂ z) p = 0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Polinom nad ℝ, ovrednoten v ℂ; ne velja za poljubne kompleksne koeficiente.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p(z)=0 ⇒ p(conj(z))=0",
+          "pregledani_pogoji": "p ima realne koeficiente",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2803,13 +3226,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kvadrat vsote vsebuje mešani člen +2ab.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a+b)²=a²+2ab+b²",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2833,13 +3264,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : (a-b)^2=a^2-2*a*b+b^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kvadrat razlike vsebuje -2ab, zadnji člen pozitiven.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a−b)²=a²−2ab+b²",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2863,13 +3302,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : a^2-b^2=(a-b)*(a+b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razlika kvadratov, ne vsota kvadratov nad ℝ.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a²−b²=(a−b)(a+b)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2893,13 +3340,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : (a+b)^3=a^3+3*a^2*b+3*a*b^2+b^3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kub vsote s koeficientoma 3 in 3.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a+b)³=a³+3a²b+3ab²+b³",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2923,13 +3378,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : (a-b)^3=a^3-3*a^2*b+3*a*b^2-b^3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kub razlike ima izmenične predznake.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a−b)³=a³−3a²b+3ab²−b³",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2953,13 +3416,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : a^3+b^3=(a+b)*(a^2-a*b+b^2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota kubov, v drugem faktorju -ab.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a³+b³=(a+b)(a²−ab+b²)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -2983,13 +3454,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : a^3-b^3=(a-b)*(a^2+a*b+b^2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razlika kubov, v drugem faktorju +ab.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a³−b³=(a−b)(a²+ab+b²)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -3013,11 +3492,19 @@
       "obseg_osnutka": "Razlika potenc, n≥1.",
       "prica": "example := alg_008 3 2 2 (by decide)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(a b : ℝ) (n : ℕ) (_hn : 1 ≤ n) : a^n-b^n=(a-b)*∑ i ∈ range n, a^(n-1-i)*b^i",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "n≥1, vsota n členov; velja tudi pri a=b brez deljenja z a−b.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^n−b^n=(a−b)Σ(k=0..n−1) a^(n−1−k)b^k",
+          "pregledani_pogoji": "n≥1; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -3041,11 +3528,19 @@
       "obseg_osnutka": "Vsota potenc, n liho.",
       "prica": "example := alg_009 2 3 3 (by decide)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [],
         "pregledani_podpis": "(a b : ℝ) (n : ℕ) (hn : Odd n) : a^n+b^n=(a+b)*∑ i ∈ range n, (-1)^i*a^(n-1-i)*b^i",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Liho naravno n, izmenični členi; ni pravilo za sodo n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^n+b^n=(a+b)Σ(k=0..n−1)(−1)^k a^(n−1−k)b^k",
+          "pregledani_pogoji": "n pozitivno liho; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -3070,13 +3565,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c x y : ℝ) : a*b+a*c=a*(b+c) ∧ a*x+a*y+b*x+b*y=(a+b)*(x+y)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe identiteti izpostavljanja in grupiranja; brez deljenja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ab+ac=a(b+c); ax+ay+bx+by=(a+b)(x+y)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -3100,13 +3603,21 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(K : Type) [Field K] (a b : K) : a*b=0 ↔ a=0 ∨ b=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Ničelni produkt v polju, vključuje ℝ in ℂ; ne splošni kolobarji z delitelji niča.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ab=0 ↔ a=0 ∨ b=0",
+          "pregledani_pogoji": "ℝ ali ℂ",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -6359,14 +6870,31 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a : ℝ) (m n : ℕ) : a^m*a^n=a^(m+n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Naravni in celoštevilski eksponenti so zajeti, pri celoštevilskih a≠0; podvojen celoštevilski izrek, šolski 0^0 ločiti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^m a^n=a^(m+n)",
+          "pregledani_pogoji": "naravni eksponenti; za cele a≠0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.pow_001_zpow",
+              "formalni_tip": "(a : ℝ) (m n : ℤ) (ha : a ≠ 0) : a^m*a^n=a^(m+n)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_001_celo_eksponenti",
+              "formalni_tip": "(a : ℝ) (m n : ℤ) (ha : a≠0) : a^m*a^n=a^(m+n)"
+            }
+          ]
+        }
       }
     },
     {
@@ -6391,13 +6919,21 @@
       "obseg_osnutka": "Količnik potenc s celima eksponentoma.",
       "prica": "example := pow_002 2 1 3 (by norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℝ) (m n : ℤ) (ha : a ≠ 0) : a^m/a^n=a^(m-n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Celoštevilska eksponenta, a≠0; realni eksponenti niso v tem podpisu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^m/a^n=a^(m−n)",
+          "pregledani_pogoji": "a≠0; celoštevilska razlika eksponentov",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -6443,14 +6979,31 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a : ℝ) (m n : ℕ) : (a^m)^n=a^(m*n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Naravni, celi in realni eksponenti; realni z a>0. Celoštevilski Lean zapis pri a=0 je totaliziran, šolski guard za negativne/ničelne eksponente ostaja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a^m)^n=a^(mn)",
+          "pregledani_pogoji": "naravni eksponenti; za realne eksponente a>0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.pow_003_rpow",
+              "formalni_tip": "(a m n : ℝ) (ha : 0 < a) : (a^m)^n=a^(m*n)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_003_celo_potenca",
+              "formalni_tip": "(a : ℝ) (m n : ℤ) : (a^m)^n=a^(m*n)"
+            }
+          ]
+        }
       }
     },
     {
@@ -6472,14 +7025,22 @@
       "prica": null,
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (n : ℕ) : (a*b)^n=a^n*b^n ∧ (b ≠ 0 → (a/b)^n=a^n/b^n)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Naravni eksponenti; za količnik b≠0. Pri n=0 ohraniti šolsko konvencijo 0^0 za vse uporabljene osnove.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(ab)^n=a^n b^n; (a/b)^n=a^n/b^n",
+          "pregledani_pogoji": "n naraven; b≠0 za količnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -7365,7 +7926,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -7373,7 +7934,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℝ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((1:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^n=a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Glavni izrek in dodatek pokrijeta pozitivno osnovo, n>0 in nenegativni števec. Negativni racionalni števec in posebne ničelne/negativne osnove niso v dokazih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^(m/n)=(n-ti koren(a))^m",
+          "pregledani_pogoji": "a>0, n>0; nič in negativne osnove ločeno",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_racionalni_stevec",
+              "formalni_tip": "(a : ℝ) (m n : ℕ) (ha : 0<a) (_hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m"
+            }
+          ]
+        }
       }
     },
     {
@@ -7401,13 +7975,21 @@
       "obseg_osnutka": "Ločeni primeri lihih in sodih korenov, tudi nič in negativna desna stran.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) (a : ℝ) (hn : n≠0) :\n    (Odd n → ∃! x : ℝ, x^n=a) ∧\n    (Even n → 0<a → ∀ x : ℝ, x^n=a ↔ x=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∨ x= -Evklid.Lekcije.MAT_SS_2.Koreni.koren n a) ∧\n    (a=0 → ∀ x : ℝ, x^n=a ↔ x=0) ∧\n    (Even n → a<0 → ¬ ∃ x : ℝ, x^n=a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Lihi n enolična rešitev, sodi n po predznaku a; pri a>0 sodo n eksplicitno dokazati še različnost obeh korenov, če se uporablja štetje.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x^n=a: za liho n ena realna rešitev; za sodo n dve, ena ali nobena glede na a",
+          "pregledani_pogoji": "n≥1; a=0 ena; a>0 dve pri sodem n",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -7431,13 +8013,21 @@
       "obseg_osnutka": "Racionalizacija vsote korenov.",
       "prica": "example := pow_012 4 1 (by norm_num) (by norm_num) (by norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≠ b) : 1/(Real.sqrt a+Real.sqrt b)=(Real.sqrt a-Real.sqrt b)/(a-b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "a,b≥0 in a≠b zagotavljajo oba imenovalca neničelna; pri a=b prvotni izraz lahko obstaja, racionalizacija s to formulo pa ne.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "1/(√a+√b)=(√a−√b)/(a−b)",
+          "pregledani_pogoji": "a,b≥0 in a≠b",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
