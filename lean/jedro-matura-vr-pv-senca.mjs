@@ -5,6 +5,7 @@ import { napakeZapisa, izidTrditve } from '../public/preverjanje/trditev.js';
 import { jePotrjeno } from '../public/preverjanje/statusi.js';
 import { razcleniObicajniZapis } from './jedro-matura-vr-obicajni-zapis.mjs';
 import { zahtevaRelacije, zahtevaKoraka } from './jedro-matura-vr-pv-relacije.mjs';
+import { zahtevaAnalize, zahtevaTrig } from './jedro-matura-vr-pv-analiza.mjs';
 import { ustvariMatematicnoJedro } from './jedro-matura-vr-enotno-jedro.mjs';
 
 const unknown=(razlog,obstojeciStatus=null)=>({diagnostika:"brez_sodbe",razlog,obstojeciStatus,primerjava:"ni_primerljivo",dokazi:[]});
@@ -40,8 +41,11 @@ export function ustvariPVSenčniMost(registryJson,leanSource){
     if(JSON.stringify(visible)!==JSON.stringify(machine))return unknown("razlicen_prikaz_in_zapis",current);
     request={verzija:1,vrsta:"racun",vhod:visible};
    }else if(["enacba","neenacba","korak"].includes(t.vrsta)&&t.besedilo.includes(";")){
-    request=t.vrsta==="korak"?zahtevaKoraka(t):zahtevaRelacije(t);
+    request=t.vrsta==="korak"?zahtevaKoraka(t):zahtevaRelacije(t)??zahtevaTrig(t);
     if(!request)return unknown("neujemanje_ali_nepodprta_relacija",current);
+   }else if(["odvod","integral"].includes(t.vrsta)){
+    request=zahtevaAnalize(t);
+    if(!request)return unknown("neujemanje_ali_nepodprta_analiza",current);
    }else return unknown("nepodprta_vrsta_ali_pogoji",current);
    const result=jedro.preveri(JSON.stringify(request));
    if(result.diagnostika==="brez_sodbe")return unknown("jedro_brez_sodbe",current);
@@ -49,7 +53,8 @@ export function ustvariPVSenčniMost(registryJson,leanSource){
    // Numericno/delno/nepreverjeno ni enakovredno točni potrditvi/zavrnitvi.
    // PV korak sme biti tudi enosmerna posledica, zato ga ne primerjamo
    // z zahtevo po ekvivalenci.
-   const old=t.vrsta==="korak"?null:jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
+   // Stari integral preverja posamezno primitivo, ne kvantificirane druzine.
+   const old=t.vrsta==="korak"||request.vrsta==="analiza"&&request.vhod.vrsta==="druzina"?null:jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
    return {diagnostika:result.diagnostika,obstojeciStatus:current,primerjava:old===null?"ni_primerljivo":old===result.diagnostika?"ujemanje":"neskladje",dokazi:[]};
   }catch{return unknown("neveljaven_ali_nepodprt_vhod",current);}
  }
