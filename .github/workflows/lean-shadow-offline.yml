@@ -51,6 +51,7 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/lean-shadow-supervisor-test.py
       - run: python3 -m pip install sympy==1.14.0
+      - run: python3 scripts/lean-shadow-periodic-test.py
       - name: Compare actual symbolic CAS verdicts
         run: |
           test "$(git -C core-checkout rev-parse HEAD)" = 0e367c0559a7e093975c7d3f1fddeb8a8877e533
