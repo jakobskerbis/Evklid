@@ -2447,4 +2447,117 @@ example : ((1 : ℝ) ≠ (0 : ℝ)) := by
 end
 -- JEDRO_AST_PRICE_KONEC
 
+
+/-! ## Dopolnitve po vsebinskem predpregledu (osnutki do strogega CI) -/
+
+/-- NUM-007: Zaključni primer Evklidovega algoritma. -/
+theorem dopolnitev_num_007_osnova (a : ℕ) : Nat.gcd a 0=a := by
+  simp
+
+/-- NUM-007: Ohranitev NSD in strogo zmanjšanje drugega argumenta. -/
+theorem dopolnitev_num_007_padec (a b : ℕ) (hb : 0<b) : Nat.gcd a b=Nat.gcd b (a%b) ∧ a%b<b := by
+  exact ⟨num_007 a b hb, Nat.mod_lt a hb⟩
+
+/-- NUM-007: Razširitev na cela števila z normalizacijo absolutnih vrednosti. -/
+theorem dopolnitev_num_007_celi (a b : ℤ) (hb : 0<b.natAbs) : Int.gcd a b=Nat.gcd b.natAbs (a.natAbs%b.natAbs) := by
+  rw [Int.gcd_def]
+  exact num_007 a.natAbs b.natAbs hb
+
+/-- NUM-007: Zaključni primer za predznačeni vhod. -/
+theorem dopolnitev_num_007_celi_osnova (a : ℤ) : Int.gcd a 0=a.natAbs := by
+  simp
+
+/-- NUM-012: Mestna vrednost v poljubni osnovi; seznam od najmanj pomembne števke. -/
+theorem dopolnitev_num_012_splosni_zapis (b : ℕ) (L : List ℕ) : Nat.ofDigits b L=(L.mapIdx fun i a => a*b^i).sum := by
+  rw [Nat.ofDigits_eq_sum_mapIdx]
+
+/-- NUM-012: Vsako naravno število ima veljaven zapis v osnovi b≥2. -/
+theorem dopolnitev_num_012_obstoj (b n : ℕ) (hb : 1<b) : (∀ x∈Nat.digits b n, x<b) ∧ Nat.ofDigits b (Nat.digits b n)=n := by
+  exact ⟨fun x hx => Nat.digits_lt_base hb hx, Nat.ofDigits_digits b n⟩
+
+/-- NUM-012: Enoličnost kanoničnega zapisa brez vodilnih ničel (0 kot prazen seznam). -/
+theorem dopolnitev_num_012_enolicnost (b : ℕ) (hb : 1<b) (L M : List ℕ) (hL : ∀ x∈L, x<b) (hM : ∀ x∈M, x<b) (hL0 : ∀ h : L≠[], L.getLast h≠0) (hM0 : ∀ h : M≠[], M.getLast h≠0) : Nat.ofDigits b L=Nat.ofDigits b M ↔ L=M := by
+  constructor
+  · intro h
+    rw [← Nat.digits_ofDigits b hb L hL hL0, h, Nat.digits_ofDigits b hb M hM hM0]
+  · intro h
+    rw [h]
+
+/-- NUM-012: Veljaven seznam n števk predstavlja vrednost pod b^n. -/
+theorem dopolnitev_num_012_meja (b : ℕ) (hb : 1<b) (L : List ℕ) (hL : ∀ x∈L, x<b) : Nat.ofDigits b L<b^L.length := by
+  exact Nat.ofDigits_lt_base_pow_length hb hL
+
+/-- NUM-019: Delne vsote ponavljajočih blokov; B je potenca desetice pri decimalnem zapisu. -/
+theorem dopolnitev_num_019_delne_vsote (B d : ℝ) (hB : 1<B) (n : ℕ) : (∑ i ∈ Finset.range n, d*(1/B)^(i+1))=d/(B-1)*(1-(1/B)^n) := by
+  have hB0 : B≠0 := by linarith
+  have hB1 : B-1≠0 := by linarith
+  let q : ℝ := 1/B
+  have hq : q*B=1 := by
+    dsimp [q]
+    exact div_mul_cancel₀ 1 hB0
+  have hq' : q*(B-1)=1-q := by nlinarith
+  have he : (∑ i ∈ Finset.range n, d*q^(i+1))*(B-1)=d*(1-q^n) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, add_mul, ih]
+      have hterm : d*q^(n+1)*(B-1)=d*q^n*(1-q) := by
+        rw [pow_succ]
+        calc
+          _ = d*q^n*(q*(B-1)) := by ring
+          _ = _ := by rw [hq']
+      rw [hterm, pow_succ]
+      ring
+  change (∑ i ∈ Finset.range n, d*q^(i+1))=d/(B-1)*(1-q^n)
+  calc
+    _ = d*(1-q^n)/(B-1) := (eq_div_iff hB1).2 he
+    _ = _ := by ring
+
+/-- NUM-019: Limita delnih vsot ponavljajočih blokov v osnovi B. -/
+theorem dopolnitev_num_019_blok_limita (B d : ℝ) (hB : 1<B) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, d*(1/B)^(i+1)) atTop (𝓝 (d/(B-1))) := by
+  have hBp : 0<B := by linarith
+  have hq : |1/B|<1 := by
+    rw [abs_of_pos (one_div_pos.mpr hBp), div_lt_iff₀ hBp, one_mul]
+    exact hB
+  simp_rw [dopolnitev_num_019_delne_vsote B d hB]
+  exact dopolnitev_num_019_limita_ostanka (d/(B-1)) (1/B) hq
+
+/-- NUM-019: Natančna limita periodičnega decimalnega zapisa z blokom dolžine k, tudi vodilne ničle v bloku. -/
+theorem dopolnitev_num_019_decimalni_blok (d k : ℕ) (hk : 0<k) (_hd : d<10^k) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, (d:ℝ)*(1/(10:ℝ)^k)^(i+1)) atTop (𝓝 ((d:ℝ)/((10:ℝ)^k-1))) := by
+  exact dopolnitev_num_019_blok_limita ((10:ℝ)^k) d (one_lt_pow₀ (by norm_num) hk.ne')
+
+/-- NUM-034: Šolski inverz s kvadratom modula, ne le normSq. -/
+theorem dopolnitev_num_034_modul_inverz (z : ℂ) (hz : z≠0) : 1/z=conj z/(‖z‖^2 : ℝ) := by
+  rw [Complex.sq_norm]
+  exact dopolnitev_num_034_konjugiran_inverz z hz
+
+/-- NUM-035: Šolski količnik s kvadratom modula. -/
+theorem dopolnitev_num_035_modul_deljenje (z w : ℂ) (hw : w≠0) : z/w=z*conj w/(‖w‖^2 : ℝ) := by
+  rw [Complex.sq_norm]
+  exact dopolnitev_num_035_deljenje_konj z w hw
+
+/-- POW-010: Pozitivna osnova, poljuben celoštevilski števec racionalnega eksponenta, n>0. -/
+theorem dopolnitev_pow_010_celi_stevec (a : ℝ) (m : ℤ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^m := by
+  have he : (m:ℝ)/n=((1:ℝ)/n)*(m:ℝ) := by ring
+  rw [he, Real.rpow_mul ha.le, Real.rpow_intCast, (pow_010 a n ha hn).1]
+
+/-- POW-011: Pozitivni glavni koren in različnost obeh rešitev pri sodem n. -/
+theorem dopolnitev_pow_011_razlicna_korena (n : ℕ) (a : ℝ) (hn : n≠0) (ha : 0<a) : 0<Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a≠ -Evklid.Lekcije.MAT_SS_2.Koreni.koren n a := by
+  have hp := Evklid.Lekcije.MAT_SS_2.Koreni.koren_pot hn ha.le
+  have hnon := Evklid.Lekcije.MAT_SS_2.Koreni.koren_nenegativen (n := n) ha.le
+  have hpos : 0<Evklid.Lekcije.MAT_SS_2.Koreni.koren n a := lt_of_le_of_ne hnon (by
+    intro h
+    rw [← h, zero_pow hn] at hp
+    linarith)
+  exact ⟨hpos, by linarith⟩
+
+example := dopolnitev_num_007_padec 48 18 (by norm_num)
+example := dopolnitev_num_007_celi (-48) 18 (by norm_num)
+example := dopolnitev_num_012_obstoj 16 255 (by norm_num)
+example := dopolnitev_num_012_meja 3 [2,0,1] (by norm_num) (by simp)
+example := dopolnitev_num_019_decimalni_blok 9 1 (by norm_num) (by norm_num)
+example := dopolnitev_num_019_decimalni_blok 5 2 (by norm_num) (by norm_num)
+example := dopolnitev_pow_010_celi_stevec 4 (-1) 2 (by norm_num) (by norm_num)
+example := dopolnitev_pow_011_razlicna_korena 2 9 (by norm_num) (by norm_num)
+
 end Evklid.Jedro.MaturaVR

@@ -51,6 +51,13 @@
         },
         "obseg": "LOG, SET, NUM, ALG, POW; preostale družine v teh področjih",
         "neodvisni_pregled": "ni_izveden"
+      },
+      "dopolnitve_sklop_1": {
+        "stevilo": 15,
+        "druzine": 7,
+        "novi_zaprti_primeri": 8,
+        "status": "osnutek_nepreveden",
+        "izhodisce": "6a965632730b974e29e08ac0d4af284a32beed17"
       }
     }
   },
@@ -998,13 +1005,64 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Rekurzivni korak za ℕ in b>0; zaključni primer, dokaz algoritma in celoštevilska razširitev niso v podpisu.",
+          "opomba": "Rekurzivni korak za ℕ in b>0; zaključni primer, dokaz algoritma in celoštevilska razširitev niso v podpisu. Dodani osnutki zaključnega primera, zmanjšanja ostanka in normalizacije predznačenih celih števil. Čaka CI; popolna implementacija rekurzivnega algoritma in dokaz njene pravilnosti nista del tega sklopa.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "gcd(a,b)=gcd(b,a mod b)",
           "pregledani_pogoji": "b>0; [VR]",
-          "pregledani_dodatni_podpisi": []
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_osnova",
+              "formalni_tip": "(a : ℕ) : Nat.gcd a 0=a"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_padec",
+              "formalni_tip": "(a b : ℕ) (hb : 0<b) : Nat.gcd a b=Nat.gcd b (a%b) ∧ a%b<b"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_celi",
+              "formalni_tip": "(a b : ℤ) (hb : 0<b.natAbs) : Int.gcd a b=Nat.gcd b.natAbs (a.natAbs%b.natAbs)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_celi_osnova",
+              "formalni_tip": "(a : ℤ) : Int.gcd a 0=a.natAbs"
+            }
+          ]
         }
-      }
+      },
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_osnova",
+          "formalni_tip": "(a : ℕ) : Nat.gcd a 0=a",
+          "obseg_osnutka": "Zaključni primer Evklidovega algoritma.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_padec",
+          "formalni_tip": "(a b : ℕ) (hb : 0<b) : Nat.gcd a b=Nat.gcd b (a%b) ∧ a%b<b",
+          "obseg_osnutka": "Ohranitev NSD in strogo zmanjšanje drugega argumenta.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_celi",
+          "formalni_tip": "(a b : ℤ) (hb : 0<b.natAbs) : Int.gcd a b=Nat.gcd b.natAbs (a.natAbs%b.natAbs)",
+          "obseg_osnutka": "Razširitev na cela števila z normalizacijo absolutnih vrednosti.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_007_celi_osnova",
+          "formalni_tip": "(a : ℤ) : Int.gcd a 0=a.natAbs",
+          "obseg_osnutka": "Zaključni primer za predznačeni vhod.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "NUM-008",
@@ -1196,6 +1254,38 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_splosni_zapis",
+          "formalni_tip": "(b : ℕ) (L : List ℕ) : Nat.ofDigits b L=(L.mapIdx fun i a => a*b^i).sum",
+          "obseg_osnutka": "Mestna vrednost v poljubni osnovi; seznam od najmanj pomembne števke.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_obstoj",
+          "formalni_tip": "(b n : ℕ) (hb : 1<b) : (∀ x∈Nat.digits b n, x<b) ∧ Nat.ofDigits b (Nat.digits b n)=n",
+          "obseg_osnutka": "Vsako naravno število ima veljaven zapis v osnovi b≥2.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_enolicnost",
+          "formalni_tip": "(b : ℕ) (hb : 1<b) (L M : List ℕ) (hL : ∀ x∈L, x<b) (hM : ∀ x∈M, x<b) (hL0 : ∀ h : L≠[], L.getLast h≠0) (hM0 : ∀ h : M≠[], M.getLast h≠0) : Nat.ofDigits b L=Nat.ofDigits b M ↔ L=M",
+          "obseg_osnutka": "Enoličnost kanoničnega zapisa brez vodilnih ničel (0 kot prazen seznam).",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_meja",
+          "formalni_tip": "(b : ℕ) (hb : 1<b) (L : List ℕ) (hL : ∀ x∈L, x<b) : Nat.ofDigits b L<b^L.length",
+          "obseg_osnutka": "Veljaven seznam n števk predstavlja vrednost pod b^n.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -1209,7 +1299,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Dvojiški zapis in rekurzija splošne vsote; splošni mestni zapis z veljavnimi števkami in enoličnostjo ni dokazan.",
+          "opomba": "Dvojiški zapis in rekurzija splošne vsote; splošni mestni zapis z veljavnimi števkami in enoličnostjo ni dokazan. Dodani osnutki splošne osnove, mestne vrednosti, obstoja, enoličnosti kanoničnega zapisa in meje vrednosti. Čakajo CI; nič je kanonično prazen seznam, uporabniški prikaz 0 posebej.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "n=Σdᵢb^i; 0≤dᵢ<b",
           "pregledani_pogoji": "b celo ≥2; dvojiska osnova [VR]",
@@ -1217,6 +1307,22 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_mestna_osnova",
               "formalni_tip": "(b n : ℕ) (d : ℕ → ℕ) : (∑ i ∈ Finset.range (n+1), d i*b^i)=(∑ i ∈ Finset.range n, d i*b^i)+d n*b^n"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_splosni_zapis",
+              "formalni_tip": "(b : ℕ) (L : List ℕ) : Nat.ofDigits b L=(L.mapIdx fun i a => a*b^i).sum"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_obstoj",
+              "formalni_tip": "(b n : ℕ) (hb : 1<b) : (∀ x∈Nat.digits b n, x<b) ∧ Nat.ofDigits b (Nat.digits b n)=n"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_enolicnost",
+              "formalni_tip": "(b : ℕ) (hb : 1<b) (L M : List ℕ) (hL : ∀ x∈L, x<b) (hM : ∀ x∈M, x<b) (hL0 : ∀ h : L≠[], L.getLast h≠0) (hM0 : ∀ h : M≠[], M.getLast h≠0) : Nat.ofDigits b L=Nat.ofDigits b M ↔ L=M"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_012_meja",
+              "formalni_tip": "(b : ℕ) (hb : 1<b) (L : List ℕ) (hL : ∀ x∈L, x<b) : Nat.ofDigits b L<b^L.length"
             }
           ]
         }
@@ -2502,6 +2608,30 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_delne_vsote",
+          "formalni_tip": "(B d : ℝ) (hB : 1<B) (n : ℕ) : (∑ i ∈ Finset.range n, d*(1/B)^(i+1))=d/(B-1)*(1-(1/B)^n)",
+          "obseg_osnutka": "Delne vsote ponavljajočih blokov; B je potenca desetice pri decimalnem zapisu.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_blok_limita",
+          "formalni_tip": "(B d : ℝ) (hB : 1<B) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, d*(1/B)^(i+1)) atTop (𝓝 (d/(B-1)))",
+          "obseg_osnutka": "Limita delnih vsot ponavljajočih blokov v osnovi B.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_decimalni_blok",
+          "formalni_tip": "(d k : ℕ) (hk : 0<k) (_hd : d<10^k) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, (d:ℝ)*(1/(10:ℝ)^k)^(i+1)) atTop (𝓝 ((d:ℝ)/((10:ℝ)^k-1)))",
+          "obseg_osnutka": "Natančna limita periodičnega decimalnega zapisa z blokom dolžine k, tudi vodilne ničle v bloku.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -2515,7 +2645,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Ekvivalentna algebrska enačba za ponavljajoči blok; dodatek dokazuje limito geometrijske oblike, ne eksplicitne povezave z decimalnim zapisom; tudi 0,999…=1.",
+          "opomba": "Ekvivalentna algebrska enačba za ponavljajoči blok; dodatek dokazuje limito geometrijske oblike, ne eksplicitne povezave z decimalnim zapisom; tudi 0,999…=1. Dodani osnutki delnih vsot ponavljajočih blokov in njihove limite, vključno s posebno osnovo 10^k. Čakajo CI; sintaktični parser decimalnega zapisa ni dokazan.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "0.overline(d)=d/(10^k−1)",
           "pregledani_pogoji": "d je blok k števk, vključuje začetne ničle",
@@ -2523,6 +2653,18 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_limita_ostanka",
               "formalni_tip": "(x q : ℝ) (hq : |q|<1) : Tendsto (fun n : ℕ => x*(1-q^n)) atTop (𝓝 x)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_delne_vsote",
+              "formalni_tip": "(B d : ℝ) (hB : 1<B) (n : ℕ) : (∑ i ∈ Finset.range n, d*(1/B)^(i+1))=d/(B-1)*(1-(1/B)^n)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_blok_limita",
+              "formalni_tip": "(B d : ℝ) (hB : 1<B) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, d*(1/B)^(i+1)) atTop (𝓝 (d/(B-1)))"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_019_decimalni_blok",
+              "formalni_tip": "(d k : ℕ) (hk : 0<k) (_hd : d<10^k) : Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, (d:ℝ)*(1/(10:ℝ)^k)^(i+1)) atTop (𝓝 ((d:ℝ)/((10:ℝ)^k-1)))"
             }
           ]
         }
@@ -3088,6 +3230,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_034_modul_inverz",
+          "formalni_tip": "(z : ℂ) (hz : z≠0) : 1/z=conj z/(‖z‖^2 : ℝ)",
+          "obseg_osnutka": "Šolski inverz s kvadratom modula, ne le normSq.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -3101,7 +3251,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza_z_opombo",
-          "opomba": "Koordinatni in splošni inverz prek normSq; neničelni z. Šolski zapis |z|² potrebuje ekspliciten most normSq=‖z‖².",
+          "opomba": "Koordinatni in splošni inverz prek normSq; neničelni z. Šolski zapis |z|² potrebuje ekspliciten most normSq=‖z‖². Dodana eksplicitna šolska oblika s kvadratom modula; čaka CI.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "1/z=conj(z)/abs(z)²",
           "pregledani_pogoji": "z≠0",
@@ -3109,6 +3259,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_034_konjugiran_inverz",
               "formalni_tip": "(z : ℂ) (hz : z≠0) : 1/z=conj z/(Complex.normSq z : ℂ)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_034_modul_inverz",
+              "formalni_tip": "(z : ℂ) (hz : z≠0) : 1/z=conj z/(‖z‖^2 : ℝ)"
             }
           ]
         }
@@ -3142,6 +3296,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_035_modul_deljenje",
+          "formalni_tip": "(z w : ℂ) (hw : w≠0) : z/w=z*conj w/(‖w‖^2 : ℝ)",
+          "obseg_osnutka": "Šolski količnik s kvadratom modula.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -3155,7 +3317,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza_z_opombo",
-          "opomba": "Koordinatni in splošni količnik prek normSq; w≠0. Most med normSq in kvadratom modula naj bo ekspliciten.",
+          "opomba": "Koordinatni in splošni količnik prek normSq; w≠0. Most med normSq in kvadratom modula naj bo ekspliciten. Dodana eksplicitna šolska oblika s kvadratom modula; čaka CI.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "z/w=z·conj(w)/abs(w)²",
           "pregledani_pogoji": "w≠0",
@@ -3163,6 +3325,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_035_deljenje_konj",
               "formalni_tip": "(z w : ℂ) (hw : w≠0) : z/w=z*conj w/(Complex.normSq w : ℂ)"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_num_035_modul_deljenje",
+              "formalni_tip": "(z w : ℂ) (hw : w≠0) : z/w=z*conj w/(‖w‖^2 : ℝ)"
             }
           ]
         }
@@ -7923,6 +8089,14 @@
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
           "odobreno_za_runtime": false
+        },
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_celi_stevec",
+          "formalni_tip": "(a : ℝ) (m : ℤ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^m",
+          "obseg_osnutka": "Pozitivna osnova, poljuben celoštevilski števec racionalnega eksponenta, n>0.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
         }
       ],
       "predpregled": {
@@ -7937,7 +8111,7 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "delno",
-          "opomba": "Glavni izrek in dodatek pokrijeta pozitivno osnovo, n>0 in nenegativni števec. Negativni racionalni števec in posebne ničelne/negativne osnove niso v dokazih.",
+          "opomba": "Glavni izrek in dodatek pokrijeta pozitivno osnovo, n>0 in nenegativni števec. Negativni racionalni števec in posebne ničelne/negativne osnove niso v dokazih. Dodan osnutek racionalnega eksponenta s poljubnim celim števcem in pozitivno osnovo; čaka CI. Ničelna in negativna osnova ostajata ločena primera šolske semantike.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "a^(m/n)=(n-ti koren(a))^m",
           "pregledani_pogoji": "a>0, n>0; nič in negativne osnove ločeno",
@@ -7945,6 +8119,10 @@
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_racionalni_stevec",
               "formalni_tip": "(a : ℝ) (m n : ℕ) (ha : 0<a) (_hn : n≠0) : a^((m:ℝ)/n)=(a^((1:ℝ)/n))^m"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_010_celi_stevec",
+              "formalni_tip": "(a : ℝ) (m : ℤ) (n : ℕ) (ha : 0<a) (hn : n≠0) : a^((m:ℝ)/n)=Evklid.Lekcije.MAT_SS_2.Koreni.koren n a^m"
             }
           ]
         }
@@ -7984,13 +8162,28 @@
         "neodvisni_pregled": "ni_izveden",
         "vsebinski_zapis": {
           "ocena": "ustreza_z_opombo",
-          "opomba": "Lihi n enolična rešitev, sodi n po predznaku a; pri a>0 sodo n eksplicitno dokazati še različnost obeh korenov, če se uporablja štetje.",
+          "opomba": "Lihi n enolična rešitev, sodi n po predznaku a; pri a>0 sodo n eksplicitno dokazati še različnost obeh korenov, če se uporablja štetje. Dodan osnutek pozitivnosti glavnega korena in različnosti ± korena, čaka CI.",
           "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
           "pregledana_trditev": "x^n=a: za liho n ena realna rešitev; za sodo n dve, ena ali nobena glede na a",
           "pregledani_pogoji": "n≥1; a=0 ena; a>0 dve pri sodem n",
-          "pregledani_dodatni_podpisi": []
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_011_razlicna_korena",
+              "formalni_tip": "(n : ℕ) (a : ℝ) (hn : n≠0) (ha : 0<a) : 0<Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a≠ -Evklid.Lekcije.MAT_SS_2.Koreni.koren n a"
+            }
+          ]
         }
-      }
+      },
+      "dopolnitve_osnutka": [
+        {
+          "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pow_011_razlicna_korena",
+          "formalni_tip": "(n : ℕ) (a : ℝ) (hn : n≠0) (ha : 0<a) : 0<Evklid.Lekcije.MAT_SS_2.Koreni.koren n a ∧ Evklid.Lekcije.MAT_SS_2.Koreni.koren n a≠ -Evklid.Lekcije.MAT_SS_2.Koreni.koren n a",
+          "obseg_osnutka": "Pozitivni glavni koren in različnost obeh rešitev pri sodem n.",
+          "status": "osnutek_nepreveden",
+          "vsebinsko_ujemanje": "ni_potrjeno",
+          "odobreno_za_runtime": false
+        }
+      ]
     },
     {
       "id": "POW-012",
