@@ -66,7 +66,7 @@ const measured=rows.map(({claim,truth,topic},i)=>{
     syntheticExceptions.push({id:claim.id,topic,mode,verdict:rawTruth,expected:truth,reason:typeof reply.why==="string"?reply.why.slice(0,200):""});
   }
   const {izid,dokaz,dokazi,...rest}=claim;
-  return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic,casMode:mode,casVerdict:rawTruth}:{})};
+  return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic,casMode:mode,casVerdict:rawTruth,casReason:typeof reply.why==="string"?reply.why.slice(0,200):"",casOp:requests[i].op,casInputNormalized:normalized&&requests[i].op==="ineq"&&requests[i].args[2]!==rows[i].cas.args[2]}:{})};
 });
 console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,normalized,byTopic,byMode,...(advanced?{syntheticExceptions}:{})}}));
 writeFileSync(output,JSON.stringify(measured),{flag:"wx"});

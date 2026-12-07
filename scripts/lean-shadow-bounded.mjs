@@ -1,6 +1,7 @@
 // Offline launcher for a trusted, clean, explicitly pinned core checkout.
 // Node heap limit is NOT an OS-level RSS limit.
 import { validateMetrics } from "./lean-shadow-metrics.mjs";
+import {validateCases} from "./lean-shadow-case-report.mjs";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,10 +38,11 @@ if(advancedDiagnostics!==undefined){
     if(sums.total!==84||sums.shadowCorrect!==metrics.correct||sums.shadowIncorrect!==metrics.incorrect||sums.shadowAbstained!==metrics.abstained)throw Error("diagnostic totals disagree");
     return sums;
   }
-  if(metrics.total!==84||!advancedDiagnostics||Object.keys(advancedDiagnostics).length!==3)throw Error("invalid advanced diagnostics");
+  if(metrics.total!==84||!advancedDiagnostics||Object.keys(advancedDiagnostics).length!==4)throw Error("invalid advanced diagnostics");
   const a=validateBuckets(advancedDiagnostics.byTopic,["enacbe","neenacbe","odvodi","primitive","domena","trigonometrija"]);
   const b=validateBuckets(advancedDiagnostics.byCasMode,["symbolic","numeric","sampled","unknown","other"]);
   if(fields.some(k=>a[k]!==b[k]))throw Error("inconsistent diagnostic totals");
+  validateCases(advancedDiagnostics.cases,advancedDiagnostics.byTopic,advancedDiagnostics.byCasMode,metrics);
   const ids=advancedDiagnostics.abstainedCaseIds;
   if(!Array.isArray(ids)||ids.length!==metrics.abstained||new Set(ids).size!==ids.length||ids.some(x=>typeof x!=="string"||!/^advanced-(?:[1-9]|[1-7][0-9]|8[0-4])$/.test(x)))throw Error("invalid synthetic case ids");
 }

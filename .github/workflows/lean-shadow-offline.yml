@@ -25,7 +25,7 @@ jobs:
           ref: c603f6ec9f64ca36e5daec253792cb61c0d9bb67
           path: core-checkout
           persist-credentials: false
-      - run: node --test scripts/lean-shadow-metrics.test.mjs scripts/lean-shadow-interval.test.mjs scripts/lean-shadow-input.test.mjs scripts/lean-shadow-display.test.mjs scripts/lean-shadow-holdout.test.mjs
+      - run: node --test scripts/lean-shadow-metrics.test.mjs scripts/lean-shadow-interval.test.mjs scripts/lean-shadow-input.test.mjs scripts/lean-shadow-display.test.mjs scripts/lean-shadow-holdout.test.mjs scripts/lean-shadow-case-report.test.mjs
       - run: node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 scripts/fixtures/lean-shadow-smoke.json
 
       - run: node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 scripts/fixtures/lean-shadow-comparison.json

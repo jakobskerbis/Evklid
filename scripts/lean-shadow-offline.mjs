@@ -5,6 +5,7 @@ import { readBounded } from "./lean-shadow-input.mjs";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { summarizeShadow } from "./lean-shadow-metrics.mjs";
+import {makeCase} from "./lean-shadow-case-report.mjs";
 const [rootArg, fixture] = process.argv.slice(2);
 if (!rootArg || !fixture || process.argv.length !== 4) throw Error("explicit checkout and fixture required");
 const root = resolve(rootArg);
@@ -19,7 +20,7 @@ const reasons = new Map();
 const topics=["enacbe","neenacbe","odvodi","primitive","domena","trigonometrija"];
 const modes=["symbolic","numeric","sampled","unknown","other"];
 const advanced=rows.length===84&&rows.every((r,i)=>r?.claim?.id==="advanced-"+(i+1)&&topics.includes(r.topic)&&modes.includes(r.casMode)&&[null,"drzi","ne_drzi"].includes(r.casVerdict));
-const advancedDiagnostics={byTopic:Object.create(null),byCasMode:Object.create(null),abstainedCaseIds:[]};
+const advancedDiagnostics={byTopic:Object.create(null),byCasMode:Object.create(null),abstainedCaseIds:[],cases:[]};
 function count(buckets,key,row,result){
   const b=buckets[key]??={total:0,shadowCorrect:0,shadowIncorrect:0,shadowAbstained:0,casCorrect:0,casIncorrect:0,casUndecided:0};
   b.total++;
@@ -34,6 +35,7 @@ const metrics = summarizeShadow(rows.map(row => {
   if (!row || typeof row.claim !== "object" || row.claim === null) return null;
   const result = bridge.preveri(row.claim);
   if(advanced){
+    advancedDiagnostics.cases.push(makeCase(row,result));
     count(advancedDiagnostics.byTopic,row.topic,row,result);
     count(advancedDiagnostics.byCasMode,row.casMode,row,result);
     if(result.diagnostika==="brez_sodbe")advancedDiagnostics.abstainedCaseIds.push(row.claim.id);
