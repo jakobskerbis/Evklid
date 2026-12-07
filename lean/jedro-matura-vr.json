@@ -78,6 +78,24 @@
         },
         "obseg": "GEO, SOL, VEC, XY, CON, COM, PRO, STA; prej nepregledane družine",
         "neodvisni_pregled": "ni_izveden"
+      },
+      "vsebinski_prednostni_zapisi": {
+        "druzine": 30,
+        "ocena": {
+          "ustreza": 23,
+          "ustreza_z_opombo": 6,
+          "delno": 1
+        }
+      },
+      "vsebinski_skupaj": {
+        "druzine": 295,
+        "ocena": {
+          "ustreza": 149,
+          "ustreza_z_opombo": 96,
+          "delno": 50
+        },
+        "neodvisni_pregled": "ni_izveden",
+        "obseg": "avtorska primerjava podpisov in kataloških formulacij; ne popolna recenzija ali presoja dokazov"
       }
     }
   },
@@ -1375,7 +1393,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b+c/d=(a*d+b*c)/(b*d)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota ulomkov ima oba izvirna neničelna imenovalca; produkt imenovalcev je zato neničeln.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a/b+c/d=(ad+bc)/(bd)",
+          "pregledani_pogoji": "b,d≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -1594,7 +1620,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b-c/d=(a*d-b*c)/(b*d)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Razlika ulomkov s pravilnim predznakom in obema izvirnima domenama.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a/b−c/d=(ad−bc)/(bd)",
+          "pregledani_pogoji": "b,d≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -1815,7 +1849,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : (a/b)*(c/d)=a*c/(b*d)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Množenje ulomkov, ničelna števca sta dovoljena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a/b)(c/d)=ac/(bd)",
+          "pregledani_pogoji": "b,d≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -2018,7 +2060,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) : (a/b)/(c/d)=a*d/(b*c)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Deljenje ulomkov pravilno zahteva b,d,c≠0; ničelni prvi števec je dovoljen.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a/b)/(c/d)=ad/(bc)",
+          "pregledani_pogoji": "b,c,d≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -2242,7 +2292,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) : a*c/(b*c)=a/b",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Krajšanje neničelnega faktorja ne odpravi prvotne domenske omejitve; ohrani b≠0 in c≠0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ac/bc=a/b",
+          "pregledani_pogoji": "b,c≠0; imenovalec bc",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -2423,7 +2481,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) (hb : b ≠ 0) (hd : d ≠ 0) : a/b=c/d ↔ a*d=b*c",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Križno množenje je ekvivalenca le ob obeh neničelnih imenovalcih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a/b=c/d ↔ ad=bc",
+          "pregledani_pogoji": "b,d≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -3831,7 +3897,15 @@
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c : ℝ) : (a=b ↔ a+c=b+c) ∧ (c ≠ 0 → (a=b ↔ a*c=b*c))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Prištevanje ohrani ekvivalenco; množenje jo ohrani samo pri neničelnem faktorju.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a=b ↔ a+c=b+c; a=b ↔ ac=bc",
+          "pregledani_pogoji": "za drugo c≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -4045,7 +4119,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b x : ℝ) : (a ≠ 0 → (a*x+b=0 ↔ x= -b/a)) ∧ (a=0 → (a*x+b=0 ↔ b=0))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Neničelni a da enolično rešitev; pri a=0 je pogoj neodvisen od x in da vse ali nobene.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ax+b=0 ↔ x=−b/a",
+          "pregledani_pogoji": "a≠0; a=0: vse ali nobena glede na b; parametri [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -4313,7 +4395,15 @@
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c : ℝ) : (a<b ↔ a+c<b+c) ∧ (a≤b ↔ a+c≤b+c) ∧ (0<c → ((a<b ↔ a*c<b*c) ∧ (a≤b ↔ a*c≤b*c))) ∧ (c<0 → ((a<b ↔ b*c<a*c) ∧ (a≤b ↔ b*c≤a*c)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Stroga in šibka neenačba, prištevanje ter pozitiven in negativen faktor z obratom smeri.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a<b ↔ a+c<b+c; a<b ↔ ac<bc",
+          "pregledani_pogoji": "c>0 za množenje; pri c<0 obrniti znak",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -4831,7 +4921,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b x : ℝ) :\n    (0<a → ((0<a*x+b ↔ -b/a<x) ∧ (0≤a*x+b ↔ -b/a≤x) ∧ (a*x+b<0 ↔ x< -b/a) ∧ (a*x+b≤0 ↔ x≤ -b/a))) ∧\n    (a<0 → ((0<a*x+b ↔ x< -b/a) ∧ (0≤a*x+b ↔ x≤ -b/a) ∧ (a*x+b<0 ↔ -b/a<x) ∧ (a*x+b≤0 ↔ -b/a≤x))) ∧\n    (a=0 → ((0<a*x+b ↔ 0<b) ∧ (0≤a*x+b ↔ 0≤b) ∧ (a*x+b<0 ↔ b<0) ∧ (a*x+b≤0 ↔ b≤0)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vse štiri relacije v vseh treh predznačnih vejah a, vključno z a=0 in ničelnim b.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ax+b>0 ↔ x>−b/a (a>0) oziroma x<−b/a (a<0)",
+          "pregledani_pogoji": "a=0 posebej; tudi ≥,<,≤; parametri [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -5987,7 +6085,15 @@
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b : ℝ) : (a=b → a^2=b^2) ∧ (a^2=b^2 ↔ a=b ∨ a= -b)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kvadriranje je enosmerna posledica; popoln obrat je disjunkcija dveh vej. Ne sme dobiti statusa ekvivalence brez dodatnega pogoja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a=b ⇒ a²=b²; a²=b² ↔ a=b ∨ a=−b",
+          "pregledani_pogoji": "realno; povratna smer a=b le z istim predznakom",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -6206,7 +6312,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(p q r s : ℝ) (hq : q ≠ 0) (hs : s ≠ 0) : p/q=r/s ↔ p*s=r*q",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe smeri racionalne enačbe s konkretnimi neničelnimi imenovalci; pri funkcijah je treba pogoje preveriti na vsaki kandidatski rešitvi.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p(x)/q(x)=r(x)/s(x) ↔ p(x)s(x)=r(x)q(x)",
+          "pregledani_pogoji": "q(x),s(x)≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -6415,7 +6529,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(p q : ℝ) (hq : q ≠ 0) :\n    (0<p/q ↔ (0<p ∧ 0<q) ∨ (p<0 ∧ q<0)) ∧\n    (p/q<0 ↔ (p<0 ∧ 0<q) ∨ (0<p ∧ q<0)) ∧\n    (0≤p/q ↔ (0≤p ∧ 0<q) ∨ (p≤0 ∧ q<0)) ∧\n    (p/q≤0 ↔ (p≤0 ∧ 0<q) ∨ (0≤p ∧ q<0))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vse štiri primerjave racionalnega izraza z ničlo in eksplicitno q≠0; enakost p=0 je vključena v šibkih relacijah.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "p/q>0 ↔ (p>0∧q>0)∨(p<0∧q<0)",
+          "pregledani_pogoji": "q≠0; analogno drugi znaki; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -7258,7 +7380,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℝ) (n : ℕ) (ha : a ≠ 0) : a^(0 : ℤ)=1 ∧ a^(-(n : ℤ))=1/a^n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Ničelna in negativna cela potenca imata varovalo a≠0; eksponent n je naraven. Pri n=0 in pozitivni naravni potenci loči šolsko semantiko.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a^0=1; a^(−n)=1/a^n",
+          "pregledani_pogoji": "a≠0 v šolski semantiki",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -7470,7 +7600,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a : ℝ) (ha : 0 ≤ a) : (Real.sqrt a)^2=a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kvadrat realnega korena ob a≥0, vključno z ničlo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(√a)²=a",
+          "pregledani_pogoji": "a≥0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -7619,7 +7757,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x : ℝ) : Real.sqrt (x^2)=|x|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Koren kvadrata je absolutna vrednost za vsak realen x, ne nujno x.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "√(a²)=abs(a)",
+          "pregledani_pogoji": "a realen",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -7739,7 +7885,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt (a*b)=Real.sqrt a*Real.sqrt b",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Produkt realnih kvadratnih korenov pri nenegativnih faktorjih.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "√(ab)=√a√b",
+          "pregledani_pogoji": "a,b≥0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -7923,7 +8077,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) : Real.sqrt (a/b)=Real.sqrt a/Real.sqrt b",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Količnik korenov zahteva pozitiven imenovalec in nenegativen števec.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "√(a/b)=√a/√b",
+          "pregledani_pogoji": "a≥0, b>0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -8269,7 +8431,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(u v : ℝ) : (0 ≤ u ∧ Real.sqrt u = v) ↔ (u=v^2 ∧ 0 ≤ v)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Popolna ekvivalenca s šolskim pogojem u≥0 in v≥0; pri negativnem v ne potrdi korenske enačbe.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "√u=v ↔ u=v² ∧ v≥0",
+          "pregledani_pogoji": "u,v realna; šolski pogoj u≥0 sledi; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -11211,7 +11381,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c x : ℝ) (ha : a ≠ 0) :\n    (0 ≤ b^2-4*a*c → (a*x^2+b*x+c=0 ↔\n      x=(-b+Real.sqrt (b^2-4*a*c))/(2*a) ∨ x=(-b-Real.sqrt (b^2-4*a*c))/(2*a))) ∧\n    (b^2-4*a*c=0 → (a*x^2+b*x+c=0 ↔ x= -b/(2*a))) ∧\n    (b^2-4*a*c<0 → a*x^2+b*x+c ≠ 0) ∧\n    (b^2-4*a*c<0 → ∀ z : ℂ, ((a:ℂ)*z^2+b*z+c=0 ↔\n      z=(-b+Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a) ∨\n      z=(-b-Complex.I*Real.sqrt (-(b^2-4*a*c)))/(2*a)))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vse realne veje in kompleksna veja pri negativni realni diskriminanti so v podpisu. AST trenutno zajema le realne veje; kompleksni adapter ter deduplikacija dvojne ničle še manjkata.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x=(−b±√D)/(2a)",
+          "pregledani_pogoji": "a≠0, D≥0 v ℝ; D<0 brez realnih rešitev; kompleksno ločeno",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -12221,7 +12399,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a x = y ↔ a^y=x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Definicija logaritma kot ekvivalenca s pozitivno osnovo različno od 1 in pozitivnim argumentom.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a x=y ↔ a^y=x",
+          "pregledani_pogoji": "a>0,a≠1,x>0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -12433,7 +12619,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x*y)=Real.logb a x+Real.logb a y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Produkt logaritmov pri pozitivnih argumentih in veljavni osnovi; ne posplošuj na vsoto.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a(xy)=log_a x+log_a y",
+          "pregledani_pogoji": "a>0,a≠1,x,y>0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -12672,7 +12866,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x y : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) (hy : 0 < y) : Real.logb a (x/y)=Real.logb a x-Real.logb a y",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Količnik pri pozitivnih argumentih in veljavni osnovi, zato imenovalec ni nič.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a(x/y)=log_a x−log_a y",
+          "pregledani_pogoji": "a>0,a≠1,x,y>0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -12914,7 +13116,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x n : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : Real.logb a (x^n)=n*Real.logb a x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Logaritem realne potence za pozitiven argument in veljavno osnovo, eksponent je realen.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "log_a(x^r)=r log_a x",
+          "pregledani_pogoji": "a>0,a≠1,x>0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -13530,7 +13740,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(p q g : ℝ → ℝ) (x : ℝ) (hp : q x≠0) (hg : g x≠0) : (p x*g x)/(q x*g x)=p x/q x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokaz krajšanja v točki ob obeh neničelnih faktorjih; manjka formalna enakost omejenih funkcij in eksplicitni zapis celotne prvotne domene po krajšanju.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D={x:q(x)≠0}",
+          "pregledani_pogoji": "izvirni imenovalec; krajšanje ne doda izključenih točk",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -14498,7 +14716,15 @@
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a x : ℝ) : (-1≤a → a≤1 → (Real.sin x=a ↔ ∃ k : ℤ, x=Real.arcsin a+k*(2*Real.pi) ∨ x=Real.pi-Real.arcsin a+k*(2*Real.pi))) ∧ (1 < |a| → Real.sin x≠a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Popolna periodična množica realnih rešitev in odsotnost rešitev zunaj [-1,1]. Omejitev na interval, deduplikacija in stopinje so naloge adapterja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "sin x=c ↔ x=arcsin c+2kπ ali x=π−arcsin c+2kπ",
+          "pregledani_pogoji": "abs(c)≤1, k∈ℤ; sicer brez rešitev",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -14823,7 +15049,15 @@
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a x : ℝ) : (-1≤a → a≤1 → (Real.cos x=a ↔ ∃ k : ℤ, x=Real.arccos a+k*(2*Real.pi) ∨ x= -Real.arccos a+k*(2*Real.pi))) ∧ (1 < |a| → Real.cos x≠a)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obe periodični veji in odsotnost rešitev zunaj [-1,1]; pri ±1 odstrani podvojene predstavitve, interval in stopinje zahtevajo ločeno obravnavo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "cos x=c ↔ x=±arccos c+2kπ",
+          "pregledani_pogoji": "abs(c)≤1, k∈ℤ",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -15146,7 +15380,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a x : ℝ) : (Real.tan x=a ∧ Real.cos x≠0) ↔ ∃ k : ℤ, x=Real.arctan a+k*Real.pi",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Ekvivalenca vključuje domeno cos x≠0 na levi; periodični zapis na desni jo zagotavlja. Omejeni intervali in stopinje še niso implementirani.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "tan x=c ↔ x=arctan c+kπ",
+          "pregledani_pogoji": "k∈ℤ, x v domeni",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -16885,7 +17127,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{f g : ℝ → ℝ} {u v x : ℝ} (hf : HasDerivAt f u x) (hg : HasDerivAt g v x) (h : g x ≠ 0) : HasDerivAt (fun t => f t/g t) ((u*g x-f x*v)/g x^2) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Količniško pravilo pri obeh dokazih odvedljivosti v isti točki in neničelnem imenovalcu; ne zamenjaj predpostavk s samo numerično vrednostjo odvoda.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "D(f/g)=(f′g−fg′)/g²",
+          "pregledani_pogoji": "f,g odvedljivi, g≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
@@ -18069,7 +18319,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(C x : ℝ) (hx : x ≠ 0) : HasDerivAt (fun t : ℝ => Real.log |t|+C) (1/x) x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Točkovni dokaz odvodne identitete ln|x|+C pri x≠0; za nedoločeni integral uporabi ločeno konstanto na vsaki povezani komponenti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "∫1/x dx=ln abs(x)+C",
+          "pregledani_pogoji": "interval brez 0",
+          "pregledani_dodatni_podpisi": []
+        }
       },
       "predlog_runtime": {
         "razlicica": 1,
