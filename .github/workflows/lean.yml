@@ -39,12 +39,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Preveri osnutek matematičnega jedra in senčni adapter
-        run: |
-          node jedro-matura-vr-preveri.mjs
-          node jedro-matura-vr-adapter.test.mjs
-          node jedro-matura-vr-zapis.test.mjs
-          node jedro-matura-vr-obicajni-zapis.test.mjs
+      - name: Preveri celoten namenski JS nabor matematičnega jedra
+        run: node jedro-matura-vr-integracijski-testi.mjs
       - name: Preveri vse dokaze (opozorilo, npr. »declaration uses 'sorry'«, je napaka)
         run: lake build --wfail
       - name: Vsak dokaz stoji samo na propext, Classical.choice in Quot.sound
