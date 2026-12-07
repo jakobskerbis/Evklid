@@ -22,5 +22,8 @@ let metrics;
 try { metrics=JSON.parse(result.stdout); } catch { throw Error("invalid worker output"); }
 const keys=["total","decided","abstained","agreement","disagreement","incomparable","invalid","correct","incorrect","unlabelled","labelledAbstained"];
 if (!metrics || Object.keys(metrics).length !== keys.length || keys.some(k=>!Number.isSafeInteger(metrics[k])||metrics[k]<0||metrics[k]>10000)) throw Error("invalid metrics");
-console.log(JSON.stringify({coreSha:sha,metrics},null,2));
+let reasons;
+try { reasons=JSON.parse(result.stderr).abstentionReasons; } catch { throw Error("invalid worker diagnostics"); }
+if (!reasons || typeof reasons !== "object" || Array.isArray(reasons) || Object.entries(reasons).some(([k,v])=>!/^[a-z_]{1,80}$/.test(k)||!Number.isSafeInteger(v)||v<0||v>10000) || Object.values(reasons).reduce((a,b)=>a+b,0)!==metrics.abstained) throw Error("invalid abstention counters");
+console.log(JSON.stringify({coreSha:sha,metrics,abstentionReasons:reasons},null,2));
 process.exitCode=result.status;
