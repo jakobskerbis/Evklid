@@ -20566,7 +20566,7 @@
         },
         {
           "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_neg",
-          "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)",
+          "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a| * (q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)",
           "obseg_osnutka": "Pri negativnem afin­em faktorju se urejenost kvartilov obrne; razlika transformiranih mej se skalira z absolutno vrednostjo.",
           "status": "osnutek_nepreveden",
           "vsebinsko_ujemanje": "ni_potrjeno",
@@ -20596,7 +20596,7 @@
             },
             {
               "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_neg",
-              "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)"
+              "formalni_tip": "(q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a| * (q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b)"
             }
           ]
         }
