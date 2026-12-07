@@ -112,3 +112,12 @@ export function preveriKvadratneIntervale(json){return preveriIntervale(json,fal
 // izvirne domenske luknje, ki jih mora posredovati zanesljiva ekstrakcija.
 // To NI dokaz, da je bil poenostavljeni zapis pravilno izpeljan iz izvirnika.
 export function preveriRacionalneIntervale(json){return preveriIntervale(json,true);}
+
+// Skupna ekstrakcija ničel polinoma za omejeni AST adapter. Identitetno
+// ničelni polinom ni končna množica izločitev in mora povzročiti odpoved.
+export function izlocitvePolinoma(p){
+ if(!keys(p,"a","b","c"))throw Error("polinom");
+ const q=polinom(read(p.a),read(p.b),read(p.c));
+ if(q.as===0&&q.bs===0&&q.cs===0)throw Error("prazna domena");
+ return q.roots.map(encode);
+}
