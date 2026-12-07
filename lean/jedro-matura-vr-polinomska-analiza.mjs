@@ -66,3 +66,6 @@ export function preveriPolinomskoAnalizo(json){
   return result([sub(value,g[0])],"usmerjeni_doloceni_integral_R",{vrednost:str(value)});
  }catch{return unknown();}
 }
+
+// Interna ponovno uporabna polinomska aritmetika senčnih analiz.
+export { trim, plus, times, derivative, evaluate };
