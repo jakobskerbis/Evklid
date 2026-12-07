@@ -2678,11 +2678,15 @@ theorem dopolnitev_sta_003_meje {ι : Type} [Fintype ι] (w x : ι → ℝ) (l u
       l*w i=w i*l := mul_comm _ _
       _≤w i*x i := mul_le_mul_of_nonneg_left (hx i).1 (hw i)
   · apply (div_le_iff₀ hs).2
-    rw [Finset.sum_mul]
-    exact Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hx i).2 (hw i))
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    calc
+      w i*x i≤w i*u := mul_le_mul_of_nonneg_left (hx i).2 (hw i)
+      _=u*w i := mul_comm _ _
 
 /-- STA-009: Pri negativnem afin­em faktorju se urejenost kvartilov obrne; razlika transformiranih mej se skalira z absolutno vrednostjo. -/
-theorem dopolnitev_sta_009_iqr_neg (q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a|*(q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b) := by
+theorem dopolnitev_sta_009_iqr_neg (q1 q3 a b : ℝ) (ha : a≤0) (hq : q1≤q3) : (a*q1+b)-(a*q3+b)=|a| * (q3-q1) ∧ 0≤(a*q1+b)-(a*q3+b) := by
   have he : (a*q1+b)-(a*q3+b)=(-a)*(q3-q1) := by ring
   rw [he,abs_of_nonpos ha]
   exact ⟨rfl,mul_nonneg (neg_nonneg.mpr ha) (sub_nonneg.mpr hq)⟩
