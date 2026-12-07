@@ -11,7 +11,7 @@ const rational=racionalniOrodja(Object.create(null));
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function value(t){return rational.read(t.vrednost);}
 function validate(t,depth=0,budget={n:64}){
- if(!plain(t)||depth>10||--budget.n<0)return false;
+ if(!plain(t)||typeof t.op!=="string"||depth>10||--budget.n<0)return false;
  if(t.op==="rat")return keys(t,"op","vrednost")&&typeof t.vrednost==="string"&&literal.test(t.vrednost);
  if(!own(arity,t.op)||!keys(t,"op","args")||!Array.isArray(t.args)||t.args.length!==arity[t.op]||t.op==="eq"&&depth!==0)return false;
  return t.args.every(a=>validate(a,depth+1,budget));
