@@ -31,7 +31,8 @@ const required=[
  'jedro-matura-vr-pv-senca.test.mjs',
  'jedro-matura-vr-pv-relacije.test.mjs',
  'jedro-matura-vr-pv-analiza.test.mjs',
- 'jedro-matura-vr-pv-benchmark.test.mjs'
+ 'jedro-matura-vr-pv-benchmark.test.mjs',
+ 'jedro-matura-vr-pv-log-koreni.test.mjs'
 ];
 const actual=new Set(readdirSync(cwd,{withFileTypes:true}).filter(e=>e.isFile()).map(e=>e.name));
 const missing=required.filter(name=>!actual.has(name));
