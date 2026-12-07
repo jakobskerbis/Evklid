@@ -15,7 +15,7 @@
       "dodatne_deklaracije_osnutka": 54
     },
     "predpregled": {
-      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_207; neodvisna_recenzija_ni_izvedena",
+      "stanje": "strukturna_triaza_295_in_avtorski_predpregled_295; neodvisna_recenzija_ni_izvedena",
       "izhodisce": "0f6ed2ef6196d1803751c0529fc82acc81bd91c6",
       "predlogi_runtime": 30,
       "novi_zaprti_primeri": 25,
@@ -41,7 +41,7 @@
         "brez_predpostavk": 6,
         "status": "osnutek_nepreveden"
       },
-      "avtorski_predpregled_podpisa": 207,
+      "avtorski_predpregled_podpisa": 295,
       "vsebinski_sklop_1": {
         "druzine": 67,
         "ocena": {
@@ -67,6 +67,16 @@
           "delno": 18
         },
         "obseg": "FUN, SEQ, DER, INT; prej nepregledane družine",
+        "neodvisni_pregled": "ni_izveden"
+      },
+      "vsebinski_sklop_3": {
+        "druzine": 88,
+        "ocena": {
+          "ustreza": 28,
+          "ustreza_z_opombo": 33,
+          "delno": 27
+        },
+        "obseg": "GEO, SOL, VEC, XY, CON, COM, PRO, STA; prej nepregledane družine",
         "neodvisni_pregled": "ni_izveden"
       }
     }
@@ -8434,14 +8444,22 @@
       "obseg_osnutka": "Vsota notranjih kotov v radianih; nedegeneriranost je močnejša od B ≠ A.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (h : B ≠ A) : ∠ A B C + ∠ B C A + ∠ C A B = Real.pi",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vsota notranjih kotov v afinem evklidskem prostoru je dokazana že ob B≠A. Šolska uporaba naj zahteva tri različne nekolinearne točke.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "α+β+γ=180°",
+          "pregledani_pogoji": "nedegeneriran evklidski trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8466,14 +8484,22 @@
       "obseg_osnutka": "Zunanji kot v stopinjah.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C D : P) (h : B≠A) (hd : ∠ B C D=Real.pi) : Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A C D)=Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ B A C)+Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti.deg (∠ A B C)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Zunanji kot je dokazan pri eksplicitnem iztegnjenem kotu BCD in B≠A. Pri šolski razlagi preveri lego D na podaljšku BC in nedegeneriranost.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "zunanji kot=vsota nepriležnih notranjih kotov",
+          "pregledani_pogoji": "trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8498,7 +8524,7 @@
       "obseg_osnutka": "Delno: vsota kotov po triangulaciji na n−2 trikotnikov. Obstoj triangulacije in geometrijska identifikacija vsote še odprta.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -8506,7 +8532,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(n : ℕ) (hn : 3≤n) (angles : Fin (n-2) → ℝ) (h : ∀ i, angles i=180) : (∑ i,angles i)=((n:ℝ)-2)*180",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazana zgolj vsota n−2 števil, enakih 180; manjka triangulacija enostavnega večkotnika in povezava med vsoto kotov trikotnikov ter notranjimi koti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(n−2)·180°",
+          "pregledani_pogoji": "enostaven ravninski n-kotnik; n≥3",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8532,14 +8566,22 @@
       "obseg_osnutka": "Stroge trikotniške neenakosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] {A B C : P} (h : ¬ Collinear ℝ ({A,B,C} : Set P)) : dist B C < dist C A + dist A B ∧ dist C A < dist B C + dist A B ∧ dist A B < dist B C + dist C A",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Tri stroge trikotniške neenakosti za nekolinearne točke. Pozitivnost razdalj sledi nedegeneriranosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a+b>c; a+c>b; b+c>a",
+          "pregledani_pogoji": "pozitivne stranice, nedegeneriran trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8568,14 +8610,22 @@
       "obseg_osnutka": "Tri skladnostna in tri podobnostna merila z navedeno korespondenco.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C A' B' C' : P) (h : ¬ Collinear ℝ ({A,B,C}:Set P)) (h' : ¬ Collinear ℝ ({A',B',C'}:Set P)) :\n    (dist A B=dist A' B' → dist B C=dist B' C' → dist C A=dist C' A' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ B A C=∠ B' A' C' → dist A B=dist A' B' → dist A C=dist A' C' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ C A B=∠ C' A' B' → dist A B=dist A' B' → ∠ A B C=∠ A' B' C' → ![A,B,C] ≅ ![A',B',C']) ∧\n    (∠ A B C=∠ A' B' C' → ∠ B C A=∠ B' C' A' → Similar ![A,B,C] ![A',B',C']) ∧\n    (dist A B≠0 → dist A' B'≠0 → dist A B*dist B' C'=dist B C*dist A' B' → dist A B*dist C' A'=dist C A*dist A' B' → Similar ![A,B,C] ![A',B',C']) ∧\n    (∠ A B C=∠ A' B' C' → dist A B*dist B' C'=dist B C*dist A' B' → Similar ![A,B,C] ![A',B',C'])",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Šest zadostnih kriterijev skladnosti/podobnosti s korespondenco točk; za šolsko uporabo preveri nekolinearnost in ustrezen vrstni red stranic ter kotov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "SSS, SKS, KSK; KK in sorazmerne stranice",
+          "pregledani_pogoji": "pravilna korespondenca; veljavni trikotniki",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8611,7 +8661,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -8620,7 +8670,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazano skaliranje razdalje in prostornine v 3D ter algebra ploščine trikotnika; manjka splošno skaliranje ravninske ploščine in identifikacija podobnosti s skaliranjem.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "razmerje dolžin k; ploščin k²; prostornin k³",
+          "pregledani_pogoji": "k>0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_geo_006_razteg_razdalje",
+              "formalni_tip": "{V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) : dist (k • x) (k • y)= |k| * dist x y"
+            }
+          ]
+        }
       }
     },
     {
@@ -8645,7 +8708,7 @@
       "obseg_osnutka": "Pitagorov izrek in obrat; nedegeneriran trikotnik.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -8653,7 +8716,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (_h : ¬ Collinear ℝ ({A,B,C} : Set P)) : dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2 ↔ ∠ A C B = Real.pi / 2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pitagorov izrek in obrat z razdaljami ter pravim kotom; nedegeneriranost je eksplicitna.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "c²=a²+b² ↔ kot nasproti c je 90°",
+          "pregledani_pogoji": "nedegeneriran trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8677,7 +8748,7 @@
       "obseg_osnutka": "Evklidova izreka in višinski izrek, projekciji na hipotenuzo.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -8685,7 +8756,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] {A B C D : P} (hD : Sbtw ℝ A D B) (hCD : ∠ A D C = Real.pi/2) (hC : ∠ A C B = Real.pi/2) : dist B C^2=dist A B*dist D B ∧ dist A C^2=dist A B*dist A D ∧ dist C D^2=dist D B*dist A D ∧ dist A B=dist D B+dist A D",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vse tri Evklidove zveze in razcep hipotenuze za višino v pravokotnem trikotniku.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a²=cp; b²=cq; h²=pq; p+q=c",
+          "pregledani_pogoji": "pravokotni trikotnik, projekciji p,q na hipotenuzo c",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8710,7 +8789,7 @@
       "obseg_osnutka": "Sinusni izrek z očrtanim polmerom, poljubna permutacija vrhov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -8718,7 +8797,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) {i j k : Fin 3} (hij : i≠j) (hik : i≠k) (hjk : j≠k) : dist (t.points i) (t.points k)/Real.sin (∠ (t.points i) (t.points j) (t.points k))=2*t.circumradius",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Za poljubne tri različne indekse trikotnika velja razmerje do 2R; z izbiro permutacij dobimo vse tri strani sinusnega izreka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "a/sin α=b/sin β=c/sin γ=2R",
+          "pregledani_pogoji": "nedegeneriran trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8742,14 +8829,22 @@
       "obseg_osnutka": "Kosinusni izrek.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) : dist A B^2=dist B C^2+dist C A^2-2*dist B C*dist C A*Real.cos (∠ A C B)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Kosinusni izrek z ustreznim kotom in razdaljami; šolske mere stranic zahtevajo nedegeneriran trikotnik.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "c²=a²+b²−2ab cos γ",
+          "pregledani_pogoji": "γ med a in b",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8774,7 +8869,7 @@
       "obseg_osnutka": "Središčni in obodni orientirani kot, krožnica s središčem v izhodišču. Prehod na neorientirani kot in izbira loka še posebej.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -8782,7 +8877,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (Module.finrank ℝ V=2)] (o : Orientation ℝ V (Fin 2)) {x y z : V} (hxy : x≠y) (hxz : x≠z) (hy : ‖x‖=‖y‖) (hz : ‖x‖=‖z‖) : o.oangle y z=(2:ℤ) • o.oangle (y-x) (z-x)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Dokazana zveza orientiranih kotov modulo polni obrat za točke enake norme. Za neorientirani šolski kot je treba izbrati pravi lok in predstavnika kota.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "obodni kot=polovica ustreznega središčnega kota",
+          "pregledani_pogoji": "isti lok, pravilna lega",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8807,7 +8910,7 @@
       "obseg_osnutka": "Talesov izrek.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -8815,7 +8918,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (A B C : P) (_hAB : A≠B) (_hCA : C≠A) (_hCB : C≠B) (h : dist C (midpoint ℝ A B)=dist A B/2) : ∠ A C B=Real.pi/2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pravi kot nad premerom z različnima krajiščema in tretjo točko na krožnici.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "kot nad premerom je 90°",
+          "pregledani_pogoji": "točka na krožnici ni krajišče premera",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8839,7 +8950,7 @@
       "obseg_osnutka": "Težišče v vektorskem zapisu in vse tri težiščnice.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -8847,7 +8958,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (A B C : V) : (1/3:ℝ) • (A+B+C)-C=(2/3:ℝ) • (midpoint ℝ A B-C) ∧ (1/3:ℝ) • (A+B+C)-A=(2/3:ℝ) • (midpoint ℝ B C-A) ∧ (1/3:ℝ) • (A+B+C)-B=(2/3:ℝ) • (midpoint ℝ C A-B)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Tri vektorske zveze dokazujejo razmerje 2:1 na vsaki težiščnici. Za afine točke je potrebna izbira izhodišča in za razmerje neničelna težiščnica.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "G=(A+B+C)/3; razmerje na težiščnici 2:1",
+          "pregledani_pogoji": "afini zapis; nedegeneriran trikotnik",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8874,7 +8993,7 @@
       "obseg_osnutka": "Delno: središče očrtane krožnice; ostala središča ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -8882,7 +9001,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) : dist (t.points 0) t.circumcenter=t.circumradius ∧ dist (t.points 1) t.circumcenter=t.circumradius ∧ dist (t.points 2) t.circumcenter=t.circumradius ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 1) (t.points 2) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazani obseg opisane krožnice in pripadnost simetralam stranic. Manjkajo enoličnost presečišča ter formalna središča včrtane krožnice, višine in težiščnice.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "presek simetral stranic, kotov, višin, težiščnic",
+          "pregledani_pogoji": "nedegeneriran trikotnik; vsako središče posebej",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8908,14 +9035,22 @@
       "obseg_osnutka": "Togi premiki v kompleksni ravnini, ohranitev razdalje.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(z w S a u e : ℂ) (p q : ℝ) (hu : ‖u‖=1) (he : ‖e‖=1) : dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.premik p q w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.vrtez S e w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcPremica a u w)=dist z w ∧ dist (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S z) (Evklid.Lekcije.MAT_SS_1.TogiPremiki.zrcTocka S w)=dist z w",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Štirje togi premiki v kompleksni ravnini ohranijo razdalje; enotska parametra sta obvezna za rotacijo in zrcaljenje.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "d(TA,TB)=d(A,B)",
+          "pregledani_pogoji": "translacija, zrcaljenje, rotacija",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -8952,7 +9087,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -8960,7 +9095,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (n u v : V) : (inner ℝ n u=0 ∧ inner ℝ n v=0) ↔ ∀ a b : ℝ, inner ℝ n (a • u+b • v)=0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Ortogonalnost na linearni ovoj in konkreten algebrajski projekcijski primer. Manjkajo afine premice/ravnine, klasifikacija mimobežnosti, vzporednosti, sekanja in splošna ortogonalna projekcija.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "vzporednost, pravokotnost in pravokotna projekcija premice na ravnino",
+          "pregledani_pogoji": "razlikuj sekanje, mimobežnost, vzporednost; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_geo_016_projekcija_ostanek",
+              "formalni_tip": "(a b x y : ℝ) (h : a^2+b^2≠0) : a*(x-a*(a*x+b*y)/(a^2+b^2))+b*(y-b*(a*x+b*y)/(a^2+b^2))=0"
+            }
+          ]
+        }
       }
     },
     {
@@ -8995,7 +9143,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9004,7 +9152,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(a h s : ℝ) (ha : 0<a) (hh : 0<h) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a h s)=ENNReal.ofReal (a*h/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Ploščina je mera eksplicitnega modela trikotnika, tudi s sinusno podano višino. Za poljuben trikotnik je potrebna povezava koordinatnega modela s stranicami in vmesnim kotom.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=ah_a/2=ab sin γ/2",
+          "pregledani_pogoji": "γ med a in b",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_001_sinus_visina",
+              "formalni_tip": "(a b γ s : ℝ) (ha : 0<a) (hh : 0<b*Real.sin γ) : MeasureTheory.volume (Evklid.Lekcije.MAT_OS_7.ObsegInPloscinaTrikotnika.trikotnik a (b*Real.sin γ) s)=ENNReal.ofReal (a*b*Real.sin γ/2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -9039,7 +9200,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9048,7 +9209,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(a b c S : ℝ) (hS : 0≤S) (he : 16*S^2=4*a^2*b^2-(a^2+b^2-c^2)^2) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Heronova formula sledi iz algebrajske identitete oziroma sinusnega in kosinusnega obrazca. Manjka neposredna vez s ploščino poljubnega geometrijskega trikotnika in veljavnimi stranicami.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=√(s(s−a)(s−b)(s−c)); s=(a+b+c)/2",
+          "pregledani_pogoji": "veljavne stranice",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_002_heron_sinus",
+              "formalni_tip": "(a b c S γ : ℝ) (hS : 0≤S) (hs : S=a*b*Real.sin γ/2) (hc : a^2+b^2-c^2=2*a*b*Real.cos γ) : S=Real.sqrt (((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))"
+            }
+          ]
+        }
       }
     },
     {
@@ -9073,7 +9247,7 @@
       "obseg_osnutka": "Delno: izolacija polmerov iz ploščinskih identitet. Geometrijski dokaz identitet še odprt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9082,7 +9256,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(a b c S r R : ℝ) (hS : 0<S) (hs : 0<(a+b+c)/2) (hr : S=r*((a+b+c)/2)) (hR : 4*S*R=a*b*c) : r=S/((a+b+c)/2) ∧ R=a*b*c/(4*S)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Polmera sta izolirana iz predpostavljenih identitet S=rs in 4SR=abc; geometrijski izvor obeh identitet ni dokazan v tej družini.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "r=S/s; R=abc/(4S)",
+          "pregledani_pogoji": "S>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9107,7 +9289,7 @@
       "obseg_osnutka": "Ploščini paralelograma in trapeza v modelu presekov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9116,7 +9298,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(a c h t : ℝ) (ha : 0≤a) (hc : 0≤c) (hh : 0<h) : volume (regionBetween (fun y => t*y) (fun y => t*y+a) (Set.Ioc 0 h))=ENNReal.ofReal (a*h) ∧ volume (regionBetween (fun y => t*y) (fun y => t*y+a-(a-c)*y/h) (Set.Ioc 0 h))=ENNReal.ofReal ((a+c)*h/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Mera eksplicitno modeliranega paralelograma in trapeza z linearnimi robovi. Šolski objekt mora biti povezan z modelom in pozitivnimi dolžinami.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=ah; S=(a+c)h/2",
+          "pregledani_pogoji": "pozitivne mere, vzporedni osnovnici trapeza",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9141,7 +9331,7 @@
       "obseg_osnutka": "Ploščina modela štirikotnika s pravokotnima diagonalama.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9150,7 +9340,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(e f1 f2 h : ℝ) (he : 0≤e) (h1 : 0<f1) (h2 : 0<f2) : volume (regionBetween (fun y => h*y/f2) (fun y => e-(e-h)*y/f2) (Set.Ioc 0 f2) ∪ regionBetween (fun y => h*(-y)/f1) (fun y => e-(e-h)*(-y)/f1) (Set.Ioc (-f1) 0))=ENNReal.ofReal (e*(f1+f2)/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Mera območja, sestavljenega iz dveh trikotnikov, je polovica produkta osnovnice in vsote višin. Potrebna je povezava z diagonalama romba in njuno pravokotnostjo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=e f/2",
+          "pregledani_pogoji": "diagonali e,f",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9176,7 +9374,7 @@
       "obseg_osnutka": "Ploščina diska, algebra obsega; dolžina krožnice kot geometrijski objekt še odprta.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9184,7 +9382,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (hr : 0<r) : volume (Metric.closedBall x r)=ENNReal.ofReal (Real.pi*r^2) ∧ Real.pi*(2*r)=2*Real.pi*r",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Ploščina diska je formalna mera; obseg je le algebra 2πr, ne dokaz dolžine krožnice.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "O=2πr; S=πr²",
+          "pregledani_pogoji": "r>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9218,7 +9424,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9227,7 +9433,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(r θ : ℝ) : θ/(2*Real.pi)*(2*Real.pi*r)=r*θ ∧ θ/(2*Real.pi)*(Real.pi*r^2)=r^2*θ/2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Algebra razmerij polnega kota, obsega in ploščine; ne dokaz dolžine loka ali mere krožnega izseka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "l=rθ; S=r²θ/2",
+          "pregledani_pogoji": "θ v radianih, 0≤θ≤2π",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_007_lok_izsek",
+              "formalni_tip": "(r θ : ℝ) : r^2*θ/2=r*(r*θ)/2"
+            }
+          ]
+        }
       }
     },
     {
@@ -9262,7 +9481,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9271,7 +9490,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∑ i, e i*h)=(∑ i, e i)*h",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Konstantni integral in vsota pravokotnih plaščnih ploskev sta dokazani; manjka geometrijska povezava s prostornino in površino prizme.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=Bh; P=2B+plašč",
+          "pregledani_pogoji": "h pravokotna višina; pri pokončni prizmi plašč=obseg osnove·h",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_008_povrsina_prizme",
+              "formalni_tip": "{n : ℕ} (e : Fin n → ℝ) (B h : ℝ) : B+B+(∑ i, e i*h)=2*B+(∑ i,e i)*h"
+            }
+          ]
+        }
       }
     },
     {
@@ -9295,7 +9527,7 @@
       "obseg_osnutka": "Valj: integral konstantnega prereza in algebra površine; geometrijski model prereza ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9304,7 +9536,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(r h : ℝ) (_hr : 0<r) (_hh : 0<h) : (∫ _ in (0:ℝ)..h, Real.pi*r^2)=Real.pi*r^2*h ∧ 2*Real.pi*r^2+2*Real.pi*r*h=2*Real.pi*r*(r+h)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Integral konstantnega prereza in algebra površine; ni dokaz, da je mera konkretnega valja enaka integralu ali da plašč meri 2πrh.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=πr²h; P=2πr(r+h)",
+          "pregledani_pogoji": "pokončni krožni valj",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9339,7 +9579,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9348,7 +9588,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(B h : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Integral kvadratno padajočih prerezov ter površinski izraz za štiri enake stranske trikotnike; manjkata splošni geometrijski model piramide in povezava z merama.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=Bh/3; P=B+vsota stranskih ploskev",
+          "pregledani_pogoji": "h pravokotna višina",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_010_piramida_kvadratna",
+              "formalni_tip": "(a s : ℝ) : a^2+(∑ _i : Fin 4,a*s/2)=a^2+2*a*s"
+            }
+          ]
+        }
       }
     },
     {
@@ -9383,7 +9636,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9392,7 +9645,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(r h s : ℝ) (hh : 0<h) : (∫ x in (0:ℝ)..h, Real.pi*(r*(h-x)/h)^2)=Real.pi*r^2*h/3 ∧ Real.pi*r^2+Real.pi*r*s=Real.pi*r*(r+s)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Integral zoženih krožnih prerezov, algebra površine in Pitagorov obrazec za izbrani koordinati; geometrijska povezava s stožcem ter ploščina plašča nista dokazani.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=πr²h/3; P=πr(r+s); s²=r²+h²",
+          "pregledani_pogoji": "pokončni krožni stožec",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sol_011_tvorilka",
+              "formalni_tip": "(r h : ℝ) : (dist (!₂[0,0] : EuclideanSpace ℝ (Fin 2)) !₂[r,h])^2=r^2+h^2"
+            }
+          ]
+        }
       }
     },
     {
@@ -9417,7 +9683,7 @@
       "obseg_osnutka": "Delno: prostornina krogle; površina še odprta.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9426,7 +9692,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(x : EuclideanSpace ℝ (Fin 3)) (r : ℝ) (hr : 0<r) : (MeasureTheory.volume (Metric.closedBall x r)).toReal=4*Real.pi*r^3/3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Prostornina krogle je dokazana kot mera zaprte krogle v ℝ³. Površina krogle 4πr² manjka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=4πr³/3; P=4πr²",
+          "pregledani_pogoji": "r>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9450,7 +9724,7 @@
       "obseg_osnutka": "Cavalierijevo načelo na ravni integrala presekov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -9458,7 +9732,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(A B : ℝ → ℝ) (h : ℝ) (hh : 0≤h) (he : ∀ x ∈ Set.Icc 0 h, A x=B x) : (∫ x in (0:ℝ)..h, A x)=∫ x in (0:ℝ)..h, B x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Enakost dveh integralov enakih funkcij prereza; manjka Fubinijeva/Cavalierijeva povezava med mero telesa in integralom ter integrabilnost šolskih prerezov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "enaki preseki na vsaki višini ⇒ enaki prostornini",
+          "pregledani_pogoji": "enaka višina in ustrezni prerezi; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9483,7 +9765,7 @@
       "obseg_osnutka": "Prizma in piramida kot integrala presekov; geometrijska identifikacija presekov ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9492,7 +9774,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(B h : ℝ) (hh : 0<h) : (∫ _ in (0:ℝ)..h, B)=B*h ∧ (∫ x in (0:ℝ)..h, B*((h-x)/h)^2)=B*h/3",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazana integrala konstantnega in podobnostno padajočega prereza; ni formalne povezave s poljubnimi poševnimi telesi.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V=Bh (prizma/valj); V=Bh/3 (piramida/stožec)",
+          "pregledani_pogoji": "h pravokotna višina, ne poševna stranica; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9519,13 +9809,21 @@
       "obseg_osnutka": "Koordinatno seštevanje in skalarno množenje za poljuben indeksni tip, vključno z vsako končno dimenzijo.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(ι : Type) (u v : ι → ℝ) (k : ℝ) (i : ι) : (u+v) i=u i+v i ∧ (k • u) i=k*u i",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Komponentno seštevanje in množenje s skalarjem v poljubnem indeksnem tipu. Šolska vektorja morata imeti isto dimenzijo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "u+v=(uᵢ+vᵢ); λu=(λuᵢ)",
+          "pregledani_pogoji": "ista dimenzija",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9549,13 +9847,21 @@
       "obseg_osnutka": "Vektor med točkama v tridimenzionalnem prostoru.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(A B v : EuclideanSpace ℝ (Fin 3)) : A+v=B ↔ v=B-A",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Ekvivalenca A+v=B in v=B−A v treh dimenzijah; ravninski in splošni afini primer potrebujeta prilagoditev tipa.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "AB=B−A",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9591,14 +9897,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c d e f : ℝ) : inner ℝ (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[d,e]=a*d+b*e ∧ inner ℝ (!₂[a,b,c] : EuclideanSpace ℝ (Fin 3)) !₂[d,e,f]=a*d+b*e+c*f",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Eksplicitni 2D in 3D obrazec ter splošna končna vsota skalarnega produkta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "u·v=Σuᵢvᵢ",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_003_skalarni_n",
+              "formalni_tip": "(n : ℕ) (u v : EuclideanSpace ℝ (Fin n)) : inner ℝ u v=∑ i,u i*v i"
+            }
+          ]
+        }
       }
     },
     {
@@ -9622,14 +9941,22 @@
       "obseg_osnutka": "Norma in skalarni produkt.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u : V) : ‖u‖=Real.sqrt (inner ℝ u u)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Norma kot nenegativni koren skalarnega produkta s samim seboj.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "norm(u)=√(u·u)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9654,14 +9981,22 @@
       "obseg_osnutka": "Kosinus kota med neničelnima vektorjema.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : Real.cos (InnerProductGeometry.angle u v)=inner ℝ u v/(‖u‖*‖v‖)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kosinus kota s količnikom norm ob obeh neničelnih vektorjih; ni dovoljeno uporabiti pri ničelnem vektorju.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "cos θ=(u·v)/(norm(u)norm(v))",
+          "pregledani_pogoji": "oba neničelna",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9688,14 +10023,22 @@
       "obseg_osnutka": "Pravokotnost neničelnih vektorjev.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (_hu : u≠0) (_hv : v≠0) : inner ℝ u v=0 ↔ InnerProductGeometry.angle u v=Real.pi/2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pravokotnost kot ekvivalenca ničelnega produkta in pravega kota za neničelna vektorja.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "u·v=0 ↔ θ=π/2",
+          "pregledani_pogoji": "oba neničelna za kot",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9720,14 +10063,22 @@
       "obseg_osnutka": "Ortogonalnost ostanka projekcije; imenovalec je kvadrat norme.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (u v : V) (hv : v≠0) : inner ℝ v (u-(inner ℝ v u/‖v‖^2) • v)=0 ∧ inner ℝ v v=‖v‖^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazan je ortogonalni ostanek pri predlaganem koeficientu in zveza norme; manjka identifikacija/enoličnost projekcije na linearni ovoj v.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "proj_v(u)=(u·v)/(v·v)·v",
+          "pregledani_pogoji": "v≠0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9752,13 +10103,21 @@
       "obseg_osnutka": "Linearna odvisnost dveh vektorjev, vključno z ničelnimi.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{V : Type} [AddCommGroup V] [Module ℝ V] (u v : V) : ¬ LinearIndependent ℝ ![u,v] ↔ (∃ k : ℝ, v=k • u) ∨ (∃ k : ℝ, u=k • v)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Linearno odvisen par je ekvivalenten eni od obeh skalarnih predstavitev. Ob v≠0 izpelji zahtevano orientacijo u=λv; ničelne primere obravnavaj ločeno.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "u=λv za nek λ ↔ u,v linearno odvisna",
+          "pregledani_pogoji": "v≠0; ničelne vektorje posebej",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9793,14 +10152,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : ¬ LinearIndependent ℝ v ↔ Set.finrank ℝ (Set.range v)<n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Kriterij neodvisnosti z ničelno linearno kombinacijo in rangom. Za koplanarnost treh vektorjev je treba izrecno povezati rang≤2 z obstojem ravnine.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "linearni sistem Σλᵢvᵢ=0 ima le ničelno rešitev ↔ neodvisnost",
+          "pregledani_pogoji": "[VR] za neodvisnost",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_009_nicelni_sistem",
+              "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (n : ℕ) (v : Fin n → V) : LinearIndependent ℝ v ↔ ∀ a : Fin n → ℝ, (∑ i,a i • v i)=0 → ∀ i,a i=0"
+            }
+          ]
+        }
       }
     },
     {
@@ -9824,14 +10196,22 @@
       "obseg_osnutka": "Delilno razmerje, afini zapis; notranja delitev zahteva pozitivni uteži.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [AddCommGroup V] [Module ℝ V] (A B D : V) (m n : ℝ) (h : m+n≠0) : (n • (D-A)=m • (B-D) ↔ D=A+(m/(m+n)) • (B-A)) ∧ A+(m/(m+n)) • (B-A)=(m+n)⁻¹ • (n • A+m • B)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Razdelitev daljice s parametrom m/(m+n), m+n≠0; notranja delitev zahteva 0≤t≤1, enakost krajišč pa posebno interpretacijo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "T=(1−t)A+tB",
+          "pregledani_pogoji": "0≤t≤1 za notranjo delitev",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9865,7 +10245,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -9873,7 +10253,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "{V : Type} [AddCommGroup V] [Module ℝ V] (a b : V) (h : LinearIndependent ℝ ![a,b]) (s t : ℝ) : a+t • (b-a)=(1-t) • a+t • b ∧ (s • (a+b)=(1-t) • a+t • b ↔ s=1/2 ∧ t=1/2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Dokazani afini izraz, presečišče diagonal in enakost središč pri eksplicitnem modelu paralelograma; vektor AC=AB+AD iz modela ni posebej zapisan.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "AC=AB+AD; A+C=B+D",
+          "pregledani_pogoji": "vrhovi v zaporedju; [VR] uporaba",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_vec_011_razpolovisce",
+              "formalni_tip": "{V : Type} [AddCommGroup V] [Module ℝ V] (p a b : V) : (1/2:ℝ) • (p+(p+a+b))=(1/2:ℝ) • ((p+a)+(p+b))"
+            }
+          ]
+        }
       }
     },
     {
@@ -9897,14 +10290,22 @@
       "obseg_osnutka": "Eksplicitni obrazec evklidske razdalje v dveh koordinatah, tudi za enaki točki.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(a b c d : ℝ) : dist (!₂[a,b] : EuclideanSpace ℝ (Fin 2)) !₂[c,d]=Real.sqrt ((c-a)^2+(d-b)^2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Splošni obrazec razdalje med dvema ravninskima koordinatnima točkama, tudi sovpadanje.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "d(A,B)=√((x₂−x₁)²+(y₂−y₁)²)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9928,14 +10329,22 @@
       "obseg_osnutka": "Koordinatna sredina in enakost obeh polovičnih razlik.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(xA yA xB yB : ℝ) : (xA+xB)/2-xA=xB-(xA+xB)/2 ∧ (yA+yB)/2-yA=yB-(yA+yB)/2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vsaka koordinata sredine je enako oddaljena v predznačenem smislu od krajišč; manjka neposredna vez na afino operacijo midpoint.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "M=((x₁+x₂)/2,(y₁+y₂)/2)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -9977,14 +10386,31 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(a b c d e f : ℝ) : (e-c)*(b-d)-(f-d)*(a-c)=(c-a)*(f-b)-(d-b)*(e-a) ∧ Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina c d e f a b=Evklid.Lekcije.MAT_SS_1.PravokotniKoordinatniSistemVRavnini.ploscina a b c d e f",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Determinantna invarianca in ničelni primer kolinearnih točk; manjka dokaz, da absolutna vrednost determinante meri geometrijsko ploščino trikotnika.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "S=abs((x₂−x₁)(y₃−y₁)−(x₃−x₁)(y₂−y₁))/2",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_xy_003_determinanta_zamenjava",
+              "formalni_tip": "(a b c d e f : ℝ) : |(c-a)*(f-b)-(d-b)*(e-a)|/2=|(e-a)*(d-b)-(f-b)*(c-a)|/2"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_xy_003_kolinearnost",
+              "formalni_tip": "(a b c d t : ℝ) : |(c-a)*((b+t*(d-b))-b)-(d-b)*((a+t*(c-a))-a)|/2=0"
+            }
+          ]
+        }
       }
     },
     {
@@ -10008,14 +10434,22 @@
       "obseg_osnutka": "Razdalja v koordinatnem zapisu in enačba krožnice.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y s t r : ℝ) (hr : 0≤r) : Real.sqrt ((x-s)^2+(y-t)^2)=r ↔ (x-s)^2+(y-t)^2=r^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Korenska razdalja in kvadratna enačba sta ekvivalentni pri r≥0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "d(P,S)=r ↔ (x−s)²+(y−t)²=r²",
+          "pregledani_pogoji": "r≥0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15219,14 +15653,22 @@
       "obseg_osnutka": "Središčna enačba krožnice.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(x y h k r : ℝ) (hr : 0<r) : Real.sqrt ((x-h)^2+(y-k)^2)=r ↔ (x-h)^2+(y-k)^2=r^2",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe smeri prehoda razdalje do središča v standardno enačbo pri pozitivnem r.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x−h)²+(y−k)²=r²",
+          "pregledani_pogoji": "r>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15260,7 +15702,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15268,7 +15710,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x y : ℝ) (_ha : 0<a) (_hb : 0<b) : (x-h)^2/a^2+(y-k)^2/b^2=1 ↔ ∃ u v : ℝ, u^2/a^2+v^2/b^2=1 ∧ x=u+h ∧ y=v+k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Translacija standardne enačbe in komutativna menjava členov; geometrijsko interpretacijo osi in a≥b je treba preveriti ločeno.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x−h)²/a²+(y−k)²/b²=1",
+          "pregledani_pogoji": "a≥b>0; glavna os vodoravna, za navpično zamenjaj osi",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_con_002_zamenjava_osi",
+              "formalni_tip": "(h k a b x y : ℝ) : ((x-h)^2/a^2+(y-k)^2/b^2=1) ↔ ((y-k)^2/b^2+(x-h)^2/a^2=1)"
+            }
+          ]
+        }
       }
     },
     {
@@ -15293,14 +15748,22 @@
       "obseg_osnutka": "Goriščna lastnost elipse.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x y : ℝ) (ha : 0<a) (hb : 0<b) (hab : b≤a) : (x-h)^2/a^2+(y-k)^2/b^2=1 ↔ Real.sqrt ((x-(h-Real.sqrt (a^2-b^2)))^2+(y-k)^2)+Real.sqrt ((x-(h+Real.sqrt (a^2-b^2)))^2+(y-k)^2)=2*a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe smeri med standardno enačbo elipse in vsoto goriščnih razdalj, tudi krožni primer a=b.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "c²=a²−b²; F=(h±c,k); d(P,F₁)+d(P,F₂)=2a",
+          "pregledani_pogoji": "a≥b>0, P na elipsi",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15324,14 +15787,22 @@
       "obseg_osnutka": "Premaknjena hiperbola.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x y : ℝ) (_ha : 0<a) (_hb : 0<b) : (x-h)^2/a^2-(y-k)^2/b^2=1 ↔ ∃ u v : ℝ, u^2/a^2-v^2/b^2=1 ∧ x=u+h ∧ y=v+k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obe smeri translacije vodoravne hiperbole; zamenjava osi in geometrijska interpretacija ostajata ločeni.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x−h)²/a²−(y−k)²/b²=1",
+          "pregledani_pogoji": "a,b>0, vodoravna; premaknjena [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15357,7 +15828,7 @@
       "obseg_osnutka": "Delno: goriščna lastnost; asimptoti še ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15365,7 +15836,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x y : ℝ) (ha : 0<a) (hb : 0<b) : (x-h)^2/a^2-(y-k)^2/b^2=1 ↔ |Real.sqrt ((x-(h-Real.sqrt (a^2+b^2)))^2+(y-k)^2)-Real.sqrt ((x-(h+Real.sqrt (a^2+b^2)))^2+(y-k)^2)|=2*a",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Goriščna karakterizacija v obe smeri je dokazana, manjkajo enačbi asimptot in dokaz ustreznih limit.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "c²=a²+b²; F=(h±c,k); y−k=±b/a(x−h)",
+          "pregledani_pogoji": "a,b>0; abs(d(P,F₁)−d(P,F₂))=2a",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15400,7 +15879,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15408,7 +15887,20 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k p x y : ℝ) (_hp : p≠0) (he : (y-k)^2=4*p*(x-h)) : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Obe smeri med enačbo in razdaljo do gorišča/vodnice; pri šolski uporabi p≠0, navpično obliko dobimo z zamenjavo osi.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(y−k)²=4p(x−h); F=(h+p,k), vodnica x=h−p",
+          "pregledani_pogoji": "p≠0; navpična z zamenjavo osi; premaknjena [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_con_006_gorisce_vodnica_obrat",
+              "formalni_tip": "(h k p x y : ℝ) (he : Real.sqrt ((x-(h+p))^2+(y-k)^2)=|x-(h-p)|) : (y-k)^2=4*p*(x-h)"
+            }
+          ]
+        }
       }
     },
     {
@@ -15433,13 +15925,21 @@
       "obseg_osnutka": "Krožnica in tangenta v dani točki, enolično presečišče.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(h k r x0 y0 x y : ℝ) (_hr : 0<r) (hT : (x0-h)^2+(y0-k)^2=r^2) : ((x-h)^2+(y-k)^2=r^2 ∧ (x0-h)*(x-h)+(y0-k)*(y-k)=r^2) ↔ x=x0 ∧ y=y0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Krožnica in predlagana tangentna premica imata točno eno skupno točko. Za identifikacijo tangente še preveri smer pravokotno na polmer.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x₀−h)(x−h)+(y₀−k)(y−k)=r²",
+          "pregledani_pogoji": "točka (x₀,y₀) na krožnici; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15463,14 +15963,22 @@
       "obseg_osnutka": "Tangenta elipse: enolično presečišče z elipso.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2+(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2+(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2+(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Dokazana enoličnost skupne točke elipse in predlagane premice; geometrijska/diferencialna karakterizacija tangentne smeri je ločena.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x₀−h)(x−h)/a²+(y₀−k)(y−k)/b²=1",
+          "pregledani_pogoji": "točka na elipsi; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15495,14 +16003,22 @@
       "obseg_osnutka": "Tangenta hiperbole: enolično presečišče.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(h k a b x0 y0 x y : ℝ) (ha : 0<a) (hb : 0<b) (hT : (x0-h)^2/a^2-(y0-k)^2/b^2=1) (hE : (x-h)^2/a^2-(y-k)^2/b^2=1) (hl : (x0-h)*(x-h)/a^2-(y0-k)*(y-k)/b^2=1) : x=x0 ∧ y=y0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Dokazana enoličnost presečišča predlagane tangentne premice in hiperbole; manjka povezava z gradientom in formalno tangentno smerjo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(x₀−h)(x−h)/a²−(y₀−k)(y−k)/b²=1",
+          "pregledani_pogoji": "točka na hiperboli; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15526,13 +16042,21 @@
       "obseg_osnutka": "Tangenta parabole: pretvorba parametra in enolično presečišče.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(h k p x0 y0 x y : ℝ) (hp : p≠0) (hT : (y0-k)^2=4*p*(x0-h)) (hE : (y-k)^2=4*p*(x-h)) (hl : (y0-k)*(y-k)=2*p*(x+x0-2*h)) : x=x0 ∧ y=y0",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Enoličnost presečišča predlagane tangentne premice in parabole ob p≠0; obstoj sledi iz točke na paraboli, tangencialnost naj bo povezana z odvodom.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(y₀−k)(y−k)=2p(x+x₀−2h)",
+          "pregledani_pogoji": "točka na paraboli; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -15558,7 +16082,7 @@
       "obseg_osnutka": "Delno: klasifikacija kvadratne eliminacijske enačbe; preverjanje izvirnega sistema ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -15566,7 +16090,15 @@
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(A B C : ℝ) (hA : A≠0) : (B^2-4*A*C<0 → ∀ x, A*(x*x)+B*x+C≠0) ∧ (B^2-4*A*C=0 → ∀ x, A*(x*x)+B*x+C=0 ↔ x= -B/(2*A)) ∧ (0<B^2-4*A*C → ∃ x1 x2, x1≠x2 ∧ ∀ x, A*(x*x)+B*x+C=0 ↔ x=x1 ∨ x=x2)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Dokazana klasifikacija realnih ničel nedegenerirane kvadratne enačbe. Manjkajo splošni sistemi stožnic, eliminacija, degeneracije in preverjanje izvirnih enačb.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "reši sistem enačb in preveri obe izvirni enačbi",
+          "pregledani_pogoji": "izločitve, tangenca in degeneracije",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18315,13 +18847,21 @@
       "obseg_osnutka": "Fakulteta nič in rekurzija.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) : Nat.factorial 0=1 ∧ Nat.factorial (n+1)=(n+1)*Nat.factorial n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Začetna vrednost 0! in rekurzija za naslednika.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "0!=1; n!=n(n−1)!",
+          "pregledani_pogoji": "n≥1 za rekurzijo",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18355,14 +18895,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α β : Type} (A : Finset α) (B : Finset β) : (A ×ˢ B).card=A.card*B.card",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Produktno pravilo za dva končna nabora in splošni končni odvisni produkt tipov s predpisanimi kardinalnostmi.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "število izbir=n₁n₂…n_k",
+          "pregledani_pogoji": "konstantno število nadaljevanj na vsaki stopnji",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_002_produkt_druzin",
+              "formalni_tip": "(n : ℕ) (α : Fin n → Type) [∀ i,Fintype (α i)] : Fintype.card ((i : Fin n) → α i)=∏ i,Fintype.card (α i)"
+            }
+          ]
+        }
       }
     },
     {
@@ -18396,14 +18949,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{α : Type} [DecidableEq α] (A B : Finset α) (h : Disjoint A B) : (A ∪ B).card=A.card+B.card",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vsota za dve in tri disjunktne množice; poljuben končni indeksni nabor zahteva iteracijo ali splošni izrek.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "število možnosti=n₁+…+n_k",
+          "pregledani_pogoji": "medsebojno disjunktni razredi",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_003_tri_disjunktne",
+              "formalni_tip": "{α : Type} [DecidableEq α] (A B C : Finset α) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C) : (A∪B∪C).card=A.card+B.card+C.card"
+            }
+          ]
+        }
       }
     },
     {
@@ -18427,13 +18993,21 @@
       "obseg_osnutka": "Permutacije različnih elementov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n : ℕ) : Fintype.card (Equiv.Perm (Fin n))=Nat.factorial n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kardinalnost permutacij n različnih indeksov je n!, tudi n=0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P_n=n!",
+          "pregledani_pogoji": "n različnih objektov",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18467,14 +19041,27 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{ι : Type} (s : Finset ι) (k : ι → ℕ) : (∏ i ∈ s, Nat.factorial (k i))*Nat.multinomial s k=Nat.factorial (∑ i ∈ s, k i)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Multinomska algebra in količnik faktoriel sta dokazana; pred uporabo preveri, da štejejo razporeditve točno zahtevanih večkratnosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P=n!/(n₁!…n_k!)",
+          "pregledani_pogoji": "Σnᵢ=n",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_com_005_multinom_deljenje",
+              "formalni_tip": "{ι : Type} (s : Finset ι) (k : ι → ℕ) : (Nat.multinomial s k:ℝ)=(Nat.factorial (∑ i∈s,k i):ℝ)/(∏ i∈s,(Nat.factorial (k i):ℝ))"
+            }
+          ]
+        }
       }
     },
     {
@@ -18498,14 +19085,22 @@
       "obseg_osnutka": "Variacije brez ponavljanja.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(n k : ℕ) (hk : k≤n) : Fintype.card (Fin k ↪ Fin n)=Nat.factorial n/Nat.factorial (n-k)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Število injektivnih razporeditev k iz n pri k≤n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V(n,k)=n!/(n−k)!",
+          "pregledani_pogoji": "0≤k≤n, brez ponavljanja",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18529,13 +19124,21 @@
       "obseg_osnutka": "Variacije s ponavljanjem; šolski pogoj n≥1.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n k : ℕ) : Fintype.card (Fin k → Fin n)=n^k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Kardinalnost vseh preslikav je n^k; šolski primer n≥1 izloča sporen zapis 0^0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "V′(n,k)=n^k",
+          "pregledani_pogoji": "n≥1,k≥0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18560,14 +19163,22 @@
       "obseg_osnutka": "Kombinacije in obrazec.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_solsko_semantiko"
         ],
         "pregledani_podpis": "(n k : ℕ) (hk : k≤n) : ((Finset.range n).powersetCard k).card=Nat.choose n k ∧ Nat.choose n k=Nat.factorial n/(Nat.factorial k*Nat.factorial (n-k))",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Kardinalnost k-podmnožic in faktorielni obrazec pri k≤n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "C(n,k)=n!/(k!(n−k)!)",
+          "pregledani_pogoji": "0≤k≤n",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18591,13 +19202,21 @@
       "obseg_osnutka": "Simetrija binomskih koeficientov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n k : ℕ) (hk : k≤n) : Nat.choose n k=Nat.choose n (n-k)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Simetrija binomskih koeficientov z omejitvijo k≤n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "C(n,k)=C(n,n−k)",
+          "pregledani_pogoji": "0≤k≤n",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18621,13 +19240,21 @@
       "obseg_osnutka": "Pascalovo pravilo v indeksiranju n+1,k+1.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "(n k : ℕ) : Nat.choose (n+1) (k+1)=Nat.choose n k+Nat.choose n (k+1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Pascalova rekurzija s premaknjenima indeksoma; v šolski obliki 1≤k<n.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "C(n,k)=C(n−1,k−1)+C(n−1,k)",
+          "pregledani_pogoji": "1≤k<n",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18651,13 +19278,21 @@
       "obseg_osnutka": "Binomski izrek.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju"
         ],
         "pregledani_podpis": "{R : Type} [CommRing R] (a b : R) (n : ℕ) : (a+b)^n=∑ k ∈ Finset.range (n+1), (Nat.choose n k:R)*a^(n-k)*b^k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Binomski izrek v komutativnem kolobarju in vse veje naravnega n; ničelne potence so formalno enota, šolski izpis naj ne izpiše 0^0.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "(a+b)^n=Σ(k=0..n) C(n,k)a^(n−k)b^k",
+          "pregledani_pogoji": "n naravno",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18682,7 +19317,7 @@
       "obseg_osnutka": "Končni enakomerni model; splošni verjetnostni prostor ločeno.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18690,7 +19325,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω Ω=1 ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω ∅=0 ∧ 0≤Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A ∧ Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A≤1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Meje, prazni in gotovi dogodek za končni enakomerni model P. Manjka splošni verjetnostni prostor, zlasti aksiom števne aditivnosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "0≤P(A)≤1; P(Ω)=1; P(∅)=0",
+          "pregledani_pogoji": "verjetnostni prostor",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18715,7 +19358,7 @@
       "obseg_osnutka": "Definicija končne enakomerne verjetnosti.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -18723,7 +19366,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} (Ω A : Finset α) (hΩ : Ω.Nonempty) (hA : A⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A=(A.card:ℚ)/Ω.card",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Klasični količnik kardinalnosti za neprazno končno množico in dogodek kot podmnožico; enakomerna mera je definicija izbranega modela.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(A)=#A/#Ω",
+          "pregledani_pogoji": "končno neprazno, enako verjetni izidi",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18747,14 +19398,22 @@
       "obseg_osnutka": "Nasprotni dogodek v splošnem merljivem prostoru.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A : Set Ω) (hA : MeasurableSet A) : μ Aᶜ=1-μ A",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Komplement v splošnem merljivem verjetnostnem prostoru z normalizirano mero.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(Aᶜ)=1−P(A)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18778,7 +19437,7 @@
       "obseg_osnutka": "Inkluzija-ekskluzija v končnem modelu.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18786,7 +19445,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∪B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω A+Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B-Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Pravilo unije je dokazano le v končnem enakomernem modelu; splošni merljivi dogodki niso formalizirani v tem podpisu.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(A∪B)=P(A)+P(B)−P(A∩B)",
+          "pregledani_pogoji": "",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18810,7 +19477,7 @@
       "obseg_osnutka": "Pogojna verjetnost v končnem modelu; pozitivni imenovalec.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18819,7 +19486,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)/Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Pogojna verjetnost v končnem enakomernem modelu in pozitivna verjetnost pogoja; splošna mera ni zajeta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(A given B)=P(A∩B)/P(B)",
+          "pregledani_pogoji": "P(B)>0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18843,7 +19518,7 @@
       "obseg_osnutka": "Produktno pravilo v končnem modelu.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18851,7 +19526,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} [DecidableEq α] (Ω A B : Finset α) (_hΩ : Ω.Nonempty) (_hA : A⊆Ω) (_hB : B⊆Ω) (hp : 0<Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B) : Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω (A∩B)=Evklid.Lekcije.MAT_SS_4.Verjetnost.P Ω B*Evklid.Lekcije.MAT_SS_4.Verjetnost.Pp Ω A B",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Produktno pravilo v končnem enakomernem modelu ob P(B)>0; za P(B)=0 količnik ni dovoljen.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(A∩B)=P(B)P(A given B)",
+          "pregledani_pogoji": "P(B)>0; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18875,14 +19558,22 @@
       "obseg_osnutka": "Neodvisnost dogodkov v splošnem prostoru.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hA : MeasurableSet A) (hB : MeasurableSet B) : ProbabilityTheory.IndepSet A B μ ↔ μ (A∩B)=μ A*μ B",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Neodvisnost merljivih dogodkov je ekvivalentna produktni zvezi v verjetnostnem prostoru; nezdružljivost ni predpostavka.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(A∩B)=P(A)P(B)",
+          "pregledani_pogoji": "definicija; ne zamenjaj z nezdružljivostjo; [VR]",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -18918,7 +19609,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18926,7 +19617,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(n k : ℕ) (p : ℝ) (_hk : k≤n) (_hp : 0≤p) (_hp1 : p≤1) : (∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard k, (∏ _i ∈ s, p)*∏ _i ∈ Finset.univ \\ s, (1-p))=(Nat.choose n k:ℝ)*p^k*(1-p)^(n-k)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Kombinatorična vsota produktov in normalizacija binomskih izrazov. Manjka identifikacija s porazdelitvijo vsote neodvisnih Bernoullijevih spremenljivk ter eksplicitni šolski robni zapisi p=0,1.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
+          "pregledani_pogoji": "neodvisni poskusi, isti p, 0≤k≤n; robna p=0,1 posebej; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pro_008_normalizacija",
+              "formalni_tip": "(n : ℕ) (p : ℝ) : (∑ k∈Finset.range (n+1),Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n k p)=1"
+            }
+          ]
+        }
       }
     },
     {
@@ -18960,7 +19664,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P2",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -18968,7 +19672,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(n : ℕ) (p : ℝ) (_hp : 0≤p) (_hp1 : p≤1) : 1-Evklid.Lekcije.MAT_SS_4.ZaporedjeNeodvisnihPoskusov.Pn n 0 p=1-(1-p)^n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Komplement konkretnega binomskega izraza in meje pri 0≤p≤1; manjka formalna vez na dogodek vsaj en uspeh v modelu neodvisnih poskusov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "P(X≥1)=1−(1−p)^n",
+          "pregledani_pogoji": "neodvisni enaki poskusi; [VR]",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_pro_009_meje_uspeha",
+              "formalni_tip": "(n : ℕ) (p : ℝ) (hp : 0≤p) (hp1 : p≤1) : 0≤1-(1-p)^n ∧ 1-(1-p)^n≤1"
+            }
+          ]
+        }
       }
     },
     {
@@ -18993,7 +19710,7 @@
       "obseg_osnutka": "Delno: integral standardne gostote in standardizacija; verjetnostni model in zamenjava spremenljivke posebej.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19002,7 +19719,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(a b μ σ k : ℝ) (hσ : 0<σ) : (∫ x in a..b, Evklid.Lekcije.MAT_SS_4.Statistika.φ x)=Evklid.Lekcije.MAT_SS_4.Statistika.Φ b-Evklid.Lekcije.MAT_SS_4.Statistika.Φ a ∧ ((μ+k*σ)-μ)/σ=k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Integral standardne gostote in algebra standardizacije; ne dokaz porazdelitve standardizirane normalne spremenljivke, normalizacije ali iskane verjetnosti za splošna μ,σ.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "Z=(X−μ)/σ; P(a≤X≤b)=Φ((b−μ)/σ)−Φ((a−μ)/σ)",
+          "pregledani_pogoji": "X normalno, σ>0; uporabna računska oblika",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -19027,7 +19752,7 @@
       "obseg_osnutka": "Vsota relativnih frekvenc pri pozitivnem skupnem številu.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P3",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
@@ -19035,7 +19760,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{ι : Type} [Fintype ι] (n : ι → ℕ) (h : (∑ i,n i)≠0) : (∑ i,(n i:ℝ)/(∑ j,(n j:ℝ)))=1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Vsota relativnih frekvenc je 1 pri pozitivni skupni frekvenci naravnih štetij; vsota se uporablja le za popolno razdelitev.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "f_i=n_i/n; Σf_i=1",
+          "pregledani_pogoji": "n>0, popolna razdelitev",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -19060,14 +19793,22 @@
       "obseg_osnutka": "Aritmetična sredina in vsota nepraznih podatkov.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{n : ℕ} (hn : n≠0) (x : Fin n → ℝ) : (∑ i, x i)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x*n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Vsota je enaka definirani sredini krat n pri n≠0; količnik sledi, vez na definicijo M iz lekcije ostaja eksplicitna.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x̄=Σx_i/n",
+          "pregledani_pogoji": "n>0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -19102,7 +19843,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19111,7 +19852,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{n : ℕ} (_hn : n≠0) (x : Fin n → ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x=(∑ v ∈ Finset.univ.image x, ((Finset.univ.filter (fun i => x i=v)).card:ℝ)*v)/n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Frekvenčno utežena sredina in afina identiteta količnika; manjka splošna definicija tehtanega povprečja z nenegativnimi utežmi in pozitivno vsoto ter njegove meje.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "x̄=Σw_i x_i/Σw_i",
+          "pregledani_pogoji": "w_i≥0, vsota pozitivna",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_003_utezena_afina",
+              "formalni_tip": "{ι : Type} [Fintype ι] (w x : ι → ℝ) (a b : ℝ) (hw : (∑ i,w i)≠0) : (∑ i,w i*(a*x i+b))/(∑ i,w i)=a*((∑ i,w i*x i)/(∑ i,w i))+b"
+            }
+          ]
+        }
       }
     },
     {
@@ -19145,7 +19899,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19154,7 +19908,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(m : ℕ) (x : ℕ → ℝ) (hx : Monotone x) : x m≤(x m+x (m+1))/2 ∧ (x m+x (m+1))/2≤x (m+1)",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Povprečje dveh sosednjih urejenih podatkov je med njima, dodatno veljavnost indeksov. Manjka definicija mediane končnega sortiranega vzorca in dokaz obeh paritetnih vej.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "urejeni podatki: srednji člen pri lihem n, povprečje dveh srednjih pri sodem n",
+          "pregledani_pogoji": "n>0",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_004_indeksi_mediane",
+              "formalni_tip": "(m : ℕ) : m < 2*m+1 ∧ (0 < m → m-1 < 2*m ∧ m < 2*m)"
+            }
+          ]
+        }
       }
     },
     {
@@ -19188,7 +19955,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19196,7 +19963,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{α : Type} (s : Finset α) (h : s.Nonempty) (freq : α → ℕ) : ∃ x∈s, ∀ y∈s, freq y≤freq x",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Obstoj maksimalne frekvence tudi za konkretni končni vzorec. Za vse moduse in vezave je treba vrniti množico vseh maksimalnih vrednosti.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "vrednost z največjo frekvenco",
+          "pregledani_pogoji": "možnih več modusov; dogovor za vezave",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_005_modus_vzorca",
+              "formalni_tip": "{α : Type} [DecidableEq α] {n : ℕ} (hn : n≠0) (x : Fin n → α) : ∃ v∈Finset.univ.image x, ∀ w∈Finset.univ.image x,(Finset.univ.filter (fun i => x i=w)).card≤(Finset.univ.filter (fun i => x i=v)).card"
+            }
+          ]
+        }
       }
     },
     {
@@ -19220,14 +20000,22 @@
       "obseg_osnutka": "Variacijski razmik nepraznega nabora, nenegativen in zgornja meja vseh razlik.",
       "prica": null,
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "prica_ni_evidentirana_v_glavnem_polju",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(s : Finset ℝ) (h : s.Nonempty) : 0 ≤ Finset.max' s h - Finset.min' s h ∧ ∀ x∈s, ∀ y∈s, x-y ≤ Finset.max' s h - Finset.min' s h",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Nenegativnost razmika in zgornja meja razlik pri nepraznem končnem naboru; ekstremna razlika je dosežena po definiciji max/min.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "R=max x−min x",
+          "pregledani_pogoji": "neprazni podatki",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -19262,7 +20050,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19271,7 +20059,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(n : ℕ) (x : Fin n → ℝ) (m : ℝ) : 0≤(∑ i,(x i-m)^2)/n ∧ (Real.sqrt ((∑ i,(x i-m)^2)/n))^2=(∑ i,(x i-m)^2)/n",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Računska identiteta variance ob n≠0 in dejanski sredini. Glavni podpis je totaliziran tudi pri n=0, zato je domena nepraznosti obvezna; vzorčna varianca n−1 ni zajeta.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "σ²=Σ(x_i−x̄)²/n=Σx_i²/n−x̄²",
+          "pregledani_pogoji": "opisna populacijska formula n>0; vzorčna n−1 ločeno",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_007_racunska_varianca",
+              "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m : ℝ) (hn : n≠0) (hm : (∑ i,x i)=(n:ℝ)*m) : (∑ i,(x i-m)^2)/n=(∑ i,x i^2)/n-m^2"
+            }
+          ]
+        }
       }
     },
     {
@@ -19296,7 +20097,7 @@
       "prica": "example := sta_008 0 (by norm_num)",
       "kandidati_pomen": "Povezana učna trditev, lahko tudi delni ali konkretni primer; ni dokaz enakovrednosti.",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19304,7 +20105,15 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(v : ℝ) (hv : 0 ≤ v) : 0 ≤ Real.sqrt v ∧ (Real.sqrt v)^2=v",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza",
+          "opomba": "Standardni odklon kot nenegativni koren nenegativne variance; veljavnost variance preveri pred uporabo.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "σ=√σ²",
+          "pregledani_pogoji": "varianca≥0",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     },
     {
@@ -19339,7 +20148,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19347,7 +20156,20 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(q1 q3 : ℝ) (h : q1≤q3) : 0≤q3-q1",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "delno",
+          "opomba": "Nenegativnost razlike kvartilov in pozitivna afina transformacija. Manjka definicija kvartilov iz urejenega vzorca, konvencija in negativna transformacija z menjavo kvartilov.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "IQR=Q₃−Q₁",
+          "pregledani_pogoji": "navedi konvencijo kvartilov",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_009_iqr_afina",
+              "formalni_tip": "(q1 q3 a b : ℝ) (ha : 0≤a) (hq : q1≤q3) : (a*q3+b)-(a*q1+b)=a*(q3-q1) ∧ 0≤(a*q3+b)-(a*q1+b)"
+            }
+          ]
+        }
       }
     },
     {
@@ -19391,7 +20213,7 @@
         }
       ],
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "opis_omenja_morebitno_vrzel",
@@ -19399,7 +20221,24 @@
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "{n : ℕ} (hn : n≠0) (x : Fin n → ℝ) (k : ℝ) : Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M (fun i => x i+k)=Evklid.Lekcije.MAT_OS_7.AritmeticnaSredina.M x+k",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Afina sredina in skaliranje korena kvadratnih odklonov sta pokrita; zadnja identiteta je totalizirana pri n=0, zato zahtevaj neprazen vzorec in m kot dejansko sredino.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "mean(ax+b)=a mean(x)+b; sd(ax+b)=abs(a)sd(x)",
+          "pregledani_pogoji": "neprazni podatki; ista definicija SD",
+          "pregledani_dodatni_podpisi": [
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sredina",
+              "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (a b : ℝ) (hn : n≠0) : (∑ i, (a*x i+b))/n=a*((∑ i,x i)/n)+b"
+            },
+            {
+              "lean_izrek": "Evklid.Jedro.MaturaVR.dopolnitev_sta_010_afina_sd",
+              "formalni_tip": "(n : ℕ) (x : Fin n → ℝ) (m a b : ℝ) : Real.sqrt ((∑ i,(a*x i+b-(a*m+b))^2)/n)= |a| * Real.sqrt ((∑ i,(x i-m)^2)/n)"
+            }
+          ]
+        }
       }
     },
     {
@@ -19421,14 +20260,22 @@
       "obseg_osnutka": "Računska lastnost gostote in ploščine, ne dokaz pravilnosti grafičnega izrisa.",
       "prica": "example := sta_011 5 2 1 (by norm_num) (by norm_num) (by norm_num)",
       "predpregled": {
-        "status": "strukturna_triaza_brez_vsebinske_potrditve",
+        "status": "avtorski_predpregled_podpisa",
         "prioriteta": "P1",
         "signali": [
           "preveri_solsko_semantiko",
           "preveri_identifikacijo_modela"
         ],
         "pregledani_podpis": "(f w k : ℝ) (hw : 0 < w) (hf : 0 ≤ f) (hk : 0 < k) : w * (k * f / w) = k * f ∧ 0 ≤ k * f / w",
-        "neodvisni_pregled": "ni_izveden"
+        "neodvisni_pregled": "ni_izveden",
+        "vsebinski_zapis": {
+          "ocena": "ustreza_z_opombo",
+          "opomba": "Algebra višine f/w in ploščine stolpca z merilom k, w>0. Manjka formalni model celotnega histograma in pravilna dodelitev podatkov razredom.",
+          "obseg": "primerjava kataloške trditve, pogojev in glavnega ter dodatnih podpisov; brez neodvisne recenzije ali potrditve RIC",
+          "pregledana_trditev": "ploščina stolpca sorazmerna frekvenci",
+          "pregledani_pogoji": "pri neenakih širinah gostota=frekvenca/širina",
+          "pregledani_dodatni_podpisi": []
+        }
       }
     }
   ]
