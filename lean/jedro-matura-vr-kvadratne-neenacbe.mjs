@@ -1,0 +1,91 @@
+// Izolirani prototip: popolnost realnih intervalnih rešitev kvadratnih relacij.
+ // Ni parser, formalni certifikat implementacije ali produkcijski PV motor.
+import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
+const R=racionalniOrodja(Object.create(null));
+const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
+const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
+const Z=[0n,1n],I=[1n,1n],T=[2n,1n],F=[4n,1n];
+const sign=r=>r[0]<0n?-1:r[0]>0n?1:0;
+const add=(a,b)=>C("add",a,b),sub=(a,b)=>C("sub",a,b),mul=(a,b)=>C("mul",a,b),div=(a,b)=>C("div",a,b),sq=a=>mul(a,a),neg=a=>C("neg",a);
+const keys=(o,...k)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
+const literal=/^-?\d{1,18}(?:\/[1-9]\d{0,17})?$/;
+function read(v){if(typeof v!=="string"||!literal.test(v))throw Error("literal");return R.read(v);}
+const real=(p,q=Z,d=Z)=>({p,q,d});
+function endpoint(t){
+ if(t===null)return null;
+ if(!keys(t,"p","q","d"))throw Error("meja");
+ const p=read(t.p),q=read(t.q),d=read(t.d);
+ if(sign(d)<0)throw Error("domena");
+ return real(p,q,d);
+}
+// Eksaktni predznak u+v√d. Kvadriranje le pri nasprotnih predznakih.
+function sgn(u,v,d){
+ const a=sign(u),b=sign(v)*sign(d);
+ if(!b)return a;if(!a||a===b)return b;
+ return a*sign(sub(sq(u),mul(sq(v),d)));
+}
+// Primerjava tudi med različnima kvadratnima razširitvama.
+// A=(p-r)+q√d, B=-s√e. Če sta nasprotnega predznaka,
+// predznak A²-B² odloči, kateri absolutni člen prevlada.
+function compare(x,y){
+ const u=sub(x.p,y.p),v=x.q,d=x.d,w=neg(y.q),e=y.d;
+ const a=sgn(u,v,d),b=sign(w)*sign(e);
+ if(!a)return b;if(!b||a===b)return a;
+ const diff=sgn(sub(add(sq(u),mul(sq(v),d)),mul(sq(w),e)),mul(T,mul(u,v)),d);
+ return a*diff;
+}
+const encode=r=>r===null?null:{p:str(r.p),q:str(r.q),d:str(r.d)};
+const rels=new Set(["eq","ne","lt","le","gt","ge"]);
+const holds=(op,s)=>({eq:s===0,ne:s!==0,lt:s<0,le:s<=0,gt:s>0,ge:s>=0})[op];
+function unknown(){return {diagnostika:"brez_sodbe",razlog:"nepodprt_ali_neveljaven_vhod",dokazi:[]};}
+/** JSON {a,b,c,relacija,obmocje:"R",intervali:[{levo,desno,zaprtoLevo,zaprtoDesno}]}.
+ *  Meje p+q√d ali null za ustrezno neskončnost. Prazna unija je [].
+ *  Singleton je interval z enakima zaprtima mejama. Obrnjeni/prazni intervali niso veljaven vhod.
+ *  Vsi koeficienti in meje se preverijo pred sodbo; unija lahko vsebuje prekrivanja.
+ */
+export function preveriKvadratneIntervale(json){
+ if(typeof json!=="string"||json.length>8192)return unknown();
+ try{
+  const x=JSON.parse(json);
+  if(!keys(x,"a","b","c","relacija","obmocje","intervali")||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
+  const a=read(x.a),b=read(x.b),c=read(x.c),as=sign(a),bs=sign(b);
+  const intervals=x.intervali.map(t=>{
+   if(!keys(t,"levo","desno","zaprtoLevo","zaprtoDesno")||typeof t.zaprtoLevo!=="boolean"||typeof t.zaprtoDesno!=="boolean")throw Error("interval");
+   const l=endpoint(t.levo),r=endpoint(t.desno),lc=t.zaprtoLevo,rc=t.zaprtoDesno;
+   if(l===null&&lc||r===null&&rc)throw Error("neskoncnost");
+   if(l!==null&&r!==null){const cmp=compare(l,r);if(cmp>0||cmp===0&&!(lc&&rc))throw Error("prazen ali obrnjen");}
+   return {l,r,lc,rc};
+  });
+  const roots=[];
+  if(as===0){if(bs!==0)roots.push(real(div(neg(c),b)));}
+  else{
+   const D=sub(sq(b),mul(F,mul(a,c))),ds=sign(D);
+   if(ds===0)roots.push(real(div(neg(b),mul(T,a))));
+   if(ds>0){
+    const p=div(neg(b),mul(T,a)),q=div(I,mul(T,as>0?a:neg(a)));
+    roots.push(real(p,neg(q),D),real(p,q,D));
+   }
+  }
+  const ends=[...roots,...intervals.flatMap(t=>[t.l,t.r]).filter(t=>t!==null)].sort(compare);
+  const unique=ends.filter((v,i)=>i===0||compare(v,ends[i-1])!==0);
+  const idx=v=>{const i=unique.findIndex(u=>compare(u,v)===0);if(i<0)throw Error("meja");return 2*i+1;};
+  const ri=roots.map(idx),ii=intervals.map(t=>({...t,L:t.l===null?-1:idx(t.l),U:t.r===null?2*unique.length+1:idx(t.r)}));
+  // 2n+1 celic: odprti deli in enotočkovne meje. Predznak polinoma
+  // in članstvo v uniji sta na vsaki celici konstantna. Brez numeričnega vzorčenja.
+  const manjka=[],dodatne=[];
+  function cell(i){
+   if(i%2===1){const v=encode(unique[(i-1)/2]);return {levo:v,desno:v,zaprtoLevo:true,zaprtoDesno:true};}
+   return {levo:encode(unique[i/2-1]??null),desno:encode(unique[i/2]??null),zaprtoLevo:false,zaprtoDesno:false};
+  }
+  for(let i=0;i<=2*unique.length;i++){
+   let s;
+   if(as===0)s=bs===0?sign(c):i===ri[0]?0:i<ri[0]?-bs:bs;
+   else if(ri.includes(i))s=0;
+   else s=ri.length===2&&ri[0]<i&&i<ri[1]?-as:as;
+   const expected=holds(x.relacija,s),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
+   if(expected&&!actual)manjka.push(cell(i));
+   if(!expected&&actual)dodatne.push(cell(i));
+  }
+  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:"popolnost_intervalov_R",manjka,dodatne,celic:2*unique.length+1,dokazi:[]};
+ }catch{return unknown();}
+}
