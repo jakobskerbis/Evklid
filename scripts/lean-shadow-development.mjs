@@ -1,19 +1,10 @@
 // Development-only validation, never a blinded holdout or runtime gate.
 import assert from "node:assert/strict";
-import {readFileSync,openSync,closeSync,fstatSync,readSync} from "node:fs";
+import {readBounded as bounded} from "./lean-shadow-input.mjs";
 import {resolve,join} from "node:path";
 import {pathToFileURL} from "node:url";
 const [rootArg,...fixtures]=process.argv.slice(2);
 assert.ok(rootArg&&fixtures.length===2);
-function bounded(path,max){
- const fd=openSync(path,"r");
- try{
- const st=fstatSync(fd);assert.ok(st.isFile()&&st.size<=max);
- const b=Buffer.alloc(st.size+1);
- let n=0;while(n<b.length){const got=readSync(fd,b,n,b.length-n,null);if(!got)break;n+=got;}
- assert.equal(n,st.size);return b.subarray(0,n).toString("utf8");
- }finally{closeSync(fd);}
-}
 const root=resolve(rootArg);
 const {ustvariPVSenčniMost}=await import(pathToFileURL(join(root,"lean/jedro-matura-vr-pv-senca.mjs")).href);
 const bridge=ustvariPVSenčniMost(bounded(join(root,"lean/jedro-matura-vr.json"),16*1024*1024),bounded(join(root,"lean/Evklid/Jedro/MaturaVR.lean"),16*1024*1024));

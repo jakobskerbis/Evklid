@@ -1,13 +1,14 @@
 // Offline only: replace simulated evidence with actual pinned CAS worker results.
 import assert from "node:assert/strict";
 import { normalizeIntervalUnion } from "./lean-shadow-interval.mjs";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readBounded } from "./lean-shadow-input.mjs";
+import { writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve, join } from "node:path";
 const [root, fixture, output, modeArg] = process.argv.slice(2);
 assert.ok(process.argv.length===5||process.argv.length===6&&modeArg==="--normalize-intervals");
 const normalized=modeArg==="--normalize-intervals";
-const rows=JSON.parse(readFileSync(fixture,"utf8"));
+const rows=JSON.parse(readBounded(fixture,4*1024*1024));
 const advanced=rows.length===84 && rows.every(r=>r.cas && typeof r.topic==="string");
 assert.ok(advanced || rows.length===80);
 const requests=rows.map(({claim,truth,cas},i)=>{
