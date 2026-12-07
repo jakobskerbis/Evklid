@@ -1,6 +1,66 @@
 // Namenski offline pregled osnutka; ne produkcijski preverjevalnik in ne Lean elaborator.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+function astNapake(p){
+ const ast=p.predlog_runtime?.matematicni_ast;
+ if(ast===null||ast===undefined)return [];
+ const napake=[],vars=p.predlog_runtime.domene,arith=["add","sub","mul","div"];
+ function tip(t,depth=0){
+  if(!t||typeof t!=="object"||depth>32)return "bad";
+  if(t.op==="var")return Object.hasOwn(vars,t.ime)&&vars[t.ime]==="R"?"rat":"bad";
+  if(t.op==="rat")return typeof t.vrednost==="string"&&/^-?\d+(?:\/[1-9]\d*)?$/.test(t.vrednost)&&t.vrednost.length<=80?"rat":"bad";
+  if(!Array.isArray(t.args)||t.args.length!==2)return "bad";
+  const [a,b]=t.args.map(x=>tip(x,depth+1));
+  if(arith.includes(t.op)&&a==="rat"&&b==="rat")return "rat";
+  if(["eq","ne"].includes(t.op)&&a==="rat"&&b==="rat")return "bool";
+  if(t.op==="iff"&&a==="bool"&&b==="bool")return "bool";
+  return "bad";
+ }
+ if(!/^NUM-01[3-8]$/.test(p.id)||ast.razlicica!==1||ast.odobreno!==false||ast.lean_izrek!==p.lean_izrek)napake.push("neveljaven AST ali odobritev "+p.id);
+ if(!Array.isArray(ast.pogoji)||ast.pogoji.some(t=>tip(t)!=="bool")||tip(ast.trditev)!=="bool")napake.push("neveljaven tip AST "+p.id);
+ const expected=(p.predlog_runtime.glavna_veja.predpostavke||[]).map(g=>({op:g.op,args:[{op:"var",ime:g.levo},{op:"rat",vrednost:g.desno?.vrednost}]}));
+ if(JSON.stringify(ast.pogoji)!==JSON.stringify(expected))napake.push("neskladni pogoji AST "+p.id);
+ return napake;
+}
+function racunAST(p,values){
+ // Closed arithmetic only, exact rationals with BigInt. No parser or evaluation of user strings.
+ function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b!==0n){const t=a%b;a=b;b=t;}return a;}
+ function rat(n,d){if(d===0n)throw Error("domena");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];}
+ function read(x){if(typeof x!=="string"||x.length>80||! /^-?\d+(?:\/[1-9]\d*)?$/.test(x))throw Error("neznano");const [n,d="1"]=x.split("/");return rat(BigInt(n),BigInt(d));}
+ function ev(t){if(t.op==="var"){if(!Object.hasOwn(values,t.ime))throw Error("neznano");return read(values[t.ime]);}if(t.op==="rat")return read(t.vrednost);
+  const a=ev(t.args[0]),b=ev(t.args[1]);
+  if(t.op==="iff")return a===b;
+  const [n,d]=a,[m,e]=b;
+  switch(t.op){case "add":return rat(n*e+m*d,d*e);case "sub":return rat(n*e-m*d,d*e);case "mul":return rat(n*m,d*e);case "div":return rat(n*e,d*m);case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;default:throw Error("neznano");}}
+ try{if(astNapake(p).length)return "brez_sodbe";const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";if(!Object.keys(p.predlog_runtime.domene).every(k=>Object.hasOwn(values,k)))return "brez_sodbe";for(const v of Object.keys(p.predlog_runtime.domene))read(values[v]);if(!ast.pogoji.every(t=>ev(t)===true))return "neveljavna_domena";return ev(ast.trditev)===true?"drzi":"ne_drzi";}
+ catch(e){return e.message==="domena"?"neveljavna_domena":"brez_sodbe";}
+}
+function testUlomki(d){
+ const out={primeri:0,veljavni:0,neveljavna_domena:0,napake:[],po_pravilih:{},dodatni:0};
+ const vals=["-2","-1","0","1","2"], fractions=["-3/2","-1/3","0","2/3","5/2"];
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)){
+  const keys=Object.keys(p.predlog_runtime.domene),row={primeri:0,veljavni:0,neveljavna_domena:0};
+  function check(v){
+   const zero=k=>v[k]==="0";
+   const invalid=zero("b")||(p.id!=="NUM-017"&&zero("d"))||(["NUM-016","NUM-017"].includes(p.id)&&zero("c"));
+   const expected=invalid?"neveljavna_domena":"drzi";
+   const got=racunAST(p,v);out.primeri++;row.primeri++;
+   if(got!==expected)out.napake.push({id:p.id,v,expected,got});
+   if(got==="drzi"){out.veljavni++;row.veljavni++;}else if(got==="neveljavna_domena"){out.neveljavna_domena++;row.neveljavna_domena++;}
+  }
+  function grid(set,idx=0,v={}){if(idx===keys.length){check(v);return;}for(const value of set)grid(set,idx+1,{...v,[keys[idx]]:value});}
+  grid(vals);grid(fractions);out.po_pravilih[p.id]=row;
+  const known=Object.fromEntries(keys.map(k=>[k,"1"]));
+  for(const [label,mut,expected] of [
+   ["manjka vrednost",(q,v)=>delete v.b,"brez_sodbe"],
+   ["neveljaven zapis",(q,v)=>v.b="1/0","brez_sodbe"],
+   ["manjka pogoj",(q,v)=>q.predlog_runtime.matematicni_ast.pogoji.pop(),"brez_sodbe"],
+   ["neveljaven operator",(q,v)=>q.predlog_runtime.matematicni_ast.trditev.op="eval","brez_sodbe"],
+   ["lažna trditev",(q,v)=>{q.predlog_runtime.matematicni_ast.trditev={op:"eq",args:[{op:"rat",vrednost:"1"},{op:"rat",vrednost:"2"}]};},"ne_drzi"]
+  ]){const q=JSON.parse(JSON.stringify(p)),v={...known};mut(q,v);const got=racunAST(q,v);out.dodatni++;if(got!==expected)out.napake.push({id:p.id,label,expected,got});}
+ }
+ return out;
+}
 function preglej(d,src,preveriKandidata=null){
  const errors=[],prefix="Evklid.Jedro.MaturaVR.",registry=new Map(),ids=new Set(),candidates=new Set();
  const declarations=[...src.matchAll(/^theorem\s+([A-Za-z0-9_']+)\s/gm)].map(x=>prefix+x[1]);
@@ -24,7 +84,8 @@ function preglej(d,src,preveriKandidata=null){
   for(const name of p.kandidati_izrekov||[]){if(typeof name!=="string"||!/^Evklid\.Lekcije\.[\w']+\.[\w']+\.[\w']+$/.test(name))fail("neveljaven kandidat "+p.id+": "+name);else candidates.add(name);}
   const s=p.predlog_runtime;
   if(s){
-   if(s.odobreno!==false||s.status!=="osnutek_neizveden"||s.matematicni_ast!==null)fail("neodobrena runtime specifikacija "+p.id);
+   if(s.odobreno!==false||s.status!=="osnutek_neizveden")fail("neodobrena runtime specifikacija "+p.id);
+   errors.push(...astNapake(p));
    if(!s.domene||!s.glavna_veja||!Array.isArray(s.glavna_veja.predpostavke))fail("nepopoln predlog "+p.id);
    for(const g of s.glavna_veja?.predpostavke||[])if(!["eq","ne","lt","le","gt","ge","has_deriv_at"].includes(g.op))fail("neznan operator predpostavke "+p.id);
    if(!Array.isArray(s.primeri)||s.primeri.length!==3||!["pozitivni","negativni","robni"].every(k=>s.primeri.some(x=>x.vrsta===k&&x.status==="opis_neizvedeno")))fail("nepopolni testni opisi "+p.id);
@@ -68,5 +129,6 @@ function kandidat(name){
 }
 const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:null);
 const tests=samopreizkus(data,source);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh))process.exitCode=1;
+const ulomki=testUlomki(data);
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length)process.exitCode=1;
