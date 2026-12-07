@@ -51,6 +51,25 @@ function testAnalizaPV(registry,source){
  test("periodicne",trig("tan(x)=0","1/2*pi+1*k*pi"),"ne_drzi");
  test("periodicne",trig("cos(x)=2","none"),"drzi");
  test("periodicne",trig("cos(x)=2","0*pi+2*k*pi"),"ne_drzi");
+ // Ordinary exact periodic forms: equivalent coefficients, never guessed.
+ for(const [eq,v,e] of [
+  ["sin(x)=0","k*pi","drzi"],["sin(x)=0","2*k*pi","ne_drzi"],
+  ["cos(x)=0","pi/2+k*pi","drzi"],["cos(x)=0","k*pi","ne_drzi"],
+  ["tan(x)=0","k*pi","drzi"],["tan(x)=0","2*k*pi","ne_drzi"],
+  ["sin(2*x)=0","k*pi/2","drzi"],["sin(2*x)=0","k*pi","ne_drzi"],
+  ["cos(2*x)=1","k*pi","drzi"],["cos(2*x)=1","2*k*pi","ne_drzi"],
+  ["sin(x)=1","pi/2+2*k*pi","drzi"],["sin(x)=1","pi/2+k*pi","ne_drzi"],
+  ["sin(x)=-1","-pi/2+2*k*pi","drzi"],["sin(x)=-1","pi/2+2*k*pi","ne_drzi"],
+  ["cos(x)=-1","pi+2*k*pi","drzi"],["cos(x)=-1","2*k*pi","ne_drzi"],
+  ["tan(x)=1","pi/4+k*pi","drzi"],["tan(x)=1","pi/4+2*k*pi","ne_drzi"],
+  ["sin(x)=1/2","pi/6+2*k*pi,5*pi/6+2*k*pi","drzi"],["sin(x)=1/2","pi/6+2*k*pi","ne_drzi"],
+  ["cos(x)=1/2","pi/3+2*k*pi,-pi/3+2*k*pi","drzi"],["cos(x)=1/2","pi/3+2*k*pi","ne_drzi"],
+  ["sin(3*x)=0","k*pi/3","drzi"],["sin(3*x)=0","2*k*pi/3","ne_drzi"],
+  ["cos(3*x)=0","pi/6+k*pi/3","drzi"]
+ ])test("periodicne-obicajne",trig(eq,v),e);
+ test("periodicne-obicajne",{...trig("sin(3*x)=0","k*pi/3"),zapis:"resi: sin(3*x)=0 | x | 0*pi+1/3*k*pi"},"drzi");
+ test("periodicne-obicajne",{...trig("sin(3*x)=0","k*pi/3"),zapis:"resi: sin(3*x)=0 | x | 2*k*pi/3"},"brez_sodbe");
+ for(const v of ["k*pi/0","-k*pi","k*pi/3+pi","1 2*k*pi","k*p i","k*pi/3/2","pi/2+0*k*pi","pi/2+1*k*pi+pi","k*pi/1000000000000","k*pi/2.5","k*pi/(2)"])test("periodicne-nepodprto",trig("sin(x)=0",v),"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
