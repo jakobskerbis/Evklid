@@ -7,22 +7,30 @@ function astNapake(p){
  const napake=[],vars=p.predlog_runtime.domene,arith=["add","sub","mul","div"];
  function tip(t,depth=0){
   if(!t||typeof t!=="object"||depth>32)return "bad";
-  if(t.op==="var")return Object.hasOwn(vars,t.ime)&&vars[t.ime]==="R"?"rat":"bad";
+  if(t.op==="var")return vars&&Object.hasOwn(vars,t.ime)&&vars[t.ime]==="R"?"rat":"bad";
   if(t.op==="rat")return typeof t.vrednost==="string"&&/^-?\d+(?:\/[1-9]\d*)?$/.test(t.vrednost)&&t.vrednost.length<=80?"rat":"bad";
   if(!Array.isArray(t.args)||t.args.length!==2)return "bad";
   const [a,b]=t.args.map(x=>tip(x,depth+1));
   if(arith.includes(t.op)&&a==="rat"&&b==="rat")return "rat";
-  if(["eq","ne"].includes(t.op)&&a==="rat"&&b==="rat")return "bool";
-  if(t.op==="iff"&&a==="bool"&&b==="bool")return "bool";
+  if(["eq","ne","lt","le","gt","ge"].includes(t.op)&&a==="rat"&&b==="rat")return "bool";
+  if(["iff","implies","or","and"].includes(t.op)&&a==="bool"&&b==="bool")return "bool";
   return "bad";
  }
- if(!/^NUM-01[3-8]$/.test(p.id)||ast.razlicica!==1||ast.odobreno!==false||ast.lean_izrek!==p.lean_izrek)napake.push("neveljaven AST ali odobritev "+p.id);
- if(!Array.isArray(ast.pogoji)||ast.pogoji.some(t=>tip(t)!=="bool")||tip(ast.trditev)!=="bool")napake.push("neveljaven tip AST "+p.id);
- const expected=(p.predlog_runtime.glavna_veja.predpostavke||[]).map(g=>({op:g.op,args:[{op:"var",ime:g.levo},{op:"rat",vrednost:g.desno?.vrednost}]}));
- if(JSON.stringify(ast.pogoji)!==JSON.stringify(expected))napake.push("neskladni pogoji AST "+p.id);
+ if(ast.odobreno!==false||ast.lean_izrek!==p.lean_izrek)napake.push("neveljaven AST ali odobritev "+p.id);
+ const expected=(p.predlog_runtime.glavna_veja?.predpostavke||[]).map(g=>({op:g.op,args:[{op:"var",ime:g.levo},{op:"rat",vrednost:g.desno?.vrednost}]}));
+ function valid(v){return v&&Array.isArray(v.pogoji)&&v.pogoji.every(t=>tip(t)==="bool")&&tip(v.trditev)==="bool";}
+ if(ast.razlicica===1){
+  if(!/^NUM-01[3-8]$/.test(p.id)||!valid(ast))napake.push("neveljaven tip AST "+p.id);
+  if(JSON.stringify(ast.pogoji)!==JSON.stringify(expected))napake.push("neskladni pogoji AST "+p.id);
+ }else if(ast.razlicica===2){
+  const rs=["lt","le","gt","ge"], signs=["poz","neg","nic"];
+  const wanted={"ALG-012":["pristevanje","mnozenje"],"ALG-013":["nenicelni","nicelni"],"ALG-014":["pristevanje_lt","pristevanje_le","mnozenje_poz_lt","mnozenje_poz_le","mnozenje_neg_lt","mnozenje_neg_le"],"ALG-015":signs.flatMap(s=>rs.map(r=>s+"_"+r)),"ALG-016":["naprej","obe_veji"],"ALG-017":["krizni_produkt"],"ALG-018":signs.slice(0,2).flatMap(s=>rs.map(r=>s+"_"+r))}[p.id];
+  if(!wanted||!Array.isArray(ast.veje)||ast.veje.some(v=>!valid(v))||JSON.stringify(ast.veje.map(v=>v.id).sort())!==JSON.stringify(wanted.slice().sort()))napake.push("neveljavne ali manjkajoce veje "+p.id);
+  if(JSON.stringify(ast.veje?.[0]?.pogoji)!==JSON.stringify(expected))napake.push("neskladni pogoji glavne veje "+p.id);
+ }else napake.push("neznana razlicica AST "+p.id);
  return napake;
 }
-function racunAST(p,values){
+function racunAST(p,values,veja=null){
  // Closed arithmetic only, exact rationals with BigInt. No parser or evaluation of user strings.
  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b!==0n){const t=a%b;a=b;b=t;}return a;}
  function rat(n,d){if(d===0n)throw Error("domena");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];}
@@ -30,15 +38,54 @@ function racunAST(p,values){
  function ev(t){if(t.op==="var"){if(!Object.hasOwn(values,t.ime))throw Error("neznano");return read(values[t.ime]);}if(t.op==="rat")return read(t.vrednost);
   const a=ev(t.args[0]),b=ev(t.args[1]);
   if(t.op==="iff")return a===b;
+  if(t.op==="implies")return !a||b;
+  if(t.op==="or")return a||b;
+  if(t.op==="and")return a&&b;
   const [n,d]=a,[m,e]=b;
-  switch(t.op){case "add":return rat(n*e+m*d,d*e);case "sub":return rat(n*e-m*d,d*e);case "mul":return rat(n*m,d*e);case "div":return rat(n*e,d*m);case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;default:throw Error("neznano");}}
- try{if(astNapake(p).length)return "brez_sodbe";const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";if(!Object.keys(p.predlog_runtime.domene).every(k=>Object.hasOwn(values,k)))return "brez_sodbe";for(const v of Object.keys(p.predlog_runtime.domene))read(values[v]);if(!ast.pogoji.every(t=>ev(t)===true))return "neveljavna_domena";return ev(ast.trditev)===true?"drzi":"ne_drzi";}
+  switch(t.op){case "add":return rat(n*e+m*d,d*e);case "sub":return rat(n*e-m*d,d*e);case "mul":return rat(n*m,d*e);case "div":return rat(n*e,d*m);case "eq":return n===m&&d===e;case "ne":return n!==m||d!==e;case "lt":return n*e<m*d;case "le":return n*e<=m*d;case "gt":return n*e>m*d;case "ge":return n*e>=m*d;default:throw Error("neznano");}}
+ try{if(astNapake(p).length)return "brez_sodbe";const ast=p.predlog_runtime.matematicni_ast;if(!ast)return "brez_sodbe";if(!Object.keys(p.predlog_runtime.domene).every(k=>Object.hasOwn(values,k)))return "brez_sodbe";for(const v of Object.keys(p.predlog_runtime.domene))read(values[v]);const rule=ast.razlicica===1?ast:ast.veje.find(v=>v.id===veja);if(!rule)return "brez_sodbe";if(!rule.pogoji.every(t=>ev(t)===true))return ast.razlicica===1?"neveljavna_domena":"pogoj_ne_drzi";return ev(rule.trditev)===true?"drzi":"ne_drzi";}
  catch(e){return e.message==="domena"?"neveljavna_domena":"brez_sodbe";}
+}
+function testAlgebra(d){
+ const out={primeri:0,veljavni:0,pogoj_ne_drzi:0,napake:[],po_pravilih:{},dodatni:0};
+ const vals=["-2","-1","0","1","2"],fractions=["-3/2","-1/3","0","2/3","5/2"];
+ const sign=s=>s==="0"?0:s.startsWith("-")?-1:1;
+ // Independent guard oracle based on the school-case classification, not the AST.
+ function applicable(id,branch,v){
+  switch(id){case "ALG-012":return branch==="pristevanje"||sign(v.c)!==0;
+   case "ALG-013":return branch==="nicelni"?sign(v.a)===0:sign(v.a)!==0;
+   case "ALG-014":return branch.startsWith("pristevanje")||(branch.includes("_poz_")?sign(v.c)>0:sign(v.c)<0);
+   case "ALG-015":return branch.startsWith("poz_")?sign(v.a)>0:branch.startsWith("neg_")?sign(v.a)<0:sign(v.a)===0;
+   case "ALG-016":return true;
+   case "ALG-017":return sign(v.q)!==0&&sign(v.s)!==0;
+   case "ALG-018":return branch.startsWith("poz_")?sign(v.q)>0:sign(v.q)<0;
+   default:throw Error("id");}
+ }
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast?.razlicica===2)){
+  const keys=Object.keys(p.predlog_runtime.domene),bs=p.predlog_runtime.matematicni_ast.veje,row={primeri:0,veljavni:0,pogoj_ne_drzi:0};
+  function grid(set,idx=0,v={}){if(idx!==keys.length){for(const value of set)grid(set,idx+1,{...v,[keys[idx]]:value});return;}
+   for(const b of bs){const expected=applicable(p.id,b.id,v)?"drzi":"pogoj_ne_drzi";const got=racunAST(p,v,b.id);out.primeri++;row.primeri++;if(got!==expected)out.napake.push({id:p.id,veja:b.id,v,expected,got});if(got==="drzi"){out.veljavni++;row.veljavni++;}else if(got==="pogoj_ne_drzi"){out.pogoj_ne_drzi++;row.pogoj_ne_drzi++;}}
+  }
+  grid(vals);grid(fractions);out.po_pravilih[p.id]=row;
+  const copy=()=>JSON.parse(JSON.stringify(p)),known=Object.fromEntries(keys.map(k=>[k,"1"])),id=bs[0].id;
+  for(const [label,mut] of [["manjka veja",(q,v)=>q.predlog_runtime.matematicni_ast.veje.pop()],["neznan operator",(q,v)=>q.predlog_runtime.matematicni_ast.veje[0].trditev.op="eval"],["manjka vrednost",(q,v)=>delete v[keys[0]]]]){
+   const q=copy(),v={...known};mut(q,v);const got=racunAST(q,v,id);out.dodatni++;if(got!=="brez_sodbe")out.napake.push({id:p.id,label,got});
+  }
+ }
+ // Counterexamples to three specifically incorrect transformations. They must be rejected,
+ // even though the mutated tree is type-correct.
+ const cases=[
+ ["ALG-014","mnozenje_neg_lt",{a:"1",b:"2",c:"-1"},v=>{v.trditev.args[1].op="lt";}],
+ ["ALG-016","obe_veji",{a:"-3",b:"3"},v=>{v.trditev.args[1]=v.trditev.args[1].args[0];}],
+ ["ALG-015","neg_lt",{a:"-1",b:"1",x:"2"},v=>{v.trditev.args[1].op="lt";}]
+ ];
+ for(const [id,bid,values,mut] of cases){const p=JSON.parse(JSON.stringify(d.pravila.find(p=>p.id===id)));mut(p.predlog_runtime.matematicni_ast.veje.find(v=>v.id===bid));const got=racunAST(p,values,bid);out.dodatni++;if(got!=="ne_drzi")out.napake.push({id,bid,got});}
+ return out;
 }
 function testUlomki(d){
  const out={primeri:0,veljavni:0,neveljavna_domena:0,napake:[],po_pravilih:{},dodatni:0};
  const vals=["-2","-1","0","1","2"], fractions=["-3/2","-1/3","0","2/3","5/2"];
- for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast)){
+ for(const p of d.pravila.filter(p=>p.predlog_runtime?.matematicni_ast?.razlicica===1)){
   const keys=Object.keys(p.predlog_runtime.domene),row={primeri:0,veljavni:0,neveljavna_domena:0};
   function check(v){
    const zero=k=>v[k]==="0";
@@ -130,5 +177,6 @@ function kandidat(name){
 const result=preglej(data,source,process.argv.includes('--kandidati')?kandidat:null);
 const tests=samopreizkus(data,source);
 const ulomki=testUlomki(data);
-console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki},null,2));
-if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length)process.exitCode=1;
+const algebra=testAlgebra(data);
+console.log(JSON.stringify({...result,sha256_lean:createHash('sha256').update(source).digest('hex'),sha256_json:createHash('sha256').update(json).digest('hex'),samopreizkus:tests,ulomki,algebra},null,2));
+if(result.errors.length||tests.some(t=>!t.uspeh)||ulomki.napake.length||algebra.napake.length)process.exitCode=1;

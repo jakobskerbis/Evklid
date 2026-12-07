@@ -21,7 +21,9 @@
       "novi_zaprti_primeri": 25,
       "testni_opisi": 90,
       "status": "osnutek_nepreveden",
-      "ast_ulomki": 6
+      "ast_ulomki": 6,
+      "ast_algebra": 7,
+      "ast_algebra_veje": 33
     }
   },
   "pravila": [
@@ -3055,7 +3057,133 @@
           "desno": "a+c=b+c",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "pristevanje",
+              "pogoji": [],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mnozenje",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "c"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_012",
+          "odobreno": false
+        },
         "opomba": "Prištevanje: brez pogoja. Množenje: c≠0; pri c=0 ni obrata.",
         "primeri": [
           {
@@ -3080,7 +3208,7 @@
         "prica_lean": [
           "example : ¬ ((1:ℝ)=2 ↔ 1*0=2*0) := by norm_num"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3136,7 +3264,165 @@
           "desno": "x=-b/a",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "nenicelni",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nicelni",
+              "pogoji": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_013",
+          "odobreno": false
+        },
         "opomba": "Posebej klasificiraj a=0, b=0 in b≠0.",
         "primeri": [
           {
@@ -3163,7 +3449,7 @@
           "example := (alg_013 0 0 7).2 rfl",
           "example := (alg_013 0 1 7).2 rfl"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3224,7 +3510,387 @@
           "desno": "a*c<b*c",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "mnozenje_poz_lt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "c"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pristevanje_lt",
+              "pogoji": [],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mnozenje_neg_lt",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "c"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pristevanje_le",
+              "pogoji": [],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mnozenje_poz_le",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "c"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mnozenje_neg_le",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "c"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_014",
+          "odobreno": false
+        },
         "opomba": "Loči c<0 (obrat znaka), prištevanje in nestriktno relacijo.",
         "primeri": [
           {
@@ -3250,7 +3916,7 @@
           "example := (alg_014 1 2 (-3)).2.2.2 (by norm_num)",
           "example : ¬ ((1:ℝ)<2 ↔ 1*0<2*0) := by norm_num"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3312,7 +3978,961 @@
           "desno": "x<(-b/a)",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "poz_lt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_le",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_gt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_ge",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_lt",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_le",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_gt",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_ge",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "x"
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nic_lt",
+              "pogoji": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nic_le",
+              "pogoji": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nic_gt",
+              "pogoji": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nic_ge",
+              "pogoji": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "a"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "ime": "a"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "x"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_015",
+          "odobreno": false
+        },
         "opomba": "Vseh 12 vej: 3 znaki a × 4 relacije.",
         "primeri": [
           {
@@ -3337,7 +4957,7 @@
         "prica_lean": [
           "example := (alg_015 0 0 7).2.2 rfl"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3382,7 +5002,146 @@
           "desno": "a^2=b^2",
           "smer": "naprej"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "naprej",
+              "pogoji": [],
+              "trditev": {
+                "op": "implies",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "a"
+                      },
+                      {
+                        "op": "var",
+                        "ime": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "obe_veji",
+              "pogoji": [],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "a"
+                          },
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "rat",
+                                "vrednost": "0"
+                              },
+                              {
+                                "op": "var",
+                                "ime": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_016",
+          "odobreno": false
+        },
         "opomba": "Obrat zahteva obe veji a=b ali a=-b; rešitve preveri v izvirniku.",
         "primeri": [
           {
@@ -3407,7 +5166,7 @@
         "prica_lean": [
           "example : ¬ (((-3:ℝ)^2=3^2) ↔ (-3:ℝ)=3) := by norm_num"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3471,7 +5230,111 @@
           "desno": "p*s=r*q",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "krizni_produkt",
+              "pogoji": [
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                },
+                {
+                  "op": "ne",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "s"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "r"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "s"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "s"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "r"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_017",
+          "odobreno": false
+        },
         "opomba": "Po reševanju preveri izvirna imenovalca.",
         "primeri": [
           {
@@ -3496,7 +5359,7 @@
         "prica_lean": [
           "example := alg_017 1 2 2 4 (by norm_num) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
@@ -3553,7 +5416,477 @@
           "desno": "p>0",
           "smer": "obe"
         },
-        "matematicni_ast": null,
+        "matematicni_ast": {
+          "razlicica": 2,
+          "veje": [
+            {
+              "id": "poz_gt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_lt",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_le",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "poz_ge",
+              "pogoji": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_lt",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_le",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_gt",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "neg_ge",
+              "pogoji": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "op": "var",
+                      "ime": "q"
+                    },
+                    {
+                      "op": "rat",
+                      "vrednost": "0"
+                    }
+                  ]
+                }
+              ],
+              "trditev": {
+                "op": "iff",
+                "args": [
+                  {
+                    "op": "ge",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "ime": "p"
+                          },
+                          {
+                            "op": "var",
+                            "ime": "q"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "le",
+                    "args": [
+                      {
+                        "op": "var",
+                        "ime": "p"
+                      },
+                      {
+                        "op": "rat",
+                        "vrednost": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "lean_izrek": "Evklid.Jedro.MaturaVR.alg_018",
+          "odobreno": false
+        },
         "opomba": "Pri q<0 obrni znak; q=0 nedoločen.",
         "primeri": [
           {
@@ -3578,7 +5911,7 @@
         "prica_lean": [
           "example := alg_018 0 (-2) (by norm_num)"
         ],
-        "manjkajo": "polni AST, strukturirane dodatne veje, dokaz preverjevalnika pogojev in neodvisna recenzija",
+        "manjkajo": "dokaz ujemanja vsake veje AST z elaboriranim Lean tipom; simbolne domene izvirnih izrazov, dokaz preverjevalnika pogojev in neodvisna recenzija. Offline preizkus na racionalnih vrednostih ni dokaz splošne veljavnosti.",
         "odobreno": false
       }
     },
