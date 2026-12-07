@@ -6,18 +6,19 @@ import { ucniPrimeri } from './jedro-matura-vr-ucni-primeri.mjs';
 import { preveriIzvirneIntervale } from './jedro-matura-vr-domena-ast.mjs';
 import { ustvariPVSenčniMost } from './jedro-matura-vr-pv-senca.mjs';
 const binary={add:"+",sub:"-",mul:"*",div:"/",pow:"^"},rels={eq:"=",lt:"<",le:"<=",gt:">",ge:">="};
-function render(t){
+function render(t,style){
  if(t.op==="var"&&t.ime==="x")return "x";
  if(t.op==="rat"&&/^-?\d+(?:\/[1-9]\d*)?$/.test(t.vrednost))return "("+t.vrednost+")";
- if(t.op==="sqrt")return "sqrt("+render(t.args[0])+")";
- if(t.op==="neg")return "-("+render(t.args[0])+")";
- if(Object.hasOwn(binary,t.op))return "("+render(t.args[0])+binary[t.op]+render(t.args[1])+")";
+ if(t.op==="log")return style==="visible"?"log_("+render(t.args[0],style)+")("+render(t.args[1],style)+")":"log("+render(t.args[1],style)+","+render(t.args[0],style)+")";
+ if(t.op==="sqrt")return "sqrt("+render(t.args[0],style)+")";
+ if(t.op==="neg")return "-("+render(t.args[0],style)+")";
+ if(Object.hasOwn(binary,t.op))return "("+render(t.args[0],style)+binary[t.op]+render(t.args[1],style)+")";
  throw Error("nepodprt izraz");
 }
-function endpoint(p){if(!p||p.q!=="0"||p.d!=="0")throw Error("neracionalna meja");return p.p;}
+function endpoint(p){if(!p)throw Error("meja");if(p.q==="0")return p.p;const negative=p.q.startsWith("-"),q=negative?p.q.slice(1):p.q;return p.p+(negative?"-":"+")+q+"*sqrt("+p.d+")";}
 function representation(r){
  const rel=rels[r.t.op];if(!rel)throw Error("relacija");
- const eq=rel==="=",f=render(r.t.args[0])+rel+render(r.t.args[1]),a=r.answer;
+ const eq=rel==="=",f=render(r.t.args[0],"visible")+rel+render(r.t.args[1],"visible"),fm=render(r.t.args[0],"machine")+rel+render(r.t.args[1],"machine"),a=r.answer;
  let visible,machine;
  if(!a.length){visible="{}";machine="none";}
  else if(a.length===1&&a[0].levo===null&&a[0].desno===null){visible="R";machine="all";}
@@ -27,7 +28,7 @@ function representation(r){
  }else{
   visible=a.map(t=>{if(t.zaprtoLevo&&t.zaprtoDesno&&t.levo&&t.desno&&JSON.stringify(t.levo)===JSON.stringify(t.desno))return "{"+endpoint(t.levo)+"}";return (t.zaprtoLevo?"[":"(")+(t.levo===null?"-oo":endpoint(t.levo))+","+(t.desno===null?"oo":endpoint(t.desno))+(t.zaprtoDesno?"]":")");}).join(" U ");machine=visible;
  }
- return novaTrditev({id:r.id,vrsta:eq?"enacba":"neenacba",besedilo:f+"; x in "+visible,zapis:(eq?"resi":"neenacba")+": "+f+" | x | "+machine});
+ return novaTrditev({id:r.id,vrsta:eq?"enacba":"neenacba",besedilo:f+"; x in "+visible,zapis:(eq?"resi":"neenacba")+": "+fm+" | x | "+machine});
 }
 function benchmarkPV(registry,source){
  const most=ustvariPVSenčniMost(registry,source),rows=ucniPrimeri(),out={odgovori:rows.length,ast:0,besedilni:0,niZapisa:0,brezSodbe:0,poPodrocjih:{},errors:[]};
