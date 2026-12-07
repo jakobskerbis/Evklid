@@ -61,14 +61,23 @@ function unknown(){return {diagnostika:"brez_sodbe",razlog:"nepodprt_ali_nevelja
  *  Singleton je interval z enakima zaprtima mejama. Obrnjeni/prazni intervali niso veljaven vhod.
  *  Vsi koeficienti in meje se preverijo pred sodbo; unija lahko vsebuje prekrivanja.
  */
-function preveriIntervale(json,racionalna,korenska=false){
+function preveriIntervale(json,racionalna,korenska=false,monotona=null){
  if(typeof json!=="string"||json.length>8192)return unknown();
  try{
   const x=JSON.parse(json);
-  if(!(korenska?keys(x,"a","b","c","desna","relacija","obmocje","intervali"):racionalna?keys(x,"a","b","c","imenovalec","izlocitve","relacija","obmocje","intervali"):keys(x,"a","b","c","relacija","obmocje","intervali"))||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
+  if(!(monotona?keys(x,"a","b","c","desna","osnova","relacija","obmocje","intervali"):korenska?keys(x,"a","b","c","desna","relacija","obmocje","intervali"):racionalna?keys(x,"a","b","c","imenovalec","izlocitve","relacija","obmocje","intervali"):keys(x,"a","b","c","relacija","obmocje","intervali"))||x.obmocje!=="R"||!rels.has(x.relacija)||!Array.isArray(x.intervali)||x.intervali.length>16)return unknown();
   const a=read(x.a),b=read(x.b),c=read(x.c);
   const num=polinom(a,b,c);
-  let den=polinom(Z,Z,I),excluded=[],difference=null;
+  let den=polinom(Z,Z,I),excluded=[],difference=null,smer=1;
+  if(monotona){
+   if(!keys(x.desna,"a","b","c"))return unknown();
+   const base=read(x.osnova);
+   smer=sign(sub(base,I));
+   if(sign(base)<=0||monotona==="log"&&smer===0)return unknown();
+   const u=read(x.desna.a),v=read(x.desna.b),w=read(x.desna.c);
+   den=polinom(u,v,w);
+   difference=polinom(sub(a,u),sub(b,v),sub(c,w));
+  }
   if(korenska){
    if(!keys(x.desna,"b","c"))return unknown();
    const v=read(x.desna.b),w=read(x.desna.c);
@@ -102,16 +111,16 @@ function preveriIntervale(json,racionalna,korenska=false){
   }
   for(let i=0;i<=2*unique.length;i++){
    const ns=predznak(num,nr,i),ds=predznak(den,dr,i);
-   const domain=korenska?ns>=0:ds!==0&&!ex.includes(i);
+   const domain=monotona?(monotona==="log"?ns>0&&ds>0:true):korenska?ns>=0:ds!==0&&!ex.includes(i);
    // sqrt(U) - V is positive for V<0 whenever U>=0.
    // Otherwise the sign of U-V² is exactly its sign (including both zero).
-   const s=korenska?(ds<0?1:predznak(difference,kr,i)):ns*ds;
+   const s=monotona?smer*predznak(difference,kr,i):korenska?(ds<0?1:predznak(difference,kr,i)):ns*ds;
    const expected=domain&&holds(x.relacija,s),actual=ii.some(t=>(i>t.L||i===t.L&&t.lc)&&(i<t.U||i===t.U&&t.rc));
    if(!domain&&actual)nedovoljene.push(cell(i));
    if(expected&&!actual)manjka.push(cell(i));
    if(!expected&&actual)dodatne.push(cell(i));
   }
-  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:korenska?"popolnost_korenskih_intervalov_R":racionalna?"popolnost_racionalnih_intervalov_R":"popolnost_intervalov_R",manjka,dodatne,...(racionalna||korenska?{nedovoljene}:{}),celic:2*unique.length+1,dokazi:[]};
+  return {diagnostika:manjka.length||dodatne.length?"ne_drzi":"drzi",obseg:monotona==="log"?"popolnost_logaritemskih_intervalov_R":monotona==="exp"?"popolnost_eksponentnih_intervalov_R":korenska?"popolnost_korenskih_intervalov_R":racionalna?"popolnost_racionalnih_intervalov_R":"popolnost_intervalov_R",manjka,dodatne,...(racionalna||korenska||monotona?{nedovoljene}:{}),celic:2*unique.length+1,dokazi:[]};
  }catch{return unknown();}
 }
 
@@ -134,3 +143,9 @@ export function izlocitvePolinoma(p){
 // sqrt(a*x²+b*x+c) relacija (desna.b*x+desna.c), na celotni R.
 // Ne predpostavi nenegativnosti desne strani pri kvadriranju.
 export function preveriKorenskeIntervale(json){return preveriIntervale(json,false,true);}
+
+// Enaka pozitivna racionalna osnova; U,V polinoma stopnje največ 2.
+// Eksponenti so realni; pri osnovi 1 je eksponentna relacija konstantna.
+// Logaritemska osnova 1 je nedovoljena, oba argumenta morata biti strogo pozitivna.
+export function preveriEksponentneIntervale(json){return preveriIntervale(json,false,false,"exp");}
+export function preveriLogaritemskeIntervale(json){return preveriIntervale(json,false,false,"log");}
