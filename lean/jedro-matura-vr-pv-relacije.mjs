@@ -1,5 +1,6 @@
 // Ozek ASCII presek vidnih relacij in ukazov RACUN. Izvirni AST pred
-// poenostavitvijo; brez decimalnih vejic, implicitnega množenja ali log konvencij.
+// poenostavitvijo; brez decimalnih vejic in implicitnega množenja.
+// Vidni log_(b)(u) in strojni log(u,b) sta namensko ločeni konvenciji.
 const rels={"=":"eq","<":"lt","<=":"le",">":"gt",">=":"ge"};
 const literal=/^-?\d{1,18}(?:\/[1-9]\d{0,17})?$/;
 const N=v=>({op:"rat",vrednost:v});
@@ -78,11 +79,11 @@ function set(s,eq,visible){
  }
  return out;
 }
-// Ujemanje AST, neznanke in racionalnih kandidatov. Namenoma strogo
+// Ujemanje AST, neznanke in eksaktnih kandidatov. Namenoma strogo
 // ujemanje vrstnega reda intervalov; drugačni enakovredni zapisi -> brez sodbe.
 export function zahtevaRelacije(t){
  try{
-  if(typeof t.besedilo!=="string"||typeof t.zapis!=="string"||t.besedilo.length>2048||t.zapis.length>2048)return null;
+  if(typeof t.besedilo!=="string"||typeof t.zapis!=="string"||t.besedilo.length>2048||t.zapis.length>2048||/[\r\n]/.test(t.besedilo+t.zapis))return null;
   const eq=t.vrsta==="enacba";
   if(!eq&&t.vrsta!=="neenacba")return null;
   const v=/^([^;]+);[ \t]*([a-z])[ \t]+in[ \t]+([^;\r\n]+)$/.exec(t.besedilo);
@@ -99,7 +100,7 @@ export function zahtevaRelacije(t){
 // videti obe relaciji, simbol <=> in neznanko. Oba AST sta enaka strojnemu zapisu.
 export function zahtevaKoraka(t){
  try{
-  if(typeof t.besedilo!=="string"||typeof t.zapis!=="string"||t.besedilo.length>2048||t.zapis.length>2048)return null;
+  if(typeof t.besedilo!=="string"||typeof t.zapis!=="string"||t.besedilo.length>2048||t.zapis.length>2048||/[\r\n]/.test(t.besedilo+t.zapis))return null;
   const v=/^([^;]+?)[ \t]*<=>[ \t]*([^;]+);[ \t]*([a-z])[ \t]+in[ \t]+R$/.exec(t.besedilo);
   const m=/^korak:[ \t]*([^|]+)\|([^|]+)\|[ \t]*([a-z])[ \t]*\|[ \t]*R[ \t]*$/.exec(t.zapis);
   if(!v||!m||v[3]!==m[3])return null;
