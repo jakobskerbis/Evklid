@@ -1,6 +1,5 @@
-"""Offline Linux process supervisor; no runtime imports or user traffic."""
+"""Offline Linux supervisor for trusted executable fixtures, not a sandbox."""
 import asyncio
-import json
 import os
 import resource
 import signal
@@ -42,24 +41,37 @@ class Supervisor:
                     chunk = await proc.stdout.read(4096)
                     if not chunk:
                         break
-                    data.extend(chunk)
-                    if len(data) > MAX_OUTPUT:
+                    if len(data) + len(chunk) > MAX_OUTPUT:
                         raise ValueError("output_limit")
+                    data.extend(chunk)
                 await proc.wait()
                 return data
-            data = await asyncio.wait_for(exchange(), MAX_WALL)
+            remaining = MAX_WALL - (time.monotonic()-start)
+            data = await asyncio.wait_for(exchange(), max(0, remaining))
             if proc.returncode != 0:
                 return {"status": "abstain", "reason": "worker_failure"}
             return {"status": "ok", "output": data.decode("utf8"), "latency_ms": (time.monotonic()-start)*1000}
         except asyncio.TimeoutError:
             return {"status": "abstain", "reason": "timeout"}
-        except (OSError, ValueError, UnicodeError):
+        except ValueError as exc:
+            return {"status": "abstain", "reason": "output_limit" if str(exc) == "output_limit" else "worker_failure"}
+        except (OSError, UnicodeError):
             return {"status": "abstain", "reason": "worker_failure"}
         finally:
-            if proc is not None and proc.returncode is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                await proc.wait()
-            self.busy = False
+            try:
+                if proc is not None:
+                    # Kill the group even if its leader already exited. A child
+                    # may still own the stdout pipe. Drain without retaining bytes.
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    if proc.stdin is not None:
+                        proc.stdin.close()
+                    async def reap():
+                        while await proc.stdout.read(4096):
+                            pass
+                        await proc.wait()
+                    await asyncio.wait_for(reap(), 1.0)
+            finally:
+                self.busy = False

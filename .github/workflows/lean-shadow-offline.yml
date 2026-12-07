@@ -4,6 +4,7 @@ on:
     branches: [chatgpt/lean-jedro-integracija-rev]
     paths:
       - 'scripts/lean-shadow-*.mjs'
+      - 'scripts/lean-shadow-*.py'
       - 'scripts/fixtures/lean-shadow-*.json'
       - '.github/workflows/lean-shadow-offline.yml'
 permissions:
@@ -48,6 +49,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python3 scripts/lean-shadow-supervisor-test.py
       - run: python3 -m pip install sympy==1.14.0
       - name: Compare actual symbolic CAS verdicts
         run: |
