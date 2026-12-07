@@ -44,6 +44,7 @@ function benchmarkPV(registry,source){
   if(!Array.isArray(got.dokazi)||got.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(got,k)))out.errors.push({id:r.id,problem:"neupravicen dokaz"});
  }
  if(out.odgovori!==122||out.ast!==106||out.besedilni+out.niZapisa+out.brezSodbe!==out.odgovori)out.errors.push({problem:"spremenjen referencni nabor"});
+ if(out.besedilni<98)out.errors.push({problem:"regresija besedilne pokritosti",minimum:98,dejansko:out.besedilni});
  return out;
 }
 const registry=readFileSync(new URL("./jedro-matura-vr.json",import.meta.url),"utf8");
