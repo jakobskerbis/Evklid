@@ -41,6 +41,7 @@ assert.equal(replies.length,requests.length);
 let correct=0,incorrect=0,abstained=0;
 const byTopic=Object.create(null);
 const byMode=Object.create(null);
+const syntheticExceptions=[];
 const measured=rows.map(({claim,truth,topic},i)=>{
   const reply=replies[i];
   assert.equal(reply.id,requests[i].id);
@@ -57,9 +58,13 @@ const measured=rows.map(({claim,truth,topic},i)=>{
   if(!exact){abstained++;bucket.abstained++;}
   else if(reply.ok===(truth==="drzi")){correct++;bucket.correct++;}
   else {incorrect++;bucket.incorrect++;}
+  if(advanced&&(rawTruth===null||rawTruth!==truth)){
+    assert.match(claim.id,/^advanced-(?:[1-9]|[1-7][0-9]|8[0-4])$/);
+    syntheticExceptions.push({id:claim.id,topic,mode,verdict:rawTruth,expected:truth,reason:typeof reply.why==="string"?reply.why.slice(0,200):""});
+  }
   const {izid,dokaz,dokazi,...rest}=claim;
   return {claim:{...rest,dokaz:null,dokazi:exact?[{motor:"sympy",holds:reply.ok,how:"exact",complete:["enacba","neenacba"].includes(claim.vrsta)?"exact":"na"}]:[]},truth, ...(advanced?{topic,casMode:mode,casVerdict:rawTruth}:{})};
 });
-console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,byTopic,byMode}}));
+console.log(JSON.stringify({cas:{total:rows.length,correct,incorrect,abstained,version:handshake.sympy,byTopic,byMode,...(advanced?{syntheticExceptions}:{})}}));
 writeFileSync(output,JSON.stringify(measured),{flag:"wx"});
 if(!advanced&&(incorrect||abstained))process.exitCode=1;
