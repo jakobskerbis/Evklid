@@ -5,10 +5,10 @@ name: lean
 
 on:
   pull_request:
-    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs"]
+    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs", "server/cas/worker.py", "scripts/namesti-sympy.cjs"]
   push:
     branches: [main]
-    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs"]
+    paths: ["lean/**", ".github/workflows/lean.yml", "scripts/lean-aksiomi.mjs", "scripts/lean-lekcije.mjs", "server/cas/worker.py", "scripts/namesti-sympy.cjs"]
   workflow_dispatch:
 
 permissions:
