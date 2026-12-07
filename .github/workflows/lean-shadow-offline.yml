@@ -45,3 +45,21 @@ jobs:
           assert.deepEqual(abstentionReasons, {});
           console.log('All 40 deliberately inverted verdicts detected; no false shadow verdict.');
           JS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install sympy==1.14.0
+      - name: Compare actual symbolic CAS verdicts
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = 0e367c0559a7e093975c7d3f1fddeb8a8877e533
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/lean-shadow-cas.mjs core-checkout scripts/fixtures/lean-shadow-comparison.json "$work/measured.json"
+          node scripts/lean-shadow-bounded.mjs core-checkout 0e367c0559a7e093975c7d3f1fddeb8a8877e533 "$work/measured.json" > "$work/result.json"
+          cat "$work/result.json"
+          node --input-type=module - "$work/result.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { metrics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.deepEqual(metrics, {total:80,decided:40,abstained:40,agreement:40,disagreement:0,incomparable:40,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:40});
+          JS
