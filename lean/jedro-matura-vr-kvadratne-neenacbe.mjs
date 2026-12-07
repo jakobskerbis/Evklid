@@ -149,3 +149,20 @@ export function preveriKorenskeIntervale(json){return preveriIntervale(json,fals
 // Logaritemska osnova 1 je nedovoljena, oba argumenta morata biti strogo pozitivna.
 export function preveriEksponentneIntervale(json){return preveriIntervale(json,false,false,"exp");}
 export function preveriLogaritemskeIntervale(json){return preveriIntervale(json,false,false,"log");}
+
+// Strogi konstantni predznak polinoma stopnje <=2 na nepraznem odprtem intervalu.
+// null pomeni ustrezno neskončnost. Če je v notranjosti ničla neničelnega
+// polinoma, odpovemo; tudi dvojna ničla krši pogoj stroge pozitivnosti/neničelnosti.
+export function predznakNaOdprtemIntervalu(p,lo,hi){
+ if(!keys(p,"a","b","c"))throw Error("polinom");
+ const q=polinom(read(p.a),read(p.b),read(p.c));
+ const l=lo===null?null:real(read(lo)),h=hi===null?null:real(read(hi));
+ if(l&&h&&compare(l,h)>=0)throw Error("prazno obmocje");
+ let left=0;
+ for(const root of q.roots){
+  if(l&&compare(root,l)<=0)left++;
+  else if(!h||compare(root,h)<0)throw Error("nicla v obmocju");
+ }
+ if(q.as===0)return q.bs===0?q.cs:left===0?-q.bs:q.bs;
+ return q.roots.length===2&&left===1?-q.as:q.as;
+}
