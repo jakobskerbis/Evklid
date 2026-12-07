@@ -1,0 +1,62 @@
+name: Lean coverage offline comparison
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lean/**', '.github/workflows/lean-coverage-offline.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'chatgpt/lean-pokritost-trig'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          path: frozen-core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 47a5bb8b34dda37d912d035c5061cd7825522d0f
+          path: frozen-evaluator
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Compare original unchanged development fixtures (not holdout)
+        run: |
+          set -eu
+          test "$(git -C frozen-core rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          test "$(git -C frozen-evaluator rev-parse HEAD)" = 47a5bb8b34dda37d912d035c5061cd7825522d0f
+          git rev-parse HEAD
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          for item in before after; do
+            root=frozen-core
+            if [ "$item" = after ]; then root=.; fi
+            timeout 45s node --max-old-space-size=256 frozen-evaluator/scripts/lean-shadow-development.mjs "$root" frozen-evaluator/scripts/fixtures/lean-shadow-development.json frozen-evaluator/scripts/fixtures/lean-shadow-development-extra.json > "$work/$item.json"
+          done
+          node --input-type=module - "$work/before.json" "$work/after.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const [a,b]=process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
+          assert.equal(a.cases.length,300);
+          assert.equal(b.cases.length,300);
+          const count=(r,s)=>r.cases.filter(c=>c.outcome===s).length;
+          assert.equal(count(a,'correct'),162);
+          for(const [i,c] of a.cases.entries()){
+            const n=b.cases[i];
+            for(const k of ['id','topic','truth','expected'])assert.equal(n[k],c[k]);
+            if(c.outcome==='correct'||c.outcome==='safeAbstention')assert.equal(n.outcome,c.outcome,'regression '+c.id);
+          }
+          assert.equal(count(b,'safeAbstention'),30);
+          assert.equal(count(b,'incorrect'),0);
+          assert.equal(count(b,'unsafeDecision'),0);
+          const gains=b.cases.filter((c,i)=>c.outcome==='correct'&&a.cases[i].outcome==='abstained').map(c=>c.id);
+          console.log(JSON.stringify({kind:'development-comparison-not-holdout',before:count(a,'correct'),after:count(b,'correct'),labelled:270,gains,topics:b.topics,remaining:b.cases.filter(c=>c.outcome==='abstained').map(({id,topic,reason})=>({id,topic,reason}))}));
+          JS
