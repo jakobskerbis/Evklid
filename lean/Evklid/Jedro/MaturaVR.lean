@@ -2098,7 +2098,7 @@ example (p : ℝ) (q : ℝ) (r : ℝ) (s : ℝ) (h0 : (q ≠ (0 : ℝ))) (h1 : (
 
 -- ALG-018/poz_gt
 example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) > (0 : ℝ)) ↔ (p > (0 : ℝ))) := by
-  simpa [h0, not_lt_of_ge (le_of_lt h0)] using (alg_018 p q (ne_of_gt h0)).1
+  simpa only [h0, not_lt_of_ge (le_of_lt h0), and_true, and_false, or_false] using (alg_018 p q (ne_of_gt h0)).1
 
 -- ALG-018/poz_lt
 example (p : ℝ) (q : ℝ) (h0 : (q > (0 : ℝ))) : (((p / q) < (0 : ℝ)) ↔ (p < (0 : ℝ))) := by

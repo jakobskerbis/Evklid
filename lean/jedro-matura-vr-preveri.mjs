@@ -61,6 +61,7 @@ function leanMost(p){
     const [sign,rel]=b.split("_");
     const q={gt:".1",lt:".2.1",ge:".2.2.1",le:".2.2.2"}[rel];
     const nz=sign==="poz"?"ne_of_gt h0":"ne_of_lt h0";
+    if(b==="poz_gt")return `simpa only [h0, not_lt_of_ge (le_of_lt h0), and_true, and_false, or_false] using (${call} (${nz}))${q}`;
     return `simpa [h0, not_lt_of_ge (le_of_lt h0)] using (${call} (${nz}))${q}`;
    }
    case "POW-005":return `exact (${call} h0)${b==="negativna"?".2":".1"}`;
