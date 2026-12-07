@@ -1,5 +1,6 @@
 // Offline launcher for a trusted, clean, explicitly pinned core checkout.
 // Node heap limit is NOT an OS-level RSS limit.
+import { validateMetrics } from "./lean-shadow-metrics.mjs";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,8 +21,7 @@ const result = spawnSync(process.execPath, ["--max-old-space-size=256",runner,ro
 if (result.error || result.signal || ![0,1].includes(result.status)) throw Error("offline worker failed or exceeded budget");
 let metrics;
 try { metrics=JSON.parse(result.stdout); } catch { throw Error("invalid worker output"); }
-const keys=["total","decided","abstained","agreement","disagreement","incomparable","invalid","correct","incorrect","unlabelled","labelledAbstained"];
-if (!metrics || Object.keys(metrics).length !== keys.length || keys.some(k=>!Number.isSafeInteger(metrics[k])||metrics[k]<0||metrics[k]>10000)) throw Error("invalid metrics");
+validateMetrics(metrics);
 let reasons, advancedDiagnostics;
 try { ({abstentionReasons:reasons,advancedDiagnostics}=JSON.parse(result.stderr)); } catch { throw Error("invalid worker diagnostics"); }
 if (!reasons || typeof reasons !== "object" || Array.isArray(reasons) || Object.entries(reasons).some(([k,v])=>!/^[a-z_]{1,80}$/.test(k)||!Number.isSafeInteger(v)||v<0||v>10000) || Object.values(reasons).reduce((a,b)=>a+b,0)!==metrics.abstained) throw Error("invalid abstention counters");

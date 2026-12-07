@@ -41,7 +41,7 @@ jobs:
           import { readFileSync } from 'node:fs';
           const { coreSha, metrics, abstentionReasons } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
           assert.equal(coreSha, '0e367c0559a7e093975c7d3f1fddeb8a8877e533');
-          assert.deepEqual(metrics, {total:40,decided:40,abstained:0,agreement:0,disagreement:40,incomparable:0,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:0});
+          assert.deepEqual(metrics, {total:40,decided:40,abstained:0,agreement:0,disagreement:40,incomparable:0,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:0,labelledTotal:40,unlabelledTotal:0,unlabelledAbstained:0});
           assert.deepEqual(abstentionReasons, {});
           console.log('All 40 deliberately inverted verdicts detected; no false shadow verdict.');
           JS
@@ -61,7 +61,7 @@ jobs:
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
           const { metrics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-          assert.deepEqual(metrics, {total:80,decided:40,abstained:40,agreement:40,disagreement:0,incomparable:40,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:40});
+          assert.deepEqual(metrics, {total:80,decided:40,abstained:40,agreement:40,disagreement:0,incomparable:40,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:40,labelledTotal:80,unlabelledTotal:0,unlabelledAbstained:0});
           JS
       - name: Measure advanced symbolic CAS and shadow verdicts
         run: |
