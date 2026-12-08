@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: befa7fb87303a73258bd4ae7092a9e61e884d605
+          ref: aef7c31776d373fe149570bb04cc0121adfc4c6f
           path: previous-coverage
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -41,7 +41,7 @@ jobs:
           git rev-parse HEAD
           work="$(mktemp -d)"
           trap 'rm -rf "$work"' EXIT
-          test "$(git -C previous-coverage rev-parse HEAD)" = befa7fb87303a73258bd4ae7092a9e61e884d605
+          test "$(git -C previous-coverage rev-parse HEAD)" = aef7c31776d373fe149570bb04cc0121adfc4c6f
           for item in before previous after; do
             root=frozen-core
             if [ "$item" = previous ]; then root=previous-coverage; fi
@@ -57,8 +57,8 @@ jobs:
           const count=(r,s)=>r.cases.filter(c=>c.outcome===s).length;
           assert.equal(count(a,'correct'),162);
           assert.equal(prev.cases.length,300);
-          assert.equal(count(prev,'correct'),248);
-          assert.ok(count(b,'correct')>=248);
+          assert.equal(count(prev,'correct'),250);
+          assert.ok(count(b,'correct')>=250);
           for(const [i,c] of a.cases.entries()){
             const n=b.cases[i];
             for(const k of ['id','topic','truth','expected']){assert.equal(n[k],c[k]);assert.equal(prev.cases[i][k],c[k]);}
@@ -70,4 +70,39 @@ jobs:
           assert.equal(count(b,'unsafeDecision'),0);
           const gains=b.cases.filter((c,i)=>c.outcome==='correct'&&a.cases[i].outcome==='abstained').map(c=>c.id);
           console.log(JSON.stringify({kind:'development-comparison-not-holdout',before:count(a,'correct'),after:count(b,'correct'),labelled:270,gains,topics:b.topics,remaining:b.cases.filter(c=>c.outcome==='abstained').map(({id,topic,reason})=>({id,topic,reason}))}));
+          JS
+      - name: Preserve all 84 original regression cases, per case
+        run: |
+          set -eu
+          timeout 45s node --max-old-space-size=256 --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {resolve,join} from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {createHash} from 'node:crypto';
+          const fixture=readFileSync('frozen-evaluator/scripts/fixtures/lean-shadow-advanced.json');
+          assert.equal(createHash('sha1').update('blob '+fixture.length+'\0').update(fixture).digest('hex'),'690c9a6de27e535e2e43a13626164a24c1b5dc1e');
+          const rows=JSON.parse(fixture);
+          assert.equal(rows.length,84);
+          assert.equal(new Set(rows.map(r=>r.claim.id)).size,84);
+          async function run(root){
+            const r=resolve(root),{ustvariPVSenčniMost}=await import(pathToFileURL(join(r,'lean/jedro-matura-vr-pv-senca.mjs')).href);
+            const bridge=ustvariPVSenčniMost(readFileSync(join(r,'lean/jedro-matura-vr.json'),'utf8'),readFileSync(join(r,'lean/Evklid/Jedro/MaturaVR.lean'),'utf8'));
+            return rows.map(({claim,truth},i)=>{
+              assert.equal(claim.id,'advanced-'+(i+1));
+              assert.ok(['drzi','ne_drzi'].includes(truth));
+              const before=JSON.stringify(claim),v=bridge.preveri(claim);
+              assert.equal(JSON.stringify(claim),before);
+              assert.deepEqual(v.dokazi,[]);
+              assert.ok(!['holds','how','complete','izid','dokaz'].some(k=>Object.hasOwn(v,k)));
+              assert.ok(v.diagnostika===truth||v.diagnostika==='brez_sodbe',claim.id);
+              return {id:claim.id,verdict:v.diagnostika,truth};
+            });
+          }
+          const before=await run('frozen-core'),previous=await run('previous-coverage'),after=await run('.');
+          assert.equal(before.filter(c=>c.verdict===c.truth).length,83);
+          for(let i=0;i<rows.length;i++){
+            for(const old of [before,previous])if(old[i].verdict===old[i].truth)assert.equal(after[i].verdict,after[i].truth,'regression '+after[i].id);
+          }
+          console.log(JSON.stringify({kind:'original-84-regression',before:before.filter(c=>c.verdict===c.truth).length,previous:previous.filter(c=>c.verdict===c.truth).length,after:after.filter(c=>c.verdict===c.truth).length,incorrect:0,remaining:after.filter(c=>c.verdict==='brez_sodbe').map(c=>c.id)}));
           JS
