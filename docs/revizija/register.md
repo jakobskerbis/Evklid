@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-174
+**Naslednji prosti ID:** AUDIT-175
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -181,6 +181,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-171 | P2 | Kalkulator, WebKit (nočna matrika) | Na telefonu v WebKitu `kalkulator-sci-tel` vrže napako strani »ResizeObserver loop completed with undelivered notifications«. Po #1392 (UI/UX: Uči se, 3D) je to edina preostala napaka posla telefon-webkit (ročni zagon 47888900458). #1297 je že v veji, torej gre za drug opazovalnik v `public/graph/*`. Predlog: isti vzorec kot #1297 (sprememba velikosti v naslednji sličici in le ob dejanski spremembi). | NOVO | #1392 glava | Seja UI/UX, 8. 12. 2026, prek koordinatorja B; lastnik: seja kalkulatorja | |
 | AUDIT-172 | P2 | Matematično jedro (Lean) | POW-003 `dopolnitev_pow_003_celo_potenca` (`lean/Evklid/Jedro/MaturaVR.lean:1640`): (a^m)^n = a^(m·n) za cele m, n brez pogoja a ≠ 0. V Leanu je 0^(−1) = 0, zato izrek potrdi (0^(−1))^(−1) = 0^1, kar je v šoli nedefinirano. Zdaj brez vpliva (`odobreno_za_runtime: false`, izvajalnik izreka ne kliče); ob vključitvi bi korak dobil »pravilno«. Predlog: `ha : a ≠ 0`. | NOVO | `92071f666` | Pregled P1 jedra (koordinator B, Opus), 8. 12. 2026; lastnik: profil A (Lean) | |
 | AUDIT-173 | P2 | Matematično jedro (Lean) | Pregled 111 družin P1: 73 ustreza, 32 s pridržkom, 6 ne ustreza (nepokrito: FUN-066, DER-013, INT-017, PRO-010, STA-004, STA-009). Sistemski pridržki: `rpow` pri negativni osnovi ni šolski koren ((−8)^(1/3) = 1 v Mathlibu); DER-017/021 zahtevata odvedljivost na celi ℝ (»ne vem« pri ln x, x + 1/x); limite FUN-061/063 na totalnih funkcijah (√x ima v 0 dvostransko limito); 0^0 = 1 in x/0 = 0 (STA-007/010) mora varovati adapter; PRO-010 formula s Φ ni dokazana. Nič od tega zdaj ne vpliva na sodbe. Poročilo: scratchpad koordinatorja B `jedro/PREGLED-P1.md`. | NOVO | `92071f666` | Pregled P1 jedra (koordinator B, Opus), 8. 12. 2026; lastnik: profil A (podpisi), koordinator B (adapter) | |
+| AUDIT-174 | P2 | Kalkulator, dostopnost | Na telefonu (≤ 760 px) ima gumb »Piši« v kalkulatorju, odprtem iz naloge, kritično kršitev axe `button-name`: napis je skrit (`public/graph.css:1173`), `aria-label` pa manjka (`public/graph/sci.js:183`). Bralnik zaslona ga prebere brez imena. Opaženo na 360, 390 in 390 temna; na iPadu ne. Predlog: `aria-label` (živi jeziki). | NOVO | `92071f66` | Recenzija naprav in dostopnosti (koordinator B, Opus), 8. 12. 2026, axe-core 4.11.0 v Chromiumu; lastnik: seja kalkulatorja | |
 
 ## Zgodovina statusov
 
@@ -322,3 +323,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 8. 12. 2026: AUDIT-171 NOVO (P2, ResizeObserver v kalkulatorju na WebKitu, zadnja napaka nočne matrike po #1392; lastnik seja kalkulatorja).
 - 8. 12. 2026: AUDIT-170 → PRIPRAVLJENO ZA PONOVNI PREGLED (seja kalkulatorja, #1393 združen po j kartici): časovna meja v live-check »pregled prevzema 5« relativna na osnovo. AUDIT-171 (P2) počaka do po pilotu.
 - 8. 12. 2026: AUDIT-172 in AUDIT-173 NOVO (P2, pregled zvestobe 111 družin P1 matematičnega jedra; jedro prevzameta B in A po kartici j 8. 12.).
+- 8. 12. 2026: AUDIT-174 NOVO (P2, gumb »Piši« v kalkulatorju brez imena za bralnik zaslona na telefonu; lastnik seja kalkulatorja).
