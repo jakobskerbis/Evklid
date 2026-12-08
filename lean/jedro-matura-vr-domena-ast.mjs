@@ -2,7 +2,7 @@
 // Izoliran senčni adapter; NI produkcijski parser ali formalni certifikat.
 import { preveriPolinomskeResitve } from './jedro-matura-vr-polinomska-analiza.mjs';
 import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
-import { izlocitvePolinoma, preveriRacionalneIntervale, preveriKorenskeIntervale, preveriEksponentneIntervale, preveriLogaritemskeIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
+import { izlocitvePolinoma, enakiRealniMeji, preveriRacionalneIntervale, preveriKorenskeIntervale, preveriEksponentneIntervale, preveriLogaritemskeIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
 const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
@@ -26,8 +26,9 @@ function requireNonzero(p,state){
  if(pzero(p))throw Error("prazna domena");
  const roots=izlocitvePolinoma(enc(p));
  for(const root of roots){
-  const key=JSON.stringify(root);
-  if(!state.seen.has(key)){state.seen.add(key);state.holes.push(root);}
+  // Exact equality across quadratic extensions, before the distinct-hole cap.
+  // Never discard a different root merely because it is numerically close.
+  if(!state.holes.some(h=>enakiRealniMeji(h,root)))state.holes.push(root);
   if(state.holes.length>16)throw Error("prevec izlocitev");
  }
 }
@@ -62,7 +63,7 @@ export function preveriIzvirneRacionalneIntervale(json){
  try{
   const x=JSON.parse(json),t=x?.trditev;
   if(!keys(x,"trditev","neznanka","obmocje","intervali")||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka)||!keys(t,"op","args")||!["eq","ne","lt","le","gt","ge"].includes(t.op)||!Array.isArray(t.args)||t.args.length!==2)return unknown();
-  const state={budget:64,holes:[],seen:new Set()};
+  const state={budget:64,holes:[]};
   const a=expr(t.args[0],x.neznanka,state),b=expr(t.args[1],x.neznanka,state);
   const n=psub(pmul(a.n,b.d),pmul(b.n,a.d)),d=pmul(a.d,b.d);
   if(pzero(d))return unknown();
@@ -251,6 +252,6 @@ export function preveriIzvirneIntervale(json){
   if(rational.diagnostika!=="brez_sodbe")return rational;
   const polynomial=preveriPolinomskeResitve(json);
   if(polynomial.diagnostika!=="brez_sodbe")return polynomial;
-  return pripraviPosebno(x,{budget:64,holes:[],seen:new Set()});
+  return pripraviPosebno(x,{budget:64,holes:[]});
  }catch{return unknown();}
 }

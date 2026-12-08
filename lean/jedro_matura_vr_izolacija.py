@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds, arithmetic_value, quadratic_evidence, sturm_evidence)
+from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds, arithmetic_value, quadratic_evidence, sturm_evidence, family_evidence, polynomial_analysis_evidence)
 
 MAX_INPUT = 32768
 MAX_OUTPUT = 32768
@@ -145,17 +145,19 @@ def _details(route, d, p, req):
         allowed=("polinomski","eksponentno_trig","racionalno_log","verizni")
         if not _arr(motors,lambda x:type(x) is str and x in allowed) or not motors or len(set(motors))!=len(motors) or ("verizni" in motors and len(motors)!=1) or not _domain(p.get("obmocje")) or p["obmocje"]!=req.get("obmocje"):
             return False
-        if kind=="odvod":
-            return set(p)==common and p["obseg"]=="enakost_odvoda_na_obmocju"
-        if kind=="primitivna":
+        if kind in ("odvod","primitivna"):
+            replay=polynomial_analysis_evidence(req,req["odgovor"],kind)
+            if replay is not None and not _same_verdict(d,replay) or replay is None and "polinomski" in motors:
+                return False
+            if kind=="odvod":
+                return set(p)==common and p["obseg"]=="enakost_odvoda_na_obmocju"
             return set(p)==common|{"popolnostDruzine"} and p["obseg"]=="posamezna_primitivna_na_obmocju" and p["popolnostDruzine"]=="ni_presojana"
         if kind=="doloceni":
             return set(p)==common|{"vrednost","razlikaKoeficientov"} and p["obseg"]=="usmerjeni_doloceni_integral_R" and motors==["polinomski"] and p["obmocje"]=="R" and _rat(p["vrednost"]) and _arr(p["razlikaKoeficientov"],_rat,1) and len(p["razlikaKoeficientov"])==1 and integral_evidence(p,req,d)
         if kind=="druzina":
             if set(p)!=common|{"primitivnaPravilna","popolnostDruzine","razlog"} or p["obseg"]!="druzina_primitivnih_na_povezanem_obmocju" or type(p["primitivnaPravilna"]) is not bool:
                 return False
-            full=p["popolnostDruzine"]=="vse"
-            return p["popolnostDruzine"] in ("vse","nepopolna") and (not full or p["primitivnaPravilna"]) and p["razlog"]==("poljubna_realna_konstanta" if full else "manjka_poljubna_konstanta" if p["primitivnaPravilna"] else "napacna_primitivna") and _same_verdict(d,full)
+            return family_evidence(p,req,d)
     return False
 
 def _valid_output(result, mode, request, pv_context=None):

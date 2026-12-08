@@ -210,6 +210,46 @@ def integral_evidence(p,req,d):
     delta=actual-g[0]
     return F(p["vrednost"])==actual and F(p["razlikaKoeficientov"][0])==delta and d==("drzi" if not delta else "ne_drzi")
 
+def family_shape(t,param):
+    """Match exactly the supported JS family grammar, not mere occurrence."""
+    def variable(a):
+        return keys(a,"op","ime") and a["op"]=="var" and a["ime"]==param
+    def contains(a):
+        return variable(a) or any(contains(b) for b in a.get("args",[]))
+    if variable(t):return {"op":"rat","vrednost":"0"},True
+    if t["op"] in ("add","sub"):
+        a,b=t["args"]
+        if variable(b) and not contains(a):return a,True
+        if variable(a) and not contains(b):
+            return ({"op":"neg","args":[b]} if t["op"]=="sub" else b),True
+    if contains(t):raise ValueError("unsupported family shape")
+    return t,False
+
+def polynomial_analysis_evidence(req,answer,kind):
+    # Independent bounded replay for the already supported polynomial class.
+    # None means the replay is outside its domain/budget, not a false claim.
+    try:
+        f=polynomial(req["izraz"],req["neznanka"])
+        g=polynomial(answer,req["neznanka"])
+        def deriv(p):
+            return [bounded(i*v) for i,v in enumerate(p) if i] or [F(0)]
+        a,b=(deriv(f),g) if kind=="odvod" else (f,deriv(g))
+        while len(a)>1 and not a[-1]:a.pop()
+        while len(b)>1 and not b[-1]:b.pop()
+        return a==b
+    except (ValueError,TypeError,KeyError,IndexError,OverflowError,ZeroDivisionError,RecursionError):
+        return None
+
+def family_evidence(p,req,d):
+    base,free=family_shape(req["odgovor"],req["parameter"]["ime"])
+    valid=p["primitivnaPravilna"]
+    replay=polynomial_analysis_evidence(req,base,"primitivna")
+    if replay is not None and replay!=valid:return False
+    if replay is None and "polinomski" in p["motorji"]:return False
+    full=valid and free
+    reason="napacna_primitivna" if not valid else "manjka_poljubna_konstanta" if not free else "poljubna_realna_konstanta"
+    return p["popolnostDruzine"]==("vse" if full else "nepopolna") and p["razlog"]==reason and d==("drzi" if full else "ne_drzi")
+
 def affine_normal(t,x):
     a=polynomial(t["args"][0],x,1)
     b=polynomial(t["args"][1],x,1)
@@ -263,8 +303,13 @@ def trig_evidence(route,p,req):
     def expected(x):return any(((a*x+b-F(z)*unit)/period).denominator==1 for z in phases)
     if route=="trig_periodicno":
         def proposed(x):return any(((x-F(t["zacetek"]))/F(t["perioda"])).denominator==1 for t in req["veje"])
-        if p["ostanki"]==0:return not phases and not req["veje"]
-        if not 0<p["ostanki"]<=8192:return False
+        # No early success on an empty lattice: the zero-count case has
+        # neither missing nor extra witnesses. Nonempty proposals for an
+        # impossible equation must still be checked on the actual grid.
+        if not 0<=p["ostanki"]<=8192:return False
+        if not phases and not req["veje"]:
+            return p["ostanki"]==0 and p["manjka"] is None and p["dodatna"] is None
+        if p["ostanki"]==0:return False
         from math import lcm
         want=[((F(z)*unit-b)/a/unit,period/abs(a)/unit) for z in phases]
         got=[(F(t["zacetek"])/unit,F(t["perioda"])/unit) for t in req["veje"]]
@@ -302,7 +347,8 @@ def trig_evidence(route,p,req):
         first=ceil(low) if o["zaprtoLevo"] else floor(low)+1
         last=floor(high) if o["zaprtoDesno"] else ceil(high)-1
         total+=max(0,last-first+1)
-    return p["steviloResitev"]==total and len(m)==total-(len(proposed)-len(e))
+    # The producer abstains when the exact finite set exceeds 4096.
+    return total<=4096 and p["steviloResitev"]==total and len(m)==total-(len(proposed)-len(e))
 
 def arithmetic_value(t):
     from math import isqrt
