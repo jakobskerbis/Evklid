@@ -106,3 +106,6 @@ jobs:
           }
           console.log(JSON.stringify({kind:'original-84-regression',before:before.filter(c=>c.verdict===c.truth).length,previous:previous.filter(c=>c.verdict===c.truth).length,after:after.filter(c=>c.verdict===c.truth).length,incorrect:0,remaining:after.filter(c=>c.verdict==='brez_sodbe').map(c=>c.id)}));
           JS
+
+      - name: Per-request isolated offline comparison and resource stress
+        run: python3 lean/jedro_matura_vr_izolacija_test.py frozen-evaluator
