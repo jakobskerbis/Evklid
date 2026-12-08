@@ -266,8 +266,8 @@ def trig_evidence(route,p,req):
         if p["ostanki"]==0:return not phases and not req["veje"]
         if not 0<p["ostanki"]<=8192:return False
         from math import lcm
-        want=[((F(z)*unit-b)/a,period/abs(a)) for z in phases]
-        got=[(F(t["zacetek"]),F(t["perioda"])) for t in req["veje"]]
+        want=[((F(z)*unit-b)/a/unit,period/abs(a)/unit) for z in phases]
+        got=[(F(t["zacetek"])/unit,F(t["perioda"])/unit) for t in req["veje"]]
         scale=1
         for s,q in want+got:
             scale=lcm(scale,s.denominator,q.denominator)
