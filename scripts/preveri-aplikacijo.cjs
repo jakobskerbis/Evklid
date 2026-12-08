@@ -1115,7 +1115,10 @@ async function oknaVsi(p) {
 }
 
 async function okna(p, label) {
-  const sheet = label === "tel";
+  // Spodnji list je pravilo naprave, ne oznake toka: okna.js sheetMode (ozko ali dotik). iPad Pro ležeče (1366 × 1024,
+  // dotik) gre po toku »racunalnik« (posnetki-naprave.cjs tokZa), aplikacija pa tam pravilno odpre list (7. 12. 2026:
+  // pričakovano »okno« je padlo, odprt list je zaprl pot vsem nadaljnjim korakom, 42 težav).
+  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches);
   await tab(p, "chat");
   // Skrbnik (računalnik s strežnikom): »Prijavi napako« v glavi klepeta; brez opisa opozori, z opisom pošlje.
   await click(p, "#chat-bug", { wait: 150 });
