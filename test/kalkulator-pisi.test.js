@@ -171,6 +171,8 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
     let L = await lay();
     assert.match(L.cls, /sc-pisi-r/, where("pripeto desno"));
     assert.equal(L.btn, "true");
+    // AUDIT-174: na telefonu je napis gumba skrit (graph.css ≤ 760 px), zato ime iz aria-label (axe button-name)
+    assert.equal(await page.evaluate(() => document.querySelector(".sc-write-btn").getAttribute("aria-label")), "sc.write", where("ime gumba Piši"));
     assert.ok(L.pisi.right >= L.vw - 1 && L.pisi.width > 300, where("okno ob desnem robu"));
     assert.ok(L.keys.right <= L.pisi.left + 1 && L.keys.width > 300 && L.keys.bottom <= L.vh + 1, where("tipke levo od okna"));
     // pisanje: dve potezi, branje šele po premoru, enkrat
