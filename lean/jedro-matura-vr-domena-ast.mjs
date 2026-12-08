@@ -92,6 +92,28 @@ function pozitivnaOsnova(t,x,state,log){
  if(a[0]<=0n||log&&same(a,I))throw Error("osnova");
  return a;
 }
+// Exact rational odd root, bounded independently of input value magnitude.
+// Odd powers are strictly increasing on all real numbers.
+function oddRoot(r,n){
+ const root=a=>{
+  if(a<0n)throw Error("root sign");
+  if(a.toString().length>80)throw Error("root budget");
+  let lo=0n,hi=a+1n;
+  for(let i=0;hi-lo>1n;i++){
+   if(i>=270)throw Error("root budget");
+   const m=(lo+hi)/2n;
+   if(m**n<=a)lo=m;else hi=m;
+  }
+  if(lo**n!==a)throw Error("irrational odd root");
+  return lo;
+ };
+ return [r[0]<0n?-root(-r[0]):root(r[0]),root(r[1])];
+}
+function oddExponent(t){
+ if(!isop(t,"pow",2))return null;
+ const e=t.args[1];
+ return keys(e,"op","vrednost")&&e.op==="rat"&&/^(3|5|7|9|11|13|15)$/.test(e.vrednost)?BigInt(e.vrednost):null;
+}
 function pripraviPosebno(x,state){
  const t=x.trditev,rel=t.op,variable=x.neznanka;
  let [l,r]=t.args,relacija=rel;
@@ -179,6 +201,17 @@ function pripraviPosebno(x,state){
    v=constant(C("pow",base,k));
   }
   return preveriLogaritemskeIntervale(request(u,{osnova:str(base),desna:enc(v)}));
+ }
+ // Strict monotonicity of the SAME positive odd integer power.
+ // Only inequalities here; higher-degree equations retain the Sturm path.
+ // Both original arguments must be total real polynomials of degree <=2.
+ if(rel!=="eq"&&rel!=="ne"&&(oddExponent(l)!==null||oddExponent(r)!==null)){
+  if(oddExponent(l)===null){[l,r]=[r,l];relacija=flip[relacija];}
+  const n=oddExponent(l),u=totalniPolinom(l.args[0],variable,state);
+  let v;
+  if(oddExponent(r)===n)v=totalniPolinom(r.args[0],variable,state);
+  else v=constant(oddRoot(konstanta(r,variable,state),n));
+  return preveriRacionalneIntervale(request(psub(u,v),{imenovalec:enc(one),izlocitve:[]}));
  }
  // Eksponentna relacija s pozitivno konstantno osnovo, oba eksponenta
  // polinoma ali ena stran racionalna konstanta. Brez numeričnega logaritma.

@@ -25,6 +25,11 @@ jobs:
           ref: 47a5bb8b34dda37d912d035c5061cd7825522d0f
           path: frozen-evaluator
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: befa7fb87303a73258bd4ae7092a9e61e884d605
+          path: previous-coverage
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22'
@@ -36,22 +41,28 @@ jobs:
           git rev-parse HEAD
           work="$(mktemp -d)"
           trap 'rm -rf "$work"' EXIT
-          for item in before after; do
+          test "$(git -C previous-coverage rev-parse HEAD)" = befa7fb87303a73258bd4ae7092a9e61e884d605
+          for item in before previous after; do
             root=frozen-core
+            if [ "$item" = previous ]; then root=previous-coverage; fi
             if [ "$item" = after ]; then root=.; fi
             timeout 45s node --max-old-space-size=256 frozen-evaluator/scripts/lean-shadow-development.mjs "$root" frozen-evaluator/scripts/fixtures/lean-shadow-development.json frozen-evaluator/scripts/fixtures/lean-shadow-development-extra.json > "$work/$item.json"
           done
-          node --input-type=module - "$work/before.json" "$work/after.json" <<'JS'
+          node --input-type=module - "$work/before.json" "$work/after.json" "$work/previous.json" <<'JS'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';
-          const [a,b]=process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
+          const [a,b,prev]=process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
           assert.equal(a.cases.length,300);
           assert.equal(b.cases.length,300);
           const count=(r,s)=>r.cases.filter(c=>c.outcome===s).length;
           assert.equal(count(a,'correct'),162);
+          assert.equal(prev.cases.length,300);
+          assert.equal(count(prev,'correct'),248);
+          assert.ok(count(b,'correct')>=248);
           for(const [i,c] of a.cases.entries()){
             const n=b.cases[i];
-            for(const k of ['id','topic','truth','expected'])assert.equal(n[k],c[k]);
+            for(const k of ['id','topic','truth','expected']){assert.equal(n[k],c[k]);assert.equal(prev.cases[i][k],c[k]);}
+            if(prev.cases[i].outcome==='correct'||prev.cases[i].outcome==='safeAbstention')assert.equal(n.outcome,prev.cases[i].outcome,'regression previous '+c.id);
             if(c.outcome==='correct'||c.outcome==='safeAbstention')assert.equal(n.outcome,c.outcome,'regression '+c.id);
           }
           assert.equal(count(b,'safeAbstention'),30);

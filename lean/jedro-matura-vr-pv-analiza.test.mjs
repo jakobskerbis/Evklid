@@ -201,6 +201,28 @@ function testAnalizaPV(registry,source){
  test("verizni-integrali",integral("2*x*exp(x^2)","exp(x^2)+C",true),"drzi");
  for(const f of ["sin(1/x)","exp(ln(x))","sin(0*(1/x))","exp(x^0)","cos(sqrt(x))","sin(x^17)"])test("verizni-varnost",diff(f,"0"),"brez_sodbe");
  test("verizni-varnost",{...diff("sin(x^2)","2*x*cos(x^2)"),zapis:"odvod: sin(x^2) | x | cos(x^2)"},"brez_sodbe");
+ // Odd powers: strict monotonicity, exact rational thresholds, original domains.
+ for(const [eq,sol,mach,e] of [
+ ["x^3<8","(-oo,2)","(-oo,2)","drzi"],
+ ["x^3<8","(-oo,8)","(-oo,8)","ne_drzi"],
+ ["x^3<=8","(-oo,2]","(-oo,2]","drzi"],
+ ["x^3<=8","(-oo,2)","(-oo,2)","ne_drzi"],
+ ["x^3>-8","(-2,oo)","(-2,oo)","drzi"],
+ ["x^3>=-8","[-2,oo)","[-2,oo)","drzi"],
+ ["8>x^3","(-oo,2)","(-oo,2)","drzi"],
+ ["-8>=x^3","(-oo,-2]","(-oo,-2]","drzi"],
+ ["(2*x-1)^5<=32","(-oo,3/2]","(-oo,3/2]","drzi"],
+ ["(2*x-1)^5<=32","(-oo,3/2)","(-oo,3/2)","ne_drzi"],
+ ["x^3<1/8","(-oo,1/2)","(-oo,1/2)","drzi"],
+ ["x^3>=-1/8","[-1/2,oo)","[-1/2,oo)","drzi"],
+ ["(x^2)^3<8","(-sqrt(2),sqrt(2))","(-sqrt(2),sqrt(2))","drzi"],
+ ["x^3<(2*x+1)^3","(-1,oo)","(-1,oo)","drzi"],
+ ["x^15>=0","[0,oo)","[0,oo)","drzi"],
+ ["(x+1)^3<(x+1)^3","{}","none","drzi"],
+ ["(x+1)^3<=(x+1)^3","R","all","drzi"]
+ ])test("lihe-potence",absRel(eq,sol,true,mach),e);
+ for(const eq of ["x^3<2","x^17<1","(1/x)^3<8","(0*(1/x))^3<8","(x^0)^3<8","x^3<x^5"])test("lihe-potence-varnost",absRel(eq,"{}",true,"none"),"brez_sodbe");
+ test("lihe-potence-varnost",{...absRel("x^3<8","(-oo,2)",true),zapis:"neenacba: x^3<27 | x | (-oo,2)"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
