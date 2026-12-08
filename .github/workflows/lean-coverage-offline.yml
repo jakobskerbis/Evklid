@@ -35,6 +35,11 @@ jobs:
           ref: ce2b53544b895d103b997195d0adb684bddf41ce
           path: frozen-cov-review
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c639901c6684f8daca6bb5d4ba2eb97f79ce7730
+          path: frozen-cov-008
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22'
@@ -119,3 +124,7 @@ jobs:
         run: |
           test "$(git -C frozen-cov-review rev-parse HEAD)" = ce2b53544b895d103b997195d0adb684bddf41ce
           python3 lean/jedro_matura_vr_cov_rev_004_007_test.py frozen-cov-review
+      - name: COV-REV-008–010 exact oracle and isolated process regressions
+        run: |
+          test "$(git -C frozen-cov-008 rev-parse HEAD)" = c639901c6684f8daca6bb5d4ba2eb97f79ce7730
+          python3 lean/jedro_matura_vr_cov_rev_008_010_test.py frozen-cov-008
