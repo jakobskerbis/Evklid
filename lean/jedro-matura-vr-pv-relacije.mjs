@@ -62,7 +62,9 @@ const full=()=>[{levo:null,desno:null,zaprtoLevo:false,zaprtoDesno:false}];
 function set(s,eq,visible){
  s=s.trim();if(s==="R"||!visible&&s==="all")return full();
  if(s==="{}"||!visible&&s==="none")return [];
- if(eq){
+ // Equations may have interval solution sets (identities or restricted domains).
+ // Only explicit bracketed interval grammar, never infer a set from prose.
+ if(eq&&!/^[\[(]/.test(s)&&!/[ \t]+U[ \t]+/.test(s)){
   const m=/^\{([^{}]+)\}$/.exec(s);
   if(visible&&!m||!visible&&m)throw Error("koncna mnozica");
   return (m?m[1]:s).split(",").map(point);

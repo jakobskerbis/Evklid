@@ -154,8 +154,34 @@ function testAnalizaPV(registry,source){
  ["exp(x)>0","R","all","drzi"],["0>exp(x)","{}","none","drzi"],
  ["1>=exp(-x)","[0,oo)","[0,oo)","drzi"]
  ])test("ln-exp-neenacbe",absRel(eq,sol,true,mach),e);
- for(const eq of ["exp(x)=2","ln(x)=1","ln(x/x)=0","exp(1/x)=0","exp(0*(1/x))=-1","ln(exp(x))=x","exp(ln(x))=x"])test("ln-exp-nepodprto",absRel(eq,"{}",false,"none"),"brez_sodbe");
+ for(const eq of ["exp(x)=2","ln(x)=1","ln(x/x)=0","exp(1/x)=0","exp(0*(1/x))=-1"])test("ln-exp-nepodprto",absRel(eq,"{}",false,"none"),"brez_sodbe");
  test("ln-exp-nepodprto",{...absRel("ln(x)=0","{1}",false,"1"),zapis:"resi: ln(x)=1 | x | 1"},"brez_sodbe");
+ // Complete interval solution sets and restricted inverse identities.
+ for(const [eq,sol,mach,e] of [
+ ["x/x=1","(-oo,0) U (0,oo)","(-oo,0) U (0,oo)","drzi"],
+ ["x/x=1","R","all","ne_drzi"],["x/x=1","(0,oo)","(0,oo)","ne_drzi"],
+ ["(x-1)/(x-1)=1","(-oo,1) U (1,oo)","(-oo,1) U (1,oo)","drzi"],
+ ["sqrt(x^2)=x","[0,oo)","[0,oo)","drzi"],
+ ["sqrt(x^2)=x","(0,oo)","(0,oo)","ne_drzi"],
+ ["sqrt(x+4)=sqrt(x)","{}","none","drzi"],
+ ["sqrt(x+4)=sqrt(x)","{0}","0","ne_drzi"],
+ ["sqrt(x^2)=abs(x)","R","all","drzi"],
+ ["sqrt(x^2)=abs(x)","[0,oo)","[0,oo)","ne_drzi"],
+ ["abs(x-2)=sqrt((2-x)^2)","R","all","drzi"],
+ ["ln(exp(x))=x","R","all","drzi"],["ln(exp(x))=x","(0,oo)","(0,oo)","ne_drzi"],
+ ["ln(exp(x))=x","{}","none","ne_drzi"],
+ ["exp(ln(x))=x","(0,oo)","(0,oo)","drzi"],["exp(ln(x))=x","R","all","ne_drzi"],
+ ["exp(ln(x))=x","{}","none","ne_drzi"],
+ ["exp(ln(x^2))=x^2","(-oo,0) U (0,oo)","(-oo,0) U (0,oo)","drzi"],
+ ["sqrt(x)=sqrt(x)","[0,oo)","[0,oo)","drzi"],
+ ["ln(exp(2*x))=x","{0}","0","drzi"],
+ ["x=ln(exp(x))","R","all","drzi"],
+ ["x=exp(ln(x))","(0,oo)","(0,oo)","drzi"]
+ ])test("domena-intervali-inverz",absRel(eq,sol,false,mach),e);
+ for(const eq of ["ln(exp(1/x))=1/x","exp(ln(x/x))=1","sqrt(x)=sqrt(x^2)","sqrt((1/x)^2)=abs(1/x)","exp(ln(x))=2*x"])test("domena-nepodprto",absRel(eq,"{}",false,"none"),"brez_sodbe");
+ test("domena-nepodprto",absRel("x/x=1","(-oo,0) U (0,oo)",false,"all"),"brez_sodbe");
+ test("domena-nepodprto",absRel("sqrt(x^2)=x","[0,oo]",false,"[0,oo]"),"brez_sodbe");
+ test("domena-nepodprto",absRel("x=x","(1,0)",false,"(1,0)"),"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";

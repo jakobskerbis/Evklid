@@ -96,6 +96,35 @@ function pripraviPosebno(x,state){
  const t=x.trditev,rel=t.op,variable=x.neznanka;
  let [l,r]=t.args,relacija=rel;
  const request=(p,more)=>JSON.stringify({...enc(p),relacija,obmocje:"R",intervali:x.intervali,...more});
+ // Restricted equalities involving inverse functions. Check totality
+ // of the original polynomial arguments before reducing the expression.
+ const rational=(p,relation)=>preveriRacionalneIntervale(request(p,{relacija:relation,imenovalec:enc(one),izlocitve:[]}));
+ if(rel==="eq"){
+  const inverse=(a,b)=>isop(l,a,1)&&isop(l.args[0],b,1);
+  if(!inverse("ln","exp")&&!inverse("exp","ln")&&((isop(r,"ln",1)&&isop(r.args[0],"exp",1))||(isop(r,"exp",1)&&isop(r.args[0],"ln",1))))[l,r]=[r,l];
+  if(inverse("ln","exp")||inverse("exp","ln")){
+   const u=totalniPolinom(l.args[0].args[0],variable,state),v=totalniPolinom(r,variable,state),d=psub(u,v);
+   if(l.op==="ln")return rational(d,"eq");
+   // exp(ln(u))=u holds only for u>0. Other RHS not handled here.
+   if(pzero(d))return rational(u,"gt");
+   return unknown();
+  }
+  if(isop(l,"abs",1)&&isop(r,"sqrt",1))[l,r]=[r,l];
+  if(isop(l,"sqrt",1)&&isop(r,"abs",1)&&isop(l.args[0],"pow",2)){
+   const power=l.args[0],e=power.args[1];
+   if(keys(e,"op","vrednost")&&e.op==="rat"&&e.vrednost==="2"){
+    const u=totalniPolinom(power.args[0],variable,state),v=totalniPolinom(r.args[0],variable,state);
+    if(pzero(psub(u,v))||pzero(padd(u,v)))return rational(constant(Z),"eq");
+   }
+   return unknown();
+  }
+  if(isop(l,"sqrt",1)&&isop(r,"sqrt",1)){
+   const u=totalniPolinom(l.args[0],variable,state),v=totalniPolinom(r.args[0],variable,state),d=psub(u,v);
+   if(pzero(d))return rational(u,"ge");
+   if(zero(d[1])&&zero(d[2]))return rational(constant(I),"eq");
+   return unknown();
+  }
+ }
  // |a*x+b| compared with a real rational constant. Establish totality
  // on R BEFORE squaring or replacing a negative-bound relation.
  if(isop(l,"abs",1)||isop(r,"abs",1)){
