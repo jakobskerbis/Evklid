@@ -88,3 +88,15 @@ for(let a=1;a<=20;a++)for(const op of ["sin","cos","exp"]){
  chainWitness+=4;
 }
 console.log(JSON.stringify({kind:"COV-REV-003-chain-witness-regressions",chainWitness}));
+
+// Complex basis entries must be canonical, unique and conjugate-paired.
+let complex=0;
+for(let i=1;i<=40;i++){
+ const a={a:"0",b:String(i),n:0,u:"1/2",v:"1/3"},b={...a,b:String(-i),v:"-1/3"};
+ const g={diagnostika:"ne_drzi",dokazi:[],obseg:"enakost_odvoda_R",razlikaClenov:[a,b]};
+ assert.equal(valid("eksponentno_trig","odvod",g),true);complex++;
+ for(const terms of [[a],[a,{...b,v:"1/3"}],[a,b,{...a,u:"-1/2",v:"-1/3"}],[{...a,b:"0",u:"0"}],[{...a,a:"0/2"},b]]){
+  assert.equal(valid("eksponentno_trig","odvod",{...g,razlikaClenov:terms}),false);complex++;
+ }
+}
+console.log(JSON.stringify({kind:"COV-REV-003-complex-normal-form",complex}));

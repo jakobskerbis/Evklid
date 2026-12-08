@@ -94,6 +94,18 @@ def _relation(v):
 def _same_verdict(d, truth):
     return d == ("drzi" if truth else "ne_drzi")
 
+
+def _complex_terms(terms):
+    if not _arr(terms,lambda t:_keys(t,"a","b","n","u","v") and all(_rat(t[k]) for k in ("a","b","u","v")) and type(t["n"]) is int and 0<=t["n"]<=16,128):
+        return False
+    m={}
+    for t in terms:
+        a,b,u,v=(Fraction(t[k]) for k in ("a","b","u","v"))
+        if any(str(q)!=t[k] for q,k in zip((a,b,u,v),("a","b","u","v"))) or not(u or v) or (a,b,t["n"]) in m:
+            return False
+        m[(a,b,t["n"])]=(u,v)
+    return all(m.get((a,-b,n))==(u,-v) for (a,b,n),(u,v) in m.items())
+
 def _details(route, d, p, req):
     if d == "brez_sodbe":
         return _keys(p,"razlog") and _reason(p["razlog"])
@@ -120,7 +132,7 @@ def _details(route, d, p, req):
     if route == "trig_interval":
         return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat,4096 if k=="manjka" else 256) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"]))
     if route == "identiteta":
-        return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _arr(p["razlikaClenov"],lambda t:_keys(t,"a","b","n","u","v") and all(_rat(t[k]) for k in ("a","b","u","v")) and type(t["n"]) is int and 0<=t["n"]<=16 and (not re.fullmatch(r"-?0+(?:/[1-9]\d*)?",t["u"]) or not re.fullmatch(r"-?0+(?:/[1-9]\d*)?",t["v"]))) and _same_verdict(d,not p["razlikaClenov"])
+        return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _complex_terms(p["razlikaClenov"]) and _same_verdict(d,not p["razlikaClenov"])
     if route == "analiza":
         kind=req.get("vrsta")
         common={"motorji","obseg","obmocje"}
