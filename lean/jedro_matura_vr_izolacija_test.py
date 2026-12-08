@@ -115,15 +115,18 @@ print(json.dumps({"kind":"offline-isolation-development-not-holdout","limits":{"
 
 # Direct schema mutation coverage (not additional mathematical benchmark calls).
 mutations=0
-pv={"diagnostika":"drzi","obstojeciStatus":"izracunano","primerjava":"ujemanje","dokazi":[]}
-assert _valid_output(pv,"pv",{})
+pv_req={"id":"pv-control","besedilo":"2+2=4","zapis":"2+2=4","vrsta":"racun","predpostavke":[],"obmocje":"","enote":"","prejsnji":None,"pravilo":"","dokazi":[{"motor":"aritmetika","holds":True,"how":"exact","complete":"na"}],"dokaz":None}
+pv_core={"verzija":1,"vrsta":"racun","vhod":O("eq",O("add",N(2),N(2)),N(4))}
+pv_context={"obstojeciStatus":"izracunano","zahteva":pv_core,"pv_vhod":pv_req}
+pv={"diagnostika":"drzi","obstojeciStatus":"izracunano","primerjava":"ujemanje","dokazi":[],"zahteva":pv_core,"jedro":{"diagnostika":"drzi","vrsta":"racun","verzija":1,"podrobnosti":{"pravilo":"test","veja":"glavna"},"dokazi":[]}}
+assert _valid_output(pv,"pv",pv_req,pv_context)
 for key in pv:
-    assert not _valid_output({k:v for k,v in pv.items() if k!=key},"pv",{}); mutations+=1
+    assert not _valid_output({k:v for k,v in pv.items() if k!=key},"pv",pv_req,pv_context); mutations+=1
 for value in (float("inf"),float("-inf"),float("nan"),None,False,1,{},[],"invalid"):
     for key in ("diagnostika","primerjava"):
-        assert not _valid_output({**pv,key:value},"pv",{}); mutations+=1
-    assert not _valid_output({**pv,"extra":value},"pv",{}); mutations+=1
-request={"verzija":1,"vrsta":"analiza","vhod":{"vrsta":"odvod","obmocje":"R"}}
+        assert not _valid_output({**pv,key:value},"pv",pv_req,pv_context); mutations+=1
+    assert not _valid_output({**pv,"extra":value},"pv",pv_req,pv_context); mutations+=1
+request={"verzija":1,"vrsta":"analiza","vhod":{"vrsta":"odvod","izraz":X,"odgovor":N(1),"neznanka":"x","obmocje":"R"}}
 valid={"diagnostika":"drzi","vrsta":"analiza","verzija":1,"podrobnosti":{"motorji":["polinomski"],"obseg":"enakost_odvoda_na_obmocju","obmocje":"R"},"dokazi":[]}
 assert _valid_output(valid,"jedro",request)
 for key in valid:

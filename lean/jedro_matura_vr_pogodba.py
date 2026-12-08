@@ -240,3 +240,48 @@ def affine_evidence(p,req,d):
     if lost and not(member(a,F(u)) and not member(b,F(u))):return False
     if added and not(member(b,F(v)) and not member(a,F(v))):return False
     return p["razmerje"]==("neprimerljivi" if lost and added else "zozitev" if lost else "razsiritev" if added else "enaki") and d==("drzi" if not(lost or added) else "ne_drzi")
+
+def valid_pv(t):
+    required={"id","besedilo","zapis","vrsta","predpostavke","obmocje","enote","prejsnji","pravilo","dokazi","dokaz"}
+    if type(t) is not dict or not required<=set(t) or set(t)-required-{"izid"}:return False
+    if not all(type(t[k]) is str for k in ("id","besedilo","zapis","vrsta","obmocje","enote","pravilo")) or not all(t[k].strip() for k in ("id","besedilo","zapis")):return False
+    if t["vrsta"] not in ("racun","vrednost","identiteta","enacba","neenacba","korak","odvod","integral"):return False
+    if t["predpostavke"]!=[] or t["obmocje"]!="" or t["enote"]!="" or t["prejsnji"] is not None or type(t["dokazi"]) is not list:return False
+    return True
+
+_PHASES={"sin":{"0":["0","1"],"1":["1/2"],"-1":["3/2"],"1/2":["1/6","5/6"],"-1/2":["7/6","11/6"],"sqrt2/2":["1/4","3/4"],"-sqrt2/2":["5/4","7/4"],"sqrt3/2":["1/3","2/3"],"-sqrt3/2":["4/3","5/3"]},"cos":{"0":["1/2","3/2"],"1":["0"],"-1":["1"],"1/2":["1/3","5/3"],"-1/2":["2/3","4/3"],"sqrt2/2":["1/4","7/4"],"-sqrt2/2":["3/4","5/4"],"sqrt3/2":["1/6","11/6"],"-sqrt3/2":["5/6","7/6"]},"tan":{"0":["0"],"1":["1/4"],"-1":["3/4"],"sqrt3":["1/3"],"-sqrt3":["2/3"],"sqrt3/3":["1/6"],"-sqrt3/3":["5/6"]}}
+def trig_evidence(route,p,req):
+    f=req["funkcija"];v=req["vrednost"]
+    if rat(v,12):v=str(F(v))
+    phases=_PHASES[f].get(v)
+    if phases is None:
+        if f!="tan" and rat(v,12) and abs(F(v))>1:phases=[]
+        else:return False
+    unit=F(1 if req["enota"]=="pi" else 180)
+    a,b=F(req["a"]),F(req["b"])
+    period=F(1 if f=="tan" else 2)*unit
+    def expected(x):return any(((a*x+b-F(z)*unit)/period).denominator==1 for z in phases)
+    if route=="trig_periodicno":
+        def proposed(x):return any(((x-F(t["zacetek"]))/F(t["perioda"])).denominator==1 for t in req["veje"])
+        if p["ostanki"]==0:return not phases and not req["veje"]
+        if not 0<p["ostanki"]<=8192:return False
+        m,e=p["manjka"],p["dodatna"]
+        return (m is None or expected(F(m)) and not proposed(F(m))) and (e is None or proposed(F(e)) and not expected(F(e)))
+    o=req["obmocje"];l,h=F(o["levo"]),F(o["desno"])
+    def inside(x):return (x>l or x==l and o["zaprtoLevo"]) and (x<h or x==h and o["zaprtoDesno"])
+    proposed={F(t) for t in req["resitve"]}
+    m,e,z=([F(t) for t in p[k]] for k in ("manjka","dodatne","zunajObmocja"))
+    if any(len(set(xs))!=len(xs) for xs in (m,e,z)):return False
+    if any(not expected(x) or not inside(x) or x in proposed for x in m):return False
+    if set(e)!={x for x in proposed if not inside(x) or not expected(x)} or set(z)!={x for x in proposed if not inside(x)}:return False
+    # Count exact points using integer lattice bounds; no enumeration.
+    step=period/abs(a)
+    from math import floor,ceil
+    total=0
+    for z0 in phases:
+        origin=(F(z0)*unit-b)/a
+        low,high=(l-origin)/step,(h-origin)/step
+        first=ceil(low) if o["zaprtoLevo"] else floor(low)+1
+        last=floor(high) if o["zaprtoDesno"] else ceil(high)-1
+        total+=max(0,last-first+1)
+    return p["steviloResitev"]==total and len(m)==total-(len(proposed)-len(e))

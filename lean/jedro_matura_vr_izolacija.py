@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from jedro_matura_vr_pogodba import (valid_core, cell, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds)
+from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds)
 
 MAX_INPUT = 32768
 MAX_OUTPUT = 32768
@@ -131,10 +131,10 @@ def _details(route, d, p, req):
         return p["obseg"] in ("popolnost_intervalov_R","popolnost_racionalnih_intervalov_R","popolnost_korenskih_intervalov_R","popolnost_logaritemskih_intervalov_R","popolnost_eksponentnih_intervalov_R") and _count(p["celic"]) and p["celic"]%2==1 and all(_arr(p[k],_cell) for k in ("manjka","dodatne","nedovoljene") if k in p) and ("izpeljaneIzlocitve" not in p or _arr(p["izpeljaneIzlocitve"],lambda v:v is not None and _bound(v))) and _same_verdict(d,not(p["manjka"] or p["dodatne"])) and interval_evidence(p,req)
     if route == "trig_periodicno":
         if _keys(p,"manjka","dodatna","ostanki"):
-            return d=="drzi" and p["manjka"] is None and p["dodatna"] is None and type(p["ostanki"]) is int and p["ostanki"]==0
-        return _keys(p,"manjka","dodatna","ostanki","enota") and _count(p["ostanki"]) and p["enota"]==req.get("enota") and all(p[k] is None or _rat(p[k]) for k in ("manjka","dodatna")) and _same_verdict(d,p["manjka"] is None and p["dodatna"] is None)
+            return d=="drzi" and p["manjka"] is None and p["dodatna"] is None and type(p["ostanki"]) is int and p["ostanki"]==0 and trig_evidence(route,p,req)
+        return _keys(p,"manjka","dodatna","ostanki","enota") and _count(p["ostanki"]) and p["enota"]==req.get("enota") and all(p[k] is None or _rat(p[k]) for k in ("manjka","dodatna")) and _same_verdict(d,p["manjka"] is None and p["dodatna"] is None) and trig_evidence(route,p,req)
     if route == "trig_interval":
-        return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat,4096 if k=="manjka" else 256) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"]))
+        return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat,4096 if k=="manjka" else 256) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"])) and trig_evidence(route,p,req)
     if route == "identiteta":
         return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _complex_terms(p["razlikaClenov"]) and _same_verdict(d,not p["razlikaClenov"])
     if route == "analiza":
@@ -177,7 +177,7 @@ def _valid_output_checked(result, mode, request, pv_context):
         comparison=result["primerjava"]
         if d=="brez_sodbe":
             return comparison=="ni_primerljivo" and _reason(result["razlog"]) and pv_context is not None and result["obstojeciStatus"]==pv_context.get("obstojeciStatus")
-        if not pv_context or not _keys(pv_context,"obstojeciStatus","zahteva") or not valid_core(pv_context["zahteva"]):
+        if not valid_pv(request) or not pv_context or not _keys(pv_context,"obstojeciStatus","zahteva","pv_vhod") or pv_context["pv_vhod"]!=request or not valid_core(pv_context["zahteva"]):
             return False
         status=pv_context["obstojeciStatus"]
         normalized=pv_context["zahteva"]
@@ -272,6 +272,7 @@ def preveri_izolirano(raw, mode="jedro"):
             return context["napaka"]
         if not _keys(context,"obstojeciStatus","zahteva"):
             return unknown("neveljaven_pv_vhod")
+        context={**context,"pv_vhod":parsed}
     remaining=WALL_SECONDS-(time.monotonic()-started)
     if remaining<=0:return unknown("casovna_omejitev")
     return _run_process(command+[mode],raw,mode=mode,pv_context=context,wall=remaining)
