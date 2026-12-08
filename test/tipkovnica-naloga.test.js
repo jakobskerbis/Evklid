@@ -382,3 +382,71 @@ test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad nji
     assert.ok(rast.besedilo[0] >= rast.zgoraj, `po rasti kartice je začetek besedila še viden: ${JSON.stringify({ po, rast })}`);
   }, { width: 390, height: 664 });
 });
+
+// UX-110 ostanek (j 7. 12. 2026: pred pilotom): pri kartici, ki je dosti višja od prostora (360 × 740), so bili gumbi pod
+// poljem (»Namig«, »Tega še ne znam«) pod tipkovnico, dosegljivi šele po zaprtju tipkovnice. Tipkovnica jih zdaj pokaže v
+// vrstici nad tipkami (tipkovnica.js dejanjaHtml); dotik sproži pravi gumb. Kratka kartica (gumbi vidni) vrstice nima.
+// Prva naloga je naključna (vaja z namigom ali test predznanja s »Tega še ne znam«); če ni nobenega takega gumba, ga test
+// doda kot »Namig« (isti izbirnik), da preverja tipkovnico in ne izbora naloge.
+async function gumbPodPoljem(p) {
+  return p.evaluate(() => {
+    const card = document.querySelector("#view-topic .card.task");
+    let b = card.querySelector('#hint-btn, #p-skip, #c-skip, [data-pn="quiz-skip"]');
+    if (!b) {
+      card.querySelector("#feedback").insertAdjacentHTML("beforebegin", '<div class="hint-row"><button type="button" class="ghost small" id="hint-btn"><span>Namig</span></button></div>');
+      b = card.querySelector("#hint-btn");
+    }
+    window.__klik = 0;
+    b.addEventListener("click", (e) => (e.preventDefault(), e.stopImmediatePropagation(), window.__klik++), true);
+    return b.textContent.trim();
+  });
+}
+test("UX-110: telefon 360 × 740, dolga naloga: gumbi pod poljem so v vrstici nad tipkami, dotik sproži pravi gumb", opts, async () => {
+  await odpri(
+    async (p) => {
+      const napis = await gumbPodPoljem(p);
+      // Gumb je dodan po odprtju: tipkovnico zapremo in odpremo znova (prvo odprtje za polje, kot učenec).
+      await p.locator(".tk .tk-hide").click();
+      await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
+      await p.locator("#answer").tap();
+      await p.waitForSelector(".tk:not([hidden]) .tk-dejanja .dej", { timeout: 5000 });
+      const m = await p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect();
+        const polje = document.querySelector("#answer").getBoundingClientRect();
+        const pravi = document.querySelector('#view-topic .card.task :is(#hint-btn, #p-skip, #c-skip)').getBoundingClientRect();
+        const vVrsticiZavihkov = !!document.querySelector(".tk-tabs .tk-dejanja .dej");
+        const dej = [...document.querySelectorAll(".tk-dejanja .dej")];
+        return { tk: Math.round(tk.top), polje: Math.round(polje.bottom), pravi: Math.round(pravi.bottom), vVrsticiZavihkov, napisi: dej.map((d) => d.textContent.trim()), vidna: dej.every((d) => d.getBoundingClientRect().top >= tk.top && d.getBoundingClientRect().bottom <= innerHeight) };
+      });
+      const s = JSON.stringify(m);
+      assert.ok(m.pravi > m.tk, `pravi gumb je (vsaj delno) pod tipkovnico (sicer test ne preverja ničesar): ${s}`);
+      assert.ok(m.vVrsticiZavihkov, `gumb je v vrstici zavihkov (tipkovnica ni višja): ${s}`);
+      assert.ok(m.napisi.includes(napis), `vrstica nad tipkami ima »${napis}«: ${s}`);
+      assert.ok(m.vidna, `vrstica je v tipkovnici in na zaslonu: ${s}`);
+      assert.ok(m.polje <= m.tk, `polje ostane nad (višjo) tipkovnico: ${s}`);
+      await p.locator(".tk-dejanja .dej", { hasText: napis }).tap();
+      await p.waitForFunction(() => window.__klik === 1, null, { timeout: 3000 });
+    },
+    { width: 360, height: 740 },
+    0,
+    DOLGO,
+    -300,
+  );
+});
+
+test("UX-110: kratka naloga (gumbi nad tipkovnico) nima vrstice dejanj", opts, async () => {
+  await odpri(
+    async (p) => {
+      await gumbPodPoljem(p);
+      await p.locator(".tk .tk-hide").click();
+      await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
+      await p.locator("#answer").tap();
+      await p.waitForSelector(".tk:not([hidden])");
+      await p.waitForTimeout(600);
+      assert.equal(await p.locator(".tk-dejanja").count(), 0, "gumbi so vidni nad tipkovnico, vrstice ni");
+    },
+    { width: 390, height: 844 },
+    0,
+    "Izračunaj 2 + 3.",
+  );
+});

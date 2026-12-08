@@ -127,6 +127,7 @@ export function openKeyboard(field, { layer } = {}) {
   if (S.field && S.field !== field && !autoEligible(S.field)) release(S.field);
   if (S.sys === field) S.sys = null;
   S.explicit = !autoEligible(field);
+  if (S.field !== field) dejanja = []; // vrstica dejanj nad tipkami je od polja (UX-110)
   if (S.field !== field) clearTimers(); // držan ⌫/←/→ ne briše naprej v novem polju
   S.field = field;
   S.cfg = cfg;
@@ -172,6 +173,7 @@ export function hideKeyboard({ blur = false } = {}) {
   nehajSlediti?.();
   if (!S.open) return;
   S.open = false;
+  dejanja = [];
   clearTimers(); // držanje ⌫ / ← / → se ustavi
   closePop();
   trailEnd(true);
@@ -212,7 +214,7 @@ function lift(field, first) {
   document.documentElement.style.setProperty("--tk-h", h + "px");
   const r = field.getBoundingClientRect();
   const bottom = meja(h);
-  if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field);
+  if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field), osveziDejanja();
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
 }
 
@@ -252,6 +254,7 @@ function slediNalogi(field) {
     if (!S.open || S.field !== field || !field.isConnected) return konec();
     pokaziNalogo(field, field.getBoundingClientRect(), meja(), true);
     zadnja = poz();
+    osveziDejanja();
   });
   const cas = setTimeout(konec, 10000);
   const form = field.form;
@@ -312,6 +315,34 @@ function pokaziNalogo(field, r, bottom, samoNavzdol = false) {
   if (Math.abs(d) >= 1 || !samoNavzdol) (sc || window).scrollBy({ top: Math.abs(d) >= 1 ? d : 0, behavior: "instant" });
   return true;
 }
+
+// Gumbi pod poljem v kartici naloge (»Namig«, »Tega še ne znam«, »Preskoči«), ki jih tipkovnica prekrije: dolga naloga na
+// majhnem telefonu (UX-110, 360 × 740: v 17 od 23 tem je bil gumb pod tipkami, dosegljiv šele po zaprtju tipkovnice).
+// Tipkovnica jih tedaj pokaže v vrstici zavihkov (desno, pred ⌄); dotik sproži pravi gumb (j 7. 12. 2026: pred pilotom).
+// V vrstici zavihkov, ne v novi vrstici: višja tipkovnica bi na majhnem telefonu skrila besedilo naloge (AUDIT-107,
+// 390 × 664). Ležeče je tipkovnica ob strani in gumbov ne prekrije.
+const DEJANJA = '#hint-btn, #p-skip, #c-skip, [data-pn="quiz-skip"]';
+let dejanja = [];
+function prekriti(field) {
+  const card = S.open && field?.isConnected ? field.closest(NALOGA) : null;
+  if (!card || !board || matchMedia(OB_STRANI).matches) return [];
+  const vrh = meja() + 8; // končni zgornji rob tipkovnice (ob odpiranju je plošča še sredi animacije)
+  // Prekrit je gumb, ki ni ves nad tipkovnico (tudi napol prekrit gumb je slabo dosegljiv).
+  return [...card.querySelectorAll(DEJANJA)].filter((b) => !b.disabled && b.getClientRects().length && b.getBoundingClientRect().bottom > vrh + 1);
+}
+function osveziDejanja() {
+  const nova = prekriti(S.field);
+  if (nova.length === dejanja.length && nova.every((b, i) => b === dejanja[i])) return;
+  dejanja = nova;
+  render();
+  // Vrstica spremeni višino tipkovnice: polje mora ostati nad njo.
+  const f = S.field;
+  if (!f?.isConnected) return;
+  document.documentElement.style.setProperty("--tk-h", board.offsetHeight + "px");
+  pokaziNalogo(f, f.getBoundingClientRect(), meja(), true);
+}
+const dejanjaHtml = () =>
+  dejanja.length ? `<div class="tk-dejanja">${dejanja.map((b) => key(b.textContent.trim(), { a: "dejanje", el: b }, { cls: "dej", html: b.innerHTML })).join("")}</div>` : "";
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne
 // česa drugega: telefon polje ob odpiranju tipkovnice za hip odfokusira, zato izguba fokusa ne šteje (#247).
@@ -419,7 +450,7 @@ function tabsHtml() {
         .join("")
     : "";
   const h = keys.push({ a: "hide" }) - 1;
-  return `<div class="tk-tabs"><div class="tk-tablist" role="tablist" aria-label="${esc(t("tk.label"))}">${tabs}</div><button type="button" class="tk-hide" data-k="${h}" aria-label="${esc(t("gc.hideKeypad"))}">${icon("chevron-down")}</button></div>`;
+  return `<div class="tk-tabs"><div class="tk-tablist" role="tablist" aria-label="${esc(t("tk.label"))}">${tabs}</div>${dejanjaHtml()}<button type="button" class="tk-hide" data-k="${h}" aria-label="${esc(t("gc.hideKeypad"))}">${icon("chevron-down")}</button></div>`;
 }
 
 /** Različice za dolg pritisk: v zgornji vrsti najprej številka (kot Gboard), nato črke z znaki. */
@@ -1008,6 +1039,11 @@ async function paste(f) {
 
 function act(a) {
   if (!a) return;
+  // Gumb kartice naloge iz vrstice nad tipkami (UX-110): pravi gumb, nato vrstico osvežimo (namig razširi kartico).
+  if (a.a === "dejanje") {
+    if (a.el.isConnected && !a.el.disabled) a.el.click();
+    return requestAnimationFrame(() => requestAnimationFrame(osveziDejanja));
+  }
   if (a.a === "layer") {
     S.layer = a.v;
     S.shift = 0;
