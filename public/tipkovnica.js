@@ -216,6 +216,8 @@ function lift(field, first) {
   const bottom = meja(h);
   if (first && pokaziNalogo(field, r, bottom)) return slediNalogi(field), osveziDejanja();
   if (r.bottom > bottom || r.top < 0) field.scrollIntoView({ block: first ? "center" : "nearest" });
+  // Novo polje ob odprti tipkovnici (naslednja naloga po »Tega še ne znam«): vrstica dejanj za novo kartico (pregled #1395).
+  osveziDejanja();
 }
 
 // Spodnji rob vidnega dela nad tipkovnico. Ležeč telefon: tipkovnica stoji desno čez vso višino (tipkovnica.css, isti
@@ -328,12 +330,17 @@ function prekriti(field) {
   if (!card || !board || matchMedia(OB_STRANI).matches) return [];
   const vrh = meja() + 8; // končni zgornji rob tipkovnice (ob odpiranju je plošča še sredi animacije)
   // Prekrit je gumb, ki ni ves nad tipkovnico (tudi napol prekrit gumb je slabo dosegljiv).
-  return [...card.querySelectorAll(DEJANJA)].filter((b) => !b.disabled && b.getClientRects().length && b.getBoundingClientRect().bottom > vrh + 1);
+  // Onemogočen gumb (npr. »Namig« med nalaganjem namiga) ostane v vrstici, onemogočen: sicer bi izginil, ko po 10 s ni več
+  // sledenja kartici (pregled #1395).
+  return [...card.querySelectorAll(DEJANJA)].filter((b) => b.getClientRects().length && b.getBoundingClientRect().bottom > vrh + 1);
 }
+// Primerjamo element, napis (»Namig« → »Še en namig«) in onemogočenost.
+const odtis = (b) => `${b.innerHTML}|${b.disabled}`;
 function osveziDejanja() {
   const nova = prekriti(S.field);
-  if (nova.length === dejanja.length && nova.every((b, i) => b === dejanja[i])) return;
+  if (nova.length === dejanja.length && nova.every((b, i) => b === dejanja[i] && odtis(b) === dejanja.odtisi?.[i])) return;
   dejanja = nova;
+  dejanja.odtisi = nova.map(odtis);
   render();
   // Vrstica spremeni višino tipkovnice: polje mora ostati nad njo.
   const f = S.field;
@@ -342,7 +349,7 @@ function osveziDejanja() {
   pokaziNalogo(f, f.getBoundingClientRect(), meja(), true);
 }
 const dejanjaHtml = () =>
-  dejanja.length ? `<div class="tk-dejanja">${dejanja.map((b) => key(b.textContent.trim(), { a: "dejanje", el: b }, { cls: "dej", html: b.innerHTML })).join("")}</div>` : "";
+  dejanja.length ? `<div class="tk-dejanja">${dejanja.map((b) => key(b.textContent.trim(), { a: "dejanje", el: b }, { cls: "dej", html: b.innerHTML }).replace("<button ", b.disabled ? "<button disabled " : "<button ")).join("")}</div>` : "";
 
 // Telefonova tipkovnica za to polje (jeziki z načinom za znake). Ostane, dokler se učenec ne dotakne
 // česa drugega: telefon polje ob odpiranju tipkovnice za hip odfokusira, zato izguba fokusa ne šteje (#247).
@@ -1041,8 +1048,15 @@ function act(a) {
   if (!a) return;
   // Gumb kartice naloge iz vrstice nad tipkami (UX-110): pravi gumb, nato vrstico osvežimo (namig razširi kartico).
   if (a.a === "dejanje") {
-    if (a.el.isConnected && !a.el.disabled) a.el.click();
-    return requestAnimationFrame(() => requestAnimationFrame(osveziDejanja));
+    // emitN: klik na pravi gumb je zunaj plošče; dotik zunaj tipkovnice je ne sme zapreti (closeOnOutsideTap, pregled #1395).
+    if (a.el.isConnected && !a.el.disabled) emitN++, a.el.click();
+    // Namig se nalaga (gumb onemogočen), nato zamenja napis ali izgine: pregledujemo do 8 s, dokler se ne umiri.
+    let n = 0;
+    const znova = () => {
+      osveziDejanja();
+      if (++n < 40 && S.open && a.el.isConnected && a.el.disabled) setTimeout(znova, 200);
+    };
+    return requestAnimationFrame(() => requestAnimationFrame(znova));
   }
   if (a.a === "layer") {
     S.layer = a.v;

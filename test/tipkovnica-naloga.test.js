@@ -397,7 +397,18 @@ async function gumbPodPoljem(p) {
       b = card.querySelector("#hint-btn");
     }
     window.__klik = 0;
-    b.addEventListener("click", (e) => (e.preventDefault(), e.stopImmediatePropagation(), window.__klik++), true);
+    // Kot »Namig« v Vadnici: med nalaganjem je gumb onemogočen, nato dobi nov napis (vadnica.js #hint-btn).
+    b.addEventListener(
+      "click",
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.__klik++;
+        b.disabled = true;
+        setTimeout(() => ((b.disabled = false), (b.innerHTML = "<span>Še en namig</span>")), 700);
+      },
+      true,
+    );
     return b.textContent.trim();
   });
 }
@@ -424,8 +435,15 @@ test("UX-110: telefon 360 × 740, dolga naloga: gumbi pod poljem so v vrstici na
       assert.ok(m.napisi.includes(napis), `vrstica nad tipkami ima »${napis}«: ${s}`);
       assert.ok(m.vidna, `vrstica je v tipkovnici in na zaslonu: ${s}`);
       assert.ok(m.polje <= m.tk, `polje ostane nad (višjo) tipkovnico: ${s}`);
+      // Učenec je prej podrsal po besedilu naloge (pritisk na strani brez klika): dotik nadomestnega gumba tipkovnice ne
+      // sme zapreti (pregled #1395: klik na pravi gumb je zunaj plošče in je štel kot dotik zunaj tipkovnice).
+      await p.evaluate(() => document.querySelector("#view-topic .card.task .task-text").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })));
       await p.locator(".tk-dejanja .dej", { hasText: napis }).tap();
       await p.waitForFunction(() => window.__klik === 1, null, { timeout: 3000 });
+      await p.waitForTimeout(400);
+      assert.ok(await p.evaluate(() => document.body.classList.contains("tk-open")), "tipkovnica ostane odprta po dotiku nadomestnega gumba");
+      // Med nalaganjem ostane v vrstici (onemogočen), nato z novim napisom (pregled #1395).
+      await p.waitForFunction(() => [...document.querySelectorAll(".tk-dejanja .dej")].some((d) => d.textContent.trim() === "Še en namig" && !d.disabled), null, { timeout: 4000 });
     },
     { width: 360, height: 740 },
     0,
