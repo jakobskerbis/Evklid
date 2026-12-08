@@ -5,6 +5,7 @@ memory), NOT a cgroup aggregate RSS limit. The child is trusted code, spawns
 no descendants, and receives only bounded JSON. No shell is used.
 """
 import json
+import hashlib
 import math
 import re
 from fractions import Fraction
@@ -16,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds)
+from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds, arithmetic_value, quadratic_evidence, sturm_evidence)
 
 MAX_INPUT = 32768
 MAX_OUTPUT = 32768
@@ -114,17 +115,17 @@ def _details(route, d, p, req):
     if d == "brez_sodbe":
         return _keys(p,"razlog") and _reason(p["razlog"])
     if route == "racun":
-        return _keys(p,"pravilo","veja") and all(type(v) is str and 0<len(v)<=256 for v in p.values())
+        return _keys(p,"pravilo","veja") and all(type(v) is str and 0<len(v)<=256 for v in p.values()) and _same_verdict(d,arithmetic_value(req))
     if route == "afini_korak":
         if not _keys(p,"obseg","prej","potem","razmerje","izgubljena","dodatna") or p["obseg"]!="enakost_mnozic_resitev_R" or not _relation(p["prej"]) or not _relation(p["potem"]):
             return False
         a,b=p["izgubljena"],p["dodatna"]
         return (a is None or _rat(a)) and (b is None or _rat(b)) and affine_evidence(p,req,d)
     if route == "kvadratne_resitve":
-        return _keys(p,"pricakovano","manjka","dodatne","podvojene","trditev_vse_napacna") and p["pricakovano"] in ("vse","prazna","ena","dve") and _arr(p["manjka"],lambda x:x in ("vse_realne","levo_od_temena","desno_od_temena","edina")) and _arr(p["dodatne"],_count) and _arr(p["podvojene"],_count) and type(p["trditev_vse_napacna"]) is bool and _same_verdict(d,not (p["manjka"] or p["dodatne"] or p["trditev_vse_napacna"]))
+        return _keys(p,"pricakovano","manjka","dodatne","podvojene","trditev_vse_napacna") and p["pricakovano"] in ("vse","prazna","ena","dve") and _arr(p["manjka"],lambda x:x in ("vse_realne","levo_od_temena","desno_od_temena","edina")) and _arr(p["dodatne"],_count) and _arr(p["podvojene"],_count) and type(p["trditev_vse_napacna"]) is bool and _same_verdict(d,not (p["manjka"] or p["dodatne"] or p["trditev_vse_napacna"])) and quadratic_evidence(p,req)
     if route == "intervali":
         if _keys(p,"obseg","steviloRazlicnihRealnihNicel","steviloPredlaganih","dodatne"):
-            return p["obseg"]=="polinomske_resitve_R" and _count(p["steviloRazlicnihRealnihNicel"]) and _count(p["steviloPredlaganih"]) and _arr(p["dodatne"],_rat) and _same_verdict(d,not p["dodatne"] and p["steviloRazlicnihRealnihNicel"]==p["steviloPredlaganih"])
+            return p["obseg"]=="polinomske_resitve_R" and _count(p["steviloRazlicnihRealnihNicel"]) and _count(p["steviloPredlaganih"]) and _arr(p["dodatne"],_rat) and _same_verdict(d,not p["dodatne"] and p["steviloRazlicnihRealnihNicel"]==p["steviloPredlaganih"]) and sturm_evidence(p,req)
         basic={"obseg","manjka","dodatne","celic"}
         if not basic <= set(p) or set(p)-basic-{"nedovoljene","izpeljaneIzlocitve"}:
             return False
@@ -230,7 +231,10 @@ def _run_process(command, raw, *, wall=WALL_SECONDS, as_bytes=AS_BYTES, mode="je
             output = stdout.read(MAX_OUTPUT + 1)
             if len(output) > MAX_OUTPUT:
                 return unknown("prevelik_izid")
-            result = json.loads(output, object_pairs_hook=_unique, parse_constant=_bad_constant)
+            wire = json.loads(output, object_pairs_hook=_unique, parse_constant=_bad_constant)
+            if not _keys(wire,"nacin","vhod_sha256","izhod") or wire["nacin"]!=mode or wire["vhod_sha256"]!=hashlib.sha256(raw).hexdigest():
+                return unknown("neveljaven_izid")
+            result=wire["izhod"]
             request = json.loads(raw, object_pairs_hook=_unique, parse_constant=_bad_constant)
             if mode=="pv-vhod":
                 if _keys(result,"napaka") and type(result["napaka"]) is dict and result["napaka"].get("diagnostika")=="brez_sodbe" and _safe(result):

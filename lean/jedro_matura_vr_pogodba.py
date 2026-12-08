@@ -265,6 +265,24 @@ def trig_evidence(route,p,req):
         def proposed(x):return any(((x-F(t["zacetek"]))/F(t["perioda"])).denominator==1 for t in req["veje"])
         if p["ostanki"]==0:return not phases and not req["veje"]
         if not 0<p["ostanki"]<=8192:return False
+        from math import lcm
+        want=[((F(z)*unit-b)/a,period/abs(a)) for z in phases]
+        got=[(F(t["zacetek"]),F(t["perioda"])) for t in req["veje"]]
+        scale=1
+        for s,q in want+got:
+            scale=lcm(scale,s.denominator,q.denominator)
+            if scale>10**12:return False
+        w=[(int(s*scale),int(q*scale)) for s,q in want]
+        g=[(int(s*scale),int(q*scale)) for s,q in got]
+        length=1
+        for s,q in w+g:
+            length=lcm(length,q)
+            if length>10**15:return False
+        count=sum(length//q for s,q in w+g)
+        if count>8192 or p["ostanki"]!=count:return False
+        def union(items):return {i for s,q in items for i in range(s%q,length,q)}
+        ws,gs=union(w),union(g)
+        if (p["manjka"] is None)!=(not(ws-gs)) or (p["dodatna"] is None)!=(not(gs-ws)):return False
         m,e=p["manjka"],p["dodatna"]
         return (m is None or expected(F(m)) and not proposed(F(m))) and (e is None or proposed(F(e)) and not expected(F(e)))
     o=req["obmocje"];l,h=F(o["levo"]),F(o["desno"])
@@ -285,3 +303,75 @@ def trig_evidence(route,p,req):
         last=floor(high) if o["zaprtoDesno"] else ceil(high)-1
         total+=max(0,last-first+1)
     return p["steviloResitev"]==total and len(m)==total-(len(proposed)-len(e))
+
+def arithmetic_value(t):
+    from math import isqrt
+    o=t["op"]
+    if o=="rat":return F(t["vrednost"])
+    a=arithmetic_value(t["args"][0])
+    if o=="neg":return -a
+    if o=="abs":return abs(a)
+    if o=="sqrt":
+        n,d=isqrt(a.numerator),isqrt(a.denominator)
+        if n*n!=a.numerator or d*d!=a.denominator:raise ValueError("nonrational root")
+        return F(n,d)
+    b=arithmetic_value(t["args"][1])
+    if o=="eq":return a==b
+    if o=="add":q=a+b
+    elif o=="sub":q=a-b
+    elif o=="mul":q=a*b
+    elif o=="div":q=a/b
+    elif o=="pow":
+        if b.denominator!=1 or abs(b)>64 or not a and b<=0:raise ValueError("power")
+        # A maximum of 5121 digits per primitive; do not extend prior work limits.
+        if max(a.numerator.bit_length(),a.denominator.bit_length())*abs(b.numerator)>17000:raise ValueError("power budget")
+        q=a**b.numerator
+    elif o=="log":
+        if a<=0 or a==1 or b<=0:raise ValueError("log")
+        for i in range(-12,13):
+            if a**i==b:return F(i)
+        raise ValueError("log")
+    else:raise ValueError("operation")
+    if max(q.numerator.bit_length(),q.denominator.bit_length())>17000:raise ValueError("result budget")
+    return q
+
+def quadratic_evidence(p,req):
+    a,b,c=(F(req[k]) for k in ("a","b","c"))
+    disc=b*b-4*a*c
+    expected=("vse" if not c else "prazna") if not a and not b else "ena" if not a else "dve" if disc>0 else "ena" if disc==0 else "prazna"
+    if p["pricakovano"]!=expected:return False
+    r=req["resitve"]
+    if r["tip"]=="vse":
+        return not(p["manjka"] or p["dodatne"] or p["podvojene"]) and p["trditev_vse_napacna"]==(expected!="vse")
+    if p["trditev_vse_napacna"]:return False
+    extra=[];dup=[];seen=set()
+    for i,t in enumerate(r["kandidati"]):
+        u,v,w=radical(t,18)
+        if sgn(a*(u*u+v*v*w)+b*u+c,v*(2*a*u+b),w):
+            extra.append(i);continue
+        if expected=="vse":continue
+        side=1 if expected=="ena" else sgn(u+b/(2*a),v,w)
+        if side in seen:dup.append(i)
+        seen.add(side)
+    missing=["vse_realne"] if expected=="vse" else ["edina"] if expected=="ena" and 1 not in seen else [label for side,label in ((-1,"levo_od_temena"),(1,"desno_od_temena")) if side not in seen] if expected=="dve" else []
+    return p["manjka"]==missing and p["dodatne"]==extra and p["podvojene"]==dup
+
+def sturm_evidence(p,req):
+    t=req["trditev"]
+    if t["op"]!="eq":return False
+    x=req["neznanka"];a=polynomial(t["args"][0],x);b=polynomial(t["args"][1],x)
+    f=[(a[i] if i<len(a) else F(0))-(b[i] if i<len(b) else F(0)) for i in range(max(len(a),len(b)))]
+    while len(f)>1 and f[-1]==0:f.pop()
+    if not 4<=len(f)<=17 or p["steviloRazlicnihRealnihNicel"]>len(f)-1:return False
+    points=set()
+    for i in req["intervali"]:
+        l,h,lc,hc=cell(i,18)
+        if l is None or h is None or not(lc and hc) or compare(l,h) or l[1] or l[2] or h[1] or h[2]:return False
+        points.add(l[0])
+    def ev(x):
+        y=F(0)
+        for q in reversed(f):y=bounded(bounded(y*x)+q)
+        return y
+    actual_extra={q for q in points if ev(q)!=0}
+    reported=[F(q) for q in p["dodatne"]]
+    return p["steviloPredlaganih"]==len(points) and len(reported)==len(set(reported)) and set(reported)==actual_extra and p["steviloRazlicnihRealnihNicel"]>=len(points)-len(actual_extra)
