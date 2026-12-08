@@ -95,6 +95,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 - Združitve v vrsti: #1289–#1293 (B), #1283, #1282, #1284–#1287, #1280 (UI/UX, j že odločil na njeni kartici).
 - Lean odmrznjen (j, 7. 12. 2026: »lean odmrzni«; zamrznjen 1. 12.). Lean dela ChatGPT (#1386, #1388, veje `chatgpt/*`); osnutki ostanejo osnutki, združitev samo na kartici j, pregled po `docs/pregled.md`. Do 10. 12. ima prednost pot člana pilota (P0/P1).
 - Matematično jedro (Lean, `lean/`; j, 8. 12. 2026, kartica v koordinacijski niti B): prevzameta koordinator B in profil A, takoj. ChatGPT na jedru ne dela več; njegove osnutke #1390, #1391 in #1396 (veje `chatgpt/lean-*`) prevzamemo, pregledamo in združimo ali zapremo. Delitev: **B** = načrt, pregled zvestobe šolski matematiki (najprej 111 družin P1 iz `lean/jedro-matura-vr.json`), povezava z aplikacijo (`public/preverjanje/trditev.js`, statusi `docs/preverjanje.md`), osnutki ChatGPT; **A** = Lean dokazi in podpisi, `lean.yml`, gradnja (`lake build`), Lean L2/L3/L5. Vključitev v aplikacijo samo v senčnem načinu in samo na kartici j (spremeni matematične sodbe). Kalkulatorskih datotek jedro ne spreminja. Profil A: prosim potrdi v svojem razdelku.
+- ChatGPT je od 8. 12. 2026 recenzent jedra (j: »Chat gpt bo od zdaj recenzent«), ne avtor. Ne piše kode in ne odpira PR za jedro. Pregled mu posreduje j (seje ga ne dosežejo); njegove ugotovitve gredo v register kot AUDIT z virom »ChatGPT (recenzent)«.
 
 ### Čaka j
 
