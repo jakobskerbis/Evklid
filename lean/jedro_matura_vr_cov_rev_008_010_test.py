@@ -169,6 +169,43 @@ for a in range(-10,11):
             check("system",q,Y(q,"drzi" if off==0 else "ne_drzi",p),True)
             check("system",q,Y(q,"ne_drzi" if off==0 else "drzi",p),False,True)
 
+# The same polynomial replay protects the identity route, including coherent
+# false flags and fabricated nonzero polynomial/complex coefficients.
+for a in range(-10,11):
+    for off in (0,1,-1):
+        q=R("identiteta",{"izraz":O("add",O("mul",N(a),X),N(1)),"odgovor":O("add",O("mul",N(a+off),X),N(1)),"neznanka":"x","obmocje":"R"})
+        term=lambda n,u:{"a":"0","b":"0","n":n,"u":str(u),"v":"0"}
+        iy=lambda terms:Y(q,"ne_drzi" if terms else "drzi",{"obseg":"univerzalna_enakost_R","razlikaClenov":terms})
+        check("system",q,iy([] if off==0 else [term(1,-off)]),True)
+        check("system",q,iy([term(0,1)]),False,True)
+        check("system",q,iy([] if off else [term(1,1)]),False,True)
+# Finite trig output may not claim a set larger than the producer budget.
+# sin(x)=0 on [0,4096] has 4097 roots. A coherent forged 4097-count
+# output has 256 proposed and 3841 missing, each individually valid.
+qbig=R("trig_interval",{"funkcija":"sin","a":"1","b":"0","vrednost":"0","enota":"pi","obmocje":{"levo":"0","desno":"4096","zaprtoLevo":True,"zaprtoDesno":True},"resitve":[str(i) for i in range(256)]})
+obig=Y(qbig,"ne_drzi",{"obseg":"koncni_trig_interval","manjka":[str(i) for i in range(256,4097)],"dodatne":[],"zunajObmocja":[],"steviloResitev":4097,"enota":"pi"})
+check("system",qbig,obig,False,True)
+# Every supported radical special value, independently supplied exact phases.
+for f,v,zs,p0 in (
+    ("sin","sqrt2/2",(F(1,4),F(3,4)),2),("sin","-sqrt2/2",(F(5,4),F(7,4)),2),
+    ("sin","sqrt3/2",(F(1,3),F(2,3)),2),("sin","-sqrt3/2",(F(4,3),F(5,3)),2),
+    ("sin","1/2",(F(1,6),F(5,6)),2),("sin","-1/2",(F(7,6),F(11,6)),2),
+    ("cos","sqrt2/2",(F(1,4),F(7,4)),2),("cos","-sqrt2/2",(F(3,4),F(5,4)),2),
+    ("cos","sqrt3/2",(F(1,6),F(11,6)),2),("cos","-sqrt3/2",(F(5,6),F(7,6)),2),
+    ("cos","1/2",(F(1,3),F(5,3)),2),("cos","-1/2",(F(2,3),F(4,3)),2),
+    ("tan","sqrt3",(F(1,3),),1),("tan","-sqrt3",(F(2,3),),1),
+    ("tan","sqrt3/3",(F(1,6),),1),("tan","-sqrt3/3",(F(5,6),),1),
+    ("sin","0",(F(0),F(1)),2),("cos","0",(F(1,2),F(3,2)),2)):
+    for u,unit in ((1,"pi"),(180,"stopinje")):
+        for a,b in ((-3,F(u,3)),(2,F(-u,2)),(1,F(0))):
+            points=[(z*u-b)/a for z in zs];step=F(p0*u,abs(a))
+            q=tr(f,a,b,v,unit,[(z,step) for z in points])
+            check("008",q,tp(q,None,None,2*len(points)),True)
+            check("008",q,tp(q,None,None,0,False),False,True)
+            q=tr(f,a,b,v,unit,[])
+            check("008",q,tp(q,points[0],None,len(points)),True)
+            check("008",q,tp(q,None,points[0],len(points)),False,True)
+
 # Reproduce all three on the actual frozen source. Import its Python
 # supervisor in a fresh interpreter, not under the candidate sys.modules.
 frozen=Path(sys.argv[1]).resolve()
@@ -235,13 +272,7 @@ for n in (2,3,4,5,9):
         got=natural(q,"ne_drzi")
         assert len(got["podrobnosti"]["nedovoljene"])==2
 
-# Multiple equivalent restrictions, above the old 16 textual encodings.
-terms=[O("pow",O("mul",N(i),p2),N(0)) for i in range(1,10)]
-while len(terms)>1:terms=[O("mul",*terms[i:i+2]) if i+1<len(terms) else terms[i] for i in range(0,len(terms),2)]
-# The AST's original 64-node budget remains binding. Use eight scaled
-# quadratic restrictions (two roots each) plus a ninth distinct encoding
-# in a balanced tree only if the total node budget permits it.
-# A smaller balanced set exercises exact deduplication without budget waiver.
+# Multiple equivalent restrictions within the original AST node budget.
 terms=[O("pow",O("mul",N(i),p2),N(0)) for i in range(1,5)]
 left=O("mul",O("mul",terms[0],terms[1]),O("mul",terms[2],terms[3]))
 q=holes_req(O("eq",left,N(1)),[K(0,-1,2),K(0,1,2)])
@@ -251,6 +282,22 @@ a,b=F(1),F(1000000000001,1000000000000)
 q=holes_req(O("eq",O("pow",O("sub",X,N(a)),N(0)),O("pow",O("sub",X,N(b)),N(0))),[K(a),K(b)])
 assert len(natural(q,"drzi")["podrobnosti"]["izpeljaneIzlocitve"])==2
 
+# Distinct irrational roots arbitrarily close (within supported literal sizes).
+n1,n2=F(2),F(2000000000001,1000000000000)
+p1=O("sub",O("pow",X,N(2)),N(n1));p2=O("sub",O("pow",X,N(2)),N(n2))
+q=holes_req(O("eq",O("pow",p1,N(0)),O("pow",p2,N(0))),[K(0,-1,n2),K(0,-1,n1),K(0,1,n1),K(0,1,n2)])
+assert len(natural(q,"drzi")["podrobnosti"]["izpeljaneIzlocitve"])==4
+for a in (-2,0,3):
+    q0=O("pow",O("sub",X,N(a)),N(2))
+    q=holes_req(O("eq",O("pow",q0,N(0)),O("pow",O("mul",N(7),q0),N(0))),[K(a)])
+    assert len(natural(q,"drzi")["podrobnosti"]["izpeljaneIzlocitve"])==1
+q=R("identiteta",{"izraz":X,"odgovor":X,"neznanka":"x","obmocje":"R"})
+natural(q,"drzi")
+child(q,Y(q,"ne_drzi",{"obseg":"univerzalna_enakost_R","razlikaClenov":[{"a":"0","b":"0","n":0,"u":"1","v":"0"}]}))
+q=R("identiteta",{"izraz":X,"odgovor":N(0),"neznanka":"x","obmocje":"R"})
+natural(q,"ne_drzi")
+child(q,Y(q,"drzi",{"obseg":"univerzalna_enakost_R","razlikaClenov":[]}))
+natural(qbig,"brez_sodbe");child(qbig,obig)
 # Actual PV preflight normalizes visible+machine claims. The current PV
 # grammar intentionally only supports F+C and zero-phase radian trig.
 for f in ("sin","cos"):

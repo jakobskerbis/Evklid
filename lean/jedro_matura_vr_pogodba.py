@@ -240,6 +240,18 @@ def polynomial_analysis_evidence(req,answer,kind):
     except (ValueError,TypeError,KeyError,IndexError,OverflowError,ZeroDivisionError,RecursionError):
         return None
 
+def polynomial_identity_evidence(terms,req):
+    """Only replay the existing exact polynomial sub-class of identities."""
+    try:
+        f=polynomial(req["izraz"],req["neznanka"])
+        g=polynomial(req["odgovor"],req["neznanka"])
+        delta={i:v for i in range(max(len(f),len(g))) if (v:=bounded((f[i] if i<len(f) else F(0))-(g[i] if i<len(g) else F(0))))}
+    except (ValueError,TypeError,KeyError,IndexError,OverflowError,ZeroDivisionError,RecursionError):
+        # The trusted exponential-trig engine can support non-polynomial forms.
+        return True
+    if any(F(t["a"]) or F(t["b"]) or F(t["v"]) for t in terms):return False
+    return {t["n"]:F(t["u"]) for t in terms}==delta
+
 def family_evidence(p,req,d):
     base,free=family_shape(req["odgovor"],req["parameter"]["ime"])
     valid=p["primitivnaPravilna"]

@@ -93,13 +93,16 @@ function preveriIntervale(json,racionalna,korenska=false,monotona=null){
   }
   if(racionalna){
    const d=x.imenovalec;
-   if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>16)return unknown();
+   if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>64)return unknown();
    den=polinom(read(d.a),read(d.b),read(d.c));
    if(den.as===0&&den.bs===0&&den.cs===0)return unknown();
    excluded=[];
    for(const t of x.izlocitve){
     const v=endpoint(t);if(v===null)throw Error("izlocitev");
     if(!excluded.some(u=>compare(u,v)===0))excluded.push(v);
+    // Raw syntax is still bounded (64 entries and 8192 chars); the mathematical
+    // cap is 16 distinct exclusions, after exact algebraic deduplication.
+    if(excluded.length>16)return unknown();
    }
   }
   const intervals=x.intervali.map(t=>{

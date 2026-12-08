@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds, arithmetic_value, quadratic_evidence, sturm_evidence, family_evidence, polynomial_analysis_evidence)
+from jedro_matura_vr_pogodba import (valid_core, valid_pv, cell, trig_evidence, interval_evidence, integral_evidence, affine_evidence, radical, compare, polynomial, holds, arithmetic_value, quadratic_evidence, sturm_evidence, family_evidence, polynomial_analysis_evidence, polynomial_identity_evidence)
 
 MAX_INPUT = 32768
 MAX_OUTPUT = 32768
@@ -129,7 +129,7 @@ def _details(route, d, p, req):
         basic={"obseg","manjka","dodatne","celic"}
         if not basic <= set(p) or set(p)-basic-{"nedovoljene","izpeljaneIzlocitve"}:
             return False
-        return p["obseg"] in ("popolnost_intervalov_R","popolnost_racionalnih_intervalov_R","popolnost_korenskih_intervalov_R","popolnost_logaritemskih_intervalov_R","popolnost_eksponentnih_intervalov_R") and _count(p["celic"]) and p["celic"]%2==1 and all(_arr(p[k],_cell) for k in ("manjka","dodatne","nedovoljene") if k in p) and ("izpeljaneIzlocitve" not in p or _arr(p["izpeljaneIzlocitve"],lambda v:v is not None and _bound(v))) and _same_verdict(d,not(p["manjka"] or p["dodatne"])) and interval_evidence(p,req)
+        return p["obseg"] in ("popolnost_intervalov_R","popolnost_racionalnih_intervalov_R","popolnost_korenskih_intervalov_R","popolnost_logaritemskih_intervalov_R","popolnost_eksponentnih_intervalov_R") and _count(p["celic"]) and p["celic"]%2==1 and all(_arr(p[k],_cell) for k in ("manjka","dodatne","nedovoljene") if k in p) and ("izpeljaneIzlocitve" not in p or _arr(p["izpeljaneIzlocitve"],lambda v:v is not None and _bound(v),16)) and _same_verdict(d,not(p["manjka"] or p["dodatne"])) and interval_evidence(p,req)
     if route == "trig_periodicno":
         if _keys(p,"manjka","dodatna","ostanki"):
             return d=="drzi" and p["manjka"] is None and p["dodatna"] is None and type(p["ostanki"]) is int and p["ostanki"]==0 and trig_evidence(route,p,req)
@@ -137,7 +137,7 @@ def _details(route, d, p, req):
     if route == "trig_interval":
         return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat,4096 if k=="manjka" else 256) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"])) and trig_evidence(route,p,req)
     if route == "identiteta":
-        return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _complex_terms(p["razlikaClenov"]) and _same_verdict(d,not p["razlikaClenov"])
+        return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _complex_terms(p["razlikaClenov"]) and _same_verdict(d,not p["razlikaClenov"]) and polynomial_identity_evidence(p["razlikaClenov"],req)
     if route == "analiza":
         kind=req.get("vrsta")
         common={"motorji","obseg","obmocje"}
