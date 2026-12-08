@@ -39,29 +39,33 @@ function family(t,name){
 // Vse motorje vprašamo v njihovem dovoljenem obsegu. Neskladje pomeni varno
 // odpoved. Globalna enakost oziroma neenakost podprtih analitičnih funkcij
 // velja tudi kot enakost oziroma neenakost na vsakem nepraznem odprtem intervalu.
-function dispatch(x,o){
+function dispatch(x,o,engines){
  const base={vrsta:x.vrsta,izraz:x.izraz,odgovor:x.odgovor,neznanka:x.neznanka};
  const global=JSON.stringify({...base,obmocje:"R",...(x.vrsta==="doloceni"?{meji:x.meji}:{})});
- const calls=[["polinomski",preveriPolinomskoAnalizo,global]];
- if(x.vrsta!=="doloceni")calls.push(["eksponentno_trig",preveriEksponentnoTrigAnalizo,global],["racionalno_log",preveriRacionalnoLogAnalizo,JSON.stringify({...base,obmocje:o})]);
+ const calls=[["polinomski",engines.polinomski,global]];
+ if(x.vrsta!=="doloceni")calls.push(["eksponentno_trig",engines.eksponentno_trig,global],["racionalno_log",engines.racionalno_log,JSON.stringify({...base,obmocje:o})]);
  const results=[];
  for(const [name,fn,input] of calls){
   const got=fn(input);
-  if(!veljavenAnaliticniIzid(name,x.vrsta,got))return unknown("neveljaven_izid_motorja");
+  if(!veljavenAnaliticniIzid(name,x.vrsta,got,input))return unknown("neveljaven_izid_motorja");
   if(got.diagnostika!=="brez_sodbe")results.push({name,got});
  }
  // Fallback only for total analytic functions. Their nonidentity on R
  // implies nonidentity on every nonempty open interval (identity theorem).
  if(!results.length&&x.vrsta!=="doloceni"){
-  const got=preveriVeriznoAnalizo(global);
-  if(!veljavenAnaliticniIzid("verizni",x.vrsta,got))return unknown("neveljaven_izid_motorja");
+  const got=engines.verizni(global);
+  if(!veljavenAnaliticniIzid("verizni",x.vrsta,got,global))return unknown("neveljaven_izid_motorja");
   if(got.diagnostika!=="brez_sodbe")results.push({name:"verizni",got});
  }
  if(!results.length)return unknown("noben_motor_ne_presodi");
  if(results.some(r=>r.got.diagnostika!==results[0].got.diagnostika))return unknown("neskladje_motorjev");
  return {diagnostika:results[0].got.diagnostika,motorji:results.map(r=>r.name),obseg:x.vrsta==="doloceni"?"usmerjeni_doloceni_integral_R":x.vrsta==="odvod"?"enakost_odvoda_na_obmocju":"posamezna_primitivna_na_obmocju",obmocje:x.obmocje,...(x.vrsta==="primitivna"?{popolnostDruzine:"ni_presojana"}:{}),...(x.vrsta==="doloceni"?{vrednost:results[0].got.vrednost}:{}),dokazi:[]};
 }
-export function preveriAnalizo(json){
+const defaultEngines=Object.freeze({polinomski:preveriPolinomskoAnalizo,eksponentno_trig:preveriEksponentnoTrigAnalizo,racionalno_log:preveriRacionalnoLogAnalizo,verizni:preveriVeriznoAnalizo});
+export function preveriAnalizo(json){return dispatchRequest(json,defaultEngines);}
+// Offline fault-injection seam. Not reachable from JSON or public runtime.
+export function preveriAnalizoTest(json,engines){return dispatchRequest(json,engines);}
+function dispatchRequest(json,engines){
  if(typeof json!=="string"||json.length>8192)return unknown();
  try{
   const x=JSON.parse(json),kind=x?.vrsta;
@@ -69,11 +73,11 @@ export function preveriAnalizo(json){
   const o=domain(x.obmocje);
   // Določeni integrali so zaenkrat podprti le v totalnem polinomskem motorju.
   if(kind==="doloceni"&&x.obmocje!=="R")return unknown("nepodprto_obmocje_integrala");
-  if(kind!=="druzina")return dispatch(x,o);
+  if(kind!=="druzina")return dispatch(x,o,engines);
   const p=x.parameter;
   if(!keys(p,"ime","obmocje")||p.obmocje!=="R"||typeof p.ime!=="string"||!/^[A-Za-z][A-Za-z0-9_]{0,15}$/.test(p.ime)||p.ime===x.neznanka||contains(x.izraz,p.ime))return unknown("neveljaven_parameter");
   const f=family(x.odgovor,p.ime);
-  const result=dispatch({...x,vrsta:"primitivna",odgovor:f.base},o);
+  const result=dispatch({...x,vrsta:"primitivna",odgovor:f.base},o,engines);
   if(result.diagnostika==="brez_sodbe")return result;
   const valid=result.diagnostika==="drzi";
   // Na povezanem intervalu se katerikoli dve primitivni funkciji razlikujeta

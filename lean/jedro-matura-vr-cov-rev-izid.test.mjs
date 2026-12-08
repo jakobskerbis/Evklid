@@ -1,26 +1,32 @@
 import assert from 'node:assert/strict';
 import {veljavenAnaliticniIzid as valid} from './jedro-matura-vr-analiza-izid.mjs';
-import {preveriAnalizo} from './jedro-matura-vr-analiza-adapter.mjs';
+import {preveriVeriznoAnalizo} from './jedro-matura-vr-verizna-analiza.mjs';
+import {preveriAnalizo,preveriAnalizoTest} from './jedro-matura-vr-analiza-adapter.mjs';
+const qN=v=>({op:"rat",vrednost:String(v)}),qX={op:"var",ime:"x"},qO=(op,...args)=>({op,args});
+const chainTrue=JSON.stringify({vrsta:"odvod",izraz:qX,odgovor:qN(1),neznanka:"x",obmocje:"R"});
+const chainFalse=JSON.stringify({vrsta:"primitivna",izraz:qN(1),odgovor:qN(0),neznanka:"x",obmocje:"R"});
 const positives=[
  ["polinomski","odvod",{diagnostika:"drzi",obseg:"enakost_odvoda_R",razlikaKoeficientov:["0"],dokazi:[]}],
  ["polinomski","doloceni",{diagnostika:"ne_drzi",obseg:"usmerjeni_doloceni_integral_R",razlikaKoeficientov:["1"],vrednost:"2",dokazi:[]}],
  ["eksponentno_trig","odvod",{diagnostika:"ne_drzi",obseg:"enakost_odvoda_R",razlikaClenov:[{a:"0",b:"0",n:0,u:"1",v:"0"}],dokazi:[]}],
  ["racionalno_log","primitivna",{diagnostika:"drzi",obseg:"posamezna_primitivna_na_odprtem_intervalu",obmocje:{levo:"0",desno:null},popolnostDruzine:"ni_presojana",razlikaStevca:["0"],dokazi:[]}],
  ["verizni","odvod",{diagnostika:"drzi",metoda:"eksaktna_verizna_normalizacija",dokazi:[]}],
- ["verizni","primitivna",{diagnostika:"ne_drzi",metoda:"strog_intervalni_protiprimer",tocka:"0",meji:["1","2"],merilo:"1000000000000000000",dokazi:[]}]
+ ["verizni","primitivna",preveriVeriznoAnalizo(chainFalse)]
 ];
+const inputFor=(name,kind,g)=>name==="verizni"?(kind==="odvod"?chainTrue:chainFalse):name==="racionalno_log"?JSON.stringify({obmocje:{levo:"0",desno:null}}):undefined;
+const check=(name,kind,g)=>valid(name,kind,g,inputFor(name,kind,g));
 let mutations=0;
 for(const [name,kind,g] of positives){
- assert.ok(valid(name,kind,g),name);
+ assert.ok(check(name,kind,g),name);
  for(const [k,v] of Object.entries({holds:true,how:"Lean",complete:true,izid:"formalno",dokaz:"fake",lean_izrek:"fake",statusTrditve:"potrjeno",odobreno_za_runtime:true,unknown:1,diagnostika:"potrjeno",dokazi:[{}]})){
-  assert.equal(valid(name,kind,{...g,[k]:v}),false,k);mutations++;
+  assert.equal(check(name,kind,{...g,[k]:v}),false,k);mutations++;
  }
- for(const k of Object.keys(g)){const m={...g};delete m[k];assert.equal(valid(name,kind,m),false,k);mutations++;}
- for(const malformed of [null,[],true,"drzi",{}, {diagnostika:"drzi",dokazi:{}}]){assert.equal(valid(name,kind,malformed),false);mutations++;}
+ for(const k of Object.keys(g)){const m={...g};delete m[k];assert.equal(check(name,kind,m),false,k);mutations++;}
+ for(const malformed of [null,[],true,"drzi",{}, {diagnostika:"drzi",dokazi:{}}]){assert.equal(check(name,kind,malformed),false);mutations++;}
 }
 const [name,kind,g]=positives.at(-1);
 for(const patch of [{meji:["-1","1"]},{meji:["2","1"]},{meji:[1,2]},{merilo:"0"},{tocka:"unknown"},{metoda:"Lean"}]){
- assert.equal(valid(name,kind,{...g,...patch}),false);mutations++;
+ assert.equal(check(name,kind,{...g,...patch}),false);mutations++;
 }
 const N=v=>({op:"rat",vrednost:String(v)}),X={op:"var",ime:"x"},O=(op,...args)=>({op,args});
 let development=0;
@@ -36,3 +42,33 @@ for(let a=-12;a<=12;a++)for(let b=-3;b<=3;b++)for(const op of ["sin","cos","exp"
  }
 }
 console.log(JSON.stringify({kind:"COV-REV-003-development-not-holdout",mutations,development}));
+
+// Contradictory status/evidence, invalid intervals and forged chain witnesses.
+let semantic=0;
+for(let i=1;i<=80;i++){
+ for(const [name,field,extra] of [["polinomski","razlikaKoeficientov",{obseg:"enakost_odvoda_R"}],["racionalno_log","razlikaStevca",{obseg:"enakost_odvoda_na_odprtem_intervalu",obmocje:{levo:"0",desno:null}}],["eksponentno_trig","razlikaClenov",{obseg:"enakost_odvoda_R"}]]){
+  const nonzero=name==="eksponentno_trig"?[{a:"0",b:"0",n:0,u:String(i),v:"0"}]:[String(i)+"/3"];
+  const zero=name==="eksponentno_trig"?[]:["-0/3","0"];
+  for(const [diagnostika,value] of [["drzi",nonzero],["ne_drzi",zero]]){
+   assert.equal(check(name,"odvod",{diagnostika,dokazi:[],...extra,[field]:value}),false);semantic++;
+  }
+ }
+ const g={diagnostika:"drzi",dokazi:[],obseg:"enakost_odvoda_na_odprtem_intervalu",obmocje:{levo:String(i),desno:String(i-1)},razlikaStevca:["0"]};
+ assert.equal(check("racionalno_log","odvod",g),false);semantic++;
+ assert.equal(check("racionalno_log","odvod",{...g,obmocje:{levo:String(i),desno:null}}),false);semantic++;
+ assert.equal(valid("verizni","odvod",{diagnostika:"drzi",dokazi:[],metoda:"eksaktna_verizna_normalizacija"},JSON.stringify({vrsta:"odvod",izraz:qX,odgovor:qN(i+1),neznanka:"x",obmocje:"R"})),false);semantic++;
+}
+const abstain={polinomski:"nepodprt_ali_nedefiniran_izraz",eksponentno_trig:"nepodprt_ali_nedefiniran_izraz",racionalno_log:"nepodprt_ali_nedefiniran_na_obmocju",verizni:"nepodprta_verizna_analiza"};
+const faults=[
+ ["polinomski",{diagnostika:"drzi",dokazi:[],obseg:"enakost_odvoda_R",razlikaKoeficientov:["1"]}],
+ ["eksponentno_trig",{diagnostika:"drzi",dokazi:[],obseg:"enakost_odvoda_R",razlikaClenov:[{a:"0",b:"0",n:0,u:"1",v:"0"}]}],
+ ["racionalno_log",{diagnostika:"drzi",dokazi:[],obseg:"enakost_odvoda_na_odprtem_intervalu",obmocje:{levo:null,desno:null},razlikaStevca:["1"]}],
+ ["verizni",{diagnostika:"drzi",dokazi:[],metoda:"eksaktna_verizna_normalizacija"}]
+];
+for(const [name,fault] of faults){
+ const engines=Object.fromEntries(Object.entries(abstain).map(([k,razlog])=>[k,()=>({diagnostika:"brez_sodbe",razlog,dokazi:[]})]));
+ engines[name]=()=>fault;
+ const got=preveriAnalizoTest(JSON.stringify({vrsta:"odvod",izraz:qX,odgovor:qN(0),neznanka:"x",obmocje:"R"}),engines);
+ assert.equal(got.diagnostika,"brez_sodbe",name);assert.equal(got.razlog,"neveljaven_izid_motorja",name);semantic++;
+}
+console.log(JSON.stringify({kind:"COV-REV-003-semantic-regressions",semantic}));
