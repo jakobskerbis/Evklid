@@ -34,41 +34,51 @@ function identityRequest(t){
  if(a?.op!=="eq"||JSON.stringify(a)!==JSON.stringify(b))return null;
  return {verzija:1,vrsta:"identiteta",vhod:{izraz:a.args[0],odgovor:a.args[1],neznanka:v[2],obmocje:"R"}};
 }
-export function ustvariPVSenčniMost(registryJson,leanSource){
- const jedro=ustvariMatematicnoJedro(registryJson,leanSource);
- // Sprejme obstoječi PV zapis trditve (ne novo trditev ali dokaz).
- // Brez mutacije, ne kliče CAS/AI, ne piše dnevnika in ne vrača predloga statusa.
- function preveri(t){
-  let current=null;
-  try{
-   if(napakeZapisa(t).length)return unknown("neveljaven_pv_zapis");
-   current=izidTrditve(t);
-   if(!Array.isArray(t.predpostavke)||t.predpostavke.length||t.obmocje!==""||t.enote!==""||t.prejsnji!==null)return unknown("nepodprta_vrsta_ali_pogoji",current);
+// Validate the full offline PV record before using its historical status.
+// Status is derived by the existing trusted status implementation; the caller
+// must supply an authentic historical record. This does not authenticate proofs.
+const exactKeys=(o,required,optional=[])=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&required.every(k=>Object.hasOwn(o,k))&&Object.keys(o).every(k=>required.includes(k)||optional.includes(k));
+export function pripraviPVVhod(t){
+ let current=null;
+ try{
+  if(!exactKeys(t,["id","besedilo","zapis","vrsta","predpostavke","obmocje","enote","prejsnji","pravilo","dokazi","dokaz"],["izid"])||
+   !["id","besedilo","zapis","vrsta","obmocje","enote","pravilo"].every(k=>typeof t[k]==="string")||
+   !Array.isArray(t.predpostavke)||!t.predpostavke.every(x=>typeof x==="string")||
+   !(t.prejsnji===null||typeof t.prejsnji==="string")||!Array.isArray(t.dokazi)||t.dokazi.length>64||
+   !t.dokazi.every(d=>exactKeys(d,["motor","holds","how","complete"],["ms","razlicica","opomba"])&&typeof d.motor==="string"&&[true,false,null].includes(d.holds)&&["formal","exact","numeric"].includes(d.how)&&["formal","exact","numeric","na","unknown",false].includes(d.complete)&&(!Object.hasOwn(d,"ms")||typeof d.ms==="number"&&Number.isFinite(d.ms)&&d.ms>=0)&&["razlicica","opomba"].every(k=>!Object.hasOwn(d,k)||typeof d[k]==="string"))||
+   !(t.dokaz===null||exactKeys(t.dokaz,["izrek","sha256"])&&typeof t.dokaz.izrek==="string"&&typeof t.dokaz.sha256==="string")||
+   napakeZapisa(t).length)return {napaka:unknown("neveljaven_pv_zapis")};
+  current=izidTrditve(t);
+   if(!Array.isArray(t.predpostavke)||t.predpostavke.length||t.obmocje!==""||t.enote!==""||t.prejsnji!==null)return {napaka:unknown("nepodprta_vrsta_ali_pogoji",current)};
    let request;
    if(["racun","vrednost"].includes(t.vrsta)){
     const visible=parseEquation(t.besedilo),machine=machineEquation(t.zapis);
-    if(!visible||!machine)return unknown("nepodprt_prikaz_ali_strojni_zapis",current);
-    if(JSON.stringify(visible)!==JSON.stringify(machine))return unknown("razlicen_prikaz_in_zapis",current);
+    if(!visible||!machine)return {napaka:unknown("nepodprt_prikaz_ali_strojni_zapis",current)};
+    if(JSON.stringify(visible)!==JSON.stringify(machine))return {napaka:unknown("razlicen_prikaz_in_zapis",current)};
     request={verzija:1,vrsta:"racun",vhod:visible};
    }else if(t.vrsta==="identiteta"){
-    request=identityRequest(t);if(!request)return unknown("neujemanje_ali_nepodprta_identiteta",current);
+    request=identityRequest(t);if(!request)return {napaka:unknown("neujemanje_ali_nepodprta_identiteta",current)};
    }else if(["enacba","neenacba","korak"].includes(t.vrsta)&&t.besedilo.includes(";")){
     request=t.vrsta==="korak"?zahtevaKoraka(t):zahtevaRelacije(t)??zahtevaTrig(t);
-    if(!request)return unknown("neujemanje_ali_nepodprta_relacija",current);
+    if(!request)return {napaka:unknown("neujemanje_ali_nepodprta_relacija",current)};
    }else if(["odvod","integral"].includes(t.vrsta)){
     request=zahtevaAnalize(t);
-    if(!request)return unknown("neujemanje_ali_nepodprta_analiza",current);
-   }else return unknown("nepodprta_vrsta_ali_pogoji",current);
-   const result=jedro.preveri(JSON.stringify(request));
-   if(result.diagnostika==="brez_sodbe")return unknown("jedro_brez_sodbe",current);
-   // Primerjava z obstoječim statusom je le meritev, nikoli nov dokaz.
-   // Numericno/delno/nepreverjeno ni enakovredno točni potrditvi/zavrnitvi.
-   // PV korak sme biti tudi enosmerna posledica, zato ga ne primerjamo
-   // z zahtevo po ekvivalenci.
-   // Stari integral preverja posamezno primitivo, ne kvantificirane druzine.
-   const old=t.vrsta==="korak"||request.vrsta==="analiza"&&request.vhod.vrsta==="druzina"?null:jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
-   return {diagnostika:result.diagnostika,obstojeciStatus:current,primerjava:old===null?"ni_primerljivo":old===result.diagnostika?"ujemanje":"neskladje",dokazi:[]};
-  }catch{return unknown("neveljaven_ali_nepodprt_vhod",current);}
+    if(!request)return {napaka:unknown("neujemanje_ali_nepodprta_analiza",current)};
+   }else return {napaka:unknown("nepodprta_vrsta_ali_pogoji",current)};
+
+   return {obstojeciStatus:current,zahteva:request};
+ }catch{return {napaka:unknown("neveljaven_ali_nepodprt_vhod",current)};}
+}
+export function ustvariPVSenčniMost(registryJson,leanSource){
+ const jedro=ustvariMatematicnoJedro(registryJson,leanSource);
+ function preveriPodrobno(t){
+  const prepared=pripraviPVVhod(t);
+  if(prepared.napaka)return {izhod:prepared.napaka};
+  const {obstojeciStatus:current,zahteva:request}=prepared;
+  const result=jedro.preveri(JSON.stringify(request));
+  if(result.diagnostika==="brez_sodbe")return {izhod:unknown("jedro_brez_sodbe",current)};
+  const old=t.vrsta==="korak"||request.vrsta==="analiza"&&request.vhod.vrsta==="druzina"?null:jePotrjeno(current)?"drzi":current==="napaka"?"ne_drzi":null;
+  return {izhod:{diagnostika:result.diagnostika,obstojeciStatus:current,primerjava:old===null?"ni_primerljivo":old===result.diagnostika?"ujemanje":"neskladje",dokazi:[]},zahteva:request,jedro:result};
  }
- return Object.freeze({preveri});
+ return Object.freeze({preveri:t=>preveriPodrobno(t).izhod,preveriPodrobno});
 }

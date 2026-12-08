@@ -59,7 +59,7 @@ function dispatch(x,o,engines){
  }
  if(!results.length)return unknown("noben_motor_ne_presodi");
  if(results.some(r=>r.got.diagnostika!==results[0].got.diagnostika))return unknown("neskladje_motorjev");
- return {diagnostika:results[0].got.diagnostika,motorji:results.map(r=>r.name),obseg:x.vrsta==="doloceni"?"usmerjeni_doloceni_integral_R":x.vrsta==="odvod"?"enakost_odvoda_na_obmocju":"posamezna_primitivna_na_obmocju",obmocje:x.obmocje,...(x.vrsta==="primitivna"?{popolnostDruzine:"ni_presojana"}:{}),...(x.vrsta==="doloceni"?{vrednost:results[0].got.vrednost}:{}),dokazi:[]};
+ return {diagnostika:results[0].got.diagnostika,motorji:results.map(r=>r.name),obseg:x.vrsta==="doloceni"?"usmerjeni_doloceni_integral_R":x.vrsta==="odvod"?"enakost_odvoda_na_obmocju":"posamezna_primitivna_na_obmocju",obmocje:x.obmocje,...(x.vrsta==="primitivna"?{popolnostDruzine:"ni_presojana"}:{}),...(x.vrsta==="doloceni"?{vrednost:results[0].got.vrednost,razlikaKoeficientov:results[0].got.razlikaKoeficientov}:{}),dokazi:[]};
 }
 const defaultEngines=Object.freeze({polinomski:preveriPolinomskoAnalizo,eksponentno_trig:preveriEksponentnoTrigAnalizo,racionalno_log:preveriRacionalnoLogAnalizo,verizni:preveriVeriznoAnalizo});
 export function preveriAnalizo(json){return dispatchRequest(json,defaultEngines);}

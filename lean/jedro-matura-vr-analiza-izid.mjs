@@ -36,6 +36,7 @@ function complexTerms(terms){
 }
 const domain=o=>keys(o,"levo","desno")&&[o.levo,o.desno].every(v=>v===null||rat(v)&&v.length<=37)&&(o.levo===null||o.desno===null||cmp(o.levo,o.desno)<0n);
 const sameDomain=(a,b)=>domain(a)&&domain(b)&&["levo","desno"].every(k=>a[k]===null||b[k]===null?a[k]===b[k]:cmp(a[k],b[k])===0n);
+import { konstantniPolinom } from './jedro-matura-vr-polinomska-analiza.mjs';
 import { preveriVerizniCertifikat } from './jedro-matura-vr-verizna-analiza.mjs';
 export function veljavenAnaliticniIzid(name,kind,g,input){
  try{
@@ -53,7 +54,14 @@ export function veljavenAnaliticniIzid(name,kind,g,input){
  const primitive=kind==="primitivna",extra=primitive?["popolnostDruzine"]:[];
  if(primitive&&g.popolnostDruzine!=="ni_presojana")return false;
  if(name==="polinomski"){
-  if(kind==="doloceni")return keys(g,...common,"obseg","razlikaKoeficientov","vrednost")&&g.obseg==="usmerjeni_doloceni_integral_R"&&rats(g.razlikaKoeficientov)&&g.razlikaKoeficientov.length===1&&rat(g.vrednost)&&consistent(g,g.razlikaKoeficientov.every(zero));
+  if(kind==="doloceni"){
+   if(!keys(g,...common,"obseg","razlikaKoeficientov","vrednost")||g.obseg!=="usmerjeni_doloceni_integral_R"||!rats(g.razlikaKoeficientov)||g.razlikaKoeficientov.length!==1||!rat(g.vrednost)||!consistent(g,g.razlikaKoeficientov.every(zero)))return false;
+   if(typeof input!=="string"||input.length>8192)return false;
+   const q=JSON.parse(input);
+   if(!keys(q,"vrsta","izraz","odgovor","neznanka","obmocje","meji")||q.vrsta!=="doloceni"||q.obmocje!=="R"||typeof q.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(q.neznanka)||!keys(q.meji,"spodnja","zgornja")||![q.meji.spodnja,q.meji.zgornja].every(x=>rat(x)&&x.length<=37))return false;
+   const [n,d]=parts(g.vrednost),[m,e]=parts(konstantniPolinom(q.odgovor,q.neznanka)),[u,b]=parts(g.razlikaKoeficientov[0]);
+   return (n*e-m*d)*b===u*d*e;
+  }
   return keys(g,...common,"obseg","razlikaKoeficientov",...extra)&&g.obseg===(primitive?"posamezna_primitivna_R":"enakost_odvoda_R")&&rats(g.razlikaKoeficientov)&&consistent(g,g.razlikaKoeficientov.every(zero));
  }
  if(kind==="doloceni")return false;

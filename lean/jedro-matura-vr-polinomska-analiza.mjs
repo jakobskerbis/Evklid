@@ -67,6 +67,12 @@ export function preveriPolinomskoAnalizo(json){
  }catch{return unknown();}
 }
 
+// Bounded replay of the constant proposed answer (including cancellations).
+export function konstantniPolinom(t,x){
+ const p=polynomial(t,x,{budget:128});
+ if(p.length!==1)throw Error("odgovor ni konstanta");
+ return str(p[0]);
+}
 // Interna ponovno uporabna polinomska aritmetika senčnih analiz.
 export { trim, plus, times, derivative, evaluate };
 

@@ -13,7 +13,8 @@ const positives=[
  ["verizni","odvod",{diagnostika:"drzi",metoda:"eksaktna_verizna_normalizacija",dokazi:[]}],
  ["verizni","primitivna",preveriVeriznoAnalizo(chainFalse)]
 ];
-const inputFor=(name,kind,g)=>name==="verizni"?(kind==="odvod"?chainTrue:chainFalse):name==="racionalno_log"?JSON.stringify({obmocje:{levo:"0",desno:null}}):undefined;
+const integralControl=JSON.stringify({vrsta:"doloceni",izraz:qN(1),odgovor:qN(1),neznanka:"x",obmocje:"R",meji:{spodnja:"0",zgornja:"2"}});
+const inputFor=(name,kind,g)=>kind==="doloceni"?integralControl:name==="verizni"?(kind==="odvod"?chainTrue:chainFalse):name==="racionalno_log"?JSON.stringify({obmocje:{levo:"0",desno:null}}):undefined;
 const check=(name,kind,g)=>valid(name,kind,g,inputFor(name,kind,g));
 let mutations=0;
 for(const [name,kind,g] of positives){
@@ -100,3 +101,26 @@ for(let i=1;i<=40;i++){
  }
 }
 console.log(JSON.stringify({kind:"COV-REV-003-complex-normal-form",complex}));
+
+// Definite integrals: independent elementary oracle for affine integrands.
+// Signed limits, equal limits, negative and rational values; corrupt either
+// component of the result without changing the original expected verdict.
+import {preveriPolinomskoAnalizo} from './jedro-matura-vr-polinomska-analiza.mjs';
+let integralRegressions=0;
+for(let a=-4;a<=4;a++)for(const [lo,hi] of [[-3,2],[2,-3],[0,0],[-2,-1],[0,1],[1,0]]){
+ const numerator=a*(hi*hi-lo*lo)+2*(hi-lo);
+ const f=qO("add",qO("mul",qN(a),qX),qN(1));
+ for(const offset of [0,2,-3]){
+  const ans=qO("div",qN(numerator+offset),qN(2));
+  const input=JSON.stringify({vrsta:"doloceni",izraz:f,odgovor:ans,neznanka:"x",obmocje:"R",meji:{spodnja:String(lo),zgornja:String(hi)}});
+  const g=preveriPolinomskoAnalizo(input);
+  assert.equal(g.diagnostika,offset===0?"drzi":"ne_drzi");integralRegressions++;
+  assert.equal(valid("polinomski","doloceni",g,input),true);integralRegressions++;
+  const [n,d="1"]=g.vrednost.split("/");
+  const corrupt={...g,vrednost:String(BigInt(n)+BigInt(d))+"/"+d};
+  assert.equal(valid("polinomski","doloceni",corrupt,input),false);integralRegressions++;
+  assert.equal(preveriAnalizoTest(input,{polinomski:()=>corrupt}).diagnostika,"brez_sodbe");integralRegressions++;
+  const genuine=preveriAnalizo(input);assert.equal(genuine.diagnostika,g.diagnostika);assert.deepEqual(genuine.razlikaKoeficientov,g.razlikaKoeficientov);integralRegressions++;
+ }
+}
+console.log(JSON.stringify({kind:"COV-REV-004-integral",integralRegressions}));
