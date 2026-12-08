@@ -1573,7 +1573,10 @@ test("pregled prevzema 5 (AUDIT-063): delni koraki odvoda, »\\log« brez osnove
   }));
   const base = ms(null);
   assert.equal(codeFindings(many, presolve(A), A).issue, null, "več kot 50 kandidatov: brez sodbe");
-  assert.ok(ms(presolve(A)) - base < 200);
+  // AUDIT-170: meja relativna na osnovo (prej < 200 ms absolutno, na obremenjenem CI je osnova do 1 s in razlika
+  // dveh meritev preseže 200 ms). Lokalno osnova ~255 ms, odvod doda 7–18 ms; kvadratna rast bi dodala več kot osnovo.
+  const extra = ms(presolve(A)) - base;
+  assert.ok(extra < Math.max(0.5 * base, 100), `odvod doda ${extra.toFixed(0)} ms k osnovi ${base.toFixed(0)} ms`);
 });
 
 // Pregled prevzema 6 (AUDIT-063): delni korak odvoda z besedo »del«, »sledi«, »prvi«, »korak« … ni končni odvod.
