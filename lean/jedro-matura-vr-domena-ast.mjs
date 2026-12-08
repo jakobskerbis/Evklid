@@ -1,9 +1,9 @@
 // Izvirni racionalni AST -> eksaktna relacija z ohranjenimi domenskimi luknjami.
 // Izoliran senčni adapter; NI produkcijski parser ali formalni certifikat.
 import { preveriPolinomskeResitve } from './jedro-matura-vr-polinomska-analiza.mjs';
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
 import { izlocitvePolinoma, preveriRacionalneIntervale, preveriKorenskeIntervale, preveriEksponentneIntervale, preveriLogaritemskeIntervale } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
-const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n];
+const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
 const add=(a,b)=>C("add",a,b),sub=(a,b)=>C("sub",a,b),mul=(a,b)=>C("mul",a,b),neg=a=>C("neg",a);

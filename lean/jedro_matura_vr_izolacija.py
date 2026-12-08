@@ -94,6 +94,16 @@ def _run_process(command, raw, *, wall=WALL_SECONDS, as_bytes=AS_BYTES):
 def preveri_izolirano(raw, mode="jedro"):
     if mode not in ("jedro", "pv"):
         return unknown("nepodprt_nacin")
+    if not isinstance(raw, bytes) or len(raw)>MAX_INPUT:
+        return unknown("neveljaven_izoliran_vhod")
+    try:
+        # PV accepts a structured object, so duplicate raw JSON keys must be
+        # rejected here too, before Node JSON.parse can overwrite them.
+        parsed=json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_bad_constant)
+        if not isinstance(parsed, dict):
+            return unknown("neveljaven_izoliran_vhod")
+    except (ValueError, RecursionError):
+        return unknown("neveljaven_izoliran_vhod")
     return _run_process(["node", "--max-old-space-size="+str(HEAP_MIB), str(WORKER), mode], raw)
 
 if __name__ == "__main__":

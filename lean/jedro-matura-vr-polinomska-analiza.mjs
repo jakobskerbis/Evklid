@@ -1,8 +1,8 @@
 // Izolirani preverjevalnik odvodov in integralov racionalnih polinomov.
 // Natančna primerjava koeficientov, ne numerično vzorčenje. Celotna realna domena.
 // Ni formalni certifikat JS implementacije, parser ali produkcijski PV motor.
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
-const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n],MAX=16;
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
+const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n],MAX=16;
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
 const add=(a,b)=>C("add",a,b),sub=(a,b)=>C("sub",a,b),mul=(a,b)=>C("mul",a,b),div=(a,b)=>C("div",a,b);

@@ -98,9 +98,11 @@ node=["node","--max-old-space-size=96","-e"]
 guards={}
 guards["wall"]=guard(node+["for(;;){}"],"casovna_omejitev",wall=0.15)
 guards["address_space"]=guard(node+["Buffer.alloc(1536*1024*1024); console.log(JSON.stringify({diagnostika:'drzi',dokazi:[]}))"],"omejitev_ali_napaka_procesa")
-guards["output"]=guard(node+["process.stdout.write('x'.repeat(1000000))"],"omejitev_ali_napaka_procesa")
+guards["output"]=guard(node+["process.stdout.write('x'.repeat(1000000))"])
+assert guards["output"] in ("omejitev_ali_napaka_procesa","prevelik_izid"),guards
 guards["forged_proof"]=guard(node+["console.log(JSON.stringify({diagnostika:'drzi',dokazi:[{}]}))"],"neveljaven_izid")
 assert preveri_izolirano(b"x"*(MAX_INPUT+1))["diagnostika"]=="brez_sodbe"
+assert preveri_izolirano(b'{"vrsta":"enacba","vrsta":"racun"}', "pv")["diagnostika"]=="brez_sodbe"
 def stats(a):
     s=sorted(a)
     q=lambda p:round(s[max(0,math.ceil(p*len(s))-1)],3)

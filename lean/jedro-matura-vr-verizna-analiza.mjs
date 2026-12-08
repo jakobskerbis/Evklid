@@ -2,8 +2,8 @@
 // Equality: rational polynomial identities in interned analytic atoms.
 // Inequality: only a rigorously enclosed counterexample (never a failed rewrite).
 // No formal Lean certificate and no production PV evidence.
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
-const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n];
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
+const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,a,b)=>R.ev({op,args:[a,b].map(v=>({op:"rat",vrednost:str(v)}))});
 const add=(a,b)=>C("add",a,b),mul=(a,b)=>C("mul",a,b),div=(a,b)=>C("div",a,b),neg=a=>[-a[0],a[1]];

@@ -2,13 +2,13 @@
 // Polna družina primitivnih funkcij le na povezanem nepraznem odprtem intervalu.
 // Zapis družine: F(x) + C, C + F(x), F(x) - C, C - F(x) ali C;
 // parameter je izrecno kvantificiran po R. Ni ugibanja o pomenu črke C.
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
 import { preveriPolinomskoAnalizo } from './jedro-matura-vr-polinomska-analiza.mjs';
 import { preveriVeriznoAnalizo } from './jedro-matura-vr-verizna-analiza.mjs';
 import { preveriEksponentnoTrigAnalizo } from './jedro-matura-vr-eksponentno-trig-analiza.mjs';
 import { preveriRacionalnoLogAnalizo } from './jedro-matura-vr-racionalno-log-analiza.mjs';
 import { veljavenAnaliticniIzid } from './jedro-matura-vr-analiza-izid.mjs';
-const R=racionalniOrodja(Object.create(null));
+const R=omejenaRacionalnaOrodja();
 const keys=(o,...k)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const literal=/^-?\d{1,18}(?:\/[1-9]\d{0,17})?$/;
 const unknown=(razlog="nepodprt_ali_neveljaven_vhod")=>({diagnostika:"brez_sodbe",razlog,dokazi:[]});

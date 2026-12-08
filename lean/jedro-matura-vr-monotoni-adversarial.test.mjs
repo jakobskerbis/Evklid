@@ -95,7 +95,7 @@ function testMonotoniAdversarial(){
  const lt2=[iv(null,k(2))],gt2=[iv(k(2),null)];
  check("eksponent-tip",O("lt",O("pow",X,N(3)),N(8)),lt2,"drzi");
  check("eksponent-tip",O("gt",N(8),O("pow",X,N(3))),lt2,"drzi");
- for(const v of [3,[3],["3"],{vrednost:"3"},true,false,null,3.5,-3,[],{}]){
+ for(const v of [3,[3],["3"],{vrednost:"3"},true,false,null,3.5,-3,[],{},"3.0","03"," 3","3 ","3e0","","NaN","3/0","3x","3\n"]){
   const E={op:"rat",vrednost:v};
   check("eksponent-tip",O("lt",O("pow",X,E),N(8)),lt2,"brez_sodbe");
   check("eksponent-tip",O("gt",N(8),O("pow",X,E)),lt2,"brez_sodbe");
