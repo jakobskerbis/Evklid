@@ -68,7 +68,9 @@
 @keyframes xp-drop { from { opacity: 0; transform: translate(-50%, -12px); } }
 
 /* Čestitka ob novi ravni. */
-.xp-cele { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--text) 45%, transparent); animation: fade-up 0.2s ease both; }
+/* Nad Evklidovo tipkovnico (--z-tipkovnica): okno ravni nima polja, med vajo z odprto tipkovnico je bil »Nadaljuj« pod
+   tipkami (iPad ležeče, posnetki naprav 7. 12. 2026). Pod zagonsko plastjo (--z-zagon). */
+.xp-cele { position: fixed; inset: 0; z-index: calc(var(--z-tipkovnica, 500) + 10); display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--text) 45%, transparent); animation: fade-up 0.2s ease both; }
 .xp-cele-card {
   position: relative; overflow: hidden; width: min(360px, 100%); padding: 28px 22px 22px; text-align: center;
   background: var(--surface); color: var(--text); border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: pop 0.4s ease both;
