@@ -72,8 +72,8 @@ def _reason(v):
 def _count(v):
     return type(v) is int and 0 <= v <= 10000000
 
-def _arr(v, pred):
-    return type(v) is list and len(v) <= 256 and all(pred(x) for x in v)
+def _arr(v, pred, limit=256):
+    return type(v) is list and len(v) <= limit and all(pred(x) for x in v)
 
 def _bound(v):
     return v is None or (_keys(v,"p","q","d") and all(_rat(x) for x in v.values()))
@@ -118,7 +118,7 @@ def _details(route, d, p, req):
             return d=="drzi" and p["manjka"] is None and p["dodatna"] is None and type(p["ostanki"]) is int and p["ostanki"]==0
         return _keys(p,"manjka","dodatna","ostanki","enota") and _count(p["ostanki"]) and p["enota"]==req.get("enota") and all(p[k] is None or _rat(p[k]) for k in ("manjka","dodatna")) and _same_verdict(d,p["manjka"] is None and p["dodatna"] is None)
     if route == "trig_interval":
-        return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"]))
+        return _keys(p,"obseg","manjka","dodatne","zunajObmocja","steviloResitev","enota") and p["obseg"]=="koncni_trig_interval" and p["enota"]==req.get("enota") and _count(p["steviloResitev"]) and all(_arr(p[k],_rat,4096 if k=="manjka" else 256) for k in ("manjka","dodatne","zunajObmocja")) and set(p["zunajObmocja"])<=set(p["dodatne"]) and _same_verdict(d,not(p["manjka"] or p["dodatne"]))
     if route == "identiteta":
         return _keys(p,"obseg","razlikaClenov") and p["obseg"]=="univerzalna_enakost_R" and _arr(p["razlikaClenov"],lambda t:_keys(t,"a","b","n","u","v") and all(_rat(t[k]) for k in ("a","b","u","v")) and type(t["n"]) is int and 0<=t["n"]<=16 and (not re.fullmatch(r"-?0+(?:/[1-9]\d*)?",t["u"]) or not re.fullmatch(r"-?0+(?:/[1-9]\d*)?",t["v"]))) and _same_verdict(d,not p["razlikaClenov"])
     if route == "analiza":
@@ -156,6 +156,8 @@ def _valid_output(result, mode, request):
         if d=="brez_sodbe":
             return comparison=="ni_primerljivo" and _reason(result["razlog"])
         status=result["obstojeciStatus"]
+        if status is None:
+            return False
         old="drzi" if status in ("dokazano","izracunano") else "ne_drzi" if status=="napaka" else None
         return comparison=="ni_primerljivo" or (old is not None and comparison==("ujemanje" if old==d else "neskladje"))
     if mode=="jedro":

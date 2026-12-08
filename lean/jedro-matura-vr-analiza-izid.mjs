@@ -7,7 +7,7 @@ const zero=s=>/^[-]?0+(?:\/[1-9]\d*)?$/.test(s);
 const consistent=(g,isZero)=>g.diagnostika===(isZero?"drzi":"ne_drzi");
 const parts=s=>{const [n,d="1"]=s.split("/");return [BigInt(n),BigInt(d)];};
 const cmp=(s,t)=>{const [a,b]=parts(s),[c,d]=parts(t);return a*d-c*b;};
-const domain=o=>keys(o,"levo","desno")&&[o.levo,o.desno].every(v=>v===null||rat(v))&&(o.levo===null||o.desno===null||cmp(o.levo,o.desno)<0n);
+const domain=o=>keys(o,"levo","desno")&&[o.levo,o.desno].every(v=>v===null||rat(v)&&v.length<=37)&&(o.levo===null||o.desno===null||cmp(o.levo,o.desno)<0n);
 const sameDomain=(a,b)=>domain(a)&&domain(b)&&["levo","desno"].every(k=>a[k]===null||b[k]===null?a[k]===b[k]:cmp(a[k],b[k])===0n);
 import { preveriVerizniCertifikat } from './jedro-matura-vr-verizna-analiza.mjs';
 export function veljavenAnaliticniIzid(name,kind,g,input){

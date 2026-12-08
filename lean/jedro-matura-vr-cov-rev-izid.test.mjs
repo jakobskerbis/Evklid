@@ -72,3 +72,19 @@ for(const [name,fault] of faults){
  assert.equal(got.diagnostika,"brez_sodbe",name);assert.equal(got.razlog,"neveljaven_izid_motorja",name);semantic++;
 }
 console.log(JSON.stringify({kind:"COV-REV-003-semantic-regressions",semantic}));
+
+// Correct/false chain claims with genuine and corrupted witnesses, on
+// nonlinear nested atoms; independent verifier must bind to actual input.
+let chainWitness=0;
+for(let a=1;a<=20;a++)for(const op of ["sin","cos","exp"]){
+ const u=qO("add",qO("mul",qN(a),qO("pow",qX,qN(2))),qN(1));
+ const f=qO(op,u),d=qO("mul",qO("mul",qN(2*a),qX),op==="sin"?qO("cos",u):op==="cos"?qO("neg",qO("sin",u)):f);
+ const input=JSON.stringify({vrsta:"odvod",izraz:f,odgovor:qO("add",d,qN(1)),neznanka:"x",obmocje:"R"});
+ const g=preveriVeriznoAnalizo(input);
+ assert.equal(g.diagnostika,"ne_drzi");assert.equal(valid("verizni","odvod",g,input),true);
+ assert.equal(valid("verizni","odvod",{...g,meji:g.meji.map(x=>String(BigInt(x)+1n))},input),false);
+ const correct=JSON.stringify({...JSON.parse(input),odgovor:d});
+ assert.equal(valid("verizni","odvod",g,correct),false);
+ chainWitness+=4;
+}
+console.log(JSON.stringify({kind:"COV-REV-003-chain-witness-regressions",chainWitness}));

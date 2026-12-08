@@ -3,6 +3,7 @@
 // Inequality: only a rigorously enclosed counterexample (never a failed rewrite).
 // No formal Lean certificate and no production PV evidence.
 import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
+import { neodvisnaVeriznaNicla } from './jedro-matura-vr-verizni-certifikat.mjs';
 const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,a,b)=>R.ev({op,args:[a,b].map(v=>({op:"rat",vrednost:str(v)}))});
@@ -135,8 +136,9 @@ export function preveriVeriznoAnalizo(json){
 }
 
 // Recompute the claimed certificate from the original bounded request, not
-// from the engine's returned status. Shared exact arithmetic/normalization
-// primitives; this is a separate verification path, not a Lean proof.
+// from the engine's returned status. Replays the original interval witness and uses
+// an independently implemented normalization with shared bounded arithmetic.
+// This is an offline certificate check, not a Lean proof.
 export function preveriVerizniCertifikat(json,g){
  if(typeof json!=="string"||json.length>8192)return false;
  try{
@@ -144,7 +146,9 @@ export function preveriVerizniCertifikat(json,g){
   if(!keys(x,"vrsta","izraz","odgovor","neznanka","obmocje")||!["odvod","primitivna"].includes(x.vrsta)||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka))return false;
   const m=normalizer(x.neznanka),[f,df]=m.compile(x.izraz),[h,dh]=m.compile(x.odgovor);
   const delta=x.vrsta==="odvod"?m.plus(df,h,true):m.plus(f,dh,true);
-  if(g.diagnostika==="drzi")return delta.size===0;
+  const independent=neodvisnaVeriznaNicla(x);
+  if(g.diagnostika==="drzi")return delta.size===0&&independent===true;
+  if(independent!==false)return false;
   if(g.diagnostika!=="ne_drzi"||!["0","1","-1","1/2","-1/2","2","-2"].includes(g.tocka)||g.merilo!==String(S)||!Array.isArray(g.meji)||g.meji.length!==2)return false;
   const [lo,hi]=enclosure(delta,m.atoms,R.read(g.tocka));
   return (lo>0n||hi<0n)&&g.meji[0]===String(lo)&&g.meji[1]===String(hi);
