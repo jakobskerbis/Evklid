@@ -7,6 +7,7 @@ import { preveriPolinomskoAnalizo } from './jedro-matura-vr-polinomska-analiza.m
 import { preveriVeriznoAnalizo } from './jedro-matura-vr-verizna-analiza.mjs';
 import { preveriEksponentnoTrigAnalizo } from './jedro-matura-vr-eksponentno-trig-analiza.mjs';
 import { preveriRacionalnoLogAnalizo } from './jedro-matura-vr-racionalno-log-analiza.mjs';
+import { veljavenAnaliticniIzid } from './jedro-matura-vr-analiza-izid.mjs';
 const R=racionalniOrodja(Object.create(null));
 const keys=(o,...k)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const literal=/^-?\d{1,18}(?:\/[1-9]\d{0,17})?$/;
@@ -46,13 +47,14 @@ function dispatch(x,o){
  const results=[];
  for(const [name,fn,input] of calls){
   const got=fn(input);
-  if(!["drzi","ne_drzi","brez_sodbe"].includes(got?.diagnostika)||!Array.isArray(got.dokazi)||got.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(got,k)))return unknown("neveljaven_izid_motorja");
+  if(!veljavenAnaliticniIzid(name,x.vrsta,got))return unknown("neveljaven_izid_motorja");
   if(got.diagnostika!=="brez_sodbe")results.push({name,got});
  }
  // Fallback only for total analytic functions. Their nonidentity on R
  // implies nonidentity on every nonempty open interval (identity theorem).
  if(!results.length&&x.vrsta!=="doloceni"){
   const got=preveriVeriznoAnalizo(global);
+  if(!veljavenAnaliticniIzid("verizni",x.vrsta,got))return unknown("neveljaven_izid_motorja");
   if(got.diagnostika!=="brez_sodbe")results.push({name:"verizni",got});
  }
  if(!results.length)return unknown("noben_motor_ne_presodi");

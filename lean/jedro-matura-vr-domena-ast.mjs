@@ -112,7 +112,7 @@ function oddRoot(r,n){
 function oddExponent(t){
  if(!isop(t,"pow",2))return null;
  const e=t.args[1];
- return keys(e,"op","vrednost")&&e.op==="rat"&&/^(3|5|7|9|11|13|15)$/.test(e.vrednost)?BigInt(e.vrednost):null;
+ return keys(e,"op","vrednost")&&e.op==="rat"&&typeof e.vrednost==="string"&&/^(3|5|7|9|11|13|15)$/.test(e.vrednost)?BigInt(e.vrednost):null;
 }
 function pripraviPosebno(x,state){
  const t=x.trditev,rel=t.op,variable=x.neznanka;
