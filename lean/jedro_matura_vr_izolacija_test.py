@@ -6,7 +6,7 @@ import resource
 import sys
 import time
 from jedro_matura_vr_izolacija import (preveri_izolirano, _run_process,
-    AS_BYTES, WALL_SECONDS, CPU_SECONDS, HEAP_MIB, MAX_INPUT)
+    AS_BYTES, WALL_SECONDS, CPU_SECONDS, HEAP_MIB, MAX_INPUT, _valid_output)
 
 root = Path(sys.argv[1])
 fixtures = root / "scripts" / "fixtures"
@@ -101,6 +101,10 @@ guards["address_space"]=guard(node+["Buffer.alloc(1536*1024*1024); console.log(J
 guards["output"]=guard(node+["process.stdout.write('x'.repeat(1000000))"])
 assert guards["output"] in ("omejitev_ali_napaka_procesa","prevelik_izid"),guards
 guards["forged_proof"]=guard(node+["console.log(JSON.stringify({diagnostika:'drzi',dokazi:[{}]}))"],"neveljaven_izid")
+# Real child processes: malformed final envelope and overflowed JSON number.
+guards["bare_success"]=guard(node+["console.log('{\"diagnostika\":\"drzi\",\"dokazi\":[]}')"],"neveljaven_izid")
+guards["overflow_float"]=guard(node+["console.log('{\"diagnostika\":\"drzi\",\"dokazi\":[],\"value\":1e999}')"],"neveljaven_izid")
+assert preveri_izolirano(b'{"verzija":1,"vrsta":"racun","vhod":{"value":1e999}}')["diagnostika"]=="brez_sodbe"
 assert preveri_izolirano(b"x"*(MAX_INPUT+1))["diagnostika"]=="brez_sodbe"
 assert preveri_izolirano(b'{"vrsta":"enacba","vrsta":"racun"}', "pv")["diagnostika"]=="brez_sodbe"
 def stats(a):
@@ -108,3 +112,24 @@ def stats(a):
     q=lambda p:round(s[max(0,math.ceil(p*len(s))-1)],3)
     return {"n":len(s),"p50_ms":q(.50),"p95_ms":q(.95),"p99_ms":q(.99),"max_ms":round(s[-1],3)}
 print(json.dumps({"kind":"offline-isolation-development-not-holdout","limits":{"address_space_bytes":AS_BYTES,"heap_mib":HEAP_MIB,"wall_s":WALL_SECONDS,"cpu_s":CPU_SECONDS},"counts":counts,"all":stats(times),"by_topic":{k:stats(v) for k,v in by_topic.items()},"max_child_rss_kib":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,"forced_guards":guards},sort_keys=True))
+
+# Direct schema mutation coverage (not additional mathematical benchmark calls).
+mutations=0
+pv={"diagnostika":"drzi","obstojeciStatus":"izracunano","primerjava":"ujemanje","dokazi":[]}
+assert _valid_output(pv,"pv",{})
+for key in pv:
+    assert not _valid_output({k:v for k,v in pv.items() if k!=key},"pv",{}); mutations+=1
+for value in (float("inf"),float("-inf"),float("nan"),None,False,1,{},[],"invalid"):
+    for key in ("diagnostika","primerjava"):
+        assert not _valid_output({**pv,key:value},"pv",{}); mutations+=1
+    assert not _valid_output({**pv,"extra":value},"pv",{}); mutations+=1
+request={"verzija":1,"vrsta":"analiza","vhod":{"vrsta":"odvod","obmocje":"R"}}
+valid={"diagnostika":"drzi","vrsta":"analiza","verzija":1,"podrobnosti":{"motorji":["polinomski"],"obseg":"enakost_odvoda_na_obmocju","obmocje":"R"},"dokazi":[]}
+assert _valid_output(valid,"jedro",request)
+for key in valid:
+    assert not _valid_output({k:v for k,v in valid.items() if k!=key},"jedro",request); mutations+=1
+for key in valid["podrobnosti"]:
+    assert not _valid_output({**valid,"podrobnosti":{k:v for k,v in valid["podrobnosti"].items() if k!=key}},"jedro",request); mutations+=1
+for value in ([],["unknown"],["polinomski","polinomski"],["verizni","polinomski"]):
+    assert not _valid_output({**valid,"podrobnosti":{**valid["podrobnosti"],"motorji":value}},"jedro",request); mutations+=1
+print(json.dumps({"kind":"COV-REV-003-wire-schema-mutations","mutations":mutations}))
