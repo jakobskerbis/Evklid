@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { modeParams } from "../server/claude.js";
-import { presolve, codeFindings, looksLikeTask, needsReview, fixBlock, insertFix, withNote, claimNote, hasClaims, claimReviewFor, LIVE_REVIEW_SYSTEM, LIVE_REVIEW_SS_DAILY_USD, LIVE_REVIEW_PER_PUPIL, reviewBlock, reviewKindFor, reviewAnswer, SKIP_KV, valenceIssue, groupIssue, periodIssue, pairsIssue, lewisIssue, subscriptIssue, ionRatioIssue, celsiusIssue } from "../server/live-check.js";
+import { presolve, codeFindings, looksLikeTask, needsReview, fixBlock, insertFix, withNote, claimNote, hasClaims, claimReviewFor, LIVE_REVIEW_SYSTEM, LIVE_REVIEW_SS_DAILY_USD, LIVE_REVIEW_PER_PUPIL, reviewBlock, reviewKindFor, reviewAnswer, SKIP_KV, valenceIssue, groupIssue, periodIssue, pairsIssue, lewisIssue, subscriptIssue, ionRatioIssue, celsiusIssue, derivativeIssue } from "../server/live-check.js";
 
 const META = '\n<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=0>>';
 const LONG = "Pri tekmovalnih nalogah iz geometrije najprej narišemo skico in označimo vse dane količine. Pitagorov izrek velja v vsakem trikotniku, zato ga uporabimo kar takoj, brez dodatnega preverjanja kotov.";
@@ -1563,20 +1563,20 @@ test("pregled prevzema 5 (AUDIT-063): delni koraki odvoda, »\\log« brez osnove
   ];
   for (const [q, a] of none) assert.equal(codeFindings(a, presolve(q), q).issue, null, a);
   for (const [q, a] of [[A, R`Odvod je $f'(x) = 3x^2$.`], [B, R`$y' = 5(3x+1)^4$`], [C, R`$f'(x) = \cos(x^2)$`]]) assert.ok(codeFindings(a, presolve(q), q).issue, a);
-  const many = R`$f'(x) = 2x$ `.repeat(7500);
-  // čas odvoda: razlika do istega odgovora brez naloge (preostali čas je račun v besedilu, kot na main)
-  // najkrajši od treh zagonov (vzporedni testi ne vplivajo na meritev)
-  const ms = (pre) => Math.min(...[0, 1, 2].map(() => {
+  const many = (n) => R`$f'(x) = 2x$ `.repeat(n);
+  assert.equal(codeFindings(many(7500), presolve(A), A).issue, null, "več kot 50 kandidatov: brez sodbe");
+  // AUDIT-170: čas same preverbe odvoda (derivativeIssue) kot razmerje pri 7 500 in 750 ponovitvah (najkrajši od treh).
+  // Prej razlika dveh meritev celega codeFindings: na obremenjenem CI je nihala za več kot pol osnove (443 ms pri 815 ms,
+  // #1394). Lokalno 0,9 → 7,8 ms (linearno, ~9-krat); kvadratna rast bi dala ~100-krat.
+  const d = presolve(A).problems.find((x) => x.type === "derivative");
+  const best = (f) => Math.min(...[0, 1, 2].map(() => {
     const s = performance.now();
-    codeFindings(many, pre, A);
+    f();
     return performance.now() - s;
   }));
-  const base = ms(null);
-  assert.equal(codeFindings(many, presolve(A), A).issue, null, "več kot 50 kandidatov: brez sodbe");
-  // AUDIT-170: meja relativna na osnovo (prej < 200 ms absolutno, na obremenjenem CI je osnova do 1 s in razlika
-  // dveh meritev preseže 200 ms). Lokalno osnova ~255 ms, odvod doda 7–18 ms; kvadratna rast bi dodala več kot osnovo.
-  const extra = ms(presolve(A)) - base;
-  assert.ok(extra < Math.max(0.5 * base, 100), `odvod doda ${extra.toFixed(0)} ms k osnovi ${base.toFixed(0)} ms`);
+  const small = best(() => derivativeIssue(many(750), d));
+  const big = best(() => derivativeIssue(many(7500), d));
+  assert.ok(big < Math.max(25 * small, 60) && big < 3000, `odvod: ${small.toFixed(1)} ms pri 750, ${big.toFixed(1)} ms pri 7 500`);
 });
 
 // Pregled prevzema 6 (AUDIT-063): delni korak odvoda z besedo »del«, »sledi«, »prvi«, »korak« … ni končni odvod.

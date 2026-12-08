@@ -412,7 +412,7 @@ const sameFn = (f, g) => {
   }
   return n ? "match" : null;
 };
-function derivativeIssue(answer, p) {
+export function derivativeIssue(answer, p) {
   // »\log x« brez osnove je lahko desetiški ali naravni logaritem (pregled prevzema 5): brez sodbe.
   if (/\\log(?![_a-zA-Z])|(?<![\\a-zA-Z])log(?![_a-zA-Z\d])/.test(`${p.problem} ${p.problemTex}`)) return null;
   const want = derivFn(String(p.answerTex || p.answer).split("=").at(-1));
