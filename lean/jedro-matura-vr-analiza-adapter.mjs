@@ -4,6 +4,7 @@
 // parameter je izrecno kvantificiran po R. Ni ugibanja o pomenu črke C.
 import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
 import { preveriPolinomskoAnalizo } from './jedro-matura-vr-polinomska-analiza.mjs';
+import { preveriVeriznoAnalizo } from './jedro-matura-vr-verizna-analiza.mjs';
 import { preveriEksponentnoTrigAnalizo } from './jedro-matura-vr-eksponentno-trig-analiza.mjs';
 import { preveriRacionalnoLogAnalizo } from './jedro-matura-vr-racionalno-log-analiza.mjs';
 const R=racionalniOrodja(Object.create(null));
@@ -47,6 +48,12 @@ function dispatch(x,o){
   const got=fn(input);
   if(!["drzi","ne_drzi","brez_sodbe"].includes(got?.diagnostika)||!Array.isArray(got.dokazi)||got.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(got,k)))return unknown("neveljaven_izid_motorja");
   if(got.diagnostika!=="brez_sodbe")results.push({name,got});
+ }
+ // Fallback only for total analytic functions. Their nonidentity on R
+ // implies nonidentity on every nonempty open interval (identity theorem).
+ if(!results.length&&x.vrsta!=="doloceni"){
+  const got=preveriVeriznoAnalizo(global);
+  if(got.diagnostika!=="brez_sodbe")results.push({name:"verizni",got});
  }
  if(!results.length)return unknown("noben_motor_ne_presodi");
  if(results.some(r=>r.got.diagnostika!==results[0].got.diagnostika))return unknown("neskladje_motorjev");

@@ -182,6 +182,25 @@ function testAnalizaPV(registry,source){
  test("domena-nepodprto",absRel("x/x=1","(-oo,0) U (0,oo)",false,"all"),"brez_sodbe");
  test("domena-nepodprto",absRel("sqrt(x^2)=x","[0,oo]",false,"[0,oo]"),"brez_sodbe");
  test("domena-nepodprto",absRel("x=x","(1,0)",false,"(1,0)"),"brez_sodbe");
+ // Composition: exact chain-rule matches; false requires certified witness.
+ for(const [f,g,truth] of [
+ ["cos(x^2)","-2*x*sin(x^2)","drzi"],["cos(x^2)","-sin(x^2)","ne_drzi"],
+ ["exp(x^2)","2*x*exp(x^2)","drzi"],["exp(x^2)","exp(x^2)","ne_drzi"],
+ ["sin(x+1)","cos(x+1)","drzi"],["sin(x+1)","cos(x)","ne_drzi"],
+ ["sin(exp(x))","exp(x)*cos(exp(x))","drzi"],["sin(exp(x))","cos(exp(x))","ne_drzi"],
+ ["exp(sin(x))","cos(x)*exp(sin(x))","drzi"],["exp(sin(x))","exp(sin(x))","ne_drzi"],
+ ["cos(3*x+1)","-3*sin(3*x+1)","drzi"],["cos(3*x+1)","-sin(3*x+1)","ne_drzi"],
+ ["sin((x+1)^2)","2*(x+1)*cos(x^2+2*x+1)","drzi"]
+ ])test("verizni-odvodi",diff(f,g),truth);
+ for(const [f,g,truth] of [
+ ["2*x*exp(x^2)","exp(x^2)","drzi"],["2*x*exp(x^2)","exp(x^2)/2","ne_drzi"],
+ ["2*x*cos(x^2)","sin(x^2)","drzi"],["2*x*cos(x^2)","cos(x^2)","ne_drzi"],
+ ["2*x*sin(x^2)","-cos(x^2)","drzi"],["2*x*sin(x^2)","cos(x^2)","ne_drzi"],
+ ["cos(x+1)","sin(x+1)","drzi"],["cos(x+1)","sin(x)","ne_drzi"]
+ ])test("verizni-integrali",integral(f,g),truth);
+ test("verizni-integrali",integral("2*x*exp(x^2)","exp(x^2)+C",true),"drzi");
+ for(const f of ["sin(1/x)","exp(ln(x))","sin(0*(1/x))","exp(x^0)","cos(sqrt(x))","sin(x^17)"])test("verizni-varnost",diff(f,"0"),"brez_sodbe");
+ test("verizni-varnost",{...diff("sin(x^2)","2*x*cos(x^2)"),zapis:"odvod: sin(x^2) | x | cos(x^2)"},"brez_sodbe");
  // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
  for(const ws of [""," ","  ","\t"," \t "]){
   const suffix=";"+ws+"C in R";
