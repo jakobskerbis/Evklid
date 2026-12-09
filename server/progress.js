@@ -36,6 +36,9 @@ export const RULES = {
   masteryHard: 2, // od tega vsaj 2 na najvišji težavnosti
   maxAttempts: 3, // po 3 napačnih pokažemo rešen zgled
   reviewDays: [1, 3, 7, 21], // razmaki ponavljanja
+  // Evklid 2.0, faza 2: ponavljanje se po 21 dneh nadaljuje z daljšimi razmaki, nato vsakih 180 dni.
+  // Samo s stikalom EVKLID_PONAVLJANJE_NAPREJ=1 (privzeto izklopljeno); brez njega se urnik po 21 dneh konča.
+  reviewDaysNaprej: [45, 90, 180],
   placementPass: 0.8,
   placementTasks: 6,
   reviewPerTopic: 2, // vsaka tema, ki je na vrsti, prinese 2 nalogi
@@ -69,6 +72,15 @@ const XP = {
 const taskXp = (level, helped, attempts) => (helped ? Math.max(XP.minWithHelp, Math.floor(XP.base(level) / 2)) : XP.base(level)) + (attempts > 1 ? XP.fixBonus : 0);
 
 const nowSql = () => new Date().toISOString().replace("T", " ").slice(0, 19);
+// Stikalo za nadaljevanje urnika ponavljanja po zadnjem razmaku (Evklid 2.0, faza 2).
+export const ponavljanjeNaprejOn = () => process.env.EVKLID_PONAVLJANJE_NAPREJ === "1";
+// Razmak v dneh za stopnjo urnika; null pomeni, da urnika ni več (le naključni priklic v dnevnem treningu).
+export function reviewGap(stage, naprej = ponavljanjeNaprejOn()) {
+  if (stage < RULES.reviewDays.length) return RULES.reviewDays[stage];
+  if (!naprej) return null;
+  const later = RULES.reviewDaysNaprej;
+  return later[Math.min(stage - RULES.reviewDays.length, later.length - 1)];
+}
 const addDays = (d) => new Date(Date.now() + d * 86400000).toISOString().replace("T", " ").slice(0, 19);
 const today = () => new Date().toISOString().slice(0, 10);
 function shuffle(a) {
@@ -250,8 +262,25 @@ export class Progress {
     return { key: path.key, label: path.label, units, next, dueCount: this.dueTopics(studentId, path.subject).length };
   }
 
+  // Ob vklopu stikala EVKLID_PONAVLJANJE_NAPREJ teme, ki so urnik že končale (review_due = null), dobijo nov datum,
+  // razpršen čez 30 dni, da se ne vrnejo vse naenkrat.
+  resumeFinishedReviews(studentId) {
+    if (!ponavljanjeNaprejOn()) return 0;
+    const rows = this.db
+      .prepare("SELECT topic_id FROM topic_state WHERE student_id = ? AND status = 'mastered' AND review_due IS NULL AND review_stage >= ?")
+      .all(studentId, RULES.reviewDays.length);
+    const set = this.db.prepare("UPDATE topic_state SET review_due = ? WHERE student_id = ? AND topic_id = ?");
+    for (const { topic_id } of rows) {
+      let h = 0;
+      for (const ch of `${studentId}:${topic_id}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      set.run(addDays(1 + (h % 30)), studentId, topic_id);
+    }
+    return rows.length;
+  }
+
   // subject: le teme izbranega predmeta (brez njega vse).
   dueTopics(studentId, subject = null) {
+    this.resumeFinishedReviews(studentId);
     return this.db
       .prepare(
         "SELECT topic_id FROM topic_state WHERE student_id = ? AND status = 'mastered' AND review_due IS NOT NULL AND review_due <= ? ORDER BY review_due",
@@ -1223,7 +1252,8 @@ export class Progress {
     if (s.status !== "mastered") return;
     if (ok) {
       s.review_stage += 1;
-      s.review_due = s.review_stage < RULES.reviewDays.length ? addDays(RULES.reviewDays[s.review_stage]) : null;
+      const gap = reviewGap(s.review_stage);
+      s.review_due = gap == null ? null : addDays(gap);
     } else {
       s.review_stage = 0;
       s.review_due = addDays(RULES.reviewDays[0]);

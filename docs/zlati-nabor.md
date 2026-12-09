@@ -88,6 +88,8 @@ izklopljena, `EVKLID_KANDIDAT_KODA=1`; izid z »-koda« v imenu; kateri kandidat
 primerjava po delih, npr. `--primerjaj data/meri-zlati-nabor-1-8.json data/meri-zlati-nabor-koda-1-8.json`), `--hkrati 3`. Brezplačno: `--suho` (izbor in rezerva), `--preizkus`
 (preizkusni odgovori brez ključa).
 
+Posamična stikala kode: `--vklopi sodba-cas` (EVKLID_SODBA_CAS, #1384) ali `--vklopi namigi-v2` (EVKLID_NAMIGI_V2, #1403) vklopi samo to spremembo, vsa ostala našteta stikala ostanejo izklopljena; izid z »-sodba-cas« oz. »-namigi-v2« v imenu. Tako se dve spremembi na istem commitu merita ločeno proti istemu izhodišču (brez `--vklopi`).
+
 ## Primerjava pred in po (0 $)
 
 **Trije zagoni na stran (j, 1. 12. 2026).** Dva zagona istega modela na istem commitu se razlikujeta v približno 10 od 78

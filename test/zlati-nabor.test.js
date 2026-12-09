@@ -202,10 +202,18 @@ test("meri-zlati-nabor: --suho brez klica; neveljavni argumenti in preizkus3 bre
   const koda = spawnSync(process.execPath, [skripta, "--suho", "--kandidat-koda", "--del", "1-8"], { encoding: "utf8", env });
   assert.equal(koda.status, 0, koda.stderr);
   assert.match(koda.stdout, /Različica: trenutni inštruktor \+ kandidat kode \(system_prompt\.md\); izid data\/meri-zlati-nabor-koda-1-8\.json/);
+  // Posamična stikala kode (#1384 sodba s SymPy, #1403 namigi v2): ločeni izidi, neznano ime se zavrne.
+  const vkl = spawnSync(process.execPath, [skripta, "--suho", "--vklopi", "sodba-cas", "--del", "1-8"], { encoding: "utf8", env });
+  assert.equal(vkl.status, 0, vkl.stderr);
+  assert.match(vkl.stdout, /Različica: trenutni inštruktor \+ sodba-cas \(system_prompt\.md\); izid data\/meri-zlati-nabor-sodba-cas-1-8\.json/);
+  const tuje = spawnSync(process.execPath, [skripta, "--suho", "--vklopi", "opombe"], { encoding: "utf8", env });
+  assert.notEqual(tuje.status, 0);
+  assert.match(tuje.stderr + tuje.stdout, /neznano stikalo opombe/);
   // Argumenti morajo prestati filter vnosov v .github/workflows/meri.yml (samo a-z 0-9 presledek , = . -).
   const wf = fs.readFileSync(new URL("../.github/workflows/meri.yml", import.meta.url), "utf8");
   const vzorec = /if \[\[ ! "\$ARGUMENTI" =~ \^\[(.*?)\]\*\$ \]\]/.exec(wf);
   assert.ok(vzorec, "filter argumentov v meri.yml");
+  assert.match("--vklopi sodba-cas,namigi-v2 --del 1-8", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
   assert.match("--skupine bio,kem,preizkus3 --del 1-3 --kandidat --nacin chat --hkrati 4", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
   for (const slab of [["--max-usd", "9"], ["--nacin", "deep"], ["--max-usd=1"], ["--skupine", "bio,bio"], ["--skupine", "fiz"], ["--del", "4-3"], ["--hkrati", "9"], ["--primeri", "ni-takega"], ["--skupine", "preizkus3"], ["--skupine", "skrito"]]) {
     assert.equal(spawnSync(process.execPath, [skripta, "--suho", ...slab], { encoding: "utf8", env }).status, 1, slab.join(" "));
