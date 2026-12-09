@@ -89,3 +89,22 @@ test("ob vklopu se teme s končanim urnikom vrnejo razpršeno v 30 dneh", () => 
     else process.env.EVKLID_PONAVLJANJE_NAPREJ = prej;
   }
 });
+
+test("popravek po vklopu ne spremeni tem, ki niso osvojene ali še imajo urnik", () => {
+  const prej = process.env.EVKLID_PONAVLJANJE_NAPREJ;
+  process.env.EVKLID_PONAVLJANJE_NAPREJ = "1";
+  try {
+    const { p, s } = mastered();
+    const st = p.state(s.id, TOPIC);
+    Object.assign(st, { status: "learning", review_stage: 5, review_due: null });
+    p.saveState(st);
+    assert.equal(p.resumeFinishedReviews(s.id), 0);
+    Object.assign(st, { status: "mastered", review_stage: 2, review_due: null });
+    p.saveState(st);
+    assert.equal(p.resumeFinishedReviews(s.id), 0);
+    assert.equal(p.state(s.id, TOPIC).review_due, null);
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_PONAVLJANJE_NAPREJ;
+    else process.env.EVKLID_PONAVLJANJE_NAPREJ = prej;
+  }
+});

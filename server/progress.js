@@ -272,7 +272,7 @@ export class Progress {
     const set = this.db.prepare("UPDATE topic_state SET review_due = ? WHERE student_id = ? AND topic_id = ?");
     for (const { topic_id } of rows) {
       let h = 0;
-      for (const ch of topic_id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      for (const ch of `${studentId}:${topic_id}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       set.run(addDays(1 + (h % 30)), studentId, topic_id);
     }
     return rows.length;
