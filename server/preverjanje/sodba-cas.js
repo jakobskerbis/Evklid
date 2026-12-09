@@ -106,6 +106,21 @@ function vprasanZapis(prevTutor, stopinje, vars) {
 const DRUGA_KOLICINA = /(?<!\p{L})(?:dobljen\p{L}*|mej[aeio]\p{L}*|zgornj\p{L}*|spodnj\p{L}*|cel(?!otn)\p{L}+|množic\p{L}*|lih\p{L}*|sod[aeio]\p{L}*|samo|le|eno|ena|linearn\p{L}*|brez|faktor\p{L}*|tretj\p{L}*|odpad\p{L}*|tuj\p{L}*|ustreza\p{L}*|poštev|definiran\p{L}*|kvadrir\p{L}*|odlogaritm\p{L}*|logaritmir\p{L}*|sinus\p{L}*|kosinus\p{L}*|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|celoštevil\p{L}*|razstavljen\p{L}*|pravzaprav|resnic\p{L}*|dolžin\p{L}*|obravnav\p{L}*|razširi\s+(?!ulom)\p{L}+|v\s+primer\p{L}*|ko\s+rešiš|ko\s+odvajaš|ko\s+integriraš|ko\s+vstaviš|te\s+enačb\p{L}*|na\s+kvadrat|kvadratn\p{L}*\s+enačb\p{L}*|skozi|izhodišč\p{L}*|pazi|pozor|upoštevaj|obrn\p{L}*|zamenja\p{L}*|spremeni\p{L}*|namesto|interval\p{L}*|zaokro\p{L}*|točk\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)|(?:z|kot|v obliki|v)\s+(?:ulomk\p{L}*|potenc\p{L}*|stopinj\p{L}*|radian\p{L}*)(?!\p{L})/iu;
 const PODROCNE = { pretvori: /(?<!\p{L})(?:stopinj\p{L}*|radian\p{L}*)(?!\p{L})/giu, teme: /(?<!\p{L})(?:tem\p{L}*|koordinat\p{L}*)(?!\p{L})/giu, odvod: /(?<!\p{L})(?:odvod\p{L}*|odvaja\p{L}*)(?!\p{L})/giu, integral: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*)(?!\p{L})/giu, dolocen: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*|določen\p{L}*)(?!\p{L})/giu };
 const plosko = (x) => izTeX(String(x)).replace(/[\s(){}*·]/g, "").replace(/\^/g, "").replace(/[−–—]/g, "-");
+// Ukaz za operacijo, ki ni operacija naloge (»Zdaj razstavi.« pri razširjanju, »Reši.« pri poenostavljanju), ukaz na
+// dobljenem rezultatu (»Odvajaj rezultat.«, »Zdaj ga odvajaj.«: drugi odvod) ali vprašanje po številu rešitev:
+// učenčev odgovor ni odgovor na nalogo, ne potrditve ne napake (sedemnajsti pregled).
+const OPERACIJA = { odvod: /odvaj/iu, ekstrem: /odvaj/iu, integral: /integrir/iu, dolocen: /integrir/iu, enacba: /reš/iu, neenacba: /reš/iu, sistem: /reš/iu, razstavi: /razstav/iu, izraz: /poenostav/iu };
+const GLAGOL_OPERACIJE = /(?<!\p{L})(?:odvaj\p{L}*|integrir\p{L}*|razstav\p{L}*|poenostav\p{L}*|reš(?:i|iti|iš|ita|ite|imo))(?!\p{L})/giu;
+function drugaOperacija(proza, n) {
+  if (/(?<!\p{L})koliko\s+(?:\p{L}+\s+){0,2}(?:rešit\p{L}*|ničel|ničl\p{L}*|korenov|možnosti)(?!\p{L})|(?<!\p{L})(?:število|števila)\s+rešit\p{L}*/iu.test(proza)) return true;
+  for (const stavek of proza.split(/(?<=[.!?])\s+/)) {
+    const glagoli = stavek.match(GLAGOL_OPERACIJE) || [];
+    if (!glagoli.length) continue;
+    if (glagoli.some((g) => !(OPERACIJA[n.vrsta] && OPERACIJA[n.vrsta].test(g)))) return true;
+    if (/(?<!\p{L})(?:rezultat\p{L}*|ga|jo|ju|jih|tvoj\p{L}*|dobljen\p{L}*|to|tega|ta|izraz\p{L}*|odgovor\p{L}*)(?!\p{L})/iu.test(stavek)) return true;
+  }
+  return false;
+}
 function vprasanjeInstruktorja(prevTutor, n) {
   const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
   if (!t) return "splosno";
@@ -127,6 +142,7 @@ function vprasanjeInstruktorja(prevTutor, n) {
   }
   const proza = stavki.replace(/\$[^$]+\$/g, " ");
   if (DRUGA_OSEBA.test(proza)) return "drugo";
+  if (drugaOperacija(proza, n)) return "drugo";
   // zapis v besedilu brez $ (»ko integriraš 2x«, »3/4 kot dvanajstine«): del naloge ali drugo
   const OP = String.raw`(?<![\p{L}\d])(?:\d+(?:[.,]\d+)?[a-z]?|[a-z])(?:\^\d+)?(?!\p{L})`;
   for (const m of proza.matchAll(new RegExp(String.raw`${OP}(?:\s*[-+*/·:]\s*${OP})+|(?<![\p{L}\d])\d+[a-z](?:\^\d+)?(?!\p{L})|(?<!\p{L})[a-z]\^\d+`, "gu"))) {
@@ -398,6 +414,9 @@ export async function sodbaCas(text, opts = {}) {
   // ustreza«, »(x1 ne ustreza)«, »ah ne«, »Photomath«, »prejšnja naloga«): kateri kandidat velja, iz zapisa ni zanesljivo;
   // ne sodimo ne potrditve ne napake.
   if (NI_CISTO.test(izTeX(besedilo)) || ZAVRNE.test(izTeX(besedilo)) || neznanZnak(besedilo) || neznanZnak(izTeX(besedilo))) return null;
+  if (dvoumenOdgovor(izTeX(besedilo))) return null;
+  // »Reši x^2 = 9« in vrstica »x > 0«: pogoj ali korak, ni zanesljivo (sedemnajsti pregled)
+  if (n.vrsta === "enacba" && /^[ \t]*[a-z]\s*[<>≤≥]/m.test(izTeX(besedilo))) return null;
   // »Kandidata sta x = 3 in x = -2«: kandidati niso končni odgovor (trinajsti pregled)
   if (/(?<!\p{L})kandidat\p{L}*/iu.test(besedilo)) return null;
   // učenec se popravlja (»ne, popravek: x = 3«): ne sodimo (dvanajsti pregled)
@@ -429,6 +448,8 @@ export async function sodbaCas(text, opts = {}) {
   const predVprasanjem = String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, -1);
   const pred = predVprasanjem.every((x) => !/[$\d=<>+*/^√∫]/.test(x) && (x.match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase())));
   const vz = !opts.prvo && !drugaNaloga ? vprasanZapis(prevTutor, st, nalogaVars(n)) : null;
+  // »Koliko je $2x$?« pri enačbi: vrednost dela z neznanko ni izraz, ki ga lahko primerjamo (sedemnajsti pregled)
+  if (vz && neznanke(vz).length && !["izraz", "razstavi", "vrednost"].includes(n.vrsta)) return null;
   if (vz) {
     const zad = deli.at(-1);
     const r = relacija(zad.zapis);
@@ -568,6 +589,11 @@ export async function sodbaCas(text, opts = {}) {
 // Znak zunaj zaprtega seznama (»∅«, »✖«, »🚫«, »✓«, »¬«) ali osamljen operator (»x = 3 → −«, »→ ×«) je lahko zavrnitev,
 // ki je koda ne prebere: brez sodbe (petnajsti pregled).
 const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|,.;?!'′"„“”»«√∛π∞∫°%€$\\_`&→⇒⟹⇔↔#²³⁻¹½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⍰±∓∈∪∩…’ʹ]/u;
+// »x = 3!« (fakulteta?), »x = 2 x = 3« (veriga ali dve rešitvi?), »x = 3 ali y = 2« (sistem z »ali«): ne sodimo
+// (sedemnajsti pregled)
+function dvoumenOdgovor(t) {
+  return /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
+}
 function neznanZnak(t) {
   const z = String(t || "");
   for (const c of z) if (!DOVOLJENI_ZNAK.test(c)) return true;
@@ -738,6 +764,13 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, prevTutor,
         const vs = sym ? neznanke(sym) : [];
         // druga spremenljivka (substitucija t = x²), golo število: ni prebrano
         if (!sym || vs.some((c) => c !== n.x) || (!vs.length && !/\bC\b|\bK\b/.test(sym))) {
+          vsi = false;
+          continue;
+        }
+        // konstanta le kot en prištevek na koncu (»x^3 + Cx«, »(x + C)^3«, »x^2 + e^C«, »2C«, »1/C«: ne sodimo; sedemnajsti pregled)
+        const pt = izTeX(p).trim();
+        const nC = (pt.match(/[CK]/g) || []).length;
+        if (nC > 1 || (nC === 1 && !/(?<![-+*/^·(])\+\s*[CK]\s*$/.test(pt))) {
           vsi = false;
           continue;
         }
@@ -1754,7 +1787,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // zavrnitev, popravek, tuj vir ali še ena naloga v odgovoru (»Reši še x^2 = 9.«; štirinajsti pregled): brez sodbe,
     // tudi brez stepVerdict
     const odg = izTeX(r.odgovor);
-    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
+    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
     const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);

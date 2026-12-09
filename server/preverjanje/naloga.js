@@ -300,6 +300,9 @@ function zapisZa(t, re) {
 // algebrska enakost ne pomeni fizikalne (šestnajsti pregled). Pretvorbe sodi pot »pretvori« z enotami.
 const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
 export function prepoznajNalogo(text) {
+  // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
+  // (sedemnajsti pregled)
+  if (/∫\s*_/.test(izTeX(String(text || "")))) return null;
   const out = prepoznajNalogoZapis(text);
   if (out && ["izraz", "vrednost", "razstavi"].includes(out.vrsta) && ENOTA_V_RACUNU.test(izTeX(String(text || "")))) return null;
   return out;

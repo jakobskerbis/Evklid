@@ -275,6 +275,26 @@ osnova z ulomljenim eksponentom (»(−8)^(2/3)«) nima sodbe. Po popravku na nj
 Pregledi 7–15 ostanejo čisti (razen znanih napačnih oznak). Razvojni nabori brez spremembe: matura 37/121, koraki
 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 52/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Sedemnajsti neodvisni pregled (Opus): 2.010 primerov
+
+Aritmetika, ulomki, potence, koreni, trigonometrija, logaritmi, kompleksna števila, zapis odvoda, pretvorbe enot,
+zaokroževanje, razcep, intervali in množice, absolutna vrednost, parametri in besede zavrnitve so zdržali brez lažne
+potrditve. 21 lažnih potrditev je imelo dva vzroka: (1) integracijska konstanta, ki ni prištevek (»x^3 + Cx«,
+»(x + C)^3«, »x^2 + e^C«), in (2) inštruktorjev ukaz za drugo operacijo ali na dobljenem rezultatu (»Odvajaj rezultat.«,
+»Zdaj ga odvajaj.«, »Zdaj razstavi rezultat.«, »Reši.« pri poenostavljanju, »Koliko je rešitev?«), ki je veljal za
+splošno vprašanje. 33 lažnih zavrnitev: vprašanje po vrednosti dela z neznanko pri enačbi (»Koliko je $2x$?« → »4«),
+isti ukazi inštruktorja, »∫_0^1« brez TeX prebran kot nedoločeni integral, »x^2 + ln C« in »x = 2 x = 3« brez ločila.
+Popravek: konstanta le kot en »+ C« na koncu, sicer brez sodbe; ukaz za operacijo, ki ni operacija naloge, ukaz na
+rezultatu in vprašanje po številu rešitev: brez sodbe; vrednost dela z neznanko pri enačbi: brez sodbe; »∫_a^b« brez
+TeX: brez sodbe (TeX »\int_0^1« se bere kot prej); »x = 3!«, »x = 2 x = 3«, »x = 3 ali y = 2« in vrstica »x > 0« pri
+enačbi: brez sodbe. Po popravku na njegovih primerih: 0 pravih lažnih potrditev od 1.338 napačnih (pričakovano 0;
+manjše je boljše; ostane 10 zapisov, ki jih pregledovalec sam šteje za napačne oznake ali mejne, npr. »x = 6,«), 0
+lažnih zavrnitev od 672 pravilnih (prej 35), potrjenih 194 (večje je boljše; enako kot prej). Pregledi 7–16 ostanejo
+čisti (razen znanih napačnih oznak); 2 potrditvi manj (»C - cos x«, odgovor na »Koliko je rešitev?«). Razvojni nabori
+brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 52/300; povsod 0 lažnih
+potrditev in 0 lažnih zavrnitev. Opažanje za pozneje: pravilen nedoločeni integral »x^2 + C« je že pred tem popravkom
+ostal brez sodbe (delno preverjeno), zato pokritost integralov ostaja nizka.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

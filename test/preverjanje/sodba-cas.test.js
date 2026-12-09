@@ -639,3 +639,24 @@ test("šestnajsti pregled: račun z enotami, neznana predpona enote, negativna o
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Pretvori 2,5 km v m. Dobil sem 2500 m")), "pravilno");
 });
+
+test("sedemnajsti pregled: konstanta ni prištevek, ukaz za drugo operacijo, vrednost dela z neznanko, dvoumen zapis", { skip }, async () => {
+  const nePravilno = [
+    prvo("Integriraj ∫ 3x^2 dx. Dobil sem x^3 + Cx"), prvo("Integriraj ∫ 3x^2 dx. Dobil sem (x + C)^3"),
+    prvo("Integriraj ∫ 2x dx. Dobil sem x^2 + e^C"), kasneje("Integriraj ∫ 2x dx.", "x^2 + Cx + C"),
+    kasneje("Odvajaj f(x) = x^3.", "3x^2", "Super. Odvajaj rezultat."), kasneje("Odvajaj f(x) = x^3.", "3x^2", "Zdaj ga odvajaj."),
+    kasneje("Razširi (x + 2)(x + 3).", "x^2 + 5x + 6", "Lepo. Zdaj razstavi rezultat."),
+    kasneje("Poenostavi 2x + 3x.", "5x", "Odlično. Reši."), kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2 ali x = 3", "Koliko je rešitev?"),
+    prvo("Reši sistem x + y = 5 in x - y = 1. Dobil sem x = 3 ali y = 2"), prvo("Reši enačbo 5x + 2 = 17. Dobil sem x = 3!"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    kasneje("Reši enačbo 2x + 3 = 7.", "4", "Koliko je $2x$?"), kasneje("Reši enačbo 2sin x - 1 = 0.", "1/2", "Koliko je $\\sin x$?"),
+    kasneje("Odvajaj f(x) = x^3.", "6x", "Zdaj ga odvajaj."), kasneje("Razstavi x^2 - 5x + 6.", "x = 2 ali x = 3", "Zdaj reši."),
+    prvo("Izračunaj ∫_0^1 2x dx. Dobil sem F(x) = x^2, torej 1"), prvo("Integriraj ∫ 2x dx. Dobil sem x^2 + ln C"),
+    prvo("Reši enačbo x^2 - 5x + 6 = 0. Dobil sem x = 2 x = 3"), prvo("Reši enačbo x^2 = 9\nx > 0\nx = 3"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.equal(vrsta(k), null, `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Izračunaj $\\int_0^2 x^2 dx$. Dobil sem 8/3")), "pravilno");
+  assert.notEqual(vrsta(await prvo("Integriraj ∫ 2x dx. Dobil sem x^2 + C")), "napacno");
+});
