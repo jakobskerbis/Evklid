@@ -218,6 +218,9 @@ async function newPage(browser, phone, label, base) {
     if (m.type() !== "error") return;
     const txt = m.text();
     if (/Failed to load resource/.test(txt)) return; // zabeleži že odgovor ≥ 400
+    // WebKit ne pozna ključa interactive-widget v <meta name="viewport"> (index.html) in ga prezre. Ključ potrebuje Chrome
+    // na Androidu (tipkovnica skrči vsebino), zato ostane; to sporočilo ni napaka aplikacije (nočna matrika, 4. 12. 2026).
+    if (WEBKIT && /^Viewport argument key "interactive-widget" not recognized and ignored\.?$/.test(txt)) return;
     problem(`${label} ${p.where}`, `konzola: ${txt.slice(0, 160)}`);
   });
   p.on("requestfailed", (r) => {
@@ -1112,7 +1115,10 @@ async function oknaVsi(p) {
 }
 
 async function okna(p, label) {
-  const sheet = label === "tel";
+  // Spodnji list je pravilo naprave, ne oznake toka: okna.js sheetMode (ozko ali dotik). iPad Pro ležeče (1366 × 1024,
+  // dotik) gre po toku »racunalnik« (posnetki-naprave.cjs tokZa), aplikacija pa tam pravilno odpre list (7. 12. 2026:
+  // pričakovano »okno« je padlo, odprt list je zaprl pot vsem nadaljnjim korakom, 42 težav).
+  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches);
   await tab(p, "chat");
   // Skrbnik (računalnik s strežnikom): »Prijavi napako« v glavi klepeta; brez opisa opozori, z opisom pošlje.
   await click(p, "#chat-bug", { wait: 150 });
