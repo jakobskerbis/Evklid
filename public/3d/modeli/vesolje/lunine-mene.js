@@ -1,4 +1,4 @@
-// Lunine mene: Luna kroži okoli Zemlje, Sonce pa vedno osvetljuje njeno polovico (pogodba v docs/3d.md).
+// Lunine mene: Luna kroži okoli Zemlje, Sonce pa vedno osvetljuje njeno polovico (pogodba v docs/vsebina/3d.md).
 //
 // Data (verified 2026-11 with node): synodic month 29,530589 d and sidereal month 27,321661 d (NASA GSFC Moon Fact
 // Sheet; 1/29,53 = 1/27,32 − 1/365,26); radii Earth 6371 km, Moon 1737,4 km (ratio 0,273), mean distance 384 400 km

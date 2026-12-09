@@ -1,4 +1,4 @@
-// Organi v 3D iz GLB (docs/3d.md »Organi iz GLB«): datoteke, velikosti, vozlišča, deli z imeni in opisi, licence.
+// Organi v 3D iz GLB (docs/vsebina/3d.md »Organi iz GLB«): datoteke, velikosti, vozlišča, deli z imeni in opisi, licence.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -80,7 +80,7 @@ for (const { e, mod } of organi) {
     const pc = path.join(MAPA, `${ime}.glb`);
     const tel = path.join(MAPA, `${ime}-telefon.glb`);
     for (const f of [pc, tel]) assert.ok(fs.existsSync(f), `manjka ${path.relative(ROOT, f)}`);
-    // Meja (docs/3d.md): 6 MB računalnik, 2 MB telefon (z zapečenimi teksturami WebP; brez tekstur ostane okoli 4 in 1,5 MB).
+    // Meja (docs/vsebina/3d.md): 6 MB računalnik, 2 MB telefon (z zapečenimi teksturami WebP; brez tekstur ostane okoli 4 in 1,5 MB).
     assert.ok(fs.statSync(pc).size <= 6 * MB, `${ime}.glb: ${(fs.statSync(pc).size / MB).toFixed(2)} MB > 6 MB`);
     assert.ok(fs.statSync(tel).size <= 2 * MB, `${ime}-telefon.glb: ${(fs.statSync(tel).size / MB).toFixed(2)} MB > 2 MB`);
     const jp = glb(pc);

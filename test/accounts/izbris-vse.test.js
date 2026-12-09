@@ -288,7 +288,7 @@ const steviloRacuna = (db, parent, students, razen = -1) =>
     }),
   );
 
-// Kar sme ostati po izbrisu računa, z razlogom (docs/izbris-izvoz.md, docs/varnost-podatkov.md »Izbris profila ali
+// Kar sme ostati po izbrisu računa, z razlogom (docs/varnost/izbris-izvoz.md, docs/varnost/varnost-podatkov.md »Izbris profila ali
 // računa«). Te vrstice ne smejo več kazati na račun ali profil (stolpci računa so NULL), razen kjer piše drugače.
 const DOVOLJENO = {
   audit_log: "dnevnik dostopov (1 leto, varnostna sled) brez povezave na račun (detachAudit)",

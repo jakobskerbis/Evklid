@@ -2,7 +2,7 @@
 
 Prazna predloga. **Izpolnjenega zapisa ne shranjuj v ta repozitorij** (je javen in zgodovine git ni mogoče
 izbrisati). Evidenco vodi j v zasebnem dokumentu projekta `pravo/evidenca-krsitev.md` (glej
-`docs/krizni-nacrt.md`, točka 4). V repozitorij gredo samo tehnični popravek in test, brez opisa, čigavi
+`docs/varnost/krizni-nacrt.md`, točka 4). V repozitorij gredo samo tehnični popravek in test, brez opisa, čigavi
 podatki so bili razkriti in koliko oseb.
 
 Kopiraj spodnja polja v zasebni dokument (najnovejši zapis na vrh).

@@ -1,5 +1,5 @@
 // Čašasta celica med dvema prerezanima valjastima sosedama; zrnca sluzi zapolnijo čašo (teko) in se izločijo na vrhu.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 // Zgrajena je v µm in nato umerjena v enotsko kroglo.
 import { videzCelic, BARVE as BC } from "../../celice-videz.js";
 

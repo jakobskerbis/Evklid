@@ -1,4 +1,4 @@
-// Virtualni laboratorij kot svoj zavihek (public/ucenje/laboratorij.js, docs/laboratorij.md): vsi poskusi iz
+// Virtualni laboratorij kot svoj zavihek (public/ucenje/laboratorij.js, docs/vsebina/laboratorij.md): vsi poskusi iz
 // public/sim/katalog.js, vsak enkrat, s temami učbenika. Zaklep je isti kot v učbeniku (GET /api/students/:id/lesson):
 // poskus je odklenjen, če bi bil interaktivni del lekcije odklenjen pri vsaj eni njegovi temi.
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";

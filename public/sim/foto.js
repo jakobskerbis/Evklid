@@ -1,4 +1,4 @@
-// Fotografski prikaz laboratorija (docs/laboratorij.md »Fotografski prikaz«): vnaprej izrisani sloji iz Blenderja
+// Fotografski prikaz laboratorija (docs/vsebina/laboratorij.md »Fotografski prikaz«): vnaprej izrisani sloji iz Blenderja
 // (scripts/lab-foto/, Cycles) namesto risbe za lab-titracija, lab-dokaz in lab-ohm. Privzeto VKLOPLJENO (j, 2026-11-24).
 // Modeli poskusov se ne spremenijo: gladino, barvo, vezavo in odčitke še vedno računa model, tu jih le položimo na
 // sliko. Kamera izrisa je ortografska (stalno merilo), zato so sidra v meta.json linearna preslikava mm → enote risbe.

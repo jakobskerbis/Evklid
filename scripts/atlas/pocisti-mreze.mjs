@@ -14,7 +14,7 @@
 //   navitje    obrne manjšino ploskev komponente, ki je navita drugače kot sosede (šarenica: 8 obrnjenih ploskev)
 //   igle       zasuka rob trikotnika s ploščino ~0 s sosedom (jetra: šivi režnjev po kvantizaciji)
 // Žile srca in jeter z debelino sten ureja scripts/atlas/popravi-zile.mjs; to orodje je za vse druge dele.
-// Po čiščenju: node scripts/atlas/preveri-mreze.mjs <filter> in izhodišče (docs/3d.md, »Mesh check«).
+// Po čiščenju: node scripts/atlas/preveri-mreze.mjs <filter> in izhodišče (docs/vsebina/3d.md, »Mesh check«).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

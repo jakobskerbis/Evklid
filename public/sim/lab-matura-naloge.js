@@ -1,4 +1,4 @@
-// Naloge maturitetnega poskusa (lab-matura.js, docs/laboratorij.md »Maturitetni poskus«): vsaka v public/sim/matura/<ključ>.js.
+// Naloge maturitetnega poskusa (lab-matura.js, docs/vsebina/laboratorij.md »Maturitetni poskus«): vsaka v public/sim/matura/<ključ>.js.
 import labCo2 from "./matura/lab-co2.js";
 import labElektroliza from "./matura/lab-elektroliza.js";
 import labGrelnik from "./matura/lab-grelnik.js";

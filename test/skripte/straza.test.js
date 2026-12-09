@@ -57,7 +57,7 @@ test("straža: konec pilota je napaka 7, 3, 1 in 0 dni prej, sicer od 14 dni pre
     assert.match(besedilo, /če pilota ne podaljšaš, ni treba narediti nič/);
     assert.match(besedilo, /EVKLID_PILOT_DO v render\.yaml \(PR\)/);
     assert.match(besedilo, /velja pa šele, ko \/healthz\/stanje → pilot\.do pokaže novi datum, in to pred polnočjo na koncu zadnjega dne/);
-    assert.match(besedilo, /preveri takoj po združitvi; docs\/spremljanje\.md → Konec pilota/);
+    assert.match(besedilo, /preveri takoj po združitvi; docs\/objava\/spremljanje\.md → Konec pilota/);
   }
   assert.match(izid(7).napake[0], /čez 7 dni/);
   assert.match(izid(1).napake[0], /\(jutri\)/);

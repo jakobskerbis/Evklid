@@ -2,7 +2,7 @@
 // - /manifest.webmanifest: opis aplikacije v jeziku vmesnika (?lang=… ali jezik brskalnika),
 //   z bližnjicami (dolg pritisk na ikono) in posnetki zaslona za okno »Namesti«.
 // - /.well-known/assetlinks.json: povezava z aplikacijo v Google Play (TWA), ko sta v .env
-//   ANDROID_PACKAGE in ANDROID_SHA256 (glej docs/aplikacija.md).
+//   ANDROID_PACKAGE in ANDROID_SHA256 (glej docs/objava/aplikacija.md).
 // - /.well-known/security.txt (RFC 9116): kam prijaviti ranljivost (pregled javnih strani 21. 11. 2026, P11).
 import { BRAND } from "../brand.js";
 import { PROVIDER } from "../../public/pristajalna.js";

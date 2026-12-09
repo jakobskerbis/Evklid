@@ -9,7 +9,7 @@
 // Brez ključa (ali z EVKLID_MOCK=1) izpiše obvestilo in konča z 0, brez klica API (zato v CI ne teče).
 // Izhodna koda: 0 = prag dosežen, 1 = prag ni dosežen, 2 = preizkus ni veljaven (ključ, preveč napak klica).
 // Zasebnost: nič ne zapiše (ne v bazo, ne v datoteko, ne v Števec porabe); izpiše samo povzetek in id-je primerov.
-// Navodila: docs/nujno-ziv-preizkus.md. Zagon z mejo stroška v GitHub Actions (Meritev): scripts/meritve/meri-nujno-ziv.mjs.
+// Navodila: docs/instruktor/nujno-ziv-preizkus.md. Zagon z mejo stroška v GitHub Actions (Meritev): scripts/meritve/meri-nujno-ziv.mjs.
 import "../../server/env.js";
 import fs from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";

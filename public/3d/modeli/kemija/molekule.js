@@ -1,5 +1,5 @@
 // Molekule v 3D: oblike molekul po teoriji VSEPR (odboj elektronskih parov), vezi, prosti elektronski pari in vezni koti.
-// Pogodba: docs/3d.md. Brez uvozov; THREE pride od kompleta.
+// Pogodba: docs/vsebina/3d.md. Brez uvozov; THREE pride od kompleta.
 //
 // Viri koordinat (vse v pm; poskusne geometrije na 0,01 pm, da se koti ohranijo na 0,01°, PubChem na 0,1 pm):
 // - majhne molekule: poskusne dolžine vezi in koti iz NIST CCCBDB (Computational Chemistry Comparison and Benchmark

@@ -1,4 +1,4 @@
-// Tabele priprave na test iz zapiskov (docs/priprava.md, PR 2a in 2b). Kliče jih server/db.js ob vsakem odprtju baze
+// Tabele priprave na test iz zapiskov (docs/vsebina/priprava.md, PR 2a in 2b). Kliče jih server/db.js ob vsakem odprtju baze
 // (CREATE ... IF NOT EXISTS, zato varno na obstoječi bazi). PR 2b: nekdanja tabela test_plans (en načrt testa na
 // profil) je preseljena v priprave (stolpci pot, sklopi, dogodek_id, aktivna; server/priprava/aktivna.js) in
 // izbrisana; /test-plan in /test-prep ostaneta kot ovoj.

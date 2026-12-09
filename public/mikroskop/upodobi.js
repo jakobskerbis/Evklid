@@ -1,4 +1,4 @@
-// Izris mikroskopa v WebGL2 (docs/mikroskop.md »Rendering«): preparat v teksturo (svetloba ali TEM), Gaussova
+// Izris mikroskopa v WebGL2 (docs/vsebina/mikroskop.md »Rendering«): preparat v teksturo (svetloba ali TEM), Gaussova
 // zamegljenost (optika), sloj molekul/atomov pri največjih povečavah, na koncu sestava na zaslon (vidno polje okularja
 // ali zaslon TEM, svetlost, kontrast, barva žarnice, šum elektronov). Riše samo ob spremembi (narisi()).
 import { fragmentPreparata } from "./glsl.js";

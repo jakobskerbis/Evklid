@@ -1,4 +1,4 @@
-// Poti priprave na test iz zapiskov (docs/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter
+// Poti priprave na test iz zapiskov (docs/vsebina/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter
 // dodajanje, prenos in izbris virov. Samo lastnik: vsaka poizvedba je omejena na profil iz poti (student_id), ki ga
 // računi (server/accounts/index.js) že preverijo za prijavljeni račun. Tuj račun in drug profil istega računa dobita
 // 404, tudi za obstoječ id. Brez AI in brez razčlenjevanja (PR 3). Vsebine (naslov, ime datoteke, izvirnik) ne gredo

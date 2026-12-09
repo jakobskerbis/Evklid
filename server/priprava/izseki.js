@@ -1,8 +1,8 @@
-// Izseki iz prebranih strani (docs/priprava.md, PR 3a): vsak vir se razreže na izseke z izvorom (vir, stran,
+// Izseki iz prebranih strani (docs/vsebina/priprava.md, PR 3a): vsak vir se razreže na izseke z izvorom (vir, stran,
 // zaporedje, vrsta). Vse, kar bo sistem pozneje ustvaril (razlaga, kartica, vprašanje, naloga), se sklicuje na id-je
 // izsekov. Brez AI: vrsto določi koda po znakih v besedilu (definicija, izrek, postopek, formula, primer, naloga,
 // teorija), naslov razdelka gre s vsakim izsekom.
-// Negotovo branje se nikoli ne popravi z ugibanjem (docs/priprava.md »Načela«):
+// Negotovo branje se nikoli ne popravi z ugibanjem (docs/vsebina/priprava.md »Načela«):
 // - »x2«, »a2« zunaj formule je lahko x², 2x ali x₂: ostane, kot je, z oznako [?];
 // - nedvoumne kemijske formule brez indeksov (H2SO4) se dopolnijo (H₂SO₄), a z oznako [?], da učenec vidi popravek;
 // - formula ($…$), ki je KaTeX ne izriše, ostane z oznako [?].

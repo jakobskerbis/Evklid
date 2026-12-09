@@ -1,4 +1,4 @@
-// PV-01 (docs/preverjanje.md): enotni statusi preverjanja in zapis trditve. Test varuje tri obljube:
+// PV-01 (docs/instruktor/preverjanje.md): enotni statusi preverjanja in zapis trditve. Test varuje tri obljube:
 //   1. skener ima po prehodu na skupno definicijo za vsak vhod enak status kot prej (nobene vidne spremembe);
 //   2. status nikoli ni močnejši od dokaza (numerično ni nikoli »izracunano«, SymPy ni nikoli »dokazano«);
 //   3. odgovor je najšibkejši člen: »dokazano« samo, ko je dokazana vsaka trditev.

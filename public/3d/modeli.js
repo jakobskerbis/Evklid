@@ -1,5 +1,5 @@
 // Kateri modeli obstajajo: datoteke telesa (velikost in različica za napredek prenosa in predpomnilnik) in modeli iz
-// kode po področjih (public/3d/modeli/<podrocje>/index.js, docs/3d.md). Strežnik pove, katera področja že obstajajo
+// kode po področjih (public/3d/modeli/<podrocje>/index.js, docs/vsebina/3d.md). Strežnik pove, katera področja že obstajajo
 // (server/orodja/tri-d.js), zato uvozimo samo ta; področje, ki ga ni ali se ne naloži, tiho preskočimo.
 import { PODROCJA } from "./pogodba.js";
 import { jsonAliNic } from "../odgovor.js";

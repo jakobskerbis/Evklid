@@ -1,5 +1,5 @@
 // Virtualni laboratorij, »Silomer in uteži« (public/sim/lab-model-sile.js): Hookov zakon, gostota, vzgon, hidrostatični tlak.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

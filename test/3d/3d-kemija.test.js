@@ -1,4 +1,4 @@
-// 3D modeli kemije: pogodba, proračun in znanstvene preverbe (docs/3d.md).
+// 3D modeli kemije: pogodba, proračun in znanstvene preverbe (docs/vsebina/3d.md).
 import { test } from "node:test";
 import { naloziThree, preveriModel } from "../fixtures/3d-modeli.js";
 import modeli from "../../public/3d/modeli/kemija/index.js";

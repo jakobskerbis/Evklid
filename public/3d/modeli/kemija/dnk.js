@@ -1,4 +1,4 @@
-// DNA (dvojna vijačnica, oblika B) in RNA (lasnica, oblika A), zgrajeni iz pravih mer. Pogodba: docs/3d.md.
+// DNA (dvojna vijačnica, oblika B) in RNA (lasnica, oblika A), zgrajeni iz pravih mer. Pogodba: docs/vsebina/3d.md.
 //
 // Viri (vsi CC0 ali lastni izračun):
 // - Koordinate baz v standardnem koordinatnem sistemu baznega para: W. K. Olson in sod. (2001),

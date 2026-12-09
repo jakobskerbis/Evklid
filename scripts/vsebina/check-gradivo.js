@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Preveri obliko napisanih gradiv (docs/gradiva.md): domači poskusi, projekti, videi, miselni vzorci.
+// Preveri obliko napisanih gradiv (docs/vsebina/gradiva.md): domači poskusi, projekti, videi, miselni vzorci.
 // Uporaba: node scripts/vsebina/check-gradivo.js [-q] [datoteke …]   (brez datotek: vse v content/gradiva)
 import fs from "node:fs";
 import path from "node:path";

@@ -1,6 +1,6 @@
 // Pljučni mešički pod povečavo: grozd mešičkov (alveol) na koncu respiratornega bronhiola, okoli njih kapilarna mreža;
 // sprednji mešiček je prerezan (stena z alveolarnimi celicami tipa I in II, makrofag). Mere: Ross & Pawlina, Histology
-// (8. izd.), Junqueira's Basic Histology (16. izd.), pogl. Dihala; viri v viri.json. Gradi se v µm. Pogodba: docs/3d.md.
+// (8. izd.), Junqueira's Basic Histology (16. izd.), pogl. Dihala; viri v viri.json. Gradi se v µm. Pogodba: docs/vsebina/3d.md.
 
 export const info = {
   id: "organ-mesicki",

@@ -10,7 +10,7 @@ Slogi: cist (barve skupin; velja tudi za Igriv), antik, renesansa, bagdad, indij
 telo/koza.glb, okostje.glb, organi.glb in zile.glb so v repozitoriju stisnjeni z meshopt (uvoznik v Blenderju
 tega ne zna): razširi jih z
   npx @gltf-transform/cli@4.1.1 copy public/3d/modeli/telo/koza.glb <mapa>/koza.glb   (enako za ostale tri)
-Vse ikone vseh slogov naenkrat: scripts/3d-ikone-drevo/izrisi.sh (glej docs/3d.md »Ikone vej drevesa«).
+Vse ikone vseh slogov naenkrat: scripts/3d-ikone-drevo/izrisi.sh (glej docs/vsebina/3d.md »Ikone vej drevesa«).
 Na RTX se samodejno uporabi OptiX (sicer CUDA, sicer CPU).
 """
 import bpy, sys, os, argparse

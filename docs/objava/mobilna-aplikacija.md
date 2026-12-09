@@ -46,7 +46,7 @@ povezave« (naravni zavihki spodaj). Če je strežnik starejši od aplikacije (p
   zbirka strani `/3d` v WebView, Laboratorij (samo splet) pove, da potrebuje povezavo, in ponudi nov poskus spletne
   strani. V spletni strani znotraj aplikacije je »Uči se« isti kot na spletu.
 - **3D svet** (zavihek v Uči se in vrstica v zavihku Jaz): stran `/3d` (atlas človeškega telesa in modeli iz kode,
-  `docs/3d.md`) v WebView `mobile/src/components/Web3D.tsx` (`atlas.tsx` čez cel zaslon); »Vprašaj inštruktorja« pošlje `{tip: "vprasaj", besedilo}` in aplikacija odpre
+  `docs/vsebina/3d.md`) v WebView `mobile/src/components/Web3D.tsx` (`atlas.tsx` čez cel zaslon); »Vprašaj inštruktorja« pošlje `{tip: "vprasaj", besedilo}` in aplikacija odpre
   nov pogovor s tem sporočilom. Modeli ostanejo v predpomnilniku WebView (service worker), ob prvem odprtju je
   potrebna povezava.
 - **Učbenik** s kazalom in iskanjem.

@@ -1,5 +1,5 @@
 // Zagon na zadnjem zaslonu in hiter zagon s posnetkom (j 2026-11-10). Navaden skript v <head>, pred prvim izrisom.
-// Opis (zapisi, zasebnost, čiščenje, klici vnaprej): docs/aplikacija.md »Hiter zagon«; brez komentarjev zaradi velikosti.
+// Opis (zapisi, zasebnost, čiščenje, klici vnaprej): docs/objava/aplikacija.md »Hiter zagon«; brez komentarjev zaradi velikosti.
 (function () {
   var KEY = "evklid.zadnji-zaslon";
   var MAX = 12 * 60 * 60 * 1000;

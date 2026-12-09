@@ -1,4 +1,4 @@
-# Izvoz posameznih organov iz Z-Anatomy (CC BY-SA 4.0) za »Organi v 3D« (/3d#organ-<ime>, docs/3d.md).
+# Izvoz posameznih organov iz Z-Anatomy (CC BY-SA 4.0) za »Organi v 3D« (/3d#organ-<ime>, docs/vsebina/3d.md).
 # Zagon (Blender 4.2, brez okna), en ali več organov. Startup.blend NE odpremo (ob odprtju Blender izračuna vseh
 # ~9000 objektov in porabi > 11 GB); objekte samo povežemo (link) iz knjižnice, izračunamo pa le izbrane:
 #   blender -b --factory-startup --python scripts/atlas/izvozi-organe.py -- <surova mapa> --blend <Startup.blend> mozgani srce oko

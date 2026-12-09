@@ -1,7 +1,7 @@
 // Mrežnica pod povečavo (»Poglej pod povečavo« iz organa Oko): košček mrežnice v prerezu, zgoraj žilnica in pigmentni
 // epitelij, spodaj notranja mejna membrana in steklovina. Mere: Ross & Pawlina, Histology (8. izd.), Junqueira's Basic
 // Histology (16. izd.), pogl. Oko; viri v viri.json. Gradi se v µm (notranja skupina `svet`), skupina ima polmer ≈ 1.
-// Pogodba graditelja: docs/3d.md.
+// Pogodba graditelja: docs/vsebina/3d.md.
 
 export const info = {
   id: "organ-mreznica",

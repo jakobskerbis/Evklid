@@ -89,7 +89,7 @@ test("posodobitev prepiše samo spremenjeno, ohrani .env in podatke, zna nazaj",
 });
 
 test("kdaj znova zagnati strežnik oziroma zagonski program", () => {
-  assert.equal(needsRestart(["docs/posodobitve.md", "README.md", "test/a.test.js", "zagon-windows.bat"]), false);
+  assert.equal(needsRestart(["docs/objava/posodobitve.md", "README.md", "test/a.test.js", "zagon-windows.bat"]), false);
   assert.equal(needsRestart(["content/lessons/MAT-OS-9/x.md"]), true);
   assert.equal(needsRestart(["public/i18n/ui/de.json"]), true);
   assert.equal(supervisorChanged(["server/app.js"]), false);

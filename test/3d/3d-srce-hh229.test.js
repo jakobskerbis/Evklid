@@ -1,4 +1,4 @@
-// Pravo srce HH229 kot stena srca (scripts/atlas/srce_hh229.py, priprava scripts/atlas/srce-hh229.py, docs/3d.md
+// Pravo srce HH229 kot stena srca (scripts/atlas/srce_hh229.py, priprava scripts/atlas/srce-hh229.py, docs/vsebina/3d.md
 // »Heart from the HH229 specimen«): podobnostna preslikava po oslonilnih točkah, večinski filter oznak, premik cevi vene na
 // pravo ustje; izvoz in dodelava ga uporabljata, vir je naveden.
 import { test } from "node:test";
@@ -78,10 +78,10 @@ test("srce HH229: izvoz, dodelava in srce.json ga uporabljajo; vir je naveden", 
   const j = JSON.parse(beri("public", "3d", "modeli", "organi-3d", "srce.json"));
   assert.ok(!j.prerez.volumen.epikardPravi, "privzeto srce ni HH229");
   assert.ok(j.pogledi.prerez.skrijDele.includes("levo-srcno-uho"));
-  // privzeti modeli ne vsebujejo HH229: vir ni v seznamu virov, vrstice za navedbo so v docs/3d.md (za možnost)
+  // privzeti modeli ne vsebujejo HH229: vir ni v seznamu virov, vrstice za navedbo so v docs/vsebina/3d.md (za možnost)
   const viri = JSON.parse(beri("public", "3d", "viri.json")).viri;
   assert.ok(!viri.some((x) => /HH229/.test(x.ime)));
-  assert.match(beri("docs", "3d.md"), /This work is based on "HH229".*VisibleHeartLabs.*CC-BY-4\.0/s);
+  assert.match(beri("docs", "vsebina", "3d.md"), /This work is based on "HH229".*VisibleHeartLabs.*CC-BY-4\.0/s);
 });
 
 test("srce m4: gladek venčni sinus, dno spodnje votle vene, glajenje oznak delov, kontrast vlaken (možnost)", () => {

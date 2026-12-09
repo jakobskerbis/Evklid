@@ -1,4 +1,4 @@
-// Skenirane strani PDF (docs/priprava.md, PR 3b-2): iz strani brez plasti z besedilom vzame največjo sliko (skener in
+// Skenirane strani PDF (docs/vsebina/priprava.md, PR 3b-2): iz strani brez plasti z besedilom vzame največjo sliko (skener in
 // aplikacije za skeniranje shranijo eno sliko na stran), jo pretvori v sivine, zmanjša na največ 1568 točk po daljši
 // stranici (meja, ki jo model še bere v polni ločljivosti) in zapiše kot PNG. Teče v ločeni niti (nit-uvoza.js) z mejo
 // časa in pomnilnika, kot uvoz. Strani brez slike (na primer vektorska risba) ostanejo neprebrane (napaka »sken_ni_slike«).

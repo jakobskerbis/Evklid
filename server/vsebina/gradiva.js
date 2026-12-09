@@ -1,4 +1,4 @@
-// Nove vrste gradiv ob lekciji (docs/gradiva.md): povzetek na eni strani z miselnim vzorcem
+// Nove vrste gradiv ob lekciji (docs/vsebina/gradiva.md): povzetek na eni strani z miselnim vzorcem
 // in delovni list za tisk z rešitvami. Vse je narejeno iz že pregledanih lekcij
 // in generatorjev nalog, zato ne stane nič in ne potrebuje nove vsebine.
 // Kdo kaj dobi, odloča ena funkcija (canUse) po pravicah iz server/placila/pravice.js:
@@ -60,7 +60,7 @@ export function branchOf(text) {
   return { label: "", detail: text };
 }
 
-// Napisan miselni vzorec (content/gradiva/miselni/<POT>/<tema>.md, docs/gradiva.md): alineje prve
+// Napisan miselni vzorec (content/gradiva/miselni/<POT>/<tema>.md, docs/vsebina/gradiva.md): alineje prve
 // ravni so veje (»Veja: podrobnost«), zamaknjene alineje so podrobnosti veje. Brez datoteke so veje
 // alineje povzetka lekcije.
 export function authoredMap(topicId) {

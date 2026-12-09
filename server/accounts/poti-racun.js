@@ -566,7 +566,7 @@ export function namestiRacun(app, ctx) {
           }
         })(),
         // Naloge za člane pilota (server/pilot/pilot-naloge.js): ocene, opombe, anketa; sama fotografija (če je shranjena) je v data.other.pilot_photos.
-        // Vsak del posebej (docs/izbris-izvoz.md, najdba 3): manjkajoča tabela ali ena pokvarjena vrstica ne skrije ostalega.
+        // Vsak del posebej (docs/varnost/izbris-izvoz.md, najdba 3): manjkajoča tabela ali ena pokvarjena vrstica ne skrije ostalega.
         pilot: (() => {
           const del = (fn) => {
             try {
@@ -713,7 +713,7 @@ export function namestiRacun(app, ctx) {
   // Po izbrisu računa izbrišemo še stranko v Stripu (e-naslov, ime, metapodatki), v ozadju: napaka izbrisa ne ustavi.
   // Plačila, vračila in spori ostanejo v Stripu (vezani na plačilo, ne na stranko), zato ročno vračilo po izbrisu še
   // gre. Izjema: odprt odstop od pogodbe ali zahtevek garancije (vračilo še ni končano) ali stranka, ki jo uporablja še drug račun: takrat
-  // stranka ostane, skrbnik jo izbriše ročno po zaključku (docs/izbris-izvoz.md).
+  // stranka ostane, skrbnik jo izbriše ročno po zaključku (docs/varnost/izbris-izvoz.md).
   function stripeCustomerToForget(p) {
     const cus = p?.stripe_customer_id;
     if (!stripe.enabled || !cus) return null;

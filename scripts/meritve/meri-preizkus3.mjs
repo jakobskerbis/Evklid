@@ -35,7 +35,7 @@ const IZBRANE = arg("naloge", "") ? new Set(arg("naloge", "").split(",").map((x)
 
 // Stari prompt nastane iz trenutnega (brez git-a): vsaka sprememba popravka nazaj. Vsak kos mora biti v promptu natanko enkrat.
 // Od meritve po #836 (18. 11., Actions 44313564198) je »stari« main po #836; primerjave s starejšimi prompti so v
-// docs/spremembe-prompta.md (#811 17. 11., #836 18. 11.).
+// docs/instruktor/spremembe-prompta.md (#811 17. 11., #836 18. 11.).
 function stariPrompt(nov) {
   let s = nov;
   const zamenjaj = (od, v) => {

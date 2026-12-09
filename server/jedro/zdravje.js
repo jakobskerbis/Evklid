@@ -1,5 +1,5 @@
 // Zdravje strežnika za lastnika (pilot, 21. 11. 2026): ali inštruktor AI dela za vse, nepričakovani ponovni zagoni,
-// zasedenost diska in javni alarm /healthz/alarm (drugi monitor v UptimeRobotu, docs/spremljanje.md).
+// zasedenost diska in javni alarm /healthz/alarm (drugi monitor v UptimeRobotu, docs/objava/spremljanje.md).
 // Ob okvari, ki ustavi inštruktorja za vse (ni dobroimetja, neveljaven ključ, model ne obstaja ali ZAPORED zaporednih
 // neuspelih klicev), ob nepričakovanem ponovnem zagonu in ob polnem disku dobi skrbnik (EVKLID_ADMIN_EMAILS) e-pošto.
 // AI: ena e-pošta na izpad (vse vrste skupaj), opomnik šele po AI_OPOMNIKI (1 h, 6 h, nato vsakih 24 h); nov izpad iste
@@ -35,7 +35,7 @@ export const SVEZ_POSTA_MS = URA; // prehodna napaka pošte (omrežje, 429, 5xx)
 export const SVEZ_ZAGON_MS = URA; // alarm »zagon« še uro po nepričakovanem ponovnem zagonu
 export const PRIVZETO_DISK = 90; // % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo
 
-const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/spremljanje.md`;
+const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/objava/spremljanje.md`;
 
 // Napake, po katerih inštruktor ne dela za nikogar, dokler lastnik nečesa ne popravi.
 export const KRITICNE = {
@@ -78,7 +78,7 @@ export function pragDiska(env = process.env) {
 const pismo = (naslov, odstavki, koraki) => ({
   subject: `${BRAND.name}: ${naslov}`,
   text: `${odstavki.join("\n\n")}\n\n${koraki.map((s) => `- ${s}`).join("\n")}\n\nNavodila: ${NAVODILA}`,
-  html: layout(naslov, `${odstavki.map((o) => `<p>${esc(o)}</p>`).join("")}<ul>${koraki.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p>Navodila: <a href="${esc(NAVODILA)}">docs/spremljanje.md</a></p>`),
+  html: layout(naslov, `${odstavki.map((o) => `<p>${esc(o)}</p>`).join("")}<ul>${koraki.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p>Navodila: <a href="${esc(NAVODILA)}">docs/objava/spremljanje.md</a></p>`),
 });
 
 export function pismoAi(vrsta, zapored) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Okno dela in kader v 3D pregledovalnikih (docs/3d.md »Okno dela in kader«, j 5. 11.). Pade, ko:
+// Okno dela in kader v 3D pregledovalnikih (docs/vsebina/3d.md »Okno dela in kader«, j 5. 11.). Pade, ko:
 //  - se okno izbranega dela (pregledovalnik .k3-info, atlas .a3-kartica) prekriva s platnom ali ni vidno na zaslonu,
 //  - so na odru še barvni krogci (.k3-tocka),
 //  - model ob odprtju, po vsaki izbiri (npr. »Glava in vrat (povečano)«) ali po izbiri dela ni cel v kadru,

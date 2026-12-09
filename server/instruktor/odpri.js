@@ -1,4 +1,4 @@
-// Inštruktor odpre orodja aplikacije iz pogovora (j 2026-11-04, ideje 1, 4, 6, 7, 11, 25, 26; docs/odpri.md).
+// Inštruktor odpre orodja aplikacije iz pogovora (j 2026-11-04, ideje 1, 4, 6, 7, 11, 25, 26; docs/instruktor/odpri.md).
 // Model v odgovor zapiše strojne bloke, strežnik jih prebere, poišče pravo vsebino in pošlje gumbe pod sporočilom:
 //   <<ODPRI poskus="prosti pad" nastavi="višina=20; masa=2">>   poskus ali simulacija (Laboratorij, učbenik)
 //   <<ODPRI 3d="srce" del="levi prekat">>                       3D model (del se osvetli) ali struktura v atlasu telesa

@@ -1,4 +1,4 @@
-// 3D modeli za kemijo (in DNA/beljakovino za biologijo). Pogodba: docs/3d.md.
+// 3D modeli za kemijo (in DNA/beljakovino za biologijo). Pogodba: docs/vsebina/3d.md.
 export default [
   { id: "atom", pot: "./atom.js", naslov: "Atom", predmet: "KEM", opis: "Atomi od vodika do kriptona: elektronske lupine ali elektronski oblak." },
   { id: "orbitale", pot: "./orbitale.js", naslov: "Atomske orbitale", predmet: "KEM", opis: "Orbitale s, p, d in f, izračunane iz valovne funkcije." },

@@ -1,4 +1,4 @@
-// Sinteza beljakovin: transkripcija v jedru in translacija na ribosomu v enem prizoru, s predvajalnikom korakov (pogodba v docs/3d.md).
+// Sinteza beljakovin: transkripcija v jedru in translacija na ribosomu v enem prizoru, s predvajalnikom korakov (pogodba v docs/vsebina/3d.md).
 // Gen je kratek in izmišljen, a vsak kodon je preverjen s standardnim genskim kodom.
 
 export const info = {

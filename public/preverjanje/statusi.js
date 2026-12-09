@@ -1,4 +1,4 @@
-// Enotni statusi preverjanja za ves Evklid (docs/preverjanje.md, PV-01; j, 25. 11. 2026: »Vzpostavi enoten sistem
+// Enotni statusi preverjanja za ves Evklid (docs/instruktor/preverjanje.md, PV-01; j, 25. 11. 2026: »Vzpostavi enoten sistem
 // statusov v celotnem Evklidu« in »Nikoli ne označi celotnega odgovora kot formalno dokazanega, če je dokazan samo
 // končni rezultat ali posamezen korak«). Brez DOM in brez uvozov: teče v brskalniku, v Node in v mobilni aplikaciji.
 // Je edina definicija statusov; skener (public/scan/status.js) jo kliče in jo prevede v svojih pet statusov.
@@ -17,7 +17,7 @@ const MOC = { dokazano: 4, izracunano: 3, numericno: 2, delno: 1, nepreverjeno: 
 
 export const jeStatus = (s) => STATUSI.includes(s);
 
-// Potrjeno = trditev sme biti pokazana kot preverjena z dokazom (merilo »napačno potrjene«, docs/preverjanje.md).
+// Potrjeno = trditev sme biti pokazana kot preverjena z dokazom (merilo »napačno potrjene«, docs/instruktor/preverjanje.md).
 export const jePotrjeno = (s) => s === "dokazano" || s === "izracunano";
 
 /**

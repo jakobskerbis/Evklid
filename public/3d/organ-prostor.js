@@ -1,4 +1,4 @@
-// Prostor organa (docs/3d.md »Organi«): vse mere v JSON organa (ravnine prereza, točke delov, središče okvirja,
+// Prostor organa (docs/vsebina/3d.md »Organi«): vse mere v JSON organa (ravnine prereza, točke delov, središče okvirja,
 // središča vzorcev v senčilnikih) so v metrih v koordinatah GLB (izhodišče GLB = središče organa ob izvozu). Model
 // se ob nalaganju prestavi v središče svoje škatle in pomanjša na polmer 1 (organ.js, pripravi). Škatla se z naknadno
 // obdelavo mreže lahko premakne (npr. dograjen aortni lok, popravi-zile.mjs), zato mere iz JSON vedno pretvorimo

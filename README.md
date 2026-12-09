@@ -36,7 +36,7 @@ Brez ukazne vrstice: dvakrat klikni `zagon-windows.bat` (Windows) ali `zagon-mac
 
 **Na telefonu (testno):** dvakrat klikni `telefon-windows.bat` (ali `node scripts/telefon.js`). Skript posodobi aplikacijo, brez računov ob prvem zagonu vpraša za skupno geslo (`EVKLID_PASSWORD` v `.env`; z računi ga ni, vsak se prijavi v svoj račun), zažene strežnik in odpre povezavo z interneta. **Lastna domena** (`https://evklid.app`): na računalniku je nameščen tunel Cloudflare kot storitev (Cloudflare → Zero Trust → Networks → Tunnels, javni naslov `evklid.app` → `http://localhost:3000`); skript ga zazna sam in preveri, da naslov res pripelje do strežnika (domena je v `brand.json`, drug naslov v `EVKLID_JAVNI_NASLOV`). Žeton tunela je v storitvi, ne v `.env`. Če se naslov ne odpre, skript izpiše, kaj preveriti, in odpre ngrok. **Stalna povezava ngrok** (ista ob vsakem zagonu): ob prvem zagonu prilepi žeton in brezplačni naslov iz računa [ngrok](https://dashboard.ngrok.com/signup); shranita se v `.env` (`NGROK_AUTHTOKEN`, `NGROK_DOMAIN`). Brez tega (Enter) se odpre začasna povezava Cloudflare (`https://…trycloudflare.com`), ki je ob vsakem zagonu nova. Povezava se izpiše v oknu in shrani v `data/telefon-povezava.txt`; povezava za prijatelje z geslom (`…/?geslo=…`) se kopira v odložišče in shrani v `data/povezava-za-prijatelje.txt`. Deluje, dokler je okno odprto in računalnik prižgan. Na telefonu v meniju brskalnika izberi »Dodaj na začetni zaslon« (ikona in `manifest.webmanifest`). Ko je računalnik ugasnjen, se aplikacija na telefonu odpre iz shranjene kopije (vaje brez povezave). `samodejni-zagon-windows.bat` vklopi (ali izklopi) zagon ob prižigu računalnika in po želji prepreči spanje na elektriki.
 
-**Posodobitve so samodejne**: ob vsakem zagonu in nato vsakih 15 minut aplikacija sama preveri in prenese najnovejšo različico z GitHuba (vse nove lekcije, igre, orodja, prevode in spremembe strežnika), namesti nove knjižnice in se v mirnem trenutku znova zažene; ključ `.env` in podatki `data/` ostanejo, odprte strani na telefonu se osvežijo same. Takoj: dvakrat klikni `posodobi-windows.bat` ali `posodobi-mac.command`. Podrobno: [docs/posodobitve.md](docs/posodobitve.md).
+**Posodobitve so samodejne**: ob vsakem zagonu in nato vsakih 15 minut aplikacija sama preveri in prenese najnovejšo različico z GitHuba (vse nove lekcije, igre, orodja, prevode in spremembe strežnika), namesti nove knjižnice in se v mirnem trenutku znova zažene; ključ `.env` in podatki `data/` ostanejo, odprte strani na telefonu se osvežijo same. Takoj: dvakrat klikni `posodobi-windows.bat` ali `posodobi-mac.command`. Podrobno: [docs/objava/posodobitve.md](docs/objava/posodobitve.md).
 
 ## Nastavitve okolja
 
@@ -114,7 +114,7 @@ Zavihek **Učbenik** ima za vsako temo učne poti lekcijo: zakaj se tega učimo,
 
 - Lekcije so datoteke Markdown v `content/lessons/<pot>/<tema>.md` (oblika v `content/lessons/README.md`), da jih učitelj lahko pregleda in popravi. Branje ne stane nič; tutor dobi v kontekst samo povzetek lekcije.
 - Interaktivne simulacije so vse lastne (`public/sim/`, brez zunanjih strani): vsaka tema učnih načrtov in tekmovanj ima vsaj eno. Katera simulacija sodi h kateri temi, določa `public/sim/katalog.js`; skupna orodja (drsniki, osi, vlečenje, animacija) so v `public/sim/kit.js`.
-- **PDF**: celoten učbenik razreda je na `/ucbenik/<pot>` (npr. `/ucbenik/MAT-OS-8`), ena lekcija na `/ucbenik/<pot>/<tema>`. Strani so brezplačne in brez prijave; gumb »Shrani kot PDF« odpre tiskanje brskalnika. PDF razreda, poglavja in predmeta je izdelan vnaprej (`/ucbenik-pdf/<pot>`, [docs/objava.md](docs/objava.md) »PDF učbenika«); če ga strežnik še nima, pot sama preusmeri na tisk v brskalniku.
+- **PDF**: celoten učbenik razreda je na `/ucbenik/<pot>` (npr. `/ucbenik/MAT-OS-8`), ena lekcija na `/ucbenik/<pot>/<tema>`. Strani so brezplačne in brez prijave; gumb »Shrani kot PDF« odpre tiskanje brskalnika. PDF razreda, poglavja in predmeta je izdelan vnaprej (`/ucbenik-pdf/<pot>`, [docs/objava/objava.md](docs/objava/objava.md) »PDF učbenika«); če ga strežnik še nima, pot sama preusmeri na tisk v brskalniku.
 - **Paketi**: ko so računi vklopljeni (`EVKLID_ACCOUNTS=1`), so poskusi, simulacije in sprotno preverjanje na voljo samo s plačljivim paketom ali med preizkusom. Brezplačni paket vidi besedilo lekcije in vprašanja z rešitvami.
 - Lekcije za preostale teme ustvari skripta (Batch API, osnutki za pregled):
 
@@ -128,19 +128,19 @@ node scripts/vsebina/generate-lessons.js --yes --path FIZ-OS-9 --model claude-so
 
 Ob ustvarjanju profila (ali v Nastavitvah) učenec po korakih izbere šolo: OŠ → razred, SŠ → letnik in raven, fakulteta → univerza → fakulteta → študijski program → letnik (`public/profil/level-picker.js`). Zajeti so univerzitetni programi 1. stopnje: UL FKKT (Kemija, Biokemija, Kemijsko inženirstvo, Tehniška varnost), UL FS (Strojništvo – RRP), UL FMF (Matematika, Finančna matematika, Fizika), UM FKKT (Kemija, Kemijsko inženirstvo), UL BF (8 programov), UL NTF (5), UL FFA (Laboratorijska biomedicina, Kozmetologija), UL ZF (Sanitarno inženirstvo), UL FGG (Vodarstvo in okoljsko inženirstvo), UL FMF+FRI (Računalništvo in matematika), UM FNM (Matematika, Fizika, Biologija, Ekologija z naravovarstvom), UM FKBV (2), UM FE (Energetika), UP FAMNIT (7) in UNG (Fizika in astrofizika, Okolje): skupaj 44 programov.
 
-- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/vsebina/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
+- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/vsebina/uvozi-fakultete.py`), viri in negotovosti pa v `docs/vsebina/predmetniki-naravoslovne-fakultete.md`.
 
 - Predmeti po letnikih in njihove teme so v `server/vsebina/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
 - Vsak predmet je učna pot (ključ `UNI-<fakulteta>-<predmet>`, npr. `UNI-ULFS-ANDE`) z vajami, ponavljanjem, pripravo na test in učbenikom kot pri OŠ/SŠ. Generatorji nalog za fakultetne teme so v `server/practice/generators/uni*.js`; vežejo se na naslov teme, zato isti generator velja za vse fakultete, ki imajo to temo.
 - Tutor v univerzitetnem načinu (razdelek »Univerza« v `prompts/system_prompt.md`) razlaga formalno, z izpeljavami in izpitnimi nalogami, pri FMF zahteva dokaze, pri FKKT/FS poudarja enote SI in presojo rezultata.
 - Preverjanje vseh generatorjev: `node scripts/vsebina/preveri-generatorje.js` (ali `node scripts/vsebina/preveri-generatorje.js uni-` samo za fakultete).
-- Zbrani predmetniki z viri in opombami so v `docs/predmetniki-1-stopnja-UN.md`.
+- Zbrani predmetniki z viri in opombami so v `docs/vsebina/predmetniki-1-stopnja-UN.md`.
 
 ## Objava
 
 Aplikacija je en proces Node z bazo v eni datoteki, zato potrebuje gostovanje s **trajnim diskom**:
 
-- **Render (priporočeno)**: en klik prek `render.yaml`, navodila v [docs/objava.md](docs/objava.md).
+- **Render (priporočeno)**: en klik prek `render.yaml`, navodila v [docs/objava/objava.md](docs/objava/objava.md).
 - **Docker**: `docker build -t evklid . && docker run -p 3000:3000 -v evklid-data:/data -e ANTHROPIC_API_KEY=... evklid`
 
 ## Zgradba
@@ -157,7 +157,7 @@ server/curriculum*.js      učne poti po učnem načrtu (osnutek, naj ga pregled
 server/practice/           generatorji nalog in preverjanje odgovorov
 server/napredek/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
 server/poraba/usage.js            beleženje porabe in omejitve
-server/pilot/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
+server/pilot/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/posel/povratne-informacije.md
 public/vaja/pad.js              vnos z dotikom (tipke, pisanje, branje rokopisa)
 scripts/                   ustvarjanje razlag (Batch API)
 public/                    vmesnik (brez ogrodja)
@@ -168,6 +168,6 @@ docs/                      opombe k promptu in seznam za preizkušanje
 
 - **Zasebnost**: uporabniki so mladoletni. Za otroke, mlajše od 15 let, je v Sloveniji za take storitve potrebno soglasje staršev. Pripravi kratko obvestilo o zasebnosti. Pogovori in fotografije se hranijo v bazi.
 - **Prijava**: zdaj je le skupno geslo in izbira učenca. Za več družin ali razredov dodaj prave račune.
-- **Kakovost**: preden aplikacijo daš učencem, naj učitelj preizkusi naloge iz `docs/preizkus.md`.
+- **Kakovost**: preden aplikacijo daš učencem, naj učitelj preizkusi naloge iz `docs/posel/preizkus.md`.
 - **Digitalni razred**: `npm run sim` pusti 16 simuliranih učencev (različne starosti, znanje, napačne predstave, tipkarske napake, stiska, jailbreak) do inštruktorja in vsak pogovor oceni; prvi zagon shrani kot referenco in z njo primerjaj vsako spremembo prompta. Glej `sim/README.md`.
 - **Stroški**: v konzoli Anthropic nastavi mesečno omejitev porabe. Fotografije se pošljejo ob vsakem naslednjem odgovoru v istem pogovoru, zato je pri dolgih pogovorih s slikami bolje začeti nov pogovor.

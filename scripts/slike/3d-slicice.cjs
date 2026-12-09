@@ -1,4 +1,4 @@
-// Sličice modelov za kartice zbirke /3d (public/3d/slicice/<id>.webp, docs/3d.md »Sličice«): vsak model iz kode se
+// Sličice modelov za kartice zbirke /3d (public/3d/slicice/<id>.webp, docs/vsebina/3d.md »Sličice«): vsak model iz kode se
 // odpre na strani /3d brez vmesnika (samo oder s prosojnim ozadjem), posnetek se v brskalniku stisne v WebP.
 // Zagon: node scripts/slike/3d-slicice.cjs [id …]   (brez id: vsi modeli; --manjkajoce: samo tisti brez sličice)
 // Potrebuje Playwright s Chromiumom (programsko risanje swiftshader); zažene strežnik na vratih 3997.

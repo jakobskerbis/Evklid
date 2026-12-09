@@ -17,7 +17,7 @@ Strošek: paket Starter ≈ 7 $/mesec + disk 1 GB ≈ 0,25 $/mesec. Brezplačni 
    - `EVKLID_ZVEZEK_EMAILS` – neobvezno: potrjeni e-naslovi, ki vidijo Zvezek (`server/zvezek.js`); prazno ob `EVKLID_ZVEZEK_VSEM=0` = Zvezek je izklopljen za vse.
    - `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `RESEND_FROM` – lahko pustiš prazno; brez njih plačila niso vklopljena, e-pošta pa se le izpiše v dnevnik.
 4. Klikni **Apply**. Po nekaj minutah je aplikacija na naslovu `https://evklid….onrender.com`.
-5. Vsaka sprememba, ki pride v `main`, se objavi sama, ko nihče ne uporablja aplikacije (docs/posodobitve.md).
+5. Vsaka sprememba, ki pride v `main`, se objavi sama, ko nihče ne uporablja aplikacije (docs/objava/posodobitve.md).
 
 ## Pred javno objavo (obvezno)
 
@@ -65,7 +65,7 @@ PDF razreda, poglavja in celega predmeta se ne izdela več na telefonu. Ob vsaki
 
 Vse lahko spremeniš v Render → Environment.
 
-**Šifriranje podatkov:** nastavi tudi `EVKLID_DATA_KEY` (navodila v [varnost-podatkov.md](varnost-podatkov.md)).
+**Šifriranje podatkov:** nastavi tudi `EVKLID_DATA_KEY` (navodila v [varnost-podatkov.md](../varnost/varnost-podatkov.md)).
 
 ## Glas za ustno spraševanje (storitev evklid-glas)
 
@@ -97,7 +97,7 @@ V Render → evklid → **Shell**:
 | `node scripts/obnovi-kopijo.js --preklici` | prekliče pripravljeno obnovo |
 | `node scripts/obnovi-kopijo.js --razveljavi` | po obnovi: pripravi vrnitev na bazo izpred obnove (hrani se 14 dni), nato Restart service |
 
-Obnova izgubi vse, kar se je zgodilo po kopiji. Pogovori v kopiji so šifrirani z `EVKLID_DATA_KEY`, zato mora ključ ostati isti (docs/varnost-podatkov.md). Kopije so na istem disku kot baza; ob odpovedi diska pomagata posnetek diska v Render → Disks in kopija zunaj Renderja (spodaj).
+Obnova izgubi vse, kar se je zgodilo po kopiji. Pogovori v kopiji so šifrirani z `EVKLID_DATA_KEY`, zato mora ključ ostati isti (docs/varnost/varnost-podatkov.md). Kopije so na istem disku kot baza; ob odpovedi diska pomagata posnetek diska v Render → Disks in kopija zunaj Renderja (spodaj).
 
 ### Kopija zunaj Renderja (Cloudflare R2)
 
@@ -114,7 +114,7 @@ Obnova od zunaj (npr. na novem strežniku z istim `EVKLID_DATA_KEY`): `node scri
 
 ### Vaja obnove (enkrat pred pilotom, nato enkrat na mesec)
 
-Cel postopek obnove z izmerjenimi časi (tudi na novem strežniku): [obnova.md](obnova.md).
+Cel postopek obnove z izmerjenimi časi (tudi na novem strežniku): [obnova.md](../varnost/obnova.md).
 
 1. `node scripts/obnovi-kopijo.js --zdaj`, nato `node scripts/obnovi-kopijo.js --preveri`: mora pisati »OBNOVA BI USPELA«.
 2. Prava vaja (ko nihče ne uporablja Evklida; kar se vpiše med vajo, se izgubi): `node scripts/obnovi-kopijo.js <datum ročne kopije iz 1. koraka>`, Restart service, preveri prijavo in profil, nato `--razveljavi` in še en Restart service.

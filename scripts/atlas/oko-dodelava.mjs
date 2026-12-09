@@ -1,4 +1,4 @@
-// Dodelava očesa po izvozu (docs/3d.md »Eye finishing«): node scripts/atlas/oko-dodelava.mjs [--suho]
+// Dodelava očesa po izvozu (docs/vsebina/3d.md »Eye finishing«): node scripts/atlas/oko-dodelava.mjs [--suho]
 // Vidni živec iz Z-Anatomy je ob zrklu tanek (≈ 1,9 mm), na koncu pa ima kavelj (del proti križišču vidnih živcev, ki
 // brez lobanje visi v prazno). Pravi živec v očnici je debel 3–4 mm (z ovojnicami), dolg ≈ 25–30 mm in v rahlem
 // loku S teče od papile do vrha očnice, kjer gre skozi skupni kitni obroč v vidni kanal. Skripta mrežo živca zamenja

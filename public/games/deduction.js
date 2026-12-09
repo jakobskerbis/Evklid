@@ -142,7 +142,7 @@ function chips(G, g, list, cx, y, w, h) {
 
 export const impostor = {
   id: "impostor",
-  added: "2026-10-30", // oznaka »Novo« 7 dni (docs/igre-tedensko.md)
+  added: "2026-10-30", // oznaka »Novo« 7 dni (docs/vsebina/igre-tedensko.md)
   story: {
     sl: [["Postaja Pi", "Robotki na vesoljski postaji Pi rešujejo naloge. Eden med njimi goljufa."], ["Strojnica", "Motorji potrebujejo pravilne račune. Kdo je ponaredil svojega?"], ["Laboratorij", "V laboratoriju so naloge težje, slepar pa se dobro skriva."], ["Pot domov", "Izženi še zadnje sleparje in postaja varno pristane doma."]],
     en: [["Station Pi", "The robots on space station Pi solve tasks. One of them is a faker."], ["Engine room", "The engines need correct sums. Who faked theirs?"], ["The lab", "The tasks get harder in the lab, and the faker hides well."], ["Way home", "Send out the last fakers and the station lands safely home."]],

@@ -438,7 +438,7 @@ test("orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026): oba poziva ju v razd
   }
 });
 
-// Popravki po meritvi zlatega nabora 1. 12. 2026 (j: »naredi popravke inštruktorja«; docs/spremembe-prompta.md):
+// Popravki po meritvi zlatega nabora 1. 12. 2026 (j: »naredi popravke inštruktorja«; docs/instruktor/spremembe-prompta.md):
 // ciljano vprašanje ob golem napačnem rezultatu, »ne razumem« pusti popravljeni korak učencu, Preverba brez računa.
 // Vsaka sprememba ima svojo trditev, med dvema trditvama je vsaj ena nespremenjena vrstica: PR A′ (vrnitev) vsako
 // odstrani skupaj s svojo spremembo, v katerikoli izbiri, tudi S2b brez S2a.

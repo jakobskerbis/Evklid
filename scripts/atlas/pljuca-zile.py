@@ -3,7 +3,7 @@
 model TotalSegmentator »lung_vessels«, Apache-2.0, teče na CPU).
 
   1. scripts/atlas/pljuca-ct.py <mapa ct>                      (režnji; izbere osebek)
-  2. CT in maske osebka v <mapa ct>/totalseg/<osebek>/ (ct.nii.gz, heart_atrium_left.nii.gz, režnji) – glej docs/3d.md
+  2. CT in maske osebka v <mapa ct>/totalseg/<osebek>/ (ct.nii.gz, heart_atrium_left.nii.gz, režnji) – glej docs/vsebina/3d.md
   3. TotalSegmentator -i ct.nii.gz -o lv -ta lung_vessels -d cpu
   4. python3 scripts/atlas/pljuca-zile.py <mapa ct> [osebek]   → <mapa ct>/totalseg/pljuca-zile-v1.npz
 

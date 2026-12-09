@@ -1,4 +1,4 @@
-// Zapis matematične trditve, skupen vsem delom Evklida (docs/preverjanje.md, PV-01). Vsak vir (inštruktor, skener,
+// Zapis matematične trditve, skupen vsem delom Evklida (docs/instruktor/preverjanje.md, PV-01). Vsak vir (inštruktor, skener,
 // kalkulator, učbenik, generatorji, pole, laboratorij …) odda trditve v tem zapisu; motorji (SymPy z načinom
 // how od PV-03, Lean, lokalna algebra) jih preverijo, status pa se izračuna tukaj iz dokazov. Brez DOM in brez omrežja: teče v brskalniku, Node in aplikaciji.
 //

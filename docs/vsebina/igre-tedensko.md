@@ -33,7 +33,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
 3. Vrsta igre z več 👎 kot 👍 (vsaj 3 ocene): predlagaj še popravek te igre.
 
 ## Kako narediti igro
-- Izvirna igra po `docs/igre-smernice.md`: učenje je jedro (izid odloči pravilni odgovor), lastni
+- Izvirna igra po `docs/vsebina/igre-smernice.md`: učenje je jedro (izid odloči pravilni odgovor), lastni
   liki, risbe in imena, nikoli imena ali liki tujih iger. Vzorec: `public/games/retro.js`.
 - Nova vrsta igre: motor v `public/games/*.js` z `added: "YYYY-MM-DD"` (oznaka »Novo« 7 dni),
   `PACE` v `unlock.js`, vzorec ploščice `.gm-k-<id>` v `games.css`, ikona (`scripts/slike/build-icons.js`

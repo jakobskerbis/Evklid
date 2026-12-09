@@ -1,4 +1,4 @@
-// PV-06 (docs/preverjanje.md, »Preverjevalnik korakov«): ukaz SymPy »korak« presodi en prehod reševanja.
+// PV-06 (docs/instruktor/preverjanje.md, »Preverjevalnik korakov«): ukaz SymPy »korak« presodi en prehod reševanja.
 // Merilo načrta: 50 znanih napačnih prehodov ujetih, 0 lažnih alarmov na 200 pravilnih (koraki-v1.json).
 import { test, after } from "node:test";
 import assert from "node:assert/strict";

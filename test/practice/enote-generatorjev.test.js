@@ -1,4 +1,4 @@
-// PV-07 (docs/preverjanje.md, »Enote in zaokroževanje«): dimenzije formul v generatorjih in decimalke iz besedila.
+// PV-07 (docs/instruktor/preverjanje.md, »Enote in zaokroževanje«): dimenzije formul v generatorjih in decimalke iz besedila.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { enotaVZapis, formulaVZapis, enoteNaloge, decimalkeBesedila, trditveNaloge, izmeriNabor, NABOR_ENOTE, NABOR_ENOTE_SLEPI, popis, brezVrednosti } from "../../scripts/vsebina/enote-generatorjev.mjs";

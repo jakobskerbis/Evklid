@@ -223,7 +223,7 @@ function stej(key, nacin, dogodek) {
   if (!s) return;
   D.api(`/api/students/${s.id}/lab/uporaba`, { method: "POST", body: { key, nacin, dogodek } }).catch(() => {});
 }
-// Šibke točke (docs/sibke-tocke.md, #1094): prvo preverjanje sklepa ali računa v poskusu (public/sim/lab.js →
+// Šibke točke (docs/vsebina/sibke-tocke.md, #1094): prvo preverjanje sklepa ali računa v poskusu (public/sim/lab.js →
 // LAB_PREVERJENO, sibkaTocka) gre kot rezultat orodja k temi poskusa na učenčevi ravni šolanja (SIBKE_TEME).
 async function zazeni(x, m) {
   // Profil ob odprtju poskusa: po menjavi profila (app.js selectStudent, poskus je lahko še odprt) se nič ne pošlje.

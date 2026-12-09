@@ -227,7 +227,7 @@ test("/healthz/stanje → pilot: brez računov članov ni; druga napaka branja g
 
 test("/healthz/stanje → pilot.do je zadnji dan, ki ga strežnik res upošteva: neveljaven ali prazen EVKLID_PILOT_DO pokaže privzeti datum", (t) => {
   t.mock.method(console, "warn", () => {}); // pilotLastDay ob neveljavnem datumu zapiše opozorilo v dnevnik
-  // Po podaljšanju se preverja prav to polje (docs/spremljanje.md »Podaljšanje«): surova vrednost iz okolja bi ob
+  // Po podaljšanju se preverja prav to polje (docs/objava/spremljanje.md »Podaljšanje«): surova vrednost iz okolja bi ob
   // tipkarski napaki pokazala datum, ki ga strežnik ne upošteva.
   const privzeti = at(`${PILOT_DO_DEFAULT}T12:00:00Z`);
   const dan = (d) => new Date(privzeti + d * DAY).toISOString().slice(0, 10);

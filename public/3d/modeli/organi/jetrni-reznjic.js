@@ -1,6 +1,6 @@
 // Jetrni režnjič: šesterokotni režnjič s centralno veno v sredini in portalnimi prostori (vejica portalne vene, vejica
 // jetrne arterije, žolčni vod) v vogalih; vmes ploščice jetrnih celic in sinusoidi. Mere: Ross & Pawlina, Histology
-// (8. izd.), Junqueira's Basic Histology (16. izd.), pogl. Jetra; viri v viri.json. Gradi se v µm. Pogodba: docs/3d.md.
+// (8. izd.), Junqueira's Basic Histology (16. izd.), pogl. Jetra; viri v viri.json. Gradi se v µm. Pogodba: docs/vsebina/3d.md.
 
 export const info = {
   id: "organ-jetrni-reznjic",

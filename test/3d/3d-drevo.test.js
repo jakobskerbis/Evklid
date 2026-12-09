@@ -1,4 +1,4 @@
-// Drevo 3D sveta (public/3d/drevo.js, docs/3d.md »Drevo 3D sveta«): vsak model je v drevesu, vsaka veja ima ikono v
+// Drevo 3D sveta (public/3d/drevo.js, docs/vsebina/3d.md »Drevo 3D sveta«): vsak model je v drevesu, vsaka veja ima ikono v
 // vsakem slogu in ime v vseh jezikih, pot iz naslova je varna, slog Igriv in neznan slog uporabita ikone Čist.
 import { test } from "node:test";
 import assert from "node:assert/strict";

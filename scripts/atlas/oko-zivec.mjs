@@ -1,4 +1,4 @@
-// Glava vidnega živca in ovojnica (docs/3d.md »Round r1, eye«): node scripts/atlas/oko-zivec.mjs [--suho]
+// Glava vidnega živca in ovojnica (docs/vsebina/3d.md »Round r1, eye«): node scripts/atlas/oko-zivec.mjs [--suho]
 // Teče po oko-dodelava.mjs. Ocena 20. nov: v prerezu je bila ob izstopu živca kremasta stopničasta »lijakasta ovratnica«
 // (duralna ovojnica m4, razširjena v beločnico, širša od živca), papila je bila izbočen kremast valj, živec sam pa se
 // v prerezu ni rezal (brezReza) in je za ovojnico tekel kot cela cev. Prav: živec zapusti zrklo ≈ 3 mm nazalno od

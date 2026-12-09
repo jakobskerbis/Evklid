@@ -1,4 +1,4 @@
-// Vodeni poskus »Soda bikarbona in kislina« (lab-kem.js → labCo2; docs/laboratorij.md »Vodeni poskus«, faza 2).
+// Vodeni poskus »Soda bikarbona in kislina« (lab-kem.js → labCo2; docs/vsebina/laboratorij.md »Vodeni poskus«, faza 2).
 // Poskus ima eno bučko: kar je nalito in stresenega, ostane do »↺ Ponastavi«. Koraki berejo dnevnik motorja:
 // »Z merilnim valjem si v bučko nalil 30 mL. Tekočina: …«, »Na tehtalni ladjici si stehtal 1,00 g sode …«,
 // »Začetna masa bučke s snovmi …« (reakcija se je začela), »Apnica se je pomotnila …«, »Trska je ugasnila …«.

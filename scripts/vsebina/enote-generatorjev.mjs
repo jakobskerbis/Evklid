@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Enote in zaokroževanje v generatorjih nalog (PV-07, docs/preverjanje.md). Brez modela AI.
+// Enote in zaokroževanje v generatorjih nalog (PV-07, docs/instruktor/preverjanje.md). Brez modela AI.
 //
 //   enote          vsaka formula naloge (t.formula) mora biti dimenzijsko pravilna, ko količine nadomestimo z enotami
 //                  iz podatkov (t.data.given), iskano količino pa z enoto odgovora. Vmesne količine (ω = 2πν) dobijo

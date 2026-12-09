@@ -172,7 +172,7 @@ test("vabila: POST /api/vabilo brez računov in z računi (brez prijave), samo d
 test("vabila: EVKLID_VABILA je opisan v .env.example in docs", () => {
   assert.match(fs.readFileSync(".env.example", "utf8"), /^EVKLID_VABILA=/m);
   assert.match(fs.readFileSync("docs/stroski-ai.md", "utf8"), /EVKLID_VABILA/);
-  const mail = fs.readFileSync("docs/vabilo-email.md", "utf8");
+  const mail = fs.readFileSync("docs/posel/vabilo-email.md", "utf8");
   assert.match(mail, /https:\/\/evklid\.app\/vabilo\?koda=KODA/);
   const body = mail.split("---")[1].replace(/\*\*Zadeva:\*\*[^\n]*/, "");
   assert.ok(body.split(/\s+/).filter(Boolean).length <= 120, "e-pošta največ 120 besed");

@@ -1,4 +1,4 @@
-// Vmesnik priprave na test (docs/priprava.md, PR 7; makete potrdil j 25. 11. 2026): ena učna izkušnja od testa do
+// Vmesnik priprave na test (docs/vsebina/priprava.md, PR 7; makete potrdil j 25. 11. 2026): ena učna izkušnja od testa do
 // dnevnega načrta. Koraki ob prvi pripravi: 1 test (sklopi, datum) → 2 zapiski (fotografija, datoteka, besedilo) →
 // 3 teme testa (obseg, odstranitev tem) → prvi kviz (naloge Vadnice, preveri koda) → napredek in načrt. Potem je
 // začetni zaslon »Danes«: pripravljenost iz izkazanega znanja, današnje enote, naslednji dnevi, teme testa in razlaga

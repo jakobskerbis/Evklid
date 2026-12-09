@@ -1,4 +1,4 @@
-// Graf funkcije dveh spremenljivk z = f(x, y): ploskev, plastnice, prerez y = c, točka in gradient (pogodba v docs/3d.md).
+// Graf funkcije dveh spremenljivk z = f(x, y): ploskev, plastnice, prerez y = c, točka in gradient (pogodba v docs/vsebina/3d.md).
 // Matematične osi (x, y, z) preslikamo v prizor kot (x → X, y → −Z, z → Y), da ostane sistem desnosučen.
 export const info = {
   id: "graf-ploskev",

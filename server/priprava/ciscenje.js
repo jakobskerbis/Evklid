@@ -1,4 +1,4 @@
-// Samodejni izbris priprav na test (odločitev j 24. 11. 2026, docs/priprava.md): 30 dni po datumu testa; brez
+// Samodejni izbris priprav na test (odločitev j 24. 11. 2026, docs/vsebina/priprava.md): 30 dni po datumu testa; brez
 // datuma testa 30 dni po zadnji uporabi priprave. Ob spremembi datuma šteje nov datum (rok se vedno izračuna iz
 // trenutnega datum_testa). Teče v dnevnem čiščenju po rokih hrambe (server/varnost/zasebnost.js runRetention) z istim
 // `now`, zato ga testi poženejo s podtaknjeno uro.

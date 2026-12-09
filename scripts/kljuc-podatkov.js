@@ -1,4 +1,4 @@
-// Ključ za šifriranje osebnih podatkov v bazi (docs/varnost-podatkov.md).
+// Ključ za šifriranje osebnih podatkov v bazi (docs/varnost/varnost-podatkov.md).
 //   node scripts/kljuc-podatkov.js            izpiše nov naključni ključ za EVKLID_DATA_KEY (v Render → Environment)
 //   node scripts/kljuc-podatkov.js --preveri  koliko vrstic je šifriranih, nešifriranih in neberljivih
 //   node scripts/kljuc-podatkov.js --sifriraj zašifrira preostale vrstice zdaj (sicer to naredi strežnik ob zagonu)

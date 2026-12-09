@@ -96,7 +96,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else if (arg.startsWith("--oblak")) {
     const cfg = cloudConfig();
     if (!cfg) {
-      console.log("Kopija zunaj strežnika ni nastavljena (EVKLID_KOPIJE_S3_URL, _BUCKET, _KEY_ID, _SECRET; docs/objava.md).");
+      console.log("Kopija zunaj strežnika ni nastavljena (EVKLID_KOPIJE_S3_URL, _BUCKET, _KEY_ID, _SECRET; docs/objava/objava.md).");
       process.exit(1);
     }
     try {

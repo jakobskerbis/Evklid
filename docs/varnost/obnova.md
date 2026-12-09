@@ -2,7 +2,7 @@
 
 Postopek, kako Evklid vrnemo na delujoče stanje, ko se pokvari baza ali izgubimo cel strežnik. Vsi koraki so
 preizkušeni na sveži namestitvi z vajo `scripts/vaja-obnove.mjs` (teče tudi v CI kot `test/varnost/vaja-obnove.test.js`).
-Splošno o kopijah: [objava.md → Varnostna kopija](objava.md#varnostna-kopija).
+Splošno o kopijah: [objava.md → Varnostna kopija](../objava/objava.md#varnostna-kopija).
 
 ## Kaj imamo (stanje 15. 11. 2026, `https://evklid.app/healthz/stanje`)
 
@@ -57,7 +57,7 @@ V Render → evklid → **Shell**:
    14 dni po obnovi).
 
 Izgubi se vse, kar se je zgodilo po izbrani kopiji. Računi in profili, izbrisani po kopiji, se ob zagonu izbrišejo
-znova (seznam izbrisov, `docs/izbris-izvoz.md`; Logs: »po obnovi znova izbrisano«); nič ni treba narediti ročno.
+znova (seznam izbrisov, `docs/varnost/izbris-izvoz.md`; Logs: »po obnovi znova izbrisano«); nič ni treba narediti ročno.
 
 ### Namerna obnova pomotoma izbrisanih računov
 
@@ -117,12 +117,12 @@ Pisni deli spomladanskega roka mature so maja in junija. Takrat izpad najbolj š
 
 1. **Dva tedna pred prvim pisnim delom:** v `main` gredo samo popravki napak (vsaka združitev objavi novo različico in
    ponovno zažene strežnik). Na Renderju naredi vajo obnove (spodaj, »Vaja«) in preveri, da UptimeRobot in Straža
-   pošiljata e-pošto (`docs/spremljanje.md`).
+   pošiljata e-pošto (`docs/objava/spremljanje.md`).
 2. **Strežnik ne odgovarja:** Render → Events in Logs. Pokvarjena baza: postopek A (~5 min). Izgubljen strežnik:
    postopek B (~20–30 min).
 3. **Ne dela samo AI** (status.anthropic.com, napake v dnevniku pri klicih inštruktorja): lekcije, vaje, pole mature
    in učbenik PDF delajo brez AI. Če inštruktor daje napačne odgovore, ga izklopi z `EVKLID_CHAT_OFF=1`
-   (`docs/krizni-nacrt.md`).
+   (`docs/varnost/krizni-nacrt.md`).
 4. **Obvestilo učencem:** j pošlje kratko sporočilo uporabnikom pilota (kaj ne dela, kaj dela, kdaj bo spet delovalo).
    Pred maturo jim priporoči, naj si učbenik PDF prenesejo vnaprej.
 

@@ -1,5 +1,5 @@
 // Virtualni laboratorij: fizikalni in kemijski modeli (brez DOM; uvozijo jih tudi testi v test/laboratorij/laboratorij.test.js).
-// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve so naštete v POENOSTAVITVE in v docs/laboratorij.md.
+// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve so naštete v POENOSTAVITVE in v docs/vsebina/laboratorij.md.
 
 // ------------------------------------------------------------------ naključje in šum
 // Ponovljivo naključje (mulberry32), da so testi določeni.

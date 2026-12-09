@@ -1,5 +1,5 @@
 // Kostna celica: osteocit v lakuni prerezane kostne medceličnine, z izrastki v kanalikulih do sosednjih osteocitov.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 // Model je zgrajen v µm in nato umerjen v enotsko kroglo.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

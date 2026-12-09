@@ -7,7 +7,7 @@
 # kanal direct, Android, okolje spremenljivk EAS "preview" (kot gradnja "direct", distribution internal),
 # EXPO_PUBLIC_CHANNEL=direct (sicer se prstni odtis razlikuje od gradnje in posodobitev ne pride na telefone).
 # Objavi se le commit, ki je še vrh main (starejši zagon, ki se konča za novejšim, ne povozi novejše objave).
-# Skrivnost EXPO_TOKEN (ista kot za apk.yml). Navodila: docs/mobilna-aplikacija.md
+# Skrivnost EXPO_TOKEN (ista kot za apk.yml). Navodila: docs/objava/mobilna-aplikacija.md
 name: Posodobitev telefonov
 on:
   workflow_run:
@@ -112,7 +112,7 @@ jobs:
           SPOROCILO: ${{ github.event.workflow_run.head_commit.message }}
         run: |
           set -euo pipefail
-          test -n "$EXPO_TOKEN" || { echo "::error::Ni skrivnosti EXPO_TOKEN (docs/mobilna-aplikacija.md)"; exit 1; }
+          test -n "$EXPO_TOKEN" || { echo "::error::Ni skrivnosti EXPO_TOKEN (docs/objava/mobilna-aplikacija.md)"; exit 1; }
           msg=$(printf '%s\n' "$SPOROCILO" | head -1 | cut -c1-200)
           npx --yes eas-cli@latest update --channel direct --platform android --environment preview --non-interactive --message "$msg (${SHA:0:12})"
           echo "$SHA" > ~/.ota-objava

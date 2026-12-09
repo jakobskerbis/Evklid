@@ -1,4 +1,4 @@
-// 3D celice: every builder in public/3d/modeli/celice follows the contract in docs/3d.md
+// 3D celice: every builder in public/3d/modeli/celice follows the contract in docs/vsebina/3d.md
 // (info, zgradi, parts with ime + opis, unit sphere, triangle and draw-call budgets).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -159,7 +159,7 @@ for (const f of datoteke) {
   });
 }
 
-// »Podrobnosti za faks« (V.ravenFaks, docs/3d.md): izklopljeno stikalo pusti celico enako, vklop doda faks dele z
+// »Podrobnosti za faks« (V.ravenFaks, docs/vsebina/3d.md): izklopljeno stikalo pusti celico enako, vklop doda faks dele z
 // besedili v proračunu trikotnikov in klicev (vsi prikazi), izklop vrne prvotne dele in besedila.
 const FAKS = {
   "zivalska.js": ["membranske-beljakovine", "glikokaliks", "jedrna-lamina", "mtdna", "endosomi", "klatrinski-mesicki", "mikrotubuli", "aktinski-filamenti", "intermediarni-filamenti"],

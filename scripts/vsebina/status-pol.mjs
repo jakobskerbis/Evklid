@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Status nalog na naših polah mature, NPZ in poklicne mature (PV-11, docs/preverjanje.md). Brez modela AI.
+// Status nalog na naših polah mature, NPZ in poklicne mature (PV-11, docs/instruktor/preverjanje.md). Brez modela AI.
 // Za vsak del naloge iz content/exam-papers/*.json preveri rešitve (odgovor, točkovnik, poti rešitve, pravilno izbiro):
 //   račun   formula z relacijo: server/lesson-math.js in lesson-identity.js (kot popis PV-04)
 //   korak   zaporedni (ne)enačbi z isto edino neznanko v poti rešitve: ukaz SymPy »korak« (PV-06), izbor parov

@@ -1,4 +1,4 @@
-// Obnova iz varnostne kopije ne vrne izbrisanih računov in profilov (docs/izbris-izvoz.md, točka 8): izbris zapiše
+// Obnova iz varnostne kopije ne vrne izbrisanih računov in profilov (docs/varnost/izbris-izvoz.md, točka 8): izbris zapiše
 // seznam izbrisov zunaj baze, ob zagonu (createApp) se izbrisi ponovijo za vrstice, ki jih je obnova vrnila. Nov račun s
 // ponovno uporabljenim id-jem (in istim e-naslovom) ostane. Seznam gre šifriran tudi v R2 in se od tam vrne.
 import test from "node:test";

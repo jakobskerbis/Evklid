@@ -1,4 +1,4 @@
-// »Organi v 3D«. Pogodba: docs/3d.md (»Organi iz GLB«). Organi so pravi anatomski modeli v GLB
+// »Organi v 3D«. Pogodba: docs/vsebina/3d.md (»Organi iz GLB«). Organi so pravi anatomski modeli v GLB
 // (public/3d/modeli/organi-3d, gradi jih public/3d/organ.js; viri v public/3d/viri.json). Prerezi tkiv »pod povečavo«
 // (mrežnica, pljučni mešički, nefron, jetrni režnjič) so zgrajeni v kodi; organi nanje kažejo z `povecava` v delih.
 export default [

@@ -11,7 +11,7 @@
 # Deluje, ko je v GitHubu nastavljena skrivnost RENDER_DEPLOY_HOOK (Render > evklid > Settings > Deploy Hook).
 # Ročni zagon (Actions > Render > Run workflow) objavi takoj, ko so testi zeleni; »brez_testov« (privzeto izklopljeno)
 # objavi tudi brez njih (samo v sili). »vrni_na« (K-17) objavi starejši commit iz main (hitra vrnitev); nato samodejne
-# objave počakajo na nov commit v main. Navodila: docs/posodobitve.md
+# objave počakajo na nov commit v main. Navodila: docs/objava/posodobitve.md
 name: Render
 on:
   push:

@@ -49,7 +49,7 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 1. Odpri povezavo v e-pošti → korak »Preveri živo spletišče«: na koncu je slovenski povzetek, kaj ne deluje.
 2. Strežnik ne odgovori: Render → evklid → Events in Logs (ali teče objava, ali je proces padel).
 3. Strošek AI: e-pošta strežnika z zneskom; v aplikaciji kot skrbnik merilnik »Poraba AI« v zgornji vrstici.
-4. Preizkus kopije: e-pošta strežnika z razlogom; postopek v `docs/obnova.md`.
+4. Preizkus kopije: e-pošta strežnika z razlogom; postopek v `docs/varnost/obnova.md`.
 5. E-pošta (Resend): Render → Environment `RESEND_API_KEY`, nadzorna plošča Resend.
 
 ## Strošek AI
@@ -177,12 +177,12 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
      naprej.
   2. Podaljšanje velja šele, ko `pilot.do` na zgornjem naslovu pokaže novi datum, in to mora biti pred polnočjo na
      koncu zadnjega dne. Vrednost iz `render.yaml` na strežnik prenese sinhronizacija Blueprinta v Renderju
-     (`docs/objava.md`), ne objava kode; lahko takoj znova zažene strežnik (~1 minuta izpada). `pilot.do` zato preveri
+     (`docs/objava/objava.md`), ne objava kode; lahko takoj znova zažene strežnik (~1 minuta izpada). `pilot.do` zato preveri
      nekaj minut po združitvi, ne šele po nočni objavi.
   3. Če `pilot.do` še kaže stari datum: Render → Blueprints → evklid → **Manual Sync**, ali isti datum vpiši ročno v
      Render → evklid → Environment → `EVKLID_PILOT_DO` (Save and deploy). Datum v `render.yaml` naj bo enak, sicer ga
      naslednja sinhronizacija lahko prepiše nazaj.
-  4. Ne odlašaj na zadnji dan. Med pilotom se koda objavlja samo ponoči med 3. in 5. uro (`docs/posodobitve.md`),
+  4. Ne odlašaj na zadnji dan. Med pilotom se koda objavlja samo ponoči med 3. in 5. uro (`docs/objava/posodobitve.md`),
      kode vabil pa se izbrišejo že ob polnoči: kar zadnji dan čaka na nočno objavo, pride po izbrisu. Zadnji dan in
      dan prej zato ne čakaj na noč, ampak takoj naredi 2. in 3. korak. `PILOT_DO_DEFAULT` pride na strežnik s kodo
      (ponoči; z `[nujno]` na začetku naslova PR ali z ročnim zagonom delovnega toka Render takoj po zelenih testih),
@@ -231,4 +231,4 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
   opozorilo). Takrat Stražo v Actions znova vklopi (in alarmi gredo tebi).
 - Dodatna varovalka zunaj aplikacije (šteje tudi meritve po objavi): mesečna meja porabe v Anthropic Console
   (Settings → Limits). To nastaviš sam.
-- Kopija baze zunaj Renderja (R2) ni nastavljena (`docs/obnova.md`). Ko bo, jo preverja nočni preizkus kopije.
+- Kopija baze zunaj Renderja (R2) ni nastavljena (`docs/varnost/obnova.md`). Ko bo, jo preverja nočni preizkus kopije.

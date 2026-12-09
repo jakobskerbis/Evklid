@@ -1,5 +1,5 @@
 // Virtualni laboratorij, optika (public/sim/lab-model-optika.js): optični disk (lab-lom) in optična klop z lečo (lab-leca).
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

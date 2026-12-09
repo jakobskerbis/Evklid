@@ -60,7 +60,7 @@ feature in the running app (test mode, throwaway `EVKLID_DB`). Checklist: does e
 input do what it says; state refreshes after the action; back/close/Esc work; empty, error, offline
 and slow states; another profile's data never visible; invalid API input returns 4xx not 5xx; no
 regression in the flows next to it; a test exists for each server change.
-A change that shows a maths claim uses the shared statuses and claim record (`docs/preverjanje.md`) and
+A change that shows a maths claim uses the shared statuses and claim record (`docs/instruktor/preverjanje.md`) and
 never adds its own meaning of »verified« (j, 2026-11-25).
 
 **Pass 3 – look, phone, language and content (reviewer agent 2):** screenshots of every changed screen
@@ -102,7 +102,7 @@ reviews keep catching money and cost bugs there). When unsure, treat it as big.
 2. reviewer 1 (Opus): samples generated tasks at every level and recomputes answers with `node -e`;
    checks hints, `mistakes.why`, units, rounding, level;
 3. reviewer 2 (Opus): plays the game / sim / exam in the app on phone width and checks the pedagogy
-   against `docs/kakovost.md` §2–§3 and `docs/igre-smernice.md`.
+   against `docs/kakovost.md` §2–§3 and `docs/vsebina/igre-smernice.md`.
 
 ## 4. Whole-app review
 
@@ -127,10 +127,10 @@ public step (teacher pilot, open beta).
 - **Iskalnik hroščev** (`scripts/preverjanje/najdi-hrosce.mjs`, posel `hrosci` v `.github/workflows/testi.yml`, j 2026-11-15): ob
   vsakem PR in združitvi v main poišče podvojene ključe v predmetih v `server/`, `public/`, `scripts/`, `sim/`
   in v prevodih (`public/i18n/sl.js`, `public/i18n/ui/*.json`). Ročno: `node scripts/preverjanje/najdi-hrosce.mjs`.
-- **Straža** (`.github/workflows/straza.yml`, `scripts/straza.mjs`): po urniku (GitHub ga zažene na ~5–10 ur; izpad javi UptimeRobot, docs/spremljanje.md) in po delovnem toku »Render«
+- **Straža** (`.github/workflows/straza.yml`, `scripts/straza.mjs`): po urniku (GitHub ga zažene na ~5–10 ur; izpad javi UptimeRobot, docs/objava/spremljanje.md) in po delovnem toku »Render«
   preveri živo spletišče (domena iz `brand.json`): `/healthz`, `/healthz/stanje`, domačo stran, `app.js`, JSON
   3D atlasa in `/api/config`. Samo GET, brez prijave, računov, AI in pisanja. 20 s na preizkus, ob napaki en
   ponovni poskus čez 30 s. Če preizkus ne uspe, delovni tok pade, GitHub pošlje e-pošto, v dnevniku pa je slovenski
   povzetek. Ročno: Actions > Straža > Run workflow, ali `node scripts/straza.mjs`. Javnih vsebinskih API-jev
   (lekcije, formule) brez prijave ni, zato so preverjene le statične datoteke in `/api/config`. Kaj v
-  `/healthz/stanje` podre Stražo (strošek AI, preizkus kopije, e-pošta, pomnilnik): `docs/spremljanje.md`.
+  `/healthz/stanje` podre Stražo (strošek AI, preizkus kopije, e-pošta, pomnilnik): `docs/objava/spremljanje.md`.

@@ -1,4 +1,4 @@
-// Kadriranje 3D modelov (public/3d/kader.js, docs/3d.md »Okno dela in kader«): obseg šteje le, kar kamera res vidi,
+// Kadriranje 3D modelov (public/3d/kader.js, docs/vsebina/3d.md »Okno dela in kader«): obseg šteje le, kar kamera res vidi,
 // vKadru prepozna model, ki sega čez rob. Okno dela ni nikoli čez model: pregledovalnik nima več točk ali oznak na odru.
 import { test } from "node:test";
 import assert from "node:assert/strict";

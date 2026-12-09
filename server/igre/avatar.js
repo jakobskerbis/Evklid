@@ -116,7 +116,7 @@ export class Avatars {
       .run(id, JSON.stringify(clean));
     return clean;
   }
-  // Anonimni seštevki za tedensko posodobitev kozmetike (docs/kozmetika-posodobitve.md): koliko učencev
+  // Anonimni seštevki za tedensko posodobitev kozmetike (docs/vsebina/kozmetika-posodobitve.md): koliko učencev
   // nosi oziroma je kupilo kateri predmet. Samo števila, brez imen; pod TRENDS_MIN učencev nič.
   trends() {
     const rows = this.db.prepare("SELECT equipped FROM avatar_state").all();
@@ -153,7 +153,7 @@ export function mountAvatar(app, avatars, { loadStudent, trendsFile = null }) {
   // Samo skrbnik, računalnik s strežnikom ali tedenska posodobitev s ključem EVKLID_EXPORT_TOKEN.
   const denied = (res) => res.status(403).json({ error: "Samo za skrbnika." });
   app.get("/api/avatar/trends", (req, res) => (exportAllowed(req) ? res.json(avatars.trends()) : denied(res)));
-  // Izvoz za tedensko posodobitev kozmetike (docs/kozmetika-posodobitve.md): anonimni seštevki in želje
+  // Izvoz za tedensko posodobitev kozmetike (docs/vsebina/kozmetika-posodobitve.md): anonimni seštevki in želje
   // otrok brez imen in id-jev (samo besedilo, jezik, dan). Pot je mimo gesla in prijave (gate.js,
   // accounts), zato jo varuje ključ ali skrbnik.
   app.get("/api/kozmetika/export", (req, res) => {

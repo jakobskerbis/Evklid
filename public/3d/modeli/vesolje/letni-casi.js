@@ -1,4 +1,4 @@
-// Letni časi: Zemlja kroži okoli Sonca z nagnjeno osjo, ki vedno kaže proti Severnici (pogodba v docs/3d.md).
+// Letni časi: Zemlja kroži okoli Sonca z nagnjeno osjo, ki vedno kaže proti Severnici (pogodba v docs/vsebina/3d.md).
 //
 // Data (verified 2026-11 with node against these sources):
 // - Sun's apparent ecliptic longitude λ, distance r and declination δ: low-precision formulae of the Astronomical

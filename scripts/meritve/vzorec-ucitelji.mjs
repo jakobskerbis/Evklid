@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reprezentativni vzorec vsebine za neodvisen strokovni pregled učiteljev (N-06, načrt »Kakovost pred obsegom«;
-// j 25. 11. 2026: »Vzorec zdaj, plačilo po 1. plačilu«). Navodila in obrazec: docs/strokovni-pregled.md.
+// j 25. 11. 2026: »Vzorec zdaj, plačilo po 1. plačilu«). Navodila in obrazec: docs/vsebina/strokovni-pregled.md.
 //
 // Slepi izbor: vzorec ni izbran na roko. Iz semena (privzeto zgoščena vrednost commita main, na katerem je bil vzorec
 // prvič izbran) ga določi ponovljivo naključje (mulberry32), po plasteh (predmet, raven, letnik), zato ga nihče ne more
@@ -109,7 +109,7 @@ const ena = (s) => String(s || "").replace(/\s*\n\s*/g, " ").replace(/\|/g, "&#1
 export function vzorecMd(v) {
   const L = [];
   L.push(`# Vzorec za strokovni pregled (N-06)`, "");
-  L.push(`Seme: \`${v.seme}\` · izbral \`node scripts/meritve/vzorec-ucitelji.mjs --md\` · navodila in obrazec: \`docs/strokovni-pregled.md\`.`, "");
+  L.push(`Seme: \`${v.seme}\` · izbral \`node scripts/meritve/vzorec-ucitelji.mjs --md\` · navodila in obrazec: \`docs/vsebina/strokovni-pregled.md\`.`, "");
   L.push(`## A. Lekcije (${v.lekcije.length})`, "", "| # | Lekcija | Plast | Povezava |", "|---|---|---|---|");
   v.lekcije.forEach((l, i) => L.push(`| A${i + 1} | ${ena(l.ime)} | ${l.plast} | ${l.povezava} |`));
   L.push("", `## B. Naloge Vadnice (${v.naloge.length}, raven 2)`, "", "Vsaka naloga je izdelana s programom (generator, seme); učitelj preveri besedilo, odgovor in rešitev.", "");

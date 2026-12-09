@@ -1,4 +1,4 @@
-// Tematski zemljevid priprave (docs/priprava.md, PR 4): izseki → Evklidove teme, obseg testa, pokritost in predznanje.
+// Tematski zemljevid priprave (docs/vsebina/priprava.md, PR 4): izseki → Evklidove teme, obseg testa, pokritost in predznanje.
 // Brez AI: tema izseka je iskanje po kazalu tem (server/instruktor/lekcija-za-vprasanje.js, IDF po naslovih, ciljih in lekcijah),
 // isto kot pri »Mojih zapiskih« in šibkih točkah. Izsek, ki se z nobeno temo ne ujema dovolj jasno, ostane »samo v
 // zapiskih« (ne ugibamo). Obseg testa je iz načrta testa (pot in sklopi); brez načrta obsega ni, so samo teme zapiskov.

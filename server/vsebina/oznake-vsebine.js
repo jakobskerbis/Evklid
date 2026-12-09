@@ -10,7 +10,7 @@
 //                 »pregledal: <ime>« in »pregledano: LLLL-MM-DD« (datum ni v prihodnosti)
 //   formalno      Formalno dokazano: N trditev iz lekcije je dokazal Lean (lean/Evklid/Lekcije/**, docs/lean.md) in
 //                 lekcija se po dokazu ni spremenila (sha256 v glavi dokaza). Vedno s številom trditev: dokaz posameznih
-//                 trditev ni dokaz cele lekcije (PV-01, docs/preverjanje.md).
+//                 trditev ni dokaz cele lekcije (PV-01, docs/instruktor/preverjanje.md).
 //
 // Oznake so oznake izvora in pregleda celote. Status posamezne trditve (sedem statusov, public/preverjanje/statusi.js)
 // je druga stvar: »strojno« lekcije pomeni le, da program ni našel napake v računih, ki jih zna preračunati.

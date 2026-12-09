@@ -1,4 +1,4 @@
-// K-06 / K-16: neodvisni nabor inštruktorja (scripts/meritve/nabor-instruktorja.mjs, docs/nabor-instruktorja.md). Brez ključa:
+// K-06 / K-16: neodvisni nabor inštruktorja (scripts/meritve/nabor-instruktorja.mjs, docs/instruktor/nabor-instruktorja.md). Brez ključa:
 // velikost in sestava po načrtu (≥ 30 % uradnih, 20 % skrito), noben referenčni odgovor iz inštruktorja, naloge iz
 // generatorjev se ponovijo z istim odgovorom, šifrirani datoteki imata pravo glavo. S ključem NABOR_KLJUC še: vsebina
 // šifer se ujema z objavljeno sestavo (sha256) in uradne postavke imajo uradni odgovor.
@@ -40,7 +40,7 @@ test("javni del: vse iz generatorjev, odgovor iz kode, teme obstajajo, id-ji enk
 });
 
 // Vse postavke (≈ 2 s): sprememba generatorja, ki pri istem semenu da drugo nalogo ali odgovor, pade tu. Popravek
-// zahteva ponovno gradnjo (ključ in zasebni prepisi, docs/nabor-instruktorja.md).
+// zahteva ponovno gradnjo (ključ in zasebni prepisi, docs/instruktor/nabor-instruktorja.md).
 test("naloge iz generatorjev se ponovijo z istim besedilom in odgovorom (vse)", () => {
   for (const p of gen) {
     const t = nalogaGeneratorja(p.vir);

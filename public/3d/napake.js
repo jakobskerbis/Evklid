@@ -1,4 +1,4 @@
-// Napake 3D sveta (docs/3d.md »Errors«): iz napake razbere, kaj učencu povedati. Prej je vsaka napaka rekla »Preveri
+// Napake 3D sveta (docs/vsebina/3d.md »Errors«): iz napake razbere, kaj učencu povedati. Prej je vsaka napaka rekla »Preveri
 // povezavo«, tudi star Safari (SyntaxError), premalo pomnilnika na iPadu in napaka v naši kodi, zato učenec ni vedel,
 // kaj storiti. Brez three.js (preizkus v Node: test/3d/3d-napake.test.js).
 import { kakovostNaprave } from "./modeli.js";

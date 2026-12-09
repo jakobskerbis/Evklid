@@ -1,5 +1,5 @@
 // Srčna mišična celica: razvejana, prečno progasta celica z osrednjim jedrom, povezana s sosednjimi celicami
-// prek stopničastih interkalarnih diskov. Okno v celici pokaže miofibrile, mitohondrije in jedri. Pogodba graditelja: docs/3d.md.
+// prek stopničastih interkalarnih diskov. Okno v celici pokaže miofibrile, mitohondrije in jedri. Pogodba graditelja: docs/vsebina/3d.md.
 // Skupni videz celic iz public/3d/celice-videz.js (paleta kot Bc, ker je B točka v postavitvi).
 import { videzCelic, BARVE as Bc } from "../../celice-videz.js";
 

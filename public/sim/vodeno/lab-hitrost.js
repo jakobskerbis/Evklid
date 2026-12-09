@@ -1,4 +1,4 @@
-// Vodeni poskus »Hitrost kemijske reakcije« za srednjo šolo (lab-reakcije.js → labHitrost brez ravni »os«; docs/laboratorij.md
+// Vodeni poskus »Hitrost kemijske reakcije« za srednjo šolo (lab-reakcije.js → labHitrost brez ravni »os«; docs/vsebina/laboratorij.md
 // »Vodeni poskus«, faza 2). Sledi nalogi »Poskusi«: marmor v 0,5, 1 in 2 mol/L HCl (začetna hitrost, red reakcije), nato
 // tiosulfat pri petih koncentracijah in dveh temperaturah, na koncu »Sklep«.
 // Meritev šteje le, če je bila res izvedena prav, kar pove dnevnik motorja:

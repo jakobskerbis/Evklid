@@ -1,5 +1,5 @@
 // Virtualni laboratorij, indikatorji (public/sim/lab-model-indikatorji.js): pH snovi iz gospodinjstva, dokazne reakcije, amilaza iz sline.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

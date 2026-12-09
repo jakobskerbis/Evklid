@@ -1,4 +1,4 @@
-// Ovoji izbranega dela (docs/3d.md »Part window and framing«): deli, ki izbrani del res obdajajo (celična stena,
+// Ovoji izbranega dela (docs/vsebina/3d.md »Part window and framing«): deli, ki izbrani del res obdajajo (celična stena,
 // membrana, ovojnica ...), pregledovalnik skrije, da se izbrani vidi (j, 4. 11.). Brez uvozov (THREE pride kot
 // argument), da ga preizkus naloži v Node.
 //

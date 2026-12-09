@@ -1,5 +1,5 @@
 // Ksilem in floem: vzdolžni prerez koščka žilnega snopa (traheje, traheide, sitaste cevi, celice spremljevalke).
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

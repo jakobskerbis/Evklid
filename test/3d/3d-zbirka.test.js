@@ -1,4 +1,4 @@
-// Zbirka /3d in pregledovalnik na strani (docs/3d.md »Zbirka in pregledovalnik«): iskanje brez strešic, sličice
+// Zbirka /3d in pregledovalnik na strani (docs/vsebina/3d.md »Zbirka in pregledovalnik«): iskanje brez strešic, sličice
 // modelov (obstoječ model, majhna datoteka, seznam iz strežnika), Evklidova tipkovnica na strani in novi ključi prevodov.
 import { test } from "node:test";
 import assert from "node:assert/strict";

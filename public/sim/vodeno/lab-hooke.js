@@ -1,4 +1,4 @@
-// Vodeni poskus »Hookov zakon« (lab-hooke, motor lab-sile.js → labHooke; docs/laboratorij.md »Vodeni poskus«).
+// Vodeni poskus »Hookov zakon« (lab-hooke, motor lab-sile.js → labHooke; docs/vsebina/laboratorij.md »Vodeni poskus«).
 // Postopek kot v šoli: oko v višini kazalca (paralaksa), začetni odčitek brez uteži, uteži 50–250 g na mehki vzmeti, vsakič
 // umirjena vzmet, graf F(x), k iz naklona (lab.js → racun) in na koncu obremenitev prek meje prožnosti.
 import { stevilo, celica, kjer } from "../lab-vodeno-pomoc.js";

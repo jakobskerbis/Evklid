@@ -1,4 +1,4 @@
-// Izrazi za prevod trditev v Lean (PV-13, docs/preverjanje.md). Brez odvisnosti: razčlenjevalnik zapisa RACUN
+// Izrazi za prevod trditev v Lean (PV-13, docs/instruktor/preverjanje.md). Brez odvisnosti: razčlenjevalnik zapisa RACUN
 // (isti jezik kot server/cas/worker.py, a le njegov del), racionalna števila, polinomi in izračun vrednosti z
 // visoko natančnostjo za primerjavo prevoda z izvirnikom.
 //

@@ -1,4 +1,4 @@
-// Točna algebra za primerjavo prevoda z izvirnikom (PV-13, docs/preverjanje.md »Prevod v Lean«). Brez vzorčenja in
+// Točna algebra za primerjavo prevoda z izvirnikom (PV-13, docs/instruktor/preverjanje.md »Prevod v Lean«). Brez vzorčenja in
 // brez tolerance: racionalne funkcije več spremenljivk s koeficienti v Q(√2, √3, …) (vsota q·√m, m brez kvadratov).
 // Kjer točen zapis ni mogoč (koren ali absolutna vrednost izraza s spremenljivko, koren iracionalnega števila,
 // prevelik izraz), vrne null; klicatelj tedaj zahteva enak zapis (zavrnitev je varna smer).

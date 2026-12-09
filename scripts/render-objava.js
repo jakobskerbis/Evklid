@@ -15,7 +15,7 @@
 // ROCNO=1 (takoj, ko so testi zeleni), BREZ_TESTOV=1 (samo z ROCNO: objavi tudi brez zelenih testov),
 // VRNI_NA=<sha> (K-17, j 26. 11. 2026 »možnost hitre vrnitve na prejšnjo različico«): objavi starejši commit iz main.
 // Po vrnitvi se samodejne objave ustavijo, dokler se main ne spremeni (nov popravek) ali dokler kdo ročno ne zažene
-// objave brez VRNI_NA. Navodila: docs/posodobitve.md »Vrnitev na prejšnjo različico«.
+// objave brez VRNI_NA. Navodila: docs/objava/posodobitve.md »Vrnitev na prejšnjo različico«.
 export const MIRNO_MIN = 10; // toliko minut nihče ni nič poslal
 export const MED_OBJAVAMA_MIN = 60;
 export const NAJDLJE_MIN = 180;

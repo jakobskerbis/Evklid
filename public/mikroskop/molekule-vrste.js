@@ -174,7 +174,7 @@ export const ZNACILNO = {
   "debelo-crevo": [S.SLUZ, S.CITO], mehur: [S.CITO], arterija: [S.ELASTIN], vena: [S.KOLAGEN, S.CITO], zob: [S.SKLENINA],
 };
 // Točka (µm) blizu začetne sredine, kjer je značilna snov vsaj ~1 µm od roba (pri virusih ~20 nm), da je na ravni molekul
-// vidna le ona. Izračunano z mrežo sond (docs/mikroskop.md »Molekule«); ob spremembi oblike preparata jo preračunaj.
+// vidna le ona. Izračunano z mrežo sond (docs/vsebina/mikroskop.md »Molekule«); ob spremembi oblike preparata jo preračunaj.
 // Tanko črevo: enterocit ob strani resice (prej stik resic s kripto, kjer se plasti stikata v ravnih šivih; j 16. 11. 2026).
 export const ZNACILNA_TOCKA = {
   kri: [899.9, -0.1], "skeletna-misica": [-0.1, -0.1], "srcna-misica": [-0.1, -0.1], "gladka-misica": [-1.9, 59.6],

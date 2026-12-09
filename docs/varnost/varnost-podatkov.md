@@ -69,7 +69,7 @@ Vse vrednosti so v `server/varnost/zasebnost.js` (`RETENTION`); čiščenje teč
 | Potekle seje in odklepi profilov | izbrisani takoj po poteku |
 | Dnevnik e-pošte (preprečuje dvojna sporočila) | 1 leto; obvestilo o neaktivnem računu 760 dni (do izbrisa) |
 | Oznake dogodkov (`events.flag` razen `none`, tudi stiska) | 90 dni (`RETENTION.flagDays`); nato `none`, dogodek učenja ostane. Brez ključa se nič ne briše; neberljiva oznaka (manjka stari ključ) ostane in se v dnevniku samo prešteje. Stare nešifrirane oznake ostanejo v varnostnih kopijah do njihovega poteka (največ 30 dni); varnostni odgovori z `flag=distress`, shranjeni v `answer_cache` pred tem popravkom, se izbrišejo ob prvem dnevnem čiščenju (`purgeCachedDistress`); tisti s `flag=none`, ob katerih je stisko našel samo lokalni zaznavalnik ali pregled B, iz besedila niso prepoznavni in ostanejo do roka predpomnilnika (30 dni) |
-| Potrjen račun brez dejavnosti (samo z `EVKLID_NEAKTIVNI=1`) | obvestilo po 12 mesecih (mladoletnim s »ti«), izbris po 24 mesecih, nikoli brez poslanega obvestila in najprej 30 dni po njem; šolski računi izvzeti; docs/izbris-izvoz.md »Neaktivni računi« |
+| Potrjen račun brez dejavnosti (samo z `EVKLID_NEAKTIVNI=1`) | obvestilo po 12 mesecih (mladoletnim s »ti«), izbris po 24 mesecih, nikoli brez poslanega obvestila in najprej 30 dni po njem; šolski računi izvzeti; docs/varnost/izbris-izvoz.md »Neaktivni računi« |
 | Dnevnik obvestil na telefon | 90 dni |
 | Predpomnjen splošen odgovor inštruktorja (`answer_cache`, brez imena učenca) | 30 dni |
 | Ročna varnostna kopija baze (`obnovi-kopijo.js --zdaj`) | zadnje 3, največ 22 dni (`server/varnost/kopije.js`; + 7 dni posnetka diska = 30); dnevne 7 dni; baza pred obnovo 14 dni |

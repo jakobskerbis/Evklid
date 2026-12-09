@@ -1,4 +1,4 @@
-// Nočni samodejni preizkus obnove iz varnostne kopije (docs/objava.md → »Varnostna kopija«); ročno isto naredi
+// Nočni samodejni preizkus obnove iz varnostne kopije (docs/objava/objava.md → »Varnostna kopija«); ročno isto naredi
 // scripts/obnovi-kopijo.js --preveri. Nič ne spremeni: kopija in baza se odpreta samo za branje.
 // Enkrat na dan med 4.30 in 8.00 po ljubljanskem času (dnevna kopija nastane po polnoči UTC), v ločeni niti
 // (server/varnost/kopije-preizkus.js), da strežnik med preverjanjem odgovarja. Preveri najnovejšo dnevno kopijo (cela,
@@ -62,7 +62,7 @@ export async function checkBackups(dbFile, { now = new Date(), env = process.env
 
 function failureEmail(date, napake) {
   const subject = `${BRAND.name}: preizkus varnostne kopije ni uspel (${date})`;
-  const steps = "Preveri v Render → Shell: node scripts/obnovi-kopijo.js --preveri (in --oblak). Navodila: docs/objava.md → »Varnostna kopija«.";
+  const steps = "Preveri v Render → Shell: node scripts/obnovi-kopijo.js --preveri (in --oblak). Navodila: docs/objava/objava.md → »Varnostna kopija«.";
   const text = `Nočni preizkus obnove iz varnostne kopije ${date} ni uspel:\n\n${napake.map((n) => `- ${n}`).join("\n")}\n\n${steps}`;
   const html = layout("Preizkus varnostne kopije ni uspel", `<p>Nočni preizkus obnove ${esc(date)} ni uspel:</p><ul>${napake.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p>${esc(steps)}</p>`);
   return { subject, text, html };

@@ -2,7 +2,7 @@
 // - strežnik teče kot podproces; če se ustavi, ga zaženemo znova,
 // - vsakih 15 minut (EVKLID_POSODOBITEV_MINUTE) preverimo GitHub in po potrebi posodobimo,
 //   strežnik pa znova zaženemo v mirnem trenutku (nihče ne čaka na odgovor).
-// Navodila: docs/posodobitve.md
+// Navodila: docs/objava/posodobitve.md
 import "../server/env.js";
 import fs from "node:fs";
 import path from "node:path";

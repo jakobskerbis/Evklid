@@ -1,4 +1,4 @@
-// Atlas človeškega telesa (docs/3d.md): plasti telesa iz Z-Anatomy (public/3d/modeli/telo/*.glb), imena iz
+// Atlas človeškega telesa (docs/vsebina/3d.md): plasti telesa iz Z-Anatomy (public/3d/modeli/telo/*.glb), imena iz
 // atlas-strukture.json in atlas-imena.json. Postavitev zaslona kot pri Astri (iskanje, Brskaj, učenje, povečava,
 // smeri pogleda v meniju »⋯«, Nastavitve pogleda), videz Evklidov. Vsaka plast je razdeljena po razredih tkiva v nekaj
 // BatchedMesh (en klic risanja na razred), zato je okostje z organi okoli 15 klicev risanja namesto 400.

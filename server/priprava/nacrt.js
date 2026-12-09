@@ -1,4 +1,4 @@
-// Načrtovalnik priprave (docs/priprava.md, PR 5): dnevni načrt do testa iz obsega testa (teme.js), izkazanega znanja
+// Načrtovalnik priprave (docs/vsebina/priprava.md, PR 5): dnevni načrt do testa iz obsega testa (teme.js), izkazanega znanja
 // (stanje tem iz rešenih nalog, ocena progress.js topicScore kot pri pripravljenosti na izpit, strogo izkazano) in zapiskov. Načrtovalnik
 // je koda, ne model: brez AI, brez napovedi ocen in obljub. Načrt se vsak dan izračuna znova iz trenutnega znanja in
 // zgodovine vaje (kdaj je bila tema nazadnje vadena, kdaj je na vrsti ponovitev), zato se sam prilagodi in razmiki res

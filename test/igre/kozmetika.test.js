@@ -11,7 +11,7 @@ import { summaryMarkdown, normalizeFeedback, purgeOldWishes } from "../../server
 import { Avatars, exportTokenOk } from "../../server/igre/avatar.js";
 import { ADDED, ITEM, isNew, isNewDate } from "../../public/skupnost/avatar.js";
 
-// Tedenske posodobitve kozmetike (j, 30. 10. 2026; docs/kozmetika-posodobitve.md).
+// Tedenske posodobitve kozmetike (j, 30. 10. 2026; docs/vsebina/kozmetika-posodobitve.md).
 test("oznaka Novo velja 7 dni od dneva, ko je predmet prišel", () => {
   const day = Date.parse("2026-10-30T00:00:00Z");
   assert.ok(isNewDate("2026-10-30", day + 3600e3));

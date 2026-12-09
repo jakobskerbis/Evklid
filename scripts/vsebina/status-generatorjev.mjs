@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Status vsakega generatorja nalog (PV-10, docs/preverjanje.md). Za vsak generator vzame vzorec nalog (ravni 1–3,
+// Status vsakega generatorja nalog (PV-10, docs/instruktor/preverjanje.md). Za vsak generator vzame vzorec nalog (ravni 1–3,
 // semena 1…N) in v vsaki rešitvi preveri tri vrste trditev:
 //   račun     formula z relacijo v rešitvi: server/lesson-math.js in lesson-identity.js (kot popis PV-04)
 //   korak     zaporedni enačbi ali neenačbi z isto eno neznanko (2x + 3 = 7 → 2x = 4): ukaz SymPy »korak« (PV-06)

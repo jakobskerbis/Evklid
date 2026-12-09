@@ -1,4 +1,4 @@
-// Seznam preparatov mikroskopa (docs/mikroskop.md): id → datoteka in izvoz. Datoteka s senčilnikom se naloži šele ob
+// Seznam preparatov mikroskopa (docs/vsebina/mikroskop.md): id → datoteka in izvoz. Datoteka s senčilnikom se naloži šele ob
 // izbiri (dinamični import), zato so tu imena za izbirnik. test/3d/mikroskop.test.js preveri, da se seznam ujema z datotekami.
 export const SKUPINE = [
   ["celice", "Celice in mikrobi"],

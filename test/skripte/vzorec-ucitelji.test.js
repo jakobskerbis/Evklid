@@ -1,4 +1,4 @@
-// Vzorec za strokovni pregled učiteljev (N-06, scripts/meritve/vzorec-ucitelji.mjs, docs/strokovni-pregled.md).
+// Vzorec za strokovni pregled učiteljev (N-06, scripts/meritve/vzorec-ucitelji.mjs, docs/vsebina/strokovni-pregled.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -22,7 +22,7 @@ test("vzorec: ponovljiv iz semena, po plasteh, brez ponovitev, samo obstoječe l
 });
 
 test("vzorec: zapisani izbor v docs (velja ta zapis) kaže na obstoječe lekcije", () => {
-  const md = fs.readFileSync("docs/strokovni-pregled-vzorec.md", "utf8");
+  const md = fs.readFileSync("docs/vsebina/strokovni-pregled-vzorec.md", "utf8");
   const ids = [...md.matchAll(/https:\/\/evklid\.app\/ucbenik\/([A-Z]+-[A-Z]+-\d)\/([a-z0-9-]+)/g)].map((m) => `${m[1]}/${m[2]}`);
   assert.equal(ids.length, Object.values(PLASTI).reduce((x, y) => x + y, 0));
   for (const id of ids) assert.ok(fs.existsSync(`content/lessons/${id}.md`), id);
@@ -40,7 +40,7 @@ test("odg: odgovor kot ga vidi učenec", () => {
 });
 
 test("vzorec: deli pol, ki se sklicujejo na sliko, imajo sliko v zapisu in v docs/strokovni-pregled-slike", () => {
-  const md = fs.readFileSync("docs/strokovni-pregled-vzorec.md", "utf8");
+  const md = fs.readFileSync("docs/vsebina/strokovni-pregled-vzorec.md", "utf8");
   izberiVzorec(PRIVZETO_SEME).pole.forEach((p, i) => {
     if (/slik|shem/i.test(`${p.uvod || ""} ${p.besedilo}`)) assert.ok(p.slika, `C${i + 1} omenja sliko, a je nima`);
     if (p.slika) {

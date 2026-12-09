@@ -1,5 +1,5 @@
 // Virtualni laboratorij, elektromagnetizem (public/sim/lab-model-magnetizem.js): elektromagnet, tokovna tehtnica, indukcija.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

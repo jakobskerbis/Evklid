@@ -1,5 +1,5 @@
 // Krvna ploščica: mirujoča (ploščica) in aktivirana (kroglica z nitastimi izrastki), z odrezanim osmim delom.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js. Zgrajena je v µm.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js. Zgrajena je v µm.
 import { videzCelic, BARVE as BC } from "../../celice-videz.js";
 
 export const info = {

@@ -8,7 +8,7 @@
 #   ali ANDROID_KEYSTORE_BASE64 (.jks z expo.dev Credentials v base64) + ANDROID_KEYSTORE_PASSWORD,
 #               ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
 # Rezultat: izdaja »apk-<številka>« z datoteko evklid.apk; povezavo do nje skrbnik prilepi v
-# Račun > Aplikacija za Android (server/mobile/download.js dovoli github.com). Navodila: docs/mobilna-aplikacija.md
+# Račun > Aplikacija za Android (server/mobile/download.js dovoli github.com). Navodila: docs/objava/mobilna-aplikacija.md
 name: APK za Android
 on:
   workflow_dispatch:

@@ -1,4 +1,4 @@
-// Skupni videz 3D celic (docs/3d.md »Videz celic«): ciljni videz je znanstvena ilustracija v slogu upodobitve
+// Skupni videz 3D celic (docs/vsebina/3d.md »Videz celic«): ciljni videz je znanstvena ilustracija v slogu upodobitve
 // (Cinema 4D + Redshift, Astra): steklena prosojna membrana s svetlim robom, nasičene barve, vlažna kiparjena površina,
 // gosti drobni deli (ribosomi, beljakovine, vlakna) in temno vijoličen oder. Vse je proceduralno v kodi (brez tekstur
 // in prenosov), drobni deli so primerki (InstancedMesh) ali točke, zato telefon ostane tekoč.
@@ -478,7 +478,7 @@ vec3 zvRelief(vec3 n, float h, float fd){ // naklon normale iz odvodov višine p
     return el;
   }
 
-  // Stikalo »Podrobnosti za faks« (id `faks`, docs/3d.md »Podrobnosti za faks«). Izklopljeno pusti celico tako, kot je
+  // Stikalo »Podrobnosti za faks« (id `faks`, docs/vsebina/3d.md »Podrobnosti za faks«). Izklopljeno pusti celico tako, kot je
   // za OŠ in SŠ; faks lekcije ga vklopijo z zacetek: { faks: true }. Vklop pokaže mreže `mreze`, doda dele `dodaj`
   // ([{ ...del, za: id dela, za katerim stoji na seznamu }]), zamenja dele `zamenjaj` ({ id: [novi deli] }, npr. citoskelet →
   // mikrotubuli, aktinski in intermediarni filamenti) in besedila `opisi` ({ id: { ime?, opis } }). Seznam `deli` se

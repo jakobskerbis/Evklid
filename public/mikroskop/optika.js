@@ -1,4 +1,4 @@
-// Optika mikroskopa (docs/mikroskop.md »Optics«): čisti izračuni brez DOM, da jih preverijo testi (test/3d/mikroskop.test.js).
+// Optika mikroskopa (docs/vsebina/mikroskop.md »Optics«): čisti izračuni brez DOM, da jih preverijo testi (test/3d/mikroskop.test.js).
 // Svetlobni mikroskop: okular 10×, številka vidnega polja 18 mm, štirje objektivi (akromati), λ = 550 nm.
 // TEM: povečava se nanaša na fluorescenčni zaslon premera 160 mm.
 // SEM (vrstični elektronski mikroskop): povečava se nanaša na sliko širine 127 mm (dogovor proizvajalcev, Goldstein 2018).

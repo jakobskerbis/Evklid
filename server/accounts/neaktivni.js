@@ -1,5 +1,5 @@
 // Neaktivni računi (j 18. 11. 2026, po osnutku DPIA). Vklop samo z EVKLID_NEAKTIVNI=1 (privzeto izklopljeno, j vklopi
-// po posvetu s pravnikom; docs/izbris-izvoz.md »Neaktivni računi«).
+// po posvetu s pravnikom; docs/varnost/izbris-izvoz.md »Neaktivni računi«).
 // - Potrjen račun brez prijave in dejavnosti 12 mesecev: eno kratko e-sporočilo imetniku računa (prijava ali izbris).
 // - 24 mesecev brez dejavnosti: izbris računa po isti poti kot DELETE /api/account (eraseAccount, zapis pilota),
 //   a najprej 30 dni po poslanem obvestilu. Brez poslanega obvestila nikoli izbrisa (tudi ne pri mladoletnih).

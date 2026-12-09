@@ -1,5 +1,5 @@
 {
-  "_opis": "Viri 3D modelov za »Viri in licence« (public/3d/atlas.js) in test/3d/atlas3d.test.js. Vrstica: { id, ime, avtor, opis, licenca, licencaUrl?, url?, datoteke? }; datoteke so vzorci poti glede na public/3d/modeli (npr. \"telo/*.glb\", \"celice/*.js\"; * ne prečka mape). Vsaka datoteka .glb in .js pod public/3d/modeli mora ustrezati vzorcu vira z licenco brez NC. Področje lahko doda public/3d/modeli/<podrocje>/viri.json v isti obliki ({ viri: [...], izkljuceno?: [...] }); atlas ga združi s tem seznamom. Licenca izpeljanih modelov telesa je CC BY-SA 4.0 (docs/3d.md).",
+  "_opis": "Viri 3D modelov za »Viri in licence« (public/3d/atlas.js) in test/3d/atlas3d.test.js. Vrstica: { id, ime, avtor, opis, licenca, licencaUrl?, url?, datoteke? }; datoteke so vzorci poti glede na public/3d/modeli (npr. \"telo/*.glb\", \"celice/*.js\"; * ne prečka mape). Vsaka datoteka .glb in .js pod public/3d/modeli mora ustrezati vzorcu vira z licenco brez NC. Področje lahko doda public/3d/modeli/<podrocje>/viri.json v isti obliki ({ viri: [...], izkljuceno?: [...] }); atlas ga združi s tem seznamom. Licenca izpeljanih modelov telesa je CC BY-SA 4.0 (docs/vsebina/3d.md).",
   "viri": [
     {
       "id": "z-anatomy",

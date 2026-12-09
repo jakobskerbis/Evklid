@@ -1,5 +1,5 @@
 // Virtualni laboratorij, elektrika (public/sim/lab-model-elektrika.js): vezava in prevodnost snovi.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { AM_RANGES, VM_RANGES, meterSpec, fuseRate } from "../../public/sim/lab-model.js";

@@ -1,4 +1,4 @@
-// Geometrijska telesa: mere, mreža, ki se razpre, in prerez z ravnino (pogodba v docs/3d.md).
+// Geometrijska telesa: mere, mreža, ki se razpre, in prerez z ravnino (pogodba v docs/vsebina/3d.md).
 // Notranje enote so centimetri (skupina »telo«), skupina »group« je v enotah prizora (krogla s polmerom 1).
 export const info = {
   id: "telesa",

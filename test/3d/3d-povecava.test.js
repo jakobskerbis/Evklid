@@ -1,4 +1,4 @@
-// »Poglej pod povečavo« (docs/3d.md): deli organov z `povecava` kažejo na obstoječ model, gumb ima prevod v vseh jezikih,
+// »Poglej pod povečavo« (docs/vsebina/3d.md): deli organov z `povecava` kažejo na obstoječ model, gumb ima prevod v vseh jezikih,
 // pregledovalnik ga pokaže samo, ko stran da opts.povecava, stran pa odpre cilj z novim vnosom v zgodovini (Nazaj vrne na organ).
 import { test } from "node:test";
 import assert from "node:assert/strict";

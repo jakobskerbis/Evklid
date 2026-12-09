@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Meritev preverjanja na referenčnem naboru (PV-02, docs/preverjanje.md). Glavna metrika: napačno potrjene trditve
+// Meritev preverjanja na referenčnem naboru (PV-02, docs/instruktor/preverjanje.md). Glavna metrika: napačno potrjene trditve
 // (trditev ne drži, motor pa ji da status »dokazano« ali »izracunano«). Ta delež mora biti 0.
 //
 //   node scripts/meritve/meri-preverjanje.mjs              vsi motorji, preglednica na zaslon

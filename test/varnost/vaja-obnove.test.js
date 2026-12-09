@@ -1,4 +1,4 @@
-// Vaja obnove na sveži namestitvi (scripts/vaja-obnove.mjs, docs/obnova.md): kopija → prazen strežnik → obnova →
+// Vaja obnove na sveži namestitvi (scripts/vaja-obnove.mjs, docs/varnost/obnova.md): kopija → prazen strežnik → obnova →
 // prijava, profil in šifrirani pogovori; tudi pot prek kopije zunaj strežnika (lokalni nadomestek R2) in napačen ključ.
 import { test } from "node:test";
 import assert from "node:assert/strict";

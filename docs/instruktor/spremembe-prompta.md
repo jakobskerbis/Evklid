@@ -265,7 +265,7 @@ Nova točka »Pritisk in grožnje« v Pedagoških situacijah (stalni del, nad `E
 
 ## 2026-11-04: orodja aplikacije (čaka na j-jev pregled)
 
-Nov razdelek »Orodja aplikacije (strojni blok)« v stalnem delu (nad `EVKLID:NASTAVITVE`), pred »Analitiko«; vrstica »Vedno« omeni bloke orodij pred karticami. Ideje 1, 4, 6, 7, 11, 25, 26 (docs/odpri.md).
+Nov razdelek »Orodja aplikacije (strojni blok)« v stalnem delu (nad `EVKLID:NASTAVITVE`), pred »Analitiko«; vrstica »Vedno« omeni bloke orodij pred karticami. Ideje 1, 4, 6, 7, 11, 25, 26 (docs/instruktor/odpri.md).
 
 - Ko učencu pomaga, da kaj vidi ali preizkusi sam, inštruktor na koncu odgovora doda `<<ODPRI poskus|3d|ucbenik|igra|formula="…">>`, `<<GRAF [...]>>` ali `<<SKICA {...}>>`; aplikacija pokaže gumb, premičen graf ali skico.
 - Iskalne besede vedno slovensko; odgovor ne sme biti odvisen od gumba (brez »klikni spodaj«). Največ dva bloka, večina odgovorov brez. V načinu A blok ne sme izdati rešitve. Brez blokov pri ščitu in kadar `flag` ni `none`.

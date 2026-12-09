@@ -1,6 +1,6 @@
 // Orodja dodelave organov (scripts/atlas): predznačena razdalja do stene za pokrov reza (rez-stena.mjs) in čiščenje
 // osirotelih dostopnikov GLB (zile-mreza.mjs brezSirot). Dodelave iz PR #783 (ledvična vena, pljuča, živec s krpo UV)
-// so bile za njegove GLB in jih z novimi organi ni več (docs/3d.md »Viewer additions from PR #783«).
+// so bile za njegove GLB in jih z novimi organi ni več (docs/vsebina/3d.md »Viewer additions from PR #783«).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { razdaljaStene, delezStene } from "../../scripts/atlas/rez-stena.mjs";

@@ -1,4 +1,4 @@
-// Vodeni poskus »Drugi Newtonov zakon« (lab-newton2, motor lab-gibanje.js → labNewton2; docs/laboratorij.md »Vodeni poskus«).
+// Vodeni poskus »Drugi Newtonov zakon« (lab-newton2, motor lab-gibanje.js → labNewton2; docs/vsebina/laboratorij.md »Vodeni poskus«).
 // Postopek kot v šoli: proga z libelo, izravnava kotalnega upora s podložko (preizkus brez vrvice s potiskom), nato a(F) pri
 // stalni skupni masi (utežice z vozička na obešalo) in a(1/m) pri stalni sili (palice po 250 g).
 import { stevilo, celica } from "../lab-vodeno-pomoc.js";

@@ -1,4 +1,4 @@
-// Samodejni pregled prijav (docs/prijave-samodejno.md): izvoz in stanje samo s ključem EVKLID_EXPORT_TOKEN,
+// Samodejni pregled prijav (docs/posel/prijave-samodejno.md): izvoz in stanje samo s ključem EVKLID_EXPORT_TOKEN,
 // brez id-jev učenca in pogovora; stanje »in_review« s številko PR je vidno skrbniku.
 import test from "node:test";
 import assert from "node:assert/strict";

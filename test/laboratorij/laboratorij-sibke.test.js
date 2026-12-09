@@ -1,4 +1,4 @@
-// Laboratorij → šibke točke učenca (docs/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni račun javita
+// Laboratorij → šibke točke učenca (docs/vsebina/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni račun javita
 // dogodek »evklid:lab-preverjeno« (public/sim/lab.js), public/ucenje/laboratorij.js pošlje POST /api/students/:id/tool-check.
 // Napovedi ne štejejo; nikoli vpisana vrednost, nikoli po »Pokaži rešitev«, ponovni poskusi ne štejejo.
 import test, { before } from "node:test";

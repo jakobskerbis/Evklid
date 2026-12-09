@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Vaja obnove baze na sveži namestitvi (j 2026-11-15, priprava na zaprt pilot; zapis v docs/obnova.md).
+// Vaja obnove baze na sveži namestitvi (j 2026-11-15, priprava na zaprt pilot; zapis v docs/varnost/obnova.md).
 // Brez pravih ključev in brez Renderja: vse teče lokalno v začasni mapi, v preizkusnem načinu (EVKLID_MOCK=1).
 //
 //  1. Strežnik A (prazna mapa): pravi računi prek API (geslo, potrditev, profil, pogovor) + sintetični mesec
@@ -32,7 +32,7 @@ const JSON_IZID = args.includes("--json");
 const UCENCEV = Math.max(1, Number(args[args.indexOf("--ucencev") + 1]) || 20);
 const RACUNOV = 3; // pravih računov prek API (z geslom in potrditvijo)
 const YEAR = new Date().getFullYear();
-// Nova namestitev ne sme naložiti kopije svoje prazne baze v R2 čez pravo (docs/obnova.md, postopek B).
+// Nova namestitev ne sme naložiti kopije svoje prazne baze v R2 čez pravo (docs/varnost/obnova.md, postopek B).
 const BREZ_KOPIJ = { EVKLID_BACKUPS: "0" };
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-vaja-obnove-"));

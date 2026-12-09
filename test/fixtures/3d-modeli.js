@@ -1,4 +1,4 @@
-// Skupna preverba 3D modelov (pogodba v docs/3d.md): info, zgradi, deli, proračun trikotnikov in klicev risanja.
+// Skupna preverba 3D modelov (pogodba v docs/vsebina/3d.md): info, zgradi, deli, proračun trikotnikov in klicev risanja.
 // Vsako izbiro in skrajni vrednosti vsakega drsnika preizkusi posebej.
 import assert from "node:assert/strict";
 

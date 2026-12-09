@@ -95,7 +95,7 @@ export const ITEMS = [
 ];
 export const ITEM = Object.fromEntries(ITEMS.map((x) => [x.id, x]));
 
-// Tedenske posodobitve (j, 30. 10. 2026; docs/kozmetika-posodobitve.md): dan, ko je predmet prišel v
+// Tedenske posodobitve (j, 30. 10. 2026; docs/vsebina/kozmetika-posodobitve.md): dan, ko je predmet prišel v
 // aplikacijo. Teden dni ga trgovina in Zbirke kažejo z oznako »Novo«. Nov predmet = vrstica tukaj.
 export const ADDED = {
   ...Object.fromEntries(["hat_flame", "bg_nebula", "outfit_starcape", "pot_blackhole", "pot_comet", "pot_starcrown", "kind_phoenix", "kind_whale", "meme_pica", "meme_gelato", "meme_tung", "meme_tungfx", "meme_kavicina", "meme_bananini", "meme_saturnita", "meme_slonini", "meme_smrekini"].map((id) => [id, "2026-10-30"])),

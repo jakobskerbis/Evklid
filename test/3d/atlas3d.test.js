@@ -1,4 +1,4 @@
-// 3D atlas in modeli iz kode (docs/3d.md): podatki atlasa, viri in licence, velikost prenosov, pogodba za modele,
+// 3D atlas in modeli iz kode (docs/vsebina/3d.md): podatki atlasa, viri in licence, velikost prenosov, pogodba za modele,
 // CSP strani /3d, prepis uvozov three in ključi prevodov.
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -1,4 +1,4 @@
-// Napisana gradiva ob temi (docs/gradiva.md): domači poskus, projekt iz resničnega življenja in kratek
+// Napisana gradiva ob temi (docs/vsebina/gradiva.md): domači poskus, projekt iz resničnega življenja in kratek
 // video iz obstoječe simulacije. Vsako je ena datoteka content/gradiva/<vrsta>/<POT>/<tema>.md,
 // ki jo napiše in trikrat pregleda Opus ali Fable (kot lekcije). Brez datoteke gradiva ni.
 import fs from "node:fs";

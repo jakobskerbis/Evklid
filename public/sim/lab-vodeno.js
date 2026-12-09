@@ -1,4 +1,4 @@
-// Vodeni poskus (načrt laboratorija, faza 1; j 25. 11. 2026 »začni zdaj«; docs/laboratorij.md »Vodeni poskus«).
+// Vodeni poskus (načrt laboratorija, faza 1; j 25. 11. 2026 »začni zdaj«; docs/vsebina/laboratorij.md »Vodeni poskus«).
 // Nad kontrolami poskusa je kartica »Korak 2 od 8«: kaj naj učenec naredi, namig in obkrožena kontrola. Korak se odklene
 // sam, ko stanje poskusa pokaže, da je učenec to res naredil (nastavitve, tabela meritev in dnevnik iz DOM, kot posnetek
 // za inštruktorja v lab.js → stanjePoskusa), zato motorji poskusov (lab-*.js) za to nimajo nobene kode. Preklop

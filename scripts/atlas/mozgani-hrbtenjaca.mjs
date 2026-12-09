@@ -1,4 +1,4 @@
-// Začetek hrbtenjače pod podaljšano hrbtenjačo (docs/3d.md »Round r1, brain«): node scripts/atlas/mozgani-hrbtenjaca.mjs [--suho]
+// Začetek hrbtenjače pod podaljšano hrbtenjačo (docs/vsebina/3d.md »Round r1, brain«): node scripts/atlas/mozgani-hrbtenjaca.mjs [--suho]
 // Ocena 20. nov: v celoti se je pod senčnim režnjem videl le kratek bel štrcelj debla (deblo iz aseg sub-01 se konča ob
 // spodnjem robu vidnega polja MRI). Pravi preparat možganov ima podaljšano hrbtenjačo do velike odprtine in začetek
 // hrbtenjače (odrezan). Skripta deblu (vozlišče »Brainstem (MRI)«) doda zaprto cev: os nadaljuje smer spodnjega dela

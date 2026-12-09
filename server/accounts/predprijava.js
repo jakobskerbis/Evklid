@@ -1,5 +1,5 @@
 // Predprijava na naročnino (j 2026-11-27, kartica »Da, po 2. 12.«; merilo za s.p. »Uporaba + pripravljenost plačati«:
-// ~1.000 registriranih, ≥ 40 % vrnitev po 7 dneh in ~150 »bi plačal«; docs/marza-in-sp.md, poročilo »Evklid – finančna
+// ~1.000 registriranih, ≥ 40 % vrnitev po 7 dneh in ~150 »bi plačal«; docs/posel/marza-in-sp.md, poročilo »Evklid – finančna
 // vzdržnost«). Dokler prava plačila niso odprta, lahko polnoleten imetnik računa v zavihku Račun izbere »Obvesti me,
 // ko bo naročnina odprta«. Shrani se samo čas izbire na obstoječem računu (parents.predprijava_at): brez novih osebnih
 // podatkov, brez plačila in brez obveznosti. Skrbnik vidi samo skupno število (server/pilot/rast.js growthReport).

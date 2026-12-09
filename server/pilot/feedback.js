@@ -19,7 +19,7 @@ export const AREA_NAMES = {
   speed: "Hitrost in delovanje",
   league: "Točke in lige",
 };
-// cosmetics: želja za tedensko posodobitev trgovine z avatarji (public/games/index.js, docs/kozmetika-posodobitve.md).
+// cosmetics: želja za tedensko posodobitev trgovine z avatarji (public/games/index.js, docs/vsebina/kozmetika-posodobitve.md).
 const KINDS = ["form", "interview", "cosmetics"];
 const RECOMMEND = ["yes", "maybe", "no"];
 const DEVICES = ["phone", "tablet", "desktop"];
@@ -43,7 +43,7 @@ export function isLocalRequest(req) {
   return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
 }
 
-// Želje za trgovino so prosto besedilo otrok: hranimo jih največ WISH_DAYS dni (docs/kozmetika-posodobitve.md).
+// Želje za trgovino so prosto besedilo otrok: hranimo jih največ WISH_DAYS dni (docs/vsebina/kozmetika-posodobitve.md).
 export const WISH_DAYS = 90;
 export function purgeOldWishes(db) {
   ensureFeedbackTable(db);

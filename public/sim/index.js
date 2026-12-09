@@ -147,7 +147,7 @@ export const ENGINES = {
   // tekmovanja: fizika in kemija
   vzvod: ["fiz-tek.js", "vzvod"], stojece: ["fiz-tek.js", "stojece"], kirchhoff: ["fiz-tek.js", "kirchhoff"], dimenzije: ["fiz-tek.js", "dimenzije"],
   hess: ["kem-tek.js", "hess"], pufer: ["kem-tek.js", "pufer"], vsepr: ["kem-tek.js", "vsepr"],
-  // virtualni laboratorij (modeli v lab-model.js, testi v test/laboratorij/laboratorij.test.js, opis v docs/laboratorij.md)
+  // virtualni laboratorij (modeli v lab-model.js, testi v test/laboratorij/laboratorij.test.js, opis v docs/vsebina/laboratorij.md)
   "lab-ohm": ["lab-fiz.js", "labOhm"],
   "lab-co2": ["lab-kem.js", "labCo2"],
   "lab-titracija": ["lab-titracija.js", "labTitracija"],
@@ -180,7 +180,7 @@ export const ENGINES = {
   "lab-hitrost": ["lab-reakcije.js", "labHitrost"],
   "lab-energija": ["lab-reakcije.js", "labEnergija"],
   "lab-plamenska": ["lab-reakcije.js", "labPlamenska"],
-  // virtualni mikroskop (docs/mikroskop.md): svetlobni in elektronski, preparati iz public/mikroskop/preparati;
+  // virtualni mikroskop (docs/vsebina/mikroskop.md): svetlobni in elektronski, preparati iz public/mikroskop/preparati;
   // ni »lab-«, ker ima svoj oder in nadzor (ne risbe z merilniki laboratorija)
   mikroskop: ["../mikroskop/mikroskop.js", "simMikroskop"],
   // teme, dodane po primerjavi z učnimi načrti (2026-10-30)
@@ -188,7 +188,7 @@ export const ENGINES = {
   "vezava-vzmeti": ["vrzeli.js", "vezavaVzmeti"], izmenicni: ["vrzeli.js", "izmenicni"], "em-spekter": ["vrzeli.js", "emSpekter"], zvezde: ["vrzeli.js", "zvezde"], domine: ["vrzeli.js", "domine"],
   // zbirka več simulacij (za mešane maturitetne naloge)
   zbirka: ["index.js", "zbirka"],
-  // 3D modeli iz kode (docs/3d.md): id »3d-<id modela>«, npr. "3d-celica-zivalska"; pogon naloži prizor šele ob prikazu
+  // 3D modeli iz kode (docs/vsebina/3d.md): id »3d-<id modela>«, npr. "3d-celica-zivalska"; pogon naloži prizor šele ob prikazu
   "3d": ["../3d/sim.js", "sim3d"],
 };
 
@@ -272,7 +272,7 @@ export async function mountSim(id, el, opts = {}, naslov = "", { prvic = true } 
   else delete el.dataset.labId;
   try {
     fn(el, opts || {});
-    // Laboratorij: na telefonu ostane risba vidna med uporabo kontrol (lab.js → pripni, docs/laboratorij.md).
+    // Laboratorij: na telefonu ostane risba vidna med uporabo kontrol (lab.js → pripni, docs/vsebina/laboratorij.md).
     if (el.classList.contains("lab")) (await import("./lab.js")).pripni(el);
     // »Začni znova« (obnovljene meritve) in »Ponastavi«: shranjene meritve pozabi in poskus postavi znova.
     if (el.classList.contains("lab") && labId) {

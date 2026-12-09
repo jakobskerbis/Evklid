@@ -2,7 +2,7 @@
 // Model v sistemskem promptu dobi oznako IME_OZNAKA namesto imena (server/instruktor/prompt.js) in jo napiše v nagovor;
 // strežnik jo zamenja s pravim imenom šele v besedilu za učenca (tok, končno besedilo, gumbi z izbirami).
 // Zgodovina za API (messages.api_content) in skupni predpomnilnik odgovorov (answer_cache) hranita oznako.
-// Kar učenec sam napiše (npr. »Ime mi je Ana«), ostane, kot je: to je njegovo sporočilo (docs/varnost-podatkov.md).
+// Kar učenec sam napiše (npr. »Ime mi je Ana«), ostane, kot je: to je njegovo sporočilo (docs/varnost/varnost-podatkov.md).
 
 export const IME_OZNAKA = "{{IME}}";
 

@@ -294,7 +294,7 @@ test("meritev 4. 11. 2026 (sam model): samo zapisani odstotki, z opozorili; meri
   assert.ok(doc.includes(`na ${row("hitri").primeri} rešenih primerih iz lekcij je imel navadni Haiku ${row("hitri").napake_pct} % napak`));
   assert.ok(doc.includes(`Sonnet ${row("zmogljivejsi").napake_pct} % (SŠ 0 %)`));
   assert.ok(doc.includes(`na istih ${row("razmislek").primeri} nalogah SŠ in tekmovanj imel ${row("razmislek").napake_pct} % napak`));
-  assert.ok(readFileSync(new URL("../../docs/spremembe-prompta.md", import.meta.url), "utf8").includes("v primerjavi modelov (4. 11., ocenjevalec Opus)"));
+  assert.ok(readFileSync(new URL("../../docs/instruktor/spremembe-prompta.md", import.meta.url), "utf8").includes("v primerjavi modelov (4. 11., ocenjevalec Opus)"));
   assert.ok(m.vrsta === "model" && m.vrstice.every((r) => r.napake === undefined), "brez rekonstruiranih števil napak");
   const text = textOf(whyPage(m));
   for (const s of ["4. 11. 2026 smo modelu naročili, naj reši 50 rešenih primerov", "Merili smo sam model, brez sprotnega preverjanja s programom", "Meritev celega odgovora s preverjanjem še pripravljamo", "Meritev je bila pred spremembo navodil inštruktorja", "ne na vseh 50"]) assert.ok(text.includes(s), s);
