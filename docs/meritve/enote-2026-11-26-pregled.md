@@ -47,4 +47,4 @@ napaka. Številke obeh naborov se ujemajo s poročilom. Pet potrditev, kjer je b
 (F = F_{tr}, P_1 = P_2), je zdaj brez statusa. Ostane za pozneje: `\sin x` brez oklepaja in `\mathrm{\mu C}` se ne
 prevedeta (formula ostane brez statusa).
 
-Vsi popravki imajo teste v `test/enote-generatorjev.test.js`.
+Vsi popravki imajo teste v `test/practice/enote-generatorjev.test.js`.

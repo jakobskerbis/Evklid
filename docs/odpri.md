@@ -62,7 +62,7 @@ sredi pogovora pokaže Evklidova orodja.
   poskus (`uci-se.js` `lessonFromLab`).
 - Aplikacija iz trgovine, ko je `/3d` odprt kot samostojen zaslon (`mobile/src/components/Web3D.tsx`), vprašanje še
   vedno pošlje takoj in nima vrnitve; to se spremeni šele z novo različico aplikacije.
-- Preizkusi: `test/uci-se.test.js`, `scripts/preveri-aplikacijo.cjs` (laboratorij na računalniku in telefonu, 3D na
+- Preizkusi: `test/vmesnik/uci-se.test.js`, `scripts/preveri-aplikacijo.cjs` (laboratorij na računalniku in telefonu, 3D na
   telefonu).
 
 ## Faza B: posnetek stanja za inštruktorja (j, 24. 11. 2026)
@@ -76,4 +76,4 @@ sredi pogovora pokaže Evklidova orodja.
   (`server/skrite-opombe.js`). Pravila (ne trdi, da si meril; manjkajočih vrednosti ne ugibaj; predlagaj eno
   spremembo z napovedjo) so v bloku, prompt inštruktorja je nespremenjen. Ob opombi pole ga ni; ne gre v predpomnilnik
   odgovorov in ne sproži iskanja lekcije.
-- Preizkusi: `test/ucni-kontekst.test.js`, `scripts/preveri-aplikacijo.cjs` (sporočilo iz poskusa nese posnetek).
+- Preizkusi: `test/instruktor/ucni-kontekst.test.js`, `scripts/preveri-aplikacijo.cjs` (sporočilo iz poskusa nese posnetek).

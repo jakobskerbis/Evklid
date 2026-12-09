@@ -1,6 +1,6 @@
 // Podatki računa na telefonu: kaj se ob koncu seje (odjava, izbris računa, potekla seja) pobriše in kaj ostane.
 // Čiste funkcije brez React Native (shramba se poda kot parameter): uporabljajo jih src/lib/session.tsx,
-// src/lib/offline.ts in src/app/web.tsx, preizkus test/mobile-odjava-brisanje.test.js.
+// src/lib/offline.ts in src/app/web.tsx, preizkus test/mobile/mobile-odjava-brisanje.test.js.
 //
 // Shramba telefona (expo-sqlite/kv-store): ključi »<slug>.<ime>«. Ostanejo samo nastavitve naprave (NAPRAVA);
 // vse drugo z imenom aplikacije je od računa (izbrani profil, račun in profili za zagon brez povezave, paketi vaj
@@ -89,7 +89,7 @@ export function preseliStare(storage, slug, parentId, students) {
 }
 
 // --- Spletna stran v aplikaciji (WebView, src/app/web.tsx) ---
-// Enak seznam kot public/offline.js (PRIVATE_KEYS, PRIVATE_EXACT; test/mobile-odjava-brisanje.test.js preveri,
+// Enak seznam kot public/offline.js (PRIVATE_KEYS, PRIVATE_EXACT; test/mobile/mobile-odjava-brisanje.test.js preveri,
 // da se ujemata). Nastavitve videza (jezik, tema, enote …) ostanejo.
 export const spletVzorec = (slug) =>
   `^${slug}\\.(offline\\.|scan\\.|work\\.|graph\\.|sci\\.|goalSeen\\.|schedule|ours\\.|levelup\\.|lab\\.meritve\\.|lab\\.matura\\.|zadnji-zaslon$|zadnji-posnetek$)`;

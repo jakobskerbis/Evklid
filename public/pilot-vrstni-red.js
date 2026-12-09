@@ -2,7 +2,7 @@
 // (server/pilot-ucinek.js) je edina meritev učnega učinka, zato mora biti narejen, preden član začne vaditi. Dokler
 // prvi preizkus ni končan, je njegova kartica na vrhu zaslona »Pomagaj izboljšati Evklid« in na vrhu Učne poti (app.js
 // pilotCard, UX-118), uvodno obvestilo pa vodi naravnost k njej. Brez uvozov, da ga testi naložijo v Node
-// (test/pilot-vrstni-red.test.js).
+// (test/pilot/pilot-vrstni-red.test.js).
 
 /** Ali je preizkus znanja prvi korak: član, prvi preizkus ni končan in preizkus za njegovo snov obstaja. */
 export function quizFirst(s) {

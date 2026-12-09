@@ -1,7 +1,7 @@
 // Slika za predogled povezave (og:image, twitter:image) 1200 × 630 (j 2026-11-16).
 // Besedilo: ime, domena in »slovenski AI inštruktor« ter naslov vstopne strani (land.title v public/i18n/sl.js, #750).
 // Ime in domena iz brand.json, znak iz scripts/logotip.cjs, pisava Instrument Sans (odprta, @fontsource-variable).
-// Slika ni del prvega odprtja: nanjo kažejo samo <meta> v public/index.html, ne href/src (test/hitrost-proracun.test.js).
+// Slika ni del prvega odprtja: nanjo kažejo samo <meta> v public/index.html, ne href/src (test/jedro/hitrost-proracun.test.js).
 //   node scripts/og-slika.cjs   zapiše public/icons/deljenje.jpg (potrebuje playwright, kot scripts/logotip.cjs)
 const fs = require("node:fs");
 const path = require("node:path");

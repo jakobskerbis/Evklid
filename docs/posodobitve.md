@@ -142,6 +142,6 @@ Ključ gre samo v glavo zahteve za GitHub (pri git prek `GIT_CONFIG_*` v okolju)
 - `server/razlicica.js`: različica za `/healthz/stanje`, ime predpomnilnika v `/sw.js` in `staticVersion()`
   (commit + prstni odtis mape `public/`, izračun ob zagonu strežnika) = `APP` v `/sw.js`: kopija datoteke
   aplikacije, ki jo je shranila ista `APP`, se odpre brez omrežja; API in strani strežnika gredo vedno najprej
-  na omrežje (`test/sw-hitrost.test.js`).
+  na omrežje (`test/jedro/sw-hitrost.test.js`).
 - `server/vstopna-stran.js`: `index.html` z `<link rel="modulepreload">` za vse module prvega odprtja
-  (seznam iz `server/startup-files.js`), proračun velikosti v `test/hitrost-proracun.test.js`.
+  (seznam iz `server/startup-files.js`), proračun velikosti v `test/jedro/hitrost-proracun.test.js`.

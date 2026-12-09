@@ -27,7 +27,7 @@ export default {
   dec: 0,
   enote: [["C/mol", 1], ["kC/mol", 1000], ["C", null], ["mol/C", null]],
   // Skrben dijak (5–8 V, vsaj 20 mL vodika, povprečni tok, tlak in temperatura z merilnikov, parni tlak iz tabele) je
-  // 3–4,5 % nad pravo vrednostjo (test/laboratorij-matura.test.js: simulacija na 500 vzorcih).
+  // 3–4,5 % nad pravo vrednostjo (test/laboratorij/laboratorij-matura.test.js: simulacija na 500 vzorcih).
   tol: 0.045,
   resnica: (B) => (B ? F : NaN),
   // Prava vrednost je konstanta: rezultat se mora z izMeritev ujemati na tol (lab-matura.js → oceni).

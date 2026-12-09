@@ -30,7 +30,7 @@ export const MEJA_USD = 60;
 // Izjeme po mesecih, npr. { "2026-12": 100 }. Vpiše jih nit po j-jevem sporočilu.
 // 2026-12: j 3. 12. 2026 na kartici načrta »Dvig AI-inštruktorja na 8,8«: »Odobri, december do 160 $«.
 export const MEJE_MESECEV = { "2026-12": 160 };
-// Največ na zagon; isto število kot v koraku »Preveri vnose« v meri.yml (test/meritve-knjiga.test.js ju primerja).
+// Največ na zagon; isto število kot v koraku »Preveri vnose« v meri.yml (test/skripte/meritve-knjiga.test.js ju primerja).
 export const NAJVEC_NA_ZAGON_USD = 2;
 // Poraba pred uvedbo knjige, sešteta iz dnevnikov zagonov (AUDIT-157). Velja samo, ko knjiga za ta mesec še ne obstaja.
 export const ZACETNO = { "2026-12": { usd: 67.71, zagonov: 125 } };

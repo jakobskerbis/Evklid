@@ -4,7 +4,7 @@
 // (stroke-a, fill-a …), skrijemo pa jih z razredom na korenu simulacije in CSS (textbook.css, »Prikaz na grafu«),
 // zato skrivanje ostane, tudi ko simulacija graf nariše na novo.
 // Graf je slika SVG z osmi (kit.axes) ali mrežo; graf virtualnega laboratorija ima svojo legendo (lab.js).
-// Modul nima kode za brskalnik na najvišji ravni (preizkus test/prikaz.test.js); t() poda index.js.
+// Modul nima kode za brskalnik na najvišji ravni (preizkus test/simulacije/prikaz.test.js); t() poda index.js.
 
 // [ključ, izbirnik, barvna spremenljivka]. Izbirniki morajo ustrezati pravilom v textbook.css.
 export const LAYERS = [

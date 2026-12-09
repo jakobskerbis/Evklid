@@ -5,7 +5,7 @@
 // motiv pokaže enkrat na ploščico.
 //   node scripts/tapeta.js            sestavi tapete vseh slogov
 //   node scripts/tapeta.js <id> …      samo izbrane
-//   node scripts/tapeta.js --check     ali so datoteke enake sestavljenim (test/teme.test.js)
+//   node scripts/tapeta.js --check     ali so datoteke enake sestavljenim (test/napredek/teme.test.js)
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";

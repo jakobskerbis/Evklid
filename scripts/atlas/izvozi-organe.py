@@ -22,7 +22,7 @@
 #  5. izvoz glTF s TEXCOORD_0, TANGENT (MikkTSpace, enake kot pri peki) in slikami WebP (EXT_texture_webp):
 #     računalnik px[0] (2048), telefon ima svojo poenostavitev, svoj atlas in peko px[1] (1024);
 #  6. senca okolice (AO z žarki) ostane v COLOR_0 za velike gube; organi.mjs nato dedup + kvantizacija.
-# Meje: računalnik ≤ 6 MB, telefon ≤ 2 MB (test/3d-organi-glb.test.js). Peka možganov traja ≈ 3 min.
+# Meje: računalnik ≤ 6 MB, telefon ≤ 2 MB (test/3d/3d-organi-glb.test.js). Peka možganov traja ≈ 3 min.
 import bpy, bmesh, json, os, re, sys, math, random, types
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree

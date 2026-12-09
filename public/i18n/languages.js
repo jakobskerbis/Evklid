@@ -362,7 +362,7 @@ export function uiChain(code) {
 }
 
 // Prevodi vmesnika, ki jih naložimo za izbrani jezik: veriga do prvega živega jezika in brez slovenščine (izvirnik je
-// public/i18n/sl.js). Živi jeziki imajo vse ključe (test/i18n.test.js), zato nadomestni slovarji za njimi niso potrebni:
+// public/i18n/sl.js). Živi jeziki imajo vse ključe (test/vmesnik/i18n.test.js), zato nadomestni slovarji za njimi niso potrebni:
 // nemški profil je ob prvem odprtju prej naložil de.json, en.json in sl.js (~250 KB), zdaj de.json in sl.js.
 // Primeri: de → [de], sr → [sr, hr], fr → [fr, en], sl → [].
 export function uiDicts(code) {

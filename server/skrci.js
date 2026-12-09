@@ -5,7 +5,7 @@
 // strežnik vstavi različico); licenčni komentarji ostanejo (legalComments: "inline").
 // Slogi CSS (3. 12. 2026): samo komentarji in presledki (minifyWhitespace, brez minifySyntax, ki bi prepisal vrednosti).
 // Datoteke v public/ ostanejo nespremenjene; brskalnik skrčeno razčleni v ista pravila in iste deklaracije kot izvirnik
-// (test/skrci.test.js primerja CSSOM vseh datotek), prenos slogov je ~34 % manjši (brotli).
+// (test/jedro/skrci.test.js primerja CSSOM vseh datotek), prenos slogov je ~34 % manjši (brotli).
 // V lastnosti po meri (--x) se zaporedje presledkov in prelomov vrstic skrči v en presledek in narekovaji v url()
 // odpadejo: pomen je isti, a JS, ki tako vrednost bere, naj je ne primerja kot besedilo. Slog z napako v zapisu
 // (esbuild jo popravi po svoje in opozori) gre nespremenjen, da napako kot doslej obravnava brskalnik sam.

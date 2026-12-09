@@ -1,7 +1,7 @@
 // Pravi presek mreže z ravnino reza (organ.js, tkivo.rezPresek): namesto pokrova iz zadnjih ploskev (ta pokaže vse, kar
 // je za ravnino v praznem prostoru med deli, npr. med ledvičnimi piramidami) izračunamo obris preseka in ga zapolnimo s
 // trikotniki. Rez je zato poln in pri vrtenju enak, kot pri pravem prerezanem organu.
-// Brez three (preizkus test/3d-organ-presek.test.js); triangulacijo mnogokotnika z luknjami poda klicatelj
+// Brez three (preizkus test/3d/3d-organ-presek.test.js); triangulacijo mnogokotnika z luknjami poda klicatelj
 // (organ.js: THREE.ShapeUtils.triangulateShape).
 
 // Ploščina s predznakom (2D, točke [x, y]).

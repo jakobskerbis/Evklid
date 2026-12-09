@@ -1,4 +1,4 @@
-// Virtualni laboratorij: elektrokemija (model brez DOM; testi: test/laboratorij-elektrokemija.test.js).
+// Virtualni laboratorij: elektrokemija (model brez DOM; testi: test/laboratorij/laboratorij-elektrokemija.test.js).
 // lab-elektroliza: Hofmannov aparat (elektroliza vode in raztopin), Faradayev zakon, plini v merilnih ceveh.
 // lab-galvanski: galvanski člen iz dveh polčlenov, solni most, Nernstova enačba, notranji upor in obremenitev.
 // lab-kovine: kovine v kislinah in raztopinah soli, vrsta reaktivnosti kovin.

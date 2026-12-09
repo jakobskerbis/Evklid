@@ -279,11 +279,11 @@ export const PERMISSIONS_POLICY = [
 // Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
 // (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
 // ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
-// kopije ne pride do strežnika; test/obrazec-profila.test.js primerja oba).
+// kopije ne pride do strežnika; test/accounts/obrazec-profila.test.js primerja oba).
 export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 // Polja poizvedbe z žetonom ali kodo iz povezave (/?reset=, /?verify=, /?gost=, ?koda=, ?token=, /?geslo=,
 // /placaj.html?t=, &session_id=): stran s takim poljem dobi Cache-Control: no-store, da je brskalnikov predpomnilnik HTTP
-// ne hrani pod polnim naslovom z žetonom. Isti seznam ima public/sw.js (test/zeton-no-store.test.js primerja oba).
+// ne hrani pod polnim naslovom z žetonom. Isti seznam ima public/sw.js (test/varnost/zeton-no-store.test.js primerja oba).
 export const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
 // Javni podatki brez osebnih (učne poti, učbenik, formule): brskalnik jih sme hraniti in preveriti (ETag).
 const PUBLIC_API = /^\/api\/(paths|programs|formulas|references|textbook\/|topic|lesson|teacher\/topics|account\/prices)(\/|\?|$)/;
@@ -1365,7 +1365,7 @@ export function createApp(store, opts = {}) {
     const help = isFirst && !image ? helpTasks.get(conv.id) : null;
     if (help) helpTasks.delete(conv.id);
     // Prošnja za spremembo nastavitev mora poklicati orodje, zato ne iz predpomnilnika odgovorov.
-    // Skupni predpomnilnik samo za odgovor brez osebnih podatkov v promptu (test/zasebnost-predpomnilnik*.test.js):
+    // Skupni predpomnilnik samo za odgovor brez osebnih podatkov v promptu (test/varnost/zasebnost-predpomnilnik*.test.js):
     // inštruktor primere vzame iz zanimanj, pozna cilj, urnik s testi, šibke točke in rezultate. Kdor jih ima, odgovora
     // ne shrani za druge (tudi brez dvojnega preverjanja, ki ga plača aplikacija) in ne vzame shranjenega.
     const key = ANSWER_CACHE && isFirst && !image && !help && !paperNote && !kontekstNote && !hasPersonalPrompt(student, conv.path_topic, weak, results) && !looksLikeSettings(text) ? cacheKey(text, student.settings, mode, lite, conv.path_topic, weak, results.tier, pupilGender(student.settings, student.name)) : null;
@@ -2649,7 +2649,7 @@ export function createApp(store, opts = {}) {
   app.get("/api/students/:id/xp", (req, res) => {
     const s = loadStudent(req, res);
     // Samo XP tega profila. Lestvice z drugimi učenci so v ligah, razredih in skupinah (server/leagues.js),
-    // in tam samo z vzdevki; imen in id-jev drugih profilov ta pot nikoli ne vrne (test/zasebnost-imena.test.js).
+    // in tam samo z vzdevki; imen in id-jev drugih profilov ta pot nikoli ne vrne (test/varnost/zasebnost-imena.test.js).
     if (s) res.json(progress.xpSummary(s.id));
   });
 

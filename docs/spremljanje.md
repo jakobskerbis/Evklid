@@ -173,7 +173,7 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
   izpad v tem času. Tudi strežnik sam za konec pilota ne pošlje e-pošte.
 - **Podaljšanje:**
   1. PR, ki v `render.yaml` spremeni `EVKLID_PILOT_DO` (in `PILOT_DO_DEFAULT`, da privzeti datum ne zaostane;
-     `test/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom). Datum sme biti največ eno leto
+     `test/pilot/pilot-konec.test.js` pade, če je `render.yaml` pred privzetim datumom). Datum sme biti največ eno leto
      naprej.
   2. Podaljšanje velja šele, ko `pilot.do` na zgornjem naslovu pokaže novi datum, in to mora biti pred polnočjo na
      koncu zadnjega dne. Vrednost iz `render.yaml` na strežnik prenese sinhronizacija Blueprinta v Renderju

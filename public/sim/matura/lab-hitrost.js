@@ -30,7 +30,7 @@ export default {
   dec: 1,
   enote: [["kJ/mol", 1], ["J/mol", 1e-3], ["kJ", null], ["s⁻¹", null]],
   // Skrben dijak (50 mL raztopine, kopel 40 °C, dve meritvi pri vsaki temperaturi, povprečna časa in temperaturi iz tabele)
-  // je zaradi presoje križa in reakcijskega časa do ~2,5 % od prave vrednosti (test/laboratorij-matura.test.js, 500 vzorcev).
+  // je zaradi presoje križa in reakcijskega časa do ~2,5 % od prave vrednosti (test/laboratorij/laboratorij-matura.test.js, 500 vzorcev).
   tol: 0.03,
   resnica: (Bs) => (Bs?.tio ? TIO.Ea / 1000 : NaN),
   // Prava vrednost je konstanta: rezultat se mora z izMeritev ujemati na tol (lab-matura.js → oceni).

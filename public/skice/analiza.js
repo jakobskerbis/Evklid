@@ -1,4 +1,4 @@
-// Zaporedja, limita, odvod in diferencial: računi za skice (preverjeni v test/skice.test.js).
+// Zaporedja, limita, odvod in diferencial: računi za skice (preverjeni v test/kalkulator/skice.test.js).
 // Skice odvoda uporabljajo f(x) = x²/2 (f′(x) = x), da so vrednosti v čipih natančne.
 import { skica, st, osi } from "./skica.js";
 

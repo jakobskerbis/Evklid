@@ -1,5 +1,5 @@
 // Besedila zaslona »Moji zapiski« (public/zapiski/zapiski.js). Naložijo se šele ob odprtju (prvo odprtje aplikacije
-// jih ne nosi); prevodi so v public/zapiski/i18n/<koda>.json z istimi ključi (test/zapiski.test.js).
+// jih ne nosi); prevodi so v public/zapiski/i18n/<koda>.json z istimi ključi (test/orodja/zapiski.test.js).
 export default {
   "zap.intro": "Slikaj zvezek ali prilepi besedilo. Evklid ti naredi kviz in kartice.",
   "zap.shot": "Slikaj",

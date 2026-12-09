@@ -4,8 +4,8 @@
 x₁ v Lagrangevem izreku (kartica »nedoločeni integral«) ni »prva rešitev (ničla)« kvadratne enačbe.
 
 Koda: `public/formula-data.js` (slovar, `validIn`, `definitionsIn`), `public/rich.js` (blok in poved),
-`public/formula-info.js` (okno), `public/formula-card.js` (vsebina okna). Testi: `test/crke-kontekst.test.js`
-(pomeni), `test/crke-okno.test.js` (okno v brskalniku), `test/pomen-crk.test.js`, `test/formula-card.test.js`.
+`public/formula-info.js` (okno), `public/formula-card.js` (vsebina okna). Testi: `test/vsebina/crke-kontekst.test.js`
+(pomeni), `test/vsebina/crke-okno.test.js` (okno v brskalniku), `test/vsebina/pomen-crk.test.js`, `test/kalkulator/formula-card.test.js`.
 
 ## 1. Vrstni red virov pomena
 

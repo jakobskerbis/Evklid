@@ -1,5 +1,5 @@
 {
- "opis": "Sprejemni preizkus poti Vadnica → »Vprašaj inštruktorja« (pregled pripravljenosti pilota 26. 11. 2026, poseg 2): 10 maturitetnih konceptov iz oblik A/B (content/pilot-preizkus/matura-mat.json), 18 poti s tipično napako (seznam mistakes generatorja), 6 s pravilnim standardnim in 6 s pravilnim nestandardnim postopkom. Koraki so učenčevi (napisal Claude Opus 26. 11. 2026, preverjeno s test/pot-vadnice.test.js); napacen_korak je referenca samo za ocenjevalca.",
+ "opis": "Sprejemni preizkus poti Vadnica → »Vprašaj inštruktorja« (pregled pripravljenosti pilota 26. 11. 2026, poseg 2): 10 maturitetnih konceptov iz oblik A/B (content/pilot-preizkus/matura-mat.json), 18 poti s tipično napako (seznam mistakes generatorja), 6 s pravilnim standardnim in 6 s pravilnim nestandardnim postopkom. Koraki so učenčevi (napisal Claude Opus 26. 11. 2026, preverjeno s test/practice/pot-vadnice.test.js); napacen_korak je referenca samo za ocenjevalca.",
  "drugo_sporocilo": "Še vedno ne vidim, v katerem koraku sem se zmotil.",
  "naloge": {
   "lin-enacbe": {

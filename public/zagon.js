@@ -44,7 +44,7 @@ const zacni = () => {
       else if (document.documentElement.hasAttribute("data-pristajalna")) {
         obrazecSPristajalne();
         // Slogi za druge zaslone šele, ko so moduli obrazca tu (public/zacetek.js slogi, sicer najkasneje 3 s po izrisu): prej so
-        // jim na počasni povezavi vzeli ~0,7 s, pristajalna stran in obrazec pa jih ne uporabljata (test/pristajalna-takoj.test.js).
+        // jim na počasni povezavi vzeli ~0,7 s, pristajalna stran in obrazec pa jih ne uporabljata (test/jedro/pristajalna-takoj.test.js).
         import("./account.js").catch(() => {}).then(() => window.evklidZacetek?.slogi?.());
       }
       return mods.reduce((p, href) => p.then(() => run(href)), Promise.resolve());

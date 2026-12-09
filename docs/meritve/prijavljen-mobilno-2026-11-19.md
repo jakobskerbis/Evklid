@@ -71,7 +71,7 @@ flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --samo prijav
 ```
 
 - Uporabljen je nov del skripte `prijavljen`, s pomožnimi deli v `scripts/meritev-prijavljen.mjs` in testom v
-  `test/meritev-prijavljen.test.js`. Učenec ima 21 dni napredka za MAT-OS-8: 6 obvladanih tem in 4 teme v učenju,
+  `test/pilot/meritev-prijavljen.test.js`. Učenec ima 21 dni napredka za MAT-OS-8: 6 obvladanih tem in 4 teme v učenju,
   120 rešenih nalog iz generatorja in 2039 XP. Ima 40 pogovorov s 676 sporočili, najnovejši ima 120 sporočil z
   LaTeX-om. Vprašalnik in ogled sta opravljena, tedenska anketa pa je odložena.
 - Postopek: učenec se pripravi na strežniku brez omejitev, nato teče pravi `server/index.js` v cgroup (0,5 CPU in

@@ -24,7 +24,7 @@ export default {
   dec: 1,
   enote: [["%", 1], ["delež (brez enote)", 100], ["J", null], ["W", null]],
   // Skrben dijak (stehta vodo, 12 V, 5 min, zapis U in I vsakih 30 s, po izklopu meša in zapiše najvišjo temperaturo)
-  // je v 95 % vzorcev do 1,7 % od prave vrednosti (merilniki, termometer, tehtnica; test/matura/lab-grelnik.js:
+  // je v 95 % vzorcev do 1,7 % od prave vrednosti (merilniki, termometer, tehtnica; test/laboratorij/matura/lab-grelnik.js:
   // simulacija na 500 vzorcih).
   tol: 0.02,
   resnica: (B) => (B.E > 0 ? (100 * B.m0 * VODA.c * ((B.Tvrh ?? B.voda.T) - B.T0)) / B.E : NaN),

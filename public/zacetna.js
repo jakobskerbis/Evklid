@@ -108,7 +108,7 @@ export function stageCardHtml(level, o) {
 // Izris cele Učne poti v nizih HTML, skupen brskalniku in strežniku (naloga hitrost, j 20. 11. 2026: »vsaj 30 %, 60 %,
 // če gre, brez padca kakovosti«). public/app.js z njim izriše Učno pot; server/pot-takoj.js iz istih funkcij in istih
 // podatkov sestavi Učno pot v prvem odgovoru strani (prijavljen učenec ob prvem obisku jo vidi, preden se app.js sploh
-// prenese). Ker je izris en sam, se pogleda ne moreta razlikovati (test/pot-takoj.test.js primerja oba izrisa).
+// prenese). Ker je izris en sam, se pogleda ne moreta razlikovati (test/jedro/pot-takoj.test.js primerja oba izrisa).
 // Brez DOM in brez globalnega stanja: besedila (t), jezik in podatki pridejo kot argumenti. Ta modul uvozi samo module
 // brez DOM (strežnik ga uvozi tudi), zato tu ni public/i18n-osnova.js.
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

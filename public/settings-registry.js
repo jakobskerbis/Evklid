@@ -4,7 +4,7 @@
 // NIKOLI tukaj: finančni podatki (naročnina, plačila, cene, kode za aktivacijo, račun) in osebni
 // podatki (ime, e-pošta, geslo, starost, starši, vzdevek). Te ureja samo učenec v Nastavitvah / Računu.
 //
-// Nova nastavitev v aplikaciji → nov vnos tukaj. test/chat-settings.test.js preveri, da ima vsako
+// Nova nastavitev v aplikaciji → nov vnos tukaj. test/instruktor/chat-settings.test.js preveri, da ima vsako
 // polje obrazca Nastavitve in vsaka nastavitev naprave svoj vnos (razen izrecno izvzetih).
 //
 // Opisi (desc) so v angleščini, ker jih bere model (manj žetonov); učencu jih ne kažemo.
@@ -50,7 +50,7 @@ export const PROFILE_SETTINGS = {
 // Nastavitve te naprave (localStorage); strežnik jih ne hrani, odjemalec jih uporabi takoj.
 // ls: ključ v localStorage in preslikava vrednosti; brez ls ima nastavitev svojo kodo v public/chat-settings.js.
 export const DEVICE_SETTINGS = {
-  // Zgodovinski slogi (public/theme.js → ERAS) so našteti tu, ker strežnik ne bere theme.js; test/teme.test.js preveri oboje.
+  // Zgodovinski slogi (public/theme.js → ERAS) so našteti tu, ker strežnik ne bere theme.js; test/napredek/teme.test.js preveri oboje.
   style: { values: ["cist", "igriv", "antik", "renesansa", "bagdad", "indija", "egipt"], desc: "visual style: cist = clean (default), igriv = playful/rounded (for a dark look use theme dark); history styles (light or dark, subtle period drawings in the background, serif headings, facts card about that era's mathematicians): antik = ancient Greece (marble, terracotta), renesansa = Renaissance (parchment, crimson), bagdad = House of Wisdom / Islamic golden age (teal and gold), indija = Indian mathematics (saffron and indigo), egipt = ancient Egyptian mathematics (sand and lapis lazuli)" },
   theme: { values: ["light", "dark", "system"], desc: "light / dark mode, system = follow the device" },
   accent: { desc: "accent colour: '#rrggbb', 'random' or 'default' (contrast is fixed automatically)" },

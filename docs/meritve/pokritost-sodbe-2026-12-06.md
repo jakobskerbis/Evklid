@@ -42,7 +42,7 @@ potrditvami; brez višjega stroška AI na učenca.
 - `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
 - `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
   obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (33 testov).
+- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/preverjanje/sodba-cas.test.js` (33 testov).
 
 ## Izid
 

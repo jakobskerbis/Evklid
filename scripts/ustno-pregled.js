@@ -6,7 +6,7 @@
 //   node scripts/ustno-pregled.js --sprejmi f.json  vpiše odločitve { "<id>": { "o": "D"|"I", "r": "razlog", "k": [pojmi] } }
 //   node scripts/ustno-pregled.js --stej          število ponujenih vprašanj po vrstah
 //   node scripts/ustno-pregled.js --posnetek      zapiše besedila vseh ponujenih vprašanj v test/fixtures/ustno-besedila.json
-//                                                 (test/ustno-vzorec2.test.js: sprememba čiščenja ne sme tiho spremeniti pregledanih)
+//                                                 (test/orodja/ustno-vzorec2.test.js: sprememba čiščenja ne sme tiho spremeniti pregledanih)
 // Merilo: vprašanje je smiselno samostojno na glas, brez sklica na zgodbo, sliko, poskus ali prejšnji korak lekcije,
 // in pojmi točkovnika zahtevajo le, kar vprašanje sprašuje (»k« obdrži le te pojme).
 import fs from "node:fs";

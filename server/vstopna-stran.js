@@ -96,7 +96,7 @@ export function withLanding(html, page) {
   const tpl = links.length ? `\n  <template id="evklid-moduli">${links.join("")}</template>` : "";
   // Slogi za druge zaslone (vsi za account.css razen PRVI_IZRIS) gredo v <template data-evklid-slogi> na svojem mestu
   // (zaporedni v isti <template>, vrstni red ostane): zacetek.js vsakega zamenja z njegovimi povezavami po prvem izrisu
-  // pristajalne strani (je ne spremenijo, test/pristajalna-takoj.test.js) ali takoj, ko je ne pokaže.
+  // pristajalne strani (je ne spremenijo, test/jedro/pristajalna-takoj.test.js) ali takoj, ko je ne pokaže.
   let head = html.slice(0, html.indexOf("</head>"));
   const zadnji = `<link rel="stylesheet" href="${ZADNJI_SLOG}">`;
   let last = head.indexOf(zadnji);

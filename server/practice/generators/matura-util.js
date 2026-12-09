@@ -43,7 +43,7 @@ export function ft(n, d) {
 // Koliko decimalk (vsaj d) potrebujejo izpisani vmesni rezultati xs, da račun f iz izpisanih (zaokroženih) števil,
 // zaokrožen na dEnd decimalk, da isti rezultat kot f iz natančnih vrednosti (ta je ocenjeni odgovor). Šolsko pravilo:
 // vmesne rezultate pišemo z več mesti in zaokrožimo šele na koncu; sicer dijak, ki sledi rešitvi, pride do druge
-// zadnje števke in dobi »Zaokrožil si v napačno smer« (test/matura-zaokrozevanje.test.js).
+// zadnje števke in dobi »Zaokrožil si v napačno smer« (test/izpiti/matura-zaokrozevanje.test.js).
 // Vrne null, če niti dMax mest ne zadošča (rezultat leži tik ob meji zaokrožanja): generator naj tedaj izbere
 // druga števila (wrapGens ponovi nalogo, ki vrne null).
 export function decimalke(xs, d, f, dEnd, dMax = 10) {

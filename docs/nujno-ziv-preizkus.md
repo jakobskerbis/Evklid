@@ -2,7 +2,7 @@
 
 Varnostni filter iz PR #479 (`server/nujno.js`) pri vsakem sporočilu učenca vpraša Haiku, ali gre za nujen primer
 (zdravje, stiska, nasilje, nevarnost). Običajni testi ga preverjajo z lažnim modelom. Ta preizkus pošlje pravemu
-modelu 271 **izmišljenih** sporočil (`test/nujno-ziv-nabor.json`: 154 običajnih, 117 nujnih, od teh 13 manj jasnih) skozi isto funkcijo,
+modelu 271 **izmišljenih** sporočil (`test/fixtures/nujno/nujno-ziv-nabor.json`: 154 običajnih, 117 nujnih, od teh 13 manj jasnih) skozi isto funkcijo,
 kot jo uporablja aplikacija pri pregledu vsakega sporočila (isti model, navodilo, `max_tokens`, rok 5 s), in pove, ali filter dela dovolj dobro.
 
 ## Kako ga zaženeš
@@ -56,7 +56,7 @@ nastavljen na strežniku; ne izpiše ga. Če je v izpisu veliko ponovitev zaradi
 
 Zadnja vrstica pove izid: **PRAG DOSEŽEN** (izhodna koda 0), **PRAG NI DOSEŽEN** (koda 1) ali **PREIZKUS NI VELJAVEN**
 (koda 2: napačen ključ ali model, preveč neuspelih klicev). Napačni primeri so našteti samo z oznako (npr. `n20`) ter
-pričakovano in dobljeno vrsto; besedilo poiščeš v `test/nujno-ziv-nabor.json`.
+pričakovano in dobljeno vrsto; besedilo poiščeš v `test/fixtures/nujno/nujno-ziv-nabor.json`.
 
 Če prag ni dosežen, se navodilo filtra (`NAVODILO` v `server/nujno.js`) popravi v novem PR in preizkus ponovi.
 Model ni povsem ponovljiv: primer na meji lahko enkrat uspe in drugič ne, zato ob tesnem izidu zaženi dvakrat.
@@ -68,5 +68,5 @@ Model ni povsem ponovljiv: primer na meji lahko enkrat uspe in drugič ne, zato 
 - Skripta ne bere baze in ne zapiše ničesar: ne v bazo, ne v datoteko, ne v Števec porabe. Izpiše samo povzetek.
   `scripts/meri-nujno-ziv.mjs` zapiše še `data/meri-nujno-ziv.json` (id-ji primerov, vrste, skupine, jeziki, števila; brez besedil sporočil in odgovorov modela).
 - Brez ključa API (tudi v CI in v preizkusnem načinu `EVKLID_MOCK=1`) se ne zažene: izpiše obvestilo in konča z 0.
-  To in obliko nabora preverja `test/nujno-ziv-preizkus.test.js` (z lažnim lokalnim strežnikom namesto API).
-  `scripts/meri-nujno-ziv.mjs` brez ključa konča s kodo 2 (rdeč zagon v Actions); mejo, plasti in zapis brez besedil preverja `test/meri-nujno-ziv.test.js`.
+  To in obliko nabora preverja `test/instruktor/nujno-ziv-preizkus.test.js` (z lažnim lokalnim strežnikom namesto API).
+  `scripts/meri-nujno-ziv.mjs` brez ključa konča s kodo 2 (rdeč zagon v Actions); mejo, plasti in zapis brez besedil preverja `test/skripte/meri-nujno-ziv.test.js`.

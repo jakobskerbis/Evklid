@@ -1,4 +1,4 @@
-// Virtualni laboratorij: indikatorji (model brez DOM; testi: test/laboratorij-indikatorji.test.js).
+// Virtualni laboratorij: indikatorji (model brez DOM; testi: test/laboratorij/laboratorij-indikatorji.test.js).
 // lab-ph: pH snovi iz gospodinjstva z rdečim zeljem, univerzalnim indikatorskim papirjem in pH-metrom.
 // lab-dokaz: dokazne reakcije za škrob, reducirajoče sladkorje, beljakovine in maščobe v živilih.
 // lab-slina: razgradnja škroba z amilazo iz sline pri različnih temperaturah.

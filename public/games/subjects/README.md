@@ -36,4 +36,4 @@ Dodaten paket za predmet, ki že obstaja (npr. `mat15.js` za matematiko 1.–5. 
 
 ## Preverjanje
 
-`node --test test/games.test.js` – vsak pojem 150-krat na vsaki stopnji v obeh jezikih (oblika, podvojeni, `NaN`, `undefined` …). Dodatno si sam izpiši vzorce (`node -e` z `makeQuestion` iz `../topics.js` po `setNumberStyle("sl")`) in jih preberi.
+`node --test test/igre/games.test.js` – vsak pojem 150-krat na vsaki stopnji v obeh jezikih (oblika, podvojeni, `NaN`, `undefined` …). Dodatno si sam izpiši vzorce (`node -e` z `makeQuestion` iz `../topics.js` po `setNumberStyle("sl")`) in jih preberi.

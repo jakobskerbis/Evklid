@@ -7,7 +7,7 @@
 # Organi: argumenti, sicer organi.txt (en organ na vrstico, # komentar), sicer izbira v oknu.
 # Naprava: --naprava ali PEKA_NAPRAVA, sicer prva, ki deluje: OPTIX, nato CUDA. Brez grafične kartice se ustavi
 # (nikoli tiho na CPU). Ponovni zagon nadaljuje (peci.py .napredek.json; priprava se ne ponovi, če obstaja).
-# --nacrt: samo izpiše načrt (organi, manjkajoči vhodi), nič ne prenese in ne peče (test/peka-rtx.test.js).
+# --nacrt: samo izpiše načrt (organi, manjkajoči vhodi), nič ne prenese in ne peče (test/3d/peka-rtx.test.js).
 # NAČIN ČAKANJA (j je odsoten, okno ostane odprto; Claude lahko v mapo le piše in bere datoteke): po prvem zagonu
 # (organi.txt) program ne konča, ampak vsakih RTX_PREMOR s (60) prebere naloga.txt (JSON, piše ga Claude):
 #   {"id": "n2", "organi": ["mozgani"], "koda": "v2"}      (»koda« neobvezno)

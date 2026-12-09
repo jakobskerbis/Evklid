@@ -10,7 +10,7 @@
   "scripts": {
     "start": "exec node --max-old-space-size=${EVKLID_KOPICA_MB:-256} --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
     "dev": "EVKLID_MOCK=1 node --disable-warning=ExperimentalWarning --watch server/index.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
     "sim": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sim/run.js",
     "postinstall": "node scripts/namesti-sympy.cjs"
   },

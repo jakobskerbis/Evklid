@@ -1,4 +1,4 @@
-// Majhen PDF z besedilno plastjo za preizkus razdelitve pole na naloge (test/paper-tasks.test.js,
+// Majhen PDF z besedilno plastjo za preizkus razdelitve pole na naloge (test/izpiti/paper-tasks.test.js,
 // scripts/preveri-aplikacijo.cjs). Ni prava pola RIC: pages = [[[x, y, "besedilo"], …], …] na A4 (595×842).
 function tinyPdf(pages) {
   const objs = [];

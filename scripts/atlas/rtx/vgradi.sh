@@ -37,4 +37,4 @@ for o in "${narejeni[@]}"; do
     printf '%s%s.glb: %s B\n' "$o" "$p" "$(stat -c %s "public/3d/modeli/organi-3d/$o$p.glb")"
   done
 done
-[ ${#narejeni[@]} -eq 0 ] || node --disable-warning=ExperimentalWarning --test test/3d-organi-glb.test.js
+[ ${#narejeni[@]} -eq 0 ] || node --disable-warning=ExperimentalWarning --test test/3d/3d-organi-glb.test.js

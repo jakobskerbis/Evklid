@@ -7,7 +7,7 @@
 // prompt ali sprotno preverjanje). Izid je v povzetku zagona v GitHubu (Actions > Meritev po objavi); stara zgodovina
 // z Renderja ostane na GET /api/admin/meritev-po-objavi.
 //
-// STROŠEK AI – varovalke (vse v odlociZagon in zaženi, vsaka s testom v test/meritev-po-objavi.test.js):
+// STROŠEK AI – varovalke (vse v odlociZagon in zaženi, vsaka s testom v test/pilot/meritev-po-objavi.test.js):
 //   1. največ MAX_ZAGON_USD (1 $) na zagon: skripta dobi --max-usd 1 in se sama ustavi pred mejo;
 //   2. največ MAX_TEDEN_USD (15 $) na teden ISO (UTC) za samodejne meritve: vsak plačan odgovor meritve
 //      (primerjava-modelov.js) se sproti vpiše v knjigo <mapa baze>/meritve-strosek.jsonl (v GitHubu v predpomnilniku
@@ -168,7 +168,7 @@ function zapisiStanje(file, s) {
 }
 
 // Privzeti zagon skripte: ločen proces z najnižjo prednostjo (nice 19), izpis v dnevnik na disku.
-// skripta: samo za test (test/meritev-po-objavi.test.js), sicer scripts/primerjava-modelov.js.
+// skripta: samo za test (test/pilot/meritev-po-objavi.test.js), sicer scripts/primerjava-modelov.js.
 export function zaženiSkripto({ idji, maxUsd, izidFile, logFile, root, skripta = "scripts/primerjava-modelov.js" }) {
   return new Promise((resolve) => {
     const fd = fs.openSync(logFile, "a");

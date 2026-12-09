@@ -104,7 +104,7 @@ function indexFor(subject, school, grade) {
   return idx;
 }
 
-// Najmanjša ocena in prednost pred drugo lekcijo; umerjeno na vzorčnih vprašanjih (test/lekcija-za-vprasanje.test.js).
+// Najmanjša ocena in prednost pred drugo lekcijo; umerjeno na vzorčnih vprašanjih (test/instruktor/lekcija-za-vprasanje.test.js).
 // Vsaj ena beseda vprašanja mora biti v naslovu lekcije, sicer je ujemanje preveč ohlapno.
 const MIN_SCORE = 4.5;
 const MIN_LEAD = 1.2;

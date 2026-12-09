@@ -13,7 +13,7 @@ const EXAM_SHARE = 0.6; // kako pogosto je med predlogi naloga v slogu mature/NP
 const CONCRETE_SHARE = 0.5; // kako pogosto je med predlogi konkretno vprašanje razreda (CONCRETE)
 
 // Konkretna vprašanja po razredu/letniku in predmetu (#792, pregledana): ključi start.<pot>.<n>, vsako iz teme učnega
-// načrta tega razreda (server/curriculum-data.js; test/predlogi-konkretni.test.js preveri teme). 1.–5. razred OŠ v
+// načrta tega razreda (server/curriculum-data.js; test/instruktor/predlogi-konkretni.test.js preveri teme). 1.–5. razred OŠ v
 // aplikaciji nima učne poti: vprašanja po učnem načrtu za matematiko (ZRSŠ 2011). Fakulteta: splošna vprašanja predmeta.
 // Dodatni kandidati k predlogom iz učne poti; brez poti (1.–5. razred, fakulteta, drug sistem brez poti) so edini.
 export const CONCRETE = {

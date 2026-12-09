@@ -36,7 +36,7 @@ export default {
   enote: [["kg", 1], ["g", 1e-3], ["N", null], ["1/kg", null]],
   // Skrben dijak (libela, podložka na 0,5 mm, časovnik od spusta, 7 sil od 0,1 do 0,7 N, premica a(F) z odsekom) dobi
   // ~1,7 % preveliko maso: zamik elektromagneta podaljša izmerjeni čas, bolj pri večjih pospeških. Simulacija na 300 vzorcih
-  // (test/laboratorij-matura.test.js): največ ~2,3 %. Z načinom »vrata 1 → 2« je odmik do ~5 % (vrata zastavico
+  // (test/laboratorij/laboratorij-matura.test.js): največ ~2,3 %. Z načinom »vrata 1 → 2« je odmik do ~5 % (vrata zastavico
   // »vidijo« ~1 % širšo), zato naloga zahteva način od spusta.
   tol: 0.025,
   resnica: (B) => B.M + B.mo + VOZICEK.Iw + SKRIPEC.Ip,

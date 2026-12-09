@@ -14,7 +14,7 @@ ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso 
   ves zajamčeni AI paketa (meja, vsaj `MIN_CEILING_USD`, plus brezplačni rep 0,2 $ na profil) in **DDV 22 % po obrnjeni
   davčni obveznosti** na AI, strežnik in Stripe Billing (tuje storitve, brez odbitka pod pragom DDV; provizija za
   plačilo s kartico je oproščena). 1 $ = 0,92 € kot drugje v kodi.
-  Koda: `UNIT_COST` in `worstUnitMargin` v `server/accounts/plans.js`, test »pravilo A« v `test/stopnje-cene.test.js`.
+  Koda: `UNIT_COST` in `worstUnitMargin` v `server/accounts/plans.js`, test »pravilo A« v `test/placila/stopnje-cene.test.js`.
   Meja AI v testu je tista pri najnižjem DDV, ki ga ima lahko pravi kupec (za evre 22 %, kot `subGuarantee`), ker je
   takrat največja. Najnižjo maržo ima danes Družina s študentom mesečno (69,47 %, letno 69,49 %), zato prag 69,4 % in
   ne 70 %: pri 70 % bi bilo treba 11 mej AI znižati za največ 0,1 $. j je izbral, da meje ostanejo (najprej prag 69,5 %;
@@ -45,7 +45,7 @@ ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso 
 
 ## 1. Najslabša marža po scenarijih
 
-Pravilo »marža ≥ 75 %« (j, 4. 11.) se v kodi računa tako (`server/accounts/plans.js`, test `test/stopnje-cene.test.js`):
+Pravilo »marža ≥ 75 %« (j, 4. 11.) se v kodi računa tako (`server/accounts/plans.js`, test `test/placila/stopnje-cene.test.js`):
 cena − Stripe (1,5 % + 0,25 € na plačilo) − strežnik (0,30 € na profil na mesec) − ves zajamčeni AI paketa (trda meja,
 `server/meje-ai.js`), brez DDV, 1 $ = 0,92 €. Zajamčeni AI je **najslabši** primer: učenec, ki porabi vso mejo. Tipični
 učenec porabi manj (točka 21: pravi podatki iz pilota).

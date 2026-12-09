@@ -1200,7 +1200,7 @@ async function oursTutor(entry, title, task, part, back = null) {
 }
 // ---------- naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026) ----------
 // »matura mat OR 2024 pola 1 naloga 5«: public/naloga-pole/klepet.js (s svojimi besedili) se naloži šele ob prvi
-// omembi pole, ker ni del prvega odprtja (proračun hitrosti, test/hitrost-proracun.test.js).
+// omembi pole, ker ni del prvega odprtja (proračun hitrosti, test/jedro/hitrost-proracun.test.js).
 // Hiter predpregled (brez nalaganja modula): kratko sporočilo z izpitom in »naloga«; natančno prepozna modul.
 // Med odgovorom inštruktorja (state.sending) bi send() novo vprašanje tiho zavrgel in ostal bi prazen pogovor
 // (pregled #917): najprej počaka, da se odgovor izpiše (največ 3 min), nato odpre nov pogovor. Vrne "chat" (klepet je

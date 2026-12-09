@@ -62,7 +62,7 @@ Kršitev je tudi nenamerno razkritje ali dostop (npr. API vrne podatke drugega r
    `docs/krsitve/PREDLOGA.md`. **Nikoli v repozitorij** (je javen, zgodovine git ni mogoče izbrisati): v repozitorij
    gresta samo tehnični popravek in test. Opis PR, sporočilo commita in ime veje opišejo napako v kodi, ne pa,
    čigavi podatki so bili razkriti, koliko oseb, katera šola ali razred.
-5. **Prepreči ponovitev:** test, ki pade na stari kodi (npr. `test/zasebnost-vse-poti.test.js`).
+5. **Prepreči ponovitev:** test, ki pade na stari kodi (npr. `test/varnost/zasebnost-vse-poti.test.js`).
 
 ## Oznaka stiske: namen, pravna podlaga in protokol (točka 17 načrta izboljšav, 19. 11. 2026)
 

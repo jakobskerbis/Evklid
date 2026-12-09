@@ -1,5 +1,5 @@
 // Virtualni laboratorij, »Elektromagnetizem«: elektromagnet (lab-elektromagnet), sila na vodnik v magnetnem polju
-// (lab-sila-vodnik), elektromagnetna indukcija (lab-indukcija). Brez DOM (testi: test/laboratorij-magnetizem.test.js).
+// (lab-sila-vodnik), elektromagnetna indukcija (lab-indukcija). Brez DOM (testi: test/laboratorij/laboratorij-magnetizem.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Enote SI: m, s, A, T, kg. Poenostavitve: POENOSTAVITVE_MAGNETIZEM
 // in docs/laboratorij.md.
 import { rng, gauss, AM_RANGES, makeMeter, meterRead, meterSpec, fuseRate } from "./lab-model.js";

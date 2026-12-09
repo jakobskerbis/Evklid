@@ -8,7 +8,7 @@
 // nalogah še koda (končna števila iz vrstice »Odgovor« v lekciji morajo biti v odgovoru; neujemanje se izpiše
 // posebej za ročni pregled, ker je enak rezultat lahko zapisan drugače).
 // Tu so tudi čisti deli brez klicev (povzetek, tabela za docs/stroski-ai.md, zadnja meritev), ki jih uporabljata
-// server/vidnost.js (stran /zakaj-evklid) in test/vidnost.test.js.
+// server/vidnost.js (stran /zakaj-evklid) in test/jedro/vidnost.test.js.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

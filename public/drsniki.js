@@ -2,7 +2,7 @@
 // Ko je v vrstici več, kot gre na zaslon, dobi razred »drs«: rob, za katerim je še kaj, zbledi
 // (»drs-z« na začetku, »drs-k« na koncu), pod vrstico je tanek drsnik v barvi poudarka (na telefonu črta,
 // ki kaže, kje v vrstici smo), vrstica pa se ob prvem prikazu enkrat rahlo premakne (drsniki.css).
-// Seznam spodaj mora zajeti vsako pravilo z »overflow-x: auto« v public/*.css (test/drsniki.test.js).
+// Seznam spodaj mora zajeti vsako pravilo z »overflow-x: auto« v public/*.css (test/vmesnik/drsniki.test.js).
 
 export const DRSNE = [
   // učbenik, klepet, rešitve

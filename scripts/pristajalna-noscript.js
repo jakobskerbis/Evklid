@@ -6,7 +6,7 @@
 //
 // node scripts/pristajalna-noscript.js          zapiše blok med oznakama v public/index.html
 // node scripts/pristajalna-noscript.js --preveri  samo preveri (izhod 1, če je blok zastarel)
-// test/pristajalna.test.js pade, ko se besedila land.* ali cenik spremenijo, blok pa ne: takrat zaženi skript.
+// test/jedro/pristajalna.test.js pade, ko se besedila land.* ali cenik spremenijo, blok pa ne: takrat zaženi skript.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

@@ -196,7 +196,7 @@ export function porocilo(izid, { primeri = [], vseh = primeri.length, datum, com
   vrst.push("", "## Nabor");
   vrst.push(`- Vir in različica: \`${naborPot}\`, sha256 trditev \`${naborSha}\`; delež uradnih virov (RIC, DMFA, ZOTKS): 0 % (trditve so generirane)`);
   vrst.push(`- Kdo je določil pričakovani izid in kdaj: ${opis || "glej opis nabora"}`);
-  vrst.push("- Skriti kontrolni del: ne; primeri so iz istega generatorja, kot ga uporablja razvoj (test/preverjanje-meritev.test.js)");
+  vrst.push("- Skriti kontrolni del: ne; primeri so iz istega generatorja, kot ga uporablja razvoj (test/preverjanje/preverjanje-meritev.test.js)");
   if (primeri.length) {
     const prav = primeri.filter((p) => p.pravilno).length;
     const skupine = {};

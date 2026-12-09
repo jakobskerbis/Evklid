@@ -1,4 +1,4 @@
-// Iskanje po zbirki /3d (stran.js), ločeno od strani, da ga preizkusi test/3d-zbirka.test.js brez brskalnika.
+// Iskanje po zbirki /3d (stran.js), ločeno od strani, da ga preizkusi test/3d/3d-zbirka.test.js brez brskalnika.
 // Iskanje brez strešic in velikih črk (»srcna misicna« najde »Srčna mišična celica«).
 export const brezStresic = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export function najdi(modeli, q) {

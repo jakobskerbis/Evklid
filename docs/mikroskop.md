@@ -38,7 +38,7 @@ TEM dobi isto `T` prek `ultra()`; posebnosti (diski paličic, prizme sklenine, v
 (posebnosti v `semPosebno(...)` z `#define IMA_SEM`). SEM je ločen program (`fragmentPreparata(koda, { sem: true })`),
 ki ga upodobi.js prevede šele ob prvem izrisu SEM, ker trikratni `tkivo()` sicer upočasni prevajanje in svetlobni način; preparat s prosto ležečimi celicami (razmaz, kapljica) začne GLSL
 z `#define SEM_PROSTE`, da so bakterije, kvasovke in levkociti kroglice ali valji na stekelcu. Nov preparat: datoteka v `preparati/`, vrstica v `index.js`,
-po potrebi pravilo v `mapa.js`; `test/mikroskop.test.js` preveri, da se prevede v pravilni obliki in da ima vsaka
+po potrebi pravilo v `mapa.js`; `test/3d/mikroskop.test.js` preveri, da se prevede v pravilni obliki in da ima vsaka
 struktura atlasa in vsak model svoj preparat.
 
 ## Optika (kar je res)
@@ -115,7 +115,7 @@ Nad ~800 000× (TEM) se slika prelije v ponazoritev molekul, ki jih v izbranem p
   takoj pokaže molekule v nižji ločljivosti, nato se sloj nariše po pasovih (prvi pas 4 vrstice, nato ~25 ms na pas),
   da telefon ne zamrzne in grafika ne preseže časovne meje. Na namizju (j, 16. 11. 2026: »na racunalniku molekule se
   vedno niso izrisane«) je splošni program pri 1920 × 1080 po 90 s narisal šele četrtino sloja; s specializiranim so
-  molekule pri polni uteži vidne v 0,4–0,9 s (meritev pregleda #781 s Playwrightom; `test/mikroskop.test.js` preveri
+  molekule pri polni uteži vidne v 0,4–0,9 s (meritev pregleda #781 s Playwrightom; `test/3d/mikroskop.test.js` preveri
   vedenje z namišljenim WebGL2: program za pogled, stanje »caka«, nadomestni splošni program, LRU, brez razširitve eden za
   drugim, ne časa). Pri delni uteži (~850 000×–2 400 000×) je treba narisati še preparat v polni ločljivosti (TEM `ultra()`;
   telefon 360 px, 4× počasnejši procesor, programska grafika: ~7 s pri 700 000× brez molekul, ~14 s do polne slike pri

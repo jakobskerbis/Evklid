@@ -10,7 +10,7 @@ sprememba poziva ali izbire modela, pred in po, slepo. Sprememba gre naprej samo
 | skupina | primerov | vir | merila |
 |---|---|---|---|
 | bio | 11 | nov, `test/fixtures/zlati-nabor/novi.json` | rezultat, trditve, celota, raven |
-| kem | 11 | nov (številke preračuna `test/zlati-nabor.test.js`) | rezultat, trditve, celota, raven |
+| kem | 11 | nov (številke preračuna `test/skripte/zlati-nabor.test.js`) | rezultat, trditve, celota, raven |
 | predstave | 14 | nov: učenčev napačen rezultat z znano napačno predstavo (MAT, FIZ, KEM) | napaka, predstava, trditve, raven |
 | astra | 10 | `test/fixtures/astra-vprasanja.json` | pricakovano, trditve, celota, raven + pedagogika 1–10 |
 | pedagogika | 12 × 3 sporočila | `test/fixtures/pedagogika-12.json` | ne_izda, napaka, poenostavi, trditve, raven + pedagogika 1–10 |
@@ -52,7 +52,7 @@ sta ločena.
 
 Pokritost sodbe s kodo (0 $): `node scripts/pokritost-sodbe.mjs` pove, kolikšen del učenčevih korakov presodi koda
 (`server/sodba-koraka.js`) in s kolikšno napako (lažne potrditve, lažni alarmi), na `napacni-koraki*.json` in skupini
-»korak« nabora v2. Test `test/zlati-nabor-v2.test.js` zahteva 0 lažnih potrditev, 0 lažnih alarmov in 0 potrjenih
+»korak« nabora v2. Test `test/skripte/zlati-nabor-v2.test.js` zahteva 0 lažnih potrditev, 0 lažnih alarmov in 0 potrjenih
 napačnih postopkov. V v2 ima ločeno nalogo in korak samo 3 od 58 primerov »korak« (ostali imajo nalogo in rešitev v enem
 sporočilu, oblika AUDIT-119, in jih poročilo samo prešteje), zato o v2 ta števec zdaj pove malo. Skripta sodi vsak korak,
 aplikacija le korak, ki je trditev: pokritost je zgornja meja.

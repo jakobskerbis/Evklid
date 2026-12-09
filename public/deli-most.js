@@ -2,7 +2,7 @@
 // z datotekami ne prenosa, zato stran PNG pošlje aplikaciji (base64), ta ga zapiše v predpomnilnik in odpre
 // sistemski meni za deljenje (expo-sharing). Od tam ga učenec shrani v Galerijo/Datoteke ali deli.
 // Čiste funkcije brez DOM-a: uporabljata jih splet (public/zbirke-view.js) in aplikacija (web.tsx), preizkus
-// test/deli-most.test.js.
+// test/vmesnik/deli-most.test.js.
 // - Zmožnost: aplikacija, ki most ima, pred nalaganjem strani nastavi window.EvklidNative = { shareImage: 1 }.
 //   Starejši APK zastavice nima, zato je gumb »Deli zbirko« tam še vedno skrit.
 

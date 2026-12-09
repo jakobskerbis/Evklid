@@ -1,5 +1,5 @@
 // Virtualni laboratorij, »Gibanje«: pospešeno gibanje po klancu (lab-klanec), prosti pad s svetlobnimi vrati (lab-prosti-pad),
-// drugi Newtonov zakon z vozičkom, škripcem in utežmi (lab-newton2). Brez DOM (testi: test/laboratorij-gibanje.test.js).
+// drugi Newtonov zakon z vozičkom, škripcem in utežmi (lab-newton2). Brez DOM (testi: test/laboratorij/laboratorij-gibanje.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Enote SI: m, s, kg, N. Poenostavitve: POENOSTAVITVE_GIBANJE in docs/laboratorij.md.
 import { rng, gauss, R_PLIN, M_ZRAK } from "./lab-model.js";
 import { G_LJ, G_SOLA, naklonSkoziIzhodisce, premica, UTEZI_MPE } from "./lab-model-sile.js";

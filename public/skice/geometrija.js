@@ -1,4 +1,4 @@
-// Geometrija v ravnini: računi za skice (preverjeni v test/skice.test.js). Koordinate v enotah, y navzgor.
+// Geometrija v ravnini: računi za skice (preverjeni v test/kalkulator/skice.test.js). Koordinate v enotah, y navzgor.
 // Oznake kot na karticah: stranice a = BC, b = CA, c = AB, koti α, β, γ, ploščina S, s = o/2.
 export const rad = (d) => (d * Math.PI) / 180;
 export const stop = (r) => (r * 180) / Math.PI;

@@ -1225,7 +1225,7 @@ MOTIVI = {
     "vesolje": ("fiz", m_vesolje, 0.86),
 }
 
-DREVO = [  # (id, starš): zgradba drevesa; test/3d-ikone-drevo.test.js preveri, da pokrije vse MOTIVI
+DREVO = [  # (id, starš): zgradba drevesa; test/3d/3d-ikone-drevo.test.js preveri, da pokrije vse MOTIVI
     ("biologija", None), ("kemija", None), ("fizika-vesolje", None), ("matematika", None),
     ("telo", "biologija"), ("mikrobi", "biologija"), ("rastline", "biologija"), ("procesi", "biologija"),
     ("atlas", "telo"), ("organi", "telo"), ("celice-telesa", "telo"),

@@ -14,7 +14,7 @@ function neZnaTiskati(ua = "", hasPrint = true) {
   return false;
 }
 
-globalThis.neZnaTiskati = neZnaTiskati; // test/ucbenik-pdf.test.js
+globalThis.neZnaTiskati = neZnaTiskati; // test/vsebina/ucbenik-pdf.test.js
 
 const box = typeof document !== "undefined" ? document.getElementById("priprava") : null;
 if (box) {

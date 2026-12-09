@@ -4,7 +4,7 @@
 //    produce2.js: Sestavi enačbo, Razvrsti po velikosti),
 //    izračuna seznam ustreznih pojmov in ga zapiše v public/games/produce-fits.js. Seznam je vnaprej izračunan,
 //    ker bi vzorčenje vseh ~530 pojmov ob vsakem odprtju portala na telefonu trajalo predolgo.
-// Zaženi po vsaki spremembi pojmov ali generatorjev nalog (test/games.test.js in test/igre-paketi.test.js preverita,
+// Zaženi po vsaki spremembi pojmov ali generatorjev nalog (test/igre/games.test.js in test/igre/igre-paketi.test.js preverita,
 // da sta oba seznama sveža):
 //   node scripts/igre-pojmi.js
 import fs from "node:fs";

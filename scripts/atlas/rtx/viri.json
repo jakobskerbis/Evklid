@@ -1,5 +1,5 @@
 {
-  "_opis": "Vhodi za peko na j-jevem prenosniku (scripts/atlas/rtx/rtx.py): vsak se prenese iz izvora in preveri po SHA-256. »mapa« = podmapa vhodi/. Blender je ista različica kot strežnik (pip bpy 5.2.3); njegov URL in SHA-256 sta tudi v peci.bat (test/peka-rtx.test.js preveri, da se ujemata).",
+  "_opis": "Vhodi za peko na j-jevem prenosniku (scripts/atlas/rtx/rtx.py): vsak se prenese iz izvora in preveri po SHA-256. »mapa« = podmapa vhodi/. Blender je ista različica kot strežnik (pip bpy 5.2.3); njegov URL in SHA-256 sta tudi v peci.bat (test/3d/peka-rtx.test.js preveri, da se ujemata).",
   "blender": {
     "razlicica": "5.2.3",
     "url": "https://download.blender.org/release/Blender5.2/blender-5.2.3-windows-x64.zip",

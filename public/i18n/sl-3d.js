@@ -1,6 +1,6 @@
 // Izvirna (slovenska) besedila samo za stran /3d (imena skupin delov, public/3d/skupine.js): niso v sl.js, da ne
-// povečajo prvega odprtja aplikacije (test/hitrost-proracun.test.js). pregledovalnik.js jih doda z dodajIzvirnik();
-// prevodi so v public/i18n/ui/<koda>.json kot vsi drugi ključi (test/i18n.test.js združi oba izvirnika).
+// povečajo prvega odprtja aplikacije (test/jedro/hitrost-proracun.test.js). pregledovalnik.js jih doda z dodajIzvirnik();
+// prevodi so v public/i18n/ui/<koda>.json kot vsi drugi ključi (test/vmesnik/i18n.test.js združi oba izvirnika).
 export default {
   "a3.grp.zaklopke": "Zaklopke",
   "a3.grp.preddvora": "Preddvora",

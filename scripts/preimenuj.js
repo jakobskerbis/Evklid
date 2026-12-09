@@ -8,7 +8,7 @@
 // bližnjice prenesejo same (koda za prenos bere legacy). Menja samo cele besede: če je ime tudi
 // običajna beseda (Evklid → Evklidov algoritem, id simulacije »evklid«), preglej seznam na koncu. Sklonov (»v Komprenu«, »Komprenóban«) ne zna:
 // na koncu izpiše vse vrstice, kjer je ostal koren starega imena, te popravi ročno v vseh jezikih.
-// Nato: npm test (test/ime.test.js pade, dokler kje ostane staro ime).
+// Nato: npm test (test/accounts/ime.test.js pade, dokler kje ostane staro ime).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -36,7 +36,7 @@ if (slug === cur.slug) throw new Error(`Aplikacija se že imenuje ${cur.name}.`)
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const stem = cur.slug.replace(/[aeiou]$/, ""); // koren za sklone: kompreno → kompren
 const SKIP_DIRS = new Set([".git", ".claude", "node_modules", "data", "vendor", ".lake"]);
-const SKIP_FILES = new Set(["brand.json", "test/ime.test.js", "scripts/preimenuj.js"]);
+const SKIP_FILES = new Set(["brand.json", "test/accounts/ime.test.js", "scripts/preimenuj.js"]);
 const TEXT = /\.(js|cjs|mjs|json|md|html|css|bat|cmd|command|yaml|yml|txt|svg|webmanifest|py|csv)$|^(Dockerfile|\.env\.example)$/;
 // Ime repozitorija in j-jeve mape (<slug>-main, <slug>-sim) se ne menjata sama: repozitorij preimenuje j na GitHubu,
 // nato v brand.json → repo vpiši novo ime in staro dodaj v legacy[].repo.
@@ -127,4 +127,4 @@ for (const file of walk(root)) {
 }
 if (left.length) console.log(`\nRočno popravi sklone (ostal je koren »${stem}«), v vseh jezikih:\n${left.join("\n")}`);
 if (suffix.length) console.log(`\nPreveri pripone za novim imenom (turščina, korejščina, bengalščina …):\n${suffix.join("\n")}`);
-console.log("\nNato: npm test (test/ime.test.js), README/docs po potrebi, ime repozitorija na GitHubu je j-jeva odločitev.");
+console.log("\nNato: npm test (test/accounts/ime.test.js), README/docs po potrebi, ime repozitorija na GitHubu je j-jeva odločitev.");

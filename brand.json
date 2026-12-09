@@ -1,5 +1,5 @@
 {
-  "_opis": "Ime aplikacije na enem mestu. Za novo ime: node scripts/preimenuj.js <Ime> (glej skript). Prejšnja imena (legacy) ostanejo zaradi prenosa nastavitev, baze, piškotkov in bližnjic; test/ime.test.js prepreči, da bi se vrnila v kodo.",
+  "_opis": "Ime aplikacije na enem mestu. Za novo ime: node scripts/preimenuj.js <Ime> (glej skript). Prejšnja imena (legacy) ostanejo zaradi prenosa nastavitev, baze, piškotkov in bližnjic; test/accounts/ime.test.js prepreči, da bi se vrnila v kodo.",
   "name": "Evklid",
   "slug": "evklid",
   "env": "EVKLID",

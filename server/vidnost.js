@@ -4,7 +4,7 @@
 // - /o-evklidu: statična stran brez JavaScripta (public/o-evklidu.html, spremenljivke {{…}} in ikone {{i:ime}}),
 // - /zakaj-evklid: enaka tehnika (public/zakaj-evklid.html): kako Evklid preverja rezultate, natančnost
 //   (meritev iz docs/meritve/ samo, če je OBJAVI_MERITEV; zdaj ne) in primerjava pristopa s splošnimi klepetalniki, brez imen in cen tekmecev,
-// - structuredData(): schema.org za vstopno stran; public/index.html ga nosi zapisanega, test/vidnost.test.js
+// - structuredData(): schema.org za vstopno stran; public/index.html ga nosi zapisanega, test/jedro/vidnost.test.js
 //   preveri, da se ujema s cenikom (server/accounts/plans.js) in jeziki vmesnika.
 // Cene, dnevi preizkusa in število jezikov pridejo iz kode, da se strani ne razidejo s cenikom.
 // »Evklid« je tudi matematik: povsod pišemo »Evklid (evklid.app)« in »slovenski AI inštruktor«, nikoli samo »Euclid«.
@@ -279,7 +279,7 @@ export function structuredData() {
 
 // Vprašanja in odgovori strani »O Evklidu« kot schema.org FAQPage (isto besedilo, kot ga vidi obiskovalec).
 // Besedilo brez oznak. Oznake odstranjujemo, dokler se niz spreminja, in na koncu še vsak »<« ali »>«
-// (predloga v odgovorih ne uporablja entitet HTML; test/vidnost.test.js to preveri).
+// (predloga v odgovorih ne uporablja entitet HTML; test/jedro/vidnost.test.js to preveri).
 const strip = (html) => {
   let s = String(html);
   let prev;

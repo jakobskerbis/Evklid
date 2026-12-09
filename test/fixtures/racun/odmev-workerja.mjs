@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lažni »python« za test/racun-log.test.js (AUDIT-118): namesto SymPy vrne, kaj je prejel. Vsaka zahteva dobi
+// Lažni »python« za test/preverjanje/racun-log.test.js (AUDIT-118): namesto SymPy vrne, kaj je prejel. Vsaka zahteva dobi
 // ok false in »why« z ukazom, argumenti in izpisom, kot ga piše SymPy (log je tam naravni), da test brez Pythona vidi,
 // kaj je šlo v worker in kaj je server/racun.js naredil z odgovorom.
 import { createInterface } from "node:readline";

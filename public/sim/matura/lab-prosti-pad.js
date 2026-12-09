@@ -17,7 +17,7 @@ function poVisinah(rows) {
 // Žarek skozi sredino kroglice: pri prostem padu iz mirovanja je hitrost ob vratih v = 2h/t. Če žarek kroglico le oplazi,
 // zastre krajšo tetivo, zato je v = D/Δt prevelik (pri zamiku 2 mm za ~3 %, pri 3 mm za ~7 %). Pri nizkih vratih je
 // razmerje večje že zaradi zamika spusta, zato štejejo le višine od 0,5 m. Povprečje razmerij v·t/(2h) je pri
-// naravnanih vratih 0,98–1,01 (test/laboratorij-matura.test.js), meja 1,03.
+// naravnanih vratih 0,98–1,01 (test/laboratorij/laboratorij-matura.test.js), meja 1,03.
 export const SREDINA = 1.03;
 export function razmerjeHitrosti(rows) {
   const q = rows
@@ -37,7 +37,7 @@ export default {
   enote: [["m/s²", 1], ["cm/s²", 0.01], ["m/s", null], ["N", null]],
   // Skrben dijak (naravnana vrata, 5 višin od 0,2 do 2,0 m, vsaka dvakrat, povprečje, premica h(t²) skozi izhodišče) dobi
   // ~2 % premajhen g, ker časovnik začne teči ob izklopu magneta, kroglica pa se odlepi ~5 ms pozneje. Simulacija na 500
-  // vzorcih (test/laboratorij-matura.test.js): največ ~2,5 % od prave vrednosti.
+  // vzorcih (test/laboratorij/laboratorij-matura.test.js): največ ~2,5 % od prave vrednosti.
   tol: 0.025,
   resnica: () => G_LJ,
   // Prava vrednost je konstanta: rezultat se mora z izMeritev ujemati na tol (lab-matura.js → oceni).
