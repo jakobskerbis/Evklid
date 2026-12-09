@@ -110,7 +110,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 
 ## Profil A (ureja koordinator A)
 
-**Posodobljeno:** 2. 12. 2026, 13.25 UTC (koordinator A, nit »Prevzemi delo profila B«)
+**Posodobljeno:** 9. 12. 2026, 12.40 UTC (nit »Razdeli kodo po mapah«: najava); prej 2. 12. 2026, 13.25 UTC (koordinator A)
 
 ### Prevzem profila B (j, 2. 12. 2026 12.47: »Poišči vse sam, B-ju je zmanjkalo limita«)
 
@@ -137,6 +137,8 @@ Vsi združeni 2. 12.: #1299–#1303 (B1a, neodvisen pregled), #1304, #1296, #129
 - Nit »Dvigni kakovost AI-inštruktorja na 8,8« (3. 12., načrt na kartici j 9.30 UTC, testni zagoni API do 160 $ v decembru), veja `claude/project-thread-lnehf8`. Faza 0 (do 8. 12.) spreminja samo merjenje: nova `test/fixtures/zlati-nabor/v2.json` in `v2-skrito.enc`, `scripts/zlati-nabor-ocena.mjs` (nova merila, obstoječa nespremenjena), `scripts/meri-zlati-nabor.mjs`, `docs/zlati-nabor.md`, `test/zlati-nabor.test.js`. Poziva ne spreminja. F2–F5 (ne pred 11. 12.): `server/app.js`, `server/povzetek.js`; `server/sodba-koraka.js` in `server/live-check.js` le po dogovoru z nitjo »Prevzemi kalkulator«. Nit »Prevzemi delo profila B« (inštruktor, poziv) 3. 12. nima odprtih PR na teh datotekah.
   - 3. 12. 13.00 UTC: izhodišče v2 izmerjeno (#1333 združen, 660 ocen, 19,98 $). F4 na veji `claude/project-thread-lnehf8-f4`: `server/stopnja-namiga.js`, `server/napacne-predstave.js` kot skrite opombe v `server/app.js` (ob presolve/vajaOpomba); poziv nespremenjen; združitev ne pred 11. 12., na kartici j s 3 + 3 zagoni.
 - Nit »Povečaj pokritost matematičnega preverjanja« (6. 12.), veja `claude/project-thread-j48tdc`, PR #1384: nove `server/preverjanje/naloga.js`, `server/preverjanje/sodba-cas.js`, `scripts/generiraj-sodbe.mjs`, `test/sodba-cas.test.js`; skupna `server/app.js` (en blok pred `claim`, za stikalom `EVKLID_SODBA_CAS`, privzeto izklopljeno); `server/sodba-koraka.js` samo izvoz besedil opomb (dogovor z nitjo kalkulatorja 6. 12.); `scripts/pokritost-sodbe.mjs`. Morebitne nove operacije v `server/cas/worker.py` bodo najavljene posebej. Združitev le na kartici j.
+
+- Nit »Razdeli kodo po mapah za lažje recenzije« (9. 12., j: »Ves limit usmeri v čimboljšo razdelitev kode po mapah … in odpravo podvajanj«; načrt https://claude.ai/artifact/SFoFKPPyKfxuDjQ9aBEin2). Veje `claude/project-thread-d1yp8a*`. Premiki z orodjem `scripts/premakni.mjs` (#1409), ki popravi vse poti; vsebina datotek ostane, spremenijo se le poti uvozov. Zaporedje: (1) #1409 orodje; (2) `test/*.test.js` → `test/<področje>/` (vse datoteke; skupne `package.json` »test«, `scripts/razdeli-teste.mjs`, `.github/workflows/testi.yml` vzorec ponovitve); (3) `server/*.js` → `server/<področje>/` po en PR na področje (skupna `server/app.js`: samo vrstice `import`). **Datoteke drugih niti ostanejo na mestu, dokler lastnik ne pritrdi:** kalkulator (`server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, `server/practice/check.js`), skener (`server/scan.js`), Zvezek (`server/zvezek*.js`). Odprti PR na premaknjenih datotekah po združitvi le združijo `main` (git sledi preimenovanju); novi testi na vrhu `test/` delujejo naprej. Združitev vsakega koraka na kartici j.
 
 ### Osnutki profila A
 
