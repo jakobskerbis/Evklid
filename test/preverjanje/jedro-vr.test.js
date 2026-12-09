@@ -367,3 +367,53 @@ test("nabor SymPy: zamenjava, sistemi, dvojne neenačbe (0 napačnih, popačen o
   }
   assert.equal(odloceno, nabor.primeri.length);
 });
+
+test("sistemi linearnih enačb: točna Gaussova eliminacija", async () => {
+  const { primerjajSistem } = await import("../../server/preverjanje/jedro/sistemi.js");
+  const P = [
+    ["2x + y = 5; x - y = 1", "x = 2, y = 1", "enako"],
+    ["2x + y = 5 in x - y = 1", "(2, 1)", "enako"],
+    ["2x + y = 5; x - y = 1", "x = 1, y = 3", "oboje"],
+    ["x + y = 1; 2x + 2y = 3", "ni rešitve", "enako"],
+    ["x + y = 1; 2x + 2y = 2", "x = 0, y = 1", "manjka"],
+    ["x + y + z = 6; x - y = 0; x + z = 4", "x = 2, y = 2, z = 2", "enako"],
+    ["x + y + z = 6; x - y = 0; 2x + z = 7", "x = 2, y = 2, z = 3", "odvec"],
+    ["x + y + z = 6; x - y = 0; x + z = 4", "ni rešitve", "manjka"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajSistem(n, c).izid, e, `${n} | ${c}`);
+  // nelinearen člen in nejasen odgovor: brez sodbe
+  assert.throws(() => primerjajSistem("xy = 2; x + y = 3", "x = 1, y = 2"));
+  assert.throws(() => primerjajSistem("2x + y = 5; x - y = 1", "x = 2"));
+});
+
+test("kompleksne rešitve polinomskih enačb (tudi bikvadratne)", async () => {
+  const { primerjajKompleksno } = await import("../../server/preverjanje/jedro/kompleksne.js");
+  const P = [
+    ["x^2 + 2x + 5 = 0", "x = -1 ± 2i", "enako"],
+    ["x^2 + 2x + 5 = 0", "x₁ = -1 + 2i, x₂ = -1 - 2i", "enako"],
+    ["x^2 + 2x + 5 = 0", "x = -1 + 2i", "manjka"],
+    ["x^3 - 1 = 0", "x = 1 ali x = -1/2 ± (√3/2)i", "enako"],
+    ["x^3 - 1 = 0", "x = 1", "manjka"],
+    ["x^4 + 5x^2 + 4 = 0", "x = ±i ali x = ±2i", "enako"],
+    ["x^2 + 4 = 0", "x = 2 ali x = -2", "oboje"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajKompleksno(n, c).izid, e, `${n} | ${c}`);
+  // gnezdeni koreni (x^4 + 5x^2 + 3): brez sodbe
+  assert.throws(() => primerjajKompleksno("x^4 + 5x^2 + 3 = 0", "x = i"));
+});
+
+test("linearne enačbe s parametrom: splošna rešitev in izjeme", async () => {
+  const { primerjajParameter } = await import("../../server/preverjanje/jedro/parameter.js");
+  const P = [
+    ["ax = 3 + 2x", "za a ≠ 2: x = 3/(a - 2); za a = 2 ni rešitve", "enako"],
+    ["ax = 3 + 2x", "x = 3/(a - 2)", "manjka"],
+    ["ax = 3 + 2x", "x = 3/(a + 2); za a = 2 ni rešitve", "oboje"],
+    ["(a - 1)x = a^2 - 1", "za a ≠ 1: x = a + 1; za a = 1 vsak x", "enako"],
+    ["(a - 1)x = a^2 - 1", "za a ≠ 1: x = a + 1; za a = 1 ni rešitve", "oboje"],
+    ["(a^2 - 4)x = a - 2", "x = 1/(a + 2); za a = 2 vsak x; za a = -2 ni rešitve", "enako"],
+    ["x/a = 2", "za a ≠ 0: x = 2a; za a = 0 enačba ni definirana", "enako"],
+    // 0/a ni enako 0 pri a = 0
+    ["(a - 1)x = 0", "x = 0/a; za a = 1 vsak x", "oboje"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajParameter(n, c).izid, e, `${n} | ${c}`);
+});

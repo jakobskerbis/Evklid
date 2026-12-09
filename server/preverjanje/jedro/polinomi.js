@@ -54,8 +54,9 @@ function delitelji(n) {
   for (let d = 1n; d * d <= n; d++) if (n % d === 0n) out.push(d, n / d);
   return [...new Set(out)];
 }
-// Vse realne ničle (brez ponovitev), razvrščene. Napaka, ko ostanek brez racionalnih ničel ni stopnje <= 2.
-export function nicle(p) {
+// Racionalne ničle (izrek o racionalnih ničlah) in ostanek stopnje <= 2; napaka, ko ostanek višje stopnje nima
+// racionalnih ničel (z ohrani: true ostanek vrne). Vrne { racionalne: [števila], ostanek: polinom s celimi koeficienti }.
+export function racionalniRazcep(p, { ohrani = false } = {}) {
   p = pocisti(p);
   if (!p.length) throw Error("ničelni polinom");
   const out = [];
@@ -86,10 +87,18 @@ export function nicle(p) {
             break outer;
           }
         }
-    if (!najden) throw Error("ostanek brez racionalnih ničel");
+    if (!najden) {
+      if (ohrani) break;
+      throw Error("ostanek brez racionalnih ničel");
+    }
     out.push(R(najden));
     p = deli(p, najden);
   }
+  return { racionalne: out, ostanek: p };
+}
+// Vse realne ničle (brez ponovitev), razvrščene. Napaka, ko ostanek brez racionalnih ničel ni stopnje <= 2.
+export function nicle(p0) {
+  const { racionalne: out, ostanek: p } = racionalniRazcep(p0);
   if (p.length === 3) {
     const [c, b, a] = p;
     const D = qsub(qmul(b, b), qmul(Q(4n), qmul(a, c)));
