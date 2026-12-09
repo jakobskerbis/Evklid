@@ -125,7 +125,14 @@ export function popraviBesedilo(src, stara, nova, ctx) {
       const glava = lit.slice(0, j + 1);
       const cilj = P.normalize(P.join(staraMapa, glava)).replace(/\/$/, "");
       if (cilj.startsWith("..") || !(jeKoren(cilj) || jeMapa(cilj))) return null;
-      const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
+      let novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
+      // Začetek imena pred ${ (`./nujno-nabor-${k}.json`): če so se vse take datoteke premaknile v isto mapo, gre pot tja.
+      const zacetek = lit.slice(j + 1, i);
+      if (zacetek) {
+        const mapa = jeKoren(cilj) ? "." : cilj;
+        const kam = new Set([...dat].filter(([a]) => P.dirname(a) === mapa && P.basename(a).startsWith(zacetek)).map(([, b]) => P.dirname(b)));
+        if (kam.size === 1) novCilj = [...kam][0];
+      }
       if (!premaknjena && novCilj === cilj) return null;
       const nov = relativno(novaMapa, novCilj) + "/" + lit.slice(j + 1);
       return nov === lit ? null : nov;

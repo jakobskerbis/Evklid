@@ -133,6 +133,17 @@ test("premakni: ugotovitve pregleda #1409 (brez ./, niz »./«, tuja mapa dir, R
   assert.equal(pop("[pregled](" + "pregled.md#1)", "docs/a.md", "docs/navodila/a.md"), "[pregled](../pregled.md#1)");
 });
 
+test("premakni: predloga z začetkom imena (`./nabor-${k}.json`) sledi datotekam, ki so šle v isto mapo", () => {
+  const dat = new Map([
+    ["test/k.test.js", "test/i/k.test.js"],
+    ["test/n-d.json", "test/fixtures/n/n-d.json"],
+    ["test/n-e.json", "test/fixtures/n/n-e.json"],
+  ]);
+  const ctx = { dat, mape: new Map(), jeDatoteka: (p) => dat.has(p), jeMapa: (p) => p === "test", korenske: { re: null } };
+  const src = "new URL(`." + "/n-${k}.json`, import.meta.url)";
+  assert.equal(popraviBesedilo(src, "test/k.test.js", "test/i/k.test.js", ctx).besedilo, "new URL(`../fixtures/n/n-${k}.json`, import.meta.url)");
+});
+
 test("premakni: cilj je obstoječa mapa brez »/« → datoteka gre vanjo", () => {
   const { dat } = razsiriPremike([["server/urnik.js", "server/accounts"]], ["server/urnik.js", "server/accounts/billing.js"]);
   assert.equal(dat.get("server/urnik.js"), "server/accounts/urnik.js");
