@@ -855,6 +855,9 @@ def parse_set(text, x):
 def op_units(expr, claimed):
     """Fizikalni račun z enotami: »3.2*kg * 9.81*m/s^2 | 31.4*N«."""
     e, c = parse(expr, units=True), parse(claimed, units=True)
+    # neznana enota (»dg«, »mN«, ki jih ni v UNITS) postane simbol: ne vemo, ne »napačno«
+    if e.free_symbols or c.free_symbols:
+        raise Unsure("neznana enota")
     # odstotek je število (convert_to ga pusti kot enoto in bi 50 % ≠ 0,5)
     e, c = e.subs(U.percent, sp.Rational(1, 100)), c.subs(U.percent, sp.Rational(1, 100))
     base = [U.meter, U.kilogram, U.second, U.ampere, U.kelvin, U.mole, U.candela]

@@ -263,6 +263,18 @@ Znana omejitev (vključitev v app.js, ne ta modul): naloga, ki jo je inštruktor
 upošteva (DRUGA_NALOGA bere le zadnje sporočilo inštruktorja); verjetnejši izid je napačna zavrnitev pravilnega
 odgovora na vajo, redkeje potrditev.
 
+### Šestnajsti neodvisni pregled (Opus): 975 novih primerov
+
+Enačbe (definicijsko območje, tuje rešitve, absolutna vrednost, ulomljene, eksponentne, logaritemske), neenačbe,
+trigonometrija, sistemi, zaokroževanje, odvodi, integrali, razcep, ničle, teme in pretvorbe so zdržali brez lažne
+potrditve. Vseh 29 lažnih potrditev je imelo en vzrok: račun z enotami v nalogi z izrazom (»Izračunaj 2 dm · 3 m« →
+»6 dm^2«), kjer so se enote brale kot črke. Popravek: naloga z izrazom, ki vsebuje enote, nima sodbe (pretvorbe ostanejo
+na poti z enotami); worker pri neznani predponi enote (»dg«, »mN«, »kL«) vrne »ne vem« namesto »napačno«; negativna
+osnova z ulomljenim eksponentom (»(−8)^(2/3)«) nima sodbe. Po popravku na njegovih primerih: 0 lažnih potrditev od
+495 napačnih (pričakovano 0; manjše je boljše), 0 lažnih zavrnitev od 480 pravilnih, potrjenih 276 (večje je boljše).
+Pregledi 7–15 ostanejo čisti (razen znanih napačnih oznak). Razvojni nabori brez spremembe: matura 37/121, koraki
+14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 52/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

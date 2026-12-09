@@ -296,7 +296,15 @@ function zapisZa(t, re) {
  *   | "nicle" | "stacionarne" | "ekstrem" | "teme" | "pretvori" | null, ... , def: definicije funkcij, stopinje }
  * Tudi brez prepoznane vrste vrne definicije funkcij, točke in podatke (za sodbo vmesnih količin), če jih je kaj.
  */
+// Račun z enotami (»2 dm · 3 m«, »2,5 m + 30 cm«, »6 dm^3 : 2 dm«) v nalogi z izrazom: enote niso spremenljivke,
+// algebrska enakost ne pomeni fizikalne (šestnajsti pregled). Pretvorbe sodi pot »pretvori« z enotami.
+const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
 export function prepoznajNalogo(text) {
+  const out = prepoznajNalogoZapis(text);
+  if (out && ["izraz", "vrednost", "razstavi"].includes(out.vrsta) && ENOTA_V_RACUNU.test(izTeX(String(text || "")))) return null;
+  return out;
+}
+function prepoznajNalogoZapis(text) {
   const surovo = String(text || "");
   if (!surovo.trim() || surovo.length > 800) return null;
   const t = izTeX(surovo).replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim();
@@ -305,7 +313,7 @@ export function prepoznajNalogo(text) {
   // kotna funkcija golega celega števila brez enote (»sin 30 + 1«): stopinje ali radiani? Ni sodbe (deseti pregled).
   // dvoumen ali šolsko nedefiniran zapis (enajsti pregled): »log10 x« (lg 10·x?), »e^2x« (e^(2x)?), »x^1/2«, »1/2x«,
   // »0^0«, realni kubni koren negativnega števila (SymPy vzame kompleksnega)
-  if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|√\s*\(?\s*-|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*1\s*\/\s*\d/.test(t)) return null;
+  if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|√\s*\(?\s*-|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*-?\d+\s*\/\s*\d/.test(t)) return null;
   if (!stopinje && !/radian/iu.test(t) && /(?<!\p{L})(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?(?:[2-9]|\d{2,})(?![\d.,]*\s*[\p{L}π°(])/iu.test(t)) return null;
   const out = { def, stopinje, besedilo: t };
   const glagol = GLAGOL.test(t);

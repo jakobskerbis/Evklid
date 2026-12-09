@@ -624,3 +624,18 @@ test("petnajsti pregled: zavrnitev z znakom (∅, ✖, 🚫, (−)) nima sodbe",
   assert.equal(vrsta(await kasneje(K, "x = 3 ali x = -3")), "pravilno");
   assert.notEqual(vrsta(await kasneje(K, "x = ±3")), "napacno");
 });
+
+test("šestnajsti pregled: račun z enotami, neznana predpona enote, negativna osnova", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj 2 dm · 3 m. Dobil sem 6 dm^2"), prvo("Izračunaj 5 m · 20 cm. Dobil sem 100 cm^2"),
+    kasneje("Izračunaj 3 km · 2 m.", "6 km^2"), prvo("Izračunaj 1,5 m · 2 m · 30 cm. Dobil sem 90 cm^3"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Izračunaj 2 cm · 3 cm. Dobil sem 6 cm^2"), prvo("Izračunaj 2,5 m + 30 cm. Dobil sem 2,8 m"),
+    prvo("Pretvori 50 dg v g. Dobil sem 5 g"), prvo("Pretvori 5 mN v N. Dobil sem 0,005 N"),
+    prvo("Izračunaj (-8)^(2/3). Dobil sem 4"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Pretvori 2,5 km v m. Dobil sem 2500 m")), "pravilno");
+});
