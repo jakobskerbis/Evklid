@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = path.posix;
 
 // Besedilne datoteke, v katerih iščemo poti. Velike podatkovne datoteke brez poti preskočimo.
-const BESEDILO = /\.(m?js|cjs|tsx?|json|md|ya?ml|html|css|sh|py|bat|command|txt|toml|lean)$|(^|\/)(Dockerfile|CLAUDE\.md|\.gitignore|\.dockerignore)$/;
+const BESEDILO = /\.(m?js|cjs|tsx?|json|md|ya?ml|html|css|sh|py|bat|command|txt|toml|lean)$|(^|\/)(Dockerfile|CLAUDE\.md|\.gitignore|\.dockerignore|\.env\.example)$/;
 const PRESKOCI = /(^|\/)(node_modules|\.git)\/|^content\/lessons\/|^server\/university-extra\.js$|package-lock\.json$|\.min\.js$/;
 const NAJVEC = 3 * 1024 * 1024;
 // Datoteke, ki jih po CLAUDE.md spreminja samo njihova nit (kalkulator; UI/UX; Zvezek in skener po docs/koordinacija.md).
