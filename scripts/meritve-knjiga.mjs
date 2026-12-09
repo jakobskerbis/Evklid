@@ -160,7 +160,7 @@ export function besedilo(s, { meja = mejaZa(s.mesec), osnova = "" } = {}) {
   if (s.prej.length) v.push("", `Prejšnji meseci: ${s.prej.map((x) => `${imeMeseca(x.mesec)} ${dolarji(x.usd)}`).join("; ")}.`);
   v.push(
     "",
-    `Kako šteje: pred meritvijo se rezervira cela meja zagona (max_usd, največ ${NAJVEC_NA_ZAGON_USD} $); če bi mesec z njo presegel mejo, se meritev ne začne. Po uspešni meritvi rezervacijo zamenja strošek iz dnevnika: največji znesek za besedo »skupaj«, »strošek« ali »porabljeno« (ocena »najslabše …« pred zagonom ne šteje). Če zneska ni ali zagon ni uspel (napaka, prekinitev), šteje najmanj cela meja zagona. Če se plačani del ni začel, zagon ne šteje (v tabeli je z 0 $). Zagon šteje v mesec, v katerem se je začel (koledarski mesec po UTC). Mesečno mejo določa \`scripts/meritve-knjiga.mjs\` (pravilo j: ${MEJA_USD} $ na mesec).`,
+    `Kako šteje: pred meritvijo se rezervira cela meja zagona (max_usd, največ ${NAJVEC_NA_ZAGON_USD} $); če bi mesec z njo presegel mejo, se meritev ne začne. Po uspešni meritvi rezervacijo zamenja strošek iz dnevnika: največji znesek za besedo »skupaj«, »strošek« ali »porabljeno« (ocena »najslabše …« pred zagonom ne šteje). Če zneska ni ali zagon ni uspel (napaka, prekinitev), šteje najmanj cela meja zagona. Če se plačani del ni začel, zagon ne šteje (v tabeli je z 0 $). Zagon šteje v mesec, v katerem se je začel (koledarski mesec po UTC). Mesečno mejo določa \`scripts/meritve-knjiga.mjs\` (pravilo j: ${MEJA_USD} $ na mesec; izjeme po mesecih v MEJE_MESECEV).`,
     "",
     `<!-- knjiga-meritev ${JSON.stringify(s)} -->`,
   );
