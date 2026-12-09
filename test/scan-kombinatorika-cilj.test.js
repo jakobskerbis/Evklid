@@ -1,4 +1,4 @@
-// AUDIT-182 (j, generalna vaja 9. 12.): vpisana naloga »C(10,3)« je dobila cilj »odvod po C«, AI je odvajal konstanto
+// AUDIT-181 (j, generalna vaja 9. 12.): vpisana naloga »C(10,3)« je dobila cilj »odvod po C«, AI je odvajal konstanto
 // (0) in preverjanje odvoda je to potrdilo kot »Preverjeno«. Pravilno: kombinacija = 120, odvod brez neznank ne sme
 // biti nikoli »Preverjeno«.
 import test from "node:test";
@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { analyze, solve } from "../public/scan/solvecore.js";
 import { verifyAiFull } from "../server/scan.js";
 
-test("AUDIT-182: C(n,k) in V(n,k) sama sta račun (izračunaj), ne odvod po C ali V", () => {
+test("AUDIT-181: C(n,k) in V(n,k) sama sta račun (izračunaj), ne odvod po C ali V", () => {
   for (const t of ["C(10,3)", "C(10, 3)", "V(5,2)", "2*C(5,2)"]) {
     const info = analyze(t);
     assert.equal(info.type, "arith", t);
@@ -17,13 +17,13 @@ test("AUDIT-182: C(n,k) in V(n,k) sama sta račun (izračunaj), ne odvod po C al
   assert.equal(analyze("C(10,3)*x=240").v, "x");
 });
 
-test("AUDIT-182: brez celih števil ali s C kot neznanko ostane, kot je bilo", () => {
+test("AUDIT-181: brez celih števil ali s C kot neznanko ostane, kot je bilo", () => {
   assert.equal(analyze("C(x)").type, "expr");
   assert.equal(analyze("x^2+C").type, "expr");
   assert.equal(analyze("C(10,3)+C").type, "func"); // C je tudi neznanka: ne prepišemo
 });
 
-test("AUDIT-182: odvod naloge brez neznank ni nikoli »Preverjeno«", async () => {
+test("AUDIT-181: odvod naloge brez neznank ni nikoli »Preverjeno«", async () => {
   const r = await verifyAiFull("C(10,3)", { kind: "derivative", value: "0" }, { cas: false });
   assert.notEqual(r.status, "verified");
   assert.notEqual(r.status, "wrong");
