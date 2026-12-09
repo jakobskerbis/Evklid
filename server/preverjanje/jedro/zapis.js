@@ -60,7 +60,7 @@ export function razcleni(tokens, imena) {
         a = { t: "op", op, a, b: enoclen() };
         poDeljenju = op === "div";
       } else if (zacnePrimarno()) {
-        if (poDeljenju || pogled().t === "num") throw Error("dvoumno množenje");
+        if (poDeljenju || pogled().t === "num" || golEksponent) throw Error("dvoumno množenje");
         a = { t: "op", op: "mul", a, b: potenca() };
       } else return a;
     }
@@ -84,10 +84,14 @@ export function razcleni(tokens, imena) {
     return Math.max(1, ...["a", "b"].map((k) => moc(n[k])), ...(n.args || []).map(moc));
   };
   const imaSpr = (n) => !!n && typeof n === "object" && (n.t === "var" || ["a", "b"].some((k) => imaSpr(n[k])) || (n.args || []).some(imaSpr));
+  // »2^3x« je lahko 2^(3x) ali 8x: za potenco z golim številom v eksponentu ne sme slediti implicitni faktor
+  let golEksponent = false;
   function potenca() {
+    golEksponent = false;
     const a = primarno();
     if (je("^")) {
       i++;
+      golEksponent = pogled()?.t === "num" || (je("-") && tokens[i + 1]?.t === "num");
       const b = je("-") ? (i++, { t: "neg", a: primarno() }) : primarno();
       const p = { t: "op", op: "pow", a, b };
       if ((moc(b) > 1 && !imaSpr(b)) || moc(p) > 64) throw Error("gnezdena potenca");

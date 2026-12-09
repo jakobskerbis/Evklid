@@ -105,6 +105,8 @@ export function odgovorSistema(claim, sprem) {
   };
   const par = /^\(\s*([^()]+)\)$/.exec(s);
   if (par) {
+    // vrstni red v »(2, 1, 5)« je očiten le pri x, y, z ali a, b, c (ne pri mešanih imenih)
+    if (!sprem.every((v) => "xyz".includes(v)) && !sprem.every((v) => "abc".includes(v))) throw Error("vrstni red");
     const deli = par[1].split(",");
     if (deli.length !== sprem.length) throw Error("par");
     return Object.fromEntries(sprem.map((v, i) => [v, vred(deli[i])]));

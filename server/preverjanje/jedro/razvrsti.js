@@ -51,7 +51,8 @@ export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
   const n = String(naloga || "").trim();
   const o = String(odgovor || "").trim();
-  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n)) {
+  // »9!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
+  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /[\d)]\s*!+\s*$/.test(o)) {
     stevecBesedila.brezSodbe++;
     return null;
   }

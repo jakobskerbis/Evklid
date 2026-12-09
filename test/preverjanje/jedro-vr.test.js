@@ -624,6 +624,15 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["Reši sistem: x + y + 0z = 3; x - y = 1", "x = 2, y = 1"],
     ["Določi stacionarne točke funkcije f(x) = 5", "x = 0"],
     ["Reši enačbo ax = ((((99999/77777)^12)^12)^12)^12", "x = 1/a"],
+    // 5. pregled: dvoumni zapisi (»2^3x«, »9!« na koncu, prepisana naloga, vrstni red v paru, izrojen trikotnik)
+    ["Odvajaj funkcijo f(x) = 2^3x", "8"],
+    ["Reši sistem: 2^2x + y = 5; x - y = 0", "x = 1, y = 1"],
+    ["Izračunaj ∫_0^3 2x dx", "9!"],
+    ["Izračunaj razdaljo med točkama A(0, 0) in B(6, 0)", "3!"],
+    ["C(10, 3)", "C(10, 3)"],
+    ["2^3!", "64"],
+    ["Reši sistem: x + y = 3; x - y = 1; c = 5", "(5, 2, 1)"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(1, 1), C(2, 2)", "0"],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);

@@ -162,7 +162,7 @@ export function vrednost(izraz) {
         a = d ? deli(a, b) : zmnozi(a, b);
         poDeljenju = d;
       } else if (zacne()) {
-        if (poDeljenju || t[i].t === "num") throw Error("dvoumno množenje");
+        if (poDeljenju || t[i].t === "num" || t[i - 1]?.t === "num" && t[i - 2]?.v === "^") throw Error("dvoumno množenje");
         a = zmnozi(a, pot());
       } else return a;
     }
@@ -183,7 +183,9 @@ export function vrednost(izraz) {
     if (je("^")) {
       i++;
       const neg = je("-") ? (i++, true) : false;
-      const e = celo(fak(), "eksponent");
+      // »2^3!« je lahko 2^(3!) ali (2^3)!: brez sodbe
+      const e = celo(prim(), "eksponent");
+      if (je("!")) throw Error("dvoumna fakulteta v eksponentu");
       if (e > 64n) throw Error("eksponent");
       if (e === 0n && !a.size) throw Error("0^0");
       for (const q of a.values()) if ((bitov(q[0]) + bitov(q[1])) * Number(e) > 2 * MEJA_BITOV) throw Error("prevelika potenca");
@@ -269,6 +271,9 @@ export function vrednost(izraz) {
 export function primerjajVrednost(izraz, odgovor, podrocje = "splosno") {
   const a = vrednost(izraz);
   const s = String(odgovor).replace(/^\s*[A-Za-z]\w*\s*=\s*/, "");
+  // odgovor je vrednost (število, ulomek, koren, π), ne izraz naloge (»C(10, 3)«, »5!«, »2^10«): sicer brez sodbe
+  if (/[!^]|\b(?:C|V|P|binom)\s*\(/.test(s)) throw Error("odgovor ni vrednost");
+  if (s.replace(/\s+/g, "") === String(izraz).replace(/\s+/g, "")) throw Error("odgovor je prepisana naloga");
   const b = vrednost(s);
   const lean = LEAN_VREDNOSTI[podrocje] || LEAN_VREDNOSTI.splosno;
   if (enakaVrednost(a, b)) return { izid: "enako", lean };

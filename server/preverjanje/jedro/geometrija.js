@@ -121,6 +121,8 @@ function izracunaj(naloga) {
       const u = razlika(A, B);
       const w = razlika(A, C);
       const d = raz(krat(u[0], w[1]), krat(u[1], w[0]));
+      // točke na premici: »trikotnik ne obstaja« ali ploščina 0, odvisno od dogovora: brez sodbe
+      if (!d.size) throw Error("izrojen trikotnik");
       return { k, v: pol(koren(kvadrat(d))) };
     }
     case "naklon": {
