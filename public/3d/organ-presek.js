@@ -24,7 +24,42 @@ function vZanki(p, zanka) {
 // Oglišča se najprej zvarijo po položaju (šivi UV), točka preseka je vezana na rob mreže, zato se zanke sklenejo natanko.
 // Odprte verige (luknja v mreži, nemnogoteren rob) odpadejo. Vrne { zanke: [[x, y], …][], O, U, V } (2D v ravnini:
 // točka = O + x·U + y·V).
-export function zankePreseka(pos, idx, n, d, zvar = 2e-5, skleni = 0) {
+// Varjenje oglišč (enaka lega na zvar natančno → isto oglišče) in razdalje do ravnine za vsa oglišča mreže. Ključ je
+// številka iz zaokroženih koordinat (prej niz »x,y,z«: isto varjenje, a ~3× počasneje); pri prevelikem obsegu niz.
+function zvari(pos, n, d, zvar) {
+  const nv = pos.length / 3;
+  const q = new Float64Array(pos.length);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i++) {
+    const v = Math.round(pos[i] / zvar), c = i % 3;
+    q[i] = v;
+    if (v < lo[c]) lo[c] = v;
+    if (v > hi[c]) hi[c] = v;
+  }
+  const ry = hi[1] - lo[1] + 1, rz = hi[2] - lo[2] + 1;
+  const stevilka = (hi[0] - lo[0] + 1) * ry * rz < 2 ** 52;
+  const kljuci = new Map();
+  const w = new Uint32Array(nv);
+  const raz = [];
+  const prvi = [];
+  for (let i = 0; i < nv; i++) {
+    const k = stevilka ? ((q[i * 3] - lo[0]) * ry + (q[i * 3 + 1] - lo[1])) * rz + (q[i * 3 + 2] - lo[2]) : `${q[i * 3]},${q[i * 3 + 1]},${q[i * 3 + 2]}`;
+    let j = kljuci.get(k);
+    if (j === undefined) {
+      j = raz.length;
+      kljuci.set(k, j);
+      const r = n[0] * pos[i * 3] + n[1] * pos[i * 3 + 1] + n[2] * pos[i * 3 + 2] + d;
+      raz.push(Math.abs(r) < 1e-7 ? 1e-7 : r); // oglišče na ravnini: malenkost na ohranjeno stran
+      prvi.push(i);
+    }
+    w[i] = j;
+  }
+  return { w, raz, prvi };
+}
+
+// zvarjeno: predpomnilnik ({}), skupen vsem klicem za isto mrežo, ravnino in zvar (presekMreze: vsako telo združene
+// mreže posebej); varjenje vseh oglišč se tako izvede enkrat namesto pri vsakem telesu (prvi prerez pljuč).
+export function zankePreseka(pos, idx, n, d, zvar = 2e-5, skleni = 0, zvarjeno = null) {
   // hitro: mreža, ki je ravnina ne seka (vsa oglišča na isti strani), nima zank – brez varjenja oglišč
   let pod = false, nad = false;
   for (let f = 0; f < idx.length && !(pod && nad); f++) {
@@ -39,23 +74,12 @@ export function zankePreseka(pos, idx, n, d, zvar = 2e-5, skleni = 0) {
     const U = u.map((x) => x / l);
     return { zanke: [], O: n.map((x) => -d * x), U, V: kriz0(n, U) };
   }
-  const nv = pos.length / 3;
-  const kljuci = new Map();
-  const w = new Uint32Array(nv);
-  const raz = [];
-  const prvi = [];
-  for (let i = 0; i < nv; i++) {
-    const k = `${Math.round(pos[i * 3] / zvar)},${Math.round(pos[i * 3 + 1] / zvar)},${Math.round(pos[i * 3 + 2] / zvar)}`;
-    let j = kljuci.get(k);
-    if (j === undefined) {
-      j = raz.length;
-      kljuci.set(k, j);
-      const r = n[0] * pos[i * 3] + n[1] * pos[i * 3 + 1] + n[2] * pos[i * 3 + 2] + d;
-      raz.push(Math.abs(r) < 1e-7 ? 1e-7 : r); // oglišče na ravnini: malenkost na ohranjeno stran
-      prvi.push(i);
-    }
-    w[i] = j;
+  let zv = zvarjeno?.zv;
+  if (!zv) {
+    zv = zvari(pos, n, d, zvar);
+    if (zvarjeno) zvarjeno.zv = zv;
   }
+  const { w, raz, prvi } = zv;
   const u0 = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
   const kriz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const enota = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
@@ -328,16 +352,18 @@ export function presekMreze(pos, idx, n, d, { polno = false, ovoj = false, trak 
   if (cev) {
     // cevi: zanke vseh teles tkiva skupaj (zunanji obrisi), vsaka kot obroč s steno in svetlino
     const vse = [];
+    const zvarjeno = {};
     for (const del of typeof idx[0] === "number" ? [idx] : idx) {
-      const r = zankePreseka(pos, del, n, d, 2e-5, skleni);
+      const r = zankePreseka(pos, del, n, d, 2e-5, skleni, zvarjeno);
       os = { O: r.O, U: r.U, V: r.V };
       vse.push(...r.zanke.filter((z) => Math.abs(ploscina(z)) > najPloscina));
     }
     if (vse.length) cevniPresek(vse, os, cev, trianguliraj, polozaji, indeksi, vrste);
     return indeksi.length ? { polozaji: new Float32Array(polozaji), indeksi, vrste: new Float32Array(vrste), os } : null;
   }
+  const zvarjeno = {};
   for (const del of typeof idx[0] === "number" ? [idx] : idx) {
-    const { zanke, O, U, V } = zankePreseka(pos, del, n, d, 2e-5, skleni);
+    const { zanke, O, U, V } = zankePreseka(pos, del, n, d, 2e-5, skleni, zvarjeno);
     os = { O, U, V };
     let dobre = zanke.filter((z) => Math.abs(ploscina(z)) > najPloscina);
     if (povecaj !== 1) {

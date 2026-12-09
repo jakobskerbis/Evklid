@@ -264,3 +264,29 @@ test("n6: cev.najRazteg izpusti vzdolž prerezano drobno vejo, pregledovalnik ri
   assert.ok(j.tkiva.zolcnik.rezPresek.cev.plosko, "žolčnik: stena in ploska svetlina");
   assert.ok(src.includes("presek.plosko"), "ploska svetlina brez preliva");
 });
+
+// Prvi prerez pljuč (pregled PR): varjenje oglišč združene mreže se izvede enkrat za vsa telesa (prej pri vsakem telesu
+// znova čez vsa oglišča kosa) in s številskim ključem; zanke in presek morajo ostati do bita enaki.
+test("presek: skupno varjenje (zvarjeno) in številski ključ dasta iste zanke kot varjenje za vsako telo posebej", () => {
+  const telesa = [kvader([-2, -2, -2], [2, 2, 2]), kvader([-1, -1, -1], [1, 1, 1], true), kvader([3, 0, -1], [4.000001, 1, 1]), kvader([5, 5, 5], [6, 6, 6])];
+  const pos = [], deli = [];
+  for (const t of telesa) {
+    const b = pos.length / 3;
+    pos.push(...t.pos);
+    deli.push(Uint32Array.from(t.idx, (i) => i + b));
+  }
+  const P = new Float32Array(pos);
+  const n = [0.1, 0.2, 0.97].map((x, _, a) => x / Math.hypot(...a));
+  const zvarjeno = {};
+  for (const del of deli) {
+    const sam = zankePreseka(P, del, n, -0.3);
+    assert.deepEqual(zankePreseka(P, del, n, -0.3, 2e-5, 0, zvarjeno).zanke, sam.zanke);
+    // zvar 1e-12: obseg ključev > 2^52, niz kot prej; isto varjenje (oglišča se ne zlijejo drugače kot pri 2e-5 tu)
+    assert.deepEqual(zankePreseka(P, del, n, -0.3, 1e-12).zanke.map((z) => z.length), sam.zanke.map((z) => z.length));
+  }
+  assert.ok(zvarjeno.zv, "varjenje shranjeno za naslednja telesa");
+  assert.equal(zankePreseka(P, deli[3], n, -0.3, 2e-5, 0, zvarjeno).zanke.length, 0, "telo mimo ravnine");
+  const r = presekMreze(P, deli, n, -0.3, { trianguliraj: pahljaca, rob: 0.01 });
+  const r1 = deli.map((d) => presekMreze(P, d, n, -0.3, { trianguliraj: pahljaca, rob: 0.01 })).filter(Boolean);
+  assert.equal(r.indeksi.length, r1.reduce((s, x) => s + x.indeksi.length, 0));
+});
