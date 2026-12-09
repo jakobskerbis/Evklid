@@ -1,0 +1,2505 @@
+{
+"opis": "Naključne enačbe in neenačbe (racionalne, absolutna vrednost, koren, logaritmi, potence) in odgovori: pravilen, brez dela, z odvečno točko, s spremenjenim krajiščem. Pričakovani izid je izračunal SymPy solveset (neodvisno od jedra), 9. 12. 2026, /tmp/gen/g.py v niti »Priklopi ChatGPT-jevo jedro k sodbi SymPy«. Brez nalog z odstranljivo luknjo in 2·ln(u) = ln(v), kjer solveset ne upošteva šolskega definicijskega območja.",
+"primeri": [
+{
+"naloga": "2(x + 1)(x - 4) < -2",
+"claim": "3/2 - sqrt(21)/2 <= x < 3/2 + sqrt(21)/2",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 1) >= 6",
+"claim": "x <= -7/3",
+"e": "manjka"
+},
+{
+"naloga": "4^(2x + 1) = 1/2",
+"claim": "x = -1/2 - log(2)/(2*log(4)) ali x = -2",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x - 0)(x - 3) > 0",
+"claim": "0 <= x < 1 ali x > 3",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 2)(x - 2) >= 2",
+"claim": "x <= -sqrt(6) ali x >= sqrt(6)",
+"e": "enako"
+},
+{
+"naloga": "log_3(2x - 4) >= 0",
+"claim": "x >= 5/2 ali x = 9",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 3)(x - 3) = 0",
+"claim": "x = -1",
+"e": "manjka"
+},
+{
+"naloga": "(-x - 2)/(x - 3) <= 0",
+"claim": "x <= -2 ali x > 3 ali x = -6",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 4) < 1/2",
+"claim": "x <= -log(2)/log(4) + 4",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(x - 3) >= 1",
+"claim": "x >= 4",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 4) >= 0",
+"claim": "x >= -4",
+"e": "enako"
+},
+{
+"naloga": "2^(-x + 0) < 1/2",
+"claim": "x > 1 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 4)(x + 4) >= 2",
+"claim": "-sqrt(14) <= x <= sqrt(14) ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "3^(-x - 5) >= 27",
+"claim": "x <= -8 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x + 0) < x + 2",
+"claim": "x > -1 ali x = -2",
+"e": "odvec"
+},
+{
+"naloga": "4^(3x + 1) > 1/2",
+"claim": "x > -1/3 - log(2)/(3*log(4))",
+"e": "enako"
+},
+{
+"naloga": "Abs(-x - 2) > 3x + 2",
+"claim": "x <= 0",
+"e": "odvec"
+},
+{
+"naloga": "2(x - 0)(x + 4) >= 2",
+"claim": "x <= -sqrt(5) - 2 ali x >= -2 + sqrt(5) ali x = 0",
+"e": "odvec"
+},
+{
+"naloga": "(2x + 1)/(2x + 2) <= 0",
+"claim": "-1 < x <= -1/2",
+"e": "enako"
+},
+{
+"naloga": "log_3(2x - 4) >= 0",
+"claim": "x >= 5/2",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 5) > 0",
+"claim": "x < 5",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 3)(x + 1) < -2",
+"claim": "x <= -2 - sqrt(3) ali x > -2 + sqrt(3)",
+"e": "odvec"
+},
+{
+"naloga": "Abs(2x - 5) <= 0",
+"claim": "x = 5/2",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)(x - 0)(x - 3) = 0",
+"claim": "x = 0 ali x = 1 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "9^(2x + 1) = 1/3",
+"claim": "x = -1/2 - log(3)/(2*log(9)) ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x + 3)(x - 0) = 0",
+"claim": "x = -3 ali x = -2 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x + 3)(x - 0) >= 0",
+"claim": "-3 <= x <= -2 ali x >= 0 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "(-x + 0)/(2x - 3) <= 2",
+"claim": "x <= 6/5",
+"e": "manjka"
+},
+{
+"naloga": "(-x - 3)/(2x - 3) > 1",
+"claim": "0 <= x < 3/2",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 2)(x - 5) = 2",
+"claim": "x = 3 ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 3) >= -x + 5",
+"claim": "x >= 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x + 0) <= 2x + 4",
+"claim": "-4/5 <= x <= 4",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x - 1)(x - 2) <= 0",
+"claim": "x <= -2 ali 1 <= x <= 2",
+"e": "enako"
+},
+{
+"naloga": "(x + 4)/(x - 2) = (-2x - 5)/(3x + 3)",
+"claim": "x = -8/5 - 3*sqrt(6)/5 ali x = -8/5 + 3*sqrt(6)/5 ali x = 1",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 2)(x - 2) >= 2",
+"claim": "x < -sqrt(6) ali x >= sqrt(6)",
+"e": "manjka"
+},
+{
+"naloga": "Abs(x + 1) <= -2x + 1",
+"claim": "x <= 0",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 5) >= -x - 1",
+"claim": "x >= -3 ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "(2x - 2)/(2x + 2) <= 1",
+"claim": "x > -1 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 5) <= 3",
+"claim": "-5 <= x <= 4 ali x = 2",
+"e": "enako"
+},
+{
+"naloga": "Abs(-x - 1) < 3x - 4",
+"claim": "x > 5/2",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x + 1) <= 3x + 0",
+"claim": "x >= 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(-x + 1) < 2",
+"claim": "-1 <= x < 3",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x + 2)(x - 3) <= 0",
+"claim": "x <= 3",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x - 2) = 2x + 0",
+"claim": "x = 1/2 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(x + 5) >= 3x + 3",
+"claim": "-5 < x < -17/18 + sqrt(145)/18",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x + 1)(x - 0) = 0",
+"claim": "x = -3 ali x = -1",
+"e": "manjka"
+},
+{
+"naloga": "-1(x - 5)(x - 0) < -2",
+"claim": "x <= 5/2 - sqrt(33)/2 ali x > 5/2 + sqrt(33)/2",
+"e": "odvec"
+},
+{
+"naloga": "4^(2x - 3) < 2^(3x - 1)",
+"claim": "x < 5 ali x = -9",
+"e": "enako"
+},
+{
+"naloga": "9^(-2x + 0) >= 1",
+"claim": "x <= 0",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 2)(x - 3) = 0",
+"claim": "x = -2 ali x = 0 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "sqrt(-x + 3) >= x - 3",
+"claim": "x < 3",
+"e": "manjka"
+},
+{
+"naloga": "(-2x + 5)/(x + 0) > 2",
+"claim": "0 < x < 5/4 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "3^(x - 1) > 1/3",
+"claim": "x > 0 ali x = 9",
+"e": "enako"
+},
+{
+"naloga": "4^(2x + 3) <= 2^(3x + 3)",
+"claim": "x <= -3",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 2) < 4",
+"claim": "x < 3 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "2(x + 5)(x - 4) <= 2",
+"claim": "-sqrt(85)/2 - 1/2 <= x <= -1/2 + sqrt(85)/2",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 5)/(3x + 5) <= 1",
+"claim": "x <= -2 ali x > -5/3 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "(x - 2)/(2x - 1) > 2",
+"claim": "0 < x < 1/2 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "2(x - 5)(x - 2) >= 2",
+"claim": "x <= 7/2 - sqrt(13)/2 ali x >= sqrt(13)/2 + 7/2 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x + 3)(x - 1) <= 0",
+"claim": "x <= -3 ali -2 <= x <= 1",
+"e": "enako"
+},
+{
+"naloga": "2(x + 4)(x - 5) > 0",
+"claim": "x < -4 ali x > 5",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 3)(x + 2) < 0",
+"claim": "x < -2 ali x > 3 ali x = -2",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x - 4) >= 5",
+"claim": "x <= -9",
+"e": "manjka"
+},
+{
+"naloga": "3^(3x + 4) >= 1/3",
+"claim": "x >= -5/3",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 3)(x - 1) = 2",
+"claim": "x = -1 + sqrt(2) ali x = -sqrt(2) - 1",
+"e": "enako"
+},
+{
+"naloga": "3^(3x + 2) = 1/3",
+"claim": "x = -1",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 2) < 4",
+"claim": "x < 3",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 3) < 2",
+"claim": "-5 < x < -1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 0) < 1",
+"claim": "0 <= x < 1/2 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "(-2x + 2)/(x + 3) < 2",
+"claim": "x <= -3 ali x > -1",
+"e": "odvec"
+},
+{
+"naloga": "(-x - 4)/(2x - 4) < 2",
+"claim": "x < 4/5 ali x > 2 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 0)(x + 3) > 0",
+"claim": "-3 < x < -1",
+"e": "manjka"
+},
+{
+"naloga": "2(x + 1)(x - 2) >= -2",
+"claim": "x <= 1/2 - sqrt(5)/2",
+"e": "manjka"
+},
+{
+"naloga": "4^(2x + 3) <= 2^(3x + 3)",
+"claim": "x <= -3 ali x = -8",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x - 3)(x - 3) <= 0",
+"claim": "x <= 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 5)/(-2x + 2) < (3x + 4)/(x - 5)",
+"claim": "x < 1 ali x > 5 ali x = -7",
+"e": "enako"
+},
+{
+"naloga": "1(x - 0)(x + 1) >= 2",
+"claim": "x < -2 ali x >= 1",
+"e": "manjka"
+},
+{
+"naloga": "Abs(-x + 2) >= 2",
+"claim": "x <= 0 ali x >= 4 ali x = -5",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 3)(x - 3) <= 1",
+"claim": "x <= -2*sqrt(2) ali x >= 2*sqrt(2)",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x - 0)(x + 1) = 0",
+"claim": "x = -1",
+"e": "manjka"
+},
+{
+"naloga": "(-2x - 4)/(2x + 1) > (x - 5)/(-2x + 3)",
+"claim": "-sqrt(177)/4 - 11/4 < x < -1/2",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 3)(x - 0) > 0",
+"claim": "-3 < x < 0 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "4^(3x + 3) > 1/2",
+"claim": "x > -1 - log(2)/(3*log(4))",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x + 1) <= 3x + 0",
+"claim": "x >= 1 ali x = -3",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x + 4) = 0",
+"claim": "x = 4",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 3) <= 4",
+"claim": "x <= 4 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 0) < 2x + 4",
+"claim": "x >= 0",
+"e": "enako"
+},
+{
+"naloga": "log_2(-x - 3) = -1",
+"claim": "x = -7/2",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)/(-2x - 2) = (-x - 3)/(x - 3)",
+"claim": "x = -6 + sqrt(33) ali x = -6 - sqrt(33) ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "2^(-2x - 4) <= 2^(x - 4)",
+"claim": "x >= 0",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 5)(x + 1) < 2",
+"claim": "x <= -3 - sqrt(2) ali x > -3 + sqrt(2)",
+"e": "odvec"
+},
+{
+"naloga": "1(x - 0)(x + 3) < 0",
+"claim": "-3 < x < 0 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "(x - 3)/(-2x - 3) < 0",
+"claim": "x < -3/2",
+"e": "manjka"
+},
+{
+"naloga": "Abs(-x - 4) >= 5",
+"claim": "x <= -9 ali x >= 1",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 1)(x - 1) = 0",
+"claim": "x = -1 ali x = 0 ali x = 1",
+"e": "enako"
+},
+{
+"naloga": "lg(3x + 3) = -1",
+"claim": "x = -29/30 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 4)(x - 2) = -2",
+"claim": "x = -1 + sqrt(7) ali x = -sqrt(7) - 1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(-2x + 2) < 3",
+"claim": "-7/2 < x <= 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x - 3) = 3",
+"claim": "x = 0 ali x = 2 ali x = -6",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(-2x + 0) >= 1",
+"claim": "x < -1/2",
+"e": "manjka"
+},
+{
+"naloga": "Abs(x - 2) = x + 2",
+"claim": "x = 0",
+"e": "enako"
+},
+{
+"naloga": "2^(-x + 2) >= 1/2",
+"claim": "x <= 3 ali x = 2",
+"e": "enako"
+},
+{
+"naloga": "(-x - 3)/(2x + 1) < (x - 1)/(-2x - 4)",
+"claim": "-2 <= x < -13/11 ali x > -1/2",
+"e": "odvec"
+},
+{
+"naloga": "log_2(2x + 4) <= 2",
+"claim": "-2 < x <= 0 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "2(x + 5)(x + 2) > 2",
+"claim": "x <= -7/2 - sqrt(13)/2 ali x > -7/2 + sqrt(13)/2",
+"e": "odvec"
+},
+{
+"naloga": "(3x - 4)/(x + 5) >= 0",
+"claim": "x < -5 ali x >= 4/3 ali x = 1",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 5)(x - 2) <= 0",
+"claim": "x <= 2 ali x >= 5",
+"e": "enako"
+},
+{
+"naloga": "4^(2x + 4) = 8",
+"claim": "x = -3/2 + log(2)/(2*log(4)) ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "(x - 3)(x + 3)(x + 2) <= 0",
+"claim": "x < -3 ali -2 < x < 3",
+"e": "manjka"
+},
+{
+"naloga": "(x - 1)(x + 2)(x + 3) = 0",
+"claim": "x = -3 ali x = -2",
+"e": "manjka"
+},
+{
+"naloga": "(x + 1)(x + 2)(x - 2) <= 0",
+"claim": "x <= -2 ali -1 <= x <= 2",
+"e": "enako"
+},
+{
+"naloga": "2(x - 5)(x - 0) <= -1",
+"claim": "5/2 - sqrt(23)/2 < x < sqrt(23)/2 + 5/2",
+"e": "manjka"
+},
+{
+"naloga": "(x + 4)/(-2x + 3) = 1",
+"claim": "x = -1/3",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 2)(x + 3) <= 0",
+"claim": "x <= 2",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 5)/(x + 0) >= 0",
+"claim": "-5/2 < x < 0",
+"e": "manjka"
+},
+{
+"naloga": "(3x - 3)/(x - 4) < (2x - 3)/(2x - 4)",
+"claim": "0 < x < 7/4",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x + 3)(x + 1) = 0",
+"claim": "x = -3 ali x = -1 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "(x + 1)(x + 2)(x + 2) = 0",
+"claim": "x = -2 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x - 3)(x + 3) = 0",
+"claim": "x = -3 ali x = -2 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 4)(x + 4) >= 2",
+"claim": "-sqrt(14) <= x <= sqrt(14)",
+"e": "enako"
+},
+{
+"naloga": "2^(-2x + 0) = 1/2",
+"claim": "x = 1/2",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)/(-x + 1) >= 2",
+"claim": "0 <= x < 1 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 0)(x - 4) = -2",
+"claim": "x = 2 + sqrt(6)",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)/(x + 0) = 0",
+"claim": "x = -3",
+"e": "enako"
+},
+{
+"naloga": "log_3(-2x - 1) = -1",
+"claim": "x = -2/3 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(3x - 3) <= 0",
+"claim": "x = 1 ali x = -6",
+"e": "odvec"
+},
+{
+"naloga": "4^(-x - 3) = 1/2",
+"claim": "x = -3 + log(2)/log(4)",
+"e": "enako"
+},
+{
+"naloga": "log_3(x - 5) >= 1",
+"claim": "x >= 8 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "4^(-2x - 2) >= 2^(2x - 2)",
+"claim": "x <= -log(4)/(2*log(8))",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 4) >= 6",
+"claim": "x <= -10 ali x >= 2 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "2^(x + 4) < 2",
+"claim": "x <= -3",
+"e": "odvec"
+},
+{
+"naloga": "(x + 1)(x + 1)(x - 3) <= 0",
+"claim": "x <= 3 ali x = 5",
+"e": "odvec"
+},
+{
+"naloga": "(3x + 1)/(-2x - 2) <= 0",
+"claim": "x <= -1 ali x >= -1/3",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)/(2x - 4) > (-2x - 5)/(x + 3)",
+"claim": "x <= -3 ali -sqrt(71)/5 - 4/5 < x < -4/5 + sqrt(71)/5 ali x > 2",
+"e": "odvec"
+},
+{
+"naloga": "Abs(x + 5) = 2x + 5",
+"claim": "x = 0",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 1)(x - 5) > -2",
+"claim": "3 - sqrt(6) < x < sqrt(6) + 3 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)(x + 3)(x - 0) = 0",
+"claim": "x = -3 ali x = 0 ali x = 1 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "Abs(2x + 2) > -2x + 0",
+"claim": "x > -1/2",
+"e": "enako"
+},
+{
+"naloga": "2(x + 1)(x + 1) > 1",
+"claim": "x <= -1 - sqrt(2)/2 ali x > -1 + sqrt(2)/2",
+"e": "odvec"
+},
+{
+"naloga": "(x - 2)/(x + 2) <= (x - 5)/(-x - 2)",
+"claim": "-2 < x < 7/2",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(-x + 3) >= x - 3",
+"claim": "x <= 3 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 1)/(3x + 2) = 0",
+"claim": "x = -1/2",
+"e": "enako"
+},
+{
+"naloga": "(x + 5)/(x - 4) >= 2",
+"claim": "4 < x <= 13",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 0)(x - 4) = -2",
+"claim": "x = 2 + sqrt(6) ali x = 2 - sqrt(6)",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x - 1)(x - 2) > 0",
+"claim": "0 < x < 1 ali x > 2 ali x = 7",
+"e": "enako"
+},
+{
+"naloga": "1(x - 0)(x + 3) < -2",
+"claim": "-2 < x < -1 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-2x - 3) = 0",
+"claim": "x = -3/2 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x + 2)(x - 3) = 0",
+"claim": "x = -2 ali x = 3 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-2x - 4) < 2",
+"claim": "-3 <= x < -1",
+"e": "odvec"
+},
+{
+"naloga": "(x - 4)/(3x - 5) < 2",
+"claim": "x <= 6/5 ali x > 5/3",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-2x - 4) > 2",
+"claim": "x <= -3 ali x > -1",
+"e": "odvec"
+},
+{
+"naloga": "(3x + 3)/(x - 4) = 1",
+"claim": "x = -7/2",
+"e": "enako"
+},
+{
+"naloga": "2(x - 3)(x - 0) < 2",
+"claim": "3/2 - sqrt(13)/2 <= x < 3/2 + sqrt(13)/2",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x - 1)(x - 2) <= 0",
+"claim": "x < -2 ali 1 < x < 2",
+"e": "manjka"
+},
+{
+"naloga": "(x - 1)/(x + 3) = 2",
+"claim": "x = -7",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 5) = 2x + 5",
+"claim": "x = 0 ali x = 5",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(2x + 3) <= 3x - 5",
+"claim": "x >= sqrt(58)/9 + 16/9",
+"e": "enako"
+},
+{
+"naloga": "3^(-2x + 3) > 3^(-x - 3)",
+"claim": "x < 6 ali x = -8",
+"e": "enako"
+},
+{
+"naloga": "2(x - 5)(x + 3) < 0",
+"claim": "-3 <= x < 5",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x + 0) = 0",
+"claim": "x = 0",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)(x - 2)(x - 1) < 0",
+"claim": "x < 1 ali 1 < x < 2 ali x = -2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 5) >= 3x + 3",
+"claim": "-5 <= x <= -17/18 + sqrt(145)/18",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)/(-x + 1) >= 2",
+"claim": "0 <= x < 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(-x + 1) > -2x - 3",
+"claim": "x > -4 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "1(x + 1)(x + 4) = 0",
+"claim": "x = -4 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 2) = 3x - 3",
+"claim": "x = sqrt(109)/18 + 19/18",
+"e": "enako"
+},
+{
+"naloga": "lg(-x - 2) < 1",
+"claim": "-12 <= x < -2",
+"e": "odvec"
+},
+{
+"naloga": "3^(3x - 2) <= 1/3",
+"claim": "x <= 1/3",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 2)(x - 4) <= -1",
+"claim": "x <= 3 - sqrt(2) ali x >= sqrt(2) + 3",
+"e": "enako"
+},
+{
+"naloga": "(-x + 1)/(x - 5) > 2",
+"claim": "11/3 < x < 5",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 4) >= 2",
+"claim": "x <= -6 ali x >= -2",
+"e": "enako"
+},
+{
+"naloga": "2(x - 2)(x + 5) >= 2",
+"claim": "x <= -sqrt(53)/2 - 3/2",
+"e": "manjka"
+},
+{
+"naloga": "(x - 2)/(x + 2) <= (x - 5)/(-x - 2)",
+"claim": "-2 < x <= 7/2",
+"e": "enako"
+},
+{
+"naloga": "4^(-x - 5) = 2^(3x + 3)",
+"claim": "x = -13/5",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 5)/(x + 0) >= 0",
+"claim": "-5/2 <= x < 0",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x - 1) > 3",
+"claim": "x <= -2/3 ali x > 4/3",
+"e": "odvec"
+},
+{
+"naloga": "3^(x - 2) = 9",
+"claim": "x = 4",
+"e": "enako"
+},
+{
+"naloga": "(x + 4)/(x - 5) > 0",
+"claim": "x <= -4 ali x > 5",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)(x + 1)(x - 0) = 0",
+"claim": "x = -3 ali x = -1 ali x = 0 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "(x - 2)/(2x - 1) > 2",
+"claim": "0 <= x < 1/2",
+"e": "odvec"
+},
+{
+"naloga": "3^(2x + 0) >= 1/3",
+"claim": "x >= -1/2",
+"e": "enako"
+},
+{
+"naloga": "1(x - 1)(x + 1) < 0",
+"claim": "-1 < x < 1",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 3)(x + 1) <= 0",
+"claim": "x < -3 ali -1 < x < 3",
+"e": "manjka"
+},
+{
+"naloga": "-1(x - 0)(x - 1) < 0",
+"claim": "x < 0",
+"e": "manjka"
+},
+{
+"naloga": "(x - 1)(x - 0)(x + 3) > 0",
+"claim": "-3 < x < 0 ali x > 1 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 2)(x - 1) > -2",
+"claim": "x < -1",
+"e": "manjka"
+},
+{
+"naloga": "(x - 2)(x + 3)(x + 1) >= 0",
+"claim": "-3 < x < -1 ali x >= 2",
+"e": "manjka"
+},
+{
+"naloga": "(x - 3)(x - 3)(x - 3) = 0",
+"claim": "x = 3",
+"e": "enako"
+},
+{
+"naloga": "(-x + 1)/(x + 5) >= (x + 5)/(x - 5)",
+"claim": "-5 < x < 5 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "3^(2x + 0) <= 1/3",
+"claim": "x <= -1/2",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 0)(x - 2) > 0",
+"claim": "-3 < x < 0 ali x > 2",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)/(2x - 4) > (-2x - 5)/(x + 3)",
+"claim": "x < -3 ali -sqrt(71)/5 - 4/5 < x < -4/5 + sqrt(71)/5 ali x > 2 ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "4^(3x + 1) > 1/2",
+"claim": "x > -1/3 - log(2)/(3*log(4)) ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "4^(2x + 4) = 8",
+"claim": "x = -3/2 + log(2)/(2*log(4))",
+"e": "enako"
+},
+{
+"naloga": "3^(x + 0) = 1",
+"claim": "x = 0",
+"e": "enako"
+},
+{
+"naloga": "4^(-x + 5) > 2^(-x - 1)",
+"claim": "x < 11 ali x = 1",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 1)(x + 1) >= 0",
+"claim": "x = -1 ali x >= 0 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "lg(x + 2) >= 0",
+"claim": "x >= -1",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 3)(x + 2) = 0",
+"claim": "x = -3 ali x = -2 ali x = 3 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "(-x - 2)/(x + 3) = 2",
+"claim": "x = -8/3 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 3) = x + 3",
+"claim": "x = -3/2 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "(-x - 3)/(2x + 1) < (x - 1)/(-2x - 4)",
+"claim": "-2 < x < -13/11 ali x > -1/2 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 2)(x + 3) >= 0",
+"claim": "-3 <= x <= -1",
+"e": "manjka"
+},
+{
+"naloga": "4^(-x + 0) < 4",
+"claim": "x > -1 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 0)(x - 2) > 0",
+"claim": "-3 <= x < 0 ali x > 2",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)(x + 1)(x - 1) > 0",
+"claim": "-3 < x < -1 ali x > 1",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x - 1)(x - 2) > 0",
+"claim": "-2 < x < 1 ali x > 2 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "4^(-x - 3) = 1/2",
+"claim": "x = -3 + log(2)/log(4) ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 5)(x + 2) > -1",
+"claim": "3/2 - sqrt(53)/2 < x < 3/2 + sqrt(53)/2 ali x = 1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x - 5) >= -x + 5",
+"claim": "x >= 5",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)(x + 3)(x - 0) = 0",
+"claim": "x = -3 ali x = 0 ali x = 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 2) = 2",
+"claim": "x = -4 ali x = 0 ali x = -6",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x - 0)(x + 3) <= 0",
+"claim": "x < -3 ali -2 < x < 0",
+"e": "manjka"
+},
+{
+"naloga": "3^(-x + 2) >= 3",
+"claim": "x <= 1",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 3)(x + 1) = 0",
+"claim": "x = -3 ali x = -1 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "log_3(3x - 2) < 2",
+"claim": "2/3 < x < 11/3 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "2(x + 1)(x - 2) >= -1",
+"claim": "x <= 1/2 - sqrt(7)/2 ali x >= 1/2 + sqrt(7)/2 ali x = -2",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 3)(x - 1) = 2",
+"claim": "x = -1 + sqrt(2)",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 1)(x + 1) > 0",
+"claim": "-3 < x < -1 ali x > 1",
+"e": "enako"
+},
+{
+"naloga": "9^(-2x - 4) = 1/3",
+"claim": "x = -2 + log(3)/(2*log(9))",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x + 3)(x - 3) = 0",
+"claim": "x = -3",
+"e": "manjka"
+},
+{
+"naloga": "9^(-x + 4) = 1",
+"claim": "x = 4 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 1)(x - 2) >= -2",
+"claim": "x <= 0 ali x >= 1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 2) >= 2",
+"claim": "x >= 1 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "(-x + 1)/(x - 5) > 2",
+"claim": "11/3 < x < 5 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x - 0)(x - 1) >= 0",
+"claim": "x >= 0",
+"e": "enako"
+},
+{
+"naloga": "(-2x + 1)/(-2x - 1) = 0",
+"claim": "x = 1/2",
+"e": "enako"
+},
+{
+"naloga": "2^(-2x + 2) < 1/2",
+"claim": "x > 3/2",
+"e": "enako"
+},
+{
+"naloga": "9^(-x + 3) = 3^(-x - 1)",
+"claim": "x = 7 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "(x - 0)(x - 0)(x + 1) = 0",
+"claim": "x = -1 ali x = 0 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "lg(-x + 2) > 2",
+"claim": "x < -98",
+"e": "enako"
+},
+{
+"naloga": "(-x - 3)/(-2x + 1) > 1",
+"claim": "1/2 <= x < 4",
+"e": "odvec"
+},
+{
+"naloga": "3^(-x + 4) > 3^(x + 1)",
+"claim": "x < 3/2",
+"e": "enako"
+},
+{
+"naloga": "2^(x - 2) > 1",
+"claim": "x > 2",
+"e": "enako"
+},
+{
+"naloga": "1(x - 1)(x - 0) >= 0",
+"claim": "x <= 0",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 1)(x - 2) > 0",
+"claim": "-1 < x < 2",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 4)(x + 2) > 0",
+"claim": "-2 < x < 4 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(x + 4) >= x - 2",
+"claim": "-4 < x < 5",
+"e": "manjka"
+},
+{
+"naloga": "log_2(2x + 1) + log_2(2x + 1) = 1",
+"claim": "x = -1/2 + sqrt(2)/2",
+"e": "enako"
+},
+{
+"naloga": "9^(2x + 3) < 1/3",
+"claim": "x < -3/2 - log(3)/(2*log(9))",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x + 1) = 4",
+"claim": "x = -5/2 ali x = 3/2",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 5)(x - 0) < -2",
+"claim": "x < 5/2 - sqrt(33)/2",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 3)(x + 1) <= 0",
+"claim": "x <= -3 ali -1 <= x <= 3 ali x = 2",
+"e": "enako"
+},
+{
+"naloga": "log_2(2x + 0) = -1",
+"claim": "x = 1/4 ali x = 1",
+"e": "odvec"
+},
+{
+"naloga": "(x - 3)(x - 3)(x - 3) <= 0",
+"claim": "x <= 3 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x - 1)(x - 2) > 0",
+"claim": "0 < x < 1 ali x > 2",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x + 5) = 6",
+"claim": "x = -11/3",
+"e": "manjka"
+},
+{
+"naloga": "-1(x - 5)(x + 5) = 1",
+"claim": "x = -2*sqrt(6)",
+"e": "manjka"
+},
+{
+"naloga": "3^(-x + 1) = 9",
+"claim": "x = -1 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "Abs(-2x - 2) > 3x - 1",
+"claim": "x < 3 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "(-2x + 2)/(2x + 1) = 2",
+"claim": "x = 0",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 1)(x - 5) > -2",
+"claim": "3 - sqrt(6) <= x < sqrt(6) + 3",
+"e": "odvec"
+},
+{
+"naloga": "(-2x - 2)/(2x - 5) >= 1",
+"claim": "3/4 <= x < 5/2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 3) <= -2x + 1",
+"claim": "-3/2 < x < 3/4 - sqrt(17)/4",
+"e": "manjka"
+},
+{
+"naloga": "9^(x - 4) = 1/3",
+"claim": "x = -log(3)/log(9) + 4 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 4)(x - 2) = -2",
+"claim": "x = -1 + sqrt(7) ali x = -sqrt(7) - 1 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "(x - 2)(x - 2)(x - 0) < 0",
+"claim": "x <= 0",
+"e": "odvec"
+},
+{
+"naloga": "(-x - 2)/(x - 3) <= 0",
+"claim": "x < -2 ali x > 3",
+"e": "manjka"
+},
+{
+"naloga": "2(x - 4)(x + 2) = -2",
+"claim": "x = 1 - 2*sqrt(2) ali x = 1 + 2*sqrt(2) ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "(x + 1)(x + 2)(x + 1) < 0",
+"claim": "x < -2 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "2(x + 1)(x + 4) >= -2",
+"claim": "x < -5/2 - sqrt(5)/2 ali x >= -5/2 + sqrt(5)/2",
+"e": "manjka"
+},
+{
+"naloga": "Abs(-2x + 1) < x + 2",
+"claim": "-1/3 < x < 3",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 3) = 2^(3x - 3)",
+"claim": "x = -3",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 4)/(-2x + 0) > 0",
+"claim": "x <= -2 ali x > 0",
+"e": "odvec"
+},
+{
+"naloga": "Abs(2x - 4) = 4",
+"claim": "x = 0 ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 2)(x - 1) = 1",
+"claim": "x = -1/2 + sqrt(5)/2 ali x = -sqrt(5)/2 - 1/2 ali x = -6",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)(x - 1)(x + 3) >= 0",
+"claim": "x = -3 ali x >= 1 ali x = 6",
+"e": "enako"
+},
+{
+"naloga": "(x - 2)(x + 3)(x + 2) = 0",
+"claim": "x = -3 ali x = -2",
+"e": "manjka"
+},
+{
+"naloga": "2(x + 2)(x + 1) = 2",
+"claim": "x = -3/2 - sqrt(5)/2",
+"e": "manjka"
+},
+{
+"naloga": "log_2(-x + 2) < 0",
+"claim": "1 <= x < 2",
+"e": "odvec"
+},
+{
+"naloga": "4^(2x + 4) <= 1/2",
+"claim": "x <= -2 - log(2)/(2*log(4)) ali x = 2",
+"e": "odvec"
+},
+{
+"naloga": "2(x - 5)(x - 0) <= -1",
+"claim": "5/2 - sqrt(23)/2 <= x <= sqrt(23)/2 + 5/2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 4) >= 3x + 3",
+"claim": "-2 < x < -8/9 + sqrt(19)/9",
+"e": "manjka"
+},
+{
+"naloga": "Abs(x - 2) >= -2x + 2",
+"claim": "x >= 0",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 5)(x + 4) > -2",
+"claim": "1/2 - sqrt(89)/2 < x < 1/2 + sqrt(89)/2 ali x = 7",
+"e": "odvec"
+},
+{
+"naloga": "2^(x - 4) < 1",
+"claim": "x <= 4",
+"e": "odvec"
+},
+{
+"naloga": "(x - 2)(x - 1)(x - 2) <= 0",
+"claim": "x < 1 ali x = 2",
+"e": "manjka"
+},
+{
+"naloga": "2(x + 1)(x - 4) < -2",
+"claim": "3/2 - sqrt(21)/2 < x < 3/2 + sqrt(21)/2",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)/(-x - 1) = 0",
+"claim": "x = -2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(3x + 0) = 3",
+"claim": "x = 3",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 2) = 2",
+"claim": "x = 2 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)(x - 3)(x - 2) > 0",
+"claim": "-3 < x < 2",
+"e": "manjka"
+},
+{
+"naloga": "2^(2x - 3) = 1/2",
+"claim": "x = 1 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "3^(2x + 0) = 1/3",
+"claim": "x = -1/2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(3x - 2) >= 4",
+"claim": "x >= 6",
+"e": "enako"
+},
+{
+"naloga": "9^(-2x + 0) >= 1/3",
+"claim": "x <= log(3)/(2*log(9))",
+"e": "enako"
+},
+{
+"naloga": "sqrt(-x - 4) >= 3x + 1",
+"claim": "x <= -4 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 0) > 0",
+"claim": "x < 0 ali x > 0 ali x = 1",
+"e": "enako"
+},
+{
+"naloga": "3^(-2x + 0) = 1/3",
+"claim": "x = 1/2",
+"e": "enako"
+},
+{
+"naloga": "2^(-x - 5) > 2",
+"claim": "x <= -6",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x - 1) > 3",
+"claim": "x < -2/3 ali x > 4/3 ali x = -4",
+"e": "enako"
+},
+{
+"naloga": "2(x + 2)(x - 1) = -2",
+"claim": "x = -1/2 + sqrt(5)/2 ali x = -sqrt(5)/2 - 1/2 ali x = 3",
+"e": "odvec"
+},
+{
+"naloga": "4^(x - 2) < 1/2",
+"claim": "x < -log(2)/log(4) + 2",
+"e": "enako"
+},
+{
+"naloga": "lg(-x + 2) > 2",
+"claim": "x < -98 ali x = -6",
+"e": "odvec"
+},
+{
+"naloga": "1(x + 3)(x - 5) = 0",
+"claim": "x = -3",
+"e": "manjka"
+},
+{
+"naloga": "Abs(-2x - 3) = 0",
+"claim": "x = -3/2",
+"e": "enako"
+},
+{
+"naloga": "9^(-x + 3) < 1",
+"claim": "x > 3",
+"e": "enako"
+},
+{
+"naloga": "2(x + 5)(x - 4) <= 2",
+"claim": "-sqrt(85)/2 - 1/2 < x < -1/2 + sqrt(85)/2",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(-x + 2) > 4",
+"claim": "x < -14 ali x = -2",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x + 2)(x - 0) <= 0",
+"claim": "x <= -2 ali 0 <= x <= 1",
+"e": "enako"
+},
+{
+"naloga": "log_3(x + 1) = 1",
+"claim": "x = 2",
+"e": "enako"
+},
+{
+"naloga": "1(x - 0)(x + 3) < -2",
+"claim": "-2 < x < -1",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 3)/(-x + 4) < 1",
+"claim": "-7 <= x < 4",
+"e": "odvec"
+},
+{
+"naloga": "(x + 5)/(3x - 4) < 1",
+"claim": "x <= 4/3 ali x > 9/2",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(-2x + 1) = 2",
+"claim": "x = -3/2",
+"e": "enako"
+},
+{
+"naloga": "(-x - 4)/(2x - 4) < 2",
+"claim": "x < 4/5 ali x > 2",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x - 0)(x - 0) > 0",
+"claim": "x > 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 2)(x - 1)(x - 2) <= 0",
+"claim": "x <= 1",
+"e": "manjka"
+},
+{
+"naloga": "log_2(3x + 2) = 2",
+"claim": "x = 2/3",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 5) > 0",
+"claim": "x < 5 ali x > 5 ali x = 8",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)/(x + 3) > 1",
+"claim": "x < -3",
+"e": "enako"
+},
+{
+"naloga": "2(x + 5)(x - 1) > 1",
+"claim": "x < -sqrt(38)/2 - 2",
+"e": "manjka"
+},
+{
+"naloga": "4^(x - 2) > 2^(x + 3)",
+"claim": "x > 7",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x + 2)(x - 3) = 0",
+"claim": "x = -2 ali x = -1 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x + 0) = -2x + 4",
+"claim": "x = -4 ali x = 4/5 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "1(x - 2)(x - 0) < 1",
+"claim": "1 - sqrt(2) < x < 1 + sqrt(2) ali x = 5",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)/(-2x - 5) = 1",
+"claim": "x = -8/3 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(2x + 0) <= 2",
+"claim": "0 <= x <= 2 ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "(-x + 3)/(-2x - 3) < 0",
+"claim": "-3/2 < x < 3",
+"e": "enako"
+},
+{
+"naloga": "(-x - 2)/(3x + 2) <= (-2x - 4)/(x - 3)",
+"claim": "-2 <= x <= -7/5 ali -2/3 < x < 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)/(-x + 3) < 1",
+"claim": "x < 3 ali x > 3 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "log_3(2x - 3) = 2",
+"claim": "x = 6",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x + 1)(x - 3) > 0",
+"claim": "x > 3 ali x = 7",
+"e": "enako"
+},
+{
+"naloga": "9^(x + 4) < 9",
+"claim": "x < -3 ali x = 2",
+"e": "odvec"
+},
+{
+"naloga": "2^(-x + 2) >= 4",
+"claim": "x <= 0 ali x = -5",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 0) = 5",
+"claim": "x = -5 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 4)(x - 4) = 2",
+"claim": "x = sqrt(14) ali x = -sqrt(14) ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "(-2x + 5)/(2x + 2) = (-x + 3)/(-2x + 2)",
+"claim": "x = 3/2 - sqrt(57)/6 ali x = sqrt(57)/6 + 3/2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(-x + 4) = 2x + 1",
+"claim": "x = -5/8 + sqrt(73)/8 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x - 2)(x + 1) = 0",
+"claim": "x = -1 ali x = 1 ali x = 2",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 3)(x - 3) = 0",
+"claim": "x = -1 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "2(x - 1)(x - 2) = 1",
+"claim": "x = 3/2 - sqrt(3)/2 ali x = sqrt(3)/2 + 3/2 ali x = 2",
+"e": "odvec"
+},
+{
+"naloga": "(x + 1)(x + 2)(x + 1) < 0",
+"claim": "x < -2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(-x + 4) = 2x + 1",
+"claim": "x = -5/8 + sqrt(73)/8",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x - 3) >= -1",
+"claim": "x >= 3",
+"e": "enako"
+},
+{
+"naloga": "(3x - 5)/(-2x + 1) < 1",
+"claim": "x <= 1/2 ali x > 6/5",
+"e": "odvec"
+},
+{
+"naloga": "(x - 3)(x + 2)(x + 2) = 0",
+"claim": "x = -2 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "9^(-2x + 5) = 3^(x + 5)",
+"claim": "x = 1",
+"e": "enako"
+},
+{
+"naloga": "2(x + 4)(x + 2) < 0",
+"claim": "-4 < x < -2 ali x = 0",
+"e": "odvec"
+},
+{
+"naloga": "9^(2x + 1) = 1/3",
+"claim": "x = -1/2 - log(3)/(2*log(9))",
+"e": "enako"
+},
+{
+"naloga": "2^(-2x + 2) = 2^(2x + 0)",
+"claim": "x = 1/2",
+"e": "enako"
+},
+{
+"naloga": "2(x - 5)(x + 4) > 1",
+"claim": "x < 1/2 - sqrt(83)/2",
+"e": "manjka"
+},
+{
+"naloga": "(x - 3)/(3x - 3) <= 1",
+"claim": "x <= 0",
+"e": "manjka"
+},
+{
+"naloga": "2(x - 3)(x + 5) >= -1",
+"claim": "x <= -sqrt(62)/2 - 1",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(-2x - 5) >= 2",
+"claim": "x <= -9/2",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x - 3)(x + 3) = 0",
+"claim": "x = -3",
+"e": "manjka"
+},
+{
+"naloga": "(x - 0)(x + 3)(x - 0) <= 0",
+"claim": "x <= -3",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(2x + 1) > x - 4",
+"claim": "-1/2 < x < sqrt(10) + 5",
+"e": "manjka"
+},
+{
+"naloga": "(x + 2)(x + 2)(x - 3) = 0",
+"claim": "x = -2",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(2x - 3) <= 2x - 1",
+"claim": "x >= 3/2 ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "(x + 0)/(x - 2) < (-2x + 3)/(x + 2)",
+"claim": "-2 < x < 2",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 3) <= x - 2",
+"claim": "x >= 5/2 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "Abs(x - 1) <= 2x - 2",
+"claim": "x >= 1",
+"e": "enako"
+},
+{
+"naloga": "(x + 3)(x + 2)(x + 3) <= 0",
+"claim": "x <= -2",
+"e": "enako"
+},
+{
+"naloga": "9^(3x + 1) = 1/3",
+"claim": "x = -1/3 - log(3)/(3*log(9))",
+"e": "enako"
+},
+{
+"naloga": "9^(-2x + 4) >= 3",
+"claim": "x <= -log(3)/(2*log(9)) + 2",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 4)/(-x + 4) < 2",
+"claim": "x < 4",
+"e": "enako"
+},
+{
+"naloga": "2^(-2x - 4) <= 2^(x - 4)",
+"claim": "x >= 0 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x - 2)(x - 1) < 0",
+"claim": "x < 1",
+"e": "manjka"
+},
+{
+"naloga": "(-2x - 4)/(-x + 4) < 2",
+"claim": "x <= 4",
+"e": "odvec"
+},
+{
+"naloga": "9^(3x - 4) = 3^(-x + 5)",
+"claim": "x = 13/7",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 1)(x - 1) = 0",
+"claim": "x = -1 ali x = 0",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(3x + 1) = x + 0",
+"claim": "x = 3/2 + sqrt(13)/2 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "4^(-2x + 2) = 4",
+"claim": "x = 1/2 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "log_2(3x + 2) > -1",
+"claim": "x > -1/2 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "(x - 0)(x + 1)(x - 1) = 0",
+"claim": "x = -1 ali x = 0 ali x = 1 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x + 3) <= 6",
+"claim": "-3 < x < 9",
+"e": "manjka"
+},
+{
+"naloga": "(x - 0)(x - 2)(x - 2) < 0",
+"claim": "x <= 0",
+"e": "odvec"
+},
+{
+"naloga": "4^(3x - 5) = 2",
+"claim": "x = log(2)/(3*log(4)) + 5/3",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)(x - 1)(x - 3) = 0",
+"claim": "x = 1 ali x = 3 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 5)/(3x + 5) <= 1",
+"claim": "x < -2 ali x > -5/3",
+"e": "manjka"
+},
+{
+"naloga": "Abs(3x + 2) < x + 3",
+"claim": "-5/4 <= x < 1/2",
+"e": "odvec"
+},
+{
+"naloga": "lg(2x + 4) < 1",
+"claim": "-2 < x < 3 ali x = -1",
+"e": "enako"
+},
+{
+"naloga": "(x - 2)/(3x + 0) > 2",
+"claim": "-2/5 < x < 0",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x - 3)(x - 0) = 0",
+"claim": "x = -2 ali x = 0 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "Abs(-x - 3) <= 6",
+"claim": "-9 < x < 3",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 3)(x - 3) <= 1",
+"claim": "x <= -2*sqrt(2) ali x >= 2*sqrt(2) ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x + 2) > -2x + 2",
+"claim": "x > 1/4",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 4) >= 0",
+"claim": "x >= -2 ali x = 6",
+"e": "enako"
+},
+{
+"naloga": "1(x + 5)(x - 5) <= 0",
+"claim": "-5 <= x <= 5",
+"e": "enako"
+},
+{
+"naloga": "1(x - 0)(x + 3) < 0",
+"claim": "-3 <= x < 0",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)(x + 1)(x - 3) <= 0",
+"claim": "x <= -2 ali -1 <= x <= 3 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "(3x - 2)/(x + 0) > (-x - 2)/(x + 3)",
+"claim": "x < -3 ali -sqrt(177)/8 - 9/8 < x < 0",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 3)(x + 3) = 0",
+"claim": "x = -3 ali x = 3 ali x = 1",
+"e": "odvec"
+},
+{
+"naloga": "(x + 2)/(x + 0) = (2x + 1)/(x + 2)",
+"claim": "x = -1 ali x = 4 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "(x - 0)(x + 1)(x + 3) < 0",
+"claim": "x <= -3 ali -1 < x < 0",
+"e": "odvec"
+},
+{
+"naloga": "(3x - 2)/(x + 4) >= 2",
+"claim": "x <= -4 ali x >= 10",
+"e": "odvec"
+},
+{
+"naloga": "(x - 1)(x + 1)(x - 1) >= 0",
+"claim": "x >= -1",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 3)(x - 1) < 0",
+"claim": "x < -1",
+"e": "manjka"
+},
+{
+"naloga": "(3x + 5)/(3x - 2) < 2",
+"claim": "x < 2/3",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(3x - 3) = 2",
+"claim": "x = 7/3",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 3)(x + 1) > 0",
+"claim": "x > 3 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(2x + 1) > x - 4",
+"claim": "-1/2 <= x < sqrt(10) + 5 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(-x - 3) > 3",
+"claim": "x < -12",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 5)(x - 1) = 1",
+"claim": "x = -2 + 2*sqrt(2) ali x = -2*sqrt(2) - 2 ali x = -1",
+"e": "odvec"
+},
+{
+"naloga": "sqrt(3x - 1) = 5",
+"claim": "x = 26/3 ali x = 2",
+"e": "odvec"
+},
+{
+"naloga": "2^(x - 4) < 2^(3x + 0)",
+"claim": "x > -2 ali x = -5",
+"e": "odvec"
+},
+{
+"naloga": "-1(x + 2)(x - 4) = 0",
+"claim": "x = -2 ali x = 4",
+"e": "enako"
+},
+{
+"naloga": "(x + 2)(x - 1)(x - 2) > 0",
+"claim": "-2 <= x < 1 ali x > 2",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 0) >= -2x + 1",
+"claim": "x < -1 ali x >= 1/5",
+"e": "manjka"
+},
+{
+"naloga": "(2x + 5)/(2x - 2) >= 1",
+"claim": "x > 1",
+"e": "enako"
+},
+{
+"naloga": "(x - 1)/(x - 5) = 2",
+"claim": "x = 9",
+"e": "enako"
+},
+{
+"naloga": "4^(-x - 4) >= 1/2",
+"claim": "x <= -4 + log(2)/log(4)",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x - 1)(x + 2) >= 0",
+"claim": "-2 < x < 0 ali x >= 1",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 0)(x - 1) = 0",
+"claim": "x = -3 ali x = 0 ali x = 1 ali x = -8",
+"e": "odvec"
+},
+{
+"naloga": "(3x - 3)/(x - 4) >= (3x + 2)/(-2x + 3)",
+"claim": "x <= 25/18 - sqrt(589)/18 ali 3/2 < x <= sqrt(589)/18 + 25/18 ali x > 4 ali x = 9",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x + 0) < 1",
+"claim": "-1/2 < x < 1/2",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 2) = 2",
+"claim": "x = -4 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "3^(x - 1) > 1/3",
+"claim": "x > 0",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x + 2)(x + 2) < 0",
+"claim": "x < -2",
+"e": "manjka"
+},
+{
+"naloga": "(x - 3)(x - 3)(x - 3) = 0",
+"claim": "x = 3 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "9^(3x + 0) >= 3^(-x - 2)",
+"claim": "x >= -2/7",
+"e": "enako"
+},
+{
+"naloga": "3^(x - 3) > 1",
+"claim": "x > 3 ali x = -9",
+"e": "odvec"
+},
+{
+"naloga": "9^(-x - 2) > 1",
+"claim": "x < -2 ali x = -9",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x + 1)(x + 1) >= 0",
+"claim": "x = -1",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 3)(x - 3) >= 0",
+"claim": "-3 <= x <= 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x + 3)(x - 1) = 0",
+"claim": "x = -3 ali x = 1 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "3^(3x - 2) <= 1/3",
+"claim": "x < 1/3",
+"e": "manjka"
+},
+{
+"naloga": "Abs(-x + 1) >= 2x + 0",
+"claim": "x <= 1/3",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x + 5) > -2x + 0",
+"claim": "x < -5",
+"e": "manjka"
+},
+{
+"naloga": "2(x + 5)(x - 1) < -2",
+"claim": "-2*sqrt(2) - 2 <= x < -2 + 2*sqrt(2)",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 0) <= 4",
+"claim": "-4/3 < x < 4/3",
+"e": "manjka"
+},
+{
+"naloga": "Abs(2x - 3) = 3",
+"claim": "x = 0 ali x = 3 ali x = -3",
+"e": "odvec"
+},
+{
+"naloga": "Abs(3x + 5) = 4",
+"claim": "x = -3",
+"e": "manjka"
+},
+{
+"naloga": "log_3(-2x + 3) = 2",
+"claim": "x = -3",
+"e": "enako"
+},
+{
+"naloga": "lg(x + 4) < 0",
+"claim": "-4 < x < -3 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "2^(2x + 0) <= 1/2",
+"claim": "x <= -1/2 ali x = -8",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 3)(x + 1) < -2",
+"claim": "x < -2 - sqrt(3) ali x > -2 + sqrt(3)",
+"e": "enako"
+},
+{
+"naloga": "(-x + 4)/(3x + 2) = 1",
+"claim": "x = 1/2",
+"e": "enako"
+},
+{
+"naloga": "3^(2x - 1) > 9",
+"claim": "x > 3/2",
+"e": "enako"
+},
+{
+"naloga": "(3x - 5)/(-2x + 1) < 1",
+"claim": "x < 1/2 ali x > 6/5",
+"e": "enako"
+},
+{
+"naloga": "(-2x - 3)/(-x + 3) >= 0",
+"claim": "x < -3/2 ali x > 3",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 2)(x + 3) <= 0",
+"claim": "x <= 2 ali x = -3",
+"e": "enako"
+},
+{
+"naloga": "2(x - 2)(x + 5) <= 0",
+"claim": "-5 <= x <= 2",
+"e": "enako"
+},
+{
+"naloga": "(-2x + 4)/(-x + 2) >= 2",
+"claim": "x < 2 ali x > 2 ali x = -6",
+"e": "enako"
+},
+{
+"naloga": "(x - 3)(x - 2)(x + 1) = 0",
+"claim": "x = -1 ali x = 2 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 0)(x - 3)(x - 0) = 0",
+"claim": "x = 0 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "(x - 5)/(-2x - 5) < 2",
+"claim": "x < -5/2 ali x > -1",
+"e": "enako"
+},
+{
+"naloga": "sqrt(2x + 4) = 5",
+"claim": "x = 21/2",
+"e": "enako"
+},
+{
+"naloga": "1(x - 2)(x + 5) = -1",
+"claim": "x = -3/2 + 3*sqrt(5)/2 ali x = -3*sqrt(5)/2 - 3/2 ali x = 1",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-2x + 3) = 4",
+"claim": "x = -1/2",
+"e": "manjka"
+},
+{
+"naloga": "2^(-2x + 2) >= 2^(x + 5)",
+"claim": "x <= -1 ali x = -5",
+"e": "enako"
+},
+{
+"naloga": "Abs(2x + 3) <= 2",
+"claim": "-5/2 <= x <= -1/2 ali x = -7",
+"e": "odvec"
+},
+{
+"naloga": "(x + 1)/(2x - 4) >= 1",
+"claim": "2 < x <= 5 ali x = 9",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-2x - 2) = -2x + 1",
+"claim": "x = -1/4 ali x = -3",
+"e": "odvec"
+},
+{
+"naloga": "2(x + 3)(x - 0) <= -1",
+"claim": "-3/2 - sqrt(7)/2 <= x <= -3/2 + sqrt(7)/2 ali x = 6",
+"e": "odvec"
+},
+{
+"naloga": "3^(-x + 2) <= 3^(x - 3)",
+"claim": "x >= 5/2",
+"e": "enako"
+},
+{
+"naloga": "log_3(-x - 2) = 1",
+"claim": "x = -5 ali x = -2",
+"e": "odvec"
+},
+{
+"naloga": "-1(x + 3)(x + 5) <= -2",
+"claim": "x < -4 - sqrt(3) ali x >= -4 + sqrt(3)",
+"e": "manjka"
+},
+{
+"naloga": "(x - 1)(x - 3)(x - 3) <= 0",
+"claim": "x <= 1",
+"e": "manjka"
+},
+{
+"naloga": "(-2x + 2)/(-2x + 3) > 2",
+"claim": "3/2 < x < 2 ali x = 5",
+"e": "odvec"
+},
+{
+"naloga": "Abs(2x - 4) <= 6",
+"claim": "-1 <= x <= 5",
+"e": "enako"
+},
+{
+"naloga": "2(x + 3)(x - 2) >= 2",
+"claim": "x < -sqrt(29)/2 - 1/2 ali x >= -1/2 + sqrt(29)/2",
+"e": "manjka"
+},
+{
+"naloga": "(-x + 1)/(x - 2) >= 2",
+"claim": "5/3 <= x < 2",
+"e": "enako"
+},
+{
+"naloga": "(x + 1)(x - 2)(x + 3) >= 0",
+"claim": "-3 < x < -1 ali x >= 2",
+"e": "manjka"
+},
+{
+"naloga": "(2x - 1)/(-x + 1) <= (3x + 2)/(3x - 1)",
+"claim": "x <= 1/3 - sqrt(2)/3 ali 1/3 < x <= 1/3 + sqrt(2)/3",
+"e": "manjka"
+},
+{
+"naloga": "2^(x + 5) = 4",
+"claim": "x = -3",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 4) > 2",
+"claim": "x < 2 ali x > 6 ali x = 4",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)(x + 3)(x - 0) >= 0",
+"claim": "x = -3 ali x >= 0",
+"e": "enako"
+},
+{
+"naloga": "1(x - 1)(x - 0) >= 0",
+"claim": "x < 0 ali x >= 1",
+"e": "manjka"
+},
+{
+"naloga": "(3x + 1)/(-2x - 3) >= 2",
+"claim": "-3/2 < x < -1",
+"e": "manjka"
+},
+{
+"naloga": "(2x + 5)/(-x + 5) >= 2",
+"claim": "5/4 < x < 5",
+"e": "manjka"
+},
+{
+"naloga": "(2x + 2)/(-x - 2) < 2",
+"claim": "x < -2",
+"e": "manjka"
+},
+{
+"naloga": "-1(x + 5)(x + 2) >= -2",
+"claim": "-7/2 - sqrt(17)/2 <= x <= -7/2 + sqrt(17)/2 ali x = 3",
+"e": "odvec"
+},
+{
+"naloga": "(x + 3)/(-2x - 5) = 1",
+"claim": "x = -8/3",
+"e": "enako"
+},
+{
+"naloga": "(-x + 3)/(2x + 5) > (-x + 1)/(-2x - 2)",
+"claim": "-5/2 < x < 1/8 - sqrt(177)/8 ali -1 < x < 1/8 + sqrt(177)/8 ali x = 0",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 5) <= -x - 3",
+"claim": "x <= -4",
+"e": "enako"
+},
+{
+"naloga": "(-x + 3)/(2x + 5) > (-x + 1)/(-2x - 2)",
+"claim": "-5/2 < x < 1/8 - sqrt(177)/8",
+"e": "manjka"
+},
+{
+"naloga": "(-x - 3)/(2x + 4) <= 0",
+"claim": "x <= -3 ali x > -2 ali x = 6",
+"e": "enako"
+},
+{
+"naloga": "Abs(x + 5) <= -x - 3",
+"claim": "x < -4",
+"e": "manjka"
+},
+{
+"naloga": "sqrt(-2x + 1) > x - 2",
+"claim": "x < 1/2",
+"e": "manjka"
+},
+{
+"naloga": "(-2x - 4)/(-2x + 0) > 0",
+"claim": "x < -2",
+"e": "manjka"
+},
+{
+"naloga": "(x + 3)(x - 0)(x - 2) = 0",
+"claim": "x = -3 ali x = 0 ali x = 2",
+"e": "enako"
+},
+{
+"naloga": "4^(-2x - 1) <= 2^(-2x - 3)",
+"claim": "x >= 1/2",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 4) = 2",
+"claim": "x = 2 ali x = 6",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x - 3) = x - 5",
+"claim": "x = 7 ali x = -4",
+"e": "odvec"
+},
+{
+"naloga": "Abs(-x - 5) < -2x - 4",
+"claim": "x <= -3",
+"e": "odvec"
+},
+{
+"naloga": "(x - 3)(x - 3)(x + 2) = 0",
+"claim": "x = -2 ali x = 3 ali x = 0",
+"e": "odvec"
+},
+{
+"naloga": "-1(x - 4)(x + 2) >= 2",
+"claim": "1 - sqrt(7) <= x <= 1 + sqrt(7)",
+"e": "enako"
+},
+{
+"naloga": "(2x + 0)/(x - 4) < (-2x - 3)/(x - 2)",
+"claim": "9/8 - sqrt(273)/8 < x < 2",
+"e": "manjka"
+},
+{
+"naloga": "9^(x - 4) = 1/3",
+"claim": "x = -log(3)/log(9) + 4",
+"e": "enako"
+},
+{
+"naloga": "4^(x + 5) <= 2^(x + 4)",
+"claim": "x < -6",
+"e": "manjka"
+},
+{
+"naloga": "(x - 0)(x - 1)(x + 2) >= 0",
+"claim": "-2 <= x <= 0 ali x >= 1",
+"e": "enako"
+},
+{
+"naloga": "Abs(x - 4) = 1",
+"claim": "x = 3 ali x = 5",
+"e": "enako"
+},
+{
+"naloga": "(-x - 2)/(x + 3) = 2",
+"claim": "x = -8/3",
+"e": "enako"
+},
+{
+"naloga": "1(x - 1)(x - 2) = 2",
+"claim": "x = 0 ali x = 3",
+"e": "enako"
+},
+{
+"naloga": "lg(2x - 4) = -1",
+"claim": "x = 41/20 ali x = 8",
+"e": "odvec"
+},
+{
+"naloga": "Abs(2x + 4) = 0",
+"claim": "x = -2",
+"e": "enako"
+},
+{
+"naloga": "-1(x + 2)(x - 4) = 0",
+"claim": "x = -2",
+"e": "manjka"
+},
+{
+"naloga": "(x + 2)(x + 3)(x - 1) <= 0",
+"claim": "x < -3 ali -2 < x < 1",
+"e": "manjka"
+},
+{
+"naloga": "2^(x + 5) < 1/2",
+"claim": "x < -6 ali x = -7",
+"e": "enako"
+},
+{
+"naloga": "9^(x + 1) < 1/3",
+"claim": "x < -1 - log(3)/log(9) ali x = 2",
+"e": "odvec"
+},
+{
+"naloga": "Abs(x + 4) = 2",
+"claim": "x = -6 ali x = -2",
+"e": "enako"
+},
+{
+"naloga": "1(x - 1)(x - 3) <= -1",
+"claim": "x = 2",
+"e": "enako"
+},
+{
+"naloga": "sqrt(x - 1) = 0",
+"claim": "x = 1",
+"e": "enako"
+},
+{
+"naloga": "-1(x - 1)(x + 3) = -1",
+"claim": "x = -1 + sqrt(5) ali x = -sqrt(5) - 1",
+"e": "enako"
+},
+{
+"naloga": "(3x - 3)/(x - 5) < 1",
+"claim": "-1 < x < 5",
+"e": "enako"
+},
+{
+"naloga": "2^(x - 1) <= 1",
+"claim": "x <= 1",
+"e": "enako"
+},
+{
+"naloga": "4^(x - 3) = 2",
+"claim": "x = log(2)/log(4) + 3",
+"e": "enako"
+},
+{
+"naloga": "Abs(3x - 2) = -x + 5",
+"claim": "x = -3/2 ali x = 7/4",
+"e": "enako"
+}
+]
+}

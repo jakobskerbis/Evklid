@@ -32,6 +32,32 @@ test("jedro presodi končne odgovore v rešeni obliki", async () => {
     ["cos(2x) = -1/2", "x = pi/3 + kπ", "manjka"],
     ["sin(x) = 0", "x = kπ", "enako"],
     ["sin(x) = 0", "x = 2kπ", "manjka"],
+    // točna celična razdelitev (jedro/resi.js): absolutna vrednost, vsote logaritmov, višje stopnje, skupna osnova
+    ["Abs(2x - 1) = 5", "x = 3 ali x = -2", "enako"],
+    ["Abs(2x - 1) = 5", "x = 3", "manjka"],
+    ["Abs(x - 1) = 2x + 4", "x = -1", "enako"],
+    ["Abs(x - 1) = 2x + 4", "x = -5 ali x = -1", "odvec"],
+    ["Abs(x - 3) >= 2", "x <= 1 ali x >= 5", "enako"],
+    ["Abs(x - 3) < 2", "1 <= x < 5", "odvec"],
+    ["x^3 - 4x = 0", "x = 0 ali x = 2 ali x = -2", "enako"],
+    ["x^3 - 4x = 0", "x = 2 ali x = -2", "manjka"],
+    ["x^4 - 5x^2 + 4 = 0", "x = 1 ali x = -1 ali x = 2 ali x = -2", "enako"],
+    ["lg(x) + lg(x - 3) = 1", "x = 5", "enako"],
+    ["lg(x) + lg(x - 3) = 1", "x = 5 ali x = -2", "odvec"],
+    ["log_2(x+3) - log_2(x-1) = 2", "x = 7/3", "enako"],
+    ["2 ln(x) = ln(x + 6)", "x = 3", "enako"],
+    ["lg(x^2) = 2", "x = 10", "manjka"],
+    ["lg(x - 1) < 1", "1 < x < 11", "enako"],
+    ["x/(x-2) - 1/(x+2) = 8/(x^2 - 4)", "x = -3", "enako"],
+    ["2/(x - 1) - 1/(x + 1) = 4/(x^2 - 1)", "x = 1", "odvec"],
+    ["(x^2 - 1)/(x - 1) = 0", "x = -1 ali x = 1", "odvec"],
+    ["sqrt(x+5) + x = 7", "x = 4", "enako"],
+    ["sqrt(2x+1) = sqrt(x+4)", "x = 3", "enako"],
+    ["sqrt(x) < 2", "x < 4", "odvec"],
+    ["9^x = 27", "x = 3/2", "enako"],
+    ["9^x = 27", "x = 3", "oboje"],
+    ["2^(x^2 - 1) = 8", "x = 2 ali x = -2", "enako"],
+    ["(1/2)^x > 4", "x < -2", "enako"],
   ];
   for (const [n, c, e, obm] of P) assert.equal(await izid(n, c, obm), e, `${n} | ${c}`);
 });
@@ -40,10 +66,11 @@ test("dvoumen ali nepodprt zapis: jedro ne sodi", async () => {
   const P = [
     ["x/2x = 1", "x = 1"], // »x/2x« je dvoumen
     ["log(x, 2) = 3", "x = 8"], // vrstni red argumentov ni enoznačen
-    ["Abs(2x - 1) = 5", "x = 3 ali x = -2"], // absolutna vrednost še ni podprta
     ["2sin^2 x - 5 sin(x) + 2 = 0", "x = pi/6"],
     ["x^2 + y = 1", "x = 1"], // druga spremenljivka
-    ["x^3 - 4x = 0", "x = 0 ali x = 2 ali x = -2"], // stopnja > 2 v jedru še ni
+    ["x^3 - 2 = 0", "x = 1"], // ostanek brez racionalnih ničel: točnih ničel ne znamo
+    ["2^x = 3", "x = 1"], // 3 ni potenca 2
+    ["sqrt(x) + sqrt(x + 1) = 3", "x = 16/9"], // dva korena v vsoti
     ["x^2 - 5x + 6 = 0", "x = 2, 3"], // seznam brez »ali«
     ["x^2 - 5x + 6 = 0", "x ≈ 2"],
     ["ln(x) = 1", "x = e"],
@@ -219,4 +246,31 @@ test("od začetka do konca: sodbaCas z jedrom, ko SymPy ne utegne", async () => 
     if (old === undefined) delete process.env.EVKLID_JEDRO_VR;
     else process.env.EVKLID_JEDRO_VR = old;
   }
+});
+
+test("točno jedro (jedro/resi.js) se ujema s SymPy solveset na 500 naključnih nalogah", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { primerjaj } = await import("../../server/preverjanje/jedro/resi.js");
+  const { primeri } = JSON.parse(readFileSync(new URL("../fixtures/preverjanje/jedro-resi-sympy.json", import.meta.url), "utf8"));
+  let odlocenih = 0;
+  for (const p of primeri) {
+    const iv = intervaliOdgovora(p.claim, "x");
+    if (!iv) continue;
+    let r;
+    try {
+      r = primerjaj(p.naloga, iv, "x").izid;
+    } catch {
+      continue; // brez sodbe je dovoljeno
+    }
+    odlocenih++;
+    assert.equal(r, p.e, `${p.naloga} | ${p.claim}`);
+  }
+  assert.ok(odlocenih >= 450, `odločenih ${odlocenih}`);
+});
+
+test("šolsko definicijsko območje: odstranljiva luknja in 2·ln(u) = ln(v)", async () => {
+  assert.equal(await izid("(x - 5)(x + 1)/(x - 5) >= -3", "x >= -4"), "odvec"); // x = 5 ni v območju
+  assert.equal(await izid("(x - 5)(x + 1)/(x - 5) >= -3", "-4 <= x < 5 ali x > 5"), "enako");
+  assert.equal(await izid("2ln(3x + 2) = ln(2x + 5)", "x = -5/9 + sqrt(34)/9"), "enako");
+  assert.equal(await izid("2ln(3x + 2) = ln(2x + 5)", "x = -5/9 + sqrt(34)/9 ali x = -5/9 - sqrt(34)/9"), "odvec");
 });
