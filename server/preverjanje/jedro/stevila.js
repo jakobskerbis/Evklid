@@ -29,7 +29,6 @@ export const qneg = (a) => [-a[0], a[1]];
 export const qzero = (a) => a[0] === 0n;
 export const qsign = (a) => (a[0] < 0n ? -1 : a[0] > 0n ? 1 : 0);
 export const qeq = (a, b) => a[0] === b[0] && a[1] === b[1];
-export const qcmp = (a, b) => qsign(qsub(a, b));
 export const qstr = (a) => (a[1] === 1n ? `${a[0]}` : `${a[0]}/${a[1]}`);
 export function qread(s) {
   const m = /^(-?\d+)(?:\/(\d+))?$/.exec(String(s));
@@ -92,7 +91,7 @@ export const R = (p) => ({ p, q: NIC, m: 1n });
 export const jeRac = (x) => qzero(x.q);
 function kvadratnoProsto(n) {
   // n > 0: n = s²·m, vrne [s, m]
-  if (n > 10n ** 14n) throw Error("prevelik koren");
+  if (n > 10n ** 10n) throw Error("prevelik koren");
   let s = 1n;
   let m = n;
   for (let f = 2n; f * f <= m; f++) {
@@ -147,7 +146,7 @@ export function ssign(x) {
 }
 export const sjeEnak = (a, b) => qeq(a.p, b.p) && qeq(a.q, b.q) && (jeRac(a) || a.m === b.m);
 
-// Približek ⌊x·10^40⌋ z napako največ 2 enoti.
+// Približek ⌊x·10^40⌋ z napako največ 4 enote (zaokrožitev p in |q|√m, nato deljenje).
 const S = 10n ** 40n;
 function floorDiv(a, b) {
   const q = a / b;
@@ -156,15 +155,16 @@ function floorDiv(a, b) {
 export function priblizek(x) {
   const p = floorDiv(x.p[0] * S, x.p[1]);
   if (jeRac(x)) return p;
-  const r = isqrt(x.m * S * S); // √m·S
-  return p + floorDiv(x.q[0] * r, x.q[1]);
+  // |q₀|·√m·S točno zaokroženo navzdol (napaka < 1), nato deljenje z imenovalcem q₁
+  const t = isqrt(x.q[0] * x.q[0] * x.m * S * S);
+  return p + floorDiv(x.q[0] < 0n ? -t - 1n : t, x.q[1]);
 }
 // Točna primerjava; pri različnih korenih prek približka, sicer napaka (ne ugibamo).
 export function scmp(a, b) {
   if (jeRac(a) || jeRac(b) || a.m === b.m) return ssign(ssub(a, b));
   const d = priblizek(a) - priblizek(b);
-  if (d > 8n) return 1;
-  if (d < -8n) return -1;
+  if (d > 32n) return 1;
+  if (d < -32n) return -1;
   throw Error("preblizu");
 }
 // Racionalno število strogo med a < b (za vzorčno točko celice).
@@ -172,11 +172,11 @@ export function med(a, b) {
   if (jeRac(a) && jeRac(b)) return qdiv(qadd(a.p, b.p), Q(2n));
   const A = priblizek(a);
   const B = priblizek(b);
-  if (B - A <= 16n) throw Error("preblizu");
-  // čim krajši desetiški ulomek n/d z robom 4 enot približka na obeh straneh
+  if (B - A <= 64n) throw Error("preblizu");
+  // čim krajši desetiški ulomek n/d z robom 16 enot približka na obeh straneh
   for (let d = 1n; d <= S; d *= 10n) {
-    const n = floorDiv((A + 4n) * d, S) + 1n;
-    if (n * S < (B - 4n) * d) return Q(n, d);
+    const n = floorDiv((A + 16n) * d, S) + 1n;
+    if (n * S < (B - 16n) * d) return Q(n, d);
   }
   return Q((A + B) / 2n, S);
 }

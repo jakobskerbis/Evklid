@@ -248,7 +248,7 @@ test("od začetka do konca: sodbaCas z jedrom, ko SymPy ne utegne", async () => 
   }
 });
 
-test("točno jedro (jedro/resi.js) se ujema s SymPy solveset na 500 naključnih nalogah", async () => {
+test("točno jedro (jedro/resi.js) se ujema s SymPy solveset na 749 naključnih nalogah", async () => {
   const { readFileSync } = await import("node:fs");
   const { primerjaj } = await import("../../server/preverjanje/jedro/resi.js");
   const { primeri } = JSON.parse(readFileSync(new URL("../fixtures/preverjanje/jedro-resi-sympy.json", import.meta.url), "utf8"));
@@ -265,7 +265,7 @@ test("točno jedro (jedro/resi.js) se ujema s SymPy solveset na 500 naključnih 
     odlocenih++;
     assert.equal(r, p.e, `${p.naloga} | ${p.claim}`);
   }
-  assert.ok(odlocenih >= 450, `odločenih ${odlocenih}`);
+  assert.ok(odlocenih >= 700, `odločenih ${odlocenih}`);
 });
 
 test("šolsko definicijsko območje: odstranljiva luknja in 2·ln(u) = ln(v)", async () => {
@@ -273,4 +273,42 @@ test("šolsko definicijsko območje: odstranljiva luknja in 2·ln(u) = ln(v)", a
   assert.equal(await izid("(x - 5)(x + 1)/(x - 5) >= -3", "-4 <= x < 5 ali x > 5"), "enako");
   assert.equal(await izid("2ln(3x + 2) = ln(2x + 5)", "x = -5/9 + sqrt(34)/9"), "enako");
   assert.equal(await izid("2ln(3x + 2) = ln(2x + 5)", "x = -5/9 + sqrt(34)/9 ali x = -5/9 - sqrt(34)/9"), "odvec");
+});
+
+test("dve poti jedra: neskladje = brez sodbe, strinjanje = poti 2 in združeni Lean izreki", async () => {
+  const { zdruziPoti, stevecJedra } = await import("../../server/preverjanje/jedro-vr.js");
+  const pred = stevecJedra.neskladijPoti;
+  assert.equal(zdruziPoti({ izid: "enako", obseg: "popolnost_racionalnih_intervalov_R" }, { izid: "manjka", lean: ["fun_017"] }), null);
+  assert.equal(stevecJedra.neskladijPoti, pred + 1);
+  const z = zdruziPoti({ izid: "enako", obseg: "popolnost_korenskih_intervalov_R" }, { izid: "enako", lean: ["fun_017"] });
+  assert.equal(z.poti, 2);
+  assert.deepEqual(z.lean, [...LEAN_PODLAGA.popolnost_korenskih_intervalov_R, "fun_017"]);
+  assert.equal(zdruziPoti(null, { izid: "enako", lean: [] }).poti, 1);
+  assert.equal(zdruziPoti(null, null), null);
+});
+
+test("sam (ob časovni meji SymPy) jedro odloči le, ko se strinjata obe poti", async () => {
+  const nic = worker({ ok: null, why: "proračun časa" });
+  // lg-vsota zna le točna pot: ena pot ni dovolj
+  assert.equal((await zJedrom(nic, "1")("korak", ["lg(x) + lg(x - 3) = 1", "x = 5", "x", ""])).ok, null);
+  // kvadratno enačbo znata obe poti
+  assert.equal((await zJedrom(nic, "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""])).ok, true);
+});
+
+test("omejitve: velike vhodne vrednosti hitro odpovejo (brez zastoja strežnika)", async () => {
+  const { primerjaj } = await import("../../server/preverjanje/jedro/resi.js");
+  const P = [
+    ["1000000000000 lg(1) + lg(x) = 1", "x = 10"],
+    ["100000000lg(2) + lg(x) = 0", "x = 1"],
+    ["963761198400 x^4 + 963761198400 = 0", "x = 1"],
+    ["735134400x^4 + x + 735134400 = 0", "x = 1"],
+    ["lg(x^2 + 3215042x - 1) + lg(10336495061765 - 33232265756370284172x) - lg(10336495061765 - 33232265756370284172x) < 0", "-1607521 - sqrt(2584123765443) < x < -1607521 - 1136689sqrt(2)"],
+  ];
+  for (const [n, c] of P) {
+    const t = performance.now();
+    assert.throws(() => primerjaj(n, intervaliOdgovora(c, "x"), "x"), n);
+    assert.ok(performance.now() - t < 500, n);
+  }
+  // 0^0 ni definirano tudi pri konstantni osnovi: enačba nima rešitev
+  assert.equal(await izid("x + 0^0 = 1", "x = 0"), "odvec");
 });

@@ -49,7 +49,7 @@ function deli(p, r) {
 }
 function delitelji(n) {
   n = n < 0n ? -n : n;
-  if (n > 10n ** 12n) throw Error("prevelik koeficient");
+  if (n > 10n ** 7n) throw Error("prevelik koeficient");
   const out = [];
   for (let d = 1n; d * d <= n; d++) if (n % d === 0n) out.push(d, n / d);
   return [...new Set(out)];
@@ -63,6 +63,9 @@ export function nicle(p) {
   let l = 1n;
   for (const c of p) l = (l / gcd(l, c[1])) * c[1];
   p = p.map((c) => Q((c[0] * l) / c[1]));
+  let g = 0n;
+  for (const c of p) g = gcd(g, c[0]);
+  if (g > 1n) p = p.map((c) => Q(c[0] / g));
   while (p.length > 1 && qzero(p[0])) {
     out.push(R(NIC));
     p = p.slice(1);
@@ -71,8 +74,11 @@ export function nicle(p) {
     const a0 = p[0][0];
     const an = p.at(-1)[0];
     let najden = null;
-    outer: for (const u of delitelji(a0))
-      for (const v of delitelji(an))
+    const du = delitelji(a0);
+    const dv = delitelji(an);
+    if (du.length * dv.length > 5000) throw Error("preveč kandidatov za racionalne ničle");
+    outer: for (const u of du)
+      for (const v of dv)
         for (const s of [1n, -1n]) {
           const r = Q(s * u, v);
           if (qzero(pvred(p, R(r)).p)) {

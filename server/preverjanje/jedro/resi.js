@@ -13,7 +13,7 @@
 //   logaritem    f = Σ cᵢ·log_b(uᵢ) + K (ista osnova, celi cᵢ)
 //   potenca      c₁·g^E₁ = c₂·g^E₂ (skupna osnova g) ali f racionalna v t = g^x
 import { smul as smulS, Q, NIC, ENA, qadd, qsub, qmul, qdiv, qneg, qzero, qsign, qeq, qstr, qpowInt, qroot, R, jeRac, ssign, ssub, sjeEnak, scmp, med, vMeje, izMeje } from "./stevila.js";
-import { X, konst, rf, rfadd, rfsub, rfmul, rfdiv, rfneg, rfpow, rfkonst, rfvrednostKonst, rfvred, nicle, stopnja, pmul } from "./polinomi.js";
+import { X, konst, rf, rfadd, rfsub, rfmul, rfdiv, rfneg, rfpow, rfkonst, rfvrednostKonst, rfvred, nicle, stopnja } from "./polinomi.js";
 import { verigaRelacij } from "./zapis.js";
 
 // Lean izreki (lean/Evklid/Jedro/MaturaVR.lean), na katere se opira posamezna oblika. Izrek podpira pravilo;
@@ -78,10 +78,11 @@ function pogoji(n, x, out = []) {
   if (!n || typeof n !== "object") return out;
   const dodaj = (u, vrsta) => out.push({ u: vRf(u, x), vrsta });
   if (n.t === "op" && n.op === "div") dodaj(n.b, "ne0");
-  if (n.t === "op" && n.op === "pow" && !jeKonstantaDrevesa(n.a)) {
+  if (n.t === "op" && n.op === "pow") {
     const k = celEksponent(n.b);
-    if (k === null) throw Error("potenca s spremenljivo osnovo");
-    if (k <= 0n) dodaj(n.a, "ne0"); // tudi 0^0 ni definirano (šolski dogovor jedra)
+    if (k === null && !jeKonstantaDrevesa(n.a)) throw Error("potenca s spremenljivo osnovo");
+    // tudi 0^0 ni definirano (šolski dogovor jedra), tudi pri konstantni osnovi
+    if (k !== null && k <= 0n) dodaj(n.a, "ne0");
   }
   if (n.t === "fn" && n.f === "sqrt") dodaj(n.args[0], "ge0");
   if (n.t === "fn" && LOGI.has(n.f)) dodaj(n.args[0], "gt0");
@@ -116,8 +117,9 @@ function atomi(n, out = new Map()) {
 
 // racionalna (z absolutnimi vrednostmi)
 function oblikaRacionalna(f, x) {
-  const abs = [...atomi(f).values()].filter((a) => a.f === "Abs");
-  const ostali = [...atomi(f).values()].filter((a) => a.f !== "Abs");
+  const vsi = [...atomi(f).values()];
+  const abs = vsi.filter((a) => a.f === "Abs");
+  const ostali = vsi.filter((a) => a.f !== "Abs");
   if (ostali.length || abs.length > 3) return null;
   const kljuci = abs.map((a) => kljuc(a.args[0]));
   const argumenti = abs.map((a) => vRf(a.args[0], x)); // argument |u| mora biti racionalen
@@ -251,7 +253,7 @@ function oblikaLog(f, x) {
   };
   const { k, c } = lin(f);
   const clen = [...c].filter(([, v]) => !qzero(v));
-  if (clen.some(([, v]) => v[1] !== 1n)) throw Error("necel koeficient");
+  if (clen.some(([, v]) => v[1] !== 1n || v[0] > 12n || v[0] < -12n)) throw Error("koeficient logaritma");
   // B = b^(−K)
   let B;
   if (b === "e") {

@@ -12,6 +12,9 @@
 //
 // Stikalo EVKLID_JEDRO_VR (privzeto izklopljeno): "1" = navzkrižno preverjanje in zapolnjevanje vrzeli,
 // "preveri" = samo navzkrižno preverjanje (jedro nikoli ne odloči samo).
+import { Q, qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
+import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
+import { primerjaj } from "./jedro/resi.js";
 const NACIN = () => process.env.EVKLID_JEDRO_VR || "";
 export const jedroVrOn = () => NACIN() === "1" || NACIN() === "preveri";
 
@@ -28,51 +31,16 @@ export const LEAN_PODLAGA = Object.freeze({
 
 export const stevecJedra = { neskladijPoti: 0, klicev: 0, drzi: 0, ne_drzi: 0, brezSodbe: 0, neskladij: 0, zapolnjenih: 0, potrjenih: 0 };
 
-// ---------- racionalna števila (BigInt) ----------
+
 const abs = (a) => (a < 0n ? -a : a);
-const gcd = (a, b) => {
-  a = abs(a);
-  b = abs(b);
-  while (b) [a, b] = [b, a % b];
-  return a;
-};
-function Q(n, d = 1n) {
-  if (d === 0n) throw Error("deljenje z 0");
-  if (d < 0n) [n, d] = [-n, -d];
-  const g = gcd(n, d) || 1n;
-  return [n / g, d / g];
-}
-const qadd = (a, b) => Q(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
-const qsub = (a, b) => Q(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
-const qmul = (a, b) => Q(a[0] * b[0], a[1] * b[1]);
-const qdiv = (a, b) => Q(a[0] * b[1], a[1] * b[0]);
-const qneg = (a) => [-a[0], a[1]];
-const qzero = (a) => a[0] === 0n;
-const qstr = (a) => (a[1] === 1n ? `${a[0]}` : `${a[0]}/${a[1]}`);
-function isqrt(n) {
-  if (n < 0n) return null;
-  if (n < 2n) return n;
-  // Newtonova metoda v celih številih (plavajoča vejica je pri velikih n premalo natančna)
-  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
-  for (;;) {
-    const y = (x + n / x) >> 1n;
-    if (y >= x) break;
-    x = y;
-  }
-  while (x * x > n) x--;
-  while ((x + 1n) * (x + 1n) <= n) x++;
-  return x;
-}
 function qsqrt(a) {
+  if (a[0] < 0n) return null;
   const n = isqrt(a[0]);
   const d = isqrt(a[1]);
-  return n !== null && d !== null && n * n === a[0] && d * d === a[1] ? [n, d] : null;
+  return n * n === a[0] && d * d === a[1] ? [n, d] : null;
 }
 const MEJA = 10n ** 15n;
 const majhno = (a) => abs(a[0]) < MEJA && a[1] < MEJA;
-
-import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
-import { primerjaj } from "./jedro/resi.js";
 
 // ---------- drevo → AST jedra ----------
 const rat = (q) => ({ op: "rat", vrednost: qstr(q) });
@@ -158,7 +126,6 @@ const meja = (v) => {
   for (const r of [v.p, v.q, v.d]) if (!majhno(r)) throw Error("velik literal");
   return { p: qstr(v.p), q: qstr(v.q), d: qstr(v.d) };
 };
-const vrednostJedra = (v) => ({ p: v.p, q: v.q, d: v.d });
 
 // Končni odgovor (»x = 2 ali x = -3«, »x < -2 ali x > 3«, »-1 <= x < 4«) → unija intervalov jedra; null, če ni v rešeni obliki.
 export function intervaliOdgovora(claim, x) {
@@ -314,6 +281,17 @@ const vrednostiOdgovora = (claim, x) => {
   return out;
 };
 
+// Dve poti jedra za algebrske naloge: a = prvotno jedro (lean/), b = točna celična razdelitev (jedro/resi.js).
+// Ko odločita obe, se morata strinjati (sicer brez sodbe); poti pove, koliko neodvisnih poti je sodbo potrdilo.
+export function zdruziPoti(a, b) {
+  if (a && b && a.izid !== b.izid) {
+    stevecJedra.neskladijPoti++;
+    return null;
+  }
+  if (a && b) return { ...b, lean: [...new Set([...(LEAN_PODLAGA[a.obseg] || []), ...b.lean])], poti: 2 };
+  return a ? { ...a, poti: 1 } : b ? { ...b, poti: 1 } : null;
+}
+
 // Sodba jedra o končnem odgovoru: { izid: "enako" | "manjka" | "odvec" | "oboje", obseg, manjka, dodatne } ali null.
 export async function sodbaJedra(naloga, claim, x, obm = "") {
   try {
@@ -367,12 +345,7 @@ export async function sodbaJedra(naloga, claim, x, obm = "") {
     } catch {
       b = null;
     }
-    if (a && b && a.izid !== b.izid) {
-      stevecJedra.neskladijPoti++;
-      return null;
-    }
-    if (a && b) return { ...b, lean: [...new Set([...(LEAN_PODLAGA[a.obseg] || []), ...b.lean])], poti: 2 };
-    return a ? { ...a, poti: 1 } : b ? { ...b, poti: 1 } : null;
+    return zdruziPoti(a, b);
   } catch {
     return null;
   }
@@ -398,23 +371,12 @@ function stevec(q) {
 }
 function zapisMeje(v) {
   if (v === null) return null;
-  const p = Q(...v.p.split("/").map(BigInt).concat(v.p.includes("/") ? [] : [1n]));
-  let q = Q(...v.q.split("/").map(BigInt).concat(v.q.includes("/") ? [] : [1n]));
-  let d = Q(...v.d.split("/").map(BigInt).concat(v.d.includes("/") ? [] : [1n]));
-  let kor = qzero(q) || qzero(d) ? [0n, 1n] : qsqrt(d);
-  if (qzero(q) || qzero(d) || kor) return stevec(kor ? qadd(p, qmul(q, kor)) : p);
-  // √(a/b) = √(a·b)/b, kvadratni faktorji pred koren: √8/2 → √2
-  let m = d[0] * d[1];
-  let zunaj = Q(1n, d[1]);
-  for (let f = 2n; f * f <= m && f < 100000n; f++) while (m % (f * f) === 0n) {
-    m /= f * f;
-    zunaj = qmul(zunaj, [f, 1n]);
-  }
-  q = qmul(q, zunaj);
-  d = [m, 1n];
-  const qs = qzero(q) ? "" : `${q[0] < 0n ? "-" : ""}${abs(q[0]) === 1n ? "" : abs(q[0])}√${stevec(d)}${q[1] === 1n ? "" : `/${q[1]}`}`;
-  if (qzero(p)) return qs;
-  return `${stevec(p)} ${q[0] < 0n ? "-" : "+"} ${qs.replace(/^-/, "")}`;
+  const t = izMeje(v); // kanonično p + q√m (m kvadratno prosto)
+  if (jeRac(t)) return stevec(t.p);
+  const q = t.q;
+  const qs = `${q[0] < 0n ? "-" : ""}${abs(q[0]) === 1n ? "" : abs(q[0])}√${t.m}${q[1] === 1n ? "" : `/${q[1]}`}`;
+  if (qzero(t.p)) return qs;
+  return `${stevec(t.p)} ${q[0] < 0n ? "-" : "+"} ${qs.replace(/^-/, "")}`;
 }
 function zapisIntervalov(seznam, x) {
   return seznam
@@ -427,7 +389,7 @@ function zapisIntervalov(seznam, x) {
     .join(", ");
 }
 function zapisPi(v, x) {
-  const q = Q(...String(v).split("/").map(BigInt).concat(String(v).includes("/") ? [] : [1n]));
+  const q = qread(v);
   if (qzero(q)) return `${x} = 0`;
   const st = abs(q[0]) === 1n ? "" : `${abs(q[0])}`;
   return `${x} = ${q[0] < 0n ? "-" : ""}${st}π${q[1] === 1n ? "" : `/${q[1]}`}`;
@@ -481,6 +443,8 @@ export function zJedrom(cas, nacin = NACIN()) {
       // Jedro odloči samo, ko SymPy ni utegnil (časovna meja) ali ne zna družine s parametrom. Ko SymPy namenoma ne
       // sodi (zapis, definicijsko območje, veriga relacij …), tudi jedro ne (seznam dovoljenih razlogov, ne prepovedanih).
       if (nacin !== "1" || !ZAPOLNI.test(r?.why || "")) return r;
+      // sam odloča le izid, ki ga potrdita obe poti jedra (trigonometrija ima eno pot jedra)
+      if (j.poti === 1 && !/trig/.test(j.obseg)) return r;
       stevecJedra.zapolnjenih++;
       if (j.izid === "enako") stevecJedra.potrjenih++;
       return { ...izJedra(j, par.druzina), lean };
