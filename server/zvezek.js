@@ -1,8 +1,9 @@
 // Zvezek (1. različica; odločitev j 1. 12. 2026): samostojen del Evklida, beležnica s pisalom (knjižnica zvezkov,
 // strani karo / črte / prazno, poteze s pritiskom). Odjemalec je public/zvezek/ (naloži se šele ob odprtju).
 //
-// Vidnost (j 1. 12. 2026): Zvezek je odprt samo računom, katerih POTRJEN e-naslov je na seznamu EVKLID_ZVEZEK_EMAILS
-// (isti razčlenjevalnik kot EVKLID_ADMIN_EMAILS). Prazen ali nenastavljen seznam = Zvezek je izklopljen za vse. Za vse
+// Vidnost: od 9. 12. 2026 (j) je Zvezek odprt vsem računom s POTRJENIM e-naslovom, ko je EVKLID_ZVEZEK_VSEM=1
+// (render.yaml). Sicer (j 1. 12. 2026) samo naslovom na seznamu EVKLID_ZVEZEK_EMAILS (isti razčlenjevalnik kot
+// EVKLID_ADMIN_EMAILS); prazen seznam = Zvezek je izklopljen za vse. Za vse
 // ostale poti /api/students/:id/zvezek… ne obstajajo: zahteva gre naprej kot neznana pot (404), ne 403, da del ni
 // viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
 //
