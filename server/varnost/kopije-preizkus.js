@@ -35,7 +35,7 @@ export function verifyBackup(dbFile, backupFile) {
     out.unreadable = encryptionStats(copy).reduce((a, s) => a + s.unreadable, 0);
     if (out.unreadable) {
       out.ok = false;
-      out.notes.push(`${out.unreadable} šifriranih vrstic se s sedanjim ključem ne da prebrati (EVKLID_DATA_KEY, docs/varnost-podatkov.md)`);
+      out.notes.push(`${out.unreadable} šifriranih vrstic se s sedanjim ključem ne da prebrati (EVKLID_DATA_KEY, docs/varnost/varnost-podatkov.md)`);
     }
   } finally {
     live.close();

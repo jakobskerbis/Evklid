@@ -1,6 +1,6 @@
 // Bakterijska celica (Escherichia coli) v prerezu: kapsula, zunanja membrana z LPS, peptidoglikan, periplazma, celična
 // membrana, nukleoid, plazmidi, ribosomi, mRNK, citoskelet, bički z motorjem in pili.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

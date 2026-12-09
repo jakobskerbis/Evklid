@@ -1,5 +1,5 @@
 {
-  "opis": "Testni nabor za pripravo na test iz zapiskov (docs/priprava.md). Za vsak vir: kaj mora uvoz in tematski zemljevid najti, kaj mora označiti kot negotovo, katere teme so slabo pokrite. Rezultati v »resitve« so izračunani in preverjeni; generirana vprašanja jih ne smejo spremeniti.",
+  "opis": "Testni nabor za pripravo na test iz zapiskov (docs/vsebina/priprava.md). Za vsak vir: kaj mora uvoz in tematski zemljevid najti, kaj mora označiti kot negotovo, katere teme so slabo pokrite. Rezultati v »resitve« so izračunani in preverjeni; generirana vprašanja jih ne smejo spremeniti.",
   "viri": {
     "mat-integrali.md": {
       "predmet": "MAT",

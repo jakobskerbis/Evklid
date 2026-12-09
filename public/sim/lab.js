@@ -169,7 +169,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
   return wrap;
 }
 
-// Šibke točke učenca (docs/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni »Preveri moj račun« javita
+// Šibke točke učenca (docs/vsebina/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni »Preveri moj račun« javita
 // dogodek »evklid:lab-preverjeno« { vrsta, ok } z elementa (mehurček do poskusa); public/ucenje/laboratorij.js ga pošlje na
 // POST /api/students/:id/tool-check. Napovedi ne štejejo (napačna napoved pred meritvijo je namen napovedi, ne šibkost).
 // Nikoli vpisana vrednost, nikoli po »Pokaži rešitev«, ponovni poskusi ne štejejo.
@@ -584,7 +584,7 @@ export function notes(items, sources) {
   );
 }
 
-// Na telefonu ostane risba vidna (j, 2026-11-04: »s scrollanjem do gumbov skriješ animacijo«; docs/laboratorij.md).
+// Na telefonu ostane risba vidna (j, 2026-11-04: »s scrollanjem do gumbov skriješ animacijo«; docs/vsebina/laboratorij.md).
 // sim/index.js (mountSim) to pokliče za vsak poskus z razredom .lab, zato ga dobi tudi vsak nov poskus.
 // Risba (.demo-stage) in kontrole (.demo-controls) gredo v skupni .lab-tit-top; CSS (textbook.css) risbo z merilniki
 // pripne na vrh drsnega dela, na širokem in ležečem zaslonu pa levo ob kontrole; široko risbo (vodoravna proga, vezje:

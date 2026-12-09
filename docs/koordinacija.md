@@ -38,11 +38,11 @@ Profil je račun Claude, nit je seja. »potrdi« pomeni, da zapis ni preverjen i
 | B | Koordinator profila B – odločitve za j | kartice za j, register revizije, živi del plošče, meritve inštruktorja, pilot (`docs/pilot-pripravljenost.md`), skener 1. 12. (AUDIT-106), blok RACUN (AUDIT-118) |
 | B | Kalkulator (profil B) | kalkulator in preverjanje odgovorov (CLAUDE.md), ugotovitve AUDIT kalkulatorja, AUDIT-105 tudi v `public/scan/solvecore.js` |
 | B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost, `docs/NACRT-UX-UI.md`; Zvezek (#1280, viden samo za `EVKLID_ZVEZEK_EMAILS`, j: izjema od zamrznitve); veje `ccr-78afd36a-h0f54g-*` (#1243, #1271, #1280, #1282–#1287) |
-| B | Evklid razvoja in stabilizacija | proces meritev poziva (#1252, `docs/zlati-nabor.md`), pravila starost in stiska v pozivu |
+| B | Evklid razvoja in stabilizacija | proces meritev poziva (#1252, `docs/instruktor/zlati-nabor.md`), pravila starost in stiska v pozivu |
 | B | Skrajšaj čas testov | hitrost CI; končana 1. 12. (#1247). Nestabilni testi gredo lastniku testa |
 | A | Prevzemi delo profila B (koordinator A) | potrdi |
 | A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`); 1. 12. ga je delal koordinator B; potrdi |
-| A | Matematično preverjanje (PV-*) | `server/cas.js`, `docs/preverjanje.md`, nabor trditev; potrdi |
+| A | Matematično preverjanje (PV-*) | `server/cas.js`, `docs/instruktor/preverjanje.md`, nabor trditev; potrdi |
 | A | Lean (L2, L3, L5) in Lean dokazi matematičnega jedra | odmrznjeno 7. 12. (j); jedro (`lean/`) od 8. 12. skupaj s koordinatorjem B (pregled zvestobe, povezava z aplikacijo); ChatGPT samo neobvezni recenzent; osnutki #1172, #1195, #1198 |
 
 Nova nit se vpiše sem s PR. Končana nit ostane v tabeli do naslednjega čiščenja plošče.
@@ -65,7 +65,7 @@ Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v živem
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih | CLAUDE.md |
 
 **`prompts/system_prompt.md`:** vsaka sprememba se meri s tremi zagoni zlatega nabora pred njo in tremi po njej
-(j, #1252, `docs/zlati-nabor.md`). Predlog niti (j ga ni potrdil): naenkrat je odprt en sam PR na poziv.
+(j, #1252, `docs/instruktor/zlati-nabor.md`). Predlog niti (j ga ni potrdil): naenkrat je odprt en sam PR na poziv.
 
 **Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/racun/account.js`, `public/scan/solvecore.js`,
 `server/cas/worker.py`, `.github/workflows/*`): pred spremembo najava v živem delu z imeni funkcij. Manjše spremembe
@@ -127,7 +127,7 @@ prikrivaj in prioritet ne znižuj zaradi datuma. Pilot se ne začne, dokler je o
 
 Pred spremembo preveri:
 - ali že obstaja funkcija z istim namenom ali skupni modul (`docs/zemljevid-kode.md`, `grep`);
-- ali se podvaja matematična logika (en razčlenjevalnik, en pomen »preverjeno«, `docs/preverjanje.md`);
+- ali se podvaja matematična logika (en razčlenjevalnik, en pomen »preverjeno«, `docs/instruktor/preverjanje.md`);
 - ali dodajaš nepotrebno odvisnost;
 - ali kompleksnost raste brez koristi.
 
@@ -172,9 +172,9 @@ drugega profila, če tudi ta ne odgovori) pripravi predajo v živem delu ali v `
 | Kako odloča j (B1–B42) | `.claude/skills/kako-odloca-j/SKILL.md` |
 | Pogoji pilota, ročni koraki j | `docs/pilot-pripravljenost.md` |
 | Revizija ChatGPT: vloge in statusi | `docs/revizija/README.md` na `review/chatgpt-audit` |
-| Merjenje poziva: 3 zagoni pred, 3 po | `docs/zlati-nabor.md` (#1252) |
-| Objave: od 10. 12. ponoči 3–5 h | `docs/posodobitve.md` |
-| Matematični statusi in »preverjeno« | `docs/preverjanje.md` |
+| Merjenje poziva: 3 zagoni pred, 3 po | `docs/instruktor/zlati-nabor.md` (#1252) |
+| Objave: od 10. 12. ponoči 3–5 h | `docs/objava/posodobitve.md` |
+| Matematični statusi in »preverjeno« | `docs/instruktor/preverjanje.md` |
 
 ---
 

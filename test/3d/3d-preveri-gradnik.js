@@ -1,4 +1,4 @@
-// Shared checks for code-built 3D models (public/3d/modeli/<area>/*.js), contract in docs/3d.md.
+// Shared checks for code-built 3D models (public/3d/modeli/<area>/*.js), contract in docs/vsebina/3d.md.
 // Used by test/3d/3d-matematika.test.js, test/3d/3d-vesolje.test.js and test/3d/3d-procesi.test.js.
 // CLI for one builder while writing it: node test/3d/3d-preveri-gradnik.js matematika/telesa
 import { pathToFileURL } from "node:url";

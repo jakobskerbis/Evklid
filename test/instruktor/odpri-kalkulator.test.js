@@ -1,4 +1,4 @@
-// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/instruktor/odpri.js findCalc, public/klepet/odpri.js, docs/odpri.md).
+// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/instruktor/odpri.js findCalc, public/klepet/odpri.js, docs/instruktor/odpri.md).
 // Način iz besed poizvedbe; neznana ali dvoumna poizvedba → ni gumba (nikoli napačen način).
 import { test } from "node:test";
 import assert from "node:assert/strict";

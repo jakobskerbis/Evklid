@@ -1,4 +1,4 @@
-# Očesne mišice Z-Anatomy, prilegane na zrklo HuBMAP HRA (docs/3d.md »Eye muscles«). Zrklo HRA je druge oblike kot
+# Očesne mišice Z-Anatomy, prilegane na zrklo HuBMAP HRA (docs/vsebina/3d.md »Eye muscles«). Zrklo HRA je druge oblike kot
 # beločnica Z-Anatomy, zato so se mišice vanj zarile (raztrgan rob ob narastišču) ali visele nad njim. Tu:
 #  1. obe poševni mišici ležeta na beločnico (nobeno oglišče pod površino, konec se stanjša v tanko kito);
 #  2. štiri preme mišice se po poldnevniku zrkla premaknejo tako, da je narastišče 5,5 (notranja), 6,5 (spodnja),

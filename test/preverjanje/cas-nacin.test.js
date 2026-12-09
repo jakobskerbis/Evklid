@@ -1,4 +1,4 @@
-// PV-03 (docs/preverjanje.md): worker v odgovoru pove, kako je preveril (how: symbolic | numeric | sampled).
+// PV-03 (docs/instruktor/preverjanje.md): worker v odgovoru pove, kako je preveril (how: symbolic | numeric | sampled).
 // »Računsko preverjeno« sme biti samo simbolni dokaz; vzorčenje v točkah in toleranca zapisa nista dokaz.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";

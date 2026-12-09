@@ -1,4 +1,4 @@
-// Dotik skozi kožo (public/3d/izbira.js, docs/3d.md »Picking«): v atlasu koža ne prestreže dotika, če je pod njo del;
+// Dotik skozi kožo (public/3d/izbira.js, docs/vsebina/3d.md »Picking«): v atlasu koža ne prestreže dotika, če je pod njo del;
 // drugi tap na isto mesto izbere kožo. Pregledovalnik modelov ostane pri najbližjem zadetku (prosojni deli celic,
 // organov in fizike ostanejo izbirljivi); preskoči le material z userData.skozi.
 // 1) brez brskalnika: pomožna funkcija in steklena membrana živalske celice (tap gre skozi);

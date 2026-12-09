@@ -170,7 +170,7 @@ staro ikono lahko izbrišeš.
 ## Pozneje: v trgovini Google Play in App Store
 
 Ni nujno, a nekateri starši aplikacijo iščejo v trgovini. Oboje zahteva stalni naslov, ki deluje
-tudi, ko je računalnik ugasnjen (npr. Render, glej `docs/objava.md`).
+tudi, ko je računalnik ugasnjen (npr. Render, glej `docs/objava/objava.md`).
 
 1. **Google Play (priporočeno najprej).** Isto aplikacijo zapakiramo kot »Trusted Web Activity«
    (orodje PWABuilder ali Bubblewrap), brez nove kode. Potrebno: razvijalski račun Google Play

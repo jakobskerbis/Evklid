@@ -19,7 +19,7 @@ async function dobi(pot) {
 
 // Stanje strežnika (/healthz/stanje) → { napake, opozorila }. Napaka podre Stražo (GitHub pošlje e-pošto), opozorilo se
 // samo izpiše. Stanja, ki trajajo ves dan (strošek AI nad mejo, neuspel nočni preizkus kopije, neuspela e-pošta),
-// so napaka samo eno uro po dogodku, nato samo opozorilo (docs/spremljanje.md). GitHub urnik zažene le na ~5–10 ur,
+// so napaka samo eno uro po dogodku, nato samo opozorilo (docs/objava/spremljanje.md). GitHub urnik zažene le na ~5–10 ur,
 // zato to uro običajno ujame samo zagon po objavi. Strežnik sam pošlje skrbniku e-pošto za strošek AI in preizkus kopije.
 export const SVEZE_MS = 60 * 60 * 1000;
 // Konec pilota (/healthz/stanje → pilot, server/jedro/zdravje.js): toliko dni pred zadnjim dnem (0 = zadnji dan) je napaka,
@@ -82,7 +82,7 @@ export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_
     const kdaj = pi.dniDoKonca === 0 ? "danes" : pi.dniDoKonca === 1 ? "jutri" : `čez ${pi.dniDoKonca} dni`;
     const dan = String(pi.do).replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, l, m, d) => `${+d}. ${+m}. ${l}`);
     const takoj = pi.dniDoKonca <= 1 ? "; ne čakaj na nočno objavo: če pilot.do nekaj minut po združitvi še kaže stari datum, vpiši novega v Render → evklid → Environment (Save and deploy)" : "";
-    const besedilo = `zadnji dan pilota je ${dan} (${kdaj}): po njem člani preidejo na običajni paket, kode vabil pa se nepovratno izbrišejo; če pilota ne podaljšaš, ni treba narediti nič; podaljšaš ga z novim datumom EVKLID_PILOT_DO v render.yaml (PR), velja pa šele, ko /healthz/stanje → pilot.do pokaže novi datum, in to pred polnočjo na koncu zadnjega dne (preveri takoj po združitvi; docs/spremljanje.md → Konec pilota)${takoj}`;
+    const besedilo = `zadnji dan pilota je ${dan} (${kdaj}): po njem člani preidejo na običajni paket, kode vabil pa se nepovratno izbrišejo; če pilota ne podaljšaš, ni treba narediti nič; podaljšaš ga z novim datumom EVKLID_PILOT_DO v render.yaml (PR), velja pa šele, ko /healthz/stanje → pilot.do pokaže novi datum, in to pred polnočjo na koncu zadnjega dne (preveri takoj po združitvi; docs/objava/spremljanje.md → Konec pilota)${takoj}`;
     (PILOT_NAPAKA_DNI.includes(pi.dniDoKonca) && dogodek !== "workflow_run" ? napake : opozorila).push(besedilo);
   }
   if (j.pdfUcbenika?.napaka) opozorila.push(`PDF učbenika: ${j.pdfUcbenika.napaka} (aplikacija ponudi tiskanje)`);

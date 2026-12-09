@@ -117,7 +117,7 @@ test("kopije: ročna kopija ne prepiše dnevne; obnova, starejša od 1 ure, se n
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-// Najdba 1 koraka 5 pilota (docs/izbris-izvoz.md): ročne kopije so imele samo omejitev števila (zadnje 3). Ker
+// Najdba 1 koraka 5 pilota (docs/varnost/izbris-izvoz.md): ročne kopije so imele samo omejitev števila (zadnje 3). Ker
 // zasebnost.html §5 obljublja izbris iz kopij v 30 dneh (posnetek diska pri Renderju jih hrani še 7 dni), se ročna kopija
 // po 22 dneh pobriše tudi, če je med zadnjimi 3.
 test("kopije: ročna kopija, starejša od 22 dni, se pobriše ob naslednji dnevni ali ročni kopiji", () => {

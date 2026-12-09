@@ -1,4 +1,4 @@
-// Razlaga teme z izvorom (docs/priprava.md, PR 6b): model razloži eno temo samo iz izsekov učenčevih zapiskov (način A),
+// Razlaga teme z izvorom (docs/vsebina/priprava.md, PR 6b): model razloži eno temo samo iz izsekov učenčevih zapiskov (način A),
 // koda pa obdrži le odstavke, ki so podprti z zapiski: dobeseden navedek iz navedenega izseka, vsaka formula in vsako
 // število iz navedenih izsekov, račun brez napake. Izseki gredo modelu samo kot (očiščen) podatek v oznakah; navodila v
 // zapiskih se ne izvedejo. Klic brez orodij, samo JSON z omejeno dolžino. »Podprto z zapiski« ni »pravilno«: napačen

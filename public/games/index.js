@@ -189,7 +189,7 @@ function trendsText() {
     `${t("games.trKid")}: ${line(sorted(tr.childhood), (id) => t(`games.g.${id}`))}`,
     // prosto besedilo otrok gre v kopijo (in v oblak) le, če ga je napisalo vsaj 2 učenca
     `${t("games.trTitles")}: ${line(sorted(tr.titles).filter(([, n]) => n >= 2), titleLabel)}`,
-    // za izenačenje (docs/igre-tedensko.md: več glasov skupaj) in igranost
+    // za izenačenje (docs/vsebina/igre-tedensko.md: več glasov skupaj) in igranost
     `${t("games.trAll")}: ${line(sorted(tr.allWishes), wishName)}`,
     `${t("games.trPlays")}: ${line(sorted(tr.plays), (id) => t(`games.e.${id}`))}`,
   ].join("\n");

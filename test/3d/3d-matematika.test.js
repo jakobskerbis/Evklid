@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { preveriPodrocje, IMA_THREE, izmeri, MEJE } from "./3d-preveri-gradnik.js";
 
-// Every matematika model follows the builder contract (docs/3d.md): info, parts with ime + opis,
+// Every matematika model follows the builder contract (docs/vsebina/3d.md): info, parts with ime + opis,
 // controls at every extreme, triangle and draw-call budgets, fits the unit sphere.
 test("3D matematika: gradniki po pogodbi in v proračunu", { skip: IMA_THREE ? false : "three ni nameščen" }, async () => {
   const { seznam, izid } = await preveriPodrocje("matematika");

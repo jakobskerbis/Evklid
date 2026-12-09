@@ -1,4 +1,4 @@
-// Senčilnik ravni molekul in atomov (povečava nad ~1 000 000×, docs/mikroskop.md). Pri tej povečavi pravi TEM v
+// Senčilnik ravni molekul in atomov (povečava nad ~1 000 000×, docs/vsebina/mikroskop.md). Pri tej povečavi pravi TEM v
 // biološkem vzorcu ne vidi več podrobnosti, zato je slika MODEL: snov v središču vidnega polja in bližnjo membrano
 // izmeri sonda na ravni TEM (upodobi.js), molekule-vrste.js izbere prave molekule te snovi v tem preparatu (prizor),
 // ta senčilnik pa jih nariše v prepoznavni obliki (slog ilustracij D. Goodsella: ploskve z obrobo) in pri še večji

@@ -1,7 +1,7 @@
 // Dnevna uganka (j, 1. 11. 2026, predaja/igre.md »Odprto delo« 2): ena matematična uganka na dan, enaka za
 // vse, v treh stopnjah (Lahko, Srednje, Težko). Uganka nastane iz datuma (UTC) in stopnje, zato jo strežnik
 // (server/igre/daily-puzzle.js) izračuna sam in preveri odgovor. Učenec odgovor naredi sam (vtipka število,
-// docs/igre-smernice.md §2.1), do 2 namiga (vsak doda čas), po koncu rešitev korak za korakom.
+// docs/vsebina/igre-smernice.md §2.1), do 2 namiga (vsak doda čas), po koncu rešitev korak za korakom.
 // Modul je čist (brez DOM), da ga uporabljata brskalnik in strežnik ter ga preverijo testi.
 // Besedila so ključi i18n (dz.*); računi v korakih so zapisani s simboli, zato jih ni treba prevajati.
 import { fmt } from "./topics.js";

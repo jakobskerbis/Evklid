@@ -1,4 +1,4 @@
-// Opozorilo o dnevnem strošku AI (6. korak priprave na pilot, docs/spremljanje.md). Vsakih 10 min sešteje današnjo
+// Opozorilo o dnevnem strošku AI (6. korak priprave na pilot, docs/objava/spremljanje.md). Vsakih 10 min sešteje današnjo
 // porabo AI vseh učencev in aplikacije (usage_dnevno, dan po UTC kot v Števcu porabe). Ko preseže mejo
 // EVKLID_OPOZORILO_AI_USD (privzeto 3 $; 0 ali manj = izklopljeno), pošlje naslovom iz EVKLID_ADMIN_EMAILS e-mail
 // (ob neuspehu poskusi znova ob naslednjem pregledu); še enega, ko poraba istega dne doseže VISOKO-kratnik meje ali
@@ -24,7 +24,7 @@ export function mejaUsd(env = process.env) {
 
 const usd = (v) => `${(Math.round(v * 100) / 100).toFixed(2).replace(".", ",")} $`;
 
-const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/spremljanje.md`;
+const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/objava/spremljanje.md`;
 
 export function opozoriloEmail(dan, porabljeno, meja, visoko = false) {
   const subject = `${BRAND.name}: ${visoko ? "ŠE VEDNO RASTE – " : ""}strošek AI danes ${usd(porabljeno)} (meja opozorila ${usd(meja)})`;
@@ -36,7 +36,7 @@ export function opozoriloEmail(dan, porabljeno, meja, visoko = false) {
   const text = `Današnja poraba AI (${dan}, UTC) je ${usd(porabljeno)}, kar je nad mejo opozorila ${usd(meja)}.\n\n${steps.map((s) => `- ${s}`).join("\n")}\n\nNavodila: ${NAVODILA}`;
   const html = layout(
     "Strošek AI danes nad mejo",
-    `<p>Današnja poraba AI (${esc(dan)}, UTC) je <b>${esc(usd(porabljeno))}</b>, kar je nad mejo opozorila ${esc(usd(meja))}.</p><ul>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p>Navodila: <a href="${esc(NAVODILA)}">docs/spremljanje.md</a></p>`,
+    `<p>Današnja poraba AI (${esc(dan)}, UTC) je <b>${esc(usd(porabljeno))}</b>, kar je nad mejo opozorila ${esc(usd(meja))}.</p><ul>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p>Navodila: <a href="${esc(NAVODILA)}">docs/objava/spremljanje.md</a></p>`,
   );
   return { subject, text, html };
 }

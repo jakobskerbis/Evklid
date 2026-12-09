@@ -1,4 +1,4 @@
-# Dnevna meritev matematičnega preverjanja (PV-05, docs/preverjanje.md): referenčni nabor (test/fixtures/preverjanje,
+# Dnevna meritev matematičnega preverjanja (PV-05, docs/instruktor/preverjanje.md): referenčni nabor (test/fixtures/preverjanje,
 # N-01) skozi vse tri motorje (sympy, skener, skener-lokalno). Brez modela AI in brez stroška.
 # Poročilo po predlogi docs/meritve/README.md: za vsak motor napačno potrjene, zaznane napake, lažni alarmi,
 # nepreverjene in pokritost nabora kot k/n z imenovalcem in Wilsonovim 95-% intervalom; »Prej« je zadnja meritev v

@@ -1,5 +1,5 @@
 // Virtualni laboratorij: titracija kisline z NaOH (public/sim/lab-model-titracija.js).
-// Vsak test primerja model z vrednostjo iz literature; dovoljeno odstopanje je v imenu testa (docs/laboratorij.md).
+// Vsak test primerja model z vrednostjo iz literature; dovoljeno odstopanje je v imenu testa (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { solvePH, volumeAtPH, inFraction, indicatorColor, INDIKATORJI as I, TitrBench, BIRETA, PIPETA, ERLENMAJERICA, KA_OCETNA } from "../../public/sim/lab-model-titracija.js";

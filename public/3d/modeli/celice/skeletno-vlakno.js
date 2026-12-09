@@ -1,5 +1,5 @@
 // Skeletno mišično vlakno: odsek vlakna v prerezu (miofibrile s progami, jedra, SR, T-cevke) in ena sarkomera
-// (aktin, miozin, titin, Z-linije, M-linija). Drsnik »Krčenje« pokaže drsenje filamentov. Pogodba graditelja: docs/3d.md.
+// (aktin, miozin, titin, Z-linije, M-linija). Drsnik »Krčenje« pokaže drsenje filamentov. Pogodba graditelja: docs/vsebina/3d.md.
 // Skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

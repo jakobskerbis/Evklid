@@ -68,7 +68,7 @@ for fac in facs.values():
             p["electives"] = [c for c in p["electives"] if ok(c)]
 
 out = ["// Dodatne naravoslovne fakultete in strokovni predmeti.",
-       "// Ustvarjeno s scripts/vsebina/uvozi-fakultete.py iz zbranih predmetnikov (docs/predmetniki-naravoslovne-fakultete.md).",
+       "// Ustvarjeno s scripts/vsebina/uvozi-fakultete.py iz zbranih predmetnikov (docs/vsebina/predmetniki-naravoslovne-fakultete.md).",
        "// Predmet: [ime, predmet, [imena blokov iz university-data.js], [[sklop, [\"Tema | cilji\", …]], …]].",
        "// Popravke lahko vnašaš kar tukaj.",
        "export const EXTRA_FACULTIES = " + json.dumps(list(facs.values()), ensure_ascii=False, indent=2) + ";", ""]

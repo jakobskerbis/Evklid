@@ -1,4 +1,4 @@
-// Barvila preparatov (docs/mikroskop.md »Stains«): OD-vektorji (optična gostota v R, G, B) za Beer–Lambertov zakon.
+// Barvila preparatov (docs/vsebina/mikroskop.md »Stains«): OD-vektorji (optična gostota v R, G, B) za Beer–Lambertov zakon.
 // HE: izhodišče Ruifrok in Johnston, Anal. Quant. Cytol. Histol. 23 (2001) 291–299 (hematoksilin 0,650/0,704/0,286, eozin
 // 0,072/0,990/0,105; eozin rahlo popravljen proti modri, da je bolj rdeče rožnat kot na mikroskopu). Druga barvila so ocenjena iz vrhov absorpcije (metilensko modro 664 nm, kristal vijolično 590 nm,
 // safranin 530 nm, jod/Lugol < 500 nm, klorofil 430 in 662 nm, melanin širok pas, močnejši v modrem).

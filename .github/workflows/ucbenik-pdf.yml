@@ -1,4 +1,4 @@
-# PDF-ji učbenika, izdelani vnaprej (j 2026-11-10: »12 s je preveč«; server/vsebina/ucbenik-pdf.js, docs/objava.md).
+# PDF-ji učbenika, izdelani vnaprej (j 2026-11-10: »12 s je preveč«; server/vsebina/ucbenik-pdf.js, docs/objava/objava.md).
 # Ob spremembi lekcij ali predloge tiska (in ročno: Actions > »PDF učbenika« > Run workflow) izdela PDF za vsak
 # predmet, razred in poglavje šolskega učbenika, vsakega samodejno pregleda in jih objavi kot datoteke izdaje
 # »ucbenik-pdf« (ne v zgodovino gita). Strežnik jih od tam prenese na svoj disk in streže na /ucbenik-pdf/….

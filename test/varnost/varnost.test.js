@@ -1,4 +1,4 @@
-// Varstvo podatkov (docs/varnost-podatkov.md): varnostne glave, šifriranje polj, roki hrambe,
+// Varstvo podatkov (docs/varnost/varnost-podatkov.md): varnostne glave, šifriranje polj, roki hrambe,
 // dnevnik dostopov, omejitve poskusov, zgoščevanje gesel, zavrnjene fotografije.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -194,7 +194,7 @@ test("šifriranje od konca do konca: pogovor, izvoz, prijava napake, kartice; v 
     assert.ok(stats.every((s) => s.plain === 0 && s.unreadable === 0), JSON.stringify(stats));
     assert.ok(stats.find((s) => s.table === "messages").encrypted >= 2);
     db.close();
-    // Skripta za iskanje sporočil (docs/krizni-nacrt.md) še vedno najde besedilo.
+    // Skripta za iskanje sporočil (docs/varnost/krizni-nacrt.md) še vedno najde besedilo.
     const out = execFileSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/najdi-sporocilo.js", "--besedilo", "V redu"], { env: { ...process.env, EVKLID_DB: file }, encoding: "utf8" });
     assert.match(out, new RegExp(SECRET_TEXT));
     // Ogled pogovora je zapisan v dnevnik dostopov (skrbnik), brez iskalnega niza.
@@ -275,7 +275,7 @@ test("roki hrambe: stare fotografije, potekle seje, nepotrjeni računi brez poda
     db.prepare("INSERT INTO xp_events (student_id, amount, reason, created_at) VALUES (?, 5, 'test', datetime('now','-35 days'))").run(idleKid.id);
     db.prepare("INSERT INTO parent_sessions (token_hash, parent_id, expires_at) VALUES ('t-idle', ?, '2999-01-01T00:00:00.000Z')").run(idle); // seja ne šteje
     db.prepare("INSERT INTO parent_sessions (token_hash, parent_id, expires_at) VALUES ('t', ?, '2000-01-01T00:00:00.000Z')").run(parent.id);
-    // Predpomnjen odgovor se uporablja 30 dni, nato izbriše (docs/izbris-izvoz.md, najdba 4).
+    // Predpomnjen odgovor se uporablja 30 dni, nato izbriše (docs/varnost/izbris-izvoz.md, najdba 4).
     db.prepare("INSERT INTO answer_cache (key, text, created_at) VALUES ('star', 'x', datetime('now','-31 days')), ('nov', 'y', datetime('now','-29 days'))").run();
     const out = runRetention(db, { log: {} });
     assert.equal(out.answerCache, 1);

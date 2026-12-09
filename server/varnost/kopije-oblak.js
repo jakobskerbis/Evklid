@@ -1,4 +1,4 @@
-// Dnevna kopija baze tudi zunaj Renderja (docs/objava.md → »Kopija zunaj Renderja«).
+// Dnevna kopija baze tudi zunaj Renderja (docs/objava/objava.md → »Kopija zunaj Renderja«).
 // Najnovejšo dnevno kopijo iz server/varnost/kopije.js zašifrira (AES-256-GCM, ključ izpeljan iz EVKLID_DATA_KEY) in jo
 // naloži v shrambo, združljivo s S3 (Cloudflare R2). Kopije, starejše od EVKLID_KOPIJE_OBLAK_DNI (privzeto 30),
 // pobriše (obvestilo o zasebnosti: iz varnostnih kopij najkasneje v 30 dneh). Brez ključa podatkov ne naloži nič,
@@ -31,7 +31,7 @@ export function cloudConfig(env = process.env) {
 
 export function encryptBackup(buf) {
   const k = backupKey();
-  if (!k) throw new Error("EVKLID_DATA_KEY ni nastavljen; nešifrirane kopije ne nalagam (docs/varnost-podatkov.md).");
+  if (!k) throw new Error("EVKLID_DATA_KEY ni nastavljen; nešifrirane kopije ne nalagam (docs/varnost/varnost-podatkov.md).");
   const iv = crypto.randomBytes(12);
   const head = Buffer.concat([MAGIC, Buffer.from(k.id, "ascii")]);
   const c = crypto.createCipheriv("aes-256-gcm", k.key, iv);
@@ -56,7 +56,7 @@ async function* sifrirano(file, k, iv, head, izid) {
 }
 export async function encryptBackupFile(file) {
   const k = backupKey();
-  if (!k) throw new Error("EVKLID_DATA_KEY ni nastavljen; nešifrirane kopije ne nalagam (docs/varnost-podatkov.md).");
+  if (!k) throw new Error("EVKLID_DATA_KEY ni nastavljen; nešifrirane kopije ne nalagam (docs/varnost/varnost-podatkov.md).");
   const iv = crypto.randomBytes(12);
   const head = Buffer.concat([MAGIC, Buffer.from(k.id, "ascii")]);
   const pred = fs.statSync(file);

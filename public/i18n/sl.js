@@ -668,7 +668,7 @@ export default {
   "chat.choices": "Hitri odgovori",
   "chat.aiNote": "Pogovarjaš se z umetno inteligenco (AI), ne s človekom. Lahko se zmoti – pomembne rezultate preveri.",
   "chat.off": "Klepet z inštruktorjem je začasno izklopljen. Drugi deli aplikacije delujejo.",
-  // prijava napake pod odgovorom inštruktorja (server/pilot/reports.js, docs/krizni-nacrt.md)
+  // prijava napake pod odgovorom inštruktorja (server/pilot/reports.js, docs/varnost/krizni-nacrt.md)
   "rep.btn": "Prijavi napako",
   "rep.code": "Koda sporočila",
   "rep.ask": "Kaj je narobe?",
@@ -4106,7 +4106,7 @@ export default {
   "tb.openLab": "Odpri poskus »{title}« v laboratoriju",
   "tb.open3d": "Odpri »{title}« v 3D svetu",
   "uci.labOffline": "Laboratorij potrebuje povezavo. Poskusi znova čez nekaj trenutkov.",
-  // 3D atlas in modeli (public/3d/, docs/3d.md)
+  // 3D atlas in modeli (public/3d/, docs/vsebina/3d.md)
   "lab.3dTitle": "3D svet",
   "lab.3dEyebrow": "Biologija · kemija · fizika",
   "lab.3dText": "Človeško telo v 3D: kosti, mišice, organi, žile in živci. Zavrti, razmakni in preveri znanje.",

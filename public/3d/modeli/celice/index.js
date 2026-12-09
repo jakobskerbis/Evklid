@@ -1,4 +1,4 @@
-// 3D celice: modeli, ki jih zgradi koda (pogodba v docs/3d.md). Vrstni red = vrstni red v pregledu.
+// 3D celice: modeli, ki jih zgradi koda (pogodba v docs/vsebina/3d.md). Vrstni red = vrstni red v pregledu.
 export default [
   { id: "celica-zivalska", pot: "./zivalska.js", naslov: "Živalska celica", predmet: "BIO", opis: "Prerez celice brez celične stene: jedro, mitohondriji, endoplazemski retikulum, Golgijev aparat in drugi organeli." },
   { id: "celica-rastlinska", pot: "./rastlinska.js", naslov: "Rastlinska celica", predmet: "BIO", opis: "Celica iz lista s celično steno, kloroplasti in veliko osrednjo vakuolo." },

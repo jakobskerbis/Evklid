@@ -1,4 +1,4 @@
-// Koraki vodenega poskusa (public/sim/lab-vodeno.js, docs/laboratorij.md »Vodeni poskus«; načrt j 21. 11. 2026, faza 1).
+// Koraki vodenega poskusa (public/sim/lab-vodeno.js, docs/vsebina/laboratorij.md »Vodeni poskus«; načrt j 21. 11. 2026, faza 1).
 // Brez DOM: vsak korak pove, kaj naj učenec naredi, in s funkcijo `done(c)` iz stanja poskusa ugotovi, ali je to res
 // naredil. `c` je kontekst iz lab-vodeno.js → kontekst(): par(ime) besedilo nastavitve, num(ime) število iz nje,
 // bilo(re, vrsta?) ali je bilo v dnevniku tako sporočilo (od začetka vodenja), vrstice (meritve iz tabele, ključ je
@@ -10,7 +10,7 @@
 // opravljen. Besedila so slovenska kot vse besedilo poskusov (lab-*.js).
 
 import { stevilo, celica, kjer, razlicne, ujemanje } from "./lab-vodeno-pomoc.js";
-// Vodeni poskusi faze 2 (docs/laboratorij.md »Vodeni poskus«): vsak v svoji datoteki public/sim/vodeno/<ključ>.js.
+// Vodeni poskusi faze 2 (docs/vsebina/laboratorij.md »Vodeni poskus«): vsak v svoji datoteki public/sim/vodeno/<ključ>.js.
 import labCo2 from "./vodeno/lab-co2.js";
 import labElektroliza from "./vodeno/lab-elektroliza.js";
 import labGrelnik from "./vodeno/lab-grelnik.js";

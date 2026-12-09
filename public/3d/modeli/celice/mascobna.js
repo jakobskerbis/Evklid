@@ -1,5 +1,5 @@
 // Maščobna celica (adipocit bele maščobe) v prerezu: ena velika maščobna kapljica, tanek pas citoplazme in jedro kot pečatni prstan.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 // Model je zgrajen v µm (1 enota = 62 µm); drsnik spremeni velikost kapljice, zato se ploskve ob vsaki spremembi zgradijo znova.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

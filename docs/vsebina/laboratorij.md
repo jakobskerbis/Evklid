@@ -482,7 +482,7 @@ The first »Sklep« pick and the first numeric »Preveri moj račun« dispatch `
 also a restored one, do not). Predictions never count. public/ucenje/laboratorij.js turns it into
 `POST /api/students/:id/tool-check` (`sibkaTocka`: source `lab`, a topic from `SIBKE_TEME` on the student's own school
 level, item `ohm:racun` or `ohm:sklep:<hash of the question>`, never the typed value) for the profile that opened the
-experiment; limits (lab 2 per topic per day) in docs/sibke-tocke.md. Only the 10 main experiments are listed.
+experiment; limits (lab 2 per topic per day) in docs/vsebina/sibke-tocke.md. Only the 10 main experiments are listed.
 
 ## Maturitetni poskus (matura mode)
 

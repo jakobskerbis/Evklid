@@ -172,7 +172,7 @@ function section(lesson, re) {
  */
 export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true } = {}) {
   if (!lesson) return [];
-  // Oznaka »(višja raven)« (docs/matura-katalog.md) je za učbenik: v ustnem vprašanju in vzorcu je ni, zgoščene
+  // Oznaka »(višja raven)« (docs/vsebina/matura-katalog.md) je za učbenik: v ustnem vprašanju in vzorcu je ni, zgoščene
   // vrednosti ročnih pregledov pa ostanejo enake kot pred oznako.
   lesson = { ...lesson, sections: (lesson.sections || []).map((s) => ({ ...s, md: brezOznakeRavni(s.md) })) };
   const out = [];

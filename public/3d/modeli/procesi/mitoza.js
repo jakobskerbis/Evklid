@@ -1,5 +1,5 @@
 // Mitoza: živalska celica z 2n = 4 kromosomi se razdeli na dve enaki hčerinski celici.
-// 3D model po pogodbi v docs/3d.md (gradnik ne uvaža ničesar, THREE dobi kot argument).
+// 3D model po pogodbi v docs/vsebina/3d.md (gradnik ne uvaža ničesar, THREE dobi kot argument).
 // Vse stanje je čista funkcija poteka p (0 … 9), zato lahko učenec drsnik poljubno vleče.
 
 export const info = {

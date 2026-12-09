@@ -1,4 +1,4 @@
-// Dodelava srca po izvozu in popravilu žil (docs/3d.md »Heart finishing«). Vrstni red po vsakem novem izvozu:
+// Dodelava srca po izvozu in popravilu žil (docs/vsebina/3d.md »Heart finishing«). Vrstni red po vsakem novem izvozu:
 //   1. node scripts/atlas/popravi-zile.mjs srce        (žile: stene, zaprti konci; samo enkrat na svežem izvozu)
 //   2. node scripts/atlas/srce-dodelava.mjs            (ta skripta; ponovni zagon ne spremeni nič)
 //   3. node scripts/atlas/rez-stena.mjs srce           (delež stene za pokrov reza iz končne mreže)

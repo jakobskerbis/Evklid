@@ -1,4 +1,4 @@
-// 6. korak priprave na pilot (docs/spremljanje.md): opozorilo o dnevnem strošku AI (server/poraba/opozorilo-ai.js) in
+// 6. korak priprave na pilot (docs/objava/spremljanje.md): opozorilo o dnevnem strošku AI (server/poraba/opozorilo-ai.js) in
 // presoja stanja v Straži (scripts/straza.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";

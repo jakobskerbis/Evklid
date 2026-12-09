@@ -1,4 +1,4 @@
-// Ob neljubem dogodku (docs/krizni-nacrt.md): poišče sporočilo inštruktorja po kodi s posnetka zaslona
+// Ob neljubem dogodku (docs/varnost/krizni-nacrt.md): poišče sporočilo inštruktorja po kodi s posnetka zaslona
 // ali po delu besedila in izpiše pogovor okoli njega, oznake (unsafe, distress …) in prijave napak.
 //   node scripts/najdi-sporocilo.js "#00YA"          koda pod odgovorom
 //   node scripts/najdi-sporocilo.js --besedilo "7 · 8 = 54"

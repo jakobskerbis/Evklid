@@ -1,5 +1,5 @@
 // Virtualni laboratorij, elektrokemija (public/sim/lab-model-elektrokemija.js): elektroliza v Hofmannovem aparatu,
-// galvanski člen, kovine v kislinah in raztopinah soli. Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// galvanski člen, kovine v kislinah in raztopinah soli. Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

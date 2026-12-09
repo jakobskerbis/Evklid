@@ -1,4 +1,4 @@
-// Senčilniki mikroskopa (docs/mikroskop.md): skupna knjižnica (naključnost, šum, Voronoi, oblike), opis tkiva T, ki ga
+// Senčilniki mikroskopa (docs/vsebina/mikroskop.md): skupna knjižnica (naključnost, šum, Voronoi, oblike), opis tkiva T, ki ga
 // vrne vsak preparat, in splošni prikaz TEM (organeli, membrane, jedro). Preparat (public/mikroskop/preparati/*.js) da
 // samo funkcijo `T tkivo(vec2 p, float px)`: p je točka na objektnem stekelcu v µm, px velikost slikovne točke v µm
 // (za glajenje robov). Barve svetlobnega mikroskopa nastanejo iz količin barvil po Beer–Lambertu (OD-vektorji barvil

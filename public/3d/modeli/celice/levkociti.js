@@ -1,5 +1,5 @@
 // Bele krvničke: pet vrst levkocitov v prerezu, ob vsaki rdeča krvnička za primerjavo velikosti.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 // Vsaka vrsta je zgrajena v µm in umerjena posebej (šele ko jo izbereš).
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

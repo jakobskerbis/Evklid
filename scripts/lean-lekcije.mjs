@@ -5,7 +5,7 @@
 // Skripta javi, če lekcija ne obstaja več ali je bila spremenjena po dokazu (dokaz morda ni več za isto
 // besedilo), in izpiše pokritost lekcij matematike.
 //
-// PV-09 (docs/preverjanje.md, docs/lean.md »Lekcije (L2)«): docstring vsakega izreka poveže izrek z vidno trditvijo
+// PV-09 (docs/instruktor/preverjanje.md, docs/lean.md »Lekcije (L2)«): docstring vsakega izreka poveže izrek z vidno trditvijo
 // lekcije, v skladu z zapisom trditve (public/preverjanje/trditev.js, polje dokaz: { izrek, sha256 }):
 //   trditev: <MAT-SS-4/binomski-izrek>#<kratko-ime>      enoličen id trditve
 //   besedilo: »<dobesedni izsek vidnega besedila lekcije>«

@@ -1,5 +1,5 @@
 {
-  "opis": "Rubrika za primerjavo priprave na test Evklid – Astra AI (docs/priprava.md, PR 14). j naloži iste vire v Astro (»Study Prep«) in v Evklid, prepiše, kaj je vsak naredil, in oceni po rubriki 1–5. Kar Astre ni mogoče preizkusiti, se primerja samo z javno stranjo (https://astra-ai.co/sl/priprava-na-test/) in označi kot »samo javno navedeno«. Trditev »boljše od Astre« šele, ko je Evklid boljši na izmerjenih merilih.",
+  "opis": "Rubrika za primerjavo priprave na test Evklid – Astra AI (docs/vsebina/priprava.md, PR 14). j naloži iste vire v Astro (»Study Prep«) in v Evklid, prepiše, kaj je vsak naredil, in oceni po rubriki 1–5. Kar Astre ni mogoče preizkusiti, se primerja samo z javno stranjo (https://astra-ai.co/sl/priprava-na-test/) in označi kot »samo javno navedeno«. Trditev »boljše od Astre« šele, ko je Evklid boljši na izmerjenih merilih.",
   "kompleti": [
     { "id": "mat-ss", "viri": ["mat-integrali.md", "star-test.md"], "datum_cez_dni": 7 },
     { "id": "fiz-kem", "viri": ["fiz-elektricno-polje.md", "kem-reakcije.md"], "datum_cez_dni": 1 },

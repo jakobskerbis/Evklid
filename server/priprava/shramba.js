@@ -1,11 +1,11 @@
-// Izvirniki virov priprave na test (docs/priprava.md, odločitev j 24. 11. 2026): fotografija, PDF, Word, PowerPoint
+// Izvirniki virov priprave na test (docs/vsebina/priprava.md, odločitev j 24. 11. 2026): fotografija, PDF, Word, PowerPoint
 // ali prilepljeno besedilo. Vrsta se prepozna po vsebini (magična števila, pri Wordu in PowerPointu imenik ZIP), nikoli
 // po končnici ali glavi Content-Type. Izvirnik se shrani šifriran (crypto-polje.js sealBytes); brez ključa
 // EVKLID_DATA_KEY ga ne sprejmemo. Brez razčlenjevanja in brez AI (to pride v PR 3, server/priprava/uvoz.js).
 import { sealBytes, unsealBytes, encryptionOn, currentKeyId } from "../varnost/crypto-polje.js";
 
 const MB = 1024 * 1024;
-// Meje (odloči j; docs/priprava.md). Fotografija iz telefona po izrezu je ~1–3 MB, PDF zapiskov redko nad 10 MB.
+// Meje (odloči j; docs/vsebina/priprava.md). Fotografija iz telefona po izrezu je ~1–3 MB, PDF zapiskov redko nad 10 MB.
 export const MEJE = {
   slika: 10 * MB,
   pdf: 15 * MB,

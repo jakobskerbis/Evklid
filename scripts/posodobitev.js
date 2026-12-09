@@ -6,7 +6,7 @@
 // - namesti knjižnice, če se je spremenil package.json.
 // Če je mapa klon z git (razvijalci), naredi `git merge --ff-only origin/main`.
 // Uporaba: node scripts/posodobitev.js   (izhodna koda 0 = ni novega ali posodobljeno, 1 = napaka)
-// Navodila: docs/posodobitve.md
+// Navodila: docs/objava/posodobitve.md
 import "../server/env.js";
 import { BRAND, LEGACY } from "../server/brand.js";
 import fs from "node:fs";
@@ -53,8 +53,8 @@ export function gitEnv(key = token(), env = process.env) {
 export function accessMessage(status, hasKey = !!token()) {
   if (![401, 403, 404].includes(status)) return `GitHub ni odgovoril (${status})`;
   return hasKey
-    ? `GitHub je zavrnil ključ (${status}): EVKLID_GITHUB_TOKEN v .env ni veljaven, je potekel ali nima dostopa do tega repozitorija (docs/posodobitve.md)`
-    : `GitHub ne najde repozitorija (${status}); če je zaseben, v .env vpiši EVKLID_GITHUB_TOKEN (docs/posodobitve.md)`;
+    ? `GitHub je zavrnil ključ (${status}): EVKLID_GITHUB_TOKEN v .env ni veljaven, je potekel ali nima dostopa do tega repozitorija (docs/objava/posodobitve.md)`
+    : `GitHub ne najde repozitorija (${status}); če je zaseben, v .env vpiši EVKLID_GITHUB_TOKEN (docs/objava/posodobitve.md)`;
 }
 // Zagonske datoteke (.bat, .command) prepišemo le, če so že v »varni« obliki (imajo to oznako):
 // Windows in bash bereta skripto sproti, zato bi prepis stare oblike med tekom zmedel okno.

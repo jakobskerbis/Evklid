@@ -1,7 +1,7 @@
 // Pilot korak 4 (j 2026-11-15): plačila Stripe v testnem načinu, vsaka pot od začetka do konca skozi podpisan webhook
 // (/api/stripe/webhook): nakup, podaljšanje, neuspelo plačilo, preklic, vračilo, za naročnino, paket pred testom,
 // dokup in darilno kodo. Preverja, kar vidi uporabnik (dostop v /api/account, vprašanja inštruktorju, meja AI),
-// ne samo vrstice v bazi. Zemljevid vseh poti in testov: docs/placila-poti.md.
+// ne samo vrstice v bazi. Zemljevid vseh poti in testov: docs/posel/placila-poti.md.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";

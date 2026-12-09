@@ -305,7 +305,7 @@ function render(focus = null) {
 // Deljiva kartica: slika brez osebnih podatkov (public/skupnost/deli-kartico.js), najprej predogled, nato Deli ali Prenesi.
 let share = null; // { url, blob, msg }
 // V mobilni aplikaciji (WebView) prenos in Web Share z datotekami ne delujeta: tam deli most aplikacije
-// (public/deli-most.js, expo-sharing); aplikacija brez mostu (starejši APK) gumba ne pokaže (docs/mobilna-aplikacija.md).
+// (public/deli-most.js, expo-sharing); aplikacija brez mostu (starejši APK) gumba ne pokaže (docs/objava/mobilna-aplikacija.md).
 const shareHow = () => (typeof navigator === "undefined" ? "" : shareMode(navigator.userAgent, window.EvklidNative));
 function dropShare() {
   if (share?.url) URL.revokeObjectURL(share.url);

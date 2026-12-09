@@ -1,5 +1,5 @@
 // Mejoza: iz diploidne živalske celice (2n = 4) nastanejo štiri genetsko različne haploidne celice (n = 2).
-// 3D model po pogodbi v docs/3d.md (gradnik ne uvaža ničesar, THREE dobi kot argument).
+// 3D model po pogodbi v docs/vsebina/3d.md (gradnik ne uvaža ničesar, THREE dobi kot argument).
 // Vse stanje je čista funkcija poteka p (0 … 12) in izbrane lege parov, zato lahko učenec drsnik poljubno vleče.
 
 export const info = {

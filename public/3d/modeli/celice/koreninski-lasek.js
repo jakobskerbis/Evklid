@@ -1,5 +1,5 @@
 // Celica koreninskega laska: celica povrhnjice korenine z dolgim cevastim izrastkom med delci prsti.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as BV } from "../../celice-videz.js";
 
 export const info = {

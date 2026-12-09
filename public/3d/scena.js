@@ -1,4 +1,4 @@
-// Skupni gradnik 3D prizorov (docs/3d.md): izrisovalnik z varčno ločljivostjo, studijska svetloba (PMREM iz
+// Skupni gradnik 3D prizorov (docs/vsebina/3d.md): izrisovalnik z varčno ločljivostjo, studijska svetloba (PMREM iz
 // RoomEnvironment ali, za organe, iz studijskega HDRI), filmska preslikava tonov, vrtenje z dušenjem in prsti, izbira s tapom, mehak prelet kamere,
 // barvne točke (ostanejo pripete, skrijejo se za predmeti in za kamero), oznaka ob točki, merilo, samodejna
 // kakovost po napravi (šibek telefon: manjša ločljivost, brez dragih učinkov) in risanje samo ob spremembi.

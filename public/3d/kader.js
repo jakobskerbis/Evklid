@@ -1,4 +1,4 @@
-// Kadriranje 3D modelov (docs/3d.md »Okno dela in kader«): obseg vidnih mrež in preverba, ali je krogla cela v kadru.
+// Kadriranje 3D modelov (docs/vsebina/3d.md »Okno dela in kader«): obseg vidnih mrež in preverba, ali je krogla cela v kadru.
 // Brez DOM-a, zato ga preverja tudi test/3d/3d-kader.test.js v Node.
 
 // Obseg (Box3) vsega, kar kamera res vidi: mreže in točke v vidnih vejah, v plasteh kamere, z vsaj enim vidnim

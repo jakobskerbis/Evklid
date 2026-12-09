@@ -1,4 +1,4 @@
-// 3D atlas in modeli (docs/3d.md): stran /3d, knjižnica three pod /vendor/three in seznam datotek modelov.
+// 3D atlas in modeli (docs/vsebina/3d.md): stran /3d, knjižnica three pod /vendor/three in seznam datotek modelov.
 // CSP ostane stroga (script-src 'self', brez vrinjenih skript in brez importmap): dodatki three
 // (examples/jsm) uvažajo golo ime "three", zato jih strežemo z zamenjanim uvozom na /vendor/three/build/
 // three.module.js. Tako dobijo vse strani isti modul three, tudi glavna aplikacija (pogon simulacij 3d-<id>).

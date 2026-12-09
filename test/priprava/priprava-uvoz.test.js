@@ -1,4 +1,4 @@
-// Priprava na test, PR 3a (docs/priprava.md): uvoz brez AI (besedilo, Word, PowerPoint, PDF z besedilom) in izseki z
+// Priprava na test, PR 3a (docs/vsebina/priprava.md): uvoz brez AI (besedilo, Word, PowerPoint, PDF z besedilom) in izseki z
 // izvorom. Binarne vire naredi test iz besedil v test/fixtures/priprava/, da v repozitoriju ni binarnih datotek.
 // Preveri: vse iz »mora_najti« je v izsekih, negotovo branje je označeno z [?] in ni ugibano, navodila v dokumentu so
 // samo podatek, vse formule se izrišejo s KaTeX, bomba ZIP in poškodovane datoteke ne podrejo strežnika, tuj profil 404.

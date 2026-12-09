@@ -1,7 +1,7 @@
 // p in q v premiku grafa (j, 16. 11. 2026, posnetek s telefona): inštruktor, 4. letnik, »Razloži mi logaritemsko
 // funkcijo«, razdelek »Premiki grafa«: v $f(x) = \log_a(x - p) + q$ je tap na q odprl »ordinata temena T(p, q)«,
 // »q = −D/4a«. Teme T(p, q) je le pri (x − p)² (temenska oblika parabole); drugje sta p in q premika grafa.
-// Kjer pomena ne vemo zanesljivo, črka ni klikljiva (docs/pomen-crk.md).
+// Kjer pomena ne vemo zanesljivo, črka ni klikljiva (docs/vsebina/pomen-crk.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import katex from "katex";

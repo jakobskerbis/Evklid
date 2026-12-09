@@ -1,4 +1,4 @@
-// Priprava na test iz zapiskov, PR 2a (docs/priprava.md): tabele, šifriranje, poti z lastništvom, izbris, samodejni
+// Priprava na test iz zapiskov, PR 2a (docs/vsebina/priprava.md): tabele, šifriranje, poti z lastništvom, izbris, samodejni
 // izbris po 30 dneh (podtaknjena ura), varnostne kopije in izvoz brez izvirnikov, izbris računa. Brez AI.
 import test from "node:test";
 import assert from "node:assert/strict";

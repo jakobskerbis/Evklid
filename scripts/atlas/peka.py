@@ -1,6 +1,6 @@
 # Skupna peka realističnih PBR tekstur za vse 3D modele Evklida (organi, mikro prerezi, celice), Blender Cycles na CPU
 # (privzeto) ali Nvidia GPU (PEKA_NAPRAVA=OPTIX|CUDA, scripts/atlas/rtx/ za j-jev prenosnik).
-# Uporablja jo izvozi-organe.py (cfg »tekstura«); docs/3d.md »Pečene teksture (PBR)«. Ena skupna pot za vse modele:
+# Uporablja jo izvozi-organe.py (cfg »tekstura«); docs/vsebina/3d.md »Pečene teksture (PBR)«. Ena skupna pot za vse modele:
 #   1. nizka mreža (to, kar gre v GLB) dobi skupni UV atlas vseh vozlišč;
 #   2. visoka mreža = izvirnik + razdelitev + premik po RECEPTU tkiva (maščobni režnjiči, gubice, vlakna …);
 #   3. peka z visoke na nizko po vozliščih (žarek ne zadene soseda): NORMAL (tangentni prostor, MikkTSpace),

@@ -1,4 +1,4 @@
-// Dnevne varnostne kopije baze in obnova iz kopije (docs/objava.md → »Varnostna kopija«).
+// Dnevne varnostne kopije baze in obnova iz kopije (docs/objava/objava.md → »Varnostna kopija«).
 // Kopija: enkrat na dan VACUUM INTO v <mapa baze>/kopije/<ime>-LLLL-MM-DD.db (datum UTC), zadnjih 7;
 // ročna (scripts/obnovi-kopijo.js --zdaj) ima še uro, <ime>-LLLL-MM-DD-UUMM.db, zadnje 3 in največ MANUAL_MAX_DAYS dni.
 // Obnova: scripts/obnovi-kopijo.js pripravi <mapa baze>/obnovi.db; ob naslednjem zagonu (v 1 uri) jo
@@ -240,7 +240,7 @@ export function applyPendingRestore(dbFile, { log = console, now = new Date() } 
   return { restored: true, saved };
 }
 
-// --- seznam izbrisov (docs/izbris-izvoz.md »Varnostne kopije«) ---
+// --- seznam izbrisov (docs/varnost/izbris-izvoz.md »Varnostne kopije«) ---
 // Obnova baze iz kopije ne sme vrniti izbrisanih računov in profilov. Zato vsak izbris zapiše vrstico v
 // <mapa baze>/<ime>-izbrisi.json, ZUNAJ datoteke baze, ki je obnova ne zamenja (server/accounts/izbris.js). Ob vsakem
 // zagonu se izbrisi ponovijo za vrstice, ki so spet v bazi. Vsebina brez osebnih podatkov: notranji id-ji, čas nastanka
@@ -263,7 +263,7 @@ export function beriIzbrise(dbFile) {
   return v.filter(veljaven);
 }
 
-// EVKLID_IZBRISI_PREZRI (številke računov, z vejicami): za namerno obnovo po pomotnem izbrisu (docs/obnova.md). Zapisi
+// EVKLID_IZBRISI_PREZRI (številke računov, z vejicami): za namerno obnovo po pomotnem izbrisu (docs/varnost/obnova.md). Zapisi
 // teh računov, nastali pred zagonom tega procesa, se ne ponovijo in se ob naslednjem zapisu odstranijo s seznama (tudi
 // iz R2), da se po odstranitvi nastavitve ne vrnejo. Izbris istega računa po zagonu se zapiše kot običajno.
 const ZAGON = new Date().toISOString();

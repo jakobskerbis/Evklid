@@ -1,4 +1,4 @@
-// Vmesnik priprave na test v pravem brskalniku (docs/priprava.md, PR 7), na istih 8 napravah kot
+// Vmesnik priprave na test v pravem brskalniku (docs/vsebina/priprava.md, PR 7), na istih 8 napravah kot
 // scripts/posnetki-naprave.cjs. Za vsako napravo nov profil (SŠ, 4. letnik, MAT) na svojem preizkusnem strežniku
 // (začasna baza, preizkusni način brez pravih klicev AI, začasni ključ za šifriranje) prehodi pot od zapiskov do prvega
 // kviza: korak 1 (sklop Integral, datum čez 7 dni), korak 2 (prilepljeni zapiski test/fixtures/priprava/mat-integrali.md),

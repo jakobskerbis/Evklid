@@ -1,5 +1,5 @@
 // Igre, v katerih učenec odgovor naredi sam, namesto da bi ga izbral (j 2026-11-01: »naj bodo igre bolj
-// raznovrstne kot samo izbiranje pravilnih možnosti«; docs/igre-smernice.md §2.1 »Produce, don't pick«):
+// raznovrstne kot samo izbiranje pravilnih možnosti«; docs/vsebina/igre-smernice.md §2.1 »Produce, don't pick«):
 // - Številska premica (numline): kengurujka Pina skoči na mesto odgovora na številski premici.
 // - Računanje na pamet (typed): odgovor vtipkaš s številčnico; pravilni odgovori zapored pospešijo vlak.
 // Obe igri sta le za pojme, katerih odgovor je eno število (engine.fits, engine.accept). Pomožne funkcije
@@ -133,7 +133,7 @@ export function lineTask(q) {
   for (const w of (q.w || []).map(readNumber)) if (w && Math.abs(w.v - p.v) < 1e-9) return null;
   return p;
 }
-// Dovoljen odmik v razdelkih po stopnjah (docs/igre-smernice.md §2.7). Razdelek premice je natanko natančnost
+// Dovoljen odmik v razdelkih po stopnjah (docs/vsebina/igre-smernice.md §2.7). Razdelek premice je natanko natančnost
 // odgovora in Pina med merjenjem kaže vrednost, zato bi odmik ±1 sprejel drugo število (3² = 8): vedno natanko.
 const TOL = [0, 0, 0];
 // Premica za nalogo: { lo, u (korak), cells, major (razdelkov med oznakami), at (razdelek odgovora), tol,
@@ -438,7 +438,7 @@ export function wireKeys(G, eng, repeat = []) {
 // ============ ŠTEVILSKA PREMICA: Pina skoči na mesto odgovora ============
 export const numline = {
   id: "numline",
-  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/igre-tedensko.md)
+  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/vsebina/igre-tedensko.md)
   story: {
     sl: [["Številska ulica", "Kengurujka Pina raznaša pakete. Na Številski ulici ima vsaka hiša točno svoje mesto."], ["Gneča na ulici", "Paketov je vedno več. Pina skoči naravnost tja, kamor spada odgovor."], ["Večerna dostava", "Sonce zahaja. Pina mora skočiti še natančneje."], ["Zadnji paket", "Še nekaj skokov in vsi na ulici dobijo svoje pakete!"]],
     en: [["Number Street", "Pina the kangaroo delivers parcels. On Number Street every house has its exact place."], ["Busy street", "There are more and more parcels. Pina jumps straight to where the answer belongs."], ["Evening round", "The sun is setting. Pina has to jump even more precisely."], ["The last parcel", "A few more jumps and everyone on the street gets their parcel!"]],
@@ -697,7 +697,7 @@ export const numline = {
 // ============ RAČUNANJE NA PAMET: vtipkaj odgovor, vlak pospešuje ============
 export const typed = {
   id: "typed",
-  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/igre-tedensko.md)
+  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/vsebina/igre-tedensko.md)
   story: {
     sl: [["Jutranji vlak", "Strojevodkinja Mila vozi vlak Hop. Signal se odpre samo za pravilen račun."], ["Skozi predor", "V temnem predoru Mila računa na pamet, brez svinčnika."], ["Čez viadukt", "Pravilni odgovori zapored vlak pospešijo. Hop drvi čez dolino."], ["Do morja", "Še nekaj postaj in vlak Hop pripelje do morja!"]],
     en: [["Morning train", "Mila drives the train Hop. The signal only opens for a correct answer."], ["Through the tunnel", "In the dark tunnel Mila works it out in her head, no pencil."], ["Over the viaduct", "Correct answers in a row speed the train up. Hop races across the valley."], ["To the sea", "A few more stations and the train Hop reaches the sea!"]],

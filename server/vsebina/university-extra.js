@@ -1,5 +1,5 @@
 // Dodatne naravoslovne fakultete in strokovni predmeti.
-// Ustvarjeno s scripts/vsebina/uvozi-fakultete.py iz zbranih predmetnikov (docs/predmetniki-naravoslovne-fakultete.md).
+// Ustvarjeno s scripts/vsebina/uvozi-fakultete.py iz zbranih predmetnikov (docs/vsebina/predmetniki-naravoslovne-fakultete.md).
 // Predmet: [ime, predmet, [imena blokov iz university-data.js], [[sklop, ["Tema | cilji", …]], …]].
 // Popravke lahko vnašaš kar tukaj.
 export const EXTRA_FACULTIES = [

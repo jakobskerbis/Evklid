@@ -41,7 +41,7 @@ const ZGODOVINA = 30; // zadnjih zagonov v stanju
 const DNEVNIKI = 20; // zadnjih dnevnikov na disku
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-// Datoteke, katerih sprememba vpliva na vse odgovore: meri se zadnji krog natančnosti (docs/spremembe-prompta.md).
+// Datoteke, katerih sprememba vpliva na vse odgovore: meri se zadnji krog natančnosti (docs/instruktor/spremembe-prompta.md).
 export const PROMPT_DATOTEKE = ["prompts/system_prompt.md", "server/instruktor/prompt.js", "server/live-check.js"];
 
 export const dataDir = (env = process.env) => path.dirname(path.resolve(ROOT, env.EVKLID_DB || `data/${BRAND.slug}.db`));
@@ -226,7 +226,7 @@ export async function zaženi({
   const poti = prvic ? [] : spremenjene(stanje.odtisi, zdaj);
   let krog = [];
   try {
-    krog = idjiKroga(fs.readFileSync(path.join(root, "docs/spremembe-prompta.md"), "utf8"));
+    krog = idjiKroga(fs.readFileSync(path.join(root, "docs", "instruktor", "spremembe-prompta.md"), "utf8"));
   } catch {}
   const idji = izberiIdje(poti, { krog, merljiv: jeMerljiv });
   const odl = prvic ? { ok: false, razlog: "prvi zagon: shranjeno izhodišče za primerjavo naslednjih objav" } : odlociZagon(stanje, { objava, teden, idji, knjiga: porabaKnjige(knjiga, teden) });

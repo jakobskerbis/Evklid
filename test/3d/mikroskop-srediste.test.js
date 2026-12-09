@@ -1,6 +1,6 @@
 // Mikroskop: središče celice (cc) in jedra (jc) morata biti v vsaki celici stalna, sicer TEM nariše organele in
 // kromatin kot proge (raztegnjene pasove). Merimo Jacobijevo matriko p − cc in p − jc v mreži 64 × 64 točk okoli
-// izbranih mest (kot harness »srediste« v docs/mikroskop.md). Mesta so tista, kjer je bila napaka (krog 2. 12. 2026):
+// izbranih mest (kot harness »srediste« v docs/vsebina/mikroskop.md). Mesta so tista, kjer je bila napaka (krog 2. 12. 2026):
 // slinavka – jedra acinusov so se v vogalih premikala s točko (12 % slabih točk); sapnik – mukozne žleze. Drugi del: v večjem oknu (19 µm) ima vsaka celica (cid) eno samo središče.
 import { test } from "node:test";
 import assert from "node:assert/strict";

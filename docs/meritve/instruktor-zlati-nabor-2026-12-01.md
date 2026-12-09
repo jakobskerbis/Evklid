@@ -17,7 +17,7 @@
   (ocenjujejo modeli), dolžine odgovorov ne meri nobeno merilo.
 
 ## Nabor
-- Vir: `docs/zlati-nabor.md` (78 javnih primerov, 103 sporočila učenca; brez Preizkusa 3) in
+- Vir: `docs/instruktor/zlati-nabor.md` (78 javnih primerov, 103 sporočila učenca; brez Preizkusa 3) in
   `test/fixtures/pot-vadnice/poti.json` (30 poti: 18 z napako, 6 pravilnih standardnih, 6 pravilnih nestandardnih).
   Delež uradnih virov v opisu nabora ni naveden. Skritega kontrolnega dela ni; nabor je isti vir kot razvoj.
 - Pričakovani izid: reference v naboru (od 25. in 26. 11.), inštruktor jih ne vidi. Nabor in skripta ocenjevanja
@@ -264,7 +264,7 @@ spodnje meje (vsaj toliko pogovorov od 156).
   ocenjevalca so pri njih lahko izpuščeni, zato so števila vzorcev in omemb imena ali spola spodnje meje. Celotni
   seznami in besedila so v artefaktih zagonov (»meritev«, 30 dni; številke zagonov v Metodi).
 - Ocenjevalci so ločeni klici istega modela, ne ljudje; vzorca odgovorov ni pregledal človek, čeprav
-  `docs/zlati-nabor.md` to zahteva. Zelen izid ni strokovna potrditev.
+  `docs/instruktor/zlati-nabor.md` to zahteva. Zelen izid ni strokovna potrditev.
 - Majhen n: pri posameznem merilu 8 do 78 ocen, zato so intervali široki (poenostavi 7 od 8: 52,9–97,8 %). Da bi
   zaznali podvojitev deleža označenih pogovorov s 7,7 % na 15,4 %, bi potrebovali približno 270 primerov na meritev
   (dva neodvisna vzorca, moč 80 %); nabor jih ima 78. V tej meritvi je vsak primer tekel enkrat na način; šum med

@@ -1,4 +1,4 @@
-// Peka na j-jevem prenosniku (Windows, Nvidia RTX; scripts/atlas/rtx/, docs/3d.md »Baking on j's laptop«):
+// Peka na j-jevem prenosniku (Windows, Nvidia RTX; scripts/atlas/rtx/, docs/vsebina/3d.md »Baking on j's laptop«):
 // viri s SHA-256, peci.bat usklajen z viri.json, rtx.py --nacrt, paket z vsemi moduli, peka.py izbira naprave.
 import { test } from "node:test";
 import assert from "node:assert/strict";

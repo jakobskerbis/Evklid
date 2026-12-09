@@ -1,4 +1,4 @@
-// Posnetki in meritve organa (»Organi v 3D«, docs/3d.md): telefon (390 × 844, dotik → kakovost nizka, <o>-telefon.glb)
+// Posnetki in meritve organa (»Organi v 3D«, docs/vsebina/3d.md): telefon (390 × 844, dotik → kakovost nizka, <o>-telefon.glb)
 // in računalnik (1280 × 800, miška → visoka, <o>.glb); pogledi celota, prerez in približan prerez (zaklopke, prekati …).
 // Meri prenos (bajti datotek organi-3d/) in čas do prvega prikaza pri omrežju 4G (telefon) in kabel (računalnik).
 // Zagon: node scripts/atlas/posnetki-organa.cjs <organ> <izhodna mapa> [oznaka, npr. staro|novo]

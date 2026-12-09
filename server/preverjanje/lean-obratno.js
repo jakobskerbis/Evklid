@@ -1,4 +1,4 @@
-// Obratni prevod izreka Lean v zapis in primerjava z izvirno trditvijo (PV-13, docs/preverjanje.md »Prevod v Lean«).
+// Obratni prevod izreka Lean v zapis in primerjava z izvirno trditvijo (PV-13, docs/instruktor/preverjanje.md »Prevod v Lean«).
 // Lean dokaže samo to, kar je zapisano: napačen prevod (manjkajoča rešitev, naravna števila namesto realnih, → namesto
 // ↔, dodaten pogoj …) je dokaz druge trditve. Zato se vsak izrek, tudi tisti, ki ga je napisal model AI (L6), pred
 // štetjem dokaza prebere nazaj in primerja z izvirnikom. Branje je beli seznam: vse, česar ne pozna, je »neskladno«.

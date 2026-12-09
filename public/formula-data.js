@@ -181,7 +181,7 @@ Object.assign(BIO, {
 //   zan  – formula sama zanesljivo pove pomen (S = 1,5 m², V = 2,0 L), tudi brez teme in pri oba.
 //   samo – po temi (brez ctx) velja le, če se formula ujema s tem vzorcem (a = 1, b = −5; ne x = 2a).
 // Vnos s ctx ali teme velja samo, ko se kontekst ujema; sicer črka ni klikljiva (raje nič kot napačno).
-// Pravila in seznam dvoumnih črk: docs/pomen-crk.md.
+// Pravila in seznam dvoumnih črk: docs/vsebina/pomen-crk.md.
 // a x² (ne a x³, ne log_a xⁿ; pregled 463-2, §5.2).
 const QUAD = "(?<![_A-Za-z\\\\])a\\s*x\\^\\{?2(?!\\d)|b\\^2\\s*-\\s*4\\s*a\\s*c";
 // Formula rešitev ali Vietovi formuli: v njej so x₁, x₂, a, b, c in D zanesljivo iz kvadratne enačbe.
@@ -305,7 +305,7 @@ const MAT = {
   o: { ctx: "o\\s*=", teme: GEOM, oba: true, n: "obseg", en: "perimeter (circumference)", r: "o = 2\\pi r" },
   // S = 5 · 180° je vsota kotov, ne ploščina (§5.3).
   S: { brez: "\\^\\s*\\{?\\s*\\\\circ|°", zan: `(?<![\\w\\\\])S${NUM_UNIT}(?:[kdcm]?m\\^\\{?2)`, ctx: "S\\s*=", teme: `${GEOM}|integral`, oba: true, ne: "zaporedj|vsot|statist|verjetn|množic", n: "ploščina", en: "area" },
-  // »Mečemo kocko«: P je verjetnost, ne površina (docs/pomen-crk.md).
+  // »Mečemo kocko«: P je verjetnost, ne površina (docs/vsebina/pomen-crk.md).
   P: { ctx: "P\\s*=", teme: "površin|prizm|piramid|kock|kvader|valj|stož|krogl|\\bteles|\\btelo\\b", oba: true, ne: "verjetn|dogod|meč", n: "površina telesa", en: "surface area" },
   V: { zan: `(?<![\\w\\\\])V${NUM_UNIT}(?:[kdcm]?m\\^\\{?3|[mdc]?L\\b)`, ctx: "V\\s*=", teme: "prostornin|prizm|piramid|kock|kvader|valj|stož|krogl|\\bteles|\\btelo\\b|vrteni", oba: true, ne: "verjetn|dogod|meč", n: "prostornina", en: "volume" },
   v: { ctx: "S\\s*=|V\\s*=|v_[a-c]", teme: GEOM, oba: true, ne: "hitrost|vektor", n: "višina", en: "height" },

@@ -1,4 +1,4 @@
-// Očesne mišice na zrklu HRA (scripts/atlas/oko_misice.py, docs/3d.md »Eye muscles«): narastišča premih mišic ležijo
+// Očesne mišice na zrklu HRA (scripts/atlas/oko_misice.py, docs/vsebina/3d.md »Eye muscles«): narastišča premih mišic ležijo
 // na Tillauxovi spirali (5,5 notranja, 6,5 spodnja, 6,9 zunanja, 7,7 mm zgornja za limbusom), nobena mišica ni zarita
 // globoko v zrklo (prej raztrgan rob ob beločnici) in kita je nad površino beločnice.
 import { test } from "node:test";

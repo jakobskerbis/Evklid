@@ -1,4 +1,4 @@
-// Delež stene za pokrov reza (docs/3d.md »Cut surface in any plane«): iz KONČNE mreže organa izračuna, kolikšen del
+// Delež stene za pokrov reza (docs/vsebina/3d.md »Cut surface in any plane«): iz KONČNE mreže organa izračuna, kolikšen del
 // vsakega voksla leži v polnem tkivu, in ga zapiše kot sliko rezin ob GLB (R = stena: tkiva z `rezVolumen`, G = druga
 // polna telesa s pokrovom reza, npr. venčne žile v maščobi žleba (delež); R je predznačena razdalja do ploskve, glej
 // razdaljaStene; B = delež notranjih delov stene v votlinah; <organ>-stena.png, telefon

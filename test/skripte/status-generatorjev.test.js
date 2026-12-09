@@ -1,4 +1,4 @@
-// PV-10 (docs/preverjanje.md, »Status generatorjev«): status vsakega generatorja iz računov, korakov in odgovora.
+// PV-10 (docs/instruktor/preverjanje.md, »Status generatorjev«): status vsakega generatorja iz računov, korakov in odgovora.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { vZapisZaKorak, koraki, statusOdgovoraNaloge, popisGeneratorjev, povzemi, porocilo, niKorak, vrstaKoraka, casStatus } from "../../scripts/vsebina/status-generatorjev.mjs";

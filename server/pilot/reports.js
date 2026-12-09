@@ -3,8 +3,8 @@
 // inštruktorju ter zahteve za nove funkcije, kind = feature; j, 20. 11. 2026). Skrbnik jih vidi v Računu (»Prijave napak«) in jih označi kot popravljene.
 // Prijava shrani odgovor, vprašanje pred njim in razlog, odgovor pa odstrani iz predpomnilnika
 // (answer_cache), da ga ne dobi noben drug učenec. Stikalo EVKLID_CHAT_OFF=1 izklopi klepet za vse.
-// Postopek ob neljubem dogodku: docs/krizni-nacrt.md. Samodejni pregled prijav (izvoz s ključem, stanje
-// »in_review« s PR): docs/prijave-samodejno.md.
+// Postopek ob neljubem dogodku: docs/varnost/krizni-nacrt.md. Samodejni pregled prijav (izvoz s ključem, stanje
+// »in_review« s PR): docs/posel/prijave-samodejno.md.
 import { cleanText } from "../accounts/settings.js";
 import { seal, unseal } from "../varnost/crypto-polje.js";
 import { exportTokenOk } from "../igre/avatar.js";
@@ -66,7 +66,7 @@ export function ensureReportsTable(db) {
   if (!cols.has("device")) db.exec("ALTER TABLE message_reports ADD COLUMN device TEXT");
   if (!cols.has("raw")) db.exec("ALTER TABLE message_reports ADD COLUMN raw TEXT");
   if (!cols.has("shown")) db.exec("ALTER TABLE message_reports ADD COLUMN shown TEXT");
-  // Samodejni pregled prijav (docs/prijave-samodejno.md): status »in_review« in številka PR s popravkom.
+  // Samodejni pregled prijav (docs/posel/prijave-samodejno.md): status »in_review« in številka PR s popravkom.
   if (!cols.has("pr")) db.exec("ALTER TABLE message_reports ADD COLUMN pr INTEGER");
   const bugCols = new Set(db.prepare("PRAGMA table_info(bug_reports)").all().map((c) => c.name));
   if (!bugCols.has("pr")) db.exec("ALTER TABLE bug_reports ADD COLUMN pr INTEGER");
@@ -201,7 +201,7 @@ export function reportsMarkdown({ reports }, topicName = () => null) {
   return lines.join("\n");
 }
 
-// Izvoz za samodejni pregled (docs/prijave-samodejno.md): odprte prijave in tiste s popravkom v pregledu.
+// Izvoz za samodejni pregled (docs/posel/prijave-samodejno.md): odprte prijave in tiste s popravkom v pregledu.
 // Brez id-jev učenca, pogovora in sporočila (koda sporočila #00YA ostane, da j najde odgovor v Računu).
 const EXPORT_SHOWN = 6000;
 // Ime učenca (in sklonjene oblike, npr. »Jakobu«) se v vseh besedilih zamenja z [ime]; odgovor in surovo
@@ -383,7 +383,7 @@ export function mountReports(app, store, { loadConversation, loadStudent, localO
     if (!n) return res.status(404).json({ error: "Prijava ne obstaja." });
     res.json({ ok: true, status });
   });
-  // Samodejni pregled prijav (docs/prijave-samodejno.md): ključ EVKLID_EXPORT_TOKEN v glavi Authorization,
+  // Samodejni pregled prijav (docs/posel/prijave-samodejno.md): ključ EVKLID_EXPORT_TOKEN v glavi Authorization,
   // skrbnik ali računalnik s strežnikom. Brez tega 404, kot da poti ni. Pot je mimo gesla in prijave (gate.js, accounts).
   // Pod /api/kozmetika/, ker skrivnost okolja Claude doda ključ samo za to predpono (j je ne more razširiti).
   const exportAllowed = (req) => exportTokenOk(req) || isAdmin(req);

@@ -1,4 +1,4 @@
-// Testni nabor za pripravo na test iz zapiskov (docs/priprava.md, PR 1): nabor je popoln, vse formule v virih se
+// Testni nabor za pripravo na test iz zapiskov (docs/vsebina/priprava.md, PR 1): nabor je popoln, vse formule v virih se
 // izrišejo s KaTeX (isti zapis kot v aplikaciji) in pričakovanja se sklicujejo na besedilo, ki v viru res je.
 // Uvoz, teme in načrt (PR 3–5) ta nabor uporabijo kot vhod; tu preverimo samo nabor sam.
 import { test } from "node:test";

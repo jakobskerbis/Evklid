@@ -1,4 +1,4 @@
-// Povezava iger z učno potjo (j 2026-11-01, docs/igre-smernice.md §12): nagradna igra po dnevnem treningu,
+// Povezava iger z učno potjo (j 2026-11-01, docs/vsebina/igre-smernice.md §12): nagradna igra po dnevnem treningu,
 // vrsta »Ponovi šibke teme« in merjenje v pilotu (samo za skrbnika).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -148,7 +148,7 @@ test("reward and weak row: hidden games hide the offer; the docs describe the th
   const fs = await import("node:fs");
   const app = ["app.js", "vaja/vadnica.js"].map((f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8")).join("\n"); // vadnica: public/vaja/vadnica.js
   assert.match(app, /rewardOffer\(state\.student\.settings/);
-  const doc = fs.readFileSync(new URL("../../docs/igre-smernice.md", import.meta.url), "utf8");
+  const doc = fs.readFileSync(new URL("../../docs/vsebina/igre-smernice.md", import.meta.url), "utf8");
   assert.match(doc, /Ponovi šibke teme/);
   assert.match(doc, /api\/games\/pilot/);
 });

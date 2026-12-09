@@ -1,4 +1,4 @@
-// Oblika podaljšane hrbtenjače (docs/3d.md »Round r2, brain«): node scripts/atlas/mozgani-deblo-oblika.mjs [--suho]
+// Oblika podaljšane hrbtenjače (docs/vsebina/3d.md »Round r2, brain«): node scripts/atlas/mozgani-deblo-oblika.mjs [--suho]
 // Ocena r1: deblo in hrbtenjača sta v celoti »enotna kremna cev brez mostu, olive in piramid«. Deblo iz aseg sub-01 ima
 // most (≈ 2,5 × širši od podaljšane hrbtenjače), podaljšana hrbtenjača pa je gladek valj. Skripta oglišča debla (vozlišče
 // »Brainstem (MRI)«, po mozgani-hrbtenjaca.mjs) radialno premakne okoli osi debla: olivi (sprednje stranska ovalna

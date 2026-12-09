@@ -1,6 +1,6 @@
 // Glasovanje »Katero novo igro naj Evklid naredi ta teden?« (j 2026-10-30: tedenske posodobitve z
 // novimi vrstami iger, usklajene s povratnimi informacijami). Zvrsti, ki jih zbirka še nima; tedenski
-// zagon (docs/igre-tedensko.md) naredi najbolj želeno kot izvirno Evklidovo igro in jo prestavi iz
+// zagon (docs/vsebina/igre-tedensko.md) naredi najbolj želeno kot izvirno Evklidovo igro in jo prestavi iz
 // tega seznama v GENRES (childhood.js). Samo splošna imena zvrsti, nikoli imena tujih iger.
 
 export const WISHES = [

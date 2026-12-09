@@ -1,4 +1,4 @@
-// Deterministični prevod trditve v Lean (PV-13, docs/preverjanje.md »Prevod v Lean«). Brez AI: iz zapisa RACUN
+// Deterministični prevod trditve v Lean (PV-13, docs/instruktor/preverjanje.md »Prevod v Lean«). Brez AI: iz zapisa RACUN
 // ([ukaz, argumenti], kot v server/cas/worker.py) nastane izrek Lean v eni vrstici in seznam predlog dokaza. Obseg:
 // račun (value), identiteta (equal), enačba in sistem enačb (solve), neenačba (ineq) s polinomi, ulomki, absolutno
 // vrednostjo in koreni konstant. Vse drugo vrne { ok: false, razlog } in ostane pri SymPy.

@@ -1,4 +1,4 @@
-/* Mikroskop (docs/mikroskop.md): barve in gumbi iz 3D sveta (.k3 v public/3d/3d.css). Na strani /3d zapolni zaslon
+/* Mikroskop (docs/vsebina/mikroskop.md): barve in gumbi iz 3D sveta (.k3 v public/3d/3d.css). Na strani /3d zapolni zaslon
    kot model (oder levo, nadzor desno; telefon: oder zgoraj, nadzor pod njim), v lekciji je v toku strani. */
 .mk { background: var(--k3-bg); color: var(--k3-besedilo); }
 .mk:not(.mk-lekcija) { position: fixed; inset: 0; display: flex; flex-direction: column; }

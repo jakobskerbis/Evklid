@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Meritev preverjevalnika korakov (PV-06, docs/preverjanje.md): ukaz SymPy »korak« na znanem naboru prehodov.
+// Meritev preverjevalnika korakov (PV-06, docs/instruktor/preverjanje.md): ukaz SymPy »korak« na znanem naboru prehodov.
 // Merilo načrta: vseh 50 znanih napačnih prehodov ujetih (ok = false), 0 lažnih alarmov na 200 pravilnih.
 //
 //   node scripts/meritve/meri-korake.mjs                 preglednica na zaslon

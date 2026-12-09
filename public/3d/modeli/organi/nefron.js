@@ -1,6 +1,6 @@
 // Nefron: glomerul v Bowmanovi kapsuli, proksimalni zviti tubul, Henlejeva zanka, distalni zviti tubul in zbiralca;
 // okoli njih peritubularne kapilare in vasa recta. Mere: Ross & Pawlina, Histology (8. izd.), Junqueira's Basic Histology
-// (16. izd.), pogl. Sečila; viri v viri.json. Gradi se v µm (zanka močno skrajšana). Pogodba: docs/3d.md.
+// (16. izd.), pogl. Sečila; viri v viri.json. Gradi se v µm (zanka močno skrajšana). Pogodba: docs/vsebina/3d.md.
 
 export const info = {
   id: "organ-nefron",

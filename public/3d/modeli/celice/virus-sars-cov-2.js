@@ -1,7 +1,7 @@
 // Koronavirus SARS-CoV-2 v prerezu: steklena lipidna ovojnica (prerez pokaže dvosloj fosfolipidov) z beljakovinami S
 // (glavica, pregibno steblo, vezavne domene, sladkorni ovoj), M in E; v notranjosti nukleokapsida: RNK, ovita z
 // beljakovinami N v vijačno nitko, ki je zvita v kroglice.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

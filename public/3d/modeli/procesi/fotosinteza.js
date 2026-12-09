@@ -1,4 +1,4 @@
-// Fotosinteza: kloroplast, tilakoidna membrana in Calvinov cikel, korak za korakom (pogodba v docs/3d.md).
+// Fotosinteza: kloroplast, tilakoidna membrana in Calvinov cikel, korak za korakom (pogodba v docs/vsebina/3d.md).
 // Molekule so napisne značke (InstancedMesh, obrnjene proti kameri v senčilniku), ki tečejo po vnaprej izračunanih poteh.
 
 export const info = {

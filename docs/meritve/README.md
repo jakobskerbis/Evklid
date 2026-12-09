@@ -49,7 +49,7 @@ Klicev API: <n>, cena: <$> (mesečna meja za plačljive meritve: 60 $, j 26. 11.
 1. **n in interval.** Delež vedno z n in 95-% intervalom; navedi metodo (privzeto Wilson). Pri 0 napakah je zgornja
    meja enostranska: po Wilsonu ~3,84/(n + 3,84), po »pravilu treh« ~3/n. n je število primerov, na katerih se napaka
    sploh lahko zgodi: pri »napačno potrjenih« je to število napačnih trditev v naboru, ne vseh primerov
-   (`docs/preverjanje.md`). Meja velja samo za vrste napak, ki jih nabor vsebuje.
+   (`docs/instruktor/preverjanje.md`). Meja velja samo za vrste napak, ki jih nabor vsebuje.
 2. **Neodvisnost.** Pričakovani izid je določen pred zagonom in ga ni napisal sistem, ki ga merimo. Inštruktor ne sme
    biti vir referenčnih odgovorov. Model kot ocenjevalec je naveden kot model, ne kot strokovnjak. Nabor brez
    referenčnih odgovorov (npr. del zlatega nabora »brez reference«) je tako tudi označen.

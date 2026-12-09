@@ -1,5 +1,5 @@
 // Semenčica (spermij): povečana glava z vratom in srednjim delom v prerezu (privzeto) in cela celica z bičem, ki valovi.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

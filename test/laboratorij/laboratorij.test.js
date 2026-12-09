@@ -1,5 +1,5 @@
 // Virtualni laboratorij: vsak model primerjamo z znano vrednostjo iz literature ali z zakonom,
-// dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

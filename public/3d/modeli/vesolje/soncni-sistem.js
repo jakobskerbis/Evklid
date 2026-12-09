@@ -1,4 +1,4 @@
-// Sončni sistem: Sonce, osem planetov, Luna in pritlikavi planet Pluton na Keplerjevih tirnicah (pogodba v docs/3d.md).
+// Sončni sistem: Sonce, osem planetov, Luna in pritlikavi planet Pluton na Keplerjevih tirnicah (pogodba v docs/vsebina/3d.md).
 //
 // Data (verified 2026-11 against these sources):
 // - Orbits: JPL »Approximate Positions of the Planets« (E. M. Standish), table 1 (1800–2050), J2000 ecliptic elements

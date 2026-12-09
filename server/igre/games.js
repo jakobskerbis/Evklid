@@ -42,7 +42,7 @@ export function mountGames(app, store, { loadStudent, progress, avatars, knowled
       updated_at TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (student_id, game)
     );
-    -- Povratne informacije za tedenske nove igre (docs/igre-tedensko.md): 👍/👎 po vrsti igre in
+    -- Povratne informacije za tedenske nove igre (docs/vsebina/igre-tedensko.md): 👍/👎 po vrsti igre in
     -- en glas na teden za naslednjo vrsto igre (public/games/wishes.js).
     CREATE TABLE IF NOT EXISTS game_ratings (
       student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
@@ -168,7 +168,7 @@ export function mountGames(app, store, { loadStudent, progress, avatars, knowled
     res.json({ ok: true, week: weekKey() });
   });
 
-  // Anonimni povzetek za tedenske nove igre (docs/igre-tedensko.md). Vidi ga samo skrbnik ali kdor
+  // Anonimni povzetek za tedenske nove igre (docs/vsebina/igre-tedensko.md). Vidi ga samo skrbnik ali kdor
   // aplikacijo odpre na računalniku, kjer teče strežnik (kot porabo AI).
   app.get("/api/games/trends", (req, res) => {
     if (!req.parent?.is_admin && !isLocalRequest(req)) return res.status(403).json({ error: "Samo za skrbnika." });
@@ -229,7 +229,7 @@ export function gameTrends(db, now = new Date()) {
   return { ...base, enough: true, ratings, wishes, allWishes, childhood, titles, plays };
 }
 
-// ---------- Povezava z učno potjo in merjenje v pilotu (docs/igre-smernice.md §12) ----------
+// ---------- Povezava z učno potjo in merjenje v pilotu (docs/vsebina/igre-smernice.md §12) ----------
 // Na učenca in dan samo števci (brez časov posameznih iger, brez naprave): igre, vrnitve na pot in
 // pravilni/napačni odgovori v igrah, ločeno za šibke teme in ostale. Stari dnevi se brišejo.
 export const RETURN_MINUTES = 30; // »vrnitev na pot«: naloga na učni poti v tem času po koncu igre

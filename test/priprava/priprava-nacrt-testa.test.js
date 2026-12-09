@@ -1,4 +1,4 @@
-// Priprava na test, PR 2b (docs/priprava.md): nekdanji test_plans je aktivna priprava (server/priprava/aktivna.js).
+// Priprava na test, PR 2b (docs/vsebina/priprava.md): nekdanji test_plans je aktivna priprava (server/priprava/aktivna.js).
 // Selitev starih načrtov, isti test ohrani isto pripravo (in njene vire), drug test naredi novo, odstranitev ne
 // izbriše učenčevega gradiva, /priprave pokaže načrt, samodejni izbris 30 dni po testu. Brez AI.
 import test from "node:test";

@@ -1,5 +1,5 @@
 // Gladka mišična celica: vretenasta celica z osrednjim jedrom in mrežo aktinskih in miozinskih filamentov med gostimi telesci.
-// Dva pogleda (cela celica, povečan izsek); drsnik »Krčenje« celico skrajša in odebeli. Pogodba graditelja: docs/3d.md.
+// Dva pogleda (cela celica, povečan izsek); drsnik »Krčenje« celico skrajša in odebeli. Pogodba graditelja: docs/vsebina/3d.md.
 // Skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

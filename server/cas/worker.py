@@ -3,7 +3,7 @@
 #   noter: {"id": 1, "op": "solve", "args": ["x^2-5*x+6=0", "x", "2, 3"]}
 #   ven:   {"id": 1, "ok": true}  |  {"id": 1, "ok": false, "why": "..."}  |  {"id": 1, "ok": null, "why": "..."}
 # ok = null pomeni »koda tega ne zna preveriti« (ni napaka odgovora).
-# how (PV-03, docs/preverjanje.md): najšibkejši način, ki ga je ukaz uporabil: »symbolic« (simbolni račun),
+# how (PV-03, docs/instruktor/preverjanje.md): najšibkejši način, ki ga je ukaz uporabil: »symbolic« (simbolni račun),
 # »numeric« (število na 30 mest, toleranca zapisa, popolnost samo na odseku) ali »sampled« (naključne točke).
 # Varnost: besedilo piše model, zato ga razčlenimo samo z belim seznamom imen (brez pik, podčrtajev, narekovajev),
 # vsak ukaz ima časovno omejitev (SIGALRM) in proces omejen pomnilnik.
@@ -877,7 +877,7 @@ def op_units(expr, claimed):
 
 
 # ---------------------------------------------------------------------------
-# PV-06: en korak reševanja (docs/preverjanje.md, »Preverjevalnik korakov«).
+# PV-06: en korak reševanja (docs/instruktor/preverjanje.md, »Preverjevalnik korakov«).
 #   noter: {"op": "korak", "args": [prej, potem, neznanka?, območje?]}
 #   prej, potem: enačba ali neenačba (več jih povežemo z »ali«: »x-1=0 ali x+2=0«) ali izraz brez relacije.
 #   neznanka: prazno = edina spremenljivka v zapisu. Območje: »x>0«, »[0, 2*pi)« …; brez njega realna os.
@@ -1261,7 +1261,7 @@ def op_korak(prej, potem, var="", obmocje=""):
 
 
 # ---------------------------------------------------------------------------
-# PV-07: dimenzijska analiza (docs/preverjanje.md, »Enote in zaokroževanje«).
+# PV-07: dimenzijska analiza (docs/instruktor/preverjanje.md, »Enote in zaokroževanje«).
 #   noter: {"op": "dim", "args": [del1, del2, …]}: deli ene enačbe, v katerih so količine že zamenjane z enotami
 #          (»U_0 = N B S ω« s podatki → »V«, »1 * T * cm^2 * (2*pi*(1/min))«).
 #   ven:   ok true, kadar imajo vsi deli enako dimenzijo; false, kadar se dimenziji razlikujeta ali se seštevajo

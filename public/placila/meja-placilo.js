@@ -44,7 +44,7 @@ export function limitVariant({ body, status = null, prices = null, level = "OS",
   const code = body?.code;
   if (!FREE_LIMIT_CODES.has(code)) return null;
   if (body.hint === "block.hintGuest") return { kind: "guest", price: "", action: null, payOn: false };
-  // Aplikacija iz trgovine: nakupov mimo trgovine ne ponuja (docs/mobilna-aplikacija.md), zato brez ponudbe.
+  // Aplikacija iz trgovine: nakupov mimo trgovine ne ponuja (docs/objava/mobilna-aplikacija.md), zato brez ponudbe.
   if (!OFFER_HINTS.has(body.hint) || inApp) return { kind: "plain", price: "", action: null, payOn: false };
   // Plačila delujejo: računi vklopljeni, prijavljen pravi račun, Stripe nastavljen, cenik ima pakete.
   const plans = prices?.plans || [];

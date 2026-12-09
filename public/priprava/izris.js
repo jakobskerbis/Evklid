@@ -3,7 +3,7 @@
 //
 // Besedilo iz zapiskov in razlage se izriše kot besedilo, ne kot HTML ali Markdown: vsak znak ostane, kot je
 // (Markdown bi iz *x* naredil ležeče in zvezdici skril, iz x_1_ podpisano). Negotovo branje [?] je vedno vidno
-// označeno; nič se ne dopolni ali popravi (docs/priprava.md, »Negotovo branje«).
+// označeno; nič se ne dopolni ali popravi (docs/vsebina/priprava.md, »Negotovo branje«).
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);

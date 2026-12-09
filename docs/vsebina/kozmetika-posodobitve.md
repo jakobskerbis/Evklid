@@ -1,13 +1,13 @@
 # Tedenske posodobitve kozmetike
 
 j, 30. 10. 2026: »naj kozmetika in sorodni aspekti dobivajo tedenske update«, usklajeno s povratnimi
-informacijami uporabnikov. Nove vrste iger vsak teden doda nit IGRE (docs/igre-smernice.md), dve uri za to
+informacijami uporabnikov. Nove vrste iger vsak teden doda nit IGRE (docs/vsebina/igre-smernice.md), dve uri za to
 posodobitvijo. Ta dokument velja za avatarje, trgovino, Zbirke, vitrine in lestvice.
 
 ## Kdaj
 
 Vsako sredo ob 02:13 UTC (samodejni tedenski zagon v niti o kozmetiki). Nove vrste iger doda nit IGRE okoli
-04:13 UTC istega dne (docs/igre-smernice.md); oznako »Novo« za igre dela z istim `isNewDate` in `.gm-new`.
+04:13 UTC istega dne (docs/vsebina/igre-smernice.md); oznako »Novo« za igre dela z istim `isNewDate` in `.gm-new`.
 
 ## Iz česa izhajamo
 
@@ -24,7 +24,7 @@ ali računalnik s strežnikom.
    vrne 404, odgovor ima `Cache-Control: no-store`.
 2. **Kaj otroci nosijo in kupujejo**: `trends` v izvozu (prijavljen skrbnik jih vidi tudi na `GET /api/avatar/trends`).
    Samo števila: pod 3 učenci skupaj nič, predmetov z manj kot 3 učenci ni v seštevku.
-3. Splošne povratne informacije (docs/povratne-informacije.md), kadar se dotikajo avatarja, lig ali Zbirk.
+3. Splošne povratne informacije (docs/posel/povratne-informacije.md), kadar se dotikajo avatarja, lig ali Zbirk.
 
 Če podatkov ni (ključ manjka, strežnik ni dosegljiv ali še ni želja), naredi posodobitev po spodnjem ravnovesju in
 v poročilu povej, da podatkov ni bilo.

@@ -1,6 +1,6 @@
 // Rastlinska celica v prerezu: odrezana zgornja sprednja četrtina (y > 0, z > 0) pokaže celično steno v prerezu
 // (srednja lamela, primarna stena, plazmodezme), membrano, osrednjo vakuolo, jedro in odprte kloroplaste z grani.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 // ctx.lahka = true (le za celice-primerjava.js): manj drobnih delov, da gresta obe celici v proračun.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

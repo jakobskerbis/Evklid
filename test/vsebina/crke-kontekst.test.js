@@ -1,6 +1,6 @@
 // Pomen črke iz konteksta (j, 6. 11. 2026): kartica »nedoločeni integral« z Lagrangevim izrekom je x₁
 // pokazala kot »prvo rešitev (ničlo)« kvadratne enačbe. Vrstni red: definicija v istem besedilu → tema in
-// besedilo → slovar le, če se tema ujema; sicer črka ni klikljiva (docs/pomen-crk.md).
+// besedilo → slovar le, če se tema ujema; sicer črka ni klikljiva (docs/vsebina/pomen-crk.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import katex from "katex";

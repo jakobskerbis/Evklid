@@ -2,7 +2,7 @@
 // lab-elektroliza: Hofmannov aparat (elektroliza vode in raztopin), Faradayev zakon, plini v merilnih ceveh.
 // lab-galvanski: galvanski člen iz dveh polčlenov, solni most, Nernstova enačba, notranji upor in obremenitev.
 // lab-kovine: kovine v kislinah in raztopinah soli, vrsta reaktivnosti kovin.
-// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve: POENOSTAVITVE_ELEKTROKEMIJA in docs/laboratorij.md.
+// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve: POENOSTAVITVE_ELEKTROKEMIJA in docs/vsebina/laboratorij.md.
 import { rng, gauss, makeMeter, meterRead, meterSpec, fuseRate, AM_RANGES, VM_RANGES, R_VOLTMETER, NAPAJALNIK, R_PLIN } from "./lab-model.js";
 import { pNas, makeThermo, thermoStep, thermoRead, VODA } from "./lab-model-toplota.js";
 import { LED, TESTER } from "./lab-model-elektrika.js";

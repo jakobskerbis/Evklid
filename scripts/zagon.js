@@ -1,5 +1,5 @@
 // Evklid na tem računalniku: zažene strežnik, ga drži prižganega in ga
-// samodejno posodobi z GitHuba (preverja vsakih 15 minut) (docs/posodobitve.md).
+// samodejno posodobi z GitHuba (preverja vsakih 15 minut) (docs/objava/posodobitve.md).
 // Uporaba: node scripts/zaganjalnik.js zagon [--odpri]   (Windows: zagon-windows.bat)
 import "../server/env.js";
 import path from "node:path";

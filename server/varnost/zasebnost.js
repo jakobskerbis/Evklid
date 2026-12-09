@@ -1,4 +1,4 @@
-// Varstvo podatkov učencev (docs/varnost-podatkov.md): šifriranje obstoječih vrstic ob zagonu,
+// Varstvo podatkov učencev (docs/varnost/varnost-podatkov.md): šifriranje obstoječih vrstic ob zagonu,
 // roki hrambe in dnevno čiščenje. Šifriranje polj: server/varnost/crypto-polje.js.
 import { seal, unseal, isEncrypted, currentKeyId, encryptionOn, blindIndex, warnIfNoKey, SEALED, encryptionStats, openFlag } from "./crypto-polje.js";
 import { normCard } from "../instruktor/flashcards.js";
@@ -30,7 +30,7 @@ export const RETENTION = {
   unverifiedDays: 30,
   // Odpiranje delov aplikacije (točka B2, server/jedro/odpiranje-delov.js MAX_DNI): po toliko dneh brez odprtja.
   odpiranjeDni: 120,
-  // Predpomnjeni odgovori inštruktorja se uporabijo 30 dni (app.js), nato izbrišejo (docs/izbris-izvoz.md, najdba 4).
+  // Predpomnjeni odgovori inštruktorja se uporabijo 30 dni (app.js), nato izbrišejo (docs/varnost/izbris-izvoz.md, najdba 4).
   answerCacheDays: 30,
   // Naročila šol (school_orders: ime, e-naslov in telefon kontaktne osebe) od zadnje spremembe (updated_at).
   // j 2026-11-16: brez pogodbe 2 leti po zadnjem stiku, sklenjeno 10 let (računovodska listina).
@@ -277,7 +277,7 @@ export function runRetention(db, { now = Date.now(), log = console } = {}) {
   // vrstico META): izbris takoj, ne šele po 30 dneh. Idempotentno; šteje v answerCache (brez posebnega števila stisk).
   const cachedSafety = hasTable(db, "answer_cache") ? purgeCachedDistress(db) : 0;
   if (hasTable(db, "answer_cache")) out.answerCache = cachedSafety + Number(db.prepare("DELETE FROM answer_cache WHERE created_at < ?").run(ago(RETENTION.answerCacheDays)).changes);
-  // Rok hrambe varnostnih kopij na disku tudi z EVKLID_BACKUPS=0 (ko ne teče dnevna kopija): docs/izbris-izvoz.md.
+  // Rok hrambe varnostnih kopij na disku tudi z EVKLID_BACKUPS=0 (ko ne teče dnevna kopija): docs/varnost/izbris-izvoz.md.
   try {
     const file = db.prepare("PRAGMA database_list").all().find((r) => r.name === "main")?.file;
     if (file) out.backups = pocistiStare(file, new Date(now));

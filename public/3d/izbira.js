@@ -1,4 +1,4 @@
-// Izbira z dotikom skozi »lupino« (docs/3d.md »Picking«): zadetki so urejeni po razdalji (kit.zadetki). Zadetke,
+// Izbira z dotikom skozi »lupino« (docs/vsebina/3d.md »Picking«): zadetki so urejeni po razdalji (kit.zadetki). Zadetke,
 // ki so lupina (privzeto: material z userData.skozi = true; atlas: koža), preskočimo, dokler je za njimi del, ki ni
 // lupina; če so vsi lupina, velja prvi. Vrne izbrani zadetek in preskočene pred njim (najbližji prvi), da drugi tap
 // na isto mesto doseže lupino in da kviz šteje tudi lupino, skozi katero je učenec tapnil.

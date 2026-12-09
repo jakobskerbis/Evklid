@@ -1,6 +1,6 @@
 // Zlati nabor inštruktorja (P1-10, j 25. 11. 2026): sestava primerov, navodila slepim ocenjevalcem, branje in združevanje
 // ocen, povzetek in primerjava dveh zagonov. Brez klicev modela in brez strežnika, zato jo preizkusi test brez ključa.
-// Zagon meritve: scripts/meritve/meri-zlati-nabor.mjs. Opis: docs/zlati-nabor.md.
+// Zagon meritve: scripts/meritve/meri-zlati-nabor.mjs. Opis: docs/instruktor/zlati-nabor.md.
 //
 // Primerjava dveh izidov (pred in po spremembi poziva ali izbire modela, 0 $):
 //   node scripts/meritve/zlati-nabor-ocena.mjs --primerjaj data/meri-zlati-nabor.json data/meri-zlati-nabor-kandidat.json

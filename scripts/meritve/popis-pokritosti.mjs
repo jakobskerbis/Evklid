@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Popis pokritosti trditev po delih aplikacije (PV-04, docs/preverjanje.md »Popis pokritosti«). Za vsebino, ki je
+// Popis pokritosti trditev po delih aplikacije (PV-04, docs/instruktor/preverjanje.md »Popis pokritosti«). Za vsebino, ki je
 // vnaprej znana (lekcije, rešeni primeri, pole, generatorji, tekmovalne naloge, fakultetne lekcije), zašteje
 // matematične trditve in za vsako ugotovi status, ki ji ga dajo obstoječi preverjevalniki, uporabljeni na vsaki
 // formuli posebej; za mesta, kjer trditve nastanejo šele ob uporabi (inštruktor, skener, kalkulator …), pove, ali

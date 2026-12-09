@@ -1,4 +1,4 @@
-// 3D modeli vesolja (pogodba v docs/3d.md). Središče /3d uvozi ta seznam.
+// 3D modeli vesolja (pogodba v docs/vsebina/3d.md). Središče /3d uvozi ta seznam.
 export default [
   { id: "soncni-sistem", pot: "./soncni-sistem.js", naslov: "Sončni sistem", predmet: "FIZ" },
   { id: "letni-casi", pot: "./letni-casi.js", naslov: "Letni časi", predmet: "NAR" },

@@ -18,7 +18,7 @@ Everything below cuts waste (re-reading, idle turns, long replies), not content.
 | File | Size | Use instead |
 |---|---|---|
 | `server/vsebina/university-extra.js` | 1.1 MB (~400k tokens) | `node scripts/vsebina/lesson-topic.js <id>`, `node scripts/vsebina/fakultetne-lekcije.js --json --n 16` |
-| `docs/predmetniki-*.md` | 17–118 KB | `grep -n` for the one course you need |
+| `docs/vsebina/predmetniki-*.md` | 17–118 KB | `grep -n` for the one course you need |
 | `content/references/*.json` | >150 KB | `grep` / a `node -e` filter |
 | `server/vsebina/university-data.js`, `server/vsebina/curriculum-data.js` | 30–60 KB | the two scripts above |
 | other lessons in the same path | ~5k tokens each | `previousSummaries` in the `lesson-topic.js` output |

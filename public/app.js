@@ -3073,7 +3073,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     .catch(() => null);
 }
 
-// Samodejna posodobitev (docs/posodobitve.md): ko strežnik teče z novejšo različico, se stran
+// Samodejna posodobitev (docs/objava/posodobitve.md): ko strežnik teče z novejšo različico, se stran
 // tiho osveži, a samo, ko to učenca ne zmoti: ob vrnitvi v aplikacijo (vsaj 1 minuto v ozadju)
 // ali po 10 minutah brez dotika, nikoli med tekmovanjem, pisanjem pole na čas ali z napisanim, a neposlanim besedilom.
 // Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/jedro/vstopna-stran.js), ne s
@@ -3731,7 +3731,7 @@ async function loadProgress() {
 }
 
 // Pod odgovorom inštruktorja: koda sporočila (z njo najdemo sporočilo s posnetka zaslona,
-// scripts/najdi-sporocilo.js) in »Prijavi napako« (server/pilot/reports.js, docs/krizni-nacrt.md).
+// scripts/najdi-sporocilo.js) in »Prijavi napako« (server/pilot/reports.js, docs/varnost/krizni-nacrt.md).
 function addMsgFoot(el, { id, code, reported }) {
   if (el.classList.contains("error") || el.querySelector(".msg-foot")) return;
   const foot = document.createElement("div");
@@ -4004,7 +4004,7 @@ async function goNew({ skipHint = false } = {}) {
   if (m.newTopic.practice && !pretest) await nextPractice({ stay: true });
 }
 
-// Priprava na test (public/priprava/priprava.js, docs/priprava.md PR 7): test, zapiski, teme, prvi kviz, »Danes« z
+// Priprava na test (public/priprava/priprava.js, docs/vsebina/priprava.md PR 7): test, zapiski, teme, prvi kviz, »Danes« z
 // načrtom, pripravljenostjo iz izkazanega znanja in razlago teme iz zapiskov. Modul, slog in besedila ob prvem odprtju.
 const pripravaMod = lenModul("./priprava/priprava.js");
 function showTestPrep(edit = false) {

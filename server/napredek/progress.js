@@ -857,7 +857,7 @@ export class Progress {
   }
 
   // ---------- priprava na test ----------
-  // Načrt testa je aktivna priprava (server/priprava/aktivna.js, docs/priprava.md PR 2b).
+  // Načrt testa je aktivna priprava (server/priprava/aktivna.js, docs/vsebina/priprava.md PR 2b).
   testPlan(studentId) {
     const r = aktivnaPriprava(this.db, studentId);
     if (!r?.pot || !r.datum_testa) return null;

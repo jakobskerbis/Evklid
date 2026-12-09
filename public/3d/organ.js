@@ -1,4 +1,4 @@
-// Organi iz GLB (»Organi v 3D«, docs/3d.md): graditelj public/3d/modeli/organi/<ime>.js vrne ctx.organ("<ime>"), ta
+// Organi iz GLB (»Organi v 3D«, docs/vsebina/3d.md): graditelj public/3d/modeli/organi/<ime>.js vrne ctx.organ("<ime>"), ta
 // modul pa naloži public/3d/modeli/organi-3d/<ime>.json (deli, tkiva, pogledi, besedilo »Podrobnosti organa«) in
 // <ime>.glb (računalnik) ali <ime>-telefon.glb (nizka kakovost). Vozlišča GLB nosijo ime objekta Z-Anatomy in dodatke
 // { tkivo, del }; ob nalaganju jih združimo po (del, tkivo, stran), da je klicev risanja malo (≈ 15–40 na organ).
@@ -1247,7 +1247,7 @@ function privzetaTocka(kosi) {
 }
 
 // ---------- graditelj ----------
-// ctx: { kakovost, gibanje, napredek(delež) } iz pregledovalnika. Vrne model po pogodbi (docs/3d.md) z dodatki
+// ctx: { kakovost, gibanje, napredek(delež) } iz pregledovalnika. Vrne model po pogodbi (docs/vsebina/3d.md) z dodatki
 // postavitev: "organ" in podrobnosti: { naslov, odseki: [{ naslov, besedilo }] }.
 export async function zgradiOrgan(ime, ctx = {}) {
   const visoka = ctx.kakovost === "visoka";

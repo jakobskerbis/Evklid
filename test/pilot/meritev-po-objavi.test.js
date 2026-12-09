@@ -13,7 +13,7 @@ import {
 
 const KROG_MD = `# Spremembe\n\n## 2026-11-12: preverjevalec kartic\n\n- \`--samo NAPACNO/ne-sme\`\n\n## 2026-11-12: natančnost, krog 8 – x\n\n- Ponovna meritev: \`node scripts/meritve/primerjava-modelov.js --s-preverjanjem --samo KEM-OS-8/formule-spojin,KEM-OS-8/nekovine --ponovi 4\`.\n\n## 2026-11-11: natančnost, krog 7\n\n- \`--samo STARO/x\`\n`;
 
-// Majhen repozitorij: dve lekciji, prompt in docs/spremembe-prompta.md.
+// Majhen repozitorij: dve lekciji, prompt in docs/instruktor/spremembe-prompta.md.
 function repo() {
   const root = fs.mkdtempSync(path.join(tmpdir(), "evklid-mpo-"));
   const w = (f, t) => (fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }), fs.writeFileSync(path.join(root, f), t));
@@ -22,7 +22,7 @@ function repo() {
   w("content/lessons/FIZ-OS-8/b.md", "b1");
   w("prompts/system_prompt.md", "p1");
   w("server/live-check.js", "l1");
-  w("docs/spremembe-prompta.md", KROG_MD);
+  w("docs/instruktor/spremembe-prompta.md", KROG_MD);
   return { root, w, file: path.join(root, "data", "meritev-po-objavi.json"), knjiga: path.join(root, "data", "meritve-strosek.jsonl") };
 }
 
@@ -126,7 +126,7 @@ test("zaženi: prvi zagon le izhodišče; nato meri samo spremenjeno, z mejo 1 $
   assert.equal(s.zgodovina[0].stanje, "končano");
   assert.equal(s.zgodovina[0].primeri[0].id, "MAT-OS-7/a");
 
-  // Sprememba prompta → zadnji krog iz docs/spremembe-prompta.md (vstavljeni merljiv sprejme vse).
+  // Sprememba prompta → zadnji krog iz docs/instruktor/spremembe-prompta.md (vstavljeni merljiv sprejme vse).
   w("prompts/system_prompt.md", "p2");
   r = await zaženi({ ...o, env: env("c3") });
   assert.deepEqual(zagon.klici[1].idji, ["KEM-OS-8/formule-spojin", "KEM-OS-8/nekovine"]);

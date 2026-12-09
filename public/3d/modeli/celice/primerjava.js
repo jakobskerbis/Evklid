@@ -1,7 +1,7 @@
 // Živalska in rastlinska celica druga ob drugi v istem merilu; izbira »Poudari« pokaže skupne dele in dele, ki jih ima le
 // ena. Obe celici zgradita graditelja zivalska.js in rastlinska.js (isti videz in deli), tu sta pomanjšani, obrnjeni
 // proti skupni kameri in z manj drobnimi deli, da gresta skupaj v proračun.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta.
 import { zgradi as zgradiZivalsko } from "./zivalska.js";
 import { zgradi as zgradiRastlinsko } from "./rastlinska.js";
 import { BARVE_UCBENIK } from "../../celice-videz.js";

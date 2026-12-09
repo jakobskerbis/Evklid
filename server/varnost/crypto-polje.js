@@ -1,4 +1,4 @@
-// Šifriranje osebnih polj v bazi (AES-256-GCM, node:crypto). Pregled: docs/varnost-podatkov.md.
+// Šifriranje osebnih polj v bazi (AES-256-GCM, node:crypto). Pregled: docs/varnost/varnost-podatkov.md.
 // Zapis: enc1:<keyId>:<base64(iv 12 B | tag 16 B | šifrirano)>; keyId = prvih 8 hex sha256(ključa).
 // Ključ: EVKLID_DATA_KEY (base64, 32 bajtov). Stari ključi za menjavo: EVKLID_DATA_KEYS_OLD="id:ključ,id:ključ"
 // (id je lahko tudi poljuben, ključ se prepozna po svojem keyId). Brez ključa ostane besedilo nešifrirano
@@ -201,7 +201,7 @@ export function zagonBrezKljuca(env = process.env) {
   return (
     "[evklid] Strežnik se ne zažene: v produkciji ni nastavljen EVKLID_DATA_KEY, zato bi se pogovori in drugi osebni " +
     "podatki v bazi shranjevali nešifrirani. Nastavi EVKLID_DATA_KEY (isti ključ kot doslej, iz upravitelja gesel; nov ključ: " +
-    "node scripts/kljuc-podatkov.js). Samo če nešifrirano shranjevanje res želiš: EVKLID_ALLOW_PLAINTEXT=1. Več: docs/varnost-podatkov.md."
+    "node scripts/kljuc-podatkov.js). Samo če nešifrirano shranjevanje res želiš: EVKLID_ALLOW_PLAINTEXT=1. Več: docs/varnost/varnost-podatkov.md."
   );
 }
 
@@ -211,7 +211,7 @@ export function warnIfNoKey(log = console) {
   if (warned || keys()) return;
   if (!jeProdukcija()) return;
   warned = true;
-  log.warn?.("[evklid] OPOZORILO: EVKLID_DATA_KEY ni nastavljen, pogovori se v bazi shranjujejo nešifrirani (docs/varnost-podatkov.md).");
+  log.warn?.("[evklid] OPOZORILO: EVKLID_DATA_KEY ni nastavljen, pogovori se v bazi shranjujejo nešifrirani (docs/varnost/varnost-podatkov.md).");
 }
 
 // Ključi v tabeli kv, katerih vrednosti so šifrirane s seal()/sealJson().

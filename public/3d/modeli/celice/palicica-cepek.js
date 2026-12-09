@@ -1,5 +1,5 @@
 // Paličica in čepek: čutnici za svetlobo iz mrežnice, druga ob drugi, v prerezu.
-// Zgoraj zunanja členka (diski, gube), spodaj sinaptična končiča. Pogodba graditelja: docs/3d.md.
+// Zgoraj zunanja členka (diski, gube), spodaj sinaptična končiča. Pogodba graditelja: docs/vsebina/3d.md.
 // THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 

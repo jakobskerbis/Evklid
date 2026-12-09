@@ -454,7 +454,7 @@ test("klepet: ugotovitev iz bloka RACUN šteje kot ugotovitev kode (z dejstvom a
     assert.deepEqual((await run({ ...blok, ...pot, kv: "{" })).posnetek, r.posnetek, `${izid}: enako brez štetja`);
   }
   // Napačna trditev v bloku ob blagi vidni ugotovitvi: izid dobi ugotovitev iz bloka (trdna_brez_dejstva); ob »OK«
-  // učenec dobi blago opombo vidne vrstice (kot main; docs/spremljanje.md, »zavrnjeno_ok«).
+  // učenec dobi blago opombo vidne vrstice (kot main; docs/objava/spremljanje.md, »zavrnjeno_ok«).
   const zBlago = { answers: [UGOTOVITVE.blaga.answers[0] + "\n<<RACUN\nresi: 2*x+3=11 | x | 5\n>>"], msgs: ["Koliko je 7 krat 8 plus 2?"], fix: "OK" };
   const zb = await run(zBlago);
   assert.deepEqual(zb.posnetek.calls, ["chat", "fix"]);
@@ -465,7 +465,7 @@ test("klepet: ugotovitev iz bloka RACUN šteje kot ugotovitev kode (z dejstvom a
 });
 
 // Blaga ugotovitev, pri kateri je prava vrednost že v odgovoru (quiet): popravek se poskusi in izid šteje, ob »OK« pa
-// učenec opombe ne dobi (kot main; docs/spremljanje.md, »zavrnjeno_ok«).
+// učenec opombe ne dobi (kot main; docs/objava/spremljanje.md, »zavrnjeno_ok«).
 test("klepet: blaga ugotovitev s pravo vrednostjo v odgovoru ob »OK« šteje kot blaga, opombe ni", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: T0 });
   const tiha = { answers: [R`Ali je $7 \cdot 8 = 54$? Ne, prav je $56$.`], msgs: ["Koliko je 7 krat 8 plus 2?"], fix: "OK" };
@@ -477,7 +477,7 @@ test("klepet: blaga ugotovitev s pravo vrednostjo v odgovoru ob »OK« šteje ko
 });
 
 // Trdne ugotovitve, pri katerih koda sama dvomi, ali gre za napako (server/live-check.js calcNote: quiet, LABELLED_REPLY,
-// noteLine): štejejo v trdna_brez_dejstva, ob »OK« učenec opombe ne dobi (kot main; docs/spremljanje.md, vrsta
+// noteLine): štejejo v trdna_brez_dejstva, ob »OK« učenec opombe ne dobi (kot main; docs/objava/spremljanje.md, vrsta
 // »trdna_brez_dejstva« in izid »zavrnjeno_ok«). Zato vsota trdna + trdna_brez_dejstva → zavrnjeno_ok ni število
 // povoženih dokazov.
 test("klepet: ugotovitve, pri katerih koda sama dvomi, štejejo kot trdna_brez_dejstva; ob »OK« opombe ni", async (t) => {
@@ -541,7 +541,7 @@ test("klepet: preizkusni način brez ključa AI ne dobi izida, tudi ko koda v pr
 });
 
 // Pri trdni ugotovitvi z dejstvom velja: brez_popravka_meja + napaka_klica = »meja-popravek« v števcu preskočenih
-// pregledov (ta ob napaki klica vzroka ne loči; docs/spremljanje.md).
+// pregledov (ta ob napaki klica vzroka ne loči; docs/objava/spremljanje.md).
 test("klepet: izida »brez_popravka_meja« in »napaka_klica« skupaj ustrezata vzroku »meja-popravek«", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: T0 });
   const store = openDb(":memory:");

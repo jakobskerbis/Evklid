@@ -1,7 +1,7 @@
 // Bakteriofag T4 na steni bakterije: glava (podaljšan dvajsetploskovec iz kapsomer) z DNK, vrat z ovratnikom in
 // brčicami, krčljivi rep (vijačni obroči podenot okoli repne cevke), šesterokotna bazalna plošča, repna vlakna.
 // Drsnik »Vbrizgavanje«: plašč repa se skrči, cevka prebode steno, DNK preide v bakterijo.
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

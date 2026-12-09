@@ -1,4 +1,4 @@
-// Skener po meritvi PV-02 (docs/preverjanje.md, »Meritev«): napačen odgovor ne sme dobiti »Preverjeno«, kadar ga SymPy
+// Skener po meritvi PV-02 (docs/instruktor/preverjanje.md, »Meritev«): napačen odgovor ne sme dobiti »Preverjeno«, kadar ga SymPy
 // sprejme le s preizkusom v točkah ali s toleranco zapisa, točna lokalna algebra pa ga ovrže.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";

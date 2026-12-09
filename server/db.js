@@ -281,7 +281,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
     CREATE INDEX IF NOT EXISTS idx_school_use ON ai_school_use(school_id, created_at);
     CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
   if (!hadSchoolUse) db.prepare("INSERT OR IGNORE INTO kv (key, value) VALUES ('ai_school_ledger_start', datetime('now'))").run();
-  // Izbrisan profil (docs/izbris-izvoz.md, najdba 2): poraba ostane šoli, brez id profila (id dobi lahko nov profil).
+  // Izbrisan profil (docs/varnost/izbris-izvoz.md, najdba 2): poraba ostane šoli, brez id profila (id dobi lahko nov profil).
   // Ob zagonu še za profile, izbrisane pred sprožilcem (brez takih vrstic ne zapiše nič).
   db.exec(`CREATE TRIGGER IF NOT EXISTS ai_school_use_student_delete AFTER DELETE ON students BEGIN
       UPDATE ai_school_use SET student_id = NULL WHERE student_id = OLD.id;
@@ -437,7 +437,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       throw err;
     }
   }
-  // Priprava na test iz zapiskov (server/priprava/shema.js, docs/priprava.md): tabele priprave, viri, izvirniki.
+  // Priprava na test iz zapiskov (server/priprava/shema.js, docs/vsebina/priprava.md): tabele priprave, viri, izvirniki.
   migratePriprava(db);
   const store = new Store(db);
   store.file = file; // za dnevne varnostne kopije (server/varnost/kopije.js)

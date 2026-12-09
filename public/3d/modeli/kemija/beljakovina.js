@@ -1,5 +1,5 @@
 // Beljakovine iz Proteinske podatkovne banke (PDB): hemoglobin, inzulin in zeleni fluorescentni protein (GFP).
-// Pogodba: docs/3d.md.
+// Pogodba: docs/vsebina/3d.md.
 //
 // Viri (podatki PDB so v javni lasti, licenca CC0 1.0; https://www.rcsb.org, wwPDB):
 // - 2HHB: G. Fermi, M. F. Perutz, B. Shaanan, R. Fourme (1984), »The crystal structure of human deoxyhaemoglobin

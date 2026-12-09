@@ -2,7 +2,7 @@
 // Naročilo j, 6. 12. 2026 (»celovito povečanje pokritosti matematičnega preverjanja«): čim več učenčevih korakov in
 // rezultatov naj presodi koda. Ta modul ne računa: samo prebere, kaj je naloga (vrsta, izraz, enačba, neznanka) in
 // kaj učenec trdi (verige »a = b = c«, rešitve, neenačbe), ter zapis prevede v zapis, ki ga bere server/cas/worker.py.
-// Ob dvomu vrne null: raje brez sodbe kot napačna sodba (docs/preverjanje.md).
+// Ob dvomu vrne null: raje brez sodbe kot napačna sodba (docs/instruktor/preverjanje.md).
 import { texToText, mesanaStevila } from "../../public/scan/solvecore.js";
 
 // ---------------------------------------------------------------------------

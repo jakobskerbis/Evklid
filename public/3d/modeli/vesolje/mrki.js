@@ -1,4 +1,4 @@
-// Sončni in Lunin mrk: senca in polsenca Lune in Zemlje, izračunani iz pravih polmerov in razdalj (pogodba v docs/3d.md).
+// Sončni in Lunin mrk: senca in polsenca Lune in Zemlje, izračunani iz pravih polmerov in razdalj (pogodba v docs/vsebina/3d.md).
 //
 // Data (verified 2026-11 with node against these sources):
 // - Radii: Sun 695 700 km (IAU 2015 nominal), Earth 6371 km (mean), Moon 1737,4 km; Moon's distance 384 400 km mean,

@@ -1,4 +1,4 @@
-// Splošni pregledovalnik 3D modelov, zgrajenih v kodi (pogodba v docs/3d.md): prizor iz scena.js, deli s seznamom
+// Splošni pregledovalnik 3D modelov, zgrajenih v kodi (pogodba v docs/vsebina/3d.md): prizor iz scena.js, deli s seznamom
 // gumbov (tipkovnica: Tab do seznama, Enter izbere) in oknom izbranega dela ob odru (nikoli čez model), nadzor iz `nadzor` (drsnik, izbira, gumb,
 // stikalo, izpis), merilo iz `merilo`, »Ponastavi«, predvajaj/ustavi, ko ima model `korak`. Uporabljata ga stran /3d
 // in pogon simulacij »3d-<id>« v lekcijah (public/3d/sim.js).
@@ -460,7 +460,7 @@ export function odpriModel(el, mod, opts = {}) {
       vec.append(mk("summary", "", t("a3.moreAbout")), mk("p", "k3-info-opis", rz.vec));
       infoEl.append(vec);
     }
-    // Del s `povecava: "<id modela>"` (docs/3d.md): gumb odpre povečan prikaz (stran /3d da opts.povecava).
+    // Del s `povecava: "<id modela>"` (docs/vsebina/3d.md): gumb odpre povečan prikaz (stran /3d da opts.povecava).
     if (d.povecava && typeof opts.povecava === "function") {
       const b = mk("button", "k3-pill k3-povecava-gumb");
       b.type = "button";
@@ -1029,7 +1029,7 @@ export function odpriModel(el, mod, opts = {}) {
       zacetek: { ...zacetek },
       t,
       raven: ravenZacetna, // raven profila (1 OŠ): organ.js privzeto vklopi učne barve (barve.js)
-      // Modeli iz datotek (docs/3d.md): naloziGLB(pot glede na public/3d/modeli/) in organi iz modeli/organi-3d (organ.js).
+      // Modeli iz datotek (docs/vsebina/3d.md): naloziGLB(pot glede na public/3d/modeli/) in organi iz modeli/organi-3d (organ.js).
       naloziGLB: (pot, napredek) => import("./organ.js").then((m) => m.naloziGLB(new URL(pot, new URL("./modeli/", import.meta.url)).href, napredek)),
       organ: (ime) => import("./organ.js").then((m) => m.zgradiOrgan(ime, ctx)),
       napredek: (d) => nalaganje(d),

@@ -24,7 +24,7 @@
 //               node scripts/meritve/zlati-nabor-ocena.mjs --primerjaj <prej.json> <potem.json>
 //   --suho      samo izbor in najslabši strošek, brez klica (0 $); --preizkus preizkusni odgovori brez ključa (0 $)
 //   --p3-datoteka  lokalno (ne v GitHub Actions) naloge Preizkusa 3 v čistem besedilu namesto šifrirane datoteke
-// Zagon: GitHub Actions > Meritev, skripta scripts/meritve/meri-zlati-nabor.mjs (docs/zlati-nabor.md). Izid:
+// Zagon: GitHub Actions > Meritev, skripta scripts/meritve/meri-zlati-nabor.mjs (docs/instruktor/zlati-nabor.md). Izid:
 // data/meri-zlati-nabor*.json (artefakt »meritev«), tabela na koncu dnevnika (in v povzetku zagona).
 import fs from "node:fs";
 import os from "node:os";

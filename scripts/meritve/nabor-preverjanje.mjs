@@ -1,4 +1,4 @@
-// Referenčna nabora za merjenje preverjanja (PV-02, N-01, docs/preverjanje.md). Ustvari
+// Referenčna nabora za merjenje preverjanja (PV-02, N-01, docs/instruktor/preverjanje.md). Ustvari
 // test/fixtures/preverjanje/nabor-v1.json (384 trditev) in nabor-v2.json (v1 + nove družine, 1020 trditev). V1: polovica pravilnih, polovica namerno
 // napačnih (manjkajoča ali odvečna rešitev, predznak, luknja v definicijskem območju, tuja rešitev po kvadriranju,
 // zaprt namesto odprtega intervala, pozabljen obrat neenačbe, verižno pravilo, zavajajoč zapis, velika števila …).
@@ -373,12 +373,12 @@ function zapisi(pot, opis, seznam, polja = POLJA) {
   for (const x of seznam) by[x.skupina] = (by[x.skupina] || 0) + 1;
   console.log(`${pot.split("/").pop()}: ${seznam.length} trditev (${seznam.filter((x) => x.pravilno).length} pravilnih):`, JSON.stringify(by));
 }
-zapisi(OUT, "Referenčni nabor v1 za merjenje preverjanja (PV-02, docs/preverjanje.md). Resnica (pravilno) je znana iz konstrukcije, ne iz preverjevalnikov Evklida. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.", items);
+zapisi(OUT, "Referenčni nabor v1 za merjenje preverjanja (PV-02, docs/instruktor/preverjanje.md). Resnica (pravilno) je znana iz konstrukcije, ne iz preverjevalnikov Evklida. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.", items);
 
 // =====================================================================================================================
 // Nabor v2 (N-01): v1 + nove družine do ≥ 1000 trditev, od tega ≥ 250 napačnih ali robnih. Lastno seme, da v1 ostane
 // enak. Pričakovano oceno (pravilno, najvec) sta pred prvim zagonom preverjevalnikov na slepo določila dva neodvisna
-// pregledovalca (docs/preverjanje.md, »Nabor v2«); ob spremembi družine je treba novo oceno ponoviti.
+// pregledovalca (docs/instruktor/preverjanje.md, »Nabor v2«); ob spremembi družine je treba novo oceno ponoviti.
 // =====================================================================================================================
 seed = 2027;
 const V1 = items.length;
@@ -750,7 +750,7 @@ if (v2.length < 1000) fail(`v2 ima le ${v2.length} trditev`);
 if (v2.filter((x) => !x.pravilno).length < 250) fail("v2 ima premalo napačnih trditev");
 zapisi(
   join(dirname(OUT), "nabor-v2.json"),
-  `Referenčni nabor v2 (N-01, docs/preverjanje.md): prvih ${V1} trditev je enakih kot v v1, ostale so nove družine. Resnica iz konstrukcije. Vseh ${v2.length - V1} novih trditev so pred zagonom preverjevalnikov na slepo (premešane, brez oznak) ocenili trije neodvisni pregledovalci (ločeni agenti AI brez kode Evklida, ne človeški strokovnjaki; 26. 11. 2026). Razhajanja: racun2-062 (5/5 + 5/5 = 2, ne 10/10 = 1) je pregledovalčeva napaka; racun2-084 in racun2-108 sta bili napaka nabora (−2^n namesto (−2)^n), popravljeni z oklepajem. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.`,
+  `Referenčni nabor v2 (N-01, docs/instruktor/preverjanje.md): prvih ${V1} trditev je enakih kot v v1, ostale so nove družine. Resnica iz konstrukcije. Vseh ${v2.length - V1} novih trditev so pred zagonom preverjevalnikov na slepo (premešane, brez oznak) ocenili trije neodvisni pregledovalci (ločeni agenti AI brez kode Evklida, ne človeški strokovnjaki; 26. 11. 2026). Razhajanja: racun2-062 (5/5 + 5/5 = 2, ne 10/10 = 1) je pregledovalčeva napaka; racun2-084 in racun2-108 sta bili napaka nabora (−2^n namesto (−2)^n), popravljeni z oklepajem. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.`,
   v2,
   POLJA,
 );

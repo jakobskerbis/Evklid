@@ -1,5 +1,5 @@
 // Virtualni laboratorij, gibanje (public/sim/lab-model-gibanje.js): klanec, prosti pad, drugi Newtonov zakon.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

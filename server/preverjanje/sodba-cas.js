@@ -3,7 +3,7 @@
 // samo, ko stepVerdict ne sodi, in uporablja obstoječe ukaze workerja (server/cas/worker.py): korak (PV-06), solve,
 // diff, int, equal, value, units. Nove matematike ni: ta modul samo prebere nalogo in trditve (naloga.js) in izbere ukaz.
 //
-// Načela (docs/preverjanje.md):
+// Načela (docs/instruktor/preverjanje.md):
 //   - »pravilno« samo, ko je učenčev KONČNI odgovor primerjan z rezultatom NALOGE in ga je SymPy potrdil simbolno
 //     (how "symbolic"; pri zaokroženih vrednostih "numeric", status numericno); notranja skladnost verige (»5 + 12 = 17«)
 //     nikoli ne pomeni, da je korak pravilen (formula je lahko napačna);

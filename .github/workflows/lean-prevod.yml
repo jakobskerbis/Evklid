@@ -1,4 +1,4 @@
-# Prevod trditev v Lean (PV-13, docs/preverjanje.md »Prevod v Lean«): vsako trditev iz nabora in lekcij prevede v
+# Prevod trditev v Lean (PV-13, docs/instruktor/preverjanje.md »Prevod v Lean«): vsako trditev iz nabora in lekcij prevede v
 # izrek, preveri skladnost z obratnim prevodom in jo poskusi dokazati. Strogo: napaka, če je dokazana napačna
 # trditev, če je kakšen prevod neskladen, če dokaz uporabi tuj aksiom, če zdrsne napačna formalizacija iz
 # test/fixtures/preverjanje/lean-formalizacije-v1.json ali če je dokazanih manj kot 95 % točnih pravilnih trditev.

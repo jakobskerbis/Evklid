@@ -1,4 +1,4 @@
-# Fotorealistični laboratorij (docs/laboratorij.md »Fotografije«): proceduralni modeli steklovine in naprav v PRAVIH
+# Fotorealistični laboratorij (docs/vsebina/laboratorij.md »Fotografije«): proceduralni modeli steklovine in naprav v PRAVIH
 # MERAH za Blender (Cycles). Brez zunanjih datotek: vse nastane iz številk spodaj. Enota v kodi je mm (MM → metri).
 # Optika po treh mejnih ploskvah (Cycles ne pozna vgnezdenih dielektrikov): zrak–steklo (n = 1,47), steklo–tekočina
 # (razmerje 1,47/1,33) in tekočina–zrak (n = 1,33, menisk iz Young–Laplaceove enačbe). Viri mer so ob vsaki številki.

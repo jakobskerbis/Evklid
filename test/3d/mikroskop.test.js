@@ -1,4 +1,4 @@
-// Mikroskop (docs/mikroskop.md): optika, seznam preparatov, barvanja, preslikava 3D sveta → preparat in prevodi.
+// Mikroskop (docs/vsebina/mikroskop.md): optika, seznam preparatov, barvanja, preslikava 3D sveta → preparat in prevodi.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

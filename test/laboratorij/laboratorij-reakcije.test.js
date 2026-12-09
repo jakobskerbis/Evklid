@@ -1,5 +1,5 @@
 // Virtualni laboratorij, kemijske reakcije (public/sim/lab-model-reakcije.js): hitrost reakcije, energija pri reakcijah, plamenska reakcija.
-// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/laboratorij.md).
+// Dovoljeno odstopanje je zapisano pri vsakem testu (docs/vsebina/laboratorij.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

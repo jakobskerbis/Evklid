@@ -29,7 +29,7 @@ const onlyUni = topics.every((t) => t.id.startsWith("UNI-")); // šolska pravila
 const tek = topics.some((t) => /(^|-)TEK(-|$)/.test(t.id.split("/")[0])); // tekmovanja
 const exemplar = topics[0].exemplar;
 const files = topics.map((t) => t.file).join(" ");
-// Avtorski miselni vzorec ob lekciji (nit Gradiva, docs/gradiva.md): isti id kot lekcija.
+// Avtorski miselni vzorec ob lekciji (nit Gradiva, docs/vsebina/gradiva.md): isti id kot lekcija.
 const maps = topics.map((t) => t.file.replace(/^content\/lessons\//, "content/gradiva/miselni/")).join(" ");
 
 // Raznolikost oblike (j 2026-10-29: »Naj se lekcije po obliki ne ponavljajo in naj ne bodo monotone«).
@@ -143,7 +143,7 @@ House rules: Slovenian with the terminology of the level; decimal comma \`$3{,}5
 }
 
 Workflow (docs/token-rules.md §2): one \`Write\` per file; one \`node -e\` for all numbers; then once \`node scripts/vsebina/check-lesson.js -q ${files}\`; fix with \`Edit\`, never rewrite; do not read the file back. If \`lessonExists\` is true, upgrade the existing lesson: run the checker, fix what it and the bar flag, keep correct text.
-Also write the mind map per lesson, \`${maps}\` (docs/gradiva.md): front matter \`avtor: AI\`, \`stanje: osnutek\`; 4–8 top-level bullets, each a 1–4 word keyword (no colon: details go in the sub-bullets) for the lesson's main ideas in teaching order (not a copy of Povzetek), each with 1–3 indented sub-bullets (formula in $…$, unit, example or typical mistake); no line over 12 words. Check: \`node scripts/vsebina/check-gradivo.js -q ${maps}\`. If the map exists, fix it with \`Edit\` instead.
+Also write the mind map per lesson, \`${maps}\` (docs/vsebina/gradiva.md): front matter \`avtor: AI\`, \`stanje: osnutek\`; 4–8 top-level bullets, each a 1–4 word keyword (no colon: details go in the sub-bullets) for the lesson's main ideas in teaching order (not a copy of Povzetek), each with 1–3 indented sub-bullets (formula in $…$, unit, example or typical mistake); no line over 12 words. Check: \`node scripts/vsebina/check-gradivo.js -q ${maps}\`. If the map exists, fix it with \`Edit\` instead.
 Reply ≤ 3 lines per lesson: \`OK <id>, <words> besed\` or what is unresolved. No lesson text in the reply.
 
 ## Topics

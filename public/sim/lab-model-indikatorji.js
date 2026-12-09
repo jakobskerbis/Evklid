@@ -2,7 +2,7 @@
 // lab-ph: pH snovi iz gospodinjstva z rdečim zeljem, univerzalnim indikatorskim papirjem in pH-metrom.
 // lab-dokaz: dokazne reakcije za škrob, reducirajoče sladkorje, beljakovine in maščobe v živilih.
 // lab-slina: razgradnja škroba z amilazo iz sline pri različnih temperaturah.
-// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve: POENOSTAVITVE_INDIKATORJI in docs/laboratorij.md.
+// Vsaka številka ima vir ali je označena kot ocena. Poenostavitve: POENOSTAVITVE_INDIKATORJI in docs/vsebina/laboratorij.md.
 import { rng, gauss } from "./lab-model.js";
 import { KW, KA_OCETNA, solvePH } from "./lab-model-titracija.js";
 

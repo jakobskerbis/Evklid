@@ -1,4 +1,4 @@
-// Ikone vej drevesa »3D svet« (docs/3d.md »Ikone vej drevesa«): za vsak motiv in vsak slog
+// Ikone vej drevesa »3D svet« (docs/vsebina/3d.md »Ikone vej drevesa«): za vsak motiv in vsak slog
 // public/3d/ikone-drevo/<slog>/<id>.webp, 512×512 s prozornostjo, ≤ 80 KB.
 import { test } from "node:test";
 import assert from "node:assert/strict";

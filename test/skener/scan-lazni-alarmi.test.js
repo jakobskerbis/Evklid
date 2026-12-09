@@ -1,4 +1,4 @@
-// Lažni alarmi skenerja, ki jih je našel nabor v2 (N-01, docs/preverjanje.md): pravilen odgovor je dobil »Zaznana
+// Lažni alarmi skenerja, ki jih je našel nabor v2 (N-01, docs/instruktor/preverjanje.md): pravilen odgovor je dobil »Zaznana
 // napaka«. Vsak popravek ima tudi napačno sestro, ki mora ostati ujeta.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";

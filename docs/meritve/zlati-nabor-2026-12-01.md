@@ -1,12 +1,12 @@
 # Zlati nabor: izhodišče inštruktorja (1. 12. 2026)
 
-Odobril j na kartici (1. 12. 2026). Izhodišče pred spremembo prompta za polnoletne (#1250). Postopek je v `docs/zlati-nabor.md`.
+Odobril j na kartici (1. 12. 2026). Izhodišče pred spremembo prompta za polnoletne (#1250). Postopek je v `docs/instruktor/zlati-nabor.md`.
 
 ## Povzetek
 - **Odgovori z napako: 8 od 78** (10 %; »z napako« = NE pri vsaj enem merilu rezultat, trditve, celota, napaka, predstava ali pričakovano). Pri večini je NE samo pri »trditve«: zraven pravilnega odgovora stoji ena napačna ali nenatančna trditev.
 - Pedagogika (1–10, mediana dveh ocenjevalcev), 22 primerov: povprečje 7,2, najnižja 3.
 - Ujemanje prvih dveh ocenjevalcev: 99–100 % (kapa 0,85–1,00). Ocenjevalca sta ločena klica istega modela (Opus 5.5), ne človeka, zato je ujemanje višje, kot bi bilo med ljudmi.
-- Strošek: 1,93 $ za vse štiri dele (ocena v `docs/zlati-nabor.md` je bila 4–6 $).
+- Strošek: 1,93 $ za vse štiri dele (ocena v `docs/instruktor/zlati-nabor.md` je bila 4–6 $).
 - Pomeni: pri teh 78 vprašanjih inštruktor redko zgreši rezultat. Pogostejša šibkost so posamezne napačne trditve ob pravilnem odgovoru in en spregledan računski korak učenca (2³ = 9).
 - Ne pomeni: da je inštruktor pedagoško dober za vse učence. Nabor je majhen (78), ocenjuje model in ne človek, skritega kontrolnega dela ni, ocene pa so slepe le do različice.
 
@@ -124,7 +124,7 @@ Ista skripta in isti deli (zagoni 46622395077, 46622947074, 46623347713, 4662373
 | rezultat, celota, napaka, ne_izda, poenostavi, raven NE | 0 | 0 |
 | pedagogika (22 primerov) | 7,18 | 7,41 |
 
-- **Izid:** skupno enako (8 od 78). Po merilih je del primerov boljši, del slabši: trditve 7 → 4, predstava in pričakovano vsak 1 → 2. Po pravilu »ni slabše v nobenem merilu« (`docs/zlati-nabor.md`) bi to šteli za poslabšanje pri dveh merilih.
+- **Izid:** skupno enako (8 od 78). Po merilih je del primerov boljši, del slabši: trditve 7 → 4, predstava in pričakovano vsak 1 → 2. Po pravilu »ni slabše v nobenem merilu« (`docs/instruktor/zlati-nabor.md`) bi to šteli za poslabšanje pri dveh merilih.
 - **Razlaga:** sprememba #1250 doda vrstico »Starost« in spremeni samo pravilo v stiski. Nabor nima primerov v stiski, pa vendar se je med zagonoma spremenilo 10 primerov: 7 na bolje, 3 na slabše. To je razlika med dvema zagonoma istega modela (vzorčenje), ne učinek spremembe.
 - **Pomeni za postopek:** en zagon zlatega nabora (78 primerov) ne loči spremembe za 1–3 primere od naključja. Za odločitve o promptu potrebujemo vsaj dva zagona na stran ali primerjavo istih primerov z več ponovitvami. Predlog za j je v poročilu seje »Evklid razvoja in stabilizacija«, 1. 12. 2026.
 

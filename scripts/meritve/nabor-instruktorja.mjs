@@ -2,7 +2,7 @@
 // j 26. 11. 2026). Referenčni odgovor nikoli ne pride iz inštruktorja: uradne naloge imajo odgovor iz uradnih navodil
 // za ocenjevanje (RIC), naloge iz generatorjev odgovor, ki ga izračuna koda generatorja.
 //
-// Sestava (docs/nabor-instruktorja.md):
+// Sestava (docs/instruktor/nabor-instruktorja.md):
 // - uradne naloge (≥ 30 % vsakega nabora): © RIC, zato je besedilo v javnem repozitoriju samo šifrirano;
 // - naloge iz generatorjev: ponovljive iz (generator, tema, raven, seme), besedilo se ob zagonu ustvari znova;
 // - 20 % vsakega nabora je skrit kontrolni del (izbran s HMAC s ključem, cele skupine: uradna naloga z vsemi
@@ -163,7 +163,7 @@ export function brezPonovitev() {
 }
 
 // Skrit del: v vsakem sloju (nabor × vrsta vira) skupine v vrstnem redu HMAC(ključ, skupina), dokler skritih postavk
-// ni vsaj SKRITO deleža sloja. Brez ključa izbire ni mogoče ponoviti. Meja (docs/nabor-instruktorja.md): kateri
+// ni vsaj SKRITO deleža sloja. Brez ključa izbire ni mogoče ponoviti. Meja (docs/instruktor/nabor-instruktorja.md): kateri
 // generatorji so skriti, se da razbrati iz javne kode (vsi primerni so v naboru), skrite naloge same pa ne.
 export function razdeli(postavke, kljuc) {
   const sloji = new Map();

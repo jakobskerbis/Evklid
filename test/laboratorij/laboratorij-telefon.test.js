@@ -1,5 +1,5 @@
 // Laboratorij na telefonu: risba ostane vidna, medtem ko učenec uporablja kontrole (j, 2026-11-04;
-// docs/laboratorij.md »Na telefonu ostane risba vidna«). Skupni mehanizem: sim/index.js → lab.js pripni + textbook.css.
+// docs/vsebina/laboratorij.md »Na telefonu ostane risba vidna«). Skupni mehanizem: sim/index.js → lab.js pripni + textbook.css.
 // 1) brez brskalnika: vsak lab- motor se označi z .lab (tako dobi pripetje), mountSim pokliče pripni, ključ je preveden;
 // 2) v pravem brskalniku (Playwright, če je nameščen): vsak lab- motor pri 360 × 740 v drsnem delu kot v aplikaciji –
 //    pri vsaki kontroli je risba vsaj 80 % vidna, nobena kontrola ni pod njo, sklep spodaj ni pokrit, gumb »Pripni sliko«

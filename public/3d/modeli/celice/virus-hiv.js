@@ -1,7 +1,7 @@
 // Virus HIV v prerezu: steklena ovojnica (prerez pokaže dvosloj fosfolipidov) s trimeri Env (gp120 + gp41, sladkorni
 // ščit), pod njo mreža matriksnega proteina p17, v sredini stožčasta kapsida iz šesterčkov in peterčkov p24 z dvema
 // molekulama RNK (obdanima z beljakovino p7) in encimi (reverzna transkriptaza, integraza, proteaza).
-// Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+// Pogodba graditelja: docs/vsebina/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {

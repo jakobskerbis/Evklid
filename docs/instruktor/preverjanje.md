@@ -7,7 +7,7 @@ napačnih trditev, označenih kot preverjene (glavna metrika).
 
 Načrt (22 PR-jev PV-01 do PV-22, faze A–J, delitev s profilom B): Claude Doc
 <https://claude.ai/artifact/4MDrdZGAMias5kvAmNc1Ci>; predlogi za profil B na #539. Lean: `docs/lean.md` (L1–L6).
-SymPy: `docs/preverjanje-s-kodo.md`.
+SymPy: `docs/instruktor/preverjanje-s-kodo.md`.
 
 ## Sedem statusov (`public/preverjanje/statusi.js`)
 

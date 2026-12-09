@@ -22,7 +22,7 @@ Vzorca ni izbral nihče na roko: ponovljivo naključje po plasteh izbere
 | C. Deli naših maturitetnih pol | 6 | MAT, FIZ, KEM po 2 |
 
 Teža je na snovi, ki jo bodo uporabljali pilotni maturanti. Biologija, naravoslovje, tekmovanja in fakultetne lekcije
-pridejo v naslednji krog. Izbor je zapisan v `docs/strokovni-pregled-vzorec.md` in velja ta zapis. Nove lekcije, napisane po izboru, v
+pridejo v naslednji krog. Izbor je zapisan v `docs/vsebina/strokovni-pregled-vzorec.md` in velja ta zapis. Nove lekcije, napisane po izboru, v
 vzorec ne pridejo (ponovni zagon skripte po dodanih lekcijah da drug izbor); za nov krog se izbere nov vzorec z novim
 semenom (commit main tistega dne).
 

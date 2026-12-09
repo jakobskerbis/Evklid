@@ -134,7 +134,7 @@ function start() {
 /**
  * Ena trditev: op ∈ solve | equal | diff | int | limit | value | ineq | units | korak, args = deli ločeni z »|«.
  * @returns {Promise<{ok: boolean|null, why: string, how?: "symbolic"|"numeric"|"sampled", vrsta?: string}>} ok null =
- *   koda ne zna preveriti (ni napaka); how = najšibkejši način, ki ga je worker uporabil (docs/preverjanje.md, PV-03);
+ *   koda ne zna preveriti (ni napaka); how = najšibkejši način, ki ga je worker uporabil (docs/instruktor/preverjanje.md, PV-03);
  *   vrsta = vrsta prehoda pri ukazu korak (PV-06).
  */
 // Zahteve gredo v proces po vrsti: rok vsake teče šele, ko je poslana (sicer bi čakajoče v vrsti, npr. kartice

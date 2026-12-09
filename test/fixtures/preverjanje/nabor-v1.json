@@ -1,5 +1,5 @@
 {
- "opis": "Referenčni nabor v1 za merjenje preverjanja (PV-02, docs/preverjanje.md). Resnica (pravilno) je znana iz konstrukcije, ne iz preverjevalnikov Evklida. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.",
+ "opis": "Referenčni nabor v1 za merjenje preverjanja (PV-02, docs/instruktor/preverjanje.md). Resnica (pravilno) je znana iz konstrukcije, ne iz preverjevalnikov Evklida. Ustvari scripts/meritve/nabor-preverjanje.mjs; ne urejaj na roko.",
  "polja": {
   "naloga": "besedilo naloge za skener",
   "sol": "rešitev v obliki AI rešitve skenerja",

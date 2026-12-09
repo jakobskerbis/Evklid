@@ -1,4 +1,4 @@
-// Gumbi pod odgovorom inštruktorja za orodja aplikacije (server/instruktor/odpri.js, docs/odpri.md): poskus z nastavljenimi
+// Gumbi pod odgovorom inštruktorja za orodja aplikacije (server/instruktor/odpri.js, docs/instruktor/odpri.md): poskus z nastavljenimi
 // vrednostmi (okno nad pogovorom), 3D model ali del telesa, lekcija v učbeniku, igra za snov, formula iz zbirke,
 // premičen graf in preprosta skica kar v sporočilu. Pogovor ostane odprt: okno poskusa se zapre z ×, Esc ali Nazaj.
 // Besedila gumbov (t iz app.js) so v jedru slovarja (server/jedro/i18n-jedro.js ZASLONI_V_JEDRU).

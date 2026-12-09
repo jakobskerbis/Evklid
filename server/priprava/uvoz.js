@@ -1,4 +1,4 @@
-// Uvoz virov priprave na test brez AI (docs/priprava.md, PR 3a): iz izvirnika (shramba.js) naredi strani z vrsticami.
+// Uvoz virov priprave na test brez AI (docs/vsebina/priprava.md, PR 3a): iz izvirnika (shramba.js) naredi strani z vrsticami.
 // - besedilo: prilepljeno besedilo, ena stran;
 // - pdf: plast z besedilom (pdfjs-dist v ločeni niti, z mejo strani in časa); stran brez besedila (skenirana) ostane
 //   za branje fotografij (PR 3b) in se označi;

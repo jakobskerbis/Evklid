@@ -3,7 +3,7 @@
 ## Povzetek
 - Glavna številka: 3 postavke s katerokoli napako od 83 v vzorcu (3,6 %; 95-% interval 1,2–10,1 %; cilj 0, nižje je
   bolje), n = 83. Na 80 postavkah vzorca, ki so v končnem naboru: 2 napaki v odgovoru (2,5 %, interval 0,7–8,7 %).
-- Pomeni: besedilo uradnih nalog v naboru K-06/K-16 (`docs/nabor-instruktorja.md`) je na vzorcu prepisano brez napake;
+- Pomeni: besedilo uradnih nalog v naboru K-06/K-16 (`docs/instruktor/nabor-instruktorja.md`) je na vzorcu prepisano brez napake;
   obe napaki v odgovoru sta bili obliki odgovora, ki ju je dodal prepisovalec in ju uradna navodila ne navajajo.
 - Ne pomeni: da je nabor brez napak v odgovoru. Popravljeni sta le postavki iz vzorca. Pri 2,5 % je v 1.220 uradnih
   postavkah pričakovano še okoli 30 napak v odgovoru (po intervalu približno 8 do 106), večinoma iste vrste (dodana
@@ -53,7 +53,7 @@
   izločena.
 - Opombe brez napake: več postavk združuje več neoštevilčenih podvprašanj v eno; pri nekaterih je del točk za risbo, ki
   je samodejno ni mogoče preveriti; konstante z lista konstant so pri nekaterih postavkah samo v opombi. Kaj mora
-  zato upoštevati meritev inštruktorja, je v `docs/nabor-instruktorja.md` (Pravila za meritev).
+  zato upoštevati meritev inštruktorja, je v `docs/instruktor/nabor-instruktorja.md` (Pravila za meritev).
 
 ## Omejitve
 - Vzorec 83 postavk; meja velja samo za vrste napak, ki se v vzorcu lahko pokažejo.

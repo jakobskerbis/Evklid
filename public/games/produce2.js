@@ -1,5 +1,5 @@
 // Še dve igri, v katerih učenec odgovor naredi sam (j 2026-11-01: »naj bodo igre bolj raznovrstne kot samo
-// izbiranje pravilnih možnosti«; docs/igre-smernice.md §2.1 »Produce, don't pick«, §3 »Sestavi«):
+// izbiranje pravilnih možnosti«; docs/vsebina/igre-smernice.md §2.1 »Produce, don't pick«, §3 »Sestavi«):
 // - Sestavi enačbo (tiles): rakunka Iva odklepa vrata; ključavnica se odpre le, ko ploščice sestavijo pravilno
 //   enačbo (prazna mesta v računu) ali pravilen odgovor (izraz: razstavljen, zmnožen, enačba premice …).
 // - Razvrsti po velikosti (order): bober Brin zloži hlode z vrednostmi po vrsti.
@@ -852,7 +852,7 @@ const keyOf = (s) => String(s).replace(/−|⁻/g, "-").replace(/[⁰¹²³⁴�
 const STAMP_KEY = { "+": "+", "-": MINUS, "*": "·", x: null, ":": ":", "/": ":" };
 export const tiles = {
   id: "tiles",
-  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/igre-tedensko.md)
+  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/vsebina/igre-tedensko.md)
   story: {
     sl: [["Stara vrata", "Rakunka Iva je ključarka. Vrata se odprejo le, ko je enačba na ključavnici pravilna."], ["Skrivni hodnik", "Med ploščicami so zdaj tudi napačne. Iva izbere prave."], ["Stolp z zobniki", "Ključavnice so vse bolj zapletene. Iva preveri vsak člen."], ["Zakladnica", "Še zadnja ključavnica in Iva odpre zakladnico!"]],
     en: [["The old door", "Iva the raccoon is a locksmith. A door only opens when the equation on its lock is true."], ["Secret corridor", "Now some of the tiles are wrong. Iva picks the right ones."], ["The gear tower", "The locks get trickier. Iva checks every term."], ["The treasury", "One last lock and Iva opens the treasury!"]],
@@ -1276,7 +1276,7 @@ function log(G, g, r, text, val, { ghost = false, ring = null, mark = 0, lift = 
 }
 export const order = {
   id: "order",
-  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/igre-tedensko.md)
+  added: "2026-11-04", // oznaka »Novo« 7 dni (docs/vsebina/igre-tedensko.md)
   story: {
     sl: [["Potok", "Bober Brin gradi jez. Hlode s števili mora zložiti po vrsti, kot piše na tabli."], ["Mešani hlodi", "Na hlodih so zdaj ulomki, decimalna števila in računi."], ["Deroča reka", "Števila so si vse bližje. Brin jih primerja natančno."], ["Veliki jez", "Še nekaj vrst hlodov in jez bo zdržal!"]],
     en: [["The stream", "Brin the beaver is building a dam. He must stack the numbered logs in order, as the sign says."], ["Mixed logs", "Now the logs carry fractions, decimals and sums."], ["Rushing river", "The numbers get closer and closer. Brin compares them carefully."], ["The great dam", "A few more rows of logs and the dam will hold!"]],

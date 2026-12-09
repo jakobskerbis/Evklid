@@ -1,4 +1,4 @@
-// PV-13 (docs/preverjanje.md, »Prevod v Lean«): deterministični prevod trditve v Lean in primerjava prevoda z
+// PV-13 (docs/instruktor/preverjanje.md, »Prevod v Lean«): deterministični prevod trditve v Lean in primerjava prevoda z
 // izvirnikom. Brez Leana (Lean teče v .github/workflows/lean-prevod.yml).
 import { test } from "node:test";
 import assert from "node:assert/strict";

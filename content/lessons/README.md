@@ -281,7 +281,7 @@ skrita za gumbom); namesto »Drugače: Iz vsakdanjega življenja« je »Drugače
 ## Maturitetne lekcije (MAT-SS)
 
 Lekcija srednješolske matematike ima za »## Povzetek« razdelek »## Za maturo« (j, 13. 11. 2026, točki C4 in C5;
-oblika nalog po *Predmetnem izpitnem katalogu za splošno maturo*, povzetek v `docs/matura-katalog.md`):
+oblika nalog po *Predmetnem izpitnem katalogu za splošno maturo*, povzetek v `docs/vsebina/matura-katalog.md`):
 
 - `### Naloga N: <vrsta> naloga, K točk, pola 1 (brez računala)` ali `… pola 2 (z računalom)`; osnovna raven: kratka
   naloga (do 3 točke) in krajša strukturirana (5–8 točk); kjer katalog preverja tudi višjo raven, še

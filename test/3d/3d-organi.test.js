@@ -1,4 +1,4 @@
-// 3D organi: seznam in pogodba (docs/3d.md); GLB preverja test/3d/3d-organi-glb.test.js.
+// 3D organi: seznam in pogodba (docs/vsebina/3d.md); GLB preverja test/3d/3d-organi-glb.test.js.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { naloziThree, preveriModel } from "../fixtures/3d-modeli.js";

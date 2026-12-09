@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Meritev prevoda v Lean (PV-13, docs/preverjanje.md »Prevod v Lean«). Brez AI.
+// Meritev prevoda v Lean (PV-13, docs/instruktor/preverjanje.md »Prevod v Lean«). Brez AI.
 //   1. Referenčni nabor (nabor-v2.json): vsako trditev prevede server/preverjanje/lean-prevod.js, izrek se prebere
 //      nazaj in primerja z izvirnikom (lean-obratno.js), nato ga Lean poskusi dokazati z vsako predlogo (vsaka
 //      predloga je svoj izrek, za njim #print axioms).

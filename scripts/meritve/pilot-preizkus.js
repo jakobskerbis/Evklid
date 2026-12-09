@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Sestavi vzporedni obliki A in B preizkusa znanja za pilot (N-10, j 2026-11-25): 12 nalog iz 12 sklopov
-// Predmetnega izpitnega kataloga za splošno maturo – matematika (RIC 2026, docs/matura-katalog.md), ena naloga na
+// Predmetnega izpitnega kataloga za splošno maturo – matematika (RIC 2026, docs/vsebina/matura-katalog.md), ena naloga na
 // sklop. Obliki imata na vsakem mestu isto temo, isto raven in ISTI generator (isti tip naloge), a druga števila.
 // Naloge so zamrznjene v content/pilot-preizkus/matura-mat.json (besedilo in pravilni odgovor), da se med pilotom ne
 // spremenijo, tudi če se generator popravi; oceni jih koda (checkAnswer), brez AI.
@@ -107,7 +107,7 @@ export function build() {
     forms.A.push(freeze(a));
     forms.B.push(freeze(b));
   });
-  return { version: VERSION, source: "Predmetni izpitni katalog za splošno maturo 2026 – matematika (RIC), docs/matura-katalog.md", slots: BLUEPRINT.map(([sklop, topic, level]) => ({ sklop, topic, level })), forms };
+  return { version: VERSION, source: "Predmetni izpitni katalog za splošno maturo 2026 – matematika (RIC), docs/vsebina/matura-katalog.md", slots: BLUEPRINT.map(([sklop, topic, level]) => ({ sklop, topic, level })), forms };
 }
 
 const FILE = new URL("../../content/pilot-preizkus/matura-mat.json", import.meta.url);

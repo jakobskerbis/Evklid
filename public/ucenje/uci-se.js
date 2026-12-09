@@ -243,7 +243,7 @@ export function leaveUci() {
   close3d();
 }
 
-// ---------- 3D svet: drevo (public/3d/drevo.js, enako kot zbirka strani /3d, docs/3d.md) ----------
+// ---------- 3D svet: drevo (public/3d/drevo.js, enako kot zbirka strani /3d, docs/vsebina/3d.md) ----------
 // Štirje predmeti, tap na vejo pokaže podveje, zadnja veja modele; atlas, model in mikroskop se odprejo čez cel zaslon.
 // Ikone vej so izrisi v slogu aplikacije (data-style; Igriv = Čist). Odprta veja ostane v seji (sessionStorage).
 

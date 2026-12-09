@@ -1,4 +1,4 @@
-// Maturitetni poskus (načrt laboratorija, faza 3; docs/laboratorij.md »Maturitetni poskus«). Tretji način ob »Vodeno | Prosto«:
+// Maturitetni poskus (načrt laboratorija, faza 3; docs/vsebina/laboratorij.md »Maturitetni poskus«). Tretji način ob »Vodeno | Prosto«:
 // učenec dobi nalogo z neznano količino (vzorec X), meri sam brez korakov in odda rezultat z enoto in napako meritve.
 // Točke izračuna program po zgledu maturitetnega točkovnika: meritve (iz stanja poskusa, kot vodeni koraki), rezultat
 // (odmik od prave vrednosti, ki jo pozna model poskusa), enota in napaka meritve. AI ne ocenjuje (postopek oceni
