@@ -43,7 +43,7 @@ Profil je račun Claude, nit je seja. »potrdi« pomeni, da zapis ni preverjen i
 | A | Prevzemi delo profila B (koordinator A) | potrdi |
 | A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`); 1. 12. ga je delal koordinator B; potrdi |
 | A | Matematično preverjanje (PV-*) | `server/cas.js`, `docs/preverjanje.md`, nabor trditev; potrdi |
-| A | Lean (L2, L3, L5) | zamrznjeno 1. 12. (skill B30); osnutki #1172, #1195, #1198 |
+| A | Lean (L2, L3, L5) in Lean dokazi matematičnega jedra | odmrznjeno 7. 12. (j); jedro (`lean/`) od 8. 12. skupaj s koordinatorjem B (pregled zvestobe, povezava z aplikacijo); ChatGPT samo neobvezni recenzent; osnutki #1172, #1195, #1198 |
 
 Nova nit se vpiše sem s PR. Končana nit ostane v tabeli do naslednjega čiščenja plošče.
 
