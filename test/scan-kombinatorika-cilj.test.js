@@ -33,3 +33,13 @@ test("AUDIT-181: odvod naloge brez neznank ni nikoli »Preverjeno«", async () =
   // pravilna kombinacija ni »Napačno« (AUDIT-091)
   assert.notEqual((await verifyAiFull("C(10,3)", { kind: "arith", value: "120" }, { cas: false })).status, "wrong");
 });
+
+test("AUDIT-181: slovenski zapis C_n^k in V_n^k (neodvisni pregled 9. 12.)", async () => {
+  for (const t of ["C_{10}^{3}", "C_10^3", "V_5^2", "C_{10}^{3}+1"]) assert.equal(analyze(t).type, "arith", t);
+  // z drugimi črkami ali n < k ostane, kot je bilo (prostornina V_1 v fiziki)
+  assert.notEqual(analyze("p*V_1^2").type, "arith");
+  assert.equal(analyze("V_1^2=4").type, "equation");
+  assert.notEqual((await verifyAiFull("C_{10}^{3}", { kind: "arith", value: "120" }, { cas: false })).status, "wrong");
+  assert.equal((await verifyAiFull("C_{10}^{3}", { kind: "arith", value: "100" }, { cas: false })).status, "wrong");
+  assert.notEqual((await verifyAiFull("C_{10}^{3}", { kind: "derivative", value: "0" }, { cas: false })).status, "verified");
+});
