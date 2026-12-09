@@ -421,5 +421,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.error("Uporaba: node scripts/premakni.mjs [--suho] <od> <do> … | --iz premiki.txt");
     process.exit(2);
   }
-  premakni(pari, { suho, tudiLastniske });
+  try {
+    premakni(pari, { suho, tudiLastniske });
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
 }
