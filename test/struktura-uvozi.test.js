@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitDatoteke, popraviBesedilo, razsiriPremike } from "../scripts/premakni.mjs";
+import { gitDatoteke, popraviBesedilo, razsiriPremike, korenskiVzorec as korenskiZaTest } from "../scripts/premakni.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = path.posix;
@@ -147,4 +147,17 @@ test("premakni: predloga z začetkom imena (`./nabor-${k}.json`) sledi datotekam
 test("premakni: cilj je obstoječa mapa brez »/« → datoteka gre vanjo", () => {
   const { dat } = razsiriPremike([["server/urnik.js", "server/accounts"]], ["server/urnik.js", "server/accounts/billing.js"]);
   assert.equal(dat.get("server/urnik.js"), "server/accounts/urnik.js");
+});
+
+test("premakni: »./« + pot od korena, pot v regularnem izrazu, niz v nizu ostane", () => {
+  const dat = new Map([["test/lu.mjs", "test/pom/lu.mjs"], ["test/m.test.js", "test/k/m.test.js"], ["server/a.js", "server/j/a.js"]]);
+  const vse = [...dat.keys()];
+  const ctx = { dat, mape: new Map(), jeDatoteka: (p) => vse.includes(p), jeMapa: (p) => ["test", "server"].includes(p), rocno: [] };
+  ctx.korenske = korenskiZaTest(dat);
+  const pop = (src, a, b) => popraviBesedilo(src, a, b, ctx).besedilo;
+  assert.equal(pop('["--import", "./' + 'test/lu.mjs"]', "test/x.test.js", "test/x.test.js"), '["--import", "./test/pom/lu.mjs"]');
+  assert.equal(pop("/\\(test\\/" + "m\\.test\\.js, X\\)/", "test/x.test.js", "test/x.test.js"), "/\\(test\\/k\\/m\\.test\\.js, X\\)/");
+  const niz = "assert.ok(src.indexOf('await import(\"." + './server/a.js")\') > 0);';
+  assert.equal(pop(niz, "test/x.test.js", "test/k/x.test.js"), niz);
+  assert.equal(ctx.rocno.length, 1);
 });

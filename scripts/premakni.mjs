@@ -93,7 +93,7 @@ function relativno(izMape, cilj) {
 }
 
 // Izrazi, ki so mapa te datoteke, in imena spremenljivk, ki jim je v datoteki dodeljen tak izraz.
-const MAPA_IZRAZ = String.raw`(?:__dirname|import\.meta\.dirname|path\.dirname\(fileURLToPath\(import\.meta\.url\)\)|fileURLToPath\(new URL\(["']\.\/?["']\s*,\s*import\.meta\.url\)\))`;
+const MAPA_IZRAZ = String.raw`(?:__dirname|import\.meta\.dirname|path\.dirname\(fileURLToPath\(import\.meta\.url\)\)|path\.dirname\(new URL\(import\.meta\.url\)\.pathname\)|fileURLToPath\(new URL\(["']\.\/?["']\s*,\s*import\.meta\.url\)\))`;
 function imenaMapeDatoteke(src) {
   const imena = new Set();
   const re = new RegExp(String.raw`\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*${MAPA_IZRAZ}\s*[;\n]`, "g");
@@ -154,7 +154,17 @@ export function popraviBesedilo(src, stara, nova, ctx) {
     const nov = r + rep;
     return nov === lit ? null : nov;
   };
-  out = out.replace(/(["'`])(\.{1,2}\/[^"'`\n]*?)\1/g, (cel, q, lit) => {
+  // Niz znotraj drugega niza na isti vrstici ('… import("../server/app.js") …') je besedilo druge datoteke, ne pot
+  // te datoteke: ne popravimo ga, ampak ga izpišemo za ročni pregled.
+  const vNizu = (niz, i, q) => {
+    const pred = niz.slice(niz.lastIndexOf("\n", i - 1) + 1, i);
+    return ["'", '"', "`"].some((o) => o !== q && (pred.split(o).length - 1) % 2 === 1);
+  };
+  out = out.replace(/(["'`])(\.{1,2}\/[^"'`\n]*?)\1/g, (cel, q, lit, i, niz) => {
+    if (vNizu(niz, i, q)) {
+      if (relativna(lit) != null) ctx.rocno?.push(`${nova}: ${lit} (niz v nizu, ni popravljeno)`);
+      return cel;
+    }
     const r = relativna(lit);
     if (r == null) return cel;
     n++;
@@ -236,19 +246,23 @@ export function popraviBesedilo(src, stara, nova, ctx) {
   return { besedilo: out, sprememb: n };
 }
 
-function korenskiVzorec(dat, mape) {
+export function korenskiVzorec(dat, mape = new Map()) {
   const map = new Map();
   for (const [a, b] of dat) map.set(a, b);
   for (const [a, b] of mape) {
     map.set(a, b);
     map.set(a + "/", b + "/");
   }
+  // Ista pot v regularnem izrazu (/test\/a\.test\.js/).
+  const ubezi = (x) => x.replace(/[/.]/g, "\\$&");
+  for (const [a, b] of [...map]) map.set(ubezi(a), ubezi(b));
   if (!map.size) return { re: null, map };
   const kljuci = [...map.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   // Pred potjo ne sme biti znak poti (da »server/x.js« v »public/server/x.js« ali »../server/x.js« ostane);
   // za njo ne znak imena (da »test/a.js« ne ujame »test/a.jsx«).
   // Izjema: povezave na GitHub (blob/main/…, tree/main/…).
-  const re = new RegExp(String.raw`(^|[^\w./@-]|(?:blob|tree|raw)\/main\/)(${kljuci.join("|")})(?![\w-]|\.[\w])`, "gm");
+  // Tudi »./test/x.mjs« v niz za drug proces (cwd = koren): narekovaj ali presledek, nato »./«.
+  const re = new RegExp(String.raw`(^|[^\w./@\\-]|(?:blob|tree|raw)\/main\/|["'\x60\s]\.\/)(${kljuci.join("|")})(?![\w-]|\\?\.[\w])`, "gm");
   return { re, map };
 }
 
@@ -260,7 +274,8 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
   const datoteke = gitDatoteke(root);
   const { dat, mape } = razsiriPremike(pari, datoteke);
   const { jeDatoteka, jeMapa } = obstojece(datoteke, root);
-  const ctx = { dat, mape, jeDatoteka, jeMapa, korenske: korenskiVzorec(dat, mape) };
+  const rocno = [];
+  const ctx = { dat, mape, jeDatoteka, jeMapa, korenske: korenskiVzorec(dat, mape), rocno };
   const spremembe = [];
   for (const f of datoteke) {
     if (!BESEDILO.test(f) || PRESKOCI.test(f)) continue;
@@ -304,6 +319,10 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
         fs.rmdirSync(abs);
       }
     }
+  }
+  if (rocno.length) {
+    izpis(`\nNi popravljeno, preveri (${rocno.length}):`);
+    for (const s of rocno) izpis("  " + s);
   }
   if (sumljivo.length) {
     izpis(`\nRočno preglej (${sumljivo.length} vrstic v premaknjenih datotekah):`);
