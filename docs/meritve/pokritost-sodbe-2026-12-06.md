@@ -346,6 +346,23 @@ pravilnih (prej 92; ostane »e^(-x)^2«, desno vezan stolp po dogovoru), potrjen
 Pregledi 7–19 brez nove napake (ena potrditev manj: »1/2π« je dvoumen). Razvojni nabori brez spremembe: matura 37/121,
 koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Enaindvajseti neodvisni pregled (Opus): 1.201 primer
+
+Pregled je iskal vsebinske vrzeli: množice rešitev (dvojne ničle, prazna množica, istovetnosti, tuje rešitve),
+neenačbe, periodične trigonometrične rešitve, istovetnosti, ki veljajo le na območju, zahtevane oblike
+(racionaliziraj, okrajšaj, razstavi nad ℤ/ℝ), točne in približne vrednosti, enote, sisteme in pogovor z več koraki. Vse
+to je zdržalo brez lažne potrditve. 29 lažnih potrditev je imelo dva vzroka: (1) kotna funkcija golega celega števila,
+ki ji sledi beseda (»sin 30 na dve decimalki«), je obšla pravilo »stopinje ali radiani?« in se brala v radianih; (2)
+primitivna funkcija s skokom na definicijskem območju integranda (»−arctan(1/x) + C«, »arctan((1 + x)/(1 − x)) + C«,
+»arctan(tan(x/2)/√3)«) se je potrdila, ker se je preverjal le odvod. Popravek: beseda za številom ne šteje za
+argument; inštruktorjevo vprašanje »Koliko je $\sin 30$?« brez stopinj nima sodbe; arkus tangens z neznanko v
+imenovalcu argumenta ali s tangensom v argumentu nima sodbe; negativna osnova z ulomljenim ali decimalnim eksponentom
+in koren negativnega števila tudi po prevodu TeX (»$(-8)^{\frac{1}{3}}$«, »$\sqrt{-4}$«), »arcctg«/»arccot« in
+»sin 30°^2«: brez sodbe. Po popravku na njegovih primerih: 0 lažnih potrditev od 680 napačnih (pričakovano 0; manjše
+je boljše), 0 lažnih zavrnitev od 521 pravilnih (prej 22), potrjenih 205 (enako kot prej, večje je boljše). Pregledi
+7–20 brez spremembe. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano
+2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

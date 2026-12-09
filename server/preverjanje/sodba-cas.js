@@ -97,6 +97,8 @@ function vprasanZapis(prevTutor, stopinje, vars) {
   // »$6a/2a$«, »$\\ln e^x$« brez oklepaja: dvoumen zapis, ne sodimo (osemnajsti pregled)
   // »$\\ln a^2$« proti »2 ln|a|«: območje simbola ni znano, logaritem ne primerjamo
   if (dvoumnoDeljenje(plain) || ARG_DVOUMEN.test(plain) || /(?<![a-zA-Z])(?:ln|lg|log)/.test(plain)) return null;
+  // »Koliko je $\\sin 30$?«: stopinje ali radiani? (enaindvajseti pregled)
+  if (!stopinje && /(?<![a-zA-Z])(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?\d/.test(plain) && !/°/.test(plain)) return null;
   const sym = vSympy(plain, { stopinje });
   // le neznanke naloge (»$dt$«, »$u'$« pri substituciji so druga količina)
   return sym && neznanke(sym).every((c) => vars.includes(c)) ? sym : null;
@@ -771,6 +773,12 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, prevTutor,
           vsi = false;
           continue;
         }
+        // primitivna funkcija s skokom na definicijskem območju integranda (»-arctan(1/x) + C«,
+        // »arctan((1 + x)/(1 - x))«, »arctan(tan(x/2)/√3)«): odvod se ujema, a ni primitivna na ℝ (enaindvajseti pregled)
+        if (arctanSkok(izTeX(p), n.x)) {
+          vsi = false;
+          continue;
+        }
         // konstanta le kot en prištevek na koncu (»x^3 + Cx«, »(x + C)^3«, »x^2 + e^C«, »2C«, »1/C«: ne sodimo; sedemnajsti pregled)
         const pt = izTeX(p).trim();
         const nC = (pt.match(/[CK]/g) || []).length;
@@ -799,6 +807,30 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, prevTutor,
   }
   if (koncni && brezC && n.vrsta === "integral") dodaj({ ok: "delno", kaj: "the antiderivative is right but the constant of integration (+ C) is missing", how: "symbolic" });
   return koncni;
+}
+
+// Argument arkus tangensa (ali kotangensa) z neznanko v imenovalcu ali s tangensom v njem: primitivna funkcija ima
+// lahko skok (enaindvajseti pregled); tangens v argumentu (»arctan(tan(x/2)/√3)«) prav tako.
+function arctanSkok(p, x) {
+  const t = String(p).replace(/\s+/g, "");
+  const xr = new RegExp(`(?<![a-zA-Z])${ubezi(x)}(?![a-zA-Z])`);
+  for (const m of t.matchAll(/(?:arctan|arctg|atan|arccot|arcctg|acot)/g)) {
+    let i = m.index + m[0].length;
+    let arg = "";
+    if (t[i] === "(") {
+      let g = 0;
+      for (; i < t.length; i++) {
+        if (t[i] === "(") g++;
+        if (t[i] === ")") g--;
+        arg += t[i];
+        if (g === 0) break;
+      }
+    } else arg = (/^[^+\-*/]+/.exec(t.slice(i)) || [""])[0];
+    if (/(?<![a-z])(?:tan|tg|cot|ctg)/.test(arg)) return true;
+    const deli = arg.split("/");
+    if (deli.slice(1).some((d) => xr.test(d))) return true;
+  }
+  return false;
 }
 
 // Poenostavi, razstavi, izračunaj: verige proti nalogi; zaporedni deli verige morajo biti enaki.

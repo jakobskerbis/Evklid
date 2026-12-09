@@ -715,3 +715,19 @@ test("dvajseti pregled: ostanek TeX, ki bi ga pretvornik izbrisal, deljenje s š
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Izračunaj $\\frac{1}{2} + \\frac{1}{4}$. Dobil sem $\\frac{3}{4}$")), "pravilno");
 });
+
+test("enaindvajseti pregled: kotna funkcija golega števila pred besedo, primitivna funkcija s skokom, negativna osnova v TeX", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj sin 30 na dve decimalki. Dobil sem -0,99"), kasneje("Izračunaj cos 60 na eno decimalko.", "-1,0"),
+    kasneje("Izračunaj ∫ 1/(1 + x^2) dx.", "-arctan(1/x) + C"), kasneje("Izračunaj ∫ 1/(1 + x^2) dx.", "arctan((1 + x)/(1 - x)) + C"),
+    prvo("Izračunaj $\\sqrt{-4}$. Dobil sem 2i"), prvo("Izračunaj sin 30°^2. Dobil sem 1/4"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Izračunaj sin 30 na dve decimalki. Dobil sem 0,50"), kasneje("Izračunaj 2 + 3.", "1/2", "Koliko je $\\sin 30$?"),
+    prvo("Izračunaj $(-8)^{\\frac{1}{3}}$. Dobil sem -2"), prvo("Izračunaj (-32)^0,2. Dobil sem -2"),
+    kasneje("Izračunaj ∫ -1/(1 + x^2) dx.", "arcctg x + C"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Izračunaj √((-3)^2). Dobil sem 3")), "pravilno");
+});
