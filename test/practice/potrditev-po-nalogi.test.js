@@ -331,7 +331,7 @@ test("#747 splet: registracija → lasten profil brez potrditve → po rešeni n
     if (await page.locator("#ex-next").isVisible()) await page.click("#ex-next");
     await page.locator("#practice .card.task[data-task-id] .task-text").waitFor({ timeout: 15000 });
     await page.waitForTimeout(300);
-    // Pravilen odgovor iz baze (kot scripts/preveri-aplikacijo.cjs answerTask), vpisan ali izbran v vmesniku.
+    // Pravilen odgovor iz baze (kot scripts/preverjanje/aplikacija-koraki.cjs answerTask), vpisan ali izbran v vmesniku.
     let solved = null; // naloga, ki je bila nazadnje rešena (naslednjo aplikacija prenese že ob preverjanju)
     const solve = async () => {
       const lastTask = await shownTask();
