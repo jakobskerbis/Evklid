@@ -21,7 +21,7 @@
   "server/app.js": 2770,
   "server/izpiti/exam-data.js": 1612,
   "server/live-check.js": 1769,
-  "server/preverjanje/sodba-cas.js": 1601,
+  "server/preverjanje/sodba-cas.js": 1527,
   "test/accounts/accounts.test.js": 1551,
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
