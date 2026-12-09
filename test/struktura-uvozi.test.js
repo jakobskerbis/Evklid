@@ -6,13 +6,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitDatoteke, popraviBesedilo } from "../scripts/premakni.mjs";
+import { gitDatoteke, popraviBesedilo, razsiriPremike } from "../scripts/premakni.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = path.posix;
 const KODA = /\.(m?js|cjs)$/;
 // Knjižnice tretjih oseb in vnaprej zgrajene datoteke: njihove poti niso naše.
-const TUJE = /(^|\/)(node_modules|vendor|lib)\/|\.min\.js$|^public\/3d\/three|^mobile\/|^lean\//;
+const TUJE = /(^|\/)(node_modules|vendor|lib)\/|\.min\.js$/;
 
 const datoteke = gitDatoteke(ROOT);
 const obstaja = new Set(datoteke);
@@ -20,9 +20,10 @@ const mape = new Set();
 for (const f of datoteke) for (let d = P.dirname(f); d !== "."; d = P.dirname(d)) mape.add(d);
 
 // Statični uvozi, dinamični uvozi z nizom, require z nizom in new URL(niz, import.meta.url).
+// Statični uvoz se začne na začetku vrstice (tako komentar z besedo »import« ne pogoltne uvoza pod njim).
 const VZORCI = [
-  /\b(?:import|export)\s[^'"`;]*?\sfrom\s*(["'])(\.{1,2}\/[^"'\n]+)\1/g,
-  /\bimport\s*(["'])(\.{1,2}\/[^"'\n]+)\1/g,
+  /^[ \t]*(?:import|export)\s[^'"`;]*?\sfrom\s*(["'])(\.{1,2}\/[^"'\n]+)\1/gm,
+  /^[ \t]*import\s*(["'])(\.{1,2}\/[^"'\n]+)\1/gm,
   /\bimport\(\s*(["'])(\.{1,2}\/[^"'\n]+)\1\s*\)/g,
   /\brequire\(\s*(["'])(\.{1,2}\/[^"'\n]+)\1\s*\)/g,
   /\bnew URL\(\s*(["'])(\.{1,2}(?:\/[^"'\n]*)?)\1\s*,\s*import\.meta\.url\s*\)/g,
@@ -41,9 +42,10 @@ const V_NIZU = new Set([
 export function manjkajociUvozi(seznam = datoteke) {
   const manjka = [];
   for (const f of seznam) {
-    if (!KODA.test(f) || TUJE.test(f)) continue;
+    if (!KODA.test(f) || TUJE.test(f) || f.endsWith("struktura-uvozi.test.js")) continue; // primeri tu niso pravi uvozi
     const src = fs.readFileSync(path.join(ROOT, f), "utf8");
-    if (f.endsWith("struktura-uvozi.test.js")) continue; // primeri v tej datoteki niso pravi uvozi
+    // Uvoz brez »./« z imenom datoteke (from "schedule.js") je ime paketa: Node ga ne najde.
+    for (const m of src.matchAll(/^[ \t]*(?:import|export)\s[^'"`;]*?\sfrom\s*["']([\w-]+\.(?:m?js|cjs))["']/gm)) manjka.push(`${f}: ${m[1]} (brez ./)`);
     for (const re of VZORCI) {
       for (const m of src.matchAll(re)) {
         const vrstica = src.slice(src.lastIndexOf("\n", m.index) + 1, m.index);
@@ -108,4 +110,30 @@ test("premakni: preračuna relativne poti, poti od korena in poti iz mape datote
   // Pot, ki je samo del daljše poti, ostane.
   const c = popraviBesedilo("public/server/a.js server/a.jsx", "docs/x.md", "docs/x.md", ctx).besedilo;
   assert.equal(c, "public/server/a.js server/a.jsx");
+});
+
+test("premakni: ugotovitve pregleda #1409 (brez ./, niz »./«, tuja mapa dir, ROOT, mapa kot cilj, Markdown)", () => {
+  const dat = new Map([
+    ["server/a.js", "server/x/a.js"],
+    ["server/urnik.js", "server/accounts/urnik.js"],
+  ]);
+  const vse = ["server/a.js", "server/urnik.js", "server/accounts/billing.js", "docs/pregled.md", "docs/a.md"];
+  const mapeT = new Set(["server", "server/accounts", "docs"]);
+  const ctx = { dat, mape: new Map(), jeDatoteka: (p) => vse.includes(p), jeMapa: (p) => mapeT.has(p), korenske: { re: null } };
+  const pop = (src, a, b) => popraviBesedilo(src, a, b, ctx).besedilo;
+  // Uvoz soseda, ki gre v mapo uvoznika: »./urnik.js«, ne »urnik.js« (ime paketa).
+  assert.equal(pop('import u from "../urnik.js";', "server/accounts/billing.js", "server/accounts/billing.js"), 'import u from "./urnik.js";');
+  // »./« sam je niz za primerjavo; dir iz mkdtemp ni mapa datoteke.
+  const src = 'const dir = mkdtemp(); path' + '.join(dir, "evklid.db"); s.startsWith("./"); "../" + s;';
+  assert.equal(pop(src, "server/a.js", "server/x/a.js"), src);
+  // Pot od korena, razbita na dele.
+  const koren = "path" + '.join(ROOT, "server", "urnik' + '.js")';
+  assert.equal(pop(koren, "test/a.test.js", "test/a.test.js"), "path" + '.join(ROOT, "server", "accounts", "urnik.js")');
+  // Povezava v Markdownu brez »./« iz premaknjenega dokumenta.
+  assert.equal(pop("[pregled](" + "pregled.md#1)", "docs/a.md", "docs/navodila/a.md"), "[pregled](../pregled.md#1)");
+});
+
+test("premakni: cilj je obstoječa mapa brez »/« → datoteka gre vanjo", () => {
+  const { dat } = razsiriPremike([["server/urnik.js", "server/accounts"]], ["server/urnik.js", "server/accounts/billing.js"]);
+  assert.equal(dat.get("server/urnik.js"), "server/accounts/urnik.js");
 });

@@ -13,7 +13,7 @@
 //
 //   node scripts/premakni.mjs [--suho] <od> <do> [<od> <do> …]   (od/do: datoteka ali mapa, od korena repozitorija)
 //   node scripts/premakni.mjs [--suho] --iz premiki.txt          (vrstica: »od do«, # komentar)
-// --suho: samo izpiše, kaj bi se spremenilo.
+// --suho: samo izpiše, kaj bi se spremenilo. Ob napaki sredi premika: git reset --hard && git clean -fd (pred zagonom vse oddano).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -42,7 +42,9 @@ export function razsiriPremike(pari, datoteke) {
     const od = P.normalize(od0).replace(/\/$/, "");
     const dO = P.normalize(do0).replace(/\/$/, "");
     if (set.has(od)) {
-      const cilj = do0.endsWith("/") ? P.join(dO, P.basename(od)) : dO;
+      // »do« je mapa (s »/« ali obstoječa mapa v gitu): datoteka gre vanjo z istim imenom, kot pri git mv.
+      const jeMapaVGitu = datoteke.some((f) => f.startsWith(dO + "/"));
+      const cilj = do0.endsWith("/") || jeMapaVGitu ? P.join(dO, P.basename(od)) : dO;
       dat.set(od, cilj);
       continue;
     }
@@ -60,7 +62,7 @@ export function razsiriPremike(pari, datoteke) {
 }
 
 // Ali pot (od korena) obstaja kot datoteka ali mapa v gitu.
-function obstojece(datoteke) {
+function obstojece(datoteke, root = ROOT) {
   const f = new Set(datoteke);
   const d = new Set([""]);
   for (const x of datoteke) {
@@ -72,7 +74,7 @@ function obstojece(datoteke) {
   }
   d.delete("");
   // node_modules ni v gitu, a testi in skripte berejo iz njega (pisave, knjižnice).
-  const npm = (p) => (p === "node_modules" || p.startsWith("node_modules/")) && fs.existsSync(path.join(ROOT, p));
+  const npm = (p) => (p === "node_modules" || p.startsWith("node_modules/")) && fs.existsSync(path.join(root, p));
   return { jeDatoteka: (p) => f.has(p) || npm(p), jeMapa: (p) => d.has(p) || npm(p) };
 }
 
@@ -83,13 +85,25 @@ function novaLega(p, dat, mape) {
   return p;
 }
 
-function relativno(izMape, cilj, obdrziPiko) {
+// Relativna pot vedno z »./« ali »../«: brez tega bi »schedule.js« v uvozu postal ime paketa.
+function relativno(izMape, cilj) {
   let r = P.relative(izMape, cilj) || ".";
-  if (!r.startsWith(".") && obdrziPiko) r = "./" + r;
+  if (!r.startsWith(".")) r = "./" + r;
   return r;
 }
 
-const MAPA_DATOTEKE = String.raw`(?:here|__dirname|dir|import\.meta\.dirname|path\.dirname\(fileURLToPath\(import\.meta\.url\)\))`;
+// Izrazi, ki so mapa te datoteke, in imena spremenljivk, ki jim je v datoteki dodeljen tak izraz.
+const MAPA_IZRAZ = String.raw`(?:__dirname|import\.meta\.dirname|path\.dirname\(fileURLToPath\(import\.meta\.url\)\)|fileURLToPath\(new URL\(["']\.\/?["']\s*,\s*import\.meta\.url\)\))`;
+function imenaMapeDatoteke(src) {
+  const imena = new Set();
+  const re = new RegExp(String.raw`\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*${MAPA_IZRAZ}\s*[;\n]`, "g");
+  for (const m of src.matchAll(re)) imena.add(m[1]);
+  return [...imena];
+}
+// Imena spremenljivk za koren repozitorija (path.join(ROOT, "server", "x.js")).
+const KOREN_IME = String.raw`(?:ROOT|root|KOREN|koren|REPO|repo)`;
+const NIZI = String.raw`((?:\s*,\s*(["'])[^"'\`$\n]*\3)+)(?=\s*[,)])`;
+const deliArgumentov = (args) => [...args.matchAll(/(["'])([^"'`$\n]*)\1/g)].map((x) => x[2]);
 
 // Popravi besedilo ene datoteke. stara/nova: lega te datoteke pred premikom in po njem.
 export function popraviBesedilo(src, stara, nova, ctx) {
@@ -113,22 +127,22 @@ export function popraviBesedilo(src, stara, nova, ctx) {
       if (cilj.startsWith("..") || !(jeKoren(cilj) || jeMapa(cilj))) return null;
       const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
       if (!premaknjena && novCilj === cilj) return null;
-      let r = relativno(novaMapa, novCilj, glava.startsWith("./"));
-      if (r === "") r = ".";
-      const nov = r + "/" + lit.slice(j + 1);
+      const nov = relativno(novaMapa, novCilj) + "/" + lit.slice(j + 1);
       return nov === lit ? null : nov;
     }
     const m = /^(\.{1,2}(?:\/[^?#]*)?)([?#].*)?$/.exec(lit);
     if (!m) return null;
     const telo = m[1];
     const rep = m[2] || "";
+    // Samo »./« ali »../« je niz za primerjavo (s.startsWith("./")), ne pot.
+    if (telo === "./" || telo === "../") return null;
     const konecPoSlash = telo.endsWith("/") && telo.length > 1;
     const cilj = P.normalize(P.join(staraMapa, telo)).replace(/\/$/, "");
     if (cilj.startsWith("..")) return null;
     if (!jeDatoteka(cilj) && !jeMapa(cilj) && !(jeKoren(cilj) && konecPoSlash)) return null;
     const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
     if (!premaknjena && novCilj === cilj) return null;
-    let r = relativno(novaMapa, novCilj, telo.startsWith("./") || telo === ".");
+    let r = relativno(novaMapa, novCilj);
     if (konecPoSlash && !r.endsWith("/")) r += "/";
     const nov = r + rep;
     return nov === lit ? null : nov;
@@ -145,37 +159,63 @@ export function popraviBesedilo(src, stara, nova, ctx) {
     n++;
     return a + r + b;
   });
+  // Povezave v Markdownu brez »./« (](pregled.md), ](meritve/x.md)): samo v .md, samo na obstoječe datoteke.
+  if (stara.endsWith(".md")) {
+    out = out.replace(/(\]\()([^)\s:#/.][^)\s:#]*\.[A-Za-z0-9]+)(#[^)\s]*)?(\))/g, (cel, a, lit, sidro = "", b) => {
+      const r = relativna("./" + lit);
+      if (r == null) return cel;
+      n++;
+      return a + r.replace(/^\.\//, "") + sidro + b;
+    });
+  }
   if (premaknjena) {
     // new URL("..", import.meta.url) in new URL(".", import.meta.url)
     out = out.replace(/new URL\((["'])(\.{1,2})\1(\s*,\s*import\.meta\.url\))/g, (cel, q, lit, rep) => {
       const cilj = P.normalize(P.join(staraMapa, lit));
-      let r = relativno(novaMapa, cilj === "." ? "" : cilj, lit === ".");
-      if (r === "") r = ".";
-      if (!r.endsWith("/") && r !== "." && r !== "..") r += "/";
+      let r = relativno(novaMapa, cilj === "." ? "" : cilj);
+      if (r === "./.") r = ".";
+      if (!r.endsWith("/") && r !== ".") r += "/";
       if (r === lit) return cel;
       n++;
       return `new URL(${q}${r}${q}${rep}`;
     });
-    // path.join(<mapa datoteke>, "..", "x", …) z nizi
-    const re = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*${MAPA_DATOTEKE})((?:\s*,\s*(["'])[^"'\`$\n]*\3)+)(?=\s*[,)])`, "g");
-    out = out.replace(re, (cel, glava, args) => {
-      const deli = [...args.matchAll(/(["'])([^"'`$\n]*)\1/g)].map((x) => x[2]);
-      if (!deli.length || !deli.every((d) => d && !d.startsWith("/"))) return cel;
-      const cilj = P.normalize(P.join(staraMapa, ...deli));
-      if (cilj.startsWith("..")) return cel;
-      // Mapa ali datoteka mora obstajati; pri zadnjem delu (npr. ime datoteke, ki nastane ob zagonu) zadošča mapa.
-      if (!jeDatoteka(cilj) && !jeMapa(cilj) && !jeMapa(P.dirname(cilj)) && P.dirname(cilj) !== ".") return cel;
-      const novCilj = novaLega(cilj, dat, mape);
-      const r = P.relative(novaMapa, novCilj);
-      const nd = r ? r.split("/") : [];
-      if (!nd.length) return cel;
-      const q = args.match(/["']/)[0];
-      const nov = glava + nd.map((d) => `, ${q}${d}${q}`).join("");
-      if (nov === cel) return cel;
-      n++;
-      return nov;
-    });
   }
+  // 2b. path.join/resolve(<mapa te datoteke>, "..", "x", …): samo imena, ki so v datoteki res mapa datoteke.
+  const imena = imenaMapeDatoteke(src);
+  const glave = [MAPA_IZRAZ, ...imena.map((x) => x.replace(/\$/g, "\\$"))];
+  const reMapa = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*(?:${glave.join("|")}))${NIZI}`, "g");
+  out = out.replace(reMapa, (cel, glava, args) => {
+    const deli = deliArgumentov(args);
+    if (!deli.length || !deli.every((d) => d && !d.startsWith("/"))) return cel;
+    const cilj = P.normalize(P.join(staraMapa, ...deli));
+    if (cilj.startsWith("..")) return cel;
+    // Datoteka ali mapa mora obstajati; pri datoteki, ki nastane šele ob zagonu, zadošča obstoječa mapa nad njo.
+    if (!jeDatoteka(cilj) && !jeMapa(cilj) && !jeKoren(cilj) && !jeMapa(P.dirname(cilj))) return cel;
+    const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
+    if (!premaknjena && novCilj === cilj) return cel;
+    const r = P.relative(novaMapa, novCilj);
+    const nd = r ? r.split("/") : ["."];
+    const q = args.match(/["']/)[0];
+    const nov = glava + nd.map((d) => `, ${q}${d}${q}`).join("");
+    if (nov === cel) return cel;
+    n++;
+    return nov;
+  });
+  // 2c. path.join/resolve(ROOT, "server", "x.js"): pot od korena, razbita na dele.
+  const reKoren = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*${KOREN_IME})${NIZI}`, "g");
+  out = out.replace(reKoren, (cel, glava, args) => {
+    const deli = deliArgumentov(args);
+    if (!deli.length || !deli.every((d) => d && !d.startsWith("/") && !d.startsWith("."))) return cel;
+    const cilj = P.normalize(P.join(...deli));
+    if (!jeDatoteka(cilj) && !jeMapa(cilj)) return cel;
+    const novCilj = novaLega(cilj, dat, mape);
+    if (novCilj === cilj) return cel;
+    // Enako število delov kot prej, če gre (mapa ostane svoj argument); sicer vsak del posebej.
+    const q = args.match(/["']/)[0];
+    const nov = glava + novCilj.split("/").map((d) => `, ${q}${d}${q}`).join("");
+    n++;
+    return nov;
+  });
 
   // 3. poti od korena: točno ujemanje s staro potjo datoteke ali mape (meja: ne del daljše poti).
   if (korenske.re) {
@@ -212,7 +252,7 @@ const SUMLJIVO = /(`[^`]*(\.\.\/|\b(here|root|ROOT|__dirname|dir)\b)[^`]*\$\{|["
 export function premakni(pari, { suho = false, root = ROOT, izpis = console.log } = {}) {
   const datoteke = gitDatoteke(root);
   const { dat, mape } = razsiriPremike(pari, datoteke);
-  const { jeDatoteka, jeMapa } = obstojece(datoteke);
+  const { jeDatoteka, jeMapa } = obstojece(datoteke, root);
   const ctx = { dat, mape, jeDatoteka, jeMapa, korenske: korenskiVzorec(dat, mape) };
   const spremembe = [];
   for (const f of datoteke) {
