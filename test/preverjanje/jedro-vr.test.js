@@ -1,0 +1,164 @@
+// Most SymPy ↔ matematično jedro mature (server/preverjanje/jedro-vr.js), j 9. 12. 2026.
+// Brez SymPy: worker je ponarejen, jedro je pravo. Načelo: nikoli lažna potrditev; neskladje = brez sodbe.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sodbaJedra, intervaliOdgovora, relacijaNaloge, zJedrom, jedroVrOn, LEAN_PODLAGA } from "../../server/preverjanje/jedro-vr.js";
+
+const izid = async (naloga, claim, obm = "") => (await sodbaJedra(naloga, claim, "x", obm))?.izid ?? null;
+
+test("jedro presodi končne odgovore v rešeni obliki", async () => {
+  const P = [
+    ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "enako"],
+    ["x^2 - 5x + 6 = 0", "x = 3", "manjka"],
+    ["x^2 = 5x", "x = 5", "manjka"],
+    ["x^2 - 2 = 0", "x = sqrt(2) ali x = -sqrt(2)", "enako"],
+    ["x^2 - 2 = 0", "x = √2 ali x = -√2", "enako"],
+    ["x^2 - x - 6 < 0", "-2 < x < 3", "enako"],
+    ["x^2 - x - 6 < 0", "x < -2 ali x > 3", "oboje"],
+    ["-3x + 2 >= 11", "x <= -3", "enako"],
+    ["-3x + 2 >= 11", "x >= -3", "oboje"],
+    ["-3x + 2 >= 11", "-3 >= x", "enako"],
+    ["(x - 1)/(x + 2) <= 0", "-2 < x <= 1", "enako"],
+    ["(x - 1)/(x + 2) <= 0", "-2 <= x <= 1", "odvec"],
+    ["sqrt(x + 3) = x - 3", "x = 6", "enako"],
+    ["sqrt(x + 3) = x - 3", "x = 6 ali x = 1", "odvec"],
+    ["2^(x+1) = 8", "x = 2", "enako"],
+    ["2^(x+1) = 8", "x = 3", "oboje"],
+    ["sin(x) = 1/2", "x = pi/6 ali x = 5pi/6", "enako", "[0, 2pi)"],
+    ["sin(x) = 1/2", "x = pi/6", "manjka", "[0, 2pi)"],
+    ["tan(x) = sqrt(3)", "x = pi/3 + k*pi", "enako"],
+    ["tan(x) = sqrt(3)", "x = pi/3 + 2k*pi", "manjka"],
+    ["cos(2x) = -1/2", "x = pi/3 + k*pi ali x = -pi/3 + k*pi", "enako"],
+    ["cos(2x) = -1/2", "x = pi/3 + kπ", "manjka"],
+    ["sin(x) = 0", "x = kπ", "enako"],
+    ["sin(x) = 0", "x = 2kπ", "manjka"],
+  ];
+  for (const [n, c, e, obm] of P) assert.equal(await izid(n, c, obm), e, `${n} | ${c}`);
+});
+
+test("dvoumen ali nepodprt zapis: jedro ne sodi", async () => {
+  const P = [
+    ["x/2x = 1", "x = 1"], // »x/2x« je dvoumen
+    ["log(x, 2) = 3", "x = 8"], // vrstni red argumentov ni enoznačen
+    ["Abs(2x - 1) = 5", "x = 3 ali x = -2"], // absolutna vrednost še ni podprta
+    ["2sin^2 x - 5 sin(x) + 2 = 0", "x = pi/6"],
+    ["x^2 + y = 1", "x = 1"], // druga spremenljivka
+    ["x^3 - 4x = 0", "x = 0 ali x = 2 ali x = -2"], // stopnja > 2 v jedru še ni
+    ["x^2 - 5x + 6 = 0", "x = 2, 3"], // seznam brez »ali«
+    ["x^2 - 5x + 6 = 0", "x ≈ 2"],
+    ["ln(x) = 1", "x = e"],
+    ["x^2 - 4 = 0", "x = ±2"],
+    ["sin(x) = 1/2", "x = pi/6 + 2kπ ali x = 5pi/6 + 2kπ", "[0, 2pi)"], // družina na intervalu
+    ["sin(x) = 0.3", "x = 0.3047"], // vrednost ni posebna
+    ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "[0, 5]"], // algebrska naloga na intervalu
+  ];
+  for (const [n, c, obm] of P) assert.equal(await izid(n, c, obm), null, `${n} | ${c}`);
+  assert.equal(relacijaNaloge("x/2x = 1", "x"), null);
+  assert.equal(intervaliOdgovora("x < 2 < 3", "x"), null);
+  assert.equal(intervaliOdgovora("2 = x", "x"), null);
+});
+
+test("lastnost: kvadratne enačbe in neenačbe z znanimi ničlami (neodvisno od jedra)", async () => {
+  let n = 0;
+  for (const r1 of [-4, -1, 0, 2, 5])
+    for (const r2 of [-3, 0, 1, 5])
+      for (const k of [1, -2]) {
+        if (r1 === r2) continue;
+        // k(x - r1)(x - r2) = k x^2 - k(r1 + r2) x + k r1 r2
+        const naloga = `${k}x^2 + ${-k * (r1 + r2)}x + ${k * r1 * r2} = 0`.replace(/\+ -/g, "- ");
+        const [a, b] = [Math.min(r1, r2), Math.max(r1, r2)];
+        assert.equal(await izid(naloga, `x = ${a} ali x = ${b}`), "enako", naloga);
+        assert.equal(await izid(naloga, `x = ${b} ali x = ${a}`), "enako", naloga);
+        assert.equal(await izid(naloga, `x = ${a}`), "manjka", naloga);
+        assert.equal(await izid(naloga, `x = ${a} ali x = ${b} ali x = ${b + 7}`), "odvec", naloga);
+        // znak k(x - a)(x - b) < 0: med ničlama, ko k > 0, zunaj, ko k < 0
+        const neen = naloga.replace("= 0", "< 0");
+        const med = `${a} < x < ${b}`;
+        const zunaj = `x < ${a} ali x > ${b}`;
+        assert.equal(await izid(neen, k > 0 ? med : zunaj), "enako", neen);
+        assert.equal(await izid(neen, k > 0 ? zunaj : med), "oboje", neen);
+        assert.equal(await izid(neen, k > 0 ? `${a} <= x <= ${b}` : `x <= ${a} ali x >= ${b}`), "odvec", neen);
+        n += 7;
+      }
+  assert.ok(n >= 200);
+});
+
+// ponarejen worker: vrne vnaprej dani izid
+const worker = (r) => async () => r;
+
+test("stikalo izklopljeno: ovoj ne spremeni ničesar", async () => {
+  const cas = worker({ ok: true, vrsta: "ekvivalenca", how: "symbolic" });
+  assert.equal(zJedrom(cas, ""), cas);
+  assert.equal(zJedrom(cas, "kaj"), cas);
+  const old = process.env.EVKLID_JEDRO_VR;
+  delete process.env.EVKLID_JEDRO_VR;
+  assert.equal(jedroVrOn(), false);
+  if (old !== undefined) process.env.EVKLID_JEDRO_VR = old;
+});
+
+test("strinjanje: sodba SymPy ostane, doda se jedro in Lean izreki", async () => {
+  const r = await zJedrom(worker({ ok: true, vrsta: "ekvivalenca", how: "symbolic" }), "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+  assert.equal(r.ok, true);
+  assert.equal(r.jedro, "drzi");
+  assert.deepEqual(r.lean, LEAN_PODLAGA.popolnost_racionalnih_intervalov_R);
+  const z = await zJedrom(worker({ ok: false, vrsta: "izguba", how: "symbolic", why: "izgubljena rešitev x = 2" }), "1")("korak", ["x^2 - 5x + 6 = 0", "x = 3", "x", ""]);
+  assert.equal(z.ok, false);
+  assert.equal(z.vrsta, "izguba");
+  assert.equal(z.jedro, "ne_drzi");
+});
+
+test("neskladje: brez sodbe v obeh smereh (lažna potrditev in lažna zavrnitev)", async () => {
+  for (const nacin of ["1", "preveri"]) {
+    const a = await zJedrom(worker({ ok: true, vrsta: "ekvivalenca", how: "symbolic" }), nacin)("korak", ["x^2 - 5x + 6 = 0", "x = 3", "x", ""]);
+    assert.equal(a.ok, null);
+    assert.equal(a.jedro, "neskladje");
+    const b = await zJedrom(worker({ ok: false, vrsta: "napaka", how: "symbolic" }), nacin)("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+    assert.equal(b.ok, null);
+    // izguba proti »odveč«: tudi neskladje
+    const c = await zJedrom(worker({ ok: false, vrsta: "izguba", how: "symbolic" }), nacin)("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3 ali x = 4", "x", ""]);
+    assert.equal(c.ok, null);
+  }
+});
+
+test("SymPy ne odloči: v načinu 1 odloči jedro, v načinu preveri ne", async () => {
+  const nic = worker({ ok: null, why: "proračun časa" });
+  const r = await zJedrom(nic, "1")("korak", ["tan(x) = sqrt(3)", "x = pi/3 + 2k*pi", "x", ""]);
+  assert.equal(r.ok, false);
+  assert.equal(r.vrsta, "izguba");
+  assert.deepEqual(r.lean, LEAN_PODLAGA.trig_periodicno);
+  const p = await zJedrom(nic, "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+  assert.equal(p.ok, true);
+  assert.equal(p.vrsta, "ekvivalenca");
+  assert.equal((await zJedrom(nic, "preveri")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""])).ok, null);
+  // zaokrožen decimalni odgovor: jedro ga ne zavrne samo
+  assert.equal((await zJedrom(nic, "1")("korak", ["x^2 - 2 = 0", "x = 1.4142 ali x = -1.4142", "x", ""])).ok, null);
+  // vmesni korak (ne rešena oblika): jedro ne sodi, izid SymPy ostane
+  const k = await zJedrom(worker({ ok: true, vrsta: "posledica", how: "symbolic" }), "1")("korak", ["lg(x) + lg(x - 3) = 1", "x^2 - 3x = 10", "x", ""]);
+  assert.equal(k.ok, true);
+  assert.equal(k.jedro, undefined);
+});
+
+test("družina s k prek ukaza solve", async () => {
+  const ok = await zJedrom(worker({ ok: true, how: "symbolic" }), "1")("solve", ["cos(2x) = -1/2", "x", "pi/3 + k*pi, -pi/3 + k*pi"]);
+  assert.equal(ok.ok, true);
+  assert.equal(ok.jedro, "drzi");
+  const manjka = await zJedrom(worker({ ok: false, how: "symbolic", why: "manjka veja" }), "1")("solve", ["cos(2x) = -1/2", "x", "pi/3 + k*pi"]);
+  assert.equal(manjka.jedro, "ne_drzi");
+  const neskladje = await zJedrom(worker({ ok: true, how: "symbolic" }), "1")("solve", ["cos(2x) = -1/2", "x", "pi/3 + k*pi"]);
+  assert.equal(neskladje.ok, null);
+});
+
+test("vsaka pot jedra ima Lean izreke, ki obstajajo v MaturaVR.lean", async () => {
+  const { readFileSync } = await import("node:fs");
+  const lean = readFileSync(new URL("../../lean/Evklid/Jedro/MaturaVR.lean", import.meta.url), "utf8");
+  for (const [pot, izreki] of Object.entries(LEAN_PODLAGA)) {
+    assert.ok(izreki.length, pot);
+    for (const i of izreki) assert.match(lean, new RegExp(`^theorem ${i}\\b`, "m"), `${pot}: ${i}`);
+  }
+});
+
+test("SymPy zapisa ne razčleni: jedro ne odloči samo", async () => {
+  const r = await zJedrom(worker({ ok: null, why: "SyntaxError: invalid syntax (<string>, line 1)" }), "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+  assert.equal(r.ok, null);
+  assert.equal(r.jedro, undefined);
+});
