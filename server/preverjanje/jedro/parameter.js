@@ -4,7 +4,7 @@
 // (B ≠ 0) ali »vsak x« (B = 0). Odgovor: deli, ločeni s podpičjem, npr.
 //   »za a ≠ 2: x = 3/(a - 2); za a = 2 ni rešitve«   ali   »x = 3/(a - 2), za a = 2 ni rešitve«.
 // Zunaj te oblike (nelinearno v x, izjeme pri neracionalnih a, nejasen odgovor): napaka (brez sodbe).
-import { NIC, ENA, qzero, qeq, qstr, R, ssign, sjeEnak } from "./stevila.js";
+import { Q, NIC, ENA, qzero, qeq, qstr, R, ssign, sjeEnak } from "./stevila.js";
 import { X, konst, rf, rfadd, rfsub, rfmul, rfdiv, rfneg, rfpow, rfvred, nicle, stopnja, pmul, psub } from "./polinomi.js";
 import { zetoni, razcleni } from "./zapis.js";
 
@@ -100,6 +100,7 @@ function odgovor(claim, x, p) {
   const deli = razmakni(claim, x, p).trim().replace(/[.!]+$/, "").split(/\s*;\s*|\s*,\s*(?=za\b|če\b)/);
   let splosna = null;
   const primeri = new Map();
+  const razen = [];
   const vrednostA = (s) => {
     const l = lin(razcleni(zetoni(s), [x, p]), x, p);
     if (l.k.n.length || l.c.n.length > 1 || stopnja(l.c.n) > 0 || stopnja(l.c.d) > 0) throw Error("vrednost");
@@ -139,9 +140,10 @@ function odgovor(claim, x, p) {
       const e = izrazX(ostalo);
       if (!e || splosna) throw Error("odgovor");
       splosna = e;
+      razen.push(v);
     }
   }
-  return { splosna, primeri };
+  return { splosna, primeri, razen };
 }
 
 // { izid: enako | manjka | oboje, razlog, lean }
@@ -156,8 +158,17 @@ export function primerjajParameter(naloga, claim, x = "x", p = "a") {
   const izven = luknje.filter((v) => !r.primeri.some((q) => qzero(v.q) && qeq(q.a, v.p)));
   if (izven.length && !o.primeri.size) return { izid: "manjka", razlog: "splošna rešitev ni definirana za vse vrednosti parametra", lean };
   if (izven.length) return { izid: "oboje", razlog: "splošna rešitev ni definirana za vse vrednosti parametra", lean };
-  // nepričakovan poseben primer v odgovoru, ki ni izjema
-  for (const [k] of o.primeri) if (!r.primeri.some((q) => qstr(q.a) === k)) return { izid: "oboje", razlog: `${p} = ${k} ni posebna vrednost`, lean };
+  // »za a ≠ v«: v mora biti prava izjema, sicer brez sodbe (zapis pogoja ne znamo zanesljivo oceniti)
+  if (o.razen.some((v) => !r.primeri.some((q) => qeq(q.a, v)))) throw Error("pogoj ≠ ni izjema");
+  // poseben primer v odgovoru, ki ni izjema: če je vrednost prava (enaka splošni rešitvi), je odveč, a pravilen
+  for (const [k, v] of o.primeri) {
+    if (r.primeri.some((q) => qstr(q.a) === k)) continue;
+    if (typeof v !== "object") return { izid: "oboje", razlog: `${p} = ${k} ni posebna vrednost`, lean };
+    const [st, im = "1"] = k.split("/");
+    const a0 = Q(BigInt(st), BigInt(im));
+    const prava = rfvred(r.splosna, R(a0));
+    if (!prava || !sjeEnak(rfvred(v, R(a0)), prava)) return { izid: "oboje", razlog: `primer ${p} = ${k} ne drži`, lean };
+  }
   const manjkajo = [];
   for (const q of r.primeri) {
     const v = o.primeri.get(qstr(q.a));
@@ -165,6 +176,8 @@ export function primerjajParameter(naloga, claim, x = "x", p = "a") {
       manjkajo.push(`${p} = ${qstr(q.a)}`);
       continue;
     }
+    // »ni rešitve« namesto »enačba ni definirana« (in obratno) je stvar dogovora: brez sodbe
+    if ([v, q.vrsta].includes("nedefinirano") && [v, q.vrsta].includes("nobena") && v !== q.vrsta) throw Error("ni definirana / ni rešitve");
     const prav = q.vrsta === "ena" ? typeof v === "object" && sjeEnak(rfvred(v, R(q.a)), q.x) : v === q.vrsta;
     if (!prav) return { izid: "oboje", razlog: `primer ${p} = ${qstr(q.a)} ne drži`, lean };
   }

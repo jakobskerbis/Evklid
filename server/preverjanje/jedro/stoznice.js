@@ -110,7 +110,19 @@ export function primerjajStoznico(naloga, odgovor) {
     const p = qdiv(qneg(E.get("1,0") || NIC), qmul(Q(2n), a));
     const q = qdiv(qneg(E.get("0,1") || NIC), qmul(Q(2n), a));
     const r2 = qsub(qadd(kvadrat(p), kvadrat(q)), qdiv(E.get("0,0") || NIC, a));
-    if (qsign(r2) <= 0) return { izid: /ni krožnic|ne obstaja|prazn/i.test(o) ? "enako" : "napaka", lean: LEAN_STOZNICE.kroznica };
+    const imaS = (o.match(/\bS\s*\(/g) || []).length;
+    const imaR = (o.match(/\br\s*=/g) || []).length;
+    const zanika = /\b(?:ni|ne|nima|ampak|vendar|ali)\b|prazn/i.test(o);
+    // r² = 0 je točka: o zapisu (»r = 0« ali »ni krožnica«) se knjige ne ujemajo, zato brez sodbe
+    if (qzero(r2)) throw Error("izrojena krožnica");
+    if (qsign(r2) < 0) {
+      if (!imaS && !imaR && /^(?:to |enačba )?(?:ni (?:enačba )?krožnic[ae]|ne (?:predstavlja|opisuje) krožnice|krožnica ne obstaja|ne obstaja|prazna množica|∅)\.?$/i.test(o.trim()))
+        return { izid: "enako", lean: LEAN_STOZNICE.kroznica };
+      if (!zanika && imaS === 1 && imaR === 1) return { izid: "napaka", lean: LEAN_STOZNICE.kroznica };
+      throw Error("odgovor o prazni krožnici");
+    }
+    // natanko eno središče in en polmer, brez zanikanja ali omahovanja
+    if (zanika || imaS !== 1 || imaR !== 1) throw Error("odgovor");
     const S = tocka(o, "S");
     const mr = /\br\s*=\s*([^,;]+)/.exec(o);
     if (!S || !mr) throw Error("odgovor");

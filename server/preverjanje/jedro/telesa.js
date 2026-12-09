@@ -74,8 +74,11 @@ export function primerjajTelo(naloga, odgovor) {
   const izraz = f.replace(/\b([rvabc])\b/g, (k) => `(${p[k]})`);
   const prava = vrednost(izraz);
   // enota na koncu odgovora (cm², m³, dm …) in »V = «
-  const eo = /(mm|cm|dm|km|m)(?:\^?[23]|²|³)?\s*$/i.exec(String(odgovor).trim());
+  const eo = /(mm|cm|dm|km|m)(\^?[23]|²|³)?\s*$/i.exec(String(odgovor).trim());
   if (eo && enote.size === 1 && !enote.has(eo[1].toLowerCase())) throw Error("druga enota v odgovoru");
+  // potenca enote mora ustrezati količini (cm³ za prostornino, cm² za ploščino, cm za obseg)
+  const potenca = eo ? (eo[2] ? (/[3³]/.test(eo[2]) ? 3 : 2) : 1) : null;
+  if (potenca && potenca !== { prostornina: 3, povrsina: 2, plasc: 2, ploscina: 2, obseg: 1 }[kol[0]]) throw Error("enota ne ustreza količini");
   const o = String(odgovor)
     .trim()
     .replace(/[.!]+$/, "")

@@ -11,6 +11,7 @@ import { primerjajSistem } from "./sistemi.js";
 import { primerjajParameter } from "./parameter.js";
 import { primerjajKompleksno } from "./kompleksne.js";
 import { primerjajVrednost } from "./vrednosti.js";
+import { razumeNalogo } from "./zaprto.js";
 
 export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO === "1";
 export const stevecBesedila = { klicev: 0, odloceno: 0, brezSodbe: 0, nepricakovanih: 0 };
@@ -61,6 +62,11 @@ export function sodbaBesedila(naloga, odgovor) {
     return null;
   }
   const [[del, sklop, , primerjaj]] = kandidati;
+  // zaprti svet: del mora razumeti vsako besedo in vsak podatek naloge
+  if (!razumeNalogo(del, n)) {
+    stevecBesedila.brezSodbe++;
+    return null;
+  }
   try {
     const r = primerjaj(n, o);
     stevecBesedila.odloceno++;

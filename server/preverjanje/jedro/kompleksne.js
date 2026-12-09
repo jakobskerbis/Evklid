@@ -130,7 +130,8 @@ export function odgovorKompleksno(claim, x = "x") {
     const t = d.replace(glava, "");
     const pm = t.split("±");
     if (pm.length > 2) throw Error("±");
-    const izrazi = pm.length === 2 ? [`${pm[0]}+${pm[1]}`, `${pm[0]}-(${pm[1]})`] : [t];
+    // ± velja za člen tik za njim: »(-1 ± i√3)/2« je (-1 + i√3)/2 in (-1 - i√3)/2, »±2i - 1« je 2i - 1 in -2i - 1
+    const izrazi = pm.length === 2 ? [`${pm[0]}+${pm[1]}`, `${pm[0]}-${pm[1]}`] : [t];
     for (const s of izrazi) vrednosti.push(vrednost(razcleni(zetoni(s), ["i"])));
   }
   if (!vrednosti.length || vrednosti.length > 12) throw Error("odgovor");

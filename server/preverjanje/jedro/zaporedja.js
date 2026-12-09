@@ -148,7 +148,10 @@ export function primerjajZaporedje(naloga, odgovor) {
       if (z.vrsta !== "geometrijsko") throw Error("vprašanje");
       const absq = qsign(z.q) < 0 ? [-z.q[0], z.q[1]] : z.q;
       if (qsign(qsub(absq, ENA)) >= 0) {
-        return /ne obstaja|divergira|ni končn/i.test(o) ? { izid: "enako", lean } : { izid: "napaka", lean };
+        // samo jasen odgovor brez števil šteje; številka je napaka; vse drugo (»vrsta ne konvergira«, »∞«, »… ali 8«) brez sodbe
+        if (/^(?:vsota |vrsta )?(?:ne obstaja|divergira|ni končna)\.?$/i.test(o.trim())) return { izid: "enako", lean };
+        if (/^[-+\d\s.,/]+$/.test(o.trim())) return { izid: "napaka", lean };
+        throw Error("odgovor o divergenci");
       }
       return sodba(qdiv(z.a1, qsub(ENA, z.q)));
     }

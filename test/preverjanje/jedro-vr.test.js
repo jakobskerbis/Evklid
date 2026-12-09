@@ -567,3 +567,43 @@ test("razvrsti: naloga gre k enemu delu jedra, dvoumne in posebne naloge ostanej
   assert.equal(vecVprasanj("Določi središče in polmer krožnice x^2 + y^2 = 4."), false);
   assert.equal(vecVprasanj("V geometrijskem zaporedju je a2 = 6 in a5 = 48. Določi kvocient."), false);
 });
+
+test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostane brez sodbe", async () => {
+  const { sodbaBesedila } = await import("../../server/preverjanje/jedro/razvrsti.js");
+  const { razumeNalogo } = await import("../../server/preverjanje/jedro/zaprto.js");
+  // vsaka od teh je pred popravkom dobila napačno sodbo (večinoma lažno potrditev)
+  const BREZ = [
+    ["Izračunaj ploščino kvadrata s stranico a = 3√2 cm.", "9 cm²"],
+    ["Izračunaj prostornino valja s polmerom r = 2 cm in višino v = 2r.", "8π cm³"],
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 2√2.", "(x-1)^2+(y+2)^2=4"],
+    ["Geometrijsko zaporedje: a1 = 3, q = 2√2. Izračunaj a3.", "12"],
+    ["V aritmetičnem zaporedju je a1 + a5 = 20 in d = 3. Izračunaj a10.", "35"],
+    ["Izračunaj dolžino vektorja a + b, če je a = (1, 2) in b = (3, -2).", "√5"],
+    ["Izračunaj naklonski kot premice skozi točki A(0, 0) in B(1, 1).", "1"],
+    ["Izračunaj drugi odvod funkcije f(x) = x^3 - 2x.", "3x^2 - 2"],
+    ["Določi stacionarne točke funkcije f(x) = x^3 - 3x, ki ležijo na intervalu (0, 2).", "x = 1 ali x = -1"],
+    ["Izračunaj ∫ 2x dx, če je F(1) = 3.", "x^2 + 5"],
+    ["Izračunaj površino odprtega valja (brez pokrova) z r = 2 cm in v = 5 cm.", "28π cm²"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm. Kolikšna je masa, če je gostota 2 g/cm³?", "36π cm³"],
+    ["Krožnica ima središče S(1, -2) in polmer r = 3. Zapiši enačbo premice skozi središče in izhodišče.", "(x-1)^2+(y+2)^2=9"],
+    ["Izračunaj dolžino vektorja a = (3, 4) in vektorja b = (1, 0).", "5"],
+    ["Zapiši enačbo tangente na krožnico s središčem S(0, 0) skozi točko T(5, 5).", "x + y = 10"],
+    ["P(5,2)", "10"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
+  ];
+  for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
+  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), true);
+  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke brez pokrova z robom a = 2."), false);
+  // pravilni zapisi, ki so bili prej zavrnjeni
+  const { primerjajKompleksno } = await import("../../server/preverjanje/jedro/kompleksne.js");
+  assert.equal(primerjajKompleksno("x^2 + x + 1 = 0", "x = (-1 ± i√3)/2").izid, "enako");
+  assert.equal(primerjajKompleksno("x^2 + 2x + 5 = 0", "x = ±2i - 1").izid, "enako");
+  const { primerjajParameter } = await import("../../server/preverjanje/jedro/parameter.js");
+  assert.equal(primerjajParameter("ax = 3 + 2x", "za a ≠ 2: x = 3/(a - 2); za a = 2 ni rešitve; za a = 0 x = -3/2").izid, "enako");
+  assert.throws(() => primerjajParameter("ax = 3 + 2x", "za a ≠ 5: x = 3/(a - 2); za a = 2 ni rešitve"));
+  const { primerjajStoznico } = await import("../../server/preverjanje/jedro/stoznice.js");
+  const prazna = "Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y + 20 = 0.";
+  assert.equal(primerjajStoznico(prazna, "Enačba ne predstavlja krožnice.").izid, "enako");
+  assert.throws(() => primerjajStoznico(prazna, "To ni krožnica, ampak S(2, -3), r = 4"));
+  assert.throws(() => primerjajStoznico("Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y - 3 = 0.", "S(2, -3), S(2, 3), r = 4"));
+});

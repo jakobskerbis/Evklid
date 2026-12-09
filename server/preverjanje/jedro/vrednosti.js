@@ -30,8 +30,17 @@ function sestej(a, b, f = (q) => q) {
   if (r.size > MAX_CLENOV) throw Error("preveč členov");
   return r;
 }
+const kvPomnilnik = new Map();
 function kvProsto(n) {
-  if (n > 10n ** 10n) throw Error("prevelik koren");
+  // do 10^8: poskusno deljenje do 10^4, tudi ob mnogo korenih v odgovoru hitro
+  if (n > 10n ** 8n) throw Error("prevelik koren");
+  if (kvPomnilnik.has(n)) return kvPomnilnik.get(n);
+  if (kvPomnilnik.size > 5000) kvPomnilnik.clear();
+  const r = kvProstoRacunaj(n);
+  kvPomnilnik.set(n, r);
+  return r;
+}
+function kvProstoRacunaj(n) {
   let s = 1n;
   let m = n;
   for (let f = 2n; f * f <= m; f++)
@@ -166,6 +175,7 @@ export function vrednost(izraz) {
       const neg = je("-") ? (i++, true) : false;
       const e = celo(fak(), "eksponent");
       if (e > 64n) throw Error("eksponent");
+      if (e === 0n && !a.size) throw Error("0^0");
       if (jeRacionalno(a)) {
         const q = qpowInt(racionalno(a), neg ? -e : e);
         return iz(q);
@@ -180,6 +190,8 @@ export function vrednost(izraz) {
     let a = prim();
     while (je("!")) {
       i++;
+      // »n!!« je dvojna fakulteta, ne (n!)!
+      if (je("!")) throw Error("dvojna fakulteta");
       a = iz(Q(fakulteta(celo(a, "fakulteta"))));
     }
     return a;
@@ -213,7 +225,11 @@ export function vrednost(izraz) {
       return koren(args[0]);
     }
     const c = args.map((a) => celo(a, z.v));
-    if (z.v === "P" && c.length === 1) return iz(Q(fakulteta(c[0])));
+    if (z.v === "P") {
+      // P(n) so permutacije; P(n, k) pomeni v različnih knjigah variacije ali kaj drugega: brez sodbe
+      if (c.length !== 1) throw Error("P z dvema argumentoma");
+      return iz(Q(fakulteta(c[0])));
+    }
     if (c.length !== 2) throw Error(z.v);
     return iz(Q(z.v === "V" ? variacije(c[0], c[1]) : kombinacije(c[0], c[1])));
   }
