@@ -1,7 +1,7 @@
 // P1-6: strežnik šteje zatike pri trenutni nalogi (server/stopnja-namiga.js) in pove stopničko lestvice pomoči.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { stopnjaNamiga, prosiZaPomoc, STOPNICKE, neRazume, nerazumevanjeOpomba, opombaPomoci, opombePomociOn, POMOC_TAG } from "../server/stopnja-namiga.js";
+import { stopnjaNamiga, prosiZaPomoc, STOPNICKE, neRazume, nerazumevanjeOpomba, opombaPomoci, opombePomociOn, POMOC_TAG, prosiZaPomocV2, delaSam, namigiV2On } from "../server/stopnja-namiga.js";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { isHiddenNote } from "../server/skrite-opombe.js";
@@ -175,4 +175,36 @@ test("klepet: opomba pomoči gre modelu le z vklopom, učenec je ne vidi", async
     }
     server.close();
   }
+});
+
+test("namigi v2 (izklopljeno brez stikala): »ne vem kje …« je prošnja, prejšnji namig se ne ponovi, »bom sam« utiša lestvico", () => {
+  const on = { EVKLID_NAMIGI_V2: "1" };
+  const A = (e) => ({ role: "assistant", content: `x\n<<META subject=MAT topic="enačbe" error=${e} mode=A flag=none>>` });
+  const conv = [{ role: "user", content: "Oče je 3-krat starejši od sina." }, A(0), { role: "user", content: "a je sin x?" }, A(0), { role: "user", content: "3x + 12 = 2x?" }, A(1)];
+  for (const t of ["ne vem kje je napaka", "ne vem kako se dela z vsaj", "aha ne vem kaj naj"]) assert.ok(prosiZaPomocV2(t), t);
+  for (const t of ["ne vem, če je prav", "ne vem ali je x prav", "ne vem še", "ne vem kaj naj s 3^(x+1)", "hvala, ne vem več"]) assert.ok(!prosiZaPomocV2(t), t);
+  const v2 = opombaPomoci(conv, { besedilo: "ne vem kje je napaka", env: on });
+  assert.match(v2, /Učenec zdaj prosi za pomoč/);
+  assert.match(v2, /ne ponovi istega vprašanja/);
+  // Brez stikala ostane kot doslej (živo besedilo se ne spremeni brez j-jeve kartice).
+  const prej = opombaPomoci(conv, { besedilo: "ne vem kje je napaka", env: {} });
+  assert.match(prej, /Če se zatakne tudi zdaj/);
+  assert.doesNotMatch(prej, /ne ponovi istega|dela sam/);
+  assert.equal(namigiV2On({}), false);
+  assert.equal(namigiV2On({ EVKLID_KANDIDAT_KODA: "1" }), true);
+  // Brez zatika: brez dodatka o prejšnjem namigu.
+  assert.doesNotMatch(opombaPomoci([{ role: "user", content: "x" }, A(0)], { besedilo: "ne vem", env: on }), /Prejšnji namig/);
+  // 4. stopnička (korak skupaj z njim): brez prepovedi zapisa koraka.
+  const stiri = [...conv, { role: "user", content: "ne vem" }, A(1), { role: "user", content: "ne vem" }, A(1)];
+  assert.doesNotMatch(opombaPomoci(stiri, { besedilo: "ne vem", env: on }), /Prejšnji namig/);
+  // Učenec dela sam: kratka potrditev namesto lestvice; prošnja za pomoč ali nova naloga to prekliče.
+  const sam = [{ role: "user", content: "Ploščina med y = x^2 - 2x in y = x. Rezultat bom izračunal sam, samo povej, če je pristop ok." }, A(0)];
+  assert.ok(delaSam(sam, { besedilo: "Na [0, 3] je premica zgoraj." }));
+  assert.match(opombaPomoci(sam, { besedilo: "ne rabim namiga, bom sam. ok?", env: on }), /povedal, da dela sam/);
+  assert.equal(opombaPomoci(sam, { besedilo: "ne rabim namiga, bom sam. ok?", env: {} }), "");
+  assert.ok(!delaSam(sam, { besedilo: "ne vem kako naprej" }));
+  assert.ok(!delaSam([...sam, { role: "user", content: "Nova naloga: reši 2x = 4." }, A(0)], { besedilo: "a je x = 2?" }));
+  assert.ok(!delaSam([], { besedilo: "to je samo primer" }));
+  // Način B ali »Reši«: brez opombe o samostojnem delu.
+  assert.equal(opombaPomoci(sam, { besedilo: "bom sam", nacin: "B", env: on }), "");
 });
