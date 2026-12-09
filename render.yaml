@@ -68,6 +68,10 @@ services:
       # ter zadnji dan; od 14 dni prej je samo vrstica v dnevniku zagona (docs/spremljanje.md → Konec pilota).
       - key: EVKLID_PILOT_DO
         value: "2027-01-31"
+      # Zvezek vsem računom s potrjenim e-naslovom (j 9. 12. 2026; server/zvezek.js zvezekOdprt). Vrnitev: "0" v Renderju,
+      # potem velja samo seznam EVKLID_ZVEZEK_EMAILS.
+      - key: EVKLID_ZVEZEK_VSEM
+        value: "1"
       # Ključ za tedenski izvoz kozmetike (GET /api/kozmetika/export, docs/kozmetika-posodobitve.md).
       - key: EVKLID_EXPORT_TOKEN
         generateValue: true

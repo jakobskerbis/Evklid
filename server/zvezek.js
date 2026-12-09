@@ -100,9 +100,11 @@ export const meje = () => ({
   skupajB: env("EVKLID_ZVEZEK_SKUPAJ_B", 15_000_000),
 });
 
-// Zvezek je odprt računu s potrjenim e-naslovom na seznamu EVKLID_ZVEZEK_EMAILS (seznam se prebere ob vsakem klicu).
+// Zvezek je odprt računu s potrjenim e-naslovom: vsem, ko je EVKLID_ZVEZEK_VSEM=1 (j 9. 12. 2026, render.yaml),
+// sicer samo naslovom na seznamu EVKLID_ZVEZEK_EMAILS. Oboje se prebere ob vsakem klicu: vrnitev je EVKLID_ZVEZEK_VSEM=0.
 export function zvezekOdprt(parent, okolje = process.env) {
   if (!parent || parent.is_guest || !parent.email_verified_at) return false;
+  if (String(okolje.EVKLID_ZVEZEK_VSEM || "").trim() === "1") return true;
   const seznam = emailList(okolje.EVKLID_ZVEZEK_EMAILS);
   return seznam.length > 0 && seznam.includes(String(parent.email || "").trim().toLowerCase());
 }

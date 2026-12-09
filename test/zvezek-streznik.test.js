@@ -69,6 +69,16 @@ test("zvezekOdprt: samo potrjen e-naslov s seznama; prazen seznam = izklopljeno 
   assert.equal(zvezekOdprt(null, { EVKLID_ZVEZEK_EMAILS: A }), false);
 });
 
+test("zvezekOdprt: EVKLID_ZVEZEK_VSEM=1 odpre vsem potrjenim računom, gostu in nepotrjenemu ne", () => {
+  const p = { email: "kdorkoli@primer.si", email_verified_at: "2026-12-09" };
+  assert.equal(zvezekOdprt(p, { EVKLID_ZVEZEK_VSEM: "1" }), true);
+  assert.equal(zvezekOdprt(p, { EVKLID_ZVEZEK_VSEM: "1", EVKLID_ZVEZEK_EMAILS: "drugi@primer.si" }), true);
+  assert.equal(zvezekOdprt({ ...p, email_verified_at: null }, { EVKLID_ZVEZEK_VSEM: "1" }), false, "nepotrjen");
+  assert.equal(zvezekOdprt({ ...p, is_guest: 1 }, { EVKLID_ZVEZEK_VSEM: "1" }), false, "gost");
+  assert.equal(zvezekOdprt(null, { EVKLID_ZVEZEK_VSEM: "1" }), false);
+  for (const v of ["0", "", "true", "da"]) assert.equal(zvezekOdprt(p, { EVKLID_ZVEZEK_VSEM: v }), false, `»${v}« ni vklop`);
+});
+
 test("cistaVsebina: oblika potez, barve, prazni predmeti, meja velikosti", () => {
   assert.ok(cistaVsebina(stran([poteza()])).json);
   assert.ok(cistaVsebina(stran([{ ...poteza(), o: "oznacevalec", b: "rumena", d: 1 }])).json);
