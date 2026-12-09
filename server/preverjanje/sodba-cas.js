@@ -100,13 +100,13 @@ function vprasanZapis(prevTutor, stopinje, vars) {
 // odvod kvocienta.«, »Izračunaj še $y$.«), »del« (zapis, ki je del naloge: »Prenesi $-7$ na desno.«, »Razširi
 // $(x+1)^2$.«: učenčev izraz je morda le ta del) ali »drugo« (druga količina ali nov račun: »Kolikšna je vsota
 // rešitev?«, »Integriraj še $2x + 1$.«, »Kje so ničle?«, »Kaj dobiš pri x = 3?«): pri »drugo« ne sodimo (šesti pregled).
-const DRUGA_KOLICINA = /(?<!\p{L})(?:interval\p{L}*|zaokro\p{L}*|točk\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)|(?:z|kot|v obliki|v)\s+(?:ulomk\p{L}*|potenc\p{L}*|stopinj\p{L}*|radian\p{L}*)(?!\p{L})/iu;
+const DRUGA_KOLICINA = /(?<!\p{L})(?:obrn\p{L}*|zamenja\p{L}*|spremeni\p{L}*|namesto|interval\p{L}*|zaokro\p{L}*|točk\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)|(?:z|kot|v obliki|v)\s+(?:ulomk\p{L}*|potenc\p{L}*|stopinj\p{L}*|radian\p{L}*)(?!\p{L})/iu;
 const PODROCNE = { pretvori: /(?<!\p{L})(?:stopinj\p{L}*|radian\p{L}*)(?!\p{L})/giu, teme: /(?<!\p{L})(?:tem\p{L}*|koordinat\p{L}*)(?!\p{L})/giu, odvod: /(?<!\p{L})(?:odvod\p{L}*|odvaja\p{L}*)(?!\p{L})/giu, integral: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*)(?!\p{L})/giu, dolocen: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*|določen\p{L}*)(?!\p{L})/giu };
 const plosko = (x) => izTeX(String(x)).replace(/[\s(){}*·]/g, "").replace(/\^/g, "").replace(/[−–—]/g, "-");
 function vprasanjeInstruktorja(prevTutor, n) {
   const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
   if (!t) return "splosno";
-  const stavki = t.split(/(?<=[.!?])\s+/).filter(Boolean).slice(-2).join(" ");
+  const stavki = t.split(/(?<=[.!?])\s+/).filter(Boolean).slice(-3).join(" ");
   const dovoljene = new Set([...nalogaVars(n), ...(n.vars || []), ...(n.vrsta === "teme" ? ["p", "q"] : [])]);
   const naloga = plosko(n.besedilo || "");
   let izid = "splosno";
@@ -150,7 +150,8 @@ const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva k
   "nadaljujva začel začela začneš začni pokaži pokažeš odlično dobro super lepo prav tako točno je to kar izračunaj izračunaš " +
   "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši a ali si da " +
   "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
-  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so").split(/\s+/));
+  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so razstavi razstaviti razstaviš izračunati rešiti " +
+  "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
 const METODA = /^(?:\p{L}+[.!,]\s+){0,2}(?:kako\s+(?:bi\s+)?(?:zdaj\s+)?(?:izračunaš|pretvoriš|rešiš|odvajaš|integriraš|poenostaviš|razstaviš|nadaljuješ|začneš)|uporabi\s|katero pravilo|kateri obrazec|razširi ulomek)/iu;
 function splosnoVprasanje(prevTutor, n) {
   const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
@@ -160,6 +161,11 @@ function splosnoVprasanje(prevTutor, n) {
   const brezVar = (x) => x.replace(/\$([^$]{1,6})\$/g, (m, v) => (dovoljene.has(v.trim()) ? " VAR " : m));
   // stavek pred vprašanjem z zapisom (»Razširi $(x+1)^2$. Kaj dobiš?«): vprašanje velja za tisti zapis
   if (stavki.length > 1 && /\$/.test(brezVar(stavki.at(-2)))) return false;
+  // tudi stavek pred vprašanjem iz zaprtega seznama ali namig o metodi (»Obrni predznak pri 6. Kaj dobiš?«; deseti pregled)
+  if (stavki.length > 1) {
+    const prej = brezVar(stavki.at(-2));
+    if (!METODA.test(prej) && ((/[\d=<>+*/^√∫]/.test(prej)) || !(prej.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase())))) return false;
+  }
   const z = brezVar(stavki.at(-1) || "");
   if (/[$\d=<>+*/^√∫]/.test(z)) return false;
   return (z.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase()));
@@ -377,6 +383,8 @@ export async function sodbaCas(text, opts = {}) {
   // naloga z dodatnim pogojem ali delom (»kjer je x pozitiven«, »v točki x = 3«, »in zapiši vsoto«, »nato še«) in odgovor
   // z zapisom druge osebe (»sošolec je dobil …«): ne sodimo (peti pregled)
   if (DODATNO.test(n.besedilo || "") || DRUGA_OSEBA.test(besedilo)) return null;
+  // neprebran ukaz TeX (⍰ iz izTeX: »\\binom«, »\\overline«, »\\sqrt[3]«) v nalogi ali odgovoru: ne sodimo (deseti pregled)
+  if (/⍰/.test(n.besedilo || "") || /⍰/.test(izTeX(besedilo)) || /⍰/.test(izTeX(prevTutor))) return null;
   if (!nalogaZaprta(n)) {
     if (process.env.EVKLID_SODBA_DEBUG) console.error("NZ", JSON.stringify(n.besedilo));
     return null;
@@ -606,7 +614,8 @@ async function odvod({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, p
       if (/^\(.*\)'$/.test(r.deli[0].replace(/\s+/g, ""))) continue;
       // oznaka druge funkcije (»g'(x)« pri nalogi s f): ni odvod naloge
       const crka = /^([a-z])\s*'/.exec(r.deli[0].trim())?.[1];
-      if (crka && crka !== "y" && Object.keys(n.def || {}).length && !(crka in n.def)) continue;
+      // brez imenovane funkcije v nalogi štejeta le f' in y'; u', v', g' so pomožni odvodi (deseti pregled)
+      if (crka && crka !== "y" && (Object.keys(n.def || {}).length ? !(crka in n.def) : crka !== "f")) continue;
       parts = r.deli.slice(1);
     } else if (!r.rels.length && enIzraz && zaCelo({ prvo, delNaloge, drugaNaloga, prevTutor }) && (prvo || /odvod|odvaj/iu.test(prevTutor))) parts = [d.zapis];
     else continue;
@@ -651,6 +660,8 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, beri }) {
     if (d.zavrnjen || /\bd[a-z]\b/.test(d.zapis.replace(/∫.*?d[a-z]\b/, ""))) continue;
     const r = relacija(d.zapis);
     if (!r || r.rels.some((x) => x !== "=")) continue;
+    // oznaka substitucije ali per partes (»u = x«, »t = x^2 + 1«, »dv = e^x dx«): ni nedoločeni integral (deseti pregled)
+    if (r.rels.length && /^d?[a-z]$/.test(r.deli[0].trim()) && r.deli[0].trim() !== n.x) continue;
     const parts = (r.rels.length ? r.deli : [d.zapis]).filter((p) => !INT_OZNAKA.test(p) && !/^[A-Z]\s*\(/.test(p.trim()));
     let vsi = true;
     // zaporedna dela verige morata biti enaka (»2·x^2/2 + C = x^2 + 2 + C« sta oba nedoločena integrala, a nista enaka)
@@ -996,7 +1007,7 @@ function neizracunano(p) {
   for (let i = 0; i < 3; i++) s = s.replace(/\(([-+]?\d+(?:[.,]\d+)?|[a-zA-Z](?:\^\d+)?)\)/g, "$1");
   // produkt s številom v oklepaju ali dvema številskima faktorjema (»3(2x)«, »2(2x+1)·2«; deveti pregled)
   if (/\d\*\(\d+\*?[a-zA-Z][^()+\-]*\)|\d\*\([^()]*\)\*\d/.test(s)) return true;
-  if (/\^[01](?![\d.,])|\/\([^()]*\d[-+*/]\d[^()]*\)|\/\(\d+[-+*/]\d+\)/.test(s)) return true;
+  if (/\^[01](?![\d.,])|\/\([^()]*(?<![\^\d.,])\d+(?:[.,]\d+)?[-+*/]\d[^()]*\)|\/\(\d+[-+*/]\d+\)/.test(s)) return true;
   // koeficient pred oklepajem z ulomkom, ki se okrajša (»6·(x^2/2)«)
   for (const m of s.matchAll(/(?<![\d.,^])(\d+)\*\([^()]*\/(\d+)\)/g)) if (gcd(+m[1], +m[2]) !== 1) return true;
   if (/\^\([-+]?\d+(?:[.,]\d+)?[-+*/]\d|\^1(?![\d.,])|(?<![\d.,])1\*|\*1(?![\d.,])|[-+]0(?![\d.,*/^])|(?<![\d.,])0\*|\d\*\d|\/1(?![\d.,])/.test(s)) return true;
@@ -1011,7 +1022,36 @@ function oblikaIzraza(p) {
   const sym = vSympy(p);
   if (!sym || neizracunano(p)) return false;
   if (!/[()]|[a-zA-Z]{2}/.test(sym)) return poenostavljeno(sym);
-  return true;
+  return skupineKoncne(sym);
+}
+// Oklepaji v končnem zapisu (deseti pregled): vsota v najglobljem oklepaju mora biti poenostavljena (»(x + 1 - x)«),
+// oklepaj z notranjim oklepajem in vsoto na svoji ravni ni končen (»((x + 1) - x)«, »(2x·x - (x^2 + 1))«).
+function skupineKoncne(sym) {
+  const s = String(sym).replace(/\s+/g, "").replace(/\^/g, "**");
+  const sklad = [];
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "(") sklad.push({ od: i, notranji: false, funkcija: /[a-zA-Z]{2}$/.test(s.slice(0, i)) });
+    else if (s[i] === ")") {
+      const g = sklad.pop();
+      if (!g) return false;
+      // argument funkcije (»sin(x)«) ni notranji oklepaj vsote
+      if (sklad.length && !g.funkcija) sklad.at(-1).notranji = true;
+      const vsebina = s.slice(g.od + 1, i);
+      // vsota na ravni tega oklepaja (ne v notranjih oklepajih, ne predznak na začetku ali za *, /, **)
+      let globina = 0;
+      let vsota = false;
+      for (let j = 0; j < vsebina.length; j++) {
+        const c = vsebina[j];
+        if (c === "(") globina++;
+        else if (c === ")") globina--;
+        else if (!globina && (c === "+" || c === "-") && j > 0 && !/[*/(eE]/.test(vsebina[j - 1])) vsota = true;
+      }
+      if (!vsota) continue;
+      if (g.notranji) return false;
+      if (/[a-zA-Z]/.test(vsebina) && !/[a-zA-Z]{2}/.test(vsebina) && !poenostavljeno(vsebina)) return false;
+    }
+  }
+  return !sklad.length;
 }
 // Končna številska vrednost (določen integral, teme): okrajšana oblika ali izraz brez očitnega ostanka (»e - 1«, »ln 2«).
 // Zapis le iz števil, korenov in operacij (»9 - 1«, »2√18«, »8/3 - 1/3«, »\frac{27}{3}«) mora biti okrajšano število; kotne
@@ -1099,6 +1139,8 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
       z = `${r.deli[1]} = ${r.deli[2]}`;
     } else if (r.deli.length > 2) continue;
     const v = resena(z, x);
+    // kompleksna vrednost (»x = 3i«) pri enačbi nad realnimi števili: worker jo izpusti, zato ne sodimo (deseti pregled)
+    if (v !== null && /(?<![a-zA-Z])[iI](?![a-zA-Z])/.test(v)) return false;
     if (v !== null) {
       if (!zavrnjeni.includes(v) && !koncne.includes(v)) koncne.push(v);
       const g = (poVrsticah[d.vr ?? 0] ||= []);
@@ -1261,6 +1303,7 @@ async function sistem({ n, deli, cas, dodaj, drugaNaloga, pre, beri }) {
     for (const v of n.vars) {
       const r = resena(d.zapis, v);
       if (r === null) continue;
+      if (/(?<![a-zA-Z])[iI](?![a-zA-Z])/.test(r)) return false;
       resen = true;
       if (!(v in vals)) vals[v] = r;
       else if (vals[v] !== r) nepreverjeno = vecVrednosti = true;
@@ -1501,7 +1544,7 @@ const fmt = (v) => String(Number(Number(v).toPrecision(8))).replace(".", ",");
  */
 export { razdeliSporocilo, prepoznajNalogo };
 // za teste oblike končnega odgovora
-export const _oblika = { polnoRazstavljeno, poenostavljeno, steviloKoncno, polinom, dovoliZaokrozitev };
+export const _oblika = { polnoRazstavljeno, poenostavljeno, steviloKoncno, polinom, dovoliZaokrozitev, oblikaIzraza };
 
 // ---------------------------------------------------------------------------
 // Klepet (server/app.js): AUDIT-119 in sodba s SymPy, ko stepVerdict ne sodi.
@@ -1532,8 +1575,11 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
   if (isFirst) {
     const r = razdeliSporocilo(text);
     if (!r) return null;
+    if (/⍰/.test(izTeX(text))) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
-    const svRaw = stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
+    // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
+    const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);
+    const svRaw = texSamoTu ? null : stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
     const sv = svRaw && !HIPOTEZA.test(r.odgovor) ? svRaw : null;
     const izid = (verdict, meritev) => ({ verdict: oznaciVprasanje(verdict, text), meritev, prvo: true, taskMsg: r.naloga, pre });
     // zapis druge osebe (»sošolec pa x = 5«), »x1/x2 = 2/3«: na prvem sporočilu ne sodimo (peti pregled)

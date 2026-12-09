@@ -475,3 +475,38 @@ test("deveti pregled: nedokončana oblika, »Koliko je« z verigo, ponovljena vr
   assert.equal(vrsta(await prvo("Izračunaj ∫ od 0 do 2 x^2 dx. Dobil sem 8/3")), "pravilno");
   assert.equal(vrsta(await prvo("Odvajaj f(x) = x^3 - 2x. Dobil sem f'(x) = 3x^2 - 2")), "pravilno");
 });
+
+test("deseti pregled: neprebran TeX, kompleksne rešitve, spremenjena naloga, oblika odvoda, pomožne oznake", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj $\\sqrt{16}$. Dobil sem $\\pm 4$"), kasneje("Izračunaj √16.", "$\\pm 4$"),
+    prvo("Reši enačbo $\\lvert x - 3 \\rvert = 5$. Dobil sem x = 8"), prvo("Reši neenačbo $\\vert x \\vert < 3$. Dobil sem x < 3"),
+    prvo("Izračunaj $\\lvert -7 \\rvert + 2$. Dobil sem -5"), prvo("Izračunaj $\\arccos \\frac{1}{2}$. Dobil sem 1/2"),
+    prvo("Izračunaj $\\dfrac12 + \\dfrac14$. Dobil sem 26"), prvo("Izračunaj 1/10 + 2/10. Dobil sem $0,\\overline{3}$"),
+    prvo("Reši enačbo x^2 + 4 = 0. Dobil sem x = 2i"), kasneje("Reši enačbo x^2 + 9 = 0.", "x = 3i"),
+    prvo("Reši enačbo x^2 - 4 = 0. Dobil sem x = 2, x = -2, x = i"),
+    kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2 ali x = 3", "Obrni predznak pri 6. Kaj dobiš?"),
+    kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2 ali x = 3", "Zamenjaj predznak pri 5x. Kaj dobiš?"),
+    kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2 ali x = 3", "Pomnoži 5x z dva. Kaj dobiš?"),
+    kasneje("Reši neenačbo 2x - 4 > 0.", "x > 2", "Obrni neenakost. Kaj dobiš?"),
+    kasneje("Odvajaj f(x) = x^2·sin x.", "f'(x) = 2x sin x + x^2 cos x", "Zamenjaj sin x s cos x. Kaj dobiš?"),
+    prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = (x + 1 - x)/(x + 1)^2"),
+    prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = ((x + 1) - x)/(x + 1)^2"),
+    prvo("Odvajaj f(x) = (x^2 + 1)/x. Dobil sem f'(x) = (2x·x - (x^2 + 1))/x^2"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // pravilni zapisi brez lažne zavrnitve
+  const neNapacno = [
+    prvo("Odvajaj x^2·sin x.\nu = x^2, u' = 2x\nv = sin x, v' = cos x\nf'(x) = 2x sin x + x^2 cos x"),
+    prvo("Odvajaj sin(x^2).\nNotranja: g(x) = x^2, g'(x) = 2x\nf'(x) = 2x cos(x^2)"),
+    prvo("Izračunaj ∫ x·e^x dx.\nu = x, dv = e^x dx\ndu = dx, v = e^x\n∫ x e^x dx = x e^x - e^x + C"),
+    prvo("Izračunaj ∫ 2x(x^2 + 1)^3 dx.\nt = x^2 + 1, dt = 2x dx\n= (x^2 + 1)^4/4 + C"),
+    prvo("Izračunaj $\\arccos \\frac{1}{2}$. Dobil sem π/3"), prvo("Izračunaj $12 \\div 4 + 1$. Dobil sem 4"),
+    prvo("Izračunaj $\\frac12 + \\frac14$. Dobil sem $\\dfrac34$"), prvo("Izračunaj sin 30 + 1. Dobil sem 3/2"),
+    prvo("Poenostavi (x + 1)^2 - x^2. Dobil sem $x^2 + 2x + 1 - x^2 \\Rightarrow 2x + 1$"),
+    kasneje("Poenostavi (x + 1)^2 - x^2.", "x^2 + 2x + 1", "Razširi $(x+1)^2$ posebej. To naredi z obrazcem. Kaj dobiš?"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  // pravilno ostane pravilno
+  assert.equal(vrsta(await prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = 1/(x + 1)^2")), "pravilno");
+  assert.equal(vrsta(await kasneje("Razstavi 6x^2 + x - 2", "(2x - 1)(3x + 2)", "Poskusi razstaviti. Kaj dobiš?")), "pravilno");
+});

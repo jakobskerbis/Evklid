@@ -10,6 +10,15 @@ import { texToText, mesanaStevila } from "../../public/scan/solvecore.js";
 
 // Ukazi, ki jih texToText izgubi (»\sin 150^\circ« → »sin 150^«, »\int« izgine), prevedemo prej.
 const TEX_PRE = [
+  [/\\[dt]frac(?![a-zA-Z])/g, "\\frac"],
+  [/\\pm(?![a-zA-Z])/g, "±"],
+  [/\\mp(?![a-zA-Z])/g, "∓"],
+  [/\\(?:lvert|rvert|vert|mid)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/g, "|"],
+  [/\\(arcsin|arccos|arctan)(?![a-zA-Z])/g, "$1"],
+  [/\\div(?![a-zA-Z])/g, ":"],
+  [/\\approx(?![a-zA-Z])/g, "≈"],
+  [/\\not\s*=/g, "≠"],
+  [/\\(?:Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])/g, "⇒"],
   [/\^\s*\{?\s*\\circ\s*\}?|\\circ|\\degree/g, "°"],
   [/\\int(?:\\limits)?\s*_\s*\{([^{}]*)\}\s*\^\s*\{([^{}]*)\}/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?\s*_\s*([^\s{}^]+)\s*\^\s*([^\s{}]+)/g, " ∫ od $1 do $2 "],
@@ -31,6 +40,9 @@ const TEX_PRE = [
   [/\\(sin|cos|tan|cot|ln|log|lg|exp)(?![a-zA-Z])/g, "$1"],
 ];
 
+// Ukazi, ki jih po TEX_PRE pravilno prevede texToText; vsak drug ukaz je neprebran.
+const TEX_ZNANI = new Set(["left", "right", "big", "Big", "bigg", "Bigg", "cdot", "pi", "frac", "sqrt", "sin", "cos", "tan", "cot", "ln", "log", "exp", "quad", "qquad"]);
+
 /** Besedilo z $…$ in $$…$$ → navaden zapis (TeX segmenti prevedeni, ostalo besedilo ostane). */
 export function izTeX(text) {
   return String(text || "")
@@ -38,6 +50,9 @@ export function izTeX(text) {
     .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => {
       let s = a ?? b;
       for (const [re, to] of TEX_PRE) s = s.replace(re, to);
+      // ukaz, ki ga texToText ne pozna, bi izbrisal (»\\binom«, »\\overline«, »\\sqrt[3]«): oznaka ⍰ = neprebrano,
+      // sodba kode se nato odpove (deseti pregled)
+      s = s.replace(/\\sqrt\s*\[/g, "⍰[").replace(/\\([a-zA-Z]+)/g, (m, c) => (TEX_ZNANI.has(c) ? m : "⍰"));
       return ` ${texToText(s)} `;
     });
 }
@@ -283,6 +298,8 @@ export function prepoznajNalogo(text) {
   const t = izTeX(surovo).replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim();
   const def = definicije(surovo);
   const stopinje = /°|stopinj/iu.test(t) && !/radian/iu.test(t);
+  // kotna funkcija golega celega števila brez enote (»sin 30 + 1«): stopinje ali radiani? Ni sodbe (deseti pregled).
+  if (!stopinje && !/radian/iu.test(t) && /(?<!\p{L})(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?(?:[2-9]|\d{2,})(?![\d.,]*\s*[\p{L}π°(])/iu.test(t)) return null;
   const out = { def, stopinje, besedilo: t };
   const glagol = GLAGOL.test(t);
 

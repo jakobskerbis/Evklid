@@ -153,6 +153,26 @@ ki jih je sam označil za napačne, a so pravilni, npr. »1 + 2x«, »30,0«, »
 potrjenih 144 od 166 pravilnih (večje je boljše). Pregledi 4–8 ostanejo čisti. Razvojni nabori brez izgube (matura
 38/121, generirano 2.320/2.400, v2-isto 11/55).
 
+### Deseti neodvisni pregled (Opus): 596 novih primerov
+
+Na `main` po združitvi #1384 (stikalo izključeno) je pregledovalec našel 45 lažnih potrditev in 25 lažnih zavrnitev
+v štirih skupinah:
+- ukazi LaTeX, ki jih je pretvorba tiho izbrisala (»\pm«, »\lvert … \rvert«, »\arccos«, »\dfrac«, »\div«,
+  »\overline«, »\binom«, »\implies«): znani ukazi se zdaj prevedejo (±, |…|, arccos, :, ⇒), vsak drug ukaz označi
+  zapis kot neprebran in koda ne sodi; ob »±« in |…| v prvem sporočilu ne sodi niti `stepVerdict`;
+- kompleksne rešitve (»x = 2i«): worker rešuje v realnih številih, zato odgovor z »i« nima sodbe;
+- inštruktor nalogo spremeni z besedami (»Obrni predznak pri 6.«, »Zamenjaj sin x s cos x.«, »Pomnoži 5x z dva.«):
+  potrditev le, ko je tudi stavek pred vprašanjem iz zaprtega seznama splošnih besed ali namig o metodi;
+- oblika odvoda (»(x + 1 − x)/(x + 1)^2«, »((x + 1) − x)/…«): vsota v oklepaju mora biti poenostavljena, oklepaj z
+  notranjim oklepajem in vsoto ni končna oblika;
+- lažne zavrnitve: pomožni odvodi (»u' = 2x«, »g'(x) = 2x«) brez imenovane funkcije niso odvod naloge, oznake
+  substitucije in per partes (»u = x«, »t = x^2 + 1«) niso integral; »sin 30« brez enote (stopinje ali radiani?) nima sodbe.
+
+Po popravkih na njegovih primerih: 0 lažnih potrditev (pričakovano 0; manjše je boljše), 0 lažnih zavrnitev
+(pričakovano 0; manjše je boljše), potrjenih 173 od 254 pravilnih (večje je boljše; ostalo varna odpoved). Pregledi 7–9
+ostanejo čisti (razen znanih napačnih oznak pregledovalcev). Razvojni nabori brez izgube: matura 38/121, koraki 14/28,
+v2-isto 11/55, generirano 2.320/2.400, slepi 54/300 (večje je boljše), povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
