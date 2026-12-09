@@ -575,6 +575,78 @@ test("Zvezek: Vprašaj inštruktorja (funkcija 10): izrez gre v klepet kot slika
   });
 });
 
+test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odložišče, na stran se nič ne zapiše", opts, async () => {
+  await withServer(["sqrt(16)/2"], async ({ base, signup, slike }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Kopiraj" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // odložišče: zapomni si, kar bi šlo vanj (writeText za takoj znan niz, write z obljubo, ko se zapis še računa)
+      await p.evaluate(() => {
+        window.__kopije = [];
+        navigator.clipboard.writeText = async (s) => void window.__kopije.push(s);
+        navigator.clipboard.write = async (items) => void window.__kopije.push(await (await items[0].getType("text/plain")).text());
+      });
+      await napisiRacun(p, 100, 200);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 80, 45));
+      await p.locator('.zv-izbor-okence [data-namen="latex"]').click();
+      const polje = p.locator(".zv-prepis input");
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "sqrt(16)/2", null, { timeout: 15000 });
+      assert.equal(slike.length, 1, "en zapis, eno branje");
+      const tex = p.locator('.zv-prepis [data-kopiraj="tex"]');
+      const besedilo = p.locator('.zv-prepis [data-kopiraj="besedilo"]');
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-kopiraj="tex"]')?.disabled, null, { timeout: 15000 });
+      // le kopiranje: brez Zapiši, Graf in Tabela (na stran ne gre nič); predogled ulomka s korenom je viden
+      assert.equal(await p.locator(".zv-prepis [data-dejanje]").count(), 0);
+      assert.match(await tex.getAttribute("class"), /primary/);
+      assert.equal(await p.locator(".zv-prepis-predogled").isVisible(), true, "učenec vidi, kaj bo kopiral");
+      await posnetek(p, "45-kopiraj");
+      // Enter kopira LaTeX, plošča ostane odprta
+      await polje.press("Enter");
+      await p.waitForFunction(() => window.__kopije.length === 1, null, { timeout: 10000 });
+      assert.deepEqual(await p.evaluate(() => window.__kopije), ["\\frac{\\sqrt{16}}{2}"]);
+      // sporočilo pride en okvir za kopijo (prepis.js kopiraj: najprej prazno za bralnik zaslona, nato requestAnimationFrame)
+      await p.waitForFunction(() => /LaTeX/.test(document.querySelector(".zv-prepis-stanje")?.textContent || ""), null, { timeout: 10000 });
+      assert.equal(await p.locator(".zv-prepis").count(), 1);
+      // popravljen zapis: besedilo polja; LaTeX takoj po tipkanju (še ni izračunan) gre kot obljuba; enote pokončno
+      await polje.fill("2+3*4");
+      await besedilo.click();
+      await p.waitForFunction(() => window.__kopije.length === 2, null, { timeout: 10000 });
+      await polje.fill("3,5 m + 2 m");
+      await polje.press("Enter");
+      await p.waitForFunction(() => window.__kopije.length === 3, null, { timeout: 10000 });
+      assert.deepEqual((await p.evaluate(() => window.__kopije)).slice(1), ["2+3*4", "3{,}5\\,\\mathrm{m}+2\\,\\mathrm{m}"]);
+      // formula s črko brez vrednosti se vseeno kopira (kalkulator bi rekel »manjka r«)
+      await polje.fill("A=pi r^2");
+      await p.waitForFunction(() => document.querySelector(".zv-prepis-stanje")?.textContent === "", null, { timeout: 10000 });
+      assert.equal(await tex.isDisabled(), false);
+      // odložišče zavrne: LaTeX se pokaže označen, da ga učenec kopira sam
+      await p.evaluate(() => {
+        navigator.clipboard.writeText = async () => { throw new Error("ne"); };
+        navigator.clipboard.write = async () => { throw new Error("ne"); };
+        document.execCommand = () => false;
+      });
+      await tex.click();
+      await p.locator(".zv-prepis-tex").waitFor({ state: "visible", timeout: 10000 });
+      assert.equal(await p.locator(".zv-prepis-tex").inputValue(), "A = \\pi r^{2}");
+      assert.equal(await p.evaluate(() => document.activeElement?.classList.contains("zv-prepis-tex")), true);
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-prepis").waitFor({ state: "detached", timeout: 10000 });
+      // na stran se ni zapisalo nič, tudi na strežniku ne
+      assert.equal(await p.locator(".zv-predmet").count(), 0);
+      const shranjeno = await streznik(p, a.sid, z.id);
+      assert.deepEqual(shranjeno.strani[0].vsebina.predmeti ?? [], []);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);

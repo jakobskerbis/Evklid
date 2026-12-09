@@ -116,11 +116,13 @@ test("rezervacija: šteje cela meja zagona; zagon, ki bi mesec presegel, se zavr
   assert.equal(rezerviraj({ ...s0, usd: NaN }, { mesec: "2027-01", zagon: "9.1", max: 2 }).ok, false);
 });
 
-test("december 2026: knjiga začne pri porabi pred uvedbo (67,71 $, 125 zagonov), zato je meja že dosežena", () => {
+test("december 2026: knjiga začne pri porabi pred uvedbo (67,71 $, 125 zagonov); meja 160 $ (j 3. 12.)", () => {
   assert.deepEqual(ZACETNO["2026-12"], { usd: 67.71, zagonov: 125 });
   const s = prazno("2026-12");
   assert.deepEqual([s.usd, s.zagonov], [67.71, 125]);
-  assert.equal(rezerviraj(s, { mesec: "2026-12", zagon: "1.1", max: 0.01 }).ok, false);
+  assert.equal(mejaZa("2026-12"), 160);
+  assert.equal(rezerviraj(s, { mesec: "2026-12", zagon: "1.1", max: 2 }).ok, true);
+  assert.equal(rezerviraj({ ...s, usd: 159 }, { mesec: "2026-12", zagon: "1.1", max: 2 }).ok, false);
   assert.deepEqual([prazno("2027-01").usd, prazno("2027-01").zagonov], [0, 0]);
 });
 
@@ -166,8 +168,9 @@ test("besedilo zadeve: človeku vsota in meja, skripti stanje; neveljaven zapis 
   const s = poravnaj(rezerviraj(prazno("2026-12"), { mesec: "2026-12", zagon: "47.1", max: 2, meja: 100 }).stanje, { mesec: "2026-12", zagon: "47.1", steje: true, usd: 0.622, vir: "dnevnik", skripta: "meri-zlati-nabor.mjs", cas: "2026-12-04 09:15" });
   const t = besedilo(s, { osnova: "https://github.com/x/y" });
   assert.match(t, /^Koliko so ta mesec stale plačane meritve inštruktorja/);
-  assert.match(t, /\*\*december 2026: 68,33 \$ od 60,00 \$\*\* \(plačanih zagonov: 126\)\./);
-  assert.match(t, /\*\*Meja je dosežena: nova meritev se ne začne, dokler j meje ne zviša\.\*\*/);
+  assert.match(t, /\*\*december 2026: 68,33 \$ od 160,00 \$\*\* \(plačanih zagonov: 126\)\./);
+  assert.doesNotMatch(t, /Meja je dosežena/);
+  assert.match(besedilo({ ...prazno("2026-12"), usd: 160 }), /\*\*Meja je dosežena: nova meritev se ne začne, dokler j meje ne zviša\.\*\*/);
   assert.match(t, /\| 2026-12-04 09:15 \| meri-zlati-nabor\.mjs \| 0,62 \$ \| iz dnevnika, \[zagon\]\(https:\/\/github\.com\/x\/y\/actions\/runs\/47\) \|/);
   assert.deepEqual(preberi(t), s);
   // Pod mejo ni opozorila; rezervacija je vidna.
@@ -272,14 +275,16 @@ test("ukaza: prvi zagon meseca ustvari zadevo z oznako in rezervira; poravnava v
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("ukaz rezerviraj: december 2026 ustvari knjigo z začetno porabo in zagon zavrne; blizu meje pove, koliko še gre", async () => {
+test("ukaz rezerviraj: december 2026 ustvari knjigo z začetno porabo; nad mejo zagon zavrne; blizu meje pove, koliko še gre", async () => {
   const g = lazniApi();
-  const izpis = [];
-  assert.equal(await ukazRezerviraj({ api: g.api, env: okolje(), zdaj: new Date("2026-12-04T08:00:00Z"), log: (v) => izpis.push(v) }), 1);
-  assert.match(izpis[0], /^::error::Mesečna meja plačanih meritev: december 2026: 67,71 \$ od 60,00 \$\. Meritev se ne začne\. Mejo zviša j /);
+  assert.equal(await ukazRezerviraj({ api: g.api, env: okolje(), zdaj: new Date("2026-12-04T08:00:00Z"), log: () => {} }), 0);
   const s = preberi(g.zadeve[0].body);
-  assert.deepEqual([s.usd, s.zagonov, s.rezervacije], [67.71, 125, {}]);
-  assert.match(g.zadeve[0].body, /Meja je dosežena/);
+  assert.deepEqual([s.usd, s.zagonov, Object.values(s.rezervacije)], [67.71, 125, [2]]);
+  const polno = lazniApi({ zadeve: [{ number: 6, title: NASLOV, labels: [OZNAKA], body: besedilo({ ...prazno("2026-12"), usd: 160 }) }] });
+  const izpis = [];
+  assert.equal(await ukazRezerviraj({ api: polno.api, env: okolje(), zdaj: new Date("2026-12-04T08:00:00Z"), log: (v) => izpis.push(v) }), 1);
+  assert.match(izpis[0], /^::error::Mesečna meja plačanih meritev: december 2026: 160,00 \$ od 160,00 \$\. Meritev se ne začne\. Mejo zviša j /);
+  assert.match(polno.zadeve[0].body, /Meja je dosežena/);
 
   const blizu = lazniApi({ zadeve: [{ number: 7, title: NASLOV, labels: [OZNAKA], body: besedilo({ ...prazno("2027-01"), usd: 58.7 }) }] });
   const izpis2 = [];
