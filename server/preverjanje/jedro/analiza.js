@@ -46,7 +46,11 @@ function naloga(s) {
     if (!m) throw Error("točka");
     return { vrsta: "tangenta", f, x0: vrednost(m[1] || m[2]) };
   }
-  if (/stacionarn|ekstrem/i.test(s)) return { vrsta: "stacionarne", f };
+  // ekstremi niso isto kot stacionarne točke (x^3 ima stacionarno točko 0, ekstrema pa ne): brez sodbe
+  if (/ekstrem|maksim|minim|nara[šs][čc]|pada/i.test(s)) throw Error("ekstremi");
+  if (/stacionarn/i.test(s)) return { vrsta: "stacionarne", f };
+  // odvod v točki je število, ne funkcija: tega ta del ne presoja
+  if (/v točki|\bpri\s+x|f\s*['′]\s*\(\s*[-\d]/i.test(s)) throw Error("odvod v točki");
   if (/odvaj|odvod/i.test(s)) return { vrsta: "odvod", f };
   throw Error("vprašanje");
 }

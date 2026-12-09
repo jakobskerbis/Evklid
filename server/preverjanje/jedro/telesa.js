@@ -58,6 +58,11 @@ function podatki(naloga) {
 
 export function primerjajTelo(naloga, odgovor) {
   const s = String(naloga);
+  // del telesa, sestavljena telesa, pretvorbe enot in zaokroževanje: formula iz tabele ne velja ali odgovor ni točen
+  if (/pol(?:krog|valj|sto|kock|kvad)|[čc]etrt|votl|prisekan|izsek|odsek|krožn\w* lok|v[čc]rtan|o[čc]rtan|diagonal|zaokro|pribli[žz]|decimal|lit[e]?r|pretvor|sestavljen|skupaj|razlik/i.test(s))
+    throw Error("posebna naloga");
+  const enote = new Set([...s.matchAll(/\d\s*(mm|cm|dm|km|m)(?![a-zšžč])/gi)].map((m) => m[1].toLowerCase()));
+  if (enote.size > 1) throw Error("različne enote");
   const telo = TELESA.filter(([, re]) => re.test(s)).map(([k]) => k);
   const kol = KOLICINE.filter(([, re]) => re.test(s)).map(([k]) => k);
   if (telo.length !== 1 || kol.length !== 1) throw Error("vprašanje");
@@ -69,6 +74,8 @@ export function primerjajTelo(naloga, odgovor) {
   const izraz = f.replace(/\b([rvabc])\b/g, (k) => `(${p[k]})`);
   const prava = vrednost(izraz);
   // enota na koncu odgovora (cm², m³, dm …) in »V = «
+  const eo = /(mm|cm|dm|km|m)(?:\^?[23]|²|³)?\s*$/i.exec(String(odgovor).trim());
+  if (eo && enote.size === 1 && !enote.has(eo[1].toLowerCase())) throw Error("druga enota v odgovoru");
   const o = String(odgovor)
     .trim()
     .replace(/[.!]+$/, "")

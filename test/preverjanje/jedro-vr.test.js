@@ -525,3 +525,45 @@ test("stožnice: enakovredne enačbe krožnice, elipse in tangente", async () =>
   ];
   for (const [n, c, e] of P) assert.equal(primerjajStoznico(n, c).izid, e, `${n} | ${c}`);
 });
+
+test("razvrsti: naloga gre k enemu delu jedra, dvoumne in posebne naloge ostanejo brez sodbe", async () => {
+  const { sodbaBesedila, jedroBesediloOn, vecVprasanj } = await import("../../server/preverjanje/jedro/razvrsti.js");
+  assert.equal(jedroBesediloOn(), process.env.EVKLID_JEDRO_BESEDILO === "1");
+  const P = [
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "x^2 + y^2 - 2x + 4y - 4 = 0", "stoznice", "enako"],
+    ["Odvajaj f(x) = x^3 - 2x.", "3x^2", "analiza", "napaka"],
+    ["Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a10.", "21", "zaporedja", "enako"],
+    ["Izračunaj razdaljo med točkama A(1, 2) in B(3, 5).", "√13", "geometrija", "enako"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm³", "telesa", "enako"],
+    ["ax = 3 + 2x", "za a ≠ 2: x = 3/(a - 2); za a = 2 ni rešitve", "parameter", "enako"],
+    ["2x + y = 5; x - y = 1", "x = 1, y = 3", "sistemi", "oboje"],
+    ["x^2 + 2x + 5 = 0", "x = -1 ± 2i", "kompleksne", "enako"],
+    ["C(10,3)", "120", "vrednost", "enako"],
+  ];
+  for (const [n, o, del, izid] of P) {
+    const r = sodbaBesedila(n, o);
+    assert.ok(r, n);
+    assert.equal(r.del, del, n);
+    assert.equal(r.izid, izid, n);
+    assert.ok(r.lean.length > 0, n);
+  }
+  // brez sodbe: več vprašanj, dokaz ali da/ne, zaokrožitev, del telesa, odvod v točki, ekstremi, drug zapis enot
+  const BREZ = [
+    ["Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a10. Nato še vsoto.", "21"],
+    ["Geometrijsko zaporedje: a1 = 3, q = 2. Izračunaj a4 in vsoto prvih 4 členov.", "24"],
+    ["Izračunaj razdaljo med točkama A(1, 2) in B(3, 5) ter razpolovišče.", "√13"],
+    ["Izračunaj ∫_0^1 (x^2 + 1) dx in odvod f(x) = x.", "4/3"],
+    ["Izračunaj prostornino polkrogle z r = 3.", "36π"],
+    ["Izračunaj prostornino krogle z r = 3. Rezultat zaokroži na cela števila.", "113"],
+    ["Izračunaj prostornino valja z r = 2 cm in v = 30 mm.", "120π"],
+    ["Izračunaj prostornino krogle z r = 3 cm.", "36π dm³"],
+    ["Določi odvod funkcije f(x) = x^2 v točki x = 3.", "6"],
+    ["Določi ekstreme funkcije f(x) = x^3.", "x = 0"],
+    ["Dokaži, da je C(4, 2) = 6.", "6"],
+    ["Reši enačbo 2x + 3 = 7.", "x = 2"],
+    ["", "1"],
+  ];
+  for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
+  assert.equal(vecVprasanj("Določi središče in polmer krožnice x^2 + y^2 = 4."), false);
+  assert.equal(vecVprasanj("V geometrijskem zaporedju je a2 = 6 in a5 = 48. Določi kvocient."), false);
+});
