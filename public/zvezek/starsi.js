@@ -1,6 +1,6 @@
 // Stikalo starša v zavihku Račun (j 9. 12. 2026, »Izklop za <15, starš vklopi«): »Dovoli iskanje po rokopisu« v Zvezku
 // za profile mlajše od 15 let, privzeto izklopljeno (server/zvezek.js /api/account/zvezek-iskanje). Vzor: glas pri
-// ustnem (public/ustno/starsi.js). Kartica se pokaže samo računu z Zvezkom (sicer pot vrne 404) in le, ko ima profil pod 15 let.
+// ustnem (public/ustno/starsi.js). Kartica se naloži samo računu z Zvezkom (racun.js, status.zvezek) in pokaže le, ko ima profil pod 15 let.
 import { currentLang } from "../i18n.js";
 import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";

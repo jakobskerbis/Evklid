@@ -220,7 +220,6 @@
   "zv.eink": "E-paper (black and white for e-readers)",
   "zv.eink.on": "E-paper: black and white, no shadows or animations.",
   "zv.eink.off": "E-paper off: colours are back.",
-  "zv.card.set": "Notebook: {name}",
   "zv.card.front": "Find the mistake and write the correct step:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Find the mistake and do the step again.",
   "zv.card.added": "The wrong step is now in your review cards.",

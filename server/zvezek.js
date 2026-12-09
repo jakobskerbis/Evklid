@@ -327,10 +327,24 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     const age = accounts.ageOfStudent(sid);
     return !(age != null && age >= VOICE_AGE);
   };
+  const dovoljenoStars = (sid) => !!db.prepare("SELECT dovoljeno FROM zvezek_iskanje WHERE student_id = ?").get(sid)?.dovoljeno;
+  // Ne dovoljen prepis tudi pobriše prepise profila, ki so ostali (narejeni pred tem pravilom ali preden je starš
+  // popravil letnico tako, da je profil pod 15 let; pregled #1401).
   const prepisDovoljen = (sid) => {
-    if (!accounts?.ageOfStudent || !pod15(sid)) return true;
-    return !!db.prepare("SELECT dovoljeno FROM zvezek_iskanje WHERE student_id = ?").get(sid)?.dovoljeno;
+    if (!accounts?.ageOfStudent || !pod15(sid) || dovoljenoStars(sid)) return true;
+    db.prepare("DELETE FROM zvezek_prepisi WHERE student_id = ?").run(sid);
+    return false;
   };
+  // Ob zagonu in vsakih 6 ur (s čiščenjem koša): prepisi profilov pod 15 let brez vklopa starša.
+  const pocistiPrepisePod15 = () => {
+    if (!accounts?.ageOfStudent) return 0;
+    let n = 0;
+    for (const { student_id: sid } of db.prepare("SELECT DISTINCT student_id FROM zvezek_prepisi").all()) if (!prepisDovoljen(sid)) n++;
+    return n;
+  };
+  // Kartice iz napak (pregled #1401, AUDIT-178): sklop je bil »Zvezek: <ime zvezka>« v nešifriranem flashcards.topic.
+  // Ime zvezka odstranimo (ostane »Zvezek« v jeziku, v katerem je bila kartica narejena), kot pri Mojih zapiskih.
+  db.prepare("UPDATE flashcards SET topic = substr(topic, 1, instr(topic, ': ') - 1) WHERE source = 'zvezek' AND instr(topic, ': ') > 1").run();
   // Koš (funkcija 4): stolpec izbrisan (datetime, NULL = ni v košu) v obeh tabelah, tudi v starejši bazi.
   for (const tabela of ["zvezki", "zvezek_strani"])
     if (!db.prepare(`PRAGMA table_info(${tabela})`).all().some((c) => c.name === "izbrisan")) db.exec(`ALTER TABLE ${tabela} ADD COLUMN izbrisan TEXT`);
@@ -456,6 +470,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       if (out.usage) usage.log(s.id, out.model, out.usage, kind);
       // zapis rezultata šele po zapisu porabe (plačan klic AI se šteje v mejo tudi, če zapis ne uspe)
       const odgovor = out.poLogu ? out.poLogu() : out.odgovor;
+      if (odgovor?.zavrni) return void res.status(odgovor.zavrni.status).json(odgovor.zavrni.body);
       res.json(odgovor || { ...prazno, code: "neberljivo" });
     } catch (err) {
       console.error(`[evklid] ${kind}:`, err?.message || err);
@@ -536,6 +551,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
          WHERE excluded.razlicica >= zvezek_prepisi.razlicica`,
       )
       .run(razlicica, seal(besedilo), st.id, s.id, razlicica).changes > 0;
+  const IZKLOPLJEN = { status: 403, body: { error: "Iskanje po rokopisu mora najprej vklopiti starš.", code: "zvezek_prepis_izklopljen" } };
   r.post("/prepis", (req, res) => {
     let st = null;
     return klicAi(req, res, {
@@ -546,7 +562,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       napakaAi: "Prepis strani trenutno ni na voljo.",
       preveri: (b) => (Number.isInteger(b.razlicica) && b.razlicica > 0 ? null : "Manjka stran ali njena različica."),
       pred: (s) => {
-        if (!prepisDovoljen(s.id)) return { status: 403, body: { error: "Iskanje po rokopisu mora najprej vklopiti starš.", code: "zvezek_prepis_izklopljen" } };
+        if (!prepisDovoljen(s.id)) return IZKLOPLJEN;
         st = stranZaPrepis(s, req.body);
         if (!st) return { status: 404, body: { error: "Stran ne obstaja." } };
         if (req.body.razlicica !== st.razlicica) return { status: 409, body: { error: "Stran je bila medtem spremenjena.", code: "zvezek_razlicica", razlicica: st.razlicica } };
@@ -560,6 +576,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         return {
           ...out,
           poLogu: () => {
+            // starš je morda izklopil prepis, medtem ko je tekel klic AI: ne zapiši (pregled #1401)
+            if (!prepisDovoljen(s.id)) return { zavrni: IZKLOPLJEN };
             shraniPrepis(s, st, req.body.razlicica, besedilo);
             return { besedilo, razlicica: req.body.razlicica, ...(out.text == null ? { code: "neberljivo" } : {}) };
           },
@@ -611,9 +629,11 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     }
   };
   pocistiKos();
+  pocistiPrepisePod15();
   setInterval(() => {
     try {
       pocistiKos();
+      pocistiPrepisePod15();
     } catch (e) {
       console.error("[evklid] koš zvezka:", e?.message || e);
     }
@@ -838,8 +858,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         }
       }
       const nova = db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?)").run(cilj.id, o.s.id, polozaj, o.st.predloga, vsebina, velikost).lastInsertRowid;
-      // prepis za iskanje gre zraven (brez novega klica AI), če je bil narejen za to različico strani
-      db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) SELECT ?, student_id, 1, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ? AND razlicica = ?").run(nova, o.st.id, o.s.id, o.st.razlicica);
+      // prepis za iskanje gre zraven (brez novega klica AI), če je bil narejen za to različico strani in je prepis dovoljen
+      if (prepisDovoljen(o.s.id)) db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) SELECT ?, student_id, 1, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ? AND razlicica = ?").run(nova, o.st.id, o.s.id, o.st.razlicica);
       return nova;
     })();
     res.status(201).json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(sid)), meje: mejeZa(o.s.id) });

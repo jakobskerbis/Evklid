@@ -220,7 +220,6 @@
   "zv.eink": "E-papir (crno-bijelo za e-čitače)",
   "zv.eink.on": "E-papir: crno-bijelo, bez sjena i animacija.",
   "zv.eink.off": "E-papir isključen: opet boje.",
-  "zv.card.set": "Bilježnica: {name}",
   "zv.card.front": "Pronađi pogrešku i napiši točan korak:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Pronađi pogrešku i napravi korak ponovno.",
   "zv.card.added": "Pogrešan korak je sada u karticama za ponavljanje.",

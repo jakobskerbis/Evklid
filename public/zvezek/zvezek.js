@@ -914,7 +914,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
             poPrepisu?.();
           }
         } catch (e) {
-          if (e.code === "zvezek_prepis_izklopljen") prepisDovoljen = false; // starš je medtem izklopil
+          if (e.code === "zvezek_prepis_izklopljen") {
+            // starš je medtem izklopil: strežnik je prepise izbrisal, iskanje jih ne sme več najti
+            prepisDovoljen = false;
+            prepisi.clear();
+            poPrepisu?.();
+          }
           else if (e.status === 429 && e.code === "prevec") {
             // preveč v minuti: počakaj in nadaljuj
             vrstaPrepisov.unshift(st);
@@ -1689,7 +1694,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     karticeIzNapak(besedila, sodbe, zOceno, { tiho: poln || izpuscene > 0 });
   }
   // Kartice iz napak (ideja 19): vsak korak, ki ga Evklid na strani označi kot napačen (narobe ali izgubljena rešitev;
-  // »dodatne« je dovoljen korak s kljukico), gre v ponavljanje (kartice, vir »zvezek«, sklop je ime zvezka); isti korak
+  // »dodatne« je dovoljen korak s kljukico), gre v ponavljanje (kartice, vir »zvezek«, sklop »Zvezek« brez imena zvezka, ker topic ni šifriran); isti korak
   // drugič ne (strežnik zavrne dvojnik). Razveljavitev ocene kartice ne izbriše (učenec jo lahko izbriše med karticami).
   // Brez povezave se kartica ne zapiše (ocena na strani ostane).
   const NAPAKE = new Set(["narobe", "izgubljene"]);
@@ -1707,7 +1712,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         const res = await fetch(`/api/students/${encodeURIComponent(D.getStudent()?.id)}/flashcards`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ source: "zvezek", topic: t("zv.card.set", { name: data.zvezek.naslov }), front: t("zv.card.front", { pred: koda(besedila[k - 1]), vnos: koda(besedila[k]) }), back: `${t(`zv.step.${sodba}`)} ${t("zv.card.back")}` }),
+          body: JSON.stringify({ source: "zvezek", topic: t("zv.title"), front: t("zv.card.front", { pred: koda(besedila[k - 1]), vnos: koda(besedila[k]) }), back: `${t(`zv.step.${sodba}`)} ${t("zv.card.back")}` }),
         });
         if (res.status === 201) dodane++;
       } catch {}

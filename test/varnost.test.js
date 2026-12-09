@@ -529,6 +529,16 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   assert.match(zv, /"zvezek_iskanje_on" : "zvezek_iskanje_off"/);
   assert.match(zv, /DELETE FROM zvezek_prepisi WHERE student_id = \?/);
   assert.match(read("public/zvezek/sl.js"), /"zv\.parent\.allow": "Dovoli iskanje po rokopisu"/);
+  // pregled #1401: kartice iz napak brez imena zvezka (flashcards.topic ni šifriran), besedilo to pove
+  const zvOdj = read("public/zvezek/zvezek.js");
+  assert.match(zvOdj, /source: "zvezek", topic: t\("zv\.title"\)/);
+  assert.doesNotMatch(zvOdj + read("public/zvezek/sl.js"), /zv\.card\.set/);
+  assert.match(html, /kartice v sklopu »Zvezek« \(brez imena zvezka\)/);
+  assert.doesNotMatch(html, /v sklopu z imenom zvezka/);
+  // izklop med uporabo: odjemalec pozabi prepise in osveži iskanje
+  assert.match(zvOdj, /if \(e\.code === "zvezek_prepis_izklopljen"\) \{\s*(\/\/[^\n]*\s*)?prepisDovoljen = false;\s*prepisi\.clear\(\);\s*poPrepisu\?\.\(\);/);
+  // kartica v Računu samo za račun z Zvezkom (brez zahteve in 404 za ostale)
+  assert.match(read("public/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\/zvezek\/starsi\.js"\)/);
   // šifrirano: ime, vsebina strani in prepis
   const { SEALED } = await import("../server/crypto-polje.js");
   for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])

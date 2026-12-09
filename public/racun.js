@@ -977,7 +977,8 @@ async function renderAccount() {
   setShownSig(null);
   renderCreditCard($("#credit-card"), { api, buy: !storeApp }).then((balance) => setShownSig(paySig(acc, balance)));
   import("./ustno/starsi.js").then((m) => m.karticaStarsev($("#ustno-starsi"), api, { zame: !!acc.self_only })).catch(() => {}); // glas pri ustnem (ob odprtju)
-  import("./zvezek/starsi.js").then((m) => m.karticaIskanja($("#zvezek-starsi"), api, { zame: !!acc.self_only })).catch(() => {}); // iskanje po rokopisu v Zvezku
+  // samo račun z Zvezkom (status.zvezek, kot vstop v app.js); drugim pot ne obstaja (404)
+  if (status?.zvezek === true) import("./zvezek/starsi.js").then((m) => m.karticaIskanja($("#zvezek-starsi"), api, { zame: !!acc.self_only })).catch(() => {}); // iskanje po rokopisu v Zvezku
   $("#gift-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = $("button[type=submit]", e.target);

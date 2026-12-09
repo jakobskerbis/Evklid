@@ -297,7 +297,6 @@ export default {
   "zv.tape.hint": "Trak skrije rešitev. Dotakni se ga, da jo vidiš.",
   "zv.tape.shown": "Trak odprt",
   "zv.tape.hidden": "Trak zaprt",
-  "zv.card.set": "Zvezek: {name}",
   "zv.card.front": "Poišči napako in zapiši pravilen korak:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Poišči napako in korak naredi znova.",
   "zv.card.added": "Napačni korak je zdaj v karticah za ponavljanje.",

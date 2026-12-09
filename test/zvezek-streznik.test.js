@@ -809,3 +809,89 @@ test("prepis strani pod 15 let: izklopljen, dokler ga starš ne vklopi (dnevnik 
     { zvezekPrepisFn, accountLock: true },
   );
 });
+
+// Pregled #1401 (P1): starš izklopi prepis, medtem ko klic AI teče → prepis se ne zapiše, odgovor je 403.
+test("prepis pod 15 let: izklop med klicem AI prepisa ne zapiše", async () => {
+  let izklopi = null;
+  const zvezekPrepisFn = async () => {
+    await izklopi?.();
+    return { text: "Skrivnost", usage: { input_tokens: 100, output_tokens: 10 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const bor = (await a.c("/api/students", { method: "POST", body: { name: "Bor", birth_year: YEAR - 12, consent: true } })).body.id;
+      const pot = `/api/students/${bor}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+      const [s1] = (await a.c(`${pot}/${z.id}`)).body.strani;
+      await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } });
+      assert.equal((await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor, dovoli: true } })).status, 200);
+      izklopi = () => a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor, dovoli: false } });
+      const r = await a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: s1.id, razlicica: 2, image: "data:image/jpeg;base64,/9j/4AAQ" } });
+      assert.equal(r.status, 403, JSON.stringify(r.body));
+      assert.equal(r.body.code, "zvezek_prepis_izklopljen");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 0, "prepis ni zapisan");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n, 1, "plačan klic se šteje");
+    },
+    { zvezekPrepisFn },
+  );
+});
+
+// Pregled #1401 (P1, P2): kopija strani ne prenese prepisa brez vklopa; stari prepisi pod 15 let (pred pravilom ali po
+// popravku letnice) se izbrišejo ob prvem branju in ob zagonu; 15+ in vklopljeni ostanejo.
+test("prepisi pod 15 let brez vklopa: ne kopirajo se, izbrišejo se ob branju, popravku letnice in ob zagonu", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup, store }) => {
+    const a = await signup(A); // Ana, 17 let
+    const db = store.db;
+    const novProfil = async (name, leto) => (await a.c("/api/students", { method: "POST", body: { name, birth_year: leto, consent: true } })).body.id;
+    const bor = await novProfil("Bor", YEAR - 12);
+    const stran1 = async (sid) => {
+      const pot = `/api/students/${sid}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+      const [s1] = (await a.c(`${pot}/${z.id}`)).body.strani;
+      return { pot, z, s1 };
+    };
+    const vstavi = (sid, stid) => db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) VALUES (?, ?, 1, 'star prepis')").run(stid, sid);
+    const st = (sid) => db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE student_id = ?").get(sid).n;
+    // kopiraj: prepis (npr. star) ne gre zraven in se izbriše
+    const B = await stran1(bor);
+    vstavi(bor, B.s1.id);
+    const k = await a.c(`${B.pot}/${B.z.id}/strani/${B.s1.id}/kopiraj`, { method: "POST", body: {} });
+    assert.equal(k.status, 201, JSON.stringify(k.body));
+    assert.equal(st(bor), 0, "kopija brez prepisa, stari izbrisan");
+    // branje seznama prepisov izbriše stare
+    vstavi(bor, B.s1.id);
+    assert.deepEqual((await a.c(`${B.pot}/${B.z.id}/prepisi`)).body, { prepisi: [] });
+    assert.equal(st(bor), 0);
+    // popravek letnice: 17-letnica postane 12-letna → ob odprtju zvezka prepisi izginejo
+    const A1 = await stran1(a.sid);
+    vstavi(a.sid, A1.s1.id);
+    assert.equal((await a.c(`${A1.pot}/${A1.z.id}`)).body.prepis, true);
+    assert.equal(st(a.sid), 1, "15+: prepis ostane");
+    db.prepare("UPDATE students SET birth_year = ? WHERE id = ?").run(YEAR - 12, a.sid);
+    assert.equal((await a.c(`${A1.pot}/${A1.z.id}`)).body.prepis, false);
+    assert.equal(st(a.sid), 0);
+    // zagon: brez branja se izbrišejo prepisi pod 15 brez vklopa, vklopljeni ostanejo
+    vstavi(a.sid, A1.s1.id);
+    vstavi(bor, B.s1.id);
+    db.prepare("INSERT INTO zvezek_iskanje (student_id, dovoljeno) VALUES (?, 1)").run(a.sid);
+    createApp(store, { accounts: true, scheduler: false, log: quiet });
+    assert.equal(st(bor), 0, "ob zagonu izbrisan");
+    assert.equal(st(a.sid), 1, "vklop starša: ostane");
+  });
+});
+
+// Pregled #1401 (AUDIT-178): ime zvezka ne gre v nešifriran flashcards.topic; stare kartice ob zagonu izgubijo ime.
+test("kartice iz zvezka: sklop brez imena zvezka (tudi od starejšega odjemalca in v obstoječih karticah)", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup, store }) => {
+    const a = await signup(A);
+    const r = await a.c(`/api/students/${a.sid}/flashcards`, { method: "POST", body: { source: "zvezek", topic: "Zvezek: Skrivni načrt", front: "2x = 6 ⇒ x = 4", back: "Poišči napako." } });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    assert.equal(store.db.prepare("SELECT topic FROM flashcards WHERE id = ?").get(r.body.id).topic, "Zvezek");
+    store.db.prepare("INSERT INTO flashcards (student_id, topic, front, back, norm, source) VALUES (?, 'Notebook: Moj dnevnik', 'a', 'b', 'x1', 'zvezek')").run(a.sid);
+    store.db.prepare("INSERT INTO flashcards (student_id, topic, front, back, norm, source) VALUES (?, 'Algebra: osnove', 'c', 'd', 'x2', 'own')").run(a.sid);
+    createApp(store, { accounts: true, scheduler: false, log: quiet });
+    assert.deepEqual(store.db.prepare("SELECT topic FROM flashcards WHERE student_id = ? ORDER BY id").all(a.sid).map((x) => x.topic), ["Zvezek", "Notebook", "Algebra: osnove"]);
+  });
+});
