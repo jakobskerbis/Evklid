@@ -305,7 +305,6 @@ export default {
   "zv.tape.hint": "Trak skrije rešitev. Dotakni se ga, da jo vidiš.",
   "zv.tape.shown": "Trak odprt",
   "zv.tape.hidden": "Trak zaprt",
-  "zv.card.set": "Zvezek: {name}",
   "zv.card.front": "Poišči napako in zapiši pravilen korak:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Poišči napako in korak naredi znova.",
   "zv.card.added": "Napačni korak je zdaj v karticah za ponavljanje.",
@@ -367,4 +366,10 @@ export default {
   "zv.pen.svincnik": "Svinčnik",
   "zv.sel.fill": "Zapolni lik ali odstrani polnilo",
   "zv.sel.fillNone": "Zapolniš lahko le sklenjen raven lik. Nariši ga in na koncu pisalo zadrži, da se zravna.",
+  "zv.search.parentOff": "Iskanje po rokopisu je izklopljeno. Vklopi ga lahko starš v zavihku Račun. Najdeš pa jezičke in Evklidove zapise.",
+  "zv.parent.title": "Iskanje po rokopisu v Zvezku",
+  "zv.parent.desc": "Da otrok v Zvezku lahko išče po svojem rokopisu, Evklid vsako spremenjeno stran pošlje ponudniku umetne inteligence Anthropic, ki rokopis prepiše v besedilo. Prepis je šifriran in služi samo iskanju. Za mlajše od 15 let je izklopljeno, dokler ga ne vklopite; ob izklopu izbrišemo že narejene prepise. Pisanje in drugo v Zvezku deluje vedno.",
+  "zv.parent.allow": "Dovoli iskanje po rokopisu",
+  "zv.parent.over15": "15 let ali več: dovoljenje ni potrebno.",
+  "zv.parent.saved": "Shranjeno.",
 };
