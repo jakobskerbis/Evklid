@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSystemPrompt, systemBlocks } from "../server/prompt.js";
-import { DEFAULT_SETTINGS } from "../server/settings.js";
+import { DEFAULT_SETTINGS } from "../server/accounts/settings.js";
 import { PRICES, MODEL, MODEL_DEEP, getClient } from "../server/claude.js";
 import { EUR_PER_USD } from "../server/usage.js";
 

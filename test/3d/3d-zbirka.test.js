@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { brezStresic, najdi } from "../../public/3d/iskanje.js";
-import { modelList, PODROCJA } from "../../server/tri-d.js";
+import { modelList, PODROCJA } from "../../server/orodja/tri-d.js";
 import sl from "../../public/i18n/sl.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");

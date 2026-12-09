@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { goalPrompt } from "../public/goal-data.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cleanText } from "./settings.js";
+import { cleanText } from "./accounts/settings.js";
 import { IME_OZNAKA, pupilGender } from "./ime-oznaka.js";
 import { interestById } from "../public/interests.js";
 import { studyProgramPrompt } from "./curriculum.js";

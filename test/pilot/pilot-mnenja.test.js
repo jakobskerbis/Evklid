@@ -1,11 +1,11 @@
-// Mnenja članov pilota (server/pilot-mnenja.js): samo člani, vprašanje po smiselni uporabi in največ enkrat na teden,
+// Mnenja članov pilota (server/pilot/pilot-mnenja.js): samo člani, vprašanje po smiselni uporabi in največ enkrat na teden,
 // objava samo z izrecnim dovoljenjem in ne za mlajše od 15 let, skrbnik vidi seznam brez imen, izvoz in izbris (GDPR).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { opinionState, opinionsReport, publishAllowed, withoutName, MIN_DAYS, MIN_SOLVED, ASK_EVERY_DAYS, AFTER_OPINION_DAYS, DAILY_MAX, TEXT_MAX, CONSENT_VERSION } from "../../server/pilot-mnenja.js";
+import { opinionState, opinionsReport, publishAllowed, withoutName, MIN_DAYS, MIN_SOLVED, ASK_EVERY_DAYS, AFTER_OPINION_DAYS, DAILY_MAX, TEXT_MAX, CONSENT_VERSION } from "../../server/pilot/pilot-mnenja.js";
 import { SEALED } from "../../server/crypto-polje.js";
 import { PRIVACY_VERSION } from "../../server/accounts/plans.js";
 import SL from "../../public/i18n/sl.js";

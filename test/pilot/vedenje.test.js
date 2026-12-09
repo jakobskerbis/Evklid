@@ -1,11 +1,11 @@
-// Točka 8 načrta izboljšav (19. 11. 2026): merjenje vedenja v skrbniškem poročilu rasti (server/rast.js vedenjeReport):
+// Točka 8 načrta izboljšav (19. 11. 2026): merjenje vedenja v skrbniškem poročilu rasti (server/pilot/rast.js vedenjeReport):
 // delež aktivnih dni z rešeno nalogo in delež testov (urnik in priprava na test), pred katerimi je bil učenec aktiven.
 // Zagon: node --test test/pilot/vedenje.test.js
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { growthReport, PRED_TESTOM_DNI } from "../../server/rast.js";
-import { Schedules } from "../../server/schedule.js";
+import { growthReport, PRED_TESTOM_DNI } from "../../server/pilot/rast.js";
+import { Schedules } from "../../server/orodja/schedule.js";
 import { seal } from "../../server/crypto-polje.js";
 
 test("vedenje: dnevi z rešeno nalogo in aktivnost pred testom", () => {

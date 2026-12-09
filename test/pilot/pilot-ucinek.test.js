@@ -1,4 +1,4 @@
-// Merjenje učinka v pilotu (server/pilot-ucinek.js): preizkus znanja na začetku in čez 14 dni (12 nalog iz kataloga
+// Merjenje učinka v pilotu (server/pilot/pilot-ucinek.js): preizkus znanja na začetku in čez 14 dni (12 nalog iz kataloga
 // mature MAT v dveh vzporednih oblikah A/B, izmenično, ocena s kodo, XP samo za opravljeno), vprašanje o plačilu (enkrat, samo polnoleten imetnik, 14 dni po
 // začetku, »Raje ne povem«), vsote za skrbnika šele od 3 odgovorov, izvoz in izbris GDPR. Še obvestilo o novi
 // različici politike zasebnosti (PRIVACY_VERSION).
@@ -10,9 +10,9 @@ import { checkAnswer } from "../../server/practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { exportOtherTables } from "../../server/zasebnost.js";
 import { rightInput, BLUEPRINT } from "../../scripts/pilot-preizkus.js";
-import { pilotTasksReport, pilotTasksMarkdown, XP, TOTAL, SCAN_CONDITIONS, FEATURES_SHOWN } from "../../server/pilot-naloge.js";
-import { QUIZ, QUIZ_FORMS, QUIZ_LEN, QUIZ_GAP_DAYS, impactReport, migratePilotImpact, quizState } from "../../server/pilot-ucinek.js";
-import { PRAG } from "../../server/pilot-meritve.js";
+import { pilotTasksReport, pilotTasksMarkdown, XP, TOTAL, SCAN_CONDITIONS, FEATURES_SHOWN } from "../../server/pilot/pilot-naloge.js";
+import { QUIZ, QUIZ_FORMS, QUIZ_LEN, QUIZ_GAP_DAYS, impactReport, migratePilotImpact, quizState } from "../../server/pilot/pilot-ucinek.js";
+import { PRAG } from "../../server/pilot/pilot-meritve.js";
 import { PRIVACY_VERSION } from "../../server/accounts/plans.js";
 import { ownerOnly } from "../../server/accounts/account-lock.js";
 import SL from "../../public/i18n/sl.js";

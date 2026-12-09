@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseMeta, stripMeta, createStreamFilter, stripLeadPhrase } from "../../server/meta.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 test("parseMeta reads quoted topics and validates enums", () => {
   const m = parseMeta('Besedilo\n<<META subject=FIZ topic="Newtonovi zakoni" error=1 mode=B flag=none>>');

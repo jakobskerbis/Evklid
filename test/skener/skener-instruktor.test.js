@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { plainTitle } from "../../server/settings.js";
+import { plainTitle } from "../../server/accounts/settings.js";
 import { TASK_READ_PROMPT } from "../../server/scan.js";
 
 const require = createRequire(import.meta.url);

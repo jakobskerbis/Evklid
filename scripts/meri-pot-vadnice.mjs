@@ -114,7 +114,7 @@ async function main() {
   const { createApp } = await import("../server/app.js");
   const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
   const { callMaxUsd } = await import("../server/meje-ai.js");
-  const { normalizeSettings } = await import("../server/settings.js");
+  const { normalizeSettings } = await import("../server/accounts/settings.js");
   const { buildSystemPrompt } = await import("../server/prompt.js");
   const { isHiddenNote } = await import("../server/skrite-opombe.js");
 

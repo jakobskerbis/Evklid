@@ -236,7 +236,7 @@ await import(u("server/kopije.js"));
 const { createApp } = await import(u("server/app.js"));
 await import(u("server/claude.js"));
 await import(u("server/cas.js"));
-await import(u("server/meritev-po-objavi.js"));
+await import(u("server/pilot/meritev-po-objavi.js"));
 faze.uvozi = mem();
 const store = openDb();
 const feedbackFile = path.resolve(path.dirname(process.env.EVKLID_DB), "povratne-informacije.json");
@@ -1549,7 +1549,7 @@ const P_SPOROCILO = "Kako rešim enačbo 3(x − 2) = 2x + 5? Ne vem, kaj naredi
 async function napolniUcenca(s, u) {
   const r0 = await u.z(`/api/students/${u.sid}`, { method: "PUT", body: { settings: { interests: [], game_childhood: [], tour_version: 99 } } });
   if (r0.status !== 200) throw new Error(`nastavitve ${r0.status}`);
-  // Tedenska anketa (server/anketa-teden.js) se po tednu uporabe enkrat odpre čez Učno pot: kot da jo je učenec že odložil.
+  // Tedenska anketa (server/pilot/anketa-teden.js) se po tednu uporabe enkrat odpre čez Učno pot: kot da jo je učenec že odložil.
   await u.z(`/api/students/${u.sid}/anketa-teden/pozneje`, { method: "POST", body: {} });
   const pot = (await u.z(`/api/students/${u.sid}/path`)).json();
   const teme = pot.units.flatMap((x) => x.topics).filter((t) => t.practice);

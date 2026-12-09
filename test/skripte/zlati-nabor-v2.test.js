@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { MERILA, SKUPINE, SKUPINE_V2, ZAUPNE, JAVNE, sestaviPrimere, vprasanjeOcenjevalcu } from "../../scripts/zlati-nabor-ocena.mjs";
 import { jeSifrirano } from "../../scripts/preizkus3-sifra.mjs";
 import { izmeri, povzemi } from "../../scripts/pokritost-sodbe.mjs";

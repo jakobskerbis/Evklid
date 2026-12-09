@@ -1,10 +1,10 @@
 // Kateri modeli obstajajo: datoteke telesa (velikost in različica za napredek prenosa in predpomnilnik) in modeli iz
 // kode po področjih (public/3d/modeli/<podrocje>/index.js, docs/3d.md). Strežnik pove, katera področja že obstajajo
-// (server/tri-d.js), zato uvozimo samo ta; področje, ki ga ni ali se ne naloži, tiho preskočimo.
+// (server/orodja/tri-d.js), zato uvozimo samo ta; področje, ki ga ni ali se ne naloži, tiho preskočimo.
 import { PODROCJA } from "./pogodba.js";
 import { jsonAliNic } from "../odgovor.js";
 
-// Seznam datotek in področij (server/tri-d.js); brez povezave zadnja shranjena kopija (service worker).
+// Seznam datotek in področij (server/orodja/tri-d.js); brez povezave zadnja shranjena kopija (service worker).
 let seznamObljuba = null;
 export function seznamDatotek() {
   // Neuspeh (npr. minuta izpada med objavo) se ne zapomni: naslednji klic poskusi znova; napaka: true za stran /3d.

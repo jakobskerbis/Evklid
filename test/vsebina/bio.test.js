@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { pathKeyFor, topicOrder, listPaths } from "../../server/curriculum.js";
 import { generateTask, hasGenerator } from "../../server/practice/index.js";
 import { simsForTopic } from "../../public/sim/katalog.js";

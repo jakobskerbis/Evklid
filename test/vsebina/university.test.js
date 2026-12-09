@@ -6,7 +6,7 @@ import { Progress } from "../../server/progress.js";
 import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFor, slugify, studyProgramPrompt, topicOrder, uniTopicIds } from "../../server/curriculum.js";
 import { PROGRAMS, UNI_PATHS } from "../../server/university-data.js";
 import { COURSE_EXTENSIONS } from "../../server/university-razsiritve.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
 import { GENERATORS, generateTask, hasGenerator } from "../../server/practice/index.js";
 import { checkAnswer, roundHalfUp, fmt } from "../../server/practice/check.js";

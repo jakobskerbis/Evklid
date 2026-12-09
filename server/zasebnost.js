@@ -3,7 +3,7 @@
 import { seal, unseal, isEncrypted, currentKeyId, encryptionOn, blindIndex, warnIfNoKey, SEALED, encryptionStats, openFlag } from "./crypto-polje.js";
 import { normCard } from "./flashcards.js";
 import { audit, ensureAuditTable } from "./dnevnik-dostopov.js";
-import { PHOTO_MAX_DAYS, dropFormerPhotos } from "./pilot-naloge.js";
+import { PHOTO_MAX_DAYS, dropFormerPhotos } from "./pilot/pilot-naloge.js";
 import { pocistiStare } from "./kopije.js";
 import { eraseAccount } from "./accounts/izbris.js";
 import { pocistiPriprave } from "./priprava/ciscenje.js";

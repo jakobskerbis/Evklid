@@ -55,8 +55,8 @@ test("ime skupine: strežnik zavrne kontakte pri skupini prijateljev, razredu in
   } finally {
     server.close();
   }
-  // Učiteljev razred z računom: isto preverjanje (server/schools.js).
-  assert.match(fs.readFileSync(new URL("../../server/schools.js", import.meta.url), "utf8"), /nameHasContact\(name\)/);
+  // Učiteljev razred z računom: isto preverjanje (server/accounts/schools.js).
+  assert.match(fs.readFileSync(new URL("../../server/accounts/schools.js", import.meta.url), "utf8"), /nameHasContact\(name\)/);
 });
 
 test("ime skupine: opozorilo v vseh 33 jezikih", () => {

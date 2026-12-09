@@ -65,7 +65,7 @@ Dogovori:
 ## November 2026, 10.–24.
 
 - **D037** 2026-11-10. Ustno spraševanje (PR #564). Zapis: »j potrdil 10. 11. z vsemi priporočili«; stikalo starša za mlajše od 15 »velja povsod, tudi za mikrofon«; predaja istega dne: »brskalnikov govor (brez OpenAI)«. [predlog s priporočili: izbral priporočila] Vir: PR #564; server/ustno-api.js:491; predaja v D047.
-- **D038** 2026-11-10. Moji zapiski (PR #563). Zapis: »j potrdil vsa priporočila 10. 11.«; besedilo se shrani »samo, če učenec izbere »To so moji zapiski – shrani««; »Rokopis bere Sonnet … dokler ne izmerimo Haikuja«. [izbral priporočila] Vir: PR #563; server/zapiski.js:15,43,462.
+- **D038** 2026-11-10. Moji zapiski (PR #563). Zapis: »j potrdil vsa priporočila 10. 11.«; besedilo se shrani »samo, če učenec izbere »To so moji zapiski – shrani««; »Rokopis bere Sonnet … dokler ne izmerimo Haikuja«. [izbral priporočila] Vir: PR #563; server/orodja/zapiski.js:15,43,462.
 - **D039** 2026-11-10. Meritev natančnosti z modelom. j: »meri tudi s programom«. Vir: PR #555.
 - **D040** 2026-11-10. Slike iz znakov v lekcijah. Zapis: »Never draw with characters in a ``` block (j, 2026-11-10)«; najprej vzorec 10 risb, nato po j-jevi potrditvi. Vir: docs/kakovost.md:23; #539 #issuecomment-6765284246.
 - **D041** 2026-11-10. Ponudbe med pilotom. Zapis: »V pilotu brez nakupa darilne kode in brez »Podari Evklid« (j 2026-11-10)«. Vir: server/accounts/index.js:2022.
@@ -191,7 +191,7 @@ Dogovori:
 - **D155** 2026-11-26. Register revizije se razhaja z GitHubom. j: »Redno usklajuj revizijski register z dejanskim stanjem GitHuba«. Vir: .github/workflows/revizija-stanje.yml:1–3.
 - **D156** 2026-11-26. Poročila meritev. j: »pri vseh meritvah navedi ustrezen imenovalec in interval zaupanja«; zapis: »(mesečna meja za plačljive meritve: 60 $, j 26. 11. 2026)«. Vir: docs/meritve/README.md:44; PR #1136.
 - **D157** 2026-11-26. Gumb »Podobna naloga«. Kartica »Samo ista šola«; »(j 26. 11.: ponovitev iz nižjega letnika iste šole da, OŠ za dijaka ne)«; »vklop odloči j« po meritvi. Vir: PR #1153; docs/odpri.md:40.
-- **D158** 2026-11-26. Preizkus učinka pilota. Zapis: »Brez pomoči (j 26. 11. 2026 …): navodilo pove, da kandidat rešuje sam«. Vir: server/pilot-ucinek.js:14.
+- **D158** 2026-11-26. Preizkus učinka pilota. Zapis: »Brez pomoči (j 26. 11. 2026 …): navodilo pove, da kandidat rešuje sam«. Vir: server/pilot/pilot-ucinek.js:14.
 - **D159** 2026-11-26. Načrt 9,5 je bil le v zasebnem artefaktu. Zapis: »načrt 9,5 je zdaj berljiv v repozitoriju (na j-jevo zahtevo, 26. 11.)«; »Seznam za B gre j-ju v potrditev, preden kdorkoli spremeni kodo.«; uskladitev poročil, odstranitev podvojenega. Vir: #539 #issuecomment-7186620675.
 - **D160** 2026-11-26. Varne objave za pilot. j: »Vzpostavi postopno uvajanje produkcijskih sprememb in možnost hitre vrnitve na prejšnjo različico.«; kartica »Nočno okno med pilotom« → do 10. 12. objava takoj, od 10. 12. samo 3–5 h, [nujno] in ročni zagon takoj, VRNI_NA. Vir: PR #1139; scripts/render-objava.js:16.
 - **D161** 2026-11-26. Varnostni pregled K-13 (država za cene). j: »Evri za vse do zanesljivega vira«; »Popravi vse štiri zdaj«. Vir: PR #1141.

@@ -7,7 +7,7 @@ import { createApp } from "../../server/app.js";
 import { Progress } from "../../server/progress.js";
 import { pathKeyFor } from "../../server/curriculum.js";
 import { generateTask, hasGenerator } from "../../server/practice/index.js";
-import { genericAnswer } from "../../server/reports.js";
+import { genericAnswer } from "../../server/pilot/reports.js";
 
 // Pravilen odgovor naloge kot niz, kot bi ga vpisal učenec.
 const rightAnswer = (a) =>

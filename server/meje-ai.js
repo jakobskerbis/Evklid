@@ -20,7 +20,7 @@ import {
 } from "./accounts/plans.js";
 import { STOPNJE } from "../public/stopnja.js";
 import { CREDIT_PACKS, creditUsdFor } from "./placila/krediti.js";
-import { SCHOOL_LICENCE_PRICES, maxAiCapUsd } from "./schools.js";
+import { SCHOOL_LICENCE_PRICES, maxAiCapUsd } from "./accounts/schools.js";
 
 const num = (k, d) => {
   const v = Number(process.env[k]);

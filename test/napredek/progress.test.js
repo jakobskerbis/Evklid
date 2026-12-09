@@ -5,7 +5,7 @@ import { Progress, RULES } from "../../server/progress.js";
 import { getTopic } from "../../server/curriculum.js";
 import { roundHalfUp, fmt } from "../../server/practice/check.js";
 import { windowHistory } from "../../server/usage.js";
-import { nowParts } from "../../server/schedule.js";
+import { nowParts } from "../../server/orodja/schedule.js";
 
 function correctInput(a) {
   if (a.type === "number") return (a.decimals != null ? fmt(roundHalfUp(a.value, a.decimals), a.decimals) : fmt(a.value)) + (a.unit ? " " + a.unit : "");

@@ -624,7 +624,7 @@ test("ena ponudba: s ponudbo paketa pred testom račun ne ponudi dokupa; naročn
     const ana = kid("Ana", "FAKS", YEAR - 20);
     // Test čez 5 dni v Urniku.
     const date = new Date(Date.now() + 5 * day).toISOString().slice(0, 10);
-    const { Schedules } = await import("../../server/schedule.js");
+    const { Schedules } = await import("../../server/orodja/schedule.js");
     const sch = new Schedules(db);
     const cur = sch.get(ana);
     sch.save?.(ana, { ...cur, events: [...(cur.events || []), { id: "t1", name: "Kolokvij", date, kind: "test" }] });

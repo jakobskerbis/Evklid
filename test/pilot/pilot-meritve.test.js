@@ -1,15 +1,15 @@
-// Meritve pilota (N-09, server/pilot-meritve.js): vrnitev po 7, 14 in 30 dneh od začetka v pilotu, samostojnost
+// Meritve pilota (N-09, server/pilot/pilot-meritve.js): vrnitev po 7, 14 in 30 dneh od začetka v pilotu, samostojnost
 // (pravilno v 1. poskusu brez namiga in brez vprašanja inštruktorju), napake po temah, strošek AI na učenca. Samo
 // člani, brez imen, vse šele od 5 učencev; čas prvega odgovora (tasks.answered_at) je v izvozu in se izbriše s profilom.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotMetrics, pilotMetricsWeekly, PRAG } from "../../server/pilot-meritve.js";
-import { growthReport } from "../../server/rast.js";
+import { pilotMetrics, pilotMetricsWeekly, PRAG } from "../../server/pilot/pilot-meritve.js";
+import { growthReport } from "../../server/pilot/rast.js";
 import { EUR_PER_USD } from "../../server/usage.js";
 import { getTopic } from "../../server/curriculum.js";
-import { pilotTasksReport, pilotTasksMarkdown } from "../../server/pilot-naloge.js";
+import { pilotTasksReport, pilotTasksMarkdown } from "../../server/pilot/pilot-naloge.js";
 
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 const DAY = 86400000;

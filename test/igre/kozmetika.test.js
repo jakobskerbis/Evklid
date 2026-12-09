@@ -7,8 +7,8 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { summaryMarkdown, normalizeFeedback, purgeOldWishes } from "../../server/feedback.js";
-import { Avatars, exportTokenOk } from "../../server/avatar.js";
+import { summaryMarkdown, normalizeFeedback, purgeOldWishes } from "../../server/pilot/feedback.js";
+import { Avatars, exportTokenOk } from "../../server/igre/avatar.js";
 import { ADDED, ITEM, isNew, isNewDate } from "../../public/avatar.js";
 
 // Tedenske posodobitve kozmetike (j, 30. 10. 2026; docs/kozmetika-posodobitve.md).

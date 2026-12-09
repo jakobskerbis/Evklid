@@ -12,7 +12,7 @@
 //
 // Zakaj nov modul (pravilo obsega kode, docs/pregled.md §1): paper-context.js gradi opombo iz podatkov pole in rešitve,
 // ta iz kataloga poskusov in modelov (server/odpri.js); skupna je le oblika ovoja, ki je ena vrstica.
-import { cleanText } from "./settings.js";
+import { cleanText } from "./accounts/settings.js";
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../public/sim/katalog.js";
 import { getTopic } from "./curriculum.js";
 import { allModels, atlasNames } from "./odpri.js";
@@ -97,7 +97,7 @@ export async function ucniKontekst(k, { canOpen = null, myPath = "" } = {}) {
     const key = typeof k.sourceId === "string" && k.sourceId.length <= 120 ? k.sourceId : "";
     const x = key && labExperiments().find((e) => e.key === key);
     if (!x) return "";
-    // Poskus je odklenjen, če je odklenjena vsaj ena njegova tema (server/laboratorij.js); sicer ni opombe.
+    // Poskus je odklenjen, če je odklenjena vsaj ena njegova tema (server/orodja/laboratorij.js); sicer ni opombe.
     if (canOpen && !x.topics.some((tp) => canOpen(tp.id))) return "";
     // Tema: na učenčevi poti in odklenjena, sicer nobena (pregled 3: prva tema poskusa je lahko druge stopnje ali pojava).
     const t = x.topics.map((tp) => getTopic(tp.id)).find((tp) => tp && tp.path === myPath && (!canOpen || canOpen(tp.id))) || null;

@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { scrubName, exportReports, ensureReportsTable } from "../../server/reports.js";
+import { scrubName, exportReports, ensureReportsTable } from "../../server/pilot/reports.js";
 import { ownerOnly } from "../../server/accounts/account-lock.js";
 import { zazeniStreznik } from "../pomocniki/zagon-streznika.js";
 

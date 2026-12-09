@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildSystemPrompt, systemBlocks, SPLIT_MARKER } from "../../server/prompt.js";
 import { readFileSync } from "node:fs";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 test("static part of the prompt is identical for every student and goes first", () => {
   const a = buildSystemPrompt({ settings: normalizeSettings({ subject: "FIZ", curriculum_level: "2. letnik" }), studentName: "Zarja", weaknesses: ["ulomki z neznanko"] });

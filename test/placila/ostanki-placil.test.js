@@ -69,7 +69,7 @@ test("šolska licenca: v mejo AI šole šteje samo poraba učencev z mestom lice
   const lic = { schoolId: 7, schoolName: "OŠ Test", licenceId: 70, plan: "class", aiCapUsdMonth: 10 };
   const access = (_db, id) => (ids.slice(0, 2).includes(id) ? lic : null);
   const students = () => ids;
-  // Vir z mesti (kot server/schools.js) in vir brez njih (šteje access()).
+  // Vir z mesti (kot server/accounts/schools.js) in vir brez njih (šteje access()).
   for (const source of [{ access, students, seats: () => 2 }, { access, students }]) {
     const src = createSchoolSource(db, { source });
     src.clearCache();
@@ -106,7 +106,7 @@ test("šolska licenca: učenec z mestom v dveh šolah šteje samo v šolo, ki mu
   assert.equal(src.forStudent(cene)[0].ai_spent_usd, 4, "šola 8: samo Cene, Bor ne šteje dvakrat");
 });
 
-test("šolska licenca (pravi vir, server/schools.js): učenec v razredih dveh šol šteje samo v prvo, ki mu da mesto", () => {
+test("šolska licenca (pravi vir, server/accounts/schools.js): učenec v razredih dveh šol šteje samo v prvo, ki mu da mesto", () => {
   const store = openDb(":memory:");
   createApp(store, { accounts: false, scheduler: false, log: { error() {} } }); // ustvari šolske tabele
   const { db } = store;

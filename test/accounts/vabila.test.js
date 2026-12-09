@@ -1,10 +1,10 @@
-// Kode vabila v pilot (server/vabila.js, j 2026-11-15): veljavna / neveljavna, velike in male črke, prazno okolje,
+// Kode vabila v pilot (server/accounts/vabila.js, j 2026-11-15): veljavna / neveljavna, velike in male črke, prazno okolje,
 // omejitev poskusov, javna pot tudi z računi (brez prijave), koda nikoli v dnevniku.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import express from "express";
-import { isInviteCode, inviteCodes, shortInviteCodes, createInviteLimiter, mountInviteApi, LIMITS, MIN_CODE } from "../../server/vabila.js";
+import { isInviteCode, inviteCodes, shortInviteCodes, createInviteLimiter, mountInviteApi, LIMITS, MIN_CODE } from "../../server/accounts/vabila.js";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 

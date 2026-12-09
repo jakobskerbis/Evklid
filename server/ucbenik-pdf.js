@@ -8,7 +8,7 @@
 // Pristnost: kazalo izdaje velja samo s potrdilom o izvoru, ki dokazuje, da ga je izdal ta delovni tok na veji main
 // (server/pdf-potrdilo.js); vsak PDF se primerja s SHA-256 iz kazala. Brez skrivnosti.
 // Besedilo lekcij je brezplačno in javno (pot /ucbenik je brez prijave, repozitorij je javen), zato so datoteke
-// izdaje lahko javne. Strežnik jih vseeno streže sam, za istim skupnim geslom kot /ucbenik (server/gate.js).
+// izdaje lahko javne. Strežnik jih vseeno streže sam, za istim skupnim geslom kot /ucbenik (server/accounts/gate.js).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

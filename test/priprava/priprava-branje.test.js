@@ -1,5 +1,5 @@
 // Priprava na test PR 3b: branje fotografij vira z modelom (server/priprava/poti.js …/preberi), ista meja strani in
-// trda meja AI kot »Moji zapiski« (server/zapiski.js). Model je tu nadomeščen (readFn); pravi klic ni v testih.
+// trda meja AI kot »Moji zapiski« (server/orodja/zapiski.js). Model je tu nadomeščen (readFn); pravi klic ni v testih.
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -7,7 +7,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { cleanRead } from "../../server/zapiski.js";
+import { cleanRead } from "../../server/orodja/zapiski.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 const quiet = { log() {}, info() {}, warn() {}, error() {} };

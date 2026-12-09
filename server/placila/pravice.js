@@ -76,7 +76,7 @@ export function schoolCovers(s, topicId) {
   if (!t) return false;
   const [subject, school, grade] = String(t.path).split("-");
   if (school !== "OS" && school !== "SS") return false;
-  // Stopnja šole (OS/SS) iz server/schools.js: razred »1« OŠ ni 1. letnik SŠ.
+  // Stopnja šole (OS/SS) iz server/accounts/schools.js: razred »1« OŠ ni 1. letnik SŠ.
   if (s.stage && String(s.stage).toUpperCase() !== school) return false;
   const subjects = list(s.subjects);
   const grades = list(s.grades);

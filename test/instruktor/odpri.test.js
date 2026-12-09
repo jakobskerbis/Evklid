@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { parseOpenBlocks, parseSet, parseSketch, resolveOpen, _test } from "../../server/odpri.js";
 import { stripMeta, createStreamFilter } from "../../server/meta.js";
 import { buildSystemPrompt, SPLIT_MARKER } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 const FIZ8 = { subject: "FIZ", curriculum_level: "8. razred", school_system: "SI" };
 const MAT9 = { subject: "MAT", curriculum_level: "9. razred", school_system: "SI" };

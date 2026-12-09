@@ -1,4 +1,4 @@
-// Poti ustnega spraševanja (server/ustno.js). Zvok nikoli ne pride sem: samo besedilo, ki ga učenec pred oddajo
+// Poti ustnega spraševanja (server/orodja/ustno.js). Zvok nikoli ne pride sem: samo besedilo, ki ga učenec pred oddajo
 // vidi in lahko popravi. Strošek gre skozi iste meje AI kot inštruktor (server/usage.js hold, server/meje-ai.js),
 // spraševanje šteje kot USTNO_QUESTIONS vprašanj na dan (accounts: brezplačni paket 3 od 10). Ne gre v lige, učitelj
 // ga ne vidi; prepis se hrani kot pogovor (šifrirano, kot drugi pogovori). Ugovor »Ne strinjam se« gre v prijave napak.
@@ -8,7 +8,7 @@ import { getTopic, pathKeyFor } from "./curriculum.js";
 import { loadLesson } from "./textbook.js";
 import { hasGenerator } from "./practice/index.js";
 import { lessonForQuestion } from "./lekcija-za-vprasanje.js";
-import { cleanText } from "./settings.js";
+import { cleanText } from "./accounts/settings.js";
 import { seal, sealJson, unsealJson } from "./crypto-polje.js";
 import { callMaxUsd } from "./meje-ai.js";
 import { lokalnaVrsta, nujnoZa } from "./nujno.js";
@@ -17,7 +17,7 @@ import { speakMarkdown, govorMp3, glasUrl } from "./govor.js";
 import {
   pickQuestions, publicQuestion, forSpeech, gradeUser, reviewUser, callModel, pointsFrom, resultStatus, score, better, cleanFollowup, cleanFeedback,
   GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_MODEL, USTNO_REVIEW_MODEL, GRADE_MAX_TOKENS, REVIEW_MAX_TOKENS, USTNO_QUESTIONS, COUNTS, MAX_ANSWER, MAX_APPEALS, POINTS,
-} from "./ustno.js";
+} from "./orodja/ustno.js";
 
 const bytes = (s) => Buffer.byteLength(String(s ?? ""), "utf8");
 // Rezerva klica: vhod = bajti (zgornja meja žetonov), izhod = max_tokens (server/meje-ai.js).

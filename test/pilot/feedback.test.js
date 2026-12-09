@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { normalizeFeedback, summarize, summaryMarkdown, areasOf } from "../../server/feedback.js";
+import { normalizeFeedback, summarize, summaryMarkdown, areasOf } from "../../server/pilot/feedback.js";
 
 async function withServer(fn, opts = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-fb-"));

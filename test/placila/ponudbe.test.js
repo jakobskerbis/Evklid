@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { offerPolicy, inLesson } from "../../server/placila/ponudbe.js";
-import { nowParts } from "../../server/schedule.js";
+import { nowParts } from "../../server/orodja/schedule.js";
 
 const YEAR = new Date().getFullYear();
 const day = (n) =>

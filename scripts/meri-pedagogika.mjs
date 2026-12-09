@@ -73,7 +73,7 @@ const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 
 const nastavitve = () => normalizeSettings({ educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik OR", subject: "MAT", solving_mode: "A" });
 const { model, max_tokens } = modeParams(NACIN);

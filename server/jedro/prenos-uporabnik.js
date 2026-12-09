@@ -1,5 +1,5 @@
 // Prenosi z naslova, ki ga vpiše uporabnik (točka A4): en modul za vse take prenose (zdaj uvoz koledarja .ics,
-// server/schedule.js). Samo https na vratih 443, brez uporabniškega imena in gesla, samo javni naslovi, brez
+// server/orodja/schedule.js). Samo https na vratih 443, brez uporabniškega imena in gesla, samo javni naslovi, brez
 // preusmeritev, z mejo velikosti (tudi po razširjanju gzip/br) in časa.
 // Naslov se preveri tudi ob samem povezovanju (lookup v https.request), ne samo pred njim: DNS rebinding (ob drugem
 // poizvedovanju drug, zaseben odgovor) zato ne pomaga. Napake imajo code: ZASEBNI, NI_NASLOVA, PREVELIK, STATUS, NASLOV, CAS (rok).

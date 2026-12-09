@@ -1,4 +1,4 @@
-// Samodejna meritev po objavi (server/meritev-po-objavi.js): varovalke stroška AI brez klicev API.
+// Samodejna meritev po objavi (server/pilot/meritev-po-objavi.js): varovalke stroška AI brez klicev API.
 // Zagon skripte je vstavljen (zagon), zato nič ne kliče modela.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import {
   zaženi, odlociZagon, izberiIdje, idjiKroga, isoTeden, vklopljeno, porabaTedna, preberiStanje,
   vpisiVKnjigo, porabaKnjige,
   MAX_ZAGON_USD, MAX_TEDEN_USD, MAX_PRIMEROV, PONOVI,
-} from "../../server/meritev-po-objavi.js";
+} from "../../server/pilot/meritev-po-objavi.js";
 
 const KROG_MD = `# Spremembe\n\n## 2026-11-12: preverjevalec kartic\n\n- \`--samo NAPACNO/ne-sme\`\n\n## 2026-11-12: natančnost, krog 8 – x\n\n- Ponovna meritev: \`node scripts/primerjava-modelov.js --s-preverjanjem --samo KEM-OS-8/formule-spojin,KEM-OS-8/nekovine --ponovi 4\`.\n\n## 2026-11-11: natančnost, krog 7\n\n- \`--samo STARO/x\`\n`;
 
@@ -285,7 +285,7 @@ test("pravi zagon skripte: proces počaka na meritev (brez izhodne kode 13 in ub
   // Nadomestna »meritev«: počaka 300 ms in zapiše izid; z child.unref() bi starš končal prej (koda 13) in jo ubil.
   fs.writeFileSync(path.join(root, "lazna-meritev.mjs"), `import fs from "node:fs";\nconst i = process.argv.indexOf("--izid-json");\nsetTimeout(() => fs.writeFileSync(process.argv[i + 1], "{}"), 300);\n`);
   const izid = path.join(root, "izid.json");
-  const modul = new URL("../../server/meritev-po-objavi.js", import.meta.url).href;
+  const modul = new URL("../../server/pilot/meritev-po-objavi.js", import.meta.url).href;
   const koda = `const { zaženiSkripto } = await import(${JSON.stringify(modul)});
 const r = await zaženiSkripto({ idji: ["X/y"], maxUsd: 1, izidFile: ${JSON.stringify(izid)}, logFile: ${JSON.stringify(path.join(root, "m.log"))}, root: ${JSON.stringify(root)}, skripta: "lazna-meritev.mjs" });
 console.log(JSON.stringify(r));`;

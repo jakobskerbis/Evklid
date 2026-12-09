@@ -502,7 +502,7 @@ test("zasebnost.html: urnik je opisan, dnevnik dostopov pove zgoščeni naslov I
   assert.doesNotMatch(html, /brez naslova IP/);
   const dnevnik = fs.readFileSync(new URL("../../server/dnevnik-dostopov.js", import.meta.url), "utf8");
   if (/ip_hash/.test(dnevnik)) assert.match(html, /dnevnik dostopov[^.]*zgoščeno vrednost/);
-  const urnik = fs.readFileSync(new URL("../../server/schedule.js", import.meta.url), "utf8");
+  const urnik = fs.readFileSync(new URL("../../server/orodja/schedule.js", import.meta.url), "utf8");
   assert.match(urnik, /60 \* 86400000/, "rok 60 dni v obvestilu velja");
 });
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { messageCode, parseMessageCode } from "../../server/reports.js";
+import { messageCode, parseMessageCode } from "../../server/pilot/reports.js";
 
 // Napaka, ki je koda ne ujame (račun ni zapisan v $…$); ujela bi jo AI pregleda. Model imena ne pozna in nagovori z
 // oznako {{IME}} (server/ime-oznaka.js, #845); odgovor z imenom v besedilu se ne shrani za druge.

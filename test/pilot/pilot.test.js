@@ -1,9 +1,9 @@
-// Merjenje v pilotu (server/pilot.js): vprašanja na dan, strošek AI na učenca, obiski strani za starše.
+// Merjenje v pilotu (server/pilot/pilot.js): vprašanja na dan, strošek AI na učenca, obiski strani za starše.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotReport } from "../../server/pilot.js";
+import { pilotReport } from "../../server/pilot/pilot.js";
 
 test("pilot report: questions per day, AI cost per student, parent page visits; admin only", async () => {
   const store = openDb(":memory:");
@@ -41,7 +41,7 @@ test("pilot report: questions per day, AI cost per student, parent page visits; 
     await fetch(`${base}/starsi.html`, { headers: { ...ua, "Sec-Purpose": "prefetch;prerender" } });
     await fetch(`${base}/placaj.html`, { headers: ua });
     await fetch(`${base}/index.html`, { headers: ua });
-    assert.equal((await fetch(`${base}/sole`, { headers: ua })).status, 200); // stran za šole (server/sole.js)
+    assert.equal((await fetch(`${base}/sole`, { headers: ua })).status, 200); // stran za šole (server/accounts/sole.js)
     assert.equal((await fetch(`${base}/sole.html?x`, { headers: ua })).status, 200);
     assert.equal((await fetch(`${base}/sole-ni`, { headers: ua })).status, 404);
     await new Promise((r) => setTimeout(r, 20)); // števec piše ob koncu odgovora

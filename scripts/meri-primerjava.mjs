@@ -74,7 +74,7 @@ const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 
 const nastavitve = (t) =>
   normalizeSettings({ educational_track: "SREDNJA_SOLA", curriculum_level: `4. letnik ${t.raven === "višja" ? "VR" : "OR"}`, subject: "MAT", solving_mode: "A" });

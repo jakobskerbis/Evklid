@@ -2,7 +2,7 @@
 // ~1.000 registriranih, ≥ 40 % vrnitev po 7 dneh in ~150 »bi plačal«; docs/marza-in-sp.md, poročilo »Evklid – finančna
 // vzdržnost«). Dokler prava plačila niso odprta, lahko polnoleten imetnik računa v zavihku Račun izbere »Obvesti me,
 // ko bo naročnina odprta«. Shrani se samo čas izbire na obstoječem računu (parents.predprijava_at): brez novih osebnih
-// podatkov, brez plačila in brez obveznosti. Skrbnik vidi samo skupno število (server/rast.js growthReport).
+// podatkov, brez plačila in brez obveznosti. Skrbnik vidi samo skupno število (server/pilot/rast.js growthReport).
 // Pošiljanja e-pošte ob odprtju tu ni: to bo ločen korak z odobritvijo j, ko bodo plačila odprta. Ta korak mora po
 // pošiljanju nastaviti predprijava_at = NULL, kot obljublja public/zasebnost.html.
 // Preklic (GDPR čl. 7(3)) deluje vedno, tudi ko se ponudba ne pokaže več (plačila odprta, plačnik, pilot).

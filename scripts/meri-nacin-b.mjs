@@ -11,7 +11,7 @@ import fs from "node:fs";
 import { buildSystemPrompt, loadTemplate } from "../server/prompt.js";
 import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
 import { callMaxUsd } from "../server/meje-ai.js";
-import { normalizeSettings } from "../server/settings.js";
+import { normalizeSettings } from "../server/accounts/settings.js";
 import { SETTINGS_TOOLS } from "../server/chat-settings.js";
 import { createStreamFilter, stripMeta, stripChoices } from "../server/meta.js";
 
