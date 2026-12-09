@@ -105,8 +105,19 @@ test("ledvica m4: žili sta zlito votlo drevo z vejami (svetlina je luknja obris
       const naj = Math.max(...pl.map(Math.abs));
       // zunanji obris debla in v njem svetlina (druga največja zanka), ki sega skoraj po vsej dolžini: prerezana vzdolž.
       // Krog r4 (ledvica-sinus.mjs): obris obsega še segmentne, medlobarne in ločne veje, zato je delež svetline debla manjši.
+      // Pregled PR: izmerjeno 0,85 (arterija) in 0,91 (vena); meja 0,5 (prej 0,12) ujame zaprto ali zoženo svetlino.
       const ur = pl.map(Math.abs).sort((x, y) => y - x);
-      assert.ok(ur.length >= 2 && ur[0] === naj && ur[1] > 0.12 * naj, `${f}: ${node.getName()} ploščine ${pl.map((p) => (p * 1e6).toFixed(1))}`);
+      assert.ok(ur.length >= 2 && ur[0] === naj && ur[1] > 0.5 * naj, `${f}: ${node.getName()} ploščine ${pl.map((p) => (p * 1e6).toFixed(1))}`);
+      // svetlina (druga največja zanka) leži v zunanjem obrisu debla (ne ločena cev ob njem)
+      const zunanja = zanke[pl.findIndex((p) => Math.abs(p) === ur[0])];
+      const svetlina = zanke[pl.findIndex((p) => Math.abs(p) === ur[1])];
+      const vZanki = ([x, y], z) => {
+        let v = false;
+        for (let a = 0, b = z.length - 1; a < z.length; b = a++) if (z[a][1] > y !== z[b][1] > y && x < ((z[b][0] - z[a][0]) * (y - z[a][1])) / (z[b][1] - z[a][1]) + z[a][0]) v = !v;
+        return v;
+      };
+      const zunaj = svetlina.filter((t) => !vZanki(t, zunanja)).length;
+      assert.ok(zunaj === 0, `${f}: ${node.getName()} ${zunaj} od ${svetlina.length} točk svetline zunaj obrisa`);
     }
     assert.equal(zil, 2, f);
     // nadledvičnica: polmesec (dolga in ploska), ne kapa: razmerje najdaljša / najkrajša stranica škatle
