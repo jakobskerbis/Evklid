@@ -69,7 +69,7 @@ test("logo: server-rendered HTML pages link the versioned icons (server/jedro/ik
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".js") ? [path.join(d, e.name)] : []));
   for (const f of walk(path.join(ROOT, "server"))) {
     const rel = path.relative(ROOT, f);
-    if (rel === path.join("server", "accounts", "email.js") || rel === path.join("server", "ikone.js")) continue;
+    if (rel === path.join("server", "accounts", "email.js") || rel === path.join("server", "jedro", "ikone.js")) continue;
     const src = fs.readFileSync(f, "utf8");
     if (!/<!doctype html/i.test(src)) continue;
     assert.ok(src.includes("IKONE_HEAD") || /rel="icon"[^>]+href="\/icons\/[\w.-]+\?v=/.test(src), `${rel}: HTML stran brez ikon (uporabi IKONE_HEAD iz server/jedro/ikone.js)`);
