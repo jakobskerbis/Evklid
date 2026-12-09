@@ -418,7 +418,7 @@ jobs:
             echo "Razlike ni mogoče izračunati: preverim vse lekcije."; echo "da=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Lekcije, preverjevalnik in njegovi neposredni uvozi (server/vsebina/lesson-check.js, racun.js, textbook.js) ter paketi (katex).
-          vzorec='^(content/lessons/|scripts/(check-lesson\.js|namesti-sympy\.cjs)$|server/(vsebina/(lesson-check|textbook|risbe|curriculum[^/]*|region-curricula)|preverjanje/(lesson-identity|nastevanje)|lesson-math|racun|cas)\.js$|server/cas/|public/(mat/izris|risbe-izris|preveri-se|formula-data|graph/chemcore|graph/pse-data)\.js$|package(-lock)?\.json$|\.github/workflows/testi\.yml$)'
+          vzorec='^(content/lessons/|scripts/(vsebina/check-lesson\.js|namesti-sympy\.cjs)$|server/(vsebina/(lesson-check|textbook|risbe|curriculum[^/]*|region-curricula)|preverjanje/(lesson-identity|nastevanje)|lesson-math|racun|cas)\.js$|server/cas/|public/(mat/izris|risbe-izris|preveri-se|formula-data|graph/chemcore|graph/pse-data)\.js$|package(-lock)?\.json$|\.github/workflows/testi\.yml$)'
           zadetki=$(printf '%s\n' "$datoteke" | grep -E "$vzorec" || true)
           if [ -n "$zadetki" ]; then
             echo "Spremenjeno ($(printf '%s\n' "$zadetki" | wc -l) datotek), npr.:"; printf '%s\n' "$zadetki" | head -5
