@@ -22,7 +22,7 @@ let lastStart = null; // izid zadnjega zagona (true/false), null = še ni bil za
 let failedAt = 0; // po neuspelem zagonu nekaj časa ne poskušamo znova
 let seq = 0;
 // Zahteve brez odgovora zapored (K-04, /healthz/stanje): proces lahko teče in se vseeno zatika ali sesuje ob vsaki
-// zahtevi. Ena sama prepočasna naloga (ogromen izraz) ni izpad, zato šteje šele niz (server/preverjevalniki.js).
+// zahtevi. Ena sama prepočasna naloga (ogromen izraz) ni izpad, zato šteje šele niz (server/jedro/preverjevalniki.js).
 const zahteve = { zapored: 0, razlog: "" };
 const neuspeh = (razlog) => Object.assign(zahteve, { zapored: zahteve.zapored + 1, razlog });
 // Vse zahteve brez odgovora od zagona procesa Node (PV-05): dnevna meritev z --strogo pade, če je SymPy sredi dela

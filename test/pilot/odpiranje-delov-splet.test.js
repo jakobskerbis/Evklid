@@ -1,5 +1,5 @@
 // Točka B2 v brskalniku: odprtje Inštruktorja, zavihkov »Uči se« (Učbenik, Laboratorij, 3D svet) in Iger zabeleži
-// strežnik enkrat na dan in del (server/odpiranje-delov.js); ponovno odprtje istega dne ne pošlje nove zahteve.
+// strežnik enkrat na dan in del (server/jedro/odpiranje-delov.js); ponovno odprtje istega dne ne pošlje nove zahteve.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";

@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { startupFiles } from "../../server/startup-files.js";
+import { startupFiles } from "../../server/jedro/startup-files.js";
 import { shell } from "../../server/textbook-print.js";
 import { pdfTemplateHash, PDF_MERGE_VERSION, PDF_AI_MARK_VERSION } from "../../server/ucbenik-pdf.js";
 import { AI_HEAD, IPTC_AI, PDF_AI_INFO, PDF_AI_XMP } from "../../server/ai-oznaka.js";

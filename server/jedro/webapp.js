@@ -4,15 +4,15 @@
 // - /.well-known/assetlinks.json: povezava z aplikacijo v Google Play (TWA), ko sta v .env
 //   ANDROID_PACKAGE in ANDROID_SHA256 (glej docs/aplikacija.md).
 // - /.well-known/security.txt (RFC 9116): kam prijaviti ranljivost (pregled javnih strani 21. 11. 2026, P11).
-import { BRAND } from "./brand.js";
-import { PROVIDER } from "../public/pristajalna.js";
+import { BRAND } from "../brand.js";
+import { PROVIDER } from "../../public/pristajalna.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import SL from "../public/i18n/sl.js";
-import { UI_LANGUAGES, RTL, detectLanguage, uiChain } from "../public/i18n/languages.js";
+import SL from "../../public/i18n/sl.js";
+import { UI_LANGUAGES, RTL, detectLanguage, uiChain } from "../../public/i18n/languages.js";
 
-const UI_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "i18n", "ui");
+const UI_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "i18n", "ui");
 const KEYS = ["inst.desc", "nav.path", "nav.textbook", "nav.chat", "nav.graph"];
 const cache = new Map();
 

@@ -332,7 +332,7 @@ function toast(msg) {
   toast.timer = setTimeout(() => (t.hidden = true), 4000);
 }
 
-// Pristajalna stran s strežnika (server/pristajalna-takoj.js, public/zacetek.js): renderLanding jo prevzame brez ponovnega
+// Pristajalna stran s strežnika (server/jedro/pristajalna-takoj.js, public/zacetek.js): renderLanding jo prevzame brez ponovnega
 // izrisa; ko aplikacija pokaže kaj drugega (prijava, Učna pot, računi izklopljeni), jo umaknemo.
 export function endPrerenderedLanding() {
   const box = $("#view-auth");

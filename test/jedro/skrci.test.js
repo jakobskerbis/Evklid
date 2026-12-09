@@ -1,4 +1,4 @@
-// Skrčene datoteke JS in CSS (N-08c, server/skrci.js): manjši prenos, ista koda in isti slogi; vendor in sw.js
+// Skrčene datoteke JS in CSS (N-08c, server/jedro/skrci.js): manjši prenos, ista koda in isti slogi; vendor in sw.js
 // nespremenjena, aplikacija se s skrčenimi datotekami odpre brez napak.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -11,8 +11,8 @@ import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import os from "node:os";
 import path from "node:path";
-import { skrciJs, skrciVklopljeno, skrciVrsta } from "../../server/skrci.js";
-import { compressedStatic } from "../../server/compress.js";
+import { skrciJs, skrciVklopljeno, skrciVrsta } from "../../server/jedro/skrci.js";
+import { compressedStatic } from "../../server/jedro/compress.js";
 
 const require = createRequire(import.meta.url);
 

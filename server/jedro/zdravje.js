@@ -14,9 +14,9 @@
 // ostane ločen, ker teče po urniku in šteje znesek, tu pa se odziva na dogodke.
 import fs from "node:fs";
 import path from "node:path";
-import { BRAND } from "./brand.js";
-import { Mailer, layout, esc } from "./accounts/email.js";
-import { emailList, isPilotParent, pilotLastDay, pilotDaysLeft } from "./accounts/pilot-meja.js";
+import { BRAND } from "../brand.js";
+import { Mailer, layout, esc } from "../accounts/email.js";
+import { emailList, isPilotParent, pilotLastDay, pilotDaysLeft } from "../accounts/pilot-meja.js";
 
 const KV_KEY = "zdravje";
 const MIN = 60_000;

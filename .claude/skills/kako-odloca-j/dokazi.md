@@ -88,7 +88,7 @@ Dogovori:
 - **D058** 2026-11-15. Hitrost aplikacije. j: »vse se ob kliku odpre takoj, razen kjer to ni mogoče«. Vir: public/kliki.js:1.
 - **D059** 2026-11-15. Priprava na zaprt pilot. Zapis: »Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in plačila, brez novih funkcij.« Vir: docs/pilot-pripravljenost.md:3–4.
 - **D060** 2026-11-15 do 2026-11-17. Pot novega učenca do plačila. j: »Da, popravi«; »Da, začni«; zapis: »(j je potrdil 2026-11-15): … povezava za plačilo pa gre staršu.« Vir: PR #748, #749, #757, #820.
-- **D061** 2026-11-16. Pravne strani še niso pregledane. Zapis: »Osnutki do pregleda pravnika (j 2026-11-16): … (meta robots noindex).« Vir: server/vidnost.js:55.
+- **D061** 2026-11-16. Pravne strani še niso pregledane. Zapis: »Osnutki do pregleda pravnika (j 2026-11-16): … (meta robots noindex).« Vir: server/jedro/vidnost.js:55.
 - **D062** 2026-11-16 in 2026-11-18. Roki hrambe. Zapis: »j 2026-11-16: brez pogodbe 2 leti po zadnjem stiku, sklenjeno 10 let«; »j 2026-11-16: 5 let po nakupu«; »j 18. 11. 2026 …: 90 dni od dogodka«. Vir: server/zasebnost.js:36,40,43.
 - **D063** 2026-11-16. Geminijev pregled javnih strani. Zapis: »j je izbral nova besedila iz Geminijevega pregleda kot kupec (16. 11.), točke 1, 3, 6, 8 (besedilo) in 10 … Geminijevih napak nismo prepisali«. Vir: PR #784.
 - **D064** 2026-11-16 in 2026-11-17. Lekcije z oznako osnutek. j: »Naj Fable pregleda vse lekcije in jih popravi ter odstrani oznako osnutek«; kartica »Vse s Fable od srede«. Vir: PR #791, #830.

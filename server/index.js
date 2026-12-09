@@ -9,7 +9,7 @@ import { createApp } from "./app.js";
 import { isMockMode, MODEL, zagonBrezAiKljuca } from "./claude.js";
 import { casCheck, casOn } from "./cas.js";
 import { ogrej as ogrejNujno } from "../public/nujno.js";
-import { rokZaustavitveMs } from "./zdravje.js";
+import { rokZaustavitveMs } from "./jedro/zdravje.js";
 
 // Produkcija brez EVKLID_DATA_KEY: osebni podatki bi šli v bazo nešifrirani, zato se strežnik ne zažene.
 const brezKljuca = zagonBrezKljuca();
@@ -45,7 +45,7 @@ const trendsFile = path.resolve(path.dirname(feedbackFile), "kozmetika-trendi.js
 const app = createApp(store, { feedbackFile, trendsFile });
 const port = Number(process.env.PORT || 3000);
 // Nepričakovan ponovni zagon (sesutje, premalo pomnilnika, SIGKILL): oznaka teka ob bazi je ostala od prejšnjega
-// procesa → števec v /healthz/stanje (zagoni) in e-pošta skrbniku (server/zdravje.js).
+// procesa → števec v /healthz/stanje (zagoni) in e-pošta skrbniku (server/jedro/zdravje.js).
 const zdravje = app.locals.zdravje;
 zdravje?.zagon();
 // Nepričakovana napaka (tudi neobravnavana zavrnjena obljuba, ki jo Node privzeto preda sem kot origin
@@ -70,7 +70,7 @@ const server = app.listen(port, (err) => {
   // Preverjanje s SymPy (server/cas.js): proces se zažene takoj, da prvi odgovor ne čaka; v dnevniku je vidno, ali dela.
   if (casOn())
     casCheck("value", ["1+1", "2"]).then((r) => console.log(r.ok === true ? "[evklid] preverjanje s SymPy: deluje" : `[evklid] preverjanje s SymPy ni na voljo (${r.why})`));
-  // Datoteke prvega odprtja strani stisnemo v ozadju takoj po zagonu (server/compress.js).
+  // Datoteke prvega odprtja strani stisnemo v ozadju takoj po zagonu (server/jedro/compress.js).
   const t0 = Date.now();
   app.locals.warmStatic?.()
     .then((n) => console.log(`[evklid] pripravljenih ${n} stisnjenih datotek v ${Date.now() - t0} ms`))
@@ -117,7 +117,7 @@ const server = app.listen(port, (err) => {
 // (pregled #462 K3-5). Vprašanja, ki še čakajo v vrsti za AI, in nova vprašanja med zaustavljanjem takoj dobijo
 // obvestilo o posodobitvi; odgovore, ki po roku še tečejo, prekinemo z istim obvestilom (vprašanje ne šteje v dnevno
 // mejo, server/app.js zaustaviOdgovore) in počakamo največ 2 s, da se zapišejo in pošljejo.
-const ROK_ZAUSTAVITVE_MS = rokZaustavitveMs(); // največ 25 s (Render pošlje SIGKILL po 30 s; server/zdravje.js)
+const ROK_ZAUSTAVITVE_MS = rokZaustavitveMs(); // največ 25 s (Render pošlje SIGKILL po 30 s; server/jedro/zdravje.js)
 let stopping = false;
 function shutdown(signal) {
   if (stopping) return;

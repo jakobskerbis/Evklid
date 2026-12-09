@@ -1,10 +1,10 @@
-// Kratke povezave /pogoji, /zasebnost, /starsi, /garancija in prijazna stran 404 (server/ni-strani.js;
+// Kratke povezave /pogoji, /zasebnost, /starsi, /garancija in prijazna stran 404 (server/jedro/ni-strani.js;
 // pregled celotne aplikacije, 17. 11. 2026: prej »Cannot GET«).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { KRATKE_POTI, KRATKA_SIDRA } from "../../server/ni-strani.js";
+import { KRATKE_POTI, KRATKA_SIDRA } from "../../server/jedro/ni-strani.js";
 import { BRAND } from "../../server/brand.js";
 
 async function withServer(fn) {
@@ -64,7 +64,7 @@ test("kratki naslovi /prijava, /registracija, /cenik, /cene vodijo na sidro (302
 test("vrata z geslom: POST /prijava še vedno prijavi, GET /prijava vodi na začetek", async () => {
   const { passwordGate } = await import("../../server/gate.js");
   const express = (await import("express")).default;
-  const { mountShortLinks } = await import("../../server/ni-strani.js");
+  const { mountShortLinks } = await import("../../server/jedro/ni-strani.js");
   const app = express();
   app.use(passwordGate("skrito-geslo"));
   mountShortLinks(app);

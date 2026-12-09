@@ -7,8 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { startupFiles } from "../../server/startup-files.js";
-import { entryHtml } from "../../server/vstopna-stran.js";
+import { startupFiles } from "../../server/jedro/startup-files.js";
+import { entryHtml } from "../../server/jedro/vstopna-stran.js";
 
 const pub = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public");
 const own = startupFiles(pub, "index.html").filter((u) => u !== "/" && !u.startsWith("/vendor/"));

@@ -11,7 +11,7 @@ import * as T from "../../public/games/topics.js";
 import { META } from "../../public/games/subjects/meta.js";
 import { PACK_FILES } from "../../public/games/subjects/index.js";
 import { backgroundLoadOk } from "../../public/games/stage.js";
-import { startupFiles } from "../../server/startup-files.js";
+import { startupFiles } from "../../server/jedro/startup-files.js";
 
 const PUB = path.resolve("public");
 const PACK_URLS = Object.values(PACK_FILES).map((f) => `/games/subjects/${f}.js`);

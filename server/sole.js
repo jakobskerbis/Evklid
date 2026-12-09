@@ -12,7 +12,7 @@ import { schoolDailyQuestions } from "./placila/pravice.js";
 import { PODARI_MONTHS } from "./placila/podari.js";
 import { TRIAL_DAYS, freeDailyQuestions } from "./accounts/plans.js";
 import { USTNO_QUESTIONS } from "./ustno.js";
-import { IKONE_HEAD } from "./ikone.js";
+import { IKONE_HEAD } from "./jedro/ikone.js";
 
 export const ORDER_STATUSES = ["new", "contacted", "offer_sent", "won", "lost"];
 export const PLAN_LABELS = { class: "Licenca za razrede", school: "Cela šola", pilot: "Pilotna šola" };
@@ -172,7 +172,7 @@ export function solePage({ pilot = true, narocila = soleNarocilaOdprta() } = {})
     .replace(/\{\{([\w.]+)\}\}/g, (m, k) => (k in vars ? esc(vars[k]) : m));
 }
 
-// Stran /sole (pred statičnimi datotekami in za števcem obiskov v pilot.js). /sole.html preusmeri na /sole server/ni-strani.js.
+// Stran /sole (pred statičnimi datotekami in za števcem obiskov v pilot.js). /sole.html preusmeri na /sole server/jedro/ni-strani.js.
 export function mountSolePage(app, store = null) {
   const cached = {};
   app.get("/sole", (_req, res) => {

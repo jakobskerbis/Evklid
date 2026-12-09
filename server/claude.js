@@ -150,7 +150,7 @@ export function zagonBrezAiKljuca(env = process.env) {
   );
 }
 
-// Izid klicev modela za zdravje strežnika (server/zdravje.js, /healthz/stanje → ai): fn({ ok: true }) ali
+// Izid klicev modela za zdravje strežnika (server/jedro/zdravje.js, /healthz/stanje → ai): fn({ ok: true }) ali
 // fn({ ok: false, koda }) s kodo iz apiErrorCode (brez vsebine in brez ključa). Prekinitev učenca ni izid.
 let opazovalecAi = null;
 export function nastaviOpazovalcaAi(fn) {

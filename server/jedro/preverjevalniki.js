@@ -7,9 +7,9 @@
 //          (Straža, scripts/straza.mjs, gleda le cas.deluje: ena prepočasna naloga ne sproži alarma)
 //   lean   dokazi Lean ob lekcijah (lean/Evklid/Lekcije, docs/lean.md): Lean ne teče na strežniku, oznaka »Formalno
 //          dokazano« izhaja iz dokazov v repozitoriju, ki jih preveri CI (lean.yml); nič dokazov → ne dela
-//   model  AI, ki sestavi rešitev (server/zdravje.js ai): sam nikoli ne določi statusa; ob izpadu rešitve ni
-import { casStanje } from "./cas.js";
-import { leanDokazi } from "./oznake-vsebine.js";
+//   model  AI, ki sestavi rešitev (server/jedro/zdravje.js ai): sam nikoli ne določi statusa; ob izpadu rešitve ni
+import { casStanje } from "../cas.js";
+import { leanDokazi } from "../oznake-vsebine.js";
 
 export const NIZ_NEUSPEHOV = 3;
 

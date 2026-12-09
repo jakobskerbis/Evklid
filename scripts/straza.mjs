@@ -22,7 +22,7 @@ async function dobi(pot) {
 // so napaka samo eno uro po dogodku, nato samo opozorilo (docs/spremljanje.md). GitHub urnik zažene le na ~5–10 ur,
 // zato to uro običajno ujame samo zagon po objavi. Strežnik sam pošlje skrbniku e-pošto za strošek AI in preizkus kopije.
 export const SVEZE_MS = 60 * 60 * 1000;
-// Konec pilota (/healthz/stanje → pilot, server/zdravje.js): toliko dni pred zadnjim dnem (0 = zadnji dan) je napaka,
+// Konec pilota (/healthz/stanje → pilot, server/jedro/zdravje.js): toliko dni pred zadnjim dnem (0 = zadnji dan) je napaka,
 // vmes od PILOT_OPOZORILO_DNI naprej samo opozorilo. Napaka ni vsak dan: Straža, ki bi bila rdeča teden dni zapored,
 // bi lastnika navadila na rdečo in skrila druge napake.
 // Tudi na dan napake je to napaka samo ob zagonu po urniku (v praksi 3 na dan), ob ročnem zagonu in lokalno. Pregled
@@ -63,14 +63,14 @@ export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_
     if (sveze(po.zadnjaNapaka)) napake.push(`e-pošta (Resend) ne gre ven: ${po.razlog}`);
     else opozorila.push(`zadnje pošiljanje e-pošte ni uspelo (${po.razlog})`);
   }
-  // Zdravje strežnika (server/zdravje.js): inštruktor AI ne dela, disk skoraj poln, nepričakovan ponovni zagon v zadnji uri.
+  // Zdravje strežnika (server/jedro/zdravje.js): inštruktor AI ne dela, disk skoraj poln, nepričakovan ponovni zagon v zadnji uri.
   if (j.ai?.deluje === false) napake.push(`inštruktor AI ne dela (zadnja napaka: ${j.ai.vrsta}, zaporednih ${j.ai.zapored}; skrbnik dobi e-pošto)`);
   if (j.disk && j.disk.delez >= j.disk.opozorilo) napake.push(`disk z bazo je zaseden ${j.disk.delez} % (prosto ${j.disk.prostoMb} MB)`);
   if (j.zagoni?.zadnji && sveze(j.zagoni.zadnji)) napake.push(`strežnik se je nepričakovano znova zagnal ob ${j.zagoni.zadnji} (${j.zagoni.razlog})`);
   // SymPy (server/cas.js) se ni zagnal: skener in inštruktor preverjata samo numerično, nobena AI rešitev ne more
   // dobiti statusa »Preverjeno« (skener P3-3). Ob zagonu strežnika je deluje še null (se šele zaganja).
   if (j.cas?.vklopljen && j.cas.deluje === false) napake.push("SymPy (točno preverjanje rešitev) na strežniku ne teče: skener lahko pokaže največ »Numerično preverjeno«");
-  // Varnostni pregled sporočil (server/nujno.js): enako pravilo kot koda »varnost« v /healthz/alarm (server/zdravje.js).
+  // Varnostni pregled sporočil (server/nujno.js): enako pravilo kot koda »varnost« v /healthz/alarm (server/jedro/zdravje.js).
   const vp = j.varnostniPregled;
   if (vp?.vklopljen === false) napake.push("varnostni pregled sporočil z AI ne teče (preizkusni način ali EVKLID_VARNOST_VSAKO=0): ostane samo lokalni zaznavalnik");
   if (vp?.nepregledanoZadnjoUro === true) napake.push("v zadnji uri je vsaj eno sporočilo ostalo brez varnostnega pregleda z AI (ponudnik ni odgovoril niti ob ponovitvi ali ni dobroimetja)");

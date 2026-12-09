@@ -1,10 +1,10 @@
-// server/razlicica.js: različica datotek aplikacije (service worker, vstopna stran, glava X-Evklid-App).
+// server/jedro/razlicica.js: različica datotek aplikacije (service worker, vstopna stran, glava X-Evklid-App).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { staticVersion, liveStaticVersion } from "../../server/razlicica.js";
+import { staticVersion, liveStaticVersion } from "../../server/jedro/razlicica.js";
 
 function mapa() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "razlicica-"));

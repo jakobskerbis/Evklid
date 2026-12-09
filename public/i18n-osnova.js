@@ -1,7 +1,7 @@
 // Jezik vmesnika brez vgrajenih slovenskih besedil (osnova za prvi izris aplikacije). Moduli prvega izrisa
-// (server/startup-files.js) uvozijo to datoteko, vsi drugi public/i18n.js, ki doda celo public/i18n/sl.js.
+// (server/jedro/startup-files.js) uvozijo to datoteko, vsi drugi public/i18n.js, ki doda celo public/i18n/sl.js.
 // Zakaj: sl.js je ~75 KB stisnjeno, prvi izris Učne poti pa rabi le del (docs/meritve/prijavljen-mobilno-2026-11-19.md).
-// Strežnik za prijavljenega učenca v stran vstavi besedila, ki jih uporabljajo moduli prvega izrisa (server/i18n-jedro.js,
+// Strežnik za prijavljenega učenca v stran vstavi besedila, ki jih uporabljajo moduli prvega izrisa (server/jedro/i18n-jedro.js,
 // <script id="evklid-sl-jedro">); `ready` se tedaj izpolni takoj, celoten slovar pa app.js naloži po prvem izrisu.
 // Brez jedra (pristajalna stran, stran iz service workerja, druge strani, drug jezik) `ready` počaka cel slovar, kot prej.
 // Modul, ki ni del prvega izrisa, uvozi public/i18n.js: brskalnik ga zažene šele, ko je cel slovar naložen (statičen uvoz),
@@ -45,7 +45,7 @@ export function naloziVse() {
   if (vse) return Promise.resolve();
   return import("./i18n.js").then(() => celSlovar()); // i18n.js ob nalaganju pokliče dodajSlovenscino
 }
-// Jedro s strežnika (server/i18n-jedro.js): samo za slovenščino, enkrat.
+// Jedro s strežnika (server/jedro/i18n-jedro.js): samo za slovenščino, enkrat.
 function beriJedro() {
   try {
     const el = typeof document !== "undefined" && document.getElementById("evklid-sl-jedro");

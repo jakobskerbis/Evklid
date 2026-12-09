@@ -1,6 +1,6 @@
 // Jedro slovenskih besedil za prvi izris aplikacije (public/i18n-osnova.js): ključi iz public/i18n/sl.js, ki jih omenjajo
-// moduli prvega odprtja (server/startup-files.js, isti seznam kot <link rel="modulepreload">) in index.html (data-i18n).
-// Strežnik ga vstavi v stran prijavljenega učenca (server/vstopna-stran.js withSlJedro), da prvi izris Učne poti ne čaka
+// moduli prvega odprtja (server/jedro/startup-files.js, isti seznam kot <link rel="modulepreload">) in index.html (data-i18n).
+// Strežnik ga vstavi v stran prijavljenega učenca (server/jedro/vstopna-stran.js withSlJedro), da prvi izris Učne poti ne čaka
 // na cel slovar (~75 KB stisnjeno); app.js cel slovar naloži takoj po prvem izrisu. Moduli zunaj prvega odprtja uvozijo
 // public/i18n.js (cel slovar), zato zanje jedro ni potrebno. Seznam se sestavi iz kode, ne na roke.
 import fs from "node:fs";
@@ -46,7 +46,7 @@ export function kljuciJedra(publicDir, SL) {
   return [...jedro];
 }
 
-// JSON jedra, varen za <script type="application/json"> (server/zacetni-podatki.js varenJson).
+// JSON jedra, varen za <script type="application/json"> (server/jedro/zacetni-podatki.js varenJson).
 export async function slJedro(publicDir) {
   const SL = (await import(pathToFileURL(path.join(publicDir, "i18n", "sl.js")).href)).default;
   return varenJson(JSON.stringify(Object.fromEntries(kljuciJedra(publicDir, SL).map((k) => [k, SL[k]]))));

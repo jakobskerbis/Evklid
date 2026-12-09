@@ -11,7 +11,7 @@ const mods = (tag?.dataset.moduli || "").split(/\s+/).filter(Boolean).map((m) =>
 // Pristajalna stran s strežnika (public/zacetek.js): moduli se začnejo prenašati šele po njenem prvem izrisu, da na
 // počasni povezavi ne jemljejo pasovne širine slogom in pisavam. Sicer takoj. (Brez top-level await, glej zgoraj.)
 const zacni = () => {
-  // Če zacetek.js ni tekel: slogi za druge zaslone in moduli iz <template> (server/vstopna-stran.js withLanding). Sicer
+  // Če zacetek.js ni tekel: slogi za druge zaslone in moduli iz <template> (server/jedro/vstopna-stran.js withLanding). Sicer
   // slogov tu ne vstavimo: zacetek.js jih vstavi sam (konec zagona Učne poti), da ne jemljejo pasovne širine prvemu izrisu.
   if (!window.evklidZacetek) for (const t of document.querySelectorAll("template[data-evklid-slogi]")) t.replaceWith(t.content);
   const tpl = document.getElementById("evklid-moduli");
@@ -51,7 +51,7 @@ const zacni = () => {
     });
 };
 // Pristajalna stran s strežnika (public/zacetek.js): dotik »Začni brezplačno« ali »Prijava« pred zagonom aplikacije odpre
-// obrazec, ko je prenesen account.js (moduli obrazca so prvi na seznamu, server/vstopna-stran.js), kot na /#registracija, ne
+// obrazec, ko je prenesen account.js (moduli obrazca so prvi na seznamu, server/jedro/vstopna-stran.js), kot na /#registracija, ne
 // šele po app.js in ~60 modulih (meritev 27. 11. 2026, telefon, počasen 4G: obrazec ~4,2 s po odprtju strani). Povezavi sta
 // navadni sidri (#registracija, #prijava): sidro se spremeni tudi pred skriptom. Ko aplikacija stran prevzame (account.js
 // renderLanding ali drug zaslon umakne stran in z njo data-pristajalna, endPrerenderedLanding), gumbe ureja account.js.

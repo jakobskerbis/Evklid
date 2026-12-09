@@ -1,4 +1,4 @@
-// Učna pot v prvem odgovoru strani (server/pot-takoj.js, public/zacetna.js, public/zacetek.js potStreznika).
+// Učna pot v prvem odgovoru strani (server/jedro/pot-takoj.js, public/zacetna.js, public/zacetek.js potStreznika).
 // Strežnik in app.js izrišeta isto Učno pot z istimi funkcijami; test preveri, da je HTML pred zagonom app.js enak
 // tistemu, ki ga app.js izriše sam, da je stran osebna in ubežana, kdaj strežnik Učne poti ne izriše (okostje kot prej),
 // da se dotik pred zagonom izvede, ko je app.js pripravljen, in da stran v drugem jeziku naprave ne velja.
@@ -9,7 +9,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { SI_EXAM_TRACKS, jezikStrani, napisiLupine } from "../../server/pot-takoj.js";
+import { SI_EXAM_TRACKS, jezikStrani, napisiLupine } from "../../server/jedro/pot-takoj.js";
 
 const require = createRequire(import.meta.url);
 let chromium = null;

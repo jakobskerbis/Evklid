@@ -56,8 +56,8 @@ test("logo: every HTML page links the icon with a cache-busting ?v=", () => {
 
 // Strani, ki jih izdela strežnik (tisk učbenika, gradiva, /gradiva/tisk/<žeton>, predračun ...), imajo enake ikone
 // kot index.html; brez njih Chrome na Androidu pokaže star /favicon.ico iz predpomnilnika (j 2026-11-18).
-test("logo: server-rendered HTML pages link the versioned icons (server/ikone.js)", async () => {
-  const { IKONE_HEAD, IKONE_VERZIJA } = await import("../../server/ikone.js");
+test("logo: server-rendered HTML pages link the versioned icons (server/jedro/ikone.js)", async () => {
+  const { IKONE_HEAD, IKONE_VERZIJA } = await import("../../server/jedro/ikone.js");
   const index = read("public/index.html").toString();
   for (const l of IKONE_HEAD.match(/<link [^>]+>/g)) assert.ok(index.includes(l), `index.html ima enako povezavo: ${l}`);
   assert.equal(IKONE_HEAD.match(/<link /g).length, 3);
@@ -69,9 +69,9 @@ test("logo: server-rendered HTML pages link the versioned icons (server/ikone.js
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".js") ? [path.join(d, e.name)] : []));
   for (const f of walk(path.join(ROOT, "server"))) {
     const rel = path.relative(ROOT, f);
-    if (rel === path.join("server", "accounts", "email.js") || rel === path.join("server", "ikone.js")) continue;
+    if (rel === path.join("server", "accounts", "email.js") || rel === path.join("server", "jedro", "ikone.js")) continue;
     const src = fs.readFileSync(f, "utf8");
     if (!/<!doctype html/i.test(src)) continue;
-    assert.ok(src.includes("IKONE_HEAD") || /rel="icon"[^>]+href="\/icons\/[\w.-]+\?v=/.test(src), `${rel}: HTML stran brez ikon (uporabi IKONE_HEAD iz server/ikone.js)`);
+    assert.ok(src.includes("IKONE_HEAD") || /rel="icon"[^>]+href="\/icons\/[\w.-]+\?v=/.test(src), `${rel}: HTML stran brez ikon (uporabi IKONE_HEAD iz server/jedro/ikone.js)`);
   }
 });

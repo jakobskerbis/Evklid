@@ -1,5 +1,5 @@
 // Pristajalna stran že v prvem odgovoru strežnika (naloga hitrost prvega nalaganja, j 19. 11. 2026; zunanji pregled
-// »LCP ~18 s na počasnem 4G«): server/pristajalna-takoj.js, server/vstopna-stran.js withLanding, public/zacetek.js,
+// »LCP ~18 s na počasnem 4G«): server/jedro/pristajalna-takoj.js, server/jedro/vstopna-stran.js withLanding, public/zacetek.js,
 // public/account.js renderLanding/endPrerenderedLanding. Videz se ne sme spremeniti: stran s strežnika je ista kot
 // izris v brskalniku, app.js jo prevzame brez ponovnega izrisa, slogi za druge zaslone pridejo po prvem izrisu.
 import test from "node:test";
@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { acceptTags, landingLanguage, translator, translateStatic } from "../../server/pristajalna-takoj.js";
+import { acceptTags, landingLanguage, translator, translateStatic } from "../../server/jedro/pristajalna-takoj.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;

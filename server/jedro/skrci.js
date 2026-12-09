@@ -1,4 +1,4 @@
-// Skrčene datoteke JS (N-08c, j 26. 11. 2026, kartica »Vse tri«): pred stiskanjem (server/compress.js) odstranimo
+// Skrčene datoteke JS (N-08c, j 26. 11. 2026, kartica »Vse tri«): pred stiskanjem (server/jedro/compress.js) odstranimo
 // komentarje in presledke ter skrajšamo sintakso (esbuild transform: minifyWhitespace + minifySyntax). Imena funkcij
 // in spremenljivk ostanejo (izgubi se le ime funkcijskega izraza, ki ga koda ne uporabi: const f = function g() {}), zato so sporočila o napakah iz brskalnika še berljiva. Prenos prvega odprtja je ~27 %
 // manjši (brotli), vsebina modula se ne spremeni. Samo datoteke aplikacije iz public/ (ne vendor, ne sw.js, ki mu
@@ -13,7 +13,7 @@
 // Neuspeh (napaka razčlenjevanja) ne ustavi ničesar: datoteka gre nespremenjena.
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import { jeProdukcija } from "./crypto-polje.js";
+import { jeProdukcija } from "../crypto-polje.js";
 
 export const skrciVklopljeno = (env = process.env) => env.EVKLID_SKRCI === "1" || (env.EVKLID_SKRCI !== "0" && jeProdukcija(env));
 
@@ -36,7 +36,7 @@ const vrni = () => {
 };
 export const skrciVrsta = () => ({ tece, caka: caka.length }); // testi
 
-// Oznaka načina krčenja (različica esbuild in kaj krčimo): del ETag (server/compress.js) in različice datotek
+// Oznaka načina krčenja (različica esbuild in kaj krčimo): del ETag (server/jedro/compress.js) in različice datotek
 // (server/app.js), da nova različica esbuild, nov način ali vklop/izklop ne pusti brskalniku in service workerju starih
 // skrčenih kopij (304).
 export const skrciOznaka = (() => {
@@ -67,7 +67,7 @@ export async function skrciJs(buf, file) {
     }
     return Buffer.from(code);
   } catch (e) {
-    // Datoteka gre nespremenjena (server/compress.js); enkrat v dnevnik, da izpad krčenja (manjka esbuild) ni tih.
+    // Datoteka gre nespremenjena (server/jedro/compress.js); enkrat v dnevnik, da izpad krčenja (manjka esbuild) ni tih.
     if (!opozorjeno) console.warn(`[evklid] krčenje ${css ? "CSS" : "JS"} ni uspelo (${file}), datoteke gredo nespremenjene: ${e?.message || e}`);
     opozorjeno = true;
     throw e;

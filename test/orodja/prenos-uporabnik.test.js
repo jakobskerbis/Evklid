@@ -1,4 +1,4 @@
-// Točka A4: prenosi z uporabniškega naslova (server/prenos-uporabnik.js). Naslov se preveri tudi ob povezovanju,
+// Točka A4: prenosi z uporabniškega naslova (server/jedro/prenos-uporabnik.js). Naslov se preveri tudi ob povezovanju,
 // zato DNS rebinding (prvi odgovor javen, drugi zaseben) ne pride do zasebnega naslova; telo z mejo po razširjanju.
 // Zagon: node --test test/orodja/prenos-uporabnik.test.js
 import test from "node:test";
@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import zlib from "node:zlib";
 import { PassThrough } from "node:stream";
 import { fetchIcs } from "../../server/schedule.js";
-import { beriTok, prenesiJavno, PRENOS_MAX } from "../../server/prenos-uporabnik.js";
+import { beriTok, prenesiJavno, PRENOS_MAX } from "../../server/jedro/prenos-uporabnik.js";
 
 test("A4 DNS rebinding: drugi odgovor DNS (ob povezovanju) je zaseben, prenos se ustavi", async () => {
   let klicev = 0;

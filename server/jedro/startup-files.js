@@ -1,6 +1,6 @@
 // Datoteke, ki jih brskalnik potrebuje ob prvem odprtju strani: vse, kar naloži public/index.html
 // (slogi, skripte), in vsi moduli, ki jih app.js uvozi statično (import … from "./…"), ne pa tisti z
-// import(), ki se naložijo šele ob uporabi. Strežnik jih po zagonu vnaprej stisne (server/compress.js),
+// import(), ki se naložijo šele ob uporabi. Strežnik jih po zagonu vnaprej stisne (server/jedro/compress.js),
 // da prvi obiski po posodobitvi niso počasni. Vrne poti URL (npr. "/app.js", "/vendor/katex/katex.min.css").
 import fs from "node:fs";
 import path from "node:path";

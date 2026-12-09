@@ -54,7 +54,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   naslovov drugih izvorov). Vstopna stran čaka
   omrežje največ 1 s (`public/sw.js`), nato shranjena kopija iste različice. APK drži zagonski zaslon do sporočila
   »izris« (`mobile/src/app/web.tsx`). Brez utripa ob odprtju (j 16. 11. 2026): ikone vstopne strani pošlje
-  strežnik že izrisane (`server/vstopna-stran.js withIcons`, `svg[data-zg]`; ob zgodovinskem slogu skrite do ikon
+  strežnik že izrisane (`server/jedro/vstopna-stran.js withIcons`, `svg[data-zg]`; ob zgodovinskem slogu skrite do ikon
   obdobja, `html[data-ikone]`), posnetek nosi tudi besedila zgornje vrstice (`hd`: poraba, XP, dnevi, cilj,
   začetnica, ime; `pozabi()` jih vrne), stran se do razčlenjene spodnje vrstice ne izriše po kosih
   (`html[data-zacetek-lupina]`, varovalo 3 s), samodejna osvežitev po objavi (`reloadIfNewer`) pa enkrat dovoli posnetek
@@ -75,7 +75,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   brskalnika (`Sec-Fetch-Dest: document`, `Sec-Fetch-Mode: navigate`, piškotek `sm_session`, ne `X-App-Client`)
   strežnik iste odgovore API, kot bi jih app.js zahteval ob odprtju Učne poti (račun, nastavitve, profili; pri enem
   odklenjenem profilu še pogovori, pot, XP, načini, urnik …), dobi z notranjimi klici GET skozi celo aplikacijo
-  (`server/zacetni-podatki.js`, ista prijava in preverjanja, rok 1,5 s na klic) in jih vstavi v
+  (`server/jedro/zacetni-podatki.js`, ista prijava in preverjanja, rok 1,5 s na klic) in jih vstavi v
   `<script type="application/json" id="evklid-zacetni">` (`<>&` U+2028 U+2029 ubeženi). Taka stran ima
   `Cache-Control: no-store`, `Vary: Cookie` in nima ETag (je ne shrani noben predpomnilnik, tudi service worker ne);
   zahteva service workerja ob namestitvi dobi navadno stran. Slogi zaslonov, ki jih Učna pot ne uporablja
@@ -87,8 +87,8 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   javna z oznako različice se shrani, nova različica pobriše stare kopije, 401 prijave z geslom ali preusmeritev
   (stara povezava tunela → lastna domena) pobriše kopijo; rok 15 s,
   `ENTRY_ROK`). Povezava s skupnim geslom (`/?geslo=`) gre vedno na strežnik. Prej je čakala omrežje do 1 s.
-- Skrčene datoteke JS (N-08c, j 26. 11. 2026): `server/skrci.js` (esbuild `minifyWhitespace` + `minifySyntax`, imena
-  ostanejo) pred stiskanjem v `server/compress.js`, samo `public/` (ne vendor, ne `sw.js`). Vklop na produkciji in v
+- Skrčene datoteke JS (N-08c, j 26. 11. 2026): `server/jedro/skrci.js` (esbuild `minifyWhitespace` + `minifySyntax`, imena
+  ostanejo) pred stiskanjem v `server/jedro/compress.js`, samo `public/` (ne vendor, ne `sw.js`). Vklop na produkciji in v
   `scripts/preveri-aplikacijo.cjs`, izklop `EVKLID_SKRCI=0`. Prenos prvega odprtja ~27 % manjši. Test `test/jedro/skrci.test.js`.
 - Ponovni obisk prijavljenega (N-08, 25. 11. 2026): service worker postreže shranjeno vstopno stran (brez začetnih
   podatkov, ker je osebna stran `no-store`), zato `zacetek.js` (`vnaprejPaket`, samo ko stran nadzira service worker,
@@ -102,7 +102,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   `test/jedro/pot-zagon.test.js`, `test/jedro/zacetni-podatki.test.js`.
 - Pristajalna stran takoj (j 19. 11. 2026, zunanji pregled »LCP ~18 s na počasnem 4G«): obiskovalec brez seje
   (brez piškotka `sm_session`, ne aplikacija `EvklidApp/`, računi vklopljeni) dobi pristajalno stran že v HTML
-  (`server/pristajalna-takoj.js landingPage`, `server/vstopna-stran.js withLanding`): isti izris kot v brskalniku
+  (`server/jedro/pristajalna-takoj.js landingPage`, `server/jedro/vstopna-stran.js withLanding`): isti izris kot v brskalniku
   (`public/pristajalna.js landingHtml(t, …)`, cene kot `/api/account/prices`), v jeziku, ki ga izbere brskalnik
   (`detectLanguage` prve oznake `Accept-Language`; srbska latinica ne), skrita v `<main id="view-auth" hidden
   data-vnaprej>`. `zacetek.js` (`pristajalnaVelja`) jo pokaže pred prvim izrisom (`html[data-pristajalna]`, videti kot
@@ -129,7 +129,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   izrisom Učne poti (`app.js cakajObiskovalca`, `obiskovalecKonec`). Service worker ob prvem obisku shrani prenesene
   datoteke iz predpomnilnika brskalnika (`fetch(u, { cache: "force-cache" })`), brez ponovne zahteve za vsako.
 - Obrazec pred aplikacijo (meritev 21. 11. 2026: gumb »Ustvari račun« je čakal ~50 modulov `app.js`): strežnik da module
-  obrazca (`OBRAZEC` v `server/vstopna-stran.js`: `zagon.js`, `account.js` z odvisnostmi, 18 datotek) na začetek seznama
+  obrazca (`OBRAZEC` v `server/jedro/vstopna-stran.js`: `zagon.js`, `account.js` z odvisnostmi, 18 datotek) na začetek seznama
   `modulepreload`. Ko `zacetek.js` (`obrazecObiskovalca`) obrazec dovoli (brez poizvedbe razen oznak vira, brez lastnika
   naprave), nastavi `evklidZacetek.obrazec`; `zagon.js` po jeziku uvozi `account.js` in `obrazecVnaprej` izriše obrazec,
   pokaže pasici in stran. `initAccount` ga v `route` prevzame brez ponovnega izrisa (vpisano in fokus ostaneta);
@@ -147,7 +147,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   `konec`): prej so jim na počasni povezavi vzeli ~0,7 s. Meritev `scripts/hitrost-prvi-obisk.cjs` (z računi, kot v
   produkciji; `docs/meritve/prvi-obisk-2026-11-27.md`); test `test/accounts/registracija-takoj.test.js`. Dotik sidra, ko `app.js` že teče,
   a `renderLanding` še čaka cene (do 1,5 s): `renderLanding` izriše obrazec sidra (prej prazen zaslon, napaka že na `main`).
-- Opis aplikacije (`/manifest.webmanifest`) je v jeziku vmesnika (`server/webapp.js`).
+- Opis aplikacije (`/manifest.webmanifest`) je v jeziku vmesnika (`server/jedro/webapp.js`).
 - Posnetki zaslona za okno »Namesti« so v `public/icons/screen-*.png`; ob večji spremembi videza
   jih je dobro posneti znova (telefon 390 × 844 pri 2×, računalnik 1440 × 900).
 

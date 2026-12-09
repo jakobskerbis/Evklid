@@ -17,8 +17,8 @@ import { pipeline } from "node:stream/promises";
 import { getPath, topicOrder, slugify } from "./curriculum.js";
 import { loadLesson, listBooks, getBook, simsFor } from "./textbook.js";
 import { lessonHtml, shell, unitTopics } from "./textbook-print.js";
-import { IKONE_HEAD } from "./ikone.js";
-import { lessonVersion } from "./tisk-predpomnilnik.js";
+import { IKONE_HEAD } from "./jedro/ikone.js";
+import { lessonVersion } from "./jedro/tisk-predpomnilnik.js";
 import { BRAND } from "./brand.js";
 import { verifyAttestation } from "./pdf-potrdilo.js";
 
@@ -119,7 +119,7 @@ let template;
 export function pdfTemplateHash() {
   return (template ||= sha(
     [
-      // Ikone zavihka (server/ikone.js) na PDF ne vplivajo: nova različica ikon ne sme znova izdelati vseh PDF-jev.
+      // Ikone zavihka (server/jedro/ikone.js) na PDF ne vplivajo: nova različica ikon ne sme znova izdelati vseh PDF-jev.
       shell("T", "C", "", 3).replace(IKONE_HEAD, ""),
       lessonHtml({ id: "X-Y-1/poskus", name: "Poskus", unit: "Sklop", goals: "cilji" }, PROBE, 1),
       PDF_CSS,

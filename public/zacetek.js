@@ -478,7 +478,7 @@
     }
     var pb = document.getElementById("profile-btn");
     if (pb && typeof hd.pt === "string") naslovi.push([pb, pb.title]), (pb.title = hd.pt);
-    // Napisi lupine v jeziku strani (server/pot-takoj.js napisiLupine), kot applyI18n; Učna pot je že prevedena.
+    // Napisi lupine v jeziku strani (server/jedro/pot-takoj.js napisiLupine), kot applyI18n; Učna pot je že prevedena.
     var np = hd.np && typeof hd.np === "object" ? hd.np : null;
     // Spodnja vrstica je morda še razčlenjena le do pol: napisi še enkrat, ko je cela stran prebrana (pregled #903).
     var tb = document.getElementById("tabbar");

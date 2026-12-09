@@ -118,7 +118,7 @@ test("varnostne glave: CSP, HSTS samo prek https, no-store za API", async () => 
     assert.equal((await call("/api/students")).headers.get("cache-control"), "no-store");
     assert.equal((await call("/api/paths")).headers.get("cache-control"), "no-cache");
     // Strani brez vrinjenih skript (CSP script-src 'self'). Podatkovni blok schema.org (application/ld+json)
-    // ni skripta: brskalnik ga ne izvede in CSP ga ne zadeva (server/vidnost.js).
+    // ni skripta: brskalnik ga ne izvede in CSP ga ne zadeva (server/jedro/vidnost.js).
     for (const f of ["index.html", "starsi.html", "placaj.html", "ucitelj.html", "zasebnost.html", "garancija.html", "o-evklidu.html", "zakaj-evklid.html", "vabilo.html"]) {
       const html = fs.readFileSync(path.join("public", f), "utf8");
       assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>/i.test(html), `${f}: vrinjena skripta`);

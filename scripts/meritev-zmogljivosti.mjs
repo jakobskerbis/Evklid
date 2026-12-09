@@ -127,7 +127,7 @@ const OKOLJE = {
   MALLOC_MMAP_THRESHOLD_: "131072",
   EVKLID_MOCK: "1",
   EVKLID_MOCK_DELAY_MS: "0", // brez umetnega čakanja med kosi odgovora: merimo samo čas strežnika
-  EVKLID_SKRCI: process.env.MERITEV_SKRCI === "0" ? "0" : "1", // skrčene datoteke JS kot na produkciji (server/skrci.js); primerjava brez: MERITEV_SKRCI=0
+  EVKLID_SKRCI: process.env.MERITEV_SKRCI === "0" ? "0" : "1", // skrčene datoteke JS kot na produkciji (server/jedro/skrci.js); primerjava brez: MERITEV_SKRCI=0
   EVKLID_ACCOUNTS: "1",
   EVKLID_NEWS: "0",
   EVKLID_PASSWORD: "",
@@ -833,7 +833,7 @@ function prenesi(url, encoding) {
 }
 
 async function staticnoPrvo(seja) {
-  const { startupFiles } = await import(pathToFileURL(path.join(ROOT, "server", "startup-files.js")).href);
+  const { startupFiles } = await import(pathToFileURL(path.join(ROOT, "server", "jedro", "startup-files.js")).href);
   const publicDir = path.join(ROOT, "public");
   const datoteke = startupFiles(publicDir, "index.html");
   const vrsta = (u) => (u === "/" ? "html" : /\.m?js$/.test(u) ? "js" : /\.css$/.test(u) ? "css" : /\.(woff2?|ttf|otf)$/.test(u) ? "pisava" : "drugo");

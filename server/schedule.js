@@ -6,7 +6,7 @@
 // Urnik je zaseben: vidi ga samo učenec (in starš na njegovi napravi), nikoli lige ali učitelj.
 import "./env.js";
 import crypto from "node:crypto";
-import { prenesiJavno, privateIp, readLimited } from "./prenos-uporabnik.js";
+import { prenesiJavno, privateIp, readLimited } from "./jedro/prenos-uporabnik.js";
 import { cleanText, normalizeSettings } from "./settings.js";
 import { PROGRAMS, UNI_PATHS } from "./university-data.js";
 import { ALL_SUBJECTS } from "./subjects.js";
@@ -303,7 +303,7 @@ export function parseIcs(text, settings) {
 }
 
 // Naslov koledarja je od učenca: samo https (webcal → https), javni naslovi, največ 3 MB in 15 s.
-// Preverjanje naslova in prenos sta v server/prenos-uporabnik.js (točka A4); privateIp in readLimited ostaneta izvožena tu.
+// Preverjanje naslova in prenos sta v server/jedro/prenos-uporabnik.js (točka A4); privateIp in readLimited ostaneta izvožena tu.
 export const ICS_MAX_BYTES = 3 * 1024 * 1024;
 export { privateIp, readLimited };
 

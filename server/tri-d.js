@@ -9,7 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { pickEncoding, vendorCache } from "./compress.js";
+import { pickEncoding, vendorCache } from "./jedro/compress.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, "..", "public");

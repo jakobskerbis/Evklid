@@ -29,7 +29,7 @@ export function goalSummary(settings = {}) {
   if (validDate(settings.goal_date)) parts.push(fmtDate(settings.goal_date), countdown(settings.goal_date));
   return zdruzi(parts);
 }
-export { hasGoal }; // public/goal-data.js (tudi strežnik: server/pot-takoj.js)
+export { hasGoal }; // public/goal-data.js (tudi strežnik: server/jedro/pot-takoj.js)
 
 // Polja za obrazec (nov profil in Nastavitve). withReminder: stikalo za opomnik in gumb Izbriši datum.
 export function goalFieldsHtml(settings = {}, { withReminder = false, idPrefix = "goal" } = {}) {

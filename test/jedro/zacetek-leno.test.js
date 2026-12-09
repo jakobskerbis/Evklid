@@ -1,6 +1,6 @@
 // Prvi izris Učne poti brez kode drugih zaslonov (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2):
 // KaTeX, marked in DOMPurify (public/rich.js naloziKnjiznice), cel slovenski slovar (public/i18n-osnova.js + jedro s
-// strežnika, server/i18n-jedro.js), Učbenik, oznake formul, Evklidova tipkovnica (tipkovnica-lena.js) in preverjanje brez
+// strežnika, server/jedro/i18n-jedro.js), Učbenik, oznake formul, Evklidova tipkovnica (tipkovnica-lena.js) in preverjanje brez
 // povezave se naložijo po prvem izrisu ali ob prvi potrebi. Test preveri, da se Učna pot izriše, medtem ko brskalnik teh
 // datotek še ne dobi, da ji ne manjka nobeno besedilo in da se nato vsak glavni zaslon prvič odpre pravilno (z besedili,
 // formulami in tipkovnico). Varnostni zaznavalnik (nujno.js) ostane del prvega odprtja (pregled varnosti #888): okno
@@ -13,8 +13,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { startupFiles } from "../../server/startup-files.js";
-import { kljuciJedra } from "../../server/i18n-jedro.js";
+import { startupFiles } from "../../server/jedro/startup-files.js";
+import { kljuciJedra } from "../../server/jedro/i18n-jedro.js";
 import SL from "../../public/i18n/sl.js";
 
 const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public");

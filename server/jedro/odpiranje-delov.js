@@ -3,9 +3,9 @@
 // Skrbnik vidi le skupna števila po delih, brez imen. Vrstice se po MAX_DNI dneh brez odprtja izbrišejo,
 // z izbrisom profila pa takoj (tuji ključ). Izvoz podatkov jih zajame sam (server/accounts, exportOtherTables).
 // Pri manj kot MIN_STUDENTS učencih skrbnik ne vidi števil (kot server/games.js), da se ne da sklepati na posameznika.
-import { schoolStudents } from "./schools.js";
-import { adminStudentIds } from "./rast.js";
-import { MIN_STUDENTS } from "./games.js";
+import { schoolStudents } from "../schools.js";
+import { adminStudentIds } from "../rast.js";
+import { MIN_STUDENTS } from "../games.js";
 
 // Deli aplikacije, ki jih štejemo (public/app.js DEL_POGLEDA in public/uci-se.js morata imeti iste oznake).
 export const DELI = ["lekcije", "vadnica", "instruktor", "svet3d", "laboratorij", "igre"];
