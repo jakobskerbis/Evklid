@@ -123,11 +123,11 @@ export function migrateAccounts(db) {
   if (!pcols.includes("birth_asked_at")) db.exec("ALTER TABLE parents ADD COLUMN birth_asked_at TEXT");
   // Zadnja dejavnost računa (klic API s sejo, enkrat na dan): neaktivni računi, server/accounts/neaktivni.js.
   if (!pcols.includes("last_active_at")) db.exec("ALTER TABLE parents ADD COLUMN last_active_at TEXT");
-  // Član pilota (server/pilot-naloge.js): skrbnik označi račun v zavihku Račun; vsi profili računa vidijo naloge.
+  // Član pilota (server/pilot/pilot-naloge.js): skrbnik označi račun v zavihku Račun; vsi profili računa vidijo naloge.
   // Različica politike zasebnosti, o kateri je imetnik videl obvestilo (privacy_version ostane različica ob registraciji).
   if (!pcols.includes("privacy_seen")) db.exec("ALTER TABLE parents ADD COLUMN privacy_seen TEXT");
   if (!pcols.includes("pilot_at")) db.exec("ALTER TABLE parents ADD COLUMN pilot_at TEXT");
-  // Koda vabila v pilot (#751, server/vabila.js): zgoščena koda iz registracije (do potrditve e-naslova čaka) in kdaj je
+  // Koda vabila v pilot (#751, server/accounts/vabila.js): zgoščena koda iz registracije (do potrditve e-naslova čaka) in kdaj je
   // bila ob potrditvi porabljena (od takrat je račun član pilota, server/accounts/pilot-meja.js isPilotParent).
   if (!pcols.includes("pilot_invite_hash")) db.exec("ALTER TABLE parents ADD COLUMN pilot_invite_hash TEXT");
   if (!pcols.includes("pilot_invite_at")) db.exec("ALTER TABLE parents ADD COLUMN pilot_invite_at TEXT");
@@ -155,7 +155,7 @@ export function migrateAccounts(db) {
       UPDATE usage SET parent_id = NULL WHERE parent_id = OLD.id;
     END;`);
   }
-  // Izbris računa: strani zapiskov izbrisanih profilov (server/zapiski.js) niso več vezane na račun.
+  // Izbris računa: strani zapiskov izbrisanih profilov (server/orodja/zapiski.js) niso več vezane na račun.
   if (db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'zapiski_strani'").get()) {
     db.exec(`CREATE TRIGGER IF NOT EXISTS zapiski_strani_parent_delete AFTER DELETE ON parents BEGIN
       DELETE FROM zapiski_strani WHERE parent_id = OLD.id;

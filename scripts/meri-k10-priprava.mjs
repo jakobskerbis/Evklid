@@ -67,7 +67,7 @@ const { createApp } = await import("../server/app.js");
 const { isMockMode } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
 const { RAZLAGA_MODEL } = await import("../server/priprava/postavke.js");
-const { nowParts } = await import("../server/schedule.js");
+const { nowParts } = await import("../server/orodja/schedule.js");
 
 // Najslabši klic razlage: največ 12 izsekov in 9000 znakov zapiskov (postavke.js) + navodilo, odgovor do 4000 žetonov.
 const klicUsd = callMaxUsd(RAZLAGA_MODEL(), Math.ceil(9000 / 3) + 3000, 4000);

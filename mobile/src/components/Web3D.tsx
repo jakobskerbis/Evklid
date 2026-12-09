@@ -1,4 +1,4 @@
-// 3D svet in atlas telesa: spletna stran /3d (server/tri-d.js, public/3d/) v WebView, enako kot kalkulator
+// 3D svet in atlas telesa: spletna stran /3d (server/orodja/tri-d.js, public/3d/) v WebView, enako kot kalkulator
 // (calculator.tsx), da sta splet in aplikacija enaka. Brez id-ja (hash "") pokaže zbirko vseh modelov, z id-jem en
 // model ali atlas čez zaslon. Jezik gre v naslov; »Vprašaj inštruktorja« pošlje stran kot sporočilo
 // ({ tip: "vprasaj", besedilo }), aplikacija odpre nov pogovor in vprašanje pošlje.

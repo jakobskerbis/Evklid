@@ -9,7 +9,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { signWebhook } from "../../server/accounts/stripe.js";
 import { submittedText, WITHDRAW_LABEL, CONFIRM_LABEL, stripLinks } from "../../server/placila/odstop.js";
-import { publishedHtml } from "../../server/pogoji-stran.js";
+import { publishedHtml } from "../../server/accounts/pogoji-stran.js";
 import { TERMS_VERSION } from "../../server/accounts/potrdilo.js";
 import SL from "../../public/i18n/sl.js";
 import fs from "node:fs";

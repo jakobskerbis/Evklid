@@ -53,7 +53,7 @@ export class Flashcards {
 
   // Doda kartice; podvojene (isto vprašanje pri istem učencu) preskoči. Vrne dodane kartice.
   // verified = false: kartica iz odgovora inštruktorja čaka na trojno preverjanje (server/verify.js) in je do takrat skrita.
-  // Iz zapiskov (source »zapiski«, server/zapiski.js): do MAX_FROM_NOTES kartic, vsaka s svojo oznako c.checked.
+  // Iz zapiskov (source »zapiski«, server/orodja/zapiski.js): do MAX_FROM_NOTES kartic, vsaka s svojo oznako c.checked.
   add(studentId, cards, { conversationId = null, topicId = null, subject = null, topic = null, source = "tutor", verified = true, noteId = null } = {}) {
     const added = [];
     if (this.count(studentId) >= MAX_CARDS) return added;

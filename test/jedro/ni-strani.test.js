@@ -46,7 +46,7 @@ test("kratki naslovi /prijava, /registracija, /cenik, /cene vodijo na sidro (302
     }
     const q = await fetch(`${base}/cene?vir=ig`, { redirect: "manual" });
     assert.equal(q.headers.get("location"), "/o-evklidu?vir=ig#cene");
-    // Samo GET: POST na /prijava ni preusmerjen (vrata z geslom, server/gate.js, ga obdelajo sama).
+    // Samo GET: POST na /prijava ni preusmerjen (vrata z geslom, server/accounts/gate.js, ga obdelajo sama).
     const post = await fetch(`${base}/prijava`, { method: "POST", redirect: "manual", headers: { accept: "text/html" } });
     assert.notEqual(post.status, 302);
     // /sole.html → /sole (301), kanonični naslov na /sole in /starsi.html.
@@ -62,7 +62,7 @@ test("kratki naslovi /prijava, /registracija, /cenik, /cene vodijo na sidro (302
 });
 
 test("vrata z geslom: POST /prijava še vedno prijavi, GET /prijava vodi na začetek", async () => {
-  const { passwordGate } = await import("../../server/gate.js");
+  const { passwordGate } = await import("../../server/accounts/gate.js");
   const express = (await import("express")).default;
   const { mountShortLinks } = await import("../../server/jedro/ni-strani.js");
   const app = express();

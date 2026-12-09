@@ -24,7 +24,7 @@ import { Mailer, layout, esc, button } from "./accounts/email.js";
 import { emailList } from "./accounts/pilot-meja.js";
 import { seal, unseal, openFlag, openPregled, sealPregled } from "./crypto-polje.js";
 import { audit } from "./dnevnik-dostopov.js";
-import { messageCode } from "./reports.js";
+import { messageCode } from "./pilot/reports.js";
 import { IKONE_HEAD } from "./jedro/ikone.js";
 import { stevilke } from "../public/nujno.js";
 

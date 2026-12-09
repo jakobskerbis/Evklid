@@ -156,7 +156,7 @@ const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
 const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 const { lessonForQuestion, lessonNote } = await import("../server/lekcija-za-vprasanje.js");
 
 // Opus 5.5 razmišljanja ne dovoli izklopiti (server/claude.js quickParams): prostor za razmislek in JSON, napor »medium« kot

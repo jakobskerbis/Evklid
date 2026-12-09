@@ -7,13 +7,13 @@
 // - Nastavitve naprave (videz, hitrost izpisa, kalkulator, igre …) uporabi odjemalec (dogodek device_settings).
 // - Finančnih in osebnih podatkov orodji ne poznata (ne bereta in ne spreminjata).
 import { PROGRAMS, UNI_PATHS, FACULTIES, UNIVERSITIES } from "./university-data.js";
-import { normalizeSettings, courseKeysFor, cleanText, normalizeWeaknessList } from "./settings.js";
+import { normalizeSettings, courseKeysFor, cleanText, normalizeWeaknessList } from "./accounts/settings.js";
 import { LANGUAGE_CODES, langInfo } from "../public/i18n/languages.js";
 import { SCHOOL_SYSTEMS, SYSTEM_IDS, isRegional, gradesOf } from "../public/regions.js";
 import { PROFILE_SETTINGS, DEVICE_SETTINGS, SCHEDULE_SETTINGS, EVENT_KINDS, deviceValue } from "../public/settings-registry.js";
-import { scheduleView } from "./schedule.js";
+import { scheduleView } from "./orodja/schedule.js";
 import { goalsFor, validDate, DEFAULT_GOAL } from "../public/goal-data.js";
-import { Avatars } from "./avatar.js";
+import { Avatars } from "./igre/avatar.js";
 import { ITEMS, SLOTS, MULTI_MAX, isMulti, itemOf, wear } from "../public/avatar.js";
 import { INTERESTS, cleanInterests } from "../public/interests.js";
 import { GENRE_IDS, cleanChildhood, cleanTitles } from "../public/games/childhood.js";
@@ -539,7 +539,7 @@ export function createSettingsTools({ store, studentId, conversationId, device =
     return { content: JSON.stringify(result) };
   }
 
-  // Urnik (server/schedule.js): branje in spremembe brez potrditve.
+  // Urnik (server/orodja/schedule.js): branje in spremembe brez potrditve.
   function getSchedule() {
     if (!schedules) return { content: "timetable not available", isError: true };
     const student = store.getStudent(studentId);

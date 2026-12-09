@@ -157,7 +157,7 @@ server/curriculum*.js      učne poti po učnem načrtu (osnutek, naj ga pregled
 server/practice/           generatorji nalog in preverjanje odgovorov
 server/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
 server/usage.js            beleženje porabe in omejitve
-server/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
+server/pilot/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
 public/pad.js              vnos z dotikom (tipke, pisanje, branje rokopisa)
 scripts/                   ustvarjanje razlag (Batch API)
 public/                    vmesnik (brez ogrodja)

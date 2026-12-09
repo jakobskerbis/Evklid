@@ -1,6 +1,6 @@
 // Povezava iger z učno potjo (j 2026-11-01, docs/igre-smernice.md §12): igra kot nagrada po dnevnem
 // treningu, vrsta »Ponovi šibke teme« in merjenje v pilotu. Samo čista logika (brez DOM), da jo uporabljata
-// strežnik (server/games.js, server/progress.js) in brskalnik (index.js).
+// strežnik (server/igre/games.js, server/progress.js) in brskalnik (index.js).
 import { LESSONS } from "./lessons.js";
 
 // Tema učne poti → pojmi iger, ki to snov urijo (obrat LESSONS).

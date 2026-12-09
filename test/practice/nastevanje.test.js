@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { popraviNastevanja, najdiNastevanja } from "../../server/nastevanje.js";
 import { systemBlocks, buildSystemPrompt } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { checkLessonSource } from "../../server/lesson-check.js";
 import { GENERATORS, generateTask, plainCommas } from "../../server/practice/index.js";
 

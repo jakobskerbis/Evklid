@@ -6,9 +6,9 @@
 //   POST /api/students/:id/zapiski/vaja/zacni   { sheet, tasks: [{ i, skill }], length } ali { again: sessionId, length }
 //                                                                                   → prva naloga seje (kot /test-prep)
 // Naloge seje so v načinu »list« (server/progress.js startList, listSummary): namigi, rešen zgled, XP, obvladanje
-// in ponavljanje kot v Vadnici. Branje fotografij je obstoječi /zapiski/preberi (server/zapiski.js).
+// in ponavljanje kot v Vadnici. Branje fotografij je obstoječi /zapiski/preberi (server/orodja/zapiski.js).
 // Samo za slovensko OŠ in SŠ (iskanje po učbeniku, searchOn); drugje zaslon pokaže eno vrstico in strežnik vrne 422.
-// Privzeto IZKLOPLJENO (j, 18. 11. 2026, do meritve natančnosti): EVKLID_VAJA_IZ_TESTA=1 (server/zapiski.js vajaFlag);
+// Privzeto IZKLOPLJENO (j, 18. 11. 2026, do meritve natančnosti): EVKLID_VAJA_IZ_TESTA=1 (server/orodja/zapiski.js vajaFlag);
 // izklopljena: obe poti vrneta 404 { code: "vaja_off" }, GET /zapiski vrne vaja: null in zaslon razdelka ne pokaže.
 //
 // Veščine: koda najprej najde kratek seznam kandidatov za vsako nalogo (iskanje po učbeniku, server/lekcija-za-vprasanje.js,
@@ -23,7 +23,7 @@
 // besedilo), ob »Začni« strežnik iz žetona preveri izbiro. V bazi so samo id-ji tem v seji in naše naloge.
 // Vrstice z imeni, razredom, datumom, oceno, šolo in podpisom koda odstrani, preden gre besedilo modelu.
 //
-// Strošek: strani gredo iz obstoječe mesečne meje strani (STRANI, server/zapiski.js), prebrana fotografija je že
+// Strošek: strani gredo iz obstoječe mesečne meje strani (STRANI, server/orodja/zapiski.js), prebrana fotografija je že
 // plačana z branjem (dobropis). Klic za veščine gre skozi trdo mejo AI (usage.guard); največ 20 listov v 10 minutah
 // na profil. »Še ena vaja« ne bere in ne porabi strani.
 import crypto from "node:crypto";
@@ -38,7 +38,7 @@ import { LIST } from "./progress.js";
 import { lokalnaVrsta, nujnoZa } from "./nujno.js";
 import { auditSecret } from "./crypto-polje.js";
 import { uiLanguage } from "../public/i18n/languages.js";
-import { vajaFlag, cleanNoteText, parsePages, pageLimit, pagesUsed, takePage, givePage, useReads, giveReads, nextMonth, MAX_PAGES } from "./zapiski.js";
+import { vajaFlag, cleanNoteText, parsePages, pageLimit, pagesUsed, takePage, givePage, useReads, giveReads, nextMonth, MAX_PAGES } from "./orodja/zapiski.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 export const PICK_MODEL = () => env("EVKLID_VAJA_PICK_MODEL", MODEL);

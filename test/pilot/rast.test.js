@@ -1,9 +1,9 @@
-// Rast in vračanje (server/rast.js): vir iz povezave, prva naloga v 24 urah, vrnitev naslednji dan in po 7 dneh.
+// Rast in vračanje (server/pilot/rast.js): vir iz povezave, prva naloga v 24 urah, vrnitev naslednji dan in po 7 dneh.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { growthReport, cleanSource, sourceFromQuery, migrateRast } from "../../server/rast.js";
+import { growthReport, cleanSource, sourceFromQuery, migrateRast } from "../../server/pilot/rast.js";
 
 test("source tags: cleaned to a short slug; referral and class code tag themselves", () => {
   assert.equal(cleanSource("Facebook Učitelji!"), "facebook-ucitelji");

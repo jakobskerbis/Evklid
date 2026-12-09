@@ -20,7 +20,7 @@ ali računalnik s strežnikom.
 1. **Želje otrok** iz trgovine (»Kaj si želiš v trgovini?«): `wishes` v izvozu (besedilo, jezik, dan; brez imen
    in id-jev; v bazi tabela `feedback`, `kind = "cosmetics"`). Želje so prosto besedilo, zato jih nikoli ne
    objavi in ne prepisuj v repozitorij; v poročilu j-ju jih povzemi (npr. »3 otroci želijo pirate«). Strežnik
-   jih izbriše po 90 dneh (`WISH_DAYS`, server/feedback.js; navedeno v public/zasebnost.html). Brez ključa izvoz
+   jih izbriše po 90 dneh (`WISH_DAYS`, server/pilot/feedback.js; navedeno v public/zasebnost.html). Brez ključa izvoz
    vrne 404, odgovor ima `Cache-Control: no-store`.
 2. **Kaj otroci nosijo in kupujejo**: `trends` v izvozu (prijavljen skrbnik jih vidi tudi na `GET /api/avatar/trends`).
    Samo števila: pod 3 učenci skupaj nič, predmetov z manj kot 3 učenci ni v seštevku.
@@ -56,7 +56,7 @@ v poročilu povej, da podatkov ni bilo.
 
 ## Vitrina v razredu in deljiva kartica (4. 11. 2026)
 
-- **Vitrina v razredu** (server/vitrina.js, Lige → kartica razreda): samo v razredu, ki ga je odprl učitelj (ne v
+- **Vitrina v razredu** (server/igre/vitrina.js, Lige → kartica razreda): samo v razredu, ki ga je odprl učitelj (ne v
   skupini prijateljev). Učenec vklopi »Pokaži mojo vitrino sošolcem« posebej za vsak razred; privzeto je izklopljeno
   in izstop iz razreda vklop pobriše. Sošolci vidijo samo vzdevek (kot na lestvici), avatar, XP in do 3 predmete
   iz vitrine (izbira je ista kot na profilu, »V vitrino«), v pogledu »Preglej« pa temo in datum (brez ure).

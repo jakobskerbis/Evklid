@@ -10,7 +10,7 @@ import "../server/env.js";
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import { BRAND } from "../server/brand.js";
-import { messageCode } from "../server/reports.js";
+import { messageCode } from "../server/pilot/reports.js";
 import { openMessage } from "../server/db.js";
 import { UNREADABLE } from "../server/crypto-polje.js";
 

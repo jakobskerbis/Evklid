@@ -3731,12 +3731,12 @@ async function loadProgress() {
 }
 
 // Pod odgovorom inštruktorja: koda sporočila (z njo najdemo sporočilo s posnetka zaslona,
-// scripts/najdi-sporocilo.js) in »Prijavi napako« (server/reports.js, docs/krizni-nacrt.md).
+// scripts/najdi-sporocilo.js) in »Prijavi napako« (server/pilot/reports.js, docs/krizni-nacrt.md).
 function addMsgFoot(el, { id, code, reported }) {
   if (el.classList.contains("error") || el.querySelector(".msg-foot")) return;
   const foot = document.createElement("div");
   foot.className = "msg-foot";
-  // Koda sporočila (#00YA, server/reports.js: z njo skrbnik najde sporočilo s posnetka zaslona) je samo v obrazcu
+  // Koda sporočila (#00YA, server/pilot/reports.js: z njo skrbnik najde sporočilo s posnetka zaslona) je samo v obrazcu
   // prijave, z napisom »Koda sporočila«; pod vsakim odgovorom je bila videti kot notranja številka (#792).
   if (code) foot.dataset.code = code;
   const done = () => {

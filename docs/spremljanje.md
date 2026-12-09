@@ -57,7 +57,7 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 - `server/opozorilo-ai.js`: vsakih 10 min sešteje današnjo porabo AI (vse vrste v števcu porabe, tudi aplikacija; dan
   po UTC). Ko je nad mejo, pošlje e-mail z zneskom in navodili; drugič istega dne, ko poraba doseže 3-kratnik meje,
   in znova, ko mejo med dnem spremeniš in je nova presežena. Ob neuspehu poskusi znova (do 6-krat).
-- **Ni šteto:** meritev natančnosti po objavi (`server/meritev-po-objavi.js`, do 1 $ na objavo, 15 $ na teden) ima
+- **Ni šteto:** meritev natančnosti po objavi (`server/pilot/meritev-po-objavi.js`, do 1 $ na objavo, 15 $ na teden) ima
   svojo knjigo; poglej `/api/admin/meritev-po-objavi`. Če poraba preseže mejo v zadnjih 10 minutah dneva (UTC),
   opozorila za ta dan ni (naslednji pregled šteje že nov dan).
 - Javno na `/healthz/stanje` → `aiStrosek`: samo `{ nadMejo, od }`, brez zneska.

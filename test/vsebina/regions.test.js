@@ -7,7 +7,7 @@ import { SYSTEM_IDS, SCHOOL_SYSTEMS, gradesOf, gradeInfo, systemForCountry, defa
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import { listPaths, pathKeyFor, getTopic, topicOrder, baseTopicIds, pathLabelFor } from "../../server/curriculum.js";
 import { hasGenerator, generateTask } from "../../server/practice/index.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { nextLevel, levelUpSuggestion } from "../../server/level-up.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
 import { lessonView, listBooks } from "../../server/textbook.js";

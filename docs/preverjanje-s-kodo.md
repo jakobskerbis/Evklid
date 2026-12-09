@@ -30,7 +30,7 @@ Trditev, ki je koda ne zna preveriti, ni napaka (šteje se kot nepreverjena).
 - **Klepet** (`server/app.js`): vsak odgovor z blokom. Števec v kv `racun_statistika` (odgovori, z blokom, potrjene, napake, nepreverjene po dnevih; polje `popravki`: izid popravka za vsako ugotovitev kode). Skrbnik ga prebere na `/api/admin/racun-statistika` (`docs/spremljanje.md`, »Popravek po ugotovitvi kode«).
 - **Lekcije**: blok na koncu lekcije, `node scripts/check-lesson.js` ga preveri (napačna trditev = napaka lekcije); pisci in pregledovalci dobijo navodilo v `scripts/lesson-brief.js`.
 - **Skeniranje** (`server/scan.js` `verifyAiFull`): AI rešitev preverita numerika in SymPy; SymPy odloča, kadar se odloči.
-- **Kartice iz zapiskov** (`server/zapiski.js`): model doda trditve `racun`; kartica z napačno trditvijo se ne shrani.
+- **Kartice iz zapiskov** (`server/orodja/zapiski.js`): model doda trditve `racun`; kartica z napačno trditvijo se ne shrani.
 
 Kar ostane AI pregledu: dokazi in razlage z besedami, ki jih koda ne more preveriti.
 

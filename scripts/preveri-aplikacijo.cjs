@@ -1908,7 +1908,7 @@ async function desktopProfili(p) {
     const id = await p.evaluate(() => localStorage.getItem("studentId"));
     // Tuji sistem velja samo za ta korak: telefonski del nadaljuje z istim profilom (prej so bili telefonski
     // posnetki zato v indijskem učnem načrtu, zunanji pregled 25. 11. 2026). Prejšnje nastavitve vrnemo v finally.
-    // Cele nastavitve: preklop na IN-CBSE počisti tudi study_program, study_course in subject (server/settings.js).
+    // Cele nastavitve: preklop na IN-CBSE počisti tudi study_program, study_course in subject (server/accounts/settings.js).
     p.prejsnjiId = id;
     p.prejsnjiSistem = await p.evaluate(async (id) => (await (await fetch(`/api/students/${id}`)).json()).settings || null, id);
     await p.evaluate(async (id) => {

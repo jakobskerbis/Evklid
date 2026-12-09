@@ -19,7 +19,7 @@ export const DOC = path.join(root, "docs", "stroski-ai.md");
 export const DOC_START = "<!-- NATANCNOST:ZACETEK (piše scripts/primerjava-modelov.js, ne urejaj ročno) -->";
 export const DOC_END = "<!-- NATANCNOST:KONEC -->";
 
-// Rešeni primeri lekcije (naloga + rešitev po korakih); skupno za primerjava-modelov.js in server/meritev-po-objavi.js.
+// Rešeni primeri lekcije (naloga + rešitev po korakih); skupno za primerjava-modelov.js in server/pilot/meritev-po-objavi.js.
 // Rešene primere pišeta in pregledujeta Opus ali Fable, zato je njihova rešitev merilo.
 export function examplesOf(file) {
   const md = fs.readFileSync(file, "utf8");
@@ -295,7 +295,7 @@ function saveProgress(file, rows) {
 // (dva odgovora, pregled, popravek, dve oceni); pred vsakim primerom mora biti zanj še prostor pod mejo.
 // createOpts: samo za teste (vstavljeni streamFn in reviewCreateFn namesto API).
 // conditions: podmnožica CONDITIONS (ciljna ponovitev z --pogoj); t.topic: tema pogovora, kadar je id ponovitev (»<id>#2«).
-// knjiga(usd): po vsakem plačanem odgovoru (tudi neocenjenem) njegov strošek v tedensko knjigo meritev (server/meritev-po-objavi.js).
+// knjiga(usd): po vsakem plačanem odgovoru (tudi neocenjenem) njegov strošek v tedensko knjigo meritev (server/pilot/meritev-po-objavi.js).
 export async function runChecked({ tasks, settingsFor, question, grade, group, maxUsd, worstPair, progressFile, realCap = false, createOpts = {}, log = console.log, conditions = CONDITIONS, knjiga = () => {} }) {
   if (!(Number.isFinite(maxUsd) && maxUsd > 0) || !(Number.isFinite(worstPair) && worstPair > 0)) throw new Error("runChecked: neveljavna meja stroška");
   // Nastavitve morajo biti pred uvozom aplikacije (server/app.js jih delno prebere ob uvozu).

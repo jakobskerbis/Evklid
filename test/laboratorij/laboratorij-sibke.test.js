@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { sibkaTocka, LAB_PREVERJENO, SIBKE_TEME } from "../../public/sim/lab.js";
 import { labExperiments } from "../../public/sim/katalog.js";
-import { labList } from "../../server/laboratorij.js";
+import { labList } from "../../server/orodja/laboratorij.js";
 import { getTopic } from "../../server/curriculum.js";
 import { TOOL_DAY_MAX } from "../../server/weaknesses.js";
 import { playwright, serve, odpri, meriOhm } from "./laboratorij-pomoc.js";

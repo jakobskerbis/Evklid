@@ -1,6 +1,6 @@
 // Imena otrok drugih računov ne smejo priti v noben odgovor API (osebni podatki mladoletnih).
 // Lestvice z drugimi učenci (lige, razredi, skupine prijateljev, dnevna uganka, kviz, vitrina) kažejo samo
-// vzdevke (server/leagues.js). Test preleti VSE poti GET kot drug račun in kot učitelj razreda, v katerem je
+// vzdevke (server/igre/leagues.js). Test preleti VSE poti GET kot drug račun in kot učitelj razreda, v katerem je
 // otrok, in išče njegovo pravo ime. Do 6. 11. 2026 je GET /api/students/:id/xp vračal `leaderboard` z imeni
 // in id-ji 30 profilov cele namestitve.
 import test from "node:test";

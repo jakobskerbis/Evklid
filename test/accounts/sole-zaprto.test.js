@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { solePage } from "../../server/sole.js";
-import { SCHOOL_LICENCE_PRICES } from "../../server/schools.js";
+import { solePage } from "../../server/accounts/sole.js";
+import { SCHOOL_LICENCE_PRICES } from "../../server/accounts/schools.js";
 
 const eur = (x) => `${x}`.replace(".", ",");
 

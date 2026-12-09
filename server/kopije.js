@@ -55,7 +55,7 @@ export function checkFile(file) {
 }
 
 // Fotografije iz nalog pilota ne gredo v kopije (lokalne ne in zato tudi ne v oblak): služijo le izboljšavi branja,
-// zato po izbrisu ali roku ne smejo živeti naprej v kopijah (server/pilot-naloge.js, zasebnost.html).
+// zato po izbrisu ali roku ne smejo živeti naprej v kopijah (server/pilot/pilot-naloge.js, zasebnost.html).
 // Enako izvirniki virov priprave na test (server/priprava/shramba.js, odločitev j 24. 11. 2026): ostanejo samo v živi
 // bazi do izbrisa ali roka, v kopije (lokalne in R2) ne gredo. Metapodatki virov ostanejo.
 export function withoutPilotPhotos(file) {

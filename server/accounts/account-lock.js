@@ -18,7 +18,7 @@ const OWNER_ONLY = [
   [/^\/billing\/(checkout|portal)\/?$/i, null],
   [/^\/billing\/(upgrade|pass|credit|gift|podari)\/?$/i, "POST"], // GET /billing/credit (osvežitev po plačilu) ostane prost
   [/^\/admin(\/|$)/i, null],
-  [/^\/kozmetika\/prijave\/(izvoz|[^/]+\/[^/]+\/stanje)\/?$/i, null], // izvoz prijav s skrbnikovo sejo (server/reports.js)
+  [/^\/kozmetika\/prijave\/(izvoz|[^/]+\/[^/]+\/stanje)\/?$/i, null], // izvoz prijav s skrbnikovo sejo (server/pilot/reports.js)
   [/^\/students\/?$/i, "POST"], // nov profil
   [/^\/students\/[^/]+\/?$/i, "DELETE"], // izbris profila
 ];

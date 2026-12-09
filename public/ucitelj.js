@@ -1,6 +1,6 @@
 // Stran za učitelje (ucitelj.html): šola, razredi, razredne naloge, pregled razreda, licenca.
 // Učiteljev račun je zastonj. Zasebni prostor: učitelj vidi samo vzdevke, XP in rezultate pri razrednih nalogah.
-// Strežnik: server/schools.js (šole, naloge, licence) in server/leagues.js (razredi, lestvice).
+// Strežnik: server/accounts/schools.js (šole, naloge, licence) in server/igre/leagues.js (razredi, lestvice).
 import { icon, hydrateIcons } from "./icons.js";
 import { t, locale, applyI18n } from "./i18n.js";
 import { zavrzi } from "./odgovor.js";
@@ -313,7 +313,7 @@ async function loadOverview(card, c) {
   });
 }
 
-// Delovni list (učitelju zastonj, z rešitvami ali brez) in kviz v živo za razred (server/kviz.js).
+// Delovni list (učitelju zastonj, z rešitvami ali brez) in kviz v živo za razred (server/igre/kviz.js).
 function wireMaterials(body, c) {
   const f = $(".tc-gr-form", body);
   const base = `/api/teacher/classes/${encodeURIComponent(c.code)}`;

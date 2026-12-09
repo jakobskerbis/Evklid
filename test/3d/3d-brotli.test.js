@@ -1,4 +1,4 @@
-// 3D modeli (GLB) stisnjeni z brotli brez izgube (j 25. 11. 2026: »Stisni vse kar je smiselno«): server/tri-d.js brModeli.
+// 3D modeli (GLB) stisnjeni z brotli brez izgube (j 25. 11. 2026: »Stisni vse kar je smiselno«): server/orodja/tri-d.js brModeli.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
 import express from "express";
-import { brModeli } from "../../server/tri-d.js";
+import { brModeli } from "../../server/orodja/tri-d.js";
 
 async function pripravi() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "evk-modeli-"));
@@ -15,7 +15,7 @@ async function pripravi() {
   const vsebina = Buffer.concat([Buffer.from("glTF"), Buffer.alloc(200_000, 7), Buffer.from("konec")]);
   fs.writeFileSync(path.join(root, "organi-3d", "srce.glb"), vsebina);
   fs.writeFileSync(path.join(mapa, "star-model.br"), "x"); // kopija stare različice: warm jo pobriše
-  // seznam kot modelList (server/tri-d.js): velikost in različica vsebine
+  // seznam kot modelList (server/orodja/tri-d.js): velikost in različica vsebine
   let body = null;
   const osvezi = () => {
     const raw = fs.readFileSync(path.join(root, "organi-3d", "srce.glb"));

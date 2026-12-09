@@ -27,7 +27,7 @@ kratek povzetek za agente. Pregledano stanje: `main` 91d88f7 (#977).
 - Besedilo dokumenta gre modelu samo kot podatek v oznakah; klici brez orodij, samo JSON z omejeno dolžino.
   Navodila v dokumentu se ne izvedejo (`test/fixtures/priprava/napad.md`).
 - Načrtovalnik je koda, ne model. Brez napovedi ocen in obljub.
-- Vsak klic AI gre skozi `server/meje-ai.js`; strani iz obstoječe mesečne meje (`STRANI`, server/zapiski.js).
+- Vsak klic AI gre skozi `server/meje-ai.js`; strani iz obstoječe mesečne meje (`STRANI`, server/orodja/zapiski.js).
 
 ## Moduli (`server/priprava/`)
 
@@ -92,7 +92,7 @@ samodejno izbriše 30 dni po testu (prej je načrt v `test_plans` ostal do zamen
 ### PR 3a (uvoz brez AI in izseki, 25. 11. 2026)
 
 PR 3 je razdeljen: 3a uvozi brez AI, 3b doda branje fotografij in skeniranih strani PDF (obstoječe branje zapiskov,
-`server/zapiski.js`, meja `STRANI`, `server/meje-ai.js`). Cel uvoz enega vira (branje in razrez) teče v ločeni niti
+`server/orodja/zapiski.js`, meja `STRANI`, `server/meje-ai.js`). Cel uvoz enega vira (branje in razrez) teče v ločeni niti
 (`nit-uvoza.js`, `uvoziVNiti`): 20 s in največ 500 MB rasti pomnilnika procesa, nato se nit ustavi (`uvoz_cas`,
 `uvoz_pomnilnik`), zato zlonameren dokument ne ustavi strežnika. `uvoz.js`: prilepljeno besedilo (naslovi `#`,
 alineje); Word (slogi naslovov, alineje, tabele po vrsticah, polja z besedilom brez podvojitve `mc:Fallback`, `<w:cr/>`,
@@ -128,7 +128,7 @@ Test: `test/priprava/priprava-uvoz.test.js`.
 ### PR 3b (branje fotografij in skeniranih strani, 25. 11. 2026)
 
 `POST …/priprave/:pid/viri/:vid/preberi` prebere fotografijo vira ali skenirane strani PDF (strani z manj kot 20 znaki
-iz PR 3a, največ 5 na zahtevek) z istim branjem kot »Moji zapiski« (`server/zapiski.js` `readNotePhoto`: prepis brez
+iz PR 3a, največ 5 na zahtevek) z istim branjem kot »Moji zapiski« (`server/orodja/zapiski.js` `readNotePhoto`: prepis brez
 popravkov, imena → `[ime]`, zavrnitev neučnih fotografij, zastavica stiske odpre okno nujne pomoči in pride v vsak
 odgovor, tudi ob napaki ali izbrisu med branjem). Ista mesečna meja strani `STRANI` (ena slika = ena stran, skupaj z
 zapiski) in trda meja AI (`readReserveUsd`, `usage.guard`); strošek se zapiše kot `priprava`; neuspel klic ali način

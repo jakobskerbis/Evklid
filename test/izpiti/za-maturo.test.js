@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { checkLessonSource } from "../../server/lesson-check.js";
 import { hideSolutions, parseLesson } from "../../server/textbook.js";
 import { lessonSteps } from "../../public/lesson-steps.js";
-import { lessonQuestions } from "../../server/ustno.js";
+import { lessonQuestions } from "../../server/orodja/ustno.js";
 
 const ID = "MAT-SS-4/binomski-izrek";
 const base = (zaMaturo) => `---\nstanje: osnutek\navtor: AI\n---\n## Zakaj se tega učimo\nBesedilo.\n## Povzetek\n- Točka.\n${zaMaturo}`;

@@ -13,8 +13,8 @@ import { isExamPath, mockPlan, scaledScore, examGrade, ravenKeeps, ravenProfila 
 import { toChoice } from "./practice/choice.js";
 import { taskLanguage, localName } from "./exams.js";
 import { levelProgress, cleanXpGoal } from "../public/xp-levels.js";
-import { nowParts } from "./schedule.js";
-import { schoolYear } from "./games.js";
+import { nowParts } from "./orodja/schedule.js";
+import { schoolYear } from "./igre/games.js";
 import { aktivnaPriprava, nastaviTest, odstraniTest } from "./priprava/aktivna.js";
 
 // Tekmovalni trening in poskusno tekmovanje veljata tudi za priprave na izpite.
@@ -342,7 +342,7 @@ export class Progress {
     if (pending) {
       const payload = JSON.parse(pending.payload);
       // Nedotaknjena naloga (lahko pripravljena vnaprej, { vnaprej: true }): velja od zdaj, ko jo učenec dobi (tedensko
-      // poročilo staršem, server/rast.js štejeta po created_at), in samo, če stopnja, jezik in razred še veljajo.
+      // poročilo staršem, server/pilot/rast.js štejeta po created_at), in samo, če stopnja, jezik in razred še veljajo.
       // Starejše vrstice brez gen (pred to spremembo) štejejo kot veljavne.
       const fresh = !pending.attempts && !pending.hint_used;
       const stale = fresh && (pending.level !== s.level || (payload.gen && (payload.gen.lang !== lang || payload.gen.year !== year)));
@@ -874,7 +874,7 @@ export class Progress {
       unitTitles: units.map((i) => path?.units[i]?.title).filter(Boolean),
       date: r.datum_testa,
       daysLeft,
-      // Test iz urnika (server/schedule.js): priprava mu sledi sama, dokler je učenec ne spremeni.
+      // Test iz urnika (server/orodja/schedule.js): priprava mu sledi sama, dokler je učenec ne spremeni.
       eventId: r.dogodek_id || null,
       // Priprava, v katero gredo viri in izseki tega testa (/api/students/:id/priprave/:pid).
       pripravaId: r.id,

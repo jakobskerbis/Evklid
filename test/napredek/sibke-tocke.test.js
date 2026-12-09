@@ -9,7 +9,7 @@ import { topicForName } from "../../server/lekcija-za-vprasanje.js";
 import { loadLesson } from "../../server/textbook.js";
 import { loadOurPaper, ourPaperIds } from "../../server/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";
-import { weakFor, migrateGameDays } from "../../server/games.js";
+import { weakFor, migrateGameDays } from "../../server/igre/games.js";
 import { weakTopicIds } from "../../server/gradiva.js";
 import { sourceWords } from "../../server/accounts/weekly.js";
 

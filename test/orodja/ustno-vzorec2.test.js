@@ -1,11 +1,11 @@
 // Ustno spraševanje: pravila iz drugega vsebinskega pregleda vzorca (PR #564, 10. 11. 2026). Vsak primer (#) iz poročila
-// ima tu svoj test. Besedila primerov so prepisana iz vzorca; primeri, ki jih reši ročni pregled (server/ustno-pregled.json),
+// ima tu svoj test. Besedila primerov so prepisana iz vzorca; primeri, ki jih reši ročni pregled (server/orodja/ustno-pregled.json),
 // se preverijo na pravih lekcijah.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
   lessonQuestions, questionProblem, keyPoints, finalResult, practiceQuestion, pruneNumbers, pruneNames, resultStatus, reviewed, reviewFile, textHash, REF_RE, ORIGIN_RE, foreignName,
-} from "../../server/ustno.js";
+} from "../../server/orodja/ustno.js";
 import { loadLesson } from "../../server/textbook.js";
 import { getTopic } from "../../server/curriculum.js";
 import fs from "node:fs";
@@ -184,7 +184,7 @@ test("ključni pojmi: »E. coli«, »2. Newtonov zakon«, koda z »**« in »(Pr
 
 test("ročni pregled: vsa vprašanja iz :::premisli v vseh lekcijah imajo veljaven pregled (kot ustno-pregled.js --stej)", () => {
   const file = reviewFile();
-  assert.ok(Object.keys(file).length > 0, "server/ustno-pregled.json je prazen ali neberljiv");
+  assert.ok(Object.keys(file).length > 0, "server/orodja/ustno-pregled.json je prazen ali neberljiv");
   const dir = path.join(import.meta.dirname, "..", "..", "content", "lessons");
   const brez = [];
   for (const d of fs.readdirSync(dir).filter((x) => !x.includes(".")).sort()) {

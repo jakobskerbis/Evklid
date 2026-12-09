@@ -11,7 +11,7 @@ import { createApp } from "../../server/app.js";
 import { setClient } from "../../server/claude.js";
 import { withName, createNameStream, maskName, maskHistory, IME_OZNAKA, choiceAsToken, genderFromName, pupilGender } from "../../server/ime-oznaka.js";
 import { buildSystemPrompt, systemBlocks } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { cacheKey } from "../../server/app.js";
 import { summarizedHistory } from "../../server/povzetek.js";
 

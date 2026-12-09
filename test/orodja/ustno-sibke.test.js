@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { REVIEW_SYSTEM } from "../../server/ustno.js";
+import { REVIEW_SYSTEM } from "../../server/orodja/ustno.js";
 import { skillStats, TOOL_DAY_MAX, MIN_ERRORS_ONE_DAY, SOURCES, recordUstno } from "../../server/weaknesses.js";
 import { sourceWords } from "../../server/accounts/weekly.js";
 

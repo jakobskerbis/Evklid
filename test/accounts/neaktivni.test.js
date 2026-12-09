@@ -6,7 +6,7 @@ import express from "express";
 import { openDb } from "../../server/db.js";
 import { mountAccounts } from "../../server/accounts/index.js";
 import { runInactive } from "../../server/accounts/neaktivni.js";
-import { migrateSchools } from "../../server/schools.js";
+import { migrateSchools } from "../../server/accounts/schools.js";
 
 const DAY = 86400000;
 const YEAR = new Date().getFullYear();
@@ -157,7 +157,7 @@ test("neaktivni: mladoletni dobi obvestilo s »ti« (nikoli tihega izbrisa); izv
     db.prepare("INSERT INTO ai_credit_use (parent_id, usd) VALUES (?, 2)").run(spent.id);
     const pass = parent("paket@x.si");
     db.prepare("INSERT INTO passes (parent_id, student_id, days, amount, ai_usd, status, ends_at) VALUES (?, ?, 30, 900, 1, 'active', ?)").run(pass.id, pass.kid, sqlTime(at(900).getTime()));
-    // Samo računi (mountAccounts) teh tabel ne ustvarijo: kot v aplikaciji (server/schools.js, server/leagues.js).
+    // Samo računi (mountAccounts) teh tabel ne ustvarijo: kot v aplikaciji (server/accounts/schools.js, server/igre/leagues.js).
     db.exec("CREATE TABLE IF NOT EXISTS classes (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, kind TEXT NOT NULL, owner_parent_id INTEGER); CREATE TABLE IF NOT EXISTS class_members (class_id INTEGER NOT NULL, student_id INTEGER NOT NULL, joined_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (class_id, student_id))");
     migrateSchools(db);
     const teacher = parent("ucitelj@x.si");

@@ -1,6 +1,6 @@
 // Načrt testa v pripravi (docs/priprava.md, PR 2b): nekdanja tabela test_plans je zdaj priprava z oznako aktivna.
 // Nadomesti SQL za test_plans v server/progress.js (testPlan, setTestPlan, clearTestPlan); vmesnik ostaja isti, zato
-// /test-plan, /test-prep, Urnik (server/schedule.js syncTestPlan) in ustno spraševanje delajo kot prej.
+// /test-plan, /test-prep, Urnik (server/orodja/schedule.js syncTestPlan) in ustno spraševanje delajo kot prej.
 // - Na profil je največ ena aktivna priprava (delni enolični indeks v shema.js); to je »Priprava na test« v Vadnici.
 // - Isti test (isti dogodek iz urnika, ista pot z istim datumom ali premaknjen datum še prihajajočega testa) posodobi
 //   isto pripravo, da viri ostanejo pri njem.

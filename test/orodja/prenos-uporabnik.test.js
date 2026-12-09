@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import zlib from "node:zlib";
 import { PassThrough } from "node:stream";
-import { fetchIcs } from "../../server/schedule.js";
+import { fetchIcs } from "../../server/orodja/schedule.js";
 import { beriTok, prenesiJavno, PRENOS_MAX } from "../../server/jedro/prenos-uporabnik.js";
 
 test("A4 DNS rebinding: drugi odgovor DNS (ob povezovanju) je zaseben, prenos se ustavi", async () => {

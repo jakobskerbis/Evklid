@@ -449,7 +449,7 @@ test("Lekcija iz 3D modela: odpre lekcijo, Nazaj iz iste lekcije spet odpre mode
 });
 
 test("teme3d: teme, ki uporabljajo 3D model, najprej učenčeva pot; vsak 3D model iz kataloga ima vsaj eno temo", async () => {
-  const { teme3d } = await import("../../server/laboratorij.js");
+  const { teme3d } = await import("../../server/orodja/laboratorij.js");
   const t = teme3d("celica-zivalska", "BIO-OS-8");
   assert.ok(t.length >= 2 && t.length <= 8);
   assert.ok(t[0].id.startsWith("BIO-OS-8/"));

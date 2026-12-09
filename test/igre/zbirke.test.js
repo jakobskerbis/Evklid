@@ -6,7 +6,7 @@ import { getTopic, getPath } from "../../server/curriculum.js";
 import { KNOWLEDGE, COLLECTIONS, PASS, PASS_REWARDS, RARITY_TIER, DRAW, seasonOf, seasonLabel, topicTier } from "../../public/zbirke.js";
 import { avatarSvg, cleanAvatar, SLOTS, ITEMS, itemRarity } from "../../public/avatar.js";
 import SL from "../../public/i18n/sl.js";
-import { publicAvatar } from "../../server/avatar.js";
+import { publicAvatar } from "../../server/igre/avatar.js";
 
 test("zbirke: every item draws, every condition topic exists at the item's level, XP ladder rises with rarity", () => {
   assert.equal(new Set(ITEMS.map((x) => x.id)).size, ITEMS.length);
@@ -36,7 +36,7 @@ test("zbirke: every item draws, every condition topic exists at the item's level
   // Kozmični in večni (j, 30. 10. 2026): nad mitičnimi, samo za največ XP ali iger, nikoli za kovance.
   for (const r of ["cosmic", "eternal"]) assert.ok(KNOWLEDGE.filter((x) => x.rarity === r).length >= 2 && KNOWLEDGE.filter((x) => x.rarity === r).every((x) => ["pot", "igre"].includes(x.collection)), r);
   // Zmage na lestvicah: samo značke, ena za vsako ligo, nobena se ne kupi.
-  // Skrita značka »Pilot« (server/pilot-naloge.js) ni zmaga na lestvici.
+  // Skrita značka »Pilot« (server/pilot/pilot-naloge.js) ni zmaga na lestvici.
   const lige = KNOWLEDGE.filter((x) => x.collection === "lige" && !x.hidden);
   assert.deepEqual(KNOWLEDGE.filter((x) => x.hidden).map((x) => x.id), ["pilot"]);
   assert.ok(lige.length === 10 && lige.every((x) => x.slot === "badge" && x.need.league && x.earn && !x.price));
@@ -178,7 +178,7 @@ test("zbirke: items unlock only from mastered topics and the learning pass, neve
     }
 
     // Odvzem: predmet izgine, zapis ostane in se ne podeli znova.
-    const { Knowledge } = await import("../../server/zbirke.js");
+    const { Knowledge } = await import("../../server/igre/zbirke.js");
     const k = new Knowledge(store.db);
     assert.ok(k.revoke(s.id, "el_fe", "test"));
     assert.ok(!k.owned(s.id).includes("el_fe"));

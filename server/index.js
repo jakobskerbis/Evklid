@@ -75,7 +75,7 @@ const server = app.listen(port, (err) => {
   app.locals.warmStatic?.()
     .then((n) => console.log(`[evklid] pripravljenih ${n} stisnjenih datotek v ${Date.now() - t0} ms`))
     .catch(() => {});
-  // 3D modeli stisnjeni z brotli (server/tri-d.js brModeli): enkrat, na disk ob bazi, minuto po zagonu (prednost imajo
+  // 3D modeli stisnjeni z brotli (server/orodja/tri-d.js brModeli): enkrat, na disk ob bazi, minuto po zagonu (prednost imajo
   // prvi obiski strani), ena datoteka naenkrat.
   setTimeout(() => {
     const t1 = Date.now();
