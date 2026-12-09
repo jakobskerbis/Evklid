@@ -10,7 +10,7 @@
 #      organi.mjs jih stisne v WebP (baza q90 / telefon q86, ORM q82 / telefon q70, normala q95 / telefon q84) in izvoz glTF jih zapiše kot baseColorTexture,
 #      normalTexture, occlusionTexture in metallicRoughnessTexture (ena slika ORM).
 # Recept tkiva (cfg tekstura.recepti[<tkivo>]): barva, barva2 (lise), lise (moč), maščoba po maski (masca moč,
-# mascaBarva/mascaBarva2, mascaNasip = blazinica, mascaPremik = višina režnja, mascaMera = velikost režnja, mascaZleb =
+# mascaBarva/mascaBarva2, mascaMeja (prehod maske), mascaSum (šum meje), mascaNasip = blazinica, mascaPremik = višina režnja, mascaMera = velikost režnja, mascaZleb =
 # barva žleba med režnji, mascaHrap), gube (premik, merilo), vlakna (premik, merilo), zilice (moč, barva), hrap,
 # notranja/notranjaHrap (endokard), kletka (razdalja žarkov peke, sicer tekstura.kletka); žile z atributom OSI
 # (srce_zile.py: R = dolžina vzdolž žile, G/B = cos/sin kota okoli osi, A = polmer): vzdolz (višina vzdolžnih gub
@@ -25,7 +25,7 @@ from mathutils.bvhtree import BVHTree
 PRIVZETO = dict(barva=(0.5, 0.2, 0.18), barva2=(0.42, 0.14, 0.13), lise=0.35, liseMera=0.025, hrap=0.35, gube=0.00012, gubeMera=0.003,
                 vlakna=0.0, vlaknaMera=0.0012, masca=None, mascaBarva=(0.86, 0.66, 0.30), mascaPremik=0.0012, mascaNasip=0.0, mascaMera=0.004,
                 mascaHrap=0.42, zilice=0.0, ziliceBarva=(0.36, 0.06, 0.07), ziliceMera=0.012, notranja=None, notranjaHrap=0.22,
-                razdeli=2, robSvetel=0.0, vzdolz=0.0, vzdolzRazmik=0.0025, vasa=0.0, vasaBarva=(0.42, 0.06, 0.06))
+                razdeli=2, robSvetel=0.0, kita=None, kitaHrap=0.3, greben=0.0, vzdolz=0.0, vzdolzRazmik=0.0025, vasa=0.0, vasaBarva=(0.42, 0.06, 0.06))
 
 
 def _r(tc, tkivo):
@@ -126,6 +126,9 @@ def maske(vrstice, velikost, zile_rx, tkiva_z_masco, mascaFaktor=3.4, mascaNajma
             R *= np.clip((G - 0.15) / 0.35, 0, 1)
         at = me.color_attributes.get("PEKA") or me.color_attributes.new("PEKA", "FLOAT_COLOR", "POINT")
         col = np.zeros((n, 4)); col[:, 0] = R; col[:, 1] = G; col[:, 3] = 1
+        kt = me.attributes.get("KITA")  # B = kita 0–1 (atribut oglišč KITA, npr. oko_misice.py): recept »kita« obarva belo
+        if kt is not None and kt.domain == "POINT" and len(kt.data) == n:
+            kb = np.zeros(n); kt.data.foreach_get("value", kb); col[:, 2] = kb
         at.data.foreach_set("color", col.ravel())
         vg = None  # skupina oglišč za premik maščobe (razdelitev jo prenese)
         print(f"[peka] maske {ime}: maščoba {float((R > 0.5).mean()):.0%}, votlina {float((G < 0.3).mean()):.0%}" if racunaj else "", end="\n" if racunaj else "")
@@ -222,6 +225,11 @@ def material_peke(tkivo, r, velikost):
     if r.get("notranja"):
         hx = N("ShaderNodeMix"); hx.data_type = "FLOAT"; L(rng(odprt, 0.45, 0.2), hx.inputs[0])
         hx.inputs[2].default_value = r["hrap"]; hx.inputs[3].default_value = r["notranjaHrap"]; hrap = hx.outputs[0]
+    if r.get("kita"):  # kita mišice (PEKA B): bela, sijoča, mehak prehod v mišico z drobnim šumom na meji
+        kb = rng(mul(sep.outputs[2], rng(sum_(0.006 * velikost, 3, 0.6, 4.4), 0.2, 0.8, 0.85, 1.15)), 0.3, 0.7)
+        c = mix(kb, c, mix(rng(sum_(0.01 * velikost, 2, 0.5, 6.3), 0.35, 0.7), r["kita"], tuple(x * 0.9 for x in r["kita"])))
+        hk = N("ShaderNodeMix"); hk.data_type = "FLOAT"; L(kb, hk.inputs[0]); L(hrap, hk.inputs[2]); hk.inputs[3].default_value = r["kitaHrap"]
+        hrap = hk.outputs[0]
     if r["masca"]:  # epikardialna maščoba: rumena, režnjičasta (atribut LOB iz visoke mreže), bolj hrapava
         lo = N("ShaderNodeAttribute"); lo.attribute_name = "LOB"
         sl = N("ShaderNodeSeparateColor"); L(lo.outputs["Color"], sl.inputs[0])
@@ -229,7 +237,12 @@ def material_peke(tkivo, r, velikost):
         mc = mix(rng(sum_(0.03 * velikost, 2, 0.5, 9.1), 0.35, 0.7), r["mascaBarva"], r.get("mascaBarva2", r["mascaBarva"]))
         mb = N("ShaderNodeMix"); mb.data_type = "RGBA"; mb.blend_type = "MULTIPLY"; mb.inputs[0].default_value = 1.0
         L(mc, mb.inputs[6]); L(rng(sl.outputs[0], 0.0, 0.9, r.get("mascaZleb", 0.6), 1.0), mb.inputs[7])
-        mm = mul(rng(masca, 0.15, 0.55), r["masca"])  # tanka sled ob vejah (R ≈ 0,2) ostane komaj vidna
+        # krog 10 srca (ocena k5: »ploske okraste lise s trdim robom«): mascaMeja = širina prehoda maske, mascaSum = šum
+        # na meji (pernat, režnjičast rob namesto obrisa maske CT)
+        mz = N("ShaderNodeMath"); mz.operation = "ADD"; L(masca, mz.inputs[0])
+        L(rng(sum_(0.012 * velikost, 4, 0.6, 7.7), 0.25, 0.75, -r.get("mascaSum", 0.0), r.get("mascaSum", 0.0)), mz.inputs[1])
+        mlo, mhi = r.get("mascaMeja", (0.15, 0.55))
+        mm = mul(rng(mz.outputs[0], mlo, mhi), r["masca"])  # tanka sled ob vejah (R ≈ 0,2) ostane komaj vidna
         mm = mul(mm, rng(sum_(0.012 * velikost, 3, 0.6, 5.5), 0.25, 0.55, 0.6, 1.0))
         c = mix(mm, c, mb.outputs[2])
         hx = N("ShaderNodeMix"); hx.data_type = "FLOAT"; L(mm, hx.inputs[0]); L(hrap, hx.inputs[2]); hx.inputs[3].default_value = r["mascaHrap"]
@@ -269,6 +282,17 @@ def visoka(ime, me, tkivo, r, velikost, tmp):
         P0 = np.empty(n * 3); me2.vertices.foreach_get("co", P0); P0 = P0.reshape(-1, 3)
         N0 = np.empty(n * 3); me2.vertex_normals.foreach_get("vector", N0); N0 = N0.reshape(-1, 3)
         me2.vertices.foreach_set("co", (P0 + N0 * (g * r["vzdolz"])[:, None]).ravel()); me2.update()
+    gr = me2.color_attributes.get("GREBEN")
+    if r.get("greben") and gr is not None and gr.domain == "POINT":
+        # grebeni (atribut oglišč GREBEN: R = faza, G = utež; srce_ct.levo_uho): glavničaste mišice srčnih ušes kot
+        # vzporedni zaobljeni grebeni na visoki mreži (normalna karta in AO), nizka mreža ostane gladka
+        n = len(me2.vertices)
+        A = np.zeros(n * 4); gr.data.foreach_get("color", A); A = A.reshape(-1, 4)
+        u = A[:, 0] - np.floor(A[:, 0])
+        prof = (1 - np.abs(2 * u - 1)) ** 1.6 - 0.35
+        P0 = np.empty(n * 3); me2.vertices.foreach_get("co", P0); P0 = P0.reshape(-1, 3)
+        N0 = np.empty(n * 3); me2.vertex_normals.foreach_get("vector", N0); N0 = N0.reshape(-1, 3)
+        me2.vertices.foreach_set("co", (P0 + N0 * (prof * np.clip(A[:, 1], 0, 1) * r["greben"])[:, None]).ravel()); me2.update()
     at = me2.color_attributes.get("PEKA")
     if r["masca"] and at is not None and at.domain == "POINT":
         n = len(me2.vertices)
@@ -395,9 +419,11 @@ def shrani_delo(pot, objekti, vrstice, velikost, tc, px):
         if r is None: continue
         v = bpy.data.objects.new("_vir", r[1]); v["ime"] = o["ime"]; v["tkivo"] = r[2]; vir.append(v)
     for o in objekti:  # maske PEKA potrebujejo samo izvirne mreže (sicer gredo v GLB kot COLOR_1)
-        for ime_ in ("PEKA", "OSI"):
+        for ime_ in ("PEKA", "OSI", "GREBEN"):
             pk = o.data.color_attributes.get(ime_)
             if pk is not None: o.data.color_attributes.remove(pk)
+        kt = o.data.attributes.get("KITA")
+        if kt is not None: o.data.attributes.remove(kt)
     bpy.data.libraries.write(pot, set(objekti) | set(vir), fake_user=True, compress=True)
     for v in vir: bpy.data.objects.remove(v)
     ocena = {}
@@ -617,6 +643,15 @@ def zakljuci(pot, glb, niti=2):
                         mm = np.roll(np.roll(pokrito, dy, 0), dx, 1)
                         s_ += np.roll(np.roll(a[..., 0], dy, 0), dx, 1) * mm; n_ += mm
                 a[..., 0] = np.where(pokrito, s_ / np.maximum(n_, 1), a[..., 0])
+        if k == "normala":
+            # normala v tangentnem prostoru gleda vedno navzven (z > 0); obrnjena (z < 0,25) pomeni, da je žarek zadel
+            # visoko mrežo z druge strani (poenostavljena nizka mreža v tesni gubi, npr. gyrus rectus ob sredini možganov):
+            # taka pika postane nevtralna, sicer pregledovalnik tam riše sivo bleščečo liso
+            nz = a[..., 2] * 2 - 1
+            slabe = pokrito & (a[..., 3] >= 0.5) & (nz < 0.25)
+            if slabe.any():
+                a[slabe, 0] = 0.5; a[slabe, 1] = 0.5; a[slabe, 2] = 1.0
+                print(f"[peka] normala: obrnjenih {slabe.sum() / max(pokrito.sum(), 1):.2%} pokritih pik → nevtralne", flush=True)
         koncne[k] = _razsiri(a[..., :3], pokrito & (a[..., 3] >= 0.5) if k != "ao" else pokrito, korakov)
     orm = np.zeros((px, px, 3), np.float32)
     orm[..., 0] = np.clip(koncne["ao"][..., 0], 0, 1) ** tc.get("aoKontrast", 1.0)

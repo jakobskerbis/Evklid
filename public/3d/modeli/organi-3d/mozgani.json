@@ -1,13 +1,13 @@
 {
  "organ": "mozgani",
- "vir": "Skorja iz MRI (OpenNeuro ds000001, CC0), ostalo Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "Skorja, mali možgani in možgansko deblo iz MRI (OpenNeuro ds000001, CC0); sprednja komisura, žuljevo telo, svod in križišče vidnih živcev iz HuBMAP HRA (Allen Human Reference Atlas – 3D, 2020; CC BY 4.0); ostalo Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; izvoz scripts/atlas/izvozi-organe.py",
  "tkiva": {
   "skorja": {
    "barva": "#d58076",
    "hrap": 0.3,
-   "lak": 1,
-   "lakHrap": 0.06,
-   "sijaj": 0.55,
+   "lak": 0.2,
+   "lakHrap": 0.16,
+   "sijaj": 0.16,
    "sijajBarva": "#ffc7bc",
    "rob": 0.24,
    "robBarva": "#ff9f90",
@@ -15,12 +15,12 @@
    "zrno": 0.1,
    "f": 18,
    "relief": 0.6,
-   "lise": 0.3,
+   "lise": 0.16,
    "liseBarva": "#e9b9ad",
    "senca": 0.85,
    "sencaBarva": "#6a1420",
    "aoExp": 3,
-   "rez": "#cfa59a",
+   "rez": "#c59a90",
    "brazde": 0.85,
    "brazdeBarva": "#9c2230",
    "vrh": 0.42,
@@ -28,7 +28,7 @@
    "lise2": 0.25,
    "lise2Barva": "#d6aca6",
    "lise2F": 10,
-   "zile": 0.35,
+   "zile": 0,
    "zileBarva": "#a52838",
    "zileBarva2": "#6a2552",
    "zileSirina": 0.0003,
@@ -40,14 +40,16 @@
    ],
    "mapa": false,
    "detajl": true,
-   "aoTekstura": 0.7
+   "aoTekstura": 0.7,
+   "rezSum": 0.05,
+   "rezLak": 0.1
   },
   "mali": {
    "barva": "#a85850",
    "hrap": 0.38,
-   "lak": 0.6,
+   "lak": 0.22,
    "lakHrap": 0.16,
-   "sijaj": 0.5,
+   "sijaj": 0.25,
    "sijajBarva": "#ffbfb4",
    "rob": 0.22,
    "robBarva": "#ff9488",
@@ -60,11 +62,11 @@
    "aoExp": 2.6,
    "rez": "#cf958a",
    "vrstni": 2,
-   "listi": 0.5,
+   "listi": 0.85,
    "listiSredisce": [
-    0,
-    -0.036,
-    -0.03
+    -0.0014,
+    -0.03885,
+    -0.02715
    ],
    "listiRazmik": 0.0015,
    "mapa": false,
@@ -72,31 +74,16 @@
    "aoTekstura": 0.7,
    "rezSum": 0.5,
    "rezPresek": {
-    "vrsta": 0,
-    "ovoj": true
-   },
-   "rezSlika": {
-    "slika": "mozgani-mali-rez.webp",
-    "lo": [
-     -0.01963,
-     -0.08189
-    ],
-    "mera": [
-     0.08146,
-     0.08146
-    ],
-    "izrez": true,
-    "visina": 0.5
-   },
-   "normala": 0.4
+    "vrsta": 0
+   }
   },
   "deblo": {
-   "barva": "#e3c4b4",
+   "barva": "#d4aa9f",
    "hrap": 0.4,
-   "lak": 0.7,
-   "lakHrap": 0.1,
-   "sijaj": 0.5,
-   "sijajBarva": "#ffd0c4",
+   "lak": 0.25,
+   "lakHrap": 0.16,
+   "sijaj": 0.28,
+   "sijajBarva": "#ffcfc4",
    "rob": 0.2,
    "robBarva": "#ffa898",
    "ao": 0.85,
@@ -113,21 +100,7 @@
    "aoTekstura": 0.7,
    "rezSum": 0.3,
    "rezPresek": {
-    "vrsta": 0,
-    "ovoj": true
-   },
-   "rezSlika": {
-    "slika": "mozgani-mali-rez.webp",
-    "lo": [
-     -0.01963,
-     -0.08189
-    ],
-    "mera": [
-     0.08146,
-     0.08146
-    ],
-    "izrez": true,
-    "visina": 0.2
+    "vrsta": 0
    }
   },
   "bela": {
@@ -148,14 +121,17 @@
    "mapa": false,
    "detajl": true,
    "aoTekstura": 0.7,
-   "rezVlakna": 3200
+   "rezVlakna": 3200,
+   "rezPresek": {
+    "vrsta": 1
+   }
   },
   "medmozgani": {
    "barva": "#bfa39c",
    "hrap": 0.4,
-   "lak": 0.7,
-   "lakHrap": 0.1,
-   "sijaj": 0.45,
+   "lak": 0.4,
+   "lakHrap": 0.16,
+   "sijaj": 0.28,
    "sijajBarva": "#ffcdc4",
    "rob": 0.2,
    "robBarva": "#ffa496",
@@ -170,7 +146,10 @@
    "vrstni": 2,
    "mapa": false,
    "detajl": true,
-   "aoTekstura": 0.7
+   "aoTekstura": 0.7,
+   "rezPresek": {
+    "vrsta": 0
+   }
   },
   "sredina": {
    "barva": "#cda39a",
@@ -323,37 +302,7 @@
    "opis": "Usklajujejo gibe in skrbijo za ravnotežje, da so gibi natančni in gladki.",
    "opisStudij": "Vermis in hemisferi; trije režnji (anterior, posterior, flocculonodularis); skorja s Purkinjejevimi celicami, globoka jedra (dentatus, emboliformis, globosus, fastigii). Z deblom ga vežejo trije pari pedunculi cerebellares. Okvara: ataksija na isti strani, intencijski tremor, dismetrija.",
    "vozlisca": [
-    "Anterior quadrangular lobule.l",
-    "Anterior quadrangular lobule.r",
-    "Biventral lobule.l",
-    "Biventral lobule.r",
-    "Central lobule",
-    "Culmen",
-    "Declive",
-    "Flocculus.l",
-    "Flocculus.r",
-    "Folium of vermis",
-    "Gracile lobule.l",
-    "Gracile lobule.r",
-    "Inferior semilunar lobule.l",
-    "Inferior semilunar lobule.r",
-    "Lingula of cerebellum",
-    "Nodule of vermis",
-    "Peduncle of flocculus.l",
-    "Peduncle of flocculus.r",
-    "Posterior quadrangular lobule.l",
-    "Posterior quadrangular lobule.r",
-    "Pyramis of vermis",
-    "Superior cerebellar peduncle.l",
-    "Superior cerebellar peduncle.r",
-    "Superior semilunar lobule.l",
-    "Superior semilunar lobule.r",
-    "Tonsil of cerebellum.l",
-    "Tonsil of cerebellum.r",
-    "Tuber of vermis",
-    "Uvula of vermis",
-    "Wing of central lobule.l",
-    "Wing of central lobule.r"
+    "Cerebellum (MRI)"
    ],
    "tocke": {
     "celota": [
@@ -377,22 +326,7 @@
    "opis": "Povezuje možgane s hrbtenjačo in samodejno uravnava dihanje, srčni utrip in požiranje.",
    "opisStudij": "Srednji možgani, most in podaljšana hrbtenjača; jedra možganskih živcev III–XII (spinalni del XI je v vratni hrbtenjači), retikularna formacija (budnost), središča za dihanje in krvni obtok, poti (piramidna proga, lemniscus medialis). Križanje piramid na meji s hrbtenjačo.",
    "vozlisca": [
-    "Base of peduncle.l",
-    "Base of peduncle.r",
-    "Inferior colliculus.l",
-    "Inferior colliculus.r",
-    "Medulla oblongata.l",
-    "Medulla oblongata.r",
-    "Midbrain.l",
-    "Midbrain.r",
-    "Olive.l",
-    "Olive.r",
-    "Pons.l",
-    "Pons.r",
-    "Pyramid of medulla oblongata.l",
-    "Pyramid of medulla oblongata.r",
-    "Superior colliculus.l",
-    "Superior colliculus.r"
+    "Brainstem (MRI)"
    ],
    "tocke": {
     "celota": [
@@ -416,11 +350,9 @@
    "opis": "Snop vlaken, po katerem si polobli izmenjujeta sporočila; pod njim je obok (fornix), spredaj spodaj sprednja komisura.",
    "opisStudij": "Največja komisura (okoli 200 milijonov aksonov): rostrum, genu, truncus, splenium. Pod njim septum pellucidum in fornix. Po kalozotomiji se pokaže »razcepljeni možgani« (Sperry).",
    "vozlisca": [
-    "Anterior commissure",
-    "Corpus callosum",
-    "Fornix.l",
-    "Fornix.r",
-    "Posterior commissure"
+    "Anterior commissure (HRA)",
+    "Corpus callosum (HRA)",
+    "Fornix (HRA)"
    ],
    "tocke": {
     "prerez": [
@@ -485,8 +417,7 @@
    "opis": "Tu se del vlaken iz obeh očes prekriža, zato vsaka polobla z obema očesoma vidi nasprotno polovico vidnega polja.",
    "opisStudij": "Prekrižajo se vlakna nosnih polovic mrežnic (okoli 53 %); za križiščem tractus opticus do corpus geniculatum laterale. Pritisk tumorja hipofize od spodaj povzroči bitemporalno hemianopsijo.",
    "vozlisca": [
-    "Optic chiasm.l",
-    "Optic chiasm.r"
+    "Optic chiasm (HRA)"
    ]
   }
  ],
@@ -498,9 +429,148 @@
      0,
      0
     ],
-    "d": -0.0004
+    "d": -0.006,
+    "rocno": true
    }
-  ]
+  ],
+  "slika": {
+   "slika": "mozgani-rez.webp",
+   "ucna": "mozgani-rez-ucne.webp",
+   "lo": [
+    -0.09349,
+    -0.09181
+   ],
+   "mera": [
+    0.18736,
+    0.18736
+   ],
+   "sum": 0,
+   "gladko": true,
+   "visina": 0
+  },
+  "brezPokrova": [
+   "deblo"
+  ],
+  "hrbtenjaca": {
+   "os": [
+    [
+     0.00032,
+     -0.06258,
+     -0.0072
+    ],
+    [
+     0.00035,
+     -0.0643,
+     -0.00714
+    ],
+    [
+     0.00038,
+     -0.06602,
+     -0.00709
+    ],
+    [
+     0.00042,
+     -0.06774,
+     -0.00704
+    ],
+    [
+     0.00045,
+     -0.06946,
+     -0.00699
+    ],
+    [
+     0.00048,
+     -0.07118,
+     -0.00696
+    ],
+    [
+     0.00051,
+     -0.0729,
+     -0.00695
+    ],
+    [
+     0.00055,
+     -0.07463,
+     -0.00694
+    ],
+    [
+     0.00058,
+     -0.07635,
+     -0.00696
+    ],
+    [
+     0.00061,
+     -0.07807,
+     -0.00699
+    ],
+    [
+     0.00065,
+     -0.07979,
+     -0.00702
+    ],
+    [
+     0.00067,
+     -0.08105,
+     -0.00706
+    ],
+    [
+     0.00069,
+     -0.08217,
+     -0.0071
+    ],
+    [
+     0.00071,
+     -0.08302,
+     -0.00713
+    ],
+    [
+     0.00072,
+     -0.08349,
+     -0.00715
+    ],
+    [
+     0.00072,
+     -0.08357,
+     -0.00715
+    ]
+   ],
+   "a": [
+    0.0056,
+    0.0056,
+    0.0056,
+    0.00559,
+    0.00559,
+    0.00558,
+    0.00556,
+    0.00555,
+    0.00553,
+    0.00552,
+    0.00551,
+    0.00519,
+    0.00427,
+    0.00286,
+    0.00112,
+    0
+   ],
+   "b": [
+    0.00524,
+    0.00518,
+    0.0051,
+    0.00504,
+    0.00507,
+    0.00507,
+    0.005,
+    0.00485,
+    0.00467,
+    0.00449,
+    0.00432,
+    0.00407,
+    0.00335,
+    0.00224,
+    0.00088,
+    0
+   ]
+  }
  },
  "pogledi": {
   "celota": {
@@ -523,16 +593,13 @@
      0,
      0
     ],
-    "polmer": 1.1
+    "polmer": 1.0587
    },
    "skrijTkiva": [
     "sredina"
    ]
   },
   "prerez": {
-   "okvir": {
-    "polmer": 1.1
-   },
    "pogled": [
     -1,
     0.12,
@@ -554,7 +621,9 @@
      "aoTekstura": 0.12
     },
     "skorja": {
-     "aoTekstura": 0.12
+     "aoTekstura": 0.12,
+     "lak": 0.08,
+     "sijaj": 0.08
     },
     "mali": {
      "aoTekstura": 0.12
@@ -564,15 +633,33 @@
     },
     "medmozgani": {
      "aoTekstura": 0.12,
-     "barva": "#b9aca6",
-     "lak": 0,
-     "sijaj": 0
+     "barva": "#ad918b",
+     "lak": 0.12,
+     "sijaj": 0.1,
+     "lise": 0.35,
+     "liseBarva": "#c7a59c"
     },
     "sredina": {
      "aoTekstura": 0.12,
      "lak": 0,
      "sijaj": 0
     }
+   },
+   "skrijTkiva": [
+    "sredina"
+   ],
+   "skrijMreze": [
+    "hipotalamus",
+    "krizisce",
+    "zuljevo"
+   ],
+   "okvir": {
+    "sredisce": [
+     0.006,
+     0.00003,
+     0
+    ],
+    "polmer": 0.9625
    }
   }
  },
@@ -601,10 +688,10 @@
    }
   ]
  },
- "velikost": 0.2784,
+ "velikost": 0.2678,
  "trikotniki": {
-  "racunalnik": 165896,
-  "telefon": 47289
+  "racunalnik": 211265,
+  "telefon": 59537
  },
  "luci": [
   {

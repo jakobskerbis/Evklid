@@ -21,6 +21,8 @@ import * as G from "./zile-mreza.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MAPA = path.join(ROOT, "public", "3d", "modeli", "organi-3d");
 const PODVZORCI = 4; // podvzorcev na voksel v y in z
+const OBRNJENA_STENA = 0.004; // najdaljši odsek z negativnim navitjem, ki še šteje kot (obrnjena) stena (m)
+const SDF = 0.003; // obseg predznačene razdalje v kanalu R (m): 0 = 3 mm zunaj stene, 1 = 3 mm v steni
 
 function crc32(buf) {
   let c = ~0;
@@ -30,8 +32,8 @@ function crc32(buf) {
   }
   return ~c >>> 0;
 }
-// Slika RGB 8 bitov (px: 3 bajti na piko) → PNG (brez odvisnosti).
-export function pngRGB(w, h, px) {
+// Slika RGB 8 bitov (px: 3 bajti na piko) → PNG (brez odvisnosti); k = 4: RGBA.
+export function pngRGB(w, h, px, k = 3) {
   const kos = (tip, d) => {
     const b = Buffer.alloc(12 + d.length);
     b.writeUInt32BE(d.length, 0);
@@ -44,9 +46,29 @@ export function pngRGB(w, h, px) {
   ihdr.writeUInt32BE(w, 0);
   ihdr.writeUInt32BE(h, 4);
   ihdr[8] = 8; // globina
-  ihdr[9] = 2; // RGB
-  const surovo = Buffer.alloc((w * 3 + 1) * h);
-  for (let y = 0; y < h; y++) Buffer.from(px.buffer, px.byteOffset + y * w * 3, w * 3).copy(surovo, y * (w * 3 + 1) + 1);
+  ihdr[9] = k === 4 ? 6 : 2; // RGBA | RGB
+  // filter vrstice (PNG: 0 brez, 1 Sub, 2 Up, 4 Paeth): izbran po najmanjši vsoti |bajt| (gladka razdalja se tako stisne)
+  const L = w * k, surovo = Buffer.alloc((L + 1) * h);
+  const vr = (y) => Buffer.from(px.buffer, px.byteOffset + y * L, L);
+  const paeth = (a, b, c) => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; };
+  const kand = [Buffer.alloc(L), Buffer.alloc(L), Buffer.alloc(L), Buffer.alloc(L)];
+  for (let y = 0; y < h; y++) {
+    const r = vr(y), g = y ? vr(y - 1) : Buffer.alloc(L);
+    let naj = 0, najV = Infinity;
+    [0, 1, 2, 4].forEach((f, fi) => {
+      const o = kand[fi];
+      let v = 0;
+      for (let i = 0; i < L; i++) {
+        const a = i >= k ? r[i - k] : 0, b = g[i], c = i >= k ? g[i - k] : 0;
+        const x = (r[i] - (f === 0 ? 0 : f === 1 ? a : f === 2 ? b : paeth(a, b, c))) & 255;
+        o[i] = x;
+        v += x < 128 ? x : 256 - x;
+      }
+      if (v < najV) { najV = v; naj = fi; }
+    });
+    surovo[y * (L + 1)] = [0, 1, 2, 4][naj];
+    kand[naj].copy(surovo, y * (L + 1) + 1);
+  }
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), kos("IHDR", ihdr), kos("IDAT", zlib.deflateSync(surovo, { level: 9 })), kos("IEND", Buffer.alloc(0))]);
 }
 
@@ -90,20 +112,29 @@ export function delezStene(tri, { lo, korak, n }) {
   }
   const delez = new Float32Array(n[0] * n[1] * n[2]);
   const utez = 1 / (S * S * korak);
-  let negativnih = 0;
+  let negativnih = 0, odprtih = 0;
   const zad = [];
+  // krog m2: žarek, ki se ne konča z navitjem 0 (zadel je rob odprtine v mreži ali natanko rob trikotnika), ne šteje:
+  // vrstica vokslov se uteži s preostalimi podvzorci (prej je tak žarek čez ves rez pustil tanko progo napačne stene)
+  const slabih = new Uint8Array(n[1] * n[2]);
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) {
     zad.length = 0;
     for (let i = glava[k * ny + j]; i >= 0; i = nasl[i]) zad.push(i);
     if (!zad.length) continue;
     zad.sort((a, b) => xs[a] - xs[b]);
     const vr = (Math.floor(k / S) * n[1] + Math.floor(j / S)) * n[0];
+    let vsota = 0;
+    for (let q = 0; q < zad.length; q++) vsota += zn[zad[q]];
+    if (vsota !== 0) { odprtih++; slabih[vr / n[0]]++; continue; }
     let nav = 0;
     for (let q = 0; q < zad.length; q++) {
       const prej = nav;
       nav += zn[zad[q]];
       if (nav < 0) negativnih++;
-      if (prej > 0 && q > 0) {
+      // krog 9 (ocena: »bledi zavihki stene levega preddvora na rezu telefona«): tanka stena preddvora se pri
+      // poenostavitvi telefonske mreže ponekod obrne (endokard pride čez epikard), navitje je tam −1. Kratek odsek z
+      // negativnim navitjem (< OBRNJENA_STENA) je zato obrnjena stena, ne votlina med odprtimi deli mreže.
+      if (q > 0 && (prej > 0 || (prej < 0 && xs[zad[q]] - xs[zad[q - 1]] < OBRNJENA_STENA))) {
         // odsek [x0, x1] je v tkivu
         const x0 = (xs[zad[q - 1]] - lo[0]) / korak, x1 = (xs[zad[q]] - lo[0]) / korak;
         for (let i = Math.max(0, Math.floor(x0)); i <= Math.min(n[0] - 1, Math.floor(x1)); i++) {
@@ -113,89 +144,65 @@ export function delezStene(tri, { lo, korak, n }) {
       }
     }
   }
-  return { delez, zadetkov: st, negativnih };
+  // vrstice z izpuščenimi žarki: delež iz preostalih podvzorcev; brez veljavnega podvzorca povprečje sosednjih vrstic
+  const prazne = [];
+  for (let v = 0; v < slabih.length; v++) {
+    if (!slabih[v]) continue;
+    if (slabih[v] >= S * S) { prazne.push(v); continue; }
+    const f = (S * S) / (S * S - slabih[v]);
+    for (let i = 0; i < n[0]; i++) delez[v * n[0] + i] *= f;
+  }
+  for (const v of prazne) {
+    const j = v % n[1], k = (v - j) / n[1];
+    const sos = [[j - 1, k], [j + 1, k], [j, k - 1], [j, k + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < n[1] && b < n[2] && slabih[b * n[1] + a] < S * S);
+    if (!sos.length) continue;
+    for (let i = 0; i < n[0]; i++) delez[v * n[0] + i] = sos.reduce((a, [x, y]) => a + delez[(y * n[1] + x) * n[0] + i], 0) / sos.length;
+  }
+  return { delez, zadetkov: st, negativnih, odprtih };
 }
 
-// Predznačena razdalja do ploskve (j 16. 11.: »prerez ima nazobčan, valovit rob«). Delež voksla je ob ploskvi nasičen
-// že v enem vokslu, zato je bila izoploskev 0,5 po trilinearni interpolaciji v ravnini, ki ni poravnana z mrežo,
-// valovita (≈ 0,3 mm pri vokslu 1 mm, na zaslonu 1–2 piki). Razdalja je ob gladki ploskvi linearna, zato jo
-// interpolacija ohrani: rob pokrova je gladek pri isti velikosti slike. Zapis: 0,5 + razdalja / (2 · PAS), znotraj
-// tkiva > 0,5 (prag v organ.js ostane 0,5).
-export const PAS = 0.002; // m: razdalje se odrežejo pri ±PAS
-
-// Kvadrat razdalje točke p do trikotnika (a, b, c) (Ericson, Real-Time Collision Detection, 5.1.5).
-function razdalja2(px, py, pz, t, o) {
-  const ax = t[o], ay = t[o + 1], az = t[o + 2], abx = t[o + 3] - ax, aby = t[o + 4] - ay, abz = t[o + 5] - az, acx = t[o + 6] - ax, acy = t[o + 7] - ay, acz = t[o + 8] - az;
-  const apx = px - ax, apy = py - ay, apz = pz - az;
-  const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz;
-  let u, w; // najbližja točka = a + u·ab + w·ac
-  if (d1 <= 0 && d2 <= 0) { u = 0; w = 0; }
-  else {
-    const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz;
-    const d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz;
-    if (d3 >= 0 && d4 <= d3) { u = 1; w = 0; }
-    else {
-      const vc = d1 * d4 - d3 * d2;
-      if (vc <= 0 && d1 >= 0 && d3 <= 0) { u = d1 / (d1 - d3); w = 0; }
-      else {
-        const cpx = apx - acx, cpy = apy - acy, cpz = apz - acz;
-        const d5 = abx * cpx + aby * cpy + abz * cpz, d6 = acx * cpx + acy * cpy + acz * cpz;
-        if (d6 >= 0 && d5 <= d6) { u = 0; w = 1; }
-        else {
-          const vb = d5 * d2 - d1 * d6;
-          if (vb <= 0 && d2 >= 0 && d6 <= 0) { u = 0; w = d2 / (d2 - d6); }
-          else {
-            const va = d3 * d6 - d5 * d4;
-            if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { w = (d4 - d3) / (d4 - d3 + (d5 - d6)); u = 1 - w; }
-            else { const den = 1 / (va + vb + vc); u = vb * den; w = vc * den; }
-          }
-        }
-      }
+// Krog 8 (ocena: »enakomerna lososova ploskev s svetlim sijem ob vsakem robu«): predznačena razdalja do površine stene in
+// stran najbližje površine, za plasti na pokrovu reza (epikard, miokard, endokard) v pravih milimetrih. Vrne
+// { razdalja (+ v steni, metri, omejeno na ±D), epi (1 = najbližja ploskev je epikard: žarek iz trikotnika v smeri
+// normale ne zadene stene; 0 = stena votline) }. Trikotnik se razširi na voksle v svoji škatli ± D (točna razdalja
+// točka–trikotnik); predznak iz deleža (delez > 0,5 = v steni).
+export function razdaljaStene(tri, { lo, korak, n }, delez, D = 0.003, jeEpi = null) {
+  const N = n[0] * n[1] * n[2];
+  const raz = new Float32Array(N).fill(D);
+  const epi = new Float32Array(N).fill(0.5);
+  const nt = tri.length / 9;
+  for (let t = 0; t < nt; t++) {
+    const k = t * 9;
+    const a = [tri[k], tri[k + 1], tri[k + 2]], b = [tri[k + 3], tri[k + 4], tri[k + 5]], c = [tri[k + 6], tri[k + 7], tri[k + 8]];
+    const e = jeEpi ? jeEpi[t] : 0.5;
+    const i0 = [0, 1, 2].map((q) => Math.max(0, Math.floor((Math.min(a[q], b[q], c[q]) - D - lo[q]) / korak - 0.5)));
+    const i1 = [0, 1, 2].map((q) => Math.min(n[q] - 1, Math.ceil((Math.max(a[q], b[q], c[q]) + D - lo[q]) / korak - 0.5)));
+    for (let z = i0[2]; z <= i1[2]; z++) for (let y = i0[1]; y <= i1[1]; y++) for (let x = i0[0]; x <= i1[0]; x++) {
+      const v = (z * n[1] + y) * n[0] + x;
+      const p = [lo[0] + (x + 0.5) * korak, lo[1] + (y + 0.5) * korak, lo[2] + (z + 0.5) * korak];
+      const q = G.najblizjaNaTrikotniku(p, a, b, c);
+      const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+      if (d < raz[v]) { raz[v] = d; epi[v] = e; }
     }
   }
-  const dx = apx - u * abx - w * acx, dy = apy - u * aby - w * acy, dz = apz - u * abz - w * acz;
-  return dx * dx + dy * dy + dz * dz;
+  for (let v = 0; v < N; v++) if (delez[v] <= 0.5) raz[v] = -raz[v];
+  return { razdalja: raz, epi };
 }
 
-// Predznačena razdalja središč vokslov do ploskve trikotnikov, odrezana pri ±PAS, zapisana kot 0,5 + d / (2 · PAS).
-// Predznak iz deleža voksla (16 žarkov z navitjem): en sam žarek skozi središče ob zgrešenem zadetku na robu trikotnika
-// obrne predznak vsej vrstici (črta lukenj v pokrovu).
-export function razdaljaStene(tri, mreza, delez = delezStene(tri, mreza).delez) {
-  const { lo, korak, n } = mreza;
-  const C = PAS * 1.001; // celica razpršilne mreže ≥ PAS: dovolj je 27 sosednjih celic
-  const m = n.map((x) => Math.ceil((x * korak) / C) + 1);
-  const celice = new Map();
-  for (let t = 0; t < tri.length; t += 9) {
-    const od = [0, 0, 0], dok = [0, 0, 0];
-    for (let c = 0; c < 3; c++) {
-      od[c] = Math.max(0, Math.floor((Math.min(tri[t + c], tri[t + 3 + c], tri[t + 6 + c]) - lo[c]) / C));
-      dok[c] = Math.min(m[c] - 1, Math.floor((Math.max(tri[t + c], tri[t + 3 + c], tri[t + 6 + c]) - lo[c]) / C));
-    }
-    for (let z = od[2]; z <= dok[2]; z++) for (let y = od[1]; y <= dok[1]; y++) for (let x = od[0]; x <= dok[0]; x++) {
-      const k = (z * m[1] + y) * m[0] + x;
-      let s = celice.get(k);
-      if (!s) celice.set(k, (s = []));
-      s.push(t);
-    }
+// Epikard ali stena votline za vsak trikotnik (1 / 0): žarek iz težišča v smeri normale ne zadene / zadene stene.
+export function epikardniTrikotniki(tri) {
+  const bvh = new G.BVH(tri);
+  const nt = tri.length / 9;
+  const r = new Float32Array(nt);
+  for (let t = 0; t < nt; t++) {
+    const k = t * 9;
+    const a = [tri[k], tri[k + 1], tri[k + 2]], b = [tri[k + 3], tri[k + 4], tri[k + 5]], c = [tri[k + 6], tri[k + 7], tri[k + 8]];
+    const nn = G.v3.norm(G.v3.cross(G.v3.sub(b, a), G.v3.sub(c, a)));
+    if (G.v3.len(nn) < 0.5) { r[t] = 0.5; continue; }
+    const s = [(a[0] + b[0] + c[0]) / 3 + nn[0] * 2e-4, (a[1] + b[1] + c[1]) / 3 + nn[1] * 2e-4, (a[2] + b[2] + c[2]) / 3 + nn[2] * 2e-4];
+    r[t] = bvh.zarek(s, nn, 1) < 0 ? 1 : 0;
   }
-  const out = new Float32Array(n[0] * n[1] * n[2]);
-  const P2 = PAS * PAS;
-  for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) {
-    const px = lo[0] + (i + 0.5) * korak, py = lo[1] + (j + 0.5) * korak, pz = lo[2] + (k + 0.5) * korak;
-    const cx = Math.floor((px - lo[0]) / C), cy = Math.floor((py - lo[1]) / C), cz = Math.floor((pz - lo[2]) / C);
-    let d2 = P2;
-    for (let z = cz - 1; z <= cz + 1; z++) for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) {
-      if (x < 0 || y < 0 || z < 0 || x >= m[0] || y >= m[1] || z >= m[2]) continue;
-      const s = celice.get((z * m[1] + y) * m[0] + x);
-      if (s) for (const t of s) { const d = razdalja2(px, py, pz, tri, t); if (d < d2) d2 = d; }
-    }
-    const q = (k * n[1] + j) * n[0] + i;
-    // 64 stopenj (korak 0,06 mm) namesto 256: slika je za četrtino manjša, rob ostane gladek; stopnje ne prečkajo praga
-    // 0,5 (127 → 126, 128 → 130)
-    const b = Math.round(255 * Math.min(1, Math.max(0, 0.5 + ((delez[q] > 0.5 ? 1 : -1) * Math.sqrt(d2)) / (2 * PAS))));
-    out[q] = (b > 0 && b < 255 ? (b >> 2) * 4 + 2 : b) / 255;
-  }
-  return out;
+  return r;
 }
 
 // Rezine z enim vokslom roba (kot <organ>-volumen.png): slika ploscice[0] × ploscice[1] ploščic velikosti (nx + 2) × (ny + 2).
@@ -204,15 +211,16 @@ export function rezine(kanali, n) {
   const px = Math.ceil(Math.sqrt(n[2]));
   const py = Math.ceil(n[2] / px);
   const tw = n[0] + 2, th = n[1] + 2;
-  const slika = new Uint8Array(px * tw * py * th * 3);
+  const K = kanali.length > 3 ? 4 : 3;
+  const slika = new Uint8Array(px * tw * py * th * K);
   for (let z = 0; z < n[2]; z++) {
     const ox = (z % px) * tw, oy = Math.floor(z / px) * th;
     for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
       const vx = Math.min(n[0] - 1, Math.max(0, x - 1)), vy = Math.min(n[1] - 1, Math.max(0, y - 1));
-      for (let c = 0; c < kanali.length; c++) if (kanali[c]) slika[((oy + y) * px * tw + ox + x) * 3 + c] = Math.round(255 * Math.min(1, kanali[c][(z * n[1] + vy) * n[0] + vx]));
+      for (let c = 0; c < kanali.length; c++) if (kanali[c]) slika[((oy + y) * px * tw + ox + x) * K + c] = Math.round(255 * Math.min(1, Math.max(0, kanali[c][(z * n[1] + vy) * n[0] + vx])));
     }
   }
-  return { slika, w: px * tw, h: py * th, ploscice: [px, py] };
+  return { slika, w: px * tw, h: py * th, ploscice: [px, py], kanalov: K };
 }
 
 // Trikotniki vozlišč, ki jih izbere `izberi(extras, ime)`.
@@ -247,6 +255,7 @@ async function glavni() {
   if (!j.prerez?.volumen) throw new Error(`${organ}.json: prerez.volumen manjka`);
   // brez pokrova in deli, ki jih pogled prereza skrije (pogledi.prerez.skrijDele): ne štejejo ne v steno ne v druga telesa
   const brez = new Set([...(j.prerez.brezPokrova || []), ...(j.pogledi?.prerez?.skrijDele || [])]);
+  for (const d of j.deli || []) if (d.skupina && brez.has(d.skupina)) brez.add(d.id); // skupina skrije tudi svoje dele (kot organ.js)
   // B: notranji deli stene v votlinah (prerez.volumen.brezMasce, regularni izraz imen vozlišč: papilarne mišice,
   // trabekule); prostorska tekstura ima v votlinah naključno »maščobo«, zato je bil njihov prerez bel
   const brezMasce = j.prerez.volumen.brezMasce ? new RegExp(j.prerez.volumen.brezMasce) : null;
@@ -276,16 +285,17 @@ async function glavni() {
     }
     const r = delezStene(tri, mreza);
     const triB = brezMasce || votlo ? await trikotniki(path.join(MAPA, `${organ}${pripona}.glb`), jeBrezMasce) : [];
-    // R: predznačena razdalja (gladek rob pokrova). G in B ostaneta delež: tanka žila, ki teče v ravnini reza, z deležem
-    // redko preseže 0,5 in jo pokrov stene prekrije; z razdaljo bi se v pokrovu odprla po vsej dolžini
-    const s = rezine([razdaljaStene(tri, mreza, r.delez), triDrugo.length ? delezStene(triDrugo, mreza).delez : null, triB.length ? delezStene(triB, mreza).delez : null], mreza.n);
-    fs.writeFileSync(path.join(MAPA, meta[kljuc]), pngRGB(s.w, s.h, s.slika));
+    // R: predznačena razdalja (0,5 = površina stene, ±SDF m → 1 / 0), A: stran najbližje površine (epikard 1)
+    const rd = razdaljaStene(tri, mreza, r.delez, SDF, epikardniTrikotniki(tri));
+    const R = rd.razdalja.map((d) => 0.5 + d / (2 * SDF));
+    const s = rezine([R, triDrugo.length ? delezStene(triDrugo, mreza).delez : null, triB.length ? delezStene(triB, mreza).delez : null, rd.epi], mreza.n);
+    fs.writeFileSync(path.join(MAPA, meta[kljuc]), pngRGB(s.w, s.h, s.slika, s.kanalov));
     mreza.ploscice = s.ploscice;
     let polnih = 0;
     for (const v of r.delez) if (v > 0.5) polnih++;
-    console.log(`${meta[kljuc]}: ${s.w} × ${s.h} px, ${(fs.statSync(path.join(MAPA, meta[kljuc])).size / 1024).toFixed(0)} kB; trikotnikov ${tri.length / 9}, zadetkov ${r.zadetkov}, negativno navitje ${r.negativnih}, tkivo ${(polnih * korak ** 3 * 1e6).toFixed(0)} cm³`);
+    console.log(`${meta[kljuc]}: ${s.w} × ${s.h} px, ${(fs.statSync(path.join(MAPA, meta[kljuc])).size / 1024).toFixed(0)} kB; trikotnikov ${tri.length / 9}, zadetkov ${r.zadetkov}, negativno navitje ${r.negativnih}, odprtih žarkov ${r.odprtih}, tkivo ${(polnih * korak ** 3 * 1e6).toFixed(0)} cm³`);
   }
-  j.prerez.volumen.stena = { ...meta, lo: mreza.lo, korak, n: mreza.n, ploscice: mreza.ploscice };
+  j.prerez.volumen.stena = { ...meta, lo: mreza.lo, korak, n: mreza.n, ploscice: mreza.ploscice, sdf: SDF };
   fs.writeFileSync(pot, JSON.stringify(j, null, 1) + "\n");
 }
 

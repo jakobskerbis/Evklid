@@ -33,10 +33,23 @@
       "id": "openneuro-ds000001",
       "ime": "OpenNeuro ds000001 (fMRIPrep, FreeSurfer)",
       "avtor": "OpenNeuro Preprocessing Team; izvorni podatki: ds000001 (Balloon Analog Risk-taking Task)",
-      "opis": "Površina možganske skorje (pialna površina obeh polobel) in globina brazd iz MRI ene anonimne prostovoljke ali prostovoljca (sub-01). Iz nje so vijuge in brazde v Organih v 3D: možgani; režnji po parcelaciji Desikan-Killiany.",
+      "opis": "Površina možganske skorje (pialna površina obeh polobel) in globina brazd iz MRI ene anonimne prostovoljke ali prostovoljca (sub-01). Iz nje so vijuge in brazde v Organih v 3D: možgani; režnji po parcelaciji Desikan-Killiany. Mali možgani in možgansko deblo so iz segmentacije istega MRI (aseg: oblika polobel, črva, tonzil in debla). Rezna ploskev sredinskega prereza je obarvana rezina iste preiskave (brain.mgz z oznakami aseg: siva in bela možganovina, prekati, talamus, drevo življenja).",
       "url": "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000001-fmriprep/dataset_description.json",
       "licenca": "CC0 1.0",
       "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "datoteke": [
+        "organi-3d/mozgani*.glb",
+        "organi-3d/mozgani-rez*.webp"
+      ]
+    },
+    {
+      "id": "hubmap-hra-mozgani",
+      "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Možgani (Allen Human Reference Atlas – 3D, 2020)",
+      "avtor": "Allen Institute for Brain Science (Allen Human Reference Atlas – 3D, 2020; Ding in sod. 2016); HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University)",
+      "opis": "Sredinske strukture možganov v Organih v 3D: sprednja komisura, žuljevo telo, svod (forniks) in križišče vidnih živcev (HRA brain v1.4, 3d-allen-m-brain.glb), poravnani na skorjo iz MRI.",
+      "url": "https://lod.humanatlas.io/ref-organ/brain-male",
+      "licenca": "CC BY 4.0",
+      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
       "datoteke": [
         "organi-3d/mozgani*.glb"
       ]
@@ -45,7 +58,7 @@
       "id": "hubmap-hra-oko",
       "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Oko (VH moški, levo)",
       "avtor": "HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University); model po podatkih Visible Human",
-      "opis": "Zrklo v Organih v 3D: oko (beločnica, roženica, šarenica, leča, mrežnica z vidnim diskom, žilnica, ciliarnik, zonularna vlakna, steklovina). Mišice, kite in vidni živec so iz Z-Anatomy; zrklo smo poravnali nanje.",
+      "opis": "Zrklo v Organih v 3D: oko (beločnica, roženica, šarenica, leča, mrežnica z vidnim diskom, žilnica, ciliarnik, zonularna vlakna, steklovina). Vidni živec, kitni obroč in škripec so iz Z-Anatomy (zrklo smo poravnali nanje), očesne mišice so lastna geometrija Evklid po poteh mišic Z-Anatomy.",
       "url": "https://lod.humanatlas.io/ref-organ/eye-male-left",
       "licenca": "CC BY 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -54,10 +67,22 @@
       ]
     },
     {
+      "id": "sketchfab-realistic-human-eye",
+      "ime": "Realistic Human Eye",
+      "avtor": "Alexander Antipov (Dessen)",
+      "opis": "Fotografska tekstura šarenice in žilic beločnice na očesu v Organih v 3D (pomanjšana na 1024 × 1024, projicirana na zrklo HRA). This work is based on \"Realistic Human Eye\" (https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f) by Alexander Antipov (https://sketchfab.com/Dessen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "url": "https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f",
+      "licenca": "CC BY 4.0",
+      "licencaUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "datoteke": [
+        "organi-3d/oko-foto.webp"
+      ]
+    },
+    {
       "id": "hubmap-hra-ledvica",
       "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Ledvica (VH moški, leva)",
       "avtor": "HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University); model po podatkih Visible Human",
-      "opis": "Ledvica v Organih v 3D: ovojnica, skorja, ledvični stebrički, piramide in papile. Sečevod, ledvični žili in nadledvična žleza so iz Z-Anatomy; ledvico smo poravnali nanje. Ledvični meh s čašicami smo oblikovali sami, ker ga HRA nima, različice iz Z-Anatomy pa ne uporabljamo (morda licenca NC).",
+      "opis": "Ledvica v Organih v 3D: ovojnica, skorja, ledvični stebrički, piramide in papile. Sečevod je iz Z-Anatomy; ledvico smo poravnali nanj. Ledvični meh s čašicami smo oblikovali sami, ker ga HRA nima, različice iz Z-Anatomy pa ne uporabljamo (morda licenca NC); sami smo oblikovali tudi ledvični žili z vejami in nadledvično žlezo.",
       "url": "https://lod.humanatlas.io/ref-organ/kidney-male-left",
       "licenca": "CC BY 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -92,18 +117,29 @@
       ]
     },
     {
+      "id": "totalsegmentator",
+      "ime": "TotalSegmentator: dataset v1 (CT, 1204 preiskav)",
+      "avtor": "Jakob Wasserthal, Hanns-Christian Breit, Manfred T. Meyer et al.: »TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images«, Radiology: Artificial Intelligence 5(5), 2023",
+      "opis": "Ročno preverjene segmentacije organov na CT. Iz preiskave s0913 so površine petih pljučnih režnjev s pravimi špranjami v Organih v 3D: pljuča (poravnani na pljuča Z-Anatomy).",
+      "url": "https://doi.org/10.5281/zenodo.6802613",
+      "licenca": "CC BY 4.0",
+      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "datoteke": [
+        "organi-3d/pljuca*.glb"
+      ]
+    },
+    {
       "id": "evklid-telo",
       "ime": "Evklid: prirejeni modeli telesa",
       "avtor": "Evklid",
-      "opis": "Modele smo razdelili po plasteh in po organih (Organi v 3D), stisnili za hiter prenos in jim dodali slovenska imena. Sami smo oblikovali ledvični meh s čašicami (Organi v 3D: ledvica), s programom izrisali shematsko rezno ploskev malih možganov in možganskega debla po obrisih iz iste zbirke (Organi v 3D: možgani), veje portalne vene in jetrnih ven v jetrih (Organi v 3D: jetra) ter lističe zaklopk s tetivami, papilarne mišice, trabekule ter velike in venčne žile srca kot cevi s steno (Organi v 3D: srce). Prirejene modele delimo pod isto licenco.",
+      "opis": "Modele smo razdelili po plasteh in po organih (Organi v 3D), stisnili za hiter prenos in jim dodali slovenska imena. Sami smo oblikovali ledvični meh s čašicami, ledvični žili z vejami in nadledvično žlezo (Organi v 3D: ledvica), očesne mišice, ovojnico vidnega živca in vlakna leče (Organi v 3D: oko), veje portalne vene in jetrnih ven v jetrih (Organi v 3D: jetra), podaljšek pljučnega debla proti srcu (Organi v 3D: pljuča, pljuca.glb) ter lističe zaklopk s tetivami, papilarne mišice, trabekule ter velike in venčne žile srca kot cevi s steno (Organi v 3D: srce). Prirejene modele delimo pod isto licenco.",
       "url": "https://evklid.app/3d",
       "licenca": "CC BY-SA 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "datoteke": [
         "telo/*.glb",
         "telo-hd/*.glb",
-        "organi-3d/*.glb",
-        "organi-3d/mozgani-mali-rez.webp"
+        "organi-3d/*.glb"
       ]
     },
     {
@@ -144,7 +180,9 @@
       "url": "https://polyhaven.com/a/studio_small_09",
       "licenca": "CC0 1.0",
       "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "datoteke": ["okolje/*.hdr"]
+      "datoteke": [
+        "okolje/*.hdr"
+      ]
     }
   ],
   "izkljuceno": [
