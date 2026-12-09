@@ -189,7 +189,7 @@ export function popraviBesedilo(src, stara, nova, ctx) {
   }
   // 2b. path.join/resolve(<mapa te datoteke>, "..", "x", …): samo imena, ki so v datoteki res mapa datoteke.
   const imena = imenaMapeDatoteke(src);
-  const glave = [MAPA_IZRAZ, ...imena.map((x) => x.replace(/\$/g, "\\$"))];
+  const glave = [MAPA_IZRAZ, ...imena.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))];
   const reMapa = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*(?:${glave.join("|")}))${NIZI}`, "g");
   out = out.replace(reMapa, (cel, glava, args) => {
     const deli = deliArgumentov(args);
@@ -265,14 +265,14 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
   for (const f of datoteke) {
     if (!BESEDILO.test(f) || PRESKOCI.test(f)) continue;
     const abs = path.join(root, f);
-    let st;
+    let buf;
     try {
-      st = fs.statSync(abs);
+      buf = fs.readFileSync(abs); // mapa ali pokvarjena povezava: preskoči
     } catch {
       continue;
     }
-    if (!st.isFile() || st.size > NAJVEC) continue;
-    const src = fs.readFileSync(abs, "utf8");
+    if (buf.length > NAJVEC) continue;
+    const src = buf.toString("utf8");
     const nova = dat.get(f) || f;
     const { besedilo, sprememb } = popraviBesedilo(src, f, nova, ctx);
     if (sprememb) spremembe.push({ f, besedilo, sprememb });
