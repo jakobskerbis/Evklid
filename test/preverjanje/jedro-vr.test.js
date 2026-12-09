@@ -162,3 +162,61 @@ test("SymPy zapisa ne razčleni: jedro ne odloči samo", async () => {
   assert.equal(r.ok, null);
   assert.equal(r.jedro, undefined);
 });
+
+test("SymPy namenoma ne sodi (zapis, območje, napaka): jedro ne odloči samo", async () => {
+  for (const why of ["TypeError: unsupported operand", "korak z verigo relacij", "preverjevalnik ni na voljo", "lihi koren spremenljivke"]) {
+    const r = await zJedrom(worker({ ok: null, why }), "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+    assert.equal(r.ok, null, why);
+  }
+});
+
+test("posledica (odveč pri vmesnem koraku) proti »enako«: neskladje", async () => {
+  const r = await zJedrom(worker({ ok: true, vrsta: "posledica", how: "symbolic" }), "1")("korak", ["x^2 - 5x + 6 = 0", "x = 2 ali x = 3", "x", ""]);
+  assert.equal(r.ok, null);
+});
+
+test("način preveri pri solve: neskladje brez sodbe, brez odločitve jedra", async () => {
+  const a = await zJedrom(worker({ ok: true, how: "symbolic" }), "preveri")("solve", ["tan(x) = sqrt(3)", "x", "pi/3 + 2k*pi"]);
+  assert.equal(a.ok, null);
+  const b = await zJedrom(worker({ ok: null, why: "proračun časa" }), "preveri")("solve", ["tan(x) = sqrt(3)", "x", "pi/3 + 2k*pi"]);
+  assert.equal(b.ok, null);
+  assert.equal(b.jedro, undefined);
+});
+
+test("razlog jedra je berljiv (brez JSON), mešan izid pri družini ni »manjka«", async () => {
+  const nic = worker({ ok: null, why: "proračun časa" });
+  const r = await zJedrom(nic, "1")("korak", ["x^2 - 5x + 6 < 0", "x < 2", "x", ""]);
+  assert.equal(r.why, "odveč: x ∈ (-∞, 2); izpuščeno: x ∈ (2, 3)");
+  const s = await zJedrom(nic, "1")("korak", ["x^2 - 2 = 0", "x = sqrt(2)", "x", ""]);
+  assert.equal(s.why, "manjka del rešitve: x = -√2");
+  const t = await zJedrom(nic, "1")("korak", ["sin(x) = 1/2", "x = pi/6", "x", "[0, 2pi)"]);
+  assert.equal(t.why, "manjka del rešitve: x = 5π/6");
+  const f = await zJedrom(worker({ ok: null, why: "korak s parametrom ne znam preveriti" }), "1")("korak", ["sin(x) = 1/2", "x = pi/6 + 2k*pi", "x", ""]);
+  assert.equal(f.why, "manjka del rešitve: x = 5π/6 (in vse vrednosti, ki se od nje razlikujejo za periodo)");
+  const m = await zJedrom(nic, "1")("solve", ["sin(x) = 1/2", "x", "pi/6 + 2k*pi, 7pi/6 + 2k*pi"]);
+  assert.equal(m.ok, false);
+  assert.doesNotMatch(m.why, /manjka/);
+  for (const v of [r, s, t, f, m]) assert.doesNotMatch(v.why, /[{}"]/);
+});
+
+test("od začetka do konca: sodbaCas z jedrom, ko SymPy ne utegne", async () => {
+  const { sodbaCas } = await import("../../server/preverjanje/sodba-cas.js");
+  const old = process.env.EVKLID_JEDRO_VR;
+  const nic = async () => ({ ok: null, why: "proračun časa" });
+  try {
+    process.env.EVKLID_JEDRO_VR = "1";
+    const prav = await sodbaCas("x = 2 ali x = 3", { naloga: "Reši enačbo x^2 - 5x + 6 = 0", cas: nic });
+    const del = await sodbaCas("x = 3", { naloga: "Reši enačbo x^2 - 5x + 6 = 0", cas: nic });
+    const nap = await sodbaCas("x = 2 ali x = 4", { naloga: "Reši enačbo x^2 - 5x + 6 = 0", cas: nic });
+    process.env.EVKLID_JEDRO_VR = "";
+    const brez = await sodbaCas("x = 2 ali x = 3", { naloga: "Reši enačbo x^2 - 5x + 6 = 0", cas: nic });
+    // brez stikala SymPy ni odločil: ni sodbe; s stikalom odloči jedro (ali ne sodi), nikoli napačno
+    assert.ok(!brez || brez.sodba === null || brez.sodba === undefined);
+    assert.ok(!prav || prav.sodba === null || (!prav.wrong && !prav.partial), JSON.stringify(prav));
+    assert.ok(!del || del.sodba === null || del.partial || del.wrong, JSON.stringify(del));
+    assert.ok(!nap || nap.sodba === null || nap.wrong, JSON.stringify(nap));
+  } finally {
+    if (old === undefined) delete process.env.EVKLID_JEDRO_VR;
+    else process.env.EVKLID_JEDRO_VR = old;
+  }
+});

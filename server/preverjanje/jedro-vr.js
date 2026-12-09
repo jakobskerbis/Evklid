@@ -409,11 +409,13 @@ function obmocjeTrig(obm) {
 // ---------- klic jedra ----------
 let JEDRO = null;
 async function jedro() {
-  JEDRO ||= Promise.all([import("../../lean/jedro-matura-vr-domena-ast.mjs"), import("../../lean/jedro-matura-vr-trig-periodicnost.mjs")]).then(([d, t]) => ({
-    intervali: d.preveriIzvirneIntervale,
-    periodicno: t.preveriPeriodicneResitve,
-    trigInterval: t.preveriTrigInterval,
-  }));
+  JEDRO ||= Promise.all([import("../../lean/jedro-matura-vr-domena-ast.mjs"), import("../../lean/jedro-matura-vr-trig-periodicnost.mjs")])
+    .then(([d, t]) => ({ intervali: d.preveriIzvirneIntervale, periodicno: t.preveriPeriodicneResitve, trigInterval: t.preveriTrigInterval }))
+    .catch((e) => {
+      console.error("[jedro-vr] jedra ni mogoče naložiti:", e?.message);
+      JEDRO = null; // naslednji klic poskusi znova
+      throw e;
+    });
   return JEDRO;
 }
 const vrednostiOdgovora = (claim, x) => {
@@ -437,7 +439,9 @@ export async function sodbaJedra(naloga, claim, x, obm = "") {
       if (r.diagnostika === "drzi") return { izid: "enako", obseg };
       const m = Array.isArray(r.manjka) ? r.manjka.length > 0 : r.manjka != null;
       const o = Array.isArray(r.dodatne) ? r.dodatne.length > 0 : r.dodatna != null;
-      return { izid: m && o ? "oboje" : m ? "manjka" : o ? "odvec" : null, obseg, manjka: r.manjka, dodatne: r.dodatne ?? r.dodatna };
+      // »ne drži« brez priče ni zanesljiva sodba
+      if (!m && !o) return null;
+      return { izid: m && o ? "oboje" : m ? "manjka" : "odvec", obseg, manjka: r.manjka, dodatne: r.dodatne ?? r.dodatna, x };
     };
     let tn = null;
     try {
@@ -488,13 +492,70 @@ function ujemanje(r, j, druzina) {
   if (r.ok === false && r.vrsta === "napaka") return j.izid === "odvec" || j.izid === "oboje";
   return false;
 }
+// Berljiv zapis prič jedra za opombo inštruktorju (enak slog kot razlogi SymPy: »x ∈ (3, 4]«, »x = 5π/6«).
+function stevec(q) {
+  return qstr(q);
+}
+function zapisMeje(v) {
+  if (v === null) return null;
+  const p = Q(...v.p.split("/").map(BigInt).concat(v.p.includes("/") ? [] : [1n]));
+  let q = Q(...v.q.split("/").map(BigInt).concat(v.q.includes("/") ? [] : [1n]));
+  let d = Q(...v.d.split("/").map(BigInt).concat(v.d.includes("/") ? [] : [1n]));
+  let kor = qzero(q) || qzero(d) ? [0n, 1n] : qsqrt(d);
+  if (qzero(q) || qzero(d) || kor) return stevec(kor ? qadd(p, qmul(q, kor)) : p);
+  // √(a/b) = √(a·b)/b, kvadratni faktorji pred koren: √8/2 → √2
+  let m = d[0] * d[1];
+  let zunaj = Q(1n, d[1]);
+  for (let f = 2n; f * f <= m && f < 100000n; f++) while (m % (f * f) === 0n) {
+    m /= f * f;
+    zunaj = qmul(zunaj, [f, 1n]);
+  }
+  q = qmul(q, zunaj);
+  d = [m, 1n];
+  const qs = qzero(q) ? "" : `${q[0] < 0n ? "-" : ""}${abs(q[0]) === 1n ? "" : abs(q[0])}√${stevec(d)}${q[1] === 1n ? "" : `/${q[1]}`}`;
+  if (qzero(p)) return qs;
+  return `${stevec(p)} ${q[0] < 0n ? "-" : "+"} ${qs.replace(/^-/, "")}`;
+}
+function zapisIntervalov(seznam, x) {
+  return seznam
+    .map((t) => {
+      const l = zapisMeje(t.levo);
+      const d = zapisMeje(t.desno);
+      if (l !== null && l === d) return `${x} = ${l}`;
+      return `${x} ∈ ${t.zaprtoLevo ? "[" : "("}${l ?? "-∞"}, ${d ?? "∞"}${t.zaprtoDesno ? "]" : ")"}`;
+    })
+    .join(", ");
+}
+function zapisPi(v, x) {
+  const q = Q(...String(v).split("/").map(BigInt).concat(String(v).includes("/") ? [] : [1n]));
+  if (qzero(q)) return `${x} = 0`;
+  const st = abs(q[0]) === 1n ? "" : `${abs(q[0])}`;
+  return `${x} = ${q[0] < 0n ? "-" : ""}${st}π${q[1] === 1n ? "" : `/${q[1]}`}`;
+}
+function zapisPrice(v, j) {
+  if (v == null || (Array.isArray(v) && !v.length)) return "";
+  const x = j.x || "x";
+  try {
+    if (j.obseg === "trig_periodicno") return `${zapisPi(v, x)} (in vse vrednosti, ki se od nje razlikujejo za periodo)`;
+    if (j.obseg === "koncni_trig_interval") return v.map((u) => zapisPi(u, x)).join(", ");
+    return zapisIntervalov(v, x);
+  } catch {
+    return "";
+  }
+}
 function izJedra(j, druzina) {
   const how = "symbolic";
-  const opis = (v) => (Array.isArray(v) ? v.length : v != null) ? JSON.stringify(v) : "";
-  if (j.izid === "enako") return { ok: true, vrsta: "ekvivalenca", how, why: "", jedro: "drzi", obseg: j.obseg };
-  if (j.izid === "manjka") return { ok: false, vrsta: "izguba", how, why: `manjka del rešitve (jedro) ${opis(j.manjka)}`, jedro: "ne_drzi", obseg: j.obseg };
-  return { ok: false, vrsta: druzina ? null : "napaka", how, why: `odveč ${opis(j.dodatne)}${j.izid === "oboje" ? `; izpuščeno ${opis(j.manjka)}` : ""} (jedro)`, jedro: "ne_drzi", obseg: j.obseg };
+  const obseg = j.obseg;
+  if (j.izid === "enako") return { ok: true, vrsta: "ekvivalenca", how, why: "", jedro: "drzi", obseg };
+  const manjka = zapisPrice(j.manjka, j);
+  const odvec = zapisPrice(j.dodatne, j);
+  if (j.izid === "manjka") return { ok: false, vrsta: "izguba", how, why: `manjka del rešitve${manjka ? `: ${manjka}` : ""}`, jedro: "ne_drzi", obseg };
+  // pri družinah sodba-cas razbere »nepopolno« iz besede »manjka«; mešani izid je napaka, zato tu ni te besede
+  const why = `odveč${odvec ? `: ${odvec}` : ""}${j.izid === "oboje" ? `; izpuščeno${manjka ? `: ${manjka}` : ""}` : ""}`;
+  return { ok: false, vrsta: druzina ? null : "napaka", how, why, jedro: "ne_drzi", obseg };
 }
+
+const ZAPOLNI = /^(?:proračun časa|prepočasno|korak s parametrom ne znam preveriti)/;
 
 // Ovoj klica workerja: cas(op, args, opts) → isti izid, preverjen še z jedrom (glej glavo datoteke).
 export function zJedrom(cas, nacin = NACIN()) {
@@ -517,8 +578,9 @@ export function zJedrom(cas, nacin = NACIN()) {
     const lean = LEAN_PODLAGA[j.obseg] || [];
     if (!r || r.ok === null || r.ok === undefined) {
       // družina s parametrom k pri »korak«: SymPy je ne zna, jedro pa (sodba-cas jo pošlje kot »solve«)
-      // Zapis, ki ga SymPy ne razčleni (SyntaxError, napačno število delov), jedro lahko bere drugače: ne odloča samo.
-      if (nacin !== "1" || /error|syntax|napačno število|ne razumem/i.test(r?.why || "")) return r;
+      // Jedro odloči samo, ko SymPy ni utegnil (časovna meja) ali ne zna družine s parametrom. Ko SymPy namenoma ne
+      // sodi (zapis, definicijsko območje, veriga relacij …), tudi jedro ne (seznam dovoljenih razlogov, ne prepovedanih).
+      if (nacin !== "1" || !ZAPOLNI.test(r?.why || "")) return r;
       stevecJedra.zapolnjenih++;
       if (j.izid === "enako") stevecJedra.potrjenih++;
       return { ...izJedra(j, par.druzina), lean };
