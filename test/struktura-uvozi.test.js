@@ -164,3 +164,13 @@ test("premakni: »./« + pot od korena, pot v regularnem izrazu, niz v nizu osta
   assert.equal(pop(niz, "test/x.test.js", "test/k/x.test.js"), niz);
   assert.equal(ctx.rocno.length, 1);
 });
+
+test("premakni: join iz node:path in dirname brez path., mapa data/ ni v gitu", () => {
+  const dat = new Map([["server/cas.js", "server/preverjanje/cas.js"]]);
+  const ctx = { dat, mape: new Map(), jeDatoteka: (p) => dat.has(p), jeMapa: (p) => p === "server", korenske: { re: null }, rocno: [] };
+  const src = "const HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = join" + '(HERE, "..");\nconst D = join' + '(HERE, "..", "data");\nconst s = arr.join(",");';
+  assert.equal(
+    popraviBesedilo(src, "server/cas.js", "server/preverjanje/cas.js", ctx).besedilo,
+    "const HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = join" + '(HERE, "..", "..");\nconst D = join' + '(HERE, "..", "..", "data");\nconst s = arr.join(",");',
+  );
+});

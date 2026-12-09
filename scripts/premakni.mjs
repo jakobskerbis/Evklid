@@ -93,7 +93,7 @@ function relativno(izMape, cilj) {
 }
 
 // Izrazi, ki so mapa te datoteke, in imena spremenljivk, ki jim je v datoteki dodeljen tak izraz.
-const MAPA_IZRAZ = String.raw`(?:__dirname|import\.meta\.dirname|path\.dirname\(fileURLToPath\(import\.meta\.url\)\)|path\.dirname\(new URL\(import\.meta\.url\)\.pathname\)|fileURLToPath\(new URL\(["']\.\/?["']\s*,\s*import\.meta\.url\)\))`;
+const MAPA_IZRAZ = String.raw`(?:__dirname|import\.meta\.dirname|(?:path\.)?dirname\((?:fileURLToPath\(import\.meta\.url\)|new URL\(import\.meta\.url\)\.pathname)\)|fileURLToPath\(new URL\(["']\.\/?["']\s*,\s*import\.meta\.url\)\))`;
 function imenaMapeDatoteke(src) {
   const imena = new Set();
   const re = new RegExp(String.raw`\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*${MAPA_IZRAZ}\s*[;\n]`, "g");
@@ -200,14 +200,13 @@ export function popraviBesedilo(src, stara, nova, ctx) {
   // 2b. path.join/resolve(<mapa te datoteke>, "..", "x", …): samo imena, ki so v datoteki res mapa datoteke.
   const imena = imenaMapeDatoteke(src);
   const glave = [MAPA_IZRAZ, ...imena.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))];
-  const reMapa = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*(?:${glave.join("|")}))${NIZI}`, "g");
+  const reMapa = new RegExp(String.raw`((?<![\w.])(?:path\.)?(?:join|resolve)\(\s*(?:${glave.join("|")}))${NIZI}`, "g");
   out = out.replace(reMapa, (cel, glava, args) => {
     const deli = deliArgumentov(args);
     if (!deli.length || !deli.every((d) => d && !d.startsWith("/"))) return cel;
     const cilj = P.normalize(P.join(staraMapa, ...deli));
     if (cilj.startsWith("..")) return cel;
-    // Datoteka ali mapa mora obstajati; pri datoteki, ki nastane šele ob zagonu, zadošča obstoječa mapa nad njo.
-    if (!jeDatoteka(cilj) && !jeMapa(cilj) && !jeKoren(cilj) && !jeMapa(P.dirname(cilj))) return cel;
+    // Spremenljivka je zagotovo mapa te datoteke, zato ohranimo cilj, tudi če ga ni v gitu (data/, .pylib, datoteka ob zagonu).
     const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
     if (!premaknjena && novCilj === cilj) return cel;
     const r = P.relative(novaMapa, novCilj);
@@ -219,7 +218,7 @@ export function popraviBesedilo(src, stara, nova, ctx) {
     return nov;
   });
   // 2c. path.join/resolve(ROOT, "server", "x.js"): pot od korena, razbita na dele.
-  const reKoren = new RegExp(String.raw`(path\.(?:join|resolve)\(\s*${KOREN_IME})${NIZI}`, "g");
+  const reKoren = new RegExp(String.raw`((?<![\w.])(?:path\.)?(?:join|resolve)\(\s*${KOREN_IME})${NIZI}`, "g");
   out = out.replace(reKoren, (cel, glava, args) => {
     const deli = deliArgumentov(args);
     if (!deli.length || !deli.every((d) => d && !d.startsWith("/") && !d.startsWith("."))) return cel;
