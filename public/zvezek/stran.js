@@ -13,6 +13,7 @@ import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
 import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
+import { vIzboru, premakniOznako } from "./oznake.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -293,6 +294,20 @@ export function narisiSlicico(platno, stran) {
   const c = platno.getContext("2d");
   c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
   risiStran(c, stran, 1 / (k * dpr));
+}
+
+// Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.
+export function narisiIzrez(platno, stran, ob, { sirina = 220, visina = 72 } = {}) {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const rob = 6;
+  const x0 = ob[0] - rob, y0 = ob[1] - rob, rw = ob[2] - ob[0] + 2 * rob, rh = ob[3] - ob[1] + 2 * rob;
+  const k = Math.min(sirina / rw, visina / rh, 1);
+  platno.style.width = `${Math.round(rw * k)}px`;
+  platno.width = Math.max(1, Math.round(rw * k * dpr));
+  platno.height = Math.max(1, Math.round(rh * k * dpr));
+  const c = platno.getContext("2d");
+  c.setTransform(k * dpr, 0, 0, k * dpr, -x0 * k * dpr, -y0 * k * dpr);
+  risiStran(c, stran, 1 / (k * dpr), { x0, y0, x1: x0 + rw, y1: y0 + rh });
 }
 
 // oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze, predmeti }] (poteze s pts).
@@ -576,7 +591,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -1015,10 +1030,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (izbor) obIzbor(izbor);
       return;
     }
-    zamenjajIzbor(st, premakni(izbor.poteze, v));
+    zamenjajIzbor(st, premakni(izbor.poteze, v), { oznake: true });
   }
   // Poteze izbora zamenja z novimi (premik, barva): en korak zgodovine, izbor gre na nove.
-  function zamenjajIzbor(st, nove) {
+  // oznake: oznake zapisov v izboru (funkcija 23) gredo s premikom in povečavo v istem koraku zgodovine
+  function zamenjajIzbor(st, nove, { oznake = false } = {}) {
     const zamenjane = [];
     izbor.poteze.forEach((s, k) => {
       const j = st.poteze.indexOf(s);
@@ -1027,8 +1043,19 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       zamenjane.push([s, nove[k]]);
     });
     if (!zamenjane.length) return;
-    zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
     const poteze = zamenjane.map(([, n]) => n);
+    const pOdstranjeni = [], pDodani = [];
+    if (oznake) {
+      const nov = okvirIzbora(poteze);
+      (st.predmeti || []).forEach((p, k) => {
+        if (!vIzboru(p, izbor.okvir)) return;
+        const q = premakniOznako(p, izbor.okvir, nov);
+        st.predmeti[k] = q;
+        pOdstranjeni.push([k, p]);
+        pDodani.push(q);
+      });
+    }
+    zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane, ...(pDodani.length ? { pOdstranjeni, pDodani } : {}) });
     izbor = { i: izbor.i, poteze, okvir: okvirIzbora(poteze) };
     narisi();
     obSpremembi(st);
@@ -1368,8 +1395,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
     naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
-    pojdiNaStran(i) {
-      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s;
+    // y: mesto na strani (oznaka zapisa, funkcija 23), ki naj bo v zgornji tretjini zaslona
+    pojdiNaStran(i, y = null) {
+      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - vh / 3 / kam.s) : 0);
       omeji();
       narisi();
     },
@@ -1433,7 +1461,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
-      if (skrito) obPokaziPredmete();
+      if (skrito && p.vrsta !== "oznaka") obPokaziPredmete(); // oznaka ne razkrije skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();
@@ -1541,7 +1569,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const odstranjene = izbor.poteze.map((s) => [st.poteze.indexOf(s), s]).filter(([k]) => k >= 0).sort((p, q) => p[0] - q[0]);
       if (!odstranjene.length) return void pocistiIzbor();
       for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
-      zapisi({ stran: st, dodane: [], odstranjene });
+      // oznake zapisov v izboru (funkcija 23) gredo z izbrisanim zapisom (Razveljavi vrne oboje)
+      const pOdstranjeni = (st.predmeti || []).map((p, k) => [k, p]).filter(([, p]) => vIzboru(p, izbor.okvir));
+      for (const [k] of [...pOdstranjeni].reverse()) st.predmeti.splice(k, 1);
+      zapisi({ stran: st, dodane: [], odstranjene, ...(pOdstranjeni.length ? { pOdstranjeni, pDodani: [] } : {}) });
       pocistiIzbor();
       narisi();
       obSpremembi(st);
