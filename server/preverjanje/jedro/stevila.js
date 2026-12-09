@@ -66,6 +66,7 @@ export function isqrt(n) {
 // k-ti koren racionalnega števila, če je racionalen, sicer null
 export function qroot(a, k) {
   if (a[0] < 0n && k % 2n === 0n) return null;
+  if (k > 64n) return null; // velik korenski eksponent: raje brez sodbe kot počasno računanje
   const r = (n) => {
     const sg = n < 0n ? -1n : 1n;
     const m = n < 0n ? -n : n;

@@ -311,4 +311,12 @@ test("omejitve: velike vhodne vrednosti hitro odpovejo (brez zastoja strežnika)
   }
   // 0^0 ni definirano tudi pri konstantni osnovi: enačba nima rešitev
   assert.equal(await izid("x + 0^0 = 1", "x = 0"), "odvec");
+  // tudi v odgovoru 0^0 ni število: brez sodbe
+  assert.equal(await sodbaJedra("x - 1 = 0", "x = 0^0", "x"), null);
+  // velik korenski eksponent: takoj brez sodbe (pregled 4)
+  for (const n of ["lg(x) = 1/1073741789", "lg(x) - 1/32771*1/32749 = 0"]) {
+    const t = performance.now();
+    assert.equal((await sodbaJedra(n, "x = 10", "x"))?.izid ?? null, null, n);
+    assert.ok(performance.now() - t < 100, n);
+  }
 });

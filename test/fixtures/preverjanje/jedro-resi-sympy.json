@@ -1,5 +1,5 @@
 {
-"opis": "Naključne enačbe in neenačbe (racionalne, absolutna vrednost, koren, logaritmi, potence) in odgovori: pravilen, brez dela, z odvečno točko, s spremenjenim krajiščem. Pričakovani izid je izračunal SymPy solveset (neodvisno od jedra), 9. 12. 2026, /tmp/gen/g.py v niti »Priklopi ChatGPT-jevo jedro k sodbi SymPy«. Brez nalog z odstranljivo luknjo in 2·ln(u) = ln(v), kjer solveset ne upošteva šolskega definicijskega območja.",
+"opis": "Naključne enačbe in neenačbe (racionalne, absolutna vrednost, koren, logaritmi, potence) in odgovori: pravilen, brez dela, z odvečno točko, s spremenjenim krajiščem. Pričakovani izid je izračunal SymPy solveset (neodvisno od jedra), 9. 12. 2026, scripts/preverjanje/generiraj-jedro-resi.py (seme je prvi argument; argumenti prvotnega zagona niso zapisani, zato ponoven zagon da nabor iste oblike, ne nujno istih primerov). Brez nalog z odstranljivo luknjo in 2·ln(u) = ln(v), kjer solveset ne upošteva šolskega definicijskega območja.",
 "primeri": [
 {
 "naloga": "2(x + 1)(x - 4) < -2",

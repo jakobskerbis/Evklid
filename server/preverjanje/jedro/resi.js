@@ -299,7 +299,10 @@ function skupnaOsnova(baze) {
     for (const b of baze) {
       let naj = null;
       for (let k = -24n; k <= 24n && naj === null; k++) if (qeq(qpowInt(g, k), b)) naj = k;
-      if (naj === null) ok = false;
+      if (naj === null) {
+        ok = false;
+        break;
+      }
       m.push(naj);
     }
     if (ok) return { g, m };

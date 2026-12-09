@@ -12,7 +12,7 @@
 //
 // Stikalo EVKLID_JEDRO_VR (privzeto izklopljeno): "1" = navzkrižno preverjanje in zapolnjevanje vrzeli,
 // "preveri" = samo navzkrižno preverjanje (jedro nikoli ne odloči samo).
-import { Q, qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
+import { qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
 import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
 import { primerjaj } from "./jedro/resi.js";
 const NACIN = () => process.env.EVKLID_JEDRO_VR || "";
@@ -110,7 +110,7 @@ function kvadratno(n) {
       if (n.op === "pow") {
         const e = qzero(b.q) ? b.p : null;
         if (e && e[0] === 2n && e[1] === 1n) return kvadratno({ t: "op", op: "mul", a: n.a, b: n.a });
-        if (e && e[1] === 1n && e[0] >= 0n && e[0] <= 12n && qzero(a.q)) {
+        if (e && e[1] === 1n && e[0] >= 0n && e[0] <= 12n && qzero(a.q) && !(e[0] === 0n && qzero(a.p))) {
           let r = [1n, 1n];
           for (let k = 0n; k < e[0]; k++) r = qmul(r, a.p);
           return K(r);
