@@ -13,8 +13,8 @@
   "public/scan/solvecore.js": 2511,
   "public/tipkovnica.js": 1804,
   "public/zvezek/evklid.js": 1638,
-  "public/zvezek/stran.js": 1674,
-  "public/zvezek/zvezek.js": 2252,
+  "public/zvezek/stran.js": 1714,
+  "public/zvezek/zvezek.js": 2254,
   "scripts/meritve/meritev-zmogljivosti.mjs": 2516,
   "scripts/preveri-aplikacijo.cjs": 2648,
   "server/accounts/index.js": 3388,
@@ -25,6 +25,6 @@
   "test/accounts/accounts.test.js": 1551,
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
-  "test/zvezek-brskalnik.test.js": 2613,
-  "test/zvezek-evklid.test.js": 1731
+  "test/zvezek-brskalnik.test.js": 2614,
+  "test/zvezek-evklid.test.js": 1811
 }
