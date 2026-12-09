@@ -17,6 +17,12 @@ const nos = await import("../scripts/pristajalna-noscript.js");
 
 const KEYS = ["land.subjects", "land.title", "land.lead", "land.start", "land.haveAccount", "land.demoLabel", "land.proofTitle",
   ...["q1", "a1", "q2", "a2", "q3", "a3"].map((k) => `land.demo.${k}`), ...[1, 2, 3].flatMap((n) => [`land.p${n}.t`, `land.p${n}.d`])];
+// Dokazi 4–6 (3. 12. 2026) so novi napisi: po pravilu j 24. 11. samo v živih jezikih vmesnika (LIVE_UI_LANGUAGES),
+// zamrznjeni jeziki jih vzamejo iz verige uiChain (npr. fr → en).
+// »Znanstveni kalkulator« je tudi hrvaško enako.
+const SAME_OK = new Set(["hr.json land.p6.t"]);
+const NEW_KEYS = [4, 5, 6].flatMap((n) => [`land.p${n}.t`, `land.p${n}.d`]);
+const { LIVE_UI_LANGUAGES } = await import("../public/i18n/languages.js");
 const primaries = (html) => (html.match(/class="btn-primary/g) || []).length;
 
 // Pregled javnih strani 21. 11. 2026 (P1, P2; j izbral »vse, kar je varno med pilotom«): matura v uvodu, vrstica s ceno
@@ -33,7 +39,7 @@ test("glavni gumb na vrhu in pod dokazi, prijava kot navadna povezava, matura v 
     assert.match(html, /<h1>Ko se pri domači nalogi zatakne, ti Evklid pokaže naslednji korak\.<\/h1>/);
     assert.match(html, /Za gimnazijo in maturo, vse šolsko leto\./);
     assert.ok(SL["land.lead"].length <= 120, "uvod največ 120 znakov");
-    assert.equal((html.match(/class="card land-proof"/g) || []).length, 3);
+    assert.equal((html.match(/class="card land-proof"/g) || []).length, 6, "šest dokazov (3. 12. 2026: matura na čas, grafični in znanstveni kalkulator)");
     assert.equal((html.match(/class="land-msg /g) || []).length, 6);
     assert.ok(html.indexOf('data-land="register"') < html.indexOf("land-demo"), "gumb je pred zgledom pogovora");
     assert.ok(html.lastIndexOf('data-land="register"') > html.indexOf("land-proofs"), "drugi gumb je pod dokazi");
@@ -124,6 +130,14 @@ test("vsi napisi pristajalne strani so v vseh jezikih, prevedeni in z isto matem
     assert.ok(d["land.demo.q2"].includes("(x − 2)(x − 3) = 0"), f);
     assert.ok(d["land.demo.a3"].includes("9 − 15 + 6 = 0 ✓".replace(/ /g, "\u00a0")), f);
     for (const old of ["land.fact1", "land.featTitle", "land.lvTitle", "land.perMonth", "land.ctaTitle"]) assert.equal(d[old], undefined, `${f}: ${old}`);
+    const live = LIVE_UI_LANGUAGES.includes(f.replace(/\.json$/, ""));
+    for (const k of NEW_KEYS) {
+      assert.ok(SL[k], `sl: ${k}`);
+      if (live) {
+        assert.ok(typeof d[k] === "string" && d[k].trim(), `${f}: ${k}`);
+        if (!SAME_OK.has(`${f} ${k}`)) assert.notEqual(d[k], SL[k], `${f}: ${k} je ostal v slovenščini`);
+      } else assert.equal(d[k], undefined, `${f}: ${k} v zamrznjenem jeziku`);
+    }
   }
 });
 

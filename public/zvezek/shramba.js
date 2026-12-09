@@ -1,7 +1,9 @@
 // Zvezek: shramba (strežnik server/zvezek.js, samodejno shranjevanje z zamikom, vrsta brez povezave v IndexedDB).
 // Neshranjena stran čaka v IndexedDB »evklid-zvezek« (ključ profil:zvezek:stran), dokler je strežnik ne sprejme;
 // public/offline.js clearPrivate bazo izbriše ob odjavi. Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
+import { cistJezicek } from "./kazalo.js";
 import { vZapis, MAX_POTEZ, STRAN_B } from "./poteza.js";
+import { predmetIzZapisa } from "./evklid.js";
 
 const ZAMIK = 1200; // ms po zadnji spremembi
 const BAZA = "evklid-zvezek";
@@ -109,13 +111,17 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   let vTeku = 0;
   const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
   const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
-  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: [] });
+  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1 });
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
   // drugega zavrnil kot spor.
   const veriga = new Map();
+  // Stran, ki se briše (čaka na strežnik): nov zapis počaka (sicer bi šel za brisanjem in dobil 404); če brisanje
+  // ne uspe (brez povezave), se shrani kot običajno. id strani → { zid, stran } ali null
+  const brisem = new Map();
   function shraniZdaj(zid, stran) {
+    if (brisem.has(stran.id)) return (brisem.set(stran.id, { zid, stran }), Promise.resolve());
     zive.set(stran.id, { stran, zid });
     const c = cakajo.get(stran.id);
     if (c) clearTimeout(c.casovnik);
@@ -173,6 +179,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     }
   }
   function shraniKasneje(zid, stran) {
+    if (brisem.has(stran.id)) return void brisem.set(stran.id, { zid, stran });
     zive.set(stran.id, { stran, zid });
     zavrnjene.delete(stran.id); // nova vsebina: nov poskus
     const c = cakajo.get(stran.id);
@@ -232,23 +239,62 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
 
   return {
     seznam: () => klic(""),
-    ustvari: (naslov, predloga) => klic("", { method: "POST", body: { naslov, predloga } }),
-    preimenuj: (zid, naslov) => klic(`/${zid}`, { method: "PATCH", body: { naslov } }),
+    ustvari: (naslov, predloga, rezultat) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}) } }),
+    preimenuj: (zid, naslov, rezultat) => klic(`/${zid}`, { method: "PATCH", body: { naslov, ...(rezultat ? { rezultat } : {}) } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
+    // koš (funkcija 4)
+    kos: () => klic("/kos"),
+    obnoviZvezek: (zid) => klic(`/kos/zvezki/${zid}/obnovi`, { method: "POST" }),
+    obnoviStran: (sid) => klic(`/kos/strani/${sid}/obnovi`, { method: "POST" }),
+    zaVednoZvezek: (zid) => klic(`/kos/zvezki/${zid}`, { method: "DELETE" }),
+    zaVednoStran: (sid) => klic(`/kos/strani/${sid}`, { method: "DELETE" }),
+    izprazniKos: () => klic("/kos", { method: "DELETE" }),
     novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
+    // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
+    premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
+    kopirajStran: async (zid, sid, v = null) => {
+      const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
+      if (c) await shraniZdaj(c.zid, c.stran);
+      await veriga.get(sid)?.catch(() => {});
+      // zadnja različica ni na strežniku (ni povezave, polno, prevelika): kopija bi bila starejša, zato je ni
+      if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
+      return klic(`/${zid}/strani/${sid}/kopiraj`, { method: "POST", body: v == null ? {} : { v } });
+    },
     izbrisiStran: async (zid, sid) => {
-      const c = cakajo.get(sid);
-      if (c) clearTimeout(c.casovnik);
+      // v koš gre zadnja različica strani: čakajoči zapis se najprej shrani (ob napaki stran vseeno gre v koš)
+      // (tudi zapis, ki je čakal na povezavo)
+      const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
+      if (c) await shraniZdaj(c.zid, c.stran).catch(() => {});
+      await veriga.get(sid)?.catch(() => {});
+      // kopija na napravi in vrsta se pozabita šele, ko strežnik stran sprejme v koš (brez povezave ostaneta)
+      brisem.set(sid, null);
+      let r;
+      try {
+        r = await klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+      } catch (e) {
+        const med = brisem.get(sid);
+        brisem.delete(sid);
+        if (med) shraniKasneje(med.zid, med.stran); // zapis med neuspelim brisanjem se shrani
+        throw e;
+      }
+      brisem.delete(sid);
+      clearTimeout(cakajo.get(sid)?.casovnik);
       cakajo.delete(sid);
       caka.delete(sid);
       zavrnjene.delete(sid);
       await vrstaBrisi(kljuc(zid, sid));
-      return klic(`/${zid}/strani/${sid}`, { method: "DELETE" });
+      stanje();
+      return r;
     },
     shraniKasneje,
     shraniZdaj,
     izprazni,
+    // stran je na strežniku taka, kot je na napravi (ni čakajočega ali zavrnjenega zapisa)
+    shranjena: (sid) => !cakajo.has(sid) && !veriga.has(sid) && !caka.has(sid) && !zavrnjene.has(sid),
+    // iskanje po rokopisu (ideja 15): prepisi strani zvezka in prepis ene strani (slika rokopisa)
+    prepisi: (zid) => klic(`/${zid}/prepisi`),
+    prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.

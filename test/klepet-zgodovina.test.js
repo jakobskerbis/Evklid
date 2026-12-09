@@ -22,7 +22,7 @@ test("odjemalec: openConversation ne meri po sporočilu, send meri v naslednji s
   const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
   const open = app.slice(app.indexOf("async function openConversation("), app.indexOf("// Telefon: seznam pogovorov"));
   assert.doesNotMatch(open, /for \(const m of conv\.messages\) addMessage/, "ne addMessage z meritvami za vsako sporočilo");
-  assert.match(open, /addMessage\(m\.role, m\.text, m\.has_image, m, \{ meri: false \}\)/);
+  assert.match(open, /addMessage\(m\.role, m\.text, m\.has_image, m, \{ meri: false, zgodovina: true \}\)/);
   assert.equal(open.match(/prilagodiZdaj\(\)/g).length, 3, "enkrat ob odprtju, enkrat po prihodu knjižnic za formule (samo, če so še prihajale) in enkrat na kos starejših");
   const send = app.slice(app.indexOf("async function send(text"), app.indexOf("// --- varnostni odgovor"));
   assert.match(send, /userEl = addMessage\("user", text, !!image, null, \{ meri: false \}\);\n\s+naDnoRaf = requestAnimationFrame\(naDno\);/);
@@ -91,6 +91,11 @@ test("dolg pogovor: zadnjih 20 takoj in na dnu, starejša ob drsenju navzgor bre
     await p.waitForSelector("#view-path #xp-card .hero", { timeout: 60000 });
     await p.evaluate(() => document.querySelector('.tab[data-view="chat"]').click());
     await p.waitForSelector("#input", { state: "visible", timeout: 30000 });
+    // AUDIT-150: sidro starejših sporočil je bilo merjeno sredi vstopne animacije (style.css msg-in, translateY 6 px),
+    // zato se je vidni del na CI premaknil (348,89 → 346,81). Meritev premika to ujame le ob nesrečnem času, zato vzrok
+    // preverimo neposredno: animacija traja v testu 2 s in na koncu nobeno sporočilo iz zgodovine ne sme animirati
+    // (preverba getAnimations spodaj; brez popravka pade vedno).
+    await p.addStyleTag({ content: ".msg { animation-duration: 2s !important; }" });
     await p.locator("#conversation-list li", { hasText: "Dolg pogovor" }).first().click();
     await p.waitForFunction(() => document.querySelectorAll("#messages .msg").length >= 20, null, { timeout: 30000 });
     await p.evaluate(() => document.fonts.ready); // pisave KaTeX: formule po nalaganju pisave spremenijo višino
@@ -134,6 +139,8 @@ test("dolg pogovor: zadnjih 20 takoj in na dnu, starejša ob drsenju navzgor bre
       assert.ok(Math.abs(po - pred.y) < 2, `vidni del se ni premaknil (le zaokrožitev pod pikslom) (${pred.y} → ${po})`);
     }
     assert.deepEqual(await besedila(), Array.from({ length: N }, (_, i) => i + 1), "vsa sporočila v pravem vrstnem redu");
+    const leti = await p.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.matches?.("#messages .msg")).length);
+    assert.equal(leti, 0, "sporočila iz zgodovine so brez vstopne animacije");
     s = await stanje();
     assert.equal(s.globlje, 1, "starejši odgovori nimajo »Razloži podrobneje«");
     // Pošlji: v istem opravilu nobenega branja postavitve (scrollHeight, getComputedStyle, getBoundingClientRect).

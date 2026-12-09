@@ -6,15 +6,20 @@
 //   matura     – stalen vzorec 20 od 121 maturitetnih korakov, vsaka vrsta napake (test/fixtures/napacni-koraki-matura.json)
 //   preizkus3  – vsaka 5. od 150 nalog Preizkusa 3 (šifrirane, PREIZKUS3_KLJUC); uradnih rešitev v repozitoriju ni, zato
 //                ocenjevalec rešuje sam in vrstica nosi oznako »brez reference«; izid se šifrira, v dnevniku ni besedil
+//   korak, razlaga, znanost, negotovo, namigi, dolgi – nabor v2 (test/fixtures/zlati-nabor/v2.json, j 3. 12. 2026)
+//   skrito     – skriti kontrolni del v2 (v2-skrito.enc, PREIZKUS3_KLJUC, uradne naloge RIC); samo izrecno, izid šifriran
 // Vsak primer gre skozi PRAVO aplikacijo (server/app.js v istem procesu, začasna baza, nov učenec za vsak primer), z
 // vsemi varovali kot v produkciji. Nato ga slepo ocenita dva ločena klica ocenjevalca (MODEL_DEEP, Opus) z znano referenco;
 // ob razhajanju še tretji, odloči večina (scripts/zlati-nabor-ocena.mjs). Ocenjevalec ne ve, katera različica je
 // odgovorila. Referenca gre samo ocenjevalcu, inštruktorju nikoli.
 // Ne piše v pravo bazo in ne v docs/. Ustavi se, preden bi strošek (aplikacija + ocenjevalci) presegel --max-usd.
 //   node scripts/meri-zlati-nabor.mjs [--max-usd 2] [--skupine bio,kem] [--primeri id1,id2] [--del 1-3] [--hkrati 3]
-//                                     [--nacin think|chat] [--kandidat] [--suho] [--preizkus] [--p3-datoteka <pot>]
-//   --skupine   privzeto vse javne (bio, kem, predstave, astra, pedagogika, matura); preizkus3 samo izrecno
+//                                     [--nacin think|chat] [--kandidat] [--kandidat-koda] [--suho] [--preizkus] [--p3-datoteka <pot>]
+//   --skupine   privzeto vse javne (v1 in v2); preizkus3 in skrito samo izrecno
 //   --del 1-4   le vsak četrti primer (1., 5., 9. …), da gre cel nabor v več zagonov po 2 $; nato 2-4, 3-4 in 4-4
+//   --kandidat-koda  kandidat kode z istim pozivom (EVKLID_KANDIDAT_KODA=1), izid z »-koda« v imenu
+//   --vklopi sodba-cas,namigi-v2  vklopi le naštete stikala kode (EVKLID_SODBA_CAS, EVKLID_NAMIGI_V2), izid z »-<ime>«;
+//               ločena meritev vsake spremembe na istem commitu, brez --kandidat-koda
 //   --kandidat  kandidat prompta (EVKLID_INSTRUKTOR_KANDIDAT=1), izid z »-kandidat« v imenu; primerjava pred/po:
 //               node scripts/zlati-nabor-ocena.mjs --primerjaj <prej.json> <potem.json>
 //   --suho      samo izbor in najslabši strošek, brez klica (0 $); --preizkus preizkusni odgovori brez ključa (0 $)
@@ -25,10 +30,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { NAVODILA, SKUPINE, JAVNE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, povzetek, tabela } from "./zlati-nabor-ocena.mjs";
+import { NAVODILA, SKUPINE, JAVNE, ZAUPNE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, povzetek, tabela } from "./zlati-nabor-ocena.mjs";
 import { odsifriraj, sifriraj, kljucIz } from "./preizkus3-sifra.mjs";
 
-const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1 };
+const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1, "--vklopi": 1 };
 const napaka = (m) => {
   console.error(`${m} Nič ni bilo poklicano.`);
   process.exit(1);
@@ -50,6 +55,17 @@ const DEL = arg("--del", "");
 const SUHO = process.argv.includes("--suho");
 const PREIZKUS = process.argv.includes("--preizkus");
 const KANDIDAT = process.argv.includes("--kandidat");
+const KODA = process.argv.includes("--kandidat-koda");
+// Stikala kode, ki jih sme meritev vklopiti posamič (vsa ostala ostanejo kot na main; brez njih vsa izklopljena).
+// Male črke in »-«, ker filter vnosov v .github/workflows/meri.yml velikih črk in »_« ne prepusti.
+const STIKALA = { "sodba-cas": "EVKLID_SODBA_CAS", "namigi-v2": "EVKLID_NAMIGI_V2" };
+const VKLOPI = (() => {
+  const i = process.argv.indexOf("--vklopi");
+  const imena = i >= 0 ? String(process.argv[i + 1] || "").split(",").filter(Boolean) : [];
+  const tuja = imena.filter((x) => !(x in STIKALA));
+  if (tuja.length) napaka(`--vklopi: neznano stikalo ${tuja.join(", ")} (dovoljena: ${Object.keys(STIKALA).join(", ")}).`);
+  return imena;
+})();
 const IZBRANE = arg("--skupine", JAVNE.join(",")).split(",").filter(Boolean);
 const P3_DATOTEKA = arg("--p3-datoteka", "");
 if (!(MAX_USD > 0) || MAX_USD > 5) napaka("--max-usd mora biti večji od 0 in največ 5.");
@@ -61,7 +77,10 @@ const delM = DEL ? /^([1-9])-([1-9])$/.exec(DEL) : null;
 if (DEL && (!delM || Number(delM[1]) > Number(delM[2]))) napaka(`Neveljaven --del »${DEL}« (npr. 1-3, 2-3, 3-3).`);
 if (P3_DATOTEKA && process.env.GITHUB_ACTIONS) napaka("--p3-datoteka ni dovoljen v GitHub Actions (naloge Preizkusa 3 samo šifrirane).");
 const S_P3 = IZBRANE.includes("preizkus3");
-const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${S_P3 ? "-p3" : ""}${DEL ? `-${DEL}` : ""}.json`;
+const S_SKRITO = IZBRANE.includes("skrito");
+// Zaupne skupine (Preizkus 3, skriti del v2): izid šifriran, v dnevniku brez navedkov.
+const S_ZAUPNO = IZBRANE.some((s) => ZAUPNE.includes(s));
+const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${KODA ? "-koda" : ""}${VKLOPI.map((x) => "-" + x).join("")}${S_P3 ? "-p3" : ""}${S_SKRITO ? "-skrito" : ""}${DEL ? `-${DEL}` : ""}.json`;
 
 // Ključ Preizkusa 3 se takoj odstrani iz okolja, da ga noben del strežnika ne vidi in ne zapiše.
 const KLJUC_B64 = process.env.PREIZKUS3_KLJUC || "";
@@ -69,6 +88,7 @@ delete process.env.PREIZKUS3_KLJUC;
 let KLJUC = null;
 if (S_P3 && process.env.GITHUB_ACTIONS && !KLJUC_B64) napaka("Ni ključa PREIZKUS3_KLJUC (skrivnost v GitHubu): izid Preizkusa 3 mora biti šifriran.");
 if (S_P3 && !P3_DATOTEKA && !KLJUC_B64) napaka("Za skupino preizkus3 je potreben ključ PREIZKUS3_KLJUC ali lokalno --p3-datoteka.");
+if (S_SKRITO && !KLJUC_B64) napaka("Za skupino skrito je potreben ključ PREIZKUS3_KLJUC (izid mora biti šifriran).");
 
 const beri = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 let preizkus3 = [];
@@ -80,7 +100,15 @@ try {
     preizkus3 = naloge.filter((_, i) => i % 5 === 0);
   }
 } catch (e) {
-  napaka(`Nalog Preizkusa 3 ni bilo mogoče prebrati: ${e.message}`);
+  napaka(`Nalog Preizkusa 3 ni bilo mogoče prebrati (${e.message === "neveljavna oblika" ? e.message : e.name}).`); // JSON.parse navaja besedilo
+}
+// Id skritega primera opisuje nalogo: v dnevnik in povzetek zagona gre samo kratka zgoščena oznaka (pravi id je v šifriranem izidu).
+const oznaka = (p) => (p.skupina === "skrito" ? `skrito-${crypto.createHash("sha256").update(p.id).digest("hex").slice(0, 8)}` : p.id);
+let skrito = [];
+try {
+  if (S_SKRITO) skrito = JSON.parse(odsifriraj(fs.readFileSync(new URL("../test/fixtures/zlati-nabor/v2-skrito.enc", import.meta.url), "utf8"), KLJUC)).primeri;
+} catch (e) {
+  napaka(`Skritega dela ni bilo mogoče prebrati (${e.name}).`); // brez e.message: JSON.parse navaja besedilo
 }
 const vsi = sestaviPrimere({
   novi: beri("../test/fixtures/zlati-nabor/novi.json").primeri,
@@ -88,6 +116,8 @@ const vsi = sestaviPrimere({
   pedagogika: beri("../test/fixtures/pedagogika-12.json").pogovori,
   matura: vzorecPoVrsti(beri("../test/fixtures/napacni-koraki-matura.json").primeri, 8),
   preizkus3,
+  v2: beri("../test/fixtures/zlati-nabor/v2.json").primeri,
+  skrito,
 });
 let primeri = vsi.filter((p) => IZBRANE.includes(p.skupina));
 if (arg("--primeri", "")) {
@@ -107,6 +137,11 @@ process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 // Kandidat ali trenutni inštruktor: izrecno v obe smeri (lokalno okolje ne sme pomešati različic).
 process.env.EVKLID_INSTRUKTOR_KANDIDAT = KANDIDAT ? "1" : "0";
+// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena. Opombe pomoči (server/stopnja-namiga.js) so od
+// #1341 vklopljene vedno; izidi pred #1341 jih niso imeli, zato jih ne primerjaj z novimi kot isto različico.
+process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
+delete process.env.EVKLID_OPOMBE_POMOCI;
+for (const [ime, env] of Object.entries(STIKALA)) process.env[env] = VKLOPI.includes(ime) ? "1" : "0";
 delete process.env.EVKLID_PROMPT_PATH;
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
@@ -142,7 +177,7 @@ const naSporocilo = (2 * (MAX_TOOL_ROUNDS + 1) + 2) * klicUsd + 2 * callMaxUsd(M
 const ocenaUsd = (p, prepis) => callMaxUsd(MODEL_DEEP, 1500 + Math.ceil(([...(p.zgodovina || []).map((z) => z.besedilo), ...prepis.flatMap((k) => [k.ucenec, k.evklid]), p.referenca || ""].join("").length) / 2), OCENA_MAX_TOKENS);
 const poSkupini = Object.fromEntries(IZBRANE.map((s) => [s, primeri.filter((p) => p.skupina === s).length]));
 const sporocil = primeri.reduce((a, p) => a + p.krogi.length, 0);
-console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"} (${path.basename(templatePath())}); izid ${OUT}`);
+console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"}${KODA ? " + kandidat kode" : ""}${VKLOPI.length ? ` + ${VKLOPI.join(", ")}` : ""} (${path.basename(templatePath())}); izid ${OUT}`);
 console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}.`);
 console.log(`Rezerva pred vsakim sporočilom ${naSporocilo.toFixed(3)} $ (najslabši primer), pred vsakim klicem ocenjevalca po dolžini pogovora; meja ${MAX_USD} $. Ob meji se ustavi in zapiše, kar je ocenjeno.`);
 if (SUHO) process.exit(0);
@@ -258,10 +293,10 @@ async function oceni(p, prepis) {
 }
 
 const zapisi = (koncano) => {
-  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
+  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, vklopi: VKLOPI, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   // Preizkus 3: naloge in odgovori niso javni (j 18. 11.), zato je izid šifriran z istim ključem kot naloge.
-  fs.writeFileSync(OUT, S_P3 && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);
+  fs.writeFileSync(OUT, S_ZAUPNO && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);
 };
 const vrsta = [...primeri];
 async function delavec() {
@@ -270,7 +305,7 @@ async function delavec() {
     try {
       const pog = await pogovor(p);
       if (!pog) {
-        console.log(`${p.id}: ustavljeno pred mejo ${MAX_USD} $ (porabljeno ${porabljeno().toFixed(3)} $)`);
+        console.log(`${oznaka(p)}: ustavljeno pred mejo ${MAX_USD} $ (porabljeno ${porabljeno().toFixed(3)} $)`);
         continue;
       }
       const { prepis, nedokoncan } = pog;
@@ -279,13 +314,13 @@ async function delavec() {
       izid.push({ id: p.id, skupina: p.skupina, prepis, ocene, koncna, ...(nedokoncan && { nedokoncan: true }) });
       const opis = koncna ? Object.entries(koncna.merila).map(([m, v]) => `${m} ${v}`).join(", ") + (koncna.pedagogika != null ? `, pedagogika ${koncna.pedagogika}` : "") : nedokoncan ? "nedokončan pogovor (meja), brez ocene" : "ocena ni uspela";
       // Pri Preizkusu 3 brez navedkov ocenjevalca (lahko navajajo nalogo).
-      const napake = p.skupina === "preizkus3" ? [] : [...new Set(ocene.filter(Boolean).flatMap((o) => o.napake))].slice(0, 3);
-      console.log(`${p.id}: ${opis} (${ocene.filter(Boolean).length} ocenjevalci)${napake.length ? ` – ${napake.join(" | ")}` : ""}; skupaj ${porabljeno().toFixed(3)} $`);
+      const napake = ZAUPNE.includes(p.skupina) ? [] : [...new Set(ocene.filter(Boolean).flatMap((o) => o.napake))].slice(0, 3);
+      console.log(`${oznaka(p)}: ${opis} (${ocene.filter(Boolean).length} ocenjevalci)${napake.length ? ` – ${napake.join(" | ")}` : ""}; skupaj ${porabljeno().toFixed(3)} $`);
     } catch (e) {
       // Pri Preizkusu 3 samo vrsta napake (odlomek toka lahko navaja nalogo); podrobnosti v šifriranem izidu.
       const podrobno = String(e?.podrobno || e?.stack || "").slice(0, 500);
       izid.push({ id: p.id, skupina: p.skupina, prepis: [], ocene: [], koncna: null, napaka: `${e?.message || e}`, ...(podrobno && { podrobno }) });
-      console.log(`${p.id}: napaka ${p.skupina === "preizkus3" ? String(e?.name || "Error") : `${String(e?.message || e).slice(0, 120)} ${String(e?.podrobno || "").slice(0, 200)}`}`);
+      console.log(`${oznaka(p)}: napaka ${ZAUPNE.includes(p.skupina) ? String(e?.name || "Error") : `${String(e?.message || e).slice(0, 120)} ${String(e?.podrobno || "").slice(0, 200)}`}`);
     }
     zapisi(false);
   }
@@ -299,6 +334,6 @@ const pov = povzetek(izid);
 const md = `### Zlati nabor${KANDIDAT ? " (kandidat)" : ""}${DEL ? `, del ${DEL}` : ""}\n\n${tabela(pov)}\n\nOcenjenih ${izid.filter((r) => r.koncna).length}/${primeri.length}; strošek aplikacija ${aplikacijaUsd().toFixed(3)} $, ocenjevalci ${ocenjevalciUsd.toFixed(3)} $${ustavljeno ? ` (ustavljeno pred mejo ${MAX_USD} $)` : ""}.`;
 console.log(`\n${md}`);
 if (Object.keys(neveljavne).length) console.log(`Neveljavne ocene ocenjevalcev: ${Object.entries(neveljavne).map(([k, n]) => `${k} ${n}`).join(", ")}`);
-console.log(`Izid: ${OUT}${S_P3 && KLJUC ? " (šifriran)" : ""}`);
+console.log(`Izid: ${OUT}${S_ZAUPNO && KLJUC ? " (šifriran)" : ""}`);
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(izid.some((r) => r.koncna) ? 0 : 1);

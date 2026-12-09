@@ -157,7 +157,9 @@ export const looksLikeTask = (text) => stripLead(text).task || !!presolve(text, 
 // »\frac14«, »\frac12 x«, »\sqrt4« brez oklepajev: texToText jih bere narobe, zato koda o njih ne sodi.
 export function presolve(text, { first = true, narrow = true } = {}) {
   // »x + 1\frac{1}{2} = 4«, »x + 2 1/2 = 4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
-  const src = mesanaStevila(String(text || ""));
+  // AUDIT-155: tipka »−« Evklidove tipkovnice v Inštruktorju vpiše U+2212; mathOnly in opsCount poznata le »-«, zato bi
+  // vsaka naloga z minusom (»Reši x^6 = −64«) ostala brez preverjenega rezultata in sodbe koraka.
+  const src = mesanaStevila(String(text || "").replace(/−/g, "-"));
   if (!src.trim() || src.length > 600) return null;
   if (!first && !stripLead(src).task) return null;
   const problems = [];
@@ -410,7 +412,7 @@ const sameFn = (f, g) => {
   }
   return n ? "match" : null;
 };
-function derivativeIssue(answer, p) {
+export function derivativeIssue(answer, p) {
   // »\log x« brez osnove je lahko desetiški ali naravni logaritem (pregled prevzema 5): brez sodbe.
   if (/\\log(?![_a-zA-Z])|(?<![\\a-zA-Z])log(?![_a-zA-Z\d])/.test(`${p.problem} ${p.problemTex}`)) return null;
   const want = derivFn(String(p.answerTex || p.answer).split("=").at(-1));
@@ -635,7 +637,7 @@ function withoutMathTail(s) {
 const TASK_CHANGE = /(?<!\p{L})(?:kaj pa|kaj če|če je|če bi|namesto|vzemi|vzemimo|zamenj\p{L}*|spremen\p{L}*|recimo|denimo|potem pa|nato pa|pa še|what if|instead|suppose)(?!\p{L})/iu;
 export function taskModified(question, pre) {
   if ((pre?.problems || []).length !== 1) return true;
-  const q = String(question || "");
+  const q = String(question || "").replace(/\u2212/g, "-"); // AUDIT-155: dolgi minus Evklidove tipkovnice
   if (TASK_CHANGE.test(q) || (q.match(/=/g) || []).length > 1) return true;
   const all = [...q.matchAll(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g)];
   const segs = all.filter((m) => /[\d=]/.test(m[0]));
@@ -1389,23 +1391,40 @@ export const givesVerdict = (answer) => {
 };
 
 // Učenčeva vrednost neznanke ali rezultata (»x = 3«, »x1 = 2, x2 = -2«, golo število »11/12«).
+// Vrednost, ki ji sledi zavrnitev (»x = 3, x = -3 ni rešitev«, »x = 1 ne ustreza«, »x = 1 odpade«), ni učenčev
+// odgovor: v trditvah ne šteje, za popolnost odgovora tudi ne (slepi nabor 6. 12.: zavrnjena prava rešitev je bila
+// »pravilno« namesto »nepopolno«).
+export const REJECTED_AFTER =
+  /^[ \t]*[,;)]?[ \t]*(?:pa |že |tudi |seveda |torej |zato )?(?:(?:ni|ne)\s+(?:rešitev|rešitve|ustreza\p{L}*|velja\p{L}*|dobr\p{L}*|pravil\p{L}*|mogoč\p{L}*|možn\p{L}*|šteje|pride\s+v\s+poštev|v\s+definicijsk\p{L}*)|odpad\p{L}*|izpad\p{L}*|zavrž\p{L}*|zavrn\p{L}*|je\s+(?:napačn\p{L}*|odveč\p{L}*|lažn\p{L}*|navidezn\p{L}*))(?!\p{L})/iu;
+// Vprašanje (»x = -3 ni rešitev?«, »… je odveč?«) ni zavrnitev, le dvom (pregled).
+export const rejectedAfter = (s, end) => {
+  const rest = String(s).slice(end);
+  return REJECTED_AFTER.test(rest) && !/^[^.!?\n]*\?/.test(rest);
+};
+
 function claimValues(text, vars) {
   // »1 247«, »1\,247« je eno število (tisočice), ne 1 in 247
   // »1.234,5« (pika za tisočice, vejica za decimalke) je nedvoumen: 1234,5
-  const t = joinThousands(String(text).replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
+  // »\frac{5}{2} x«, »\frac{5}{2}\,x«, »\left(\frac{5}{2}\right) x«, »$\frac{5}{2}$ x«, »(2+1) x« (presledek za ulomkom ali
+  // številskim oklepajem) je še vedno koeficient: presledek odpade. »a) x = 4« in »(po deljenju) x = 4« ostaneta (pregled).
+  const COEF_GAP = /(\\[dt]?frac\{[^{}]*\}\{[^{}]*\}(?:\\right\))?\$?|\([\d\s+\-−*·/.,^]*\d[\d\s+\-−*·/.,^]*\)\$?)(?:\\[,;: ]|~|[ \t])+(?=[a-zA-Z](?![a-zA-Z]))/g;
+  const t = joinThousands(String(text).replace(COEF_GAP, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
     .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""))
     .replace(/\s*=\s*/g, "=");
   // Vrednost, ki ji sledi operator ali črka (»x = 6 - 3«, »x = 2x - 1«, »x = 12 : 4«), je vmesni korak, ne rezultat:
   // o njem sodi model. Pri večkratni navedbi iste neznanke šteje zadnja (»x = 6 … torej x = 3«).
   const byKey = new Map();
+  // Neznanka s koeficientom pred njo (»\frac{5}{2}x = 10«, »(a+1)x = 4«, »2 \cdot x = 6«) je prepisana enačba, ne
+  // rezultat »x = 10« (AUDIT-113): tik pred črko ni zaklepaja, ne števila ali zaklepaja z znakom za množenje.
+  // »a) x = 4«, »\text{torej } x = 4« in »(drži)\nx = 4« ostanejo rezultat (presledek, pregled).
   // »x = ±2«, »x = \pm 2«: obe vrednosti (AUDIT-092); sodi se, kot da bi učenec napisal obe.
-  for (const m of t.matchAll(/(?<![\p{L}\d])([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
-    if (!vars.includes(m[1])) continue;
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+    if (!vars.includes(m[1]) || rejectedAfter(t, m.index + m[0].length)) continue;
     byKey.set(`${m[1]}${m[2] || ""}+`, { v: m[1], val: m[3], shown: `±${m[3]}` });
     byKey.set(`${m[1]}${m[2] || ""}-`, { v: m[1], val: `-${m[3]}`, shown: `±${m[3]}` });
   }
-  for (const m of t.matchAll(/(?<![\p{L}\d])([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
-    if (vars.includes(m[1])) byKey.set(m[1] + (m[2] || ""), { v: m[1], val: m[3].replace(/\s+/g, "") });
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+    if (vars.includes(m[1]) && !rejectedAfter(t, m.index + m[0].length)) byKey.set(m[1] + (m[2] || ""), { v: m[1], val: m[3].replace(/\s+/g, "") });
   }
   const out = [...byKey.values()];
   if (out.length) return out;

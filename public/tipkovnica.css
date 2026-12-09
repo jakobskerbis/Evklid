@@ -33,6 +33,12 @@
 /* temni zgodovinski slogi: okno in meni sta skoraj enake barve, tipke malo svetlejše od plošče */
 :root.dark[data-era] .tk { --tk-key: color-mix(in srgb, var(--surface) 90%, var(--text)); }
 .tk-in { position: relative; max-width: 640px; margin: 0 auto; display: grid; gap: 6px; }
+/* Gumbi kartice naloge, ki jih tipkovnica prekrije (tipkovnica.js dejanjaHtml, UX-110): v vrstici zavihkov pred ⌄, brez
+   dodatne višine. Napis se ob ozkem zaslonu skrajša, ikona ostane. */
+.tk-dejanja { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
+.tk-tabs .tk-k.dej { flex: 0 1 auto; min-width: 0; max-width: 170px; min-height: 32px; height: 32px; padding: 0 10px; gap: 5px; display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 999px; }
+.tk-tabs .tk-k.dej > span { overflow: hidden; text-overflow: ellipsis; }
+.tk-tabs .tk-k.dej svg.i { flex: none; width: 16px; height: 16px; }
 .tk-ctx { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-height: 32px; padding: 0 2px; }
 .tk-ctx::-webkit-scrollbar { display: none; }
 /* Več enot vstran: rob zbledi na strani, kjer je še kaj (tudi v RTL, ker sledi smeri vrstice). */

@@ -307,17 +307,29 @@ test("#747 splet: registracija → lasten profil brez potrditve → po rešeni n
     await page.check('#child-form input[name="consent"]');
     await page.click('#child-form button[type="submit"]');
     await page.locator("#view-path #xp-card .next-row[data-open]").waitFor({ timeout: 20000 });
+    // Nova tema: stran teme (z »Vadi naloge«) se pokaže pred testom predznanja, ki ga aplikacija šele nato zahteva
+    // (startPretest). Brez čakanja na ta odgovor je zanka »Ne vem« na počasnem strežniku gumb še iskala, ko ga ni bilo,
+    // in test je šel naprej mimo testa predznanja (AUDIT-146).
+    const pretest = page.waitForResponse((r) => r.request().method() === "POST" && /\/pretest$/.test(new URL(r.url()).pathname), { timeout: 20000 });
     await page.click("#xp-card .next-row[data-open]");
     await page.locator("#view-topic .topic-head, #view-topic #practice .task").first().waitFor({ timeout: 15000 });
+    const pt = await (await pretest).json();
+    if (pt?.task && !pt.skip && !pt.finished) await page.locator("#p-skip").waitFor({ timeout: 15000 });
     for (let i = 0; i < 6 && (await page.locator("#p-skip").isVisible()); i++) {
       await page.click("#p-skip");
+      // »Ne vem« je med zahtevo onemogočen; po odgovoru pride nova kartica ali rezultat preizkusa (gumba ni več). Brez
+      // čakanja je na počasnem strežniku naslednji klik čakal na star, onemogočen gumb (AUDIT-146), kot clickUntilIdle v
+      // scripts/preveri-aplikacijo.cjs.
+      await page.waitForFunction(() => { const b = document.querySelector("#p-skip"); return !b || !b.disabled; }, null, { timeout: 15000 });
       await page.waitForTimeout(400);
     }
     if (await page.locator(".pretest-result").isVisible()) await page.click("#pt-practice");
     else if (await page.locator("#t-practice").isVisible()) await page.click("#t-practice");
-    await page.waitForTimeout(800);
+    // Prva vaja je lahko rešen primer (kartica .task brez data-task-id) ali naloga: počakamo na eno ali drugo. Prej je
+    // test čakal 800 ms; ko je primer prišel pozneje, je »Na vrsti si« ostal nekliknjen in solve() ni našel naloge (AUDIT-146).
+    await page.locator("#ex-next, #practice .card.task[data-task-id] .task-text").first().waitFor({ timeout: 15000 });
     if (await page.locator("#ex-next").isVisible()) await page.click("#ex-next");
-    await page.locator("#practice .task .task-text").waitFor({ timeout: 15000 });
+    await page.locator("#practice .card.task[data-task-id] .task-text").waitFor({ timeout: 15000 });
     await page.waitForTimeout(300);
     // Pravilen odgovor iz baze (kot scripts/preveri-aplikacijo.cjs answerTask), vpisan ali izbran v vmesniku.
     let solved = null; // naloga, ki je bila nazadnje rešena (naslednjo aplikacija prenese že ob preverjanju)

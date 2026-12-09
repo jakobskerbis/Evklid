@@ -626,6 +626,18 @@ export function buildModel(state, { comma = true } = {}) {
         o.F = wrapPolar({ k: "-", a: l, b: r });
         o.strict = op === "<" || op === ">";
       }
+      // neenačba samo z x (x² − 4 < 0, sin x > 1/2; j 3. 12. 2026): rešitev ni navpičen pas, ampak obarvan del grafa
+      // vsake strani, ki je funkcija x (ne samo »x« in ne konstanta), na intervalih rešitve (plot.js drawXSolution)
+      if (a.k === "cmp" && !pol && !has("y")) {
+        const bare = (n) => (n.k === "grp" ? bare(n.a) : n.k === "var" && n.name === "x");
+        const sides = a.terms.filter((n) => freeVars(n).has("x") && !bare(n));
+        if (sides.length) {
+          o.xOnly = true;
+          o.sides = sides.map((n) => mk(n, ["x"]));
+          // pari sosednjih strani (L, R) z znakom: konec intervala je ničla para; ≤ in ≥ ga vključita, <, > in ≠ ne
+          o.pairs = a.ops.map((op, i) => ({ op, L: mk(a.terms[i], ["x"]), R: mk(a.terms[i + 1], ["x"]) }));
+        }
+      }
       return;
     }
     // izraz brez enačaja

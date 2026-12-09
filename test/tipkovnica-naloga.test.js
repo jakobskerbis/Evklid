@@ -344,3 +344,127 @@ test("telefon 844 × 390 ležeče: naloga v vaji, tipkovnica se odpre sama, polj
     server.close();
   }
 });
+
+// AUDIT-107 (prvotni primer pilota 1. 12.: iPhone 13 Safari 390 × 664, dolga naloga): prej je bila nad tipkovnico vidna le
+// zadnja vrstica besedila (»… ulomek).«). Besedilo (13 vrstic) in polje skupaj nista višja od prostora med glavo in
+// tipkovnico, zato je polje tik nad tipkovnico in nad njim čim več besedila (vsaj 40 %; pred #1243 32 px od 258). Učenec
+// začetek prebere s pomikom navzgor: tipkovnica ostane odprta in pogleda nič ne vleče nazaj, tudi ko kartica nato zraste
+// (sledenje se ob pomiku navzgor konča). Pomik je dogodek scroll (drsnik, tipke); poteg s prstom (touchmove) ga konča takoj.
+test("AUDIT-107: telefon 390 × 664, dolga naloga: polje nad tipkovnico, nad njim vsaj pol besedila, začetek s pomikom navzgor", opts, async () => {
+  await odpri(async (p) => {
+    const meri = () =>
+      p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])")?.getBoundingClientRect().top ?? null;
+        const { zgoraj } = window.vrhTest();
+        const b = document.querySelector("#view-topic .card.task .task-text").getBoundingClientRect();
+        const polje = document.querySelector("#answer").getBoundingClientRect();
+        return { tk: tk == null ? null : Math.round(tk), zgoraj: Math.round(zgoraj), besedilo: [Math.round(b.top), Math.round(b.bottom)], polje: [Math.round(polje.top), Math.round(polje.bottom)] };
+      });
+    const m = await meri();
+    const s = JSON.stringify(m);
+    assert.ok(m.polje[0] >= m.zgoraj && m.polje[1] <= m.tk, `polje je med glavo in tipkovnico: ${s}`);
+    const vidno = Math.min(m.besedilo[1], m.tk) - Math.max(m.besedilo[0], m.zgoraj);
+    assert.ok(vidno >= 0.4 * (m.besedilo[1] - m.besedilo[0]), `nad tipkovnico je vidnih vsaj 40 % besedila: ${s}`);
+    // Učenec pomakne pogled navzgor do začetka besedila (kot poteg s prstom).
+    await p.evaluate((dy) => {
+      const { sc } = window.vrhTest();
+      (sc || window).scrollBy({ top: -dy, behavior: "instant" });
+      (sc || window).dispatchEvent(new Event("scroll"));
+    }, Math.max(0, m.zgoraj - m.besedilo[0] + 4));
+    await p.waitForTimeout(400);
+    const po = await meri();
+    assert.ok(po.tk != null, `tipkovnica je po pomiku še odprta: ${JSON.stringify(po)}`);
+    assert.ok(po.besedilo[0] >= po.zgoraj && po.besedilo[0] < po.tk, `po pomiku navzgor je začetek besedila viden: ${JSON.stringify({ m, po })}`);
+    // Kartica nato zraste (pozne pisave, KaTeX): sledenje je končano, pogled ostane pri začetku besedila.
+    await p.evaluate(() => document.querySelector("#view-topic .card.task .task-text").insertAdjacentHTML("beforeend", '<span style="display:block;height:80px"></span>'));
+    await p.waitForTimeout(500);
+    const rast = await meri();
+    assert.ok(rast.besedilo[0] >= rast.zgoraj, `po rasti kartice je začetek besedila še viden: ${JSON.stringify({ po, rast })}`);
+  }, { width: 390, height: 664 });
+});
+
+// UX-110 ostanek (j 7. 12. 2026: pred pilotom): pri kartici, ki je dosti višja od prostora (360 × 740), so bili gumbi pod
+// poljem (»Namig«, »Tega še ne znam«) pod tipkovnico, dosegljivi šele po zaprtju tipkovnice. Tipkovnica jih zdaj pokaže v
+// vrstici nad tipkami (tipkovnica.js dejanjaHtml); dotik sproži pravi gumb. Kratka kartica (gumbi vidni) vrstice nima.
+// Prva naloga je naključna (vaja z namigom ali test predznanja s »Tega še ne znam«); če ni nobenega takega gumba, ga test
+// doda kot »Namig« (isti izbirnik), da preverja tipkovnico in ne izbora naloge.
+async function gumbPodPoljem(p) {
+  return p.evaluate(() => {
+    const card = document.querySelector("#view-topic .card.task");
+    let b = card.querySelector('#hint-btn, #p-skip, #c-skip, [data-pn="quiz-skip"]');
+    if (!b) {
+      card.querySelector("#feedback").insertAdjacentHTML("beforebegin", '<div class="hint-row"><button type="button" class="ghost small" id="hint-btn"><span>Namig</span></button></div>');
+      b = card.querySelector("#hint-btn");
+    }
+    window.__klik = 0;
+    // Kot »Namig« v Vadnici: med nalaganjem je gumb onemogočen, nato dobi nov napis (vadnica.js #hint-btn).
+    b.addEventListener(
+      "click",
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.__klik++;
+        b.disabled = true;
+        setTimeout(() => ((b.disabled = false), (b.innerHTML = "<span>Še en namig</span>")), 700);
+      },
+      true,
+    );
+    return b.textContent.trim();
+  });
+}
+test("UX-110: telefon 360 × 740, dolga naloga: gumbi pod poljem so v vrstici nad tipkami, dotik sproži pravi gumb", opts, async () => {
+  await odpri(
+    async (p) => {
+      const napis = await gumbPodPoljem(p);
+      // Gumb je dodan po odprtju: tipkovnico zapremo in odpremo znova (prvo odprtje za polje, kot učenec).
+      await p.locator(".tk .tk-hide").click();
+      await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
+      await p.locator("#answer").tap();
+      await p.waitForSelector(".tk:not([hidden]) .tk-dejanja .dej", { timeout: 5000 });
+      const m = await p.evaluate(() => {
+        const tk = document.querySelector(".tk:not([hidden])").getBoundingClientRect();
+        const polje = document.querySelector("#answer").getBoundingClientRect();
+        const pravi = document.querySelector('#view-topic .card.task :is(#hint-btn, #p-skip, #c-skip)').getBoundingClientRect();
+        const vVrsticiZavihkov = !!document.querySelector(".tk-tabs .tk-dejanja .dej");
+        const dej = [...document.querySelectorAll(".tk-dejanja .dej")];
+        return { tk: Math.round(tk.top), polje: Math.round(polje.bottom), pravi: Math.round(pravi.bottom), vVrsticiZavihkov, napisi: dej.map((d) => d.textContent.trim()), vidna: dej.every((d) => d.getBoundingClientRect().top >= tk.top && d.getBoundingClientRect().bottom <= innerHeight) };
+      });
+      const s = JSON.stringify(m);
+      assert.ok(m.pravi > m.tk, `pravi gumb je (vsaj delno) pod tipkovnico (sicer test ne preverja ničesar): ${s}`);
+      assert.ok(m.vVrsticiZavihkov, `gumb je v vrstici zavihkov (tipkovnica ni višja): ${s}`);
+      assert.ok(m.napisi.includes(napis), `vrstica nad tipkami ima »${napis}«: ${s}`);
+      assert.ok(m.vidna, `vrstica je v tipkovnici in na zaslonu: ${s}`);
+      assert.ok(m.polje <= m.tk, `polje ostane nad (višjo) tipkovnico: ${s}`);
+      // Učenec je prej podrsal po besedilu naloge (pritisk na strani brez klika): dotik nadomestnega gumba tipkovnice ne
+      // sme zapreti (pregled #1395: klik na pravi gumb je zunaj plošče in je štel kot dotik zunaj tipkovnice).
+      await p.evaluate(() => document.querySelector("#view-topic .card.task .task-text").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })));
+      await p.locator(".tk-dejanja .dej", { hasText: napis }).tap();
+      await p.waitForFunction(() => window.__klik === 1, null, { timeout: 3000 });
+      await p.waitForTimeout(400);
+      assert.ok(await p.evaluate(() => document.body.classList.contains("tk-open")), "tipkovnica ostane odprta po dotiku nadomestnega gumba");
+      // Med nalaganjem ostane v vrstici (onemogočen), nato z novim napisom (pregled #1395).
+      await p.waitForFunction(() => [...document.querySelectorAll(".tk-dejanja .dej")].some((d) => d.textContent.trim() === "Še en namig" && !d.disabled), null, { timeout: 4000 });
+    },
+    { width: 360, height: 740 },
+    0,
+    DOLGO,
+    -300,
+  );
+});
+
+test("UX-110: kratka naloga (gumbi nad tipkovnico) nima vrstice dejanj", opts, async () => {
+  await odpri(
+    async (p) => {
+      await gumbPodPoljem(p);
+      await p.locator(".tk .tk-hide").click();
+      await p.waitForFunction(() => !document.body.classList.contains("tk-open"));
+      await p.locator("#answer").tap();
+      await p.waitForSelector(".tk:not([hidden])");
+      await p.waitForTimeout(600);
+      assert.equal(await p.locator(".tk-dejanja").count(), 0, "gumbi so vidni nad tipkovnico, vrstice ni");
+    },
+    { width: 390, height: 844 },
+    0,
+    "Izračunaj 2 + 3.",
+  );
+});

@@ -155,3 +155,67 @@ test("polna stran (več kot MAX_POTEZ potez) se ne pošlje; ponudi novo stran, k
   assert.ok((await s.naNapravi(1))[31]);
   s.zapri();
 });
+
+test("brisanje strani brez povezave: zapis ostane v vrsti in na napravi; po uspešnem brisanju se pozabi (koš, pregled)", async () => {
+  // PUT brez povezave, DELETE brez povezave (svoj zvezek 9: vrsta v pomnilniku je skupna vsem testom)
+  streznik([[0, null]]);
+  const { s, zadnje } = shramba();
+  const st = stran(61);
+  s.shraniKasneje(9, st);
+  await assert.rejects(s.izbrisiStran(9, st.id), (e) => e.mreza);
+  assert.equal(zadnje(), "offline", "še čaka na shranjevanje");
+  assert.equal((await s.naNapravi(9))[61]?.vsebina.poteze.length, 1, "kopija ostane");
+  // povezava je spet tu: zapis in brisanje uspeta, kopija in vrsta se pozabita
+  const klici = streznik([[200, { razlicica: 2 }]]);
+  await s.izbrisiStran(9, st.id);
+  assert.deepEqual(klici.map((k) => k.method), ["PUT", "DELETE"]);
+  assert.deepEqual(await s.naNapravi(9), {});
+  assert.equal(zadnje(), "saved");
+  s.zapri();
+});
+
+test("zapis med počasnim brisanjem strani: ne gre za brisanjem (404), ob neuspelem brisanju se shrani (koš, pregled)", async () => {
+  // DELETE traja: med njim nova poteza; po uspehu nič ne ostane in stanje ni »Ni shranjeno«
+  const klici = [];
+  let spusti;
+  globalThis.fetch = async (url, o = {}) => {
+    if (url.includes("/strani/71")) klici.push(o.method || "GET"); // druge shrambe iz prejšnjih testov lahko še kličejo
+    if (o.method === "DELETE") await new Promise((ok) => (spusti = ok));
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ ok: true, razlicica: 2 }) };
+  };
+  const { s, zadnje } = shramba();
+  const st = stran(71);
+  const brisanje = s.izbrisiStran(8, st.id);
+  while (!spusti) await new Promise((ok) => setTimeout(ok, 5));
+  st.poteze.push(stran(0).poteze[0]);
+  s.shraniKasneje(8, st);
+  await new Promise((ok) => setTimeout(ok, 1500)); // dlje od zamika shranjevanja
+  assert.deepEqual(klici, ["DELETE"], "med brisanjem ni zapisa");
+  spusti();
+  await brisanje;
+  await s.izprazni();
+  assert.deepEqual(klici, ["DELETE"]);
+  assert.equal(zadnje(), "saved");
+  assert.deepEqual(await s.naNapravi(8), {});
+  // brisanje brez povezave: zapis med njim se shrani, ko je povezava spet tu
+  const st2 = stran(72);
+  const k2 = [];
+  let spusti2;
+  globalThis.fetch = async (url, o = {}) => {
+    if (url.includes("/strani/72")) k2.push(o.method || "GET");
+    if (o.method === "DELETE") {
+      await new Promise((ok) => (spusti2 = ok));
+      throw new TypeError("Failed to fetch");
+    }
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ razlicica: 2 }) };
+  };
+  const b2 = s.izbrisiStran(8, st2.id);
+  while (!spusti2) await new Promise((ok) => setTimeout(ok, 5));
+  s.shraniKasneje(8, st2);
+  spusti2();
+  await assert.rejects(b2);
+  await s.izprazni();
+  assert.deepEqual(k2, ["DELETE", "PUT"]);
+  assert.equal(zadnje(), "saved");
+  s.zapri();
+});

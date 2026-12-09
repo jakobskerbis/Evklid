@@ -178,7 +178,9 @@ test("student's own calculation in a browser", { timeout: 180000 }, async (t) =>
     }
     assert.match((await vpisi(p, (R * 10).toFixed(0))).t, /faktor ~10\b/);
     assert.doesNotMatch(await p.evaluate(() => document.querySelector(".lab-fitout").textContent), /Ω/);
-    const dobro = await vpisi(p, (R * 1.02).toFixed(1));
+    // 2 % od rezultata meritev, stran od napisa (100 Ω): pri R ≈ 98 Ω bi 1,02·R padel v 0,5 % od napisa in ga aplikacija
+    // namenoma zavrne kot »napis na uporniku« (preveriRacun, nazivno; AUDIT-147).
+    const dobro = await vpisi(p, (R * (R < 100 ? 0.98 : 1.02)).toFixed(1));
     assert.equal(dobro.c, "lab-why ok");
     const prikaz = stevilo(dobro.t.match(/dobiš ([\d,]+)/)[1]);
     assert.ok(Math.abs(prikaz - R) <= 0.005 * R + 0.05, `prikazano ${prikaz}, iz tabele ${R}`);

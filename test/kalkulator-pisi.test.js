@@ -171,6 +171,8 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
     let L = await lay();
     assert.match(L.cls, /sc-pisi-r/, where("pripeto desno"));
     assert.equal(L.btn, "true");
+    // AUDIT-174: na telefonu je napis gumba skrit (graph.css ≤ 760 px), zato ime iz aria-label (axe button-name)
+    assert.equal(await page.evaluate(() => document.querySelector(".sc-write-btn").getAttribute("aria-label")), "sc.write", where("ime gumba Piši"));
     assert.ok(L.pisi.right >= L.vw - 1 && L.pisi.width > 300, where("okno ob desnem robu"));
     assert.ok(L.keys.right <= L.pisi.left + 1 && L.keys.width > 300 && L.keys.bottom <= L.vh + 1, where("tipke levo od okna"));
     // pisanje: dve potezi, branje šele po premoru, enkrat
@@ -284,6 +286,8 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
       ["računalnik", { viewport: { width: 1440, height: 900 } }, null],
       ["telefon", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, "b", { open: true, mode: "r" }],
       ["iPad pokončno", { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }, "b", null],
+      // AUDIT-102: telefon ležeče (740 × 360) je nizek: okno ob strani v celi višini namesto tipk, vse na zaslonu
+      ["telefon ležeče", { viewport: { width: 740, height: 360 }, hasTouch: true, isMobile: true }, "r", { open: true, mode: "b" }],
     ]) {
       const cx = await browser.newContext(opt);
       const p = await cx.newPage();
@@ -299,6 +303,7 @@ test("kalkulator: okno »Piši« prebere zapis po premoru, se pripne in zapomni 
         const k = await p.evaluate(() => [document.querySelector(".sc-keys").getBoundingClientRect().toJSON(), document.querySelector(".sc-pisi").getBoundingClientRect().toJSON(), innerHeight]);
         // telefon: okno namesto tipk; tablica pokončno: tipke nad oknom, oboje na zaslonu
         if (name === "telefon") assert.equal(k[0].height, 0, where(name));
+        else if (name === "telefon ležeče") assert.ok(k[0].height === 0 && k[1].height >= k[2] - 1 && k[1].width >= 280 && k[1].bottom <= k[2] + 1, where(`${name}: ${JSON.stringify(k)}`));
         else assert.ok(k[0].height > 200 && k[0].bottom <= k[1].top + 1 && k[1].bottom <= k[2] + 1 && k[1].height >= 160, where(`${name}: ${JSON.stringify(k)}`));
       }
       await cx.close();

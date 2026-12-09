@@ -742,6 +742,8 @@ export function parse(src, { funcs = new Set() } = {}) {
     }
     if (tok.t === "sqrt") {
       next();
+      const n = tok.v === "sqrt" ? rootIndex() : null;
+      if (n) return { k: "call", f: "root", args: [is("(") ? primary() : is("{") ? bracketed() : postfix(), n] };
       const a = is("(") ? primary() : postfix();
       if (tok.v === "root4") return { k: "call", f: "root", args: [a, N(4)] };
       return { k: "call", f: tok.v, args: [a] };
@@ -806,10 +808,18 @@ export function parse(src, { funcs = new Set() } = {}) {
         let f = name;
         let base = null;
         let pw = null;
+        const n = f === "sqrt" ? rootIndex() : null;
+        if (n) {
+          const a = is("(") ? primary() : is("{") ? bracketed() : postfix();
+          return { k: "call", f: "root", args: [a, n] };
+        }
         if (f === "log" && is("op", "_")) {
           next();
           base = is("(") || is("{") ? bracketed() : primary();
           // symbols.js: log_(2)() – prazen oklepaj za argument
+        } else if (f === "log" && is("num") && !peek().sp && (peek().v === 2 || peek().v === 10) && is("(", undefined, 1) && !peek(1).sp) {
+          // log10(100) in log2(8) kot v programskih jezikih: osnova, ne 10·100 (AUDIT-149)
+          base = { k: "num", v: next().v };
         }
         if (is("op", "^")) {
           next();
@@ -841,6 +851,26 @@ export function parse(src, { funcs = new Set() } = {}) {
       return V(sub ? `${name}_${sub}` : name);
     }
     throw new MathError("unexpected", { got: tok.v, pos: tok.pos });
+  }
+
+  // »sqrt[3](27)«, »√[4]{16}«: stopnja korena v oglatem oklepaju (zapis LaTeX \sqrt[n]{x}), ne zmnožek √([3] · 27)
+  // (AUDIT-167: dalo je 9 namesto 3). Le, ko za »]« takoj sledi argument; sicer (»√[4]«) je oklepaj vrednost pod korenom.
+  function rootIndex() {
+    if (!is("[")) return null;
+    // Najprej poiščemo pripadajoči »]« (brez razčlenjevanja): ponovno branje istega oklepaja pri gnezdenju
+    // (»√[√[√[…]]]«) bi raslo kot 2^n (pregled AUDIT-167).
+    let j = i + 1;
+    for (let d = 1; j < toks.length; j++) {
+      const t = toks[j].t;
+      if (t === "[" || t === "(" || t === "{") d++;
+      else if ((t === "]" || t === ")" || t === "}") && --d === 0) break;
+    }
+    const za = toks[j + 1];
+    if (j >= toks.length || toks[j].t !== "]" || j === i + 1 || !za || !(za.t === "(" || za.t === "{" || ((za.t === "num" || za.t === "id") && !za.sp))) return null;
+    next();
+    const n = expr();
+    expect("]");
+    return n;
   }
 
   function bracketed() {

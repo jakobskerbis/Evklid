@@ -192,18 +192,30 @@ test("primerjava pred/po: slabše ob več NE ali »brez večine« ali nižji ped
 test("meri-zlati-nabor: --suho brez klica; neveljavni argumenti in preizkus3 brez ključa končajo z 1", () => {
   const suho = spawnSync(process.execPath, [skripta, "--suho"], { encoding: "utf8", env });
   assert.equal(suho.status, 0, suho.stderr);
-  assert.match(suho.stdout, /78 primerov \(bio 11, kem 11, predstave 14, astra 10, pedagogika 12, matura 20\), 103 sporočil; način think/);
+  // v1 (78) in javni del v2 (88, test/zlati-nabor-v2.test.js)
+  assert.match(suho.stdout, /166 primerov \(bio 11, kem 11, predstave 14, astra 10, pedagogika 12, matura 20, korak 58, razlaga 8, znanost 8, negotovo 5, namigi 5, dolgi 4\), \d+ sporočil; način think/);
   assert.match(suho.stdout, /Različica: trenutni inštruktor \(system_prompt\.md\); izid data\/meri-zlati-nabor\.json/);
   const kand = spawnSync(process.execPath, [skripta, "--suho", "--kandidat", "--del", "2-3"], { encoding: "utf8", env });
   assert.equal(kand.status, 0, kand.stderr);
   assert.match(kand.stdout, /Različica: KANDIDAT .*izid data\/meri-zlati-nabor-kandidat-2-3\.json/);
-  assert.match(kand.stdout, /^26 primerov/m);
+  assert.match(kand.stdout, /^55 primerov/m);
+  const koda = spawnSync(process.execPath, [skripta, "--suho", "--kandidat-koda", "--del", "1-8"], { encoding: "utf8", env });
+  assert.equal(koda.status, 0, koda.stderr);
+  assert.match(koda.stdout, /Različica: trenutni inštruktor \+ kandidat kode \(system_prompt\.md\); izid data\/meri-zlati-nabor-koda-1-8\.json/);
+  // Posamična stikala kode (#1384 sodba s SymPy, #1403 namigi v2): ločeni izidi, neznano ime se zavrne.
+  const vkl = spawnSync(process.execPath, [skripta, "--suho", "--vklopi", "sodba-cas", "--del", "1-8"], { encoding: "utf8", env });
+  assert.equal(vkl.status, 0, vkl.stderr);
+  assert.match(vkl.stdout, /Različica: trenutni inštruktor \+ sodba-cas \(system_prompt\.md\); izid data\/meri-zlati-nabor-sodba-cas-1-8\.json/);
+  const tuje = spawnSync(process.execPath, [skripta, "--suho", "--vklopi", "opombe"], { encoding: "utf8", env });
+  assert.notEqual(tuje.status, 0);
+  assert.match(tuje.stderr + tuje.stdout, /neznano stikalo opombe/);
   // Argumenti morajo prestati filter vnosov v .github/workflows/meri.yml (samo a-z 0-9 presledek , = . -).
   const wf = fs.readFileSync(new URL("../.github/workflows/meri.yml", import.meta.url), "utf8");
   const vzorec = /if \[\[ ! "\$ARGUMENTI" =~ \^\[(.*?)\]\*\$ \]\]/.exec(wf);
   assert.ok(vzorec, "filter argumentov v meri.yml");
+  assert.match("--vklopi sodba-cas,namigi-v2 --del 1-8", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
   assert.match("--skupine bio,kem,preizkus3 --del 1-3 --kandidat --nacin chat --hkrati 4", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
-  for (const slab of [["--max-usd", "9"], ["--nacin", "deep"], ["--max-usd=1"], ["--skupine", "bio,bio"], ["--skupine", "fiz"], ["--del", "4-3"], ["--hkrati", "9"], ["--primeri", "ni-takega"], ["--skupine", "preizkus3"]]) {
+  for (const slab of [["--max-usd", "9"], ["--nacin", "deep"], ["--max-usd=1"], ["--skupine", "bio,bio"], ["--skupine", "fiz"], ["--del", "4-3"], ["--hkrati", "9"], ["--primeri", "ni-takega"], ["--skupine", "preizkus3"], ["--skupine", "skrito"]]) {
     assert.equal(spawnSync(process.execPath, [skripta, "--suho", ...slab], { encoding: "utf8", env }).status, 1, slab.join(" "));
   }
   // V GitHub Actions brez ključa ni Preizkusa 3, tudi z lokalno datoteko ne.
