@@ -24,6 +24,8 @@ export function zetoni(s) {
   return out;
 }
 export function stevilo(v) {
+  // »1.000« je lahko tisoč ali 1,000: brez sodbe
+  if (/^[1-9]\d{0,2}\.\d{3}$/.test(v)) throw Error("dvoumna pika");
   const [c, dec = ""] = v.split(".");
   return Q(BigInt(c + dec), 10n ** BigInt(dec.length));
 }
@@ -74,11 +76,22 @@ export function razcleni(tokens, imena) {
     }
     return potenca();
   }
+  // gnezdene potence: zmnožek eksponentov v verigi največ 64 (»(x^2 + 1)^3« da, »((q^12)^12)^12« ne), sicer bi
+  // števila eksplodirala v velikosti; številska potenca v eksponentu (»2^(3^4)«) je brez sodbe, »2^(x^2 - 1)« ne
+  const moc = (n) => {
+    if (!n || typeof n !== "object") return 1;
+    if (n.t === "op" && n.op === "pow") return (n.b.t === "num" ? Number(n.b.q[0] / n.b.q[1]) || 1 : 1) * moc(n.a);
+    return Math.max(1, ...["a", "b"].map((k) => moc(n[k])), ...(n.args || []).map(moc));
+  };
+  const imaSpr = (n) => !!n && typeof n === "object" && (n.t === "var" || ["a", "b"].some((k) => imaSpr(n[k])) || (n.args || []).some(imaSpr));
   function potenca() {
     const a = primarno();
     if (je("^")) {
       i++;
-      return { t: "op", op: "pow", a, b: je("-") ? (i++, { t: "neg", a: primarno() }) : primarno() };
+      const b = je("-") ? (i++, { t: "neg", a: primarno() }) : primarno();
+      const p = { t: "op", op: "pow", a, b };
+      if ((moc(b) > 1 && !imaSpr(b)) || moc(p) > 64) throw Error("gnezdena potenca");
+      return p;
     }
     return a;
   }

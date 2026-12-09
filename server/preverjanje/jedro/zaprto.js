@@ -13,7 +13,8 @@ const P2 = String.raw`\(\s*(?:${N0}\s*,\s*${N0}|${N}\s*;\s*${N})\s*\)`;
 const P3 = String.raw`\(\s*(?:${N0},\s+${N0},\s+${N0}|${N}\s*;\s*${N}\s*;\s*${N})\s*\)`;
 const P = `(?:${P2}|${P3})`;
 // izraz v x (brez vejic in drugih črk), enačba v x in y
-const E = String.raw`[\dx+\-*/^().²³· ]+?`;
+// pika samo kot decimalna med števkama (»3 . x^2« ni izraz, ki bi ga del prebral enako)
+const E = String.raw`(?:[\dx+\-*/^()²³· ]|(?<=\d)\.(?=\d))+?`;
 const EQXY = String.raw`[\dxy+\-*/^().,²³· ]+=\s*-?\d+(?:[.,]\d+)?`;
 const MEJA = String.raw`\{?-?\d+(?:/\d+)?\}?`;
 

@@ -38,7 +38,8 @@ function naloga(s) {
     return { vrsta: "integral", f };
   }
   // konec predpisa: »v točki«, »pri«, ločilo s presledkom ali konec (decimalna pika in vejica ostaneta v predpisu)
-  const mf = /f\s*\(\s*x\s*\)\s*=\s*(.+?)(?=\s+v točki|\s+pri\b|[,;.]\s|[.;]?$)/.exec(s);
+  // predpis do »v točki« ali do konca naloge (predloga v zaprto.js zagotovi, da vmes ni drugih besed)
+  const mf = /f\s*\(\s*x\s*\)\s*=\s*(.+?)(?=\s+v točki|\s*\.?\s*$)/.exec(s);
   if (!mf) throw Error("funkcija");
   const f = izraz(mf[1]);
   if (/tangent/i.test(s)) {
@@ -113,6 +114,8 @@ export function primerjajAnalizo(besedilo, odgovor) {
     }
     case "stacionarne": {
       const d = odvod(n.f);
+      // konstantna funkcija: stacionarna je vsaka točka, odgovora s točkami ne presojamo
+      if (stopnja(d.n) < 0) throw Error("konstanta");
       const tocke = (stopnja(d.n) >= 1 ? nicle(d.n) : []).filter((t) => {
         const v = rfvred(n.f, t);
         return v !== null;

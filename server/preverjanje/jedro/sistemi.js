@@ -66,6 +66,9 @@ export function resiSistem(naloga) {
   const enacbe = kosi(naloga).map(enacba);
   if (enacbe.length < 2 || enacbe.length > 4) throw Error("sistem");
   const sprem = [...new Set(enacbe.flatMap((e) => [...e.k.keys()]))].sort();
+  // spremenljivka v besedilu, ki se pokrajša (»0z«), bi ostala prosta: brez sodbe
+  const vBesedilu = new Set((String(naloga).match(/[xyzabc]/g) || []));
+  if (vBesedilu.size !== sprem.length) throw Error("spremenljivka brez koeficienta");
   if (sprem.length < 2 || sprem.length > 4) throw Error("spremenljivke");
   // matrika [A | b], A·v = −c
   const M = enacbe.map((e) => [...sprem.map((v) => e.k.get(v) || NIC), qneg(e.c)]);

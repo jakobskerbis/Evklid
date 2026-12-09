@@ -71,6 +71,9 @@ export function primerjajTelo(naloga, odgovor) {
   const p = podatki(s);
   const potrebni = [...new Set(f.match(/\b[rvabc]\b/g))];
   if (potrebni.some((k) => !(k in p))) throw Error("manjka podatek");
+  // odvečen ali protisloven podatek (»kvadrata s stranicama a = 3 in b = 4«, »r = 3 in v = 4« pri krogu): brez sodbe
+  const dani = Object.keys(p).filter((k) => !(k === "r" && "d" in p));
+  if (dani.some((k) => !(k === "d" ? potrebni.includes("r") : potrebni.includes(k)))) throw Error("odvečen podatek");
   const izraz = f.replace(/\b([rvabc])\b/g, (k) => `(${p[k]})`);
   const prava = vrednost(izraz);
   // enota na koncu odgovora (cm², m³, dm …) in »V = «

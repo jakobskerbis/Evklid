@@ -18,11 +18,14 @@ export function padd(a, b) {
 }
 export const pneg = (a) => a.map(qneg);
 export const psub = (a, b) => padd(a, pneg(b));
+const VELIKO = 1n << 4096n;
 export function pmul(a, b) {
   if (!a.length || !b.length) return [];
   if (a.length + b.length - 2 > MAX_STOPNJA) throw Error("previsoka stopnja");
   const r = Array.from({ length: a.length + b.length - 1 }, () => NIC);
   for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) r[i + j] = qadd(r[i + j], qmul(a[i], b[j]));
+  // koeficienti največ 4096 bitov: zaščita pred eksplozijo velikosti (brez sodbe namesto zastoja strežnika)
+  for (const c of r) if (c[0] > VELIKO || -c[0] > VELIKO || c[1] > VELIKO) throw Error("prevelika števila");
   return pocisti(r);
 }
 export function ppow(a, k) {

@@ -615,6 +615,15 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["Odvajaj funkcijo f(x) = x^1/2.", "1/2"],
     ["Odvajaj funkcijo f(x) = x^2.", "2x^2/x"],
     ["Izračunaj ploščino kroga s polmerom r = 3 m.", "9π cm²."],
+    // 4. pregled: pika kot množenje, odvečen podatek, pokrajšana spremenljivka, konstanta, gnezdene potence
+    ["Odvajaj f(x) = 2 . x^3", "0"],
+    ["Odvajaj funkcijo f(x) = x^3 . 2", "3x^2"],
+    ["Odvajaj f(x) = 1.000x^2", "2x"],
+    ["Izračunaj ploščino kvadrata s stranicama a = 3 in b = 4", "9"],
+    ["Izračunaj ploščino kvadrata s stranico a = 3 cm in d = 6 cm", "9 cm²"],
+    ["Reši sistem: x + y + 0z = 3; x - y = 1", "x = 2, y = 1"],
+    ["Določi stacionarne točke funkcije f(x) = 5", "x = 0"],
+    ["Reši enačbo ax = ((((99999/77777)^12)^12)^12)^12", "x = 1/a"],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
@@ -638,6 +647,10 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
   assert.equal(primerjajAnalizo(tg, "y = 3x - 2,25").izid, "enako");
   assert.equal(primerjajAnalizo(tg, "y = 2x - 1").izid, "napaka");
   assert.equal(primerjajParameter("x/a = 2", "za a ≠ 0: x = 2a").izid, "enako");
+  const t0 = performance.now();
+  assert.equal(sodbaBesedila("Reši enačbo x^2 + 1 = 0 v ℂ", "x = ((((99999/77777+√99999989·i)^12)^12)^12)^12"), null);
+  assert.ok(performance.now() - t0 < 200, "gnezdene potence odpovejo hitro");
+  assert.equal(sodbaBesedila("Odvajaj f(x) = (x^2 + 1)^3", "6x(x^2 + 1)^2").izid, "enako");
   assert.equal(primerjajStoznico("Zapiši enačbo elipse s polosema a = 5/2 in b = 3.", "4x^2/25 + y^2/9 = 1").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "r = 2,5; S(0, 0)").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice x^2 - 3x + y^2 = 0.", "S(1,5; 0), r = 1,5").izid, "enako");
