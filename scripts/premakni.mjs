@@ -23,9 +23,27 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = path.posix;
 
 // Besedilne datoteke, v katerih iščemo poti. Velike podatkovne datoteke brez poti preskočimo.
-const BESEDILO = /\.(m?js|cjs|json|md|ya?ml|html|css|sh|py|bat|command|txt|toml|lean)$|(^|\/)(Dockerfile|CLAUDE\.md|\.gitignore|\.dockerignore)$/;
+const BESEDILO = /\.(m?js|cjs|tsx?|json|md|ya?ml|html|css|sh|py|bat|command|txt|toml|lean)$|(^|\/)(Dockerfile|CLAUDE\.md|\.gitignore|\.dockerignore)$/;
 const PRESKOCI = /(^|\/)(node_modules|\.git)\/|^content\/lessons\/|^server\/university-extra\.js$|package-lock\.json$|\.min\.js$/;
 const NAJVEC = 3 * 1024 * 1024;
+// Datoteke, ki jih po CLAUDE.md spreminja samo njihova nit (kalkulator; UI/UX; Zvezek in skener po docs/koordinacija.md).
+// Orodje jih ne premika in vanje ne piše: popravke poti v njih izpiše; pravi uvoz, ki bi se zlomil, ujame
+// test/…/struktura-uvozi.test.js. Z --tudi-lastniske (samo po dogovoru z lastnikom) jih obravnava kot druge.
+export const LASTNISKE = [
+  /^public\/graph\//,
+  /^public\/(vnos-formul|predogled-vnosa|okna)\.js$/,
+  /^server\/(practice\/check|live-check|sodba-koraka|lesson-math)\.js$/,
+  /^public\/(?!graph\.css$)[^/]+\.css$/,
+  /^public\/index\.html$/,
+  /^scripts\/posnetki-naprave\.cjs$/,
+  /^public\/tipkovnica[^/]*\.js$/,
+  /^docs\/NACRT-UX-UI\.md$/,
+  /^public\/zvezek\//,
+  /^server\/zvezek[^/]*\.js$/,
+  /^public\/scan\//,
+  /^server\/scan\.js$/,
+];
+const jeLastniska = (f) => LASTNISKE.some((re) => re.test(f));
 
 export function gitDatoteke(root = ROOT) {
   return execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 })
@@ -269,13 +287,16 @@ export function korenskiVzorec(dat, mape = new Map()) {
 // Dinamične poti do datotek (${…} ob mapi ali ..), ".." zunaj path.join(here, …), cwd in branje map.
 const SUMLJIVO = /(`[^`]*(\.\.\/|\b(here|root|ROOT|__dirname|dir)\b)[^`]*\$\{|["'`]\.\.["'`]|__dirname|import\.meta\.dirname|process\.cwd\(\)|readdirSync\()/;
 
-export function premakni(pari, { suho = false, root = ROOT, izpis = console.log } = {}) {
+export function premakni(pari, { suho = false, root = ROOT, izpis = console.log, tudiLastniske = false } = {}) {
   const datoteke = gitDatoteke(root);
   const { dat, mape } = razsiriPremike(pari, datoteke);
+  const tuje = tudiLastniske ? [] : [...dat.keys()].filter(jeLastniska);
+  if (tuje.length) throw new Error(`Datoteke drugih niti (CLAUDE.md), premik samo po dogovoru (--tudi-lastniske):\n  ${tuje.join("\n  ")}`);
   const { jeDatoteka, jeMapa } = obstojece(datoteke, root);
   const rocno = [];
   const ctx = { dat, mape, jeDatoteka, jeMapa, korenske: korenskiVzorec(dat, mape), rocno };
   const spremembe = [];
+  const lastniske = [];
   for (const f of datoteke) {
     if (!BESEDILO.test(f) || PRESKOCI.test(f)) continue;
     const abs = path.join(root, f);
@@ -289,7 +310,12 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
     const src = buf.toString("utf8");
     const nova = dat.get(f) || f;
     const { besedilo, sprememb } = popraviBesedilo(src, f, nova, ctx);
-    if (sprememb) spremembe.push({ f, besedilo, sprememb });
+    if (!sprememb) continue;
+    if (!tudiLastniske && jeLastniska(f)) {
+      lastniske.push(`${f} (${sprememb})`);
+      continue;
+    }
+    spremembe.push({ f, besedilo, sprememb });
   }
   const sumljivo = [];
   for (const [od, dO] of dat) {
@@ -319,6 +345,10 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
       }
     }
   }
+  if (lastniske.length) {
+    izpis(`\nDatoteke drugih niti niso spremenjene (poti v njih, večinoma komentarji; uvoze preveri varovalo) (${lastniske.length}):`);
+    for (const s of lastniske) izpis("  " + s);
+  }
   if (rocno.length) {
     izpis(`\nNi popravljeno, preveri (${rocno.length}):`);
     for (const s of rocno) izpis("  " + s);
@@ -333,7 +363,8 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
   const suho = args.includes("--suho");
-  const ostalo = args.filter((a) => a !== "--suho");
+  const tudiLastniske = args.includes("--tudi-lastniske");
+  const ostalo = args.filter((a) => a !== "--suho" && a !== "--tudi-lastniske");
   let pari = [];
   const iz = ostalo.indexOf("--iz");
   if (iz >= 0) {
@@ -350,5 +381,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.error("Uporaba: node scripts/premakni.mjs [--suho] <od> <do> … | --iz premiki.txt");
     process.exit(2);
   }
-  premakni(pari, { suho });
+  premakni(pari, { suho, tudiLastniske });
 }
