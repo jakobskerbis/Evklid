@@ -106,7 +106,15 @@ function klici(s) {
 // Kombinatorika za preverjanje: C(n, k) → nCr, V(n, k) → nPr, le s celima številoma.
 export function kombinatorika(s) {
   if (typeof s !== "string") return s;
-  return prepisi(s, KOMB, (ime, a) => (a.length === 2 && a.every((x) => /^\d+$/.test(x)) ? `${ime === "C" ? "nCr" : "nPr"}(${a[0]}, ${a[1]})` : null));
+  return indeksi(prepisi(s, KOMB, (ime, a) => (a.length === 2 && a.every((x) => /^\d+$/.test(x)) ? `${ime === "C" ? "nCr" : "nPr"}(${a[0]}, ${a[1]})` : null)));
+}
+// Slovenski zapis C_n^k in V_n^k (»C_{10}^{3}« = 120, AUDIT-181): le kadar je cel račun brez drugih črk, ker je »V_1^2«
+// v fiziki lahko prostornina na kvadrat; tudi le pri n ≥ k. Spodaj je n, zgoraj k (po prep tudi »C_(10)^(3)«).
+const INDEKSI = /(?<![A-Za-z_\\])([CV])_[{(]?\s*(\d+)\s*[})]?\s*\^\s*[{(]?\s*(\d+)(?![\d.,])\s*[})]?/g;
+function indeksi(s) {
+  if (!/[CV]_/.test(s)) return s;
+  const t = s.replace(INDEKSI, (m, ime, n, k) => (Number(n) >= Number(k) ? `${ime === "C" ? "nCr" : "nPr"}(${n}, ${k})` : m));
+  return t !== s && !/[A-Za-z]/.test(t.replace(/n[CP]r\(/g, "(")) ? t : s;
 }
 
 // Sistem: dve (ali več) enačb, ločenih s podpičjem, novo vrstico ali », « (decimalna vejica nima presledka).
@@ -2324,6 +2332,17 @@ export function analyze(text) {
   ast = liftFracs(ast);
   if (ast.k === "der") return { type: "derivative", ast: unwrap(ast.a), v: ast.v, goals: ["derivative"] };
   const vars = varsOf(ast).filter((v) => v !== "e");
+  // AUDIT-181: »C(10,3)« in »V(5,2)« s celima številoma sta kombinacija in variacija, ne neznanka C krat (10,3). Sicer je
+  // cilj »odvod po C«, AI odvaja konstanto (0) in preverjanje odvoda to potrdi kot »Preverjeno«. Le če po prepisu C in V
+  // nista več neznanki (»C(10,3) + C« ostane, kot je); točka »V(2, 3)« v besedilu z drugimi podatki ostane tudi.
+  const kv = (v) => /^[CV](?:_|$)/.test(v);
+  if (vars.some(kv)) {
+    const k = kombinatorika(String(text));
+    if (k !== String(text)) {
+      const info = analyze(k);
+      if (info.ast && !varsOf(info.ast).some(kv)) return info;
+    }
+  }
   if (ast.k === "cmp") {
     if (vars.length === 1) return { type: "equation", ast, v: vars[0], goals: ["solve"] };
     return { type: "equation-multi", ast, vars, goals: ["solve"] };
