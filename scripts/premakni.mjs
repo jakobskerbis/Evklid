@@ -304,18 +304,31 @@ export function korenskiVzorec(dat, mape = new Map()) {
 // Dinamične poti do datotek (${…} ob mapi ali ..), ".." zunaj path.join(here, …), cwd in branje map.
 // Spremenjene vrstice, kjer se ne spremeni samo komentar (v kodi ali CSS: uvoz, url() ali pot, ki bi se zlomila).
 // Dokumenti so samo besedilo. Primerjamo vrstico brez komentarjev pred popravkom in po njem.
-// Koda vrstice brez komentarjev; blok /* … */ ali <!-- … --> lahko sega čez več vrstic (stanje v st.v).
-function brezKomentarjev(l, st) {
+// Koda vrstice brez komentarjev. Nizi '…' "…" in predloge `…` ostanejo koda (»image/*« v nizu ni začetek komentarja);
+// blok /* … */, <!-- … --> in predloga lahko segajo čez več vrstic (stanje v st.v). V CSS »//« ni komentar.
+function brezKomentarjev(l, st, css) {
   let out = "";
   for (let k = 0; k < l.length; ) {
-    if (st.v) {
+    if (st.v === "`") {
+      if (l[k] === "\\") (out += l.slice(k, k + 2)), (k += 2);
+      else {
+        if (l[k] === "`") st.v = "";
+        out += l[k++];
+      }
+    } else if (st.v) {
       const e = l.indexOf(st.v, k);
       if (e < 0) return out.trim();
       k = e + st.v.length;
       st.v = "";
-    } else if (l.startsWith("/*", k)) (st.v = "*/"), (k += 2);
+    } else if (l[k] === '"' || l[k] === "'") {
+      let e = k + 1;
+      while (e < l.length && l[e] !== l[k]) e += l[e] === "\\" ? 2 : 1;
+      out += l.slice(k, e + 1);
+      k = e + 1;
+    } else if (l[k] === "`" && !css) (st.v = "`"), (out += l[k++]);
+    else if (l.startsWith("/*", k)) (st.v = "*/"), (k += 2);
     else if (l.startsWith("<!--", k)) (st.v = "-->"), (k += 4);
-    else if (l.startsWith("//", k) && l[k - 1] !== ":") break;
+    else if (!css && l.startsWith("//", k)) break;
     else out += l[k++];
   }
   return out.trim();
@@ -327,11 +340,12 @@ function praveVrstice(prej, potem, f) {
   // Popravek poti, razdeljene čez več vrstic (path.join(ROOT,\n "x")), je vedno koda.
   if (a.length !== b.length) return ["popravek čez več vrstic (koda)"];
   const out = [];
+  const css = f.endsWith(".css");
   const sa = { v: "" };
   const sb = { v: "" };
   for (let i = 0; i < a.length; i++) {
-    const ka = brezKomentarjev(a[i], sa);
-    const kb = brezKomentarjev(b[i], sb);
+    const ka = brezKomentarjev(a[i], sa, css);
+    const kb = brezKomentarjev(b[i], sb, css);
     if (a[i] === b[i] || ka === kb) continue;
     out.push(`${i + 1}: ${a[i].trim().slice(0, 120)}`);
   }

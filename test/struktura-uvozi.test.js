@@ -215,6 +215,10 @@ test("premakni: datotek drugih niti ne premakne, ne premakne v njihovo mapo in n
     pisi("public/graph/" + "e.js", "/* x */ import c from " + '"../xc.js";\n');
     execFileSync("git", ["add", "-A"], { cwd: dir });
     assert.throws(() => premakni([["public/" + "xc.js", "public/z/"]], tiho), /zlomil kodo[\s\S]*e\.js/);
+    // »image/*« in »**/*.js« v nizu ne odpreta komentarja: uvoz v naslednji vrstici je koda.
+    pisi("public/graph/" + "e.js", 'const v = { accept: "image/*", g: "src/**/*.js" };\nconst m = await import(' + '"../xc.js");\n');
+    execFileSync("git", ["add", "-A"], { cwd: dir });
+    assert.throws(() => premakni([["public/" + "xc.js", "public/z/"]], tiho), /zlomil kodo[\s\S]*e\.js: 2/);
     fs.rmSync(path.join(dir, "public/graph/" + "e.js"));
     pisi("public/" + "s.css", "@font-face { src: url(" + '"./xc.js"); }\n');
     execFileSync("git", ["add", "-A"], { cwd: dir });
