@@ -1205,7 +1205,7 @@ test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezervi
     let r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
     assert.equal(r.status, 201, JSON.stringify(r.body));
     assert.equal(r.body.source, "zvezek");
-    assert.equal(r.body.topic, "Zvezek: Analiza");
+    assert.equal(r.body.topic, "Zvezek", "ime zvezka se ne shrani v nešifriran sklop (AUDIT-178)");
     r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
     assert.equal(r.status, 409, "isti korak drugič ne");
     for (const topic of ["", "   ", "__own", undefined, 5]) {
