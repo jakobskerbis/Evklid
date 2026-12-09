@@ -6,11 +6,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitDatoteke, popraviBesedilo, razsiriPremike, korenskiVzorec as korenskiZaTest } from "../scripts/premakni.mjs";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+import { gitDatoteke, popraviBesedilo, premakni, razsiriPremike, korenskiVzorec as korenskiZaTest } from "../scripts/premakni.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = path.posix;
-const KODA = /\.(m?js|cjs)$/;
+const KODA = /\.(m?js|cjs|tsx?)$/;
+const TS_PRIPONE = [".ts", ".tsx", ".js", "/index.ts", "/index.tsx", "/index.js"];
 // Knjižnice tretjih oseb in vnaprej zgrajene datoteke: njihove poti niso naše.
 const TUJE = /(^|\/)(node_modules|vendor|lib)\/|\.min\.js$/;
 
@@ -57,6 +60,8 @@ export function manjkajociUvozi(seznam = datoteke) {
         const lit = m[2].replace(/[?#].*$/, "");
         const cilj = P.normalize(P.join(P.dirname(f), lit)).replace(/\/$/, "");
         if (cilj === "." || obstaja.has(cilj) || mape.has(cilj) || NAVIDEZNE.test(cilj)) continue;
+        // TypeScript (mobile/) uvaža brez končnice.
+        if (/\.tsx?$/.test(f) && TS_PRIPONE.some((e) => obstaja.has(cilj + e))) continue;
         // CommonJS dovoli uvoz brez končnice.
         if (/require/.test(re.source) && (obstaja.has(cilj + ".js") || obstaja.has(cilj + ".cjs") || obstaja.has(cilj + "/index.js"))) continue;
         manjka.push(`${f}: ${m[2]}`);
@@ -165,16 +170,52 @@ test("premakni: »./« + pot od korena, pot v regularnem izrazu, niz v nizu osta
   assert.equal(ctx.rocno.length, 1);
 });
 
+// Ime »xa.js« je izmišljeno: orodje popravlja samo poti do datotek, ki jih res premika.
 test("premakni: join iz node:path in dirname brez path., mapa data/ ni v gitu", () => {
-  const dat = new Map([["server/cas.js", "server/preverjanje/cas.js"]]);
+  const [od, kam] = ["server/" + "xa.js", "server/preverjanje/" + "xa.js"];
+  const dat = new Map([[od, kam]]);
   const ctx = { dat, mape: new Map(), jeDatoteka: (p) => dat.has(p), jeMapa: (p) => p === "server", korenske: { re: null }, rocno: [] };
   const src = "const HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = join" + '(HERE, "..");\nconst D = join' + '(HERE, "..", "data");\nconst s = arr.join(",");';
   assert.equal(
-    popraviBesedilo(src, "server/cas.js", "server/preverjanje/cas.js", ctx).besedilo,
+    popraviBesedilo(src, od, kam, ctx).besedilo,
     "const HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = join" + '(HERE, "..", "..");\nconst D = join' + '(HERE, "..", "..", "data");\nconst s = arr.join(",");',
-  );  const p2 = "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..");';
-  assert.equal(
-    popraviBesedilo(p2, "server/cas.js", "server/preverjanje/cas.js", ctx).besedilo,
-    "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..", "..");',
   );
+  const p2 = "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..");';
+  assert.equal(popraviBesedilo(p2, od, kam, ctx).besedilo, "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..", "..");');
+});
+
+test("premakni: TypeScript uvoz brez končnice (mobile/)", () => {
+  const [od, kam] = ["mobile/src/lib/" + "xa.ts", "mobile/src/lib/omrezje/" + "xa.ts"];
+  const dat = new Map([[od, kam]]);
+  const ctx = { dat, mape: new Map(), jeDatoteka: (p) => dat.has(p), jeMapa: () => false, korenske: { re: null }, rocno: [] };
+  const src = 'import { a } from "' + '../lib/xa";';
+  assert.equal(popraviBesedilo(src, "mobile/src/app/x.tsx", "mobile/src/app/x.tsx", ctx).besedilo, 'import { a } from "../lib/omrezje/xa";');
+  // V .js datoteki uvoz brez končnice ni pot (Node ga ne najde), zato ostane.
+  assert.equal(popraviBesedilo(src, "mobile/src/app/x.js", "mobile/src/app/x.js", ctx).besedilo, src);
+});
+
+test("premakni: datotek drugih niti ne premakne, ne premakne v njihovo mapo in ne zlomi uvoza v njih", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "premakni-"));
+  try {
+    const pisi = (f, t) => {
+      fs.mkdirSync(path.join(dir, path.dirname(f)), { recursive: true });
+      fs.writeFileSync(path.join(dir, f), t);
+    };
+    pisi("public/graph/" + "a.js", 'import b from "' + '../xb.js";\n');
+    pisi("public/" + "xb.js", "export default 1;\n");
+    pisi("public/" + "xc.js", "// glej ../public/graph/a.js\nexport default 2;\n");
+    pisi("public/graph/" + "d.js", "// " + "../xc.js je pomožna\nexport default 3;\n");
+    execFileSync("git", ["init", "-q"], { cwd: dir });
+    execFileSync("git", ["add", "-A"], { cwd: dir });
+    const tiho = { root: dir, izpis: () => {} };
+    assert.throws(() => premakni([["public/graph/" + "a.js", "public/x/"]], tiho), /drugih niti/);
+    assert.throws(() => premakni([["public/" + "xc.js", "public/graph/"]], tiho), /drugih niti/);
+    assert.throws(() => premakni([["public/" + "xb.js", "public/y/"]], tiho), /zlomil kodo[\s\S]*public\/graph\/a\.js/);
+    // Samo komentar v datoteki druge niti: premik gre, komentar ostane.
+    premakni([["public/" + "xc.js", "public/z/"]], tiho);
+    assert.ok(fs.existsSync(path.join(dir, "public/z/" + "xc.js")));
+    assert.match(fs.readFileSync(path.join(dir, "public/graph/" + "d.js"), "utf8"), /\.\.\/xc\.js/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -31,6 +31,7 @@ const NAJVEC = 3 * 1024 * 1024;
 // test/…/struktura-uvozi.test.js. Z --tudi-lastniske (samo po dogovoru z lastnikom) jih obravnava kot druge.
 export const LASTNISKE = [
   /^public\/graph\//,
+  /^public\/graph\.css$/,
   /^public\/(vnos-formul|predogled-vnosa|okna)\.js$/,
   /^server\/(practice\/check|live-check|sodba-koraka|lesson-math)\.js$/,
   /^public\/(?!graph\.css$)[^/]+\.css$/,
@@ -40,8 +41,13 @@ export const LASTNISKE = [
   /^docs\/NACRT-UX-UI\.md$/,
   /^public\/zvezek\//,
   /^server\/zvezek[^/]*\.js$/,
+  /^test\/zvezek[-/]/,
   /^public\/scan\//,
   /^server\/scan\.js$/,
+  // docs/koordinacija.md §3: blok RACUN (koordinator B), register revizije, pripravljenost pilota.
+  /^server\/racun\.js$/,
+  /^docs\/revizija\/register\.md$/,
+  /^docs\/pilot-pripravljenost\.md$/,
 ];
 const jeLastniska = (f) => LASTNISKE.some((re) => re.test(f));
 
@@ -103,6 +109,8 @@ function novaLega(p, dat, mape) {
   return p;
 }
 
+const TS_PRIPONE = [".ts", ".tsx", ".js", "/index.ts", "/index.tsx", "/index.js"];
+
 // Relativna pot vedno z »./« ali »../«: brez tega bi »schedule.js« v uvozu postal ime paketa.
 function relativno(izMape, cilj) {
   let r = P.relative(izMape, cilj) || ".";
@@ -129,6 +137,7 @@ export function popraviBesedilo(src, stara, nova, ctx) {
   const staraMapa = P.dirname(stara);
   const novaMapa = P.dirname(nova);
   const premaknjena = stara !== nova;
+  const tsUvoz = /\.(tsx?|mts)$/.test(stara);
   let n = 0;
   let out = src;
 
@@ -164,8 +173,15 @@ export function popraviBesedilo(src, stara, nova, ctx) {
     const konecPoSlash = telo.endsWith("/") && telo.length > 1;
     const cilj = P.normalize(P.join(staraMapa, telo)).replace(/\/$/, "");
     if (cilj.startsWith("..")) return null;
-    if (!jeDatoteka(cilj) && !jeMapa(cilj) && !(jeKoren(cilj) && konecPoSlash)) return null;
-    const novCilj = jeKoren(cilj) ? "" : novaLega(cilj, dat, mape);
+    // TypeScript (mobile/) uvaža brez končnice: from "./api" je ./api.ts, ./api.tsx ali ./api/index.ts.
+    let pr = "";
+    if (tsUvoz && !jeDatoteka(cilj) && !jeMapa(cilj)) pr = TS_PRIPONE.find((e) => jeDatoteka(cilj + e)) || "";
+    if (!jeDatoteka(cilj + pr) && !jeMapa(cilj) && !(jeKoren(cilj) && konecPoSlash)) return null;
+    let novCilj = jeKoren(cilj) ? "" : novaLega(cilj + pr, dat, mape);
+    if (pr) {
+      if (!novCilj.endsWith(pr)) return null;
+      novCilj = novCilj.slice(0, -pr.length);
+    }
     if (!premaknjena && novCilj === cilj) return null;
     let r = relativno(novaMapa, novCilj);
     if (konecPoSlash && !r.endsWith("/")) r += "/";
@@ -285,18 +301,34 @@ export function korenskiVzorec(dat, mape = new Map()) {
 
 // Vrstice premaknjenih datotek, ki jih je treba pogledati ročno.
 // Dinamične poti do datotek (${…} ob mapi ali ..), ".." zunaj path.join(here, …), cwd in branje map.
+// Spremenjene vrstice, ki niso komentar (v kodi: uvoz ali pot, ki bi se zlomila). Dokumenti in CSS so samo besedilo.
+function praveVrstice(prej, potem, f) {
+  if (!/\.(m?js|cjs|tsx?|html)$/.test(f)) return [];
+  const a = prej.split("\n");
+  const b = potem.split("\n");
+  const out = [];
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    const t = a[i].trim();
+    if (/^(\/\/|\*|\/\*|<!--)/.test(t)) continue;
+    out.push(`${i + 1}: ${t.slice(0, 120)}`);
+  }
+  return out;
+}
+
 const SUMLJIVO = /(`[^`]*(\.\.\/|\b(here|root|ROOT|__dirname|dir)\b)[^`]*\$\{|["'`]\.\.["'`]|__dirname|import\.meta\.dirname|process\.cwd\(\)|readdirSync\()/;
 
 export function premakni(pari, { suho = false, root = ROOT, izpis = console.log, tudiLastniske = false } = {}) {
   const datoteke = gitDatoteke(root);
   const { dat, mape } = razsiriPremike(pari, datoteke);
-  const tuje = tudiLastniske ? [] : [...dat.keys()].filter(jeLastniska);
+  const tuje = tudiLastniske ? [] : [...dat].filter(([a, b]) => jeLastniska(a) || jeLastniska(b)).map(([a, b]) => `${a} → ${b}`);
   if (tuje.length) throw new Error(`Datoteke drugih niti (CLAUDE.md), premik samo po dogovoru (--tudi-lastniske):\n  ${tuje.join("\n  ")}`);
   const { jeDatoteka, jeMapa } = obstojece(datoteke, root);
   const rocno = [];
   const ctx = { dat, mape, jeDatoteka, jeMapa, korenske: korenskiVzorec(dat, mape), rocno };
   const spremembe = [];
   const lastniske = [];
+  const zlomljene = [];
   for (const f of datoteke) {
     if (!BESEDILO.test(f) || PRESKOCI.test(f)) continue;
     const abs = path.join(root, f);
@@ -312,11 +344,17 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log,
     const { besedilo, sprememb } = popraviBesedilo(src, f, nova, ctx);
     if (!sprememb) continue;
     if (!tudiLastniske && jeLastniska(f)) {
+      const prave = praveVrstice(src, besedilo, f);
       lastniske.push(`${f} (${sprememb})`);
+      if (prave.length) zlomljene.push(...prave.map((l) => `${f}: ${l}`));
       continue;
     }
     spremembe.push({ f, besedilo, sprememb });
   }
+  if (zlomljene.length)
+    throw new Error(
+      `Premik bi zlomil kodo v datotekah drugih niti (ne komentar; popravek samo po dogovoru z lastnikom, --tudi-lastniske):\n  ${zlomljene.join("\n  ")}`,
+    );
   const sumljivo = [];
   for (const [od, dO] of dat) {
     if (!/\.(m?js|cjs)$/.test(od) || P.dirname(od) === P.dirname(dO)) continue;
@@ -346,9 +384,11 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log,
     }
   }
   if (lastniske.length) {
-    izpis(`\nDatoteke drugih niti niso spremenjene (poti v njih, večinoma komentarji; uvoze preveri varovalo) (${lastniske.length}):`);
+    izpis(`\nDatoteke drugih niti niso spremenjene (poti v komentarjih ostanejo stare) (${lastniske.length}):`);
     for (const s of lastniske) izpis("  " + s);
   }
+  const mobilne = [...dat.keys()].filter((a) => a.startsWith("mobile/src/"));
+  if (mobilne.length) rocno.push(`uvozi z »@/« (mobile/tsconfig.json) niso popravljeni: git grep -n "@/" mobile/src za ${mobilne.length} premaknjenih datotek`);
   if (rocno.length) {
     izpis(`\nNi popravljeno, preveri (${rocno.length}):`);
     for (const s of rocno) izpis("  " + s);
