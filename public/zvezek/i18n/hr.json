@@ -356,5 +356,11 @@
   "zv.pen.nalivno": "Nalivpero",
   "zv.pen.svincnik": "Grafitna olovka",
   "zv.sel.fill": "Ispuni lik ili ukloni ispunu",
-  "zv.sel.fillNone": "Ispuniti možeš samo zatvoren, izravnan lik. Nacrtaj ga i na kraju zadrži olovku da se izravna."
+  "zv.sel.fillNone": "Ispuniti možeš samo zatvoren, izravnan lik. Nacrtaj ga i na kraju zadrži olovku da se izravna.",
+  "zv.search.parentOff": "Pretraživanje rukopisa je isključeno. Roditelj ga može uključiti u kartici Račun. Kartice i Evklidove bilješke ipak se pronalaze.",
+  "zv.parent.title": "Pretraživanje rukopisa u Bilježnici",
+  "zv.parent.desc": "Kako bi dijete u Bilježnici moglo pretraživati svoj rukopis, Evklid svaku promijenjenu stranicu šalje pružatelju umjetne inteligencije Anthropic, koji rukopis prepisuje u tekst. Prijepis je šifriran i služi samo za pretraživanje. Za mlađe od 15 godina isključeno je dok ga ne uključite; pri isključivanju brišemo već napravljene prijepise. Pisanje i sve ostalo u Bilježnici uvijek radi.",
+  "zv.parent.allow": "Dopusti pretraživanje rukopisa",
+  "zv.parent.over15": "15 godina ili više: dopuštenje nije potrebno.",
+  "zv.parent.saved": "Spremljeno."
 }

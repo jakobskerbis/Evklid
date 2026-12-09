@@ -521,6 +521,14 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   assert.doesNotMatch(html, /<b>Zvezek<\/b> \(zaenkrat/);
   assert.match(html, /Vsa ta branja štejejo v otrokovo mejo porabe AI/);
   assert.match(zv, /usage\.guard\(s\.id, imageCallReserveUsd\(OCR_MODEL/);
+  // pod 15 let (j 9. 12. 2026): prepis šele po vklopu starša, vklop in izklop v dnevniku dostopov, izklop izbriše prepise
+  assert.match(html, /Za otroke, mlajše od 15 let, je prepis za iskanje izklopljen, dokler ga starš ne vklopi v zavihku Račun \(»Dovoli iskanje po rokopisu«; vklop in izklop zabeležimo v dnevnik dostopov\); ob izklopu že narejene prepise izbrišemo/);
+  assert.doesNotMatch(html, /Samodejnega prepisa ni mogoče izklopiti/);
+  assert.match(zv, /code: "zvezek_prepis_izklopljen"/);
+  assert.match(zv, /import \{ VOICE_AGE \} from "\.\/ustno-api\.js"/, "ista meja starosti kot glas");
+  assert.match(zv, /"zvezek_iskanje_on" : "zvezek_iskanje_off"/);
+  assert.match(zv, /DELETE FROM zvezek_prepisi WHERE student_id = \?/);
+  assert.match(read("public/zvezek/sl.js"), /"zv\.parent\.allow": "Dovoli iskanje po rokopisu"/);
   // šifrirano: ime, vsebina strani in prepis
   const { SEALED } = await import("../server/crypto-polje.js");
   for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])

@@ -739,3 +739,73 @@ test("podobna naloga (funkcija 14): iz naloge na strani ali teme, brez AI; brez 
     assert.notEqual((await b.c(`${pot}/podobna`, { method: "POST", body: { tema: v.tema } })).status, 200);
   });
 });
+
+// Prepis za iskanje pod 15 let (j 9. 12. 2026, »Izklop za <15, starš vklopi«): brez vklopa starša strežnik zavrne in
+// ničesar ne pošlje AI; vklop dovoli, 15+ ne potrebuje vklopa, izklop spet zavrne in izbriše prepise; vklop in izklop
+// sta v dnevniku dostopov; stikalo je samo za imetnika (zaklenjen Račun) in samo za račune z Zvezkom.
+test("prepis strani pod 15 let: izklopljen, dokler ga starš ne vklopi (dnevnik dostopov, izklop izbriše prepise)", async () => {
+  const klici = [];
+  const zvezekPrepisFn = async () => (klici.push(1), { text: "Pitagorov izrek", usage: { input_tokens: 100, output_tokens: 10 }, model: "claude-haiku-5-5" });
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A); // Ana, 17 let
+      const otrok = await a.c("/api/students", { method: "POST", body: { name: "Bor", birth_year: YEAR - 12, consent: true } });
+      assert.equal(otrok.status, 201, JSON.stringify(otrok.body));
+      const bor = otrok.body.id;
+      const slika = "data:image/jpeg;base64,/9j/4AAQ";
+      const pripravi = async (sid) => {
+        const pot = `/api/students/${sid}/zvezek`;
+        const z = (await a.c(pot, { method: "POST", body: { naslov: "Mat" } })).body.zvezek;
+        const [s1] = (await a.c(`${pot}/${z.id}`)).body.strani;
+        await a.c(`${pot}/${z.id}/strani/${s1.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } });
+        return { pot, z, prepis: () => a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: s1.id, razlicica: 2, image: slika } }) };
+      };
+      const B12 = await pripravi(bor);
+      const A17 = await pripravi(a.sid);
+      // 12 let brez vklopa: 403 brez klica AI, odjemalec to ve že ob odprtju zvezka
+      let r = await B12.prepis();
+      assert.equal(r.status, 403);
+      assert.equal(r.body.code, "zvezek_prepis_izklopljen");
+      assert.equal(klici.length, 0, "brez klica AI");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n, 0);
+      assert.equal((await a.c(`${B12.pot}/${B12.z.id}`)).body.prepis, false);
+      // 17 let: dovoljeno brez vklopa
+      assert.equal((await a.c(`${A17.pot}/${A17.z.id}`)).body.prepis, true);
+      assert.equal((await A17.prepis()).status, 200);
+      assert.equal(klici.length, 1);
+      // stikalo starša: seznam profilov, tuj profil 404, brez izbire 400
+      const seznam = await a.c("/api/account/zvezek-iskanje");
+      assert.deepEqual(seznam.body.profili.map((p) => [p.id, p.pod15, p.dovoljeno]), [[a.sid, false, false], [bor, true, false]]);
+      assert.equal((await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor + 99, dovoli: true } })).status, 404);
+      assert.equal((await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor } })).status, 400);
+      // vklop: dovoljeno
+      assert.equal((await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor, dovoli: true } })).status, 200);
+      assert.equal((await a.c(`${B12.pot}/${B12.z.id}`)).body.prepis, true);
+      r = await B12.prepis();
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      assert.equal(klici.length, 2);
+      assert.equal((await a.c(`${B12.pot}/${B12.z.id}/prepisi`)).body.prepisi.length, 1);
+      // izklop: spet zavrnjeno, prepisi profila izbrisani (17-letnici ostanejo)
+      assert.equal((await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor, dovoli: false } })).status, 200);
+      assert.equal((await B12.prepis()).body.code, "zvezek_prepis_izklopljen");
+      assert.equal(klici.length, 2);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE student_id = ?").get(bor).n, 0);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi WHERE student_id = ?").get(a.sid).n, 1);
+      assert.deepEqual((await a.c(`${B12.pot}/${B12.z.id}/prepisi`)).body, { prepisi: [] });
+      // dnevnik dostopov: vklop in izklop
+      const dnevnik = store.db.prepare("SELECT action FROM audit_log WHERE target = ? AND action LIKE 'zvezek_iskanje_%' ORDER BY id").all(`student:${bor}`).map((x) => x.action);
+      assert.deepEqual(dnevnik, ["zvezek_iskanje_on", "zvezek_iskanje_off"]);
+      // zaklenjen Račun na tej napravi: stikala ni mogoče spremeniti
+      await a.c("/api/account/lock", { method: "POST" });
+      const zaklenjen = await a.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: bor, dovoli: true } });
+      assert.ok([401, 403, 423].includes(zaklenjen.status), `zaklenjen Račun: ${zaklenjen.status}`);
+      assert.equal(store.db.prepare("SELECT dovoljeno FROM zvezek_iskanje WHERE student_id = ?").get(bor).dovoljeno, 0);
+      // račun brez Zvezka: stikalo ne obstaja
+      const b = await signup(B);
+      assert.equal((await b.c("/api/account/zvezek-iskanje")).status, 404);
+      assert.equal((await b.c("/api/account/zvezek-iskanje", { method: "POST", body: { student_id: b.sid, dovoli: true } })).status, 404);
+    },
+    { zvezekPrepisFn, accountLock: true },
+  );
+});

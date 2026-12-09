@@ -896,6 +896,7 @@ async function renderAccount() {
     </div>` : ""}
     <div id="credit-card"></div>
     <div id="ustno-starsi"></div>
+    <div id="zvezek-starsi"></div>
 
     <div class="card">
       <h2>${icon("award")} Povabi prijatelje</h2>
@@ -976,6 +977,7 @@ async function renderAccount() {
   setShownSig(null);
   renderCreditCard($("#credit-card"), { api, buy: !storeApp }).then((balance) => setShownSig(paySig(acc, balance)));
   import("./ustno/starsi.js").then((m) => m.karticaStarsev($("#ustno-starsi"), api, { zame: !!acc.self_only })).catch(() => {}); // glas pri ustnem (ob odprtju)
+  import("./zvezek/starsi.js").then((m) => m.karticaIskanja($("#zvezek-starsi"), api, { zame: !!acc.self_only })).catch(() => {}); // iskanje po rokopisu v Zvezku
   $("#gift-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = $("button[type=submit]", e.target);

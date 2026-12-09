@@ -842,6 +842,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   // (ne med pisanjem). Pregled vsakih 30 s in ob odprtju iskanja. Prepis je samo za iskanje. Ena stran naenkrat; samo
   // za branje, brez povezave ali pri porabljeni meji AI se nič ne pošlje (do naslednjega odprtja zvezka).
   const MIRUJE_MS = 60_000;
+  // Profil, mlajši od 15 let, dobi prepis šele, ko ga starš vklopi v zavihku Račun (server/zvezek.js, j 9. 12. 2026).
+  let prepisDovoljen = data.prepis !== false;
   const prepisi = new Map(); // id strani → { razlicica, besedilo }
   const spremenjena = new WeakMap(); // stran → čas zadnje spremembe na tej napravi
   let prepisiNalozeni = null;
@@ -864,6 +866,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   const zavrnjena = new WeakMap(); // stran → različica, ki jo je strežnik zavrnil (409 spremenjena, 404 izbrisana)
   const zaPrepis = (st) =>
     !samoBranje &&
+    prepisDovoljen &&
     !prepisStop &&
     koren.isConnected &&
     strani.includes(st) &&
@@ -893,7 +896,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   }
   const pocakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
   async function prepisiVrsto() {
-    if (prepisujem || samoBranje) return;
+    if (prepisujem || samoBranje || !prepisDovoljen) return;
     prepisujem = true;
     try {
       await naloziPrepise();
@@ -911,7 +914,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
             poPrepisu?.();
           }
         } catch (e) {
-          if (e.status === 429 && e.code === "prevec") {
+          if (e.code === "zvezek_prepis_izklopljen") prepisDovoljen = false; // starš je medtem izklopil
+          else if (e.status === 429 && e.code === "prevec") {
             // preveč v minuti: počakaj in nadaljuj
             vrstaPrepisov.unshift(st);
             await pocakaj(61_000);
@@ -928,7 +932,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const i = pogon.tekoca;
     const st = strani[i];
     let skok = null; // dotik strani v seznamu: najprej shrani urejeni jeziček, nato skoči
-    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje }), {
+    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje, brezRokopisa: !prepisDovoljen }), {
       t,
       esc,
       potrdi: t(samoBranje ? "zv.close" : "zv.save"),

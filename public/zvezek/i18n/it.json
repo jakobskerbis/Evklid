@@ -356,5 +356,11 @@
   "zv.pen.nalivno": "Stilografica",
   "zv.pen.svincnik": "Matita",
   "zv.sel.fill": "Riempi la forma o togli il riempimento",
-  "zv.sel.fillNone": "Puoi riempire solo una forma chiusa e raddrizzata. Disegnala e alla fine tieni ferma la penna perché si raddrizzi."
+  "zv.sel.fillNone": "Puoi riempire solo una forma chiusa e raddrizzata. Disegnala e alla fine tieni ferma la penna perché si raddrizzi.",
+  "zv.search.parentOff": "La ricerca nella scrittura a mano è disattivata. Un genitore può attivarla nella scheda Account. Linguette e note di Evklid si trovano comunque.",
+  "zv.parent.title": "Ricerca nella scrittura a mano nel Quaderno",
+  "zv.parent.desc": "Perché tuo figlio possa cercare nella propria scrittura a mano nel Quaderno, Evklid invia ogni pagina modificata al fornitore di intelligenza artificiale Anthropic, che trascrive la scrittura in testo. La trascrizione è cifrata e serve solo alla ricerca. Per i minori di 15 anni è disattivata finché non la attivi; quando la disattivi, cancelliamo le trascrizioni già fatte. La scrittura e tutto il resto nel Quaderno funzionano sempre.",
+  "zv.parent.allow": "Consenti la ricerca nella scrittura a mano",
+  "zv.parent.over15": "15 anni o più: non serve il permesso.",
+  "zv.parent.saved": "Salvato."
 }

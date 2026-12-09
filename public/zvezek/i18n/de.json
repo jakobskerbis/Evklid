@@ -356,5 +356,11 @@
   "zv.pen.nalivno": "Füller",
   "zv.pen.svincnik": "Bleistift",
   "zv.sel.fill": "Form füllen oder Füllung entfernen",
-  "zv.sel.fillNone": "Füllen kannst du nur eine geschlossene, begradigte Form. Zeichne sie und halte den Stift am Ende still, damit sie begradigt wird."
+  "zv.sel.fillNone": "Füllen kannst du nur eine geschlossene, begradigte Form. Zeichne sie und halte den Stift am Ende still, damit sie begradigt wird.",
+  "zv.search.parentOff": "Die Suche in der Handschrift ist ausgeschaltet. Ein Elternteil kann sie im Tab Konto einschalten. Reiter und Evklids Einträge werden trotzdem gefunden.",
+  "zv.parent.title": "Suche in der Handschrift im Heft",
+  "zv.parent.desc": "Damit Ihr Kind im Heft in seiner Handschrift suchen kann, sendet Evklid jede geänderte Seite an den KI-Anbieter Anthropic, der die Handschrift in Text umschreibt. Die Abschrift ist verschlüsselt und dient nur der Suche. Für Kinder unter 15 Jahren ist sie ausgeschaltet, bis Sie sie einschalten; beim Ausschalten löschen wir vorhandene Abschriften. Schreiben und alles andere im Heft funktioniert immer.",
+  "zv.parent.allow": "Suche in der Handschrift erlauben",
+  "zv.parent.over15": "15 Jahre oder älter: keine Erlaubnis nötig.",
+  "zv.parent.saved": "Gespeichert."
 }
