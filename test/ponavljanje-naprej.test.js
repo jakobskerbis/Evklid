@@ -69,3 +69,23 @@ test("reviewGap: razmaki po stopnjah", () => {
   assert.deepEqual([0, 1, 2, 3, 4, 9].map((k) => reviewGap(k, false)), [1, 3, 7, 21, null, null]);
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 9].map((k) => reviewGap(k, true)), [1, 3, 7, 21, 45, 90, 180, 180]);
 });
+
+test("ob vklopu se teme s končanim urnikom vrnejo razpršeno v 30 dneh", () => {
+  const prej = process.env.EVKLID_PONAVLJANJE_NAPREJ;
+  try {
+    delete process.env.EVKLID_PONAVLJANJE_NAPREJ;
+    const { p, s } = mastered();
+    for (let i = 0; i < 4; i++) p.advanceReview(s.id, TOPIC, true);
+    assert.equal(p.state(s.id, TOPIC).review_due, null);
+    assert.deepEqual(p.dueTopics(s.id), []);
+    assert.equal(p.state(s.id, TOPIC).review_due, null); // brez stikala ostane, kot je bilo
+    process.env.EVKLID_PONAVLJANJE_NAPREJ = "1";
+    assert.deepEqual(p.dueTopics(s.id), []); // nov datum je v prihodnosti, ne danes
+    const d = days(p.state(s.id, TOPIC).review_due);
+    assert.ok(d >= 1 && d <= 30, `razmak ${d}`);
+    assert.equal(p.resumeFinishedReviews(s.id), 0); // drugič ni več česa popraviti
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_PONAVLJANJE_NAPREJ;
+    else process.env.EVKLID_PONAVLJANJE_NAPREJ = prej;
+  }
+});

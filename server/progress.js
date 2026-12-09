@@ -262,8 +262,25 @@ export class Progress {
     return { key: path.key, label: path.label, units, next, dueCount: this.dueTopics(studentId, path.subject).length };
   }
 
+  // Ob vklopu stikala EVKLID_PONAVLJANJE_NAPREJ teme, ki so urnik že končale (review_due = null), dobijo nov datum,
+  // razpršen čez 30 dni, da se ne vrnejo vse naenkrat.
+  resumeFinishedReviews(studentId) {
+    if (!ponavljanjeNaprejOn()) return 0;
+    const rows = this.db
+      .prepare("SELECT topic_id FROM topic_state WHERE student_id = ? AND status = 'mastered' AND review_due IS NULL AND review_stage >= ?")
+      .all(studentId, RULES.reviewDays.length);
+    const set = this.db.prepare("UPDATE topic_state SET review_due = ? WHERE student_id = ? AND topic_id = ?");
+    for (const { topic_id } of rows) {
+      let h = 0;
+      for (const ch of topic_id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      set.run(addDays(1 + (h % 30)), studentId, topic_id);
+    }
+    return rows.length;
+  }
+
   // subject: le teme izbranega predmeta (brez njega vse).
   dueTopics(studentId, subject = null) {
+    this.resumeFinishedReviews(studentId);
     return this.db
       .prepare(
         "SELECT topic_id FROM topic_state WHERE student_id = ? AND status = 'mastered' AND review_due IS NOT NULL AND review_due <= ? ORDER BY review_due",
