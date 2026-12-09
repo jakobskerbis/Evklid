@@ -102,7 +102,7 @@ test("3D: model title from the catalogue, part name cleaned; atlas structure nam
 });
 
 test("wiring: the chat route adds the note only without a paper note, and it skips the lesson search and the answer cache", () => {
-  const app = read("server/app.js");
+  const app = read("server/jedro/app-poti-pogovori.js");
   assert.match(app, /if \(!paperNote && req\.body\?\.kontekst\) \{[\s\S]{0,200}await ucniKontekst\(req\.body\.kontekst, \{ canOpen: accounts \?/);
   assert.match(app, /!paperNote && !kontekstNote && text\) lesson = lessonForQuestion/);
   assert.match(app, /!help && !paperNote && !kontekstNote && !hasPersonalPrompt/);

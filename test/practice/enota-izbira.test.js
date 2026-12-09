@@ -211,7 +211,7 @@ test("pregled 786, B: pilotne naloge (enota ni obvezna) – namig je samo rezult
 });
 
 test("pregled 786, C: branje rokopisa ne dobi prave enote, navodilo pravi, da je enota neobvezna", () => {
-  const app = fs.readFileSync("server/app.js", "utf8");
+  const app = fs.readFileSync("server/jedro/app-poti-ucenje.js", "utf8");
   assert.doesNotMatch(app, /readFn\(\{[^}]*unit: a\.unit/);
   const claude = fs.readFileSync("server/instruktor/claude.js", "utf8");
   const fn = claude.slice(claude.indexOf("export async function readHandwriting"), claude.indexOf("export async function readHandwriting") + 1500);
