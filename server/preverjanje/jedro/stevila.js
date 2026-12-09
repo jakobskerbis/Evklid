@@ -1,6 +1,7 @@
 // Točna števila jedra: racionalna števila (BigInt) in števila oblike p + q·√m (m kvadratno prosto celo število).
 // Vse primerjave so točne; približki služijo le razvrščanju števil z različnima korenoma in izbiri vzorčnih točk,
 // in če razlika ni varno večja od napake približka, računanje odpove (raje brez sodbe kot napačna sodba).
+// Namerno ločeno od server/preverjanje/lean-izraz.js in lean-algebra.js: druga pot jedra naj ne deli kode z drugimi preverjanji.
 
 const absB = (a) => (a < 0n ? -a : a);
 export function gcd(a, b) {
@@ -179,7 +180,7 @@ export function med(a, b) {
     const n = floorDiv((A + 16n) * d, S) + 1n;
     if (n * S < (B - 16n) * d) return Q(n, d);
   }
-  return Q((A + B) / 2n, S);
+  throw Error("preblizu"); // nedosegljivo pri B − A > 64; raje odpoved kot tiha izbira
 }
 export const vMeje = (x) => {
   preveriVelikost(x.p);

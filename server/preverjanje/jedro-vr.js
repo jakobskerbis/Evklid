@@ -6,7 +6,8 @@
 // še z jedrom (točna racionalna aritmetika, definicijsko območje, popolnost množice rešitev, periodične družine).
 //   - SymPy in jedro se strinjata: sodba ostane (oznaka jedro: "drzi" / "ne_drzi");
 //   - ne strinjata se: brez sodbe (raje nič kot napačna potrditev ali zavrnitev); števec neskladij;
-//   - SymPy ne odloči (časovna meja, zapis, ki ga ne zna): odloči jedro, če ga zna presoditi.
+//   - SymPy ne odloči (časovna meja, družina s parametrom): odloči jedro, pri algebri samo, če se strinjata obe poti
+//     jedra (ChatGPT-jevo jedro in točni reševalec jedro/resi.js), pri trigonometriji ena pot.
 // Jedro sodi samo končne odgovore v rešeni obliki (»x = 2 ali x = 3«, »x < -2 ali x > 3«, »x = π/6 + 2kπ«), ne vmesnih
 // korakov. Vse, česar ta modul ne prebere natanko, vrne null (brez sodbe jedra) in klic SymPy ostane nespremenjen.
 //
@@ -29,8 +30,8 @@ export const LEAN_PODLAGA = Object.freeze({
   koncni_trig_interval: ["fun_056", "fun_057", "fun_058"],
 });
 
-export const stevecJedra = { neskladijPoti: 0, klicev: 0, drzi: 0, ne_drzi: 0, brezSodbe: 0, neskladij: 0, zapolnjenih: 0, potrjenih: 0 };
-
+// zdruziPoti povečuje neskladijPoti; nepricakovanih šteje napake reševalca, ki niso namerna odpoved (npr. TypeError)
+export const stevecJedra = { klicev: 0, drzi: 0, ne_drzi: 0, brezSodbe: 0, neskladij: 0, neskladijPoti: 0, nepricakovanih: 0, zapolnjenih: 0, potrjenih: 0 };
 
 const abs = (a) => (a < 0n ? -a : a);
 function qsqrt(a) {
@@ -342,8 +343,12 @@ export async function sodbaJedra(naloga, claim, x, obm = "") {
     try {
       const r = primerjaj(naloga, intervali, x);
       b = { izid: r.izid, obseg: `resi_${r.oblika}`, manjka: r.manjka, dodatne: r.dodatne, x, lean: r.lean };
-    } catch {
+    } catch (e) {
       b = null;
+      if (!(e instanceof Error) || e instanceof TypeError || e instanceof RangeError) {
+        stevecJedra.nepricakovanih++;
+        if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro] nepričakovana napaka reševalca:", e);
+      }
     }
     return zdruziPoti(a, b);
   } catch {
@@ -444,7 +449,7 @@ export function zJedrom(cas, nacin = NACIN()) {
       // sodi (zapis, definicijsko območje, veriga relacij …), tudi jedro ne (seznam dovoljenih razlogov, ne prepovedanih).
       if (nacin !== "1" || !ZAPOLNI.test(r?.why || "")) return r;
       // sam odloča le izid, ki ga potrdita obe poti jedra (trigonometrija ima eno pot jedra)
-      if (j.poti === 1 && !/trig/.test(j.obseg)) return r;
+      if (j.poti !== 2 && !/^(?:trig_periodicno|koncni_trig_interval)$/.test(j.obseg)) return r;
       stevecJedra.zapolnjenih++;
       if (j.izid === "enako") stevecJedra.potrjenih++;
       return { ...izJedra(j, par.druzina), lean };

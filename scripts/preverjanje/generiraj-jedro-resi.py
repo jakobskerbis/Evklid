@@ -1,6 +1,7 @@
 # Naključne enačbe in neenačbe z mnozico rešitev iz SymPy solveset (neodvisno od jedra) za test/fixtures/preverjanje/jedro-resi-sympy.json.
 # Uporaba: python3 -I scripts/preverjanje/generiraj-jedro-resi.py <seme> <število nalog> [adv]  (adv = težje družine)
-# Pozor: solveset ne upošteva šolskega območja pri odstranljivih luknjah in 2·ln(u) = ln(v); take naloge izloči.
+# Pozor: solveset ne upošteva šolskega območja pri odstranljivih luknjah in 2·ln(u) = ln(v). Družini »hole« in »logmix«
+# (samo z adv) zato dajeta napačne pričakovane izide: v nabor jih ne dodaj, oziroma jih izloči ročno, kot pri 9. 12. 2026.
 import random, json, sys
 from sympy import symbols, solveset, S, Interval, FiniteSet, Union, sqrt, log, Abs, Rational, sympify, Eq, Lt, Le, Gt, Ge, EmptySet
 from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application, convert_xor
@@ -8,7 +9,7 @@ x = symbols('x', real=True)
 random.seed(int(sys.argv[1]) if len(sys.argv)>1 else 1)
 T = standard_transformations + (implicit_multiplication_application, convert_xor)
 def P(s):
-    s = s.replace('lg(', 'log10(').replace('Abs(', 'Abs(')
+    s = s.replace('lg(', 'log10(')
     import re
     s = re.sub(r'log_(\d+)\(', r'logb\1(', s)
     loc = {'x': x, 'log10': lambda u: log(u, 10), 'ln': log, 'Abs': Abs, 'sqrt': sqrt}
@@ -93,7 +94,8 @@ def setof(c):
     return s
 out = []
 n = 0
-while n < int(sys.argv[2]) if len(sys.argv)>2 else 300:
+N = int(sys.argv[2]) if len(sys.argv) > 2 else 300
+while n < N:
     t, L, R, rel = task()
     try:
         s = truth(L, R, rel)

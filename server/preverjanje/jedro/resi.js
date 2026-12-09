@@ -16,6 +16,13 @@ import { smul as smulS, Q, NIC, ENA, qadd, qsub, qmul, qdiv, qneg, qzero, qsign,
 import { X, konst, rf, rfadd, rfsub, rfmul, rfdiv, rfneg, rfpow, rfkonst, rfvrednostKonst, rfvred, nicle, stopnja } from "./polinomi.js";
 import { verigaRelacij } from "./zapis.js";
 
+// predznak racionalne funkcije v točki; izven območja (imenovalec 0) izrecno odpove, ne po naključju
+const predznakV = (f, pt) => {
+  const v = rfvred(f, pt);
+  if (v === null) throw Error("imenovalec");
+  return ssign(v);
+};
+
 // Lean izreki (lean/Evklid/Jedro/MaturaVR.lean), na katere se opira posamezna oblika. Izrek podpira pravilo;
 // uporaba pravila v tej kodi ni formalno dokazana.
 export const LEAN_OBLIKE = Object.freeze({
@@ -133,7 +140,7 @@ function oblikaRacionalna(f, x) {
   for (const u of argumenti) kandidati.push(...mejeRf(u));
   for (const { f: g } of vzorci) kandidati.push(...mejeRf(g));
   const predznak = (pt) => {
-    const vz = new Map(kljuci.map((k, j) => [k, ssign(rfvred(argumenti[j], pt)) < 0 ? -1 : 1]));
+    const vz = new Map(kljuci.map((k, j) => [k, predznakV(argumenti[j], pt) < 0 ? -1 : 1]));
     const g = vzorci.find((v) => kljuci.every((k) => v.vz.get(k) === vz.get(k))).f;
     const v = rfvred(g, pt);
     if (v === null) throw Error("imenovalec");
@@ -156,7 +163,7 @@ function oblikaKoren(f, x) {
     const V = vRf(d.u, x);
     const g = rfsub(rfmul(rf(konst(qmul(l.c, l.c))), U), rfmul(rf(konst(qmul(d.c, d.c))), V));
     const kandidati = [...(stopnja(g.n) >= 1 ? nicle(g.n) : []), ...mejeRf(U), ...mejeRf(V), ...mejeRf(g)];
-    return { oblika: "koren", kandidati, predznak: (pt) => ssign(rfvred(g, pt)) };
+    return { oblika: "koren", kandidati, predznak: (pt) => predznakV(g, pt) };
   }
   if (at.length !== 1) return null;
   const S = kljuc(at[0]);
@@ -265,6 +272,7 @@ function oblikaLog(f, x) {
     if (!kor) throw Error("osnova na necelo potenco");
     B = qpowInt(kor, e[0]);
   }
+  // osnova je e ali celo število ≥ 2 (bralnik zavrne 0, 1 in ulomke), torej vec je danes vedno 1; ostane za varnost
   const vec = qsign(b === "e" ? ENA : qsub(b, ENA)) > 0 ? 1 : -1;
   const arg = new Map(at.map((a) => [kljuc(a), vRf(a.args[0], x)]));
   let P = rf(konst(ENA));
@@ -347,7 +355,7 @@ function oblikaPotenca(f, x) {
       // sign(g^L − g^D) = sign(L − D), g > 1
       const h = rfsub(l, d);
       const kandidati = [...(stopnja(h.n) >= 1 ? nicle(h.n) : []), ...mejeRf(h)];
-      return { oblika: "potenca", kandidati, predznak: (pt) => ssign(rfvred(h, pt)) };
+      return { oblika: "potenca", kandidati, predznak: (pt) => predznakV(h, pt) };
     }
   }
   return null; // substitucija t = g^x: naslednji korak
