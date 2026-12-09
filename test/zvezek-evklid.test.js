@@ -472,7 +472,7 @@ test("Zvezek: Preveri izpeljavo (tri vrstice → ocena ob vsaki, en korak zgodov
       const kartice = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/flashcards`)).json()).cards, a.sid);
       assert.equal(kartice.length, 1, JSON.stringify(kartice));
       assert.equal(kartice[0].source, "zvezek");
-      assert.equal(kartice[0].topic, "Zvezek: Izpeljava");
+      assert.equal(kartice[0].topic, "Zvezek", "sklop brez imena zvezka (flashcards.topic ni šifriran; pregled #1401)");
       assert.match(kartice[0].front, /`2x=4` ⇒ `x=3`/);
       assert.match(kartice[0].back, /ni pravilen.*Poišči napako/);
       // obe oceni sta en korak zgodovine
@@ -651,9 +651,10 @@ test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knji
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);
     const kartica = (topic, front) => a.c(`/api/students/${a.sid}/flashcards`, { method: "POST", body: { source: "zvezek", topic, front, back: "Poišči napako." } });
-    assert.equal((await kartica("Zvezek: Algebra", "Je ta korak pravilen? 2x = 6 ⇒ x = 4")).status, 201);
-    assert.equal((await kartica("Zvezek: Algebra", "Je ta korak pravilen? x² = 9 ⇒ x = 3")).status, 201);
-    assert.equal((await kartica("Zvezek: Geometrija", "Je ta korak pravilen? α + β = 90°")).status, 201);
+    // sklop je »Zvezek« v jeziku vmesnika, brez imena zvezka (pregled #1401); kartica v drugem jeziku je svoj sklop
+    assert.equal((await kartica("Zvezek", "Je ta korak pravilen? 2x = 6 ⇒ x = 4")).status, 201);
+    assert.equal((await kartica("Zvezek", "Je ta korak pravilen? x² = 9 ⇒ x = 3")).status, 201);
+    assert.equal((await kartica("Notebook", "Je ta korak pravilen? α + β = 90°")).status, 201);
     // lastna kartica ni iz zvezka: ne šteje
     assert.equal((await a.c(`/api/students/${a.sid}/flashcards`, { method: "POST", body: { front: "Lastna", back: "x" } })).status, 201);
     await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Algebra" } });
@@ -664,8 +665,8 @@ test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knji
       await ponovi.waitFor({ timeout: 20000 });
       assert.match(await ponovi.innerText(), /Na vrsti danes: 3\./);
       const sklopi = ponovi.locator(".zv-ponovi-sklop");
-      assert.deepEqual(await sklopi.allInnerTexts(), ["Algebra\n2", "Geometrija\n1"].map((x) => x), "ime zvezka brez »Zvezek:«, največ kartic najprej");
-      assert.equal(await sklopi.first().getAttribute("aria-label"), "Algebra, na vrsti: 2");
+      assert.deepEqual(await sklopi.allInnerTexts(), ["Zvezek\n2", "Notebook\n1"], "največ kartic najprej");
+      assert.equal(await sklopi.first().getAttribute("aria-label"), "Zvezek, na vrsti: 2");
       await posnetek(p, "12-ponovi");
       // dotik sklopa odpre Kartice in takoj začne ponavljati le ta sklop
       await sklopi.first().click();
@@ -683,8 +684,8 @@ test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knji
       await p.locator(".fc-flip").click();
       await p.locator('.fc-grade:not([inert]) [data-act="know"]').click();
       await p.locator(".fc-done [data-back]", { hasText: "Nazaj v zvezek" }).click();
-      await p.locator(".zv-ponovi-sklop", { hasText: "Algebra" }).waitFor({ timeout: 20000 });
-      assert.equal(await p.locator(".zv-ponovi-sklop", { hasText: "Geometrija" }).count(), 0, "ponovljena kartica ni več na vrsti");
+      await p.locator(".zv-ponovi-sklop", { hasText: "Zvezek" }).waitFor({ timeout: 20000 });
+      assert.equal(await p.locator(".zv-ponovi-sklop", { hasText: "Notebook" }).count(), 0, "ponovljena kartica ni več na vrsti");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -1276,7 +1277,7 @@ test("Kartice iz zvezka (ideja 19): vir »zvezek« s sklopom, prazen ali rezervi
     let r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
     assert.equal(r.status, 201, JSON.stringify(r.body));
     assert.equal(r.body.source, "zvezek");
-    assert.equal(r.body.topic, "Zvezek: Analiza");
+    assert.equal(r.body.topic, "Zvezek", "ime zvezka se ne shrani v nešifriran sklop (AUDIT-178)");
     r = await a.c(pot, { method: "POST", body: { source: "zvezek", topic: " Zvezek:\nAnaliza ", front: "Je ta korak pravilen? `x=1` ⇒ `x=2`", back: "Ni." } });
     assert.equal(r.status, 409, "isti korak drugič ne");
     for (const topic of ["", "   ", "__own", undefined, 5]) {

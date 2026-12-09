@@ -12,11 +12,6 @@ const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" 
 const datumUra = (s) => dateText(kdaj(s), currentLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/(\d\.?) (\p{L})/u, "$1\u00a0$2");
 const datum = (s) => dateText(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"), currentLang(), { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
 
-// »Zvezek: Algebra« → »Algebra« (predloga zv.card.set v jeziku vmesnika; kartica iz drugega jezika ostane cela)
-const imeSklopa = (sklop, t) => {
-  const [pred, po = ""] = t("zv.card.set").split("{name}");
-  return sklop.startsWith(pred) && sklop.endsWith(po) && sklop.length > pred.length + po.length ? sklop.slice(pred.length, sklop.length - po.length) : sklop;
-};
 const NAJVEC_SKLOPOV = 4; // na telefonu ostane prvi zvezek viden
 
 // Okence (<dialog>): vrne vrednost obrazca ali null (Prekliči, Esc). ob(dialog): po odprtju (npr. izbira, ki se
@@ -121,7 +116,7 @@ export async function prikaziKnjiznico(ctx) {
       <p class="muted">${esc(t("zv.review.intro", { n: vseh }))}</p>
       <div class="zv-ponovi-sklopi">${prikazani
         .map((s, i) => {
-          const ime = imeSklopa(s.sklop, t);
+          const ime = s.sklop;
           return `<button type="button" class="zv-ponovi-sklop" data-zv-ponovi="${i}" aria-label="${esc(t("zv.review.set", { name: ime, n: s.n }))}"><span dir="auto">${esc(ime)}</span><b>${s.n}</b></button>`;
         })
         .join("")}${sklopi.length > NAJVEC_SKLOPOV ? `<button type="button" class="zv-ponovi-sklop" data-zv-ponovi-vse><span>${esc(t("zv.review.all"))}</span></button>` : ""}</div>`;
