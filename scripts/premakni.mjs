@@ -27,8 +27,9 @@ const BESEDILO = /\.(m?js|cjs|tsx?|json|md|ya?ml|html|css|sh|py|bat|command|txt|
 const PRESKOCI = /(^|\/)(node_modules|\.git)\/|^content\/lessons\/|^server\/university-extra\.js$|package-lock\.json$|\.min\.js$/;
 const NAJVEC = 3 * 1024 * 1024;
 // Datoteke, ki jih po CLAUDE.md spreminja samo njihova nit (kalkulator; UI/UX; Zvezek in skener po docs/koordinacija.md).
-// Orodje jih ne premika in vanje ne piše: popravke poti v njih izpiše; pravi uvoz, ki bi se zlomil, ujame
-// test/…/struktura-uvozi.test.js. Z --tudi-lastniske (samo po dogovoru z lastnikom) jih obravnava kot druge.
+// Orodje jih ne premika, ne premika ničesar vanje in vanje ne piše: zastarele poti v komentarjih izpiše; če bi
+// se v njih zlomila koda (uvoz, url(), pot), se ustavi pred vsako spremembo. Z --tudi-lastniske (samo po dogovoru
+// z lastnikom) jih obravnava kot druge.
 export const LASTNISKE = [
   /^public\/graph\//,
   /^public\/graph\.css$/,
@@ -301,17 +302,52 @@ export function korenskiVzorec(dat, mape = new Map()) {
 
 // Vrstice premaknjenih datotek, ki jih je treba pogledati ročno.
 // Dinamične poti do datotek (${…} ob mapi ali ..), ".." zunaj path.join(here, …), cwd in branje map.
-// Spremenjene vrstice, ki niso komentar (v kodi: uvoz ali pot, ki bi se zlomila). Dokumenti in CSS so samo besedilo.
+// Spremenjene vrstice, kjer se ne spremeni samo komentar (v kodi ali CSS: uvoz, url() ali pot, ki bi se zlomila).
+// Dokumenti so samo besedilo. Primerjamo vrstico brez komentarjev pred popravkom in po njem.
+// Koda vrstice brez komentarjev. Nizi '…' "…" in predloge `…` ostanejo koda (»image/*« v nizu ni začetek komentarja);
+// blok /* … */, <!-- … --> in predloga lahko segajo čez več vrstic (stanje v st.v). V CSS »//« ni komentar.
+function brezKomentarjev(l, st, css) {
+  let out = "";
+  for (let k = 0; k < l.length; ) {
+    if (st.v === "`") {
+      if (l[k] === "\\") (out += l.slice(k, k + 2)), (k += 2);
+      else {
+        if (l[k] === "`") st.v = "";
+        out += l[k++];
+      }
+    } else if (st.v) {
+      const e = l.indexOf(st.v, k);
+      if (e < 0) return out.trim();
+      k = e + st.v.length;
+      st.v = "";
+    } else if (l[k] === '"' || l[k] === "'") {
+      let e = k + 1;
+      while (e < l.length && l[e] !== l[k]) e += l[e] === "\\" ? 2 : 1;
+      out += l.slice(k, e + 1);
+      k = e + 1;
+    } else if (l[k] === "`" && !css) (st.v = "`"), (out += l[k++]);
+    else if (l.startsWith("/*", k)) (st.v = "*/"), (k += 2);
+    else if (l.startsWith("<!--", k)) (st.v = "-->"), (k += 4);
+    else if (!css && l.startsWith("//", k)) break;
+    else out += l[k++];
+  }
+  return out.trim();
+}
 function praveVrstice(prej, potem, f) {
-  if (!/\.(m?js|cjs|tsx?|html)$/.test(f)) return [];
+  if (!/\.(m?js|cjs|tsx?|html|css)$/.test(f)) return [];
   const a = prej.split("\n");
   const b = potem.split("\n");
+  // Popravek poti, razdeljene čez več vrstic (path.join(ROOT,\n "x")), je vedno koda.
+  if (a.length !== b.length) return ["popravek čez več vrstic (koda)"];
   const out = [];
+  const css = f.endsWith(".css");
+  const sa = { v: "" };
+  const sb = { v: "" };
   for (let i = 0; i < a.length; i++) {
-    if (a[i] === b[i]) continue;
-    const t = a[i].trim();
-    if (/^(\/\/|\*|\/\*|<!--)/.test(t)) continue;
-    out.push(`${i + 1}: ${t.slice(0, 120)}`);
+    const ka = brezKomentarjev(a[i], sa, css);
+    const kb = brezKomentarjev(b[i], sb, css);
+    if (a[i] === b[i] || ka === kb) continue;
+    out.push(`${i + 1}: ${a[i].trim().slice(0, 120)}`);
   }
   return out;
 }
@@ -322,6 +358,9 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log,
   const datoteke = gitDatoteke(root);
   const { dat, mape } = razsiriPremike(pari, datoteke);
   const tuje = tudiLastniske ? [] : [...dat].filter(([a, b]) => jeLastniska(a) || jeLastniska(b)).map(([a, b]) => `${a} → ${b}`);
+  // mobile/ (TypeScript z aliasi @/ v tsconfig.json): orodje aliasov ne popravlja, zato tam ne premika.
+  const mob = [...dat].filter(([a, b]) => a.startsWith("mobile/") || b.startsWith("mobile/")).map(([a, b]) => `${a} → ${b}`);
+  if (mob.length) throw new Error(`Premiki v mobile/ niso podprti (uvozi z @/ ostanejo stari):\n  ${mob.join("\n  ")}`);
   if (tuje.length) throw new Error(`Datoteke drugih niti (CLAUDE.md), premik samo po dogovoru (--tudi-lastniske):\n  ${tuje.join("\n  ")}`);
   const { jeDatoteka, jeMapa } = obstojece(datoteke, root);
   const rocno = [];
@@ -387,8 +426,6 @@ export function premakni(pari, { suho = false, root = ROOT, izpis = console.log,
     izpis(`\nDatoteke drugih niti niso spremenjene (poti v komentarjih ostanejo stare) (${lastniske.length}):`);
     for (const s of lastniske) izpis("  " + s);
   }
-  const mobilne = [...dat.keys()].filter((a) => a.startsWith("mobile/src/"));
-  if (mobilne.length) rocno.push(`uvozi z »@/« (mobile/tsconfig.json) niso popravljeni: git grep -n "@/" mobile/src za ${mobilne.length} premaknjenih datotek`);
   if (rocno.length) {
     izpis(`\nNi popravljeno, preveri (${rocno.length}):`);
     for (const s of rocno) izpis("  " + s);
