@@ -50,6 +50,9 @@ export function manjkajociUvozi(seznam = datoteke) {
       for (const m of src.matchAll(re)) {
         const vrstica = src.slice(src.lastIndexOf("\n", m.index) + 1, m.index);
         if (/^\s*(\/\/|\*|\/\*)/.test(vrstica)) continue; // komentar
+        // Uvoz znotraj drugega niza na isti vrstici ('… import("../server/app.js") …') je besedilo druge datoteke.
+        const q = m[1];
+        if (["'", '"', "`"].some((o) => o !== q && (vrstica.split(o).length - 1) % 2 === 1)) continue;
         if (V_NIZU.has(`${P.basename(f)} ${m[2]}`)) continue;
         const lit = m[2].replace(/[?#].*$/, "");
         const cilj = P.normalize(P.join(P.dirname(f), lit)).replace(/\/$/, "");
