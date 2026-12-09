@@ -1793,11 +1793,11 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // zavrnitev, popravek, tuj vir ali še ena naloga v odgovoru (»Reši še x^2 = 9.«; štirinajsti pregled): brez sodbe,
     // tudi brez stepVerdict
     const odg = izTeX(r.odgovor);
-    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
+    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || ARG_DVOUMEN.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
     const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);
-    const svRaw = texSamoTu || /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\/\s*[-+−·:*×]\s*\d|\d\s*√/.test(text) ? null : stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
+    const svRaw = texSamoTu || /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\/\s*[-+−·:*×]\s*\d|\d\s*√|\d[.,]\d*\(\d+\)/.test(text) ? null : stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
     const sv = svRaw && !HIPOTEZA.test(r.odgovor) ? svRaw : null;
     const izid = (verdict, meritev) => ({ verdict: oznaciVprasanje(verdict, text), meritev, prvo: true, taskMsg: r.naloga, pre });
     // zapis druge osebe (»sošolec pa x = 5«), »x1/x2 = 2/3«: na prvem sporočilu ne sodimo (peti pregled)

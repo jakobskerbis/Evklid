@@ -28,6 +28,9 @@ const TEX_PRE = [
   // ukaz brez zavitih oklepajev vzame en znak, kot v TeX-u (»\\sqrt3« = √3, »\\frac12« = 1/2); texToText bi ga izgubil
   [/\\sqrt\s*([0-9a-zA-Z])/g, "\\sqrt{$1}"],
   [/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}"],
+  // »\\frac{1}2«, »\\frac1{2}«, »\\frac{x+1}2«: mešani oklepaji, texToText bi argumente zlepil (»12«): neprebrano
+  // (devetnajsti pregled)
+  [/\\frac(?!\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{)/g, "⍰"],
   [/\\(?:left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, ""],
   [/\\[,;:!]|\\quad|\\qquad|~/g, " "],
   [/\\(?:le|leq|leqslant)(?![a-zA-Z])/g, "≤"],
@@ -301,7 +304,12 @@ function zapisZa(t, re) {
 const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
 // Argument funkcije brez oklepaja, ki mu sledi potenca ali deljenje (»ln e^x«, »log_3 9^x«, »log_2 1/8«, »sin 3π/2«,
 // »sin x/2«; s presledkom »log 20 / log 3« je deljenje; »ln e^2«, »sin x^2« z golim številom beremo), in »√x^2«: kje se argument konča, ni zanesljivo; ne sodimo (osemnajsti pregled)
-export const ARG_DVOUMEN = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?)?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|√\s*[a-zA-Z\d]+\s*\^/;
+const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
+// »√x²«, »sin x²«: Unicode potenco beremo kot »^2« šele v vSympy, zato jo za preverjanje dvoumnosti prevedemo prej
+// (devetnajsti pregled: »√x²«, »2³²«, »sin 2 x«, »2^ab«, »x = +-3«, »|2|-3|-5|«, »2πr«, »e3«, »e^ 2 x«)
+// »|2|-3|-5|«: navpičnica, ki lahko zapre ali odpre absolutno vrednost (pred njo operand, za njo operand)
+const absDvoumno = (s) => (s.match(/\|/g) || []).length >= 3 && /(?:\d|(?<![a-zA-Z])[a-zA-Z]|\))\s*\|\s*[-−+]?\s*[\w(√]/.test(s);
+export const ARG_DVOUMEN = { test: (s) => absDvoumno(String(s)) || ARG_DVOUMEN_RE.test(String(s)) || ARG_DVOUMEN_RE.test(String(s).replace(/²/g, "^2").replace(/³/g, "^3")) };
 export function prepoznajNalogo(text) {
   if (ARG_DVOUMEN.test(izTeX(String(text || "")))) return null;
   // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«

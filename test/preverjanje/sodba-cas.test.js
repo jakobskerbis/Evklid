@@ -252,7 +252,9 @@ test("ponovni pregled: golo drugo število, zavrnitev z »pa ne velja«/»ne gre
   // pravilo, ki ga SymPy ne ovrže ne potrdi, ali dvoumen zapis: le rezultat, nikoli potrditev celote ali lažna napaka
   for (const t of ["|a + b| = |a| + |b|\n16", "√(a^2) = a\n16", "(a^m)^n = a^mn\n(2²)² = 2^4 = 16"]) {
     const k = await kasneje("Izračunaj (2²)².", t);
-    assert.ok(k?.verdict?.rezultat, t);
+    // »a^mn« (a^(mn) ali a^m·n?) in »|a + b| = |a| + |b|« (več absolutnih vrednosti) sta dvoumna: brez sodbe (devetnajsti pregled)
+    if (/mn|\|a \+/.test(t)) assert.ok(!k?.verdict || k.verdict.rezultat, t);
+    else assert.ok(k?.verdict?.rezultat, t);
   }
   assert.notEqual(vrsta(await kasneje("Izračunaj 1/6.", "1/ab = 1/a · 1/b\n1/6 = 1/2 · 1/3")), "napacno");
   assert.equal(vrsta(await kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2", "Katera je manjša rešitev?")), null);
@@ -677,4 +679,22 @@ test("osemnajsti pregled: argument funkcije brez oklepaja, meja neenačbe, dvoum
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Reši neenačbo 3x - 7 > 11. Dobil sem x > 6")), "pravilno");
   assert.equal(vrsta(await prvo("Izračunaj ln e^2. Dobil sem 2")), "pravilno");
+});
+
+test("devetnajsti pregled: \\frac z mešanimi oklepaji, Unicode potence, »sin 2 x«, dvoumne navpičnice", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj $\\frac{1}2 + \\frac{1}3$. Dobil sem $\\frac{2}5$"), prvo("Reši enačbo $\\frac{2}x = 4$. Dobil sem x = 2"),
+    prvo("Reši enačbo √x² = 9. Dobil sem x = 9"), prvo("Odvajaj f(x) = √x². Dobil sem f'(x) = 1"), prvo("Izračunaj 2³². Dobil sem 512"),
+    prvo("Odvajaj f(x) = x²³. Dobil sem f'(x) = 8x^7"), prvo("Reši enačbo sin 2 x = 0. Dobil sem x = 0"),
+    prvo("Odvajaj f(x) = ln 2 x. Dobil sem f'(x) = ln 2"), prvo("Izračunaj |2|-3|-5|. Dobil sem -13"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Izračunaj sin 60°. Dobil sem $\\frac{\\sqrt{3}}2$"), prvo("Reši enačbo 2x = 3. Dobil sem $x = \\frac{3}2$"),
+    prvo("Poenostavi (2πr)^2. Dobil sem 4π²r²"), prvo("Poenostavi (2^a)^b. Dobil sem 2^ab"), prvo("Reši enačbo 3x = 1. Dobil sem x = 0,(3)"),
+    prvo("Izračunaj |2|-3|-5|. Dobil sem 1"), prvo("Reši enačbo x^2 = 9. Dobil sem x = +-3"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Reši enačbo |x - 1| = |x + 1|. Dobil sem x = 0")), "pravilno");
+  assert.equal(vrsta(await prvo("Izračunaj $\\frac{1}{2} + \\frac{1}{3}$. Dobil sem $\\frac{5}{6}$")), "pravilno");
 });

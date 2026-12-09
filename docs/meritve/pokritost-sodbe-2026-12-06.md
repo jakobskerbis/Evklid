@@ -313,6 +313,23 @@ potrjenih 143 (prej 148, večje je boljše; izgubljeni so dvoumni zapisi, npr. �
 napake, potrjenih 1.625 (prej 1.621). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55,
 generirano 2.320/2.400, slepi 52/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Devetnajsti neodvisni pregled (Opus): 1.096 primerov
+
+Odgovori, ki ponovijo nalogo, zahtevana oblika, verige z napačnim vmesnim členom, decimalna vejica in seznam, ločila
+tisočic, znanstveni zapis, absolutna vrednost, fakulteta, odstotki, sporočila inštruktorja z emoji, seznami in kodo,
+naloge z dvema spremenljivkama in parametrom, omejena območja, vrednosti funkcij in gnezdeni koreni so zdržali brez lažne
+potrditve. 48 lažnih potrditev je imelo štiri vzroke, vsi v branju zapisa: (1) TeX »\frac{1}2«, »\frac{x}2«,
+»\frac1{2}« z mešanimi oklepaji se je zlepil v »12«; (2) »√x²« z Unicode potenco je obšel pravilo za »√x^2«; (3) »2³²«
+se je bral kot stolp 2^3^2; (4) »sin 2 x«, »ln 2 x« s presledkom se je bral kot sin(2)·x. Popravek: \frac z mešanimi
+oklepaji je neprebran (⍰, brez sodbe); pravila dvoumnosti preverijo tudi zapis z »²«/»³« kot »^2«/»^3«; dve zaporedni
+Unicode potenci, »sin 2 x«, »2^ab«, »x = +-3«, »2πr«, »e3«, »e^ 2 x« in navpičnica, ki lahko zapre ali odpre absolutno
+vrednost (»|2|-3|-5|«): brez sodbe; periodično decimalno število ne gre skozi stepVerdict. Po popravku na njegovih
+primerih: 0 pravih lažnih potrditev od 630 napačnih (pričakovano 0; manjše je boljše; ostane »$\sqrt x^2 = 4$ → x = 4«,
+ki je v TeX pravilen), 0 lažnih zavrnitev od 466 pravilnih (prej 53), potrjenih 164 (prej 170, večje je boljše).
+Pregledi 7–18 brez spremembe (1.768 potrjenih, nobena nova napaka). Razvojni nabori: matura 37/121, koraki 14/28,
+v2-isto 10/55, generirano 2.320/2.400 nespremenjeni; slepi 51/300 (prej 52: »i²³« je zdaj brez sodbe); povsod 0 lažnih
+potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
