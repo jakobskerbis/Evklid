@@ -1,7 +1,7 @@
 // Igre (razdelek IGRE): najboljši rezultat in stopnja za vsako igro, XP za pravilne odgovore.
 // Igra = vrsta igre + pojem, npr. "meteor:frac_add". Naloge nastanejo v brskalniku (public/games/topics.js).
 import { gradeInfo } from "../../public/regions.js";
-import { baseTopicIds } from "../curriculum.js";
+import { baseTopicIds } from "../vsebina/curriculum.js";
 import { isCleared, PACE } from "../../public/games/unlock.js";
 import { WISH_IDS, weekKey } from "../../public/games/wishes.js";
 import { GENRE_IDS, cleanTitles } from "../../public/games/childhood.js";
@@ -9,7 +9,7 @@ import { isLocalRequest } from "../pilot/feedback.js";
 import { jeFaks } from "../../public/stopnja.js";
 import { weakConcepts } from "../../public/games/learn-link.js";
 import { LESSONS } from "../../public/games/lessons.js";
-import { recordSkill, topicForGame, weakTopicsFor } from "../weaknesses.js";
+import { recordSkill, topicForGame, weakTopicsFor } from "../napredek/weaknesses.js";
 
 const GAME_ID = /^[a-z]{2,20}:[a-z0-9_]{2,30}$/;
 const XP_PER_GAME = 20; // največ na igro (1 XP za vsaka 2 pravilna odgovora)
@@ -123,7 +123,7 @@ export function mountGames(app, store, { loadStudent, progress, avatars, knowled
     ).run(s.id, game, score, tier, correct, wrong, cleared);
     const concept = game.split(":")[1];
     noteGame(db, s.id, concept, correct, wrong, s);
-    // Šibke točke iz vseh virov: igra šteje pri temi učne poti, ki uči njen pojem (server/weaknesses.js).
+    // Šibke točke iz vseh virov: igra šteje pri temi učne poti, ki uči njen pojem (server/napredek/weaknesses.js).
     const topicId = topicForGame(Object.hasOwn(LESSONS, concept) ? LESSONS[concept] : [], schoolYear(s.settings));
     if (topicId) recordSkill(db, s.id, { source: "game", topicId, n: correct + wrong, wrong });
     const room = Math.max(0, XP_PER_DAY - xpToday(s.id));
@@ -261,7 +261,7 @@ export function migrateGameDays(db) {
 }
 
 // Šibke teme učenca: napake na učni poti (napačen prvi odgovor) in v igrah v zadnjih 7 dneh, z učencem
-// (student) pa še šibke teme iz vseh virov (klepet, učbenik, pole, kartice …; server/weaknesses.js).
+// (student) pa še šibke teme iz vseh virov (klepet, učbenik, pole, kartice …; server/napredek/weaknesses.js).
 export function weakFor(db, studentId, student = null) {
   const path = db
     .prepare(

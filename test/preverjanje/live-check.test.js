@@ -977,8 +977,8 @@ test("live check (meritev SŠ po #844, pregled #848): SŠ answers with an exerci
 });
 
 test("live check (pregled #848): two review calls reserve twice in the school pool and in the pupil's limit", async () => {
-  const { Usage } = await import("../../server/usage.js");
-  const { checkReserveUsd } = await import("../../server/meje-ai.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
+  const { checkReserveUsd } = await import("../../server/poraba/meje-ai.js");
   const { MODEL_MID } = await import("../../server/claude.js");
   const vaja = "Rešitev je pH = 12, ker je koncentracija 0,01 mol/L hidroksidnih ionov v raztopini.\n\n**Vaja:** V 0,50 L vode raztopimo 0,40 g CaO. Kolikšen je pH?";
   const box = "**Podatki:** $c = 0{,}01$ mol/L\n**Iščemo:** pH\n\nRešitev je pH = 12, ker je koncentracija 0,01 mol/L.\n\n> 📌 **Zapomni si:** pH + pOH = 14 pri 25 °C.";
@@ -1100,7 +1100,7 @@ test("live check: Render turns on review in OŠ with a 3 $ daily pool (j 18. 11.
 });
 
 test("live check: OŠ review (EVKLID_LIVE_REVIEW_OS=1) is reserved in the pupil's AI limit and skipped when it does not fit", async () => {
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const vaja = "Rešitev je pH = 12, ker je koncentracija 0,01 mol/L hidroksidnih ionov v raztopini.\n\n**Vaja:** V 0,50 L vode raztopimo 0,40 g CaO. Kolikšen je pH?";
   // capUsd: meja AI učenca (kot zajamčeni AI paketa iz računov, usage.capsOf); null = brez meje.
   const run = async (capUsd) => {

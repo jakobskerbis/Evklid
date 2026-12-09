@@ -7,7 +7,7 @@ import SL from "../../public/i18n/sl.js";
 import { SIM_TOPICS, simsForTopic, labExperiments, labKey, LAB_INFO } from "../../public/sim/katalog.js";
 import { ENGINES } from "../../public/sim/index.js";
 import { labList } from "../../server/orodja/laboratorij.js";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";

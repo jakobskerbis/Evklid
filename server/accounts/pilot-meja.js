@@ -4,7 +4,7 @@
 //   slovenskem času). Do konca pilota ima VSAK profil računa (j 2026-11-06 17:0x) brezplačno mejo PLAČANEGA paketa
 //   svoje stopnje (stopnja na začetku meseca, strošek AI krije j), potem samodejno spet svoj običajni paket.
 // - Lastnik: potrjen e-naslov v EVKLID_ADMIN_EMAILS. Inštruktor brez meje (brez zaustavitve), poraba se še vedno
-//   zapiše (server/usage.js log), poročilo marže jo prikaže ločeno (server/advice.js).
+//   zapiše (server/poraba/usage.js log), poročilo marže jo prikaže ločeno (server/poraba/advice.js).
 // Brez potrjenega e-naslova ne velja nič od tega: sicer bi se kdorkoli registriral s tujim naslovom.
 
 import { inviteHashValid } from "./vabila-kode.js";

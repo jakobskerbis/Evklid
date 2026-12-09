@@ -1,4 +1,4 @@
-// »Preveri se« z risbo v vprašanju, vpisom števila in razvrščanjem (public/preveri-se.js, server/textbook.js):
+// »Preveri se« z risbo v vprašanju, vpisom števila in razvrščanjem (public/preveri-se.js, server/vsebina/textbook.js):
 // razčlenjevanje, izris (aplikacija, tisk, besedilo za inštruktorja), preverjanje odgovorov, šibke točke,
 // pravila check-lesson in stari odjemalci (nameščena aplikacija brez glave x-app-kviz dobi samo izbiro).
 import test from "node:test";
@@ -48,9 +48,9 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-kviz-"));
 fs.cpSync(path.join(here, "..", "..", "content", "lessons", "FIZ-OS-9"), path.join(tmp, "FIZ-OS-9"), { recursive: true });
 fs.writeFileSync(path.join(tmp, "FIZ-OS-9", "upor-in-ohmov-zakon.md"), SRC);
 process.env.EVKLID_LESSONS = tmp;
-const { parseLesson, lessonView, loadLesson, checkPlain, legacyChecks } = await import("../../server/textbook.js");
-const { lessonHtml } = await import("../../server/textbook-print.js");
-const { checkLessonSource } = await import("../../server/lesson-check.js");
+const { parseLesson, lessonView, loadLesson, checkPlain, legacyChecks } = await import("../../server/vsebina/textbook.js");
+const { lessonHtml } = await import("../../server/vsebina/textbook-print.js");
+const { checkLessonSource } = await import("../../server/vsebina/lesson-check.js");
 const { openDb } = await import("../../server/db.js");
 const { createApp } = await import("../../server/app.js");
 

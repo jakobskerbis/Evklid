@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { windowHistory } from "../../server/usage.js";
+import { windowHistory } from "../../server/poraba/usage.js";
 import { summarizedHistory, transcript, withSummary, SUMMARY_HEAD } from "../../server/povzetek.js";
 
 const conv = (n) =>

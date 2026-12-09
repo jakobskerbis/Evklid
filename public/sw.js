@@ -437,7 +437,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.pathname === "/sw.js" || url.pathname.startsWith("/healthz")) return;
-  // Vnaprej izdelan PDF učbenika (server/ucbenik-pdf.js): velik prenos z delnimi zahtevki (Range), ki ga brskalnik
+  // Vnaprej izdelan PDF učbenika (server/vsebina/ucbenik-pdf.js): velik prenos z delnimi zahtevki (Range), ki ga brskalnik
   // opravi sam (predpomnilnik HTTP z ETag); kopija v predpomnilniku aplikacije bi le podvojila prostor.
   if (url.pathname.startsWith("/ucbenik-pdf/")) return;
   if (url.pathname.startsWith("/api/")) {

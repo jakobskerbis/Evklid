@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { growthReport } from "../../server/pilot/rast.js";
-import { EUR_PER_USD } from "../../server/usage.js";
+import { EUR_PER_USD } from "../../server/poraba/usage.js";
 import { migrateAccounts } from "../../server/accounts/schema.js";
 
 test("B1 uporaba po viru: aktivni, naslednji dan, vprašanja na dan, AI na učenca", () => {

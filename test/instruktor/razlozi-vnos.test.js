@@ -117,5 +117,5 @@ test("pending-lesson text and the adult limit hint exist in all languages, witho
     assert.notEqual(j["block.hintAdult"], j["block.hintParent"], `${f}: polnoletni ne dobi »naj starš«`);
   }
   // Strežnik (rezerva v slovenščini) ima isto besedilo kot odjemalec.
-  assert.match(read("server/usage.js"), new RegExp(`"block\\.hintAdult": "${sl["block.hintAdult"]}"`));
+  assert.match(read("server/poraba/usage.js"), new RegExp(`"block\\.hintAdult": "${sl["block.hintAdult"]}"`));
 });

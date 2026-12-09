@@ -8,8 +8,8 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { newKey, isEncrypted } from "../../server/crypto-polje.js";
-import { migrateEncryption, encryptionStats, runRetention, clearOldFlags, purgeCachedDistress, RETENTION } from "../../server/zasebnost.js";
+import { newKey, isEncrypted } from "../../server/varnost/crypto-polje.js";
+import { migrateEncryption, encryptionStats, runRetention, clearOldFlags, purgeCachedDistress, RETENTION } from "../../server/varnost/zasebnost.js";
 
 const ADULT = "1985-04-12";
 const DISTRESS_REPLY = 'Slišim te. Pokliči TOM 116 111. Je zdaj kdo pri tebi?\n<<META subject=MAT topic="-" error=0 mode=A flag=distress done=0>>';

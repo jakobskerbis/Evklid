@@ -1,6 +1,6 @@
 // »Preveri se« v lekciji: preverjanje odgovorov na vprašanja z vpisom števila in razvrščanjem.
 // Čiste funkcije brez DOM: uporabljajo jih splet (public/textbook.js), aplikacija (mobile/src/app/topic/[id].tsx)
-// in strežnik (server/textbook.js razčlenjevanje, server/weaknesses.js šibke točke), zato so odgovori povsod enaki.
+// in strežnik (server/vsebina/textbook.js razčlenjevanje, server/napredek/weaknesses.js šibke točke), zato so odgovori povsod enaki.
 //
 // Vrste vprašanj (content/lessons/README.md, »Preveri se«):
 //   izbira (brez polja type): { q, options, correct, why, optionWhy }

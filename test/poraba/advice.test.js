@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { pricingAdvice, netOf, maxLimitUsd } from "../../server/advice.js";
+import { pricingAdvice, netOf, maxLimitUsd } from "../../server/poraba/advice.js";
 
 const sum = (costs) => ({
   eur_per_usd: 0.87,

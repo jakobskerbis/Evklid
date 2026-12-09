@@ -16,11 +16,11 @@
 // zasebnost.js runRetention), ob izstopu računa iz pilota ali takoj, ko jo učenec ali starš izbriše; v varnostne kopije
 // ne gre (kopije.js). Skrbnik vidi vsote šele od MIN_GROUP odgovorov naprej, opombe brez imena profila, fotografije
 // s soglasjem (vsak ogled v dnevniku dostopov) in e-naslove računov, ki jih je sam dodal v pilot.
-import { seal, unseal, encryptionOn } from "../crypto-polje.js";
+import { seal, unseal, encryptionOn } from "../varnost/crypto-polje.js";
 import { cleanText } from "../accounts/settings.js";
 import { schoolAccess } from "../accounts/schools.js";
 import { ensureKnowledgeTables } from "../igre/zbirke.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "../accounts/age.js";
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
 import { pilotMetricsWeekly, pilotCohortSize, PRAG } from "./pilot-meritve.js";

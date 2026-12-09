@@ -7,7 +7,7 @@
 // - učitelj lahko vitrine v razredu izklopi (classes.showcase_off) in učenec tega ne more obiti;
 // - poti so pod /api/students/:id, zato z računi veljata lastništvo profila (starš) in geslo profila;
 // - odgovor ima samo vzdevek (kot na lestvici), avatar, XP in predmete: brez id-jev, imen, šole, starosti.
-import { getTopic } from "../curriculum.js";
+import { getTopic } from "../vsebina/curriculum.js";
 
 // Dan pridobitve po slovenskem času (earned_at je UTC iz SQLite), brez ure.
 const DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit" });

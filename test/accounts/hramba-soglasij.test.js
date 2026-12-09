@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { runRetention, RETENTION } from "../../server/zasebnost.js";
+import { runRetention, RETENTION } from "../../server/varnost/zasebnost.js";
 
 test("soglasje plačnika izbrisanega računa se po roku izbriše, obstoječega računa ostane", () => {
   const store = openDb(":memory:");

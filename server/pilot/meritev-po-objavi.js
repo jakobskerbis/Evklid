@@ -286,7 +286,7 @@ function pocistiDnevnike(mapa) {
 // Merljiva lekcija: tema obstaja in ima vsaj en rešeni primer (isti pogoj kot pick() v primerjava-modelov.js),
 // sicer bi skripta ob neznanem id-ju končala brez meritve.
 async function privzetoMerljiv(root) {
-  const { getTopic } = await import("../curriculum.js");
+  const { getTopic } = await import("../vsebina/curriculum.js");
   const { examplesOf } = await import("../../scripts/meritev-natancnosti.js");
   return (id) => {
     const f = path.join(root, "content/lessons", `${id}.md`);

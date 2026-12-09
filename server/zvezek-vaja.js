@@ -4,11 +4,11 @@
 // velja tema, ki jo ima največ delov z generatorjem (ob izenačenju prva). Rešitev in odgovor gresta v predmet »vaja«,
 // učenec ju odpre šele, ko nalogo reši (»Pokaži rešitev«).
 import crypto from "node:crypto";
-import { loadOurPaper } from "./our-papers.js";
-import { paperTopics } from "./weaknesses.js";
+import { loadOurPaper } from "./izpiti/our-papers.js";
+import { paperTopics } from "./napredek/weaknesses.js";
 import { generateTask, hasGenerator, optionsAreTex } from "./practice/index.js";
 import { fmt } from "./practice/check.js";
-import { getTopic, localTopic } from "./curriculum.js";
+import { getTopic, localTopic } from "./vsebina/curriculum.js";
 import { partKey } from "../public/our-paper-key.js";
 
 // isto kot NALOGA_VNOS v server/zvezek.js in public/zvezek/naloga.js

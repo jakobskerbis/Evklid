@@ -7,7 +7,7 @@
 //   brez soglasja starša objava ni mogoča).
 // - Brez imena: v tabeli ni imena, besede imena profila (tudi sklonjene) v besedilu zamenja »[ime]«; skrbnik vidi
 //   seznam brez imena, brez številke profila in brez ure (samo mesec), z naključno oznako mnenja (»M-7K2Q«).
-// - Šifriranje besedil je odvisno od ključa EVKLID_DATA_KEY (server/crypto-polje.js SEALED). Brez ključa se besedili
+// - Šifriranje besedil je odvisno od ključa EVKLID_DATA_KEY (server/varnost/crypto-polje.js SEALED). Brez ključa se besedili
 //   NE shranita (kot fotografije pilota): shrani se samo ocena, aplikacija polj za besedilo ne pokaže.
 // - Izbris profila ali računa izbriše mnenja (ON DELETE CASCADE); izvoz podatkov jih vsebuje (accounts/index.js).
 //   Če je bilo za mnenje kdaj dano dovoljenje za objavo, ob izbrisu ostane samo zapis brez vsebine in brez povezave
@@ -17,7 +17,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cleanText } from "../accounts/settings.js";
-import { seal, unseal, encryptionOn } from "../crypto-polje.js";
+import { seal, unseal, encryptionOn } from "../varnost/crypto-polje.js";
 import { pilotMember } from "./pilot-naloge.js";
 
 export const MIN_DAYS = 3; // dni uporabe (dnevi z vsaj eno točko XP)

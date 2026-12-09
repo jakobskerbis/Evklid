@@ -11,8 +11,8 @@
 // in pojmi točkovnika zahtevajo le, kar vprašanje sprašuje (»k« obdrži le te pojme).
 import fs from "node:fs";
 import path from "node:path";
-import { loadLesson } from "../server/textbook.js";
-import { getTopic } from "../server/curriculum.js";
+import { loadLesson } from "../server/vsebina/textbook.js";
+import { getTopic } from "../server/vsebina/curriculum.js";
 import { lessonQuestions, reviewed } from "../server/orodja/ustno.js";
 
 const root = path.join(import.meta.dirname, "..");

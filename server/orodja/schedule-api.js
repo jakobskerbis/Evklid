@@ -1,8 +1,8 @@
 // HTTP za urnik učenca (server/orodja/schedule.js): branje, shranjevanje, uvoz s fotografije in iz koledarja,
 // javni urniki fakultet in kratka ponovitev pred uro.
 import { courseKeysFor } from "../accounts/settings.js";
-import { UNI_PATHS } from "../university-data.js";
-import { getPath } from "../curriculum.js";
+import { UNI_PATHS } from "../vsebina/university-data.js";
+import { getPath } from "../vsebina/curriculum.js";
 import {
   Schedules,
   scheduleView,
@@ -15,7 +15,7 @@ import {
   mergeImport,
   photoModel,
 } from "./schedule.js";
-import { imageCallReserveUsd } from "../meje-ai.js";
+import { imageCallReserveUsd } from "../poraba/meje-ai.js";
 import { jeFaks } from "../../public/stopnja.js";
 
 export function mountSchedule(app, store, { loadStudent, progress, usage, schedules = new Schedules(store.db), photoFn = readTimetablePhoto, fetchFn = null /* samo testi; brez njega prenos .ics prek server/jedro/prenos-uporabnik.js */, lookup, modelCapFor = () => null } = {}) {
@@ -70,7 +70,7 @@ export function mountSchedule(app, store, { loadStudent, progress, usage, schedu
     if (!m || m[2].length > 7 * 1024 * 1024) return res.status(400).json({ error: "Slika urnika manjka ali je prevelika." });
     const blocked = usage?.blockInfo(s.id);
     if (blocked) return res.status(429).json(blocked);
-    // Trda meja AI (server/meje-ai.js): najvišji strošek branja urnika (do 6000 izhodnih žetonov) pod mejo profila.
+    // Trda meja AI (server/poraba/meje-ai.js): najvišji strošek branja urnika (do 6000 izhodnih žetonov) pod mejo profila.
     const hold = usage?.guard ? usage.guard(s.id, imageCallReserveUsd(photoModel(!!modelCapFor(s.id)), 6000)) : null;
     if (usage?.guard && !hold) return res.status(429).json(usage.guardBlock(s.id));
     try {

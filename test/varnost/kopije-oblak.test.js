@@ -5,8 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { openDb } from "../../server/db.js";
-import { makeBackup, listBackups } from "../../server/kopije.js";
-import { cloudConfig, signRequest, encryptBackup, decryptBackup, uploadBackup, downloadBackup, listCloud, startCloudBackups } from "../../server/kopije-oblak.js";
+import { makeBackup, listBackups } from "../../server/varnost/kopije.js";
+import { cloudConfig, signRequest, encryptBackup, decryptBackup, uploadBackup, downloadBackup, listCloud, startCloudBackups } from "../../server/varnost/kopije-oblak.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "evklid-oblak-"));
 const quiet = { info() {}, error() {}, warn() {} };
@@ -196,7 +196,7 @@ test("kopija zunaj strežnika: pošiljanje po kosih (pravi HTTP), ista oblika ko
 
 test("kopija zunaj strežnika: sprememba datoteke med pošiljanjem podre nalaganje", async () => {
   await withKey(async () => {
-    const { encryptBackupFile } = await import("../../server/kopije-oblak.js");
+    const { encryptBackupFile } = await import("../../server/varnost/kopije-oblak.js");
     const dir = tmp();
     const src = path.join(dir, "kopija.db");
     fs.writeFileSync(src, crypto.randomBytes(2 * 1024 * 1024));

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import SL from "../../public/i18n/sl.js";
 import { SIM_TOPICS, simsForTopic, labExperiments } from "../../public/sim/katalog.js";
-import { lessonLinks, lessonView } from "../../server/textbook.js";
+import { lessonLinks, lessonView } from "../../server/vsebina/textbook.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");

@@ -5,8 +5,8 @@
 // da pisec ve, kaj učenec že zna; exemplar = ena vzorčna lekcija v novi obliki (za slog).
 import fs from "node:fs";
 import path from "node:path";
-import { getTopic, getPath, topicOrder } from "../server/curriculum.js";
-import { lessonView, LESSONS_DIR } from "../server/textbook.js";
+import { getTopic, getPath, topicOrder } from "../server/vsebina/curriculum.js";
+import { lessonView, LESSONS_DIR } from "../server/vsebina/textbook.js";
 
 const EXEMPLAR = "content/lessons/FIZ-OS-9/upor-in-ohmov-zakon.md";
 const ids = process.argv.slice(2);

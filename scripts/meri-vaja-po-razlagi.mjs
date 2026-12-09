@@ -21,7 +21,7 @@ import { normalizeSettings } from "../server/accounts/settings.js";
 import { generateTask, publicTask } from "../server/practice/index.js";
 import { checkAnswer, fmt } from "../server/practice/check.js";
 import { schoolYear } from "../server/igre/games.js";
-import { getTopic, pathKeyFor } from "../server/curriculum.js";
+import { getTopic, pathKeyFor } from "../server/vsebina/curriculum.js";
 
 export const NABOR = "test/fixtures/instruktor-vaja/primeri.json";
 

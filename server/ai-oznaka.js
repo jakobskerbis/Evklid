@@ -12,7 +12,7 @@ export const AI_JSON = Object.freeze({ ai_generated: true });
 
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // <head> strani za tisk z lekcijami in gradivi (vse lekcije imajo »avtor: AI«). Brskalnik meta pri tisku v PDF ne
-// upošteva, zato se PDF in pdfTemplateHash (server/ucbenik-pdf.js) ne spremenita.
+// upošteva, zato se PDF in pdfTemplateHash (server/vsebina/ucbenik-pdf.js) ne spremenita.
 export const AI_HEAD =
   `<meta name="generator" content="${attr(AI_GENERATOR)}">` +
   `<meta name="ai-generated" content="true">` +

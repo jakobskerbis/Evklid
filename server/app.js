@@ -16,17 +16,17 @@ import { jezikOdgovora, polishReply } from "./instruktor-kandidat.js";
 import { summarizedHistory } from "./povzetek.js";
 import { studentResults } from "./results.js";
 import { streamReply, readHandwriting, readCalcInk, isMockMode, MODEL, MODEL_DEEP, MODEL_MID, REFUSAL_TEXT, errorText, apiErrorCode, modeParams, costUsd, OCR_MODEL, nastaviOpazovalcaAi } from "./claude.js";
-import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImagePlaceholder } from "./usage.js";
-import { pricingAdvice } from "./advice.js";
+import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImagePlaceholder } from "./poraba/usage.js";
+import { pricingAdvice } from "./poraba/advice.js";
 import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
 import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
-import { Progress, RULES } from "./progress.js";
-import { mojeNapake, mojeNapakeOn } from "./moje-napake.js";
-import { znanjeTeme, znanjeOn } from "./znanje.js";
+import { Progress, RULES } from "./napredek/progress.js";
+import { mojeNapake, mojeNapakeOn } from "./napredek/moje-napake.js";
+import { znanjeTeme, znanjeOn } from "./napredek/znanje.js";
 import { mountLeagues } from "./igre/leagues.js";
 import { mountClassShowcase } from "./igre/vitrina.js";
-import { mountGradiva } from "./gradiva.js";
+import { mountGradiva } from "./vsebina/gradiva.js";
 import { mountKviz } from "./igre/kviz.js";
 import { mountSchools } from "./accounts/schools.js";
 import { visitCounter, mountPilot } from "./pilot/pilot.js";
@@ -41,15 +41,15 @@ import { logCasi, casiPovzetek } from "./casi-odgovora.js";
 import { hitriKorak } from "./hitri-korak.js";
 import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./accounts/vabila.js";
 import { mountVidnost } from "./jedro/vidnost.js";
-import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./curriculum.js";
+import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./vsebina/curriculum.js";
 import { uiLanguage } from "../public/i18n/languages.js";
-import { lessonView, viewForClient, legacyClient, tocView, bookView, listBooks, searchTextbook, lessonSummaryForPrompt, lessonExplanation, explanationFor, formulaSheetSections, lessonSymbols } from "./textbook.js";
-import { printPage, printPageParts, printSignature, printSizeHint, streamParts } from "./textbook-print.js";
-import { createPdfStore, pdfDownloadName, printFallbackExists } from "./ucbenik-pdf.js";
+import { lessonView, viewForClient, legacyClient, tocView, bookView, listBooks, searchTextbook, lessonSummaryForPrompt, lessonExplanation, explanationFor, formulaSheetSections, lessonSymbols } from "./vsebina/textbook.js";
+import { printPage, printPageParts, printSignature, printSizeHint, streamParts } from "./vsebina/textbook-print.js";
+import { createPdfStore, pdfDownloadName, printFallbackExists } from "./vsebina/ucbenik-pdf.js";
 import { createPageCache } from "./jedro/tisk-predpomnilnik.js";
-import { programReferences, referencesFor, themesFor } from "./references.js";
+import { programReferences, referencesFor, themesFor } from "./vsebina/references.js";
 import { SETTINGS_TOOLS, createSettingsTools, actionNote, cleanDevice, looksLikeSettings, openWindowIntent } from "./chat-settings.js";
-import { skillStats, detectWeakTopics, weaknessesForPrompt, topicIdFor, recordSkill, firstTime, mountSkillChecks } from "./weaknesses.js";
+import { skillStats, detectWeakTopics, weaknessesForPrompt, topicIdFor, recordSkill, firstTime, mountSkillChecks } from "./napredek/weaknesses.js";
 import { cleanText, plainTitle, ENUMS, DEFAULT_SETTINGS } from "./accounts/settings.js";
 import { paperContext } from "./paper-context.js";
 import { ucniKontekst } from "./ucni-kontekst.js";
@@ -57,29 +57,29 @@ import { isHiddenNote, neutralizeHiddenTags } from "./skrite-opombe.js";
 import { lessonForQuestion, lessonNote } from "./lekcija-za-vprasanje.js";
 import { modeSwitchNote, asksForSolution, solveRequestNote } from "./nacin.js";
 import { resolveOpen } from "./odpri.js";
-import { ourPaperIds, loadOurPaper } from "./our-papers.js";
-import { oznakeLekcije, oznakePole, stanjeZaStare } from "./oznake-vsebine.js";
-import { mountPoskusnaPola, simHistory } from "./poskusna-pola.js";
+import { ourPaperIds, loadOurPaper } from "./izpiti/our-papers.js";
+import { oznakeLekcije, oznakePole, stanjeZaStare } from "./vsebina/oznake-vsebine.js";
+import { mountPoskusnaPola, simHistory } from "./izpiti/poskusna-pola.js";
 import { mountAccounts } from "./accounts/index.js";
 import { emailList } from "./accounts/pilot-meja.js";
 import { passwordGate, gateNeeded } from "./accounts/gate.js";
-import { levelUpSuggestion, nextLevel } from "./level-up.js";
-import { competitionInfo, competitionKeyFor, isCompetitionPath } from "./competition.js";
-import { PAPERS_SI, PAPERS_SOURCE } from "./exam-papers-si.js";
-import { examInfo, examKeyFor, isExamPath, examOf, examPrompt, taskLanguage, localizeExamView, localizeExamTopic, examRaven } from "./exams.js";
+import { levelUpSuggestion, nextLevel } from "./napredek/level-up.js";
+import { competitionInfo, competitionKeyFor, isCompetitionPath } from "./izpiti/competition.js";
+import { PAPERS_SI, PAPERS_SOURCE } from "./izpiti/exam-papers-si.js";
+import { examInfo, examKeyFor, isExamPath, examOf, examPrompt, taskLanguage, localizeExamView, localizeExamTopic, examRaven } from "./izpiti/exams.js";
 import { compressedStatic, compressedJson, pickEncoding } from "./jedro/compress.js";
 import { skrciJs, skrciVklopljeno, skrciOznaka } from "./jedro/skrci.js";
 import { slZasloni } from "./jedro/i18n-jedro.js";
 import { startupFiles, moduleDeps } from "./jedro/startup-files.js";
 import { mountFeedback, feedbackAiOn, feedbackPromptOn, isLocalRequest } from "./pilot/feedback.js";
 import { mountReports, chatOff, messageCode, genericAnswer } from "./pilot/reports.js";
-import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
+import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./varnost/ime-oznaka.js";
 import { openMessage } from "./db.js";
 import { verifyAnswer, codeCheck, VERIFY_MODELS, VERIFY_DAILY_USD } from "./verify.js";
 import { checkAnswerClaims, hasClaimBlock, noteClaimStats, noteFixOutcome, mountRacunStatistika } from "./racun.js";
 import { continueCut, cutNote } from "./odrezan-odgovor.js";
 import { checkNoteFor } from "./opomba-preverjanja.js";
-import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
+import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./poraba/meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
@@ -98,7 +98,7 @@ import { mountUstno } from "./ustno-api.js";
 import { mountScan } from "./scan.js";
 import { mountZapiski } from "./orodja/zapiski.js";
 import { mountZvezek, zvezekOdprt, ZVEZEK_POT } from "./zvezek.js";
-import { mountVajaIzLista } from "./vaja-iz-lista.js";
+import { mountVajaIzLista } from "./napredek/vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
 import { appVersion, vendorVersion, liveStaticVersion } from "./jedro/razlicica.js";
 import { entryPage } from "./jedro/vstopna-stran.js";
@@ -115,25 +115,25 @@ import { BRAND } from "./brand.js";
 import { mobileClient, mountMobile } from "./mobile/index.js";
 import { blockStoreAppPurchases, storeAppRequest, storeAppPages } from "./mobile/trgovina.js";
 import { mount3d } from "./orodja/tri-d.js";
-import { startPrivacyJobs, withoutImages, PHOTO_REJECTED_TEXT } from "./zasebnost.js";
+import { startPrivacyJobs, withoutImages, PHOTO_REJECTED_TEXT } from "./varnost/zasebnost.js";
 import { TERMS_VERSION, termsPublished } from "./accounts/potrdilo.js";
 import { pogojiStran } from "./accounts/pogoji-stran.js";
-import { startFxJobs } from "./tecaji.js";
+import { startFxJobs } from "./poraba/tecaji.js";
 import { jeFaks, jeSs, jeOs } from "../public/stopnja.js";
-import { startBackups } from "./kopije.js";
+import { startBackups } from "./varnost/kopije.js";
 import { posnetekIzbrisa, zapisiIzbris, ponovitevIzbrisov } from "./accounts/izbris.js";
-import { encryptionOn } from "./crypto-polje.js";
+import { encryptionOn } from "./varnost/crypto-polje.js";
 import { nujnoPredZavrnitvijo, nujnoZa, lokalnaVrsta, pregledSPonovitvijo, vrstaPoznihOken, poznoOkno, odjemalecZeKazeOkno, stej as stejNujno, varnostStanje, varnostPorocilo, vsakoVklopljeno, vrstaIzOdgovora, ROK_MS as NUJNO_ROK_MS } from "./nujno.js";
 import { stevilke as nujnoStevilke } from "../public/nujno.js";
-import { startCloudBackups } from "./kopije-oblak.js";
-import { startBackupChecks } from "./kopije-preveri.js";
-import { startAiCostAlert } from "./opozorilo-ai.js";
+import { startCloudBackups } from "./varnost/kopije-oblak.js";
+import { startBackupChecks } from "./varnost/kopije-preveri.js";
+import { startAiCostAlert } from "./poraba/opozorilo-ai.js";
 import { createZdravje, razlogiAlarma } from "./jedro/zdravje.js";
 import { casStanje } from "./cas.js";
 import { stanjePreverjevalnikov } from "./jedro/preverjevalniki.js";
 import { startStiskaObvestila, mountStiske, prejemnikStarsa } from "./stiska-obvestilo.js";
 import { AI_JSON } from "./ai-oznaka.js";
-import { createVrsta } from "./vrsta-ai.js";
+import { createVrsta } from "./poraba/vrsta-ai.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -164,7 +164,7 @@ export function cacheKey(text, settings, mode, lite = false, pathTopic = null, w
   if (settings.region && settings.region !== "SI") parts.push(settings.region);
   if (settings.school_system && settings.school_system !== "SI") parts.push(settings.school_system);
   if (settings.dialect) parts.push(`d:${settings.dialect}`);
-  // Slovnični spol (server/ime-oznaka.js, j 18. 11.): odgovor s »si rešila« ne gre fantu. Neznan spol ostane brez
+  // Slovnični spol (server/varnost/ime-oznaka.js, j 18. 11.): odgovor s »si rešila« ne gre fantu. Neznan spol ostane brez
   // dela ključa (model se spolnim oblikam izogiba), zato shranjeni odgovori ostanejo veljavni.
   if (gender === "m" || gender === "z") parts.push(`g:${gender}`);
   if (lite) parts.push("lite");
@@ -368,11 +368,11 @@ export function createApp(store, opts = {}) {
   // (scripts/nadzor.js) pa strežnik znova zažene, ko nihče ne čaka na odgovor.
   const version = appVersion();
   const activity = { active: 0, lastSend: 0 };
-  let backups = null; // dnevne varnostne kopije baze (server/kopije.js), nastavljene spodaj
+  let backups = null; // dnevne varnostne kopije baze (server/varnost/kopije.js), nastavljene spodaj
   let ustno = null; // ustno spraševanje (server/ustno-api.js): stikalo starša za glas velja tudi v klepetu
-  let cloudBackups = null; // ista kopija še zunaj strežnika (server/kopije-oblak.js)
-  let backupChecks = null; // nočni preizkus obnove iz kopije (server/kopije-preveri.js)
-  let aiCostAlert = null; // opozorilo o dnevnem strošku AI (server/opozorilo-ai.js)
+  let cloudBackups = null; // ista kopija še zunaj strežnika (server/varnost/kopije-oblak.js)
+  let backupChecks = null; // nočni preizkus obnove iz kopije (server/varnost/kopije-preveri.js)
+  let aiCostAlert = null; // opozorilo o dnevnem strošku AI (server/poraba/opozorilo-ai.js)
   let stiskaObvestila = null; // e-mail skrbniku ob oznaki stiske (server/stiska-obvestilo.js)
   let zdravje = null; // zdravje AI, ponovni zagoni in disk (server/jedro/zdravje.js), nastavljeno spodaj
   // Pomnilnik (točka D4): vzorci RSS po 10 s, Straža opozori nad 85 % meje gostovanja (server/jedro/pomnilnik.js).
@@ -686,7 +686,7 @@ export function createApp(store, opts = {}) {
       });
   });
 
-  // Vnaprej izdelan PDF razreda, poglavja ali predmeta (server/ucbenik-pdf.js): prava datoteka z diska, ki jo
+  // Vnaprej izdelan PDF razreda, poglavja ali predmeta (server/vsebina/ucbenik-pdf.js): prava datoteka z diska, ki jo
   // telefon samo prenese (delni zahtevki Range, ETag iz zgoščene vrednosti vsebine). Če PDF-ja (še) ni ali ne
   // ustreza sedanjim lekcijam, preusmeri na tisk v brskalniku (/ucbenik/…#natisni). Enaka pravila dostopa kot
   // /ucbenik (besedilo lekcij je za vse; za skupnim geslom, kadar je vklopljeno).
@@ -717,7 +717,7 @@ export function createApp(store, opts = {}) {
       ETag: `"${hit.etag}"`,
       "Cache-Control": "no-cache", // vedno preveri ETag (304 brez prenosa); nova izdaja lekcij pride takoj
     });
-    req.url = `/${hit.name}`; // ime iz kazala (samo črke, številke, pika, vezaj; server/ucbenik-pdf.js FILE_RE)
+    req.url = `/${hit.name}`; // ime iz kazala (samo črke, številke, pika, vezaj; server/vsebina/ucbenik-pdf.js FILE_RE)
     pdfFiles(req, res, (err) => (err ? next(err) : fallback())); // datoteka je med tem izginila: rezerva
   });
 
@@ -767,7 +767,7 @@ export function createApp(store, opts = {}) {
   // »Vprašaj Evklida« iz Vadnice: pogovor -> naloga, da prvi odgovor sestavi koda.
   const helpTasks = new Map();
   // Isti števec porabe kot računi (server/accounts/index.js): skupne meje, skupen delež družine (poolOf) in
-  // rezervacije klicev v teku (trda meja AI, server/meje-ai.js). opts.usage: testi.
+  // rezervacije klicev v teku (trda meja AI, server/poraba/meje-ai.js). opts.usage: testi.
   const usage = opts.usage || accounts?.aiUsage || new Usage(store.db);
   // Pozna okna varnostnega pregleda (server/nujno.js): zadetek ponovitve v ozadju, ki čaka na naslednji odgovor učencu.
   // opts.varnostCasi: krajši roki za teste.
@@ -777,7 +777,7 @@ export function createApp(store, opts = {}) {
   // Rezervacije klicev, ki so tekli ob prejšnjem zaustavitvi strežnika, se zapišejo kot poraba (pregled #462 S4).
   usage.recoverHolds?.();
   app.locals.usage = usage; // server/index.js: ob zaustavitvi počaka na klice v teku
-  // Delitev mesečnega proračuna po profilih in dokupljeni kredit (z računi; server/proracun.js).
+  // Delitev mesečnega proračuna po profilih in dokupljeni kredit (z računi; server/poraba/proracun.js).
   // Zajamčeni delež naročnikov in poziv k dokupu (j 2026-11-01) morata veljati tudi tu, ne samo v Računu.
   if (accounts?.credits) usage.configure({ weightOf: accounts.shareWeightFor, ownerOf: accounts.ownerOf, credits: accounts.credits, freeOver: accounts.freeOver, guaranteeOf: accounts.guaranteeFor, topupPrompt: accounts.topupPrompt });
   // Kartice, ki so čakale na preverjanje ob ponovnem zagonu, ne bodo nikoli preverjene: proč z njimi
@@ -791,7 +791,7 @@ export function createApp(store, opts = {}) {
   // funkcija (preizkusi): popravek gre prek streamFn, pregled prek opts.reviewCreateFn.
   const liveFixOn = () => !!opts.streamFn || !isMockMode();
   const liveReviewOn = () => !!opts.reviewCreateFn || !isMockMode();
-  // Čakalna vrsta za AI (server/vrsta-ai.js): meja hkratnih odgovorov inštruktorja (EVKLID_AI_SOCASNO, EVKLID_AI_VRSTA_MS).
+  // Čakalna vrsta za AI (server/poraba/vrsta-ai.js): meja hkratnih odgovorov inštruktorja (EVKLID_AI_SOCASNO, EVKLID_AI_VRSTA_MS).
   const vrstaAi = opts.vrstaAi || createVrsta();
   const answerModelOf = (mode, deep) => (mode === "mid" ? MODEL_MID : deep ? MODEL_DEEP : MODEL);
   // Preverjanje odgovorov in kartic iz pogovora (server/verify.js, dva modela) plača APLIKACIJA iz skupnega dnevnega
@@ -1016,12 +1016,12 @@ export function createApp(store, opts = {}) {
   };
   // Gumb lekcije za seznamom orodij iz blokov modela, brez podvajanja (isti id kot findLesson v server/odpri.js).
   const withLesson = (list, item) => (!item || list?.some((o) => o.kind === "lesson" && o.id === item.id) ? list : [...(list || []), item]);
-  // Gumbi z izbirami nosijo oznako imena (server/ime-oznaka.js), učenec vidi pravo ime.
+  // Gumbi z izbirami nosijo oznako imena (server/varnost/ime-oznaka.js), učenec vidi pravo ime.
   const choicesOf = (raw, name = "") => {
     const c = parseChoices(raw).map((x) => withName(x, name));
     return c.length ? c : undefined;
   };
-  // Meja za maskiranje imena (server/ime-oznaka.js maskHistory): zadnje sporočilo in čas ob prvem zagonu s to
+  // Meja za maskiranje imena (server/varnost/ime-oznaka.js maskHistory): zadnje sporočilo in čas ob prvem zagonu s to
   // spremembo. Odgovori z id ≤ meja so nastali, ko je model ime še poznal; novejših ne maskiramo (»Vid je čutilo«).
   const nameCutoff = () => {
     const k = "ime_oznaka_meja";
@@ -1057,7 +1057,7 @@ export function createApp(store, opts = {}) {
     const lastText = (m) => (Array.isArray(m.api_content) ? m.api_content.filter((b) => b.type === "text").map((b) => b.text).join("\n") : "");
     // Kot ob pošiljanju: brez orodij pri opozorilih (flag ni none).
     const flagOk = (raw) => (parseMeta(raw)?.flag || "none") === "none";
-    // Oznaka v events se po 90 dneh izbriše (server/zasebnost.js clearOldFlags): META odgovora še velja.
+    // Oznaka v events se po 90 dneh izbriše (server/varnost/zasebnost.js clearOldFlags): META odgovora še velja.
     const lastOk = last?.flag === "none" && !!lastMsg && flagOk(lastText(lastMsg));
     const offerOn = lastMsg?.role === "assistant" && last?.message_id === lastMsg.id && lastOk && !parseMeta(lastText(lastMsg))?.done && fullOffer(c.id);
     const owner = store.getStudent(c.student_id);
@@ -1104,7 +1104,7 @@ export function createApp(store, opts = {}) {
     // že pripravljenim telesom (req.zavrnitevRacunov), da strežnik pred zavrnitvijo prebere sporočilo (varnostni pregled).
     const dnevna = req.zavrnitevRacunov || accounts?.dailyBlock?.(student.id);
 
-    // Tapnjen gumb z izbiro nosi ime za prikaz; model dobi izbiro z oznako (server/ime-oznaka.js). text gre k modelu,
+    // Tapnjen gumb z izbiro nosi ime za prikaz; model dobi izbiro z oznako (server/varnost/ime-oznaka.js). text gre k modelu,
     // učenec vidi withName(text).
     // Brez ponarejenih skritih opomb (server/skrite-opombe.js, IN-12).
     const typed = typeof req.body?.text === "string" ? neutralizeHiddenTags(req.body.text.slice(0, 2 * MAX_TEXT)).trim().slice(0, MAX_TEXT) : "";
@@ -1220,7 +1220,7 @@ export function createApp(store, opts = {}) {
       deepModel: capped ? MODEL_MID : MODEL_DEEP,
       capped,
     });
-    // Mesečni proračun API (server/proracun.js): pod načrtom porabe močnejši model, nad njim hitri.
+    // Mesečni proračun API (server/poraba/proracun.js): pod načrtom porabe močnejši model, nad njim hitri.
     // Brezplačni paket brez nadgradnje (nikoli Opus, ima svoje meje); koda in šolska licenca največ Sonnet.
     // Šola s porabljeno mesečno mejo AI (schoolAiOut) tu šteje kot brezplačni paket (aiPremiumFor).
     const premium = !accounts || accounts.aiPremiumFor(student.id);
@@ -1309,9 +1309,9 @@ export function createApp(store, opts = {}) {
     // Tudi ob zamenjavi v A v istem sporočilu: opomba o prošnji gre zadnja in velja za to nalogo (pregled #879).
     if (solveAsk) userContent.push({ type: "text", text: solveRequestNote() });
     userContent.push({ type: "text", text: text || "(Pošiljam fotografijo naloge.)" });
-    // Trda meja AI (j 2026-11-06, server/meje-ai.js): najvišji strošek odgovora (rezerva) mora iti pod mejo profila
+    // Trda meja AI (j 2026-11-06, server/poraba/meje-ai.js): najvišji strošek odgovora (rezerva) mora iti pod mejo profila
     // skupaj s klici v teku; sicer cenejši način, brez prostora niti zanj pa 429 (strošek nikoli čez 25 % plačila).
-    // Odgovori inštruktorja iz časa, ko je model ime še poznal: ime → oznaka (server/ime-oznaka.js).
+    // Odgovori inštruktorja iz časa, ko je model ime še poznal: ime → oznaka (server/varnost/ime-oznaka.js).
     const meja = nameCutoff();
     const zgodovina = maskHistory(preberiShranjeno().map((m) => ({ id: m.id, role: m.role, content: m.api_content })), student.name, meja.id);
     // Učenčev korak v načinu brez razmisleka (brezplačni paket SŠ in faks): sodbo naj izreče hitri model z več
@@ -1380,7 +1380,7 @@ export function createApp(store, opts = {}) {
       "X-Accel-Buffering": "no",
     });
     const write = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-    // Model piše oznako imena (server/ime-oznaka.js); pravo ime vstavimo šele v besedilo za učenca. Oznaka je lahko
+    // Model piše oznako imena (server/varnost/ime-oznaka.js); pravo ime vstavimo šele v besedilo za učenca. Oznaka je lahko
     // razdeljena med dva kosa toka: konec se zadrži do naslednjega kosa, ob umiku zavrže, pred koncem pošlje.
     const named = createNameStream(student.name);
     const send = (event, data) => {
@@ -1477,7 +1477,7 @@ export function createApp(store, opts = {}) {
     const controller = new AbortController();
     let finished = false;
     let unlogged = null; // plačan, še nezapisan odgovor modela (zapiše se tudi ob prekinitvi)
-    let mestoAi = null; // mesto v vrsti za AI (server/vrsta-ai.js), sprosti se po klicih modela in vedno v finally
+    let mestoAi = null; // mesto v vrsti za AI (server/poraba/vrsta-ai.js), sprosti se po klicih modela in vedno v finally
     let vVrsti = false; // zahteva čaka v vrsti za AI (model še ni dobil nobenega klica)
     res.on("close", () => {
       if (!finished) controller.abort();
@@ -2007,7 +2007,7 @@ export function createApp(store, opts = {}) {
       const lessonOpen = toolsOk && lesson ? { kind: "lesson", id: lesson.id, title: lesson.name } : null;
       if (lessonOpen) content = [...content, { type: "text", text: lessonRecord(lesson) }];
 
-      // Prikaz s pravim imenom, zgodovina za API (content) z oznako (server/ime-oznaka.js).
+      // Prikaz s pravim imenom, zgodovina za API (content) z oznako (server/varnost/ime-oznaka.js).
       display = withName(display, student.name);
       const assistantId = store.addMessage(conv.id, "assistant", content, display);
       // Način, v katerem je ta odgovor nastal (po morebitni spremembi z orodjem v tem odgovoru).
@@ -2230,11 +2230,11 @@ export function createApp(store, opts = {}) {
   app.get("/api/students/:id/lesson", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    // Stara nameščena aplikacija dobi vprašanja »Preveri se« samo z izbiro (server/textbook.js, legacyClient).
+    // Stara nameščena aplikacija dobi vprašanja »Preveri se« samo z izbiro (server/vsebina/textbook.js, legacyClient).
     const view = viewForClient(lessonView(String(req.query.id || "")), legacyClient(req));
     res.vary("x-app-kviz");
     if (!view) return res.status(404).json({ error: "Tema ne obstaja." });
-    if (view.lesson) view.labels = oznakeLekcije(view.id); // poštene oznake (N-03, server/oznake-vsebine.js)
+    if (view.lesson) view.labels = oznakeLekcije(view.id); // poštene oznake (N-03, server/vsebina/oznake-vsebine.js)
     if (view.lesson) view.lesson = { ...view.lesson, status: stanjeZaStare(view.lesson.status, view.labels) }; // stari odjemalci
     const interactive = !accounts || accounts.lessonInteractive(s.id, view.id);
     // Nova tema z nalogami: na začetku lekcije povabilo na test predznanja.
@@ -2326,7 +2326,7 @@ export function createApp(store, opts = {}) {
     res.json({ ...progress.modes(s.id, key), cardsDue: store.cards.dueCount(s.id, subjectFor(s, key)) });
   });
 
-  // »Moje napake« (Evklid 2.0, faza 2, server/moje-napake.js): stikalo EVKLID_MOJE_NAPAKE, privzeto izklopljeno.
+  // »Moje napake« (Evklid 2.0, faza 2, server/napredek/moje-napake.js): stikalo EVKLID_MOJE_NAPAKE, privzeto izklopljeno.
   app.get("/api/students/:id/moje-napake", (req, res) => {
     if (!mojeNapakeOn()) return res.status(404).json({ error: "Ni na voljo." });
     const s = loadStudent(req, res);
@@ -2336,7 +2336,7 @@ export function createApp(store, opts = {}) {
     res.json(mojeNapake(progress, s.id, { topicId }));
   });
 
-  // Skupna fasada znanja (Evklid 2.0, faza 2, server/znanje.js): stikalo EVKLID_ZNANJE, privzeto izklopljeno.
+  // Skupna fasada znanja (Evklid 2.0, faza 2, server/napredek/znanje.js): stikalo EVKLID_ZNANJE, privzeto izklopljeno.
   app.get("/api/students/:id/znanje", (req, res) => {
     if (!znanjeOn()) return res.status(404).json({ error: "Ni na voljo." });
     const s = loadStudent(req, res);
@@ -2448,14 +2448,14 @@ export function createApp(store, opts = {}) {
       openContest: progress.openContest(s.id, key),
       readiness: progress.examReadiness(s.id, key, raven),
       raven,
-      // Poskusne pole (server/poskusna-pola.js): zadnji rezultati za ta izpit in predmet.
+      // Poskusne pole (server/izpiti/poskusna-pola.js): zadnji rezultati za ta izpit in predmet.
       sims: simHistory(store.db, s.id, info.exam, info.subject),
     });
   });
-  // Pretekle pole NPZ in mature: samo povezave na ric.si (server/exam-papers-si.js), brez besedila pol.
+  // Pretekle pole NPZ in mature: samo povezave na ric.si (server/izpiti/exam-papers-si.js), brez besedila pol.
   app.get("/api/exam-papers", (_req, res) => {
     res.set("Cache-Control", "public, max-age=3600");
-    // ours: naša pola v istem slogu (content/exam-papers, server/our-papers.js) obstaja.
+    // ours: naša pola v istem slogu (content/exam-papers, server/izpiti/our-papers.js) obstaja.
     const ours = ourPaperIds();
     res.json({ source: PAPERS_SOURCE, papers: ours.size ? PAPERS_SI.map((e) => (ours.has(e.id) ? { ...e, ours: true } : e)) : PAPERS_SI });
   });
@@ -2569,7 +2569,7 @@ export function createApp(store, opts = {}) {
     if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
     const blocked = usage.blockInfo(s.id);
     if (blocked) return res.status(429).json(blocked);
-    // Trda meja AI (server/meje-ai.js): branje zapisa (slika, do 200 izhodnih žetonov) pod mejo profila.
+    // Trda meja AI (server/poraba/meje-ai.js): branje zapisa (slika, do 200 izhodnih žetonov) pod mejo profila.
     const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, 200, 1, 2000));
     if (!hold) return res.status(429).json(usage.guardBlock(s.id));
     try {
@@ -2707,7 +2707,7 @@ export function createApp(store, opts = {}) {
     // varnost: števci varnostnega pregleda sporočil (rok, napaka, pozni zadetki, nepregledano; server/nujno.js).
     res.json({ ...sum, can_claim: claim, advice: pricingAdvice(store.db, sum, { groupOf: (id) => accounts?.marginGroupOf?.(id) ?? null }), varnost: varnostPorocilo(usage, poznaOkna) });
   });
-  // Mesečni proračun API: skrbnik nastavi znesek ali doda kupljeni kredit za ta mesec (server/proracun.js).
+  // Mesečni proračun API: skrbnik nastavi znesek ali doda kupljeni kredit za ta mesec (server/poraba/proracun.js).
   // Ni v nastavitvah iz klepeta (finančni podatek, public/settings-registry.js).
   app.post("/api/usage/budget", (req, res) => {
     if (!accounts && !isLocalRequest(req)) return res.status(403).json({ error: "Samo za skrbnika." });
@@ -2736,9 +2736,9 @@ export function createApp(store, opts = {}) {
     res.status(err.status || 400).json({ error: err.type === "entity.too.large" ? "Zahteva je prevelika." : "Zahteva ni v pravilni obliki." });
   });
 
-  // Šifriranje obstoječih vrstic in dnevno čiščenje po rokih hrambe (server/zasebnost.js).
+  // Šifriranje obstoječih vrstic in dnevno čiščenje po rokih hrambe (server/varnost/zasebnost.js).
   startPrivacyJobs(store.db, { scheduler: opts.scheduler !== false && opts.privacyJobs !== false });
-  // Tečaji za mejo AI regijskih paketov (tedensko, server/tecaji.js).
+  // Tečaji za mejo AI regijskih paketov (tedensko, server/poraba/tecaji.js).
   startFxJobs(store.db, { scheduler: opts.scheduler !== false && opts.fxJobs !== false, fetchFn: opts.fxFetchFn });
   // Izbrisi iz seznama izbrisov, ki jih je obnova iz kopije vrnila v bazo, se ponovijo pred prvo zahtevo (server/accounts/izbris.js).
   const ponoviIzbrise = () =>

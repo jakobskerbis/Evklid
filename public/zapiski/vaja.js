@@ -1,4 +1,4 @@
-// Vaja iz testa ali domače naloge, faza 1 (server/vaja-iz-lista.js): fotografije (do 5 strani), PDF ali prilepljeno
+// Vaja iz testa ali domače naloge, faza 1 (server/napredek/vaja-iz-lista.js): fotografije (do 5 strani), PDF ali prilepljeno
 // besedilo → učenec preveri prepis → seznam nalog z znanjem (veščino) vsake naloge, ki ga lahko izklopi ali zamenja →
 // dolžina 6 / 12 / 20 → nove naloge iz Vadnice v običajni seriji nalog (public/app.js startSession, način »list«:
 // namigi, rešen zgled, XP) → povzetek po veščinah in »Še ena vaja« brez ponovnega branja.
@@ -71,7 +71,7 @@ function renderStart(msg = "", nujno = null) {
   el.querySelector("[data-pdf]").addEventListener("change", (e) => e.target.files[0] && readPdf(e.target.files[0]));
 }
 
-// Kode napak strežnika (server/vaja-iz-lista.js) v jeziku vmesnika; drugo kot pri zapiskih.
+// Kode napak strežnika (server/napredek/vaja-iz-lista.js) v jeziku vmesnika; drugo kot pri zapiskih.
 function codeText(err) {
   const c = err?.body?.code;
   if (c === "vaja_potekla") return t("vaja.expired");

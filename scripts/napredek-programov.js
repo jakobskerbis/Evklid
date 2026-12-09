@@ -2,9 +2,9 @@
 // in koliko jih že ima lekcijo v učbeniku. Izpiše JSON z vrstico za vsak program (za pregled napredka).
 // Uporaba: node scripts/napredek-programov.js [izhod.json]
 import fs from "node:fs";
-import { PROGRAMS, UNIVERSITIES } from "../server/university-data.js";
-import { topicOrder } from "../server/curriculum.js";
-import { loadLesson } from "../server/textbook.js";
+import { PROGRAMS, UNIVERSITIES } from "../server/vsebina/university-data.js";
+import { topicOrder } from "../server/vsebina/curriculum.js";
+import { loadLesson } from "../server/vsebina/textbook.js";
 
 const has = new Map();
 const hasLesson = (id) => {

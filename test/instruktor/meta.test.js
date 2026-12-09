@@ -36,7 +36,7 @@ test("buildSystemPrompt fills placeholders and keeps LaTeX braces", () => {
     studentName: "Zarjanka",
   });
   assert.match(p, /Predmet: KEM/);
-  assert.match(p, /Ime učenca: `\{\{IME\}\}` – oznaka/); // ime ne gre k ponudniku AI (server/ime-oznaka.js)
+  assert.match(p, /Ime učenca: `\{\{IME\}\}` – oznaka/); // ime ne gre k ponudniku AI (server/varnost/ime-oznaka.js)
   assert.doesNotMatch(p, /Zarjanka/);
   assert.match(p, /šibke točke učenca: ulomki/);
   assert.match(p, /\$3\{,\}5\$/);
@@ -176,7 +176,7 @@ test("ostanki oznak kode okoli strojnih blokov ne ostanejo v odgovoru; pravi blo
 // ostal »Ana. Kako …«. Nagovor, ki bi ostal sam, gre z uvodno frazo; nagovor, ki nadaljuje stavek, ostane.
 test("uvodna fraza z nagovorom po imenu: osamljen nagovor izgine, pretočeno = končno", async () => {
   const { replyText } = await import("../../server/meta.js");
-  const { withName } = await import("../../server/ime-oznaka.js");
+  const { withName } = await import("../../server/varnost/ime-oznaka.js");
   const primeri = [
     ["Dobro vprašanje, {{IME}}. Kako bi začela?", "Kako bi začela?"],
     ["Seveda, {{IME}}! Kaj naloga sprašuje?", "Kaj naloga sprašuje?"],

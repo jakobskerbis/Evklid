@@ -217,7 +217,7 @@ for (const [f, novi] of Object.entries(FAKS)) {
 
 test("celice: katalog – faks podrobnosti samo v faks lekcijah, faks lekcije o celici imajo 3D celico", { skip }, async () => {
   const { SIM_TOPICS, simsForTopic } = await import("../../public/sim/katalog.js");
-  const { simsFor } = await import("../../server/textbook.js");
+  const { simsFor } = await import("../../server/vsebina/textbook.js");
   const idx = (await import(pathToFileURL(path.join(DIR, "index.js")))).default;
   const pot = new Map(idx.map((e) => [e.id, e.pot]));
   for (const tema of Object.keys(SIM_TOPICS)) {

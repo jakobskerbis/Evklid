@@ -1,9 +1,9 @@
-// Čakalna vrsta za AI (server/vrsta-ai.js, točka 23 načrta izboljšav): meja hkratnih odgovorov inštruktorja, vrstni
+// Čakalna vrsta za AI (server/poraba/vrsta-ai.js, točka 23 načrta izboljšav): meja hkratnih odgovorov inštruktorja, vrstni
 // red prihoda, sprostitev ob napaki in prekinitvi, rok čakanja (napaka 529 kot ob preobremenitvi) in mesto v vrsti.
 // Na koncu v aplikaciji (preizkusni način, EVKLID_AI_SOCASNO=1): drugo hkratno sporočilo dobi fazo »queue« in se konča.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createVrsta, napakaVrste } from "../../server/vrsta-ai.js";
+import { createVrsta, napakaVrste } from "../../server/poraba/vrsta-ai.js";
 import { errorText, apiErrorCode } from "../../server/claude.js";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";

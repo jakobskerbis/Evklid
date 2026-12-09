@@ -1,8 +1,8 @@
 // Starejše fotografije v zgodovini se modelu ne pošiljajo z vsakim sporočilom (j 2026-11-06, dolgi pogovori).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { staleImages, OLD_IMAGE_TEXT, windowHistory } from "../../server/usage.js";
-import { messageTokens, IMAGE_TOKENS } from "../../server/meje-ai.js";
+import { staleImages, OLD_IMAGE_TEXT, windowHistory } from "../../server/poraba/usage.js";
+import { messageTokens, IMAGE_TOKENS } from "../../server/poraba/meje-ai.js";
 import { withAccounts, META } from "../pomocniki/racuni-pomoc.js";
 
 const img = { type: "image", source: { type: "base64", media_type: "image/jpeg", data: "AAAA" } };

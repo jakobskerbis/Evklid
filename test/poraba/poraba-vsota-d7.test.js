@@ -9,7 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 
 const blizu = (a, b, sporocilo) => assert.ok(Math.abs(a - b) < 1e-9, `${sporocilo}: ${a} ≠ ${b}`);
 

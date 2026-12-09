@@ -4,8 +4,8 @@
 // obiski s povezav z oznako so samo število na dan in oznako (source_visits).
 import { schoolStudents } from "../accounts/schools.js";
 import { BOT } from "./pilot.js";
-import { EUR_PER_USD } from "../usage.js";
-import { unseal } from "../crypto-polje.js";
+import { EUR_PER_USD } from "../poraba/usage.js";
+import { unseal } from "../varnost/crypto-polje.js";
 import { TEST_KINDS } from "../orodja/schedule.js";
 import { predprijavaCount } from "../accounts/predprijava.js";
 

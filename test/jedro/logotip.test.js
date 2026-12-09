@@ -62,7 +62,7 @@ test("logo: server-rendered HTML pages link the versioned icons (server/jedro/ik
   for (const l of IKONE_HEAD.match(/<link [^>]+>/g)) assert.ok(index.includes(l), `index.html ima enako povezavo: ${l}`);
   assert.equal(IKONE_HEAD.match(/<link /g).length, 3);
   assert.ok(IKONE_HEAD.includes(`?v=${IKONE_VERZIJA}`));
-  const { shell } = await import("../../server/textbook-print.js");
+  const { shell } = await import("../../server/vsebina/textbook-print.js");
   const page = shell("Naslov", "<p>x</p>");
   assert.ok(page.includes(IKONE_HEAD) && page.indexOf(IKONE_HEAD) < page.indexOf("</head>"), "lupina tiska (učbenik, gradiva) ima ikone v <head>");
   // Vsaka datoteka v server/, ki pošlje celo HTML stran, uporabi IKONE_HEAD ali ima ikono z ?v= (e-pošta nima zavihka).

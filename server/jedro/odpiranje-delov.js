@@ -9,7 +9,7 @@ import { MIN_STUDENTS } from "../igre/games.js";
 
 // Deli aplikacije, ki jih štejemo (public/app.js DEL_POGLEDA in public/uci-se.js morata imeti iste oznake).
 export const DELI = ["lekcije", "vadnica", "instruktor", "svet3d", "laboratorij", "igre"];
-export const MAX_DNI = 120; // brisanje: server/zasebnost.js runRetention (dnevno) in ob poročilu
+export const MAX_DNI = 120; // brisanje: server/varnost/zasebnost.js runRetention (dnevno) in ob poročilu
 const DAY = 86400000;
 const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
 

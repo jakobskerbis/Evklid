@@ -97,7 +97,7 @@ if (TASKSET && JEDRA > 1 && !process.env.MERITEV_ZMOGLJIVOSTI_OTROK) {
 }
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), `${BRAND.slug}-meritev-`));
-const KLJUC = crypto.randomBytes(32).toString("base64"); // zavržen ključ šifriranja polj (server/crypto-polje.js)
+const KLJUC = crypto.randomBytes(32).toString("base64"); // zavržen ključ šifriranja polj (server/varnost/crypto-polje.js)
 process.env.EVKLID_DATA_KEY = KLJUC; // seal() pri polnjenju baze uporabi isti ključ kot strežnik
 const GESLO = "geslo-meritve-1234";
 const LEKCIJA = "MAT-OS-8/algebrski-izrazi";
@@ -232,7 +232,7 @@ await import(u("server/env.js"));
 const path = await import("node:path");
 const { openDb } = await import(u("server/db.js"));
 await import(u("server/brand.js"));
-await import(u("server/kopije.js"));
+await import(u("server/varnost/kopije.js"));
 const { createApp } = await import(u("server/app.js"));
 await import(u("server/claude.js"));
 await import(u("server/cas.js"));
@@ -438,7 +438,7 @@ class Odjemalec {
 // Uporabniki za meritev: registracija, potrditev (povezava v odgovoru, samo lokalno brez e-pošte), naročnina
 // v bazi (kot testi), profil, 10 pogovorov po 20 šifriranih sporočil in en prazen pogovor za klepet.
 async function pripraviUporabnike(seja, n) {
-  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "crypto-polje.js")).href);
+  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "varnost", "crypto-polje.js")).href);
   const db = new DatabaseSync(seja.dbFile);
   db.exec("PRAGMA busy_timeout = 10000");
   try {
@@ -1062,7 +1062,7 @@ async function odpriVBrskalniku(seja, ime, u) {
 async function napolniVelikoBazo(dbFile) {
   const s0 = await zazeniStreznik(dbFile, { predlog: false }); // ustvari shemo in migracije (tudi računov)
   await s0.ustavi();
-  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "crypto-polje.js")).href);
+  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "varnost", "crypto-polje.js")).href);
   const db = new DatabaseSync(dbFile);
   db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = OFF; PRAGMA foreign_keys = OFF;");
   const t0 = performance.now();
@@ -1564,7 +1564,7 @@ async function napolniUcenca(s, u) {
     if (r.example) r = (await u.z(`/api/students/${u.sid}/practice/next`, { method: "POST", body: { topic_id: t.id } })).json();
     nacrt.naloge[i].id = r.task?.id;
   }
-  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "crypto-polje.js")).href);
+  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "varnost", "crypto-polje.js")).href);
   const db = new DatabaseSync(s.dbFile);
   db.exec("PRAGMA busy_timeout = 10000");
   try {

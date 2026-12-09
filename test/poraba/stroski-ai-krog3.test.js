@@ -19,7 +19,7 @@ test("A4: šolska licenca z mejo AI 0 $ (ali neveljavno) = brez šolskega AI, ne
 
 test("S5: poraba izbrisanega profila brez dela, ki ga je plačal kredit (ni dvojnega štetja)", async () => {
   const { withAccounts } = await import("../pomocniki/racuni-pomoc.js");
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const { Credits } = await import("../../server/placila/krediti.js");
   await withAccounts({}, async ({ store, kid }) => {
     const pid = store.db.prepare("SELECT parent_id FROM students WHERE id = ?").get(kid.id).parent_id;
@@ -35,7 +35,7 @@ test("S5: poraba izbrisanega profila brez dela, ki ga je plačal kredit (ni dvoj
 
 test("A1: Haiku 5.5 nad 100k žetonov poziva 5× cena (zapis in rezerva); dolg pogovor gre pod prag", async () => {
   const { costUsd } = await import("../../server/claude.js");
-  const { callMaxUsd, fitLongPrompt, messageTokens } = await import("../../server/meje-ai.js");
+  const { callMaxUsd, fitLongPrompt, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const short = costUsd("claude-haiku-5-5", { input_tokens: 90_000, output_tokens: 1000 });
   assert.ok(Math.abs(short - (90_000 * 0.1 + 1000 * 0.5) / 1e6) < 1e-12);
   const long = costUsd("claude-haiku-5-5", { input_tokens: 20_000, cache_read_input_tokens: 100_000, output_tokens: 1000 });
@@ -50,7 +50,7 @@ test("A1: Haiku 5.5 nad 100k žetonov poziva 5× cena (zapis in rezerva); dolg p
 
 test("S6: zavrnjen poskus pred nadomestnim modelom je plačan posebej; rezerva Sonneta/Opusa za dva klica", async () => {
   const { costUsd, fallbackExtraUsd, addUsage } = await import("../../server/claude.js");
-  const { replyReserveUsd, callMaxUsd } = await import("../../server/meje-ai.js");
+  const { replyReserveUsd, callMaxUsd } = await import("../../server/poraba/meje-ai.js");
   const usage = {
     input_tokens: 400, output_tokens: 200,
     iterations: [
@@ -102,7 +102,7 @@ test("A2: dejansko plačilo obdobja – vrstice brez DDV in popustov, proracije 
 
 test("A5: DDV po državi kupca in tečaji z rezervo (sveži 10 %, stalni 20 %)", async () => {
   const P = await import("../../server/accounts/plans.js");
-  const { parseFx } = await import("../../server/tecaji.js");
+  const { parseFx } = await import("../../server/poraba/tecaji.js");
   assert.equal(P.vatRateFor("HU"), 0.27);
   assert.equal(P.vatRateFor("SI"), 0.22);
   assert.equal(P.vatRateFor("XX"), P.VAT_MAX, "neznana država: najvišja");
@@ -121,7 +121,7 @@ test("A5: DDV po državi kupca in tečaji z rezervo (sveži 10 %, stalni 20 %)",
 
 test("S4: rezervacija klica je v bazi; ob ponovnem zagonu se ostanek zapiše kot poraba", async () => {
   const { openDb } = await import("../../server/db.js");
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const store = openDb(":memory:");
   const s = store.createStudent("Ana");
   const u = new Usage(store.db);
@@ -144,7 +144,7 @@ test("S4: rezervacija klica je v bazi; ob ponovnem zagonu se ostanek zapiše kot
 
 test("K3-4: osvežitev tečajev – pripeta različica po datumu, rezervni naslov, časovna omejitev, svežost po datumu podatkov", async () => {
   const P = await import("../../server/accounts/plans.js");
-  const { refreshFx, fxUrls } = await import("../../server/tecaji.js");
+  const { refreshFx, fxUrls } = await import("../../server/poraba/tecaji.js");
   const urls = [];
   const rows = new Map();
   const db = { prepare: () => ({ run: (k, v) => rows.set(k, v), get: () => null }) };

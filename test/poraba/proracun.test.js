@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Usage } from "../../server/usage.js";
-import { paceLevel, budgetMode, periodOf } from "../../server/proracun.js";
+import { Usage } from "../../server/poraba/usage.js";
+import { paceLevel, budgetMode, periodOf } from "../../server/poraba/proracun.js";
 import { Credits, creditUsdFor, CREDIT_PACKS } from "../../server/placila/krediti.js";
 import { modeParams, costUsd } from "../../server/claude.js";
 

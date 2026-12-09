@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Preveri našo polo (server/our-papers.js): oblika, točke po delih kot izvirna pola, LaTeX, številski koraki.
+// Preveri našo polo (server/izpiti/our-papers.js): oblika, točke po delih kot izvirna pola, LaTeX, številski koraki.
 // Uporaba: node scripts/check-paper.js content/exam-papers/<id>.json [...] [--pola N]
 import fs from "node:fs";
-import { validatePaper } from "../server/our-papers.js";
-import { PAPER_STRUCTURES } from "../server/our-paper-structures.js";
+import { validatePaper } from "../server/izpiti/our-papers.js";
+import { PAPER_STRUCTURES } from "../server/izpiti/our-paper-structures.js";
 
 const files = process.argv.slice(2).filter((a) => a.endsWith(".json"));
 // --pola N: preveri le del pole (pisec ene izpitne pole): zgradba samo nalog te pole, brez vsote točk.

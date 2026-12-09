@@ -1,6 +1,6 @@
 // Naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026: »naj učenec napiše številko naloge, raven in predmet
 // in naj Evklid sam v klepetu odpre nalogo«). Učenec napiše npr. »matura mat OR 2024 pola 1 naloga A5«; ta modul
-// prepozna polo v katalogu (server/exam-papers-si.js) in nalogo v naši poli (server/our-papers.js). Nalog RIC ne
+// prepozna polo v katalogu (server/izpiti/exam-papers-si.js) in nalogo v naši poli (server/izpiti/our-papers.js). Nalog RIC ne
 // prepisujemo (j, 30. 10.): v klepetu se odpre naša naloga z isto številko, izvirnik je samo povezava na ric.si.
 // Čisti modul brez DOM (test/izpiti/naloga-pole.test.js); klepet ga uporabi v public/app.js (odpriNalogoPole).
 

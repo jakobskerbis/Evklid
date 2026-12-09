@@ -58,7 +58,7 @@ if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 process.env.EVKLID_MODEL = MODELI[MODEL_IME];
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
-// Brez mesečnega proračuna (server/proracun.js budgetMode): z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus in
+// Brez mesečnega proračuna (server/poraba/proracun.js budgetMode): z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus in
 // najslabši primer spodaj ne bi več veljal (lokalni zagon z okoljem strežnika).
 process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 // Sprotni pregled (Sonnet), ki ga ustavi časovna meja, ne zapiše porabe (server/live-check.js reviewAnswer), plačan pa je
@@ -69,7 +69,7 @@ const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
-const { callMaxUsd } = await import("../server/meje-ai.js");
+const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 
 const nastavitve = (p) => normalizeSettings({ ...p.profil, solving_mode: "A" });

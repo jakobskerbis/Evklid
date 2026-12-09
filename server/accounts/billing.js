@@ -13,7 +13,7 @@ import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../orodja/schedule.j
 import { cleanText } from "./settings.js";
 import { ljNow } from "./goal-reminder.js";
 import { promoEndingEmail, renewalEmail, schoolSubEndEmail, planChangeEmail, allowanceEmail } from "./email.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { rang } from "../../public/stopnja.js";
 import { parentFromMeta, purchaseMismatch, logSafe } from "./ponoven-id.js";
 import { NO_PRICE_AGE } from "../placila/ponudbe.js";

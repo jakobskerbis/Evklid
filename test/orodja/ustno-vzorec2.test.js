@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import {
   lessonQuestions, questionProblem, keyPoints, finalResult, practiceQuestion, pruneNumbers, pruneNames, resultStatus, reviewed, reviewFile, textHash, REF_RE, ORIGIN_RE, foreignName,
 } from "../../server/orodja/ustno.js";
-import { loadLesson } from "../../server/textbook.js";
-import { getTopic } from "../../server/curriculum.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import fs from "node:fs";
 import path from "node:path";
 

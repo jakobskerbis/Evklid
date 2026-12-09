@@ -8,8 +8,8 @@
 // - izvoz in prenos napredka na drugo šolo sta vedno zastonj (GDPR čl. 20), tudi brez licence.
 // Pravice (kaj šolska licenca odklene) računa server/placila/pravice.js z `schoolAccess()` od tu.
 import crypto from "node:crypto";
-import { getPath, getTopic, baseTopicIds } from "../curriculum.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { getPath, getTopic, baseTopicIds } from "../vsebina/curriculum.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { VAT_RATE, freeStudentMonthlyUsd } from "./plans.js";
 import { nameHasContact, NAME_CONTACT_ERROR, stripInvisible } from "../../public/ime-skupine.js";
 

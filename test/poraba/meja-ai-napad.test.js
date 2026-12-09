@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { withAccounts, META } from "../pomocniki/racuni-pomoc.js";
 import { modeParams, costUsd, supportsFallback } from "../../server/claude.js";
-import { replyReserveUsd } from "../../server/meje-ai.js";
+import { replyReserveUsd } from "../../server/poraba/meje-ai.js";
 import { passCapUsd } from "../../server/accounts/plans.js";
 
 const DAY = 86400000;
@@ -15,7 +15,7 @@ const bytes = (s) => Buffer.byteLength(typeof s === "string" ? s : JSON.stringif
 const textBytes = (content) =>
   typeof content === "string" ? bytes(content) : (content || []).reduce((a, b) => a + (b.type === "text" ? bytes(b.text) : b.type === "image" ? 4800 : bytes(b)), 0);
 
-// Najdražji odgovor, ki ga API sploh lahko vrne za te parametre (gl. server/meje-ai.js, rezerva klica).
+// Najdražji odgovor, ki ga API sploh lahko vrne za te parametre (gl. server/poraba/meje-ai.js, rezerva klica).
 // Ves vhod zapisan v predpomnilnik za 1 h (2× cena vhoda), izhod = max_tokens; s strežniškim nadomestnim modelom
 // (fallback, ne Haiku) še zavrnjen poskus enake cene (extra_cost_usd, pregled #462 S6).
 function worstUsage({ system, messages, tools, mode, fallback = false }) {
@@ -121,7 +121,7 @@ for (const paket of PAKETI) {
         const opis = JSON.stringify(app.locals.usage.capsFor(kid.id).map((c) => [c.key, c.code]));
         assert.match(opis, paket.paket, `${paket.ime}: meje ${opis}`);
         if (paket.ne) assert.doesNotMatch(opis, paket.ne, `${paket.ime}: meje ${opis}`);
-        // Brezplačni rep naročnika je razporejen po dnevih (server/usage.js tailToday, j 2026-11-17): zadnji dan obdobja
+        // Brezplačni rep naročnika je razporejen po dnevih (server/poraba/usage.js tailToday, j 2026-11-17): zadnji dan obdobja
         // je ves preostali rep današnji del, zato tu ustavi le trda meja v $, ki jo ta test preverja.
         app.locals.usage.periodEndOf = () => new Date(Math.ceil((Date.now() + 1) / DAY) * DAY).toISOString();
         // Malo prostora (0,10 $): napad mora mejo res doseči, ne glede na velikost paketa.

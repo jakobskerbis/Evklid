@@ -3,9 +3,9 @@ name: Evklid CodeQL
 queries:
   - uses: security-extended
 paths-ignore:
-  - server/university-extra.js
+  - server/vsebina/university-extra.js
   - server/practice/generators
-  - server/exam-papers-si.js
+  - server/izpiti/exam-papers-si.js
   - public/i18n
   - public/games/subjects
   - public/3d/modeli

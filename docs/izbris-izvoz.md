@@ -32,7 +32,7 @@ Ostane in še kaže na id: `ai_holds` (rezervacija klica v teku; pobriše jo kon
 `guest_invites.created_by` (povabilo ustvari skrbnik aplikacije).
 
 Ista pot (`server/accounts/izbris.js` `eraseAccount`/`eraseProfiles`) velja še za (#747, pregled 2):
-- **samodejni izbris nepotrjenega računa** (`server/zasebnost.js` `deleteStaleUnverified`): brez profilov 30 dni po
+- **samodejni izbris nepotrjenega računa** (`server/varnost/zasebnost.js` `deleteStaleUnverified`): brez profilov 30 dni po
   registraciji brez veljavne seje (kot prej); s profili 30 dni brez dejavnosti (vprašanja, dogodki učenja, točke,
   odprtje profila na napravi), seja tu ne šteje;
 - **prevzem nepotrjenega računa** (»Računa nisem ustvaril jaz«, novo geslo prek e-pošte, prijava z Apple): izbrišejo se
@@ -109,7 +109,7 @@ Izbrisani podatki ostanejo v kopijah, dokler kopije ne potečejo:
   dnevno čiščenje po rokih hrambe (tudi z `EVKLID_BACKUPS=0`);
 - **baza pred obnovo** (`<baza>.pred-obnovo-*`, za razveljavitev obnove): 14 dni (+ 7 dni posnetka diska).
 
-**Seznam izbrisov** (`<mapa baze>/<ime>-izbrisi.json`, `server/kopije.js`, `server/accounts/izbris.js`): vsak izbris
+**Seznam izbrisov** (`<mapa baze>/<ime>-izbrisi.json`, `server/varnost/kopije.js`, `server/accounts/izbris.js`): vsak izbris
 računa ali profila (tudi samodejni) zapiše id in čas nastanka vrstice (`created_at`) ter čas izbrisa, brez e-naslova,
 imena ali vsebine. Datoteka je zunaj baze, zato je obnova baze ne vrne nazaj. Ob vsakem zagonu, preden strežnik sprejme
 zahteve, se izbrisi ponovijo za vrstice, ki so spet v bazi (vse poti obnove: `obnovi-kopijo.js`, `--razveljavi`, kopija
@@ -123,14 +123,14 @@ se ne zapišejo: po obnovi jih isto dnevno čiščenje izbriše znova.
 
 Popravljeno 16. 11. 2026 (j je izbral »vse v bazi«; test vsake je v oklepaju):
 
-1. Ročne varnostne kopije so imele samo omejitev števila: zdaj se pobrišejo po 22 dneh (`server/kopije.js`
+1. Ročne varnostne kopije so imele samo omejitev števila: zdaj se pobrišejo po 22 dneh (`server/varnost/kopije.js`
    `MANUAL_MAX_DAYS`, `pocistiStare`), tudi z `EVKLID_BACKUPS=0`; tudi baza pred obnovo se zdaj briše v dnevnem
    čiščenju, ne samo ob zagonu (`test/varnost/kopije.test.js`).
 2. Knjiga porabe AI šole (`ai_school_use`) je obdržala id izbrisanega profila: sprožilec ob izbrisu profila ga nastavi
    na `NULL`, ob zagonu enkrat še za prej izbrisane (`server/db.js`; `test/accounts/izbris-vse.test.js`).
 3. Ena pokvarjena vrstica je skrila ves razdelek `pilot` v izvozu: vsak del je zdaj posebej, pokvarjen seznam težav
    gre v izvoz kot besedilo (`test/pilot/pilot-naloge.test.js`).
-4. Predpomnjeni odgovori (`answer_cache`) se po 30 dneh izbrišejo v dnevnem čiščenju (`server/zasebnost.js`
+4. Predpomnjeni odgovori (`answer_cache`) se po 30 dneh izbrišejo v dnevnem čiščenju (`server/varnost/zasebnost.js`
    `RETENTION.answerCacheDays`; `test/varnost/varnost.test.js`).
 5. Dnevni števec varnostnih pregledov (`kv` `varnost_<dan>_<profil>`) se izbriše s profilom (`server/db.js`;
    `test/accounts/izbris-vse.test.js`).

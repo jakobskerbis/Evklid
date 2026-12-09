@@ -3389,7 +3389,7 @@ export default {
   "ai.left": "Podrobne razlage v tem obdobju: še {n}",
   "ai.low": "V tem obdobju je porabljenih 80 % podrobnih razlag.",
   "ai.out": "Podrobne razlage za to obdobje so porabljene. Inštruktor odgovarja naprej v hitrem načinu.",
-  // nad mejo paketa: do konca obdobja (naročnina: od dneva plačila; pilot: koledarski mesec) vsak dan kot brezplačni paket (server/usage.js tailToday)
+  // nad mejo paketa: do konca obdobja (naročnina: od dneva plačila; pilot: koledarski mesec) vsak dan kot brezplačni paket (server/poraba/usage.js tailToday)
   "ai.then": "Ko porabiš še hitri način, imaš do konca obdobja vsak dan vprašanja kot v brezplačnem paketu.",
   "ai.tail": "Podrobne razlage in hitri način za to obdobje so porabljeni. Do konca obdobja imaš vsak dan vprašanja za inštruktorja kot v brezplačnem paketu.",
   "ai.buy": "Dokupi razlage",
@@ -3520,7 +3520,7 @@ export default {
   "pay.secureCancel": "Plačilo poteka varno prek Stripe. Naročnino lahko kadar koli prekličeš.",
   "pay.trialKept": "Preostanek preizkusa se ohrani: prvo plačilo bo šele po njegovem koncu.",
   "pay.pricesDraft": "Cene v lokalni valuti so predlog (razvojna različica).",
-  // Inštruktor ne odgovori (server/usage.js BLOCK_TEXT, isto besedilo): odjemalec pokaže ključ iz odgovora 429.
+  // Inštruktor ne odgovori (server/poraba/usage.js BLOCK_TEXT, isto besedilo): odjemalec pokaže ključ iz odgovora 429.
   "block.daily": "Današnja vprašanja za inštruktorja so porabljena ({n} na dan). Jutri jih spet dobiš. Do takrat lahko neomejeno vadiš v Vadnici.",
   "block.creditOut": "Inštruktor je za nekaj minut nedosegljiv (dobroimetje za AI je porabljeno). Vadnica in razlage tem delujejo naprej.",
   "block.freeTailTopup": "V tem obdobju paketa si porabil vsa vprašanja za inštruktorja. Z dokupom porabe v zavihku Račun lahko nadaljuješ takoj, sicer z novim obdobjem paketa. Vadnica in razlage tem delujejo naprej.",
@@ -4013,7 +4013,7 @@ export default {
   "orders.note": "Opomba",
   "orders.proforma": "Predračun",
   "orders.hint": "Končni e-račun (e-SLOG) izstavite iz računovodskega programa ali prek ponudnika e-računov, ki ga pošlje v UJP. Predračun natisnete ali shranite kot PDF. Stran za šole:",
-  // gradiva ob lekciji (server/gradiva.js)
+  // gradiva ob lekciji (server/vsebina/gradiva.js)
   "gr.povzetek": "Povzetek na eni strani",
   "gr.delovni": "Delovni list z rešitvami",
   "gr.noVoice": "Ta naprava nima slovenskega glasu za branje. Poskusi v brskalniku Edge ali dodaj slovenski glas v nastavitvah naprave.",

@@ -27,7 +27,7 @@ test("hint ladder: data → formula → first step", () => {
 
 test("hint endpoint logic: steps open one by one, mark the task as helped", async () => {
   const { openDb } = await import("../../server/db.js");
-  const { Progress } = await import("../../server/progress.js");
+  const { Progress } = await import("../../server/napredek/progress.js");
   const store = openDb(":memory:");
   const p = new Progress(store);
   const s = store.createStudent("Ana");

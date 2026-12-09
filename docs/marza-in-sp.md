@@ -47,7 +47,7 @@ ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso 
 
 Pravilo »marža ≥ 75 %« (j, 4. 11.) se v kodi računa tako (`server/accounts/plans.js`, test `test/placila/stopnje-cene.test.js`):
 cena − Stripe (1,5 % + 0,25 € na plačilo) − strežnik (0,30 € na profil na mesec) − ves zajamčeni AI paketa (trda meja,
-`server/meje-ai.js`), brez DDV, 1 $ = 0,92 €. Zajamčeni AI je **najslabši** primer: učenec, ki porabi vso mejo. Tipični
+`server/poraba/meje-ai.js`), brez DDV, 1 $ = 0,92 €. Zajamčeni AI je **najslabši** primer: učenec, ki porabi vso mejo. Tipični
 učenec porabi manj (točka 21: pravi podatki iz pilota).
 
 Zajamčeni AI na profil na mesec: OŠ 1,9 $ (letno 1,7 $), SŠ 2,9 $ (letno 2,3 $ od 25. 11., ko je letna cena SŠ 129 €; 19.–25. 11. 99 € in 1,7 $), faks 4,452 $ (3,693 $).

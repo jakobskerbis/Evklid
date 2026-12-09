@@ -24,7 +24,7 @@ const P = path.posix;
 
 // Besedilne datoteke, v katerih iščemo poti. Velike podatkovne datoteke brez poti preskočimo.
 const BESEDILO = /\.(m?js|cjs|tsx?|json|md|ya?ml|html|css|sh|py|bat|command|txt|toml|lean)$|(^|\/)(Dockerfile|CLAUDE\.md|\.gitignore|\.dockerignore|\.env\.example)$/;
-const PRESKOCI = /(^|\/)(node_modules|\.git)\/|^content\/lessons\/|^server\/university-extra\.js$|package-lock\.json$|\.min\.js$/;
+const PRESKOCI = /(^|\/)(node_modules|\.git)\/|^content\/lessons\/|^server\/vsebina\/university-extra\.js$|package-lock\.json$|\.min\.js$/;
 const NAJVEC = 3 * 1024 * 1024;
 // Datoteke, ki jih po CLAUDE.md spreminja samo njihova nit (kalkulator; UI/UX; Zvezek in skener po docs/koordinacija.md).
 // Orodje jih ne premika, ne premika ničesar vanje in vanje ne piše: zastarele poti v komentarjih izpiše; če bi

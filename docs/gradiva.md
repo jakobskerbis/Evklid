@@ -1,11 +1,11 @@
 # Learning material types (gradiva)
 
 j's brief point 7 (2026-10-30), design doc »Evklid Osebno poleg šolske licence«, table »Vrste gradiv«.
-English on purpose: agents read this file. Code: `server/gradiva.js`, `server/govor.js`, `public/gradiva.js`.
+English on purpose: agents read this file. Code: `server/vsebina/gradiva.js`, `server/vsebina/govor.js`, `public/gradiva.js`.
 
 ## Access
 
-One function decides: `canUse(student, vrsta, topicId)` in `server/gradiva.js`. `free` types (made from
+One function decides: `canUse(student, vrsta, topicId)` in `server/vsebina/gradiva.js`. `free` types (made from
 the free textbook text, no cost) are for everyone; topic materials follow `lessonInteractive` from
 `server/placila/pravice.js` (school licence: its subjects and grades; Osebno: all); the weak-topic
 worksheet is Osebno only. Locked materials are hidden in the lesson; offers belong to the offers work (brief point 3).

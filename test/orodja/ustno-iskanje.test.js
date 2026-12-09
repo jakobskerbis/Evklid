@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { getPath, pathKeyFor } from "../../server/curriculum.js";
+import { getPath, pathKeyFor } from "../../server/vsebina/curriculum.js";
 import SL from "../../public/ustno/besedila/sl.js";
 
 const require = createRequire(import.meta.url);

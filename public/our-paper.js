@@ -1,4 +1,4 @@
-// Naša pola v slogu pretekle pole NPZ ali mature (server/our-papers.js, content/exam-papers): naloge napiše Evklid
+// Naša pola v slogu pretekle pole NPZ ali mature (server/izpiti/our-papers.js, content/exam-papers): naloge napiše Evklid
 // (AI) z enako zgradbo, kot jo ima izvirna pola RIC, nikoli njenega besedila. Odpre se čez cel zaslon kot
 // pregledovalnik prenesene pole (public/paper-viewer.js, isti razredi .pv). Izbirne odgovore učenec označi z dotikom,
 // rešitve (odgovor, razlaga na več načinov, točkovanje, pogosta napaka) so samo na koncu (»Preveri rešitve«); tam
@@ -17,7 +17,7 @@ const label = partKey;
 // Izris delov naše pole (tudi za poskusni izpit, public/poskusna-pola.js): slike, naslovi izpitnih pol in delov,
 // besedilo dela (vprašanje) in rešitev (odgovor, načini, točkovanje, pogosta napaka).
 export function izrisPole(paper, rich) {
-  // Figure preveri že strežnik (server/our-papers.js, validatePaper); DOMPurify (globalen, public/rich.js) še enkrat.
+  // Figure preveri že strežnik (server/izpiti/our-papers.js, validatePaper); DOMPurify (globalen, public/rich.js) še enkrat.
   // Profil svg odstrani <use>; dovolimo ga kot strežnik, a samo z notranjo povezavo (href="#oznaka").
   let figNo = 0;
   const clean = (svg) => {
@@ -313,7 +313,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   return el;
 }
 
-// ---------- Poskusni izpit na naši poli (server/poskusna-pola.js) ----------
+// ---------- Poskusni izpit na naši poli (server/izpiti/poskusna-pola.js) ----------
 // Ena izpitna pola s pravim časom: najprej uvod (čas, točke, pripomočki), nato pisanje brez rešitev (ura teče
 // tudi, ko je pola zaprta), nato ocenjevanje po točkovniku (0 … točke dela), nato rezultat po temah z gumbom Vadi.
 // paper, title, rich kot zgoraj (izpitne pole za uvod: simPolas, public/our-paper-key.js); store: { get() → stanje

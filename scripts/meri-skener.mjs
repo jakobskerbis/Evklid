@@ -9,7 +9,7 @@
 // Prepise oceni samodejno (scripts/sken-ocena.mjs): besedilo (vsa števila in operacije, besede), figure/more/tasks,
 // branje prve in vseh nalog, ali je rešitev pravilna in ali jo je preverila koda.
 // Ne piše v pravo bazo in ne v docs/. Pred vsakim klicem rezervira najslabši strošek klica (kot poti v server/scan.js,
-// server/meje-ai.js imageCallReserveUsd / callMaxUsd) in se ustavi, preden bi strošek presegel --max-usd.
+// server/poraba/meje-ai.js imageCallReserveUsd / callMaxUsd) in se ustavi, preden bi strošek presegel --max-usd.
 //   node scripts/meri-skener.mjs [--max-usd 2] [--naloge s01-kvadratna,f03-vezje] [--mapa <mapa>] [--suho] [--preizkus]
 //   --naloge    samo te slike (id iz naloge.json), npr. za drugi del meritve
 //   --mapa      mapa z naloge.json in slikami (privzeto test/fixtures/sken; prave fotografije: scripts/sken-fotografije.mjs --mapa)
@@ -67,12 +67,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-skener-"));
 process.env.EVKLID_DB = path.join(tmp, "meritev.db");
 // Preverjanje kartic v ozadju ni del skenerja: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
-// Brez mesečnega proračuna (server/proracun.js budgetMode), kot pri drugih meritvah.
+// Brez mesečnega proračuna (server/poraba/proracun.js budgetMode), kot pri drugih meritvah.
 process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { isMockMode, MODEL, MODEL_MID } = await import("../server/claude.js");
-const { callMaxUsd, imageCallReserveUsd } = await import("../server/meje-ai.js");
+const { callMaxUsd, imageCallReserveUsd } = await import("../server/poraba/meje-ai.js");
 const { READ_PROMPT, TASK_READ_PROMPT, readLangLine, SOLVE_ATTEMPTS } = await import("../server/scan.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 const { solve, prep } = await import("../public/scan/solvecore.js");

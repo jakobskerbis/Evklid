@@ -84,8 +84,8 @@ na delovnem mestu in v izobraževalnih ustanovah) in na GDPR čl. 9 (podatki o z
   nimajo licenc (ponudba za šole je zamrznjena, točka 37). Ocena pregledovalca in ta razlaga nista pravni nasvet:
   potrdi pravnik ob DPIA.
 
-**Podatki.** Oznaka je šifrirana v bazi (`server/crypto-polje.js`, oznake so poravnane, da se iz baze ne vidi, katera
-je stiska), pri stiski se tema pogovora ne shrani (`server/db.js`), oznaka se po 90 dneh izbriše (`server/zasebnost.js`,
+**Podatki.** Oznaka je šifrirana v bazi (`server/varnost/crypto-polje.js`, oznake so poravnane, da se iz baze ne vidi, katera
+je stiska), pri stiski se tema pogovora ne shrani (`server/db.js`), oznaka se po 90 dneh izbriše (`server/varnost/zasebnost.js`,
 `flagDays`). Oznaka je lahko podatek o zdravju (GDPR čl. 9). **Za pravnika:** podlaga je verjetno čl. 9(2)(c)
 (zaščita življenjskih interesov, ko oseba ne more dati privolitve) za takojšnje okno s pomočjo in obvestilo skrbniku;
 za hrambo 90 dni in pregled skrbnika pa izrecna privolitev staršev ali učenca nad 15 let ob registraciji. To mora v

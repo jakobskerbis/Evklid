@@ -7,12 +7,12 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { pilotTasksReport, pilotTasksMarkdown, TOTAL, XP, SCAN_CONDITIONS, PHOTO_DAILY_MAX, photoAllowed } from "../../server/pilot/pilot-naloge.js";
 import { Leagues } from "../../server/igre/leagues.js";
-import { withoutPilotPhotos } from "../../server/kopije.js";
+import { withoutPilotPhotos } from "../../server/varnost/kopije.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { runRetention } from "../../server/zasebnost.js";
+import { runRetention } from "../../server/varnost/zasebnost.js";
 import SL from "../../public/i18n/sl.js";
 
 const IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";

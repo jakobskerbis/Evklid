@@ -14,7 +14,7 @@
 // ta iz kataloga poskusov in modelov (server/odpri.js); skupna je le oblika ovoja, ki je ena vrstica.
 import { cleanText } from "./accounts/settings.js";
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../public/sim/katalog.js";
-import { getTopic } from "./curriculum.js";
+import { getTopic } from "./vsebina/curriculum.js";
 import { allModels, atlasNames } from "./odpri.js";
 
 export const KONTEKST_TAG = "kontekst_ucenja";

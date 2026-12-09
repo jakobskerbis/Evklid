@@ -4,8 +4,8 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { lessonForQuestion, lessonNote, terms, LESSON_NOTE_HEAD } from "../../server/lekcija-za-vprasanje.js";
 import { isHiddenNote } from "../../server/skrite-opombe.js";
-import { listPaths, topicOrder, getTopic } from "../../server/curriculum.js";
-import { loadLesson } from "../../server/textbook.js";
+import { listPaths, topicOrder, getTopic } from "../../server/vsebina/curriculum.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
 import { transcript } from "../../server/povzetek.js";
 
 const os = (subject, g) => ({ subject, educational_track: "OSNOVNA_SOLA", curriculum_level: `${g}. razred` });

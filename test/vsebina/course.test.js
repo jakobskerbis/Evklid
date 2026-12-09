@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { pathKeyFor } from "../../server/curriculum.js";
+import { pathKeyFor } from "../../server/vsebina/curriculum.js";
 
 const uni = { educational_track: "UNIVERZA", study_program: "UM-FKKT-KI", curriculum_level: "1. letnik" };
 
@@ -23,7 +23,7 @@ test("fakulteta: predmet iz predmetnika izbrane smeri določi učno pot in predm
 });
 
 test("predmetnik OŠ: v 6. in 7. razredu naravoslovje namesto fizike in kemije", async () => {
-  const { getPath, getTopic, baseTopicIds } = await import("../../server/curriculum.js");
+  const { getPath, getTopic, baseTopicIds } = await import("../../server/vsebina/curriculum.js");
   const six = normalizeSettings({ educational_track: "OSNOVNA_SOLA", curriculum_level: "6. razred", subject: "FIZ" });
   assert.equal(six.subject, "NAR");
   assert.equal(pathKeyFor(six), "NAR-OS-6");

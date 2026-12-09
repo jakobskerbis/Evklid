@@ -3,7 +3,7 @@
 // Uporaba: node scripts/check-gradivo.js [-q] [datoteke …]   (brez datotek: vse v content/gradiva)
 import fs from "node:fs";
 import path from "node:path";
-import { checkGradivo, GRADIVA_DIR, FORMATS } from "../server/gradiva-vsebina.js";
+import { checkGradivo, GRADIVA_DIR, FORMATS } from "../server/vsebina/gradiva-vsebina.js";
 
 const args = process.argv.slice(2);
 const quiet = args.includes("-q");

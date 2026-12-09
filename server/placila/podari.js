@@ -10,7 +10,7 @@
 //    Do s.p. deluje samo v testnem načinu Stripa, kot vsa plačila.
 import { levelPlanFor } from "../accounts/plans.js";
 import { newCode } from "./darila.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BIRTH_MISSING_PAY } from "../accounts/age.js";
 import { insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, livePayBlocked, LIVE_BLOCKED } from "../accounts/potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";

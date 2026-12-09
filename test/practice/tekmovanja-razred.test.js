@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { getPath } from "../../server/curriculum.js";
-import { MIN_YEAR, minYear, topicsForYear } from "../../server/competition.js";
+import { getPath } from "../../server/vsebina/curriculum.js";
+import { MIN_YEAR, minYear, topicsForYear } from "../../server/izpiti/competition.js";
 
 const KEYS = ["MAT-TEK-OS", "MAT-TEK-SS", "FIZ-TEK-OS", "FIZ-TEK-SS", "KEM-TEK-OS", "KEM-TEK-SS"];
 const idsOf = (key) => getPath(key).units.flatMap((u) => u.topics.map((t) => t.id));

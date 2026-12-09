@@ -5,7 +5,7 @@
 // Enkrat na družino (račun in e-naslov). Samo OŠ in SŠ (lestvica 1–5), samo naročnina prek Stripa.
 // Do s.p. vse deluje samo v testnem načinu Stripa, kot ostala plačila.
 import { createHash } from "node:crypto";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BIRTH_MISSING_PAY } from "../accounts/age.js";
 
 export const GUARANTEE = { enrollDays: 14, weeks: 8, minDays: 3, claimDays: 60 };

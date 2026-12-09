@@ -1,6 +1,6 @@
 // Nastavitve učenca (nadzorna plošča) in njihovo preverjanje.
-import { PROGRAMS, UNI_PATHS } from "../university-data.js";
-import { ALL_SUBJECTS, SCHOOL_SUBJECTS, REGIONAL_SUBJECTS, subjectForLevel } from "../subjects.js";
+import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
+import { ALL_SUBJECTS, SCHOOL_SUBJECTS, REGIONAL_SUBJECTS, subjectForLevel } from "../vsebina/subjects.js";
 import { LANGUAGE_CODES, DEFAULT_LANGUAGE } from "../../public/i18n/languages.js";
 import { cleanInterests, NEWS_LEVELS, NEWS_LANGS } from "../../public/interests.js";
 import { cleanDialect } from "../../public/dialects.js";
@@ -28,7 +28,7 @@ export const ENUMS = {
   news_lang: NEWS_LANGS,
   // Stikalo »Skrij igre« (j, 2. 11. 2026): off skrije razdelek Igre na vseh napravah profila.
   games: ["on", "off"],
-  // Slovnični spol, v katerem inštruktor piše učencu (j, 18. 11. 2026; »« = po imenu, server/ime-oznaka.js).
+  // Slovnični spol, v katerem inštruktor piše učencu (j, 18. 11. 2026; »« = po imenu, server/varnost/ime-oznaka.js).
   // Namesto imena gre k ponudniku AI samo spol.
   gender: ["", "m", "z"],
 };

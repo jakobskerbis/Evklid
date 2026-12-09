@@ -86,7 +86,7 @@ const LESSON_STEPS_NOW = 2;
 test("lekcija: prvi izris naredi največ 2 koraka, ostali se izrišejo v ozadju ali ob skoku", async (t) => {
   const { createRequire } = await import("node:module");
   const http = await import("node:http");
-  const { lessonView } = await import("../../server/textbook.js");
+  const { lessonView } = await import("../../server/vsebina/textbook.js");
   let playwright = null;
   try {
     playwright = createRequire(import.meta.url)("playwright");

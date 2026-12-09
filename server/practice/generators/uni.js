@@ -1,9 +1,9 @@
 // Generatorji nalog za fakultetne predmete (1. stopnja).
-// Teme so določene po naslovu (glej server/university-data.js), zato isti
+// Teme so določene po naslovu (glej server/vsebina/university-data.js), zato isti
 // generator velja za vse predmete in fakultete, ki imajo to temo.
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
-import { uniTopicIds } from "../../curriculum.js";
+import { uniTopicIds } from "../../vsebina/curriculum.js";
 
 const G = 9.81;
 const R = 8.314;
