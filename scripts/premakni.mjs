@@ -288,7 +288,8 @@ export function korenskiVzorec(dat, mape = new Map()) {
     map.set(a + "/", b + "/");
   }
   // Ista pot v regularnem izrazu (/test\/a\.test\.js/).
-  const ubezi = (x) => x.replace(/[/.]/g, "\\$&");
+  // (Poti v gitu nimajo »\\«; ubežimo ga vseeno, da je izraz pravilen za vsak niz.)
+  const ubezi = (x) => x.replace(/[\\/.]/g, "\\$&");
   for (const [a, b] of [...map]) map.set(ubezi(a), ubezi(b));
   if (!map.size) return { re: null, map };
   const kljuci = [...map.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
