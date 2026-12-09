@@ -100,7 +100,7 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
 
   let h = lupina;
   // Glava poti (app.js loadPath): šola ima stalno pot (izbira je skrita), napis razreda in povezavo na nižje razrede.
-  h = zamenjaj(h, '<div class="path-head">', '<div class="path-head fixed">');
+  h = zamenjaj(h, '<div class="path-head" data-ne-prekrij>', '<div class="path-head fixed" data-ne-prekrij>');
   h = element(h, "path-select", { html: own ? `<option value="${own.key}" selected>${izris.esc(own.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""))}</option>` : "" });
   h = element(h, "path-level", { html: izris.esc(izris.pathLevelText(t, own, p, jezik.rtl)) });
   h = element(h, "path-lower", { hidden: own ? paths.indexOf(own) < 1 : !paths.length });
@@ -110,8 +110,9 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
   // Ponudba »cilj matura« za star profil maturanta (app.js renderGoal; brez cilja in datuma, zato brez dnevnega opomnika).
   const ponudba = izris.maturaPonudbaHtml(t, st);
   if (ponudba) h = element(h, "goal-reminder", { html: ponudba, hidden: false });
-  // Kartice pred načini učenja (#xp-card, #schedule-card, #stage-card) v vrstnem redu stopnje, mnenje in namestitev tik
-  // pod #xp-card (public/zacetna.js uvrstiKartice): iz lupine vzamemo prazna mesta, jih napolnimo in vstavimo pred #modebar.
+  // Kartice pod načini učenja (#xp-card, #schedule-card, #stage-card) v vrstnem redu stopnje, mnenje in namestitev tik
+  // pod #xp-card (public/zacetna.js uvrstiKartice): iz lupine vzamemo prazna mesta, jih napolnimo in vstavimo za
+  // #goal-modes, na konec .path-side (j, 9. 12. 2026: načini učenja so vidni brez drsenja).
   const mesto = (id) => {
     const m = new RegExp(`\\n *<div id="${id}"[^>]*></div>`).exec(h);
     if (!m) throw new Error(`pot-takoj: ni #${id}`);
@@ -135,7 +136,10 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
   kartica["schedule-card"] = element(mesto("schedule-card"), "schedule-card", { html: k.html, hidden: false, attrs: k.empty ? ' data-pogoj="sch"' : "" });
   const stage = izris.stageCardHtml(level, { games, exams: siExams, schedule: sch.schedule, t, esc: izris.esc });
   kartica["stage-card"] = element(mesto("stage-card"), "stage-card", { html: stage, hidden: !stage });
-  h = zamenjaj(h, '<nav id="modebar"', `${izris.vrstniRed(level, sch.schedule).map((id) => kartica[id]).join("")}<nav id="modebar"`);
+  const gmKonec = /<nav id="goal-modes"[^>]*><\/nav>/.exec(h);
+  if (!gmKonec) throw new Error("pot-takoj: ni #goal-modes");
+  const za = gmKonec.index + gmKonec[0].length;
+  h = h.slice(0, za) + izris.vrstniRed(level, sch.schedule).map((id) => kartica[id]).join("") + h.slice(za);
   // Načini učenja (app.js refreshModes, setCardsDue): značke.
   h = element(h, "modebar", { cls: "modes vr-row", attrs: ' data-sortable="modebar"' });
   const znacka = (mode, n, title) => {

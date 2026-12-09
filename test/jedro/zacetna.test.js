@@ -25,35 +25,11 @@ test("vrstni red kartic po stopnji; SŠ da Urnik na vrh samo ob testu v 14 dneh"
   for (const order of Object.values(VRSTNI_RED)) assert.deepEqual([...order].sort(), ["schedule-card", "stage-card", "xp-card"]);
 });
 
-test("uvrstiKartice premakne kartice pred izbiro načina, ostale pusti nad njimi", () => {
-  // Najmanjši nadomestek za DOM: seznam otrok z insertBefore.
-  const kids = ["goal-line", "level-card", "xp-card", "schedule-card", "stage-card", "modebar"].map((id) => ({ id }));
+// Najmanjši nadomestek za DOM: seznam otrok z insertBefore (anchor null = na konec).
+function lazniSide(ids) {
+  const kids = ids.map((id) => ({ id }));
   const side = {
-    querySelector: (sel) => kids.find((k) => `#${k.id}` === sel) || null,
-    insertBefore(el, anchor) {
-      kids.splice(kids.indexOf(el), 1);
-      kids.splice(kids.indexOf(anchor), 0, el);
-    },
-  };
-  for (const k of kids) {
-    k.parentElement = side;
-    Object.defineProperty(k, "nextElementSibling", { get: () => kids[kids.indexOf(k) + 1] || null });
-  }
-  uvrstiKartice(side, VRSTNI_RED.FAKS);
-  assert.deepEqual(kids.map((k) => k.id), ["goal-line", "level-card", "stage-card", "schedule-card", "xp-card", "modebar"]);
-  uvrstiKartice(side, VRSTNI_RED.OS);
-  assert.deepEqual(kids.map((k) => k.id), ["goal-line", "level-card", "xp-card", "stage-card", "schedule-card", "modebar"]);
-  uvrstiKartice(null, VRSTNI_RED.OS); // brez pogleda ne pade
-  // Bližnjice cilja tik nad izbiro načina ostanejo tam (kartice gredo nadnje).
-  kids.splice(kids.findIndex((k) => k.id === "modebar"), 0, { id: "goal-modes", parentElement: side });
-  Object.defineProperty(kids.find((k) => k.id === "goal-modes"), "nextElementSibling", { get: () => kids[kids.findIndex((k) => k.id === "goal-modes") + 1] || null });
-  uvrstiKartice(side, VRSTNI_RED.FAKS);
-  assert.deepEqual(kids.map((k) => k.id).slice(-5), ["stage-card", "schedule-card", "xp-card", "goal-modes", "modebar"]);
-});
-
-test("uvrstiKartice: mnenje in namestitev tik pod današnjim treningom, nikoli nad njim", () => {
-  const kids = ["goal-line", "feedback-card", "install-card", "xp-card", "schedule-card", "stage-card", "modebar"].map((id) => ({ id }));
-  const side = {
+    kids,
     querySelector: (sel) => kids.find((k) => `#${k.id}` === sel) || null,
     insertBefore(el, anchor) {
       kids.splice(kids.indexOf(el), 1);
@@ -64,10 +40,31 @@ test("uvrstiKartice: mnenje in namestitev tik pod današnjim treningom, nikoli n
     k.parentElement = side;
     Object.defineProperty(k, "nextElementSibling", { get: () => kids[kids.indexOf(k) + 1] || null });
   }
+  return side;
+}
+
+test("uvrstiKartice: kartice pod izbiro načina in bližnjicami cilja, ostale ostanejo nad njimi", () => {
+  // j, 9. 12. 2026: načini učenja so vidni brez drsenja, zato so kartice pod njimi.
+  const side = lazniSide(["goal-line", "level-card", "modebar", "goal-modes", "xp-card", "schedule-card", "stage-card"]);
+  const ids = () => side.kids.map((k) => k.id);
+  uvrstiKartice(side, VRSTNI_RED.FAKS);
+  assert.deepEqual(ids(), ["goal-line", "level-card", "modebar", "goal-modes", "stage-card", "schedule-card", "xp-card"]);
+  uvrstiKartice(side, VRSTNI_RED.OS);
+  assert.deepEqual(ids(), ["goal-line", "level-card", "modebar", "goal-modes", "xp-card", "stage-card", "schedule-card"]);
+  uvrstiKartice(null, VRSTNI_RED.OS); // brez pogleda ne pade
+  // Tudi iz starega vrstnega reda (kartice nad načini, npr. star predpomnjen index.html) gredo kartice pod načine.
+  const star = lazniSide(["goal-line", "xp-card", "schedule-card", "stage-card", "goal-modes", "modebar"]);
+  uvrstiKartice(star, VRSTNI_RED.SS);
+  assert.deepEqual(star.kids.map((k) => k.id), ["goal-line", "goal-modes", "modebar", "xp-card", "schedule-card", "stage-card"]);
+});
+
+test("uvrstiKartice: mnenje in namestitev tik pod današnjim treningom, nikoli nad njim", () => {
+  const side = lazniSide(["goal-line", "modebar", "goal-modes", "feedback-card", "install-card", "xp-card", "schedule-card", "stage-card"]);
+  const ids = () => side.kids.map((k) => k.id);
   uvrstiKartice(side, VRSTNI_RED.SS);
-  assert.deepEqual(kids.map((k) => k.id), ["goal-line", "xp-card", "feedback-card", "install-card", "schedule-card", "stage-card", "modebar"]);
+  assert.deepEqual(ids(), ["goal-line", "modebar", "goal-modes", "xp-card", "feedback-card", "install-card", "schedule-card", "stage-card"]);
   uvrstiKartice(side, VRSTNI_RED.SS_TEST);
-  assert.deepEqual(kids.map((k) => k.id), ["goal-line", "schedule-card", "stage-card", "xp-card", "feedback-card", "install-card", "modebar"]);
+  assert.deepEqual(ids(), ["goal-line", "modebar", "goal-modes", "schedule-card", "stage-card", "xp-card", "feedback-card", "install-card"]);
 });
 
 test("stageRows: kar odpre kartica stopnje, bližnjice cilja ne ponovijo", () => {
@@ -107,14 +104,14 @@ test("kartica na vrhu Učne poti (skupna app.js in strežniku): Današnji trenin
   const xp = { total: 0, today: 0, goal: 50, week: 0, streak: 0 };
   const p = { next: { id: "t1", name: "Ulomki <1>" }, xp };
   const plain = xpCardHtml(t, { p, done: false, scan: true, games: false });
-  assert.match(plain, /class="hero">[^]*data-daily/);
+  assert.match(plain, /class="hero" data-ne-prekrij>[^]*data-daily/);
   assert.match(plain, /data-open="t1"[^]*Ulomki &lt;1&gt;/);
   assert.doesNotMatch(plain, /hero danes|data-danes/);
   // Brez koraka za danes (nič na vrsti, ni šibke teme) ostane Današnji trening.
   assert.equal(xpCardHtml(t, { p: { ...p, danes: { due: 0, review: 0, next: null, minutes: 15, odsoten: 0 } }, done: false, scan: true, games: false }), plain);
   const leto = new Date().getFullYear() + 1;
   const danes = xpCardHtml(t, { p: { ...p, danes: { due: 2, review: 6, next: { id: "t9", name: "Funkcije" }, minutes: 9, odsoten: 4 } }, done: false, scan: true, games: true, goalDate: `${leto}-05-29` });
-  assert.match(danes, /class="hero danes"[^]*data-danes-review/);
+  assert.match(danes, /class="hero danes" data-ne-prekrij[^]*data-danes-review/);
   assert.match(danes, /Matura\u00a0· še \d+ dni/);
   assert.match(danes, /class="danes-back"/, "po vsaj 3 dneh odsotnosti pozdrav");
   assert.match(danes, /data-scan-home[^]*class="next-row" data-daily[^]*data-dnevna[^]*xp-stats/, "Današnji trening kot vrstica pod skenerjem");
