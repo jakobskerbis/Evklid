@@ -1,11 +1,11 @@
-// Vaja po razlagi iz generatorjev (P1-3, del A; server/vaja-po-razlagi.js, blok <<ODPRI vaja="…">> v server/odpri.js).
+// Vaja po razlagi iz generatorjev (P1-3, del A; server/instruktor/vaja-po-razlagi.js, blok <<ODPRI vaja="…">> v server/instruktor/odpri.js).
 // Gumb »Podobna naloga« odpre nalogo iz Vadnice: samo tema z generatorjem, nikoli napačna tema, brez stikala nič.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { temaZVajo, vajaVklopljena } from "../../server/vaja-po-razlagi.js";
-import { resolveOpen, parseOpenBlocks } from "../../server/odpri.js";
-import { stripMeta } from "../../server/meta.js";
+import { temaZVajo, vajaVklopljena } from "../../server/instruktor/vaja-po-razlagi.js";
+import { resolveOpen, parseOpenBlocks } from "../../server/instruktor/odpri.js";
+import { stripMeta } from "../../server/instruktor/meta.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { generateTask } from "../../server/practice/index.js";
 

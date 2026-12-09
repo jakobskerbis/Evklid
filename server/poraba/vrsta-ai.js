@@ -5,7 +5,7 @@
 // eno sporočilo (povzetek, odgovor s krogi orodij, ponovni odgovor po sodbi, pregled, popravek) drži eno mesto. Ostali
 // čakajo po vrstnem redu prihoda (FIFO) in dobijo svoje mesto v vrsti takoj ob vstopu ter ob vsaki spremembi (največ
 // enkrat na razmikMs). Kdor čaka dlje od EVKLID_AI_VRSTA_MS (privzeto 90 s; 0 = brez čakanja), dobi isto napako kot ob
-// preobremenjenem ponudniku (529, server/claude.js errorText); prekinjena povezava zapusti vrsto takoj.
+// preobremenjenem ponudniku (529, server/instruktor/claude.js errorText); prekinjena povezava zapusti vrsto takoj.
 // Mesto se vedno sprosti (sprosti() je varna za večkratni klic; server/app.js jo kliče tudi v finally).
 // Vrsta je v procesu: en strežnik (Render), brez skupnega stanja med procesi.
 import "../env.js";

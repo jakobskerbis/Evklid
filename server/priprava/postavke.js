@@ -4,10 +4,10 @@
 // zapiskih se ne izvedejo. Klic brez orodij, samo JSON z omejeno dolžino. »Podprto z zapiski« ni »pravilno«: napačen
 // zapis v zapiskih lahko ostane (koda ujame le račune, ki jih zna preračunati).
 import crypto from "node:crypto";
-import { getClient, isMockMode, MODEL_MID } from "../claude.js";
+import { getClient, isMockMode, MODEL_MID } from "../instruktor/claude.js";
 import { callMaxUsd, systemTokens, messageTokens } from "../poraba/meje-ai.js";
 import { cleanNoteText } from "../orodja/zapiski.js";
-import { codeCheck } from "../verify.js";
+import { codeCheck } from "../instruktor/verify.js";
 import { izrise } from "./izseki.js";
 
 const env = (k, d) => process.env[k] || d;

@@ -6,7 +6,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
 import { privzetiCilj } from "../public/goal-data.js";
-import { Flashcards } from "./flashcards.js";
+import { Flashcards } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
 
@@ -250,7 +250,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
     );
     CREATE INDEX IF NOT EXISTS idx_msg_conv ON messages(conversation_id, id);
     CREATE INDEX IF NOT EXISTS idx_events_student ON events(student_id, created_at);
-    -- Sprotni povzetek starejšega dela dolgega pogovora (server/povzetek.js), šifriran; upto = število
+    -- Sprotni povzetek starejšega dela dolgega pogovora (server/instruktor/povzetek.js), šifriran; upto = število
     -- sporočil, ki jih povzetek pokrije. Izbriše se s pogovorom.
     CREATE TABLE IF NOT EXISTS conversation_summaries (
       conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,
@@ -287,7 +287,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       UPDATE ai_school_use SET student_id = NULL WHERE student_id = OLD.id;
     END;
     UPDATE ai_school_use SET student_id = NULL WHERE student_id IS NOT NULL AND student_id NOT IN (SELECT id FROM students);
-    -- Dnevni števec varnostnih pregledov profila (server/nujno.js, varnost_<dan>_<id>; najdba 5): nov profil z istim id
+    -- Dnevni števec varnostnih pregledov profila (server/instruktor/nujno.js, varnost_<dan>_<id>; najdba 5): nov profil z istim id
     -- ga ne podeduje.
     CREATE TRIGGER IF NOT EXISTS kv_student_delete AFTER DELETE ON students BEGIN
       DELETE FROM kv WHERE key GLOB 'varnost_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_' || OLD.id;
@@ -334,9 +334,9 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   if (!issuedCols.includes("year")) db.exec("ALTER TABLE offline_issued ADD COLUMN year INTEGER");
   if (!convCols.includes("path_topic")) db.exec("ALTER TABLE conversations ADD COLUMN path_topic TEXT");
   if (!convCols.includes("deep")) db.exec("ALTER TABLE conversations ADD COLUMN deep INTEGER NOT NULL DEFAULT 0");
-  // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/nacin.js).
+  // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/instruktor/nacin.js).
   if (!convCols.includes("solving_mode")) db.exec("ALTER TABLE conversations ADD COLUMN solving_mode TEXT");
-  // Trojno preverjanje (server/verify.js): shranjen odgovor in kartica sta vidna šele, ko sta preverjena.
+  // Trojno preverjanje (server/instruktor/verify.js): shranjen odgovor in kartica sta vidna šele, ko sta preverjena.
   // Stari shranjeni odgovori niso bili preverjeni, zato ostanejo skriti (privzeto 0); stare kartice ostanejo.
   const cacheCols = db.prepare("PRAGMA table_info(answer_cache)").all().map((c) => c.name);
   if (!cacheCols.includes("verified")) db.exec("ALTER TABLE answer_cache ADD COLUMN verified INTEGER NOT NULL DEFAULT 0");
@@ -378,7 +378,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Tema učne poti pri dogodku (šibke točke iz vseh virov pod istim ključem, server/napredek/weaknesses.js).
   const eventCols = db.prepare("PRAGMA table_info(events)").all().map((c) => c.name);
   if (!eventCols.includes("topic_id")) db.exec("ALTER TABLE events ADD COLUMN topic_id TEXT");
-  // Pregled oznake (server/stiska-obvestilo.js): šifriran JSON ob vsaki oznaki razen »none« (vrsta okna ob stiski, pregledano_ob).
+  // Pregled oznake (server/instruktor/stiska-obvestilo.js): šifriran JSON ob vsaki oznaki razen »none« (vrsta okna ob stiski, pregledano_ob).
   if (!eventCols.includes("pregled")) db.exec("ALTER TABLE events ADD COLUMN pregled TEXT");
   // Starejše oznake (pred stolpcem pregled) dobijo prazen pregled, kot ga dobi vsaka nova oznaka razen »none«, da se iz
   // baze po prisotnosti pregleda ne vidi, katera stara oznaka je stiska (pregled #856).
@@ -573,7 +573,7 @@ export class Store {
   setMessageContent(id, apiContent, hasImage) {
     this.db.prepare("UPDATE messages SET api_content = ?, has_image = ? WHERE id = ?").run(sealJson(apiContent), hasImage, id);
   }
-  // Sprotni povzetek pogovora (server/povzetek.js): { text, upto } ali null (tudi neberljiv po menjavi ključa).
+  // Sprotni povzetek pogovora (server/instruktor/povzetek.js): { text, upto } ali null (tudi neberljiv po menjavi ključa).
   getSummary(conversationId) {
     const r = this.db.prepare("SELECT text, upto, updated_at FROM conversation_summaries WHERE conversation_id = ?").get(conversationId);
     const text = r ? unseal(r.text, null) : null;
@@ -593,7 +593,7 @@ export class Store {
   }
 
   // --- analitika ---
-  // Vrne id dogodka (oznaka stiske → server/stiska-obvestilo.js).
+  // Vrne id dogodka (oznaka stiske → server/instruktor/stiska-obvestilo.js).
   addEvent(e) {
     const flag = e.flag ?? "none";
     const info = this.db

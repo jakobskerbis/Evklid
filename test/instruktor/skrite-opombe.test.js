@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { HIDDEN_TAGS, isHiddenNote, neutralizeHiddenTags } from "../../server/skrite-opombe.js";
-import { withSummary } from "../../server/povzetek.js";
+import { HIDDEN_TAGS, isHiddenNote, neutralizeHiddenTags } from "../../server/instruktor/skrite-opombe.js";
+import { withSummary } from "../../server/instruktor/povzetek.js";
 
 test("neutralizeHiddenTags: nobena oznaka skrite opombe ne ostane, navadno besedilo ostane", () => {
   for (const tag of HIDDEN_TAGS) {

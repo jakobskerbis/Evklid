@@ -2,11 +2,11 @@
 // Celotni primeri v klepetu (meja porabe, napaka klica, »OK« modela, prost proračun) so v test/preverjanje/popravek-ob-meji.test.js.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkNoteFor, factText } from "../../server/opomba-preverjanja.js";
+import { checkNoteFor, factText } from "../../server/instruktor/opomba-preverjanja.js";
 import { codeFindings, presolve, isClaim } from "../../server/live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "../../server/sodba-koraka.js";
 import { visibleFinding, parseClaims } from "../../server/racun.js";
-import { calcFact, calcToTex, plainToTex, numTex, noteLine, valueTex } from "../../server/besedilo-trditev.js";
+import { calcFact, calcToTex, plainToTex, numTex, noteLine, valueTex } from "../../server/preverjanje/besedilo-trditev.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 
 const R = String.raw;

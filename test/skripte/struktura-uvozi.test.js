@@ -37,7 +37,7 @@ const NAVIDEZNE = /^(node_modules|data)\/|^public\/(vendor\/|lene-odvisnosti\.js
 // Niz z uvozom znotraj testa (iskanje po izvorni kodi ali koda za drug proces), ne pravi uvoz: ime datoteke → niz.
 const V_NIZU = new Set([
   "3d-podpora.test.js ./pregledovalnik.js",
-  "instruktor-kandidat.test.js ./server/prompt.js",
+  "instruktor-kandidat.test.js ./server/instruktor/prompt.js",
   "kaj-se-ne-znam.test.js ./vrzeli.js",
   "pilot-mnenja.test.js ./mnenje.js",
 ]);

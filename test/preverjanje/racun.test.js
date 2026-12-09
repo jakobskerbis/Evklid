@@ -4,12 +4,12 @@ import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { casCheck, casAvailable, casStop } from "../../server/cas.js";
 import { MAX_CLAIMS, parseClaims, checkAnswerClaims, chemBalanced, molarOk, STATS_KV } from "../../server/racun.js";
-import { stripMeta, createStreamFilter } from "../../server/meta.js";
+import { stripMeta, createStreamFilter } from "../../server/instruktor/meta.js";
 import { stripRacunBlocks } from "../../server/vsebina/textbook.js";
 import { verifyAiFull } from "../../server/scan.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 
 const HAVE = await casAvailable();
 const cas = HAVE ? test : test.skip;

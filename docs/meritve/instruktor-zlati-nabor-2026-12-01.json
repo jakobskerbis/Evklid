@@ -202,7 +202,7 @@
      "prompts/system_prompt.md",
      "server/accounts/pilot-meja.js",
      "server/app.js",
-     "server/prompt.js"
+     "server/instruktor/prompt.js"
     ],
     "spremenjeno_public": [
      "public/i18n/sl.js",

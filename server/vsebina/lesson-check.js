@@ -7,8 +7,8 @@ import { drawingErrors, DRAW_RE } from "./risbe.js";
 import { parseAnswerLine } from "../../public/preveri-se.js";
 import { getTopic } from "./curriculum.js";
 import { checkArithmetic } from "../lesson-math.js";
-import { checkIdentities } from "../lesson-identity.js";
-import { najdiNastevanja } from "../nastevanje.js";
+import { checkIdentities } from "../preverjanje/lesson-identity.js";
+import { najdiNastevanja } from "../preverjanje/nastevanje.js";
 import { SYMBOLS_BLOCK_RE, parseSymbolsBlock, symbolsIn, SYMBOLS, SUBJECT_TABLES } from "../../public/formula-data.js";
 
 export const LESSON_STATES = ["osnutek", "preverjeno", "pregledano"];

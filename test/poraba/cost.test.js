@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { Usage, recentHistory, windowHistory } from "../../server/poraba/usage.js";
-import { modeParams, MODEL, MODEL_DEEP, MODEL_MID, quickParams } from "../../server/claude.js";
-import { codeHint } from "../../server/hints.js";
+import { modeParams, MODEL, MODEL_DEEP, MODEL_MID, quickParams } from "../../server/instruktor/claude.js";
+import { codeHint } from "../../server/instruktor/hints.js";
 import { generateTask } from "../../server/practice/index.js";
 
 const META = '\n<<META subject=MAT topic="ulomki" error=0 mode=A flag=none done=0>>';

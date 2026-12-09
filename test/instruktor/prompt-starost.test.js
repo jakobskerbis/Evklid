@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { buildSystemPrompt, systemBlocks } from "../../server/prompt.js";
+import { buildSystemPrompt, systemBlocks } from "../../server/instruktor/prompt.js";
 
 const META = '\n<<META subject=MAT topic="-" error=0 mode=A flag=none>>';
 const YEAR = new Date().getFullYear();

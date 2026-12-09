@@ -1,24 +1,24 @@
 // Sestavi sistemski prompt iz predloge in aktivnih nastavitev.
-import "./env.js";
-import { BRAND } from "./brand.js";
+import "../env.js";
+import { BRAND } from "../brand.js";
 import fs from "node:fs";
-import { goalPrompt } from "../public/goal-data.js";
+import { goalPrompt } from "../../public/goal-data.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cleanText } from "./accounts/settings.js";
-import { IME_OZNAKA, pupilGender } from "./varnost/ime-oznaka.js";
-import { interestById } from "../public/interests.js";
-import { studyProgramPrompt } from "./vsebina/curriculum.js";
-import { langInfo } from "../public/i18n/languages.js";
-import { dialectInfo } from "../public/dialects.js";
-import { SCHOOL_SYSTEMS, isRegional, gradeInfo } from "../public/regions.js";
+import { cleanText } from "../accounts/settings.js";
+import { IME_OZNAKA, pupilGender } from "../varnost/ime-oznaka.js";
+import { interestById } from "../../public/interests.js";
+import { studyProgramPrompt } from "../vsebina/curriculum.js";
+import { langInfo } from "../../public/i18n/languages.js";
+import { dialectInfo } from "../../public/dialects.js";
+import { SCHOOL_SYSTEMS, isRegional, gradeInfo } from "../../public/regions.js";
 import { kandidatOn } from "./instruktor-kandidat.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const PROMPT_PATH = path.join(here, "..", "prompts", "system_prompt.md");
-// Kandidat izboljšav (server/instruktor-kandidat.js): EVKLID_INSTRUKTOR_KANDIDAT=1 izbere prompts/system_prompt-kandidat.md;
+export const PROMPT_PATH = path.join(here, "..", "..", "prompts", "system_prompt.md");
+// Kandidat izboljšav (server/instruktor/instruktor-kandidat.js): EVKLID_INSTRUKTOR_KANDIDAT=1 izbere prompts/system_prompt-kandidat.md;
 // izrecna EVKLID_PROMPT_PATH ima prednost. Prebrano ob prvem klicu loadTemplate (okolje je tedaj že nastavljeno).
-export const KANDIDAT_PROMPT_PATH = path.join(here, "..", "prompts", "system_prompt-kandidat.md");
+export const KANDIDAT_PROMPT_PATH = path.join(here, "..", "..", "prompts", "system_prompt-kandidat.md");
 export const templatePath = (env = process.env) => env.EVKLID_PROMPT_PATH || (kandidatOn(env) ? KANDIDAT_PROMPT_PATH : PROMPT_PATH);
 
 // Vrstica, ki loči stalni del prompta (enak za vse učence, predpomnjen pri
@@ -74,7 +74,7 @@ const PLACEHOLDERS = [
 
 // settings: normalizirane nastavitve; weaknesses: seznam nizov.
 // lite: lahki način (kratki odgovori za drag ali počasen prenos podatkov).
-// results: besedilo iz studentResults() (server/results.js) za zahtevnost primerov in nalog.
+// results: besedilo iz studentResults() (server/instruktor/results.js) za zahtevnost primerov in nalog.
 export function buildSystemPrompt({ settings, weaknesses = [], studentName = "", learningPath = "", lite = false, results = "", schedule = "", adult = false }, template = loadTemplate()) {
   const values = {
     learning_path: learningPath || "(Prost pogovor: ni izbrane teme učne poti.)",

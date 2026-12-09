@@ -6,7 +6,7 @@
 // Uporablja isto preverjanje kot Vadnica (checkAnswer in diagnose v server/practice/check.js; datoteka kalkulatorja,
 // tu samo uvoz). Ob dvomu vrne null: modul nikoli ne ugiba, opomba je le za vzorec, ki ga koda zares najde.
 // Brez AI, brez stanja. Profil B odloči, kje ga vklopi (kjer ima pravilen rezultat: RACUN, naloga iz Vadnice).
-import { checkAnswer, parseNumberWithUnit, siUnit, sameUnit } from "./practice/check.js";
+import { checkAnswer, parseNumberWithUnit, siUnit, sameUnit } from "../practice/check.js";
 
 export const KODE = ["sign", "magnitude", "reciprocal", "factor2", "unit", "generator"];
 const IZ_CHECK = {

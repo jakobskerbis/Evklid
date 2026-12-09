@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { createSettingsTools } from "../../server/chat-settings.js";
+import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
 
 const OS = { educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT" };
 const SS = { educational_track: "SREDNJA_SOLA", curriculum_level: "3. letnik gimnazija", subject: "MAT" };

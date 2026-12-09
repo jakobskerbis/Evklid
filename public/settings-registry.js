@@ -1,4 +1,4 @@
-// Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/chat-settings.js).
+// Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/instruktor/chat-settings.js).
 // Isti seznam uporabljata strežnik (opis orodja za model, preverjanje) in odjemalec (nastavitve naprave).
 //
 // NIKOLI tukaj: finančni podatki (naročnina, plačila, cene, kode za aktivacijo, račun) in osebni

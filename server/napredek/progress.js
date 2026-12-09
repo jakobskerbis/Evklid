@@ -474,7 +474,7 @@ export class Progress {
 
   // Začetni test predznanja teme: tri naloge (stopnja 1, 2, 3), en poskus, brez namigov.
   // Opravi ga vsak učenec na začetku nove teme; rezultat določi začetno stopnjo nalog
-  // in zahtevnost razlage pri inštruktorju (server/results.js). Vrne { skip: true }, ko ni potreben.
+  // in zahtevnost razlage pri inštruktorju (server/instruktor/results.js). Vrne { skip: true }, ko ni potreben.
   startPretest(studentId, topicId) {
     if (!getTopic(topicId) || !hasGenerator(topicId)) return { skip: true };
     const open = this.openSession(studentId, "pretest", (x) => x.params.topic === topicId);

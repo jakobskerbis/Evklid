@@ -10,7 +10,7 @@
 // kartice se preslika na temo z lokalnim iskanjem po imenih tem (lekcija-za-vprasanje.js); kar se ne
 // preslika, ostane pod svojim imenom.
 import { getTopic, getPath } from "../vsebina/curriculum.js";
-import { topicForName } from "../lekcija-za-vprasanje.js";
+import { topicForName } from "../instruktor/lekcija-za-vprasanje.js";
 import { stopnja } from "../../public/stopnja.js";
 import { loadLesson, legacyChecks, legacyClient } from "../vsebina/textbook.js";
 import { checkNumber, orderOk } from "../../public/preveri-se.js";

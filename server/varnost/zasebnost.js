@@ -1,7 +1,7 @@
 // Varstvo podatkov učencev (docs/varnost-podatkov.md): šifriranje obstoječih vrstic ob zagonu,
 // roki hrambe in dnevno čiščenje. Šifriranje polj: server/varnost/crypto-polje.js.
 import { seal, unseal, isEncrypted, currentKeyId, encryptionOn, blindIndex, warnIfNoKey, SEALED, encryptionStats, openFlag } from "./crypto-polje.js";
-import { normCard } from "../flashcards.js";
+import { normCard } from "../instruktor/flashcards.js";
 import { audit, ensureAuditTable } from "./dnevnik-dostopov.js";
 import { PHOTO_MAX_DAYS, dropFormerPhotos } from "../pilot/pilot-naloge.js";
 import { pocistiStare } from "./kopije.js";
@@ -163,7 +163,7 @@ export function clearOldFlags(db, before, { log = console } = {}) {
   }
   if (unreadable) log.warn?.(`[evklid] neberljive oznake dogodkov, starejše od roka: ${unreadable} (manjka ključ v EVKLID_DATA_KEYS_OLD)`);
   if (!ids.length) return 0;
-  // Z oznako gre tudi njen pregled (vrsta okna ob stiski, pregledano_ob; server/stiska-obvestilo.js).
+  // Z oznako gre tudi njen pregled (vrsta okna ob stiski, pregledano_ob; server/instruktor/stiska-obvestilo.js).
   const upd = db.prepare(`UPDATE events SET flag = 'none'${hasCol(db, "events", "pregled") ? ", pregled = NULL" : ""} WHERE id = ?`);
   const restore = secureDelete(db);
   try {

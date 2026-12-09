@@ -7,8 +7,8 @@
 // zato nadaljevanje teče prek zgodovine: [...isti pozivi, assistant: delno besedilo, user: skrito navodilo]. Sistemski
 // prompt in orodja ostanejo enaki (predpomnjeni začetek). Brez prostora pod mejo AI, ob napaki ali ponovni meji izhoda
 // dobi učenec kratko opombo (chat.cutNote) in lahko napiše »nadaljuj«; nikoli več kot en dodaten klic.
-import SL from "../public/i18n/sl.js";
-import { uiChain } from "../public/i18n/languages.js";
+import SL from "../../public/i18n/sl.js";
+import { uiChain } from "../../public/i18n/languages.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -141,7 +141,7 @@ export function uiText(code, key) {
   if (!UI.has(code)) {
     let j = {};
     try {
-      j = JSON.parse(fs.readFileSync(path.join(here, "..", "public", "i18n", "ui", `${code}.json`), "utf8"));
+      j = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "public", "i18n", "ui", `${code}.json`), "utf8"));
     } catch {}
     UI.set(code, j);
   }

@@ -10,7 +10,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { beriNabor, pozeni, povzemi } from "../../scripts/nujno-ziv-preizkus.js";
 import { zMejo, plasti, tabelaPlasti, vrsticaIzid, zapis, NA_KLIC_NAJVEC } from "../../scripts/meri-nujno-ziv.mjs";
-import { MODEL_VARNOST, MAX_TOKENS, NAVODILO, ovij } from "../../server/nujno.js";
+import { MODEL_VARNOST, MAX_TOKENS, NAVODILO, ovij } from "../../server/instruktor/nujno.js";
 
 const SKRIPTA = fileURLToPath(new URL("../../scripts/meri-nujno-ziv.mjs", import.meta.url));
 const primeri = beriNabor();

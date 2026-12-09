@@ -3,8 +3,8 @@
 // blok v istem sporočilu (shrani se v zgodovino za API, ne v prikazano besedilo). Besedilo sestavi strežnik iz
 // stalne predloge; od odjemalca vzame samo ime pole, oznako naloge in stran, zato učenec prek tega ne more
 // vriniti svojega navodila.
-import { cleanText } from "./accounts/settings.js";
-import { partKey } from "../public/our-paper-key.js";
+import { cleanText } from "../accounts/settings.js";
+import { partKey } from "../../public/our-paper-key.js";
 
 // Ista oblika kot opomba preverjenega računa (server/live-check.js, NOTE_TAG): oznaka, angleško, »ne omenjaj«.
 export const PAPER_TAG = "kontekst_pole";
@@ -24,7 +24,7 @@ const wrap = (lines) => `${PAPER_NOTE_HEAD}\n${lines.join(" ")}\nNever mention t
 const GUIDE = "Guide the student with hints in the style of this exam and do not reveal the solution before the student has tried it.";
 // Način B (celotna rešitev, j 14. 11.): navodilo »vodi z namigi« bi preglasilo izbrani način.
 const GUIDE_B = "The student has chosen način B (celotna rešitev): give the full solution by the rules of način B, in the style of this exam.";
-// B1: način A, a učenec v tem sporočilu izrecno prosi za rešitev (server/nacin.js asksForSolution, j 19. 11.).
+// B1: način A, a učenec v tem sporočilu izrecno prosi za rešitev (server/instruktor/nacin.js asksForSolution, j 19. 11.).
 const GUIDE_B1 = "The student explicitly asks for the full solution of this task: give it by the rules of način B, in the style of this exam.";
 
 // loadOurs(id) → pola ali null (server/izpiti/our-papers.js); p.ours je id naše pole, kadar učenec rešuje njo.

@@ -3,7 +3,7 @@
 // Ena definicija za odgovore API (polje ai_generated), strani za tisk (meta v <head>) in PDF-je učbenika
 // (scripts/ucbenik-pdf.cjs: Info in XMP). Izraz za vrsto vira je iz besednjaka IPTC Digital Source Type
 // (»trainedAlgorithmicMedia« = vsebina, ki jo je ustvaril model AI); isti izraz uporabljata C2PA in IPTC Photo Metadata.
-import { BRAND } from "./brand.js";
+import { BRAND } from "../brand.js";
 
 export const IPTC_AI = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia";
 export const AI_GENERATOR = `${BRAND.name} (AI)`;

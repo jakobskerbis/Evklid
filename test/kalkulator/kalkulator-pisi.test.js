@@ -90,7 +90,7 @@ test("kalkulator: branje pisave preveri sliko, vrne prepis in zapiše porabo (oc
 });
 
 test("kalkulator: prepis pisave je ena vrstica, ≤ ≥ ≠ v zapisu kalkulatorja", async () => {
-  const src = fs.readFileSync("server/claude.js", "utf8");
+  const src = fs.readFileSync("server/instruktor/claude.js", "utf8");
   const fn = src.slice(src.indexOf("export async function readCalcInk"));
   assert.match(fn, /<zapis>/);
   assert.match(fn, /replace\(\/<=\/g, "≤"\)/);

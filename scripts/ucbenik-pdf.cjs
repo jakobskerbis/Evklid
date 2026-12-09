@@ -185,7 +185,7 @@ function optimizePdf(buf) {
 // Cel predmet z več kot PDF_BOOK_MAX_LESSONS lekcijami: sestavi ga pypdf iz PDF-jev razredov (Chromium ga v enem
 // kosu ne izriše). Zaznamki (vsak razred ena veja) in povezave kazal razredov ostanejo. Vrne Buffer ali vrže napako.
 // Ob spremembi sestave ali pregleda povečaj PDF_MERGE_VERSION (server/vsebina/ucbenik-pdf.js).
-// Podporni metapodatki AI (server/ai-oznaka.js): Info in XMP (IPTC DigitalSourceType).
+// Podporni metapodatki AI (server/instruktor/ai-oznaka.js): Info in XMP (IPTC DigitalSourceType).
 // meta = JSON { info, xmp }; brez meta ostane PDF brez oznake.
 const OZNACI_PY = `
 import json
@@ -573,7 +573,7 @@ async function main() {
   const arg = (n) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : null);
   const cfg = await esm("server/vsebina/ucbenik-pdf.js");
   const { BRAND } = await esm("server/brand.js");
-  const { PDF_AI_INFO, PDF_AI_XMP } = await esm("server/ai-oznaka.js");
+  const { PDF_AI_INFO, PDF_AI_XMP } = await esm("server/instruktor/ai-oznaka.js");
   const aiMeta = { info: PDF_AI_INFO, xmp: PDF_AI_XMP };
   const out = path.resolve(arg("--out") || "ucbenik-pdf");
   const only = arg("--samo")?.split(",").map((s) => s.trim()).filter(Boolean);

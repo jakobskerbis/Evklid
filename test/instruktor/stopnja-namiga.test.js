@@ -1,10 +1,10 @@
-// P1-6: strežnik šteje zatike pri trenutni nalogi (server/stopnja-namiga.js) in pove stopničko lestvice pomoči.
+// P1-6: strežnik šteje zatike pri trenutni nalogi (server/instruktor/stopnja-namiga.js) in pove stopničko lestvice pomoči.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { stopnjaNamiga, prosiZaPomoc, STOPNICKE, neRazume, nerazumevanjeOpomba, opombaPomoci, opombePomociOn, POMOC_TAG, prosiZaPomocV2, delaSam, namigiV2On } from "../../server/stopnja-namiga.js";
+import { stopnjaNamiga, prosiZaPomoc, STOPNICKE, neRazume, nerazumevanjeOpomba, opombaPomoci, opombePomociOn, POMOC_TAG, prosiZaPomocV2, delaSam, namigiV2On } from "../../server/instruktor/stopnja-namiga.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 
 const meta = ({ error = 0, mode = "A", topic = "linearne enačbe", done = 0, flag = "none" } = {}) => `<<META subject=MAT topic="${topic}" error=${error} mode=${mode} flag=${flag} done=${done}>>`;
 const u = (text) => ({ role: "user", text });

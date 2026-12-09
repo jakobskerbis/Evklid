@@ -32,7 +32,7 @@ export function initLab(deps) {
     if (e.target.closest("[data-lab-back]")) return labBack();
     // »Vprašaj inštruktorja«: klepet z vpisanim začetkom vprašanja; poskus ostane odprt, vrnitev iz klepeta (app.js).
     // Posnetek stanja (nastavitve, odčitki, zapisane meritve; public/sim/lab.js stanjePoskusa) gre z vprašanjem kot
-    // skrit kontekst (server/ucni-kontekst.js). Modul lab.js je že naložen, ker je poskus odprt.
+    // skrit kontekst (server/instruktor/ucni-kontekst.js). Modul lab.js je že naložen, ker je poskus odprt.
     if (e.target.closest("[data-lab-ask]")) {
       const x = find(openKey);
       if (!x || x.locked) return;

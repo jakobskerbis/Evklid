@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 process.env.ANTHROPIC_API_KEY = "sk-test";
 process.env.EVKLID_MOCK = "0";
-const { skicaZvezka, setClient, MAX_SKICA } = await import("../server/claude.js");
+const { skicaZvezka, setClient, MAX_SKICA } = await import("../server/instruktor/claude.js");
 
 function odjemalec(besedilo) {
   const pozivi = [];

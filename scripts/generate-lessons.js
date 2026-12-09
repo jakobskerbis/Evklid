@@ -18,7 +18,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { listPaths, topicOrder, getPath } from "../server/vsebina/curriculum.js";
 import { LESSONS_DIR, loadLesson, simsFor } from "../server/vsebina/textbook.js";
 import { hasGenerator } from "../server/practice/index.js";
-import { PRICES } from "../server/claude.js";
+import { PRICES } from "../server/instruktor/claude.js";
 
 const args = process.argv.slice(2);
 const arg = (name) => {

@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { lessonForQuestion, lessonNote, terms, LESSON_NOTE_HEAD } from "../../server/lekcija-za-vprasanje.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
+import { lessonForQuestion, lessonNote, terms, LESSON_NOTE_HEAD } from "../../server/instruktor/lekcija-za-vprasanje.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 import { listPaths, topicOrder, getTopic } from "../../server/vsebina/curriculum.js";
 import { loadLesson } from "../../server/vsebina/textbook.js";
-import { transcript } from "../../server/povzetek.js";
+import { transcript } from "../../server/instruktor/povzetek.js";
 
 const os = (subject, g) => ({ subject, educational_track: "OSNOVNA_SOLA", curriculum_level: `${g}. razred` });
 const ss = (subject, g) => ({ subject, educational_track: "SREDNJA_SOLA", curriculum_level: `${g}. letnik` });

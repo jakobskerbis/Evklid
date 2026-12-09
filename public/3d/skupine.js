@@ -1,6 +1,6 @@
 // Skupine delov 3D modelov (j, 6. 11. 14:50): ime skupine (»zaklopke«, »venčne žile«, »organeli« …) izbere vse njene
 // dele hkrati; pregledovalnik jih osvetli in skrije ovoje okoli njih (skrijObdajajoce), da so vidni. Isti podatki
-// služijo strežniku (server/odpri.js: <<ODPRI 3d="srce" del="zaklopke">> → id skupine). Imena v vseh jezikih so
+// služijo strežniku (server/instruktor/odpri.js: <<ODPRI 3d="srce" del="zaklopke">> → id skupine). Imena v vseh jezikih so
 // ključi a3.grp.<id> (public/i18n), sinonimi tu so slovenski (iskanje po besedah, sklanjatve ujame mehko ujemanje).
 // opisOs/opis/opisStudij: razlaga skupine po ravni (raven.js); smer: smer kamere ob izbiri skupine (npr. zaklopke od zgoraj).
 // Samo podatki (brez uvozov): uvozi jih tudi Node.

@@ -11,10 +11,10 @@
 //   { kind: "deriv", wrong, fn, right }        odvod »wrong« funkcije »fn« ni pravilen
 //   { kind: "rightValue" | "rightCalc" | "rightStep", stmt, eq, right? }  učenčev korak je pravilen
 // Vsi deli so TeX brez »$«; besedilo jih ovije v »$…$«.
-import SL from "../public/i18n/sl.js";
-import { uiChain } from "../public/i18n/languages.js";
+import SL from "../../public/i18n/sl.js";
+import { uiChain } from "../../public/i18n/languages.js";
 import { uiText } from "./odrezan-odgovor.js";
-export { plainToTex, numTex } from "./besedilo-trditev.js";
+export { plainToTex, numTex } from "../preverjanje/besedilo-trditev.js";
 
 const MAX_PART = 160;
 

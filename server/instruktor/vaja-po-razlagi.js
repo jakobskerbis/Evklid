@@ -2,7 +2,7 @@
 // »Podobna naloga«, ki odpre nalogo iz Vadnice za isto temo. Nalogo ustvari generator in odgovor preveri koda
 // (server/practice/check.js prek progress.answer), zato vaje ne izmisli model in rezultat šteje v napredek in šibke
 // točke kot vsaka naloga iz Vadnice (P1-4).
-// Inštruktor gumb zahteva z blokom <<ODPRI vaja="tema">> (server/odpri.js). Pravilo v pozivu, kdaj ga napisati, doda
+// Inštruktor gumb zahteva z blokom <<ODPRI vaja="tema">> (server/instruktor/odpri.js). Pravilo v pozivu, kdaj ga napisati, doda
 // profil B (#539); do tedaj je stikalo EVKLID_VAJA_PO_RAZLAGI izklopljeno in gumba ni.
 // Tema se išče strožje kot pri gumbu za lekcijo (pregled #1088): najprej natančno ime teme učenčeve stopnje
 // (topicForName); sicer, le pri poizvedbi z vsaj dvema besedama, prva lekcija, ki ima v naslovu VSE besede poizvedbe in
@@ -11,12 +11,12 @@
 // Nadomesti: nič. Podobne naloge si je do zdaj izmislil model v odgovoru; ta modul jih ne podvaja, ampak preusmeri v
 // obstoječo Vadnico (progress.nextPractice), ki ostane edino mesto za naloge.
 import { rankLessons, topicForName, terms } from "./lekcija-za-vprasanje.js";
-import { hasGenerator } from "./practice/index.js";
-import { getTopic, pathKeyFor } from "./vsebina/curriculum.js";
+import { hasGenerator } from "../practice/index.js";
+import { getTopic, pathKeyFor } from "../vsebina/curriculum.js";
 
 export const vajaVklopljena = () => process.env.EVKLID_VAJA_PO_RAZLAGI === "1";
 
-const MIN_LEAD = 1.2; // kot server/lekcija-za-vprasanje.js topicForName
+const MIN_LEAD = 1.2; // kot server/instruktor/lekcija-za-vprasanje.js topicForName
 
 // Cele besede: koren iz terms() je za ime teme prekratek (»elektrika« in »Elektromagnet« imata isti koren »elekt«,
 // meritev K-08). Beseda poizvedbe ustreza besedi imena, če se ujemata vsaj do zadnjih treh črk daljše (sklon ali

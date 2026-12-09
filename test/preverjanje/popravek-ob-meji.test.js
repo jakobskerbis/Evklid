@@ -1,12 +1,12 @@
 // AUDIT-060, AUDIT-066, AUDIT-059 (dokončanje pred pilotom, j 27. 11.): ko koda ve, da je odgovor napačen (ali da je
 // inštruktor prezrl njeno sodbo), popravka ali ponovnega odgovora pa ni (meja porabe, napaka klica), učenec vidi
-// konkretno opombo brez modela (server/opomba-preverjanja.js). Blaga ugotovitev (napačen račun v vrstici s »če«, »ali«,
+// konkretno opombo brez modela (server/instruktor/opomba-preverjanja.js). Blaga ugotovitev (napačen račun v vrstici s »če«, »ali«,
 // »?«) dobi blago opombo tudi ob »OK« modela. Besedilo odgovora, gumbi in kartice ostanejo.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 import { Usage } from "../../server/poraba/usage.js";
 import { SKIP_KV } from "../../server/live-check.js";
 import { casAvailable } from "../../server/cas.js";

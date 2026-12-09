@@ -21,7 +21,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
    - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
-   - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/hitri-korak.js:9`);
+   - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
    - varnost otrok in mladoletni (D117, D106, D107);

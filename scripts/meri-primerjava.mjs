@@ -71,8 +71,8 @@ process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 process.env.EVKLID_LIVE_REVIEW_TIMEOUT_MS = "300000";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt } = await import("../server/prompt.js");
-const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
+const { buildSystemPrompt } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, MODEL_MID } = await import("../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 

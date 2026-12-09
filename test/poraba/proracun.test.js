@@ -5,7 +5,7 @@ import { createApp } from "../../server/app.js";
 import { Usage } from "../../server/poraba/usage.js";
 import { paceLevel, budgetMode, periodOf } from "../../server/poraba/proracun.js";
 import { Credits, creditUsdFor, CREDIT_PACKS } from "../../server/placila/krediti.js";
-import { modeParams, costUsd } from "../../server/claude.js";
+import { modeParams, costUsd } from "../../server/instruktor/claude.js";
 
 const day = (d, h = 12) => new Date(Date.UTC(2026, 10, d, h)); // november 2026, 30 dni
 

@@ -137,7 +137,7 @@ process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 // Kandidat ali trenutni inštruktor: izrecno v obe smeri (lokalno okolje ne sme pomešati različic).
 process.env.EVKLID_INSTRUKTOR_KANDIDAT = KANDIDAT ? "1" : "0";
-// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena. Opombe pomoči (server/stopnja-namiga.js) so od
+// Kandidat kode (isti poziv): vklopi spremembo, ki je na main izklopljena. Opombe pomoči (server/instruktor/stopnja-namiga.js) so od
 // #1341 vklopljene vedno; izidi pred #1341 jih niso imeli, zato jih ne primerjaj z novimi kot isto različico.
 process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
 delete process.env.EVKLID_OPOMBE_POMOCI;
@@ -153,14 +153,14 @@ process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 process.env.EVKLID_LIVE_REVIEW_TIMEOUT_MS = "300000";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
-const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
+const { buildSystemPrompt, templatePath } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
-const { lessonForQuestion, lessonNote } = await import("../server/lekcija-za-vprasanje.js");
+const { lessonForQuestion, lessonNote } = await import("../server/instruktor/lekcija-za-vprasanje.js");
 
-// Opus 5.5 razmišljanja ne dovoli izklopiti (server/claude.js quickParams): prostor za razmislek in JSON, napor »medium« kot
-// pri preverjanju kartic (server/verify.js).
+// Opus 5.5 razmišljanja ne dovoli izklopiti (server/instruktor/claude.js quickParams): prostor za razmislek in JSON, napor »medium« kot
+// pri preverjanju kartic (server/instruktor/verify.js).
 const OCENA_MAX_TOKENS = 6000;
 const OCENA_NAPOR = "medium";
 const { model, max_tokens } = modeParams(NACIN);

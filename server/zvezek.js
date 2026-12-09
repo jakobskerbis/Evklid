@@ -61,10 +61,10 @@
 import express from "express";
 import { seal, unseal } from "./varnost/crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
+import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./instruktor/claude.js";
 import { imageCallReserveUsd } from "./poraba/meje-ai.js";
 import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
-import { VOICE_AGE } from "./ustno-api.js";
+import { VOICE_AGE } from "./orodja/ustno-api.js";
 import { audit } from "./varnost/dnevnik-dostopov.js";
 
 // matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js

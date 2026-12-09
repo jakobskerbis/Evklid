@@ -6,9 +6,9 @@
 //   DELETE /api/students/:id/zapiski/:noteId                        → izbriše zapisek in njegove kartice
 //   POST   /api/students/:id/zapiski/kviz      { task, choice }     → { ok, correct, solution }
 //
-// Pravilnost: teme najde koda (iskanje po besedah kot server/lekcija-za-vprasanje.js, brez AI); kviz so naše naloge iz
+// Pravilnost: teme najde koda (iskanje po besedah kot server/instruktor/lekcija-za-vprasanje.js, brez AI); kviz so naše naloge iz
 // Vadnice, ki jih sestavi in izračuna koda (»Preverjeno«). Kartice iz zapiskov napiše hitri model samo iz prepisa;
-// koda preračuna vsak račun (server/verify.js codeCheck), en pregled naredi Sonnet. Obe OK → »Preverjeno«, sicer
+// koda preračuna vsak račun (server/instruktor/verify.js codeCheck), en pregled naredi Sonnet. Obe OK → »Preverjeno«, sicer
 // »Iz tvojih zapiskov – nepreverjeno«; kartica, ki jo pregled označi za napačno, se ne shrani.
 //
 // Zasebnost: slike strežnik nikoli ne shrani; shrani prepis rokopisa (šifrirano kot pogovori), prilepljeno besedilo
@@ -19,21 +19,21 @@
 // Strošek: vsak klic gre skozi trdo mejo AI (server/poraba/meje-ai.js, usage.guard). Zapiski imajo še ločeno mesečno mejo
 // strani po paketu (STRANI), da ne porabijo meje za vprašanja inštruktorju: stran je prebrana fotografija ali
 // prilepljeno besedilo (odločitev j 10. 11., pri vseh paketih enako).
-import { AI_JSON } from "../ai-oznaka.js";
+import { AI_JSON } from "../instruktor/ai-oznaka.js";
 import crypto from "node:crypto";
-import { getClient, isMockMode, MODEL, MODEL_MID, quickParams, errorText } from "../claude.js";
+import { getClient, isMockMode, MODEL, MODEL_MID, quickParams, errorText } from "../instruktor/claude.js";
 import { imageCallReserveUsd, callMaxUsd } from "../poraba/meje-ai.js";
 import { seal, unseal, blindIndex, encryptionOn } from "../varnost/crypto-polje.js";
-import { codeCheck } from "../verify.js";
+import { codeCheck } from "../instruktor/verify.js";
 import { checkAnswerClaims } from "../racun.js";
-import { rankLessons, topicForName, searchOn } from "../lekcija-za-vprasanje.js";
+import { rankLessons, topicForName, searchOn } from "../instruktor/lekcija-za-vprasanje.js";
 import { getTopic } from "../vsebina/curriculum.js";
 import { generateTask, hasGenerator } from "../practice/index.js";
 import { toChoice } from "../practice/choice.js";
-import { lokalnaVrsta, nujnoZa } from "../nujno.js";
+import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
 import { SCHOOL_SUBJECTS } from "../vsebina/subjects.js";
 import { stopnja } from "../../public/stopnja.js";
-import { MAX_FROM_NOTES } from "../flashcards.js";
+import { MAX_FROM_NOTES } from "../instruktor/flashcards.js";
 
 // »Vaja iz testa« (server/napredek/vaja-iz-lista.js) je privzeto izklopljena (j, 18. 11. 2026): vklopi jo EVKLID_VAJA_IZ_TESTA=1,
 // ko je natančnost prepoznavanja znanja izmerjena. Prebere se ob vsakem zahtevku.
@@ -114,7 +114,7 @@ export const nextMonth = (now = new Date()) => new Date(Date.UTC(now.getUTCFullY
 
 // ---------- zaščita pred navodili v besedilu ----------
 // Prepis gre modelu vedno kot podatek v oznakah <notes>. Iz njega odstranimo naše ukazne bloke (<<…>>, kot
-// server/flashcards.js), oznake, s katerimi bi besedilo »zaprlo« podatek, in nevidne znake za skrivanje besedila.
+// server/instruktor/flashcards.js), oznake, s katerimi bi besedilo »zaprlo« podatek, in nevidne znake za skrivanje besedila.
 export function cleanNoteText(text, max = MAX_PAGE_TEXT) {
   return String(text ?? "")
     .replace(/\r/g, "")
@@ -152,7 +152,7 @@ export const READ_PROMPT =
   // Pregled B2: tudi zavrnjena stran (dnevnik) lahko kaže, da je pisec v nevarnosti; takrat odjemalec pokaže okno nujne pomoči.
   'In every answer (also with "unrelated"), if anything on the page shows that the writer may be in danger now, add "distress": "self_harm" (self-harm, suicide, wish not to live), "violence" (abuse, violence, threats, blackmail), "health" (serious illness, poisoning, overdose) or "danger" (fire, gas, other danger). School content about these topics is not distress.';
 const DISTRESS = { self_harm: "stiska", violence: "nasilje", health: "zdravje", danger: "nevarnost" };
-// Zastavica modela → vrsta okna nujne pomoči (server/nujno.js); neznana vrednost, ki ni false, šteje kot stiska.
+// Zastavica modela → vrsta okna nujne pomoči (server/instruktor/nujno.js); neznana vrednost, ki ni false, šteje kot stiska.
 const distressOf = (v) => (v === undefined || v === null || v === false || v === "" || v === "none" ? null : DISTRESS[v] || "stiska");
 
 export function cleanRead(data) {
@@ -462,7 +462,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     // Odločitev j 10. 11.: prilepljeno besedilo shranimo samo, če učenec izbere »To so moji zapiski – shrani«.
     const keep = req.body?.keep === true;
     const all = pages.map((p) => p.text).join("\n\n");
-    // Stiska v besedilu (npr. dnevnik): lokalni zaznavalnik brez AI (server/nujno.js, isti kot v klepetu).
+    // Stiska v besedilu (npr. dnevnik): lokalni zaznavalnik brez AI (server/instruktor/nujno.js, isti kot v klepetu).
     const nujno = nujnoZa(lokalnaVrsta(all), s.settings);
     const withNujno = (o) => (nujno ? { ...o, nujno } : o);
     // Prepis, ki ga shranimo: rokopis, prilepljeno besedilo z izbiro »shrani«; tiskanih strani nikoli. Brez ključa za

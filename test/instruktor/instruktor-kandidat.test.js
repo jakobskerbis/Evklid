@@ -1,12 +1,12 @@
-// Popravki inštruktorja (server/instruktor-kandidat.js, j 21. 11. 2026): predlogi s/z in k/h, notranje oznake,
+// Popravki inštruktorja (server/instruktor/instruktor-kandidat.js, j 21. 11. 2026): predlogi s/z in k/h, notranje oznake,
 // pretakanje enako kot končni prikaz (vklopljeno za vse), izbira prompta kandidata z EVKLID_INSTRUKTOR_KANDIDAT.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-import { fixPrepositions, stripLabels, polishReply, polishHold, kandidatOn, jezikOdgovora, fixMixedScript } from "../../server/instruktor-kandidat.js";
-import { createStreamFilter, replyText, stripMeta, stripLeadPhrase } from "../../server/meta.js";
-import { templatePath, PROMPT_PATH, KANDIDAT_PROMPT_PATH, SPLIT_MARKER } from "../../server/prompt.js";
+import { fixPrepositions, stripLabels, polishReply, polishHold, kandidatOn, jezikOdgovora, fixMixedScript } from "../../server/instruktor/instruktor-kandidat.js";
+import { createStreamFilter, replyText, stripMeta, stripLeadPhrase } from "../../server/instruktor/meta.js";
+import { templatePath, PROMPT_PATH, KANDIDAT_PROMPT_PATH, SPLIT_MARKER } from "../../server/instruktor/prompt.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 
@@ -114,7 +114,7 @@ test("polish: false nič ne spremeni; zastavica izbere le datoteko prompta", () 
 });
 
 test("prompt: zastavica izbere kandidata, sicer ostane prompts/system_prompt.md (ločen proces, predloga se predpomni)", () => {
-  const code = 'const { loadTemplate } = await import("./server/prompt.js"); process.stdout.write(loadTemplate());';
+  const code = 'const { loadTemplate } = await import("./server/instruktor/prompt.js"); process.stdout.write(loadTemplate());';
   const run = (extra) => {
     const env = { ...process.env, ...extra };
     delete env.EVKLID_PROMPT_PATH;

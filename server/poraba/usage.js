@@ -1,10 +1,10 @@
 // Poraba AI: beleženje žetonov in stroška, dnevne omejitve, mesečni proračun.
 import "../env.js";
-import { costUsd, MODEL_MID } from "../claude.js";
+import { costUsd, MODEL_MID } from "../instruktor/claude.js";
 import { BUDGET, MAX_BUDGET_USD, paceLevel, periodOf, budgetMode, fastMode } from "./proracun.js";
 import { explanationsFor, allowanceStage, detailedShare, freeStudentMonthlyUsd } from "../accounts/plans.js";
 import { callMaxUsd } from "./meje-ai.js";
-import { MODEL, MAX_TOKENS } from "../claude.js";
+import { MODEL, MAX_TOKENS } from "../instruktor/claude.js";
 
 const num = (k, d) => {
   const v = Number(process.env[k]);
@@ -716,7 +716,7 @@ export class Usage {
     const h = this.hold(studentId);
     return h.take(usd) ? h : null;
   }
-  // Strošek aplikacije (ne učenca) z dnevnim zneskom: npr. preverjanje odgovorov in kartic (server/verify.js
+  // Strošek aplikacije (ne učenca) z dnevnim zneskom: npr. preverjanje odgovorov in kartic (server/instruktor/verify.js
   // VERIFY_DAILY_USD, j 2026-11-06). Rezervacija pod »danes porabljeno vrste kind + klici v teku ≤ dailyUsd«;
   // dailyUsd < 0 = brez meje. Vrne hold ali null.
   appHold(kind, dailyUsd, usd) {

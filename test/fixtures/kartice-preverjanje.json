@@ -1,5 +1,5 @@
 {
-  "_opis": "Kartice in odgovori preverjevalca (server/verify.js, kind cards). Krog 8 (KEM-OS-8/formule-spojin): Sonnet je pravilno kartico s križnim pravilom utemeljil brez besede NAPAKA, kar je veljalo za zavrnitev.",
+  "_opis": "Kartice in odgovori preverjevalca (server/instruktor/verify.js, kind cards). Krog 8 (KEM-OS-8/formule-spojin): Sonnet je pravilno kartico s križnim pravilom utemeljil brez besede NAPAKA, kar je veljalo za zavrnitev.",
   "primeri": [
     {
       "ime": "pravilno križno pravilo, utemeljitev pred OK (primer iz kroga 8)",

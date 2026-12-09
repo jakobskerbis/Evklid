@@ -57,7 +57,7 @@ import { targetPlan, firstRenewalAfter } from "../../server/accounts/billing.js"
 import { buildWeeklyReport } from "../../server/accounts/weekly.js";
 import { levelAdvice } from "../../server/poraba/advice.js";
 import { listPaths, listPrograms, listProgramPaths, getPath } from "../../server/vsebina/curriculum.js";
-import { costUsd, modeParams } from "../../server/claude.js";
+import { costUsd, modeParams } from "../../server/instruktor/claude.js";
 import { Stripe } from "../../server/accounts/stripe.js";
 // K-13: nadgradnja zahteva potrditve kot nakup in geslo računa (vsi testni računi tu: geslo1234).
 const UP = { adult: true, withdrawal: true, terms: true, password: "geslo1234" };

@@ -2362,7 +2362,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
     const sentTo = state.conversationId;
     // Skrit kontekst pole (»Pomoč pri tej nalogi«, »Rešuj z inštruktorjem«): samo s prvim sporočilom tega pogovora.
     const paperCtx = paperOpt || (state.paperCtx?.conv === sentTo ? state.paperCtx : null);
-    // Posnetek poskusa ali 3D modela (»Vprašaj inštruktorja«, server/ucni-kontekst.js): z naslednjim vpisanim sporočilom.
+    // Posnetek poskusa ali 3D modela (»Vprašaj inštruktorja«, server/instruktor/ucni-kontekst.js): z naslednjim vpisanim sporočilom.
     const kontekst = fromInput && !paperCtx && ucniKontekstOk() ? state.ucniKontekst : null;
     document.querySelectorAll(".full-btn, .choice-row").forEach((x) => x.remove());
     zgodovina.zadnji = {}; // tudi starejši, še neizrisani odgovori teh gumbov ne dobijo več
@@ -2475,7 +2475,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
         if (!shownText && !bubble.classList.contains("checking")) waitNote = ""; // odgovor se začne: napis zamenja besedilo
         pacer.push(d.text);
       },
-      // Uvod pred klicem orodja se umakne (server/claude.js onRetract): spet napis med čakanjem, dokler ni novega besedila.
+      // Uvod pred klicem orodja se umakne (server/instruktor/claude.js onRetract): spet napis med čakanjem, dokler ni novega besedila.
       retract: () => {
         if (!bubble.classList.contains("checking")) waitNote = t(deep ? "chat.waitDeep" : "chat.wait");
         pacer.reset();
@@ -2500,7 +2500,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
           waitNote = shownText ? "" : t(deep ? "chat.waitDeep" : "chat.wait");
           return paint(shownText);
         }
-        // »Razmišljam …« (server/claude.js onPhase), dokler ne pride prvo besedilo.
+        // »Razmišljam …« (server/instruktor/claude.js onPhase), dokler ne pride prvo besedilo.
         if (d?.phase === "think") return shownText || bubble.classList.contains("checking") || ((waitNote = t("chat.waitThink")), paint(""));
         // Naval (server/poraba/vrsta-ai.js): veliko učencev hkrati, učenec vidi svoje mesto v vrsti namesto zamrznitve.
         if (d?.phase === "queue") {
@@ -2523,13 +2523,13 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
       // Pod mejo: varnostni odgovor nad odgovorom inštruktorja (ga ne ustavi).
       nujno: (d) => showNujno(d, { before: bubble }),
       cards: (d) => (cardsData = d),
-      // Inštruktor je spremenil nastavitve (server/chat-settings.js).
+      // Inštruktor je spremenil nastavitve (server/instruktor/chat-settings.js).
       settings: (d) => {
         studentUpdated(d.student);
         if (d.language) newLanguage = d.language;
       },
       device_settings: (d) => applyDeviceSettings(d.changes),
-      // »Odpri kalkulator«, »pokaži periodni sistem« … (server/chat-settings.js): okno ob klepetu.
+      // »Odpri kalkulator«, »pokaži periodni sistem« … (server/instruktor/chat-settings.js): okno ob klepetu.
       open_window: (d) => openFromTutor(d),
       // Inštruktor je spremenil urnik: kartica na Učni poti in stran Urnik se osvežita.
       schedule: () => scheduleChanged(),
@@ -3820,7 +3820,7 @@ function addFullButton(el) {
   if (!b.isConnected) el.appendChild(b);
 }
 
-// Gumbi z izbirami (<<IZBIRE [...]>>, server/meta.js): kratki odgovori pod zadnjim sporočilom. Tap pošlje
+// Gumbi z izbirami (<<IZBIRE [...]>>, server/instruktor/meta.js): kratki odgovori pod zadnjim sporočilom. Tap pošlje
 // odgovor kot učenčevo sporočilo (kot predlogi v praznem klepetu); če je učenec že kaj napisal, gre pred to besedilo.
 function addChoices(el, choices) {
   if (el.classList.contains("error") || el.querySelector(".choice-row") || !Array.isArray(choices) || choices.length < 2) return;

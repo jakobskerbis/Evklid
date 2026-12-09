@@ -35,7 +35,7 @@ Dogovori:
 - **D011** 2026-10-30 in 2026-11-04. Izbira modela za inštruktorja. j: »ali bo Haiku dovolj natančen za učenje«; »najdi najboljšo rešitev« → najprej meritev (ocenjevalec Opus), nato odločitev. Vir: scripts/primerjava-modelov.js:1; docs/stroski-ai.md:30.
 - **D012** 2026-10-30. Gesla in zaslon profila. j: »naj se mora vsak uporabnik prijavit samo enkrat, naj aplikacija ne zahteva gesla več kot enkrat«; »nočem, da se ta zaslon prikazuje«; kartica »Samo pri več profilih« [K: priporočilo ni znano]. Vir: PR #225, #234.
 - **D013** 2026-10-30. Pole NPZ in mature (avtorske pravice RIC). j: »ne uporabljaj dobesednih nalog, samo strukturo«. Vir: server/izpiti/our-papers.js:1; scripts/pole-ric.js:188.
-- **D014** 2026-10-30. Shranjevanje odgovorov inštruktorja. j: »lahko se shranjuje, ampak naj bo dovoljkrat pregledano za popolno točnost«. Vir: server/verify.js:1–2; PR #163.
+- **D014** 2026-10-30. Shranjevanje odgovorov inštruktorja. j: »lahko se shranjuje, ampak naj bo dovoljkrat pregledano za popolno točnost«. Vir: server/instruktor/verify.js:1–2; PR #163.
 - **D015** 2026-10-30. Tedenske igre po glasovih. j: »vsak teden seznam glasov, in ga da meni v pregled«, »kaj je dobilo največ glasov in par načinov, kako bi to integrirali« → kartica s priporočilom, gradnja šele po j-jevi izbiri. Vir: docs/igre-tedensko.md:1–17.
 
 ## November 2026, 1.–9.
@@ -57,14 +57,14 @@ Dogovori:
 - **D030** 2026-11-06 6:40 (popravek ~9:00). Stroški AI lahko presežejo plačilo. j: »privzeto VEDNO ≥ 75 %«; »marža vedno ≥ 75 %«. Vir: PR #462; server/poraba/meje-ai.js:1,127.
 - **D031** 2026-11-06 in 2026-11-16. Pravilo »Pritisk in grožnje« v pozivu. Zapis: »… j-jevo besedilo dobesedno.«; 16. 11.: odrasel dobi Samarijan, flag=distress le ob izsiljevanju. Vir: docs/spremembe-prompta.md:232–239.
 - **D032** 2026-11-06 12:14–19:5x. Meje inštruktorja za člane pilota. Zapis: »strošek AI krije j«; »besedilo potrdil j 2026-11-06 19:5x« (zasebnost.html). Več kartic [K: priporočilo ni znano]. Vir: docs/stroski-ai.md:186–190.
-- **D033** 2026-11-06 in 2026-11-10. Nujna pomoč. Zapis: »j potrdil 6. 11. (kartica-nujno): 4 besedila, 10 AI pregledov na dan na strošek aplikacije«; »Možnost B (j 10. 11.): kratek pregled s Haikujem … na strošek aplikacije«. Vir: server/nujno.js:7; PR #479.
+- **D033** 2026-11-06 in 2026-11-10. Nujna pomoč. Zapis: »j potrdil 6. 11. (kartica-nujno): 4 besedila, 10 AI pregledov na dan na strošek aplikacije«; »Možnost B (j 10. 11.): kratek pregled s Haikujem … na strošek aplikacije«. Vir: server/instruktor/nujno.js:7; PR #479.
 - **D034** 2026-11-08. Pravila za dva profila (opis #539). »Pregledi po docs/pregled.md (1 pregled; 2 + j za denar, račune, osebne podatke, varnost otrok, prompt).«; »Vsak piše sem, kaj je prevzel in kaj je končal. Pred začetkom nove naloge preberi zadnje komentarje.«; »… datotek drugega področja ne spreminja brez komentarja tukaj.« Vir: issue #539 (opis).
 - **D035** 2026-11-08. PWA ob odprtju utripne. Zapis: »Odločitev j: odpri na zadnjem zaslonu; na Učno pot samo, če je od zadnjega obiska minilo več kot 12 ur. Brez utripa.« Vir: #539 #issuecomment-6722611413.
 - **D036** 2026-11-09. Cilji tedna. Zapis: »vsi štirje enakovredno«. Vir: #539 #issuecomment-6736939797.
 
 ## November 2026, 10.–24.
 
-- **D037** 2026-11-10. Ustno spraševanje (PR #564). Zapis: »j potrdil 10. 11. z vsemi priporočili«; stikalo starša za mlajše od 15 »velja povsod, tudi za mikrofon«; predaja istega dne: »brskalnikov govor (brez OpenAI)«. [predlog s priporočili: izbral priporočila] Vir: PR #564; server/ustno-api.js:491; predaja v D047.
+- **D037** 2026-11-10. Ustno spraševanje (PR #564). Zapis: »j potrdil 10. 11. z vsemi priporočili«; stikalo starša za mlajše od 15 »velja povsod, tudi za mikrofon«; predaja istega dne: »brskalnikov govor (brez OpenAI)«. [predlog s priporočili: izbral priporočila] Vir: PR #564; server/orodja/ustno-api.js:491; predaja v D047.
 - **D038** 2026-11-10. Moji zapiski (PR #563). Zapis: »j potrdil vsa priporočila 10. 11.«; besedilo se shrani »samo, če učenec izbere »To so moji zapiski – shrani««; »Rokopis bere Sonnet … dokler ne izmerimo Haikuja«. [izbral priporočila] Vir: PR #563; server/orodja/zapiski.js:15,43,462.
 - **D039** 2026-11-10. Meritev natančnosti z modelom. j: »meri tudi s programom«. Vir: PR #555.
 - **D040** 2026-11-10. Slike iz znakov v lekcijah. Zapis: »Never draw with characters in a ``` block (j, 2026-11-10)«; najprej vzorec 10 risb, nato po j-jevi potrditvi. Vir: docs/kakovost.md:23; #539 #issuecomment-6765284246.
@@ -97,7 +97,7 @@ Dogovori:
 - **D067** 2026-11-17 23:58. Pred pilotom preveč vzporednih področij. Zapis: »Atlas miruje do nadaljnjega … Ponoven začetek samo z novo odločitvijo j.«; »Razdelitev sredstev od 18. 11.: inštruktor (pravilnost, hitrost) 35 %, pilot 25 %, skener 15 %, pot do prvega plačila (#765) 15 %, popravki/pregledi/objave 10 %. Brez novih funkcij, iger in lekcij za faks.« Vir: #539 #issuecomment-6963492818.
 - **D068** 2026-11-18. Dvoumnost »seznam vaj« v pozivu. Zapis: »Odločitev j 18. 11. (gumb, po dveh pregledih #836): ena definicija, ki velja povsod«. Vir: docs/spremembe-prompta.md:86.
 - **D069** 2026-11-18. Osnutek DPIA. Zapis: »j 18. 11. po osnutku DPIA: ime otroka ne sme k Anthropic.« Vir: docs/spremembe-prompta.md:48; docs/varnost-podatkov.md:24.
-- **D070** 2026-11-18 in 2026-11-26. Ponudnik AI ne odgovori pri varnostnem pregledu. Zapis: »… sproži EN ponovni poskus v ozadju«; »Napaka povezave (j 26. 11., U1 možnost a)«. Vir: server/nujno.js:10,15.
+- **D070** 2026-11-18 in 2026-11-26. Ponudnik AI ne odgovori pri varnostnem pregledu. Zapis: »… sproži EN ponovni poskus v ozadju«; »Napaka povezave (j 26. 11., U1 možnost a)«. Vir: server/instruktor/nujno.js:10,15.
 - **D071** 2026-11-18, 19., 25. in 26. 11. Skrite naloge meritev v javnem repozitoriju. j: »besedila nalog ne smejo biti javna, repozitorij je javen«; »Raje brez tega koraka«; »Nimam ključa«; »Šifrirano v repozitoriju«; zapis niti: »Ključa ne piši sem, j naj ga vpiše sam.« Vir: PR #878, #1028, #1149; #539 #issuecomment-7157612492.
 - **D072** 2026-11-18 in 2026-11-26. Nove funkcije s stroškom ali tveganjem. Zapisi: »privzeto izklopljeno (j, 18. 11.), vklop z EVKLID_VAJA_IZ_TESTA=1 po meritvi natančnosti«; »Vklop samo z EVKLID_NEAKTIVNI=1 (privzeto izklopljeno, j vklopi«; »EVKLID_VAJA_PO_RAZLAGI=1 … (privzeto izklopljeno; vklop odloči j)«. Vir: docs/stroski-ai.md:28; docs/zemljevid-kode.md:44; docs/odpri.md:40.
 - **D073** 2026-11-19. Zunanji pregled, točka 42 (rast kode). Zapis: »Code scope rule (j, 2026-11-19, external review point 42): a PR that adds a new module … says in its body which existing module it replaces or merges into, or why none can go.« Vir: docs/pregled.md:52–54.
@@ -137,7 +137,7 @@ Dogovori:
 - **D104** 2026-11-25. Moduli inštruktorja bi posegli v datoteke drugega profila. j: »A gradi module, B jih vklopi«. Vir: PR #1112; #539 #issuecomment-7175693508.
 - **D105** 2026-11-25. Strokovni pregled lekcij s plačanimi učitelji. j: »Vzorec zdaj, plačilo po 1. plačilu«. Vir: PR #1116.
 - **D106** 2026-11-25. Pilot z mladoletnimi brez pravnega pregleda in DPIA. j: »Pilot samo s polnoletnimi« (N-11). Vir: PR #1121; server/accounts/index.js:1502.
-- **D107** 2026-11-25. Obvestilo ob stiski. Zapis: »Obvestilo staršem (j 25. 11. 2026): … samo, če je otrok mlajši od 15 let«; »Staršem samo te vrste (j 25. 11.): brez »nasilje« in »pogovor«.« Vir: server/stiska-obvestilo.js:14–17,49; PR #1033.
+- **D107** 2026-11-25. Obvestilo ob stiski. Zapis: »Obvestilo staršem (j 25. 11. 2026): … samo, če je otrok mlajši od 15 let«; »Staršem samo te vrste (j 25. 11.): brez »nasilje« in »pogovor«.« Vir: server/instruktor/stiska-obvestilo.js:14–17,49; PR #1033.
 - **D108** 2026-11-25. Neizrisana matematika. Zapis: »N-07, j 25. 11. 2026: vsa matematika v KaTeX«. Vir: server/vsebina/textbook.js:674; PR #1118.
 - **D109** 2026-11-25. Lean je našel napake, ki so šle skozi tri preglede. j: »povsod, kjer bi pomagalo pri natančnosti, programsko preverjanje z Lean, tudi vmesni koraki«. Vir: .github/workflows/lean.yml:1–3.
 - **D110** 2026-11-25. Maturitetni katalogi FIZ in KEM. j: »Analiza in lekcije takoj«. Vir: PR #1119, #1125, #1129.

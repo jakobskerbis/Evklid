@@ -7,9 +7,9 @@ import "../server/env.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSystemPrompt, systemBlocks } from "../server/prompt.js";
+import { buildSystemPrompt, systemBlocks } from "../server/instruktor/prompt.js";
 import { DEFAULT_SETTINGS } from "../server/accounts/settings.js";
-import { PRICES, MODEL, MODEL_DEEP, getClient } from "../server/claude.js";
+import { PRICES, MODEL, MODEL_DEEP, getClient } from "../server/instruktor/claude.js";
 import { EUR_PER_USD } from "../server/poraba/usage.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));

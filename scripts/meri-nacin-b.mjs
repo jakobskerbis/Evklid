@@ -2,18 +2,18 @@
 // s starim in z novim razdelkom »Način B – celotna rešitev« v sistemskem promptu (vse drugo enako) in primerja:
 // pravilnost (pričakovani rezultat v odgovoru), rezultat v prvem stavku, besede pred rezultatom, izhodne žetone,
 // znake, Preverbo, »Zapomni si«, »kaj je naloga preverjala«, stavke v Vaji, čas do prvega besedila in do konca.
-// Isti klic kot v aplikaciji (server/prompt.js, streamReply, SETTINGS_TOOLS, filter izpisa): SŠ z naročnino =
+// Isti klic kot v aplikaciji (server/instruktor/prompt.js, streamReply, SETTINGS_TOOLS, filter izpisa): SŠ z naročnino =
 // način »think«, OŠ = »chat« (server/poraba/usage.js chooseMode). Brez skrite opombe lekcije in preverjanja s kodo.
 // Ne piše v bazo in ne šteje v porabo aplikacije; ustavi se, preden bi strošek presegel --max-usd.
 //   node scripts/meri-nacin-b.mjs [--max-usd 3] [--ponovi 1] [--out data/meri-nacin-b.json]
 // Zagon v lupini Renderja (tam je ključ API). Brez ključa konča brez klica.
 import fs from "node:fs";
-import { buildSystemPrompt, loadTemplate } from "../server/prompt.js";
-import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
+import { buildSystemPrompt, loadTemplate } from "../server/instruktor/prompt.js";
+import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/instruktor/claude.js";
 import { callMaxUsd } from "../server/poraba/meje-ai.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
-import { SETTINGS_TOOLS } from "../server/chat-settings.js";
-import { createStreamFilter, stripMeta, stripChoices } from "../server/meta.js";
+import { SETTINGS_TOOLS } from "../server/instruktor/chat-settings.js";
+import { createStreamFilter, stripMeta, stripChoices } from "../server/instruktor/meta.js";
 
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);

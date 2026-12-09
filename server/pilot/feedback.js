@@ -4,7 +4,7 @@
 import "../env.js";
 import fs from "node:fs";
 import path from "node:path";
-import { getClient, isMockMode, MODEL, quickParams } from "../claude.js";
+import { getClient, isMockMode, MODEL, quickParams } from "../instruktor/claude.js";
 import { cleanText } from "../accounts/settings.js";
 import { callMaxUsd } from "../poraba/meje-ai.js";
 import { seal, unseal, sealJson, unsealJson, encryptionOn } from "../varnost/crypto-polje.js";

@@ -16,8 +16,8 @@
 //    takoj poskusi še enkrat v istem roku ROK_MS (ne ob roku, ne ob odgovoru 4xx/5xx). V dnevnik gre samo razred
 //    napake in koda vzroka, nikoli besedilo napake ali sporočila. /healthz/alarm ima kodo »varnost« (server/jedro/zdravje.js).
 import { getClient, isMockMode, quickParams } from "./claude.js";
-import { zaznajNujno, stevilke } from "../public/nujno.js";
-import { sealJson, unsealJson } from "./varnost/crypto-polje.js";
+import { zaznajNujno, stevilke } from "../../public/nujno.js";
+import { sealJson, unsealJson } from "../varnost/crypto-polje.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 export const VAROVALKA = Number(env("EVKLID_VARNOST_NA_DAN", 10));

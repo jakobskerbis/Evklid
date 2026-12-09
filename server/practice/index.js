@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { makeRng } from "./rng.js";
 import { checkAnswer, fmt } from "./check.js";
 import { unitChoices } from "../../public/enote-izbira.js";
-import { popraviNastevanja } from "../nastevanje.js";
+import { popraviNastevanja } from "../preverjanje/nastevanje.js";
 import { MAT_GENERATORS } from "./generators/mat.js";
 import { FIZ_GENERATORS } from "./generators/fiz.js";
 import { KEM_GENERATORS } from "./generators/kem.js";
@@ -134,7 +134,7 @@ export function topicsWithGenerators() {
 // TeX-ova vejica {,} zunaj formul ($…$, $$…$$) bi se izpisala dobesedno (»1{,}86 a.e.«):
 // tam jo zamenjamo z navadno vejico (tx() se uporablja tudi v navadnem besedilu).
 const MATH_SPLIT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/;
-// Pred tem naštevanja z decimalno vejico dobijo podpičje (»$1{,}5$; $2$«, »$(3; 7{,}5)$«; server/nastevanje.js),
+// Pred tem naštevanja z decimalno vejico dobijo podpičje (»$1{,}5$; $2$«, »$(3; 7{,}5)$«; server/preverjanje/nastevanje.js),
 // razen pri dvojezičnih (indijskih) generatorjih z decimalno piko.
 const plainOnly = (s) => (typeof s === "string" && s.includes("{,}") ? s.split(MATH_SPLIT).map((p, i) => (i % 2 ? p : p.replaceAll("{,}", ","))).join("") : s);
 export function plainCommas(t, slovensko = true) {

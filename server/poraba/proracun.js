@@ -1,6 +1,6 @@
 // Mesečni proračun API (j 2026-10-30): izbira modela naj porabi čim bližje mesečnemu znesku
 // (200 $ kredita iz Claude Max), a ga nikoli ne preseže. Poraba se šteje iz dejanskih žetonov
-// (tabela usage, server/claude.js costUsd); hitrost porabe primerjamo z delom meseca, ki je minil.
+// (tabela usage, server/instruktor/claude.js costUsd); hitrost porabe primerjamo z delom meseca, ki je minil.
 //
 // Ravni: 3 največ (pod polovico načrta: običajne odgovore pripravi Opus), 2 več (Sonnet),
 // 1 običajno (kot doslej, server/poraba/usage.js chooseMode), 0 varčno (samo hitri model), -1 ustavljeno.
@@ -68,7 +68,7 @@ export function paceLevel({ cap, spent, today = 0, now = new Date() }) {
 const RANK = { lite: 0, chat: 0, think: 1, mid: 2, deep: 3 };
 
 /**
- * Prilagodi način klica (server/claude.js modeParams) ravni proračuna.
+ * Prilagodi način klica (server/instruktor/claude.js modeParams) ravni proračuna.
  * maxTier: najzmogljivejši dovoljeni način za učenca ("deep" Opus, "mid" Sonnet, null brez nadgradnje:
  * brezplačni paket nikoli ne dobi Opusa in ima svoje meje). overShare: učenec je že porabil svoj enaki delež.
  * @returns {{mode:string, boosted:boolean, saved:boolean}}

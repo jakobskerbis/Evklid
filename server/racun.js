@@ -16,7 +16,7 @@ import { parseSpecies } from "../public/graph/chemcore.js";
 import { MASSES } from "../public/graph/pse-data.js";
 import { texToText } from "../public/scan/solvecore.js";
 import { parse, compile, calcText } from "../public/graph/math.js";
-import { notClaimAt, hasExercise, TEX_SHORT, numTex, calcToTex, noteLine, presentedAsResult, prevLine } from "./besedilo-trditev.js";
+import { notClaimAt, hasExercise, TEX_SHORT, numTex, calcToTex, noteLine, presentedAsResult, prevLine } from "./preverjanje/besedilo-trditev.js";
 import { STOPNJE } from "../public/stopnja.js";
 
 // Tudi »RAČUN« (model piše slovensko); bloka učenec v nobeni obliki ne vidi (server/meta.js).
