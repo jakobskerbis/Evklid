@@ -12,8 +12,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { startupFiles, moduleDeps } from "../../server/startup-files.js";
-import { kljuciJedra, kljuciZaslonov, ZASLONI_V_JEDRU } from "../../server/i18n-jedro.js";
+import { startupFiles, moduleDeps } from "../../server/jedro/startup-files.js";
+import { kljuciJedra, kljuciZaslonov, ZASLONI_V_JEDRU } from "../../server/jedro/i18n-jedro.js";
 import SL from "../../public/i18n/sl.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -119,7 +119,7 @@ test("prvi klik na vsak odložen zaslon, medtem ko modul še prihaja: takoj »Na
       const preneseno = new Set();
       page.on("requestfinished", (r) => preneseno.add(new URL(r.url()).pathname));
       await page.goto(base + "/", { waitUntil: "commit" });
-      // Učna pot ne čaka nobenega od njih (app.js zagnan: Učna pot s strežnika, server/pot-takoj.js, je pred tem posnetek).
+      // Učna pot ne čaka nobenega od njih (app.js zagnan: Učna pot s strežnika, server/jedro/pot-takoj.js, je pred tem posnetek).
       await page.waitForSelector("html:not([data-zacetek]) main#view-path:not([data-posnetek]) #xp-card .hero", { timeout: 60000 });
       // Kartice so način na Učni poti (#modebar), drugo zavihki.
       const zavihek = (v) => page.evaluate((v) => document.querySelector(`#tabbar .tab[data-view="${v}"], .topbar .tab[data-view="${v}"], #modebar [data-mode="${v}"]`).click(), v);

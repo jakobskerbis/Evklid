@@ -14,7 +14,7 @@
 //    Števci po dnevih (rok, napaka, pozni zadetki, nepregledano): stej, varnostStanje, varnostPorocilo.
 // 5. Napaka povezave (j 26. 11., U1 možnost a): prvi poskus ob APIConnectionError, ECONNRESET ali »socket hang up«
 //    takoj poskusi še enkrat v istem roku ROK_MS (ne ob roku, ne ob odgovoru 4xx/5xx). V dnevnik gre samo razred
-//    napake in koda vzroka, nikoli besedilo napake ali sporočila. /healthz/alarm ima kodo »varnost« (server/zdravje.js).
+//    napake in koda vzroka, nikoli besedilo napake ali sporočila. /healthz/alarm ima kodo »varnost« (server/jedro/zdravje.js).
 import { getClient, isMockMode, quickParams } from "./claude.js";
 import { zaznajNujno, stevilke } from "../public/nujno.js";
 import { sealJson, unsealJson } from "./crypto-polje.js";

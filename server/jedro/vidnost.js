@@ -11,16 +11,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { BRAND } from "./brand.js";
-import { PAPERS_SI } from "./exam-papers-si.js";
-import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "./accounts/plans.js";
-import { personalDailyQuestions } from "./placila/pravice.js";
-import { icon } from "../public/icons.js";
-import { storeAppRequest } from "./mobile/trgovina.js";
-import { latestMeasurement, measurementError, pctText, slDate } from "../scripts/meritev-natancnosti.js";
+import { BRAND } from "../brand.js";
+import { PAPERS_SI } from "../exam-papers-si.js";
+import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "../accounts/plans.js";
+import { personalDailyQuestions } from "../placila/pravice.js";
+import { icon } from "../../public/icons.js";
+import { storeAppRequest } from "../mobile/trgovina.js";
+import { latestMeasurement, measurementError, pctText, slDate } from "../../scripts/meritev-natancnosti.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const publicDir = path.join(here, "..", "public");
+const publicDir = path.join(here, "..", "..", "public");
 
 // Izpiti za llms.txt: povezave na pretekle izpite RIC (server/exam-papers-si.js) in naši izpiti v slogu preteklih
 // (content/exam-papers, server/our-papers.js: naloge niso prepisane, ista zgradba, rešitev in razlaga za vsak del).
@@ -29,7 +29,7 @@ const publicDir = path.join(here, "..", "public");
 function izpitnePole() {
   let imena = [];
   try {
-    imena = fs.readdirSync(path.join(here, "..", "content", "exam-papers")).filter((f) => f.endsWith(".json"));
+    imena = fs.readdirSync(path.join(here, "..", "..", "content", "exam-papers")).filter((f) => f.endsWith(".json"));
   } catch {}
   const nasi = (re) => imena.filter((f) => re.test(f)).length;
   const ric = (re) => PAPERS_SI.filter((e) => re.test(e.id)).length;

@@ -295,7 +295,7 @@ async function loadPilot(days = 30, school = "", focusId = "") {
   try {
     const qs = `days=${days}${school ? `&school=${school}` : ""}`;
     // Rast in vračanje (server/rast.js) je dodatek: če ne uspe, kartica pokaže vsaj merjenje v pilotu.
-    // B2: odpiranje delov aplikacije (server/odpiranje-delov.js) in B3: anketa po 7 dneh (server/anketa-teden.js, vsi
+    // B2: odpiranje delov aplikacije (server/jedro/odpiranje-delov.js) in B3: anketa po 7 dneh (server/anketa-teden.js, vsi
     // odgovori ne glede na obdobje) sta prav tako dodatka.
     [r, g, o, k] = await Promise.all([
       api(`/api/admin/pilot?${qs}`),
@@ -341,7 +341,7 @@ async function loadPilot(days = 30, school = "", focusId = "") {
   $("#pilot-school")?.addEventListener("change", reload);
 }
 
-// Skrbnik, točka B2: kateri deli aplikacije se odpirajo in ali se isti učenec vrača (server/odpiranje-delov.js).
+// Skrbnik, točka B2: kateri deli aplikacije se odpirajo in ali se isti učenec vrača (server/jedro/odpiranje-delov.js).
 const IME_DELA = { lekcije: "nav.textbook", vadnica: "pn.i.practice", instruktor: "nav.chat", svet3d: "a3.hubTitle", laboratorij: "nav.lab", igre: "nav.games" };
 function deliHtml(o, loc) {
   const nf = (x) => Number(x).toLocaleString(loc);

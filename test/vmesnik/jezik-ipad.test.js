@@ -54,7 +54,7 @@ test("every page starts its modules through zagon.js, and the listed modules exi
   for (const f of ["i18n.js", "i18n-osnova.js"]) assert.doesNotMatch(fs.readFileSync(path.join(PUB, f), "utf8"), /^await /m, f);
 });
 
-// En sam način vnaprejšnjega nalaganja: <link rel="modulepreload"> v vstopni strani (server/vstopna-stran.js),
+// En sam način vnaprejšnjega nalaganja: <link rel="modulepreload"> v vstopni strani (server/jedro/vstopna-stran.js),
 // brez dvojnika v glavi Link (PR #481 + #472).
 test("main page asks the browser to fetch all first-load modules at once (modulepreload)", async () => {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });

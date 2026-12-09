@@ -1,5 +1,5 @@
 // Začetni podatki Učne poti v strani za prijavljenega učenca (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md
-// točka 2): server/zacetni-podatki.js, server/vstopna-stran.js (withSession, withSessionStyles), public/zacetek.js.
+// točka 2): server/jedro/zacetni-podatki.js, server/jedro/vstopna-stran.js (withSession, withSessionStyles), public/zacetek.js.
 // Podatki so enaki odgovorom API v isti seji, samo za navigacijo s sejo, varni pred </script>, stran ni v nobenem
 // predpomnilniku (no-store, brez ETag); slogi drugih zaslonov pridejo po prvem izrisu Učne poti.
 import test from "node:test";
@@ -9,8 +9,8 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { varenJson, zaZacetnePodatke, zaZacetnePodatkeKlic, notranjiGet } from "../../server/zacetni-podatki.js";
-import { entryHtml, withSessionStyles, SEJA_POZNEJE } from "../../server/vstopna-stran.js";
+import { varenJson, zaZacetnePodatke, zaZacetnePodatkeKlic, notranjiGet } from "../../server/jedro/zacetni-podatki.js";
+import { entryHtml, withSessionStyles, SEJA_POZNEJE } from "../../server/jedro/vstopna-stran.js";
 
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 const NAV = { "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "accept-language": "sl-SI,sl;q=0.9" };

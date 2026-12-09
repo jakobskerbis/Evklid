@@ -1,5 +1,5 @@
 // Točka 1.7: pod /practice/ strežnik pokaže samo check.js (preverjanje odgovorov brez povezave), ne cele mape
-// server/practice (generatorji nalog z rešitvami, index.js). Prej jo je stisnjeno streženje (server/compress.js)
+// server/practice (generatorji nalog z rešitvami, index.js). Prej jo je stisnjeno streženje (server/jedro/compress.js)
 // dalo vsakemu, ki je poslal Accept-Encoding.
 import test from "node:test";
 import assert from "node:assert/strict";

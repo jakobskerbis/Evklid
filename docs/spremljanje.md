@@ -8,7 +8,7 @@ Tri poti, neodvisne ena od druge:
    pade in **GitHub pošlje e-pošto** (komu: spodaj, »Kaj narediš ročno«). Deluje tudi, ko strežnik ne teče.
 2. **Strežnik sam** pošlje e-pošto naslovom iz `EVKLID_ADMIN_EMAILS` (prek Resenda) ob dogodkih, ki jih vidi samo on:
    dnevni strošek AI nad mejo, neuspel nočni preizkus varnostne kopije, nova oznaka stiske, inštruktor AI ne dela,
-   nepričakovan ponovni zagon in poln disk (`server/zdravje.js`).
+   nepričakovan ponovni zagon in poln disk (`server/jedro/zdravje.js`).
 3. **UptimeRobot** (brezplačen račun j, 16. 11. 2026): vsakih 5 min odpre `https://evklid.app/healthz` in ob izpadu
    pošlje e-pošto »Down«, ob vrnitvi »Up«. Če ob objavi nove različice prideta »Down« in v nekaj minutah »Up«, je bil
    to le ponovni zagon. Drugi monitor na `https://evklid.app/healthz/alarm` (21. 11. 2026) vrne 503 »alarm: <kode>«,
@@ -31,7 +31,7 @@ Tri poti, neodvisne ena od druge:
 | Inštruktor AI ne dela za nikogar (`ai.deluje: false`): ni dobroimetja, neveljaven ključ (401), ključ brez dovoljenja (403), model ne obstaja (404), ali 5 zaporednih neuspelih odgovorov (napaka enega učenca, npr. 400 ali 413, ne šteje) | da, dokler traja (brez novih napak alarm poteče: po 6 h pri ključu, dobroimetju in modelu, po 1 h pri drugih) | da, takoj en e-mail na izpad (vse vrste skupaj), z navodilom, kaj popraviti; opomnik po 1 h, nato po 6 h, nato vsakih 24 h. Prvi uspešen odgovor izpad konča; nov izpad iste vrste pošlje šele 6 h po koncu prejšnjega (5 zaporednih napak, nihajoč ponudnik) oziroma 1 h po zadnjem e-mailu (ključ, dobroimetje, model); druga vrsta takoj. Napake, starejše od ure (pri ključu, dobroimetju in modelu 6 h), se ne seštevajo |
 | Nepričakovan ponovni zagon (`zagoni`: premalo pomnilnika, SIGKILL, sesutje; ne objava) | da, prvo uro | da, največ en e-mail na 6 ur, z vrsto napake, če je znana |
 | Disk z bazo nad `EVKLID_DISK_OPOZORILO` (privzeto 90 %, računano kot `df`: rezerva ext4 ne šteje kot zasedena) (`disk`) | da, dokler traja | da, pregled na 10 min, največ en e-mail na 6 ur. Po prvi objavi preveri trenutno vrednost na https://evklid.app/healthz/stanje → `disk.delez` |
-| Vse e-pošte zgornjih treh vrstic skupaj (`server/zdravje.js`) | – | največ 12 pošiljk na dan (prejemnik × e-mail), od tega opomniki (isti izpad AI, disk ali zagon v 24 h) največ 8, da prvi e-mail nove okvare vedno pride; da ne porabijo kvote Resend za potrditve in gesla učencev. Čez mejo samo vrstica v dnevniku, e-mail pa ni zapisan kot poslan: poskusi se ob naslednji napaki |
+| Vse e-pošte zgornjih treh vrstic skupaj (`server/jedro/zdravje.js`) | – | največ 12 pošiljk na dan (prejemnik × e-mail), od tega opomniki (isti izpad AI, disk ali zagon v 24 h) največ 8, da prvi e-mail nove okvare vedno pride; da ne porabijo kvote Resend za potrditve in gesla učencev. Čez mejo samo vrstica v dnevniku, e-mail pa ni zapisan kot poslan: poskusi se ob naslednji napaki |
 | Inštruktor v preizkusnem načinu (`mock: true`) | da, dokler traja | – (v produkciji se strežnik brez `ANTHROPIC_API_KEY` ne zažene, razen z izrecnim `EVKLID_MOCK=1`) |
 | Varnostni pregled sporočil z AI ne teče ali je v zadnji uri vsaj eno sporočilo ostalo nepregledano (`varnostniPregled`) | da, dokler traja (nepregledano: prvo uro) | – (koda `varnost` v `/healthz/alarm`) |
 | Bliža se konec pilota (`pilot`: v pilotu je vsaj en član in do zadnjega dne `EVKLID_PILOT_DO` je 14 dni ali manj) | da, a samo 7, 3 in 1 dan prej ter zadnji dan, in tisti dan samo ob zagonu po urniku (v praksi 3 na dan) ali ročnem zagonu; pregled po teku delovnega toka Render in druge dni od 14 dni prej samo vrstica »Opozorilo« v dnevniku Straže | – (namenoma tudi brez kode v `/healthz/alarm`; »Konec pilota« spodaj) |
@@ -168,7 +168,7 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
   vsako uro, Straža pa po vsakem takem teku (3–195 zagonov na dan, izmerjeno 25.–30. 11. 2026), zato bi sicer tisti
   dan prišlo toliko e-pošt, rdeč pregled po objavi pa ne bi več povedal, ali je objava kaj pokvarila. Če GitHub tisti
   dan urnika ne zažene, e-pošte ni (vrstica »Opozorilo« v dnevniku ostane); zato so dnevi napake štirje.
-- **UptimeRobot (`/healthz/alarm`) konca pilota ne javi** in kode zanj ni (`server/zdravje.js` `razlogiAlarma`):
+- **UptimeRobot (`/healthz/alarm`) konca pilota ne javi** in kode zanj ni (`server/jedro/zdravje.js` `razlogiAlarma`):
   UptimeRobot pošlje e-pošto samo ob spremembi stanja (»Down«, »Up«), zato bi alarm, ki traja več dni, skril pravi
   izpad v tem času. Tudi strežnik sam za konec pilota ne pošlje e-pošte.
 - **Podaljšanje:**

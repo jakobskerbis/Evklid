@@ -49,7 +49,7 @@ const encode = (buf, enc) =>
 // izpuščena datoteka se ob naslednjem zahtevku spet stisne (zlib v ozadju), nikoli ne odpove.
 const defaultStaticMax = () => (Number(process.env.EVKLID_STATIC_MB) > 0 ? Number(process.env.EVKLID_STATIC_MB) : 16) * 1024 * 1024;
 
-// skrci(buf, datoteka): neobvezno, pred stiskanjem vrne skrčeno vsebino ali null (server/skrci.js); samo predpona »/«.
+// skrci(buf, datoteka): neobvezno, pred stiskanjem vrne skrčeno vsebino ali null (server/jedro/skrci.js); samo predpona »/«.
 // Knjižnice (/vendor/) se ne spreminjajo: teden v predpomnilniku brskalnika. Izjema three (3D): njen naslov je brez
 // različice, three.module.js pa uvozi ./three.core.js, zato bi stara kopija enega ob novi drugega (po posodobitvi three)
 // dala »Indirectly exported binding name … is not found« (iPad 27. 11. 2026). Tam brskalnik vsakič preveri (ETag, 304);

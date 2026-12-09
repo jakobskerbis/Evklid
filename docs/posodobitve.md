@@ -139,9 +139,9 @@ Ključ gre samo v glavo zahteve za GitHub (pri git prek `GIT_CONFIG_*` v okolju)
 - Zagonske datoteke `.bat`/`.command` imajo oznako `EVKLID-SAMOPOSODOBITEV`: dolgi ukazi so v
   eni vrstici z `exit /b` (Mac: vse v funkciji `main`), zato jih posodobitev lahko prepiše med
   tekom. Datoteke brez oznake (stare različice) med tekom ne prepiše.
-- `server/razlicica.js`: različica za `/healthz/stanje`, ime predpomnilnika v `/sw.js` in `staticVersion()`
+- `server/jedro/razlicica.js`: različica za `/healthz/stanje`, ime predpomnilnika v `/sw.js` in `staticVersion()`
   (commit + prstni odtis mape `public/`, izračun ob zagonu strežnika) = `APP` v `/sw.js`: kopija datoteke
   aplikacije, ki jo je shranila ista `APP`, se odpre brez omrežja; API in strani strežnika gredo vedno najprej
   na omrežje (`test/jedro/sw-hitrost.test.js`).
-- `server/vstopna-stran.js`: `index.html` z `<link rel="modulepreload">` za vse module prvega odprtja
-  (seznam iz `server/startup-files.js`), proračun velikosti v `test/jedro/hitrost-proracun.test.js`.
+- `server/jedro/vstopna-stran.js`: `index.html` z `<link rel="modulepreload">` za vse module prvega odprtja
+  (seznam iz `server/jedro/startup-files.js`), proračun velikosti v `test/jedro/hitrost-proracun.test.js`.

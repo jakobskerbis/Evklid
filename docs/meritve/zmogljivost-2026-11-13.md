@@ -19,7 +19,7 @@ Izhodišče za vse naslednje PR-je o hitrosti in pomnilniku: vsak PR izmeri »pr
 5. **Lestvica** na veliki bazi (100 000 XP): 66 ms pri 1, 662 ms pri 10, 1,6 s pri 50 hkratnih (mala baza: 3 / 17 / 87 ms).
 6. **Prvo odprtje (telefon, CPU 4×, Slow 4G):** 135 datotek (103 moduli JS, 25 CSS), aplikacija brez knjižnic 2,70 MB
    surovo / 0,85 MB brotli; `load` 15,5 s, FCP 4,0 s, LCP 17,7–18,3 s, Učna pot vidna po 20,9 s, CLS 0,26 (prijava) in
-   0,69 (Učna pot), INP 176 ms. Strežnik vstavi **101 `modulepreload`** (`server/vstopna-stran.js`; `public/index.html` jih nima).
+   0,69 (Učna pot), INP 176 ms. Strežnik vstavi **101 `modulepreload`** (`server/jedro/vstopna-stran.js`; `public/index.html` jih nima).
 
 ## Okolje in metoda
 
@@ -134,7 +134,7 @@ Ni SCAN, a je najdražje (velika baza, glej 0.6): `SUM(cost_usd) FROM usage WHER
 
 ## 0.4 Prvo odprtje
 
-Statično (`server/startup-files.js`, kot jih strežnik postreže; brotli = kar strežnik pošlje z `Accept-Encoding: br`):
+Statično (`server/jedro/startup-files.js`, kot jih strežnik postreže; brotli = kar strežnik pošlje z `Accept-Encoding: br`):
 
 | Del | datotek | surovo | brotli |
 |---|---|---|---|

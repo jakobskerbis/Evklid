@@ -25,7 +25,7 @@ import { emailList } from "./accounts/pilot-meja.js";
 import { seal, unseal, openFlag, openPregled, sealPregled } from "./crypto-polje.js";
 import { audit } from "./dnevnik-dostopov.js";
 import { messageCode } from "./reports.js";
-import { IKONE_HEAD } from "./ikone.js";
+import { IKONE_HEAD } from "./jedro/ikone.js";
 import { stevilke } from "../public/nujno.js";
 
 const KV_KEY = "stiska_obvestilo";

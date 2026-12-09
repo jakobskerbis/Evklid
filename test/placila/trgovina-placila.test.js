@@ -357,7 +357,7 @@ test("javne strani: aplikacija iz trgovine brez cen, razdelka s cenami in /prene
     }
     // Strani brez razdelka s cenami za Za starše ne pokvarijo skripte (#prices manjka).
     assert.match(read("public/starsi.js"), /if \(!document\.getElementById\("prices"\)\) return;/);
-    // /o-evklidu na spletu ne pusti oznak v HTML (gredo skozi pogojne dele server/vidnost.js).
+    // /o-evklidu na spletu ne pusti oznak v HTML (gredo skozi pogojne dele server/jedro/vidnost.js).
     assert.doesNotMatch((await get("/o-evklidu", { "user-agent": CHROME })).html, /ce:!?trgovina/);
     // Kratki poti /starsi in /garancija preusmerita na .html, ki ga nato pošlje vmesnik za trgovino.
     for (const short of ["/starsi", "/garancija"]) {

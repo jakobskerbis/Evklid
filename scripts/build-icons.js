@@ -101,7 +101,7 @@ async function useEra(id) {
   tutorMark();
 }
 if (typeof document !== "undefined" && typeof window !== "undefined") {
-  // Ikone, ki jih je strežnik poslal že izrisane (data-zg, server/vstopna-stran.js), ob zgodovinskem slogu ostanejo
+  // Ikone, ki jih je strežnik poslal že izrisane (data-zg, server/jedro/vstopna-stran.js), ob zgodovinskem slogu ostanejo
   // skrite, dokler ni znan nabor ikon obdobja (style.css), da privzeta ikona ne utripne pred ikono obdobja.
   const ikone = () => document.documentElement.setAttribute("data-ikone", "");
   useEra(document.documentElement.dataset.era || "").finally(ikone);

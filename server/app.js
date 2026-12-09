@@ -1,7 +1,7 @@
 // HTTP strežnik Evklid: API + statični vmesnik.
 import { ADULT_AGE } from "./accounts/age.js";
 import "./env.js";
-import { createPomnilnik } from "./pomnilnik.js";
+import { createPomnilnik } from "./jedro/pomnilnik.js";
 import { mountMeritevPoObjavi } from "./meritev-po-objavi.js";
 import express from "express";
 import helmet from "helmet";
@@ -33,20 +33,20 @@ import { visitCounter, mountPilot } from "./pilot.js";
 import { mountPilotTasks, pilotMember } from "./pilot-naloge.js";
 import { mountOpinions } from "./pilot-mnenja.js";
 import { sourceVisitCounter, mountRast, setSource } from "./rast.js";
-import { mountOdpiranje } from "./odpiranje-delov.js";
+import { mountOdpiranje } from "./jedro/odpiranje-delov.js";
 import { mountAnketa } from "./anketa-teden.js";
 import { mountSolePage, mountSchoolOrders } from "./sole.js";
-import { mountShortLinks, notFound } from "./ni-strani.js";
+import { mountShortLinks, notFound } from "./jedro/ni-strani.js";
 import { logCasi, casiPovzetek } from "./casi-odgovora.js";
 import { hitriKorak } from "./hitri-korak.js";
 import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./vabila.js";
-import { mountVidnost } from "./vidnost.js";
+import { mountVidnost } from "./jedro/vidnost.js";
 import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./curriculum.js";
 import { uiLanguage } from "../public/i18n/languages.js";
 import { lessonView, viewForClient, legacyClient, tocView, bookView, listBooks, searchTextbook, lessonSummaryForPrompt, lessonExplanation, explanationFor, formulaSheetSections, lessonSymbols } from "./textbook.js";
 import { printPage, printPageParts, printSignature, printSizeHint, streamParts } from "./textbook-print.js";
 import { createPdfStore, pdfDownloadName, printFallbackExists } from "./ucbenik-pdf.js";
-import { createPageCache } from "./tisk-predpomnilnik.js";
+import { createPageCache } from "./jedro/tisk-predpomnilnik.js";
 import { programReferences, referencesFor, themesFor } from "./references.js";
 import { SETTINGS_TOOLS, createSettingsTools, actionNote, cleanDevice, looksLikeSettings, openWindowIntent } from "./chat-settings.js";
 import { skillStats, detectWeakTopics, weaknessesForPrompt, topicIdFor, recordSkill, firstTime, mountSkillChecks } from "./weaknesses.js";
@@ -67,10 +67,10 @@ import { levelUpSuggestion, nextLevel } from "./level-up.js";
 import { competitionInfo, competitionKeyFor, isCompetitionPath } from "./competition.js";
 import { PAPERS_SI, PAPERS_SOURCE } from "./exam-papers-si.js";
 import { examInfo, examKeyFor, isExamPath, examOf, examPrompt, taskLanguage, localizeExamView, localizeExamTopic, examRaven } from "./exams.js";
-import { compressedStatic, compressedJson, pickEncoding } from "./compress.js";
-import { skrciJs, skrciVklopljeno, skrciOznaka } from "./skrci.js";
-import { slZasloni } from "./i18n-jedro.js";
-import { startupFiles, moduleDeps } from "./startup-files.js";
+import { compressedStatic, compressedJson, pickEncoding } from "./jedro/compress.js";
+import { skrciJs, skrciVklopljeno, skrciOznaka } from "./jedro/skrci.js";
+import { slZasloni } from "./jedro/i18n-jedro.js";
+import { startupFiles, moduleDeps } from "./jedro/startup-files.js";
 import { mountFeedback, feedbackAiOn, feedbackPromptOn, isLocalRequest } from "./feedback.js";
 import { mountReports, chatOff, messageCode, genericAnswer } from "./reports.js";
 import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
@@ -90,7 +90,7 @@ import { mountLab } from "./laboratorij.js";
 import { Avatars, mountAvatar } from "./avatar.js";
 import { Knowledge, mountKnowledge } from "./zbirke.js";
 import { mountCorner } from "./corner.js";
-import { mountWebApp } from "./webapp.js";
+import { mountWebApp } from "./jedro/webapp.js";
 import { DEFAULT_GOAL } from "../public/goal-data.js";
 import { Schedules, scheduleView, schedulePrompt, syncTestPlan } from "./schedule.js";
 import { mountSchedule } from "./schedule-api.js";
@@ -100,11 +100,11 @@ import { mountZapiski } from "./zapiski.js";
 import { mountZvezek, zvezekOdprt, ZVEZEK_POT } from "./zvezek.js";
 import { mountVajaIzLista } from "./vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
-import { appVersion, vendorVersion, liveStaticVersion } from "./razlicica.js";
-import { entryPage } from "./vstopna-stran.js";
-import { landingPage } from "./pristajalna-takoj.js";
-import { zacetniPodatki, zacetniPodatkiKlic } from "./zacetni-podatki.js";
-import { potTakoj } from "./pot-takoj.js";
+import { appVersion, vendorVersion, liveStaticVersion } from "./jedro/razlicica.js";
+import { entryPage } from "./jedro/vstopna-stran.js";
+import { landingPage } from "./jedro/pristajalna-takoj.js";
+import { zacetniPodatki, zacetniPodatkiKlic } from "./jedro/zacetni-podatki.js";
+import { potTakoj } from "./jedro/pot-takoj.js";
 // Moduli drugih zaslonov, ki jih app.js naloži po prvem izrisu (public/app.js lenModul): stisnemo jih ob zagonu kot igre.
 // Tudi knjižnice za izris formul (public/rich.js naloziKnjiznice) in moduli Učbenika, oznak formul, preverjanja, cel slovar (i18n.js) in tipkovnica.
 const ZASLONI_POZNEJE = ["vendor/katex/katex.min.js", "vendor/marked/lib/marked.umd.js", "vendor/dompurify/purify.min.js", "formula-info.js", "sirina.js", "textbook.js", "vadnica.js", "kalkulator-zaslon.js", "schedule.js", "racun.js", "flashcards.js", "odpri.js", "laboratorij.js", "corner.js", "pilot-naloge.js", "chat-settings.js", "prijave.js", "i18n-zasloni.js", "scan/scan.js", "zbirke-view.js", "leagues.js", "our-paper.js", "practice/check.js", "graph/math.js", "i18n.js", "tipkovnica.js", "tipkovnica-data.js"];
@@ -128,9 +128,9 @@ import { stevilke as nujnoStevilke } from "../public/nujno.js";
 import { startCloudBackups } from "./kopije-oblak.js";
 import { startBackupChecks } from "./kopije-preveri.js";
 import { startAiCostAlert } from "./opozorilo-ai.js";
-import { createZdravje, razlogiAlarma } from "./zdravje.js";
+import { createZdravje, razlogiAlarma } from "./jedro/zdravje.js";
 import { casStanje } from "./cas.js";
-import { stanjePreverjevalnikov } from "./preverjevalniki.js";
+import { stanjePreverjevalnikov } from "./jedro/preverjevalniki.js";
 import { startStiskaObvestila, mountStiske, prejemnikStarsa } from "./stiska-obvestilo.js";
 import { AI_JSON } from "./ai-oznaka.js";
 import { createVrsta } from "./vrsta-ai.js";
@@ -359,7 +359,7 @@ export function createApp(store, opts = {}) {
   mountOldLinkRedirect(app, opts.homeCheck);
   app.get("/healthz", (_req, res) => res.send("ok")); // za gostovanje, brez gesla
   // Brskalniki, Google in zaznamki iščejo /favicon.ico tudi brez <link rel="icon">: pošljemo logotip (scripts/logotip.cjs).
-  // Ta naslov nima različice, zato ga Chrome dolgo hrani (star klobuček): vsaka stran naj ima IKONE_HEAD (server/ikone.js).
+  // Ta naslov nima različice, zato ga Chrome dolgo hrani (star klobuček): vsaka stran naj ima IKONE_HEAD (server/jedro/ikone.js).
   app.get("/favicon.ico", (_req, res) => {
     res.set("Cache-Control", "public, max-age=86400");
     res.type("image/x-icon").sendFile(path.join(here, "..", "assets", "evklid.ico"));
@@ -374,8 +374,8 @@ export function createApp(store, opts = {}) {
   let backupChecks = null; // nočni preizkus obnove iz kopije (server/kopije-preveri.js)
   let aiCostAlert = null; // opozorilo o dnevnem strošku AI (server/opozorilo-ai.js)
   let stiskaObvestila = null; // e-mail skrbniku ob oznaki stiske (server/stiska-obvestilo.js)
-  let zdravje = null; // zdravje AI, ponovni zagoni in disk (server/zdravje.js), nastavljeno spodaj
-  // Pomnilnik (točka D4): vzorci RSS po 10 s, Straža opozori nad 85 % meje gostovanja (server/pomnilnik.js).
+  let zdravje = null; // zdravje AI, ponovni zagoni in disk (server/jedro/zdravje.js), nastavljeno spodaj
+  // Pomnilnik (točka D4): vzorci RSS po 10 s, Straža opozori nad 85 % meje gostovanja (server/jedro/pomnilnik.js).
   const pomnilnik = createPomnilnik({ zacni: opts.pomnilnik !== false });
   app.locals.pomnilnik = pomnilnik;
   const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, pilot: zdravje?.pilot() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
@@ -383,7 +383,7 @@ export function createApp(store, opts = {}) {
     res.set("Cache-Control", "no-store");
     res.json(stanje());
   });
-  // Javni alarm za drugi monitor UptimeRobot (server/zdravje.js razlogiAlarma): 200 »ok« ali 503 s kratkimi kodami
+  // Javni alarm za drugi monitor UptimeRobot (server/jedro/zdravje.js razlogiAlarma): 200 »ok« ali 503 s kratkimi kodami
   // (baza, ai, posta, kopije, disk, pomnilnik, zagon, varnost) brez podrobnosti; podrobnosti so v /healthz/stanje.
   // Bližnji konec pilota (stanje.pilot) ni koda alarma, opozori samo Straža (razlog v razlogiAlarma).
   app.get("/healthz/alarm", (_req, res) => {
@@ -469,10 +469,10 @@ export function createApp(store, opts = {}) {
   // Knjižnice za izris strežemo lokalno (brez odvisnosti od CDN).
   const modules = path.join(here, "..", "node_modules");
   const publicDir = path.join(here, "..", "public");
-  // Service worker z različico knjižnic v imenu predpomnilnika (glej server/razlicica.js).
+  // Service worker z različico knjižnic v imenu predpomnilnika (glej server/jedro/razlicica.js).
   // in z različico datotek aplikacije (APP): kopije iste različice se odprejo takoj, brez omrežja.
   // Različica datotek se ponovno izračuna, ko se public/ spremeni (domači strežnik po posodobitvi, razvoj).
-  // Skrčene datoteke JS (server/skrci.js) so del različice: vklop ali izklop brez nove gradnje da novo različico.
+  // Skrčene datoteke JS (server/jedro/skrci.js) so del različice: vklop ali izklop brez nove gradnje da novo različico.
   const skrci = process.env.EVKLID_COMPRESS !== "0" && skrciVklopljeno();
   const filesVersion = liveStaticVersion(publicDir, undefined, skrci ? `skrci:${skrciOznaka}` : ""); // tudi v vstopni strani, glavi X-Evklid-App in /healthz/stanje
   const vendor = vendorVersion();
@@ -495,7 +495,7 @@ export function createApp(store, opts = {}) {
     if (!req.path.startsWith("/api/")) res.setHeader("X-Evklid-App", filesVersion());
     next();
   });
-  mountShortLinks(app); // /pogoji, /zasebnost, /starsi, /garancija → .html (pred števcem obiskov, server/ni-strani.js)
+  mountShortLinks(app); // /pogoji, /zasebnost, /starsi, /garancija → .html (pred števcem obiskov, server/jedro/ni-strani.js)
   app.get("/pogoji.html", pogojiStran(publicDir)); // osnutek ali objavljeni pogoji (EVKLID_POGOJI_OBJAVLJENI)
   // Merjenje v pilotu: števec ogledov strani za starše (pred statičnimi datotekami, glej pilot.js).
   app.use(visitCounter(store.db));
@@ -503,25 +503,25 @@ export function createApp(store, opts = {}) {
   mountSolePage(app, store); // stran za šole /sole (cene iz server/schools.js, glej sole.js)
   mountInvitePage(app); // stran /vabilo (public/vabilo.html, server/vabila.js)
   app.use(storeAppPages(publicDir)); // Za starše in Garancija v aplikaciji iz trgovine brez cen in /prenesi (server/mobile/trgovina.js)
-  mountVidnost(app, store); // robots.txt, sitemap.xml, llms.txt in stran /o-evklidu za iskalnike (server/vidnost.js)
+  mountVidnost(app, store); // robots.txt, sitemap.xml, llms.txt in stran /o-evklidu za iskalnike (server/jedro/vidnost.js)
   mount3d(app, { csp: CSP, modules }); // 3D atlas /3d, three pod /vendor/three (pred stisnjenimi datotekami: svoja CSP)
-  // Vstopna stran z vnaprejšnjim nalaganjem modulov (server/vstopna-stran.js): prvo odprtje brez slapa uvozov,
+  // Vstopna stran z vnaprejšnjim nalaganjem modulov (server/jedro/vstopna-stran.js): prvo odprtje brez slapa uvozov,
   // in z različico datotek (service worker in app.js ne mešata stare in nove različice).
-  // Obiskovalec brez seje dobi pristajalno stran že izrisano (server/pristajalna-takoj.js), ne šele po ~130 modulih.
+  // Obiskovalec brez seje dobi pristajalno stran že izrisano (server/jedro/pristajalna-takoj.js), ne šele po ~130 modulih.
   // EVKLID_PRISTAJALNA_TAKOJ=0 jo izklopi (primerjava hitrosti).
   const landing =
     accounts && process.env.EVKLID_PRISTAJALNA_TAKOJ !== "0"
       ? (req) => landingPage(req, { publicDir, name: BRAND.name, prices: accounts.pricesFor, mock: isMockMode(), testNotice: testNotice() })
       : null;
-  // Prijavljen učenec dobi začetne podatke Učne poti v strani (server/zacetni-podatki.js), brez verige klicev API po
+  // Prijavljen učenec dobi začetne podatke Učne poti v strani (server/jedro/zacetni-podatki.js), brez verige klicev API po
   // zagonu app.js. EVKLID_ZACETNI_PODATKI=0 jih izklopi (primerjava hitrosti).
   const seja = accounts && process.env.EVKLID_ZACETNI_PODATKI !== "0" ? zacetniPodatki(app) : null;
   // Isti podatki v enem klicu za stran iz service workerja (ponovni obisk, public/zacetek.js); brez njih 404 kot prej.
   if (seja) app.get("/api/zacetni-podatki", zacetniPodatkiKlic(app));
-  // Učna pot v prvem odgovoru strani (server/pot-takoj.js); EVKLID_POT_STREZNIK=0: okostje kot prej (izklop, primerjava).
+  // Učna pot v prvem odgovoru strani (server/jedro/pot-takoj.js); EVKLID_POT_STREZNIK=0: okostje kot prej (izklop, primerjava).
   const pot = seja && process.env.EVKLID_POT_STREZNIK !== "0" ? potTakoj({ publicDir }) : null;
   app.use(entryPage(publicDir, { version: filesVersion, preload: process.env.EVKLID_MODULEPRELOAD !== "0", landing, seja, pot })); // =0: brez seznama (primerjava)
-  // Besedila zaslonov po prvem izrisu (public/i18n-zasloni.js, server/i18n-jedro.js slZasloni): modul, sestavljen iz kode
+  // Besedila zaslonov po prvem izrisu (public/i18n-zasloni.js, server/jedro/i18n-jedro.js slZasloni): modul, sestavljen iz kode
   // enkrat, stisnjen enkrat (brotli 11, ~45 KB surovo → ~15 KB). Kot datoteke aplikacije: no-cache + ETag.
   // Sestavljanje prebere vse datoteke JS v public/ (~75 ms zasedene niti): server/index.js ga sproži takoj po zagonu
   // (app.locals.pripraviZasloniSl), da ga ne čaka prva zahteva; tu le, če pride zahteva prej.
@@ -636,7 +636,7 @@ export function createApp(store, opts = {}) {
 
   // Učbenik za tiskanje / PDF: brezplačno in brez prijave.
   // Javno, brez prijave: izris celotnega učbenika traja do ~0,8 s, zato predpomnjeno po različicah lekcij
-  // (spremenjena lekcija takoj da nov izris) in poslano stisnjeno (server/tisk-predpomnilnik.js).
+  // (spremenjena lekcija takoj da nov izris) in poslano stisnjeno (server/jedro/tisk-predpomnilnik.js).
   // Velik cel učbenik (ocena > pol meje, printSizeHint), ki ga še ni v predpomnilniku, gre kos za kosom
   // (printPageParts): učbenik programa ima do 67 MB in je kot en niz proces dvignil na ~900 MB (strežnik ima
   // 512 MB). Med pošiljanjem ga zbira največ en tok na stran in le, če je ocena do 1,25 × meje (ocena preceni
@@ -2764,6 +2764,6 @@ export function createApp(store, opts = {}) {
   };
   const starsi = accounts ? { prejemnik: (id) => prejemnikStarsa({ ageOfStudent: starostNajvec, ownerOf: accounts.ownerOf, getParent: (pid) => (pid ? store.db.prepare("SELECT email, email_verified_at, is_guest, birth_date FROM parents WHERE id = ?").get(pid) : null) }, id), profil: (id) => { const st = store.getStudent(id); return st ? { ime: st.name, settings: st.settings } : null; } } : null;
   stiskaObvestila = startStiskaObvestila(store.db, { scheduler: opts.scheduler !== false, mailer: accounts?.mailer ?? null, fetchFn: opts.fetchFn, starsi });
-  app.use(notFound); // neznana pot: stran v slogu aplikacije namesto »Cannot GET« (server/ni-strani.js)
+  app.use(notFound); // neznana pot: stran v slogu aplikacije namesto »Cannot GET« (server/jedro/ni-strani.js)
   return app;
 }

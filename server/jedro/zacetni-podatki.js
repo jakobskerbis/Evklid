@@ -10,7 +10,7 @@
 //   brskalnik dobil s klicem API v tej seji, in nikoli podatki koga drugega. Uporabimo samo odgovore 200.
 // - Samo za navigacijo brskalnika (Sec-Fetch-Dest: document) s piškotkom seje; ne za zahtevo service workerja
 //   (namestitev shrani »/« za delo brez povezave) in ne za mobilni odjemalec API (glava X-App-Client).
-// - Stran s temi podatki ima Cache-Control: no-store (server/vstopna-stran.js): ne shrani je noben predpomnilnik,
+// - Stran s temi podatki ima Cache-Control: no-store (server/jedro/vstopna-stran.js): ne shrani je noben predpomnilnik,
 //   tudi service worker ne (public/sw.js privateRes), in nima ETag.
 // - JSON je v <script type="application/json">; vsak »<«, »>«, »&«, U+2028 in U+2029 je ubežen (< …), zato
 //   besedilo iz baze (ime, naslov pogovora) ne more končati elementa (</script>) ali odpreti komentarja.
@@ -20,8 +20,8 @@
 import http from "node:http";
 import zlib from "node:zlib";
 import { pickEncoding } from "./compress.js";
-import { jeFaks } from "../public/stopnja.js";
-import { gamesOn } from "../public/games/stage.js";
+import { jeFaks } from "../../public/stopnja.js";
+import { gamesOn } from "../../public/games/stage.js";
 
 const SEJA = /(?:^|;\s*)sm_session=[^;\s]/;
 const NAPRAVA = /(?:^|;\s*)sm_device=[^;\s]{20,}/; // krajši žeton strežnik zavrže (server/accounts/devices.js)
@@ -211,6 +211,6 @@ async function zberi(app, req) {
   }
   const parts = Object.entries(d).map(([url, txt]) => `${JSON.stringify(url)}:${txt}`);
   const json = varenJson(`{"s":${s ? s.id : "null"},"d":{${parts.join(",")}}}`);
-  // podatki: za Učno pot v strani (server/pot-takoj.js), ki jo sestavi iz istih odgovorov.
+  // podatki: za Učno pot v strani (server/jedro/pot-takoj.js), ki jo sestavi iz istih odgovorov.
   return { json, cookies, student: s ? s.id : null, podatki: s ? { s, d } : null };
 }

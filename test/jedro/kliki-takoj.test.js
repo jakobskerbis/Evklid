@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { moduleDeps } from "../../server/startup-files.js";
+import { moduleDeps } from "../../server/jedro/startup-files.js";
 
 const require = createRequire(import.meta.url);
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public");

@@ -7,9 +7,9 @@
 // account.js jo nato prevzame brez ponovnega izrisa (renderLanding), sicer jo skrije.
 import fs from "node:fs";
 import path from "node:path";
-import SL from "../public/i18n/sl.js";
-import { detectLanguage, isLanguage, langInfo, uiChain, UI_LANGUAGES } from "../public/i18n/languages.js";
-import { landingHtml } from "../public/pristajalna.js";
+import SL from "../../public/i18n/sl.js";
+import { detectLanguage, isLanguage, langInfo, uiChain, UI_LANGUAGES } from "../../public/i18n/languages.js";
+import { landingHtml } from "../../public/pristajalna.js";
 
 // Oznake jezikov iz glave Accept-Language po prednosti (q), kot navigator.languages v brskalniku.
 export function acceptTags(header) {

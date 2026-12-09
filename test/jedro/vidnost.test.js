@@ -1,4 +1,4 @@
-// Vidnost v iskalnikih in pri pomočnikih AI (server/vidnost.js, j 2026-11-10): glava vstopne strani, schema.org,
+// Vidnost v iskalnikih in pri pomočnikih AI (server/jedro/vidnost.js, j 2026-11-10): glava vstopne strani, schema.org,
 // robots.txt, sitemap.xml, llms.txt in statična stran /o-evklidu brez JavaScripta.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,9 +9,9 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { BRAND } from "../../server/brand.js";
 import SL from "../../public/i18n/sl.js";
-import { startupFiles } from "../../server/startup-files.js";
+import { startupFiles } from "../../server/jedro/startup-files.js";
 import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS } from "../../server/accounts/plans.js";
-import { structuredData, uiLanguages, robotsTxt, sitemapXml, llmsTxt, aboutPage, whyPage, accuracy, wilson, eur, OBJAVI_MERITEV, PUBLIC_PAGES, DRAFT_PAGES, NOINDEX_PAGES, PRIVATE_PATHS, ORIGIN } from "../../server/vidnost.js";
+import { structuredData, uiLanguages, robotsTxt, sitemapXml, llmsTxt, aboutPage, whyPage, accuracy, wilson, eur, OBJAVI_MERITEV, PUBLIC_PAGES, DRAFT_PAGES, NOINDEX_PAGES, PRIVATE_PATHS, ORIGIN } from "../../server/jedro/vidnost.js";
 import { presolve, claimNote } from "../../server/live-check.js";
 import { latestMeasurement, measurementError, pctText, slDate, summarize, tableMd, updateDoc, finalNumbers, codeResult, DOC_START, DOC_END } from "../../scripts/meritev-natancnosti.js";
 
@@ -85,7 +85,7 @@ test("vstopna stran: naslov, opis, canonical, Open Graph in Twitter", () => {
   // Brez JavaScripta (pomočniki AI strani ne izrišejo) je pristajalna stran s povezavo na /o-evklidu (scripts/pristajalna-noscript.js).
   const noscript = landingNoscript();
   assert.ok(noscript.includes('href="/o-evklidu"') && noscript.includes(BRAND.domain));
-  // Povezave v <noscript> (npr. /starsi.html) server/startup-files.js ne šteje k prvemu odprtju.
+  // Povezave v <noscript> (npr. /starsi.html) server/jedro/startup-files.js ne šteje k prvemu odprtju.
   const first = startupFiles(fileURLToPath(new URL("../../public/", import.meta.url)).replace(/\/$/, ""), "index.html");
   for (const [, href] of noscript.matchAll(/href="(\/[^"]+)"/g)) assert.ok(!first.includes(href), href);
 });
@@ -515,7 +515,7 @@ test("javne strani: brez obljube »od 1. razreda do fakultete«", () => {
     // Predloge tudi brez izrisa: skriti pogojni razdelki (npr. meritev, dokler je OBJAVI_MERITEV false) se ne smejo izmuzniti.
     "o-evklidu.html (predloga)": read("o-evklidu.html"),
     "zakaj-evklid.html (predloga)": read("zakaj-evklid.html"),
-    "server/vidnost.js": readFileSync(new URL("../../server/vidnost.js", import.meta.url), "utf8"),
+    "server/jedro/vidnost.js": readFileSync(new URL("../../server/jedro/vidnost.js", import.meta.url), "utf8"),
     "i18n sl land.*": land(SL),
     ...Object.fromEntries(ui.map((f) => [`i18n ${f} land.*`, land(JSON.parse(read(`i18n/ui/${f}`)))])),
   };
@@ -561,7 +561,7 @@ test("/o-evklidu in /zakaj-evklid: pisavi Instrument Sans vnaprej (preload), da 
 });
 
 test("llms.txt: povezave na izpite RIC in naši izpiti v slogu preteklih, s pravilno obliko (21. 11. 2026)", async () => {
-  const { llmsTxt } = await import("../../server/vidnost.js");
+  const { llmsTxt } = await import("../../server/jedro/vidnost.js");
   const { PAPERS_SI } = await import("../../server/exam-papers-si.js");
   const imena = readdirSync(new URL("../../content/exam-papers/", import.meta.url)).filter((f) => f.endsWith(".json"));
   const t = llmsTxt(null);

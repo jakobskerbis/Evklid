@@ -54,7 +54,7 @@ j (2026-11-01, digitalni razred): »Naj se nikoli ne zgodi«, da inštruktor pot
 
 ## Natančnost inštruktorja: meritve (j, 2026-11-10)
 
-Stran evklid.app/zakaj-evklid pokaže zadnjo meritev iz `docs/meritve/natancnost-<datum>.json` (server/vidnost.js; test/jedro/vidnost.test.js preveri, da se stran ujema z datoteko). Na stran gredo samo izmerjene številke.
+Stran evklid.app/zakaj-evklid pokaže zadnjo meritev iz `docs/meritve/natancnost-<datum>.json` (server/jedro/vidnost.js; test/jedro/vidnost.test.js preveri, da se stran ujema z datoteko). Na stran gredo samo izmerjene številke.
 
 Ciljna ponovitev (krog 2, 2026-11-11): `--samo <id,id> --ponovi N [--pogoj s]` z `--s-preverjanjem` ponovi samo izbrane primere (npr. tiste z napako) N-krat; `--dry` pokaže oceno stroška (ocena je previdna: ~0,05 $ na odgovor s preverjanjem, dejansko 11. 11. ~0,025 $). Vrstice gredo v `data/natancnost-ponovitve.json`, na stran nič.
 

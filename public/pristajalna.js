@@ -3,7 +3,7 @@
 // Dnevi preizkusa, starost za lasten račun in garancija pridejo s strežnika (/api/account/prices), da se ne
 // razidejo s cenikom; brez odgovora strežnika se ti deli skrijejo, ostalo deluje.
 // Brez odvisnosti od public/i18n.js: prevajalnik t dobi izris kot argument (account.js da t iz i18n.js). Tako isti izris
-// uporabi tudi strežnik, ki stran pošlje že izrisano v jeziku obiskovalca (server/pristajalna-takoj.js, naloga hitrost
+// uporabi tudi strežnik, ki stran pošlje že izrisano v jeziku obiskovalca (server/jedro/pristajalna-takoj.js, naloga hitrost
 // prvega nalaganja, j 19. 11. 2026); account.js jo potem prevzame brez ponovnega izrisa.
 import { icon } from "./icons.js";
 
@@ -39,7 +39,7 @@ const DEMO = [
 ];
 
 // Cena v valuti paketa v jeziku vmesnika (loc kot locale() v public/i18n.js; enako kot izbirnik paketov v account.js,
-// pregled 3, S2): slovensko »12,34 €«, angleško »€12.34«. Strežnik da isti loc (server/pristajalna-takoj.js), zato
+// pregled 3, S2): slovensko »12,34 €«, angleško »€12.34«. Strežnik da isti loc (server/jedro/pristajalna-takoj.js), zato
 // stran s strežnika ostane (account.js sameMarkup). Valute brez decimalk s celimi enotami.
 const ZERO_DECIMAL = new Set(["VND", "XOF", "XAF", "UGX", "RWF", "JPY", "KRW", "GNF", "MGA"]);
 const money = (minor, currency, loc) => {

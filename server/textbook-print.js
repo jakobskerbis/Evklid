@@ -6,12 +6,12 @@ import { izrisi } from "../public/mat/izris.js";
 import { marked } from "marked";
 import { getPath, getTopic, topicOrder } from "./curriculum.js";
 import { loadLesson, simsFor, expandFormulaBlocks, getBook, formulaSheet, formulaSheetSections } from "./textbook.js";
-import { lessonVersion } from "./tisk-predpomnilnik.js";
+import { lessonVersion } from "./jedro/tisk-predpomnilnik.js";
 import { splitFormulaCells } from "../public/rich.js";
 import { obrnjenaTabela, oznaciStolpce, vodoravnaTabela } from "../public/vodoravna-tabela.js";
 import { BRAND } from "./brand.js";
 import { dateText } from "../public/datum.js";
-import { IKONE_HEAD } from "./ikone.js";
+import { IKONE_HEAD } from "./jedro/ikone.js";
 import { AI_HEAD } from "./ai-oznaka.js";
 
 const esc = (s) =>
@@ -185,7 +185,7 @@ export function unitTopics(pathKey, unit) {
   return topicOrder(pathKey).filter((t) => t.unit === unit && loadLesson(t.id));
 }
 
-// Podpis strani printPage(pathKey, topicSlug) za predpomnilnik (server/tisk-predpomnilnik.js): datum izdaje in
+// Podpis strani printPage(pathKey, topicSlug) za predpomnilnik (server/jedro/tisk-predpomnilnik.js): datum izdaje in
 // različica vsake lekcije, ki jo stran vsebuje (list formul: njegovo besedilo). null: stran ne obstaja.
 export function printSignature(pathKey, topicSlug = null, unit = null) {
   const day = today();

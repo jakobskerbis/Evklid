@@ -1,6 +1,6 @@
 // Prvi obisk, kot ga vidi nov obiskovalec v produkciji (z računi, EVKLID_ACCOUNTS=1), na počasnem omrežju (27. 11. 2026).
 // scripts/hitrost-naprav.cjs (K-12) meri prvi obisk brez računov (obrazec za nov profil), ki ga obiskovalec evklid.app ne vidi:
-// v produkciji dobi pristajalno stran s strežnika (server/pristajalna-takoj.js) in se nato registrira ali prijavi.
+// v produkciji dobi pristajalno stran s strežnika (server/jedro/pristajalna-takoj.js) in se nato registrira ali prijavi.
 // Za eno ali več naprav iz matrike K-12 (scripts/matrika-naprav.cjs) izmeri, vsakič s praznim predpomnilnikom (nov kontekst):
 //   - pristajalna: od začetka nalaganja do vidne pristajalne strani;
 //   - obrazec: obiskovalec se dotakne »Začni brezplačno« takoj, ko stran vidi; do vidnega obrazca za registracijo;
@@ -87,7 +87,7 @@ async function naprava(z, base, pos) {
   const browser = await playwright[z.brskalnik].launch();
   const izid = { id: z.id, opis: z.opis, brskalnik: z.brskalnik, razlicica: browser.version(), pristajalna: [], obrazec: [], aplikacija: [] };
   try {
-    // Ena ponovitev naprej, ki ne šteje: strežnik stisne datoteke ob prvi zahtevi za vsako kodiranje (server/compress.js;
+    // Ena ponovitev naprej, ki ne šteje: strežnik stisne datoteke ob prvi zahtevi za vsako kodiranje (server/jedro/compress.js;
     // WebKit v Playwrightu na Linuxu ne sprejme brotlija in dobi gzip), merimo pa omrežje in brskalnik, ne prvega stiskanja.
     for (let i = -1; i < PONOVITVE; i++) {
       const ctx = await browser.newContext({

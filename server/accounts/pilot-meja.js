@@ -78,7 +78,7 @@ export function pilotLastDay(env = process.env, now = Date.now()) {
   return day;
 }
 // Koliko koledarskih dni po slovenskem času je od danes do zadnjega dne pilota: zadnji dan 0, dan prej 1, po koncu
-// negativno (za /healthz/stanje → pilot in Stražo, server/zdravje.js). Razlika dveh koledarskih datumov, ne ur, zato je
+// negativno (za /healthz/stanje → pilot in Stražo, server/jedro/zdravje.js). Razlika dveh koledarskih datumov, ne ur, zato je
 // dan s 25 ali 23 urami (prehod na zimski ali poletni čas) ne zamakne.
 export function pilotDaysLeft(env = process.env, now = Date.now()) {
   const today = new Date(now + ljubljanaOffsetMs(now)).toISOString().slice(0, 10);

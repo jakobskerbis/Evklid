@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import express from "express";
-import { manifest, manifestLang, mountWebApp, securityTxt } from "../../server/webapp.js";
+import { manifest, manifestLang, mountWebApp, securityTxt } from "../../server/jedro/webapp.js";
 import { PERMISSIONS_POLICY } from "../../server/app.js";
-import { structuredData } from "../../server/vidnost.js";
+import { structuredData } from "../../server/jedro/vidnost.js";
 import { passwordGate } from "../../server/gate.js";
 
 const PUB = path.join(import.meta.dirname, "..", "..", "public");

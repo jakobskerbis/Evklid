@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { ensureReportsTable } from "../../server/reports.js";
-import { reportStats, reportStatsHtml } from "../../server/vidnost.js";
+import { reportStats, reportStatsHtml } from "../../server/jedro/vidnost.js";
 
 test("reportStatsHtml: slovenske oblike in brez prijav", () => {
   assert.equal(reportStatsHtml(null), "");
