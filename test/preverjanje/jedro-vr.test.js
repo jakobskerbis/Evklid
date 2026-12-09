@@ -320,3 +320,50 @@ test("omejitve: velike vhodne vrednosti hitro odpovejo (brez zastoja strežnika)
     assert.ok(performance.now() - t < 100, n);
   }
 });
+
+test("eksponentne enačbe in neenačbe z zamenjavo t = g^x", async () => {
+  const P = [
+    ["4^x - 3*2^x + 2 = 0", "x = 0 ali x = 1", "enako"],
+    ["4^x - 3*2^x + 2 = 0", "x = 1", "manjka"],
+    ["4^x - 3*2^x + 2 < 0", "0 < x < 1", "enako"],
+    ["2^x + 2^(-x) = 5/2", "x = -1 ali x = 1", "enako"],
+    ["(1/2)^x - 2*(1/4)^x = 0", "x = 1", "enako"],
+    ["4^x + 2^x + 1 = 0", "x = 1", "odvec"],
+    ["1/(2^x - 1) > 0", "x > 0", "enako"],
+    ["1/(2^x - 1) > 0", "x >= 0", "odvec"],
+  ];
+  for (const [n, c, e] of P) assert.equal(await izid(n, c), e, `${n} | ${c}`);
+  // t = 3 da x = log_2 3: ni racionalen, zato brez sodbe
+  assert.equal(await izid("4^x - 5*2^x + 6 = 0", "x = 1"), null);
+});
+
+test("dvojne neenačbe in sistemi: presek množic rešitev", async () => {
+  const P = [
+    ["-1 < 2x + 1 < 5", "-1 < x < 2", "enako"],
+    ["-1 < 2x + 1 < 5", "-1 <= x < 2", "odvec"],
+    ["x^2 - 4 < 0; x - 1 > 0", "1 < x < 2", "enako"],
+    ["x^2 - 4 < 0 in x - 1 > 0", "-2 < x < 2", "odvec"],
+    ["0 <= x^2 - 1 < 3", "-2 < x <= -1 ali 1 <= x < 2", "enako"],
+    ["x^2 > 1; 1/(x-3) > 0", "x > 3", "enako"],
+  ];
+  for (const [n, c, e] of P) assert.equal(await izid(n, c), e, `${n} | ${c}`);
+  const r = await sodbaJedra("-1 < 2x + 1 < 5", "-1 < x < 2", "x");
+  assert.equal(r.obseg, "resi_sistem");
+  assert.ok(r.lean.includes("alg_014"));
+});
+
+test("nabor SymPy: zamenjava, sistemi, dvojne neenačbe (0 napačnih, popačen odgovor nikoli »enako«)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { primerjaj } = await import("../../server/preverjanje/jedro/resi.js");
+  const nabor = JSON.parse(readFileSync(new URL("../fixtures/preverjanje/jedro-sistemi-sympy.json", import.meta.url)));
+  const popaci = (c) => (c.includes("<=") ? c.replace("<=", "<") : c.includes(">=") ? c.replace(">=", ">") : c.includes(" < ") ? c.replace(" < ", " <= ") : c.includes(" > ") ? c.replace(" > ", " >= ") : c.includes(" ali ") ? c.split(" ali ").slice(1).join(" ali ") : null);
+  let odloceno = 0;
+  for (const z of nabor.primeri) {
+    const r = primerjaj(z.naloga, intervaliOdgovora(z.claim, "x"), "x");
+    assert.equal(r.izid, z.e, `${z.naloga} | ${z.claim}`);
+    odloceno++;
+    const m = popaci(z.claim);
+    if (m) assert.notEqual(primerjaj(z.naloga, intervaliOdgovora(m, "x"), "x").izid, "enako", `${z.naloga} | ${m}`);
+  }
+  assert.equal(odloceno, nabor.primeri.length);
+});
