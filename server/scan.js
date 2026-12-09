@@ -117,6 +117,9 @@ function intervalSPiko(value) {
 export async function verifyAiFull(text, sol, opts = {}) {
   text = mesanaStevila(text); // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
   const kind0 = kindOfText(text) ?? sol?.kind;
+  // AUDIT-182: odvod izraza brez neznank (»C(10,3)« = 120) je vedno 0, zato preverjanje odvoda ne dokaže, da je AI rešil
+  // nalogo, ki jo je učenec dal (9. 12.: »C(10,3)« → odvod 0 s »Preverjeno«). Ne sodimo: »Nepreverjeno«.
+  if (kind0 === "derivative" && !neznanke(text).size) return neSodi();
   if (kind0 === "inequality" && sol?.value) sol = { ...sol, value: intervalSPiko(sol.value) };
   const branje = branjeSPiko(text, kind0);
   if (branje) {

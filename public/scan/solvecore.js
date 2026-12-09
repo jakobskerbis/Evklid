@@ -2324,6 +2324,16 @@ export function analyze(text) {
   ast = liftFracs(ast);
   if (ast.k === "der") return { type: "derivative", ast: unwrap(ast.a), v: ast.v, goals: ["derivative"] };
   const vars = varsOf(ast).filter((v) => v !== "e");
+  // AUDIT-182: »C(10,3)« in »V(5,2)« s celima številoma sta kombinacija in variacija, ne neznanka C krat (10,3). Sicer je
+  // cilj »odvod po C«, AI odvaja konstanto (0) in preverjanje odvoda to potrdi kot »Preverjeno«. Le če po prepisu C in V
+  // nista več neznanki (»C(10,3) + C« ostane, kot je); točka »V(2, 3)« v besedilu z drugimi podatki ostane tudi.
+  if (vars.some((v) => v === "C" || v === "V")) {
+    const k = kombinatorika(String(text));
+    if (k !== String(text)) {
+      const info = analyze(k);
+      if (info.ast && !varsOf(info.ast).some((v) => v === "C" || v === "V")) return info;
+    }
+  }
   if (ast.k === "cmp") {
     if (vars.length === 1) return { type: "equation", ast, v: vars[0], goals: ["solve"] };
     return { type: "equation-multi", ast, vars, goals: ["solve"] };
