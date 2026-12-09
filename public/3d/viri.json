@@ -43,6 +43,18 @@
       ]
     },
     {
+      "id": "hubmap-hra-mozgani",
+      "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Možgani (Allen Human Reference Atlas – 3D, 2020)",
+      "avtor": "Allen Institute for Brain Science (Allen Human Reference Atlas – 3D, 2020; Ding in sod. 2016); HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University)",
+      "opis": "Sredinske strukture možganov v Organih v 3D: sprednja komisura, žuljevo telo, svod (forniks) in križišče vidnih živcev (HRA brain v1.4, 3d-allen-m-brain.glb), poravnani na skorjo iz MRI.",
+      "url": "https://lod.humanatlas.io/ref-organ/brain-male",
+      "licenca": "CC BY 4.0",
+      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "datoteke": [
+        "organi-3d/mozgani*.glb"
+      ]
+    },
+    {
       "id": "hubmap-hra-oko",
       "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Oko (VH moški, levo)",
       "avtor": "HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University); model po podatkih Visible Human",
