@@ -1,6 +1,6 @@
 {
  "organ": "ledvica",
- "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod, nadledvična žleza); ledvični meh s čašicami ter ledvična vena in arterija z vejami so lastna geometrija Evklid (scripts/atlas/ledvica-sinus.py); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod); ledvični meh s čašicami, ledvična vena in arterija z vejami ter nadledvična žleza so lastna geometrija Evklid (scripts/atlas/ledvica-sinus.py, nadledvicnica_lastna v izvozi-organe.py); izvoz scripts/atlas/izvozi-organe.py",
  "tkiva": {
   "ovojnica": {
    "hrap": 0.8,
@@ -633,8 +633,8 @@
    "la": "Pelvis renalis, calices renales",
    "barva": "#f2d060",
    "opisOs": "Votlina, ki zbira seč iz čašic in ga pošlje v sečevod.",
-   "opis": "Male čašice objamejo papile in se prek velikih čašic stekajo v lijakast ledvični meh, ki preide v sečevod.",
-   "opisStudij": "7–13 malih čašic objame papile (rob ob strani papile je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
+   "opis": "Male čašice objemajo papile; seč iz malih čašic teče prek velikih čašic v lijakast meh, ta pa ob izstopu iz hilusa preide v sečevod.",
+   "opisStudij": "7–13 malih čašic objema papile (rob čašice ob papili je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
   },
   {
    "id": "secevod",
@@ -655,7 +655,7 @@
    "barva": "#ff5a5a",
    "opisOs": "Žila, ki prinese kri v ledvico.",
    "opis": "Pripelje kri iz aorte in se v ledvičnem sinusu razveji med piramide do skorje.",
-   "opisStudij": "Izhaja iz aorte v višini L1–L2. V hilusu se deli v segmentne arterije (končne, brez anastomoz), te v ledvičnih stebrih v interlobarne, ob osnovi piramid v arkuatne, nato interlobularne in vas afferens. Pretok obeh ledvic je okoli 1,1 l/min (20 % minutnega volumna).",
+   "opisStudij": "Izhaja iz aorte v višini L1–L2; desna je daljša in poteka za spodnjo votlo veno. V hilusu se deli v segmentne arterije (končne, brez anastomoz), te v stebrih v interlobarne, ob osnovi piramid v arkuatne, nato interlobularne in vas afferens. Pretok obeh ledvic je ≈ 1,1 l/min (20 % minutnega volumna).",
    "vozlisca": [
     "Renal artery (lastno)"
    ]

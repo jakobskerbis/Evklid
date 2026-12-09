@@ -434,7 +434,7 @@
    "barva": "#ff5a5a",
    "opisOs": "Žile, ki odvedejo kri s kisikom iz pljuč v srce.",
    "opis": "Odvedejo s kisikom bogato kri iz pljuč v levi preddvor srca.",
-   "opisStudij": "Običajno štiri (zgornja in spodnja na vsaki strani) v levi preddvor; potekajo med segmenti (intersegmentno), ne ob bronhih. Mišični rokavi ob ustjih so izvor atrijske fibrilacije (izolacija pljučnih ven).",
+   "opisStudij": "Običajno štiri (zgornja in spodnja na vsaki strani) v levi preddvor; potekajo med segmenti (intersegmentno), ne ob bronhih. Mišični rokavi ob ustjih so izvor atrijske fibrilacije (izolacija pljučnih ven). V modelu so le tri: desne spodnje ni (v izvornem modelu je le krn).",
    "vozlisca": [
     "Anterior vein of left lung",
     "Anterior vein of right lung",

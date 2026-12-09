@@ -1,6 +1,6 @@
 {
  "organ": "oko",
- "vir": "Zrklo HuBMAP HRA (CC BY 4.0), očesne mišice in vidni živec Z-Anatomy (CC BY-SA 4.0), levo oko; izvoz scripts/atlas/izvozi-organe.py; vidni živec v očnici je naša cev (3,5 mm) od papile do vrha očnice, scripts/atlas/oko-dodelava.mjs",
+ "vir": "Zrklo HuBMAP HRA (CC BY 4.0), vidni živec, kitni obroč in škripec Z-Anatomy (CC BY-SA 4.0), očesne mišice lastna geometrija Evklid po poteh mišic Z-Anatomy (scripts/atlas/oko_misice.py), fotografska tekstura šarenice in beločnice »Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0), levo oko; izvoz scripts/atlas/izvozi-organe.py; vidni živec v očnici je naša cev (3,5 mm) od papile do vrha očnice, scripts/atlas/oko-dodelava.mjs",
  "tkiva": {
   "beločnica": {
    "barva": "#f2ede6",

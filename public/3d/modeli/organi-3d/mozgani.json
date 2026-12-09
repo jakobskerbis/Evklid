@@ -1,6 +1,6 @@
 {
  "organ": "mozgani",
- "vir": "Skorja in mali možgani iz MRI (OpenNeuro ds000001, CC0), ostalo Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "Skorja, mali možgani in možgansko deblo iz MRI (OpenNeuro ds000001, CC0); sprednja komisura, žuljevo telo, svod in križišče vidnih živcev iz HuBMAP HRA (Allen Human Reference Atlas – 3D, 2020; CC BY 4.0); ostalo Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; izvoz scripts/atlas/izvozi-organe.py",
  "tkiva": {
   "skorja": {
    "barva": "#d58076",
