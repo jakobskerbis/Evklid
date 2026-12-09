@@ -17,6 +17,7 @@ import { createHmac } from "node:crypto";
 import { exportOtherTables } from "../zasebnost.js";
 import { pilotSummary, pilotWtp, endAccountPilot, adultParent } from "../pilot-naloge.js";
 import { aiCapFromNetEur, vatRateFor, eurVatFor } from "./plans.js";
+import { migratePredprijava, predprijavaView, setPredprijava } from "./predprijava.js";
 import { isPilotParent, isOwnerParent, pilotEndMs, emailList, privilegedEmail, PILOT_PROFILES, PILOT_LOCK_PROFILES, pilotLastDay } from "./pilot-meja.js";
 import { createPaidPeriods } from "../placila/placano.js";
 import { planByKey, planOfPrice, planFor, plansFor, currencyForCountry, REGIONAL_DRAFT, monthlyAmount, accessFor, paidActive, isPremiumChild, isoIn, SCHOOL_PLANS, schoolPlanFor, isSchoolPlan, GIFT_PRICES, planLevel, opensLevel, guaranteeUsd, planGuarantee, giftGuarantee, subscriptionCeiling, MIN_CEILING_USD, upgradeMonthUsd, upgradeFromUsd, levelPlanFor, familyPlanFor, passLevel, monthlyOf, freeDailyQuestions, freeMonthlyPoolUsd, freeStudentMonthlyUsd, unverifiedDayUsd, passCapUsd, TRIAL_DAYS, REFERRAL_DAYS, MAX_CHILDREN, PRIVACY_VERSION, GRACE_DAYS } from "./plans.js";
@@ -96,6 +97,7 @@ export function mountAccounts(app, store, opts = {}) {
   ensureInviteUses(db); // porabljene kode vabila v pilot (#751, server/vabila.js)
   setInviteSecret(auditSecret(db)); // zgoščene kode vabila: HMAC s strežniško skrivnostjo (server/vabila-kode.js)
   migrateBilling(db);
+  migratePredprijava(db);
   const aiUsage = new Usage(db);
   // Uporaba brez registracije je odstranjena: vedno izklopljena, vklopijo jo le testi (opts.guest).
   const guestOn = opts.guest ?? guestModeOn(process.env);
@@ -2015,6 +2017,8 @@ export function mountAccounts(app, store, opts = {}) {
     return options.length ? { from: plan.key, options: options.map((o) => ({ key: o.key, level: o.level, family: !!o.family, label: o.label, amount: o.amount, interval: o.interval, currency: "EUR" })) } : null;
   }
 
+  const predprijavaCtx = (p) => ({ stripe, minor: isMinor(p), pilot: !!specialOf(p), paid: paidActive(p) });
+
   function withdrawalOpen(p) {
     try {
       const c = contractsFor(db, p, billing.withdrawalQuote);
@@ -2072,6 +2076,8 @@ export function mountAccounts(app, store, opts = {}) {
       })),
       // Pilot: vprašanje »Ali bi za Evklid plačali?« 14 dni po začetku (samo polnoleten imetnik, server/pilot-ucinek.js).
       pilot_wtp: pilotWtp(db, p),
+      // Predprijava na naročnino (server/accounts/predprijava.js): null = ne ponudi, sicer { on }.
+      predprijava: predprijavaView(p, predprijavaCtx(p)),
       max_children: profileSeats(p),
       device_warn_limit: deviceWarnLimit(),
       swap_blocked_until: devices.swapBlockedUntil(p.id),
@@ -2229,6 +2235,8 @@ export function mountAccounts(app, store, opts = {}) {
     const fields = {};
     if (req.body?.name !== undefined) fields.name = cleanText(req.body.name, 60);
     if (req.body?.weekly_email !== undefined) fields.weekly_email = req.body.weekly_email ? 1 : 0;
+    if (req.body?.predprijava !== undefined && !setPredprijava(db, p, req.body.predprijava === true, predprijavaCtx(p)))
+      return res.status(409).json({ error: "Obvestilo o naročnini za ta račun ni na voljo." });
     if (Object.keys(fields).length) update(p.id, fields);
     res.json(accountView(req, getParent(p.id)));
   });

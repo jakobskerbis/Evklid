@@ -4968,4 +4968,11 @@ export default {
   "oz.niStrokovno": "Učitelj lekcije še ni pregledal. Če opaziš napako, pritisni »Prijavi napako«.",
   "oz.niStrokovnoCip": "Brez pregleda učitelja",
   "oz.niStrokovnoPola": "Učitelj pole še ni pregledal.",
+  "predprijava.text": "Plačljiva naročnina še ni odprta. Če želiš, ti pošljemo eno e-pošto, ko jo odpremo. Shranimo samo to izbiro. Nič ne plačaš in se k ničemur ne obvežeš.",
+  "predprijava.btn": "Obvesti me, ko bo naročnina odprta",
+  "predprijava.on": "Ko bo naročnina odprta, ti pošljemo eno e-pošto na e-naslov računa.",
+  "predprijava.off": "Ne pošiljaj obvestila",
+  "predprijava.onToast": "Obvestimo te, ko bo naročnina odprta ✓",
+  "predprijava.offToast": "Obvestila ne bomo poslali.",
+  "rast.funnel.preregistered": "jih skupaj želi obvestilo ob odprtju naročnine (vsi računi; merilo za s.p.: ~150)",
 };

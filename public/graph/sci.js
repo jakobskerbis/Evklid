@@ -180,7 +180,7 @@ export function createScientific(root, opts) {
         <label class="sc-format-l"><span class="sr-only">${esc(t("sc.format"))}</span><select class="sc-format" aria-label="${esc(t("sc.format"))}"></select></label>
         <div class="sc-vars" hidden></div>
         <span class="sc-sp"></span>
-        <button type="button" class="ghost small sc-write-btn" aria-pressed="false" hidden>${icon("pencil")}<span>${esc(t("sc.write"))}</span></button>
+        <button type="button" class="ghost small sc-write-btn" aria-pressed="false" title="${esc(t("sc.write"))}" aria-label="${esc(t("sc.write"))}" hidden>${icon("pencil")}<span>${esc(t("sc.write"))}</span></button>
         <button type="button" class="ghost small sc-const-btn" aria-expanded="false" title="${esc(t("sc.constants"))}">${icon("atom")}<span>${esc(t("sc.constants"))}</span></button>
         <button type="button" class="ghost icon-only sc-clear-h" title="${esc(t("sc.clearHistory"))}" aria-label="${esc(t("sc.clearHistory"))}">${icon("trash-2")}</button>
       </div>
