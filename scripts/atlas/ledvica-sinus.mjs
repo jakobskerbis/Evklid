@@ -23,7 +23,8 @@ const j = JSON.parse(fs.readFileSync(path.join(ORGANI, "ledvica.json"), "utf8"))
 const rv = j.prerez.ravnine[0];
 const z0 = -rv.d / rv.n[2]; // ravnina n·p + d = 0, n = (0, 0, −1)
 // ciljno število trikotnikov (računalnik, telefon)
-const CILJ = { meh: [16000, 6000], arterija: [9000, 9000], vena: [9000, 5500] };
+// krog r5: daljši drevesi (par žil v vsakem stebru) s tanko steno (0,17–0,2 mm) potrebujeta več trikotnikov
+const CILJ = { meh: [16000, 6000], arterija: [15000, 11000], vena: [15000, 11000] };
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const doc = await io.read(path.join(ORGANI, "ledvica.glb"));
@@ -60,6 +61,8 @@ console.log("[sinus] vrh sečevoda (mm):", sec.c.map((x) => (x * 1000).toFixed(2
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ledvica-sinus-"));
 fs.writeFileSync(path.join(tmp, "vhod.json"), JSON.stringify({ z0, piramide: j.tkiva.skorja.rezPiramide.seznam, secevod: sec, voksel: 0.00015 }));
+// LEDVICA_SINUS_VHOD=<datoteka>: vhod za Python shrani tudi tja (predogled rezine: python3 -I ledvica-sinus.py <vhod> - <slika.png>)
+if (process.env.LEDVICA_SINUS_VHOD) fs.copyFileSync(path.join(tmp, "vhod.json"), process.env.LEDVICA_SINUS_VHOD);
 // LEDVICA_SINUS_IZHOD=<datoteka>: izhod Pythona shrani tja (ali ga, če obstaja, ponovno uporabi; poskusi poenostavitve)
 const shranjen = process.env.LEDVICA_SINUS_IZHOD;
 if (!(shranjen && fs.existsSync(shranjen))) {
@@ -96,12 +99,16 @@ function obdelaj(m, cilj, odprta = false) {
   const vec2 = (I) => { const r = new Map(); for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) { const a = I[t + k], b = I[t + ((k + 1) % 3)], e = a < b ? a * 1e7 + b : b * 1e7 + a; r.set(e, (r.get(e) || 0) + 1); } return [...r.values()].filter((x) => x > 2).length; };
   let nov = null, najm = Infinity;
   if (process.env.LEDVICA_SINUS_IZHOD) { const r = new Map(); for (let t = 0; t < idx.length; t += 3) for (let k = 0; k < 3; k++) { const a = idx[t + k], b = idx[t + ((k + 1) % 3)], e = a < b ? a * 1e7 + b : b * 1e7 + a; r.set(e, (r.get(e) || 0) + 1); } for (const [e, n] of r) if (n > 2) { const a = Math.floor(e / 1e7); console.log("[sinus]   rob s", n, "ploskvami pri (mm)", [0, 1, 2].map((k) => (posF[a * 3 + k] * 1000).toFixed(2)).join(", ")); } }
-  for (const f of [1, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12, 1.16, 1.2, 1.25, 0.85, 0.82, 1.3, 1.35, 1.4]) {
-    for (const zast of [[], ["LockBorder"]]) {
-      const [kand] = MeshoptSimplifier.simplify(idx, posF, 3, Math.min(idx.length, Math.round(cilj * f) * 3), 0.003, zast);
-      const v = vec2(kand);
-      if (v < najm) (najm = v, nov = kand);
-      if (!v) break;
+  // napaka 0,003 (relativno) lahko ustavi poenostavitev pod ciljem – tedaj so vsi cilji enaki: poskusimo še 0,002, 0,0045
+  for (const napaka of [0.003, 0.002, 0.0045]) {
+    for (const f of [1, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12, 1.16, 1.2, 1.25, 0.85, 0.82, 1.3, 1.35, 1.4]) {
+      for (const zast of [[], ["LockBorder"]]) {
+        const [kand] = MeshoptSimplifier.simplify(idx, posF, 3, Math.min(idx.length, Math.round(Math.min(cilj * f, 19900)) * 3), napaka, zast);
+        const v = vec2(kand);
+        if (v < najm) (najm = v, nov = kand);
+        if (!v) break;
+      }
+      if (!najm) break;
     }
     if (!najm) break;
   }
@@ -112,13 +119,13 @@ function obdelaj(m, cilj, odprta = false) {
     const ost = [];
     for (let t = 0; t < nov.length; t += 3) if (!(pod(nov[t]) && pod(nov[t + 1]) && pod(nov[t + 2]))) ost.push(nov[t], nov[t + 1], nov[t + 2]);
     nov = Uint32Array.from(ost);
-    // rob odprtine redčimo (vsako drugo oglišče zanke se zlije s sosedom), dokler ima zanka več kot 24 robov
+    // rob odprtine redčimo (vsako drugo oglišče zanke se zlije s sosedom), dokler ima zanka več kot 20 robov
     for (let krog = 0; krog < 3; krog++) {
       const st = new Map(), kl = (a, b) => (a < b ? a * 1e7 + b : b * 1e7 + a);
       for (let t = 0; t < nov.length; t += 3) for (let k = 0; k < 3; k++) { const a = nov[t + k], b = nov[t + ((k + 1) % 3)], e = kl(a, b); const x = st.get(e); st.set(e, x ? null : [a, b]); }
       const nasl = new Map();
       for (const v of st.values()) if (v) nasl.set(v[0], v[1]);
-      if (nasl.size <= 24) break;
+      if (nasl.size <= 20) break; // krog r5: ≤ 20 (izhodišče preveri-mreze: 20 odprtih robov)
       const zac = nasl.keys().next().value, zanka = [zac];
       for (let v = nasl.get(zac); v !== zac && v != null && zanka.length <= nasl.size; v = nasl.get(v)) zanka.push(v);
       if (zanka.length !== nasl.size) break; // več zank ali neurejen rob: ne redčimo

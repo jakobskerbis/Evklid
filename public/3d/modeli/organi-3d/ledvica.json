@@ -98,7 +98,7 @@
      ],
      [
       0.01596,
-      -4e-05,
+      -0.00004,
       0.00084,
       0.9988,
       -0.0499,
@@ -177,7 +177,7 @@
      "barva": "#e0c27c",
      "pretini": "#b89a5a",
      "mera": 0.0016,
-     "zile": 0.55,
+     "zile": 0,
      "zileMera": 0.0045,
      "zareza": [
       -0.0075,
@@ -297,7 +297,7 @@
      ],
      [
       0.01596,
-      -4e-05,
+      -0.00004,
       0.00084,
       0.9988,
       -0.0499,
@@ -431,7 +431,7 @@
    "zrno": 0.05,
    "f": 70,
    "barva": "#ad2521",
-   "rez": "#e58477",
+   "rez": "#c0453b",
    "sijajBarva": "#ff9a90",
    "rob": 0.2,
    "robBarva": "#ff6458",
@@ -443,12 +443,12 @@
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
-    "luknjaBarva": "#7c1c18",
-    "rob": 0.0003,
-    "robBarva": "#e58477",
+    "luknjaBarva": "#6a1612",
+    "rob": 0.00006,
+    "robBarva": "#6e1612",
     "stena": 0.0018,
     "zleb": {
-     "barva": "#8a201b",
+     "barva": "#741915",
      "senca": "#3a0a08",
      "globina": 0.004,
      "lak": 0.35,
@@ -469,7 +469,7 @@
    "zrno": 0.05,
    "f": 70,
    "barva": "#3f5298",
-   "rez": "#93a3dd",
+   "rez": "#6474c0",
    "sijajBarva": "#9db8ff",
    "rob": 0.18,
    "robBarva": "#6f93ff",
@@ -481,12 +481,12 @@
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
-    "luknjaBarva": "#323f85",
-    "rob": 0.0002,
-    "robBarva": "#93a3dd",
+    "luknjaBarva": "#25306e",
+    "rob": 0.00006,
+    "robBarva": "#1f2a66",
     "stena": 0.0018,
     "zleb": {
-     "barva": "#34428c",
+     "barva": "#2a3577",
      "senca": "#141a44",
      "globina": 0.004,
      "lak": 0.35,
@@ -536,10 +536,10 @@
    "mapa": false,
    "detajl": true,
    "rezVotlina": {
-    "barva": "#b89c84",
+    "barva": "#a88a72",
     "senca": "#5e3a30",
     "sencaMoc": 0.85,
-    "globina": 0.003,
+    "globina": 0.0018,
     "hrap": 0.55,
     "lak": 0.3,
     "okolje": 0.18
@@ -547,7 +547,7 @@
    "rezPresek": {
     "vrsta": 3,
     "samoRob": true,
-    "rob": 0.00048,
+    "rob": 0.00034,
     "robBarva": "#ece0cc",
     "skleni": 0.006,
     "skleniBrezRoba": true
