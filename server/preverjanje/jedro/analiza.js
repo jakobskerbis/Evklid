@@ -1,0 +1,116 @@
+// Odvod in integral racionalnih funkcij (katalog RIC 4.13, 4.14): točno, brez približkov.
+//   - odvod: f'(x) za racionalno funkcijo; odgovor je izraz v x, enakost racionalnih funkcij je točna;
+//   - tangenta: y = k·x + n v točki x0;
+//   - stacionarne točke: ničle odvoda (v definicijskem območju);
+//   - nedoločeni integral: odgovor F je pravilen, ko je F' = f (konstanta »+ C« je dovoljena in ni obvezna za sodbo);
+//   - določeni integral polinoma: točna vrednost.
+// Naloga: »Odvajaj f(x) = …«, »Zapiši enačbo tangente na graf f(x) = … v točki x0 = …«, »∫ (…) dx«,
+// »∫_0^2 (…) dx«. Funkcije (sin, ln, e^x, koreni): napaka (brez sodbe), to presodi SymPy.
+import { Q, NIC, qsub, qmul, qdiv, R, jeRac, sjeEnak } from "./stevila.js";
+import { pocisti, psub, pmul, rf, rfvred, nicle, stopnja } from "./polinomi.js";
+import { zetoni, razcleni } from "./zapis.js";
+import { vRf } from "./resi.js";
+import { vrednost, enakaVrednost } from "./vrednosti.js";
+
+export const LEAN_ANALIZA = Object.freeze({
+  odvod: ["der_001"],
+  tangenta: ["der_001"],
+  stacionarne: ["der_019"],
+  integral: ["int_002"],
+  dolocen: ["int_002", "int_014"],
+});
+
+const izraz = (s, x = "x") => vRf(razcleni(zetoni(String(s).replace(/·/g, "*")), [x]), x);
+const pod = (p) => pocisti(p.slice(1).map((c, i) => [c[0] * BigInt(i + 1), c[1]]).map((c) => Q(c[0], c[1])));
+const odvod = (f) => rf(psub(pmul(pod(f.n), f.d), pmul(f.n, pod(f.d))), pmul(f.d, f.d));
+const enaki = (u, v) => !psub(pmul(u.n, v.d), pmul(v.n, u.d)).length;
+function integralPolinoma(p) {
+  return pocisti([NIC, ...p.map((c, i) => Q(c[0], c[1] * BigInt(i + 1)))]);
+}
+
+// besedilo naloge → { vrsta, f, x0?, meje? }
+function naloga(s) {
+  s = String(s).replace(/−/g, "-");
+  const integ = /∫\s*(?:_\{?(-?\d+(?:\/\d+)?)\}?\s*\^\{?(-?\d+(?:\/\d+)?)\}?)?\s*(.+?)\s*d\s*x\b/.exec(s);
+  if (integ) {
+    const f = izraz(integ[3]);
+    if (integ[1] !== undefined) return { vrsta: "dolocen", f, meje: [integ[1], integ[2]] };
+    return { vrsta: "integral", f };
+  }
+  // konec predpisa: »v točki«, »pri«, ločilo s presledkom ali konec (decimalna pika in vejica ostaneta v predpisu)
+  const mf = /f\s*\(\s*x\s*\)\s*=\s*(.+?)(?=\s+v točki|\s+pri\b|[,;.]\s|[.;]?$)/.exec(s);
+  if (!mf) throw Error("funkcija");
+  const f = izraz(mf[1]);
+  if (/tangent/i.test(s)) {
+    const m = /x_?0\s*=\s*(-?\d+(?:\/\d+)?)|v točki\s*(?:T\s*)?\(\s*(-?\d+(?:\/\d+)?)\s*[,;]/i.exec(s);
+    if (!m) throw Error("točka");
+    return { vrsta: "tangenta", f, x0: vrednost(m[1] || m[2]) };
+  }
+  if (/stacionarn|ekstrem/i.test(s)) return { vrsta: "stacionarne", f };
+  if (/odvaj|odvod/i.test(s)) return { vrsta: "odvod", f };
+  throw Error("vprašanje");
+}
+const racionalno = (v) => {
+  if (v.size > 1 || (v.size === 1 && !v.has("1|0"))) throw Error("ni racionalno");
+  return v.size ? v.get("1|0") : NIC;
+};
+
+export function primerjajAnalizo(besedilo, odgovor) {
+  const n = naloga(besedilo);
+  const lean = LEAN_ANALIZA[n.vrsta];
+  const o = String(odgovor).trim().replace(/[.!]+$/, "");
+  switch (n.vrsta) {
+    case "odvod": {
+      const g = izraz(o.replace(/^(?:f'\s*\(\s*x\s*\)|y'|f')\s*=\s*/, ""));
+      return { izid: enaki(g, odvod(n.f)) ? "enako" : "napaka", lean };
+    }
+    case "integral": {
+      const s = o.replace(/^F\s*\(\s*x\s*\)\s*=\s*/, "").replace(/\s*\+\s*C\s*$/, "");
+      if (/\bC\b/.test(s)) throw Error("konstanta");
+      const F = izraz(s);
+      return { izid: enaki(odvod(F), n.f) ? "enako" : "napaka", lean };
+    }
+    case "dolocen": {
+      if (stopnja(n.f.d) !== 0) throw Error("samo polinom");
+      const P = rf(integralPolinoma(n.f.n.map((c) => qdiv(c, n.f.d[0]))));
+      const [a, b] = n.meje.map((m) => R(racionalno(vrednost(m))));
+      const v = qsub(rfvred(P, b).p, rfvred(P, a).p);
+      if (enakaVrednost(vrednost(o.replace(/(\d),(\d)/g, "$1.$2")), vrednost(`${v[0]}/${v[1]}`))) return { izid: "enako", lean };
+      if (/\d[.,]\d/.test(o)) throw Error("decimalni odgovor: morda zaokrožitev");
+      return { izid: "napaka", lean };
+    }
+    case "tangenta": {
+      const x0 = R(racionalno(n.x0));
+      const y0 = rfvred(n.f, x0);
+      const k = rfvred(odvod(n.f), x0);
+      if (y0 === null || k === null) throw Error("točka zunaj območja");
+      // y = k(x − x0) + y0 → kot racionalna funkcija
+      const m = /^y\s*=\s*(.+)$/.exec(o);
+      if (!m) throw Error("odgovor");
+      const t = izraz(m[1]);
+      if (!jeRac(y0) || !jeRac(k)) throw Error("iracionalno");
+      const prava = rf(pocisti([qsub(y0.p, qmul(k.p, x0.p)), k.p]));
+      return { izid: enaki(t, prava) ? "enako" : "napaka", lean };
+    }
+    case "stacionarne": {
+      const d = odvod(n.f);
+      const tocke = (stopnja(d.n) >= 1 ? nicle(d.n) : []).filter((t) => {
+        const v = rfvred(n.f, t);
+        return v !== null;
+      });
+      const trdi = o.split(/\s*[,;]\s*|\s+ali\s+|\s+in\s+/).map((d0) => {
+        const mm = /^x_?\d?\s*=\s*(.+)$/.exec(d0.trim());
+        if (!mm) throw Error("odgovor");
+        const v = vrednost(mm[1]);
+        if (v.size > 1 || (v.size === 1 && !v.has("1|0"))) throw Error("iracionalna točka v odgovoru");
+        return R(v.size ? v.get("1|0") : NIC);
+      });
+      if (tocke.some((t) => !jeRac(t))) throw Error("iracionalne točke");
+      const manjka = tocke.filter((t) => !trdi.some((u) => sjeEnak(t, u))).length;
+      const dodatne = trdi.filter((u) => !tocke.some((t) => sjeEnak(t, u))).length;
+      return { izid: manjka && dodatne ? "oboje" : manjka ? "manjka" : dodatne ? "odvec" : "enako", lean };
+    }
+    default:
+      throw Error("vprašanje");
+  }
+}

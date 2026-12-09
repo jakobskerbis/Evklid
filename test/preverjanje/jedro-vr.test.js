@@ -469,3 +469,59 @@ test("liki in telesa: točne ploščine, površine in prostornine", async () => 
   for (const [n, c, e] of P) assert.equal(primerjajTelo(n, c).izid, e, `${n} | ${c}`);
   assert.throws(() => primerjajTelo("Izračunaj prostornino krogle s polmerom r = 3 cm.", "113,1 cm³"));
 });
+
+test("zaporedja: členi, vsote, splošni člen (dokaz z dovolj točkami), vrsta", async () => {
+  const { primerjajZaporedje } = await import("../../server/preverjanje/jedro/zaporedja.js");
+  const P = [
+    ["Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a10.", "21", "enako"],
+    ["Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a10.", "a10 = 23", "napaka"],
+    ["V aritmetičnem zaporedju je a3 = 7 in a7 = 15. Zapiši splošni člen.", "a_n = 2n + 1", "enako"],
+    ["V aritmetičnem zaporedju je a3 = 7 in a7 = 15. Zapiši splošni člen.", "2n + 3", "napaka"],
+    ["V aritmetičnem zaporedju je a3 = 7 in a7 = 15. Izračunaj vsoto prvih 10 členov.", "120", "enako"],
+    ["Geometrijsko zaporedje: a1 = 3, q = 2. Zapiši splošni člen.", "3/2·2^n", "enako"],
+    ["Geometrijsko zaporedje: a1 = 3, q = 2. Zapiši splošni člen.", "3·2^n", "napaka"],
+    ["Geometrijsko zaporedje: a1 = 3, q = 2. Izračunaj vsoto prvih 5 členov.", "93", "enako"],
+    ["V geometrijskem zaporedju je a2 = 6 in a5 = 48. Določi kvocient.", "q = 2", "enako"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 4 in q = 1/2.", "8", "enako"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 4 in q = 2.", "vsota ne obstaja", "enako"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajZaporedje(n, c).izid, e, `${n} | ${c}`);
+  // q² = 4 ima dve rešitvi: brez sodbe
+  assert.throws(() => primerjajZaporedje("V geometrijskem zaporedju je a2 = 6 in a4 = 24. Določi kvocient.", "q = 2"));
+});
+
+test("odvod, tangenta, stacionarne točke, integral racionalnih funkcij", async () => {
+  const { primerjajAnalizo } = await import("../../server/preverjanje/jedro/analiza.js");
+  const P = [
+    ["Odvajaj f(x) = x^3 - 2x.", "f'(x) = 3x^2 - 2", "enako"],
+    ["Odvajaj f(x) = x^3 - 2x.", "3x^2", "napaka"],
+    ["Odvajaj f(x) = 0.5x^2.", "x", "enako"],
+    ["Odvajaj f(x) = (x + 1)/(x - 1).", "-2/(x - 1)^2", "enako"],
+    ["Zapiši enačbo tangente na graf f(x) = x^2 v točki x0 = 1.", "y = 2x - 1", "enako"],
+    ["Zapiši enačbo tangente na graf f(x) = x^2 v točki x0 = 1.", "y = 2x + 1", "napaka"],
+    ["Določi stacionarne točke funkcije f(x) = x^3 - 3x.", "x = 1 ali x = -1", "enako"],
+    ["Določi stacionarne točke funkcije f(x) = x^3 - 3x.", "x = 1", "manjka"],
+    ["Izračunaj ∫ (3x^2 + 2x) dx.", "x^3 + x^2 + C", "enako"],
+    ["Izračunaj ∫ (x+1)(x-1) dx.", "x^3/3 - x + C", "enako"],
+    ["Izračunaj ∫_0^2 x^2 dx.", "8/3", "enako"],
+    ["Izračunaj ∫_0^2 x^2 dx.", "3", "napaka"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajAnalizo(n, c).izid, e, `${n} | ${c}`);
+  assert.throws(() => primerjajAnalizo("Izračunaj ∫_0^2 x^2 dx.", "2,67"));
+  assert.throws(() => primerjajAnalizo("Odvajaj f(x) = sin(x).", "cos(x)"));
+});
+
+test("stožnice: enakovredne enačbe krožnice, elipse in tangente", async () => {
+  const { primerjajStoznico } = await import("../../server/preverjanje/jedro/stoznice.js");
+  const P = [
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "(x - 1)^2 + (y + 2)^2 = 9", "enako"],
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "x^2 + y^2 - 2x + 4y - 4 = 0", "enako"],
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "(x + 1)^2 + (y - 2)^2 = 9", "napaka"],
+    ["Zapiši enačbo krožnice s središčem S(0, 0), ki gre skozi točko T(3, 4).", "x^2 + y^2 = 25", "enako"],
+    ["Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y - 3 = 0.", "S(2, -3), r = 4", "enako"],
+    ["Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y - 3 = 0.", "S(-2, 3), r = 4", "napaka"],
+    ["Zapiši enačbo elipse s polosema a = 5 in b = 3.", "x^2/25 + y^2/9 = 1", "enako"],
+    ["Zapiši enačbo tangente na krožnico s središčem S(0, 0) v točki T(3, 4).", "3x + 4y = 25", "enako"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajStoznico(n, c).izid, e, `${n} | ${c}`);
+});

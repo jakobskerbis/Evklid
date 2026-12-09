@@ -50,7 +50,7 @@ function celEksponent(n) {
 }
 
 // ---------- drevo → racionalna funkcija (|u| po vzorcu predznakov) ----------
-function vRf(n, x, vzorec = null, zam = null) {
+export function vRf(n, x, vzorec = null, zam = null) {
   if (zam?.has(kljuc(n))) return zam.get(kljuc(n));
   switch (n.t) {
     case "num":
