@@ -611,3 +611,16 @@ test("štirinajsti pregled: sporočilo z zavrnitvijo, popravkom ali tujim virom 
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await kasneje(K, "x = 2 ali x = 3")), "pravilno");
 });
+
+test("petnajsti pregled: zavrnitev z znakom (∅, ✖, 🚫, (−)) nima sodbe", { skip }, async () => {
+  const K = "Reši enačbo x^2 = 9.";
+  const nePravilno = [
+    kasneje(K, "x = 3, x = -3 → ∅"), kasneje(K, "x = 3, x = -3\n∅"), kasneje(K, "x = 3, x = -3 → 🚫"),
+    kasneje(K, "x = 3 → ✓, x = -3 → ✕"), kasneje(K, "x = 3 → (+), x = -3 → (-)"), kasneje(K, "x = 3, x = -3 → {}"),
+    prvo(`${K} Dobil sem x = 3, x = -3 → ∅`), kasneje("Odvajaj f(x) = x^2.", "f'(x) = 2x → ✖"),
+    kasneje("Reši sistem x + y = 5 in x - y = 1.", "x = 3, y = 2 → ⊘"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  assert.equal(vrsta(await kasneje(K, "x = 3 ali x = -3")), "pravilno");
+  assert.notEqual(vrsta(await kasneje(K, "x = ±3")), "napacno");
+});

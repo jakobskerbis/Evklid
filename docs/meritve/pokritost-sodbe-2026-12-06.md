@@ -248,6 +248,21 @@ Po popravku na njegovih primerih: 5 potrditev od 710 napačnih, vse po naši pre
 Razvojni nabori: matura 37/121 (enako), koraki 14/28, v2-isto 10/55 (prej 11; »tuja rešitev« je zdaj varna odpoved),
 generirano 2.320/2.400, slepi 52/300 (prej 53); povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
 
+### Petnajsti neodvisni pregled (Opus): 853 novih primerov
+
+Besedne zavrnitve, sopomenke, napake v pisanju, angleščina, prečrtano (~~…~~, \cancel) in \text{ni rešitev} so vse
+brez sodbe (strožje pravilo drži). Vseh 111 lažnih potrditev je imelo en vzrok: zavrnitev z znakom kot samostojen del
+sporočila (»x = 3, x = −3 → ∅«, »→ ✖«, »🚫«, »✓ … ✕«, »→ (−)«, »{}«). Popravek: znak zunaj zaprtega seznama
+matematičnih in ločilnih znakov ali osamljen operator pomeni »brez sodbe«. Po popravku na njegovih primerih:
+0 lažnih potrditev od 641 napačnih (pričakovano 0; manjše je boljše), 0 lažnih zavrnitev od 212 pravilnih, potrjenih
+124 (večje je boljše). Pregledi 7–14 ostanejo čisti (razen znanih napačnih oznak pregledovalcev). Razvojni nabori:
+matura 37/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 52/300 (večje je boljše); povsod 0 lažnih
+potrditev in 0 lažnih zavrnitev.
+
+Znana omejitev (vključitev v app.js, ne ta modul): naloga, ki jo je inštruktor zastavil dve sporočili nazaj, se ne
+upošteva (DRUGA_NALOGA bere le zadnje sporočilo inštruktorja); verjetnejši izid je napačna zavrnitev pravilnega
+odgovora na vajo, redkeje potrditev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

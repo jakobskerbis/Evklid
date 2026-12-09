@@ -396,7 +396,7 @@ export async function sodbaCas(text, opts = {}) {
   // Sporočilo z zavrnitvijo, popravkom, tujim virom ali drugo nalogo (štirinajsti pregled: »x1 odpade«, »x = 6/2 ne
   // ustreza«, »(x1 ne ustreza)«, »ah ne«, »Photomath«, »prejšnja naloga«): kateri kandidat velja, iz zapisa ni zanesljivo;
   // ne sodimo ne potrditve ne napake.
-  if (NI_CISTO.test(izTeX(besedilo)) || ZAVRNE.test(izTeX(besedilo))) return null;
+  if (NI_CISTO.test(izTeX(besedilo)) || ZAVRNE.test(izTeX(besedilo)) || neznanZnak(besedilo) || neznanZnak(izTeX(besedilo))) return null;
   // »Kandidata sta x = 3 in x = -2«: kandidati niso končni odgovor (trinajsti pregled)
   if (/(?<!\p{L})kandidat\p{L}*/iu.test(besedilo)) return null;
   // učenec se popravlja (»ne, popravek: x = 3«): ne sodimo (dvanajsti pregled)
@@ -564,6 +564,15 @@ export async function sodbaCas(text, opts = {}) {
 // Izid iz ugotovitev: prva napaka odloči; sicer nepopolno; »pravilno« le s potrjenim končnim odgovorom proti nalogi.
 // Besedno opisan korak postopka (»prečrtam 9 zgoraj in spodaj«, »delim z 2«, »obrnem predznak«): koda ga ne preveri.
 // Pravilen končni rezultat ob takem koraku ne potrdi postopka (»pravi rezultat z napačnim postopkom«).
+// Znak zunaj zaprtega seznama (»∅«, »✖«, »🚫«, »✓«, »¬«) ali osamljen operator (»x = 3 → −«, »→ ×«) je lahko zavrnitev,
+// ki je koda ne prebere: brez sodbe (petnajsti pregled).
+const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|,.;?!'′"„“”»«√∛π∞∫°%€$\\_`&→⇒⟹⇔↔#²³⁻¹½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⍰±∓∈∪∩…’ʹ]/u;
+function neznanZnak(t) {
+  const z = String(t || "");
+  for (const c of z) if (!DOVOLJENI_ZNAK.test(c)) return true;
+  if (/\{\s*\}|\\\{\s*\\\}/.test(z)) return true;
+  return /(?:^|[,;:\n→⇒⟹!?])\s*\(?\s*[-+−·×*/]\s*\)?\s*(?=$|[,;:.!?\n])/m.test(z);
+}
 const NI_CISTO = /(?<!\p{L})(?:tuj\p{L}*|navidezn\p{L}*|lažn\p{L}*|neustrezn\p{L}*|izključ\p{L}*|ni\s+dovoljen\p{L}*|ni\s+v\s+D|vendar|ampak|toda|narobe|napačn\p{L}*|pravilno\s+je|ah|oh|ups|ne,|ne\s+\p{L}|pa\s+ne|prvič|drugič|ana|gemini|photomath|chatgpt|sošol\p{L}*|prijatelj\p{L}*|učitelj\p{L}*|profesor\p{L}*|zvezk\p{L}*|učbenik\p{L}*|rešitv\p{L}*\s+(?:v|na)\s|prejšnj\p{L}*|naslednj\p{L}*|nalog\p{L}*\s+[a-z]\)|del\s+[a-z](?!\p{L})|primerjav\p{L}*|preveril\p{L}*|preizkus\p{L}*|za\s+x\s*=|pri\s+x\s*=|teme\p{L}*|vsot\p{L}*|produkt\p{L}*|najprej|potem|opazil\p{L}*|ugibal\p{L}*|nikakor|ne\s+pa|ni\s+(?:definiran|možen|mogoč)\p{L}*|pri|med\s+njima|ali\s+bi)(?!\p{L})|\((?:ne|da)\)|x_?\{?1\}?\s*[+·*]\s*x_?\{?2|✗|✘|❌|R\s*=\s*\{|≠|(?:^|\n)\s*[a-z]\)\s/iu;
 const DVOM = /(?<!\p{L})(?:ampak|vendar|toda|nisem\s+(?:prepričan|siguren|gotov)\p{L}*|dvom\p{L}*|mogoče|morda|ne vem)(?!\p{L})/iu;
 const BESEDNI_KORAK = /(?<!\p{L})(?:prečrt\p{L}*|krajš\p{L}*|okrajša\p{L}*|delim|delimo|množim|množimo|pomnož\p{L}*|kvadrir\p{L}*|korenim\p{L}*|odštejem|odštejemo|prištejem|prištejemo|prenes\p{L}*|obrnem|obrnemo|zamenja\p{L}*|uporab\p{L}*|vstav\p{L}*|logaritmir\p{L}*|izpostav\p{L}*|ker\s+je|pravilo|po\s+pravilu|krajšam\p{L}*|poenostavim|združim|odpravim)(?!\p{L})/iu;
@@ -1744,7 +1753,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // zavrnitev, popravek, tuj vir ali še ena naloga v odgovoru (»Reši še x^2 = 9.«; štirinajsti pregled): brez sodbe,
     // tudi brez stepVerdict
     const odg = izTeX(r.odgovor);
-    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
+    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
     const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);
