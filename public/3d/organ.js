@@ -620,15 +620,43 @@ function konecGLSL(t, merilo, izh) {
 //  - nacin "krogla" (beločnica): kot od osi okoli `sredisce` (središče zrkla) kot0..kot1 (rad) ustreza uvPolmeru uv0..uv1,
 //    zadnjih `pojenja` rad slika pojenja v barvo tkiva.
 // zasuk (rad) zavrti sliko okoli osi; odtenek [r, g, b] pomnoži barvo slike.
+// Vnos: { tx (ustvari jo šele prvi senčilnik, ki jo rabi: v učnih barvah se slika ne prenese), ref (odprti organi),
+// ob (organi, ki ob prihodu slike narišejo novo sličico) }. Neuspel prenos vnos odstrani: naslednji organ poskusi znova.
 const fotoSlike = new Map();
-function fotoSlika(ime) {
-  if (!fotoSlike.has(ime)) {
-    const tx = new THREE.TextureLoader().load(`${BAZA}${ime}`, undefined, undefined, (e) => console.warn("organ: fotografska tekstura ni naložena", e));
-    tx.colorSpace = THREE.SRGBColorSpace;
-    tx.anisotropy = 4;
-    fotoSlike.set(ime, tx);
-  }
+function fotoVnos(ime) {
+  if (!fotoSlike.has(ime)) fotoSlike.set(ime, { tx: null, ref: 0, ob: new Set() });
   return fotoSlike.get(ime);
+}
+function fotoSlika(ime) {
+  const e = fotoVnos(ime);
+  if (!e.tx) {
+    e.tx = new THREE.TextureLoader().load(
+      `${BAZA}${ime}`,
+      () => {
+        for (const f of e.ob) f();
+      },
+      undefined,
+      (err) => {
+        console.warn("organ: fotografska tekstura ni naložena", err);
+        if (fotoSlike.get(ime) === e) fotoSlike.delete(ime);
+      },
+    );
+    e.tx.colorSpace = THREE.SRGBColorSpace;
+    e.tx.anisotropy = 4;
+  }
+  return e.tx;
+}
+// Organ zahteva sliko (ref + poslušalec za risanje) in jo ob dispose() sprosti; zadnji organ teksturo zavrže.
+function fotoZahtevaj(ime, narisi) {
+  const e = fotoVnos(ime);
+  e.ref++;
+  e.ob.add(narisi);
+  return () => {
+    e.ob.delete(narisi);
+    if (--e.ref > 0) return;
+    e.tx?.dispose();
+    if (fotoSlike.get(ime) === e) fotoSlike.delete(ime);
+  };
 }
 function fotoGLSL(t, merilo, izh) {
   const z = t.foto;
@@ -1354,6 +1382,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
   });
   const slikeTkiv = new Map(); // tkivo → { uniform, U, V, c0, lo, mera }: ista risba za ploskev reza v učnih barvah
   const ucni = new Map(); // id dela → { mat, pokrov }: »Učne barve« (barve.js)
+  // fotografske teksture tkiv (tkivo.foto): ob prihodu slike nova sličica, ob dispose() sprostitev
+  const fotoSprosti = [...new Set(Object.values(podatki.tkiva || {}).flatMap((t) => (t?.foto?.slika ? [t.foto.slika] : [])))].map((ime) => fotoZahtevaj(ime, () => ctx.narisi?.()));
   // Del z »znotraj« (žila z enojno steno, npr. aorta) dobi svoj material tkiva: venčne žile istega tkiva so zaprte cevi.
   const znotrajDela = new Map((podatki.deli || []).filter((d) => d.znotraj).map((d) => [d.id, d.znotraj]));
   const mat = (tkivo, del) => {
@@ -1471,7 +1501,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
             slika = { uniform: { value: prazna }, U: r.os.U, V: r.os.V, c0: [0, 1].map((i) => prostor.sredisce.reduce((a, x, c) => a + x * (i ? r.os.V : r.os.U)[c], 0)), lo: t.rezSlika.lo, mera: t.rezSlika.mera };
             slike.push({ uniform: slika.uniform, prazna, pot: t.rezSlika.slika, tex: null });
             slikeTkiv.set(k.tkivo, slika);
-            for (const u of ucni.values()) if (u.tkivo === k.tkivo) u.presek = ucniPresekSlike(t, u.barva, slika);
+            for (const u of ucni.values()) if (u.tkivo === k.tkivo) (u.presek.dispose(), (u.presek = ucniPresekSlike(t, u.barva, slika))); // zamenjani presek sproščen (dispose)
           }
           const pm = materialPokrova(t, ravZa(t), s, null, prostor.sredisce, { robBarva: t.rezPresek.robBarva, luknjaBarva: t.rezPresek.luknjaBarva, cev: !!t.rezPresek.cev, plosko: !!t.rezPresek.cev?.plosko, slika });
           pm.clippingPlanes = [];
@@ -1710,6 +1740,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
           sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `diffuseColor.a *= mix( ${fl(a0)}, ${fl(a1)}, pow( 1.0 - abs( dot( normal, normalize( vViewPosition ) ) ), 2.0 ) );\n#include <opaque_fragment>`);
         };
         umat.customProgramCacheKey = () => `ucna-rob-${a0}-${a1}`;
+        ohraniSencilnik(umat); // kopija ob izbiri (pregledovalnik) obdrži prosojno sredino, sicer neprozorna kupola čez šarenico
       }
       umat.userData.rezan = reze;
       // Stene s prostorsko teksturo reza (srce): pokrov na globini ravnine kot v naravnih barvah, sicer bi notranji deli
@@ -1849,6 +1880,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
       for (const m of votline.values()) m.dispose();
       maskaMat.dispose();
       for (const sl of slike) (sl.prazna.dispose(), sl.tex?.dispose());
+      for (const f of fotoSprosti) f();
+      if (rezPlosca) for (const m of new Set([rezPlosca.real, rezPlosca.ucna])) m.dispose();
       proxyMat.dispose();
       // Geometrija ostane v predpomnilniku (»Ponastavi« zgradi znova brez prenosa).
     },
