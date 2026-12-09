@@ -13,6 +13,7 @@ export const mojeNapakeOn = () => process.env.EVKLID_MOJE_NAPAKE === "1";
 export const NAPAKE = { dni: 60, naVrstiDni: 2, odpravaDni: 1, najvec: 50 };
 // Samo vaja in ponavljanje (kot server/pilot-meritve.js PRACTICE): test predznanja, uvrstitev in »Tega še ne znam« niso
 // napake, tekmovanja in poskusni izpiti pa pravilnosti do konca ne pokažejo (progress.js, contest vrne le »saved«).
+// Test iz priprave (mode test) šteje kot pri obvladanju teme ne (progress.js checkMastery), zato tudi tu ne.
 export const NAPAKE_NACINI = ["practice", "review", "list"];
 
 const ms = (sql) => Date.parse(String(sql).replace(" ", "T") + "Z");
@@ -31,10 +32,10 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
     .all(...[studentId, od, ...NAPAKE_NACINI, topicId].filter((v) => v != null));
   const naloga = progress.db.prepare("SELECT payload, last_answer FROM tasks WHERE id = ?");
   const ui = progress.uiLang(studentId);
-  // Po temah: zadnja neodpravljena napaka, število napak in kdaj je bila tema nazadnje odpravljena.
+  // Po temah: napake, vsaka z oznako, ali je že odpravljena.
   const teme = new Map();
   for (const r of rows) {
-    const t = teme.get(r.topic_id) || { napake: [], zadnja: null };
+    const t = teme.get(r.topic_id) || { napake: [] };
     if (!r.first_try_correct) t.napake.push(r);
     // Odpravi jo le pravilen prvi poskus brez namiga ali pomoči inštruktorja (markHelped nastavi hint_used).
     else if (!r.hint_used)
