@@ -1456,10 +1456,14 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
         return { l: r.left, d: r.right, h: r.height, g: gumbi.map((b) => b.width), desno: Math.max(...gumbi.map((b) => b.right)), lx: { w: lx.width, d: lx.right } };
       });
       console.log("# okence laso 360 px: višina", Math.round(o.h));
+      assert.ok(o.h <= 251, `okence laso ni višje kot pred funkcijama 22 in 23 (manjše je boljše): ${o.h}`);
       assert.ok(o.l >= 0 && o.d <= 360 && o.desno <= o.d, JSON.stringify(o));
       // Kopiraj kot LaTeX (funkcija 22): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
       assert.ok(o.lx.w <= 48 && o.lx.d <= o.d, JSON.stringify(o));
       assert.equal(await p.getByRole("button", { name: "Kopiraj kot LaTeX" }).count(), 1);
+      // Označi (funkcija 23): prav tako le ikona
+      assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
+      assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);
       // tri barve, polnilo (funkcija 21), kopiraj, izreži, izbriši
       assert.ok(o.g.length === 7 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
