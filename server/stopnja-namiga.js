@@ -31,28 +31,45 @@ export const prosiZaPomoc = (besedilo) => {
 
 // Namigi v2: tudi »ne vem« z nadaljevanjem, ki pove, kje se je zataknil (»ne vem kje je napaka«, »ne vem kako se dela
 // z vsaj«), je prošnja za pomoč. »ne vem, če/ali …« in »ne vem še« sta negotovost ob poskusu, ne prošnja.
-const NE_VEM_KJE = /^(?:aha\s+|hmm?\s+|ok\s+)?(?:ne\s*vem|ne\s*znam|nimam\s+pojma)(?!\s*,?\s*(?:(?:č|c)e|ali|a|(?:š|s)e)(?!\p{L}))\s+\p{L}/iu;
+const NE_VEM_KJE = /^(?:aha|hmm?|ok)?[\s,]*(?:ne\s*vem|ne\s*znam|nimam\s+pojma)[\s,]*(?!(?:(?:č|c)e|ali|al|a|(?:š|s)e|pa|to(?:č|c)no|zagotovo|(?:č|c)isto|zakaj|lepo)(?!\p{L}))\p{L}/iu;
+// Poskus z razmislekom (»ne vem točno, ampak mislim …«) ni prošnja.
+const POSKUS = /(?<!\p{L})(?:ampak|mislim|dobim|dobil|dobila)(?!\p{L})/iu;
 export const prosiZaPomocV2 = (besedilo) => {
   const s = String(besedilo || "").trim();
-  return prosiZaPomoc(s) || (s.length <= 80 && !/[\d=]/.test(s) && !/hvala/i.test(s) && NE_VEM_KJE.test(s));
+  if (SAM.test(s)) return false; // »ne rabim pomoč« je zavrnitev, ne prošnja
+  return prosiZaPomoc(s) || (s.length <= 80 && !/[\d=]/.test(s) && !/hvala/i.test(s) && !POSKUS.test(s) && NE_VEM_KJE.test(s));
 };
 
 // Namigi v2: učenec je pri tej nalogi povedal, da dela sam (»ne rabim namiga«, »bom sam«, »samo povej, če je prav«).
-const SAM = /(?<!\p{L})(?:(?:ne\s+rabim|ne\s+potrebujem|brez)\s+(?:namig\p{L}*|pomo(?:č|c)\p{L}*)|bom\s+(?:kar\s+|(?:š|s)e\s+)?(?:sam|sama|izra(?:č|c)unal|izra(?:č|c)unala)|sam(?:a)?\s+bom|samo\s+(?:mi\s+)?(?:povej|potrdi|preveri))(?!\p{L})/iu;
+// Ne: »brez pomoči ne znam«, »samo povej, kako naprej«, »kako bom sam vedel?«, »če bom sam, ne bom znal«.
+const SAM_IZRAZ = /(?<!\p{L})(?:(?:ne\s+rabim|ne\s+potrebujem|no(?:č|c)em)\s+(?:(?:nobenega\s+)?namig\p{L}*|pomo(?:č|c)\p{L}*)|bom\s+(?:kar\s+|(?:š|s)e\s+)?(?:sam|sama)|(?:rezultat|ostalo|naprej|integral|ra(?:č|c)un)\s+bom\s+(?:kar\s+)?\p{L}+\s+(?:sam|sama)|sam(?:a)?\s+bom|samo\s+(?:mi\s+)?(?:povej|potrdi|preveri)\s*,?\s*(?:(?:č|c)e|ali|a))(?!\p{L})/iu;
+const SAM_NE = /(?<!\p{L})(?:kako|kaj|ali|al|zakaj|(?:č|c)e|ce)\s+(?:\p{L}+\s+)?(?:bom|sam|sama)(?!\p{L})|ne\s+bom\s+(?:zmogel|zmogla|znal|znala)/iu;
+const SAM = { test: (s) => SAM_IZRAZ.test(s) && !SAM_NE.test(s) };
 export function delaSam(sporocila = [], { besedilo = "" } = {}) {
-  if (prosiZaPomocV2(besedilo)) return false;
+  if (prosiZaPomocV2(besedilo) || novaNaloga({ text: besedilo })) return false;
   if (SAM.test(String(besedilo || ""))) return true;
   const msgs = Array.isArray(sporocila) ? sporocila.slice(-MAX_SPOROCIL) : [];
+  let tema;
   for (let k = msgs.length - 1; k >= 0; k--) {
-    if (msgs[k]?.role !== "user") continue;
-    const t = besediloOd(msgs[k]);
+    const m = msgs[k];
+    if (m?.role === "assistant") {
+      // Zaključena naloga ali druga tema: izjava velja le za nalogo, pri kateri jo je dal (kot štetje zatikov).
+      const meta = m.meta ?? parseMeta(besediloOd(m));
+      if (meta?.done) return false;
+      const t = meta?.topic ? fold(meta.topic) : null;
+      if (tema === undefined) tema = t;
+      else if (t && tema && t !== tema) return false;
+      continue;
+    }
+    if (m?.role !== "user") continue;
+    const t = besediloOd(m);
     if (prosiZaPomocV2(t)) return false;
     if (SAM.test(t)) return true;
-    if (novaNaloga(msgs[k])) return false;
+    if (novaNaloga(m)) return false;
   }
   return false;
 }
-const SAM_OPOMBA = "Koda: učenec je pri tej nalogi povedal, da dela sam. Pravilen korak le kratko potrdi, pri napaki pokaži, kje je; ne dodajaj namigov, navodil za naslednji korak, preizkusov ali dodatnih vprašanj, dokler sam ne prosi za pomoč. Rezultata ne izračunaj namesto njega.";
+const SAM_OPOMBA = "Koda: učenec je pri tej nalogi povedal, da dela sam. Pravilen korak le kratko potrdi, pri napaki pokaži, kje je; ne dodajaj namigov, navodil za naslednji korak ali dodatnih vprašanj, dokler sam ne prosi za pomoč. Če koraka brez postopka ne moreš preveriti, ga smeš vprašati po postopku.";
 
 // Namigi v2 (načrt »Dvig AI-inštruktorja na 8,8«, j 9. 12. 2026 »K« na nadaljevanje): privzeto izklopljeno do j-jeve
 // kartice po meritvi; EVKLID_NAMIGI_V2=1 ali EVKLID_KANDIDAT_KODA=1 (meritev) vklopi.
@@ -110,7 +127,7 @@ export function stopnjaNamiga(sporocila = [], { besedilo = "", nizjiRazredi = fa
   const prej = zatikov ? `Koda: učenec se je pri tej nalogi zataknil že ${zatikov}-krat. ` : "Koda: ";
   // Namigi v2: prejšnji namig ni zadoščal, zato naslednji ne sme biti isti (izhodišče zlatega nabora: isto vprašanje
   // trikrat zapored, vprašanje po podatku iz besedila, preskok do cele enačbe po enem »ne vem«).
-  const v2 = namigiV2On(env) && zatikov > 0 && stopnicka < STOPNICKE.length
+  const v2 = namigiV2On(env) && zdaj && zatikov > 0 && stopnicka < STOPNICKE.length
     ? " Prejšnji namig ni zadoščal: ne ponovi istega vprašanja ali namiga z drugimi besedami in ne sprašuj po podatku, ki je v besedilu naloge; dodaj eno novo, konkretnejšo informacijo. Izraza, enačbe ali koraka, ki ga mora sestaviti učenec, ne zapiši namesto njega."
     : "";
   return {

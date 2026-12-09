@@ -205,6 +205,21 @@ test("namigi v2 (izklopljeno brez stikala): »ne vem kje …« je prošnja, prej
   assert.ok(!delaSam(sam, { besedilo: "ne vem kako naprej" }));
   assert.ok(!delaSam([...sam, { role: "user", content: "Nova naloga: reši 2x = 4." }, A(0)], { besedilo: "a je x = 2?" }));
   assert.ok(!delaSam([], { besedilo: "to je samo primer" }));
+  // Pregled #1403: lažno pozitivni primeri ne utišajo pomoči.
+  for (const t of ["brez pomoči tega ne znam", "brez pomoči ne bom zmogel", "samo mi povej kako naprej", "samo povej, kaj je naslednji korak", "Kaj bom izračunal najprej?", "Kako bom sam vedel, ali je prav?", "Ali bom sama zmogla?", "Če bom sam, ne bom znal", "samo še to", "sama sem rešila x=2"]) assert.ok(!delaSam([], { besedilo: t }), t);
+  for (const t of ["samo povej, če je prav", "ne rabim pomoč", "bom kar sama"]) assert.ok(delaSam([], { besedilo: t }), t);
+  for (const t of ["Ne vem točno, ampak mislim da je pozitivno", "ne vem zakaj, ampak dobim negativno", "ne vem al je prav", "ne vem pa", "ne rabim pomoč"]) assert.ok(!prosiZaPomocV2(t), t);
+  for (const t of ["ne vem, kje je napaka", "aha, ne vem kje"]) assert.ok(prosiZaPomocV2(t), t);
+  // Izjava velja le za nalogo, pri kateri je bila dana: nova naloga zdaj, done=1 ali druga tema jo končajo.
+  const h = [{ role: "user", content: "Reši 2x+3=7, bom sam." }, A(0)];
+  assert.ok(delaSam(h, { besedilo: "a je x = 2?" }));
+  assert.ok(!delaSam(h, { besedilo: "Nova naloga: reši 3x = 9" }));
+  const konec = { role: "assistant", content: `x\n<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=1>>` };
+  assert.ok(!delaSam([...h, { role: "user", content: "x = 2" }, konec], { besedilo: "kaj pa 3x-1=8?" }));
+  const ulomki = { role: "assistant", content: `x\n<<META subject=MAT topic="ulomki" error=0 mode=A flag=none>>` };
+  assert.ok(!delaSam([...h, { role: "user", content: "x" }, ulomki], { besedilo: "a" }));
+  // Dodatek o prejšnjem namigu le ob prošnji za pomoč, ne ob poskusu.
+  assert.doesNotMatch(opombaPomoci(conv, { besedilo: "x = 12", env: on }), /Prejšnji namig/);
   // Način B ali »Reši«: brez opombe o samostojnem delu.
   assert.equal(opombaPomoci(sam, { besedilo: "bom sam", nacin: "B", env: on }), "");
 });
