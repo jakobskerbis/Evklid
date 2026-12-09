@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-178
+**Naslednji prosti ID:** AUDIT-180
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -185,6 +185,8 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-175 | P3 | Matematično jedro (offline CI) | #1391: nov potek `.github/workflows/lean-coverage-offline.yml` ima pogoj `github.event.pull_request.head.ref == 'chatgpt/lean-pokritost-trig'`, zato po združitvi v `main` ne teče nikoli več (zaščita testov tiho izgine). Poleg tega #1391 doda drug, vzporeden sistem izolacije in merjenja (`lean/jedro_matura_vr_izolacija.py`, `jedro_matura_vr_pogodba.py`), ki podvaja merilno infrastrukturo iz #1390. Matematika #1391 je pregledana: 0 napak (26 lastnih robnih primerov: ln/exp, abs, lihe potence, Sturm, verižno pravilo, identitete; vsi JS testi zeleni). Predlog: pred združitvijo pogoj razširiti na `main` ali teste vključiti v `lean.yml`; en sam merilni sistem. | NOVO | `7c05d103` | Recenzija jedra (Claude, Opus), 8. 12. 2026, po naročilu j; lastnik: koordinator B (A za CI) | |
 | AUDIT-176 | P3 | Matematično jedro (offline meritev) | #1390: `.github/workflows/lean-shadow-offline.yml` se sproži samo ob pushu na vejo `chatgpt/lean-jedro-integracija-rev`, zato v `main` ne teče; akcije so pripete na oznake (`actions/checkout@v4`, `setup-node@v4`, `setup-python@v5`) namesto na SHA kot v ostalih potekih; SymPy namesti s `pip install sympy==1.14.0` namesto `scripts/namesti-sympy.cjs`; število 84 primerov je trdo zapisano v `scripts/lean-shadow-bounded.mjs`; ~6.000 vrstic v `scripts/` brez navedbe, kaj nadomesti (pravilo točke 42). Merjenje deluje: 37/37 testov, primerjalni nabor 80 primerov: 40 pravilnih, 0 napačnih, 40 brez sodbe; neodvisni skriti nabor (REV-03) še ni izveden. | NOVO | `9d23eb29` | Recenzija jedra (Claude, Opus), 8. 12. 2026, po naročilu j; lastnik: koordinator B | |
 | AUDIT-177 | P3 | Matematično jedro (zvestoba) | STA-005 (modus, `lean/jedro-matura-vr-verjetnost-statistika.mjs`, `modeResult`) z dogovorom `all_maxima` vrne vse vrednosti, kadar so vse različne (npr. 1, 2, 3 → modus {1, 2, 3}); šolski dogovor pogosto pravi »ni modusa«. Zdaj brez vpliva (jedro ni priključeno). Predlog: pri pregledu zvestobe odločiti šolski dogovor in ga zapisati v pogodbo. | NOVO | `c603f6ec` | Recenzija jedra (Claude, Opus), 8. 12. 2026, po naročilu j; lastnik: koordinator B | |
+| AUDIT-178 | P3 | Zvezek, zasebnost | Kartice iz napak v Zvezku zapišejo »Zvezek: <ime zvezka>« v `flashcards.topic`, ki ni šifriran (`server/app.js:2318`, `server/flashcards.js:72`; SEALED pokriva le `front`, `back`). Ime je v `zvezki` šifrirano; pri »Mojih zapiskih« se je temu izognilo (sklop z imenom teme). Zasebnost tega ne obljublja. | NOVO | `92071f66` | Avtor dopolnitve zasebnosti Zvezka (koordinator B, Opus), 9. 12. 2026; po pilotu (j 9. 12.); lastnik: seja Zvezka | |
+| AUDIT-179 | P3 | Zvezek, izguba vnosa | Ob odjavi se IndexedDB `evklid-zvezek` (neshranjene strani) izbriše brez poskusa pošiljanja (`public/offline.js:259-261`), pri odgovorih pa gredo neposlani pred odjavo na strežnik. Neshranjene strani niso v izvozu podatkov z naprave. Zasebnost tega ne obljublja. | NOVO | `92071f66` | Avtor dopolnitve zasebnosti Zvezka (koordinator B, Opus), 9. 12. 2026; po pilotu (j 9. 12.); lastnik: seja Zvezka | |
 
 ## Zgodovina statusov
 
@@ -329,3 +331,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 8. 12. 2026: AUDIT-174 NOVO (P2, gumb »Piši« v kalkulatorju brez imena za bralnik zaslona na telefonu; lastnik seja kalkulatorja).
 - 9. 12. 2026: AUDIT-174 PRIPRAVLJENO (#1398 združen po kartici j; gumb »Piši« ima aria-label).
 - 8. 12. 2026: AUDIT-175, 176, 177 NOVO (P3, recenzija matematičnega jedra po naročilu j: v #1386/#1388, #1390 in #1391 0 matematičnih napak; najdbe o CI, podvajanju in zvestobi; lastnik koordinator B). #1396 zaprt kot nadomeščen (popravek je že v #1391), odločitev j.
+- 9. 12. 2026: AUDIT-178 in AUDIT-179 NOVO (P3, Zvezek: nešifrirano ime pri karticah, neshranjene strani ob odjavi; po pilotu, kartica j 9. 12.).
