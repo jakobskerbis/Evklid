@@ -31,7 +31,7 @@ Strošek: paket Starter ≈ 7 $/mesec + disk 1 GB ≈ 0,25 $/mesec. Brezplačni 
 - **Stripe webhook:** v Stripe → Developers → Webhooks dodaj `https://<tvoj-naslov>/api/stripe/webhook`, nato skopiraj `whsec_…` v Render → Environment → `STRIPE_WEBHOOK_SECRET`.
 - **Lastna domena (npr. evklid.si):** Render → Settings → Custom Domains; pri registrarju dodaj CNAME, ki ga pokaže Render. Nato posodobi `EVKLID_BASE_URL`.
 - **Razlage in učbenik:** enkrat poženi generiranje (v Render → Shell):
-  `node scripts/generate-explanations.js --yes` in `node scripts/generate-lessons.js --yes --model claude-sonnet-5-5`.
+  `node scripts/vsebina/generate-explanations.js --yes` in `node scripts/vsebina/generate-lessons.js --yes --model claude-sonnet-5-5`.
 
 ## PDF učbenika (izdelan vnaprej)
 
@@ -41,7 +41,7 @@ PDF razreda, poglavja in celega predmeta se ne izdela več na telefonu. Ob vsaki
 - **Pristnost:** delovni tok kazalo (`kazalo.json`, v njem SHA-256 vsakega PDF-ja) opremi s potrdilom o izvoru (GitHub artifact attestation, `kazalo.potrdilo.json`). Strežnik sprejme kazalo samo, če potrdilo dokazuje, da ga je izdal delovni tok `ucbenik-pdf.yml` tega repozitorija na veji `main` (`server/vsebina/pdf-potrdilo.js`), in vsak preneseni PDF primerja s SHA-256 iz kazala. Zamenjane datoteke izdaje brez takega potrdila strežnik zavrne in ostane pri prejšnjih oziroma pri tisku v brskalniku. Sigstorjeva overitelja sta pripeta v kodi (veljavna do 2031); če ju Sigstore zamenja prej, `pdfUcbenika.napaka` pokaže »potrdilo o izvoru …« in PDF-ji gredo na rezervo, dokler se potrdili v `server/vsebina/pdf-potrdilo.js` ne posodobita.
 - Če PDF-ja še ni, je starejši od lekcij ali ni prestal pregleda, gumb sam odpre prejšnjo pot (tisk v brskalniku, »Pripravljam učbenik …«). Enako velja za posamezno lekcijo, list formul, celo matematiko OŠ/SŠ (preveč lekcij za en PDF) in fakultetne učbenike.
 - Stanje: `https://evklid.app/healthz/stanje` → `pdfUcbenika` (`datotek`, `veljavnih`, `predvidenih`, `napaka`). Po združitvi sprememb lekcij GitHub izdela nove PDF-je v ~15 minutah; strežnik med tem obdrži prejšnje, ki še ustrezajo njegovim lekcijam.
-- Ročno: Actions → PDF učbenika → **Run workflow** (polje »samo« za posamezne, npr. `MAT-OS-8`). Lokalno: `node scripts/ucbenik-pdf.cjs --out /tmp/pdf --samo MAT-OS-8` (potrebuje Playwright, `pdftoppm` in `qpdf`).
+- Ročno: Actions → PDF učbenika → **Run workflow** (polje »samo« za posamezne, npr. `MAT-OS-8`). Lokalno: `node scripts/vsebina/ucbenik-pdf.cjs --out /tmp/pdf --samo MAT-OS-8` (potrebuje Playwright, `pdftoppm` in `qpdf`).
 - Izklop: `EVKLID_PDF=0` (vse gre spet prek tiska v brskalniku). Drug vir: `EVKLID_PDF_URL` (in `EVKLID_PDF_REF`, če potrdila izdaja druga veja), druga mapa: `EVKLID_PDF_DIR`.
 - Besedilo lekcij je brezplačno in javno (repozitorij je javen, `/ucbenik` je brez prijave), zato so datoteke izdaje javne. Strežnik jih vseeno streže sam, za istim skupnim geslom kot `/ucbenik`, kadar je vklopljeno.
 
@@ -55,7 +55,7 @@ PDF razreda, poglavja in celega predmeta se ne izdela več na telefonu. Ob vsaki
 - `EVKLID_MONTHLY_BUDGET_USD=50` – opozorilo v dnevniku pri 80 % porabe.
 - Ciljna meritev natančnosti po spremembi lekcij ali prompta **ne teče več na strežniku** (16. 11. 2026: strežnik in meritev
   skupaj sta presegla 512 MB paketa Starter in Render je strežnik ponovno zagnal). Teče v GitHubu ob vsaki združitvi v main,
-  ki spremeni lekcije ali prompt: `.github/workflows/meritev-po-objavi.yml` (koda `scripts/meritev-po-objavi.mjs`,
+  ki spremeni lekcije ali prompt: `.github/workflows/meritev-po-objavi.yml` (koda `scripts/meritve/meritev-po-objavi.mjs`,
   `server/pilot/meritev-po-objavi.js`). Največ 1 $ na zagon, 15 $ na teden (ISO, UTC; šteje le samodejne meritve v GitHubu, ročne meritve na Renderju ali
   računalniku ne), en zagon na commit; brez sprememb ni zagona. Enkrat na teden tek brez sprememb ohrani stanje
   (0 $), da GitHub predpomnilnika ne izbriše.

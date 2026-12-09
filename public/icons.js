@@ -1,4 +1,4 @@
-// Ikone Lucide (ISC licenca, https://lucide.dev) in lastne (CUSTOM). Ustvarjeno s scripts/build-icons.js.
+// Ikone Lucide (ISC licenca, https://lucide.dev) in lastne (CUSTOM). Ustvarjeno s scripts/slike/build-icons.js.
 const P = {"map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /><path d=\"M15 5.764v15\" /><path d=\"M9 3.236v15\" />",
   "compass":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />",
   "repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />",
@@ -162,7 +162,7 @@ const P = {"map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1
   "kristal":"<path d=\"M8.5 15.5V3.5M8.5 15.5h12M8.5 15.5l-5 5\" stroke-width=\"1\" stroke-dasharray=\"1.2 1.2\" opacity=\".55\" /><path d=\"M3.5 8.5h12v12h-12zM8.5 3.5h12v12M3.5 8.5l5-5M15.5 8.5l5-5M15.5 20.5l5-5\" stroke-width=\"1.5\" /><circle cx=\"8.5\" cy=\"15.5\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\" /><circle cx=\"3.5\" cy=\"8.5\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"15.5\" cy=\"20.5\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"20.5\" cy=\"3.5\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"15.5\" cy=\"8.5\" r=\"1.65\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"3.5\" cy=\"20.5\" r=\"1.65\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"8.5\" cy=\"3.5\" r=\"1.65\" fill=\"currentColor\" stroke=\"none\" /><circle cx=\"20.5\" cy=\"15.5\" r=\"1.65\" fill=\"currentColor\" stroke=\"none\" />"};
 
 // Zgodovinski slogi (public/theme.js → ERAS[slog].icons) imajo svoje ikone obdobja v public/eras/<slog>/ikone.json
-// (scripts/ikone-obdobij.js): { map: { ime: ikona obdobja }, svg: { ikona obdobja: vsebina } }. theme.js jih začne
+// (scripts/slike/ikone-obdobij.js): { map: { ime: ikona obdobja }, svg: { ikona obdobja: vsebina } }. theme.js jih začne
 // nalagati že v <head>; ko pridejo ali ko se slog zamenja (dogodek evklid:era), se že izrisane ikone zamenjajo same.
 let ERA = null;
 const body = (name) => (ERA && ERA.svg[ERA.map[name]]) || P[name] || "";

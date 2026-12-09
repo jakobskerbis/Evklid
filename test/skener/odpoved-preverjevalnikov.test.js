@@ -9,7 +9,7 @@ import { mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import express from "express";
-import { naloziNabor, razvrsti } from "../../scripts/meri-preverjanje.mjs";
+import { naloziNabor, razvrsti } from "../../scripts/meritve/meri-preverjanje.mjs";
 import { verifyAiFull, solveWithRetries, mountScan } from "../../server/scan.js";
 import { casStop, casStanje } from "../../server/cas.js";
 import { izSkenerja } from "../../public/preverjanje/statusi.js";

@@ -1,4 +1,4 @@
-// Mesečna knjiga plačanih meritev (scripts/meritve-knjiga.mjs) in njena posla v .github/workflows/meri.yml.
+// Mesečna knjiga plačanih meritev (scripts/meritve/meritve-knjiga.mjs) in njena posla v .github/workflows/meri.yml.
 // Brez GitHuba in brez klicev modela: čiste funkcije, ukaza z nadomestnim API v pomnilniku in zgradba delovnega toka.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -31,9 +31,9 @@ import {
   githubApi,
   ukazRezerviraj,
   ukazPoravnaj,
-} from "../../scripts/meritve-knjiga.mjs";
+} from "../../scripts/meritve/meritve-knjiga.mjs";
 
-const SKRIPTA = fileURLToPath(new URL("../../scripts/meritve-knjiga.mjs", import.meta.url));
+const SKRIPTA = fileURLToPath(new URL("../../scripts/meritve/meritve-knjiga.mjs", import.meta.url));
 const y = fs.readFileSync(new URL("../../.github/workflows/meri.yml", import.meta.url), "utf8");
 
 test("meja: 60 $ na mesec (pravilo j), izjeme samo po mesecih; mesec je koledarski po UTC", () => {
@@ -251,7 +251,7 @@ function lazniApi({ zadeve = [], oznake = [], napaka = null } = {}) {
   };
   return { api, zadeve, oznake, klici };
 }
-const okolje = (dodatno = {}) => ({ GITHUB_REPOSITORY: "x/y", GITHUB_RUN_ID: "500", GITHUB_RUN_ATTEMPT: "1", GITHUB_SERVER_URL: "https://github.com", MAX_USD: "2", SKRIPTA: "scripts/meri-zlati-nabor.mjs", ...dodatno });
+const okolje = (dodatno = {}) => ({ GITHUB_REPOSITORY: "x/y", GITHUB_RUN_ID: "500", GITHUB_RUN_ATTEMPT: "1", GITHUB_SERVER_URL: "https://github.com", MAX_USD: "2", SKRIPTA: "scripts/meritve/meri-zlati-nabor.mjs", ...dodatno });
 const JAN = new Date("2027-01-05T10:00:00Z");
 
 test("ukaza: prvi zagon meseca ustvari zadevo z oznako in rezervira; poravnava vpiše strošek iz dnevnika", async () => {
@@ -525,7 +525,7 @@ test("od konca do konca prek HTTP: rezerviraj in poravnaj kot v delovnem toku (p
   await new Promise((r) => streznik.listen(0, "127.0.0.1", r));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "knjiga-http-"));
   try {
-    const osnovno = { PATH: process.env.PATH, GH_TOKEN: "zeton", GITHUB_API_URL: `http://127.0.0.1:${streznik.address().port}`, GITHUB_REPOSITORY: "x/y", GITHUB_RUN_ID: "900", GITHUB_RUN_ATTEMPT: "2", GITHUB_SERVER_URL: "https://github.com", MAX_USD: "1.5", SKRIPTA: "scripts/meri-pot-vadnice.mjs", GITHUB_STEP_SUMMARY: path.join(dir, "povzetek.md") };
+    const osnovno = { PATH: process.env.PATH, GH_TOKEN: "zeton", GITHUB_API_URL: `http://127.0.0.1:${streznik.address().port}`, GITHUB_REPOSITORY: "x/y", GITHUB_RUN_ID: "900", GITHUB_RUN_ATTEMPT: "2", GITHUB_SERVER_URL: "https://github.com", MAX_USD: "1.5", SKRIPTA: "scripts/meritve/meri-pot-vadnice.mjs", GITHUB_STEP_SUMMARY: path.join(dir, "povzetek.md") };
     const tek = (ukaz, env = {}) =>
       new Promise((resolve) => {
         const p = spawn(process.execPath, [SKRIPTA, ukaz], { env: { ...osnovno, ...env }, cwd: dir });
@@ -614,16 +614,16 @@ test("meri.yml: knjiga pred meritvijo in poravnava po njej; pisanje zadev samo v
   // Posla knjige nimata skrivnosti, kode meritve ne poganjata in skripto vzameta iz privzetega commita (zadnji main).
   for (const p of [knjiga, poravnava]) {
     assert.doesNotMatch(p, /secrets\.|npm ci|ref: /);
-    assert.match(p, /sparse-checkout: scripts\/meritve-knjiga\.mjs\n\s+sparse-checkout-cone-mode: false/);
+    assert.match(p, /sparse-checkout: scripts\/meritve\/meritve-knjiga\.mjs\n\s+sparse-checkout-cone-mode: false/);
     assert.match(p, /persist-credentials: false/);
   }
-  assert.match(knjiga, /MAX_USD: \$\{\{ inputs\.max_usd \}\}\n\s+SKRIPTA: \$\{\{ inputs\.skripta \}\}\n\s+run: \|\n\s+node scripts\/meritve-knjiga\.mjs rezerviraj\n\s+echo "poskus=\$GITHUB_RUN_ATTEMPT" >> "\$GITHUB_OUTPUT"\n/);
+  assert.match(knjiga, /MAX_USD: \$\{\{ inputs\.max_usd \}\}\n\s+SKRIPTA: \$\{\{ inputs\.skripta \}\}\n\s+run: \|\n\s+node scripts\/meritve\/meritve-knjiga\.mjs rezerviraj\n\s+echo "poskus=\$GITHUB_RUN_ATTEMPT" >> "\$GITHUB_OUTPUT"\n/);
   // Številka poskusa gre iz knjige v meritev: prvi korak meritve jo primerja s svojo (glej test spodaj).
   assert.match(knjiga, /^    outputs:\n      poskus: \$\{\{ steps\.rezervacija\.outputs\.poskus \}\}$/m);
   assert.match(knjiga, /- name: Mesečna meja in rezervacija\n        id: rezervacija\n/);
   assert.match(meritev, /\n    steps:\n(?:      #.*\n)*      - name: Isti poskus kot knjiga\n        id: poskus\n        env:\n          POSKUS_KNJIGE: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n/);
   // Poravnava dobi poskus knjige (ključ rezervacije), znak »plačano« in izid posla meritve.
-  assert.match(poravnava, /POSKUS: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n\s+PLACANO: \$\{\{ needs\.meritev\.outputs\.placano \}\}\n\s+IZID: \$\{\{ needs\.meritev\.result \}\}\n\s+DNEVNIK: meritev\/meri\.log\n\s+run: node scripts\/meritve-knjiga\.mjs poravnaj\n/);
+  assert.match(poravnava, /POSKUS: \$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n\s+PLACANO: \$\{\{ needs\.meritev\.outputs\.placano \}\}\n\s+IZID: \$\{\{ needs\.meritev\.result \}\}\n\s+DNEVNIK: meritev\/meri\.log\n\s+run: node scripts\/meritve\/meritve-knjiga\.mjs poravnaj\n/);
   // Dnevnik pride iz artefakta poskusa, v katerem je tekla knjiga (meritev ga naloži pod številko svojega poskusa, ki
   // je zaradi prvega koraka ista), samo ko se je plačani korak začel; če ga ni, korak ne podre poravnave.
   assert.match(poravnava, /download-artifact@[0-9a-f]{40} # v\S+\n\s+if: needs\.meritev\.outputs\.placano == 'da'\n\s+continue-on-error: true\n\s+with:\n\s+name: meritev-\$\{\{ needs\.knjiga\.outputs\.poskus \}\}\n\s+path: meritev\n/);

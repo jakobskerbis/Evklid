@@ -1,7 +1,7 @@
 // Naštevanje števil z decimalno vejico (j, 6. 11. 2026): kadar je v naštevanju vsaj eno število z
 // decimalno vejico, elemente ločimo s podpičjem: »1,5; 2 ali 2,99«, točka »(1,5; 2)«, interval
 // »(0,5; 1]«. Z navadno vejico se »1,5, 2« prebere kot »1, 5, 2«.
-// Uporabljajo ga server/vsebina/lesson-check.js (napaka v lekciji), scripts/nastevanje.js (iskanje in
+// Uporabljajo ga server/vsebina/lesson-check.js (napaka v lekciji), scripts/vsebina/nastevanje.js (iskanje in
 // popravljanje vsebin) in server/practice/index.js (besedila slovenskih generatorjev nalog).
 // Velja samo za slovenska besedila: v angleščini je »1,500, 2« lahko zapis tisočic.
 

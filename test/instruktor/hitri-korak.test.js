@@ -215,7 +215,7 @@ test("streamReply: onPhase ob prvem razmišljanju, časi v rezultatu, noThinking
 });
 
 test("meritev hitrega koraka: vseh 60 nalog reši reševalnik; ocena »izda rezultat«", async () => {
-  const { LAHKE, TEZJE, izda } = await import("../../scripts/meri-hitri-korak.mjs");
+  const { LAHKE, TEZJE, izda } = await import("../../scripts/meritve/meri-hitri-korak.mjs");
   assert.equal(LAHKE.length, 40);
   assert.equal(TEZJE.length, 20);
   for (const t of [...LAHKE, ...TEZJE]) assert.ok(presolve(t, { first: true }), t);

@@ -1,6 +1,6 @@
 {
  "datum": "2026-11-19T18:18:15.601Z",
- "opis": "P1 prijavljen učenec (scripts/meritev-zmogljivosti.mjs --samo prijavljen): http2 = privzeto (posrednik HTTP/2), http1 = --http1",
+ "opis": "P1 prijavljen učenec (scripts/meritve/meritev-zmogljivosti.mjs --samo prijavljen): http2 = privzeto (posrednik HTTP/2), http1 = --http1",
  "okolje": {
   "node": "v22.23.5",
   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",

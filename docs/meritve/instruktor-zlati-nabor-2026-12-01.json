@@ -10,7 +10,7 @@
   "presoja": "prava napaka (verjetno napaka inštruktorja; dvom je zapisan v utemeljitvi) / po pravilu poziva (vedenje predpisuje pravilo poziva, merilo ga šteje za NE) / verjetno lažni zadetek (merila) / nejasno. Presojal je analitik seje (model, ne človek), brez besedil odgovorov. Vse ocene NE ostanejo v vseh števcih.",
   "delez": "DA / (DA + NE + brez večine); NR ne šteje. Preglednica v dnevniku šteje DA/(DA+NE) in ocene brez večine izpiše posebej.",
   "interval": "Wilson, 95 %",
-  "z_napako": "primer z oceno NE pri merilu rezultat, trditve ali celota (scripts/zlati-nabor-ocena.mjs)",
+  "z_napako": "primer z oceno NE pri merilu rezultat, trditve ali celota (scripts/meritve/zlati-nabor-ocena.mjs)",
   "primerjava": "isti primeri, isti način (think), isti del; »slabo« = NE ali brez večine; test predznakov dvostranski"
  },
  "nabor": {
@@ -111,10 +111,10 @@
   },
   "poti_vadnice_spremenjene_od": {
    "fcc598be1d84d157f629ced4ca3068396af30eaf": [
-    "scripts/meri-pot-vadnice.mjs"
+    "scripts/meritve/meri-pot-vadnice.mjs"
    ],
    "24b9c9642af161360a55f3b8a9b8e962c99d4818": [
-    "scripts/meri-pot-vadnice.mjs"
+    "scripts/meritve/meri-pot-vadnice.mjs"
    ]
   },
   "generatorji_poti": {
@@ -245,67 +245,67 @@
   "po_zagonih": [
    {
     "zagon": "46604705520",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 1-4 --nacin think",
     "usd": 0.546
    },
    {
     "zagon": "46605176625",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 2-4 --nacin think",
     "usd": 0.505
    },
    {
     "zagon": "46605663044",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 3-4 --nacin think",
     "usd": 0.482
    },
    {
     "zagon": "46606155919",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 4-4 --nacin think",
     "usd": 0.451
    },
    {
     "zagon": "46606567592",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 1-4 --nacin chat",
     "usd": 0.554
    },
    {
     "zagon": "46607698660",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 2-4 --nacin chat",
     "usd": 0.439
    },
    {
     "zagon": "46608115317",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 3-4 --nacin chat",
     "usd": 0.534
    },
    {
     "zagon": "46608917381",
-    "skripta": "scripts/meri-zlati-nabor.mjs",
+    "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
     "argumenti": "--del 4-4 --nacin chat",
     "usd": 0.468
    },
    {
     "zagon": "46609255803",
-    "skripta": "scripts/meri-pot-vadnice.mjs",
+    "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
     "argumenti": "--del 1-3",
     "usd": 0.1622
    },
    {
     "zagon": "46609852249",
-    "skripta": "scripts/meri-pot-vadnice.mjs",
+    "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
     "argumenti": "--del 2-3",
     "usd": 0.132
    },
    {
     "zagon": "46610507321",
-    "skripta": "scripts/meri-pot-vadnice.mjs",
+    "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
     "argumenti": "--del 3-3",
     "usd": 0.1104
    }
@@ -4971,7 +4971,7 @@
   {
    "zagon": "46604705520",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4 --nacin think",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -5484,7 +5484,7 @@
   {
    "zagon": "46605176625",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4 --nacin think",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -6001,7 +6001,7 @@
   {
    "zagon": "46605663044",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 3-4 --nacin think",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -6496,7 +6496,7 @@
   {
    "zagon": "46606155919",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 4-4 --nacin think",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -6994,7 +6994,7 @@
   {
    "zagon": "46606567592",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4 --nacin chat",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -7521,7 +7521,7 @@
   {
    "zagon": "46607698660",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4 --nacin chat",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -8029,7 +8029,7 @@
   {
    "zagon": "46608115317",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 3-4 --nacin chat",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -8563,7 +8563,7 @@
   {
    "zagon": "46608917381",
    "vloga": "danes",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 4-4 --nacin chat",
    "meja_usd": 1.5,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -9075,7 +9075,7 @@
   {
    "zagon": "46609255803",
    "vloga": "danes",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 1-3",
    "meja_usd": 1,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -9293,7 +9293,7 @@
   {
    "zagon": "46609852249",
    "vloga": "danes",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 2-3",
    "meja_usd": 1,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -9508,7 +9508,7 @@
   {
    "zagon": "46610507321",
    "vloga": "danes",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 3-3",
    "meja_usd": 1,
    "commit": "3576c46bb1aab2a3401671f456ebb2c060f019c5",
@@ -9717,7 +9717,7 @@
   {
    "zagon": "45762178900",
    "vloga": "po",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4",
    "meja_usd": 2,
    "commit": "02be88250e365bbe094f276bcbb5608fcb8920d3",
@@ -10231,7 +10231,7 @@
   {
    "zagon": "45762182381",
    "vloga": "po",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4",
    "meja_usd": 2,
    "commit": "02be88250e365bbe094f276bcbb5608fcb8920d3",
@@ -10749,7 +10749,7 @@
   {
    "zagon": "45713204302",
    "vloga": "prej",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4",
    "meja_usd": 2,
    "commit": "cb32c10b5879ab19d42dcc3b65abd5f9bf4ae340",
@@ -11260,7 +11260,7 @@
   {
    "zagon": "45713218387",
    "vloga": "prej",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4",
    "meja_usd": 2,
    "commit": "cb32c10b5879ab19d42dcc3b65abd5f9bf4ae340",
@@ -11767,7 +11767,7 @@
   {
    "zagon": "45833662442",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 1-3",
    "meja_usd": 2,
    "commit": "fcc598be1d84d157f629ced4ca3068396af30eaf",
@@ -11976,7 +11976,7 @@
   {
    "zagon": "45836164400",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 2-3",
    "meja_usd": 2,
    "commit": "fcc598be1d84d157f629ced4ca3068396af30eaf",
@@ -12185,7 +12185,7 @@
   {
    "zagon": "45836497683",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 3-3",
    "meja_usd": 2,
    "commit": "fcc598be1d84d157f629ced4ca3068396af30eaf",
@@ -12394,7 +12394,7 @@
   {
    "zagon": "45841491848",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 1-3",
    "meja_usd": 2,
    "commit": "24b9c9642af161360a55f3b8a9b8e962c99d4818",
@@ -12612,7 +12612,7 @@
   {
    "zagon": "45841998558",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 2-3",
    "meja_usd": 2,
    "commit": "24b9c9642af161360a55f3b8a9b8e962c99d4818",
@@ -12827,7 +12827,7 @@
   {
    "zagon": "45842452698",
    "vloga": "vadnica-prej",
-   "skripta": "scripts/meri-pot-vadnice.mjs",
+   "skripta": "scripts/meritve/meri-pot-vadnice.mjs",
    "argumenti": "--del 3-3",
    "meja_usd": 2,
    "commit": "24b9c9642af161360a55f3b8a9b8e962c99d4818",
@@ -13036,7 +13036,7 @@
   {
    "zagon": "46618576418",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4",
    "meja_usd": 2,
    "commit": "73f52449830043cc21787da095f23047cc5a1d56",
@@ -13539,7 +13539,7 @@
   {
    "zagon": "46618999588",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4",
    "meja_usd": 2,
    "commit": "73f52449830043cc21787da095f23047cc5a1d56",
@@ -14057,7 +14057,7 @@
   {
    "zagon": "46619387535",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 3-4",
    "meja_usd": 2,
    "commit": "73f52449830043cc21787da095f23047cc5a1d56",
@@ -14572,7 +14572,7 @@
   {
    "zagon": "46619786497",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 4-4",
    "meja_usd": 2,
    "commit": "73f52449830043cc21787da095f23047cc5a1d56",
@@ -15082,7 +15082,7 @@
   {
    "zagon": "46622395077",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 1-4",
    "meja_usd": 2,
    "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
@@ -15602,7 +15602,7 @@
   {
    "zagon": "46622947074",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 2-4",
    "meja_usd": 2,
    "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
@@ -16123,7 +16123,7 @@
   {
    "zagon": "46623347713",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 3-4",
    "meja_usd": 2,
    "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",
@@ -16637,7 +16637,7 @@
   {
    "zagon": "46623733272",
    "vloga": "ponovitev",
-   "skripta": "scripts/meri-zlati-nabor.mjs",
+   "skripta": "scripts/meritve/meri-zlati-nabor.mjs",
    "argumenti": "--del 4-4",
    "meja_usd": 2,
    "commit": "df2bc61588dacb7822a8baf2fb6acf2456a27561",

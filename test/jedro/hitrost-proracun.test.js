@@ -1,6 +1,6 @@
 // Proračun hitrosti (naloga hitrost, j 6. 11. 2026): prvo odprtje ne sme rasti brez razloga, težke
 // knjižnice in orodja se naložijo šele ob uporabi, vstopna stran vnaprej naloži vse module prvega odprtja.
-// Meritev časov v brskalniku: node scripts/meri-hitrost.cjs (tabela v poročilu naloge).
+// Meritev časov v brskalniku: node scripts/meritve/meri-hitrost.cjs (tabela v poročilu naloge).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

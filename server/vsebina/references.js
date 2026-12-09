@@ -5,7 +5,7 @@
 //   themes      – tematska področja s seznamom virov (npr. »Organska kemija«)
 //   courses     – predmet (ključ poti UNI-…) → id-ji tem
 //   courseItems – gradivo, objavljeno prav za ta predmet (npr. skripta fakultete)
-// Branje ne stane nič; povezave preveri `node scripts/preveri-reference.js`.
+// Branje ne stane nič; povezave preveri `node scripts/vsebina/preveri-reference.js`.
 import "../env.js";
 import fs from "node:fs";
 import path from "node:path";

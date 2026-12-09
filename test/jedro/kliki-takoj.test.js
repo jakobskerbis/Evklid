@@ -1,4 +1,4 @@
-// Vsak klik takoj (j 15. 11. 2026: »vse se ob kliku odpre takoj«; meritev scripts/meritev-zmogljivosti.mjs --samo kliki):
+// Vsak klik takoj (j 15. 11. 2026: »vse se ob kliku odpre takoj«; meritev scripts/meritve/meritev-zmogljivosti.mjs --samo kliki):
 // tema z Učne poti brez čakanja strežnika (vsebina in stanje vnaprej, sicer oba klica hkrati in »Nalagam …«), naslednja
 // naloga vadnice pripravljena pred klikom, Lige in Kartice z vnaprej prenesenimi podatki, kalkulator z vsemi datotekami
 // hkrati (ne raven za ravnijo uvozov), pogovor s seznama prenesen že ob dotiku.

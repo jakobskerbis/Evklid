@@ -1,4 +1,4 @@
-// Katalog preteklih pol NPZ in mature (samo povezave na ric.si). Ustvari: node scripts/pole-ric.js (2026-10-30).
+// Katalog preteklih pol NPZ in mature (samo povezave na ric.si). Ustvari: node scripts/vsebina/pole-ric.js (2026-10-30).
 // Pole in navodila so last Državnega izpitnega centra (»© Državni izpitni center, vse pravice pridržane«):
 // ne kopiramo, ne prenašamo in ne shranjujemo njihovega besedila, vsak vnos samo povezuje na dokument na ric.si.
 // Nalog RIC nikoli ne prepisujemo (j, 2026-10-30): uporabimo samo ZGRADBO pole.

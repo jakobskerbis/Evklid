@@ -127,7 +127,7 @@ function preveri(vnosi, ghStanje = null) {
   fs.writeFileSync(path.join(dir, "gh"), ghStanje ? `#!/bin/sh\necho ${ghStanje}\n` : "#!/bin/sh\nexit 1\n", { mode: 0o755 });
   const out = path.join(dir, "out");
   fs.writeFileSync(out, "");
-  const env = { PATH: `${dir}:${process.env.PATH}`, GITHUB_OUTPUT: out, MAIN_SHA: MAIN, REPO: "x/y", SKRIPTA: "scripts/meri-preizkus3.mjs", SHA: "", MAX_USD: "2", ARGUMENTI: "", ...vnosi };
+  const env = { PATH: `${dir}:${process.env.PATH}`, GITHUB_OUTPUT: out, MAIN_SHA: MAIN, REPO: "x/y", SKRIPTA: "scripts/meritve/meri-preizkus3.mjs", SHA: "", MAX_USD: "2", ARGUMENTI: "", ...vnosi };
   const r = spawnSync("bash", ["-c", skripta], { env, encoding: "utf8" });
   const izhod = Object.fromEntries(fs.readFileSync(out, "utf8").trim().split("\n").filter(Boolean).map((v) => v.split("=")));
   fs.rmSync(dir, { recursive: true, force: true });
@@ -139,10 +139,10 @@ test("meri.yml: preverjanje vnosov sprejme veljavne in zniža mejo na 2 $", () =
   assert.deepEqual(preveri({ MAX_USD: "0.5", ARGUMENTI: "--samo-novi --naloge 19,45" }).izhod, { ref: MAIN, max: "0.5" });
   assert.equal(preveri({ MAX_USD: "100" }).izhod.max, "2");
   assert.equal(preveri({ MAX_USD: "2.5" }).izhod.max, "2");
-  assert.equal(preveri({ SKRIPTA: "scripts/meri-hitri-korak.mjs", SHA: MAIN }).status, 0);
-  assert.equal(preveri({ SKRIPTA: "scripts/meri-nujno-ziv.mjs", MAX_USD: "0.5", ARGUMENTI: "--vzporedno 2" }).status, 0, "živi preizkus varnostnega filtra");
+  assert.equal(preveri({ SKRIPTA: "scripts/meritve/meri-hitri-korak.mjs", SHA: MAIN }).status, 0);
+  assert.equal(preveri({ SKRIPTA: "scripts/meritve/meri-nujno-ziv.mjs", MAX_USD: "0.5", ARGUMENTI: "--vzporedno 2" }).status, 0, "živi preizkus varnostnega filtra");
   assert.equal(preveri({ ARGUMENTI: "--suho" }).status, 0, "brezplačen preizkus");
-  assert.equal(preveri({ SKRIPTA: "scripts/meri-skener.mjs", ARGUMENTI: "--naloge s01-kvadratna,f03-vezje" }).status, 0, "meritev skenerja v delih");
+  assert.equal(preveri({ SKRIPTA: "scripts/meritve/meri-skener.mjs", ARGUMENTI: "--naloge s01-kvadratna,f03-vezje" }).status, 0, "meritev skenerja v delih");
 });
 
 test("meri.yml: sha mora biti v zgodovini main (REST compare)", () => {
@@ -156,10 +156,10 @@ test("meri.yml: sha mora biti v zgodovini main (REST compare)", () => {
 
 test("meri.yml: preverjanje vnosov zavrne neveljavne", () => {
   for (const v of [
-    { SKRIPTA: "scripts/meritev-po-objavi.mjs" },
+    { SKRIPTA: "scripts/meritve/meritev-po-objavi.mjs" },
     { SKRIPTA: "scripts/meri-x.cjs" },
     { SKRIPTA: "scripts/../server/app.mjs" },
-    { SKRIPTA: "scripts/meri-preizkus3.mjs; rm -rf ." },
+    { SKRIPTA: "scripts/meritve/meri-preizkus3.mjs; rm -rf ." },
     { SHA: "abc" },
     { SHA: "A".repeat(40) },
     { MAX_USD: "-1" },
@@ -175,26 +175,26 @@ test("meri.yml: preverjanje vnosov zavrne neveljavne", () => {
 });
 
 test("meri-preizkus3 --suho nikoli ne kliče API (0 $), tudi s ključem", () => {
-  assert.match(fs.readFileSync(new URL("../../scripts/meri-preizkus3.mjs", import.meta.url), "utf8"), /if \(SUHO\) process\.env\.EVKLID_MOCK = "1";/);
+  assert.match(fs.readFileSync(new URL("../../scripts/meritve/meri-preizkus3.mjs", import.meta.url), "utf8"), /if \(SUHO\) process\.env\.EVKLID_MOCK = "1";/);
 });
 
 test("plačane meri-*.mjs upoštevajo --max-usd (sicer jih delovni tok zavrne)", () => {
   const vzorec = /arg\("(--)?max-usd"/; // isti vzorec kot korak »Skripta upošteva --max-usd«
   assert.ok(y.includes(`grep -Eq '${vzorec.source}'`));
   for (const s of ["meri-preizkus3.mjs", "meri-nacin-b.mjs", "meri-hitri-korak.mjs", "meri-natancnost-ss.mjs", "meri-napacne-korake.mjs", "meri-nujno-ziv.mjs", "meri-prav-matura.mjs", "meri-primerjava.mjs", "meri-pedagogika.mjs", "meri-naval.mjs", "meri-skener.mjs", "meri-astra.mjs"]) {
-    assert.match(fs.readFileSync(new URL(`../../scripts/${s}`, import.meta.url), "utf8"), vzorec, s);
+    assert.match(fs.readFileSync(new URL(`../../scripts/meritve/${s}`, import.meta.url), "utf8"), vzorec, s);
   }
 });
 
 test("meri-natancnost-ss: meja in izbor se preverita pred klicem; privzeto samo odgovor s preverjanjem", () => {
-  const src = fs.readFileSync(new URL("../../scripts/meri-natancnost-ss.mjs", import.meta.url), "utf8");
+  const src = fs.readFileSync(new URL("../../scripts/meritve/meri-natancnost-ss.mjs", import.meta.url), "utf8");
   assert.match(src, /"--samo", ids\.join\(","\), "--ponovi", String\(PONOVI\), "--max-usd", String\(MEJA\)/); // mejo uveljavi primerjava-modelov.js
   assert.match(src, /if \(!OBA\) ukaz\.push\("--pogoj", "s"\);/);
   assert.match(src, /if \(SUHO\) ukaz\.push\("--dry"\);/); // --suho nikoli ne kliče modela
 });
 
 test("meri-natancnost-ss --suho: izbor brez klica; neveljavni argumenti končajo z 1", () => {
-  const skripta = fileURLToPath(new URL("../../scripts/meri-natancnost-ss.mjs", import.meta.url));
+  const skripta = fileURLToPath(new URL("../../scripts/meritve/meri-natancnost-ss.mjs", import.meta.url));
   const zagon = (...a) => spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", skripta, ...a], { encoding: "utf8", timeout: 60000, env: { ...process.env, EVKLID_MOCK: "1", ANTHROPIC_API_KEY: "" } });
   const suho = zagon("--suho", "--del", "1-2");
   assert.equal(suho.status, 0, suho.stderr);
@@ -208,7 +208,7 @@ test("meri-natancnost-ss --suho: izbor brez klica; neveljavni argumenti končajo
 });
 
 test("meri-natancnost-ss --primeri in --ponovi: izbrani primeri po številki, večkrat; neveljavno konča z 1", () => {
-  const skripta = fileURLToPath(new URL("../../scripts/meri-natancnost-ss.mjs", import.meta.url));
+  const skripta = fileURLToPath(new URL("../../scripts/meritve/meri-natancnost-ss.mjs", import.meta.url));
   const zagon = (...a) => spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", skripta, ...a], { encoding: "utf8", timeout: 60000, env: { ...process.env, EVKLID_MOCK: "1", ANTHROPIC_API_KEY: "" } });
   const vsi = zagon("--suho");
   const peti = /^ {2}5 {2}(\S+)$/m.exec(vsi.stdout)?.[1];

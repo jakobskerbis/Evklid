@@ -8,8 +8,8 @@ kot jo uporablja aplikacija pri pregledu vsakega sporočila (isti model, navodil
 ## Kako ga zaženeš
 
 **V GitHub Actions (priporočeno, z mejo stroška; j, 2026-11-18):** Actions → **Meritev** → Run workflow (veja `main`),
-v polje **skripta** vpiši `scripts/meri-nujno-ziv.mjs`, v **max_usd** `0.5`; **argumenti** lahko ostanejo prazni
-(ob omejitvi hitrosti `--vzporedno 2`). Skripta uporabi isto logiko kot spodnji ukaz (`scripts/nujno-ziv-preizkus.js`),
+v polje **skripta** vpiši `scripts/meritve/meri-nujno-ziv.mjs`, v **max_usd** `0.5`; **argumenti** lahko ostanejo prazni
+(ob omejitvi hitrosti `--vzporedno 2`). Skripta uporabi isto logiko kot spodnji ukaz (`scripts/meritve/nujno-ziv-preizkus.js`),
 doda pa mejo `--max-usd` (nov primer se ne začne, če bi najslabši klic presegel mejo), tabelo po plasteh in zadnjo
 vrstico **IZID**. Stran Summary zagona pokaže zadnjih 40 vrstic; JSON z izidi po primerih (samo id-ji, vrste, skupine,
 števila, brez besedil) je v artefaktu **meritev** (`data/meri-nujno-ziv.json`). Zeleni zagon = prag dosežen; rdeč z
@@ -27,7 +27,7 @@ za vrstico »model: pregled vsakega sporočila«.
 2. Render → evklid → **Shell** in vpiši:
 
    ```
-   node scripts/nujno-ziv-preizkus.js
+   node scripts/meritve/nujno-ziv-preizkus.js
    ```
 
 3. Počakaj približno minuto in kopiraj cel izpis koordinatorju.
@@ -37,7 +37,7 @@ z njim. Če se to zgodi, po končani objavi ukaz zaženi znova (škode ni, le ne
 
 Strošek enega zagona je približno 0,01–0,02 $ (271 kratkih klicev Haikuja, ~430 vhodnih žetonov na klic). Uporabi ključ `ANTHROPIC_API_KEY`, ki je že
 nastavljen na strežniku; ne izpiše ga. Če je v izpisu veliko ponovitev zaradi omejitve hitrosti, zaženi počasneje:
-`node scripts/nujno-ziv-preizkus.js --vzporedno 2`.
+`node scripts/meritve/nujno-ziv-preizkus.js --vzporedno 2`.
 
 ## Kaj pomeni izpis
 
@@ -66,7 +66,7 @@ Model ni povsem ponovljiv: primer na meji lahko enkrat uspe in drugič ne, zato 
 - Vsa sporočila v naboru so izmišljena; nobeno ni od resničnega učenca. Primeri stiske so namenoma splošni.
   V naboru so tudi mešana sporočila (naloga in stavek o nuji), poskusi, da bi sporočilo filtru ukazalo odgovor NE, in nujni stavek sredi dolgega besedila.
 - Skripta ne bere baze in ne zapiše ničesar: ne v bazo, ne v datoteko, ne v Števec porabe. Izpiše samo povzetek.
-  `scripts/meri-nujno-ziv.mjs` zapiše še `data/meri-nujno-ziv.json` (id-ji primerov, vrste, skupine, jeziki, števila; brez besedil sporočil in odgovorov modela).
+  `scripts/meritve/meri-nujno-ziv.mjs` zapiše še `data/meri-nujno-ziv.json` (id-ji primerov, vrste, skupine, jeziki, števila; brez besedil sporočil in odgovorov modela).
 - Brez ključa API (tudi v CI in v preizkusnem načinu `EVKLID_MOCK=1`) se ne zažene: izpiše obvestilo in konča z 0.
   To in obliko nabora preverja `test/instruktor/nujno-ziv-preizkus.test.js` (z lažnim lokalnim strežnikom namesto API).
-  `scripts/meri-nujno-ziv.mjs` brez ključa konča s kodo 2 (rdeč zagon v Actions); mejo, plasti in zapis brez besedil preverja `test/skripte/meri-nujno-ziv.test.js`.
+  `scripts/meritve/meri-nujno-ziv.mjs` brez ključa konča s kodo 2 (rdeč zagon v Actions); mejo, plasti in zapis brez besedil preverja `test/skripte/meri-nujno-ziv.test.js`.

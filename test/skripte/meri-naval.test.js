@@ -1,4 +1,4 @@
-// Obremenilni test čakalne vrste za AI (scripts/meri-naval.mjs, točka 23 načrta izboljšav): brez klicev API.
+// Obremenilni test čakalne vrste za AI (scripts/meritve/meri-naval.mjs, točka 23 načrta izboljšav): brez klicev API.
 // --suho ne kliče modela, rezerva K × najslabši primer nad --max-usd zavrne zagon, neveljavni argumenti končajo z 1,
 // --preizkus pelje naval skozi pravo aplikacijo z vrsto (0 $).
 import test from "node:test";
@@ -9,7 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
-const skripta = "scripts/meri-naval.mjs";
+const skripta = "scripts/meritve/meri-naval.mjs";
 const zagon = (a, e = {}) => spawnSync(process.execPath, [skripta, ...a], { encoding: "utf8", env: { ...env, ...e }, timeout: 180000 });
 
 test("meri-naval: --suho brez klica; rezerva za ves naval pod mejo, sicer zavrnjeno", () => {

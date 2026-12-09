@@ -95,7 +95,7 @@ export const FIT_SAMPLES = 8; // vzorčnih nalog na stopnjo
 export const FIT_NEED = 6; // od teh mora ustrezati vsaj toliko (ostale igra med igro preskoči, engine.accept)
 // Pojem ustreza, če na vsaki od treh stopenj ustreza vsaj FIT_NEED od FIT_SAMPLES vzorčnih nalog. Vzorec je
 // vedno v slovenščini, da je izbira pojmov v vseh jezikih enaka; rezultat se zapomni. Portal bere vnaprej
-// izračunan seznam (produce-fits.js, scripts/igre-pojmi.js); test preveri, da se ujema s tem izračunom.
+// izračunan seznam (produce-fits.js, scripts/vsebina/igre-pojmi.js); test preveri, da se ujema s tem izračunom.
 // more(c, tier): dodatni pogoj na stopnjo (npr. ali se iz nalog pojma da sestaviti cel krog igre).
 export function fitter(accept, salt, more) {
   const memo = new Map();

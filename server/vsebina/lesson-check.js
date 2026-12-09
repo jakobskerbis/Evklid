@@ -1,5 +1,5 @@
 // Preverjanje oblike lekcije učbenika (content/lessons/README.md).
-// Uporabljata ga scripts/check-lesson.js in testi.
+// Uporabljata ga scripts/vsebina/check-lesson.js in testi.
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
 import { parseLesson, expandFormulaBlocks, simsFor } from "./textbook.js";
@@ -269,7 +269,7 @@ export function checkLessonSource(src, topicId) {
   for (const m of ids.mismatches) err(`vrstica ${m.line + fmOffset}: enakost ne velja za vse vrednosti: $${m.tex}$ (${m.left} ≠ ${m.right}); če je to enačba ali pogoj, to napiši v isti vrstici (»enačba«, »če je …«)`);
   checkSymbols(body, err, warn);
   // Naštevanje z decimalno vejico ločimo s podpičjem: »1,5; 2 ali 2,99«, »(1,5; 2)« (j, 6. 11. 2026).
-  for (const h of najdiNastevanja(body)) err(`vrstica ${h.line + fmOffset}: naštevanje z decimalnim številom loči s podpičjem: »${h.after.trim()}« namesto »${h.before.trim()}« (node scripts/nastevanje.js --popravi)`);
+  for (const h of najdiNastevanja(body)) err(`vrstica ${h.line + fmOffset}: naštevanje z decimalnim številom loči s podpičjem: »${h.after.trim()}« namesto »${h.before.trim()}« (node scripts/vsebina/nastevanje.js --popravi)`);
   if (/\bPhET\b/.test(body)) err("v besedilu ne omenjaj PhET; napiši »interaktivna simulacija spodaj«");
   if (/\.{3}\s*$/m.test(body.replace(/\$[^$]*\$/g, ""))) warn("vrstica se konča s »...« (nedokončano besedilo?)");
 

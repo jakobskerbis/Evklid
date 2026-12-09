@@ -41,7 +41,7 @@ export const LIMITS = {
   // napake Haikuja pri SŠ 27 % → 7 %, Sonnet 0 %, a ~15× dražji). 0 = navadni hitri model.
   secondaryThink: () => process.env.EVKLID_SS_THINK !== "0",
   // Korak ali rezultat učenca (trditev, live-check.js isClaim) v SŠ in na faksu presodi hitri model z več razmisleka
-  // tudi v brezplačnem paketu (j 19. 11., kartica; meritev scripts/meri-prav-matura.mjs: brez razmisleka je ~1 od 10
+  // tudi v brezplačnem paketu (j 19. 11., kartica; meritev scripts/meritve/meri-prav-matura.mjs: brez razmisleka je ~1 od 10
   // napačnih korakov dobilo »Pravilno«, z njim 0 od 86). Ostala sporočila brezplačnega paketa ostanejo pri navadnem hitrem modelu. 0 = izklop.
   stepThink: () => process.env.EVKLID_STEP_THINK !== "0",
   // Fakulteta (j 2026-11-01, načrt stopenj: »daljše razlage, več dokazov, pogosteje Sonnet«): privzeto hitri model z

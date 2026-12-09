@@ -1,4 +1,4 @@
-// Logotip (kristal soli, scripts/logotip.cjs): vse ikone obstajajo v pravih velikostih, vmesnik uporablja ikono »kristal«,
+// Logotip (kristal soli, scripts/slike/logotip.cjs): vse ikone obstajajo v pravih velikostih, vmesnik uporablja ikono »kristal«,
 // stari logotip (»elementi«, akademski klobuček) ne ostane nikjer.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -38,8 +38,8 @@ test("logo: favicon SVG and the in-app icon are the salt crystal", () => {
   const icons = read("public/icons.js").toString();
   assert.ok(icons.includes('"kristal":'), "icons.js ima ikono kristal");
   assert.ok(!icons.includes('"elementi":'), "stara ikona logotipa je odstranjena");
-  const { tile } = createRequire(import.meta.url)(path.join(ROOT, "scripts/logotip.cjs"));
-  assert.equal(tile({ size: 64, pad: 0.1, radius: 0.22 }) + "\n", fav, "favicon.svg je enak izrisu scripts/logotip.cjs");
+  const { tile } = createRequire(import.meta.url)(path.join(ROOT, "scripts", "slike", "logotip.cjs"));
+  assert.equal(tile({ size: 64, pad: 0.1, radius: 0.22 }) + "\n", fav, "favicon.svg je enak izrisu scripts/slike/logotip.cjs");
 });
 
 // Brskalnik si ikono zapomni po naslovu: vsaka stran jo naloži z ?v=, sicer ostane stari klobuček (j 2026-11-04).

@@ -66,11 +66,11 @@ Učni poti ob ponovnem obisku (1,3–1,4 s).
 ## Metoda
 
 ```sh
-flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --samo prijavljen --json p.json --md p.md
+flock /tmp/evklid-tezko.lock node scripts/meritve/meritev-zmogljivosti.mjs --samo prijavljen --json p.json --md p.md
 # --http1 (brez posrednika), --naprave telefon,racunalnik, --velika-baza, --brez-cgroup, --slike <mapa>, --mock-zamik 15
 ```
 
-- Uporabljen je nov del skripte `prijavljen`, s pomožnimi deli v `scripts/meritev-prijavljen.mjs` in testom v
+- Uporabljen je nov del skripte `prijavljen`, s pomožnimi deli v `scripts/meritve/meritev-prijavljen.mjs` in testom v
   `test/pilot/meritev-prijavljen.test.js`. Učenec ima 21 dni napredka za MAT-OS-8: 6 obvladanih tem in 4 teme v učenju,
   120 rešenih nalog iz generatorja in 2039 XP. Ima 40 pogovorov s 676 sporočili, najnovejši ima 120 sporočil z
   LaTeX-om. Vprašalnik in ogled sta opravljena, tedenska anketa pa je odložena.

@@ -17,7 +17,7 @@ import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "../
 import { personalDailyQuestions } from "../placila/pravice.js";
 import { icon } from "../../public/icons.js";
 import { storeAppRequest } from "../mobile/trgovina.js";
-import { latestMeasurement, measurementError, pctText, slDate } from "../../scripts/meritev-natancnosti.js";
+import { latestMeasurement, measurementError, pctText, slDate } from "../../scripts/meritve/meritev-natancnosti.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, "..", "..", "public");
@@ -71,7 +71,7 @@ export function uiLanguages() {
 }
 
 // Izmerjena natančnost inštruktorja: zadnja meritev iz docs/meritve/natancnost-<datum>.json (piše jo
-// scripts/primerjava-modelov.js, glej docs/stroski-ai.md »Natančnost inštruktorja: meritve«). Na stran gredo samo
+// scripts/meritve/primerjava-modelov.js, glej docs/stroski-ai.md »Natančnost inštruktorja: meritve«). Na stran gredo samo
 // zapisana števila: stara meritev (vrsta "model", 4. 11. 2026) ima le odstotke in število nalog, zato brez »X od N«.
 // vrsta "aplikacija" = isti primeri brez preverjanja s programom in z njim (cel odgovor, kot ga vidi učenec).
 // Napačna oblika ali pokvarjena datoteka → null: razdelek z meritvijo se skrije, strani ne vrnejo napake 500.

@@ -1,4 +1,4 @@
-// Ustvarjeno s scripts/igre-pojmi.js (ne urejaj ročno): pojmi iz paketov v tej mapi brez generatorjev nalog.
+// Ustvarjeno s scripts/vsebina/igre-pojmi.js (ne urejaj ročno): pojmi iz paketov v tej mapi brez generatorjev nalog.
 // [id, področje, leto, ime, (znak)]; generatorji se naložijo šele ob uporabi (loadSubjects v ../topics.js).
 export const META = {
   MAT15: {

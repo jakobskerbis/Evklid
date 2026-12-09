@@ -39,10 +39,10 @@ potrditvami; brez višjega stroška AI na učenca.
   skupni rok 9 s; iztek proračuna ni izpad za Stražo.
 - `server/sodba-koraka.js` (datoteka kalkulatorja; lastnik, nit »Prevzemi kalkulator«, odobril 6. 12.): samo izvoz
   `WRONG_RULES`, `PARTIAL_RULES`, `RIGHT_RULES`.
-- `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
+- `scripts/meritve/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
 - `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
   obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/preverjanje/sodba-cas.test.js` (33 testov).
+- `scripts/meritve/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/preverjanje/sodba-cas.test.js` (33 testov).
 
 ## Izid
 
@@ -377,7 +377,7 @@ je boljše), 0 lažnih zavrnitev od 521 pravilnih (prej 22), potrjenih 205 (enak
 | enote in fizika | 0 | 5 | 36 | 0 | 0 | formule z imeni količin |
 | skupaj | 7 | 54 | 300 | 0 | 0 | |
 
-### Razvojni in generirani nabori (`node scripts/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
+### Razvojni in generirani nabori (`node scripts/meritve/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
 
 | Nabor | Primerov | Main | S SymPy | Lažne potrditve | Lažne zavrnitve |
 |---|---|---|---|---|---|

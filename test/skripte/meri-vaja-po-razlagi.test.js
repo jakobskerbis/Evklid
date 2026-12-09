@@ -1,10 +1,10 @@
-// K-08: gumb »Podobna naloga« na neodvisnem naboru 200 primerov (scripts/meri-vaja-po-razlagi.mjs,
+// K-08: gumb »Podobna naloga« na neodvisnem naboru 200 primerov (scripts/meritve/meri-vaja-po-razlagi.mjs,
 // docs/meritve/vaja-po-razlagi-2026-11-26.md). Nikoli gumb na temo učenčeve poti, ki ni med sprejemljivimi, in
 // vsaka naloga za gumb ima odgovor, ki ga preverjanje kode sprejme. Teme nižjih razredov se štejejo posebej.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { NABOR, meri } from "../../scripts/meri-vaja-po-razlagi.mjs";
+import { NABOR, meri } from "../../scripts/meritve/meri-vaja-po-razlagi.mjs";
 import { getTopic } from "../../server/vsebina/curriculum.js";
 
 const primeri = JSON.parse(fs.readFileSync(NABOR, "utf8"));

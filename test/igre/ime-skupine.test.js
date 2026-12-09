@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { nameHasContact, stripInvisible } from "../../public/ime-skupine.js";
-import { contactNames } from "../../scripts/imena-skupin.js";
+import { contactNames } from "../../scripts/vsebina/imena-skupin.js";
 import SL from "../../public/i18n/sl.js";
 
 const BAD = ["snap: ana123", "Dodaj me na Insta", "piši 041 123 456", "+386 41 123456", "0038641123456", "ana@gmail.com", "ana＠gmail", "ana (at) gmail", "www.x.si", "discord.gg/abc", "https://x.co", "t.me/ana", "ig: ana_12", "TikTok ana", "WhatsApp skupina", "viber 041123456", "мой инстаграм",
@@ -98,7 +98,7 @@ test("ime skupine: odjemalec pokaže prevod lg.nameContact tudi ob zavrnitvi str
   for (const f of ["../../public/leagues.js", "../../public/ucitelj.js"]) assert.match(fs.readFileSync(new URL(f, import.meta.url), "utf8"), /code === "lg\.nameContact" && t\(\w+\.code\)/, f);
 });
 
-test("scripts/imena-skupin.js: baza brez tabele razredov → ni imen (ne napaka)", async () => {
+test("scripts/vsebina/imena-skupin.js: baza brez tabele razredov → ni imen (ne napaka)", async () => {
   const { DatabaseSync } = await import("node:sqlite");
   const db = new DatabaseSync(":memory:");
   db.exec("CREATE TABLE x (a)");

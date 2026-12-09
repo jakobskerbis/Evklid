@@ -192,7 +192,7 @@ function answersFor(a) {
 
 // ---------- brskalnik ----------
 let KEYS = [];
-let NEIZRISANO = null; // scripts/popis-formul.js neizrisanoVDom (iskanje neizrisane matematike na zaslonu)
+let NEIZRISANO = null; // scripts/vsebina/popis-formul.js neizrisanoVDom (iskanje neizrisane matematike na zaslonu)
 async function newPage(browser, phone, label, base) {
   const ctx = await browser.newContext({
     viewport: ZASLON || (phone ? { width: 360, height: 740 } : { width: 1280, height: 800 }),
@@ -2590,7 +2590,7 @@ async function tujJezik(browser, app, phone) {
   process.removeAllListeners("warning");
   sqlite = require("node:sqlite");
   KEYS = Object.keys((await import(pathToFileURL(path.join(ROOT, "public/i18n/sl.js")))).default);
-  NEIZRISANO = (await import(pathToFileURL(path.join(ROOT, "scripts/popis-formul.js")))).neizrisanoVDom;
+  NEIZRISANO = (await import(pathToFileURL(path.join(ROOT, "scripts", "vsebina", "popis-formul.js")))).neizrisanoVDom;
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   if (!["chromium", "webkit", "firefox"].includes(BRSKALNIK)) throw new Error(`--brskalnik: chromium, webkit ali firefox (ne »${BRSKALNIK}«)`);
   // Firefox v Playwrightu nima mobilnega pogleda: brez --zaslon le del za računalnik (sicer bi telefon tekel brez isMobile).

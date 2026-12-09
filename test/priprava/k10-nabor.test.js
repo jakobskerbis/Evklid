@@ -42,7 +42,7 @@ test("K-10 skripta: preizkusni način prehodi komplet (teme, 6 nalog kviza s klj
   const danes = new Date();
   const ura = new Date(Date.UTC(danes.getUTCFullYear(), danes.getUTCMonth(), danes.getUTCDate(), 23, 30)).toISOString();
   const env = { ...process.env, EVKLID_LAZNA_URA: ura, EVKLID_MERI_IZID: path.join(out, "evklid.json"), ANTHROPIC_API_KEY: "", ANTHROPIC_AUTH_TOKEN: "", EVKLID_MOCK: "" };
-  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "--import", "./test/pomocniki/lazna-ura-pomoc.mjs", "scripts/meri-k10-priprava.mjs", "--preizkus", "--samo", "03-mat-os9-linearna,04-mat-vektorji,10-zgo-prva-svetovna"], { cwd: ROOT, env, encoding: "utf8", timeout: 120000 });
+  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "--import", "./test/pomocniki/lazna-ura-pomoc.mjs", "scripts/meritve/meri-k10-priprava.mjs", "--preizkus", "--samo", "03-mat-os9-linearna,04-mat-vektorji,10-zgo-prva-svetovna"], { cwd: ROOT, env, encoding: "utf8", timeout: 120000 });
   try {
     assert.equal(r.status, 0, r.stderr + r.stdout);
     const izid = JSON.parse(fs.readFileSync(path.join(out, "evklid.json"), "utf8"));
@@ -72,7 +72,7 @@ test("K-10 skripta: privzeti izid je med datotekami, ki jih Meritev naloži kot 
   // Meritev (.github/workflows/meri.yml) naloži samo meri.log in data/meri-*.json; drugje bi se plačane razlage izgubile.
   const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/meri.yml"), "utf8");
   assert.match(wf, /^\s+data\/meri-\*\.json$/m);
-  const skripta = fs.readFileSync(path.join(ROOT, "scripts/meri-k10-priprava.mjs"), "utf8");
+  const skripta = fs.readFileSync(path.join(ROOT, "scripts", "meritve", "meri-k10-priprava.mjs"), "utf8");
   const privzeto = /EVKLID_MERI_IZID \|\| path\.join\(ROOT, "([^"]+)"\)/.exec(skripta)?.[1];
   assert.match(privzeto, /^data\/meri-[a-z0-9-]+\.json$/);
 });

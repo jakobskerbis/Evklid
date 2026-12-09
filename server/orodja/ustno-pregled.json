@@ -1,5 +1,5 @@
 {
- "opis": "Ročni pregled vprašanj za ustno spraševanje (vzorec 2, pravilo 6). Pregledal Opus 10. 11. 2026 po merilu: smiselno samostojno na glas, brez sklica na zgodbo, sliko, poskus ali prejšnji korak lekcije; pojmi zahtevajo le vprašano. h = zgoščena vrednost besedila v lekciji, o = D (obdrži) ali I (izloči), r = razlog, k = pojmi, ki ostanejo. Vprašanje iz :::premisli brez veljavnega vnosa ni ponujeno. Nova vprašanja: node scripts/ustno-pregled.js",
+ "opis": "Ročni pregled vprašanj za ustno spraševanje (vzorec 2, pravilo 6). Pregledal Opus 10. 11. 2026 po merilu: smiselno samostojno na glas, brez sklica na zgodbo, sliko, poskus ali prejšnji korak lekcije; pojmi zahtevajo le vprašano. h = zgoščena vrednost besedila v lekciji, o = D (obdrži) ali I (izloči), r = razlog, k = pojmi, ki ostanejo. Vprašanje iz :::premisli brez veljavnega vnosa ni ponujeno. Nova vprašanja: node scripts/vsebina/ustno-pregled.js",
  "vprasanja": {
   "BIO-OS-8/biologija-in-raziskovanje#p0": {
    "h": "bbd4c3e4a43b",

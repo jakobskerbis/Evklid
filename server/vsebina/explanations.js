@@ -1,5 +1,5 @@
 // Vnaprej pripravljene razlage tem (ustvarjene enkrat z Batch API, glej
-// scripts/generate-explanations.js). Strežemo jih brez stroškov.
+// scripts/vsebina/generate-explanations.js). Strežemo jih brez stroškov.
 import "../env.js";
 import fs from "node:fs";
 import path from "node:path";

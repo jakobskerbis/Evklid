@@ -1,4 +1,4 @@
-# Ročna plačana meritev inštruktorja (scripts/meri-*.mjs) brez lupine Renderja (j 17. 11., gumb).
+# Ročna plačana meritev inštruktorja (scripts/meritve/meri-*.mjs) brez lupine Renderja (j 17. 11., gumb).
 # Zagon: Actions > Meritev > Run workflow (veja main). Izid: povzetek v dnevniku, meri.log in data/meri-*.json v artefaktu
 # »meritev-<poskus>« (običajno meritev-1; 30 dni). Navodila in meje: docs/stroski-ai.md »Ročna meritev v GitHub Actions«.
 # Meja stroška: --max-usd največ 2 $ na zagon (višja vrednost se zniža na 2). Dovoljene so le skripte, ki --max-usd
@@ -10,16 +10,16 @@
 # mesečno vsoto in rezervira mejo tega zagona; če bi mesec presegel mejo, se meritev ne začne. Posel »poravnava« po
 # uspešni meritvi vpiše strošek iz dnevnika; če meritev ne uspe ali izida ne sporoči, šteje cela meja zagona, in samo
 # z dokazom, da se plačani korak ni začel, nič. Knjiga je zadeva »Plačane meritve: mesečna poraba«; pravila in meja so v
-# scripts/meritve-knjiga.mjs (vedno iz zadnjega main, ne iz vnosa sha). Posla knjige nimata skrivnosti in ne poganjata
+# scripts/meritve/meritve-knjiga.mjs (vedno iz zadnjega main, ne iz vnosa sha). Posla knjige nimata skrivnosti in ne poganjata
 # kode meritve; posel meritve ostane samo za branje.
 name: Meritev
 on:
   workflow_dispatch:
     inputs:
       skripta:
-        description: "Skripta (scripts/meri-<ime>.mjs), ki upošteva --max-usd"
+        description: "Skripta (scripts/meritve/meri-<ime>.mjs), ki upošteva --max-usd"
         required: true
-        default: scripts/meri-preizkus3.mjs
+        default: scripts/meritve/meri-preizkus3.mjs
       sha:
         description: "Commit iz main (40 znakov hex); prazno = zadnji main"
         required: false
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: scripts/meritve-knjiga.mjs
+          sparse-checkout: scripts/meritve/meritve-knjiga.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -66,7 +66,7 @@ jobs:
           MAX_USD: ${{ inputs.max_usd }}
           SKRIPTA: ${{ inputs.skripta }}
         run: |
-          node scripts/meritve-knjiga.mjs rezerviraj
+          node scripts/meritve/meritve-knjiga.mjs rezerviraj
           echo "poskus=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
   meritev:
@@ -104,8 +104,8 @@ jobs:
           MAIN_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          if [[ ! "$SKRIPTA" =~ ^scripts/meri-[a-z0-9-]+\.mjs$ ]]; then
-            echo "::error::Neveljavna skripta (dovoljeno scripts/meri-<ime>.mjs)."; exit 1
+          if [[ ! "$SKRIPTA" =~ ^scripts/meritve/meri-[a-z0-9-]+\.mjs$ ]]; then
+            echo "::error::Neveljavna skripta (dovoljeno scripts/meritve/meri-<ime>.mjs)."; exit 1
           fi
           if [[ -n "$SHA" && ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::sha mora imeti 40 znakov hex (male črke) ali ostati prazen."; exit 1
@@ -171,7 +171,7 @@ jobs:
           ARGS: ${{ inputs.argumenti }}
           EVKLID_DB: ${{ runner.temp }}/meritev.db
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # Ključ šifriranih nalog Preizkusa 3 (scripts/preizkus3-naloge.enc), samo v tem koraku; kot ključ API nikoli v izhod.
+          # Ključ šifriranih nalog Preizkusa 3 (scripts/meritve/preizkus3-naloge.enc), samo v tem koraku; kot ključ API nikoli v izhod.
           PREIZKUS3_KLJUC: ${{ secrets.PREIZKUS3_KLJUC }}
         run: |
           set -o pipefail
@@ -226,7 +226,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: scripts/meritve-knjiga.mjs
+          sparse-checkout: scripts/meritve/meritve-knjiga.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -249,4 +249,4 @@ jobs:
           PLACANO: ${{ needs.meritev.outputs.placano }}
           IZID: ${{ needs.meritev.result }}
           DNEVNIK: meritev/meri.log
-        run: node scripts/meritve-knjiga.mjs poravnaj
+        run: node scripts/meritve/meritve-knjiga.mjs poravnaj

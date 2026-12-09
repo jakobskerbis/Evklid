@@ -1,8 +1,8 @@
-<!-- Izdelano z `node scripts/vzorec-ucitelji.mjs --md` 25. 11. 2026; ne urejaj na roko. -->
+<!-- Izdelano z `node scripts/meritve/vzorec-ucitelji.mjs --md` 25. 11. 2026; ne urejaj na roko. -->
 
 # Vzorec za strokovni pregled (N-06)
 
-Seme: `77a3955` · izbral `node scripts/vzorec-ucitelji.mjs --md` · navodila in obrazec: `docs/strokovni-pregled.md`.
+Seme: `77a3955` · izbral `node scripts/meritve/vzorec-ucitelji.mjs --md` · navodila in obrazec: `docs/strokovni-pregled.md`.
 
 ## A. Lekcije (32)
 
