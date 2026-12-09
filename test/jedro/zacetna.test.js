@@ -104,14 +104,14 @@ test("kartica na vrhu Učne poti (skupna app.js in strežniku): Današnji trenin
   const xp = { total: 0, today: 0, goal: 50, week: 0, streak: 0 };
   const p = { next: { id: "t1", name: "Ulomki <1>" }, xp };
   const plain = xpCardHtml(t, { p, done: false, scan: true, games: false });
-  assert.match(plain, /class="hero">[^]*data-daily/);
+  assert.match(plain, /class="hero" data-ne-prekrij>[^]*data-daily/);
   assert.match(plain, /data-open="t1"[^]*Ulomki &lt;1&gt;/);
   assert.doesNotMatch(plain, /hero danes|data-danes/);
   // Brez koraka za danes (nič na vrsti, ni šibke teme) ostane Današnji trening.
   assert.equal(xpCardHtml(t, { p: { ...p, danes: { due: 0, review: 0, next: null, minutes: 15, odsoten: 0 } }, done: false, scan: true, games: false }), plain);
   const leto = new Date().getFullYear() + 1;
   const danes = xpCardHtml(t, { p: { ...p, danes: { due: 2, review: 6, next: { id: "t9", name: "Funkcije" }, minutes: 9, odsoten: 4 } }, done: false, scan: true, games: true, goalDate: `${leto}-05-29` });
-  assert.match(danes, /class="hero danes"[^]*data-danes-review/);
+  assert.match(danes, /class="hero danes" data-ne-prekrij[^]*data-danes-review/);
   assert.match(danes, /Matura\u00a0· še \d+ dni/);
   assert.match(danes, /class="danes-back"/, "po vsaj 3 dneh odsotnosti pozdrav");
   assert.match(danes, /data-scan-home[^]*class="next-row" data-daily[^]*data-dnevna[^]*xp-stats/, "Današnji trening kot vrstica pod skenerjem");

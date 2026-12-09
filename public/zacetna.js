@@ -192,7 +192,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
   const d = p.danes;
   if (!d || (!d.due && !d.next))
     return [
-      `<div class="hero">
+      `<div class="hero" data-ne-prekrij>
       <div class="hero-icon">${icon("zap")}</div>
       <div class="hero-text"><h2>${t("daily.title")}</h2><p>${done ? t("daily.doneText") : t("daily.text")}</p></div>
       <button class="primary big" data-daily>${done ? t("daily.again") : t("daily.start")}</button>
@@ -211,7 +211,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
     ? `<button class="primary big" data-danes-review>${escN(t("danes.review"))}</button>`
     : `<button class="primary big" data-danes-topic="${escN(d.next.id)}">${escN(t("ready.practice"))}</button>`;
   return [
-    `<div class="hero danes">
+    `<div class="hero danes" data-ne-prekrij>
       <div class="hero-icon">${icon("target")}</div>
       <div class="hero-text"><h2>${escN(t("danes.title"))}</h2><p>${escN(when)}</p>${back}${step}</div>
       ${btn}

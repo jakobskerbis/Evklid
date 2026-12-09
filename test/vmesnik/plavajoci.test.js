@@ -537,3 +537,33 @@ test("telefon 390 × 844: obvestilo, ki mu isto dejanje takoj vzame prosto mesto
     await ctx.close();
   });
 });
+
+// UX-147 (revizija pilota 1. 12.): mehurček na Učni poti je prekril besedilo kartice »Danes« / Današnji trening.
+// Na telefonu 360 × 740 je brez oznake prekril besedilo kartice.
+test("telefon 390 × 844 in 360 × 740, Učna pot: mehurček ne prekrije kartice Današnji trening (UX-147)", opts, async () => {
+  const zac = read("public/zacetna.js");
+  assert.match(zac, /`<div class="hero" data-ne-prekrij>/);
+  assert.match(zac, /`<div class="hero danes" data-ne-prekrij>/);
+  await withApp(async (base) => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 740 }]) {
+      const { ctx, p, errors } = await phone(base, viewport);
+      await p.evaluate(() => window.evklid.showView("path"));
+      await p.waitForSelector("#chat-bubble:not([hidden])");
+      for (const y of [0, 250, 500]) {
+        await p.evaluate((y) => window.scrollTo(0, y), y);
+        await p.waitForTimeout(1100); // mesto se popravi 700 ms po koncu drsenja (okna.js)
+        const hero = await p.evaluate(() => {
+          const b = document.querySelector("#chat-bubble");
+          if (b.hidden || b.classList.contains("umaknjen")) return null;
+          const m = b.querySelector(".cb-main").getBoundingClientRect();
+          const h = document.querySelector("#view-path #xp-card .hero").getBoundingClientRect();
+          return Math.min(m.right, h.right) - Math.max(m.left, h.left) > 4 && Math.min(m.bottom, h.bottom) - Math.max(m.top, h.top) > 4;
+        });
+        assert.notEqual(hero, true, `${viewport.width}×${viewport.height}, drsenje ${y}: mehurček prekrije Današnji trening`);
+        assert.deepEqual(await pokrito(p, "#chat-bubble"), [], `${viewport.width}×${viewport.height}, drsenje ${y}`);
+      }
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    }
+  });
+});
