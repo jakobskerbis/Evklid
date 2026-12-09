@@ -11,7 +11,7 @@
 - Pričakovani izid: ni ga (popis ne meri pravilnosti, le ali ima trditev status). Uradnih virov: ne velja. Predloga docs/meritve/README.md je za vzorce; tu sta »Sestava« in »Skriti kontrolni del« brez pomena (štetje celote), stolpca n in interval pa nadomesti štetje.
 
 ## Metoda
-- Ukaz: `node scripts/popis-pokritosti.mjs --strogo --dodatek docs/meritve/pokritost-2026-11-26-pregled.md --json docs/meritve/pokritost-2026-11-26.json --porocilo docs/meritve/pokritost-2026-11-26.md`
+- Ukaz: `node scripts/meritve/popis-pokritosti.mjs --strogo --dodatek docs/meritve/pokritost-2026-11-26-pregled.md --json docs/meritve/pokritost-2026-11-26.json --porocilo docs/meritve/pokritost-2026-11-26.md`
 - Commit: `9b064b711e03da08c698f5edc0e4479935d1d1f0` (veja PR; vsebina je enaka kot na `main` po združitvi); skripta ne kliče modela AI; Node v22.23.5, SymPy 1.14.0
 - Trditev = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …); vrstica RACUN = ena trditev. Status: preračun server/lesson-math.js (numerično, delno, napaka); simbolna enakost, ki jo potrdi preizkus z naključnimi števili server/preverjanje/lesson-identity.js, je numerično (neujemanje brez okolice lekcije ne šteje kot napaka, ker je lahko enačba); RACUN: SymPy z načinom (izračunano ali numerično), uravnotežena enačba izračunano, molska masa z dopustom numerično.
 - Izločeno in našteto posebej: namerno napačne (»Pogoste napake« v celoti, napačne možnosti v »Preveri se« in njihova pojasnila ~, »mistake« in napačne izbire na polah) in vprašanja (? v »Preveri se«: podatek naloge, ne trditev).

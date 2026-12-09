@@ -1,4 +1,4 @@
-// Ustvarjeno s scripts/igre-pojmi.js (ne urejaj ročno): pojmi, ki ustrezajo igram iz produce.js in produce2.js.
+// Ustvarjeno s scripts/vsebina/igre-pojmi.js (ne urejaj ročno): pojmi, ki ustrezajo igram iz produce.js in produce2.js.
 export const FITS = {
   numline: [
     "add",

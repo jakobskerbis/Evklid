@@ -14,7 +14,7 @@ import { exportOtherTables } from "../../server/varnost/zasebnost.js";
 import { pilotTasksReport, pilotTasksMarkdown, XP } from "../../server/pilot/pilot-naloge.js";
 import { QUIZ, ODPAD_DAYS, HELP_WINDOW_MIN, impactReport, wilson, helpWindows, aidedDuring, practicedSlots } from "../../server/pilot/pilot-ucinek.js";
 import { PRAG } from "../../server/pilot/pilot-meritve.js";
-import { rightInput } from "../../scripts/pilot-preizkus.js";
+import { rightInput } from "../../scripts/meritve/pilot-preizkus.js";
 import SL from "../../public/i18n/sl.js";
 import fs from "node:fs";
 

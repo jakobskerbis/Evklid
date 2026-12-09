@@ -197,13 +197,13 @@ test("ročni pregled: vsa vprašanja iz :::premisli v vseh lekcijah imajo veljav
       }
     }
   }
-  // Lekcija spremenjena ali nova: node scripts/ustno-pregled.js, pregled, nato --sprejmi.
+  // Lekcija spremenjena ali nova: node scripts/vsebina/ustno-pregled.js, pregled, nato --sprejmi.
   assert.deepEqual(brez, [], `brezPregleda: ${brez.length}`);
 });
 
 test("posnetek: besedila vseh ponujenih vprašanj so enaka kot v test/fixtures/ustno-besedila.json", () => {
   // Varovalo za čiščenje besedila (READ_ON, imena …): sprememba ne sme tiho spremeniti že pregledanih vprašanj.
-  // Ob nameravani spremembi preglej razliko in posnetek obnovi: node scripts/ustno-pregled.js --posnetek
+  // Ob nameravani spremembi preglej razliko in posnetek obnovi: node scripts/vsebina/ustno-pregled.js --posnetek
   const want = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "fixtures", "ustno-besedila.json"), "utf8"));
   const got = {};
   const dir = path.join(import.meta.dirname, "..", "..", "content", "lessons");
@@ -214,7 +214,7 @@ test("posnetek: besedila vseh ponujenih vprašanj so enaka kot v test/fixtures/u
     }
   }
   const diff = [...new Set([...Object.keys(want), ...Object.keys(got)])].filter((k) => want[k] !== got[k]);
-  assert.deepEqual(diff, [], `spremenjena ali nova/izpadla vprašanja (${diff.length}); node scripts/ustno-pregled.js --posnetek`);
+  assert.deepEqual(diff, [], `spremenjena ali nova/izpadla vprašanja (${diff.length}); node scripts/vsebina/ustno-pregled.js --posnetek`);
 });
 
 test("READ_ON: »Napovej, nato preveri …« na koncu odpade, vprašanje ostane", () => {

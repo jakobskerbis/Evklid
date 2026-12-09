@@ -1,4 +1,4 @@
-// Realistični koraki maturanta (test/fixtures/napacni-koraki-matura.json, meritev scripts/meri-prav-matura.mjs):
+// Realistični koraki maturanta (test/fixtures/napacni-koraki-matura.json, meritev scripts/meritve/meri-prav-matura.mjs):
 // oblika nabora, sodba kode brez lažnega alarma in pot meritve skozi pravo aplikacijo v preizkusnem načinu (0 $).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { presolve, isClaim, looksLikeTask } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
-import { vrstaOcene } from "../../scripts/ocena-koraka.mjs";
+import { vrstaOcene } from "../../scripts/meritve/ocena-koraka.mjs";
 
 const { primeri } = JSON.parse(fs.readFileSync(new URL("../fixtures/napacni-koraki-matura.json", import.meta.url), "utf8"));
 const VRSTE = ["predznak", "racun", "formula", "delni", "vecstopenjski", "odstotki", "enote", "vprasanje", "besedilo", "pravilen"];
@@ -53,16 +53,16 @@ test("sodba kode na realističnih korakih: pravilen korak nikoli »napačen«, n
 
 test("meri-prav-matura: --suho brez klica, --preizkus pelje korak skozi pravo aplikacijo (0 $)", () => {
   const env = { ...process.env, ANTHROPIC_API_KEY: "", ANTHROPIC_AUTH_TOKEN: "", EVKLID_MOCK: "" };
-  const suho = spawnSync(process.execPath, ["scripts/meri-prav-matura.mjs", "--suho"], { encoding: "utf8", env });
+  const suho = spawnSync(process.execPath, ["scripts/meritve/meri-prav-matura.mjs", "--suho"], { encoding: "utf8", env });
   assert.equal(suho.status, 0, suho.stderr);
   assert.match(suho.stdout, new RegExp(`^${primeri.length} primerov`));
   for (const slab of [["--del", "3-2"], ["--nacin", "deep"], ["--max-usd=1"], ["--primeri", "ni-takega"]]) {
-    assert.equal(spawnSync(process.execPath, ["scripts/meri-prav-matura.mjs", "--suho", ...slab], { encoding: "utf8", env }).status, 1, slab.join(" "));
+    assert.equal(spawnSync(process.execPath, ["scripts/meritve/meri-prav-matura.mjs", "--suho", ...slab], { encoding: "utf8", env }).status, 1, slab.join(" "));
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-prav-test-"));
   try {
     const out = path.join(dir, "izid.json");
-    const r = spawnSync(process.execPath, ["scripts/meri-prav-matura.mjs", "--preizkus", "--primeri", "minus-pred-oklepajem,vprasanje-log"], { encoding: "utf8", env: { ...env, EVKLID_MERI_IZID: out }, timeout: 120000 });
+    const r = spawnSync(process.execPath, ["scripts/meritve/meri-prav-matura.mjs", "--preizkus", "--primeri", "minus-pred-oklepajem,vprasanje-log"], { encoding: "utf8", env: { ...env, EVKLID_MERI_IZID: out }, timeout: 120000 });
     assert.equal(r.status, 0, r.stderr + r.stdout);
     const izid = JSON.parse(fs.readFileSync(out, "utf8"));
     assert.equal(izid.koncano, true);

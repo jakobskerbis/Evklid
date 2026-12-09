@@ -62,11 +62,11 @@ test("the contrast check covers the wallpaper opacity in ui.css and every wallpa
   assert.ok(pcts.length && pcts.every((p) => p > 0), "--wall-c v ui.css");
   assert.ok(T.MOTIF >= Math.max(...pcts), `MOTIF ${T.MOTIF} < ${Math.max(...pcts)}`);
   assert.match(css, /mask: var\(--tapeta\) repeat/);
-  // Tapeta je sestavljena iz motivov sloga (node scripts/tapeta.js); nova risba ali tema zahteva novo sestavo.
-  const { sestavi } = await import("../../scripts/tapeta.js");
+  // Tapeta je sestavljena iz motivov sloga (node scripts/slike/tapeta.js); nova risba ali tema zahteva novo sestavo.
+  const { sestavi } = await import("../../scripts/slike/tapeta.js");
   for (const [id, e] of Object.entries(T.ERAS)) {
     const file = path.join(PUB, "eras", id, "tapeta.svg");
-    assert.equal(fs.existsSync(file) && fs.readFileSync(file, "utf8"), sestavi(id, e), `${id}: node scripts/tapeta.js ${id}`);
+    assert.equal(fs.existsSync(file) && fs.readFileSync(file, "utf8"), sestavi(id, e), `${id}: node scripts/slike/tapeta.js ${id}`);
   }
 });
 
@@ -127,7 +127,7 @@ function validPathData(d) {
 }
 
 test("every history style supplies period icons: each mapped icon exists in icons.js and is valid, small SVG", async () => {
-  const { ZNAKI, sestavi } = await import("../../scripts/ikone-obdobij.js");
+  const { ZNAKI, sestavi } = await import("../../scripts/slike/ikone-obdobij.js");
   const src = fs.readFileSync(path.join(PUB, "icons.js"), "utf8");
   const base = new Set([...src.matchAll(/[{\s]"([a-z0-9-]+)":"/g)].map((m) => m[1]));
   assert.ok(base.has("map") && base.has("sparkles"), "imena ikon iz icons.js");
@@ -138,7 +138,7 @@ test("every history style supplies period icons: each mapped icon exists in icon
     const file = path.join(PUB, "eras", id, `${e.icons}.json`);
     const raw = fs.readFileSync(file, "utf8");
     assert.ok(raw.length < 40000, `${id}: ikone ${raw.length} B`);
-    if (lucide) assert.equal(raw, sestavi(id), `${id}: node scripts/ikone-obdobij.js`);
+    if (lucide) assert.equal(raw, sestavi(id), `${id}: node scripts/slike/ikone-obdobij.js`);
     const { map, svg } = JSON.parse(raw);
     // Vsaka ikona vmesnika ima odločitev: ikona obdobja v vsakem slogu ali navaden znak (ZNAKI, docs/oblikovanje.md).
     for (const name of base) assert.ok(ZNAKI.includes(name) !== Boolean(map[name]), `${id}: ${name} naj bo ${ZNAKI.includes(name) ? "brez ikone obdobja (ZNAKI)" : "v map"}`);

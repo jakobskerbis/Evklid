@@ -673,7 +673,7 @@ export function hanoi(el) {
     });
   };
   // Klik posluša slika (ne vsaka palica, ki se med »Reši sam« nariše znova): Safari na iPadu in iPhonu sicer ob dotiku
-  // med animacijo ne pošlje klika (nov klikljiv element = meni ob lebdenju; scripts/gumbi-na-dotik.cjs).
+  // med animacijo ne pošlje klika (nov klikljiv element = meni ob lebdenju; scripts/preverjanje/gumbi-na-dotik.cjs).
   svg.addEventListener("click", (ev) => {
     const p = ev.target.closest?.("[data-palica]")?.dataset.palica;
     if (p == null) return;

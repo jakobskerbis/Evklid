@@ -1,7 +1,7 @@
 # Faza 0 – izhodiščne meritve zmogljivosti (13. 11. 2026)
 
 Izhodišče za vse naslednje PR-je o hitrosti in pomnilniku: vsak PR izmeri »prej« in »potem« z isto skripto
-(`scripts/meritev-zmogljivosti.mjs`) in primerja s to stranjo. Surovi rezultati: `docs/meritve/zmogljivost-2026-11-13.json`.
+(`scripts/meritve/meritev-zmogljivosti.mjs`) in primerja s to stranjo. Surovi rezultati: `docs/meritve/zmogljivost-2026-11-13.json`.
 
 ## Povzetek
 
@@ -41,7 +41,7 @@ Izhodišče za vse naslednje PR-je o hitrosti in pomnilniku: vsak PR izmeri »pr
 ### Ponovitev
 
 ```sh
-flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --json docs/meritve/zmogljivost-<datum>.json --md /tmp/m.md
+flock /tmp/evklid-tezko.lock node scripts/meritve/meritev-zmogljivosti.mjs --json docs/meritve/zmogljivost-<datum>.json --md /tmp/m.md
 # samo del:   --samo zagon | poti | sql | prvo | instruktor | velika   (z vejicami)
 # drugo:      --stopnje 1,10,50  --uporabniki 50  --brskalnik chromium,webkit  --brez-taskset  --hitro  --obdrzi
 ```
@@ -149,7 +149,7 @@ Globina uvozov: najdaljša veriga statičnih uvozov ima 8 modulov (7 korakov: `/
 /account.js > /profile-menu.js > /subject-switch.js > /i18n.js > /i18n/sl.js`); po nivojih odkrivanja (prvi uvoznik) 4.
 Strežnik v `/` vstavi 101 `<link rel="modulepreload">`, zato brskalnik slapa ne čaka (v `public/index.html` jih ni).
 
-Chromium 153, telefon 390×844, CPU 4× počasneje, Slow 4G (CDP, pomožne funkcije iz `scripts/meri-hitrost.cjs`),
+Chromium 153, telefon 390×844, CPU 4× počasneje, Slow 4G (CDP, pomožne funkcije iz `scripts/meritve/meri-hitrost.cjs`),
 prazen predpomnilnik, service worker izklopljen (sicer bi v ozadju prenesel še vse datoteke):
 
 | Scenarij | load | Učna pot vidna | FCP | LCP (element) | CLS do tapov / skupaj | INP | dolge naloge (skupaj, najdaljša) | zahtev | prenos | surovo |
@@ -218,7 +218,7 @@ Seznam SCAN je enak kot na mali bazi.
 - SymPy, varnostne kopije in prenos PDF-jev učbenika so bili izklopljeni (ločeni procesi oziroma občasna opravila).
 - Sintetična baza nima `events`, `topic_state`, `tasks` in razredov; SCAN na `events` in `class_members` je zato tu
   poceni, v produkciji raste s številom sporočil oziroma članstev. Razporeditev `usage` je enakomerna (prava: z
-  `scripts/meritev-produkcija.mjs`).
+  `scripts/meritve/meritev-produkcija.mjs`).
 - Pri prijavi pri 10 in 50 hkratnih je le 8 uspešnih zahtev, zato so časi uspešnih prijav groba ocena.
 
 ## Za j na Renderju
@@ -232,8 +232,8 @@ Seznam SCAN je enak kot na mali bazi.
    zapisov in `SUM(hits)` v `answer_cache`, število vrstic v vsaki tabeli):
 
    ```sh
-   node scripts/meritev-produkcija.mjs          # baza iz EVKLID_DB (/var/data/evklid.db)
-   node scripts/meritev-produkcija.mjs --json   # isto kot JSON
+   node scripts/meritve/meritev-produkcija.mjs          # baza iz EVKLID_DB (/var/data/evklid.db)
+   node scripts/meritve/meritev-produkcija.mjs --json   # isto kot JSON
    ```
 
    Izpis pošlji v nit; po številu vrstic v `usage`, `messages` in `events` se odloči, ali je sintetična baza (0.6) blizu

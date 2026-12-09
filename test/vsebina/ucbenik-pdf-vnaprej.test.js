@@ -1,4 +1,4 @@
-// Vnaprej izdelani PDF-ji učbenika (server/vsebina/ucbenik-pdf.js, scripts/ucbenik-pdf.cjs): seznam in zgoščene vrednosti,
+// Vnaprej izdelani PDF-ji učbenika (server/vsebina/ucbenik-pdf.js, scripts/vsebina/ucbenik-pdf.cjs): seznam in zgoščene vrednosti,
 // shramba na disku s prenosom z izdaje, pot /ucbenik-pdf (glave, Range, ETag, rezerva) in izdelava + pregled
 // enega majhnega PDF-ja s Chromiumom.
 import test from "node:test";
@@ -367,7 +367,7 @@ test("delovni tok: izdela, pregleda in objavi PDF-je brez pisanja v zgodovino gi
   const wf = fs.readFileSync(path.join(ROOT, ".github/workflows/ucbenik-pdf.yml"), "utf8");
   assert.match(wf, /content\/lessons\/\*\*/);
   assert.match(wf, /workflow_dispatch:/);
-  assert.match(wf, /scripts\/ucbenik-pdf\.cjs/);
+  assert.match(wf, /scripts\/vsebina\/ucbenik-pdf\.cjs/);
   assert.match(wf, /gh release upload/);
   assert.doesNotMatch(wf, /git (push|commit)/);
   assert.doesNotMatch(wf, /pull_request_target/);
@@ -375,7 +375,7 @@ test("delovni tok: izdela, pregleda in objavi PDF-je brez pisanja v zgodovino gi
   const [build, publish] = wf.split(/^  objava:$/m);
   assert.match(wf, /^permissions:\n  contents: read$/m);
   assert.doesNotMatch(build, /contents: write|id-token|attestations/);
-  assert.match(build.slice(build.indexOf("Izdelava in pregled")), /node scripts\/ucbenik-pdf\.cjs/);
+  assert.match(build.slice(build.indexOf("Izdelava in pregled")), /node scripts\/vsebina\/ucbenik-pdf\.cjs/);
   assert.doesNotMatch(build.slice(build.indexOf("Izdelava in pregled"), build.indexOf("Poročilo in zavrnjeni")), /GH_TOKEN|github\.token/);
   assert.match(publish, /contents: write[\s\S]*id-token: write[\s\S]*attestations: write/);
   assert.match(publish, /attest-build-provenance@[0-9a-f]{40}[\s\S]*subject-path: out\/kazalo\.json/);
@@ -394,7 +394,7 @@ const hasPypdf = spawnSync("python3", ["-I", "-c", "import pypdf"]).status === 0
 
 // Opis risbe (<title> v SVG) se v PDF ne izpiše, zato ga pregled PDF-ja ne sme pričakovati med besedami.
 test("READ_DOM: besedilo lekcije ne vsebuje opisov risb (svg title) in formul", { skip: chromium ? false : "Playwright/Chromium ni nameščen", timeout: 60_000 }, async () => {
-  const { READ_DOM } = require("../../scripts/ucbenik-pdf.cjs");
+  const { READ_DOM } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -412,7 +412,7 @@ test("READ_DOM: besedilo lekcije ne vsebuje opisov risb (svg title) in formul", 
 });
 
 test("skripta izdela pravi PDF majhnega razreda in poglavja; pregled ujame napake", { skip: chromium ? false : "Playwright/Chromium ni nameščen", timeout: 240_000 }, async () => {
-  const { renderPdf, checkPdf, startServer, servePdfFonts, findSlivers, optimizePdf } = require("../../scripts/ucbenik-pdf.cjs");
+  const { renderPdf, checkPdf, startServer, servePdfFonts, findSlivers, optimizePdf } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
   const cfg = await import("../../server/vsebina/ucbenik-pdf.js");
   const targets = pdfTargets();
   // Najmanjši razred z vsaj dvema lekcijama (kazalo) in najmanjše poglavje.
@@ -467,7 +467,7 @@ test("skripta izdela pravi PDF majhnega razreda in poglavja; pregled ujame napak
 
     // Sestavljen predmet (pypdf): dva razreda v enem PDF-ju, zaznamek za vsak razred, kazala vodijo v svoj razred.
     if (hasPypdf) {
-      const { mergePdfs, checkMerged } = require("../../scripts/ucbenik-pdf.cjs");
+      const { mergePdfs, checkMerged } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
       const drugi = targets.filter((t) => t.kind === "razred" && t.lessons >= 2 && t.id !== razred.id).sort((x, y) => x.lessons - y.lessons)[0];
       const c = await renderPdf(context, server.base, drugi, cfg);
       const pa = (await checkPdf(a.buf, a.dom, { ...opts, tocPages: a.tocPages })).info.pages;

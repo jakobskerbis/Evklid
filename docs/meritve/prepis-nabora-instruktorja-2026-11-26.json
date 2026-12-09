@@ -2,7 +2,7 @@
  "meritev": "pravilnost prepisa uradnih nalog v nabor inštruktorja (K-06, K-16)",
  "datum": "2026-11-26",
  "commit_main": "8fc9ec2584ad1b1209abdb58194669d40d07fdb1",
- "ukaz": "node scripts/nabor-vzorec.mjs --prestej <k06-nabor/uradno> <k06-nabor/preverjanje-*.json>",
+ "ukaz": "node scripts/meritve/nabor-vzorec.mjs --prestej <k06-nabor/uradno> <k06-nabor/preverjanje-*.json>",
  "prepisi_sha256_po_popravkih": "0a4e8b691740a5d7f534d6eb72a87db24f90fea8cf261a76af492b6046fb01d0",
  "vzorec": { "n": 83, "od": 1272, "izbira": "5 % na datoteko, najmanj 2, sha256('vz1' + id)", "v_koncnem_naboru": 80 },
  "ocenjevalec": "Claude Fable (model iste družine kot prepisovalec), en ocenjevalec na postavko",

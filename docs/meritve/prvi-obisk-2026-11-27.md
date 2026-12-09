@@ -5,18 +5,18 @@
 - Pristajalna stran je vidna po ~1,2 s, kot prej (1217 ms, prej 1172 ms; razlika je v šumu, glej spodaj).
 - Pomeni: nov obiskovalec evklid.app na počasnem omrežju (»Slow 4G«) vidi pristajalno stran po ~1,2 s. Ko se dotakne »Začni brezplačno« (najhitreje: takoj, ko stran vidi), dobi obrazec za registracijo po ~1,9 s namesto po ~4,3 s. Obrazec je enak do piksla kot prej (telefon 390 × 844 in računalnik 1440 × 900, registracija in prijava).
 - Ne pomeni: da je tako na pravem telefonu. Merjeno v pogonih brskalnikov na strežniku v oblaku, procesor ni upočasnjen (kot K-12). Zakasnitev Renderja in pot do Slovenije nista zajeti.
-- Zakaj ne K-12: `scripts/hitrost-naprav.cjs` (K-12, `matrika-naprav-2026-11-26.md`) meri prvi obisk **brez računov** (obrazec za nov profil, ~5 s). Tega obiskovalec evklid.app ne vidi: z računi (`EVKLID_ACCOUNTS=1`, produkcija) dobi pristajalno stran s strežnika. Zato nova skripta `scripts/hitrost-prvi-obisk.cjs`. Številka K-12 se s tem popravkom ne spremeni.
+- Zakaj ne K-12: `scripts/meritve/hitrost-naprav.cjs` (K-12, `matrika-naprav-2026-11-26.md`) meri prvi obisk **brez računov** (obrazec za nov profil, ~5 s). Tega obiskovalec evklid.app ne vidi: z računi (`EVKLID_ACCOUNTS=1`, produkcija) dobi pristajalno stran s strežnika. Zato nova skripta `scripts/meritve/hitrost-prvi-obisk.cjs`. Številka K-12 se s tem popravkom ne spremeni.
 
 ## Nabor
-- 9 naprav in brskalnikov iz matrike K-12 (`scripts/matrika-naprav.cjs`): Android 360 in 412, iPhone SE in iPhone (WebKit), iPad pokončno in ležeče (WebKit), Windows 1366 (Chromium), Mac 1440 (WebKit), Firefox 1920.
+- 9 naprav in brskalnikov iz matrike K-12 (`scripts/meritve/matrika-naprav.cjs`): Android 360 in 412, iPhone SE in iPhone (WebKit), iPad pokončno in ležeče (WebKit), Windows 1366 (Chromium), Mac 1440 (WebKit), Firefox 1920.
 - 7 ponovitev na napravo za »prej« in 7 za »potem«, vsaka s praznim predpomnilnikom (nov kontekst brskalnika).
 - Pogoni: Chromium 158.0.8127.36, WebKit 26.6, Firefox 155.0 (Playwright 1.63).
 - Kdo je določil pričakovani izid: cilj 2,5 s je z nadzorne plošče (K-12). Skriti kontrolni del: ne.
 
 ## Metoda
-- **Ukaz:** `PLAYWRIGHT_BROWSERS_PATH=<mapa> node scripts/hitrost-prvi-obisk.cjs --samo <id> --ponovitve 7 [--koren <mapa prej>] --json <izhod>`, za vsako napravo najprej »prej«, nato »potem« (izmenično, enaki pogoji na stroju).
+- **Ukaz:** `PLAYWRIGHT_BROWSERS_PATH=<mapa> node scripts/meritve/hitrost-prvi-obisk.cjs --samo <id> --ponovitve 7 [--koren <mapa prej>] --json <izhod>`, za vsako napravo najprej »prej«, nato »potem« (izmenično, enaki pogoji na stroju).
 - **Commit:** »prej« je `main` d5addc9 (#1202), »potem« veja `claude/project-thread-8nmxre` (PR #1203). Skripta je ista za oba.
-- **Stroj, strežnik in omrežje:** kot K-12: oblak, 4 jedra, Node 22, preizkusni način (`EVKLID_MOCK=1`, `EVKLID_SKRCI=1`), poleg tega `EVKLID_ACCOUNTS=1`. Posrednik doda vsakemu odgovoru 150 ms in pošilja po eni liniji 1,6 Mbit/s × 0,9 (`posrednik()` iz `scripts/hitrost-naprav.cjs`). Posrednik je HTTP/1.1 (največ 6 povezav), Render streže HTTP/2.
+- **Stroj, strežnik in omrežje:** kot K-12: oblak, 4 jedra, Node 22, preizkusni način (`EVKLID_MOCK=1`, `EVKLID_SKRCI=1`), poleg tega `EVKLID_ACCOUNTS=1`. Posrednik doda vsakemu odgovoru 150 ms in pošilja po eni liniji 1,6 Mbit/s × 0,9 (`posrednik()` iz `scripts/meritve/hitrost-naprav.cjs`). Posrednik je HTTP/1.1 (največ 6 povezav), Render streže HTTP/2.
 - **Časi** (od začetka nalaganja, merilnik v strani v sličicah `requestAnimationFrame`):
   - pristajalna: vidna pristajalna stran (`#view-auth .land`);
   - obrazec: v isti sličici, ko je stran vidna, klik na »Začni brezplačno«; do vidnega `#auth-form`;

@@ -95,7 +95,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
   const opts = { x, y };
   // Gumbi legende nimajo svojih poslušalcev (klik posluša stalna legenda) in se narišejo znova le, ko se spremenijo:
   // graf se med poskusom riše vsako sličico, nov gumb na zaslonu ob dotiku pa Safari na iPadu in iPhonu vzame kot
-  // meni ob lebdenju in klika ne pošlje, tudi ne drugim gumbom na strani (scripts/gumbi-na-dotik.cjs).
+  // meni ob lebdenju in klika ne pošlje, tudi ne drugim gumbom na strani (scripts/preverjanje/gumbi-na-dotik.cjs).
   legend.addEventListener("click", (ev) => {
     const key = ev.target.closest?.("button[data-layer]")?.dataset.layer;
     if (key == null) return;

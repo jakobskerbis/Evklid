@@ -55,7 +55,7 @@ Kaj je res skrito:
 
 - `sestava.json`: objavljena sestava (po predmetu, viru, vrsti, ravni, število tem) in sha256 vseh treh delov.
 - `razvoj-generatorji.json`: razvojni del iz generatorjev (javen), s prstnim odtisom besedila vsake naloge.
-- `razvoj-uradno.enc`: razvojni del uradnih nalog, AES-256-GCM (`scripts/preizkus3-sifra.mjs`), ključ `NABOR_KLJUC`.
+- `razvoj-uradno.enc`: razvojni del uradnih nalog, AES-256-GCM (`scripts/meritve/preizkus3-sifra.mjs`), ključ `NABOR_KLJUC`.
 - `skrito.enc`: skriti kontrolni del (uradne in generatorske postavke), isti ključ.
 
 Ključ `NABOR_KLJUC` (32 bajtov base64) je v zasebni mapi projekta, ne v repozitoriju. Za meritev v GitHub Actions ga
@@ -64,10 +64,10 @@ j doda kot skrivnost repozitorija (enako kot `PREIZKUS3_KLJUC`); do tedaj meritv
 ## Gradnja in preverjanje
 
 ```
-NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --uradno <mapa s prepisi> --izhod test/fixtures/instruktor-nabor
+NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --uradno <mapa s prepisi> --izhod test/fixtures/instruktor-nabor
 node --test test/skripte/nabor-instruktorja.test.js          # brez ključa: sestava, ponovljivost, glave šifer
 NABOR_KLJUC=… node --test test/skripte/nabor-instruktorja.test.js   # še sha256 in uradni odgovori
-NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --odsifriraj <vhod.enc> /tmp/<izhod>.json   # nikoli v repozitorij
+NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --odsifriraj <vhod.enc> /tmp/<izhod>.json   # nikoli v repozitorij
 ```
 
 Test brez ključa ponovi vse javne naloge iz generatorjev in primerja besedilo (prstni odtis) ter odgovor. Če kdo

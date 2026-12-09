@@ -116,7 +116,7 @@ test("zadeva: vsaka skupina posebej (matrika in lekcije padeta, klik je zelen in
     ["issue", "create", "--title", LEKCIJE],
   ]);
   assert.match(r.pisanja[0][5], /^Nočna matrika urejevalnika \(test\/kalkulator\/urejevalnik-matrika\.test\.js, MATRIKA_VSE=1\) ni uspela: failure \(matrika \(webkit\), matrika \(firefox\)\)\. /);
-  assert.match(r.pisanja[2][5], /^Nočni pregled vseh lekcij \(scripts\/check-lesson\.js -q --strogo\) ni uspel: failure \(lekcije\)\. /);
+  assert.match(r.pisanja[2][5], /^Nočni pregled vseh lekcij \(scripts\/vsebina\/check-lesson\.js -q --strogo\) ni uspel: failure \(lekcije\)\. /);
 });
 
 test("zadeva: preklican ali preskočen preizkus ni zelen; brez imen poslov zadeva pove samo izid", () => {

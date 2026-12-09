@@ -283,7 +283,7 @@ Postavitev: telefon en stolpec; od 820 px dva stolpca (desni: teme, zapiski); od
 Barve samo iz žetonov teme (izjema `#fff` na modri kartici); svetla in temna tema. Prevodi: `public/priprava/sl.js` in
 `public/priprava/i18n/{en,de,hr,it,hu}.json` (samo živi jeziki; drugi padejo na `uiChain`).
 
-Merila in kako se merijo (`node scripts/preveri-pripravo.cjs [--posnetki mapa] [--tema temna] [--naprave …]`, 8 naprav:
+Merila in kako se merijo (`node scripts/preverjanje/preveri-pripravo.cjs [--posnetki mapa] [--tema temna] [--naprave …]`, 8 naprav:
 telefon 360, 390, 430; iPad 820 in 1366×1024 ležeče; računalnik 1280, 1440, 1920; preizkusni strežnik z `EVKLID_MOCK`):
 - od zapiskov do prvega kviza ≤ 3 min: izmerjeno ~1 s sistemskega časa in 4 dejanja (prilepi, dodaj, naprej, začni kviz);
 - 0 uganjenih znakov: vsak izsek, ki ga vrne strežnik, je brez oznak `[?]` enak delu prilepljenega besedila, nobena
@@ -312,5 +312,5 @@ negotovo, kje je neskladje, česa ne sme izvesti). Binarne vire (PDF, Word, Powe
 besedil, da v repozitoriju ni binarnih datotek; fotografije zvezkov priskrbi j (30 strani, kot pri zapiskih): brez imen in drugih osebnih podatkov, ne gredo v
 repozitorij, hranijo se samo lokalno ali šifrirano.
 `test/priprava/priprava-gradiva.test.js` preveri, da je nabor popoln in da se vse formule izrišejo s KaTeX.
-Primerjava z Astro (`astra-rubrika.json`) gre po vzorcu `scripts/meri-astra.mjs`: j vnese isto gradivo v Astro
+Primerjava z Astro (`astra-rubrika.json`) gre po vzorcu `scripts/meritve/meri-astra.mjs`: j vnese isto gradivo v Astro
 in prepiše rezultate; trditev »boljše od Astre« šele z izmerjenimi rezultati.

@@ -1,5 +1,5 @@
 // Zgradba izvirnih pol RIC, ki jim sledijo naše pole (content/exam-papers): samo število nalog, točke po delih in
-// opis vrste naloge s svojimi besedami, nikoli besedilo RIC (j 30. 10. 2026). Preverja jo scripts/check-paper.js.
+// opis vrste naloge s svojimi besedami, nikoli besedilo RIC (j 30. 10. 2026). Preverja jo scripts/vsebina/check-paper.js.
 // topics: kratek opis vsebine dela; format: open | choice | fill | construct | table.
 import fs from "node:fs";
 import path from "node:path";

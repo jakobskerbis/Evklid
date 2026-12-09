@@ -128,7 +128,7 @@ test("tisk: strani z lekcijami in gradivi imajo meta oznako AI, pdfTemplateHash 
 
 const pypdf = spawnSync("python3", ["-I", "-c", "import pypdf"]).status === 0;
 test("PDF učbenika: oznaka AI v Info in XMP ostane po qpdf in pri sestavljenem PDF-ju", { skip: pypdf ? false : "pypdf ni nameščen" }, async () => {
-  const { markAiPdf, hasAiMeta, optimizePdf, mergePdfs } = require("../../scripts/ucbenik-pdf.cjs");
+  const { markAiPdf, hasAiMeta, optimizePdf, mergePdfs } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
   const dir = fs.mkdtempSync(path.join(ROOT, ".tmp-ai-oznaka-"));
   try {
     const src = path.join(dir, "a.pdf");

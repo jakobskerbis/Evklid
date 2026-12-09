@@ -411,7 +411,7 @@ test("games: produce-the-answer games apply only to concepts with one-number ans
     assert.equal(e.added, "2026-11-04");
     const mine = CONCEPTS.filter((c) => e.fits(c)).map((c) => c.id);
     const now = CONCEPTS.filter((c) => fitNow[e.id](c)).map((c) => c.id);
-    assert.deepEqual(mine, now, `${e.id}: seznam pojmov je star – zaženi node scripts/igre-pojmi.js`);
+    assert.deepEqual(mine, now, `${e.id}: seznam pojmov je star – zaženi node scripts/vsebina/igre-pojmi.js`);
     assert.ok(mine.length >= 100, `${e.id}: samo ${mine.length} pojmov`);
     assert.ok(mine.length < CONCEPTS.length / 2, `${e.id}: preveč pojmov (${mine.length})`);
     for (const id of FITS[e.id]) assert.ok(CONCEPTS.some((c) => c.id === id), `${e.id}: neznan pojem ${id}`);
@@ -786,7 +786,7 @@ test("games: »Sestavi enačbo« and »Razvrsti po velikosti« apply only to fit
     assert.equal(PACE[e.id], 1, `${e.id}: mirna igra`);
     const mine = CONCEPTS.filter((c) => e.fits(c)).map((c) => c.id);
     const now = CONCEPTS.filter((c) => fitNow2[e.id](c)).map((c) => c.id);
-    assert.deepEqual(mine, now, `${e.id}: seznam pojmov je star – zaženi node scripts/igre-pojmi.js`);
+    assert.deepEqual(mine, now, `${e.id}: seznam pojmov je star – zaženi node scripts/vsebina/igre-pojmi.js`);
     assert.ok(mine.length >= 20, `${e.id}: samo ${mine.length} pojmov`);
     assert.ok(mine.length < CONCEPTS.length / 4, `${e.id}: preveč pojmov (${mine.length})`);
     for (const id of FITS[e.id]) assert.ok(CONCEPTS.some((c) => c.id === id), `${e.id}: neznan pojem ${id}`);

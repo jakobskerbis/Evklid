@@ -1,4 +1,4 @@
-// Ista vprašanja za Evklid in Astro AI (scripts/meri-astra.mjs, primerjava 21. 11. 2026): brez klicev API.
+// Ista vprašanja za Evklid in Astro AI (scripts/meritve/meri-astra.mjs, primerjava 21. 11. 2026): brez klicev API.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
-const skripta = "scripts/meri-astra.mjs";
+const skripta = "scripts/meritve/meri-astra.mjs";
 
 test("astra-vprasanja: 10 primerov s profilom in krogi; pričakovani izid ne gre v skripto", () => {
   const { primeri } = JSON.parse(fs.readFileSync(new URL("../fixtures/astra-vprasanja.json", import.meta.url), "utf8"));

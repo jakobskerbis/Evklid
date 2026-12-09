@@ -1,8 +1,8 @@
-// PV-04: popis pokritosti trditev po delih aplikacije (scripts/popis-pokritosti.mjs, docs/preverjanje.md).
+// PV-04: popis pokritosti trditev po delih aplikacije (scripts/meritve/popis-pokritosti.mjs, docs/preverjanje.md).
 // Kaj je trditev, kateri status dobi, kaj je namerno napačno in da poročilo pokrije vseh 19 mest iz načrta.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { trditveIzBesedila, statusFormule, deliLekcije, statusRacuna, popisi, porocilo, MESTA, STATUSI, VIDNA, polno } from "../../scripts/popis-pokritosti.mjs";
+import { trditveIzBesedila, statusFormule, deliLekcije, statusRacuna, popisi, porocilo, MESTA, STATUSI, VIDNA, polno } from "../../scripts/meritve/popis-pokritosti.mjs";
 
 const statusi = (md) => trditveIzBesedila(md).map((t) => t.status);
 

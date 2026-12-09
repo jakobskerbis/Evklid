@@ -1,14 +1,14 @@
 // Gumbi na dotik v Safariju (iPad, iPhone; j 2026-11-15: v lekciji o ločevanju zmesi niso delali »Ustavi«, »Znova«,
 // »Ponastavi« in »Naslednja«). Safari po dotiku nekaj deset milisekund opazuje stran; nov klikljiv element na zaslonu
 // (poslušalec click/mousedown/mouseup ali gumb, polje, povezava) vzame kot meni ob lebdenju in klika ne pošlje nobenemu
-// gumbu na strani. Animacija ga zato ne sme risati znova v vsaki sličici. Razlaga: scripts/gumbi-na-dotik.cjs.
+// gumbu na strani. Animacija ga zato ne sme risati znova v vsaki sličici. Razlaga: scripts/preverjanje/gumbi-na-dotik.cjs.
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { preveri, ponavlja } = require("../../scripts/gumbi-na-dotik.cjs");
+const { preveri, ponavlja } = require("../../scripts/preverjanje/gumbi-na-dotik.cjs");
 
 test("ponavlja: only elements that keep appearing (animation) count, a one-off change does not", () => {
   assert.deepEqual(ponavlja([]), []);
@@ -55,7 +55,7 @@ test("graphing calculator: playing a slider does not rebuild inputs and buttons 
   if (!chromium) return t.skip("Playwright chromium ni nameščen");
   const http = await import("node:http");
   const path = await import("node:path");
-  const { OPAZUJ } = require("../../scripts/gumbi-na-dotik.cjs");
+  const { OPAZUJ } = require("../../scripts/preverjanje/gumbi-na-dotik.cjs");
   const PUB = path.resolve("public");
   const PAGE = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><script>${OPAZUJ}</script><div id="g" style="height:700px"></div>
 <script type="module">import { createCalculator } from "/graph/calc.js";

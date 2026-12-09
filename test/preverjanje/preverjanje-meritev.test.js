@@ -5,7 +5,7 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { naloziNabor, izmeri, razvrsti } from "../../scripts/meri-preverjanje.mjs";
+import { naloziNabor, izmeri, razvrsti } from "../../scripts/meritve/meri-preverjanje.mjs";
 import { casAvailable, casStop } from "../../server/cas.js";
 
 const nabor = naloziNabor();

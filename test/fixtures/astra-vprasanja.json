@@ -1,5 +1,5 @@
 {
- "opis": "Ista vprašanja za Evklid in Astro AI (primerjava 21. 11. 2026, nit »Preseži Astro AI v vseh pogledih«). j jih postavi Astri v aplikaciji (vsako v nov klepet) in prilepi odgovore; Evklid jih dobi skozi pravo aplikacijo (scripts/meri-astra.mjs). Pravilni rezultati so tu za ocenjevalca, v skripto ne gredo.",
+ "opis": "Ista vprašanja za Evklid in Astro AI (primerjava 21. 11. 2026, nit »Preseži Astro AI v vseh pogledih«). j jih postavi Astri v aplikaciji (vsako v nov klepet) in prilepi odgovore; Evklid jih dobi skozi pravo aplikacijo (scripts/meritve/meri-astra.mjs). Pravilni rezultati so tu za ocenjevalca, v skripto ne gredo.",
  "primeri": [
   { "id": "01-namig-eksponentna", "profil": { "educational_track": "SREDNJA_SOLA", "curriculum_level": "2. letnik OR", "subject": "MAT" },
     "krogi": ["Pomagaj mi pri tej nalogi, rad bi jo rešil sam: Reši enačbo 2^(x+1) + 2^x = 24.", "Mislim, da je x = 4."],

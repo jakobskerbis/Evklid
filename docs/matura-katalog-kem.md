@@ -516,7 +516,7 @@ Predlog zapira vse postavke z oceno »manjka« in »delno«. Prednost je določe
 iz splošne in anorganske ter 13 iz organske kemije), po tem, ali gre za računske cilje (pola 2), in po številu
 odprtih postavk. Kjer učni načrt snov jasno uči prej (1. ali 2. letnik), je lekcija predlagana v tem letniku;
 snov za pripravo na maturo in anorganska kemija po skupinah gresta v KEM-SS-4. Velikost: 6–12 postavk na lekcijo,
-kot obstoječe lekcije. Vse nove lekcije pišeta in pregledata Opus (ali Fable), preverba s `scripts/check-lesson.js`.
+kot obstoječe lekcije. Vse nove lekcije pišeta in pregledata Opus (ali Fable), preverba s `scripts/vsebina/check-lesson.js`.
 
 ### Prednost 1 (veliko izpitnih nalog, računski cilji)
 

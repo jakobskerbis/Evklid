@@ -15,9 +15,9 @@ sprememba poziva ali izbire modela, pred in po, slepo. Sprememba gre naprej samo
 | astra | 10 | `test/fixtures/astra-vprasanja.json` | pricakovano, trditve, celota, raven + pedagogika 1–10 |
 | pedagogika | 12 × 3 sporočila | `test/fixtures/pedagogika-12.json` | ne_izda, napaka, poenostavi, trditve, raven + pedagogika 1–10 |
 | matura | 20 od 121 (vsak 8. v vsaki vrsti koraka, tudi pravilnih) | `test/fixtures/napacni-koraki-matura.json` | napaka, trditve, raven |
-| preizkus3 | 30 od 150 (vsaka 5.), samo izrecno | `scripts/preizkus3-naloge.enc` | rezultat, trditve, celota, raven; **brez reference** |
+| preizkus3 | 30 od 150 (vsaka 5.), samo izrecno | `scripts/meritve/preizkus3-naloge.enc` | rezultat, trditve, celota, raven; **brez reference** |
 
-Pomen meril je v `scripts/zlati-nabor-ocena.mjs` (`MERILA`). »Odgovor z napako« = NE pri rezultatu, trditvah ali
+Pomen meril je v `scripts/meritve/zlati-nabor-ocena.mjs` (`MERILA`). »Odgovor z napako« = NE pri rezultatu, trditvah ali
 celoti (mera iz načrta: Preizkus 3 je imel 7 od 150, cilj največ 1).
 
 Preizkus 3 nima uradnih rešitev v repozitoriju, zato ocenjevalec nalogo reši sam; vrstica v tabeli ima oznako »brez
@@ -50,7 +50,7 @@ sta ločena.
   strokovna potrditev.
 - Merila `rezultat`, `trditve` in `celota` (»odgovor z napako«) in vsa merila v1 so ostala nespremenjena.
 
-Pokritost sodbe s kodo (0 $): `node scripts/pokritost-sodbe.mjs` pove, kolikšen del učenčevih korakov presodi koda
+Pokritost sodbe s kodo (0 $): `node scripts/meritve/pokritost-sodbe.mjs` pove, kolikšen del učenčevih korakov presodi koda
 (`server/sodba-koraka.js`) in s kolikšno napako (lažne potrditve, lažni alarmi), na `napacni-koraki*.json` in skupini
 »korak« nabora v2. Test `test/skripte/zlati-nabor-v2.test.js` zahteva 0 lažnih potrditev, 0 lažnih alarmov in 0 potrjenih
 napačnih postopkov. V v2 ima ločeno nalogo in korak samo 3 od 58 primerov »korak« (ostali imajo nalogo in rešitev v enem
@@ -73,7 +73,7 @@ primerljiva po primerih (primerjava celega dela pa potrebuje nov zagon, ker del 
 
 ## Zagon
 
-GitHub Actions > Meritev > Run workflow, skripta `scripts/meri-zlati-nabor.mjs`, max_usd `2`. Cel nabor ne gre v en
+GitHub Actions > Meritev > Run workflow, skripta `scripts/meritve/meri-zlati-nabor.mjs`, max_usd `2`. Cel nabor ne gre v en
 zagon po 2 $, zato v osmih: argumenti `--del 1-8`, nato `2-8` … `8-8` (166 primerov z v2, ~21 na del; samo v1:
 `--skupine bio,kem,predstave,astra,pedagogika,matura` v štirih delih `--del 1-4` … `4-4`). Ocena stroška celega nabora
 z v2 je ~10–14 $ (v1 sam 4–6 $; dolgi pogovori v2 so dražji); prvi zagon jo potrdi. Skriti del (`--skupine skrito`, 54)
@@ -100,7 +100,7 @@ pošiljaj enega za drugim, ker čakajoči zagoni v isti skupini `concurrency` dr
 po merilih čez vse zagone: »slabše« šteje šele razlika, ki je večja od razlike med zagoni na isti strani.
 
 ```
-node scripts/zlati-nabor-ocena.mjs --primerjaj data/meri-zlati-nabor-1-3.json data/meri-zlati-nabor-kandidat-1-3.json
+node scripts/meritve/zlati-nabor-ocena.mjs --primerjaj data/meri-zlati-nabor-1-3.json data/meri-zlati-nabor-kandidat-1-3.json
 ```
 
 Primerja samo skupne primere. Za vsako merilo izpiše število ocen NE prej in potem, poslabšane in izboljšane primere

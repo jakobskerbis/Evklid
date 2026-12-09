@@ -1,5 +1,5 @@
 {
- "opis": "Znani zadetki scripts/popis-formul.js (N-07, 25. 11. 2026). Seznam se samo krči: popravljen zadetek odstrani z node scripts/popis-formul.js --odstrani-popravljene; novih zadetkov ne dodajaj, popravi jih.",
+ "opis": "Znani zadetki scripts/vsebina/popis-formul.js (N-07, 25. 11. 2026). Seznam se samo krči: popravljen zadetek odstrani z node scripts/vsebina/popis-formul.js --odstrani-popravljene; novih zadetkov ne dodajaj, popravi jih.",
  "kljuci": [
   "lekcije | content/lessons/BIO-OS-9/biologija-in-druzba.md | potenca | ije nastane 2^n bakterij",
   "lekcije | content/lessons/FIZ-SS-1/energija.md | potenca | ji (pri nas W_p, W_k)",

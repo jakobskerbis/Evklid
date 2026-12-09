@@ -1,4 +1,4 @@
-// Meritev skenerja s fotografijami nalog (scripts/meri-skener.mjs, točka 27 načrta izboljšav): brez klicev API.
+// Meritev skenerja s fotografijami nalog (scripts/meritve/meri-skener.mjs, točka 27 načrta izboljšav): brez klicev API.
 // Nabor slik (test/fixtures/sken/naloge.json) je veljaven in majhen, pričakovane rešitve so prave, samodejna ocena
 // loči pravilne prepise od napačnih, --suho ne kliče modela, --preizkus pelje vse slike skozi prave poti skenerja (0 $),
 // meritev se ustavi pred mejo stroška in sprejme mapo pravih fotografij v isti obliki.
@@ -9,11 +9,11 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { naloziNabor, oceniBesedilo, oceniRacun, oceniResitev, normalizirajBesedilo } from "../../scripts/sken-ocena.mjs";
+import { naloziNabor, oceniBesedilo, oceniRacun, oceniResitev, normalizirajBesedilo } from "../../scripts/meritve/sken-ocena.mjs";
 import { solve, satisfies } from "../../public/scan/solvecore.js";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
-const skripta = "scripts/meri-skener.mjs";
+const skripta = "scripts/meritve/meri-skener.mjs";
 const nabor = naloziNabor();
 const MAPA = nabor.mapa;
 const tmpIzid = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), "evklid-skener-test-")), "izid.json");
@@ -211,7 +211,7 @@ test("sken-fotografije --mapa: prave fotografije pripravi kot aplikacija (≤ 16
   const exif = Buffer.concat([Buffer.from([0xff, 0xe1, 0x00, 0x10]), Buffer.from("Exif\0\0GPS-test")]);
   fs.writeFileSync(path.join(dir, "telefon.jpg"), Buffer.concat([jpg.subarray(0, 2), exif, jpg.subarray(2)]));
   fs.writeFileSync(path.join(dir, "naloge.json"), JSON.stringify({ opis: "preizkus", slike: [{ ...s, datoteka: "telefon.jpg" }] }));
-  const r = spawnSync(process.execPath, ["scripts/sken-fotografije.mjs", "--mapa", dir], { encoding: "utf8", timeout: 110000 });
+  const r = spawnSync(process.execPath, ["scripts/meritve/sken-fotografije.mjs", "--mapa", dir], { encoding: "utf8", timeout: 110000 });
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const pripravljene = path.join(dir, "pripravljene");
   const n = naloziNabor(pripravljene);

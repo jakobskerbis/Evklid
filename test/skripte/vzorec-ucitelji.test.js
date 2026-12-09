@@ -1,8 +1,8 @@
-// Vzorec za strokovni pregled učiteljev (N-06, scripts/vzorec-ucitelji.mjs, docs/strokovni-pregled.md).
+// Vzorec za strokovni pregled učiteljev (N-06, scripts/meritve/vzorec-ucitelji.mjs, docs/strokovni-pregled.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { izberiVzorec, PLASTI, NALOGE, POLE, PRIVZETO_SEME, odg } from "../../scripts/vzorec-ucitelji.mjs";
+import { izberiVzorec, PLASTI, NALOGE, POLE, PRIVZETO_SEME, odg } from "../../scripts/meritve/vzorec-ucitelji.mjs";
 
 test("vzorec: ponovljiv iz semena, po plasteh, brez ponovitev, samo obstoječe lekcije", () => {
   const a = izberiVzorec(PRIVZETO_SEME);

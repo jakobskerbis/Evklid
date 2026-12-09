@@ -3,9 +3,9 @@
  "dimniDatum": "2026-11-26T12:21:43.735Z",
  "hitrostDatum": "2026-11-26T13:07:16.237Z",
  "ukazi": {
-  "dimni": "node scripts/matrika-naprav.cjs --mapa <izhod> --prej <mapa dc49e907> (skripte 9960e80a)",
-  "hitrost": "node scripts/matrika-naprav.cjs --mapa <izhod> --prej <mapa dc49e907> --brez-dimnega (skripte s popravljenim posrednikom, ta veja)",
-  "mac": "node scripts/matrika-naprav.cjs --mapa <izhod> --samo mac-1440 --brez-hitrosti (ed283244)"
+  "dimni": "node scripts/meritve/matrika-naprav.cjs --mapa <izhod> --prej <mapa dc49e907> (skripte 9960e80a)",
+  "hitrost": "node scripts/meritve/matrika-naprav.cjs --mapa <izhod> --prej <mapa dc49e907> --brez-dimnega (skripte s popravljenim posrednikom, ta veja)",
+  "mac": "node scripts/meritve/matrika-naprav.cjs --mapa <izhod> --samo mac-1440 --brez-hitrosti (ed283244)"
  },
  "potem": {
   "main": "613278d73e1fc9e94e00af64167ddfcd063ad2e8"

@@ -98,7 +98,7 @@ jobs:
         env:
           DELI: ${{ inputs.deli }}
         run: |
-          node --disable-warning=ExperimentalWarning scripts/meritev-zmogljivosti.mjs --samo "${DELI:-prvo}" --brskalnik chromium,webkit \
+          node --disable-warning=ExperimentalWarning scripts/meritve/meritev-zmogljivosti.mjs --samo "${DELI:-prvo}" --brskalnik chromium,webkit \
             --json meritev-zmogljivosti.json --md meritev-zmogljivosti.md 2>&1 | tee meritev.log
           cat meritev-zmogljivosti.md >> "$GITHUB_STEP_SUMMARY"
       - if: always()
