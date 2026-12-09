@@ -178,7 +178,8 @@ test("n6: možgani – parasagitalna ravnina reza, risba 2048 px brez šuma, pre
   // ravnine, zaprte luknje ob deblu so cisterne, dno 3. prekata s križiščem, lijakom in mamilarnim telesom, hrbtenjača
   for (const n of ["REZ_SREDINA", "cisterne", "neozn", "REZ_PX", "zrast", "globoko", "reza", "c_lik", "mam", "lijak", "hrbtenjaca"]) assert.ok(rez.includes(n), n);
   // r2 (ocena r1: »medial temporal lobe missing in the cut«): senčni in limbični reženj sta v prerezu narisana (odrezana na ravnini)
-  assert.ok(["senceni", "limbicni"].every((d) => m.pogledi.prerez.skrijMreze.includes(d)) && m.prerez.brezPokrova.includes("deblo"), "r3: senčni in limbični reženj v prerezu skrita (medialna ploskev je na risbi reza), deblo brez pokrova");
+  // r3: medialna ploskev je na risbi reza; pregled PR: mreži ostaneta na ohranjeni polobli (risba ju od spredaj prekrije)
+  assert.ok(["senceni", "limbicni"].every((d) => !m.pogledi.prerez.skrijMreze.includes(d)) && m.prerez.brezPokrova.includes("deblo"), "senčni in limbični reženj ohranjene poloble v prerezu vidna, deblo brez pokrova");
   assert.ok(m.prerez.hrbtenjaca?.os?.length > 5, "r1: os hrbtenjače za risbo");
   assert.ok(beri("public", "3d", "organ.js").includes("rezSlika?.gladko"));
 });

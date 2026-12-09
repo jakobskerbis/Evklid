@@ -87,3 +87,20 @@ test("dispose(): materiala rezne ploskve (naravni, učni) in zamenjani učni pre
   assert.match(src, /if \(rezPlosca\) for \(const m of new Set\(\[rezPlosca\.real, rezPlosca\.ucna\]\)\) m\.dispose\(\);/);
   assert.match(src, /\(u\.presek\.dispose\(\), \(u\.presek = ucniPresekSlike\(/);
 });
+
+test("možgani v prerezu: skrita je le odstranjena polobla, ohranjena ima senčni in limbični reženj", () => {
+  const p = organ("mozgani").pogledi.prerez;
+  assert.equal(p.skrijStran, "r");
+  for (const d of ["senceni", "limbicni"]) assert.ok(!(p.skrijMreze || []).includes(d) && !(p.skrijDele || []).includes(d), d);
+  assert.ok(!(p.skrijTkiva || []).includes("skorja"));
+});
+
+test("ledvica v prerezu: piramide in papile niso narisane, ostanejo pa na seznamu (skrijMreze)", () => {
+  const j = organ("ledvica");
+  const p = j.pogledi.prerez;
+  for (const d of ["piramide", "papile"]) {
+    assert.ok(p.skrijMreze.includes(d), d);
+    assert.ok(!(p.skrijDele || []).includes(d), d);
+  }
+  assert.ok(!["piramida", "papila"].some((t) => (p.skrijTkiva || []).includes(t)), "skrijTkiva bi dela odstranila s seznama");
+});
