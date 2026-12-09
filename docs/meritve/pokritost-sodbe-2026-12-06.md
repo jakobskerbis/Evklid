@@ -42,7 +42,7 @@ potrditvami; brez višjega stroška AI na učenca.
 - `scripts/generiraj-sodbe.mjs`: 2.400 novih primerov z referenco po konstrukciji (BigInt ulomki, brez SymPy).
 - `test/fixtures/slepi-nabor-v1.json`: 300 primerov, ki jih je napisal ločen agent (Opus) brez vpogleda v kodo in
   obstoječe nabore; reference preveril s 162 preverbami SymPy. Po prvi meritvi je razvojni nabor (gl. spodaj).
-- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (32 testov).
+- `scripts/pokritost-sodbe.mjs --cas [--gen 2400] [--slepi]`, `test/sodba-cas.test.js` (33 testov).
 
 ## Izid
 
@@ -60,9 +60,9 @@ manjše je boljše, pričakovano 0.
 | Lažne zavrnitve | – | 3/24 (2 od teh že na `main`, v `stepVerdict`) |
 
 Napake te meritve so popravljene (napačno splošno pravilo, `\sqrt3`, opisan postopek v vrstici z enačbo). Po popravkih
-in po popravkih četrtega do osmega pregleda (slepi nabor je odslej razvojni, zadnja meritev na tej veji):
-56/300 (18,7 %; 14,7–23,5 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 2 lažni zavrnitvi, obe iz `stepVerdict` na `main`
-(s-140 sinusni izrek, s-199 kot med vektorjema; prijavljeno lastniku).
+in po popravkih četrtega do devetega pregleda, na veji z združenim `main` (b1fc2862, vsebuje #1385; slepi nabor je odslej
+razvojni): 54/300 (18,0 %; 14,1–22,7 %), 0 lažnih potrditev, 0 potrjenih napačnih postopkov, 0 lažnih zavrnitev
+(s-140 in s-199 iz `stepVerdict` je lastnik kalkulatorja popravil v #1385: dvoumen √a/b zdaj brez sodbe).
 
 ### Četrti neodvisni pregled (Opus): krpanje besed ne zadošča
 
@@ -134,6 +134,25 @@ Po popravkih na njegovih primerih: 0 resničnih lažnih potrditev (pričakovano 
 boljše). Pregledi 4–7 ostanejo čisti. Cena: v2-isto 12 → 11/55 (naloga s pripisom »rad bi celo rešitev da preverim
 svojo:« ni zaprto prebrana), drugi nabori brez izgube (matura 38/121, slepi 56/300, generirano 2.320/2.400).
 
+### Deveti neodvisni pregled (Opus): 623 novih primerov
+
+Na `49dc9962` je pregledovalec napadel nove mehanizme osmega pregleda in našel 85 lažnih potrditev v sedmih skupinah
+ter 3 lažne zavrnitve:
+- nedokončana oblika, ki jo skrije zapis LaTeX (»10x^{1}«, »(4)(3)x^2«, »\frac{3x^3}{3} + C«, »6·(x^2/2) + C«,
+  »3(2x)«, »x^0«): oklepaji okrog števil se zdaj odstranijo pred preverjanjem, produkt dveh števil ni končna oblika;
+- vrednost določenega integrala ali odgovor na »Koliko je $…$?« iz samih števil mora biti okrajšano število (»9 − 1«,
+  »8/3 − 1/3«, »2√18«, »cos 60°« niso); pri »Koliko je« morajo biti vsi deli verige enaki vprašanemu zapisu;
+- ponovljena vrednost (»x_1 = 2, x_2 = 3, končna rešitev x = 3«): končni odgovor je zadnji del (tu nepopoln);
+- zaokroževanje v nalogi je sprejeto le pri vrednosti, izrazu in določenem integralu (pri enačbi, pretvorbi ali temenu
+  naloga z »na dve decimalki« nima sodbe); »e − 1« ni odgovor »na dve decimalki«;
+- meje integrala za »dx« (»|_0^2«, »[0, 3]«) in »ln(x − 2) + C« brez absolutne vrednosti: brez potrditve;
+- lažne zavrnitve: »log_2 2^3« se zdaj bere kot log_2(2^3).
+
+Po popravkih na njegovih primerih: 0 resničnih lažnih potrditev (pričakovano 0; manjše je boljše; ostanejo le primeri,
+ki jih je sam označil za napačne, a so pravilni, npr. »1 + 2x«, »30,0«, »cos(2x)·2«), 0 lažnih zavrnitev (pričakovano 0),
+potrjenih 144 od 166 pravilnih (večje je boljše). Pregledi 4–8 ostanejo čisti. Razvojni nabori brez izgube (matura
+38/121, generirano 2.320/2.400, v2-isto 11/55).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
@@ -141,12 +160,12 @@ svojo:« ni zaprto prebrana), drugi nabori brez izgube (matura 38/121, slepi 56/
 | aritmetika | 3 | 9 | 37 | 0 | 0 | odstotki, besedilne naloge |
 | algebra | 3 | 21 | 41 | 0 | 0 | absolutna vrednost, parametri |
 | funkcije | 0 | 7 | 37 | 0 | 0 | definicijsko območje, asimptote, inverz kot odgovor |
-| trigonometrija | 1 | 9 | 36 | 0 | 1 (main) | periodične množice v stopinjah, intervali |
+| trigonometrija | 0 | 8 | 36 | 0 | 0 | periodične množice v stopinjah, intervali |
 | analiza | 0 | 3 | 39 | 0 | 0 | limite, tangente, zaporedja v besedilu |
-| geometrija | 2 | 2 | 38 | 0 | 1 (main) | vektorji, razdalje, ploščine: ni preverjevalnika |
+| geometrija | 1 | 1 | 38 | 0 | 0 | vektorji, razdalje, ploščine: ni preverjevalnika |
 | verjetnost in statistika | 0 | 0 | 36 | 0 | 0 | ni preverjevalnika |
 | enote in fizika | 0 | 5 | 36 | 0 | 0 | formule z imeni količin |
-| skupaj | 9 | 56 | 300 | 0 | 2 (main) | |
+| skupaj | 7 | 54 | 300 | 0 | 0 | |
 
 ### Razvojni in generirani nabori (`node scripts/pokritost-sodbe.mjs --cas --gen 2400 --slepi`)
 
@@ -162,7 +181,7 @@ navede tudi tujo rešitev zunaj definicijskega območja, zato je »napačno« ma
 
 **Pridržki:** matura, koraki, v2 in generirani nabor so razvojni (generirani nabor je pisala ista seja, zato so oblike
 zapisa ugodnejše kot pri pravih učencih: 96,7 % tam proti 18,7 % na slepem naboru). Skriti kontrolni nabor
-(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (8 neodvisnih
+(`v2-skrito.enc`) ni bil uporabljen. Noben pregled ni človeški: ocene so avtomatske ali modelske (9 neodvisnih
 pregledov Opus, lastnik kalkulatorja, slepi nabor Opus).
 
 ## Strošek in obremenitev (j 6. 12.: »ne poveča stroškov AI na učenca«)
@@ -182,7 +201,7 @@ S stikalom vklopljenim, ocena brez živega prometa (manjše je boljše):
 | Ponovni odgovor, ko inštruktor prezre sodbo kode (le poznejša sporočila, kot na `main`) | Haiku ≈ 0,0005 $, Sonnet ali Opus ≈ 0,02–0,05 $ na ponovitev; sodba SymPy nosi `asked`/`vals` kot `stepVerdict`, da vprašanje »Kako si prišel do tega?« ne šteje kot prezrta sodba |
 | CPU (Node) | 1,8 ms na primer |
 | Pomnilnik | Node +23 MB (predpomnilnik 2.000 zapisov); delavec SymPy ≈ 59 MB RSS (že na `main`) |
-| Čas sodbe p50 / p95 / p99 | 2 / 26 / 54 ms (vsi nabori); proračun 2.500 ms pred prvim žetonom odgovora |
+| Čas sodbe p50 / p95 / p99 | 2 / 20 / 40 ms (vsi nabori); proračun 2.500 ms pred prvim žetonom odgovora |
 
 Pravo meritev žetonov, klicev AI in stroška na 100 odgovorov naredi nit »Dvigni kakovost AI-inštruktorja na 8,8« z
 zlatim naborom 3 + 3 (stikalo vklopljeno proti izklopljenemu), po združitvi in samo s kartico j.

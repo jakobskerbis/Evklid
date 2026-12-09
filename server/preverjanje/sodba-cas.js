@@ -208,8 +208,7 @@ const NALOGA_BESEDE = new Set(("reši rešite rešimo enačbo enačbe enačba en
   "racionaliziraj imenovalec imenovalca ulomku odvajaj odvajajte funkcijo funkcije funkcija odvod odvoda določi določite " +
   "poišči poiščite integral integrala integriraj integrirajte nedoločeni nedoločen nedoločenega določeni določenega " +
   "ničle ničlo teme temena parabole parabolo pretvori koliko je dana dano dan podana " +
-  "podano seštej odštej zmnoži razširi in ter zaokroži rezultat na decimalke decimalki decimalk decimalno decimalni " +
-  "decimalna mesti mesta mest eno ena dve dva tri štiri pet enačbi natančno polinoma ekstrem ekstreme ekstremov lokalne lokalni lokalnih").split(/\s+/));
+  "podano seštej odštej zmnoži razširi in ter enačbi polinoma ekstrem ekstreme ekstremov lokalne lokalni lokalnih").split(/\s+/));
 const NALOGA_IMENA = /^(?:sin|cos|tan|tg|cot|ctg|log|ln|lg|sqrt|exp|arcsin|arccos|arctan|arctg|abs|pi|d[a-z])$/i;
 function nalogaZaprta(n) {
   let t = String(n.besedilo || "").replace(/[−–—]/g, "-");
@@ -217,7 +216,8 @@ function nalogaZaprta(n) {
   if (/poenostav|razstav|okrajš|racionaliz|razširi/iu.test(t) && !["izraz", "vrednost", "razstavi"].includes(n.vrsta)) return false;
   if (n.vrsta === "dolocen") t = t.replace(/(?<!\p{L})od\s+\S+\s+do\s+/u, " ");
   if (n.obm) t = t.replace(/(?:na\s+)?interval\p{L}*\s*[[(][^\])]*[\])]|(?:,\s*)?(?:[a-z]\s*)?∈\s*[[(][^\])]*[\])]/giu, " ");
-  t = t.replace(/(?<!\p{L})(?:zaokroži\s+)?na\s+(?:\d|eno|ena|dve|dva|tri|štiri|pet)\s+(?:decimalk\p{L}*|decimaln\p{L}*\s+mest\p{L}*)/iu, " ");
+  // zaokroževanje le, kjer ga sodba upošteva (vrednost, izraz, določen integral; deveti pregled)
+  if (["vrednost", "izraz", "dolocen"].includes(n.vrsta)) t = t.replace(/(?<!\p{L})(?:(?:rezultat\s+)?zaokroži\s+)?na\s+(?:\d|eno|ena|dve|dva|tri|štiri|pet)\s+(?:decimalk\p{L}*|decimaln\p{L}*\s+mest\p{L}*)(?:\s+natančno)?/iu, " ");
   if (n.vrsta === "pretvori") t = t.replace(/(?<=pretvori\s+)\d+(?:[.,]\d+)?\s*[a-zA-Zµ°/^²³]+\s+v\s+[a-zA-Zµ/^²³]+/iu, " X ");
   const dovoljene = new Set([...nalogaVars(n), ...(n.vars || []), ...Object.keys(n.def || {}), n.x || "x", "e", "i", "X"]);
   // besede: le navodila; ločila stavkov in besede ločijo zapise
@@ -237,6 +237,8 @@ function nalogaZaprta(n) {
   }
   // pri sistemu en zapis na enačbo (»x + y = 5 in x - y = 1«); sicer en sam zapis
   const dovoljeno = n.vrsta === "sistem" ? (n.enacbe || []).length : 1;
+  // integral: zapis se konča z »dx« (meje za njim, »|_0^2«, »[0, 3]«, niso prebrane; deveti pregled)
+  if (["integral", "dolocen"].includes(n.vrsta) && !runs.every((z) => /d[a-z]$/.test(z) && !/[|[\]]/.test(z))) return false;
   if (runs.length !== dovoljeno) return false;
   return true;
 }
@@ -406,12 +408,18 @@ export async function sodbaCas(text, opts = {}) {
     const sym = kandidat && vSympy(kandidat, { stopinje: st });
     if (sym && !zad.zavrnjen) {
       const c = await cas("equal", [vz, sym]);
+      // vsi deli verige so enaki vprašanemu zapisu (»(2a + 3)^2 = 4a^2 - 12a + 9«, »… = 4a^2 - 6a + 9 = …«; deveti pregled)
+      let veriga = true;
+      for (const q of r?.rels.length ? r.deli.slice(0, -1) : []) {
+        const a = vSympy(q, { stopinje: st });
+        if (!a || (await cas("equal", [vz, a])).ok !== true) veriga = false;
+      }
       if (c.ok === false) dodaj({ ok: false, kaj: `the student's value $${kandidat}$ for $${vz}$ is wrong`, how: c.how });
       else if (c.ok === true && c.how === "symbolic") {
         dodaj({ ok: true, kaj: `the student's value $${kandidat}$ for $${vz}$ is correct`, how: c.how, ref: true });
         // izračunana vrednost v končni obliki (»6/8« za $\frac{12}{16}$, »2^10«, »(2a - 3)(2a - 3)« niso izračun; osmi pregled)
         const oblika = /[a-zA-Z]/.test(sym.replace(/sqrt|pi|log|ln|sin|cos|tan|exp|E\b/g, "")) ? poenostavljeno(sym) : vrednostKoncna(kandidat);
-        if (oblika && String(sym).replace(/\s+/g, "") !== String(vz).replace(/\s+/g, "")) beri(zad);
+        if (oblika && veriga && String(sym).replace(/\s+/g, "") !== String(vz).replace(/\s+/g, "")) beri(zad);
       }
     }
     return sklep(ug, deli, { koncni: true, besedilo, n, prebrani }, t0);
@@ -666,7 +674,8 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, beri }) {
         const zaokr = /\d[.,]\d/.test(p) && c.how === "numeric";
         if (c.ok === true && (!zaokr || dovoliZaokrozitev(n))) {
           dodaj({ ok: true, kaj: `the value $${p}$ of the definite integral is correct`, how: c.how, ref: true, zaokrozeno: zaokr });
-          if (zadnji && (zaokr || vrednostKoncna(p))) koncni = true;
+          // naloga zahteva zaokroževanje: odgovor je decimalno število (»e - 1« ni odgovor »na dve decimalki«)
+          if (zadnji && (zaokr || (vrednostKoncna(p) && !/decimal/iu.test(n.besedilo)))) koncni = true;
           else if (zadnji) vsi = false;
         } else vsi = false;
       } else {
@@ -678,6 +687,8 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, beri }) {
           continue;
         }
         const c = await cas("int", [n.f, n.x, sym]);
+        // »ln(x - 2) + C« brez absolutne vrednosti: ne potrdimo (deveti pregled)
+        if (/(?<![a-z])(?:ln|log)(?!\s*(?:\||\(\s*\||\(\s*abs|abs))/.test(izTeX(p))) vsi = false;
         if (c.ok !== true) vsi = false;
         if (c.ok === false) {
           dodaj({ ok: false, kaj: `the antiderivative $${p}$ is wrong (its derivative is not the integrand)`, how: c.how });
@@ -686,7 +697,7 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, beri }) {
         if (c.ok === true) {
           brezC = !/\bC\b|\bK\b/.test(sym);
           dodaj({ ok: true, kaj: `the antiderivative $${p}$ is correct`, how: c.how, ref: true });
-          if (zadnji && oblikaIzraza(p.replace(/\s*\+\s*[CK]\s*$/, ""))) koncni = true;
+          if (zadnji && vsi && oblikaIzraza(p.replace(/\s*\+\s*[CK]\s*$/, ""))) koncni = true;
           else if (zadnji) vsi = false;
         }
       }
@@ -979,7 +990,15 @@ function poenostavljeno(sym) {
 }
 // Očiten neizračunan ostanek (osmi pregled): »3x^(3-1)«, »2x^1 + 0«, »2·3x«, »16/6«, »2^3/3«, »8/3 - 0«, »x/1«.
 function neizracunano(p) {
-  const s = izTeX(p).replace(/\s+/g, "").replace(/[·⋅×]/g, "*").replace(/[−–—]/g, "-");
+  // oklepaji okrog števil (»x^(1)«, »(4)(3)«, »+ (0)«, »/(1)«): najprej izrecno množenje, nato brez oklepajev
+  let s = izTeX(p).replace(/\s+/g, "").replace(/[·⋅×]/g, "*").replace(/[−–—]/g, "-")
+    .replace(/\)\(/g, ")*(").replace(/\)(?=[\da-zA-Z])/g, ")*").replace(/(?<=\d)\(/g, "*(");
+  for (let i = 0; i < 3; i++) s = s.replace(/\(([-+]?\d+(?:[.,]\d+)?|[a-zA-Z](?:\^\d+)?)\)/g, "$1");
+  // produkt s številom v oklepaju ali dvema številskima faktorjema (»3(2x)«, »2(2x+1)·2«; deveti pregled)
+  if (/\d\*\(\d+\*?[a-zA-Z][^()+\-]*\)|\d\*\([^()]*\)\*\d/.test(s)) return true;
+  if (/\^[01](?![\d.,])|\/\([^()]*\d[-+*/]\d[^()]*\)|\/\(\d+[-+*/]\d+\)/.test(s)) return true;
+  // koeficient pred oklepajem z ulomkom, ki se okrajša (»6·(x^2/2)«)
+  for (const m of s.matchAll(/(?<![\d.,^])(\d+)\*\([^()]*\/(\d+)\)/g)) if (gcd(+m[1], +m[2]) !== 1) return true;
   if (/\^\([-+]?\d+(?:[.,]\d+)?[-+*/]\d|\^1(?![\d.,])|(?<![\d.,])1\*|\*1(?![\d.,])|[-+]0(?![\d.,*/^])|(?<![\d.,])0\*|\d\*\d|\/1(?![\d.,])/.test(s)) return true;
   if (/(?<![\p{L}\d.,^])\d+(?:[.,]\d+)?\^\(?\d/u.test(s)) return true; // številska potenca (»2^3/3«, »1^2/2«)
   for (const m of s.matchAll(/(?<![\d.,^])(\d+)\/(\d+)(?![\d.,^])/g)) if (gcd(+m[1], +m[2]) !== 1) return true;
@@ -995,7 +1014,15 @@ function oblikaIzraza(p) {
   return true;
 }
 // Končna številska vrednost (določen integral, teme): okrajšana oblika ali izraz brez očitnega ostanka (»e - 1«, »ln 2«).
-const vrednostKoncna = (p) => steviloKoncno(p) || (!/^\s*[-+]?[\d.,/\s]+$/.test(p) && !neizracunano(p) && !/[-+]\s*0\s*$/.test(p));
+// Zapis le iz števil, korenov in operacij (»9 - 1«, »2√18«, »8/3 - 1/3«, »\frac{27}{3}«) mora biti okrajšano število; kotne
+// funkcije števila (»cos 60°«) niso izračunane (deveti pregled).
+const vrednostKoncna = (p) => {
+  if (steviloKoncno(p)) return true;
+  const z = izTeX(p).replace(/\s+/g, "");
+  if (/^[-+\d.,/*·()√^]*$/.test(z.replace(/sqrt/g, "√"))) return false;
+  if (/(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?\d/.test(z)) return false;
+  return !neizracunano(p) && !/[-+]\s*0\s*$/.test(p);
+};
 
 function koncnaOblika(n, p, sym) {
   const naloga = String(n.izraz || "").replace(/\s+/g, "");
@@ -1081,7 +1108,9 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
       const surova = z.split("=").at(-1).trim();
       if ((z === d.zapis || r.deli.length === 3) && (steviloKoncno(surova) || /(?<![a-z])[kn](?![a-z])/.test(surova))) beri(d);
       const sk = (poKosih[`${d.vr ?? 0}:${d.del ?? 0}`] ||= []);
-      if (!sk.includes(v)) sk.push(v);
+      // ista vrednost dvakrat v istem delu (»x_1 = 2 in x_2 = 3 in x = 2«): ne vemo, kateri je odgovor
+      if (sk.includes(v)) return false;
+      sk.push(v);
       continue;
     }
     const sym = vSympy(z.replace(/≤/g, "<=").replace(/≥/g, ">="));
@@ -1107,6 +1136,13 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
   // zožen odgovor (»x = 2 ali x = 3, torej x = 2«, »… rešitev je x = 2«): deli se prekrivajo, a niso enaki: brez sodbe
   const kosi = Object.values(poKosih).map((g) => g.filter((v) => !zavrnjeni.includes(v)).sort().join("|")).filter(Boolean);
   if (kosi.some((a, i) => kosi.some((b, j) => i !== j && a !== b && a.split("|").some((v) => b.split("|").includes(v))))) return false;
+  // ponovljena vrednost (»x_1 = 2, x_2 = 3, končna rešitev x = 3« je nepopoln odgovor; deveti pregled)
+  const vse = [...new Set(kosi.flatMap((k) => k.split("|")))].sort().join("|");
+  // ponovljena vrednost (»x = 1, x = 6, preizkus: x = 6«): končni odgovor je zadnji del, ki ga primerjamo z rešitvami
+  if (kosi.flatMap((k) => k.split("|")).length > vse.split("|").length && kosi.at(-1) !== vse) {
+    const zad = kosi.at(-1).split("|");
+    for (let i = koncne.length - 1; i >= 0; i--) if (typeof koncne[i] === "string" && !zad.includes(koncne[i])) koncne.splice(i, 1);
+  }
   // interval naloge: vse vrednosti v njem (sicer jih worker izpusti in odgovor »x = 2 ali x = -2« na [0, 5] bi bil potrjen)
   if (obm && (n.vrsta !== "enacba" || !vIntervalu(obm, koncne.map((k) => (typeof k === "string" ? jsVrednost(k) : null))))) return false;
   // pogoj (»pogoj: x > 1«, »x ≠ 3«) in primerjava z mejo (»x = 7/3, je večje od 1«) sta prebrana, ko ju izpolnjujejo vse

@@ -87,7 +87,7 @@ export function vSympy(src, opts = {}) {
   s = s.replace(/\bsqrt\s*(\d+(?:\.\d+)?|[a-zA-Z])(?![a-zA-Z(])/g, "sqrt($1)");
   // »log_2 8«, »log_{2}(x)«, »log2 8«: osnova z indeksom
   // osnova brez vračanja (»log_10(x)« ni »log_1(0)(x)«)
-  s = s.replace(/\blog_\{?(\d+(?:\.\d+)?(?![\d.])|[a-z])\}?\s*(?!\()([+-]?\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))/g, "log_$1($2)");
+  s = s.replace(/\blog_\{?(\d+(?:\.\d+)?(?![\d.])|[a-z])\}?\s*(?!\()((?:[+-]?\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))(?:\^(?:\{\d+\}|\(\d+\)|\d+(?![\d.])))?)/g, "log_$1($2)");
   s = s.replace(/\blog_\{?(\d+(?:\.\d+)?|[a-z])\}?\s+\(/g, "log_$1(").replace(/\blog_\{(\d+(?:\.\d+)?|[a-z])\}\s*\(/g, "log_$1(");
   // funkcija brez oklepajev: »sin x«, »sin 2x«, »ln 7«, »cos120«, »sin^2 x« (tega ne: dvoumno)
   if (new RegExp(`\\b(?:${FN_RE})\\s*\\^`).test(s)) return null;
@@ -237,8 +237,11 @@ export function definicije(text) {
   const t = izTeX(text).replace(/[−–—]/g, "-");
   const out = Object.create(null); // ime funkcije iz besedila: brez prototipa (CodeQL)
   for (const m of t.matchAll(/(?<![\p{L}\d])([a-hk-z])\s*\(\s*x\s*\)\s*=\s*([^=\n;]+?)(?=(?:\s*[,;]\s+(?:\p{L}|[a-z]\s*\()|\.\s|\.$|\s+(?:in|na|v|za|ter|pri|je|ki|med|z|s|ali|and|for|on)\s|\?|\n|$))/gu)) {
+    const ime = m[1];
+    // ime je ena črka (regex zgoraj); izrecna zavrnitev imen prototipa za CodeQL (oddaljeno vstavljanje lastnosti)
+    if (ime === "__proto__" || ime === "constructor" || ime === "prototype") continue;
     const sym = vSympy(m[2].trim());
-    if (sym && !out[m[1]]) out[m[1]] = sym;
+    if (sym && !out[ime]) out[ime] = sym;
   }
   return out;
 }

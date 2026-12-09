@@ -445,3 +445,33 @@ test("osmi pregled: zaprto branje naloge, končna oblika odvoda, integrala, teme
   assert.equal(vrsta(await kasneje("Pretvori 210° v radiane.", "210 * π/180 = 7π/6", "Kako pretvoriš stopinje v radiane?")), "pravilno");
   assert.equal(vrsta(await prvo("Odvajaj f(x) = 3x^4 + 3x - 8. Dobil sem f'(x) = 12x^3 + 3")), "pravilno");
 });
+
+test("deveti pregled: nedokončana oblika, »Koliko je« z verigo, ponovljena vrednost, zaokroževanje, meje integrala", { skip }, async () => {
+  const nePravilno = [
+    prvo("Odvajaj f(x) = x^3 + x. Dobil sem f'(x) = 3x^2 + x^0"), prvo("Odvajaj f(x) = 5x^2. Dobil sem $f'(x) = 10x^{1}$"),
+    prvo("Odvajaj f(x) = 4x^3. Dobil sem $f'(x) = (4)(3)x^2$"), prvo("Izračunaj ∫ 3x^2 dx. Dobil sem $\\frac{3x^3}{3} + C$"),
+    prvo("Izračunaj ∫ x dx. Dobil sem $\\frac{x^2}{1+1} + C$"), prvo("Izračunaj ∫ 6x dx. Dobil sem 6·(x^2/2) + C"),
+    prvo("Odvajaj f(x) = 3x^2. Dobil sem f'(x) = 3(2x)"), prvo("Izračunaj ∫ 4x^3 dx. Dobil sem $4 \\cdot \\frac{x^4}{4} + C$"),
+    prvo("Izračunaj ∫ od 1 do 2 x^2 dx. Dobil sem 8/3 - 1/3"), prvo("Izračunaj ∫ od 1 do 3 2x dx. Dobil sem 9 - 1"),
+    prvo("Izračunaj ∫ od 0 do 3 x^2 dx. Dobil sem $\\frac{27}{3}$"),
+    prvo("Izračunaj ∫ od 0 do 1 e^x dx na dve decimalki. Dobil sem e - 1"),
+    kasneje("Izračunaj √72.", "√72 = 2√18", "Koliko je $\\sqrt{72}$?"),
+    kasneje("Izračunaj sin 30°.", "sin 30° = cos 60°", "Koliko je $\\sin 30^\\circ$?"),
+    kasneje("Poenostavi (2a - 3)^2 - (a + 1)(a - 1).", "(2a + 3)^2 = 4a^2 - 12a + 9", "Koliko je $(2a - 3)^2$?"),
+    kasneje("Poenostavi (2a - 3)^2 - (a + 1)(a - 1).", "(2a - 3)^2 = 4a^2 - 6a + 9 = 4a^2 - 12a + 9", "Koliko je $(2a - 3)^2$?"),
+    prvo("Reši enačbo x^2 - 5x + 6 = 0. Dobil sem x_1 = 2, x_2 = 3, končna rešitev x = 3"),
+    prvo("Reši enačbo x^2 - 5x + 6 = 0. Dobil sem x_1 = 2 in x_2 = 3 in x = 2"),
+    kasneje("Reši enačbo x^2 = 9.", "x1 = 3, x2 = -3, torej x = 3"),
+    prvo("Reši enačbo x^2 = 2. Rezultat zaokroži na dve decimalki. Dobil sem x = √2 ali x = -√2"),
+    prvo("Pretvori 50° v radiane na dve decimalki. Dobil sem 5π/18"),
+    prvo("Izračunaj ∫ x dx |_0^2. Dobil sem x^2/2 + C"), prvo("Izračunaj ∫ 2x dx [0,3]. Dobil sem x^2 + C"),
+    prvo("Izračunaj ∫ 1/(x - 2) dx. Dobil sem ln(x - 2) + C"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  // log_2 2^3 je log_2(2^3): brez lažne zavrnitve
+  assert.notEqual(vrsta(await kasneje("Izračunaj log_2 8.", "log_2 8 = log_2 2^3 = 3")), "napacno");
+  assert.notEqual(vrsta(await prvo("Izračunaj log_2 8. Dobil sem log_2 8 = log_2 2^3 = 3")), "napacno");
+  // pravilno ostane pravilno
+  assert.equal(vrsta(await prvo("Izračunaj ∫ od 0 do 2 x^2 dx. Dobil sem 8/3")), "pravilno");
+  assert.equal(vrsta(await prvo("Odvajaj f(x) = x^3 - 2x. Dobil sem f'(x) = 3x^2 - 2")), "pravilno");
+});
