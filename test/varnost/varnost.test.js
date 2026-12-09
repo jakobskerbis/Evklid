@@ -525,7 +525,7 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   assert.match(html, /Za otroke, mlajše od 15 let, je prepis za iskanje izklopljen, dokler ga starš ne vklopi v zavihku Račun \(»Dovoli iskanje po rokopisu«; vklop in izklop zabeležimo v dnevnik dostopov\); ob izklopu že narejene prepise izbrišemo/);
   assert.doesNotMatch(html, /Samodejnega prepisa ni mogoče izklopiti/);
   assert.match(zv, /code: "zvezek_prepis_izklopljen"/);
-  assert.match(zv, /import \{ VOICE_AGE \} from "\.\/ustno-api\.js"/, "ista meja starosti kot glas");
+  assert.match(zv, /import \{ VOICE_AGE \} from "\.\/orodja\/ustno-api\.js"/, "ista meja starosti kot glas");
   assert.match(zv, /"zvezek_iskanje_on" : "zvezek_iskanje_off"/);
   assert.match(zv, /DELETE FROM zvezek_prepisi WHERE student_id = \?/);
   assert.match(read("public/zvezek/sl.js"), /"zv\.parent\.allow": "Dovoli iskanje po rokopisu"/);
