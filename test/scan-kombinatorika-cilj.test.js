@@ -3,7 +3,7 @@
 // biti nikoli »Preverjeno«.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze, solve } from "../public/scan/solvecore.js";
+import { analyze, solve, kombinatorika } from "../public/scan/solvecore.js";
 import { verifyAiFull } from "../server/scan.js";
 
 test("AUDIT-181: C(n,k) in V(n,k) sama sta račun (izračunaj), ne odvod po C ali V", () => {
@@ -39,6 +39,7 @@ test("AUDIT-181: slovenski zapis C_n^k in V_n^k (neodvisni pregled 9. 12.)", asy
   // z drugimi črkami ali n < k ostane, kot je bilo (prostornina V_1 v fiziki)
   assert.notEqual(analyze("p*V_1^2").type, "arith");
   assert.equal(analyze("V_1^2=4").type, "equation");
+  assert.equal(kombinatorika("C_10^3.5"), "C_10^3.5"); // decimalni zgornji indeks ni kombinacija
   assert.notEqual((await verifyAiFull("C_{10}^{3}", { kind: "arith", value: "120" }, { cas: false })).status, "wrong");
   assert.equal((await verifyAiFull("C_{10}^{3}", { kind: "arith", value: "100" }, { cas: false })).status, "wrong");
   assert.notEqual((await verifyAiFull("C_{10}^{3}", { kind: "derivative", value: "0" }, { cas: false })).status, "verified");

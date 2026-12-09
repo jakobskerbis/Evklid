@@ -110,7 +110,7 @@ export function kombinatorika(s) {
 }
 // Slovenski zapis C_n^k in V_n^k (»C_{10}^{3}« = 120, AUDIT-181): le kadar je cel račun brez drugih črk, ker je »V_1^2«
 // v fiziki lahko prostornina na kvadrat; tudi le pri n ≥ k. Spodaj je n, zgoraj k (po prep tudi »C_(10)^(3)«).
-const INDEKSI = /(?<![A-Za-z_\\])([CV])_[{(]?\s*(\d+)\s*[})]?\s*\^\s*[{(]?\s*(\d+)\s*[})]?/g;
+const INDEKSI = /(?<![A-Za-z_\\])([CV])_[{(]?\s*(\d+)\s*[})]?\s*\^\s*[{(]?\s*(\d+)(?![\d.,])\s*[})]?/g;
 function indeksi(s) {
   if (!/[CV]_/.test(s)) return s;
   const t = s.replace(INDEKSI, (m, ime, n, k) => (Number(n) >= Number(k) ? `${ime === "C" ? "nCr" : "nPr"}(${n}, ${k})` : m));
