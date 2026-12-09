@@ -151,7 +151,7 @@ export class Usage {
     // Lastnik (server/accounts/pilot-meja.js): brez meje inštruktorja (brez trde meje, dnevnih meja in zaustavitve
     // proračuna); poraba se še vedno zapiše (log).
     this.unlimitedOf = () => false;
-    // Poraba prejšnjih računov istega člana pilota (accounts/index.js pilotPriorSpent, pregled #477 B1).
+    // Poraba prejšnjih računov istega člana pilota (accounts/meje-racuna.js pilotPriorSpent, pregled #477 B1).
     this.priorSpentOf = () => 0;
     // Član pilota (accounts/index.js): ob meji besedilo brez »obdobja paketa« (block.shareOut, pregled #477 B3 P3-1).
     this.pilotOf = () => false;
@@ -320,7 +320,7 @@ export class Usage {
     return !!sb.guaranteed && sb.spent >= sb.allowance && sb.credit <= 0;
   }
   // Naročnik je porabil delež in še 15 % deleža v hitrem načinu (brez kredita): velja dnevna meja brezplačnega
-  // paketa (server/accounts/index.js dailyLimitFor), da paket ne preseže svojega stroška.
+  // paketa (server/accounts/meje-racuna.js dailyLimitFor), da paket ne preseže svojega stroška.
   overCeiling(studentId, state = this.budgetState()) {
     const sb = this.studentBudget(studentId, state);
     return !!sb.guaranteed && sb.spent >= sb.ceiling - 1e-9 && sb.credit <= 0;
@@ -333,7 +333,7 @@ export class Usage {
     return !!sb.guaranteed && sb.credit <= 0 && sb.spent >= sb.ceiling + freeStudentMonthlyUsd() * (sb.group?.length || 1) - 1e-9;
   }
   // Brezplačni rep po dnevih (j 2026-11-17): nad mejo paketa (overCeiling) naročnik vsak dan do konca obdobja dela kot
-  // brezplačni profil: dnevna meja vprašanj (accounts/index.js dailyLimitFor) in današnji del repa = (rep − rezerva −
+  // brezplačni profil: dnevna meja vprašanj (accounts/meje-racuna.js dailyLimitFor) in današnji del repa = (rep − rezerva −
   // rep, porabljen pred današnjim dnem) / preostali dnevi obdobja (z današnjim). Pri Družini rep velja za vse profile
   // skupaj, dnevni del pa za vsak profil posebej (delež / število profilov). Dnevni del se preverja po dejanski porabi
   // (ne po rezervaciji klica); trda meja (capsFor: meja + ves rep) ostane in vrednost paketa ne zraste (pravilo 25 %).

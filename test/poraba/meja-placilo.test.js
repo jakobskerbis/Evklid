@@ -1,6 +1,6 @@
 // Kartica ob porabljenih brezplačnih vprašanjih (public/meja-placilo.js, j 2026-11-15): katera različica se pokaže
 // (mladoletni → povezava staršu, polnoleten → zavihek Račun, gost, brez ponudbe, plačila izklopljena) in da so vsi
-// novi napisi prevedeni. Pravila ponudb uveljavi strežnik z namigom (server/accounts/index.js moreHintCode).
+// novi napisi prevedeni. Pravila ponudb uveljavi strežnik z namigom (server/accounts/meje-racuna.js moreHintCode).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
