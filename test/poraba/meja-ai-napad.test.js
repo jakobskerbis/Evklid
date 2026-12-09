@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { withAccounts, META } from "../pomocniki/racuni-pomoc.js";
-import { modeParams, costUsd, supportsFallback } from "../../server/claude.js";
+import { modeParams, costUsd, supportsFallback } from "../../server/instruktor/claude.js";
 import { replyReserveUsd } from "../../server/poraba/meje-ai.js";
 import { passCapUsd } from "../../server/accounts/plans.js";
 

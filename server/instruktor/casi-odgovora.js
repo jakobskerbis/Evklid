@@ -4,7 +4,7 @@
 // model razmišljal. Brez učenca, pogovora ali besedila. Da vrstice ni mogoče povezati z vrstico v tabeli usage
 // (ta ima učenca in čas na sekundo), je shranjen samo dan, ključ vrstice pa je naključen (vrstni red znotraj dneva
 // ne pove ničesar). Vrstice starejše od 30 dni se brišejo (največ enkrat na uro). Povzetek (mediana in p90 po modelu, načinu in
-// razmišljanju) vidi samo skrbnik (GET /api/usage/casi). Poskus »hitri-korak«: server/hitri-korak.js.
+// razmišljanju) vidi samo skrbnik (GET /api/usage/casi). Poskus »hitri-korak«: server/instruktor/hitri-korak.js.
 
 const HRAMBA_DNI = 30; // ~30 MB pri 10 tisoč odgovorih na dan (tabela je v vsaki varnostni kopiji)
 
@@ -35,7 +35,7 @@ function pocisti(db, zdaj = false) {
   db.prepare(`DELETE FROM casi_odgovora WHERE created_at < date('now', '-${HRAMBA_DNI} days')`).run();
 }
 
-/** Zapiše čase enega odgovora. t: { thinking, firstThinkMs, firstTextMs, totalMs } iz streamReply (server/claude.js). */
+/** Zapiše čase enega odgovora. t: { thinking, firstThinkMs, firstTextMs, totalMs } iz streamReply (server/instruktor/claude.js). */
 export function logCasi(db, { model, nacin, raven = "", poskus = "", predMs = null, timing }) {
   if (!db || !timing || !model) return;
   try {

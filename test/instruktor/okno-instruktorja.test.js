@@ -63,7 +63,7 @@ test("full solution button: web and app show it and send a one-time request", ()
 });
 
 test("choice buttons: parsed from <<IZBIRE [...]>>, hidden from the student, kept on reopen", async () => {
-  const { parseChoices, stripMeta, createStreamFilter } = await import("../../server/meta.js");
+  const { parseChoices, stripMeta, createStreamFilter } = await import("../../server/instruktor/meta.js");
   assert.deepEqual(parseChoices('Kaj najprej?\n<<IZBIRE ["Odštejem 3", "Delim z 2", "Ne vem"]>>\n<<META subject=MAT>>'), ["Odštejem 3", "Delim z 2", "Ne vem"]);
   assert.deepEqual(parseChoices('<<IZBIRE ["Da"]>>'), [], "ena možnost ni izbira");
   assert.deepEqual(parseChoices("<<IZBIRE [Da, Ne]>>"), [], "neveljaven JSON");

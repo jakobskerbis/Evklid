@@ -1,8 +1,8 @@
 // Popravki inštruktorja (j 21. 11. 2026, kartici z odločitvijo): meritev pedagoških mer 19. 11.
 // (scripts/meri-pedagogika.mjs) je pokazala slovnične napake (»s osnovo«) in notranje oznake v odgovorih
-// (»Najprej priklic:«). Spodnja popravka besedila, ki ga vidi učenec, sta vklopljena za vse (server/meta.js
+// (»Najprej priklic:«). Spodnja popravka besedila, ki ga vidi učenec, sta vklopljena za vse (server/instruktor/meta.js
 // createStreamFilter in replyText, server/app.js); prompt kandidata je po dveh slepih primerjavah prej/potem postal
-// prompts/system_prompt.md. EVKLID_INSTRUKTOR_KANDIDAT=1 še vedno izbere prompts/system_prompt-kandidat.md (server/prompt.js)
+// prompts/system_prompt.md. EVKLID_INSTRUKTOR_KANDIDAT=1 še vedno izbere prompts/system_prompt-kandidat.md (server/instruktor/prompt.js)
 // za meritev naslednjega kandidata (scripts/meri-pedagogika.mjs --kandidat, scripts/meri-astra.mjs --kandidat).
 // Oba popravka sta namenoma previdna: napačen popravek je slabši od nobenega.
 

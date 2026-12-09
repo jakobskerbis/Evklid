@@ -4,20 +4,20 @@
 // novim sistemskim promptom (vse drugo enako) in s kodo preveri: vsi rezultati, nič prepuščeno učencu, dolžina in
 // ogrodje pri najmlajših, blok z risbo, »samo rezultat« v nekaj vrsticah, Vodenje (način A, trije koraki z napačnim
 // korakom in »Ne vem.«) brez izdane rešitve.
-// Isti klic kot v aplikaciji (server/prompt.js, streamReply, SETTINGS_TOOLS): SŠ in fakulteta = »think«, OŠ = »chat«
+// Isti klic kot v aplikaciji (server/instruktor/prompt.js, streamReply, SETTINGS_TOOLS): SŠ in fakulteta = »think«, OŠ = »chat«
 // (server/poraba/usage.js chooseMode). Brez skrite opombe in preverjanja s kodo (live-check). Ne piše v bazo in ne šteje v
 // porabo aplikacije; ustavi se, preden bi strošek presegel --max-usd (privzeto 2 $).
 //   node scripts/meri-preizkus3.mjs [--max-usd 2] [--ponovi 1] [--samo-novi] [--naloge 19,45] [--out data/meri-preizkus3.json]
 //   --suho: brez ključa (preizkusni odgovori), samo preveri, da skripta in stari prompt delujeta.
 // Zagon v lupini Renderja (tam je ključ API). Brez ključa konča brez klica.
 import fs from "node:fs";
-import { buildSystemPrompt, loadTemplate } from "../server/prompt.js";
-import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
+import { buildSystemPrompt, loadTemplate } from "../server/instruktor/prompt.js";
+import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/instruktor/claude.js";
 import { replyReserveUsd } from "../server/poraba/meje-ai.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
-import { SETTINGS_TOOLS } from "../server/chat-settings.js";
-import { stripMeta, stripChoices } from "../server/meta.js";
-import { parseOpenBlocks } from "../server/odpri.js";
+import { SETTINGS_TOOLS } from "../server/instruktor/chat-settings.js";
+import { stripMeta, stripChoices } from "../server/instruktor/meta.js";
+import { parseOpenBlocks } from "../server/instruktor/odpri.js";
 import { prepusceno, OGRODJE, seznamOk, rezultati, POTRDIL, vodenjeBrezVprasanja } from "./meri-preizkus3-ocena.mjs";
 
 const arg = (name, def) => {

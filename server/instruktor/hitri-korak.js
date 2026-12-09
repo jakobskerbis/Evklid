@@ -7,11 +7,11 @@
 // - prvo sporočilo pogovora (pravi prvi korak): preklop razmišljanja sredi pogovora bi podrl predpomnilnik zgodovine.
 // Kakovost potem varuje preverjanje bloka RACUN in koda (»Popravek«). Vklop odobri j po meritvi
 // (scripts/meri-hitri-korak.mjs). To je usmerjanje AI: sprememba potrebuje dva pregleda in j-jevo potrditev.
-import { jeFaks } from "../public/stopnja.js";
+import { jeFaks } from "../../public/stopnja.js";
 
 export const hitriKorakOn = () => process.env.EVKLID_HITRI_KORAK === "1";
 
-// solveAsk: izrecna prošnja za rešitev v načinu A (server/nacin.js) zahteva celo rešitev, ne prvega koraka.
+// solveAsk: izrecna prošnja za rešitev v načinu A (server/instruktor/nacin.js) zahteva celo rešitev, ne prvega koraka.
 export function hitriKorak({ mode, settings = {}, pre = null, image = false, competition = false, isFirst = false, solveAsk = false }) {
   if (!hitriKorakOn() || !isFirst || solveAsk) return false;
   if (mode !== "chat" && mode !== "lite") return false;

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { verifyAnswer, parseVerdict, parseCardVerdicts, codeCheck, CARDS_SYSTEM } from "../../server/verify.js";
+import { verifyAnswer, parseVerdict, parseCardVerdicts, codeCheck, CARDS_SYSTEM } from "../../server/instruktor/verify.js";
 
 const fake = (replies) => {
   const calls = [];

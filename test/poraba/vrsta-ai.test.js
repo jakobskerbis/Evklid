@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createVrsta, napakaVrste } from "../../server/poraba/vrsta-ai.js";
-import { errorText, apiErrorCode } from "../../server/claude.js";
+import { errorText, apiErrorCode } from "../../server/instruktor/claude.js";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import sl from "../../public/i18n/sl.js";

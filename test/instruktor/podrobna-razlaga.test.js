@@ -3,10 +3,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { buildSystemPrompt, systemBlocks } from "../../server/prompt.js";
+import { buildSystemPrompt, systemBlocks } from "../../server/instruktor/prompt.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { cacheKey } from "../../server/app.js";
-import { createSettingsTools } from "../../server/chat-settings.js";
+import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
 import { PROFILE_SETTINGS } from "../../public/settings-registry.js";
 import { openDb } from "../../server/db.js";
 

@@ -4,8 +4,8 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { parseFeed, isUnsafe, plan, mix, customMatcher } from "../../server/orodja/corner.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { buildSystemPrompt } from "../../server/prompt.js";
-import { createSettingsTools } from "../../server/chat-settings.js";
+import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
+import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
 import { INTERESTS, INTEREST_IDS, feedInfo, cleanInterests, findInterest } from "../../public/interests.js";
 
 const rss = (items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>X</title>${items

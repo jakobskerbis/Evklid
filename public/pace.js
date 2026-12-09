@@ -133,7 +133,7 @@ export function createPacer(pace, paint, { setTimer = setTimeout, clearTimer = c
       final = true;
       kick();
     },
-    // Pretočeno besedilo ni več veljavno (besedilo pred klicem orodja, server/claude.js onRetract): začni znova.
+    // Pretočeno besedilo ni več veljavno (besedilo pred klicem orodja, server/instruktor/claude.js onRetract): začni znova.
     reset() {
       if (final) return;
       raw = "";

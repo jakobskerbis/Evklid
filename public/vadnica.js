@@ -1043,7 +1043,7 @@ async function paperTutor(entry, subjectName) {
 }
 // »Reši našo polo v tem slogu« (public/our-paper.js): naloge Evklida z zgradbo izvirne pole. Točke, ki si jih
 // učenec označi, ostanejo v tej napravi. »Vprašaj inštruktorja«: nov pogovor z nalogo, naša rešitev gre
-// inštruktorju kot skrit kontekst (server/paper-context.js), učenec vidi le nalogo.
+// inštruktorju kot skrit kontekst (server/instruktor/paper-context.js), učenec vidi le nalogo.
 async function openOurs(entry, subjectName, focus = null) {
   if (!entry?.ours || paperZaseden()) return;
   paperBusy = true;

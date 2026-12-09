@@ -1482,7 +1482,7 @@ async function lab(p, label) {
     if (!(await p.locator("#input").inputValue()).includes(naslov)) throw new Error("v klepetu ni vpisano ime poskusa");
     await expectVisible(p, "#chat-return", "gumb »Nazaj na: …« v klepetu");
     if (!((await p.locator("#chat-return").textContent()) || "").includes(naslov)) throw new Error("gumb »Nazaj na: …« nima imena poskusa");
-    // Faza B: vrstica »Inštruktor bo videl …« in posnetek stanja (server/ucni-kontekst.js) z naslednjim sporočilom.
+    // Faza B: vrstica »Inštruktor bo videl …« in posnetek stanja (server/instruktor/ucni-kontekst.js) z naslednjim sporočilom.
     await expectVisible(p, "#chat-kontekst", "vrstica »Inštruktor bo videl …«");
     await screen(p, `poskus-vprasaj-${label}`);
     await p.locator("#input").fill(`${await p.locator("#input").inputValue()}zakaj?`);

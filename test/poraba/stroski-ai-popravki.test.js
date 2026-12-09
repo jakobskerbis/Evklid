@@ -52,7 +52,7 @@ test("preverjanje: dnevni znesek aplikacije je trd (rezervacije v teku in poraba
 
 // Lažen odjemalec API: dogodki, nato napaka (prekinitev); streamReply brez ključa teče v načinu mock, zato lažen ključ.
 async function withFakeStream(events, fn, { abortFirst = false, abortMid = false } = {}) {
-  const { setClient } = await import("../../server/claude.js");
+  const { setClient } = await import("../../server/instruktor/claude.js");
   const ctrl = new AbortController();
   let sent = 0;
   setClient({
@@ -88,7 +88,7 @@ async function withFakeStream(events, fn, { abortFirst = false, abortMid = false
 }
 
 test("KRITIČNO prekinjen tok: brez message_delta (pride šele na koncu) se zapiše izhod = max_tokens kroga", async () => {
-  const { streamReply, modeParams } = await import("../../server/claude.js");
+  const { streamReply, modeParams } = await import("../../server/instruktor/claude.js");
   // Kot pravi API: message_start z output_tokens 1, razmišljanje in besedilo, prekinitev pred message_delta.
   const events = [
     { type: "message_start", message: { model: "claude-opus-5-5", usage: { input_tokens: 1200, output_tokens: 1 } } },
@@ -110,7 +110,7 @@ test("KRITIČNO prekinjen tok: brez message_delta (pride šele na koncu) se zapi
 });
 
 test("KRITIČNO prekinjen tok: prekinitev po zahtevi, pred message_start, zapiše vhod iz rezerve", async () => {
-  const { streamReply } = await import("../../server/claude.js");
+  const { streamReply } = await import("../../server/instruktor/claude.js");
   const { systemTokens, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const messages = [{ role: "user", content: [{ type: "text", text: "Razloži ulomke. ".repeat(40) }] }];
   await withFakeStream(
@@ -128,7 +128,7 @@ test("KRITIČNO prekinjen tok: prekinitev po zahtevi, pred message_start, zapiš
 });
 
 test("S2: prekinjeno pred zahtevo – klic ne odide in se ne šteje", async () => {
-  const { streamReply } = await import("../../server/claude.js");
+  const { streamReply } = await import("../../server/instruktor/claude.js");
   await withFakeStream(
     [],
     (signal, sent) =>
@@ -142,7 +142,7 @@ test("S2: prekinjeno pred zahtevo – klic ne odide in se ne šteje", async () =
 });
 
 test("S3 (j 12:46): naša prekinitev sredi toka šteje napisano + 10 % (in čas razmišljanja), ne ves max_tokens", async () => {
-  const { streamReply, modeParams, maxTokensPerSec } = await import("../../server/claude.js");
+  const { streamReply, modeParams, maxTokensPerSec } = await import("../../server/instruktor/claude.js");
   const text = "Začnimo z ulomki. ".repeat(10);
   const events = [
     { type: "message_start", message: { model: "claude-opus-5-5", usage: { input_tokens: 1200, output_tokens: 1 } } },
@@ -179,7 +179,7 @@ test("KRITIČNO prekinjen tok: prekinjeni odgovori zmogljivejšega modela šteje
 
 test("prekinjen povzetek pogovora se zapiše v porabo", async () => {
   const { openDb } = await import("../../server/db.js");
-  const { summarizedHistory } = await import("../../server/povzetek.js");
+  const { summarizedHistory } = await import("../../server/instruktor/povzetek.js");
   const store = openDb(":memory:");
   const s = store.createStudent("Ana");
   const c = store.createConversation(s.id);
@@ -216,7 +216,7 @@ async function capServer(CAP, streamFn, extra = {}) {
 }
 
 test("popravek: rezerva po načinu popravka (think, 8000 žetonov); najslabši strošek ostane pod mejo", async () => {
-  const { modeParams } = await import("../../server/claude.js");
+  const { modeParams } = await import("../../server/instruktor/claude.js");
   const { systemTokens, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const CAP = 0.03;
   const fixModes = [];

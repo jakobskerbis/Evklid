@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { levelFor, levelStart, levelProgress, crossedMilestone, reasonKey, cleanXpGoal } from "../../public/xp-levels.js";
 import SL from "../../public/i18n/sl.js";
 import { openDb } from "../../server/db.js";
-import { createSettingsTools } from "../../server/chat-settings.js";
+import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
 
 test("levels: same curve as before (level = ⌊√(XP/50)⌋ + 1), progress inside a level", () => {
   for (const total of [0, 1, 49, 50, 199, 200, 449, 450, 4049, 4050, 123456]) {

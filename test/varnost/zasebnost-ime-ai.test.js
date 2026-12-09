@@ -1,4 +1,4 @@
-// Ime otroka ne gre k ponudniku AI (j, 18. 11. 2026, po osnutku DPIA). Model dobi oznako {{IME}} (server/prompt.js),
+// Ime otroka ne gre k ponudniku AI (j, 18. 11. 2026, po osnutku DPIA). Model dobi oznako {{IME}} (server/instruktor/prompt.js),
 // strežnik jo zamenja s pravim imenom samo v besedilu za učenca (server/varnost/ime-oznaka.js). Test vohuni na odjemalcu
 // Anthropic (setClient) in preveri, da ime ne pride v NOBEN klic: klepet (prvi odgovor, vodenje v več potezah,
 // »Razloži podrobneje«, sprotno preverjanje, popravek, varnostni pregled), ustno spraševanje, zapiski, skener,
@@ -8,12 +8,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { setClient } from "../../server/claude.js";
+import { setClient } from "../../server/instruktor/claude.js";
 import { withName, createNameStream, maskName, maskHistory, IME_OZNAKA, choiceAsToken, genderFromName, pupilGender } from "../../server/varnost/ime-oznaka.js";
-import { buildSystemPrompt, systemBlocks } from "../../server/prompt.js";
+import { buildSystemPrompt, systemBlocks } from "../../server/instruktor/prompt.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { cacheKey } from "../../server/app.js";
-import { summarizedHistory } from "../../server/povzetek.js";
+import { summarizedHistory } from "../../server/instruktor/povzetek.js";
 
 const NAME = "Zarjana Kovačič";
 const LEAK = /Zarjana|Kovačič|Kovacic/i;

@@ -209,7 +209,7 @@ test("games: childhood questionnaire genres map to existing games; tutor can cha
   const s = store.createStudent("Ana", {});
   assert.equal(s.settings.game_childhood, null);
   assert.deepEqual(store.updateStudent(s.id, { settings: { game_childhood: ["blocks", "nope"] } }).settings.game_childhood, ["blocks"]);
-  const { createSettingsTools } = await import("../../server/chat-settings.js");
+  const { createSettingsTools } = await import("../../server/instruktor/chat-settings.js");
   const t = createSettingsTools({ store, studentId: s.id, conversationId: 1, pending: new Map() });
   const r = JSON.parse((await t.onToolUse("change_settings", { changes: { game_childhood: ["match", "pet"] } })).content);
   assert.equal(r.status, "applied");

@@ -87,7 +87,7 @@ export const novaNaloga = (m) => {
 };
 
 const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
-// Besedilo sporočila: niz ali vsebina API ([{ type: "text", text }]) brez skritih opomb strežnika (server/skrite-opombe.js).
+// Besedilo sporočila: niz ali vsebina API ([{ type: "text", text }]) brez skritih opomb strežnika (server/instruktor/skrite-opombe.js).
 // Opomba: messages.display_text nima vrstice META; podaj api_content (content) ali že prebrano meta.
 function besediloOd(m) {
   if (typeof m?.text === "string") return m.text;

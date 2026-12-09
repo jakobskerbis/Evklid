@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { SETTINGS_TOOLS, createSettingsTools, mockToolCall, cleanDevice } from "../../server/chat-settings.js";
+import { SETTINGS_TOOLS, createSettingsTools, mockToolCall, cleanDevice } from "../../server/instruktor/chat-settings.js";
 import { PROFILE_SETTINGS, DEVICE_SETTINGS } from "../../public/settings-registry.js";
 import { ALL_SUBJECTS } from "../../server/vsebina/subjects.js";
 import { ENUMS, DEFAULT_SETTINGS } from "../../server/accounts/settings.js";
@@ -177,7 +177,7 @@ test("tutor can dress the avatar only in free or bought items", async () => {
 });
 
 test("tutor dialect: per language, by id or name, reset on language change, in prompt and cache key", async () => {
-  const { buildSystemPrompt } = await import("../../server/prompt.js");
+  const { buildSystemPrompt } = await import("../../server/instruktor/prompt.js");
   const { normalizeSettings } = await import("../../server/accounts/settings.js");
   const { DIALECTS } = await import("../../public/dialects.js");
   const store = openDb(":memory:");

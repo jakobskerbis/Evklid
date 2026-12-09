@@ -72,7 +72,7 @@ const TOPLE = args.includes("--tople-povezave");
 const STOPNJE = (arg("--stopnje") || "1,10,50").split(",").map(Number);
 const N_UPORABNIKOV = Math.max(Number(arg("--uporabniki")) || 50, ...STOPNJE);
 // Obremenitev (D6): stopnje sočasnih učencev (isti --stopnje kot pri poteh; z --samo obremenitev privzeto 20,40,60,80), trajanje stopnje, meje cgroup, premor med dejanji učenca, zamik kosov
-// preizkusnega odgovora (server/claude.js mockReply: 6 znakov na kos).
+// preizkusnega odgovora (server/instruktor/claude.js mockReply: 6 znakov na kos).
 const O_STOPNJE = (arg("--stopnje") || "20,40,60,80").split(",").map(Number);
 const O_TRAJANJE_S = Number(arg("--trajanje")) || (HITRO ? 20 : 120);
 const O_POMNILNIK_MB = Number(arg("--pomnilnik")) || 512;
@@ -234,7 +234,7 @@ const { openDb } = await import(u("server/db.js"));
 await import(u("server/brand.js"));
 await import(u("server/varnost/kopije.js"));
 const { createApp } = await import(u("server/app.js"));
-await import(u("server/claude.js"));
+await import(u("server/instruktor/claude.js"));
 await import(u("server/cas.js"));
 await import(u("server/pilot/meritev-po-objavi.js"));
 faze.uvozi = mem();

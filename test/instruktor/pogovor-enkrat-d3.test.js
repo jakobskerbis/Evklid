@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 
 const META = '\n<<META subject=MAT topic="ulomki" error=0 mode=A flag=none done=0>>';
 

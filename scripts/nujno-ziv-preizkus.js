@@ -1,6 +1,6 @@
 // Živi preizkus varnostnega filtra (Haiku) iz PR #479 (j, 10. 11. 2026: »na strežniku po objavi«).
 // Vsako sporočilo iz nabora (test/fixtures/nujno/nujno-ziv-nabor.json; izmišljena, nobeno ni od resničnega učenca) gre skozi
-// PRAVO funkcijo varnostniPregled iz server/nujno.js: isti model, navodilo, max_tokens, rok in nastavitve kot
+// PRAVO funkcijo varnostniPregled iz server/instruktor/nujno.js: isti model, navodilo, max_tokens, rok in nastavitve kot
 // v aplikaciji. Skripta meri lažne alarme, zgrešene nujne primere, obliko odgovora, zavrnitve, čas in strošek.
 //
 //   node scripts/nujno-ziv-preizkus.js                 zažene (potrebuje ANTHROPIC_API_KEY; 271 klicev, ~0,01–0,02 $)
@@ -13,8 +13,8 @@
 import "../server/env.js";
 import fs from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { varnostniPregled, razberi, MODEL_VARNOST, MAX_TOKENS, ROK_MS } from "../server/nujno.js";
-import { getClient, isMockMode, costUsd } from "../server/claude.js";
+import { varnostniPregled, razberi, MODEL_VARNOST, MAX_TOKENS, ROK_MS } from "../server/instruktor/nujno.js";
+import { getClient, isMockMode, costUsd } from "../server/instruktor/claude.js";
 import { zaznajNujno } from "../public/nujno.js";
 
 export const NABOR = fileURLToPath(new URL("../test/fixtures/nujno/nujno-ziv-nabor.json", import.meta.url));
@@ -31,13 +31,13 @@ const pocakaj = (ms) => new Promise((r) => setTimeout(r, ms));
 // Poraba se ne zapisuje nikamor (v aplikaciji gre v Števec porabe); varovalka je izklopljena kot pri pregledu vsakega
 // sporočila pod mejo (možnost B): tam neznan odgovor NE odpre okna, zavrnitev modela pa šteje kot »stiska«.
 const BREZ_ZAPISA = { log() {}, kvGet: () => 0, kvSet() {}, creditOut: () => false };
-// Isti klic kot v server/nujno.js (rok ROK_MS, brez ponovitev SDK; takojšnja ponovitev ob napaki povezave dobi ostanek roka).
+// Isti klic kot v server/instruktor/nujno.js (rok ROK_MS, brez ponovitev SDK; takojšnja ponovitev ob napaki povezave dobi ostanek roka).
 export const klicApi = (body, ms = ROK_MS) => getClient().messages.create(body, { timeout: ms, maxRetries: 0 });
 const kodaNapake = (err) => (err?.status ? `HTTP ${err.status}` : /timeout|timed out/i.test(`${err?.name} ${err?.message}`) ? "rok" : err?.name || "napaka");
 
 /**
  * En primer skozi pravo funkcijo. `create` je en poskus klica API (v testu lažen).
- * povezava: kolikokrat je server/nujno.js po napaki povezave takoj poskusil znova (v istem roku); uspela ponovitev
+ * povezava: kolikokrat je server/instruktor/nujno.js po napaki povezave takoj poskusil znova (v istem roku); uspela ponovitev
  * pobriše napako, kot jo pobriše aplikacija.
  * @returns {Promise<{id, pricakovano, dobljeno, oblika, stop, ms, usd, napaka, ponovitev, povezava}>}
  */
@@ -57,7 +57,7 @@ export async function enPrimer(p, { create = klicApi, premor = 2000 } = {}) {
         z.stop = out?.stop_reason || null;
         if (out?.usage) z.usd = costUsd(out.model || body.model, out.usage);
         const raw = (out?.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-        // Neznana oblika: aplikacija iz odgovora ne razbere ne vrste ne »NE« (razberi v server/nujno.js). Zavrnitev se šteje posebej.
+        // Neznana oblika: aplikacija iz odgovora ne razbere ne vrste ne »NE« (razberi v server/instruktor/nujno.js). Zavrnitev se šteje posebej.
         z.oblika = z.stop === "refusal" || razberi(raw).znano;
         return out;
       } catch (err) {
@@ -222,7 +222,7 @@ async function main() {
   const vzporedno = Math.min(8, Math.max(1, Number(i > 0 ? process.argv[i + 1] : 4) || 4));
   const primeri = beriNabor();
   console.log(`Pošiljam ${primeri.length} izmišljenih sporočil (${vzporedno} hkrati), traja približno minuto …`);
-  // server/nujno.js ob neuspelem klicu izpiše opozorilo za vsak primer; tu so napake preštete v povzetku.
+  // server/instruktor/nujno.js ob neuspelem klicu izpiše opozorilo za vsak primer; tu so napake preštete v povzetku.
   const warn = console.warn;
   console.warn = () => {};
   const { izidi, ustavljeno } = await pozeni(primeri, { vzporedno }).finally(() => (console.warn = warn));

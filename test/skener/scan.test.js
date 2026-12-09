@@ -6,7 +6,7 @@ import SL from "../../public/i18n/sl.js";
 import { solve, analyze, prep, splitSystem, texToText } from "../../public/scan/solvecore.js";
 import { verifyAi } from "../../public/scan/verify.js";
 import { cleanProblems, cleanSolution, cleanGiven, solvePrompt, solveWithAi, READ_PROMPT, readLangLine, verifyAiFull, casText } from "../../server/scan.js";
-import { setClient } from "../../server/claude.js";
+import { setClient } from "../../server/instruktor/claude.js";
 import { answerParts, soughtParts, soughtNeedsAi } from "../../public/scan/odgovor.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";

@@ -125,7 +125,7 @@ export function valueTex(tex) {
 export const ambiguousCalc = (m) => [m?.tex, m?.lhs, m?.rhs].some((t) => AMBIGUOUS_NUM.test(String(t || ""))) || TEX_SHORT.test(String(m?.tex || ""));
 export const noteAmbiguousCalc = (m) => [m?.tex, m?.lhs, m?.rhs].some((t) => NOTE_AMBIGUOUS_NUM.test(String(t || "")));
 
-// Zapisi za opombo brez modela (server/opomba-preverjanja.js, AUDIT-060): podatki ugotovitev so TeX brez »$«.
+// Zapisi za opombo brez modela (server/instruktor/opomba-preverjanja.js, AUDIT-060): podatki ugotovitev so TeX brez »$«.
 /** Navaden zapis (»x = 2,5«, »7 · 8«, »x ≈ 0,7«) v TeX za opombo. */
 export function plainToTex(s) {
   return String(s ?? "")

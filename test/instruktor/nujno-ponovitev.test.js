@@ -1,4 +1,4 @@
-// Varnostni pregled, ko ponudnik AI ne odgovori (j 18. 11. 2026; server/nujno.js, server/app.js):
+// Varnostni pregled, ko ponudnik AI ne odgovori (j 18. 11. 2026; server/instruktor/nujno.js, server/app.js):
 // ena ponovitev v ozadju, pozni zadetek (okno v istem toku ali ob naslednjem odgovoru), nepregledano brez okna,
 // števci za lastnika in zaprte vrzeli (»Razloži podrobneje«, dnevna in mesečna meja z računi).
 import test, { after } from "node:test";
@@ -25,10 +25,10 @@ import {
   OSTANEK_ZA_PONOVITEV_MS,
   NEPREGLEDANO_ALARM_MS,
   jeNapakaPovezave,
-} from "../../server/nujno.js";
+} from "../../server/instruktor/nujno.js";
 
 const pocakaj = (ms) => new Promise((r) => setTimeout(r, ms));
-// Časovniki ponovitve v ozadju procesa ne držijo pri življenju (server/nujno.js); testi brez strežnika zato potrebujejo svojega.
+// Časovniki ponovitve v ozadju procesa ne držijo pri življenju (server/instruktor/nujno.js); testi brez strežnika zato potrebujejo svojega.
 const drzi = setInterval(() => {}, 1000);
 after(() => clearInterval(drzi));
 async function doKler(pogoj, opis = "pogoj", ms = 8000) {

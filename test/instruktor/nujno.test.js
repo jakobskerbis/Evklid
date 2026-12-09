@@ -1,9 +1,9 @@
-// Varnostni odgovor čez mejo porabe (public/nujno.js, server/nujno.js; j 6. 11. 2026).
+// Varnostni odgovor čez mejo porabe (public/nujno.js, server/instruktor/nujno.js; j 6. 11. 2026).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { zaznajNujno, stevilke, vrstice, klici, telHref, normalize, drzavaNaprave, DRZAVE, izoliraj, izsiljevanje } from "../../public/nujno.js";
-import { preberiVrsto, varnostniPregled, vrstaIzOdgovora, nujnoPredZavrnitvijo, VAROVALKA, NAVODILO } from "../../server/nujno.js";
+import { preberiVrsto, varnostniPregled, vrstaIzOdgovora, nujnoPredZavrnitvijo, VAROVALKA, NAVODILO } from "../../server/instruktor/nujno.js";
 import { Usage } from "../../server/poraba/usage.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
@@ -624,7 +624,7 @@ test("strežnik: izklopljen klepet (503) vrne varnostni odgovor; brez AI pregled
 });
 
 test("varnostni pregled: privzeto Haiku, kratek rok brez ponovitev", () => {
-  const src = readFileSync(new URL("../../server/nujno.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../server/instruktor/nujno.js", import.meta.url), "utf8");
   assert.match(src, /env\("EVKLID_VARNOST_MODEL", "claude-haiku-5-5"\)/);
   // Prvi poskus (nanj učenec čaka): rok ROK_MS, brez ponovitev SDK; ob napaki povezave en takojšen klic z ostankom
   // istega roka (U1). En ponovni poskus v ozadju ima svoj rok (test/instruktor/nujno-ponovitev.test.js).

@@ -39,7 +39,7 @@ kratek povzetek za agente. Pregledano stanje: `main` 91d88f7 (#977).
 | `nacrt.js` | dnevni načrt, prednostni red, prilagajanje, različice |
 | `postavke.js` | kartice, vprašanja, naloge, razlage z izvorom in preverjanjem |
 | `ocena.js` | kratki odgovori, ustna in pisna simulacija (točkovnik, točke sešteje koda) |
-| `povezave.js` | lekcija, poskus, 3D, graf po temi (iskanje iz `server/odpri.js`) |
+| `povezave.js` | lekcija, poskus, 3D, graf po temi (iskanje iz `server/instruktor/odpri.js`) |
 | `deljenje.js` | zasebno deljenje, preklic |
 
 Tabele: `priprave`, `priprava_viri`, `priprava_izseki`, `priprava_teme`, `priprava_nacrti`, `priprava_postavke`,
@@ -146,7 +146,7 @@ zamenja dobrega prepisa. Izseki iz prepisa imajo stolpec `ai` in v odgovoru ozna
 ### PR 4 (tematski zemljevid, 25. 11. 2026)
 
 `server/priprava/teme.js`, pot `GET …/priprave/:pid/teme`. Brez AI: tema izseka je iskanje po kazalu tem
-(`server/lekcija-za-vprasanje.js` `rankLessons`, ista pravila kot `topicForName`: beseda iz naslova teme, najmanjša
+(`server/instruktor/lekcija-za-vprasanje.js` `rankLessons`, ista pravila kot `topicForName`: beseda iz naslova teme, najmanjša
 ocena, prednost pred drugo temo). Najprej začetek besedila izseka, nato naslov razdelka; naslov, ki imenuje več tem
 (»Kemijske reakcije in množina snovi«), ne da teme. Formula da eno besedo po prednosti (`\int` z mejama → določeni
 integral, `\lim` → limita, `\det` → determinanta …; `\sqrt` nič). Izsek brez jasne teme ostane `samoVZapiskih` (ne

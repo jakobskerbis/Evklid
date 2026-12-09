@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { checkIdentities, splitFormulas } from "../../server/lesson-identity.js";
+import { checkIdentities, splitFormulas } from "../../server/preverjanje/lesson-identity.js";
 
 const bad = (md, o) => checkIdentities(md, o).mismatches.length;
 

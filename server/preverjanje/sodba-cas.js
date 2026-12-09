@@ -13,7 +13,7 @@
 import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
-import { OTHER_SYSTEM, SKIP_LINE } from "../besedilo-trditev.js";
+import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN } from "./naloga.js";

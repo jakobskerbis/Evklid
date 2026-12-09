@@ -19,14 +19,14 @@
 // ne (nasilnež je lahko nekdo doma), pri blažjem oknu »pogovor« ne. Največ en e-mail staršu na profil v STARS_OKNO_MS.
 // V e-mailu je ime profila (ga je vpisal starš), čas in vrsta, nikoli vsebina pogovora. Učenec to ve vnaprej
 // (zasebnost in nastavitve), ne iz okna ob stiski. Stikalo EVKLID_STISKA_STARSI=0 obvestila staršem izklopi.
-import { BRAND } from "./brand.js";
-import { Mailer, layout, esc, button } from "./accounts/email.js";
-import { emailList } from "./accounts/pilot-meja.js";
-import { seal, unseal, openFlag, openPregled, sealPregled } from "./varnost/crypto-polje.js";
-import { audit } from "./varnost/dnevnik-dostopov.js";
-import { messageCode } from "./pilot/reports.js";
-import { IKONE_HEAD } from "./jedro/ikone.js";
-import { stevilke } from "../public/nujno.js";
+import { BRAND } from "../brand.js";
+import { Mailer, layout, esc, button } from "../accounts/email.js";
+import { emailList } from "../accounts/pilot-meja.js";
+import { seal, unseal, openFlag, openPregled, sealPregled } from "../varnost/crypto-polje.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
+import { messageCode } from "../pilot/reports.js";
+import { IKONE_HEAD } from "../jedro/ikone.js";
+import { stevilke } from "../../public/nujno.js";
 
 const KV_KEY = "stiska_obvestilo";
 const MIN = 60 * 1000;
@@ -36,7 +36,7 @@ export const ROK_UR = 24;
 const NAJVEC_V_EMAILU = 20;
 export const POT = "/api/admin/stiske";
 
-// Vrsta varnostnega okna (server/nujno.js) → opis in stopnja. Brez vrste (stare oznake): neznana.
+// Vrsta varnostnega okna (server/instruktor/nujno.js) → opis in stopnja. Brez vrste (stare oznake): neznana.
 export const VRSTE = {
   zdravje: { opis: "nujni primer (zdravje)", stopnja: "nujno (112)", red: 3 },
   nevarnost: { opis: "nevarnost (požar, plin …)", stopnja: "nujno (112)", red: 3 },

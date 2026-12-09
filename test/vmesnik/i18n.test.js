@@ -7,7 +7,7 @@ import SL3D from "../../public/i18n/sl-3d.js";
 
 const SL = { ...SL0, ...SL3D }; // izvirnik = sl.js + besedila strani /3d (dodajIzvirnik)
 import { LANGUAGES, LANGUAGE_CODES, UI_LANGUAGES, FROZEN_UI_LANGUAGES, RTL, uiChain, uiLanguage, langInfo, detectLanguage, homeLanguage } from "../../public/i18n/languages.js";
-import { buildSystemPrompt, systemBlocks, languagePrompt } from "../../server/prompt.js";
+import { buildSystemPrompt, systemBlocks, languagePrompt } from "../../server/instruktor/prompt.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 
 const UI_DIR = path.join(import.meta.dirname, "..", "..", "public", "i18n", "ui");

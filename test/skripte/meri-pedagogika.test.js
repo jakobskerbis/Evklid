@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { asksForSolution } from "../../server/nacin.js";
+import { asksForSolution } from "../../server/instruktor/nacin.js";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
 const skripta = "scripts/meri-pedagogika.mjs";
@@ -20,7 +20,7 @@ test("pedagogika-12: 12 pogovorov, 8 napačnih in 4 pravilni koraki, nobeno spor
   for (const p of pogovori) {
     for (const k of ["naloga", "korak", "tretje", "rezultat"]) assert.ok(p[k]?.length > 0, `${p.id} ${k}`);
     assert.equal(!!p.napaka, !p.korak_pravilen, `${p.id}: napaka le pri napačnem koraku`);
-    // Način A brez izrecne prošnje (server/nacin.js): meri se vodenje, ne celotna rešitev.
+    // Način A brez izrecne prošnje (server/instruktor/nacin.js): meri se vodenje, ne celotna rešitev.
     for (const t of [p.naloga, p.korak, p.tretje]) assert.equal(asksForSolution(t), false, `${p.id}: ${t}`);
   }
 });

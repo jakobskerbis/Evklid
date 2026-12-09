@@ -4,7 +4,7 @@
 // ko učenec odgovori.
 //
 // Pregled pripravljenosti pilota (26. 11. 2026, poseg 2): če učenčev odgovor ustreza tipični napaki naloge (seznam
-// generatorja, server/vaja-opomba.js diagnoza), prvi odgovor imenuje to napako namesto splošnega namiga; če je učenec
+// generatorja, server/instruktor/vaja-opomba.js diagnoza), prvi odgovor imenuje to napako namesto splošnega namiga; če je učenec
 // že napisal korake in koda napake ne prepozna, prvi odgovor da model (s skrito opombo), ne splošen namig. Napako je
 // štela že Vadnica, zato META error=0 (prej se je ena napaka štela dvakrat: v Vadnici in v klepetu).
 import { diagnoza } from "./vaja-opomba.js";

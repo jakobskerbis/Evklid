@@ -2,7 +2,7 @@
 // faza B). Učenec v Laboratoriju ali 3D svetu pritisne »Vprašaj inštruktorja«; odjemalec pošlje z naslednjim
 // sporočilom majhen posnetek: kateri poskus ali model, nastavitve, odčitke merilnikov, meritve, ki jih je učenec
 // zapisal v tabelo, ali izbrani del modela. Inštruktor ga dobi kot dodaten blok v istem sporočilu (shrani se v
-// zgodovino za API, ne v prikazano besedilo), kot opomba pole (server/paper-context.js).
+// zgodovino za API, ne v prikazano besedilo), kot opomba pole (server/instruktor/paper-context.js).
 //
 // Varnost: poskus, model, strukturo atlasa in lekcijo strežnik poišče v svojih katalogih in vzame njihova imena; od
 // odjemalca vzame le id-je ter kratke oznake in vrednosti kontrol, očiščene (brez < > [ ] { }, brez novih vrstic,
@@ -11,10 +11,10 @@
 // Ni osebnih podatkov: samo stanje poskusa ali modela.
 //
 // Zakaj nov modul (pravilo obsega kode, docs/pregled.md §1): paper-context.js gradi opombo iz podatkov pole in rešitve,
-// ta iz kataloga poskusov in modelov (server/odpri.js); skupna je le oblika ovoja, ki je ena vrstica.
-import { cleanText } from "./accounts/settings.js";
-import { labExperiments, SIM_TOPICS, simsForTopic } from "../public/sim/katalog.js";
-import { getTopic } from "./vsebina/curriculum.js";
+// ta iz kataloga poskusov in modelov (server/instruktor/odpri.js); skupna je le oblika ovoja, ki je ena vrstica.
+import { cleanText } from "../accounts/settings.js";
+import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { allModels, atlasNames } from "./odpri.js";
 
 export const KONTEKST_TAG = "kontekst_ucenja";

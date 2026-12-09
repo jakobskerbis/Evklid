@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, originalFiles, ricFileName, fileMatches, looksLikeRicFile } from "../../public/naloga-pole.js";
 import { PAPERS_SI } from "../../server/izpiti/exam-papers-si.js";
 import { ourPaperIds, loadOurPaper } from "../../server/izpiti/our-papers.js";
-import { paperContext } from "../../server/paper-context.js";
+import { paperContext } from "../../server/instruktor/paper-context.js";
 
 const ours = ourPaperIds();
 const catalog = PAPERS_SI.map((e) => (ours.has(e.id) ? { ...e, ours: true } : e));

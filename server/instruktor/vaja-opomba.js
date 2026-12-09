@@ -3,11 +3,11 @@
 // diagnozo učenčevega odgovora po seznamu tipičnih napak naloge (answer.mistakes, answer.why), ki jih ima generator.
 // Pregled pripravljenosti pilota 26. 11. 2026, poseg 2: inštruktor rešitve ne ugiba, prvi namig imenuje prav tisto
 // napako, ki jo koda prepozna (kjer je ne, ne ugiba).
-import { NOTE_TAG } from "./live-check.js";
-import { checkAnswer, fmt } from "./practice/check.js";
-import * as MATH from "../public/graph/math.js";
-import { ONE_SHOT } from "./napredek/progress.js";
-import { optionsAreTex } from "./practice/index.js";
+import { NOTE_TAG } from "../live-check.js";
+import { checkAnswer, fmt } from "../practice/check.js";
+import * as MATH from "../../public/graph/math.js";
+import { ONE_SHOT } from "../napredek/progress.js";
+import { optionsAreTex } from "../practice/index.js";
 
 // Naloga z enim poskusom (preizkus, tekmovanje, test predznanja), ki še ni oddana: brez pomoči in brez rezultata.
 export const oddajaOdprta = (task) => !!task && ONE_SHOT.includes(task.mode) && !task.solved && !(task.attempts >= 1);

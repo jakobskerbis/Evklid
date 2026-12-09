@@ -11,7 +11,7 @@
 //
 // Trditev v besedilu = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …). Status trditve:
 //   numericno     server/lesson-math.js (checkArithmetic) je preračunal vse relacije formule s plavajočo vejico, ali pa
-//                 simbolno enakost potrdi preizkus z naključnimi števili (server/lesson-identity.js)
+//                 simbolno enakost potrdi preizkus z naključnimi števili (server/preverjanje/lesson-identity.js)
 //   delno         preračunal je le del relacij (ostale so simbolne)
 //   napaka        preračun se ne izide
 //   nepreverjeno  noben preverjevalnik je ne potrdi (simbolni koraki, besedne trditve, vrstice z »približno« …)
@@ -26,7 +26,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { checkArithmetic } from "../server/lesson-math.js";
-import { checkIdentities } from "../server/lesson-identity.js";
+import { checkIdentities } from "../server/preverjanje/lesson-identity.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LEKCIJE = join(ROOT, "content/lessons");
@@ -54,7 +54,7 @@ export function statusFormule(tex, vrstica = "", prejsnja = null) {
   const r = checkArithmetic(`${besede} $${t}$`);
   if (r.mismatches.length) return "napaka";
   if (r.checked) return r.checked >= n ? "numericno" : "delno";
-  // simbolna enakost: server/lesson-identity.js vstavi naključna števila (CI lekcij). Brez okolice lekcije (definicije,
+  // simbolna enakost: server/preverjanje/lesson-identity.js vstavi naključna števila (CI lekcij). Brez okolice lekcije (definicije,
   // »enačba«) neujemanje ni dokaz napake (enačba ni identiteta), zato šteje le potrditev.
   const id = checkIdentities(`${besede} $${t}$`);
   if (!id.checked || id.mismatches.length) return "nepreverjeno";
@@ -298,7 +298,7 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
   v.push("", "## Metoda");
   v.push(`- Ukaz: \`${ukaz || "node scripts/popis-pokritosti.mjs"}\``);
   v.push(`- Commit: \`${commit}\` (veja PR; vsebina je enaka kot na \`main\` po združitvi); skripta ne kliče modela AI${okolje ? `; ${okolje}` : ""}${m.izpadi_cas ? `; zahtev SymPy brez odgovora: ${m.izpadi_cas}` : ""}`);
-  v.push("- Trditev = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …); vrstica RACUN = ena trditev. Status: preračun server/lesson-math.js (numerično, delno, napaka); simbolna enakost, ki jo potrdi preizkus z naključnimi števili server/lesson-identity.js, je numerično (neujemanje brez okolice lekcije ne šteje kot napaka, ker je lahko enačba); RACUN: SymPy z načinom (izračunano ali numerično), uravnotežena enačba izračunano, molska masa z dopustom numerično.");
+  v.push("- Trditev = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …); vrstica RACUN = ena trditev. Status: preračun server/lesson-math.js (numerično, delno, napaka); simbolna enakost, ki jo potrdi preizkus z naključnimi števili server/preverjanje/lesson-identity.js, je numerično (neujemanje brez okolice lekcije ne šteje kot napaka, ker je lahko enačba); RACUN: SymPy z načinom (izračunano ali numerično), uravnotežena enačba izračunano, molska masa z dopustom numerično.");
   v.push("- Izločeno in našteto posebej: namerno napačne (»Pogoste napake« v celoti, napačne možnosti v »Preveri se« in njihova pojasnila ~, »mistake« in napačne izbire na polah) in vprašanja (? v »Preveri se«: podatek naloge, ne trditev).");
   v.push("", "## Izidi", "", "| # | Mesto | Enota trditve | Trditev | V celoti | Delno | Napaka | Nepreverjeno | Izračunano / numerično | Izločene: namerno napačne / vprašanja | Preverjanje danes | Obseg |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const x of MESTA) {

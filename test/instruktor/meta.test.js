@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMeta, stripMeta, createStreamFilter, stripLeadPhrase } from "../../server/meta.js";
-import { buildSystemPrompt } from "../../server/prompt.js";
+import { parseMeta, stripMeta, createStreamFilter, stripLeadPhrase } from "../../server/instruktor/meta.js";
+import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 
 test("parseMeta reads quoted topics and validates enums", () => {
@@ -45,7 +45,7 @@ test("buildSystemPrompt fills placeholders and keeps LaTeX braces", () => {
 });
 
 test("flashcard blocks are parsed, stripped and never streamed", async () => {
-  const { parseCards } = await import("../../server/meta.js");
+  const { parseCards } = await import("../../server/instruktor/meta.js");
   const full =
     "Hitrost je pot na čas.\n\n> 📌 **Zapomni si:** $v = s/t$\n" +
     "<<KARTICA\nV: Kako izračunaš povprečno hitrost?\nO: $v = \\frac{s}{t}$, pot deljeno s časom; enota $\\mathrm{m/s}$.\n>>\n" +
@@ -133,7 +133,7 @@ test("stripMeta keeps the fences of a real code block and strips only the block 
 });
 
 test("ostanki oznak kode okoli strojnih blokov ne ostanejo v odgovoru; pravi bloki kode ostanejo (meritev 21. 11.)", async () => {
-  const { replyText } = await import("../../server/meta.js");
+  const { replyText } = await import("../../server/instruktor/meta.js");
   const meta = '<<META subject=MAT topic="x" error=0 mode=A flag=none done=0>>';
   const izbire = '<<IZBIRE ["0,7", "0,9"]>>';
   const tok = (v) => {
@@ -175,7 +175,7 @@ test("ostanki oznak kode okoli strojnih blokov ne ostanejo v odgovoru; pravi blo
 // Meritev 1. 12. 2026 (astra-07, brezplačni način): »Dobro vprašanje, {{IME}}. Kako …« je po odstranitvi uvodne fraze
 // ostal »Ana. Kako …«. Nagovor, ki bi ostal sam, gre z uvodno frazo; nagovor, ki nadaljuje stavek, ostane.
 test("uvodna fraza z nagovorom po imenu: osamljen nagovor izgine, pretočeno = končno", async () => {
-  const { replyText } = await import("../../server/meta.js");
+  const { replyText } = await import("../../server/instruktor/meta.js");
   const { withName } = await import("../../server/varnost/ime-oznaka.js");
   const primeri = [
     ["Dobro vprašanje, {{IME}}. Kako bi začela?", "Kako bi začela?"],

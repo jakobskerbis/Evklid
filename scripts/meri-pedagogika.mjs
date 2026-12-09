@@ -8,7 +8,7 @@
 // Ne piše v pravo bazo in ne v docs/. Ustavi se, preden bi strošek presegel --max-usd.
 //   node scripts/meri-pedagogika.mjs [--max-usd 2] [--nacin think|chat] [--kandidat] [--suho] [--preizkus]
 //   --kandidat  kandidat prompta (EVKLID_INSTRUKTOR_KANDIDAT=1: prompts/system_prompt-kandidat.md; popravka besedila iz
-//               server/instruktor-kandidat.js sta od 21. 11. 2026 vklopljena v obeh različicah, zato izidi pred tem dnem
+//               server/instruktor/instruktor-kandidat.js sta od 21. 11. 2026 vklopljena v obeh različicah, zato izidi pred tem dnem
 //               brez argumenta niso neposredno primerljivi); izid v data/meri-pedagogika-kandidat.json z "kandidat": true,
 //               za primerjavo pred/po z zagonom brez argumenta (j 21. 11. 2026: primerjavo vidi, preden gre v produkcijo)
 //   --suho      samo ocena najslabšega stroška, brez klica modela (0 $)
@@ -70,8 +70,8 @@ process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 process.env.EVKLID_LIVE_REVIEW_TIMEOUT_MS = "300000";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
-const { isMockMode, modeParams, MODEL_MID, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
+const { buildSystemPrompt, templatePath } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, MODEL_MID, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 

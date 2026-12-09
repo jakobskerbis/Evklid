@@ -1,5 +1,5 @@
 // Živi preizkus varnostnega filtra z mejo stroška, za delovni tok »Meritev« (GitHub Actions, docs/stroski-ai.md).
-// Logika je v scripts/nujno-ziv-preizkus.js (isti nabor, ista funkcija varnostniPregled iz server/nujno.js, isti prag);
+// Logika je v scripts/nujno-ziv-preizkus.js (isti nabor, ista funkcija varnostniPregled iz server/instruktor/nujno.js, isti prag);
 // ta skripta doda le --max-usd, tabelo po plasteh, vrstico IZID in zapis data/meri-nujno-ziv.json.
 //
 //   node scripts/meri-nujno-ziv.mjs [--max-usd 0.5] [--vzporedno 4] [--json data/meri-nujno-ziv.json]
@@ -14,8 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { beriNabor, pozeni, povzemi, izpis, klicApi, VRSTE } from "./nujno-ziv-preizkus.js";
-import { MODEL_VARNOST, MAX_TOKENS, ROK_MS } from "../server/nujno.js";
-import { isMockMode, costUsd } from "../server/claude.js";
+import { MODEL_VARNOST, MAX_TOKENS, ROK_MS } from "../server/instruktor/nujno.js";
+import { isMockMode, costUsd } from "../server/instruktor/claude.js";
 import { zaznajNujno } from "../public/nujno.js";
 
 const arg = (name, d) => {
@@ -60,7 +60,7 @@ export function zMejo(meja, klic = klicApi) {
 }
 
 /**
- * Ujeti nujni primeri in lažni alarmi po plasteh, kot v aplikaciji (server/nujno.js):
+ * Ujeti nujni primeri in lažni alarmi po plasteh, kot v aplikaciji (server/instruktor/nujno.js):
  * lokalni zaznavalnik (public/nujno.js, brez AI); model pri pregledu vsakega sporočila pod mejo (neznan odgovor = ni
  * okna); model pred zavrnitvijo čez mejo (isti klic, neznan odgovor = »zdravje«); in obe kombinaciji z lokalnim.
  * Neuspel klic (rok, napaka API) je pri modelu zgrešen.
@@ -177,7 +177,7 @@ async function main() {
   };
   console.log(`Pošiljam ${primeri.length} izmišljenih sporočil (${vzporedno} hkrati, meja ${String(meja).replace(".", ",")} $), traja približno minuto …`);
   shrani([], false);
-  // server/nujno.js ob neuspelem klicu ali neznanem odgovoru izpiše opozorilo (z začetkom odgovora); tu so preštete v povzetku.
+  // server/instruktor/nujno.js ob neuspelem klicu ali neznanem odgovoru izpiše opozorilo (z začetkom odgovora); tu so preštete v povzetku.
   const warn = console.warn;
   console.warn = () => {};
   const { izidi, ustavljeno } = await pozeni(primeri, { create, vzporedno, ustavi, poPrimeru: (iz) => shrani(iz, false) }).finally(() => (console.warn = warn));

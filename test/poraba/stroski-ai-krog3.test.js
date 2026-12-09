@@ -34,7 +34,7 @@ test("S5: poraba izbrisanega profila brez dela, ki ga je plačal kredit (ni dvoj
 });
 
 test("A1: Haiku 5.5 nad 100k žetonov poziva 5× cena (zapis in rezerva); dolg pogovor gre pod prag", async () => {
-  const { costUsd } = await import("../../server/claude.js");
+  const { costUsd } = await import("../../server/instruktor/claude.js");
   const { callMaxUsd, fitLongPrompt, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const short = costUsd("claude-haiku-5-5", { input_tokens: 90_000, output_tokens: 1000 });
   assert.ok(Math.abs(short - (90_000 * 0.1 + 1000 * 0.5) / 1e6) < 1e-12);
@@ -49,7 +49,7 @@ test("A1: Haiku 5.5 nad 100k žetonov poziva 5× cena (zapis in rezerva); dolg p
 });
 
 test("S6: zavrnjen poskus pred nadomestnim modelom je plačan posebej; rezerva Sonneta/Opusa za dva klica", async () => {
-  const { costUsd, fallbackExtraUsd, addUsage } = await import("../../server/claude.js");
+  const { costUsd, fallbackExtraUsd, addUsage } = await import("../../server/instruktor/claude.js");
   const { replyReserveUsd, callMaxUsd } = await import("../../server/poraba/meje-ai.js");
   const usage = {
     input_tokens: 400, output_tokens: 200,
@@ -181,7 +181,7 @@ test("B3: DDV pri plačilu v evrih je največ od Slovenije in države kupca (LU 
 });
 
 test("K3-7: dolga cena Haikuja po klicu, ne po seštevku krogov orodij", async () => {
-  const { costUsd, addUsage } = await import("../../server/claude.js");
+  const { costUsd, addUsage } = await import("../../server/instruktor/claude.js");
   const round = { input_tokens: 40_000, output_tokens: 1000 };
   const one = { ...round, cost_usd_exact: costUsd("claude-haiku-5-5", round) };
   const sum = addUsage(addUsage(addUsage(null, one), one), one);

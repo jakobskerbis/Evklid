@@ -4,9 +4,9 @@
 // opombo v prvem sporočilu. Tako razlaga z istimi oznakami in postopki kot učbenik in lahko učenca nanj
 // napoti. Brez klica modela in brez zunanjih storitev: iskanje po besedah s težo redkosti (IDF).
 // Opomba je del shranjenega sporočila, zato se začetek zgodovine ne spreminja (predpomnilnik ostane).
-import { listPaths, topicOrder } from "./vsebina/curriculum.js";
-import { stopnja } from "../public/stopnja.js";
-import { loadLesson, expandFormulaBlocks } from "./vsebina/textbook.js";
+import { listPaths, topicOrder } from "../vsebina/curriculum.js";
+import { stopnja } from "../../public/stopnja.js";
+import { loadLesson, expandFormulaBlocks } from "../vsebina/textbook.js";
 
 export const LESSON_TAG = "lekcija_ucbenika";
 export const LESSON_NOTE_HEAD = `<${LESSON_TAG}>`;
@@ -176,7 +176,7 @@ export function rankLessons(text, settings) {
 
 // Skrita opomba za inštruktorja (kot opomba pole): povzetek lekcije in kje jo učenec najde.
 // mode: način učenca (A/B); pri B (celotna rešitev) opomba ne zadrži rešitve (j 14. 11.); B1 = način A, a učenec v tem
-// sporočilu izrecno prosi za rešitev (server/nacin.js asksForSolution).
+// sporočilu izrecno prosi za rešitev (server/instruktor/nacin.js asksForSolution).
 export function lessonNote(hit, mode = "A") {
   if (!hit) return "";
   const pace =

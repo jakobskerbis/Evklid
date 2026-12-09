@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 import { presolve, isClaim, givesVerdict } from "../../server/live-check.js";
 import { stepVerdict, arithmeticErrors, verdictIgnored, texBraces } from "../../server/sodba-koraka.js";
 import { reviewVerdict } from "../../server/live-check.js";

@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createStreamFilter } from "../../server/meta.js";
+import { createStreamFilter } from "../../server/instruktor/meta.js";
 
 // Besedilo pred klicem orodja (»Želi zeleno barvo. Najbolj smiselno je …«) ni odgovor (j, 17. 11. 2026, posnetek).
 test("streamReply: text written before a tool call is retracted, only the answer after the tool stays", async () => {
-  const { streamReply, getClient } = await import("../../server/claude.js");
+  const { streamReply, getClient } = await import("../../server/instruktor/claude.js");
   const keep = { key: process.env.ANTHROPIC_API_KEY, mock: process.env.EVKLID_MOCK };
   process.env.ANTHROPIC_API_KEY = "sk-ant-test";
   delete process.env.EVKLID_MOCK;

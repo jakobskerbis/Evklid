@@ -14,7 +14,7 @@ on:
     paths:
       - "content/lessons/**"
       - "prompts/system_prompt.md"
-      - "server/prompt.js"
+      - "server/instruktor/prompt.js"
       - "server/live-check.js"
       # Združitev te spremembe shrani izhodišče, da je izmerjena že prva naslednja sprememba lekcij.
       - ".github/workflows/meritev-po-objavi.yml"

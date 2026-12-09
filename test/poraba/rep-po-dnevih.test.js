@@ -8,7 +8,7 @@ import { openDb } from "../../server/db.js";
 import { Usage, BLOCK_TEXT } from "../../server/poraba/usage.js";
 import { freeStudentMonthlyUsd } from "../../server/accounts/plans.js";
 import { callMaxUsd } from "../../server/poraba/meje-ai.js";
-import { MODEL, MAX_TOKENS } from "../../server/claude.js";
+import { MODEL, MAX_TOKENS } from "../../server/instruktor/claude.js";
 
 const DAY = 86_400_000;
 const sqlTime = (ms) => new Date(ms).toISOString().slice(0, 19).replace("T", " ");

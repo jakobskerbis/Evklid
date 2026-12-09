@@ -359,7 +359,7 @@ test("tekmovanja: po izteku časa odgovor ne šteje", () => {
 });
 
 test("prior-knowledge pretest: three levels, one try, skip = not known, sets level and tutor tier", async () => {
-  const { studentResults } = await import("../../server/results.js");
+  const { studentResults } = await import("../../server/instruktor/results.js");
   const { store, p, s } = setup();
   let out = p.startPretest(s.id, TOPIC);
   assert.equal(out.total, 3);
