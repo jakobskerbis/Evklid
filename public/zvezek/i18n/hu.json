@@ -228,7 +228,6 @@
   "zv.eink": "E-papír (fekete-fehér e-olvasókhoz)",
   "zv.eink.on": "E-papír: fekete-fehér, árnyékok és animációk nélkül.",
   "zv.eink.off": "E-papír kikapcsolva: újra színes.",
-  "zv.card.set": "Füzet: {name}",
   "zv.card.front": "Keresd meg a hibát, és írd le a helyes lépést:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Keresd meg a hibát, és csináld meg újra a lépést.",
   "zv.card.added": "A hibás lépés most az ismétlőkártyáid között van.",
@@ -364,5 +363,11 @@
   "zv.pen.nalivno": "Töltőtoll",
   "zv.pen.svincnik": "Ceruza",
   "zv.sel.fill": "Alakzat kitöltése vagy a kitöltés törlése",
-  "zv.sel.fillNone": "Csak zárt, kiegyenesített alakzatot tölthetsz ki. Rajzold meg, és a végén tartsd egy helyben a tollat, hogy kiegyenesedjen."
+  "zv.sel.fillNone": "Csak zárt, kiegyenesített alakzatot tölthetsz ki. Rajzold meg, és a végén tartsd egy helyben a tollat, hogy kiegyenesedjen.",
+  "zv.search.parentOff": "A kézírásban való keresés ki van kapcsolva. A szülő a Fiók lapon kapcsolhatja be. A fülek és Evklid jegyzetei így is kereshetők.",
+  "zv.parent.title": "Keresés a kézírásban a Füzetben",
+  "zv.parent.desc": "Hogy gyermeke a Füzetben a saját kézírásában kereshessen, Evklid minden módosított oldalt elküld az Anthropic mesterségesintelligencia-szolgáltatónak, amely a kézírást szöveggé írja át. Az átirat titkosított, és csak a keresést szolgálja. 15 év alatt ki van kapcsolva, amíg Ön be nem kapcsolja; kikapcsoláskor a már elkészült átiratokat töröljük. Az írás és minden más a Füzetben mindig működik.",
+  "zv.parent.allow": "Kézírásban való keresés engedélyezése",
+  "zv.parent.over15": "15 éves vagy idősebb: nincs szükség engedélyre.",
+  "zv.parent.saved": "Mentve."
 }

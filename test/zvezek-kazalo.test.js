@@ -52,6 +52,9 @@ test("kazalo: strani z jezički po vrsti, okence z ubežanim imenom, brez urejan
   const branje = htmlKazala(strani, 1, { esc, t, samoBranje: true });
   assert.ok(!branje.includes("<fieldset") && branje.includes("data-zv-na-stran"));
   assert.ok(htmlKazala([{}], 0, { esc, t }).includes("zv.toc.empty"));
+  // iskanje po rokopisu izklopljeno (pod 15 let brez vklopa starša, j 9. 12. 2026): kratko pojasnilo nad zadetki
+  assert.ok(!h.includes("data-zv-brez-rokopisa"));
+  assert.ok(htmlKazala(strani, 1, { esc, t, brezRokopisa: true }).includes('data-zv-brez-rokopisa>zv.search.parentOff<'));
 });
 
 test("iskanje po zvezku (ideja 15): vse besede, brez strešic in velikih črk, viri in odlomki", () => {
