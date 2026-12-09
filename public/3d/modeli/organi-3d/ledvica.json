@@ -1,12 +1,12 @@
 {
  "organ": "ledvica",
- "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod, ledvični žili, nadledvična žleza); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod); ledvični meh s čašicami, ledvična vena in arterija z vejami ter nadledvična žleza so lastna geometrija Evklid (scripts/atlas/ledvica-sinus.py, nadledvicnica_lastna v izvozi-organe.py); izvoz scripts/atlas/izvozi-organe.py",
  "tkiva": {
   "ovojnica": {
-   "hrap": 0.5,
-   "lak": 0.38,
-   "lakHrap": 0.34,
-   "sijaj": 0.22,
+   "hrap": 0.8,
+   "lak": 0,
+   "lakHrap": 0.48,
+   "sijaj": 0.03,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 70,
@@ -15,7 +15,7 @@
    "rob": 0.2,
    "robBarva": "#ff8070",
    "relief": 0.25,
-   "lise": 0.18,
+   "lise": 0.3,
    "liseBarva": "#c06050",
    "rez": "#b8634a",
    "senca": 0.3,
@@ -36,25 +36,26 @@
    "rezZarki": {
     "sredisce": [
      0.004,
-     -0.006,
-     -0.005
+     -0.02316,
+     0.00084
     ],
     "sredisce2": [
      0.004,
-     0.026,
-     -0.005
+     0.00884,
+     0.00084
     ],
     "gostota": 60,
     "moc": 0.18,
     "barva": "#d2917a",
-    "visina": 0.15
+    "visina": 0.15,
+    "notranjaMoc": 0
    },
    "zile": 0.4,
    "zileSirina": 0.00022,
    "zileBarva": "#5e1a18",
    "rezPresek": {
     "vrsta": -1,
-    "ovoj": true,
+    "trak": true,
     "rob": 0.0007,
     "robBarva": "#e3cdb8"
    },
@@ -63,143 +64,143 @@
     "osnovaDel": "skorja",
     "seznam": [
      [
-      0.00548,
-      0.03222,
-      -0.005,
-      -0.9903,
-      0.1392,
-      0,
-      0.0185,
-      0.5,
-      0.0022
-     ],
-     [
-      0.00808,
-      0.0322,
-      -0.005,
-      -0.4384,
-      0.8988,
-      0,
-      0.0139,
-      0.42,
-      0.0022
-     ],
-     [
-      0.01105,
-      0.03035,
-      -0.005,
-      0.3746,
-      0.9272,
-      0,
-      0.0122,
-      0.42,
-      0.0022
-     ],
-     [
-      0.00937,
-      0.02769,
-      -0.005,
-      0.9135,
-      0.4067,
-      0,
-      0.015,
-      0.42,
-      0.0022
-     ],
-     [
-      0.01461,
-      0.01589,
-      -0.005,
-      0.9945,
-      0.1045,
+      0.00199,
+      0.01756,
+      0.00084,
+      -0.4983,
+      0.867,
       0,
       0.0149,
-      0.55,
-      0.0022
+      0.42,
+      0.0019
      ],
      [
-      0.01067,
-      0.01081,
-      -0.005,
-      0.9135,
-      -0.4067,
+      0.01041,
+      0.02126,
+      0.00084,
+      0.4983,
+      0.867,
       0,
-      0.018,
-      0.55,
-      0.0022
+      0.0084,
+      0.42,
+      0.0019
      ],
      [
-      0.01161,
-      -0.00177,
-      -0.005,
-      0.6428,
-      -0.766,
+      0.01292,
+      0.01358,
+      0.00084,
+      0.9243,
+      0.3818,
       0,
-      0.0164,
-      0.55,
-      0.0022
+      0.0119,
+      0.42,
+      0.0019
      ],
      [
-      0.01019,
-      -0.00751,
-      -0.005,
-      0.1045,
-      -0.9945,
+      0.01596,
+      -0.00004,
+      0.00084,
+      0.9988,
+      -0.0499,
       0,
-      0.0171,
-      0.5,
-      0.0022
+      0.0117,
+      0.42,
+      0.0019
      ],
      [
-      0.00973,
-      -0.00762,
-      -0.005,
-      -0.6157,
-      -0.788,
+      0.01227,
+      -0.0117,
+      0.00084,
+      0.9243,
+      -0.3818,
       0,
-      0.0114,
-      0.5,
-      0.0022
+      0.0147,
+      0.42,
+      0.0019
+     ],
+     [
+      0.01195,
+      -0.01936,
+      0.00084,
+      0.4512,
+      -0.8924,
+      0,
+      0.0142,
+      0.42,
+      0.0019
+     ],
+     [
+      0.00591,
+      -0.02431,
+      0.00084,
+      -0.3987,
+      -0.9171,
+      0,
+      0.0103,
+      0.42,
+      0.0019
      ]
     ],
-    "barva": "#8a2f2c",
-    "notranja": "#d8a08a",
-    "proge": "#cf8a76",
-    "gostota": 46,
-    "moc": 0.55,
+    "barva": "#7e2624",
+    "notranja": "#b2665a",
+    "proge": "#d9937e",
+    "gostota": 58,
+    "moc": 0.8,
     "zile": 0.3,
     "zileBarva": "#6e2420",
-    "val": 0.0016,
+    "val": 0.0005,
     "visina": 0.3,
-    "mehko": 0.0009,
-    "zaobljeno": 0.005,
+    "mehko": 0.00012,
+    "zaobljeno": 0.0035,
     "sinus": {
      "del": "ovojnica",
      "kapsule": [
       [
        0.004,
-       -0.006,
-       -0.005,
+       -0.02316,
+       0.00084,
        0.004,
-       0.026,
-       -0.005,
+       0.00884,
+       0.00084,
        0.0088
       ],
       [
        0.002,
-       0.005,
-       -0.005,
+       -0.01216,
+       0.00084,
        -0.02,
-       0.012,
-       -0.005,
+       -0.00516,
+       0.00084,
        0.0125
       ]
      ],
      "barva": "#e0c27c",
      "pretini": "#b89a5a",
      "mera": 0.0016,
-     "zile": 0.55,
-     "zileMera": 0.0045
+     "zile": 0,
+     "zileMera": 0.0045,
+     "zareza": [
+      -0.0075,
+      0.0001,
+      0.00084,
+      0.0015,
+      -0.0254,
+      0.00084,
+      0.0012,
+      0.0014,
+      0.8
+     ]
+    },
+    "notranjaR0": 0.1,
+    "notranjaR1": 0.3,
+    "locne": {
+     "odmik": 0.00045,
+     "razmik": 0.00045,
+     "sirina": 0.00017,
+     "od": 0.34,
+     "arterija": "#b0302a",
+     "vena": "#4a4f9a",
+     "moc": 0.85
     }
    },
    "celice": [
@@ -214,9 +215,9 @@
   },
   "skorja": {
    "hrap": 0.34,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.3,
+   "lakHrap": 0.35,
+   "sijaj": 0.2,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 70,
@@ -238,18 +239,19 @@
    "rezZarki": {
     "sredisce": [
      0.004,
-     -0.006,
-     -0.005
+     -0.02316,
+     0.00084
     ],
     "sredisce2": [
      0.004,
-     0.026,
-     -0.005
+     0.00884,
+     0.00084
     ],
     "gostota": 60,
     "moc": 0.18,
     "barva": "#d2917a",
-    "visina": 0.15
+    "visina": 0.15,
+    "notranjaMoc": 0
    },
    "rezPresek": {
     "vrsta": 0,
@@ -261,123 +263,112 @@
     "osnovaDel": "skorja",
     "seznam": [
      [
-      0.00548,
-      0.03222,
-      -0.005,
-      -0.9903,
-      0.1392,
-      0,
-      0.0185,
-      0.5,
-      0.0022
-     ],
-     [
-      0.00808,
-      0.0322,
-      -0.005,
-      -0.4384,
-      0.8988,
-      0,
-      0.0139,
-      0.42,
-      0.0022
-     ],
-     [
-      0.01105,
-      0.03035,
-      -0.005,
-      0.3746,
-      0.9272,
-      0,
-      0.0122,
-      0.42,
-      0.0022
-     ],
-     [
-      0.00937,
-      0.02769,
-      -0.005,
-      0.9135,
-      0.4067,
-      0,
-      0.015,
-      0.42,
-      0.0022
-     ],
-     [
-      0.01461,
-      0.01589,
-      -0.005,
-      0.9945,
-      0.1045,
+      0.00199,
+      0.01756,
+      0.00084,
+      -0.4983,
+      0.867,
       0,
       0.0149,
-      0.55,
-      0.0022
+      0.42,
+      0.0019
      ],
      [
-      0.01067,
-      0.01081,
-      -0.005,
-      0.9135,
-      -0.4067,
+      0.01041,
+      0.02126,
+      0.00084,
+      0.4983,
+      0.867,
       0,
-      0.018,
-      0.55,
-      0.0022
+      0.0084,
+      0.42,
+      0.0019
      ],
      [
-      0.01161,
-      -0.00177,
-      -0.005,
-      0.6428,
-      -0.766,
+      0.01292,
+      0.01358,
+      0.00084,
+      0.9243,
+      0.3818,
       0,
-      0.0164,
-      0.55,
-      0.0022
+      0.0119,
+      0.42,
+      0.0019
      ],
      [
-      0.01019,
-      -0.00751,
-      -0.005,
-      0.1045,
-      -0.9945,
+      0.01596,
+      -0.00004,
+      0.00084,
+      0.9988,
+      -0.0499,
       0,
-      0.0171,
-      0.5,
-      0.0022
+      0.0117,
+      0.42,
+      0.0019
      ],
      [
-      0.00973,
-      -0.00762,
-      -0.005,
-      -0.6157,
-      -0.788,
+      0.01227,
+      -0.0117,
+      0.00084,
+      0.9243,
+      -0.3818,
       0,
-      0.0114,
-      0.5,
-      0.0022
+      0.0147,
+      0.42,
+      0.0019
+     ],
+     [
+      0.01195,
+      -0.01936,
+      0.00084,
+      0.4512,
+      -0.8924,
+      0,
+      0.0142,
+      0.42,
+      0.0019
+     ],
+     [
+      0.00591,
+      -0.02431,
+      0.00084,
+      -0.3987,
+      -0.9171,
+      0,
+      0.0103,
+      0.42,
+      0.0019
      ]
     ],
-    "barva": "#8a2f2c",
-    "notranja": "#d8a08a",
-    "proge": "#cf8a76",
-    "gostota": 46,
-    "moc": 0.55,
+    "barva": "#7e2624",
+    "notranja": "#b86e5e",
+    "proge": "#d9937e",
+    "gostota": 58,
+    "moc": 0.8,
     "zile": 0.3,
     "zileBarva": "#6e2420",
-    "val": 0.0016,
+    "val": 0.0005,
     "visina": 0.3,
-    "mehko": 0.0009,
-    "zaobljeno": 0.005
+    "mehko": 0.00012,
+    "zaobljeno": 0.0035,
+    "notranjaR0": 0.1,
+    "notranjaR1": 0.32,
+    "locne": {
+     "odmik": 0.00045,
+     "razmik": 0.00045,
+     "sirina": 0.00017,
+     "od": 0.34,
+     "arterija": "#b0302a",
+     "vena": "#4a4f9a",
+     "moc": 0.85
+    }
    }
   },
   "piramida": {
    "hrap": 0.34,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.3,
+   "lakHrap": 0.35,
+   "sijaj": 0.2,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 70,
@@ -389,13 +380,13 @@
   },
   "papila": {
    "hrap": 0.34,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.12,
+   "lakHrap": 0.35,
+   "sijaj": 0.08,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 70,
-   "barva": "#c48676",
+   "barva": "#a65a4c",
    "rez": "#c48676",
    "sijajBarva": "#ffd0c0",
    "mapa": false,
@@ -404,9 +395,9 @@
   },
   "secevod": {
    "hrap": 0.34,
-   "lak": 0.7,
+   "lak": 0.3,
    "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "sijaj": 0.2,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 70,
@@ -416,27 +407,31 @@
    "mapa": false,
    "detajl": true,
    "rezVotlina": {
-    "barva": "#ead6c4",
-    "senca": "#6e4034",
-    "globina": 0.006
+    "barva": "#d9bfa2",
+    "senca": "#6f4a3c",
+    "sencaMoc": 0.8,
+    "globina": 0.0055,
+    "hrap": 0.55,
+    "lak": 0.3,
+    "okolje": 0.25
    },
    "rezPresek": {
     "vrsta": 3,
     "samoRob": true,
-    "rob": 0.0005,
+    "rob": 0.00038,
     "robBarva": "#f0e2cf"
    }
   },
   "arterija": {
-   "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "hrap": 0.5,
+   "lak": 0.22,
+   "lakHrap": 0.45,
+   "sijaj": 0.1,
    "ao": 0.85,
    "zrno": 0.05,
    "f": 70,
    "barva": "#ad2521",
-   "rez": "#e58477",
+   "rez": "#c0453b",
    "sijajBarva": "#ff9a90",
    "rob": 0.2,
    "robBarva": "#ff6458",
@@ -448,22 +443,33 @@
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
-    "luknjaBarva": "#7c1c18",
-    "rob": 0.0003,
-    "robBarva": "#e58477",
-    "stena": 0.0018
-   }
+    "luknjaBarva": "#6a1612",
+    "rob": 0.00006,
+    "robBarva": "#6e1612",
+    "stena": 0.0018,
+    "zleb": {
+     "barva": "#741915",
+     "senca": "#3a0a08",
+     "globina": 0.004,
+     "lak": 0.35,
+     "hrap": 0.5,
+     "okolje": 0.3,
+     "sencaMoc": 0.8
+    }
+   },
+   "orm": false,
+   "normala": 0
   },
   "vena": {
-   "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "hrap": 0.5,
+   "lak": 0.22,
+   "lakHrap": 0.45,
+   "sijaj": 0.1,
    "ao": 0.85,
    "zrno": 0.05,
    "f": 70,
    "barva": "#3f5298",
-   "rez": "#93a3dd",
+   "rez": "#6474c0",
    "sijajBarva": "#9db8ff",
    "rob": 0.18,
    "robBarva": "#6f93ff",
@@ -475,27 +481,44 @@
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
-    "luknjaBarva": "#323f85",
-    "rob": 0.0002,
-    "robBarva": "#93a3dd",
-    "stena": 0.0018
-   }
+    "luknjaBarva": "#25306e",
+    "rob": 0.00006,
+    "robBarva": "#1f2a66",
+    "stena": 0.0018,
+    "zleb": {
+     "barva": "#2a3577",
+     "senca": "#141a44",
+     "globina": 0.004,
+     "lak": 0.35,
+     "hrap": 0.5,
+     "okolje": 0.3,
+     "sencaMoc": 0.8
+    }
+   },
+   "orm": false,
+   "normala": 0
   },
   "nadledvicna": {
    "hrap": 0.34,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.3,
+   "lakHrap": 0.35,
+   "sijaj": 0.2,
    "ao": 0.85,
    "zrno": 0.06,
    "f": 110,
-   "barva": "#d49a3a",
-   "rez": "#c9802c",
+   "barva": "#c9a468",
+   "rez": "#5e3b32",
    "sijajBarva": "#ffe0a0",
-   "lise": 0.2,
-   "liseBarva": "#e8b860",
+   "lise": 0.15,
+   "liseBarva": "#dcc08a",
    "mapa": false,
-   "detajl": true
+   "detajl": true,
+   "rezPresek": {
+    "vrsta": -2,
+    "polno": true,
+    "rob": 0.003,
+    "robBarva": "#d6a640"
+   }
   },
   "meh": {
    "hrap": 0.38,
@@ -505,7 +528,7 @@
    "ao": 0.8,
    "zrno": 0.05,
    "f": 90,
-   "barva": "#ead9b4",
+   "barva": "#dcc6a4",
    "rez": "#eee0c6",
    "sijajBarva": "#ffffff",
    "rob": 0.15,
@@ -513,20 +536,24 @@
    "mapa": false,
    "detajl": true,
    "rezVotlina": {
-    "barva": "#e2c9b6",
-    "senca": "#4a2820",
-    "sencaMoc": 0.92,
-    "globina": 0.006,
-    "hrap": 0.6,
-    "lak": 0.2,
-    "okolje": 0.3
+    "barva": "#a88a72",
+    "senca": "#5e3a30",
+    "sencaMoc": 0.85,
+    "globina": 0.0018,
+    "hrap": 0.55,
+    "lak": 0.3,
+    "okolje": 0.18
    },
    "rezPresek": {
     "vrsta": 3,
     "samoRob": true,
-    "rob": 0.0006,
-    "robBarva": "#f0e2cf"
-   }
+    "rob": 0.00034,
+    "robBarva": "#ece0cc",
+    "skleni": 0.006,
+    "skleniBrezRoba": true
+   },
+   "orm": false,
+   "normala": 0
   }
  },
  "deli": [
@@ -605,9 +632,9 @@
    "ime": "Ledvični meh in čašice",
    "la": "Pelvis renalis, calices renales",
    "barva": "#f2d060",
-   "opisOs": "Votlina, ki zbira seč in ga pošlje naprej.",
-   "opis": "Čašice objemajo papile in zbirajo seč, ki se steka v ledvični meh in naprej v sečevod.",
-   "opisStudij": "7–13 malih čašic se združi v 2–3 velike, te v pelvis renalis; leži v sinus renalis, njegov del zunaj hilusa preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
+   "opisOs": "Votlina, ki zbira seč iz čašic in ga pošlje v sečevod.",
+   "opis": "Male čašice objemajo papile; seč iz malih čašic teče prek velikih čašic v lijakast meh, ta pa ob izstopu iz hilusa preide v sečevod.",
+   "opisStudij": "7–13 malih čašic objema papile (rob čašice ob papili je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
   },
   {
    "id": "secevod",
@@ -627,12 +654,10 @@
    "la": "Arteria renalis",
    "barva": "#ff5a5a",
    "opisOs": "Žila, ki prinese kri v ledvico.",
-   "opis": "Pripelje kri iz aorte; skozi ledvici steče okoli petina vse krvi iz srca.",
-   "opisStudij": "Izhaja iz aorte v višini L1–L2; desna je daljša in poteka za spodnjo votlo veno. Pred hilusom se deli v segmentne arterije (končne arterije, brez anastomoz), naprej interlobarne, arkuatne, interlobularne in vas afferens. Pretok obeh ledvic okoli 1,1 l/min (20 % minutnega volumna).",
+   "opis": "Pripelje kri iz aorte in se v ledvičnem sinusu razveji med piramide do skorje.",
+   "opisStudij": "Izhaja iz aorte v višini L1–L2; desna je daljša in poteka za spodnjo votlo veno. V hilusu se deli v segmentne arterije (končne, brez anastomoz), te v stebrih v interlobarne, ob osnovi piramid v arkuatne, nato interlobularne in vas afferens. Pretok obeh ledvic je ≈ 1,1 l/min (20 % minutnega volumna).",
    "vozlisca": [
-    "Anterior branch of renal artery.l",
-    "Left renal artery",
-    "Posterior branch of renal artery.l"
+    "Renal artery (lastno)"
    ]
   },
   {
@@ -644,7 +669,7 @@
    "opis": "Odvede prečiščeno kri iz ledvice v spodnjo votlo veno.",
    "opisStudij": "Leži pred arterijo; leva je daljša, poteka med aorto in a. mesenterica superior tik pod njenim izstopom (sindrom hrestača) in sprejme levo gonadno ter nadledvično veno. Leva gonadna vena se izliva pravokotno, zato je levostranska varikokela pogostejša.",
    "vozlisca": [
-    "Left renal vein"
+    "Renal vein (lastno)"
    ]
   },
   {
@@ -668,7 +693,7 @@
      0,
      -1
     ],
-    "d": -0.005
+    "d": 0.00084
    }
   ],
   "brezPokrova": [
@@ -678,9 +703,6 @@
  },
  "pogledi": {
   "celota": {
-   "okvir": {
-    "polmer": 1.12
-   },
    "pogled": [
     -0.35,
     0.1,
@@ -705,12 +727,19 @@
     "piramide",
     "papile",
     "meh",
-    "ovojnica",
-    "secevod"
+    "ovojnica"
    ],
-   "skrijDele": [
+   "skrijMreze": [
+    "piramide",
     "papile"
-   ]
+   ],
+   "okvir": {
+    "sredisce": [
+     0,
+     0.0043,
+     0.00084
+    ]
+   }
   }
  },
  "podrobnosti": {
@@ -738,10 +767,10 @@
    }
   ]
  },
- "velikost": 0.1667,
+ "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 171573,
-  "telefon": 40837
+  "racunalnik": 175133,
+  "telefon": 57055
  },
  "luci": [
   {

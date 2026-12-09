@@ -46,6 +46,16 @@ test("organi iz GLB: vsak GLB ima vir v public/3d/viri.json, brez NC in ND", () 
   for (const [vzorec, id] of [["organi-3d/mozgani.glb", "openneuro-ds000001"], ["organi-3d/oko.glb", "hubmap-hra-oko"], ["organi-3d/srce.glb", "z-anatomy"], ["organi-3d/ledvica.glb", "hubmap-hra-ledvica"], ["organi-3d/jetra.glb", "evklid-telo"]]) {
     assert.ok(viri.some((v) => v.id === id && v.datoteke.some((d) => ujema(d, vzorec))), `${vzorec}: manjka vir ${id}`);
   }
+  // deli »(HRA)« (HuBMAP Human Reference Atlas, CC BY 4.0) zahtevajo vir hubmap-hra-<organ> za to datoteko
+  // (pregled: možgani so imeli komisuro, žuljevo telo, forniks in križišče iz HRA brez navedbe)
+  for (const f of fs.readdirSync(MAPA).filter((x) => x.endsWith(".glb"))) {
+    const hra = glb(path.join(MAPA, f)).nodes.filter((n) => n.mesh != null && /\(HRA\)/.test(n.name));
+    if (!hra.length) continue;
+    const id = `hubmap-hra-${f.replace(/(-telefon)?\.glb$/, "")}`;
+    const v = viri.find((x) => x.id === id && (x.datoteke || []).some((d) => ujema(d, `organi-3d/${f}`)));
+    assert.ok(v, `${f}: deli iz HRA (${hra.map((n) => n.name).slice(0, 3)}) brez vira ${id}`);
+    assert.equal(v.licenca, "CC BY 4.0", `${f}: vir ${id}`);
+  }
 });
 
 test("organi iz GLB: lastni deli (»(lastno)«) so navedeni v viru evklid-telo", () => {
@@ -83,6 +93,9 @@ for (const { e, mod } of organi) {
     const tt = trikotniki(jt);
     assert.ok(tp <= 320000 && tp >= 60000, `${ime}.glb: ${tp} trikotnikov`);
     assert.ok(tt <= 90000 && tt < tp, `${ime}-telefon.glb: ${tt} trikotnikov`);
+    // trikotniki v <organ>.json (podatek o modelu) ustrezajo GLB (pregled: ledvica in jetra sta zastarela po prepeki)
+    const podatki = JSON.parse(fs.readFileSync(path.join(MAPA, `${ime}.json`), "utf8"));
+    if (podatki.trikotniki) assert.deepEqual(podatki.trikotniki, { racunalnik: tp, telefon: tt }, `${ime}.json: trikotniki`);
     const vozlisca = new Set(jp.nodes.filter((n) => n.mesh != null).map((n) => n.name));
     // Vozlišča z delom "" so ozadje (npr. medialna stena možganov, vidna samo v prerezu), ne del na seznamu.
     const ozadje = jp.nodes.filter((n) => n.mesh != null && n.extras?.del === "").length;

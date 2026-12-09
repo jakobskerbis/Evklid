@@ -5,13 +5,13 @@
   "miokard": {
    "barva": "#93362f",
    "hrap": 0.34,
-   "lak": 0.5,
-   "lakHrap": 0.5,
+   "lak": 0.1,
+   "lakHrap": 0.6,
    "sijaj": 0.1,
    "sijajBarva": "#9a3a30",
-   "rob": 0.1,
+   "rob": 0.05,
    "robBarva": "#ff6a5a",
-   "ao": 0.9,
+   "ao": 0.75,
    "zrno": 0.1,
    "f": 60,
    "relief": 0.7,
@@ -19,7 +19,7 @@
    "liseBarva": "#ffb0a0",
    "masca": 0.6,
    "mascaBarva": "#e7c46e",
-   "rez": "#c2625a",
+   "rez": "#93362c",
    "senca": 0.35,
    "sencaBarva": "#4a1512",
    "mascaZunaj": true,
@@ -29,61 +29,91 @@
    "sijajHrap": 0.7,
    "spekular": 0.7,
    "rezVolumen": true,
-   "rezMasca": "#e2c98f",
-   "rezVlaknaCt": 1400,
-   "rezTkivoMoc": 0.12,
-   "rezVlaknaMoc": 1.4,
-   "rezSum": 0.08,
+   "rezMasca": "#e3bf74",
+   "rezVlaknaCt": 1000,
+   "rezTkivoMoc": 0.2,
+   "rezVlaknaMoc": 2.4,
+   "rezSum": 0.22,
    "rezHrap": 0.42,
-   "rezLak": 0.75,
-   "rezLakHrap": 0.22,
+   "rezLak": 0.55,
+   "rezLakHrap": 0.3,
    "rezMascaMeja": [
-    0.22,
-    0.4
+    0.9,
+    0.99
    ],
    "rezRelief": 0.0002,
    "rezVlaknaOs": [
     0.677,
     -0.571,
     0.464
-   ]
+   ],
+   "rezEndokard": {
+    "barva": "#e2a898",
+    "moc": 0.62,
+    "sirina": 0.0024,
+    "globina": 0.24
+   },
+   "aoTekstura": 0.7,
+   "rezPlasti": {
+    "endo": {
+     "barva": "#d39a8c",
+     "sirina": 0.00018,
+     "moc": 0.22
+    },
+    "subendo": {
+     "barva": "#c97666",
+     "sirina": 0.0015,
+     "moc": 0.22
+    },
+    "epi": {
+     "barva": "#c98f78",
+     "sirina": 0.0003,
+     "moc": 0.2
+    },
+    "globina": 0.3,
+    "globinaOd": 0.0009,
+    "globinaDo": 0.0045,
+    "mascaGlobina": 0.006,
+    "endoHrap": 0.32
+   },
+   "rezVlaknaKontrast": 1.5
   },
   "zaklopka": {
-   "barva": "#efd3c3",
+   "barva": "#e8c9ad",
    "hrap": 0.36,
-   "lak": 0.55,
+   "lak": 0.35,
    "lakHrap": 0.3,
-   "sijaj": 0.35,
+   "sijaj": 0.22,
    "sijajBarva": "#ffffff",
-   "rob": 0.28,
-   "robBarva": "#fff0e6",
+   "rob": 0.1,
+   "robBarva": "#f0d2b8",
    "ao": 0.8,
    "zrno": 0.05,
    "f": 90,
    "dvostransko": true,
    "sijajHrap": 0.6,
-   "spekular": 0.75,
+   "spekular": 0.55,
    "tekstura": false,
-   "prosojnost": 0.74,
+   "prosojnost": 0.88,
    "globina": true
   },
   "zep": {
-   "barva": "#f0dacb",
+   "barva": "#ebcfb6",
    "hrap": 0.36,
-   "lak": 0.55,
+   "lak": 0.35,
    "lakHrap": 0.3,
-   "sijaj": 0.3,
+   "sijaj": 0.2,
    "sijajBarva": "#ffffff",
-   "rob": 0.28,
-   "robBarva": "#fff3ea",
+   "rob": 0.1,
+   "robBarva": "#f2d8c0",
    "ao": 0.8,
    "zrno": 0.05,
    "f": 90,
    "dvostransko": true,
    "sijajHrap": 0.6,
-   "spekular": 0.75,
+   "spekular": 0.55,
    "tekstura": false,
-   "prosojnost": 0.62,
+   "prosojnost": 0.8,
    "globina": true
   },
   "arterija": {
@@ -96,14 +126,16 @@
    "rob": 0.12,
    "robBarva": "#ff6458",
    "ao": 0.85,
-   "zrno": 0.05,
+   "zrno": 0.14,
    "f": 80,
-   "relief": 0.3,
+   "relief": 0.9,
    "rez": "#a92a28",
    "sijajHrap": 0.65,
    "spekular": 0.75,
    "rezLak": 0.6,
-   "rezLakHrap": 0.25
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
   },
   "vena": {
    "barva": "#3b5ba8",
@@ -115,15 +147,17 @@
    "rob": 0.08,
    "robBarva": "#6f93ff",
    "ao": 0.85,
-   "zrno": 0.05,
+   "zrno": 0.14,
    "f": 80,
-   "relief": 0.3,
+   "relief": 0.9,
    "rez": "#5a2e34",
    "odtenek": "#ffffff",
    "sijajHrap": 0.75,
    "spekular": 0.55,
    "rezLak": 0.6,
-   "rezLakHrap": 0.25
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
   },
   "pljucna": {
    "barva": "#4566b8",
@@ -135,15 +169,17 @@
    "rob": 0.08,
    "robBarva": "#7898ff",
    "ao": 0.85,
-   "zrno": 0.05,
+   "zrno": 0.14,
    "f": 80,
-   "relief": 0.3,
+   "relief": 0.9,
    "rez": "#d2c2bc",
    "odtenek": "#f3dcd6",
    "sijajHrap": 0.75,
    "spekular": 0.55,
    "rezLak": 0.6,
-   "rezLakHrap": 0.25
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
   },
   "pljucna-vena": {
    "barva": "#a3304a",
@@ -167,7 +203,7 @@
   },
   "aorta": {
    "barva": "#b8453c",
-   "rez": "#d9c8b8",
+   "rez": "#c98b7c",
    "robBarva": "#ff9a8a",
    "sijajBarva": "#f2b0a6",
    "lak": 0.12,
@@ -178,18 +214,20 @@
    "rob": 0.08,
    "ao": 0.85,
    "f": 80,
-   "zrno": 0.05,
-   "relief": 0.3,
+   "zrno": 0.14,
+   "relief": 0.9,
    "hrap": 0.58,
    "odtenek": "#fbe3d8",
    "rezLak": 0.6,
-   "rezLakHrap": 0.25
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
   },
   "vencna-arterija": {
-   "barva": "#d3302a",
+   "barva": "#a82a25",
    "rez": "#b82a26",
-   "robBarva": "#ff6a5a",
-   "sijajBarva": "#ff9a90",
+   "robBarva": "#d0584a",
+   "sijajBarva": "#e08478",
    "lak": 0.15,
    "lakHrap": 0.62,
    "sijaj": 0.14,
@@ -203,7 +241,7 @@
    "hrap": 0.42,
    "rezLak": 0.6,
    "rezLakHrap": 0.25,
-   "odtenek": "#cc665a"
+   "odtenek": "#b8665c"
   },
   "vencna-vena": {
    "barva": "#3e3a8c",
@@ -258,7 +296,8 @@
    "spekular": 0.3,
    "rez": "#b8b0a6",
    "rezLak": 0.6,
-   "rezLakHrap": 0.25
+   "rezLakHrap": 0.25,
+   "odtenek": "#ffe8dc"
   },
   "guba": {
    "barva": "#cf8f86",
@@ -280,21 +319,21 @@
   "uho": {
    "barva": "#783830",
    "hrap": 0.34,
-   "lak": 0.5,
-   "lakHrap": 0.5,
+   "lak": 0.1,
+   "lakHrap": 0.6,
    "sijaj": 0.1,
    "sijajBarva": "#9a3a30",
-   "rob": 0.1,
+   "rob": 0.05,
    "robBarva": "#ff6a5a",
    "ao": 0.9,
-   "zrno": 0.14,
-   "f": 60,
-   "relief": 0.9,
+   "zrno": 0.1,
+   "f": 42,
+   "relief": 1.3,
    "lise": 0.2,
    "liseBarva": "#ffb0a0",
    "masca": 0,
    "mascaBarva": "#e7c46e",
-   "rez": "#c2625a",
+   "rez": "#93362c",
    "senca": 0.25,
    "sencaBarva": "#4a1512",
    "mascaZunaj": true,
@@ -303,17 +342,17 @@
    "sijajHrap": 0.7,
    "spekular": 0.7,
    "rezVolumen": true,
-   "rezMasca": "#e2c98f",
-   "rezVlaknaCt": 1400,
-   "rezTkivoMoc": 0.12,
-   "rezVlaknaMoc": 1.4,
-   "rezSum": 0.08,
+   "rezMasca": "#e3bf74",
+   "rezVlaknaCt": 1000,
+   "rezTkivoMoc": 0.2,
+   "rezVlaknaMoc": 2.4,
+   "rezSum": 0.22,
    "rezHrap": 0.42,
-   "rezLak": 0.75,
-   "rezLakHrap": 0.22,
+   "rezLak": 0.55,
+   "rezLakHrap": 0.3,
    "rezMascaMeja": [
-    0.22,
-    0.4
+    0.9,
+    0.99
    ],
    "rezRelief": 0.0002,
    "rezVlaknaOs": [
@@ -321,7 +360,100 @@
     -0.571,
     0.464
    ],
-   "tekstura": false
+   "tekstura": false,
+   "rezEndokard": {
+    "barva": "#e2a898",
+    "moc": 0.62,
+    "sirina": 0.0024,
+    "globina": 0.24
+   },
+   "detajl": true,
+   "rezPlasti": {
+    "endo": {
+     "barva": "#dcab9e",
+     "sirina": 0.00018,
+     "moc": 0.42
+    },
+    "subendo": {
+     "barva": "#c97666",
+     "sirina": 0.0015,
+     "moc": 0.22
+    },
+    "epi": {
+     "barva": "#c98f78",
+     "sirina": 0.0003,
+     "moc": 0.32
+    },
+    "globina": 0.3,
+    "globinaOd": 0.0009,
+    "globinaDo": 0.0045,
+    "mascaGlobina": 0.006,
+    "endoHrap": 0.32
+   }
+  },
+  "aorta-lok": {
+   "barva": "#b8453c",
+   "rez": "#c98b7c",
+   "robBarva": "#ff9a8a",
+   "sijajBarva": "#f2b0a6",
+   "lak": 0.12,
+   "lakHrap": 0.78,
+   "sijaj": 0.14,
+   "sijajHrap": 0.75,
+   "spekular": 0.55,
+   "rob": 0.08,
+   "ao": 0.85,
+   "f": 80,
+   "zrno": 0.14,
+   "relief": 0.9,
+   "hrap": 0.58,
+   "odtenek": "#fbe3d8",
+   "rezLak": 0.6,
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
+  },
+  "pljucna-lok": {
+   "barva": "#4566b8",
+   "hrap": 0.58,
+   "lak": 0.12,
+   "lakHrap": 0.78,
+   "sijaj": 0.14,
+   "sijajBarva": "#a6bdff",
+   "rob": 0.08,
+   "robBarva": "#7898ff",
+   "ao": 0.85,
+   "zrno": 0.14,
+   "f": 80,
+   "relief": 0.9,
+   "rez": "#d2c2bc",
+   "odtenek": "#f3dcd6",
+   "sijajHrap": 0.75,
+   "spekular": 0.55,
+   "rezLak": 0.6,
+   "rezLakHrap": 0.25,
+   "lise": 0.2,
+   "liseBarva": "#f6dccb"
+  },
+  "vena-spodnja": {
+   "barva": "#3b5ba8",
+   "hrap": 0.5,
+   "lak": 0.18,
+   "lakHrap": 0.78,
+   "sijaj": 0.14,
+   "sijajBarva": "#9db8ff",
+   "rob": 0.08,
+   "robBarva": "#6f93ff",
+   "ao": 0.85,
+   "zrno": 0.05,
+   "f": 80,
+   "relief": 0.3,
+   "rez": "#5a2e34",
+   "odtenek": "#ffffff",
+   "sijajHrap": 0.75,
+   "spekular": 0.55,
+   "rezLak": 0.6,
+   "rezLakHrap": 0.25
   }
  },
  "deli": [
@@ -457,7 +589,7 @@
     "Left auricle"
    ],
    "skupina": "levi-preddvor",
-   "ucnaBarva": "#f7a08f",
+   "ucnaBarva": "#e5604b",
    "opisOs": "Majhen žepek levega preddvora ob pljučnem deblu.",
    "opisStudij": "Auricula sinistra: ozka, prstasta, s pectinati; najpogostejše mesto strdkov pri atrijski fibrilaciji."
   },
@@ -907,7 +1039,7 @@
    "vozlisca": [
     "Ligamentum arteriosum"
    ],
-   "ucnaBarva": "#cbd5e1",
+   "ucnaBarva": "#d8bfa0",
    "opisOs": "Majhen trak med aorto in pljučno arterijo. Pred rojstvom je bil to odprt vod.",
    "opisStudij": "Lig. arteriosum je ostanek ductus arteriosus (Botalli); ob njem n. laryngeus recurrens sinister zavije pod lok."
   },
@@ -954,11 +1086,12 @@
   "ravnine": [
    {
     "n": [
-     -0.1626,
-     -0.6836,
-     -0.7115
+     0.033,
+     -0.4478,
+     -0.8935
     ],
-    "d": -0.0331
+    "d": -0.0157,
+    "rocno": true
    }
   ],
   "brezPokrova": [
@@ -977,21 +1110,22 @@
     "uho",
     "vez",
     "vena",
-    "pljucna-vena"
+    "pljucna-vena",
+    "vena-spodnja"
    ]
   },
   "volumen": {
    "slika": "srce-volumen.png",
    "lo": [
-    -0.06772,
-    -0.10285,
-    -0.05871
+    -0.067,
+    -0.1029,
+    -0.056
    ],
    "korak": 0.00125,
    "n": [
-    109,
+    108,
     104,
-    93
+    91
    ],
    "ploscice": [
     10,
@@ -1002,20 +1136,21 @@
     "slika": "srce-stena.png",
     "telefon": "srce-stena-telefon.png",
     "lo": [
-     -0.06681,
-     -0.10279,
-     -0.0572
+     -0.06729,
+     -0.10312,
+     -0.05596
     ],
-    "korak": 0.0008,
+    "korak": 0.001,
     "n": [
-     169,
-     161,
-     142
+     135,
+     130,
+     113
     ],
     "ploscice": [
-     12,
-     12
-    ]
+     11,
+     11
+    ],
+    "sdf": 0.003
    },
    "stenaVozlisca": [
     "Root of aorta",
@@ -1044,14 +1179,15 @@
     "prevodni-sistem"
    ],
    "okvir": {
-    "polmer": 1.12
+    "polmer": 1,
+    "polmerTelefon": 1.14
    }
   },
   "prerez": {
    "pogled": [
-    0.1626,
-    0.6836,
-    0.7115
+    -0.033,
+    0.4478,
+    0.8935
    ],
    "tocke": [
     "levi-prekat",
@@ -1064,12 +1200,17 @@
     "vencne-arterije",
     "vencne-vene",
     "vencni-sinus",
-    "prevodni-sistem"
+    "prevodni-sistem",
+    "brahiocefalicni-veni",
+    "brahiocefalicno-deblo",
+    "leva-skupna-karotida",
+    "leva-podkljucnicna-arterija",
+    "levo-srcno-uho"
    ],
    "tkiva": {
     "miokard": {
-     "lak": 0.7,
-     "lakHrap": 0.35
+     "lak": 0.18,
+     "lakHrap": 0.6
     },
     "zaklopka": {
      "svetlost": 1.05
@@ -1081,17 +1222,27 @@
      "barva": "#f0a59a"
     },
     "pljucna-vena": {
-     "barva": "#f6c9c0"
+     "barva": "#d0968a"
+    },
+    "vena-spodnja": {
+     "barva": "#f0a59a",
+     "dvostransko": true,
+     "sijaj": 0,
+     "lak": 0.1
     }
    },
    "okvir": {
     "sredisce": [
      -0.003,
-     -0.0477,
+     -0.046,
      -0.0049
     ],
-    "polmer": 0.74
-   }
+    "polmer": 0.66
+   },
+   "skrijTkiva": [
+    "aorta-lok",
+    "pljucna-lok"
+   ]
   }
  },
  "podrobnosti": {
@@ -1123,10 +1274,10 @@
    }
   ]
  },
- "velikost": 0.2649,
+ "velikost": 0.2632,
  "trikotniki": {
-  "racunalnik": 244414,
-  "telefon": 73881
+  "racunalnik": 246154,
+  "telefon": 69580
  },
  "luci": [
   {

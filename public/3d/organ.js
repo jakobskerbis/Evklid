@@ -227,6 +227,14 @@ const vec3 = (c) => {
   return `vec3(${fl(+b.r.toFixed(4))}, ${fl(+b.g.toFixed(4))}, ${fl(+b.b.toFixed(4))})`;
 };
 
+// zamik (tkivo ali pogled, krog 10): globinski zamik notranje plasti, ki se tik pod površino dotika zunanje (žilnica
+// pod beločnico na poenostavljeni mreži telefona: črne pikice v beločnici); zunanja plast tam zmaga v testu globine.
+function zamakni(m, z) {
+  m.polygonOffset = z > 0;
+  m.polygonOffsetFactor = z;
+  m.polygonOffsetUnits = z;
+}
+
 // Material s pomnjenim videzom tudi v kopiji (pregledovalnik ob izbiri dela material klonira in mu doda sij).
 function ohraniSencilnik(m) {
   const clone = m.clone.bind(m);
@@ -284,6 +292,15 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
     side: t.dvostransko || t.znotraj ? THREE.DoubleSide : THREE.FrontSide,
   });
   m.userData.mokro = mokro;
+  // zrcalo (prozorna tkiva, roženica): odsev okolja in luči ni pomnožen s prosojnostjo (prej je bila roženica pri
+  // prosojnosti 0,04 nevidna, brez bleščice: »luknja« namesto kupole); mešanje s predzmnoženo alfo
+  if (prosojno && t.zrcalo) {
+    m.blending = THREE.CustomBlending;
+    m.blendSrc = THREE.OneFactor;
+    m.blendDst = THREE.OneMinusSrcAlphaFactor;
+    m.blendSrcAlpha = THREE.OneFactor;
+    m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+  }
   if (visoka && t.prepustnost) {
     m.transmission = t.prepustnost;
     m.thickness = t.debelina ?? 0.05;
@@ -291,6 +308,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
     m.depthWrite = true;
   }
   if (ravnine && !t.brezReza) m.clippingPlanes = ravnine.seznam;
+  if (t.rezOdmik && ravnine?.seznam.length && !t.brezReza) m.userData.ravnineRez = ravnine.seznam;
   m.clipIntersection = !!ravnine?.presek;
   // Zapečene teksture: osnovna barva je množilnik barve tkiva (gube temnejše, žilice), normalna mapa nosi drobni relief;
   // isto mapo dobi lak (mokri odsevi sledijo gubam).
@@ -360,7 +378,8 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
   // lakSenca (0–1): v zasenčenih kotanjah (pečena senca okolice) vlažni lak oslabi. Navzdol obrnjene kotanje (spodnja
   // ploskev pljuč, mediastinalna stran brez srca) so sicer zrcalile temno dno okolja: sive »steklene« lise (j 16. 11.).
   const gLuci = t.lakSenca ? `\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat *= mix( 1.0, smoothstep( 0.35, 0.9, vOrgAO ), ${F("orgLakS", t.lakSenca)} );\n#endif` : "";
-  const gBarva = `float orgAO = mix( 1.0, pow( vOrgAO, ${F("orgAoExp", t.aoExp ?? 1.6)} ), ${F("orgAo", ao)} );
+  const gBarva = `${t.kita ? kitaGLSL(t.kita) : "float orgKita = 0.0;"}
+        float orgAO = mix( 1.0, pow( vOrgAO, ${F("orgAoExp", t.aoExp ?? 1.6)} ), ${F("orgAo", ao)} * ( 1.0 - ${F("orgKitaAo", t.kita?.aoMoc ?? 0)} * orgKita ) ); // kita.aoMoc: brez temnega obrisa ob robu kite
         diffuseColor.rgb *= orgAO;${t.znotraj ? ` if ( !gl_FrontFacing ) diffuseColor.rgb *= ${F("orgZnotraj", t.znotraj)}; // notranjost cevi (žile) temnejša` : ""} // barve oglišč so podatki (R senca okolice, G globina brazde), ne množilnik barve
         float orgFw = length( fwidth( vOrgPos ) );
         float orgLod = clamp( 1.5 - orgFw * ${F("orgF", f)} * 2.0, 0.0, 1.0 );
@@ -373,11 +392,14 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.zile && !t.mreznicaZile ? zileGLSL(t, merilo) : ""}
         ${t.mreznicaZile ? mreznicaGLSL(t, merilo, izh) : ""}
         ${t.sarenica ? sarenicaGLSL(t, merilo, izh) : ""}
+        ${t.foto ? fotoGLSL(t, merilo, izh) : ""}
+        ${t.limbus ? limbusGLSL(t, merilo, izh, "barva") : ""}
+        ${t.konec ? konecGLSL(t, merilo, izh) : ""}
         float orgListi = 0.0;
         float orgCelH = 0.0;
         ${celice}
         ${t.listi ? listiGLSL(t, merilo, izh) : ""}
-        ${t.senca ? `diffuseColor.rgb = mix( diffuseColor.rgb, ${V("orgSencaB", t.sencaBarva || "#6a1f1f")} * vOrgAO, ${F("orgSenca", t.senca)} * smoothstep( 0.95, 0.35, vOrgAO ) ); // topla globina v gubah` : ""}
+        ${t.senca ? `diffuseColor.rgb = mix( diffuseColor.rgb, ${V("orgSencaB", t.sencaBarva || "#6a1f1f")} * vOrgAO, ${F("orgSenca", t.senca)} * smoothstep( 0.95, 0.35, vOrgAO )${t.kita?.aoMoc ? ` * ( 1.0 - orgKita )` : ""} ); // topla globina v gubah` : ""}
         ${
           t.masca
             ? `float orgLob = smoothstep( 0.35, 0.75, orgSum( vOrgPos * ${F("orgMasF", masF)} ) * 0.7 + orgSum( vOrgPos * ${F("orgMasF2", masF * 2.3)} + 5.0 ) * 0.3 ); // režnjiči maščobe
@@ -387,7 +409,9 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         }
         ${ravnine?.temnenje && !t.brezReza ? temnenjeGLSL(ravnine.temnenje, merilo, t.kljuc) : ""}`;
   const gHrap = `#include <roughnessmap_fragment>
-        roughnessFactor = clamp( roughnessFactor + ( orgZ - 0.5 ) * 0.18 + ( 1.0 - vOrgAO ) * ${pbr ? "0.08" : "0.25"}, 0.04, 1.0 );`;
+        roughnessFactor = clamp( roughnessFactor + ( orgZ - 0.5 ) * 0.18 + ( 1.0 - vOrgAO ) * ${pbr ? "0.08" : "0.25"}, 0.04, 1.0 );${
+          t.kita ? `\n        roughnessFactor = mix( roughnessFactor, ${F("orgKitaHrap", t.kita.hrap ?? 0.32)}, orgKita );` : ""
+        }`;
   const gNormala = `#include <normal_fragment_maps>
         ${
           relief > 0
@@ -401,7 +425,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         }`
             : ""
         }`;
-  const gSenca = `#include <aomap_fragment>
+  const gSenca = `#include <aomap_fragment>${t.kita ? `\n        #ifdef USE_CLEARCOAT\n        material.clearcoat *= 1.0 - ${F("orgKitaLak", 1 - (t.kita.lak ?? 0.5))} * orgKita;\n        #endif` : ""}
         {
           float orgNV = saturate( dot( geometryNormal, geometryViewDir ) );
           float orgAOo = mix( 1.0, vOrgAO, ${F("orgAoOk", t.aoOkolje ?? 1)} ); // aoOkolje 0: brez zapečene sence v okolici (enakomerna mrežnica)
@@ -410,7 +434,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
           reflectedLight.indirectDiffuse *= mix( 1.0, orgAOo, 0.5 );
         }`;
   const gIzhod = `float orgFr = 1.0 - saturate( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ) );
-        outgoingLight += ${V("orgRobB", t.robBarva || t.barva || "#ffffff")} * ${F("orgRob", rob)} * pow( orgFr, 1.8 ) * mix( 1.0, vOrgAO, orgAoOk );
+        outgoingLight += ${t.kita ? `mix( ${V("orgRobB", t.robBarva || t.barva || "#ffffff")} * ${F("orgRob", rob)}, ${V("orgKitaRobB", t.kita.robBarva || "#ffffff")} * ${F("orgKitaRob", t.kita.rob ?? 0.1)}, orgKita )` : `${V("orgRobB", t.robBarva || t.barva || "#ffffff")} * ${F("orgRob", rob)}`} * pow( orgFr, 1.8 ) * mix( 1.0, vOrgAO, orgAoOk );
         ${
           presevnoList || presevnoMasca
             ? `#ifdef USE_ENVMAP
@@ -422,13 +446,16 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
             : ""
         }
         ${t.fresnel ? `diffuseColor.a = mix( diffuseColor.a, 1.0, ${F("orgFresnel", t.fresnel)} * pow( orgFr, 2.5 ) );` : ""}
+        ${t.limbus ? limbusGLSL(t, merilo, izh, "alfa") : ""}
+        ${prosojno && t.zrcalo ? "outgoingLight -= totalDiffuse * ( 1.0 - diffuseColor.a ); // zrcalo: razpršeno × alfa, odsev cel (predzmnožena alfa)" : ""}
         #include <opaque_fragment>`;
   const enotne = Object.entries(U)
     .map(([k, u]) => `uniform ${u.value.isVector3 ? "vec3" : "float"} ${k};`)
     .join("\n");
-  const gGlava = `#include <common>\nvarying vec3 vOrgPos;\nvarying float vOrgAO;\nvarying vec2 vOrgD;\n${enotne}\n${GLSL_SUM}${celice ? GLSL_CEL : ""}`;
+  const gGlava = `#include <common>\nvarying vec3 vOrgPos;\nvarying float vOrgAO;\nvarying vec2 vOrgD;\n${enotne}\n${t.foto ? "uniform sampler2D orgFoto;\n" : ""}${GLSL_SUM}${celice || t.konec ? GLSL_CEL : ""}`;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
+    if (t.foto) sh.uniforms.orgFoto = { value: fotoSlika(t.foto.slika) };
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vOrgPos;\nvarying float vOrgAO;\nvarying vec2 vOrgD;")
       .replace(
@@ -456,6 +483,19 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
   const kljucPrograma = ["org2", gGlava, gLuci, gBarva, gHrap, gNormala, gSenca, gIzhod].join("\u0001");
   m.customProgramCacheKey = () => kljucPrograma;
   return ohraniSencilnik(m);
+}
+
+// kita (tkivo mišice, krog 10): kita ob narastišču je v pečeni barvi bela (recept »kita«, atribut KITA). Ista snov kot
+// mišica (lak, rob, hrapavost) jo je risala kot sivkasto sijočo ploščo z rožnatim robom ob beločnici. Delež kite iz
+// nasičenosti teksture (bela kita malo, rdeča mišica zelo nasičena: meja [s0, s1]) prevzame barvo, hrapavost, lak in
+// rob beločnice, zato se pero kite zlije z beločnico. { barva, hrap, lak (delež laka mišice), rob, robBarva, meja, moc }
+function kitaGLSL(k) {
+  const [s0, s1] = k.meja || [0.3, 0.55];
+  return `float orgKita = 0.0;
+        { vec3 kC = diffuseColor.rgb; float kMx = max( max( kC.r, kC.g ), kC.b ); float kMn = min( min( kC.r, kC.g ), kC.b );
+          orgKita = ${fl(k.moc ?? 1)} * ( 1.0 - smoothstep( ${fl(s0)}, ${fl(s1)}, ( kMx - kMn ) / max( kMx, 1e-4 ) ) ) * smoothstep( 0.04, 0.16, kMx );
+          float kL = dot( kC, vec3( 0.2126, 0.7152, 0.0722 ) );
+          diffuseColor.rgb = mix( kC, ${vec3(k.barva || "#efe9e1")} * clamp( kL / ${fl(k.svetlost ?? 0.6)}, 0.85, 1.08 ), orgKita ); }`;
 }
 
 // Žilice mehke možganske ovojnice (samo senčilnik, enako na telefonu in računalniku): izočrte, širina v metrih,
@@ -503,6 +543,13 @@ function mreznicaGLSL(t, merilo, izh) {
           float rPix = max( 0.5 * ( length( dFdx( vOrgPos ) ) + length( dFdy( vOrgPos ) ) ), 1e-7 );
           float rWarp = ( ( orgSum( vOrgPos * 7.0 ) - 0.5 ) * 0.07 + ( orgSum( vOrgPos * 21.0 + 4.0 ) - 0.5 ) * 0.015 ) * min( rc, 0.7 );
           float rFa = acos( clamp( dot( rv, rf ), -1.0, 1.0 ) );
+          { // krog 10 (ocena: »redke žile, ne obkrožajo rumene pege«): žilne arkade. Kot okoli diska se v smeri pege
+            // razmakne (B: največ na razdalji pege), zato se žile, ki izstopijo proti pegi, v loku ognejo makuli.
+            float thF = atan( dot( rf, rd ), dot( rf, rb ) ) / 6.2832; float rcF = acos( clamp( dot( rf, ra ), -1.0, 1.0 ) );
+            float dth = fract( rth - thF + 0.5 ) - 0.5;
+            float rB = ${fl(z.arkade ?? 0.65)} * exp( - pow( ( rc - rcF ) / ( 0.75 * rcF ), 2.0 ) ) * smoothstep( 0.05, 0.4 * rcF, rc ) * ( 1.0 - smoothstep( 0.1, 0.24, abs( dth ) ) );
+            rth -= dth * rB; rth2 -= dth * rB;
+          }
           // rumena pega (temnejša, rjavkasto rdeča) z jamico v sredini, vidni disk (bledo rumen, svetlejša izkopanina)
           diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(z.pegaBarva || "#a4452c")}, 0.55 * ( 1.0 - smoothstep( 0.05, 0.16, rFa ) ) + 0.25 * ( 1.0 - smoothstep( 0.0, 0.03, rFa ) ) );
           float rDk = 1.0 - smoothstep( ${fl(z.diskKot ?? 0.085)} - fwidth( rc ) - 0.01, ${fl(z.diskKot ?? 0.085)} + fwidth( rc ), rc );
@@ -510,8 +557,8 @@ function mreznicaGLSL(t, merilo, izh) {
           float rMask = smoothstep( 0.08, 0.12, rc ) * ( 1.0 - smoothstep( 1.6, 2.1, rc ) ) * smoothstep( 0.16, 0.34, rFa );
           float rL = 0.0; float rTip = 0.0;
           for ( int i = 0; i < 2; i++ ) {
-            float n = 6.0; // 6 glavnih žil; druga skupina so veje med njimi, ki se začnejo dlje od diska
-            float f = ( rth + rWarp * ( i == 0 ? 1.0 : -0.8 ) + ( i == 0 ? 0.0 : 0.5 / 6.0 ) ) * n;
+            float n = ${fl(z.zil ?? 6)}; // glavne žile; druga skupina so veje med njimi, ki se začnejo dlje od diska
+            float f = ( rth + rWarp * ( i == 0 ? 1.0 : -0.8 ) + ( i == 0 ? 0.0 : 0.5 / n ) ) * n;
             float f2 = ( rth2 + rWarp * ( i == 0 ? 1.0 : -0.8 ) ) * n;
             float g = max( min( length( vec2( dFdx( f ), dFdy( f ) ) ), length( vec2( dFdx( f2 ), dFdy( f2 ) ) ) ), 1e-6 );
             float w = ${hw.toExponential(3)} * ( i == 0 ? 1.0 : 0.55 ) * mix( 1.0, 0.35, smoothstep( 0.2, 1.9, rc ) ) / rPix;
@@ -524,6 +571,114 @@ function mreznicaGLSL(t, merilo, izh) {
           vec3 rB = mix( ${vec3(t.zileBarva || "#a3241f")}, ${vec3(t.zileBarva2 || "#6e1418")}, rTip );
           diffuseColor.rgb = mix( diffuseColor.rgb, rB, ${fl(t.zile ?? 0.8)} * rL );
         }`;
+}
+
+// Limbus roženice (tkivo.limbus { sredisce, os, r0, r1 (m), barva, moc }): obod roženice od r0 do r1 postopno
+// neprosojen v barvi prehoda v beločnico (sivkasto bel obroč), znotraj r0 prozorna kupola. del: "barva" | "alfa".
+function limbusGLSL(t, merilo, izh, del) {
+  const z = t.limbus;
+  const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
+  const r = `{ vec3 lA = normalize( ${v3(z.os, true)} ); vec3 lD = vOrgPos - ${v3(z.sredisce)}; lD -= lA * dot( lD, lA );
+          float lT = smoothstep( ${fl(+(z.r0 * merilo).toFixed(6))}, ${fl(+(z.r1 * merilo).toFixed(6))}, length( lD ) ); lT *= lT;`;
+  return del === "barva"
+    ? `${r} diffuseColor.rgb = mix( diffuseColor.rgb, ${z.barva2 ? `mix( ${vec3(z.barva || "#e6e3dd")}, ${vec3(z.barva2)}, smoothstep( 0.45, 1.0, lT ) )` : vec3(z.barva || "#e6e3dd")}, lT ); }`
+    : `${r} diffuseColor.a = mix( diffuseColor.a, ${fl(z.moc ?? 0.9)}, lT ); }`;
+}
+
+// Prerezan konec živca (tkivo.konec { sredisce, os, polmer } v metrih, oko-dodelava.mjs): na ravnem pokrovu konca
+// ovojnice (trda ovojnica, pajčevnica, mehka ovojnica) kot obroči in snopiči živčnih vlaken z vezivnimi pretini. Brez
+// osrednje arterije in vene mrežnice (krog 11): ti vstopita v živec ≈ 10 mm za zrklom, konec pri vidnem kanalu ju nima.
+function konecGLSL(t, merilo, izh) {
+  const z = t.konec;
+  const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
+  const R = fl(+(z.polmer * merilo).toFixed(6));
+  return `{
+          vec3 kA = normalize( ${v3(z.os, true)} ); vec3 kD = vOrgPos - ${v3(z.sredisce)};
+          float ka = dot( kD, kA ); vec3 kR = kD - kA * ka; float kr = length( kR ) / ${R};
+          if ( abs( ka ) < ${fl(+(0.00006 * merilo).toFixed(7))} && kr < 0.999 ) {
+            float kw = max( fwidth( kr ), 1e-4 );
+            vec3 cX = kR / ${fl(+(0.00042 * merilo).toFixed(6))};
+            cX += 0.35 * vec3( orgSum( cX * 0.7 ), orgSum( cX * 0.7 + 3.0 ), 0.0 );
+            vec3 ce = orgCel( cX );
+            float kL = clamp( 1.6 - length( fwidth( cX ) ) * 2.0, 0.0, 1.0 );
+            float sept = ( 1.0 - smoothstep( 0.0, 0.14, ce.y - ce.x ) ) * kL;
+            vec3 kc = mix( vec3( 0.86, 0.82, 0.72 ), vec3( 0.93, 0.90, 0.82 ), mix( 0.5, ce.z, kL ) );
+            kc = mix( kc, vec3( 0.98, 0.96, 0.92 ), 0.75 * sept );
+            float pia = smoothstep( 0.76 - kw, 0.76 + kw, kr ), arach = smoothstep( 0.80 - kw, 0.80 + kw, kr ) * ( 1.0 - smoothstep( 0.86 - kw, 0.86 + kw, kr ) ), dura = smoothstep( 0.86 - kw, 0.86 + kw, kr );
+            kc = mix( kc, vec3( 0.95, 0.91, 0.86 ), pia );
+            kc = mix( kc, vec3( 0.72, 0.58, 0.52 ), arach );
+            kc = mix( kc, vec3( 0.91, 0.88, 0.83 ) * ( 0.94 + 0.12 * orgSum( vOrgPos * ${fl(+(1 / (0.0002 * merilo)).toPrecision(4))} ) ), dura );
+            diffuseColor.rgb = kc;
+          }
+        }`;
+}
+
+// Fotografska tekstura, projicirana na tkivo (tkivo.foto, samo naravne barve): slika čelnega pogleda (oko: šarenica in
+// žilice beločnice iz »Realistic Human Eye«, Alexander Antipov, CC BY 4.0, gl. viri.json). foto: { slika (datoteka v
+// organi-3d/), sredisce, os (smer naprej), uvSredisce [u, v] (v od spodaj), moc }, in
+//  - nacin "disk" (šarenica): ravninska projekcija vzdolž osi; `polmer` (m) ustreza `uvPolmer` (delež širine slike);
+//  - nacin "krogla" (beločnica): kot od osi okoli `sredisce` (središče zrkla) kot0..kot1 (rad) ustreza uvPolmeru uv0..uv1,
+//    zadnjih `pojenja` rad slika pojenja v barvo tkiva.
+// zasuk (rad) zavrti sliko okoli osi; odtenek [r, g, b] pomnoži barvo slike.
+// Vnos: { tx (ustvari jo šele prvi senčilnik, ki jo rabi: v učnih barvah se slika ne prenese), ref (odprti organi),
+// ob (organi, ki ob prihodu slike narišejo novo sličico) }. Neuspel prenos vnos odstrani: naslednji organ poskusi znova.
+const fotoSlike = new Map();
+function fotoVnos(ime) {
+  if (!fotoSlike.has(ime)) fotoSlike.set(ime, { tx: null, ref: 0, ob: new Set() });
+  return fotoSlike.get(ime);
+}
+function fotoSlika(ime) {
+  const e = fotoVnos(ime);
+  if (!e.tx) {
+    e.tx = new THREE.TextureLoader().load(
+      `${BAZA}${ime}`,
+      () => {
+        for (const f of e.ob) f();
+      },
+      undefined,
+      (err) => {
+        console.warn("organ: fotografska tekstura ni naložena", err);
+        if (fotoSlike.get(ime) === e) fotoSlike.delete(ime);
+      },
+    );
+    e.tx.colorSpace = THREE.SRGBColorSpace;
+    e.tx.anisotropy = 4;
+  }
+  return e.tx;
+}
+// Organ zahteva sliko (ref + poslušalec za risanje) in jo ob dispose() sprosti; zadnji organ teksturo zavrže.
+function fotoZahtevaj(ime, narisi) {
+  const e = fotoVnos(ime);
+  e.ref++;
+  e.ob.add(narisi);
+  return () => {
+    e.ob.delete(narisi);
+    if (--e.ref > 0) return;
+    e.tx?.dispose();
+    if (fotoSlike.get(ime) === e) fotoSlike.delete(ime);
+  };
+}
+function fotoGLSL(t, merilo, izh) {
+  const z = t.foto;
+  const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
+  const uv = z.uvSredisce || [0.5, 0.5], od = z.odtenek || [1, 1, 1], zas = z.zasuk ?? 0;
+  const osnova = `vec3 fA = normalize( ${v3(z.os, true)} ); vec3 fP = vOrgPos - ${v3(z.sredisce)};
+          vec3 fB = normalize( cross( abs( fA.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ), fA ) ); vec3 fC = cross( fA, fB );
+          vec3 fD = fP - fA * dot( fP, fA ); vec2 fS = vec2( dot( fD, fB ), dot( fD, fC ) );
+          fS = mat2( ${fl(+Math.cos(zas).toFixed(5))}, ${fl(+Math.sin(zas).toFixed(5))}, ${fl(+(-Math.sin(zas)).toFixed(5))}, ${fl(+Math.cos(zas).toFixed(5))} ) * fS;`;
+  const konec = `vec3 fT = texture2D( orgFoto, vec2( ${fl(uv[0])}, ${fl(uv[1])} ) + fUv ).rgb * vec3( ${od.map(fl).join(", ")} );
+          diffuseColor.rgb = mix( diffuseColor.rgb, fT, fW );`;
+  if (z.nacin === "krogla")
+    return `{ ${osnova}
+          float fK = acos( clamp( dot( normalize( fP ), fA ), -1.0, 1.0 ) );
+          float fR = mix( ${fl(z.uv0)}, ${fl(z.uv1)}, ( fK - ${fl(z.kot0)} ) / ${fl(+(z.kot1 - z.kot0).toFixed(5))} );
+          vec2 fUv = normalize( fS + 1e-9 ) * fR;
+          float fW = ${fl(z.moc ?? 1)} * ( 1.0 - smoothstep( ${fl(+(z.kot1 - (z.pojenja ?? 0.3)).toFixed(5))}, ${fl(z.kot1)}, fK ) );
+          ${konec} }`;
+  return `{ ${osnova}
+          vec2 fUv = fS * ${fl(+(z.uvPolmer / (z.polmer * merilo)).toPrecision(6))};
+          float fW = ${fl(z.moc ?? 1)};
+          ${konec} }`;
 }
 
 // Šarenica: žarkasta vlakna (strome) okoli zenice, svetlejši venec (collarette), temnejši rob ob zenici in limbalni
@@ -559,10 +714,19 @@ function listiGLSL(t, merilo, izh) {
   const per = (t.listiRazmik ?? 0.0025) * merilo;
   return `{
           vec3 lC = vec3( ${fl(+c[0].toFixed(5))}, ${fl(+c[1].toFixed(5))}, ${fl(+c[2].toFixed(5))} );
-          float lF = length( ( vOrgPos - lC ) * vec3( 0.45, 1.0, 0.4 ) ) / ${per.toExponential(3)} + 0.35 * orgSum( vOrgPos * 18.0 );
+          ${
+            t.listiKot
+              ? // listiKot [m]: lističi kot pahljača okoli prečne osi skozi središče (fastigij): na zgornji, zadnji in spodnji ploskvi tečejo prečno (kot prave fisure), razmik listiRazmik na polmeru listiKot
+                `float lF = atan( vOrgPos.y - lC.y, -( vOrgPos.z - lC.z ) ) * ${((t.listiKot * merilo) / per).toExponential(3)} + 0.3 * orgSum( vOrgPos * 18.0 ) + 1.7 * orgSum( vOrgPos * 2.2 ) + 0.8 * orgSum( vOrgPos * 5.5 );`  // neperiodično: razmik in potek lističev se spreminjata (brez moaréja)
+              : `float lF = length( ( vOrgPos - lC ) * vec3( 0.45, 1.0, 0.4 ) ) / ${per.toExponential(3)} + 0.35 * orgSum( vOrgPos * 18.0 );`
+          }
           float lW = fwidth( lF );
           float lD = abs( fract( lF ) - 0.5 ) * 2.0; // 0 sredi lističa, 1 v žlebu
-          orgListi = smoothstep( 0.68 - lW, 0.98 + lW, lD ) * ( 1.0 - smoothstep( 0.25, 0.5, lW ) );
+          orgListi = smoothstep( 0.68 - lW, 0.98 + lW, lD ) * ( 1.0 - smoothstep( 0.1, 0.3, lW ) );
+          // medialna ploskev polobel ob sredini (vidna v prerezu ob črvu): lupine elipsoidov jo sekajo skoraj vzporedno,
+          // zato so bile tam goste vodoravne proge kot stopnice (ocena r5) – tam lističi pojenjajo
+          vec3 lN = normalize( cross( dFdx( vOrgPos ), dFdy( vOrgPos ) ) );
+          orgListi *= 1.0 - smoothstep( 0.3, 0.6, abs( lN.x ) ) * ( 1.0 - smoothstep( ${fl(+(0.018 * merilo).toPrecision(4))}, ${fl(+(0.03 * merilo).toPrecision(4))}, abs( vOrgPos.x - lC.x ) ) );
           diffuseColor.rgb *= 1.0 - ${fl(t.listi)} * orgListi;
         }`;
 }
@@ -591,6 +755,7 @@ function temnenjeGLSL(o, merilo, tkivo) {
 // (Visible Woman, Courtesy of the U.S. National Library of Medicine) za miokard in maščobo, zrcaljeno ponovljeni. Vzorec je
 // odvisen samo od točke v prostoru, zato je rez v vsaki ravnini enak in enako oster (čelni, bočni, prečni, prosti).
 // Vlakna: šum v ravnini, pravokotni na vlakno (vzdolž vlakna stalen): rez vzdolž vlaken kaže proge, prečni rez pike.
+const CELICA_VLAKEN = 0.006; // m: celica s stalno smerjo vlaken na pokrovu reza (materialPokrova)
 const GLSL_VOL = `
 uniform sampler2D orgVol; uniform vec3 orgVolN; uniform vec2 orgVolP; uniform vec3 orgVolLo; uniform float orgVolK;
 uniform sampler2D orgTk; uniform float orgTkK;
@@ -616,16 +781,34 @@ vec3 orgTkivo( vec3 p, float blok ) {
 // mreža vokslov, lahko gostejša).
 const GLSL_STENA = `
 uniform sampler2D orgSt; uniform vec3 orgStN; uniform vec2 orgStP; uniform vec3 orgStLo; uniform float orgStK;
-vec3 orgSt3;
-vec3 orgStena( vec3 p ) {
+vec4 orgSt3;
+vec4 orgStena( vec3 p ) {
   vec3 g = clamp( ( p - orgStLo ) / orgStK - 0.5, vec3( 0.0 ), orgStN - 1.0 );
   float z0 = floor( g.z ), fz = g.z - z0, z1 = min( z0 + 1.0, orgStN.z - 1.0 );
   vec2 pl = orgStN.xy + 2.0, vel = orgStP * pl, xy = g.xy + 1.5;
   vec2 a = ( vec2( mod( z0, orgStP.x ), floor( z0 / orgStP.x ) ) * pl + xy ) / vel;
   vec2 b = ( vec2( mod( z1, orgStP.x ), floor( z1 / orgStP.x ) ) * pl + xy ) / vel;
-  return mix( texture2D( orgSt, a ).rgb, texture2D( orgSt, b ).rgb, fz );
+  return mix( texture2D( orgSt, a ), texture2D( orgSt, b ), fz );
 }
 `;
+
+// Zareza hilusa (rezPiramide.sinus.zareza [a x, y, z, b x, y, z, lok, val, do] v m; do (neobvezno, delež a→b): od tam do b loka ni – maščoba sega do roba): odprta mreža ovojnice ima ob hilusu raven
+// rob, zato bi bila maščoba sinusa na pokrovu odrezana v ravni črti. Med točkama a in b (konca obrisa ovojnice v ravnini
+// reza) maščobo omeji lok, vbočen za »lok« proti notranjosti (prva kapsula sinusa), z režnjastim robom (val); zunaj ni pokrova.
+function zarezaSinusa(sinus, tm, dm, dm2) {
+  const z = sinus.zareza;
+  if (!z) return "";
+  const a = z.slice(0, 3), b = z.slice(3, 6), c = sinus.kapsule[0].slice(0, 3);
+  const ab = b.map((x, i) => x - a[i]), ac = c.map((x, i) => x - a[i]);
+  const k = (ab[0] * ac[0] + ab[1] * ac[1] + ab[2] * ac[2]) / (ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2]);
+  const n = ac.map((x, i) => x - k * ab[i]), nl = Math.hypot(...n) || 1;
+  const f = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(5)));
+  return `     { vec3 zA = vec3( ${tm(a)} ); vec3 zB = vec3( ${tm(b)} ) - zA; float zT = dot( pW - zA, zB ) / dot( zB, zB );
+       float zS = dot( pW - zA, vec3( ${n.map((x) => f(x / nl)).join(", ")} ) );
+       float zO = ${dm(z[6] ?? 0.002)} * 4.0 * zT * ( 1.0 - zT ) + ${dm(z[7] ?? 0.0006)} * sin( 3.14159 * clamp( zT, 0.0, 1.0 ) ) * ( orgSum( orgQ * ${dm2(1 / (2.5 * (sinus.mera ?? 0.0016)))} + 2.3 ) * 2.0 - 1.0 );
+       ${z[8] != null ? `zO *= 1.0 - smoothstep( ${f(z[8] - 0.12)}, ${f(z[8])}, zT );` : ""}
+       if ( zT > 0.0 && zT < 1.0 && zS < zO ) discard; }`;
+}
 
 // rezCelice (plasti celičnega vzorca, glej celiceGLSL): jetrni režnjiči, pljučna goba, ledvična telesca v skorji.
 // rezZarki { sredisce [m], sredisce2 [m] (neobvezno: os od sredisce do sredisce2 namesto točke), visina (relief prog 0–1), gostota, moc, barva, notranja, notranjaMoc, r0, r1 [m] }: žarkaste proge iz središča (ledvične
@@ -636,6 +819,7 @@ vec3 orgStena( vec3 p ) {
 // osnovi 0–1), sinus { kapsule: [[a x, y, z, b x, y, z, r] …] (m), barva, pretini, zile, mera, zileMera } }: ledvične piramide kot stožci v prostoru
 // (rez v ravnini je njihov pravi presek) na ploskvi skorje; med njimi ostanejo ledvični stebri. sinus: maščoba ledvičnega
 // sinusa in hilusa (unija kapsul okoli daljic a–b) s prerezanimi vejami žil; del in osnovaDel: dela za učne barve. Brez teh nastavitev se pokrov ne spremeni.
+// locne { odmik, razmik, sirina (m), od (delež dolžine piramide), arterija, vena, moc }: medlobarne in ločne žile kot tanki črti ob obrisu piramid.
 // presek (pravi presek, rezPresek): { robBarva, luknjaBarva (barvi obrobe in zapolnjenih lukenj; atribut orgVr), slika:
 // { uniform, c0, lo, mera, U, V } (naslikana rezna ploskev, tkivo.rezSlika: RGB barva, A moč) }.
 function materialPokrova(t, ravnine, merilo = 1, vol = null, izh = [0, 0, 0], presek = null) {
@@ -672,6 +856,10 @@ function materialPokrova(t, ravnine, merilo = 1, vol = null, izh = [0, 0, 0], pr
   // mreže (ne iz CT). Rob pokrova se zato ujema z obrisom mreže; prej je bil stopničast, kjer se mreža (endokard,
   // premaknjen v votlino, relief maščobe) in tekstura CT nista ujemali (»luske« ob robu reza).
   const st = vol?.stena || null;
+  // rezPlasti (tkivo, krog 8): plasti stene v milimetrih iz predznačene razdalje (stena.sdf, rez-stena.mjs); namesto rezEndokard
+  const pl = st?.sdf && t.rezPlasti ? t.rezPlasti : null;
+  // rezZamik (krog 11): pokrov tkiva pred sosednjim pokrovom (negativno: vidni živec čez kanal beločnice)
+  if (t.rezZamik) { m.polygonOffset = true; m.polygonOffsetFactor = t.rezZamik; m.polygonOffsetUnits = t.rezZamik; }
   m.onBeforeCompile = (sh) => {
     sh.uniforms.orgRav = { value: ravnine.seznam.map((p) => new THREE.Vector4(p.normal.x, p.normal.y, p.normal.z, p.constant)) };
     if (vol) {
@@ -692,7 +880,7 @@ function materialPokrova(t, ravnine, merilo = 1, vol = null, izh = [0, 0, 0], pr
           (vr ? "\nvOrgVr = orgVr;" : "") +
           (vol ? "\nvOrgM = transformed; vOrgCm = orgCmU;" : ""),
       );
-    const pars = `#include <common>\nvarying vec3 vOrgW;\nuniform mat4 projectionMatrix;\nuniform vec4 orgRav[ ${n} ];\nvec3 orgQ; vec3 orgNw; float orgH;\n${vr ? "varying float vOrgVr;\n" : ""}${sl ? "uniform sampler2D orgSl;\n" : ""}${GLSL_SUM}${rezCelice || pir?.sinus ? GLSL_CEL : ""}${
+    const pars = `#include <common>\nvarying vec3 vOrgW;\nuniform mat4 projectionMatrix;\nuniform vec4 orgRav[ ${n} ];\nvec3 orgQ; vec3 orgNw; float orgH; float orgEndo = 0.0;\n${vr ? "varying float vOrgVr;\n" : ""}${sl ? "uniform sampler2D orgSl;\n" : ""}${GLSL_SUM}${rezCelice || pir?.sinus ? GLSL_CEL : ""}${
       vol ? `\nvarying vec3 vOrgM; varying vec3 vOrgCm; vec3 orgQm; vec4 orgV4;\n${GLSL_VOL}${st ? GLSL_STENA : ""}` : ""
     }`;
     sh.fragmentShader = sh.fragmentShader
@@ -736,36 +924,118 @@ ${
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        diffuseColor.rgb *= 1.0 - ${fl(0.12 * sumMoc)} + ${fl(0.24 * sumMoc)} * orgSum( orgQ * 60.0 ) * orgSum( orgQ * 13.0 );
+        float orgDr = clamp( 2.0 - length( fwidth( orgQ ) ) * 240.0, 0.0, 1.0 ); // drobni šum (60) zbledi, ko je celica pod ~3 px
+        diffuseColor.rgb *= 1.0 - ${fl(0.12 * sumMoc)} + ${fl(0.24 * sumMoc)} * mix( 0.5, orgSum( orgQ * 60.0 ), orgDr ) * orgSum( orgQ * 13.0 );
         diffuseColor.rgb *= 1.0 - ${fl(0.09 * sumMoc)} * ( orgSum( orgQ * 7.0 ) - 0.5 ) * 2.0; // večje lise (prekrvavitev)
         ${t.rezVlakna && !vol ? "diffuseColor.rgb *= 0.9 + 0.2 * orgH;" : ""}${
+          t.rezSnopi // krog 11: vzdolžno prerezan živec – snopiči vlaken vzdolž osi (rezSnopi { os, sirina (m), moc })
+            ? `
+ { vec3 sO = normalize( vec3( ${t.rezSnopi.os.map((x) => fl(+x.toFixed(4))).join(", ")} ) ); vec3 sP = normalize( cross( sO, orgNw ) );
+ float sx = dot( orgQ, sP ) * ${dm2(1 / (t.rezSnopi.sirina ?? 0.00035))} + 1.2 * orgSum( orgQ * ${dm2(250)} ); float sw = fwidth( sx );
+ float sl = smoothstep( 0.04, 0.2 + sw, abs( fract( sx ) - 0.5 ) );
+ diffuseColor.rgb *= mix( 1.0, ${fl(1 - (t.rezSnopi.moc ?? 0.16))} + ${fl(t.rezSnopi.moc ?? 0.16)} * sl, clamp( 2.0 - sw * 2.0, 0.0, 1.0 ) ); }${
+              // r1 (oko): rezSnopi.crte [{ a, b (m), polmer (m), barva, moc }] – daljice na prerezu (osrednja arterija in vena
+              // mrežnice v osi živca, lamina cribrosa), antialiasirane; vse v metrih GLB
+              (t.rezSnopi.crte || [])
+                .map(
+                  (c) => `
+ { vec3 cA = vec3( ${tm(c.a)} ); vec3 cAB = vec3( ${tm(c.b)} ) - cA; float cH = clamp( dot( orgQ - cA, cAB ) / dot( cAB, cAB ), 0.0, 1.0 );
+ float cD = length( orgQ - cA - cAB * cH ) / ${fl(+(c.polmer * merilo).toPrecision(5))}; float cW = max( fwidth( cD ), 0.02 );
+ diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(c.barva || "#8a2a22")}, ${fl(c.moc ?? 0.9)} * ( 1.0 - smoothstep( 1.0 - cW, 1.0 + cW, cD ) ) ); }`,
+                )
+                .join("")
+            }`
+            : ""
+        }${
           vol && t.rezRavna
             ? "" // učne barve: enobarven pokrov (globina ravnine ostane)
             : vol
             ? `
         { // pravo tkivo (Visible Woman) in smer vlaken iz CT: miokard rdeče rjav z vlakni, maščoba rumena z režnjiči
           vec3 orgF = orgV4.rgb * 2.0 - 1.0; float orgFl = length( orgF ); orgF = orgFl > 0.2 ? orgF / orgFl : vec3( 0.0, 1.0, 0.0 );
-          ${
-            t.rezVlaknaOs
-              ? `// rezVlaknaOs (vzdolžna os organa): vzorec se raztegne vzdolž projekcije vlakna na ravnino reza, kjer vlakno
-          // ravnino prebada (prej pikčast šum), pa vzdolž osi: rezna ploskev se bere kot snopi vlaken
-          vec3 orgNm = normalize( cross( dFdx( orgQm ), dFdy( orgQm ) ) );
-          vec3 orgOs = vec3( ${t.rezVlaknaOs.map((x) => fl(+x.toFixed(4))).join(", ")} ); orgOs = normalize( orgOs - orgNm * dot( orgOs, orgNm ) );
-          vec3 orgFp = orgF - orgNm * dot( orgF, orgNm ); orgFp = normalize( orgFp * ( dot( orgFp, orgOs ) < 0.0 ? -1.0 : 1.0 ) + 0.6 * orgOs );
-          vec3 orgPq = orgQm - orgFp * dot( orgQm, orgFp ) * 0.93;`
-              : "vec3 orgPq = orgQm - orgF * dot( orgQm, orgF );"
-          }
+          vec3 orgNm0 = normalize( cross( dFdx( orgQm ), dFdy( orgQm ) ) );
+          // Vzorec vlaken: šum v koordinatah, stisnjenih vzdolž vlakna. Smer vlakna se od piksla do piksla rahlo spreminja,
+          // projekcija absolutne lege (ročica več cm) pa to spremembo pomnoži – prej je nastala pravilna mreža svetlih pik
+          // (krog 7). Zato je smer stalna znotraj celice ${CELICA_VLAKEN * 1000} mm (vzorčena v središču celice na ravnini reza), ročica je
+          // razdalja do središča celice, dve zamaknjeni mreži celic pa se prelivata (utež 0 na robu celice = brez šivov).
+          // rezVlaknaOs (vzdolžna os organa): kjer vlakno ravnino prebada, se vzorec raztegne vzdolž osi (snopi, ne pike).
+          ${t.rezVlaknaOs ? `vec3 orgOs = vec3( ${t.rezVlaknaOs.map((x) => fl(+x.toFixed(4))).join(", ")} ); orgOs = normalize( orgOs - orgNm0 * dot( orgOs, orgNm0 ) );` : ""}
           float orgFw2 = length( fwidth( orgQm ) );
-          float orgS1 = orgSum( orgPq * ${fl(+(vlCt / merilo).toPrecision(4))} ), orgS2 = orgSum( orgPq * ${fl(+((vlCt * 3.2) / merilo).toPrecision(4))} );
-          float orgL1 = clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 3) / merilo).toPrecision(4))}, 0.0, 1.0 ), orgL2 = clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 9.6) / merilo).toPrecision(4))}, 0.0, 1.0 );
+          float orgS1 = 0.0, orgS2 = 0.0, orgWs = 0.0, orgW2 = 0.0;
+          for ( int orgI = 0; orgI < 2; orgI ++ ) {
+            vec3 orgCg = orgQm / ${dm(CELICA_VLAKEN)} + float( orgI ) * 0.5;
+            vec3 orgCf = fract( orgCg ), orgCt = 1.0 - abs( 2.0 * orgCf - 1.0 );
+            float orgCw = orgCt.x * orgCt.y * orgCt.z + 1e-4;
+            vec3 orgCc = ( floor( orgCg ) + 0.5 - float( orgI ) * 0.5 ) * ${dm(CELICA_VLAKEN)};
+            orgCc -= orgNm0 * dot( orgCc - orgQm, orgNm0 );
+            vec3 orgFc = orgVolumen( orgCc ).rgb * 2.0 - 1.0; float orgFcl = length( orgFc ); orgFc = orgFcl > 0.2 ? orgFc / orgFcl : orgF;
+            ${
+              t.rezVlaknaOs
+                ? `vec3 orgFp = orgFc - orgNm0 * dot( orgFc, orgNm0 ); orgFp = normalize( orgFp * ( dot( orgFp, orgOs ) < 0.0 ? -1.0 : 1.0 ) + 0.6 * orgOs );
+            vec3 orgPq = orgQm - orgFp * dot( orgQm - orgCc, orgFp ) * 0.93;`
+                : "vec3 orgPq = orgQm - orgFc * dot( orgQm - orgCc, orgFc );"
+            }
+            orgS1 += orgCw * ( orgSum( orgPq * ${fl(+(vlCt / merilo).toPrecision(4))} ) - 0.5 ); orgS2 += orgCw * ( orgSum( orgPq * ${fl(+((vlCt * 3.2) / merilo).toPrecision(4))} ) - 0.5 );
+            orgWs += orgCw; orgW2 += orgCw * orgCw;
+          }
+          orgWs = 1.0 / mix( orgWs, sqrt( orgW2 ), 0.7 ); // preliv dveh neodvisnih vzorcev ohrani kontrast
+          orgS1 = clamp( 0.5 + orgS1 * orgWs, 0.0, 1.0 ); orgS2 = clamp( 0.5 + orgS2 * orgWs, 0.0, 1.0 );
+          float orgL1 = clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 4) / merilo).toPrecision(4))}, 0.0, 1.0 ), orgL2 = clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 19.2) / merilo).toPrecision(4))}, 0.0, 1.0 ); // celica šuma pod ~3 px zbledi (mrežni šum ob Nyquistu nariše pravilno mrežo pik, krog 7)
           float orgVl = mix( 0.5, orgS1, orgL1 ) * 0.6 + mix( 0.5, orgS2, orgL2 ) * 0.4;
+          ${t.rezVlaknaKontrast ? `orgVl = clamp( ( orgVl - 0.5 ) * ${fl(t.rezVlaknaKontrast)} + 0.5, 0.0, 1.0 ); // krog m4: izrazitejši snopi vlaken na rezu` : ""}
+          // višina za izbočenost: odvod dFdx/dFdy je stalen v bloku 2 × 2 piksla, zato vzorec, ožji od ~8 px, nariše mrežo
+          // svetlih pik (krog 7); za normalo vzamemo samo širše pasove (barva ohrani drobna vlakna)
+          float orgVlH = mix( 0.5, orgS1, clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 8) / merilo).toPrecision(4))}, 0.0, 1.0 ) ) * 0.6 + mix( 0.5, orgS2, clamp( 2.0 - orgFw2 * ${fl(+((vlCt * 25.6) / merilo).toPrecision(4))}, 0.0, 1.0 ) ) * 0.4;
+          float orgTkL = clamp( orgTkK / ( 96.0 * max( orgFw2, 1e-9 ) ) - 1.0, 0.0, 1.0 ); // kocka tkiva: 48 vzorcev na rob
           vec3 orgMi = ${vec3(t.rez || "#7a2a20")} * mix( vec3( 1.0 ), orgTkivo( orgQm, 0.0 ) / ${vec3(t.rezTkivoMio || "#5d3125")}, ${fl(t.rezTkivoMoc ?? 1)} );
           vec3 orgMaT = orgTkivo( orgQm, 1.0 );
           vec3 orgMa = ${vec3(t.rezMasca || "#d8b060")} * orgMaT / ${vec3(t.rezTkivoMasca || "#af9361")};
           orgMi *= ${fl(1 - 0.14 * (t.rezVlaknaMoc ?? 1))} + ${fl(0.28 * (t.rezVlaknaMoc ?? 1))} * orgVl;
           float orgFa = smoothstep( ${fl((t.rezMascaMeja || [0.17, 0.37])[0])}, ${fl((t.rezMascaMeja || [0.17, 0.37])[1])}, orgV4.a )${st ? " * ( 1.0 - smoothstep( 0.25, 0.6, orgSt3.z ) )" : ""}; // A: maščoba 0–0,6, venčna žila 1; stena.b: papilarne mišice in trabekule v votlini niso maščoba
+          ${
+            pl
+              ? `// rezPlasti: razdalja v steni (stena.sdf, m) in stran najbližje površine (A: 1 epikard, 0 endokard)
+          float orgDd = ( orgSt3.x - 0.5 ) * ${dm(2 * st.sdf)};
+          float orgEp = smoothstep( 0.3, 0.7, orgSt3.w );
+          // maščoba samo pod epikardom (do mascaGlobina), mehak prehod v mišico (ne obrobljena lisa)
+          orgFa *= orgEp * ( 1.0 - smoothstep( ${dm((pl.mascaGlobina ?? 0.006) * 0.6)}, ${dm(pl.mascaGlobina ?? 0.006)}, orgDd ) );`
+              : ""
+          }
           diffuseColor.rgb = mix( orgMi, orgMa, orgFa );
-          orgH = mix( orgVl, clamp( orgMaT.g / ${fl(+(new THREE.Color(t.rezTkivoMasca || "#af9361").g).toPrecision(4))} * 0.5, 0.0, 1.0 ), orgFa );
+          ${
+            pl
+              ? `{ // plasti stene na rezu (krog 8, slog-vzor srce-prerez-1): endokard tanka bleda sijoča črta, pod njim svetlejši
+          // subendokardni pas, sredina stene temnejša z vlakni, epikard tanka prosojna bleda plast nad mišico ali maščobo
+          float orgAa = max( fwidth( orgDd ), ${dm(0.00004)} );
+          // krog 9 (ocena: »bledi zavihki stene levega preddvora na rezu telefona«): tanka stena preddvorov (1–2 mm) je
+          // tanjša od voksla razdalje, zato je razdalja ponekod globoko negativna (»zunaj stene«), čeprav mreža steno
+          // ima; tam bi bil cel pokrov endokard + subendokard (bled zavihek). Pod −0,3 mm plasti ugasnejo, ostane mišica.
+          float orgZn = smoothstep( ${dm(-0.0006)}, ${dm(-0.0003)}, orgDd );
+          float orgLe = ( 1.0 - smoothstep( ${dm(pl.endo?.sirina ?? 0.00025)} - orgAa, ${dm(pl.endo?.sirina ?? 0.00025)} + orgAa, orgDd ) ) * ( 1.0 - orgEp ) * orgZn;
+          float orgLs = ( 1.0 - smoothstep( ${dm((pl.subendo?.sirina ?? 0.0012) * 0.35)}, ${dm(pl.subendo?.sirina ?? 0.0012)}, orgDd ) ) * ( 1.0 - orgEp ) * orgZn;
+          float orgLp = ( 1.0 - smoothstep( ${dm(pl.epi?.sirina ?? 0.0003)} - orgAa, ${dm(pl.epi?.sirina ?? 0.0003)} + orgAa, orgDd ) ) * orgEp * orgZn;
+          diffuseColor.rgb *= 1.0 - ${fl(pl.globina ?? 0.2)} * smoothstep( ${dm(pl.globinaOd ?? 0.0008)}, ${dm(pl.globinaDo ?? 0.004)}, orgDd ) * ( 1.0 - orgFa );
+          diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(pl.subendo?.barva || "#c06a5e")}, ${fl(pl.subendo?.moc ?? 0.3)} * orgLs * ( 1.0 - orgFa ) );
+          diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(pl.endo?.barva || "#efd2c6")}, ${fl(pl.endo?.moc ?? 0.75)} * orgLe );
+          diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(pl.epi?.barva || "#efd8c8")}, ${fl(pl.epi?.moc ?? 0.5)} * orgLp );
+          orgEndo = max( orgLe, orgLp * 0.6 ); }`
+              : ""
+          }
+          ${
+            st && t.rezEndokard && !pl
+              ? `{ // rezEndokard { barva, moc, sirina (m), globina }: tanka bleda sijoča črta endokarda/epikarda ob robu stene (delež
+          // stene 0,5–1 ob robu voksla) in mehko senčenje v globino stene (4 vzorci deleža stene ± sirina v ravnini reza):
+          // sredina stene temnejša, ob votlini svetlejša – rezna ploskev ni enakomerna nalepka
+          vec3 orgEa = normalize( cross( orgNm0, vec3( 0.31, 0.77, 0.55 ) ) ), orgEb = cross( orgNm0, orgEa );
+          float orgEs = ${dm(t.rezEndokard.sirina ?? 0.0022)};
+          float orgE4 = 0.25 * ( orgStena( orgQm + orgEa * orgEs ).x + orgStena( orgQm - orgEa * orgEs ).x + orgStena( orgQm + orgEb * orgEs ).x + orgStena( orgQm - orgEb * orgEs ).x );
+          float orgEl = ( 1.0 - smoothstep( 0.6, 0.93, orgSt3.x ) ) * ( 1.0 - orgFa );
+          diffuseColor.rgb *= 1.0 - ${fl(t.rezEndokard.globina ?? 0.22)} * smoothstep( 0.55, 1.0, orgE4 );
+          diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(t.rezEndokard.barva || "#e9b9a8")}, ${fl(t.rezEndokard.moc ?? 0.6)} * orgEl );
+          orgEndo = orgEl; }`
+              : ""
+          }
+          orgH = mix( orgVlH, mix( 0.5, clamp( orgMaT.g / ${fl(+(new THREE.Color(t.rezTkivoMasca || "#af9361").g).toPrecision(4))} * 0.5, 0.0, 1.0 ), orgTkL ), orgFa );
         }`
             : ""
         }${
@@ -795,7 +1065,7 @@ ${pir.seznam
   .map(
     (c) => ` { vec3 q = pW - vec3( ${tm(c.slice(0, 3))} ); vec3 u = vec3( ${c.slice(3, 6).map((x) => fl(+x.toFixed(4))).join(", ")} ); float t = dot( q, u ); float r = length( q - t * u ); float R = length( q );
    float dS = r - ( ${dm(c[8] ?? 0.0015)} + max( t, 0.0 ) * ${fl(c[7] ?? 0.45)} ); float dK = R - ${dm(c[6])}; float pH = max( ${dm(pir.zaobljeno ?? 0)} - abs( dS - dK ), 0.0 );
-   float d = max( max( dS, dK ) + pH * pH * ${fl(0.25 / Math.max(dm(pir.zaobljeno ?? 0), 1e-9))}, - t - ${dm(c[8] ?? 0.0015)} ); // zaobljeno: zaobljen stik stranice in osnove piramide (m)
+   float d = max( max( dS, dK ) + pH * pH * ${fl(0.25 / Math.max(dm(pir.zaobljeno ?? 0), 1e-9))}, t < 0.0 ? R - ${dm(c[8] ?? 0.0015)} : -1e9 ); // zaobljeno: zaobljen stik stranice in osnove piramide (m); vrh papile je polkrogla s polmerom vrha (krog r4, prej raven odsek valja)
    if ( d < pD ) { pD = d; pDir = q / max( R, 1e-5 ); pT = R / ${dm(c[6])}; } }`,
   )
   .join("\n")}
@@ -813,6 +1083,7 @@ ${
 ${pir.sinus.kapsule.map((c) => `   { vec3 sA = vec3( ${tm(c.slice(0, 3))} ); vec3 sB = vec3( ${tm(c.slice(3, 6))} ) - sA; sD = min( sD, length( pW - sA - sB * clamp( dot( pW - sA, sB ) / max( dot( sB, sB ), 1e-9 ), 0.0, 1.0 ) ) - ${dm(c[6])} ); }`).join("\n")}
    float sM = ( 1.0 - smoothstep( - pAa, pAa, sD ) ) * ( 1.0 - pM );
    if ( sM > 0.0 ) {
+${zarezaSinusa(pir.sinus, tm, dm, dm2)}
      vec3 fX = orgQ * ${dm2(1 / (pir.sinus.mera ?? 0.0016))}; fX += 0.6 * ( vec3( orgSum( fX * 1.9 ), orgSum( fX * 1.9 + 5.2 ), orgSum( fX * 1.9 + 9.7 ) ) - 0.5 );
      vec3 fC = orgCel( fX );
      vec3 sC = ${vec3(pir.sinus.barva || "#e0c27c")} * ( 0.88 + 0.24 * fC.z );
@@ -834,6 +1105,18 @@ ${pir.sinus.kapsule.map((c) => `   { vec3 sA = vec3( ${tm(c.slice(0, 3))} ); vec
     : ""
 }
  diffuseColor.rgb = mix( diffuseColor.rgb, pC, pM );
+${
+  pir.locne
+    ? ` { // medlobarne in ločne žile (krog m3): tanki črti ob obrisu piramide (arterija bliže, vena dlje), ne ob vrhu v čaši
+   float lE = max( length( fwidth( orgQ ) ), 1e-6 ); float lT = smoothstep( ${fl(pir.locne.od ?? 0.32)}, ${fl((pir.locne.od ?? 0.32) + 0.12)}, pT );
+   float lP = 0.75 + 0.25 * orgSum( orgQ * ${dm2(900)} ); // rahlo neenakomerna debelina
+   float lA = ( 1.0 - smoothstep( ${dm((pir.locne.sirina ?? 0.00016))} * lP - lE, ${dm((pir.locne.sirina ?? 0.00016))} * lP + lE, abs( pD - ${dm(pir.locne.odmik ?? 0.00045)} ) ) ) * lT;
+   float lV = ( 1.0 - smoothstep( ${dm((pir.locne.sirina ?? 0.00016) * 1.25)} * lP - lE, ${dm((pir.locne.sirina ?? 0.00016) * 1.25)} * lP + lE, abs( pD - ${dm((pir.locne.odmik ?? 0.00045) + (pir.locne.razmik ?? 0.00042))} ) ) ) * lT;
+   diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(pir.locne.vena || "#4a4f9a")}, lV * ${fl(pir.locne.moc ?? 0.8)} );
+   diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(pir.locne.arterija || "#b0302a")}, lA * ${fl(pir.locne.moc ?? 0.8)} );
+ }`
+    : ""
+}
  orgH = mix( orgH, mix( 0.5, pS, ${fl(pir.visina ?? 0.35)} ), pM );
  ${
    pir.zile
@@ -849,15 +1132,16 @@ ${pir.sinus.kapsule.map((c) => `   { vec3 sA = vec3( ${tm(c.slice(0, 3))} ); vec
  vec4 sT = texture2D( orgSl, vec2( sUv.x, 1.0 - sUv.y ) );
  float sIn = step( 0.0, sUv.x ) * step( sUv.x, 1.0 ) * step( 0.0, sUv.y ) * step( sUv.y, 1.0 ) * sT.a;
  ${t.rezSlika?.izrez ? "if ( sIn < 0.5 ) discard; sIn = 1.0; // izrez: zunaj naslikanega obrisa ploskve ni (nazobčan obris listov, razpoke)" : ""}
- diffuseColor.rgb = mix( diffuseColor.rgb, sT.rgb * ( 0.94 + 0.12 * orgSum( orgQ * ${dm2(1200)} ) ), sIn );
+ ${t.rezUcna ? "diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * ( 0.5 + 0.95 * dot( sT.rgb, vec3( 0.333 ) ) ), sIn ); // učne barve: risba le kot svetlost barve dela" : t.rezSlika?.gladko ? "diffuseColor.rgb = mix( diffuseColor.rgb, sT.rgb, sIn ); // gladko: brez drobnega šuma čez sliko (rezina MRI, ocena n5)" : `diffuseColor.rgb = mix( diffuseColor.rgb, sT.rgb * ( 0.94 + 0.12 * orgSum( orgQ * ${dm2(1200)} ) ), sIn );`}
  orgH = mix( orgH, dot( sT.rgb, vec3( 0.333 ) ), sIn * ${fl(t.rezSlika?.visina ?? 0.5)} ); }`
             : ""
         }${
           vr
-            ? `\n if ( vOrgVr > 1.5 ) { diffuseColor.rgb = ${vec3(presek.luknjaBarva || "#200808")}; orgH = 0.0; } else if ( vOrgVr > 0.5 ) { diffuseColor.rgb = ${vec3(presek.robBarva || t.rez || "#cccccc")}; orgH = 0.6; }`
+            ? `\n if ( vOrgVr > 1.5 ) { diffuseColor.rgb = ${vec3(presek.luknjaBarva || "#200808")}${presek.cev && !presek.plosko ? " * mix( 1.7, 0.55, smoothstep( 0.0, 1.0, vOrgVr - 2.0 ) )" : ""}; orgH = 0.0; } else if ( vOrgVr > 0.5 ) { diffuseColor.rgb = ${vec3(presek.robBarva || t.rez || "#cccccc")}; orgH = 0.6; }`
             : ""
         }`,
       )
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>${st && (t.rezEndokard || pl) ? `\n roughnessFactor = mix( roughnessFactor, ${fl(pl?.endoHrap ?? 0.22)}, orgEndo );` : ""}`)
       .replace(
         "#include <normal_fragment_begin>",
         `#include <normal_fragment_begin>
@@ -878,24 +1162,28 @@ ${pir.sinus.kapsule.map((c) => `   { vec3 sA = vec3( ${tm(c.slice(0, 3))} ); vec
   // Barva reza je v besedilu senčilnika samo pri volumnu brez rezRavna (orgMi) in pri robu prereza brez robBarva; sicer je
   // le barva materiala (uniform), zato pokrovi različnih barv delijo program (srce: 7 pokrovov, j 25. 11. hitrost).
   const barvaVBesedilu = vol ? !t.rezRavna : vr && !presek.robBarva;
-  m.customProgramCacheKey = () => `org-pokrov4-${st ? "s" : ""}-${barvaVBesedilu ? t.rez || t.barva : ""}-${(t.rezVlaknaOs || []).join("_")}-${t.rezVlakna || 0}-${t.rezPore || 0}-${t.rezPoreMoc ?? ""}-${n}-${relief}-${vol ? `v${t.rezMasca || ""}${(t.rezMascaMeja || []).join("_")}${vlCt}${t.rezRavna ? "r" : ""}${t.rezTkivoMoc ?? ""}${t.rezVlaknaMoc ?? ""}` : ""}-${sumMoc}${rezCelice ? `-c${JSON.stringify(t.rezCelice)}` : ""}${zarki ? `-z${JSON.stringify(zarki)}` : ""}${pir ? `-p${JSON.stringify(pir)}` : ""}${vr ? `-r${presek.robBarva || ""}${presek.luknjaBarva || ""}` : ""}${sl ? `-s${JSON.stringify([sl.c0, sl.lo, sl.mera, sl.U, sl.V, t.rezSlika?.visina, t.rezSlika?.izrez])}` : ""}`;
+  m.customProgramCacheKey = () => `org-pokrov7-${st ? "s" : ""}${pl ? `p${JSON.stringify(pl)}${st.sdf}` : ""}${t.rezEndokard ? JSON.stringify(t.rezEndokard) : ""}-${barvaVBesedilu ? t.rez || t.barva : ""}-${(t.rezVlaknaOs || []).join("_")}-${t.rezVlakna || 0}-${t.rezPore || 0}-${t.rezPoreMoc ?? ""}-${n}-${relief}-${vol ? `v${t.rezMasca || ""}${(t.rezMascaMeja || []).join("_")}${vlCt}${t.rezRavna ? "r" : ""}${t.rezTkivoMoc ?? ""}${t.rezVlaknaMoc ?? ""}${t.rezVlaknaKontrast ?? ""}` : ""}-${sumMoc}${rezCelice ? `-c${JSON.stringify(t.rezCelice)}` : ""}${zarki ? `-z${JSON.stringify(zarki)}` : ""}${pir ? `-p${JSON.stringify(pir)}` : ""}${vr ? `-r${presek.robBarva || ""}${presek.luknjaBarva || ""}${presek.plosko ? "f" : ""}${presek.cev ? "c" : ""}` : ""}${sl ? `-s${JSON.stringify([sl.c0, sl.lo, sl.mera, sl.U, sl.V, t.rezSlika?.visina, t.rezSlika?.izrez, t.rezSlika?.gladko ? 1 : 0, t.rezUcna ? 1 : 0])}` : ""}${t.rezSnopi ? `-sn${JSON.stringify(t.rezSnopi)}` : ""}`;
   return m;
 }
 
 // Notranjost prerezane votline (tkivo.rezVotlina { barva, hrap, lak, globina [m], senca, sencaMoc, okolje, vrsta }):
 // zadnje ploskve mreže, osvetljene kot vlažna notranja stena (ledvični meh in čašice: v votlino se vidi), z globino temnejše.
 // Ploskve drugih tkiv na ravnini reza v obrisu votline zakrije nevidna maska (zgradiOrgan), zato je votlina odprta.
-function materialVotline(v, ravnina, merilo) {
+// spredaj (odprta cev z dvojno steno: sapnik): notranja stena so sprednje ploskve, obrnjene proti odrezani polovici –
+// narišemo le te (čez mrežo cevi, z njeno teksturo in normalno mapo: hrustančni obroči ostanejo), zunanja stena ostane.
+function materialVotline(v, ravnina, merilo, spredaj = null) {
   const m = new THREE.MeshPhysicalMaterial({
+    ...(spredaj ? { map: spredaj.map || null, normalMap: spredaj.normalMap || null, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}),
     color: new THREE.Color(v.barva || "#e6d3c2"),
     roughness: v.hrap ?? 0.36,
     metalness: 0,
     clearcoat: v.lak ?? 0.6,
     clearcoatRoughness: 0.18,
     envMapIntensity: v.okolje ?? 0.55,
-    side: THREE.BackSide,
+    side: spredaj ? THREE.FrontSide : THREE.BackSide,
     clippingPlanes: [ravnina],
   });
+  if (spredaj?.normalMap && spredaj.normalScale) m.normalScale.copy(spredaj.normalScale);
   const g = (v.globina ?? 0.006) * merilo;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.orgRv = { value: new THREE.Vector4(ravnina.normal.x, ravnina.normal.y, ravnina.normal.z, ravnina.constant) };
@@ -907,12 +1195,13 @@ function materialVotline(v, ravnina, merilo) {
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        { float orgGl = clamp( ( dot( orgRv.xyz, vOrgW ) + orgRv.w ) / ${g.toExponential(4)}, 0.0, 1.0 ); // globina za ravnino reza
+        { ${spredaj ? "if ( dot( normalize( vNormal ), normalize( ( viewMatrix * vec4( -orgRv.xyz, 0.0 ) ).xyz ) ) < 0.08 ) discard; // le notranja stena žleba" : ""}
+          float orgGl = clamp( ( dot( orgRv.xyz, vOrgW ) + orgRv.w ) / ${g.toExponential(4)}, 0.0, 1.0 ); // globina za ravnino reza
           diffuseColor.rgb *= 0.92 + 0.16 * orgSum( vOrgW * ${fl(+(900 / merilo).toPrecision(4))} );
           diffuseColor.rgb = mix( diffuseColor.rgb, ${vec3(v.senca || "#7a4a3c")}, ${fl(v.sencaMoc ?? 0.75)} * smoothstep( 0.0, 1.0, orgGl ) ); }`,
       );
   };
-  m.customProgramCacheKey = () => `org-votlina-${JSON.stringify(v)}-${g}`;
+  m.customProgramCacheKey = () => `org-votlina-${spredaj ? "s" : ""}${JSON.stringify(v)}-${g}`;
   return m;
 }
 
@@ -1003,7 +1292,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
     vol = { tex: nalozi(pv.slika), tkivo: nalozi(pv.tkivo || `${ime}-tkivo.png`, true), meta: pv, lo: prostor.tocka(pv.lo), k: pv.korak * s0, tkK: (pv.tkivoMera ?? 0.016) * s0 };
     // delež stene iz mreže (rez-stena.mjs): telefon ima svojo mrežo, zato svojo sliko (stena.telefon)
     const ps = pv.stena;
-    if (ps) vol.stena = { tex: nalozi((!visoka && ps.telefon) || ps.slika), n: ps.n, ploscice: ps.ploscice, lo: prostor.tocka(ps.lo), k: ps.korak * s0 };
+    if (ps) vol.stena = { tex: nalozi((!visoka && ps.telefon) || ps.slika), n: ps.n, ploscice: ps.ploscice, lo: prostor.tocka(ps.lo), k: ps.korak * s0, sdf: ps.sdf || 0 };
   }
   const teksture = pripravljeno.teksture ? { ...pripravljeno.teksture, pbr: !!podatki.pbr } : null;
   if (teksture?.orm) teksture.orm.channel = 0; // aoMap bere isti UV kot ostale mape (three privzeto: uv1 za aoMap v starejših)
@@ -1031,6 +1320,15 @@ export async function zgradiOrgan(ime, ctx = {}) {
       }
     : null;
   const brezRavnin = { seznam: [], presek: false };
+  // tkivo.rezOdmik [m]: tkivo se reže na ravnini, premaknjeni za toliko pred glavno ravnino (drevesa bronhijev in žil
+  // v pljučih molijo iz rezne ploskve kot pri preparatu: v rezu se vidi razvejanje, ne le posamezni prerezi; ocena n1)
+  const ravOdmik = new Map();
+  const ravZa = (t) => {
+    const o = t?.rezOdmik || 0;
+    if (!ravnine || !o) return ravnine;
+    if (!ravOdmik.has(o)) ravOdmik.set(o, { ...ravnine, seznam: ravnine.seznam.map((p) => new THREE.Plane(p.normal.clone(), p.constant + o * s)) });
+    return ravOdmik.get(o);
+  };
   if (ravnine) ravnine.prazno = [];
 
   const materiali = new Map();
@@ -1040,15 +1338,58 @@ export async function zgradiOrgan(ime, ctx = {}) {
   const leniRez = []; // gradnja presekov in votlin posameznih kosov, izvede se ob prvem prerezu
   const enaRavnina0 = !!ravnine && ravnine.seznam.length === 1 && !ravnine.presek;
   const votline = new Map(); // tkivo → material notranjosti votline (tkivo.rezVotlina)
+  const skritMat = new THREE.MeshBasicMaterial({ visible: false }); // mreža cevi v prerezu (rezPresek.samoPresek)
   const maskaMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }); // samo globina: odprtina votline v ploskvah reza
   const slike = []; // naslikane rezne ploskve (tkivo.rezSlika): naložijo se ob prvem prerezu
+  // Risba celega reza (prerez.slika { slika, ucna, lo, mera } [m, koordinate ravnine kot rezSlika]; možgani: rezina MRI,
+  // scripts/atlas/mozgani-rez-mri.py): ena ploskev na ravnini reza pred preseki tkiv, prozorna zunaj narisanega obrisa.
+  let rezPlosca = null;
+  if (enaRavnina0 && podatki.prerez?.slika?.slika) leniRez.push(() => {
+    const ps = podatki.prerez.slika;
+    const rav = ravnine.seznam[0];
+    const n = rav.normal.toArray();
+    const kriz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const u = kriz(Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], n), lu = Math.hypot(...u);
+    const U = u.map((x) => x / lu), V = kriz(n, U);
+    const c0 = [U, V].map((os) => prostor.sredisce.reduce((a, x, c) => a + x * os[c], 0));
+    const odmik = -(0.0004 + 0.0004 * 9);
+    const poz = [];
+    for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+      const px = ps.lo[0] + x * ps.mera[0], py = ps.lo[1] + y * ps.mera[1];
+      for (let c = 0; c < 3; c++) poz.push(U[c] * (px - c0[0]) * s + V[c] * (py - c0[1]) * s + n[c] * (-rav.constant + odmik));
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(poz, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute([0, 1, 2, 3].flatMap(() => n.map((x) => -x)), 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    presekGeo.push(g);
+    const mat1 = (pot) => {
+      const prazna = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1);
+      prazna.needsUpdate = true;
+      const slika = { uniform: { value: prazna }, U, V, c0, lo: ps.lo, mera: ps.mera };
+      slike.push({ uniform: slika.uniform, prazna, pot, tex: null });
+      const m = materialPokrova({ rez: "#e6d6c6", rezSum: ps.sum ?? 0.25, rezLak: ps.lak ?? 0.3, rezSlika: { ...ps, izrez: true, visina: ps.visina ?? 0.25 }, rezPresek: { vrsta: 0 } }, ravnine, s, null, prostor.sredisce, { slika });
+      m.clippingPlanes = [];
+      m.side = THREE.DoubleSide;
+      return m;
+    };
+    const real = mat1(ps.slika);
+    const mesh = new THREE.Mesh(g, real);
+    mesh.raycast = () => {};
+    mesh.renderOrder = 50;
+    group.add(mesh);
+    rezPlosca = { mesh, real, ucna: ps.ucna ? mat1(ps.ucna) : real };
+  });
+  const slikeTkiv = new Map(); // tkivo → { uniform, U, V, c0, lo, mera }: ista risba za ploskev reza v učnih barvah
   const ucni = new Map(); // id dela → { mat, pokrov }: »Učne barve« (barve.js)
+  // fotografske teksture tkiv (tkivo.foto): ob prihodu slike nova sličica, ob dispose() sprostitev
+  const fotoSprosti = [...new Set(Object.values(podatki.tkiva || {}).flatMap((t) => (t?.foto?.slika ? [t.foto.slika] : [])))].map((ime) => fotoZahtevaj(ime, () => ctx.narisi?.()));
   // Del z »znotraj« (žila z enojno steno, npr. aorta) dobi svoj material tkiva: venčne žile istega tkiva so zaprte cevi.
   const znotrajDela = new Map((podatki.deli || []).filter((d) => d.znotraj).map((d) => [d.id, d.znotraj]));
   const mat = (tkivo, del) => {
     const zn = znotrajDela.get(del);
     const kljuc = zn ? `${tkivo}#z` : tkivo;
-    if (!materiali.has(kljuc)) materiali.set(kljuc, materialTkiva({ ...(podatki.tkiva?.[tkivo] || {}), kljuc: tkivo, ...(zn ? { znotraj: zn } : {}) }, visoka, ravnine || brezRavnin, teksture, s, studio, prostor.sredisce));
+    if (!materiali.has(kljuc)) materiali.set(kljuc, materialTkiva({ ...(podatki.tkiva?.[tkivo] || {}), kljuc: tkivo, ...(zn ? { znotraj: zn } : {}) }, visoka, ravZa(podatki.tkiva?.[tkivo]) || brezRavnin, teksture, s, studio, prostor.sredisce));
     return materiali.get(kljuc);
   };
   const proxyMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
@@ -1083,7 +1424,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
     meshi.push(mesh);
     const t = podatki.tkiva?.[k.tkivo] || {};
     // brez pokrova reza: notranje strukture, ki se sekajo s steno (trabekule, papilarne mišice …), sicer drobir na rezu
-    // Pravi presek (tkivo.rezPresek: { vrsta, polno, ovoj, povecaj, rob [m], robBarva, luknjaBarva, samoRob }; ena ravnina): zapolnjen obris preseka na ravnini reza namesto
+    // Pravi presek (tkivo.rezPresek: { vrsta, polno, ovoj, trak, povecaj, rob [m], robBarva, luknjaBarva, samoRob }; ena ravnina): zapolnjen obris preseka na ravnini reza namesto
     // pokrova iz zadnjih ploskev, za vsako vozlišče GLB (zaprto telo) posebej. vrsta = vrstni red plasti (višja je bliže
     // gledalcu: sredica čez skorjo, meh čez oboje); polno = brez lukenj; ovoj = izbočena ovojnica preseka (podlaga: maščoba
     // ledvičnega sinusa pod skorjo, sredico in mehom).
@@ -1095,30 +1436,60 @@ export async function zgradiOrgan(ime, ctx = {}) {
     const trianguliraj = (obris, luknje) => THREE.ShapeUtils.triangulateShape(obris.map((q) => new THREE.Vector2(q[0], q[1])), luknje.map((l) => l.map((q) => new THREE.Vector2(q[0], q[1]))));
     const deliMreze = () => ((idx) => (k.obsegi || [[0, idx.length]]).map(([a, st]) => idx.subarray(a, a + st)))(k.geo.index.array);
     if (enaRavnina && t.rezPresek) {
-      const rav = ravnine.seznam[0];
+      const rav = ravZa(t).seznam[0];
       const n = rav.normal.toArray();
       // robBarva: obroba v svoji barvi (stena žile, ovojnica); luknjaBarva: zapolnjene luknje (temna svetlina cevi z dvojno
       // steno); samoRob: brez ploskve (stena votline, glej rezVotlina)
       const r = presekMreze(k.geo.attributes.position.array, deliMreze(), n, rav.constant, {
         polno: !!t.rezPresek.polno,
         ovoj: !!t.rezPresek.ovoj,
+        trak: !!t.rezPresek.trak,
         luknje: !!t.rezPresek.luknjaBarva,
         brezPloskve: !!t.rezPresek.samoRob,
         stena: (t.rezPresek.stena || 0) * s, // ozek obris brez lukenj je stena (vzdolž prerezana odprta cev), ne svetlina (m)
         skleni: (t.rezPresek.skleni || 0) * s, // odprtina v mreži (hilus): obris se sklene z ravno črto do te širine (m)
+        skleniBrezRoba: !!t.rezPresek.skleniBrezRoba, // ta ravna črta brez obrobe (odprtina v sosednjo svetlino)
         povecaj: t.rezPresek.povecaj ?? 1,
         rob: (t.rezPresek.rob ?? 0) * s, // metri → enote modela
+        // cev { delez, najm, najv [m], gladko }: presek cevi kot obroč s steno in svetlino, ki se proti sredini temni
+        cev: t.rezPresek.cev ? { ...t.rezPresek.cev, najm: (t.rezPresek.cev.najm ?? 0.00025) * s, najv: (t.rezPresek.cev.najv ?? 0.0014) * s } : null,
         trianguliraj,
       });
       if (r) {
         // malenkost pred ravnino (na odrezani strani), plasti druga pred drugo: brez migetanja globine
         const odmik = -(0.0004 + 0.0004 * (t.rezPresek.vrsta ?? 0));
         // svetlina cevi (vrsta 2) malenkost pred obrobami: stena sosednje veje iste žile ne riše črt čez svetlino (stik vej)
-        for (let i = 0; i < r.polozaji.length; i += 3) for (let c = 0; c < 3; c++) r.polozaji[i + c] += n[c] * (r.vrste[i / 3] === 2 ? odmik - 0.00015 : odmik);
+        for (let i = 0; i < r.polozaji.length; i += 3) for (let c = 0; c < 3; c++) r.polozaji[i + c] += n[c] * (r.vrste[i / 3] >= 2 ? odmik - 0.00015 : odmik);
         const g = new THREE.BufferGeometry();
         g.setAttribute("position", new THREE.BufferAttribute(r.polozaji, 3));
         g.setAttribute("normal", new THREE.BufferAttribute(Float32Array.from({ length: r.polozaji.length }, (_, i) => -n[i % 3]), 3));
         g.setAttribute("orgVr", new THREE.BufferAttribute(r.vrste, 1));
+        // cev.zleb { barva, senca, globina [m], … kot rezVotlina }: cev je zares prerezana – na ravnini ostane le stena
+        // (obroč), svetlina je odprtina (maska v globini), skoznjo se vidi osvetljena notranja stena cevi za ravnino
+        // (zadnje ploskve mreže, z globino temnejše). Prej ploska temna zapolnitev (ocena n5: »rentgenska prevleka«).
+        const zleb = t.rezPresek.cev?.zleb || t.rezPresek.zleb; // rezPresek.zleb (krog m4): isto za vzdolž prerezano votlo žilo z zaprto svetlino (luknja obrisa)
+        if (zleb) {
+          const stena = [], luknja = [];
+          for (let i = 0; i < r.indeksi.length; i += 3) (r.vrste[r.indeksi[i]] >= 2 ? luknja : stena).push(r.indeksi[i], r.indeksi[i + 1], r.indeksi[i + 2]);
+          r.indeksi = stena;
+          if (luknja.length) {
+            const gm = new THREE.BufferGeometry();
+            gm.setAttribute("position", g.attributes.position);
+            gm.setIndex(luknja);
+            presekGeo.push(gm);
+            const maska = new THREE.Mesh(gm, maskaMat);
+            maska.raycast = () => {};
+            maska.renderOrder = -2;
+            maska.userData = { pokrov: true, maska: true, tkivo: k.tkivo, stran: k.stran, del: k.del };
+            mesh.add(maska);
+            if (!votline.has(k.tkivo)) votline.set(k.tkivo, materialVotline(zleb, rav, s));
+            const v = new THREE.Mesh(k.geo, votline.get(k.tkivo));
+            v.raycast = () => {};
+            v.renderOrder = -3;
+            v.userData = { pokrov: true, votlina: true, tkivo: k.tkivo, stran: k.stran, del: k.del };
+            mesh.add(v);
+          }
+        }
         g.setIndex(r.indeksi);
         presekGeo.push(g);
         if (!preseki.has(k.tkivo)) {
@@ -1129,8 +1500,10 @@ export async function zgradiOrgan(ime, ctx = {}) {
             prazna.needsUpdate = true;
             slika = { uniform: { value: prazna }, U: r.os.U, V: r.os.V, c0: [0, 1].map((i) => prostor.sredisce.reduce((a, x, c) => a + x * (i ? r.os.V : r.os.U)[c], 0)), lo: t.rezSlika.lo, mera: t.rezSlika.mera };
             slike.push({ uniform: slika.uniform, prazna, pot: t.rezSlika.slika, tex: null });
+            slikeTkiv.set(k.tkivo, slika);
+            for (const u of ucni.values()) if (u.tkivo === k.tkivo) (u.presek.dispose(), (u.presek = ucniPresekSlike(t, u.barva, slika))); // zamenjani presek sproščen (dispose)
           }
-          const pm = materialPokrova(t, ravnine, s, null, prostor.sredisce, { robBarva: t.rezPresek.robBarva, luknjaBarva: t.rezPresek.luknjaBarva, slika });
+          const pm = materialPokrova(t, ravZa(t), s, null, prostor.sredisce, { robBarva: t.rezPresek.robBarva, luknjaBarva: t.rezPresek.luknjaBarva, cev: !!t.rezPresek.cev, plosko: !!t.rezPresek.cev?.plosko, slika });
           pm.clippingPlanes = [];
           pm.side = THREE.DoubleSide;
           preseki.set(k.tkivo, pm);
@@ -1142,11 +1515,44 @@ export async function zgradiOrgan(ime, ctx = {}) {
         mesh.add(presek);
       }
     }
+    // Odprta cev z dvojno steno (rezPresek.odprtaCev; sapnik, glavni in režnjski bronhiji): vzdolž prerezana cev pokaže svojo
+    // notranjo steno za ravnino (pravi 3D žleb s hrustančnimi obroči) – nevidna maska v obrisu cevi (ovojnica preseka
+    // vsakega vozlišča) drži rezne ploskve drugih tkiv (pljučni parenhim) stran od svetline.
+    if (enaRavnina && t.rezPresek?.odprtaCev) {
+      const rav = ravZa(t).seznam[0];
+      const n = rav.normal.toArray();
+      mesh.renderOrder = -3;
+      // notranja stena žleba v svoji barvi (sluznica) in z globino temnejša: brez tega je bil žleb videti kot neprerezana
+      // izbočena cev na ravnini (ocena n5)
+      if (typeof t.rezPresek.odprtaCev === "object") {
+        const kl = k.tkivo + "|odprta";
+        if (!votline.has(kl)) votline.set(kl, materialVotline(t.rezPresek.odprtaCev, rav, s, { map: mesh.material.map, normalMap: mesh.material.normalMap, normalScale: mesh.material.normalScale }));
+        const v = new THREE.Mesh(k.geo, votline.get(kl));
+        v.raycast = () => {};
+        v.renderOrder = -2.9;
+        v.userData = { pokrov: true, votlina: true, tkivo: k.tkivo, stran: k.stran, del: k.del };
+        mesh.add(v);
+      }
+      const r = presekMreze(k.geo.attributes.position.array, deliMreze(), n, rav.constant, { ovojDelov: true, trianguliraj });
+      if (r) {
+        const odmik = -(0.0004 + 0.0004 * ((t.rezPresek.vrsta ?? 0) - 0.5));
+        for (let i = 0; i < r.polozaji.length; i += 3) for (let c = 0; c < 3; c++) r.polozaji[i + c] += n[c] * odmik;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(r.polozaji, 3));
+        g.setIndex(r.indeksi);
+        presekGeo.push(g);
+        const maska = new THREE.Mesh(g, maskaMat);
+        maska.raycast = () => {};
+        maska.renderOrder = -2;
+        maska.userData = { pokrov: true, maska: true, tkivo: k.tkivo, stran: k.stran, del: k.del };
+        mesh.add(maska);
+      }
+    }
     // Odprta votlina (tkivo.rezVotlina, ena ravnina): notranjost mreže (zadnje ploskve, osvetljene) in nevidna maska v obrisu
     // preseka, ki v globino zapiše ravnino reza malo pred ploskvami drugih tkiv (vrsta nižja od maske) – tam ostane odprtina.
     // Vrstni red risanja: notranjost in mreža votline (−3), maska (−2), nato pokrovi in ploskve reza.
     if (enaRavnina && t.rezVotlina) {
-      const rav = ravnine.seznam[0];
+      const rav = ravZa(t).seznam[0];
       const n = rav.normal.toArray();
       if (!votline.has(k.tkivo)) votline.set(k.tkivo, materialVotline(t.rezVotlina, rav, s));
       const v = new THREE.Mesh(k.geo, votline.get(k.tkivo));
@@ -1155,7 +1561,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       v.userData = { pokrov: true, votlina: true, tkivo: k.tkivo, stran: k.stran, del: k.del };
       mesh.add(v);
       mesh.renderOrder = -3;
-      const r = presekMreze(k.geo.attributes.position.array, deliMreze(), n, rav.constant, { polno: true, trianguliraj });
+      const r = presekMreze(k.geo.attributes.position.array, deliMreze(), n, rav.constant, { polno: true, trianguliraj, skleni: (t.rezPresek?.skleni || 0) * s });
       if (r) {
         const odmik = -(0.0004 + 0.0004 * (t.rezVotlina.vrsta ?? (t.rezPresek?.vrsta ?? 0) - 0.5));
         for (let i = 0; i < r.polozaji.length; i += 3) for (let c = 0; c < 3; c++) r.polozaji[i + c] += n[c] * odmik;
@@ -1172,7 +1578,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
     }
     });
     if (!(enaRavnina0 && (t.rezPresek || t.rezVotlina)) && ravnine && !t.brezReza && !t.dvostransko && !znotrajDela.has(k.del) && (t.prosojnost ?? 1) >= 1 && !(prerez.brezPokrova || []).includes(k.del)) {
-      if (!pokrovi.has(k.tkivo)) pokrovi.set(k.tkivo, materialPokrova(t, ravnine, s, vol, prostor.sredisce));
+      if (!pokrovi.has(k.tkivo)) pokrovi.set(k.tkivo, materialPokrova(t, ravZa(t), s, vol, prostor.sredisce));
       const p = new THREE.Mesh(k.geo, pokrovi.get(k.tkivo));
       p.raycast = () => {};
       p.renderOrder = tk.vrstni ? tk.vrstni - 0.5 : -1; // pokrov pred svojo mrežo (in za ozadjem z manjšim vrstnim redom)
@@ -1191,14 +1597,30 @@ export async function zgradiOrgan(ime, ctx = {}) {
     const skrijStran = p.skrijStran || null;
     const skrijTkiva = new Set(p.skrijTkiva || []);
     const skrijDele = new Set(p.skrijDele || []);
+    // skrijMreze: mreže teh delov v tem pogledu niso narisane, deli pa ostanejo na seznamu in jih je mogoče izbrati
+    // (možgani v prerezu: žuljevo telo, hipotalamus in križišče so na risbi rezne ploskve; ocena n6)
+    const skrijMreze = new Set(p.skrijMreze || []);
+    // skupina v skrijDele skrije tudi svoje posamezne dele (venčne arterije → LAD, cirkumfleksna …; prej so ostali vidni)
+    for (const d of podatki.deli || []) if (d.skupina && skrijDele.has(d.skupina)) skrijDele.add(d.id);
     const rezi = vPrerezu() && !!ravnine && p.rez !== false;
     if (rezi && leniRez.length) {
       for (const f of leniRez.splice(0)) f();
       if (ucne) barvePokrovov();
     }
+    if (rezPlosca) {
+      rezPlosca.mesh.visible = rezi;
+      rezPlosca.mesh.material = ucne ? rezPlosca.ucna : rezPlosca.real;
+    }
     for (const m of meshi) {
-      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del);
+      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !skrijMreze.has(m.userData.del);
+      m.userData.naRisbi = skrijMreze.has(m.userData.del) && m.userData.stran !== skrijStran; // del ostane na seznamu
       for (const c of m.children) c.visible = rezi;
+      // rezPresek.samoPresek: v prerezu ostane od cevi le presek na ravnini (kot rezina); neprerezane cevi za ravnino ne
+      // ležijo čez rezno ploskev in ne štrlijo iz organa (ocena n4: »uncut tubes across the cut face«)
+      if (podatki.tkiva?.[m.userData.tkivo]?.rezPresek?.samoPresek) {
+        if (rezi) { if (m.material !== skritMat) { m.userData.matPrej = m.material; m.material = skritMat; } }
+        else if (m.material === skritMat) m.material = m.userData.matPrej;
+      }
     }
     // Nastavitve tkiv za ta pogled (npr. temna zenica: žilnica dvostransko in temnejša, leča skrita).
     const nast = p.tkiva || {};
@@ -1214,6 +1636,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       mm.clearcoat = o.lak ?? mm.userData.osnova.clearcoat;
       mm.clearcoatRoughness = o.lakHrap ?? mm.userData.osnova.lakHrap; // npr. prerez: gladek moker endokard
       if (mm.aoMap) mm.aoMapIntensity = o.aoTekstura ?? t.aoTekstura ?? 1; // pogled lahko omili pečeno senco (prerez: ploskve, ki jih je pri peki zakrivala odrezana polovica)
+      zamakni(mm, o.zamik ?? t.zamik ?? 0);
       const op = o.prosojnost ?? t.prosojnost ?? 1;
       const side = o.dvostransko ?? (t.dvostransko || kljuc !== tk) ? THREE.DoubleSide : THREE.FrontSide;
       if (mm.opacity !== op || mm.side !== side) {
@@ -1228,11 +1651,13 @@ export async function zgradiOrgan(ime, ctx = {}) {
       const t = podatki.tkiva?.[u.tkivo] || {};
       const o = nast[u.tkivo] || {};
       u.mat.color.copy(u.barva);
+      if (o.ucnaBarva) u.mat.color.set(o.ucnaBarva); // pogled: npr. temna notranjost zrkla skozi zenico tudi v učnih barvah
       if (o.svetlost) u.mat.color.multiplyScalar(o.svetlost);
-      const op = o.prosojnost ?? t.prosojnost ?? 1;
+      zamakni(u.mat, o.zamik ?? t.zamik ?? 0);
+      const op = o.ucnaProsojnost ?? t.ucnaProsojnost ?? o.prosojnost ?? t.prosojnost ?? 1; // ucnaProsojnost: roženica v učnih barvah vidna
       const side = o.dvostransko ?? (t.dvostransko || znotrajDela.has(u.id)) ? THREE.DoubleSide : THREE.FrontSide;
       if (u.mat.opacity !== op || u.mat.side !== side) {
-        u.mat.transparent = op < 1;
+        u.mat.transparent = op < 1 || !!u.mat.userData.rob;
         u.mat.opacity = op;
         u.mat.side = side;
         u.mat.needsUpdate = true;
@@ -1242,7 +1667,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       for (const mm of [...materiali.values(), ...[...ucni.values()].flatMap((u) => [u.mat, u.pokrov])]) {
         if (!mm.clippingPlanes?.length && !mm.userData.rezan) continue;
         mm.userData.rezan = true;
-        mm.clippingPlanes = rezi ? ravnine.seznam : [];
+        mm.clippingPlanes = rezi ? mm.userData.ravnineRez || ravnine.seznam : [];
         mm.needsUpdate = true;
       }
     }
@@ -1284,6 +1709,13 @@ export async function zgradiOrgan(ime, ctx = {}) {
   const poId = new Map((podatki.deli || []).map((d) => [d.id, d]));
   const imaUcne = (podatki.deli || []).length > 1;
   let ucne = false;
+  // Ploskev reza z risbo (rezSlika) v učnih barvah: barva dela, risba le kot svetlost (listi malih možganov, snopi debla).
+  function ucniPresekSlike(tk, c, slika) {
+    const pm = materialPokrova({ rez: `#${c.clone().multiplyScalar(0.8).getHexString()}`, rezSum: 0, rezHrap: 1, rezLak: 0, rezRelief: 0, rezPresek: tk.rezPresek, rezSlika: tk.rezSlika, rezUcna: true }, ravnine, s, null, prostor.sredisce, { slika });
+    pm.clippingPlanes = [];
+    pm.side = THREE.DoubleSide;
+    return pm;
+  }
   const ucniZa = (id, tkivo) => {
     const kljuc = `${id}|${tkivo}`;
     if (!ucni.has(kljuc)) {
@@ -1295,15 +1727,28 @@ export async function zgradiOrgan(ime, ctx = {}) {
       const tk = podatki.tkiva?.[tkivo] || {};
       const narava = mat(tkivo, id);
       const reze = !!ravnine && !tk.brezReza;
-      const umat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, normalMap: (tk.normala ?? 1) > 0 ? teksture?.normalMap || null : null, clippingPlanes: rezi && reze ? ravnine.seznam : [], depthWrite: narava.depthWrite });
-      if (teksture?.normalScale) umat.normalScale.copy(teksture.normalScale).multiplyScalar(0.6 * (tk.normala ?? 1)); // normala 0: brez mape (glej mat)
+      // ucnaGladko (tkivo): brez normalne teksture (šarenica ne »plastelin«); ucnaRob [a0, a1]: prosojnost po Fresnelu
+      // (roženica: obarvan rob kupole, sredina skoraj prozorna, zenica ostane črna; krog 11)
+      const umat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, normalMap: tk.ucnaGladko || (tk.normala ?? 1) <= 0 ? null : teksture?.normalMap || null, clippingPlanes: rezi && reze ? ravZa(tk).seznam : [], depthWrite: narava.depthWrite });
+      if (tk.rezOdmik && reze) umat.userData.ravnineRez = ravZa(tk).seznam;
+      if (teksture?.normalScale && !tk.ucnaGladko) umat.normalScale.copy(teksture.normalScale).multiplyScalar(0.6 * (tk.normala ?? 1)); // normala 0: brez mape (glej mat)
+      if (tk.ucnaRob) {
+        const [a0, a1] = tk.ucnaRob;
+        umat.transparent = true;
+        umat.userData.rob = true;
+        umat.onBeforeCompile = (sh) => {
+          sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `diffuseColor.a *= mix( ${fl(a0)}, ${fl(a1)}, pow( 1.0 - abs( dot( normal, normalize( vViewPosition ) ) ), 2.0 ) );\n#include <opaque_fragment>`);
+        };
+        umat.customProgramCacheKey = () => `ucna-rob-${a0}-${a1}`;
+        ohraniSencilnik(umat); // kopija ob izbiri (pregledovalnik) obdrži prosojno sredino, sicer neprozorna kupola čez šarenico
+      }
       umat.userData.rezan = reze;
       // Stene s prostorsko teksturo reza (srce): pokrov na globini ravnine kot v naravnih barvah, sicer bi notranji deli
       // (prevodni sistem, dno papilarnih mišic, venčne veje) v pretinu silili skozi rez kot raznobarvni drobci (ocena n9).
       const pokrov =
         ravnine && vol && tk.rezVolumen
           ? materialPokrova({ ...tk, rez: `#${c.clone().multiplyScalar(0.62).getHexString()}`, rezVlakna: 0, rezRavna: true }, ravnine, s, vol, prostor.sredisce)
-          : new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.62), side: THREE.BackSide, clippingPlanes: ravnine ? ravnine.seznam : [], clipIntersection: !!ravnine?.presek });
+          : new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.62), side: THREE.BackSide, clippingPlanes: ravnine ? ravZa(tk).seznam : [], clipIntersection: !!ravnine?.presek });
       // pravi presek (rezPresek): enobarvna ploskev na ravnini, brez rezanja
       // piramide na ploskvi skorje (rezPiramide.del): v učnih barvah enobarvne v barvi svojega dela
       let presek;
@@ -1312,12 +1757,13 @@ export async function zgradiOrgan(ime, ctx = {}) {
         const cp = hex(ucnaBarva(poId.get(tk.rezPiramide.del) || poId.get(id), poId));
         const cs = tk.rezPiramide.sinus ? hex(ucnaBarva(poId.get(tk.rezPiramide.sinus.del) || poId.get(id), poId)) : null;
         presek = materialPokrova(
-          { rez: tk.rezPiramide.osnovaDel ? hex(ucnaBarva(poId.get(tk.rezPiramide.osnovaDel) || poId.get(id), poId)) : hex(c), rezSum: 0, rezHrap: 1, rezLak: 0, rezRelief: 0, rezPiramide: { ...tk.rezPiramide, barva: cp, notranja: cp, proge: cp, moc: 0, zile: 0, visina: 0, sinus: cs ? { ...tk.rezPiramide.sinus, barva: cs, pretini: cs, zile: 0 } : null } },
+          { rez: tk.rezPiramide.osnovaDel ? hex(ucnaBarva(poId.get(tk.rezPiramide.osnovaDel) || poId.get(id), poId)) : hex(c), rezSum: 0, rezHrap: 1, rezLak: 0, rezRelief: 0, rezPiramide: { ...tk.rezPiramide, barva: cp, notranja: cp, proge: cp, moc: 0, zile: 0, visina: 0, locne: null, sinus: cs ? { ...tk.rezPiramide.sinus, barva: cs, pretini: cs, zile: 0 } : null } },
           ravnine, s, null, prostor.sredisce,
         );
         presek.clippingPlanes = [];
         presek.side = THREE.DoubleSide;
-      } else presek = new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.62), side: THREE.DoubleSide });
+      } else if (tk.rezSlika && tk.rezPresek && slikeTkiv.has(tkivo)) presek = ucniPresekSlike(tk, c, slikeTkiv.get(tkivo));
+      else presek = new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.62), side: THREE.DoubleSide });
       ucni.set(kljuc, { mat: umat, pokrov, presek, tkivo, id, barva: c.clone() });
     }
     return ucni.get(kljuc);
@@ -1342,7 +1788,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
     const p = pogledi[pogled] || {};
     const tocke = new Set(p.tocke || []);
     deliPogleda = vsiDeli
-      .filter((x) => x.moje.some((m) => m.visible))
+      .filter((x) => x.moje.some((m) => m.visible || m.userData.naRisbi))
       .map((x) => ({
         id: x.d.id,
         ime: x.d.ime,
@@ -1405,7 +1851,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
       const k = n.dot(new THREE.Vector3(...c)) + (rv[0].d || 0) / new THREE.Vector3(...rv[0].n).length();
       c = c.map((x, i) => x - n.getComponent(i) * k);
     }
-    return { sredisce: prostor.tocka(c), polmer: o.polmer ?? 1 };
+    // polmerTelefon: ožje pokončno platno telefona (kakovost nizka) potrebuje širši kader (škripec, roženica ob robu)
+    return { sredisce: prostor.tocka(c), polmer: (!visoka && o.polmerTelefon) || o.polmer || 1 };
   };
   return {
     group,
@@ -1433,6 +1880,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
       for (const m of votline.values()) m.dispose();
       maskaMat.dispose();
       for (const sl of slike) (sl.prazna.dispose(), sl.tex?.dispose());
+      for (const f of fotoSprosti) f();
+      if (rezPlosca) for (const m of new Set([rezPlosca.real, rezPlosca.ucna])) m.dispose();
       proxyMat.dispose();
       // Geometrija ostane v predpomnilniku (»Ponastavi« zgradi znova brez prenosa).
     },
