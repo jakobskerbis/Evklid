@@ -508,8 +508,8 @@ test("zasebnost.html: urnik je opisan, dnevnik dostopov pove zgoščeni naslov I
 
 // Zasebnost Zvezka (j 8. 12. 2026, »Dopolni zasebnost«, pred pilotom): obljube v zasebnost.html se ujemajo s kodo.
 test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izvoz) se ujema s kodo", async () => {
-  const html = fs.readFileSync(new URL("../public/zasebnost.html", import.meta.url), "utf8");
-  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  const html = fs.readFileSync(new URL("../../public/zasebnost.html", import.meta.url), "utf8");
+  const read = (f) => fs.readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
   assert.match(html, /<b>Zvezek<\/b>/);
   const zv = read("server/zvezek.js");
   // samodejni prepis po 60 s mirovanja, strani z manj kot tremi potezami ne
@@ -540,11 +540,11 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   // kartica v Računu samo za račun z Zvezkom (brez zahteve in 404 za ostale)
   assert.match(read("public/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\/zvezek\/starsi\.js"\)/);
   // šifrirano: ime, vsebina strani in prepis
-  const { SEALED } = await import("../server/crypto-polje.js");
+  const { SEALED } = await import("../../server/crypto-polje.js");
   for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])
     assert.ok(SEALED.some((x) => x.table === table && x.cols.includes(col)), `${table}.${col} šifrirano`);
   // Koš 30 dni; izbris profila pobriše vse (CASCADE), izvoz zajame tabele s student_id
-  const { KOS_DNI } = await import("../server/zvezek.js");
+  const { KOS_DNI } = await import("../../server/zvezek.js");
   assert.equal(KOS_DNI, 30);
   assert.match(html, /ostaneta 30 dni v Košu/);
   for (const t of ["zvezki", "zvezek_strani", "zvezek_prepisi"])
