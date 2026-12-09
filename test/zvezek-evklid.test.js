@@ -609,7 +609,8 @@ test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odloži
       await polje.press("Enter");
       await p.waitForFunction(() => window.__kopije.length === 1, null, { timeout: 10000 });
       assert.deepEqual(await p.evaluate(() => window.__kopije), ["\\frac{\\sqrt{16}}{2}"]);
-      assert.match(await p.locator(".zv-prepis-stanje").textContent(), /LaTeX/);
+      // sporočilo pride en okvir za kopijo (prepis.js kopiraj: najprej prazno za bralnik zaslona, nato requestAnimationFrame)
+      await p.waitForFunction(() => /LaTeX/.test(document.querySelector(".zv-prepis-stanje")?.textContent || ""), null, { timeout: 10000 });
       assert.equal(await p.locator(".zv-prepis").count(), 1);
       // popravljen zapis: besedilo polja; LaTeX takoj po tipkanju (še ni izračunan) gre kot obljuba; enote pokončno
       await polje.fill("2+3*4");
