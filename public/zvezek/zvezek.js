@@ -1557,9 +1557,9 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     if (!namen || !iz || !plosca) return;
     const stran = strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
-    if ((namen === "vprasaj" || namen === "namig") && polaTece()) return D.toast(t("zv.exam.noHelp")); // kot na izpitu
+    if ((namen === "vprasaj" || namen === "namig" || namen === "latex") && polaTece()) return D.toast(t("zv.exam.noHelp")); // kot na izpitu
     if (namen === "vprasaj") return vprasaj(iz, stran); // na stran ne doda ničesar: meja predmetov ne velja
-    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    if (namen !== "latex" && stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti")); // kopiranje ne doda predmeta
     const sid = D.getStudent()?.id;
     if (!sid) return;
     const beri = (image) =>
@@ -1579,6 +1579,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars, rezultat: nacinRezultata });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
+    // med branjem se je stran lahko napolnila (Kopiraj zapis pa predmeta nikoli ne doda)
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const ok = iz.okvir;
     const st = stolpec(ok, stran.predloga); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };

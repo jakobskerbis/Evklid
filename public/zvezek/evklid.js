@@ -374,7 +374,9 @@ const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v 
 //   koti = vnos uporablja kote (plošča pokaže izbiro stopinje / radiani).
 // rad: koti v radianih (privzeto stopinje, kot v kalkulatorju); integrali in odvodi vedno v radianih (calculusEnv).
 // par (graf, ideja 6): vrednosti parametrov grafa (drsnik); {} = parametri dovoljeni, privzeto 1; null = brez.
-export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null } = {}) {
+// zaTex (Kopiraj zapis, funkcija 22): ob manjkajoči vrednosti (A = πr²) vrne vsaj zapis; vrednosti izmišljene črke ne
+// vplivajo na zapis, rezultat ostane prazen.
+export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null, zaTex = false } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
@@ -439,7 +441,14 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   if (!r) return { ...prazno, koti, napaka: { kljuc: "zv.calc.error" } };
   if (r.error) {
     const names = (r.error.info?.names || []).join(", ");
-    return { ...prazno, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
+    let tex = "";
+    if (zaTex && r.error.code === "missing" && names) {
+      try {
+        const z = analiziraj({ ...vars, ...Object.fromEntries(r.error.info.names.map((l) => [l, 2])) });
+        if (z && !z.error) tex = z.tex || "";
+      } catch {}
+    }
+    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
