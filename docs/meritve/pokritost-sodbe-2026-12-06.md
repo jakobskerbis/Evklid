@@ -191,6 +191,31 @@ Razvojni nabori: matura 37/121 (prej 38; izpadla je edina sodba, ki ni ustrezala
 koda prej označila »napačno« namesto »nepopolno«; zdaj vseh 37 od 37 pravilnih), koraki 14/28, v2-isto 11/55,
 generirano 2.320/2.400, slepi 54/300 (večje je boljše); povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Dvanajsti neodvisni pregled (Opus): 835 novih primerov
+
+Pregledovalec je našel 55 lažnih potrditev in 13 lažnih zavrnitev:
+- namig, ki nalogo omeji (»Uporabi samo cela števila.«, »… v množici celih števil?«, »povej le eno rešitev«): nove
+  besede v seznamu »druga količina« (cel…, množic…, lih…, sod…, samo, le, eno, brez, faktor…, linearn…, tretj…);
+- določen integral »na N decimalk«: odgovor mora imeti natanko N decimalk;
+- teme: del verige z obrazcem (»p = b/(2a) = 2«, »q = c − b«) ni prebran; sprejeti so le pravilni obrazci
+  (»−b/2a«, »−D/4a«, »c − b^2/4a«, »f(p)«);
+- zavrnitev, ki se lahko nanaša na več kandidatov (»x = 4 tudi«, »odpadeta«, »ta ne ustreza«, »ki pa ne ustreza«):
+  brez sodbe; »ta«, »ki« niso spremenljivke;
+- neizračunan ostanek (»√9«, »|3|«, »−(−2x)«, »sin(0)«, »ln(e)«, »sin(π/2)«, »(2x^2 + 3x)/x«): ni končna oblika;
+- unija neenačb z istosmernima deloma (»x > 3 ali x > 5«): ni končna oblika;
+- dvoumen zapis (»log_2 4x«, »√2x«, »√x+1«, »8 : 2(2 + 2)«, »1/2x«, »e^-2x«, »6!« v TeX, »√(−4)«): brez sodbe;
+- okrajšan ulomljen izraz brez pogoja (»(x^2 − 1)/(x − 1)« → »1 + x« brez »x ≠ 1«) in »x·4«: ni končna oblika;
+- »Pomnoži z dve. Koliko je …?«: potrditev vrednosti le, ko so povedi pred vprašanjem splošne;
+- lažne zavrnitve: tisočice s presledkom in decimalno vejico (»2 000,5«), enota dl, učenec se popravi
+  (»ne, popravek: …«).
+
+Po popravkih na njegovih primerih: 0 lažnih zavrnitev (pričakovano 0), 15 primerov s potrditvijo, ki jih je
+pregledovalec označil kot napačne, a so po naši presoji matematično pravilni (»p = −b/2a = 2«, »f'(x) = e^−2« za x/e^2,
+»(4x^3)«, »x^2 + 2x + 1« na »Koliko je (x+1)^2?«, »= 2,0«) ali mejni (»√2 = 1,41« z »=« namesto »≈«;
+»x(x − 5) = −6 … x = 2 ali x = 3«: pravi končni odgovor z nedokazanim skokom). Pregledi 7–11 ostanejo čisti.
+Razvojni nabori: matura 37/121, koraki 14/28, v2-isto 11/55, generirano 2.320/2.400, slepi 54/300 (večje je boljše);
+povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

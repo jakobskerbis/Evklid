@@ -117,7 +117,7 @@ UNITS = {
     "F": U.farad, "uF": U.farad / 10**6, "nF": U.farad / 10**9, "pF": U.farad / 10**12,
     "T": U.tesla, "mT": U.tesla / 1000, "Wb": U.weber, "H": U.henry, "mH": U.henry / 1000,
     "Hz": U.hertz, "kHz": 1000 * U.hertz, "MHz": 10**6 * U.hertz, "GHz": 10**9 * U.hertz,
-    "K": U.kelvin, "mol": U.mole, "mmol": U.mole / 1000, "L": U.liter, "l": U.liter, "mL": U.milliliter, "ml": U.milliliter, "dL": U.liter / 10,
+    "K": U.kelvin, "mol": U.mole, "mmol": U.mole / 1000, "L": U.liter, "l": U.liter, "mL": U.milliliter, "ml": U.milliliter, "dL": U.liter / 10, "dl": U.liter / 10, "cL": U.liter / 100, "cl": U.liter / 100, "hL": 100 * U.liter, "hl": 100 * U.liter,
     "rad": sp.Integer(1), "percent": U.percent, "Bq": U.becquerel, "Gy": U.gray, "Sv": U.gray, "cd": U.candela, "lm": U.candela, "lx": U.candela / U.meter**2,
     "ly": U.lightyear, "au": U.astronomical_unit, "AU": U.astronomical_unit,
 }

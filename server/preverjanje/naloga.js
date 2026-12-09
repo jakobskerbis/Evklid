@@ -40,6 +40,8 @@ const TEX_PRE = [
   [/\\(?:cdot|times)(?![a-zA-Z])/g, "·"],
   [/\\(?:tg)(?![a-zA-Z])/g, "tan"],
   [/\\(sin|cos|tan|cot|ln|log|lg|exp)(?![a-zA-Z])/g, "$1"],
+  // »6!« v TeX je fakulteta, ne ločilo (dvanajsti pregled)
+  [/!/g, "⍰"],
 ];
 
 // Ukazi, ki jih po TEX_PRE pravilno prevede texToText; vsak drug ukaz je neprebran.
@@ -93,7 +95,7 @@ export function vSympy(src, opts = {}) {
   if (/\d,\d+,\d/.test(s)) return null;
   // periodično decimalno število (»0,8(3)«) in pika kot ločilo tisočic (»1.000«): dvoumno
   if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])/.test(s)) return null;
-  s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?![\d.,])/g, (m) => m.replace(/[  ]/g, ""));
+  s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?!\d|[.,]\d{3}(?!\d))/g, (m) => m.replace(/[  ]/g, ""));
   s = s.replace(/(\d),(\d)/g, "$1.$2");
   if (/,/.test(s)) return null;
   // |…| → Abs(…) (brez gnezdenja)
@@ -206,7 +208,7 @@ export function deliTrditev(text) {
 const BESEDA = /^\p{L}{2,}$/u;
 const ENOTA = /^(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|°C|K|€|eur\p{L}*|evr\p{L}*|%|cm\^?[23]|m\^?[23]|dm\^?[23]|mm\^?[23]|km\/h|m\/s|lit\p{L}*)$/u;
 // Kratke slovenske besede (2–4 črke), ki jih jeBeseda sicer ne odreže, ker so lahko zmnožek spremenljivk (»xy«, »abc«).
-const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri)$/i;
+const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej)$/i;
 function izlusci(p) {
   // alineja (»- x = 3«, »• …«) se odreže; predznak (»-x - 3y = 14«, »- 3«, »-(x+1)«) ostane
   let s = p.trim().replace(/^[\s\-–•*>]+(?=\S)/, (m) => (/^\s*-(?:\s*\d|[\p{L}(√|])/u.test(p) ? m : "")).trim();
@@ -271,7 +273,7 @@ function obmocje(t) {
 
 // Zaokroževanje v nalogi: »na dve decimalki«, »na 3 decimalna mesta«, »na eno decimalko«.
 const STEVNIK = { eno: 1, ena: 1, dve: 2, dva: 2, tri: 3, štiri: 4, pet: 5 };
-function decimalke(t) {
+export function decimalke(t) {
   const m = /na\s+(\d|eno|ena|dve|dva|tri|štiri|pet)\s+(?:decimalk\p{L}*|decimaln\p{L}*|mest\p{L}*)/iu.exec(t);
   if (!m) return null;
   return /\d/.test(m[1]) ? Number(m[1]) : STEVNIK[m[1].toLowerCase()];
@@ -303,7 +305,7 @@ export function prepoznajNalogo(text) {
   // kotna funkcija golega celega števila brez enote (»sin 30 + 1«): stopinje ali radiani? Ni sodbe (deseti pregled).
   // dvoumen ali šolsko nedefiniran zapis (enajsti pregled): »log10 x« (lg 10·x?), »e^2x« (e^(2x)?), »x^1/2«, »1/2x«,
   // »0^0«, realni kubni koren negativnega števila (SymPy vzame kompleksnega)
-  if (/log\d|\^\s*\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*1\s*\/\s*\d/.test(t)) return null;
+  if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|√\s*\(?\s*-|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*1\s*\/\s*\d/.test(t)) return null;
   if (!stopinje && !/radian/iu.test(t) && /(?<!\p{L})(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?(?:[2-9]|\d{2,})(?![\d.,]*\s*[\p{L}π°(])/iu.test(t)) return null;
   const out = { def, stopinje, besedilo: t };
   const glagol = GLAGOL.test(t);

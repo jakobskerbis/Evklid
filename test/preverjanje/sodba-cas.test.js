@@ -538,3 +538,33 @@ test("enajsti pregled: omejitev za »Dobro.«, neokrajšana oblika, dvoumen zapi
   assert.equal(vrsta(await prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = 1/(x + 1)^2")), "pravilno");
   assert.equal(vrsta(await prvo("Odvajaj f(x) = ln(x^2). Dobil sem f'(x) = 2/x")), "pravilno");
 });
+
+test("dvanajsti pregled: omejitev v namigu, decimalke, obrazci pri temenu, zavrnitev »ta«, ostanki, unije, dvoumen zapis", { skip }, async () => {
+  const K = "Reši enačbo 2x^2 - 3x + 1 = 0.";
+  const T = "Določi teme parabole f(x) = x^2 - 4x + 3.";
+  const nePravilno = [
+    kasneje(K, "x = 1 ali x = 1/2", "Uporabi samo cela števila. Kaj dobiš?"),
+    kasneje(K, "x = 1 ali x = 1/2", "Kako rešiš to enačbo v množici celih števil?"),
+    prvo("Izračunaj ∫ od 0 do 2 x^2 dx na dve decimalki. Dobil sem 2,7"),
+    prvo("Izračunaj ∫ od 0 do 1 e^x dx na dve decimalki. Dobil sem 1,718"),
+    prvo(`${T} Dobil sem p = b/(2a) = 2, q = -1`), prvo(`${T} Dobil sem p = 2, q = c - b = -1`),
+    prvo("Reši enačbo √(x + 2) = x. Dobil sem x = 2, x = -1 odpade, x = 2 tudi"),
+    prvo("Reši enačbo x^2 = 9. Dobil sem x = 3, ki pa ne ustreza"),
+    prvo("Odvajaj f(x) = x^2 + 3. Dobil sem f'(x) = 2x + √9"), prvo("Odvajaj f(x) = x^2. Dobil sem f'(x) = -(-2x)"),
+    prvo("Odvajaj f(x) = (2x^3 + 3x^2)/x. Dobil sem f'(x) = (4x^3 + 3x^2)/x^2 · 1 + (2x^2 + 3x)/x"),
+    prvo("Reši neenačbo x - 3 > 0. Dobil sem x > 3 ali x > 5"), prvo("Reši neenačbo x - 3 > 0. Dobil sem x > 3 ali 3 < x"),
+    prvo("Reši enačbo log_2 4x = 3. Dobil sem x = 3/2"), prvo("Reši enačbo √2x = 4. Dobil sem x = 2√2"),
+    prvo("Izračunaj 8 : 2(2 + 2). Dobil sem 16"), prvo("Izračunaj √(-4). Dobil sem 2i"),
+    prvo("Poenostavi (x^2 - 1)/(x - 1). Dobil sem 1 + x"), prvo("Poenostavi (x+1)^2 - (x-1)^2. Dobil sem x·4"),
+    kasneje("Izračunaj 3/4 + 5/4.", "= 2", "Pomnoži z dve. Koliko je $\\frac{3}{4} + \\frac{5}{4}$?"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Odvajaj f(x) = √x. Dobil sem f' = 1/2√x"), prvo("Odvajaj f(x) = e^(-2x). Dobil sem f'(x) = -2e^-2x"),
+    prvo("Izračunaj 2000 + 0,5. Dobil sem 2 000,5"), prvo("Pretvori 1,5 L v dl. Dobil sem 15 dl"),
+    prvo("Reši enačbo 2x - 6 = 2. Dobil sem x = 3\nne, popravek: x = 4"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Pretvori 1,5 L v dl. Dobil sem 15 dl")), "pravilno");
+  assert.equal(vrsta(await kasneje("Določi teme parabole f(x) = 2x^2 - 8x + 3", "p = -b/2a = 8/4 = 2, q = f(2) = 8 - 16 + 3 = -5", "Kako izračunaš prvo koordinato temena $p$?")), "pravilno");
+});
