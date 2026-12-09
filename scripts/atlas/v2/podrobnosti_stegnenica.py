@@ -173,7 +173,8 @@ izboklina(qt, 9e-3, 1.4e-3 * K_PROKS, 0.9, 1.6)  # kvadratna grčica (tuberculum
 jm = (d_gt < 0.04) & (t1 > t_lt + 0.01) & ((G1 - c0) @ zad > 0) & (N1 @ med > 0.35) & (d_h1 > 1.4 * R)
 fossa_c = G1[np.where(jm)[0][np.argsort(-t1[jm])[: max(5, int(0.05 * jm.sum()))]]].mean(0)
 fossa_c = na_povrsino(fossa_c - 2e-3 * os_)[0]
-izboklina(fossa_c, 9e-3, -3.5e-3 * (0.5 if VIR_JSON else 1.0), 0.3, 2.0)  # okrogla jama (Z-Anatomy ima podolgovato režo: zgladi jo Taubin spodaj); BodyParts3D: jamo ima, a je od zgoraj komaj vidna (v4s2) → −1,75 mm
+izboklina(fossa_c, 10e-3, -3.5e-3 * (0.75 if VIR_JSON else 1.0), 0.3, 2.0)  # v4s6: BodyParts3D −2,6 mm (ocena 2. 12.: plitva)
+#  # okrogla jama (Z-Anatomy ima podolgovato režo: zgladi jo Taubin spodaj); BodyParts3D: jamo ima, a je od zgoraj komaj vidna (v4s2) → −1,75 mm
 # v4s5 (ocena 25. 11.: veliki obrtec »tanka štrleča plošča«): masivnejši lateralno in zadaj (široka nizka kupola)
 gt_lat = najbolj((d_gt < 0.03) & (t1 > t_lt + 0.005) & (cart1 < 0.2), lat + 0.4 * zad)
 izboklina(gt_lat, 20e-3, 1.8e-3 * K_PROKS, 0.7, 2.0)
@@ -187,8 +188,8 @@ greben("intertrohanterna_linija", [gt_spr + k * (it_kon - gt_spr) + (2.5e-3 * np
 # ---- distalno ----
 # v4s3: epikondila širša in gladka (ostrina 2: kupola brez roba; v4s2 je bil medialni »stopljen vosek« iz več grbin),
 # adduktorska grčica manjša in izrazitejša (ločen vrh nad medialnim epikondilom)
-izboklina(epi_med, 16e-3, 2.8e-3, 0.8, 2.0)
-izboklina(epi_lat, 14e-3, 2.4e-3, 0.8, 2.0)
+izboklina(epi_med, 15e-3, 3.2e-3, 0.8, 1.7)  # v4s6: ostrejša epikondila (ocena 2. 12.)
+izboklina(epi_lat, 13e-3, 2.7e-3, 0.8, 1.7)
 izboklina(add, 6.5e-3, 3.0e-3, 0.9, 1.5)
 # medkondilarna jama: globlja (zadaj spodaj med kondiloma); središče = najvišja zadnja točka med kondiloma
 mid = 0.5 * ((epi_med - c0) @ med + (epi_lat - c0) @ med)
@@ -200,10 +201,10 @@ fosa = np.clip(1 - (d_fc / 13e-3) ** 2, 0, 1) ** 1.5 * smooth(-0.004, 0.004, (G1
 hp_m -= 2.2e-3 * fosa * K_DIST
 # žleb facies patellaris (trohlea): sredinski žleb spredaj med lateralnim in medialnim robom, poglobljen 1,2 mm
 tro = (t1 < 0.16) * smooth(0.0, 0.3, N1 @ spr) * gauss(mlg - mid - 2e-3, 5e-3) * smooth(0.2, 0.6, cart_m) * smooth(0.16, 0.10, t1)
-hp_m -= 1.2e-3 * tro * K_DIST
+hp_m -= 1.8e-3 * tro * K_DIST  # v4s6: V-trohlea globlja (prej 1,2 mm)
 # zadnja izbočenost kondilov: zadnji del obeh kondilov malo bolj nazaj (proč od jame)
 zk = (t1 < 0.12) * smooth(0.1, 0.5, N1 @ zad) * smooth(7e-3, 13e-3, np.abs(mlg - mid)) * smooth(0.12, 0.07, t1)
-hp_m += 1.2e-3 * zk * K_DIST
+hp_m += 1.8e-3 * zk * K_DIST  # v4s6: kondila zadaj bolj ovalna (prej 1,2 mm)
 
 # ---- glavica: zapolni staro izvrtino (na kroglo) in izdolbi plitvo fovea capitis z blagimi stenami ----
 kapa = smooth(np.cos(np.radians(72)), np.cos(np.radians(58)), u_h1 @ a_gl) * (d_h1 < 1.1 * R)

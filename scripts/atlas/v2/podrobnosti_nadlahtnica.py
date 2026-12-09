@@ -117,17 +117,18 @@ ts_cma, th_cma = sledi(0.88, 0.70, 122.0, 16, +1)
 ts_cmi, th_cmi = sledi(0.87, 0.70, 215.0, 18, +1)
 # h1s3 (ocena 25. 11.: žleb ni viden, tuberkla »gruča«, deltoidna grčavina in radialni žleb komaj vidna): globlje in višje
 greben("sulcus_intertubercularis", pot(ts_s, th_s), -2.2e-3, 3.4e-3, 0.0, (0.1, 0.35))
-greben("crista_tuberculi_majoris", pot(ts_cma, th_cma), 1.3e-3, 2.8e-3, 0.7, (0.2, 0.25))
-greben("crista_tuberculi_minoris", pot(ts_cmi, th_cmi), 1.1e-3, 2.8e-3, 0.7, (0.2, 0.3))
+# h1s4 (ocena 2. 12.: tuberkla z gubami): grebena manj hrapava
+greben("crista_tuberculi_majoris", pot(ts_cma, th_cma), 1.3e-3, 2.8e-3, 0.4, (0.2, 0.25))
+greben("crista_tuberculi_minoris", pot(ts_cmi, th_cmi), 1.1e-3, 2.8e-3, 0.4, (0.2, 0.3))
 # deltoidna grčavina: V na anterolateralni strani (vir: izbočen pas pri θ 120–150°, t 0,5–0,6); dva široka kraka in
 # široka nizka kupola v sredini, hrapava
 ts_dt, th_dt = sledi(0.64, 0.50, 132.0, 25, +1)
 vrh_dt = tocka(0.50, th_dt[-1])
 greben("tuberositas_deltoidea_spredaj", [tocka(0.66, th_dt[0] + 12)] + [tocka(x, y + 6 * (x - 0.5) / 0.16) for x, y in zip(ts_dt[1:], th_dt[1:])],
-       1.6e-3, 3.4e-3, 0.9, (0.25, 0.1))
+       1.4e-3, 4.4e-3, 0.55, (0.25, 0.1))  # h1s4: gladka V-ploskev namesto stopnice (širše, nižje, manj hrapavo)
 greben("tuberositas_deltoidea_zadaj", [tocka(0.66, th_dt[0] - 28), tocka(0.60, th_dt[0] - 20), tocka(0.55, th_dt[-1] - 10), vrh_dt],
-       1.6e-3, 3.4e-3, 0.9, (0.25, 0.1))
-izboklina(tocka(0.565, th_dt[len(th_dt) // 2] - 8), 14e-3, 1.1e-3, 0.9, 2.0)
+       1.4e-3, 4.4e-3, 0.55, (0.25, 0.1))
+izboklina(tocka(0.565, th_dt[len(th_dt) // 2] - 8), 18e-3, 1.0e-3, 0.5, 2.0)
 # sulcus nervi radialis: plitev širok poševen žleb zadaj → lateralno pod deltoidno grčavino (pot vira)
 ts_rg, th_rg = sledi(0.62, 0.40, 30.0, 28, -1)
 greben("sulcus_nervi_radialis", pot(ts_rg, th_rg), -1.1e-3, 4.5e-3, 0.0, (0.25, 0.25))
@@ -166,6 +167,12 @@ for c_, rr_, h_ in ((f_cor, 13e-3, -1.6e-3), (f_rad, 9e-3, -1.0e-3), (f_ole, 17e
         izboklina(c_, rr_, h_, 0.0, 2.0)
 # epikondila: hrapava (pripoji); obliko ima vir
 epi_med = najbolj((t1 < 0.16) & (cart1 < 0.2), med); epi_lat = najbolj((t1 < 0.16) & (cart1 < 0.2), lat)
+# h1s4 (ocena 2. 12.: medialni epikondil premalo izrazit, brez žleba): izrazitejša kupola medialno in zadaj za njo
+# sulcus nervi ulnaris (navpičen žleb ~12 mm, 1,3 mm globok)
+izboklina(epi_med, 10e-3, 1.8e-3, 0.6, 2.0)
+_sn = lambda p: G1[int(np.argmin(np.linalg.norm(G1 - p, axis=1)))]
+_su = epi_med + 5e-3 * zad - 5e-3 * med
+greben("sulcus_nervi_ulnaris", [_sn(_su + k * os_) for k in (-5e-3, 0.0, 5e-3, 10e-3)], -1.3e-3, 2.8e-3, 0.0, (0.3, 0.3))
 for c_, rr_ in ((epi_med, 9e-3), (epi_lat, 8e-3)):
     np.maximum(hrap1, 0.7 * smooth(0.0, 0.6, np.clip(1 - (np.linalg.norm(G1 - c_, axis=1) / rr_) ** 2, 0, 1)), out=hrap1)
 # tuberkla: hrapava
@@ -231,8 +238,10 @@ hc_g, hrd = lm["glavica"]
 d_h = np.linalg.norm(G - hc_g, axis=1)
 prox_v = (t > 0.80) & (t < 0.90) & (d_h > 1.1 * hrd) & (hr_g < 0.05)
 dist_v = (t > 0.10) & (t < 0.20) & (hr_g < 0.05) & ((G - c0) @ zad > 0)
+if f_ole is not None:  # h1s4 (ocena 2. 12.: črne pikice nad fossa olecrani): ne v jami in ne tik nad njo
+    dist_v &= np.linalg.norm(G - f_ole, axis=1) > 22e-3
 izbor = []
-for maska, n_ in ((prox_v, 4), (dist_v, 4)):
+for maska, n_ in ((prox_v, 4), (dist_v, 2)):
     idx = rng.permutation(np.where(maska)[0])
     zbrani = []
     for i in idx:
@@ -247,7 +256,7 @@ for i in izbor:
     d_pr = np.linalg.norm(d - np.outer(d_os, osd), axis=1)
     rr = rng.uniform(0.3e-3, 0.45e-3)
     k = gauss(np.sqrt(d_pr ** 2 + (d_os / 1.8) ** 2), rr)
-    hp -= 0.3e-3 * k; temno = np.maximum(temno, smooth(0.45, 1.0, k) * 0.45)
+    hp -= 0.25e-3 * k; temno = np.maximum(temno, smooth(0.45, 1.0, k) * 0.3)  # h1s4: manj temne (prej 0,45)
 
 # %% porocilo
 PODROBNOSTI_POROCILO = {
