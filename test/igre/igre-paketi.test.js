@@ -41,9 +41,9 @@ test("topics.js: seznam vseh pojmov takoj, generatorji šele po loadSubjects in 
   for (const c of T.CONCEPTS) assert.ok(T.conceptReady(c.id), c.id);
 });
 
-test("subjects/meta.js je svež (sicer node scripts/igre-pojmi.js)", async () => {
-  const { packMeta } = await import("../../scripts/igre-pojmi.js");
-  assert.deepEqual(META, await packMeta(), "subjects/meta.js je star – zaženi node scripts/igre-pojmi.js");
+test("subjects/meta.js je svež (sicer node scripts/vsebina/igre-pojmi.js)", async () => {
+  const { packMeta } = await import("../../scripts/vsebina/igre-pojmi.js");
+  assert.deepEqual(META, await packMeta(), "subjects/meta.js je star – zaženi node scripts/vsebina/igre-pojmi.js");
   assert.deepEqual(Object.keys(META), Object.keys(PACK_FILES));
 });
 

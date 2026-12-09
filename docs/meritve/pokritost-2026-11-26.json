@@ -1,7 +1,7 @@
 {
  "datum": "2026-11-26",
  "commit": "9b064b711e03da08c698f5edc0e4479935d1d1f0",
- "ukaz": "node scripts/popis-pokritosti.mjs --strogo --dodatek docs/meritve/pokritost-2026-11-26-pregled.md --json docs/meritve/pokritost-2026-11-26.json --porocilo docs/meritve/pokritost-2026-11-26.md",
+ "ukaz": "node scripts/meritve/popis-pokritosti.mjs --strogo --dodatek docs/meritve/pokritost-2026-11-26-pregled.md --json docs/meritve/pokritost-2026-11-26.json --porocilo docs/meritve/pokritost-2026-11-26.md",
  "okolje": "Node v22.23.5, SymPy 1.14.0",
  "mesta": {
   "lekcije": {

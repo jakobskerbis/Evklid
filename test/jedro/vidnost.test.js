@@ -13,7 +13,7 @@ import { startupFiles } from "../../server/jedro/startup-files.js";
 import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS } from "../../server/accounts/plans.js";
 import { structuredData, uiLanguages, robotsTxt, sitemapXml, llmsTxt, aboutPage, whyPage, accuracy, wilson, eur, OBJAVI_MERITEV, PUBLIC_PAGES, DRAFT_PAGES, NOINDEX_PAGES, PRIVATE_PATHS, ORIGIN } from "../../server/jedro/vidnost.js";
 import { presolve, claimNote } from "../../server/live-check.js";
-import { latestMeasurement, measurementError, pctText, slDate, summarize, tableMd, updateDoc, finalNumbers, codeResult, DOC_START, DOC_END } from "../../scripts/meritev-natancnosti.js";
+import { latestMeasurement, measurementError, pctText, slDate, summarize, tableMd, updateDoc, finalNumbers, codeResult, DOC_START, DOC_END } from "../../scripts/meritve/meritev-natancnosti.js";
 
 const index = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
 // Pristajalna stran brez JavaScripta: blok med oznakama scripts/pristajalna-noscript.js (ne <noscript> s slogom v glavi).
@@ -67,7 +67,7 @@ test("vstopna stran: naslov, opis, canonical, Open Graph in Twitter", () => {
     assert.ok(d.length <= 220, `${k} ima ${d.length} znakov`);
   }
   assert.equal(meta(index, "name", "twitter:title"), meta(index, "property", "og:title"));
-  // Slika za predogled 1200 × 630 (scripts/og-slika.cjs) obstaja in je res te velikosti; ni del prvega odprtja (test/jedro/hitrost-proracun.test.js).
+  // Slika za predogled 1200 × 630 (scripts/slike/og-slika.cjs) obstaja in je res te velikosti; ni del prvega odprtja (test/jedro/hitrost-proracun.test.js).
   const og = meta(index, "property", "og:image");
   const ogFile = new URL(`../../public${og.slice(ORIGIN.length)}`, import.meta.url);
   assert.ok(og.startsWith(`${ORIGIN}/`) && existsSync(ogFile), og);
@@ -206,7 +206,7 @@ test("stran /zakaj-evklid (predloga z meritvijo, podano izrecno): številke iz d
   for (const s of ["Vzorec je majhen", "Ocenjeval jih ni človek", "Natančnosti drugih orodij nismo merili", "Manjših nenatančnosti, ki učenca ne zavedejo (na primer zaokroževanje ali nenatančen zapis), nismo šteli kot napako", "samo vodi z vprašanji in rezultata ne pove, šteje kot odgovor brez napake"]) assert.ok(text.includes(s), s);
   // Tabela v docs/stroski-ai.md je zapis iste meritve.
   const doc = readFileSync(new URL("../../docs/stroski-ai.md", import.meta.url), "utf8");
-  assert.equal(updateDoc(doc, m), doc, "docs/stroski-ai.md: node scripts/primerjava-modelov.js --iz-json <zadnja meritev>");
+  assert.equal(updateDoc(doc, m), doc, "docs/stroski-ai.md: node scripts/meritve/primerjava-modelov.js --iz-json <zadnja meritev>");
 
   // Primer na strani je resničen: reševalnik reši enačbo in učenčev napačni rezultat označi kot napačen.
   // Od 16. 11. 2026 kot oblački pogovora (učenec predlaga x = 6, inštruktor vpraša, učenec popravi na x = 5).
@@ -351,7 +351,7 @@ test("meritev s preverjanjem: povzetek, tabela in stran iz istih številk; skrip
   // Brez ključa in z EVKLID_MOCK=1: izhod 0, brez klica (aplikacija se sploh ne zažene) in brez zapisa v docs/meritve.
   const before = readdirSync(new URL("../../docs/meritve/", import.meta.url)).join();
   for (const env of [{ ANTHROPIC_API_KEY: "" }, { ANTHROPIC_API_KEY: "sk-ant-test", EVKLID_MOCK: "1" }]) {
-    const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/primerjava-modelov.js", "--s-preverjanjem", "--n", "4"], {
+    const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/meritve/primerjava-modelov.js", "--s-preverjanjem", "--n", "4"], {
       cwd: fileURLToPath(new URL("../../", import.meta.url)),
       env: { PATH: process.env.PATH, HOME: process.env.HOME, EVKLID_DB: ":memory:", ANTHROPIC_BASE_URL: "http://127.0.0.1:9", ...env },
       encoding: "utf8",

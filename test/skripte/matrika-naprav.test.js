@@ -1,5 +1,5 @@
-// K-12 (načrt dviga kakovosti po reviziji, 26. 11. 2026): matrika 9 naprav in brskalnikov (scripts/matrika-naprav.cjs),
-// hitrost na počasnem omrežju (scripts/hitrost-naprav.cjs) in Firefox v dimnem testu (scripts/preveri-aplikacijo.cjs).
+// K-12 (načrt dviga kakovosti po reviziji, 26. 11. 2026): matrika 9 naprav in brskalnikov (scripts/meritve/matrika-naprav.cjs),
+// hitrost na počasnem omrežju (scripts/meritve/hitrost-naprav.cjs) in Firefox v dimnem testu (scripts/preveri-aplikacijo.cjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { MATRIKA, tokZa, vrsta } = require("../../scripts/matrika-naprav.cjs");
+const { MATRIKA, tokZa, vrsta } = require("../../scripts/meritve/matrika-naprav.cjs");
 
 test("matrika: 9 različnih kombinacij, vsi trije pogoni, telefoni, tablici in računalniki", () => {
   assert.equal(MATRIKA.length, 9);
@@ -54,7 +54,7 @@ test("dimni test: Firefox brez isMobile in brez Chromovih zastavic, WebKit telef
 test("hitrost: posrednik doda zakasnitev in deli eno linijo omejene hitrosti", { timeout: 30000 }, async (t) => {
   let posrednik = null;
   try {
-    ({ posrednik } = require("../../scripts/hitrost-naprav.cjs"));
+    ({ posrednik } = require("../../scripts/meritve/hitrost-naprav.cjs"));
   } catch (e) {
     // Preskok samo, če Playwright ni nameščen; napaka v skripti mora test podreti.
     if (e.code === "MODULE_NOT_FOUND" && /playwright/.test(e.message)) return t.skip("Playwright ni nameščen");

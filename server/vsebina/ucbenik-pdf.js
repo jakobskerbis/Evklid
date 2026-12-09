@@ -1,5 +1,5 @@
 // Vnaprej izdelani PDF-ji učbenika (j, 10. 11. 2026: »12 s je preveč«). PDF razreda, poglavja in celega predmeta
-// izdela GitHub Actions (.github/workflows/ucbenik-pdf.yml, scripts/ucbenik-pdf.cjs) iz istega pogleda za tisk
+// izdela GitHub Actions (.github/workflows/ucbenik-pdf.yml, scripts/vsebina/ucbenik-pdf.cjs) iz istega pogleda za tisk
 // (/ucbenik/…) in jih objavi kot datoteke izdaje »ucbenik-pdf« v repozitoriju (ne v zgodovini gita). Strežnik jih
 // po zagonu in nato redno prenese na disk ob bazi (/var/data/ucbenik-pdf) in jih streže na /ucbenik-pdf/…;
 // telefon jih samo prenese. Če PDF-ja ni ali ne ustreza sedanjim lekcijam (zgoščena vrednost vsebine), pot
@@ -29,7 +29,7 @@ export const PDF_MAX_BYTES = 15 * 1024 * 1024; // cilj: razred < 15 MB (večji P
 // Cel predmet, sestavljen iz PDF-jev razredov (PDF_BOOK_MAX_LESSONS): matematika SŠ ima ~20 MB.
 export const PDF_BOOK_MAX_BYTES = 40 * 1024 * 1024;
 
-// Nastavitve izdelave PDF (scripts/ucbenik-pdf.cjs). Sprememba tukaj spremeni zgoščeno vrednost predloge, zato
+// Nastavitve izdelave PDF (scripts/vsebina/ucbenik-pdf.cjs). Sprememba tukaj spremeni zgoščeno vrednost predloge, zato
 // se vsi PDF-ji izdelajo na novo. Pisavi sta iz paketov npm (devDependencies; skripta ju streže brskalniku sama),
 // da je PDF enak na vsakem računalniku: Georgia in system-ui na strežniku za gradnjo ne obstajata. Gelasio ima
 // enake mere kot Georgia, Inter je blizu sistemski pisavi. Namenoma nespremenljivi (statični) pisavi: spremenljive
@@ -131,13 +131,13 @@ export function pdfTemplateHash() {
 
 // Cel predmet z več lekcijami (matematika OŠ: 79, SŠ: 91, biologija SŠ: 64) Chromium ne zmore izrisati v en PDF
 // (zmanjka mu pomnilnika: »Printing failed«), telefon pa še manj (j 16. 11.: »Shrani kot PDF« ne dela). Tak PDF se
-// sestavi iz že izdelanih PDF-jev razredov (zdruzi: ključi razredov; scripts/ucbenik-pdf.cjs, pypdf: zaznamki in
+// sestavi iz že izdelanih PDF-jev razredov (zdruzi: ključi razredov; scripts/vsebina/ucbenik-pdf.cjs, pypdf: zaznamki in
 // povezave kazal ostanejo), brez novega izrisa.
 export const PDF_BOOK_MAX_LESSONS = 45;
-// Različica sestave (MERGE_PY, checkMerged v scripts/ucbenik-pdf.cjs): povečaj ob spremembi, da se sestavljeni
+// Različica sestave (MERGE_PY, checkMerged v scripts/vsebina/ucbenik-pdf.cjs): povečaj ob spremembi, da se sestavljeni
 // PDF-ji izdelajo znova (sicer bi ostali stari, ker se razredi niso spremenili).
 export const PDF_MERGE_VERSION = 2; // 2: oznaka AI (Info, XMP) tudi v sestavljenih PDF-jih
-// Različica oznake AI v PDF-ju (podporni metapodatki, scripts/ucbenik-pdf.cjs markAiPdf): povečaj ob spremembi oznake,
+// Različica oznake AI v PDF-ju (podporni metapodatki, scripts/vsebina/ucbenik-pdf.cjs markAiPdf): povečaj ob spremembi oznake,
 // da se vsi PDF-ji izdelajo znova enkrat (oznaka ne spremeni izrisa, zato ni v pdfTemplateHash). 1: j 18. 11. 2026.
 export const PDF_AI_MARK_VERSION = 1;
 

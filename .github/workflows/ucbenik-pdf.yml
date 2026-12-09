@@ -20,7 +20,7 @@ on:
       - "server/vsebina/ucbenik-pdf.js"
       - "server/vsebina/curriculum-data.js"
       - "public/rich.js"
-      - "scripts/ucbenik-pdf.cjs"
+      - "scripts/vsebina/ucbenik-pdf.cjs"
       - "package-lock.json"
       - ".github/workflows/ucbenik-pdf.yml"
   workflow_dispatch:
@@ -120,7 +120,7 @@ jobs:
           if [ "$VSE" = "true" ]; then args+=(--vse); fi
           args+=(--prejsnje prejsnje.json)
           if [ -n "$SAMO" ]; then args+=(--samo "$SAMO"); fi
-          node scripts/ucbenik-pdf.cjs "${args[@]}" 2>&1 | tee izdelava.log
+          node scripts/vsebina/ucbenik-pdf.cjs "${args[@]}" 2>&1 | tee izdelava.log
           koda=${PIPESTATUS[0]}
           echo "koda=$koda" >> "$GITHUB_OUTPUT"
           {

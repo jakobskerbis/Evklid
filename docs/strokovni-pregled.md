@@ -12,7 +12,7 @@ ne pohvala.
 
 ## Vzorec (slepi izbor)
 
-`node scripts/vzorec-ucitelji.mjs --md` (seme `77a3955` = commit main 25. 11. 2026, preden je bil vzorec izbran).
+`node scripts/meritve/vzorec-ucitelji.mjs --md` (seme `77a3955` = commit main 25. 11. 2026, preden je bil vzorec izbran).
 Vzorca ni izbral nihče na roko: ponovljivo naključje po plasteh izbere
 
 | Del | Koliko | Iz česa |

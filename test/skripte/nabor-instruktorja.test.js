@@ -1,4 +1,4 @@
-// K-06 / K-16: neodvisni nabor inštruktorja (scripts/nabor-instruktorja.mjs, docs/nabor-instruktorja.md). Brez ključa:
+// K-06 / K-16: neodvisni nabor inštruktorja (scripts/meritve/nabor-instruktorja.mjs, docs/nabor-instruktorja.md). Brez ključa:
 // velikost in sestava po načrtu (≥ 30 % uradnih, 20 % skrito), noben referenčni odgovor iz inštruktorja, naloge iz
 // generatorjev se ponovijo z istim odgovorom, šifrirani datoteki imata pravo glavo. S ključem NABOR_KLJUC še: vsebina
 // šifer se ujema z objavljeno sestavo (sha256) in uradne postavke imajo uradni odgovor.
@@ -6,8 +6,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { MAPA, CILJI, MIN_URADNO, SKRITO, NABOR, nalogaGeneratorja, razdeli, postavkaUradna, odtis } from "../../scripts/nabor-instruktorja.mjs";
-import { jeSifrirano, kljucIz, odsifriraj } from "../../scripts/preizkus3-sifra.mjs";
+import { MAPA, CILJI, MIN_URADNO, SKRITO, NABOR, nalogaGeneratorja, razdeli, postavkaUradna, odtis } from "../../scripts/meritve/nabor-instruktorja.mjs";
+import { jeSifrirano, kljucIz, odsifriraj } from "../../scripts/meritve/preizkus3-sifra.mjs";
 import { getTopic } from "../../server/vsebina/curriculum.js";
 import { checkAnswer } from "../../server/practice/check.js";
 

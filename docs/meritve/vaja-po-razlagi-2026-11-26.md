@@ -25,7 +25,7 @@
   id-ja primera). Zajetih je 52 generatorjev od 376, ki imajo temo OŠ ali SŠ (od 704 vseh).
 
 ## Metoda
-- Ukaz: `node scripts/meri-vaja-po-razlagi.mjs --json izid.json --naloge naloge.json` (teme, samopreverba kode,
+- Ukaz: `node scripts/meritve/meri-vaja-po-razlagi.mjs --json izid.json --naloge naloge.json` (teme, samopreverba kode,
   naloge za reševanje brez odgovorov in ločen ključ). Lokalno, brez klicev API.
 - »Prej« je isti skript na istem naboru, s `server/instruktor/vaja-po-razlagi.js` in generatorji iz `main` c71794b9c2547cbd13f838501ada995ed6676f3f
   (`git checkout c71794b -- server/instruktor/vaja-po-razlagi.js server/practice/generators public/sim/bio-data.js`).

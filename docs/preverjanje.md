@@ -114,7 +114,7 @@ prešel); lihi koren spremenljivke (`x^(1/3) = −2`: SymPy vzame kompleksni gla
 kjer izraz s kotnimi funkcijami ni definiran (sin x → tan x · cos x), ostanejo nepreverjene; zoženje na intervalu
 (ln(x²) → 2 ln x) ujame vzorčenje.
 
-Meritev: `node scripts/meri-korake.mjs` na `test/fixtures/preverjanje/koraki-v1.json` (50 znanih napačnih prehodov,
+Meritev: `node scripts/meritve/meri-korake.mjs` na `test/fixtures/preverjanje/koraki-v1.json` (50 znanih napačnih prehodov,
 tipične napake učencev, in 200 pravilnih: 121 ročnih in 79 vzorčnih s stalnimi koeficienti; nabor je sestavil
 isti avtor kot ukaz). 26. 11. 2026: ujetih 50/50 (95-% interval 92,9 %–100 %), lažni alarmi 0/200 (0 %–1,9 %),
 brez sodbe 0/250, simbolni dokaz pri 234/250 sodbah. Neodvisni slepi nabor `koraki-slepi-v1.json` (40 napačnih,
@@ -127,7 +127,7 @@ priključen nikamor v aplikacijo; uporaba (skener, rešitve generatorjev) je nas
 
 ## Status generatorjev (PV-10)
 
-`node scripts/status-generatorjev.mjs [--semena 5] [--predpona mat-] [--json p.json] [--porocilo p.md] [--dodatek f.md]
+`node scripts/vsebina/status-generatorjev.mjs [--semena 5] [--predpona mat-] [--json p.json] [--porocilo p.md] [--dodatek f.md]
 [--strogo]` (brez modela AI, z SymPy okoli 10 s) da vsakemu generatorju nalog status. Za vsak generator vzame naloge
 ravni 1–3 s semeni 1…N (prva tema generatorja) in v vsaki rešitvi preveri tri vrste trditev:
 
@@ -158,7 +158,7 @@ generatorjev brez zaznane napake: 0/30 zgrešenih napak (95 % interval 0–11 %)
 
 ## Status nalog na polah (PV-11)
 
-`node scripts/status-pol.mjs [--pola NPZ9-MAT] [--json p.json] [--porocilo p.md] [--dodatek f.md] [--strogo]` (brez
+`node scripts/vsebina/status-pol.mjs [--pola NPZ9-MAT] [--json p.json] [--porocilo p.md] [--dodatek f.md] [--strogo]` (brez
 modela AI, s SymPy nekaj minut) da status vsaki nalogi naših pol mature, poklicne mature in NPZ (`content/exam-papers`,
 31 datotek z 41 izpitnimi polami). Za vsak del naloge vzame odgovor, točkovnik, vse poti rešitve in pravilno izbiro
 (`mistake` in napačne izbire so namerno napačne in niso trditve) ter preveri dve vrsti trditev:
@@ -194,7 +194,7 @@ potrjenih (95 % interval 0–4,6 %).
 
 ## Enote in zaokroževanje (PV-07)
 
-`node scripts/enote-generatorjev.mjs [--semena 5] [--predpona dod-fiz] [--json p.json] [--porocilo p.md] [--dodatek f.md]
+`node scripts/vsebina/enote-generatorjev.mjs [--semena 5] [--predpona dod-fiz] [--json p.json] [--porocilo p.md] [--dodatek f.md]
 [--strogo]` (brez modela AI, s SymPy okoli 5 s za 5 semen) preveri v generatorjih nalog z enotami dve stvari:
 
 - **enote**: vsaka formula naloge (`t.formula`) mora biti dimenzijsko pravilna, ko količine nadomestimo z enotami iz
@@ -294,7 +294,7 @@ ker spreminjajo varovala; izrek še ni vezan na status v aplikaciji (PV-14 doda 
 ## Meritev (PV-02, N-01)
 
 Prvi referenčni nabor `test/fixtures/preverjanje/nabor-v1.json` (384 trditev, 191 pravilnih; od N-01 začetek nabora v2) ustvari
-`node scripts/nabor-preverjanje.mjs` iz fiksnega semena (vedno enaka datoteka). Resnica je znana iz konstrukcije
+`node scripts/meritve/nabor-preverjanje.mjs` iz fiksnega semena (vedno enaka datoteka). Resnica je znana iz konstrukcije
 (enačbe iz izbranih ničel, korenske in logaritemske enačbe iz izbrane veljavne in tuje rešitve, neenačbe iz izbranih
 krajišč, znani odvodi, integrali in računi), ne iz preverjevalnikov Evklida; drugi pregledovalec je vse oznake
 neodvisno preveril s SymPy. Skupine: polinomske enačbe, iracionalne ničle, zaokroženi približki, luknje racionalnih
@@ -307,7 +307,7 @@ odgovor ima mejo `najvec: "numericno"`.
 Dogovora: rešitve so realne (kompleksni rešitvi pri realni enačbi sta napaka); identiteta, kot je
 `(x^2-4)/(x-2) = x+2`, šteje kot pravilna poenostavitev (izključeno točko preverja skupina »luknja«).
 
-`node scripts/meri-preverjanje.mjs [--json pot] [--porocilo pot.md] [--prej pot.json] [--nabor pot]` (privzeto nabor v2) izmeri tri motorje: `sympy` (izid workerja z načinom `how`), `skener`
+`node scripts/meritve/meri-preverjanje.mjs [--json pot] [--porocilo pot.md] [--prej pot.json] [--nabor pot]` (privzeto nabor v2) izmeri tri motorje: `sympy` (izid workerja z načinom `how`), `skener`
 (`verifyAiFull`, kot ga vidi učenec) in `skener-lokalno` (isto brez SymPy). Razredi: napačno potrjena, previsok
 status, lažni alarm, napačna s šibkim statusom (učenec vidi »delno« ali »numerično«), izjema, ujeta napaka, potrjena,
 šibkejši status, nepreverjena. `test/preverjanje/preverjanje-meritev.test.js` (CI ima SymPy prek `npm ci`, postinstall) pade ob
@@ -468,7 +468,7 @@ brez nje). Izhodišče: `docs/meritve/preverjanje-2026-11-26.md`.
 
 ## Popis pokritosti (PV-04)
 
-`node scripts/popis-pokritosti.mjs [--json p.json] [--porocilo p.md] [--brez-sympy] [--strogo] [--dodatek f.md]`
+`node scripts/meritve/popis-pokritosti.mjs [--json p.json] [--porocilo p.md] [--brez-sympy] [--strogo] [--dodatek f.md]`
 (skripta ne kliče modela AI; z SymPy okoli 40 s, brez njega 6 s) za vsako od 19 mest iz načrta PV pove, ali trditve
 tam dobijo status. Za vnaprej znano vsebino (razlaga lekcij, »Preveri se«, rešeni primeri, bloki RACUN, pole z
 rešitvami in točkovniki, rešitve generatorjev na ravneh 1–3 s semenom 1, tekmovalne naloge, fakultetne lekcije)

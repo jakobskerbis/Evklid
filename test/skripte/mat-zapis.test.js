@@ -1,16 +1,16 @@
 // Vsa matematika v Evklidu je izrisana s KaTeX (j, 25. 11. 2026, N-07: »Vsi matematični zapisi v celotnem Evklidu
 // morajo biti dosledno prikazani v LaTeX/KaTeX«; merilo: skripta najde neizrisano matematiko v VSEH vidnih besedilih,
-// teče v CI, cilj 0 zadetkov). scripts/popis-formul.js izriše lekcije, liste s formulami, gradiva, NPZ/maturitetne
+// teče v CI, cilj 0 zadetkov). scripts/vsebina/popis-formul.js izriše lekcije, liste s formulami, gradiva, NPZ/maturitetne
 // pole, naloge vseh generatorjev, slovar oznak in besedila vmesnika po poti aplikacije in išče napake KaTeX, ukaze
 // LaTeX, osamljene $, x^2 / a_n, sqrt(…), * in ASCII <= zunaj formul. Prej je to za lekcije delal test/mat-lekcije.test.js
 // (z izjemo cele datoteke); zdaj velja za vse vire, z izhodiščem na ravni posameznega zadetka.
 // Znani zadetki v vsebini so v test/fixtures/fiksno/mat-zapis-izhodisce.json (popravke vsebine pregledajo ločeni pregledovalci).
 // Seznam se samo krči: nov zadetek podre test; popravljen zadetek odstrani z
-//   node scripts/popis-formul.js --odstrani-popravljene
+//   node scripts/vsebina/popis-formul.js --odstrani-popravljene
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { popis, pregledaj, primerjaj, preberiIzhodisce, UI_VNOS } from "../../scripts/popis-formul.js";
+import { popis, pregledaj, primerjaj, preberiIzhodisce, UI_VNOS } from "../../scripts/vsebina/popis-formul.js";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 
@@ -70,7 +70,7 @@ test("vsi viri: nobenega novega zadetka, izhodišče se samo krči", { timeout: 
     [],
     "Nov neizrisan matematični zapis: zapiši ga v $…$ (ali v `…`, če uči tipkanje).",
   );
-  assert.deepEqual(popravljeni, [], "Zadetek je popravljen: odstrani ga z node scripts/popis-formul.js --odstrani-popravljene.");
+  assert.deepEqual(popravljeni, [], "Zadetek je popravljen: odstrani ga z node scripts/vsebina/popis-formul.js --odstrani-popravljene.");
   // Izhodišče je urejen seznam brez podvojenih ključev (ročno dodajanje se pozna v pregledu).
   const { kljuci } = preberiIzhodisce();
   assert.deepEqual(kljuci, [...new Set(kljuci)].sort());
@@ -106,7 +106,7 @@ test("izris (DOM): pot rich.js da čiste formule, surov zapis in napaka izrisa s
     ].map((s) => renderRich(s)).join("") + renderMath("F = m \\cdot a", false) + "<p>Hitrejši model nad 1 $ na mesec; nad 3 $ na mesec samo Haiku.</p>";
     document.getElementById("slabo").innerHTML = renderRich("Okrajšaj $\\frac{1}{$.") + "<p>Velja \\sqrt{2} in $x^2 + 1$ ter sqrt(16).</p>";
   });
-  const { neizrisanoVDom } = await import("../../scripts/popis-formul.js");
+  const { neizrisanoVDom } = await import("../../scripts/vsebina/popis-formul.js");
   const najdbe = await p.evaluate(neizrisanoVDom);
   const opis = najdbe.map((z) => `${z.kalk ? "kalk " : ""}${z.vrsta} ${z.kje}`).sort();
   assert.deepEqual(opis, ["dolar #slabo p", "kalk latex #view-graph p", "koren #slabo p", "latex #slabo p", "napaka #slabo span.mat-napaka"].sort());

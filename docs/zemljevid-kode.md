@@ -79,7 +79,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/izpiti/exam-data.js` (podatki) | 1612 | Priprave na izpite po državah (podatki). Izpiti po regijah so v exam-data-si.js (NPZ, matura), |
 | `server/izpiti/exam-helpers.js` | 12 | Gradniki podatkov o izpitih (exam-data.js in exam-data-*.js): teme iz banke in skupine |
 | `server/izpiti/exam-hi.js` | 257 | Indijski izpiti v hindijščini: imena in opisi izpitov ter imena sklopov in tem (po NCERT |
-| `server/izpiti/exam-papers-si.js` (podatki) | 441 | Katalog preteklih pol NPZ in mature (samo povezave na ric.si). Ustvari: node scripts/pole-ric.js (2026-10-30). |
+| `server/izpiti/exam-papers-si.js` (podatki) | 441 | Katalog preteklih pol NPZ in mature (samo povezave na ric.si). Ustvari: node scripts/vsebina/pole-ric.js (2026-10-30). |
 | `server/izpiti/exams.js` | 194 | Priprave na izpite (SAT, gaokao, JEE, NEET, CBSE, ICSE/ISC …): poti, poskusni izpit in točkovanje. |
 | `server/vsebina/explanations.js` | 28 | Vnaprej pripravljene razlage tem (ustvarjene enkrat z Batch API, glej |
 | `server/pilot/feedback.js` | 353 | Povratne informacije testerjev: vprašalnik (ocene po področjih + pripombe) in kratek pogovor. |
@@ -279,7 +279,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `public/gradiva.js` | 261 | Gradiva ob lekciji: povzetek na eni strani, kratek video in delovni list za tisk z rešitvami (strežnik: server/vsebina/gradiva.js). |
 | `public/greek.js` | 71 | Kartica zgodovinskih dejstev (docs/oblikovanje.md → »Pridih stare Grčije«, »Zgodovinski slogi«). |
 | `public/i18n.js` | 150 | Jezik vmesnika: t("ključ", { spremenljivke }) in prevod statičnih napisov v strani (data-i18n). |
-| `public/icons.js` | 208 | Ikone Lucide (ISC licenca, https://lucide.dev) in lastne (CUSTOM). Ustvarjeno s scripts/build-icons.js. |
+| `public/icons.js` | 208 | Ikone Lucide (ISC licenca, https://lucide.dev) in lastne (CUSTOM). Ustvarjeno s scripts/slike/build-icons.js. |
 | `public/ime-skupine.js` | 47 | Ime skupine prijateljev ali razreda vidijo drugi otroci (lestvica, kviz, vitrina), zato v njem ni kontaktov: |
 | `public/install.js` | 254 | Evklid kot aplikacija na napravi. |
 | `public/interests.js` | 119 | Kotiček zanimanj: področja, ki jih učenec izbere v vprašalniku, in viri novic zanje. |
@@ -353,7 +353,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `public/theme.js` | 692 | Svetli/temni način in lastne barve. Navaden skript v <head>, da se barve nastavijo pred prvim izrisom. |
 | `public/tipkovnica-besede.js` (podatki) | 46 | Predlogi besed nad črkami (Nastavitve → Vnos → Predlogi besed, privzeto izklopljeno). |
 | `public/tipkovnica-data.js` (podatki) | 432 | Evklidova tipkovnica: podatki in čista pravila brez DOM (razporeditve po jeziku, različice črk, |
-| `public/tipkovnica-glide-sl.js` (podatki) | 1064 | Ustvari: node scripts/glide-besede.js (iz content/**/*.md; ne urejaj ročno). Slovenske besede za drsenje po črkah, |
+| `public/tipkovnica-glide-sl.js` (podatki) | 1064 | Ustvari: node scripts/vsebina/glide-besede.js (iz content/**/*.md; ne urejaj ročno). Slovenske besede za drsenje po črkah, |
 | `public/tipkovnica-strani.js` | 5 | Evklidova tipkovnica tudi na straneh zunaj aplikacije (plačilo, šole, starši, učitelji): j, 1. 11. |
 | `public/tipkovnica.js` | 1587 | Evklidova tipkovnica: ena tipkovnica na zaslonu za vso aplikacijo (docs/oblikovanje.md »Evklidova tipkovnica»). |
 | `public/tisk-v-chromu.js` | 14 | Strani za tisk, ki jih aplikacija odpre v privzetem brskalniku telefona (navadno Chrome; mobile/src/app/web.tsx), |
@@ -383,85 +383,85 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 
 | Datoteka | Vrstic | Kaj dela |
 |---|---:|---|
-| `scripts/3d-slicice.cjs` | 84 | Sličice modelov za kartice zbirke /3d (public/3d/slicice/<id>.webp, docs/3d.md »Sličice«): vsak model iz kode se |
+| `scripts/slike/3d-slicice.cjs` | 84 | Sličice modelov za kartice zbirke /3d (public/3d/slicice/<id>.webp, docs/3d.md »Sličice«): vsak model iz kode se |
 | `scripts/bliznjice.js` | 35 | Windows: bližnjice s prejšnjimi imeni aplikacije (brand.json → legacy) na namizju in v samodejnem |
-| `scripts/build-icons.js` | 113 | Iz paketa lucide-static zgradi public/icons.js z ikonami, ki jih uporablja vmesnik. |
-| `scripts/build-pse-extra.js` | 86 | Iz podatkov PubChem (NCBI, javna domena) zgradi public/graph/pse-extra.js: |
-| `scripts/check-gradivo.js` | 30 | Preveri obliko napisanih gradiv (docs/gradiva.md): domači poskusi, projekti, videi, miselni vzorci. |
-| `scripts/check-lesson.js` | 56 | Preveri obliko lekcij učbenika (content/lessons/README.md). |
-| `scripts/check-paper.js` | 30 | Preveri našo polo (server/izpiti/our-papers.js): oblika, točke po delih kot izvirna pola, LaTeX, številski koraki. |
+| `scripts/slike/build-icons.js` | 113 | Iz paketa lucide-static zgradi public/icons.js z ikonami, ki jih uporablja vmesnik. |
+| `scripts/vsebina/build-pse-extra.js` | 86 | Iz podatkov PubChem (NCBI, javna domena) zgradi public/graph/pse-extra.js: |
+| `scripts/vsebina/check-gradivo.js` | 30 | Preveri obliko napisanih gradiv (docs/gradiva.md): domači poskusi, projekti, videi, miselni vzorci. |
+| `scripts/vsebina/check-lesson.js` | 56 | Preveri obliko lekcij učbenika (content/lessons/README.md). |
+| `scripts/vsebina/check-paper.js` | 30 | Preveri našo polo (server/izpiti/our-papers.js): oblika, točke po delih kot izvirna pola, LaTeX, številski koraki. |
 | `scripts/dnevnik-dostopov.js` | 30 | Dnevnik dostopov (server/varnost/dnevnik-dostopov.js): prijave, izvozi, izbrisi, gesla, dejanja skrbnika in učiteljev. |
-| `scripts/fakultetne-lekcije.js` | 45 | Seznam fakultetnih tem brez lekcije, urejen po tem, v koliko programih se tema pojavi. |
-| `scripts/formule-simboli.js` | 19 | Preveri liste s formulami (content/formulas/*.md): vsak razdelek ima blok :::simboli z vrstico |
-| `scripts/generate-explanations.js` | 111 | Ustvari razlage vseh tem učnih poti z Message Batches API (50 % ceneje) |
-| `scripts/generate-lessons.js` | 151 | Ustvari lekcije učbenika z Message Batches API (50 % ceneje) in jih shrani |
-| `scripts/glide-besede.js` | 82 | Seznam slovenskih besed za drsenje po črkah (glide) iz lastnih vsebin aplikacije, brez zunanjih virov. |
-| `scripts/gumbi-na-dotik-aplikacija.cjs` | 159 | Gumbi na dotik v Safariju po vsej aplikaciji (razlaga v scripts/gumbi-na-dotik.cjs): zažene strežnik, naredi |
-| `scripts/gumbi-na-dotik.cjs` | 182 | Gumbi na dotik v Safariju (iPad, iPhone; j 2026-11-15: »vsi gumbi na tej strani ne delajo«). |
-| `scripts/igre-pojmi.js` | 62 | 1) Seznam pojmov drugih predmetov brez generatorjev nalog (public/games/subjects/meta.js): igre ga imajo takoj, |
-| `scripts/ikone-obdobij.js` | 528 | Ikone zgodovinskih slogov: za vsak slog (public/theme.js → ERAS) sestavi public/eras/<id>/ikone.json |
-| `scripts/ikone-okvir.mjs` | 60 | Izmeri surove risbe ikon obdobij (črnilo z debelino črte, težišče) in na novo zapiše tabelo OKVIR v scripts/ikone-obdobij.js: |
-| `scripts/imena-skupin.js` | 39 | Enkraten pregled imen razredov in skupin prijateljev, ki so že v bazi (pred PR #491): imena s kontakti |
-| `scripts/kakovost-nalog.js` | 86 | Pregled kakovosti generatorjev nalog po merilih iz docs/kakovost.md. |
+| `scripts/vsebina/fakultetne-lekcije.js` | 45 | Seznam fakultetnih tem brez lekcije, urejen po tem, v koliko programih se tema pojavi. |
+| `scripts/vsebina/formule-simboli.js` | 19 | Preveri liste s formulami (content/formulas/*.md): vsak razdelek ima blok :::simboli z vrstico |
+| `scripts/vsebina/generate-explanations.js` | 111 | Ustvari razlage vseh tem učnih poti z Message Batches API (50 % ceneje) |
+| `scripts/vsebina/generate-lessons.js` | 151 | Ustvari lekcije učbenika z Message Batches API (50 % ceneje) in jih shrani |
+| `scripts/vsebina/glide-besede.js` | 82 | Seznam slovenskih besed za drsenje po črkah (glide) iz lastnih vsebin aplikacije, brez zunanjih virov. |
+| `scripts/preverjanje/gumbi-na-dotik-aplikacija.cjs` | 159 | Gumbi na dotik v Safariju po vsej aplikaciji (razlaga v scripts/preverjanje/gumbi-na-dotik.cjs): zažene strežnik, naredi |
+| `scripts/preverjanje/gumbi-na-dotik.cjs` | 182 | Gumbi na dotik v Safariju (iPad, iPhone; j 2026-11-15: »vsi gumbi na tej strani ne delajo«). |
+| `scripts/vsebina/igre-pojmi.js` | 62 | 1) Seznam pojmov drugih predmetov brez generatorjev nalog (public/games/subjects/meta.js): igre ga imajo takoj, |
+| `scripts/slike/ikone-obdobij.js` | 528 | Ikone zgodovinskih slogov: za vsak slog (public/theme.js → ERAS) sestavi public/eras/<id>/ikone.json |
+| `scripts/slike/ikone-okvir.mjs` | 60 | Izmeri surove risbe ikon obdobij (črnilo z debelino črte, težišče) in na novo zapiše tabelo OKVIR v scripts/slike/ikone-obdobij.js: |
+| `scripts/vsebina/imena-skupin.js` | 39 | Enkraten pregled imen razredov in skupin prijateljev, ki so že v bazi (pred PR #491): imena s kontakti |
+| `scripts/vsebina/kakovost-nalog.js` | 86 | Pregled kakovosti generatorjev nalog po merilih iz docs/kakovost.md. |
 | `scripts/kljuc-podatkov.js` | 47 | Ključ za šifriranje osebnih podatkov v bazi (docs/varnost-podatkov.md). |
-| `scripts/lesson-brief.js` | 204 | Izpiše kratka, popolna navodila (brief) za pisca ali pregledovalca lekcij, pripravljena za |
-| `scripts/lesson-topic.js` | 43 | Izpiše podatke o temah (za pisanje lekcije): node scripts/lesson-topic.js MAT-OS-6/kot FIZ-OS-8/vzgon |
-| `scripts/logotip.cjs` | 104 | Logotip Evklida: kristal kuhinjske soli (j, 2026-11-04, predlog K6a2 + K6c2 v niti »Zasnuj logo za Evklid«). |
-| `scripts/meri-hitri-korak.mjs` | 170 | Meritev poskusa »hitri korak« (server/instruktor/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi |
-| `scripts/meri-hitrost.cjs` | 384 | Meritev hitrosti odpiranja zaslonov (naloga »Takojšnje odpiranje«, j 6. 11. 2026). |
-| `scripts/meri-izpis-toka.mjs` | 36 | Meritev D5: koliko časa procesorja porabi izris odgovora med pretakanjem (po besedah, kot pacer), z isto kodo |
-| `scripts/meri-kalkulator.cjs` | 240 | Meritev kalkulatorja (naloga hitrost +9, pregled PR #481): odprtje kalkulatorja in prvi/topli preklop razdelkov |
-| `scripts/meri-model.mjs` | 80 | Čas pravega modela (D6, del »česa nisem preveril«): koliko časa učenec čaka na prvo besedilo in na konec odgovora |
-| `scripts/meri-nacin-b.mjs` | 163 | Meritev krajšega načina B (j 2026-11-17, »krajši prvi odgovor«): iste naloge pošlje inštruktorju v načinu B |
-| `scripts/meri-napacne-korake.mjs` | 137 | Meritev s pravim modelom: ali inštruktor potrdi napačen korak (Gemini 18. 11. 2026: »Prav« ob napačnem koraku). |
-| `scripts/meri-natancnost-ss.mjs` | 145 | Meritev pravilnosti CELEGA Evklidovega odgovora na srednješolski snovi (j, 18. 11. 2026: pred vabili v pilot |
-| `scripts/meri-nujno-ziv.mjs` | 203 | Živi preizkus varnostnega filtra z mejo stroška, za delovni tok »Meritev« (GitHub Actions, docs/stroski-ai.md). |
-| `scripts/meri-poraba-danes.mjs` | 20 | D2: čas dnevne meje močnejšega modela (deepToday) pri 1 000 000 vrsticah porabe (90 dni, ~11 000 danes). |
-| `scripts/meri-prav-matura.mjs` | 188 | Meritev s pravim inštruktorjem: ali še reče »Prav« (potrdi, pohvali ali tiho gradi naprej) ob napačnem koraku maturanta |
-| `scripts/meri-preizkus3-ocena.mjs` | 39 | Zaznavanje v meritvi Preizkusa 3 (scripts/meri-preizkus3.mjs), ločeno, da ga preizkusi test brez klica modela. |
-| `scripts/meri-preizkus3.mjs` | 237 | Meritev popravkov po Preizkusu 3 (j 2026-11-17, gumb): (1) vsi deli naloge a), b), c) v enem odgovoru v načinu B in pri |
-| `scripts/meri-zgodovina-pogovora.mjs` | 41 | D3: čas strežnika za sporočilo inštruktorju v dolgem pogovoru (60 sporočil, od tega 4 fotografije po 1 MB). |
-| `scripts/meritev-natancnosti.js` | 381 | Meritev natančnosti CELEGA Evklidovega odgovora (j 2026-11-10: »meri tudi s programom«). |
-| `scripts/meritev-po-objavi.mjs` | 21 | Ciljna meritev natančnosti po spremembi lekcij ali prompta v main; teče v GitHubu (.github/workflows/meritev-po-objavi.yml), |
-| `scripts/meritev-produkcija.mjs` | 99 | Faza 0 – seštevki iz produkcijske baze za izhodiščne meritve (docs/meritve/zmogljivost-2026-11-13.md, »Za j na Renderju«). |
-| `scripts/meritev-zmogljivosti.mjs` | 1730 | Faza 0 – izhodiščne meritve zmogljivosti (docs/meritve/zmogljivost-2026-11-13.md). |
+| `scripts/vsebina/lesson-brief.js` | 204 | Izpiše kratka, popolna navodila (brief) za pisca ali pregledovalca lekcij, pripravljena za |
+| `scripts/vsebina/lesson-topic.js` | 43 | Izpiše podatke o temah (za pisanje lekcije): node scripts/vsebina/lesson-topic.js MAT-OS-6/kot FIZ-OS-8/vzgon |
+| `scripts/slike/logotip.cjs` | 104 | Logotip Evklida: kristal kuhinjske soli (j, 2026-11-04, predlog K6a2 + K6c2 v niti »Zasnuj logo za Evklid«). |
+| `scripts/meritve/meri-hitri-korak.mjs` | 170 | Meritev poskusa »hitri korak« (server/instruktor/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi |
+| `scripts/meritve/meri-hitrost.cjs` | 384 | Meritev hitrosti odpiranja zaslonov (naloga »Takojšnje odpiranje«, j 6. 11. 2026). |
+| `scripts/meritve/meri-izpis-toka.mjs` | 36 | Meritev D5: koliko časa procesorja porabi izris odgovora med pretakanjem (po besedah, kot pacer), z isto kodo |
+| `scripts/meritve/meri-kalkulator.cjs` | 240 | Meritev kalkulatorja (naloga hitrost +9, pregled PR #481): odprtje kalkulatorja in prvi/topli preklop razdelkov |
+| `scripts/meritve/meri-model.mjs` | 80 | Čas pravega modela (D6, del »česa nisem preveril«): koliko časa učenec čaka na prvo besedilo in na konec odgovora |
+| `scripts/meritve/meri-nacin-b.mjs` | 163 | Meritev krajšega načina B (j 2026-11-17, »krajši prvi odgovor«): iste naloge pošlje inštruktorju v načinu B |
+| `scripts/meritve/meri-napacne-korake.mjs` | 137 | Meritev s pravim modelom: ali inštruktor potrdi napačen korak (Gemini 18. 11. 2026: »Prav« ob napačnem koraku). |
+| `scripts/meritve/meri-natancnost-ss.mjs` | 145 | Meritev pravilnosti CELEGA Evklidovega odgovora na srednješolski snovi (j, 18. 11. 2026: pred vabili v pilot |
+| `scripts/meritve/meri-nujno-ziv.mjs` | 203 | Živi preizkus varnostnega filtra z mejo stroška, za delovni tok »Meritev« (GitHub Actions, docs/stroski-ai.md). |
+| `scripts/meritve/meri-poraba-danes.mjs` | 20 | D2: čas dnevne meje močnejšega modela (deepToday) pri 1 000 000 vrsticah porabe (90 dni, ~11 000 danes). |
+| `scripts/meritve/meri-prav-matura.mjs` | 188 | Meritev s pravim inštruktorjem: ali še reče »Prav« (potrdi, pohvali ali tiho gradi naprej) ob napačnem koraku maturanta |
+| `scripts/meritve/meri-preizkus3-ocena.mjs` | 39 | Zaznavanje v meritvi Preizkusa 3 (scripts/meritve/meri-preizkus3.mjs), ločeno, da ga preizkusi test brez klica modela. |
+| `scripts/meritve/meri-preizkus3.mjs` | 237 | Meritev popravkov po Preizkusu 3 (j 2026-11-17, gumb): (1) vsi deli naloge a), b), c) v enem odgovoru v načinu B in pri |
+| `scripts/meritve/meri-zgodovina-pogovora.mjs` | 41 | D3: čas strežnika za sporočilo inštruktorju v dolgem pogovoru (60 sporočil, od tega 4 fotografije po 1 MB). |
+| `scripts/meritve/meritev-natancnosti.js` | 381 | Meritev natančnosti CELEGA Evklidovega odgovora (j 2026-11-10: »meri tudi s programom«). |
+| `scripts/meritve/meritev-po-objavi.mjs` | 21 | Ciljna meritev natančnosti po spremembi lekcij ali prompta v main; teče v GitHubu (.github/workflows/meritev-po-objavi.yml), |
+| `scripts/meritve/meritev-produkcija.mjs` | 99 | Faza 0 – seštevki iz produkcijske baze za izhodiščne meritve (docs/meritve/zmogljivost-2026-11-13.md, »Za j na Renderju«). |
+| `scripts/meritve/meritev-zmogljivosti.mjs` | 1730 | Faza 0 – izhodiščne meritve zmogljivosti (docs/meritve/zmogljivost-2026-11-13.md). |
 | `scripts/nadzor.js` | 146 | Skupno za scripts/zagon.js (računalnik) in scripts/telefon.js (telefon prek povezave): |
-| `scripts/najdi-hrosce.mjs` | 133 | Iskalnik hroščev brez AI (CI posel »hrosci« v .github/workflows/testi.yml, j 2026-11-15). |
+| `scripts/preverjanje/najdi-hrosce.mjs` | 133 | Iskalnik hroščev brez AI (CI posel »hrosci« v .github/workflows/testi.yml, j 2026-11-15). |
 | `scripts/najdi-sporocilo.js` | 78 | Ob neljubem dogodku (docs/krizni-nacrt.md): poišče sporočilo inštruktorja po kodi s posnetka zaslona |
 | `scripts/namesti-sympy.cjs` | 40 | Namesti SymPy za preverjanje s kodo (server/cas.js) v mapo .pylib. Teče sam ob `npm install` / `npm ci` |
-| `scripts/napacni-koraki.js` | 53 | Primerjava prej/potem za sodbo o učenčevem koraku (Gemini 18. 11. 2026: inštruktor reče »Prav« ob napačnem koraku). |
-| `scripts/napredek-programov.js` | 41 | Stanje lekcij po univerzitetnih programih: za vsak program in letnik število tem |
+| `scripts/meritve/napacni-koraki.js` | 53 | Primerjava prej/potem za sodbo o učenčevem koraku (Gemini 18. 11. 2026: inštruktor reče »Prav« ob napačnem koraku). |
+| `scripts/vsebina/napredek-programov.js` | 41 | Stanje lekcij po univerzitetnih programih: za vsak program in letnik število tem |
 | `scripts/napredek.js` | 177 | Kratko poročilo o napredku lekcij in vaj (nalog) za j – samo štetje v repozitoriju, brez agentov. |
-| `scripts/nastevanje.js` | 74 | Najde (in s --popravi popravi) naštevanja števil z decimalno vejico, ločena z vejico: |
-| `scripts/nujno-ziv-preizkus.js` | 230 | Živi preizkus varnostnega filtra (Haiku) iz PR #479 (j, 10. 11. 2026: »na strežniku po objavi«). |
+| `scripts/vsebina/nastevanje.js` | 74 | Najde (in s --popravi popravi) naštevanja števil z decimalno vejico, ločena z vejico: |
+| `scripts/meritve/nujno-ziv-preizkus.js` | 230 | Živi preizkus varnostnega filtra (Haiku) iz PR #479 (j, 10. 11. 2026: »na strežniku po objavi«). |
 | `scripts/obnovi-kopijo.js` | 151 | Varnostne kopije baze (server/varnost/kopije.js). Poženi v Render → evklid → Shell ali v mapi aplikacije. |
 | `scripts/obvestilo-zasebnost.js` | 78 | Enkratna e-pošta o spremembi politike zasebnosti (PRIVACY_VERSION) potrjenim naslovom obstoječih računov. |
-| `scripts/ocena-stroska.js` | 141 | Ocena stroška AI na učenca na mesec (v €), prej in zdaj. |
-| `scripts/og-slika.cjs` | 41 | Slika za predogled povezave (og:image, twitter:image) 1200 × 630 (j 2026-11-16). |
+| `scripts/meritve/ocena-stroska.js` | 141 | Ocena stroška AI na učenca na mesec (v €), prej in zdaj. |
+| `scripts/slike/og-slika.cjs` | 41 | Slika za predogled povezave (og:image, twitter:image) 1200 × 630 (j 2026-11-16). |
 | `scripts/pilot-naloge.js` | 21 | Pilot: povzetek nalog članov za jutranji pregled (brez imen in e-naslovov, brez API in stroškov). |
-| `scripts/pole-ric.js` | 202 | Katalog preteklih pol NPZ in mature: zbere POVEZAVE na uradne pole na ric.si in zapiše server/izpiti/exam-papers-si.js. |
+| `scripts/vsebina/pole-ric.js` | 202 | Katalog preteklih pol NPZ in mature: zbere POVEZAVE na uradne pole na ric.si in zapiše server/izpiti/exam-papers-si.js. |
 | `scripts/popravi-datum-rojstva.js` | 46 | Popravek datuma rojstva imetnika računa (samo skrbnik, ne samopostrežno): |
 | `scripts/posodobitev.js` | 350 | Samodejna posodobitev Evklida z GitHuba (veja main), brez git in brez dodatnih orodij. |
 | `scripts/potrdi-racun.js` | 40 | Potrdi e-naslov računa brez e-pošte: node scripts/potrdi-racun.js ime@primer.si |
 | `scripts/povzetek-povratnih.js` | 26 | Povzetek povratnih informacij testerjev (brez API, brez stroškov). |
 | `scripts/pregled-popravkov.js` | 100 | Pregled žive kontrole odgovorov (server/live-check.js; j 2026-11-04 »nadaljuj kontrolo«): koliko popravkov, |
 | `scripts/preimenuj.js` | 130 | Preimenuje aplikacijo: node scripts/preimenuj.js <Ime> [--slug ime] [--env IME] [--znak Ime,] [--domena ime.app] [--suho] |
-| `scripts/preveri-3d-okna.cjs` | 232 | Okno dela in kader v 3D pregledovalnikih (docs/3d.md »Okno dela in kader«, j 5. 11.). Pade, ko: |
+| `scripts/preverjanje/preveri-3d-okna.cjs` | 232 | Okno dela in kader v 3D pregledovalnikih (docs/3d.md »Okno dela in kader«, j 5. 11.). Pade, ko: |
 | `scripts/preveri-aplikacijo.cjs` | 1994 | Dimni test celotne aplikacije v pravem brskalniku: ali vsak del deluje od začetka do konca. |
-| `scripts/preveri-formule.cjs` | 178 | Formule, ki se pomikajo vstran (j 2026-11-04: »Predolge zapise ustrezno prelomi v drugo vrstico. Če je mogoče, |
-| `scripts/preveri-generatorje.js` | 88 | Preveri vse generatorje nalog: vsaka naloga mora prestati preverjanje s svojim |
-| `scripts/preveri-reference.js` | 51 | Preveri, ali vse povezave referenčnega materiala delujejo (HTTP 200 po preusmeritvah). |
-| `scripts/preveri-simulacije.cjs` | 121 | Pregled vseh simulacij iz kataloga na telefonski širini (360 px) po merilih docs/kakovost.md §3: |
-| `scripts/preveri-videz-lekcij.cjs` | 286 | Vizualni pregled lekcij v aplikaciji (j 2026-10-31: »koreni nad ulomki, neporavnane tabele, necentriran tekst«). |
-| `scripts/primerjava-modelov.js` | 435 | Primerjava natančnosti modelov za inštruktorja (j 2026-10-30: »ali bo Haiku dovolj natančen za učenje«). |
+| `scripts/vsebina/preveri-formule.cjs` | 178 | Formule, ki se pomikajo vstran (j 2026-11-04: »Predolge zapise ustrezno prelomi v drugo vrstico. Če je mogoče, |
+| `scripts/vsebina/preveri-generatorje.js` | 88 | Preveri vse generatorje nalog: vsaka naloga mora prestati preverjanje s svojim |
+| `scripts/vsebina/preveri-reference.js` | 51 | Preveri, ali vse povezave referenčnega materiala delujejo (HTTP 200 po preusmeritvah). |
+| `scripts/preverjanje/preveri-simulacije.cjs` | 121 | Pregled vseh simulacij iz kataloga na telefonski širini (360 px) po merilih docs/kakovost.md §3: |
+| `scripts/vsebina/preveri-videz-lekcij.cjs` | 286 | Vizualni pregled lekcij v aplikaciji (j 2026-10-31: »koreni nad ulomki, neporavnane tabele, necentriran tekst«). |
+| `scripts/meritve/primerjava-modelov.js` | 435 | Primerjava natančnosti modelov za inštruktorja (j 2026-10-30: »ali bo Haiku dovolj natančen za učenje«). |
 | `scripts/pristajalna-noscript.js` | 62 | Pristajalna stran brez JavaScripta (pregled »kupca« 16. 11. 2026): kdor prebere surovi HTML strani https://evklid.app/ |
 | `scripts/render-objava.js` | 106 | Kdaj objaviti novo različico na Renderju (j, 2026-10-30: »optimiziraj samodejne posodobitve«). |
-| `scripts/simboli.js` | 64 | Oznake lekcij (blok :::simboli, content/lessons/README.md) za klikljive formule. |
+| `scripts/vsebina/simboli.js` | 64 | Oznake lekcij (blok :::simboli, content/lessons/README.md) za klikljive formule. |
 | `scripts/straza.mjs` | 113 | Straža: preveri, ali živo spletišče deluje. Samo branje (GET), brez prijave, brez računov, brez klicev AI. |
-| `scripts/tapeta.js` | 87 | Tapeta zgodovinskega sloga: iz 6–8 motivov (public/theme.js → ERAS[id].motifs, public/eras/<id>/*.svg, viewBox 64 × 64) |
+| `scripts/slike/tapeta.js` | 87 | Tapeta zgodovinskega sloga: iz 6–8 motivov (public/theme.js → ERAS[id].motifs, public/eras/<id>/*.svg, viewBox 64 × 64) |
 | `scripts/telefon.js` | 395 | Odpre Evklid na telefonu: zažene strežnik (z računi prijava v račun, sicer skupno geslo) in odpre povezavo z interneta. |
-| `scripts/ucbenik-pdf.cjs` | 693 | Izdela PDF-je učbenika vnaprej (server/vsebina/ucbenik-pdf.js; j, 10. 11. 2026): za vsak predmet, razred in poglavje |
-| `scripts/ustno-pregled.js` | 73 | Ročni pregled vprašanj iz :::premisli za ustno spraševanje (vzorec 2, pravilo 6). |
+| `scripts/vsebina/ucbenik-pdf.cjs` | 693 | Izdela PDF-je učbenika vnaprej (server/vsebina/ucbenik-pdf.js; j, 10. 11. 2026): za vsak predmet, razred in poglavje |
+| `scripts/vsebina/ustno-pregled.js` | 73 | Ročni pregled vprašanj iz :::premisli za ustno spraševanje (vzorec 2, pravilo 6). |
 | `scripts/vaja-obnove.mjs` | 420 | Vaja obnove baze na sveži namestitvi (j 2026-11-15, priprava na zaprt pilot; zapis v docs/obnova.md). |
 | `scripts/zaganjalnik.js` | 35 | Zažene scripts/zagon.js ali scripts/telefon.js in ga zažene znova, ko se ta posodobi |
 | `scripts/zagon.js` | 43 | Evklid na tem računalniku: zažene strežnik, ga drži prižganega in ga |

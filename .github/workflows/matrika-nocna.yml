@@ -24,7 +24,7 @@ env:
   EVKLID_MOCK: "1"
   PLAYWRIGHT_VERSION: "1.63.0"
 jobs:
-  # Vse lekcije vsako noč (#7): scripts/check-lesson.js -q --strogo s SymPy (~2 min). V testi.yml teče samo, ko PR
+  # Vse lekcije vsako noč (#7): scripts/vsebina/check-lesson.js -q --strogo s SymPy (~2 min). V testi.yml teče samo, ko PR
   # spremeni lekcije ali preverjevalnik; tu ujame še lekcije, ki jih je pokvarila sprememba drugje (npr. formula-data,
   # risbe, curriculum). Ob napaki je delovni tok rdeč (e-pošta lastniku) in posel »zadeva« odpre zadevo.
   lekcije:
@@ -52,7 +52,7 @@ jobs:
           PYTHONPATH=.pylib python3 -c "import sympy" || { echo "::error::SymPy ni nameščen niti po 3 poskusih (scripts/namesti-sympy.cjs)"; exit 1; }
       - name: Vse lekcije (check-lesson --strogo)
         timeout-minutes: 10
-        run: node scripts/check-lesson.js -q --strogo
+        run: node scripts/vsebina/check-lesson.js -q --strogo
 
   matrika:
     name: matrika (${{ matrix.brskalnik }})
@@ -162,7 +162,7 @@ jobs:
           rdece=0
           zadeva "Nočna matrika urejevalnika ne gre skozi" "$IZID_MATRIKA" "matrika" "Nočna matrika urejevalnika (test/kalkulator/urejevalnik-matrika.test.js, MATRIKA_VSE=1) ni uspela" || rdece=1
           zadeva "Nočni preizkus aplikacije ne gre skozi" "$IZID_PREVERI" "nocni-preveri" "Nočni klik skozi aplikacijo (scripts/preveri-aplikacijo.cjs: telefon v WebKitu, angleščina) ni uspel" || rdece=1
-          zadeva "Nočni pregled lekcij ne gre skozi" "$IZID_LEKCIJE" "lekcije" "Nočni pregled vseh lekcij (scripts/check-lesson.js -q --strogo) ni uspel" || rdece=1
+          zadeva "Nočni pregled lekcij ne gre skozi" "$IZID_LEKCIJE" "lekcije" "Nočni pregled vseh lekcij (scripts/vsebina/check-lesson.js -q --strogo) ni uspel" || rdece=1
           exit $rdece
 
   # Klik skozi aplikacijo (scripts/preveri-aplikacijo.cjs) vsako noč še tam, kamor PR CI (testi.yml, samo Chromium in

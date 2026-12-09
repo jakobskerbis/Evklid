@@ -23,12 +23,12 @@ j, 2026-11-11: »naredi najbolj napredno kodo za preverjanje enačb itd., da lah
 
 Trditev, ki je koda ne zna preveriti, ni napaka (šteje se kot nepreverjena).
 
-**Logaritem (AUDIT-118).** V bloku inštruktorja in kartic (`checkAnswerClaims`) je `log(x)` z enim argumentom desetiški kot v kalkulatorju (`public/graph/math.js`) in skenerju (`server/scan.js` `casText`): `server/racun.js` ga pred SymPy zapiše kot `lg(x)` (SymPy bi ga bral kot ln), izpis SymPy v popravku pa dobi `ln`. `ln` je naravni; `lg`, `log10`, `log2`, `log_b(x)` in `log(x, b)` ostanejo. Lekcije (`scripts/check-lesson.js` → `checkClaims`) berejo `log(x)` še po SymPy kot ln, ker ga 6 trditev v `MAT-SS-2/logaritem.md` in `MAT-SS-4/odvod.md` tako piše; v novih blokih piši `ln(x)` ali `log(x, 10)`, ki veljata v obeh branjih.
+**Logaritem (AUDIT-118).** V bloku inštruktorja in kartic (`checkAnswerClaims`) je `log(x)` z enim argumentom desetiški kot v kalkulatorju (`public/graph/math.js`) in skenerju (`server/scan.js` `casText`): `server/racun.js` ga pred SymPy zapiše kot `lg(x)` (SymPy bi ga bral kot ln), izpis SymPy v popravku pa dobi `ln`. `ln` je naravni; `lg`, `log10`, `log2`, `log_b(x)` in `log(x, b)` ostanejo. Lekcije (`scripts/vsebina/check-lesson.js` → `checkClaims`) berejo `log(x)` še po SymPy kot ln, ker ga 6 trditev v `MAT-SS-2/logaritem.md` in `MAT-SS-4/odvod.md` tako piše; v novih blokih piši `ln(x)` ali `log(x, 10)`, ki veljata v obeh branjih.
 
 ## Kje
 
 - **Klepet** (`server/app.js`): vsak odgovor z blokom. Števec v kv `racun_statistika` (odgovori, z blokom, potrjene, napake, nepreverjene po dnevih; polje `popravki`: izid popravka za vsako ugotovitev kode). Skrbnik ga prebere na `/api/admin/racun-statistika` (`docs/spremljanje.md`, »Popravek po ugotovitvi kode«).
-- **Lekcije**: blok na koncu lekcije, `node scripts/check-lesson.js` ga preveri (napačna trditev = napaka lekcije); pisci in pregledovalci dobijo navodilo v `scripts/lesson-brief.js`.
+- **Lekcije**: blok na koncu lekcije, `node scripts/vsebina/check-lesson.js` ga preveri (napačna trditev = napaka lekcije); pisci in pregledovalci dobijo navodilo v `scripts/vsebina/lesson-brief.js`.
 - **Skeniranje** (`server/scan.js` `verifyAiFull`): AI rešitev preverita numerika in SymPy; SymPy odloča, kadar se odloči.
 - **Kartice iz zapiskov** (`server/orodja/zapiski.js`): model doda trditve `racun`; kartica z napačno trditvijo se ne shrani.
 

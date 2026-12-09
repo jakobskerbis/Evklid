@@ -4,7 +4,7 @@
 //
 // Preizkus znanja (N-10, načrt »Kakovost pred obsegom«): 12 nalog iz 12 sklopov Predmetnega izpitnega kataloga za
 // splošno maturo – matematika (osnovna raven), v dveh vzporednih oblikah A in B (isto mesto = ista tema, raven in tip
-// naloge, druga števila). Obliki sta zamrznjeni v content/pilot-preizkus/matura-mat.json (scripts/pilot-preizkus.js),
+// naloge, druga števila). Obliki sta zamrznjeni v content/pilot-preizkus/matura-mat.json (scripts/meritve/pilot-preizkus.js),
 // da se med pilotom ne spremenita. Polovica učencev začne z A in čez 14 dni reši B, polovica obratno (izmenično po vrsti
 // začetka), da razlika v težavnosti oblik ne popači napredka. Oceni koda (checkAnswer kot v kvizu), brez AI. En odgovor
 // na nalogo, »Ne vem« šteje kot napačno. XP samo za opravljen preizkus (enkrat na fazo), nikoli za rezultat; izid ne

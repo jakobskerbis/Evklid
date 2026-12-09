@@ -1,6 +1,6 @@
 // Priprava na test PR 7 (vmesnik): izris besedila iz zapiskov brez spremembe znakov ([?] ostane), prevodi za žive jezike,
 // odstranjevanje tem iz obsega testa (PUT …/priprave/:pid izkljucene → teme, načrt, kviz) in podatki za »Danes«.
-// Pot v brskalniku na 8 napravah: scripts/preveri-pripravo.cjs.
+// Pot v brskalniku na 8 napravah: scripts/preverjanje/preveri-pripravo.cjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";

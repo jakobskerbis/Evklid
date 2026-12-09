@@ -992,7 +992,7 @@ document.addEventListener(
 // Hitrost (#9): koraki, ki ob odprtju niso izrisani (data-lazy), se izrišejo po eden v ozadju: najprej tisti za
 // trenutnim, nato tisti pred njim. Med kosi brskalnik nariše zaslon in sprejme dotik (scheduler.yield, sicer
 // requestIdleCallback ali setTimeout). Začnemo po prvi sliki lekcije. Pred tiskom
-// (beforeprint, npr. scripts/preveri-videz-lekcij.cjs) se izriše vse naenkrat; zaprta lekcija poslušalca odstrani.
+// (beforeprint, npr. scripts/vsebina/preveri-videz-lekcij.cjs) se izriše vse naenkrat; zaprta lekcija poslušalca odstrani.
 const naslednjiKos = () =>
   globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 300 }) : setTimeout(ok, 0)));
 function renderRest(box, ensure) {

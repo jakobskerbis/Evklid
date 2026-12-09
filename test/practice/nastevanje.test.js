@@ -66,7 +66,7 @@ test("generated tasks: Slovenian lists with decimals use semicolons", () => {
 });
 
 test("Slovenian content (lessons, materials, formula sheets, exam papers) has no comma-separated decimal lists", () => {
-  const out = execFileSync(process.execPath, ["scripts/nastevanje.js"], { encoding: "utf8" });
+  const out = execFileSync(process.execPath, ["scripts/vsebina/nastevanje.js"], { encoding: "utf8" });
   assert.match(out, /^0 mest\./m);
 });
 
@@ -119,7 +119,7 @@ test("nastevanje.js warns when the line already uses »; « for something else",
   fs.writeFileSync(f, "**Podatki:** kosmiči: $4$, $0{,}50$ €; jogurt: $12$, $1$ €\nČasi $1{,}5$, $2$ in $3$.\n");
   let out = "";
   try {
-    execFileSync(process.execPath, ["scripts/nastevanje.js", f], { encoding: "utf8" });
+    execFileSync(process.execPath, ["scripts/vsebina/nastevanje.js", f], { encoding: "utf8" });
   } catch (e) {
     out = e.stdout;
   }

@@ -101,9 +101,9 @@ Vklopiš jih z `EVKLID_ACCOUNTS=1`. Brez tega aplikacija deluje kot prej (brez p
 Razlage tem se ustvarijo enkrat z Message Batches API (pol cene) in se nato strežejo brez stroška:
 
 ```bash
-node scripts/generate-explanations.js            # samo ocena stroška (Opus ≈ 4 $, Haiku ≈ 0,15 $ za vse teme)
-node scripts/generate-explanations.js --yes      # ustvari razlage za vse teme
-node scripts/generate-explanations.js --yes --path MAT-OS-8 --model claude-haiku-5-5
+node scripts/vsebina/generate-explanations.js            # samo ocena stroška (Opus ≈ 4 $, Haiku ≈ 0,15 $ za vse teme)
+node scripts/vsebina/generate-explanations.js --yes      # ustvari razlage za vse teme
+node scripts/vsebina/generate-explanations.js --yes --path MAT-OS-8 --model claude-haiku-5-5
 ```
 
 Dokler razlag ni, gumb »Uči se z Evklidom« temo razloži v klepetu.
@@ -119,21 +119,21 @@ Zavihek **Učbenik** ima za vsako temo učne poti lekcijo: zakaj se tega učimo,
 - Lekcije za preostale teme ustvari skripta (Batch API, osnutki za pregled):
 
 ```bash
-node scripts/generate-lessons.js                     # ocena stroška za teme z vajami
-node scripts/generate-lessons.js --yes --limit 5     # preizkus na petih temah
-node scripts/generate-lessons.js --yes --path FIZ-OS-9 --model claude-sonnet-5-5
+node scripts/vsebina/generate-lessons.js                     # ocena stroška za teme z vajami
+node scripts/vsebina/generate-lessons.js --yes --limit 5     # preizkus na petih temah
+node scripts/vsebina/generate-lessons.js --yes --path FIZ-OS-9 --model claude-sonnet-5-5
 ```
 
 ## Fakultete (1. stopnja)
 
 Ob ustvarjanju profila (ali v Nastavitvah) učenec po korakih izbere šolo: OŠ → razred, SŠ → letnik in raven, fakulteta → univerza → fakulteta → študijski program → letnik (`public/level-picker.js`). Zajeti so univerzitetni programi 1. stopnje: UL FKKT (Kemija, Biokemija, Kemijsko inženirstvo, Tehniška varnost), UL FS (Strojništvo – RRP), UL FMF (Matematika, Finančna matematika, Fizika), UM FKKT (Kemija, Kemijsko inženirstvo), UL BF (8 programov), UL NTF (5), UL FFA (Laboratorijska biomedicina, Kozmetologija), UL ZF (Sanitarno inženirstvo), UL FGG (Vodarstvo in okoljsko inženirstvo), UL FMF+FRI (Računalništvo in matematika), UM FNM (Matematika, Fizika, Biologija, Ekologija z naravovarstvom), UM FKBV (2), UM FE (Energetika), UP FAMNIT (7) in UNG (Fizika in astrofizika, Okolje): skupaj 44 programov.
 
-- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
+- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/vsebina/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
 
 - Predmeti po letnikih in njihove teme so v `server/vsebina/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
 - Vsak predmet je učna pot (ključ `UNI-<fakulteta>-<predmet>`, npr. `UNI-ULFS-ANDE`) z vajami, ponavljanjem, pripravo na test in učbenikom kot pri OŠ/SŠ. Generatorji nalog za fakultetne teme so v `server/practice/generators/uni*.js`; vežejo se na naslov teme, zato isti generator velja za vse fakultete, ki imajo to temo.
 - Tutor v univerzitetnem načinu (razdelek »Univerza« v `prompts/system_prompt.md`) razlaga formalno, z izpeljavami in izpitnimi nalogami, pri FMF zahteva dokaze, pri FKKT/FS poudarja enote SI in presojo rezultata.
-- Preverjanje vseh generatorjev: `node scripts/preveri-generatorje.js` (ali `node scripts/preveri-generatorje.js uni-` samo za fakultete).
+- Preverjanje vseh generatorjev: `node scripts/vsebina/preveri-generatorje.js` (ali `node scripts/vsebina/preveri-generatorje.js uni-` samo za fakultete).
 - Zbrani predmetniki z viri in opombami so v `docs/predmetniki-1-stopnja-UN.md`.
 
 ## Objava

@@ -1,8 +1,8 @@
-// scripts/najdi-hrosce.mjs: podvojeni ključi v kodi in prevodih (CI posel »hrosci«, j 2026-11-15).
+// scripts/preverjanje/najdi-hrosce.mjs: podvojeni ključi v kodi in prevodih (CI posel »hrosci«, j 2026-11-15).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { preveriBesedilo } from "../../scripts/najdi-hrosce.mjs";
+import { preveriBesedilo } from "../../scripts/preverjanje/najdi-hrosce.mjs";
 
 const imena = (src, pot = "x.js") => preveriBesedilo(src, pot).map((n) => `${n.ime}@${n.vrstica}<${n.prej}`);
 
@@ -30,7 +30,7 @@ test("ne prijavi dovoljenih vzorcev", () => {
 });
 
 test("repozitorij je brez najdb (kot CI posel)", () => {
-  const izid = JSON.parse(execFileSync(process.execPath, ["scripts/najdi-hrosce.mjs", "--json"], { encoding: "utf8" }));
+  const izid = JSON.parse(execFileSync(process.execPath, ["scripts/preverjanje/najdi-hrosce.mjs", "--json"], { encoding: "utf8" }));
   assert.ok(izid.datotek > 500, `pregledanih datotek: ${izid.datotek}`);
   assert.deepEqual(izid.najdbe, []);
   assert.deepEqual(izid.napake, []);

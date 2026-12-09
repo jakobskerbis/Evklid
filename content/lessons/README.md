@@ -2,7 +2,7 @@
 
 Vsaka tema učne poti ima lahko lekcijo v `content/lessons/<pot>/<slug-teme>.md`,
 npr. `MAT-OS-8/pitagorov-izrek.md`. Id teme (pot + slug) je v `server/vsebina/curriculum-data.js`
-oz. se izpiše z `node scripts/generate-lessons.js --list`.
+oz. se izpiše z `node scripts/vsebina/generate-lessons.js --list`.
 
 Lekcije se berejo brez stroškov AI. Datoteko lahko učitelj popravi kar tukaj;
 aplikacija spremembo pobere ob naslednjem odprtju lekcije.
@@ -68,7 +68,7 @@ Zgled: `MAT-SS-1/osnove-logike.md`.
 ## Drugače: Bolj natančno
 Razdelki, ki se začnejo z »Drugače:«, se pokažejo pod gumbom »Razloži drugače«.
 
-**Telefon (360 px).** Formula, ki na telefonu ne gre v vrstico, se sama zloži pri enačajih (leva stran zgoraj, spodaj vsak »= …«); tabela ali formula brez enačaja se pomanjša do 80 %, ostalo se pomika vstran (`public/sirina.js`; isto velja za vsako enačbo v aplikaciji: simulacije, klepet, naloge). Zato dolgo verigo enačb razdeli v več `$$…$$`, vsak naj bo cela enačba z levo stranjo (`$$s = v \cdot t$$`, nato `$$s = 9 \cdot 45 = 405\,\mathrm{m}$$`), sicer `check-lesson.js` korakov ne preračuna; `aligned` in `$$= …$$` brez leve strani ne preverita ničesar. Tabela naj ima največ 3–4 kratke stolpce. Videz preveri `node scripts/preveri-videz-lekcij.cjs --samo POT/tema --vse` (napake: koreni brez črte, neporavnane tabele, formule čez rob ali ne na sredini; »drsnik« je opozorilo, kje bi krajši zapis pomagal).
+**Telefon (360 px).** Formula, ki na telefonu ne gre v vrstico, se sama zloži pri enačajih (leva stran zgoraj, spodaj vsak »= …«); tabela ali formula brez enačaja se pomanjša do 80 %, ostalo se pomika vstran (`public/sirina.js`; isto velja za vsako enačbo v aplikaciji: simulacije, klepet, naloge). Zato dolgo verigo enačb razdeli v več `$$…$$`, vsak naj bo cela enačba z levo stranjo (`$$s = v \cdot t$$`, nato `$$s = 9 \cdot 45 = 405\,\mathrm{m}$$`), sicer `check-lesson.js` korakov ne preračuna; `aligned` in `$$= …$$` brez leve strani ne preverita ničesar. Tabela naj ima največ 3–4 kratke stolpce. Videz preveri `node scripts/vsebina/preveri-videz-lekcij.cjs --samo POT/tema --vse` (napake: koreni brez črte, neporavnane tabele, formule čez rob ali ne na sredini; »drsnik« je opozorilo, kje bi krajši zapis pomagal).
 
 ## Preveri se
 ? Vprašanje (Markdown in $LaTeX$ sta dovoljena)
@@ -225,7 +225,7 @@ Ena vrstica na oznako, polja ločena z `|`:
 Formula v imenu ali opombi je med `$…$` (`največje odstopanje od $\bar{h}$`), sicer se izpiše surov TeX.
 
 Preverjevalnik opozori na oznake iz izpostavljenih formul (`$$…$$` in `:::formula`),
-ki v bloku manjkajo. Pomoč za obstoječe lekcije: `node scripts/simboli.js <lekcija>`
+ki v bloku manjkajo. Pomoč za obstoječe lekcije: `node scripts/vsebina/simboli.js <lekcija>`
 izpiše formule, manjkajoče oznake, slovarski pomen in stavke, kjer se pojavijo.
 
 Merila kakovosti (vrhunska raven) za lekcije, naloge in simulacije so v
@@ -243,7 +243,7 @@ Pravila za rešene primere (vsak `### Primer`):
   sam; v PDF-ju je izpisan. Vsebina bloka je navaden Markdown z LaTeX.
 - **Rešitev:** koraki z vmesnimi rezultati in odgovor v stavku.
 
-Obliko preveriš z `node scripts/check-lesson.js -q content/lessons/<pot>/<slug>.md` (`-q` izpiše samo težave). Preverjevalnik tudi sam preračuna čisto številske korake v formulah (`$37 \cdot 7 = 259$`) in javi napako, če se ne ujemajo; pretvorb enot in razdelkov »Pogoste napake« / »Preveri se« ne preverja. Enakosti z neznankami (pravila, identitete, `:::simboli`, pravilni odgovor `+` v kvizu, miselni vzorci) preveri z naključnimi števili (`server/preverjanje/lesson-identity.js`): $(a+b)^2 = a^2 + b^2$ ali $z \cdot \bar z = a^2 - b^2$ je napaka. Enačbo ali pogoj označi v isti vrstici (»enačba«, »če je …«, »za $x < 0$«), namerno napačen zapis z »napačno« ali »napaka«. Navodila za pisca ali pregledovalca izpiše `node scripts/lesson-brief.js [--review] <id-teme> [...]`. Za varčno pisanje glej `docs/token-rules.md`.
+Obliko preveriš z `node scripts/vsebina/check-lesson.js -q content/lessons/<pot>/<slug>.md` (`-q` izpiše samo težave). Preverjevalnik tudi sam preračuna čisto številske korake v formulah (`$37 \cdot 7 = 259$`) in javi napako, če se ne ujemajo; pretvorb enot in razdelkov »Pogoste napake« / »Preveri se« ne preverja. Enakosti z neznankami (pravila, identitete, `:::simboli`, pravilni odgovor `+` v kvizu, miselni vzorci) preveri z naključnimi števili (`server/preverjanje/lesson-identity.js`): $(a+b)^2 = a^2 + b^2$ ali $z \cdot \bar z = a^2 - b^2$ je napaka. Enačbo ali pogoj označi v isti vrstici (»enačba«, »če je …«, »za $x < 0$«), namerno napačen zapis z »napačno« ali »napaka«. Navodila za pisca ali pregledovalca izpiše `node scripts/vsebina/lesson-brief.js [--review] <id-teme> [...]`. Za varčno pisanje glej `docs/token-rules.md`.
 (brez argumentov preveri vse lekcije). Simulacijo v besedilu omeni kot
 »simulacija spodaj« z njenim naslovom iz public/sim/katalog.js.
 
@@ -253,7 +253,7 @@ decimalno vejico (`$3{,}5$`). Če je med naštetimi števili vsaj eno decimalno,
 
 ## Račun za kodo (`<<RACUN`)
 
-Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/vsebina/textbook.js`); `node scripts/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
+Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/vsebina/textbook.js`); `node scripts/vsebina/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
 
 ```
 <<RACUN
@@ -302,4 +302,4 @@ Med »## Povzetek« in »## Za maturo« stoji »## Ponovitev« (j, 15. 11. 2026,
 - `**Pazi na**`: natanko 3 najpogostejše napake.
 
 Katere teme še nimajo lekcije, urejeno po številu programov:
-`node scripts/fakultetne-lekcije.js --letnik 1 --n 40`.
+`node scripts/vsebina/fakultetne-lekcije.js --letnik 1 --n 40`.

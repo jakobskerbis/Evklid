@@ -21,14 +21,14 @@ Naloga K-14 načrta dviga kakovosti (merilo: 50 hkratnih, p95 ≤ 3 s brez AI). 
     Fotografija je v eni ponovitvi presegla 3 s (4,0 s), v dveh pa ne (1,2 s in 1,3 s).
 
 ## Nabor
-- Sintetična mala baza skripte (`scripts/meritev-zmogljivosti.mjs`): 50 učencev s pogovori in sporočili.
+- Sintetična mala baza skripte (`scripts/meritve/meritev-zmogljivosti.mjs`): 50 učencev s pogovori in sporočili.
 - Sporočilo »Koliko je a + (a+7)?«, fotografija 342 KB. Brez osebnih podatkov.
 - Pričakovani izid ni potreben: merimo čas in status. Vsi odgovori so bili 200, razen pri padcih, ki so našteti spodaj.
 
 ## Metoda
 - **Ukazi:**
-  - `node scripts/meritev-zmogljivosti.mjs --samo poti --stopnje 1,10,50 [--tople-povezave] --json … --md …` (del 0.2);
-  - `node scripts/meritev-zmogljivosti.mjs --samo obremenitev --stopnje 50 --trajanje 90` (D6: cgroup v1 512 MB, CPU
+  - `node scripts/meritve/meritev-zmogljivosti.mjs --samo poti --stopnje 1,10,50 [--tople-povezave] --json … --md …` (del 0.2);
+  - `node scripts/meritve/meritev-zmogljivosti.mjs --samo obremenitev --stopnje 50 --trajanje 90` (D6: cgroup v1 512 MB, CPU
     50 000/100 000 µs, pretakanje odgovora `EVKLID_MOCK_DELAY_MS=15`).
   - »Prej« je isti ukaz na `main` `5b8130ae064212121a81f6cb4f24c475c60add78` (ločen delovni imenik). »Potem« je ta PR
     na isti osnovi.

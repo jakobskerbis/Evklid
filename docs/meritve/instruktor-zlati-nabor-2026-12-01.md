@@ -24,8 +24,8 @@
   se med 25. 11., 26. 11. in 1. 12. nista spremenila (primerjava datotek med commiti).
 
 ## Metoda
-- Ukaz: GitHub Actions > Meritev; `scripts/meri-zlati-nabor.mjs --del k-4 --nacin think` in `--nacin chat` (k = 1 do
-  4, meja 1,5 $) ter `scripts/meri-pot-vadnice.mjs --del k-3` (k = 1 do 3, meja 1 $). Zagoni: think 46604705520,
+- Ukaz: GitHub Actions > Meritev; `scripts/meritve/meri-zlati-nabor.mjs --del k-4 --nacin think` in `--nacin chat` (k = 1 do
+  4, meja 1,5 $) ter `scripts/meritve/meri-pot-vadnice.mjs --del k-3` (k = 1 do 3, meja 1 $). Zagoni: think 46604705520,
   46605176625, 46605663044, 46606155919; chat 46606567592, 46607698660, 46608115317, 46608917381; pot Vadnice
   46609255803, 46609852249, 46610507321. Commit `main` pri vseh 11: 3576c46bb1aab2a3401671f456ebb2c060f019c5 (iz
   glave vsakega dnevnika).

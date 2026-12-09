@@ -1,4 +1,4 @@
-// Odgovori Evklida za slepo primerjavo (scripts/meri-primerjava.mjs, točka 5 načrta izboljšav): brez klicev API.
+// Odgovori Evklida za slepo primerjavo (scripts/meritve/meri-primerjava.mjs, točka 5 načrta izboljšav): brez klicev API.
 // --suho ne kliče modela, neveljavni argumenti končajo z 1, --preizkus pelje vseh 20 nalog skozi pravo aplikacijo (0 $).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
-const skripta = "scripts/meri-primerjava.mjs";
+const skripta = "scripts/meritve/meri-primerjava.mjs";
 
 test("primerjava-20: 20 nalog z ravnjo, računalom in besedilom, brez rešitev", () => {
   const { naloge } = JSON.parse(fs.readFileSync(new URL("../fixtures/primerjava-20.json", import.meta.url), "utf8"));

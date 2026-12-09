@@ -1,4 +1,4 @@
-// scripts/check-lesson.js --strogo (CI, posel »lekcije« v .github/workflows/testi.yml): preverjevalnik SymPy, ki ga ni
+// scripts/vsebina/check-lesson.js --strogo (CI, posel »lekcije« v .github/workflows/testi.yml): preverjevalnik SymPy, ki ga ni
 // ali se med tekom ustavi, ni tiho opozorilo »RACUN ni preverjen«, ampak izhodna koda 2. Brez --strogo ostane opozorilo.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -28,7 +28,7 @@ function lekcija() {
 }
 const FILE = lekcija();
 const run = (args, env) =>
-  spawnSync(process.execPath, ["scripts/check-lesson.js", "-q", ...args, FILE], { cwd: ROOT, env: { ...process.env, CI: "false", ...env }, encoding: "utf8", timeout: 120_000 });
+  spawnSync(process.execPath, ["scripts/vsebina/check-lesson.js", "-q", ...args, FILE], { cwd: ROOT, env: { ...process.env, CI: "false", ...env }, encoding: "utf8", timeout: 120_000 });
 
 test("check-lesson: brez SymPy --strogo in CI=true končata s kodo 2, brez njiju ostane opozorilo", { skip: !FILE && "ni lekcije s trditvami" }, () => {
   const brez = { EVKLID_CAS: "0" };

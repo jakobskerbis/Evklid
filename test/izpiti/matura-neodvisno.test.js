@@ -1,4 +1,4 @@
-// Neodvisno preverjanje odgovorov maturitetnih generatorjev MAT (revizija #6). scripts/preveri-generatorje.js
+// Neodvisno preverjanje odgovorov maturitetnih generatorjev MAT (revizija #6). scripts/vsebina/preveri-generatorje.js
 // preveri le, da naloga sprejme svoj odgovor, zato napačna formula v generatorju tam ne pade. Tu za družine nalog
 // odgovor izračunamo znova iz podatkov naloge, z lastno formulo, in ga primerjamo z ocenjenim: Bernoullijevo
 // zaporedje (binomska verjetnost), srednje vrednosti (povprečje, mediana), Heronova formula s polmeroma R in r,

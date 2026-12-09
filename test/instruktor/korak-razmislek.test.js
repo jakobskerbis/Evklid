@@ -1,5 +1,5 @@
 // Brezplačni paket SŠ/faks: učenčev korak presodi Haiku z razmislekom (LIMITS.stepThink, j 19. 11.; meritev
-// scripts/meri-prav-matura.mjs). Brez računov tu »chat« izsilimo z EVKLID_SS_THINK=0 (tako kot meritev --nacin chat).
+// scripts/meritve/meri-prav-matura.mjs). Brez računov tu »chat« izsilimo z EVKLID_SS_THINK=0 (tako kot meritev --nacin chat).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";

@@ -11,7 +11,7 @@ import {
   MAX_ZAGON_USD, MAX_TEDEN_USD, MAX_PRIMEROV, PONOVI,
 } from "../../server/pilot/meritev-po-objavi.js";
 
-const KROG_MD = `# Spremembe\n\n## 2026-11-12: preverjevalec kartic\n\n- \`--samo NAPACNO/ne-sme\`\n\n## 2026-11-12: natančnost, krog 8 – x\n\n- Ponovna meritev: \`node scripts/primerjava-modelov.js --s-preverjanjem --samo KEM-OS-8/formule-spojin,KEM-OS-8/nekovine --ponovi 4\`.\n\n## 2026-11-11: natančnost, krog 7\n\n- \`--samo STARO/x\`\n`;
+const KROG_MD = `# Spremembe\n\n## 2026-11-12: preverjevalec kartic\n\n- \`--samo NAPACNO/ne-sme\`\n\n## 2026-11-12: natančnost, krog 8 – x\n\n- Ponovna meritev: \`node scripts/meritve/primerjava-modelov.js --s-preverjanjem --samo KEM-OS-8/formule-spojin,KEM-OS-8/nekovine --ponovi 4\`.\n\n## 2026-11-11: natančnost, krog 7\n\n- \`--samo STARO/x\`\n`;
 
 // Majhen repozitorij: dve lekciji, prompt in docs/spremembe-prompta.md.
 function repo() {
@@ -260,7 +260,7 @@ test("skripta v GitHubu: brez ključa ne naredi nič in nič ne zapiše", async 
   const dir = fs.mkdtempSync(path.join(tmpdir(), "meritev-ci-"));
   const env = { ...process.env, GITHUB_ACTIONS: "true", EVKLID_MERITEV_PO_OBJAVI: "1", ANTHROPIC_API_KEY: "", EVKLID_DB: path.join(dir, "evklid.db"), NODE_ENV: "" };
   delete env.GITHUB_STEP_SUMMARY;
-  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", new URL("../../scripts/meritev-po-objavi.mjs", import.meta.url).pathname], { env, encoding: "utf8" });
+  const r = spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", new URL("../../scripts/meritve/meritev-po-objavi.mjs", import.meta.url).pathname], { env, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /izklopljena/);
   assert.deepEqual(fs.readdirSync(dir), [], "ni stanja ne knjige");
