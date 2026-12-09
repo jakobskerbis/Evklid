@@ -9,7 +9,7 @@ session_01BUVnqfhaZQkxQnbjmCFCyz, »Koordinacijska nit profila« session_01BUVnq
 »Evklid razvoja in stabilizacija« session_01BUVnqgZadCzsmXqx9AfYVj, »UI in UX izboljšave«
 session_01BUVnqjKzevgcXq6zcPMxWj, »Kalkulator (profil B)« session_01BUVnqjE8RQszNb68ed4yXY, »Skrajsaj cas ki
 ga potrebujejo testi« session_01BUVnqjgtkpfEU96ssfkiz8), (3) repozitorij (`origin/main`, veja
-`review/chatgpt-audit`), (4) GitHub (issue #539 in opisi PR).
+`review/chatgpt-audit`), (4) GitHub (issue #539 in opisi PR). D206–D214 dopolnjeno 9. 12. iz niti koordinatorja B.
 
 Dogovori:
 - Časi iz niti so UTC (j-jev lokalni čas je UTC+1). Časi iz repozitorija in #539 so zapisani, kot jih navaja vir.
@@ -243,7 +243,7 @@ Dogovori:
 - **D204** 10:50 UTC (UI/UX). j: »Naredi predloge uporabniskega vmesnika v vecih slogih eden naj bo futuristicen in profesionalen eden prijazen in igriv in eden po tvoji izbiri«.
 - **D205** 11:02–11:09 UTC (koordinator B). Novo stalno pravilo. j (11:02:46): »Sporoci vsem nitim da za izboljsave v efficenciju in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti« → nit pravilo pošlje štirim nitim profila B (kalkulator, UI/UX, razvoj, testi). Objavo na #539 sistem dovoljenj zavrne, ker je j ni izrecno naročil; kartica 11:04: »Ali objavim pravilo na #539?« j (11:09): »Objavi na #539 (Recommended)« (ponujeno tudi »Ne, samo profil B« in »Samo vrstica v CLAUDE.md«; opis priporočene: »Isto besedilo … s tvojim dobesednim pravilom in mejami (pregledi, zelen CI, meritev prej in potem; kartica ostane za vse, kar uporabnik vidi drugače, denar, poziv, osebne podatke)«). [K: priporočeno; po zaključku štetja] Objava 11:09:46 UTC: #539 issuecomment-7309255848, z j-jevim besedilom »Za izboljšave v efficienci in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti.« in razlago, označeno »moja razlaga; če j reče drugače, velja j« (meje, kalkulator in preverjanje odgovorov le ob enakih izidih na referenčnih naborih, ob dvomu kartica). Vir: ta nit; #539.
 
-## December 2026, 7.–9. (koordinator B, ta nit)
+## December 2026, 7.–9.
 
 - **D206** 7. 12. (koordinator B). Novo stalno pravilo. j: »prilagodi porabo na pro nacrt«, nato »da sporoci vsem nitim« in »objavi na 539«. Nit zapiše: brez delovnih tokov z mnogo agenti in največ en pomočnik naenkrat; pregledi samo v obsegu `docs/pregled.md`; Sonnet za mehansko delo, Opus za lekcije, vsebino, matematiko in težje preglede; testi samo za prizadete datoteke; manj sporočil j; do pilota 10. 12. prednost P0/P1, pot člana pilota in blokade. Poslano nitim kalkulator, UI/UX, razvoj; #539 issuecomment-7490848668. Vir: ta nit.
 - **D207** 7. 12. (koordinator B). Kartica »Lean (#1386, #1388, ChatGPT)« je čakala; j z lastnim besedilom: »lean odmrzni«. Lean je od 1. 12. zamrznjen (B30); odmrznitev zapisana v živo stanje. j je #1386 in #1388 isti dan sam združil na GitHubu. Vir: ta nit; `docs/koordinacija-stanje.md` (veja `review/chatgpt-audit`).
