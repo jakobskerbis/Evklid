@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const pub = new URL("../../public/", import.meta.url);
 const read = (f) => readFileSync(new URL(f, pub), "utf8");
@@ -57,7 +58,7 @@ test("glava Inštruktorja na telefonu: oznake cele v svoji vrstici, »Preberi le
   assert.match(touch, /\.chat-head #chat-state \.chip \{[^}]*overflow: visible/);
   assert.match(css("okna.css"), /\.chat-head #chat-state \{[^}]*flex: 1 1 100%/, "tudi v ozkem oknu");
   assert.doesNotMatch(css("ui.css"), /#chat-state[^{]*\{[^}]*max-width:\s*34%/, "brez odrezane oznake predmeta");
-  assert.match(read("app.js"), /chat-lesson[\s\S]{0,80}icon\("book-open"\)/);
+  assert.match(appIzvor(), /chat-lesson[\s\S]{0,80}icon\("book-open"\)/);
   // Pregledna glava (j 4. 11.): oznake kot tiha vrstica s pikami, orodja skupaj na desni.
   const style = css("style.css");
   assert.match(style, /\.chat-head #chat-state \.chip:not\(\.chip-btn\) \{[^}]*background: none/);

@@ -12,6 +12,7 @@ import { META } from "../../public/games/subjects/meta.js";
 import { PACK_FILES } from "../../public/games/subjects/index.js";
 import { backgroundLoadOk } from "../../public/games/stage.js";
 import { startupFiles } from "../../server/jedro/startup-files.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const PUB = path.resolve("public");
 const PACK_URLS = Object.values(PACK_FILES).map((f) => `/games/subjects/${f}.js`);
@@ -66,7 +67,7 @@ test("backgroundLoadOk: prenos v ozadju le na hitri povezavi brez omejitve podat
 });
 
 test("app.js: igre in orodja v ozadju preverijo povezavo, igre pripravijo učenčev predmet", () => {
-  const src = fs.readFileSync(path.join(PUB, "app.js"), "utf8");
+  const src = appIzvor();
   const games = src.slice(src.indexOf("// Igre v ozadju"), src.indexOf("// Takojšnje odpiranje (j 6. 11. 2026)"));
   assert.match(games, /!backgroundLoadOk\(navigator\.connection\)\) return;\s*loadGames\(\)/);
   // prefetchNext: težki koraki le ob backgroundLoadOk; pregledovalnik pole in uvodni ogled na vsaki povezavi (razen

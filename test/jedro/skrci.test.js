@@ -25,8 +25,8 @@ test("vklop: produkcija ali EVKLID_SKRCI=1; EVKLID_SKRCI=0 izklopi; razvoj in te
 });
 
 test("skrciJs: brez komentarjev, imena ostanejo, koda se razčleni; sw.js in ne-JS se ne krčita", async () => {
-  const src = fs.readFileSync(new URL("../../public/app.js", import.meta.url));
-  const out = await skrciJs(src, "public/app.js");
+  const src = fs.readFileSync(new URL("../../public/aplikacija/nastavitve.js", import.meta.url)); // del app.js (reloadIfNewer)
+  const out = await skrciJs(src, "public/aplikacija/nastavitve.js");
   assert.ok(out.length < src.length * 0.8, `manjša datoteka (${out.length} / ${src.length})`);
   const code = out.toString("utf8");
   assert.doesNotThrow(() => acorn.parse(code, { ecmaVersion: "latest", sourceType: "module" }));

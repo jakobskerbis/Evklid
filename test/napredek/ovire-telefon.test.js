@@ -10,6 +10,7 @@ import { createApp } from "../../server/app.js";
 import { nextLevel } from "../../server/napredek/level-up.js";
 import { createRequire } from "node:module";
 import SL from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
 const { levelChoices, ravenChoices } = await import("../../public/profil/level-picker.js");
@@ -174,7 +175,7 @@ test("prehod v višji letnik: letnik brez ravni (»Še ne vem«) ostane brez rav
 });
 
 test("glava: ime seznama letnika pove tudi raven, črta pred »Druga šola …«, kljukica pri trenutni ravni", () => {
-  const app = fs.readFileSync(path.join(ROOT, "public/app.js"), "utf8");
+  const app = appIzvor();
   const fn = app.slice(app.indexOf("function renderState("), app.indexOf("async function wireStatePicks("));
   assert.match(fn, /ravni\.length \? `\$\{t\("set\.school"\)\}, \$\{t\("tbk\.level"\)\}`/);
   assert.match(fn, /x\.current \? " data-checked" : ""/);

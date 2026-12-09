@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import SL from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const H = 60 * 60 * 1000;
@@ -127,7 +128,7 @@ test("odločitev pade pred prvim izrisom: html[data-zacetek] skrije Učno pot, d
   const head = html.slice(0, html.indexOf("</head>"));
   assert.ok(head.indexOf('<script src="zacetek.js"></script>') > 0 && head.indexOf('<script src="zacetek.js"></script>') < head.indexOf('rel="stylesheet"'));
   assert.match(read("public/style.css"), /html\[data-zacetek\]:not\(\[data-zacetek-pod\]\) #view-path:not\(\[data-posnetek\]\) \{ display: none; \}/);
-  const app = read("public/app.js");
+  const app = appIzvor();
   assert.match(app, /const startDone = \(\) => \{\n(?:\s*zasloniPozneje\(\);[^\n]*\n)?\s*if \(ZACETEK\?\.konec\) return ZACETEK\.konec\((?:true)?\);/);
   assert.match(app, /let startRec = ZACETEK\?\.beri\(\) \?\? null;/, "zapis se prebere pred prvim showView");
   assert.match(app, /let startHold = true;/, "vmesni showView med zagonom Učne poti ne pokaže");
@@ -153,7 +154,7 @@ test("varovalo in zasebnost: oznaka izgine po 8 s tudi brez app.js; zapis se ob 
   assert.equal(PRIVATE_KEYS.test("evklid.zadnji-zaslon-x"), false);
   assert.equal(PRIVATE_KEYS.test("evklid.offline.students"), true);
   // Po več kot 12 urah v ozadju: tekmovanje z uro ali neposlano besedilo ostaneta na zaslonu.
-  assert.match(read("public/app.js"), /const busy = state\.contestTimer \|\| unsentText\(\);\n\s*if \(installed && !busy && /);
+  assert.match(appIzvor(), /const busy = state\.contestTimer \|\| unsentText\(\);\n\s*if \(installed && !busy && /);
 });
 
 // ---------- hiter zagon: posnetek zadnjega zaslona, okostje, klici vnaprej (j 2026-11-10) ----------
@@ -244,7 +245,7 @@ test("hiter zagon, zasebnost: seja ne velja več ali profil je zaklenjen → pos
   assert.equal(PRIVATE_KEYS.test(odprt.api.POSNETEK), true);
   assert.equal(PRIVATE_KEYS.test("evklid.zadnji-posnetek-x"), false);
   assert.match(off, /for \(const k of \["evklid\.zadnji-zaslon", "evklid\.zadnji-posnetek"\]\) if \(String\(read\(k, null\)\?\.s\) === id\) localStorage\.removeItem\(k\);/);
-  const app = read("public/app.js");
+  const app = appIzvor();
   assert.match(app, /if \(target\?\.locked \|\| \(target && accountsOn\(\) && target\.needs_password\)\) ZACETEK\?\.pozabi\?\.\(\);/);
   // Pravi pogled se pripravi neviden pod posnetkom in ga zamenja v istem izrisu; najpozneje po 2,5 s.
   assert.match(app, /if \(!v\.classList\.contains\("in-okno"\) && !v\.hasAttribute\("data-posnetek"\)\) v\.hidden = /, "posnetek ni pogled aplikacije");
@@ -256,7 +257,7 @@ test("hiter zagon, zasebnost: seja ne velja več ali profil je zaklenjen → pos
   assert.match(shot, /rec\.v === "settings" && !\["password", "file", "hidden"\]\.includes\(a\.type\)/);
   assert.match(shot, /if \(!h\.trim\(\) \|\| h\.length > SHOT_MAX\) return drop\(\);/);
   assert.match(shot, /el\.parentElement !== document\.body \|\| el\.classList\.contains\("in-okno"\) \|\| document\.body\.classList\.contains\("onboarding"\)\) return drop\(\);/);
-  assert.match(app, /import\("\.\/posnetek\.js"\)/, "shranjevanje posnetka ni del prvega odprtja");
+  assert.match(app, /import\("\.\.?\/posnetek\.js"\)/, "shranjevanje posnetka ni del prvega odprtja");
 });
 
 test("hiter zagon, zasebnost (pregled #560): posnetek takoj le za isti račun in isti odklenjen profil po stanju naprave", async () => {
@@ -308,7 +309,7 @@ test("hiter zagon, zasebnost (pregled #560): posnetek takoj le za isti račun in
   await tick();
   okostje(pozno, "po koncu zagona");
   // Shranjevanje: zaklenjen profil ali profil, ki mora nastaviti geslo, posnetka nima; lastnik in z gresta v zapis.
-  const app = read("public/app.js");
+  const app = appIzvor();
   assert.match(app, /if \(!s \|\| s\.locked \|\| \(accountsOn\(\) && s\.needs_password\)\) return null;/);
   assert.match(app, /z: s\.needs_password === false \? 1 : 0/);
   assert.match(read("public/posnetek.js"), /if \(!meta \|\| !purify\?\.sanitize \|\| !rec \|\| rec\.v === "chat"\) return drop\(\);/);
@@ -371,7 +372,7 @@ test("utripanje ob odprtju (j 16. 11. 2026): samodejna osvežitev po objavi enkr
   assert.match(zacetek({ zapis: ZAS, posnetek: POS({ r: "a1" }), app: "a2", seja }).zadnji().className, /zagon-okostje/, "naslednje odprtje kot prej");
   assert.match(zacetek({ zapis: ZAS, posnetek: POS({ r: "a1" }), app: "a2", seja: new Map([[PRENOS, "x"]]) }).zadnji().className, /zagon-okostje/);
   // app.js: zastavica tik pred osvežitvijo, modul posnetka naložen prej (zapis ob pagehide).
-  const app = read("public/app.js");
+  const app = appIzvor();
   assert.match(app, /sessionStorage\.setItem\(ZACETEK\?\.PRENOS \|\| "evklid\.posnetek-prenos", "1"\);\n\s*\} catch \{\}\n\s*location\.reload\(\);/);
   assert.match(app, /const shot = shotMod \? null : loadShot\(\);[^\n]*\n\s*const v = await serverVersion\(\);/);
   assert.match(app, /if \(!shotMod && shot\) await Promise\.race\(\[shot, /);
@@ -433,7 +434,7 @@ test("hiter zagon (pregled #560 A2, A3, B1, B4): po odjavi in med zaklepom app.j
   assert.equal(z.api.lahkoShrani(), false);
   z.api.znova(); // izbran odklenjen profil
   assert.equal(z.api.lahkoShrani(), true);
-  const app = read("public/app.js");
+  const app = appIzvor();
   assert.match(app, /const shotClosed = \(\) => ZACETEK\?\.lahkoShrani\?\.\(\) === false;/);
   assert.match(app, /function rememberScreen\(\) \{\n\s*if \(!ZACETEK \|\| shotClosed\(\) \|\|/);
   assert.match(app, /!shotClosed\(\) && !document\.getElementById\("lock-overlay"\) && !!state\.student && localStorageGet\("studentId"\) === String\(state\.student\.id\)/);
@@ -459,7 +460,7 @@ test("hiter zagon: klici zagona stečejo že v <head>, app.js jih prevzame enkra
   assert.deepEqual(zacetek({ studentId: null }).klici, ["/api/account/status", "/api/config"]);
   assert.deepEqual(zacetek({ studentId: "7;x" }).klici, ["/api/account/status", "/api/config"]);
   assert.deepEqual(z.sporocila, [{ t: "izris" }], "APK drži zagonski zaslon do tega sporočila");
-  assert.match(read("public/app.js"), /const early = await window\.evklidZacetek\?\.vnaprej\?\.\(url\);\n\s*if \(early != null\) return early;/);
+  assert.match(appIzvor(), /const early = await window\.evklidZacetek\?\.vnaprej\?\.\(url\);\n\s*if \(early != null\) return early;/);
   assert.match(read("public/racun/account.js"), /window\.evklidZacetek\?\.vnaprej\?\.\("\/api\/account\/status"\)/);
   const web = read("mobile/src/app/web.tsx");
   assert.match(web, /m\?\.t === "izris" && !waitTimer\.current && \(e\.nativeEvent\.url === ORIGIN \|\| e\.nativeEvent\.url\?\.startsWith\(ORIGIN \+ "\/"\)\)\) setLoading\(false\);/);
@@ -522,8 +523,11 @@ test("začetni podatki s strežnika (prijavljen, prvi obisk): app.js jih dobi br
 // ---------- tipka Nazaj: del app.js z lažno zgodovino ----------
 
 function nazaj({ entries = [null], view = "path" } = {}) {
+  // Pogledi in korak nazaj so v public/aplikacija/pogledi.js, zgodovina in poslušalec popstate v public/app.js.
+  const pog = read("public/aplikacija/pogledi.js");
   const app = read("public/app.js");
-  const src = app.slice(app.indexOf('let currentView = "path";'), app.indexOf("const ME_VIEWS = ["));
+  const konec = "exitTimer = setTimeout(ensureGuard, EXIT_MS);\n});";
+  const src = pog.slice(pog.indexOf('let currentView = "path";'), pog.indexOf("const ME_VIEWS = [")) + app.slice(app.indexOf("let skipPop = 0;"), app.indexOf(konec) + konec.length);
   assert.ok(src.includes('window.addEventListener("popstate"'), "del app.js s tipko Nazaj");
   const h = { list: entries.map((s) => s), i: entries.length - 1, left: false, queue: [] };
   const pops = [];
@@ -805,8 +809,9 @@ test("Nazaj na Učni poti zapre list inštruktorja (okna.js onOverlay), šele na
 });
 
 test("plasti v app.js: okno <dialog>, Evklidova tipkovnica (samo prek API) in plošča so pred pogledi", () => {
-  const app = read("public/app.js");
-  const step = app.slice(app.indexOf("function backStep("), app.indexOf('window.addEventListener("popstate"'));
+  const app = appIzvor();
+  const pog = read("public/aplikacija/pogledi.js"); // backStep je v aplikacija/pogledi.js (do konca funkcije)
+  const step = pog.slice(pog.indexOf("function backStep("), pog.indexOf("\n}\n", pog.indexOf("function backStep(")) + 2);
   const at = (s) => {
     assert.ok(step.includes(s), s);
     return step.indexOf(s);

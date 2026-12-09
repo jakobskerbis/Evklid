@@ -8,6 +8,7 @@ import { createApp } from "../../server/app.js";
 import { hitriKorak } from "../../server/instruktor/hitri-korak.js";
 import { logCasi, casiPovzetek, pocistiCasi, pozabiPovzetek } from "../../server/instruktor/casi-odgovora.js";
 import { presolve } from "../../server/live-check.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const OS = { educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT" };
 const withFlag = async (val, fn) => {
@@ -150,7 +151,7 @@ test("povzetek časov: mediana in p90 po modelu, načinu in razmišljanju; točn
 });
 
 test("odjemalec: »Razmišljam …« samo dokler ni besedila; ključi v vseh jezikih (test/vmesnik/i18n.test.js)", async () => {
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /if \(d\?\.phase === "think"\) return shownText \|\| bubble\.classList\.contains\("checking"\) \|\| \(\(waitNote = t\("chat\.waitThink"\)\), paint\(""\)\);/);
   const { default: sl } = await import("../../public/i18n/sl.js");
   assert.equal(sl["chat.waitThink"], "Razmišljam …");

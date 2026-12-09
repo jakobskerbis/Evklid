@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { NBSP, LOCILO, celDatum, zdruzi } from "../../public/datum.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const read = (f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
 
@@ -54,7 +55,7 @@ test("glavni meni: navigacija z aria-current, ne tablist brez zavihkov", () => {
   assert.ok(!/role="tablist"/.test(top), "zgornji meni ni tablist (gumbi nimajo vloge tab)");
   assert.match(top, /aria-label="Glavni meni"/);
   assert.match(html, /<nav id="tabbar" class="tabbar" aria-label="Glavni meni"/);
-  assert.match(read("app.js"), /\.topbar \.tabs \.tab, #tabbar \.tab"\)\.forEach\(\(t\) => \(t\.classList\.contains\("active"\) \? t\.setAttribute\("aria-current", "page"\)/);
+  assert.match(appIzvor(), /\.topbar \.tabs \.tab, #tabbar \.tab"\)\.forEach\(\(t\) => \(t\.classList\.contains\("active"\) \? t\.setAttribute\("aria-current", "page"\)/);
 });
 
 test("spodnja vrstica: napisi in značke vsaj 12 px; žetoni, »Spremeni«, izbira letnika in stikalo, glava kartice Učne poti vsaj 40 px", () => {

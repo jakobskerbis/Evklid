@@ -11,6 +11,7 @@ import { PATHS } from "../../server/vsebina/curriculum-data.js";
 import { CONCRETE, UNI_SUBJECTS, concreteKeys, chatIdeas } from "../../public/klepet/predlogi.js";
 import { plottableFromText, worthGraph } from "../../public/graph/math.js";
 import sl from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const require = createRequire(import.meta.url);
 let chromium = null;
@@ -83,7 +84,7 @@ test("glava: razredi v izbiri imajo ime (»8. razred«), ne številke (#793 je d
 });
 
 test("glava, graf, koda, namig in nastavitve (koda)", () => {
-  const app = read("public/app.js");
+  const app = appIzvor();
   const fn = app.slice(app.indexOf("function renderState("), app.indexOf("async function wireStatePicks("));
   assert.match(fn, /opt\("other", t\("chat\.levelOther"\), false[,)]/);
   assert.match(app, /e\.target\.value === "other"\) return renderState\(null\), openSchoolSettings\(\)/);

@@ -9,6 +9,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import sl from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const require = createRequire(import.meta.url);
 let chromium = null;
@@ -82,7 +83,7 @@ test("strežnik: dogodek phase »check«, ko koda preverja račun iz bloka RACUN
 });
 
 test("odjemalec: »answer« odstrani napis pod odgovorom; novo sporočilo prekliče čakajočo podrobnejšo razlago", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const send = app.slice(app.indexOf("async function send(text"), app.indexOf("// --- varnostni odgovor"));
   assert.match(send, /if \(d\?\.phase === "answer"\) \{[\s\S]{0,200}bubble\.classList\.remove\("checking"\);[\s\S]{0,120}return paint\(shownText\);/);
   assert.match(send, /state\.sendSeq = \(state\.sendSeq \|\| 0\) \+ 1;/);

@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const require = createRequire(import.meta.url);
 let chromium = null;
@@ -19,7 +20,7 @@ const META = '\n<<META subject=MAT topic="-" error=0 mode=A flag=none done=0>>';
 const N = 60; // sporočil v pogovoru (30 vprašanj in 30 odgovorov)
 
 test("odjemalec: openConversation ne meri po sporočilu, send meri v naslednji sličici", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const open = app.slice(app.indexOf("async function openConversation("), app.indexOf("// Telefon: seznam pogovorov"));
   assert.doesNotMatch(open, /for \(const m of conv\.messages\) addMessage/, "ne addMessage z meritvami za vsako sporočilo");
   assert.match(open, /addMessage\(m\.role, m\.text, m\.has_image, m, \{ meri: false, zgodovina: true \}\)/);
@@ -49,12 +50,12 @@ test("zaznavalnik: ogrej() po kosih prevede vzorce, rezultati zaznavanja ostanej
   assert.ok(kosov > 1, "po kosih, ne v eni dolgi nalogi");
   assert.equal(m.ogrej(5), true);
   assert.equal(rezultati(m), brez);
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /if \(name === "chat"\) \{[^}]*pripraviZaznavalnik\(\);/);
   // Kos 8–20 ms v času mirovanja; ko čaka dotik ali tipka, ga izpusti (nikoli dolgo opravilo ob interakciji).
   assert.match(app, /const kos = \(\) => whenIdle\(\(d\) => \(navigator\.scheduling\?\.isInputPending\?\.\(\) \? kos\(\) : ogrejNujno\(Math\.min\(20, Math\.max\(8, \(d\?\.timeRemaining\?\.\(\) \?\? 0\) - 2\)\)\) \|\| kos\(\)\)\);/);
   // Zaznavalnik je statično uvožen (pregled varnosti #888): na voljo takoj ob pošiljanju, brez povezave in ob zavrnitvi.
-  assert.match(app, /^import \{ zaznajNujno,[^\n]*\} from "\.\/nujno\.js";$/m);
+  assert.match(app, /^import \{ zaznajNujno,[^\n]*\} from "\.\.?\/nujno\.js";$/m);
   assert.doesNotMatch(app, /lenModul\("\.\/nujno\.js"\)/);
 });
 
