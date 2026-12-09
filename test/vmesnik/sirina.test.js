@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { MIN, pomanjsaj, mestoFormule } from "../../public/sirina.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const pub = (f) => fs.readFileSync(path.join(import.meta.dirname, "..", "..", "public", f), "utf8");
 
@@ -166,9 +167,9 @@ test("an inline formula never overlaps the lines around it and keeps line spacin
 test("every equation in the app is fitted: sims, chat, exercises, formula cards (not only lessons)", async () => {
   assert.match(pub("kalkulator.js"), /import \{ initSirina(?:, prilagodiZdaj)? \} from "\.\/sirina\.js";[\s\S]*\ninitSirina\(\);\ninitDrsniki\(\);/);
   // app.js: sirina.js se naloži z izrisom formul (pripraviIzris, rich.js), ne pred Učno potjo (test/jedro/zacetek-leno.test.js).
-  assert.match(pub("app.js"), /const sirinaMod = lenModul\("\.\/sirina\.js", \(m\) => m\.initSirina\(\)\);/);
-  assert.match(pub("app.js"), /const pripraviIzris = \(\) => Promise\.all\(\[naloziKnjiznice\(\), fxMod\.load\(\), sirinaMod\.load\(\)\]\);/);
-  assert.match(pub("app.js"), /\ninitDrsniki\(\);/);
+  assert.match(appIzvor(), /const sirinaMod = lenModul\("\.\/sirina\.js", \(m\) => m\.initSirina\(\)\);/);
+  assert.match(appIzvor(), /const pripraviIzris = \(\) => Promise\.all\(\[naloziKnjiznice\(\), fxMod\.load\(\), sirinaMod\.load\(\)\]\);/);
+  assert.match(appIzvor(), /\ninitDrsniki\(\);/);
   const js = pub("sirina.js");
   assert.match(js, /mo\.observe\(document\.body, \{ childList: true, subtree: true \}\)/);
   // simulacija ob vsakem premiku drsnika: rešitev za isto obliko formule brez merjenja (drsnik ostane gladek)
@@ -237,7 +238,7 @@ test("a folded formula keeps the original MathML; the chat scrolls to the bottom
   const js = pub("sirina.js");
   assert.equal((js.match(/const n = zamenjaj\(k, html\);\n\s*ohraniMathml\(k, n\);/g) || []).length, 2);
   assert.match(js, /export function prilagodiZdaj\(\) \{\n\s*if \(mo\) noveFormule\(mo\.takeRecords\(\)\);/);
-  const app = pub("app.js");
+  const app = appIzvor();
   // D5 (#684): izris med tokom gre prek predpomnilnika blokov (izrisBlokov), končni prek chatRich; vrstni red ostane.
   // Napis med čakanjem (#790): HTML odgovora najprej v html, nato v mehurček (z napisom ali brez); vrstni red ostane.
   assert.match(app, /const html = koncno \? chatRich\(shown\) : izrisBlokov\(streamSafe\(shown\)\);/);

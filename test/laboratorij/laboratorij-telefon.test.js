@@ -13,6 +13,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { ENGINES } from "../../public/sim/index.js";
 import SL from "../../public/i18n/sl.js";
+import { appFunkcija } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const LAB = Object.keys(ENGINES).filter((k) => k.startsWith("lab-"));
 
@@ -222,7 +223,7 @@ test("lab on a phone: the drawing stays visible while using the controls", { tim
 
   // Tipka Nazaj (app.js → backStep) zapre povečavo pred vsem drugim razen odprtih oken <dialog>; poskus ostane odprt.
   await t.test("Back closes »Povečaj risbo« first (backStep clicks the zoom button)", () => {
-    const app = fs.readFileSync("public/app.js", "utf8"), b = app.slice(app.indexOf("function backStep("), app.indexOf("window.addEventListener(\"popstate\""));
+    const b = appFunkcija("function backStep(");
     const zoom = b.indexOf('document.querySelector(".demo-stage.lab-povecano .lab-zoom")');
     assert.ok(zoom > 0, "backStep ne pozna povečave");
     assert.match(b.slice(zoom, zoom + 160), /povecava\.click\(\);\s*return true;/);

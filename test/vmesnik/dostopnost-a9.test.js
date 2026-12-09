@@ -29,7 +29,7 @@ test("celDatum: presledki v številskem datumu so nedeljivi, besedilo ostane", (
 test("ločilo »·« med podatki gre skozi zdruzi (ne .join(\" · \"))", () => {
   const files = ["napredek/goal.js", "app.js", "exam-papers.js", "napredek/schedule.js", "strani/ucitelj.js", "profil/quick-start.js", "napredek/zacetna.js", "skupnost/kviz.js", "racun/racun.js", "klepet/chat-settings.js", "ucenje/textbook.js", "koticek/corner.js", "pilot/mnenje.js", "3d/atlas.js", "3d/raven.js"];
   for (const f of files) {
-    const src = read(f)
+    const src = (f === "app.js" ? appIzvor() : read(f))
       .split("\n")
       // Izjeme: kontekst za črke v formulah (ni prikazan) in namig ob zavihku (title).
       .filter((l) => !/const topicScope|withFormulaSubject\(lessonSubject|tab\.title = /.test(l))
@@ -40,7 +40,7 @@ test("ločilo »·« med podatki gre skozi zdruzi (ne .join(\" · \"))", () => {
   // Tudi v predlogah (`${a} · ${b}`) je pred »·« nedeljiv presledek (LOCILO). Izjeme: komentarji, namig (title),
   // kontekst formul in besedilo sporočila inštruktorju (vadnica.js pp.oursTask), ki ni prikazano v vrstici.
   for (const f of ["napredek/goal.js", "exam-papers.js", "napredek/schedule.js", "strani/ucitelj.js", "profil/quick-start.js", "napredek/zacetna.js", "skupnost/kviz.js", "klepet/chat-settings.js", "ucenje/textbook.js", "koticek/corner.js", "pilot/mnenje.js", "vaja/vadnica.js", "app.js"]) {
-    const bad = read(f)
+    const bad = (f === "app.js" ? appIzvor() : read(f))
       .split("\n")
       .filter((l) => / · /.test(l) && !/^\s*\/\/|\/\/ .* · |const topicScope|withFormulaSubject\(lessonSubject|tab\.title = |pp\.oursPola|pp\.oursTask/.test(l));
     assert.deepEqual(bad, [], `${f}: ločilo »·« z navadnim presledkom`);

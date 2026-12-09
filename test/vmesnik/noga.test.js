@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { nastaviNogo, MIROVANJE_MS, VRNITEV_MS, PREGLED } from "../../public/vmesnik/noga.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 function okolje({ vidna = true, branje = false, vodic = false, okno = false, pregled = false } = {}) {
   let ura = 1000;
@@ -194,7 +195,7 @@ test("CSS: only phone/tablet, reading screens keep the stronger rule, reduced mo
   const blok = css.slice(css.lastIndexOf("@media", i), i);
   assert.match(blok, /max-width: 760px\), \(max-width: 1240px\) and \(hover: none\) and \(pointer: coarse\)/);
   assert.match(css, /prefers-reduced-motion: reduce\) \{ \.tabbar[^}]*transition: none/);
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /nastaviNogo\(\{ bar: tabbarEl/);
   const pregled = "> :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),\n    > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open";
   for (const r of ["body:is(.tb-mir, .tb-vraca)", "body.tb-mir"])

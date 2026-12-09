@@ -10,6 +10,7 @@ import { SEALED } from "../../server/varnost/crypto-polje.js";
 import { PRIVACY_VERSION } from "../../server/accounts/plans.js";
 import SL from "../../public/i18n/sl.js";
 import crypto from "node:crypto";
+import { appIzvor, appDel } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // Besedili shranimo samo šifrirani: testi tečejo s ključem (brez ključa posebej spodaj).
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
@@ -210,10 +211,10 @@ test("mnenje: bivši član z dovoljenjem po osvežitvi dobi mnenje.js (app.js sy
   });
   const pn = fs.readFileSync(new URL("../../public/pilot/pilot-naloge.js", import.meta.url), "utf8");
   assert.match(pn, /D\.onMember\?\.\(!!st\.member, !!st\.opinion\)/);
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
-  assert.match(app, /onMember: \(member, published\) => \{[^}]*syncOpinion\(member, published\)/);
+  const app = appIzvor();
+  assert.match(appDel("onMember: (member, published) => {"), /onMember: \(member, published\) => \{[^}]*syncOpinion\(member, published\)/);
   // syncOpinion iz app.js zaženemo z nadomestnim modulom (import → stub) in preverimo, kdaj se modul naloži.
-  const src = app.match(/let opinionP = null;\nfunction syncOpinion[\s\S]*?\n\}\n/)[0].replace('import("./pilot/mnenje.js")', "load()");
+  const src = app.match(/let opinionP = null;\nfunction syncOpinion[\s\S]*?\n\}\n/)[0].replace(/import\("\.\.?\/pilot\/mnenje\.js"\)/, "load()"); // ./ iz app.js, ../ iz aplikacija/*.js
   const run = (calls) => {
     const log = [];
     const mod = { initOpinion: () => log.push("init"), loadOpinion: () => log.push("load") };

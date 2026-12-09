@@ -6,6 +6,7 @@ import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, origina
 import { PAPERS_SI } from "../../server/izpiti/exam-papers-si.js";
 import { ourPaperIds, loadOurPaper } from "../../server/izpiti/our-papers.js";
 import { paperContext } from "../../server/instruktor/paper-context.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const ours = ourPaperIds();
 const catalog = PAPERS_SI.map((e) => (ours.has(e.id) ? { ...e, ours: true } : e));
@@ -141,8 +142,8 @@ test("besedila naloge pole v klepetu: vsak jezik ima vse ključe in iste spremen
     assert.deepEqual(Object.keys(d).sort(), Object.keys(SL).sort(), code);
     for (const k of Object.keys(SL)) assert.equal(vars(d[k]), vars(SL[k]), `${code} ${k}`);
   }
-  // modul se naloži šele ob omembi pole: ni statičnega uvoza v app.js
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
-  assert.match(app, /import\("\.\/naloga-pole\/klepet\.js"\)/);
-  assert.doesNotMatch(app, /from "\.\/naloga-pole\/klepet\.js"/);
+  // modul se naloži šele ob omembi pole: ni statičnega uvoza v app.js (./ iz app.js, ../ iz aplikacija/*.js)
+  const app = appIzvor();
+  assert.match(app, /import\("\.\.?\/naloga-pole\/klepet\.js"\)/);
+  assert.doesNotMatch(app, /from "\.\.?\/naloga-pole\/klepet\.js"/);
 });
