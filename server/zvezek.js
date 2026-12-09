@@ -123,8 +123,9 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka"];
 export const MAX_PREDMETOV = 60;
+export const OZNAKE_ZAPISOV = ["ponovi", "vprasaj", "pomembno"]; // public/zvezek/oznake.js OZNAKE
 export const MAX_VNOS = 200;
 // Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
 export const VRSTICE_LASTNOSTI = /^(funkcija: |definirana za |ničle: |ničel na x |presečišče z osjo y: |os y: |minimum: |maksimum: |navpična asimptota: |levo \(x = )[^\u0000-\u001f\u007f]*$/;
@@ -168,6 +169,11 @@ export function cistPredmet(p) {
     if (typeof p.tema !== "string" || !TEMA.test(p.tema) || !(p.odgovor === undefined || (pravoBesedilo(p.odgovor) && p.odgovor.length <= 300 && !p.odgovor.includes("\n")))) return null;
     if (!(p.m === undefined || celo(p.m, 30, 99))) return null;
     return { ...osnova, w: z1(p.w), h: z1(p.h), ...(p.m !== undefined ? { m: p.m } : {}), besedilo: p.besedilo, resitev: p.resitev, ...(p.odgovor !== undefined ? { odgovor: p.odgovor } : {}), tema: p.tema };
+  }
+  // oznaka zapisa (funkcija 23): vnos = vrsta oznake, v = višina značke, ob = označeni del strani [x0, y0, x1, y1]
+  if (p.vrsta === "oznaka") {
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, STRAN_W + 100) && stevilo(p.ob[2], -100, STRAN_W + 100) && stevilo(p.ob[1], -100, STRAN_H + 100) && stevilo(p.ob[3], -100, STRAN_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    return OZNAKE_ZAPISOV.includes(p.vnos) && stevilo(p.v, 8, 120) && ob !== null ? { ...osnova, v: z1(p.v), ...(ob ? { ob } : {}) } : null;
   }
   // namig: besedilo v vrsticah širine w
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, STRAN_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
