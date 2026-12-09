@@ -12,6 +12,13 @@ export const LEAN_VREDNOSTI = Object.freeze({
 });
 const MEJA_N = 400n; // n! in C(n, k) do n = 400
 const MAX_CLENOV = 16;
+// števci in imenovalci največ 4096 bitov (400! ima ~2900): dolge verige potenc in fakultet (»((400!)^64)^64«) takoj odpovejo
+const MEJA_BITOV = 4096;
+const bitov = (n) => (n < 0n ? -n : n).toString(16).length * 4;
+function preveriBite(map) {
+  for (const q of map.values()) if (bitov(q[0]) > MEJA_BITOV || bitov(q[1]) > MEJA_BITOV) throw Error("prevelika števila");
+  return map;
+}
 
 // ---------- vrednost: Map(ključ »m|k« → Q) ----------
 const kljuc = (m, k) => `${m}|${k}`;
@@ -61,7 +68,7 @@ function zmnozi(a, b) {
       const [s, m] = kvProsto((ma / g) * (mb / g));
       r = sestej(r, iz(qmul(qmul(qa, qb), Q(g * s)), m, pa + pb));
     }
-  return r;
+  return preveriBite(r);
 }
 function deli(a, b) {
   if (b.size !== 1) throw Error("deljenje z veččlenskim izrazom");
@@ -92,7 +99,10 @@ function kombinacije(n, k) {
   if (k > n) return 0n;
   return fakulteta(n) / (fakulteta(k) * fakulteta(n - k));
 }
-const variacije = (n, k) => (k > n ? 0n : fakulteta(n) / fakulteta(n - k));
+const variacije = (n, k) => {
+  if (k < 0n) throw Error("variacije");
+  return k > n ? 0n : fakulteta(n) / fakulteta(n - k);
+};
 
 // ---------- bralnik ----------
 function zetoni(s) {
@@ -176,9 +186,10 @@ export function vrednost(izraz) {
       const e = celo(fak(), "eksponent");
       if (e > 64n) throw Error("eksponent");
       if (e === 0n && !a.size) throw Error("0^0");
+      for (const q of a.values()) if ((bitov(q[0]) + bitov(q[1])) * Number(e) > 2 * MEJA_BITOV) throw Error("prevelika potenca");
       if (jeRacionalno(a)) {
         const q = qpowInt(racionalno(a), neg ? -e : e);
-        return iz(q);
+        return preveriBite(iz(q));
       }
       let r = iz(ENA);
       for (let k = 0n; k < e; k++) r = zmnozi(r, a);
@@ -192,7 +203,7 @@ export function vrednost(izraz) {
       i++;
       // »n!!« je dvojna fakulteta, ne (n!)!
       if (je("!")) throw Error("dvojna fakulteta");
-      a = iz(Q(fakulteta(celo(a, "fakulteta"))));
+      a = preveriBite(iz(Q(fakulteta(celo(a, "fakulteta")))));
     }
     return a;
   }
@@ -200,6 +211,8 @@ export function vrednost(izraz) {
     const z = t[i++];
     if (!z) throw Error("konec");
     if (z.t === "num") {
+      // »1.000« je lahko tisoč ali 1,000: brez sodbe
+      if (/^[1-9]\d{0,2}\.\d{3}$/.test(z.v)) throw Error("dvoumna pika");
       if (z.v.length > 30) throw Error("predolgo število");
       return iz(stevilo(z.v));
     }
@@ -209,7 +222,12 @@ export function vrednost(izraz) {
       return a;
     }
     if (z.t === "op" && z.v === "π") return iz(ENA, 1n, 1);
-    if (z.t === "op" && z.v === "√") return koren(prim());
+    if (z.t === "op" && z.v === "√") {
+      const k = koren(prim());
+      // »√4!« (√(4!) ali (√4)!) in »√2π« (√(2π) ali π√2) sta dvoumna
+      if (zacne() || je("!")) throw Error("dvoumen koren");
+      return k;
+    }
     if (z.t !== "id") throw Error("znak");
     if (z.v === "pi") return iz(ENA, 1n, 1);
     if (!FUNKCIJE.has(z.v)) throw Error(`neznano ime ${z.v}`);

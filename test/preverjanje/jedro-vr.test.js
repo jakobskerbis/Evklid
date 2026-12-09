@@ -537,7 +537,7 @@ test("razvrsti: naloga gre k enemu delu jedra, dvoumne in posebne naloge ostanej
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm³", "telesa", "enako"],
     ["ax = 3 + 2x", "za a ≠ 2: x = 3/(a - 2); za a = 2 ni rešitve", "parameter", "enako"],
     ["2x + y = 5; x - y = 1", "x = 1, y = 3", "sistemi", "oboje"],
-    ["x^2 + 2x + 5 = 0", "x = -1 ± 2i", "kompleksne", "enako"],
+    ["Reši enačbo x^2 + 2x + 5 = 0 v množici kompleksnih števil.", "x = -1 ± 2i", "kompleksne", "enako"],
     ["C(10,3)", "120", "vrednost", "enako"],
   ];
   for (const [n, o, del, izid] of P) {
@@ -589,11 +589,27 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["Izračunaj dolžino vektorja a = (3, 4) in vektorja b = (1, 0).", "5"],
     ["Zapiši enačbo tangente na krožnico s središčem S(0, 0) skozi točko T(5, 5).", "x + y = 10"],
     ["P(5,2)", "10"],
+    // 2. pregled: vloga podatka iz besed, ne iz črke; drug predmet ali vprašanje v isti nalogi
+    ["Zapiši enačbo krožnice s polmerom r = 3, ki gre skozi točko S(1, 2).", "(x-1)^2 + (y-2)^2 = 9"],
+    ["Zapiši enačbo krožnice s središčem T(1, 2), ki gre skozi točko S(4, 6).", "(x-4)^2+(y-6)^2=25"],
+    ["Zapiši enačbo krožnice s središčem S(1, 2) in polmerom r = 3 in elipse s polosema a = 5 in b = 3.", "(x-1)^2+(y-2)^2=9"],
+    ["Določi polmer krožnice s središčem S(1, 2), ki gre skozi točko T(4, 6).", "(x-1)^2+(y-2)^2=25"],
+    ["Zapiši enačbo krožnice s središčem S(1,5,2) in polmerom r = 3.", "(x-1)^2+(y-26/5)^2=9"],
+    ["V geometrijskem zaporedju je kvocient q = 2 in a1 = 3. Določi a5.", "2"],
+    ["V aritmetičnem zaporedju je a1 = 3, d = 2 in d = 5. Izračunaj a10.", "21"],
+    ["Izračunaj prostornino valja s premerom r = 6 in višino v = 2.", "72π"],
+    ["Odvajaj ∫ (x^2) dx.", "x^3/3"],
+    ["Odvajaj f(x) = x^2, f(x) = x^3.", "2x"],
+    ["Odvajaj funkcijo f(x) = x^3, x0 = 2.", "3x^2"],
+    ["Določi razpolovišče daljice AB, A(1, 2), B(4, 4).", "(2,5,3)"],
+    ["x^2 + 1 = 0", "x = ±i"],
+    ["C(5,2)", "(((400!)^64)^64)^64"],
+    ["√4!", "2"],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
-  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), true);
-  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke brez pokrova z robom a = 2."), false);
+  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), "Izračunaj površino kocke z robom a = 2.");
+  assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke brez pokrova z robom a = 2."), null);
   // pravilni zapisi, ki so bili prej zavrnjeni
   const { primerjajKompleksno } = await import("../../server/preverjanje/jedro/kompleksne.js");
   assert.equal(primerjajKompleksno("x^2 + x + 1 = 0", "x = (-1 ± i√3)/2").izid, "enako");
@@ -606,4 +622,7 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
   assert.equal(primerjajStoznico(prazna, "Enačba ne predstavlja krožnice.").izid, "enako");
   assert.throws(() => primerjajStoznico(prazna, "To ni krožnica, ampak S(2, -3), r = 4"));
   assert.throws(() => primerjajStoznico("Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y - 3 = 0.", "S(2, -3), S(2, 3), r = 4"));
+  assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "S(0, 0), r = 2,5").izid, "enako");
+  assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "r = 2,5; S(0, 0)").izid, "enako");
+  assert.equal(primerjajStoznico("Določi središče in polmer krožnice x^2 - 3x + y^2 = 0.", "S(1,5; 0), r = 1,5").izid, "enako");
 });

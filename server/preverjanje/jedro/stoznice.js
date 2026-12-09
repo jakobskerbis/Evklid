@@ -88,9 +88,13 @@ const stevilo = (s) => {
   if (v.size > 1 || (v.size === 1 && !v.has("1|0"))) throw Error("ni racionalno");
   return v.size ? v.get("1|0") : NIC;
 };
+// »S(1, 2)«, »S(1,2)«, »S(1,5; 2)«; podpičje loči in vejica je decimalna; brez podpičja loči vejica (natanko ena)
 function tocka(s, ime) {
-  const m = new RegExp(`\\b${ime}\\s*\\(\\s*([^();]+?)\\s*[,;]\\s*([^();]+?)\\s*\\)`).exec(s);
-  return m ? [stevilo(m[1]), stevilo(m[2])] : null;
+  const m = new RegExp(`\\b${ime}\\s*\\(([^()]*)\\)`).exec(s);
+  if (!m) return null;
+  const deli = m[1].includes(";") ? m[1].split(";") : m[1].split(",");
+  if (deli.length !== 2 || deli.some((d) => !d.trim())) throw Error("dvoumne koordinate");
+  return deli.map((d) => stevilo(d.trim()));
 }
 const kvadrat = (q) => qmul(q, q);
 // (x − p)² + (y − q)² − r²
@@ -124,7 +128,8 @@ export function primerjajStoznico(naloga, odgovor) {
     // natanko eno središče in en polmer, brez zanikanja ali omahovanja
     if (zanika || imaS !== 1 || imaR !== 1) throw Error("odgovor");
     const S = tocka(o, "S");
-    const mr = /\br\s*=\s*([^,;]+)/.exec(o);
+    // polmer: vse, kar ostane po središču (»S(0, 0), r = 2,5« ali »r = 2,5; S(0, 0)«)
+    const mr = /^r\s*=\s*(.+)$/.exec(o.replace(/\bS\s*\([^()]*\)/, "").replace(/^[\s,;]+|[\s,;.]+$/g, ""));
     if (!S || !mr) throw Error("odgovor");
     const okS = qeq(S[0], p) && qeq(S[1], q);
     const okR = enakaVrednost(vrednost(mr[1].replace(/(\d),(\d)/g, "$1.$2")), vrednost(`sqrt(${r2[0]}/${r2[1]})`));

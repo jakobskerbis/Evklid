@@ -63,12 +63,13 @@ export function sodbaBesedila(naloga, odgovor) {
   }
   const [[del, sklop, , primerjaj]] = kandidati;
   // zaprti svet: del mora razumeti vsako besedo in vsak podatek naloge
-  if (!razumeNalogo(del, n)) {
+  const besedilo = razumeNalogo(del, n);
+  if (besedilo === null) {
     stevecBesedila.brezSodbe++;
     return null;
   }
   try {
-    const r = primerjaj(n, o);
+    const r = primerjaj(besedilo, o);
     stevecBesedila.odloceno++;
     return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
   } catch (e) {

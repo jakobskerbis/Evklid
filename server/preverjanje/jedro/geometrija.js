@@ -175,7 +175,8 @@ export function primerjajGeometrijo(naloga, odgovor) {
     const m = /^(?:[A-Za-z]\w*\s*=\s*)?(?:[A-Z]\s*)?(?:\\vec\s*[A-Za-z]+\s*=\s*)?\(\s*([^()]+?)\s*\)$/.exec(s);
     if (!m) throw Error("odgovor");
     const c = koordinate(m[1]);
-    if (c.length !== r.tocka.length) return { izid: "napaka", lean };
+    // druga razsežnost je lahko le drugače prebrana vejica (»(2,5,3)«): brez sodbe
+    if (c.length !== r.tocka.length) throw Error("razsežnost odgovora");
     return { izid: c.every((x, i) => enakaVrednost(x, r.tocka[i])) ? "enako" : "napaka", lean };
   }
   if (r.k === "kot") {

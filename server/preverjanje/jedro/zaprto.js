@@ -1,119 +1,126 @@
-// Zaprti svet za besedilo naloge: del jedra sme soditi samo, če razume VSAKO besedo in vsak podatek naloge.
-// Podatki so le »oznaka = navadno število (z enoto)«, točke A(…), vektorji a = (…) in izrazi, ki jih del zna prebrati.
-// Vse, česar del izrecno ne pozna (»brez pokrova«, »drugi odvod«, »a = 3√2«, »v = 2r«, »na intervalu«, drugo
-// vprašanje …), pomeni »brez sodbe«. Tako napačna sodba zaradi delno prebrane naloge ni mogoča (pregled #1429).
+// Zaprti svet za besedilo naloge: del jedra sodi samo naloge v točno znanih stavčnih oblikah (predlogah).
+// Vsaka predloga veže podatek na njegovo vlogo (»s polmerom r = …«, »s središčem S(…)«, »v točki T(…)«), zato
+// »premerom r = 6«, »središčem T(…)«, »drugi odvod«, »brez pokrova«, »a = 3√2«, drugo vprašanje ali drug
+// predmet v isti nalogi ne ustrezajo nobeni predlogi in ostanejo brez sodbe (pregleda #1429).
+// razumeNalogo(del, naloga) vrne besedilo, ki ga dobi del jedra, ali null.
 
-// navadno število: celo, decimalno ali ulomek (brez korenov, potenc, črk)
-const STEV = String.raw`-?\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?`;
-const ENOTA = String.raw`(?:\s*(?:mm|cm|dm|km|m)(?![\p{L}\d²³^]))?`;
-// za podatkom sme priti le konec, ločilo, zaklepaj ali »in«/»ter«; »v = 2r«, »a = 3√2«, »r = 3 + 1« se ne ujemajo
-const KONEC = String.raw`(?=\s*$|\s*[,;:)]|\s*\.(?!\d)|\s+(?:in|ter)\s)`;
-const PRED = String.raw`(?<![\p{L}\d_+\-−*/·^])`;
+const N = String.raw`-?\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?`; // navadno število (decimalna vejica ali pika, ulomek)
+const N0 = String.raw`-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?`; // brez decimalne vejice (v koordinatah z vejico)
+const U = String.raw`(?:\s*(?:mm|cm|dm|km|m))?`;
+// koordinate: »(1, 2)«, »(1,2)«, »(1,5; 2)«, »(1, 2, 3)«; »(1,5,2)« in »(1,5, 2)« sta dvoumna
+const P2 = String.raw`\(\s*(?:${N0}\s*,\s*${N0}|${N}\s*;\s*${N})\s*\)`;
+const P3 = String.raw`\(\s*(?:${N0},\s+${N0},\s+${N0}|${N}\s*;\s*${N}\s*;\s*${N})\s*\)`;
+const P = `(?:${P2}|${P3})`;
+// izraz v x (brez vejic in drugih črk), enačba v x in y
+const E = String.raw`[\dx+\-*/^().²³· ]+?`;
+const EQXY = String.raw`[\dxy+\-*/^().,²³· ]+=\s*-?\d+(?:[.,]\d+)?`;
+const MEJA = String.raw`\{?-?\d+(?:/\d+)?\}?`;
 
-const podatek = (oznake) => new RegExp(`${PRED}(?:${oznake})\\s*=\\s*${STEV}${ENOTA}${KONEC}`, "gu");
-const TOCKA = new RegExp(String.raw`(?<!\p{L})([A-Z])\s*\(\s*${STEV}\s*[,;]\s*${STEV}(?:\s*[,;]\s*${STEV})?\s*\)`, "gu");
-const VEKTOR = new RegExp(String.raw`${PRED}[a-z]\s*=\s*\(\s*${STEV}(?:\s*[,;]\s*${STEV}){1,2}\s*\)`, "gu");
-// predpis funkcije: samo znaki izraza v x; konča se pred »v točki«, ločilom s presledkom ali na koncu
-const FUNKCIJA = /f\s*\(\s*x\s*\)\s*=\s*[\dx+\-−*/^()., ²³·]+?(?=\s+v točki|[,;.]\s|[.;]?\s*$)/gu;
-const INTEGRAL = /∫\s*(?:_\{?-?\d+(?:\/\d+)?\}?\s*\^\{?-?\d+(?:\/\d+)?\}?)?\s*[\dx+\-−*/^() ²³·]+?\s*d\s*x(?![\p{L}\d])/gu;
-// enačba v x in y (krožnica): levo in desno samo znaki izraza
-const ENACBA_XY = /[\dxy+\-−*/^()., ²³·]+=\s*-?\d+(?:[.,]\d+)?/gu;
+const veliko = (w) => `[${w[0]}${w[0].toLowerCase()}]${w.slice(1)}`; // prva črka stavka velika ali mala
+const re = (s) => new RegExp(`^${s}\\.?$`, "u");
 
-const besede = (s) => new Set(s.split(/\s+/).filter(Boolean));
-const PONOVLJIVE = besede("in s z v na je ima");
-const stVektorjev = (s) => (s.match(VEKTOR) || []).length;
-// geometrija: število točk in vektorjev mora ustrezati vprašanju
-function geometrijaPreveri(s, imena) {
-  const v = stVektorjev(s);
-  const t = imena.length;
-  if (/dolžin/i.test(s)) return v === 1 && t === 0;
-  if (/skalarn|\bkot\b/i.test(s)) return v === 2 && t === 0;
-  if (/trikotnik/i.test(s)) return v === 0 && t === 3;
-  return v === 0 && t === 2;
-}
+const TELESA = (() => {
+  const kol = "(?:prostornino|površino|ploščino|obseg)";
+  const telo = "(?:krogle|kroga|kvadrata|pravokotnika|kocke|kvadra|valja|stožca)";
+  const d = [
+    `(?:polmerom )?r = ${N}${U}`,
+    `(?:premerom )?d = ${N}${U}`,
+    `(?:višino )?v = ${N}${U}`,
+    `(?:stranico|robom) a = ${N}${U}`,
+    `(?:stranicama|robovoma) a = ${N}${U} in b = ${N}${U}`,
+    `(?:robovi|robovima) a = ${N}${U}, b = ${N}${U} in c = ${N}${U}`,
+  ].join("|");
+  return [re(`${veliko("Izračunaj")} ${kol} ${telo} (?:s|z) (?:${d})(?:(?:,| in) (?:z )?(?:${d}))?`)];
+})();
 
-// slovar besed in vzorci podatkov za vsak del; »tocke« so dovoljena imena točk (vsako največ enkrat)
-const DELI = {
-  telesa: {
-    besede: besede(`izračunaj prostornino površino ploščino obseg kroga krogle kvadrata pravokotnika kocke kvadra valja stožca
-      s z polmerom premerom stranico stranicama robom robovi robovoma višino in krogla krog kvadrat pravokotnik kocka kvader
-      valj stožec ima polmer premer rob višina stranici plašča`),
-    vzorci: [podatek("[rvabcd]")],
-  },
-  geometrija: {
-    besede: besede(`izračunaj določi razdaljo med točkama razpolovišče daljice ploščino trikotnika smerni koeficient premice
-      skozi koordinate vektorja dolžino skalarni produkt vektorjev kot vektorjema in točki točke`),
-    vzorci: [VEKTOR, TOCKA],
-    tocke: true,
-    preveri: geometrijaPreveri,
-  },
-  zaporedja: {
-    besede: besede(`aritmetično aritmetičnem aritmetičnega geometrijsko geometrijskem geometrijskega zaporedje zaporedja
-      zaporedju ima je v izračunaj določi zapiši splošni člen vsoto členov kvocient diferenco geometrijske vrste z in`),
-    vzorci: [podatek(String.raw`a\d+|[dq]`), /prvih\s+\d+\s+členov/gu],
-    dovoli: /^a\d+$/,
-  },
-  analiza: {
-    besede: besede(`odvajaj funkcijo funkcije določi odvod zapiši enačbo tangente na graf v točki stacionarne točke izračunaj
-      nedoločeni določeni integral`),
-    vzorci: [INTEGRAL, FUNKCIJA, podatek(String.raw`x_?0`)],
-  },
-  stoznice: {
-    besede: besede(`zapiši enačbo krožnice s z središčem in polmerom ki gre skozi točko določi središče polmer elipse
-      polosema tangente na krožnico v točki`),
-    vzorci: [podatek("[rab]"), TOCKA, ENACBA_XY],
-    tocke: /^[ST]$/,
-    // tangenta samo »v točki« na krožnici; »skozi točko« je tangenta iz zunanje točke (drugo vprašanje)
-    preveri: (s) => !(/tangent/i.test(s) && /skozi/i.test(s)),
-  },
-};
+const ZAPOREDJA = (() => {
+  const uvod = `(?:V (?:aritmetičnem|geometrijskem) zaporedju je|(?:Aritmetično|Geometrijsko) zaporedje(?: ima|:))`;
+  const zd = `(?:a\\d+|d|q) = ${N}`;
+  const vpr = `(?:Izračunaj a\\d+|Izračunaj vsoto prvih \\d+ členov|Zapiši splošni člen|Določi kvocient|Določi diferenco)`;
+  return [re(`${uvod} ${zd}(?:(?:,| in) ${zd})*\\. ${vpr}`), re(`Izračunaj vsoto geometrijske vrste z a1 = ${N} in q = ${N}`)];
+})();
 
-// Enačbe: celotna naloga je ena enačba (z dovoljenim uvodom in koncem)
-const IZRAZ = (spr) => String.raw`[\d${spr}+\-−*/^()., ²³·]+`;
+const ANALIZA = [
+  re(`Odvajaj(?: funkcijo)? f\\(x\\) = ${E}`),
+  re(`Določi odvod funkcije f\\(x\\) = ${E}`),
+  re(`Zapiši enačbo tangente na graf(?: funkcije)? f\\(x\\) = ${E} v točki x_?0 = ${N}`),
+  re(`Določi stacionarne točke funkcije f\\(x\\) = ${E}`),
+  re(`Izračunaj(?: nedoločeni integral)? ∫ ${E} dx`),
+  re(`Izračunaj(?: določeni integral)? ∫_${MEJA}\\^${MEJA} ${E} dx`),
+];
+
+const STOZNICE = [
+  re(`Zapiši enačbo krožnice s središčem S ?${P2} in polmerom (?:r = )?${N}`),
+  re(`Zapiši enačbo krožnice s središčem S ?${P2}, ki gre skozi točko T ?${P2}`),
+  re(`Določi središče in polmer krožnice ${EQXY}`),
+  re(`Zapiši enačbo elipse s polosema a = ${N} in b = ${N}`),
+  re(`Zapiši enačbo tangente na krožnico s središčem S ?${P2}(?: in polmerom (?:r = )?${N})? v točki T ?${P2}`),
+];
+
+// geometrija: imena točk v vprašanju (AB, ABC) morajo biti točno dane točke
+const T = (i) => `(?<t${i}>[A-Z]) ?${P}`;
+const GEOMETRIJA = [
+  [re(`Izračunaj razdaljo med točkama ${T(1)} in ${T(2)}`), ""],
+  [re(`Določi razpolovišče daljice (?<ime>[A-Z]{2}),? ${T(1)}(?:,| in) ${T(2)}`), "ime"],
+  [re(`Izračunaj ploščino trikotnika (?<ime>[A-Z]{3})[:,]? ${T(1)}, ${T(2)}(?:,| in) ${T(3)}`), "ime"],
+  [re(`Izračunaj smerni koeficient premice skozi(?: točki)? ${T(1)} in ${T(2)}`), ""],
+  [re(`Določi koordinate vektorja (?<ime>[A-Z]{2}),? ${T(1)}(?:,| in) ${T(2)}`), "ime"],
+  [re(`Izračunaj dolžino vektorja [a-z] = ${P}`), null],
+  [re(`Izračunaj skalarni produkt vektorjev (?<v1>[a-z]) = ${P} in (?<v2>[a-z]) = ${P}`), null],
+  [re(`Izračunaj kot med vektorjema (?<v1>[a-z]) = ${P} in (?<v2>[a-z]) = ${P}`), null],
+];
+
+// enačbe: vrne samo enačbo (del jedra bere izraze, ne besed)
+const IZ = (spr) => String.raw`[\d${spr}+\-*/^()., ²³·]+`;
+const ENACBA = (spr) => `${IZ(spr)}=${IZ(spr)}`;
 const CELE = {
-  parameter: new RegExp(
-    String.raw`^(?:reši enačbo:?\s*)?${IZRAZ("ax")}=${IZRAZ("ax")}?(?:\s*(?:,\s*)?(?:v odvisnosti od parametra a|za vse vrednosti parametra a))?\s*\.?$`,
-    "iu",
-  ),
-  sistemi: new RegExp(
-    String.raw`^(?:reši sistem(?: enačb)?:?\s*)?${IZRAZ("xyzabc")}=${IZRAZ("xyzabc")}(?:(?:;|\s+in)\s*${IZRAZ("xyzabc")}=${IZRAZ("xyzabc")}){1,3}\s*\.?$`,
-    "iu",
-  ),
-  kompleksne: new RegExp(String.raw`^(?:reši (?:enačbo:?\s*)?)?${IZRAZ("x")}=${IZRAZ("x")}(?:\s*,?\s*v množici kompleksnih števil|\s+v ℂ)?\s*\.?$`, "iu"),
+  parameter: re(`(?:Reši enačbo:? )?(?<jedro>${ENACBA("ax")})(?:,? (?:v odvisnosti od parametra a|za vse vrednosti parametra a))?`),
+  sistemi: re(`(?:Reši sistem(?: enačb)?:? )?(?<jedro>${ENACBA("xyzabc")}(?:(?:;| in) ?${ENACBA("xyzabc")}){1,3})`),
+  // kompleksne rešitve samo, ko naloga izrecno zahteva ℂ (matura sicer rešuje v ℝ)
+  kompleksne: re(`(?:Reši(?: enačbo)?:? )?(?<jedro>${ENACBA("x")}) (?:v množici kompleksnih števil|v ℂ)`),
 };
 
-/** true, če del jedra razume celotno besedilo naloge; sicer false (brez sodbe). */
+const oznake = (s) => [...s.matchAll(/(?<![\p{L}\d])([a-z]\d*) = /gu)].map((m) => m[1]);
+const brezPonovitev = (a) => new Set(a).size === a.length;
+
+/** Besedilo za del jedra, če naloga ustreza predlogi tega dela; sicer null (brez sodbe). */
 export function razumeNalogo(del, naloga) {
-  const s = String(naloga).replace(/−/g, "-").replace(/a_\{?(\d+)\}?/g, "a$1").trim();
-  if (/[?]/.test(s)) return false;
-  if (CELE[del]) return CELE[del].test(s);
-  if (del === "vrednost") return true; // razvrsti že zahteva samo števke, operatorje in znane funkcije
-  const d = DELI[del];
-  if (!d) return false;
-  let ostanek = s;
-  const imena = [];
-  for (const re of d.vzorci) {
-    ostanek = ostanek.replace(re, (m, ime) => {
-      if (re === TOCKA) imena.push(ime);
-      if (re === ENACBA_XY && !(/x/.test(m) && /y/.test(m))) return m;
-      return " ";
-    });
+  const s = String(naloga)
+    .replace(/−/g, "-")
+    .replace(/a_\{?(\d+)\}?/g, "a$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (CELE[del]) {
+    const m = CELE[del].exec(s);
+    return m ? m.groups.jedro.trim() : null;
   }
-  if (new Set(imena).size !== imena.length) return false;
-  if (d.preveri && !d.preveri(s, imena)) return false;
-  if (d.tocke instanceof RegExp && imena.some((i) => !d.tocke.test(i))) return false;
-  // ostanejo smejo samo besede iz slovarja, imena točk (AB, ABC) in ločila
-  if (/[^\p{L}\d\s,.;:()]/u.test(ostanek)) return false;
-  const videne = new Set();
-  for (const b of ostanek.split(/[\s,.;:()]+/).filter(Boolean)) {
-    // ponovljena beseda vprašanja (»dolžino vektorja a … in vektorja b«) pomeni več vprašanj
-    const m = b.toLowerCase();
-    if (!PONOVLJIVE.has(m) && videne.has(m)) return false;
-    videne.add(m);
-    if (d.besede.has(m)) continue;
-    if (d.dovoli && d.dovoli.test(b)) continue;
-    if (d.tocke === true && /^[A-Z]{1,3}$/.test(b) && [...b].every((c) => imena.includes(c))) continue;
-    return false;
+  if (del === "vrednost") return s; // razvrsti že zahteva samo števke, operatorje in znane funkcije
+  if (del === "geometrija") {
+    for (const [r, ime] of GEOMETRIJA) {
+      const m = r.exec(s);
+      if (!m) continue;
+      const g = m.groups || {};
+      const dane = [g.t1, g.t2, g.t3].filter(Boolean);
+      if (!brezPonovitev(dane)) return null;
+      if (ime && [...g[ime]].sort().join("") !== [...dane].sort().join("")) return null;
+      if (g.v1 && g.v1 === g.v2) return null;
+      return s;
+    }
+    return null;
   }
-  return true;
+  const predloge = { telesa: TELESA, zaporedja: ZAPOREDJA, analiza: ANALIZA, stoznice: STOZNICE }[del];
+  if (!predloge || !predloge.some((r) => r.test(s))) return null;
+  // vsaka oznaka podatka največ enkrat (»d = 2 in d = 5«)
+  if (!brezPonovitev(oznake(s))) return null;
+  if (del === "zaporedja") {
+    const ar = /aritmeti/i.test(s);
+    const o = oznake(s);
+    if (ar && o.includes("q")) return null;
+    if (!ar && o.includes("d")) return null;
+    if (/Določi kvocient/.test(s) && (ar || o.includes("q"))) return null;
+    if (/Določi diferenco/.test(s) && (!ar || o.includes("d"))) return null;
+    // vrsta z a1 = 0 je dogovor (vsota 0 ali »ne obstaja«)
+    if (/vrste/.test(s) && /a1 = -?0(?:[.,]0+)?(?![\d.,/])/.test(s)) return null;
+  }
+  return s;
 }
