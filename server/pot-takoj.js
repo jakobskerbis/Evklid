@@ -100,7 +100,7 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
 
   let h = lupina;
   // Glava poti (app.js loadPath): šola ima stalno pot (izbira je skrita), napis razreda in povezavo na nižje razrede.
-  h = zamenjaj(h, '<div class="path-head">', '<div class="path-head fixed">');
+  h = zamenjaj(h, '<div class="path-head" data-ne-prekrij>', '<div class="path-head fixed" data-ne-prekrij>');
   h = element(h, "path-select", { html: own ? `<option value="${own.key}" selected>${izris.esc(own.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""))}</option>` : "" });
   h = element(h, "path-level", { html: izris.esc(izris.pathLevelText(t, own, p, jezik.rtl)) });
   h = element(h, "path-lower", { hidden: own ? paths.indexOf(own) < 1 : !paths.length });
