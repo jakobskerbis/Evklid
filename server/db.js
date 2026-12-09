@@ -4,7 +4,7 @@ import { BRAND, LEGACY } from "./brand.js";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./settings.js";
+import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
 import { privzetiCilj } from "../public/goal-data.js";
 import { Flashcards } from "./flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./crypto-polje.js";
@@ -197,7 +197,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       UNIQUE (student_id, norm)
     );
     CREATE INDEX IF NOT EXISTS idx_cards_due ON flashcards(student_id, due);
-    -- Učenčevi zapiski (server/zapiski.js): naslov in prepis rokopisa šifrirana kot pogovori; prepisa tiskanih strani
+    -- Učenčevi zapiski (server/orodja/zapiski.js): naslov in prepis rokopisa šifrirana kot pogovori; prepisa tiskanih strani
     -- ne shranimo (prepis NULL), slik nikoli. Kartice iz zapiskov so v flashcards (zapisek_id, izbris skupaj).
     CREATE TABLE IF NOT EXISTS zapiski (
       id INTEGER PRIMARY KEY,
@@ -317,7 +317,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   const studentCols = db.prepare("PRAGMA table_info(students)").all().map((c) => c.name);
   // Kdaj je učenec nazadnje spremenil šolo ali letnik (za predlog prehoda na začetku šolskega leta).
   if (!studentCols.includes("level_changed_at")) db.exec("ALTER TABLE students ADD COLUMN level_changed_at TEXT");
-  // Od kod je profil prišel (server/rast.js): kratka oznaka iz povezave, »priporocilo« ali »razred«; brez piškotkov in IP.
+  // Od kod je profil prišel (server/pilot/rast.js): kratka oznaka iz povezave, »priporocilo« ali »razred«; brez piškotkov in IP.
   if (!studentCols.includes("vir")) db.exec("ALTER TABLE students ADD COLUMN vir TEXT");
   // Čas prvega odgovora na nalogo (N-09, samostojnost v pilotu: ali je učenec med izdajo naloge in prvim odgovorom
   // vprašal inštruktorja). Starejše naloge ga nimajo in v meritvi ne štejejo.
@@ -347,7 +347,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   }
   const cardCols = db.prepare("PRAGMA table_info(flashcards)").all().map((c) => c.name);
   if (!cardCols.includes("verified")) db.exec("ALTER TABLE flashcards ADD COLUMN verified INTEGER NOT NULL DEFAULT 1");
-  // Kartice iz zapiskov (server/zapiski.js): zapisek (izbris zapiska izbriše tudi kartice) in oznaka preverjeno (1) / nepreverjeno (0).
+  // Kartice iz zapiskov (server/orodja/zapiski.js): zapisek (izbris zapiska izbriše tudi kartice) in oznaka preverjeno (1) / nepreverjeno (0).
   if (!cardCols.includes("zapisek_id")) db.exec("ALTER TABLE flashcards ADD COLUMN zapisek_id INTEGER REFERENCES zapiski(id) ON DELETE CASCADE");
   if (!cardCols.includes("checked")) db.exec("ALTER TABLE flashcards ADD COLUMN checked INTEGER");
   // Starejše baze: events.conversation_id je bil NOT NULL, vaje (brez pogovora) pa zapisujejo NULL.

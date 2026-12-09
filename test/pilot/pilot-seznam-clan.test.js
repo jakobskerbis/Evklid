@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotMember, pilotTasksReport, dropFormerPhotos } from "../../server/pilot-naloge.js";
+import { pilotMember, pilotTasksReport, dropFormerPhotos } from "../../server/pilot/pilot-naloge.js";
 import { isPilotParent, isPilotAccount } from "../../server/accounts/pilot-meja.js";
 
 const quiet = { error() {}, warn() {}, info() {}, log() {} };

@@ -74,7 +74,7 @@ export const DEVICE_SETTINGS = {
   schedule_reminders: { values: ["on", "off"], ls: ["evklid.scheduleReminders", { on: "1", off: "0" }], desc: "notification on this device the day before a test from the timetable (the app also shows it in the app)" },
 };
 
-// Urnik učenca (Jaz → Urnik, server/schedule.js): ure v tednu ter testi in roki. Inštruktor ga bere in
+// Urnik učenca (Jaz → Urnik, server/orodja/schedule.js): ure v tednu ter testi in roki. Inštruktor ga bere in
 // ureja z orodjema get_schedule / change_schedule (brez potrditve: to so učenčevi lastni podatki).
 export const EVENT_KINDS = ["test", "kolokvij", "izpit", "ustno", "naloga", "drugo"];
 export const SCHEDULE_SETTINGS = {

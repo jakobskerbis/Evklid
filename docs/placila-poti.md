@@ -92,7 +92,7 @@ uredi pri trgovini, obvestilo brez prijave pa skrbnik zaključi z razlogom.
 
 `EVKLID_POGOJI_OBJAVLJENI` (privzeto izklopljeno): `/pogoji.html` pokaže pasico »Splošni pogoji so v pripravi« in
 noindex, plačila s pravim ključem Stripa (`sk_live_`) vrnejo 409 (`terms_draft`), testni način deluje naprej. Z `=1`
-strežnik odstrani dele med `<!-- osnutek -->` in `<!-- /osnutek -->` (`server/pogoji-stran.js`), plačila se odprejo
+strežnik odstrani dele med `<!-- osnutek -->` in `<!-- /osnutek -->` (`server/accounts/pogoji-stran.js`), plačila se odprejo
 in imetnik, ki zadnje različice (`TERMS_VERSION`) še ni potrdil, v zavihku Račun dobi pasico »Novi splošni pogoji«
 (`POST /api/account/terms`, zapis različice in časa v `consents`). Ob vsaki potrditvi pred plačilom se različica
 zapiše v `billing_consents.terms_version`; ob potrditvi je prikazana različica (`terms_version` v `/api/account` in `/api/pay/:token`).

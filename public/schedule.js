@@ -1,4 +1,4 @@
-// Urnik učenca (Jaz → Urnik): ure v tednu in testi. Strežnik: server/schedule.js, server/schedule-api.js.
+// Urnik učenca (Jaz → Urnik): ure v tednu in testi. Strežnik: server/orodja/schedule.js, server/orodja/schedule-api.js.
 // - showSchedule(): stran z urnikom (teden, testi, ročni vnos, fotografija, koledar .ics, urnik UL FMF).
 // - renderScheduleCard(): kartica »Danes imaš …« na Učni poti je v public/urnik-kartica.js (del prvega odprtja).
 import { icon, hydrateIcons } from "./icons.js";

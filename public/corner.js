@@ -1,6 +1,6 @@
 // Kotiček zanimanj: novice iz znanosti o temah, ki jih je učenec izbral, pripete novice,
 // celozaslonski pogled (časopis ali oglasna deska) in kratek vprašalnik ob prvem zagonu.
-// Novice da strežnik (server/corner.js), seznam področij je v public/interests.js.
+// Novice da strežnik (server/orodja/corner.js), seznam področij je v public/interests.js.
 import { t, locale, currentLang } from "./i18n-osnova.js";
 import { LOCILO, dateText, zdruzi } from "./datum.js";
 import { icon } from "./icons.js";

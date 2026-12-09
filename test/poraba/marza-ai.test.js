@@ -9,7 +9,7 @@ import { costUsd, modeParams } from "../../server/claude.js";
 import { aiCapRows, nopayRows, callMaxUsd, replyReserveUsd, systemTokens, messageTokens, priceOf, FALLBACK_MODES } from "../../server/meje-ai.js";
 import { planGuarantee, planByKey, PLANS, COST, guaranteeUsd, aiCapFromEur, passCapUsd, giftGuarantee, VAT_RATE, VAT_MAX } from "../../server/accounts/plans.js";
 import { creditUsdFor } from "../../server/placila/krediti.js";
-import { licenceAiCapUsd, defaultAiCapUsd, maxAiCapUsd } from "../../server/schools.js";
+import { licenceAiCapUsd, defaultAiCapUsd, maxAiCapUsd } from "../../server/accounts/schools.js";
 
 const withEnv = (vars, fn) => {
   const old = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));

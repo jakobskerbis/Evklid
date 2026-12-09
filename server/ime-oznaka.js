@@ -186,7 +186,7 @@ const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**
  * Maska imena: pravo ime → oznaka v besedilu, ki ga je napisal model, ko je ime še poznal (odgovori in povzetki
  * izpred spremembe, glej nameCutoff v server/app.js). Cele besede, ne glede na velike črke in obliko zapisa
- * (NFC), kot genericAnswer (server/reports.js). Sklonjene oblike (»Jakobu«) ostanejo. null: ni imena.
+ * (NFC), kot genericAnswer (server/pilot/reports.js). Sklonjene oblike (»Jakobu«) ostanejo. null: ni imena.
  * Regularni izraz se sestavi enkrat.
  */
 export function nameMasker(name = "") {

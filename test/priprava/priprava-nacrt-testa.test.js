@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { Progress } from "../../server/progress.js";
-import { nowParts } from "../../server/schedule.js";
+import { nowParts } from "../../server/orodja/schedule.js";
 import { pocistiPriprave } from "../../server/priprava/ciscenje.js";
 import { unseal } from "../../server/crypto-polje.js";
 import { createApp } from "../../server/app.js";

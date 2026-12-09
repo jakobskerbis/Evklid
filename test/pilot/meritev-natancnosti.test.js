@@ -8,7 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runChecked, summarize, neutralize, measurementError, latestMeasurement, writeMeasurement, loadProgress, parseGrade, GRADER_FINAL_RULE, MIN_PRIMERI, DOC_START, DOC_END } from "../../scripts/meritev-natancnosti.js";
-import { DEFAULT_SETTINGS } from "../../server/settings.js";
+import { DEFAULT_SETTINGS } from "../../server/accounts/settings.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const tmp = () => mkdtempSync(path.join(tmpdir(), "evklid-meritev-"));

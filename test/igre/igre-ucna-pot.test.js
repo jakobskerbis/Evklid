@@ -9,7 +9,7 @@ import { TOPIC_CONCEPTS, conceptsOfTopics, weakConcepts, gameFor, rewardGame, WE
 import { LESSONS } from "../../public/games/lessons.js";
 import { CONCEPTS } from "../../public/games/topics.js";
 import { ENGINES, fits } from "../../public/games/engines.js";
-import { weakFor, noteGame, notePathActivity, gamePilot, MIN_STUDENTS, RETURN_MINUTES } from "../../server/games.js";
+import { weakFor, noteGame, notePathActivity, gamePilot, MIN_STUDENTS, RETURN_MINUTES } from "../../server/igre/games.js";
 
 const FRAC_TOPIC = LESSONS.frac_add[0];
 

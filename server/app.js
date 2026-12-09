@@ -2,7 +2,7 @@
 import { ADULT_AGE } from "./accounts/age.js";
 import "./env.js";
 import { createPomnilnik } from "./jedro/pomnilnik.js";
-import { mountMeritevPoObjavi } from "./meritev-po-objavi.js";
+import { mountMeritevPoObjavi } from "./pilot/meritev-po-objavi.js";
 import express from "express";
 import helmet from "helmet";
 import fs from "node:fs";
@@ -24,22 +24,22 @@ import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
 import { mojeNapake, mojeNapakeOn } from "./moje-napake.js";
 import { znanjeTeme, znanjeOn } from "./znanje.js";
-import { mountLeagues } from "./leagues.js";
-import { mountClassShowcase } from "./vitrina.js";
+import { mountLeagues } from "./igre/leagues.js";
+import { mountClassShowcase } from "./igre/vitrina.js";
 import { mountGradiva } from "./gradiva.js";
-import { mountKviz } from "./kviz.js";
-import { mountSchools } from "./schools.js";
-import { visitCounter, mountPilot } from "./pilot.js";
-import { mountPilotTasks, pilotMember } from "./pilot-naloge.js";
-import { mountOpinions } from "./pilot-mnenja.js";
-import { sourceVisitCounter, mountRast, setSource } from "./rast.js";
+import { mountKviz } from "./igre/kviz.js";
+import { mountSchools } from "./accounts/schools.js";
+import { visitCounter, mountPilot } from "./pilot/pilot.js";
+import { mountPilotTasks, pilotMember } from "./pilot/pilot-naloge.js";
+import { mountOpinions } from "./pilot/pilot-mnenja.js";
+import { sourceVisitCounter, mountRast, setSource } from "./pilot/rast.js";
 import { mountOdpiranje } from "./jedro/odpiranje-delov.js";
-import { mountAnketa } from "./anketa-teden.js";
-import { mountSolePage, mountSchoolOrders } from "./sole.js";
+import { mountAnketa } from "./pilot/anketa-teden.js";
+import { mountSolePage, mountSchoolOrders } from "./accounts/sole.js";
 import { mountShortLinks, notFound } from "./jedro/ni-strani.js";
 import { logCasi, casiPovzetek } from "./casi-odgovora.js";
 import { hitriKorak } from "./hitri-korak.js";
-import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./vabila.js";
+import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./accounts/vabila.js";
 import { mountVidnost } from "./jedro/vidnost.js";
 import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./curriculum.js";
 import { uiLanguage } from "../public/i18n/languages.js";
@@ -50,7 +50,7 @@ import { createPageCache } from "./jedro/tisk-predpomnilnik.js";
 import { programReferences, referencesFor, themesFor } from "./references.js";
 import { SETTINGS_TOOLS, createSettingsTools, actionNote, cleanDevice, looksLikeSettings, openWindowIntent } from "./chat-settings.js";
 import { skillStats, detectWeakTopics, weaknessesForPrompt, topicIdFor, recordSkill, firstTime, mountSkillChecks } from "./weaknesses.js";
-import { cleanText, plainTitle, ENUMS, DEFAULT_SETTINGS } from "./settings.js";
+import { cleanText, plainTitle, ENUMS, DEFAULT_SETTINGS } from "./accounts/settings.js";
 import { paperContext } from "./paper-context.js";
 import { ucniKontekst } from "./ucni-kontekst.js";
 import { isHiddenNote, neutralizeHiddenTags } from "./skrite-opombe.js";
@@ -62,7 +62,7 @@ import { oznakeLekcije, oznakePole, stanjeZaStare } from "./oznake-vsebine.js";
 import { mountPoskusnaPola, simHistory } from "./poskusna-pola.js";
 import { mountAccounts } from "./accounts/index.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { passwordGate, gateNeeded } from "./gate.js";
+import { passwordGate, gateNeeded } from "./accounts/gate.js";
 import { levelUpSuggestion, nextLevel } from "./level-up.js";
 import { competitionInfo, competitionKeyFor, isCompetitionPath } from "./competition.js";
 import { PAPERS_SI, PAPERS_SOURCE } from "./exam-papers-si.js";
@@ -71,8 +71,8 @@ import { compressedStatic, compressedJson, pickEncoding } from "./jedro/compress
 import { skrciJs, skrciVklopljeno, skrciOznaka } from "./jedro/skrci.js";
 import { slZasloni } from "./jedro/i18n-jedro.js";
 import { startupFiles, moduleDeps } from "./jedro/startup-files.js";
-import { mountFeedback, feedbackAiOn, feedbackPromptOn, isLocalRequest } from "./feedback.js";
-import { mountReports, chatOff, messageCode, genericAnswer } from "./reports.js";
+import { mountFeedback, feedbackAiOn, feedbackPromptOn, isLocalRequest } from "./pilot/feedback.js";
+import { mountReports, chatOff, messageCode, genericAnswer } from "./pilot/reports.js";
 import { createNameStream, withName, maskHistory, nameMasker, choiceAsToken, pupilGender, IME_OZNAKA, neprimernoIme, NEPRIMERNO_IME } from "./ime-oznaka.js";
 import { openMessage } from "./db.js";
 import { verifyAnswer, codeCheck, VERIFY_MODELS, VERIFY_DAILY_USD } from "./verify.js";
@@ -83,20 +83,20 @@ import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageC
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
 import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
-import { mountGraphs } from "./graphs.js";
-import { mountGames, notePathActivity, schoolYear } from "./games.js";
-import { mountDailyPuzzle } from "./daily-puzzle.js";
-import { mountLab } from "./laboratorij.js";
-import { Avatars, mountAvatar } from "./avatar.js";
-import { Knowledge, mountKnowledge } from "./zbirke.js";
-import { mountCorner } from "./corner.js";
+import { mountGraphs } from "./orodja/graphs.js";
+import { mountGames, notePathActivity, schoolYear } from "./igre/games.js";
+import { mountDailyPuzzle } from "./igre/daily-puzzle.js";
+import { mountLab } from "./orodja/laboratorij.js";
+import { Avatars, mountAvatar } from "./igre/avatar.js";
+import { Knowledge, mountKnowledge } from "./igre/zbirke.js";
+import { mountCorner } from "./orodja/corner.js";
 import { mountWebApp } from "./jedro/webapp.js";
 import { DEFAULT_GOAL } from "../public/goal-data.js";
-import { Schedules, scheduleView, schedulePrompt, syncTestPlan } from "./schedule.js";
-import { mountSchedule } from "./schedule-api.js";
+import { Schedules, scheduleView, schedulePrompt, syncTestPlan } from "./orodja/schedule.js";
+import { mountSchedule } from "./orodja/schedule-api.js";
 import { mountUstno } from "./ustno-api.js";
 import { mountScan } from "./scan.js";
-import { mountZapiski } from "./zapiski.js";
+import { mountZapiski } from "./orodja/zapiski.js";
 import { mountZvezek, zvezekOdprt, ZVEZEK_POT } from "./zvezek.js";
 import { mountVajaIzLista } from "./vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
@@ -114,10 +114,10 @@ const LENI_MODULI = ["graph/sci.js", "graph/calc.js", "graph/tools.js", "games/i
 import { BRAND } from "./brand.js";
 import { mobileClient, mountMobile } from "./mobile/index.js";
 import { blockStoreAppPurchases, storeAppRequest, storeAppPages } from "./mobile/trgovina.js";
-import { mount3d } from "./tri-d.js";
+import { mount3d } from "./orodja/tri-d.js";
 import { startPrivacyJobs, withoutImages, PHOTO_REJECTED_TEXT } from "./zasebnost.js";
 import { TERMS_VERSION, termsPublished } from "./accounts/potrdilo.js";
-import { pogojiStran } from "./pogoji-stran.js";
+import { pogojiStran } from "./accounts/pogoji-stran.js";
 import { startFxJobs } from "./tecaji.js";
 import { jeFaks, jeSs, jeOs } from "../public/stopnja.js";
 import { startBackups } from "./kopije.js";
@@ -278,7 +278,7 @@ export const PERMISSIONS_POLICY = [
 ].join(", ");
 // Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
 // (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
-// ne, ker ga imajo tudi druge strani). Ne »geslo« (server/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
+// ne, ker ga imajo tudi druge strani). Ne »geslo« (server/accounts/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
 // kopije ne pride do strežnika; test/accounts/obrazec-profila.test.js primerja oba).
 export const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 // Polja poizvedbe z žetonom ali kodo iz povezave (/?reset=, /?verify=, /?gost=, ?koda=, ?token=, /?geslo=,
@@ -345,7 +345,7 @@ export function createApp(store, opts = {}) {
     res.redirect(303, `./${req.path.slice(req.path.lastIndexOf("/") + 1)}`);
   });
   // Polja z žetonom (POLJA_ZETONA) v poizvedbi strani: vsak odgovor (vstopna stran, /vabilo, /placaj.html, stran za
-  // prijavo server/gate.js, preusmeritve) dobi no-store, tudi če ga poznejša pot nastavi drugače (statične datoteke: no-cache).
+  // prijavo server/accounts/gate.js, preusmeritve) dobi no-store, tudi če ga poznejša pot nastavi drugače (statične datoteke: no-cache).
   app.use((req, res, next) => {
     const q = req.originalUrl.indexOf("?");
     if (q < 0 || /^\/api(\/|$)/i.test(req.path) || ![...new URLSearchParams(req.originalUrl.slice(q + 1)).keys()].some((k) => POLJA_ZETONA.test(k))) return next();
@@ -410,7 +410,7 @@ export function createApp(store, opts = {}) {
   });
   app.use(mobileClient); // mobilna aplikacija: seja v glavi namesto piškotka (server/mobile)
   app.use(blockStoreAppPurchases); // aplikacija iz trgovine: brez nakupa s kartico (server/mobile/trgovina.js)
-  // Koda vabila v pilot (javno, pred prijavo; server/vabila.js; porabljene kode #751). Isti omejevalnik ugibanja velja
+  // Koda vabila v pilot (javno, pred prijavo; server/accounts/vabila.js; porabljene kode #751). Isti omejevalnik ugibanja velja
   // tudi za kodo vabila v Računu (/api/account/promo, AUDIT-138).
   const inviteLimiter = createInviteLimiter();
   mountInviteApi(app, { db: store.db, limiter: inviteLimiter });
@@ -499,9 +499,9 @@ export function createApp(store, opts = {}) {
   app.get("/pogoji.html", pogojiStran(publicDir)); // osnutek ali objavljeni pogoji (EVKLID_POGOJI_OBJAVLJENI)
   // Merjenje v pilotu: števec ogledov strani za starše (pred statičnimi datotekami, glej pilot.js).
   app.use(visitCounter(store.db));
-  app.use(sourceVisitCounter(store.db)); // obiski s povezav z oznako vira (server/rast.js)
-  mountSolePage(app, store); // stran za šole /sole (cene iz server/schools.js, glej sole.js)
-  mountInvitePage(app); // stran /vabilo (public/vabilo.html, server/vabila.js)
+  app.use(sourceVisitCounter(store.db)); // obiski s povezav z oznako vira (server/pilot/rast.js)
+  mountSolePage(app, store); // stran za šole /sole (cene iz server/accounts/schools.js, glej sole.js)
+  mountInvitePage(app); // stran /vabilo (public/vabilo.html, server/accounts/vabila.js)
   app.use(storeAppPages(publicDir)); // Za starše in Garancija v aplikaciji iz trgovine brez cen in /prenesi (server/mobile/trgovina.js)
   mountVidnost(app, store); // robots.txt, sitemap.xml, llms.txt in stran /o-evklidu za iskalnike (server/jedro/vidnost.js)
   mount3d(app, { csp: CSP, modules }); // 3D atlas /3d, three pod /vendor/three (pred stisnjenimi datotekami: svoja CSP)
@@ -632,7 +632,7 @@ export function createApp(store, opts = {}) {
   app.use("/vendor/marked", express.static(path.join(modules, "marked")));
   app.use("/vendor/dompurify", express.static(path.join(modules, "dompurify", "dist")));
   for (const [dir, pkg] of FONTS) app.use(`/vendor/${dir}`, express.static(path.join(modules, "@fontsource-variable", pkg)));
-  app.use("/vendor/three/build", express.static(path.join(modules, "three", "build"))); // 3D (server/tri-d.js)
+  app.use("/vendor/three/build", express.static(path.join(modules, "three", "build"))); // 3D (server/orodja/tri-d.js)
 
   // Učbenik za tiskanje / PDF: brezplačno in brez prijave.
   // Javno, brez prijave: izris celotnega učbenika traja do ~0,8 s, zato predpomnjeno po različicah lekcij
@@ -816,8 +816,8 @@ export function createApp(store, opts = {}) {
       .then((v) => done(!!v?.ok, v?.reason || "", v), (e) => done(false, e?.message || "napaka", null))
       .catch((e) => console.warn(`[evklid] preverjanje: ${e?.message || e}`));
   const progress = new Progress(store);
-  const knowledge = new Knowledge(store.db); // zbirke znanja in učni pass (server/zbirke.js)
-  // Urnik učenca (server/schedule.js): ure, testi; gre v prompt in v Pripravo na test.
+  const knowledge = new Knowledge(store.db); // zbirke znanja in učni pass (server/igre/zbirke.js)
+  // Urnik učenca (server/orodja/schedule.js): ure, testi; gre v prompt in v Pripravo na test.
   const schedules = new Schedules(store.db);
   const scheduleText = (s) => schedulePrompt(scheduleView(schedules.get(s.id), s.settings));
   // Ali prompt učenca nosi osebne podatke, ki jih ključ predpomnilnika ne pozna (pregled #484 B). Šibke točke pri temi
@@ -859,13 +859,13 @@ export function createApp(store, opts = {}) {
     loadStudent,
     // Skrbnik: račun skrbnika (z računi) ali računalnik, kjer teče strežnik.
     isAdmin: (req) => !!req.parent?.is_admin || isLocalRequest(req),
-    // Člani pilota smejo prijaviti napako v aplikaciji iz klepeta (zastavica v glavi, server/pilot-naloge.js).
+    // Člani pilota smejo prijaviti napako v aplikaciji iz klepeta (zastavica v glavi, server/pilot/pilot-naloge.js).
     isPilot: (id) => !!pilotMember(store.db, id),
     topicName: (id) => lessonView(id)?.name || null,
     localOnly: (req, res, next) => (isLocalRequest(req) ? next() : res.status(403).json({ error: "Samo na računalniku, kjer teče Evklid." })),
   });
 
-  // Izid samodejne meritve natančnosti po objavi (server/meritev-po-objavi.js), samo za skrbnika.
+  // Izid samodejne meritve natančnosti po objavi (server/pilot/meritev-po-objavi.js), samo za skrbnika.
   mountMeritevPoObjavi(app, { isAdmin: (req) => !!req.parent?.is_admin || isLocalRequest(req) });
   // Oznake stiske in »Označi kot pregledano« (pregledano_ob), samo za skrbnika (server/stiska-obvestilo.js).
   mountStiske(app, store, { isAdmin: (req) => !!req.parent?.is_admin || isLocalRequest(req) });
@@ -888,7 +888,7 @@ export function createApp(store, opts = {}) {
       defaults: DEFAULT_SETTINGS,
       daily_questions: LIMITS.dailyQuestions() || null,
       feedback: { prompt: feedbackPromptOn(), ai: feedbackAiOn(), admin: isLocalRequest(req) },
-      // Skrbnik vidi »Prijavi napako« v klepetu in seznam prijav (server/reports.js).
+      // Skrbnik vidi »Prijavi napako« v klepetu in seznam prijav (server/pilot/reports.js).
       admin: !!req.parent?.is_admin || isLocalRequest(req),
       chat_off: chatOff(),
       test_notice: testNotice(),
@@ -2534,7 +2534,7 @@ export function createApp(store, opts = {}) {
     const out = progress.answer(s.id, intParam(req.params.taskId), req.body?.answer);
     if (out.error) return res.status(400).json(out);
     try {
-      notePathActivity(store.db, s.id); // merjenje v pilotu: vrnitev na pot po igri (server/games.js)
+      notePathActivity(store.db, s.id); // merjenje v pilotu: vrnitev na pot po igri (server/igre/games.js)
     } catch {}
     // Nova obvladana tema ali stopnja učnega passa odklene predmete v zbirkah.
     if (out.xp?.gained > 0 || out.placement?.passed || out.mastered) {
@@ -2649,7 +2649,7 @@ export function createApp(store, opts = {}) {
   // --- XP in lestvica ---
   app.get("/api/students/:id/xp", (req, res) => {
     const s = loadStudent(req, res);
-    // Samo XP tega profila. Lestvice z drugimi učenci so v ligah, razredih in skupinah (server/leagues.js),
+    // Samo XP tega profila. Lestvice z drugimi učenci so v ligah, razredih in skupinah (server/igre/leagues.js),
     // in tam samo z vzdevki; imen in id-jev drugih profilov ta pot nikoli ne vrne (test/varnost/zasebnost-imena.test.js).
     if (s) res.json(progress.xpSummary(s.id));
   });
@@ -2684,11 +2684,11 @@ export function createApp(store, opts = {}) {
   mountLab(app, { loadStudent, accounts, db: store.db, isAdmin: (req) => (accounts ? !!req.parent?.is_admin : isLocalRequest(req)) }); // virtualni laboratorij: vsi poskusi, zaklep kot v učbeniku, štetje uporabe
   mountAvatar(app, avatars, { loadStudent, trendsFile: opts.trendsFile ?? null });
   mountKnowledge(app, knowledge, { loadStudent, avatars });
-  mountClassShowcase(app, store.db, { loadStudent, leagues, knowledge }); // vitrina v razredu (opt-in, server/vitrina.js)
+  mountClassShowcase(app, store.db, { loadStudent, leagues, knowledge }); // vitrina v razredu (opt-in, server/igre/vitrina.js)
   mountCorner(app, store, { loadStudent, fetchFn: opts.newsFetch, offline: opts.newsOffline });
   mountSchedule(app, store, { loadStudent, progress, usage, schedules, photoFn: opts.schedulePhotoFn, fetchFn: opts.fetchFn, lookup: opts.lookup, modelCapFor: (id) => accounts?.modelCapFor?.(id) ?? null });
   mountScan(app, { loadStudent, usage, readFn: opts.scanReadFn, solveFn: opts.scanSolveFn, readTaskFn: opts.scanReadTaskFn, dailyBlock: (id) => accounts?.dailyBlock?.(id), chatOff });
-  ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/ustno.js)
+  ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/orodja/ustno.js)
   // Uči se iz svojih zapiskov (korak 1): meja strani po paketu, vsak klic skozi trdo mejo AI.
   // Zvezek (server/zvezek.js): samo računi s potrjenim e-naslovom (vsi ob EVKLID_ZVEZEK_VSEM=1, sicer seznam EVKLID_ZVEZEK_EMAILS), za ostale poti ne obstajajo.
   mountZvezek(app, store, { loadStudent, usage, accounts, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}) });

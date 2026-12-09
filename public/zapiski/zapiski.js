@@ -1,7 +1,7 @@
 // »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti
 // (brez AI) → kviz iz naših nalog (»Preverjeno«) in kartice iz zapiskov (»Preverjeno« ali »Iz tvojih zapiskov –
 // nepreverjeno«), ki gredo v Kartice. Modul, besedila in slog se naložijo šele ob odprtju (public/flashcards.js).
-// Fotografija gre na strežnik samo za branje (server/zapiski.js) in se nikjer ne shrani, tudi na napravi ne.
+// Fotografija gre na strežnik samo za branje (server/orodja/zapiski.js) in se nikjer ne shrani, tudi na napravi ne.
 import { t as tg, currentLang, srToLatin } from "../i18n.js";
 import { uiChain } from "../i18n/languages.js";
 import { zavrzi } from "../odgovor.js";

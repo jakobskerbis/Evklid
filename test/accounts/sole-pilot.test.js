@@ -1,12 +1,12 @@
 // Šole (j 2026-11-04 »Vse da«): pilotna cena samo za prvih 10 šol in privzeta mesečna meja AI licence.
-// Naročila šol so privzeto zaprta (točka 37, server/sole.js soleNarocilaOdprta); ta test preverja odprta.
+// Naročila šol so privzeto zaprta (točka 37, server/accounts/sole.js soleNarocilaOdprta); ta test preverja odprta.
 process.env.EVKLID_SOLE_NAROCILA = "1";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotOpen, pilotSchoolIds, defaultAiCapUsd, schoolAiEurPerStudent, PILOT_SCHOOLS_MAX, SCHOOL_LICENCE_PRICES } from "../../server/schools.js";
-import { solePage, pilotPlaces, pilotOpenForOrder } from "../../server/sole.js";
+import { pilotOpen, pilotSchoolIds, defaultAiCapUsd, schoolAiEurPerStudent, PILOT_SCHOOLS_MAX, SCHOOL_LICENCE_PRICES } from "../../server/accounts/schools.js";
+import { solePage, pilotPlaces, pilotOpenForOrder } from "../../server/accounts/sole.js";
 
 const addSchool = (db, n, plan = "pilot") => {
   const id = Number(db.prepare("INSERT INTO schools (name, invite_code) VALUES (?, ?)").run(`Šola ${n}`, `K${n}X${Math.random().toString(36).slice(2, 8)}`).lastInsertRowid);

@@ -187,7 +187,7 @@ function ostanki(db, { parent, students, oznake, samoProfil = false }) {
 
 async function withServer(fn) {
   const store = openDb(":memory:");
-  // Kopija mnenj v JSON na disku (server/feedback.js): po izbrisu se prepiše.
+  // Kopija mnenj v JSON na disku (server/pilot/feedback.js): po izbrisu se prepiše.
   const feedbackFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "izbris-")), "feedback.json");
   const mails = [];
   const fetchFn = async (url, init = {}) => {

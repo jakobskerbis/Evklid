@@ -229,13 +229,13 @@ export const SEALED = [
   { table: "schedules", cols: ["data"] },
   // norm (za UNIQUE) postane slepi indeks HMAC, sicer bi razkril vprašanje s kartice.
   { table: "flashcards", cols: ["front", "back"], norm: true },
-  // Naloge za člane pilota (server/pilot-naloge.js): opombe, prepis naloge, fotografija (samo ob soglasju).
+  // Naloge za člane pilota (server/pilot/pilot-naloge.js): opombe, prepis naloge, fotografija (samo ob soglasju).
   { table: "pilot_scans", cols: ["note", "problems"] },
   { table: "pilot_features", cols: ["note"] },
   { table: "pilot_photos", cols: ["image"] },
-  // Mnenja članov pilota (server/pilot-mnenja.js): prosto besedilo učenca.
+  // Mnenja članov pilota (server/pilot/pilot-mnenja.js): prosto besedilo učenca.
   { table: "pilot_mnenja", cols: ["liked", "bothers"] },
-  // Učenčevi zapiski (server/zapiski.js): naslov in prepis rokopisa.
+  // Učenčevi zapiski (server/orodja/zapiski.js): naslov in prepis rokopisa.
   { table: "zapiski", cols: ["naslov", "prepis"] },
   // Zvezek (server/zvezek.js): ime zvezka, vsebina strani (poteze) in prepis rokopisa strani za iskanje.
   { table: "zvezki", cols: ["naslov"] },

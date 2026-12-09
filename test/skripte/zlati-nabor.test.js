@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { asksForSolution } from "../../server/nacin.js";
 import { MERILA, SKUPINE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, ujemanje, povzetek, primerjaj } from "../../scripts/zlati-nabor-ocena.mjs";
 import { odsifriraj, kljucIz } from "../../scripts/preizkus3-sifra.mjs";

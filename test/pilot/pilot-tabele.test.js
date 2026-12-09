@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { QUIZ } from "../../server/pilot-ucinek.js";
+import { QUIZ } from "../../server/pilot/pilot-ucinek.js";
 
 const require = createRequire(import.meta.url);
 let chromium = null;

@@ -3,7 +3,7 @@
 // Redkost pomeni težavnost snovi: navadno (osnove OŠ), redko (8.–9. razred, NPZ), epsko (SŠ, matura),
 // legendarno (tekmovalna raven, potrjeno v pogovoru z inštruktorjem). Pravila so podatki: nov predmet je
 // nova vrstica tukaj (in risba spodaj), ne nova koda. Uporabljata ga odjemalec (risanje, pogoji) in strežnik
-// (odklepanje v server/zbirke.js).
+// (odklepanje v server/igre/zbirke.js).
 // Pot znanja (j, 29. 10. 2026 18:14): epski, legendarni in mitični predmeti za skupne XP, ki jih učenec
 // zbere z učenjem, kot je bilo do zdaj urejeno; več XP pomeni več vloženega časa.
 
@@ -20,7 +20,7 @@ export const COLLECTIONS = [
   { id: "smesni", subject: null, slot: null, icon: "party-popper", name: { sl: "Smešni liki", en: "Silly characters" } },
 ];
 
-// Zmaga na lestvici šteje, ko je na njej vsaj toliko učencev z XP (server/leagues.js).
+// Zmaga na lestvici šteje, ko je na njej vsaj toliko učencev z XP (server/igre/leagues.js).
 export const AWARD_MIN = 3;
 // Barve lig (kot .tier-0 … .tier-6 v leagues.css) za značke zmag.
 export const LEAGUE_COLORS = ["#c27c45", "#8d99ae", "#f5a524", "#3b82f6", "#e5484d", "#16a05a", "#7c6cff"];
@@ -170,7 +170,7 @@ export const KNOWLEDGE = [
     ["meme_smrekini", "kind", "legendary", 20000, "Brr Brr Smrekini", "Brr Brr Spruceini"],
     ["meme_lubenica", "kind", "legendary", 26000, "Lubenicini Krokodilini", "Watermelonini Crocodilini"],
   ].map(([id, slot, rarity, xp, sl, en]) => ({ id, collection: "smesni", slot, rarity, name: { sl, en }, need: { xp } })),
-  // Zmage na lestvicah (server/leagues.js): 1. mesto v tedenski skupini po ligi, stopničke, mesečni prvak.
+  // Zmage na lestvicah (server/igre/leagues.js): 1. mesto v tedenski skupini po ligi, stopničke, mesečni prvak.
   ...[
     ["Bronasti", "Bronze", "rare"],
     ["Srebrni", "Silver", "rare"],
@@ -183,7 +183,7 @@ export const KNOWLEDGE = [
   { id: "win_week_podium", collection: "lige", slot: "badge", rarity: "rare", name: { sl: "Tedenske stopničke", en: "Weekly podium" }, need: { league: "weekPodium" } },
   { id: "win_month_podium", collection: "lige", slot: "badge", rarity: "epic", name: { sl: "Mesečne stopničke", en: "Monthly podium" }, need: { league: "monthPodium" } },
   { id: "win_month", collection: "lige", slot: "badge", rarity: "legendary", name: { sl: "Mesečni prvak", en: "Monthly champion" }, need: { league: "month" } },
-  // Značka »Pilot« (server/pilot-naloge.js): prva opravljena naloga za člane pilota. Kdor je nima, je ne vidi (hidden).
+  // Značka »Pilot« (server/pilot/pilot-naloge.js): prva opravljena naloga za člane pilota. Kdor je nima, je ne vidi (hidden).
   { id: "pilot", collection: "lige", slot: "badge", rarity: "epic", hidden: true, name: PILOT_BADGE, need: { pilot: true } },
   // Liki in predmeti iz iger: pravilni odgovori v igrah (games) ali število različnih uspešno končanih iger (cleared).
   ...[

@@ -3,7 +3,7 @@
 // blok v istem sporočilu (shrani se v zgodovino za API, ne v prikazano besedilo). Besedilo sestavi strežnik iz
 // stalne predloge; od odjemalca vzame samo ime pole, oznako naloge in stran, zato učenec prek tega ne more
 // vriniti svojega navodila.
-import { cleanText } from "./settings.js";
+import { cleanText } from "./accounts/settings.js";
 import { partKey } from "../public/our-paper-key.js";
 
 // Ista oblika kot opomba preverjenega računa (server/live-check.js, NOTE_TAG): oznaka, angleško, »ne omenjaj«.

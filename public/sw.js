@@ -17,7 +17,7 @@
 // - osebni API (profili, pogovori, napredek, račun, šola …) se nikoli ne shrani (P7, zasebnost na skupnih
 //   računalnikih); vaje brez povezave imajo svoj paket (public/offline.js), ki se ob odjavi pobriše,
 // - 3D modeli (/3d/modeli/*.glb?v=…): najprej iz svojega predpomnilnika (MODELS), ki ostane tudi ob novi
-//   različici knjižnic; ?v= je zgoščena vrednost vsebine (server/tri-d.js), zato nov izvoz pride sam,
+//   različici knjižnic; ?v= je zgoščena vrednost vsebine (server/orodja/tri-d.js), zato nov izvoz pride sam,
 //   stara kopija iste datoteke pa se ob tem pobriše,
 // - pošiljanje (POST …) gre vedno na strežnik; vaje brez povezave ureja public/offline.js,
 // - naslov z žetonom ali kodo v poizvedbi (POLJA_ZETONA: /?reset=, /?gost=, /placaj.html?t= …) se nikoli ne shrani.
@@ -56,7 +56,7 @@ const STUDENT_LESSON = /^\/api\/students\/\d+\/lesson$/;
 const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
 // Polja poizvedbe z žetonom ali kodo iz povezave: ponastavitev gesla (/?reset=), potrditev e-naslova (/?verify=,
 // /api/auth/verify?token=), povabilo gosta (/?gost=), koda razreda ali vabila (?koda=), skupno geslo (/?geslo=,
-// server/gate.js), plačilo staršev (/placaj.html?t=) in vrnitev s Stripa (&session_id=). Naslova s takim poljem ne shranimo
+// server/accounts/gate.js), plačilo staršev (/placaj.html?t=) in vrnitev s Stripa (&session_id=). Naslova s takim poljem ne shranimo
 // (ne kot ključ ne kot Response.url): stran ga je ob počasnem omrežju poslala v »precache« (location.href, preden
 // public/account.js počisti naslov), druge strani (/vabilo, /placaj.html) pa so se shranile pod polnim naslovom, in žeton
 // je ostal v Cache Storage na napravi. Vstopna stran je shranjena pod ENTRY, zato se odpre kot prej.
@@ -326,7 +326,7 @@ async function networkFirst(req, cacheName, ms, { entry = false, page = "", onPa
 // Preverjanje v ozadju (revalidateEntry) je zahteva brez navigacije, zato strežnik vrne javno stran (osebno stran z
 // začetnimi podatki sestavi samo za navigacijo, server/jedro/zacetni-podatki.js); zasebna ali no-store bi se vseeno prekinila
 // že ob glavah in ne bi bila shranjena. Javna z oznako te različice se shrani kot nova kopija; nova različica na
-// strežniku (glava STAMP) pobriše stare kopije, prijava z geslom (401, server/gate.js) pobriše kopijo vstopne strani,
+// strežniku (glava STAMP) pobriše stare kopije, prijava z geslom (401, server/accounts/gate.js) pobriše kopijo vstopne strani,
 // da naslednje odprtje pokaže prijavo (sicer bi kopija vedno obšla prijavo in klici API bi vračali 401).
 async function entryPage(req, onPage, waitUntil) {
   const cache = await caches.open(STATIC);
@@ -461,7 +461,7 @@ self.addEventListener("fetch", (e) => {
   // razreda /?koda=, /?ref=, /?vir= …; pregled A2 P1-1). Takoj iz predpomnilnika samo statične datoteke
   // aplikacije; strani, ki jih sestavi strežnik (/sole, /ucbenik/…, /3d, /kalkulator.html, manifest), ostanejo
   // najprej omrežje, tudi te pa preverijo različico (noteVersion v networkFirst).
-  // Povezava s skupnim geslom (/?geslo=, server/gate.js) ni vstopna stran: strežnik nastavi piškotek in geslo odstrani iz
+  // Povezava s skupnim geslom (/?geslo=, server/accounts/gate.js) ni vstopna stran: strežnik nastavi piškotek in geslo odstrani iz
   // naslova (shranjena stran bi ga pustila v naslovu, novo geslo pa ne bi prišlo do strežnika).
   const entry = (url.pathname === "/" || url.pathname === "/index.html") && (req.mode === "navigate" || !url.search) && !url.searchParams.has("geslo");
   // Zahteve nove strani dobijo kopije različice strani, ki jo je dobila (fresh): shranjena (starejša) stran svoje

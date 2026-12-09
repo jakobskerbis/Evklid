@@ -1,9 +1,9 @@
-// Naloge za člane pilota (server/pilot-naloge.js): v zavihku Jaz »Pomagaj izboljšati Evklid«.
+// Naloge za člane pilota (server/pilot/pilot-naloge.js): v zavihku Jaz »Pomagaj izboljšati Evklid«.
 // Ob prvi prijavi enkrat obvestilo (»Poglej naloge« / »Pozneje«; dotik ob listu in Nazaj ga zapreta le za zdaj), po enem
 // tednu enkrat obvestilo o anketi. Dokler prvi preizkus znanja ni oddan, ga čaka kartica na vrhu Učne poti (pathCard).
 // 1. skeniraj 10 nalog pod različnimi pogoji (ocena »Prebrano prav / narobe« na zaslonu Skeniraj),
 // 2. preizkusi 5 delov aplikacije, 3. kje je zastavica za prijavo napake, 4. kratka anketa, 5. preizkus znanja na začetku
-// in čez 14 dni (server/pilot-ucinek.js). Vse je prostovoljno. V Računu: vprašanje o plačilu za polnoletnega imetnika.
+// in čez 14 dni (server/pilot/pilot-ucinek.js). Vse je prostovoljno. V Računu: vprašanje o plačilu za polnoletnega imetnika.
 import { t, locale, currentLang } from "./i18n-zasloni.js";
 import { SL_MONTH } from "./datum.js";
 import { icon, hydrateIcons } from "./icons.js";
@@ -397,7 +397,7 @@ function quizCard(s, nums = cardOrder(s)) {
       <div class="pn-actions" role="group" aria-labelledby="pn-quiz-help-q"><button type="button" class="secondary" id="pn-quiz-help-no" data-pn="quiz-help" data-phase="${ask}" data-help="no">${esc(t("pn.quizHelpNo"))}</button><button type="button" class="secondary" data-pn="quiz-help" data-phase="${ask}" data-help="yes">${esc(t("pn.quizHelpYes"))}</button></div>`;
   } else if (quiz?.data?.task) {
     const tk = quiz.data.task;
-    // Pri pilotnih nalogah enota ni obvezna (strežnik jo doda, server/pilot-ucinek.js): namig je samo rezultat.
+    // Pri pilotnih nalogah enota ni obvezna (strežnik jo doda, server/pilot/pilot-ucinek.js): namig je samo rezultat.
     const ph = tk.inputHint || t("task.phResult");
     const input =
       tk.answerType === "choice"

@@ -9,7 +9,7 @@ import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import { createZdravje } from "../../server/jedro/zdravje.js";
 import { isPilotParent, pilotEndMs, pilotLastDay, pilotDaysLeft, PILOT_DO_DEFAULT } from "../../server/accounts/pilot-meja.js";
-import { inviteHash } from "../../server/vabila-kode.js";
+import { inviteHash } from "../../server/accounts/vabila-kode.js";
 import { guaranteeUsd, subscriptionCeiling, detailedShare, explanationsFor } from "../../server/accounts/plans.js";
 
 const DAY = 86400000;

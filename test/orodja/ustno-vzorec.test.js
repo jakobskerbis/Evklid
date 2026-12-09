@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   lessonQuestions, questionProblem, keyPoints, finalResult, practiceQuestion, publicQuestion, pruneNumbers, undefinedSymbol, missingData, foreignNumbers, forSpeech, resultStatus, GRADE_SYSTEM,
-} from "../../server/ustno.js";
+} from "../../server/orodja/ustno.js";
 import { generateTask } from "../../server/practice/index.js";
 
 // Lekcija z enim :::premisli (vprašanje --- vzorčni odgovor) ali enim razdelkom »Pogoste napake«.

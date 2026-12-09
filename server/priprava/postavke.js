@@ -6,7 +6,7 @@
 import crypto from "node:crypto";
 import { getClient, isMockMode, MODEL_MID } from "../claude.js";
 import { callMaxUsd, systemTokens, messageTokens } from "../meje-ai.js";
-import { cleanNoteText } from "../zapiski.js";
+import { cleanNoteText } from "../orodja/zapiski.js";
 import { codeCheck } from "../verify.js";
 import { izrise } from "./izseki.js";
 

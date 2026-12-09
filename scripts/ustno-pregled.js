@@ -13,10 +13,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadLesson } from "../server/textbook.js";
 import { getTopic } from "../server/curriculum.js";
-import { lessonQuestions, reviewed } from "../server/ustno.js";
+import { lessonQuestions, reviewed } from "../server/orodja/ustno.js";
 
 const root = path.join(import.meta.dirname, "..");
-const file = path.join(root, "server", "ustno-pregled.json");
+const file = path.join(root, "server", "orodja", "ustno-pregled.json");
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 let data = { opis: "", vprasanja: {} };

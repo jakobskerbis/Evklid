@@ -25,7 +25,7 @@ Povzetek brez aplikacije: `node scripts/povzetek-povratnih.js` zapiše `data/pov
 
 ## Povzetek
 
-Brez AI, samo koda (`server/feedback.js`):
+Brez AI, samo koda (`server/pilot/feedback.js`):
 
 - tabela povprečnih ocen po področjih,
 - **Predlogi sprememb**: področja z najnižjo oceno in največ pritožbami najprej; pod vsakim citati težav in predlogov (razvrščeni po ključnih besedah, npr. »učbenik«, »počasi«, »gumb«),

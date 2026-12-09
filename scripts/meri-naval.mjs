@@ -87,7 +87,7 @@ const { buildSystemPrompt } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
 const { callMaxUsd, systemTokens, CHECK_MAX_TOKENS } = await import("../server/meje-ai.js");
 const { MODEL_VARNOST } = await import("../server/nujno.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 const { AI_VRSTA_MS } = await import("../server/vrsta-ai.js");
 
 const nastavitve = normalizeSettings({ educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT", solving_mode: "A" });

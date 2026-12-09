@@ -1,6 +1,6 @@
 // Vodeni poskus (public/sim/lab-vodeno.js, lab-vodeno-koraki.js; načrt laboratorija, faza 1, j 25. 11. 2026).
 // 1) brez brskalnika: vsak vodeni poskus obstaja, koraki so popolni, obkrožene kontrole obstajajo v motorju, pomožne
-//    funkcije in štetje uporabe (server/laboratorij.js) delajo;
+//    funkcije in štetje uporabe (server/orodja/laboratorij.js) delajo;
 // 2) v pravem brskalniku (Playwright, če je nameščen): vsak vodeni poskus se odigra do konca z istimi kliki kot učenec
 //    (če se motor spremeni tako, da korak ni več izvedljiv, test pade), »Prosto« skrije kartico, »↺ Ponastavi« začne
 //    znova; na telefonu (360 × 740) kartica ne povzroči vodoravnega drsenja in risba ostane pripeta.
@@ -14,7 +14,7 @@ import { DatabaseSync } from "node:sqlite";
 import { KORAKI, stevilo, celica, ujemanje } from "../../public/sim/lab-vodeno-koraki.js";
 import { ENGINES } from "../../public/sim/index.js";
 import { LAB_INFO } from "../../public/sim/katalog.js";
-import { migrateLab, labUporaba, mountLab, NACINI, DOGODKI } from "../../server/laboratorij.js";
+import { migrateLab, labUporaba, mountLab, NACINI, DOGODKI } from "../../server/orodja/laboratorij.js";
 
 test("every guided experiment is a real lab experiment with complete steps", async () => {
   // Vsak vodeni poskus ima igro (spodaj IGRA ali test/laboratorij/vodeno/<ključ>.js), ki ga v brskalniku odigra do konca.

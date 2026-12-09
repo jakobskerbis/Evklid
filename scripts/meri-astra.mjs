@@ -70,7 +70,7 @@ const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
 const { callMaxUsd } = await import("../server/meje-ai.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 
 const nastavitve = (p) => normalizeSettings({ ...p.profil, solving_mode: "A" });
 const { model, max_tokens } = modeParams(NACIN);

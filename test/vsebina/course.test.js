@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { pathKeyFor } from "../../server/curriculum.js";
 
 const uni = { educational_track: "UNIVERZA", study_program: "UM-FKKT-KI", curriculum_level: "1. letnik" };

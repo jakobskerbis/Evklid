@@ -1,4 +1,4 @@
-// Mnenje člana pilota (server/pilot-mnenja.js): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?«
+// Mnenje člana pilota (server/pilot/pilot-mnenja.js): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?«
 // in ločeno stikalo za objavo brez imena (privzeto izklopljeno; mlajšim od 15 let ga strežnik ne ponudi).
 // Aplikacija vpraša sama največ enkrat na teden in samo na Učni poti ali v zavihku Jaz, ko ni odprto nobeno okno
 // (nikoli med nalogo, preizkusom ali testom s časom). Vedno dostopno: Jaz → »Povej mnenje«.
@@ -217,7 +217,7 @@ export function openOpinion() {
   $("[data-star]", dlg)?.focus();
 }
 
-// Skrbnik (Račun): seznam mnenj brez imen (server/pilot-mnenja.js opinionsReport).
+// Skrbnik (Račun): seznam mnenj brez imen (server/pilot/pilot-mnenja.js opinionsReport).
 export async function renderOpinionsAdmin(box, { api }) {
   if (!box) return;
   let r;

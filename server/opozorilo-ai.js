@@ -3,7 +3,7 @@
 // EVKLID_OPOZORILO_AI_USD (privzeto 3 $; 0 ali manj = izklopljeno), pošlje naslovom iz EVKLID_ADMIN_EMAILS e-mail
 // (ob neuspehu poskusi znova ob naslednjem pregledu); še enega, ko poraba istega dne doseže VISOKO-kratnik meje ali
 // ko j mejo med dnem spremeni in je nova presežena. Nič ne ustavi: meje AI ostanejo, kot so.
-// Strošek meritve po objavi (server/meritev-po-objavi.js) ima svojo knjigo in tu ni štet.
+// Strošek meritve po objavi (server/pilot/meritev-po-objavi.js) ima svojo knjigo in tu ni štet.
 // Javno na /healthz/stanje (aiStrosek) je samo, ali je meja danes presežena in od kdaj, brez zneska; Straža
 // (scripts/straza.mjs) ob novem preseganju pade, da opozorilo pride tudi po GitHubu.
 import { BRAND } from "./brand.js";

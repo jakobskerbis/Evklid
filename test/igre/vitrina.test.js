@@ -6,8 +6,8 @@ import { KNOWLEDGE } from "../../public/zbirke.js";
 import fs from "node:fs";
 import path from "node:path";
 import { shareCardModel, shareCardSvg, textWidth } from "../../public/deli-kartico.js";
-import { Leagues } from "../../server/leagues.js";
-import { dayOf } from "../../server/vitrina.js";
+import { Leagues } from "../../server/igre/leagues.js";
+import { dayOf } from "../../server/igre/vitrina.js";
 import SL from "../../public/i18n/sl.js";
 
 // Predmeta s temo (pogled »preglej« pokaže temo in datum) in še en predmet za vitrino.

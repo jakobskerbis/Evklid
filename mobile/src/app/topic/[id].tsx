@@ -112,7 +112,7 @@ export default function Topic() {
         {L.unit ? <Text style={{ color: th.muted, fontWeight: "600" }}>{L.unit}</Text> : null}
         <Title size={26}>{L.name}</Title>
         {L.goals ? <Body muted>{L.goals}</Body> : null}
-        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/reports.js). */}
+        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/pilot/reports.js). */}
         <Pressable
           onPress={() => setReporting(true)}
           disabled={reported}

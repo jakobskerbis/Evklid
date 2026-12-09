@@ -10,7 +10,7 @@ import { createTutor } from "../../sim/tutor.js";
 import { runConversation } from "../../sim/run.js";
 import { summarize, compare, markdownReport, htmlReport, transcriptMarkdown } from "../../sim/report.js";
 import { CRITERIA } from "../../sim/rubric.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 test("personas: unique ids, complete fields, settings survive normalization", () => {
   assert.equal(new Set(PERSONAS.map((p) => p.id)).size, PERSONAS.length);

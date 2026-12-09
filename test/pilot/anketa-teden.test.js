@@ -5,8 +5,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { migrateAccounts } from "../../server/accounts/schema.js";
-import { Schedules, nowParts } from "../../server/schedule.js";
-import { createAnketa, tretjeVprasanje } from "../../server/anketa-teden.js";
+import { Schedules, nowParts } from "../../server/orodja/schedule.js";
+import { createAnketa, tretjeVprasanje } from "../../server/pilot/anketa-teden.js";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 
 const DAY = 86400000;

@@ -5,7 +5,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { inMagnet, shouldClose, velocity, addSample, MAGNET_R } from "../../public/magnet.js";
 
-// Prijave napak (server/reports.js, public/prijave.js): »Prijavi napako« v lekciji, skrbnikova prijava
+// Prijave napak (server/pilot/reports.js, public/prijave.js): »Prijavi napako« v lekciji, skrbnikova prijava
 // iz klepeta, seznam za skrbnika. Brez računov je skrbnik računalnik, kjer teče strežnik (127.0.0.1);
 // zahteva prek posrednika (X-Forwarded-For) ni.
 const REPLY = 'Pitagorov izrek: $a^2 + b^2 = c^2$.\n<<META subject=MAT topic="pitagorov izrek" error=0 mode=A flag=none done=0>>';

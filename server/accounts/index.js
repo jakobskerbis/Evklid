@@ -5,17 +5,17 @@ import { neprimernoIme, NEPRIMERNO_IME } from "../ime-oznaka.js";
 import crypto from "node:crypto";
 import "../env.js";
 import { BRAND, LEGACY } from "../brand.js";
-import { isLocalRequest } from "../feedback.js";
+import { isLocalRequest } from "../pilot/feedback.js";
 import express from "express";
 import { migrateAccounts } from "./schema.js";
 import { hashPassword, verifyPassword, needsRehash, fakeVerify, unusablePasswordHash, randomToken, sha256, readCookie, Sessions, setSessionCookie, clearSessionCookie, Throttle } from "./auth.js";
 import { audit, detachAudit, ensureAuditTable } from "../dnevnik-dostopov.js";
 import { openMessage } from "../db.js";
-import { openReport } from "../reports.js";
+import { openReport } from "../pilot/reports.js";
 import { unseal, auditSecret, openFlag, UNREADABLE } from "../crypto-polje.js";
 import { createHmac } from "node:crypto";
 import { exportOtherTables } from "../zasebnost.js";
-import { pilotSummary, pilotWtp, endAccountPilot, adultParent } from "../pilot-naloge.js";
+import { pilotSummary, pilotWtp, endAccountPilot, adultParent } from "../pilot/pilot-naloge.js";
 import { aiCapFromNetEur, vatRateFor, eurVatFor } from "./plans.js";
 import { migratePredprijava, predprijavaView, setPredprijava } from "./predprijava.js";
 import { isPilotParent, isOwnerParent, pilotEndMs, emailList, privilegedEmail, PILOT_PROFILES, PILOT_LOCK_PROFILES, pilotLastDay } from "./pilot-meja.js";
@@ -29,9 +29,9 @@ import { mountWithdrawal, contractsFor } from "../placila/odstop.js";
 import { buildWeeklyReport, weekKey, isSendTime } from "./weekly.js";
 import { buildGoalReminder, reminderDays, isReminderTime, ljNow, vadilDanes } from "./goal-reminder.js";
 import { Devices, deviceLabel, deviceWarnLimit } from "./devices.js";
-import { cleanText } from "../settings.js";
+import { cleanText } from "./settings.js";
 import { Usage, BLOCK_TEXT } from "../usage.js";
-import { USTNO_QUESTIONS } from "../ustno.js";
+import { USTNO_QUESTIONS } from "../orodja/ustno.js";
 import { NOPAY_USD, nopayPoolUsd } from "../meje-ai.js";
 import { promoConfig, createPromo } from "./promo.js";
 import { minAgeOf, ageOn, parseBirthDate, ADULT_AGE, MIN_HOLDER_AGE, BIRTH_MISSING_PAY, SELF_CONSENT_PREFIX } from "./age.js";
@@ -50,12 +50,12 @@ import { stopnja, rang, STOPNJE } from "../../public/stopnja.js";
 import { mountGifts } from "../placila/darila.js";
 import { mountGuarantee, purgeOldGuarantees, guaranteeAdvertised, GUARANTEE } from "../placila/garancija.js";
 import { mountPodari } from "../placila/podari.js";
-import { Schedules, nowParts } from "../schedule.js";
-import { setSource } from "../rast.js";
+import { Schedules, nowParts } from "../orodja/schedule.js";
+import { setSource } from "../pilot/rast.js";
 import { parentFromMeta, unmatchedRecorder } from "./ponoven-id.js";
-import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, ensureInviteUses, claimInvite, createInviteLimiter, MIN_CODE, MAX_CODE } from "../vabila.js";
-import { norm as normInvite } from "../vabila-kode.js";
-import { setInviteSecret } from "../vabila-kode.js";
+import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, ensureInviteUses, claimInvite, createInviteLimiter, MIN_CODE, MAX_CODE } from "./vabila.js";
+import { norm as normInvite } from "./vabila-kode.js";
+import { setInviteSecret } from "./vabila-kode.js";
 import { appMark } from "../mobile/trgovina.js";
 import { simplePage } from "../jedro/ni-strani.js";
 
@@ -94,8 +94,8 @@ export function mountAccounts(app, store, opts = {}) {
 
   const db = store.db;
   migrateAccounts(db);
-  ensureInviteUses(db); // porabljene kode vabila v pilot (#751, server/vabila.js)
-  setInviteSecret(auditSecret(db)); // zgoščene kode vabila: HMAC s strežniško skrivnostjo (server/vabila-kode.js)
+  ensureInviteUses(db); // porabljene kode vabila v pilot (#751, server/accounts/vabila.js)
+  setInviteSecret(auditSecret(db)); // zgoščene kode vabila: HMAC s strežniško skrivnostjo (server/accounts/vabila-kode.js)
   migrateBilling(db);
   migratePredprijava(db);
   const aiUsage = new Usage(db);
@@ -460,7 +460,7 @@ export function mountAccounts(app, store, opts = {}) {
     endRevokedInvites();
     return db.prepare(`DELETE FROM kv WHERE ${like} AND substr(key, -7) <> ?`).run(new Date(now).toISOString().slice(0, 7)).changes;
   }
-  // Koda člana je bila umaknjena iz EVKLID_VABILA (j člana izključi): kot skrbnikov »Odstrani« (server/pilot-naloge.js)
+  // Koda člana je bila umaknjena iz EVKLID_VABILA (j člana izključi): kot skrbnikov »Odstrani« (server/pilot/pilot-naloge.js)
   // odpadejo oznaka pilota (naloge, »Povej mnenje«, seznam skrbnika) in fotografije pilota; meja plačanega paketa
   // odpade že sama (pilot-meja.js isPilotParent). Ob zagonu in vsakih 30 min (purgePilotKv). Vrne število računov.
   // Enkratno (#819): koda odpade z računa (pilot_invite_hash/at = NULL), zato naslednje čiščenje računa ne najde več in
@@ -1140,7 +1140,7 @@ export function mountAccounts(app, store, opts = {}) {
     next();
   });
 
-  // Izvoz in stanje prijav (server/reports.js): brez seje s ključem ali na računalniku s strežnikom; s sejo gredo skozi
+  // Izvoz in stanje prijav (server/pilot/reports.js): brez seje s ključem ali na računalniku s strežnikom; s sejo gredo skozi
   // preverjanje spodaj (zaklep računa, OWNER_ONLY), da otrok na skrbnikovi napravi ne vidi prijav mimo zaklepa.
   // Pred potrditvijo e-naslova (#747) tudi pridružitve, kjer drugi vidijo ime profila (pregled 2, P3): razred (urnik in
   // liga), šola, prenos profila, skupina prijateljev in kviz v živo.
@@ -2072,9 +2072,9 @@ export function mountAccounts(app, store, opts = {}) {
         ai_month: aiUsage.studentMonth(c.id),
         devices: devices.recent(c.id),
         has_password: locks.hasPassword(c.id),
-        pilot: pilotSummary(db, c.id), // naloge za pilot: član? koliko fotografij je shranjenih (server/pilot-naloge.js)
+        pilot: pilotSummary(db, c.id), // naloge za pilot: član? koliko fotografij je shranjenih (server/pilot/pilot-naloge.js)
       })),
-      // Pilot: vprašanje »Ali bi za Evklid plačali?« 14 dni po začetku (samo polnoleten imetnik, server/pilot-ucinek.js).
+      // Pilot: vprašanje »Ali bi za Evklid plačali?« 14 dni po začetku (samo polnoleten imetnik, server/pilot/pilot-ucinek.js).
       pilot_wtp: pilotWtp(db, p),
       // Predprijava na naročnino (server/accounts/predprijava.js): null = ne ponudi, sicer { on }.
       predprijava: predprijavaView(p, predprijavaCtx(p)),
@@ -2270,7 +2270,7 @@ export function mountAccounts(app, store, opts = {}) {
       consents: q("SELECT * FROM consents WHERE parent_id = ?", p.id),
       children: children(p.id).map((c) => ({
         ...c,
-        vir: db.prepare("SELECT vir FROM students WHERE id = ?").get(c.id)?.vir ?? null, // od kod je profil prišel (server/rast.js)
+        vir: db.prepare("SELECT vir FROM students WHERE id = ?").get(c.id)?.vir ?? null, // od kod je profil prišel (server/pilot/rast.js)
         conversations: store.listConversations(c.id).map((conv) => ({
           ...conv,
           // Šifrirana besedila (server/crypto-polje.js) gredo v izvoz odšifrirana.
@@ -2289,7 +2289,7 @@ export function mountAccounts(app, store, opts = {}) {
         topics: q("SELECT * FROM topic_state WHERE student_id = ?", c.id),
         tasks: q("SELECT topic_id, mode, level, attempts, hint_used, solved, first_try_correct, last_answer, created_at, answered_at FROM tasks WHERE student_id = ?", c.id),
         xp: q("SELECT amount, reason, created_at FROM xp_events WHERE student_id = ?", c.id),
-        // Prijave napak (server/reports.js): tudi opomba učenca so njegovi podatki.
+        // Prijave napak (server/pilot/reports.js): tudi opomba učenca so njegovi podatki.
         reports: q("SELECT message_id, reason, note, question, answer, device, created_at FROM message_reports WHERE student_id = ?", c.id).map(openReport),
         lesson_reports: (() => {
           try {
@@ -2305,7 +2305,7 @@ export function mountAccounts(app, store, opts = {}) {
             return [];
           }
         })(),
-        // Naloge za člane pilota (server/pilot-naloge.js): ocene, opombe, anketa; sama fotografija (če je shranjena) je v data.other.pilot_photos.
+        // Naloge za člane pilota (server/pilot/pilot-naloge.js): ocene, opombe, anketa; sama fotografija (če je shranjena) je v data.other.pilot_photos.
         // Vsak del posebej (docs/izbris-izvoz.md, najdba 3): manjkajoča tabela ali ena pokvarjena vrstica ne skrije ostalega.
         pilot: (() => {
           const del = (fn) => {
@@ -2333,7 +2333,7 @@ export function mountAccounts(app, store, opts = {}) {
             survey: del(() => q("SELECT answers, created_at FROM pilot_survey WHERE student_id = ?", c.id)),
           };
         })(),
-        // Mnenja člana pilota (server/pilot-mnenja.js): ocena, besedili, razred ali letnik in dovoljenje za objavo.
+        // Mnenja člana pilota (server/pilot/pilot-mnenja.js): ocena, besedili, razred ali letnik in dovoljenje za objavo.
         pilot_opinions: (() => {
           try {
             return q("SELECT label, stars, liked, bothers, grade, publish, consent, lang, created_at FROM pilot_mnenja WHERE student_id = ?", c.id).map((r) => ({ ...r, liked: unseal(r.liked), bothers: unseal(r.bothers) }));
@@ -2341,7 +2341,7 @@ export function mountAccounts(app, store, opts = {}) {
             return [];
           }
         })(),
-        // Igre (server/games.js, server/daily-puzzle.js); tabele morda še ne obstajajo.
+        // Igre (server/igre/games.js, server/igre/daily-puzzle.js); tabele morda še ne obstajajo.
         games: Object.fromEntries(
           [
             ["scores", "SELECT game, best, plays, tier, correct, wrong, cleared, updated_at FROM game_scores WHERE student_id = ?"],
@@ -2381,7 +2381,7 @@ export function mountAccounts(app, store, opts = {}) {
             return [];
           }
         })(),
-        // Mnenja in pogovor za povratne informacije (server/feedback.js).
+        // Mnenja in pogovor za povratne informacije (server/pilot/feedback.js).
         feedback: (() => {
           try {
             return q("SELECT kind, name, ratings, recommend, good, bad, ideas, interview, lang, device, screen, created_at FROM feedback WHERE student_id = ?", c.id).map((f) => ({
@@ -2677,7 +2677,7 @@ export function mountAccounts(app, store, opts = {}) {
     const under15 = now - year <= 15; // previdno: v letu 15. rojstnega dne še štejemo kot mlajšega od 15
     const s = store.createStudent(name, req.body?.settings);
     db.prepare("UPDATE students SET parent_id = ?, birth_year = ? WHERE id = ?").run(p.id, year, s.id);
-    setSource(db, s.id, req.body?.vir); // od kod je prišel (server/rast.js)
+    setSource(db, s.id, req.body?.vir); // od kod je prišel (server/pilot/rast.js)
     db.prepare("INSERT INTO consents (parent_id, student_id, child_birth_year, under_15, version, text, parent_email) VALUES (?, ?, ?, ?, ?, ?, ?)").run(
       p.id,
       s.id,

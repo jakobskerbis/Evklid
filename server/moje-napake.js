@@ -11,7 +11,7 @@ import { hasGenerator } from "./practice/index.js";
 
 export const mojeNapakeOn = () => process.env.EVKLID_MOJE_NAPAKE === "1";
 export const NAPAKE = { dni: 60, naVrstiDni: 2, odpravaDni: 1, najvec: 50 };
-// Samo vaja in ponavljanje (kot server/pilot-meritve.js PRACTICE): test predznanja, uvrstitev in »Tega še ne znam« niso
+// Samo vaja in ponavljanje (kot server/pilot/pilot-meritve.js PRACTICE): test predznanja, uvrstitev in »Tega še ne znam« niso
 // napake, tekmovanja in poskusni izpiti pa pravilnosti do konca ne pokažejo (progress.js, contest vrne le »saved«).
 // Test iz priprave (mode test) šteje kot pri obvladanju teme ne (progress.js checkMastery), zato tudi tu ne.
 export const NAPAKE_NACINI = ["practice", "review", "list"];

@@ -1,9 +1,9 @@
-// Šole, učitelji, licence in razredne naloge (server/schools.js).
+// Šole, učitelji, licence in razredne naloge (server/accounts/schools.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { schoolAccess, schoolMembership } from "../../server/schools.js";
+import { schoolAccess, schoolMembership } from "../../server/accounts/schools.js";
 
 const YEAR = new Date().getFullYear();
 const TOPIC = "MAT-OS-7/razsirjanje-in-krajsanje-ulomkov";

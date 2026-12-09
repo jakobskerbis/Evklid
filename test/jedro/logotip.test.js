@@ -50,7 +50,7 @@ test("logo: every HTML page links the icon with a cache-busting ?v=", () => {
     assert.match(html, /rel="icon"[^>]+href="\/icons\/[\w.-]+\?v=/, `${f}: <link rel="icon"> z ?v=`);
     assert.ok(!/href="\/icons\/(favicon\.svg|icon-192\.png|apple-touch-icon\.png)"/.test(html), `${f}: ikona brez ?v=`);
   }
-  const gate = read("server/gate.js").toString();
+  const gate = read("server/accounts/gate.js").toString();
   assert.ok(gate.includes('rel="icon"') && gate.includes("apple-touch-icon.png?v="), "prijavna stran ima ikono z ?v=");
 });
 

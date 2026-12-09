@@ -7,7 +7,7 @@
 // Zagon v lupini Renderja (tam je ključ API): node scripts/meri-model.mjs [vprašanj na način, privzeto 5, od 2 do 10]
 import { buildSystemPrompt } from "../server/prompt.js";
 import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
-import { normalizeSettings } from "../server/settings.js";
+import { normalizeSettings } from "../server/accounts/settings.js";
 import { SETTINGS_TOOLS } from "../server/chat-settings.js";
 import { createStreamFilter } from "../server/meta.js";
 
