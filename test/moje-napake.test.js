@@ -15,10 +15,11 @@ function setup() {
   const store = openDb(":memory:");
   const p = new Progress(store);
   const s = store.createStudent("Ana");
-  const add = (topic, level, ok, daysAgo, mode = "practice") =>
+  // last: zadnji odgovor (privzeto napačen 7 oz. pravilen 5); solved: naloga rešena; hint: namig ali pomoč
+  const add = (topic, level, ok, daysAgo, { mode = "practice", hint = 0, solved = ok ? 1 : 0, last = ok ? "5" : "7" } = {}) =>
     store.db
-      .prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, attempts, first_try_correct, last_answer, created_at) VALUES (?,?,?,?,?,1,?,?,?)")
-      .run(s.id, topic, mode, level, JSON.stringify({ text: `Naloga ${topic} ${level}`, answer: { type: "number", value: 5 }, solution: "SKRITO" }), ok ? 1 : 0, ok ? "5" : "7", sql(NOW - daysAgo * DAN)).lastInsertRowid;
+      .prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, attempts, hint_used, solved, first_try_correct, last_answer, created_at) VALUES (?,?,?,?,?,1,?,?,?,?,?)")
+      .run(s.id, topic, mode, level, JSON.stringify({ text: `Naloga ${topic} ${level}`, answer: { type: "number", value: 5 }, solution: "SKRITO" }), hint, solved, ok ? 1 : 0, last, sql(NOW - daysAgo * DAN)).lastInsertRowid;
   return { store, p, s, add };
 }
 
@@ -63,6 +64,28 @@ test("po temi: ena vrstica na temo z zadnjo odprto napako in številom napak; fi
   assert.deepEqual(mojeNapake(p, s.id, { now: NOW, topicId: B }).napake.map((x) => x.topicId), [B]);
 });
 
+test("test predznanja, uvrstitev in tekmovanje niso napake; neznana tema ne prikaže ničesar", () => {
+  const { p, s, add, store } = setup();
+  for (const mode of ["pretest", "placement", "contest", "test"]) add(A, 2, false, 4, { mode });
+  assert.equal(mojeNapake(p, s.id, { now: NOW }).skupaj, 0);
+  add("MAT-OS-8/ni-take-teme", 2, false, 4);
+  assert.equal(mojeNapake(p, s.id, { now: NOW }).skupaj, 0);
+  add(A, 2, false, 4, { mode: "list" });
+  assert.equal(mojeNapake(p, s.id, { now: NOW }).skupaj, 1);
+  assert.ok(store);
+});
+
+test("pravilen odgovor z namigom napake ne odpravi; rešena naloga ne pokaže pravilnega odgovora kot učenčevega", () => {
+  const { p, s, add } = setup();
+  add(A, 2, false, 5, { solved: 1, last: "5" }); // napačno v 1. poskusu, nato pravilno v 2.
+  add(A, 2, true, 3, { hint: 1 });
+  const r = mojeNapake(p, s.id, { now: NOW });
+  assert.equal(r.skupaj, 1);
+  assert.equal(r.napake[0].tvojOdgovor, null);
+  add(A, 2, false, 6, { solved: 0, last: "8" });
+  assert.equal(mojeNapake(p, s.id, { now: NOW }).napake[0].napak, 2);
+});
+
 test("pot /moje-napake: brez stikala 404; s stikalom samo za svojega učenca", async () => {
   const store = openDb(":memory:");
   const app = createApp(store, { streamFn: async () => ({ content: [], text: "", stopReason: "end_turn" }) });
@@ -81,6 +104,7 @@ test("pot /moje-napake: brez stikala 404; s stikalom samo za svojega učenca", a
     const ok = await call(`/api/students/${s.id}/moje-napake?topic=${encodeURIComponent(A)}`);
     assert.equal(ok.status, 200);
     assert.deepEqual(ok.body, { napake: [], naVrsti: 0, skupaj: 0 });
+    assert.deepEqual((await call(`/api/students/${s.id}/moje-napake?topic=ni-teme`)).body, { napake: [], naVrsti: 0, skupaj: 0 });
     assert.notEqual((await call(`/api/students/999999/moje-napake`)).status, 200);
   } finally {
     if (prej === undefined) delete process.env.EVKLID_MOJE_NAPAKE;

@@ -2330,7 +2330,8 @@ export function createApp(store, opts = {}) {
     if (!mojeNapakeOn()) return res.status(404).json({ error: "Ni na voljo." });
     const s = loadStudent(req, res);
     if (!s) return;
-    const topicId = req.query.topic && getTopic(String(req.query.topic)) ? String(req.query.topic) : null;
+    const topicId = req.query.topic ? String(req.query.topic) : null;
+    if (topicId && !getTopic(topicId)) return res.json({ napake: [], naVrsti: 0, skupaj: 0 });
     res.json(mojeNapake(progress, s.id, { topicId }));
   });
 

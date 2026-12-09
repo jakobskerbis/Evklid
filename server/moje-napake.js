@@ -7,10 +7,13 @@
 // Takojšen popravek v isti vaji ne šteje, ker učenje pokaže šele priklic z zamikom.
 import { getTopic, localTopic } from "./curriculum.js";
 import { localName } from "./exams.js";
-import { publicTask } from "./practice/index.js";
+import { hasGenerator } from "./practice/index.js";
 
 export const mojeNapakeOn = () => process.env.EVKLID_MOJE_NAPAKE === "1";
 export const NAPAKE = { dni: 60, naVrstiDni: 2, odpravaDni: 1, najvec: 50 };
+// Samo vaja in ponavljanje (kot server/pilot-meritve.js PRACTICE): test predznanja, uvrstitev in »Tega še ne znam« niso
+// napake, tekmovanja in poskusni izpiti pa pravilnosti do konca ne pokažejo (progress.js, contest vrne le »saved«).
+export const NAPAKE_NACINI = ["practice", "review", "list"];
 
 const ms = (sql) => Date.parse(String(sql).replace(" ", "T") + "Z");
 const DAN = 86400000;
@@ -20,30 +23,36 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
   const od = new Date(now - NAPAKE.dni * DAN).toISOString().replace("T", " ").slice(0, 19);
   const rows = progress.db
     .prepare(
-      `SELECT id, topic_id, mode, level, payload, first_try_correct, last_answer, created_at FROM tasks
-       WHERE student_id = ? AND created_at >= ? AND first_try_correct IS NOT NULL ${topicId ? "AND topic_id = ?" : ""}
+      `SELECT id, topic_id, mode, level, first_try_correct, hint_used, solved, created_at FROM tasks
+       WHERE student_id = ? AND created_at >= ? AND first_try_correct IS NOT NULL
+         AND mode IN (${NAPAKE_NACINI.map(() => "?").join(",")}) ${topicId ? "AND topic_id = ?" : ""}
        ORDER BY id`,
     )
-    .all(...[studentId, od, topicId].filter((v) => v != null));
+    .all(...[studentId, od, ...NAPAKE_NACINI, topicId].filter((v) => v != null));
+  const naloga = progress.db.prepare("SELECT payload, last_answer FROM tasks WHERE id = ?");
   const ui = progress.uiLang(studentId);
   // Po temah: zadnja neodpravljena napaka, število napak in kdaj je bila tema nazadnje odpravljena.
   const teme = new Map();
   for (const r of rows) {
     const t = teme.get(r.topic_id) || { napake: [], zadnja: null };
     if (!r.first_try_correct) t.napake.push(r);
-    else
+    // Odpravi jo le pravilen prvi poskus brez namiga ali pomoči inštruktorja (markHelped nastavi hint_used).
+    else if (!r.hint_used)
       for (const n of t.napake)
         if (!n.odpravljena && r.level >= n.level && ms(r.created_at) - ms(n.created_at) >= NAPAKE.odpravaDni * DAN) n.odpravljena = true;
     teme.set(r.topic_id, t);
   }
   const out = [];
   for (const [id, t] of teme) {
+    // Tema, ki je ni več v načrtu ali nima generatorja, nima ponovitve: ne prikaži je.
+    if (!getTopic(id) || !hasGenerator(id)) continue;
     const odprte = t.napake.filter((n) => !n.odpravljena);
     if (!odprte.length) continue;
     const n = odprte[odprte.length - 1];
+    const row = naloga.get(n.id);
     let payload = null;
     try {
-      payload = JSON.parse(n.payload);
+      payload = JSON.parse(row.payload);
     } catch {
       payload = null;
     }
@@ -58,8 +67,9 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
       napak: odprte.length,
       naVrsti: starost >= NAPAKE.naVrstiDni * DAN,
       // Besedilo naloge in učenčev odgovor; rešitve ne, ker pride ponovitev kot nova podobna naloga.
-      naloga: payload?.answer ? { text: publicTask(payload).text, figure: payload.figure || null } : null,
-      tvojOdgovor: n.last_answer ?? null,
+      naloga: typeof payload?.text === "string" ? { text: payload.text, figure: payload.figure || null } : null,
+      // Zadnji odgovor je učenčev napačen le, dokler naloga ni rešena (pozneje je lahko že pravilen).
+      tvojOdgovor: n.solved ? null : row.last_answer ?? null,
     });
   }
   out.sort((a, b) => Number(b.naVrsti) - Number(a.naVrsti) || (a.createdAt < b.createdAt ? -1 : 1));
