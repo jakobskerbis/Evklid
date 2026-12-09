@@ -15,7 +15,7 @@ import { icon } from "../icons.js";
 import { zavrzi } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
@@ -24,6 +24,7 @@ import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visina
 import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
+import { izrisiOznako, mestoOznake, sirinaZnacke, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
@@ -633,6 +634,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     } else if (p.vrsta === "namig") {
       const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
       izrisiNamig(el, p, { vrstica: vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0 });
+    } else if (p.vrsta === "oznaka") {
+      izrisiOznako(el, p, { t, icon });
     } else if (p.vrsta === "naloga") {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
@@ -933,11 +936,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
   }
   const pregledPrepisov = samoBranje ? 0 : setInterval(() => (koren.isConnected ? prepisiVrsto() : clearInterval(pregledPrepisov)), 30_000);
+  const imenaOznak = Object.fromEntries(OZNAKE.map((v) => [v, imeOznake(v, t)])); // iskanje najde »ponovi« (funkcija 23)
   async function odpriKazalo() {
     const i = pogon.tekoca;
     const st = strani[i];
     let skok = null; // dotik strani v seznamu: najprej shrani urejeni jeziček, nato skoči
-    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje, brezRokopisa: !prepisDovoljen }), {
+    let skokY = null; // oznaka zapisa (funkcija 23): mesto na strani
+    const oznake = seznamOznak(strani).length ? htmlSeznamaOznak(strani, { esc, t, icon }) : "";
+    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje, brezRokopisa: !prepisDovoljen, oznake }), {
       t,
       esc,
       potrdi: t(samoBranje ? "zv.close" : "zv.save"),
@@ -948,21 +954,29 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
           const b = e.target.closest("[data-zv-na-stran]");
           if (!b) return;
           skok = Number(b.dataset.zvNaStran);
+          skokY = b.dataset.zvY != null ? Number(b.dataset.zvY) : null;
           d.querySelector("form").requestSubmit();
         });
         // iskanje (ideja 15): zadetki sproti (strani se normalizirajo enkrat, iskanje 120 ms po zadnji črki); Enter skoči
         // na prvi zadetek (ne shrani in ne zapre brez zadetka). Naloge na straneh se najdejo tudi po besedilu, ko se
         // njihove pole naložijo (pole, ki jih je stran že izrisala, so v pomnilniku).
+        // izrezi označenih delov strani (kar je označeno, ne le številka strani)
+        for (const cv of d.querySelectorAll("canvas[data-zv-izrez]")) {
+          const [si, id] = cv.dataset.zvIzrez.split(":");
+          const st = strani[Number(si)];
+          const p = st?.predmeti.find((x) => x.id === id);
+          if (p?.ob) narisiIzrez(cv, st, p.ob);
+        }
         const q = d.querySelector("input[name=q]");
         const zadetki = d.querySelector(".zv-iskanje-zadetki");
         const stevilo = d.querySelector("[data-zv-stevilo]");
         const telo = d.querySelector(".zv-kazalo-telo");
         const naloge = new Map();
-        let kaz = kazaloIskanja(strani, naloge, prepisi);
+        let kaz = kazaloIskanja(strani, naloge, prepisi, imenaOznak);
         // rokopis: spremenjene strani se prepišejo v ozadju, zadetki se ob vsakem novem prepisu osvežijo
         poPrepisu = () => {
           if (!d.isConnected) return;
-          kaz = kazaloIskanja(strani, naloge, prepisi);
+          kaz = kazaloIskanja(strani, naloge, prepisi, imenaOznak);
           if (q.value.trim()) poisci();
         };
         naloziPrepise();
@@ -1010,7 +1024,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         izrisiSlicice();
       }
     }
-    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
+    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok, skokY);
   }
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
   async function odpriPosnetek() {
@@ -1515,7 +1529,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
     return !!povecava;
   }
-  if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor });
+  if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor, obOznaci: oznaci });
   // izklop (funkcija 5): brez »Izračunaj« ob izboru (branje bi bilo zaman); graf, tabela, skica ostanejo
   if (nacinRezultata === "izklop") platno.querySelectorAll('.zv-izbor-okence [data-namen="racun"]').forEach((b) => (b.hidden = true));
 
@@ -1550,6 +1564,43 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       // okence se skrije: fokus na laso (tipkovnica ne izgubi mesta)
       if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
     }
+  }
+  // Oznaka zapisa (funkcija 23): značka nad izborom; ista oznaka na istem mestu se ne podvoji.
+  let merilo = null; // širina besedila značke (700 12px, kot v zvezek.css)
+  const sirinaOznake = (v) => {
+    merilo ||= document.createElement("canvas").getContext("2d");
+    merilo.font = "700 12px system-ui, sans-serif";
+    return sirinaZnacke(imeOznake(v, t), (s) => merilo.measureText(s).width);
+  };
+  // Ovire za značko: poteze in Evklidovi zapisi na strani (račun in korak ocenjeno po dolžini zapisa)
+  function ovireNaStrani(stran) {
+    const out = [];
+    for (const s of stran.poteze) {
+      const b = s.okvir;
+      if (b) out.push({ x0: b.x0 - 2, y0: b.y0 - 2, x1: b.x1 + 2, y1: b.y1 + 2 });
+    }
+    for (const p of stran.predmeti || []) {
+      if (p.vrsta === "oznaka") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + sirinaOznake(p.vnos), y1: p.y + p.v / 2 });
+      else if (Number.isFinite(p.w) && Number.isFinite(p.h)) out.push({ x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.h });
+      else if (Number.isFinite(p.v)) out.push({ x0: p.x, y0: p.y - p.v, x1: p.x + Math.max(60, String(p.vnos).length * p.v * 0.6), y1: p.y + p.v });
+    }
+    return out;
+  }
+  function oznaci(oz) {
+    const iz = pogon.izbor;
+    if (samoBranje || !iz || !jeOznaka(oz)) return;
+    const stran = strani[iz.i];
+    if (!stran) return;
+    const vOkencu = platno.querySelector(".zv-izbor-okence")?.contains(document.activeElement);
+    pogon.pocistiIzbor();
+    if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
+    const ob = [iz.okvir.x0, iz.okvir.y0, iz.okvir.x1, iz.okvir.y1].map((n) => Math.round(n * 10) / 10);
+    if (stran.predmeti.some((p) => p.vrsta === "oznaka" && p.vnos === oz && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    // značka na prosto mesto ob izboru (ne čez zapis nad njim ali čez druge značke)
+    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran) });
+    pogon.dodajPredmet(iz.i, { vrsta: "oznaka", id: noviId(), vnos: oz, c: comma ? 1 : 0, ...mesto });
+    D.toast(t("zv.tag.done", { ime: imeOznake(oz, t) }));
   }
   // Fokus ostane v okencu izbora (po barvi ali lepljenju se okence postavi znova).
   const fokusUredi = (sel = '[data-uredi="kopiraj"]') => {
@@ -1851,6 +1902,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       if (zivoEl) zivoEl.textContent = t("zv.result.shown");
       return pogon.zamenjajPredmet(p, pokazan);
     }
+    if (p.vrsta === "oznaka") return D.toast(t("zv.tag.remove")); // oznaka zapisa (funkcija 23): zbriše jo radirka
     if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
