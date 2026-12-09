@@ -1,8 +1,8 @@
-// Naloga iz pretekle pole, omenjena v klepetu (public/naloga-pole.js, j 19. 11. 2026): prepoznava omembe,
+// Naloga iz pretekle pole, omenjena v klepetu (public/naloga-pole/naloga-pole.js, j 19. 11. 2026): prepoznava omembe,
 // iskanje pole v katalogu in naloge v naši poli, ime datoteke izvirnika na ric.si.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, originalFiles, ricFileName, fileMatches, looksLikeRicFile } from "../../public/naloga-pole.js";
+import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, originalFiles, ricFileName, fileMatches, looksLikeRicFile } from "../../public/naloga-pole/naloga-pole.js";
 import { PAPERS_SI } from "../../server/izpiti/exam-papers-si.js";
 import { ourPaperIds, loadOurPaper } from "../../server/izpiti/our-papers.js";
 import { paperContext } from "../../server/instruktor/paper-context.js";

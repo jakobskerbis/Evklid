@@ -254,7 +254,7 @@ export function pilotState(db, studentId, { now = new Date() } = {}) {
     try {
       photos = db.prepare("SELECT s.cond FROM pilot_photos p JOIN pilot_scans s ON s.id = p.scan_id WHERE p.student_id = ? ORDER BY s.cond").all(studentId).map((r) => r.cond);
     } catch {}
-    // Dano dovoljenje za objavo mnenja (server/pilot/pilot-mnenja.js): aplikacija naloži public/mnenje.js, da ga bivši član
+    // Dano dovoljenje za objavo mnenja (server/pilot/pilot-mnenja.js): aplikacija naloži public/pilot/mnenje.js, da ga bivši član
     // lahko prekliče (GDPR čl. 7(3)); brez tega podatka se modul nečlanu ne naloži.
     let opinion = false;
     try {

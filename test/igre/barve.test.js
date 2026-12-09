@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { Avatars, ensureAvatarTables } from "../../server/igre/avatar.js";
-import { ITEM } from "../../public/avatar.js";
+import { ITEM } from "../../public/skupnost/avatar.js";
 
 // j, 29. 10. 2026: barve telesa so brezplačne, liki (predal kind) ostanejo nagrada iz iger.
 test("barve telesa so brezplačne, liki ne", () => {

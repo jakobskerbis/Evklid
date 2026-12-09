@@ -33,7 +33,7 @@ test("datumi: v slovenščini mesec v rodilniku (»23. novembra 2026«), drugje 
   assert.equal(dateText(d, "sl", { month: "long", year: "numeric" }), "november 2026", "brez dneva: imenovalnik");
   assert.equal(dateText(new Date("2026-11-30T23:30:00Z"), "sl", { day: "numeric", month: "long", timeZone: "UTC" }), "30. novembra");
   assert.equal(SL_MONTH.length, 12);
-  for (const f of ["public/account.js", "public/garancija-ui.js", "public/flashcards.js", "public/corner.js", "public/zapiski/zapiski.js", "public/pilot-naloge.js", "public/games/daily-view.js", "server/vsebina/gradiva.js", "server/vsebina/textbook-print.js", "server/vsebina/gradiva-vsebina.js"]) {
+  for (const f of ["public/racun/account.js", "public/placila/garancija-ui.js", "public/vaja/flashcards.js", "public/koticek/corner.js", "public/zapiski/zapiski.js", "public/pilot/pilot-naloge.js", "public/games/daily-view.js", "server/vsebina/gradiva.js", "server/vsebina/textbook-print.js", "server/vsebina/gradiva-vsebina.js"]) {
     const src = read(f);
     assert.ok(!/toLocaleDateString\([^)]*month: "long"/.test(src), `${f}: datum z mesecem prek dateText`);
     assert.match(src, /from "(\.\.?\/|(\.\.\/)+public\/)datum\.js"/, f);

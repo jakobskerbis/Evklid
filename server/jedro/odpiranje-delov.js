@@ -7,7 +7,7 @@ import { schoolStudents } from "../accounts/schools.js";
 import { adminStudentIds } from "../pilot/rast.js";
 import { MIN_STUDENTS } from "../igre/games.js";
 
-// Deli aplikacije, ki jih štejemo (public/app.js DEL_POGLEDA in public/uci-se.js morata imeti iste oznake).
+// Deli aplikacije, ki jih štejemo (public/app.js DEL_POGLEDA in public/ucenje/uci-se.js morata imeti iste oznake).
 export const DELI = ["lekcije", "vadnica", "instruktor", "svet3d", "laboratorij", "igre"];
 export const MAX_DNI = 120; // brisanje: server/varnost/zasebnost.js runRetention (dnevno) in ob poročilu
 const DAY = 86400000;

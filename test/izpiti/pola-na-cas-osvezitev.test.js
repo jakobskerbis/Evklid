@@ -7,12 +7,12 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { maturaDatum } from "../../public/goal-data.js";
+import { maturaDatum } from "../../public/napredek/goal-data.js";
 
 const src = (f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
 
 test("oznaka odprte pole ima v app.js in vadnica.js isti ključ", () => {
-  const vad = src("vadnica.js").match(/const SIM_OPEN = "([^"]+)"/)?.[1];
+  const vad = src("vaja/vadnica.js").match(/const SIM_OPEN = "([^"]+)"/)?.[1];
   assert.ok(vad?.startsWith("evklid."));
   assert.ok(src("app.js").includes(`sessionStorage.getItem("${vad}")`));
 });

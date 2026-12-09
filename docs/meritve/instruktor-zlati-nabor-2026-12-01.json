@@ -186,9 +186,9 @@
      "public/i18n/ui/hr.json",
      "public/i18n/ui/hu.json",
      "public/i18n/ui/it.json",
-     "public/pilot-naloge.js",
-     "public/pilot-vrstni-red.js",
-     "public/vabilo.js"
+     "public/pilot/pilot-naloge.js",
+     "public/pilot/pilot-vrstni-red.js",
+     "public/strani/vabilo.js"
     ],
     "pravilo_poziva": {
      "vrstica": 98,
@@ -211,9 +211,9 @@
      "public/i18n/ui/hr.json",
      "public/i18n/ui/hu.json",
      "public/i18n/ui/it.json",
-     "public/pilot-naloge.js",
-     "public/pilot-vrstni-red.js",
-     "public/vabilo.js"
+     "public/pilot/pilot-naloge.js",
+     "public/pilot/pilot-vrstni-red.js",
+     "public/strani/vabilo.js"
     ],
     "pravilo_poziva": {
      "vrstica": 98,

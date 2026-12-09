@@ -16,7 +16,7 @@ test("CSS: no tap highlight anywhere, links have no callout or drag; zagon.js lo
   const k3 = fs.readFileSync(path.join(PUB, "3d/3d.css"), "utf8");
   assert.match(k3, /html \{ -webkit-tap-highlight-color: transparent; \}/);
   assert.match(k3, /@media \(pointer: coarse\) \{ \.k3 a\[href\] \{ -webkit-touch-callout: none; -webkit-user-drag: none; \} \}/);
-  assert.match(fs.readFileSync(path.join(PUB, "zagon.js"), "utf8"), /^import "\.\/dotik\.js";/m);
+  assert.match(fs.readFileSync(path.join(PUB, "zagon.js"), "utf8"), /^import "\.\/vmesnik\/dotik\.js";/m);
 });
 
 const require = createRequire(import.meta.url);
@@ -59,7 +59,7 @@ test("touch long-press on a link: context menu and drag are blocked; mouse keeps
         },
         [id, pointerType, type],
       );
-    await p.waitForFunction(() => performance.getEntriesByName(new URL("/dotik.js", location).href).length > 0);
+    await p.waitForFunction(() => performance.getEntriesByName(new URL("/vmesnik/dotik.js", location).href).length > 0);
     assert.equal(await press("k", "touch", "contextmenu"), true, "dotik: meni povezave");
     assert.equal(await press("k", "touch", "dragstart"), true, "dotik: vlečenje povezave");
     assert.equal(await press("p", "touch", "contextmenu"), false, "dotik izven povezave ostane");

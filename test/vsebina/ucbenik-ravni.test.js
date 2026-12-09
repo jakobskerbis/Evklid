@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { listBooks } from "../../server/vsebina/textbook.js";
-import { predmetiNaRavni, knjigaNaRavni } from "../../public/ucbenik-ravni.js";
+import { predmetiNaRavni, knjigaNaRavni } from "../../public/ucenje/ucbenik-ravni.js";
 
 const books = listBooks({ system: "SI" });
 const subjects = [...new Map(books.map((b) => [b.subject, b.subjectName])).entries()];

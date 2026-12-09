@@ -1,4 +1,4 @@
-// Poštene oznake vsebine (N-03, server/vsebina/oznake-vsebine.js, public/oznake-vsebine.js): nobena oznaka brez dokaza v podatkih.
+// Poštene oznake vsebine (N-03, server/vsebina/oznake-vsebine.js, public/ucenje/oznake-vsebine.js): nobena oznaka brez dokaza v podatkih.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -151,7 +151,7 @@ test("API: lekcija in pola vrneta oznake", async () => {
 test("izris: samo znane oznake z dokazom; brez strokovnega pregleda vedno pove, da ga ni", async () => {
   globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
   await import("../../public/i18n.js");
-  const { oznakeHtml } = await import("../../public/oznake-vsebine.js");
+  const { oznakeHtml } = await import("../../public/ucenje/oznake-vsebine.js");
   assert.equal(oznakeHtml(null), "");
   assert.equal(oznakeHtml([{ id: "dokazano" }]), "");
   assert.equal(oznakeHtml([{ id: "strojno" }]), ""); // brez števila korakov ni oznake

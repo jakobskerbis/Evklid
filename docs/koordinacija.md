@@ -67,7 +67,7 @@ Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v živem
 **`prompts/system_prompt.md`:** vsaka sprememba se meri s tremi zagoni zlatega nabora pred njo in tremi po njej
 (j, #1252, `docs/zlati-nabor.md`). Predlog niti (j ga ni potrdil): naenkrat je odprt en sam PR na poziv.
 
-**Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/account.js`, `public/scan/solvecore.js`,
+**Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/racun/account.js`, `public/scan/solvecore.js`,
 `server/cas/worker.py`, `.github/workflows/*`): pred spremembo najava v živem delu z imeni funkcij. Manjše spremembe
 na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 

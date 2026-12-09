@@ -150,7 +150,7 @@ test("brez odgovora strežnika stran deluje brez cen in brez starosti", () => {
 });
 
 test("account.js: nov obiskovalec dobi pristajalno stran, znana naprava prijavo; Nazaj deluje", () => {
-  const src = readFileSync(new URL("../../public/account.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../public/racun/account.js", import.meta.url), "utf8");
   assert.match(src, /hashMode\(\) \|\| \(store\.get\(SEEN\) \? "login" : null\)/);
   assert.match(src, /store\.set\(SEEN, "1"\)/);
   assert.match(src, /addEventListener\("popstate"/);

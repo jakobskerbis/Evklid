@@ -7,7 +7,7 @@ import { buildSystemPrompt, systemBlocks } from "../../server/instruktor/prompt.
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { cacheKey } from "../../server/app.js";
 import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
-import { PROFILE_SETTINGS } from "../../public/settings-registry.js";
+import { PROFILE_SETTINGS } from "../../public/klepet/settings-registry.js";
 import { openDb } from "../../server/db.js";
 
 const dolzina = (p) => systemBlocks(p)[1].text.match(/Dolžina odgovorov: (.+)/)[1];

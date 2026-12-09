@@ -1,5 +1,5 @@
 // »Kaj še ne znam« na vrhu Napredka (P1-8, 2. del; j 25. 11. 2026): šibke teme z dokazom (napake, kje) in gumboma
-// Vadi (samo tema z generatorjem) in Ponovi lekcijo (samo tema z lekcijo). GET /api/students/:id/vrzeli, public/vrzeli.js.
+// Vadi (samo tema z generatorjem) in Ponovi lekcijo (samo tema z lekcijo). GET /api/students/:id/vrzeli, public/napredek/vrzeli.js.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -42,7 +42,7 @@ test("vrzeli: Napredek začne s karto »Kaj še ne znam«, app.js samo kliče mo
   const prog = html.slice(html.indexOf('id="view-progress"'));
   assert.ok(prog.indexOf('class="card vrzeli-card"') < prog.indexOf('id="prog-goal"'), "karta je na vrhu Napredka");
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
-  const vrstica = app.split("\n").find((l) => l.includes('import("./vrzeli.js")')) || "";
+  const vrstica = app.split("\n").find((l) => l.includes('import("./napredek/vrzeli.js")')) || "";
   for (const del of ["m.narisiVrzeli(state.student.id", 'setBack("path")', "openTopic(id)", "nextPractice()"]) assert.ok(vrstica.includes(del), del);
   assert.doesNotMatch(app, /p\.weak\.map/);
   const keys = ["vr.napake", "vr.kje", "vr.in", "vr.vadi", "vr.lekcija", "vr.prazno", ...["chat", "practice", "game", "lesson", "paper", "cards", "kviz", "scan", "lab", "atlas"].map((v) => `vr.vir.${v}`)];

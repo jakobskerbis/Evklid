@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
-import { privzetiCilj } from "../public/goal-data.js";
+import { privzetiCilj } from "../public/napredek/goal-data.js";
 import { Flashcards } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
@@ -485,7 +485,7 @@ export class Store {
     return row ? parseStudent(row) : null;
   }
   createStudent(name, settings = DEFAULT_SETTINGS) {
-    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z datumom roka (public/goal-data.js);
+    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z datumom roka (public/napredek/goal-data.js);
     // z izbranim ciljem je odločitev že sprejeta, zato mu Učna pot ponudbe ne pokaže.
     const izbran = settings?.goal !== undefined;
     let s = normalizeSettings(settings || {});

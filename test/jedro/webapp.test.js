@@ -88,7 +88,7 @@ test("manifest: barva sistemske vrstice sledi slogu (?barva=, ?ozadje=), nevelja
   });
   // theme.js in install.js ohranita drug drugemu parameter v povezavi do manifesta
   const theme = fs.readFileSync(path.join(PUB, "theme.js"), "utf8");
-  const inst = fs.readFileSync(path.join(PUB, "install.js"), "utf8");
+  const inst = fs.readFileSync(path.join(PUB, "vmesnik/install.js"), "utf8");
   assert.match(theme, /searchParams\.set\("barva"/);
   assert.match(inst, /searchParams\.set\("lang"/);
 });

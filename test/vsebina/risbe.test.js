@@ -310,12 +310,12 @@ test("drsnik: check-lesson preveri območje, korak, začetno vrednost, imena in 
 });
 
 test("drsnik: brskalnik in strežnik uporabljata isto kodo izrisa", async () => {
-  const skupna = await import("../../public/risbe-izris.js");
+  const skupna = await import("../../public/ucenje/risbe-izris.js");
   assert.equal(skupna.renderDrawing, renderDrawing);
   const koda = (f) => fs.readFileSync(path.join(import.meta.dirname, "..", "..", f), "utf8");
-  assert.match(koda("public/risbe-zive.js"), /import \{[^}]*renderDrawing[^}]*\} from "\.\/risbe-izris\.js"/);
-  assert.doesNotMatch(koda("public/risbe-izris.js"), /\b(document|window|require|process)\b|from "node:|from "\.\.\//, "izris teče v brskalniku: brez DOM, Node in datotek zunaj public/");
-  assert.match(koda("public/textbook.js"), /import\("\.\/risbe-zive\.js"\)/);
+  assert.match(koda("public/ucenje/risbe-zive.js"), /import \{[^}]*renderDrawing[^}]*\} from "\.\/risbe-izris\.js"/);
+  assert.doesNotMatch(koda("public/ucenje/risbe-izris.js"), /\b(document|window|require|process)\b|from "node:|from "\.\.\/\.\.\//, "izris teče v brskalniku: brez DOM, Node in datotek zunaj public/");
+  assert.match(koda("public/ucenje/textbook.js"), /import\("\.\/risbe-zive\.js"\)/);
   // Vzorčna lekcija: graf z drsnikoma k in n.
   const lekcija = koda("content/lessons/MAT-SS-1/linearna-funkcija.md");
   assert.match(lekcija, /^drsnik: k \|/m);

@@ -44,7 +44,7 @@ test("fits already: size is left alone (and an old size is cleared)", () => {
 });
 
 test("lesson and »Razloži drugače« both get fitted", () => {
-  const js = pub("textbook.js");
+  const js = pub("ucenje/textbook.js");
   // Lekcija in vsak korak, ki se izriše pozneje (#9: wireContent(box), nato wireContent(korak)).
   assert.match(js, /const wireContent = \(root\) => \{\n\s+wireFormulas\(root\);\n\s+prilagodiSirino\(root\);/);
   assert.match(js, /wireContent\(box\);/);
@@ -227,8 +227,8 @@ test("decimal comma in sim formulas has no gap (»0,041«, not »0, 041«); list
   // Izris s skupnim pravilom za vejico (public/mat/izris.js, vejica: true; enoten matematični zapis F1).
   // Ločilo jezika vmesnika najprej (decTeX: pri angleščini pika), nato skupno pravilo za vejico; demos.js uporablja isti tex.
   assert.match(pub("sim/kit.js"), /izrisi\(decTeX\(t\), \{ vejica: true \}\)/);
-  assert.match(pub("demos.js"), /import \{[^}]*\btex\b[^}]*\} from "\.\/sim\/kit\.js"/);
-  assert.doesNotMatch(pub("demos.js"), /izrisi\(/);
+  assert.match(pub("ucenje/demos.js"), /import \{[^}]*\btex\b[^}]*\} from "\.\.\/sim\/kit\.js"/);
+  assert.doesNotMatch(pub("ucenje/demos.js"), /izrisi\(/);
 });
 
 // Pregled 4. 11.: zložena formula ostane za bralnik zaslona in kopiranje izvirna (MathML in njegov TeX); klepet

@@ -127,7 +127,7 @@ export function notranjiGet(app, req, url, rokMs = ROK_MS) {
 export const varenJson = (s) => String(s).replace(/[<>&\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 
 // Naslovi poti, ki jih app.js ob odprtju Učne poti kliče za ta profil (public/app.js loadPath, refreshXp, refreshModes,
-// showLevelCard, public/schedule.js, public/pilot-naloge.js, public/anketa-teden.js). Pot (path) je že znana.
+// showLevelCard, public/napredek/schedule.js, public/pilot/pilot-naloge.js, public/pilot/anketa-teden.js). Pot (path) je že znana.
 function naslovi(s, pot) {
   const id = s.id;
   const st = s.settings || {};

@@ -9,11 +9,11 @@ import { WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
 const html = fs.readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
 const nav = html.match(/<nav class="tabs"[\s\S]*?<\/nav>/)[0];
 const tabs = [...nav.matchAll(/data-view="([\w-]+)"/g)].map((m) => m[1]);
-// Zavihki pogleda »Uči se« (Učbenik, Laboratorij, 3D svet, public/uci-se.js): inštruktor jih odpre posebej, okno je »Uči se«.
+// Zavihki pogleda »Uči se« (Učbenik, Laboratorij, 3D svet, public/ucenje/uci-se.js): inštruktor jih odpre posebej, okno je »Uči se«.
 const uciTabs = [...html.matchAll(/data-uci-tab="([\w-]+)"/g)].map((m) => m[1]);
 
 // Brez ukaza inštruktorju: klepet je inštruktor sam; Račun ima osebne in finančne podatke (inštruktor jih ne sme
-// odpirati, public/settings-registry.js); Mnenje je obrazec za odziv, ne orodje pri učenju.
+// odpirati, public/klepet/settings-registry.js); Mnenje je obrazec za odziv, ne orodje pri učenju.
 const NO_COMMAND = { chat: "inštruktor sam", account: "osebni in finančni podatki", feedback: "obrazec za mnenje", me: "seznam za odpiranje drugih pogledov (public/okna.js canFloat), ne okno" };
 
 test("every top tab has its own view (so it can open as a window)", () => {

@@ -507,7 +507,7 @@ async function step(p, name, fn) {
   }
 }
 const visible = (p, sel) => p.locator(sel).filter({ visible: true }).first();
-// Čestitka ob novi ravni XP (public/xp-fx.js) prekrije zaslon, dokler je učenec ne zapre.
+// Čestitka ob novi ravni XP (public/napredek/xp-fx.js) prekrije zaslon, dokler je učenec ne zapre.
 async function closeLevelUp(p) {
   if (!(await p.locator(".xp-cele").isVisible().catch(() => false))) return false;
   await screen(p, "nova-raven").catch(() => {});
@@ -547,7 +547,7 @@ async function barTab(p, view, opts) {
   await revealBar(p);
   return click(p, `#tabbar .tab[data-view="${view}"]`, opts);
 }
-// Učbenik, Laboratorij in 3D svet so zavihki pogleda »Uči se« (public/uci-se.js).
+// Učbenik, Laboratorij in 3D svet so zavihki pogleda »Uči se« (public/ucenje/uci-se.js).
 const UCI_TABS = ["textbook", "lab", "3d"];
 async function tab(p, view) {
   if (UCI_TABS.includes(view)) {
@@ -579,7 +579,7 @@ const currentView = (p) =>
     return (v?.id === "view-uci" ? [...v.querySelectorAll(".uci-pane")].find((x) => !x.hidden)?.id : v?.id) || "";
   });
 
-// Klobuk zgoraj levo: »Nadaljuj z učenjem« (public/quick-start.js). Nazaj zapre meni, vrstica odpre temo.
+// Klobuk zgoraj levo: »Nadaljuj z učenjem« (public/profil/quick-start.js). Nazaj zapre meni, vrstica odpre temo.
 async function quickStart(p) {
   await tab(p, "path");
   await click(p, ".topbar .brand", { wait: 300 });

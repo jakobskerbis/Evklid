@@ -1,4 +1,4 @@
-// »Nova raven!« (public/xp-fx.js levelUp) je okno brez polja: ne sme biti pod Evklidovo tipkovnico. Tipkovnica je nad
+// »Nova raven!« (public/napredek/xp-fx.js levelUp) je okno brez polja: ne sme biti pod Evklidovo tipkovnico. Tipkovnica je nad
 // okni (--z-tipkovnica 500 > --z-modal 100), da se da tipkati v oknih; okno ravni pa je bilo na 80, zato je bil gumb
 // »Nadaljuj« med vajo z odprto tipkovnico pod tipkami (posnetki naprav ipad-1024 ležeče, 7. 12. 2026: »pc-nova-raven«
 // 12× zapored, nadaljnji koraki niso mogli klikniti). Telefon in iPad na dotik ležeče.
@@ -45,7 +45,7 @@ for (const [ime, viewport] of [
       });
       await p.waitForFunction(() => document.body.classList.contains("tk-open") && document.querySelector(".tk:not([hidden])")?.getBoundingClientRect().height > 100);
       await p.evaluate(async () => {
-        const xp = await import("/xp-fx.js");
+        const xp = await import("/napredek/xp-fx.js");
         xp.celebrateXp({ total: 40, today: 40, goal: 500, level: 1 }, { total: 60, today: 60, goal: 500, level: 2 });
       });
       await p.waitForSelector(".xp-cele-card button", { timeout: 10000 });

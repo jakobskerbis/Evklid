@@ -1,5 +1,5 @@
 // A) Različica iz trgovine (Google Play, App Store) brez nakupa s kartico: User-Agent »EvklidApp/<različica> store«
-//    (mobile/src/app/web.tsx), splet skrije obrazce (public/pay-ui.js, account.js), strežnik zavrne nakup
+//    (mobile/src/app/web.tsx), splet skrije obrazce (public/placila/pay-ui.js, account.js), strežnik zavrne nakup
 //    (server/mobile/trgovina.js). APK (kanal »direct«) in starejše aplikacije brez kanala ostanejo, kot so.
 // B) Vrnitev v APK po plačilu v zavihku brskalnika: stran osveži stanje računa (evklid:spet, visibilitychange).
 import test from "node:test";
@@ -12,7 +12,7 @@ import { storeAppRequest } from "../../server/mobile/trgovina.js";
 
 // public/i18n.js po nalaganju nastavi jezik na document (kot test/poraba/meja-placilo.test.js).
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
-const { isStoreApp, markCheckout, checkoutPending, watchReturnFromPay, CHECKOUT_MAX_AGE } = await import("../../public/pay-ui.js");
+const { isStoreApp, markCheckout, checkoutPending, watchReturnFromPay, CHECKOUT_MAX_AGE } = await import("../../public/placila/pay-ui.js");
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const require = createRequire(import.meta.url);
@@ -239,7 +239,7 @@ test("splet v aplikaciji: trgovina brez nakupov, APK osveži Račun ob vrnitvi s
     // Kartica paketa pred testom z izmišljeno ponudbo (strežnik jo ponudi le ob testu v urniku).
     const passCard = (page) =>
       page.evaluate(async () => {
-        const m = await import("/pass-offer.js");
+        const m = await import("/placila/pass-offer.js");
         const el = document.createElement("div");
         const api = async () => ({ offer: { test: { name: "Ulomki", date: "2030-01-10" }, suggested: 7 }, passes: [{ days: 7, amount: 900, currency: "EUR" }] });
         await m.renderPassOffer(el, { api, studentId: 1, toast() {} });
@@ -356,7 +356,7 @@ test("javne strani: aplikacija iz trgovine brez cen, razdelka s cenami in /prene
       }
     }
     // Strani brez razdelka s cenami za Za starše ne pokvarijo skripte (#prices manjka).
-    assert.match(read("public/starsi.js"), /if \(!document\.getElementById\("prices"\)\) return;/);
+    assert.match(read("public/strani/starsi.js"), /if \(!document\.getElementById\("prices"\)\) return;/);
     // /o-evklidu na spletu ne pusti oznak v HTML (gredo skozi pogojne dele server/jedro/vidnost.js).
     assert.doesNotMatch((await get("/o-evklidu", { "user-agent": CHROME })).html, /ce:!?trgovina/);
     // Kratki poti /starsi in /garancija preusmerita na .html, ki ga nato pošlje vmesnik za trgovino.
@@ -426,7 +426,7 @@ test("theme.js in v-aplikaciji.js: aplikacija iz trgovine skrije povezave na cen
     vm.runInNewContext(read(file), ctx);
     return { store: classes.has("v-trgovini"), app: classes.has("v-aplikaciji"), css: styles.join("\n") };
   };
-  for (const file of ["public/theme.js", "public/v-aplikaciji.js"]) {
+  for (const file of ["public/theme.js", "public/strani/v-aplikaciji.js"]) {
     const store = run(file, STORE_UA);
     assert.ok(store.app && store.store, `${file}: oznaki v trgovini`);
     assert.match(store.css, /\.v-trgovini a\[href\*="#cene"\],\.v-trgovini a\[href\^="\/prenesi"\]\{display:none!important\}/, file);
@@ -439,7 +439,7 @@ test("theme.js in v-aplikaciji.js: aplikacija iz trgovine skrije povezave na cen
 });
 
 test("nova stopnja (level-up.js): v aplikaciji iz trgovine brez »Poglej pakete«", async () => {
-  const { renderWelcome } = await import("../../public/level-up.js");
+  const { renderWelcome } = await import("../../public/napredek/level-up.js");
   const had = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   const show = (ua) => {
     Object.defineProperty(globalThis, "navigator", { value: { userAgent: ua }, configurable: true, writable: true });
@@ -460,11 +460,11 @@ test("nova stopnja (level-up.js): v aplikaciji iz trgovine brez »Poglej pakete�
 });
 
 test("učbenik in laboratorij: gumb »Poglej pakete« ne v aplikaciji iz trgovine", () => {
-  // Oba uporabita isStoreApp iz public/pay-ui.js (en preizkus za vse; pay-ui.js se naloži že ob zagonu).
-  const tb = read("public/textbook.js");
-  const lab = read("public/laboratorij.js");
-  for (const [f, src] of [["textbook.js", tb], ["laboratorij.js", lab]]) {
-    assert.match(src, /^import \{ isStoreApp \} from "\.\/pay-ui\.js";/m, f);
+  // Oba uporabita isStoreApp iz public/placila/pay-ui.js (en preizkus za vse; pay-ui.js se naloži že ob zagonu).
+  const tb = read("public/ucenje/textbook.js");
+  const lab = read("public/ucenje/laboratorij.js");
+  for (const [f, src] of [["ucenje/textbook.js", tb], ["ucenje/laboratorij.js", lab]]) {
+    assert.match(src, /^import \{ isStoreApp \} from "\.\.\/placila\/pay-ui\.js";/m, f);
     assert.doesNotMatch(src, /EvklidApp/, `${f}: brez kopije preizkusa`);
   }
   assert.match(tb, /\$\{!isStoreApp\(\) && \(!L\.offers \|\| \(L\.offers\.show && L\.offers\.prices\)\) \? `<button type="button" class="primary" id="tb-upgrade">/);
@@ -652,12 +652,12 @@ test("placaj.html v aplikaciji iz trgovine: samo »Plačilo v aplikaciji ni mogo
     assert.equal(await web.page.locator("#pay-in-app").count(), 0);
     await web.ctx.close();
 
-    // paySig (public/account.js): po nakupu Podari se števec spremeni, zato se zavihek Račun izriše znova.
+    // paySig (public/racun/account.js): po nakupu Podari se števec spremeni, zato se zavihek Račun izriše znova.
     const ctx = await browser.newContext({ serviceWorkers: "block" });
     const page = await ctx.newPage();
     await page.goto(s.base + "/", { waitUntil: "load" });
     const sig = await page.evaluate(async () => {
-      const { paySig } = await import("/account.js");
+      const { paySig } = await import("/racun/account.js");
       const acc = (months) => ({ access: { tier: "free" }, gifts: [], children: [], podari: { donated_months: months, evklid_months: 2, in_use_months: 1 } });
       return [paySig(acc(3), 0), paySig(acc(3), 0), paySig(acc(4), 0), paySig({ access: { tier: "free" } }, 0)];
     });

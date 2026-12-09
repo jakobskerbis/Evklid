@@ -50,7 +50,7 @@ const NO_CACHE = /^\/api\/(auth|billing|account|stripe|usage|mobile)/;
 // Javni API brez osebnih podatkov: samo ti odgovori gredo v predpomnilnik (vse ostalo samo omrežje).
 const PUBLIC_API = /^\/api\/(topic|lesson|paths|programs|references|formulas|textbook|exam-papers)(\/|$)/;
 // Lekcija za učenca (osebna: test predznanja, paket) se ne shrani; ob ogledu shranimo javno kopijo iste lekcije
-// (/api/lesson?id=, brez učenčevih polj), da se obiskana lekcija bere tudi brez povezave (public/textbook.js).
+// (/api/lesson?id=, brez učenčevih polj), da se obiskana lekcija bere tudi brez povezave (public/ucenje/textbook.js).
 const STUDENT_LESSON = /^\/api\/students\/\d+\/lesson$/;
 // Polja obrazcev z geslom ali osebnimi podatki: enako kot server/app.js POLJA_OBRAZCA (fetch spodaj).
 const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth_(?:year|date)|parent_email)$/;
@@ -58,7 +58,7 @@ const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth
 // /api/auth/verify?token=), povabilo gosta (/?gost=), koda razreda ali vabila (?koda=), skupno geslo (/?geslo=,
 // server/accounts/gate.js), plačilo staršev (/placaj.html?t=) in vrnitev s Stripa (&session_id=). Naslova s takim poljem ne shranimo
 // (ne kot ključ ne kot Response.url): stran ga je ob počasnem omrežju poslala v »precache« (location.href, preden
-// public/account.js počisti naslov), druge strani (/vabilo, /placaj.html) pa so se shranile pod polnim naslovom, in žeton
+// public/racun/account.js počisti naslov), druge strani (/vabilo, /placaj.html) pa so se shranile pod polnim naslovom, in žeton
 // je ostal v Cache Storage na napravi. Vstopna stran je shranjena pod ENTRY, zato se odpre kot prej.
 // Enako kot server/app.js POLJA_ZETONA (tam: Cache-Control: no-store za take strani).
 const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;

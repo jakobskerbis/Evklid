@@ -278,10 +278,10 @@ test("pilot: odjemalec pošlje fotografijo samo ob kljukici in samo, kjer jo sme
   const scan = read("scan/scan.js");
   assert.match(scan, /image: consent \? S\.shot : undefined/);
   assert.match(scan, /\$\{photo \? `<label class="pn-consent">/); // kljukica samo, ko photo.allowed
-  assert.match(read("pilot-naloge.js"), /if \(consent && image && s\.photo\.allowed\)/);
+  assert.match(read("pilot/pilot-naloge.js"), /if \(consent && image && s\.photo\.allowed\)/);
   // Značka »Pilot« je skrita vsem, ki je nimajo (zbirke in deljena kartica).
-  const { KNOWLEDGE } = await import("../../public/zbirke.js");
-  const { shareCardModel } = await import("../../public/deli-kartico.js");
+  const { KNOWLEDGE } = await import("../../public/skupnost/zbirke.js");
+  const { shareCardModel } = await import("../../public/skupnost/deli-kartico.js");
   assert.equal(KNOWLEDGE.find((x) => x.id === "pilot")?.hidden, true);
   const of = (items) => shareCardModel({ items }).collections.find((c) => c.id === "lige").of;
   assert.equal(of([{ id: "pilot" }]), of([]) + 1);

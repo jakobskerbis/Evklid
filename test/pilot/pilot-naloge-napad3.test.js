@@ -124,7 +124,7 @@ test("B3-4 obvestilo o zasebnosti: brez gesla računa ga nihče na napravi ne sk
     store.db.prepare("UPDATE parents SET privacy_version = '2026-10-29' WHERE id = ?").run(a.pid);
     const st = (await a.call("/api/account/status")).body;
     assert.ok(st.parent.privacy_notice);
-    // public/account.js:462 pokaže obvestilo, ko je account_unlocked; pričakovali bi, da ga otrok (brez gesla) ne more potrditi.
+    // public/racun/account.js:462 pokaže obvestilo, ko je account_unlocked; pričakovali bi, da ga otrok (brez gesla) ne more potrditi.
     const r = await a.call("/api/account/privacy-seen", { method: "POST" });
     assert.ok([401, 403].includes(r.status), "otrok na starševi napravi ne potrdi obvestila namesto starša");
     assert.ok((await a.call("/api/account/status")).body.parent.privacy_notice, "pasica ostane");

@@ -94,7 +94,7 @@ test("HTTP: delovni list s ?povezava=1 vrne povezavo, ki brez prijave pokaže is
 });
 
 test("odjemalec: v aplikaciji povezava za tisk, sicer novo okno", () => {
-  const src = readFileSync(new URL("../../public/gradiva.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../public/ucenje/gradiva.js", import.meta.url), "utf8");
   assert.match(src, /povezava=1/);
   assert.match(src, /d\.url\.startsWith\("\/gradiva\/tisk\/"\)/);
   assert.match(src, /const to = `\$\{location\.origin\}\$\{d\.url\}#natisni`/);

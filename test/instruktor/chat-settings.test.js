@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { SETTINGS_TOOLS, createSettingsTools, mockToolCall, cleanDevice } from "../../server/instruktor/chat-settings.js";
-import { PROFILE_SETTINGS, DEVICE_SETTINGS } from "../../public/settings-registry.js";
+import { PROFILE_SETTINGS, DEVICE_SETTINGS } from "../../public/klepet/settings-registry.js";
 import { ALL_SUBJECTS } from "../../server/vsebina/subjects.js";
 import { ENUMS, DEFAULT_SETTINGS } from "../../server/accounts/settings.js";
 
@@ -27,7 +27,7 @@ test("registry covers every Settings form field and device setting; no financial
   for (const f of fields) {
     if (exempt.includes(f)) continue;
     const key = alias[f] || f;
-    assert.ok(PROFILE_SETTINGS[key] || DEVICE_SETTINGS[key], `nastavitev ${f} manjka v public/settings-registry.js`);
+    assert.ok(PROFILE_SETTINGS[key] || DEVICE_SETTINGS[key], `nastavitev ${f} manjka v public/klepet/settings-registry.js`);
   }
   // Vse nastavitve profila na strežniku (razen regije, ki sledi jeziku) so v seznamu.
   for (const k of Object.keys(DEFAULT_SETTINGS)) if (k !== "region" && k !== "gender") assert.ok(PROFILE_SETTINGS[k], k);
@@ -179,7 +179,7 @@ test("tutor can dress the avatar only in free or bought items", async () => {
 test("tutor dialect: per language, by id or name, reset on language change, in prompt and cache key", async () => {
   const { buildSystemPrompt } = await import("../../server/instruktor/prompt.js");
   const { normalizeSettings } = await import("../../server/accounts/settings.js");
-  const { DIALECTS } = await import("../../public/dialects.js");
+  const { DIALECTS } = await import("../../public/profil/dialects.js");
   const store = openDb(":memory:");
   const student = store.createStudent("Ana", { language: "sl" });
   const t = tools(store, student);

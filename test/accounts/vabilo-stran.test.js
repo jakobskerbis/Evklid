@@ -14,7 +14,7 @@ test("vabilo: vsi ključi vab.* v sl.js in vseh prevodih, z istimi spremenljivka
   const { default: sl } = await import("../../public/i18n/sl.js");
   const keys = Object.keys(sl).filter((k) => k.startsWith("vab."));
   assert.ok(keys.length >= 20, `${keys.length} ključev`);
-  const used = new Set([...(read("vabilo.js") + read("vabilo.html")).matchAll(/["'](vab\.[A-Za-z0-9]+)["']/g)].map((m) => m[1]));
+  const used = new Set([...(read("strani/vabilo.js") + read("vabilo.html")).matchAll(/["'](vab\.[A-Za-z0-9]+)["']/g)].map((m) => m[1]));
   for (const k of used) assert.ok(sl[k], `sl.js: ${k}`);
   const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
   const files = fs.readdirSync(new URL("../../public/i18n/ui/", import.meta.url));
@@ -77,7 +77,7 @@ test("vabilo: telefon 360×740 – veljavna koda, gumb Ustvari račun, napačna 
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "brez vodoravnega drsenja");
     const box = await p.locator("#vab-create").boundingBox();
     assert.ok(box.height >= 44 && box.width >= 260, `gumb ${box.width}×${box.height}`);
-    // Gumb odpre registracijo; vir pilot se zapiše za nov profil (public/vir.js).
+    // Gumb odpre registracijo; vir pilot se zapiše za nov profil (public/strani/vir.js).
     await p.tap("#vab-create");
     await p.waitForSelector("#auth-form", { timeout: 15000 });
     assert.equal(new URL(p.url()).hash, "#registracija");

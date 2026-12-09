@@ -1,4 +1,4 @@
-// Stran /3d v okvirju aplikacije (»Uči se« → 3D svet, public/uci-se.js): naslov ima ?vgrajeno=1, starš je na istem
+// Stran /3d v okvirju aplikacije (»Uči se« → 3D svet, public/ucenje/uci-se.js): naslov ima ?vgrajeno=1, starš je na istem
 // izvoru. Takrat »Nazaj« na prvem zaslonu in »Vprašaj inštruktorja« pošljeta sporočilo staršu (zapre okvir ali odpre
 // klepet), namesto da bi stran zamenjala sebe.
 export const vgrajeno = (() => {

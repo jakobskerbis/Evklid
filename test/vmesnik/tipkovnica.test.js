@@ -11,7 +11,7 @@ import {
 } from "../../public/tipkovnica-data.js";
 import { WORDS } from "../../public/tipkovnica-besede.js";
 import { GROUPS, symGroups, ELEMENT_SYMBOLS } from "../../public/symbols.js";
-import { DEVICE_SETTINGS, deviceValue } from "../../public/settings-registry.js";
+import { DEVICE_SETTINGS, deviceValue } from "../../public/klepet/settings-registry.js";
 import { BUILTINS } from "../../public/graph/math.js";
 import { evaluate } from "../../public/graph/scicore.js";
 import { parseCommand, runCas } from "../../public/graph/cas.js";
@@ -262,7 +262,7 @@ test("settings: registry keys for the tutor, defaults, stored per device", () =>
   assert.deepEqual(parsePrefs('{"mode":"never","words":true,"glide":false}'), { mode: "never", words: true, buzz: true, glide: false });
   assert.deepEqual(parsePrefs("{pokvarjeno"), DEFAULT_PREFS);
   assert.deepEqual(parsePrefs('{"mode":"x"}').mode, "always");
-  const cs = read("public/chat-settings.js");
+  const cs = read("public/klepet/chat-settings.js");
   for (const k of ["keyboard", "keyboard_words", "keyboard_vibration", "keyboard_glide"]) assert.ok(cs.includes(k), `chat-settings.js: ${k}`);
   // predlogi besed: lokalni seznam, brez klicev
   assert.ok(WORDS.sl.length > 200 && WORDS.sl.includes("enačba"));
@@ -298,7 +298,7 @@ test("old keypads are replaced by the shared keyboard", () => {
   const calc = read("public/graph/calc.js");
   assert.ok(!calc.includes("gc-keypad") && !calc.includes("renderKeypad"), "kalkulator nima svoje tipkovnice");
   assert.ok(calc.includes("configureKeyboard"));
-  const pad = read("public/pad.js");
+  const pad = read("public/vaja/pad.js");
   assert.ok(!/class="keys"|data-k="⌫"/.test(pad) && pad.includes("openKeyboard"), "plošča: tipke so Evklidova tipkovnica");
   assert.ok(pad.includes("pad-draw"), "Piši ostane");
   assert.ok(!read("public/index.html").includes('id="sym-panel"'), "Inštruktor: Σ je plast tipkovnice");

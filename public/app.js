@@ -1,40 +1,40 @@
 // Evklid – odjemalec (brez ogrodja).
 import { vnaprejGotovo } from "./zasloni-vnaprej.js"; // prvi: začne prenos zaslonov, ko so moduli preneseni (pred izvajanjem ostalih)
-import { fetchThroughRestart as fetchRetry } from "./restart-retry.js";
+import { fetchThroughRestart as fetchRetry } from "./vmesnik/restart-retry.js";
 import { jsonAliNic } from "./odgovor.js";
 import { icon, hydrateIcons } from "./icons.js";
-import { greekFactHtml, wireGreekFacts } from "./greek.js";
+import { greekFactHtml, wireGreekFacts } from "./koticek/greek.js";
 import { t, locale, currentLang, currentRegion, regionFor, setLanguage, deviceRegion, naloziVse } from "./i18n-osnova.js";
 import { uiChain } from "./i18n/languages.js";
 import { zaznajNujno, stevilke, vrstice, klici, telHref, drzavaNaprave, izoliraj, izsiljevanje, opomba, ogrej as ogrejNujno } from "./nujno.js";
 import { systemForCountry, isRegional, SCHOOL_SYSTEMS, brezUcnegaNacrta } from "./regions.js";
-import { mountLanguageCard } from "./language.js";
-import { dialectsFor } from "./dialects.js";
+import { mountLanguageCard } from "./profil/language.js";
+import { dialectsFor } from "./profil/dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
-import { captureSource, currentSource } from "./vir.js";
-import { showFull, closeFull, fullOpen } from "./razpri.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./racun/account.js";
+import { captureSource, currentSource } from "./strani/vir.js";
+import { showFull, closeFull, fullOpen } from "./vmesnik/razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
-import { nastaviNogo } from "./noga.js";
-import { initObrat } from "./obrat.js";
+import { nastaviNogo } from "./vmesnik/noga.js";
+import { initObrat } from "./vmesnik/obrat.js";
 import { initOkna, isFloating, openWindow, closeWindow, closeTopWindow, focusWindow, refreshBubble, chatReply, restoreWindows, windowsOn, tabHint, floatingViews, syncTabbarH, setTabbarH } from "./okna.js";
-import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profile-menu.js";
-import { initQuickStart, closeQuickStart } from "./quick-start.js";
-import { openPrintable, stopReading } from "./gradiva.js";
-import { initSubjectSwitch } from "./subject-switch.js";
-import { PACES, DEFAULT_PACE, createPacer } from "./pace.js";
-import { createIzrisBlokov, enIzrisNaSlicico } from "./izpis-toka.js";
+import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./racun/profile-menu.js";
+import { initQuickStart, closeQuickStart } from "./profil/quick-start.js";
+import { openPrintable, stopReading } from "./ucenje/gradiva.js";
+import { initSubjectSwitch } from "./profil/subject-switch.js";
+import { PACES, DEFAULT_PACE, createPacer } from "./klepet/pace.js";
+import { createIzrisBlokov, enIzrisNaSlicico } from "./klepet/izpis-toka.js";
 import { createRenderer, streamSafe, naloziKnjiznice } from "./rich.js";
-import { loadPrograms, programsCache, subjectOptions, schoolSubjectsFor, SUBJECT_NAMES } from "./programs.js";
-import { mountLevelPicker, levelLabel, levelChoices, ravenChoices, schoolSystemOptions } from "./level-picker.js";
+import { loadPrograms, programsCache, subjectOptions, schoolSubjectsFor, SUBJECT_NAMES } from "./profil/programs.js";
+import { mountLevelPicker, levelLabel, levelChoices, ravenChoices, schoolSystemOptions } from "./profil/level-picker.js";
 import { initKeyboard, configureKeyboard, toggleKeyboard, hideKeyboard, keyboardOpenFor, keyboardLayer, setKeyboardContext, mountKeyboardSettings, naloziTipkovnico, obTipkovnici } from "./tipkovnica-lena.js";
 import { splitFormulas, hasFormula } from "./vnos-formul.js";
-import { attachPrettify } from "./lepi-zapis.js";
-import { renderSuggestion, renderWelcome, stageUp } from "./level-up.js";
+import { attachPrettify } from "./klepet/lepi-zapis.js";
+import { renderSuggestion, renderWelcome, stageUp } from "./napredek/level-up.js";
 import { offlineApi, offlineBootApi, pripraviPreverjanje, saveStudents, saveConfig, clearProfile, refreshPack, syncOffline, packTaskCount, pendingCount } from "./offline.js";
-import { initFeedback, showFeedback, renderFeedbackCard } from "./feedback.js";
-import { initInstall, installSheetOpen, closeInstallSheet } from "./install.js";
+import { initFeedback, showFeedback, renderFeedbackCard } from "./pilot/feedback.js";
+import { initInstall, installSheetOpen, closeInstallSheet } from "./vmesnik/install.js";
 // Igre (games/, ~0,7 MB kode; naloge predmetov še ~0,1–0,4 MB na predmet, games/subjects/) se naložijo šele, ko jih učenec odpre, ali v mirnem trenutku po
 // zagonu: prvo odprtje Evklida mora prenesti in zagnati pol manj kode (j, 2026-11-04: »stran deluje počasi«).
 import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
@@ -67,18 +67,18 @@ const showGames = () => {
 const gamesBack = () => gamesMod?.gamesBack() ?? false;
 const leaveGames = () => gamesMod?.leaveGames();
 import { gamesOn, backgroundLoadOk } from "./games/stage.js";
-import { initUsageMeter, refreshUsageMeter } from "./usage-meter.js";
-import { initFullscreen } from "./fullscreen.js";
-import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
-import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
-import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
-import { initTestNotice } from "./testna-verzija.js";
-import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
-import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
-import { heatmapHtml, weeksHtml } from "./aktivnost.js";
-import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
-import { goalTabbarView } from "./goal-data.js";
+import { initUsageMeter, refreshUsageMeter } from "./racun/usage-meter.js";
+import { initFullscreen } from "./vmesnik/fullscreen.js";
+import { initSchedule, renderScheduleCard, lastSchedule } from "./napredek/urnik-kartica.js";
+import { stageCardHtml, vrstniRed, uvrstiKartice } from "./napredek/zacetna.js";
+import { initAnketa, preveriAnketo } from "./pilot/anketa-teden.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./ucenje/uci-se.js";
+import { initTestNotice } from "./vmesnik/testna-verzija.js";
+import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./napredek/xp-fx.js";
+import * as izris from "./napredek/zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
+import { heatmapHtml, weeksHtml } from "./napredek/aktivnost.js";
+import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./napredek/goal.js";
+import { goalTabbarView } from "./napredek/goal-data.js";
 import { loadPapers, paperLabel, fileText, examName as siExamName, SI_EXAMS } from "./exam-papers.js";
 // Zasloni, ki niso Učna pot (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2): skener z
 // reševalnikom (scan/, ~65 KB stisnjeno) ter zbirke, avatar in lige (~55 KB) niso več del zagona. Naložijo se takoj po
@@ -128,7 +128,7 @@ const scanBack = () => scanMod.now()?.scanBack() ?? false;
 const startPilotScan = (task) => scanLoad().then((m) => m.startPilotScan(task)).catch(() => {});
 const startTutorScan = (onSend) => scanLoad().then((m) => m.startTutorScan(onSend)).catch(() => {});
 let zbCtx = null;
-const zbMod = lenModul("./zbirke-view.js", (m) => zbCtx && m.initZbirke(zbCtx));
+const zbMod = lenModul("./skupnost/zbirke-view.js", (m) => zbCtx && m.initZbirke(zbCtx));
 const initZbirke = (c) => {
   zbCtx = c;
   zbMod.now()?.initZbirke(c);
@@ -140,22 +140,22 @@ const meCard = (el) => zbMod.load().then((m) => m.meCard(el)).catch(() => {});
 // Obvestilo o novem predmetu po nalogi ali pogovoru: modul je do takrat že naložen (zasloniPozneje); sicer brez obvestila.
 const unlockedText = (ids) => zbMod.now()?.unlockedText(ids) ?? "";
 const itemThumb = (id, size) => zbMod.now()?.itemThumb(id, size) ?? "";
-// Vadnica (tema, naloge, serije), tekmovanja, NPZ in matura ter pretekle pole (public/vadnica.js, ~20 KB stisnjeno s
+// Vadnica (tema, naloge, serije), tekmovanja, NPZ in matura ter pretekle pole (public/vaja/vadnica.js, ~20 KB stisnjeno s
 // tipkovnico za naloge pad.js) niso del prvega izrisa Učne poti: naložijo se takoj po njem (zasloniPozneje) ali ob prvi
 // uporabi. Klic pred prihodom modula ga počaka; pogleda Tekmovanja ter NPZ in matura do takrat kažeta »Nalagam …«.
 // Nastavitve naprave za inštruktorja (posnetek z vsakim sporočilom, predlog in sprememba iz odgovora) in obrazca
 // »Prijavi napako«: v vrsti po prvem izrisu takoj za izrisom formul (zasloniPozneje), ob prvem sporočilu skoraj vedno že tu.
 // Naložen modul se kliče takoj (isti vrstni red kot prej); posnetek sporočilo sicer počaka (brez modula gre brez njega).
-const nastMod = lenModul("./chat-settings.js");
+const nastMod = lenModul("./klepet/chat-settings.js");
 const nast = (fn) => (...a) => (nastMod.now() ? nastMod.now()[fn](...a) : nastMod.load().then((m) => m[fn](...a), () => {}));
 const applyDeviceSettings = nast("applyDeviceSettings");
 const addProposal = nast("addProposal");
 const deviceSnapshot = () => nastMod.now()?.deviceSnapshot() ?? nastMod.load().then((m) => m.deviceSnapshot(), () => undefined);
-const prijMod = lenModul("./prijave.js");
+const prijMod = lenModul("./pilot/prijave.js");
 const prij = (fn) => (...a) => prijMod.load().then((m) => m[fn](...a), () => (toast(t("off.noConnection")), a.at(-1)?.onClose?.()));
 const openAdminBug = prij("openAdminBug");
 const openMsgReport = prij("openMsgReport");
-const vadMod = lenModul("./vadnica.js");
+const vadMod = lenModul("./vaja/vadnica.js");
 const vad = (fn) => (...a) => vadMod.load().then((m) => m[fn](...a));
 const vadPogled = (fn, sel) => (...a) => vadMod.load().then((m) => m[fn](...a), () => vadMod.now() || viewNote(sel, "off.noConnection", true));
 // Podatki zaslona hkrati z modulom, ki ga še ni (prvi obisk): zaslon jih ob prihodu modula prevzame (prefetchGet,
@@ -236,8 +236,8 @@ const showZvezek = () => {
     () => viewNote("#view-zvezek .zv-body", "off.noConnection", true),
   );
 };
-// Stran Urnik (public/schedule.js); kartica na Učni poti je v urnik-kartica.js.
-const urnikMod = lenModul("./schedule.js");
+// Stran Urnik (public/napredek/schedule.js); kartica na Učni poti je v urnik-kartica.js.
+const urnikMod = lenModul("./napredek/schedule.js");
 const showSchedule = () => {
   if (!urnikMod.now()) viewNote("#view-schedule .sch-body", "common.loading");
   return urnikMod.load().then((m) => m.showSchedule(), () => urnikMod.now() || viewNote("#view-schedule .sch-body", "off.noConnection", true));
@@ -245,7 +245,7 @@ const showSchedule = () => {
 // Moduli zaslonov, ki jih Učna pot ne rabi (Kotiček, Laboratorij, Kartice, naloge pilota, gumbi orodij pod odgovorom
 // inštruktorja): po prvem izrisu (zasloniPozneje) ali ob prvi uporabi. init* si zapomni odvisnosti in jih modulu preda ob
 // prihodu; klic, ki ga zaslon počaka, gre skozi load(); vprašanja »je odprto?« brez modula vrnejo »ne«.
-const cornerMod = lenModul("./corner.js", (m) => cornerDeps && m.initCorner(cornerDeps));
+const cornerMod = lenModul("./koticek/corner.js", (m) => cornerDeps && m.initCorner(cornerDeps));
 let cornerDeps = null;
 const initCorner = (d) => ((cornerDeps = d), cornerMod.now()?.initCorner(d));
 const showCorner = () => {
@@ -256,13 +256,13 @@ const cornerBack = () => cornerMod.now()?.cornerBack() ?? false;
 const closeBoard = (o) => cornerMod.now()?.closeBoard(o);
 const askInterests = (o) => cornerMod.load().then((m) => m.askInterests(o));
 const maybeAskInterests = () => cornerMod.load().then((m) => m.maybeAskInterests(), () => false);
-const labMod = lenModul("./laboratorij.js", (m) => labDeps && m.initLab(labDeps));
+const labMod = lenModul("./ucenje/laboratorij.js", (m) => labDeps && m.initLab(labDeps));
 let labDeps = null;
 const initLab = (d) => ((labDeps = d), labMod.now()?.initLab(d));
 const showLab = () => labMod.load().then((m) => m.showLab(), () => labMod.now() || viewNote("#lab-content", "off.noConnection", true));
 const labBack = () => labMod.now()?.labBack() ?? false;
 const openLabExperiment = (key) => labMod.load().then((m) => m.openLabExperiment(key)).catch(() => {});
-const cardsMod = lenModul("./flashcards.js", (m) => cardsDeps && m.initFlashcards(cardsDeps));
+const cardsMod = lenModul("./vaja/flashcards.js", (m) => cardsDeps && m.initFlashcards(cardsDeps));
 let cardsDeps = null;
 const initFlashcards = (d) => ((cardsDeps = d), cardsMod.now()?.initFlashcards(d));
 const cardsUrl = () => `/api/students/${state.student.id}/flashcards${state.pathKey ? `?path=${encodeURIComponent(state.pathKey)}` : ""}`; // kot flashcards.js
@@ -281,14 +281,14 @@ const showNotes = () => {
   if (!cardsMod.now()) viewNote("#view-cards", "common.loading");
   return cardsMod.load().then((m) => m.showNotes(), () => cardsMod.now() || viewNote("#view-cards", "off.noConnection", true));
 };
-const pilotMod = lenModul("./pilot-naloge.js", (m) => pilotDeps && m.initPilot(pilotDeps));
+const pilotMod = lenModul("./pilot/pilot-naloge.js", (m) => pilotDeps && m.initPilot(pilotDeps));
 let pilotDeps = null;
 const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 // Stanje pilota za profil (vrstica v Jaz, obvestilo ob prvi prijavi) ni del prvega izrisa Učne poti: po njem.
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
-// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/napredek/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
 // UX-118): dokler prvi preizkus ni oddan. Trening ostane dosegljiv, a z obrobljenim gumbom (#view-path.pilot-prvi,
 // feedback.css). Stanje pilota pride šele po prvem izrisu (pilot-naloge.js loadPilot → pilotCard(q)); do takrat velja
 // zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
@@ -319,7 +319,7 @@ document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
   if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
 });
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
-const openMod = lenModul("./odpri.js", (m) => openDeps && m.initOpen(openDeps));
+const openMod = lenModul("./klepet/odpri.js", (m) => openDeps && m.initOpen(openDeps));
 let openDeps = null;
 const initOpen = (d) => ((openDeps = d), openMod.now()?.initOpen(d));
 const addOpen = (bubble, list) => {
@@ -329,7 +329,7 @@ const addOpen = (bubble, list) => {
 };
 const simOverlayOpen = () => openMod.now()?.simOverlayOpen() ?? false;
 const closeSimOverlay = () => openMod.now()?.closeSimOverlay();
-const leagueMod = lenModul("./leagues.js");
+const leagueMod = lenModul("./skupnost/leagues.js");
 const loadLeague = (id) => {
   return leagueMod.load().then((m) => m.loadLeague(id, apiGen)).catch(() => leagueMod.now() || viewNote("#league-content", "off.noConnection", true));
 };
@@ -419,7 +419,7 @@ let paperViewer = null;
 let paperViewerP = null;
 let paperViewerTries = 0;
 const loadPaperViewer = () =>
-  (paperViewerP ||= (paperViewerTries++ ? import(`./paper-viewer.js?r=${paperViewerTries}`) : import("./paper-viewer.js"))
+  (paperViewerP ||= (paperViewerTries++ ? import(`./pole/paper-viewer.js?r=${paperViewerTries}`) : import("./pole/paper-viewer.js"))
     .then((m) => (paperViewer = m))
     .catch((err) => {
       paperViewerP = null;
@@ -429,9 +429,9 @@ const closePaperViewer = () => paperViewer?.closePaperViewer() || false;
 import { partKey, partLabel } from "./our-paper-key.js";
 import { initDrsniki } from "./drsniki.js";
 import { jeFaks, jeSs, jeOs, stopnja, brezUvoda } from "./stopnja.js";
-import { chatIdeas as pickIdeas } from "./predlogi.js";
+import { chatIdeas as pickIdeas } from "./klepet/predlogi.js";
 import { GUIDE } from "./vodic.js";
-import { FREE_LIMIT_CODES, showLimitCard } from "./meja-placilo.js";
+import { FREE_LIMIT_CODES, showLimitCard } from "./placila/meja-placilo.js";
 import { LOCILO, celDatum, zdruzi } from "./datum.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -469,7 +469,7 @@ function serverDown(res) {
 }
 let serverIsDown = false;
 
-// Med objavo nove različice: tiho ponovimo, pasica »Evklid se posodablja …« (public/restart-retry.js).
+// Med objavo nove različice: tiho ponovimo, pasica »Evklid se posodablja …« (public/vmesnik/restart-retry.js).
 // Samo stran gostitelja 502/503/504 (Render med ponovnim zagonom); izpad tunela (ngrok, 530) gre takoj na vaje brez povezave.
 const restarting = (res) => !res.headers.get("ngrok-error-code") && !/json/i.test(res.headers.get("content-type") || "") && [502, 503, 504].includes(res.status);
 let serverUpdating = false;
@@ -696,13 +696,13 @@ const sirinaMod = lenModul("./sirina.js", (m) => m.initSirina());
 const prilagodiZdaj = () => sirinaMod.now()?.prilagodiZdaj();
 const pripraviIzris = () => Promise.all([naloziKnjiznice(), fxMod.load(), sirinaMod.load()]);
 // »Reši našo polo« (our-paper.js) šele ob odprtju.
-const ourMod = lenModul("./our-paper.js");
+const ourMod = lenModul("./pole/our-paper.js");
 const closeOurPaper = () => ourMod.now()?.closeOurPaper() || false;
 // Učbenik (textbook.js s simulacijami in koraki lekcije) ni del prvega izrisa Učne poti: naloži se po njem
 // (zasloniPozneje) ali ob prvem odprtju; lekcija počaka še izris formul.
 let tbDeps = null;
 let tbSeq = 0; // lekcija ali kazalo, zahtevano pred prihodom modula: velja zadnja zahteva
-const tbMod = lenModul("./textbook.js", (m) => tbDeps && m.initTextbook(tbDeps));
+const tbMod = lenModul("./ucenje/textbook.js", (m) => tbDeps && m.initTextbook(tbDeps));
 const tbReady = () => Promise.all([tbMod.load(), pripraviIzris()]).then(([m]) => m);
 const initTextbook = (deps) => {
   tbDeps = deps;
@@ -804,7 +804,7 @@ function showView(name) {
   // »Moji zapiski« so del pogleda Kartice (nazaj po vaji iz testa, public/zapiski/vaja.js).
   const notes = name === "zapiski";
   if (notes) name = "cards";
-  // Učbenik, Laboratorij in 3D svet so zavihki pogleda »Uči se« (public/uci-se.js): stare poti izberejo zavihek.
+  // Učbenik, Laboratorij in 3D svet so zavihki pogleda »Uči se« (public/ucenje/uci-se.js): stare poti izberejo zavihek.
   if (UCI_TABS.includes(name)) {
     setUciTab(name);
     name = "uci";
@@ -825,7 +825,7 @@ function showView(name) {
     }
     closeWindow(name, { keep: true });
   }
-  closeFull(); // okno s celim besedilom (public/razpri.js) pripada prejšnjemu pogledu
+  closeFull(); // okno s celim besedilom (public/vmesnik/razpri.js) pripada prejšnjemu pogledu
   const away = (v) => name !== v && !isFloating(v); // pogled ni ne glavni ne v oknu
   if (away("uci")) {
     stopReading(); // branje povzetka na glas ne teče naprej brez gumba za ustavitev
@@ -1041,7 +1041,7 @@ function initView(name, notes = false) {
   if (name === "league") loadLeague(state.student.id);
   if (name === "path") {
     loadPath();
-    preveriAnketo(); // B3: anketa po 7 dneh (public/anketa-teden.js)
+    preveriAnketo(); // B3: anketa po 7 dneh (public/pilot/anketa-teden.js)
   }
   if (name === "competition") (regionalExams() ? loadExams() : loadCompetition());
   if (name === "exams") loadExams();
@@ -1150,7 +1150,7 @@ document.addEventListener("scroll", (e) => {
 document.addEventListener("focusin", () => document.body.classList.contains("tb-peek") && typing() && peekBar(false));
 // Odprta lekcija v Učbeniku (vrstica se umakne) ali nazaj na kazalo: pogled ostane isti, vsebina se zamenja.
 new MutationObserver(() => { lessonTop = null; peekBar(false); }).observe($("#view-textbook"), { childList: true });
-// Po 3 s neuporabe se vrstica skrije (j 2026-11-14, 3 s od 2026-11-15), kjer ni že drugače določeno (public/noga.js).
+// Po 3 s neuporabe se vrstica skrije (j 2026-11-14, 3 s od 2026-11-15), kjer ni že drugače določeno (public/vmesnik/noga.js).
 nastaviNogo({ bar: tabbarEl, sync: syncTabbarH, skrijPokukano: () => peekBar(false) });
 // Klepet, odprt z »Vprašaj inštruktorja« v poli (vadnica.js oursTutor): ← in Nazaj vrneta na stran pole in polo
 // odpreta znova pri isti nalogi (UX maturanta 5). Velja le za ta pogovor, dokler je klepet odprt.
@@ -1274,10 +1274,10 @@ function backStep(wasOverlay) {
     return true;
   }
   if (document.querySelector(".razpri")) {
-    closeFull({ dismiss: true }); // okno s celim besedilom (public/razpri.js)
+    closeFull({ dismiss: true }); // okno s celim besedilom (public/vmesnik/razpri.js)
     return true;
   }
-  // Evklidova tipkovnica (public/tipkovnica.js) in plošča za risanje čez cel zaslon (public/pad.js).
+  // Evklidova tipkovnica (public/tipkovnica.js) in plošča za risanje čez cel zaslon (public/vaja/pad.js).
   if (keyboardOpenFor()) {
     hideKeyboard({ blur: true });
     return true;
@@ -1292,7 +1292,7 @@ function backStep(wasOverlay) {
     return true;
   }
   if (cornerBack()) return true;
-  // Poskus, ki ga je odprl inštruktor (okno nad pogovorom, public/odpri.js).
+  // Poskus, ki ga je odprl inštruktor (okno nad pogovorom, public/klepet/odpri.js).
   if (simOverlayOpen()) {
     closeSimOverlay();
     return true;
@@ -1833,7 +1833,7 @@ function ideaClick(e) {
 }
 const ideasHtml = (ideas) => ideas.map((x) => `<button type="button" class="idea" data-idea="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join("");
 
-// Predlogi v praznem klepetu po profilu in vsakič drugačni (public/predlogi.js). Izbrani predlogi ostanejo isti,
+// Predlogi v praznem klepetu po profilu in vsakič drugačni (public/klepet/predlogi.js). Izbrani predlogi ostanejo isti,
 // dokler je odprt isti prazen klepet (sicer bi se ob vsakem osveženju zamenjali pred očmi); nov klepet = novi predlogi.
 const ideasKey = (s) => [s?.subject, s?.educational_track, s?.curriculum_level, s?.study_program, s?.study_course, s?.school_system].join("|");
 const ideasPath = (st) => (state.ideasPath && state.ideasPath.student === st?.id && state.ideasPath.key === ideasKey(st?.settings) ? state.ideasPath : null);
@@ -2325,7 +2325,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
     if (n) addNujno(n, { meja: true });
     return;
   }
-  // »matura mat OR 2024 pola 1 naloga 5«: Evklid v klepetu odpre našo nalogo s to številko (public/naloga-pole.js).
+  // »matura mat OR 2024 pola 1 naloga 5«: Evklid v klepetu odpre našo nalogo s to številko (public/naloga-pole/naloga-pole.js).
   // Ne med reševanjem pole (»Rešuj z inštruktorjem«: učenec dopiše izvirno nalogo).
   if (fromInput && !image && !plain && !deep && state.student && state.paperCtx?.conv !== state.conversationId && MOZNA_POLA(text)) return odpriNalogoPole(text);
   let userEl = null;
@@ -2453,7 +2453,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
       if (serverDown(res)) throw new Error(t("off.serverBusy"));
       if (err.chat_off) throw Object.assign(new Error(t("chat.off")), { chatOff: true });
       // Meja porabe (429, limit): sporočilo je »poslano« (ostane v oblačku), polje ostane prazno.
-      // limitBody: kartica »Z naročnino dobiš« ob porabljenih brezplačnih vprašanjih (public/meja-placilo.js).
+      // limitBody: kartica »Z naročnino dobiš« ob porabljenih brezplačnih vprašanjih (public/placila/meja-placilo.js).
       throw Object.assign(new Error(serverError(err, res.status)), { limit: res.status === 429 && err.limit === true, limitBody: res.status === 429 ? err : null });
     }
 
@@ -2822,7 +2822,7 @@ async function readSse(res, handlers) {
 
 const input = $("#input");
 // Polje raste z besedilom do 40 % vidne višine (tudi z odprto tipkovnico), nato drsi; nobena vrstica ni odrezana.
-// Če besedilo ne gre več v polje, se samodejno pokaže v večjem oknu (public/razpri.js). Zadnja sporočila
+// Če besedilo ne gre več v polje, se samodejno pokaže v večjem oknu (public/vmesnik/razpri.js). Zadnja sporočila
 // ostanejo vidna nad poljem.
 function autoGrow(stick, again) {
   const box = $("#messages");
@@ -2920,12 +2920,12 @@ $("#composer").addEventListener("submit", (e) => {
   send(input.value.trim());
 });
 
-// Glasovni vnos (brskalnik, sl-SI): public/speech.js se naloži po zagonu (ni del prvega odprtja). Za mlajše od 15 let
+// Glasovni vnos (brskalnik, sl-SI): public/klepet/speech.js se naloži po zagonu (ni del prvega odprtja). Za mlajše od 15 let
 // le s stikalom starša v Računu (j 10. 11.); nacin "glas" ob pošiljanju preveri tudi strežnik. Tipkanje dela vedno.
 const glasOk = {};
 const glasZa = (id) => api(`/api/students/${id}/ustno`).then((r) => (glasOk[id] = r?.glas?.dovoljen !== false), () => true);
 poZagonu(() => vnaprejGotovo.then(() => whenIdle(() =>
-  import("./speech.js").then((m) =>
+  import("./klepet/speech.js").then((m) =>
     m.attachMic($("#mic-btn"), input, {
       onMessage: (msg) => toast(msg, "mic"),
       onChange: () => ((state.dictated = true), autoGrow()),
@@ -3109,9 +3109,9 @@ function dropStaleCopies(v) {
 // once: osveži samo, če ta zavihek za to različico še ni bil osvežen (brez zanke osveževanja). Oznaka se zapiše
 // šele tik pred osvežitvijo, ko so tekmovanje in neposlano besedilo že preverjeni (pregled B2 P2-1).
 const RELOADED = "evklid.osvezeno";
-// Pola na čas v fazi pisanja (public/our-paper.js) je delo kot tekmovanje: osvežitev bi jo zaprla, ura pa teče (AUDIT-139).
+// Pola na čas v fazi pisanja (public/pole/our-paper.js) je delo kot tekmovanje: osvežitev bi jo zaprla, ura pa teče (AUDIT-139).
 const simWriting = () => ourMod.now()?.simWriting?.() || false;
-// Oznaka pole na čas, ki je bila odprta ob osvežitvi (isti ključ kot SIM_OPEN v public/vadnica.js): samo z njo se ob
+// Oznaka pole na čas, ki je bila odprta ob osvežitvi (isti ključ kot SIM_OPEN v public/vaja/vadnica.js): samo z njo se ob
 // zagonu vadnica naloži za obnovo pole.
 const simMarked = () => {
   try {
@@ -3575,7 +3575,7 @@ $("#delete-student").addEventListener("click", async () => {
 
 // ---------- napredek ----------
 
-// Cilj: vrstica na Učni poti, značka v zgornji vrstici in dnevni opomnik (public/goal.js, OPOMNIK_URA).
+// Cilj: vrstica na Učni poti, značka v zgornji vrstici in dnevni opomnik (public/napredek/goal.js, OPOMNIK_URA).
 function goalLevelText(st) {
   return [jeFaks(st) ? t("lp.uni") : jeSs(st) ? t("lp.ss") : t("lp.os"), levelLabel(st.curriculum_level, st.school_system)].filter(Boolean).join(" ");
 }
@@ -3609,7 +3609,7 @@ function renderGoal() {
 }
 
 // Domači zaslon po cilju: dve bližnjici na Učni poti, pri NPZ, maturi, tekmovanju in izpitu nad načini učenja
-// (public/goal-data.js → goalShortcuts). Videz je isti kot pri načinih; vse ostane dosegljivo tudi v meniju.
+// (public/napredek/goal-data.js → goalShortcuts). Videz je isti kot pri načinih; vse ostane dosegljivo tudi v meniju.
 // Cilj »test« premakne Pripravo na test na prvo mesto; ob drugem cilju gre nazaj pred svojega prejšnjega soseda.
 // Le ta gumb, da ostane red, ki ga je učenec nastavil s potegom (public/vrstice.js).
 let testModeNext; // undefined: ni premaknjen; sicer gumb (ali null = konec), pred katerim je bil
@@ -3683,7 +3683,7 @@ async function loadProgress() {
       st.settings.goal_reminder && st.settings.goal_date ? `<div class="goal-reminder preview">${reminderCardHtml(st, { preview: true })}</div>` : ""
     }`;
   const p = await api(`/api/students/${state.student.id}/progress`);
-  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
+  import("./napredek/vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
   // Delovni list za doma iz šibkih tem (iz nalog v Vadnici; strežnik pove, če je zaklenjen).
   const sheetBtn = $("#weak-sheet");
   $("#weak-sheet-msg").hidden = true;
@@ -3691,7 +3691,7 @@ async function loadProgress() {
     .then((w) => (sheetBtn.hidden = !w.topics.length || w.locked))
     .catch(() => (sheetBtn.hidden = true));
 
-  // Koledar aktivnosti čez zadnje leto in XP po tednih (public/aktivnost.js).
+  // Koledar aktivnosti čez zadnje leto in XP po tednih (public/napredek/aktivnost.js).
   $("#prog-heatmap").innerHTML = heatmapHtml(p.xpDays);
   $("#prog-weeks").innerHTML = weeksHtml(p.xpDays);
 
@@ -3760,7 +3760,7 @@ function addMsgFoot(el, { id, code, reported }) {
   el.appendChild(foot);
 }
 
-// Obrazec »Prijavi napako« pod odgovorom je v public/prijave.js (openMsgReport).
+// Obrazec »Prijavi napako« pod odgovorom je v public/pilot/prijave.js (openMsgReport).
 function openReport(el, foot, btn, id, done) {
   openMsgReport(el, foot, btn, id, done, { convId: state.conversationId, api, toast });
 }
@@ -3914,7 +3914,7 @@ const isCompTopic = (id) => /^(MAT|FIZ|KEM)-TEK-/.test(String(id || ""));
 const diffBadge = (level, comp = false) =>
   `<span class="diff d${level}" title="${t("level.title")}"><span class="dots"><i></i><i></i><i></i></span>${(comp ? COMP_LEVEL_NAMES : LEVEL_NAMES)[level] || ""}</span>`;
 
-// Povzetek XP (skupaj, raven, danes, cilj …). Ob rasti istega profila: animacija in čestitke (public/xp-fx.js).
+// Povzetek XP (skupaj, raven, danes, cilj …). Ob rasti istega profila: animacija in čestitke (public/napredek/xp-fx.js).
 let xpSeq = 0; // samo zadnji odgovor velja (starejši, ki pride pozneje, ne sme povoziti novejšega)
 async function refreshXp() {
   if (!state.student) return;
@@ -4106,7 +4106,7 @@ async function loadPath(key = state.pathKey) {
   }
   renderGoal();
   const done = state.modes?.daily?.done;
-  // Izris skupen s strežnikom (public/zacetna.js, server/jedro/pot-takoj.js): Učna pot v prvem odgovoru strani je enaka;
+  // Izris skupen s strežnikom (public/napredek/zacetna.js, server/jedro/pot-takoj.js): Učna pot v prvem odgovoru strani je enaka;
   // pri cilju matura kartica »Danes« (p.danes).
   $("#xp-card").innerHTML = izris.xpCardHtml(t, { p, done, scan: !!document.getElementById("view-scan"), games: gamesOn(state.student.settings), goalDate: state.student.settings.goal_date });
   // Dnevna uganka (public/games/daily.js): stanje v ozadju; rešena danes → niz dni.
@@ -4125,7 +4125,7 @@ async function loadPath(key = state.pathKey) {
   content.innerHTML = izris.pathUnitsHtml(t, p) + greekFactHtml("gr-path", prvo);
   wireGreekFacts(content);
   prefetchTopics(); // teme, ki jih učenec verjetno odpre: vsebina v miru vnaprej (odprtje brez čakanja strežnika)
-  // Kartice (gumb nad potjo): seznam kartic te poti vnaprej, enak naslov kot public/flashcards.js showFlashcards.
+  // Kartice (gumb nad potjo): seznam kartic te poti vnaprej, enak naslov kot public/vaja/flashcards.js showFlashcards.
   const sidNow = state.student.id;
   whenIdle(() => state.student?.id === sidNow && state.pathKey && prefetchGet(`/api/students/${sidNow}/flashcards?path=${encodeURIComponent(state.pathKey)}`));
   renderFeedbackCard(); // nov dan med odprto aplikacijo: kartica se pokaže ob naslednjem izrisu poti
@@ -4185,7 +4185,7 @@ function obvestiloBrezNacrta(s) {
 
 const prepLabel = () => (regionalExams() ? t("nav.exams") : t("nav.competition"));
 const prepBack = () => (examMode() ? t("exam.back") : t("result.toCompetitions"));
-// Telefon: četrto mesto po cilju (public/goal-data.js → goalTabbarView): »NPZ« ali »Matura«, ko je cilj NPZ ali
+// Telefon: četrto mesto po cilju (public/napredek/goal-data.js → goalTabbarView): »NPZ« ali »Matura«, ko je cilj NPZ ali
 // matura, sicer Tekmovanja (regijski sistemi: Izpiti). Laboratorij je od 4. 11. v »Uči se«, zato ga tu ni več; drugi od
 // obeh je vrstica pod Jaz. Fakulteta tekmovanj nima: spodnja vrstica ima takrat štiri zavihke.
 const tabbarFourth = () => (state.student ? goalTabbarView(state.student.settings, { siExams: siExams() }) : null);
@@ -4537,7 +4537,7 @@ window.evklid = { openTopic, showView, openLesson, openGraphOverlay, openCalcOve
 
 // ---------- besedilo naloge vedno vidno (telefon s ploščo za vnos) ----------
 // Plošča pomakne nalogo nad sebe (pad.js); če je besedilo naloge višje od prostora nad ploščo,
-// se samodejno pokaže v oknu (public/razpri.js), enkrat za nalogo.
+// se samodejno pokaže v oknu (public/vmesnik/razpri.js), enkrat za nalogo.
 function checkTaskFits() {
   if (!document.body.classList.contains("pad-open")) {
     if (fullOpen("task")) closeFull();
@@ -4661,7 +4661,7 @@ const cardRich = (text, c, other = "") =>
   withFormulaSubject(c?.subject || state.student?.settings?.subject || "MAT", () => renderRich(text), null, [c?.topic, other].filter(Boolean).join("\n"));
 initFlashcards({ api, renderRich, cardRich, escapeHtml, toast, showView, startSession, addSession, getStudent: () => state.student, getPath: () => state.pathKey, subjectName: () => SUBJECT_NAMES[(state.pathKey && state.pathSubject) || state.student?.settings.subject] || "", onDue: setCardsDue });
 
-// Urnik (public/schedule.js): po spremembi se osvežita kartica »Danes imaš …« in Priprava na test.
+// Urnik (public/napredek/schedule.js): po spremembi se osvežita kartica »Danes imaš …« in Priprava na test.
 function scheduleChanged() {
   if (currentView === "schedule") showSchedule();
   renderStageHome();
@@ -4669,7 +4669,7 @@ function scheduleChanged() {
 }
 initSchedule({ api, escapeHtml, toast, showView, startSession, getStudent: () => state.student, onChange: () => (renderStageHome(), refreshModes()) });
 
-// Začetna stran po stopnji (public/zacetna.js, j 2026-11-01): kartica »Danes imaš …«, kartica stopnje
+// Začetna stran po stopnji (public/napredek/zacetna.js, j 2026-11-01): kartica »Danes imaš …«, kartica stopnje
 // (OŠ igre, SŠ matura, faks Moj študij z izpitnimi roki) in vrstni red kartic na Učni poti.
 async function renderStageHome() {
   if (!state.student) return;
@@ -4699,20 +4699,20 @@ initScan({
   },
   openGraph: (exprs) => openGraphOverlay(exprs, t("scan.nav")),
 });
-// Mnenje člana pilota (public/mnenje.js): Jaz → »Povej mnenje«, vprašanje največ enkrat na teden. Modul se naloži
+// Mnenje člana pilota (public/pilot/mnenje.js): Jaz → »Povej mnenje«, vprašanje največ enkrat na teden. Modul se naloži
 // šele, ko je profil član pilota ali je kot bivši član dal dovoljenje za objavo (`published`, odgovor /pilot: opinion),
 // da ga lahko prekliče (GDPR čl. 7(3)); ne ob prvem odprtju. Ob menjavi na profil brez pilota vrstico skrije.
 let opinionP = null;
 function syncOpinion(member, published = false) {
   if (!member && !published && !opinionP) return;
-  opinionP ||= import("./mnenje.js").then((m) => {
+  opinionP ||= import("./pilot/mnenje.js").then((m) => {
     m.initOpinion({ api, toast, getStudent: () => state.student });
     return m;
   });
   opinionP.then((m) => m.loadOpinion()).catch(() => (opinionP = null));
 }
-// Naloge za člane pilota (public/pilot-naloge.js): Jaz → »Pomagaj izboljšati Evklid«.
-// Anketa po 7 dneh (točka B3, public/anketa-teden.js): samo na Učni poti.
+// Naloge za člane pilota (public/pilot/pilot-naloge.js): Jaz → »Pomagaj izboljšati Evklid«.
+// Anketa po 7 dneh (točka B3, public/pilot/anketa-teden.js): samo na Učni poti.
 initAnketa({ api, toast, getStudent: () => state.student, currentView: () => currentView, floatingViews });
 initPilot({
   api,
@@ -4734,7 +4734,7 @@ initPilot({
   renderRich: (text) => renderRich(text),
   choiceHtml: (task, o) => choiceHtml(task, o, false),
 });
-// Laboratorij (public/laboratorij.js): vsi virtualni poskusi; »Odpri temo v učbeniku« odpre lekcijo.
+// Laboratorij (public/ucenje/laboratorij.js): vsi virtualni poskusi; »Odpri temo v učbeniku« odpre lekcijo.
 // »Vprašaj inštruktorja« v poskusu: vrnitev iz klepeta odpre isti poskus (stanje ostane); poskus iz lekcije se po vrnitvi
 // s tipko Nazaj še vedno vrne v lekcijo. Tema iz poskusa: Nazaj iz lekcije vrne v poskus (lessonFromLab).
 initLab({
@@ -4758,7 +4758,7 @@ initLab({
     askTutorFrom(text, { view: "lab", oznaka, kontekst, open: () => izLekcije && labFromLesson() });
   },
 });
-// Uči se (public/uci-se.js): Učbenik, Laboratorij in 3D svet v enem pogledu; »Vprašaj inštruktorja« iz 3D atlasa.
+// Uči se (public/ucenje/uci-se.js): Učbenik, Laboratorij in 3D svet v enem pogledu; »Vprašaj inštruktorja« iz 3D atlasa.
 initUci({
   escapeHtml,
   getStudent: () => state.student,
@@ -4768,7 +4768,7 @@ initUci({
   stopReading,
   odprto,
   // vrni: { oznaka, open } iz 3D (atlas ali model): vrnitev iz klepeta znova odpre isti model ali strukturo.
-  // 3D, ki ga je odprl gumb v klepetu (public/odpri.js), je nad klepetom: brez vrnitve v Uči se, posnetek pa gre.
+  // 3D, ki ga je odprl gumb v klepetu (public/klepet/odpri.js), je nad klepetom: brez vrnitve v Uči se, posnetek pa gre.
   askTutor: (text, vrni = null) => {
     askTutorFrom(text, vrni ? { ...vrni, view: currentView === "chat" ? null : "uci" } : null);
   },
@@ -4786,7 +4786,7 @@ initTextbook({
   learnWithTutor,
   showView,
   toast,
-  // Iz lekcije: poskus iste teme v zavihku Laboratorij, atlas ali model čez cel zaslon (public/uci-se.js).
+  // Iz lekcije: poskus iste teme v zavihku Laboratorij, atlas ali model čez cel zaslon (public/ucenje/uci-se.js).
   openLab: (key) => {
     openLabExperiment(key);
     showView("lab");
@@ -4795,7 +4795,7 @@ initTextbook({
   open3d,
 });
 
-// Gumbi inštruktorja za orodja aplikacije (public/odpri.js).
+// Gumbi inštruktorja za orodja aplikacije (public/klepet/odpri.js).
 initOpen({
   t,
   icon,
@@ -4846,8 +4846,8 @@ initFormulaInfo({ opened: overlayOpened, closed: overlayClosed });
   $("#mock-banner").hidden = !cfg.mock;
   initTestNotice(cfg.test_notice, { showView });
   $("#chat-off").hidden = !cfg.chat_off;
-  // Skrbnik: »Prijavi napako« v glavi klepeta (napaka v aplikaciji ali pri inštruktorju, public/prijave.js).
-  // Člani pilota jo vidijo tudi (public/pilot-naloge.js).
+  // Skrbnik: »Prijavi napako« v glavi klepeta (napaka v aplikaciji ali pri inštruktorju, public/pilot/prijave.js).
+  // Člani pilota jo vidijo tudi (public/pilot/pilot-naloge.js).
   bugAdmin = !!cfg.admin;
   usageAdmin = !!cfg.admin;
   syncBugButton();
@@ -4943,12 +4943,12 @@ initFormulaInfo({ opened: overlayOpened, closed: overlayClosed });
       } finally {
         brezStetja = false;
       }
-      // Pola na čas, odprta ob osvežitvi strani, se odpre znova na istem mestu (public/vadnica.js, AUDIT-139).
+      // Pola na čas, odprta ob osvežitvi strani, se odpre znova na istem mestu (public/vaja/vadnica.js, AUDIT-139).
       if (simMarked()) vad("restoreSim")().catch(() => {});
     }
     first = false;
   };
-  captureSource(); // oznaka vira iz povezave (public/vir.js), pred prijavo, ki lahko preusmeri
+  captureSource(); // oznaka vira iz povezave (public/strani/vir.js), pred prijavo, ki lahko preusmeri
   if (await initAccount({ onReady: start }).finally(endPrerenderedLanding)) await start({ cfgFresh: true });
   else {
     // Prijava ali pristajalna stran: po prijavi se odpre Učna pot, ne zadnji zaslon pred odjavo.
@@ -5039,7 +5039,7 @@ async function bootFailed(err) {
   }
 }
 
-// Skupno stanje in pomožne funkcije za module zaslonov, ki se naložijo po prvem izrisu (public/vadnica.js).
+// Skupno stanje in pomožne funkcije za module zaslonov, ki se naložijo po prvem izrisu (public/vaja/vadnica.js).
 // Žive vezave ES modulov: modul vedno vidi trenutno vrednost (npr. calcMode, keptPaper).
 export { CALC_MODES, calcChapter, calcOverlayOpen, currentView, loadPaperViewer, nastaviCalcMode, overlayClosed, overlayOpened, showScan, splitOpts, usageAdmin, whenQuiet };
 export { $, api, calcMode, calcSubject, choiceHtml, COMP_LEVEL_NAMES, diffBadge, escapeHtml, examMode, EXTRA_SESSIONS, extraSession, fbText, fillInput, isCompTopic, keptPaper, kopija, loadConversations, localStorageGet, localStorageSet, markFirstTask, markTopic, mayPlot, meBackHtml, NODE, offTabbarViews, openCalcOverlay, openConversation, openLesson, openLocalPaper, ourMod, pathData, pathUnitsFor, plotFromText, prefetchPractice, prepBack, pripraviIzris, refreshXp, regionalExams, renderGoal, renderMath, renderRich, send, setActiveMode, setBack, setTaskFx, showView, siExams, state, studentUpdated, takePractice, toast, topicCache, topicEntry, topicRich, unlockedHtml, withFormulaSubject };

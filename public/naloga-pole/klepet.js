@@ -4,12 +4,12 @@
 // najde polo v katalogu in v klepetu odpre NAŠO nalogo s to številko (naloge RIC ne prepisujemo, j 30. 10.),
 // inštruktor dobi našo rešitev kot skrit kontekst. Pod učenčevim oblačkom je opomba (samo na tej napravi, ne shrani
 // se), da je naloga Evklidova, s povezavo na izvirnik na ric.si in z »Odpri izvirnik« (PDF ostane v napravi;
-// public/paper-viewer.js). Kadar kaj manjka (leto, raven, pola …), opomba vpraša z gumbi; »Pošlji kot navadno
+// public/pole/paper-viewer.js). Kadar kaj manjka (leto, raven, pola …), opomba vpraša z gumbi; »Pošlji kot navadno
 // vprašanje« pošlje besedilo.
 import { currentLang } from "../i18n.js";
 import { zavrzi } from "../odgovor.js";
 import { uiChain, UI_LANGUAGES } from "../i18n/languages.js";
-import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, originalFiles, ricFileName, fileMatches, looksLikeRicFile } from "../naloga-pole.js";
+import { mentionsPaperTask, parsePaperTask, resolvePaper, findPaperTask, originalFiles, ricFileName, fileMatches, looksLikeRicFile } from "./naloga-pole.js";
 import SL from "./besedila/sl.js";
 
 export const jeOmemba = mentionsPaperTask;
@@ -42,7 +42,7 @@ function tt(key, vars = {}) {
 // Učenec napiše npr. »matura mat OR 2024 pola 1 naloga 5«: Evklid najde polo v katalogu in v klepetu odpre NAŠO
 // nalogo s to številko (naloge RIC ne prepisujemo, j 30. 10.), inštruktor dobi našo rešitev kot skrit kontekst.
 // Pod učenčevim oblačkom je opomba (samo na tej napravi, ne shrani se), da je naloga Evklidova, s povezavo na
-// izvirnik na ric.si in z »Odpri izvirnik« (PDF, ki ga je učenec prenesel, ostane v napravi; public/paper-viewer.js).
+// izvirnik na ric.si in z »Odpri izvirnik« (PDF, ki ga je učenec prenesel, ostane v napravi; public/pole/paper-viewer.js).
 // Kadar kaj manjka (leto, raven, pola …), opomba vpraša z gumbi; »Pošlji kot navadno vprašanje« pošlje besedilo.
 const keptOriginals = new Map(); // `${učenec}|${povezava}` → izbrani PDF izvirnika (dokler je aplikacija odprta)
 let nalogaBusy = false;

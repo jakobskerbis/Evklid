@@ -367,7 +367,7 @@ test("prepis uvozov three: golo 'three' postane polna pot, drugo ostane", () => 
 
 test("prevodi: vsak ključ a3.* iz public/3d je v sl.js", () => {
   const kode = datoteke(D3, ".js").filter((f) => !f.includes(`${path.sep}modeli${path.sep}`));
-  kode.push(path.join(ROOT, "public", "laboratorij.js"), path.join(ROOT, "public", "uci-se.js"), path.join(ROOT, "mobile", "src", "app", "atlas.tsx"), path.join(ROOT, "mobile", "src", "components", "Web3D.tsx"));
+  kode.push(path.join(ROOT, "public", "ucenje", "laboratorij.js"), path.join(ROOT, "public", "ucenje", "uci-se.js"), path.join(ROOT, "mobile", "src", "app", "atlas.tsx"), path.join(ROOT, "mobile", "src", "components", "Web3D.tsx"));
   const kljuci = new Set();
   for (const f of kode) {
     const src = fs.readFileSync(f, "utf8");

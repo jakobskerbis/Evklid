@@ -19,7 +19,7 @@ test("en profil: prevzem ponudi Nadaljuj tukaj in Odjava, osnutek ostane", opts,
     const drugje = await prijava(srv.base, email);
     const r = await fetch(`${srv.base}/api/students/${racun.id}/claim`, { method: "POST", headers: { cookie: drugje } });
     assert.equal(r.status, 200);
-    // Okno prevzema odpre katerikoli odgovor 409 (public/account.js), tudi zahteva, ki jo stran pošlje sama (po nalaganju
+    // Okno prevzema odpre katerikoli odgovor 409 (public/racun/account.js), tudi zahteva, ki jo stran pošlje sama (po nalaganju
     // in osvežitvi jih je več): okno je lahko že čez gumb, preden ga test pritisne, in klik miške bi 30 s čakal, ker okno
     // prestreže kazalec. Zato pošiljanje prek DOM: ob odprtem oknu vrne strežnik spet 409 in okno ostane eno samo.
     const poslji = () => p.evaluate(() => document.querySelector("#send").click());

@@ -1,5 +1,5 @@
 // Risalna površina (prst, miška, pisalo). Pri pisalu so dotiki dlani prezrti.
-// Uporabljata jo plošča »Piši« pri nalogah (public/pad.js) in okno »Piši« znanstvenega kalkulatorja (public/graph/pisi.js).
+// Uporabljata jo plošča »Piši« pri nalogah (public/vaja/pad.js) in okno »Piši« znanstvenega kalkulatorja (public/graph/pisi.js).
 // api.onChange (neobvezno): klic po koncu poteze, razveljavitvi ali brisanju (branje po premoru pisanja).
 // api.onTool (neobvezno): klic, ko se orodje zamenja z dvojnim dotikom prsta (gumb Radirka naj to pokaže).
 //

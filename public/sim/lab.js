@@ -170,7 +170,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
 }
 
 // Šibke točke učenca (docs/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni »Preveri moj račun« javita
-// dogodek »evklid:lab-preverjeno« { vrsta, ok } z elementa (mehurček do poskusa); public/laboratorij.js ga pošlje na
+// dogodek »evklid:lab-preverjeno« { vrsta, ok } z elementa (mehurček do poskusa); public/ucenje/laboratorij.js ga pošlje na
 // POST /api/students/:id/tool-check. Napovedi ne štejejo (napačna napoved pred meritvijo je namen napovedi, ne šibkost).
 // Nikoli vpisana vrednost, nikoli po »Pokaži rešitev«, ponovni poskusi ne štejejo.
 export const LAB_PREVERJENO = "evklid:lab-preverjeno";

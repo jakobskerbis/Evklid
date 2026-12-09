@@ -191,7 +191,7 @@ test("mnenje: bivši član pilota vidi stanje dovoljenja in ga lahko prekliče, 
     const w = await call(`/api/students/${sid}/pilot/mnenje/objava`, { method: "POST", body: { publish: false } });
     assert.deepEqual(w.body, { member: false });
     assert.equal(store.db.prepare("SELECT publish FROM pilot_mnenja").get().publish, 0);
-    const js = fs.readFileSync(new URL("../../public/mnenje.js", import.meta.url), "utf8");
+    const js = fs.readFileSync(new URL("../../public/pilot/mnenje.js", import.meta.url), "utf8");
     assert.match(js, /card\.hidden = !st\?\.member && !st\?\.published/);
   });
 });
@@ -208,12 +208,12 @@ test("mnenje: bivši član z dovoljenjem po osvežitvi dobi mnenje.js (app.js sy
     await call(`/api/students/${sid}/pilot/mnenje/objava`, { method: "POST", body: { publish: false } });
     assert.deepEqual((await call(`/api/students/${sid}/pilot`)).body, { member: false });
   });
-  const pn = fs.readFileSync(new URL("../../public/pilot-naloge.js", import.meta.url), "utf8");
+  const pn = fs.readFileSync(new URL("../../public/pilot/pilot-naloge.js", import.meta.url), "utf8");
   assert.match(pn, /D\.onMember\?\.\(!!st\.member, !!st\.opinion\)/);
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   assert.match(app, /onMember: \(member, published\) => \{[^}]*syncOpinion\(member, published\)/);
   // syncOpinion iz app.js zaženemo z nadomestnim modulom (import → stub) in preverimo, kdaj se modul naloži.
-  const src = app.match(/let opinionP = null;\nfunction syncOpinion[\s\S]*?\n\}\n/)[0].replace('import("./mnenje.js")', "load()");
+  const src = app.match(/let opinionP = null;\nfunction syncOpinion[\s\S]*?\n\}\n/)[0].replace('import("./pilot/mnenje.js")', "load()");
   const run = (calls) => {
     const log = [];
     const mod = { initOpinion: () => log.push("init"), loadOpinion: () => log.push("load") };
@@ -267,7 +267,7 @@ test("mnenje: brez ključa za šifriranje se besedili ne shranita (samo ocena) i
     setPilot(store, "skljucem@mnenje.si");
     assert.equal((await call(`/api/students/${sid}/pilot/mnenje`)).body.canText, true);
   });
-  assert.match(fs.readFileSync(new URL("../../public/mnenje.js", import.meta.url), "utf8"), /st\.canText\s*\?/);
+  assert.match(fs.readFileSync(new URL("../../public/pilot/mnenje.js", import.meta.url), "utf8"), /st\.canText\s*\?/);
 });
 
 test("mnenje: mlajši od 15 let (ali brez letnice) stikala ne dobi in strežnik dovoljenja ne sprejme", async () => {
@@ -332,7 +332,7 @@ test("mnenje: skrbnik vidi seznam brez imena, številke profila, e-naslova in ur
     const o3 = (await call("/api/admin/pilot-mnenja")).body.opinions[0];
     assert.equal(o3.consent_v, 1);
     assert.equal(o3.consent_old, true);
-    const js = fs.readFileSync(new URL("../../public/mnenje.js", import.meta.url), "utf8");
+    const js = fs.readFileSync(new URL("../../public/pilot/mnenje.js", import.meta.url), "utf8");
     assert.match(js, /o\.publish && o\.consent_old[\s\S]{0,120}staro besedilo – ne objavljaj/);
     assert.match(js, /dovoljenje v\$\{o\.consent_v\}/);
   });
@@ -399,7 +399,7 @@ test("mnenje: izbris profila izbriše mnenja; brez danega dovoljenja ne ostane n
 });
 
 test("mnenje: aplikacija nič ne objavi sama, vpraša samo na mirnem zaslonu, stikalo je privzeto izklopljeno", () => {
-  const js = fs.readFileSync(new URL("../../public/mnenje.js", import.meta.url), "utf8");
+  const js = fs.readFileSync(new URL("../../public/pilot/mnenje.js", import.meta.url), "utf8");
   assert.match(js, /const form = \{ stars: 0, publish: false \}/);
   assert.match(js, /role="switch" aria-checked="false" id="mn-publish"/);
   assert.match(js, /st\.canPublish\s*\?/);
@@ -409,7 +409,7 @@ test("mnenje: aplikacija nič ne objavi sama, vpraša samo na mirnem zaslonu, st
   assert.match(js, /!typing\(\)/); // ne med tipkanjem
   assert.match(js, /e\.target === dlg && !dlg\.dataset\.dirty/); // dotik ob robu ne zavrže napisanega
   // Mnenja bere samo skrbniški seznam; nobena javna stran jih ne naloži.
-  for (const f of ["index.html", "starsi.html", "o-evklidu.html", "pristajalna.js", "zacetna.js"]) {
+  for (const f of ["index.html", "starsi.html", "o-evklidu.html", "pristajalna.js", "napredek/zacetna.js"]) {
     assert.ok(!fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8").includes("pilot-mnenja"), f);
   }
   const html = fs.readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");

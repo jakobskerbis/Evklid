@@ -18,9 +18,9 @@ import { ENGINES, fits } from "./engines.js";
 import { runGame } from "./core.js";
 import { GENRES, childhoodEngines, matchTitle, cleanTitles, MAX_TITLES } from "./childhood.js";
 import { WISHES } from "./wishes.js";
-import { ITEMS, SLOTS, DEFAULT_AVATAR, MULTI_MAX, avatarSvg, itemName, itemOf, itemRarity, isMulti, isNew, isNewDate, isWorn, worn, wear, takeOff, slotFull } from "../avatar.js";
-import { seasonOf } from "../zbirke.js";
-import { unlockedText } from "../zbirke-view.js";
+import { ITEMS, SLOTS, DEFAULT_AVATAR, MULTI_MAX, avatarSvg, itemName, itemOf, itemRarity, isMulti, isNew, isNewDate, isWorn, worn, wear, takeOff, slotFull } from "../skupnost/avatar.js";
+import { seasonOf } from "../skupnost/zbirke.js";
+import { unlockedText } from "../skupnost/zbirke-view.js";
 import { pageSlice, pageNums } from "./pages.js";
 import { STAGES, stageOf, startTierFor } from "./stage.js";
 import { dailyCard, openDaily, pickLevel, saveLevel } from "./daily-view.js";
@@ -792,7 +792,7 @@ function runCheck(engine, c) {
 }
 
 // Trgovina z deli avatarja: kovanci iz iger, brez pravega denarja. Avatar vidijo drugi v ligi.
-// Predmeti za znanje (public/zbirke.js) so tukaj samo za oblačenje: ne kupijo se, pogoj je v Zbirkah.
+// Predmeti za znanje (public/skupnost/zbirke.js) so tukaj samo za oblačenje: ne kupijo se, pogoj je v Zbirkah.
 let shop = { slot: "hat", pick: null };
 // Predmeti predala; sezonski predmeti passa s svojo sezono (imaš jih) ali s trenutno (zaklenjeni).
 function slotItems(slot, owned) {

@@ -1,8 +1,8 @@
-// Lep zapis med pisanjem v klepetu (public/lepi-zapis.js). Od 24. 11. 2026 (enoten matematični zapis F2) polje ne piše
+// Lep zapis med pisanjem v klepetu (public/klepet/lepi-zapis.js). Od 24. 11. 2026 (enoten matematični zapis F2) polje ne piše
 // znakov Unicode za potence, indekse in ulomke (x², ³⁄₄, aₙ): ostane zapis v vrstici, ki ga izriše KaTeX.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { prettify } from "../../public/lepi-zapis.js";
+import { prettify } from "../../public/klepet/lepi-zapis.js";
 import { splitFormulas } from "../../public/vnos-formul.js";
 
 // Vpiše besedilo znak za znakom, kot bi ga tipkal učenec, in vrne vsebino polja.

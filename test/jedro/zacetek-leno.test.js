@@ -28,7 +28,7 @@ test.after(() => chromium?.close());
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 
 // Datoteke, ki jih prvi izris Učne poti ne sme čakati.
-const POZNEJE = ["/vendor/katex/katex.min.js", "/vendor/marked/lib/marked.umd.js", "/vendor/dompurify/purify.min.js", "/i18n.js", "/i18n/sl.js", "/textbook.js", "/formula-info.js", "/formula-data.js", "/sirina.js", "/tipkovnica.js", "/tipkovnica-data.js", "/our-paper.js"];
+const POZNEJE = ["/vendor/katex/katex.min.js", "/vendor/marked/lib/marked.umd.js", "/vendor/dompurify/purify.min.js", "/i18n.js", "/i18n/sl.js", "/ucenje/textbook.js", "/formula-info.js", "/formula-data.js", "/sirina.js", "/tipkovnica.js", "/tipkovnica-data.js", "/pole/our-paper.js"];
 
 test("prvo odprtje: knjižnice za izris, cel slovar in moduli drugih zaslonov niso v statičnem grafu", () => {
   const list = startupFiles(PUB, "index.html");
@@ -129,7 +129,7 @@ test("Učna pot se izriše brez lenih datotek, brez manjkajočih besedil; nato s
       assert.equal(await page.locator("#poskus-izrisa .rich-caka").count(), 0);
       await page.waitForFunction(() => import("/i18n-osnova.js").then((m) => m.vseNalozeno()), null, { timeout: 30000 });
       // Po prvem izrisu se naloži vse za druge zaslone (tudi za delo brez povezave).
-      await page.waitForFunction((n) => n.every((u) => performance.getEntriesByType("resource").some((e) => new URL(e.name).pathname === u)), ["/tipkovnica.js", "/textbook.js", "/formula-info.js", "/vendor/katex/katex.min.js"], { timeout: 30000 });
+      await page.waitForFunction((n) => n.every((u) => performance.getEntriesByType("resource").some((e) => new URL(e.name).pathname === u)), ["/tipkovnica.js", "/ucenje/textbook.js", "/formula-info.js", "/vendor/katex/katex.min.js"], { timeout: 30000 });
       const zavihek = async (v) => {
         await page.evaluate((v) => document.querySelector(`#tabbar .tab[data-view="${v}"], .topbar .tab[data-view="${v}"]`).click(), v);
         await page.waitForSelector(`#view-${v}:not([hidden])`, { timeout: 20000 });

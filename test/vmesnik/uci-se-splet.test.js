@@ -1,5 +1,5 @@
 // »Uči se« v brskalniku (j, 1. 12. 2026): dokler sta Laboratorij in 3D svet zamrznjena, se gumb »Uči se« vedno odpre na
-// Učbeniku, ne na zadnjem zavihku (public/uci-se.js UCI_ODPRI_UCBENIK). Telefon (390×844) in računalnik (1440):
+// Učbeniku, ne na zadnjem zavihku (public/ucenje/uci-se.js UCI_ODPRI_UCBENIK). Telefon (390×844) in računalnik (1440):
 // Uči se → Laboratorij → drug pogled → Uči se je Učbenik; Laboratorij ostane dosegljiv z zavihkom; po osvežitvi enako.
 // Vrstica »Uči se« v Vodiču po aplikaciji tudi odpre Učbenik. Osvežitev, ko je izbran Laboratorij: posnetek zadnjega
 // zaslona (evklid.zadnji-posnetek, public/zacetek.js) ne pokaže Laboratorija, ki bi nato preskočil na Učbenik.

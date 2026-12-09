@@ -1,6 +1,6 @@
 // Mnenja članov pilota (j, 2026-11-10): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?« in
 // ločeno dovoljenje za objavo brez imena (samo razred ali letnik). Aplikacija vpraša po smiselni uporabi (3 dni
-// uporabe ali 10 rešenih nalog), največ enkrat na teden; vedno je dostopno v Jaz → »Povej mnenje« (public/mnenje.js).
+// uporabe ali 10 rešenih nalog), največ enkrat na teden; vedno je dostopno v Jaz → »Povej mnenje« (public/pilot/mnenje.js).
 // - Nič se ne objavi samodejno: dovoljenje je samo zapis (publish = 1 in besedilo, ki ga je učenec potrdil); objavo
 //   naredi človek. Dovoljenje se da kadar koli preklicati (POST …/mnenje/objava).
 // - Mlajši od 15 let (ali brez letnice rojstva): stikala ne vidi in strežnik dovoljenja ne sprejme (GDPR čl. 8,

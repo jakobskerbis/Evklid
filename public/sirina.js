@@ -747,7 +747,7 @@ function zazeni() {
   document.fonts?.addEventListener?.("loadingdone", znova);
 }
 
-// vrstice: false = le formule v svoji vrstici in tabele (naša pola, public/our-paper.js), formule sredi besedila
+// vrstice: false = le formule v svoji vrstici in tabele (naša pola, public/pole/our-paper.js), formule sredi besedila
 // ostanejo, kot so (prelomijo se same).
 export function prilagodiSirino(root, { vrstice = true } = {}) {
   if (!root || typeof ResizeObserver === "undefined") return;

@@ -1,4 +1,4 @@
-// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/instruktor/odpri.js findCalc, public/odpri.js, docs/odpri.md).
+// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/instruktor/odpri.js findCalc, public/klepet/odpri.js, docs/odpri.md).
 // Način iz besed poizvedbe; neznana ali dvoumna poizvedba → ni gumba (nikoli napačen način).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -39,7 +39,7 @@ test("ODPRI kalkulator: gumb pod sporočilom, enak blok enkrat, blok učenec ne 
 });
 
 test("odjemalec: gumb s kalkulatorjem odpre kalkulator v načinu; imena načinov obstajajo v 6 živih jezikih", () => {
-  const odpri = fs.readFileSync(new URL("../../public/odpri.js", import.meta.url), "utf8");
+  const odpri = fs.readFileSync(new URL("../../public/klepet/odpri.js", import.meta.url), "utf8");
   assert.match(odpri, /calc: \["calculator", "nav\.graph"\]/);
   assert.match(odpri, /if \(x\.kind === "calc"\) return D\.openCalc\(/);
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");

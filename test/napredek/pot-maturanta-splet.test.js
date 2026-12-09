@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { maturaDatum } from "../../public/goal-data.js";
+import { maturaDatum } from "../../public/napredek/goal-data.js";
 
 const require = createRequire(import.meta.url);
 let chromium = null;

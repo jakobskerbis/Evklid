@@ -12,7 +12,7 @@ import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
 import { ALL_SUBJECTS } from "../vsebina/subjects.js";
 import { getPath, pathKeyFor } from "../vsebina/curriculum.js";
 import { getClient, isMockMode, MODEL_DEEP, MODEL_MID, quickParams } from "../instruktor/claude.js";
-import { EVENT_KINDS } from "../../public/settings-registry.js";
+import { EVENT_KINDS } from "../../public/klepet/settings-registry.js";
 import { seal, unseal } from "../varnost/crypto-polje.js";
 import { jeFaks } from "../../public/stopnja.js";
 

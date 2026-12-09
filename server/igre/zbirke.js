@@ -1,7 +1,7 @@
-// Zbirke znanja in učni pass (public/zbirke.js). Odklepanje je samo na strežniku: obvladane teme
+// Zbirke znanja in učni pass (public/skupnost/zbirke.js). Odklepanje je samo na strežniku: obvladane teme
 // (tutor, vaje, preizkus znanja; ne »označi kot obvladano«) in XP sezone odklenejo predmete, odjemalec jih
 // samo prikazuje. Vsaka podelitev ostane zapisana (tema, vir, čas); odvzem jo označi, ne izbriše.
-import { KNOWLEDGE, KITEM, PASS, PASS_REWARDS, RARITY_TIER, baseId, seasonOf, topicTier } from "../../public/zbirke.js";
+import { KNOWLEDGE, KITEM, PASS, PASS_REWARDS, RARITY_TIER, baseId, seasonOf, topicTier } from "../../public/skupnost/zbirke.js";
 import { getTopic, getPath, baseTopicIds } from "../vsebina/curriculum.js";
 
 export const SHOWCASE_MAX = 3;

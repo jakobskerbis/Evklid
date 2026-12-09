@@ -1,5 +1,5 @@
 // Meritev D5: koliko časa procesorja porabi izris odgovora med pretakanjem (po besedah, kot pacer), z isto kodo
-// kot public/app.js v tej različici (če obstaja public/izpis-toka.js, z bloki; sicer cel izris ob vsakem koraku).
+// kot public/app.js v tej različici (če obstaja public/klepet/izpis-toka.js, z bloki; sicer cel izris ob vsakem koraku).
 // Zagon: node scripts/meritve/meri-izpis-toka.mjs [koren repozitorija]   (privzeto ta repozitorij; za »prej« podaj koren starejše kopije)
 import path from "node:path";
 import fs from "node:fs";
@@ -10,8 +10,8 @@ const { marked } = req("marked");
 const katex = req("katex");
 const rich = await import(pathToFileURL(path.join(ROOT, "public/rich.js")).href);
 const fd = await import(pathToFileURL(path.join(ROOT, "public/formula-data.js")).href);
-const imaBloke = fs.existsSync(path.join(ROOT, "public/izpis-toka.js"));
-const tok = imaBloke ? await import(pathToFileURL(path.join(ROOT, "public/izpis-toka.js")).href) : null;
+const imaBloke = fs.existsSync(path.join(ROOT, "public", "klepet", "izpis-toka.js"));
+const tok = imaBloke ? await import(pathToFileURL(path.join(ROOT, "public", "klepet", "izpis-toka.js")).href) : null;
 
 const odstavek = (i) =>
   `**${i}. korak.** Izračunamo $\\frac{${i}}{${i + 1}} + \\frac{1}{${i + 2}}$ in dobimo $\\frac{${i * (i + 2) + i + 1}}{${(i + 1) * (i + 2)}}$. ` +

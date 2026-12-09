@@ -31,7 +31,7 @@ test("nobena simulacija, 3D model ali demo ne pokaže napisa »Poskusi:«", () =
   };
   rd(path.join(ROOT, "public/sim"));
   rd(path.join(ROOT, "public/3d"));
-  files.push(path.join(ROOT, "public/demos.js"));
+  files.push(path.join(ROOT, "public", "ucenje", "demos.js"));
   const slabi = [];
   for (const f of files) {
     const src = fs.readFileSync(f, "utf8");

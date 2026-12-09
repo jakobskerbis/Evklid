@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { marked } from "marked";
 import katex from "katex";
 import { createRenderer, brezPraznihVrstic, potencaZOklepaji, streamSafe, fixTables, isTableSeparator, centerNumberColumns, subHeadings } from "../../public/rich.js";
-import { nextChunk } from "../../public/pace.js";
+import { nextChunk } from "../../public/klepet/pace.js";
 import { annotateTex, withFormulaSubject } from "../../public/formula-data.js";
 
 const { renderRich } = createRenderer({ marked, katex, sanitize: (h) => h });

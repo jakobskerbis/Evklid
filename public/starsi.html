@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg?v=kristal">
   <link rel="icon" type="image/png" href="/icons/icon-192.png?v=kristal">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=kristal">
-  <script src="/v-aplikaciji.js"></script>
+  <script src="/strani/v-aplikaciji.js"></script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
@@ -139,7 +139,7 @@
 <!--ce:!trgovina-->
     <!-- Plačilo za dijaka z lastnim računom (pregled javnih strani 21. 11. 2026, P4). Opisano, kot deluje v kodi:
          povezava za plačilo server/accounts/billing.js (/api/billing/pay-link, PAY_LINK_DAYS, gumb samo za mladoletne v
-         public/racun.js), darilna koda server/placila/darila.js (kupi samo polnoletna oseba, vpis v zavihku Račun).
+         public/racun/racun.js), darilna koda server/placila/darila.js (kupi samo polnoletna oseba, vpis v zavihku Račun).
          test/placila/starsi-placilo-dijak.test.js preveri dejstva. -->
     <details id="placilo-dijak">
       <summary>Moj otrok je dijak (15+) in ima svoj račun. Kako plačam?</summary>
@@ -195,7 +195,7 @@
     <a href="/odstop.html" data-i18n="land.withdraw">Odstop od pogodbe</a>
   </footer>
 </div>
-<script src="/starsi.js"></script>
-<script type="module" src="/zagon.js" data-moduli="/tipkovnica-strani.js /vir.js"></script>
+<script src="/strani/starsi.js"></script>
+<script type="module" src="/zagon.js" data-moduli="/tipkovnica-strani.js /strani/vir.js"></script>
 </body>
 </html>

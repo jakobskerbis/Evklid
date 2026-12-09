@@ -314,7 +314,7 @@ test("hiter zagon, zasebnost (pregled #560): posnetek takoj le za isti račun in
   assert.match(read("public/posnetek.js"), /if \(!meta \|\| !purify\?\.sanitize \|\| !rec \|\| rec\.v === "chat"\) return drop\(\);/);
   // Menjava profila: posnetek prejšnjega izgine takoj; zaklep (tudi 423 med uporabo) ga pobriše.
   assert.match(app, /dropOtherShot\(target\?\.id\); \/\/ menjava profila/);
-  assert.match(read("public/account.js"), /\$\("#lock-overlay"\)\?\.remove\(\);\n\s*window\.evklidZacetek\?\.pozabi\?\.\(\);/);
+  assert.match(read("public/racun/account.js"), /\$\("#lock-overlay"\)\?\.remove\(\);\n\s*window\.evklidZacetek\?\.pozabi\?\.\(\);/);
 });
 
 test("hiter zagon (pregled #560 B2): vnaprejšnji klic brez lastnega roka – klic, ki še teče, prevzame app.js", async () => {
@@ -460,7 +460,7 @@ test("hiter zagon: klici zagona stečejo že v <head>, app.js jih prevzame enkra
   assert.deepEqual(zacetek({ studentId: "7;x" }).klici, ["/api/account/status", "/api/config"]);
   assert.deepEqual(z.sporocila, [{ t: "izris" }], "APK drži zagonski zaslon do tega sporočila");
   assert.match(read("public/app.js"), /const early = await window\.evklidZacetek\?\.vnaprej\?\.\(url\);\n\s*if \(early != null\) return early;/);
-  assert.match(read("public/account.js"), /window\.evklidZacetek\?\.vnaprej\?\.\("\/api\/account\/status"\)/);
+  assert.match(read("public/racun/account.js"), /window\.evklidZacetek\?\.vnaprej\?\.\("\/api\/account\/status"\)/);
   const web = read("mobile/src/app/web.tsx");
   assert.match(web, /m\?\.t === "izris" && !waitTimer\.current && \(e\.nativeEvent\.url === ORIGIN \|\| e\.nativeEvent\.url\?\.startsWith\(ORIGIN \+ "\/"\)\)\) setLoading\(false\);/);
   assert.match(web, /onLoadEnd=\{\(\) => !waitTimer\.current && setLoading\(false\)\}/, "rezerva brez sporočila");
@@ -498,7 +498,7 @@ test("začetni podatki s strežnika (prijavljen, prvi obisk): app.js jih dobi br
   assert.ok(z.timers.some((x) => x.fn === z.api.konec && x.ms === 20000), "varovalo 20 s: prvi obisk na počasni povezavi traja dlje kot 8 s");
   assert.equal(z.pasici["mock-banner"].hidden, false);
   assert.equal(z.pasici["test-notice"].hidden, false);
-  // Zaprto obvestilo »Testna različica« ostane zaprto (isti seznam), kot v public/testna-verzija.js.
+  // Zaprto obvestilo »Testna različica« ostane zaprto (isti seznam), kot v public/vmesnik/testna-verzija.js.
   assert.equal(zacetek({ studentId: null, testna: "tutor,apps", zacetni: { s: 7, d } }).pasici["test-notice"].hidden, true);
   // Po 60 s podatki ne veljajo (app.js, ki se zažene tako pozno, vpraša strežnik).
   const pozno = zacetek({ studentId: null, zacetni: { s: 7, d } });

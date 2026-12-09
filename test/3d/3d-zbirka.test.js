@@ -135,7 +135,7 @@ test("atlas: view directions live only in the »⋯« menu (no round compass)", 
 });
 
 test("3D overlay: body class does not clash with the blue »Odpri« button and the frame fits the visible screen", () => {
-  const js = fs.readFileSync(path.join(D3, "..", "uci-se.js"), "utf8");
+  const js = fs.readFileSync(path.join(D3, "..", "ucenje/uci-se.js"), "utf8");
   const css = fs.readFileSync(path.join(D3, "..", "uci.css"), "utf8");
   assert.doesNotMatch(js, /body\.classList\.(add|remove)\("uci-3d-open"\)/);
   assert.match(js, /body\.classList\.add\("uci-3d-odprto"\)/);

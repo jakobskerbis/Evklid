@@ -1,4 +1,4 @@
-// Izbira dokupa pogovorov (public/credit-card.js; j 2026-11-15 izjema: samo videz dokupa): velike izbirne ploščice
+// Izbira dokupa pogovorov (public/placila/credit-card.js; j 2026-11-15 izjema: samo videz dokupa): velike izbirne ploščice
 // (prave radijske tipke, puščice), privzeto srednji paket, en gumb »Nadaljuj za skupaj {cena}«. Soglasja in tok
 // plačila ostanejo enaki. Dokup se v testnem načinu ne pokaže (ni Stripa), zato odgovor /api/billing/credit
 // nadomesti page.route z enako obliko, kot jo vrne server/accounts/billing.js.
@@ -45,7 +45,7 @@ async function render(browser, base, data, posts) {
   await p.goto(base + "/", { waitUntil: "load" });
   await p.evaluate(async () => {
     await (await import("/i18n.js")).ready;
-    const { renderCreditCard } = await import("/credit-card.js");
+    const { renderCreditCard } = await import("/placila/credit-card.js");
     document.body.innerHTML = `<main><div id="credit-card"></div></main>`;
     const api = async (u, o = {}) => (await fetch(u, { method: o.method || "GET", headers: { "content-type": "application/json" }, body: o.body ? JSON.stringify(o.body) : undefined })).json();
     await renderCreditCard(document.getElementById("credit-card"), { api });

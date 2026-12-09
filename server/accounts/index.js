@@ -96,7 +96,7 @@ export function mountAccounts(app, store, opts = {}) {
   // Skupaj največ 30 na dan za ves strežnik, da prošnje ne porabijo kvote Resend za potrditve in gesla.
   const inviteAllThrottle = new Throttle(30, 24 * 3600000);
   // Ponovno pošiljanje povezave za potrditev (#747 točka 4): vsak klic pošlje e-pošto, zato na račun 3 v 15 min in
-  // z enega omrežja 10 v 15 min (spletni 60-sekundni zaklep v public/account.js je samo prijaznost, ne zaščita).
+  // z enega omrežja 10 v 15 min (spletni 60-sekundni zaklep v public/racun/account.js je samo prijaznost, ne zaščita).
   const resendThrottle = new Throttle(3, 15 * 60000);
   const resendNetThrottle = new Throttle(10, 15 * 60000);
   // Povezave za potrditev in novo geslo v odgovoru (brez e-pošte) samo na računalniku, kjer teče strežnik, in nikoli
@@ -236,7 +236,7 @@ export function mountAccounts(app, store, opts = {}) {
 
   // Kaj bi prevzem nepotrjenega računa (novo geslo prek povezave, »Računa nisem ustvaril jaz«) izbrisal: dropPreConfirm
   // (profili, shranjena aktivacijska koda) in dropPilotInvite (koda vabila). AUDIT-135 (j 1. 12. 2026 »Izbriši, a
-  // opozori«): zaslon to pove pred shranjevanjem (public/account.js renderReset, renderVerifyLink), pravilo izbrisa ostane.
+  // opozori«): zaslon to pove pred shranjevanjem (public/racun/account.js renderReset, renderVerifyLink), pravilo izbrisa ostane.
   // Samo da/ne in število profilov, brez imen; potrjen račun ali nič za izbris: null. Kliče se samo z veljavnim žetonom.
   function preConfirmLoss(p) {
     if (!p || p.is_guest || p.email_verified_at) return null;

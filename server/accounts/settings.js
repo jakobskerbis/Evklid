@@ -2,11 +2,11 @@
 import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
 import { ALL_SUBJECTS, SCHOOL_SUBJECTS, REGIONAL_SUBJECTS, subjectForLevel } from "../vsebina/subjects.js";
 import { LANGUAGE_CODES, DEFAULT_LANGUAGE } from "../../public/i18n/languages.js";
-import { cleanInterests, NEWS_LEVELS, NEWS_LANGS } from "../../public/interests.js";
-import { cleanDialect } from "../../public/dialects.js";
+import { cleanInterests, NEWS_LEVELS, NEWS_LANGS } from "../../public/koticek/interests.js";
+import { cleanDialect } from "../../public/profil/dialects.js";
 import { cleanChildhood, cleanTitles } from "../../public/games/childhood.js";
 import { SYSTEM_IDS, DEFAULT_SYSTEM, isRegional, gradeInfo, defaultGrade, trackForLevel } from "../../public/regions.js";
-import { GOALS, DEFAULT_GOAL, goalsFor, validDate } from "../../public/goal-data.js";
+import { GOALS, DEFAULT_GOAL, goalsFor, validDate } from "../../public/napredek/goal-data.js";
 import { DEFAULT_XP_GOAL, cleanXpGoal } from "../../public/xp-levels.js";
 import { jeFaks } from "../../public/stopnja.js";
 
@@ -21,7 +21,7 @@ export const ENUMS = {
   school_system: SYSTEM_IDS,
   // Lahki način (varčevanje s podatki): auto = po povezavi naprave, lite = vedno, normal = nikoli.
   data_mode: ["auto", "lite", "normal"],
-  // Cilj učenca (public/goal-data.js); datum je neobvezen, dnevni opomnik velja le z datumom.
+  // Cilj učenca (public/napredek/goal-data.js); datum je neobvezen, dnevni opomnik velja le z datumom.
   goal: GOALS,
   // Kotiček zanimanj: kako zahtevne novice (auto = po šoli) in ali tudi v angleščini.
   news_level: NEWS_LEVELS,
@@ -43,7 +43,7 @@ export const DEFAULT_SETTINGS = {
   solving_mode: "A",
   personality_setting: "prijazen in spodbuden",
   language: DEFAULT_LANGUAGE,
-  // Narečje inštruktorja / različica jezika (public/dialects.js), "" = knjižni jezik.
+  // Narečje inštruktorja / različica jezika (public/profil/dialects.js), "" = knjižni jezik.
   dialect: "",
   region: "",
   school_system: DEFAULT_SYSTEM,
@@ -54,7 +54,7 @@ export const DEFAULT_SETTINGS = {
   detailed: false,
   goal_reminder: true, // dnevni opomnik (OPOMNIK_URA, 16.00) do datuma cilja
   xp_goal: DEFAULT_XP_GOAL, // dnevni cilj XP (public/xp-levels.js XP_GOALS)
-  // Kotiček zanimanj (public/interests.js): null = vprašalnik še ni bil izpolnjen, [] = preskočen.
+  // Kotiček zanimanj (public/koticek/interests.js): null = vprašalnik še ni bil izpolnjen, [] = preskočen.
   interests: null,
   interest_custom: "",
   news_level: "auto",
@@ -185,7 +185,7 @@ export function normalizeSettings(input = {}) {
   if (Number.isInteger(tv) && tv >= 0 && tv <= 99) out.tour_version = tv;
   // Profil je rešil prvo nalogo (public/app.js): šele potem vprašalnik zanimanj in vodič; ni nastavitev za inštruktorja.
   if (input.first_task === true || input.first_task === 1) out.first_task = 1;
-  // Maturant je ponudbo »cilj matura« na Učni poti sprejel ali zavrnil (public/goal-data.js ponudiMaturo); ni za inštruktorja.
+  // Maturant je ponudbo »cilj matura« na Učni poti sprejel ali zavrnil (public/napredek/goal-data.js ponudiMaturo); ni za inštruktorja.
   if (input.matura_offer === true || input.matura_offer === 1) out.matura_offer = 1;
   return out;
 }

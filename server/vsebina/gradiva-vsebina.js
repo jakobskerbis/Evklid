@@ -205,7 +205,7 @@ export function gradivoPage(vrsta, topicId) {
   return shell(`${g.meta.naslov || t.name} · ${kind.toLowerCase()}`, content, PAGE_CSS, 0, { ai: true });
 }
 
-// Kratek video: scenarij za predvajalnik v aplikaciji (public/gradiva.js), ki upravlja simulacijo.
+// Kratek video: scenarij za predvajalnik v aplikaciji (public/ucenje/gradiva.js), ki upravlja simulacijo.
 export function videoFor(topicId) {
   const g = loadGradivo("video", topicId);
   // Prizori brez časa se ne predvajajo; brez »trajanje« video traja do zadnjega prizora in še 10 s.

@@ -19,7 +19,7 @@ const UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, 
 const KEYS = ["auth.registerTitle", "auth.loginIntro", "auth.invited", "auth.birth", "auth.privacy", "auth.privacyLink", "auth.registerLink", "auth.showPassword", "price.none"];
 
 test("account.js: obrazec brez slovenskih besedil v kodi in brez zapisane cene", () => {
-  const src = readFileSync(new URL("../../public/account.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../public/racun/account.js", import.meta.url), "utf8");
   const form = src.slice(src.indexOf("function renderLogin("), src.indexOf('$("#auth-form").addEventListener("submit"'));
   for (const s of ["Nov račun", "Tvoje ime", "E-naslov", ">Geslo", "Tvoj datum rojstva", "Prebral(a) sem", "Ustvari račun", "Še nimaš računa", "Pozabljeno geslo", "Že imaš račun", "7 dni brezplačen", "eur(999)"])
     assert.ok(!form.includes(s), s);

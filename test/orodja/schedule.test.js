@@ -4,7 +4,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { createSettingsTools, mockToolCall } from "../../server/instruktor/chat-settings.js";
-import { SCHEDULE_SETTINGS, DEVICE_SETTINGS } from "../../public/settings-registry.js";
+import { SCHEDULE_SETTINGS, DEVICE_SETTINGS } from "../../public/klepet/settings-registry.js";
 import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import {
   parseIcs,

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { getTopic, getPath } from "../../server/vsebina/curriculum.js";
-import { KNOWLEDGE, COLLECTIONS, PASS, PASS_REWARDS, RARITY_TIER, DRAW, seasonOf, seasonLabel, topicTier } from "../../public/zbirke.js";
-import { avatarSvg, cleanAvatar, SLOTS, ITEMS, itemRarity } from "../../public/avatar.js";
+import { KNOWLEDGE, COLLECTIONS, PASS, PASS_REWARDS, RARITY_TIER, DRAW, seasonOf, seasonLabel, topicTier } from "../../public/skupnost/zbirke.js";
+import { avatarSvg, cleanAvatar, SLOTS, ITEMS, itemRarity } from "../../public/skupnost/avatar.js";
 import SL from "../../public/i18n/sl.js";
 import { publicAvatar } from "../../server/igre/avatar.js";
 
@@ -78,7 +78,7 @@ test("zbirke: seasons follow the school half-years", () => {
 });
 
 test("avatar: up to 6 items per drawer, same spot replaces, old single ids still read", async () => {
-  const { wear, takeOff, slotFull, MULTI_MAX } = await import("../../public/avatar.js");
+  const { wear, takeOff, slotFull, MULTI_MAX } = await import("../../public/skupnost/avatar.js");
   let eq = cleanAvatar({ acc: "acc_glasses" }, [], true); // star zapis z enim nizom
   assert.deepEqual(eq.acc, ["acc_glasses"]);
   eq = wear(wear(wear(eq, "acc_blush"), "pot_pregl"), "acc_shades"); // druga očala zamenjajo prva

@@ -352,7 +352,7 @@ test("potrdilo o izvoru: pravo potrdilo GitHub Actions velja samo za svoj delovn
 });
 
 test("odjemalec: gumbi PDF razreda, poglavja in predmeta vodijo na /ucbenik-pdf, lekcija in formule na tisk", () => {
-  const src = fs.readFileSync(path.join(ROOT, "public/textbook.js"), "utf8");
+  const src = fs.readFileSync(path.join(ROOT, "public", "ucenje", "textbook.js"), "utf8");
   const body = src.slice(src.indexOf("const pdfHref"), src.indexOf("};", src.indexOf("const pdfHref")) + 2);
   const pdfHref = new Function("uiLanguage", "currentLang", `${body}; return pdfHref;`)((x) => x, () => "sl");
   assert.equal(pdfHref(KEY), `/ucbenik-pdf/${KEY}?l=sl`);

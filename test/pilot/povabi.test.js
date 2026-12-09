@@ -1,10 +1,10 @@
-// Povabilo po uspehu (public/povabi.js): kdaj se kartica pokaže in kdaj ne.
+// Povabilo po uspehu (public/skupnost/povabi.js): kdaj se kartica pokaže in kdaj ne.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
 // i18n.js ob nalaganju prevede statične napise v strani: v Node je stran prazna (kot test/vmesnik/glava-izbire.test.js).
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
-const { povabiSme, povabiHtml, POVABI_KLJUC } = await import("../../public/povabi.js");
+const { povabiSme, povabiHtml, POVABI_KLJUC } = await import("../../public/skupnost/povabi.js");
 
 const NOW = new Date("2026-11-16T12:00:00Z");
 const DAN = 86400000;
@@ -93,7 +93,7 @@ test("kartica: obljuba nagrade samo z reward, povezava in »Ne zdaj«", () => {
 });
 
 test("povabiNaNapravi: pravila brez računa (trgovina, 7 dni) za izognitev klicu /api/account", async () => {
-  const { povabiNaNapravi } = await import("../../public/povabi.js");
+  const { povabiNaNapravi } = await import("../../public/skupnost/povabi.js");
   const k = POVABI_KLJUC + "7";
   assert.equal(povabiNaNapravi({ profileId: 7, now: NOW, storage: shramba(), ua: "x EvklidApp/1.0" }), false);
   assert.equal(povabiNaNapravi({ profileId: 7, now: NOW, storage: shramba({ [k]: JSON.stringify({ shown: NOW - DAN }) }) }), false);

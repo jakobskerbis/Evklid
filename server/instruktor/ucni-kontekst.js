@@ -72,7 +72,7 @@ const ovij = (lines) => `<${KONTEKST_TAG}>\n${lines.filter(Boolean).join("\n")}\
 // Besedilo po pregledu 3 (#975): učenec ve, kaj inštruktor vidi (»Inštruktor bo videl …«); način A ostane (napoved
 // najprej učenec); ODPRI za že odprt poskus ali model ni potreben. Povezave C1 (j 25. 11.): ODPRI z »nastavi« za isti
 // poskus sme šele po učenčevi napovedi (j 25. 11. 13:1x), gumb »Nastavi v poskusu« vrne učenca v odprt poskus s
-// premaknjenim drsnikom (public/odpri.js).
+// premaknjenim drsnikom (public/klepet/odpri.js).
 const POSTENO =
   "This is a snapshot the app sent when the student pressed »Vprašaj inštruktorja«; the student was told you will see these settings and measurements. " +
   "You did not run, watch or measure anything yourself: never say you did, and do not describe what happened in the simulation beyond these values. " +

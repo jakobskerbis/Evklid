@@ -4,7 +4,7 @@ import { getTopic, localTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { weakTopicsFor } from "../napredek/weaknesses.js";
 import { Progress } from "../napredek/progress.js";
 import { SUBJECT_NAMES } from "../vsebina/subjects.js";
-import { GOALS, daysUntil, fmtDateSl, validDate } from "../../public/goal-data.js";
+import { GOALS, daysUntil, fmtDateSl, validDate } from "../../public/napredek/goal-data.js";
 import { BRAND } from "../brand.js";
 import { esc, layout, button } from "./email.js";
 

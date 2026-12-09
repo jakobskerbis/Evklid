@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { SETTINGS_TOOLS, createSettingsTools, openWindowIntent, WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
-import { DEVICE_SETTINGS, deviceValue } from "../../public/settings-registry.js";
+import { DEVICE_SETTINGS, deviceValue } from "../../public/klepet/settings-registry.js";
 
 test("open-window intent: short commands only, right view and calculator mode", () => {
   assert.deepEqual(openWindowIntent("Odpri kalkulator"), { view: "graph", text: "Odprl sem kalkulator." });

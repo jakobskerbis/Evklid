@@ -1,8 +1,8 @@
-// Ponovni zagon strežnika ob objavi: zahteva počaka in uspe, uporabnik ne vidi napake (public/restart-retry.js).
+// Ponovni zagon strežnika ob objavi: zahteva počaka in uspe, uporabnik ne vidi napake (public/vmesnik/restart-retry.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { fetchThroughRestart, BUSY_WAIT } from "../../public/restart-retry.js";
+import { fetchThroughRestart, BUSY_WAIT } from "../../public/vmesnik/restart-retry.js";
 
 const page = (status) => ({ status, headers: new Map([["content-type", "text/html"]]) });
 const busy = (r) => [502, 503, 504].includes(r.status);

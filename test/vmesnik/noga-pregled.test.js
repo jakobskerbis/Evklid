@@ -1,6 +1,6 @@
 // Spodnja vrstica na preglednih zaslonih (j 2026-12-01, pred pilotom): na Učni poti, v Jaz, NPZ in matura in na
 // seznamu pogovorov se po 3 s ne skrije; na zaslonih za branje in reševanje (tema) in drugje (Uči se) se še umika
-// (public/noga.js PREGLED, touch.css). Telefon 390 × 844.
+// (public/vmesnik/noga.js PREGLED, touch.css). Telefon 390 × 844.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";

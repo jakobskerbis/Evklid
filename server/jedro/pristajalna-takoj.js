@@ -90,7 +90,7 @@ export function translateStatic(html, t) {
 // Podatki za stran ali null (stran se ne izriše vnaprej):
 //   prices(req, region): kot /api/account/prices (server/accounts/poti-racun.js pricesFor); brez računov ni pristajalne strani.
 //   banners(): ["mock-banner", "test-notice"], ki ju app.js pokaže po /api/config; testNotice: znak seznama
-//   »Testna verzija« (public/testna-verzija.js: zaprto obvestilo ostane zaprto).
+//   »Testna verzija« (public/vmesnik/testna-verzija.js: zaprto obvestilo ostane zaprto).
 export function landingPage(req, { publicDir, name, prices, mock = false, testNotice = [] }) {
   if (!prices) return null;
   // Seja (piškotek sm_session) pomeni prijavljenega uporabnika ali vsaj nekoga, ki je že bil tu: app.js mu ne

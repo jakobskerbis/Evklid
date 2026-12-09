@@ -1,4 +1,4 @@
-// Grafi z drsniki v brskalniku (public/risbe-zive.js; j, 11. 11. 2026): lekcija gre skozi rich.js (marked + DOMPurify)
+// Grafi z drsniki v brskalniku (public/ucenje/risbe-zive.js; j, 11. 11. 2026): lekcija gre skozi rich.js (marked + DOMPurify)
 // kot v aplikaciji, nato dobi pod sliko drsnike. Premik drsnika (tipkovnica) izriše graf znova z isto kodo kot
 // strežnik, vrednosti so zapisane z decimalno vejico, na telefonu (360 px) nič ne sili vstran in drsnik je visok
 // vsaj 44 px. Chromium in WebKit (Safari na iPhonu), kolikor ju Playwright ima.
@@ -42,7 +42,7 @@ const PAGE = `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="v
 <script src="/vendor/katex/katex.min.js"></script><script src="/vendor/marked/marked.umd.js"></script><script src="/vendor/dompurify/purify.min.js"></script>
 <script type="module">
 import { createRenderer } from "/rich.js";
-import { oziviRisbe } from "/risbe-zive.js";
+import { oziviRisbe } from "/ucenje/risbe-zive.js";
 const { renderRich } = createRenderer();
 const root = document.getElementById("lekcija");
 root.innerHTML = renderRich(${JSON.stringify(HTML).replace(/</g, "\\u003c")});

@@ -1,5 +1,5 @@
 // Enkraten pregled imen razredov in skupin prijateljev, ki so že v bazi (pred PR #491): imena s kontakti
-// (e-naslov, telefon, povezava, profil na omrežjih; public/ime-skupine.js). Samo bere in izpiše; nič ne spremeni.
+// (e-naslov, telefon, povezava, profil na omrežjih; public/skupnost/ime-skupine.js). Samo bere in izpiše; nič ne spremeni.
 //   node scripts/vsebina/imena-skupin.js            # izpis
 //   node scripts/vsebina/imena-skupin.js --json     # za nadaljnjo obdelavo
 // Na Render: Shell, v mapi aplikacije (EVKLID_DB). Kaj z zadetki (preimenovati v »Skupina«, izbrisati), odloči skrbnik.
@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../../server/brand.js";
-import { nameHasContact } from "../../public/ime-skupine.js";
+import { nameHasContact } from "../../public/skupnost/ime-skupine.js";
 
 export function contactNames(db) {
   // Baza brez tabel razredov (stara ali prazna): ni imen.

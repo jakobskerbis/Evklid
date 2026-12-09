@@ -1,5 +1,5 @@
 // Iz #792 (j 17. 11.: obdrži #793 in vzemi dobre dele #792): konkretna vprašanja razreda kot dodatni predlogi
-// (public/predlogi.js CONCRETE), »Druga šola ali stopnja …« v glavi, iskanje brez presledkov, »Nariši graf« samo pri
+// (public/klepet/predlogi.js CONCRETE), »Druga šola ali stopnja …« v glavi, iskanje brez presledkov, »Nariši graf« samo pri
 // grafu, koda sporočila samo v obrazcu prijave, kratek namig v polju, seznam razredov pri 360 px.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import { PATHS } from "../../server/vsebina/curriculum-data.js";
-import { CONCRETE, UNI_SUBJECTS, concreteKeys, chatIdeas } from "../../public/predlogi.js";
+import { CONCRETE, UNI_SUBJECTS, concreteKeys, chatIdeas } from "../../public/klepet/predlogi.js";
 import { plottableFromText, worthGraph } from "../../public/graph/math.js";
 import sl from "../../public/i18n/sl.js";
 
@@ -77,7 +77,7 @@ test("konkretna vprašanja: razred, raven, predmet, fakulteta, drug sistem; brez
 test("glava: razredi v izbiri imajo ime (»8. razred«), ne številke (#793 je dal indeks map kot napis)", async () => {
   globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
   await import("../../public/i18n.js"); // cel slovar: level-picker.js uvozi i18n-osnova.js (v aplikaciji slovar naloži zagon.js)
-  const { levelChoices } = await import("../../public/level-picker.js");
+  const { levelChoices } = await import("../../public/profil/level-picker.js");
   assert.deepEqual(levelChoices({ educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred" }).map((x) => x.label).slice(6, 9), ["7. razred", "8. razred", "9. razred"]);
   assert.deepEqual(levelChoices({ educational_track: "UNIVERZA", study_program: "UL-FKKT-KEM", curriculum_level: "1. letnik" }).map((x) => x.label)[0], "1. letnik");
 });
@@ -98,7 +98,7 @@ test("glava, graf, koda, namig in nastavitve (koda)", () => {
   // Koda samo v obrazcu prijave; napis navaden, monospace samo koda.
   const foot = app.slice(app.indexOf("function addMsgFoot("), app.indexOf("function openReport("));
   assert.doesNotMatch(foot, /msg-code/);
-  assert.match(read("public/prijave.js"), /<p class="rep-code muted" hidden><span><\/span> <span class="msg-code"><\/span><\/p>/);
+  assert.match(read("public/pilot/prijave.js"), /<p class="rep-code muted" hidden><span><\/span> <span class="msg-code"><\/span><\/p>/);
   // Kratek namig v obstoječem prilagajanju (ne drugo prilagajanje).
   assert.equal((app.match(/getContext\("2d"\)/g) || []).length >= 1, true);
   assert.match(app, /const short = t\("chat\.placeholderShort"\);/);

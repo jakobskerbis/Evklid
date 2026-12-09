@@ -22,7 +22,7 @@ const VEDNO = ["block.", "gr.", "kv.", "comp.", "chk.", "off.", "common.", "gree
 // Zasloni z malo besedila (skupaj ~7 KB stisnjeno): njihova besedila so v jedru, zato ti moduli uvozijo i18n-osnova.js in
 // prvi klik nanje takoj po izrisu Učne poti čaka le na svoj (majhen) modul, ne na /i18n/zasloni-sl.js. Šteje ves statični
 // podgraf vsakega (brez modulov prvega odprtja). Račun s plačili (~9 KB besedil) ostane v delu za zaslone (i18n-zasloni.js).
-export const ZASLONI_V_JEDRU = ["vadnica.js", "flashcards.js", "corner.js", "schedule.js", "kalkulator-zaslon.js", "chat-settings.js", "odpri.js", "laboratorij.js", "prijave.js"];
+export const ZASLONI_V_JEDRU = ["vaja/vadnica.js", "vaja/flashcards.js", "koticek/corner.js", "napredek/schedule.js", "kalkulator-zaslon.js", "klepet/chat-settings.js", "klepet/odpri.js", "ucenje/laboratorij.js", "pilot/prijave.js"];
 
 export function kljuciJedra(publicDir, SL) {
   const vsi = Object.keys(SL);

@@ -32,7 +32,7 @@ test("koledar aktivnosti: 53 tednov po 7 dni, nizi in ta teden", async () => {
   globalThis.document ??= { documentElement: { lang: "sl" }, querySelector: () => null, querySelectorAll: () => [] };
   globalThis.localStorage ??= { getItem: () => null, setItem: () => {} };
   globalThis.navigator ??= { language: "sl" };
-  const { heatmapHtml, activityStats, weeksHtml } = await import("../../public/aktivnost.js");
+  const { heatmapHtml, activityStats, weeksHtml } = await import("../../public/napredek/aktivnost.js");
   const now = new Date("2026-11-04T12:00:00Z"); // sreda
   const day = (n) => new Date(+now - n * 86400000).toISOString().slice(0, 10);
   const xp = [0, 1, 2, 5, 6, 7, 8].map((n) => ({ day: day(n), xp: 10 + n }));
@@ -63,7 +63,7 @@ test("Napredek in Jaz pokažeta koledar; Jaz ima Nadaljuj in teste", () => {
 });
 
 test("Urnik: teden kot mreža čez vso širino, prazno polje doda uro ob ta dan in uro", () => {
-  const js = pub("schedule.js");
+  const js = pub("napredek/schedule.js");
   assert.match(js, /function gridHtml\(s, days\)/);
   assert.match(js, /data-add='\$\{JSON\.stringify\(at\)\}'/);
   assert.match(js, /\[data-add\]"\)\.forEach\(\(x\) => x\.addEventListener\("click", \(\) => lessonForm\(null, JSON\.parse/);
@@ -74,7 +74,7 @@ test("Urnik: teden kot mreža čez vso širino, prazno polje doda uro ob ta dan 
 });
 
 test("Lige: tedenska lestvica čez vso širino, 30 mest v stolpcih, prosta mesta samo na širokem", () => {
-  const js = pub("leagues.js");
+  const js = pub("skupnost/leagues.js");
   assert.match(js, /boardHtml\(L\.board, true, L\.groupSize \|\| 30\)/);
   assert.match(js, /class="card lg-weekly"/);
   const css = pub("leagues.css");
@@ -83,7 +83,7 @@ test("Lige: tedenska lestvica čez vso širino, 30 mest v stolpcih, prosta mesta
 });
 
 test("Moj kotiček: brez novic ponudi področja, ki jih učenec še nima", () => {
-  const js = pub("corner.js");
+  const js = pub("koticek/corner.js");
   assert.match(js, /function moreHtml\(s\)/);
   assert.match(js, /data-add-int/);
   assert.match(js, /if \(add\) return addInterest\(add\.dataset\.addInt\)/);

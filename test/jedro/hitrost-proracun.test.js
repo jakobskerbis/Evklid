@@ -96,7 +96,7 @@ test("lekcija: prvi izris naredi največ 2 koraka, ostali se izrišejo v ozadju 
   const ID = "MAT-SS-4/odvod";
   const page = `<!doctype html><meta charset="utf-8"><main class="view"><div id="view-textbook" class="textbook"></div></main>
 <script type="module">
-import { initTextbook, openLesson, showTextbook } from "/textbook.js";
+import { initTextbook, openLesson, showTextbook } from "/ucenje/textbook.js";
 window.rr = 0;
 const api = async (url) => {
   const u = new URL(url, location.href);

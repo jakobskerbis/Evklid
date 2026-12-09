@@ -29,7 +29,7 @@ async function streznik(fn) {
 }
 
 test("vsak obrazec v account.js in racun.js ter vsak obrazec z geslom v public/ ima method=\"post\"", () => {
-  for (const f of ["public/account.js", "public/racun.js"]) {
+  for (const f of ["public/racun/account.js", "public/racun/racun.js"]) {
     const tags = fs.readFileSync(path.join(ROOT, f), "utf8").match(/<form\b[^>]*>/g) || [];
     assert.ok(tags.length >= 10, `${f}: ${tags.length} obrazcev`);
     for (const tag of tags) assert.match(tag, /\bmethod="post"/, `${f}: ${tag}`);

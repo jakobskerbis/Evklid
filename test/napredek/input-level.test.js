@@ -1,9 +1,9 @@
 // Glasovni vnos (izgovorjeni izrazi), tipkovnica s simboli (kemijske formule) in prehod v višji letnik.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spokenMath } from "../../public/speech.js";
+import { spokenMath } from "../../public/klepet/speech.js";
 import { chemFormat, GROUPS, groupOrder } from "../../public/symbols.js";
-import { stageUp as stageUpClient } from "../../public/level-up.js";
+import { stageUp as stageUpClient } from "../../public/napredek/level-up.js";
 import { nextLevel, levelUpSuggestion, stageUp, schoolYearOf } from "../../server/napredek/level-up.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";

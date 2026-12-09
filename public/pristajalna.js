@@ -16,9 +16,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 // Dokazi (trije od j 2026-11-15, šest od 3. 12. 2026): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
 // p1 inštruktor z namigi (prompts/system_prompt.md »Lestvica pomoči«), p2 test v urniku → Priprava na test
-// (public/schedule.js, docs/urnik.md), p3 fotografija naloge (gumb s kamero v klepetu, public/scan/).
+// (public/napredek/schedule.js, docs/urnik.md), p3 fotografija naloge (gumb s kamero v klepetu, public/scan/).
 // Posodobitev 3. 12. 2026 (j »Posodobi pristajalno stran«): še trije dokazi za gimnazijce, vsi v brezplačnem paketu:
-// p4 pola na čas s točkovnikom in točkami po temah (public/our-paper.js, pi.*), p5 grafični kalkulator (public/graph/,
+// p4 pola na čas s točkovnikom in točkami po temah (public/pole/our-paper.js, pi.*), p5 grafični kalkulator (public/graph/,
 // gc.help: ničle, ekstremi, presečišča; neenačba kot obarvan del grafa #1327), p6 znanstveni kalkulator z enotami in
 // molsko maso ter »Vprašaj inštruktorja« pri izidu (#1205, #1309, #1318). Zvezek ni tu, ker je samo za prijavljene račune s potrjenim e-naslovom (server/zvezek.js zvezekOdprt).
 const PROOFS = [
@@ -70,7 +70,7 @@ export function priceText(t, prices, loc = "sl") {
 // pod tremi dokazi še enkrat (P2), da se obiskovalcu ni treba vračati na vrh. Pod uvodom vrstica s ceno iz cenika in pas
 // zaupanja kot na /o-evklidu, /zakaj-evklid in /starsi.html (P2: starš najprej vpraša, koliko stane in kam gredo podatki).
 // loc: jezik za zapis zneskov (locale() iz public/i18n.js).
-// store: aplikacija iz trgovine (public/pay-ui.js isStoreApp) brez cene in povezave na cenik (nakup mimo trgovine).
+// store: aplikacija iz trgovine (public/placila/pay-ui.js isStoreApp) brez cene in povezave na cenik (nakup mimo trgovine).
 // noscript: stran za brskalnike brez JavaScripta in bralnike besedila (iskalniki, predogledi, orodja AI), ki jo
 // scripts/pristajalna-noscript.js zapiše v <noscript> v public/index.html. Namesto gumbov za registracijo in povezave
 // za prijavo (delujejo le z JavaScriptom) je opomba.

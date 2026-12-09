@@ -34,7 +34,7 @@ test("telefon 360 in 390: vsi gumbi na »Potrdi e-naslov« so v celoti v vrstici
       await f.locator('button[type="submit"]').click();
       await p.waitForSelector("#child-form", { timeout: 30_000 });
       // Zaslon potrditve (po prvi nalogi ali ob dejanju, ki jo zahteva) odpremo neposredno.
-      await p.evaluate(() => import("/account.js").then((m) => m.renderVerify()));
+      await p.evaluate(() => import("/racun/account.js").then((m) => m.renderVerify()));
       await p.waitForSelector("#verify-logout");
       const gumbi = await p.evaluate(() =>
         ["verify-done", "verify-resend", "verify-back", "verify-logout"].map((id) => {

@@ -6,7 +6,7 @@
 import { t as tGlobal, currentLang, locale } from "../i18n.js";
 import { uiChain, UI_LANGUAGES, langInfo } from "../i18n/languages.js";
 import { icon, hydrateIcons } from "../icons.js";
-import { spokenMath } from "../speech.js";
+import { spokenMath } from "../klepet/speech.js";
 import { zaznajNujno, stevilke, vrstice, klici, telHref, drzavaNaprave, izoliraj, izsiljevanje, opomba } from "../nujno.js";
 import { zavrzi } from "../odgovor.js";
 import { configureKeyboard, toggleKeyboard, keyboardOpenFor, keyboardLayer, hideKeyboard } from "../tipkovnica.js";

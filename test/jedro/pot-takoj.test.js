@@ -1,4 +1,4 @@
-// Učna pot v prvem odgovoru strani (server/jedro/pot-takoj.js, public/zacetna.js, public/zacetek.js potStreznika).
+// Učna pot v prvem odgovoru strani (server/jedro/pot-takoj.js, public/napredek/zacetna.js, public/zacetek.js potStreznika).
 // Strežnik in app.js izrišeta isto Učno pot z istimi funkcijami; test preveri, da je HTML pred zagonom app.js enak
 // tistemu, ki ga app.js izriše sam, da je stran osebna in ubežana, kdaj strežnik Učne poti ne izriše (okostje kot prej),
 // da se dotik pred zagonom izvede, ko je app.js pripravljen, in da stran v drugem jeziku naprave ne velja.
@@ -208,7 +208,7 @@ test("isti HTML: Učna pot s strežnika je enaka tisti, ki jo izriše app.js (sl
     const sl = await signup("sl@primer.si", [{ name: "Lena" }]);
     await sl.c(`/api/students/${sl.sid}/schedule`, { method: "PUT", body: { lessons: [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, start: "23:00", end: "23:45", name: "Matematika" })), events: [{ date: datum(4), time: "08:00", kind: "test", name: "Test <b>ulomki</b>" }] } });
     const ar = await signup("ar@primer.si", [{ name: "Amira", settings: { language: "ar" } }]);
-    // Star profil maturanta brez cilja: ponudba »cilj matura« (#goal-reminder) že s strežnika (public/zacetna.js).
+    // Star profil maturanta brez cilja: ponudba »cilj matura« (#goal-reminder) že s strežnika (public/napredek/zacetna.js).
     const mat = await signup("mat@primer.si", [{ name: "Maj", settings: { educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik" } }]);
     for (const [u, o] of [
       [sl, {}],

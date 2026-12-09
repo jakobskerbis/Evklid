@@ -1,6 +1,6 @@
 // Tabele skrbnika v pilotu se ne pomikajo vstran (j: nič ne drsi vstran; generalka AUDIT-095 27. 11. 2026: tabela
 // konceptov 870 px v kartici 556 px na računalniku, na telefonu še 5 drugih tabel). Glave se lomijo med besedami,
-// preozka tabela postane seznam »ime stolpca: vrednost« (public/pilot-tabele.js, account.css). Preverjeno v pravem
+// preozka tabela postane seznam »ime stolpca: vrednost« (public/pilot/pilot-tabele.js, account.css). Preverjeno v pravem
 // brskalniku na računalniku, tablici in telefonu ter ob spremembi širine.
 import test from "node:test";
 import assert from "node:assert/strict";

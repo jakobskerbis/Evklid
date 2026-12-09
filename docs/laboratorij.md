@@ -71,7 +71,7 @@ consequences of mistakes and answers a conclusion question. Brief: j, point 8 of
 | `public/sim/lab-reakcije.js` | `labHitrost` (engine `lab-hitrost`), `labEnergija` (`lab-energija`), `labPlamenska` (`lab-plamenska`); Erlenmeyer flask, syringe, balance, stopwatch, water bath, polystyrene cup in cross-section, glass-thermometer magnifier, Bunsen burner with air collar, flickering flame and hand spectroscope; glass, bubbles, stand from `lab-elektrokemija.js` (exported there); CSS prefix `lab-rk-` |
 
 Engines are registered in `public/sim/index.js` and shown at topics through `public/sim/katalog.js`.
-The »Laboratorij« tab (`public/laboratorij.js`, `server/orodja/laboratorij.js`, `GET /api/students/:id/lab`) lists every `lab-` engine
+The »Laboratorij« tab (`public/ucenje/laboratorij.js`, `server/orodja/laboratorij.js`, `GET /api/students/:id/lab`) lists every `lab-` engine
 once (deduped by engine + opts) with the topics it belongs to; a new experiment needs an entry in `LAB_INFO` in `katalog.js`
 (subject, title, one-line description), which `test/laboratorij/laboratorij-pogled.test.js` checks. Lock = the textbook's lesson lock.
 
@@ -446,7 +446,7 @@ Tests: lines within 0,1 nm of NIST and the reading within 1,5 nm; hues (Li/Sr re
 ## Vodeni poskus (guided mode) and usage counts
 
 Plan: j 21. 11. 2026 (doc https://claude.ai/artifact/PsKsB3QjtVqVHf76UXjMme), phase 1 started 25. 11. 2026. In the
-Laboratorij tab (`public/laboratorij.js` → `zazeni`) an experiment with steps in `public/sim/lab-vodeno-koraki.js`
+Laboratorij tab (`public/ucenje/laboratorij.js` → `zazeni`) an experiment with steps in `public/sim/lab-vodeno-koraki.js`
 gets a »Vodeno | Prosto« switch and, in »Vodeno«, a step card at the top of `.demo-controls`
 (`public/sim/lab-vodeno.js` → `vodi`). First open is »Vodeno«; the choice is remembered per device
 (`localStorage` `evklid.lab.nacin`). »Prosto« is the lab as before. Guided now (the plan's 10): phase 1 `lab-titracija` (10 steps), `lab-ohm` (9),
@@ -479,7 +479,7 @@ helpers: `public/sim/lab-vodeno-pomoc.js`. Not in lessons (sims embedded in a le
 ## Šibke točke (weak points)
 The first »Sklep« pick and the first numeric »Preveri moj račun« dispatch `evklid:lab-preverjeno` { vrsta, ok }
 (public/sim/lab.js `LAB_PREVERJENO`; retries, »Poskusi znova«, a factor-10ⁿ slip and anything after »Pokaži rešitev«,
-also a restored one, do not). Predictions never count. public/laboratorij.js turns it into
+also a restored one, do not). Predictions never count. public/ucenje/laboratorij.js turns it into
 `POST /api/students/:id/tool-check` (`sibkaTocka`: source `lab`, a topic from `SIBKE_TEME` on the student's own school
 level, item `ohm:racun` or `ohm:sklep:<hash of the question>`, never the typed value) for the profile that opened the
 experiment; limits (lab 2 per topic per day) in docs/sibke-tocke.md. Only the 10 main experiments are listed.

@@ -1,6 +1,6 @@
 // Pristajalna stran že v prvem odgovoru strežnika (naloga hitrost prvega nalaganja, j 19. 11. 2026; zunanji pregled
 // »LCP ~18 s na počasnem 4G«): server/jedro/pristajalna-takoj.js, server/jedro/vstopna-stran.js withLanding, public/zacetek.js,
-// public/account.js renderLanding/endPrerenderedLanding. Videz se ne sme spremeniti: stran s strežnika je ista kot
+// public/racun/account.js renderLanding/endPrerenderedLanding. Videz se ne sme spremeniti: stran s strežnika je ista kot
 // izris v brskalniku, app.js jo prevzame brez ponovnega izrisa, slogi za druge zaslone pridejo po prvem izrisu.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -159,12 +159,12 @@ test("brskalnik: /#registracija brez okostja aplikacije, besedila iz jedra; zasl
     await p.waitForFunction(() => !document.querySelector("template[data-evklid-slogi]") && !document.documentElement.hasAttribute("data-zacetek-slogi"));
     // Igre (3 s) in orodja kalkulatorja (2,5 s) po zagonu, zasloni po prvem izrisu: obiskovalec, ki ne izpolnjuje, nič od tega.
     await p.waitForTimeout(3500);
-    const ZASLONI = ["/vadnica.js", "/racun.js", "/games/index.js", "/textbook.js", "/i18n/sl.js"];
+    const ZASLONI = ["/vaja/vadnica.js", "/racun/racun.js", "/games/index.js", "/ucenje/textbook.js", "/i18n/sl.js"];
     assert.deepEqual(ZASLONI.filter((u) => urls.includes(u)), [], "brez modulov drugih zaslonov pred izpolnjevanjem");
     spusti();
     await p.locator('#auth-form input[name="email"]').focus();
     await p.waitForFunction(() => import("/i18n-osnova.js").then((m) => m.vseNalozeno()), null, { timeout: 30_000 });
-    await p.waitForFunction(() => performance.getEntriesByType("resource").some((e) => e.name.endsWith("/vadnica.js")), null, { timeout: 30_000 });
+    await p.waitForFunction(() => performance.getEntriesByType("resource").some((e) => e.name.endsWith("/vaja/vadnica.js")), null, { timeout: 30_000 });
     assert.deepEqual(errors, []);
     await ctx.close();
   } finally {

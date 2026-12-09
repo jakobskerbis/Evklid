@@ -1,5 +1,5 @@
 // Laboratorij → šibke točke učenca (docs/sibke-tocke.md, #1094): prvi izbor pri »Sklep« in prvi številčni račun javita
-// dogodek »evklid:lab-preverjeno« (public/sim/lab.js), public/laboratorij.js pošlje POST /api/students/:id/tool-check.
+// dogodek »evklid:lab-preverjeno« (public/sim/lab.js), public/ucenje/laboratorij.js pošlje POST /api/students/:id/tool-check.
 // Napovedi ne štejejo; nikoli vpisana vrednost, nikoli po »Pokaži rešitev«, ponovni poskusi ne štejejo.
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
@@ -37,7 +37,7 @@ test("weak-point topics: only listed topics of the experiment, on the student's 
   assert.equal(LAB_PREVERJENO, "evklid:lab-preverjeno");
   assert.equal(TOOL_DAY_MAX.lab, 2, "en poskus v enem dnevu sam ne naredi šibke teme");
   // Pogled Laboratorij posluša dogodek in pošlje telo na tool-check le za profil, ki je poskus odprl.
-  const src = fs.readFileSync("public/laboratorij.js", "utf8");
+  const src = fs.readFileSync("public/ucenje/laboratorij.js", "utf8");
   assert.match(src, /const sid = D\?\.getStudent\(\)\?\.id;\s*m\.addEventListener\("evklid:lab-preverjeno"/);
   assert.match(src, /if \(!s \|\| s\.id !== sid\) return;/);
   assert.match(src, /D\.api\(`\/api\/students\/\$\{s\.id\}\/tool-check`, \{ method: "POST", body \}\)/);

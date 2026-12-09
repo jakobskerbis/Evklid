@@ -146,7 +146,7 @@ test("games: unlocking by knowledge and by game speed", () => {
 });
 
 test("avatar: coins from games, buying and wearing items", async () => {
-  const { ITEMS, ITEM, SLOTS, avatarSvg, cleanAvatar, DEFAULT_AVATAR } = await import("../../public/avatar.js");
+  const { ITEMS, ITEM, SLOTS, avatarSvg, cleanAvatar, DEFAULT_AVATAR } = await import("../../public/skupnost/avatar.js");
   // Vsak predmet ima znan predal in izriše veljaven SVG.
   assert.equal(new Set(ITEMS.map((x) => x.id)).size, ITEMS.length);
   for (const slot of SLOTS) assert.ok(ITEMS.some((x) => x.slot === slot && x.price === 0), `${slot}: ni brezplačnega`);

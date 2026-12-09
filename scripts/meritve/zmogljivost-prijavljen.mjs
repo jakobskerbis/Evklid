@@ -191,7 +191,7 @@ async function prijavljenVBrskalniku(vhod, u, naprava) {
       [dev.hasTouch ? "tap" : "click"]({ timeout: 30_000 })
       .catch((e) => napake.push(`tap ${sel}: ${String(e.message).split("\n")[0]}`));
   };
-  // Zavihek: na telefonu spodnja vrstica (#tabbar), ki se po 3 s mirovanja skrije pod rob (public/noga.js); učenec jo
+  // Zavihek: na telefonu spodnja vrstica (#tabbar), ki se po 3 s mirovanja skrije pod rob (public/vmesnik/noga.js); učenec jo
   // vrne z dotikom ob spodnjem robu (ta dotik se pogoltne), zato najprej ta dotik, nato tap na zavihek.
   const zavihek = async (page, view) => {
     const spodaj = await page.evaluate(() => getComputedStyle(document.querySelector("#tabbar")).display !== "none").catch(() => false);
@@ -630,7 +630,7 @@ async function klikiVBrskalniku(vhod, u, naprava) {
         .catch((e) => napake.push(`tap ${sel}: ${String(e.message).split("\n")[0]}`));
     };
     // Zavihek spodnje vrstice: najprej dotik ob robu, če se je vrstica umaknila (kot pri »prijavljen«).
-    // Vrne izbirnik zavihka. Umaknjeno vrstico (public/noga.js) pred meritvijo vrne kolešček navzgor: dotik ob robu gre
+    // Vrne izbirnik zavihka. Umaknjeno vrstico (public/vmesnik/noga.js) pred meritvijo vrne kolešček navzgor: dotik ob robu gre
     // skozi, kadar je tam gumb (vozlišče poti, vrstica v »Jaz«), in bi odprl tisto.
     const zavihek = async (view) => {
       const spodaj = await page.evaluate(() => getComputedStyle(document.querySelector("#tabbar")).display !== "none").catch(() => false);

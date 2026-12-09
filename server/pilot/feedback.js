@@ -26,7 +26,7 @@ const DEVICES = ["phone", "tablet", "desktop"];
 const MAX_TEXT = 2000;
 const MAX_ROWS = 5000; // zaščita pred zasipanjem
 export const MAX_INTERVIEW_TURNS = 6;
-// Pripravljena vprašanja pogovora (public/feedback.js) in kam sodi odgovor v povzetku.
+// Pripravljena vprašanja pogovora (public/pilot/feedback.js) in kam sodi odgovor v povzetku.
 const QUESTION_KEYS = ["used", "liked", "stuck", "where", "change", "use"];
 const QUESTION_BUCKET = { liked: "praise", stuck: "complaints", where: "complaints", change: "ideas", use: "other" };
 

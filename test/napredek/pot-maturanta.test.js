@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { Progress } from "../../server/napredek/progress.js";
-import { privzetiCilj, maturaDatum, ponudiMaturo, ciljObrazca, MATURA_SPOMLADI } from "../../public/goal-data.js";
+import { privzetiCilj, maturaDatum, ponudiMaturo, ciljObrazca, MATURA_SPOMLADI } from "../../public/napredek/goal-data.js";
 import { brezUvoda } from "../../public/stopnja.js";
 
 const SS4 = (raven = " OR") => ({ educational_track: "SREDNJA_SOLA", curriculum_level: `4. letnik${raven}`, subject: "MAT" });

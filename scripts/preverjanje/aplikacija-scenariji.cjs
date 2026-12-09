@@ -223,7 +223,7 @@ async function uciPhone(p) {
   await settle(p, 300);
   if (await p.locator(".uci-3d-full").count()) throw new Error("tipka Nazaj ne zapre 3D čez cel zaslon");
   if ((await currentView(p)) !== "view-3d") throw new Error(`po zaprtju 3D je odprt ${await currentView(p)}`);
-  // Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026, public/uci-se.js UCI_ODPRI_UCBENIK): ob vrnitvi se »Uči se«
+  // Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026, public/ucenje/uci-se.js UCI_ODPRI_UCBENIK): ob vrnitvi se »Uči se«
   // odpre na Učbeniku, ne na zadnjem zavihku (Laboratorij). Ko j ta dela odmrzne, spet view-lab.
   await click(p, '#view-uci [data-uci-tab="lab"]', { wait: 300 });
   await barTab(p, "path", { wait: 300 });
