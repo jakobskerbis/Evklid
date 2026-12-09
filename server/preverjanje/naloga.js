@@ -10,6 +10,8 @@ import { texToText, mesanaStevila } from "../../public/scan/solvecore.js";
 
 // Ukazi, ki jih texToText izgubi (»\sin 150^\circ« → »sin 150^«, »\int« izgine), prevedemo prej.
 const TEX_PRE = [
+  // mešano število v TeX (»2\\frac{1}{2}« = 2½ ali 2·½?): neprebrano (enajsti pregled)
+  [/(\d)\s*(?=\\[dt]?frac\s*\{?\s*\d)/g, "$1⍰"],
   [/\\[dt]frac(?![a-zA-Z])/g, "\\frac"],
   [/\\pm(?![a-zA-Z])/g, "±"],
   [/\\mp(?![a-zA-Z])/g, "∓"],
@@ -299,6 +301,9 @@ export function prepoznajNalogo(text) {
   const def = definicije(surovo);
   const stopinje = /°|stopinj/iu.test(t) && !/radian/iu.test(t);
   // kotna funkcija golega celega števila brez enote (»sin 30 + 1«): stopinje ali radiani? Ni sodbe (deseti pregled).
+  // dvoumen ali šolsko nedefiniran zapis (enajsti pregled): »log10 x« (lg 10·x?), »e^2x« (e^(2x)?), »x^1/2«, »1/2x«,
+  // »0^0«, realni kubni koren negativnega števila (SymPy vzame kompleksnega)
+  if (/log\d|\^\s*\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*1\s*\/\s*\d/.test(t)) return null;
   if (!stopinje && !/radian/iu.test(t) && /(?<!\p{L})(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?(?:[2-9]|\d{2,})(?![\d.,]*\s*[\p{L}π°(])/iu.test(t)) return null;
   const out = { def, stopinje, besedilo: t };
   const glagol = GLAGOL.test(t);

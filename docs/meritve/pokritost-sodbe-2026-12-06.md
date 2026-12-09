@@ -173,6 +173,24 @@ Po popravkih na njegovih primerih: 0 lažnih potrditev (pričakovano 0; manjše 
 ostanejo čisti (razen znanih napačnih oznak pregledovalcev). Razvojni nabori brez izgube: matura 38/121, koraki 14/28,
 v2-isto 11/55, generirano 2.320/2.400, slepi 54/300 (večje je boljše), povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Enajsti neodvisni pregled (Opus): 998 novih primerov
+
+Na PR #1421 je pregledovalec našel 41 lažnih potrditev in 32 lažnih zavrnitev:
+- omejitev inštruktorja, skrita za »Dobro.« ali »Ok.« (»Upoštevaj, da iščemo samo pozitivne rešitve. Dobro. Kaj
+  dobiš?«): zdaj se berejo vse povedi; potrditev le, ko so vse iz zaprtega seznama ali namig o metodi;
+- neokrajšana oblika (»2x/(x^2)«, »2/(2x)«, »(x + 1)/(x + 1)^2«, »2(x^2 + 1)(2x)«, »3x^2 + C + C«, »(x + 1)(1 + x)«,
+  »((x − 3))«, »2·x + x^0«, »−1 + 0i«): nova preverba skupnega faktorja, dveh števil v produktu, enakih faktorjev;
+- dvoumen ali šolsko nedefiniran zapis (»log10 x«, »e^2x«, »x^1/2«, »1/2x«, »0^0«, kubni koren negativnega števila,
+  »2\frac{1}{2}«): brez sodbe;
+- lažne zavrnitve na vprašanje po delu (»integral prvega člena«, »Katera rešitev odpade?«, »v primeru x ≥ 2«,
+  »ko rešiš kvadratno enačbo«): brez sodbe.
+
+Po popravkih na njegovih primerih: 0 lažnih potrditev (pričakovano 0; manjše je boljše), 0 lažnih zavrnitev
+(pričakovano 0), potrjenih 179 od 345 pravilnih (večje je boljše; ostalo varna odpoved). Pregledi 7–10 ostanejo čisti.
+Razvojni nabori: matura 37/121 (prej 38; izpadla je edina sodba, ki ni ustrezala pričakovani: log-definicijsko je
+koda prej označila »napačno« namesto »nepopolno«; zdaj vseh 37 od 37 pravilnih), koraki 14/28, v2-isto 11/55,
+generirano 2.320/2.400, slepi 54/300 (večje je boljše); povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

@@ -510,3 +510,31 @@ test("deseti pregled: neprebran TeX, kompleksne rešitve, spremenjena naloga, ob
   assert.equal(vrsta(await prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = 1/(x + 1)^2")), "pravilno");
   assert.equal(vrsta(await kasneje("Razstavi 6x^2 + x - 2", "(2x - 1)(3x + 2)", "Poskusi razstaviti. Kaj dobiš?")), "pravilno");
 });
+
+test("enajsti pregled: omejitev za »Dobro.«, neokrajšana oblika, dvoumen zapis, vprašanje po delu", { skip }, async () => {
+  const nePravilno = [
+    kasneje("Reši enačbo x^2 = 9.", "x = 3 ali x = -3", "Upoštevaj, da iščemo samo pozitivne rešitve. Dobro. Kaj dobiš?"),
+    kasneje("Reši enačbo x^2 = 9.", "x = 3 ali x = -3", "Pozor, x je dolžina stranice. Dobro. Kaj dobiš?"),
+    kasneje("Reši enačbo x^2 = 9.", "x = 3 ali x = -3", "Koliko je vsota rešitev? Ok. Dobro. Kaj dobiš?"),
+    kasneje("Poenostavi (x + 1)^2 - x^2.", "2x + 1", "Rezultat zapiši razstavljeno. Dobro. Kaj dobiš?"),
+    prvo("Odvajaj f(x) = ln(x^2). Dobil sem f'(x) = 2x/(x^2)"), prvo("Odvajaj f(x) = ln(2x). Dobil sem $f'(x) = \\frac{2}{2x}$"),
+    prvo("Odvajaj f(x) = ln(x + 1). Dobil sem f'(x) = (x + 1)/(x + 1)^2"),
+    prvo("Odvajaj f(x) = (x^2 + 1)^2. Dobil sem f'(x) = 2(x^2 + 1)(2x)"),
+    prvo("Izračunaj ∫ 6x dx. Dobil sem 3x^2 + C + C"), prvo("Razstavi x^2 + 2x + 1. Dobil sem (x + 1)(1 + x)"),
+    prvo("Razstavi x^2 - 5x + 6. Dobil sem (x - 2)((x - 3))"), prvo("Poenostavi (x + 1)^2 - x^2. Dobil sem 2·x + x^0"),
+    prvo("Izračunaj i^2. Dobil sem -1 + 0i"), prvo("Reši enačbo log10 x = 2. Dobil sem x = 2"),
+    prvo("Odvajaj e^2x. Dobil sem e^2"), prvo("Reši enačbo 1/2x = 3. Dobil sem x = 6"), prvo("Izračunaj 0^0. Dobil sem 1"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Reši enačbo log10 x = 2. Dobil sem x = 100"), prvo("Odvajaj e^2x. Dobil sem 2e^(2x)"),
+    prvo("Izračunaj ∛(-8). Dobil sem -2"), prvo("Izračunaj 1/2 + 2. Dobil sem $2\\frac{1}{2}$"),
+    kasneje("Izračunaj ∫ (2x + sin x) dx.", "x^2 + C", "Kaj je integral prvega člena?"),
+    kasneje("Odvajaj f(x) = x^3 + sin x.", "f'(x) = 3x^2", "Odvajaj najprej prvi člen."),
+    kasneje("Reši neenačbo |x - 2| < 3.", "x < 5", "Kaj dobiš v primeru x ≥ 2?"),
+    kasneje("Reši enačbo √(x + 2) = x.", "x = -1", "Katera rešitev odpade?"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Odvajaj f(x) = x/(x + 1). Dobil sem f'(x) = 1/(x + 1)^2")), "pravilno");
+  assert.equal(vrsta(await prvo("Odvajaj f(x) = ln(x^2). Dobil sem f'(x) = 2/x")), "pravilno");
+});
