@@ -93,6 +93,9 @@ for (const { e, mod } of organi) {
     const tt = trikotniki(jt);
     assert.ok(tp <= 320000 && tp >= 60000, `${ime}.glb: ${tp} trikotnikov`);
     assert.ok(tt <= 90000 && tt < tp, `${ime}-telefon.glb: ${tt} trikotnikov`);
+    // trikotniki v <organ>.json (podatek o modelu) ustrezajo GLB (pregled: ledvica in jetra sta zastarela po prepeki)
+    const podatki = JSON.parse(fs.readFileSync(path.join(MAPA, `${ime}.json`), "utf8"));
+    if (podatki.trikotniki) assert.deepEqual(podatki.trikotniki, { racunalnik: tp, telefon: tt }, `${ime}.json: trikotniki`);
     const vozlisca = new Set(jp.nodes.filter((n) => n.mesh != null).map((n) => n.name));
     // Vozlišča z delom "" so ozadje (npr. medialna stena možganov, vidna samo v prerezu), ne del na seznamu.
     const ozadje = jp.nodes.filter((n) => n.mesh != null && n.extras?.del === "").length;
