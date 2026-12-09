@@ -1,12 +1,12 @@
 // Utripanje ob odprtju (j 16. 11. 2026: »vedno ko odprem evklida se zaslon osveži in utripne«): ikone vstopne strani
-// pridejo že izrisane s strežnika (server/vstopna-stran.js), ne šele z app.js, zato glava, spodnja vrstica in pasici ob
+// pridejo že izrisane s strežnika (server/jedro/vstopna-stran.js), ne šele z app.js, zato glava, spodnja vrstica in pasici ob
 // odprtju ne poskočijo.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { entryHtml, withIcons } from "../../server/vstopna-stran.js";
+import { entryHtml, withIcons } from "../../server/jedro/vstopna-stran.js";
 import { icon } from "../../public/icons.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");

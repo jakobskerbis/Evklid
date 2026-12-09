@@ -379,7 +379,7 @@ test("i18n zapiskov: vsi jeziki imajo iste ključe in spremenljivke; prvo odprtj
       assert.deepEqual(vars(d[k]), vars(SL[k]), `${code} ${k}`);
     }
   }
-  const { startupFiles } = await import("../../server/startup-files.js");
+  const { startupFiles } = await import("../../server/jedro/startup-files.js");
   const own = startupFiles(new URL("../../public", import.meta.url).pathname, "index.html");
   assert.ok(!own.some((u) => u.startsWith("/zapiski/")), "zapiski se naložijo šele ob odprtju");
 });

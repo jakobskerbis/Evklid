@@ -9,12 +9,12 @@ import path from "node:path";
 import { getTopic, getPath } from "./curriculum.js";
 import { loadLesson } from "./textbook.js";
 import { renderMd, shell } from "./textbook-print.js";
-import { createPageCache, lessonVersion } from "./tisk-predpomnilnik.js";
+import { createPageCache, lessonVersion } from "./jedro/tisk-predpomnilnik.js";
 import { generateTask, hasGenerator, optionsAreTex } from "./practice/index.js";
 import { GRADIVA_DIR, hasGradivo, gradivoPage, videoFor } from "./gradiva-vsebina.js";
 import { weakTopicsFor } from "./weaknesses.js";
 import { dateText } from "../public/datum.js";
-import { IKONE_HEAD } from "./ikone.js";
+import { IKONE_HEAD } from "./jedro/ikone.js";
 
 // free: brezplačno kot besedilo učbenika (narejeno iz lekcije, brez stroškov).
 // Ostalo velja za šolsko licenco (šolski predmeti) in Evklid Osebno (vsi predmeti).
@@ -385,7 +385,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
   };
 
   // Povzetek na eni strani je besedilo učbenika: za vse, brez prijave (kot /ucbenik).
-  // Predpomnjen po različici lekcije in miselnega vzorca (server/tisk-predpomnilnik.js).
+  // Predpomnjen po različici lekcije in miselnega vzorca (server/jedro/tisk-predpomnilnik.js).
   const summaries = createPageCache({ maxBytes: 8 * 1024 * 1024 });
   app.get("/gradiva/povzetek/:path/:topic", (req, res, next) => {
     const id = `${req.params.path}/${req.params.topic}`;

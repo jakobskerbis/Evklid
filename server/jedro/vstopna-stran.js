@@ -1,7 +1,7 @@
 // Vstopna stran (public/index.html) z vnaprejšnjim nalaganjem modulov (<link rel="modulepreload">).
 // Brskalnik sicer odkrije uvoze app.js šele, ko prenese in prebere vsak modul (7 ravni uvozov: na
 // počasni mobilni povezavi več sekund samega čakanja). S seznamom v glavi strani začne vse prenose
-// takoj (naloga hitrost, j 6. 11. 2026). Seznam sestavi server/startup-files.js iz istih uvozov, zato
+// takoj (naloga hitrost, j 6. 11. 2026). Seznam sestavi server/jedro/startup-files.js iz istih uvozov, zato
 // ga ni treba vzdrževati na roke. Stran stisnemo enkrat in jo ponovno sestavimo, ko se index.html spremeni.
 // Stran nosi različico datotek aplikacije (<meta name="evklid-app"> in glava X-Evklid-App, ista vrednost kot
 // APP v public/sw.js): service worker po njej ve, da je objavljena nova različica, in ne postreže starih
@@ -12,7 +12,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { moduleDeps, startupFiles } from "./startup-files.js";
 import { pickEncoding } from "./compress.js";
-import { icon } from "../public/icons.js";
+import { icon } from "../../public/icons.js";
 import { translateStatic } from "./pristajalna-takoj.js";
 import { slJedro } from "./i18n-jedro.js";
 
@@ -58,7 +58,7 @@ export function entryHtml(publicDir, { version = "", preload = true } = {}) {
 }
 
 const CEL_SLOVAR = ["/i18n.js", "/i18n/sl.js"];
-// Stran prijavljenega učenca: jedro slovenskih besedil (server/i18n-jedro.js) namesto vnaprejšnjega prenosa celega
+// Stran prijavljenega učenca: jedro slovenskih besedil (server/jedro/i18n-jedro.js) namesto vnaprejšnjega prenosa celega
 // slovarja, ki ga app.js naloži šele po prvem izrisu Učne poti (public/i18n-osnova.js).
 export function withSlJedro(html, json) {
   if (!json) return html;
@@ -81,7 +81,7 @@ const PRISTAJALNA_POZNEJE = ["vendor/katex/katex.min.css"];
 // Pisavi pristajalne strani (vendor/instrument-sans/index.css): latinica in razširjena latinica (č, š, ž).
 const PISAVE = ["/vendor/instrument-sans/files/instrument-sans-latin-wght-normal.woff2", "/vendor/instrument-sans/files/instrument-sans-latin-ext-wght-normal.woff2"];
 
-// Pristajalna stran, izrisana na strežniku (server/pristajalna-takoj.js landingPage): v <main id="view-auth"> ostane
+// Pristajalna stran, izrisana na strežniku (server/jedro/pristajalna-takoj.js landingPage): v <main id="view-auth"> ostane
 // skrita (hidden), dokler public/zacetek.js pred prvim izrisom ne potrdi, da bi jo pokazal tudi app.js. <meta> pove jezik,
 // prvo oznako jezika, smer pisave in pasici, ki ju app.js pokaže po /api/config (da se stran ob tem ne premakne).
 const AUTH_MAIN = '<main id="view-auth" class="view narrow" hidden></main>';
@@ -135,7 +135,7 @@ export function withLanding(html, page) {
   return out;
 }
 
-// Prijavljen učenec (server/zacetni-podatki.js): začetni podatki Učne poti v <head>, pred public/zacetek.js, ki jih prebere.
+// Prijavljen učenec (server/jedro/zacetni-podatki.js): začetni podatki Učne poti v <head>, pred public/zacetek.js, ki jih prebere.
 // json je že varen za <script> (varenJson). Stran je osebna: no-store, brez ETag, brez shranjenih različic.
 export function withSession(html, json) {
   if (!json || !html.includes('<meta charset="utf-8">')) return html;
@@ -150,7 +150,7 @@ export function withSession(html, json) {
 // kviz.css, competition.css in tipkovnica.css (tipkovnica se naloži po prvem izrisu, public/tipkovnica-lena.js): preverjeno
 // s posnetki Učne poti brez njih (telefon 390×844 in računalnik 1280×800, enaki do piksla).
 // leagues.css: njeno splošno pravilo za gumbe (button.secondary, button.ghost.small) je v style.css, ker velja tudi na
-// Učni poti, ki jo strežnik pošlje že izrisano (server/pot-takoj.js; brez njega so gumbi sklopov pred zagonom 2 px širši).
+// Učni poti, ki jo strežnik pošlje že izrisano (server/jedro/pot-takoj.js; brez njega so gumbi sklopov pred zagonom 2 px širši).
 export const SEJA_POZNEJE = ["vendor/nunito/index.css", "vendor/katex/katex.min.css", "textbook.css", "risbe.css", "leagues.css", "kviz.css", "competition.css", "scan.css", "games.css", "zbirke.css", "lab.css", "uci.css", "corner.css", "tipkovnica.css"];
 export function withSessionStyles(html) {
   const end = html.indexOf("</head>");
@@ -171,12 +171,12 @@ export function withSessionStyles(html) {
   return head + html.slice(end);
 }
 
-// version: različica datotek aplikacije (server/razlicica.js staticVersion); preload=false: brez seznama
+// version: različica datotek aplikacije (server/jedro/razlicica.js staticVersion); preload=false: brez seznama
 // modulov (EVKLID_MODULEPRELOAD=0, za primerjavo hitrosti), različica pa ostane.
-// version: različica datotek (niz ali funkcija, ki jo vrne trenutno; server/razlicica.js liveStaticVersion).
-// landing(req): podatki za pristajalno stran (server/pristajalna-takoj.js landingPage) ali null.
-// seja(req): začetni podatki prijavljenega učenca (server/zacetni-podatki.js zacetniPodatki) ali null.
-// pot(html, podatki, req): stran z Učno potjo (server/pot-takoj.js potTakoj) ali null (brez nje).
+// version: različica datotek (niz ali funkcija, ki jo vrne trenutno; server/jedro/razlicica.js liveStaticVersion).
+// landing(req): podatki za pristajalno stran (server/jedro/pristajalna-takoj.js landingPage) ali null.
+// seja(req): začetni podatki prijavljenega učenca (server/jedro/zacetni-podatki.js zacetniPodatki) ali null.
+// pot(html, podatki, req): stran z Učno potjo (server/jedro/pot-takoj.js potTakoj) ali null (brez nje).
 export function entryPage(publicDir, { version = "", preload = true, landing = null, seja = null, pot = null } = {}) {
   const ver = typeof version === "function" ? version : () => version;
   const file = path.join(publicDir, "index.html");
@@ -217,7 +217,7 @@ export function entryPage(publicDir, { version = "", preload = true, landing = n
   // Osebna stran (začetni podatki): sestavljena in stisnjena za vsako zahtevo (hitrejša stopnja stiskanja), nikjer shranjena.
   const osebna = (req, res, page, p) => {
     built.seja ||= withSlJedro(withSessionStyles(built.html), jedroZa(built.v));
-    // Učna pot, izrisana na strežniku (server/pot-takoj.js), za učenca z enim profilom; brez nje okostje kot prej.
+    // Učna pot, izrisana na strežniku (server/jedro/pot-takoj.js), za učenca z enim profilom; brez nje okostje kot prej.
     const s = pot && p.podatki ? pot(built.seja, p.podatki, req) : built.seja;
     const raw = Buffer.from(withSession(s, p.json));
     const enc = process.env.EVKLID_COMPRESS === "0" ? null : pickEncoding(req.headers["accept-encoding"]);

@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { moduleDeps } from "../../server/startup-files.js";
-import { OBRAZEC } from "../../server/vstopna-stran.js";
+import { moduleDeps } from "../../server/jedro/startup-files.js";
+import { OBRAZEC } from "../../server/jedro/vstopna-stran.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;

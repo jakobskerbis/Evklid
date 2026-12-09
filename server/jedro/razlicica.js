@@ -1,12 +1,12 @@
 // Katera različica Evklida teče (za samodejno osvežitev odprtih strani po posodobitvi).
 // Render: RENDER_GIT_COMMIT; računalnik: data/posodobitev.json (scripts/posodobitev.js) ali .git.
-import "./env.js";
+import "../env.js";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (f) => { try { return fs.readFileSync(f, "utf8").trim(); } catch { return ""; } };
 
 function gitHead() {
@@ -41,7 +41,7 @@ export function vendorVersion() {
 // (pot, velikost in čas spremembe vsake datoteke). Ob objavi ali spremembi katere koli datoteke je nova,
 // zato telefon shranjenih kopij ne uporabi več in vsako datoteko prenese znova (takojšnje odpiranje iz
 // predpomnilnika samo za isto različico, j 6. 11. 2026). Izračun ob zagonu strežnika (~1400 datotek, ~10 ms).
-// sol: kar poleg datotek spremeni postreženo vsebino (skrčene datoteke JS in različica esbuild, server/skrci.js), da
+// sol: kar poleg datotek spremeni postreženo vsebino (skrčene datoteke JS in različica esbuild, server/jedro/skrci.js), da
 // vklop ali izklop EVKLID_SKRCI brez nove gradnje (Render »Save and deploy«) da novo različico in service worker
 // ne streže več starih kopij.
 export function staticVersion(dir = path.join(root, "public"), sol = "") {

@@ -15,7 +15,7 @@ fs.cpSync(path.join(here, "..", "..", "content", "lessons", "FIZ-OS-9"), path.jo
 process.env.EVKLID_LESSONS = tmp;
 const { openDb } = await import("../../server/db.js");
 const { createApp } = await import("../../server/app.js");
-const { createPageCache } = await import("../../server/tisk-predpomnilnik.js");
+const { createPageCache } = await import("../../server/jedro/tisk-predpomnilnik.js");
 
 // Surov zahtevek (fetch bi odgovor sam odšifriral).
 function get(base, p, headers = {}) {
@@ -98,7 +98,7 @@ test("createPageCache: velika stran se vstavi šele stisnjena in ne izrine ostal
 });
 
 test("pickEncoding: q=0 pomeni, da odjemalec kodiranja ne sprejme", async () => {
-  const { pickEncoding } = await import("../../server/compress.js");
+  const { pickEncoding } = await import("../../server/jedro/compress.js");
   assert.equal(pickEncoding("gzip, deflate, br"), "br");
   assert.equal(pickEncoding("br;q=0, gzip"), "gzip");
   assert.equal(pickEncoding("br;q=0.0, gzip;q=0"), null);

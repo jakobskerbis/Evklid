@@ -103,7 +103,7 @@ export function stageCardHtml(level, o) {
 }
 
 // Izris cele Učne poti v nizih HTML, skupen brskalniku in strežniku (naloga hitrost, j 20. 11. 2026: »vsaj 30 %, 60 %,
-// če gre, brez padca kakovosti«). public/app.js z njim izriše Učno pot; server/pot-takoj.js iz istih funkcij in istih
+// če gre, brez padca kakovosti«). public/app.js z njim izriše Učno pot; server/jedro/pot-takoj.js iz istih funkcij in istih
 // podatkov sestavi Učno pot v prvem odgovoru strani (prijavljen učenec ob prvem obisku jo vidi, preden se app.js sploh
 // prenese). Ker je izris en sam, se pogleda ne moreta razlikovati (test/jedro/pot-takoj.test.js primerja oba izrisa).
 // Brez DOM in brez globalnega stanja: besedila (t), jezik in podatki pridejo kot argumenti. Ta modul uvozi samo module
@@ -244,7 +244,7 @@ export function pilotPreizkusHtml(t, q) {
 }
 
 // Ponudba za star profil maturanta s privzetim ciljem (goal-data.js ponudiMaturo) v #goal-reminder: en dotik nastavi
-// cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/pot-takoj.js).
+// cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/jedro/pot-takoj.js).
 export function maturaPonudbaHtml(t, settings) {
   if (!ponudiMaturo(settings)) return "";
   return `<span class="gr-ic" aria-hidden="true">${icon("target")}</span>

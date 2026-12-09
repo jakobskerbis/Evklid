@@ -21,11 +21,11 @@
 //   stara kopija iste datoteke pa se ob tem pobriše,
 // - pošiljanje (POST …) gre vedno na strežnik; vaje brez povezave ureja public/offline.js,
 // - naslov z žetonom ali kodo v poizvedbi (POLJA_ZETONA: /?reset=, /?gost=, /placaj.html?t= …) se nikoli ne shrani.
-// Strežnik ime spodaj dopolni z različico knjižnic (server/razlicica.js): ob novi knjižnici se
+// Strežnik ime spodaj dopolni z različico knjižnic (server/jedro/razlicica.js): ob novi knjižnici se
 // stari predpomnilnik pobriše. Nove datoteke aplikacije pridejo same: nova različica (APP) pomeni,
 // da nobena shranjena kopija ni več »sveža«, zato gre vsaka najprej na omrežje in se shrani znova.
 const VERSION = "evklid-v1";
-// Različica datotek aplikacije (server/razlicica.js staticVersion: commit + prstni odtis mape public/).
+// Različica datotek aplikacije (server/jedro/razlicica.js staticVersion: commit + prstni odtis mape public/).
 // Prazna (npr. sw.js brez strežnika): datoteke aplikacije gredo kot prej najprej na omrežje.
 const APP = "";
 const APP_FILE = /\.(?:m?js|css|svg|png|jpe?g|webp|avif|gif|woff2?)$/i; // statične datoteke iz public/
@@ -324,7 +324,7 @@ async function networkFirst(req, cacheName, ms, { entry = false, page = "", onPa
 
 // Vstopna stran: kopija različice tega service workerja takoj (stale-while-revalidate, N-08b), sicer networkFirst.
 // Preverjanje v ozadju (revalidateEntry) je zahteva brez navigacije, zato strežnik vrne javno stran (osebno stran z
-// začetnimi podatki sestavi samo za navigacijo, server/zacetni-podatki.js); zasebna ali no-store bi se vseeno prekinila
+// začetnimi podatki sestavi samo za navigacijo, server/jedro/zacetni-podatki.js); zasebna ali no-store bi se vseeno prekinila
 // že ob glavah in ne bi bila shranjena. Javna z oznako te različice se shrani kot nova kopija; nova različica na
 // strežniku (glava STAMP) pobriše stare kopije, prijava z geslom (401, server/gate.js) pobriše kopijo vstopne strani,
 // da naslednje odprtje pokaže prijavo (sicer bi kopija vedno obšla prijavo in klici API bi vračali 401).

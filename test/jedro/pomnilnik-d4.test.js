@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { createPomnilnik, virPomnilnika, OKNO_MS } from "../../server/pomnilnik.js";
+import { createPomnilnik, virPomnilnika, OKNO_MS } from "../../server/jedro/pomnilnik.js";
 
 process.env.STRAZA_URL = "http://127.0.0.1:9";
 const MB = 1024 * 1024;

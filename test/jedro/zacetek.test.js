@@ -22,7 +22,7 @@ function zacetek({ zapis, posnetek, studentId = "7", search = "", raw, odgovori 
   if (posnetek) store.set("evklid.zadnji-posnetek", typeof posnetek === "string" ? posnetek : JSON.stringify(posnetek));
   if (studentId != null) store.set("studentId", studentId);
   if (testna != null) store.set("evklid.testnaVerzija", testna);
-  // Začetni podatki s strežnika (server/zacetni-podatki.js): <script type="application/json" id="evklid-zacetni">.
+  // Začetni podatki s strežnika (server/jedro/zacetni-podatki.js): <script type="application/json" id="evklid-zacetni">.
   const podatki = zacetni == null ? null : { textContent: typeof zacetni === "string" ? zacetni : JSON.stringify(zacetni), parentNode: { removeChild: (x) => (x.removed = true) } };
   const attrs = {};
   const timers = [];

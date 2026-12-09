@@ -1,4 +1,4 @@
-// Zdravje strežnika (server/zdravje.js): AI ne dela za nikogar, nepričakovani ponovni zagoni, disk, javni alarm
+// Zdravje strežnika (server/jedro/zdravje.js): AI ne dela za nikogar, nepričakovani ponovni zagoni, disk, javni alarm
 // /healthz/alarm in nova polja v /healthz/stanje (brez vsebine, naslovov in ključev).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { createZdravje, vrstaNapakeAi, razlogiAlarma, ZAPORED, NAJVEC_NA_DAN, NAJVEC_OPOMNIKOV } from "../../server/zdravje.js";
+import { createZdravje, vrstaNapakeAi, razlogiAlarma, ZAPORED, NAJVEC_NA_DAN, NAJVEC_OPOMNIKOV } from "../../server/jedro/zdravje.js";
 import { apiErrorCode } from "../../server/claude.js";
 import { presojaStanja } from "../../scripts/straza.mjs";
 
@@ -333,7 +333,7 @@ test("/healthz/stanje ima mock, ai, zagoni in disk; /healthz/alarm 200 ali 503 s
 });
 
 test("zaustavitev: rok EVKLID_ZAUSTAVITEV_MS privzeto 20 s, največ 25 s (Render SIGKILL po 30 s)", async () => {
-  const { rokZaustavitveMs } = await import("../../server/zdravje.js");
+  const { rokZaustavitveMs } = await import("../../server/jedro/zdravje.js");
   assert.equal(rokZaustavitveMs({}), 20_000);
   assert.equal(rokZaustavitveMs({ EVKLID_ZAUSTAVITEV_MS: "600" }), 600);
   assert.equal(rokZaustavitveMs({ EVKLID_ZAUSTAVITEV_MS: "60000" }), 25_000);

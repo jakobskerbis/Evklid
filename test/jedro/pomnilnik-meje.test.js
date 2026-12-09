@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { compressedStatic } from "../../server/compress.js";
+import { compressedStatic } from "../../server/jedro/compress.js";
 import { rankLessons, indexCount, INDEX_MAX } from "../../server/lekcija-za-vprasanje.js";
 import { listPaths } from "../../server/curriculum.js";
 

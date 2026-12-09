@@ -1,20 +1,20 @@
 // Učna pot že v prvem odgovoru strani (naloga hitrost, j 20. 11. 2026: »vsaj 30 %, 60 %, če gre, brez padca kakovosti«).
 // Prijavljen učenec je ob prvem obisku na počasnem telefonu do Učne poti čakal ~5 s: na prenos in zagon app.js
-// (~130 modulov) ter na izris. Zdaj strežnik iz začetnih podatkov (server/zacetni-podatki.js, isti odgovori kot API v tej
+// (~130 modulov) ter na izris. Zdaj strežnik iz začetnih podatkov (server/jedro/zacetni-podatki.js, isti odgovori kot API v tej
 // seji) z istimi funkcijami kot app.js (public/zacetna.js) sestavi Učno pot in jo pošlje v <template id="evklid-pot">.
 // public/zacetek.js jo pred prvim izrisom pokaže namesto okostja (kot posnetek zadnjega zaslona), če velja za to napravo
 // (jezik, brez zgodovinskega sloga, brez nastavitev videza Učne poti na napravi …); dotike pred zagonom app.js shrani
 // in jih app.js izvede, ko je pripravljen. app.js Učno pot izriše sam in jo zamenja kot posnetek (app.js finishStart).
 // Kar ta modul ne zna izrisati enako (fakulteta, regijski sistemi, cilj, predlog prehoda …), dobi okostje kot prej.
-// Stran je osebna (no-store, brez ETag, server/vstopna-stran.js); vse besedilo iz baze je ubežano (esc).
+// Stran je osebna (no-store, brez ETag, server/jedro/vstopna-stran.js); vse besedilo iz baze je ubežano (esc).
 // Izklop: EVKLID_POT_STREZNIK=0.
-import { isLanguage, langInfo } from "../public/i18n/languages.js";
+import { isLanguage, langInfo } from "../../public/i18n/languages.js";
 import { translator, landingLanguage, translateStatic } from "./pristajalna-takoj.js";
-import * as izris from "../public/zacetna.js";
-import { stopnja, jeFaks } from "../public/stopnja.js";
-import { gamesOn } from "../public/games/stage.js";
-import { hasGoal } from "../public/goal-data.js";
-import { levelProgress } from "../public/xp-levels.js";
+import * as izris from "../../public/zacetna.js";
+import { stopnja, jeFaks } from "../../public/stopnja.js";
+import { gamesOn } from "../../public/games/stage.js";
+import { hasGoal } from "../../public/goal-data.js";
+import { levelProgress } from "../../public/xp-levels.js";
 
 // Ključi SI_EXAMS v public/exam-papers.js (zavihek »NPZ in matura«); test/jedro/pot-takoj.test.js preveri, da sta enaka.
 export const SI_EXAM_TRACKS = ["OSNOVNA_SOLA", "SREDNJA_SOLA"];
@@ -68,7 +68,7 @@ function element(h, id, { html, cls, hidden, attrs = "" }) {
 }
 
 // Učna pot za vstopno stran ali null (stran ima okostje kot prej).
-// html: vstopna stran (server/vstopna-stran.js entryHtml), podatki: { s, d } iz zacetniPodatki, req: zahteva strani.
+// html: vstopna stran (server/jedro/vstopna-stran.js entryHtml), podatki: { s, d } iz zacetniPodatki, req: zahteva strani.
 export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.random } = {}) {
   const s = podatki?.s;
   const d = podatki?.d || {};
@@ -206,7 +206,7 @@ export function withPot(html, pot) {
   return out.replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n  ${meta}`);
 }
 
-// Za server/vstopna-stran.js: (html, podatki, req) → html z Učno potjo ali brez nje (napaka: brez, stran je kot prej).
+// Za server/jedro/vstopna-stran.js: (html, podatki, req) → html z Učno potjo ali brez nje (napaka: brez, stran je kot prej).
 let napakaZapisana = false;
 export function potTakoj({ publicDir }) {
   return (html, podatki, req) => {

@@ -48,7 +48,7 @@ Učni poti ob ponovnem obisku (1,3–1,4 s).
    po zagonu `app.js` sledijo klici API in štiri dolge naloge do ~1 s. **Popravek:** za sejo isto kot #860 za
    pristajalno stran. Strežnik naj v HTML vstavi začetne podatke (`/api/students`, `/path`, `/xp`, `/config`), da
    ni krogov API po zagonu. Moduli in slogi drugih zaslonov (klepet, igre, učbenik, kalkulator, 3D) naj se naložijo
-   po prvem izrisu Učne poti (`<template>` kot v `server/vstopna-stran.js` `withLanding`). Cilj je ~3–4 s.
+   po prvem izrisu Učne poti (`<template>` kot v `server/jedro/vstopna-stran.js` `withLanding`). Cilj je ~3–4 s.
 3. **Tap »Pošlji« zamrzne stran za 1,3–1,5 s** (INP 1,27–1,50 s na vseh štirih obiskih, v novem pogovoru ~0,9 s).
    Prvi znak odgovora se zato pokaže šele po 2,3–3,7 s, čeprav preizkusni model odgovori takoj. Verjeten vzrok je
    isti kot pri 1. točki (`addMessage` za oba mehurčka z `prilagodiZdaj` in `scrollHeight` na velikem DOM), vendar

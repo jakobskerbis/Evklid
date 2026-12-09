@@ -12,7 +12,7 @@ import { nextLevel, levelUpSuggestion } from "../../server/level-up.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
 import { lessonView, listBooks } from "../../server/textbook.js";
 import { plansFor, currencyForCountry, planByKey, REGIONAL_PRICES } from "../../server/accounts/plans.js";
-import { pickEncoding } from "../../server/compress.js";
+import { pickEncoding } from "../../server/jedro/compress.js";
 import { Progress } from "../../server/progress.js";
 
 test("every grade of every school system has a learning path in every school subject", () => {

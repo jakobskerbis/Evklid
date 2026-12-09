@@ -75,7 +75,7 @@ import { initAnketa, preveriAnketo } from "./anketa-teden.js";
 import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
-import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/pot-takoj.js)
+import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
 import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
 import { goalTabbarView } from "./goal-data.js";
@@ -1000,7 +1000,7 @@ document.addEventListener("visibilitychange", () => {
   if (installed && !busy && hiddenAt && Date.now() - hiddenAt > (ZACETEK?.MAX ?? Infinity) && state.student && currentView !== "path" && !document.body.classList.contains("auth-mode")) showView("path");
 });
 window.addEventListener("pagehide", saveSnapshot);
-// Točka B2 (pilot): odprtje dela aplikacije se zabeleži na strežniku (server/odpiranje-delov.js) največ enkrat na dan,
+// Točka B2 (pilot): odprtje dela aplikacije se zabeleži na strežniku (server/jedro/odpiranje-delov.js) največ enkrat na dan,
 // del in profil; strežnik hrani samo prvi in zadnji dan ter število dni. Brez povezave ali 5xx: poskusi ob naslednjem odprtju.
 const DEL_POGLEDA = { chat: "instruktor", topic: "vadnica", cards: "vadnica", exams: "vadnica", competition: "vadnica", games: "igre" };
 const odprtoDanes = new Set();
@@ -3076,7 +3076,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 // Samodejna posodobitev (docs/posodobitve.md): ko strežnik teče z novejšo različico, se stran
 // tiho osveži, a samo, ko to učenca ne zmoti: ob vrnitvi v aplikacijo (vsaj 1 minuto v ozadju)
 // ali po 10 minutah brez dotika, nikoli med tekmovanjem, pisanjem pole na čas ali z napisanim, a neposlanim besedilom.
-// Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/vstopna-stran.js), ne s
+// Različica, ki jo stran res izvaja: iz vstopne strani (<meta name="evklid-app">, server/jedro/vstopna-stran.js), ne s
 // strežnika ob zagonu – stran je lahko prišla iz predpomnilnika, strežnik pa že teče z novo (PR #481, pregled 1).
 // Brez oznake (stara stran) kot prej: različica strežnika ob zagonu.
 const pageApp = document.querySelector('meta[name="evklid-app"]')?.content || null;
@@ -4106,7 +4106,7 @@ async function loadPath(key = state.pathKey) {
   }
   renderGoal();
   const done = state.modes?.daily?.done;
-  // Izris skupen s strežnikom (public/zacetna.js, server/pot-takoj.js): Učna pot v prvem odgovoru strani je enaka;
+  // Izris skupen s strežnikom (public/zacetna.js, server/jedro/pot-takoj.js): Učna pot v prvem odgovoru strani je enaka;
   // pri cilju matura kartica »Danes« (p.danes).
   $("#xp-card").innerHTML = izris.xpCardHtml(t, { p, done, scan: !!document.getElementById("view-scan"), games: gamesOn(state.student.settings), goalDate: state.student.settings.goal_date });
   // Dnevna uganka (public/games/daily.js): stanje v ozadju; rešena danes → niz dni.

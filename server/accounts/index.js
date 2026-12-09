@@ -57,7 +57,7 @@ import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, ensureInviteUses
 import { norm as normInvite } from "../vabila-kode.js";
 import { setInviteSecret } from "../vabila-kode.js";
 import { appMark } from "../mobile/trgovina.js";
-import { simplePage } from "../ni-strani.js";
+import { simplePage } from "../jedro/ni-strani.js";
 
 export const CONSENT_TEXT =
   "Izjavljam, da sem starš ali zakoniti zastopnik tega otroka in soglašam, da Evklid obdeluje otrokove osebne podatke " +
@@ -2141,7 +2141,7 @@ export function mountAccounts(app, store, opts = {}) {
   });
 
   // Cene in preizkus za stran za starše (starsi.html), brez prijave.
-  // Isti podatki gredo tudi v pristajalno stran, ki jo strežnik pošlje že izrisano (server/pristajalna-takoj.js).
+  // Isti podatki gredo tudi v pristajalno stran, ki jo strežnik pošlje že izrisano (server/jedro/pristajalna-takoj.js).
   // Prijavljen račun (#759): valuta kot povezava za plačilo (pay-link, currencyOf računa), da se cena na kartici ob meji
   // ujema s ceno na placaj.html; brez računa iz ?country= ali države zahteve.
   const pricesFor = (req, countryParam) => {

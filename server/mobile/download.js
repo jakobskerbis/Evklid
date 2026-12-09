@@ -11,10 +11,10 @@ import { pipeline } from "node:stream/promises";
 import express from "express";
 import { BRAND } from "../brand.js";
 import { apkVersion } from "./apk-info.js";
-import { uiText, manifestLang } from "../webapp.js";
+import { uiText, manifestLang } from "../jedro/webapp.js";
 import { RTL } from "../../public/i18n/languages.js";
 import { appLinkUrl } from "./app-link.js";
-import { IKONE_HEAD } from "../ikone.js";
+import { IKONE_HEAD } from "../jedro/ikone.js";
 import { dateText } from "../../public/datum.js";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

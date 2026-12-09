@@ -28,7 +28,7 @@ export const RETENTION = {
   pushLogDays: 90,
   // Nepotrjen račun brez plačil: brez profilov in seje toliko dni po registraciji, s profili toliko dni brez dejavnosti.
   unverifiedDays: 30,
-  // Odpiranje delov aplikacije (točka B2, server/odpiranje-delov.js MAX_DNI): po toliko dneh brez odprtja.
+  // Odpiranje delov aplikacije (točka B2, server/jedro/odpiranje-delov.js MAX_DNI): po toliko dneh brez odprtja.
   odpiranjeDni: 120,
   // Predpomnjeni odgovori inštruktorja se uporabijo 30 dni (app.js), nato izbrišejo (docs/izbris-izvoz.md, najdba 4).
   answerCacheDays: 30,

@@ -18,7 +18,7 @@ import {
 import { imageCallReserveUsd } from "./meje-ai.js";
 import { jeFaks } from "../public/stopnja.js";
 
-export function mountSchedule(app, store, { loadStudent, progress, usage, schedules = new Schedules(store.db), photoFn = readTimetablePhoto, fetchFn = null /* samo testi; brez njega prenos .ics prek server/prenos-uporabnik.js */, lookup, modelCapFor = () => null } = {}) {
+export function mountSchedule(app, store, { loadStudent, progress, usage, schedules = new Schedules(store.db), photoFn = readTimetablePhoto, fetchFn = null /* samo testi; brez njega prenos .ics prek server/jedro/prenos-uporabnik.js */, lookup, modelCapFor = () => null } = {}) {
   // Pogled urnika + Priprava na test, usklajena z najbližjim testom.
   const view = (s) => {
     const v = scheduleView(schedules.get(s.id), s.settings);

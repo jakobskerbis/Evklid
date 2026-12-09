@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { createZdravje } from "../../server/zdravje.js";
+import { createZdravje } from "../../server/jedro/zdravje.js";
 import { isPilotParent, pilotEndMs, pilotLastDay, pilotDaysLeft, PILOT_DO_DEFAULT } from "../../server/accounts/pilot-meja.js";
 import { inviteHash } from "../../server/vabila-kode.js";
 import { guaranteeUsd, subscriptionCeiling, detailedShare, explanationsFor } from "../../server/accounts/plans.js";

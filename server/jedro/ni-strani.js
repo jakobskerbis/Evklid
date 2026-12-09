@@ -2,7 +2,7 @@
 // - /pogoji, /zasebnost, /starsi, /garancija, /odstop: preusmeritev na .html (poizvedba, npr. ?vir=…, ostane), tako da
 //   števec obiskov (pilot.js, rast.js) šteje isto stran kot prej. /sole ima svojo pot (server/sole.js).
 // - Neznana pot: stran v slogu aplikacije namesto Expressovega »Cannot GET«; /api dobi JSON, drugo kratko besedilo.
-import { BRAND } from "./brand.js";
+import { BRAND } from "../brand.js";
 
 // - /sole.html → /sole (pregled javnih strani 21. 11. 2026, P8): ista stran na dveh naslovih je razpolovila uvrstitev pri
 //   iskalnikih. Preusmeritev je pred števcem obiskov, zato se obisk šteje enkrat (na /sole).
