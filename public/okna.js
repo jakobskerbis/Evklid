@@ -635,6 +635,16 @@ function placeBubble(gladko = false) {
   const clear = [...document.querySelectorAll(KEEP_CLEAR)].filter((el) => el.offsetParent);
   const ne = [...document.querySelectorAll(NE_PREKRIJ)].filter((el) => !el.closest("[hidden], .in-okno") && vidno(el));
   const rects = [...wins.values()].map((w) => w.el).concat(clear, ne).map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+  // Ozek jeziček sme na rob površine data-ne-prekrij (npr. kartice Današnji trening), ne pa na njeno vsebino: zanj
+  // štejejo njene meje brez notranjega roba (padding). Okrogel mehurček se ji izogne v celoti (UX-147).
+  const vsebina = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    const l = r.left + (parseFloat(s.paddingLeft) || 0);
+    const d = r.right - (parseFloat(s.paddingRight) || 0);
+    return { left: l, right: d, top: r.top, bottom: r.bottom, width: Math.max(0, d - l) };
+  };
+  const rectsJez = [...wins.values()].map((w) => w.el).concat(clear).map((el) => el.getBoundingClientRect()).concat(ne.map(vsebina)).filter((r) => r.width > 0);
   const hit = (r, x, y, w = size) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + size > r.top - 4;
   const near = (r) => r.width > 0 && r.bottom > lo && r.top < hi + size && ["left", "right"].some((sd) => xOf(sd) < r.right + 4 && xOf(sd) + size > r.left - 4);
   const allControls = [...document.querySelectorAll(CONTROLS)].map((el) => el.getBoundingClientRect());
@@ -667,7 +677,7 @@ function placeBubble(gladko = false) {
   const covers = !!spot && !prost && controls.some((r) => hit(r, xOf(spot.side), spot.y));
   let jez = null;
   if (!away && (window.innerHeight < NIZEK || !spot || covers)) {
-    jez = find(rects.concat(allControls.filter((r) => r.width > 0)), JEZICEK);
+    jez = find(rectsJez.concat(allControls.filter((r) => r.width > 0)), JEZICEK);
     if (!jez) away = true;
   }
   bubble.classList.toggle("umaknjen", away);

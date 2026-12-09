@@ -229,6 +229,8 @@ test("isti HTML: Učna pot s strežnika je enaka tisti, ki jo izriše app.js (sl
         if (o.ponudba) assert.match(pred["goal-reminder"], /data-matura-offer="yes"/, "ponudba cilja matura");
         else assert.equal(pred["goal-reminder"], "skrit");
         assert.match(pred.kartice, /xp-card,feedback-card,install-card/, "mnenje in namestitev tik pod #xp-card");
+        // Načini učenja in bližnjice cilja nad karticami (j, 9. 12. 2026: vidni brez drsenja), na strežniku in po zagonu.
+        assert.match(pred.kartice, /level-card,modebar,goal-modes,.*xp-card/, "načini učenja nad karticami");
         // Napisi lupine že v jeziku profila (arabščina): enaki kot po zagonu.
         const lupina = () => page.evaluate(() => [...document.querySelectorAll(".topbar .tab span, #tabbar .tab span, #test-notice b")].map((e) => e.textContent).join("|"));
         const lupinaPred = await lupina();
