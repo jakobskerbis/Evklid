@@ -59,8 +59,13 @@ Odločitve j 1. 12. 2026 (kartica po reviziji poti člana pilota, predlogih slog
 - **Zvezek** (j, 1. 12.): ločen del Evklida za pisanje s pisalom, v slogu aplikacij za zapiske, z vgrajenimi Evklidovimi zmožnostmi. Načelo: kar narišeš ali napišeš in Evklid zna, začne delovati in ostane živo tudi ob ponovnem odprtju.
   - Primeri: graf iz napisane formule na narisanih oseh, poravnava na karo, ravnilo, živ kalkulator na strani, tipka, ki jo nariše uporabnik (npr. ⁷√).
   - Evklid bere zapis samo na zahtevo. Pisanje je na napravah na dotik, ogled povsod. Strani so na strežniku šifrirane, z mejo strani na profil.
-  - Gradi se zdaj v ločeni veji `-10`, združi se šele po 31. 1. 2027. O ceni odloči j.
+  - 1. različica je od 2. 12. 2026 na `main` (#1280), skrita: vidna samo e-naslovom v `EVKLID_ZVEZEK_EMAILS` (Render; j: »Združi, viden samo meni«). Na računalniku z miško je samo za branje (`public/zvezek/zvezek.js`). Naslednja različica (laso, žive tipke) ni pred pilotom. O ceni odloči j.
   - Table so na strani »Zvezek s pisalom« istega platna (https://claude.ai/artifact/Lo2tUfBmSMytSPTcgL56nq#page-zvezek).
+- **Po pilotu** (j, 8. 12., kartica v koordinacijski niti profila B; od 11. 12., ne prej): manjša prenova iz treh neodvisnih pregledov kataloga UI/UX, vsaka točka svoj PR in svoja kartica j.
+  1. Nazaj in napake: eno pravilo za Nazaj (klepet in lekcija iz naloge se vrneta na isto nalogo z istim vnosom; UX-121, UX-128), pot nazaj iz Priprave na test (UX-125), odzivi ob napakah (časovna meja, »Poskusi znova«, nalaganje, vnos ostane; UX-130 do UX-134).
+  2. Poti v Zvezek iz Učbenika, Vadnice in Skenerja (zdaj samo Jaz); Zvezek ponudi pravkar brano lekcijo; tok razlaga → Zvezek → preverjanje → vaja (zdaj ~24 dotikov na telefonu).
+  3. En števec »Danes ponovi: N« namesto »Ponavljanje« in »Kartice«; načini učenja višje na Učni poti. Razmiki ponavljanja (`server/progress.js`, `server/flashcards.js`) so učna logika: kartica j.
+  4. Tablica ležeče: kalkulator iz naloge ob nalogi (s sejo kalkulatorja); povezava za preskok (13 postankov Tab na računalniku); zavihki tipkovnice ≥ 44 px (UX-158); besedilo pri 200 %; gumb »Piši« brez imena (AUDIT-174, seja kalkulatorja).
 - **Veje:** seja UI/UX sme vzporedne PR-je odpirati z dodatnih vej (`-2`, `-3` …); vsak PR posebej na kartici j.
 
 Odprto:
