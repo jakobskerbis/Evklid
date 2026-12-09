@@ -172,5 +172,9 @@ test("premakni: join iz node:path in dirname brez path., mapa data/ ni v gitu", 
   assert.equal(
     popraviBesedilo(src, "server/cas.js", "server/preverjanje/cas.js", ctx).besedilo,
     "const HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = join" + '(HERE, "..", "..");\nconst D = join' + '(HERE, "..", "..", "data");\nconst s = arr.join(",");',
+  );  const p2 = "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..");';
+  assert.equal(
+    popraviBesedilo(p2, "server/cas.js", "server/preverjanje/cas.js", ctx).besedilo,
+    "const K = path2.join" + '(path2.dirname(fileURLToPath(import.meta.url)), "..", "..");',
   );
 });
