@@ -299,7 +299,11 @@ function zapisZa(t, re) {
 // Račun z enotami (»2 dm · 3 m«, »2,5 m + 30 cm«, »6 dm^3 : 2 dm«) v nalogi z izrazom: enote niso spremenljivke,
 // algebrska enakost ne pomeni fizikalne (šestnajsti pregled). Pretvorbe sodi pot »pretvori« z enotami.
 const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
+// Argument funkcije brez oklepaja, ki mu sledi potenca ali deljenje (»ln e^x«, »log_3 9^x«, »log_2 1/8«, »sin 3π/2«,
+// »sin x/2«; s presledkom »log 20 / log 3« je deljenje; »ln e^2«, »sin x^2« z golim številom beremo), in »√x^2«: kje se argument konča, ni zanesljivo; ne sodimo (osemnajsti pregled)
+export const ARG_DVOUMEN = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?)?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|√\s*[a-zA-Z\d]+\s*\^/;
 export function prepoznajNalogo(text) {
+  if (ARG_DVOUMEN.test(izTeX(String(text || "")))) return null;
   // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
   // (sedemnajsti pregled)
   if (/∫\s*_/.test(izTeX(String(text || "")))) return null;

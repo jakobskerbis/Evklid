@@ -16,7 +16,7 @@ import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "../besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
-import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke } from "./naloga.js";
+import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN } from "./naloga.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -94,6 +94,9 @@ function vprasanZapis(prevTutor, stopinje, vars) {
   const plain = izTeX(`$${m[1]}$`).trim();
   // ena sama črka (»$p$«, »$D$«, »$x$«) je ime količine, ne zapis
   if (/_/.test(plain) || /^[a-zA-Z](?:_?\d)?$/.test(plain) || /[=<>≤≥]/.test(plain) || /(?<![a-zA-Z])d[a-z](?![a-zA-Z])/.test(plain)) return null;
+  // »$6a/2a$«, »$\\ln e^x$« brez oklepaja: dvoumen zapis, ne sodimo (osemnajsti pregled)
+  // »$\\ln a^2$« proti »2 ln|a|«: območje simbola ni znano, logaritem ne primerjamo
+  if (dvoumnoDeljenje(plain) || ARG_DVOUMEN.test(plain) || /(?<![a-zA-Z])(?:ln|lg|log)/.test(plain)) return null;
   const sym = vSympy(plain, { stopinje });
   // le neznanke naloge (»$dt$«, »$u'$« pri substituciji so druga količina)
   return sym && neznanke(sym).every((c) => vars.includes(c)) ? sym : null;
@@ -408,6 +411,7 @@ export async function sodbaCas(text, opts = {}) {
   if (/⍰/.test(n.besedilo || "") || /⍰/.test(izTeX(besedilo)) || /⍰/.test(izTeX(prevTutor))) return null;
   // dvoumna potenca ali logaritem v odgovoru (»2e^2x«, »x^1/2«, »log2 x«): ne sodimo (enajsti pregled)
   if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\d+(?:[.,]\d+)?[a-zA-Z√(]/.test(izTeX(besedilo).replace(/[-−]?\s*[bD]\s*\/\s*[24]\s*a(?![a-zA-Z])/g, " "))) return null;
+  if (ARG_DVOUMEN.test(izTeX(besedilo))) return null;
   // zapis operacije ob enačbi (»3x - 7 = 11 / +7«, »3x = 18 / :3«): ni deljenje (trinajsti pregled)
   if (/\/\s*[-+−·:*×]\s*\d/.test(besedilo)) return null;
   // Sporočilo z zavrnitvijo, popravkom, tujim virom ali drugo nalogo (štirinajsti pregled: »x1 odpade«, »x = 6/2 ne
@@ -1341,6 +1345,8 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
     if (!sym || neznanke(sym).join() !== x) continue;
     // rešena neenačba (»x < 3«, »1 < x < 7«) je končni odgovor; združimo dele istega stavka (»x < -2 ali x > 3«)
     if (n.vrsta === "neenacba" && new RegExp(`^(?:[-+\\d.\\s/a-z()*^]*[<>]=?\\s*)?${ubezi(x)}\\s*[<>]=?\\s*[-+\\d.\\s/()*^a-z]+$|^[-+\\d.\\s/()*^]+[<>]=?\\s*${ubezi(x)}$`).test(sym) && neznanke(sym.replace(new RegExp(`(?<![a-z])${ubezi(x)}(?![a-z])`, "g"), "")).length === 0) {
+      // meja mora biti končno število (»x > 18/3«, »x > 4 + 2«, »x > ln 1«, »x > √8« niso končni; osemnajsti pregled)
+      if (z.split(/<=|>=|[<>≤≥]/).map((q) => q.trim()).filter((q) => q !== x).some((q) => !steviloKoncno(q) && !/^[-+]?e(?:\^\d+)?$/.test(q.replace(/\s+/g, "")))) continue;
       koncne.push({ rel: sym, del: d.del });
       beri(d);
       continue;
@@ -1791,7 +1797,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
     const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);
-    const svRaw = texSamoTu || /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\/\s*[-+−·:*×]\s*\d/.test(text) ? null : stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
+    const svRaw = texSamoTu || /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\/\s*[-+−·:*×]\s*\d|\d\s*√/.test(text) ? null : stepVerdict(r.odgovor, { pre, prevTutor: "", seen: r.naloga, turns: 0 });
     const sv = svRaw && !HIPOTEZA.test(r.odgovor) ? svRaw : null;
     const izid = (verdict, meritev) => ({ verdict: oznaciVprasanje(verdict, text), meritev, prvo: true, taskMsg: r.naloga, pre });
     // zapis druge osebe (»sošolec pa x = 5«), »x1/x2 = 2/3«: na prvem sporočilu ne sodimo (peti pregled)

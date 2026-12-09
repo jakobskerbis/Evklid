@@ -660,3 +660,21 @@ test("sedemnajsti pregled: konstanta ni prištevek, ukaz za drugo operacijo, vre
   assert.equal(vrsta(await prvo("Izračunaj $\\int_0^2 x^2 dx$. Dobil sem 8/3")), "pravilno");
   assert.notEqual(vrsta(await prvo("Integriraj ∫ 2x dx. Dobil sem x^2 + C")), "napacno");
 });
+
+test("osemnajsti pregled: argument funkcije brez oklepaja, meja neenačbe, dvoumno vprašanje inštruktorja", { skip }, async () => {
+  const nePravilno = [
+    prvo("Poenostavi log_3 9^x. Dobil sem 2^x"), prvo("Izračunaj log_2 1/8. Dobil sem 0"), prvo("Izračunaj log_2 2^-3. Dobil sem 1"),
+    prvo("Reši enačbo ln e^x + x = 3. Dobil sem x = 2"), kasneje("Odvajaj f(x) = ln e^(2x).", "f'(x) = 1/x"),
+    prvo("Reši neenačbo 3x - 7 > 11. Dobil sem x > 18/3"), prvo("Reši neenačbo 3x - 7 > 11. Dobil sem x > 4 + 2"),
+    prvo("Reši neenačbo -2x ≤ 6. Dobil sem x ≥ -6/2"), prvo("Reši neenačbo e^x > 1. Dobil sem x > ln 1"),
+    prvo("Reši neenačbo x^2 > 8. Dobil sem x < -√8 ali x > √8"), kasneje("Poenostavi 2a + 3a.", "3a^2", "Koliko je $6a/2a$?"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Reši enačbo log 10^x = 3. Dobil sem x = 3"), prvo("Izračunaj log_2 1/8. Dobil sem -3"), prvo("Izračunaj sin 3π/2. Dobil sem -1"),
+    prvo("Reši enačbo x^2 = 8. Dobil sem x = ±2√2"), kasneje("Poenostavi 2a + 3a.", "2 ln|a|", "Koliko je $\\ln a^2$?"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Reši neenačbo 3x - 7 > 11. Dobil sem x > 6")), "pravilno");
+  assert.equal(vrsta(await prvo("Izračunaj ln e^2. Dobil sem 2")), "pravilno");
+});

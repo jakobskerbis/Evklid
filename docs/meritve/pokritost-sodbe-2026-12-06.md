@@ -295,6 +295,24 @@ brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.4
 potrditev in 0 lažnih zavrnitev. Opažanje za pozneje: pravilen nedoločeni integral »x^2 + C« je že pred tem popravkom
 ostal brez sodbe (delno preverjeno), zato pokritost integralov ostaja nizka.
 
+### Osemnajsti neodvisni pregled (Opus): 1.152 primerov
+
+Eksponentne enačbe, zamenjave osnov logaritma, dvojne ničle, zaokroževanje, π in e, sistemi z neskončno ali nič
+rešitvami, oklepaji intervalov, pretvorbe enot in oblike odgovora (»x je 6«, »rešitev:«, indeksi, seznami) so zdržali brez
+lažne potrditve. 70 lažnih potrditev je imelo tri vzroke: (1) argument funkcije brez oklepaja, ki mu sledi potenca
+s črko, oklepajem ali minusom ali pa deljenje (»ln e^x«, »log_3 9^x«, »log_2 2^-3«, »log_2 1/8«, »sin 3π/2«), se je
+prebral narobe; (2) meja enostranske rešitve neenačbe ni imela preverjanja končne oblike (»x > 18/3«, »x > 4 + 2«,
+»x ≥ −6/2«, »x > ln 1«, »x > √8«); (3) dvoumno deljenje v inštruktorjevem vprašanju (»Koliko je $6a/2a$?«).
+Popravek: tak argument funkcije in »√x^2« v nalogi, odgovoru ali vprašanju: brez sodbe (z golim številom, npr. »ln e^2«,
+»sin x^2«, in z deljenjem s presledki, npr. »log 20 / log 3«, beremo kot prej); meja neenačbe mora biti končno število
+(ali e); inštruktorjevo vprašanje z dvoumnim deljenjem ali logaritmom: brez sodbe; na prvem sporočilu »±2√2« ne gre več
+skozi stepVerdict (ta ga je bral kot »±2«; datoteka lastnika kalkulatorja ostane nespremenjena, odloča SymPy). Po
+popravku na njegovih primerih: 0 pravih lažnih potrditev od 703 napačnih (pričakovano 0; manjše je boljše; ostane 7
+zapisov, ki jih pregledovalec sam šteje za napačne oznake ali mejne), 0 lažnih zavrnitev od 449 pravilnih (prej 65),
+potrjenih 143 (prej 148, večje je boljše; izgubljeni so dvoumni zapisi, npr. »log 10^-3«). Pregledi 7–17 brez nove
+napake, potrjenih 1.625 (prej 1.621). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55,
+generirano 2.320/2.400, slepi 52/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
