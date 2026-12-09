@@ -10,7 +10,7 @@ sredi pogovora pokaže Evklidova orodja.
   (`TOPIC_CONCEPTS`), formule (`content/formulas/*.md`). Najprej učenčeva pot; v naslovu morata biti vsaj dve tretjini
   besed poizvedbe. Nič pravega → ni gumba. Zaklenjen poskus (kot v učbeniku) dobi ključavnico in odpre Laboratorij.
 - Strežnik pošlje seznam `open` v dogodku `done` in pri ponovnem odprtju pogovora; `stripMeta` in pretakanje bloke skrijeta.
-- `public/odpri.js` nariše gumbe pod sporočilom: poskus se odpre v oknu nad pogovorom (× , Esc, Nazaj) z nastavljenimi
+- `public/klepet/odpri.js` nariše gumbe pod sporočilom: poskus se odpre v oknu nad pogovorom (× , Esc, Nazaj) z nastavljenimi
   drsniki (`nastavi`, po oznaki drsnika), 3D model z osvetljenim delom (`#organ-srce?del=…`, pregledovalnik.js) ali
   struktura v atlasu (`#atlas?izberi=…`), lekcija, igra (`openReward`), formula v sporočilu z gumbom »Zbirka formul«,
   premičen graf v sporočilu (vrstice `a = 1` so drsniki, »Odpri v kalkulatorju«) in skica v SVG. Okvir z grafom,
@@ -49,7 +49,7 @@ sredi pogovora pokaže Evklidova orodja.
 
 ## Obratna smer: iz poskusa ali 3D modela v klepet in nazaj (j, 24. 11. 2026, faza A načrta »povezan učni prostor«)
 
-- »Vprašaj inštruktorja« je v odprtem (odklenjenem) poskusu pod opisom (`public/laboratorij.js`, `data-lab-ask`), v oknu
+- »Vprašaj inštruktorja« je v odprtem (odklenjenem) poskusu pod opisom (`public/ucenje/laboratorij.js`, `data-lab-ask`), v oknu
   izbranega dela vsakega 3D modela na strani `/3d` (`pregledovalnik.js`, `opts.vprasaj` iz `stran.js`) in v atlasu.
   Vse tri poti gredo skozi `app.js` → `askTutorFrom(text, back)`: klepet z **vpisanim** vprašanjem (pošlje ga učenec
   sam), `state.chatReturn = { view, open, oznaka }`.

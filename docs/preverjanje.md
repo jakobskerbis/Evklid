@@ -531,4 +531,4 @@ Lekcije učbenika in naše pole imajo oznako izvora in pregleda celote, ločeno 
 
 »Strojno preverjeno« lekcije ni status `izracunano` njenih trditev: pomeni le, da program ni našel napake v računih,
 ki jih zna preračunati. Ko PV-08 lekcije pretvori v trditve s statusi, oznaka »Strojno preverjeno« dodatno zahteva, da
-nobena trditev nima statusa `napaka`. Oznako izriše samo `public/oznake-vsebine.js`; neznane oznake se ne izrišejo.
+nobena trditev nima statusa `napaka`. Oznako izriše samo `public/ucenje/oznake-vsebine.js`; neznane oznake se ne izrišejo.

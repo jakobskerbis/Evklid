@@ -1,4 +1,4 @@
-// Stran Za starše (public/starsi.js): prihranek letnega paketa kot razpon, izračunan iz cen (zunanji pregled 16. 11. 2026).
+// Stran Za starše (public/strani/starsi.js): prihranek letnega paketa kot razpon, izračunan iz cen (zunanji pregled 16. 11. 2026).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,7 +15,7 @@ function load() {
     document: { getElementById: el },
     fetch: () => new Promise(() => {}),
   });
-  vm.runInContext(readFileSync(new URL("../../public/starsi.js", import.meta.url), "utf8"), ctx);
+  vm.runInContext(readFileSync(new URL("../../public/strani/starsi.js", import.meta.url), "utf8"), ctx);
   return ctx.prihranekStarsi;
 }
 

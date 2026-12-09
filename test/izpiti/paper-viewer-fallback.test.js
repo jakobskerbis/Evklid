@@ -1,4 +1,4 @@
-// Rezerva pregledovalnika prenesene pole (public/paper-viewer.js): če se pdf.js ne naloži (starejši brskalnik, napaka
+// Rezerva pregledovalnika prenesene pole (public/pole/paper-viewer.js): če se pdf.js ne naloži (starejši brskalnik, napaka
 // uvoza), učenec dobi sporočilo in delujočo povezavo »Odpri PDF«; običajna pot z delujočim pdf.js je nespremenjena.
 // Playwright (če je nameščen), telefon 360 × 740.
 import test from "node:test";
@@ -21,7 +21,7 @@ const TYPES = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "te
 const PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/competition.css">
 <script type="module">
-import { openPaperViewer } from "/paper-viewer.js";
+import { openPaperViewer } from "/pole/paper-viewer.js";
 window.odpri = (b64) => openPaperViewer(new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], "pola.pdf", { type: "application/pdf" }), { title: "Pola", onHelp() {}, onClose() {} });
 window.ready = true;
 </script>`;

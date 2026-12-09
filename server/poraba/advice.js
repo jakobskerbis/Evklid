@@ -1,4 +1,4 @@
-// Predlog mesečne meje AI in cene za skrbnika (števec porabe, public/usage-meter.js).
+// Predlog mesečne meje AI in cene za skrbnika (števec porabe, public/racun/usage-meter.js).
 // Najprej kakovost (učenci naj meje ne čutijo), nato dobiček. Predlog nič ne spremeni sam:
 // mejo in ceno spremeni skrbnik (meja: EVKLID_STUDENT_MONTHLY_USD, cena: server/accounts/plans.js).
 

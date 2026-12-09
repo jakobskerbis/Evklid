@@ -5,7 +5,7 @@ import katex from "katex";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { openDb } from "../../server/db.js";
-import { goalsFor, daysUntil, goalPrompt, OPOMNIK_URA } from "../../public/goal-data.js";
+import { goalsFor, daysUntil, goalPrompt, OPOMNIK_URA } from "../../public/napredek/goal-data.js";
 import { annotateTex, lookupSymbol, lookupUnit, SYMBOLS, UNITS } from "../../public/formula-data.js";
 import { buildGoalReminder, reminderDays, ljNow, isReminderTime } from "../../server/accounts/goal-reminder.js";
 
@@ -142,8 +142,8 @@ test("formula symbols: subject meanings, units after numbers, no chemistry formu
 });
 
 test("settings registry tells the tutor the real reminder hour (OPOMNIK_URA), not 12:00", async () => {
-  const { PROFILE_SETTINGS } = await import("../../public/settings-registry.js");
-  const { OPOMNIK_URA } = await import("../../public/goal-data.js");
+  const { PROFILE_SETTINGS } = await import("../../public/klepet/settings-registry.js");
+  const { OPOMNIK_URA } = await import("../../public/napredek/goal-data.js");
   for (const k of ["goal_date", "goal_reminder"]) {
     assert.match(PROFILE_SETTINGS[k].desc, new RegExp(`reminder at ${OPOMNIK_URA}:00`), k);
     assert.doesNotMatch(PROFILE_SETTINGS[k].desc, /12:00/, k);

@@ -135,7 +135,7 @@ test("ključi za jezike so v vseh jezikih (sl.js in 31 prevodov), povezave v uč
     for (const k of keys) assert.ok(d[k]?.trim(), `${f} ${k}`);
     for (const v of ["{done}", "{total}"]) assert.ok(d["tbk.pdfProgress"].includes(v), `${f} ${v}`);
   }
-  const tb = fs.readFileSync(path.join(ROOT, "public", "textbook.js"), "utf8");
+  const tb = fs.readFileSync(path.join(ROOT, "public", "ucenje", "textbook.js"), "utf8");
   assert.match(tb, /tbk\.pdfUnit/);
   assert.doesNotMatch(tb, /#natisni"[^`]*>\$\{ic\("download"\)\}PDF lekcije/, "besedilo ni več vdelano");
 });

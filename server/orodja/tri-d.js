@@ -64,7 +64,7 @@ export function modelList() {
 }
 
 // CSP strani /3d: osnovna politika + WebAssembly za dekodirnik meshopt. Okvir je dovoljen samo strani istega izvora
-// (»Uči se« → 3D svet odpre atlas ali model čez cel zaslon v okvirju, public/uci-se.js); drugi izvori ne.
+// (»Uči se« → 3D svet odpre atlas ali model čez cel zaslon v okvirju, public/ucenje/uci-se.js); drugi izvori ne.
 export function cspFor3d(base) {
   const d = { ...base, "script-src": [...base["script-src"], "'wasm-unsafe-eval'"] };
   if (d["frame-ancestors"]) d["frame-ancestors"] = ["'self'"];

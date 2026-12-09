@@ -4,7 +4,7 @@
 // (WebKit 242740): ko več modulov hkrati uvaža modul s top-level await, nekateri stečejo prezgodaj ali
 // sploh ne. V slovenščini ni bilo kaj čakati, v drugih jezikih pa se je aplikacija ustavila na pol
 // (prevedena besedila brez ikon, seznamov in vsebine). Zato čaka samo ta modul, ki ga nihče ne uvaža.
-import "./dotik.js"; // pridržana povezava: brez oblačka in menija (public/dotik.js)
+import "./vmesnik/dotik.js"; // pridržana povezava: brez oblačka in menija (public/vmesnik/dotik.js)
 
 const tag = document.querySelector("script[data-moduli]");
 const mods = (tag?.dataset.moduli || "").split(/\s+/).filter(Boolean).map((m) => new URL(m, document.baseURI).href);
@@ -40,12 +40,12 @@ const zacni = () => {
     .then(() => {
       // Obiskovalec na /#registracija, #prijava ali #pozabljeno-geslo (public/zacetek.js obrazec): obrazec izriše account.js,
       // ko so preneseni njegovi moduli (strežnik jih da na začetek seznama), ne šele za celo aplikacijo; app.js ga prevzame.
-      if (window.evklidZacetek?.obrazec) import("./account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
+      if (window.evklidZacetek?.obrazec) import("./racun/account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
       else if (document.documentElement.hasAttribute("data-pristajalna")) {
         obrazecSPristajalne();
         // Slogi za druge zaslone šele, ko so moduli obrazca tu (public/zacetek.js slogi, sicer najkasneje 3 s po izrisu): prej so
         // jim na počasni povezavi vzeli ~0,7 s, pristajalna stran in obrazec pa jih ne uporabljata (test/jedro/pristajalna-takoj.test.js).
-        import("./account.js").catch(() => {}).then(() => window.evklidZacetek?.slogi?.());
+        import("./racun/account.js").catch(() => {}).then(() => window.evklidZacetek?.slogi?.());
       }
       return mods.reduce((p, href) => p.then(() => run(href)), Promise.resolve());
     });
@@ -63,7 +63,7 @@ function obrazecSPristajalne() {
     // Poslušalec ostane: dotik, Nazaj pred account.js in nov dotik (obrazecVnaprej izriše enkrat, ko stran še velja).
     if (!OBRAZCI.includes(location.hash) || !document.documentElement.hasAttribute("data-pristajalna")) return;
     z.obrazec ||= () => {}; // pasici sta na pristajalni strani že pokazani (zacetek.js pasovi)
-    import("./account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
+    import("./racun/account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
   };
   addEventListener("hashchange", odpri);
   odpri();

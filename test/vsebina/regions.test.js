@@ -254,7 +254,7 @@ test("school track follows each system's secondary-school start; exam prep flag 
 });
 
 test("path heading keeps the grade names of the student's own system", async () => {
-  const { pathLevelText } = await import("../../public/zacetna.js");
+  const { pathLevelText } = await import("../../public/napredek/zacetna.js");
   const t = (k, v) => (k === "lp.grade" ? `Grade ${v.n}` : k === "subj.MAT" ? "Mathematics" : k);
   const own = listPaths("MAT", "HR").find((p) => p.key === "MAT-INT-9");
   assert.equal(pathLevelText(t, own, {}), "Matematika, 1. razred SŠ");

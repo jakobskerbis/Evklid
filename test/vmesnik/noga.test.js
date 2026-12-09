@@ -1,8 +1,8 @@
-// Spodnja vrstica se po 3 s neuporabe skrije (public/noga.js, j 2026-11-14; 3 s od 2026-11-15), kjer ni že drugače določeno.
+// Spodnja vrstica se po 3 s neuporabe skrije (public/vmesnik/noga.js, j 2026-11-14; 3 s od 2026-11-15), kjer ni že drugače določeno.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nastaviNogo, MIROVANJE_MS, VRNITEV_MS, PREGLED } from "../../public/noga.js";
+import { nastaviNogo, MIROVANJE_MS, VRNITEV_MS, PREGLED } from "../../public/vmesnik/noga.js";
 
 function okolje({ vidna = true, branje = false, vodic = false, okno = false, pregled = false } = {}) {
   let ura = 1000;

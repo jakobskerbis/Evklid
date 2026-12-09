@@ -203,7 +203,7 @@ export function predracunHtml(o, now = new Date()) {
 <html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predračun ${esc(number)}</title>
 ${IKONE_HEAD}
-<script src="/predracun.js" defer></script>
+<script src="/strani/predracun.js" defer></script>
 <style>
   body { font-family: system-ui, sans-serif; color: #111; background: #fff; max-width: 800px; margin: 0 auto; padding: 24px 16px; line-height: 1.45; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }

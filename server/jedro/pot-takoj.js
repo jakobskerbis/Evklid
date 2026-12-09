@@ -1,7 +1,7 @@
 // Učna pot že v prvem odgovoru strani (naloga hitrost, j 20. 11. 2026: »vsaj 30 %, 60 %, če gre, brez padca kakovosti«).
 // Prijavljen učenec je ob prvem obisku na počasnem telefonu do Učne poti čakal ~5 s: na prenos in zagon app.js
 // (~130 modulov) ter na izris. Zdaj strežnik iz začetnih podatkov (server/jedro/zacetni-podatki.js, isti odgovori kot API v tej
-// seji) z istimi funkcijami kot app.js (public/zacetna.js) sestavi Učno pot in jo pošlje v <template id="evklid-pot">.
+// seji) z istimi funkcijami kot app.js (public/napredek/zacetna.js) sestavi Učno pot in jo pošlje v <template id="evklid-pot">.
 // public/zacetek.js jo pred prvim izrisom pokaže namesto okostja (kot posnetek zadnjega zaslona), če velja za to napravo
 // (jezik, brez zgodovinskega sloga, brez nastavitev videza Učne poti na napravi …); dotike pred zagonom app.js shrani
 // in jih app.js izvede, ko je pripravljen. app.js Učno pot izriše sam in jo zamenja kot posnetek (app.js finishStart).
@@ -10,10 +10,10 @@
 // Izklop: EVKLID_POT_STREZNIK=0.
 import { isLanguage, langInfo } from "../../public/i18n/languages.js";
 import { translator, landingLanguage, translateStatic } from "./pristajalna-takoj.js";
-import * as izris from "../../public/zacetna.js";
+import * as izris from "../../public/napredek/zacetna.js";
 import { stopnja, jeFaks } from "../../public/stopnja.js";
 import { gamesOn } from "../../public/games/stage.js";
-import { hasGoal } from "../../public/goal-data.js";
+import { hasGoal } from "../../public/napredek/goal-data.js";
 import { levelProgress } from "../../public/xp-levels.js";
 
 // Ključi SI_EXAMS v public/exam-papers.js (zavihek »NPZ in matura«); test/jedro/pot-takoj.test.js preveri, da sta enaka.
@@ -38,7 +38,7 @@ export function jezikStrani(req, settings) {
   return { lang, rtl: !!langInfo(lang).rtl, tag: zaznan?.tag || "", zaznan: zaznan?.lang || "" };
 }
 
-// Vrstica namestitve na Učni poti (public/install.js canOffer): na telefonu, ko aplikacija ni nameščena in je učenec ni
+// Vrstica namestitve na Učni poti (public/vmesnik/install.js canOffer): na telefonu, ko aplikacija ni nameščena in je učenec ni
 // skril (preveri zacetek.js). Safari na Macu je lahko tudi iPad (o tem odloči šele navigator.maxTouchPoints): okostje.
 const naprava = (ua) => ({
   mobile: /iPhone|iPad|iPod|Android/.test(ua),
@@ -111,17 +111,17 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
   const ponudba = izris.maturaPonudbaHtml(t, st);
   if (ponudba) h = element(h, "goal-reminder", { html: ponudba, hidden: false });
   // Kartice pred načini učenja (#xp-card, #schedule-card, #stage-card) v vrstnem redu stopnje, mnenje in namestitev tik
-  // pod #xp-card (public/zacetna.js uvrstiKartice): iz lupine vzamemo prazna mesta, jih napolnimo in vstavimo pred #modebar.
+  // pod #xp-card (public/napredek/zacetna.js uvrstiKartice): iz lupine vzamemo prazna mesta, jih napolnimo in vstavimo pred #modebar.
   const mesto = (id) => {
     const m = new RegExp(`\\n *<div id="${id}"[^>]*></div>`).exec(h);
     if (!m) throw new Error(`pot-takoj: ni #${id}`);
     h = h.slice(0, m.index) + h.slice(m.index + m[0].length);
     return m[0].replace(/^\n */, "");
   };
-  // Kartica mnenja (public/feedback.js): od drugega dne profila; dan in skritje preveri zacetek.js (ura in shramba naprave).
+  // Kartica mnenja (public/pilot/feedback.js): od drugega dne profila; dan in skritje preveri zacetek.js (ura in shramba naprave).
   let fb = mesto("feedback-card");
   if (cfg.feedback?.prompt && s.created_at) fb = element(fb, "feedback-card", { cls: "card fb-card", html: izris.feedbackCardHtml(t), hidden: false, attrs: ` data-pogoj="fb" data-nastal="${attr(s.created_at)}"` });
-  // Namestitev (public/install.js): na telefonu, ko aplikacija ni nameščena in vrstica ni skrita (zacetek.js).
+  // Namestitev (public/vmesnik/install.js): na telefonu, ko aplikacija ni nameščena in vrstica ni skrita (zacetek.js).
   if (dev.macSafari) return null;
   let inst = mesto("install-card");
   if (dev.mobile) inst = element(inst, "install-card", { cls: "card list-card install-mini", html: izris.installMiniHtml(t, true), hidden: false, attrs: ' data-pogoj="inst"' });
@@ -130,7 +130,7 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
   const dz = games ? parse(d[`/api/students/${sid}/daily`]) : null;
   if (dz?.streak?.today) xc = zamenjaj(xc, `<span class="next-name">${t("dz.statusNew")}</span>`, `<span class="next-name">${izris.esc(t("dz.streak", { n: dz.streak.days }))}</span>`);
   const kartica = { "xp-card": element(mesto("xp-card"), "xp-card", { html: xc }) + fb + inst };
-  // Urnik (public/urnik-kartica.js) in kartica stopnje (public/zacetna.js).
+  // Urnik (public/napredek/urnik-kartica.js) in kartica stopnje (public/napredek/zacetna.js).
   const k = izris.scheduleCardHtml(t, sch.schedule, { faks: false });
   kartica["schedule-card"] = element(mesto("schedule-card"), "schedule-card", { html: k.html, hidden: false, attrs: k.empty ? ' data-pogoj="sch"' : "" });
   const stage = izris.stageCardHtml(level, { games, exams: siExams, schedule: sch.schedule, t, esc: izris.esc });

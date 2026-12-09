@@ -1,9 +1,9 @@
-// Dnevni opomnik ob OPOMNIK_URA (public/goal-data.js, 16.00 v Ljubljani) do datuma cilja: »Matura: še 215 dni. Danes 15 minut?«
+// Dnevni opomnik ob OPOMNIK_URA (public/napredek/goal-data.js, 16.00 v Ljubljani) do datuma cilja: »Matura: še 215 dni. Danes 15 minut?«
 // Pošlje se na e-naslov računa (starša), za vsakega otroka z vključenim opomnikom in datumom cilja; ne, če je otrok
 // ta dan že vadil (vadilDanes). Račun »Zame« (self: učenec je lastnik računa) nagovori v 2. osebi ednine.
-// Učenec ga izklopi v Nastavitvah → Cilj; v aplikaciji je isti opomnik kartica na Učni poti (public/goal.js).
+// Učenec ga izklopi v Nastavitvah → Cilj; v aplikaciji je isti opomnik kartica na Učni poti (public/napredek/goal.js).
 import { esc, layout, button } from "./email.js";
-import { daysUntil, fmtDateSl, validDate, GOALS, OPOMNIK_URA } from "../../public/goal-data.js";
+import { daysUntil, fmtDateSl, validDate, GOALS, OPOMNIK_URA } from "../../public/napredek/goal-data.js";
 import { ljDay } from "./weekly.js";
 
 const NAMES = { sprotno: "Sprotno učenje", test: "Test v šoli", npz: "NPZ", matura: "Matura", tekmovanje: "Tekmovanje", izpit: "Izpit" };

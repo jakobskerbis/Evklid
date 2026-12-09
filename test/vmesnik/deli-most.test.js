@@ -85,7 +85,7 @@ test("injectJavaScript odgovora sproži dogodek z id-jem na strani", () => {
 });
 
 test("brez odgovora aplikacije stran po času neha čakati, brez sporočila in brez poslušalca", async () => {
-  const { shareCardNative } = await import("../../public/deli-kartico.js");
+  const { shareCardNative } = await import("../../public/skupnost/deli-kartico.js");
   const listeners = new Set();
   const posted = [];
   globalThis.window = {

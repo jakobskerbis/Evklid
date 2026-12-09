@@ -37,7 +37,7 @@ test("kartice: vaja vzame kartice na vrsti, brez njih vse kartice sklopa brez sp
 });
 
 test("kartice: odgovor je na hrbtu kartice, ki se obrne, in je skrit do obrata (tudi na seznamu)", () => {
-  const js = readFileSync(new URL("../../public/flashcards.js", import.meta.url), "utf8");
+  const js = readFileSync(new URL("../../public/vaja/flashcards.js", import.meta.url), "utf8");
   const css = readFileSync(new URL("../../public/style.css", import.meta.url), "utf8");
   assert.match(js, /class="fc-face fc-face-back" aria-hidden="true"/);
   assert.match(js, /class="fc-a muted" dir="auto" hidden>/);

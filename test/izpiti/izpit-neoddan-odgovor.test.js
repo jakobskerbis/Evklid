@@ -1,7 +1,7 @@
 // Poskusni izpit in poskusno tekmovanje (AUDIT-136): natipkan, z »Preveri« še neoddan odgovor trenutne naloge gre s
 // koncem (gumb »Končaj izpit« ali iztek časa). Strežnik ga zapiše pred zaključkom (/contest/finish,
 // finishContestWithAnswer), samo enkrat in samo za nalogo tega izpita; zavrnjen odgovor konca ne ustavi. V brskalniku
-// okno pred koncem pove, da bo natipkani odgovor oddan (public/vadnica.js finishContest).
+// okno pred koncem pove, da bo natipkani odgovor oddan (public/vaja/vadnica.js finishContest).
 import test, { beforeEach, afterEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -10,7 +10,7 @@ import { openDb } from "../../server/db.js";
 import { Progress, CONTEST_END_GRACE_MS } from "../../server/napredek/progress.js";
 import { createApp } from "../../server/app.js";
 import { roundHalfUp, fmt } from "../../server/practice/check.js";
-import { maturaDatum } from "../../public/goal-data.js";
+import { maturaDatum } from "../../public/napredek/goal-data.js";
 
 // Naključje izpita je v vsakem testu enako (AUDIT-136): vrstni red tem (Math.random v shuffle) in semena nalog
 // (crypto.randomInt v generateTask, mockPlan) iz istega semena. S pravim naključjem je redko seme generatorja

@@ -13,7 +13,7 @@ export const GUARANTEE_SUBJECTS = ["MAT", "FIZ", "KEM", "BIO", "NAR"];
 const DAY = 86400000;
 
 // Ponudba garancije (j 2026-11-10): pas na pristajalni strani (public/pristajalna.js), vrstica pri izbiri paketa v
-// Računu (public/account.js, viewFor().offered) in prijava (POST /api/guarantee/enroll). Privzeto IZKLOPLJENA:
+// Računu (public/racun/account.js, viewFor().offered) in prijava (POST /api/guarantee/enroll). Privzeto IZKLOPLJENA:
 // pogoji (public/garancija.html) so osnutek do pregleda pravnika, vračila pa do s.p. delujejo samo v testnem načinu
 // Stripa. Garancija se ponudi šele, ko velja vse troje: EVKLID_GARANCIJA_OGLAS=1, Stripe s pravim (ne testnim) ključem in
 // vklopljena prava vračila (EVKLID_GUARANTEE_LIVE=1). Tako aplikacija nikoli ne obljubi vračila, ki ga ni mogoče izvesti.

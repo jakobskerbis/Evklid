@@ -1,4 +1,4 @@
-// Naša pola (public/our-paper.js, j 26. 11. 2026): pri izbirnih nalogah učenec odgovor izbere z dotikom na črko ali
+// Naša pola (public/pole/our-paper.js, j 26. 11. 2026): pri izbirnih nalogah učenec odgovor izbere z dotikom na črko ali
 // besedilo možnosti; rešitve so samo na koncu (»Preveri rešitve«), izbirni del z enim pravilnim odgovorom se oceni sam.
 // Isto pri poskusnem izpitu (openExamSim): izbira med pisanjem, točke izbirnega dela so ob oceni že vpisane.
 import test from "node:test";
@@ -18,7 +18,7 @@ const PUB = path.resolve("public");
 const PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/competition.css">
 <body><script type="module">
-import { openOurPaper, openExamSim, closeOurPaper, ourPaperOpen } from "/our-paper.js";
+import { openOurPaper, openExamSim, closeOurPaper, ourPaperOpen } from "/pole/our-paper.js";
 const paper = { minutes: 10, tasks: [
   { n: 1, parts: [
     { id: "a", format: "choice", text: "Katera hitrost je največja?", choices: ["30 m/s", "1,8 km/min", "0,029 mm/µs", "110 km/h"], correct: [2], points: 2, answer: "C" },

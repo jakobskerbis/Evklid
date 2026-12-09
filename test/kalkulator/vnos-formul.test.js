@@ -78,7 +78,7 @@ test("»Razloži« in a lesson sends the original TeX, not the clickable-symbol 
   assert.equal(plainTex("x^2"), "x^2");
   assert.equal(plainTex("\\htmlData{fx=a} x \\htmlData{fx=b}{y}"), "\\htmlData{fx=a} x y", "pokvarjena oznaka ne ustavi ostalih");
   assert.equal(plainTex("\\htmlData{fx=a}{\\varphi}x"), "\\varphi x");
-  const tb = readFileSync(new URL("../../public/textbook.js", import.meta.url), "utf8");
+  const tb = readFileSync(new URL("../../public/ucenje/textbook.js", import.meta.url), "utf8");
   assert.match(tb, /\$\$\{plainTex\(tex\)\.trim\(\)\}\$/);
   const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   assert.match(app, /renderMath\(fxMod\.now\(\)\.plainTex\(p\.slice\(1, -1\)\), false, false\)/, "tudi starejša sporočila (formula-info.js je naložen, preden se izriše)");

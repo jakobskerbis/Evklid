@@ -11,7 +11,7 @@ export const PAPER_TAG = "kontekst_pole";
 export const PAPER_NOTE_HEAD = `<${PAPER_TAG}>`;
 
 // Del naše pole (server/izpiti/our-papers.js) po oznaki »3b«: inštruktor dobi našo rešitev kot skrit kontekst.
-// Oznaka cele naloge (»1-B4« pri nalogi z deli a, b; klepet, public/naloga-pole.js) da rešitve vseh delov.
+// Oznaka cele naloge (»1-B4« pri nalogi z deli a, b; klepet, public/naloga-pole/naloga-pole.js) da rešitve vseh delov.
 function ourPart(paper, label) {
   for (const tk of paper?.tasks || []) {
     for (const part of tk.parts || []) if (partKey(tk, part) === label) return { tk, parts: [part] };
@@ -49,7 +49,7 @@ export function paperContext(p, { loadOurs = null, mode = "A" } = {}) {
   }
   return wrap([
     `The Evklid app opened this task from a past exam paper: ${paper}${where}.`,
-    // noText: učenec je v klepetu le omenil nalogo pole, ki je v naši različici nimamo (public/naloga-pole.js).
+    // noText: učenec je v klepetu le omenil nalogo pole, ki je v naši različici nimamo (public/naloga-pole/naloga-pole.js).
     p.noText
       ? "The student has not sent the task text yet: ask for a photo or the typed task and never guess what the task says."
       : p.fromPdf

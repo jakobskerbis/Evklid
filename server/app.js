@@ -47,7 +47,7 @@ import { Avatars, mountAvatar } from "./igre/avatar.js";
 import { Knowledge, mountKnowledge } from "./igre/zbirke.js";
 import { mountCorner } from "./orodja/corner.js";
 import { mountWebApp } from "./jedro/webapp.js";
-import { DEFAULT_GOAL } from "../public/goal-data.js";
+import { DEFAULT_GOAL } from "../public/napredek/goal-data.js";
 import { Schedules, scheduleView, schedulePrompt } from "./orodja/schedule.js";
 import { mountSchedule } from "./orodja/schedule-api.js";
 import { mountUstno } from "./orodja/ustno-api.js";
@@ -435,7 +435,7 @@ export function createApp(store, opts = {}) {
     res.json({ ...sum, can_claim: claim, advice: pricingAdvice(store.db, sum, { groupOf: (id) => accounts?.marginGroupOf?.(id) ?? null }), varnost: varnostPorocilo(usage, poznaOkna) });
   });
   // Mesečni proračun API: skrbnik nastavi znesek ali doda kupljeni kredit za ta mesec (server/poraba/proracun.js).
-  // Ni v nastavitvah iz klepeta (finančni podatek, public/settings-registry.js).
+  // Ni v nastavitvah iz klepeta (finančni podatek, public/klepet/settings-registry.js).
   app.post("/api/usage/budget", (req, res) => {
     if (!accounts && !isLocalRequest(req)) return res.status(403).json({ error: "Samo za skrbnika." });
     const { base_usd: base, add_usd: add } = req.body || {};

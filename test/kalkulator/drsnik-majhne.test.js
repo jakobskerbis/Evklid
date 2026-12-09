@@ -108,11 +108,11 @@ test("drsnik 10⁻⁸ v brskalniku: premik desno in levo vrne 10⁻⁸, nikoli 0
   assert.deepEqual(errors, []);
 });
 
-// okno grafa v klepetu (public/odpri.js): prikaz drsnika kot prej (vsaj 2 decimalki: 3,14), majhne vrednosti z veljavnimi
+// okno grafa v klepetu (public/klepet/odpri.js): prikaz drsnika kot prej (vsaj 2 decimalki: 3,14), majhne vrednosti z veljavnimi
 // mesti (ne 0), zapis, ki ga kalkulator prebere kot drsnik (ne »3e-8« = 3·e − 8); pregled #948
 const ODPRI = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/graph.css"><div id="b" style="width:600px"></div>
 <script type="module">
-import { initOpen, addOpen } from "/odpri.js";
+import { initOpen, addOpen } from "/klepet/odpri.js";
 window.got = [];
 initOpen({ t: (k) => k, icon: () => "", escapeHtml: (s) => String(s), renderMath: (s) => s, openGraph: (list) => window.got.push(list) });
 addOpen(document.getElementById("b"), [{ kind: "graph", exprs: ["y = a*x + b + c", "a = 3.14159", "b = 0.00000001", "c = 0.0000000123"] }]);

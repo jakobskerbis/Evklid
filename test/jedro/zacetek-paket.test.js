@@ -13,7 +13,7 @@ const src = fs.readFileSync(new URL("../../public/zacetek.js", import.meta.url),
 function zagon({ odgovori = {}, sw = true, studentId = "7", zacetni = null, racun = true } = {}) {
   const store = new Map();
   if (studentId != null) store.set("studentId", studentId);
-  if (racun) store.set("evklid.racun", "1"); // public/account.js: naprava je bila prijavljena v račun
+  if (racun) store.set("evklid.racun", "1"); // public/racun/account.js: naprava je bila prijavljena v račun
   const klici = [];
   const el = () => ({ attrs: {}, setAttribute() {}, removeAttribute() {}, querySelectorAll: () => [], hidden: true });
   const podatki = zacetni && { textContent: JSON.stringify(zacetni), parentNode: { removeChild: (x) => (x.removed = true) } };

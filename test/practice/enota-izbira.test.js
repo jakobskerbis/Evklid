@@ -51,7 +51,7 @@ test("namig v polju ne izda enote (vsi jeziki), app.js in aplikacija ne podata e
     const j = JSON.parse(fs.readFileSync(path.join("public/i18n/ui", f), "utf8"));
     assert.doesNotMatch(j["task.phUnit"], /\{unit\}|12/, f);
   }
-  for (const f of ["public/app.js", "public/pilot-naloge.js", "mobile/src/app/practice.tsx"])
+  for (const f of ["public/app.js", "public/pilot/pilot-naloge.js", "mobile/src/app/practice.tsx"])
     assert.doesNotMatch(fs.readFileSync(f, "utf8"), /phUnit", \{ unit/, f);
   // Aplikacija ne doda samo prave enote kot tipke.
   assert.doesNotMatch(fs.readFileSync("mobile/src/app/practice.tsx", "utf8"), /\.\.\.\(task\.unit \? \[task\.unit\]/);
@@ -78,7 +78,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content
 <div class="task"></div>
 <script type="module">
 import "/i18n.js"; // cel slovar (v aplikaciji ga naloži zagon.js ali jedro s strežnika)
-import { attachPad, openPad } from "/pad.js";
+import { attachPad, openPad } from "/vaja/pad.js";
 const form = document.querySelector("form");
 form.addEventListener("submit", (e) => { e.preventDefault(); window.sent = document.getElementById("answer").value; });
 attachPad({ task: { hasUnit: true, units: ${JSON.stringify(unitChoices("V", { subject: "FIZ-SS-4/fotoefekt", seed: "z" }))}, answerType: "number", text: "Kolikšna je zaporna napetost, pri kateri fototok preneha?", topicId: "FIZ-SS-4/fotoefekt" }, form, input: document.getElementById("answer"), opener: form.querySelector(".pad-open-btn"), subject: "FIZ", readFn: async () => ({ text: null }), stay: true });
@@ -205,7 +205,7 @@ test("pregled 786, A: napačna enota šteje kot poskus le na tekmovanju in posku
 });
 
 test("pregled 786, B: pilotne naloge (enota ni obvezna) – namig je samo rezultat", () => {
-  const src = fs.readFileSync("public/pilot-naloge.js", "utf8");
+  const src = fs.readFileSync("public/pilot/pilot-naloge.js", "utf8");
   assert.doesNotMatch(src, /task\.phUnit/);
   assert.match(src, /tk\.inputHint \|\| t\("task\.phResult"\)/);
 });
@@ -218,7 +218,7 @@ test("pregled 786, C: branje rokopisa ne dobi prave enote, navodilo pravi, da je
   assert.doesNotMatch(fn, /\$\{unit\}/);
   assert.match(fn, /morda z enoto/);
   // Plošča: izbrana enota ostane, če je prebrani zapis nima.
-  assert.match(fs.readFileSync("public/pad.js", "utf8"), /const unit = chosenUnit\(cur\.input\.value\)/);
+  assert.match(fs.readFileSync("public/vaja/pad.js", "utf8"), /const unit = chosenUnit\(cur\.input\.value\)/);
 });
 
 // Vsaka ponujena enota razen prave je pri pravi vrednosti zavrnjena (chk.unit), in ni enakovredna pravi.
@@ -378,7 +378,7 @@ test("pregled 786-2, C: odjemalec pred odgovorom ne dobi prave enote", () => {
   const pub = publicTask(t);
   assert.equal(pub.unit, undefined);
   assert.equal(pub.hasUnit, !!t.answer.unit);
-  for (const f of ["public/app.js", "public/pad.js", "public/pilot-naloge.js", "mobile/src/app/practice.tsx"])
+  for (const f of ["public/app.js", "public/vaja/pad.js", "public/pilot/pilot-naloge.js", "mobile/src/app/practice.tsx"])
     assert.doesNotMatch(fs.readFileSync(f, "utf8"), /\b(?:task|tk|opts\.task)\.unit\b/, f);
 });
 

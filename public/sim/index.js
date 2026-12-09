@@ -3,16 +3,16 @@
 // Ta datoteka nima kode za brskalnik na najvišji ravni, zato jo uvozi tudi strežnik.
 
 export const ENGINES = {
-  // starejše demonstracije (public/demos.js)
-  linearna: ["../demos.js", "linearna"],
-  pitagora: ["../demos.js", "pitagora"],
-  ulomki: ["../demos.js", "ulomki"],
-  ohm: ["../demos.js", "ohm"],
+  // starejše demonstracije (public/ucenje/demos.js)
+  linearna: ["../ucenje/demos.js", "linearna"],
+  pitagora: ["../ucenje/demos.js", "pitagora"],
+  ulomki: ["../ucenje/demos.js", "ulomki"],
+  ohm: ["../ucenje/demos.js", "ohm"],
   "prosti-pad": ["fiz-meh.js", "prostiPad"],
-  nihalo: ["../demos.js", "nihalo"],
-  plini: ["../demos.js", "plini"],
-  enacbe: ["../demos.js", "enacbe"],
-  ph: ["../demos.js", "ph"],
+  nihalo: ["../ucenje/demos.js", "nihalo"],
+  plini: ["../ucenje/demos.js", "plini"],
+  enacbe: ["../ucenje/demos.js", "enacbe"],
+  ph: ["../ucenje/demos.js", "ph"],
   // matematika: števila
   mestna: ["mat-stevila.js", "mestna"],
   stotica: ["mat-stevila.js", "stotica"],

@@ -88,7 +88,7 @@ test("ODPRI vaja: brez stikala nič; s stikalom gumb z id teme; blok učenec ne 
 });
 
 test("odjemalec: gumb »Podobna naloga« odpre temo v Vadnici in začne vajo; prevod v 6 živih jezikih", () => {
-  const odpri = fs.readFileSync(new URL("../../public/odpri.js", import.meta.url), "utf8");
+  const odpri = fs.readFileSync(new URL("../../public/klepet/odpri.js", import.meta.url), "utf8");
   assert.match(odpri, /practice: \["pencil", "vr\.vaja"\]/);
   assert.match(odpri, /if \(x\.kind === "practice"\) return D\.openPractice\(x\.id\);/);
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");

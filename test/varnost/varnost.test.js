@@ -538,7 +538,7 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   // izklop med uporabo: odjemalec pozabi prepise in osveži iskanje
   assert.match(zvOdj, /if \(e\.code === "zvezek_prepis_izklopljen"\) \{\s*(\/\/[^\n]*\s*)?prepisDovoljen = false;\s*prepisi\.clear\(\);\s*poPrepisu\?\.\(\);/);
   // kartica v Računu samo za račun z Zvezkom (brez zahteve in 404 za ostale)
-  assert.match(read("public/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\/zvezek\/starsi\.js"\)/);
+  assert.match(read("public/racun/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\.\/zvezek\/starsi\.js"\)/);
   // šifrirano: ime, vsebina strani in prepis
   const { SEALED } = await import("../../server/varnost/crypto-polje.js");
   for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])

@@ -76,7 +76,7 @@ export const PERMISSIONS_POLICY = [
   "browsing-topics=()",
   "xr-spatial-tracking=()",
 ].join(", ");
-// Imena polj obrazcev z geslom ali osebnimi podatki (public/account.js, public/racun.js): gesla računa in profilov
+// Imena polj obrazcev z geslom ali osebnimi podatki (public/racun/account.js, public/racun/racun.js): gesla računa in profilov
 // (other_pw_<id>), letnica rojstva profila (vedno v #child-form), datum rojstva in e-naslov starša (#ask-parent; »name«
 // ne, ker ga imajo tudi druge strani). Ne »geslo« (server/accounts/gate.js /?geslo=). Isti seznam ima public/sw.js (navigacija iz
 // kopije ne pride do strežnika; test/accounts/obrazec-profila.test.js primerja oba).

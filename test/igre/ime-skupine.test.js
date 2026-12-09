@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { nameHasContact, stripInvisible } from "../../public/ime-skupine.js";
+import { nameHasContact, stripInvisible } from "../../public/skupnost/ime-skupine.js";
 import { contactNames } from "../../scripts/vsebina/imena-skupin.js";
 import SL from "../../public/i18n/sl.js";
 
@@ -95,7 +95,7 @@ test("ime skupine: nevidni znaki se ne shranijo (ZWNJ za perzijščino ostane); 
 });
 
 test("ime skupine: odjemalec pokaže prevod lg.nameContact tudi ob zavrnitvi strežnika", () => {
-  for (const f of ["../../public/leagues.js", "../../public/ucitelj.js"]) assert.match(fs.readFileSync(new URL(f, import.meta.url), "utf8"), /code === "lg\.nameContact" && t\(\w+\.code\)/, f);
+  for (const f of ["../../public/skupnost/leagues.js", "../../public/strani/ucitelj.js"]) assert.match(fs.readFileSync(new URL(f, import.meta.url), "utf8"), /code === "lg\.nameContact" && t\(\w+\.code\)/, f);
 });
 
 test("scripts/vsebina/imena-skupin.js: baza brez tabele razredov → ni imen (ne napaka)", async () => {

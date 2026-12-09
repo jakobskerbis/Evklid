@@ -38,7 +38,7 @@
     r.classList.add("v-aplikaciji");
     r.style.setProperty("--varno-zg", "0px");
     r.style.setProperty("--varno-sp", "0px");
-    // Aplikacija iz trgovine (»EvklidApp/<različica> store«, public/pay-ui.js isStoreApp): brez povezav na cene in
+    // Aplikacija iz trgovine (»EvklidApp/<različica> store«, public/placila/pay-ui.js isStoreApp): brez povezav na cene in
     // na prenos APK mimo trgovine (pravila trgovin).
     if (/ EvklidApp\/\S+ store\b/.test(navigator.userAgent)) {
       r.classList.add("v-trgovini");

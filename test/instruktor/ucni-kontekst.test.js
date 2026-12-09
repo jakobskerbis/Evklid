@@ -114,7 +114,7 @@ test("wiring: the chat route adds the note only without a paper note, and it ski
   assert.match(client, /if \(ucniKontekstConv === "nov"\) ucniKontekstConv = conv\.id;/);
   assert.match(client, /kontekst: kontekst \|\| undefined \}\)/);
   assert.match(client, /if \(kontekst && state\.ucniKontekst === kontekst\) state\.ucniKontekst = null;/);
-  assert.match(read("public/laboratorij.js"), /m\.stanjePoskusa\(mount\)/);
+  assert.match(read("public/ucenje/laboratorij.js"), /m\.stanjePoskusa\(mount\)/);
   // Prompt inštruktorja se ne spremeni: pravila so v opombi.
   assert.doesNotMatch(read("prompts/system_prompt.md"), /kontekst_ucenja/);
 });
@@ -178,7 +178,7 @@ test("povezave C1: opomba poskusa dovoli ODPRI z »nastavi« za isti poskus, nap
   assert.match(note, /ODPRI for this same experiment with nastavi/);
   assert.match(note, /first ask only for the prediction, with no ODPRI in that reply/);
   assert.match(note, /Only in a later reply, after the student has given the prediction/);
-  const odpri = fs.readFileSync(new URL("../../public/odpri.js", import.meta.url), "utf8");
+  const odpri = fs.readFileSync(new URL("../../public/klepet/odpri.js", import.meta.url), "utf8");
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   assert.match(odpri, /x\.kind === "sim" && x\.set && !x\.locked && D\.odprtiPoskus\?\.\(labKljuc\(x\)\) === true/);
   assert.match(odpri, /requestAnimationFrame\(\(\) => applySet\(mount, x\.set\)\)/);

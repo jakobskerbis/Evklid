@@ -6,7 +6,7 @@ import { parseFeed, isUnsafe, plan, mix, customMatcher } from "../../server/orod
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
-import { INTERESTS, INTEREST_IDS, feedInfo, cleanInterests, findInterest } from "../../public/interests.js";
+import { INTERESTS, INTEREST_IDS, feedInfo, cleanInterests, findInterest } from "../../public/koticek/interests.js";
 
 const rss = (items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>X</title>${items
   .map((i) => `<item><title><![CDATA[${i.title}]]></title><link>${i.link}</link><pubDate>${i.date || "Mon, 19 Oct 2026 10:30:00 +0000"}</pubDate><description><![CDATA[<p>${i.desc || "Opis &amp; več"}</p>]]></description></item>`)

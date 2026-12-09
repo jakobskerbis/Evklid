@@ -1,10 +1,10 @@
 // Kotiček zanimanj: novice iz uglednih znanstvenih virov (RSS) za področja, ki jih je učenec
-// izbral v vprašalniku (public/interests.js), in pripete novice po učencu.
+// izbral v vprašalniku (public/koticek/interests.js), in pripete novice po učencu.
 // Brez API (model ne piše novic), brez osebnih podatkov: strežnik prebere javne vire in jih
 // hrani v predpomnilniku (pomnilnik + tabela news_cache), da kotiček deluje tudi brez povezave.
 import "../env.js";
 import crypto from "node:crypto";
-import { INTERESTS, interestById, feedInfo, SL_POOL, CUSTOM_POOL, NEWS_LEVELS } from "../../public/interests.js";
+import { INTERESTS, interestById, feedInfo, SL_POOL, CUSTOM_POOL, NEWS_LEVELS } from "../../public/koticek/interests.js";
 import { jeOs, jeFaks } from "../../public/stopnja.js";
 
 const TTL = 2 * 60 * 60 * 1000; // vir preberemo znova po 2 urah

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import SL from "../../public/i18n/sl.js";
-import { DEVICE_SETTINGS } from "../../public/settings-registry.js";
+import { DEVICE_SETTINGS } from "../../public/klepet/settings-registry.js";
 
 const PUB = path.join(import.meta.dirname, "..", "..", "public");
 

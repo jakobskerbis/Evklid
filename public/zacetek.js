@@ -728,7 +728,7 @@
     try {
       swStran = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     } catch (e) {}
-    // evklid.racun (public/account.js): ta naprava je bila prijavljena v račun. Brez računov (domači strežnik) klica ni:
+    // evklid.racun (public/racun/account.js): ta naprava je bila prijavljena v račun. Brez računov (domači strežnik) klica ni:
     // vrnil bi 404 (napaka v konzoli ob vsakem ponovnem obisku) in en krog pred istimi štirimi klici.
     if (!zp && swStran && sid && /^\d+$/.test(sid) && shramba("evklid.racun")) {
       vnaprejPaket(sid);

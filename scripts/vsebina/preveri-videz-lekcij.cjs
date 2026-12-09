@@ -225,7 +225,7 @@ async function odzivi() {
         const ok = await p
           .evaluate(async (id) => {
             document.querySelector("#view-textbook").innerHTML = "";
-            const m = await import("/textbook.js");
+            const m = await import("/ucenje/textbook.js");
             await m.openLesson(id);
             for (let i = 0; i < 100 && !document.querySelector("#view-textbook .tb-title"); i++) await new Promise((r) => setTimeout(r, 50));
             await new Promise((r) => setTimeout(r, 50));

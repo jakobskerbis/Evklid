@@ -1229,7 +1229,7 @@ export function odpriModel(el, mod, opts = {}) {
       clearTimeout(zakasnjeno);
       if (!unicen && model === m && nalagEl && !nalagEl.classList.contains("napaka")) nalaganje(null);
     });
-    // Del iz naslova (»#organ-srce?del=levi prekat«, gumb inštruktorja public/odpri.js): po id-ju ali imenu.
+    // Del iz naslova (»#organ-srce?del=levi prekat«, gumb inštruktorja public/klepet/odpri.js): po id-ju ali imenu.
     if (zacetek.del && !ponastavi) {
       // del (tudi »membrana« → Celična membrana, sinonimi »mitralna zaklopka«) pred skupino (»zaklopke«, »organeli« …;
       // id iz strežnika ali besede, tudi v jeziku vmesnika): skupine.js zacetnaIzbira

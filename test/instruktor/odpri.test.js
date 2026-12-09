@@ -1,4 +1,4 @@
-// Inštruktor odpre orodja aplikacije (server/instruktor/odpri.js, public/odpri.js, docs/odpri.md).
+// Inštruktor odpre orodja aplikacije (server/instruktor/odpri.js, public/klepet/odpri.js, docs/odpri.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseOpenBlocks, parseSet, parseSketch, resolveOpen, _test } from "../../server/instruktor/odpri.js";

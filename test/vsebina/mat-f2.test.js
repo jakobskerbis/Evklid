@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { prettify } from "../../public/lepi-zapis.js";
+import { prettify } from "../../public/klepet/lepi-zapis.js";
 import { splitFormulas, hasFormula } from "../../public/vnos-formul.js";
 
 const pub = (f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
@@ -32,12 +32,12 @@ test("klepet: potenca, indeks in ulomek so po pisanju formula za KaTeX, ne Unico
     assert.equal(splitFormulas(v)[0].tex, tex, s);
   }
   // V lepi-zapis.js ni več tabel nadpisanih/podpisanih znakov (vir zapisa x², ³⁄₄).
-  assert.doesNotMatch(pub("lepi-zapis.js"), /\b(?:SUP|SUB)S?\b\s*=/);
+  assert.doesNotMatch(pub("klepet/lepi-zapis.js"), /\b(?:SUP|SUB)S?\b\s*=/);
 });
 
 test("kviz v živo: projektor zlaga dolge formule in ima ista pravila za formule", () => {
-  const kviz = pub("kviz.js");
-  assert.match(kviz, /import\("\.\/sirina\.js"\)/);
+  const kviz = pub("skupnost/kviz.js");
+  assert.match(kviz, /import\("\.\.\/sirina\.js"\)/);
   assert.match(kviz, /naloziKnjiznice/);
   assert.match(kviz, /export function hostQuiz[^]*?sirinaFormul\(\)/);
   const css = pub("kviz.css");
@@ -71,7 +71,7 @@ const PAGE = `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="v
 <script src="/vendor/katex/katex.min.js"></script>
 <script type="module">
 import { initPredogledVnosa } from "/predogled-vnosa.js";
-import { attachPrettify } from "/lepi-zapis.js";
+import { attachPrettify } from "/klepet/lepi-zapis.js";
 attachPrettify(document.getElementById("input"));
 document.addEventListener("input", (e) => initPredogledVnosa(e.target), true);
 window.ready = true;

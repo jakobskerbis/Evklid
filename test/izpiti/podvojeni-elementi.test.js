@@ -30,7 +30,7 @@ test("NPZ in matura: past papers follow the chips at the top, the full picker on
   // Brez follow (drugje) ostane izbira po korakih.
   mountPapers(box, PAPERS, { track: "OSNOVNA_SOLA", exam: "NPZ9", subject: "MAT" });
   assert.match(box.innerHTML, /data-pp-step="exam"/);
-  assert.match(pub("vadnica.js"), /mountPapers\(slot, papers, [^\n]+\n[^\n]+\n\s+follow: true,/);
+  assert.match(pub("vaja/vadnica.js"), /mountPapers\(slot, papers, [^\n]+\n[^\n]+\n\s+follow: true,/);
 });
 
 test("Jaz: overview does not repeat the bottom bar or the list above it", () => {
@@ -48,11 +48,11 @@ test("Videz: no style Temen next to the dark mode; old Temen becomes Čist + dar
   const theme = pub("theme.js");
   assert.match(theme, /const STYLES = \["cist", "igriv", \.\.\.Object\.keys\(ERAS\)\]/);
   assert.match(theme, /if \(s\.style === "temen"\) Object\.assign\(s, \{ style: "cist", mode: "dark" \}\)/);
-  assert.ok(!pub("settings-registry.js").includes('"temen"'));
+  assert.ok(!pub("klepet/settings-registry.js").includes('"temen"'));
 });
 
 test("Profile menu does not repeat tabs; feedback has one name", () => {
-  const menu = pub("profile-menu.js");
+  const menu = pub("racun/profile-menu.js");
   assert.ok(!/item\("settings"|item\("feedback"/.test(menu));
   assert.match(menu, /item\("zbirke"/, "Zbirke so na računalniku samo v meniju profila");
   assert.ok(!pub("index.html").includes("nav.feedbackShort"));

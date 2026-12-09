@@ -8,7 +8,7 @@ zaslon (`mobile/src/app/web.tsx`), zato sta videz in delovanje vedno enaka splet
 Evklidova tipkovnica, laboratorij, NPZ, vse nove stvari s spleta. Seja je ena: WebView najprej odpre
 `/api/mobile/web` z glavami aplikacije, strežnik isto sejo zapiše v piškotek WebView-a
 (`server/mobile/web-session.js`). Odjava na spletu odjavi tudi aplikacijo. Splet aplikacijo prepozna po
-`EvklidApp/<različica> <kanal>` v User-Agent (`public/install.js` → `isStandalone()`: brez ponudbe »Namesti aplikacijo«).
+`EvklidApp/<različica> <kanal>` v User-Agent (`public/vmesnik/install.js` → `isStandalone()`: brez ponudbe »Namesti aplikacijo«).
 Vrstici telefona (ura, gumbi) dobita barvo roba strani. Gumb nazaj na Androidu gre nazaj po strani, povezave na
 druge strani odpre brskalnik. Povezava iz e-pošte `https://evklid.app/vabilo?koda=…` (vabilo v pilot, `server/accounts/vabila.js`) se vedno odpre v
 brskalniku (aplikacija nima univerzalnih povezav); registracija tam je ista kot v aplikaciji, zato posebnega zaslona v aplikaciji ni.
@@ -38,7 +38,7 @@ povezave« (naravni zavihki spodaj). Če je strežnik starejši od aplikacije (p
   (`legacyChecks` v `server/vsebina/textbook.js`: razvrsti in število s tipičnimi napačnimi vrednostmi postaneta izbira,
   število brez njih se izpusti), odgovor pa strežnik preveri po istem seznamu.
 - **Razloži**: v lekciji označi besedilo in v meniju izbora tapni »Razloži«; odpre se pogovor z inštruktorjem z
-  istim sporočilom kot na spletu (`public/textbook.js`). Na Androidu je v meniju še »Kopiraj«.
+  istim sporočilom kot na spletu (`public/ucenje/textbook.js`). Na Androidu je v meniju še »Kopiraj«.
 - **Kalkulator** med vajo (gumb ob Namigu): spletni kalkulator s strani `/kalkulator` (znanstveni, grafični,
   orodja, PSE; pri kemiji se odpre PSE) v WebView, brez prijave in brez »Moji grafi«.
 - **Uči se** (kot na spletu, j 4. 11. 2026): drugi naravni zavihek ima preklopnik Učbenik | Laboratorij | 3D svet
@@ -64,10 +64,10 @@ povezave« (naravni zavihki spodaj). Če je strežnik starejši od aplikacije (p
   neposredni prenos plačilo na spletu (Stripe): naravni zaslon Naročnina odpre spletni zavihek Račun v aplikaciji
   (`/api/mobile/web?to=/?pogled=racun`), kjer so potrditve pred plačilom; aplikacija sama nakupa ne pošilja.
   Kanal na koncu User-Agent (`store` ali `direct`) in glava `X-App-Channel`. V različici iz trgovine
-  (`public/pay-ui.js` isStoreApp) splet ne pokaže: naročnine, nadgradnje, gumba »Upravljaj naročnino« (portal),
+  (`public/placila/pay-ui.js` isStoreApp) splet ne pokaže: naročnine, nadgradnje, gumba »Upravljaj naročnino« (portal),
   darila, vpisa aktivacijske ali darilne kode, kartice Podari, dokupa (le preostali pogovori), paketa pred testom,
   povezave za plačilo staršu, obrazca na `placaj.html` (besedilo `payp.inApp`), ponudbe naročnine ob novi stopnji
-  (`public/level-up.js`), gumba za dokup ob obvestilu o porabi (`server/app.js` `allowance.buy`) ter povezav na cene
+  (`public/napredek/level-up.js`), gumba za dokup ob obvestilu o porabi (`server/app.js` `allowance.buy`) ter povezav na cene
   in `/prenesi` na javnih straneh (`theme.js`, `v-aplikaciji.js`); povezave `target=_blank` na strani Evklida ostanejo
   v aplikaciji (`web.tsx` onOpenWindow). Strežnik nakup zavrne s 403 (`server/mobile/trgovina.js`: `/api/billing/`
   checkout, upgrade, gift, credit, pass, podari, pay-link, portal in `/api/pay/<žeton>/checkout`).
@@ -93,18 +93,18 @@ novo gradnjo APK (posodobitev OTA jih ne prinese).
 | Razloži ob izboru | označeno besedilo lekcije → inštruktor | S | naravno (meni izbora WebView) | ✓ narejeno |
 | Kalkulator | znanstveni, grafični, orodja, PSE (`public/graph/`) | M | WebView `/kalkulator` | ✓ narejeno med vajo; manjka še gumb v lekciji in klepetu |
 | 3D atlas in modeli | telo v 3D, kviz, modeli iz kode (`public/3d/`) | L | WebView `/3d` (`Web3D.tsx`), vstop v Uči se → 3D svet in v zavihku Jaz | ✓ narejeno; vstop iz lekcije (»Poglej v 3D«, simulacija `3d-<id>` v katalogu) je na spletu, v naravni lekciji še ne |
-| Potrditev e-naslova | »Sem potrdil(a)« pove »Še ni potrjeno …«, »Pošlji znova« pove, da velja samo nova povezava (`public/account.js` renderVerify) | S | naravno (`profiles.tsx` VerifyEmail) | ✓ narejeno (15. 11. 2026); zaslon za povezavo v drugem brskalniku (»Težave?«) je samo na spletu, ker se povezava iz e-pošte vedno odpre v brskalniku; mladoletni/polnoletni stavek o staršu aplikacija ne kaže |
+| Potrditev e-naslova | »Sem potrdil(a)« pove »Še ni potrjeno …«, »Pošlji znova« pove, da velja samo nova povezava (`public/racun/account.js` renderVerify) | S | naravno (`profiles.tsx` VerifyEmail) | ✓ narejeno (15. 11. 2026); zaslon za povezavo v drugem brskalniku (»Težave?«) je samo na spletu, ker se povezava iz e-pošte vedno odpre v brskalniku; mladoletni/polnoletni stavek o staršu aplikacija ne kaže |
 | Formule | zbirka formul (način Formule kalkulatorja) | S | dodati način `formulas` na `/kalkulator` (potrebuje `rich.js`, marked) | ✗ |
 | Klikljive črke v formulah | kartica s pomenom črke iz predmeta, razdelka in lekcije (`public/formula-info.js`; lekcije, razlaga teme z »Bistvom«, naloge, odgovori inštruktorja, list s formulami z oznakami razdelkov) | M | naravno: `RichText` označi črke (`annotateTex`), dotik pošlje kodo iz WebView, kartica (`public/formula-card.js`) se odpre kot spodnji list; predmet in oznake iz `FormulaCtx` (`useTopicFx`, `/api/topic`) | ✓ narejeno v lekciji, nalogah in klepetu; list s formulami čaka na način Formule (vrstica »Formule«) |
 | Moji grafi | shranjeni grafi na strežniku | S | `/kalkulator` s sejo aplikacije (žeton v glavi ali enkratna povezava kot `app-link.js`) | ✗ |
 | Zaslonska tipkovnica | matematične plasti, simboli, enote (`public/tipkovnica*.js`) | L | naravno, iz istih podatkov (`tipkovnica-data.js`); v WebView strani že deluje | ✗ |
-| Laboratorij | poskusi in meritve (`public/laboratorij.js`), zavihek v Uči se | L | WebView samostojne strani | ✗ (naravni zavihek Uči se → Laboratorij pove, da potrebuje povezavo) |
+| Laboratorij | poskusi in meritve (`public/ucenje/laboratorij.js`), zavihek v Uči se | L | WebView samostojne strani | ✗ (naravni zavihek Uči se → Laboratorij pove, da potrebuje povezavo) |
 | Simulacije | interaktivni poskusi v lekcijah (`public/sim/`) | L | WebView `/simulacija/<id>` v lekciji (zdaj se poskus v aplikaciji ne pokaže) | ✗ |
 | Igre | matematične igre (`public/games/`) | L | WebView | ✗ |
 | Tekmovanja | priprava na tekmovanja (`#view-competition`) | M | WebView, pozneje naravno | ✗ |
 | NPZ in matura | preizkusi s časom (`#view-exams`) | M | naravno, kot vaje | ✗ |
-| Pretekle pole RIC v Evklidu | prenešena pola se odpre v aplikaciji, razdelitev na naloge, »Pomoč pri tej nalogi« (`public/paper-viewer.js`, `public/paper-tasks.js`) | M | naravno: aplikacija polo prenese z ric.si na napravi in jo odpre sama (brez izbire datoteke); razdelilnik `paper-tasks.js` je čista funkcija, uporabna tudi tu | ✗ |
-| Naše pole v slogu NPZ in mature | »Reši našo polo v tem slogu«: naloge Evklida z rešitvami, načini razlage, lastnim štetjem točk in »Vprašaj inštruktorja« (`public/our-paper.js`, `/api/exam-papers/ours/:id`) | M | naravno: podatki so JSON, besedila z `RichText` | ✗ |
+| Pretekle pole RIC v Evklidu | prenešena pola se odpre v aplikaciji, razdelitev na naloge, »Pomoč pri tej nalogi« (`public/pole/paper-viewer.js`, `public/pole/paper-tasks.js`) | M | naravno: aplikacija polo prenese z ric.si na napravi in jo odpre sama (brez izbire datoteke); razdelilnik `paper-tasks.js` je čista funkcija, uporabna tudi tu | ✗ |
+| Naše pole v slogu NPZ in mature | »Reši našo polo v tem slogu«: naloge Evklida z rešitvami, načini razlage, lastnim štetjem točk in »Vprašaj inštruktorja« (`public/pole/our-paper.js`, `/api/exam-papers/ours/:id`) | M | naravno: podatki so JSON, besedila z `RichText` | ✗ |
 | Kartice | ponavljanje s karticami (`flashcards.js`) | M | naravno | ✗ |
 | Napredek | statistika in grafi po temah (`#view-progress`) | M | naravno, grafi v WebView | ✗ |
 | Lige | tedenska lestvica (`leagues.js`) | S | naravno | ✗ |
@@ -116,15 +116,15 @@ novo gradnjo APK (posodobitev OTA jih ne prinese).
 | Nastavitve | slogi (Igriv, Temen, zgodovinski), lastne barve, jezik, tempo, tipkovnica, glas; aplikacija ima raven, opomnike, vibracijo | M | naravno; slogi kot dodatne palete v `theme.ts` | delno |
 | Račun staršev | otroci, plačila, darila, šole (`account.js`) | M | odpri spletno stran prijavljeno (`app-link.js` v obratni smeri) | delno (naročnina, izbris) |
 | Nadgradnja stopnje, dokup razlag, darilo po stopnji | gumb »Odpri: …« (doplačilo razlike), gumb »Dokupi razlage« ob obvestilu o porabi, izbira stopnje darilne kode (`account.js`, `app.js` addAllowanceNote) | S | splet; aplikacija iz trgovine teh nakupov ne sme ponuditi mimo trgovine | delno (cena stopnje, Družina, obvestilo o porabi brez gumba; mobilna aplikacija nima zaslona za dokup pogovorov, zato videza izbire dokupa iz `credit-card.js` — ploščice in gumb »Nadaljuj za skupaj …«, j 2026-11-15 — ni treba usklajevati) |
-| Kartica ob porabljenih brezplačnih vprašanjih | razlog, »Z naročnino dobiš« (cena stopnje, več vprašanj, podrobnejše razlage, interaktivni deli lekcij), »Pošlji povezavo staršu« (mladoletni) ali »Izberi naročnino« (polnoleten), »Vadi naprej v Vadnici« (`public/meja-placilo.js`, j 2026-11-15) | S | aplikacija iz trgovine ponudbe in povezave za plačilo mimo trgovine ne sme pokazati: tudi splet v aplikaciji (`EvklidApp/` v User-Agent) kaže samo razlog in Vadnico; naravni klepet (`mobile/src/app/chat/[id].tsx` blockText) ostaja vrstica z razlogom in namigom | ✗ (namerno, do nakupa v trgovini) |
+| Kartica ob porabljenih brezplačnih vprašanjih | razlog, »Z naročnino dobiš« (cena stopnje, več vprašanj, podrobnejše razlage, interaktivni deli lekcij), »Pošlji povezavo staršu« (mladoletni) ali »Izberi naročnino« (polnoleten), »Vadi naprej v Vadnici« (`public/placila/meja-placilo.js`, j 2026-11-15) | S | aplikacija iz trgovine ponudbe in povezave za plačilo mimo trgovine ne sme pokazati: tudi splet v aplikaciji (`EvklidApp/` v User-Agent) kaže samo razlog in Vadnico; naravni klepet (`mobile/src/app/chat/[id].tsx` blockText) ostaja vrstica z razlogom in namigom | ✗ (namerno, do nakupa v trgovini) |
 | Skrbnik | upravljanje (APK, uporabniki) | S | samo splet | ✗ (namerno) |
-| Povabi prijatelja po uspehu | kartica »Pokaži Evklida prijatelju« pod osvojeno temo in opravljenim preizkusom znanja (`public/povabi.js`, 15+, enkrat na 7 dni, nagrada samo z delujočimi plačili) | S | ne: nagrada za povabilo je vezana na plačilo na spletu (pravila trgovin); tudi WebView z `EvklidApp/` je ne pokaže | ✗ (namerno) |
+| Povabi prijatelja po uspehu | kartica »Pokaži Evklida prijatelju« pod osvojeno temo in opravljenim preizkusom znanja (`public/skupnost/povabi.js`, 15+, enkrat na 7 dni, nagrada samo z delujočimi plačili) | S | ne: nagrada za povabilo je vezana na plačilo na spletu (pravila trgovin); tudi WebView z `EvklidApp/` je ne pokaže | ✗ (namerno) |
 | Skeniraj: po korakih | reševalnik po korakih (`public/scan/`); aplikacija pošlje fotografijo inštruktorju | M | WebView strani skeniranja ali naravni zaslon korakov | delno |
 | Govor | mikrofon v klepetu (`speech.js`) | M | naravna odvisnost (prepoznava govora) → nova gradnja APK | ✗ |
 | Učbenik za tisk | PDF učbenika (`/ucbenik`) | S | odpri v brskalniku (`WebBrowser`) | ✗ |
 | Pristajalna stran pred prijavo | eno sporočilo za gimnazijce, en gumb »Začni brezplačno«, prijava kot povezava, zgled pogovora in trije dokazi (`public/pristajalna.js`, j 15. 11. 2026) | S | naravno: naslov in en gumb nad prijavo v `sign-in.tsx` | ✗ aplikacija se odpre na naravni prijavi (`sign-in.tsx`: logotip, `mob.tagline`, »Prijava« in »Ustvari račun« kot dva gumba); pristajalne strani nima, ker jo namesti nekdo, ki je Evklid že izbral |
 
-- **Deljiva kartica zbirke** (»Deli zbirko«, public/deli-kartico.js): WebView ne podpira Web Share z datotekami
+- **Deljiva kartica zbirke** (»Deli zbirko«, public/skupnost/deli-kartico.js): WebView ne podpira Web Share z datotekami
   ne prenosa slike, zato aplikacija deli prek mostu (`public/deli-most.js`, `mobile/src/app/web.tsx`):
   - Stran pošlje `{type: "evklid:share-image", id, name, dataBase64}` (`window.ReactNativeWebView.postMessage`).
     Aplikacija sprejme samo sporočilo s strani Evklida, ime `*.png`, PNG v base64 (preveri glavo PNG) do 5 MB
@@ -235,7 +235,7 @@ Vsakič:
 - Nov jezik vmesnika (nova datoteka v `public/i18n/ui/`) spremeni prstni odtis, zato potrebuje nov APK.
 - APK 1.0.0 (gradnja 4, 30. 10. 2026) posodabljanja še nima: nanj je treba novo različico enkrat namestiti ročno.
 
-**Gumb »Namesti aplikacijo« po napravah** (`public/install.js`, podatki z `/api/app-links`):
+**Gumb »Namesti aplikacijo« po napravah** (`public/vmesnik/install.js`, podatki z `/api/app-links`):
 - Android: Google Play, ko je objavljena (`EVKLID_PLAY_URL`), sicer APK; spletna različica ostane druga možnost.
 - iPhone, iPad: App Store (`EVKLID_APP_STORE_URL`), sicer TestFlight (`EVKLID_TESTFLIGHT_URL`), sicer koraki
   »Deli → Dodaj na začetni zaslon«.

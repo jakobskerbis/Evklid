@@ -9,7 +9,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { summaryMarkdown, normalizeFeedback, purgeOldWishes } from "../../server/pilot/feedback.js";
 import { Avatars, exportTokenOk } from "../../server/igre/avatar.js";
-import { ADDED, ITEM, isNew, isNewDate } from "../../public/avatar.js";
+import { ADDED, ITEM, isNew, isNewDate } from "../../public/skupnost/avatar.js";
 
 // Tedenske posodobitve kozmetike (j, 30. 10. 2026; docs/kozmetika-posodobitve.md).
 test("oznaka Novo velja 7 dni od dneva, ko je predmet prišel", () => {

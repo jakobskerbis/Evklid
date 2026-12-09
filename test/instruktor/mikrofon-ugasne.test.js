@@ -23,7 +23,7 @@ test("mic button turns off even when the browser never fires onend", async (t) =
   const form = {};
   on(form);
   const field = { value: "", form, focus() {} };
-  const { attachMic } = await import("../../public/speech.js");
+  const { attachMic } = await import("../../public/klepet/speech.js");
   const mic = attachMic(button, field);
   await listeners.click[0]();
   assert.ok(classes.has("rec"), "posluša");

@@ -21,7 +21,7 @@ const CLASSIC = /<script(?![^>]*type="module")[^>]*\ssrc="([^"?#]+)/g;
 
 const META = "evklid-app";
 // Vstopni moduli obrazca pred zagonom aplikacije (public/zagon.js uvozi account.js, ko zacetek.js nastavi obrazec).
-export const OBRAZEC = ["zagon.js", "account.js"];
+export const OBRAZEC = ["zagon.js", "racun/account.js"];
 
 // Ikone lupine (<i data-icon="ime"></i>) pošljemo že izrisane (j 16. 11. 2026: »vedno ko odprem evklida se zaslon
 // osveži in utripne«): prej jih je dopolnil šele app.js (hydrateIcons), zato so se glava, spodnja vrstica in pasici

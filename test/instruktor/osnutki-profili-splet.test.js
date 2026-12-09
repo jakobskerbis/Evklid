@@ -30,7 +30,7 @@ test("menjava profila: vprašanje Ane ne ostane Boru; odjava pobriše osnutke", 
     await menjajProfil(p, ana);
     await p.waitForFunction(() => document.querySelector("#input").value === "SKRIVNOST ANE", null, { timeout: 15000 });
     // Odjava: v zavihku ne ostane noben osnutek.
-    await p.evaluate(() => import("/account.js").then((m) => m.logout()));
+    await p.evaluate(() => import("/racun/account.js").then((m) => m.logout()));
     await p.waitForURL(/odjava=1/, { timeout: 15000 });
     assert.deepEqual(await p.evaluate(() => Object.keys(sessionStorage).filter((k) => /^evklid\.(osnutek|odgovor)\./.test(k))), []);
     assert.deepEqual(p.napake, []);

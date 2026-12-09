@@ -32,20 +32,20 @@ v poročilu povej, da podatkov ni bilo.
 ## Kaj dodamo vsak teden
 
 - 4 do 6 novih predmetov, od tega:
-  - vsaj 2 za kovance v trgovini (public/avatar.js, `it(...)` + risba; cena določi redkost),
-  - vsaj 1 za znanje ali igre (public/zbirke.js: Pot znanja, zbirka predmeta ali `igre`; nikoli cena),
+  - vsaj 2 za kovance v trgovini (public/skupnost/avatar.js, `it(...)` + risba; cena določi redkost),
+  - vsaj 1 za znanje ali igre (public/skupnost/zbirke.js: Pot znanja, zbirka predmeta ali `igre`; nikoli cena),
   - kadar želje to kažejo, nov lik (predal `kind`, odklene se samo z igrami).
     Izjema: zbirka »Smešni liki« (`smesni`, j 30. 10. 2026) ima like za XP, po znanih nesmiselnih »brainrot«
     likih, samo primerni (brez kletvic, nasilja, njihovih pesmi), največ legendarni.
 - Če se izide, še eno manjšo izboljšavo (npr. nova kombinacija, popravek risbe, ki so jo otroci omenili).
-- Vsak nov predmet dobi vrstico v `ADDED` (public/avatar.js) z datumom posodobitve: teden dni nosi oznako
+- Vsak nov predmet dobi vrstico v `ADDED` (public/skupnost/avatar.js) z datumom posodobitve: teden dni nosi oznako
   »Novo« in je v vrstici »Novo ta teden« v trgovini.
 
 ## Pravila, ki ostanejo
 
 - Brez naključja (škatle presenečenja), brez časovno omejene ponudbe in odštevanja, brez pravega denarja.
   Predmet, ki pride, ostane za vedno (EU pravila za otroke; j-jev dokument »Kozmetika in personalizacija«,
-  povzetek v glavi public/zbirke.js).
+  povzetek v glavi public/skupnost/zbirke.js).
 - Kozmični in večni predmeti samo za znanje in igre. Mitični v trgovini nad 1000 kovancev.
 - Izvirne risbe, brez znamk in likov iz drugih iger. Risba v viewBox 0 0 100 100, unikatni `id` s `${u}`.
 - Vsako novo besedilo vmesnika gre v public/i18n/sl.js in vseh 32 public/i18n/ui/*.json (imena predmetov
@@ -62,7 +62,7 @@ v poročilu povej, da podatkov ni bilo.
   iz vitrine (izbira je ista kot na profilu, »V vitrino«), v pogledu »Preglej« pa temo in datum (brez ure).
   Učitelj lahko vitrine v razredu izklopi (stran za učitelje); izklopa učenec ne more obiti. Poti so pod
   `/api/students/:id`, zato z računi veljata lastništvo profila in geslo profila. Brez klepeta.
-- **Deljiva kartica** (public/deli-kartico.js, Zbirke → »Deli zbirko«): PNG nariše brskalnik (SVG → canvas), na
+- **Deljiva kartica** (public/skupnost/deli-kartico.js, Zbirke → »Deli zbirko«): PNG nariše brskalnik (SVG → canvas), na
   strežnik ne gre nič. Na njej so avatar, do 3 predmeti iz vitrine z okvirjem redkosti, števila po zbirkah,
   stopnja passa in znak Evklid; nikoli ime, vzdevek, šola, razred, e-naslov ali id. Model kartice vzame samo
   dovoljena polja. Deli prek Web Share API z datoteko, sicer prenos.

@@ -130,7 +130,7 @@ test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matur
 });
 
 test("uradni datum izpita: NPZ matematika in tretji predmet, matura od začetka roka, mimo roka prazno", async () => {
-  const { uradniDatum } = await import("../../public/goal-data.js");
+  const { uradniDatum } = await import("../../public/napredek/goal-data.js");
   const nov = "2026-11-25";
   assert.equal(uradniDatum("NPZ9", "MAT", nov), "2027-04-01");
   assert.equal(uradniDatum("NPZ6", "MAT", nov), "2027-04-01");

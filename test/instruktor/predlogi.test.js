@@ -1,7 +1,7 @@
-// Predlogi v praznem klepetu (j, 17. 11. 2026): po profilu in vsakič drugačni (public/predlogi.js).
+// Predlogi v praznem klepetu (j, 17. 11. 2026): po profilu in vsakič drugačni (public/klepet/predlogi.js).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chatIdeas, examIdea } from "../../public/predlogi.js";
+import { chatIdeas, examIdea } from "../../public/klepet/predlogi.js";
 
 const t = (k, p = {}) => (p.topic ? `${k}:${p.topic}` : k);
 // mulberry32: ponovljivo naključje za teste.

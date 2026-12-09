@@ -506,7 +506,7 @@ test("potrdilo, ki ni bilo poslano: dnevni ponovni poskus", () =>
   }));
 
 test("predpogodbena informacija o funkciji za odstop ob potrditvah pred plačilom (ti in vi)", () => {
-  const src = fs.readFileSync(new URL("../../public/pay-ui.js", import.meta.url), "utf8");
+  const src = fs.readFileSync(new URL("../../public/placila/pay-ui.js", import.meta.url), "utf8");
   assert.match(src, /\$\{withdrawInfo\(vi\)\}/);
   assert.ok(SL["pay.withdrawInfo"].includes("»Kliknite tukaj za odstop od pogodbe«") && SL["pay.withdrawInfo"].includes("{link}"));
   assert.ok(SL["payp.withdrawInfo"].startsWith("Odstopite"));

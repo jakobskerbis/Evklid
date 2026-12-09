@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextChunk, chunkDelay, createPacer, PACES } from "../../public/pace.js";
+import { nextChunk, chunkDelay, createPacer, PACES } from "../../public/klepet/pace.js";
 
 function reveal(text) {
   const out = [];

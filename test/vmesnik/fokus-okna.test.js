@@ -19,17 +19,17 @@ test("okna čez zaslon uporabljajo zadrziFokus (kalkulator, vodič, poskus, pola
   const app = src("app.js") + src("kalkulator-zaslon.js"); // kalkulator čez cel zaslon je v kalkulator-zaslon.js
   assert.match(app, /calcFokus = zadrziFokus\(\$\("#graph-overlay"\)/);
   assert.match(src("uvodni-ogled.js"), /sprosti = zadrziFokus\(box, \{ zacetni: box\.querySelector\('\[data-tour="next"\]'\)/);
-  for (const f of ["odpri.js", "paper-viewer.js", "our-paper.js", "corner.js"]) assert.match(src(f), /zadrziFokus\(/, f);
+  for (const f of ["klepet/odpri.js", "pole/paper-viewer.js", "pole/our-paper.js", "koticek/corner.js"]) assert.match(src(f), /zadrziFokus\(/, f);
 });
 
 test("polje odgovora in vmesni koraki imata aria-label", () => {
-  const vad = src("app.js") + src("vadnica.js"); // naloge vadnice so v vadnica.js
+  const vad = src("app.js") + src("vaja/vadnica.js"); // naloge vadnice so v vadnica.js
   assert.match(vad, /<input id="answer" aria-label="\$\{escapeHtml\(t\("games\.yourAnswer"\)\)\}"/);
   assert.match(vad, /<textarea class="work-text"[^>]* aria-label="\$\{escapeHtml\(t\("task\.work"\)\)\}"/);
 });
 
 test("lekcija: onemogočen gumb (zadnji korak, pravilen odgovor) fokusa ne odnese na začetek strani", () => {
-  const tb = src("textbook.js");
+  const tb = src("ucenje/textbook.js");
   assert.match(tb, /if \(lost\) \(cur === 0 \? next : kajZdaj \|\| prev\)\.focus\(/, "zadnji korak: »Kaj zdaj?«");
   assert.match(tb, /why\.tabIndex = -1;[^\n]*\n\s*why\.focus\(/);
 });

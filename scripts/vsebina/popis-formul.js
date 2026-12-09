@@ -182,7 +182,7 @@ function* virLekcije(datoteke) {
     const izvor = fs.readFileSync(f, "utf8");
     // Kot v aplikaciji (server/vsebina/textbook.js lessonView): razdelki in drugačne razlage z razširjenimi bloki :::formula,
     // :::premisli, :::risba (:::simboli so podatki za klikljive oznake, niso vidni) in rešitvami za gumbom; »Preveri se«
-    // po delih, kot jih izriše public/preveri-se-ziv.js (vprašanje, možnosti, enota, odgovor, namigi, razlaga).
+    // po delih, kot jih izriše public/ucenje/preveri-se-ziv.js (vprašanje, možnosti, enota, odgovor, namigi, razlaga).
     const L = parseLesson(stripRacunBlocks(izvor));
     const deli = [...(L.sections || []), ...(L.alternatives || [])].map((x) => hideSolutions(hideQuickAnswers(expandFormulaBlocks(x.md, "html"))));
     for (const c0 of L.checks || []) {

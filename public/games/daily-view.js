@@ -3,7 +3,7 @@
 // server/igre/daily-puzzle.js. Odgovor učenec vtipka s številčnico iger (keyBtn iz produce.js) ali s tipkovnico.
 import { icon } from "../icons.js";
 import { dateText } from "../datum.js";
-import { avatarSvg, DEFAULT_AVATAR } from "../avatar.js";
+import { avatarSvg, DEFAULT_AVATAR } from "../skupnost/avatar.js";
 import { keyBtn, esc } from "./produce.js";
 import { LEVELS, MAX_HINTS, HINT_MS, WRONG_MS, puzzleFor, checkAnswer, timeText, suggestedLevel } from "./daily.js";
 

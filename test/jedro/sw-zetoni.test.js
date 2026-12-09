@@ -1,7 +1,7 @@
 // Service worker ne shrani naslova z žetonom ali kodo v poizvedbi (POLJA_ZETONA v public/sw.js): ne kot ključ, ne kot
 // Response.url, ne v glavi. Povezave s strežnika: /?reset=, /?verify=, /?gost=, ?koda=, /?geslo=, /placaj.html?t= in
 // &session_id= (vrnitev s Stripa). Ob počasnem omrežju je stran poslala location.href z žetonom v »precache«, preden ga je
-// public/account.js počistil iz naslova; ob aktivaciji se take kopije starejšega service workerja pobrišejo.
+// public/racun/account.js počistil iz naslova; ob aktivaciji se take kopije starejšega service workerja pobrišejo.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

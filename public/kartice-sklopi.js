@@ -1,4 +1,4 @@
-// Sklopi kartic za ponavljanje (brez DOM, za public/flashcards.js in teste).
+// Sklopi kartic za ponavljanje (brez DOM, za public/vaja/flashcards.js in teste).
 // Sklop = tema, iz katere je inštruktor naredil kartico. Lastne kartice so v svojem sklopu,
 // kartice inštruktorja brez teme pa v sklopu »Splošno«.
 

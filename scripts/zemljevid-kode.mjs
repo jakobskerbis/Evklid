@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Zemljevid kode za človeka (zunanji pregled 18. 11. 2026, točki 41 in 42 načrta izboljšav): za vsako datoteko v
-// server/, public/ (samo .js na vrhu mape) in scripts/ izpiše število vrstic in prvo vrstico uvodnega komentarja.
+// server/, public/ (.js na vrhu mape in v mapah področij) in scripts/ izpiše število vrstic in prvo vrstico uvodnega komentarja.
 // Datoteke, ki so večinoma podatki (velike tabele lekcij, izpitov, učnih načrtov), so v svojem razdelku, da se
 // koda in podatki ne mešata. Na koncu so vsote, ki jih primerjamo iz meseca v mesec (pravilo obsega v docs/pregled.md).
 //
@@ -49,9 +49,11 @@ function describe(rel) {
   return { rel, n, desc: desc.replace(/\|/g, "/").slice(0, 160), data };
 }
 
+const PODROCJA = ["klepet", "koticek", "naloga-pole", "napredek", "pilot", "placila", "pole", "profil", "racun", "skupnost", "strani", "ucenje", "vaja", "vmesnik"].filter((d) => fs.existsSync(path.join(root, "public", d)));
 const groups = [
   ["Strežnik", files("server")],
-  ["Odjemalec (public/*.js, samo vrhnja mapa)", files("public", { recursive: false })],
+  // Mape področij odjemalca (razdelitev public/ po mapah, j 9. 12. 2026): vsaka samo vrhnja raven, kot public/.
+  ["Odjemalec (public/*.js in mape področij)", ["", ...PODROCJA].flatMap((d) => files(d ? `public/${d}` : "public", { recursive: false }))],
   ["Skripte", files("scripts", { recursive: false })],
 ];
 

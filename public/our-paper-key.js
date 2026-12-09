@@ -1,9 +1,9 @@
-// Oznake delov naše pole (public/our-paper.js, server/instruktor/paper-context.js). Pola z dvema izpitnima polama ali deli
+// Oznake delov naše pole (public/pole/our-paper.js, server/instruktor/paper-context.js). Pola z dvema izpitnima polama ali deli
 // A/B lahko ima nalogo 1 večkrat, zato ključ vsebuje polo in del: »3b«, »A3b«, »2-5«, »1-A3b«.
 export const partKey = (tk, p) => `${tk.pola ? `${tk.pola}-` : ""}${tk.section || ""}${tk.n}${p.id || ""}`;
 // Oznaka za učenca in inštruktorja brez pole (»A3b«); pola gre posebej (»2. izpitna pola«).
 export const partLabel = (tk, p) => `${tk.section || ""}${tk.n}${p.id || ""}`;
-// Poskusni izpit (server/izpiti/poskusna-pola.js, public/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
+// Poskusni izpit (server/izpiti/poskusna-pola.js, public/pole/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
 // (pola = 1, 2) ali cele pole brez delitve (pola = null).
 // Pri izbirnih nalogah (maxPoints, učenec izbere nekaj nalog) je izbira v zadnji izpitni poli (matura BIO/FIZ pola 2,
 // poklicna matura): največ točk te pole je vsota naštetih minus presežek.

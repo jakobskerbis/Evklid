@@ -28,12 +28,12 @@ test.after(() => chromium?.close());
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 
 // Moduli zaslonov, ki se naložijo po prvem izrisu Učne poti ali ob prvi uporabi.
-const LENI = ["/vadnica.js", "/racun.js", "/kalkulator-zaslon.js", "/schedule.js", "/flashcards.js", "/corner.js", "/laboratorij.js", "/pilot-naloge.js", "/odpri.js", "/pad.js", "/enote-izbira.js", "/credit-card.js", "/garancija-ui.js", "/odstop-ui.js", "/pass-offer.js", "/chat-settings.js", "/settings-registry.js", "/interests.js", "/games/childhood.js", "/prijave.js"];
+const LENI = ["/vaja/vadnica.js", "/racun/racun.js", "/kalkulator-zaslon.js", "/napredek/schedule.js", "/vaja/flashcards.js", "/koticek/corner.js", "/ucenje/laboratorij.js", "/pilot/pilot-naloge.js", "/klepet/odpri.js", "/vaja/pad.js", "/enote-izbira.js", "/placila/credit-card.js", "/placila/garancija-ui.js", "/placila/odstop-ui.js", "/placila/pass-offer.js", "/klepet/chat-settings.js", "/klepet/settings-registry.js", "/koticek/interests.js", "/games/childhood.js", "/pilot/prijave.js"];
 
 test("prvo odprtje: moduli drugih zaslonov niso v statičnem grafu, varnostni zaznavalnik in kartica urnika sta", () => {
   const list = startupFiles(PUB, "index.html");
   for (const u of LENI) assert.ok(!list.includes(u), `${u} je del prvega odprtja`);
-  for (const u of ["/nujno.js", "/account.js", "/urnik-kartica.js", "/offline.js"]) assert.ok(list.includes(u), `${u} ni del prvega odprtja`);
+  for (const u of ["/nujno.js", "/racun/account.js", "/napredek/urnik-kartica.js", "/offline.js"]) assert.ok(list.includes(u), `${u} ni del prvega odprtja`);
   // Leni moduli z besedili ne uvozijo celega slovarja (i18n.js, ~75 KB): prvi klik ga ne čaka. Zasloni z malo besedila
   // (ZASLONI_V_JEDRU) imajo besedila v jedru in uvozijo i18n-osnova.js (prvi klik čaka le svoj modul), Račun s plačili
   // svoj del slovarja (i18n-zasloni.js, zunaj prvega odprtja). Vsak ključ iz njih je v jedru ali v delu.
@@ -42,7 +42,7 @@ test("prvo odprtje: moduli drugih zaslonov niso v statičnem grafu, varnostni za
   // Ves statični podgraf zaslonov v jedru (npr. vadnica.js → pad.js → enote-izbira.js) je brez i18n-zasloni.js: prvi
   // dotik teme ne čaka 24 KB besedil zaslonov (pregled 2 hitrost-skupaj).
   for (const u of ZASLONI_V_JEDRU) assert.ok(!moduleDeps(PUB, u).includes("/i18n-zasloni.js"), `${u}: statično uvozi i18n-zasloni.js`);
-  for (const u of ["/racun.js", "/pilot-naloge.js", "/garancija-ui.js", "/odstop-ui.js", "/credit-card.js"]) assert.match(fs.readFileSync(path.join(PUB, u), "utf8"), /from "\.\/i18n-zasloni\.js"/, `${u}: ne uvozi i18n-zasloni.js`);
+  for (const u of ["/racun/racun.js", "/pilot/pilot-naloge.js", "/placila/garancija-ui.js", "/placila/odstop-ui.js", "/placila/credit-card.js"]) assert.match(fs.readFileSync(path.join(PUB, u), "utf8"), /from "\.\.\/i18n-zasloni\.js"/, `${u}: ne uvozi i18n-zasloni.js`);
   const jedro = new Set(kljuciJedra(PUB, SL));
   const del = new Set(kljuciZaslonov(PUB, SL));
   assert.deepEqual([...del].filter((k) => jedro.has(k)), [], "ključ v delu in v jedru");
@@ -54,7 +54,7 @@ test("prvo odprtje: moduli drugih zaslonov niso v statičnem grafu, varnostni za
   // Strežnik jih po zagonu vnaprej stisne (server/jedro/app-staticno.js ZASLONI_POZNEJE), kot datoteke prvega odprtja.
   const srv = fs.readFileSync(path.join(ROOT, "server", "jedro", "app-staticno.js"), "utf8");
   const pozneje = srv.match(/const ZASLONI_POZNEJE = \[([^\]]*)\]/)[1];
-  for (const u of ["vadnica.js", "racun.js", "kalkulator-zaslon.js", "schedule.js", "flashcards.js", "corner.js", "laboratorij.js", "pilot-naloge.js", "odpri.js", "chat-settings.js", "prijave.js"]) assert.ok(pozneje.includes(`"${u}"`), u);
+  for (const u of ["vaja/vadnica.js", "racun/racun.js", "kalkulator-zaslon.js", "napredek/schedule.js", "vaja/flashcards.js", "koticek/corner.js", "ucenje/laboratorij.js", "pilot/pilot-naloge.js", "klepet/odpri.js", "klepet/chat-settings.js", "pilot/prijave.js"]) assert.ok(pozneje.includes(`"${u}"`), u);
 });
 
 async function streznik(fn) {
@@ -130,7 +130,7 @@ test("prvi klik na vsak odložen zaslon, medtem ko modul še prihaja: takoj »Na
       await page.evaluate(() => document.querySelector("#view-path [data-open]").click());
       await page.waitForTimeout(400);
       assert.ok(await page.locator("main#view-path:not([data-posnetek])").isVisible(), "tema se ne odpre brez modula");
-      spusti("/vadnica.js", "/pad.js", "/enote-izbira.js");
+      spusti("/vaja/vadnica.js", "/vaja/pad.js", "/enote-izbira.js");
       await vidno("#view-topic #topic-content .topic-head h1");
 
       // Tekmovanja (vadnica.js je zdaj naložen).
@@ -142,7 +142,7 @@ test("prvi klik na vsak odložen zaslon, medtem ko modul še prihaja: takoj »Na
       await zavihek("account");
       await vidno("#view-account");
       await nalagam("#view-account");
-      spusti("/racun.js", "/credit-card.js", "/garancija-ui.js", "/odstop-ui.js", "/pilot-naloge.js", "/prijave.js");
+      spusti("/racun/racun.js", "/placila/credit-card.js", "/placila/garancija-ui.js", "/placila/odstop-ui.js", "/pilot/pilot-naloge.js", "/pilot/prijave.js");
       await vidno("#view-account h1");
       assert.equal((await page.locator("#view-account h1").innerText()).trim(), SL["nav.account"]);
       assert.ok(await page.locator("#view-account .kolone").count(), "stolpci zavihka Račun");
@@ -150,9 +150,9 @@ test("prvi klik na vsak odložen zaslon, medtem ko modul še prihaja: takoj »Na
 
       // Kartice, Urnik, Kotiček: takoj »Nalagam …«, nato vsebina.
       for (const [v, mod, sel, gotovo] of [
-        ["cards", ["/flashcards.js"], "#view-cards", "#view-cards > :not(p.muted)"],
-        ["schedule", ["/schedule.js", "/pass-offer.js"], "#view-schedule .sch-body", "#view-schedule .sch-body > :not(p.muted)"],
-        ["corner", ["/corner.js", "/interests.js"], "#corner-content", "#corner-content > :not(p.muted)"],
+        ["cards", ["/vaja/flashcards.js"], "#view-cards", "#view-cards > :not(p.muted)"],
+        ["schedule", ["/napredek/schedule.js", "/placila/pass-offer.js"], "#view-schedule .sch-body", "#view-schedule .sch-body > :not(p.muted)"],
+        ["corner", ["/koticek/corner.js", "/koticek/interests.js"], "#corner-content", "#corner-content > :not(p.muted)"],
       ]) {
         await zavihek(v);
         await vidno(`#view-${v}`);
@@ -178,7 +178,7 @@ test("prvi klik na vsak odložen zaslon, medtem ko modul še prihaja: takoj »Na
       await vidno("#view-graph");
       await vidno("#graph-slot > :not([hidden]):not(p)");
       assert.deepEqual(kljuci(await page.locator("#view-graph").innerText()), [], "graph: ključ namesto besedila");
-      const sami = LENI.filter((u) => !["/credit-card.js", "/garancija-ui.js", "/odstop-ui.js", "/pass-offer.js"].includes(u));
+      const sami = LENI.filter((u) => !["/placila/credit-card.js", "/placila/garancija-ui.js", "/placila/odstop-ui.js", "/placila/pass-offer.js"].includes(u));
       for (let i = 0; i < 120 && !sami.every((u) => preneseno.has(u)); i++) await page.waitForTimeout(500);
       assert.deepEqual(sami.filter((u) => !preneseno.has(u)), [], "moduli, ki se po prvem izrisu niso naložili sami");
       assert.deepEqual(napake, []);
@@ -194,7 +194,7 @@ test("po prvem izrisu: moduli zaslonov pridejo sami, klik na Račun, Kartice in 
     try {
       await page.goto(base + "/");
       await page.waitForSelector("#view-path #xp-card .hero", { timeout: 60000 });
-      await page.waitForFunction((l) => l.every((u) => performance.getEntriesByType("resource").some((e) => new URL(e.name).pathname === u)), ["/vadnica.js", "/racun.js", "/kalkulator-zaslon.js", "/schedule.js", "/flashcards.js"], { timeout: 30000 });
+      await page.waitForFunction((l) => l.every((u) => performance.getEntriesByType("resource").some((e) => new URL(e.name).pathname === u)), ["/vaja/vadnica.js", "/racun/racun.js", "/kalkulator-zaslon.js", "/napredek/schedule.js", "/vaja/flashcards.js"], { timeout: 30000 });
       await page.waitForLoadState("networkidle");
       // Modul je že tu: zavihek se izriše brez vmesnega »Nalagam …« (samo klic API).
       for (const [v, gotovo] of [["account", "#view-account h1"], ["cards", "#view-cards > :not(p.muted)"], ["graph", "#graph-slot > :not([hidden]):not(p)"]]) {
@@ -224,7 +224,7 @@ test("prvo sporočilo inštruktorju, medtem ko nastavitve naprave (chat-settings
     try {
       let spusti;
       const caka = new Promise((r) => (spusti = r));
-      await page.route((url) => url.pathname === "/chat-settings.js", async (route) => {
+      await page.route((url) => url.pathname === "/klepet/chat-settings.js", async (route) => {
         await caka;
         await route.continue().catch(() => {});
       });

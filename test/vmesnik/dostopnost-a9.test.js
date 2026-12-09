@@ -26,7 +26,7 @@ test("celDatum: presledki v številskem datumu so nedeljivi, besedilo ostane", (
 });
 
 test("ločilo »·« med podatki gre skozi zdruzi (ne .join(\" · \"))", () => {
-  const files = ["goal.js", "app.js", "exam-papers.js", "schedule.js", "ucitelj.js", "quick-start.js", "zacetna.js", "kviz.js", "racun.js", "chat-settings.js", "textbook.js", "corner.js", "mnenje.js", "3d/atlas.js", "3d/raven.js"];
+  const files = ["napredek/goal.js", "app.js", "exam-papers.js", "napredek/schedule.js", "strani/ucitelj.js", "profil/quick-start.js", "napredek/zacetna.js", "skupnost/kviz.js", "racun/racun.js", "klepet/chat-settings.js", "ucenje/textbook.js", "koticek/corner.js", "pilot/mnenje.js", "3d/atlas.js", "3d/raven.js"];
   for (const f of files) {
     const src = read(f)
       .split("\n")
@@ -38,14 +38,14 @@ test("ločilo »·« med podatki gre skozi zdruzi (ne .join(\" · \"))", () => {
   }
   // Tudi v predlogah (`${a} · ${b}`) je pred »·« nedeljiv presledek (LOCILO). Izjeme: komentarji, namig (title),
   // kontekst formul in besedilo sporočila inštruktorju (vadnica.js pp.oursTask), ki ni prikazano v vrstici.
-  for (const f of ["goal.js", "exam-papers.js", "schedule.js", "ucitelj.js", "quick-start.js", "zacetna.js", "kviz.js", "chat-settings.js", "textbook.js", "corner.js", "mnenje.js", "vadnica.js", "app.js"]) {
+  for (const f of ["napredek/goal.js", "exam-papers.js", "napredek/schedule.js", "strani/ucitelj.js", "profil/quick-start.js", "napredek/zacetna.js", "skupnost/kviz.js", "klepet/chat-settings.js", "ucenje/textbook.js", "koticek/corner.js", "pilot/mnenje.js", "vaja/vadnica.js", "app.js"]) {
     const bad = read(f)
       .split("\n")
       .filter((l) => / · /.test(l) && !/^\s*\/\/|\/\/ .* · |const topicScope|withFormulaSubject\(lessonSubject|tab\.title = |pp\.oursPola|pp\.oursTask/.test(l));
     assert.deepEqual(bad, [], `${f}: ločilo »·« z navadnim presledkom`);
   }
   // Datum cilja (»29. 5. 2027«) se ne prelomi.
-  assert.match(read("goal.js"), /return celDatum\(new Intl\.DateTimeFormat/);
+  assert.match(read("napredek/goal.js"), /return celDatum\(new Intl\.DateTimeFormat/);
 });
 
 test("glavni meni: navigacija z aria-current, ne tablist brez zavihkov", () => {

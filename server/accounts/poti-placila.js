@@ -248,7 +248,7 @@ export function namestiPlacila(app, ctx) {
     if (best) await applySubscription(p.id, best, { adopt: true });
   }
 
-  // Največ en klic Stripa na 5 s za istega starša (vrnitev v aplikacijo po plačilu, public/pay-ui.js
+  // Največ en klic Stripa na 5 s za istega starša (vrnitev v aplikacijo po plačilu, public/placila/pay-ui.js
   // watchReturnFromPay, in več zavihkov hkrati); vmes stanje iz baze.
   const syncedAt = new Map();
   app.post("/api/billing/sync", async (req, res) => {

@@ -49,20 +49,20 @@ test("besedilo ne bledi s prosojnostjo (axe ga ne zna preveriti ali je pod 4,5 :
 });
 
 test("kontrole brez vidnega napisa imajo ime, vloge ARIA so dovoljene", () => {
-  assert.match(read("textbook.js"), /class="tb-progress"[^>]*aria-label="\$\{esc\(t\("tb\.steps\.count"/);
-  assert.match(read("textbook.js"), /bar\.setAttribute\("aria-label", t\("tb\.steps\.count"/, "oznaka sledi koraku");
-  assert.match(read("zbirke-view.js"), /class="zb-bar"[^>]*aria-label=/);
-  assert.match(read("racun.js"), /<input id="ref-url" readonly aria-label="/);
+  assert.match(read("ucenje/textbook.js"), /class="tb-progress"[^>]*aria-label="\$\{esc\(t\("tb\.steps\.count"/);
+  assert.match(read("ucenje/textbook.js"), /bar\.setAttribute\("aria-label", t\("tb\.steps\.count"/, "oznaka sledi koraku");
+  assert.match(read("skupnost/zbirke-view.js"), /class="zb-bar"[^>]*aria-label=/);
+  assert.match(read("racun/racun.js"), /<input id="ref-url" readonly aria-label="/);
   assert.match(read("games/core.js"), /<span class="gm-lives" role="img" aria-label=/);
   // gumb »Jaz« v glavi kalkulatorja: na ozkem zaslonu se napis skrije, ime ostane
   assert.match(read("index.html"), /<div class="calc-top"><button type="button" class="ghost back me-back" aria-label="Jaz" data-i18n-aria="nav\.me">/);
   // gumba Obrazec/Pogovor nista zavihka (ni tabpanel): skupina s pritisnjenim gumbom
-  const fb = read("feedback.js");
+  const fb = read("pilot/feedback.js");
   assert.doesNotMatch(fb, /fb-tabs"[^>]*role="tablist"/);
   assert.match(fb, /aria-pressed="\$\{tab === "form"\}"/);
   assert.match(fb, /aria-pressed="\$\{tab === "chat"\}"/);
   // <ul> z vlogo group nima več elementov seznama (axe listitem)
-  assert.doesNotMatch(read("our-paper.js"), /<ul class="op-choices[^"]*"[^>]*role="group"/);
+  assert.doesNotMatch(read("pole/our-paper.js"), /<ul class="op-choices[^"]*"[^>]*role="group"/);
   // vrstica zgodovine skenerja: ime iz besedila naloge, nikoli surov LaTeX (bralnik bi ga bral znak za znakom)
   assert.match(read("scan/scan.js"), /class="list-row" data-hist="\$\{i\}" aria-label="\$\{esc\(h\.text \|\| `\$\{t\("scan\.history"\)\}/);
   assert.doesNotMatch(read("scan/scan.js"), /aria-label="\$\{esc\(\[?h\.tex\b/);
@@ -82,9 +82,9 @@ test("risba simulacije (svg role=img) dobi ime", () => {
   // naslov ni v opts: opts so del ključa shranjenih meritev laboratorija (labId), ki se ne sme spremeniti
   // (peti argument { prvic } je samo za nov poskus po neuspelem uvozu, sim/index.js uvoziPogon)
   assert.match(src, /export async function mountSim\(id, el, opts = \{\}, naslov = ""(, \{ prvic = true \} = \{\})?\)/);
-  assert.match(read("textbook.js"), /mountSim\(d\.id, m, d\.opts, d\.title\)/);
-  assert.match(read("laboratorij.js"), /mountSim\(x\.id, m, x\.opts, x\.title\)/);
-  assert.match(read("odpri.js"), /mountSim\(x\.id, body, x\.opts \|\| \{\}, x\.title\)/);
+  assert.match(read("ucenje/textbook.js"), /mountSim\(d\.id, m, d\.opts, d\.title\)/);
+  assert.match(read("ucenje/laboratorij.js"), /mountSim\(x\.id, m, x\.opts, x\.title\)/);
+  assert.match(read("klepet/odpri.js"), /mountSim\(x\.id, body, x\.opts \|\| \{\}, x\.title\)/);
 });
 
 test("zlato besedilo uporablja --gold-text (igre, +XP), temni bloki strani so enaki :root.dark", () => {

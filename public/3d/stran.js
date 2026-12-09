@@ -588,7 +588,7 @@ async function model(id, param, moj) {
   return odpriModel(mount, mod, { zacetek: param, stran: true, povecava, mikroskop, vprasaj });
 }
 
-// Učenec iz okvirja aplikacije (public/uci-se.js open3d): za teme lekcij; samo številka.
+// Učenec iz okvirja aplikacije (public/ucenje/uci-se.js open3d): za teme lekcij; samo številka.
 const UCENEC = (() => {
   const v = new URLSearchParams(location.search).get("ucenec") || "";
   return /^\d{1,12}$/.test(v) ? v : "";

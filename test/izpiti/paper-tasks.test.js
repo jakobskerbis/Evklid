@@ -1,7 +1,7 @@
-// Razdelitev prenesene pole na naloge (public/paper-tasks.js): elementi besedilne plasti pdf.js → naloge z območji.
+// Razdelitev prenesene pole na naloge (public/pole/paper-tasks.js): elementi besedilne plasti pdf.js → naloge z območji.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { splitTasks, textInBox, pageLines } from "../../public/paper-tasks.js";
+import { splitTasks, textInBox, pageLines } from "../../public/pole/paper-tasks.js";
 import fixture from "../fixtures/tiny-pdf.cjs";
 
 const W = 595.32;

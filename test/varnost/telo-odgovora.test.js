@@ -54,9 +54,9 @@ test("v public/ ni več »r.ok ? r.json() : …« (telo napake bi ostalo neprebr
 
 test("napake na poteh /api zavržejo telo (gradiva, lige, učitelj, števec porabe, prevodi)", () => {
   const src = (f) => fs.readFileSync(path.join(pub, f), "utf8");
-  assert.match(src("gradiva.js"), /if \(!r\.ok\) return zavrzi\(r\), "";/);
-  assert.match(src("leagues.js"), /if \(!r\.ok\) return zavrzi\(r\), toast\(/);
-  assert.match(src("ucitelj.js"), /if \(!r\.ok\) return zavrzi\(r\), toast\(/);
-  assert.match(src("usage-meter.js"), /: \(zavrzi\(res\), null\)/);
+  assert.match(src("ucenje/gradiva.js"), /if \(!r\.ok\) return zavrzi\(r\), "";/);
+  assert.match(src("skupnost/leagues.js"), /if \(!r\.ok\) return zavrzi\(r\), toast\(/);
+  assert.match(src("strani/ucitelj.js"), /if \(!r\.ok\) return zavrzi\(r\), toast\(/);
+  assert.match(src("racun/usage-meter.js"), /: \(zavrzi\(res\), null\)/);
   assert.match(src("i18n-osnova.js"), /if \(!res\.ok\) return zavrzi\(res\), null;/);
 });

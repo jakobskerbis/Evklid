@@ -157,7 +157,7 @@ test("izvoz prijav: skrbnik in računalnik s strežnikom ga vidita brez ključa"
 });
 
 test("prikaz v Računu: povezava na PR in besedilo v vseh jezikih", () => {
-  const js = fs.readFileSync(new URL("../../public/prijave.js", import.meta.url), "utf8");
+  const js = fs.readFileSync(new URL("../../public/pilot/prijave.js", import.meta.url), "utf8");
   assert.match(js, /r\.status === "in_review" && r\.pr_url/);
   assert.match(fs.readFileSync(new URL("../../public/i18n/sl.js", import.meta.url), "utf8"), /"adm\.rep\.inReview": "[^"]*\{n\}/);
   for (const f of fs.readdirSync(new URL("../../public/i18n/ui/", import.meta.url))) {

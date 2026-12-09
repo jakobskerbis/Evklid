@@ -1,4 +1,4 @@
-// Zaslon »Potrdi e-naslov« (public/account.js renderVerify, renderVerifyLink; pregled uvoda 15. 11. 2026, oviri 1 in 4):
+// Zaslon »Potrdi e-naslov« (public/racun/account.js renderVerify, renderVerifyLink; pregled uvoda 15. 11. 2026, oviri 1 in 4):
 // »Sem potrdil(a)« pri nepotrjenem naslovu to vidno pove (role=status), pri potrjenem gre naprej; »Pošlji znova« pove,
 // kdaj je spet na voljo; mladoletni imetnik ne »izjavlja, da je starš«; povezava v drugem brskalniku je mirna, zaščita
 // računa pa je pod »Težave?« (aria-expanded) in dela kot prej. Vsi novi ključi so v vseh jezikih.

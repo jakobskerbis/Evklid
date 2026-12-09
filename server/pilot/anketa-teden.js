@@ -7,7 +7,7 @@
 // poukom po Urniku, pri šolskem učencu brez Urnika ne ob delavnikih 7.00–15.00 (pravila iz server/placila/ponudbe.js;
 // izklop ponudb pri učitelju ankete ne skrije, ker ni ponudba); »Pozneje« skrije za 2 dni (48 ur), največ dvakrat
 // (tretjič je anketa zaprta).
-// Odjemalec (public/anketa-teden.js) jo pokaže samo na Učni poti, ne v ligi ali med preizkusom. Brez točk XP.
+// Odjemalec (public/pilot/anketa-teden.js) jo pokaže samo na Učni poti, ne v ligi ali med preizkusom. Brez točk XP.
 // Skrbnik vidi samo vsote po blokih (kot server/pilot/pilot-ucinek.js): odgovori v skupinah po MIN_ODGOVOROV v vrstnem redu oddaje,
 // vprašanje o plačilu po WTP_MIN; tretje vprašanje samo, ko imata obe različici dovolj odgovorov (sicer bi se dalo odšteti).
 import { Schedules, nowParts } from "../orodja/schedule.js";

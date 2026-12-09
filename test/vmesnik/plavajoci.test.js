@@ -39,7 +39,7 @@ test("plasti: plavajoči elementi uporabljajo spremenljivke --z-* iz style.css (
   for (const f of ["public/okna.css", "public/style.css", "public/touch.css", "public/tipkovnica.css", "public/account.css", "public/ui.css"])
     for (const m of read(f).matchAll(/var\(--z-([a-z]+), (\d+)\)/g)) assert.equal(Number(m[2]), vars[m[1]], `${f}: --z-${m[1]}`);
   // Iskanje učbenika in simulacije v lekciji imajo oznako data-ne-prekrij.
-  const tb = read("public/textbook.js");
+  const tb = read("public/ucenje/textbook.js");
   assert.match(tb, /<input id="tb-q" type="search" data-ne-prekrij/);
   assert.match(tb, /class="tb-demo-mount" data-sim="\$\{i\}" data-ne-prekrij/);
 });

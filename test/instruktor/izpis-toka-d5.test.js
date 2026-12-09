@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import { marked } from "marked";
 import katex from "katex";
 import { createRenderer, streamSafe } from "../../public/rich.js";
-import { razdeliBloke, createIzrisBlokov, enIzrisNaSlicico } from "../../public/izpis-toka.js";
-import { createPacer, PACES } from "../../public/pace.js";
+import { razdeliBloke, createIzrisBlokov, enIzrisNaSlicico } from "../../public/klepet/izpis-toka.js";
+import { createPacer, PACES } from "../../public/klepet/pace.js";
 
 const ODGOVOR = [
   "Najprej poiščemo skupni imenovalec. Ulomka $\\frac{1}{2}$ in $\\frac{1}{3}$ imata skupni imenovalec $6$.",

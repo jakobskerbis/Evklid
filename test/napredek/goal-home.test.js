@@ -1,7 +1,7 @@
-// Domači zaslon po cilju (public/goal-data.js): bližnjici na Učni poti in četrti zavihek na telefonu.
+// Domači zaslon po cilju (public/napredek/goal-data.js): bližnjici na Učni poti in četrti zavihek na telefonu.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { goalShortcuts, goalTabbarView, goalsFor } from "../../public/goal-data.js";
+import { goalShortcuts, goalTabbarView, goalsFor } from "../../public/napredek/goal-data.js";
 
 const os = (goal) => ({ school_system: "SI", educational_track: "OSNOVNA_SOLA", goal });
 const ss = (goal) => ({ school_system: "SI", educational_track: "SREDNJA_SOLA", goal });

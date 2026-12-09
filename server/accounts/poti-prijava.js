@@ -412,7 +412,7 @@ export function namestiPrijavo(app, ctx) {
   }
 
   // Koda vabila v pilot (#751, j 2026-11-15: koda za vsako osebo, velja enkrat). Registracija z veljavno, še neporabljeno
-  // kodo (polje invite, public/vabilo.js jo hrani v brskalniku) shrani samo zgoščeno kodo; brez potrjenega e-naslova
+  // kodo (polje invite, public/strani/vabilo.js jo hrani v brskalniku) shrani samo zgoščeno kodo; brez potrjenega e-naslova
   // ne velja nič. Vrne "pending", "invalid", "ended" (pilot je končan) ali null (brez kode). Ugibanje kod tu omejuje meja registracij na omrežje.
   function pendInvite(req, parentId, code = typeof req.body?.invite === "string" ? req.body.invite.trim() : "") {
     if (!code) return null;

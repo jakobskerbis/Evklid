@@ -1,6 +1,6 @@
 // #753: povezava z oznako vira in sidrom (/?vir=pilot#registracija) odpre obrazec za registracijo, ne pristajalne
-// strani. public/account.js je poizvedbo umaknil iz naslova skupaj s sidrom; zdaj ostane sidro, oznaka vira pa se
-// še vedno šteje (obisk na strežniku, server/pilot/rast.js) in shrani v brskalniku (public/vir.js) za nov profil.
+// strani. public/racun/account.js je poizvedbo umaknil iz naslova skupaj s sidrom; zdaj ostane sidro, oznaka vira pa se
+// še vedno šteje (obisk na strežniku, server/pilot/rast.js) in shrani v brskalniku (public/strani/vir.js) za nov profil.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -17,7 +17,7 @@ try {
 const UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
 
 test("account.js: ob umiku poizvedbe iz naslova sidro ostane", () => {
-  const src = readFileSync(new URL("../../public/account.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../public/racun/account.js", import.meta.url), "utf8");
   assert.match(src, /if \(q\.toString\(\)\) history\.replaceState\(null, "", location\.pathname \+ location\.hash\);/);
   assert.doesNotMatch(src, /if \(q\.toString\(\)\) history\.replaceState\(null, "", location\.pathname\);/);
 });

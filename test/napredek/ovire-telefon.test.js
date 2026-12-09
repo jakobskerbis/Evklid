@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 import SL from "../../public/i18n/sl.js";
 
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
-const { levelChoices, ravenChoices } = await import("../../public/level-picker.js");
+const { levelChoices, ravenChoices } = await import("../../public/profil/level-picker.js");
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const KEYS = ["code.have", "code.label", "code.hint", "code.giftLater", "code.unknown", "code.refOk", "acct.trialSelf", "lp.unsure", "lp.unsureSub"];
@@ -159,7 +159,7 @@ test("Imam kodo: izklopljena ali pretečena aktivacijska koda ni »promo«; prip
     db.prepare("UPDATE promo_codes SET active = 1, valid_until = '2000-01-01' WHERE code = 'MATURA26'").run();
     assert.equal((await reg(client(), "potekla@primer.si", { code: "MATURA26" })).body.code_kind, "unknown");
   });
-  const src = fs.readFileSync(path.join(ROOT, "public/account.js"), "utf8");
+  const src = fs.readFileSync(path.join(ROOT, "public", "racun", "account.js"), "utf8");
   assert.match(src, /r\.code_kind === "unknown" && !fromRef/, "neznano priporočilo iz ?ref= brez obvestila");
   assert.match(src, /<details class="reg-code"/, "lasten razred, ne .code-row (skrbniške vrstice)");
   assert.match(fs.readFileSync(path.join(ROOT, "public/account.css"), "utf8"), /\.reg-code summary \{ margin: 0; padding: 10px 0; line-height: 24px; \}/, "»Imam kodo« visok 44 px");

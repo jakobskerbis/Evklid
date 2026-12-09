@@ -33,10 +33,10 @@ const here = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Moduli drugih zaslonov, ki jih app.js naloži po prvem izrisu (public/app.js lenModul): stisnemo jih ob zagonu kot igre.
 // Tudi knjižnice za izris formul (public/rich.js naloziKnjiznice) in moduli Učbenika, oznak formul, preverjanja, cel slovar (i18n.js) in tipkovnica.
-const ZASLONI_POZNEJE = ["vendor/katex/katex.min.js", "vendor/marked/lib/marked.umd.js", "vendor/dompurify/purify.min.js", "formula-info.js", "sirina.js", "textbook.js", "vadnica.js", "kalkulator-zaslon.js", "schedule.js", "racun.js", "flashcards.js", "odpri.js", "laboratorij.js", "corner.js", "pilot-naloge.js", "chat-settings.js", "prijave.js", "i18n-zasloni.js", "scan/scan.js", "zbirke-view.js", "leagues.js", "our-paper.js", "practice/check.js", "graph/math.js", "i18n.js", "tipkovnica.js", "tipkovnica-data.js"];
+const ZASLONI_POZNEJE = ["vendor/katex/katex.min.js", "vendor/marked/lib/marked.umd.js", "vendor/dompurify/purify.min.js", "formula-info.js", "sirina.js", "ucenje/textbook.js", "vaja/vadnica.js", "kalkulator-zaslon.js", "napredek/schedule.js", "racun/racun.js", "vaja/flashcards.js", "klepet/odpri.js", "ucenje/laboratorij.js", "koticek/corner.js", "pilot/pilot-naloge.js", "klepet/chat-settings.js", "pilot/prijave.js", "i18n-zasloni.js", "scan/scan.js", "skupnost/zbirke-view.js", "skupnost/leagues.js", "pole/our-paper.js", "practice/check.js", "graph/math.js", "i18n.js", "tipkovnica.js", "tipkovnica-data.js"];
 // Leni moduli, ki jih odjemalec naloži z vsemi odvisnostmi hkrati (/lene-odvisnosti.js, public/kliki.js vzporedno;
 // app.js lenModul ob prvem nalaganju): brez tega brskalnik odkriva uvoze raven za ravnijo.
-const LENI_MODULI = ["graph/sci.js", "graph/calc.js", "graph/tools.js", "games/index.js", "textbook.js", "scan/scan.js", "zbirke-view.js", "leagues.js", "vadnica.js", "kalkulator-zaslon.js", "schedule.js", "racun.js", "flashcards.js", "laboratorij.js", "corner.js", "priprava/priprava.js"];
+const LENI_MODULI = ["graph/sci.js", "graph/calc.js", "graph/tools.js", "games/index.js", "ucenje/textbook.js", "scan/scan.js", "skupnost/zbirke-view.js", "skupnost/leagues.js", "vaja/vadnica.js", "kalkulator-zaslon.js", "napredek/schedule.js", "racun/racun.js", "vaja/flashcards.js", "ucenje/laboratorij.js", "koticek/corner.js", "priprava/priprava.js"];
 
 // Pisave slogov (docs/oblikovanje.md): vsak paket @fontsource-variable/* iz package.json se streže pod /vendor/<ime>/
 // (Čist = Instrument Sans, Igriv = Nunito, zgodovinski slogi po public/theme.js → ERAS).
@@ -211,7 +211,7 @@ export function namestiStaticno(app, ctx) {
   // Preverjanje odgovorov tudi v brskalniku (vaje brez povezave); datoteka nima odvisnosti.
   app.get("/practice/check.js", (_req, res) => res.type("text/javascript").sendFile(path.join(here, "practice", "check.js")));
   app.use("/vendor/katex", express.static(path.join(modules, "katex", "dist")));
-  // pdf.js za prenešeno polo (public/paper-viewer.js): izris v brskalniku, pole ne gredo na strežnik.
+  // pdf.js za prenešeno polo (public/pole/paper-viewer.js): izris v brskalniku, pole ne gredo na strežnik.
   app.use("/vendor/pdfjs", express.static(path.join(modules, "pdfjs-dist")));
   app.use("/vendor/marked", express.static(path.join(modules, "marked")));
   app.use("/vendor/dompurify", express.static(path.join(modules, "dompurify", "dist")));

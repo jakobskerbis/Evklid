@@ -27,7 +27,7 @@ const modulesOf = (html) => [...html.matchAll(/<link rel="modulepreload" href="(
 
 test("strežnik: moduli obrazca so prvi na seznamu (pristajalna stran in navadna stran), app.js ni med njimi", async () => {
   const prvi = new Set(OBRAZEC.flatMap((m) => moduleDeps(PUB, m)));
-  assert.ok(prvi.has("/account.js") && prvi.has("/zagon.js") && prvi.has("/i18n-osnova.js"));
+  assert.ok(prvi.has("/racun/account.js") && prvi.has("/zagon.js") && prvi.has("/i18n-osnova.js"));
   assert.ok(!prvi.has("/app.js"), "obrazec ne čaka app.js");
   const { server, base } = start();
   try {

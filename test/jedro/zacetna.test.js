@@ -1,7 +1,7 @@
-// Začetna stran po stopnji (public/zacetna.js): vrstni red kartic in kartica stopnje.
+// Začetna stran po stopnji (public/napredek/zacetna.js): vrstni red kartic in kartica stopnje.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml, pathUnitsHtml } from "../../public/zacetna.js";
+import { vrstniRed, VRSTNI_RED, uvrstiKartice, izpitnoObdobje, izpitniRoki, stageCardHtml, stageRows, xpCardHtml, maturaPonudbaHtml, pathUnitsHtml } from "../../public/napredek/zacetna.js";
 
 import SL from "../../public/i18n/sl.js";
 

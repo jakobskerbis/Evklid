@@ -17,8 +17,8 @@ import "../env.js";
 import crypto from "node:crypto";
 import { stageCode, stageCodeSql } from "../../public/stopnja.js";
 import { ensureAvatarTables, publicAvatar } from "./avatar.js";
-import { AWARD_MIN } from "../../public/zbirke.js";
-import { nameHasContact, NAME_CONTACT_ERROR, stripInvisible } from "../../public/ime-skupine.js";
+import { AWARD_MIN } from "../../public/skupnost/zbirke.js";
+import { nameHasContact, NAME_CONTACT_ERROR, stripInvisible } from "../../public/skupnost/ime-skupine.js";
 
 export const TIERS = ["Bronasta", "Srebrna", "Zlata", "Safirna", "Rubinasta", "Smaragdna", "Diamantna"];
 export const LEAGUE = {
@@ -74,7 +74,7 @@ const prevMonth = (month) => {
   const [y, m] = month.split("-").map(Number);
   return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
 };
-// Zmage na lestvicah prinesejo posebne značke (public/zbirke.js, zbirka »lige«), ki se ne kupijo.
+// Zmage na lestvicah prinesejo posebne značke (public/skupnost/zbirke.js, zbirka »lige«), ki se ne kupijo.
 // Zmaga šteje, ko je na lestvici vsaj AWARD_MIN učencev z XP.
 export { AWARD_MIN };
 export const MONTH_BOARD = 30; // prikazanih na mesečni lestvici
@@ -517,7 +517,7 @@ export class Leagues {
 // preverjanjem lastništva učenca; `req.parent` je prijavljeni račun.
 export function mountLeagues(app, store, { loadStudent }) {
   const leagues = new Leagues(store);
-  // Brez nevidnih znakov (ime vidijo drugi otroci, public/ime-skupine.js).
+  // Brez nevidnih znakov (ime vidijo drugi otroci, public/skupnost/ime-skupine.js).
   const cleanName = (v) => (typeof v === "string" ? stripInvisible(v).replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, 40) : "");
   const teacher = (req, res) => {
     const cls = leagues.authTeacher(req.params.code, req.get("x-teacher-key"), req.parent?.id ?? null);

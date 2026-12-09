@@ -159,7 +159,7 @@ test("si exams: NPZ in matura page shows one maths level and Shrani without a da
   assert.equal(matLevel({ curriculum_level: "4. letnik" }), null, "»še ne vem«");
   assert.equal(matLevel({}), null);
   const { readFileSync } = await import("node:fs");
-  const app = ["app.js", "vadnica.js"].map((f) => readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8")).join("\n"); // NPZ in matura: public/vadnica.js
+  const app = ["app.js", "vaja/vadnica.js"].map((f) => readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8")).join("\n"); // NPZ in matura: public/vaja/vadnica.js
   // Pripravljenost (»Splošna matura · Višja raven«) in Pretekle pole vzameta raven, ki jo vrne strežnik (exams.js examRaven).
   assert.match(app, /const raven = c\.exam === "MATURA" && c\.subject === "MAT" \? c\.raven \|\| null : null;/);
   assert.match(app, /const level = c\.raven \|\| matLevel\(s\) \|\| "OR";/);

@@ -41,7 +41,7 @@ export function simsFor(topicId, lesson = loadLesson(topicId)) {
 // Napis gumba že pove »Poskus v laboratoriju« ali »Poglej v 3D«: naslov simulacije brez predpone »3D: « oziroma »Laboratorij: «.
 const bare = (title) => String(title || "").replace(/^(3D|Laboratorij)\s*:\s*/i, "");
 
-// Ista tema v Laboratoriju in 3D svetu (»Uči se«, public/uci-se.js): iz simulacij lekcije, ki so v katalogu poskus
+// Ista tema v Laboratoriju in 3D svetu (»Uči se«, public/ucenje/uci-se.js): iz simulacij lekcije, ki so v katalogu poskus
 // (lab-…, ključ kot na seznamu laboratorija) ali 3D model (3d-<id>). Brez lastnih povezav: samo, kar je v katalogu.
 export function lessonLinks(demos) {
   const out = [];
@@ -673,7 +673,7 @@ function snippet(lesson, words) {
   let cached = plainLessons.get(lesson);
   if (!cached) {
     // Formule ostanejo cele kot $…$ (tudi $$…$$, \[…\], \(…\) in bloki :::formula), odjemalec jih izriše s KaTeX
-    // (public/textbook.js). Prej je odlomek iz formule pobral oklepaje in pustil surov LaTeX (»F = k\,\frac{q1 q2}{r^2}«;
+    // (public/ucenje/textbook.js). Prej je odlomek iz formule pobral oklepaje in pustil surov LaTeX (»F = k\,\frac{q1 q2}{r^2}«;
     // N-07, j 25. 11. 2026: vsa matematika v KaTeX). Oznake Markdowna odstranimo samo zunaj formul.
     const plain = lesson.sections
       .map((s) => expandFormulaBlocks(expandDrawings(s.md, "plain"), "plain"))

@@ -1,4 +1,4 @@
-// Esc zapre izpitno polo (naša pola, public/our-paper.js; prenesena pola, public/paper-viewer.js) tudi, ko fokus
+// Esc zapre izpitno polo (naša pola, public/pole/our-paper.js; prenesena pola, public/pole/paper-viewer.js) tudi, ko fokus
 // ni v oknu (pregled celotne aplikacije, 17. 11. 2026). Kot gumb ×: označene točke ostanejo, šibke točke gredo naprej.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -16,7 +16,7 @@ const PUB = path.resolve("public");
 const src = (f) => fs.readFileSync(path.join(PUB, f), "utf8");
 
 test("obe poli poslušata Esc tudi na dokumentu (escZaOkno) in ga ob zaprtju odstranita", () => {
-  for (const f of ["our-paper.js", "paper-viewer.js"]) {
+  for (const f of ["pole/our-paper.js", "pole/paper-viewer.js"]) {
     const s = src(f);
     const m = s.match(/document\.addEventListener\("keydown", (\w+), true\)/);
     assert.ok(m, `${f}: poslušalec na dokumentu`);
@@ -28,7 +28,7 @@ test("obe poli poslušata Esc tudi na dokumentu (escZaOkno) in ga ob zaprtju ods
 const PAGE = `<!doctype html><meta charset="utf-8"><button id="odpri">Odpri</button>
 <div id="drugo" role="dialog" aria-modal="true" hidden><button id="d1">D</button></div>
 <script type="module">
-import { openOurPaper, ourPaperOpen } from "/our-paper.js";
+import { openOurPaper, ourPaperOpen } from "/pole/our-paper.js";
 import { zadrziFokus } from "/fokus-okna.js";
 const paper = { minutes: 10, tasks: [{ n: 1, parts: [{ id: "a", text: "1 + 1", points: 2, answer: "2" }] }] };
 window.shranjeno = {};

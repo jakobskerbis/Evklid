@@ -1,4 +1,4 @@
-// Kartica ob porabljenih brezplačnih vprašanjih (public/meja-placilo.js, j 2026-11-15): katera različica se pokaže
+// Kartica ob porabljenih brezplačnih vprašanjih (public/placila/meja-placilo.js, j 2026-11-15): katera različica se pokaže
 // (mladoletni → povezava staršu, polnoleten → zavihek Račun, gost, brez ponudbe, plačila izklopljena) in da so vsi
 // novi napisi prevedeni. Pravila ponudb uveljavi strežnik z namigom (server/accounts/meje-racuna.js moreHintCode).
 import test from "node:test";
@@ -8,7 +8,7 @@ import { plansFor } from "../../server/accounts/plans.js";
 
 // i18n.js ob nalaganju prevede statične napise v strani: v Node je stran prazna.
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
-const { limitVariant, limitCardHtml, showLimitCard, planCurrency, FREE_LIMIT_CODES } = await import("../../public/meja-placilo.js");
+const { limitVariant, limitCardHtml, showLimitCard, planCurrency, FREE_LIMIT_CODES } = await import("../../public/placila/meja-placilo.js");
 const { default: SL } = await import("../../public/i18n/sl.js");
 
 const prices = { currency: "EUR", plans: plansFor("EUR") };

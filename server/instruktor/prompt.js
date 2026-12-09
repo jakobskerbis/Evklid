@@ -2,15 +2,15 @@
 import "../env.js";
 import { BRAND } from "../brand.js";
 import fs from "node:fs";
-import { goalPrompt } from "../../public/goal-data.js";
+import { goalPrompt } from "../../public/napredek/goal-data.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanText } from "../accounts/settings.js";
 import { IME_OZNAKA, pupilGender } from "../varnost/ime-oznaka.js";
-import { interestById } from "../../public/interests.js";
+import { interestById } from "../../public/koticek/interests.js";
 import { studyProgramPrompt } from "../vsebina/curriculum.js";
 import { langInfo } from "../../public/i18n/languages.js";
-import { dialectInfo } from "../../public/dialects.js";
+import { dialectInfo } from "../../public/profil/dialects.js";
 import { SCHOOL_SYSTEMS, isRegional, gradeInfo } from "../../public/regions.js";
 import { kandidatOn } from "./instruktor-kandidat.js";
 

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { quizFirst, cardOrder } from "../../public/pilot-vrstni-red.js";
+import { quizFirst, cardOrder } from "../../public/pilot/pilot-vrstni-red.js";
 import { PILOT_DO_DEFAULT } from "../../server/accounts/pilot-meja.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 
@@ -26,7 +26,7 @@ test("številke kartic sledijo vrstnemu redu prikaza", () => {
 });
 
 test("zaslon pilota, obvestilo in vabilo uporabijo vrstni red", () => {
-  const src = fs.readFileSync(new URL("../../public/pilot-naloge.js", import.meta.url), "utf8");
+  const src = fs.readFileSync(new URL("../../public/pilot/pilot-naloge.js", import.meta.url), "utf8");
   assert.match(src, /const top = \(quizTop \|\|= quizFirst\(s\)\);[\s\S]*?top \? \[quizCard, scanCard/, "kartica preizkusa na vrhu (in tam ostane po oddaji)");
   assert.match(src, /first \? "pn\.quizStart"/, "gumb uvodnega obvestila začne preizkus");
   assert.doesNotMatch(src, /head\([1-5], "/, "številke kartic niso več stalne");
@@ -34,7 +34,7 @@ test("zaslon pilota, obvestilo in vabilo uporabijo vrstni red", () => {
   assert.match(src, /if \(dlg\.dataset\.first\) return openQuiz\(\);/);
   // Vrh kartice pod glavo, gumb s fokusom pa ves nad spodnjo vrstico (showQuizCard; test/pilot/pilot-preizkus-pot.test.js).
   assert.match(src, /if \(b\?\.height && b\.bottom - d > dno\) d = b\.bottom - dno;\s*\(sc \|\| window\)\.scrollBy\(\{ top: d/);
-  const vab = fs.readFileSync(new URL("../../public/vabilo.js", import.meta.url), "utf8");
+  const vab = fs.readFileSync(new URL("../../public/strani/vabilo.js", import.meta.url), "utf8");
   assert.ok(vab.indexOf('t("vab.ask0")') > 0 && vab.indexOf('t("vab.ask0")') < vab.indexOf('t("vab.ask1")'), "vabilo: preizkus je prva prošnja");
 });
 

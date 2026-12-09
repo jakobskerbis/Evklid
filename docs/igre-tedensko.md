@@ -2,7 +2,7 @@
 
 j: »Naj kozmetika in sorodni aspekti dobivajo tedenske update, z novimi vrstami iger, ki naj bodo
 usklajene s feedbackom uporabnikov.« Kozmetiko vodi svoj tedenski zagon (sreda 02:13 UTC, oznaka
-»Novo« iz `public/avatar.js`); ta dokument velja za **eno novo vrsto igre na teden**.
+»Novo« iz `public/skupnost/avatar.js`); ta dokument velja za **eno novo vrsto igre na teden**.
 
 ## Kdaj in kako odloča j
 Vsako sredo ob 06:13 UTC se oglasi tedenski opomnik v niti IGRE (po kozmetiki in po ponastavitvi

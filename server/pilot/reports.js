@@ -151,7 +151,7 @@ export function listReports(db, limit = 200) {
 // Opomba, vprašanje in odgovor so šifrirani (server/varnost/crypto-polje.js).
 export const openReport = (r) => r && { ...r, note: unseal(r.note), question: unseal(r.question), answer: unseal(r.answer), raw: unseal(r.raw), shown: unseal(r.shown) };
 // Izrisan HTML sporočila s spleta: največ 200 000 znakov (dolg postopek s formulami), brez skriptov
-// (prikaz za skrbnika ga še strogo očisti, public/prijave.js safeShown).
+// (prikaz za skrbnika ga še strogo očisti, public/pilot/prijave.js safeShown).
 export const SHOWN_MAX = 200000;
 const cleanShown = (v) => (typeof v === "string" && v.length <= SHOWN_MAX && !/<script\b/i.test(v) ? v : null);
 

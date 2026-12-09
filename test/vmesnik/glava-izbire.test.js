@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 // i18n.js ob nalaganju prevede statične napise v strani: v Node je stran prazna.
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
-const { levelChoices, ravenChoices } = await import("../../public/level-picker.js");
+const { levelChoices, ravenChoices } = await import("../../public/profil/level-picker.js");
 
 // Glava Inštruktorja (j, 4. 11.): predmet, način in letnik se zamenjajo kar v glavi.
 test("tutor header: year choices keep the school type and mark the current year", () => {

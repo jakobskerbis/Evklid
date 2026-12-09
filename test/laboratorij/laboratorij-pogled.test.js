@@ -1,4 +1,4 @@
-// Zavihek Laboratorij (public/laboratorij.js, server/orodja/laboratorij.js): vsi poskusi »lab-…« iz kataloga,
+// Zavihek Laboratorij (public/ucenje/laboratorij.js, server/orodja/laboratorij.js): vsi poskusi »lab-…« iz kataloga,
 // vsak enkrat, z obstoječo simulacijo in temami učbenika; zaklep kot pri lekciji v učbeniku.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -74,7 +74,7 @@ test("lab view: tab in »Uči se«, i18n and the tutor's open-window command", (
 });
 
 test("»Preveri se« po poskusu (povezave C4): vaja iste teme, ← in Nazaj vrneta v poskus", () => {
-  const lab = fs.readFileSync(new URL("../../public/laboratorij.js", import.meta.url), "utf8");
+  const lab = fs.readFileSync(new URL("../../public/ucenje/laboratorij.js", import.meta.url), "utf8");
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   assert.match(lab, /x\.locked \|\| !D\.practice \|\| !vajaTeme\(x\)\.length \? ""/, "zaklenjen poskus gumba nima");
   assert.match(lab, /data-lab-practice="\$\{esc\(tp\.id\)\}"/);

@@ -2,7 +2,7 @@
 // brezplačnim paketom v kvoti omrežja (novi računi z izmišljenimi naslovi ne dobijo vsak svoje); profil za otroka,
 // drugi profil, plačila, izvoz, gesla profilov, aktivacijska koda in poročilo na e-pošto šele po potrditvi.
 // Ponovno pošiljanje povezave ima mejo na strežniku (točka 4), mladoletni dobi e-pošto s »ti« (točka 2).
-// Spletni del: opomnik po rešeni nalogi (public/potrditev-po-nalogi.js) v Chromiumu na telefonu.
+// Spletni del: opomnik po rešeni nalogi (public/racun/potrditev-po-nalogi.js) v Chromiumu na telefonu.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

@@ -19,7 +19,7 @@ const PUB = path.resolve("public");
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".html": "text/html" };
 const PAGE = `<!doctype html><meta charset="utf-8"><div id="view-textbook"></div>
 <script type="module">
-import { initTextbook, showTextbook, openLesson, textbookBack } from "/textbook.js";
+import { initTextbook, showTextbook, openLesson, textbookBack } from "/ucenje/textbook.js";
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 // Zakasnitve odgovorov: window.delay[q ali id lekcije] ms.
 window.delay = {};

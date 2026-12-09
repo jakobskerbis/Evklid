@@ -225,7 +225,7 @@ async function textbook(p, label) {
     if (g.pod.length) throw new Error(`gumb v lekciji je pod krogi Nazaj · Naprej: ${g.pod.join(", ")}`);
     if (g.tools > 48) throw new Error(`orodja lekcije (Gradiva, Prijavi napako) niso v eni vrstici: ${g.tools} px`);
   }
-  // »Prijavi napako« v lekciji (public/prijave.js): brez razloga opozori, z razlogom pošlje.
+  // »Prijavi napako« v lekciji (public/pilot/prijave.js): brez razloga opozori, z razlogom pošlje.
   await click(p, "#tb-report", { wait: 150 });
   await expectVisible(p, "#view-textbook .tb-tools + .report-box", "okvir za prijavo napake v lekciji");
   await screen(p, `lekcija-prijava-${label}`);
@@ -345,7 +345,7 @@ async function chat(p, label) {
   if ((await p.locator("#messages .msg.user").count()) !== before + 1) throw new Error("tap na izbiro ne pošlje odgovora");
   if ((await p.locator("#messages .msg.user").last().textContent()).trim() !== "Preverim z vstavljanjem") throw new Error("poslano ni besedilo izbire");
   await settle(p, 300);
-  // Orodja aplikacije pod odgovorom (<<ODPRI …>>, <<GRAF …>>, <<SKICA …>>; public/odpri.js): poskus z nastavljeno
+  // Orodja aplikacije pod odgovorom (<<ODPRI …>>, <<GRAF …>>, <<SKICA …>>; public/klepet/odpri.js): poskus z nastavljeno
   // višino v oknu nad pogovorom (Esc ga zapre), 3D, premičen graf z drsnikom in skica.
   await p.fill("#input", "pokaži poskus");
   await click(p, "#send", { wait: 300 });
@@ -565,7 +565,7 @@ async function okna(p, label) {
     await click(p, `${ans} >> .report-box .rep-reasons button >> nth=0`, { wait: 50 });
     await click(p, `${ans} >> .report-box .rep-send`, { wait: 400 });
     const seen = await p.evaluate(async () => {
-      const { renderAdminReports } = await import("/prijave.js");
+      const { renderAdminReports } = await import("/pilot/prijave.js");
       const box = document.createElement("div");
       document.body.append(box);
       const api = async (u) => {
@@ -718,7 +718,7 @@ async function examsView(p, label) {
   await expectVisible(p, "#exams-content .exam-ready", "NPZ in matura: pripravljenost");
   await expectVisible(p, '#exam-papers .pp-row a[href^="https://www.ric.si/mma/"]', "pretekle pole");
   await screen(p, `npz-matura-pole-${label}`);
-  // Poskusni izpit na naši poli (public/our-paper.js openExamSim): uvod → pisanje z uro → ocena po točkovniku →
+  // Poskusni izpit na naši poli (public/pole/our-paper.js openExamSim): uvod → pisanje z uro → ocena po točkovniku →
   // rezultat po temah; po zaprtju je rezultat na strani (Tvoje poskusne pole).
   await click(p, "#exam-papers .pp-sim", { wait: 500 });
   await expectVisible(p, ".pv.op-sim [data-sim-start]", "poskusni izpit: uvod", 8000);
@@ -738,7 +738,7 @@ async function examsView(p, label) {
   await p.waitForTimeout(300);
   if (await p.locator(".pv").count()) throw new Error("Esc ne zapre poskusnega izpita");
   await expectVisible(p, "#exams-content .exam-sims .sim-list li", "Tvoje poskusne pole", 8000);
-  // Naša pola (public/our-paper.js openOurPaper): izbirni odgovor z dotikom, rešitve samo na koncu (»Preveri rešitve«).
+  // Naša pola (public/pole/our-paper.js openOurPaper): izbirni odgovor z dotikom, rešitve samo na koncu (»Preveri rešitve«).
   await click(p, "#exam-papers .pp-ours", { wait: 500 });
   await expectVisible(p, ".pv.op [data-op-finish]", "naša pola: Preveri rešitve", 8000);
   if (await p.locator(".pv.op .op-sol, .pv.op [data-op-show]").count()) throw new Error("naša pola: rešitve so vidne pred koncem");
@@ -805,7 +805,7 @@ async function examsView(p, label) {
   await p.waitForTimeout(200);
   if (await p.locator(".pv").count()) throw new Error("Esc ne zapre prenesene pole");
   await p.setViewportSize(size);
-  // Naloga pole, omenjena v klepetu (public/naloga-pole.js): manjkajoča pola → gumbi; nato naša naloga z opombo,
+  // Naloga pole, omenjena v klepetu (public/naloga-pole/naloga-pole.js): manjkajoča pola → gumbi; nato naša naloga z opombo,
   // »Odpri v Evklidovi poli« in izvirnik (napačna pola RIC se ne odpre, prava se odpre).
   await tab(p, "chat");
   await p.fill("#input", "matura mat OR 2024 naloga B4");
@@ -869,7 +869,7 @@ async function games(p, label) {
   await expectVisible(p, "#games-content .gm-portal", "igre po koncu igre");
 }
 
-// Laboratorij (public/laboratorij.js): seznam poskusov, odprt poskus s simulacijo; Nazaj in Esc vrneta na seznam,
+// Laboratorij (public/ucenje/laboratorij.js): seznam poskusov, odprt poskus s simulacijo; Nazaj in Esc vrneta na seznam,
 // »Odpri temo v učbeniku« odpre lekcijo.
 async function lab(p, label) {
   await tab(p, "lab");
@@ -1080,7 +1080,7 @@ async function scan(p, label) {
   await screen(p, `skeniraj-zgodovina-${label}`);
 }
 
-// Predmet v menijih zgoraj (public/subject-switch.js): menjava pod klobukom (meni ostane odprt)
+// Predmet v menijih zgoraj (public/profil/subject-switch.js): menjava pod klobukom (meni ostane odprt)
 // in v meniju profila (meni se zapre); na koncu spet prvotni predmet.
 async function subjectSwitch(p, lbl) {
   await tab(p, "path");
