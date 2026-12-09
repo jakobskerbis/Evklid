@@ -5,8 +5,8 @@ import { systemBlocks } from "./prompt.js";
 import { isHiddenNote } from "./skrite-opombe.js";
 import { mockToolCall, mockToolText } from "./chat-settings.js";
 // Zgornja meja vhoda ob prekinitvi pred message_start (krožni uvoz: meje-ai.js uporablja claude.js le v funkcijah).
-import { systemTokens, messageTokens } from "./meje-ai.js";
-import { jeProdukcija } from "./crypto-polje.js";
+import { systemTokens, messageTokens } from "./poraba/meje-ai.js";
+import { jeProdukcija } from "./varnost/crypto-polje.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 
@@ -122,7 +122,7 @@ export function apiErrorCode(err) {
   if (status === 404) return "404 model ne obstaja";
   if (status === 413) return "413 sporočilo je predolgo";
   if (status === 429) return "429 omejitev porabe";
-  // Predolgo čakanje v vrsti za AI (server/vrsta-ai.js): ista napaka za učenca, koda pove skrbniku, da je vzrok naval.
+  // Predolgo čakanje v vrsti za AI (server/poraba/vrsta-ai.js): ista napaka za učenca, koda pove skrbniku, da je vzrok naval.
   if (status === 529 && err?.vrsta) return "529 preveč hkratnih vprašanj";
   if (status === 529 || /overloaded/i.test(msg)) return "529 Anthropic je preobremenjen";
   return `${status} napaka pri Anthropic`;
@@ -217,7 +217,7 @@ export const supportsFallback = (model) => !/haiku/.test(model);
  * Pretoči odgovor modela.
  * @returns {Promise<{content, text, stopReason, usage, model}>}
  */
-// canRound(round): pred vsakim dodatnim krogom orodij; false = brez novega klica (trda meja AI, server/meje-ai.js).
+// canRound(round): pred vsakim dodatnim krogom orodij; false = brez novega klica (trda meja AI, server/poraba/meje-ai.js).
 // Besedilo pred klicem orodja (j, 17. 11. 2026: »Želi zeleno barvo. Najbolj smiselno je …« v odgovoru): kratek uvod
 // oziroma razmislek se ne prikaže. Daljše besedilo (razlaga z odstavki, formulami ali bloki) ostane, ker je del odgovora.
 export const isPreamble = (s) => {

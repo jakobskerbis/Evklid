@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { withFormulaSubject, symbolsIn } from "../../public/formula-data.js";
-import { checkFormulaSheet, foreignMeanings } from "../../server/lesson-check.js";
-import { formulaSheetSections, FORMULAS_DIR } from "../../server/textbook.js";
+import { checkFormulaSheet, foreignMeanings } from "../../server/vsebina/lesson-check.js";
+import { formulaSheetSections, FORMULAS_DIR } from "../../server/vsebina/textbook.js";
 import { generateTask, optionsAreTex, publicTask } from "../../server/practice/index.js";
 
 const SHEET = `## Števila

@@ -1,4 +1,4 @@
-// Vaja iz testa ali domače naloge, faza 1 (server/vaja-iz-lista.js): razdelitev na naloge in odstranitev osebnih
+// Vaja iz testa ali domače naloge, faza 1 (server/napredek/vaja-iz-lista.js): razdelitev na naloge in odstranitev osebnih
 // podatkov, kandidati brez AI, izbira modela samo s seznama, strani iz meje zapiskov, trda meja AI, seja »list« z
 // našimi nalogami od lažjih k težjim, povzetek po veščinah, »Še ena vaja« brez strani, nič besedila v bazi.
 import test from "node:test";
@@ -9,8 +9,8 @@ import { createApp } from "../../server/app.js";
 import {
   splitTasks, stripPersonal, cleanTaskText, candidatesFor, rankBySubject, sheetSubject, searchText, isHeadLine, cleanPick, codePick, wrapSheet, pickSkills, sheetTokens,
   rateLimiter, studentYear, PICK_SYSTEM, SHEET_TTL_MS, MAX_TASKS, SURE,
-} from "../../server/vaja-iz-lista.js";
-import { LIST, Progress } from "../../server/progress.js";
+} from "../../server/napredek/vaja-iz-lista.js";
+import { LIST, Progress } from "../../server/napredek/progress.js";
 import { fmt } from "../../server/practice/check.js";
 
 // »Vaja iz testa« je privzeto izklopljena (j, 18. 11.); testi jo vklopijo, test zastavice jo izklopi in spet vklopi.

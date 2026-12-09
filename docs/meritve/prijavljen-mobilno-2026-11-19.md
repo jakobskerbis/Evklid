@@ -86,7 +86,7 @@ flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --samo prijav
 ## Za pravo produkcijo pozneje
 
 Najvarneje je uporabiti gosta iz lastnikovega povabila, ki ga poganja ročni delovni tok v GitHub Actions.
-Gost (`gost-…@gost.invalid`, `is_guest = 1`) ni štet v metrikah pilota (`server/rast.js`, `server/pilot-ucinek.js`),
+Gost (`gost-…@gost.invalid`, `is_guest = 1`) ni štet v metrikah pilota (`server/pilot/rast.js`, `server/pilot/pilot-ucinek.js`),
 po odjavi in 30 dneh pa ga `GuestQuota.cleanup()` izbriše. Skripta bi dobila način `--cilj https://evklid.app
 --gost`: odpre `/?gost=<žeton>`, potrdi obvestilo, izmeri iste korake z enakim CPU 4× in Slow 4G (enkrat s pravim
 modelom, nekaj centov) in se na koncu odjavi. Dolge zgodovine tam ni, zato dolgi pogovor ostane lokalna meritev.

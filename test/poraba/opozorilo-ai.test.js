@@ -1,10 +1,10 @@
-// 6. korak priprave na pilot (docs/spremljanje.md): opozorilo o dnevnem strošku AI (server/opozorilo-ai.js) in
+// 6. korak priprave na pilot (docs/spremljanje.md): opozorilo o dnevnem strošku AI (server/poraba/opozorilo-ai.js) in
 // presoja stanja v Straži (scripts/straza.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { startAiCostAlert, mejaUsd, PRIVZETA_MEJA_USD } from "../../server/opozorilo-ai.js";
+import { startAiCostAlert, mejaUsd, PRIVZETA_MEJA_USD } from "../../server/poraba/opozorilo-ai.js";
 
 process.env.STRAZA_URL = "http://127.0.0.1:9";
 const { presojaStanja } = await import("../../scripts/straza.mjs");

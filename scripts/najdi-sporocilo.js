@@ -9,10 +9,10 @@ import "../server/env.js";
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import { BRAND } from "../server/brand.js";
-import { messageCode, parseMessageCode, purgeCachedAnswer, openReport } from "../server/reports.js";
+import { messageCode, parseMessageCode, purgeCachedAnswer, openReport } from "../server/pilot/reports.js";
 import { openMessage } from "../server/db.js";
-import { unseal, openFlag } from "../server/crypto-polje.js";
-import { audit } from "../server/dnevnik-dostopov.js";
+import { unseal, openFlag } from "../server/varnost/crypto-polje.js";
+import { audit } from "../server/varnost/dnevnik-dostopov.js";
 
 const file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`;
 if (!fs.existsSync(file)) {

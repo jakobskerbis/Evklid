@@ -145,7 +145,7 @@ for (const [ime, env] of Object.entries(STIKALA)) process.env[env] = VKLOPI.incl
 delete process.env.EVKLID_PROMPT_PATH;
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
-// Brez mesečnega proračuna: z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus (server/proracun.js) in izid ne bi
+// Brez mesečnega proračuna: z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus (server/poraba/proracun.js) in izid ne bi
 // meril plačljivega paketa, kot ga dobi učenec ob običajni porabi.
 process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 // Sprotni pregled, ki ga ustavi časovna meja, ne zapiše porabe, plačan pa je lahko vseeno: z daljšo mejo se vsak konča in
@@ -155,8 +155,8 @@ const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
 const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../server/claude.js");
-const { callMaxUsd } = await import("../server/meje-ai.js");
-const { normalizeSettings } = await import("../server/settings.js");
+const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
 const { lessonForQuestion, lessonNote } = await import("../server/lekcija-za-vprasanje.js");
 
 // Opus 5.5 razmišljanja ne dovoli izklopiti (server/claude.js quickParams): prostor za razmislek in JSON, napor »medium« kot

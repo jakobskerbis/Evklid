@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { jeProdukcija, zagonBrezKljuca } from "../../server/crypto-polje.js";
+import { jeProdukcija, zagonBrezKljuca } from "../../server/varnost/crypto-polje.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { presojaStanja } from "../../scripts/straza.mjs";
@@ -72,7 +72,7 @@ test("/healthz/stanje: sifriranje true s ključem; Straža pade samo ob false", 
 // Kvote gostov (server/accounts/guest.js guestNet): s ključem podatkov je omrežje v bazi HMAC, ki ga brez ključa ni
 // mogoče obrniti s preizkušanjem vseh naslovov IPv4; brez ključa (razvoj) ostane sha256 kot prej.
 test("netHash: s ključem HMAC (stabilen, drugačen od sha256), brez ključa sha256 kot prej", async () => {
-  const { netHash } = await import("../../server/crypto-polje.js");
+  const { netHash } = await import("../../server/varnost/crypto-polje.js");
   const nodeCrypto = await import("node:crypto");
   const prej = { k: process.env.EVKLID_DATA_KEY, o: process.env.EVKLID_DATA_KEYS_OLD };
   try {

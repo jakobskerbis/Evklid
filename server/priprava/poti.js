@@ -4,21 +4,21 @@
 // 404, tudi za obstoječ id. Brez AI in brez razčlenjevanja (PR 3). Vsebine (naslov, ime datoteke, izvirnik) ne gredo
 // v dnevnik strežnika.
 import express from "express";
-import { seal, unseal } from "../crypto-polje.js";
-import { cleanText } from "../settings.js";
+import { seal, unseal } from "../varnost/crypto-polje.js";
+import { cleanText } from "../accounts/settings.js";
 import { danIzbrisa } from "./ciscenje.js";
 import { uvoziVNiti, preberiVir, NapakaUvoza } from "./uvoz.js";
 import { shraniIzseke, razrezi, VRSTE, izbrisiPostavkeVira } from "./izseki.js";
 import { zemljevid } from "./teme.js";
 import { sestaviNacrt, ocenaTeme, OPRAVLJENO_NALOG } from "./nacrt.js";
-import { STANJE_OCENE, LIST } from "../progress.js";
-import { rateLimiter } from "../vaja-iz-lista.js";
+import { STANJE_OCENE, LIST } from "../napredek/progress.js";
+import { rateLimiter } from "../napredek/vaja-iz-lista.js";
 import { razloziTemo, preveriRazlago, izberiIzseke, rezervaRazlage, odtisIzsekov, sporociloRazlage } from "./postavke.js";
 import { lokalnaVrsta } from "../nujno.js";
-import { getTopic } from "../curriculum.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { hasGenerator } from "../practice/index.js";
-import { nowParts } from "../schedule.js";
-import { readNotePhoto, readReserveUsd, pageLimit, pagesUsed, takePage, givePage, nextMonth } from "../zapiski.js";
+import { nowParts } from "../orodja/schedule.js";
+import { readNotePhoto, readReserveUsd, pageLimit, pagesUsed, takePage, givePage, nextMonth } from "../orodja/zapiski.js";
 import { nujnoZa } from "../nujno.js";
 import { AI_JSON } from "../ai-oznaka.js";
 import {
@@ -444,7 +444,7 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
   });
 
   // Branje z modelom (PR 3b): fotografija vira ali skenirane strani PDF (največ SKEN_NAENKRAT na zahtevek; slike strani
-  // naredi sken.js v ločeni niti). Isto branje kot »Moji zapiski« (server/zapiski.js readNotePhoto: prepis brez
+  // naredi sken.js v ločeni niti). Isto branje kot »Moji zapiski« (server/orodja/zapiski.js readNotePhoto: prepis brez
   // popravkov, imena → [ime], zavrnitev neučnih fotografij, zastavica stiske), ista mesečna meja strani (STRANI, ena
   // slika = ena stran) in trda meja AI. Prepisi se shranijo šifrirano (priprava_prepisi), izseki iz njih imajo oznako AI.
   // Že prebrane strani se ne berejo znova (brez stroška); fotografijo prebere znova ?znova=1, slabši izid (neučno,

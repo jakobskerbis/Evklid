@@ -9,8 +9,8 @@ import { spawnSync } from "node:child_process";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import { startupFiles } from "../../server/jedro/startup-files.js";
-import { shell } from "../../server/textbook-print.js";
-import { pdfTemplateHash, PDF_MERGE_VERSION, PDF_AI_MARK_VERSION } from "../../server/ucbenik-pdf.js";
+import { shell } from "../../server/vsebina/textbook-print.js";
+import { pdfTemplateHash, PDF_MERGE_VERSION, PDF_AI_MARK_VERSION } from "../../server/vsebina/ucbenik-pdf.js";
 import { AI_HEAD, IPTC_AI, PDF_AI_INFO, PDF_AI_XMP } from "../../server/ai-oznaka.js";
 import SL from "../../public/ai-oznaka/sl.js";
 import MAIN from "../../public/i18n/sl.js";
@@ -116,7 +116,7 @@ test("tisk: strani z lekcijami in gradivi imajo meta oznako AI, pdfTemplateHash 
   // naslednji zagon »PDF učbenika« vse izdela znova enkrat (samo čas CI).
   assert.equal(PDF_AI_MARK_VERSION, 1);
   assert.equal(PDF_MERGE_VERSION, 2);
-  assert.match(fs.readFileSync(path.join(ROOT, "server", "ucbenik-pdf.js"), "utf8"), /sha\(JSON\.stringify\(\[pdfTemplateHash\(\), id, x\.label, body, PDF_AI_MARK_VERSION\]\)\)/);
+  assert.match(fs.readFileSync(path.join(ROOT, "server", "vsebina", "ucbenik-pdf.js"), "utf8"), /sha\(JSON\.stringify\(\[pdfTemplateHash\(\), id, x\.label, body, PDF_AI_MARK_VERSION\]\)\)/);
   await withApp({}, async ({ req }) => {
     const book = await req("GET", "/ucbenik/MAT-OS-8");
     assert.equal(book.status, 200);

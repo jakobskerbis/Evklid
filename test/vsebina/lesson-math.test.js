@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkArithmetic, normalizeTex, evaluate } from "../../server/lesson-math.js";
-import { checkLessonSource } from "../../server/lesson-check.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
 
 const one = (tex) => checkArithmetic(`## Razlaga\n$${tex}$\n`);
 

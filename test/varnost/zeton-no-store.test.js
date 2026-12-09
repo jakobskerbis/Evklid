@@ -1,6 +1,6 @@
 // Strani z žetonom ali kodo v poizvedbi (POLJA_ZETONA v server/app.js in public/sw.js) dobijo Cache-Control: no-store,
 // da jih brskalnikov predpomnilnik HTTP ne hrani pod polnim naslovom z žetonom. Vsebina, preusmeritve in ETag ostanejo;
-// strani brez žetona ostanejo nespremenjene (no-cache + ETag). Velja tudi za stran za prijavo skupnega gesla (server/gate.js).
+// strani brez žetona ostanejo nespremenjene (no-cache + ETag). Velja tudi za stran za prijavo skupnega gesla (server/accounts/gate.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -72,7 +72,7 @@ test("strežnik: stran s poljem žetona v poizvedbi → no-store, vsebina, statu
     assert.equal(o.headers.get("cache-control"), "no-store");
   }));
 
-test("strežnik s skupnim geslom (server/gate.js): stran za prijavo, /?geslo= in strani po prijavi z žetonom → no-store", () =>
+test("strežnik s skupnim geslom (server/accounts/gate.js): stran za prijavo, /?geslo= in strani po prijavi z žetonom → no-store", () =>
   streznik(
     async (base) => {
       const napacno = await get(base, "/?geslo=narobe&reset=ZZTOK");

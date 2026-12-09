@@ -7,8 +7,8 @@ import path from "node:path";
 import vm from "node:vm";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { printPage, printSignature, renderMd, unitTopics } from "../../server/textbook-print.js";
-import { getPath } from "../../server/curriculum.js";
+import { printPage, printSignature, renderMd, unitTopics } from "../../server/vsebina/textbook-print.js";
+import { getPath } from "../../server/vsebina/curriculum.js";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const KEY = "MAT-OS-8";

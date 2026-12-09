@@ -16,7 +16,7 @@
 // - največ NA_DAN enot na dan; kar ne gre v načrt, je našteto v nePrideNaVrsto (najprej odpade ponovitev, nato vaja);
 // - tema brez nalog v Vadnici (ni preverljiva s kodo): enota »zapiski« (preberi izseke), največ ena na dan, za
 //   preverljivimi enotami; ko učenec označi zapiske kot prebrane, je opravljena; ne šteje v pripravljenost.
-import { RULES, topicScore } from "../progress.js";
+import { RULES, topicScore } from "../napredek/progress.js";
 
 export const NA_DAN = 3;
 export const BREZ_DATUMA_DNI = 7;

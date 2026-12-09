@@ -1,15 +1,15 @@
 // Marža vedno ≥ 75 % (j 2026-11-06 6:40): strošek AI nikoli ne preseže 25 % plačila, za vsak paket in način;
-// brezplačni paketi imajo nizko stalno mejo. Meje se uveljavijo na strežniku (server/meje-ai.js, server/usage.js).
+// brezplačni paketi imajo nizko stalno mejo. Meje se uveljavijo na strežniku (server/poraba/meje-ai.js, server/poraba/usage.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 import { costUsd, modeParams } from "../../server/claude.js";
-import { aiCapRows, nopayRows, callMaxUsd, replyReserveUsd, systemTokens, messageTokens, priceOf, FALLBACK_MODES } from "../../server/meje-ai.js";
+import { aiCapRows, nopayRows, callMaxUsd, replyReserveUsd, systemTokens, messageTokens, priceOf, FALLBACK_MODES } from "../../server/poraba/meje-ai.js";
 import { planGuarantee, planByKey, PLANS, COST, guaranteeUsd, aiCapFromEur, passCapUsd, giftGuarantee, VAT_RATE, VAT_MAX } from "../../server/accounts/plans.js";
 import { creditUsdFor } from "../../server/placila/krediti.js";
-import { licenceAiCapUsd, defaultAiCapUsd, maxAiCapUsd } from "../../server/schools.js";
+import { licenceAiCapUsd, defaultAiCapUsd, maxAiCapUsd } from "../../server/accounts/schools.js";
 
 const withEnv = (vars, fn) => {
   const old = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));

@@ -1,11 +1,11 @@
 # Learning material types (gradiva)
 
 j's brief point 7 (2026-10-30), design doc »Evklid Osebno poleg šolske licence«, table »Vrste gradiv«.
-English on purpose: agents read this file. Code: `server/gradiva.js`, `server/govor.js`, `public/gradiva.js`.
+English on purpose: agents read this file. Code: `server/vsebina/gradiva.js`, `server/vsebina/govor.js`, `public/gradiva.js`.
 
 ## Access
 
-One function decides: `canUse(student, vrsta, topicId)` in `server/gradiva.js`. `free` types (made from
+One function decides: `canUse(student, vrsta, topicId)` in `server/vsebina/gradiva.js`. `free` types (made from
 the free textbook text, no cost) are for everyone; topic materials follow `lessonInteractive` from
 `server/placila/pravice.js` (school licence: its subjects and grades; Osebno: all); the weak-topic
 worksheet is Osebno only. Locked materials are hidden in the lesson; offers belong to the offers work (brief point 3).
@@ -20,7 +20,7 @@ worksheet is Osebno only. Locked materials are hidden in the lesson; offers belo
 | Past NPZ / matura | links only | RIC holds all rights (»© Državni izpitni center, vse pravice pridržane« on every paper), so papers are linked on ric.si, never copied. The timed mock exam (PR #125) uses our own tasks in the RIC format | everyone |
 | Home experiment (`poskus`), real-life project (`projekt`) | built; first batch 6 experiments + 4 projects (FIZ/KEM/NAR, 2026-11-04) | `content/gradiva/<vrsta>/<POT>/<tema>.md` | as topic materials |
 | Short video from a simulation (`video`) | built; first batch 4 videos (2026-11-04) | script `content/gradiva/video/<POT>/<tema>.md` drives an existing simulation, captions read aloud | as topic materials |
-| Live class quiz (`server/kviz.js`, `public/kviz.js`) | built | same task generators; teacher runs it on the projector from the class card, class members join in Lige | teachers free, only members of that class can join |
+| Live class quiz (`server/igre/kviz.js`, `public/kviz.js`) | built | same task generators; teacher runs it on the projector from the class card, class members join in Lige | teachers free, only members of that class can join |
 
 ## Live class quiz
 

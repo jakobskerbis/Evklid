@@ -13,7 +13,7 @@
 // Neuspeh (napaka razčlenjevanja) ne ustavi ničesar: datoteka gre nespremenjena.
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import { jeProdukcija } from "../crypto-polje.js";
+import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 export const skrciVklopljeno = (env = process.env) => env.EVKLID_SKRCI === "1" || (env.EVKLID_SKRCI !== "0" && jeProdukcija(env));
 

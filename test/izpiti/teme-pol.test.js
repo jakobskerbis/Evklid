@@ -1,15 +1,15 @@
-// Teme delov nalog naših pol (content/exam-papers/teme/<id>.json, server/our-papers.js ourPaperTopicTags): vsak del
+// Teme delov nalog naših pol (content/exam-papers/teme/<id>.json, server/izpiti/our-papers.js ourPaperTopicTags): vsak del
 // vsake pole ima oznako (tema ali null), tema obstaja, je iz predmeta in stopnje izpita in ima vajo (gumb »Vadi«);
 // paperTopics (šibke točke, pola na čas) uporabi oznake namesto ugibanja po besedah.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { loadOurPaper, ourPaperIds, ourPaperTopicTags, OUR_PAPERS_DIR } from "../../server/our-papers.js";
+import { loadOurPaper, ourPaperIds, ourPaperTopicTags, OUR_PAPERS_DIR } from "../../server/izpiti/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { hasGenerator } from "../../server/practice/index.js";
-import { paperTopics } from "../../server/weaknesses.js";
+import { paperTopics } from "../../server/napredek/weaknesses.js";
 
 // Poti učnega načrta, iz katerih so lahko teme izpita (NPZ6 samo 6. razred, NPZ9 6.–9. razred, matura 1.–4. letnik in
 // snov OŠ, ki je v SŠ ni kot svoje teme, npr. odstotni račun, razmerje, mikroskop).

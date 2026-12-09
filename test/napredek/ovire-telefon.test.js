@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { nextLevel } from "../../server/level-up.js";
+import { nextLevel } from "../../server/napredek/level-up.js";
 import { createRequire } from "node:module";
 import SL from "../../public/i18n/sl.js";
 

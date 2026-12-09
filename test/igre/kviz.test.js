@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Kvizi, KVIZ, hostView, playerView } from "../../server/kviz.js";
+import { Kvizi, KVIZ, hostView, playerView } from "../../server/igre/kviz.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon"; // samo številski odgovori (z enoto)
 const CHOICE = "NAR-OS-6/mikroskop-in-celica"; // samo izbira

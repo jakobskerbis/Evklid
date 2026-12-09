@@ -1,4 +1,4 @@
-// Gradiva ob lekciji: povzetek na eni strani, kratek video in delovni list za tisk z rešitvami (strežnik: server/gradiva.js).
+// Gradiva ob lekciji: povzetek na eni strani, kratek video in delovni list za tisk z rešitvami (strežnik: server/vsebina/gradiva.js).
 import { t } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
 import { zavrzi } from "./odgovor.js";
@@ -39,7 +39,7 @@ function say(root, msg) {
 // naložimo s prijavo trenutne seje in jo zapišemo vanj (base: poti do slogov in KaTeX).
 export async function openPrintable(url, onError, headers = {}) {
   // V aplikaciji (spletna stran v WebView, mobile/src/app/web.tsx) novih oken in tiska ni. Strežnik po enakih
-  // pravilih dostopa izdela stran in vrne povezavo za 10 minut (server/gradiva.js, ?povezava=1); aplikacija jo
+  // pravilih dostopa izdela stran in vrne povezavo za 10 minut (server/vsebina/gradiva.js, ?povezava=1); aplikacija jo
   // odpre v brskalniku telefona (Chrome), kjer »Shrani kot PDF« dela (j, 17. 11. 2026). Starejša aplikacija
   // (brez zastavice EvklidNative.tisk) jo odpre kar tu.
   const inApp = / EvklidApp\//.test(navigator.userAgent);
@@ -111,7 +111,7 @@ export function wireGradiva(root, studentId) {
 }
 
 // --- kratek video iz simulacije ---
-// Scenarij (server/gradiva-vsebina.js) ima prizore ob času t: podnapis, ki ga glas prebere, in dejanja
+// Scenarij (server/vsebina/gradiva-vsebina.js) ima prizore ob času t: podnapis, ki ga glas prebere, in dejanja
 // v simulaciji (nastavi drsnik, klikni gumb). Ko je branje vklopljeno, čas čaka, da glas konča stavek.
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 

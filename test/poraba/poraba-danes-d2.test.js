@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 import { MODEL_DEEP } from "../../server/claude.js";
 
 // Ujame besedilo stavkov, ki jih Usage pripravi, da preverimo njihov načrt.

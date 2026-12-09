@@ -175,7 +175,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
 // Nikoli vpisana vrednost, nikoli po »Pokaži rešitev«, ponovni poskusi ne štejejo.
 export const LAB_PREVERJENO = "evklid:lab-preverjeno";
 // Tema za šibke točke po poskusu: le teme, kjer sklep in račun res preverjata snov teme (pregled 3); poskus brez vnosa
-// ali učenec, ki nobene teh tem nima na svoji ravni šolanja (rang > 2, server/laboratorij.js), ne pošlje nič.
+// ali učenec, ki nobene teh tem nima na svoji ravni šolanja (rang > 2, server/orodja/laboratorij.js), ne pošlje nič.
 export const SIBKE_TEME = {
   "lab-titracija": ["KEM-SS-2/titracija", "KEM-OS-8/nevtralizacija-in-soli"],
   "lab-ohm": ["FIZ-OS-9/upor-in-ohmov-zakon", "FIZ-SS-2/elektricni-tok"],
@@ -195,7 +195,7 @@ const kratekId = (t) => {
   return x.toString(36);
 };
 // Telo za tool-check iz dogodka: x = poskus s seznama Laboratorija ({ key, topics: [{ id, rank }] }, najbližja tema prva).
-// item je stalen id vprašanja (»ohm:sklep:1x2y3z«, »ohm:racun«) v znakih TOOL_ITEM (server/weaknesses.js).
+// item je stalen id vprašanja (»ohm:sklep:1x2y3z«, »ohm:racun«) v znakih TOOL_ITEM (server/napredek/weaknesses.js).
 export function sibkaTocka(x, detail) {
   const dovoljene = SIBKE_TEME[x?.key], ok = detail?.ok;
   if (!dovoljene || typeof ok !== "boolean") return null;

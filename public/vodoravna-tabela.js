@@ -1,7 +1,7 @@
 // Vodoravna tabela: oznaka v prvem stolpcu, ena vrstica vrednosti in vsaj 6 stolpcev (relativne atomske mase,
 // gostote snovi, predpone, vrednosti x | 1 | 2 | …). Na telefonu bi se pomikala vstran (KEM-SS: 934 px pri 360 px),
 // zato jo izrišemo kot stolpce, ki se prelomijo v več vrstic; na širokem zaslonu je videti kot tabela (j: nič se ne
-// pomika vstran, nikjer). Uporabljata jo aplikacija (public/rich.js) in tisk (server/textbook-print.js).
+// pomika vstran, nikjer). Uporabljata jo aplikacija (public/rich.js) in tisk (server/vsebina/textbook-print.js).
 // inner: notranjost <table> z že izrisanimi formulami. Vrne HTML ali null, če tabela ni vodoravna.
 const VRSTICA = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
 const CELICA = /<(td|th)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g;
@@ -50,7 +50,7 @@ export function obrnjenaTabela(inner) {
 
 // Tabela s tremi ali več stolpci (Telo | Površina | Prostornina, Skupina | Formula | Končnica | Primer): vsaka celica
 // dobi ime svojega stolpca (data-label), da se na telefonu vrstica zloži v kartico »ime stolpca nad vrednostjo«
-// (list formul: public/graph.css, tisk: server/textbook-print.js). Vrne novo notranjost ali null.
+// (list formul: public/graph.css, tisk: server/vsebina/textbook-print.js). Vrne novo notranjost ali null.
 // Besedilo celice je že HTML (& in < sta ubežana); v atributu ubežimo še narekovaj. Ostanek oznake po odstranjevanju
 // (npr. »<scr<b>ipt«) ne sme ostati: vsak preostali < ali > ubežimo.
 const ATRIBUT = (s) => s.replace(/"/g, "&quot;");

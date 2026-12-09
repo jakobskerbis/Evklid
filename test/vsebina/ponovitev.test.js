@@ -3,8 +3,8 @@
 // razdelek se ne šteje v mejo besed in v aplikaciji ostane en korak.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkLessonSource } from "../../server/lesson-check.js";
-import { parseLesson } from "../../server/textbook.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
+import { parseLesson } from "../../server/vsebina/textbook.js";
 import { lessonSteps } from "../../public/lesson-steps.js";
 
 const ID = "MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje";

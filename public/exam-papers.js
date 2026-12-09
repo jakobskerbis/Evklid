@@ -2,7 +2,7 @@
 // (level-picker.js): šola → izpit → predmet → (matematika na maturi: raven) → leta in roki.
 // follow: šola, izpit in predmet sledijo čipom na vrhu razdelka (j, 12. 11.: ista izbira ni dvakrat na strani);
 // »Druge pretekle pole« odpre celotno izbiro (npr. pole druge šole).
-// Katalog (server/exam-papers-si.js) ima samo povezave na ric.si: pole so last Državnega izpitnega centra,
+// Katalog (server/izpiti/exam-papers-si.js) ima samo povezave na ric.si: pole so last Državnega izpitnega centra,
 // zato jih ne kopiramo in ne prenašamo; vsaka povezava odpre dokument na ric.si v novem zavihku.
 import { t } from "./i18n-osnova.js";
 import { icon } from "./icons.js";

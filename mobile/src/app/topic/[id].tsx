@@ -17,7 +17,7 @@ import { Banner, Body, Button, Card, Chip, ErrorView, Icon, Loading, ProgressBar
 import { appDevice, ReportSheet } from "@/components/ReportSheet";
 
 // Vrste vprašanj »Preveri se« (public/preveri-se.js). Aplikacija pošlje glavo x-app-kviz (src/lib/api.ts), zato
-// strežnik pošlje tudi vpis števila in razvrščanje; starejše različice dobijo samo izbiro (server/textbook.js).
+// strežnik pošlje tudi vpis števila in razvrščanje; starejše različice dobijo samo izbiro (server/vsebina/textbook.js).
 type ChoiceCheck = { type?: undefined; q: string; options: string[]; correct: number; why?: string; optionWhy?: string[] };
 type NumberCheck = { type: "stevilo"; q: string; answer: string; value: number; tol: number; unit: string; wrong: { answer: string; value: number; tol?: number; why: string }[]; why?: string };
 type OrderCheck = { type: "razvrsti"; q: string; items: string[]; shown: number[]; why?: string };
@@ -112,7 +112,7 @@ export default function Topic() {
         {L.unit ? <Text style={{ color: th.muted, fontWeight: "600" }}>{L.unit}</Text> : null}
         <Title size={26}>{L.name}</Title>
         {L.goals ? <Body muted>{L.goals}</Body> : null}
-        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/reports.js). */}
+        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/pilot/reports.js). */}
         <Pressable
           onPress={() => setReporting(true)}
           disabled={reported}

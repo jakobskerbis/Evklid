@@ -5,15 +5,15 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { SYSTEM_IDS, SCHOOL_SYSTEMS, gradesOf, gradeInfo, systemForCountry, defaultGrade, brezUcnegaNacrta } from "../../public/regions.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
-import { listPaths, pathKeyFor, getTopic, topicOrder, baseTopicIds, pathLabelFor } from "../../server/curriculum.js";
+import { listPaths, pathKeyFor, getTopic, topicOrder, baseTopicIds, pathLabelFor } from "../../server/vsebina/curriculum.js";
 import { hasGenerator, generateTask } from "../../server/practice/index.js";
-import { normalizeSettings } from "../../server/settings.js";
-import { nextLevel, levelUpSuggestion } from "../../server/level-up.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
+import { nextLevel, levelUpSuggestion } from "../../server/napredek/level-up.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
-import { lessonView, listBooks } from "../../server/textbook.js";
+import { lessonView, listBooks } from "../../server/vsebina/textbook.js";
 import { plansFor, currencyForCountry, planByKey, REGIONAL_PRICES } from "../../server/accounts/plans.js";
 import { pickEncoding } from "../../server/jedro/compress.js";
-import { Progress } from "../../server/progress.js";
+import { Progress } from "../../server/napredek/progress.js";
 
 test("every grade of every school system has a learning path in every school subject", () => {
   for (const id of SYSTEM_IDS.filter((x) => x !== "SI")) {
@@ -230,7 +230,7 @@ test("Austria: 1. Klasse is the 5th year of school, 8. Klasse the 12th; path nam
 });
 
 test("school track follows each system's secondary-school start; exam prep flag matches the exam data; back to SI resets foreign grades", async () => {
-  const { EXAMS } = await import("../../server/exam-data.js");
+  const { EXAMS } = await import("../../server/izpiti/exam-data.js");
   const track = (sys, level) => normalizeSettings({ school_system: sys, curriculum_level: level }).educational_track;
   // Isto kot pred 25. 11. 2026 za AT in DE: AT 5. Klasse in DE Klasse 10 sta srednja šola.
   assert.equal(track("AT", "4. Klasse"), "OSNOVNA_SOLA");

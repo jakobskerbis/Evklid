@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { buildSystemPrompt } from "../server/prompt.js";
 import { streamReply, isMockMode, costUsd } from "../server/claude.js";
-import { normalizeSettings } from "../server/settings.js";
+import { normalizeSettings } from "../server/accounts/settings.js";
 import { SETTINGS_TOOLS } from "../server/chat-settings.js";
 import { createStreamFilter, stripMeta } from "../server/meta.js";
 import { presolve, withNote, codeFindings } from "../server/live-check.js";

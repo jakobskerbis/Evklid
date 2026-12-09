@@ -1,6 +1,6 @@
 // Kratke povezave na javne strani in prijazna stran 404 (pregled celotne aplikacije, 17. 11. 2026).
 // - /pogoji, /zasebnost, /starsi, /garancija, /odstop: preusmeritev na .html (poizvedba, npr. ?vir=…, ostane), tako da
-//   števec obiskov (pilot.js, rast.js) šteje isto stran kot prej. /sole ima svojo pot (server/sole.js).
+//   števec obiskov (pilot.js, rast.js) šteje isto stran kot prej. /sole ima svojo pot (server/accounts/sole.js).
 // - Neznana pot: stran v slogu aplikacije namesto Expressovega »Cannot GET«; /api dobi JSON, drugo kratko besedilo.
 import { BRAND } from "../brand.js";
 
@@ -10,7 +10,7 @@ export const KRATKE_POTI = { "/pogoji": "/pogoji.html", "/zasebnost": "/zasebnos
 
 // Naslovi, ki jih kdo nareka ali napiše v opis profila (»evklid.app/prijava«), vodijo na del strani (P8). 302, ne 301:
 // cilj je sidro, ki se lahko spremeni, brskalnik pa 301 hrani brez roka. Samo GET: POST /prijava ostane vratom z geslom
-// (server/gate.js), ki so pred temi potmi in GET /prijava tam preusmerijo na začetek.
+// (server/accounts/gate.js), ki so pred temi potmi in GET /prijava tam preusmerijo na začetek.
 export const KRATKA_SIDRA = { "/prijava": "/#prijava", "/registracija": "/#registracija", "/cenik": "/o-evklidu#cene", "/cene": "/o-evklidu#cene" };
 
 export function mountShortLinks(app) {

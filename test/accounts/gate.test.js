@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
-import { passwordGate, gateNeeded } from "../../server/gate.js";
+import { passwordGate, gateNeeded } from "../../server/accounts/gate.js";
 
 async function withServer(fn, { trustProxy = false } = {}) {
   const app = express();
@@ -94,7 +94,7 @@ test("ugibanje gesla: Basic šteje napake, X-Forwarded-For ne pomaga", () => wit
 }));
 
 test("ugibanje gesla: skupna meja velja tudi za različne naslove (za posrednikom)", () => withServer(async (base) => {
-  const { GATE_FAILS_ALL, GATE_FAILS_IP } = await import("../../server/gate.js");
+  const { GATE_FAILS_ALL, GATE_FAILS_IP } = await import("../../server/accounts/gate.js");
   const prijava = await fetch(base + "/api/x", { headers: basic("skrivno geslo") });
   assert.equal(prijava.status, 200);
   const piskotek = cookieOf(prijava);

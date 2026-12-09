@@ -9,7 +9,7 @@ import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import { createZdravje } from "../../server/jedro/zdravje.js";
 import { isPilotParent, pilotEndMs, pilotLastDay, pilotDaysLeft, PILOT_DO_DEFAULT } from "../../server/accounts/pilot-meja.js";
-import { inviteHash } from "../../server/vabila-kode.js";
+import { inviteHash } from "../../server/accounts/vabila-kode.js";
 import { guaranteeUsd, subscriptionCeiling, detailedShare, explanationsFor } from "../../server/accounts/plans.js";
 
 const DAY = 86400000;
@@ -137,7 +137,7 @@ test("prehod leta na strežniku: član ostane član, mesečna meja in zaklep sto
     store.db.prepare("INSERT INTO usage (student_id, model, kind, cost_usd, parent_id) VALUES (?, 'claude-haiku-5-5', 'chat', 500, ?)").run(kid.id, pid);
     assert.equal(await ask(call, kid.id), 429, "decembrska meja je porabljena");
 
-    // 1. 1. 2027. Porabo meseca strežnik šteje po uri baze (SQLite date('now','start of month'), server/usage.js),
+    // 1. 1. 2027. Porabo meseca strežnik šteje po uri baze (SQLite date('now','start of month'), server/poraba/usage.js),
     // ki je test ne more vbrizgati; prehod meseca na tej strani zato ponazori premik decembrske porabe pred začetek
     // meseca po uri baze. Ključ zaklepa, članstvo in zadnji dan gredo po vbrizganem času.
     t.mock.timers.setTime(at("2027-01-01T12:00:00Z"));

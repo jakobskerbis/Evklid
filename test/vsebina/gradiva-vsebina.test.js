@@ -4,8 +4,8 @@ import fs from "node:fs";
 
 // Napisana gradiva iz testnih primerov (učenci jih ne vidijo).
 process.env.EVKLID_GRADIVA = new URL("../fixtures/gradiva", import.meta.url).pathname;
-const { checkGradivo, gradivaFor, gradivoPage, videoFor, seconds, parseGradivo } = await import("../../server/gradiva-vsebina.js");
-const { mountGradiva, authoredMap } = await import("../../server/gradiva.js");
+const { checkGradivo, gradivaFor, gradivoPage, videoFor, seconds, parseGradivo } = await import("../../server/vsebina/gradiva-vsebina.js");
+const { mountGradiva, authoredMap } = await import("../../server/vsebina/gradiva.js");
 const { default: express } = await import("express");
 const { openDb } = await import("../../server/db.js");
 const { createApp } = await import("../../server/app.js");

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildSystemPrompt, systemBlocks, SPLIT_MARKER } from "../../server/prompt.js";
 import { readFileSync } from "node:fs";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 test("static part of the prompt is identical for every student and goes first", () => {
   const a = buildSystemPrompt({ settings: normalizeSettings({ subject: "FIZ", curriculum_level: "2. letnik" }), studentName: "Zarja", weaknesses: ["ulomki z neznanko"] });
@@ -18,7 +18,7 @@ test("static part of the prompt is identical for every student and goes first", 
   assert.equal(db.cache_control, undefined);
   // Vse nastavitve so v drugem bloku, v prvem ni nobenega vstavljenega podatka.
   assert.doesNotMatch(sa.text, /Zarja|Tilen|ulomki z neznanko|Mejoza|Ime učenca:/);
-  // Ime ne gre k ponudniku AI (server/ime-oznaka.js): v promptu je samo oznaka.
+  // Ime ne gre k ponudniku AI (server/varnost/ime-oznaka.js): v promptu je samo oznaka.
   assert.match(da.text, /Ime učenca: `\{\{IME\}\}`/);
   assert.doesNotMatch(da.text + db.text, /Zarja|Tilen/);
   assert.match(da.text, /šibke točke učenca: ulomki z neznanko/);

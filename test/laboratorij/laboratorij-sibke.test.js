@@ -6,12 +6,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { sibkaTocka, LAB_PREVERJENO, SIBKE_TEME } from "../../public/sim/lab.js";
 import { labExperiments } from "../../public/sim/katalog.js";
-import { labList } from "../../server/laboratorij.js";
-import { getTopic } from "../../server/curriculum.js";
-import { TOOL_DAY_MAX } from "../../server/weaknesses.js";
+import { labList } from "../../server/orodja/laboratorij.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
+import { TOOL_DAY_MAX } from "../../server/napredek/weaknesses.js";
 import { playwright, serve, odpri, meriOhm } from "./laboratorij-pomoc.js";
 
-const TOOL_ITEM = /^[A-Za-z0-9_:.\/-]{1,80}$/; // server/weaknesses.js
+const TOOL_ITEM = /^[A-Za-z0-9_:.\/-]{1,80}$/; // server/napredek/weaknesses.js
 
 test("weak-point topics: only listed topics of the experiment, on the student's own school level", () => {
   const poskusi = new Map(labExperiments().map((x) => [x.key, x]));

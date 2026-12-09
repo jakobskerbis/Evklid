@@ -17,11 +17,11 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { temaZVajo } from "../server/vaja-po-razlagi.js";
-import { normalizeSettings } from "../server/settings.js";
+import { normalizeSettings } from "../server/accounts/settings.js";
 import { generateTask, publicTask } from "../server/practice/index.js";
 import { checkAnswer, fmt } from "../server/practice/check.js";
-import { schoolYear } from "../server/games.js";
-import { getTopic, pathKeyFor } from "../server/curriculum.js";
+import { schoolYear } from "../server/igre/games.js";
+import { getTopic, pathKeyFor } from "../server/vsebina/curriculum.js";
 
 export const NABOR = "test/fixtures/instruktor-vaja/primeri.json";
 

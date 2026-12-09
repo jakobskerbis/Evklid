@@ -1,5 +1,5 @@
 // »Kaj še ne znam« (P1-8, 2. del; načrt treh prioritet, j 25. 11. 2026: na vrhu Napredka). Šibke teme iz vseh virov
-// (server/weaknesses.js, GET /api/students/:id/vrzeli) z dokazom, koliko napak in kje, ter z gumboma »Vadi« (naloga iz
+// (server/napredek/weaknesses.js, GET /api/students/:id/vrzeli) z dokazom, koliko napak in kje, ter z gumboma »Vadi« (naloga iz
 // Vadnice: ustvari jo generator, preveri koda, rezultat gre nazaj v šibke točke) in »Ponovi lekcijo«. Ročno vnesene
 // šibke točke ostanejo kot oznake v #weak-list. Nadomesti prejšnji seznam samodejnih šibkih tem v public/app.js
 // (loadProgress), ki je kazal le ime teme.

@@ -82,7 +82,7 @@ function limitBar(pct) {
   return `<span class="um-bar ${cls}" title="${t("meter.limitPct", { pct })}" role="img" aria-label="${t("meter.limitPct", { pct })}"><i style="width:${Math.max(v, pct > 0 ? 3 : 0)}%"></i></span>`;
 }
 
-// Predlog meje in cene (besedila pripravi strežnik, server/advice.js).
+// Predlog meje in cene (besedila pripravi strežnik, server/poraba/advice.js).
 function adviceHtml(a) {
   if (!a) return "";
   const e = a.economy;
@@ -98,7 +98,7 @@ function adviceHtml(a) {
   </section>`;
 }
 
-// Mesečni proračun API (server/proracun.js): poraba, raven modelov, znesek in dodani kredit.
+// Mesečni proračun API (server/poraba/proracun.js): poraba, raven modelov, znesek in dodani kredit.
 const LEVEL_KEY = { "-1": "meter.levelStop", 0: "meter.levelSave", 1: "meter.levelNormal", 2: "meter.levelMore", 3: "meter.levelMax" };
 const usd = (x) => (x || 0).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function budgetHtml(b) {

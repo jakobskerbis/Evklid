@@ -346,7 +346,7 @@ async function casScan(text, sol) {
   return { ok: null };
 }
 import { languagePrompt } from "./prompt.js";
-import { imageCallReserveUsd, callMaxUsd } from "./meje-ai.js";
+import { imageCallReserveUsd, callMaxUsd } from "./poraba/meje-ai.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 // Branje matematike z rokopisa zahteva natančen model; ena fotografija je ~1500 žetonov.

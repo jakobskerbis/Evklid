@@ -4,7 +4,7 @@ Zbrano 28. 10. 2026 s spletnim iskanjem. Strani fakultet v tem okolju niso bile 
 
 Stanje 28. 10. 2026 popoldne: vseh 44 programov je preverjenih po uradnih predmetnikih fakultet (2. in 3. krog spodaj). Prvi krog je ostal le kot zgodovina.
 
-Podatki v aplikaciji: `server/university-extra.js` (ustvarjen s `scripts/uvozi-fakultete.py`).
+Podatki v aplikaciji: `server/vsebina/university-extra.js` (ustvarjen s `scripts/uvozi-fakultete.py`).
 
 ## Sklop ul-bf-bio – v aplikaciji
 

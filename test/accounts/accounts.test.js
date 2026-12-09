@@ -240,7 +240,7 @@ test("daily tutor questions: the plan's limit is the floor, the AI budget raises
       await registerVerified(trial, calls, "meja@preizkus.si");
       const first = await askAll(trial, 4);
       assert.deepEqual(first, [200, 200, 200, 429]);
-      // S proračunom (200 $, malo učencev): preizkus ima nizko stalno mejo AI (server/meje-ai.js, j 2026-11-06), zato
+      // S proračunom (200 $, malo učencev): preizkus ima nizko stalno mejo AI (server/poraba/meje-ai.js, j 2026-11-06), zato
       // ostane stalna meja 3; z večjo mejo preizkusa meja zraste do zgornje meje (tu 5); brezplačni paket ostane 2.
       store.db.prepare("INSERT INTO kv (key, value) VALUES ('budget_base_usd', '200') ON CONFLICT(key) DO UPDATE SET value = excluded.value").run();
       const trial2 = client();
@@ -311,7 +311,7 @@ test("free tier stops at the monthly AI budget (all free students and per studen
       const kid = (await a("/api/students", { method: "POST", body: { name: "Tia", birth_year: YEAR - 10, consent: true } })).body;
       const conv = (await a(`/api/students/${kid.id}/conversations`, { method: "POST" })).body;
       const ask = (t) => a(`/api/conversations/${conv.id}/messages`, { method: "POST", body: { text: t } });
-      // Med preizkusom meja brezplačnega paketa ne velja (preizkus ima svojo mejo, server/meje-ai.js).
+      // Med preizkusom meja brezplačnega paketa ne velja (preizkus ima svojo mejo, server/poraba/meje-ai.js).
       assert.equal((await ask("prvo")).status, 200);
       store.db.prepare("INSERT INTO usage (student_id, model, kind, cost_usd) VALUES (?, 'claude-haiku', 'chat', 0.6)").run(kid.id);
       store.db.prepare("UPDATE parents SET trial_ends_at = '2020-01-01T00:00:00Z'").run();
@@ -422,7 +422,7 @@ test("weekly report, export and account deletion", async () => {
     store.db.prepare("INSERT INTO daily_puzzle (student_id, day, level, started_at, solved, total_ms) VALUES (?, '2026-11-04', 'easy', 1, 1, 42000)").run(kid.id);
     const exp = await a("/api/account/export", { method: "POST", body: { password: "geslo1234" } });
     assert.equal(exp.body.children[0].name, "Zala");
-    assert.equal(exp.body.children[0].vir, "sola-bezigrad", "vir profila (server/rast.js) je v izvozu");
+    assert.equal(exp.body.children[0].vir, "sola-bezigrad", "vir profila (server/pilot/rast.js) je v izvozu");
     assert.equal(exp.body.parent.password_hash, undefined);
     assert.deepEqual(exp.body.children[0].reports, [], "prijave napak so v izvozu");
     const games = exp.body.children[0].games;

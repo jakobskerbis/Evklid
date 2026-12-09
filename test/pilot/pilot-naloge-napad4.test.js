@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { impactReport } from "../../server/pilot-ucinek.js";
-import { pilotTasksReport } from "../../server/pilot-naloge.js";
-import { Progress } from "../../server/progress.js";
+import { impactReport } from "../../server/pilot/pilot-ucinek.js";
+import { pilotTasksReport } from "../../server/pilot/pilot-naloge.js";
+import { Progress } from "../../server/napredek/progress.js";
 import fs from "node:fs";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
@@ -200,7 +200,7 @@ test("B4: XP iz pilota ne začne niza dni, ne prinese bonusa za niz in ne šteje
   // Garancija in meritve vračanja izločijo razlog »pilot: …« (poizvedbi).
   const g = fs.readFileSync(new URL("../../server/placila/garancija.js", import.meta.url), "utf8");
   assert.match(g, /FROM xp_events WHERE student_id = \? AND created_at >= \? AND created_at < \? AND COALESCE\(reason, ''\) NOT LIKE 'pilot:%'/);
-  const r = fs.readFileSync(new URL("../../server/rast.js", import.meta.url), "utf8");
+  const r = fs.readFileSync(new URL("../../server/pilot/rast.js", import.meta.url), "utf8");
   assert.match(r, /FROM xp_events WHERE created_at >= \? AND COALESCE\(reason, ''\) NOT LIKE 'pilot:%'/);
 });
 

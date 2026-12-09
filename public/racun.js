@@ -21,11 +21,11 @@ const statusText = (st) => (STATUS_KEYS.includes(st) ? t(`acct.st.${st}`) : st);
 
 
 // Poraba inštruktorja ta mesec kot delež mesečne omejitve (brez zneskov). Naročnik (zajamčeni delež,
-// j 2026-11-01): preostale podrobne razlage v obdobju naročnine (od dneva plačila, server/usage.js periodStart); ko so porabljene, inštruktor odgovarja v hitrem načinu.
+// j 2026-11-01): preostale podrobne razlage v obdobju naročnine (od dneva plačila, server/poraba/usage.js periodStart); ko so porabljene, inštruktor odgovarja v hitrem načinu.
 function aiPill(a) {
   if (!a || a.percent == null) return "";
   // Družina: skupen delež za vse profile (enak preostanek pri vsakem otroku, ai.pool v opisu).
-  // Porabljen tudi hitri način (a.tail): do konca obdobja naročnine (aiPeriodEnd) vsak dan kot brezplačni paket (server/usage.js tailToday).
+  // Porabljen tudi hitri način (a.tail): do konca obdobja naročnine (aiPeriodEnd) vsak dan kot brezplačni paket (server/poraba/usage.js tailToday).
   const outText = a.tail ? t("ai.tail") : a.spread ? `${t("ai.out")} ${t("ai.then")}` : t("ai.out");
   // Na telefonu title ni viden: v repu je besedilo ai.tail vidno v pilu (pregled #821).
   if (a.guaranteed) return `<span class="pill${a.stage === "out" ? " warn" : ""}" title="${esc((a.stage === "out" ? outText : t("ai.left", { n: a.explanations_left })) + (a.pool ? " " + t("ai.pool") : ""))}">${esc(a.tail ? t("ai.tail") : t("ai.left", { n: a.explanations_left }))}</span>`;
@@ -285,7 +285,7 @@ function bindApk() {
   });
 }
 
-// Skrbnik: merjenje v pilotu (server/pilot.js): vprašanja na dan, strošek AI na učenca, obiski strani za starše.
+// Skrbnik: merjenje v pilotu (server/pilot/pilot.js): vprašanja na dan, strošek AI na učenca, obiski strani za starše.
 let pilotSeq = 0; // hitre spremembe filtrov: prikaže se samo zadnji odgovor
 async function loadPilot(days = 30, school = "", focusId = "") {
   const seq = ++pilotSeq;
@@ -294,8 +294,8 @@ async function loadPilot(days = 30, school = "", focusId = "") {
   let r, g, o, k;
   try {
     const qs = `days=${days}${school ? `&school=${school}` : ""}`;
-    // Rast in vračanje (server/rast.js) je dodatek: če ne uspe, kartica pokaže vsaj merjenje v pilotu.
-    // B2: odpiranje delov aplikacije (server/jedro/odpiranje-delov.js) in B3: anketa po 7 dneh (server/anketa-teden.js, vsi
+    // Rast in vračanje (server/pilot/rast.js) je dodatek: če ne uspe, kartica pokaže vsaj merjenje v pilotu.
+    // B2: odpiranje delov aplikacije (server/jedro/odpiranje-delov.js) in B3: anketa po 7 dneh (server/pilot/anketa-teden.js, vsi
     // odgovori ne glede na obdobje) sta prav tako dodatka.
     [r, g, o, k] = await Promise.all([
       api(`/api/admin/pilot?${qs}`),
@@ -354,7 +354,7 @@ function deliHtml(o, loc) {
     <p class="muted small">${esc(t("deli.note"))} ${esc(t("deli.few", { n: o.minStudents }))}</p>`;
 }
 
-// Skrbnik, točka B3: anketa po 7 dneh (server/anketa-teden.js); vsote šele od k.min odgovorov naprej.
+// Skrbnik, točka B3: anketa po 7 dneh (server/pilot/anketa-teden.js); vsote šele od k.min odgovorov naprej.
 function anketaHtml(k, loc) {
   const nf = (x) => Number(x).toLocaleString(loc);
   const OZNAKA = { zelo: "ank.a.zelo", malo: "ank.a.malo", da: "fb.yes", mogoce: "fb.maybe", ne: "fb.no" };
@@ -365,7 +365,7 @@ function anketaHtml(k, loc) {
     <p class="muted small">${esc(t("ank.adm.few", { min: k.min }))}</p>`;
 }
 
-// Skrbnik: rast in vračanje (server/rast.js): prva naloga v 24 urah, vrnitev naslednji dan in po 7 dneh, viri, tedni.
+// Skrbnik: rast in vračanje (server/pilot/rast.js): prva naloga v 24 urah, vrnitev naslednji dan in po 7 dneh, viri, tedni.
 function growthHtml(g, loc) {
   const nf = (x) => Number(x).toLocaleString(loc);
   const pc = (x) => Number(x).toLocaleString(loc, { style: "percent", maximumFractionDigits: 0 });
@@ -399,7 +399,7 @@ function growthHtml(g, loc) {
     <p class="muted small">${esc(t("rast.note", { link: `\u2066${location.origin}/?vir=facebook\u2069` }))}</p>`;
 }
 
-// Merjenje vedenja (server/rast.js vedenjeReport, točka 8): dnevi z rešeno nalogo, aktivnost pred testom.
+// Merjenje vedenja (server/pilot/rast.js vedenjeReport, točka 8): dnevi z rešeno nalogo, aktivnost pred testom.
 function vedenjeHtml(v, nf, pc) {
   if (!v) return "";
   const li = (k, a, b, p, x = {}) => `<li><b>${b ? pc(p) : "–"}</b> ${esc(t(`rast.vedenje.${k}`, { a: nf(a), b: nf(b), ...x }))}</li>`;
@@ -407,7 +407,7 @@ function vedenjeHtml(v, nf, pc) {
     <ul class="pilot-sum">${li("solved", v.solvedDays, v.activeDays, v.solvedPct)}${li("beforeTest", v.beforeTest, v.tests, v.beforeTestPct, { n: v.days })}</ul>`;
 }
 
-// Lijak računov (server/rast.js accountFunnel): registracija → e-naslov → prva naloga → 3. in 7. dan → plačilo.
+// Lijak računov (server/pilot/rast.js accountFunnel): registracija → e-naslov → prva naloga → 3. in 7. dan → plačilo.
 function funnelHtml(f, nf, pct, of) {
   if (!f) return "";
   const li = (k, s) => `<li><b>${pct(s)}</b> ${esc(t(`rast.funnel.${k}`, of(s)))}</li>`;
@@ -420,7 +420,7 @@ function funnelHtml(f, nf, pct, of) {
     <p class="muted small">${esc(t("rast.funnel.note"))}</p>`;
 }
 
-// Skrbnik: naročila šol s strani /sole (server/sole.js): stanje, opomba, predračun za tisk.
+// Skrbnik: naročila šol s strani /sole (server/accounts/sole.js): stanje, opomba, predračun za tisk.
 async function loadSchoolOrders() {
   const out = $("#orders-out");
   if (!out) return;

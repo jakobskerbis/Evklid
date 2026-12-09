@@ -77,7 +77,7 @@ test("strežnik: naloga vadnice vnaprej ne pokaže zgleda in ne spremeni nove te
     // Klik pokaže zgled kot prej.
     assert.ok((await post(`/api/students/${s.id}/practice/next`, { topic_id: tp.id })).example);
     // Zdaj vnaprej da nalogo (tema v učenju: stanje teme ostane enako), klik pa isto nalogo (nerešena naloga počaka),
-    // brez nove vrstice; čas naloge je čas klika, ne priprave (tedensko poročilo, server/rast.js štejeta po created_at).
+    // brez nove vrstice; čas naloge je čas klika, ne priprave (tedensko poročilo, server/pilot/rast.js štejeta po created_at).
     const vse = () => store.db.prepare("SELECT * FROM topic_state WHERE student_id = ? AND topic_id = ?").get(s.id, tp.id);
     const stanjePrej = JSON.stringify(vse());
     const a = await post(`/api/students/${s.id}/practice/next`, { topic_id: tp.id, vnaprej: true });

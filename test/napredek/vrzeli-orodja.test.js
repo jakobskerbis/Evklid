@@ -1,10 +1,10 @@
 // Vrzeli iz orodij (P1-8, načrt treh prioritet): skener, laboratorij in kviz atlasa polnijo iste šibke točke
-// (server/weaknesses.js recordToolResult, POST /api/students/:id/tool-check).
+// (server/napredek/weaknesses.js recordToolResult, POST /api/students/:id/tool-check).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { recordToolResult, skillStats, TOOL_DAY_MAX, TOOL_STUDENT_DAY_MAX } from "../../server/weaknesses.js";
+import { recordToolResult, skillStats, TOOL_DAY_MAX, TOOL_STUDENT_DAY_MAX } from "../../server/napredek/weaknesses.js";
 import { sourceWords } from "../../server/accounts/weekly.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";

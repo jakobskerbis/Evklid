@@ -1,4 +1,4 @@
-// Zavihek Laboratorij (public/laboratorij.js, server/laboratorij.js): vsi poskusi »lab-…« iz kataloga,
+// Zavihek Laboratorij (public/laboratorij.js, server/orodja/laboratorij.js): vsi poskusi »lab-…« iz kataloga,
 // vsak enkrat, z obstoječo simulacijo in temami učbenika; zaklep kot pri lekciji v učbeniku.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -6,8 +6,8 @@ import fs from "node:fs";
 import SL from "../../public/i18n/sl.js";
 import { SIM_TOPICS, simsForTopic, labExperiments, labKey, LAB_INFO } from "../../public/sim/katalog.js";
 import { ENGINES } from "../../public/sim/index.js";
-import { labList } from "../../server/laboratorij.js";
-import { getTopic } from "../../server/curriculum.js";
+import { labList } from "../../server/orodja/laboratorij.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";

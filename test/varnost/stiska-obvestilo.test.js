@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { newKey, isEncrypted, openPregled } from "../../server/crypto-polje.js";
-import { runRetention, migrateEncryption } from "../../server/zasebnost.js";
+import { newKey, isEncrypted, openPregled } from "../../server/varnost/crypto-polje.js";
+import { runRetention, migrateEncryption } from "../../server/varnost/zasebnost.js";
 import { startStiskaObvestila, stiskaEmail, prejemniki, seznamStisk, OKNO_MS, POSKUSOV, POT } from "../../server/stiska-obvestilo.js";
 
 const ADULT = "1985-04-12";

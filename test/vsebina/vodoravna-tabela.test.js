@@ -9,7 +9,7 @@ import { marked } from "marked";
 import katex from "katex";
 import { createRenderer } from "../../public/rich.js";
 import { obrnjenaTabela, oznaciStolpce, vodoravnaTabela } from "../../public/vodoravna-tabela.js";
-import { printFormulas, renderMd } from "../../server/textbook-print.js";
+import { printFormulas, renderMd } from "../../server/vsebina/textbook-print.js";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 

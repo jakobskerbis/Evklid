@@ -1,13 +1,13 @@
-// Stran za šole /sole, naročila šolske licence in predračun (server/sole.js).
-// Naročila šol so privzeto zaprta (točka 37, server/sole.js soleNarocilaOdprta); ta test preverja odprta.
+// Stran za šole /sole, naročila šolske licence in predračun (server/accounts/sole.js).
+// Naročila šol so privzeto zaprta (točka 37, server/accounts/sole.js soleNarocilaOdprta); ta test preverja odprta.
 process.env.EVKLID_SOLE_NAROCILA = "1";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotReport } from "../../server/pilot.js";
-import { SCHOOL_LICENCE_PRICES } from "../../server/schools.js";
-import { validateOrder, predracunHtml, CONSENT_TEXT, questionsWord, firstDays } from "../../server/sole.js";
+import { pilotReport } from "../../server/pilot/pilot.js";
+import { SCHOOL_LICENCE_PRICES } from "../../server/accounts/schools.js";
+import { validateOrder, predracunHtml, CONSENT_TEXT, questionsWord, firstDays } from "../../server/accounts/sole.js";
 import { BRAND } from "../../server/brand.js";
 import { createRequire } from "node:module";
 

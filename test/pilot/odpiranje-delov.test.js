@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { migrateAccounts } from "../../server/accounts/schema.js";
 import { DELI, MAX_DNI, migrateOdpiranje, zabeleziOdprtje, porociloDelov } from "../../server/jedro/odpiranje-delov.js";
-import { runRetention, RETENTION } from "../../server/zasebnost.js";
+import { runRetention, RETENTION } from "../../server/varnost/zasebnost.js";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 
 const DAY = 86400000;

@@ -18,4 +18,4 @@ Učenec (Jaz → Urnik, na računalniku zavihek »Urnik«) vpiše svoje ure v te
 
 ## Koda
 
-`server/schedule.js` (preverjanje, .ics, FMF, branje fotografije, pogled, prompt, Priprava na test), `server/schedule-api.js` (HTTP), `public/schedule.js` + `public/schedule.css` (vmesnik), `public/settings-registry.js` (`SCHEDULE_SETTINGS`, `schedule_reminders`), testi v `test/orodja/schedule.test.js`.
+`server/orodja/schedule.js` (preverjanje, .ics, FMF, branje fotografije, pogled, prompt, Priprava na test), `server/orodja/schedule-api.js` (HTTP), `public/schedule.js` + `public/schedule.css` (vmesnik), `public/settings-registry.js` (`SCHEDULE_SETTINGS`, `schedule_reminders`), testi v `test/orodja/schedule.test.js`.

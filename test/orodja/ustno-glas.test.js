@@ -8,8 +8,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { glasUrl, govorMp3, MAX_GLAS } from "../../server/govor.js";
-import { REVIEW_SYSTEM } from "../../server/ustno.js";
+import { glasUrl, govorMp3, MAX_GLAS } from "../../server/vsebina/govor.js";
+import { REVIEW_SYSTEM } from "../../server/orodja/ustno.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";
 const MP3 = Buffer.from([0xff, 0xf3, 0x44, 0xc4, 1, 2, 3, 4]);

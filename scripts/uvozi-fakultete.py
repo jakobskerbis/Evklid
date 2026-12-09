@@ -1,4 +1,4 @@
-# Zbrane predmetnike (JSON iz raziskave) doda v server/university-extra.js.
+# Zbrane predmetnike (JSON iz raziskave) doda v server/vsebina/university-extra.js.
 # Uporaba: python3 scripts/uvozi-fakultete.py [--novo] <fakultete.json> <ključ skupine> ...
 #   --novo: datoteko ustvari na novo (sicer obstoječim fakultetam doda predmete in programe;
 #           program z replace: true zamenja letnike istega programa).
@@ -10,14 +10,14 @@ if fresh:
     args = args[1:]
 src, keys = args[0], args[1:]
 data = json.load(open(src))
-blocks_src = open("server/university-data.js").read()
+blocks_src = open("server/vsebina/university-data.js").read()
 BLOCKS = set(re.search(r"const BLOCKS = \{ ([^}]*) \};", blocks_src).group(1).replace(" ", "").split(","))
 SUBJ = {"MAT", "FIZ", "KEM", "BIO", "GEO", "RAC", "EKO"}
 
 facs = {}
 problems = []
 if not fresh:
-    old = open("server/university-extra.js").read()
+    old = open("server/vsebina/university-extra.js").read()
     old = old[old.index("export const EXTRA_FACULTIES = ") + len("export const EXTRA_FACULTIES = "):].rstrip().rstrip(";")
     for f in json.loads(old):
         facs[f["id"]] = f
@@ -72,6 +72,6 @@ out = ["// Dodatne naravoslovne fakultete in strokovni predmeti.",
        "// Predmet: [ime, predmet, [imena blokov iz university-data.js], [[sklop, [\"Tema | cilji\", …]], …]].",
        "// Popravke lahko vnašaš kar tukaj.",
        "export const EXTRA_FACULTIES = " + json.dumps(list(facs.values()), ensure_ascii=False, indent=2) + ";", ""]
-open("server/university-extra.js", "w").write("\n".join(out))
+open("server/vsebina/university-extra.js", "w").write("\n".join(out))
 print("fakultet", len(facs), "predmetov", sum(len(f["courses"]) for f in facs.values()), "programov", sum(len(f["programs"]) for f in facs.values()))
 print("\n".join(problems))

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { zaznajNujno, stevilke, vrstice, klici, telHref, normalize, drzavaNaprave, DRZAVE, izoliraj, izsiljevanje } from "../../public/nujno.js";
 import { preberiVrsto, varnostniPregled, vrstaIzOdgovora, nujnoPredZavrnitvijo, VAROVALKA, NAVODILO } from "../../server/nujno.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import SL from "../../public/i18n/sl.js";

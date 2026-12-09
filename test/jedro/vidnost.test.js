@@ -467,7 +467,7 @@ test("javne strani: kaj doda naročnina, matura, vprašanja staršev, noga podst
   assert.ok(about.includes(`Brezplačni paket ima ${freeDailyQuestions()} vprašanj inštruktorju na dan, naročnina pa ${personalDailyQuestions("SS")} (na fakulteti ${personalDailyQuestions("FAKS")}) in podrobne razlage.`));
   assert.ok(about.includes(`${personalDailyQuestions("OS")} vprašanj inštruktorju na dan namesto ${freeDailyQuestions()} (na fakulteti ${personalDailyQuestions("FAKS")}).`));
   assert.ok(about.includes("Kaj doda naročnina"));
-  // Brezplačni rep po dnevih (#821, server/usage.js tailToday): po hitrem načinu vsak dan kot brezplačni paket.
+  // Brezplačni rep po dnevih (#821, server/poraba/usage.js tailToday): po hitrem načinu vsak dan kot brezplačni paket.
   assert.ok(about.includes(`nato do konca mesečnega obdobja naročnine vsak dan kot v brezplačnem paketu (do ${freeDailyQuestions()} vprašanj na dan). Ko so vprašanja za tisti dan porabljena, jih spet dobite naslednji dan ali pa takoj nadaljujete z dokupom pogovorov.`));
   for (const s of ["učna pot od 6. do 9. razreda", "vsi letniki in matura, tudi snov osnovne šole", "2–4 profili, osnovna in srednja šola", "2–4 profili, tudi fakulteta", "Priprava na maturo iz matematike, fizike, kemije in biologije", "Celotno rešitev pokaže, če jo otrok izrecno zahteva ali izbere način Celotna rešitev", "Samo rezultat brez razlage da le pri posamezni nalogi", "novo stopnjo odprto takoj in brez doplačila, najmanj do konca plačanega obdobja", "najmanj 30 dni pred podaljšanjem, s katerim začne veljati", "začetni izbor za nekatere fakultetne predmete (v razvoju), tudi snov osnovne in srednje šole"])
     assert.ok(about.includes(s), s);
@@ -562,13 +562,13 @@ test("/o-evklidu in /zakaj-evklid: pisavi Instrument Sans vnaprej (preload), da 
 
 test("llms.txt: povezave na izpite RIC in naši izpiti v slogu preteklih, s pravilno obliko (21. 11. 2026)", async () => {
   const { llmsTxt } = await import("../../server/jedro/vidnost.js");
-  const { PAPERS_SI } = await import("../../server/exam-papers-si.js");
+  const { PAPERS_SI } = await import("../../server/izpiti/exam-papers-si.js");
   const imena = readdirSync(new URL("../../content/exam-papers/", import.meta.url)).filter((f) => f.endsWith(".json"));
   const t = llmsTxt(null);
   assert.ok(PAPERS_SI.length > 0 && imena.length > 0);
   assert.match(t, new RegExp(`povezave na ${PAPERS_SI.length} preteklih izpit(ov|a|i)? Državnega izpitnega centra`));
   assert.match(t, new RegExp(`in ${imena.length} izpit(ov|a|i)? v slogu preteklih z lastnimi nalogami`));
   assert.match(t, new RegExp(`links to ${PAPERS_SI.length} past national exams by RIC`));
-  // Naši izpiti niso pretekli izpiti (naloge so lastne, server/our-papers.js).
+  // Naši izpiti niso pretekli izpiti (naloge so lastne, server/izpiti/our-papers.js).
   assert.doesNotMatch(t, /preteklimi izpitnimi polami \(\d/);
 });

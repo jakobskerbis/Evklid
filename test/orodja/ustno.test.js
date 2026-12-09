@@ -1,4 +1,4 @@
-// Ustno spraševanje (server/ustno.js, server/ustno-api.js): vprašanja iz lekcij, točkovnik z navedki, točke sešteje
+// Ustno spraševanje (server/orodja/ustno.js, server/ustno-api.js): vprašanja iz lekcij, točkovnik z navedki, točke sešteje
 // koda, številke in enote preveri koda, »napačno« pregleda Sonnet, meje AI in dnevna vprašanja, stikalo starša,
 // brez zvoka na strežniku, nujna pomoč čez prepis, napadi v prepisu.
 import test from "node:test";
@@ -7,11 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { loadLesson } from "../../server/textbook.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
 import {
   keyPoints, lessonQuestions, pickQuestions, quoteValid, codeCheckPoint, resultStatus, score, pointsFrom, wrap, gradeUser, GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_QUESTIONS,
   questionProblem, finalResult, publicQuestion,
-} from "../../server/ustno.js";
+} from "../../server/orodja/ustno.js";
 import { hasAudio } from "../../server/ustno-api.js";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 
@@ -428,7 +428,7 @@ test("A1: sočasna začetka ustnega spraševanja ne obideta dnevne meje", async 
 });
 
 test("oznaka »(višja raven)« iz učbenika ne pride v ustno vprašanje", async () => {
-  const { brezOznakeRavni, lessonQuestions } = await import("../../server/ustno.js");
+  const { brezOznakeRavni, lessonQuestions } = await import("../../server/orodja/ustno.js");
   assert.equal(brezOznakeRavni("**6. Pravila (višja raven).** Besedilo"), "**6. Pravila.** Besedilo");
   assert.equal(brezOznakeRavni("### Primer 3 (težji, višja raven): x"), "### Primer 3 (težji): x");
   assert.equal(brezOznakeRavni("- (višja raven) Pri enačbi\n? (višja raven) Za katero"), "- Pri enačbi\n? Za katero");

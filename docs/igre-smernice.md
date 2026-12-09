@@ -147,7 +147,7 @@ beeps. Inside that style:
 - **Pretraining card.** The start card shows the one picture the game is built on (»Številska
   premica: 0 levo, 1 na sredini, 2 desno«) in one line, with a link to the Učbenik topic.
 - **Mastery, not grind.** Coins and XP come from correct answers at the player's current tier and
-  from fixing a mistake later; the daily cap stays (server/games.js). No rewards for replaying
+  from fixing a mistake later; the daily cap stays (server/igre/games.js). No rewards for replaying
   tier 1 forever.
 
 ## 7. Patterns per subject (original designs)
@@ -297,7 +297,7 @@ in the finished session, topic → concept via `lessons.js`), produce-the-answer
 with »Skrij igre«; calm look for SŠ and faculty. **»Ponovi šibke teme«:** a row at the top of the
 grid (first page, no search) with up to 6 games for the concepts with the most mistakes in the last
 7 days (wrong first answers on the learning path plus wrong answers in games, `weakFor` in
-`server/games.js`), each tile says why (»3 napake ta teden«); no data → no row. **Pilot metrics**
+`server/igre/games.js`), each tile says why (»3 napake ta teden«); no data → no row. **Pilot metrics**
 (`GET /api/games/pilot`, admin or the server's own computer, like the weekly votes; card under it in
 Games): per student and day only counters (`game_days`, `game_concept_days`, kept 120 days): games
 played, games followed by a learning-path answer within 30 min (»vrnitev na pot«; every waiting game of a run with ≤ 30 min gaps counts once), and game

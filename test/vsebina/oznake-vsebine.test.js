@@ -1,12 +1,12 @@
-// Poštene oznake vsebine (N-03, server/oznake-vsebine.js, public/oznake-vsebine.js): nobena oznaka brez dokaza v podatkih.
+// Poštene oznake vsebine (N-03, server/vsebina/oznake-vsebine.js, public/oznake-vsebine.js): nobena oznaka brez dokaza v podatkih.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { oznakeIzDokazov, leanDokazi, oznakeLekcije, oznakePole, OZNAKE, imeCloveka, sha256, stanjeZaStare } from "../../server/oznake-vsebine.js";
-import { checkLessonSource } from "../../server/lesson-check.js";
-import { ourPaperIds } from "../../server/our-papers.js";
+import { oznakeIzDokazov, leanDokazi, oznakeLekcije, oznakePole, OZNAKE, imeCloveka, sha256, stanjeZaStare } from "../../server/vsebina/oznake-vsebine.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
+import { ourPaperIds } from "../../server/izpiti/our-papers.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 

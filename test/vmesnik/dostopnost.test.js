@@ -9,8 +9,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { shell } from "../../server/textbook-print.js";
-import { summaryPage } from "../../server/gradiva.js";
+import { shell } from "../../server/vsebina/textbook-print.js";
+import { summaryPage } from "../../server/vsebina/gradiva.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;

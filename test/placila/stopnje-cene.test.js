@@ -51,12 +51,12 @@ import {
 import { STORE_PRICES_EUR, STORE_PRODUCTS } from "../../server/mobile/store-billing.js";
 import { rights, lessonInteractive } from "../../server/placila/pravice.js";
 import { oneOffer } from "../../server/placila/ponudbe.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 import { freeDailyQuestions as freeDaily } from "../../server/accounts/plans.js";
 import { targetPlan, firstRenewalAfter } from "../../server/accounts/billing.js";
 import { buildWeeklyReport } from "../../server/accounts/weekly.js";
-import { levelAdvice } from "../../server/advice.js";
-import { listPaths, listPrograms, listProgramPaths, getPath } from "../../server/curriculum.js";
+import { levelAdvice } from "../../server/poraba/advice.js";
+import { listPaths, listPrograms, listProgramPaths, getPath } from "../../server/vsebina/curriculum.js";
 import { costUsd, modeParams } from "../../server/claude.js";
 import { Stripe } from "../../server/accounts/stripe.js";
 // K-13: nadgradnja zahteva potrditve kot nakup in geslo računa (vsi testni računi tu: geslo1234).
@@ -218,7 +218,7 @@ test("poraba AI: zajamčeni deleži naročnikov imajo prednost pred brezplačnim
   u.shareCache = null;
   assert.ok(Math.abs(u.studentBudget(free1).allowance - (20 - 5.19) / 2) < 0.01);
   // Naročnika skupni proračun ne ustavi; nad deležem odgovarja hitri model (Haiku), nad mejo brezplačni rep po dnevih:
-  // 0,19 $ repa v enem dnevu je več od današnjega dela (server/usage.js tailToday), zato »jutri spet«, ne konec obdobja.
+  // 0,19 $ repa v enem dnevu je več od današnjega dela (server/poraba/usage.js tailToday), zato »jutri spet«, ne konec obdobja.
   // Tudi zadnji dan meseca (1 preostali dan): današnji del je tedaj ves rep brez rezerve za en klic (tailKeepUsd),
   // 0,2 − 0,0135 = 0,1865 $, zato je test pri 0,11 $ 30. 11. padel. Pod 0,2 $ ostane, sicer je ves rep porabljen
   // (overFreeTail). Rob je majhen: če rezerva pade pod 0,01 $ (cenejši MODEL), je treba znesek spet uskladiti.
@@ -624,7 +624,7 @@ test("ena ponudba: s ponudbo paketa pred testom račun ne ponudi dokupa; naročn
     const ana = kid("Ana", "FAKS", YEAR - 20);
     // Test čez 5 dni v Urniku.
     const date = new Date(Date.now() + 5 * day).toISOString().slice(0, 10);
-    const { Schedules } = await import("../../server/schedule.js");
+    const { Schedules } = await import("../../server/orodja/schedule.js");
     const sch = new Schedules(db);
     const cur = sch.get(ana);
     sch.save?.(ana, { ...cur, events: [...(cur.events || []), { id: "t1", name: "Kolokvij", date, kind: "test" }] });
@@ -949,7 +949,7 @@ test("75 %: zajamčeni AI po paketih, skupen delež družine, regijske cene po p
   assert.equal(subscriptionCeiling(0.3, 2), 0, "nikoli pod 0");
   assert.equal(FAST_TAIL, 0.15);
   assert.equal(freeStudentMonthlyUsd(), 0.2);
-  // Najslabši primer: profili paketa porabijo podrobni del, hitri način do meje (server/usage.js studentBudget) in
+  // Najslabši primer: profili paketa porabijo podrobni del, hitri način do meje (server/poraba/usage.js studentBudget) in
   // brezplačni rep do 0,2 $ na profil (overFreeTail, nato inštruktor do 1. v mesecu ne odgovarja). Podrobni del =
   // meja / 1,15. Vsak paket (vse valute, stari, šolski, družina) ≥ 75 %.
   const { u, id, spend } = usageSetup();
@@ -1117,7 +1117,7 @@ test("Družina: en skupen delež za ves račun; obvestila in »še N razlag« za
     assert.equal(mails().length, 1);
     assert.match(mails()[0].body.text, /Skupni delež družine/);
     // Brezplačni rep družine: 0,2 $ na profil skupaj (2 profila = 0,4 $) nad mejo 2,4 $, razporejen po dnevih
-    // (server/usage.js tailToday): ves rep v enem dnevu presega današnji del obeh profilov (jutri spet) …
+    // (server/poraba/usage.js tailToday): ves rep v enem dnevu presega današnji del obeh profilov (jutri spet) …
     spend(ana, 0.79); // 2,79 $
     assert.match(api.aiUsage.blockInfo(bor).code, /^block\.tailDay/);
     assert.match(api.aiUsage.blockReason(ana), /Jutri jih spet dobiš/);

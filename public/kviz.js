@@ -1,5 +1,5 @@
 // Kviz v živo za razred: učitelj ga vodi na projektorju (ucitelj.html), učenci odgovarjajo v Ligah.
-// Strežnik: server/kviz.js. Oba pogleda vprašata strežnik vsakih 1,5 s; čas teče po uri strežnika.
+// Strežnik: server/igre/kviz.js. Oba pogleda vprašata strežnik vsakih 1,5 s; čas teče po uri strežnika.
 import { t } from "./i18n.js";
 import { icon, hydrateIcons } from "./icons.js";
 import { LOCILO, zdruzi } from "./datum.js";

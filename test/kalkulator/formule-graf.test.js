@@ -9,7 +9,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { formulaPlot, formulaToCalc, formulaConstant } from "../../public/graph/formula-calc.js";
 import { buildModel, emptyState } from "../../public/graph/model.js";
-import { formulaSheetSections } from "../../server/textbook.js";
+import { formulaSheetSections } from "../../server/vsebina/textbook.js";
 
 test("formulaPlot: izražena količina, spremenljivka na osi x, brez grafa za formule brez izražene količine", () => {
   assert.deepEqual(formulaPlot("s = v₀ t + (a t²)/2"), { lhs: "s", rhs: "v₀ t + (a t²)/2", v: "t" });

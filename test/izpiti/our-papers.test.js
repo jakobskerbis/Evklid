@@ -1,10 +1,10 @@
-// Naše pole v slogu preteklih pol (server/our-papers.js, content/exam-papers): oblika, zgradba izvirne pole,
+// Naše pole v slogu preteklih pol (server/izpiti/our-papers.js, content/exam-papers): oblika, zgradba izvirne pole,
 // varne slike, katalog in API.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validatePaper, ourPaperIds, loadOurPaper } from "../../server/our-papers.js";
-import { PAPER_STRUCTURES } from "../../server/our-paper-structures.js";
-import { PAPERS_SI } from "../../server/exam-papers-si.js";
+import { validatePaper, ourPaperIds, loadOurPaper } from "../../server/izpiti/our-papers.js";
+import { PAPER_STRUCTURES } from "../../server/izpiti/our-paper-structures.js";
+import { PAPERS_SI } from "../../server/izpiti/exam-papers-si.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 
@@ -45,7 +45,7 @@ test("zgradbe izvirnih pol: vsota točk, vnos v katalogu RIC", () => {
 
 test("naše pole v content/exam-papers: vsaka gre skozi preverjanje in ima zgradbo", () => {
   for (const id of ourPaperIds().keys()) {
-    assert.ok(PAPER_STRUCTURES[id], `${id}: zgradba v server/our-paper-structures.js`);
+    assert.ok(PAPER_STRUCTURES[id], `${id}: zgradba v server/izpiti/our-paper-structures.js`);
     const r = validatePaper(loadOurPaper(id), PAPER_STRUCTURES[id]);
     assert.deepEqual(r.errors, [], id);
   }

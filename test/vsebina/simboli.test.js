@@ -3,8 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import katex from "katex";
 import { annotateTex, withFormulaSubject, parseSymbolsBlock, symbolKeyOf, symbolsIn, lookupSymbol } from "../../public/formula-data.js";
-import { parseLesson, expandFormulaBlocks } from "../../server/textbook.js";
-import { checkSymbols } from "../../server/lesson-check.js";
+import { parseLesson, expandFormulaBlocks } from "../../server/vsebina/textbook.js";
+import { checkSymbols } from "../../server/vsebina/lesson-check.js";
 
 const BLOCK = `T | prepustnost (transmitanca) | T = \\frac{I}{I_0} | – | število med 0 in 1
 I, I_0 | jakost svetlobe | | |

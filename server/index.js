@@ -2,9 +2,9 @@ import "./env.js";
 import path from "node:path";
 import { openDb } from "./db.js";
 import { BRAND } from "./brand.js";
-import { applyPendingRestore } from "./kopije.js";
-import { cloudConfig, uskladiIzbrise } from "./kopije-oblak.js";
-import { zagonBrezKljuca } from "./crypto-polje.js";
+import { applyPendingRestore } from "./varnost/kopije.js";
+import { cloudConfig, uskladiIzbrise } from "./varnost/kopije-oblak.js";
+import { zagonBrezKljuca } from "./varnost/crypto-polje.js";
 import { createApp } from "./app.js";
 import { isMockMode, MODEL, zagonBrezAiKljuca } from "./claude.js";
 import { casCheck, casOn } from "./cas.js";
@@ -75,7 +75,7 @@ const server = app.listen(port, (err) => {
   app.locals.warmStatic?.()
     .then((n) => console.log(`[evklid] pripravljenih ${n} stisnjenih datotek v ${Date.now() - t0} ms`))
     .catch(() => {});
-  // 3D modeli stisnjeni z brotli (server/tri-d.js brModeli): enkrat, na disk ob bazi, minuto po zagonu (prednost imajo
+  // 3D modeli stisnjeni z brotli (server/orodja/tri-d.js brModeli): enkrat, na disk ob bazi, minuto po zagonu (prednost imajo
   // prvi obiski strani), ena datoteka naenkrat.
   setTimeout(() => {
     const t1 = Date.now();
@@ -99,7 +99,7 @@ const server = app.listen(port, (err) => {
       .then((n) => n && console.log(`[evklid] učbenik za tisk: ${n} strani v predpomnilniku v ${Date.now() - t1} ms`))
       .catch((e) => console.warn(`[evklid] predgrevanje učbenika: ${e?.message || e}`));
   }, 15_000).unref();
-  // Vnaprej izdelani PDF-ji učbenika (server/ucbenik-pdf.js): 20 s po zagonu in nato vsake pol ure (dokler niso vsi, vsakih 5 min) prenese nove
+  // Vnaprej izdelani PDF-ji učbenika (server/vsebina/ucbenik-pdf.js): 20 s po zagonu in nato vsake pol ure (dokler niso vsi, vsakih 5 min) prenese nove
   // z GitHuba na disk ob bazi. EVKLID_PDF=0 izklopi; v preizkusnem načinu samo z izrecnim EVKLID_PDF_URL.
   if (process.env.EVKLID_PDF !== "0" && (!isMockMode() || process.env.EVKLID_PDF_URL)) {
     const pdfSync = async () => {

@@ -116,7 +116,7 @@ test("prijavljen: posrednik HTTP/2 prenese metodo, telo, glave, piškotke in tok
 
 test("prijavljen: posrednik HTTP/2 doda X-Forwarded-For kot Render, zato merjeni učenec ni lokalni skrbnik", async (t) => {
   if (spawnSync("openssl", ["version"]).status !== 0) return t.skip("ni openssl");
-  const { isLocalRequest } = await import("../../server/feedback.js");
+  const { isLocalRequest } = await import("../../server/pilot/feedback.js");
   let lokalen = null;
   const gor = http.createServer((req, res) => {
     lokalen = isLocalRequest(req);

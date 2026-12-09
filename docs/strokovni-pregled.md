@@ -2,7 +2,7 @@
 
 j, 25. 11. 2026 (kartica): »Vzorec zdaj, plačilo po 1. plačilu.« Vzorec in obrazec sta pripravljena zdaj; učitelje
 povabi in plača j, šele po prvem plačilu uporabnika. Do takrat nobena vsebina Evklida ni strokovno pregledana in
-učbenik to pove (oznaka »Brez pregleda učitelja«, N-03, `server/oznake-vsebine.js`).
+učbenik to pove (oznaka »Brez pregleda učitelja«, N-03, `server/vsebina/oznake-vsebine.js`).
 
 ## Namen
 

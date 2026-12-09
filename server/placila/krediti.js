@@ -1,5 +1,5 @@
 // Dokupljena poraba AI (j 2026-10-30): ko učenec porabi svoj mesečni delež skupnega proračuna
-// (server/proracun.js), lahko račun dokupi kredit. Pravilo 75 % (j 2026-11-04, kot pri paketih): od plačila
+// (server/poraba/proracun.js), lahko račun dokupi kredit. Pravilo 75 % (j 2026-11-04, kot pri paketih): od plačila
 // ostane vsaj 75 % dobička tudi, ko je ves kredit porabljen. Kredit v $ = (plačilo × (1 − 0,015 − 0,75) − 0,25 €)
 // / 0,92 (Stripe 1,5 % + 0,25 €, AI po 0,92 € za 1 $; plans.js COST), največ 25 % plačila brez DDV (spodaj).
 // Učenec in starš vidita samo ~število razlag oziroma pogovorov, nikoli € ali $. Kredit je vezan na račun

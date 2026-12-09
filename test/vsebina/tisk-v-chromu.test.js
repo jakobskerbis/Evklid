@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { createTiskPovezave, TISK_MS } from "../../server/gradiva.js";
+import { createTiskPovezave, TISK_MS } from "../../server/vsebina/gradiva.js";
 import { zaTisk } from "../../public/tisk-v-chromu.js";
 
 const O = "https://evklid.app";

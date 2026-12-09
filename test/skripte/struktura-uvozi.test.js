@@ -32,7 +32,7 @@ const VZORCI = [
   /\bnew URL\(\s*(["'])(\.{1,2}(?:\/[^"'\n]*)?)\1\s*,\s*import\.meta\.url\s*\)/g,
 ];
 
-// Poti, ki jih ni v gitu, ker jih ustvari ali postreže strežnik (server/app.js, server/tri-d.js) ali npm.
+// Poti, ki jih ni v gitu, ker jih ustvari ali postreže strežnik (server/app.js, server/orodja/tri-d.js) ali npm.
 const NAVIDEZNE = /^(node_modules|data)\/|^public\/(vendor\/|lene-odvisnosti\.js$|i18n\/zasloni-sl\.js$|3d\/modeli\/seznam\.json$)/;
 // Niz z uvozom znotraj testa (iskanje po izvorni kodi ali koda za drug proces), ne pravi uvoz: ime datoteke → niz.
 const V_NIZU = new Set([

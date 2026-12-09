@@ -28,7 +28,7 @@
 //   --ponovi <N>     vsak primer N-krat (1–10), ker isti model na isto nalogo ne odgovori vedno enako
 //   --pogoj s|brez   samo en pogoj (privzeto oba); »s« = cel Evklidov odgovor s preverjanjem
 //   --nadaljuj       nadaljuje prekinjeno ciljno ponovitev (privzeto vsak zagon začne na novo)
-//   --izid-json <f>  na koncu zapiše strošek in štetje po primerih v <f> (bere ga server/meritev-po-objavi.js)
+//   --izid-json <f>  na koncu zapiše strošek in štetje po primerih v <f> (bere ga server/pilot/meritev-po-objavi.js)
 // Vmesne vrstice gredo v data/natancnost-ponovitve.json (ne v napredek prave meritve), na koncu je tabela po primerih.
 // Ciljna ponovitev ni meritev za objavo: povzetka za repozitorij ne izpiše. --dry pokaže izbor in oceno stroška.
 import "../server/env.js";
@@ -37,13 +37,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSystemPrompt } from "../server/prompt.js";
 import { stripMeta as stripMetaBlocks } from "../server/meta.js";
-import { DEFAULT_SETTINGS } from "../server/settings.js";
+import { DEFAULT_SETTINGS } from "../server/accounts/settings.js";
 import { streamReply, modeParams, costUsd, getClient, isMockMode, MODEL_DEEP } from "../server/claude.js";
-import { getTopic, getPath, learningPathPrompt } from "../server/curriculum.js";
-import { lessonSummaryForPrompt } from "../server/textbook.js";
-import { EUR_PER_USD } from "../server/usage.js";
-import { PROGRAMS } from "../server/university-data.js";
-import { vpisiVKnjigo, knjigaFile } from "../server/meritev-po-objavi.js";
+import { getTopic, getPath, learningPathPrompt } from "../server/vsebina/curriculum.js";
+import { lessonSummaryForPrompt } from "../server/vsebina/textbook.js";
+import { EUR_PER_USD } from "../server/poraba/usage.js";
+import { PROGRAMS } from "../server/vsebina/university-data.js";
+import { vpisiVKnjigo, knjigaFile } from "../server/pilot/meritev-po-objavi.js";
 import { runChecked, summarize, writeMeasurement, measurementError, examplesOf, CONDITIONS, MIN_PRIMERI, GRADER_FINAL_RULE, parseGrade } from "./meritev-natancnosti.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -285,7 +285,7 @@ const REAL_CAP = process.argv.includes("--resnicna-meja");
 // Samodejna meritev po objavi (--izid-json) ima svoj napredek, da ne pobriše ročne ponovitve, ki morda teče hkrati.
 const IZID_RAW = arg("izid-json", "");
 const PROGRESS = IZID_RAW ? `${path.resolve(root, IZID_RAW)}.napredek.json` : path.join(root, "data", SAMO.length ? "natancnost-ponovitve.json" : "natancnost-napredek.json");
-// Tedenska knjiga stroška meritev v mapi baze (server/meritev-po-objavi.js): samodejna meritev se ne zažene, če bi
+// Tedenska knjiga stroška meritev v mapi baze (server/pilot/meritev-po-objavi.js): samodejna meritev se ne zažene, če bi
 // s porabo te knjige presegla 15 $ na teden (v GitHubu so v knjigi le samodejne meritve). Vsak plačan odgovor se vpiše sproti, zato šteje tudi prekinjen zagon.
 const knjiga = (usd) => {
   try {
@@ -320,7 +320,7 @@ if (CHECK) {
         for (const x of mine.filter((x) => x.ocena !== "pravilno")) console.log(`    ${x.id} ${x.ocena}: ${String(x.razlog || "").slice(0, 220)}`);
       }
     console.log(`Strošek: ${(r.appUsd + r.gradeUsd).toFixed(2)} $ (aplikacija ${r.appUsd.toFixed(2)} $, ocenjevalec ${r.gradeUsd.toFixed(2)} $). Odgovori: ${path.relative(root, PROGRESS)}.`);
-    // Samodejna meritev po objavi (server/meritev-po-objavi.js) prebere dejanski strošek za tedensko mejo in povzetek za skrbnika.
+    // Samodejna meritev po objavi (server/pilot/meritev-po-objavi.js) prebere dejanski strošek za tedensko mejo in povzetek za skrbnika.
     // Brez odgovorov in nalog: le id-ji lekcij, štetje ocen in kratek razlog ocenjevalca (učenčevih podatkov tu ni).
     const IZID = IZID_RAW;
     if (IZID) {
