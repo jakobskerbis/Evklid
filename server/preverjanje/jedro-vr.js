@@ -52,7 +52,13 @@ const qstr = (a) => (a[1] === 1n ? `${a[0]}` : `${a[0]}/${a[1]}`);
 function isqrt(n) {
   if (n < 0n) return null;
   if (n < 2n) return n;
-  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
+  // Newtonova metoda v celih številih (plavajoča vejica je pri velikih n premalo natančna)
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
+  for (;;) {
+    const y = (x + n / x) >> 1n;
+    if (y >= x) break;
+    x = y;
+  }
   while (x * x > n) x--;
   while ((x + 1n) * (x + 1n) <= n) x++;
   return x;
