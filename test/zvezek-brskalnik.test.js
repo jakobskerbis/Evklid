@@ -851,7 +851,12 @@ test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, t
       await p.locator(".zv-okence select[name=naloga]").selectOption("2-B6");
       await p.locator(".zv-okence button[type=submit]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-predmet[data-vrsta=naloga] .zv-n-naslov").length === 2, null, { timeout: 15000 });
-      const s2 = await streznik(p, a.sid, zid);
+      // nova stran z nalogo: »shranjeno« lahko velja še za prejšnji zapis, zato počakaj, da je naloga res na strežniku
+      let s2 = await streznik(p, a.sid, zid);
+      for (let i = 0; i < 50 && !s2.strani[2]?.vsebina?.predmeti?.length; i++) {
+        await p.waitForTimeout(200);
+        s2 = await streznik(p, a.sid, zid);
+      }
       const velika = s2.strani[2].vsebina.predmeti[0];
       assert.ok(velika.m >= 30 && velika.m < 100 && velika.h <= 1080, JSON.stringify({ m: velika.m, h: velika.h }));
       const mera = await p.evaluate(() => {
