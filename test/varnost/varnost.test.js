@@ -505,3 +505,49 @@ test("zasebnost.html: urnik je opisan, dnevnik dostopov pove zgoščeni naslov I
   const urnik = fs.readFileSync(new URL("../../server/schedule.js", import.meta.url), "utf8");
   assert.match(urnik, /60 \* 86400000/, "rok 60 dni v obvestilu velja");
 });
+
+// Zasebnost Zvezka (j 8. 12. 2026, »Dopolni zasebnost«, pred pilotom): obljube v zasebnost.html se ujemajo s kodo.
+test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izvoz) se ujema s kodo", async () => {
+  const html = fs.readFileSync(new URL("../../public/zasebnost.html", import.meta.url), "utf8");
+  const read = (f) => fs.readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
+  assert.match(html, /<b>Zvezek<\/b>/);
+  const zv = read("server/zvezek.js");
+  // samodejni prepis po 60 s mirovanja, strani z manj kot tremi potezami ne
+  assert.match(html, /samodejno pošlje ponudniku umetne inteligence Anthropic[^.]*60 sekund/);
+  assert.match(read("public/zvezek/zvezek.js"), /const MIRUJE_MS = 60_000;/);
+  assert.match(html, /Strani z manj kot tremi potezami pisala ne pošljemo/);
+  assert.match(read("public/zvezek/iskanje.js"), /export const MIN_POTEZ = 3;/);
+  // Zvezek je lahko odprt vsem (tudi otrokom): besedilo ne obljublja seznama; branja gredo skozi mejo porabe AI
+  assert.doesNotMatch(html, /<b>Zvezek<\/b> \(zaenkrat/);
+  assert.match(html, /Vsa ta branja štejejo v otrokovo mejo porabe AI/);
+  assert.match(zv, /usage\.guard\(s\.id, imageCallReserveUsd\(OCR_MODEL/);
+  // pod 15 let (j 9. 12. 2026): prepis šele po vklopu starša, vklop in izklop v dnevniku dostopov, izklop izbriše prepise
+  assert.match(html, /Za otroke, mlajše od 15 let, je prepis za iskanje izklopljen, dokler ga starš ne vklopi v zavihku Račun \(»Dovoli iskanje po rokopisu«; vklop in izklop zabeležimo v dnevnik dostopov\); ob izklopu že narejene prepise izbrišemo/);
+  assert.doesNotMatch(html, /Samodejnega prepisa ni mogoče izklopiti/);
+  assert.match(zv, /code: "zvezek_prepis_izklopljen"/);
+  assert.match(zv, /import \{ VOICE_AGE \} from "\.\/ustno-api\.js"/, "ista meja starosti kot glas");
+  assert.match(zv, /"zvezek_iskanje_on" : "zvezek_iskanje_off"/);
+  assert.match(zv, /DELETE FROM zvezek_prepisi WHERE student_id = \?/);
+  assert.match(read("public/zvezek/sl.js"), /"zv\.parent\.allow": "Dovoli iskanje po rokopisu"/);
+  // pregled #1401: kartice iz napak brez imena zvezka (flashcards.topic ni šifriran), besedilo to pove
+  const zvOdj = read("public/zvezek/zvezek.js");
+  assert.match(zvOdj, /source: "zvezek", topic: t\("zv\.title"\)/);
+  assert.doesNotMatch(zvOdj + read("public/zvezek/sl.js"), /zv\.card\.set/);
+  assert.match(html, /kartice v sklopu »Zvezek« \(brez imena zvezka\)/);
+  assert.doesNotMatch(html, /v sklopu z imenom zvezka/);
+  // izklop med uporabo: odjemalec pozabi prepise in osveži iskanje
+  assert.match(zvOdj, /if \(e\.code === "zvezek_prepis_izklopljen"\) \{\s*(\/\/[^\n]*\s*)?prepisDovoljen = false;\s*prepisi\.clear\(\);\s*poPrepisu\?\.\(\);/);
+  // kartica v Računu samo za račun z Zvezkom (brez zahteve in 404 za ostale)
+  assert.match(read("public/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\/zvezek\/starsi\.js"\)/);
+  // šifrirano: ime, vsebina strani in prepis
+  const { SEALED } = await import("../../server/crypto-polje.js");
+  for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])
+    assert.ok(SEALED.some((x) => x.table === table && x.cols.includes(col)), `${table}.${col} šifrirano`);
+  // Koš 30 dni; izbris profila pobriše vse (CASCADE), izvoz zajame tabele s student_id
+  const { KOS_DNI } = await import("../../server/zvezek.js");
+  assert.equal(KOS_DNI, 30);
+  assert.match(html, /ostaneta 30 dni v Košu/);
+  for (const t of ["zvezki", "zvezek_strani", "zvezek_prepisi"])
+    assert.match(zv, new RegExp(`CREATE TABLE IF NOT EXISTS ${t} \\([^;]*student_id INTEGER NOT NULL REFERENCES students\\(id\\) ON DELETE CASCADE`), t);
+  assert.match(html, /Zvezek \(s Košem in prepisi\) se izbriše tudi z izbrisom profila ali računa in je v izvozu vseh podatkov/);
+});

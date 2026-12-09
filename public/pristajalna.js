@@ -20,7 +20,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // Posodobitev 3. 12. 2026 (j »Posodobi pristajalno stran«): še trije dokazi za gimnazijce, vsi v brezplačnem paketu:
 // p4 pola na čas s točkovnikom in točkami po temah (public/our-paper.js, pi.*), p5 grafični kalkulator (public/graph/,
 // gc.help: ničle, ekstremi, presečišča; neenačba kot obarvan del grafa #1327), p6 znanstveni kalkulator z enotami in
-// molsko maso ter »Vprašaj inštruktorja« pri izidu (#1205, #1309, #1318). Zvezek (EVKLID_ZVEZEK_EMAILS) ni tu, ker ni javen.
+// molsko maso ter »Vprašaj inštruktorja« pri izidu (#1205, #1309, #1318). Zvezek ni tu, ker je samo za prijavljene račune s potrjenim e-naslovom (server/zvezek.js zvezekOdprt).
 const PROOFS = [
   ["message-circle", "p1"],
   ["calendar", "p2"],

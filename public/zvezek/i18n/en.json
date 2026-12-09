@@ -228,7 +228,6 @@
   "zv.eink": "E-paper (black and white for e-readers)",
   "zv.eink.on": "E-paper: black and white, no shadows or animations.",
   "zv.eink.off": "E-paper off: colours are back.",
-  "zv.card.set": "Notebook: {name}",
   "zv.card.front": "Find the mistake and write the correct step:\n\n{pred} ⇒ {vnos}",
   "zv.card.back": "Find the mistake and do the step again.",
   "zv.card.added": "The wrong step is now in your review cards.",
@@ -364,5 +363,11 @@
   "zv.pen.nalivno": "Fountain pen",
   "zv.pen.svincnik": "Pencil",
   "zv.sel.fill": "Fill shape or remove fill",
-  "zv.sel.fillNone": "Only a closed straightened shape can be filled. Draw it and hold the pen at the end so it straightens."
+  "zv.sel.fillNone": "Only a closed straightened shape can be filled. Draw it and hold the pen at the end so it straightens.",
+  "zv.search.parentOff": "Handwriting search is off. A parent can turn it on in the Account tab. Tabs and Evklid's notes can still be found.",
+  "zv.parent.title": "Handwriting search in Notebook",
+  "zv.parent.desc": "So that your child can search their handwriting in Notebook, Evklid sends each changed page to the AI provider Anthropic, which transcribes the handwriting into text. The transcript is encrypted and used only for search. For children under 15 it is off until you turn it on; when you turn it off, existing transcripts are deleted. Writing and everything else in Notebook always works.",
+  "zv.parent.allow": "Allow handwriting search",
+  "zv.parent.over15": "15 or older: no permission needed.",
+  "zv.parent.saved": "Saved."
 }
