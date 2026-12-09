@@ -45,7 +45,7 @@ test("brez SymPy: inštruktor pošlje lg in dobi izpis z ln, lekcija ostane pri 
     assert.equal(r.failed[0].why.split(" ; ")[1], "sympy: pravilno je ln(2)/ln(10)");
     assert.equal(r.failed[0].line, "vrednost: -log(0.01) | 2");
     assert.match(r.issue, /»vrednost: -log\(0\.01\) \| 2« found it wrong \(value: -lg\(0\.01\) \| 2 ; sympy: pravilno je ln\(2\)\/ln\(10\)\)/);
-    // kartice iz zapiskov gredo skozi isto pot (server/zapiski.js → checkAnswerClaims)
+    // kartice iz zapiskov gredo skozi isto pot (server/orodja/zapiski.js → checkAnswerClaims)
     // lekcija: checkClaims brez možnosti pošlje zapis nespremenjen in izpisa ne prevaja
     const l = await checkClaims(parseClaims(blok("odvod: 2^x | x | 2^x*log(2)"), Infinity), { max: Infinity, budgetMs: Infinity });
     assert.equal(l.failed[0].why, "diff: 2^x | x | 2^x*log(2) ; sympy: pravilno je log(2)/log(10)");

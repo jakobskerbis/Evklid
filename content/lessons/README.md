@@ -1,7 +1,7 @@
 # Lekcije učbenika
 
 Vsaka tema učne poti ima lahko lekcijo v `content/lessons/<pot>/<slug-teme>.md`,
-npr. `MAT-OS-8/pitagorov-izrek.md`. Id teme (pot + slug) je v `server/curriculum-data.js`
+npr. `MAT-OS-8/pitagorov-izrek.md`. Id teme (pot + slug) je v `server/vsebina/curriculum-data.js`
 oz. se izpiše z `node scripts/generate-lessons.js --list`.
 
 Lekcije se berejo brez stroškov AI. Datoteko lahko učitelj popravi kar tukaj;
@@ -88,7 +88,7 @@ t | čas | | s
 
 ## Stanje lekcije
 
-| `stanje:` | Kdaj | Kaj vidi učenec (oznaka, `server/oznake-vsebine.js`) |
+| `stanje:` | Kdaj | Kaj vidi učenec (oznaka, `server/vsebina/oznake-vsebine.js`) |
 |---|---|---|
 | `osnutek` | lekcija je napisana, pregledi še niso končani | »Osnutek« |
 | `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Strojno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
@@ -150,7 +150,7 @@ računa).
 
 Slike nikoli ne riši z znaki v bloku ```` ``` ```` (črtice, `|---|`, ■): v aplikaciji in PDF je to videti kot surov izpis.
 Blok ```` ``` ```` je samo za programsko kodo in izpis ukazov, vedno z oznako jezika (```` ```python ````).
-Risbo zapišeš s podatki, strežnik jo izriše v SVG (`server/risbe.js`, videz `public/risbe.css`): enaka je v
+Risbo zapišeš s podatki, strežnik jo izriše v SVG (`server/vsebina/risbe.js`, videz `public/risbe.css`): enaka je v
 aplikaciji, tisku in PDF, v svetli in temni temi, na telefonu so napisi veliki vsaj 12 px.
 
 ```markdown
@@ -253,7 +253,7 @@ decimalno vejico (`$3{,}5$`). Če je med naštetimi števili vsaj eno decimalno,
 
 ## Račun za kodo (`<<RACUN`)
 
-Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/textbook.js`); `node scripts/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
+Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/vsebina/textbook.js`); `node scripts/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
 
 ```
 <<RACUN
@@ -267,7 +267,7 @@ kemija: CH4 + 2 O2 -> CO2 + 2 H2O
 
 Fakultetna tema z enakim naslovom in predmetom se pojavi v več predmetih (npr.
 »Odvod funkcije« v 42 programih). Lekcijo napišeš enkrat, v mapo prvega
-predmeta (`sameTopics(id)[0]` v `server/curriculum.js`), in velja za vse
+predmeta (`sameTopics(id)[0]` v `server/vsebina/curriculum.js`), in velja za vse
 predmete s to temo. Lastna datoteka v mapi drugega predmeta ima prednost.
 Zato naj bo fakultetna lekcija splošna (brez imena enega predmeta ali
 fakultete).

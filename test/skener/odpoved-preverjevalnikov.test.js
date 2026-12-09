@@ -14,7 +14,7 @@ import { verifyAiFull, solveWithRetries, mountScan } from "../../server/scan.js"
 import { casStop, casStanje } from "../../server/cas.js";
 import { izSkenerja } from "../../public/preverjanje/statusi.js";
 import { stanjePreverjevalnikov } from "../../server/jedro/preverjevalniki.js";
-import { leanDokazi, oznakeIzDokazov } from "../../server/oznake-vsebine.js";
+import { leanDokazi, oznakeIzDokazov } from "../../server/vsebina/oznake-vsebine.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 

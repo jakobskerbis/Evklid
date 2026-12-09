@@ -7,8 +7,8 @@ import os from "node:os";
 import path from "node:path";
 import { popraviNastevanja, najdiNastevanja } from "../../server/nastevanje.js";
 import { systemBlocks, buildSystemPrompt } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
-import { checkLessonSource } from "../../server/lesson-check.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
 import { GENERATORS, generateTask, plainCommas } from "../../server/practice/index.js";
 
 test("tutor prompt: rule about semicolons in lists with decimals is in the cached part", () => {

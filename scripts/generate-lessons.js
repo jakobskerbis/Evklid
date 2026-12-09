@@ -15,8 +15,8 @@ import "../server/env.js";
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import { listPaths, topicOrder, getPath } from "../server/curriculum.js";
-import { LESSONS_DIR, loadLesson, simsFor } from "../server/textbook.js";
+import { listPaths, topicOrder, getPath } from "../server/vsebina/curriculum.js";
+import { LESSONS_DIR, loadLesson, simsFor } from "../server/vsebina/textbook.js";
 import { hasGenerator } from "../server/practice/index.js";
 import { PRICES } from "../server/claude.js";
 

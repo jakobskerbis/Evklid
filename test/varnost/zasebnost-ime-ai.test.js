@@ -1,5 +1,5 @@
 // Ime otroka ne gre k ponudniku AI (j, 18. 11. 2026, po osnutku DPIA). Model dobi oznako {{IME}} (server/prompt.js),
-// strežnik jo zamenja s pravim imenom samo v besedilu za učenca (server/ime-oznaka.js). Test vohuni na odjemalcu
+// strežnik jo zamenja s pravim imenom samo v besedilu za učenca (server/varnost/ime-oznaka.js). Test vohuni na odjemalcu
 // Anthropic (setClient) in preveri, da ime ne pride v NOBEN klic: klepet (prvi odgovor, vodenje v več potezah,
 // »Razloži podrobneje«, sprotno preverjanje, popravek, varnostni pregled), ustno spraševanje, zapiski, skener,
 // urnik s fotografije in pogovor za mnenje. Tedensko poročilo modela ne kliče (samo e-pošta, server/accounts).
@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { setClient } from "../../server/claude.js";
-import { withName, createNameStream, maskName, maskHistory, IME_OZNAKA, choiceAsToken, genderFromName, pupilGender } from "../../server/ime-oznaka.js";
+import { withName, createNameStream, maskName, maskHistory, IME_OZNAKA, choiceAsToken, genderFromName, pupilGender } from "../../server/varnost/ime-oznaka.js";
 import { buildSystemPrompt, systemBlocks } from "../../server/prompt.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { cacheKey } from "../../server/app.js";
 import { summarizedHistory } from "../../server/povzetek.js";
 
@@ -353,7 +353,7 @@ test("predpomnilnik: shranjen odgovor z oznako, drugi otrok ga dobi s svojim ime
 });
 
 test("pregled #845: končnica oznake so le latinične črke; spol pogostih imen", async () => {
-  const { withName, createNameStream, genderFromName } = await import("../../server/ime-oznaka.js");
+  const { withName, createNameStream, genderFromName } = await import("../../server/varnost/ime-oznaka.js");
   assert.equal(withName("{{IME}}你做得很好！", "Ana"), "Ana你做得很好！");
   assert.equal(withName("很好，{{IME}}同学。", "Ana"), "很好，Ana同学。");
   assert.equal(withName("{{IME}}さん、すごい", "Ana"), "Anaさん、すごい");

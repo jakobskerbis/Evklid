@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { Progress, RULES, reviewGap } from "../../server/progress.js";
+import { Progress, RULES, reviewGap } from "../../server/napredek/progress.js";
 
 const TOPIC = "MAT-OS-8/pitagorov-izrek";
 const days = (sql) => Math.round((Date.parse(sql.replace(" ", "T") + "Z") - Date.now()) / 86400000);

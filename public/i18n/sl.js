@@ -668,7 +668,7 @@ export default {
   "chat.choices": "Hitri odgovori",
   "chat.aiNote": "Pogovarjaš se z umetno inteligenco (AI), ne s človekom. Lahko se zmoti – pomembne rezultate preveri.",
   "chat.off": "Klepet z inštruktorjem je začasno izklopljen. Drugi deli aplikacije delujejo.",
-  // prijava napake pod odgovorom inštruktorja (server/reports.js, docs/krizni-nacrt.md)
+  // prijava napake pod odgovorom inštruktorja (server/pilot/reports.js, docs/krizni-nacrt.md)
   "rep.btn": "Prijavi napako",
   "rep.code": "Koda sporočila",
   "rep.ask": "Kaj je narobe?",
@@ -3389,7 +3389,7 @@ export default {
   "ai.left": "Podrobne razlage v tem obdobju: še {n}",
   "ai.low": "V tem obdobju je porabljenih 80 % podrobnih razlag.",
   "ai.out": "Podrobne razlage za to obdobje so porabljene. Inštruktor odgovarja naprej v hitrem načinu.",
-  // nad mejo paketa: do konca obdobja (naročnina: od dneva plačila; pilot: koledarski mesec) vsak dan kot brezplačni paket (server/usage.js tailToday)
+  // nad mejo paketa: do konca obdobja (naročnina: od dneva plačila; pilot: koledarski mesec) vsak dan kot brezplačni paket (server/poraba/usage.js tailToday)
   "ai.then": "Ko porabiš še hitri način, imaš do konca obdobja vsak dan vprašanja kot v brezplačnem paketu.",
   "ai.tail": "Podrobne razlage in hitri način za to obdobje so porabljeni. Do konca obdobja imaš vsak dan vprašanja za inštruktorja kot v brezplačnem paketu.",
   "ai.buy": "Dokupi razlage",
@@ -3520,7 +3520,7 @@ export default {
   "pay.secureCancel": "Plačilo poteka varno prek Stripe. Naročnino lahko kadar koli prekličeš.",
   "pay.trialKept": "Preostanek preizkusa se ohrani: prvo plačilo bo šele po njegovem koncu.",
   "pay.pricesDraft": "Cene v lokalni valuti so predlog (razvojna različica).",
-  // Inštruktor ne odgovori (server/usage.js BLOCK_TEXT, isto besedilo): odjemalec pokaže ključ iz odgovora 429.
+  // Inštruktor ne odgovori (server/poraba/usage.js BLOCK_TEXT, isto besedilo): odjemalec pokaže ključ iz odgovora 429.
   "block.daily": "Današnja vprašanja za inštruktorja so porabljena ({n} na dan). Jutri jih spet dobiš. Do takrat lahko neomejeno vadiš v Vadnici.",
   "block.creditOut": "Inštruktor je za nekaj minut nedosegljiv (dobroimetje za AI je porabljeno). Vadnica in razlage tem delujejo naprej.",
   "block.freeTailTopup": "V tem obdobju paketa si porabil vsa vprašanja za inštruktorja. Z dokupom porabe v zavihku Račun lahko nadaljuješ takoj, sicer z novim obdobjem paketa. Vadnica in razlage tem delujejo naprej.",
@@ -3934,7 +3934,7 @@ export default {
   "pilot.n.realOnly": "V pilot dodajte samo prave člane, ne svojih testnih računov: iz vsot bi se sicer dal izračunati odgovor posameznika.",
   "pilot.n.few": "Premalo odgovorov za prikaz (vsaj {n}).",
   "zb.fromPilot": "Za pomoč v pilotu",
-  // skrbnik: rast in vračanje (server/rast.js)
+  // skrbnik: rast in vračanje (server/pilot/rast.js)
   "rast.title": "Rast in vračanje",
   "rast.newProfiles": "novih profilov v obdobju",
   "rast.activated": "jih je v prvih 24 urah rešilo prvo nalogo ({a} od {b})",
@@ -4013,7 +4013,7 @@ export default {
   "orders.note": "Opomba",
   "orders.proforma": "Predračun",
   "orders.hint": "Končni e-račun (e-SLOG) izstavite iz računovodskega programa ali prek ponudnika e-računov, ki ga pošlje v UJP. Predračun natisnete ali shranite kot PDF. Stran za šole:",
-  // gradiva ob lekciji (server/gradiva.js)
+  // gradiva ob lekciji (server/vsebina/gradiva.js)
   "gr.povzetek": "Povzetek na eni strani",
   "gr.delovni": "Delovni list z rešitvami",
   "gr.noVoice": "Ta naprava nima slovenskega glasu za branje. Poskusi v brskalniku Edge ali dodaj slovenski glas v nastavitvah naprave.",
@@ -4882,7 +4882,7 @@ export default {
   "ginv.joinIntro": "Evklid lahko uporabljaš brez e-naslova, z brezplačnim paketom. Napredek ostane samo na tej napravi; račun lahko ustvariš kadar koli.",
   "ginv.start": "Začni brez e-naslova",
   "ginv.invalid": "Povabilo ne velja več (poteklo je ali je porabljeno). Ustvari račun ali prosi za novo povezavo.",
-  // stran /vabilo (public/vabilo.js, server/vabila.js): koda vabila v pilot
+  // stran /vabilo (public/vabilo.js, server/accounts/vabila.js): koda vabila v pilot
   "vab.docTitle": "Vabilo v pilot – Evklid",
   "vab.title": "Vabilo v pilot Evklida",
   "vab.intro": "Evklid je slovenski učni pomočnik za matematiko, fiziko, kemijo in biologijo: učna pot, naloge in inštruktor z umetno inteligenco.",

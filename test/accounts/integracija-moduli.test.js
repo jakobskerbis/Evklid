@@ -12,7 +12,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { signWebhook } from "../../server/accounts/stripe.js";
 import { fmt } from "../../server/practice/check.js";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 

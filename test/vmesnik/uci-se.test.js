@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import SL from "../../public/i18n/sl.js";
 import { SIM_TOPICS, simsForTopic, labExperiments } from "../../public/sim/katalog.js";
-import { lessonLinks, lessonView } from "../../server/textbook.js";
+import { lessonLinks, lessonView } from "../../server/vsebina/textbook.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
@@ -449,7 +449,7 @@ test("Lekcija iz 3D modela: odpre lekcijo, Nazaj iz iste lekcije spet odpre mode
 });
 
 test("teme3d: teme, ki uporabljajo 3D model, najprej učenčeva pot; vsak 3D model iz kataloga ima vsaj eno temo", async () => {
-  const { teme3d } = await import("../../server/laboratorij.js");
+  const { teme3d } = await import("../../server/orodja/laboratorij.js");
   const t = teme3d("celica-zivalska", "BIO-OS-8");
   assert.ok(t.length >= 2 && t.length <= 8);
   assert.ok(t[0].id.startsWith("BIO-OS-8/"));

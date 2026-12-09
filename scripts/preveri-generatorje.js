@@ -3,7 +3,7 @@
 // Zagon: node scripts/preveri-generatorje.js [predpona-id]   (npr. uni-)
 import { GENERATORS, generateTask } from "../server/practice/index.js";
 import { checkAnswer, roundHalfUp, fmt } from "../server/practice/check.js";
-import { getTopic } from "../server/curriculum.js";
+import { getTopic } from "../server/vsebina/curriculum.js";
 import * as MATH from "../public/graph/math.js";
 
 const prefix = process.argv[2] || "";
@@ -53,7 +53,7 @@ for (const g of GENERATORS) {
           if (a.type === "number" && a.decimals != null && Math.abs(a.value) < 0.5 * 10 ** -a.decimals && a.value !== 0) {
             throw new Error(`odgovor ${a.value} se zaokroži na 0 pri ${a.decimals} decimalkah`);
           }
-          // Iste možnosti kot pri vaji (server/progress.js): cel zapis, »b = 7«, izraz namesto števila.
+          // Iste možnosti kot pri vaji (server/napredek/progress.js): cel zapis, »b = 7«, izraz namesto števila.
           const opts = { convert: true, text: t.text, find: t.data?.find, math: MATH };
           const res = checkAnswer(a, correctInput(a), opts);
           if (res.kind !== "correct") throw new Error(`lastni odgovor ${correctInput(a)} ni sprejet: ${JSON.stringify(res)}`);

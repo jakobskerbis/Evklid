@@ -7,7 +7,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { compressedStatic } from "../../server/jedro/compress.js";
 import { rankLessons, indexCount, INDEX_MAX } from "../../server/lekcija-za-vprasanje.js";
-import { listPaths } from "../../server/curriculum.js";
+import { listPaths } from "../../server/vsebina/curriculum.js";
 
 // Najmanjši odjemalec za vmesnik (middleware) brez strežnika.
 function call(mw, url) {

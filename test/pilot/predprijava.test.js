@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { growthReport } from "../../server/rast.js";
+import { growthReport } from "../../server/pilot/rast.js";
 import { paymentsOpen, predprijavaOffered, predprijavaCount } from "../../server/accounts/predprijava.js";
 
 const YEAR = new Date().getFullYear();

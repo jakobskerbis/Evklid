@@ -3,7 +3,7 @@
 export const partKey = (tk, p) => `${tk.pola ? `${tk.pola}-` : ""}${tk.section || ""}${tk.n}${p.id || ""}`;
 // Oznaka za učenca in inštruktorja brez pole (»A3b«); pola gre posebej (»2. izpitna pola«).
 export const partLabel = (tk, p) => `${tk.section || ""}${tk.n}${p.id || ""}`;
-// Poskusni izpit (server/poskusna-pola.js, public/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
+// Poskusni izpit (server/izpiti/poskusna-pola.js, public/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
 // (pola = 1, 2) ali cele pole brez delitve (pola = null).
 // Pri izbirnih nalogah (maxPoints, učenec izbere nekaj nalog) je izbira v zadnji izpitni poli (matura BIO/FIZ pola 2,
 // poklicna matura): največ točk te pole je vsota naštetih minus presežek.

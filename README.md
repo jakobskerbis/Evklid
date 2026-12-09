@@ -57,7 +57,7 @@ Brez ukazne vrstice: dvakrat klikni `zagon-windows.bat` (Windows) ali `zagon-mac
 | `EVKLID_OCR_MODEL` | = `EVKLID_MODEL` | Model za branje rokopisa. |
 | `EVKLID_HISTORY_TURNS` | `10` | Koliko izmenjav zgodovine gre v API (starejše se odrežejo po kosih, da predpomnilnik deluje). |
 | `EVKLID_ANSWER_CACHE` | `1` | Enaka prva vprašanja dobijo shranjen odgovor brez klica API. |
-| `EVKLID_AI_SOCASNO` | `24` | Največ hkratnih odgovorov inštruktorja z modelom; ostali čakajo v vrsti in vidijo svoje mesto (0 = brez meje, `server/vrsta-ai.js`). |
+| `EVKLID_AI_SOCASNO` | `24` | Največ hkratnih odgovorov inštruktorja z modelom; ostali čakajo v vrsti in vidijo svoje mesto (0 = brez meje, `server/poraba/vrsta-ai.js`). |
 | `EVKLID_AI_VRSTA_MS` | `90000` | Najdaljše čakanje v vrsti za AI; nato napaka kot ob preobremenjenem ponudniku (koda 529). |
 | `EVKLID_DAILY_QUESTIONS` | `0` | Vprašanj za inštruktorja na učenca na dan (0 = brez omejitve). Vadnica je vedno neomejena. |
 | `EVKLID_MONTHLY_BUDGET_USD` | `0` | Skupni mesečni proračun v $; pri 80 % opozorilo, pri 100 % se klepet ustavi. |
@@ -128,9 +128,9 @@ node scripts/generate-lessons.js --yes --path FIZ-OS-9 --model claude-sonnet-5-5
 
 Ob ustvarjanju profila (ali v Nastavitvah) učenec po korakih izbere šolo: OŠ → razred, SŠ → letnik in raven, fakulteta → univerza → fakulteta → študijski program → letnik (`public/level-picker.js`). Zajeti so univerzitetni programi 1. stopnje: UL FKKT (Kemija, Biokemija, Kemijsko inženirstvo, Tehniška varnost), UL FS (Strojništvo – RRP), UL FMF (Matematika, Finančna matematika, Fizika), UM FKKT (Kemija, Kemijsko inženirstvo), UL BF (8 programov), UL NTF (5), UL FFA (Laboratorijska biomedicina, Kozmetologija), UL ZF (Sanitarno inženirstvo), UL FGG (Vodarstvo in okoljsko inženirstvo), UL FMF+FRI (Računalništvo in matematika), UM FNM (Matematika, Fizika, Biologija, Ekologija z naravovarstvom), UM FKBV (2), UM FE (Energetika), UP FAMNIT (7) in UNG (Fizika in astrofizika, Okolje): skupaj 44 programov.
 
-- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/subjects.js`. Dodatne fakultete in predmeti so v `server/university-extra.js` (uvoz: `scripts/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
+- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
 
-- Predmeti po letnikih in njihove teme so v `server/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
+- Predmeti po letnikih in njihove teme so v `server/vsebina/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
 - Vsak predmet je učna pot (ključ `UNI-<fakulteta>-<predmet>`, npr. `UNI-ULFS-ANDE`) z vajami, ponavljanjem, pripravo na test in učbenikom kot pri OŠ/SŠ. Generatorji nalog za fakultetne teme so v `server/practice/generators/uni*.js`; vežejo se na naslov teme, zato isti generator velja za vse fakultete, ki imajo to temo.
 - Tutor v univerzitetnem načinu (razdelek »Univerza« v `prompts/system_prompt.md`) razlaga formalno, z izpeljavami in izpitnimi nalogami, pri FMF zahteva dokaze, pri FKKT/FS poudarja enote SI in presojo rezultata.
 - Preverjanje vseh generatorjev: `node scripts/preveri-generatorje.js` (ali `node scripts/preveri-generatorje.js uni-` samo za fakultete).
@@ -151,13 +151,13 @@ server/app.js              API in klepet (SSE)
 server/claude.js           klic Claude API + preizkusni način
 server/meta.js             branje/odstranjevanje META, filter za pretakanje
 server/prompt.js           sestavljanje prompta iz nastavitev
-server/weaknesses.js       zaznavanje šibkih točk
+server/napredek/weaknesses.js       zaznavanje šibkih točk
 server/db.js               SQLite (učenci, pogovori, sporočila, dogodki, naloge, XP, poraba)
 server/curriculum*.js      učne poti po učnem načrtu (osnutek, naj ga pregleda učitelj)
 server/practice/           generatorji nalog in preverjanje odgovorov
-server/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
-server/usage.js            beleženje porabe in omejitve
-server/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
+server/napredek/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
+server/poraba/usage.js            beleženje porabe in omejitve
+server/pilot/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
 public/pad.js              vnos z dotikom (tipke, pisanje, branje rokopisa)
 scripts/                   ustvarjanje razlag (Batch API)
 public/                    vmesnik (brez ogrodja)

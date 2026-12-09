@@ -11,7 +11,7 @@
 // s proracijo Stripa, server/accounts/index.js /api/billing/upgrade). Profil, ki je prešel na višjo stopnjo
 // (npr. 1. 9. iz OŠ v SŠ), ima pri naročnini za en profil svojo stopnjo odprto do naslednjega podaljšanja,
 // ko velja nova cena (server/accounts/billing.js); pri družinskem paketu je faks do nadgradnje zaklenjen.
-import { getTopic } from "../curriculum.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { STOPNJE, rang, stopnjaPoti } from "../../public/stopnja.js";
 
 const envNum = (k, d) => {
@@ -23,7 +23,7 @@ const envNum = (k, d) => {
     ? v
     : d;
 };
-// 0 = brez omejitve. Spodnja meja: s proračunom AI meja plačljivih virov zraste (server/usage.js dailyLimit,
+// 0 = brez omejitve. Spodnja meja: s proračunom AI meja plačljivih virov zraste (server/poraba/usage.js dailyLimit,
 // accounts/index.js dailyLimitFor).
 export const schoolDailyQuestions = () =>
   envNum("EVKLID_SOLA_DAILY_QUESTIONS", 15);
@@ -76,7 +76,7 @@ export function schoolCovers(s, topicId) {
   if (!t) return false;
   const [subject, school, grade] = String(t.path).split("-");
   if (school !== "OS" && school !== "SS") return false;
-  // Stopnja šole (OS/SS) iz server/schools.js: razred »1« OŠ ni 1. letnik SŠ.
+  // Stopnja šole (OS/SS) iz server/accounts/schools.js: razred »1« OŠ ni 1. letnik SŠ.
   if (s.stage && String(s.stage).toUpperCase() !== school) return false;
   const subjects = list(s.subjects);
   const grades = list(s.grades);

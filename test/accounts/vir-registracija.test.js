@@ -1,6 +1,6 @@
 // #753: povezava z oznako vira in sidrom (/?vir=pilot#registracija) odpre obrazec za registracijo, ne pristajalne
 // strani. public/account.js je poizvedbo umaknil iz naslova skupaj s sidrom; zdaj ostane sidro, oznaka vira pa se
-// še vedno šteje (obisk na strežniku, server/rast.js) in shrani v brskalniku (public/vir.js) za nov profil.
+// še vedno šteje (obisk na strežniku, server/pilot/rast.js) in shrani v brskalniku (public/vir.js) za nov profil.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -29,7 +29,7 @@ test("/?vir=…#registracija odpre registracijo, #prijava prijavo, brez sidra pr
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await playwright.chromium.launch();
   const open = async (path) => {
-    // Navaden telefon: »HeadlessChrome« bi strežnik štel za robota in obiska ne bi preštel (server/pilot.js BOT).
+    // Navaden telefon: »HeadlessChrome« bi strežnik štel za robota in obiska ne bi preštel (server/pilot/pilot.js BOT).
     const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, locale: "sl-SI", serviceWorkers: "block", userAgent: UA });
     const p = await ctx.newPage();
     await p.goto(base + path);

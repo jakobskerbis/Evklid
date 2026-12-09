@@ -1,4 +1,4 @@
-# PDF-ji učbenika, izdelani vnaprej (j 2026-11-10: »12 s je preveč«; server/ucbenik-pdf.js, docs/objava.md).
+# PDF-ji učbenika, izdelani vnaprej (j 2026-11-10: »12 s je preveč«; server/vsebina/ucbenik-pdf.js, docs/objava.md).
 # Ob spremembi lekcij ali predloge tiska (in ročno: Actions > »PDF učbenika« > Run workflow) izdela PDF za vsak
 # predmet, razred in poglavje šolskega učbenika, vsakega samodejno pregleda in jih objavi kot datoteke izdaje
 # »ucbenik-pdf« (ne v zgodovino gita). Strežnik jih od tam prenese na svoj disk in streže na /ucbenik-pdf/….
@@ -8,17 +8,17 @@
 # nikoli ob pull requestu, akcije pripete na SHA. Dva posla: »izdelava« poganja kodo repozitorija in Chromium samo
 # s pravico branja; »objava« ne poganja kode repozitorija, ima pravico pisanja v izdaje in kazalo podpiše s
 # potrdilom o izvoru (GitHub artifact attestation, Sigstore; brez skrivnosti). Strežnik sprejme samo kazalo s
-# potrdilom tega delovnega toka z veje main (server/pdf-potrdilo.js); vsak PDF je v kazalu s SHA-256.
+# potrdilom tega delovnega toka z veje main (server/vsebina/pdf-potrdilo.js); vsak PDF je v kazalu s SHA-256.
 name: PDF učbenika
 on:
   push:
     branches: [main]
     paths:
       - "content/lessons/**"
-      - "server/textbook-print.js"
-      - "server/textbook.js"
-      - "server/ucbenik-pdf.js"
-      - "server/curriculum-data.js"
+      - "server/vsebina/textbook-print.js"
+      - "server/vsebina/textbook.js"
+      - "server/vsebina/ucbenik-pdf.js"
+      - "server/vsebina/curriculum-data.js"
       - "public/rich.js"
       - "scripts/ucbenik-pdf.cjs"
       - "package-lock.json"

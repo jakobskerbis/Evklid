@@ -2,7 +2,7 @@
 //
 // Slovenija ("SI") je izvirni sistem z razredi 1–9 in letniki 1–4. Drugi sistemi imajo
 // svoje ime razredov (Class 8, JSS 2, Form 3 …) in svoj učni načrt:
-//   syllabus "IN"  = Indija, CBSE / NCERT (server/region-curricula.js, po poglavjih NCERT),
+//   syllabus "IN"  = Indija, CBSE / NCERT (server/vsebina/region-curricula.js, po poglavjih NCERT),
 //   syllabus "INT" = mednarodni angleški učni načrt po letih šolanja (za ostale države).
 // Vsak razred ima »level« = leto šolanja (6 = 6. leto, 12 = zadnje leto srednje šole),
 // po katerem se izbere učna pot. OSNUTEK: razporeditev in številke za pomoč naj pred
@@ -371,11 +371,11 @@ export const SCHOOL_SYSTEMS = {
   // Države z živim jezikom vmesnika (j, 25. 11. 2026: najprej Slovenija, nato AT, DE, HR, IT; HU zaradi madžarščine).
   // Lastnega učnega načrta še nimajo: syllabus "INT" je slovenski učni načrt po letih šolanja, zato učenec na Učni poti
   // vidi obvestilo path.noCurriculum. Dodatni podatki (samo podatki, vsebine izpitov še ni):
-  //   lang      jezik sistema; subjects: imena predmetov v šolah te države (ime poti, server/curriculum.js pathLabelFor)
+  //   lang      jezik sistema; subjects: imena predmetov v šolah te države (ime poti, server/vsebina/curriculum.js pathLabelFor)
   //   finalExam zaključni izpit: { name, after: razred, months: običajni meseci glavnega (pisnega) roka }
   //   marks     ocenjevalna lestvica: { scale, best, pass, note }
   //   ssFrom    prvo leto šolanja srednje šole (privzeto 10, kot v Sloveniji); šola (OŠ/SŠ) odloča o cenah in mejah AI
-  //   finalExam.prep: aplikacija že ima pripravo na ta izpit (server/exam-data.js, systems; test/vsebina/regions.test.js)
+  //   finalExam.prep: aplikacija že ima pripravo na ta izpit (server/izpiti/exam-data.js, systems; test/vsebina/regions.test.js)
   DE: {
     name: "Deutschland",
     country: "DE",

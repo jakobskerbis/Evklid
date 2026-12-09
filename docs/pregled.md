@@ -123,7 +123,7 @@ public step (teacher pilot, open beta).
 - **CodeQL** (`.github/workflows/codeql.yml`, nastavitev `.github/codeql/codeql-config.yml`): JavaScript, vprašanja
   `security-extended`, ob PR v main, ob združitvi v main in ob ponedeljkih. Izidi: GitHub > Security > Code scanning
   (če ga repozitorij še nima vklopljenega: Settings > Advanced Security). Velikih ustvarjenih podatkov (npr.
-  `server/university-extra.js`, generatorji nalog, `public/i18n`) ne pregleduje.
+  `server/vsebina/university-extra.js`, generatorji nalog, `public/i18n`) ne pregleduje.
 - **Iskalnik hroščev** (`scripts/najdi-hrosce.mjs`, posel `hrosci` v `.github/workflows/testi.yml`, j 2026-11-15): ob
   vsakem PR in združitvi v main poišče podvojene ključe v predmetih v `server/`, `public/`, `scripts/`, `sim/`
   in v prevodih (`public/i18n/sl.js`, `public/i18n/ui/*.json`). Ročno: `node scripts/najdi-hrosce.mjs`.

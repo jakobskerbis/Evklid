@@ -3,8 +3,8 @@
 // pravilen priklic premakne kartico v naslednjo škatlo (1, 3, 7, 16, 35, 90 dni),
 // napačen jo vrne na začetek (na vrsti takoj, v isti seji še enkrat).
 
-import { seal, unseal, blindIndex } from "./crypto-polje.js";
-import { sameSubject } from "./subjects.js";
+import { seal, unseal, blindIndex } from "./varnost/crypto-polje.js";
+import { sameSubject } from "./vsebina/subjects.js";
 
 export const INTERVALS = [1, 3, 7, 16, 35, 90];
 export const MAX_PER_REPLY = 3;
@@ -53,7 +53,7 @@ export class Flashcards {
 
   // Doda kartice; podvojene (isto vprašanje pri istem učencu) preskoči. Vrne dodane kartice.
   // verified = false: kartica iz odgovora inštruktorja čaka na trojno preverjanje (server/verify.js) in je do takrat skrita.
-  // Iz zapiskov (source »zapiski«, server/zapiski.js): do MAX_FROM_NOTES kartic, vsaka s svojo oznako c.checked.
+  // Iz zapiskov (source »zapiski«, server/orodja/zapiski.js): do MAX_FROM_NOTES kartic, vsaka s svojo oznako c.checked.
   add(studentId, cards, { conversationId = null, topicId = null, subject = null, topic = null, source = "tutor", verified = true, noteId = null } = {}) {
     const added = [];
     if (this.count(studentId) >= MAX_CARDS) return added;
@@ -67,7 +67,7 @@ export class Flashcards {
       const back = clean(c.back, BACK_MAX);
       const norm = normCard(front);
       if (!norm || !back) continue;
-      // Besedilo šifrirano, norm je slepi indeks (server/crypto-polje.js); brez ključa oboje nespremenjeno.
+      // Besedilo šifrirano, norm je slepi indeks (server/varnost/crypto-polje.js); brez ključa oboje nespremenjeno.
       const checked = source === "zapiski" ? (c.checked === true ? 1 : 0) : null;
       const r = ins.run(studentId, conversationId, topicId, subject, topic ? String(topic).slice(0, 80) : null, seal(front), seal(back), blindIndex(norm), source, verified ? 1 : 0, noteId, checked);
       if (r.changes) added.push(this.get(studentId, Number(r.lastInsertRowid), { pending: true }));

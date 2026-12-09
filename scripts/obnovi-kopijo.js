@@ -1,4 +1,4 @@
-// Varnostne kopije baze (server/kopije.js). Poženi v Render → evklid → Shell ali v mapi aplikacije.
+// Varnostne kopije baze (server/varnost/kopije.js). Poženi v Render → evklid → Shell ali v mapi aplikacije.
 //   node scripts/obnovi-kopijo.js               seznam kopij (in ali čaka obnova)
 //   node scripts/obnovi-kopijo.js --zdaj        dodatna kopija takoj (z uro; obstoječih ne prepiše)
 //   node scripts/obnovi-kopijo.js --preveri     preizkus obnove brez spreminjanja: najnovejša kopija je cela,
@@ -7,7 +7,7 @@
 //                                               (Render → Manual Deploy → Restart service)
 //   node scripts/obnovi-kopijo.js --preklici    prekliče pripravljeno obnovo
 //   node scripts/obnovi-kopijo.js --razveljavi  pripravi vrnitev baze, kakršna je bila pred zadnjo obnovo
-//   node scripts/obnovi-kopijo.js --oblak       seznam kopij zunaj strežnika (server/kopije-oblak.js)
+//   node scripts/obnovi-kopijo.js --oblak       seznam kopij zunaj strežnika (server/varnost/kopije-oblak.js)
 //   node scripts/obnovi-kopijo.js --oblak-zdaj  naloži najnovejšo kopijo zunaj strežnika takoj (preizkus nastavitev)
 //   node scripts/obnovi-kopijo.js --oblak-prenesi 2026-11-04
 //                                               prenese kopijo od zunaj med lokalne kot 2026-11-04-0000 (nato obnova)
@@ -17,9 +17,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../server/brand.js";
-import { listBackups, checkFile, makeBackup, restoreFile, savedBeforeRestore } from "../server/kopije.js";
-import { verifyBackup } from "../server/kopije-preizkus.js";
-import { cloudConfig, listCloud, uploadBackup, downloadBackup } from "../server/kopije-oblak.js";
+import { listBackups, checkFile, makeBackup, restoreFile, savedBeforeRestore } from "../server/varnost/kopije.js";
+import { verifyBackup } from "../server/varnost/kopije-preizkus.js";
+import { cloudConfig, listCloud, uploadBackup, downloadBackup } from "../server/varnost/kopije-oblak.js";
 
 const HELP = `Uporaba:
   node scripts/obnovi-kopijo.js               seznam kopij
@@ -32,7 +32,7 @@ const HELP = `Uporaba:
   node scripts/obnovi-kopijo.js --oblak-zdaj  takoj naloži najnovejšo kopijo v shrambo zunaj strežnika
   node scripts/obnovi-kopijo.js --oblak-prenesi LLLL-MM-DD   prenese kopijo od zunaj (nato obnova z LLLL-MM-DD-0000)`;
 
-// Preizkus obnove je v server/kopije-preizkus.js (isti strežnik požene vsako noč, server/kopije-preveri.js); izvoz ostane za teste.
+// Preizkus obnove je v server/varnost/kopije-preizkus.js (isti strežnik požene vsako noč, server/varnost/kopije-preveri.js); izvoz ostane za teste.
 export { verifyBackup };
 
 /** Pripravi obnovo: kopijo prekopira v obnovi.db (strežnik jo uporabi ob zagonu v naslednji uri). */

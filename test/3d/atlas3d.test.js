@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import * as THREE from "three";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { cspFor3d, rewriteThreeImports, PODROCJA as PODROCJA_STREZNIK } from "../../server/tri-d.js";
+import { cspFor3d, rewriteThreeImports, PODROCJA as PODROCJA_STREZNIK } from "../../server/orodja/tri-d.js";
 import { PODROCJA, preveriInfo, preveriModel, normalizirajViri } from "../../public/3d/pogodba.js";
 import sl from "../../public/i18n/sl.js";
 

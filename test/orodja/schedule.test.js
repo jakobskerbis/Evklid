@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { createSettingsTools, mockToolCall } from "../../server/chat-settings.js";
 import { SCHEDULE_SETTINGS, DEVICE_SETTINGS } from "../../public/settings-registry.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
@@ -21,7 +21,7 @@ import {
   schedulePrompt,
   Schedules,
   nowParts,
-} from "../../server/schedule.js";
+} from "../../server/orodja/schedule.js";
 
 const SCHOOL = normalizeSettings({ curriculum_level: "8. razred" });
 const FMF = normalizeSettings({ educational_track: "UNIVERZA", study_program: "UL-FMF-MAT", curriculum_level: "1. letnik" });

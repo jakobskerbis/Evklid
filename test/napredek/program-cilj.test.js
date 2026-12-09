@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { createSettingsTools } from "../../server/chat-settings.js";
 
 const OS = { educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT" };

@@ -5,8 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { PROGRAMS, UNI_PATHS } from "../../server/university-data.js";
-import { loadReferences, reloadReferences, referencesFor, programReferences, referenceStats, REF_TYPES, REFERENCES_DIR } from "../../server/references.js";
+import { PROGRAMS, UNI_PATHS } from "../../server/vsebina/university-data.js";
+import { loadReferences, reloadReferences, referencesFor, programReferences, referenceStats, REF_TYPES, REFERENCES_DIR } from "../../server/vsebina/references.js";
 
 const data = loadReferences();
 const programCourses = [...new Set(Object.values(PROGRAMS).flatMap((p) => [...p.courseKeys.flat(), ...p.electiveKeys]))];

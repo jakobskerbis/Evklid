@@ -9,10 +9,10 @@
 // Zato v CI (.github/workflows/testi.yml, posel lekcije) in z --strogo nedosegljiv preverjevalnik ni tiho opozorilo.
 import fs from "node:fs";
 import path from "node:path";
-import { LESSONS_DIR, stripRacunBlocks } from "../server/textbook.js";
+import { LESSONS_DIR, stripRacunBlocks } from "../server/vsebina/textbook.js";
 import { parseClaims, checkClaims } from "../server/racun.js";
 import { casAvailable, casStop } from "../server/cas.js";
-import { checkLessonSource } from "../server/lesson-check.js";
+import { checkLessonSource } from "../server/vsebina/lesson-check.js";
 
 const strict = process.argv.includes("--strict"); // tudi opozorila so napake
 const quiet = process.argv.includes("-q") || process.argv.includes("--tiho"); // varčno z izhodom (docs/token-rules.md)

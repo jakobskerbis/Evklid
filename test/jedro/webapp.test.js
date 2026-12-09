@@ -7,7 +7,7 @@ import express from "express";
 import { manifest, manifestLang, mountWebApp, securityTxt } from "../../server/jedro/webapp.js";
 import { PERMISSIONS_POLICY } from "../../server/app.js";
 import { structuredData } from "../../server/jedro/vidnost.js";
-import { passwordGate } from "../../server/gate.js";
+import { passwordGate } from "../../server/accounts/gate.js";
 
 const PUB = path.join(import.meta.dirname, "..", "..", "public");
 

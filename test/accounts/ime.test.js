@@ -90,7 +90,7 @@ for (const old of LEGACY) {
   });
 
   test(`piškotek z geslom ${old.slug}_geslo še velja in se zamenja z novim`, async () => {
-    const { passwordGate } = await import("../../server/gate.js");
+    const { passwordGate } = await import("../../server/accounts/gate.js");
     const app = express();
     app.use(passwordGate("geslo1"));
     app.get("/api/x", (_req, res) => res.json({ ok: true }));

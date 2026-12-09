@@ -71,7 +71,7 @@ consequences of mistakes and answers a conclusion question. Brief: j, point 8 of
 | `public/sim/lab-reakcije.js` | `labHitrost` (engine `lab-hitrost`), `labEnergija` (`lab-energija`), `labPlamenska` (`lab-plamenska`); Erlenmeyer flask, syringe, balance, stopwatch, water bath, polystyrene cup in cross-section, glass-thermometer magnifier, Bunsen burner with air collar, flickering flame and hand spectroscope; glass, bubbles, stand from `lab-elektrokemija.js` (exported there); CSS prefix `lab-rk-` |
 
 Engines are registered in `public/sim/index.js` and shown at topics through `public/sim/katalog.js`.
-The »Laboratorij« tab (`public/laboratorij.js`, `server/laboratorij.js`, `GET /api/students/:id/lab`) lists every `lab-` engine
+The »Laboratorij« tab (`public/laboratorij.js`, `server/orodja/laboratorij.js`, `GET /api/students/:id/lab`) lists every `lab-` engine
 once (deduped by engine + opts) with the topics it belongs to; a new experiment needs an entry in `LAB_INFO` in `katalog.js`
 (subject, title, one-line description), which `test/laboratorij/laboratorij-pogled.test.js` checks. Lock = the textbook's lesson lock.
 
@@ -471,7 +471,7 @@ helpers: `public/sim/lab-vodeno-pomoc.js`. Not in lessons (sims embedded in a le
   changed engine that breaks a step fails the test.
 - Prediction before measuring, a locked conclusion and »Preveri moj račun« are profil A's shared parts in `lab.js`
   (A1–A3). The static test also searches `lab.js` for `poudari` texts when the engine calls `napoved(` or `racun(`.
-- Usage counts (`server/laboratorij.js`): `POST /api/students/:id/lab/uporaba` `{ key, nacin: vodeno|prosto|brez,
+- Usage counts (`server/orodja/laboratorij.js`): `POST /api/students/:id/lab/uporaba` `{ key, nacin: vodeno|prosto|brez,
   dogodek: odprt|preklop|koncano }` → table `lab_uporaba (dan, poskus, nacin, dogodek, n)`, only daily counts, no student,
   device or IP (not personal data); the same event of the same student and experiment counts once per 10 s. Read:
   `GET /api/admin/laboratorij?days=30` (admin, or local without accounts).

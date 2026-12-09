@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { migrateSchoolOrders } from "../../server/sole.js";
-import { runRetention, RETENTION } from "../../server/zasebnost.js";
+import { migrateSchoolOrders } from "../../server/accounts/sole.js";
+import { runRetention, RETENTION } from "../../server/varnost/zasebnost.js";
 
 test("naročila šol: povpraševanje brez pogodbe in sklenjeno naročilo se izbrišeta po svojem roku", () => {
   const { db } = openDb(":memory:");

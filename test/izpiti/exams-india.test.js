@@ -3,11 +3,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Progress } from "../../server/progress.js";
-import { getPath } from "../../server/curriculum.js";
-import { EXAMS } from "../../server/exam-data.js";
-import { NAMES_HI, EXAM_HI } from "../../server/exam-hi.js";
-import { examInfo, examKeyFor, examsFor, taskLanguage, localizeExamView } from "../../server/exams.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { getPath } from "../../server/vsebina/curriculum.js";
+import { EXAMS } from "../../server/izpiti/exam-data.js";
+import { NAMES_HI, EXAM_HI } from "../../server/izpiti/exam-hi.js";
+import { examInfo, examKeyFor, examsFor, taskLanguage, localizeExamView } from "../../server/izpiti/exams.js";
 import { GENERATORS, generateTask } from "../../server/practice/index.js";
 
 const INDIA = Object.keys(EXAMS).filter((id) => EXAMS[id].country === "India");

@@ -24,7 +24,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
 - **Lastni naslovi iger** iz vprašalnika (`game_titles`, največ 5 × 40 znakov): `matchTitle` jih
   poveže z zvrstjo (doda jo v izbiro), z željo iz `WISHES` ali z »?« (Evklid te igre še ne pozna:
   kandidat za novo zvrst v `WISHES`).
-- Povzetek: `GET /api/games/trends` (`server/games.js`, `gameTrends`) in plošča v Igrah: števila,
+- Povzetek: `GET /api/games/trends` (`server/igre/games.js`, `gameTrends`) in plošča v Igrah: števila,
   brez imen učencev (edino besedilo so lastni naslovi s svojo povezavo), prazen pri manj kot 3 učencih.
 
 ## Izbira zvrsti (predlog za j-ja)

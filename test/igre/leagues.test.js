@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Leagues, LEAGUE, TIERS, weekId, normalizeCode, isValidNickname } from "../../server/leagues.js";
+import { Leagues, LEAGUE, TIERS, weekId, normalizeCode, isValidNickname } from "../../server/igre/leagues.js";
 
 function setup(nowIso = "2026-10-28T10:00:00Z") {
   const store = openDb(":memory:");
@@ -211,7 +211,7 @@ test("leaderboard wins give badges that cannot be bought; monthly board with ava
   assert.deepEqual(leagues.awards(ids[3]), []);
   assert.deepEqual(leagues.awards(lonely).sort(), ["win_month", "win_month_podium"]); // mesečni prvak, tedenska zmaga sam s sabo ne šteje
   // Značke so v inventarju avatarja, kupiti jih ni mogoče.
-  const { Avatars } = await import("../../server/avatar.js");
+  const { Avatars } = await import("../../server/igre/avatar.js");
   const av = new Avatars(store.db);
   assert.ok(av.owned(lonely).includes("win_month"));
   assert.equal(av.buy(ids[3], "win_month").error, "earn");

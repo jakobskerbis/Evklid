@@ -10,12 +10,12 @@ import { execFileSync } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { seal, unseal, blindIndex, newKey, UNREADABLE, isEncrypted } from "../../server/crypto-polje.js";
-import { migrateEncryption, encryptionSteps, encryptionStats, runRetention, imageGoneText } from "../../server/zasebnost.js";
+import { seal, unseal, blindIndex, newKey, UNREADABLE, isEncrypted } from "../../server/varnost/crypto-polje.js";
+import { migrateEncryption, encryptionSteps, encryptionStats, runRetention, imageGoneText } from "../../server/varnost/zasebnost.js";
 import { hashPassword, verifyPassword, needsRehash, SCRYPT_QUEUE_MAX } from "../../server/accounts/auth.js";
-import { windowHistory } from "../../server/usage.js";
+import { windowHistory } from "../../server/poraba/usage.js";
 import { GuestQuota } from "../../server/accounts/guest.js";
-import { audit } from "../../server/dnevnik-dostopov.js";
+import { audit } from "../../server/varnost/dnevnik-dostopov.js";
 
 const ADULT = "1985-04-12";
 const SECRET_TEXT = "Moja skrivna domača naloga 4711";
@@ -494,15 +494,15 @@ test("dnevnik dostopov: izbrisan gost ne ostane povezan z vrsticami (id se lahko
 });
 
 // DPIA (21. 11. 2026): obvestilo o zasebnosti pove, da shranimo urnik (šifrirano, brez fotografije), in ne trdi, da je
-// dnevnik dostopov »brez naslova IP«, ko hrani zgoščeno vrednost naslova (server/dnevnik-dostopov.js ip_hash).
+// dnevnik dostopov »brez naslova IP«, ko hrani zgoščeno vrednost naslova (server/varnost/dnevnik-dostopov.js ip_hash).
 test("zasebnost.html: urnik je opisan, dnevnik dostopov pove zgoščeni naslov IP", () => {
   const html = fs.readFileSync(new URL("../../public/zasebnost.html", import.meta.url), "utf8");
   assert.match(html, /<b>Urnik<\/b>/);
   assert.match(html, /fotografij[eo][^.]*urnika/);
   assert.doesNotMatch(html, /brez naslova IP/);
-  const dnevnik = fs.readFileSync(new URL("../../server/dnevnik-dostopov.js", import.meta.url), "utf8");
+  const dnevnik = fs.readFileSync(new URL("../../server/varnost/dnevnik-dostopov.js", import.meta.url), "utf8");
   if (/ip_hash/.test(dnevnik)) assert.match(html, /dnevnik dostopov[^.]*zgoščeno vrednost/);
-  const urnik = fs.readFileSync(new URL("../../server/schedule.js", import.meta.url), "utf8");
+  const urnik = fs.readFileSync(new URL("../../server/orodja/schedule.js", import.meta.url), "utf8");
   assert.match(urnik, /60 \* 86400000/, "rok 60 dni v obvestilu velja");
 });
 
@@ -540,7 +540,7 @@ test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izv
   // kartica v Računu samo za račun z Zvezkom (brez zahteve in 404 za ostale)
   assert.match(read("public/racun.js"), /if \(status\?\.zvezek === true\) import\("\.\/zvezek\/starsi\.js"\)/);
   // šifrirano: ime, vsebina strani in prepis
-  const { SEALED } = await import("../../server/crypto-polje.js");
+  const { SEALED } = await import("../../server/varnost/crypto-polje.js");
   for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])
     assert.ok(SEALED.some((x) => x.table === table && x.cols.includes(col)), `${table}.${col} šifrirano`);
   // Koš 30 dni; izbris profila pobriše vse (CASCADE), izvoz zajame tabele s student_id

@@ -4,10 +4,10 @@ import { BRAND, LEGACY } from "./brand.js";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./settings.js";
+import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
 import { privzetiCilj } from "../public/goal-data.js";
 import { Flashcards } from "./flashcards.js";
-import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./crypto-polje.js";
+import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
 
 // Šibke točke: kako dolgo hranimo dnevne vsote (skill_results) in oznake »že šteto« (skill_seen).
@@ -75,7 +75,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       mode TEXT,
       flag TEXT NOT NULL DEFAULT 'none',
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      topic_id TEXT                              -- tema učne poti (šibke točke, server/weaknesses.js)
+      topic_id TEXT                              -- tema učne poti (šibke točke, server/napredek/weaknesses.js)
     );
     -- Stanje učenca pri posamezni temi učne poti
     CREATE TABLE IF NOT EXISTS topic_state (
@@ -197,7 +197,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       UNIQUE (student_id, norm)
     );
     CREATE INDEX IF NOT EXISTS idx_cards_due ON flashcards(student_id, due);
-    -- Učenčevi zapiski (server/zapiski.js): naslov in prepis rokopisa šifrirana kot pogovori; prepisa tiskanih strani
+    -- Učenčevi zapiski (server/orodja/zapiski.js): naslov in prepis rokopisa šifrirana kot pogovori; prepisa tiskanih strani
     -- ne shranimo (prepis NULL), slik nikoli. Kartice iz zapiskov so v flashcards (zapisek_id, izbris skupaj).
     CREATE TABLE IF NOT EXISTS zapiski (
       id INTEGER PRIMARY KEY,
@@ -216,7 +216,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
     CREATE UNIQUE INDEX IF NOT EXISTS idx_zapiski_hash ON zapiski(student_id, vsebina_hash);
     -- Porabljene strani zapiskov v mesecu (meja strani po paketih: fotografija ali prilepljeno besedilo). Izbris zapiska
     -- strani ne vrne. Izbris profila tudi ne: vrstica ostane z računom (student_id NULL, parent_id) in šteje v mejo
-    -- drugih profilov računa ta mesec, kot poraba AI (server/usage.js orphanSpent); ob izbrisu računa se izbriše.
+    -- drugih profilov računa ta mesec, kot poraba AI (server/poraba/usage.js orphanSpent); ob izbrisu računa se izbriše.
     CREATE TABLE IF NOT EXISTS zapiski_strani (
       student_id INTEGER REFERENCES students(id) ON DELETE SET NULL,
       parent_id INTEGER,
@@ -225,7 +225,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       branja INTEGER NOT NULL DEFAULT 0,         -- prebrane fotografije, ki še niso v zapisku (stran je že porabljena)
       UNIQUE (student_id, mesec)
     );
-    -- Šibke točke iz iger, učbenika, pol, kartic in kviza (server/weaknesses.js): samo dnevne vsote po temi,
+    -- Šibke točke iz iger, učbenika, pol, kartic in kviza (server/napredek/weaknesses.js): samo dnevne vsote po temi,
     -- brez odgovorov in časov posameznih nalog. Klepet in Vadnica sta v events.
     CREATE TABLE IF NOT EXISTS skill_results (
       student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
@@ -260,7 +260,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
     );
   `);
   // Vprašanja inštruktorju na dan (dnevne meje): ostanejo šteta tudi po izbrisu pogovora ali prekinjenem odgovoru.
-  // Rezervacije klicev AI v teku (server/usage.js hold, pregled #462 S4): ob ponovnem zagonu med klicem bi se strošek
+  // Rezervacije klicev AI v teku (server/poraba/usage.js hold, pregled #462 S4): ob ponovnem zagonu med klicem bi se strošek
   // sicer ne zapisal; ob zagonu se ostanek zapiše kot poraba (zgornja meja, recoverHolds).
   db.exec(`CREATE TABLE IF NOT EXISTS ai_holds (
       id INTEGER PRIMARY KEY,
@@ -317,7 +317,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   const studentCols = db.prepare("PRAGMA table_info(students)").all().map((c) => c.name);
   // Kdaj je učenec nazadnje spremenil šolo ali letnik (za predlog prehoda na začetku šolskega leta).
   if (!studentCols.includes("level_changed_at")) db.exec("ALTER TABLE students ADD COLUMN level_changed_at TEXT");
-  // Od kod je profil prišel (server/rast.js): kratka oznaka iz povezave, »priporocilo« ali »razred«; brez piškotkov in IP.
+  // Od kod je profil prišel (server/pilot/rast.js): kratka oznaka iz povezave, »priporocilo« ali »razred«; brez piškotkov in IP.
   if (!studentCols.includes("vir")) db.exec("ALTER TABLE students ADD COLUMN vir TEXT");
   // Čas prvega odgovora na nalogo (N-09, samostojnost v pilotu: ali je učenec med izdajo naloge in prvim odgovorom
   // vprašal inštruktorja). Starejše naloge ga nimajo in v meritvi ne štejejo.
@@ -347,7 +347,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   }
   const cardCols = db.prepare("PRAGMA table_info(flashcards)").all().map((c) => c.name);
   if (!cardCols.includes("verified")) db.exec("ALTER TABLE flashcards ADD COLUMN verified INTEGER NOT NULL DEFAULT 1");
-  // Kartice iz zapiskov (server/zapiski.js): zapisek (izbris zapiska izbriše tudi kartice) in oznaka preverjeno (1) / nepreverjeno (0).
+  // Kartice iz zapiskov (server/orodja/zapiski.js): zapisek (izbris zapiska izbriše tudi kartice) in oznaka preverjeno (1) / nepreverjeno (0).
   if (!cardCols.includes("zapisek_id")) db.exec("ALTER TABLE flashcards ADD COLUMN zapisek_id INTEGER REFERENCES zapiski(id) ON DELETE CASCADE");
   if (!cardCols.includes("checked")) db.exec("ALTER TABLE flashcards ADD COLUMN checked INTEGER");
   // Starejše baze: events.conversation_id je bil NOT NULL, vaje (brez pogovora) pa zapisujejo NULL.
@@ -375,7 +375,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       COMMIT;
     `);
   }
-  // Tema učne poti pri dogodku (šibke točke iz vseh virov pod istim ključem, server/weaknesses.js).
+  // Tema učne poti pri dogodku (šibke točke iz vseh virov pod istim ključem, server/napredek/weaknesses.js).
   const eventCols = db.prepare("PRAGMA table_info(events)").all().map((c) => c.name);
   if (!eventCols.includes("topic_id")) db.exec("ALTER TABLE events ADD COLUMN topic_id TEXT");
   // Pregled oznake (server/stiska-obvestilo.js): šifriran JSON ob vsaki oznaki razen »none« (vrsta okna ob stiski, pregledano_ob).
@@ -440,7 +440,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Priprava na test iz zapiskov (server/priprava/shema.js, docs/priprava.md): tabele priprave, viri, izvirniki.
   migratePriprava(db);
   const store = new Store(db);
-  store.file = file; // za dnevne varnostne kopije (server/kopije.js)
+  store.file = file; // za dnevne varnostne kopije (server/varnost/kopije.js)
   return store;
 }
 
@@ -517,7 +517,7 @@ export class Store {
     return this.db.prepare("DELETE FROM students WHERE id = ?").run(id).changes > 0;
   }
 
-  // --- pogovori (naslov je začetek učenčevega vprašanja, zato šifriran; server/crypto-polje.js) ---
+  // --- pogovori (naslov je začetek učenčevega vprašanja, zato šifriran; server/varnost/crypto-polje.js) ---
   listConversations(studentId) {
     return this.db
       .prepare("SELECT * FROM conversations WHERE student_id = ? ORDER BY updated_at DESC, id DESC")
@@ -569,7 +569,7 @@ export class Store {
       .all(conversationId)
       .map(openMessage);
   }
-  // Zamenja vsebino uporabnikovega sporočila (npr. odstranjena fotografija, server/zasebnost.js).
+  // Zamenja vsebino uporabnikovega sporočila (npr. odstranjena fotografija, server/varnost/zasebnost.js).
   setMessageContent(id, apiContent, hasImage) {
     this.db.prepare("UPDATE messages SET api_content = ?, has_image = ? WHERE id = ?").run(sealJson(apiContent), hasImage, id);
   }

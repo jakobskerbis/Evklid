@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { Leagues } from "../../server/leagues.js";
+import { Leagues } from "../../server/igre/leagues.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,7 +30,7 @@ test("D1 indeksi: pogovori, poraba, naloge seje, dogodki pogovora in razredi uč
     // Vsote za ves mesec ali 30 dni (pregled 2): stavka iz kode ostaneta na idx_usage(created_at) in ne bereta vse
     // zgodovine prek idx_usage_student (planer bi ga sicer izbral zaradi GROUP BY oziroma student_id IS NOT NULL).
     [izKode("server/accounts/index.js", "GROUP BY student_id\").all"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
-    [izKode("server/usage.js", "SELECT DISTINCT student_id AS id FROM usage"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
+    [izKode("server/poraba/usage.js", "SELECT DISTINCT student_id AS id FROM usage"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
   ];
   for (const [sql, args, vzorec] of primeri) {
     const n = nacrt(db, sql, ...args);

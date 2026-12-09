@@ -3,8 +3,8 @@
 // isto kot pri »Mojih zapiskih« in šibkih točkah. Izsek, ki se z nobeno temo ne ujema dovolj jasno, ostane »samo v
 // zapiskih« (ne ugibamo). Obseg testa je iz načrta testa (pot in sklopi); brez načrta obsega ni, so samo teme zapiskov.
 // Predznanje: teme iste poti pred prvim sklopom testa (učni načrt gre od lažjega k težjemu); brez trditev o znanju.
-import { getPath, getTopic, listPaths } from "../curriculum.js";
-import { ravenKeeps, ravenProfila } from "../exams.js";
+import { getPath, getTopic, listPaths } from "../vsebina/curriculum.js";
+import { ravenKeeps, ravenProfila } from "../izpiti/exams.js";
 import { rankLessons, searchOn, levelOf, terms } from "../lekcija-za-vprasanje.js";
 
 const MIN_SCORE = 4.5; // kot lessonForQuestion / topicForName

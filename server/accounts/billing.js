@@ -9,11 +9,11 @@
 import { randomToken, sha256, Throttle } from "./auth.js";
 import { passesFor, passByDays, passByKey, passForDaysLeft, paidActive, planFor, planByKey, planOfPrice, isPremiumChild, GRACE_DAYS, currencyDecimals, schoolPlanFor, isSchoolPlan, planLevel, levelPlanFor, familyPlanFor, passCapUsd, planGuarantee, vatRateFor, eurVatFor, aiCapFromNetEur } from "./plans.js";
 import { BIRTH_MISSING_PAY } from "./age.js";
-import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../schedule.js";
-import { cleanText } from "../settings.js";
+import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../orodja/schedule.js";
+import { cleanText } from "./settings.js";
 import { ljNow } from "./goal-reminder.js";
 import { promoEndingEmail, renewalEmail, schoolSubEndEmail, planChangeEmail, allowanceEmail } from "./email.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { rang } from "../../public/stopnja.js";
 import { parentFromMeta, purchaseMismatch, logSafe } from "./ponoven-id.js";
 import { NO_PRICE_AGE } from "../placila/ponudbe.js";

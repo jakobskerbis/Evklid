@@ -100,7 +100,7 @@ test("rights: šolska licenca pokriva svoje predmete in razrede, fakultete ne", 
     schoolCovers({ subjects: null, grades: null }, "ne-obstaja"),
     false,
   );
-  // Druge oblike zapisa iz server/schools.js: številka razreda, »MAT, FIZ«, male črke, »OŠ-8«; pokvarjen JSON ne pokrije ničesar.
+  // Druge oblike zapisa iz server/accounts/schools.js: številka razreda, »MAT, FIZ«, male črke, »OŠ-8«; pokvarjen JSON ne pokrije ničesar.
   assert.equal(schoolCovers({ subjects: ["mat"], grades: [8] }, MAT), true);
   assert.equal(schoolCovers({ subjects: "FIZ, MAT", grades: "8" }, MAT), true);
   assert.equal(schoolCovers({ subjects: null, grades: ["OŠ-8"] }, MAT), true);
@@ -128,7 +128,7 @@ function fakeFetch(calls) {
   };
 }
 
-// Lažni server/schools.js: licence po učencih, prvih »seats« učencev dobi licenco.
+// Lažni server/accounts/schools.js: licence po učencih, prvih »seats« učencev dobi licenco.
 function fakeSchools() {
   const licences = new Map(); // schoolId → licenca
   const members = new Map(); // schoolId → [studentId]

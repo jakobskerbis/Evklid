@@ -6,7 +6,7 @@
 import { NOTE_TAG } from "./live-check.js";
 import { checkAnswer, fmt } from "./practice/check.js";
 import * as MATH from "../public/graph/math.js";
-import { ONE_SHOT } from "./progress.js";
+import { ONE_SHOT } from "./napredek/progress.js";
 import { optionsAreTex } from "./practice/index.js";
 
 // Naloga z enim poskusom (preizkus, tekmovanje, test predznanja), ki še ni oddana: brez pomoči in brez rezultata.

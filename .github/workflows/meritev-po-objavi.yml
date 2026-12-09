@@ -1,7 +1,7 @@
 # Ciljna meritev natančnosti po vsaki spremembi lekcij ali prompta v main (prej 5 min po objavi na strežniku).
 # Od 16. 11. 2026 teče tu, ne na Renderju: strežnik (~250–350 MB) in meritev skupaj sta presegla mejo 512 MB
 # in Render je strežnik med pilotom ponovno zagnal (j 16. 11.: »Meritev v GitHub«).
-# Koda in varovalke stroška: scripts/meritev-po-objavi.mjs, server/meritev-po-objavi.js (največ 1 $ na zagon,
+# Koda in varovalke stroška: scripts/meritev-po-objavi.mjs, server/pilot/meritev-po-objavi.js (največ 1 $ na zagon,
 # 15 $ na teden, en zagon na commit; brez spremenjenih merljivih lekcij ali prompta ni zagona in ni stroška).
 # Stanje (zadnji odtisi lekcij, tedenska knjiga stroška) je v predpomnilniku Actions (mapa .meritev).
 # Potrebuje skrivnost ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions); brez nje ne naredi nič.

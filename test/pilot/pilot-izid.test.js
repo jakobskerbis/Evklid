@@ -1,4 +1,4 @@
-// AUDIT-095: meritev uspeha pilota do konca (j 26. 11. 2026, pregled pripravljenosti pilota, poseg 3; server/pilot-ucinek.js):
+// AUDIT-095: meritev uspeha pilota do konca (j 26. 11. 2026, pregled pripravljenosti pilota, poseg 3; server/pilot/pilot-ucinek.js):
 // - »brez pomoči«: navodilo; po zadnji nalogi vprašanje o pomoči, ki šele konča preizkus (rezultat, XP); zapis, ali je
 //   kandidat med reševanjem (okna do 30 min pred vsakim odgovorom) uporabil inštruktorja, skener ali vaje;
 // - ob koncu drugega preizkusa zapis vadenih mest (vadnica, inštruktor, vaja drugje) med preizkusoma;
@@ -10,10 +10,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { exportOtherTables } from "../../server/zasebnost.js";
-import { pilotTasksReport, pilotTasksMarkdown, XP } from "../../server/pilot-naloge.js";
-import { QUIZ, ODPAD_DAYS, HELP_WINDOW_MIN, impactReport, wilson, helpWindows, aidedDuring, practicedSlots } from "../../server/pilot-ucinek.js";
-import { PRAG } from "../../server/pilot-meritve.js";
+import { exportOtherTables } from "../../server/varnost/zasebnost.js";
+import { pilotTasksReport, pilotTasksMarkdown, XP } from "../../server/pilot/pilot-naloge.js";
+import { QUIZ, ODPAD_DAYS, HELP_WINDOW_MIN, impactReport, wilson, helpWindows, aidedDuring, practicedSlots } from "../../server/pilot/pilot-ucinek.js";
+import { PRAG } from "../../server/pilot/pilot-meritve.js";
 import { rightInput } from "../../scripts/pilot-preizkus.js";
 import SL from "../../public/i18n/sl.js";
 import fs from "node:fs";

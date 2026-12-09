@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { recordSkill } from "../../server/weaknesses.js";
+import { recordSkill } from "../../server/napredek/weaknesses.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";
 

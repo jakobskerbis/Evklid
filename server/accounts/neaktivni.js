@@ -6,7 +6,7 @@
 // - Mladoletni imetnik (račun zase, 15–17 let) in račun brez datuma rojstva, ki je samo »Zame« ali nima profilov:
 //   obvestilo s »ti«, sicer enako.
 //   Profili otrok nimajo e-naslova; sporočilo gre vedno samo na e-naslov imetnika računa.
-// - Ne velja za goste in nepotrjene račune (njih čisti server/zasebnost.js), skrbnike, račune s plačano ali podarjeno
+// - Ne velja za goste in nepotrjene račune (njih čisti server/varnost/zasebnost.js), skrbnike, račune s plačano ali podarjeno
 //   dobo, preostankom kredita AI ali veljavnim paketom, in za šolske račune (učitelji, ustanovitelji šol, lastniki
 //   razredov; tudi po poteku licence): zanje velja pogodba o obdelavi s šolo.
 // Dejavnost: prijava (nova seja), vsak klic API s sejo (parents.last_active_at, enkrat na dan), vprašanja, dogodki

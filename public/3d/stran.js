@@ -533,7 +533,7 @@ async function model(id, param, moj) {
     const st = mk("span", "k3-model-stevec", t("a3.position", { i: sos.i + 1, n: sos.n }));
     desno.append(gumb(sos.prej, -1), st, gumb(sos.potem, 1));
   }
-  // »Lekcija« (v okvirju aplikacije, ?ucenec=): teme učbenika s tem modelom (server/laboratorij.js teme3d). Ena tema:
+  // »Lekcija« (v okvirju aplikacije, ?ucenec=): teme učbenika s tem modelom (server/orodja/laboratorij.js teme3d). Ena tema:
   // gumb jo odpre; več tem: kratek seznam. Aplikacija zapre okvir in odpre lekcijo; Nazaj iz lekcije spet odpre model.
   if (vgrajeno && UCENEC) desno.append(gumbLekcije(id, mod.info.naslov));
   const prepModela = preparatModela(id);

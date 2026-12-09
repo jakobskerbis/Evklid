@@ -5,7 +5,7 @@
 // - word (.docx): odstavki, naslovi (slogi Heading/Naslov), alineje, tabele po vrsticah, formule (OMML → LaTeX),
 //   prelomi strani;
 // - powerpoint (.pptx): ena stran na prosojnico v vrstnem redu predstavitve, z opombami govorca.
-// Fotografije (vrsta slika) tu niso: berejo se z obstoječim branjem zapiskov (server/zapiski.js) v PR 3b.
+// Fotografije (vrsta slika) tu niso: berejo se z obstoječim branjem zapiskov (server/orodja/zapiski.js) v PR 3b.
 // Varnost: ZIP se bere sam (brez knjižnic), z mejami razširjene velikosti (zaščita pred bombo ZIP), XML se ne
 // razčlenjuje z razčlenjevalnikom (ni zunanjih entitet), PDF brez izvajanja JavaScripta in brez nalaganja pisav.
 import zlib from "node:zlib";

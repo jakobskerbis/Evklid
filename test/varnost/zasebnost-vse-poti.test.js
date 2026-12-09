@@ -2,7 +2,7 @@
 // Igralci: A = starš z dvema otrokoma, B = drug starš z enim otrokom (tudi prek glav mobilne aplikacije),
 // T = učitelj z razredom (v razredu so vsi trije otroci), anonimen obiskovalec.
 // Nihče ne sme v odgovoru dobiti imena, e-naslova, datuma rojstva ali id-ja profila/računa drugega računa.
-// Izjema po zasnovi: učitelj vidi `ref` (id učenca) članov SVOJEGA razreda (oznake, server/schools.js).
+// Izjema po zasnovi: učitelj vidi `ref` (id učenca) članov SVOJEGA razreda (oznake, server/accounts/schools.js).
 // Na koncu preverimo še, da tuj igralec ni ničesar spremenil ali izbrisal pri drugem računu.
 import test from "node:test";
 import assert from "node:assert/strict";

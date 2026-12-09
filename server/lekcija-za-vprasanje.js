@@ -4,9 +4,9 @@
 // opombo v prvem sporočilu. Tako razlaga z istimi oznakami in postopki kot učbenik in lahko učenca nanj
 // napoti. Brez klica modela in brez zunanjih storitev: iskanje po besedah s težo redkosti (IDF).
 // Opomba je del shranjenega sporočila, zato se začetek zgodovine ne spreminja (predpomnilnik ostane).
-import { listPaths, topicOrder } from "./curriculum.js";
+import { listPaths, topicOrder } from "./vsebina/curriculum.js";
 import { stopnja } from "../public/stopnja.js";
-import { loadLesson, expandFormulaBlocks } from "./textbook.js";
+import { loadLesson, expandFormulaBlocks } from "./vsebina/textbook.js";
 
 export const LESSON_TAG = "lekcija_ucbenika";
 export const LESSON_NOTE_HEAD = `<${LESSON_TAG}>`;
@@ -132,7 +132,7 @@ export function lessonForQuestion(text, settings) {
 }
 
 // Tema učne poti za kratko ime teme (META iz klepeta, kartica, besedilo naloge na poli) ali null: ista pravila
-// kot lessonForQuestion, le da tema ne potrebuje lekcije. Za šibke točke (server/weaknesses.js), da se
+// kot lessonForQuestion, le da tema ne potrebuje lekcije. Za šibke točke (server/napredek/weaknesses.js), da se
 // rezultati iz klepeta, vaj, iger, učbenika in pol zberejo pod isto temo. Brez klica modela.
 export function topicForName(text, settings) {
   const [best, second] = rankLessons(text, settings);

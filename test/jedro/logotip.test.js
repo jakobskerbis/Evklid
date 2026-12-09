@@ -50,7 +50,7 @@ test("logo: every HTML page links the icon with a cache-busting ?v=", () => {
     assert.match(html, /rel="icon"[^>]+href="\/icons\/[\w.-]+\?v=/, `${f}: <link rel="icon"> z ?v=`);
     assert.ok(!/href="\/icons\/(favicon\.svg|icon-192\.png|apple-touch-icon\.png)"/.test(html), `${f}: ikona brez ?v=`);
   }
-  const gate = read("server/gate.js").toString();
+  const gate = read("server/accounts/gate.js").toString();
   assert.ok(gate.includes('rel="icon"') && gate.includes("apple-touch-icon.png?v="), "prijavna stran ima ikono z ?v=");
 });
 
@@ -62,7 +62,7 @@ test("logo: server-rendered HTML pages link the versioned icons (server/jedro/ik
   for (const l of IKONE_HEAD.match(/<link [^>]+>/g)) assert.ok(index.includes(l), `index.html ima enako povezavo: ${l}`);
   assert.equal(IKONE_HEAD.match(/<link /g).length, 3);
   assert.ok(IKONE_HEAD.includes(`?v=${IKONE_VERZIJA}`));
-  const { shell } = await import("../../server/textbook-print.js");
+  const { shell } = await import("../../server/vsebina/textbook-print.js");
   const page = shell("Naslov", "<p>x</p>");
   assert.ok(page.includes(IKONE_HEAD) && page.indexOf(IKONE_HEAD) < page.indexOf("</head>"), "lupina tiska (učbenik, gradiva) ima ikone v <head>");
   // Vsaka datoteka v server/, ki pošlje celo HTML stran, uporabi IKONE_HEAD ali ima ikono z ?v= (e-pošta nima zavihka).

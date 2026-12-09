@@ -9,10 +9,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { listPaths, listPrograms, listProgramPaths, topicOrder, sameTopics } from "../server/curriculum.js";
+import { listPaths, listPrograms, listProgramPaths, topicOrder, sameTopics } from "../server/vsebina/curriculum.js";
 import { hasGenerator, GENERATORS } from "../server/practice/index.js";
-import { LESSONS_DIR } from "../server/textbook.js";
-import { isCompetitionPath } from "../server/competition.js";
+import { LESSONS_DIR } from "../server/vsebina/textbook.js";
+import { isCompetitionPath } from "../server/izpiti/competition.js";
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");

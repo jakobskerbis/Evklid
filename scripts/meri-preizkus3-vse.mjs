@@ -130,7 +130,7 @@ const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { isMockMode, MODEL_MID } = await import("../server/claude.js");
 const { stripMeta, stripChoices } = await import("../server/meta.js");
-const { replyReserveUsd, checkReserveUsd } = await import("../server/meje-ai.js");
+const { replyReserveUsd, checkReserveUsd } = await import("../server/poraba/meje-ai.js");
 const { buildSystemPrompt } = await import("../server/prompt.js");
 const { SETTINGS_TOOLS } = await import("../server/chat-settings.js");
 if (isMockMode() && !SUHO) {
@@ -143,7 +143,7 @@ const IME = "Učenec";
 const vidno = (t) => stripChoices(stripMeta(String(t))).replace(/<<[A-ZČŠŽ_]+[\s\S]*?>>/g, "").trim();
 // Rezerva sporočila (najslabši primer, preden gre klic ven). Privzeto Haiku: prvo sporočilo 0,08 $ (odgovor z razmislekom,
 // popravek in zapis poziva v predpomnilnik), nadaljnja pri Vodenju 0,12 $ (daljša zgodovina); s pregledom + 2× pregled
-// Sonneta. Z nadgradnjami (lokalno): 2× najslabši odgovor Opusa (server/meje-ai.js) + 2× pregled Sonneta.
+// Sonneta. Z nadgradnjami (lokalno): 2× najslabši odgovor Opusa (server/poraba/meje-ai.js) + 2× pregled Sonneta.
 // Varnostni pregled sporočila pred zavrnitvijo (server/nujno.js, na strošek aplikacije, zunaj rezerve odgovora) lahko
 // mejo preseže za nekaj desetink centa: zato stalen dodatek 0,01 $ na sporočilo.
 // Nadaljnja sporočila pri Vodenju (napačen korak, »Ne vem.«) lahko sprožijo pregled sodbe koraka s Sonnetom

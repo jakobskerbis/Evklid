@@ -1,13 +1,13 @@
-// Risbe v lekcijah (server/risbe.js; j, 10. 11. 2026): blok »:::risba« → vrstični SVG brez skript,
+// Risbe v lekcijah (server/vsebina/risbe.js; j, 10. 11. 2026): blok »:::risba« → vrstični SVG brez skript,
 // matematično točen, z opisom za bralnik zaslona; v načinu »plain« ostane samo opis.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { renderDrawing, expandDrawings, drawingErrors, DRAW_KINDS } from "../../server/risbe.js";
-import { expandFormulaBlocks, parseLesson } from "../../server/textbook.js";
-import { renderMd } from "../../server/textbook-print.js";
-import { checkLessonSource } from "../../server/lesson-check.js";
+import { renderDrawing, expandDrawings, drawingErrors, DRAW_KINDS } from "../../server/vsebina/risbe.js";
+import { expandFormulaBlocks, parseLesson } from "../../server/vsebina/textbook.js";
+import { renderMd } from "../../server/vsebina/textbook-print.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
 
 const OPIS = "opis: Številska premica od −6 do 3 z enakimi koraki.";
 const blok = (vrsta, telo) => `:::risba ${vrsta}\n${telo}\n:::`;
@@ -166,14 +166,14 @@ test("opis: brez opisa ni praznega odstavka in check-lesson javi napako; _ in ^ 
 });
 
 test("iskanje in branje na glas uporabljata opis, ne surovega bloka", async () => {
-  const { speakMarkdown } = await import("../../server/govor.js");
+  const { speakMarkdown } = await import("../../server/vsebina/govor.js");
   const md = `Uvod.\n\n${blok("skica", "opis: Krog s središčem na sredini risbe.\nobmočje: 0; 0 .. 4; 3\nkrog: 2; 1,5 | 1 | modra")}\n\nKonec.`;
   const said = speakMarkdown(md);
   assert.match(said, /Krog s središčem na sredini risbe\./);
   assert.doesNotMatch(said, /območje|modra|risba/);
-  const src = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "textbook.js"), "utf8");
+  const src = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "vsebina", "textbook.js"), "utf8");
   assert.ok((src.match(/expandDrawings\(s\.md, "plain"\)/g) || []).length >= 2, "iskanje in odlomek gresta skozi opis");
-  const govor = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "govor.js"), "utf8");
+  const govor = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "vsebina", "govor.js"), "utf8");
   assert.match(govor, /import \{ DRAW_RE/);
 });
 
@@ -271,7 +271,7 @@ test("drsnik: tisk, PDF in besedilo dobijo začetne vrednosti; podatki za brskal
   assert.doesNotMatch(tisk, /data-risba|risba-ziva|drsnik/);
   assert.match(tisk, /<figcaption>k = 1, y = 1x \+ 2<\/figcaption>/);
   assert.equal(expandDrawings(md, "plain"), "Uvod.\n\n[Slika: Premica y = kx + n. Izbrano je k = 1 in n = 2, torej y = 1x + 2.]\nPod sliko.");
-  const { speakMarkdown } = await import("../../server/govor.js");
+  const { speakMarkdown } = await import("../../server/vsebina/govor.js");
   const said = speakMarkdown(md);
   assert.match(said, /Izbrano je k = 1 in n = 2/);
   assert.doesNotMatch(said, /[{}]|drsnik/);
@@ -343,7 +343,7 @@ test("stolpci: napis najvišjega stolpca ne prekrije imena osi (6000 pri osi do 
 });
 
 test("slike iz znakov: ograje ``` se parijo po vrsti, blok z oznako jezika ni slika", async () => {
-  const { untaggedFences } = await import("../../server/lesson-check.js");
+  const { untaggedFences } = await import("../../server/vsebina/lesson-check.js");
   const md = "```vb\nx = 1\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n```vb\ny = 2\n```\n\n```\n[A] --> [B]\n```\n";
   assert.deepEqual(untaggedFences(md), ["[A] --> [B]"]);
   const warns = (src) => checkLessonSource(src, "x").warnings.filter((w) => /Slike iz znakov/.test(w));

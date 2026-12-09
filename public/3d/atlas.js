@@ -1682,7 +1682,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const dobljeno = await podeliXp(k);
     if (dobljeno > 0) xp.textContent = t("a3.quizXp", { n: dobljeno });
   }
-  // XP za kviz: isti zapis kot pri igrah (POST /api/students/:id/games/result, server/games.js: 1 XP za 2 pravilna,
+  // XP za kviz: isti zapis kot pri igrah (POST /api/students/:id/games/result, server/igre/games.js: 1 XP za 2 pravilna,
   // največ 20 na igro in 60 na dan iz iger). Brez prijavljenega profila (npr. WebView brez seje) ga tiho ni.
   async function podeliXp(k) {
     const sid = Number(shramba.get("studentId"));

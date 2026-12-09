@@ -1,18 +1,18 @@
-// Naloge za člane pilota (server/pilot-naloge.js): samo člani pilota jih vidijo, vsaka nagrada enkrat,
+// Naloge za člane pilota (server/pilot/pilot-naloge.js): samo člani pilota jih vidijo, vsaka nagrada enkrat,
 // fotografija samo ob soglasju in samo za profil, star vsaj 15 let; skrbnik vidi vsote brez imen.
 import crypto from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotTasksReport, pilotTasksMarkdown, TOTAL, XP, SCAN_CONDITIONS, PHOTO_DAILY_MAX, photoAllowed } from "../../server/pilot-naloge.js";
-import { Leagues } from "../../server/leagues.js";
-import { withoutPilotPhotos } from "../../server/kopije.js";
+import { pilotTasksReport, pilotTasksMarkdown, TOTAL, XP, SCAN_CONDITIONS, PHOTO_DAILY_MAX, photoAllowed } from "../../server/pilot/pilot-naloge.js";
+import { Leagues } from "../../server/igre/leagues.js";
+import { withoutPilotPhotos } from "../../server/varnost/kopije.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { runRetention } from "../../server/zasebnost.js";
+import { runRetention } from "../../server/varnost/zasebnost.js";
 import SL from "../../public/i18n/sl.js";
 
 const IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";
@@ -248,7 +248,7 @@ test("pilot: besedila so v slovenskem katalogu (vsi jeziki: test/vmesnik/i18n.te
 
 test("pilot: prijava napake v aplikaciji (zastavica v klepetu) samo za skrbnika in člane pilota", async () => {
   const { default: express } = await import("express");
-  const { mountReports } = await import("../../server/reports.js");
+  const { mountReports } = await import("../../server/pilot/reports.js");
   const store = openDb(":memory:");
   const a = store.db.prepare("INSERT INTO students (name, settings) VALUES ('A', '{}')").run().lastInsertRowid;
   const b = store.db.prepare("INSERT INTO students (name, settings) VALUES ('B', '{}')").run().lastInsertRowid;
@@ -296,7 +296,7 @@ test("pilot: povzetek za jutranji pregled (scripts/pilot-naloge.js) brez imen in
   const file = path.join(dir, "t.db");
   const store = openDb(file);
   store.db.prepare("INSERT INTO students (id, name, settings) VALUES (1, 'Ana', '{}')").run();
-  const { migratePilotTasks } = await import("../../server/pilot-naloge.js");
+  const { migratePilotTasks } = await import("../../server/pilot/pilot-naloge.js");
   migratePilotTasks(store.db);
   store.db.exec("INSERT INTO pilot_state (student_id) VALUES (1); INSERT INTO pilot_scans (student_id, cond, ok) VALUES (1, 'board', 0)");
   store.db.close?.();
@@ -342,7 +342,7 @@ test("pilot: soglasje z jezikom in rokom, prepis samo s fotografijo, magični ba
     // Daljši rok v nastavitvi ne velja (največ 30 dni).
     process.env.EVKLID_PILOT_PHOTO_DAYS = "90";
     try {
-      const { photoDays } = await import("../../server/pilot-naloge.js");
+      const { photoDays } = await import("../../server/pilot/pilot-naloge.js");
       assert.equal(photoDays(), 30);
     } finally {
       delete process.env.EVKLID_PILOT_PHOTO_DAYS;

@@ -66,7 +66,7 @@ test("registracija mimo meje: z eno kodo največ 3 na dan, porabljena koda in ko
     for (let i = 0; i < 3; i++) assert.equal((await register({ invite: CODE })).status, 201);
     assert.equal((await register({ invite: CODE })).status, 429, "koda se porabi šele ob potrditvi: brez te meje neomejeno računov");
     // Porabljena koda (drug račun jo je že potrdil) ne obide meje.
-    const { inviteHash } = await import("../../server/vabila.js");
+    const { inviteHash } = await import("../../server/accounts/vabila.js");
     store.db.prepare("INSERT INTO pilot_vabila (code_hash, parent_id) VALUES (?, NULL)").run(inviteHash(OTHER));
     assert.equal((await register({ invite: OTHER })).status, 429);
   });

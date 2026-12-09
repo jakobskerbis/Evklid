@@ -11,7 +11,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { preberiVir, beriWord, beriPowerpoint, uvoziVNiti, NapakaUvoza, MEJE_UVOZA } from "../../server/priprava/uvoz.js";
 import { razrezi, oznaciNegotovo, vrstaIzseka, izrise, NEGOTOVO } from "../../server/priprava/izseki.js";
-import { SEALED } from "../../server/crypto-polje.js";
+import { SEALED } from "../../server/varnost/crypto-polje.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 const quiet = { log() {}, info() {}, warn() {}, error() {} };

@@ -3,7 +3,7 @@
 // je bil vsak zahtevek nov izris in nestisnjen odgovor (2 jedri strežnika).
 //
 // Vnos velja, dokler se ne spremeni njegov podpis (sig): datum izdaje + različica vsake lekcije (nov predmet lekcije
-// ob spremembi datoteke, server/textbook.js readLesson) oziroma vsebina lista formul. Spremenjena datoteka lekcije
+// ob spremembi datoteke, server/vsebina/textbook.js readLesson) oziroma vsebina lista formul. Spremenjena datoteka lekcije
 // torej takoj da nov izris, nikoli star rezultat. Stisnjeni različici (br, gzip) nastaneta enkrat na vnos, zunaj
 // glavne niti (zlib v ozadju). ETag je iz vsebine (sha1 HTML, enkrat na vnos), ne iz podpisa: zaporedne številke
 // lekcij se ob ponovnem zagonu ponovijo, zato bi po posodobitvi isti ETag dal 304 in staro lekcijo (pregled #516).

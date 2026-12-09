@@ -38,7 +38,7 @@ ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso 
   ~3,15 % (kartice zunaj EGP) + 2 % pretvorbe valute namesto 1,5 %. S tem ima 13 od 52 regijskih paketov najslabšo
   maržo pod 69,4 %: 65,9–69,4 % (najnižji XOF 2 otroka letno). Regijske cene veljajo samo z `EVKLID_ZAUPAJ_CF=1`, plačila so še
   v testnem načinu, novi trgi samo po odločitvi j.
-- **Znana vrzel (šolske licence, odloči j):** šolske licence (`SCHOOL_LICENCE_PRICES` v `server/schools.js`, 12 / 14 /
+- **Znana vrzel (šolske licence, odloči j):** šolske licence (`SCHOOL_LICENCE_PRICES` v `server/accounts/schools.js`, 12 / 14 /
   20 € na učenca na leto) niso v pravilu A. Po istem izračunu (polna meja licence `maxAiCapUsd`, brez brezplačnega
   repa) imajo najslabšo maržo ~35 / 41 / 50 % (pilot / šola / razredi), brez AI ~60 / 65 / 75 %: večino pobere
   ocenjeni strošek strežnika 0,30 € na učenca na mesec. Potrebujejo svojo analizo cene pred prvo šolo.
@@ -47,7 +47,7 @@ ostanejo« in »DDV dodam, prag 69,4 %«). Meje AI in cene se zaradi njiju niso 
 
 Pravilo »marža ≥ 75 %« (j, 4. 11.) se v kodi računa tako (`server/accounts/plans.js`, test `test/placila/stopnje-cene.test.js`):
 cena − Stripe (1,5 % + 0,25 € na plačilo) − strežnik (0,30 € na profil na mesec) − ves zajamčeni AI paketa (trda meja,
-`server/meje-ai.js`), brez DDV, 1 $ = 0,92 €. Zajamčeni AI je **najslabši** primer: učenec, ki porabi vso mejo. Tipični
+`server/poraba/meje-ai.js`), brez DDV, 1 $ = 0,92 €. Zajamčeni AI je **najslabši** primer: učenec, ki porabi vso mejo. Tipični
 učenec porabi manj (točka 21: pravi podatki iz pilota).
 
 Zajamčeni AI na profil na mesec: OŠ 1,9 $ (letno 1,7 $), SŠ 2,9 $ (letno 2,3 $ od 25. 11., ko je letna cena SŠ 129 €; 19.–25. 11. 99 € in 1,7 $), faks 4,452 $ (3,693 $).

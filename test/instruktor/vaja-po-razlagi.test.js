@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { temaZVajo, vajaVklopljena } from "../../server/vaja-po-razlagi.js";
 import { resolveOpen, parseOpenBlocks } from "../../server/odpri.js";
 import { stripMeta } from "../../server/meta.js";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 import { generateTask } from "../../server/practice/index.js";
 
 const st = (track, level, subject) => normalizeSettings({ educational_track: track, curriculum_level: level, subject });

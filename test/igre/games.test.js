@@ -6,7 +6,7 @@ import { CONCEPTS, AREAS, makeQuestion, setNumberStyle, fr, poly, cx, loadAllSub
 import { ENGINES, statement } from "../../public/games/engines.js";
 import { PACE, gameLock, isCleared, topicYear } from "../../public/games/unlock.js";
 import { LESSONS } from "../../public/games/lessons.js";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 
 // Generatorji drugih predmetov se v brskalniku naložijo šele ob uporabi (topics.js loadSubjects); tu vsi.
 await loadAllSubjects();
@@ -220,7 +220,7 @@ test("games: childhood questionnaire genres map to existing games; tutor can cha
 
 test("games: ratings, weekly vote and the anonymous trends summary", async () => {
   const { weekKey } = await import("../../public/games/wishes.js");
-  const { gameTrends } = await import("../../server/games.js");
+  const { gameTrends } = await import("../../server/igre/games.js");
   assert.equal(weekKey(new Date("2026-11-04T05:00:00Z")), "2026-11-04"); // sreda
   assert.equal(weekKey(new Date("2026-11-03T23:00:00Z")), "2026-10-28"); // torek → prejšnja sreda
   const store = openDb(":memory:");
@@ -360,7 +360,7 @@ test("games: grid pages of 60 across area sections (j: »največ 50 iger naenkra
 
 test("games: adapt to the student's stage, and »Skrij igre« is a saved profile setting", async () => {
   const { STAGES, stageOf, startTierFor, gamesOn } = await import("../../public/games/stage.js");
-  const { normalizeSettings } = await import("../../server/settings.js");
+  const { normalizeSettings } = await import("../../server/accounts/settings.js");
   // OŠ igrivo in od lahkega naprej; SŠ in fakulteta resnejši videz, težji začetek, hitreje težje.
   assert.equal(stageOf({ educational_track: "OSNOVNA_SOLA" }), "os");
   assert.equal(stageOf({ educational_track: "SREDNJA_SOLA" }), "ss");

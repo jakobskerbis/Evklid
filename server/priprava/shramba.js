@@ -2,7 +2,7 @@
 // ali prilepljeno besedilo. Vrsta se prepozna po vsebini (magična števila, pri Wordu in PowerPointu imenik ZIP), nikoli
 // po končnici ali glavi Content-Type. Izvirnik se shrani šifriran (crypto-polje.js sealBytes); brez ključa
 // EVKLID_DATA_KEY ga ne sprejmemo. Brez razčlenjevanja in brez AI (to pride v PR 3, server/priprava/uvoz.js).
-import { sealBytes, unsealBytes, encryptionOn, currentKeyId } from "../crypto-polje.js";
+import { sealBytes, unsealBytes, encryptionOn, currentKeyId } from "../varnost/crypto-polje.js";
 
 const MB = 1024 * 1024;
 // Meje (odloči j; docs/priprava.md). Fotografija iz telefona po izrezu je ~1–3 MB, PDF zapiskov redko nad 10 MB.
@@ -19,7 +19,7 @@ export const NAJVEC_PRIPRAV = 20; // na profil
 export const NAJVEC_SKUPAJ = 50 * MB; // vsi izvirniki enega profila
 export const NAJVEC_HKRATI = 3; // hkratna nalaganja datotek na strežniku (vsako drži do ~2 × 15 MB pomnilnika)
 // Vsi izvirniki na strežniku (disk pri Renderju je majhen, dnevna kopija potrebuje še dvakratno velikost baze;
-// server/kopije.js makeBackup). EVKLID_PRIPRAVA_PROSTOR_MB ga spremeni.
+// server/varnost/kopije.js makeBackup). EVKLID_PRIPRAVA_PROSTOR_MB ga spremeni.
 export const prostorVsi = () => {
   const n = Number(process.env.EVKLID_PRIPRAVA_PROSTOR_MB);
   return (Number.isFinite(n) && n > 0 ? n : 100) * MB;
@@ -142,7 +142,7 @@ export function zVarnimBrisanjem(db, fn) {
 }
 
 /**
- * Menjava ključa (server/zasebnost.js encryptionSteps, scripts/kljuc-podatkov.js): izvirnike s starim ključem
+ * Menjava ključa (server/varnost/zasebnost.js encryptionSteps, scripts/kljuc-podatkov.js): izvirnike s starim ključem
  * (EVKLID_DATA_KEYS_OLD) zašifrira znova s sedanjim, enega po enega (do 15 MB). Neberljive pusti. Klicatelj vklopi
  * secure_delete. Vrača { table, changed } po vsakem paketu.
  */
@@ -171,7 +171,7 @@ export function* presifrirajIzvirnike(db, paket = 20) {
 }
 
 /**
- * Za varnostne kopije (server/kopije.js): pobriše vse izvirnike v kopiji baze. Vrne število pobrisanih. Metapodatki
+ * Za varnostne kopije (server/varnost/kopije.js): pobriše vse izvirnike v kopiji baze. Vrne število pobrisanih. Metapodatki
  * virov ostanejo (po obnovi vir pokaže, da izvirnika ni več).
  */
 export function brezIzvirnikov(db) {

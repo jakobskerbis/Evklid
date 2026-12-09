@@ -1,6 +1,6 @@
 // Laboratorij (zavihek v »Uči se«, public/uci-se.js): vsi virtualni poskusi na enem mestu, po predmetih,
 // najprej učenčev predmet in razred. Klik na poskus ga odpre čez celo širino; »← Laboratorij«, Esc ali
-// tipka Nazaj (labBack v app.js) vrnejo na seznam. Strežnik: server/laboratorij.js (zaklep kot v učbeniku).
+// tipka Nazaj (labBack v app.js) vrnejo na seznam. Strežnik: server/orodja/laboratorij.js (zaklep kot v učbeniku).
 import { t } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
 import { mountSim } from "./sim/index.js";
@@ -115,7 +115,7 @@ const subjectName = (s) => {
   return name === `subj.${s}` ? s : name;
 };
 
-// Teme za »Preveri se« (C4): vse teme najbolje razvrščene poti (učenčeva pot najprej, server/laboratorij.js), največ 3.
+// Teme za »Preveri se« (C4): vse teme najbolje razvrščene poti (učenčeva pot najprej, server/orodja/laboratorij.js), največ 3.
 // Poskus, ki pokrije več tem iste poti (lab-lom: Odboj in Lom svetlobe), dobi gumb za vsako (pregled #1041).
 function vajaTeme(x) {
   const teme = x.topics || [];
@@ -204,7 +204,7 @@ function renderExperiment() {
 
 // Vodeni poskus (public/sim/lab-vodeno.js): pri poskusih s koraki izbira »Vodeno | Prosto« (in »Matura«, če ima poskus
 // maturitetno nalogo), zapomnjena na napravi. Ob prvem odprtju je izbrano »Vodeno«; »Matura« se ne zapomni, ker vsak
-// začetek naloge pobriše meritve. Uporaba laboratorija se šteje brez učenca (server/laboratorij.js → lab_uporaba).
+// začetek naloge pobriše meritve. Uporaba laboratorija se šteje brez učenca (server/orodja/laboratorij.js → lab_uporaba).
 const NACIN = "evklid.lab.nacin";
 const beriNacin = () => {
   try {

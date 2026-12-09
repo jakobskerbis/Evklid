@@ -31,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import katex from "katex";
 import { marked } from "marked";
 import { createRenderer } from "../public/rich.js";
-import { parseLesson, expandFormulaBlocks, hideSolutions, hideQuickAnswers, viewCheck, stripRacunBlocks, formulaSheetSections } from "../server/textbook.js";
+import { parseLesson, expandFormulaBlocks, hideSolutions, hideQuickAnswers, viewCheck, stripRacunBlocks, formulaSheetSections } from "../server/vsebina/textbook.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (p) => path.relative(ROOT, path.resolve(p)).replace(/\\/g, "/");
@@ -180,7 +180,7 @@ const simboli = (list) =>
 function* virLekcije(datoteke) {
   for (const f of datoteke || vseMd(path.join(ROOT, "content/lessons"))) {
     const izvor = fs.readFileSync(f, "utf8");
-    // Kot v aplikaciji (server/textbook.js lessonView): razdelki in drugačne razlage z razširjenimi bloki :::formula,
+    // Kot v aplikaciji (server/vsebina/textbook.js lessonView): razdelki in drugačne razlage z razširjenimi bloki :::formula,
     // :::premisli, :::risba (:::simboli so podatki za klikljive oznake, niso vidni) in rešitvami za gumbom; »Preveri se«
     // po delih, kot jih izriše public/preveri-se-ziv.js (vprašanje, možnosti, enota, odgovor, namigi, razlaga).
     const L = parseLesson(stripRacunBlocks(izvor));

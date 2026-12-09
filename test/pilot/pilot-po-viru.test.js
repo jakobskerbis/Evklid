@@ -4,8 +4,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { growthReport } from "../../server/rast.js";
-import { EUR_PER_USD } from "../../server/usage.js";
+import { growthReport } from "../../server/pilot/rast.js";
+import { EUR_PER_USD } from "../../server/poraba/usage.js";
 import { migrateAccounts } from "../../server/accounts/schema.js";
 
 test("B1 uporaba po viru: aktivni, naslednji dan, vprašanja na dan, AI na učenca", () => {
@@ -45,7 +45,7 @@ test("B1 uporaba po viru: aktivni, naslednji dan, vprašanja na dan, AI na učen
   assert.equal(ig.askerDays, 3);
   assert.equal(ig.questionsPerAskerDay, 2);
   assert.equal(ig.aiUsers, 2);
-  // Prva poraba pred 5 dnevi (6 dni z današnjim): na mesec × 30/6, kot server/pilot.js.
+  // Prva poraba pred 5 dnevi (6 dni z današnjim): na mesec × 30/6, kot server/pilot/pilot.js.
   assert.equal(ig.aiEurPerUserMonth, Math.round(((0.6 * EUR_PER_USD()) / 2) * 5 * 1000) / 1000);
   const brez = r.usageBySource.find((u) => u.vir === "");
   assert.equal(brez.active, 1);

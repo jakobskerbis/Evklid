@@ -1,4 +1,4 @@
-// Učbenik za tiskanje (server/textbook-print.js): pregrada »Pripravljam učbenik …« z napredkom, med tem ko se stran
+// Učbenik za tiskanje (server/vsebina/textbook-print.js): pregrada »Pripravljam učbenik …« z napredkom, med tem ko se stran
 // prenaša in izrisuje, in navodilo v brskalnikih, ki ne znajo tiskati/shraniti PDF-ja (vgrajeni brskalniki aplikacij).
 // Ločena datoteka zaradi politike CSP (brez vrinjenih skript). Teče takoj na vrhu strani, ne šele ob koncu prenosa.
 

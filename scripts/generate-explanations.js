@@ -11,8 +11,8 @@
 import "../server/env.js";
 import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
-import { listPaths, topicOrder, getPath } from "../server/curriculum.js";
-import { EXPLANATIONS_PATH, loadExplanations } from "../server/explanations.js";
+import { listPaths, topicOrder, getPath } from "../server/vsebina/curriculum.js";
+import { EXPLANATIONS_PATH, loadExplanations } from "../server/vsebina/explanations.js";
 import { PRICES } from "../server/claude.js";
 
 const args = process.argv.slice(2);

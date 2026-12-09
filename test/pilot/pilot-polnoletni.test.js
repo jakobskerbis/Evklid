@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { pilotMember, pilotAdult, adultParent, dropFormerPhotos } from "../../server/pilot-naloge.js";
+import { pilotMember, pilotAdult, adultParent, dropFormerPhotos } from "../../server/pilot/pilot-naloge.js";
 import { isPilotParent } from "../../server/accounts/pilot-meja.js";
 import { minAgeFromYear, SELF_CONSENT_PREFIX } from "../../server/accounts/age.js";
 import { SELF_CONSENT_TEXT } from "../../server/accounts/index.js";

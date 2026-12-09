@@ -1,4 +1,4 @@
-// Uči se iz svojih zapiskov, korak 1 (server/zapiski.js): meje strani po paketih, branje (slika se ne shrani),
+// Uči se iz svojih zapiskov, korak 1 (server/orodja/zapiski.js): meje strani po paketih, branje (slika se ne shrani),
 // teme brez AI, kviz iz naših nalog, kartice s preverjanjem, izbris, izvoz, napadi z navodili v besedilu, nujna pomoč.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,8 +9,8 @@ import { createApp } from "../../server/app.js";
 import {
   pageLimit, STRANI, takePage, pagesUsed, cleanNoteText, wrapNotes, cleanRead, cleanCards, cleanReview, makeCards, parsePages, topicsForNotes, quizFor,
   CARDS_SYSTEM, READ_PROMPT, REVIEW_SYSTEM, reviewReserveUsd,
-} from "../../server/zapiski.js";
-import { isEncrypted } from "../../server/crypto-polje.js";
+} from "../../server/orodja/zapiski.js";
+import { isEncrypted } from "../../server/varnost/crypto-polje.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 

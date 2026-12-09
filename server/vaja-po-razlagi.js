@@ -12,7 +12,7 @@
 // obstoječo Vadnico (progress.nextPractice), ki ostane edino mesto za naloge.
 import { rankLessons, topicForName, terms } from "./lekcija-za-vprasanje.js";
 import { hasGenerator } from "./practice/index.js";
-import { getTopic, pathKeyFor } from "./curriculum.js";
+import { getTopic, pathKeyFor } from "./vsebina/curriculum.js";
 
 export const vajaVklopljena = () => process.env.EVKLID_VAJA_PO_RAZLAGI === "1";
 

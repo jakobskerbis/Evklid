@@ -1,7 +1,7 @@
 // Obremenilni test čakalne vrste za AI s pravim modelom (točka 23 načrta izboljšav, j 19. 11. 2026).
 // K učencev (--hkrati, privzeto 12) hkrati pošlje prvo sporočilo (kratko lastno nalogo iz matematike za OŠ) skozi PRAVO
 // aplikacijo (server/app.js v istem procesu, začasna baza, samo 127.0.0.1); meja hkratnih odgovorov EVKLID_AI_SOCASNO
-// (--socasno, privzeto 4) je nižja od K, zato vrsta (server/vrsta-ai.js) res dela. Za vsako sporočilo izpiše: status
+// (--socasno, privzeto 4) je nižja od K, zato vrsta (server/poraba/vrsta-ai.js) res dela. Za vsako sporočilo izpiše: status
 // HTTP, dogodke vrste (mesta), čas do prvega besedila, skupni čas, napake (429, 529); na koncu vsote in strošek.
 // Učenec OŠ (8. razred, MAT): inštruktor je Haiku (način chat). Ne piše v pravo bazo in ne v docs/.
 //   node scripts/meri-naval.mjs [--max-usd 2] [--hkrati 12] [--socasno 4] [--suho] [--preizkus]
@@ -85,10 +85,10 @@ const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { buildSystemPrompt } = await import("../server/prompt.js");
 const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
-const { callMaxUsd, systemTokens, CHECK_MAX_TOKENS } = await import("../server/meje-ai.js");
+const { callMaxUsd, systemTokens, CHECK_MAX_TOKENS } = await import("../server/poraba/meje-ai.js");
 const { MODEL_VARNOST } = await import("../server/nujno.js");
-const { normalizeSettings } = await import("../server/settings.js");
-const { AI_VRSTA_MS } = await import("../server/vrsta-ai.js");
+const { normalizeSettings } = await import("../server/accounts/settings.js");
+const { AI_VRSTA_MS } = await import("../server/poraba/vrsta-ai.js");
 
 const nastavitve = normalizeSettings({ educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT", solving_mode: "A" });
 const system = buildSystemPrompt({ settings: nastavitve, studentName: "Ana" });

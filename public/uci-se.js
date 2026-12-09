@@ -199,7 +199,7 @@ export function uciBack({ textbookBack, labBack, lessonId = undefined }) {
   return false;
 }
 
-// Id teme: »BIO-OS-8/…«, tudi fakultete in tekmovanja (»UNI-ULBF-ABIOCEL/…«, »FIZ-TEK-SS/…«), kot server/gradiva.js.
+// Id teme: »BIO-OS-8/…«, tudi fakultete in tekmovanja (»UNI-ULBF-ABIOCEL/…«, »FIZ-TEK-SS/…«), kot server/vsebina/gradiva.js.
 const LEKCIJA_ID = /^[A-Z0-9]+(-[A-Z0-9]+)+\/[a-z0-9-]+$/;
 /** »Lekcija« v 3D modelu: odpre lekcijo; odpri (iz vrnitev3d) ob tipki Nazaj iz te lekcije spet odpre model. */
 export function lekcijaIz3d(id, odpri = null) {

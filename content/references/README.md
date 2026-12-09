@@ -33,7 +33,7 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 ```
 
 - `themes`: tematska področja; id ima predpono skupine (`mat-`, `rac-`, `fiz-`, `kem-`, `bio-`, `geo-`, `eko-`).
-- `courses`: predmet (ključ poti `UNI-…` iz `server/university-data.js`) → 1–3 teme.
+- `courses`: predmet (ključ poti `UNI-…` iz `server/vsebina/university-data.js`) → 1–3 teme.
 - `courseItems`: gradivo, objavljeno prav za ta predmet (skripta fakultete, e-knjiga za predmet). Prikaže se prvo,
   z oznako »Gradivo fakultete«.
 - `type`: `ucbenik`, `zapiski`, `video`, `naloge`, `tecaj` ali `prirocnik`.

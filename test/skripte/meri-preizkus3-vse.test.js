@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { sifriraj, odsifriraj, kljucIz, jeSifrirano, OBLIKA } from "../../scripts/preizkus3-sifra.mjs";
-import { normalizeSettings } from "../../server/settings.js";
+import { normalizeSettings } from "../../server/accounts/settings.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const skripta = path.join(root, "scripts/meri-preizkus3-vse.mjs");

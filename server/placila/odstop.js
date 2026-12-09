@@ -18,7 +18,7 @@
 // Samodejno vračilo deluje samo v testnem načinu Stripa, dokler ni EVKLID_ODSTOP_LIVE=1 (j še nima s.p.);
 // EVKLID_ODSTOP_SAMODEJNO=0 izklopi samodejno izvedbo (vse gre skrbniku).
 import { Throttle } from "../accounts/auth.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { withdrawalAckEmail, withdrawalAdminEmail } from "../accounts/email.js";
 import { emailList } from "../accounts/pilot-meja.js";
 import { moneyText, CONTACT_EMAIL } from "../accounts/potrdilo.js";

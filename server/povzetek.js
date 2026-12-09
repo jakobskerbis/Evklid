@@ -1,5 +1,5 @@
 // Sprotni povzetek dolgega pogovora (optimizator 2026-11-04, j sprožil čakalno vrsto). Inštruktor dobi
-// zadnjih 10–20 izmenjav (server/usage.js windowHistory); starejši del je doslej preprosto izpadel, zato
+// zadnjih 10–20 izmenjav (server/poraba/usage.js windowHistory); starejši del je doslej preprosto izpadel, zato
 // inštruktor ni več vedel, katero nalogo rešujeta in kje se je učenec zmotil. Ko okno odreže kos, hitri
 // model ta kos (in prejšnji povzetek) strne v kratek povzetek, ki gre pred prvo sporočilo v oknu.
 // Povzetek se spremeni le ob novem rezu (vsakih 10 izmenjav), zato začetek zgodovine ostane enak in
@@ -63,7 +63,7 @@ export function withSummary(history, summary) {
 /**
  * Vrne zgodovino za model s povzetkom odrezanega dela. Po potrebi povzetek posodobi (en klic hitrega
  * modela, največ 8 s; ob napaki gre zgodovina brez povzetka, kot doslej).
- * mask(text, saved): shranjen povzetek iz časa, ko je model ime učenca še poznal → ime zamenjano z oznako (server/ime-oznaka.js).
+ * mask(text, saved): shranjen povzetek iz časa, ko je model ime učenca še poznal → ime zamenjano z oznako (server/varnost/ime-oznaka.js).
  * @param {{store, conversationId, fullHistory, history, streamFn, log?: (r) => void, signal?, mask?: (t: string, saved: {text, upto, at}) => string}} o
  */
 export async function summarizedHistory({ store, conversationId, fullHistory, history, streamFn, log, signal, mask = (t) => t }) {

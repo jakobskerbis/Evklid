@@ -1,7 +1,7 @@
 // Stran /vabilo (j 2026-11-15, 4. korak načrta pilota): koda iz povezave (?koda=…) ali vpisana, preverjanje
-// POST /api/vabilo (server/vabila.js). Veljavna koda: dobrodošlica pilota in en gumb »Ustvari račun« (registracija
+// POST /api/vabilo (server/accounts/vabila.js). Veljavna koda: dobrodošlica pilota in en gumb »Ustvari račun« (registracija
 // z virom pilot, public/vir.js → students.vir). Koda ostane v tem brskalniku (localStorage evklid.vabilo), registracija
-// (public/account.js) jo pošlje kot invite: po potrditvi e-naslova je račun samodejno v pilotu (#751, server/vabila.js).
+// (public/account.js) jo pošlje kot invite: po potrditvi e-naslova je račun samodejno v pilotu (#751, server/accounts/vabila.js).
 // Prijavljen račun (ne gost, AUDIT-138, j 1. 12. 2026): namesto »Ustvari račun« gumb »Pridruži se pilotu«, ki kodo pošlje
 // na isto pot kot vpis kode v Računu (POST /api/account/promo, server/accounts/index.js joinPilotByCode).
 import { t, locale } from "./i18n.js";

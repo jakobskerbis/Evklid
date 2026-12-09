@@ -316,7 +316,7 @@ test("RR11: selitev stare baze brez stolpca uid: vsak račun dobi edinstven uid,
 });
 
 test("K1: zapis neujemanja nima parents.id (ima parent_uid) in se izbriše po 365 dneh", async () => {
-  const { runRetention, UNMATCHED_DAYS } = await import("../../server/zasebnost.js");
+  const { runRetention, UNMATCHED_DAYS } = await import("../../server/varnost/zasebnost.js");
   await withServer(async ({ client, store, stripe, hook }) => {
     const A = await registerVerified(client(), stripe, "k1@rr.si");
     const s = { id: "cs_k1", object: "checkout.session", created: now(), payment_status: "paid", amount_total: 999, currency: "eur", subscription: "sub_k1", metadata: { parent_id: String(A.id), parent_uid: "tuj\r\nuid" } };

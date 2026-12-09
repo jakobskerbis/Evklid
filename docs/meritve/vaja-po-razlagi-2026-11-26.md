@@ -90,7 +90,7 @@ Naloge (popravljeno v generatorjih; velja tudi za Vadnico):
   (tema, generator) za vse generatorje z več temami.
 - Merjena je izbira teme iz besedila, ki ga bo pisal inštruktor; kako pogosto in s kakšnim besedilom ga bo res pisal,
   bo znano šele s pravilom v pozivu (profil B).
-- Naloge v že izdanih paketih brez povezave (`server/progress.js`, `server/zapiski.js`) se po objavi ocenjujejo z
+- Naloge v že izdanih paketih brez povezave (`server/napredek/progress.js`, `server/orodja/zapiski.js`) se po objavi ocenjujejo z
   novim generatorjem; pri spremenjenih generatorjih lahko isto seme da drugo nalogo kot na izdanem listu.
 - Odgovori nalog niso preračunani s SymPy (PV-10); 7 nalog ima odgovor s koeficienti (urejanje enačb), ki ga koda ne
   samopreveri; reševalec se je z vsemi 7 ujemal.

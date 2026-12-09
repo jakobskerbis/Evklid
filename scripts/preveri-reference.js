@@ -5,7 +5,7 @@
 // vmesnega certifikata; tedaj ga dodaj v --cacert (nikoli ne izklapljaj preverjanja TLS).
 import "../server/env.js";
 import { execFile } from "node:child_process";
-import { allReferenceItems, referenceStats } from "../server/references.js";
+import { allReferenceItems, referenceStats } from "../server/vsebina/references.js";
 
 const args = process.argv.slice(2);
 const ca = args.includes("--cacert") ? args[args.indexOf("--cacert") + 1] : process.env.EVKLID_CACERT;

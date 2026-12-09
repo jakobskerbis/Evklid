@@ -8,10 +8,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
-import { Progress } from "../../server/progress.js";
-import { nowParts } from "../../server/schedule.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { nowParts } from "../../server/orodja/schedule.js";
 import { pocistiPriprave } from "../../server/priprava/ciscenje.js";
-import { unseal } from "../../server/crypto-polje.js";
+import { unseal } from "../../server/varnost/crypto-polje.js";
 import { createApp } from "../../server/app.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
