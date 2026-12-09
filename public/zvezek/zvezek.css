@@ -667,8 +667,41 @@ body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-z
 /* e-papir: okvirji »Premisli«, rešitve in podrobnosti v lekciji brez sivih in barvnih ozadij */
 body.zv-epapir .zv-lekcija .tb-think, body.zv-epapir .zv-lekcija .tb-solution, body.zv-epapir .zv-lekcija details, body.zv-epapir .zv-lekcija summary { background: #fff; color: #000; border-color: #000; }
 body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
-/* Kopiraj zapis (funkcija 22): na telefonu le ikona, da okence laso ne dobi nove vrste (ime ostane za bralnik in namig) */
+/* Kopiraj zapis (funkcija 22) in Označi (funkcija 23): na telefonu le ikona, da okence laso ne dobi nove vrste (ime
+   ostane za bralnik in namig) */
 @media (max-width: 419px) {
-  .zv-izbor-gumb[data-namen="latex"] { padding: 0 10px; }
-  .zv-izbor-gumb[data-namen="latex"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zv-izbor-gumb { padding: 0 8px; }
+  .zv-izbor-gumb[data-namen="latex"], .zv-izbor-gumb[data-oznaci] { padding: 0 10px; }
+  .zv-izbor-gumb[data-namen="latex"] span, .zv-izbor-gumb[data-oznaci] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* najožji telefoni (320 px): »Zapri« kot okrogel gumb na zgornjem desnem robu okenca (ne vzame mesta v vrsti; okence
+   ni višje kot pred funkcijama 22 in 23) */
+@media (max-width: 359px) {
+  .zv-izbor-gumb { padding: 0 7px; }
+  .zv-izbor-okence > [data-namen=""] {
+    position: absolute; top: -14px; right: -6px; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 1px solid var(--border);
+    border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+}
+/* Oznake zapisov (funkcija 23): značka na strani (v točkah strani, pogon jo poveča s stranjo), izbira v okencu lasa in
+   seznam »Označeno« v kazalu z izrezom označenega dela strani */
+.zv-predmet[data-vrsta="oznaka"] {
+  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; padding: 0 8px; border: 1.5px solid var(--zv-oznaka);
+  border-radius: 999px; background: color-mix(in srgb, var(--zv-oznaka) 12%, #fff); color: var(--zv-oznaka);
+  font: 700 12px/1 system-ui, sans-serif; white-space: nowrap;
+}
+.zv-predmet[data-vrsta="oznaka"] svg.i { width: 12px; height: 12px; flex: none; }
+.zv-izbor-oznake { display: none; }
+.zv-izbor-okence.zv-izbor-izbiram > :not(.zv-izbor-oznake) { display: none; }
+.zv-izbor-okence.zv-izbor-izbiram > .zv-izbor-oznake { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.zv-izbor-oznake [data-oznaka] { color: var(--zv-oznaka); }
+.dark .zv-izbor-oznake [data-oznaka] { color: color-mix(in srgb, var(--zv-oznaka) 55%, #fff); }
+.zv-oznake h3 { margin: 16px 0 4px; font-size: 1rem; }
+.zv-oznake-skupina h4 { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; font-size: 0.95rem; color: var(--zv-oznaka); }
+.dark .zv-oznake-skupina h4 { color: color-mix(in srgb, var(--zv-oznaka) 55%, #fff); }
+.zv-oznake-skupina h4 svg.i { width: 16px; height: 16px; }
+.zv-oznake-skupina h4 .muted { font-weight: 400; }
+.zv-oznaka-vnos { justify-content: space-between; border-inline-start: 4px solid var(--zv-oznaka); }
+body.zv-epapir .zv-izbor-oznake [data-oznaka], body.zv-epapir .zv-oznake-skupina h4 { color: #000; }
+body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
+.zv-oznaka-izrez { flex: 0 1 auto; max-width: calc(100% - 5.5em); height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fffefb; }
