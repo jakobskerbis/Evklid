@@ -46,8 +46,9 @@ export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 11
   return { x: z(m.x), y: z(m.y), v, ob: [z(ok.x0), z(ok.y0), z(ok.x1), z(ok.y1)] };
 }
 
-// Oznake, ki gredo z izborom (premik, povečava, brisanje): njihov označeni del je v okvirju izbora.
-export const vIzboru = (p, ok, rob = 8) => p.vrsta === "oznaka" && Array.isArray(p.ob) && p.ob[0] >= ok.x0 - rob && p.ob[1] >= ok.y0 - rob && p.ob[2] <= ok.x1 + rob && p.ob[3] <= ok.y1 + rob;
+// Oznake in povezave (funkcija 24), ki gredo z izborom (premik, povečava, brisanje): njihov označeni del je v okvirju
+// izbora.
+export const vIzboru = (p, ok, rob = 8) => (p.vrsta === "oznaka" || p.vrsta === "povezava") && Array.isArray(p.ob) && p.ob[0] >= ok.x0 - rob && p.ob[1] >= ok.y0 - rob && p.ob[2] <= ok.x1 + rob && p.ob[3] <= ok.y1 + rob;
 // Oznaka p po preslikavi okvirja izbora iz ok v nov (premik in povečava): značka in označeni del z njim.
 export function premakniOznako(p, ok, nov) {
   const kx = (nov.x1 - nov.x0) / Math.max(1e-6, ok.x1 - ok.x0), ky = (nov.y1 - nov.y0) / Math.max(1e-6, ok.y1 - ok.y0);

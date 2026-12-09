@@ -35,7 +35,10 @@ export function besedilaStrani(st, naloge = null, rokopis = null, oznake = null)
       });
     else if (p.vrsta === "oznaka")
       out.push({ vir: "oznaka", besedilo: oznake?.[p.vnos] || p.vnos });
-    else if (p.vrsta === "korak")
+    else if (p.vrsta === "povezava") {
+      // povezava (funkcija 24): le lekcija po imenu; ime strani (zaporedna številka) se spreminja
+      if (String(p.cilj).startsWith("l:")) out.push({ vir: "povezava", besedilo: String(p.vnos) });
+    } else if (p.vrsta === "korak")
       out.push({ vir: "korak", besedilo: `${p.pred} ⇒ ${p.vnos}` });
     else if (p.vnos) out.push({ vir: p.vrsta, besedilo: String(p.vnos) });
   }

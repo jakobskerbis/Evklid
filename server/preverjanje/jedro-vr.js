@@ -6,12 +6,16 @@
 // še z jedrom (točna racionalna aritmetika, definicijsko območje, popolnost množice rešitev, periodične družine).
 //   - SymPy in jedro se strinjata: sodba ostane (oznaka jedro: "drzi" / "ne_drzi");
 //   - ne strinjata se: brez sodbe (raje nič kot napačna potrditev ali zavrnitev); števec neskladij;
-//   - SymPy ne odloči (časovna meja, zapis, ki ga ne zna): odloči jedro, če ga zna presoditi.
+//   - SymPy ne odloči (časovna meja, družina s parametrom): odloči jedro, pri algebri samo, če se strinjata obe poti
+//     jedra (ChatGPT-jevo jedro in točni reševalec jedro/resi.js), pri trigonometriji ena pot.
 // Jedro sodi samo končne odgovore v rešeni obliki (»x = 2 ali x = 3«, »x < -2 ali x > 3«, »x = π/6 + 2kπ«), ne vmesnih
 // korakov. Vse, česar ta modul ne prebere natanko, vrne null (brez sodbe jedra) in klic SymPy ostane nespremenjen.
 //
 // Stikalo EVKLID_JEDRO_VR (privzeto izklopljeno): "1" = navzkrižno preverjanje in zapolnjevanje vrzeli,
 // "preveri" = samo navzkrižno preverjanje (jedro nikoli ne odloči samo).
+import { qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
+import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
+import { primerjaj } from "./jedro/resi.js";
 const NACIN = () => process.env.EVKLID_JEDRO_VR || "";
 export const jedroVrOn = () => NACIN() === "1" || NACIN() === "preveri";
 
@@ -26,174 +30,18 @@ export const LEAN_PODLAGA = Object.freeze({
   koncni_trig_interval: ["fun_056", "fun_057", "fun_058"],
 });
 
-export const stevecJedra = { klicev: 0, drzi: 0, ne_drzi: 0, brezSodbe: 0, neskladij: 0, zapolnjenih: 0, potrjenih: 0 };
+// zdruziPoti povečuje neskladijPoti; nepricakovanih šteje napake reševalca, ki niso namerna odpoved (npr. TypeError)
+export const stevecJedra = { klicev: 0, drzi: 0, ne_drzi: 0, brezSodbe: 0, neskladij: 0, neskladijPoti: 0, nepricakovanih: 0, zapolnjenih: 0, potrjenih: 0 };
 
-// ---------- racionalna števila (BigInt) ----------
 const abs = (a) => (a < 0n ? -a : a);
-const gcd = (a, b) => {
-  a = abs(a);
-  b = abs(b);
-  while (b) [a, b] = [b, a % b];
-  return a;
-};
-function Q(n, d = 1n) {
-  if (d === 0n) throw Error("deljenje z 0");
-  if (d < 0n) [n, d] = [-n, -d];
-  const g = gcd(n, d) || 1n;
-  return [n / g, d / g];
-}
-const qadd = (a, b) => Q(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
-const qsub = (a, b) => Q(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
-const qmul = (a, b) => Q(a[0] * b[0], a[1] * b[1]);
-const qdiv = (a, b) => Q(a[0] * b[1], a[1] * b[0]);
-const qneg = (a) => [-a[0], a[1]];
-const qzero = (a) => a[0] === 0n;
-const qstr = (a) => (a[1] === 1n ? `${a[0]}` : `${a[0]}/${a[1]}`);
-function isqrt(n) {
-  if (n < 0n) return null;
-  if (n < 2n) return n;
-  // Newtonova metoda v celih številih (plavajoča vejica je pri velikih n premalo natančna)
-  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
-  for (;;) {
-    const y = (x + n / x) >> 1n;
-    if (y >= x) break;
-    x = y;
-  }
-  while (x * x > n) x--;
-  while ((x + 1n) * (x + 1n) <= n) x++;
-  return x;
-}
 function qsqrt(a) {
+  if (a[0] < 0n) return null;
   const n = isqrt(a[0]);
   const d = isqrt(a[1]);
-  return n !== null && d !== null && n * n === a[0] && d * d === a[1] ? [n, d] : null;
+  return n * n === a[0] && d * d === a[1] ? [n, d] : null;
 }
 const MEJA = 10n ** 15n;
 const majhno = (a) => abs(a[0]) < MEJA && a[1] < MEJA;
-
-// ---------- branje zapisa workerja (isti niz, ki ga dobi SymPy) ----------
-// Strogo: neznano ime, funkcija brez oklepaja, dvoumen zapis (»x/2x«, »log(a, b)«, »2sin^2 x«) → napaka → brez sodbe.
-const FUNKCIJE = new Set(["sqrt", "lg", "sin", "cos", "tan"]);
-function zetoni(s) {
-  const out = [];
-  const re = /\s*(?:(\d+(?:\.\d+)?)|(log_\{?\d+\}?|[a-zA-Z]+)|(\*\*|<=|>=|[-+*/^()=<>≤≥√π,]))/y;
-  let i = 0;
-  s = String(s).replace(/·/g, "*").replace(/−/g, "-");
-  while (i < s.length) {
-    if (/^\s*$/.test(s.slice(i))) break;
-    re.lastIndex = i;
-    const m = re.exec(s);
-    if (!m) throw Error("znak");
-    i = re.lastIndex;
-    if (m[1]) out.push({ t: "num", v: m[1] });
-    else if (m[2]) out.push({ t: "id", v: m[2] });
-    else out.push({ t: "op", v: m[3] === "**" ? "^" : m[3] === "≤" ? "<=" : m[3] === "≥" ? ">=" : m[3] });
-  }
-  if (out.length > 200) throw Error("predolgo");
-  return out;
-}
-function stevilo(v) {
-  const [c, dec = ""] = v.split(".");
-  return Q(BigInt(c + dec), 10n ** BigInt(dec.length));
-}
-
-// Razčlenjevalnik izraza: vrne drevo { t: "num" | "var" | "pi" | "op" | "neg" | "fn" }.
-function razcleni(tokens, imena) {
-  let i = 0;
-  const pogled = () => tokens[i];
-  const je = (v) => pogled()?.t === "op" && pogled().v === v;
-  const vzemi = (v) => {
-    if (!je(v)) throw Error(`pričakujem ${v}`);
-    i++;
-  };
-  const zacnePrimarno = () => {
-    const t = pogled();
-    return t && (t.t === "id" || t.t === "num" || (t.t === "op" && ["(", "√", "π"].includes(t.v)));
-  };
-  function izraz() {
-    let a = clen();
-    while (je("+") || je("-")) {
-      const op = tokens[i++].v === "+" ? "add" : "sub";
-      a = { t: "op", op, a, b: clen() };
-    }
-    return a;
-  }
-  function clen() {
-    let a = enoclen();
-    let poDeljenju = false;
-    for (;;) {
-      if (je("*") || je("/")) {
-        const op = tokens[i++].v === "*" ? "mul" : "div";
-        a = { t: "op", op, a, b: enoclen() };
-        poDeljenju = op === "div";
-      } else if (zacnePrimarno()) {
-        if (poDeljenju || pogled().t === "num") throw Error("dvoumno množenje");
-        a = { t: "op", op: "mul", a, b: potenca() };
-      } else return a;
-    }
-  }
-  function enoclen() {
-    if (je("-")) {
-      i++;
-      return { t: "neg", a: enoclen() };
-    }
-    if (je("+")) {
-      i++;
-      return enoclen();
-    }
-    return potenca();
-  }
-  function potenca() {
-    const a = primarno();
-    if (je("^")) {
-      i++;
-      return { t: "op", op: "pow", a, b: je("-") ? (i++, { t: "neg", a: primarno() }) : primarno() };
-    }
-    return a;
-  }
-  function primarno() {
-    const t = tokens[i++];
-    if (!t) throw Error("konec");
-    if (t.t === "num") return { t: "num", q: stevilo(t.v) };
-    if (t.t === "op" && t.v === "(") {
-      const a = izraz();
-      vzemi(")");
-      return a;
-    }
-    if (t.t === "op" && t.v === "π") return { t: "pi" };
-    if (t.t === "op" && t.v === "√") return { t: "fn", f: "sqrt", args: [primarno()] };
-    if (t.t !== "id") throw Error("znak");
-    if (t.v === "pi") return { t: "pi" };
-    const log = /^log_\{?(\d+)\}?$/.exec(t.v);
-    if (log || FUNKCIJE.has(t.v)) {
-      vzemi("(");
-      const a = izraz();
-      vzemi(")");
-      if (je("^")) throw Error("potenca funkcije");
-      return log ? { t: "fn", f: "log", baza: stevilo(log[1]), args: [a] } : { t: "fn", f: t.v, args: [a] };
-    }
-    if (!imena.includes(t.v)) throw Error(`neznano ime ${t.v}`);
-    return { t: "var", ime: t.v };
-  }
-  const a = izraz();
-  if (i !== tokens.length) throw Error("ostanek");
-  return a;
-}
-const REL = { "=": "eq", "<": "lt", ">": "gt", "<=": "le", ">=": "ge" };
-// Niz z relacijami → [izraz, rel, izraz, rel, …]. Vejica (seznam) ni dovoljena.
-function verigaRelacij(s, imena) {
-  const tokens = zetoni(s);
-  const deli = [[]];
-  const rels = [];
-  for (const t of tokens) {
-    if (t.t === "op" && t.v === ",") throw Error("seznam");
-    if (t.t === "op" && Object.hasOwn(REL, t.v)) {
-      rels.push(REL[t.v]);
-      deli.push([]);
-    } else deli.at(-1).push(t);
-  }
-  return { deli: deli.map((d) => razcleni(d, imena)), rels };
-}
 
 // ---------- drevo → AST jedra ----------
 const rat = (q) => ({ op: "rat", vrednost: qstr(q) });
@@ -263,7 +111,7 @@ function kvadratno(n) {
       if (n.op === "pow") {
         const e = qzero(b.q) ? b.p : null;
         if (e && e[0] === 2n && e[1] === 1n) return kvadratno({ t: "op", op: "mul", a: n.a, b: n.a });
-        if (e && e[1] === 1n && e[0] >= 0n && e[0] <= 12n && qzero(a.q)) {
+        if (e && e[1] === 1n && e[0] >= 0n && e[0] <= 12n && qzero(a.q) && !(e[0] === 0n && qzero(a.p))) {
           let r = [1n, 1n];
           for (let k = 0n; k < e[0]; k++) r = qmul(r, a.p);
           return K(r);
@@ -279,7 +127,6 @@ const meja = (v) => {
   for (const r of [v.p, v.q, v.d]) if (!majhno(r)) throw Error("velik literal");
   return { p: qstr(v.p), q: qstr(v.q), d: qstr(v.d) };
 };
-const vrednostJedra = (v) => ({ p: v.p, q: v.q, d: v.d });
 
 // Končni odgovor (»x = 2 ali x = -3«, »x < -2 ali x > 3«, »-1 <= x < 4«) → unija intervalov jedra; null, če ni v rešeni obliki.
 export function intervaliOdgovora(claim, x) {
@@ -435,6 +282,17 @@ const vrednostiOdgovora = (claim, x) => {
   return out;
 };
 
+// Dve poti jedra za algebrske naloge: a = prvotno jedro (lean/), b = točna celična razdelitev (jedro/resi.js).
+// Ko odločita obe, se morata strinjati (sicer brez sodbe); poti pove, koliko neodvisnih poti je sodbo potrdilo.
+export function zdruziPoti(a, b) {
+  if (a && b && a.izid !== b.izid) {
+    stevecJedra.neskladijPoti++;
+    return null;
+  }
+  if (a && b) return { ...b, lean: [...new Set([...(LEAN_PODLAGA[a.obseg] || []), ...b.lean])], poti: 2 };
+  return a ? { ...a, poti: 1 } : b ? { ...b, poti: 1 } : null;
+}
+
 // Sodba jedra o končnem odgovoru: { izid: "enako" | "manjka" | "odvec" | "oboje", obseg, manjka, dodatne } ali null.
 export async function sodbaJedra(naloga, claim, x, obm = "") {
   try {
@@ -474,11 +332,25 @@ export async function sodbaJedra(naloga, claim, x, obm = "") {
       return izid(J.trigInterval(JSON.stringify({ ...tn, obmocje: o, resitve })), "koncni_trig_interval");
     }
     if (obm) return null; // omejeno območje pri algebrskih nalogah jedro ne podpira
-    const trditev = relacijaNaloge(naloga, x);
     const intervali = intervaliOdgovora(claim, x);
-    if (!trditev || !intervali) return null;
-    const r = J.intervali(JSON.stringify({ trditev, neznanka: x, obmocje: "R", intervali }));
-    return izid(r, r?.obseg || "intervali");
+    if (!intervali) return null;
+    // dve neodvisni poti jedra: prvotna (ChatGPT, AST) in točna celična razdelitev (jedro/resi.js);
+    // ko obe odločita, se morata strinjati, sicer ni sodbe
+    const trditev = relacijaNaloge(naloga, x);
+    const ra = trditev ? J.intervali(JSON.stringify({ trditev, neznanka: x, obmocje: "R", intervali })) : null;
+    const a = ra ? izid(ra, ra.obseg || "intervali") : null;
+    let b = null;
+    try {
+      const r = primerjaj(naloga, intervali, x);
+      b = { izid: r.izid, obseg: `resi_${r.oblika}`, manjka: r.manjka, dodatne: r.dodatne, x, lean: r.lean };
+    } catch (e) {
+      b = null;
+      if (!(e instanceof Error) || e instanceof TypeError || e instanceof RangeError) {
+        stevecJedra.nepricakovanih++;
+        if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro] nepričakovana napaka reševalca:", e);
+      }
+    }
+    return zdruziPoti(a, b);
   } catch {
     return null;
   }
@@ -504,23 +376,12 @@ function stevec(q) {
 }
 function zapisMeje(v) {
   if (v === null) return null;
-  const p = Q(...v.p.split("/").map(BigInt).concat(v.p.includes("/") ? [] : [1n]));
-  let q = Q(...v.q.split("/").map(BigInt).concat(v.q.includes("/") ? [] : [1n]));
-  let d = Q(...v.d.split("/").map(BigInt).concat(v.d.includes("/") ? [] : [1n]));
-  let kor = qzero(q) || qzero(d) ? [0n, 1n] : qsqrt(d);
-  if (qzero(q) || qzero(d) || kor) return stevec(kor ? qadd(p, qmul(q, kor)) : p);
-  // √(a/b) = √(a·b)/b, kvadratni faktorji pred koren: √8/2 → √2
-  let m = d[0] * d[1];
-  let zunaj = Q(1n, d[1]);
-  for (let f = 2n; f * f <= m && f < 100000n; f++) while (m % (f * f) === 0n) {
-    m /= f * f;
-    zunaj = qmul(zunaj, [f, 1n]);
-  }
-  q = qmul(q, zunaj);
-  d = [m, 1n];
-  const qs = qzero(q) ? "" : `${q[0] < 0n ? "-" : ""}${abs(q[0]) === 1n ? "" : abs(q[0])}√${stevec(d)}${q[1] === 1n ? "" : `/${q[1]}`}`;
-  if (qzero(p)) return qs;
-  return `${stevec(p)} ${q[0] < 0n ? "-" : "+"} ${qs.replace(/^-/, "")}`;
+  const t = izMeje(v); // kanonično p + q√m (m kvadratno prosto)
+  if (jeRac(t)) return stevec(t.p);
+  const q = t.q;
+  const qs = `${q[0] < 0n ? "-" : ""}${abs(q[0]) === 1n ? "" : abs(q[0])}√${t.m}${q[1] === 1n ? "" : `/${q[1]}`}`;
+  if (qzero(t.p)) return qs;
+  return `${stevec(t.p)} ${q[0] < 0n ? "-" : "+"} ${qs.replace(/^-/, "")}`;
 }
 function zapisIntervalov(seznam, x) {
   return seznam
@@ -533,7 +394,7 @@ function zapisIntervalov(seznam, x) {
     .join(", ");
 }
 function zapisPi(v, x) {
-  const q = Q(...String(v).split("/").map(BigInt).concat(String(v).includes("/") ? [] : [1n]));
+  const q = qread(v);
   if (qzero(q)) return `${x} = 0`;
   const st = abs(q[0]) === 1n ? "" : `${abs(q[0])}`;
   return `${x} = ${q[0] < 0n ? "-" : ""}${st}π${q[1] === 1n ? "" : `/${q[1]}`}`;
@@ -581,12 +442,14 @@ export function zJedrom(cas, nacin = NACIN()) {
       return r;
     }
     stevecJedra[j.izid === "enako" ? "drzi" : "ne_drzi"]++;
-    const lean = LEAN_PODLAGA[j.obseg] || [];
+    const lean = j.lean || LEAN_PODLAGA[j.obseg] || [];
     if (!r || r.ok === null || r.ok === undefined) {
       // družina s parametrom k pri »korak«: SymPy je ne zna, jedro pa (sodba-cas jo pošlje kot »solve«)
       // Jedro odloči samo, ko SymPy ni utegnil (časovna meja) ali ne zna družine s parametrom. Ko SymPy namenoma ne
       // sodi (zapis, definicijsko območje, veriga relacij …), tudi jedro ne (seznam dovoljenih razlogov, ne prepovedanih).
       if (nacin !== "1" || !ZAPOLNI.test(r?.why || "")) return r;
+      // sam odloča le izid, ki ga potrdita obe poti jedra (trigonometrija ima eno pot jedra)
+      if (j.poti !== 2 && !/^(?:trig_periodicno|koncni_trig_interval)$/.test(j.obseg)) return r;
       stevecJedra.zapolnjenih++;
       if (j.izid === "enako") stevecJedra.potrjenih++;
       return { ...izJedra(j, par.druzina), lean };
