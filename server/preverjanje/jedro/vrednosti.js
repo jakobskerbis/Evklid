@@ -1,0 +1,243 @@
+// Točne vrednosti številskih izrazov (katalog RIC 4.15 kombinatorika, 4.16 verjetnost, 4.7 liki in telesa, 4.9, 4.8):
+// vsota členov q·√m·π^k (q racionalen, m kvadratno prost, k celo). Podpira + − · / ^, oklepaje, n!, C(n, k) in
+// binom(n, k) (kombinacije), V(n, k) (variacije), P(n) (permutacije), sqrt/√, π, decimalna vejica ali pika.
+// Deljenje samo z enočlenskim izrazom; vse drugo (gnezdeni koreni, velika števila, nejasen zapis): napaka (brez sodbe).
+import { Q, NIC, ENA, qadd, qmul, qdiv, qneg, qzero, qeq, qpowInt, gcd } from "./stevila.js";
+import { stevilo } from "./zapis.js";
+
+export const LEAN_VREDNOSTI = Object.freeze({
+  kombinatorika: ["com_001", "com_009"],
+  verjetnost: ["pro_002"],
+  splosno: ["num_024"],
+});
+const MEJA_N = 400n; // n! in C(n, k) do n = 400
+const MAX_CLENOV = 16;
+
+// ---------- vrednost: Map(ključ »m|k« → Q) ----------
+const kljuc = (m, k) => `${m}|${k}`;
+const iz = (q, m = 1n, k = 0) => (qzero(q) ? new Map() : new Map([[kljuc(m, k), q]]));
+const razbij = (key) => {
+  const [m, k] = key.split("|");
+  return [BigInt(m), Number(k)];
+};
+function sestej(a, b, f = (q) => q) {
+  const r = new Map(a);
+  for (const [key, q] of b) {
+    const v = qadd(r.get(key) || NIC, f(q));
+    if (qzero(v)) r.delete(key);
+    else r.set(key, v);
+  }
+  if (r.size > MAX_CLENOV) throw Error("preveč členov");
+  return r;
+}
+function kvProsto(n) {
+  if (n > 10n ** 10n) throw Error("prevelik koren");
+  let s = 1n;
+  let m = n;
+  for (let f = 2n; f * f <= m; f++)
+    while (m % (f * f) === 0n) {
+      m /= f * f;
+      s *= f;
+    }
+  return [s, m];
+}
+function zmnozi(a, b) {
+  let r = new Map();
+  for (const [ka, qa] of a)
+    for (const [kb, qb] of b) {
+      const [ma, pa] = razbij(ka);
+      const [mb, pb] = razbij(kb);
+      const g = gcd(ma, mb);
+      // √ma·√mb = g·√(ma·mb/g²)
+      const [s, m] = kvProsto((ma / g) * (mb / g));
+      r = sestej(r, iz(qmul(qmul(qa, qb), Q(g * s)), m, pa + pb));
+    }
+  return r;
+}
+function deli(a, b) {
+  if (b.size !== 1) throw Error("deljenje z veččlenskim izrazom");
+  const [[kb, qb]] = [...b];
+  const [mb, pb] = razbij(kb);
+  // 1/(q√m π^k) = √m / (q·m) · π^(−k)
+  return zmnozi(a, iz(qdiv(ENA, qmul(qb, Q(mb))), mb, -pb));
+}
+const jeRacionalno = (a) => a.size === 0 || (a.size === 1 && a.has(kljuc(1n, 0)));
+const racionalno = (a) => (a.size === 0 ? NIC : a.get(kljuc(1n, 0)));
+function celo(a, ime) {
+  if (!jeRacionalno(a)) throw Error(ime);
+  const q = racionalno(a);
+  if (q[1] !== 1n) throw Error(ime);
+  return q[0];
+}
+export const enakaVrednost = (a, b) => a.size === b.size && [...a].every(([k, q]) => b.has(k) && qeq(b.get(k), q));
+
+// ---------- kombinatorika ----------
+function fakulteta(n) {
+  if (n < 0n || n > MEJA_N) throw Error("fakulteta");
+  let r = 1n;
+  for (let i = 2n; i <= n; i++) r *= i;
+  return r;
+}
+function kombinacije(n, k) {
+  if (n < 0n || n > MEJA_N || k < 0n) throw Error("kombinacije");
+  if (k > n) return 0n;
+  return fakulteta(n) / (fakulteta(k) * fakulteta(n - k));
+}
+const variacije = (n, k) => (k > n ? 0n : fakulteta(n) / fakulteta(n - k));
+
+// ---------- bralnik ----------
+function zetoni(s) {
+  const out = [];
+  s = decimalnaVejica(String(s).replace(/·|×/g, "*").replace(/−/g, "-")).replace(/\s+/g, " ");
+  const re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z]+)|([-+*/^()!√π;,]))/y;
+  let i = 0;
+  while (i < s.length) {
+    if (/^\s*$/.test(s.slice(i))) break;
+    re.lastIndex = i;
+    const m = re.exec(s);
+    if (!m) throw Error("znak");
+    i = re.lastIndex;
+    out.push(m[1] ? { t: "num", v: m[1] } : m[2] ? { t: "id", v: m[2] } : { t: "op", v: m[3] });
+  }
+  if (out.length > 200) throw Error("predolgo");
+  return out;
+}
+// decimalna vejica (»0,5«) → pika; vejica med argumenti funkcije (»C(10,3)«) ostane ločilo
+function decimalnaVejica(s) {
+  let out = "";
+  const sklad = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === "(") sklad.push(/[A-Za-z]\s*$/.test(s.slice(0, i)));
+    if (c === ")") sklad.pop();
+    out += c === "," && !sklad.at(-1) && /\d/.test(s[i - 1] || "") && /\d/.test(s[i + 1] || "") ? "." : c;
+  }
+  return out;
+}
+const FUNKCIJE = new Set(["C", "binom", "V", "P", "sqrt"]);
+export function vrednost(izraz) {
+  const t = zetoni(izraz);
+  let i = 0;
+  const je = (v) => t[i]?.t === "op" && t[i].v === v;
+  const vzemi = (v) => {
+    if (!je(v)) throw Error(`pričakujem ${v}`);
+    i++;
+  };
+  const zacne = () => t[i] && (t[i].t === "num" || t[i].t === "id" || je("(") || je("√") || je("π"));
+  function izr() {
+    let a = cl();
+    while (je("+") || je("-")) {
+      const minus = t[i++].v === "-";
+      const b = cl();
+      a = sestej(a, b, minus ? qneg : undefined);
+    }
+    return a;
+  }
+  function cl() {
+    let a = eno();
+    let poDeljenju = false;
+    for (;;) {
+      if (je("*") || je("/")) {
+        const d = t[i++].v === "/";
+        const b = eno();
+        a = d ? deli(a, b) : zmnozi(a, b);
+        poDeljenju = d;
+      } else if (zacne()) {
+        if (poDeljenju || t[i].t === "num") throw Error("dvoumno množenje");
+        a = zmnozi(a, pot());
+      } else return a;
+    }
+  }
+  function eno() {
+    if (je("-")) {
+      i++;
+      return sestej(new Map(), eno(), qneg);
+    }
+    if (je("+")) {
+      i++;
+      return eno();
+    }
+    return pot();
+  }
+  function pot() {
+    let a = fak();
+    if (je("^")) {
+      i++;
+      const neg = je("-") ? (i++, true) : false;
+      const e = celo(fak(), "eksponent");
+      if (e > 64n) throw Error("eksponent");
+      if (jeRacionalno(a)) {
+        const q = qpowInt(racionalno(a), neg ? -e : e);
+        return iz(q);
+      }
+      let r = iz(ENA);
+      for (let k = 0n; k < e; k++) r = zmnozi(r, a);
+      return neg ? deli(iz(ENA), r) : r;
+    }
+    return a;
+  }
+  function fak() {
+    let a = prim();
+    while (je("!")) {
+      i++;
+      a = iz(Q(fakulteta(celo(a, "fakulteta"))));
+    }
+    return a;
+  }
+  function prim() {
+    const z = t[i++];
+    if (!z) throw Error("konec");
+    if (z.t === "num") {
+      if (z.v.length > 30) throw Error("predolgo število");
+      return iz(stevilo(z.v));
+    }
+    if (z.t === "op" && z.v === "(") {
+      const a = izr();
+      vzemi(")");
+      return a;
+    }
+    if (z.t === "op" && z.v === "π") return iz(ENA, 1n, 1);
+    if (z.t === "op" && z.v === "√") return koren(prim());
+    if (z.t !== "id") throw Error("znak");
+    if (z.v === "pi") return iz(ENA, 1n, 1);
+    if (!FUNKCIJE.has(z.v)) throw Error(`neznano ime ${z.v}`);
+    vzemi("(");
+    const args = [izr()];
+    while (je(",") || je(";")) {
+      i++;
+      args.push(izr());
+    }
+    vzemi(")");
+    if (z.v === "sqrt") {
+      if (args.length !== 1) throw Error("sqrt");
+      return koren(args[0]);
+    }
+    const c = args.map((a) => celo(a, z.v));
+    if (z.v === "P" && c.length === 1) return iz(Q(fakulteta(c[0])));
+    if (c.length !== 2) throw Error(z.v);
+    return iz(Q(z.v === "V" ? variacije(c[0], c[1]) : kombinacije(c[0], c[1])));
+  }
+  function koren(a) {
+    if (!jeRacionalno(a)) throw Error("gnezden koren");
+    const q = racionalno(a);
+    if (q[0] < 0n) throw Error("koren negativnega");
+    if (q[0] === 0n) return new Map();
+    const [s, m] = kvProsto(q[0] * q[1]);
+    return iz(Q(s, q[1]), m);
+  }
+  const r = izr();
+  if (i !== t.length) throw Error("ostanek");
+  return r;
+}
+
+// »Ali je trditev o vrednosti pravilna?« naloga: izraz, odgovor: vrednost (lahko »x = …« ali »P = …«).
+// Decimalni odgovor: »enako« le, ko je to natančna vrednost; sicer brez sodbe (zaokrožitev).
+export function primerjajVrednost(izraz, odgovor, podrocje = "splosno") {
+  const a = vrednost(izraz);
+  const s = String(odgovor).replace(/^\s*[A-Za-z]\w*\s*=\s*/, "");
+  const b = vrednost(s);
+  const lean = LEAN_VREDNOSTI[podrocje] || LEAN_VREDNOSTI.splosno;
+  if (enakaVrednost(a, b)) return { izid: "enako", lean };
+  if (/\d[.,]\d/.test(s)) throw Error("decimalni odgovor ni natančen: morda zaokrožitev");
+  return { izid: "napaka", lean };
+}

@@ -417,3 +417,55 @@ test("linearne enačbe s parametrom: splošna rešitev in izjeme", async () => {
   ];
   for (const [n, c, e] of P) assert.equal(primerjajParameter(n, c).izid, e, `${n} | ${c}`);
 });
+
+test("točne vrednosti: kombinatorika, verjetnost, koreni in π", async () => {
+  const { primerjajVrednost } = await import("../../server/preverjanje/jedro/vrednosti.js");
+  const P = [
+    ["C(10,3)", "120", "enako"],
+    ["C(10, 3)", "100", "napaka"],
+    ["10!/(3!*7!)", "120", "enako"],
+    ["V(5,2)", "20", "enako"],
+    ["C(5,2)/C(10,2)", "2/9", "enako"],
+    ["C(10, 3)*0,5^10", "15/128", "enako"],
+    ["4/3*π*3^3", "36π", "enako"],
+    ["√2*√6", "2√3", "enako"],
+    ["1/√2", "√2/2", "enako"],
+    ["0,5*0,5", "0,25", "enako"],
+  ];
+  for (const [a, b, e] of P) assert.equal(primerjajVrednost(a, b).izid, e, `${a} = ${b}`);
+  // zaokrožen decimalni odgovor ni »napaka«: brez sodbe
+  assert.throws(() => primerjajVrednost("1/3", "0,33"));
+});
+
+test("koordinate in vektorji iz besedila naloge", async () => {
+  const { primerjajGeometrijo } = await import("../../server/preverjanje/jedro/geometrija.js");
+  const P = [
+    ["Izračunaj razdaljo med točkama A(1, 2) in B(3, 5).", "√13", "enako"],
+    ["Izračunaj razdaljo med točkama A(1, 2) in B(4, 6).", "25", "napaka"],
+    ["Določi razpolovišče daljice AB, A(1, 2), B(4, 6).", "(2,5; 4)", "enako"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(4, 0), C(0, 3).", "6", "enako"],
+    ["Izračunaj smerni koeficient premice skozi A(1, 2) in B(3, 8).", "k = 3", "enako"],
+    ["Določi koordinate vektorja AB, A(1, 2, 3), B(4, 0, 5).", "(3, -2, 2)", "enako"],
+    ["Izračunaj dolžino vektorja a = (2, 3, 6).", "7", "enako"],
+    ["Izračunaj skalarni produkt vektorjev a = (1, 2, 3) in b = (4, -5, 6).", "12", "enako"],
+    ["Izračunaj kot med vektorjema a = (1, 0) in b = (1, 1).", "45°", "enako"],
+    ["Izračunaj kot med vektorjema a = (1, 0) in b = (1, 1).", "60°", "napaka"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajGeometrijo(n, c).izid, e, `${n} | ${c}`);
+  // »A(1,5, 2)« je dvoumen zapis: brez sodbe
+  assert.throws(() => primerjajGeometrijo("Izračunaj razdaljo med točkama A(1,5, 2) in B(3, 5).", "5"));
+});
+
+test("liki in telesa: točne ploščine, površine in prostornine", async () => {
+  const { primerjajTelo } = await import("../../server/preverjanje/jedro/telesa.js");
+  const P = [
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm³", "enako"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "27π", "napaka"],
+    ["Izračunaj površino valja z r = 2 in v = 5.", "28π", "enako"],
+    ["Izračunaj ploščino kvadrata s stranico a = 4.", "16", "enako"],
+    ["Izračunaj prostornino kvadra z robovi a = 2, b = 3 in c = 4.", "24 cm³", "enako"],
+    ["Izračunaj obseg kroga s premerom d = 6.", "6π", "enako"],
+  ];
+  for (const [n, c, e] of P) assert.equal(primerjajTelo(n, c).izid, e, `${n} | ${c}`);
+  assert.throws(() => primerjajTelo("Izračunaj prostornino krogle s polmerom r = 3 cm.", "113,1 cm³"));
+});
