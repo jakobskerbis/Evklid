@@ -9,7 +9,7 @@ session_01BUVnqfhaZQkxQnbjmCFCyz, »Koordinacijska nit profila« session_01BUVnq
 »Evklid razvoja in stabilizacija« session_01BUVnqgZadCzsmXqx9AfYVj, »UI in UX izboljšave«
 session_01BUVnqjKzevgcXq6zcPMxWj, »Kalkulator (profil B)« session_01BUVnqjE8RQszNb68ed4yXY, »Skrajsaj cas ki
 ga potrebujejo testi« session_01BUVnqjgtkpfEU96ssfkiz8), (3) repozitorij (`origin/main`, veja
-`review/chatgpt-audit`), (4) GitHub (issue #539 in opisi PR).
+`review/chatgpt-audit`), (4) GitHub (issue #539 in opisi PR). D206–D214 dopolnjeno 9. 12. iz niti koordinatorja B.
 
 Dogovori:
 - Časi iz niti so UTC (j-jev lokalni čas je UTC+1). Časi iz repozitorija in #539 so zapisani, kot jih navaja vir.
@@ -242,6 +242,18 @@ Dogovori:
 - **D203** 10:38–10:39 UTC (UI/UX). j: »Wazzup«; nato (revizija s 13 agenti vključuje ARIA, axe, tipkovnico) »Osredotoci se na elemente ux-a ki ga bodo uporabniki dejansko videli in interaktirali z njim«. Odločitev, zastavljena v besedilu (obrazec in cena), ostane brez odgovora.
 - **D204** 10:50 UTC (UI/UX). j: »Naredi predloge uporabniskega vmesnika v vecih slogih eden naj bo futuristicen in profesionalen eden prijazen in igriv in eden po tvoji izbiri«.
 - **D205** 11:02–11:09 UTC (koordinator B). Novo stalno pravilo. j (11:02:46): »Sporoci vsem nitim da za izboljsave v efficenciju in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti« → nit pravilo pošlje štirim nitim profila B (kalkulator, UI/UX, razvoj, testi). Objavo na #539 sistem dovoljenj zavrne, ker je j ni izrecno naročil; kartica 11:04: »Ali objavim pravilo na #539?« j (11:09): »Objavi na #539 (Recommended)« (ponujeno tudi »Ne, samo profil B« in »Samo vrstica v CLAUDE.md«; opis priporočene: »Isto besedilo … s tvojim dobesednim pravilom in mejami (pregledi, zelen CI, meritev prej in potem; kartica ostane za vse, kar uporabnik vidi drugače, denar, poziv, osebne podatke)«). [K: priporočeno; po zaključku štetja] Objava 11:09:46 UTC: #539 issuecomment-7309255848, z j-jevim besedilom »Za izboljšave v efficienci in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti.« in razlago, označeno »moja razlaga; če j reče drugače, velja j« (meje, kalkulator in preverjanje odgovorov le ob enakih izidih na referenčnih naborih, ob dvomu kartica). Vir: ta nit; #539.
+
+## December 2026, 7.–9.
+
+- **D206** 7. 12. (koordinator B). Novo stalno pravilo. j: »prilagodi porabo na pro nacrt«, nato »da sporoci vsem nitim« in »objavi na 539«. Nit zapiše: brez delovnih tokov z mnogo agenti in največ en pomočnik naenkrat; pregledi samo v obsegu `docs/pregled.md`; Sonnet za mehansko delo, Opus za lekcije, vsebino, matematiko in težje preglede; testi samo za prizadete datoteke; manj sporočil j; do pilota 10. 12. prednost P0/P1, pot člana pilota in blokade. Poslano nitim kalkulator, UI/UX, razvoj; #539 issuecomment-7490848668. Vir: ta nit.
+- **D207** 7. 12. (koordinator B). Kartica »Lean (#1386, #1388, ChatGPT)« je čakala; j z lastnim besedilom: »lean odmrzni«. Lean je od 1. 12. zamrznjen (B30); odmrznitev zapisana v živo stanje. j je #1386 in #1388 isti dan sam združil na GitHubu. Vir: ta nit; `docs/koordinacija-stanje.md` (veja `review/chatgpt-audit`).
+- **D208** 8. 12. (koordinator B). j: »Novo oceno evklida prosim«, nato »Novo oceno matematicnega jedra« in »Kako se ti zdi matematicno jedro«. Ocena v klepetu z ocenami 1–10 po področjih, dokazi in »kaj ni preverjeno« (c10). Vir: ta nit.
+- **D209** 8. 12. (koordinator B, kartica). Katalog UI/UX (PDF, 30 konceptov): »Po pilotu, UI/UX (Recommended)«, »Kratka ocena zdaj«, »Polna recenzija zdaj« (opis: »Velika poraba na Pro načrtu, 2 dni pred pilotom«). j: »Polna recenzija zdaj« (temeljitejša in dražja, c1). Nato »Pohiti«, nit recenzijo skrajša; nato j: »Več posnetkov in vec pregledovalcel« → trije neodvisni pregledovalci (izjema D206 in B15 na j-jevo prošnjo). Vir: ta nit.
+- **D210** 8. 12. (koordinator B). j: »Prevzemi ti skupaj s profilom A jedro«. Kartica: ChatGPT »Neha, osnutke prevzamemo« (brez priporočila); delitev »B pregled, A Lean (Recommended)« → izbrano; začetek »Po pilotu, 11. 12. (Recommended)« ali »Takoj« → j: »Takoj« (c9). Vir: ta nit.
+- **D211** 8. 12. (koordinator B). Novo stalno pravilo. j: »Chat gpt bo od zdaj recenzent«; na vprašanje, ali šteje kot prehod pregleda: »Chat gpt recenzija naj ne bo nujna«; nato »Prompt« → nit pripravi poziv za ChatGPT kot recenzenta (c11 »pošlji prompt«). Vir: ta nit; `docs/koordinacija-stanje.md`.
+- **D212** 8. 12. (koordinator B, kartica). Zvezek pošlje vsako stran AI v prepis, zasebnost tega ne omenja: »Dopolni zasebnost« / »Izklopi samodejni prepis« / »Zvezek ni v pilotu« (brez priporočila) → j: »Dopolni zasebnost«. Izboljšave UI po pilotu (izbira več): j izbere vse štiri (c9). Vir: ta nit.
+- **D213** 9. 12. (koordinator B). j: »združi #1383 in releasaj zvezek«. Kartica o obsegu: »Vsem članom pilota« / »Vsem uporabnikom« (opis: »Večje tveganje: AI prepis otroških strani … Ne priporočam pred pilotom.«) / »Samo seznam v Renderju« → j: »Vsem uporabnikom«. Prvič širša možnost pri osebnih podatkih (izjema od c6); takoj nato ožje varovalo za mladoletne (D214). Vir: ta nit.
+- **D214** 9. 12. (koordinator B, kartica, 3 vprašanja, vsa priporočena izbrana). Obvestilo o zasebnosti vsem: »Da, obvestilo vsem (Recommended)«; prepis za iskanje pod 15 let: »Izklop za <15, starš vklopi (Recommended)« (vzor B24 glas); neskladnosti Zvezka: »Register, po pilotu (Recommended)«. Vir: ta nit.
 
 ## Štetje kartic (za SKILL.md, razdelek »Kartice«)
 
