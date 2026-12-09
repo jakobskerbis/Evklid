@@ -24,6 +24,8 @@ test("fasada združi napredek, odgovore iz vseh virov, kartice in pretekle napak
   recordSkill(store.db, s.id, { source: "game", topicId: B, n: 4, wrong: 3 });
   recordSkill(store.db, s.id, { source: "chat", topic: "nekaj prostega", n: 3, wrong: 3 }); // brez teme načrta: ne pride v fasado
   store.cards.add(s.id, [{ front: "Kaj pravi Pitagorov izrek?", back: "a² + b² = c²" }], { topicId: A, subject: "MAT", source: "own" });
+  store.cards.add(s.id, [{ front: "Kartica brez teme", back: "x" }], { subject: "MAT", source: "own" });
+  store.cards.add(s.id, [{ front: "Nepreverjena kartica", back: "y" }], { topicId: A, subject: "MAT", source: "own", verified: false });
   store.db
     .prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, attempts, first_try_correct, last_answer, created_at) VALUES (?,?,?,?,?,1,0,'7',datetime('now','-3 days'))")
     .run(s.id, B, "practice", 2, JSON.stringify({ text: "x + 2 = 7", answer: { type: "number", value: 5 } }));
@@ -35,12 +37,16 @@ test("fasada združi napredek, odgovore iz vseh virov, kartice in pretekle napak
   assert.equal(a.pot.status, "mastered");
   assert.equal(a.pot.naVrsti, true);
   assert.equal(a.pot.ocena, 0.8);
+  assert.equal(a.pot.rocno, false);
   assert.deepEqual(a.kartice, { skupaj: 1, naVrsti: 1 });
   const b = z.teme.find((t) => t.topicId === B);
   assert.equal(b.pot, null);
   assert.equal(b.vaja.odgovori, 4);
-  assert.deepEqual(b.napake, { odprte: 1, naVrsti: 1 });
-  assert.deepEqual(z.povzetek, { tem: 2, osvojenih: 1, sibkih: b.vaja.sibka ? 1 : 0, ponavljanjeNaVrsti: 1, karticNaVrsti: 1, napakNaVrsti: 1 });
+  assert.equal(b.vaja.sibka, true, "3 od 4 napačnih v enem dnevu: šibka tema");
+  assert.equal(b.napake.odprte, 1);
+  assert.equal(b.napake.naVrsti, true);
+  assert.ok(b.napake.zadnja);
+  assert.deepEqual(z.povzetek, { tem: 2, osvojenih: 1, sibkih: 1, ponavljanjeNaVrsti: 1, karticSTemoNaVrsti: 1, napakNaVrsti: 1 });
   assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM topic_state").get().n, pred, "fasada nič ne zapiše");
   assert.equal(znanjeTeme(store, p, s, { subject: "FIZ" }).teme.length, 0);
 });

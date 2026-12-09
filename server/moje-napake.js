@@ -20,7 +20,8 @@ const ms = (sql) => Date.parse(String(sql).replace(" ", "T") + "Z");
 const DAN = 86400000;
 
 // progress: primerek Progress (db in jezik vmesnika). topicId: le ena tema. now: za teste.
-export function mojeNapake(progress, studentId, { topicId = null, now = Date.now() } = {}) {
+// vse: vse teme brez omejitve NAPAKE.najvec in brez besedila naloge (za skupno fasado znanja, server/znanje.js).
+export function mojeNapake(progress, studentId, { topicId = null, now = Date.now(), vse = false } = {}) {
   const od = new Date(now - NAPAKE.dni * DAN).toISOString().replace("T", " ").slice(0, 19);
   const rows = progress.db
     .prepare(
@@ -50,10 +51,10 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
     const odprte = t.napake.filter((n) => !n.odpravljena);
     if (!odprte.length) continue;
     const n = odprte[odprte.length - 1];
-    const row = naloga.get(n.id);
+    const row = vse ? null : naloga.get(n.id);
     let payload = null;
     try {
-      payload = JSON.parse(row.payload);
+      payload = row ? JSON.parse(row.payload) : null;
     } catch {
       payload = null;
     }
@@ -70,9 +71,9 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
       // Besedilo naloge in učenčev odgovor; rešitve ne, ker pride ponovitev kot nova podobna naloga.
       naloga: typeof payload?.text === "string" ? { text: payload.text, figure: payload.figure || null } : null,
       // Zadnji odgovor je učenčev napačen le, dokler naloga ni rešena (pozneje je lahko že pravilen).
-      tvojOdgovor: n.solved ? null : row.last_answer ?? null,
+      tvojOdgovor: n.solved || !row ? null : row.last_answer ?? null,
     });
   }
   out.sort((a, b) => Number(b.naVrsti) - Number(a.naVrsti) || (a.createdAt < b.createdAt ? -1 : 1));
-  return { napake: out.slice(0, NAPAKE.najvec), naVrsti: out.filter((x) => x.naVrsti).length, skupaj: out.length };
+  return { napake: vse ? out : out.slice(0, NAPAKE.najvec), naVrsti: out.filter((x) => x.naVrsti).length, skupaj: out.length };
 }
