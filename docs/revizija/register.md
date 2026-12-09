@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-180
+**Naslednji prosti ID:** AUDIT-181
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -187,6 +187,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-177 | P3 | Matematično jedro (zvestoba) | STA-005 (modus, `lean/jedro-matura-vr-verjetnost-statistika.mjs`, `modeResult`) z dogovorom `all_maxima` vrne vse vrednosti, kadar so vse različne (npr. 1, 2, 3 → modus {1, 2, 3}); šolski dogovor pogosto pravi »ni modusa«. Zdaj brez vpliva (jedro ni priključeno). Predlog: pri pregledu zvestobe odločiti šolski dogovor in ga zapisati v pogodbo. | NOVO | `c603f6ec` | Recenzija jedra (Claude, Opus), 8. 12. 2026, po naročilu j; lastnik: koordinator B | |
 | AUDIT-178 | P3 | Zvezek, zasebnost | Kartice iz napak v Zvezku zapišejo »Zvezek: <ime zvezka>« v `flashcards.topic`, ki ni šifriran (`server/app.js:2318`, `server/flashcards.js:72`; SEALED pokriva le `front`, `back`). Ime je v `zvezki` šifrirano; pri »Mojih zapiskih« se je temu izognilo (sklop z imenom teme). Zasebnost tega ne obljublja. | NOVO | `92071f66` | Avtor dopolnitve zasebnosti Zvezka (koordinator B, Opus), 9. 12. 2026; po pilotu (j 9. 12.); lastnik: seja Zvezka | |
 | AUDIT-179 | P3 | Zvezek, izguba vnosa | Ob odjavi se IndexedDB `evklid-zvezek` (neshranjene strani) izbriše brez poskusa pošiljanja (`public/offline.js:259-261`), pri odgovorih pa gredo neposlani pred odjavo na strežnik. Neshranjene strani niso v izvozu podatkov z naprave. Zasebnost tega ne obljublja. | NOVO | `92071f66` | Avtor dopolnitve zasebnosti Zvezka (koordinator B, Opus), 9. 12. 2026; po pilotu (j 9. 12.); lastnik: seja Zvezka | |
+| AUDIT-180 | P2 | CI, nestabilen test (Zvezek) | `test/zvezek-evklid.test.js:578` »Zvezek: Kopiraj zapis (funkcija 22) … odložišče« (iz #1383) pade v CI z `actual ''` (prazno odložišče): na #1383 (glava 1414868) in na #1399 (ccc9d87, samo dokumentacija) dvakrat zapored v istem poslu `testi (8/8)`; lokalno uspe. Ustavlja vrsto za združevanje. Predlog: počakaj na zapis v odložišče (`page.waitForFunction`) ali beri iz lažnega `navigator.clipboard`. | NOVO | `ccc9d87` | Koordinator B in seja UI/UX, 9. 12. 2026; lastnik: nit Zvezka (»Naredi zvezek, ki bere in računa«, profil A) | |
 
 ## Zgodovina statusov
 
@@ -332,3 +333,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 9. 12. 2026: AUDIT-174 PRIPRAVLJENO (#1398 združen po kartici j; gumb »Piši« ima aria-label).
 - 8. 12. 2026: AUDIT-175, 176, 177 NOVO (P3, recenzija matematičnega jedra po naročilu j: v #1386/#1388, #1390 in #1391 0 matematičnih napak; najdbe o CI, podvajanju in zvestobi; lastnik koordinator B). #1396 zaprt kot nadomeščen (popravek je že v #1391), odločitev j.
 - 9. 12. 2026: AUDIT-178 in AUDIT-179 NOVO (P3, Zvezek: nešifrirano ime pri karticah, neshranjene strani ob odjavi; po pilotu, kartica j 9. 12.).
+- 9. 12. 2026: AUDIT-180 NOVO (P2, nestabilen test odložišča v Zvezku iz #1383).
