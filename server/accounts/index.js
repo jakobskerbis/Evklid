@@ -1804,7 +1804,7 @@ export function mountAccounts(app, store, opts = {}) {
       guest_mode: guestAllowed(p),
       logged_in: !!p,
       parent: p ? publicParent(p) : null,
-      // Zvezek (server/zvezek.js): vstop pod Jaz se pokaže samo, ko je true (potrjen e-naslov v EVKLID_ZVEZEK_EMAILS).
+      // Zvezek (server/zvezek.js): vstop pod Jaz se pokaže samo, ko je true (potrjen e-naslov; EVKLID_ZVEZEK_VSEM ali seznam EVKLID_ZVEZEK_EMAILS).
       zvezek: zvezekOdprt(p),
       children: p ? childIds(p.id).length : 0,
       self_only: p ? selfOnly(p.id) : false,

@@ -1,8 +1,9 @@
 // Zvezek (1. različica; odločitev j 1. 12. 2026): samostojen del Evklida, beležnica s pisalom (knjižnica zvezkov,
 // strani karo / črte / prazno, poteze s pritiskom). Odjemalec je public/zvezek/ (naloži se šele ob odprtju).
 //
-// Vidnost (j 1. 12. 2026): Zvezek je odprt samo računom, katerih POTRJEN e-naslov je na seznamu EVKLID_ZVEZEK_EMAILS
-// (isti razčlenjevalnik kot EVKLID_ADMIN_EMAILS). Prazen ali nenastavljen seznam = Zvezek je izklopljen za vse. Za vse
+// Vidnost: od 9. 12. 2026 (j) je Zvezek odprt vsem računom s POTRJENIM e-naslovom, ko je EVKLID_ZVEZEK_VSEM=1
+// (render.yaml). Sicer (j 1. 12. 2026) samo naslovom na seznamu EVKLID_ZVEZEK_EMAILS (isti razčlenjevalnik kot
+// EVKLID_ADMIN_EMAILS); prazen seznam = Zvezek je izklopljen za vse. Za vse
 // ostale poti /api/students/:id/zvezek… ne obstajajo: zahteva gre naprej kot neznana pot (404), ne 403, da del ni
 // viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
 //
@@ -107,9 +108,11 @@ export const meje = () => ({
   skupajB: env("EVKLID_ZVEZEK_SKUPAJ_B", 15_000_000),
 });
 
-// Zvezek je odprt računu s potrjenim e-naslovom na seznamu EVKLID_ZVEZEK_EMAILS (seznam se prebere ob vsakem klicu).
+// Zvezek je odprt računu s potrjenim e-naslovom: vsem, ko je EVKLID_ZVEZEK_VSEM=1 (j 9. 12. 2026, render.yaml),
+// sicer samo naslovom na seznamu EVKLID_ZVEZEK_EMAILS. Oboje se prebere ob vsakem klicu: vrnitev je EVKLID_ZVEZEK_VSEM=0.
 export function zvezekOdprt(parent, okolje = process.env) {
   if (!parent || parent.is_guest || !parent.email_verified_at) return false;
+  if (String(okolje.EVKLID_ZVEZEK_VSEM || "").trim() === "1") return true;
   const seznam = emailList(okolje.EVKLID_ZVEZEK_EMAILS);
   return seznam.length > 0 && seznam.includes(String(parent.email || "").trim().toLowerCase());
 }
