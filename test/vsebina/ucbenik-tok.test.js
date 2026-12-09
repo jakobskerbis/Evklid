@@ -10,8 +10,8 @@ import http from "node:http";
 import zlib from "node:zlib";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { printPage, printPageParts, printSizeHint, streamParts } from "../../server/textbook-print.js";
-import { getBook } from "../../server/textbook.js";
+import { printPage, printPageParts, printSizeHint, streamParts } from "../../server/vsebina/textbook-print.js";
+import { getBook } from "../../server/vsebina/textbook.js";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 

@@ -4,9 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
-import { makeBackup, listBackups, startBackups, restoreFile, applyPendingRestore, savedBeforeRestore } from "../../server/kopije.js";
+import { makeBackup, listBackups, startBackups, restoreFile, applyPendingRestore, savedBeforeRestore } from "../../server/varnost/kopije.js";
 import { verifyBackup, prepareRestore } from "../../scripts/obnovi-kopijo.js";
-import { runRetention } from "../../server/zasebnost.js";
+import { runRetention } from "../../server/varnost/zasebnost.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "evklid-kopije-"));
 const quiet = { info() {}, error() {} };
@@ -164,7 +164,7 @@ test("kopije: dnevno čiščenje po rokih hrambe pobriše stare ročne kopije in
 
 // Pravila zasebnosti (§5) povedo, koliko časa hranimo seznam izbrisov in da se ob izbrisu računa izbriše stranka v Stripu.
 test("kopije: zasebnost.html pove rok hrambe seznama izbrisov (IZBRISI_DNI) in izbris stranke v Stripu", async () => {
-  const { IZBRISI_DNI } = await import("../../server/kopije.js");
+  const { IZBRISI_DNI } = await import("../../server/varnost/kopije.js");
   const html = fs.readFileSync(new URL("../../public/zasebnost.html", import.meta.url), "utf8");
   assert.match(html, new RegExp(`(?<!\\d)${IZBRISI_DNI} dni hranimo seznam izbrisov`));
   assert.match(html, /brez imena, e-naslova in vsebine/);

@@ -81,9 +81,9 @@ export const guaranteeFromPrice = (eurMonth, { months = 1, profiles = 1 } = {}) 
 // Strošek AI (vhod, izhod, predpomnilnik, skener, slike, ponovni poskusi, prekinjeni odgovori) ne sme preseči
 // 25 % tega, kar uporabnik plača (brez DDV), za noben paket. € v $ previdno z 0,92 € za 1 $ (višje od tečaja), navzdol na 0,001 $.
 // Vsaka meja paketa spodaj (tudi nastavitve skrbnika in EVKLID_*) se z aiCapFromEur omeji navzgor; brezplačni
-// paketi (brezplačni, gost, preizkus, koda, bonus) imajo nizko stalno mejo (server/meje-ai.js).
+// paketi (brezplačni, gost, preizkus, koda, bonus) imajo nizko stalno mejo (server/poraba/meje-ai.js).
 // j 2026-11-06 ~9:00: 25 % se računa od cene BREZ DDV. Cene so z DDV (22 % v Sloveniji); regijske cene in šolske
-// licence štejemo enako (previdno: nižja meja). Edino mesto za stopnjo DDV (tudi server/advice.js, schools.js).
+// licence štejemo enako (previdno: nižja meja). Edino mesto za stopnjo DDV (tudi server/poraba/advice.js, schools.js).
 export const VAT_RATE = 0.22;
 // DDV po državi kupca (j 2026-11-06 12:53; pri prodaji potrošnikom v EU velja stopnja države kupca, OSS). Splošne
 // stopnje 2026 (potrdi računovodja). Zunaj EU: stopnja DDV/GST na digitalne storitve, zaokroženo navzgor (previdno),
@@ -198,7 +198,7 @@ export const EUR_PER_UNIT = {
   XOF: 0.0015244, // vezan na evro: 1 € = 655,957 XOF
   USD: 0.85,
 };
-// Tečaji za mejo AI (j 2026-11-06 12:53): tedensko osveženi iz odprtega vira brez ključa (server/tecaji.js) z rezervo
+// Tečaji za mejo AI (j 2026-11-06 12:53): tedensko osveženi iz odprtega vira brez ključa (server/poraba/tecaji.js) z rezervo
 // 10 %; brez svežih (datum podatkov starejši od 8 dni ali vir ne deluje) stalni EUR_PER_UNIT z rezervo 20 %. XOF je vezan na evro
 // (brez rezerve). Rezerva tečaja ni namenjena DDV (ta je zgoraj, po državi).
 export const FX_RESERVE = 0.1;
@@ -370,14 +370,14 @@ export const passForDaysLeft = (daysLeft, level = "OS") => passesFor(level).find
 // letna OŠ 1,7 $, SŠ 2,3 $ (letna cena 129 € od 2026-11-25, guaranteeFromPrice; pri 99 € 1,7 $, pri 139 € 2,6 $), faks 3,8 $. Družina ima en skupen delež za ves račun (vsi profili skupaj): Družina 3,2 $
 // (letno 2,6 $), Družina s študentom 5,5 $ (letno 4,3 $); obvestila 80 % / 100 % in »še N razlag« veljajo za skupni
 // delež. Osebno ob šolski licenci 0,9 $ (letno 0,6 $). Regijski paketi po pravilu 75 % (regionalGuaranteeUsd).
-// Deleži naročnikov imajo prednost pred brezplačnimi v skupnem mesečnem proračunu (server/usage.js).
+// Deleži naročnikov imajo prednost pred brezplačnimi v skupnem mesečnem proračunu (server/poraba/usage.js).
 //
 // Trda mesečna meja (j 2026-11-04: paket ne sme preseči svojega stroška): vrednosti zgoraj so ves mesečni strošek AI
 // paketa (najslabši primer, worstProfit), skupaj z brezplačnim repom 0,2 $ na profil nad mejo (subscriptionCeiling
 // spodaj; meja paketa = vrednost − rep). Hitri način je vštet v mejo: podrobne razlage do meje / 1,15
 // (to se pokaže učencu kot »še N razlag«), nato hitri model (Haiku) še FAST_TAIL (15 % podrobnega dela) do meje. Nad
 // mejo profil vsak dan do konca obdobja paketa (ali do dokupa) dela kot brezplačni paket: dnevna meja vprašanj
-// (freeDailyQuestions, 10 na dan, hitri model) in brezplačni rep, razporejen po dnevih (j 2026-11-17; server/usage.js
+// (freeDailyQuestions, 10 na dan, hitri model) in brezplačni rep, razporejen po dnevih (j 2026-11-17; server/poraba/usage.js
 // overCeiling/tailToday, server/accounts/index.js dailyLimitFor).
 export const AI_GUARANTEE_USD = { OS: 1.9, SS: 2.9, FAKS: 4.5 };
 export const AI_GUARANTEE_YEAR_USD = { OS: 1.7, SS: 2.3, FAKS: 3.8 };
@@ -397,13 +397,13 @@ export const guaranteeUsd = (level, interval = "month") => {
   return capTo(table[level] ?? table.OS, eurMonth);
 };
 // Brezplačni rep (j 2026-11-04): nad mejo paketa naročnik dela kot brezplačni profil, z enako mesečno mejo
-// (freeStudentMonthlyUsd, 0,2 $ na profil; po dnevih server/usage.js tailToday, ves rep overFreeTail). Ta rep je vštet v vrednosti iz tabele:
+// (freeStudentMonthlyUsd, 0,2 $ na profil; po dnevih server/poraba/usage.js tailToday, ves rep overFreeTail). Ta rep je vštet v vrednosti iz tabele:
 // meja paketa = vrednost − 0,2 $ × profili paketa (Družina 4), nikoli pod 0. Najslabši primer je tako
 // meja + rep = vrednost iz tabele (ali manj).
 export const subscriptionCeiling = (totalUsd, profiles = 1) => Math.max(0, Math.round(((totalUsd || 0) - freeStudentMonthlyUsd() * profiles) * 1000) / 1000);
 const withTail = (total, profiles, pool) => ({ usd: subscriptionCeiling(total, profiles), total, profiles, pool });
 // Zajamčeni AI paketa: { usd, total, profiles, pool } ali null (neznan paket). usd = meja paketa (podrobni del in
-// hitri način, server/usage.js), total = vrednost iz tabele (meja + brezplačni rep), pool = en skupen delež za vse
+// hitri način, server/poraba/usage.js), total = vrednost iz tabele (meja + brezplačni rep), pool = en skupen delež za vse
 // profile paketa.
 // Stopnja DDV za paket brez znane države kupca: najvišja na trgu paketa (evri: vsa EU, VAT_MAX; regijska valuta:
 // najvišja med državami te valute).
@@ -446,7 +446,7 @@ export const passCapUsd = (pass) => capTo(pass?.ai_usd, (Number(pass?.amount) ||
 export const MIN_CEILING_USD = 0.001;
 // Nadgradnja med mesecem: ta mesec zajamčeni AI starega paketa za pretekle dni in novega za preostale (dan
 // nadgradnje šteje k novemu); od naslednjega meseca novi v celoti. Mesec AI je koledarski mesec v UTC (enako
-// kot server/proracun.js periodOf). Nižji paket (ali nadgradnja v prejšnjem mesecu) velja takoj v celoti.
+// kot server/poraba/proracun.js periodOf). Nižji paket (ali nadgradnja v prejšnjem mesecu) velja takoj v celoti.
 // win = { start, end } (ms): okno meje AI naročnine (pregled #462 L1: obdobje naročnine, ne koledarski mesec);
 // brez win koledarski mesec (stari zapisi, testi).
 const monthOf = (now) => {

@@ -8,12 +8,12 @@ import "../env.js";
 import crypto from "node:crypto";
 import { prenesiJavno, privateIp, readLimited } from "../jedro/prenos-uporabnik.js";
 import { cleanText, normalizeSettings } from "../accounts/settings.js";
-import { PROGRAMS, UNI_PATHS } from "../university-data.js";
-import { ALL_SUBJECTS } from "../subjects.js";
-import { getPath, pathKeyFor } from "../curriculum.js";
+import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
+import { ALL_SUBJECTS } from "../vsebina/subjects.js";
+import { getPath, pathKeyFor } from "../vsebina/curriculum.js";
 import { getClient, isMockMode, MODEL_DEEP, MODEL_MID, quickParams } from "../claude.js";
 import { EVENT_KINDS } from "../../public/settings-registry.js";
-import { seal, unseal } from "../crypto-polje.js";
+import { seal, unseal } from "../varnost/crypto-polje.js";
 import { jeFaks } from "../../public/stopnja.js";
 
 export { EVENT_KINDS };
@@ -442,7 +442,7 @@ export class Schedules {
     const r = this.db.prepare("SELECT data FROM schedules WHERE student_id = ?").get(studentId);
     if (!r) return { lessons: [], events: [], source: null };
     try {
-      const d = JSON.parse(unseal(r.data)); // šifrirano (server/crypto-polje.js)
+      const d = JSON.parse(unseal(r.data)); // šifrirano (server/varnost/crypto-polje.js)
       return { lessons: d.lessons || [], events: d.events || [], source: d.source || null };
     } catch {
       return { lessons: [], events: [], source: null };

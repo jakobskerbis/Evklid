@@ -16,7 +16,7 @@ import path from "node:path";
 import { getClient, isMockMode, MODEL, MODEL_MID } from "../claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
-import { speakMarkdown } from "../govor.js";
+import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 export const USTNO_MODEL = () => env("EVKLID_USTNO_MODEL", MODEL);

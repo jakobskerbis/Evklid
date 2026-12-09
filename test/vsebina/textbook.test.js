@@ -4,10 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { getTopic, listPaths, topicOrder, sameTopics } from "../../server/curriculum.js";
-import { parseLesson, loadLesson, stripRacunBlocks, lessonView, searchTextbook, tocView, simsFor, LESSONS_DIR, lessonSummaryForPrompt, expandFormulaBlocks, hideSolutions, formulaSheetSections, hideQuickAnswers, splitQuickAnswer } from "../../server/textbook.js";
-import { printPage } from "../../server/textbook-print.js";
-import { checkLessonSource } from "../../server/lesson-check.js";
+import { getTopic, listPaths, topicOrder, sameTopics } from "../../server/vsebina/curriculum.js";
+import { parseLesson, loadLesson, stripRacunBlocks, lessonView, searchTextbook, tocView, simsFor, LESSONS_DIR, lessonSummaryForPrompt, expandFormulaBlocks, hideSolutions, formulaSheetSections, hideQuickAnswers, splitQuickAnswer } from "../../server/vsebina/textbook.js";
+import { printPage } from "../../server/vsebina/textbook-print.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
 import { SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
 import { hasEngine } from "../../public/sim/index.js";
 
@@ -408,7 +408,7 @@ test("quick checks in all lessons: every explicit »Odgovor:« is hidden and no 
 });
 
 test("loadLesson hrani kopijo prek JSON (pol manj pomnilnika): pri vsaki lekciji so podatki enaki izidu parseLesson", () => {
-  // server/textbook.js readLesson: kopija nima rezin izvirnega besedila. Velja, dokler je lekcija sam JSON (nizi, števila,
+  // server/vsebina/textbook.js readLesson: kopija nima rezin izvirnega besedila. Velja, dokler je lekcija sam JSON (nizi, števila,
   // seznami, predmeti); undefined, datum ali Map bi kopija spremenila in ta test pade.
   let lekcij = 0;
   for (const p of fs.readdirSync(LESSONS_DIR)) {

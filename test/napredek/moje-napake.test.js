@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Progress } from "../../server/progress.js";
-import { mojeNapake, NAPAKE } from "../../server/moje-napake.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { mojeNapake, NAPAKE } from "../../server/napredek/moje-napake.js";
 
 const A = "MAT-OS-8/pitagorov-izrek";
 const B = "MAT-OS-8/linearne-enacbe";

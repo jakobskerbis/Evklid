@@ -7,7 +7,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { expandFormulaBlocks } from "../../server/textbook.js";
+import { expandFormulaBlocks } from "../../server/vsebina/textbook.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;

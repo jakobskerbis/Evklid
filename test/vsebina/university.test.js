@@ -2,15 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Progress } from "../../server/progress.js";
-import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFor, slugify, studyProgramPrompt, topicOrder, uniTopicIds } from "../../server/curriculum.js";
-import { PROGRAMS, UNI_PATHS } from "../../server/university-data.js";
-import { COURSE_EXTENSIONS } from "../../server/university-razsiritve.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFor, slugify, studyProgramPrompt, topicOrder, uniTopicIds } from "../../server/vsebina/curriculum.js";
+import { PROGRAMS, UNI_PATHS } from "../../server/vsebina/university-data.js";
+import { COURSE_EXTENSIONS } from "../../server/vsebina/university-razsiritve.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { buildSystemPrompt } from "../../server/prompt.js";
 import { GENERATORS, generateTask, hasGenerator } from "../../server/practice/index.js";
 import { checkAnswer, roundHalfUp, fmt } from "../../server/practice/check.js";
-import { ALL_SUBJECTS } from "../../server/subjects.js";
+import { ALL_SUBJECTS } from "../../server/vsebina/subjects.js";
 
 const UNI_SETTINGS = { educational_track: "UNIVERZA", study_program: "UL-FKKT-KEM", curriculum_level: "1. letnik", subject: "KEM" };
 

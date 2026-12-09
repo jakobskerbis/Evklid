@@ -4,10 +4,10 @@
 // izbrisana; /test-plan in /test-prep ostaneta kot ovoj.
 // - Vse vrstice gredo s profilom (ON DELETE CASCADE iz students) in s pripravo (iz priprave).
 // - naslov in ime datoteke sta šifrirana s seal() (crypto-polje.js SEALED); izvirnik je binarno šifriran
-//   (sealBytes) v ločeni tabeli brez stolpca profila: zato ne gre v izvoz (server/zasebnost.js exportOtherTables
-//   išče tabele po student_id) in se pobriše iz vsake varnostne kopije (server/kopije.js withoutPilotPhotos).
+//   (sealBytes) v ločeni tabeli brez stolpca profila: zato ne gre v izvoz (server/varnost/zasebnost.js exportOtherTables
+//   išče tabele po student_id) in se pobriše iz vsake varnostne kopije (server/varnost/kopije.js withoutPilotPhotos).
 // - Samodejni izbris (server/priprava/ciscenje.js): 30 dni po datum_testa, brez datuma 30 dni po zadnja_uporaba.
-import { seal } from "../crypto-polje.js";
+import { seal } from "../varnost/crypto-polje.js";
 
 export function migratePriprava(db) {
   db.exec(`

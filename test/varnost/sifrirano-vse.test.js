@@ -4,8 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { SEALED, SEALED_KV, seal, unseal, newKey, isEncrypted } from "../../server/crypto-polje.js";
-import { migrateEncryption, encryptionStats } from "../../server/zasebnost.js";
+import { SEALED, SEALED_KV, seal, unseal, newKey, isEncrypted } from "../../server/varnost/crypto-polje.js";
+import { migrateEncryption, encryptionStats } from "../../server/varnost/zasebnost.js";
 import { openDb } from "../../server/db.js";
 import { STEVCI_KV } from "../../server/nujno.js";
 
@@ -39,7 +39,7 @@ test("vsaka tabela, zapisana s seal/sealJson, je v SEALED (menjava ključa)", ()
   assert.ok(najdene.size >= 10, `preverba najde premalo tabel (${najdene.size}); se je oblika kode spremenila?`);
   const vSealed = new Set(SEALED.map((t) => t.table));
   const manjka = [...najdene].filter(([t]) => !vSealed.has(t)).map(([t, f]) => `${t} (${[...f].join(", ")})`);
-  assert.deepEqual(manjka, [], `šifrirano zapisane tabele, ki jih ni v SEALED (server/crypto-polje.js): ${manjka.join("; ")}`);
+  assert.deepEqual(manjka, [], `šifrirano zapisane tabele, ki jih ni v SEALED (server/varnost/crypto-polje.js): ${manjka.join("; ")}`);
   assert.ok(najdene.has("ustno_seje") && najdene.has("kv"), "ustno_seje in kv sta zapisani šifrirano");
 });
 

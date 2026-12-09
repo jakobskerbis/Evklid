@@ -13,8 +13,8 @@
 // Nič novega se ne shrani (razen časa prvega odgovora na nalogo), poročilo vrne samo števila; izvoz in izbris
 // pokrijejo obstoječe tabele (tasks, usage …).
 import { activeDaysOf, RETENTION_WINDOWS } from "./rast.js";
-import { EUR_PER_USD } from "../usage.js";
-import { getTopic } from "../curriculum.js";
+import { EUR_PER_USD } from "../poraba/usage.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { shownN, block } from "./pilot-ucinek.js";
 
 export const PRAG = 5;

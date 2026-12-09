@@ -1,4 +1,4 @@
-// Izdela PDF-je učbenika vnaprej (server/ucbenik-pdf.js; j, 10. 11. 2026): za vsak predmet, razred in poglavje
+// Izdela PDF-je učbenika vnaprej (server/vsebina/ucbenik-pdf.js; j, 10. 11. 2026): za vsak predmet, razred in poglavje
 // šolskega učbenika odpre isti pogled za tisk kot brskalnik (/ucbenik/…), ga s Chromiumom shrani kot PDF
 // (pisave iz repozitorija, noga z virom in številko strani, kazalo s številkami strani, zaznamki) in vsak PDF
 // samodejno pregleda. PDF, ki pregleda ne prestane, ne pride v kazalo (kazalo.json), zato zanj ostane rezerva.
@@ -184,7 +184,7 @@ function optimizePdf(buf) {
 
 // Cel predmet z več kot PDF_BOOK_MAX_LESSONS lekcijami: sestavi ga pypdf iz PDF-jev razredov (Chromium ga v enem
 // kosu ne izriše). Zaznamki (vsak razred ena veja) in povezave kazal razredov ostanejo. Vrne Buffer ali vrže napako.
-// Ob spremembi sestave ali pregleda povečaj PDF_MERGE_VERSION (server/ucbenik-pdf.js).
+// Ob spremembi sestave ali pregleda povečaj PDF_MERGE_VERSION (server/vsebina/ucbenik-pdf.js).
 // Podporni metapodatki AI (server/ai-oznaka.js): Info in XMP (IPTC DigitalSourceType).
 // meta = JSON { info, xmp }; brez meta ostane PDF brez oznake.
 const OZNACI_PY = `
@@ -557,7 +557,7 @@ async function renderPdf(context, base, target, cfg) {
   }
 }
 
-// Pisave PDF-ja (server/ucbenik-pdf.js PDF_FONT_DIRS) brskalnik dobi iz node_modules, ne s strežnika aplikacije.
+// Pisave PDF-ja (server/vsebina/ucbenik-pdf.js PDF_FONT_DIRS) brskalnik dobi iz node_modules, ne s strežnika aplikacije.
 async function servePdfFonts(context, cfg) {
   await context.route("**/__pisave/**", (route) => {
     const m = new URL(route.request().url()).pathname.match(/^\/__pisave\/([a-z0-9-]+)\/((?:files\/)?[A-Za-z0-9._-]+\.(css|woff2|woff|ttf))$/);
@@ -571,7 +571,7 @@ async function servePdfFonts(context, cfg) {
 async function main() {
   const args = process.argv.slice(2);
   const arg = (n) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : null);
-  const cfg = await esm("server/ucbenik-pdf.js");
+  const cfg = await esm("server/vsebina/ucbenik-pdf.js");
   const { BRAND } = await esm("server/brand.js");
   const { PDF_AI_INFO, PDF_AI_XMP } = await esm("server/ai-oznaka.js");
   const aiMeta = { info: PDF_AI_INFO, xmp: PDF_AI_XMP };

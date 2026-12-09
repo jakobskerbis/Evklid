@@ -10,7 +10,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { exportOtherTables } from "../../server/zasebnost.js";
+import { exportOtherTables } from "../../server/varnost/zasebnost.js";
 import { pilotTasksReport, pilotTasksMarkdown, XP } from "../../server/pilot/pilot-naloge.js";
 import { QUIZ, ODPAD_DAYS, HELP_WINDOW_MIN, impactReport, wilson, helpWindows, aidedDuring, practicedSlots } from "../../server/pilot/pilot-ucinek.js";
 import { PRAG } from "../../server/pilot/pilot-meritve.js";

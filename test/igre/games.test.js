@@ -6,7 +6,7 @@ import { CONCEPTS, AREAS, makeQuestion, setNumberStyle, fr, poly, cx, loadAllSub
 import { ENGINES, statement } from "../../public/games/engines.js";
 import { PACE, gameLock, isCleared, topicYear } from "../../public/games/unlock.js";
 import { LESSONS } from "../../public/games/lessons.js";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 
 // Generatorji drugih predmetov se v brskalniku naložijo šele ob uporabi (topics.js loadSubjects); tu vsi.
 await loadAllSubjects();

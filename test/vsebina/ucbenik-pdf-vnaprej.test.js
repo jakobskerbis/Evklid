@@ -1,4 +1,4 @@
-// Vnaprej izdelani PDF-ji učbenika (server/ucbenik-pdf.js, scripts/ucbenik-pdf.cjs): seznam in zgoščene vrednosti,
+// Vnaprej izdelani PDF-ji učbenika (server/vsebina/ucbenik-pdf.js, scripts/ucbenik-pdf.cjs): seznam in zgoščene vrednosti,
 // shramba na disku s prenosom z izdaje, pot /ucbenik-pdf (glave, Range, ETag, rezerva) in izdelava + pregled
 // enega majhnega PDF-ja s Chromiumom.
 import test from "node:test";
@@ -12,10 +12,10 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { createPdfStore, pdfTargets, pdfHash, pdfTemplateHash, pdfDownloadName, PDF_MANIFEST, PDF_PROOF, PDF_MAX_BYTES, PDF_FONT_NAMES, PDF_BOOK_MAX_LESSONS, PDF_BOOK_MAX_BYTES } from "../../server/ucbenik-pdf.js";
-import { getPath, topicOrder } from "../../server/curriculum.js";
-import { verifyAttestation } from "../../server/pdf-potrdilo.js";
-import { loadLesson, getBook } from "../../server/textbook.js";
+import { createPdfStore, pdfTargets, pdfHash, pdfTemplateHash, pdfDownloadName, PDF_MANIFEST, PDF_PROOF, PDF_MAX_BYTES, PDF_FONT_NAMES, PDF_BOOK_MAX_LESSONS, PDF_BOOK_MAX_BYTES } from "../../server/vsebina/ucbenik-pdf.js";
+import { getPath, topicOrder } from "../../server/vsebina/curriculum.js";
+import { verifyAttestation } from "../../server/vsebina/pdf-potrdilo.js";
+import { loadLesson, getBook } from "../../server/vsebina/textbook.js";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.join(import.meta.dirname, "..", "..");
@@ -413,7 +413,7 @@ test("READ_DOM: besedilo lekcije ne vsebuje opisov risb (svg title) in formul", 
 
 test("skripta izdela pravi PDF majhnega razreda in poglavja; pregled ujame napake", { skip: chromium ? false : "Playwright/Chromium ni nameščen", timeout: 240_000 }, async () => {
   const { renderPdf, checkPdf, startServer, servePdfFonts, findSlivers, optimizePdf } = require("../../scripts/ucbenik-pdf.cjs");
-  const cfg = await import("../../server/ucbenik-pdf.js");
+  const cfg = await import("../../server/vsebina/ucbenik-pdf.js");
   const targets = pdfTargets();
   // Najmanjši razred z vsaj dvema lekcijama (kazalo) in najmanjše poglavje.
   const razred = targets.filter((t) => t.kind === "razred" && t.lessons >= 2).sort((x, y) => x.lessons - y.lessons)[0];

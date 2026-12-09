@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mdBlocks, splitSection, lessonSteps } from "../../public/lesson-steps.js";
-import { loadLesson } from "../../server/textbook.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
 
 const think = '<div class="tb-think"><p class="tb-think-label">Premisli</p>\n\nZakaj?\n\n<details><summary>Pokaži odgovor</summary>\n\nKer.\n\n</details></div>';
 

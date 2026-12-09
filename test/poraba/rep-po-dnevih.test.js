@@ -5,9 +5,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
-import { Usage, BLOCK_TEXT } from "../../server/usage.js";
+import { Usage, BLOCK_TEXT } from "../../server/poraba/usage.js";
 import { freeStudentMonthlyUsd } from "../../server/accounts/plans.js";
-import { callMaxUsd } from "../../server/meje-ai.js";
+import { callMaxUsd } from "../../server/poraba/meje-ai.js";
 import { MODEL, MAX_TOKENS } from "../../server/claude.js";
 
 const DAY = 86_400_000;

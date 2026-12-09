@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spokenMath } from "../../public/speech.js";
 import { chemFormat, GROUPS, groupOrder } from "../../public/symbols.js";
 import { stageUp as stageUpClient } from "../../public/level-up.js";
-import { nextLevel, levelUpSuggestion, stageUp, schoolYearOf } from "../../server/level-up.js";
+import { nextLevel, levelUpSuggestion, stageUp, schoolYearOf } from "../../server/napredek/level-up.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 

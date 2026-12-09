@@ -195,7 +195,7 @@ const kratekId = (t) => {
   return x.toString(36);
 };
 // Telo za tool-check iz dogodka: x = poskus s seznama Laboratorija ({ key, topics: [{ id, rank }] }, najbližja tema prva).
-// item je stalen id vprašanja (»ohm:sklep:1x2y3z«, »ohm:racun«) v znakih TOOL_ITEM (server/weaknesses.js).
+// item je stalen id vprašanja (»ohm:sklep:1x2y3z«, »ohm:racun«) v znakih TOOL_ITEM (server/napredek/weaknesses.js).
 export function sibkaTocka(x, detail) {
   const dovoljene = SIBKE_TEME[x?.key], ok = detail?.ok;
   if (!dovoljene || typeof ok !== "boolean") return null;

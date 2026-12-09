@@ -16,26 +16,26 @@
 // kartice). Brez ključa EVKLID_DATA_KEY se prepis ne shrani. Prepis je pri vsakem klicu modela podatek v oznakah, nikoli navodilo;
 // klici nimajo orodij in vrnejo samo JSON z omejeno dolžino.
 //
-// Strošek: vsak klic gre skozi trdo mejo AI (server/meje-ai.js, usage.guard). Zapiski imajo še ločeno mesečno mejo
+// Strošek: vsak klic gre skozi trdo mejo AI (server/poraba/meje-ai.js, usage.guard). Zapiski imajo še ločeno mesečno mejo
 // strani po paketu (STRANI), da ne porabijo meje za vprašanja inštruktorju: stran je prebrana fotografija ali
 // prilepljeno besedilo (odločitev j 10. 11., pri vseh paketih enako).
 import { AI_JSON } from "../ai-oznaka.js";
 import crypto from "node:crypto";
 import { getClient, isMockMode, MODEL, MODEL_MID, quickParams, errorText } from "../claude.js";
-import { imageCallReserveUsd, callMaxUsd } from "../meje-ai.js";
-import { seal, unseal, blindIndex, encryptionOn } from "../crypto-polje.js";
+import { imageCallReserveUsd, callMaxUsd } from "../poraba/meje-ai.js";
+import { seal, unseal, blindIndex, encryptionOn } from "../varnost/crypto-polje.js";
 import { codeCheck } from "../verify.js";
 import { checkAnswerClaims } from "../racun.js";
 import { rankLessons, topicForName, searchOn } from "../lekcija-za-vprasanje.js";
-import { getTopic } from "../curriculum.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { generateTask, hasGenerator } from "../practice/index.js";
 import { toChoice } from "../practice/choice.js";
 import { lokalnaVrsta, nujnoZa } from "../nujno.js";
-import { SCHOOL_SUBJECTS } from "../subjects.js";
+import { SCHOOL_SUBJECTS } from "../vsebina/subjects.js";
 import { stopnja } from "../../public/stopnja.js";
 import { MAX_FROM_NOTES } from "../flashcards.js";
 
-// »Vaja iz testa« (server/vaja-iz-lista.js) je privzeto izklopljena (j, 18. 11. 2026): vklopi jo EVKLID_VAJA_IZ_TESTA=1,
+// »Vaja iz testa« (server/napredek/vaja-iz-lista.js) je privzeto izklopljena (j, 18. 11. 2026): vklopi jo EVKLID_VAJA_IZ_TESTA=1,
 // ko je natančnost prepoznavanja znanja izmerjena. Prebere se ob vsakem zahtevku.
 export const vajaFlag = () => process.env.EVKLID_VAJA_IZ_TESTA === "1";
 
@@ -69,7 +69,7 @@ export function pageLimit(rights, settings) {
 
 const month = (now = new Date()) => now.toISOString().slice(0, 7);
 // Strani izbrisanih profilov istega računa ta mesec (student_id NULL, parent_id ostane): izbris profila in nov profil
-// meje ne ponastavita (pregled B5, kot poraba AI v server/usage.js orphanSpent).
+// meje ne ponastavita (pregled B5, kot poraba AI v server/poraba/usage.js orphanSpent).
 const ORPHANS = "(SELECT COALESCE(SUM(o.strani), 0) FROM zapiski_strani o WHERE o.student_id IS NULL AND o.parent_id IS NOT NULL AND o.parent_id = zapiski_strani.parent_id AND o.mesec = zapiski_strani.mesec)";
 const parentOf = (db, studentId) => {
   try {
@@ -379,7 +379,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
   app.get("/api/students/:id/zapiski", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    // vaja: »Vaja iz testa« (server/vaja-iz-lista.js): null = izklopljena (zastavica), false = ni za to stopnjo, true = na voljo.
+    // vaja: »Vaja iz testa« (server/napredek/vaja-iz-lista.js): null = izklopljena (zastavica), false = ni za to stopnjo, true = na voljo.
     res.json({ notes: notesOf(db, s.id).map((r) => noteView(db, s.id, r)), pages: pagesInfo(s), vaja: vajaFlag() ? searchOn(s.settings) : null });
   });
 
@@ -392,7 +392,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     if (blocked) return res.status(429).json(blocked);
     const limit = limitFor(s);
     if (!takePage(db, s.id, limit)) return res.status(429).json({ error: "Ta mesec si porabil vse strani.", code: "zapiski_strani", pages: pagesInfo(s) });
-    // Trda meja AI (server/meje-ai.js): najvišji strošek branja mora iti pod mejo profila.
+    // Trda meja AI (server/poraba/meje-ai.js): najvišji strošek branja mora iti pod mejo profila.
     const hold = usage?.guard ? usage.guard(s.id, readReserveUsd()) : null;
     if (usage?.guard && !hold) {
       givePage(db, s.id);

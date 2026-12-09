@@ -1,7 +1,7 @@
 // Iskanje po učbeniku: predpomnjeno poenoteno besedilo ne spremeni zadetkov; odlomek ima vsak prikazan zadetek z lekcijo.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { searchTextbook } from "../../server/textbook.js";
+import { searchTextbook } from "../../server/vsebina/textbook.js";
 
 test("iskanje: ponovljeno iskanje vrne enake zadetke, odlomek za vsak prikazan zadetek z lekcijo, največ limit", () => {
   for (const q of ["ab", "ulomki", "energija", "xxxxxxxx"]) {

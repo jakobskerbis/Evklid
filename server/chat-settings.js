@@ -6,7 +6,7 @@
 //   potrdi z gumbom ali z »da« (model nato pokliče orodje s confirmed=true).
 // - Nastavitve naprave (videz, hitrost izpisa, kalkulator, igre …) uporabi odjemalec (dogodek device_settings).
 // - Finančnih in osebnih podatkov orodji ne poznata (ne bereta in ne spreminjata).
-import { PROGRAMS, UNI_PATHS, FACULTIES, UNIVERSITIES } from "./university-data.js";
+import { PROGRAMS, UNI_PATHS, FACULTIES, UNIVERSITIES } from "./vsebina/university-data.js";
 import { normalizeSettings, courseKeysFor, cleanText, normalizeWeaknessList } from "./accounts/settings.js";
 import { LANGUAGE_CODES, langInfo } from "../public/i18n/languages.js";
 import { SCHOOL_SYSTEMS, SYSTEM_IDS, isRegional, gradesOf } from "../public/regions.js";

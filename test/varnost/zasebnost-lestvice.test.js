@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Progress } from "../../server/progress.js";
-import { pathKeyFor } from "../../server/curriculum.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { pathKeyFor } from "../../server/vsebina/curriculum.js";
 import { generateTask, hasGenerator } from "../../server/practice/index.js";
 import { genericAnswer } from "../../server/pilot/reports.js";
 
@@ -137,7 +137,7 @@ test("P3: odgovor iz predpomnilnika nima imena prejšnjega učenca, sklonjeno im
     assert.match(cached, /^Bravo, \{\{IME\}\}\. Analiza/);
     store.db.prepare("UPDATE answer_cache SET verified = 1").run();
     reply = "NE SME PRITI (odgovor mora priti iz predpomnilnika)";
-    // Isti slovnični spol (ključ predpomnilnika ga loči, server/ime-oznaka.js).
+    // Isti slovnični spol (ključ predpomnilnika ga loči, server/varnost/ime-oznaka.js).
     const second = await ask("Luka", "koliko je 8 krat 7");
     assert.match(second, /^Bravo, Luka\. Analiza/);
     assert.doesNotMatch(second, /Nik/);

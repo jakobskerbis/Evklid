@@ -65,7 +65,7 @@ process.env.EVKLID_VERIFY_DAILY_USD = "0";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
 const { isMockMode } = await import("../server/claude.js");
-const { callMaxUsd } = await import("../server/meje-ai.js");
+const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { RAZLAGA_MODEL } = await import("../server/priprava/postavke.js");
 const { nowParts } = await import("../server/orodja/schedule.js");
 

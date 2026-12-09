@@ -870,7 +870,7 @@ function readinessHtml(c) {
   </section>`;
 }
 
-// Tvoje poskusne pole (server/poskusna-pola.js simHistory): zadnji rezultati s šibkimi temami in gumbom Vadi.
+// Tvoje poskusne pole (server/izpiti/poskusna-pola.js simHistory): zadnji rezultati s šibkimi temami in gumbom Vadi.
 // Brez rezultatov kartica pove, kje se poskusni izpit začne (gumb »Poskusni izpit« pri naši poli spodaj).
 function simsHtml(sims = []) {
   const year = (id) => (String(id).match(/-(\d{4})-/) || [])[1] || "";
@@ -1077,7 +1077,7 @@ async function openOurs(entry, subjectName, focus = null) {
     paperBusy = false;
   }
 }
-// »Poskusni izpit« na naši poli (public/our-paper.js openExamSim, server/poskusna-pola.js): ena izpitna pola s pravim
+// »Poskusni izpit« na naši poli (public/our-paper.js openExamSim, server/izpiti/poskusna-pola.js): ena izpitna pola s pravim
 // časom; začeta pola (čas, točke) ostane v tej napravi, dokler je učenec ne shrani. Po shranitvi se stran osveži
 // (Tvoje poskusne pole). y: mesto branja (pomik), kjer se pola odpre (restoreSim).
 const simKey = (sid, id) => `evklid.sim.${sid}.${id}`;
@@ -1316,7 +1316,7 @@ function contestStep(r, ctx) {
 }
 
 // Natipkan, še neoddan odgovor trenutne naloge gre z istim klicem: strežnik ga zapiše pred koncem in tekmovanje konča
-// tudi, če odgovor zavrne (server/progress.js finishContestWithAnswer, AUDIT-136).
+// tudi, če odgovor zavrne (server/napredek/progress.js finishContestWithAnswer, AUDIT-136).
 async function finishContest(sessionId, timeUp = false) {
   const typed = contestTyped?.sessionId === sessionId ? contestTyped.typed() : null;
   contestEnding = sessionId;

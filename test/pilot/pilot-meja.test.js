@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 import { isPilotParent, isOwnerParent, pilotEndMs, PILOT_DO_DEFAULT } from "../../server/accounts/pilot-meja.js";
 import { guaranteeUsd, subscriptionCeiling, detailedShare, explanationsFor } from "../../server/accounts/plans.js";
-import { pricingAdvice } from "../../server/advice.js";
+import { pricingAdvice } from "../../server/poraba/advice.js";
 
 const DAY = 86400000;
 const dayIso = (days) => new Date(Date.now() + days * DAY).toISOString().slice(0, 10);
@@ -189,7 +189,7 @@ test("poročilo marže: pilot in lastnik ločeno, ne v povprečju plačnikov", (
 });
 
 test("lastnik: kredit se ne porabi (chargeCredit kličeta zapis porabe in rezervacija ob zagonu)", async () => {
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   await withAccounts({}, async ({ store, kid }) => {
     const pid = store.db.prepare("SELECT parent_id FROM students WHERE id = ?").get(kid.id).parent_id;
     for (const unlimited of [false, true]) {

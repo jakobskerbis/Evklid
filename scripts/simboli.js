@@ -5,8 +5,8 @@
 // Pisec iz povzetka napiše blok :::simboli na konec lekcije (ne bere cele lekcije).
 import fs from "node:fs";
 import path from "node:path";
-import { LESSONS_DIR } from "../server/textbook.js";
-import { getTopic } from "../server/curriculum.js";
+import { LESSONS_DIR } from "../server/vsebina/textbook.js";
+import { getTopic } from "../server/vsebina/curriculum.js";
 import { symbolsIn, lookupSymbol, SYMBOLS_BLOCK_RE } from "../public/formula-data.js";
 
 const args = process.argv.slice(2);

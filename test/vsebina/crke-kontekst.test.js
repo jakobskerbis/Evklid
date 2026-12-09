@@ -185,7 +185,7 @@ test("pregled 463/7: n le ob y = kx + n v isti povedi; b v a xÂ² + b je prosti Ä
 });
 
 test("pregled 463/7: fakultetna lekcija iz fizike in kemije ima svoj predmet (ne tabelo MAT)", async () => {
-  const { lessonView } = await import("../../server/textbook.js");
+  const { lessonView } = await import("../../server/vsebina/textbook.js");
   assert.equal(lessonView("UNI-ULFKKT-FIZ/delo-energija-in-gibalna-kolicina")?.subject, "FIZ");
   assert.equal(lessonView("UNI-ULFKKT-KEMIJA/kisline-in-baze")?.subject, "KEM");
   assert.match(label(render("FIZ", "Trenje", "$F_{tr} = k_{tr} F_n$"), "k_tr"), /koeficient trenja/);

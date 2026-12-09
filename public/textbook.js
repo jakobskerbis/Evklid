@@ -13,13 +13,13 @@ import { isStoreApp } from "./pay-ui.js"; // aplikacija iz trgovine: brez ponudb
 import { LOCILO, zdruzi } from "./datum.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
 
-// Povezava na učbenik za tisk/PDF (server/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
+// Povezava na učbenik za tisk/PDF (server/vsebina/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
 // učbenik …«, navodilo za brskalnike brez tiskanja); ?poglavje= samo en sklop poti (manjši in hitrejši PDF).
 const pdfHref = (path, { topic = "", unit = "" } = {}) => {
   const q = new URLSearchParams();
   if (unit) q.set("poglavje", unit);
   q.set("l", uiLanguage(currentLang()));
-  // Razred, poglavje in cel predmet: vnaprej izdelana datoteka PDF (server/ucbenik-pdf.js), telefon jo samo prenese;
+  // Razred, poglavje in cel predmet: vnaprej izdelana datoteka PDF (server/vsebina/ucbenik-pdf.js), telefon jo samo prenese;
   // če je strežnik (še) nima, sam preusmeri na tisk v brskalniku. Lekcija in list formul: tisk v brskalniku.
   if (!topic) return `/ucbenik-pdf/${path}?${q}`;
   return `/ucbenik/${path}/${topic}?${q}#natisni`;
@@ -601,7 +601,7 @@ function wireFormulas(root) {
       d.querySelector("summary").textContent = d.open ? "Skrij rešitev" : "Pokaži rešitev";
     }),
   );
-  // Odgovor hitrega vprašanja »Preveri: …?« (A5, server/textbook.js hideQuickAnswers).
+  // Odgovor hitrega vprašanja »Preveri: …?« (A5, server/vsebina/textbook.js hideQuickAnswers).
   root.querySelectorAll("details.tb-ans").forEach((d) =>
     d.addEventListener("toggle", () => {
       d.querySelector("summary").textContent = d.open ? "Skrij odgovor" : "Pokaži odgovor";

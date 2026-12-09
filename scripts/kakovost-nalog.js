@@ -2,7 +2,7 @@
 // Zagon: node scripts/kakovost-nalog.js [--vse] [predpona-id]
 // Izpiše povzetek in generatorje, ki merilom ne zadostijo.
 import { GENERATORS, generateTask } from "../server/practice/index.js";
-import { getTopic, listPaths, getPath } from "../server/curriculum.js";
+import { getTopic, listPaths, getPath } from "../server/vsebina/curriculum.js";
 import { hasGenerator } from "../server/practice/index.js";
 
 const all = process.argv.includes("--vse");

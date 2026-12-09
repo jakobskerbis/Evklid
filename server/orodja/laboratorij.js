@@ -3,7 +3,7 @@
 // poskus je odklenjen, če bi bil interaktivni del lekcije odklenjen pri vsaj eni njegovi temi.
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
 import { hasEngine } from "../../public/sim/index.js";
-import { getTopic, getPath, pathKeyFor } from "../curriculum.js";
+import { getTopic, getPath, pathKeyFor } from "../vsebina/curriculum.js";
 
 const SUBJECT_ORDER = ["FIZ", "KEM", "NAR", "BIO"];
 const parts = (key) => /^([A-Z]+)-([A-Z]+)-(\d+)$/.exec(key || "") || [];

@@ -1,11 +1,11 @@
-// Poskusni izpit na naši poli (server/poskusna-pola.js, public/our-paper-key.js simScope): obseg in največ točk
+// Poskusni izpit na naši poli (server/izpiti/poskusna-pola.js, public/our-paper-key.js simScope): obseg in največ točk
 // izpitne pole, ocena po temah, shranjevanje, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { simScope, simPolas, partKey } from "../../public/our-paper-key.js";
-import { gradeSim, SIM_PER_DAY } from "../../server/poskusna-pola.js";
-import { loadOurPaper, ourPaperIds } from "../../server/our-papers.js";
-import { paperTopics } from "../../server/weaknesses.js";
+import { gradeSim, SIM_PER_DAY } from "../../server/izpiti/poskusna-pola.js";
+import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
+import { paperTopics } from "../../server/napredek/weaknesses.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 

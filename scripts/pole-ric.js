@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Katalog preteklih pol NPZ in mature: zbere POVEZAVE na uradne pole na ric.si in zapiše server/exam-papers-si.js.
+// Katalog preteklih pol NPZ in mature: zbere POVEZAVE na uradne pole na ric.si in zapiše server/izpiti/exam-papers-si.js.
 // RIC ima na polah vse pravice (»© Državni izpitni center, vse pravice pridržane«), zato skript ne prenese
 // nobene pole in ne shrani besedila nalog: prebere samo strani predmetov (seznam povezav) in z zahtevo HEAD
 // preveri, da vsaka povezava vrne 200. V katalog gre le slovenska različica (brez italijanske in madžarske).
@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "server/exam-papers-si.js");
+const OUT = path.join(ROOT, "server", "izpiti", "exam-papers-si.js");
 const BASE = "https://www.ric.si";
 const NPZ = `${BASE}/nacionalno-preverjanje-znanja/predmeti-npz`;
 

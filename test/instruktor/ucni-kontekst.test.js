@@ -46,7 +46,7 @@ test("lab: no table rows → says so; nothing is invented; lesson not of this ex
 });
 
 test("lab: the textbook topic is the experiment's topic on the student's path, only if unlocked", async () => {
-  const { getTopic } = await import("../../server/curriculum.js");
+  const { getTopic } = await import("../../server/vsebina/curriculum.js");
   const tp = getTopic(ohm.topics[0].id);
   const on = await ucniKontekst({ sourceType: "lab", sourceId: "lab-ohm" }, { myPath: tp.path });
   assert.match(on, new RegExp(`textbook topic »${tp.name}«; use it only to keep to its level and terms`));

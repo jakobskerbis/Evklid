@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { growthReport, PRED_TESTOM_DNI } from "../../server/pilot/rast.js";
 import { Schedules } from "../../server/orodja/schedule.js";
-import { seal } from "../../server/crypto-polje.js";
+import { seal } from "../../server/varnost/crypto-polje.js";
 
 test("vedenje: dnevi z rešeno nalogo in aktivnost pred testom", () => {
   const { db } = openDb(":memory:");

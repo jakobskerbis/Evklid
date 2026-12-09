@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { unitChoices, unitAtEnd, withUnit as putUnit } from "../../public/enote-izbira.js";
 import { withUnit } from "../../public/tipkovnica-data.js";
 import { openDb } from "../../server/db.js";
-import { Progress } from "../../server/progress.js";
+import { Progress } from "../../server/napredek/progress.js";
 import { generateTask, publicTask, topicsWithGenerators } from "../../server/practice/index.js";
 import { checkAnswer, fmt } from "../../server/practice/check.js";
 import SL from "../../public/i18n/sl.js";

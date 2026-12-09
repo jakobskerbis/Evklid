@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { pilotTasksReport, XP } from "../../server/pilot/pilot-naloge.js";
-import { runRetention } from "../../server/zasebnost.js";
+import { runRetention } from "../../server/varnost/zasebnost.js";
 
 const IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";
 const quiet = { log() {}, info() {}, warn() {}, error() {} };

@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { NABOR, meri } from "../../scripts/meri-vaja-po-razlagi.mjs";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 
 const primeri = JSON.parse(fs.readFileSync(NABOR, "utf8"));
 const v = meri(primeri);

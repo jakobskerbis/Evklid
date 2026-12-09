@@ -1,4 +1,4 @@
-// Poštene oznake vsebine v učbeniku in na naših polah (N-03; pravila so v server/oznake-vsebine.js, tu je samo izris).
+// Poštene oznake vsebine v učbeniku in na naših polah (N-03; pravila so v server/vsebina/oznake-vsebine.js, tu je samo izris).
 // Strežnik pošlje seznam { id, ... }; neznane oznake se ne izrišejo, da stara stran nikoli ne pokaže več, kot je dokazano.
 import { t, locale } from "./i18n.js";
 import { dateText } from "./datum.js";

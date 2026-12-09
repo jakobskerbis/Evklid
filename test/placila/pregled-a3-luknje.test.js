@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { withAccounts, META } from "../pomocniki/racuni-pomoc.js";
 import { createPaidPeriods } from "../../server/placila/placano.js";
-import { parseFx } from "../../server/tecaji.js";
+import { parseFx } from "../../server/poraba/tecaji.js";
 import { EUR_PER_UNIT } from "../../server/accounts/plans.js";
 
 const iso = (ms) => new Date(ms).toISOString();

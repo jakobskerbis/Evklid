@@ -34,7 +34,7 @@ Dogovori:
 - **D010** 2026-10-30. Ali je poceni model pravilen. j: »kako vemo, da Haiku najprej ne da napačnega rezultata?«; »vgradi preverjanje s kodo povsod, kjer gre, in model, če je potrebno«. Vir: server/live-check.js:1–2; docs/kakovost.md:84.
 - **D011** 2026-10-30 in 2026-11-04. Izbira modela za inštruktorja. j: »ali bo Haiku dovolj natančen za učenje«; »najdi najboljšo rešitev« → najprej meritev (ocenjevalec Opus), nato odločitev. Vir: scripts/primerjava-modelov.js:1; docs/stroski-ai.md:30.
 - **D012** 2026-10-30. Gesla in zaslon profila. j: »naj se mora vsak uporabnik prijavit samo enkrat, naj aplikacija ne zahteva gesla več kot enkrat«; »nočem, da se ta zaslon prikazuje«; kartica »Samo pri več profilih« [K: priporočilo ni znano]. Vir: PR #225, #234.
-- **D013** 2026-10-30. Pole NPZ in mature (avtorske pravice RIC). j: »ne uporabljaj dobesednih nalog, samo strukturo«. Vir: server/our-papers.js:1; scripts/pole-ric.js:188.
+- **D013** 2026-10-30. Pole NPZ in mature (avtorske pravice RIC). j: »ne uporabljaj dobesednih nalog, samo strukturo«. Vir: server/izpiti/our-papers.js:1; scripts/pole-ric.js:188.
 - **D014** 2026-10-30. Shranjevanje odgovorov inštruktorja. j: »lahko se shranjuje, ampak naj bo dovoljkrat pregledano za popolno točnost«. Vir: server/verify.js:1–2; PR #163.
 - **D015** 2026-10-30. Tedenske igre po glasovih. j: »vsak teden seznam glasov, in ga da meni v pregled«, »kaj je dobilo največ glasov in par načinov, kako bi to integrirali« → kartica s priporočilom, gradnja šele po j-jevi izbiri. Vir: docs/igre-tedensko.md:1–17.
 
@@ -54,7 +54,7 @@ Dogovori:
 - **D027** 2026-11-04. Fakultetne lekcije proti pravim izpitom. Zapis: »University (UNI-*) structure (j 2026-11-04, after comparing lessons with real past exams …)«. Vir: scripts/lesson-brief.js:76.
 - **D028** 2026-11-04. Prijave napak učencev. j: »Naj evklid/ti prijave avtomatsko pregleda in pripravi popravke ter mi jih da v pregled.« Vir: docs/prijave-samodejno.md:3–4.
 - **D029** 2026-11-06. Testi ob vsakem PR. j: »Da, nastavi« [K: priporočilo ni znano]. Vir: .github/workflows/testi.yml:6; PR #480.
-- **D030** 2026-11-06 6:40 (popravek ~9:00). Stroški AI lahko presežejo plačilo. j: »privzeto VEDNO ≥ 75 %«; »marža vedno ≥ 75 %«. Vir: PR #462; server/meje-ai.js:1,127.
+- **D030** 2026-11-06 6:40 (popravek ~9:00). Stroški AI lahko presežejo plačilo. j: »privzeto VEDNO ≥ 75 %«; »marža vedno ≥ 75 %«. Vir: PR #462; server/poraba/meje-ai.js:1,127.
 - **D031** 2026-11-06 in 2026-11-16. Pravilo »Pritisk in grožnje« v pozivu. Zapis: »… j-jevo besedilo dobesedno.«; 16. 11.: odrasel dobi Samarijan, flag=distress le ob izsiljevanju. Vir: docs/spremembe-prompta.md:232–239.
 - **D032** 2026-11-06 12:14–19:5x. Meje inštruktorja za člane pilota. Zapis: »strošek AI krije j«; »besedilo potrdil j 2026-11-06 19:5x« (zasebnost.html). Več kartic [K: priporočilo ni znano]. Vir: docs/stroski-ai.md:186–190.
 - **D033** 2026-11-06 in 2026-11-10. Nujna pomoč. Zapis: »j potrdil 6. 11. (kartica-nujno): 4 besedila, 10 AI pregledov na dan na strošek aplikacije«; »Možnost B (j 10. 11.): kratek pregled s Haikujem … na strošek aplikacije«. Vir: server/nujno.js:7; PR #479.
@@ -89,7 +89,7 @@ Dogovori:
 - **D059** 2026-11-15. Priprava na zaprt pilot. Zapis: »Naročilo j, 15. 11. 2026: samo zanesljivost, varnost in plačila, brez novih funkcij.« Vir: docs/pilot-pripravljenost.md:3–4.
 - **D060** 2026-11-15 do 2026-11-17. Pot novega učenca do plačila. j: »Da, popravi«; »Da, začni«; zapis: »(j je potrdil 2026-11-15): … povezava za plačilo pa gre staršu.« Vir: PR #748, #749, #757, #820.
 - **D061** 2026-11-16. Pravne strani še niso pregledane. Zapis: »Osnutki do pregleda pravnika (j 2026-11-16): … (meta robots noindex).« Vir: server/jedro/vidnost.js:55.
-- **D062** 2026-11-16 in 2026-11-18. Roki hrambe. Zapis: »j 2026-11-16: brez pogodbe 2 leti po zadnjem stiku, sklenjeno 10 let«; »j 2026-11-16: 5 let po nakupu«; »j 18. 11. 2026 …: 90 dni od dogodka«. Vir: server/zasebnost.js:36,40,43.
+- **D062** 2026-11-16 in 2026-11-18. Roki hrambe. Zapis: »j 2026-11-16: brez pogodbe 2 leti po zadnjem stiku, sklenjeno 10 let«; »j 2026-11-16: 5 let po nakupu«; »j 18. 11. 2026 …: 90 dni od dogodka«. Vir: server/varnost/zasebnost.js:36,40,43.
 - **D063** 2026-11-16. Geminijev pregled javnih strani. Zapis: »j je izbral nova besedila iz Geminijevega pregleda kot kupec (16. 11.), točke 1, 3, 6, 8 (besedilo) in 10 … Geminijevih napak nismo prepisali«. Vir: PR #784.
 - **D064** 2026-11-16 in 2026-11-17. Lekcije z oznako osnutek. j: »Naj Fable pregleda vse lekcije in jih popravi ter odstrani oznako osnutek«; kartica »Vse s Fable od srede«. Vir: PR #791, #830.
 - **D065** 2026-11-17. Krajši način B, ali plačati meritev. Zapis: »Meritev: plačane meritve ni bilo (j 17. 11.: po objavi preizkusi sam).« Vir: docs/spremembe-prompta.md:126.
@@ -132,13 +132,13 @@ Dogovori:
 - **D099** 2026-11-25 10:59. Delo, ki čaka na po pilotu. j: »Vse kar je na čakanju do 15.12 in bi izboljsalo evklida zacni zdaj«. Pozneje omejeno z zamrznitvijo (D132, D181). Vir: PR #1037; #539 #issuecomment-7159103473.
 - **D100** 2026-11-25. Tri prednostna področja (inštruktor, priprava na test, skener). j: »Vse tri vzporedno«. Vir: #539 #issuecomment-7170602608.
 - **D101** 2026-11-25. Več delov uvaja svoj »preverjeno«. Zapis: »… uses the shared statuses and claim record (docs/preverjanje.md) and never adds its own meaning of »verified« (j, 2026-11-25).« Vir: docs/pregled.md:62–63.
-- **D102** 2026-11-25. Oznake vsebine. j: »Jasno razlikuj strojno preverjeno vsebino od strokovno recenzirane vsebine«. Vir: server/oznake-vsebine.js:1–3.
+- **D102** 2026-11-25. Oznake vsebine. j: »Jasno razlikuj strojno preverjeno vsebino od strokovno recenzirane vsebine«. Vir: server/vsebina/oznake-vsebine.js:1–3.
 - **D103** 2026-11-25. B odgovori na predloge A. Zapis: »Potrdil j. Kodo (2, 3, 7, 8, 9) B spreminja šele po j-jevi potrditvi vsakega koraka.« Vir: #539 #issuecomment-7175057783.
 - **D104** 2026-11-25. Moduli inštruktorja bi posegli v datoteke drugega profila. j: »A gradi module, B jih vklopi«. Vir: PR #1112; #539 #issuecomment-7175693508.
 - **D105** 2026-11-25. Strokovni pregled lekcij s plačanimi učitelji. j: »Vzorec zdaj, plačilo po 1. plačilu«. Vir: PR #1116.
 - **D106** 2026-11-25. Pilot z mladoletnimi brez pravnega pregleda in DPIA. j: »Pilot samo s polnoletnimi« (N-11). Vir: PR #1121; server/accounts/index.js:1502.
 - **D107** 2026-11-25. Obvestilo ob stiski. Zapis: »Obvestilo staršem (j 25. 11. 2026): … samo, če je otrok mlajši od 15 let«; »Staršem samo te vrste (j 25. 11.): brez »nasilje« in »pogovor«.« Vir: server/stiska-obvestilo.js:14–17,49; PR #1033.
-- **D108** 2026-11-25. Neizrisana matematika. Zapis: »N-07, j 25. 11. 2026: vsa matematika v KaTeX«. Vir: server/textbook.js:674; PR #1118.
+- **D108** 2026-11-25. Neizrisana matematika. Zapis: »N-07, j 25. 11. 2026: vsa matematika v KaTeX«. Vir: server/vsebina/textbook.js:674; PR #1118.
 - **D109** 2026-11-25. Lean je našel napake, ki so šle skozi tri preglede. j: »povsod, kjer bi pomagalo pri natančnosti, programsko preverjanje z Lean, tudi vmesni koraki«. Vir: .github/workflows/lean.yml:1–3.
 - **D110** 2026-11-25. Maturitetni katalogi FIZ in KEM. j: »Analiza in lekcije takoj«. Vir: PR #1119, #1125, #1129.
 - **D111** 2026-11-25. Pregled UX, 11 popravkov. j: »Vseh 11 s P0 in P1« (vsak svoj PR, brez združevanja do odobritve). Vir: PR #1032, #1051.

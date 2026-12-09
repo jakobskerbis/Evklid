@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { speakTex, speakMarkdown, zs } from "../../server/govor.js";
-import { summaryParts, summaryPage, worksheetTasks, worksheetPage, answerHtml, branchOf, weakTopicIds } from "../../server/gradiva.js";
-import { officialPapers } from "../../server/exams.js";
+import { speakTex, speakMarkdown, zs } from "../../server/vsebina/govor.js";
+import { summaryParts, summaryPage, worksheetTasks, worksheetPage, answerHtml, branchOf, weakTopicIds } from "../../server/vsebina/gradiva.js";
+import { officialPapers } from "../../server/izpiti/exams.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";
 

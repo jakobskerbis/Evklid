@@ -2,7 +2,7 @@
 // vprašanja inštruktorju na dan, strošek AI na učenca in obiski strani za starše.
 // Obiski: samo števec na dan in stran (brez IP, piškotkov ali naprave), zato ne potrebuje privolitve.
 import { schoolStudents } from "../accounts/schools.js";
-import { EUR_PER_USD } from "../usage.js";
+import { EUR_PER_USD } from "../poraba/usage.js";
 
 // Strani za starše in šole, ki jih štejemo (pot → ime v poročilu).
 export const COUNTED = { "/starsi.html": "starsi", "/placaj.html": "placaj", "/sole": "sole", "/sole.html": "sole" };

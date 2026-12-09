@@ -6,9 +6,9 @@ import { goalPrompt } from "../public/goal-data.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanText } from "./accounts/settings.js";
-import { IME_OZNAKA, pupilGender } from "./ime-oznaka.js";
+import { IME_OZNAKA, pupilGender } from "./varnost/ime-oznaka.js";
 import { interestById } from "../public/interests.js";
-import { studyProgramPrompt } from "./curriculum.js";
+import { studyProgramPrompt } from "./vsebina/curriculum.js";
 import { langInfo } from "../public/i18n/languages.js";
 import { dialectInfo } from "../public/dialects.js";
 import { SCHOOL_SYSTEMS, isRegional, gradeInfo } from "../public/regions.js";
@@ -39,7 +39,7 @@ const NAME_LINE =
   `Nikoli je ne skloni, ne dodajaj ji končnic in ne delaj iz nje svojilnega pridevnika (namesto »${IME_OZNAKA}ova rešitev« reci »tvoja rešitev«); ` +
   "kjer bi ime moral skloniti, ga izpusti. To velja v vseh jezikih pogovora. Oznake učencu ne omenjaj in je ne razlagaj.";
 
-// Slovnični spol namesto imena (j, 18. 11. 2026): iz nastavitve ali uganjen iz imena (server/ime-oznaka.js).
+// Slovnični spol namesto imena (j, 18. 11. 2026): iz nastavitve ali uganjen iz imena (server/varnost/ime-oznaka.js).
 const GENDER_LINE = {
   m: "Slovnični spol učenca: moški",
   z: "Slovnični spol učenca: ženski",
@@ -80,7 +80,7 @@ export function buildSystemPrompt({ settings, weaknesses = [], studentName = "",
     learning_path: learningPath || "(Prost pogovor: ni izbrane teme učne poti.)",
     ...settings,
     study_program: studyProgramPrompt(settings),
-    // Ime ne gre k ponudniku AI (server/ime-oznaka.js): model dobi oznako, strežnik jo v odgovoru zamenja z imenom.
+    // Ime ne gre k ponudniku AI (server/varnost/ime-oznaka.js): model dobi oznako, strežnik jo v odgovoru zamenja z imenom.
     student_name: cleanText(studentName, 40) ? NAME_LINE : "(ni podano)",
     student_gender: GENDER_LINE[pupilGender(settings, cleanText(studentName, 40))] ?? GENDER_LINE[""],
     student_age: AGE_LINE[adult === true],

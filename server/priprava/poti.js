@@ -4,18 +4,18 @@
 // 404, tudi za obstoječ id. Brez AI in brez razčlenjevanja (PR 3). Vsebine (naslov, ime datoteke, izvirnik) ne gredo
 // v dnevnik strežnika.
 import express from "express";
-import { seal, unseal } from "../crypto-polje.js";
+import { seal, unseal } from "../varnost/crypto-polje.js";
 import { cleanText } from "../accounts/settings.js";
 import { danIzbrisa } from "./ciscenje.js";
 import { uvoziVNiti, preberiVir, NapakaUvoza } from "./uvoz.js";
 import { shraniIzseke, razrezi, VRSTE, izbrisiPostavkeVira } from "./izseki.js";
 import { zemljevid } from "./teme.js";
 import { sestaviNacrt, ocenaTeme, OPRAVLJENO_NALOG } from "./nacrt.js";
-import { STANJE_OCENE, LIST } from "../progress.js";
-import { rateLimiter } from "../vaja-iz-lista.js";
+import { STANJE_OCENE, LIST } from "../napredek/progress.js";
+import { rateLimiter } from "../napredek/vaja-iz-lista.js";
 import { razloziTemo, preveriRazlago, izberiIzseke, rezervaRazlage, odtisIzsekov, sporociloRazlage } from "./postavke.js";
 import { lokalnaVrsta } from "../nujno.js";
-import { getTopic } from "../curriculum.js";
+import { getTopic } from "../vsebina/curriculum.js";
 import { hasGenerator } from "../practice/index.js";
 import { nowParts } from "../orodja/schedule.js";
 import { readNotePhoto, readReserveUsd, pageLimit, pagesUsed, takePage, givePage, nextMonth } from "../orodja/zapiski.js";

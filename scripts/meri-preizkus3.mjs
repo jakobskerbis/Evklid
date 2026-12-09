@@ -5,7 +5,7 @@
 // ogrodje pri najmlajših, blok z risbo, »samo rezultat« v nekaj vrsticah, Vodenje (način A, trije koraki z napačnim
 // korakom in »Ne vem.«) brez izdane rešitve.
 // Isti klic kot v aplikaciji (server/prompt.js, streamReply, SETTINGS_TOOLS): SŠ in fakulteta = »think«, OŠ = »chat«
-// (server/usage.js chooseMode). Brez skrite opombe in preverjanja s kodo (live-check). Ne piše v bazo in ne šteje v
+// (server/poraba/usage.js chooseMode). Brez skrite opombe in preverjanja s kodo (live-check). Ne piše v bazo in ne šteje v
 // porabo aplikacije; ustavi se, preden bi strošek presegel --max-usd (privzeto 2 $).
 //   node scripts/meri-preizkus3.mjs [--max-usd 2] [--ponovi 1] [--samo-novi] [--naloge 19,45] [--out data/meri-preizkus3.json]
 //   --suho: brez ključa (preizkusni odgovori), samo preveri, da skripta in stari prompt delujeta.
@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import { buildSystemPrompt, loadTemplate } from "../server/prompt.js";
 import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
-import { replyReserveUsd } from "../server/meje-ai.js";
+import { replyReserveUsd } from "../server/poraba/meje-ai.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
 import { SETTINGS_TOOLS } from "../server/chat-settings.js";
 import { stripMeta, stripChoices } from "../server/meta.js";
@@ -153,7 +153,7 @@ async function klic(ime, settings, messages) {
   const mode = settings.educational_track === "OSNOVNA_SOLA" ? "chat" : "think";
   const { model } = modeParams(mode);
   const system = buildSystemPrompt({ settings, studentName: "Ana" }, PROMPTI[ime]);
-  // Ista rezerva kot v aplikaciji (najslabši primer klica, server/meje-ai.js).
+  // Ista rezerva kot v aplikaciji (najslabši primer klica, server/poraba/meje-ai.js).
   const najvec = replyReserveUsd({ mode, system, messages, tools: SETTINGS_TOOLS });
   if (porabljeno + najvec > MAX_USD) {
     ustavljeno = true;

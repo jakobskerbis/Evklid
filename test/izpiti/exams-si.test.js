@@ -2,12 +2,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { Progress } from "../../server/progress.js";
-import { getPath } from "../../server/curriculum.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { getPath } from "../../server/vsebina/curriculum.js";
 import { createApp } from "../../server/app.js";
-import { examInfo, examKeyFor, examsFor, mockPlan, officialPapers } from "../../server/exams.js";
+import { examInfo, examKeyFor, examsFor, mockPlan, officialPapers } from "../../server/izpiti/exams.js";
 import { hasGenerator } from "../../server/practice/index.js";
-import { PAPERS_SI, PAPERS_SOURCE } from "../../server/exam-papers-si.js";
+import { PAPERS_SI, PAPERS_SOURCE } from "../../server/izpiti/exam-papers-si.js";
 
 test("si exams: NPZ and matura for Slovenian students only, default by school and grade", () => {
   assert.deepEqual(examsFor("SI").own, ["NPZ6", "NPZ9", "MATURA", "POKLICNA"]);
@@ -173,7 +173,7 @@ test("si exams: NPZ in matura page shows one maths level and Shrani without a da
 });
 
 test("si exams: maths matura level chosen on the page applies to readiness, topics, training and mock (OR drops VR-only topics)", async () => {
-  const { examRaven, mockPlan } = await import("../../server/exams.js");
+  const { examRaven, mockPlan } = await import("../../server/izpiti/exams.js");
   const vrOnly = new Set(getPath("MAT-EX-MATURA").units.flatMap((u) => u.topics).filter((t) => /\(višja raven\)\s*$/.test(t.goals || "")).map((t) => t.id));
   assert.ok(vrOnly.size >= 10, "teme samo za višjo raven so označene v ciljih");
   assert.equal(examRaven("MAT-EX-MATURA", { curriculum_level: "4. letnik VR" }), "VR");

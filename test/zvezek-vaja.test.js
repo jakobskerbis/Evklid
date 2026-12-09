@@ -6,7 +6,7 @@ import { temaNaloge, podobnaNaloga, besediloOdgovora, ravenVaje, TEMA } from "..
 import { cistPredmet } from "../server/zvezek.js";
 import { predmetIzZapisa, zmoreIzbor, TEMA_VAJE } from "../public/zvezek/evklid.js";
 import { htmlVaje, htmlResitveVaje, htmlNaloge } from "../public/zvezek/naloga.js";
-import { ourPaperIds, loadOurPaper } from "../server/our-papers.js";
+import { ourPaperIds, loadOurPaper } from "../server/izpiti/our-papers.js";
 import { kljucNaloge } from "../public/zvezek/naloga.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);

@@ -631,4 +631,4 @@ Ob izvedbi predlogov 1–19 se pokritost dvigne s 115 »da« na 242 od 244: vse 
 4.1.4 (zdaj le OŠ, zapre ju predlog 17). Ostaneta 4.5.1 in 4.5.4 (kemijska reakcija kot snovna sprememba), ki ju
 zadošča pokriti v OŠ ali z enim stavkom v `KEM-SS-1/urejanje-enacb`. Najprej naj gredo predlogi 1, 2, 3 in 6 (računske naloge za polo 2), nato 7 in 8 (sklopa
 4.11 in 4.13 sta zdaj skoraj prazna), nato 4 in 5 ter organski del. Pred pisanjem lekcij v KEM-SS-4 velja preveriti,
-ali `server/curriculum-data.js` za KEM-SS-4 pričakuje točno tri lekcije (vrstni red in dolžina poti učenja).
+ali `server/vsebina/curriculum-data.js` za KEM-SS-4 pričakuje točno tri lekcije (vrstni red in dolžina poti učenja).

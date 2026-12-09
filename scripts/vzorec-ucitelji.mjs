@@ -16,8 +16,8 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { makeRng, nOf } from "../server/practice/rng.js";
 import { generateTask, hasGenerator } from "../server/practice/index.js";
-import { ourPaperIds, loadOurPaper } from "../server/our-papers.js";
-import { getTopic } from "../server/curriculum.js";
+import { ourPaperIds, loadOurPaper } from "../server/izpiti/our-papers.js";
+import { getTopic } from "../server/vsebina/curriculum.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSONS = path.join(ROOT, "content", "lessons");

@@ -8,7 +8,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { checkAnswer } from "../../server/practice/check.js";
 import * as MATH from "../../public/graph/math.js";
-import { exportOtherTables } from "../../server/zasebnost.js";
+import { exportOtherTables } from "../../server/varnost/zasebnost.js";
 import { rightInput, BLUEPRINT } from "../../scripts/pilot-preizkus.js";
 import { pilotTasksReport, pilotTasksMarkdown, XP, TOTAL, SCAN_CONDITIONS, FEATURES_SHOWN } from "../../server/pilot/pilot-naloge.js";
 import { QUIZ, QUIZ_FORMS, QUIZ_LEN, QUIZ_GAP_DAYS, impactReport, migratePilotImpact, quizState } from "../../server/pilot/pilot-ucinek.js";
