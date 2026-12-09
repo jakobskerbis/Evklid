@@ -183,7 +183,7 @@ export function paralelepipedTelo(a, b, c, alfa, fi) {
   return { tocke: t, ploskve, vrste: ["osn", "osn", "pl", "pl", "pl", "pl"] };
 }
 
-// Natančne formule za pravilna telesa z robom a (vse preverjene v test/3d-telesa-elementi.test.js z geometrijo).
+// Natančne formule za pravilna telesa z robom a (vse preverjene v test/3d/3d-telesa-elementi.test.js z geometrijo).
 const K2 = Math.SQRT2, K3 = Math.sqrt(3), K5 = Math.sqrt(5), K6 = Math.sqrt(6);
 export const PRAVILNA = {
   tetraeder: {

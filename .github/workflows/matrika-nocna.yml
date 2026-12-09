@@ -1,4 +1,4 @@
-# Nočna regresijska matrika urejevalnika kalkulatorja (j, 24. 11. 2026): brskalniški del test/urejevalnik-matrika.test.js
+# Nočna regresijska matrika urejevalnika kalkulatorja (j, 24. 11. 2026): brskalniški del test/kalkulator/urejevalnik-matrika.test.js
 # ni več v CI ob vsakem PR (~76 s v delih »testi«); tu teče vsako noč POLN (MATRIKA_VSE=1, vse predloge na vseh mestih,
 # 1280 px z miško in 360 px z dotikom), vsak brskalnik v svojem poslu: Chromium ~7, WebKit ~10, Firefox ~11 min.
 # Čiste funkcije matrike in mala brskalniška testa (dotik na znake, brisanje) ostanejo v testi.yml ob vsakem PR.
@@ -111,7 +111,7 @@ jobs:
         env:
           MATRIKA_VSE: "1"
           MATRIKA_BRSKALNIK: ${{ matrix.brskalnik }}
-        run: node --disable-warning=ExperimentalWarning --test --test-timeout=3600000 --test-force-exit test/urejevalnik-matrika.test.js 2>&1 | tee matrika.log
+        run: node --disable-warning=ExperimentalWarning --test --test-timeout=3600000 --test-force-exit test/kalkulator/urejevalnik-matrika.test.js 2>&1 | tee matrika.log
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         timeout-minutes: 5
@@ -160,7 +160,7 @@ jobs:
             return 1
           }
           rdece=0
-          zadeva "Nočna matrika urejevalnika ne gre skozi" "$IZID_MATRIKA" "matrika" "Nočna matrika urejevalnika (test/urejevalnik-matrika.test.js, MATRIKA_VSE=1) ni uspela" || rdece=1
+          zadeva "Nočna matrika urejevalnika ne gre skozi" "$IZID_MATRIKA" "matrika" "Nočna matrika urejevalnika (test/kalkulator/urejevalnik-matrika.test.js, MATRIKA_VSE=1) ni uspela" || rdece=1
           zadeva "Nočni preizkus aplikacije ne gre skozi" "$IZID_PREVERI" "nocni-preveri" "Nočni klik skozi aplikacijo (scripts/preveri-aplikacijo.cjs: telefon v WebKitu, angleščina) ni uspel" || rdece=1
           zadeva "Nočni pregled lekcij ne gre skozi" "$IZID_LEKCIJE" "lekcije" "Nočni pregled vseh lekcij (scripts/check-lesson.js -q --strogo) ni uspel" || rdece=1
           exit $rdece

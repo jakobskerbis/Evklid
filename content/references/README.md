@@ -51,4 +51,4 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 
 Zbrano 28. 10. 2026 (spletne knjižnice: OpenStax, LibreTexts, MIT OpenCourseWare, DOAB/OAPEN, Založba UL,
 Univerzitetna založba UM, DKUM, Repozitorij UL, dLib, strani fakultet in drugo). Teste za obliko in pokritost
-ima `test/references.test.js`.
+ima `test/vsebina/references.test.js`.

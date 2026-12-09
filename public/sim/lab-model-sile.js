@@ -1,5 +1,5 @@
 // Virtualni laboratorij, »Silomer in uteži«: Hookov zakon (lab-hooke), gostota trdnin in tekočin (lab-gostota),
-// vzgon in Arhimedov zakon (lab-vzgon), hidrostatični tlak z manometrom (lab-tlak). Brez DOM (testi: test/laboratorij-sile.test.js).
+// vzgon in Arhimedov zakon (lab-vzgon), hidrostatični tlak z manometrom (lab-tlak). Brez DOM (testi: test/laboratorij/laboratorij-sile.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Enote: masa v g, prostornina v cm³ (= mL), dolžina v m, sila v N, tlak v Pa.
 import { rng, gauss } from "./lab-model.js";
 

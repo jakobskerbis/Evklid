@@ -195,7 +195,7 @@ async function main() {
   console.log("");
   console.log(tabelaPlasti(plasti(primeri, izidi)));
   console.log("Prag (0 zgrešenih jasnih, 0 v vrsti stiska, največ 2 zgrešena manj jasna, lažnih alarmov manj kot 2 %) velja za vrstico »model: pregled vsakega sporočila«.");
-  console.log(`Vrste: ${VRSTE.join(", ")}. Besedila primerov so v test/nujno-ziv-nabor.json (po id-ju); JSON: ${path.relative(process.cwd(), out)}.`);
+  console.log(`Vrste: ${VRSTE.join(", ")}. Besedila primerov so v test/fixtures/nujno/nujno-ziv-nabor.json (po id-ju); JSON: ${path.relative(process.cwd(), out)}.`);
   console.log("");
   console.log(vrsticaIzid(s, { primerov: primeri.length, porabljeno: stanje.porabljeno, meja, ustavljeno: stanje.ustavljeno }));
   return stanje.ustavljeno ? 2 : s.koda;

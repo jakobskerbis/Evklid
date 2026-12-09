@@ -1,6 +1,6 @@
 // Kliki brez čakanja (j 15. 11. 2026: »vse se ob kliku odpre takoj«, naloga hitrost klikov 20. 11. 2026).
 // Pomnilniki in vnaprejšnji prenosi, ki jih kliče app.js (tu so, da app.js ostane v proračunu velikosti,
-// test/hitrost-proracun.test.js); nič od tega ne spremeni videza, le kdaj so podatki in moduli že na napravi.
+// test/jedro/hitrost-proracun.test.js); nič od tega ne spremeni videza, le kdaj so podatki in moduli že na napravi.
 
 // Po naslednji sliki: tap se nariše takoj, težji izris (tema, naloga, liga) pride v naslednji nalogi.
 // Skrit zavihek nima okvirjev, zato največ 100 ms.

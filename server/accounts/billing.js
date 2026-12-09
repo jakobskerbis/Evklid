@@ -21,7 +21,7 @@ import { CREDIT_PACKS, packById, creditUsdFor, conversationsFor } from "../placi
 import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, subItem, firstChargeText, consentText, livePayBlocked, LIVE_BLOCKED, TERMS_VERSION } from "./potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
 
-// Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/pogoji-potrditev.test.js primerja vsa besedila.
+// Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
 // Odstop v 14 dneh (j 2026-11-16, #765, enako kot /pogoji.html 12. točka): naročnina in paket pred testom vrneta
 // plačilo × delež preostalega časa (withdrawalRefundCents); dokup pogovorov vrne delež neporabljenih pogovorov

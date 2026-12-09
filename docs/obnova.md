@@ -1,7 +1,7 @@
 # Obnova baze iz varnostne kopije (preizkušeno 15. 11. 2026)
 
 Postopek, kako Evklid vrnemo na delujoče stanje, ko se pokvari baza ali izgubimo cel strežnik. Vsi koraki so
-preizkušeni na sveži namestitvi z vajo `scripts/vaja-obnove.mjs` (teče tudi v CI kot `test/vaja-obnove.test.js`).
+preizkušeni na sveži namestitvi z vajo `scripts/vaja-obnove.mjs` (teče tudi v CI kot `test/varnost/vaja-obnove.test.js`).
 Splošno o kopijah: [objava.md → Varnostna kopija](objava.md#varnostna-kopija).
 
 ## Kaj imamo (stanje 15. 11. 2026, `https://evklid.app/healthz/stanje`)

@@ -5,11 +5,11 @@
 // ki se prej sprosti (LPT); del dobi datoteke svojih mest, urejene od najdaljše, da node začne z najdaljšimi.
 // Nova datoteka brez meritve šteje kot povprečje izmerjenih datotek iste vrste (z brskalnikom ali brez; prej mediana
 // vseh, 2 s: 31 novih brskalniških testov, povprečno ~15 s, je neopazno podaljšalo posamezne dele z ocenjenih 141 s na
-// 190–300 s). Vsaka datoteka test/*.test.js je v natanko enem delu.
+// 190–300 s). Vsaka datoteka test/**/*.test.js (tudi v podmapah) je v natanko enem delu.
 //   node scripts/razdeli-teste.mjs <del> <delov>            datoteke dela (1..delov), ločene s presledkom
 //   node scripts/razdeli-teste.mjs --pregled <delov>        ocena trajanja vsakega dela
 //   node scripts/razdeli-teste.mjs --iz-meritve <datoteka>  test/trajanja.json iz vrstic »<sekunde> <izhod> test/<ime>«
-//     (meritev: vsaka datoteka posebej v CI, 3 hkrati, npr. ls test/*.test.js | xargs -P 3 …; glej docs/pregled.md)
+//     (meritev: vsaka datoteka posebej v CI, 3 hkrati, npr. find test -name '*.test.js' | xargs -P 3 …; glej docs/pregled.md)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,13 @@ const TRAJANJA = path.join(ROOT, "test/trajanja.json");
 export const MEST_NA_DEL = 3;
 
 export function vseDatoteke(dir = path.join(ROOT, "test")) {
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".test.js")).sort().map((f) => `test/${f}`);
+  // Testi so v področnih mapah (test/<področje>/…, j 9. 12. 2026); fixtures in pomocniki nimajo .test.js.
+  return fs
+    .readdirSync(dir, { recursive: true })
+    .map((f) => f.split(path.sep).join("/"))
+    .filter((f) => f.endsWith(".test.js"))
+    .sort()
+    .map((f) => `test/${f}`);
 }
 
 // Test z brskalnikom: datoteka sama ali pomožna datoteka ob njej, ki jo uvozi, naloži Playwright.
@@ -33,7 +39,11 @@ export function zBrskalnikom(f, root = ROOT) {
   };
   const src = beri(path.join(root, f));
   if (/playwright/.test(src)) return true;
-  for (const m of src.matchAll(/from\s+["'](\.\/[^"']+)["']/g)) if (/playwright/.test(beri(path.join(root, path.dirname(f), m[1])))) return true;
+  // Pomožne datoteke v isti mapi (./) ali v sosednji (../pomocniki/); beremo samo tiste znotraj test/.
+  for (const m of src.matchAll(/from\s+["'](\.\.?\/[^"']+)["']/g)) {
+    const pom = path.posix.join(path.posix.dirname(f), m[1]);
+    if (pom.startsWith("test/") && /playwright/.test(beri(path.join(root, pom)))) return true;
+  }
   return false;
 }
 

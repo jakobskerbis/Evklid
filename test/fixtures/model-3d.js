@@ -1,4 +1,4 @@
-// Preizkusni model iz kode za test/atlas3d.test.js in posnetke pregledovalnika (ni v nobenem področju, zato ga
+// Preizkusni model iz kode za test/3d/atlas3d.test.js in posnetke pregledovalnika (ni v nobenem področju, zato ga
 // zbirka ne pokaže). Pokaže vse vrste nadzora iz pogodbe (docs/3d.md).
 export const info = {
   id: "preizkus-kocka",

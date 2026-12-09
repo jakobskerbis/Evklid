@@ -11,7 +11,7 @@
 //
 //   NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --uradno <mapa s prepisi *.json> [--izhod test/fixtures/instruktor-nabor]
 //   NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --odsifriraj <vhod.enc> <izhod.json>   (izhod nikoli v repozitorij)
-// Preverjanje brez ključa: test/nabor-instruktorja.test.js (sestava, ponovljivost generatorjev, glave šifer).
+// Preverjanje brez ključa: test/skripte/nabor-instruktorja.test.js (sestava, ponovljivost generatorjev, glave šifer).
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";

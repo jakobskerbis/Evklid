@@ -1,6 +1,6 @@
 // Nabor fotografij nalog za meritev skenerja (točka 27 načrta izboljšav, j 19. 11. 2026) in samodejna ocena prepisov.
 // Uporabljata ga scripts/sken-fotografije.mjs (izdela ali pripravi slike) in scripts/meri-skener.mjs (plačana meritev);
-// test/meri-skener.test.js preveri nabor in oceno brez klicev API.
+// test/skripte/meri-skener.test.js preveri nabor in oceno brez klicev API.
 //
 // Nabor je mapa z datoteko naloge.json in slikami (privzeto test/fixtures/sken/). Ista oblika velja za prave fotografije
 // s telefona (j jih doda pozneje, v svojo mapo): na vsaki sliki je ena »glavna« naloga (ta, ki jo učenec slika ali

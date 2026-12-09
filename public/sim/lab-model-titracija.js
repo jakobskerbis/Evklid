@@ -1,4 +1,4 @@
-// Virtualni laboratorij: titracija kisline z NaOH ob indikatorju (model brez DOM; testi: test/laboratorij-titracija.test.js).
+// Virtualni laboratorij: titracija kisline z NaOH ob indikatorju (model brez DOM; testi: test/laboratorij/laboratorij-titracija.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Poenostavitve so v POENOSTAVITVE_TITRACIJA in v docs/laboratorij.md.
 import { rng, gauss } from "./lab-model.js";
 

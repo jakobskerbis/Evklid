@@ -1,5 +1,5 @@
 // Virtualni laboratorij, elektrika: zaporedna in vzporedna vezava (lab-vezava) ter prevodnost snovi (lab-prevodnost).
-// Brez DOM (testi: test/laboratorij-elektrika.test.js). Vsaka številka ima vir ali je označena kot ocena.
+// Brez DOM (testi: test/laboratorij/laboratorij-elektrika.test.js). Vsaka številka ima vir ali je označena kot ocena.
 // Merilniki, varovalka, upori, žarnica 6 V in napajalnik so isti kot pri Ohmovem zakonu (lab-model.js).
 import { rng, gauss, makeMeter, meterRead, fuseRate, solveLinear, lampR, AM_RANGES, VM_RANGES, R_VOLTMETER, UPOR, ZARNICA, LOADS, NAPAJALNIK } from "./lab-model.js";
 

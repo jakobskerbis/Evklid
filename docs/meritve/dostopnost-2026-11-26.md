@@ -89,7 +89,7 @@ Kaj je popravljeno:
 - Drsna področja: vrstica ali pogled, ki se pomika in nima ničesar za fokus, dobi `tabindex="0"`
   (`public/drsniki.js`). Pogled Napredek na računalniku se pomika sam in je imel samo skrite gumbe.
 - `scripts/preveri-aplikacijo.cjs` v meritve zapiše mesta kršitev (do 10) in pri kontrastu barve z razmerjem.
-- Regresijski testi: `test/dostopnost-k11.test.js` (kontrast žetonov, imena, vloge, `dosegljiva`).
+- Regresijski testi: `test/vmesnik/dostopnost-k11.test.js` (kontrast žetonov, imena, vloge, `dosegljiva`).
 
 ## Napake in neuspehi
 - `target-size`, 125-pc-tema-UNI in 105-pc-trening-konec-SS (v temni temi 125 in 104-pc-nova-raven): posamezna črka v formuli (`span[data-fx]`, odpre opis

@@ -36,7 +36,7 @@ jobs:
       EXPO_PUBLIC_CHANNEL: direct
       EXPO_NO_TELEMETRY: "1"
       # Kar pride v aplikacijo (od korena repozitorija): mobile/ in vse skupne datoteke, ki jih aplikacija uvozi
-      # (test/objava-po-testih.test.js preveri, da je seznam popoln).
+      # (test/skripte/objava-po-testih.test.js preveri, da je seznam popoln).
       POTI: >-
         mobile
         brand.json

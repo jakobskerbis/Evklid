@@ -8,7 +8,7 @@
 //   node scripts/atlas/preveri-mreze.mjs --vse           vsi deli s težavami (privzeto največ 12 na model)
 //   node scripts/atlas/preveri-mreze.mjs --json          vse ugotovitve kot JSON (tudi zanke lukenj z obsegom v mm)
 //   node scripts/atlas/preveri-mreze.mjs --izhodisce     zapiše scripts/atlas/mreze-izhodisce.json (izhodišče za
-//                                                        test/3d-mreze.test.js); zavrne, če je kateri del slabši od
+//                                                        test/3d/3d-mreze.test.js); zavrne, če je kateri del slabši od
 //                                                        starega izhodišča, razen z --sprejmi-slabse
 //   node scripts/atlas/preveri-mreze.mjs --primerjaj     primerja z izhodiščem (izhod 1 ob novih težavah)
 //
@@ -419,7 +419,7 @@ async function glavni() {
     }
     const modeli = {};
     for (const [rel, deli] of Object.entries(rezultati)) modeli[rel] = vIzhodisce(deli);
-    const besedilo = "{\n \"opis\": \"Izhodišče pregleda mrež (scripts/atlas/preveri-mreze.mjs --izhodisce). Na del: [" + MERE.join(", ") + "]. test/3d-mreze.test.js pade, ko je kateri del slabši. Samo zmanjševati.\",\n \"modeli\": {\n" +
+    const besedilo = "{\n \"opis\": \"Izhodišče pregleda mrež (scripts/atlas/preveri-mreze.mjs --izhodisce). Na del: [" + MERE.join(", ") + "]. test/3d/3d-mreze.test.js pade, ko je kateri del slabši. Samo zmanjševati.\",\n \"modeli\": {\n" +
       Object.entries(modeli).map(([rel, d]) => `  ${JSON.stringify(rel)}: {` + Object.entries(d).map(([k, v]) => `\n   ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",") + (Object.keys(d).length ? "\n  }" : "}")).join(",\n") +
       "\n }\n}\n";
     fs.writeFileSync(IZHODISCE, besedilo);

@@ -33,7 +33,7 @@ for (const organ of organi) {
     })();
     // Pečene teksture (peka.py, PNG brez izgub) → WebP: osnovna barva q90 (telefon q86), ORM q82 (telefon q70), normalna
     // mapa q95 (telefon q84; brez blokov v odsevih; brez izgub je ~3× večja in na zaslonu ni razlike). Telefon ima ≥ 5 %
-    // rezerve pod mejo 2 MiB (test/3d-organi-glb.test.js). Tangente ostanejo 8-bitne kot normale.
+    // rezerve pod mejo 2 MiB (test/3d/3d-organi-glb.test.js). Tangente ostanejo 8-bitne kot normale.
     const q = imaSlike ? path.join(src, `${organ}${pripona}.q.glb`) : izhod;
     // SKUPNA_MREZA: vsa vozlišča organa na isti kvantizacijski mreži (režnji jeter so zaprta telesa s skupnimi mejami:
     // z mrežo po vozliščih bi se enaka oglišča sosedov zaokrožila različno in na meji bi nastale lasne špranje)
@@ -44,7 +44,7 @@ for (const organ of organi) {
       const w2 = path.join(src, `${organ}${pripona}.w2.glb`);
       // kakovost [osnovna, ORM, normalna]: ORM (senca okolice, hrapavost) je gladek podatek, q82 je na zaslonu enak q90;
       // normalna mapa visoko (brez blokov v odsevih). Če GLB preseže mejo (računalnik 6 MB, telefon 2 MiB s 5 % rezerve,
-      // test/3d-organi-glb.test.js), znižamo kakovost po korakih (najprej osnovna in normalna, ORM že nizko).
+      // test/3d/3d-organi-glb.test.js), znižamo kakovost po korakih (najprej osnovna in normalna, ORM že nizko).
       // Zadnji koraki telefona zmanjšajo slike (px), ker pri nizki kakovosti WebP nastanejo bloki (srce n8: CT stene).
       const lestev = pripona
         ? [[86, 70, 84], [80, 66, 78], [82, 66, 80, 896], [82, 66, 80, 832], [82, 66, 80, 800], [80, 62, 78, 800], [82, 66, 80, 768], [76, 60, 74, 768], [76, 60, 74, 704], [74, 58, 72, 640]] // 800 px: srce krog 7 (rob pod mejo po dodelavi)

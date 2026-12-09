@@ -1,6 +1,6 @@
 // Kateri preparat mikroskopa pokaže tkivo iz 3D sveta (j, 12. 11. 2026: »Naj bo mozno vsako tkivo v 3d svetu pogledati
 // z mikroskopom«). Atlas telesa: najprej angleško ime strukture (Z-Anatomy), nato material; modeli celic in organov po id
-// (pri organih iz GLB tudi po delu). test/mikroskop.test.js preveri, da ima vsaka struktura atlasa in vsaka celica svoj
+// (pri organih iz GLB tudi po delu). test/3d/mikroskop.test.js preveri, da ima vsaka struktura atlasa in vsaka celica svoj
 // preparat. Brez DOM, da jo uporabi tudi test.
 
 // Ime pove tkivo (arterija, kost, mišica …) ali je površinska regija kože: velja material, ne organ v imenu

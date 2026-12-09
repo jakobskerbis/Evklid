@@ -67,7 +67,7 @@ v poročilu povej, da podatkov ni bilo.
   stopnja passa in znak Evklid; nikoli ime, vzdevek, šola, razred, e-naslov ali id. Model kartice vzame samo
   dovoljena polja. Deli prek Web Share API z datoteko, sicer prenos.
 - Nov predmet v vitrini ali na kartici ne potrebuje dodatne kode; nova polja v odgovoru `/api/students/:id/vitrina`
-  ali v `shareCardModel` pa morajo skozi test/vitrina.test.js (seznam dovoljenih ključev).
+  ali v `shareCardModel` pa morajo skozi test/igre/vitrina.test.js (seznam dovoljenih ključev).
 
 ## Poročilo j-ju
 

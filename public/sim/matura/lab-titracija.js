@@ -15,7 +15,7 @@ export default {
   dec: 4,
   enote: [["mol/L", 1], ["mmol/L", 1e-3], ["g/L", null], ["mol", null]],
   // Skrben dijak (spiranje, brez zraka, po kapljicah, odčitek na 0,05 mL) je zaradi napake pipete in umeritve birete
-  // do ~2 % od prave vrednosti (test/laboratorij-matura.test.js: simulacija na 500 vzorcih).
+  // do ~2 % od prave vrednosti (test/laboratorij/laboratorij-matura.test.js: simulacija na 500 vzorcih).
   tol: 0.025,
   resnica: (B) => B.c.hcl,
   // Iz tabele: povprečje titracij HCl, ki se ujemajo na 0,10 mL (največ jih v oknu 0,10 mL), c = 0,1000 · V / 25,00.

@@ -10,7 +10,7 @@
 import { inviteHashValid } from "../vabila-kode.js";
 
 // Zadnji dan pilota (j 1. 12. 2026: 31. 1. 2027; prej 15. 12. 2026). Velja, kadar EVKLID_PILOT_DO ni nastavljen ali ni
-// veljaven. render.yaml ne sme imeti zgodnejšega datuma (test/pilot-konec.test.js): ob podaljšanju spremeni oba.
+// veljaven. render.yaml ne sme imeti zgodnejšega datuma (test/pilot/pilot-konec.test.js): ob podaljšanju spremeni oba.
 export const PILOT_DO_DEFAULT = "2027-01-31";
 // Največ profilov na računu člana pilota, dokler pilot traja (j 2026-11-06 18:3x). Po koncu pilota obstoječi profili
 // ostanejo (nič se ne izbriše), novih pa ni več kot po paketu.

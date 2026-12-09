@@ -52,7 +52,7 @@ odvzem kredita ob vračilu, novi testi v SP padejo.
 Zakon: 138.a člen ZVPot-1A (Uradni list RS, objava 29. 10. 2026; velja 15. dan po objavi, uporablja se 30 dni po
 uveljavitvi) in člen 11a Direktive 2011/83/EU (Direktiva (EU) 2023/2673). Stran `/odstop.html` (kratka pot `/odstop`),
 povezava »Odstop od pogodbe« v nogi vseh javnih strani, na pristajalni strani in v zavihku Račun (dokler je kaka
-pogodba v roku). Strežnik: `server/placila/odstop.js`, test `test/odstop.test.js` (**O**).
+pogodba v roku). Strežnik: `server/placila/odstop.js`, test `test/placila/odstop.test.js` (**O**).
 
 | Korak | Kaj | Test |
 |---|---|---|

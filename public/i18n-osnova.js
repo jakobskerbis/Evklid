@@ -18,7 +18,7 @@ let vse = false; // cel slovar je naložen
 const DEL = {};
 let dicts = [SL, DEL]; // od izbranega jezika proti izvirniku
 let prevodi = []; // naloženi prevodi izbranega jezika (pred slovenščino)
-// Ključi, ki jih je kdo zahteval pred celim slovarjem in jih ni bilo v jedru (test/zacetek-leno.test.js preveri, da jih ni).
+// Ključi, ki jih je kdo zahteval pred celim slovarjem in jih ni bilo v jedru (test/jedro/zacetek-leno.test.js preveri, da jih ni).
 const manjka = new Set();
 export const manjkajoci = () => [...manjka];
 const zamenjajSL = (d) => {

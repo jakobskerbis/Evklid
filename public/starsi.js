@@ -2,7 +2,7 @@
 // Ime otroka iz povezave (?ime=Miha) in cene v lokalni valuti s strežnika.
 // Prihranek letnega paketa glede na 12 mesečnih plačil, za pare [mesečno, letno] v najmanjši enoti valute.
 // Razpon od najmanjšega do največjega, oba navzdol na cel odstotek (nikoli preveč); brez prihranka prazen niz.
-// Zunaj samodejne funkcije, da ga test/starsi-prihranek.test.js lahko preizkusi.
+// Zunaj samodejne funkcije, da ga test/placila/starsi-prihranek.test.js lahko preizkusi.
 function prihranekStarsi(pairs) {
   var lo = Infinity, hi = 0;
   pairs.forEach(function (mp) {

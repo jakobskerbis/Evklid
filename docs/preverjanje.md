@@ -122,7 +122,7 @@ brez sodbe 0/250, simbolni dokaz pri 234/250 sodbah. Neodvisni slepi nabor `kora
 (87,1 %–99,6 %), potrjenih napačnih 0/40 (0 %–8,8 %), lažni alarmi 0/80 (0 %–4,6 %), brez sodbe en napačni
 (a·x = a → x = 1) in en pravilni (s parametrom). Pred popravki po pregledu je slepi nabor našel en potrjen napačen
 korak (parameter) in štiri lažne alarme zunaj nabora (`log(·, osnova)`); ti in ugotovitve pregleda kode so zdaj
-testi. Test `test/cas-korak.test.js` zahteva oboje. Ukaz še ni
+testi. Test `test/preverjanje/cas-korak.test.js` zahteva oboje. Ukaz še ni
 priključen nikamor v aplikacijo; uporaba (skener, rešitve generatorjev) je naslednji korak načrta.
 
 ## Status generatorjev (PV-10)
@@ -310,7 +310,7 @@ Dogovora: rešitve so realne (kompleksni rešitvi pri realni enačbi sta napaka)
 `node scripts/meri-preverjanje.mjs [--json pot] [--porocilo pot.md] [--prej pot.json] [--nabor pot]` (privzeto nabor v2) izmeri tri motorje: `sympy` (izid workerja z načinom `how`), `skener`
 (`verifyAiFull`, kot ga vidi učenec) in `skener-lokalno` (isto brez SymPy). Razredi: napačno potrjena, previsok
 status, lažni alarm, napačna s šibkim statusom (učenec vidi »delno« ali »numerično«), izjema, ujeta napaka, potrjena,
-šibkejši status, nepreverjena. `test/preverjanje-meritev.test.js` (CI ima SymPy prek `npm ci`, postinstall) pade ob
+šibkejši status, nepreverjena. `test/preverjanje/preverjanje-meritev.test.js` (CI ima SymPy prek `npm ci`, postinstall) pade ob
 vsaki novi napačni potrditvi, previsokem statusu, lažnem alarmu ali izjemi in kadar motor ujame ali potrdi manj kot
 ob izhodišču. Limite in enote (v v2 81 trditev) nimajo oblike rešitve skenerja, zato jih meri samo surov SymPy.
 
@@ -354,7 +354,7 @@ Ugotovitve:
   (cos x = 1/2 le s π/3 + 2kπ: manjka −π/3), je napaka »manjka« s seznamom ničel. Meje: perioda nad ~2000, dve ničli
   v istem koraku mreže (1/40) in ničle, ki se kopičijo (sin(1/x) = 0), ostanejo »Delno preverjeno«. Ponovni poskus AI dobi manjkajočo vejo zapisano kot večkratnik π
   (`x ≈ -1.0472 (= -pi/3)`). Popolne periodične rešitve ostanejo »Delno preverjeno« (okno ni dokaz za vse k), zapis,
-  ki ni družina, linearna v k (»±π/3 + 2kπ, k ∈ ℤ«), pa kot prej (`test/scan-periodicne.test.js`).
+  ki ni družina, linearna v k (»±π/3 + 2kπ, k ∈ ℤ«), pa kot prej (`test/skener/scan-periodicne.test.js`).
 - Surov SymPy: zaokrožene decimalke sprejme s toleranco (`decimals_tol`) in vrne `ok: true` (12 previsokih
   statusov); zmnožek velikih števil v zapisu `1.2193263111263526*10^17` (napaka 9) sprejme, ker `value` računa s
   plavajočo vejico. **PV-03:** vsi ti odgovori imajo `how` ≠ `symbolic`, zato so največ `numericno`; surov SymPy z
@@ -401,7 +401,7 @@ Po popravku lažnih alarmov skenerja (spodaj):
 0 napačno potrjenih na 512 napačnih trditvah pomeni pri 95-odstotnem zaupanju delež pod približno 0,6 % za vrste napak
 v naboru.
 
-Popravljeno (lažni alarmi skenerja, `test/scan-lazni-alarmi.test.js`):
+Popravljeno (lažni alarmi skenerja, `test/skener/scan-lazni-alarmi.test.js`):
 
 - `prep()` v `public/scan/solvecore.js` je uvodno besedo (»reši«, »factor« …) odrezal brez meje besede, zato je iz
   `factorial(14)` nastal `ial(14)` in »Factorise x^2-4« je ostal `ise x^2-4`. Zdaj le cela beseda, »factorise« in
@@ -463,7 +463,7 @@ v povzetku zagona. Rdeč zagon in zadeva »Dnevna meritev preverjanja ne gre sko
 napačno potrjena trditev, status nad upravičenim, izjema, motor, ki ni tekel (npr. SymPy ni nameščen), ali vsaj ena
 zahteva SymPy brez odgovora (rok, sesutje; `casIzpadi()` v `server/cas.js`), ker bi statusi tiho padli na lokalno
 preverjanje (preizkus: SymPy, ki se sesuje sredi meritve, da skenerju 40 lažnih alarmov in zelen zagon brez tega
-pravila). Ob spremembi trditev nabora nova meritev v `docs/meritve` (test `test/preverjanje-porocilo.test.js` pade
+pravila). Ob spremembi trditev nabora nova meritev v `docs/meritve` (test `test/preverjanje/preverjanje-porocilo.test.js` pade
 brez nje). Izhodišče: `docs/meritve/preverjanje-2026-11-26.md`.
 
 ## Popis pokritosti (PV-04)
@@ -491,7 +491,7 @@ delež je boljši; formula brez statusa ni napačna, le noben program je ne prev
 ## Odpoved preverjevalnikov (K-04)
 
 Ob izpadu preverjevalnika status nobene trditve ne sme biti višji, kot ga dovoljujejo preostali dokazi.
-`test/odpoved-preverjevalnikov.test.js` to preveri na vseh 939 trditvah nabora v2, ki jih zna skener:
+`test/skener/odpoved-preverjevalnikov.test.js` to preveri na vseh 939 trditvah nabora v2, ki jih zna skener:
 
 | Izpad | Kako ga test povzroči | Pričakovano |
 | --- | --- | --- |

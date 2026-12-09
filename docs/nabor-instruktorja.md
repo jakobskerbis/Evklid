@@ -65,8 +65,8 @@ j doda kot skrivnost repozitorija (enako kot `PREIZKUS3_KLJUC`); do tedaj meritv
 
 ```
 NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --uradno <mapa s prepisi> --izhod test/fixtures/instruktor-nabor
-node --test test/nabor-instruktorja.test.js          # brez ključa: sestava, ponovljivost, glave šifer
-NABOR_KLJUC=… node --test test/nabor-instruktorja.test.js   # še sha256 in uradni odgovori
+node --test test/skripte/nabor-instruktorja.test.js          # brez ključa: sestava, ponovljivost, glave šifer
+NABOR_KLJUC=… node --test test/skripte/nabor-instruktorja.test.js   # še sha256 in uradni odgovori
 NABOR_KLJUC=… node scripts/nabor-instruktorja.mjs --odsifriraj <vhod.enc> /tmp/<izhod>.json   # nikoli v repozitorij
 ```
 

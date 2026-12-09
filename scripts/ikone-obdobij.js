@@ -6,7 +6,7 @@
 // public/icons.js jih naloži šele, ko je slog izbran, in ob menjavi sloga zamenja že izrisane ikone.
 // Navadni znaki vmesnika (puščice, ×, kljukica, plus, iskanje …) ostanejo enaki: seznam ZNAKI spodaj in docs/oblikovanje.md.
 //   node scripts/ikone-obdobij.js            sestavi ikone vseh slogov
-//   node scripts/ikone-obdobij.js --check    ali so datoteke enake sestavljenim (test/teme.test.js)
+//   node scripts/ikone-obdobij.js --check    ali so datoteke enake sestavljenim (test/napredek/teme.test.js)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

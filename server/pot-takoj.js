@@ -16,7 +16,7 @@ import { gamesOn } from "../public/games/stage.js";
 import { hasGoal } from "../public/goal-data.js";
 import { levelProgress } from "../public/xp-levels.js";
 
-// Ključi SI_EXAMS v public/exam-papers.js (zavihek »NPZ in matura«); test/pot-takoj.test.js preveri, da sta enaka.
+// Ključi SI_EXAMS v public/exam-papers.js (zavihek »NPZ in matura«); test/jedro/pot-takoj.test.js preveri, da sta enaka.
 export const SI_EXAM_TRACKS = ["OSNOVNA_SOLA", "SREDNJA_SOLA"];
 
 const attr = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

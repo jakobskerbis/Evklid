@@ -294,7 +294,7 @@ const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
 // zadnje znano stanje tega profila na napravi (osebni podatek: offline.*, odjava ga pobriše, public/offline.js), da
 // kartica ob odprtju ne skoči in ne utripne pod posnetkom zadnjega zaslona. q: { i, n } (začet), {} (ni začet) ali null.
 // Id ni #pilot-card: tega ima skrbnikova kartica merjenja v Računu (racun.js), ki je v DOM pred Učno potjo; pilotCard bi
-// jo izpraznil in skril (#pilot-out, test/pilot-tabele.test.js).
+// jo izpraznil in skril (#pilot-out, test/pilot/pilot-tabele.test.js).
 const PILOT_KARTICA = "evklid.offline.pilot";
 let pilotQ = null;
 try {

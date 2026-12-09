@@ -9,7 +9,7 @@
 //   3. poti od korena (server/app.js, test/x.test.js, scripts/y.mjs) v vseh besedilnih datotekah: koda, delovni tokovi,
 //      dokumenti, CLAUDE.md, skill, test/trajanja.json.
 // Na koncu izpiše vrstice premaknjenih datotek, ki jih orodje ne zna preveriti (dinamične poti z ${…}, ".." v
-// drugih oblikah), za ročni pregled. Pravilnost potrdijo npm test, test/struktura-uvozi.test.js in preverjanje aplikacije.
+// drugih oblikah), za ročni pregled. Pravilnost potrdijo npm test, test/skripte/struktura-uvozi.test.js in preverjanje aplikacije.
 //
 //   node scripts/premakni.mjs [--suho] <od> <do> [<od> <do> …]   (od/do: datoteka ali mapa, od korena repozitorija)
 //   node scripts/premakni.mjs [--suho] --iz premiki.txt          (vrstica: »od do«, # komentar)

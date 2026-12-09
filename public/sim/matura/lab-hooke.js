@@ -22,7 +22,7 @@ export default {
   enote: [["N/m", 1], ["N/cm", 100], ["N", null], ["m/N", null]],
   // Skrben dijak (začetni odčitek in vsi odčitki z očesom v višini kazalca pri mirni vzmeti, 50–250 g, odčitek na 1 mm)
   // je pri naklonu premice v 95 % vzorcev do 0,5 % od prave vrednosti, pri povprečju F/x po točkah do 1,0 %
-  // (test/matura/lab-hooke.js: simulacija na 500 vzorcih).
+  // (test/laboratorij/matura/lab-hooke.js: simulacija na 500 vzorcih).
   tol: 0.01,
   resnica: (B) => B.kNom.mehka,
   // Iz tabele kot račun pod grafom: premica F(x) skozi izhodišče iz najnovejše meritve pri vsaki masi mehke vzmeti

@@ -120,7 +120,7 @@ export const imageCallReserveUsd = (model, maxTokens, images = 1, promptTokens =
 // Cenejši načini po vrsti, ko rezerva izbranega ne gre več pod mejo.
 export const FALLBACK_MODES = { deep: ["mid", "think", "chat", "lite"], mid: ["think", "chat", "lite"], think: ["chat", "lite"], chat: ["lite"], lite: [] };
 
-// ---------- tabela meja (docs/stroski-ai.md, opis PR, test/marza-ai.test.js) ----------
+// ---------- tabela meja (docs/stroski-ai.md, opis PR, test/poraba/marza-ai.test.js) ----------
 const r2 = (x) => Math.round(x * 100) / 100;
 const eurOf = (cents) => cents / 100;
 // Vrstica: paket, plačilo v € z DDV in brez (na obdobje meje), meja AI v $ (najslabši primer), delež plačila brez DDV.

@@ -1822,7 +1822,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       return izbran;
     },
     preklopiSloj, // za preizkuse: plast vklopi/izklopi kot stikalo v Brskaj
-    // Za preizkuse (test/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
+    // Za preizkuse (test/3d/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
     get kopijeOglisc() {
       let n = 0;
       for (const d of deli.values()) if (d.geo.attributes.position !== d.batch.geometry.attributes.position) n++;

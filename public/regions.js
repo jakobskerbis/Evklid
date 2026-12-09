@@ -375,7 +375,7 @@ export const SCHOOL_SYSTEMS = {
   //   finalExam zaključni izpit: { name, after: razred, months: običajni meseci glavnega (pisnega) roka }
   //   marks     ocenjevalna lestvica: { scale, best, pass, note }
   //   ssFrom    prvo leto šolanja srednje šole (privzeto 10, kot v Sloveniji); šola (OŠ/SŠ) odloča o cenah in mejah AI
-  //   finalExam.prep: aplikacija že ima pripravo na ta izpit (server/exam-data.js, systems; test/regions.test.js)
+  //   finalExam.prep: aplikacija že ima pripravo na ta izpit (server/exam-data.js, systems; test/vsebina/regions.test.js)
   DE: {
     name: "Deutschland",
     country: "DE",
@@ -528,7 +528,7 @@ export const isRegional = (id) => !!SCHOOL_SYSTEMS[id] && id !== "SI";
 export const brezUcnegaNacrta = (id) => SCHOOL_SYSTEMS[id]?.syllabus === "INT";
 
 // Država (ISO 3166) → šolski sistem; brez ujemanja ostane Slovenija (dosedanje vedenje).
-// Vse države z živim jezikom vmesnika (SI, AT, DE, HR, IT, HU, GB, US) imajo svoj sistem (test/regions.test.js).
+// Vse države z živim jezikom vmesnika (SI, AT, DE, HR, IT, HU, GB, US) imajo svoj sistem (test/vsebina/regions.test.js).
 export const COUNTRY_SYSTEM = {};
 for (const [id, s] of Object.entries(SCHOOL_SYSTEMS)) {
   for (const c of s.countries || [s.country]) if (c && !COUNTRY_SYSTEM[c]) COUNTRY_SYSTEM[c] = id;

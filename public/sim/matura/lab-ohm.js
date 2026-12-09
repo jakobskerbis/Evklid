@@ -21,7 +21,7 @@ export default {
   dec: 1,
   enote: [["Ω", 1], ["kΩ", 1e3], ["A/V", null], ["W", null]],
   // Skrben dijak (7 napetosti od 1 do 7 V, območji 200 mA in 20 V, premica skozi izhodišče) je zaradi stalne napake
-  // umeritve obeh merilnikov do ~1 % od prave vrednosti (test/laboratorij-matura.test.js: simulacija na 500 vzorcih).
+  // umeritve obeh merilnikov do ~1 % od prave vrednosti (test/laboratorij/laboratorij-matura.test.js: simulacija na 500 vzorcih).
   tol: 0.01,
   resnica: (B) => B.parts.R100.R,
   // Iz tabele kot graf pod poskusom: premica I(U) skozi izhodišče (vsaj tri popolne meritve upornika 100 Ω), R = 1/naklon

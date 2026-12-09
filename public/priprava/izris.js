@@ -1,5 +1,5 @@
 // Čisti pomočniki vmesnika priprave (public/priprava/priprava.js), brez DOM, da jih preveri tudi node --test
-// (test/priprava-vmesnik.test.js).
+// (test/priprava/priprava-vmesnik.test.js).
 //
 // Besedilo iz zapiskov in razlage se izriše kot besedilo, ne kot HTML ali Markdown: vsak znak ostane, kot je
 // (Markdown bi iz *x* naredil ležeče in zvezdici skril, iz x_1_ podpisano). Negotovo branje [?] je vedno vidno

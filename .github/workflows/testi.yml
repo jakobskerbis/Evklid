@@ -5,7 +5,7 @@
 # ključev, brez klicev AI, Stripe ali e-pošte, brez .env. Ob napaki se naložijo dnevniki in posnetki
 # (Actions > zagon > Artifacts). Agenti berejo izid z
 #   gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs
-# Brskalniški del regresijske matrike urejevalnika (test/urejevalnik-matrika.test.js) tu ne teče (v CI se ne prijavi):
+# Brskalniški del regresijske matrike urejevalnika (test/kalkulator/urejevalnik-matrika.test.js) tu ne teče (v CI se ne prijavi):
 # poln teče vsako noč v matrika-nocna.yml. Čiste funkcije matrike in mala brskalniška testa (dotik-znaki, brisanje-predlog) tečejo tu.
 # Repozitorij je javen: brez skrivnosti, samo pravica branja, nikoli pull_request_target,
 # akcije pripete na SHA (komentar = različica).
@@ -177,7 +177,7 @@ jobs:
       # Nestabilni testi: največ 1 ponovitev, samo za datoteke, ki so padle (največ 2 v delu, prej 3 v celem npm test). Ponovitev je vidna:
       # opozorilo (annotations_count > 0 v check-runs), vrstica v povzetku zagona, izhod ponovljeno=true in
       # naložen dnevnik. Več padlih datotek = prava napaka, brez ponovitve.
-      # Ukaz mora ustrezati package.json scripts.test (+ $TEST_ZASTAVICE in datoteke tega dela namesto test/*.test.js).
+      # Ukaz mora ustrezati package.json scripts.test (+ $TEST_ZASTAVICE in datoteke tega dela namesto "test/**/*.test.js").
       - name: Testi (kot npm test)
         id: npmtest
         timeout-minutes: 30
@@ -190,7 +190,7 @@ jobs:
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             # »not ok … # TODO« ni napaka (node:test ga izpiše, a ne šteje): brez tega je bila datoteka lažno »nestabilna«
-            files=$(grep -v -E '^\s*not ok .*# TODO' test.log | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^/:']+\.test\.js):.*#\1#p" | sort -u)
+            files=$(grep -v -E '^\s*not ok .*# TODO' test.log | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^:']+\.test\.js):.*#\1#p" | sort -u)
             n=$(printf '%s' "$files" | grep -c . || true)
             if [ "$n" -ge 1 ] && [ "$n" -le 2 ]; then
               echo "::warning::Ponovitev (1x) padlih testov: $(echo $files)"

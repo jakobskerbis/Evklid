@@ -32,7 +32,7 @@ export const LEVEL_NAMES = { 1: "težja", 2: "zahtevna", 3: "izziv" };
 // kongruence, invariante) so na voljo od razreda, v katerem učenec obvlada potrebno računanje; razred je
 // preverjen tudi po vsebini generatorjev (npr. razporeditve uporabljajo n! in binomske simbole, simetrija
 // notranje kote mnogokotnikov, štetje deliteljev potence prafaktorjev).
-// test/tekmovanja-razred.test.js preveri, da ima vsaka tema vpis.
+// test/practice/tekmovanja-razred.test.js preveri, da ima vsaka tema vpis.
 export const MIN_YEAR = {
   "MAT-TEK-OS": {
     "logicne-naloge-in-sklepanje": 3,

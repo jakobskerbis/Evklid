@@ -6,7 +6,7 @@
 // Besede so za žive jezike vmesnika (public/i18n/languages.js LIVE_UI_LANGUAGES); drugi jeziki uporabijo prvega
 // v verigi uiChain, ki ga poznamo (npr. sr → hr), sicer angleščino. Izgovor ni prevod naloge: črke, števila in
 // besedilo v \text{} ostanejo, kot so zapisani.
-// Brez DOM v texGovor (test/govor-formul.test.js ga preveri v Node).
+// Brez DOM v texGovor (test/vsebina/govor-formul.test.js ga preveri v Node).
 
 const SLOVARJI = {
   sl: {

@@ -1,7 +1,7 @@
 // Pomožni deli za del »prijavljen« v scripts/meritev-zmogljivosti.mjs (prijavljen učenec na počasnem telefonu):
 // načrt realistično napolnjenega učenca (nekaj tednov napredka, dolga zgodovina klepeta), povzetek zahtev po obisku
 // (omrežje ali predpomnilnik service workerja) in merilnik v strani (od pravega tapa do uporabnega zaslona).
-// Brez stranskih učinkov ob uvozu, zato ga testi uvozijo (test/meritev-prijavljen.test.js).
+// Brez stranskih učinkov ob uvozu, zato ga testi uvozijo (test/pilot/meritev-prijavljen.test.js).
 
 // Ponovljiva psevdonaključna števila (mulberry32), da je učenec pri vsaki meritvi enak.
 export function nakljucno(seme = 1) {

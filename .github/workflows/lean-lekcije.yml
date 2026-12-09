@@ -6,10 +6,10 @@ name: lean-lekcije
 
 on:
   pull_request:
-    paths: ["content/lessons/**", "lean/Evklid/Lekcije/**", "scripts/lean-lekcije.mjs", "scripts/lean-aksiomi.mjs", ".github/workflows/lean-lekcije.yml", "lean/trditve.json", "lean/izpolnljivo-dolg.json", "lean/oznake-dolg.json", "test/lean-lekcije.test.js"]
+    paths: ["content/lessons/**", "lean/Evklid/Lekcije/**", "scripts/lean-lekcije.mjs", "scripts/lean-aksiomi.mjs", ".github/workflows/lean-lekcije.yml", "lean/trditve.json", "lean/izpolnljivo-dolg.json", "lean/oznake-dolg.json", "test/skripte/lean-lekcije.test.js"]
   push:
     branches: [main]
-    paths: ["content/lessons/**", "lean/Evklid/Lekcije/**", "scripts/lean-lekcije.mjs", "scripts/lean-aksiomi.mjs", ".github/workflows/lean-lekcije.yml", "lean/trditve.json", "lean/izpolnljivo-dolg.json", "lean/oznake-dolg.json", "test/lean-lekcije.test.js"]
+    paths: ["content/lessons/**", "lean/Evklid/Lekcije/**", "scripts/lean-lekcije.mjs", "scripts/lean-aksiomi.mjs", ".github/workflows/lean-lekcije.yml", "lean/trditve.json", "lean/izpolnljivo-dolg.json", "lean/oznake-dolg.json", "test/skripte/lean-lekcije.test.js"]
   workflow_dispatch:
 
 permissions:
@@ -42,4 +42,4 @@ jobs:
             if git cat-file -e "$REF:lean/$f" 2>/dev/null; then git show "$REF:lean/$f" > "$RUNNER_TEMP/$f"; args+=("$opt" "$RUNNER_TEMP/$f"); fi
           done
           node scripts/lean-lekcije.mjs "${args[@]}"
-      - run: node --test test/lean-lekcije.test.js
+      - run: node --test test/skripte/lean-lekcije.test.js

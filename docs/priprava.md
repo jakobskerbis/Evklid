@@ -69,7 +69,7 @@ shranjevanje šifriranih izvirnikov s prepoznavo vrste po vsebini (`shramba.js`)
 (`poti.js`: `/api/students/:id/priprave[/:pid[/viri[/:vid[/izvirnik]]]]`, tuj profil 404) in samodejni izbris
 (`ciscenje.js`, v `server/zasebnost.js` runRetention). Izvirniki niso v varnostnih kopijah in ne v izvozu. Brez AI in
 brez vmesnika; `test_plans`, `/test-plan`, `/test-prep` in Urnik so nespremenjeni (selitev v 2b). Test:
-`test/priprava-osnova.test.js`.
+`test/priprava/priprava-osnova.test.js`.
 
 ### PR 2b (ena priprava, 25. 11. 2026)
 
@@ -87,7 +87,7 @@ se spreminja tudi prek PUT `/priprave/:pid` (isti načrt). Selitev preskoči vrs
 starejšo kodo in ponovni nadgradnji se načrt, nastavljen vmes, ne preseli, če ima profil že aktivno pripravo. Test v
 urniku sam odpre pripravo z naslovom testa. Novo: tudi načrt testa se
 samodejno izbriše 30 dni po testu (prej je načrt v `test_plans` ostal do zamenjave). `/priprave` vrne `aktivna`, `pot`,
-`sklopi`, `dogodek_id`. Test: `test/priprava-nacrt-testa.test.js`.
+`sklopi`, `dogodek_id`. Test: `test/priprava/priprava-nacrt-testa.test.js`.
 
 ### PR 3a (uvoz brez AI in izseki, 25. 11. 2026)
 
@@ -123,7 +123,7 @@ s števko (`|a|2`) in števka za zaklepajem (`(a + b)2`, `(-3)2`, `(2x)2`, `(sin
 ponovna obdelava briše s `secure_delete`); `priprava_viri` ima `stanje` (caka, obdelan, branje, napaka), `strani`,
 `napaka`, `opozorila`. Vir se obdela ob nalaganju (hkrati največ 2 obdelavi, sicer ostane »caka«; če je vir med
 branjem izbrisan, 404); poti `POST …/viri/:vid/obdelaj` in `GET …/priprave/:pid/izseki[?vir=&vrsta=]`. Strošek AI 0.
-Test: `test/priprava-uvoz.test.js`.
+Test: `test/priprava/priprava-uvoz.test.js`.
 
 ### PR 3b (branje fotografij in skeniranih strani, 25. 11. 2026)
 
@@ -141,7 +141,7 @@ slika 413 (`branje_velika`). Obdelava vira, ki se ravno bere, vrne 409.
 Prepisi strani se hranijo šifrirano (`priprava_prepisi`, v `SEALED`, kaskada z virom), zato ponovno branje ali
 ponovna obdelava ne kliče modela znova; fotografijo prebere znova `?znova=1`, slabši izid (neučno, prazno) pa ne
 zamenja dobrega prepisa. Izseki iz prepisa imajo stolpec `ai` in v odgovoru oznako `ai_generated`. Vir PDF ostane
-»branje«, dokler ima neprebrane skenirane strani. Test: `test/priprava-branje.test.js`.
+»branje«, dokler ima neprebrane skenirane strani. Test: `test/priprava/priprava-branje.test.js`.
 
 ### PR 4 (tematski zemljevid, 25. 11. 2026)
 
@@ -174,7 +174,7 @@ katerega koli drugega izseka vira (s piko, dvopičjem ali snovjo v isti vrstici)
 vse k pravi temi naslova vira (zunaj obsega). Pragovi so nastavljeni na istih K-10 zapiskih (ni ločenega preizkusa). Vrne teme v vrstnem redu učnega načrta (z id-ji izsekov in `vObsegu`), obseg z `izsekov` na temo,
 `pokritost` (pokrite / vse teme obsega) in `predznanje` (5 tem poti pred prvim sklopom testa, brez trditev o znanju).
 Računa se sproti iz trenutnih izsekov, zato tabela `priprava_teme` ni potrebna. Faks in tuji šolski sistemi: `iskanje:
-false`, vse ostane v zapiskih. Test: `test/priprava-teme.test.js`.
+false`, vse ostane v zapiskih. Test: `test/priprava/priprava-teme.test.js`.
 
 ### PR 5 (načrtovalnik, 25. 11. 2026)
 
@@ -199,7 +199,7 @@ po 3 odgovorjenih nalogah teme ta dan (tudi napačnih) (slovenski dan izdaje nal
 prva neopravljena preverljiva enota (»Nadaljuj učenje«); teme, vadene danes, ostanejo danes (opravljene), druge enote se ne
 premaknejo v danes. Tabela `priprava_nacrti` ni potrebna.
 `pripravljenost`: povprečje ocen preverljivih tem, število obvladanih, preverljivih in nepreverljivih. Test:
-`test/priprava-nacrt.test.js`.
+`test/priprava/priprava-nacrt.test.js`.
 
 ### PR 6a (kviz in napredek, 25. 11. 2026)
 
@@ -219,7 +219,7 @@ zapiše se ob odprtju načrta ali napredka, do dneva testa; kaskadni izbris; odp
 samodejni izbris) in stanje vsake teme (`nova | ucim | ponovitev | obvladana | zapiski`, vse odgovorjene naloge vaje,
 ponavljanja in lista, tudi osnovnih tem, pravilne v prvem poskusu). Vmesnik pokaže posnetke samo kot izkazano znanje
 po dnevih, nikoli kot trend do testa ali napoved ocene (odstotek ni ocena in lahko pade, ko pridejo ponovitve).
-Test: `test/priprava-kviz.test.js`. Razlaga z izvorom (AI) je PR 6b.
+Test: `test/priprava/priprava-kviz.test.js`. Razlaga z izvorom (AI) je PR 6b.
 
 ### PR 6b (razlaga teme z izvorom, 25. 11. 2026)
 
@@ -256,7 +256,7 @@ izsekov; če se izseki spremenijo med klicem modela, se odtis tik pred zapisom p
 plačan), trda meja AI (`usage.guard` z rezervo iz dejanskega sporočila po pravilu `meje-ai.js`), zapis porabe »priprava«;
 hkrati ena razlaga na profil (409). Stiska v izsekih (lokalni zaznavalnik, brez AI) → `nujno` v odgovoru, tudi ob branju shranjene razlage (GET). Odgovor nosi
 oznako AI, vire (izsek, vir, stran) in navedek. Ključ predpomnilnika zemljevida ima zdaj tudi dolžino in čas izsekov.
-Test: `test/priprava-razlaga.test.js` (model nadomeščen; tudi `napad.md` in stiska).
+Test: `test/priprava/priprava-razlaga.test.js` (model nadomeščen; tudi `napad.md` in stiska).
 
 ### PR 7 (vmesnik, 26. 11. 2026)
 
@@ -291,9 +291,9 @@ telefon 360, 390, 430; iPad 820 in 1366×1024 ležeče; računalnik 1280, 1440, 
 - kviz do konca (4 prav, 2 narobe) in povzetek kviza se ujema z oddanimi odgovori;
 - brez napak strani in konzole, brez odgovorov ≥ 400 (razen pričakovane razlage v preizkusnem načinu), brez
   vodoravnega drsenja, brez neprevedenih ključev `pr.`; posnetek vsakega zaslona.
-Test: `test/priprava-vmesnik.test.js` (izris dobesedno z `[?]`, pomožne funkcije, prevodi živih jezikov z enakimi
+Test: `test/priprava/priprava-vmesnik.test.js` (izris dobesedno z `[?]`, pomožne funkcije, prevodi živih jezikov z enakimi
 spremenljivkami, izključene teme prek API in v samodejnem kvizu, tuja priprava 404, len modul in barve) in
-`test/priprava-vmesnik-brskalnik.test.js` (Playwright: vir, ki ga ni mogoče prebrati, sproži en zahtevek in ne zanke;
+`test/priprava/priprava-vmesnik-brskalnik.test.js` (Playwright: vir, ki ga ni mogoče prebrati, sproži en zahtevek in ne zanke;
 napaka nalaganja ostane vidna; vhoda za datoteke s tipkovnico; vsaj ena tema ostane na testu).
 
 Po pregledih (26. 11.): vir, ki se ni premaknil (meja strani, preizkusni način, zapora AI, napaka), gre med ustavljene
@@ -311,6 +311,6 @@ odstranjenih tem.
 negotovo, kje je neskladje, česa ne sme izvesti). Binarne vire (PDF, Word, PowerPoint) ustvari test iz istih
 besedil, da v repozitoriju ni binarnih datotek; fotografije zvezkov priskrbi j (30 strani, kot pri zapiskih): brez imen in drugih osebnih podatkov, ne gredo v
 repozitorij, hranijo se samo lokalno ali šifrirano.
-`test/priprava-gradiva.test.js` preveri, da je nabor popoln in da se vse formule izrišejo s KaTeX.
+`test/priprava/priprava-gradiva.test.js` preveri, da je nabor popoln in da se vse formule izrišejo s KaTeX.
 Primerjava z Astro (`astra-rubrika.json`) gre po vzorcu `scripts/meri-astra.mjs`: j vnese isto gradivo v Astro
 in prepiše rezultate; trditev »boljše od Astre« šele z izmerjenimi rezultati.

@@ -24,7 +24,7 @@
 // scripts/preveri-aplikacijo.cjs).
 //
 // Uporaba: node scripts/popis-formul.js [--json] [--vzorci N] [--vir lekcije,vaje,…] [--vnos] [--odstrani-popravljene] [poti lekcij …]
-//   (privzeto vsi viri; s potmi samo te lekcije). Test: test/mat-zapis.test.js (izhodišče test/fiksno/mat-zapis-izhodisce.json).
+//   (privzeto vsi viri; s potmi samo te lekcije). Test: test/skripte/mat-zapis.test.js (izhodišče test/fixtures/fiksno/mat-zapis-izhodisce.json).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -124,7 +124,7 @@ function vrsticaV(izvor, z, json = false) {
 }
 
 // Izris v brskalniku (DOM): kar statični pregled ne vidi (besedila s strežnika, sestavljena v kodi, napake poti izrisa).
-// Teče na vsakem zaslonu scripts/preveri-aplikacijo.cjs (screen) in v test/mat-zapis.test.js. Samostojna funkcija brez
+// Teče na vsakem zaslonu scripts/preveri-aplikacijo.cjs (screen) in v test/skripte/mat-zapis.test.js. Samostojna funkcija brez
 // zunanjih imen (Playwright jo prenese v stran kot besedilo). Išče:
 //   napaka – .katex-error ali okvirček .mat-napaka (formula, ki je KaTeX ni izrisal)
 //   latex  – ukaz LaTeX v vidnem besedilu zunaj .katex
@@ -295,7 +295,7 @@ async function* virUi(vnos = false) {
 
 export const VIRI = { lekcije: virLekcije, formule: virFormule, gradiva: virGradiva, pole: virPole, vaje: virVaje, slovar: virSlovar, ui: virUi };
 
-// Ključ zadetka za izhodišče (test/fiksno/mat-zapis-izhodisce.json): brez številke vrstice (ta se premika ob vsakem
+// Ključ zadetka za izhodišče (test/fixtures/fiksno/mat-zapis-izhodisce.json): brez številke vrstice (ta se premika ob vsakem
 // urejanju), z ozkim odlomkom (12 znakov na vsako stran), pri vajah števila zamenjana z #, ker so naključna.
 const kljucZadetka = (vir, mesto, polje, z, stevila) => {
   const n = (x) => (stevila ? x.replace(/\d+(?:[.,]\d+)?/g, "#") : x).replace(/\s+/g, " ").trim();
@@ -339,7 +339,7 @@ export async function popis({ viri = Object.keys(VIRI), lekcije = null, vnos = f
 // Izhodišče (ratchet): znani zadetki, ki jih vsebina še ima (popravke vsebine pregledajo ločeni pregledovalci, zato jih
 // ne popravljamo na slepo). Test pade ob vsakem NOVEM zadetku in ob zadetku, ki je izginil, a je še na seznamu.
 // Seznam se samo krči: --odstrani-popravljene izbriše popravljene ključe, novih nikoli ne doda.
-export const IZHODISCE = path.join(ROOT, "test/fiksno/mat-zapis-izhodisce.json");
+export const IZHODISCE = path.join(ROOT, "test", "fixtures", "fiksno", "mat-zapis-izhodisce.json");
 export const preberiIzhodisce = () => JSON.parse(fs.readFileSync(IZHODISCE, "utf8"));
 export function primerjaj(izid, kljuci = preberiIzhodisce().kljuci) {
   const znani = new Set(kljuci);

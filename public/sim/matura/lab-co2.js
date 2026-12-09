@@ -26,7 +26,7 @@ export default {
   dec: 2,
   enote: [["g", 1], ["mg", 1e-3], ["mol", null], ["mL", null]],
   // Skrben dijak (30 mL kisa, odprta bučka, odčitek po 5 minutah) je zaradi raztopljenega CO₂ 2–8 % pod pravo vrednostjo
-  // (test/laboratorij-matura.test.js: simulacija na 500 vzorcih).
+  // (test/laboratorij/laboratorij-matura.test.js: simulacija na 500 vzorcih).
   tol: 0.08,
   // Po »↺ Ponastavi« med nalogo vzorca ni več: takrat šteje soda, ki jo je učenec stresel sam.
   resnica: (B) => B.vzorec ?? B.sodaAdded,

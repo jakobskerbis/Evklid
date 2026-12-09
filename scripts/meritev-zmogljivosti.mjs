@@ -364,7 +364,7 @@ async function zazeniStreznik(dbFile, { predlog = true, okolje = {}, cgroup = nu
   return { base, srv, pid: srv.pid, t0, tHealthz, izpis, vrstice, ukaz, ustavi, dbFile, stanje };
 }
 
-// Odjemalec s piškotki (en na uporabnika), kot v testih (test/accounts.test.js).
+// Odjemalec s piškotki (en na uporabnika), kot v testih (test/accounts/accounts.test.js).
 class Odjemalec {
   constructor(base) {
     this.base = base;

@@ -232,7 +232,7 @@ function porocilo({ nabor, lekcije, formalizacije, poSkupinah }) {
     v.push(
       "## Napačni prevodi (lean-formalizacije-v1.json)",
       "",
-      "Nabor je napisal ločen model AI brez branja kode primerjave (ne človek). Primerjava je bila popravljena ob tem naboru, zato je delež zaznanih merjen na učnem naboru; zaznavanje Leanovih posebnosti (x/0 = 0, majhne razlike) preverjajo še testi v test/lean-prevod.test.js.",
+      "Nabor je napisal ločen model AI brez branja kode primerjave (ne človek). Primerjava je bila popravljena ob tem naboru, zato je delež zaznanih merjen na učnem naboru; zaznavanje Leanovih posebnosti (x/0 = 0, majhne razlike) preverjajo še testi v test/skripte/lean-prevod.test.js.",
       "",
       "| Merilo | k/n | % | 95 % interval |",
       "|---|---|---|---|",

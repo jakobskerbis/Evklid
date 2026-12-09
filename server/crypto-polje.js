@@ -258,7 +258,7 @@ export const SEALED = [
   { table: "ustno_seje", cols: ["stanje"] },
   // Šifrirane vrednosti v kv (K-13): čakajoča obvestila ob stiski in čas zadnjega obvestila staršem
   // (server/stiska-obvestilo.js), števci varnostnega pregleda (server/nujno.js STEVCI_KV). Ostali ključi v kv niso
-  // šifrirani in jih ta vrstica ne zajame. Nov šifriran ključ v kv dodaj sem (test/sifrirano-vse.test.js).
+  // šifrirani in jih ta vrstica ne zajame. Nov šifriran ključ v kv dodaj sem (test/varnost/sifrirano-vse.test.js).
   { table: "kv", cols: ["value"], where: `key IN (${SEALED_KV.map((k) => `'${k}'`).join(", ")})`, label: "kv (stiska, nujno)" },
 ];
 

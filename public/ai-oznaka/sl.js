@@ -1,6 +1,6 @@
 // Besedila oznake »pogovarjaš se z AI« (EU AI Act, čl. 50(1); j 18. 11. 2026; public/ai-oznaka/ai-oznaka.js).
-// Naložijo se šele ob odprtju klepeta (prvo odprtje aplikacije jih ne nosi, test/hitrost-proracun.test.js);
-// prevodi so v public/ai-oznaka/i18n/<koda>.json z istimi ključi (test/ai-oznaka.test.js). Mobilna aplikacija
+// Naložijo se šele ob odprtju klepeta (prvo odprtje aplikacije jih ne nosi, test/jedro/hitrost-proracun.test.js);
+// prevodi so v public/ai-oznaka/i18n/<koda>.json z istimi ključi (test/vsebina/ai-oznaka.test.js). Mobilna aplikacija
 // bere iste datoteke (mobile/src/lib/ai-oznaka.ts). »mlad« = OŠ 1.–5. razred, sicer »star«.
 export default {
   "aio.mlad": "Evklid je računalniški pomočnik (umetna inteligenca), ne človek. Včasih se zmoti.",

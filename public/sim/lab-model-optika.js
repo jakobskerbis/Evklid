@@ -1,5 +1,5 @@
 // Virtualni laboratorij, optika: optični disk z laserjem (lab-lom: odboj, lom, popolni odboj) in optična klop z zbiralno lečo
-// (lab-leca: slika na zaslonu, 1/a + 1/b = 1/f). Brez DOM (testi: test/laboratorij-optika.test.js).
+// (lab-leca: slika na zaslonu, 1/a + 1/b = 1/f). Brez DOM (testi: test/laboratorij/laboratorij-optika.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Dolžine so v mm, koti v stopinjah.
 import { rng, gauss } from "./lab-model.js";
 

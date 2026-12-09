@@ -1,5 +1,5 @@
 // K-04 (načrt kakovosti po reviziji): kateri preverjevalnik ne dela, za /healthz/stanje. Ob izpadu nobena trditev ne
-// dobi višjega statusa, kot ga dovoljujejo dokazi (test/odpoved-preverjevalnikov.test.js); tu je le, da skrbnik vidi,
+// dobi višjega statusa, kot ga dovoljujejo dokazi (test/skener/odpoved-preverjevalnikov.test.js); tu je le, da skrbnik vidi,
 // zakaj je več trditev »Nepreverjeno«.
 //
 //   sympy  računsko preverjanje (server/cas.js): izklopljen (EVKLID_CAS=0), zadnji zagon ni uspel ali vsaj

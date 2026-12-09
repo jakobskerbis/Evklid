@@ -116,7 +116,7 @@ V ponovljeni meritvi z razpršenim začetkom (spodaj) ni bilo nobene napake. Po 
 Med meritvijo je zapis drugega procesa v bazo (merilnik je ponastavljal dnevno mejo vprašanj; v produkciji npr.
 skripta v lupini Renderja) povzročil »database is locked« in napako 500 za učenca, ker strežnik na zaklep ni čakal
 (privzeto 0 ms). Popravek: `PRAGMA busy_timeout = 2000` v `server/db.js` (strežnik počaka največ 2 s), test
-`test/zaklep-baze-d6.test.js`. Med čakanjem stoji ves strežnik (baza je sinhrona), zato naj bodo zapisi drugih
+`test/varnost/zaklep-baze-d6.test.js`. Med čakanjem stoji ves strežnik (baza je sinhrona), zato naj bodo zapisi drugih
 procesov kratki.
 
 ## Sklop D: številke prej in potem

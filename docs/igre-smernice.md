@@ -252,7 +252,7 @@ Highest learning value per engine, and widest reuse of the 120 concepts:
 - A speed class in `PACE` (`public/games/unlock.js`); every new concept gets its curriculum topic(s) in
   `public/games/lessons.js` (or none, if no lesson teaches it).
 - Generators: correct value computed in code, tolerance by tier, `why` for 1–3 typical mistakes,
-  tested in `test/games.test.js` (40 seeds × 3 tiers, value inside `[min, max]`).
+  tested in `test/igre/games.test.js` (40 seeds × 3 tiers, value inside `[min, max]`).
 - UI strings in `public/i18n/sl.js` + all `public/i18n/ui/*.json`.
 - Screenshot pair (phone + computer) in `/mnt/project-files/evklid/posnetki-igre/`.
 

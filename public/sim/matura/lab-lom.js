@@ -23,7 +23,7 @@ export default {
   enote: [["(brez enote)", 1], ["°", null], ["m/s", null]],
   // Skrben dijak (od pravokotnice, brez zamika, 10–80° po 10°, kot na pol stopinje, sinusi na tri decimalke) je pri
   // naklonu premice v 95 % vzorcev do 0,4 % od prave vrednosti, pri povprečju sin α/sin β po točkah do 0,9 %. Znotraj 1 %
-  // je pri naklonu 100 %, pri povprečju 98 % vzorcev (test/matura/lab-lom.js: simulacija na 500 vzorcih, n snovi X od
+  // je pri naklonu 100 %, pri povprečju 98 % vzorcev (test/laboratorij/matura/lab-lom.js: simulacija na 500 vzorcih, n snovi X od
   // 1,42 do 1,62; na 5000 vzorcih 100 % in 97,9 %). Toleranca 1 % velja za obe metodi.
   tol: 0.01,
   resnica: (B) => B.nX,

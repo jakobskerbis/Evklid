@@ -1,5 +1,5 @@
 // Virtualni laboratorij, toplota: grelec in izkoristek (lab-grelnik), mešanje vode (lab-mesanje),
-// taljenje in vrenje (lab-faze), ohlajanje čaja (lab-ohlajanje). Brez DOM (testi: test/laboratorij-toplota.test.js).
+// taljenje in vrenje (lab-faze), ohlajanje čaja (lab-ohlajanje). Brez DOM (testi: test/laboratorij/laboratorij-toplota.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Temperature so v °C, mase v kg, energije v J, čas v s.
 import { rng, gauss, makeMeter, meterRead, AM_RANGES, VM_RANGES, P_ATM, R_PLIN } from "./lab-model.js";
 
