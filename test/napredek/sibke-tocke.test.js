@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { recordSkill, skillStats, weakTopicsFor, weaknessesForPrompt, topicIdFor, topicForGame, paperTopics, GAME_MAX } from "../../server/napredek/weaknesses.js";
-import { topicForName } from "../../server/lekcija-za-vprasanje.js";
+import { topicForName } from "../../server/instruktor/lekcija-za-vprasanje.js";
 import { loadLesson } from "../../server/vsebina/textbook.js";
 import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";

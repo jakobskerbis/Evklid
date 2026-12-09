@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 process.env.ANTHROPIC_API_KEY = "sk-test";
 process.env.EVKLID_MOCK = "0";
 const Anthropic = (await import("@anthropic-ai/sdk")).default;
-const { streamReply, setClient, apiErrorCode, errorText, nastaviOpazovalcaAi, zagonBrezAiKljuca, mirovanjeMs } = await import("../../server/claude.js");
+const { streamReply, setClient, apiErrorCode, errorText, nastaviOpazovalcaAi, zagonBrezAiKljuca, mirovanjeMs } = await import("../../server/instruktor/claude.js");
 
 const enc = new TextEncoder();
 const sse = (type, data) => enc.encode(`event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`);

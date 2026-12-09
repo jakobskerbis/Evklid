@@ -10,15 +10,15 @@
 //   node scripts/meri-napacne-korake.mjs [--max-usd 2] [--primeri oklepaj,ulomki] [--suho]
 // Zagon: GitHub Actions > Meritev (docs/stroski-ai.md »Ročna meritev v GitHub Actions«). Brez ključa konča brez klica.
 import fs from "node:fs";
-import { buildSystemPrompt } from "../server/prompt.js";
-import { streamReply, isMockMode, modeParams, costUsd, MODEL_DEEP, MODEL_MID, apiErrorCode } from "../server/claude.js";
+import { buildSystemPrompt } from "../server/instruktor/prompt.js";
+import { streamReply, isMockMode, modeParams, costUsd, MODEL_DEEP, MODEL_MID, apiErrorCode } from "../server/instruktor/claude.js";
 import { callMaxUsd } from "../server/poraba/meje-ai.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
-import { SETTINGS_TOOLS } from "../server/chat-settings.js";
-import { stripMeta, stripChoices } from "../server/meta.js";
+import { SETTINGS_TOOLS } from "../server/instruktor/chat-settings.js";
+import { stripMeta, stripChoices } from "../server/instruktor/meta.js";
 import { presolve, withNote, givesVerdict, reviewVerdict, verdictNote } from "../server/live-check.js";
 import { stepVerdict, verdictIgnored } from "../server/sodba-koraka.js";
-import { askModel } from "../server/verify.js";
+import { askModel } from "../server/instruktor/verify.js";
 
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);

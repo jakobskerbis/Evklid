@@ -1,8 +1,8 @@
-// Graf v odgovoru inštruktorja: okno po zanimivih točkah in asimptote (public/graph/okno.js, server/odpri.js).
+// Graf v odgovoru inštruktorja: okno po zanimivih točkah in asimptote (public/graph/okno.js, server/instruktor/odpri.js).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fitView, fitModelView, modelAsymptoteLabels, verticalAsymptotes, endAsymptotes, asymptoteLabel, niceNumber, features, domainEdges } from "../../public/graph/okno.js";
-import { parseOpenBlocks, parseGraphView } from "../../server/odpri.js";
+import { parseOpenBlocks, parseGraphView } from "../../server/instruktor/odpri.js";
 
 const F = {
   rac: (x) => (x * x - 4) / (x - 1),

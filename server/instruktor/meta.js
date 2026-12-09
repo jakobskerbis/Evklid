@@ -15,12 +15,12 @@ const CHOICES_LOOSE_RE = /^[ \t]*[`*_]*<{1,2}[ \t]*(?:IZBIRE|CHOICES)\b[^\n]*$/g
 // META brez oklepajev ali z enim samim (»META subject=MAT …«, »<META …>«, v oznakah kode): model se včasih
 // zmoti v zapisu; učenec vrstice ne sme videti (digitalni razred, 2026-11-01: vidna pri treh učencih).
 const META_LOOSE_RE = /^[ \t]*[`*_]*<{0,2}[ \t]*META\b[^\n]*\bsubject=[^\n]*$/gm;
-// Bloki gumbov za orodja aplikacije (<<ODPRI …>>, <<GRAF […]>>, <<SKICA {…}>>, server/odpri.js).
+// Bloki gumbov za orodja aplikacije (<<ODPRI …>>, <<GRAF […]>>, <<SKICA {…}>>, server/instruktor/odpri.js).
 const OPEN_RE = /`?<<\s*(?:ODPRI|GRAF|SKICA)\b[\s\S]*?>>`?/g;
 const MARKERS = ["<<RACUN", "<< RACUN", "<<RAČUN", "<< RAČUN", "<<ODPRI", "<<GRAF", "<<SKICA", "<< ODPRI", "<< GRAF", "<< SKICA", "<<META", "<<KARTICA", "<<IZBIRE", "<< META", "<< KARTICA", "<< IZBIRE", "<META", "META subject=", "<IZBIRE", "< IZBIRE", "<CHOICES", "< CHOICES"];
 const MARKER_MAX = Math.max(...MARKERS.map((m) => m.length));
 
-import { ALL_SUBJECTS } from "./vsebina/subjects.js";
+import { ALL_SUBJECTS } from "../vsebina/subjects.js";
 import { polishHold, polishReply } from "./instruktor-kandidat.js";
 
 const VALID = {
@@ -163,7 +163,7 @@ export const LEAD_MAX = 40; // toliko znakov zadrži pretakanje, dokler ni jasno
 export const stripLeadPhrase = (text) => String(text).replace(LEAD_RE, (m) => (m.trim().length === String(text).trim().length ? m : "")).replace(/^[ \t]*\n/, "");
 
 // Besedilo odgovora, kot ga vidi učenec (prikaz in shranjeno sporočilo): brez strojnih blokov in uvodne fraze, s
-// popravkoma predlogov in oznak (server/instruktor-kandidat.js; j 21. 11. 2026), enako kot pri pretakanju spodaj.
+// popravkoma predlogov in oznak (server/instruktor/instruktor-kandidat.js; j 21. 11. 2026), enako kot pri pretakanju spodaj.
 export function replyText(text, { polish = true, language = "sl" } = {}) {
   const t = stripLeadPhrase(stripMeta(text));
   return polish ? polishReply(t, { language }) : t;
@@ -172,7 +172,7 @@ export function replyText(text, { polish = true, language = "sl" } = {}) {
 // Filter za pretakanje: sproti spušča besedilo naprej, a zadrži vse od
 // začetka prvega strojnega bloka ("<<META" ali "<<KARTICA") naprej (in morebitno
 // nedokončano predpono na koncu), da učenec strojnih blokov nikoli ne vidi.
-// polish (privzeto vklopljeno, server/instruktor-kandidat.js): pretočeno besedilo dobi enaka popravka kot
+// polish (privzeto vklopljeno, server/instruktor/instruktor-kandidat.js): pretočeno besedilo dobi enaka popravka kot
 // končni prikaz (replyText zgoraj, server/app.js), da se izpis ob koncu ne začne znova; language: jezik pogovora.
 export function createStreamFilter({ polish = true, language = "sl" } = {}) {
   let buffer = "";
@@ -248,7 +248,7 @@ export function createStreamFilter({ polish = true, language = "sl" } = {}) {
       emitted = safeEnd;
       return lead(out);
     },
-    // Začne znova (besedilo pred klicem orodja ni odgovor, server/claude.js onRetract).
+    // Začne znova (besedilo pred klicem orodja ni odgovor, server/instruktor/claude.js onRetract).
     reset() {
       buffer = "";
       emitted = 0;

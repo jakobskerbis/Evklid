@@ -7,7 +7,7 @@ import path from "node:path";
 import { SEALED, SEALED_KV, seal, unseal, newKey, isEncrypted } from "../../server/varnost/crypto-polje.js";
 import { migrateEncryption, encryptionStats } from "../../server/varnost/zasebnost.js";
 import { openDb } from "../../server/db.js";
-import { STEVCI_KV } from "../../server/nujno.js";
+import { STEVCI_KV } from "../../server/instruktor/nujno.js";
 
 const koren = path.resolve(import.meta.dirname, "../../server");
 const datoteke = (d) =>
@@ -44,7 +44,7 @@ test("vsaka tabela, zapisana s seal/sealJson, je v SEALED (menjava ključa)", ()
 });
 
 test("šifrirani ključi v kv so v SEALED_KV in jih zajame vrstica kv v SEALED", () => {
-  const stiska = fs.readFileSync(path.join(koren, "stiska-obvestilo.js"), "utf8");
+  const stiska = fs.readFileSync(path.join(koren, "instruktor", "stiska-obvestilo.js"), "utf8");
   const kljuci = [...stiska.matchAll(/const KV_\w+ = "([^"]+)"/g)].map((m) => m[1]);
   assert.ok(kljuci.length >= 2, "stiska-obvestilo.js: ključa obvestil v kv");
   for (const k of [...kljuci, STEVCI_KV]) assert.ok(SEALED_KV.includes(k), `kv ključ ${k} manjka v SEALED_KV`);
@@ -52,7 +52,7 @@ test("šifrirani ključi v kv so v SEALED_KV in jih zajame vrstica kv v SEALED",
   for (const k of SEALED_KV) assert.ok(kv.where.includes(`'${k}'`), k);
   // Vse datoteke, ki v kv pišejo seal(...), so pregledane zgoraj (nova šifrirana vrednost v kv = nov ključ v SEALED_KV).
   const pisci = [...(sifriraneTabele().get("kv") || [])].sort();
-  assert.deepEqual(pisci, ["nujno.js", "stiska-obvestilo.js"], `nova datoteka piše šifrirano v kv: ${pisci.join(", ")}; dodaj ključ v SEALED_KV`);
+  assert.deepEqual(pisci, ["instruktor/nujno.js", "instruktor/stiska-obvestilo.js"], `nova datoteka piše šifrirano v kv: ${pisci.join(", ")}; dodaj ključ v SEALED_KV`);
 });
 
 const zKljucem = (key, fn, old = "") => {

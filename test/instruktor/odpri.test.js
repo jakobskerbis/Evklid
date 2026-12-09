@@ -1,9 +1,9 @@
-// Inštruktor odpre orodja aplikacije (server/odpri.js, public/odpri.js, docs/odpri.md).
+// Inštruktor odpre orodja aplikacije (server/instruktor/odpri.js, public/odpri.js, docs/odpri.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseOpenBlocks, parseSet, parseSketch, resolveOpen, _test } from "../../server/odpri.js";
-import { stripMeta, createStreamFilter } from "../../server/meta.js";
-import { buildSystemPrompt, SPLIT_MARKER } from "../../server/prompt.js";
+import { parseOpenBlocks, parseSet, parseSketch, resolveOpen, _test } from "../../server/instruktor/odpri.js";
+import { stripMeta, createStreamFilter } from "../../server/instruktor/meta.js";
+import { buildSystemPrompt, SPLIT_MARKER } from "../../server/instruktor/prompt.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 
 const FIZ8 = { subject: "FIZ", curriculum_level: "8. razred", school_system: "SI" };
@@ -158,7 +158,7 @@ test("resolve: naslov poskusa iz Laboratorija (kot v opombi inštruktorju) najde
 });
 
 test("povezave C1: poskus, iz katerega je klepet odprt, ima prednost (»Ohmov zakon« → lab-ohm)", async () => {
-  const { resolveOpen: r } = await import("../../server/odpri.js");
+  const { resolveOpen: r } = await import("../../server/instruktor/odpri.js");
   const s = { curriculum_level: "9. razred", subject: "FIZ" };
   const blok = '<<ODPRI poskus="Ohmov zakon" nastavi="napetost=6">>';
   assert.equal((await r(blok, s, { prefer: "lab-ohm" }))[0].id, "lab-ohm");

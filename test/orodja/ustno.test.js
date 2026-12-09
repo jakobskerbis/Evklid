@@ -1,4 +1,4 @@
-// Ustno spraševanje (server/orodja/ustno.js, server/ustno-api.js): vprašanja iz lekcij, točkovnik z navedki, točke sešteje
+// Ustno spraševanje (server/orodja/ustno.js, server/orodja/ustno-api.js): vprašanja iz lekcij, točkovnik z navedki, točke sešteje
 // koda, številke in enote preveri koda, »napačno« pregleda Sonnet, meje AI in dnevna vprašanja, stikalo starša,
 // brez zvoka na strežniku, nujna pomoč čez prepis, napadi v prepisu.
 import test from "node:test";
@@ -12,7 +12,7 @@ import {
   keyPoints, lessonQuestions, pickQuestions, quoteValid, codeCheckPoint, resultStatus, score, pointsFrom, wrap, gradeUser, GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_QUESTIONS,
   questionProblem, finalResult, publicQuestion,
 } from "../../server/orodja/ustno.js";
-import { hasAudio } from "../../server/ustno-api.js";
+import { hasAudio } from "../../server/orodja/ustno-api.js";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";

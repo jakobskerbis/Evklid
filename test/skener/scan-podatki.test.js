@@ -7,7 +7,7 @@ import fs from "node:fs";
 import SL from "../../public/i18n/sl.js";
 import { preveriPodatke, stevilaPodatkov, steviloOdgovora, cleanRacun, iskanaKolicina, istiPodatek, podatkiNaloge } from "../../public/scan/podatki.js";
 import { cleanSolution, solvePrompt, solveWithAi, retryFeedback } from "../../server/scan.js";
-import { setClient } from "../../server/claude.js";
+import { setClient } from "../../server/instruktor/claude.js";
 import { prep } from "../../public/scan/solvecore.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 

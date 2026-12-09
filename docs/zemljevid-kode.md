@@ -10,9 +10,9 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | Zagon strežnika, vse poti API | `server/app.js`, `server/index.js` |
 | Računi, prijava, starost in privolitev staršev, izbris | `server/accounts/` (`auth.js`, `age.js`, `izbris.js`, `index.js`) |
 | Plačila, paketi, odstop, garancija | `server/accounts/plans.js`, `server/accounts/billing.js`, `server/accounts/stripe.js`, `server/placila/` |
-| Klic modela AI, poziv inštruktorja, meje porabe | `server/claude.js`, `server/prompt.js`, `prompts/system_prompt.md`, `server/poraba/usage.js`, `server/poraba/meje-ai.js` |
-| Preverjanje odgovorov | `server/live-check.js`, `server/verify.js`, `server/sodba-koraka.js`, `server/hitri-korak.js` |
-| Varnost učencev (stiska, nujni primeri) | `server/nujno.js`, `server/stiska-obvestilo.js`, `public/nujno.js` |
+| Klic modela AI, poziv inštruktorja, meje porabe | `server/instruktor/claude.js`, `server/instruktor/prompt.js`, `prompts/system_prompt.md`, `server/poraba/usage.js`, `server/poraba/meje-ai.js` |
+| Preverjanje odgovorov | `server/live-check.js`, `server/instruktor/verify.js`, `server/sodba-koraka.js`, `server/instruktor/hitri-korak.js` |
+| Varnost učencev (stiska, nujni primeri) | `server/instruktor/nujno.js`, `server/instruktor/stiska-obvestilo.js`, `public/nujno.js` |
 | Baza, šifriranje, roki hrambe, kopije | `server/db.js`, `server/varnost/crypto-polje.js`, `server/varnost/zasebnost.js`, `server/kopije*.js` |
 | Vadnica (generatorji nalog) | `server/practice/` |
 | Vsebina lekcij | `content/lessons/` (Markdown, ni v tem seznamu) |
@@ -52,15 +52,15 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/accounts/stripe.js` | 172 | Tanek odjemalec za Stripe REST API (brez dodatne knjižnice) in preverjanje webhookov. |
 | `server/accounts/weekly.js` | 422 | Tedensko poročilo: kaj se je učenec ta teden učil, kaj mu gre, kje se zatika in kaj naj naredi naslednji teden. |
 | `server/poraba/advice.js` | 212 | Predlog mesečne meje AI in cene za skrbnika (števec porabe, public/usage-meter.js). |
-| `server/ai-oznaka.js` | 42 | Podporni metapodatki za vsebino, ki jo je ustvarila umetna inteligenca (j 18. 11. 2026; v zvezi z AI Act čl. 50, |
+| `server/instruktor/ai-oznaka.js` | 42 | Podporni metapodatki za vsebino, ki jo je ustvarila umetna inteligenca (j 18. 11. 2026; v zvezi z AI Act čl. 50, |
 | `server/pilot/anketa-teden.js` | 178 | Točka B3 (pilot, j 2026-11-14 potrdil besedilo in pravila): kratka anketa s tremi vprašanji 7 dni po prvi uporabi. |
 | `server/app.js` | 2196 | HTTP strežnik Evklid: API + statični vmesnik. |
 | `server/igre/avatar.js` | 206 | Kovanci in avatar: pravilni odgovori v igrah prinesejo kovance, z njimi učenec kupuje dele avatarja |
 | `server/brand.js` | 6 | Ime aplikacije (brand.json v korenu) za strežnik in skripte. Prejšnja imena (legacy) uporablja |
 | `server/cas.js` | 160 | Most do pravega računalniškega algebrskega sistema (SymPy, server/cas/worker.py). |
-| `server/casi-odgovora.js` | 106 | Časi odgovorov inštruktorja (j, 17. 11. 2026: »prvo besedilo naj pride prej«; najprej merimo, brez stroška). |
-| `server/chat-settings.js` | 732 | Inštruktor spreminja nastavitve iz klepeta: orodji za model (get_settings, change_settings), |
-| `server/claude.js` | 489 | Klic Claude API (pretakanje), izbira modela, strošek, preizkusni način. |
+| `server/instruktor/casi-odgovora.js` | 106 | Časi odgovorov inštruktorja (j, 17. 11. 2026: »prvo besedilo naj pride prej«; najprej merimo, brez stroška). |
+| `server/instruktor/chat-settings.js` | 732 | Inštruktor spreminja nastavitve iz klepeta: orodji za model (get_settings, change_settings), |
+| `server/instruktor/claude.js` | 489 | Klic Claude API (pretakanje), izbira modela, strošek, preizkusni način. |
 | `server/izpiti/competition.js` | 178 | Razdelek »Tekmovanja«: samo težje naloge v slogu tekmovanj (MAT, FIZ, KEM; OŠ in SŠ). |
 | `server/jedro/compress.js` | 186 | Stiskanje odgovorov (brotli ali gzip) brez dodatnih knjižnic: za počasne in drage |
 | `server/orodja/corner.js` | 292 | Kotiček zanimanj: novice iz uglednih znanstvenih virov (RSS) za področja, ki jih je učenec |
@@ -83,15 +83,15 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/izpiti/exams.js` | 194 | Priprave na izpite (SAT, gaokao, JEE, NEET, CBSE, ICSE/ISC …): poti, poskusni izpit in točkovanje. |
 | `server/vsebina/explanations.js` | 28 | Vnaprej pripravljene razlage tem (ustvarjene enkrat z Batch API, glej |
 | `server/pilot/feedback.js` | 353 | Povratne informacije testerjev: vprašalnik (ocene po področjih + pripombe) in kratek pogovor. |
-| `server/flashcards.js` | 159 | Kartice za ponavljanje: pomembna dejstva, ki jih inštruktor zapiše v blok <<KARTICA …>>, |
+| `server/instruktor/flashcards.js` | 159 | Kartice za ponavljanje: pomembna dejstva, ki jih inštruktor zapiše v blok <<KARTICA …>>, |
 | `server/igre/games.js` | 365 | Igre (razdelek IGRE): najboljši rezultat in stopnja za vsako igro, XP za pravilne odgovore. |
 | `server/accounts/gate.js` | 150 | Zaščita testne različice z enim skupnim geslom (EVKLID_PASSWORD). |
 | `server/vsebina/govor.js` | 296 | Besedilo lekcije (Markdown + LaTeX) → slovensko besedilo za branje na glas (zvočni povzetek). |
 | `server/vsebina/gradiva-vsebina.js` (podatki) | 232 | Napisana gradiva ob temi (docs/gradiva.md): domači poskus, projekt iz resničnega življenja in kratek |
 | `server/vsebina/gradiva.js` | 482 | Nove vrste gradiv ob lekciji (docs/gradiva.md): povzetek na eni strani z miselnim vzorcem |
 | `server/orodja/graphs.js` | 76 | Shranjeni grafi grafičnega kalkulatorja (po učencu). Graf je JSON s seznamom izrazov, |
-| `server/hints.js` | 40 | Prvi odgovor pri »Vprašaj Evklida« iz Vadnice brez klica modela. |
-| `server/hitri-korak.js` | 20 | Poskus (j, 17. 11. 2026, privzeto IZKLOPLJEN): lahek prvi korak brez razmišljanja modela, da prvo besedilo pride |
+| `server/instruktor/hints.js` | 40 | Prvi odgovor pri »Vprašaj Evklida« iz Vadnice brez klica modela. |
+| `server/instruktor/hitri-korak.js` | 20 | Poskus (j, 17. 11. 2026, privzeto IZKLOPLJEN): lahek prvi korak brez razmišljanja modela, da prvo besedilo pride |
 | `server/jedro/ikone.js` | 10 | Ikone v <head> strani, ki jih izdela strežnik (tisk, gradiva, predračun ...), enake kot v public/index.html. |
 | `server/varnost/ime-oznaka.js` | 156 | Ime učenca ne gre k ponudniku AI (j, 18. 11. 2026, po osnutku ocene učinka DPIA). |
 | `server/index.js` | 68 | Obnova iz varnostne kopije (scripts/obnovi-kopijo.js) samo ob zagonu strežnika, preden se baza odpre. |
@@ -102,15 +102,15 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/igre/kviz.js` | 330 | Kviz v živo za razred (kot Kahoot): učitelj vodi kviz na projektorju (ucitelj.html), učenci razreda |
 | `server/orodja/laboratorij.js` | 55 | Virtualni laboratorij kot svoj zavihek (public/laboratorij.js, docs/laboratorij.md): vsi poskusi iz |
 | `server/igre/leagues.js` | 587 | Tedenske lige in razredne/prijateljske lestvice. |
-| `server/lekcija-za-vprasanje.js` | 190 | Lokalno iskanje lekcije za vprašanje v prostem pogovoru (optimizator 2026-11-04, »local lesson search«). |
+| `server/instruktor/lekcija-za-vprasanje.js` | 190 | Lokalno iskanje lekcije za vprašanje v prostem pogovoru (optimizator 2026-11-04, »local lesson search«). |
 | `server/vsebina/lesson-check.js` | 363 | Preverjanje oblike lekcije učbenika (content/lessons/README.md). |
-| `server/lesson-identity.js` | 451 | Varovalo za enačbe z neznankami (j, 1. 11. 2026: napaka kot »z·z̄ = a² − b²« se ne sme ponoviti; |
+| `server/preverjanje/lesson-identity.js` | 451 | Varovalo za enačbe z neznankami (j, 1. 11. 2026: napaka kot »z·z̄ = a² − b²« se ne sme ponoviti; |
 | `server/lesson-math.js` | 275 | Samodejno preračunavanje številskih korakov v lekciji (docs/kakovost.md §1.1, docs/token-rules.md §3). |
 | `server/napredek/level-up.js` | 83 | Prehod v višji razred, letnik ali na fakulteto. |
 | `server/live-check.js` | 1175 | Sprotno preverjanje odgovorov inštruktorja (j, 2026-10-30: »kako vemo, da Haiku najprej ne da napačnega |
 | `server/poraba/meje-ai.js` | 172 | Trda meja stroška AI na uporabnika (j 2026-11-06 6:40, »marža vedno ≥ 75 %«). |
 | `server/pilot/meritev-po-objavi.js` | 337 | Samodejna ciljna meritev natančnosti po vsaki spremembi lekcij ali prompta v main (j 2026-11-12). |
-| `server/meta.js` | 195 | Branje in odstranjevanje strojnih blokov iz odgovorov modela: |
+| `server/instruktor/meta.js` | 195 | Branje in odstranjevanje strojnih blokov iz odgovorov modela: |
 | `server/mobile/apk-info.js` | 120 | Različica datoteke APK (versionCode, versionName) iz AndroidManifest.xml v njej. |
 | `server/mobile/app-link.js` | 151 | Iz brskalnika v aplikacijo brez ponovne prijave (j, 2026-10-30: »če app prenese nekdo iz spletne strani |
 | `server/mobile/apple-crypto.js` | 152 | Preverjanje podpisov Apple brez zunanjih knjižnic: |
@@ -123,16 +123,16 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/mobile/store-billing.js` | 287 | Naročnine iz App Store (StoreKit 2) in Google Play (Play Billing) za mobilno aplikacijo. |
 | `server/mobile/trgovina.js` | 73 | Različica aplikacije iz trgovine (Google Play, App Store) ne sme ponuditi nakupa s kartico (Apple 3.1.1, Google Play |
 | `server/mobile/web-session.js` | 36 | Aplikacija pokaže pravo spletno stran (j, 2026-11-04: »Splet znotraj aplikacije«, da sta splet in aplikacija |
-| `server/nacin.js` | 19 | Način A (vodenje) / B (celotna rešitev) med pogovorom (j 14. 11. 2026): učenec zamenja način v glavi Inštruktorja, |
-| `server/nastevanje.js` | 144 | Naštevanje števil z decimalno vejico (j, 6. 11. 2026): kadar je v naštevanju vsaj eno število z |
+| `server/instruktor/nacin.js` | 19 | Način A (vodenje) / B (celotna rešitev) med pogovorom (j 14. 11. 2026): učenec zamenja način v glavi Inštruktorja, |
+| `server/preverjanje/nastevanje.js` | 144 | Naštevanje števil z decimalno vejico (j, 6. 11. 2026): kadar je v naštevanju vsaj eno število z |
 | `server/jedro/ni-strani.js` | 51 | Kratke povezave na javne strani in prijazna stran 404 (pregled celotne aplikacije, 17. 11. 2026). |
-| `server/nujno.js` | 393 | Varnost čez mejo porabe (j, 6. 11. 2026; kartica-nujno, potrjena 6. 11.). |
+| `server/instruktor/nujno.js` | 393 | Varnost čez mejo porabe (j, 6. 11. 2026; kartica-nujno, potrjena 6. 11.). |
 | `server/jedro/odpiranje-delov.js` | 94 | Točka B2 (pilot, j 2026-11-14): kateri deli aplikacije se odpirajo in ali se isti učenec vanje vrača. |
-| `server/odpri.js` | 342 | Inštruktor odpre orodja aplikacije iz pogovora (j 2026-11-04, ideje 1, 4, 6, 7, 11, 25, 26; docs/odpri.md). |
+| `server/instruktor/odpri.js` | 342 | Inštruktor odpre orodja aplikacije iz pogovora (j 2026-11-04, ideje 1, 4, 6, 7, 11, 25, 26; docs/odpri.md). |
 | `server/poraba/opozorilo-ai.js` | 131 | Opozorilo o dnevnem strošku AI (6. korak priprave na pilot, docs/spremljanje.md). Vsakih 10 min sešteje današnjo |
 | `server/izpiti/our-paper-structures.js` | 85 | Zgradba izvirnih pol RIC, ki jim sledijo naše pole (content/exam-papers): samo število nalog, točke po delih in |
 | `server/izpiti/our-papers.js` (podatki) | 148 | Naše pole v slogu preteklih pol NPZ in mature (j 30. 10. 2026: »ne uporabljaj dobesednih nalog, samo strukturo |
-| `server/paper-context.js` | 49 | Skrit kontekst pri nalogi iz pretekle pole (»Pomoč pri tej nalogi«, »Rešuj z inštruktorjem«, public/app.js): |
+| `server/instruktor/paper-context.js` | 49 | Skrit kontekst pri nalogi iz pretekle pole (»Pomoč pri tej nalogi«, »Rešuj z inštruktorjem«, public/app.js): |
 | `server/vsebina/pdf-potrdilo.js` | 100 | Preverjanje potrdila o izvoru (GitHub artifact attestation, Sigstore) za kazalo vnaprej izdelanih PDF-jev učbenika |
 | `server/pilot/pilot-mnenja.js` | 295 | Mnenja članov pilota (j, 2026-11-10): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?« in |
 | `server/pilot/pilot-naloge.js` | 609 | Naloge za člane pilota (j 2026-11-06): »Pomagaj izboljšati Evklid« v zavihku Jaz. |
@@ -149,7 +149,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/placila/sola-vir.js` | 104 | Šolska licenca kot vir pravic (server/placila/pravice.js). Podatke o šolah, licencah in razredih ima |
 | `server/accounts/pogoji-stran.js` | 30 | Stran /pogoji.html glede na EVKLID_POGOJI_OBJAVLJENI (server/accounts/potrdilo.js termsPublished). |
 | `server/jedro/pomnilnik.js` | 83 | Pomnilnik strežnika za Stražo (točka D4, master brief j 13. 11.): delež porabe od meje gostovanja. |
-| `server/povzetek.js` | 114 | Sprotni povzetek dolgega pogovora (optimizator 2026-11-04, j sprožil čakalno vrsto). Inštruktor dobi |
+| `server/instruktor/povzetek.js` | 114 | Sprotni povzetek dolgega pogovora (optimizator 2026-11-04, j sprožil čakalno vrsto). Inštruktor dobi |
 | `server/practice/check.js` | 466 | Preverjanje odgovorov: števila (z zaokroževanjem in enotami), ulomki in razmerja, |
 | `server/practice/choice.js` | 95 | Izbirna vprašanja za izpite (SAT, JEE, NEET, gaokao …): številski ali ulomkovni odgovor |
 | `server/practice/generators/bio.js` | 476 | Naloge pri biologiji (OŠ 8. in 9. razred, gimnazija 1.–4. letnik). |
@@ -195,7 +195,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/practice/rng.js` | 61 | Ponovljiv generator naključnih števil (mulberry32) in pomožne funkcije. |
 | `server/jedro/prenos-uporabnik.js` | 184 | Prenosi z naslova, ki ga vpiše uporabnik (točka A4): en modul za vse take prenose (zdaj uvoz koledarja .ics, |
 | `server/napredek/progress.js` | 1154 | Napredovanje: prilagodljiva težavnost, obvladanje tem, odklepanje sklopov, |
-| `server/prompt.js` | 144 | Sestavi sistemski prompt iz predloge in aktivnih nastavitev. |
+| `server/instruktor/prompt.js` | 144 | Sestavi sistemski prompt iz predloge in aktivnih nastavitev. |
 | `server/poraba/proracun.js` | 89 | Mesečni proračun API (j 2026-10-30): izbira modela naj porabi čim bližje mesečnemu znesku |
 | `server/racun.js` | 180 | »Račun za kodo« (j, 2026-11-11: »da lahko odgovore inštruktorja vedno potrdimo s kodo«). |
 | `server/pilot/rast.js` | 357 | Lastna analitika rasti (j 2026-11-04, načrt rasti pred pilotom 15. 11.): od kod pridejo učenci, |
@@ -203,18 +203,18 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/vsebina/references.js` | 123 | Referenčni material za fakultetne predmete: prosto in zakonito dostopni viri |
 | `server/vsebina/region-curricula.js` | 964 | Učni načrti za regijske profile (public/regions.js). |
 | `server/pilot/reports.js` | 412 | Prijave napak: v odgovorih inštruktorja (gumb »Prijavi napako« pod vsakim odgovorom), v lekcijah |
-| `server/results.js` | 90 | Rezultati učenca za sistemski prompt (del pod črto, ni predpomnjen): iz njih inštruktor |
+| `server/instruktor/results.js` | 90 | Rezultati učenca za sistemski prompt (del pod črto, ni predpomnjen): iz njih inštruktor |
 | `server/vsebina/risbe.js` | 4 | Risbe v lekcijah (j, 10. 11. 2026): blok »:::risba <vrsta> … :::« se na strežniku izriše v vrstični SVG. |
 | `server/scan.js` | 363 | Skeniranje nalog (zaslon »Skeniraj«, public/scan/): |
 | `server/orodja/schedule-api.js` | 147 | HTTP za urnik učenca (server/orodja/schedule.js): branje, shranjevanje, uvoz s fotografije in iz koledarja, |
 | `server/orodja/schedule.js` | 545 | Urnik učenca: ure v tednu (dan, čas, predmet, učilnica) in datumi testov, kolokvijev in izpitov. |
 | `server/accounts/schools.js` | 764 | Šole, učitelji, razredi s šolsko licenco in razredne naloge. |
 | `server/accounts/settings.js` | 180 | Nastavitve učenca (nadzorna plošča) in njihovo preverjanje. |
-| `server/skrite-opombe.js` | 5 | Skrite opombe za inštruktorja v sporočilih (učenec jih ne vidi): pola, preverjen račun, povzetek pogovora, |
+| `server/instruktor/skrite-opombe.js` | 5 | Skrite opombe za inštruktorja v sporočilih (učenec jih ne vidi): pola, preverjen račun, povzetek pogovora, |
 | `server/sodba-koraka.js` | 383 | Sodba kode o učenčevem koraku (Geminijev pregled 18. 11. 2026: inštruktor včasih reče »Prav«, ko je učenčev |
 | `server/accounts/sole.js` | 314 | Stran za šole (/sole) in naročila šolske licence (j, 2026-10-30). |
 | `server/jedro/startup-files.js` | 53 | Datoteke, ki jih brskalnik potrebuje ob prvem odprtju strani: vse, kar naloži public/index.html |
-| `server/stiska-obvestilo.js` | 283 | Obvestilo skrbniku ob oznaki stiske (j 18. 11. 2026): ko inštruktor označi stisko (events.flag »distress«), dobi |
+| `server/instruktor/stiska-obvestilo.js` | 283 | Obvestilo skrbniku ob oznaki stiske (j 18. 11. 2026): ko inštruktor označi stisko (events.flag »distress«), dobi |
 | `server/vsebina/subjects.js` | 42 | Predmeti aplikacije po predmetniku: OŠ 6. in 7. razred matematika in naravoslovje, |
 | `server/poraba/tecaji.js` | 104 | Tečaji tujih valut za mejo AI regijskih paketov (j 2026-11-06 12:53): tedensko iz odprtega vira brez ključa, |
 | `server/vsebina/textbook-print.js` | 511 | Učbenik za tiskanje oziroma shranjevanje kot PDF (brezplačno, brez prijave). |
@@ -226,12 +226,12 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `server/vsebina/university-extra.js` (podatki) | 52.923 | Dodatne naravoslovne fakultete in strokovni predmeti. |
 | `server/vsebina/university-razsiritve.js` (podatki) | 292 | Razširitve predmetov po uradnih učnih načrtih (vsebina po tednih predavanj). |
 | `server/poraba/usage.js` | 972 | Poraba AI: beleženje žetonov in stroška, dnevne omejitve, mesečni proračun. |
-| `server/ustno-api.js` | 481 | Poti ustnega spraševanja (server/orodja/ustno.js). Zvok nikoli ne pride sem: samo besedilo, ki ga učenec pred oddajo |
+| `server/orodja/ustno-api.js` | 481 | Poti ustnega spraševanja (server/orodja/ustno.js). Zvok nikoli ne pride sem: samo besedilo, ki ga učenec pred oddajo |
 | `server/orodja/ustno.js` | 918 | Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). |
 | `server/accounts/vabila-kode.js` | 39 | Kode vabila v pilot iz okolja EVKLID_VABILA (server/accounts/vabila.js) brez Expressa: uvozita jih stran /api/vabilo in meja |
 | `server/accounts/vabila.js` | 128 | Kode vabila v pilot (j 2026-11-15, 4. korak načrta pilota): stran /vabilo?koda=… (public/vabilo.html). |
 | `server/napredek/vaja-iz-lista.js` | 483 | Vaja iz mojega testa ali domače naloge, faza 1 (j potrdil 18. 11. 2026): učenec slika test ali domačo nalogo |
-| `server/verify.js` | 174 | Trojno preverjanje, preden se odgovor inštruktorja shrani za ponovno uporabo (j, 2026-10-30: |
+| `server/instruktor/verify.js` | 174 | Trojno preverjanje, preden se odgovor inštruktorja shrani za ponovno uporabo (j, 2026-10-30: |
 | `server/jedro/vidnost.js` | 315 | Vidnost v iskalnikih in pri pomočnikih AI (j 2026-11-10): Google AI je evklid.app zamenjal s tujimi projekti |
 | `server/igre/vitrina.js` | 131 | Vitrina v razredu (j-jev dokument o kozmetiki, »Avatar, vitrina in socialni sloj«): v razredu, ki ga je |
 | `server/jedro/vstopna-stran.js` | 85 | Vstopna stran (public/index.html) z vnaprejšnjim nalaganjem modulov (<link rel="modulepreload">). |
@@ -252,7 +252,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `public/appearance.js` | 149 | Nastavitve → Videz: slog (Čist / Igriv in zgodovinski slogi iz theme.js → ERAS), svetli/temni način, poudarki, barve oken, menijev in pisave, naključne barve. |
 | `public/avatar.js` | 326 | Avatar učenca (j: kovanci iz iger za predmete, kot skini; avatar je edino, kar učenec izbere in vidijo drugi). |
 | `public/brez-lebdenja.js` | 63 | Zaslon na dotik: brez »lebdečega« videza (:hover) (j, 17. 11. 2026: »ikone ostanejo označene«). |
-| `public/chat-settings.js` | 138 | Nastavitve iz klepeta na strani odjemalca (strežnik: server/chat-settings.js). |
+| `public/chat-settings.js` | 138 | Nastavitve iz klepeta na strani odjemalca (strežnik: server/instruktor/chat-settings.js). |
 | `public/check-progress.js` | 27 | Vrstica napredka med preverjanjem odgovora (j, 2. 11. 2026): pokaže se šele, ko preverjanje traja več |
 | `public/corner.js` | 424 | Kotiček zanimanj: novice iz znanosti o temah, ki jih je učenec izbral, pripete novice, |
 | `public/credit-card.js` | 102 | Kartica »Dodatna poraba AI« v zavihku Račun (server/accounts/billing.js, /api/billing/credit). |
@@ -301,12 +301,12 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `public/noga.js` | 139 | Spodnja vrstica (»noga«, #tabbar) se povsod po 3 s neuporabe skrije, ob drsenju pa se pojavi nazaj |
 | `public/nujno.js` | 933 | Zaznavalnik nujnih primerov brez AI (strošek 0), za strežnik in vmesnik (j, 6. 11. 2026: »varnost ima |
 | `public/odgovor.js` | 17 | Telo odgovora vedno preberemo ali zavržemo. Neprebrano telo odgovora s »Cache-Control: no-store« (vse /api in |
-| `public/odpri.js` | 322 | Gumbi pod odgovorom inštruktorja za orodja aplikacije (server/odpri.js, docs/odpri.md): poskus z nastavljenimi |
+| `public/odpri.js` | 322 | Gumbi pod odgovorom inštruktorja za orodja aplikacije (server/instruktor/odpri.js, docs/odpri.md): poskus z nastavljenimi |
 | `public/odstop-ui.js` | 118 | Zavihek Račun: povezava »Odstop od pogodbe« (ZVPot-1A, funkcija za odstop je na /odstop.html), pasica ob novi |
 | `public/odstop.js` | 123 | Stran »Odstop od pogodbe« (/odstop.html): funkcija za odstop po ZVPot-1A (138.a člen). Naslov strani je zakonska oznaka |
 | `public/offline.js` | 280 | Vaje brez povezave (lahki način). |
 | `public/okna.js` | 756 | Premična okna in mehurček inštruktorja (docs/oblikovanje.md, »Premična okna«). |
-| `public/our-paper-key.js` | 5 | Oznake delov naše pole (public/our-paper.js, server/paper-context.js). Pola z dvema izpitnima polama ali deli |
+| `public/our-paper-key.js` | 5 | Oznake delov naše pole (public/our-paper.js, server/instruktor/paper-context.js). Pola z dvema izpitnima polama ali deli |
 | `public/our-paper.js` | 180 | Naša pola v slogu pretekle pole NPZ ali mature (server/izpiti/our-papers.js, content/exam-papers): naloge napiše Evklid |
 | `public/pace.js` | 149 | Tempo izpisa odgovorov: besedilo se pokaže beseda za besedo z berljivo hitrostjo |
 | `public/pad.js` | 461 | Vnos odgovora pri nalogi: tipke so Evklidova tipkovnica (public/tipkovnica.js, 123 + enote, Enter = Preveri), |
@@ -338,7 +338,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `public/risbe-izris.js` | 726 | Risbe v lekcijah (j, 10. 11. 2026): blok »:::risba <vrsta> … :::« se na strežniku izriše v vrstični SVG. |
 | `public/risbe-zive.js` | 71 | Grafi z drsniki v lekcijah (j, 11. 11. 2026): blok »:::risba graf« s ključem »drsnik:« strežnik izriše pri |
 | `public/schedule.js` | 613 | Urnik učenca (Jaz → Urnik): ure v tednu in testi. Strežnik: server/orodja/schedule.js, server/orodja/schedule-api.js. |
-| `public/settings-registry.js` | 95 | Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/chat-settings.js). |
+| `public/settings-registry.js` | 95 | Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/instruktor/chat-settings.js). |
 | `public/sirina.js` | 768 | Široke formule in tabele v lekciji (j 2026-10-31: na telefonu so se skrivali stolpci in konci formul). |
 | `public/slike-nalog.js` | 83 | Slike pri nalogah (iz public/app.js, da app.js ostane v proračunu 80 KB stisnjeno na datoteko). |
 | `public/sole.js` | 83 | Stran za šole (/sole): obrazec za naročilo ali povpraševanje. |
@@ -407,7 +407,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `scripts/lesson-brief.js` | 204 | Izpiše kratka, popolna navodila (brief) za pisca ali pregledovalca lekcij, pripravljena za |
 | `scripts/lesson-topic.js` | 43 | Izpiše podatke o temah (za pisanje lekcije): node scripts/lesson-topic.js MAT-OS-6/kot FIZ-OS-8/vzgon |
 | `scripts/logotip.cjs` | 104 | Logotip Evklida: kristal kuhinjske soli (j, 2026-11-04, predlog K6a2 + K6c2 v niti »Zasnuj logo za Evklid«). |
-| `scripts/meri-hitri-korak.mjs` | 170 | Meritev poskusa »hitri korak« (server/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi |
+| `scripts/meri-hitri-korak.mjs` | 170 | Meritev poskusa »hitri korak« (server/instruktor/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi |
 | `scripts/meri-hitrost.cjs` | 384 | Meritev hitrosti odpiranja zaslonov (naloga »Takojšnje odpiranje«, j 6. 11. 2026). |
 | `scripts/meri-izpis-toka.mjs` | 36 | Meritev D5: koliko časa procesorja porabi izris odgovora med pretakanjem (po besedah, kot pacer), z isto kodo |
 | `scripts/meri-kalkulator.cjs` | 240 | Meritev kalkulatorja (naloga hitrost +9, pregled PR #481): odprtje kalkulatorja in prvi/topli preklop razdelkov |

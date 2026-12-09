@@ -11,7 +11,7 @@
 // Privzeto IZKLOPLJENO (j, 18. 11. 2026, do meritve natančnosti): EVKLID_VAJA_IZ_TESTA=1 (server/orodja/zapiski.js vajaFlag);
 // izklopljena: obe poti vrneta 404 { code: "vaja_off" }, GET /zapiski vrne vaja: null in zaslon razdelka ne pokaže.
 //
-// Veščine: koda najprej najde kratek seznam kandidatov za vsako nalogo (iskanje po učbeniku, server/lekcija-za-vprasanje.js,
+// Veščine: koda najprej najde kratek seznam kandidatov za vsako nalogo (iskanje po učbeniku, server/instruktor/lekcija-za-vprasanje.js,
 // z besedami za matematične znake, prednostjo predmeta lista in nekaj temami z učenčeve poti; samo teme z generatorjem,
 // brez AI), nato hitri model (Haiku) izbere ENO temo s tega seznama in oceni, kako prepričan je
 // (prompts/vaja-iz-lista.md). Tema zunaj seznama ne velja. Brez klica (meja AI, preizkusni način, napaka) ostane
@@ -28,14 +28,14 @@
 // na profil. »Še ena vaja« ne bere in ne porabi strani.
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { getClient, isMockMode, MODEL } from "../claude.js";
+import { getClient, isMockMode, MODEL } from "../instruktor/claude.js";
 import { callMaxUsd } from "../poraba/meje-ai.js";
-import { rankLessons, topicForName, levelOf, searchOn } from "../lekcija-za-vprasanje.js";
+import { rankLessons, topicForName, levelOf, searchOn } from "../instruktor/lekcija-za-vprasanje.js";
 import { getTopic, getPath, localTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { hasGenerator } from "../practice/index.js";
 import { SCHOOL_SUBJECTS } from "../vsebina/subjects.js";
 import { LIST } from "./progress.js";
-import { lokalnaVrsta, nujnoZa } from "../nujno.js";
+import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
 import { auditSecret } from "../varnost/crypto-polje.js";
 import { uiLanguage } from "../../public/i18n/languages.js";
 import { vajaFlag, cleanNoteText, parsePages, pageLimit, pagesUsed, takePage, givePage, useReads, giveReads, nextMonth, MAX_PAGES } from "../orodja/zapiski.js";
@@ -371,7 +371,7 @@ export function mountVajaIzLista(app, store, { loadStudent, usage, progress, rig
   const inFlight = new Map();
 
   async function readSheet(s, pages, photos) {
-    // Stiska v besedilu: lokalni zaznavalnik brez AI (server/nujno.js), kot pri zapiskih.
+    // Stiska v besedilu: lokalni zaznavalnik brez AI (server/instruktor/nujno.js), kot pri zapiskih.
     const nujno = nujnoZa(lokalnaVrsta(pages.map((p) => p.text).join("\n\n")), s.settings);
     const withNujno = (o) => (nujno ? { ...o, nujno } : o);
     const lang = uiLanguage(s.settings?.language);

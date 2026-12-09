@@ -1,5 +1,5 @@
 // Skrite opombe za inštruktorja v sporočilih (učenec jih ne vidi): pola, preverjen račun, povzetek pogovora,
-// lekcija iz učbenika, zamenjava načina A/B (server/nacin.js), stanje poskusa ali 3D modela (server/ucni-kontekst.js), lestvica pomoči in nerazumevanje (server/stopnja-namiga.js). En seznam, da jih vsa mesta, ki berejo učenčevo besedilo, enako izpustijo.
+// lekcija iz učbenika, zamenjava načina A/B (server/instruktor/nacin.js), stanje poskusa ali 3D modela (server/instruktor/ucni-kontekst.js), lestvica pomoči in nerazumevanje (server/instruktor/stopnja-namiga.js). En seznam, da jih vsa mesta, ki berejo učenčevo besedilo, enako izpustijo.
 export const HIDDEN_TAGS = ["kontekst_pole", "preverjen_racun", "povzetek_pogovora", "lekcija_ucbenika", "nacin", "orodje", "kontekst_ucenja", "stopnja_pomoci"];
 const HEADS = HIDDEN_TAGS.map((t) => `<${t}>`);
 export const isHiddenNote = (text) => typeof text === "string" && HEADS.some((h) => text.startsWith(h));
@@ -30,7 +30,7 @@ const ime = (m) => {
   const ujema = (h) => h.length === t.length && [...h].every((c, i) => c === t[i] || dvojnik(h, i).includes(t[i]));
   return HIDDEN_TAGS.find(ujema) || m; // ne ujema se nobena oznaka: besedilo ostane, kot ga je učenec napisal
 };
-// Bloki, ki jih strežnik bere iz odgovora modela (server/meta.js: META, KARTICA, RACUN/RAČUN, IZBIRE/CHOICES, ODPRI, GRAF,
+// Bloki, ki jih strežnik bere iz odgovora modela (server/instruktor/meta.js: META, KARTICA, RACUN/RAČUN, IZBIRE/CHOICES, ODPRI, GRAF,
 // SKICA), dobijo ‹‹ … ›› (AUDIT-065, prevzem #1018): učenec jih ne more podtakniti kot strežnikov preverjen račun, kartico
 // ali gumbe. Kot pri oznakah tudi s presledki ali nevidnimi znaki med oklepaji in črkami (»< <RACUN«, »<​<RACUN«,
 // »<<​META«), polnoširinsko (»＜＜RACUN«), z &lt; ali cirilskimi dvojniki.

@@ -1,4 +1,4 @@
-// E-mail skrbniku ob oznaki stiske (server/stiska-obvestilo.js, j 18. 11. 2026): brez vsebine in imena, največ en
+// E-mail skrbniku ob oznaki stiske (server/instruktor/stiska-obvestilo.js, j 18. 11. 2026): brez vsebine in imena, največ en
 // e-mail na 10 minut s številom, napake samo v dnevnik, stikalo EVKLID_STISKA_EMAIL in namestnik, pregledano_ob.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -6,7 +6,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { newKey, isEncrypted, openPregled } from "../../server/varnost/crypto-polje.js";
 import { runRetention, migrateEncryption } from "../../server/varnost/zasebnost.js";
-import { startStiskaObvestila, stiskaEmail, prejemniki, seznamStisk, OKNO_MS, POSKUSOV, POT } from "../../server/stiska-obvestilo.js";
+import { startStiskaObvestila, stiskaEmail, prejemniki, seznamStisk, OKNO_MS, POSKUSOV, POT } from "../../server/instruktor/stiska-obvestilo.js";
 
 const ADULT = "1985-04-12";
 const SKRITO = "Ne morem več, moja skrivnost Zvezdoslav";
@@ -387,7 +387,7 @@ test("stiska e-mail: stare oznake brez pregleda ga dobijo ob zagonu (iz baze se 
 });
 
 // ---------- j 25. 11. 2026: oznaka ob vsakem varnostnem oknu (IN-14) in obvestilo staršem ----------
-import { prejemnikStarsa, starsEmail, STARS_OKNO_MS } from "../../server/stiska-obvestilo.js";
+import { prejemnikStarsa, starsEmail, STARS_OKNO_MS } from "../../server/instruktor/stiska-obvestilo.js";
 
 test("starši: samo otrok pod 15 let, potrjen in odrasel imetnik, ne gost", () => {
   const p = { email: "ana@primer.si", email_verified_at: "2026-01-01", is_guest: 0, birth_date: ADULT };

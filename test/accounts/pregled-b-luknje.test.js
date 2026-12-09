@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { withAccounts, META } from "../pomocniki/racuni-pomoc.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { setClient } from "../../server/claude.js";
+import { setClient } from "../../server/instruktor/claude.js";
 import { aiCapFromEur } from "../../server/accounts/plans.js";
 
 const iso = (ms) => new Date(ms).toISOString();

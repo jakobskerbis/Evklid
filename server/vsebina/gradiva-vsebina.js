@@ -10,7 +10,7 @@ import { getTopic, getPath } from "./curriculum.js";
 import { parseLesson } from "./textbook.js";
 import { renderMd, shell } from "./textbook-print.js";
 import { speakMarkdown } from "./govor.js";
-import { checkIdentities } from "../lesson-identity.js";
+import { checkIdentities } from "../preverjanje/lesson-identity.js";
 import { ENGINES } from "../../public/sim/index.js";
 import { dateText } from "../../public/datum.js";
 

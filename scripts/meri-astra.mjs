@@ -67,8 +67,8 @@ process.env.EVKLID_MONTHLY_BUDGET_USD = "0";
 process.env.EVKLID_LIVE_REVIEW_TIMEOUT_MS = "300000";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt, templatePath } = await import("../server/prompt.js");
-const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
+const { buildSystemPrompt, templatePath } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, MODEL_MID } = await import("../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 
@@ -117,7 +117,7 @@ async function krog(conv, text) {
   body += dec.decode();
   const ms = Date.now() - t0;
   const vrstice = store.db.prepare("SELECT kind, model, cost_usd FROM usage WHERE id > ? ORDER BY id").all(zacetek);
-  // Časi klica odgovora (server/casi-odgovora.js): do prvega bloka razmišljanja (branje navodil in zgodovine) in do
+  // Časi klica odgovora (server/instruktor/casi-odgovora.js): do prvega bloka razmišljanja (branje navodil in zgodovine) in do
   // prvega besedila modela; ms od začetka klica. Vrstice imajo naključen ključ, zato nove po razliki množice.
   let casi = null;
   try {

@@ -1,4 +1,4 @@
-// Ustno spraševanje »Vprašaj me« (server/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja).
+// Ustno spraševanje »Vprašaj me« (server/orodja/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja).
 // Glas ali tipkanje sta enakovredna. Govor v besedilo spremeni brskalnik (SpeechRecognition): zvoka ne snemamo in ga
 // ne pošiljamo; strežnik dobi samo besedilo, ki ga učenec pred oddajo vidi in lahko popravi. Brez časovnika.
 // Samoocena (vprašanje → vzorčni odgovor → Znam / Delno / Ne znam) je brez AI; pri spraševanju z AI pride vzorčni

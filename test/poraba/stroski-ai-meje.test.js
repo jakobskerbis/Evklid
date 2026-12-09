@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { streamReply, setClient, modeParams } from "../../server/claude.js";
+import { streamReply, setClient, modeParams } from "../../server/instruktor/claude.js";
 import { Usage } from "../../server/poraba/usage.js";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
 
@@ -49,7 +49,7 @@ test("K2: prekinjen odgovor: delna poraba je zapisana, vprašanje ostane šteto"
       const t = setTimeout(resolve, 2000);
       signal?.addEventListener("abort", () => {
         clearTimeout(t);
-        // kot server/claude.js: napaka nese porabo do prekinitve
+        // kot server/instruktor/claude.js: napaka nese porabo do prekinitve
         reject(Object.assign(new Error("Request was aborted."), { usage: { input_tokens: 5000, output_tokens: 300 }, model: "claude-haiku-4-5" }));
       });
     });

@@ -144,7 +144,7 @@ test("prepoznajNalogo: ime količine ni izraz", () => {
 async function klepet(sporocila, { stikalo }) {
   const { openDb } = await import("../../server/db.js");
   const { createApp } = await import("../../server/app.js");
-  const { modeParams } = await import("../../server/claude.js");
+  const { modeParams } = await import("../../server/instruktor/claude.js");
   const prej = process.env.EVKLID_SODBA_CAS;
   if (stikalo) process.env.EVKLID_SODBA_CAS = "1";
   else delete process.env.EVKLID_SODBA_CAS;

@@ -5,7 +5,7 @@ j, 2026-11-11: »naredi najbolj napredno kodo za preverjanje enačb itd., da lah
 ## Kako dela
 
 1. **Pravi računalniški algebrski sistem.** `server/cas/worker.py` (SymPy 1.14) teče kot en dolgoživ proces ob strežniku (`server/cas.js`, ~65 MB). Namesti ga `npm ci` sam (`scripts/namesti-sympy.cjs`, postinstall → mapa `.pylib`). Brez Pythona aplikacija dela naprej s preverjanjem, ki ga je imela prej; ob zagonu dnevnik pove `preverjanje s SymPy: deluje` ali `ni na voljo`.
-2. **Skrit »račun za kodo«.** Inštruktor na konec odgovora doda blok `<<RACUN … >>` z vsemi računskimi trditvami v strojni obliki (`prompts/system_prompt.md`, »Račun za kodo«). Učenec ga ne vidi (`server/meta.js`). `server/racun.js` preveri vsako trditev.
+2. **Skrit »račun za kodo«.** Inštruktor na konec odgovora doda blok `<<RACUN … >>` z vsemi računskimi trditvami v strojni obliki (`prompts/system_prompt.md`, »Račun za kodo«). Učenec ga ne vidi (`server/instruktor/meta.js`). `server/racun.js` preveri vsako trditev.
 3. **Napačna trditev** → en kratek »Popravek:« (isti postopek kot pri drugih najdbah, `server/live-check.js`); odgovor in kartice iz njega se ne shranijo za ponovno uporabo.
 
 ## Kaj koda preveri

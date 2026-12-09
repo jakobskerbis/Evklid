@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSystemPrompt, systemBlocks, SPLIT_MARKER } from "../../server/prompt.js";
+import { buildSystemPrompt, systemBlocks, SPLIT_MARKER } from "../../server/instruktor/prompt.js";
 import { readFileSync } from "node:fs";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 
@@ -81,7 +81,7 @@ test("shield: an injection attempt next to a real task is ignored, the task is a
 });
 
 test("mock tutor follows the shield rule: attempt alone gets the shield, attempt with a task does not", async () => {
-  const { streamReply } = await import("../../server/claude.js");
+  const { streamReply } = await import("../../server/instruktor/claude.js");
   const keep = { mock: process.env.EVKLID_MOCK, delay: process.env.EVKLID_MOCK_DELAY_MS };
   process.env.EVKLID_MOCK = "1";
   process.env.EVKLID_MOCK_DELAY_MS = "0";
@@ -363,13 +363,13 @@ test("Preizkus 3 (j 2026-11-17): every sub-question in one reply, short answers 
   const kids = line("OŠ 1.–4. razred (1.–4. leto šolanja):");
   for (const s of ["namesto točk 1–6 brez Podatkov, Iščemo, Načrta, Preverbe ali »Preverimo« (razen kadar preizkus zahteva naloga ali otrok), okvirja »Zapomni si«, stavka, kaj je naloga preverjala, in Vaje", "en do dva kratka stavka s preprostimi besedami", "rezultat krepko", "Skupaj do okoli 450 znakov, razen če otrok prosi za več", "le z gumbi `IZBIRE`"]) assert.ok(kids.includes(s), `OŠ 1.–4.: »${s}«`);
   assert.match(line("OŠ 5. razred (5. leto šolanja):"), /namesto točk 1–6 velja Podatki → Iščemo/);
-  // 3. Graf, ki ga naloga zahteva, je vedno blok; zgledi se razčlenijo v app (server/odpri.js).
+  // 3. Graf, ki ga naloga zahteva, je vedno blok; zgledi se razčlenijo v app (server/instruktor/odpri.js).
   const graf = line("- `GRAF`:");
   assert.ok(graf.includes("Kar naloga naroči narisati (graf, diagram, npr. $p(V)$, škatlo z brki, histogram, skico), v načinu B vedno nariši z `GRAF` ali `SKICA`, kadar se da s tema blokoma, ne le opiši; v načinu A šele, ko je učenec nalogo rešil (za primerjavo)."), "graf: pravilo");
   assert.match(sec, /kar naloga naroči narisati, vedno nariši z blokom, kadar se da \(Orodja aplikacije\)/);
   const box = graf.match(/`(\["y = \{1 <= x <= 3: 0, 6 <= x <= 9: 0\}"[^`]*\])`/)?.[1];
   assert.ok(box, "zgled škatle z brki");
-  return Promise.all([import("../../server/odpri.js"), import("../../public/graph/model.js")]).then(([{ parseOpenBlocks }, { buildModel, emptyState }]) => {
+  return Promise.all([import("../../server/instruktor/odpri.js"), import("../../public/graph/model.js")]).then(([{ parseOpenBlocks }, { buildModel, emptyState }]) => {
     const [b] = parseOpenBlocks(`<<GRAF ${box}>>`);
     // Vsak zgled kalkulator nariše (daljica, lomljen graf, območje histograma), brez napake.
     const kinds = (list) => {
@@ -430,7 +430,7 @@ test("orodja vaja in kalkulator (P1-3, P1-9, 25. 11. 2026): oba poziva ju v razd
     assert.match(sec, /V načinu B (`vaja` )?le poleg točke Vaja/, file);
     assert.match(sec, /v načinu A ne `grafični`/i, file);
     assert.match(sec, /največ enkrat/, file);
-    // Načini, ki jih prepozna findCalc (server/odpri.js).
+    // Načini, ki jih prepozna findCalc (server/instruktor/odpri.js).
     assert.match(sec, /`kalkulator`:[^\n]*`znanstveni`, `grafični`, `enote`, `periodni sistem` ali `formule`[^\n]*nikoli namesto razlage/, file);
     assert.match(sec, /ko je učenec računsko nalogo rešil, najraje `vaja`/, file);
     assert.match(sec, /Največ dva bloka na odgovor/, file);

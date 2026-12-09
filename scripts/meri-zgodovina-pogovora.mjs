@@ -11,7 +11,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), "..")); // za »prej«: koren starejše kopije
 const { openDb } = await import(pathToFileURL(path.join(ROOT, "server/db.js")).href);
 const { createApp } = await import(pathToFileURL(path.join(ROOT, "server/app.js")).href);
-const { modeParams } = await import(pathToFileURL(path.join(ROOT, "server/claude.js")).href);
+const { modeParams } = await import(pathToFileURL(path.join(ROOT, "server", "instruktor", "claude.js")).href);
 const META = '\n<<META subject=MAT topic="ulomki" error=0 mode=A flag=none done=0>>';
 const store = openDb(":memory:");
 const streamFn = async ({ mode, onText }) => { const text = `Odgovor.${META}`; onText(text); return { content: [{ type: "text", text }], text, stopReason: "end_turn", model: modeParams(mode).model, usage: { input_tokens: 10, output_tokens: 5 } }; };

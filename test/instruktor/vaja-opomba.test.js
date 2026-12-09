@@ -5,10 +5,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
-import { codeHint } from "../../server/hints.js";
-import { vajaOpomba, diagnoza, rezultatNaloge, prikazOdgovora, odgovorVSporocilu } from "../../server/vaja-opomba.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
+import { modeParams } from "../../server/instruktor/claude.js";
+import { codeHint } from "../../server/instruktor/hints.js";
+import { vajaOpomba, diagnoza, rezultatNaloge, prikazOdgovora, odgovorVSporocilu } from "../../server/instruktor/vaja-opomba.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 import { generateTask } from "../../server/practice/index.js";
 
 const META = '\n<<META subject=MAT topic="potence" error=1 mode=A flag=none done=0>>';

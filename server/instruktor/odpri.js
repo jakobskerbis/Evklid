@@ -6,7 +6,7 @@
 //   <<ODPRI igra="ulomki">>                                     igra za to snov
 //   <<ODPRI formula="Ohmov zakon">>                              formula iz zbirke formul (prikaz v sporočilu)
 //   <<ODPRI vaja="kvadratna enačba">>                            podobna naloga iz Vadnice (generator, preveri koda;
-//                                                               samo s stikalom EVKLID_VAJA_PO_RAZLAGI, server/vaja-po-razlagi.js)
+//                                                               samo s stikalom EVKLID_VAJA_PO_RAZLAGI, server/instruktor/vaja-po-razlagi.js)
 //   <<ODPRI kalkulator="znanstveni">>                          kalkulator v načinu (znanstveni, grafični, orodja/enote,
 //                                                               periodni sistem, formule; samo »kalkulator« → zadnji način)
 //   <<GRAF ["y = a*x^2 + c", "a = 1", "c = 0"]>>               premičen graf v sporočilu (vrstica »a = 1« je drsnik)
@@ -15,13 +15,13 @@
 // Nič ne najde → gumba ni (nikoli napačen gumb). Učenec blokov nikoli ne vidi (meta.js stripMeta in MARKERS).
 import fs from "node:fs";
 import path from "node:path";
-import { SIM_TOPICS, simsForTopic, LAB_INFO, labKey } from "../public/sim/katalog.js";
-import { TOPIC_CONCEPTS } from "../public/games/learn-link.js";
-import { getTopic, pathKeyFor } from "./vsebina/curriculum.js";
+import { SIM_TOPICS, simsForTopic, LAB_INFO, labKey } from "../../public/sim/katalog.js";
+import { TOPIC_CONCEPTS } from "../../public/games/learn-link.js";
+import { getTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { rankLessons, terms } from "./lekcija-za-vprasanje.js";
-import { formulaSheet } from "./vsebina/textbook.js";
-import { stopnja } from "../public/stopnja.js";
-import { SKUPINE, najdiSkupino, delPoImenu } from "../public/3d/skupine.js";
+import { formulaSheet } from "../vsebina/textbook.js";
+import { stopnja } from "../../public/stopnja.js";
+import { SKUPINE, najdiSkupino, delPoImenu } from "../../public/3d/skupine.js";
 import { temaZVajo, vajaVklopljena } from "./vaja-po-razlagi.js";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -31,7 +31,7 @@ const KINDS = { poskus: "sim", sim: "sim", lab: "sim", "3d": "3d", ucbenik: "les
 const OPEN_RE = /<<\s*ODPRI\b([^\n]*?)>>/g;
 const GRAPH_RE = /<<\s*GRAF\b\s*(\[[^\n]*?\])\s*>>/g;
 const SKETCH_RE = /<<\s*SKICA\b\s*(\{[\s\S]*?\})\s*>>/g;
-// Skrivanje blokov pred učencem: server/meta.js (stripMeta, MARKERS).
+// Skrivanje blokov pred učencem: server/instruktor/meta.js (stripMeta, MARKERS).
 
 function parseAttrs(body) {
   const out = {};
@@ -186,7 +186,7 @@ function allSims() {
       x.topics.push(topicId);
       if (!x.titles.includes(d.title)) x.titles.push(d.title);
       x.topicOf[d.title] ||= topicId;
-      // Laboratorij: naslov poskusa, kot ga vidi učenec in ga dobi inštruktor v opombi (server/ucni-kontekst.js).
+      // Laboratorij: naslov poskusa, kot ga vidi učenec in ga dobi inštruktor v opombi (server/instruktor/ucni-kontekst.js).
       const lab = d.id.startsWith("lab-") && (LAB_INFO[labKey(d.id, d.opts)] || LAB_INFO[d.id])?.title;
       if (lab && !x.titles.includes(lab)) x.titles.push(lab);
     }
@@ -223,7 +223,7 @@ function findSim(q, settings, canOpen, prefer = "") {
 let MODELS = null;
 export async function allModels() {
   if (MODELS) return MODELS;
-  const dir = path.join(here, "..", "public", "3d", "modeli");
+  const dir = path.join(here, "..", "..", "public", "3d", "modeli");
   const out = [];
   for (const p of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     const f = path.join(dir, p, "index.js");
@@ -240,7 +240,7 @@ let ATLAS = null;
 export function atlasNames() {
   if (ATLAS) return ATLAS;
   try {
-    const read = (f) => JSON.parse(fs.readFileSync(path.join(here, "..", "public", "3d", f), "utf8"));
+    const read = (f) => JSON.parse(fs.readFileSync(path.join(here, "..", "..", "public", "3d", f), "utf8"));
     // Ključi atlas-imena so imena struktur, atlas pa izbira po id-ju vrstice (»Femur« → »Femur.r«);
     // skupine (»Teeth«, »Skeletal system«) vrstice nimajo in gumba ne dobijo.
     const idOf = new Map();
@@ -263,7 +263,7 @@ let GRP = null;
 function imenaSkupin() {
   if (GRP) return GRP;
   GRP = {};
-  const dir = path.join(here, "..", "public", "i18n", "ui");
+  const dir = path.join(here, "..", "..", "public", "i18n", "ui");
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     try {
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
@@ -281,10 +281,10 @@ function imenaDelov(id) {
   try {
     const m = /^organ-(.+)$/.exec(id || "");
     if (m) {
-      const j = JSON.parse(fs.readFileSync(path.join(here, "..", "public", "3d", "modeli", "organi-3d", `${m[1]}.json`), "utf8"));
+      const j = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "public", "3d", "modeli", "organi-3d", `${m[1]}.json`), "utf8"));
       out = (j.deli || []).map((d) => ({ id: d.id, ime: d.ime, la: d.la, sinonimi: d.sinonimi }));
     } else {
-      const mapa = path.join(here, "..", "public", "3d", "modeli", "celice");
+      const mapa = path.join(here, "..", "..", "public", "3d", "modeli", "celice");
       const re = new RegExp(`export const info = \\{\\s*id: "${String(id).replace(/[^a-z0-9-]/g, "")}"`);
       const f = fs.readdirSync(mapa).find((x) => x.endsWith(".js") && re.test(fs.readFileSync(path.join(mapa, x), "utf8")));
       if (f) {

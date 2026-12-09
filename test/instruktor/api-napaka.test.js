@@ -1,7 +1,7 @@
 // Koda vzroka napake API-ja v sporočilu učencu (lastnik iz nje vidi, kaj popraviti).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { apiErrorCode, errorText, ERROR_TEXT } from "../../server/claude.js";
+import { apiErrorCode, errorText, ERROR_TEXT } from "../../server/instruktor/claude.js";
 
 test("koda napake API-ja po vzroku", () => {
   assert.equal(apiErrorCode({ status: 401, message: "invalid x-api-key" }), "401 neveljaven API ključ");

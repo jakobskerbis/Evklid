@@ -27,8 +27,8 @@
 ## Metoda
 - Ukaz: `node scripts/meri-vaja-po-razlagi.mjs --json izid.json --naloge naloge.json` (teme, samopreverba kode,
   naloge za reševanje brez odgovorov in ločen ključ). Lokalno, brez klicev API.
-- »Prej« je isti skript na istem naboru, s `server/vaja-po-razlagi.js` in generatorji iz `main` c71794b9c2547cbd13f838501ada995ed6676f3f
-  (`git checkout c71794b -- server/vaja-po-razlagi.js server/practice/generators public/sim/bio-data.js`).
+- »Prej« je isti skript na istem naboru, s `server/instruktor/vaja-po-razlagi.js` in generatorji iz `main` c71794b9c2547cbd13f838501ada995ed6676f3f
+  (`git checkout c71794b -- server/instruktor/vaja-po-razlagi.js server/practice/generators public/sim/bio-data.js`).
 - »Potem«: glava tega PR (commit s tem poročilom), Node 22.23.
 - Ocenjevanje teme gumba: program (primerjava s sprejemljivimi temami). Ocenjevanje nalog: model Claude Fable je
   naloge rešil sam, brez ključa (168 prej, nato 19 spremenjenih v dveh krogih), in za vsako ocenil, ali je na temi in ali je
@@ -51,7 +51,7 @@ po vrsti: ime teme 48 od 50, parafraza 0 od 40, podtema 0 od 40; za parafraze, p
 preizkušena samo pot »brez gumba«.
 
 ## Napake in neuspehi
-Teme gumbov (popravljeno v `server/vaja-po-razlagi.js`):
+Teme gumbov (popravljeno v `server/instruktor/vaja-po-razlagi.js`):
 - `V123` »elektrika« (OŠ 9, FIZ) → Elektromagnet: koren iskanja je za oba »elekt«. Zdaj mora vsaka beseda ustrezati
   celi besedi imena teme (do sklona natančno, brez strešic kot pri iskanju). Isto pravilo odstrani še `V145`
   (»elektrokemijski členi«, pravilen gumb le po naključju korena).

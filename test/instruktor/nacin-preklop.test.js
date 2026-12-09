@@ -7,11 +7,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeSwitchNote } from "../../server/nacin.js";
-import { paperContext } from "../../server/paper-context.js";
-import { lessonNote } from "../../server/lekcija-za-vprasanje.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
-import { transcript } from "../../server/povzetek.js";
+import { modeSwitchNote } from "../../server/instruktor/nacin.js";
+import { paperContext } from "../../server/instruktor/paper-context.js";
+import { lessonNote } from "../../server/instruktor/lekcija-za-vprasanje.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
+import { transcript } from "../../server/instruktor/povzetek.js";
 
 const hidden = (msg) => msg.content.filter((b) => b.type === "text").map((b) => b.text);
 

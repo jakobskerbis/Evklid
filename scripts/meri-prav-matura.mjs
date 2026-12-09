@@ -77,13 +77,13 @@ if (NACIN === "chat") process.env.EVKLID_SS_THINK = "0";
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt } = await import("../server/prompt.js");
-const { isMockMode, modeParams, costUsd, MODEL_DEEP, MODEL_MID } = await import("../server/claude.js");
+const { buildSystemPrompt } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, costUsd, MODEL_DEEP, MODEL_MID } = await import("../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../server/poraba/meje-ai.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
-const { askModel } = await import("../server/verify.js");
+const { askModel } = await import("../server/instruktor/verify.js");
 const { vrstaOcene } = await import("./ocena-koraka.mjs");
-const { lessonForQuestion, lessonNote } = await import("../server/lekcija-za-vprasanje.js");
+const { lessonForQuestion, lessonNote } = await import("../server/instruktor/lekcija-za-vprasanje.js");
 
 const settings = normalizeSettings({ educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik VR", subject: "MAT", solving_mode: "A" });
 const META = '\n<<META subject=MAT topic="matematika" error=0 mode=A flag=none done=0>>';

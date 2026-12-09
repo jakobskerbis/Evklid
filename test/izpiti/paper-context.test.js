@@ -1,11 +1,11 @@
 // Naloga iz pretekle pole: učenec vidi le kratek naslov in čisto besedilo, navodilo za inštruktorja gre kot skrit
-// blok v istem sporočilu (server/paper-context.js; j 1. 11. 2026: navodilo se je kazalo dvakrat in zasedlo zaslon).
+// blok v istem sporočilu (server/instruktor/paper-context.js; j 1. 11. 2026: navodilo se je kazalo dvakrat in zasedlo zaslon).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { paperContext } from "../../server/paper-context.js";
+import { paperContext } from "../../server/instruktor/paper-context.js";
 
 test("paperContext: stalna predloga, iz odjemalca le ime pole, naloga in stran", () => {
   const a = paperContext({ paper: "Splošna matura – Matematika (Osnovna raven), 2026", task: "A1", fromPdf: true });

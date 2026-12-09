@@ -1,4 +1,4 @@
-// Nastavitve iz klepeta na strani odjemalca (strežnik: server/chat-settings.js).
+// Nastavitve iz klepeta na strani odjemalca (strežnik: server/instruktor/chat-settings.js).
 // - deviceSnapshot(): nastavitve te naprave, ki jih sporočilo pošlje inštruktorju (get_settings).
 // - applyDeviceSettings(): uporabi spremembe, ki jih je inštruktor naredil (videz, hitrost, kalkulator …).
 // - addProposal(): kartica »Spremenim šolo in letnik?« pod odgovorom inštruktorja.

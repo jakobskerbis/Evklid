@@ -6,12 +6,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { asksForSolution, solveRequestNote } from "../../server/nacin.js";
-import { paperContext } from "../../server/paper-context.js";
-import { lessonNote } from "../../server/lekcija-za-vprasanje.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
+import { asksForSolution, solveRequestNote } from "../../server/instruktor/nacin.js";
+import { paperContext } from "../../server/instruktor/paper-context.js";
+import { lessonNote } from "../../server/instruktor/lekcija-za-vprasanje.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 import { cacheKey } from "../../server/app.js";
-import { hitriKorak } from "../../server/hitri-korak.js";
+import { hitriKorak } from "../../server/instruktor/hitri-korak.js";
 
 const hidden = (msg) => msg.content.filter((b) => b.type === "text").map((b) => b.text);
 

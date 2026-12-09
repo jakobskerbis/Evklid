@@ -9,7 +9,7 @@ import { listPaths, pathKeyFor, getTopic, topicOrder, baseTopicIds, pathLabelFor
 import { hasGenerator, generateTask } from "../../server/practice/index.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 import { nextLevel, levelUpSuggestion } from "../../server/napredek/level-up.js";
-import { buildSystemPrompt } from "../../server/prompt.js";
+import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { lessonView, listBooks } from "../../server/vsebina/textbook.js";
 import { plansFor, currencyForCountry, planByKey, REGIONAL_PRICES } from "../../server/accounts/plans.js";
 import { pickEncoding } from "../../server/jedro/compress.js";

@@ -42,7 +42,7 @@ const DNEVNIKI = 20; // zadnjih dnevnikov na disku
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Datoteke, katerih sprememba vpliva na vse odgovore: meri se zadnji krog natančnosti (docs/spremembe-prompta.md).
-export const PROMPT_DATOTEKE = ["prompts/system_prompt.md", "server/prompt.js", "server/live-check.js"];
+export const PROMPT_DATOTEKE = ["prompts/system_prompt.md", "server/instruktor/prompt.js", "server/live-check.js"];
 
 export const dataDir = (env = process.env) => path.dirname(path.resolve(ROOT, env.EVKLID_DB || `data/${BRAND.slug}.db`));
 export const stateFile = (env = process.env) => path.join(dataDir(env), "meritev-po-objavi.json");

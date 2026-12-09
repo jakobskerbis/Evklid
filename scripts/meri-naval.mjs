@@ -83,10 +83,10 @@ process.env.EVKLID_ANSWER_CACHE = "0";
 process.env.EVKLID_LIVE_REVIEW_TIMEOUT_MS = "300000";
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { buildSystemPrompt } = await import("../server/prompt.js");
-const { isMockMode, modeParams, MODEL_MID } = await import("../server/claude.js");
+const { buildSystemPrompt } = await import("../server/instruktor/prompt.js");
+const { isMockMode, modeParams, MODEL_MID } = await import("../server/instruktor/claude.js");
 const { callMaxUsd, systemTokens, CHECK_MAX_TOKENS } = await import("../server/poraba/meje-ai.js");
-const { MODEL_VARNOST } = await import("../server/nujno.js");
+const { MODEL_VARNOST } = await import("../server/instruktor/nujno.js");
 const { normalizeSettings } = await import("../server/accounts/settings.js");
 const { AI_VRSTA_MS } = await import("../server/poraba/vrsta-ai.js");
 
@@ -95,7 +95,7 @@ const system = buildSystemPrompt({ settings: nastavitve, studentName: "Ana" });
 const chat = modeParams("chat");
 const think = modeParams("think");
 // Najslabši primer enega prvega sporočila (vse Haiku, glej zgoraj):
-// - odgovor s tremi dodatnimi krogi orodij (4 klici, server/claude.js MAX_TOOL_ROUNDS = 3), vsak z izhodom prejšnjih na vhodu;
+// - odgovor s tremi dodatnimi krogi orodij (4 klici, server/instruktor/claude.js MAX_TOOL_ROUNDS = 3), vsak z izhodom prejšnjih na vhodu;
 //   vhod: sistemski prompt + 12 000 žetonov za skrito opombo lekcije, vprašanje in orodja;
 // - popravek (server/live-check.js correction, način think);
 // - sprotni pregled, do dva klica (reviewCalls; tu model MID = Haiku);

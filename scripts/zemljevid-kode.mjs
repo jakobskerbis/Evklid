@@ -82,9 +82,9 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | Zagon strežnika, vse poti API | \`server/app.js\`, \`server/index.js\` |
 | Računi, prijava, starost in privolitev staršev, izbris | \`server/accounts/\` (\`auth.js\`, \`age.js\`, \`izbris.js\`, \`index.js\`) |
 | Plačila, paketi, odstop, garancija | \`server/accounts/plans.js\`, \`server/accounts/billing.js\`, \`server/accounts/stripe.js\`, \`server/placila/\` |
-| Klic modela AI, poziv inštruktorja, meje porabe | \`server/claude.js\`, \`server/prompt.js\`, \`prompts/system_prompt.md\`, \`server/poraba/usage.js\`, \`server/poraba/meje-ai.js\` |
-| Preverjanje odgovorov | \`server/live-check.js\`, \`server/verify.js\`, \`server/sodba-koraka.js\`, \`server/hitri-korak.js\` |
-| Varnost učencev (stiska, nujni primeri) | \`server/nujno.js\`, \`server/stiska-obvestilo.js\`, \`public/nujno.js\` |
+| Klic modela AI, poziv inštruktorja, meje porabe | \`server/instruktor/claude.js\`, \`server/instruktor/prompt.js\`, \`prompts/system_prompt.md\`, \`server/poraba/usage.js\`, \`server/poraba/meje-ai.js\` |
+| Preverjanje odgovorov | \`server/live-check.js\`, \`server/instruktor/verify.js\`, \`server/sodba-koraka.js\`, \`server/instruktor/hitri-korak.js\` |
+| Varnost učencev (stiska, nujni primeri) | \`server/instruktor/nujno.js\`, \`server/instruktor/stiska-obvestilo.js\`, \`public/nujno.js\` |
 | Baza, šifriranje, roki hrambe, kopije | \`server/db.js\`, \`server/varnost/crypto-polje.js\`, \`server/varnost/zasebnost.js\`, \`server/kopije*.js\` |
 | Vadnica (generatorji nalog) | \`server/practice/\` |
 | Vsebina lekcij | \`content/lessons/\` (Markdown, ni v tem seznamu) |

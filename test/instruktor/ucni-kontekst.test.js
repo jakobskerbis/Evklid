@@ -1,12 +1,12 @@
-// Skrit učni kontekst ob »Vprašaj inštruktorja« iz poskusa ali 3D modela (server/ucni-kontekst.js, j 24. 11. 2026):
+// Skrit učni kontekst ob »Vprašaj inštruktorja« iz poskusa ali 3D modela (server/instruktor/ucni-kontekst.js, j 24. 11. 2026):
 // strežnik vzame imena iz katalogov, vrednosti očisti in omeji, zaklenjenega ne omeni, meritev ne doda sam.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { ucniKontekst, KONTEKST_TAG, MEJE } from "../../server/ucni-kontekst.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
+import { ucniKontekst, KONTEKST_TAG, MEJE } from "../../server/instruktor/ucni-kontekst.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 import { labExperiments } from "../../public/sim/katalog.js";
-import { allModels, atlasNames } from "../../server/odpri.js";
+import { allModels, atlasNames } from "../../server/instruktor/odpri.js";
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const ohm = labExperiments().find((x) => x.key === "lab-ohm");
@@ -22,7 +22,7 @@ test("lab: experiment title and topic from the catalogue, settings, readings and
     measurements: { stolpci: ["U / V", "I / mA"], vrstice: [["1,5", "15"], ["3,0", "30"]] },
   });
   assert.ok(note.startsWith(`<${KONTEKST_TAG}>`) && note.endsWith(`</${KONTEKST_TAG}>`));
-  assert.ok(isHiddenNote(note), "opomba je skrita (server/skrite-opombe.js)");
+  assert.ok(isHiddenNote(note), "opomba je skrita (server/instruktor/skrite-opombe.js)");
   assert.match(note, new RegExp(`experiment »${ohm.title}«`));
   assert.match(note, /napetost vira = 4,5 V; upor = 100 Ω/);
   assert.match(note, /ampermeter = 45 mA/);

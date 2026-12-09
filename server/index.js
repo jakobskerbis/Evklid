@@ -6,7 +6,7 @@ import { applyPendingRestore } from "./varnost/kopije.js";
 import { cloudConfig, uskladiIzbrise } from "./varnost/kopije-oblak.js";
 import { zagonBrezKljuca } from "./varnost/crypto-polje.js";
 import { createApp } from "./app.js";
-import { isMockMode, MODEL, zagonBrezAiKljuca } from "./claude.js";
+import { isMockMode, MODEL, zagonBrezAiKljuca } from "./instruktor/claude.js";
 import { casCheck, casOn } from "./cas.js";
 import { ogrej as ogrejNujno } from "../public/nujno.js";
 import { rokZaustavitveMs } from "./jedro/zdravje.js";
@@ -18,7 +18,7 @@ if (brezKljuca) {
   process.exit(1);
 }
 // Produkcija brez ANTHROPIC_API_KEY: inštruktor bi tiho tekel v preizkusnem načinu, zato se strežnik ne zažene
-// (izjema samo izrecno z EVKLID_MOCK=1; server/claude.js zagonBrezAiKljuca).
+// (izjema samo izrecno z EVKLID_MOCK=1; server/instruktor/claude.js zagonBrezAiKljuca).
 const brezAi = zagonBrezAiKljuca();
 if (brezAi) {
   console.error(brezAi);

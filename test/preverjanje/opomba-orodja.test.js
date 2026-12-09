@@ -2,10 +2,10 @@
 // da barve ni shranil, ker zgodovina hrani samo besedilo odgovora).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { actionNote } from "../../server/chat-settings.js";
-import { isHiddenNote } from "../../server/skrite-opombe.js";
-import { stripMeta } from "../../server/meta.js";
-import { isPreamble } from "../../server/claude.js";
+import { actionNote } from "../../server/instruktor/chat-settings.js";
+import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
+import { stripMeta } from "../../server/instruktor/meta.js";
+import { isPreamble } from "../../server/instruktor/claude.js";
 
 test("opomba orodja: brez sprememb ni zapisa, s spremembami so vse naštete", () => {
   assert.equal(actionNote([]), null);

@@ -13,7 +13,7 @@ import "../env.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { getClient, isMockMode, MODEL, MODEL_MID } from "../claude.js";
+import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import { speakMarkdown } from "../vsebina/govor.js";

@@ -1,6 +1,6 @@
-// Meritev poskusa »hitri korak« (server/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi
+// Meritev poskusa »hitri korak« (server/instruktor/hitri-korak.js, EVKLID_HITRI_KORAK): isti prvi korak pri lahki nalogi
 // z razmišljanjem modela (kot zdaj) in brez njega. Za vsako nalogo oba klica zapored (vrstni red se izmenjuje), z istim
-// pozivom, orodji, skrito opombo reševalnika in filtrom izpisa kot inštruktor (server/claude.js streamReply).
+// pozivom, orodji, skrito opombo reševalnika in filtrom izpisa kot inštruktor (server/instruktor/claude.js streamReply).
 // Meri: čas do prvega besedila, do konca, strošek; kakovost s kodo kot v klepetu: blok RACUN (je, pade pri SymPy),
 // »Popravek« iz kode (codeFindings) in ali odgovor v načinu A že izda končni rezultat (ne bi smel).
 // Ne piše v bazo in ne šteje v porabo aplikacije (vidno samo v konzoli Anthropic).
@@ -9,11 +9,11 @@
 // Ustavi se, preden bi strošek presegel --max-usd (staro ime --meja-usd; privzeto 3 $). Ocena: ~0,001 $ na klic (Haiku), 120 klicev ~0,15 $;
 // meja računa z najslabšim primerom klica (NA_KLIC_NAJVEC, ~0,06 $).
 import fs from "node:fs";
-import { buildSystemPrompt } from "../server/prompt.js";
-import { streamReply, isMockMode, costUsd } from "../server/claude.js";
+import { buildSystemPrompt } from "../server/instruktor/prompt.js";
+import { streamReply, isMockMode, costUsd } from "../server/instruktor/claude.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
-import { SETTINGS_TOOLS } from "../server/chat-settings.js";
-import { createStreamFilter, stripMeta } from "../server/meta.js";
+import { SETTINGS_TOOLS } from "../server/instruktor/chat-settings.js";
+import { createStreamFilter, stripMeta } from "../server/instruktor/meta.js";
 import { presolve, withNote, codeFindings } from "../server/live-check.js";
 import { hasClaimBlock, checkAnswerClaims } from "../server/racun.js";
 

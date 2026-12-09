@@ -783,7 +783,7 @@ export const en = (u) => `\\,\\mathrm{${enTex(u)}}`;
 // Število, ki ga ni (fmt da »–«), je v formuli \text{–}; µ v enoti ne gre (KaTeX ga piše ležeče): enoto z µ napiši za formulo.
 export const rez = (x, u) => `\\mathbf{${String(x).replace("–", "\\text{–}")}${u ? `\\,${enTex(u)}` : ""}}`;
 
-// Posnetek stanja odprtega poskusa za »Vprašaj inštruktorja« (server/ucni-kontekst.js, j 24. 11. 2026): iz DOM, zato
+// Posnetek stanja odprtega poskusa za »Vprašaj inštruktorja« (server/instruktor/ucni-kontekst.js, j 24. 11. 2026): iz DOM, zato
 // velja za vse poskuse brez kode v vsakem posebej. Kontrole: oznaka `.demo-slider-label` (kit.js slider, select, vrstice
 // `row` v lab-*.js) in vrednost v drsniku (izpis), izbranem gumbu, seznamu ali polju; skupine gumbov in polja z lastnim
 // `aria-label`; stikala `.demo-check`. Seznam, ki še kaže »izberi …«, ni nastavitev. Isto ime dvakrat (levi in desni

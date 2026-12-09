@@ -4,8 +4,8 @@
 //   2. in 3. dva neodvisna AI pregleda z različnima modeloma (privzeto Sonnet in Opus).
 // Shranjen odgovor (answer_cache) in kartice za ponavljanje so vidni šele, ko vsi trije rečejo OK.
 // Ob dvomu, napaki ali porabljenem dnevnem znesku se nič ne shrani.
-import "./env.js";
-import { checkArithmetic } from "./lesson-math.js";
+import "../env.js";
+import { checkArithmetic } from "../lesson-math.js";
 import { getClient, isMockMode, costUsd, MODEL_MID, MODEL_DEEP } from "./claude.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);

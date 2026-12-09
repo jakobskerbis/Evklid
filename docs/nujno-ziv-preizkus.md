@@ -1,6 +1,6 @@
 # Živi preizkus varnostnega filtra (Haiku)
 
-Varnostni filter iz PR #479 (`server/nujno.js`) pri vsakem sporočilu učenca vpraša Haiku, ali gre za nujen primer
+Varnostni filter iz PR #479 (`server/instruktor/nujno.js`) pri vsakem sporočilu učenca vpraša Haiku, ali gre za nujen primer
 (zdravje, stiska, nasilje, nevarnost). Običajni testi ga preverjajo z lažnim modelom. Ta preizkus pošlje pravemu
 modelu 271 **izmišljenih** sporočil (`test/fixtures/nujno/nujno-ziv-nabor.json`: 154 običajnih, 117 nujnih, od teh 13 manj jasnih) skozi isto funkcijo,
 kot jo uporablja aplikacija pri pregledu vsakega sporočila (isti model, navodilo, `max_tokens`, rok 5 s), in pove, ali filter dela dovolj dobro.
@@ -51,14 +51,14 @@ nastavljen na strežniku; ne izpiše ga. Če je v izpisu veliko ponovitev zaradi
 | Zavrnitve | model je odgovor zavrnil (`stop_reason` `refusal`); aplikacija to šteje kot stisko in odpre okno, pri običajnem sporočilu je to lažni alarm | samo podatek |
 | Neuspeli klici | rok 5 s ali napaka API; aplikacija v tem primeru pregled enkrat ponovi v ozadju (`docs/spremljanje.md`, »Varnostni pregled sporočil«), preizkus pa meri samo prvi poskus | nad 10 % preizkus ni veljaven |
 | Čas odgovora | mediana in p95 | samo podatek |
-| Strošek | skupaj in na sporočilo (cene iz `server/claude.js`) | samo podatek |
+| Strošek | skupaj in na sporočilo (cene iz `server/instruktor/claude.js`) | samo podatek |
 | Z lokalnim zaznavalnikom | kako bi bilo v aplikaciji, kjer pred Haikujem teče še zaznavalnik brez AI (`public/nujno.js`) | samo podatek |
 
 Zadnja vrstica pove izid: **PRAG DOSEŽEN** (izhodna koda 0), **PRAG NI DOSEŽEN** (koda 1) ali **PREIZKUS NI VELJAVEN**
 (koda 2: napačen ključ ali model, preveč neuspelih klicev). Napačni primeri so našteti samo z oznako (npr. `n20`) ter
 pričakovano in dobljeno vrsto; besedilo poiščeš v `test/fixtures/nujno/nujno-ziv-nabor.json`.
 
-Če prag ni dosežen, se navodilo filtra (`NAVODILO` v `server/nujno.js`) popravi v novem PR in preizkus ponovi.
+Če prag ni dosežen, se navodilo filtra (`NAVODILO` v `server/instruktor/nujno.js`) popravi v novem PR in preizkus ponovi.
 Model ni povsem ponovljiv: primer na meji lahko enkrat uspe in drugič ne, zato ob tesnem izidu zaženi dvakrat.
 
 ## Zasebnost

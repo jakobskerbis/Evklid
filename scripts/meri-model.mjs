@@ -1,15 +1,15 @@
 // Čas pravega modela (D6, del »česa nisem preveril«): koliko časa učenec čaka na prvo besedilo in na konec odgovora
-// pri prvem sporočilu v pogovoru, z istim pozivom, orodji in filtrom izpisa kot inštruktor (server/prompt.js,
-// server/chat-settings.js, server/meta.js, server/claude.js streamReply; brez skrite opombe lekcije). Meri oba
+// pri prvem sporočilu v pogovoru, z istim pozivom, orodji in filtrom izpisa kot inštruktor (server/instruktor/prompt.js,
+// server/instruktor/chat-settings.js, server/instruktor/meta.js, server/instruktor/claude.js streamReply; brez skrite opombe lekcije). Meri oba
 // načina: »think« (dijak SŠ z naročnino, usage.chooseMode) in »chat« (brezplačni paket in OŠ). Prvi klic posebej
 // (hladen predpomnilnik poziva), nato mediana ostalih (topel predpomnilnik). Ne piše v bazo, ne ustvari računa in ne
 // šteje v meritve pilota ali porabo aplikacije (vidno samo v konzoli Anthropic); strošek nekaj centov (izpiše ga).
 // Zagon v lupini Renderja (tam je ključ API): node scripts/meri-model.mjs [vprašanj na način, privzeto 5, od 2 do 10]
-import { buildSystemPrompt } from "../server/prompt.js";
-import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/claude.js";
+import { buildSystemPrompt } from "../server/instruktor/prompt.js";
+import { streamReply, isMockMode, modeParams, costUsd, apiErrorCode } from "../server/instruktor/claude.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
-import { SETTINGS_TOOLS } from "../server/chat-settings.js";
-import { createStreamFilter } from "../server/meta.js";
+import { SETTINGS_TOOLS } from "../server/instruktor/chat-settings.js";
+import { createStreamFilter } from "../server/instruktor/meta.js";
 
 if (isMockMode()) {
   console.error("Ni ključa API (preizkusni način): zaženi v lupini Renderja.");

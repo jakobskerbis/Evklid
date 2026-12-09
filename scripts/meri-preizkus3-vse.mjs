@@ -118,7 +118,7 @@ else delete process.env.EVKLID_MONTHLY_BUDGET_USD;
 process.env.EVKLID_LIVE_CHECK_DAILY_USD = "1"; // kot render.yaml
 process.env.EVKLID_LIVE_REVIEW_PER_PUPIL = PREGLED ? "6" : "0";
 process.env.EVKLID_LIVE_REVIEW_OS = "0"; // privzeto aplikacije: OŠ brez pregleda
-process.env.EVKLID_VERIFY_DAILY_USD = "0"; // brez preverjanja kartic s Sonnetom/Opusom (server/verify.js)
+process.env.EVKLID_VERIFY_DAILY_USD = "0"; // brez preverjanja kartic s Sonnetom/Opusom (server/instruktor/verify.js)
 delete process.env.EVKLID_VERIFY_MODELS;
 delete process.env.EVKLID_COMPETITION_DEEP; // tekmovanja kot v aplikaciji (Haiku z razmislekom)
 if (SUHO) {
@@ -128,11 +128,11 @@ if (SUHO) {
 }
 const { openDb } = await import("../server/db.js");
 const { createApp } = await import("../server/app.js");
-const { isMockMode, MODEL_MID } = await import("../server/claude.js");
-const { stripMeta, stripChoices } = await import("../server/meta.js");
+const { isMockMode, MODEL_MID } = await import("../server/instruktor/claude.js");
+const { stripMeta, stripChoices } = await import("../server/instruktor/meta.js");
 const { replyReserveUsd, checkReserveUsd } = await import("../server/poraba/meje-ai.js");
-const { buildSystemPrompt } = await import("../server/prompt.js");
-const { SETTINGS_TOOLS } = await import("../server/chat-settings.js");
+const { buildSystemPrompt } = await import("../server/instruktor/prompt.js");
+const { SETTINGS_TOOLS } = await import("../server/instruktor/chat-settings.js");
 if (isMockMode() && !SUHO) {
   console.error("Ni ključa API (GitHub Actions: manjka skrivnost ANTHROPIC_API_KEY). Brezplačen preizkus: --suho.");
   process.exit(1);
@@ -144,7 +144,7 @@ const vidno = (t) => stripChoices(stripMeta(String(t))).replace(/<<[A-ZČŠŽ_]+
 // Rezerva sporočila (najslabši primer, preden gre klic ven). Privzeto Haiku: prvo sporočilo 0,08 $ (odgovor z razmislekom,
 // popravek in zapis poziva v predpomnilnik), nadaljnja pri Vodenju 0,12 $ (daljša zgodovina); s pregledom + 2× pregled
 // Sonneta. Z nadgradnjami (lokalno): 2× najslabši odgovor Opusa (server/poraba/meje-ai.js) + 2× pregled Sonneta.
-// Varnostni pregled sporočila pred zavrnitvijo (server/nujno.js, na strošek aplikacije, zunaj rezerve odgovora) lahko
+// Varnostni pregled sporočila pred zavrnitvijo (server/instruktor/nujno.js, na strošek aplikacije, zunaj rezerve odgovora) lahko
 // mejo preseže za nekaj desetink centa: zato stalen dodatek 0,01 $ na sporočilo.
 // Nadaljnja sporočila pri Vodenju (napačen korak, »Ne vem.«) lahko sprožijo pregled sodbe koraka s Sonnetom
 // (server/app.js, modelReview; dnevna meja EVKLID_VERDICT_DAILY_USD, kot v aplikaciji), zato še njegova rezerva (pregled #842).

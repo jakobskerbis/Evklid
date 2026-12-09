@@ -1,10 +1,10 @@
-// Premična okna: ukaz inštruktorju »odpri kalkulator« odpre okno brez klica modela (server/chat-settings.js).
+// Premična okna: ukaz inštruktorju »odpri kalkulator« odpre okno brez klica modela (server/instruktor/chat-settings.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { SETTINGS_TOOLS, createSettingsTools, openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";
+import { SETTINGS_TOOLS, createSettingsTools, openWindowIntent, WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
 import { DEVICE_SETTINGS, deviceValue } from "../../public/settings-registry.js";
 
 test("open-window intent: short commands only, right view and calculator mode", () => {

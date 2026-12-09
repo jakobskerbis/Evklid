@@ -12,7 +12,7 @@ import { obrnjenaTabela, oznaciStolpce, vodoravnaTabela } from "../../public/vod
 import { BRAND } from "../brand.js";
 import { dateText } from "../../public/datum.js";
 import { IKONE_HEAD } from "../jedro/ikone.js";
-import { AI_HEAD } from "../ai-oznaka.js";
+import { AI_HEAD } from "../instruktor/ai-oznaka.js";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -397,7 +397,7 @@ const PRIPRAVA = (total) => `
 <script src="/ucbenik-priprava.js"></script>`;
 
 // Skupna lupina strani za tisk (tudi gradiva: povzetek na eni strani, delovni list); css: dodatna pravila.
-// ai: vsebino je ustvarila AI (lekcije »avtor: AI«) → strojno berljiva oznaka v <head> (server/ai-oznaka.js).
+// ai: vsebino je ustvarila AI (lekcije »avtor: AI«) → strojno berljiva oznaka v <head> (server/instruktor/ai-oznaka.js).
 export function shell(title, content, css = "", total = 0, { ai = false } = {}) {
   return `<!doctype html>
 <html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

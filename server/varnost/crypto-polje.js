@@ -124,7 +124,7 @@ export function openFlag(flag, fallback = null) {
   return v === null ? fallback : v.trim();
 }
 
-// Pregled oznake (events.pregled, server/stiska-obvestilo.js): vrsta varnostnega okna ob stiski in čas, ko je skrbnik
+// Pregled oznake (events.pregled, server/instruktor/stiska-obvestilo.js): vrsta varnostnega okna ob stiski in čas, ko je skrbnik
 // oznako pregledal. Zapiše se ob vsaki oznaki razen »none« (ne samo ob stiski) in je dopolnjen na PREGLED_PAD znakov,
 // zato se iz baze po prisotnosti ali dolžini ne vidi, katera oznaka je stiska ali je bila pregledana.
 export const PREGLED_PAD = 96;
@@ -252,12 +252,12 @@ export const SEALED = [
   // oznak 90 dni: server/varnost/zasebnost.js RETENTION.flagDays.
   // pad: dopolnitev pred šifriranjem (sealFlag); clearIf: ob stiski se ob selitvi pobriše tudi tema (kot v addEvent).
   { table: "events", cols: ["flag"], where: "flag <> 'none'", pad: FLAG_PAD, clearIf: { value: "distress", cols: ["topic", "topic_id"] } },
-  // Pregled oznake (vrsta okna ob stiski, pregledano_ob; server/stiska-obvestilo.js), dopolnjen kot oznaka.
+  // Pregled oznake (vrsta okna ob stiski, pregledano_ob; server/instruktor/stiska-obvestilo.js), dopolnjen kot oznaka.
   { table: "events", cols: ["pregled"], where: "pregled IS NOT NULL", pad: PREGLED_PAD, label: "events.pregled" },
-  // Ustni izpit (server/ustno-api.js): odgovori učenca s citati njegovih besed (K-13, 26. 11. 2026).
+  // Ustni izpit (server/orodja/ustno-api.js): odgovori učenca s citati njegovih besed (K-13, 26. 11. 2026).
   { table: "ustno_seje", cols: ["stanje"] },
   // Šifrirane vrednosti v kv (K-13): čakajoča obvestila ob stiski in čas zadnjega obvestila staršem
-  // (server/stiska-obvestilo.js), števci varnostnega pregleda (server/nujno.js STEVCI_KV). Ostali ključi v kv niso
+  // (server/instruktor/stiska-obvestilo.js), števci varnostnega pregleda (server/instruktor/nujno.js STEVCI_KV). Ostali ključi v kv niso
   // šifrirani in jih ta vrstica ne zajame. Nov šifriran ključ v kv dodaj sem (test/varnost/sifrirano-vse.test.js).
   { table: "kv", cols: ["value"], where: `key IN (${SEALED_KV.map((k) => `'${k}'`).join(", ")})`, label: "kv (stiska, nujno)" },
 ];

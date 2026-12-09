@@ -1,12 +1,12 @@
 // Klic Claude API (pretakanje), izbira modela, strošek, preizkusni način.
-import "./env.js";
+import "../env.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { systemBlocks } from "./prompt.js";
 import { isHiddenNote } from "./skrite-opombe.js";
 import { mockToolCall, mockToolText } from "./chat-settings.js";
 // Zgornja meja vhoda ob prekinitvi pred message_start (krožni uvoz: meje-ai.js uporablja claude.js le v funkcijah).
-import { systemTokens, messageTokens } from "./poraba/meje-ai.js";
-import { jeProdukcija } from "./varnost/crypto-polje.js";
+import { systemTokens, messageTokens } from "../poraba/meje-ai.js";
+import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 
@@ -226,8 +226,8 @@ export const isPreamble = (s) => {
 };
 
 // onPhase("think"): model je začel razmišljati (prvi blok razmišljanja, preden je kaj besedila); odjemalec pokaže
-// »Razmišljam …«. noThinking: klic brez razmišljanja (samo Haiku, poskus EVKLID_HITRI_KORAK, server/hitri-korak.js).
-// Rezultat ima timing: { thinking, firstThinkMs, firstTextMs, totalMs } od začetka klica (server/casi-odgovora.js).
+// »Razmišljam …«. noThinking: klic brez razmišljanja (samo Haiku, poskus EVKLID_HITRI_KORAK, server/instruktor/hitri-korak.js).
+// Rezultat ima timing: { thinking, firstThinkMs, firstTextMs, totalMs } od začetka klica (server/instruktor/casi-odgovora.js).
 export async function streamReply({ system, messages, deep = false, mode = deep ? "deep" : "chat", onText, onRetract = null, onPhase = null, noThinking = false, signal, tools = null, onToolUse = null, quick = null, canRound = null, fallback = true, idleMs = mirovanjeMs(process.env, mode) }) {
   const { model, effort, max_tokens } = modeParams(mode);
   if (isMockMode()) return mockReply({ messages, onText, onPhase, signal, model, onToolUse: tools?.length ? onToolUse : null });
@@ -245,7 +245,7 @@ export async function streamReply({ system, messages, deep = false, mode = deep 
     // sporočilu se prebere iz predpomnilnika za ~10 % cene.
     cache_control: { type: "ephemeral" },
   };
-  // Kratko opravilo (npr. povzetek pogovora, server/povzetek.js): brez razmišljanja, z manj izhoda in
+  // Kratko opravilo (npr. povzetek pogovora, server/instruktor/povzetek.js): brez razmišljanja, z manj izhoda in
   // brez predpomnilnika (prompt se ne ponovi, zapis bi le stal).
   if (quick) {
     Object.assign(params, quickParams(model), { max_tokens: Math.min(max_tokens, quick.maxTokens || max_tokens) });
@@ -461,7 +461,7 @@ function lastUserText(messages) {
   const last = messages[messages.length - 1];
   if (!last) return "";
   if (typeof last.content === "string") return last.content;
-  // Skriti opombi s preverjenim rezultatom (server/live-check.js) in pole (server/paper-context.js) nista del učenčevega besedila.
+  // Skriti opombi s preverjenim rezultatom (server/live-check.js) in pole (server/instruktor/paper-context.js) nista del učenčevega besedila.
   return last.content
     .filter((b) => b.type === "text" && !isHiddenNote(b.text))
     .map((b) => b.text)
@@ -491,7 +491,7 @@ function mockAnswer(userText) {
       '<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=0>>'
     );
   }
-  // Orodja aplikacije (server/odpri.js): poskus, 3D, graf in skica pod odgovorom.
+  // Orodja aplikacije (server/instruktor/odpri.js): poskus, 3D, graf in skica pod odgovorom.
   if (/poka[žz]i (mi )?(poskus|v 3d|graf|skic)/.test(t)) {
     return (
       "*(Preizkusni način.)*\n\nPri prostem padu vsa telesa padajo z enakim pospeškom, če ni zračnega upora. Kaj misliš: kaj bo prej na tleh, težja ali lažja kroglica?\n" +
@@ -518,7 +518,7 @@ async function mockReply({ messages, onText, onPhase = null, signal, model, onTo
   onPhase?.("think"); // kot pravi model: najprej razmišlja (odjemalec pokaže »Razmišljam …«)
   let text = null;
   let toolCalls = 0;
-  // Nastavitve iz klepeta tudi brez ključa (najpogostejše prošnje, glej server/chat-settings.js).
+  // Nastavitve iz klepeta tudi brez ključa (najpogostejše prošnje, glej server/instruktor/chat-settings.js).
   const call = onToolUse ? mockToolCall(lastUserText(messages), !!onToolUse.hasPending?.()) : null;
   if (call) {
     const r = await onToolUse(call.name, call.input);

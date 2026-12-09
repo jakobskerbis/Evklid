@@ -14,7 +14,7 @@ export const SUMMARY_HEAD = `<${TAG}>`;
 const TIMEOUT_MS = 8000;
 // Skrite opombe v učenčevih sporočilih (pola z našo rešitvijo, preverjen račun) ne gredo v povzetek,
 // sicer bi rešitev prišla v besedilo, ki ga inštruktor bere kot zgodovino.
-// (server/skrite-opombe.js)
+// (server/instruktor/skrite-opombe.js)
 // Neuspel poskus za ta rez (napaka, zavrnitev, časovna omejitev): do naslednjega reza ne poskusimo znova,
 // da učenec ne čaka in ne plačuje vsake poteze. Le v pomnilniku (ob ponovnem zagonu en nov poskus).
 const failures = new WeakMap();
@@ -104,7 +104,7 @@ export async function summarizedHistory({ store, conversationId, fullHistory, hi
     failedAt.delete(conversationId);
     return withSummary(history, summary);
   } catch (e) {
-    // Prekinjen povzetek (TIMEOUT_MS, zaprta aplikacija) je že plačan: delna poraba (server/claude.js) gre v porabo.
+    // Prekinjen povzetek (TIMEOUT_MS, zaprta aplikacija) je že plačan: delna poraba (server/instruktor/claude.js) gre v porabo.
     if (e?.usage) log?.({ usage: e.usage, model: e.model });
     fail();
     return stale;

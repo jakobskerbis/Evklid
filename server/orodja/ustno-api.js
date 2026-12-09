@@ -2,22 +2,22 @@
 // vidi in lahko popravi. Strošek gre skozi iste meje AI kot inštruktor (server/poraba/usage.js hold, server/poraba/meje-ai.js),
 // spraševanje šteje kot USTNO_QUESTIONS vprašanj na dan (accounts: brezplačni paket 3 od 10). Ne gre v lige, učitelj
 // ga ne vidi; prepis se hrani kot pogovor (šifrirano, kot drugi pogovori). Ugovor »Ne strinjam se« gre v prijave napak.
-import { AI_JSON } from "./ai-oznaka.js";
-import { recordUstno } from "./napredek/weaknesses.js";
-import { getTopic, pathKeyFor } from "./vsebina/curriculum.js";
-import { loadLesson } from "./vsebina/textbook.js";
-import { hasGenerator } from "./practice/index.js";
-import { lessonForQuestion } from "./lekcija-za-vprasanje.js";
-import { cleanText } from "./accounts/settings.js";
-import { seal, sealJson, unsealJson } from "./varnost/crypto-polje.js";
-import { callMaxUsd } from "./poraba/meje-ai.js";
-import { lokalnaVrsta, nujnoZa } from "./nujno.js";
-import { audit } from "./varnost/dnevnik-dostopov.js";
-import { speakMarkdown, govorMp3, glasUrl } from "./vsebina/govor.js";
+import { AI_JSON } from "../instruktor/ai-oznaka.js";
+import { recordUstno } from "../napredek/weaknesses.js";
+import { getTopic, pathKeyFor } from "../vsebina/curriculum.js";
+import { loadLesson } from "../vsebina/textbook.js";
+import { hasGenerator } from "../practice/index.js";
+import { lessonForQuestion } from "../instruktor/lekcija-za-vprasanje.js";
+import { cleanText } from "../accounts/settings.js";
+import { seal, sealJson, unsealJson } from "../varnost/crypto-polje.js";
+import { callMaxUsd } from "../poraba/meje-ai.js";
+import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
+import { speakMarkdown, govorMp3, glasUrl } from "../vsebina/govor.js";
 import {
   pickQuestions, publicQuestion, forSpeech, gradeUser, reviewUser, callModel, pointsFrom, resultStatus, score, better, cleanFollowup, cleanFeedback,
   GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_MODEL, USTNO_REVIEW_MODEL, GRADE_MAX_TOKENS, REVIEW_MAX_TOKENS, USTNO_QUESTIONS, COUNTS, MAX_ANSWER, MAX_APPEALS, POINTS,
-} from "./orodja/ustno.js";
+} from "./ustno.js";
 
 const bytes = (s) => Buffer.byteLength(String(s ?? ""), "utf8");
 // Rezerva klica: vhod = bajti (zgornja meja žetonov), izhod = max_tokens (server/poraba/meje-ai.js).
@@ -313,7 +313,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     const next = !dodatno && rec.dodatno ? `Dodatno vprašanje: ${rec.dodatno}` : qs[i + 1] ? `Vprašanje ${i + 2} od ${qs.length}: ${qs[i + 1].besedilo}` : "";
     addMsg(row.conversation_id, "assistant", [feedbackText(q, { ...out, points: rec.points }), next].filter(Boolean).join("\n\n"));
     res.json({
-      // podporni metapodatki: oceno ali razlago je napisala AI (model ali pregled »napačno«; server/ai-oznaka.js)
+      // podporni metapodatki: oceno ali razlago je napisala AI (model ali pregled »napačno«; server/instruktor/ai-oznaka.js)
       ...((!skip && answer && modelKps.length) || rec.points.some((p) => p.reviewed) ? AI_JSON : {}),
       tocke: out.tocke,
       max: out.max,

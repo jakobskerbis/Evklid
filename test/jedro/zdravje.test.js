@@ -8,7 +8,7 @@ import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { createZdravje, vrstaNapakeAi, razlogiAlarma, ZAPORED, NAJVEC_NA_DAN, NAJVEC_OPOMNIKOV } from "../../server/jedro/zdravje.js";
-import { apiErrorCode } from "../../server/claude.js";
+import { apiErrorCode } from "../../server/instruktor/claude.js";
 import { presojaStanja } from "../../scripts/straza.mjs";
 
 const ENV = { EVKLID_ADMIN_EMAILS: "lastnik@example.com", NODE_ENV: "test" };
@@ -259,7 +259,7 @@ test("alarm: kratke kode za vsako okvaro, prazno ko je vse v redu", () => {
   assert.deepEqual(razlogiAlarma({ ...ok, pomnilnik: { najvecDelez: 90, opozorilo: 85 } }, { now }), ["pomnilnik"]);
   assert.deepEqual(razlogiAlarma({ ...ok, zagoni: { zadnji: "2026-11-21T09:30:00Z" } }, { now }), ["zagon"]);
   assert.deepEqual(razlogiAlarma({ ...ok, zagoni: { zadnji: "2026-11-21T08:30:00Z" } }, { now }), [], "po eni uri samo še števec");
-  // Varnostni pregled sporočil (U1, j 26. 11.): izklopljen ali nepregledano sporočilo v zadnji uri (server/nujno.js
+  // Varnostni pregled sporočil (U1, j 26. 11.): izklopljen ali nepregledano sporočilo v zadnji uri (server/instruktor/nujno.js
   // varnostStanje izračuna nepregledanoZadnjoUro; starejše od ure je false, test v nujno-ponovitev.test.js).
   const vp = (o) => ({ vklopljen: true, danes: { rok: 0, napaka: 0, nepregledano: 0 }, zadnjeNepregledano: null, nepregledanoZadnjoUro: false, ...o });
   assert.deepEqual(razlogiAlarma({ ...ok, varnostniPregled: vp() }, { now }), []);

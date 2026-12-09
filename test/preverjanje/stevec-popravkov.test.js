@@ -7,10 +7,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 import { Usage } from "../../server/poraba/usage.js";
 import { SKIP_KV, noteReviewSkip, codeFindings, presolve } from "../../server/live-check.js";
-import { stripMeta } from "../../server/meta.js";
+import { stripMeta } from "../../server/instruktor/meta.js";
 import { STATS_KV, FIX_KINDS, FIX_OUTCOMES, noteClaimStats, noteFixOutcome, countersReport } from "../../server/racun.js";
 import { casAvailable } from "../../server/cas.js";
 
@@ -237,7 +237,7 @@ async function run({ settings = {}, answers, msgs, fix = FIX, meja = null, revie
     if (fix?.abort) {
       fixStart.resolve();
       await onAbort(signal);
-      if (fix.abort === "throw") throw abortErr({ usage: { input_tokens: 50, output_tokens: 5 }, model }); // delna poraba, kot server/claude.js
+      if (fix.abort === "throw") throw abortErr({ usage: { input_tokens: 50, output_tokens: 5 }, model }); // delna poraba, kot server/instruktor/claude.js
       return reply(fix.abort === "block" ? FIX : "OK");
     }
     return reply(fix);

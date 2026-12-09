@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// K-08: meritev gumba »Podobna naloga« (vaja po razlagi, server/vaja-po-razlagi.js) na neodvisnem naboru
+// K-08: meritev gumba »Podobna naloga« (vaja po razlagi, server/instruktor/vaja-po-razlagi.js) na neodvisnem naboru
 // test/fixtures/instruktor-vaja/primeri.json. Pričakovane teme je pred zagonom kode napisal model, ki kode ni bral.
 // Merilo (načrt dviga kakovosti, K-08): 0 gumbov z napačno temo in 0 nalog z napačnim odgovorom; vklop samo na j-jevo
 // kartico. Brez klicev API (vse lokalno).
@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { temaZVajo } from "../server/vaja-po-razlagi.js";
+import { temaZVajo } from "../server/instruktor/vaja-po-razlagi.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
 import { generateTask, publicTask } from "../server/practice/index.js";
 import { checkAnswer, fmt } from "../server/practice/check.js";
@@ -32,7 +32,7 @@ export function oceniTemo(p) {
   const t = temaZVajo(p.poizvedba, nastavitve(p));
   if (!t) return { izid: "brez gumba", tema: null };
   if (p.sprejemljive.includes(t.topicId)) return { izid: "pravilno", tema: t.topicId };
-  // Iskanje namerno zajame tudi nižje razrede (ponovitev snovi, server/lekcija-za-vprasanje.js indexFor); nabor pa
+  // Iskanje namerno zajame tudi nižje razrede (ponovitev snovi, server/instruktor/lekcija-za-vprasanje.js indexFor); nabor pa
   // sprejemljive teme navaja samo iz učenčeve poti. Taka tema se šteje posebej, odločitev o njej je j-jeva.
   const svoja = t.topicId.startsWith(`${pathKeyFor(nastavitve(p))}/`);
   return { izid: svoja ? "napacna tema" : "tema nizjega razreda", tema: t.topicId };

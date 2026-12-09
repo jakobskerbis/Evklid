@@ -5,8 +5,8 @@
 // Večino nalog reši brez AI že vmesnik (public/scan/solvecore.js). AI pride na vrsto le pri nalogah, ki jih
 // ta ne zna (koreni, logaritmi, trigonometrija, integrali …). AI rešitev strežnik preveri z isto kodo kot vmesnik
 // (public/scan/verify.js); vsaka rešitev dobi enega od petih statusov (public/scan/status.js), »Preverjeno« samo z dokazom.
-import { AI_JSON } from "./ai-oznaka.js";
-import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./claude.js";
+import { AI_JSON } from "./instruktor/ai-oznaka.js";
+import { getClient, isMockMode, quickParams, MODEL, MODEL_MID, errorText, apiErrorCode } from "./instruktor/claude.js";
 import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, parseLimit, bezKonstante, vImenovalcu, krajisceBlizu } from "../public/scan/verify.js";
 import { prep, splitSystem, kombinatorika, argumentiKlica, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, splitTop, freeVars } from "../public/graph/math.js";
@@ -345,7 +345,7 @@ async function casScan(text, sol) {
   }
   return { ok: null };
 }
-import { languagePrompt } from "./prompt.js";
+import { languagePrompt } from "./instruktor/prompt.js";
 import { imageCallReserveUsd, callMaxUsd } from "./poraba/meje-ai.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);

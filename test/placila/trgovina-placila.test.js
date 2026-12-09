@@ -532,7 +532,7 @@ test("payp.inApp: brez napotka v brskalnik, v vseh jezikih vmesnika", () => {
 });
 
 test("allowance.buy: obvestilo o porabi v aplikaciji iz trgovine brez gumba za dokup, na spletu z njim", async () => {
-  const { costUsd, modeParams } = await import("../../server/claude.js");
+  const { costUsd, modeParams } = await import("../../server/instruktor/claude.js");
   const model = modeParams("chat").model;
   const tokens = Math.round(0.02 / costUsd(model, { output_tokens: 1 }));
   process.env.EVKLID_AI_GUARANTEE_FAKS_USD = process.env.EVKLID_AI_GUARANTEE_OS_USD = "0.2575";

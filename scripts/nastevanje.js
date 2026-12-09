@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Najde (in s --popravi popravi) naštevanja števil z decimalno vejico, ločena z vejico:
-// »1,5, 2 ali 2,99« → »1,5; 2 ali 2,99« (server/nastevanje.js; j, 6. 11. 2026).
+// »1,5, 2 ali 2,99« → »1,5; 2 ali 2,99« (server/preverjanje/nastevanje.js; j, 6. 11. 2026).
 //   node scripts/nastevanje.js                 # slovenske vsebine (lekcije, gradiva, formule, izpiti, razlage)
 //   node scripts/nastevanje.js --popravi [poti] # popravi .md in .json; .js samo izpiše (popravi ročno)
 // Vsak zadetek preglej: popravek je podpičje samo med elementi naštevanja, ki stojijo ob številu.
@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { najdiNastevanja, popraviNastevanja } from "../server/nastevanje.js";
+import { najdiNastevanja, popraviNastevanja } from "../server/preverjanje/nastevanje.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fix = process.argv.includes("--popravi");

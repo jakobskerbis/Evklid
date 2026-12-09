@@ -131,7 +131,7 @@ priključen nikamor v aplikacijo; uporaba (skener, rešitve generatorjev) je nas
 [--strogo]` (brez modela AI, z SymPy okoli 10 s) da vsakemu generatorju nalog status. Za vsak generator vzame naloge
 ravni 1–3 s semeni 1…N (prva tema generatorja) in v vsaki rešitvi preveri tri vrste trditev:
 
-- **račun**: formula z relacijo, kot v popisu PV-04 (`server/lesson-math.js`, `server/lesson-identity.js`);
+- **račun**: formula z relacijo, kot v popisu PV-04 (`server/lesson-math.js`, `server/preverjanje/lesson-identity.js`);
 - **korak**: zaporedni enačbi ali neenačbi z isto edino neznanko v »čistih« vrsticah (same formule, ločene z vejico ali
   »ali«), prevedeni iz TeX brez izgube (`\pm`, indeksi, besedilo, funkcije f(5) ostanejo zunaj), gredo skozi ukaz
   SymPy `korak` (PV-06). Formule v vrstici, povezane z »ali«, in zaporedni kandidati `x = 9`, `x = -3` so ena trditev;
@@ -474,7 +474,7 @@ tam dobijo status. Za vnaprej znano vsebino (razlaga lekcij, »Preveri se«, re�
 rešitvami in točkovniki, rešitve generatorjev na ravneh 1–3 s semenom 1, tekmovalne naloge, fakultetne lekcije)
 zašteje formule z relacijo in status, ki ga dajo obstoječi preverjevalniki, uporabljeni na vsaki formuli posebej:
 preračun `server/lesson-math.js` (numerično, delno, napaka), preizkus identitet z naključnimi števili
-`server/lesson-identity.js` (le potrditev: numerično), za RACUN SymPy z načinom ali kemijski preizkus. Ostale so
+`server/preverjanje/lesson-identity.js` (le potrditev: numerično), za RACUN SymPy z načinom ali kemijski preizkus. Ostale so
 nepreverjene. Namerno napačne trditve (»Pogoste napake«, napačne možnosti in njihova pojasnila ~ v »Preveri se«,
 `mistake` in napačne izbire na polah) in vprašanja (?) so izločeni in našteti posebej. Stolpec »Preverjanje danes«
 pove, kaj od tega preračuna CI ob vsaki spremembi (koraki rešitev generatorjev in računi v »Preveri se«

@@ -148,9 +148,9 @@ Aplikacija je en proces Node z bazo v eni datoteki, zato potrebuje gostovanje s 
 ```
 prompts/system_prompt.md   sistemski prompt: stalni del (predpomnjen), pod oznako EVKLID:NASTAVITVE {nastavitve} učenca
 server/app.js              API in klepet (SSE)
-server/claude.js           klic Claude API + preizkusni način
-server/meta.js             branje/odstranjevanje META, filter za pretakanje
-server/prompt.js           sestavljanje prompta iz nastavitev
+server/instruktor/claude.js           klic Claude API + preizkusni način
+server/instruktor/meta.js             branje/odstranjevanje META, filter za pretakanje
+server/instruktor/prompt.js           sestavljanje prompta iz nastavitev
 server/napredek/weaknesses.js       zaznavanje šibkih točk
 server/db.js               SQLite (učenci, pogovori, sporočila, dogodki, naloge, XP, poraba)
 server/curriculum*.js      učne poti po učnem načrtu (osnutek, naj ga pregleda učitelj)

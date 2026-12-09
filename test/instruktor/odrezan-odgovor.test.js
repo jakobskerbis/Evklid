@@ -1,4 +1,4 @@
-// Odrezan odgovor (P1-2, j 26. 11. 2026, server/odrezan-odgovor.js): ob stop_reason »max_tokens« en klic nadaljevanja
+// Odrezan odgovor (P1-2, j 26. 11. 2026, server/instruktor/odrezan-odgovor.js): ob stop_reason »max_tokens« en klic nadaljevanja
 // brez razmisleka; besedilo, poraba in META iz obeh klicev skupaj. Spet odrezano, napaka ali brez prostora pod mejo AI:
 // vidna opomba »nadaljuj«, nikoli drugi klic nadaljevanja. Model je lažen (streamFn), API se ne kliče.
 import test from "node:test";
@@ -7,8 +7,8 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { Usage } from "../../server/poraba/usage.js";
-import { costUsd } from "../../server/claude.js";
-import { CONTINUE_INSTRUCTION, continuationMessages, cutNote, continueCut, seam, mergeContinuation } from "../../server/odrezan-odgovor.js";
+import { costUsd } from "../../server/instruktor/claude.js";
+import { CONTINUE_INSTRUCTION, continuationMessages, cutNote, continueCut, seam, mergeContinuation } from "../../server/instruktor/odrezan-odgovor.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import SL from "../../public/i18n/sl.js";
 

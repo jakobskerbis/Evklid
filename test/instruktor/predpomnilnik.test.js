@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { costUsd, addUsage } from "../../server/claude.js";
+import { costUsd, addUsage } from "../../server/instruktor/claude.js";
 
 test("cost: 1-hour cache writes cost 2× input, 5-minute writes 1.25×, and survive summing tool rounds", () => {
   const u = { cache_creation_input_tokens: 1_000_000, cache_creation: { ephemeral_5m_input_tokens: 0, ephemeral_1h_input_tokens: 1_000_000 } };
