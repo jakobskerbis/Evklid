@@ -15,6 +15,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
+import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE } from "./naloga.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
@@ -367,7 +368,7 @@ function resena(zapis, x) {
 export async function sodbaCas(text, opts = {}) {
   const t0 = Date.now();
   const rok = t0 + (opts.proracunMs ?? PRORACUN_MS());
-  const cas = casKlic(opts.cas || casCheck, rok);
+  const cas = casKlic(zJedrom(opts.cas || casCheck), rok);
   const besedilo = String(text || "").replace(/−/g, "-");
   if (!besedilo.trim() || besedilo.length > 1500) return null;
   const n = opts.n || prepoznajNalogo(opts.naloga || "");
