@@ -5,8 +5,8 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { ensureKnowledgeTables } from "./zbirke.js";
 import { isLocalRequest, purgeOldWishes } from "../pilot/feedback.js";
-import { unseal } from "../crypto-polje.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { unseal } from "../varnost/crypto-polje.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 
 export function ensureAvatarTables(db) {
   ensureKnowledgeTables(db); // predmeti za znanje (server/igre/zbirke.js) so tudi del inventarja
@@ -164,7 +164,7 @@ export function mountAvatar(app, avatars, { loadStudent, trendsFile = null }) {
     const wishes = avatars.db
       .prepare("SELECT ideas, lang, date(created_at) AS day FROM feedback WHERE kind = 'cosmetics' AND ideas IS NOT NULL AND ideas != '' ORDER BY id DESC LIMIT 500")
       .all()
-      // ideas je šifrirano (server/crypto-polje.js); prazna želja je zašifrirana kot neprazen niz.
+      // ideas je šifrirano (server/varnost/crypto-polje.js); prazna želja je zašifrirana kot neprazen niz.
       .map((r) => ({ text: unseal(r.ideas, ""), lang: r.lang || null, day: r.day }))
       .filter((w) => w.text);
     const admin = !!req.parent?.is_admin && !exportTokenOk(req);

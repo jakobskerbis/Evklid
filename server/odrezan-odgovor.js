@@ -67,7 +67,7 @@ export function mergeContinuation(first, cont, text = cont.text) {
  * Nadaljuje odgovor, ki se je končal na meji izhoda (največ en dodaten klic).
  * @param first rezultat streamFn
  * @param o.streamFn, o.args isti klic kot prvi (system, messages, mode, tools, onText, signal …)
- * @param o.reserveUsd(messages) najvišji strošek nadaljevanja; o.hold rezervacija zahteve (take/settle, server/usage.js)
+ * @param o.reserveUsd(messages) najvišji strošek nadaljevanja; o.hold rezervacija zahteve (take/settle, server/poraba/usage.js)
  * @param o.costOf(model, usage) dejanski strošek klica: po uspehu ostane rezerviran (sprosti ga klicatelj po zapisu)
  * @param o.onLost(err) zapis porabe neuspelega nadaljevanja (ne ob prekinitvi: ta gre v zunanji catch)
  * @returns rezultat (pri neuspehu ali brez prostora prvi, s stopReason »max_tokens« → opomba); contCostUsd: strošek

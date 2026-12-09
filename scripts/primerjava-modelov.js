@@ -39,10 +39,10 @@ import { buildSystemPrompt } from "../server/prompt.js";
 import { stripMeta as stripMetaBlocks } from "../server/meta.js";
 import { DEFAULT_SETTINGS } from "../server/accounts/settings.js";
 import { streamReply, modeParams, costUsd, getClient, isMockMode, MODEL_DEEP } from "../server/claude.js";
-import { getTopic, getPath, learningPathPrompt } from "../server/curriculum.js";
-import { lessonSummaryForPrompt } from "../server/textbook.js";
-import { EUR_PER_USD } from "../server/usage.js";
-import { PROGRAMS } from "../server/university-data.js";
+import { getTopic, getPath, learningPathPrompt } from "../server/vsebina/curriculum.js";
+import { lessonSummaryForPrompt } from "../server/vsebina/textbook.js";
+import { EUR_PER_USD } from "../server/poraba/usage.js";
+import { PROGRAMS } from "../server/vsebina/university-data.js";
 import { vpisiVKnjigo, knjigaFile } from "../server/pilot/meritev-po-objavi.js";
 import { runChecked, summarize, writeMeasurement, measurementError, examplesOf, CONDITIONS, MIN_PRIMERI, GRADER_FINAL_RULE, parseGrade } from "./meritev-natancnosti.js";
 

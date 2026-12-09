@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Preveri liste s formulami (content/formulas/*.md): vsak razdelek ima blok :::simboli z vrstico
-// za vsako črko iz svojih formul in brez pomenov iz drugega predmeta (server/lesson-check.js).
+// za vsako črko iz svojih formul in brez pomenov iz drugega predmeta (server/vsebina/lesson-check.js).
 // Uporaba: node scripts/formule-simboli.js [MAT-OS …]   (brez argumentov: vsi listi)
 import fs from "node:fs";
 import path from "node:path";
-import { FORMULAS_DIR } from "../server/textbook.js";
-import { checkFormulaSheet } from "../server/lesson-check.js";
+import { FORMULAS_DIR } from "../server/vsebina/textbook.js";
+import { checkFormulaSheet } from "../server/vsebina/lesson-check.js";
 
 const keys = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(FORMULAS_DIR).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
 let bad = 0;

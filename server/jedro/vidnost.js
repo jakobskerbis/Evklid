@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BRAND } from "../brand.js";
-import { PAPERS_SI } from "../exam-papers-si.js";
+import { PAPERS_SI } from "../izpiti/exam-papers-si.js";
 import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "../accounts/plans.js";
 import { personalDailyQuestions } from "../placila/pravice.js";
 import { icon } from "../../public/icons.js";
@@ -22,8 +22,8 @@ import { latestMeasurement, measurementError, pctText, slDate } from "../../scri
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, "..", "..", "public");
 
-// Izpiti za llms.txt: povezave na pretekle izpite RIC (server/exam-papers-si.js) in naši izpiti v slogu preteklih
-// (content/exam-papers, server/our-papers.js: naloge niso prepisane, ista zgradba, rešitev in razlaga za vsak del).
+// Izpiti za llms.txt: povezave na pretekle izpite RIC (server/izpiti/exam-papers-si.js) in naši izpiti v slogu preteklih
+// (content/exam-papers, server/izpiti/our-papers.js: naloge niso prepisane, ista zgradba, rešitev in razlaga za vsak del).
 // Zunanji pomočniki AI so 21. 11. 2026 pisali, da je pri maturi in NPZ boljša druga aplikacija, ker »je učena na
 // preteklih maturah«; številke iz vsebine povedo, kaj ima Evklid.
 function izpitnePole() {

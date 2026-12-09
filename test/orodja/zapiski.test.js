@@ -10,7 +10,7 @@ import {
   pageLimit, STRANI, takePage, pagesUsed, cleanNoteText, wrapNotes, cleanRead, cleanCards, cleanReview, makeCards, parsePages, topicsForNotes, quizFor,
   CARDS_SYSTEM, READ_PROMPT, REVIEW_SYSTEM, reviewReserveUsd,
 } from "../../server/orodja/zapiski.js";
-import { isEncrypted } from "../../server/crypto-polje.js";
+import { isEncrypted } from "../../server/varnost/crypto-polje.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 

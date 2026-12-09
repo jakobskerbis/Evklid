@@ -1,16 +1,16 @@
-// Šibke točke iz vseh virov (server/weaknesses.js, j 2026-11-04): klepet, Vadnica, igre, učbenik, pole,
+// Šibke točke iz vseh virov (server/napredek/weaknesses.js, j 2026-11-04): klepet, Vadnica, igre, učbenik, pole,
 // kartice in kviz gredo pod isto temo učne poti; seznam je enak za inštruktorja, Napredek, delovni list in igre.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { recordSkill, skillStats, weakTopicsFor, weaknessesForPrompt, topicIdFor, topicForGame, paperTopics, GAME_MAX } from "../../server/weaknesses.js";
+import { recordSkill, skillStats, weakTopicsFor, weaknessesForPrompt, topicIdFor, topicForGame, paperTopics, GAME_MAX } from "../../server/napredek/weaknesses.js";
 import { topicForName } from "../../server/lekcija-za-vprasanje.js";
-import { loadLesson } from "../../server/textbook.js";
-import { loadOurPaper, ourPaperIds } from "../../server/our-papers.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
+import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";
 import { weakFor, migrateGameDays } from "../../server/igre/games.js";
-import { weakTopicIds } from "../../server/gradiva.js";
+import { weakTopicIds } from "../../server/vsebina/gradiva.js";
 import { sourceWords } from "../../server/accounts/weekly.js";
 
 const S8 = { subject: "MAT", curriculum_level: "8. razred", school_system: "SI" };

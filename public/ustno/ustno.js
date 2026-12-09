@@ -72,7 +72,7 @@ export const speechOk = () => typeof window !== "undefined" && !!(window.SpeechR
 const recLang = () => (currentLang() === "sl" ? "sl-SI" : locale());
 
 // --- branje na glas ---
-// 1. Slovenski glas strežnika (server/govor.js govorMp3, odprt glas Piper): MP3 vprašanja te seje, na vseh napravah enak.
+// 1. Slovenski glas strežnika (server/vsebina/govor.js govorMp3, odprt glas Piper): MP3 vprašanja te seje, na vseh napravah enak.
 //    Glas naprave slovenščino pozna skoraj samo v Edgu; Chrome, aplikacija za Android in iPhone ga nimajo (j, 19. 11.).
 // 2. Glas naprave (speechSynthesis), ko strežnik glasu nima (lokalno) ali ni povezave. 3. Obvestilo »ni glasu«.
 // En sam <audio> za vse branje: dotik v oknu ga odklene (iPhone in WebView v aplikaciji dovolita predvajanje brez

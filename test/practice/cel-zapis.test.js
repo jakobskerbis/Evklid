@@ -9,7 +9,7 @@ import { checkAnswer } from "../../server/practice/check.js";
 import { GENERATORS } from "../../server/practice/index.js";
 import { makeRng } from "../../server/practice/rng.js";
 import { openDb } from "../../server/db.js";
-import { Progress } from "../../server/progress.js";
+import { Progress } from "../../server/napredek/progress.js";
 import SL from "../../public/i18n/sl.js";
 import fs from "node:fs";
 

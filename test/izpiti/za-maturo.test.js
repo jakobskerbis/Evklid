@@ -2,8 +2,8 @@
 // ena naloga = en korak lekcije, ustno vprašanje iz bloka »:::premisli« gre v »Vprašaj me«.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkLessonSource } from "../../server/lesson-check.js";
-import { hideSolutions, parseLesson } from "../../server/textbook.js";
+import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
+import { hideSolutions, parseLesson } from "../../server/vsebina/textbook.js";
 import { lessonSteps } from "../../public/lesson-steps.js";
 import { lessonQuestions } from "../../server/orodja/ustno.js";
 

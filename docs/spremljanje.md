@@ -22,7 +22,7 @@ Tri poti, neodvisne ena od druge:
 | Strežnik ne odgovori (`/healthz`) | **UptimeRobot** (ne Straža): e-pošta v ~5 min | – |
 | Strežnik ne odgovori ali vrne napako (`/healthz`, domača stran, `app.js`, atlas, `/api/config`) | da, ob vsakem zagonu, dokler traja | – |
 | Strošek AI danes (UTC) nad `EVKLID_OPOZORILO_AI_USD` (privzeto 3 $) | da, prvo uro po preseganju (in prvo uro po drugem e-mailu) | da, z zneskom; drugič istega dne pri 3-kratniku meje |
-| Nočni preizkus obnove iz kopije ni uspel (4.30–8.00) | da, prvo uro po preizkusu (ne ob prehodni napaki, ki jo strežnik čez 10 min ponovi) | da, enkrat na dan, z razlogom (`server/kopije-preveri.js`) |
+| Nočni preizkus obnove iz kopije ni uspel (4.30–8.00) | da, prvo uro po preizkusu (ne ob prehodni napaki, ki jo strežnik čez 10 min ponovi) | da, enkrat na dan, z razlogom (`server/varnost/kopije-preveri.js`) |
 | Nova oznaka stiske (inštruktor `flag=distress`; `server/stiska-obvestilo.js`) | – | da, takoj; v nizu največ en e-mail na 10 min s številom. Brez imena, vsebine in sporočila: vrsta, stopnja, čas in povezava `/api/admin/stiske` (prijava skrbnika), kjer oznako v 24 urah označiš kot pregledano (`pregledano_ob`). Tudi namestniku iz `EVKLID_STISKA_EMAIL_NAMESTNIK`; stran `/api/admin/stiske` odpre samo skrbnik, zato mora biti namestnik, ki naj oznake tudi pregleduje, še v `EVKLID_ADMIN_EMAILS`. E-mail velja za poslan, ko uspe vsaj enemu prejemniku (neuspeh drugemu gre samo v dnevnik). `EVKLID_STISKA_EMAIL=0` izklopi |
 | Dnevna kopija baze ni narejena (`kopije.napaka`) | da, dokler traja | – |
 | Šifriranje osebnih podatkov izklopljeno (`sifriranje: false`; strežnik brez `EVKLID_DATA_KEY` se v produkciji zažene samo z `EVKLID_ALLOW_PLAINTEXT=1`) | da, dokler traja | – |
@@ -54,7 +54,7 @@ Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 
 ## Strošek AI
 
-- `server/opozorilo-ai.js`: vsakih 10 min sešteje današnjo porabo AI (vse vrste v števcu porabe, tudi aplikacija; dan
+- `server/poraba/opozorilo-ai.js`: vsakih 10 min sešteje današnjo porabo AI (vse vrste v števcu porabe, tudi aplikacija; dan
   po UTC). Ko je nad mejo, pošlje e-mail z zneskom in navodili; drugič istega dne, ko poraba doseže 3-kratnik meje,
   in znova, ko mejo med dnem spremeniš in je nova presežena. Ob neuspehu poskusi znova (do 6-krat).
 - **Ni šteto:** meritev natančnosti po objavi (`server/pilot/meritev-po-objavi.js`, do 1 $ na objavo, 15 $ na teden) ima

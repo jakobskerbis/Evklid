@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { readFileSync, readdirSync } from "node:fs";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { PATHS } from "../../server/curriculum-data.js";
+import { PATHS } from "../../server/vsebina/curriculum-data.js";
 import { CONCRETE, UNI_SUBJECTS, concreteKeys, chatIdeas } from "../../public/predlogi.js";
 import { plottableFromText, worthGraph } from "../../public/graph/math.js";
 import sl from "../../public/i18n/sl.js";

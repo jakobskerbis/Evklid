@@ -4,10 +4,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
-import { makeBackup, listBackups } from "../../server/kopije.js";
-import { startBackupChecks, checkBackups } from "../../server/kopije-preveri.js";
-import { verifyInWorker } from "../../server/kopije-preizkus.js";
-import { seal, newKey } from "../../server/crypto-polje.js";
+import { makeBackup, listBackups } from "../../server/varnost/kopije.js";
+import { startBackupChecks, checkBackups } from "../../server/varnost/kopije-preveri.js";
+import { verifyInWorker } from "../../server/varnost/kopije-preizkus.js";
+import { seal, newKey } from "../../server/varnost/crypto-polje.js";
 
 const NOW = new Date("2026-11-09T03:40:00Z"); // 4.40 po ljubljanskem času, dnevna kopija 2026-11-09 že narejena
 const ENV = { EVKLID_ADMIN_EMAILS: "skrbnik@primer.si, drugi@primer.si" };

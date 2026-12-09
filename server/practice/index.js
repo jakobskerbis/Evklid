@@ -45,7 +45,7 @@ import { EXAM_GAP_MAT } from "./generators/exam-gap-mat.js";
 import { EXAM_GAP_FIZ } from "./generators/exam-gap-fiz.js";
 import { EXAM_GAP_KEM } from "./generators/exam-gap-kem.js";
 import { EXAM_GAP_BIO } from "./generators/exam-gap-bio.js";
-import { baseTopicIds } from "../curriculum.js";
+import { baseTopicIds } from "../vsebina/curriculum.js";
 
 export const GENERATORS = [
   ...MAT_GENERATORS,

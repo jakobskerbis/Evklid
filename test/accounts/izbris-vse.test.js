@@ -21,7 +21,7 @@ const IMENI = ["Zarjaizbris", "Tinetestnik"];
 // S ključem za šifriranje bi bila besedila v bazi šifrirana in pregled oznak slep: test teče brez njega.
 delete process.env.EVKLID_DATA_KEY;
 
-// Stolpci, ki pripadajo računu ali profilu (kot server/zasebnost.js OWNER_COLS), in tuji ključi na parents/students.
+// Stolpci, ki pripadajo računu ali profilu (kot server/varnost/zasebnost.js OWNER_COLS), in tuji ključi na parents/students.
 const STUDENT_COLS = new Set(["student_id", "owner_student_id"]);
 const PARENT_COLS = new Set(["parent_id", "owner_parent_id", "buyer_id", "redeemed_by", "referrer_id", "referred_id", "created_by"]);
 
@@ -310,7 +310,7 @@ const DOVOLJENO = {
 };
 // Ostane in še kaže na račun ali profil: z razlogom, zakaj to ni uhajanje.
 const POVEZANO = {
-  ai_holds: "rezervacija klica AI v teku; izbriše jo konec klica ali ponovni zagon (server/usage.js recoverHolds)",
+  ai_holds: "rezervacija klica AI v teku; izbriše jo konec klica ali ponovni zagon (server/poraba/usage.js recoverHolds)",
   guest_invites: "povabilo gostov ustvari skrbnik aplikacije (created_by = id skrbnika)",
 };
 // Najdbe koraka 5 (15. 11. 2026), zapisane za j in ne popravljene: po popravku jih odstrani od tu.
@@ -410,7 +410,7 @@ test("izbris profila: ne ostane nič od profila, račun in drugi profil ostaneta
   });
 });
 
-// Tabele, ki jih izvoz namenoma ne vsebuje (server/zasebnost.js SECRET_TABLE in SECRET_COL): gesla, žetoni sej in
+// Tabele, ki jih izvoz namenoma ne vsebuje (server/varnost/zasebnost.js SECRET_TABLE in SECRET_COL): gesla, žetoni sej in
 // povezav, kode za potrditev. Vse druge tabele z vrsticami računa morajo biti v izvozu.
 const NI_V_IZVOZU = {
   parent_sessions: "žeton seje (zgoščen)",

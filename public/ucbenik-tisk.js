@@ -1,4 +1,4 @@
-// Učbenik za tiskanje (server/textbook-print.js): gumb »Shrani kot PDF« in samodejni tisk (#natisni).
+// Učbenik za tiskanje (server/vsebina/textbook-print.js): gumb »Shrani kot PDF« in samodejni tisk (#natisni).
 // Ločena datoteka zaradi politike CSP (brez vrinjenih skript in onclick).
 // Gumb brez id="natisni": sicer bi #natisni v povezavi pomaknil stran h gumbu in naslov skril pod vrstico.
 // V brskalniku, ki ne zna tiskati (public/ucbenik-priprava.js), se samodejni tisk ne sproži.
@@ -8,7 +8,7 @@ if (location.hash === "#natisni" && !window.__tiskNe) addEventListener("load", (
 // Samo zaslon (j 16. 11., telefon): modra vrstica ostane nad formulami (KaTeX ima position: relative), široka skica
 // (<pre>), tabela ali predolga formula v vrstici se pomika sama in ne zamakne cele strani vstran (gumb je ostal napol
 // zunaj zaslona). Pravila so tu in ne v lupini strani, da se zgoščena vrednost predloge PDF ne spremeni
-// (server/ucbenik-pdf.js pdfTemplateHash: sprememba bi razveljavila vse vnaprej izdelane PDF-je); tisk jih ne vidi.
+// (server/vsebina/ucbenik-pdf.js pdfTemplateHash: sprememba bi razveljavila vse vnaprej izdelane PDF-je); tisk jih ne vidi.
 const css = document.createElement("style");
 css.textContent = `@media screen {
   .bar { z-index: 5; }

@@ -1,7 +1,7 @@
 // Učbenik: vrstica predmetov sledi ravni (j 2026-11-14 »Zakaj je [Naravoslovje] pri srednji šoli in tekmovanjih«).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { listBooks } from "../../server/textbook.js";
+import { listBooks } from "../../server/vsebina/textbook.js";
 import { predmetiNaRavni, knjigaNaRavni } from "../../public/ucbenik-ravni.js";
 
 const books = listBooks({ system: "SI" });

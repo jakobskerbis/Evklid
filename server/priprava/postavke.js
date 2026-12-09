@@ -5,7 +5,7 @@
 // zapis v zapiskih lahko ostane (koda ujame le račune, ki jih zna preračunati).
 import crypto from "node:crypto";
 import { getClient, isMockMode, MODEL_MID } from "../claude.js";
-import { callMaxUsd, systemTokens, messageTokens } from "../meje-ai.js";
+import { callMaxUsd, systemTokens, messageTokens } from "../poraba/meje-ai.js";
 import { cleanNoteText } from "../orodja/zapiski.js";
 import { codeCheck } from "../verify.js";
 import { izrise } from "./izseki.js";

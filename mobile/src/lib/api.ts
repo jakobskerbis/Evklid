@@ -103,7 +103,7 @@ export async function request(path: string, opts: Opts = {}) {
     "x-app-client": APP_HEADER,
     "x-app-channel": CHANNEL,
     "x-app-device": device || "",
-    // Aplikacija zna vprašanja »Preveri se« z vpisom števila in razvrščanjem (server/textbook.js legacyClient).
+    // Aplikacija zna vprašanja »Preveri se« z vpisom števila in razvrščanjem (server/vsebina/textbook.js legacyClient).
     "x-app-kviz": "2",
   };
   if (session) headers.authorization = `Bearer ${session}`;

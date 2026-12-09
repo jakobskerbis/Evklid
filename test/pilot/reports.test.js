@@ -5,7 +5,7 @@ import { createApp } from "../../server/app.js";
 import { messageCode, parseMessageCode } from "../../server/pilot/reports.js";
 
 // Napaka, ki je koda ne ujame (račun ni zapisan v $…$); ujela bi jo AI pregleda. Model imena ne pozna in nagovori z
-// oznako {{IME}} (server/ime-oznaka.js, #845); odgovor z imenom v besedilu se ne shrani za druge.
+// oznako {{IME}} (server/varnost/ime-oznaka.js, #845); odgovor z imenom v besedilu se ne shrani za druge.
 const REPLY = '{{IME}}, 7 krat 8 je 54.\n<<META subject=MAT topic="poštevanka" error=0 mode=A flag=none done=0>>';
 
 async function withServer(fn) {

@@ -57,7 +57,7 @@ test("testna verzija: vsak ključ obvestila je preveden v vse jezike", async () 
 });
 
 test("testna verzija: oznaka »ni AI kredita« preživi ponovni zagon in izgine ob prvem uspešnem klicu", async () => {
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const store = openDb(":memory:");
   new Usage(store.db).markCreditOut();
   const u = new Usage(store.db);

@@ -46,7 +46,7 @@ uvoz vsake datoteke (`lean.yml`), sha256 lekcije, id in citat vsake trditve ter 
 
 **Štirje** neodvisni pregledi (zvestoba viru A, zvestoba viru B brez branja poročila A, napad, gradnja) ostanejo za
 spremembe `lean.yml`, `lean-toolchain`, samih varoval (`scripts/lean-lekcije.mjs`, `scripts/lean-aksiomi.mjs`,
-`.github/workflows/lean-lekcije.yml`), poti, ki učencu pokaže »Formalno dokazano« (`server/oznake-vsebine.js`,
+`.github/workflows/lean-lekcije.yml`), poti, ki učencu pokaže »Formalno dokazano« (`server/vsebina/oznake-vsebine.js`,
 `public/oznake-vsebine.js`), ter za PV-15 in PV-16. PV-15: inštruktor odda strukturirane korake (RACUN po korakih s
 `prejsnji` in `besedilo`), vidni odgovor se izriše iz njih; PV-16: samodejni popravek prvega napačnega koraka in
 ponovno preverjanje celote (načrt na [#539](https://github.com/jakobskerbis/Evklid/issues/539)).

@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
-import { Progress, RULES } from "../../server/progress.js";
-import { getTopic } from "../../server/curriculum.js";
+import { Progress, RULES } from "../../server/napredek/progress.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { roundHalfUp, fmt } from "../../server/practice/check.js";
-import { windowHistory } from "../../server/usage.js";
+import { windowHistory } from "../../server/poraba/usage.js";
 import { nowParts } from "../../server/orodja/schedule.js";
 
 function correctInput(a) {

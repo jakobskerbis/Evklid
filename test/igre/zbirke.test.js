@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { getTopic, getPath } from "../../server/curriculum.js";
+import { getTopic, getPath } from "../../server/vsebina/curriculum.js";
 import { KNOWLEDGE, COLLECTIONS, PASS, PASS_REWARDS, RARITY_TIER, DRAW, seasonOf, seasonLabel, topicTier } from "../../public/zbirke.js";
 import { avatarSvg, cleanAvatar, SLOTS, ITEMS, itemRarity } from "../../public/avatar.js";
 import SL from "../../public/i18n/sl.js";
@@ -213,7 +213,7 @@ test("zbirke: items unlock only from mastered topics and the learning pass, neve
 
 test("day streak: today does not break it yet, one missed day a week is frozen", async () => {
   const store = openDb(":memory:");
-  const { Progress } = await import("../../server/progress.js");
+  const { Progress } = await import("../../server/napredek/progress.js");
   const p = new Progress(store);
   const sid = store.db.prepare("INSERT INTO students (name, settings) VALUES ('Niz', '{}')").run().lastInsertRowid;
   const on = (...days) => {

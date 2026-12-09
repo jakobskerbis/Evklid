@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Seznam fakultetnih tem brez lekcije, urejen po tem, v koliko programih se tema pojavi.
-// Tema z enakim naslovom in predmetom v več predmetih ima eno lekcijo (server/textbook.js).
+// Tema z enakim naslovom in predmetom v več predmetih ima eno lekcijo (server/vsebina/textbook.js).
 //   node scripts/fakultetne-lekcije.js [--letnik 1] [--program UL-FKKT] [--n 40] [--json] [--deli 2 --del 0]
 // --program P: samo teme programov, katerih id se začne s P (npr. UL-FKKT ali UL-FKKT-KEM).
 // --deli N --del K: stabilna razdelitev tem na N delov (po zgoščeni vrednosti id-ja), izpiše le del K (0..N-1),
 // da več niti piše faks lekcije hkrati brez podvajanja (vsaka nit ima svoj K).
-import { listPrograms, listProgramPaths, topicOrder, sameTopics, getTopic, getPath } from "../server/curriculum.js";
-import { loadLesson } from "../server/textbook.js";
+import { listPrograms, listProgramPaths, topicOrder, sameTopics, getTopic, getPath } from "../server/vsebina/curriculum.js";
+import { loadLesson } from "../server/vsebina/textbook.js";
 
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);

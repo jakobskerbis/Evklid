@@ -517,7 +517,7 @@ Straža (`scripts/straza.mjs`) ostaja pri `cas.deluje`.
 Vsak nov del aplikacije, ki prikaže matematično trditev, jo odda v zapisu trditve in prikaže status iz
 `statusi.js`; svojega pomena besede »preverjeno« ne uvaja. Pregledovalec (`docs/pregled.md`, prehod 2) to preveri.
 
-## Oznake vsebine (N-03, `server/oznake-vsebine.js`)
+## Oznake vsebine (N-03, `server/vsebina/oznake-vsebine.js`)
 
 Lekcije učbenika in naše pole imajo oznako izvora in pregleda celote, ločeno od statusa posamezne trditve:
 
@@ -525,7 +525,7 @@ Lekcije učbenika in naše pole imajo oznako izvora in pregleda celote, ločeno 
 |---|---|
 | Osnutek | pregledi niso končani ali program v besedilu najde napako |
 | Pregledal AI | pregledi AI končani, program nima česa preračunati |
-| Strojno preverjeno | pregledi AI končani in program ob prikazu preračuna vsaj en račun ali identiteto brez napake (`server/lesson-check.js`, pri polah `validatePaper`) |
+| Strojno preverjeno | pregledi AI končani in program ob prikazu preračuna vsaj en račun ali identiteto brez napake (`server/vsebina/lesson-check.js`, pri polah `validatePaper`) |
 | Strokovno pregledano | `stanje: pregledano`, `pregledal:` ime človeka, `pregledano:` datum, ki ni v prihodnosti |
 | Formalno dokazano: N | dokaz Lean z glavo `vir:` in `sha256:`, ki se ujema s trenutnim besedilom; vedno s številom N dokazanih trditev |
 

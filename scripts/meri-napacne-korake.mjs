@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import { buildSystemPrompt } from "../server/prompt.js";
 import { streamReply, isMockMode, modeParams, costUsd, MODEL_DEEP, MODEL_MID, apiErrorCode } from "../server/claude.js";
-import { callMaxUsd } from "../server/meje-ai.js";
+import { callMaxUsd } from "../server/poraba/meje-ai.js";
 import { normalizeSettings } from "../server/accounts/settings.js";
 import { SETTINGS_TOOLS } from "../server/chat-settings.js";
 import { stripMeta, stripChoices } from "../server/meta.js";

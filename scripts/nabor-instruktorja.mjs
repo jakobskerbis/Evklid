@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { GENERATORS, plainCommas } from "../server/practice/index.js";
 import { checkAnswer } from "../server/practice/check.js";
 import { makeRng } from "../server/practice/rng.js";
-import { getTopic } from "../server/curriculum.js";
+import { getTopic } from "../server/vsebina/curriculum.js";
 import { kljucIz, sifriraj, odsifriraj } from "./preizkus3-sifra.mjs";
 
 export const MAPA = "test/fixtures/instruktor-nabor";

@@ -12,9 +12,9 @@ import { createApp } from "../../server/app.js";
 import { prepoznaj, preveriDatoteko, MIME, MEJE } from "../../server/priprava/shramba.js";
 import { pocistiPriprave, danIzbrisa } from "../../server/priprava/ciscenje.js";
 import { preveriDatum } from "../../server/priprava/poti.js";
-import { sealBytes, unsealBytes, SEALED } from "../../server/crypto-polje.js";
-import { runRetention } from "../../server/zasebnost.js";
-import { makeBackup, listBackups } from "../../server/kopije.js";
+import { sealBytes, unsealBytes, SEALED } from "../../server/varnost/crypto-polje.js";
+import { runRetention } from "../../server/varnost/zasebnost.js";
+import { makeBackup, listBackups } from "../../server/varnost/kopije.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 const quiet = { log() {}, info() {}, warn() {}, error() {} };
@@ -496,7 +496,7 @@ test("migracija na obstoječi bazi: tabele nastanejo, ponoven zagon ne spremeni 
 });
 
 test("menjava ključa: izvirniki se zašifrirajo znova s sedanjim ključem, stari ključ nato ni več potreben", async () => {
-  const { migrateEncryption, encryptionStats } = await import("../../server/zasebnost.js");
+  const { migrateEncryption, encryptionStats } = await import("../../server/varnost/zasebnost.js");
   const k1 = process.env.EVKLID_DATA_KEY;
   await withServer(async ({ client, store, db }) => {
     const a = await account(client, store, "menjava@priprava.si");

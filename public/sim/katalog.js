@@ -1,6 +1,6 @@
 // Katere simulacije se pokažejo pri kateri temi učbenika.
 // Vrednost je ena simulacija [id, naslov, možnosti] ali seznam več simulacij.
-// Ta datoteka je samo podatek: uvozita jo strežnik (server/textbook.js) in testi.
+// Ta datoteka je samo podatek: uvozita jo strežnik (server/vsebina/textbook.js) in testi.
 
 const NPZ = [
   ["ulomki-racun", "Računanje z ulomki"], ["odstotki", "Odstotki"], ["tehtnica", "Enačbe"], ["linearna", "Linearna funkcija"],

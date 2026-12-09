@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Usage, BLOCK_TEXT } from "../../server/usage.js";
+import { Usage, BLOCK_TEXT } from "../../server/poraba/usage.js";
 import { createSchoolSource } from "../../server/placila/sola-vir.js";
 import SL from "../../public/i18n/sl.js";
 

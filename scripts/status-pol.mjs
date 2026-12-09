@@ -320,7 +320,7 @@ export function porocilo(pole, { datum, commit, ukaz = "", dodatek = "", mutacij
   v.push("- Status »numerično« naloge pomeni: vsak del ima končni odgovor, ki je rezultat preverjene trditve, in vse trditve so");
   v.push("  pravilne. Odgovor s črko ali besedo je brez statusa, zato je taka naloga največ »delno«.");
   v.push("- Besedilne utemeljitve, skice, grafi in izbirni odgovori brez formule ostanejo brez statusa.");
-  v.push("- Odgovor in točkovnik preračuna tudi test pol (server/our-papers.js); to poročilo ga ne ponavlja.");
+  v.push("- Odgovor in točkovnik preračuna tudi test pol (server/izpiti/our-papers.js); to poročilo ga ne ponavlja.");
   v.push("");
   return v.join("\n");
 }

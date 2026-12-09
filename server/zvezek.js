@@ -59,13 +59,13 @@
 // Čas izbrisa ima milisekunde, da je vrstni red v košu jasen tudi ob več izbrisih v isti sekundi.
 // Sinhronizacija: vsaka stran ima različico. Zapis na staro različico se zavrne (409); odjemalec obdrži obe kopiji.
 import express from "express";
-import { seal, unseal } from "./crypto-polje.js";
+import { seal, unseal } from "./varnost/crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
 import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./claude.js";
-import { imageCallReserveUsd } from "./meje-ai.js";
+import { imageCallReserveUsd } from "./poraba/meje-ai.js";
 import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
 import { VOICE_AGE } from "./ustno-api.js";
-import { audit } from "./dnevnik-dostopov.js";
+import { audit } from "./varnost/dnevnik-dostopov.js";
 
 // matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js
 export const PREDLOGE = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno"];

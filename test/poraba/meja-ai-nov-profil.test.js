@@ -1,11 +1,11 @@
 // Pilot, popravek po koraku 3 (j 2026-11-15): ko račun med klici AI doda ali izbriše profil, se ključ skupne meje
 // spremeni (s:<id> → pool:<id,id> in nazaj). Rezervacije klicev, ki so se začeli pod starim ključem, morajo še naprej
 // šteti, sicer račun med napadom dobi celo mejo prostora znova (prej: pilot 2,00 $ pri meji 1,90 $). Zato zajamčeni
-// paket šteje klice v teku pod ključem računa g:<račun> (server/usage.js inflightOf).
+// paket šteje klice v teku pod ključem računa g:<račun> (server/poraba/usage.js inflightOf).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { withAccounts } from "../pomocniki/racuni-pomoc.js";
-import { Usage } from "../../server/usage.js";
+import { Usage } from "../../server/poraba/usage.js";
 
 const DAY = 86400000;
 const dayIso = (days) => new Date(Date.now() + days * DAY).toISOString().slice(0, 10);

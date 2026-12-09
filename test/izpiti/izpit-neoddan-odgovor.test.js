@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
-import { Progress, CONTEST_END_GRACE_MS } from "../../server/progress.js";
+import { Progress, CONTEST_END_GRACE_MS } from "../../server/napredek/progress.js";
 import { createApp } from "../../server/app.js";
 import { roundHalfUp, fmt } from "../../server/practice/check.js";
 import { maturaDatum } from "../../public/goal-data.js";

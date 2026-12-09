@@ -1,16 +1,16 @@
-// Imena tem in sklopov v jeziku vmesnika (server/imena-tem/*.json, server/curriculum.js localTopic):
+// Imena tem in sklopov v jeziku vmesnika (server/vsebina/imena-tem/*.json, server/vsebina/curriculum.js localTopic):
 // učenec z nemškim, hrvaškim, italijanskim, madžarskim ali angleškim vmesnikom na mednarodni poti
 // ne vidi slovenskih (ali angleških) imen tem in sklopov.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { getPath, getTopic, localTopic, localUnitTitle } from "../../server/curriculum.js";
-import { EN, EN_UNITS, INT_LEVELS } from "../../server/region-curricula.js";
+import { getPath, getTopic, localTopic, localUnitTitle } from "../../server/vsebina/curriculum.js";
+import { EN, EN_UNITS, INT_LEVELS } from "../../server/vsebina/region-curricula.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import { openDb } from "../../server/db.js";
-import { Progress } from "../../server/progress.js";
+import { Progress } from "../../server/napredek/progress.js";
 
-const imena = (l) => JSON.parse(fs.readFileSync(new URL(`../../server/imena-tem/${l}.json`, import.meta.url), "utf8"));
+const imena = (l) => JSON.parse(fs.readFileSync(new URL(`../../server/vsebina/imena-tem/${l}.json`, import.meta.url), "utf8"));
 const PREVEDENI = LIVE_UI_LANGUAGES.filter((l) => l !== "sl" && l !== "en");
 const INT_POTI = Object.entries(INT_LEVELS).flatMap(([s, levels]) => Object.keys(levels).map((n) => `${s}-INT-${n}`));
 

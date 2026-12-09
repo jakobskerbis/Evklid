@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { loadLesson } from "../../server/textbook.js";
+import { loadLesson } from "../../server/vsebina/textbook.js";
 import {
   keyPoints, lessonQuestions, pickQuestions, quoteValid, codeCheckPoint, resultStatus, score, pointsFrom, wrap, gradeUser, GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_QUESTIONS,
   questionProblem, finalResult, publicQuestion,

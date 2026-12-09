@@ -37,7 +37,7 @@ const ask = async (call, s) => {
 };
 
 test("ime v cirilici pri pogovoru v slovenščini (model ga prečrka v latinico) ne gre drugemu otroku", async () => {
-  // Od 18. 11. 2026 model imena ne dobi (server/ime-oznaka.js): ne more ga prečrkati, piše oznako.
+  // Od 18. 11. 2026 model imena ne dobi (server/varnost/ime-oznaka.js): ne more ga prečrkati, piše oznako.
   const reply = (sys) => (/Иван/.test(sys) ? "Ivan, poglejva: 1/2 + 1/3 = 5/6." : "{{IME}}, poglejva: 1/2 + 1/3 = 5/6.");
   await withServer(reply, async ({ call }) => {
     const a = await ask(call, await student(call, "Иван"));

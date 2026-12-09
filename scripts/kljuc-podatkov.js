@@ -7,8 +7,8 @@ import "../server/env.js";
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../server/brand.js";
-import { newKey, currentKeyId } from "../server/crypto-polje.js";
-import { encryptionStats, migrateEncryption } from "../server/zasebnost.js";
+import { newKey, currentKeyId } from "../server/varnost/crypto-polje.js";
+import { encryptionStats, migrateEncryption } from "../server/varnost/zasebnost.js";
 
 const arg = process.argv[2];
 if (!arg) {

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { searchTextbook, lessonView } from "../../server/textbook.js";
+import { searchTextbook, lessonView } from "../../server/vsebina/textbook.js";
 
 test("iskanje ne sproži izjeme za teme brez lekcije", () => {
   searchTextbook("ulomki"); // ogrevanje predpomnilnika lekcij

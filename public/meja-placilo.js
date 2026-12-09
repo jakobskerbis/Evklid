@@ -1,5 +1,5 @@
 // Kartica ob porabljenih brezplačnih vprašanjih za inštruktorja (j 2026-11-15, korak 5 načrta pilota):
-// razlog in kdaj se vprašanja vrnejo (besedilo strežnika, server/usage.js BLOCK_TEXT), kaj prinese naročnina
+// razlog in kdaj se vprašanja vrnejo (besedilo strežnika, server/poraba/usage.js BLOCK_TEXT), kaj prinese naročnina
 // in en gumb: mladoletni (imetnik računa ali profil pod 18 na računu staršev) pošlje povezavo staršu,
 // polnoleten imetnik odpre zavihek Račun.
 //
@@ -20,7 +20,7 @@ const money = (minor, currency) => {
   return major.toLocaleString(locale(), { style: "currency", currency, minimumFractionDigits: digits, maximumFractionDigits: digits });
 };
 
-// Kode porabljenega brezplačnega dela (server/usage.js BLOCK_TEXT; server/accounts/index.js freeBlock, aiBlockFor).
+// Kode porabljenega brezplačnega dela (server/poraba/usage.js BLOCK_TEXT; server/accounts/index.js freeBlock, aiBlockFor).
 export const FREE_LIMIT_CODES = new Set(["block.freeDaily", "block.freeMonth", "block.freePool", "block.trialOut"]);
 const OFFER_HINTS = new Set(["block.hintParent", "block.hintAdult"]);
 

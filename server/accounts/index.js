@@ -1,7 +1,7 @@
 // Starševski računi, soglasja, naročnine (Stripe), priporočila in tedenska poročila (Resend).
 // Vklop: EVKLID_ACCOUNTS=1. Brez tega aplikacija deluje kot prej (brez prijave).
 import { personalDailyQuestions } from "../placila/pravice.js";
-import { neprimernoIme, NEPRIMERNO_IME } from "../ime-oznaka.js";
+import { neprimernoIme, NEPRIMERNO_IME } from "../varnost/ime-oznaka.js";
 import crypto from "node:crypto";
 import "../env.js";
 import { BRAND, LEGACY } from "../brand.js";
@@ -9,12 +9,12 @@ import { isLocalRequest } from "../pilot/feedback.js";
 import express from "express";
 import { migrateAccounts } from "./schema.js";
 import { hashPassword, verifyPassword, needsRehash, fakeVerify, unusablePasswordHash, randomToken, sha256, readCookie, Sessions, setSessionCookie, clearSessionCookie, Throttle } from "./auth.js";
-import { audit, detachAudit, ensureAuditTable } from "../dnevnik-dostopov.js";
+import { audit, detachAudit, ensureAuditTable } from "../varnost/dnevnik-dostopov.js";
 import { openMessage } from "../db.js";
 import { openReport } from "../pilot/reports.js";
-import { unseal, auditSecret, openFlag, UNREADABLE } from "../crypto-polje.js";
+import { unseal, auditSecret, openFlag, UNREADABLE } from "../varnost/crypto-polje.js";
 import { createHmac } from "node:crypto";
-import { exportOtherTables } from "../zasebnost.js";
+import { exportOtherTables } from "../varnost/zasebnost.js";
 import { pilotSummary, pilotWtp, endAccountPilot, adultParent } from "../pilot/pilot-naloge.js";
 import { aiCapFromNetEur, vatRateFor, eurVatFor } from "./plans.js";
 import { migratePredprijava, predprijavaView, setPredprijava } from "./predprijava.js";
@@ -30,9 +30,9 @@ import { buildWeeklyReport, weekKey, isSendTime } from "./weekly.js";
 import { buildGoalReminder, reminderDays, isReminderTime, ljNow, vadilDanes } from "./goal-reminder.js";
 import { Devices, deviceLabel, deviceWarnLimit } from "./devices.js";
 import { cleanText } from "./settings.js";
-import { Usage, BLOCK_TEXT } from "../usage.js";
+import { Usage, BLOCK_TEXT } from "../poraba/usage.js";
 import { USTNO_QUESTIONS } from "../orodja/ustno.js";
-import { NOPAY_USD, nopayPoolUsd } from "../meje-ai.js";
+import { NOPAY_USD, nopayPoolUsd } from "../poraba/meje-ai.js";
 import { promoConfig, createPromo } from "./promo.js";
 import { minAgeOf, ageOn, parseBirthDate, ADULT_AGE, MIN_HOLDER_AGE, BIRTH_MISSING_PAY, SELF_CONSENT_PREFIX } from "./age.js";
 import { guestModeOn, guestNet, guestPerDay, GuestInvites, GuestQuota, GUEST_SESSION_DAYS, netKey } from "./guest.js";
@@ -45,7 +45,7 @@ import { zvezekOdprt } from "../zvezek.js";
 import { createSchoolSource } from "../placila/sola-vir.js";
 import { offerPolicy, oneOffer } from "../placila/ponudbe.js";
 import { Credits } from "../placila/krediti.js";
-import { SHARE } from "../proracun.js";
+import { SHARE } from "../poraba/proracun.js";
 import { stopnja, rang, STOPNJE } from "../../public/stopnja.js";
 import { mountGifts } from "../placila/darila.js";
 import { mountGuarantee, purgeOldGuarantees, guaranteeAdvertised, GUARANTEE } from "../placila/garancija.js";
@@ -577,7 +577,7 @@ export function mountAccounts(app, store, opts = {}) {
     return r.personal || (r.school && !r.schoolAiOut);
   }
 
-  // Utež profila pri delitvi mesečnega proračuna AI (server/proracun.js): plačljiva naročnina po mesečni
+  // Utež profila pri delitvi mesečnega proračuna AI (server/poraba/proracun.js): plačljiva naročnina po mesečni
   // ceni na otroka v €, preizkus/koda/bonus/paket kot mesečna naročnina za enega otroka, šola in brezplačni po SHARE.
   function shareWeightFor(studentId) {
     const r = rightsFor(studentId);
@@ -593,11 +593,11 @@ export function mountAccounts(app, store, opts = {}) {
   }
   // Dokupljena poraba AI, vezana na račun (server/placila/krediti.js).
   const credits = new Credits(db);
-  // Brezplačni profil nad mejo paketa: s kreditom nadaljuje, strošek gre iz kredita (server/usage.js chargeCredit).
+  // Brezplačni profil nad mejo paketa: s kreditom nadaljuje, strošek gre iz kredita (server/poraba/usage.js chargeCredit).
   const freeOver = (studentId) => !aiPremiumFor(studentId) && !!freeBudgetReason(studentId);
   // Zajamčena poraba AI na mesec (j 2026-11-04, plans.js planGuarantee): naročnina po paketu (stopnja in obdobje,
   // Družina en skupen delež za ves račun, šolska cena, regijska cena po pravilu 75 %), darilna koda kot letna
-  // naročnina stopnje; ima prednost pred deleži brezplačnih v skupnem proračunu, nad njo hitri model (server/usage.js).
+  // naročnina stopnje; ima prednost pred deleži brezplačnih v skupnem proračunu, nad njo hitri model (server/poraba/usage.js).
   function subGuarantee(studentId) {
     const r = rightsFor(studentId);
     if (!r.personal) return null;
@@ -651,7 +651,7 @@ export function mountAccounts(app, store, opts = {}) {
     const owner = ownerOf(studentId);
     return !!owner && isOwnerParent(getParent(owner));
   };
-  // Skupina za poročilo marže (server/advice.js): "owner", "pilot" ali null (plačniki in brezplačni).
+  // Skupina za poročilo marže (server/poraba/advice.js): "owner", "pilot" ali null (plačniki in brezplačni).
   const marginGroupOf = (studentId) => {
     if (aiUnlimited(studentId)) return "owner";
     return rightsFor(studentId).personalTier === "pilot" ? "pilot" : null;
@@ -701,7 +701,7 @@ export function mountAccounts(app, store, opts = {}) {
     return { ...g, total: max, usd: Math.min(g.usd || 0, subscriptionCeiling(max, g.profiles || 1)), paidEur: m.eur };
   }
   // Brez plačila (j 2026-11-06: trda meja AI): preizkus, aktivacijska koda, bonus in stari profili brez računa imajo nizko
-  // stalno mejo za ves račun (server/meje-ai.js NOPAY_USD). Brezplačni rep je ZNOTRAJ te meje (total), tudi pri več
+  // stalno mejo za ves račun (server/poraba/meje-ai.js NOPAY_USD). Brezplačni rep je ZNOTRAJ te meje (total), tudi pri več
   // sedežih (pregled #462: 3 sedeži so dali 0,001 $ + 3 × 0,2 $ namesto 0,5 $).
   function nopayGuarantee(tier, owner) {
     const n = owner ? Math.max(1, accessOf(getParent(owner)).seats || 1) : 1;
@@ -763,7 +763,7 @@ export function mountAccounts(app, store, opts = {}) {
         return null;
     }
   }
-  // Konec obdobja meje AI (ISO) za brezplačni rep po dnevih (server/usage.js tailToday): mesečno okno traja do istega
+  // Konec obdobja meje AI (ISO) za brezplačni rep po dnevih (server/poraba/usage.js tailToday): mesečno okno traja do istega
   // dne naslednjega meseca, preizkus in bonus do svojega konca; null = koledarski mesec.
   function aiPeriodEnd(studentId) {
     const iso = aiPeriodStart(studentId);
@@ -791,7 +791,7 @@ export function mountAccounts(app, store, opts = {}) {
     }
     return new Date(month).toISOString();
   }
-  // Vrednost paketa (meja + brezplačni rep) v $: trda meja (server/usage.js capsFor), največ to.
+  // Vrednost paketa (meja + brezplačni rep) v $: trda meja (server/poraba/usage.js capsFor), največ to.
   const guaranteeTotalFor = (studentId) => subGuarantee(studentId)?.total ?? null;
   // Meja paketa (brez brezplačnega repa, plans.js subscriptionCeiling); naročnik z mejo 0 ostane zajamčen (MIN_CEILING_USD).
   const guaranteeFor = (studentId) => {
@@ -808,7 +808,7 @@ export function mountAccounts(app, store, opts = {}) {
     const ids = [...childIds(owner)].sort((a, b) => a - b).slice(0, seats);
     return ids.includes(studentId) ? ids : null;
   }
-  // Trda meja AI (j 2026-11-06, server/meje-ai.js): meje profila brez zajamčenega paketa za server/usage.js hold.
+  // Trda meja AI (j 2026-11-06, server/poraba/meje-ai.js): meje profila brez zajamčenega paketa za server/poraba/usage.js hold.
   // Paket pred testom: meja paketa (25 % plačila); šola: mesečna meja licence (25 % plačila); brezplačni paket in
   // gost: meja na profil (omrežje) in skupna meja vseh brezplačnih; s kreditom brezplačni profil plača iz kredita.
   function capsOf(studentId) {
@@ -821,7 +821,7 @@ export function mountAccounts(app, store, opts = {}) {
     const creditCap = (room) => ({ key: `credit:${owner}`, usd: credit + Math.max(0, room), spent: 0, code: "block.freeMonth" });
     if (r.personal) {
       if (r.personalTier !== "pass") {
-        // Zajamčeni paketi: meja v server/usage.js capsFor. Brez plačila (preizkus, koda, bonus, tudi pod naročnino v
+        // Zajamčeni paketi: meja v server/poraba/usage.js capsFor. Brez plačila (preizkus, koda, bonus, tudi pod naročnino v
         // preizkusni dobi): še skupni bazen vseh takih računov (pregled #462: vsak nov e-naslov dobi preizkus).
         const out = [];
         if (subGuarantee(studentId)?.nopay) {
@@ -914,12 +914,12 @@ export function mountAccounts(app, store, opts = {}) {
   aiUsage.configure({ weightOf: shareWeightFor, ownerOf, credits, freeOver, guaranteeOf: guaranteeFor, totalOf: guaranteeTotalFor, periodOf: aiPeriodStart, periodEndOf: aiPeriodEnd, spreadOf: (id) => !subGuarantee(id)?.nopay, poolOf: poolFor, capsOf, unlimitedOf: aiUnlimited, priorSpentOf: pilotPriorSpent, pilotOf: (id) => rightsFor(id).personalTier === "pilot", onLog: schoolOnLog, onUse: pilotOnUse });
 
   // Dnevna meja vprašanj plačljivega ali šolskega profila: stalna meja iz pravic (Osebno 60 + šola 15) je
-  // spodnja meja, s proračunom AI zraste (server/usage.js dailyLimit). Kredit računa se deli med otroke.
+  // spodnja meja, s proračunom AI zraste (server/poraba/usage.js dailyLimit). Kredit računa se deli med otroke.
   // null = brez meje (stari profili, meja 0 v nastavitvah). Mesečni delež še vedno omeji usage.blockReason.
   const dailyLimitFor = (studentId, r = rightsFor(studentId)) => {
     if (r.dailyQuestions === null || aiUnlimited(studentId)) return null;
     // Nad trdo mesečno mejo naročnine (zajamčeni AI paketa: podrobni del in hitri način, plans.js FAST_TAIL): kot brezplačni
-    // paket vsak dan do konca obdobja (dnevni del brezplačnega repa preveri server/usage.js tailToday).
+    // paket vsak dan do konca obdobja (dnevni del brezplačnega repa preveri server/poraba/usage.js tailToday).
     if (aiUsage.overCeiling(studentId)) return freeDailyQuestions();
     const owner = ownerOf(studentId);
     const credit = owner ? credits.balance(owner) / Math.max(1, childIds(owner).length) : 0;
@@ -1058,7 +1058,7 @@ export function mountAccounts(app, store, opts = {}) {
       return monthUsdByStudent().filter((r) => r.id != null && !aiPremiumFor(r.id)).reduce((t, r) => t + r.usd, gone);
     });
   }
-  // Meja velja že, ko ne ostane prostora niti za najcenejši klic (trda meja, server/meje-ai.js).
+  // Meja velja že, ko ne ostane prostora niti za najcenejši klic (trda meja, server/poraba/meje-ai.js).
   function freeBudgetInfo(studentId) {
     const need = aiUsage.minCallUsd();
     const room = (c) => c.usd - c.spent - aiUsage.inflightOf(c);
@@ -1245,7 +1245,7 @@ export function mountAccounts(app, store, opts = {}) {
       if (dnevna) return res.status(429).json(dnevna);
     }
     // Mesečna meja porabe brezplačnega paketa velja za vse klice AI (inštruktor, branje zapisa, fotografija urnika).
-    // Z dokupljenim kreditom ta meja ne velja (poraba gre iz kredita, server/usage.js chargeCredit).
+    // Z dokupljenim kreditom ta meja ne velja (poraba gre iz kredita, server/poraba/usage.js chargeCredit).
     if (studentId !== null && req.method === "POST" && /(\/messages|\/tasks\/\d+\/read|\/schedule\/photo|\/ustno\/(zacni|\d+\/odgovor|\d+\/ugovor))$/i.test(req.path) && !aiPremiumFor(studentId) && !(credits.balance(ownerOf(studentId)) > 0)) {
       const blocked = freeBudgetInfo(studentId);
       if (blocked) return zavrni({ ...blocked, limit: true, upgrade: !!guests.netOf(studentId) || upsell(studentId) });
@@ -2273,7 +2273,7 @@ export function mountAccounts(app, store, opts = {}) {
         vir: db.prepare("SELECT vir FROM students WHERE id = ?").get(c.id)?.vir ?? null, // od kod je profil prišel (server/pilot/rast.js)
         conversations: store.listConversations(c.id).map((conv) => ({
           ...conv,
-          // Šifrirana besedila (server/crypto-polje.js) gredo v izvoz odšifrirana.
+          // Šifrirana besedila (server/varnost/crypto-polje.js) gredo v izvoz odšifrirana.
           messages: q("SELECT role, display_text, has_image > 0 AS has_image, created_at FROM messages WHERE conversation_id = ? ORDER BY id", conv.id).map((m) => {
             const { display_text, ...rest } = openMessage(m);
             return { role: rest.role, text: display_text, has_image: rest.has_image, created_at: rest.created_at };
@@ -2283,7 +2283,7 @@ export function mountAccounts(app, store, opts = {}) {
         })),
         // Oznaka (stiska, nevarna vsebina …) je šifrirana (crypto-polje.js sealFlag): v izvoz gre odšifrirana.
         events: q("SELECT subject, topic, topic_id, error, mode, flag, created_at FROM events WHERE student_id = ?", c.id).map((e) => ({ ...e, flag: openFlag(e.flag, UNREADABLE) })),
-        // Šibke točke iz iger, učbenika, pol, kartic in kviza (server/weaknesses.js): dnevne vsote po temi.
+        // Šibke točke iz iger, učbenika, pol, kartic in kviza (server/napredek/weaknesses.js): dnevne vsote po temi.
         weak_points: q("SELECT day, source, topic_id, subject, topic, n, wrong FROM skill_results WHERE student_id = ?", c.id),
         weak_points_seen: q("SELECT item, created_at FROM skill_seen WHERE student_id = ?", c.id),
         topics: q("SELECT * FROM topic_state WHERE student_id = ?", c.id),
@@ -2398,7 +2398,7 @@ export function mountAccounts(app, store, opts = {}) {
         })(),
       })),
     };
-    // Vse ostale tabele z vrsticami računa ali profilov (server/zasebnost.js exportOtherTables): nove tabele niso izpuščene.
+    // Vse ostale tabele z vrsticami računa ali profilov (server/varnost/zasebnost.js exportOtherTables): nove tabele niso izpuščene.
     // Zgodovina skenerja in neposlani odgovori so samo na napravi: doda jih aplikacija ob prenosu (public/offline.js deviceData).
     data.other = exportOtherTables(db, { parentId: p.id, studentIds: data.children.map((c) => c.id), skip: EXPORTED_TABLES });
     res.set("Content-Disposition", 'attachment; filename="evklid-podatki.json"');

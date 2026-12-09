@@ -36,7 +36,7 @@ test("preverjanje plača aplikacija: brezplačen profil dobi kartico (meja 0,2 $
 
 test("preverjanje: dnevni znesek aplikacije je trd (rezervacije v teku in poraba danes)", async () => {
   const { openDb } = await import("../../server/db.js");
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const store = openDb(":memory:");
   const usage = new Usage(store.db);
   const a = usage.appHold("verify", 0.5, 0.3);
@@ -111,7 +111,7 @@ test("KRITIČNO prekinjen tok: brez message_delta (pride šele na koncu) se zapi
 
 test("KRITIČNO prekinjen tok: prekinitev po zahtevi, pred message_start, zapiše vhod iz rezerve", async () => {
   const { streamReply } = await import("../../server/claude.js");
-  const { systemTokens, messageTokens } = await import("../../server/meje-ai.js");
+  const { systemTokens, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const messages = [{ role: "user", content: [{ type: "text", text: "Razloži ulomke. ".repeat(40) }] }];
   await withFakeStream(
     [],
@@ -168,7 +168,7 @@ test("S3 (j 12:46): naša prekinitev sredi toka šteje napisano + 10 % (in čas 
 
 test("KRITIČNO prekinjen tok: prekinjeni odgovori zmogljivejšega modela štejejo v dnevno mejo (deepToday)", async () => {
   const { openDb } = await import("../../server/db.js");
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const store = openDb(":memory:");
   const s = store.createStudent("Ana");
   const usage = new Usage(store.db);
@@ -195,7 +195,7 @@ test("prekinjen povzetek pogovora se zapiše v porabo", async () => {
 });
 
 test("slika: rezerva ≥ 4784 žetonov (modeli 4.7+ do 2576 px)", async () => {
-  const { IMAGE_TOKENS, messageTokens } = await import("../../server/meje-ai.js");
+  const { IMAGE_TOKENS, messageTokens } = await import("../../server/poraba/meje-ai.js");
   assert.ok(IMAGE_TOKENS >= 4784);
   assert.ok(messageTokens([{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/png", data: "x" } }] }]) >= 4784);
 });
@@ -204,7 +204,7 @@ test("slika: rezerva ≥ 4784 žetonov (modeli 4.7+ do 2576 px)", async () => {
 async function capServer(CAP, streamFn, extra = {}) {
   const { openDb } = await import("../../server/db.js");
   const { createApp } = await import("../../server/app.js");
-  const { Usage } = await import("../../server/usage.js");
+  const { Usage } = await import("../../server/poraba/usage.js");
   const store = openDb(":memory:");
   const usage = new Usage(store.db);
   usage.configure({ capsOf: () => [{ key: "t", usd: CAP, spent: usage.monthTotal(), code: "block.freeMonth" }] });
@@ -217,7 +217,7 @@ async function capServer(CAP, streamFn, extra = {}) {
 
 test("popravek: rezerva po načinu popravka (think, 8000 žetonov); najslabši strošek ostane pod mejo", async () => {
   const { modeParams } = await import("../../server/claude.js");
-  const { systemTokens, messageTokens } = await import("../../server/meje-ai.js");
+  const { systemTokens, messageTokens } = await import("../../server/poraba/meje-ai.js");
   const CAP = 0.03;
   const fixModes = [];
   // Vsak klic stane največ, kolikor sme (ves vhod po najvišji ceni, izhod = max_tokens načina); odgovor ima napačen račun.

@@ -7,7 +7,7 @@ import { signWebhook } from "../../server/accounts/stripe.js";
 import { createPaidPeriods } from "../../server/placila/placano.js";
 import { Credits } from "../../server/placila/krediti.js";
 import * as P from "../../server/accounts/plans.js";
-import { refreshFx } from "../../server/tecaji.js";
+import { refreshFx } from "../../server/poraba/tecaji.js";
 
 const DAY = 86400000;
 const SECRET = "whsec_b3";

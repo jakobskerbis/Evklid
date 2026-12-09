@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { Progress } from "../../server/progress.js";
-import { recordSkill } from "../../server/weaknesses.js";
-import { znanjeTeme } from "../../server/znanje.js";
+import { Progress } from "../../server/napredek/progress.js";
+import { recordSkill } from "../../server/napredek/weaknesses.js";
+import { znanjeTeme } from "../../server/napredek/znanje.js";
 
 const A = "MAT-OS-8/pitagorov-izrek";
 const B = "MAT-OS-8/linearne-enacbe";

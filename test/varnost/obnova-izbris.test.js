@@ -9,9 +9,9 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { makeBackup, listBackups, restoreFile, applyPendingRestore, beriIzbrise, dodajIzbrise, izbrisiFile, pocistiStare, IZBRISI_DNI } from "../../server/kopije.js";
+import { makeBackup, listBackups, restoreFile, applyPendingRestore, beriIzbrise, dodajIzbrise, izbrisiFile, pocistiStare, IZBRISI_DNI } from "../../server/varnost/kopije.js";
 import { eraseAccount, ponovitevIzbrisov } from "../../server/accounts/izbris.js";
-import { uskladiIzbrise, startCloudBackups } from "../../server/kopije-oblak.js";
+import { uskladiIzbrise, startCloudBackups } from "../../server/varnost/kopije-oblak.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "evklid-obnova-izbris-"));
 const quiet = { info() {}, error() {}, warn() {} };

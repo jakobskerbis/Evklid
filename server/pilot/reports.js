@@ -6,9 +6,9 @@
 // Postopek ob neljubem dogodku: docs/krizni-nacrt.md. Samodejni pregled prijav (izvoz s ključem, stanje
 // »in_review« s PR): docs/prijave-samodejno.md.
 import { cleanText } from "../accounts/settings.js";
-import { seal, unseal } from "../crypto-polje.js";
+import { seal, unseal } from "../varnost/crypto-polje.js";
 import { exportTokenOk } from "../igre/avatar.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BRAND } from "../brand.js";
 
 export const REPORT_REASONS = ["wrong", "unsafe", "other"];
@@ -148,7 +148,7 @@ export function listReports(db, limit = 200) {
     .map((r) => ({ ...openReport(r), code: messageCode(r.message_id) }));
 }
 
-// Opomba, vprašanje in odgovor so šifrirani (server/crypto-polje.js).
+// Opomba, vprašanje in odgovor so šifrirani (server/varnost/crypto-polje.js).
 export const openReport = (r) => r && { ...r, note: unseal(r.note), question: unseal(r.question), answer: unseal(r.answer), raw: unseal(r.raw), shown: unseal(r.shown) };
 // Izrisan HTML sporočila s spleta: največ 200 000 znakov (dolg postopek s formulami), brez skriptov
 // (prikaz za skrbnika ga še strogo očisti, public/prijave.js safeShown).

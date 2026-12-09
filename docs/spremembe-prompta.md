@@ -59,7 +59,7 @@ Trenutni prompt je v `prompts/system_prompt.md`.
 
 ## 2026-11-18: ime učenca ne gre k ponudniku AI, samo slovnični spol (PR #845)
 
-- Zakaj: j 18. 11. po osnutku DPIA: ime otroka ne sme k Anthropic. Model dobi oznako `{{IME}}`, strežnik jo zamenja z imenom samo v besedilu za učenca (`server/ime-oznaka.js`). Namesto imena (iz katerega je model sklepal na spol) dobi slovnični spol: iz nove neobvezne nastavitve »Kako naj ti inštruktor piše« (`settings.gender`) ali uganjen iz imena (-a → ženski z izjemami Luka, Jaka, Miha, Žiga …; soglasnik ali -o → moški z izjemami Ines, Karmen …; dvoumna in druga imena → neznan).
+- Zakaj: j 18. 11. po osnutku DPIA: ime otroka ne sme k Anthropic. Model dobi oznako `{{IME}}`, strežnik jo zamenja z imenom samo v besedilu za učenca (`server/varnost/ime-oznaka.js`). Namesto imena (iz katerega je model sklepal na spol) dobi slovnični spol: iz nove neobvezne nastavitve »Kako naj ti inštruktor piše« (`settings.gender`) ali uganjen iz imena (-a → ženski z izjemami Luka, Jaka, Miha, Žiga …; soglasnik ali -o → moški z izjemami Ines, Karmen …; dvoumna in druga imena → neznan).
 - Prompt (samo del za učenca, stalni del nespremenjen): vrstica »Ime učenca« je oznaka z navodilom (samo v nagovoru, brez končnic in svojilnih pridevnikov, kjer bi ga sklanjal, ga izpusti, v vseh jezikih); nova vrstica `{student_gender}`: »Slovnični spol učenca: ženski/moški« ali, ko ga ne vemo, navodilo, naj se izogiba spolno zaznamovanim oblikam v 2. osebi (nikoli »rešil/a«).
 - Koda: `server/app.js` `cacheKey` → `g:m` / `g:z` pri znanem spolu (neznan brez dela ključa, obstoječi ključi ostanejo); končnica na oznaki ostane le pri imenu na soglasnik (»Jakobu«), skoraj prave oznake (»{{ IME }}«, »{{Ime}}«) se zamenjajo; prazno ime odstrani oznako s sosednjo vejico; gumbi z izbirami: učenec vidi ime, model dobi izbiro z oznako.
 - Test: `test/varnost/zasebnost-ime-ai.test.js`, `test/instruktor/prompt.test.js`, `test/instruktor/meta.test.js`.
@@ -313,7 +313,7 @@ Stalni del prompta (nad `EVKLID:NASTAVITVE`) je prenovljen tako, da inštruktor 
 ## 2026-10-30: tehniški in medicinski programi
 
 - Uvodni odstavek in razdelek UNIVERZA zdaj omenjata študente prvih (predkliničnih) letnikov medicine, dentalne medicine, veterinarstva in farmacije (enoviti magistrski programi, oznaka EMŠ). Pri teh programih tutor poudari mehanizme, strokovno izrazje in povezavo med zgradbo in delovanjem, o zdravljenju konkretnih ljudi ali živali pa ne svetuje.
-- Opis programa v nastavitvah (`server/curriculum.js`, `studyProgramPrompt`) pri EMŠ programih pravi »enoviti magistrski študijski program«.
+- Opis programa v nastavitvah (`server/vsebina/curriculum.js`, `studyProgramPrompt`) pri EMŠ programih pravi »enoviti magistrski študijski program«.
 
 ## 2026-10-30: fotografije, ki niso učno gradivo
 

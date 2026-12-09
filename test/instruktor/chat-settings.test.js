@@ -5,7 +5,7 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { SETTINGS_TOOLS, createSettingsTools, mockToolCall, cleanDevice } from "../../server/chat-settings.js";
 import { PROFILE_SETTINGS, DEVICE_SETTINGS } from "../../public/settings-registry.js";
-import { ALL_SUBJECTS } from "../../server/subjects.js";
+import { ALL_SUBJECTS } from "../../server/vsebina/subjects.js";
 import { ENUMS, DEFAULT_SETTINGS } from "../../server/accounts/settings.js";
 
 const tools = (store, student, extra = {}) => {

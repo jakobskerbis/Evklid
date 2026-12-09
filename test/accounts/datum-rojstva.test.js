@@ -361,7 +361,7 @@ test("migracija: obstoječa baza brez stolpca birth_asked_at ga dobi, podatki os
 
 test("popravek datuma prek skrbnika: skripta popravi, zapiše v dnevnik dostopov brez osebnih podatkov", async () => {
   const { fixBirthDate } = await import("../../scripts/popravi-datum-rojstva.js");
-  const { auditFor } = await import("../../server/dnevnik-dostopov.js");
+  const { auditFor } = await import("../../server/varnost/dnevnik-dostopov.js");
   const { migrateAccounts } = await import("../../server/accounts/schema.js");
   const db = openDb(":memory:").db;
   migrateAccounts(db);
@@ -381,7 +381,7 @@ test("popravek datuma prek skrbnika: skripta popravi, zapiše v dnevnik dostopov
 });
 
 test("poraba: brez datuma rojstva sporočilo o porabi pove, da je za dokup treba vpisati datum", async () => {
-  const { Usage, BLOCK_TEXT } = await import("../../server/usage.js");
+  const { Usage, BLOCK_TEXT } = await import("../../server/poraba/usage.js");
   const u = new Usage(openDb(":memory:").db);
   u.questionsToday = () => 0;
   u.creditOut = () => false;

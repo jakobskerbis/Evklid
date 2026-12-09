@@ -76,7 +76,7 @@ test("B5 neveljaven datum konca (2026-11-31) ne podaljša/premakne pilota tiho",
 
 // B6: poročilo marže: at_hard/at_soft štejeta tudi pilot in lastnika (sum.students), delita pa z active brez njiju.
 test("B6 poročilo: lastnik in pilot ne vplivata na at_hard / predlog meje", async () => {
-  const { pricingAdvice } = await import("../../server/advice.js");
+  const { pricingAdvice } = await import("../../server/poraba/advice.js");
   const db = { prepare: () => ({ get: () => null, all: () => [] }) };
   const st = (id, usd) => ({ id, calls: 5, cost_usd: usd });
   const payers = [1, 2, 3, 4, 5].map((i) => st(i, 0.1));

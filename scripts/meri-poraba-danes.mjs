@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), "..")); // za »prej«: koren starejše kopije
 const { openDb } = await import(pathToFileURL(path.join(ROOT, "server/db.js")).href);
-const { Usage } = await import(pathToFileURL(path.join(ROOT, "server/usage.js")).href);
+const { Usage } = await import(pathToFileURL(path.join(ROOT, "server", "poraba", "usage.js")).href);
 const { MODEL_DEEP } = await import(pathToFileURL(path.join(ROOT, "server/claude.js")).href);
 const store = openDb(":memory:");
 const ids = Array.from({ length: 200 }, (_, i) => store.createStudent(`U${i}`).id);

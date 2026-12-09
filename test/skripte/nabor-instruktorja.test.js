@@ -8,7 +8,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { MAPA, CILJI, MIN_URADNO, SKRITO, NABOR, nalogaGeneratorja, razdeli, postavkaUradna, odtis } from "../../scripts/nabor-instruktorja.mjs";
 import { jeSifrirano, kljucIz, odsifriraj } from "../../scripts/preizkus3-sifra.mjs";
-import { getTopic } from "../../server/curriculum.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { checkAnswer } from "../../server/practice/check.js";
 
 const beri = (f) => fs.readFileSync(`${MAPA}/${f}`, "utf8");

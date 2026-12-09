@@ -20,7 +20,7 @@ const OPEN_RE = /`?<<\s*(?:ODPRI|GRAF|SKICA)\b[\s\S]*?>>`?/g;
 const MARKERS = ["<<RACUN", "<< RACUN", "<<RAČUN", "<< RAČUN", "<<ODPRI", "<<GRAF", "<<SKICA", "<< ODPRI", "<< GRAF", "<< SKICA", "<<META", "<<KARTICA", "<<IZBIRE", "<< META", "<< KARTICA", "<< IZBIRE", "<META", "META subject=", "<IZBIRE", "< IZBIRE", "<CHOICES", "< CHOICES"];
 const MARKER_MAX = Math.max(...MARKERS.map((m) => m.length));
 
-import { ALL_SUBJECTS } from "./subjects.js";
+import { ALL_SUBJECTS } from "./vsebina/subjects.js";
 import { polishHold, polishReply } from "./instruktor-kandidat.js";
 
 const VALID = {

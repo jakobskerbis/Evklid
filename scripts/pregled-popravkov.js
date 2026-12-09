@@ -12,7 +12,7 @@ import fs from "node:fs";
 import { BRAND } from "../server/brand.js";
 import { messageCode } from "../server/pilot/reports.js";
 import { openMessage } from "../server/db.js";
-import { UNREADABLE } from "../server/crypto-polje.js";
+import { UNREADABLE } from "../server/varnost/crypto-polje.js";
 
 const file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`;
 if (!fs.existsSync(file)) {

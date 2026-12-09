@@ -10,7 +10,7 @@ import { partKey } from "../public/our-paper-key.js";
 export const PAPER_TAG = "kontekst_pole";
 export const PAPER_NOTE_HEAD = `<${PAPER_TAG}>`;
 
-// Del naše pole (server/our-papers.js) po oznaki »3b«: inštruktor dobi našo rešitev kot skrit kontekst.
+// Del naše pole (server/izpiti/our-papers.js) po oznaki »3b«: inštruktor dobi našo rešitev kot skrit kontekst.
 // Oznaka cele naloge (»1-B4« pri nalogi z deli a, b; klepet, public/naloga-pole.js) da rešitve vseh delov.
 function ourPart(paper, label) {
   for (const tk of paper?.tasks || []) {
@@ -27,7 +27,7 @@ const GUIDE_B = "The student has chosen način B (celotna rešitev): give the fu
 // B1: način A, a učenec v tem sporočilu izrecno prosi za rešitev (server/nacin.js asksForSolution, j 19. 11.).
 const GUIDE_B1 = "The student explicitly asks for the full solution of this task: give it by the rules of način B, in the style of this exam.";
 
-// loadOurs(id) → pola ali null (server/our-papers.js); p.ours je id naše pole, kadar učenec rešuje njo.
+// loadOurs(id) → pola ali null (server/izpiti/our-papers.js); p.ours je id naše pole, kadar učenec rešuje njo.
 // mode: način učenca (A/B) iz nastavitev na strežniku; B1 = način A z izrecno prošnjo za rešitev v tem sporočilu.
 export function paperContext(p, { loadOurs = null, mode = "A" } = {}) {
   const guide = mode === "B" ? GUIDE_B : mode === "B1" ? GUIDE_B1 : GUIDE;

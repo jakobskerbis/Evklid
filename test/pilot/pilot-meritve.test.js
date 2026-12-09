@@ -7,8 +7,8 @@ import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { pilotMetrics, pilotMetricsWeekly, PRAG } from "../../server/pilot/pilot-meritve.js";
 import { growthReport } from "../../server/pilot/rast.js";
-import { EUR_PER_USD } from "../../server/usage.js";
-import { getTopic } from "../../server/curriculum.js";
+import { EUR_PER_USD } from "../../server/poraba/usage.js";
+import { getTopic } from "../../server/vsebina/curriculum.js";
 import { pilotTasksReport, pilotTasksMarkdown } from "../../server/pilot/pilot-naloge.js";
 
 const quiet = { error() {}, warn() {}, info() {}, log() {} };

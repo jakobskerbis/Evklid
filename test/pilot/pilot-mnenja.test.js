@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { opinionState, opinionsReport, publishAllowed, withoutName, MIN_DAYS, MIN_SOLVED, ASK_EVERY_DAYS, AFTER_OPINION_DAYS, DAILY_MAX, TEXT_MAX, CONSENT_VERSION } from "../../server/pilot/pilot-mnenja.js";
-import { SEALED } from "../../server/crypto-polje.js";
+import { SEALED } from "../../server/varnost/crypto-polje.js";
 import { PRIVACY_VERSION } from "../../server/accounts/plans.js";
 import SL from "../../public/i18n/sl.js";
 import crypto from "node:crypto";
