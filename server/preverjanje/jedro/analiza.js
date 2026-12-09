@@ -7,7 +7,7 @@
 // Naloga: »Odvajaj f(x) = …«, »Zapiši enačbo tangente na graf f(x) = … v točki x0 = …«, »∫ (…) dx«,
 // »∫_0^2 (…) dx«. Funkcije (sin, ln, e^x, koreni): napaka (brez sodbe), to presodi SymPy.
 import { Q, NIC, qsub, qmul, qdiv, R, jeRac, sjeEnak } from "./stevila.js";
-import { pocisti, psub, pmul, rf, rfvred, nicle, stopnja } from "./polinomi.js";
+import { pocisti, psub, pmul, pvred, rf, rfvred, nicle, stopnja } from "./polinomi.js";
 import { zetoni, razcleni } from "./zapis.js";
 import { vRf } from "./resi.js";
 import { vrednost, enakaVrednost } from "./vrednosti.js";
@@ -42,9 +42,10 @@ function naloga(s) {
   if (!mf) throw Error("funkcija");
   const f = izraz(mf[1]);
   if (/tangent/i.test(s)) {
-    const m = /x_?0\s*=\s*(-?\d+(?:\/\d+)?)|v točki\s*(?:T\s*)?\(\s*(-?\d+(?:\/\d+)?)\s*[,;]/i.exec(s);
+    // celo število, decimalno (vejica ali pika) ali ulomek; za njim konec naloge
+    const m = /x_?0\s*=\s*(-?\d+(?:[.,]\d+)?(?:\/\d+)?)\s*\.?\s*$/.exec(s);
     if (!m) throw Error("točka");
-    return { vrsta: "tangenta", f, x0: vrednost(m[1] || m[2]) };
+    return { vrsta: "tangenta", f, x0: vrednost(m[1].replace(",", ".")) };
   }
   // ekstremi niso isto kot stacionarne točke (x^3 ima stacionarno točko 0, ekstrema pa ne): brez sodbe
   if (/ekstrem|maksim|minim|nara[šs][čc]|pada/i.test(s)) throw Error("ekstremi");
@@ -59,6 +60,14 @@ const racionalno = (v) => {
   return v.size ? v.get("1|0") : NIC;
 };
 
+// Odgovor ne sme imeti manjšega definicijskega območja kot naloga (»2x^2/x« ni enako »2x« pri x = 0):
+// vsaka realna ničla imenovalca odgovora mora biti tudi ničla imenovalca funkcije iz naloge.
+function obmocjeKot(g, f) {
+  if (stopnja(g.d) <= 0) return;
+  if (stopnja(f.d) <= 0) throw Error("odgovor ima imenovalec, naloga ne");
+  for (const t of nicle(g.d)) if (!sjeEnak(pvred(f.d, t), R(NIC))) throw Error("odgovor ni definiran povsod, kjer je naloga");
+}
+
 export function primerjajAnalizo(besedilo, odgovor) {
   const n = naloga(besedilo);
   const lean = LEAN_ANALIZA[n.vrsta];
@@ -66,12 +75,14 @@ export function primerjajAnalizo(besedilo, odgovor) {
   switch (n.vrsta) {
     case "odvod": {
       const g = izraz(o.replace(/^(?:f'\s*\(\s*x\s*\)|y'|f')\s*=\s*/, ""));
+      obmocjeKot(g, n.f);
       return { izid: enaki(g, odvod(n.f)) ? "enako" : "napaka", lean };
     }
     case "integral": {
       const s = o.replace(/^F\s*\(\s*x\s*\)\s*=\s*/, "").replace(/\s*\+\s*C\s*$/, "");
       if (/\bC\b/.test(s)) throw Error("konstanta");
       const F = izraz(s);
+      obmocjeKot(F, n.f);
       return { izid: enaki(odvod(F), n.f) ? "enako" : "napaka", lean };
     }
     case "dolocen": {
@@ -91,10 +102,14 @@ export function primerjajAnalizo(besedilo, odgovor) {
       // y = k(x − x0) + y0 → kot racionalna funkcija
       const m = /^y\s*=\s*(.+)$/.exec(o);
       if (!m) throw Error("odgovor");
-      const t = izraz(m[1]);
+      const t = izraz(m[1].replace(/(\d),(\d)/g, "$1.$2"));
+      // tangenta je premica: odgovor brez imenovalca z x
+      if (stopnja(t.d) > 0) throw Error("odgovor ni premica");
       if (!jeRac(y0) || !jeRac(k)) throw Error("iracionalno");
       const prava = rf(pocisti([qsub(y0.p, qmul(k.p, x0.p)), k.p]));
-      return { izid: enaki(t, prava) ? "enako" : "napaka", lean };
+      if (enaki(t, prava)) return { izid: "enako", lean };
+      if (/\d[.,]\d/.test(m[1])) throw Error("decimalni odgovor: morda zaokrožitev");
+      return { izid: "napaka", lean };
     }
     case "stacionarne": {
       const d = odvod(n.f);

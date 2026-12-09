@@ -89,6 +89,12 @@ const stevilo = (s) => {
   return v.size ? v.get("1|0") : NIC;
 };
 // »S(1, 2)«, »S(1,2)«, »S(1,5; 2)«; podpičje loči in vejica je decimalna; brez podpičja loči vejica (natanko ena)
+// celo število, decimalno ali ulomek, prebrano v celoti (»3 / 2« ali »3/2,5« ne)
+const ST = String.raw`(-?\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d/]|[.,]\d|\s*\/)`;
+const pozitivno = (q) => {
+  if (qsign(q) <= 0) throw Error("dolžina ni pozitivna");
+  return q;
+};
 function tocka(s, ime) {
   const m = new RegExp(`\\b${ime}\\s*\\(([^()]*)\\)`).exec(s);
   if (!m) return null;
@@ -141,10 +147,12 @@ export function primerjajStoznico(naloga, odgovor) {
   if (/tangent/i.test(s) && /krožnic/i.test(s)) {
     const S = tocka(s, "S");
     const T = tocka(s, "T");
-    const mr = /\br\s*=\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)/.exec(s);
+    const mr = new RegExp(`(?:\\br\\s*=|polmerom)\\s*(?:r\\s*=\\s*)?${ST}`).exec(s);
     if (!S || !T) throw Error("podatki");
+    if (/polmer/.test(s) && !mr) throw Error("polmer");
     // T mora ležati na krožnici
-    const r2 = mr ? kvadrat(stevilo(mr[1])) : qadd(kvadrat(qsub(T[0], S[0])), kvadrat(qsub(T[1], S[1])));
+    const r2 = mr ? kvadrat(pozitivno(stevilo(mr[1]))) : qadd(kvadrat(qsub(T[0], S[0])), kvadrat(qsub(T[1], S[1])));
+    if (qzero(r2)) throw Error("izrojena krožnica");
     if (!qeq(qadd(kvadrat(qsub(T[0], S[0])), kvadrat(qsub(T[1], S[1]))), r2)) throw Error("T ni na krožnici");
     // (T − S)·(X − T) = 0
     const u = [qsub(T[0], S[0]), qsub(T[1], S[1])];
@@ -153,19 +161,20 @@ export function primerjajStoznico(naloga, odgovor) {
   } else if (/krožnic/i.test(s)) {
     const S = tocka(s, "S");
     if (!S) throw Error("središče");
-    const mr = /\b(?:r|polmer\w*)\s*=?\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?!\s*\))/.exec(s.replace(/S\s*\([^)]*\)/, ""));
+    const mr = new RegExp(`(?:\\br\\s*=|polmerom)\\s*(?:r\\s*=\\s*)?${ST}`).exec(s.replace(/S\s*\([^)]*\)/, ""));
     const T = tocka(s, "T");
     if (mr && T) throw Error("podatki");
-    const r2 = mr ? kvadrat(stevilo(mr[1])) : T ? qadd(kvadrat(qsub(T[0], S[0])), kvadrat(qsub(T[1], S[1]))) : null;
-    if (!r2) throw Error("polmer");
+    if (/polmer/.test(s) && !mr) throw Error("polmer");
+    const r2 = mr ? kvadrat(pozitivno(stevilo(mr[1]))) : T ? qadd(kvadrat(qsub(T[0], S[0])), kvadrat(qsub(T[1], S[1]))) : null;
+    if (!r2 || qzero(r2)) throw Error("polmer");
     prava = kroznica(S, r2);
     lean = LEAN_STOZNICE.kroznica;
   } else if (/elips/i.test(s)) {
-    const ma = /\ba\s*=\s*(\d+(?:[.,]\d+)?)/.exec(s);
-    const mb = /\bb\s*=\s*(\d+(?:[.,]\d+)?)/.exec(s);
+    const ma = new RegExp(`\\ba\\s*=\\s*${ST}`).exec(s);
+    const mb = new RegExp(`\\bb\\s*=\\s*${ST}`).exec(s);
     if (!ma || !mb || /sredi[šs][čc]/i.test(s)) throw Error("podatki");
-    const a2 = kvadrat(stevilo(ma[1]));
-    const b2 = kvadrat(stevilo(mb[1]));
+    const a2 = kvadrat(pozitivno(stevilo(ma[1])));
+    const b2 = kvadrat(pozitivno(stevilo(mb[1])));
     // b²x² + a²y² − a²b²
     prava = P(new Map([["2,0", b2], ["0,2", a2], ["0,0", qneg(qmul(a2, b2))]]));
     lean = LEAN_STOZNICE.elipsa;

@@ -4,8 +4,9 @@
 // predmet v isti nalogi ne ustrezajo nobeni predlogi in ostanejo brez sodbe (pregleda #1429).
 // razumeNalogo(del, naloga) vrne besedilo, ki ga dobi del jedra, ali null.
 
-const N = String.raw`-?\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?`; // navadno število (decimalna vejica ali pika, ulomek)
-const N0 = String.raw`-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?`; // brez decimalne vejice (v koordinatah z vejico)
+// navadno število (decimalna vejica ali pika, ulomek brez presledkov: »3 / 2« ni podatek)
+const N = String.raw`-?\d+(?:[.,]\d+)?(?:/\d+)?`;
+const N0 = String.raw`-?\d+(?:\.\d+)?(?:/\d+)?`; // brez decimalne vejice (v koordinatah z vejico)
 const U = String.raw`(?:\s*(?:mm|cm|dm|km|m))?`;
 // koordinate: »(1, 2)«, »(1,2)«, »(1,5; 2)«, »(1, 2, 3)«; »(1,5,2)« in »(1,5, 2)« sta dvoumna
 const P2 = String.raw`\(\s*(?:${N0}\s*,\s*${N0}|${N}\s*;\s*${N})\s*\)`;
@@ -35,8 +36,9 @@ const TELESA = (() => {
 
 const ZAPOREDJA = (() => {
   const uvod = `(?:V (?:aritmetičnem|geometrijskem) zaporedju je|(?:Aritmetično|Geometrijsko) zaporedje(?: ima|:))`;
-  const zd = `(?:a\\d+|d|q) = ${N}`;
-  const vpr = `(?:Izračunaj a\\d+|Izračunaj vsoto prvih \\d+ členov|Zapiši splošni člen|Določi kvocient|Določi diferenco)`;
+  // člen a0 bi spremenil pomen »prvih n členov«: samo a1, a2, …
+  const zd = `(?:a[1-9]\\d*|d|q) = ${N}`;
+  const vpr = `(?:Izračunaj a[1-9]\\d*|Izračunaj vsoto prvih \\d+ členov|Zapiši splošni člen|Določi kvocient|Določi diferenco)`;
   return [re(`${uvod} ${zd}(?:(?:,| in) ${zd})*\\. ${vpr}`), re(`Izračunaj vsoto geometrijske vrste z a1 = ${N} in q = ${N}`)];
 })();
 
@@ -81,6 +83,11 @@ const CELE = {
 };
 
 const oznake = (s) => [...s.matchAll(/(?<![\p{L}\d])([a-z]\d*) = /gu)].map((m) => m[1]);
+// približna vrednost števila iz predloge (le za predznak in ničlo)
+const vrednostStevila = (t) => {
+  const [a, b = "1"] = t.replace(",", ".").split("/");
+  return Number(a) / Number(b);
+};
 const brezPonovitev = (a) => new Set(a).size === a.length;
 
 /** Besedilo za del jedra, če naloga ustreza predlogi tega dela; sicer null (brez sodbe). */
@@ -92,7 +99,7 @@ export function razumeNalogo(del, naloga) {
     .trim();
   if (CELE[del]) {
     const m = CELE[del].exec(s);
-    return m ? m.groups.jedro.trim() : null;
+    return m ? m.groups.jedro.replace(/[\s.,]+$/, "") : null;
   }
   if (del === "vrednost") return s; // razvrsti že zahteva samo števke, operatorje in znane funkcije
   if (del === "geometrija") {
@@ -112,6 +119,13 @@ export function razumeNalogo(del, naloga) {
   if (!predloge || !predloge.some((r) => r.test(s))) return null;
   // vsaka oznaka podatka največ enkrat (»d = 2 in d = 5«)
   if (!brezPonovitev(oznake(s))) return null;
+  // dolžine (polmer, premer, višina, stranice, polosi) morajo biti pozitivne
+  if (del === "telesa" || del === "stoznice") {
+    for (const m of s.matchAll(new RegExp(`(?:(?<![\\p{L}\\d])[rdvabc] = |polmerom )(${N})`, "gu")))
+      if (!(vrednostStevila(m[1]) > 0)) return null;
+  }
+  // »x^1/2« je lahko x^(1/2) ali (x^1)/2
+  if (del === "analiza" && /\^\s*-?\d+\s*\//.test(s)) return null;
   if (del === "zaporedja") {
     const ar = /aritmeti/i.test(s);
     const o = oznake(s);
@@ -120,7 +134,8 @@ export function razumeNalogo(del, naloga) {
     if (/Določi kvocient/.test(s) && (ar || o.includes("q"))) return null;
     if (/Določi diferenco/.test(s) && (!ar || o.includes("d"))) return null;
     // vrsta z a1 = 0 je dogovor (vsota 0 ali »ne obstaja«)
-    if (/vrste/.test(s) && /a1 = -?0(?:[.,]0+)?(?![\d.,/])/.test(s)) return null;
+    const a1 = /a1 = (\S+?)(?= in|,|\.?$)/.exec(s);
+    if (/vrste/.test(s) && (!a1 || vrednostStevila(a1[1]) === 0)) return null;
   }
   return s;
 }

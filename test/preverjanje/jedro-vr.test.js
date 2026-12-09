@@ -605,6 +605,16 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["x^2 + 1 = 0", "x = ±i"],
     ["C(5,2)", "(((400!)^64)^64)^64"],
     ["√4!", "2"],
+    // 3. pregled: število v obliki se bere v celoti, dolžine pozitivne, enota tudi s piko na koncu
+    ["Zapiši enačbo krožnice s središčem S(1, 2) in polmerom 3 / 2.", "(x - 1)^2 + (y - 2)^2 = 9"],
+    ["Zapiši enačbo tangente na krožnico s središčem S(0, 0) in polmerom 4 v točki T(3, 4).", "3x + 4y = 25"],
+    ["Zapiši enačbo krožnice s središčem S(1, 2), ki gre skozi točko T(1, 2).", "(x - 1)^2 + (y - 2)^2 = 0"],
+    ["Zapiši enačbo elipse s polosema a = 5 in b = 0.", "y^2 = 0"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 0/7 in q = 3.", "ne obstaja"],
+    ["V geometrijskem zaporedju je a0 = 3 in q = 2. Izračunaj vsoto prvih 3 členov.", "42"],
+    ["Odvajaj funkcijo f(x) = x^1/2.", "1/2"],
+    ["Odvajaj funkcijo f(x) = x^2.", "2x^2/x"],
+    ["Izračunaj ploščino kroga s polmerom r = 3 m.", "9π cm²."],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
@@ -623,6 +633,12 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
   assert.throws(() => primerjajStoznico(prazna, "To ni krožnica, ampak S(2, -3), r = 4"));
   assert.throws(() => primerjajStoznico("Določi središče in polmer krožnice x^2 + y^2 - 4x + 6y - 3 = 0.", "S(2, -3), S(2, 3), r = 4"));
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "S(0, 0), r = 2,5").izid, "enako");
+  const { primerjajAnalizo } = await import("../../server/preverjanje/jedro/analiza.js");
+  const tg = "Zapiši enačbo tangente na graf funkcije f(x) = x^2 v točki x0 = 1,5.";
+  assert.equal(primerjajAnalizo(tg, "y = 3x - 2,25").izid, "enako");
+  assert.equal(primerjajAnalizo(tg, "y = 2x - 1").izid, "napaka");
+  assert.equal(primerjajParameter("x/a = 2", "za a ≠ 0: x = 2a").izid, "enako");
+  assert.equal(primerjajStoznico("Zapiši enačbo elipse s polosema a = 5/2 in b = 3.", "4x^2/25 + y^2/9 = 1").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "r = 2,5; S(0, 0)").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice x^2 - 3x + y^2 = 0.", "S(1,5; 0), r = 1,5").izid, "enako");
 });

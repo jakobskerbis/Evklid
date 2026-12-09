@@ -172,6 +172,8 @@ export function primerjajParameter(naloga, claim, x = "x", p = "a") {
   const manjkajo = [];
   for (const q of r.primeri) {
     const v = o.primeri.get(qstr(q.a));
+    // »za a ≠ 0: x = 2a« pri x/a = 2: izjema, kjer enačba ni definirana, je že izključena
+    if (v === undefined && q.vrsta === "nedefinirano" && o.razen.some((w) => qeq(w, q.a))) continue;
     if (v === undefined) {
       manjkajo.push(`${p} = ${qstr(q.a)}`);
       continue;

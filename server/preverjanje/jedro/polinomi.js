@@ -77,8 +77,8 @@ export function racionalniRazcep(p, { ohrani = false } = {}) {
     let najden = null;
     const du = delitelji(a0);
     const dv = delitelji(an);
-    // največ 800 kandidatov: pri višjih stopnjah vsak preizkus stane, klic mora ostati pod ~50 ms
-    if (du.length * dv.length > 800) throw Error("preveč kandidatov za racionalne ničle");
+    // kandidati × stopnja največ 3000: pri višjih stopnjah vsak preizkus stane, klic mora ostati pod ~50 ms
+    if (du.length * dv.length * p.length > 3000) throw Error("preveč kandidatov za racionalne ničle");
     outer: for (const u of du)
       for (const v of dv)
         for (const s of [1n, -1n]) {
