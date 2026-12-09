@@ -42,6 +42,7 @@ import { AccountLocks, ownerOnly } from "./account-lock.js";
 import { ProfileLocks, checkProfilePassword } from "./profile-lock.js";
 import { rights as rightsOf, lessonInteractive as lessonOpen } from "../placila/pravice.js";
 import { zvezekOdprt } from "../zvezek.js";
+import { dnevnikOn } from "../zvezek-dnevnik.js";
 import { createSchoolSource } from "../placila/sola-vir.js";
 import { offerPolicy, oneOffer } from "../placila/ponudbe.js";
 import { Credits } from "../placila/krediti.js";
@@ -1806,6 +1807,8 @@ export function mountAccounts(app, store, opts = {}) {
       parent: p ? publicParent(p) : null,
       // Zvezek (server/zvezek.js): vstop pod Jaz se pokaže samo, ko je true (potrjen e-naslov v EVKLID_ZVEZEK_EMAILS).
       zvezek: zvezekOdprt(p),
+      // Dnevnik v zvezku (server/zvezek-dnevnik.js): gumb »Vprašaj Evklida« na strani, samo s stikalom EVKLID_ZVEZEK_DNEVNIK=1.
+      zvezek_dnevnik: zvezekOdprt(p) && dnevnikOn(),
       children: p ? childIds(p.id).length : 0,
       self_only: p ? selfOnly(p.id) : false,
       billing: stripe.enabled,
