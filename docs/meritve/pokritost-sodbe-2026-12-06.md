@@ -232,6 +232,22 @@ od 272 pravilnih (večje je boljše). Pregledi 7–12 ostanejo čisti (razen zna
 37/121, koraki 14/28, v2-isto 11/55, generirano 2.320/2.400, slepi 53/300 (večje je boljše; ena ujeta napaka manj,
 zdaj varna odpoved); povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
 
+### Štirinajsti neodvisni pregled (Opus): 1.117 novih primerov – strožje pravilo
+
+Pregledovalec je našel 59 lažnih potrditev: zavrnjen kandidat, zapisan drugače kot sprejeti (»x1 odpade«, »x = 6/2 ne
+ustreza«, »−\sqrt2 odpade«) ali zavrnitev v oklepaju ob napačnem kandidatu (»x1 = 6, x2 = 1 (x1 ne ustreza)«), ter
+okoli 80 lažnih zavrnitev, ko je v sporočilu še kaj drugega (tuja rešitev, »ah ne«, Photomath, del b), vsota korenov).
+
+Namesto krpanja posameznih zapisov velja zdaj strožje pravilo: **sporočilo z zavrnitvijo, popravkom, dvomom, tujim
+virom, drugo nalogo ali stranskim izračunom nima sodbe kode** (ne potrditve ne napake; odloči jezikovni model kot
+doslej). Dodatno: istovetnost in pomožna enačba pri neenačbi nista korak naloge; »C + 1« ni končna oblika; »Kaj, če …«.
+
+Po popravku na njegovih primerih: 5 potrditev od 710 napačnih, vse po naši presoji pravilne ali mejne (vprašanje
+»Ali sta rešitvi x = 2 in x = 3?« s pravilnima vrednostma; »x = 6« pri √(x + 3) = x − 3 brez preizkusa; »4x ?? 🤷«),
+1 lažna zavrnitev od 412 (dve nalogi v istem sporočilu brez glagola: »x^2 = 4 … x^2 = 9«). Pregledi 7–13 ostanejo čisti.
+Razvojni nabori: matura 37/121 (enako), koraki 14/28, v2-isto 10/55 (prej 11; »tuja rešitev« je zdaj varna odpoved),
+generirano 2.320/2.400, slepi 52/300 (prej 53); povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

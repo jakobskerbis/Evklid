@@ -93,7 +93,8 @@ test("pravi rezultat z napačnim vmesnim rezultatom: napaka, ne potrditev", { sk
 });
 
 test("odvečni kandidat po kvadriranju ni napaka; pogoj ni korak", { skip }, async () => {
-  assert.equal(vrsta(await prvo("Reši √(x+3) = x - 3\nx + 3 = x^2 - 6x + 9\nx = 1, x = 6\npreizkus: x = 6")), "pravilno");
+  // preizkus v sporočilu: od štirinajstega pregleda brez sodbe (kateri kandidat velja, ni zanesljivo); nikoli »napačno«
+  assert.notEqual(vrsta(await prvo("Reši √(x+3) = x - 3\nx + 3 = x^2 - 6x + 9\nx = 1, x = 6\npreizkus: x = 6")), "napacno");
   assert.equal(vrsta(await prvo("log_2(x+3) - log_2(x-1) = 2\npogoj: x > 1\nlog_2((x+3)/(x-1)) = 2\n(x+3)/(x-1) = 4\nx + 3 = 4x - 4\nx = 7/3, je večje od 1, torej ok. je prav?")), "pravilno");
 });
 
@@ -132,7 +133,8 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
   assert.ok(izid.matura.sodba >= 37, `matura ${izid.matura.sodba}/121`);
-  assert.ok(izid["v2-isto"].sodba >= 11, `v2-isto ${izid["v2-isto"].sodba}/55`);
+  // 11 → 10 v štirinajstem pregledu: »tuja rešitev« v odgovoru je zdaj varna odpoved
+  assert.ok(izid["v2-isto"].sodba >= 10, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
 });
 
@@ -198,8 +200,9 @@ test("pregled 2: neprebran kandidat (»Dobil sem x = 6 in x = 8«) ni potrditev"
 });
 
 test("pregled 2: zavrnjena prava rešitev je nepopolno, ne »pravilno« iz stepVerdict", { skip }, async () => {
-  assert.equal(vrsta(await prvo("Reši enačbo x^2 = 9.\nx = 3\nx = -3 ni rešitev, ker je negativna")), "nepopolno");
-  assert.equal(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\nx = 2\nx = 3 odpade")), "nepopolno");
+  // od štirinajstega pregleda: sporočilo z zavrnitvijo nima sodbe; nikoli »pravilno«
+  assert.notEqual(vrsta(await prvo("Reši enačbo x^2 = 9.\nx = 3\nx = -3 ni rešitev, ker je negativna")), "pravilno");
+  assert.notEqual(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\nx = 2\nx = 3 odpade")), "pravilno");
 });
 
 test("pregled 2: stara naloga po novi nalogi se ne sodi; hipoteza ni trditev; ena od rešitev", { skip }, async () => {
@@ -244,7 +247,7 @@ test("ponovni pregled: golo drugo število, zavrnitev z »pa ne velja«/»ne gre
   const L = "Reši enačbo log_2(x) = 3.";
   for (const t of ["x = 8 ali 6", "x = 8 in 6", "x = 8, 6", "x = 8 ali -8"]) assert.notEqual(vrsta(await kasneje(L, t)), "pravilno", t);
   assert.notEqual(vrsta(await prvo(L + " Dobil sem x = 8 ali 6")), "pravilno");
-  assert.equal(vrsta(await kasneje("Reši enačbo x^2 = 9.", "x = 3, x = -3 pa ne velja")), "nepopolno");
+  assert.notEqual(vrsta(await kasneje("Reši enačbo x^2 = 9.", "x = 3, x = -3 pa ne velja")), "pravilno");
   assert.notEqual(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\nx = 2 ali x = 3, ampak x = 3 ne gre")), "pravilno");
   // pravilo, ki ga SymPy ne ovrže ne potrdi, ali dvoumen zapis: le rezultat, nikoli potrditev celote ali lažna napaka
   for (const t of ["|a + b| = |a| + |b|\n16", "√(a^2) = a\n16", "(a^m)^n = a^mn\n(2²)² = 2^4 = 16"]) {
@@ -586,5 +589,25 @@ test("trinajsti pregled: »ni rešitev« ni račun, umik v besednem koraku, kand
     prvo("Reši enačbo 2x = 3. Dobil sem x = 1½"), prvo("Reši enačbo 3x - 7 = 11.\n3x - 7 = 11 / +7\n3x = 18 / :3\nx = 6"),
   ];
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
-  assert.equal(vrsta(await prvo("Reši enačbo √(x + 6) = x. Dobil sem x = 3, x = -2 ni rešitev")), "pravilno");
+  assert.notEqual(vrsta(await prvo("Reši enačbo √(x + 6) = x. Dobil sem x = 3, x = -2 ni rešitev")), "napacno");
+});
+
+test("štirinajsti pregled: sporočilo z zavrnitvijo, popravkom ali tujim virom nima sodbe", { skip }, async () => {
+  const K = "Reši enačbo x^2 - 5x + 6 = 0.";
+  const nePravilno = [
+    kasneje(K, "x1 = 2, x2 = 3, x1 odpade"), kasneje(K, "x = 2 ali x = 3, x = 6/2 ne ustreza"),
+    kasneje("Reši enačbo √(x + 3) = x - 3.", "x1 = 6, x2 = 1 (x1 ne ustreza)"),
+    prvo("Reši enačbo √(x + 3) = x - 3. Dobil sem x = 6 in x = 1 (x = 6 ne ustreza)"),
+    kasneje("Reši enačbo x^2 = 2.", "x = √2 ali x = -√2, -\\sqrt2 odpade"),
+    prvo("Izračunaj ∫ 3x^2 + 2 dx. Dobil sem x^3 + 2x + C + 1"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    kasneje(K, "x = 2 in x = 3, x = 1 je tuja rešitev"), kasneje(K, "x = 1, ah ne, x = 2 in x = 3"),
+    kasneje(K, "Photomath pravi x = 1, jaz pa x = 2 in x = 3"), prvo(`${K} Dobil sem x = 2 in x = 3, pri b) pa x = 1 in x = 4`),
+    kasneje("Reši neenačbo x^2 - 5x + 6 > 0.", "x^2 - 5x + 6 = 0, x = 2 ali x = 3"),
+    kasneje(K, "(x - 2)(x - 3) = x^2 - 5x + 6"), kasneje(K, "x = 2 in x = 3", "Kaj, če bi bil srednji člen +5x?"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await kasneje(K, "x = 2 ali x = 3")), "pravilno");
 });

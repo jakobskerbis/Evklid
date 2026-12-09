@@ -80,7 +80,7 @@ const DEL_NALOGE = /(?<!\p{L})(?:števec|števc\p{L}*|imenovalec|imenovalc\p{L}*
 // Hipoteza ali nova naloga v inštruktorjevem sporočilu: sodba proti nalogi ne velja.
 // vprašanje po enem členu (»integral prvega člena«, »Odvajaj najprej prvi člen.«; enajsti pregled)
 const DEL_PO_VRSTI = /(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|tretj\p{L}*|zadnj\p{L}*|najprej|posamezn\p{L}*)(?!\p{L})/iu;
-const DRUGA_NALOGA = /(?<!\p{L})(?:če je|reši še|zdaj reši|naslednj\p{L}*|recimo|denimo|kaj če|kaj pa|namesto|predstavljaj si|na primer|npr|podobn\p{L}*|vaja|dodatna|zdaj pa|še ena|nova naloga|let's try|what if)(?!\p{L})|(?:^|\n)[ \t>*_]*(?:dodatna vaja|vaja|za vajo)[*_ \t]*[:：]/iu;
+const DRUGA_NALOGA = /(?<!\p{L})(?:če je|reši še|zdaj reši|naslednj\p{L}*|recimo|denimo|kaj,?\s+če|kaj pa|namesto|predstavljaj si|na primer|npr|podobn\p{L}*|vaja|dodatna|zdaj pa|še ena|nova naloga|let's try|what if)(?!\p{L})|(?:^|\n)[ \t>*_]*(?:dodatna vaja|vaja|za vajo)[*_ \t]*[:：]/iu;
 // »Koliko je $(2a - 3)^2$?«, »Kaj dobiš za $\sin 150^\circ$?«: vprašanje po vrednosti enega zapisa.
 const DODATNO = /[∈∊]\s*[NZQRCℕℤℚℝℂ]|(?<!\p{L})(?:celoštevil\p{L}*|racionaln\p{L}*|iracionaln\p{L}*|realn\p{L}*|kompleksn\p{L}*|množic\p{L}*|drug\p{L}*|tretj\p{L}*|inverz\p{L}*|višj\p{L}*|ploščin\p{L}*|pol(?:e|i|ov|ih)|kjer|pri čemer|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|nato|potem|še|v točk\p{L}*|največj\p{L}*|najmanjš\p{L}*|manjš\p{L}*|večj\p{L}*|samo|edin\p{L}*|nariši|skiciraj|utemelji|pojasni|preveri|ki)(?!\p{L})|[,\s](?:in|ter)\s+(?:izračunaj|zapiši|določi|odvajaj|reši|poišči|nariši|preveri|[a-z]\s*\()/iu;
 const DRUGA_OSEBA = /(?<!\p{L})(?:sošol\p{L}*|učitelj\p{L}*|profesor\p{L}*|prijatelj\p{L}*|brat\p{L}*|sestr\p{L}*|mami|mama|oči|ata|knjig\p{L}*|rešitv\p{L}* (?:pravi|piše)|v rešitvah|piše|rekel|rekla|chatgpt|internet\p{L}*)(?!\p{L})/iu;
@@ -393,6 +393,10 @@ export async function sodbaCas(text, opts = {}) {
   if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\d+(?:[.,]\d+)?[a-zA-Z√(]/.test(izTeX(besedilo).replace(/[-−]?\s*[bD]\s*\/\s*[24]\s*a(?![a-zA-Z])/g, " "))) return null;
   // zapis operacije ob enačbi (»3x - 7 = 11 / +7«, »3x = 18 / :3«): ni deljenje (trinajsti pregled)
   if (/\/\s*[-+−·:*×]\s*\d/.test(besedilo)) return null;
+  // Sporočilo z zavrnitvijo, popravkom, tujim virom ali drugo nalogo (štirinajsti pregled: »x1 odpade«, »x = 6/2 ne
+  // ustreza«, »(x1 ne ustreza)«, »ah ne«, »Photomath«, »prejšnja naloga«): kateri kandidat velja, iz zapisa ni zanesljivo;
+  // ne sodimo ne potrditve ne napake.
+  if (NI_CISTO.test(izTeX(besedilo)) || ZAVRNE.test(izTeX(besedilo))) return null;
   // »Kandidata sta x = 3 in x = -2«: kandidati niso končni odgovor (trinajsti pregled)
   if (/(?<!\p{L})kandidat\p{L}*/iu.test(besedilo)) return null;
   // učenec se popravlja (»ne, popravek: x = 3«): ne sodimo (dvanajsti pregled)
@@ -560,6 +564,7 @@ export async function sodbaCas(text, opts = {}) {
 // Izid iz ugotovitev: prva napaka odloči; sicer nepopolno; »pravilno« le s potrjenim končnim odgovorom proti nalogi.
 // Besedno opisan korak postopka (»prečrtam 9 zgoraj in spodaj«, »delim z 2«, »obrnem predznak«): koda ga ne preveri.
 // Pravilen končni rezultat ob takem koraku ne potrdi postopka (»pravi rezultat z napačnim postopkom«).
+const NI_CISTO = /(?<!\p{L})(?:tuj\p{L}*|navidezn\p{L}*|lažn\p{L}*|neustrezn\p{L}*|izključ\p{L}*|ni\s+dovoljen\p{L}*|ni\s+v\s+D|vendar|ampak|toda|narobe|napačn\p{L}*|pravilno\s+je|ah|oh|ups|ne,|ne\s+\p{L}|pa\s+ne|prvič|drugič|ana|gemini|photomath|chatgpt|sošol\p{L}*|prijatelj\p{L}*|učitelj\p{L}*|profesor\p{L}*|zvezk\p{L}*|učbenik\p{L}*|rešitv\p{L}*\s+(?:v|na)\s|prejšnj\p{L}*|naslednj\p{L}*|nalog\p{L}*\s+[a-z]\)|del\s+[a-z](?!\p{L})|primerjav\p{L}*|preveril\p{L}*|preizkus\p{L}*|za\s+x\s*=|pri\s+x\s*=|teme\p{L}*|vsot\p{L}*|produkt\p{L}*|najprej|potem|opazil\p{L}*|ugibal\p{L}*|nikakor|ne\s+pa|ni\s+(?:definiran|možen|mogoč)\p{L}*|pri|med\s+njima|ali\s+bi)(?!\p{L})|\((?:ne|da)\)|x_?\{?1\}?\s*[+·*]\s*x_?\{?2|✗|✘|❌|R\s*=\s*\{|≠|(?:^|\n)\s*[a-z]\)\s/iu;
 const DVOM = /(?<!\p{L})(?:ampak|vendar|toda|nisem\s+(?:prepričan|siguren|gotov)\p{L}*|dvom\p{L}*|mogoče|morda|ne vem)(?!\p{L})/iu;
 const BESEDNI_KORAK = /(?<!\p{L})(?:prečrt\p{L}*|krajš\p{L}*|okrajša\p{L}*|delim|delimo|množim|množimo|pomnož\p{L}*|kvadrir\p{L}*|korenim\p{L}*|odštejem|odštejemo|prištejem|prištejemo|prenes\p{L}*|obrnem|obrnemo|zamenja\p{L}*|uporab\p{L}*|vstav\p{L}*|logaritmir\p{L}*|izpostav\p{L}*|ker\s+je|pravilo|po\s+pravilu|krajšam\p{L}*|poenostavim|združim|odpravim)(?!\p{L})/iu;
 export function besedniKoraki(text) {
@@ -738,7 +743,7 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, prevTutor,
           brezC = !/\bC\b|\bK\b/.test(sym);
           dodaj({ ok: true, kaj: `the antiderivative $${p}$ is correct`, how: c.how, ref: true });
           // konstanta le enkrat (»3x^2 + C + C« ni končna oblika; enajsti pregled)
-          if (zadnji && vsi && (p.match(/(?<![a-zA-Z])[CK](?![a-zA-Z])/g) || []).length <= 1 && oblikaIzraza(p.replace(/\s*\+\s*[CK]\s*$/, ""))) koncni = true;
+          if (zadnji && vsi && (p.match(/(?<![a-zA-Z])[CK](?![a-zA-Z])/g) || []).length <= 1 && !/[CK]\s*[-+]\s*\d|\d\s*[-+]\s*[CK](?![a-zA-Z])/.test(p) && oblikaIzraza(p.replace(/\s*\+\s*[CK]\s*$/, ""))) koncni = true;
           else if (zadnji) vsi = false;
         }
       }
@@ -1297,6 +1302,14 @@ async function enacba({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, 
       beri(d);
       continue;
     }
+    // pomožna enačba pri neenačbi (»x^2 - 5x + 6 = 0«, »x - 1 = 0«) in istovetnost (»(x+1)^2 = x^2 + 2x + 1«) nista
+    // korak reševanja: ne sodimo ju proti nalogi (štirinajsti pregled)
+    const rz = relacija(z);
+    if (n.vrsta === "neenacba" && rz && rz.rels.every((q) => q === "=")) continue;
+    if (rz && rz.deli.length === 2) {
+      const [L, R] = rz.deli.map((q) => vSympy(q));
+      if (L && R && (await cas("equal", [L, R])).ok === true) continue;
+    }
     const c = await cas("korak", [naloga, sym, x, obm]);
     if (c.ok === false && c.vrsta === "napaka") {
       dodaj({ ok: false, kaj: `the student's step $${z}$ does not follow from the task $${naloga}$ (${c.why})`, how: c.how });
@@ -1728,6 +1741,10 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     const r = razdeliSporocilo(text);
     if (!r) return null;
     if (/⍰/.test(izTeX(text))) return null;
+    // zavrnitev, popravek, tuj vir ali še ena naloga v odgovoru (»Reši še x^2 = 9.«; štirinajsti pregled): brez sodbe,
+    // tudi brez stepVerdict
+    const odg = izTeX(r.odgovor);
+    if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
     const texSamoTu = /\\(?:pm|mp|lvert|rvert|vert|mid|div|arcsin|arccos|arctan|approx|not|[dt]frac|Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/.test(text);
