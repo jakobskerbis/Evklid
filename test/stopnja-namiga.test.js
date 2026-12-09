@@ -218,6 +218,16 @@ test("namigi v2 (izklopljeno brez stikala): »ne vem kje …« je prošnja, prej
   assert.ok(!delaSam([...h, { role: "user", content: "x = 2" }, konec], { besedilo: "kaj pa 3x-1=8?" }));
   const ulomki = { role: "assistant", content: `x\n<<META subject=MAT topic="ulomki" error=0 mode=A flag=none>>` };
   assert.ok(!delaSam([...h, { role: "user", content: "x" }, ulomki], { besedilo: "a" }));
+  // Drugi pregled #1403: znak, da pomoč potrebuje, izjavo prekliče; »pomagaj« ostane prošnja.
+  for (const t of ["ne bom sam zmogel", "tega ne bom sam", "sam bom težko rešil", "a bom sam to rešil?", "kdaj bom sam znal", "ne rabim pomoči, samo ne vem kako naprej", "samo povej, ali je prav, ker ne vem kako naprej", "pomagaj, ne bom sam"]) assert.ok(!delaSam([], { besedilo: t }), t);
+  for (const t of ["pomagaj, ne bom sam", "ne vem. kje je napaka", "ne vem - kje", "Ja ne vem kako"]) assert.ok(prosiZaPomocV2(t), t);
+  assert.ok(!prosiZaPomocV2("ne vemo"));
+  // Zatiki med samostojnim delom ne štejejo: prva prošnja po izjavi je 1. stopnička, brez dodatka.
+  const samNap = [...h, { role: "user", content: "x = 3" }, A(1), { role: "user", content: "x = 4" }, A(1)];
+  const pr = stopnjaNamiga(samNap, { besedilo: "ne vem", env: on });
+  assert.deepEqual([pr.zatikov, pr.stopnicka], [0, 1]);
+  assert.doesNotMatch(pr.opomba, /Prejšnji namig/);
+  assert.match(opombaPomoci(sam, { besedilo: "bom sam", env: on }), /brez pravilnega rezultata[\s\S]*Ne izdaj končnega rezultata/);
   // Dodatek o prejšnjem namigu le ob prošnji za pomoč, ne ob poskusu.
   assert.doesNotMatch(opombaPomoci(conv, { besedilo: "x = 12", env: on }), /Prejšnji namig/);
   // Način B ali »Reši«: brez opombe o samostojnem delu.
