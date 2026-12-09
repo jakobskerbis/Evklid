@@ -26,6 +26,7 @@ const TEX_PRE = [
   [/\\int(?:\\limits)?\s*_\s*([^\s{}^]+)\s*\^\s*([^\s{}]+)/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?/g, " ∫ "],
   // ukaz brez zavitih oklepajev vzame en znak, kot v TeX-u (»\\sqrt3« = √3, »\\frac12« = 1/2); texToText bi ga izgubil
+  [/\\sqrt\s*\d\d|\\frac\s*\d\d\d/g, "⍰"],
   [/\\sqrt\s*([0-9a-zA-Z])/g, "\\sqrt{$1}"],
   [/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}"],
   // »\\frac{1}2«, »\\frac1{2}«, »\\frac{x+1}2«: mešani oklepaji, texToText bi argumente zlepil (»12«): neprebrano
@@ -50,6 +51,23 @@ const TEX_PRE = [
 // Ukazi, ki jih po TEX_PRE pravilno prevede texToText; vsak drug ukaz je neprebran.
 const TEX_ZNANI = new Set(["left", "right", "big", "Big", "bigg", "Bigg", "cdot", "pi", "frac", "sqrt", "sin", "cos", "tan", "cot", "ln", "log", "exp", "quad", "qquad"]);
 
+// texToText na koncu izbriše vsak preostali ukaz in zaviti oklepaj: »\\sqrt(16)«, »\\sqrt\\frac{1}{4}«, »\\frac {3}{4}«
+// (presledek), »{2^{3}}^{2}«, »\\cos{3x - 1}« bi se tiho prebrali kot drug račun. Iste pretvorbe naredimo tu; če ostane
+// »\\sqrt«, »\\frac« ali zaviti oklepaj, je zapis neprebran (dvajseti pregled).
+function texOstanek(s) {
+  let out = String(s).replace(/\\left|\\right|\\big|\\Big/g, "").replace(/\{,\}/g, ".").replace(/\\[{}]/g, " ");
+  for (let i = 0; i < 12; i++) {
+    const prej = out;
+    out = out
+      .replace(/\^\{([^{}]*)\}/g, "^($1)")
+      .replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)")
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))")
+      .replace(/_\{([^{}]*)\}/g, "_$1");
+    if (out === prej) break;
+  }
+  return /[{}]|\\sqrt|\\frac/.test(out);
+}
+
 /** Besedilo z $…$ in $$…$$ → navaden zapis (TeX segmenti prevedeni, ostalo besedilo ostane). */
 export function izTeX(text) {
   return String(text || "")
@@ -60,7 +78,7 @@ export function izTeX(text) {
       // ukaz, ki ga texToText ne pozna, bi izbrisal (»\\binom«, »\\overline«, »\\sqrt[3]«): oznaka ⍰ = neprebrano,
       // sodba kode se nato odpove (deseti pregled)
       s = s.replace(/\\sqrt\s*\[/g, "⍰[").replace(/\\([a-zA-Z]+)/g, (m, c) => (TEX_ZNANI.has(c) ? m : "⍰"));
-      return ` ${texToText(s)} `;
+      return ` ${texOstanek(s) ? "⍰" : ""}${texToText(s)} `;
     });
 }
 
@@ -304,7 +322,7 @@ function zapisZa(t, re) {
 const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
 // Argument funkcije brez oklepaja, ki mu sledi potenca ali deljenje (»ln e^x«, »log_3 9^x«, »log_2 1/8«, »sin 3π/2«,
 // »sin x/2«; s presledkom »log 20 / log 3« je deljenje; »ln e^2«, »sin x^2« z golim številom beremo), in »√x^2«: kje se argument konča, ni zanesljivo; ne sodimo (osemnajsti pregled)
-const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
+const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|[\/:]\s*\d+(?:[.,]\d+)?\s*π|(?<![a-zA-Z])(?:sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s*π|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
 // »√x²«, »sin x²«: Unicode potenco beremo kot »^2« šele v vSympy, zato jo za preverjanje dvoumnosti prevedemo prej
 // (devetnajsti pregled: »√x²«, »2³²«, »sin 2 x«, »2^ab«, »x = +-3«, »|2|-3|-5|«, »2πr«, »e3«, »e^ 2 x«)
 // »|2|-3|-5|«: navpičnica, ki lahko zapre ali odpre absolutno vrednost (pred njo operand, za njo operand)

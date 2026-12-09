@@ -330,6 +330,22 @@ Pregledi 7–18 brez spremembe (1.768 potrjenih, nobena nova napaka). Razvojni n
 v2-isto 10/55, generirano 2.320/2.400 nespremenjeni; slepi 51/300 (prej 52: »i²³« je zdaj brez sodbe); povsod 0 lažnih
 potrditev in 0 lažnih zavrnitev.
 
+### Dvajseti neodvisni pregled (Opus): 1.123 primerov
+
+Prednost deljenja, unarni minus, neenačbe in intervali, razcep, zahtevane oblike, sistemi, ločila rešitev in Unicode
+potence so zdržali brez lažne potrditve. 63 lažnih potrditev je imelo skoraj vse en izvor: pretvornik TeX
+(`texToText` v `public/scan/solvecore.js`, lastnik skener; ostane nespremenjen) na koncu izbriše vsak preostali ukaz in
+zaviti oklepaj, zato so se »\sqrt(16)«, »\sqrt\frac{1}{4}«, »\sqrt\sqrt{16}«, »\frac {3}{4}« (presledek),
+»{2^{3}}^{2}«, »{x+1}^2« in »\cos{3x - 1}« tiho prebrali kot drug račun; poleg tega »4/2π« kot (4/2)·π. Popravek: izTeX
+naredi iste pretvorbe kot texToText in, če ostane »\sqrt«, »\frac« ali zaviti oklepaj, označi zapis kot neprebran (⍰,
+brez sodbe); »\sqrt 16« in »\frac 123« sta neprebrana; deljenje s številom pred π in kotna funkcija števila s π (»cos 2π«,
+prej lažna zavrnitev) brez sodbe; zaokrožen rezultat z manj decimalkami, kot jih naloga zahteva (»1« za »na dve
+decimalki«), ni potrjen. Po popravku na njegovih primerih: 0 pravih lažnih potrditev od 578 napačnih (pričakovano 0;
+manjše je boljše; ostane »$\log_2 8^2$ = 6«, ki sledi dogovoru o golem številu), 0 pravih lažnih zavrnitev od 545
+pravilnih (prej 92; ostane »e^(-x)^2«, desno vezan stolp po dogovoru), potrjenih 151 (prej 158, večje je boljše).
+Pregledi 7–19 brez nove napake (ena potrditev manj: »1/2π« je dvoumen). Razvojni nabori brez spremembe: matura 37/121,
+koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

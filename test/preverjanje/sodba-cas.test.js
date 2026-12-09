@@ -698,3 +698,20 @@ test("devetnajsti pregled: \\frac z mešanimi oklepaji, Unicode potence, »sin 2
   assert.equal(vrsta(await prvo("Reši enačbo |x - 1| = |x + 1|. Dobil sem x = 0")), "pravilno");
   assert.equal(vrsta(await prvo("Izračunaj $\\frac{1}{2} + \\frac{1}{3}$. Dobil sem $\\frac{5}{6}$")), "pravilno");
 });
+
+test("dvajseti pregled: ostanek TeX, ki bi ga pretvornik izbrisal, deljenje s številom pred π, decimalke zaokrožitve", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj $\\sqrt(16) + \\sqrt(9)$. Dobil sem 25"), prvo("Reši enačbo $\\sqrt (x+1) = 2$. Dobil sem x = 1"),
+    prvo("Izračunaj $\\frac {1}{2} + \\frac {1}{4}$. Dobil sem 26"), prvo("Izračunaj ${2^{3}}^{2}$. Dobil sem 512"),
+    prvo("Odvajaj $f(x) = \\cos{3x - 1}$. Dobil sem $-3\\sin(3x)$"), prvo("Izračunaj $\\sqrt\\sqrt{16}$. Dobil sem 16"),
+    prvo("Izračunaj $\\sqrt 16$. Dobil sem 6"), prvo("Izračunaj 4/2π. Dobil sem 2π"), kasneje("Izračunaj 2 + 3.", "1/4", "Koliko je $\\sqrt\\frac{1}{4}$?"),
+    prvo("Izračunaj 0,333 · 3 na dve decimalki. Dobil sem 1"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Izračunaj $\\frac {3}{4} + 0$. Dobil sem $\\frac {3}{4}$"), prvo("Izračunaj cos 2π. Dobil sem 1"), prvo("Izračunaj π/2π. Dobil sem 1"),
+    prvo("Izračunaj ${2^{3}}^{2}$. Dobil sem 64"), prvo("Izračunaj $\\sqrt\\sqrt{16}$. Dobil sem 2"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Izračunaj $\\frac{1}{2} + \\frac{1}{4}$. Dobil sem $\\frac{3}{4}$")), "pravilno");
+});

@@ -870,6 +870,8 @@ async function izraz({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, p
         dodaj({ ok: false, kaj: `the student's rounded result ${p} is wrong: rounded to ${n.dec} decimal places it is ${String(prav).replace(".", ",")}`, how: "numeric" });
         return false;
       }
+      // »1« pri »na dve decimalki« (1,00): vrednost drži, oblika ni zahtevana; ne potrdimo (dvajseti pregled)
+      if (decStud < n.dec) continue;
       dodaj({ ok: true, kaj: `the student's rounded result ${p} is correct`, how: "numeric", ref: true, zaokrozeno: true });
       koncni = true;
       if (pari) beri(d);
