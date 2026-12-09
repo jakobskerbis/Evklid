@@ -505,3 +505,31 @@ test("zasebnost.html: urnik je opisan, dnevnik dostopov pove zgoščeni naslov I
   const urnik = fs.readFileSync(new URL("../server/schedule.js", import.meta.url), "utf8");
   assert.match(urnik, /60 \* 86400000/, "rok 60 dni v obvestilu velja");
 });
+
+// Zasebnost Zvezka (j 8. 12. 2026, »Dopolni zasebnost«, pred pilotom): obljube v zasebnost.html se ujemajo s kodo.
+test("zasebnost.html: Zvezek (samodejni prepis, šifriranje, Koš, izbris in izvoz) se ujema s kodo", async () => {
+  const html = fs.readFileSync(new URL("../public/zasebnost.html", import.meta.url), "utf8");
+  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  assert.match(html, /<b>Zvezek<\/b>/);
+  const zv = read("server/zvezek.js");
+  // samodejni prepis po 60 s mirovanja, strani z manj kot tremi potezami ne
+  assert.match(html, /samodejno pošlje ponudniku umetne inteligence Anthropic[^.]*60 sekund/);
+  assert.match(read("public/zvezek/zvezek.js"), /const MIRUJE_MS = 60_000;/);
+  assert.match(html, /Strani z manj kot tremi potezami pisala ne pošljemo/);
+  assert.match(read("public/zvezek/iskanje.js"), /export const MIN_POTEZ = 3;/);
+  // Zvezek je lahko odprt vsem (tudi otrokom): besedilo ne obljublja seznama; branja gredo skozi mejo porabe AI
+  assert.doesNotMatch(html, /<b>Zvezek<\/b> \(zaenkrat/);
+  assert.match(html, /Vsa ta branja štejejo v otrokovo mejo porabe AI/);
+  assert.match(zv, /usage\.guard\(s\.id, imageCallReserveUsd\(OCR_MODEL/);
+  // šifrirano: ime, vsebina strani in prepis
+  const { SEALED } = await import("../server/crypto-polje.js");
+  for (const [table, col] of [["zvezki", "naslov"], ["zvezek_strani", "vsebina"], ["zvezek_prepisi", "besedilo"]])
+    assert.ok(SEALED.some((x) => x.table === table && x.cols.includes(col)), `${table}.${col} šifrirano`);
+  // Koš 30 dni; izbris profila pobriše vse (CASCADE), izvoz zajame tabele s student_id
+  const { KOS_DNI } = await import("../server/zvezek.js");
+  assert.equal(KOS_DNI, 30);
+  assert.match(html, /ostaneta 30 dni v Košu/);
+  for (const t of ["zvezki", "zvezek_strani", "zvezek_prepisi"])
+    assert.match(zv, new RegExp(`CREATE TABLE IF NOT EXISTS ${t} \\([^;]*student_id INTEGER NOT NULL REFERENCES students\\(id\\) ON DELETE CASCADE`), t);
+  assert.match(html, /Zvezek \(s Košem in prepisi\) se izbriše tudi z izbrisom profila ali računa in je v izvozu vseh podatkov/);
+});
