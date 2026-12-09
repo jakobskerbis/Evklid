@@ -149,7 +149,7 @@ export function neznanke(sym) {
 // Besede, ob katerih zapis ni učenčeva trditev (hipoteza, primer, dvom, citat napake).
 const NI_TRDITEV = /(?<!\p{L})(?:če|ko bi|recimo|denimo|npr|na primer|mislil[a]? sem|ne vem|ne razumem|zakaj|kako|ampak sem|namesto|ali je|a je|kaj če)(?!\p{L})/iu;
 // Zavrnitev kandidata (»x = -3 ni v definicijskem območju«, »-2 odpade«).
-export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča|gre|šteje|pride)|odpade|odpadeta|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
+export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča|gre|šteje|pride)|odpade|odpadeta|izpade|izpadeta|ne obstaja|ne obstajata|ni prav|ni dobr\p{L}*|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
 // Vezniki, ki ločijo trditve (»…, torej x = 3«, »… in x = 6«).
 const VEZNIK = /\s+(?:torej|zato|potem|nato|tako|in|ali|pa|ter|dobim|dobimo|dobiš|sledi|ostane|ostaneta|skupaj|oziroma|tj\.?|so|sta|je)\s+/giu;
 
@@ -208,7 +208,7 @@ export function deliTrditev(text) {
 const BESEDA = /^\p{L}{2,}$/u;
 const ENOTA = /^(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|°C|K|€|eur\p{L}*|evr\p{L}*|%|cm\^?[23]|m\^?[23]|dm\^?[23]|mm\^?[23]|km\/h|m\/s|lit\p{L}*)$/u;
 // Kratke slovenske besede (2–4 črke), ki jih jeBeseda sicer ne odreže, ker so lahko zmnožek spremenljivk (»xy«, »abc«).
-const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej)$/i;
+const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej|ni|je|bo|bi)$/i;
 function izlusci(p) {
   // alineja (»- x = 3«, »• …«) se odreže; predznak (»-x - 3y = 14«, »- 3«, »-(x+1)«) ostane
   let s = p.trim().replace(/^[\s\-–•*>]+(?=\S)/, (m) => (/^\s*-(?:\s*\d|[\p{L}(√|])/u.test(p) ? m : "")).trim();

@@ -568,3 +568,23 @@ test("dvanajsti pregled: omejitev v namigu, decimalke, obrazci pri temenu, zavrn
   assert.equal(vrsta(await prvo("Pretvori 1,5 L v dl. Dobil sem 15 dl")), "pravilno");
   assert.equal(vrsta(await kasneje("Določi teme parabole f(x) = 2x^2 - 8x + 3", "p = -b/2a = 8/4 = 2, q = f(2) = 8 - 16 + 3 = -5", "Kako izračunaš prvo koordinato temena $p$?")), "pravilno");
 });
+
+test("trinajsti pregled: »ni rešitev« ni račun, umik v besednem koraku, kandidati, vprašanje po delu", { skip }, async () => {
+  const nePravilno = [
+    prvo("Reši enačbo x^2 = 9. Dobil sem x = 3 ali x = -3. Ni rešitev."), prvo("Reši enačbo 2x = 12. Dobil sem x = 6 → ni rešitev"),
+    kasneje("Reši enačbo 2x = 12.", "x = 6 → ni rešitev"), prvo("Reši neenačbo x - 3 > 0. Dobil sem x > 3. Ni rešitev."),
+    prvo("Reši enačbo 3x = 18. Delim s 3 in dobim x = 6, ampak to ni prav"),
+    prvo("Reši enačbo x^2 = 9. Ker je x^2 = 9, x = 3 ali x = -3, a negativna rešitev ne obstaja"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Reši enačbo √(x + 6) = x. Kandidata sta x = 3 in x = -2"), prvo("Reši enačbo √(x + 6) = x. Dobil sem x = 3, x = -2 izpade"),
+    kasneje("Reši enačbo √(x + 6) = x.", "x = 3 ali x = -2", "Kako rešiš dobljeno enačbo?"),
+    kasneje("Izračunaj ∫ od 0 do 2 (2x + 1) dx.", "6", "Kaj dobiš, ko vstaviš zgornjo mejo?"),
+    kasneje("Odvajaj f(x) = x^2 + 3x.", "f'(x) = 2x", "Odvajaj $x^2$. Kaj dobiš?"),
+    prvo("Poenostavi (x+1)^2 - (x-1)^2. (x+1)^2 = x^2 + 2x + 1"),
+    prvo("Reši enačbo 2x = 3. Dobil sem x = 1½"), prvo("Reši enačbo 3x - 7 = 11.\n3x - 7 = 11 / +7\n3x = 18 / :3\nx = 6"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Reši enačbo √(x + 6) = x. Dobil sem x = 3, x = -2 ni rešitev")), "pravilno");
+});

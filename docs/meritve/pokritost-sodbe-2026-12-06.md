@@ -216,6 +216,22 @@ pregledovalec označil kot napačne, a so po naši presoji matematično pravilni
 Razvojni nabori: matura 37/121, koraki 14/28, v2-isto 11/55, generirano 2.320/2.400, slepi 54/300 (večje je boljše);
 povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
 
+### Trinajsti neodvisni pregled (Opus): 876 novih primerov
+
+Vseh 41 lažnih potrditev je imelo en sam vzrok: kratka beseda »ni« (»x = 6 → ni rešitev«, »… Ni rešitev.«) se je brala
+kot račun n·i, zavrnitev se je pripisala temu »računu« in ne učenčevemu kandidatu. Popravki:
+- »ni«, »je«, »bo«, »bi« niso spremenljivke; zavrnitev ali dvom (»ampak«, »vendar«, »morda«, »ne vem«), ki ga ne
+  pripišemo kandidatu, ali umik v besednem koraku (»Delim s 3 in dobim x = 6, ampak to ni prav«) prepreči potrditev
+  pri vseh vrstah nalog; nove zavrnitve »izpade«, »ne obstaja«, »ni prav«;
+- lažne zavrnitve (28): »Kandidata sta …« ni končni odgovor; vprašanje o dobljeni enačbi, o meji integrala, o odvodu
+  dela (»Odvajaj $x^2$.«); veriga za del naloge v prvem sporočilu; ulomki ½ in zapis operacije »/ +7« (brez sodbe).
+
+Po popravkih na njegovih primerih: 0 lažnih zavrnitev (pričakovano 0), 5 potrditev, ki jih je pregledovalec označil
+kot napačne, a so vrednosti pravilne (∫ od 0 do 1 (2x + 1) dx = 1 + 1 = 2; ∫ od −1 do 1 (2x + 1) dx = 2), potrjenih 134
+od 272 pravilnih (večje je boljše). Pregledi 7–12 ostanejo čisti (razen znanih napačnih oznak). Razvojni nabori: matura
+37/121, koraki 14/28, v2-isto 11/55, generirano 2.320/2.400, slepi 53/300 (večje je boljše; ena ujeta napaka manj,
+zdaj varna odpoved); povsod 0 lažnih potrditev in 0 lažnih zavrnitev (pričakovano 0).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
