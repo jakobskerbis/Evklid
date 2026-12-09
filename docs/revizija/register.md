@@ -340,3 +340,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 9. 12. 2026: AUDIT-181 NOVO (P1, skener: C(10,3) → 0 »Preverjeno«, generalna vaja j; popravek #1407). Pilot (g10) ne začne, dokler ni zaprt.
 - 9. 12. 2026: AUDIT-181 NOVO → PRIPRAVLJENO ZA PONOVNI PREGLED (#1407, `bdc49afa`).
 - 9. 12. 2026: AUDIT-182 in AUDIT-183 NOVO (P2, lažno »Napačno« v skenerju, starejši vrzeli, najdeni ob pregledu #1407).
+- 9. 12. 2026: AUDIT-178 V IZVEDBI → #1401 (sklop kartic iz Zvezka samo »Zvezek«, ime odstranjeno tudi iz obstoječih kartic). j 9. 12. na kartici: »Šifriraj sklop po pilotu« – po pilotu seja Zvezka doda šifrirano ime zvezka, da se zvezki pri ponavljanju spet ločijo.
