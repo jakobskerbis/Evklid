@@ -14,7 +14,8 @@ export const kazalo = (strani) => strani.map((s, i) => (cistJezicek(s.jz) ? { i,
 
 // Okence »Kazalo«: seznam strani z jezički (dotik skoči na stran) in jeziček tekoče strani (ime, barva, brez).
 // brezRokopisa: iskanje po rokopisu je izklopljeno (profil pod 15 let brez vklopa starša), išče se le po zapisih Evklida.
-export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false, brezRokopisa = false }) {
+// oznake: seznam označenih zapisov (funkcija 23, public/zvezek/oznake.js htmlSeznamaOznak), prazen niz brez oznak
+export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false, brezRokopisa = false, oznake = "" }) {
   const seznam = kazalo(strani);
   const jz = cistJezicek(strani[tekoca]?.jz);
   const barve = BARVE_JEZICKOV.map(
@@ -33,6 +34,7 @@ export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false, brezRok
             .join("")}</ol>`
         : `<p class="muted">${esc(t("zv.toc.empty"))}</p>`
     }
+    ${oznake ? `<section class="zv-oznake" aria-labelledby="zv-oznake-naslov"><h3 id="zv-oznake-naslov">${esc(t("zv.tag.list"))}</h3>${oznake}</section>` : ""}
     ${samoBranje ? "" : `<fieldset class="zv-jez-uredi"><legend>${esc(t("zv.tab.this", { n: tekoca + 1 }))}</legend>
       <label class="zv-polje"><span>${esc(t("zv.tab.name"))}</span><input name="ime" maxlength="${MAX_JEZICEK}" value="${esc(jz?.ime || "")}" placeholder="${esc(t("zv.tab.namePh"))}" autocomplete="off"></label>
       <div class="zv-jez-barve" role="radiogroup" aria-label="${esc(t("zv.tab.color"))}">${barve}</div>
