@@ -8,8 +8,9 @@ import { levelProgress } from "./xp-levels.js";
 import { goalShortcuts, daysUntil, ponudiMaturo } from "./goal-data.js";
 import { LOCILO, zdruzi } from "./datum.js";
 
-// Kartice med glavo učne poti in izbiro načina (#modebar), od zgoraj navzdol. Kartice, ki jih ni na seznamu
-// (cilj, predlog prehoda), ostanejo nad njimi; mnenje in namestitev gresta tik pod #xp-card (uvrstiKartice).
+// Kartice pod izbiro načina (#modebar) in bližnjicami cilja (#goal-modes), od zgoraj navzdol (j, 9. 12. 2026: načini
+// učenja so vidni brez drsenja). Kartice, ki jih ni na seznamu (cilj, predlog prehoda), ostanejo nad načini; mnenje in
+// namestitev gresta tik pod #xp-card (uvrstiKartice).
 export const VRSTNI_RED = {
   OS: ["xp-card", "stage-card", "schedule-card"],
   SS: ["xp-card", "schedule-card", "stage-card"],
@@ -34,16 +35,12 @@ export function vrstniRed(level, schedule = null) {
   return VRSTNI_RED[level] || VRSTNI_RED.OS;
 }
 
-/** Premakne kartice v .path-side v dani vrstni red (tik pred #modebar ali pred bližnjicami cilja tik nad njim). */
+/** Premakne kartice v .path-side v dani vrstni red, na konec, pod načine učenja (#modebar, #goal-modes). */
 export function uvrstiKartice(side, order) {
-  const bar = side?.querySelector("#modebar");
-  if (!bar) return;
-  // Bližnjice za cilj (#goal-modes, app.js renderGoalModes) ostanejo tik nad izbiro načina.
-  const goal = side.querySelector("#goal-modes");
-  const anchor = goal && goal.nextElementSibling === bar ? goal : bar;
+  if (!side?.querySelector("#modebar")) return;
   for (const id of order) {
     const el = side.querySelector(`#${id}`);
-    if (el && el.parentElement === side) side.insertBefore(el, anchor);
+    if (el && el.parentElement === side) side.insertBefore(el, null);
   }
   // Mnenje in namestitev nikoli nad glavnim dejanjem (j, 20. 11. 2026): tik pod današnjim treningom (#xp-card).
   const xp = side.querySelector("#xp-card");
@@ -195,7 +192,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
   const d = p.danes;
   if (!d || (!d.due && !d.next))
     return [
-      `<div class="hero">
+      `<div class="hero" data-ne-prekrij>
       <div class="hero-icon">${icon("zap")}</div>
       <div class="hero-text"><h2>${t("daily.title")}</h2><p>${done ? t("daily.doneText") : t("daily.text")}</p></div>
       <button class="primary big" data-daily>${done ? t("daily.again") : t("daily.start")}</button>
@@ -214,7 +211,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
     ? `<button class="primary big" data-danes-review>${escN(t("danes.review"))}</button>`
     : `<button class="primary big" data-danes-topic="${escN(d.next.id)}">${escN(t("ready.practice"))}</button>`;
   return [
-    `<div class="hero danes">
+    `<div class="hero danes" data-ne-prekrij>
       <div class="hero-icon">${icon("target")}</div>
       <div class="hero-text"><h2>${escN(t("danes.title"))}</h2><p>${escN(when)}</p>${back}${step}</div>
       ${btn}
