@@ -32,7 +32,7 @@ export function sessionCards(cards, key = null, { practice = false } = {}) {
   return { ids: inSet.filter((c) => c.is_due).map((c) => c.id), practice: false };
 }
 
-// »Danes ponovi« v Zvezku (funkcija 11): sklopi kartic iz napak v zvezkih (vir »zvezek«, sklop je ime zvezka), ki so
+// »Danes ponovi« v Zvezku (funkcija 11): sklopi kartic iz napak v zvezkih (vir »zvezek«, sklop »Zvezek« v jeziku vmesnika), ki so
 // danes na vrsti, kot [{ sklop, n }]; največ kartic najprej, nato abecedno. Razpored določa strežnik (server/flashcards.js).
 export function zvezekNaVrsti(cards, collator = new Intl.Collator("sl")) {
   const n = new Map();

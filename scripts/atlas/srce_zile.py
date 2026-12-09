@@ -12,7 +12,7 @@
 # Vsaka cev dobi lasten valjasti UV (»uvLastni«: brez šiva Smart UV čez žilo) in atribut OSI (R = dolžina vzdolž žile v m,
 # G/B = cos/sin kota okoli osi, A = polmer): peka.py iz njega naredi vzdolžne gube adventicije in vasa vasorum.
 # Kliče izvozi-organe.py (cfg »dodaj«: [..., "srce_zile"], krivulje v cfg["_krivulje"]); koordinate Blenderjeve (m, Z gor).
-import bmesh, math, re
+import bmesh, math, random, re
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -300,6 +300,8 @@ def zapri_luknjo(me, najmanj_tock=40, stena=0.003, obrocev=12, korakov=40):
 
 
 # ---------- glavno ----------
+VENCNA_ZOZITEV = 0.4  # venčne arterije: zožitev od začetka do konca veje
+VEZ_R, VEZ_RAZSIR, VEZ_SPLOSCI = 0.0022, 0.0013, 0.2  # arterijska vez: polmer sredi, razširitev ob stenah, sploščenost
 VELIKE = r"^(Ascending aorta|Aortic arch|Thoracic aorta|Brachiocephalic trunk|Left common carotid artery|Left subclavian artery|Pulmonary trunk|" \
          r"Bifurcation of pulmonary trunk|(Left|Right) pulmonary artery|Superior vena cava|Inferior vena cava \(thoracic part\)|" \
          r"(Left|Right) (superior|inferior) pulmonary vein)$"
@@ -683,14 +685,22 @@ def srce_zile(osnovni, cfg, tmp):
         d = (aorta_P[i] - A).normalized()
         a, b = A + d * Ra_ * 0.85, aorta_P[i] - d * aorta_R[i] * 0.85
         if 0.003 < (b - a).length < 0.03:
-            Pl, Rl = prevzorci([a, b], [0.0024, 0.0022], 0.001)
+            # krog 8 (ocena: »siva kovinska palčka«): kratek vezivni trak, ki se na obeh koncih razširi v steno žil
+            # (Ø ≈ 3,4 mm sredi, ≈ 6,5 mm ob narastiščih), konca segata 0,7 polmera v steni (brez vidnega roba)
+            a, b = A + d * Ra_ * 0.7, aorta_P[i] - d * aorta_R[i] * 0.7
+            Pl, _ = prevzorci([a, b], [0.002, 0.002], 0.0008)
+            L_ = _dolzine(Pl); L_[-1] = max(L_[-1], 1e-6)
+            # krog 9 (ocena krog 8: »vez od zadaj pretanka«): čvrsta vezivna vrvica Ø ≈ 4,4 mm, ki se ob izstopu iz
+            # stene obeh žil zaobljeno razširi (Ø ≈ 7 mm, eksponentni prehod 1,8 mm), presek rahlo ovalen (4,4 × 3,5 mm)
+            xa, xb = 0.3 * Ra_, L_[-1] - 0.3 * aorta_R[i]
+            Rl = [VEZ_R + VEZ_RAZSIR * min(1.0, max(math.exp(-(x - xa) / 0.0018), math.exp(-(xb - x) / 0.0018))) for x in L_]
             z = _Osi(bmesh.new())
-            cev_polna(z, Pl, Rl, 10)
-            # sploščena vrvica: širina ≈ 4 mm, debelina ≈ 2 mm (stisnemo v smeri pravokotno na lok in vez)
+            cev_polna(z, Pl, Rl, 16)
+            # rahlo sploščena vrvica (stisnemo v smeri pravokotno na lok in vez)
             ax = (b - a).normalized(); ploska = ax.cross(Vector((0, 0, 1))).normalized() if abs(ax.z) < 0.9 else Vector((1, 0, 0))
             for v in z.bm.verts:
                 q = v.co - a; q = q - ax * q.dot(ax)
-                v.co = v.co - ploska * q.dot(ploska) * 0.62  # ≈ 4,6 × 1,8 mm (B2-12)
+                v.co = v.co - ploska * q.dot(ploska) * VEZ_SPLOSCI  # ≈ 4,4 × 3,5 mm (B2-12)
             vrstica("Ligamentum arteriosum", z, "vez", "arterijska-vez", "Aortic arch / Aorta.g")
             print(f"[organi] srce: arterijska vez {(b - a).length * 1000:.1f} mm")
         else:
@@ -764,6 +774,21 @@ def srce_zile(osnovni, cfg, tmp):
         z = _Osi(bmesh.new())
         # zgornja: zgornji konec odprt, nadaljujeta ga brahiocefalični veni (brez pokrova in stopnice, B2-N4)
         cev_stena(z, P, R, 0.0012, 24, zacetek_odprt=ime.startswith("Superior"), konec_odprt=True)
+        if not ime.startswith("Superior"):
+            # krog m4 (ocena: »luknja v steni desnega preddvora«): skozi ustje spodnje votle vene se je iz preddvora
+            # videlo ozadje. Svetlina dobi dno 3 mm za prerezanim koncem (od zunaj: prerezana žila s plitvo svetlino, iz
+            # preddvora: temna svetlina vene), obojestransko.
+            okv_ = _okvirji(P); i_ = next((i for i, x in enumerate(_dolzine(P)) if x >= 0.003), 1)
+            ri_ = max(R[i_] - 0.0012, R[i_] * 0.55) + 0.0002
+            def plosca_(q):  # zaprta tanka plošča (dve ploskvi in rob): brez odprtih robov
+                c_ = z.v(q, 0.0, 0.0, 0.0)
+                return c_, [z.v(q + (okv_[i_][1] * math.cos(2 * math.pi * k / 24) + okv_[i_][2] * math.sin(2 * math.pi * k / 24)) * ri_, 0.0, 2 * math.pi * k / 24, ri_) for k in range(24)]
+            (ca_, oa_), (cb_, ob_) = plosca_(P[i_]), plosca_(P[i_] + okv_[i_][0] * 0.0004)
+            for k in range(24):
+                k1 = (k + 1) % 24
+                z.f([ca_, oa_[k1], oa_[k]], [(2.3, 0.0), (2.4, 0.05), (2.4, 0.0)])
+                z.f([cb_, ob_[k], ob_[k1]], [(2.3, 0.0), (2.4, 0.0), (2.4, 0.05)])
+                z.f([oa_[k], oa_[k1], ob_[k1], ob_[k]], [(2.3, 0.0), (2.4, 0.0), (2.4, 0.05), (2.3, 0.05)])
         vrstica(ime, z, "vena", "votli-veni", "Systemic veins.g")
         kave[ime] = (P, R)
     # ---- levi preddvor: zapri luknjo v zadnji steni, nato štiri pljučne vene
@@ -834,12 +859,22 @@ def srce_zile(osnovni, cfg, tmp):
                 while len(P) > 2 and v_aorti(P[-1]):
                     P, R = P[:-1], R[:-1]
             if arterija:  # anatomske debeline: deblo ≈ 4 mm, veje se tanjšajo, najtanjše ≈ 1,1 mm
-                R = [max(r * 1.08, 0.00055) for r in R]
+                # krog 10 srca (ocena k5: »enakomerne svetlo rdeče cevi«): vsaka veja se proti koncu zoži za VENCNA_ZOZITEV
+                # (smer: debelejši konec krivulje je začetek)
+                Ls = _dolzine(P); q = max(1, len(R) // 4)
+                obr = sum(R[:q]) < sum(R[-q:])
+                R = [max(r * 1.08 * (1 - VENCNA_ZOZITEV * ((Ls[-1] - l) if obr else l) / max(Ls[-1], 1e-6)), 0.00055) for r, l in zip(R, Ls)]
             elif ime == "Coronary sinus":
                 R = [max(r * 1.3, 0.0032) for r in R]
             else:
                 R = [max(r * 1.0, 0.0005) for r in R]
-            P, R = prevzorci(P, R, lambda r: min(max(r * 1.6, 0.0011), 0.003))
+            # krog m4 (ocena: »venčni sinus kot niz temnih grč«): debele vene v venčnem žlebu so ena gladka cev – polmer
+            # zglajen vzdolž žile, gostejši obroči, več stranic (prej 8-kotnik z obroči na 3 mm)
+            debela = (not arterija) and max(R) > 0.0022
+            if debela:
+                for _ in range(12):
+                    R = [R[0]] + [(R[i - 1] + 2 * R[i] + R[i + 1]) / 4 for i in range(1, len(R) - 1)] + [R[-1]]
+            P, R = prevzorci(P, R, (lambda r: min(max(r * 0.45, 0.0009), 0.0015)) if debela else (lambda r: min(max(r * 1.6, 0.0011), 0.003)))
             # dvig nad površino: središčnica na višini 0,3 r nad epikardom (glajeno vzdolž)
             dv = []
             for p, r in zip(P, R):
@@ -852,7 +887,7 @@ def srce_zile(osnovni, cfg, tmp):
             for _ in range(3):
                 dv = [dv[0]] + [(dv[i - 1] + dv[i] * 2 + dv[i + 1]) / 4 for i in range(1, len(dv) - 1)] + [dv[-1]]
             P = [p + d for p, d in zip(P, dv)]
-            seg = 8 if max(R) > 0.0012 else 6
+            seg = 14 if debela else 8 if max(R) > 0.0012 else 6
             cev_polna(z, P, R, seg)
         tk = "vencna-arterija" if arterija else "vencna-vena"
         vrstica(ime, z, tk, DEL_VENCNE.get(ime, "vencne-arterije" if arterija else "vencne-vene"), "Arteries of heart.g" if arterija else "Cardiac veins.g")
@@ -898,13 +933,53 @@ def srce_zile(osnovni, cfg, tmp):
         if len(cr) > 5:
             z = _Osi(bmesh.new()); cev_polna(z, cr, [0.0022 * (0.7 + 0.3 * math.sin(math.pi * i / (len(cr) - 1))) for i in range(len(cr))], 8)
             vrstica("Crista terminalis", z, "miokard", "mejni-greben", "Right atrium / Heart.g")
+            # krog 8 (ocena: »enakomerno razmaknjene prečke lestve«): nepravilen razmik (2–6 mm), različna debelina
+            # (Ø 1,2–3 mm) in dolžina (12–26 mm), rahlo vijugasta pot, nekatere se razcepijo v tanjšo vejo, ki se
+            # pridruži sosedu (mreža grebenov kot na preparatu); ponovljivo (stalno seme)
             z = _Osi(bmesh.new()); n_p = 0
-            spr = Vector((0, -1, 0.35)).normalized()
-            for k in range(1, len(cr) - 1, max(1, len(cr) // 9)):
-                pot = [cr[k]] + [na_steno(cr[k] + spr * 0.0035 * i + Vector((0, 0, 0.001 * i)), 0.0011) for i in range(1, 7)]
-                pot = [q for q in pot if q is not None]
-                if len(pot) > 3:
-                    cev_polna(z, pot, [0.0012 * (1 - 0.45 * i / (len(pot) - 1)) for i in range(len(pot))], 6); n_p += 1
+            rng = random.Random(8)
+            spr0 = Vector((0, -1, 0.35)).normalized()
+            dl_cr = _dolzine(cr); L_cr = dl_cr[-1]
+
+            def na_cristi(x):
+                i = int(np.searchsorted(dl_cr, x)); i = min(max(i, 1), len(cr) - 1)
+                f = (x - dl_cr[i - 1]) / max(dl_cr[i] - dl_cr[i - 1], 1e-9)
+                return cr[i - 1].lerp(cr[i], f)
+
+            def greben(q0, smer, dolzina, r0, korak=0.0028):
+                pot = [q0]; d = smer.normalized()
+                for i in range(1, max(3, int(dolzina / korak)) + 1):
+                    nrm = (pot[-1] - c_ra).normalized(); bok = d.cross(nrm).normalized()
+                    d = (d + bok * rng.uniform(-0.16, 0.16)).normalized()
+                    q = na_steno(pot[-1] + d * korak, r0 * 0.6)
+                    if q is None:
+                        break
+                    pot.append(q)
+                if len(pot) < 4:
+                    return None
+                n_ = len(pot) - 1; nab = rng.uniform(0.25, 0.6)
+                rr = [r0 * (1 - 0.55 * i / n_) * (1 + 0.18 * math.exp(-((i / n_ - nab) / 0.18) ** 2)) for i in range(len(pot))]
+                return pot, rr
+
+            x = rng.uniform(0.002, 0.004)
+            while x < L_cr - 0.003:
+                q0 = na_cristi(x)
+                nrm = (q0 - c_ra).normalized()
+                kot = rng.uniform(-0.45, 0.45)  # ± 26° okoli normale stene
+                smer = (spr0 * math.cos(kot) + nrm.cross(spr0).normalized() * math.sin(kot)).normalized()
+                r0 = rng.uniform(0.0006, 0.0015)
+                g = greben(q0, smer, rng.uniform(0.012, 0.026), r0)
+                if g:
+                    cev_polna(z, g[0], g[1], 6); n_p += 1
+                    if rng.random() < 0.5 and len(g[0]) > 5:  # veja: odcepi se pod kotom ≈ 35° proti sosedu
+                        j = rng.randint(2, len(g[0]) - 3)
+                        d0 = (g[0][j + 1] - g[0][j]).normalized(); nrm = (g[0][j] - c_ra).normalized()
+                        sk = math.radians(rng.choice((-1, 1)) * rng.uniform(28, 45))
+                        dv = (d0 * math.cos(sk) + nrm.cross(d0).normalized() * math.sin(sk)).normalized()
+                        v = greben(g[0][j], dv, rng.uniform(0.005, 0.011), g[1][j] * 0.62, 0.0022)
+                        if v:
+                            cev_polna(z, v[0], v[1], 6); n_p += 1
+                x += rng.uniform(0.002, 0.0065) + r0
             if n_p:
                 vrstica("Musculi pectinati", z, "miokard", "glavnicaste-misice", "Right atrium / Heart.g")
         if la:

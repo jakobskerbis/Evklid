@@ -13,7 +13,8 @@ export function cistJezicek(jz) {
 export const kazalo = (strani) => strani.map((s, i) => (cistJezicek(s.jz) ? { i, ...cistJezicek(s.jz) } : null)).filter(Boolean);
 
 // Okence »Kazalo«: seznam strani z jezički (dotik skoči na stran) in jeziček tekoče strani (ime, barva, brez).
-export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
+// brezRokopisa: iskanje po rokopisu je izklopljeno (profil pod 15 let brez vklopa starša), išče se le po zapisih Evklida.
+export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false, brezRokopisa = false }) {
   const seznam = kazalo(strani);
   const jz = cistJezicek(strani[tekoca]?.jz);
   const barve = BARVE_JEZICKOV.map(
@@ -22,6 +23,7 @@ export function htmlKazala(strani, tekoca, { esc, t, samoBranje = false }) {
   // iskanje po zvezku (ideja 15, public/zvezek/iskanje.js): med vpisom zadetki zamenjajo kazalo
   return `<h2>${esc(t("zv.toc"))}</h2>
     <label class="zv-polje zv-iskanje"><span>${esc(t("zv.search"))}</span><input type="search" name="q" maxlength="80" placeholder="${esc(t("zv.search.ph"))}" autocomplete="off" enterkeyhint="search"></label>
+    ${brezRokopisa ? `<p class="muted small zv-iskanje-opomba" data-zv-brez-rokopisa>${esc(t("zv.search.parentOff"))}</p>` : ""}
     <p class="sr-only" aria-live="polite" data-zv-stevilo></p>
     <div class="zv-iskanje-zadetki" hidden></div>
     <div class="zv-kazalo-telo">${

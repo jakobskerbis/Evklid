@@ -22,6 +22,8 @@ import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
 import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
+import { mojeNapake, mojeNapakeOn } from "./moje-napake.js";
+import { znanjeTeme, znanjeOn } from "./znanje.js";
 import { mountLeagues } from "./leagues.js";
 import { mountClassShowcase } from "./vitrina.js";
 import { mountGradiva } from "./gradiva.js";
@@ -80,6 +82,7 @@ import { checkNoteFor } from "./opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
+import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
 import { mountGraphs } from "./graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./games.js";
 import { mountDailyPuzzle } from "./daily-puzzle.js";
@@ -1599,10 +1602,32 @@ export function createApp(store, opts = {}) {
       // končna vrednost. { wrong, finding, note } ali null, ko koda ne more soditi (tedaj sodbo pregleda model).
       // »seen«: prejšnja sporočila (števila, ki jih učenec že vidi; pregled B, 018af7ab6)
       const seenText = claimAsked ? fullHistory.slice(0, -1).map(textOf).join("\n").slice(-4000) : "";
-      const codeVerdict = claimAsked ? stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen: seenText, turns: fullHistory.length - 1 }) : null;
+      let codeVerdict = claimAsked ? stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen: seenText, turns: fullHistory.length - 1 }) : null;
+      // Sodba s SymPy (server/preverjanje/sodba-cas.js, j 6. 12. 2026), ko stepVerdict ne sodi, in AUDIT-119: prvo
+      // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Stikalo EVKLID_SODBA_CAS=1, privzeto izklopljeno.
+      if (sodbaCasOn() && !codeVerdict && liveCheckOn() && !cached && !image && !win && !hinted && (claimAsked || (isFirst && !vajaNote))) {
+        const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
+        const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
+        try {
+          const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask });
+          if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
+          if (k?.verdict) {
+            codeVerdict = k.verdict;
+            if (k.prvo) {
+              taskMsg = k.taskMsg;
+              firstPre = k.pre;
+            }
+          }
+        } catch (e) {
+          console.warn(`[evklid] sodba s SymPy ni uspela: ${e?.message || e}`);
+        }
+      }
       // Vprašanje-predlog (»x = 5?«, AUDIT-059) je trditev le, ko o njem sodi koda; sicer kot na main (vprašanje): brez
       // plačanega pregleda sodbe in brez zadrževanja odgovora (pregled prevzema 2 in 5).
-      const claim = claimAsked && (!/\?\s*$/.test(text) || !!codeVerdict);
+      // Prvo sporočilo (AUDIT-119): opomba kode gre modelu, sporočilo pa ni trditev (brez zadržanega odgovora in
+      // brez ponovnega odgovora ob prezrti sodbi: to bi bil nov strošek AI, j 6. 12.; vklop le s kartico j).
+      // Sodba SymPy na vprašanje (»x = 5?«) ne naredi trditve: brez zadržanega in ponovnega odgovora (nov strošek AI).
+      const claim = claimAsked && (!/\?\s*$/.test(text) || (!!codeVerdict && codeVerdict.vir !== "sympy"));
       const notes = [pre?.note, codeVerdict?.note].filter(Boolean).join("\n");
       const held = []; // zadržani deli odgovora, dokler sodba ni preverjena
       // Poskus brez razmišljanja za lahek prvi korak (privzeto izklopljen, server/hitri-korak.js).
@@ -2301,6 +2326,25 @@ export function createApp(store, opts = {}) {
     res.json({ ...progress.modes(s.id, key), cardsDue: store.cards.dueCount(s.id, subjectFor(s, key)) });
   });
 
+  // »Moje napake« (Evklid 2.0, faza 2, server/moje-napake.js): stikalo EVKLID_MOJE_NAPAKE, privzeto izklopljeno.
+  app.get("/api/students/:id/moje-napake", (req, res) => {
+    if (!mojeNapakeOn()) return res.status(404).json({ error: "Ni na voljo." });
+    const s = loadStudent(req, res);
+    if (!s) return;
+    const topicId = req.query.topic ? String(req.query.topic) : null;
+    if (topicId && !getTopic(topicId)) return res.json({ napake: [], naVrsti: 0, skupaj: 0 });
+    res.json(mojeNapake(progress, s.id, { topicId }));
+  });
+
+  // Skupna fasada znanja (Evklid 2.0, faza 2, server/znanje.js): stikalo EVKLID_ZNANJE, privzeto izklopljeno.
+  app.get("/api/students/:id/znanje", (req, res) => {
+    if (!znanjeOn()) return res.status(404).json({ error: "Ni na voljo." });
+    const s = loadStudent(req, res);
+    if (!s) return;
+    const subject = /^[A-Z]{2,4}$/.test(String(req.query.subject || "")) ? String(req.query.subject) : null;
+    res.json(znanjeTeme(store, progress, s, { subject }));
+  });
+
   // --- kartice za ponavljanje ---
   const cardId = (req) => intParam(req.params.cardId);
   app.get("/api/students/:id/flashcards", (req, res) => {
@@ -2313,9 +2357,10 @@ export function createApp(store, opts = {}) {
     const front = typeof req.body?.front === "string" ? req.body.front : "";
     const back = typeof req.body?.back === "string" ? req.body.back : "";
     if (!front.trim() || !back.trim()) return res.status(400).json({ error: "Kartica potrebuje vprašanje in odgovor." });
-    // Kartica iz napake v zvezku (ideja 19, public/zvezek/zvezek.js): svoj vir, sklop je ime zvezka.
+    // Kartica iz napake v zvezku (ideja 19, public/zvezek/zvezek.js): svoj vir, sklop »Zvezek« (brez imena zvezka).
     const izZvezka = req.body?.source === "zvezek";
-    const topic = izZvezka && typeof req.body?.topic === "string" ? req.body.topic.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 80) : null;
+    // sklop »Zvezek« brez imena zvezka (topic ni šifriran; pregled #1401): starejši odjemalec pošlje »Zvezek: <ime>«
+    const topic = izZvezka && typeof req.body?.topic === "string" ? req.body.topic.replace(/[\u0000-\u001f\u007f]/g, " ").split(": ")[0].trim().slice(0, 80) : null;
     // sklop iz zvezka: neprazno ime, ne rezervirani ključ sklopov (public/kartice-sklopi.js »__own«, »__other«)
     if (izZvezka && (!topic || topic.startsWith("__"))) return res.status(400).json({ error: "Kartica iz zvezka potrebuje ime sklopa." });
     const [card] = store.cards.add(s.id, [{ front, back }], { source: izZvezka ? "zvezek" : "own", topic, subject: subjectFor(s, req.body?.path) });
@@ -2646,7 +2691,7 @@ export function createApp(store, opts = {}) {
   ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/ustno.js)
   // Uči se iz svojih zapiskov (korak 1): meja strani po paketu, vsak klic skozi trdo mejo AI.
   // Zvezek (server/zvezek.js): samo računi s potrjenim e-naslovom (vsi ob EVKLID_ZVEZEK_VSEM=1, sicer seznam EVKLID_ZVEZEK_EMAILS), za ostale poti ne obstajajo.
-  mountZvezek(app, store, { loadStudent, usage, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}) });
+  mountZvezek(app, store, { loadStudent, usage, accounts, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}) });
   mountZapiski(app, store, { loadStudent, usage, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, readFn: opts.zapiskiReadFn, cardsFn: opts.zapiskiCardsFn });
   // Vaja iz testa ali domače naloge (faza 1): veščine nalog → naše naloge iz Vadnice; strani iz iste meje kot zapiski.
   mountVajaIzLista(app, store, { loadStudent, usage, progress, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, ...(opts.vajaPickFn ? { pickFn: opts.vajaPickFn } : {}) });

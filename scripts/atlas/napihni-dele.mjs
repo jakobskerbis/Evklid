@@ -10,16 +10,9 @@ import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import * as G from "./zile-mreza.mjs";
 
 const MODELI = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli");
-export const NACRT = {
-  // več kot 2,8 mm ne pomaga (4 mm: segmenti se prekrijejo v stopnice, preizkus 18. 11.); že napihnjeno vozlišče dobi
-  // ob spremembi odmika samo razliko
-  "organi-3d/jetra.glb": { tkivo: "jetra", odmik: 0.0028 },
-  "organi-3d/jetra-telefon.glb": { tkivo: "jetra", odmik: 0.0028 },
-  // Pljuča: režnji so pri izvozu skrčeni za 1,8 mm, v prerezu sta bili reži med režnji 3,6 mm široki črni progi čez obe
-  // krili (ocena 18. 11.). +1,5 mm: reža ostane 0,6 mm (prava fisura je tanka črta), robovi režnjev se ne prekrijejo.
-  "organi-3d/pljuca.glb": { tkivo: "pljuca", odmik: 0.0015 },
-  "organi-3d/pljuca-telefon.glb": { tkivo: "pljuca", odmik: 0.0015 },
-};
+// 2026-11-12: jetra so ena sama površina, razdeljena na režnje že pri izvozu (scripts/atlas/jetra_geometrija.py), zato
+// napihovanje segmentov ni več potrebno in bi nove režnje pokvarilo. Načrt je prazen; orodje ostane za druge organe.
+export const NACRT = {};
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const suho = process.argv.includes("--suho");
