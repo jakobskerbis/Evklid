@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 
 process.env.ANTHROPIC_API_KEY = "sk-test";
 process.env.EVKLID_MOCK = "0";
-const { readCalcInk, setClient } = await import("../server/claude.js");
+const { readCalcInk, setClient } = await import("../server/instruktor/claude.js");
 const { izracunaj } = await import("../public/zvezek/evklid.js");
 test.after(() => setClient(null));
 
