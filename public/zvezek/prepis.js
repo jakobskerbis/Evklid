@@ -14,7 +14,7 @@ const PRILEPI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 // Okence ob izboru: postavi se nad izbor (ali pod njega, če zgoraj ni prostora), vedno na zaslonu. Spodnja vrsta ureja
 // izbor (funkcija 1: barva, kopiraj, izreži, izbriši; premik in povečava z vlekom). Dotik z lasom na prazno mesto, ko je
 // kaj kopirano, pokaže le »Prilepi«. obUredi(dejanje, barva).
-export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = () => {}, obOznaci = () => {} }) {
+export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = () => {}, obOznaci = () => {}, obPovezi = () => {} }) {
   const el = document.createElement("div");
   el.className = "zv-izbor-okence";
   el.setAttribute("role", "toolbar");
@@ -31,6 +31,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
     <div class="zv-izbor-oznake" role="group" aria-label="${esc(t("zv.tag.btn"))}">
       <button type="button" class="zv-gumb" data-oznaci-nazaj aria-label="${esc(t("zv.tag.back"))}" title="${esc(t("zv.tag.back"))}">${icon("arrow-left")}</button>
       ${OZNAKE.map((v) => `<button type="button" class="zv-izbor-gumb" data-oznaka="${v}" style="--zv-oznaka:${BARVE_OZNAK[v]}">${icon(IKONE_OZNAK[v])}<span>${esc(t(`zv.tag.${v}`))}</span></button>`).join("")}
+      <button type="button" class="zv-izbor-gumb" data-povezi>${icon("link")}<span>${esc(t("zv.link.btn"))}</span></button>
     </div>
     <button type="button" class="zv-izbor-gumb zv-izbor-prilepi" data-uredi="prilepi">${PRILEPI_IKONA}<span>${esc(t("zv.sel.paste"))}</span></button>`;
   oder.append(el);
@@ -47,6 +48,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
   el.addEventListener("click", (e) => {
     if (e.target.closest("button[data-oznaci]")) return izbiram(true);
     if (e.target.closest("button[data-oznaci-nazaj]")) return izbiram(false);
+    if (e.target.closest("button[data-povezi]")) return obPovezi();
     const oz = e.target.closest("button[data-oznaka]");
     if (oz) return obOznaci(oz.dataset.oznaka);
     const u = e.target.closest("button[data-uredi]");
