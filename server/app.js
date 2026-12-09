@@ -22,6 +22,7 @@ import { codeHint } from "./hints.js";
 import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./vaja-opomba.js";
 import { opombaPomoci, opombePomociOn } from "./stopnja-namiga.js";
 import { Progress, RULES } from "./progress.js";
+import { mojeNapake, mojeNapakeOn } from "./moje-napake.js";
 import { mountLeagues } from "./leagues.js";
 import { mountClassShowcase } from "./vitrina.js";
 import { mountGradiva } from "./gradiva.js";
@@ -2322,6 +2323,15 @@ export function createApp(store, opts = {}) {
     syncTestPlan(progress, s.id, scheduleView(schedules.get(s.id), s.settings));
     const key = getPath(String(req.query.path || "")) ? String(req.query.path) : pathKeyFor(s.settings);
     res.json({ ...progress.modes(s.id, key), cardsDue: store.cards.dueCount(s.id, subjectFor(s, key)) });
+  });
+
+  // »Moje napake« (Evklid 2.0, faza 2, server/moje-napake.js): stikalo EVKLID_MOJE_NAPAKE, privzeto izklopljeno.
+  app.get("/api/students/:id/moje-napake", (req, res) => {
+    if (!mojeNapakeOn()) return res.status(404).json({ error: "Ni na voljo." });
+    const s = loadStudent(req, res);
+    if (!s) return;
+    const topicId = req.query.topic && getTopic(String(req.query.topic)) ? String(req.query.topic) : null;
+    res.json(mojeNapake(progress, s.id, { topicId }));
   });
 
   // --- kartice za ponavljanje ---
