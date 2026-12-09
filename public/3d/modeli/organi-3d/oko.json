@@ -272,9 +272,9 @@
    "detajl": true,
    "konec": {
     "sredisce": [
-     -0.00715,
-     0.00735,
-     -0.0166
+     -0.0055,
+     0.00672,
+     -0.01525
     ],
     "os": [
      -0.7436,
@@ -634,8 +634,8 @@
      -0.00136,
      0.01468
     ],
-    "polmer": 1.2486,
-    "polmerTelefon": 1.1862
+    "polmer": 1.2642,
+    "polmerTelefon": 1.201
    },
    "skrijTkiva": [
     "leča",
@@ -686,8 +686,8 @@
      0.00221,
      0.01544
     ],
-    "polmer": 0.6742,
-    "polmerTelefon": 0.6493
+    "polmer": 0.6826,
+    "polmerTelefon": 0.6574
    },
    "skrijDele": [
     "misice"

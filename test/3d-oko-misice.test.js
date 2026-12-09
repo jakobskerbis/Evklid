@@ -114,3 +114,22 @@ test("oko m4: duralna ovojnica živca, ekskavacija papile, zonule kot vlakna, ki
   const zivec = j.deli.find((d) => d.id === "vidni-zivec");
   assert.ok(zivec.vozlisca.includes("Dural sheath (lastno)"), "ovojnica je del vidnega živca");
 });
+
+test("oko r5: vidni živec in duralna ovojnica se končata v skupnem kitnem obroču (brez zaobljenega belega konca nad njim)", async () => {
+  const j = JSON.parse(fs.readFileSync(path.join(ORGANI, "oko.json"), "utf8"));
+  const { sredisce, os } = j.tkiva["živec"].konec;
+  const l = Math.hypot(...os), a = os.map((x) => x / l);
+  const s = (p, q) => (p[0] - q[0]) * a[0] + (p[1] - q[1]) * a[1] + (p[2] - q[2]) * a[2];
+  for (const datoteka of ["oko.glb", "oko-telefon.glb"]) {
+    const po = await tocke(datoteka);
+    const najdi = (rx) => [...po.entries()].find(([ime]) => rx.test(ime))?.[1];
+    const O = najdi(/^Common tendinous ring/);
+    const c = [0, 1, 2].map((k) => O.reduce((v, p) => v + p[k], 0) / O.length);
+    const pol = Math.max(...O.map((p) => Math.abs(s(p, c)))); // pol debeline obroča vzdolž osi živca
+    for (const rx of [/^Optic nerve/, /^Dural sheath/]) {
+      const najdlje = Math.max(...najdi(rx).map((p) => s(p, c)));
+      assert.ok(najdlje < Math.min(pol, 0.0006), `${datoteka} ${rx}: konec ${(najdlje * 1000).toFixed(2)} mm za težiščem obroča (pol debeline ${(pol * 1000).toFixed(2)} mm)`);
+    }
+    if (datoteka === "oko.glb") assert.ok(Math.abs(s(sredisce, c)) < 0.0005, "konec živca v oko.json je v obroču");
+  }
+});
