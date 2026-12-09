@@ -211,6 +211,19 @@ test("premakni: datotek drugih niti ne premakne, ne premakne v njihovo mapo in n
     assert.throws(() => premakni([["public/graph/" + "a.js", "public/x/"]], tiho), /drugih niti/);
     assert.throws(() => premakni([["public/" + "xc.js", "public/graph/"]], tiho), /drugih niti/);
     assert.throws(() => premakni([["public/" + "xb.js", "public/y/"]], tiho), /zlomil kodo[\s\S]*public\/graph\/a\.js/);
+    // Koda za komentarjem v isti vrstici ni komentar; CSS url() je koda.
+    pisi("public/graph/" + "e.js", "/* x */ import c from " + '"../xc.js";\n');
+    execFileSync("git", ["add", "-A"], { cwd: dir });
+    assert.throws(() => premakni([["public/" + "xc.js", "public/z/"]], tiho), /zlomil kodo[\s\S]*e\.js/);
+    fs.rmSync(path.join(dir, "public/graph/" + "e.js"));
+    pisi("public/" + "s.css", "@font-face { src: url(" + '"./xc.js"); }\n');
+    execFileSync("git", ["add", "-A"], { cwd: dir });
+    assert.throws(() => premakni([["public/" + "xc.js", "public/z/"]], tiho), /zlomil kodo[\s\S]*s\.css/);
+    fs.rmSync(path.join(dir, "public/" + "s.css"));
+    pisi("public/graph/" + "e.js", "const a = 1; // " + "../xc.js\n");
+    pisi("mobile/src/" + "a.ts", "export const a = 1;\n");
+    execFileSync("git", ["add", "-A"], { cwd: dir });
+    assert.throws(() => premakni([["mobile/src/" + "a.ts", "mobile/src/b/"]], tiho), /mobile\/ niso podprti/);
     // Samo komentar v datoteki druge niti: premik gre, komentar ostane.
     premakni([["public/" + "xc.js", "public/z/"]], tiho);
     assert.ok(fs.existsSync(path.join(dir, "public/z/" + "xc.js")));
