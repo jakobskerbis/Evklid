@@ -235,15 +235,12 @@ const GLAGOL = /(?<!\p{L})(?:reši|rešite|rešimo|izračunaj|izračunajte|poeno
 // Definicije funkcij v besedilu naloge: »f(x) = x^2 + 1, g(x) = 2x - 3.« → { f: "x^2+1", g: "2*x-3" }.
 export function definicije(text) {
   const t = izTeX(text).replace(/[−–—]/g, "-");
-  const out = Object.create(null); // ime funkcije iz besedila: brez prototipa (CodeQL)
+  const out = new Map(); // ime funkcije iz besedila: Map, nato objekt brez prototipa (CodeQL)
   for (const m of t.matchAll(/(?<![\p{L}\d])([a-hk-z])\s*\(\s*x\s*\)\s*=\s*([^=\n;]+?)(?=(?:\s*[,;]\s+(?:\p{L}|[a-z]\s*\()|\.\s|\.$|\s+(?:in|na|v|za|ter|pri|je|ki|med|z|s|ali|and|for|on)\s|\?|\n|$))/gu)) {
-    const ime = m[1];
-    // ime je ena črka (regex zgoraj); izrecna zavrnitev imen prototipa za CodeQL (oddaljeno vstavljanje lastnosti)
-    if (ime === "__proto__" || ime === "constructor" || ime === "prototype") continue;
     const sym = vSympy(m[2].trim());
-    if (sym && !out[ime]) out[ime] = sym;
+    if (sym && !out.has(m[1])) out.set(m[1], sym);
   }
-  return out;
+  return Object.assign(Object.create(null), Object.fromEntries(out));
 }
 
 // Interval ali območje rešitev: »na intervalu [0, 2π)«, »x ∈ [0, 2π]« → zapis za worker; »za vse realne x« → "".
