@@ -24,7 +24,8 @@ export function sledenjeZahtevam(server) {
   const odprte = new Set();
   const poPovezavi = new WeakMap(); // vtičnica → odgovori v teku na njej
   let zapiraj = false;
-  server.on("request", (req, res) => {
+  // Pred Express (prependListener): oznaka »zapri povezavo« mora biti na odgovoru, preden pot zapiše glave.
+  server.prependListener("request", (req, res) => {
     odprte.add(res);
     if (zapiraj) res.shouldKeepAlive = false; // med zaustavitvijo: po tem odgovoru se povezava zapre
     const s = req.socket;
@@ -47,6 +48,8 @@ export function sledenjeZahtevam(server) {
     odprtih: () => odprte.size,
     zapiraj() {
       zapiraj = true;
+      // Odgovori v teku, ki glav še niso poslali, zaprejo povezavo po koncu (keep-alive se ne nadaljuje).
+      for (const r of odprte) if (!r.headersSent) r.shouldKeepAlive = false;
     },
   };
 }
@@ -88,8 +91,7 @@ export function ustvariZaustavitev({ server, app, store, zdravje, rokMs, cakajMs
     log.log?.(`[evklid] ${signal}: zaustavljam, čakam na zahteve, opravila in klice AI v teku …`);
     opravila.zapri();
     zahteve.zapiraj();
-    server.close();
-    server.closeIdleConnections?.();
+    server.close(); // Node 22: zapre tudi mirujoče povezave keep-alive
     app.locals.zaustaviOdgovore?.({ samoVrsta: true });
     const t0 = ura();
     let prekinjeno = 0; // čas, ko so bili odgovori AI in opravila po roku prekinjeni
@@ -105,15 +107,17 @@ export function ustvariZaustavitev({ server, app, store, zdravje, rokMs, cakajMs
         opravila.prekini();
       }
       if (!ai && !opr && !http) return koncaj(prekinjeno ? "po roku" : "vse zahteve končane");
-      if (!ai && !opr) server.closeIdleConnections?.();
+      server.closeIdleConnections?.(); // povezave, ki so medtem postale mirujoče (zasedenih ne zapre)
       if (prekinjeno && ura() - prekinjeno > cakajMs) {
         server.closeAllConnections?.();
         if (!ai && !opr) {
           log.error?.(`[evklid] zaustavitev: po roku prekinjenih ${http} zahtev HTTP (opravil in klicev AI ni več v teku)`);
           return koncaj("rok");
         }
-        const ostanek = [opr ? `nedokončana opravila: ${opravila.seznam().join(", ")}` : "", ai ? `${ai} klicev AI` : ""].filter(Boolean).join("; ");
-        return koncaj("rok", ostanek);
+        // Nečista zaustavitev samo zaradi opravil (podatki, plačila). Klic AI, ki po prekinitvi še ni zapisan, izgubi le
+        // zapis stroška (kot prej): v dnevnik, izhod ostane čist.
+        if (ai) log.error?.(`[evklid] zaustavitev: po roku ${ai} klicev AI brez zapisa stroška`);
+        return koncaj("rok", opr ? `nedokončana opravila: ${opravila.seznam().join(", ")}` : null);
       }
       setTimeout(tick, korakMs); // brez unref: zaustavitev se vedno konča tu
     };

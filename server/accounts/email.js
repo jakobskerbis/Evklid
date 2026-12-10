@@ -26,18 +26,27 @@ export class Mailer {
       return { id: null, dev: true };
     }
     let res;
+    let body;
     try {
-      res = await opravila.sledi("e-pošta", () => this.fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: this.from, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
-        signal: rokKlica(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7); rok zaustavitve
-      }), { nadaljevanje: true }); // REV-SRV-001: tudi pošta po odgovoru (npr. potrdilo nakupa) se pošlje pred zaustavitvijo
+      // REV-SRV-001: klic in branje odgovora štejeta kot opravilo (tudi pošta po odgovoru, npr. potrdilo nakupa, se pošlje
+      // pred zaustavitvijo); ob roku zaustavitve se prekine.
+      ({ res, body } = await opravila.sledi(
+        "e-pošta",
+        async () => {
+          const r = await this.fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ from: this.from, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
+            signal: rokKlica(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7)
+          });
+          return { res: r, body: await r.json().catch(() => ({})) };
+        },
+        { nadaljevanje: true },
+      ));
     } catch (err) {
       this.failed(`omrežje: ${err.message}`);
       throw err;
     }
-    const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const msg = body?.message || `Resend ${res.status}`;
       this.failed(`${res.status} ${msg}`);

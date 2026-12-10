@@ -20,6 +20,7 @@ import { NO_PRICE_AGE } from "../placila/ponudbe.js";
 import { CREDIT_PACKS, packById, creditUsdFor, conversationsFor } from "../placila/krediti.js";
 import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, subItem, firstChargeText, consentText, livePayBlocked, LIVE_BLOCKED, TERMS_VERSION } from "./potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 // Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
@@ -388,7 +389,7 @@ export function mountBilling(app, ctx) {
     res.json({ ...base, offer });
   });
 
-  app.post("/api/billing/pass", json, async (req, res) => {
+  app.post("/api/billing/pass", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (birthMissing(p)) return res.status(403).json(BIRTH_MISSING_PAY);
@@ -420,10 +421,10 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe paket:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // Vrnitev s plačilne strani (deluje tudi brez webhooka, npr. na domačem računalniku).
-  app.post("/api/billing/pass/confirm", json, async (req, res) => {
+  app.post("/api/billing/pass/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const id = String(req.body?.session_id || "");
     if (!/^cs_[\w]+$/.test(id)) return res.status(400).json({ error: "Plačila ni mogoče najti." });
@@ -437,7 +438,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe paket (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto." });
     }
-  });
+  }));
 
   // --- dokup porabe AI (server/placila/krediti.js) ---
   // Ko učenec porabi svoj del mesečnega proračuna, imetnik računa dokupi kredit: polovica plačila
@@ -462,7 +463,7 @@ export function mountBilling(app, ctx) {
     });
   });
 
-  app.post("/api/billing/credit", json, async (req, res) => {
+  app.post("/api/billing/credit", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (!credits || !p || p.is_guest) return res.status(403).json({ error: "Najprej ustvari račun v zavihku Račun.", guest: true });
@@ -508,7 +509,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe dokup porabe:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // Plačilo dokupa je uspelo: kredit se pripiše (enkrat).
   function completeCreditSession(session, unmatched = null) {
@@ -523,7 +524,7 @@ export function mountBilling(app, ctx) {
     return credits.activate(c.id, typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id);
   }
 
-  app.post("/api/billing/credit/confirm", json, async (req, res) => {
+  app.post("/api/billing/credit/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const id = String(req.body?.session_id || "");
     if (!/^cs_[\w]+$/.test(id)) return res.status(400).json({ error: "Plačila ni mogoče najti." });
@@ -537,7 +538,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe dokup porabe (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto." });
     }
-  });
+  }));
 
   // --- povezava »Prosi starše za plačilo« ---
   const linkByToken = (token) => {
@@ -642,7 +643,7 @@ export function mountBilling(app, ctx) {
     res.json(v);
   });
 
-  app.post("/api/pay/:token/checkout", json, async (req, res) => {
+  app.post("/api/pay/:token/checkout", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const l = publicLink(req, res);
     if (!l) return;
@@ -717,9 +718,9 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe povezava za starše:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusite znova." });
     }
-  });
+  }));
 
-  app.post("/api/pay/:token/confirm", json, async (req, res) => {
+  app.post("/api/pay/:token/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const l = publicLink(req, res);
     if (!l) return;
@@ -735,7 +736,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe povezava za starše (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osvežite stran čez minuto." });
     }
-  });
+  }));
 
   // --- skrbnik: aktivacijske kode ---
   const admin = (req, res) => {

@@ -22,7 +22,7 @@ import { audit } from "../varnost/dnevnik-dostopov.js";
 import { withdrawalAckEmail, withdrawalAdminEmail } from "../accounts/email.js";
 import { emailList } from "../accounts/pilot-meja.js";
 import { moneyText, CONTACT_EMAIL } from "../accounts/potrdilo.js";
-import { kotOpravilo } from "../proces/opravila.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
 
 export const WITHDRAW_LABEL = "Kliknite tukaj za odstop od pogodbe";
 export const CONFIRM_LABEL = "Potrdi odstop od pogodbe";
@@ -450,6 +450,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     let sent = 0;
     for (const w of db.prepare("SELECT * FROM withdrawals WHERE ack_ok = 0 AND ack_tries < ?").all(ACK_TRIES)) {
       if (w.ack_tried_at && now - Date.parse(w.ack_tried_at) < ACK_RETRY_MS) continue;
+      if (opravila.zaprto) break; // zaustavitev: poskus se ne porabi, ponovi se ob naslednjem teku (REV-SRV-001)
       if (await sendAck(w, appUrl(null))) sent++;
     }
     return sent;

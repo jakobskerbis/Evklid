@@ -280,6 +280,7 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
   const run = async () => {
     if (off || busy || opravila.zaprto) return; // med zaustavitvijo se nov prenos ne začne (naslednji zagon ga opravi)
     busy = true;
+    const koncaj = opravila.zacni("kopija v shrambo"); // začet prenos zaustavitev počaka (ali ga ob roku prekine)
     // Vse v try: run teče iz setTimeout/setInterval, zavrnjena obljuba bi ustavila strežnik.
     try {
       const latest = listBackups(dbFile).find((b) => !b.manual);
@@ -300,6 +301,7 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       log.error?.(`[evklid] kopija zunaj strežnika ni uspela: ${e.message}`);
     } finally {
       busy = false;
+      koncaj();
     }
   };
   if (!off && !backupKey()) log.warn?.("[evklid] OPOZORILO: kopija zunaj strežnika je nastavljena, EVKLID_DATA_KEY pa ne, zato se ne nalaga.");

@@ -64,7 +64,8 @@ export function ustvariOpravila({ ura = Date.now } = {}) {
     },
     /** Rok zaustavitve: klici, ki poslušajo signal, se prekinejo. */
     prekini() {
-      prekinitev.abort(new ZaustavitevVTeku("rok zaustavitve"));
+      // Razlog brez »status«: klicatelji napake ne smejo brati kot odgovora 503 zunanje storitve.
+      prekinitev.abort(Object.assign(new Error("rok zaustavitve strežnika"), { name: "AbortError", code: "EVKLID_ROK_ZAUSTAVITVE" }));
     },
     get zaprto() {
       return zaprto;
@@ -96,15 +97,12 @@ export const rokKlica = (ms, reg = opravila) => AbortSignal.any([AbortSignal.tim
  */
 export function kotOpravilo(ime, handler, reg = opravila) {
   return (req, res, next) => {
-    let koncaj;
-    try {
-      koncaj = reg.zacni(ime);
-    } catch (e) {
-      if (!(e instanceof ZaustavitevVTeku)) throw e;
+    if (reg.zaprto) {
       res.shouldKeepAlive = false;
       res.writeHead(503, { "Content-Type": "application/json; charset=utf-8", "Retry-After": "60" });
       return res.end(JSON.stringify({ error: "Evklid se posodablja. Poskusi znova čez minuto.", posodobitev: true }));
     }
+    const koncaj = reg.zacni(ime);
     let r;
     try {
       r = handler(req, res, next);

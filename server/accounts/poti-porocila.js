@@ -5,7 +5,7 @@ import { buildWeeklyReport, weekKey } from "./weekly.js";
 import { buildGoalReminder, reminderDays, ljNow, vadilDanes } from "./goal-reminder.js";
 import { eraseAccount } from "./izbris.js";
 import { runInactive, neaktivniVklopljeni } from "./neaktivni.js";
-import { kotOpravilo } from "../proces/opravila.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
 
 export function namestiPorocila(app, ctx) {
   const {
@@ -48,6 +48,8 @@ export function namestiPorocila(app, ctx) {
       if (db.prepare("SELECT 1 FROM email_log WHERE parent_id = ? AND kind = 'weekly' AND period = ?").get(p.id, period)) continue;
       const report = reportMail(p, null);
       if (report.quiet) continue; // dva tedna brez vaje: ne pošiljamo praznih poročil
+      // Zaustavitev (REV-SRV-001): naslednjega prejemnika ne zasedemo; ostali dobijo poročilo ob naslednjem teku.
+      if (opravila.zaprto) break;
       const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'weekly', ?)").run(p.id, period);
       if (!claim.changes) continue;
       const ok = await sendMail(p.email, report);
@@ -65,6 +67,7 @@ export function namestiPorocila(app, ctx) {
     const parents = db.prepare("SELECT * FROM parents WHERE email_verified_at IS NOT NULL").all();
     let sent = 0;
     for (const p of parents) {
+      if (opravila.zaprto) break; // zaustavitev: ostali ob naslednjem teku (REV-SRV-001)
       const self = selfOnly(p.id);
       for (const child of children(p.id)) {
         const n = reminderDays(child, date);
@@ -72,6 +75,7 @@ export function namestiPorocila(app, ctx) {
         const period = `${date}:${child.id}`;
         // Že poslan danes: brez poizvedbe o vaji. Sicer vadilDanes (ena omejena poizvedba), nato zasedba.
         if (goalSent.get(p.id, period) || vadilDanes(db, child.id, date)) continue;
+        if (opravila.zaprto) break;
         const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'goal', ?)").run(p.id, period);
         if (!claim.changes) continue;
         const ok = await sendMail(p.email, buildGoalReminder(child, n, { appUrl: baseUrl(null) + "/", self }));
