@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 187 (76,6 %), delno: 38 (15,6 %), manjka: 17 (7,0 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 195 (79,9 %), delno: 30 (12,3 %), manjka: 17 (7,0 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K22, K24 in K25, pred K26, K27 in K30: da 187 (76,6 %), delno 38 (15,6 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
 Po dopolnitvah K18 in K19, pred K22, K24 in K25: da 176 (72,1 %), delno 47 (19,3 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K14, K15, K16 in K17, pred K18 in K19: da 167 (68,4 %), delno 56 (23,0 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K11 in K13, pred K14, K15, K16 in K17: da 158 (64,8 %), delno 64 (26,2 %), manjka 20 (8,2 %), OŠ 2 (0,8 %).
@@ -77,14 +78,14 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.15 Osnove organskih reakcij | 6 | 1 | 4 | 1 | 0 |
 | 4.16 Ogljikovodiki | 11 | 9 | 1 | 1 | 0 |
 | 4.17 Halogenirani ogljikovodiki | 5 | 5 | 0 | 0 | 0 |
-| 4.18 Organske kisikove spojine | 35 | 20 | 10 | 5 | 0 |
+| 4.18 Organske kisikove spojine | 35 | 26 | 4 | 5 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
-| 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **187** | **38** | **17** | **2** |
+| 4.20 Polimeri | 5 | 5 | 0 | 0 | 0 |
+| **Skupaj** | **244** | **195** | **30** | **17** | **2** |
 
 Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 133, delno 12, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 54, delno 26, manjka 12 (pred dopolnitvami K22, K24 in K25 da 43, delno 35,
-manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 pa sklop 4.17. Najšibkejši so
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 62, delno 18, manjka 12 (pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
+manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20. Najšibkejši so
 zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
@@ -409,16 +410,16 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | 4.18.15 produkti oksidacije in redukcije karbonilne skupine | `KEM-SS-3/karbonilne-spojine` | da |
 | 4.18.16 oksidacija aldehidov in ketonov, Tollensov in Fehlingov reagent | `KEM-SS-3/karbonilne-spojine` | da |
 | *Karboksilne kisline in derivati* – 4.18.17 nastanek iz primarnih alkoholov in aldehidov | `KEM-SS-3/karbonilne-spojine`, `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
-| 4.18.18 reakcijske sheme nastanka derivatov in medsebojnih pretvorb | `KEM-SS-3/karboksilne-kisline-in-derivati` | delno – soli, estri, amidi da; kislinski kloridi, anhidridi, nitrili in shema pretvorb manjkajo |
+| 4.18.18 reakcijske sheme nastanka derivatov in medsebojnih pretvorb | `KEM-SS-3/karboksilne-kisline-in-derivati` | da – soli, estri, amidi; kislinski kloridi, anhidridi, nitrili, vrstni red reaktivnosti in shema pretvorb z dvema vprašanjema (dopolnitev K26) |
 | *Ogljikovi hidrati* – 4.18.19 delitev po številu monosaharidnih enot | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
-| 4.18.20 delitev monosaharidov po številu C in vrsti karbonilne skupine (aldoze, ketoze) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – glukoza z aldehidno in fruktoza s ketonsko skupino da; pojmi aldoza, ketoza, pentoza, heksoza manjkajo |
-| 4.18.21 formuli glukoze in fruktoze v ciklični in aciklični obliki | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – opisno; Fischerjeva in Haworthova formula, furanoza in piranoza niso narisane |
-| 4.18.22 saharoza in laktoza | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – saharoza (in maltoza) da; laktoza manjka |
-| 4.18.23 monosaharidni enoti disaharida, glikozidna vez | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – saharoza in maltoza da; laktoza in zapis glikozidne vezi (1→4, 1→2) manjkata |
+| 4.18.20 delitev monosaharidov po številu C in vrsti karbonilne skupine (aldoze, ketoze) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – trioze, pentoze, heksoze, aldoze, ketoze, vprašanje z ribozo (dopolnitev K27) |
+| 4.18.21 formuli glukoze in fruktoze v ciklični in aciklični obliki | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – Fischerjevi formuli glukoze in fruktoze, Haworthova formula α-glukoze (piranoza), α/β; furanoza fruktoze narisana v vprašanju (dopolnitev K27) |
+| 4.18.22 saharoza in laktoza | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – saharoza, maltoza, laktoza (galaktoza + glukoza), redukcija Fehlingovega reagenta, dve vprašanji (dopolnitev K27) |
+| 4.18.23 monosaharidni enoti disaharida, glikozidna vez | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – α(1→4), β(1→4), α1→β2, vezi v škrobu in celulozi, vprašanje s hidrolizo laktoze (dopolnitev K27) |
 | 4.18.24 polisaharidi (škrob, glikogen, celuloza): povezava, oblika verige, pomen | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
 | 4.18.25 reakcija s Fehlingovim in Tollensovim reagentom | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
 | 4.18.26 produkti hidrolize škroba | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
-| 4.18.27 dokaz škroba z jodovico | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – ena poved (modro-črna barva) brez primera ali vprašanja |
+| 4.18.27 dokaz škroba z jodovico | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – jodovica, vijačnica škroba, spremljanje hidrolize z amilazo v vprašanju (dopolnitev K27) |
 | *Lipidi* – 4.18.28 umiljivi in neumiljivi lipidi | – | manjka |
 | 4.18.29 struktura trigliceridov in voskov | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – trigliceridi da; voski manjkajo |
 | 4.18.30 fizikalne lastnosti trigliceridov | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
@@ -458,8 +459,8 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | *Polimerizacija* – 4.20.1 adicijska in kondenzacijska polimerizacija, sheme | `KEM-SS-3/polimeri` | da |
 | 4.20.2 razlika v strukturi monomerov | `KEM-SS-3/polimeri` | da |
 | 4.20.3 iz strukture polimera sklepa na monomere | `KEM-SS-3/polimeri` | da |
-| *Naravni polimeri* – 4.20.4 strukturne značilnosti (kavčuk, škrob, celuloza, svila, volna, usnje) | `KEM-SS-3/polimeri`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – škrob, celuloza, beljakovine da; kavčuk (poliizopren) manjka |
-| *Sintezni polimeri* – 4.20.5 adicijski in kondenzacijski polimeri, lastnosti, uporaba | `KEM-SS-3/polimeri` | delno – PE, PP, PVC, PS, najlon, PET da; teflon in polietri manjkajo |
+| *Naravni polimeri* – 4.20.4 strukturne značilnosti (kavčuk, škrob, celuloza, svila, volna, usnje) | `KEM-SS-3/polimeri`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – škrob, celuloza, beljakovine; kavčuk (poliizopren) z risbo, vulkanizacija, vprašanje o monomeru (dopolnitev K30) |
+| *Sintezni polimeri* – 4.20.5 adicijski in kondenzacijski polimeri, lastnosti, uporaba | `KEM-SS-3/polimeri` | da – PE, PP, PVC, PS, najlon, PET, teflon (PTFE), polietri (PEG), vprašanje o monomerih (dopolnitev K30) |
 
 
 ## Laboratorijske vaje
@@ -676,11 +677,11 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K22 – opravljeno 10. 12. 2026 | `KEM-SS-3/ogljikovodiki` | 4.16.3, 4.16.5, 4.16.10 | Zakaj so alkani nereaktivni; adicije na alkine in cikloalkene; nafta, frakcionirna destilacija, topla greda. | 3 delno | 3 |
 | K24 – opravljeno 10. 12. 2026 | `KEM-SS-3/halogenoalkani-in-alkoholi` | 4.17.1, 4.17.3, 4.18.6, 4.18.8, 4.18.10, 4.18.12 | Reakcija z NH₃, reaktivnost C–F do C–I, fermentacija, etri, alkohol + HX, metanol in glicerol. | 5 delno, 1 manjka | 6 |
 | K25 – opravljeno 10. 12. 2026 | `KEM-SS-3/karbonilne-spojine` | 4.18.13, 4.18.14 | Karbonili iz alkinov in kislin (kalcijeve soli); adicije HCN, NaHSO₃, hidrazinov in 2,4-DNFH z rešenim primerom. | 1 delno, 1 manjka | 2 |
-| K26 | `KEM-SS-3/karboksilne-kisline-in-derivati` | 4.18.18 | Kislinski kloridi, anhidridi, nitrili in shema medsebojnih pretvorb z vprašanjem. | 1 delno | 1 |
-| K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
-| K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
+| K26 – opravljeno 10. 12. 2026 | `KEM-SS-3/karboksilne-kisline-in-derivati` | 4.18.18 | Kislinski kloridi, anhidridi, nitrili in shema medsebojnih pretvorb z vprašanjem. | 1 delno | 1 |
+| K27 – opravljeno 10. 12. 2026 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
+| K30 – opravljeno 10. 12. 2026 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K22, K24 in K25 (49 postavk), odprte 3 dopolnitve z 8 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene vse (K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K22, K24, K25, K26, K27 in K30).
 
 ### b) Nova lekcija
 
@@ -699,8 +700,8 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 187 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K22, K24, K25) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 187 + 8 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 195 (stanje po vseh 22 dopolnitvah) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve (vse opravljene): 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
   ki rabijo le vprašanje (K15, K16 in K19 opravljeno), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
@@ -716,6 +717,10 @@ Skupaj 8 novih lekcij, 49 postavk.
   `KEM-SS-3/karbonilne-spojine` 2920 besed (cilj 1300–2300, `check-lesson.js` opozori). Pregled je skrajšal dodano besedilo,
   ki je presegalo postavke (hidrogeniranje alkinov, imena etrov, pot prek kislinskega klorida, ki ga dijak tedaj še ne pozna);
   ostalo je v besedilu postavk. Razdelitev lekcij odloči j.
+- K26, K27 in K30: po dopolnitvi imajo `KEM-SS-3/karboksilne-kisline-in-derivati` 2743, `KEM-SS-3/polimeri` 2537 in
+  `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` 3326 besed (cilj 1300–2300; `check-lesson.js` opozori pri zadnji). Pregled je
+  skrajšal dodano besedilo pri K27 (podvojeni opis glikozidnih vezi, segrevanje jodovice, ponovitev α/β v »Bolj natančno«);
+  ostalo je v besedilu postavk. Razdelitev odloči j.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

@@ -291,5 +291,5 @@ M | molska masa | M = \frac{m}{n} | g/mol | številsko enaka vsoti A_r atomov v 
 N | število delcev | N = n \cdot N_A | – | molekul, atomov ali formulskih enot
 N_A | Avogadrova konstanta | | mol^{-1} | N_A = 6,022 · 10²³ mol⁻¹
 A_r | relativna atomska masa | | – | iz periodnega sistema
-M_r | relativna molekulska masa | | – | vsota A_r vseh atomov v formuli; brez enote
+M_r | relativna molekulska masa | | – | vsota $A_r$ vseh atomov v formuli; brez enote
 :::
