@@ -111,7 +111,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   let vTeku = 0;
   const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
   const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
-  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1 });
+  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 1 });
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
@@ -239,7 +239,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
 
   return {
     seznam: () => klic(""),
-    ustvari: (naslov, predloga, rezultat) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}) } }),
+    ustvari: (naslov, predloga, rezultat, format) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}), ...(format ? { format } : {}) } }),
     preimenuj: (zid, naslov, rezultat) => klic(`/${zid}`, { method: "PATCH", body: { naslov, ...(rezultat ? { rezultat } : {}) } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
@@ -250,7 +250,12 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     zaVednoZvezek: (zid) => klic(`/kos/zvezki/${zid}`, { method: "DELETE" }),
     zaVednoStran: (sid) => klic(`/kos/strani/${sid}`, { method: "DELETE" }),
     izprazniKos: () => klic("/kos", { method: "DELETE" }),
-    novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
+    // elementi (funkcija 28): shranjeni narisi učenca
+    elementi: () => klic("/elementi"),
+    shraniElement: (ime, vsebina) => klic("/elementi", { method: "POST", body: { ime, vsebina } }),
+    izbrisiElement: (eid) => klic(`/elementi/${eid}`, { method: "DELETE" }),
+    // format (funkcija 30): velikost in lega strani; brez: kot stran za, sicer kot zvezek (strežnik)
+    novaStran: (zid, { za = null, predloga, format } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}), ...(format ? { format } : {}) } }),
     // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
     premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
     kopirajStran: async (zid, sid, v = null) => {

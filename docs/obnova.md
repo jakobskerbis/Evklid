@@ -56,6 +56,38 @@ V Render → evklid → **Shell**:
 6. Če je obnova slabša od prej: `node scripts/obnovi-kopijo.js --razveljavi` in še en Restart service (mogoče
    14 dni po obnovi).
 
+### Prekinjena obnova
+
+Če se strežnik ustavi sredi obnove (izpad, SIGKILL), ob baze leži dnevnik `<baza>.obnova.json`. Naslednji zagon ga
+prebere in obnovo dokonča, tudi če je od priprave minila več kot ura (Logs: »prekinjena obnova (faza …) se nadaljuje«
+in »prekinjena obnova dokončana«). Nič ni treba narediti ročno. Prejšnja baza je vedno cela v `<baza>.pred-obnovo-*`
+(z morebitnima `-wal` in `-shm`), nova pa pride na mesto šele, ko stare ni več tam; tuja `-wal` ob novi bazi se umakne
+v `…-sirota-wal-*`.
+
+Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustvari prazne baze«), če baze ni, ob njej pa
+je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), ali če je dnevnik
+pokvarjen. Prej bi v tem primeru tiho nastala prazna baza. Takrat v Render → Shell (na Renderju `/var/data`):
+
+```
+cd /var/data && ls -la evklid.db* && cat evklid.db.obnova.json
+```
+
+- **`evklid.db` obstaja** (pokvarjen dnevnik pred prvim premikom): baza je cela; samo pobriši dnevnik
+  (`rm evklid.db.obnova.json`). Ničesar ne premikaj čez `evklid.db`.
+- **`evklid.db` ne obstaja:** vrni shranjeno bazo, ki jo navaja dnevnik (polje `saved`), sicer najnovejšo
+  `evklid.db.pred-obnovo-<čas>` iz izpisa `ls`. `mv -n` nikoli ne prepiše obstoječe datoteke:
+
+```
+mv -n evklid.db.pred-obnovo-<čas> evklid.db
+mv -n evklid.db.pred-obnovo-<čas>-wal evklid.db-wal   # samo, če obstaja
+mv -n evklid.db.pred-obnovo-<čas>-shm evklid.db-shm   # samo, če obstaja
+rm -f evklid.db.obnova.json
+```
+
+Nato Restart service. `scripts/obnovi-kopijo.js` brez baze ne dela; obnovo iz kopije pripravi šele, ko je baza spet na mestu.
+Če Shell ni dosegljiv, ker se storitev ne zažene, ga odpre začasni Start Command, ki ne zažene strežnika
+(npr. `sleep 3600`; po popravku nastavitev vrni).
+
 Izgubi se vse, kar se je zgodilo po izbrani kopiji. Računi in profili, izbrisani po kopiji, se ob zagonu izbrišejo
 znova (seznam izbrisov, `docs/izbris-izvoz.md`; Logs: »po obnovi znova izbrisano«); nič ni treba narediti ročno.
 

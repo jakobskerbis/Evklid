@@ -10,13 +10,28 @@ import { texToText, mesanaStevila } from "../../public/scan/solvecore.js";
 
 // Ukazi, ki jih texToText izgubi (»\sin 150^\circ« → »sin 150^«, »\int« izgine), prevedemo prej.
 const TEX_PRE = [
+  // mešano število v TeX (»2\\frac{1}{2}« = 2½ ali 2·½?): neprebrano (enajsti pregled)
+  [/(\d)\s*(?=\\[dt]?frac\s*\{?\s*\d)/g, "$1⍰"],
+  [/\\[dt]frac(?![a-zA-Z])/g, "\\frac"],
+  [/\\pm(?![a-zA-Z])/g, "±"],
+  [/\\mp(?![a-zA-Z])/g, "∓"],
+  [/\\(?:lvert|rvert|vert|mid)(?![a-zA-Z])|\\left\s*\||\\right\s*\|/g, "|"],
+  [/\\(arcsin|arccos|arctan)(?![a-zA-Z])/g, "$1"],
+  [/\\div(?![a-zA-Z])/g, ":"],
+  [/\\approx(?![a-zA-Z])/g, "≈"],
+  [/\\not\s*=/g, "≠"],
+  [/\\(?:Rightarrow|implies|rightarrow|to|Longrightarrow|longrightarrow)(?![a-zA-Z])/g, "⇒"],
   [/\^\s*\{?\s*\\circ\s*\}?|\\circ|\\degree/g, "°"],
   [/\\int(?:\\limits)?\s*_\s*\{([^{}]*)\}\s*\^\s*\{([^{}]*)\}/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?\s*_\s*([^\s{}^]+)\s*\^\s*([^\s{}]+)/g, " ∫ od $1 do $2 "],
   [/\\int(?:\\limits)?/g, " ∫ "],
   // ukaz brez zavitih oklepajev vzame en znak, kot v TeX-u (»\\sqrt3« = √3, »\\frac12« = 1/2); texToText bi ga izgubil
+  [/\\sqrt\s*\d\d|\\frac\s*\d\d\d/g, "⍰"],
   [/\\sqrt\s*([0-9a-zA-Z])/g, "\\sqrt{$1}"],
   [/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g, "\\frac{$1}{$2}"],
+  // »\\frac{1}2«, »\\frac1{2}«, »\\frac{x+1}2«: mešani oklepaji, texToText bi argumente zlepil (»12«): neprebrano
+  // (devetnajsti pregled)
+  [/\\frac(?!\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{)/g, "⍰"],
   [/\\(?:left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, ""],
   [/\\[,;:!]|\\quad|\\qquad|~/g, " "],
   [/\\(?:le|leq|leqslant)(?![a-zA-Z])/g, "≤"],
@@ -29,7 +44,29 @@ const TEX_PRE = [
   [/\\(?:cdot|times)(?![a-zA-Z])/g, "·"],
   [/\\(?:tg)(?![a-zA-Z])/g, "tan"],
   [/\\(sin|cos|tan|cot|ln|log|lg|exp)(?![a-zA-Z])/g, "$1"],
+  // »6!« v TeX je fakulteta, ne ločilo (dvanajsti pregled)
+  [/!/g, "⍰"],
 ];
+
+// Ukazi, ki jih po TEX_PRE pravilno prevede texToText; vsak drug ukaz je neprebran.
+const TEX_ZNANI = new Set(["left", "right", "big", "Big", "bigg", "Bigg", "cdot", "pi", "frac", "sqrt", "sin", "cos", "tan", "cot", "ln", "log", "exp", "quad", "qquad"]);
+
+// texToText na koncu izbriše vsak preostali ukaz in zaviti oklepaj: »\\sqrt(16)«, »\\sqrt\\frac{1}{4}«, »\\frac {3}{4}«
+// (presledek), »{2^{3}}^{2}«, »\\cos{3x - 1}« bi se tiho prebrali kot drug račun. Iste pretvorbe naredimo tu; če ostane
+// »\\sqrt«, »\\frac« ali zaviti oklepaj, je zapis neprebran (dvajseti pregled).
+function texOstanek(s) {
+  let out = String(s).replace(/\\left|\\right|\\big|\\Big/g, "").replace(/\{,\}/g, ".").replace(/\\[{}]/g, " ");
+  for (let i = 0; i < 12; i++) {
+    const prej = out;
+    out = out
+      .replace(/\^\{([^{}]*)\}/g, "^($1)")
+      .replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)")
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))")
+      .replace(/_\{([^{}]*)\}/g, "_$1");
+    if (out === prej) break;
+  }
+  return /[{}]|\\sqrt|\\frac/.test(out);
+}
 
 /** Besedilo z $…$ in $$…$$ → navaden zapis (TeX segmenti prevedeni, ostalo besedilo ostane). */
 export function izTeX(text) {
@@ -38,7 +75,10 @@ export function izTeX(text) {
     .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => {
       let s = a ?? b;
       for (const [re, to] of TEX_PRE) s = s.replace(re, to);
-      return ` ${texToText(s)} `;
+      // ukaz, ki ga texToText ne pozna, bi izbrisal (»\\binom«, »\\overline«, »\\sqrt[3]«): oznaka ⍰ = neprebrano,
+      // sodba kode se nato odpove (deseti pregled)
+      s = s.replace(/\\sqrt\s*\[/g, "⍰[").replace(/\\([a-zA-Z]+)/g, (m, c) => (TEX_ZNANI.has(c) ? m : "⍰"));
+      return ` ${texOstanek(s) ? "⍰" : ""}${texToText(s)} `;
     });
 }
 
@@ -76,7 +116,7 @@ export function vSympy(src, opts = {}) {
   if (/\d,\d+,\d/.test(s)) return null;
   // periodično decimalno število (»0,8(3)«) in pika kot ločilo tisočic (»1.000«): dvoumno
   if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])/.test(s)) return null;
-  s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?![\d.,])/g, (m) => m.replace(/[  ]/g, ""));
+  s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?!\d|[.,]\d{3}(?!\d))/g, (m) => m.replace(/[  ]/g, ""));
   s = s.replace(/(\d),(\d)/g, "$1.$2");
   if (/,/.test(s)) return null;
   // |…| → Abs(…) (brez gnezdenja)
@@ -98,7 +138,8 @@ export function vSympy(src, opts = {}) {
   if (/°\s*[\d(a-zA-Z]/.test(s)) return null;
   s = s.replace(/°/g, "*pi/180");
   // »log x« brez osnove: v slovenski šoli desetiški logaritem
-  s = s.replace(/\blog\(/g, "lg(");
+  // »log (x)« s presledkom je tudi desetiški (dvaindvajseti pregled)
+  s = s.replace(/\blog\s*\(/g, "lg(");
   // več črk zapored, ki niso ime funkcije: produkt enočrkovnih neznank (»3xy« = 3·x·y, »ab« = a·b)
   s = s.replace(/[a-zA-Z]{2,}/g, (w) => {
     if (new RegExp(`^(?:${FN_RE})$`).test(w) || /^lg$|^log_?$/.test(w)) return w;
@@ -130,7 +171,7 @@ export function neznanke(sym) {
 // Besede, ob katerih zapis ni učenčeva trditev (hipoteza, primer, dvom, citat napake).
 const NI_TRDITEV = /(?<!\p{L})(?:če|ko bi|recimo|denimo|npr|na primer|mislil[a]? sem|ne vem|ne razumem|zakaj|kako|ampak sem|namesto|ali je|a je|kaj če)(?!\p{L})/iu;
 // Zavrnitev kandidata (»x = -3 ni v definicijskem območju«, »-2 odpade«).
-export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča|gre|šteje|pride)|odpade|odpadeta|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
+export const ZAVRNE = /(?<!\p{L})(?:ni (?:v definicijsk\p{L}*|rešitev|dobra|ustrezn\p{L}*|možn\p{L}*)|ne (?:ustreza|pride v poštev|velja|zadošča|gre|šteje|pride)|odpade|odpadeta|izpade|izpadeta|ne obstaja|ne obstajata|ni prav|ni dobr\p{L}*|zavržem|zavrž\p{L}*|izloč\p{L}*|ni pravil\p{L}*)(?!\p{L})/iu;
 // Vezniki, ki ločijo trditve (»…, torej x = 3«, »… in x = 6«).
 const VEZNIK = /\s+(?:torej|zato|potem|nato|tako|in|ali|pa|ter|dobim|dobimo|dobiš|sledi|ostane|ostaneta|skupaj|oziroma|tj\.?|so|sta|je)\s+/giu;
 
@@ -189,7 +230,7 @@ export function deliTrditev(text) {
 const BESEDA = /^\p{L}{2,}$/u;
 const ENOTA = /^(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|°C|K|€|eur\p{L}*|evr\p{L}*|%|cm\^?[23]|m\^?[23]|dm\^?[23]|mm\^?[23]|km\/h|m\/s|lit\p{L}*)$/u;
 // Kratke slovenske besede (2–4 črke), ki jih jeBeseda sicer ne odreže, ker so lahko zmnožek spremenljivk (»xy«, »abc«).
-const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri)$/i;
+const KRATKE = /^(?:do|sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej|ni|je|bo|bi)$/i;
 function izlusci(p) {
   // alineja (»- x = 3«, »• …«) se odreže; predznak (»-x - 3y = 14«, »- 3«, »-(x+1)«) ostane
   let s = p.trim().replace(/^[\s\-–•*>]+(?=\S)/, (m) => (/^\s*-(?:\s*\d|[\p{L}(√|])/u.test(p) ? m : "")).trim();
@@ -254,7 +295,7 @@ function obmocje(t) {
 
 // Zaokroževanje v nalogi: »na dve decimalki«, »na 3 decimalna mesta«, »na eno decimalko«.
 const STEVNIK = { eno: 1, ena: 1, dve: 2, dva: 2, tri: 3, štiri: 4, pet: 5 };
-function decimalke(t) {
+export function decimalke(t) {
   const m = /na\s+(\d|eno|ena|dve|dva|tri|štiri|pet)\s+(?:decimalk\p{L}*|decimaln\p{L}*|mest\p{L}*)/iu.exec(t);
   if (!m) return null;
   return /\d/.test(m[1]) ? Number(m[1]) : STEVNIK[m[1].toLowerCase()];
@@ -277,12 +318,68 @@ function zapisZa(t, re) {
  *   | "nicle" | "stacionarne" | "ekstrem" | "teme" | "pretvori" | null, ... , def: definicije funkcij, stopinje }
  * Tudi brez prepoznane vrste vrne definicije funkcij, točke in podatke (za sodbo vmesnih količin), če jih je kaj.
  */
+// Račun z enotami (»2 dm · 3 m«, »2,5 m + 30 cm«, »6 dm^3 : 2 dm«) v nalogi z izrazom: enote niso spremenljivke,
+// algebrska enakost ne pomeni fizikalne (šestnajsti pregled). Pretvorbe sodi pot »pretvori« z enotami.
+const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
+// Argument funkcije brez oklepaja, ki mu sledi potenca ali deljenje (»ln e^x«, »log_3 9^x«, »log_2 1/8«, »sin 3π/2«,
+// »sin x/2«; s presledkom »log 20 / log 3« je deljenje; »ln e^2«, »sin x^2« z golim številom beremo), in »√x^2«: kje se argument konča, ni zanesljivo; ne sodimo (osemnajsti pregled)
+const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|[\/:]\s*\d+(?:[.,]\d+)?\s*π|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*[({]*\s*\d+(?:[.,]\d+)?\s*[)}]*\s*[/:]|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*\d+[.,]\d|(?:√|(?<![a-zA-Z])sqrt)\s*(?:[({]\s*-\s*\d+(?:[.,]\d+)?\s*[)}]|-\s*\d)|(?<![a-zA-Z])arc\s*(?:cot|ctg)|(?<![a-zA-Z])acot|°\s*\^|\^\s*\(?\s*[-+]?\s*∞|(?<![a-zA-Z])(?:sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s*π|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
+// »√x²«, »sin x²«: Unicode potenco beremo kot »^2« šele v vSympy, zato jo za preverjanje dvoumnosti prevedemo prej
+// (devetnajsti pregled: »√x²«, »2³²«, »sin 2 x«, »2^ab«, »x = +-3«, »|2|-3|-5|«, »2πr«, »e3«, »e^ 2 x«)
+// »|2|-3|-5|«: navpičnica, ki lahko zapre ali odpre absolutno vrednost (pred njo operand, za njo operand)
+const absDvoumno = (s) => (s.match(/\|/g) || []).length >= 3 && /(?:\d|(?<![a-zA-Z])[a-zA-Z]|\))\s*\|\s*[-−+]?\s*[\w(√]/.test(s);
+export const ARG_DVOUMEN = { test: (s) => absDvoumno(String(s)) || ARG_DVOUMEN_RE.test(String(s)) || ARG_DVOUMEN_RE.test(String(s).replace(/²/g, "^2").replace(/³/g, "^3")) };
+// Naloga s puščico (»2^x = 8 → 16«: popravek naloge ali odgovor?), z zapisom operacije (»= 9 / -3«, »= 10 / 2«) ali
+// s številko v oklepaju na koncu (»(5)«, »(2019)«): kaj je naloga, ni zanesljivo (triindvajseti pregled)
+const NALOGA_DVOUMNA = /[→⇒⟹]|=>|\/\s*[-+−·:*×/]|\/\s*\(\s*[-+−]\s*\d+\s*\)\s*(?:[.\n]|$)|\s\/\s*[-+−]?\d|(?<!(?:log|ln|lg|sin|cos|tan|tg|ctg|cot|sqrt|exp))\s\(\s*\d+\s*\)\s*(?:[.\n]|$)/;
+// številki, ločeni s presledkom (»7 8«, »1 5«, »2x = 1 0«): produkt, seznam ali tipkarska napaka; tisočice (»3 500«) in meje
+// »od 1 do 3 2x« nista dvoumni (petindvajseti pregled)
+export const presledekMedStevili = (t) => /\d[ \t]+\d/.test(String(t).replace(/(?<![\d.,])\d{1,3}(?:[ \t]\d{3})+(?:,\d+)?(?![\d.,])/g, "N").replace(/(?<!\p{L})od\s+\S+\s+do\s+[-+]?[\d.,]+|_\s*\{?[\d.,]+\}?/giu, "M"));
+// zapis z dvema branjema (»(x + 1)2«, »x 2 − 3x«, »(1,2)·(3,4)«; 30. pregled; »2^3^2«, »e^x^2«, »log_2 8^2«, »6 ÷ 2(1 + 2)«, »12x^2 : 4x«, »sin x^2«, »ln e^2«): brez sodbe (petindvajseti pregled)
+export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([^()]*\))\s*\^|(?<!\p{L})(?:sin|cos|tg|tan|ctg|cot|ln|log|lg)\s*(?:_\s*(?:\{[^{}]*\}|[\d.,]+|[a-z]))?\s*[a-z\d]+\s*\^|\^[a-z][-+]\d|\)[ \t]*\d|(?<![\p{L}\d])[bcdefghjlmnpqrtwxyBCDEFGHJLMNPQRTWXY][ \t]+\d|\(\s*[-+]?\d+,\d+\s*\)|(?:÷|(?:[\d)²³]|(?<!\p{L})[a-z])\s*:)\s*\d+(?:[.,]\d+)?\s*[a-zA-Z(√π]/u.test(String(t));
+// Učenčevo sporočilo PRED nalogo (sodimo le, ko je naloga zadnje sporočilo): pogoj ali navodilo (»Rešujemo v N.«,
+// »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun
+// brez neenakosti in besed ali pozdrav iz zaprtega seznama (sedemindvajseti pregled).
+const POGOJ_BESEDE = /(?<!\p{L})(?:naravn|cel[aeiou]?h?(?!\p{L})|celoštevil|pozitiv|negativ|kompleks|realn|pogoj|interval|decimal|zaokro|ulom|stopinj|radian|oblik|vedno|vse|množic|natančn|rezultat|rešitev|rešitve|zapiši|piši|uporab|potrebuj|točk|delamo|rešuj|rešujemo|mora|odstot|enot)|(?<!\p{L})(?:samo|le|brez|kot|v\s+[NZQRC])(?!\p{L})|[ℕℤℚℝℂ]/iu;
+const POZDRAV = /^(?:živjo|zdravo|pozdravljen\p{L}*|hej|hvala|ok|okej|oke|ja|da|aha|razumem|super|prav|lepo|dobro|odlično|naprej|imam|eno|vprašanje|pomagaj|pomoč|mi|prosim|lahko|in|še|naloga|nalogo|imam|test|jutri|danes|kontrolno|kontrolna|maturo|matura|vadim|učim|zdaj|spet|tole|rabim|pri|za|iz|matematik\p{L}*|zbirk\p{L}*|učbenik\p{L}*|stran|strani)$/iu;
+// Inštruktorjeva sporočila pred nalogo (zadnje učenčevo sporočilo pred odgovorom): naloga iz besedilnega problema ali
+// pogoj, ki ga je postavil inštruktor (»Stranica je pozitivna …«), modul sicer ne vidi (devetindvajseti pregled).
+export function tutorPredNalogo(history, textOf) {
+  const u = history.map((m, i) => (m.role === "user" ? i : -1)).filter((i) => i >= 0);
+  return u.length >= 2 ? history.slice(0, u.at(-2)).filter((m) => m.role === "assistant").map(textOf) : [];
+}
+// inštruktorjevo sporočilo pred nalogo: le pozdrav brez števil in pogojev (»Živjo! Kako ti lahko pomagam?«; 30. pregled)
+export const tutorPozdrav = (m) => !/[\d$=√^<>ℕℤℚℝℂ]/.test(String(m)) && (String(m).match(/\p{L}{2,}/gu) || []).every((w) => POZDRAV.test(w) || /^(?:kako|ti|tebi|pomagam|pomagal\p{L}*|danes|čim|kaj|bi|rad|rada|delal\p{L}*|vprašaj|pošlji|napiši)$/iu.test(w));
+export function predNalogoCisto(m, looksLikeTask) {
+  const t = izTeX(String(m || ""));
+  if (/[<>≤≥≠∈]/.test(t) || POGOJ_BESEDE.test(t)) return false;
+  if (prepoznajNalogo(t)?.vrsta || looksLikeTask(m)) return true;
+  return (t.match(/\p{L}{2,}/gu) || []).every((w) => POZDRAV.test(w) || /^(?:sin|cos|tg|tan|ln|log|lg|sqrt|pi)$/i.test(w));
+}
 export function prepoznajNalogo(text) {
+  if (ARG_DVOUMEN.test(izTeX(String(text || ""))) || NALOGA_DVOUMNA.test(izTeX(String(text || "")))) return null;
+  // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
+  // (sedemnajsti pregled)
+  // številki s presledkom (»2x = 1 0«, »3 4 + 1«): produkt ali tipkarska napaka (petindvajseti pregled); »x2 − 5x«
+  // v nalogi: izgubljen eksponent (trideseti pregled)
+  if (/∫\s*_/.test(izTeX(String(text || ""))) || dvoumenZapis(izTeX(String(text || ""))) || /(?<![\p{L}_])[a-z]\d/u.test(izTeX(String(text || "")))) return null;
+  const out = prepoznajNalogoZapis(text);
+  // neznanka z ali w (v šoli kompleksno število) ali n, k (naravno ali celo število): worker rešuje v realnih (sedemindvajseti pregled)
+  if (out && /enacba|sistem/.test(out.vrsta || "") && [out.x, ...(out.vars || [])].some((v) => ["n", "k", ...(out.vrsta === "sistem" ? [] : ["z", "w"])].includes(v))) return null;
+  if (out && ["izraz", "vrednost", "razstavi"].includes(out.vrsta) && ENOTA_V_RACUNU.test(izTeX(String(text || "")))) return null;
+  return out;
+}
+function prepoznajNalogoZapis(text) {
   const surovo = String(text || "");
   if (!surovo.trim() || surovo.length > 800) return null;
   const t = izTeX(surovo).replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim();
   const def = definicije(surovo);
   const stopinje = /°|stopinj/iu.test(t) && !/radian/iu.test(t);
+  // kotna funkcija golega celega števila brez enote (»sin 30 + 1«): stopinje ali radiani? Ni sodbe (deseti pregled).
+  // dvoumen ali šolsko nedefiniran zapis (enajsti pregled): »log10 x« (lg 10·x?), »e^2x« (e^(2x)?), »x^1/2«, »1/2x«,
+  // »0^0«, realni kubni koren negativnega števila (SymPy vzame kompleksnega)
+  if (/log\d|log_\{?\w+\}?\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?[a-zA-Z]|√\s*[a-zA-Z]\s*[-+]|√\s*\(?\s*-|:\s*\d+(?:[.,]\d+)?\s*\(|\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z√]|\^\s*-?\d+\s*\/\s*\d|\/\s*\d+(?:[.,]\d+)?[a-zA-Z(√]|(?<![\d.,])0\s*\^\s*[({]?\s*0(?!\d|[.,]\d)|∛\s*\(?\s*-|\(\s*-[^()]*\)\s*\^\s*[({]\s*-?\d+\s*\/\s*\d/.test(t)) return null;
+  if (!stopinje && !/radian/iu.test(t) && /(?<!\p{L})(?:sin|cos|tan|tg|cot|ctg)\s*\(?\s*[-+]?(?:[2-9]|\d{2,})(?![\d.,]*\s*(?:[π°(]|\p{L}(?!\p{L})))/iu.test(t)) return null;
   const out = { def, stopinje, besedilo: t };
   const glagol = GLAGOL.test(t);
 

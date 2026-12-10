@@ -27,6 +27,9 @@ export const vrstaPapirja = (p) => (p === "crte" || p === "cornell" || p === "la
 // rdeča delitev za stranske račune (DELITEV_X); dva stolpca imata črto na sredini, milimetrski in koordinatni nič
 export const imaDelitev = (p) => p === "karo" || p === "sirok" || p === "tocke" || p === "crte";
 export const SREDINA_X = 400;
+// Delitev in sredina za stran širine W (funkcija 30: velikost strani); pri A4 pokončno DELITEV_X in SREDINA_X.
+export const delitevX = (W = 800) => Math.round((W * 0.7) / KARO) * KARO;
+export const sredinaX = (W = 800) => Math.round(W / 2 / KARO) * KARO;
 
 // --- predloge strani (funkcija 25): skupna geometrija za zaslon (stran.js risiPapir) in tisk (tisk.js svgStrani) ---
 export const CORNELL_X = 240; // stolpec za vprašanja in ključne besede (≈ 30 % širine, kot pri Cornellovi metodi)
@@ -103,6 +106,8 @@ export function delePredloge(p, { W = 800, H = 1120 } = {}) {
   return { vrstice, mreze, crte, napisi };
 }
 export const IZHODISCE = [400, 560];
+// izhodišče koordinatnega sistema na sredini strani W × H (na presečišču kara)
+export const izhodisce = (W = 800, H = 1120) => [sredinaX(W), Math.round(H / 2 / KARO) * KARO];
 export const PRAG_TOCKE = KARO / 4;
 export const PRAG_KOTA = 7; // stopinj
 
