@@ -22,5 +22,5 @@ stanje: osnutek
   - halogenoalkan + $\mathrm{OH^-}$: $S_N$; keton + $\mathrm{HCN}$: $A_N$
 - Selektivnost halogeniranja
   - $x_i = \dfrac{N_i \cdot r_i}{N_1 r_1 + N_2 r_2}$
-  - propan s klorom: $56\,\%$ 2-kloropropana, ne $25\,\%$
+  - propan s klorom: $55\,\%$ 2-kloropropana, ne $25\,\%$
   - brom bolj selektiven: $97\,\%$ 2-bromopropana

@@ -5,13 +5,13 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Liter ekstra deviškega oljčnega olja stane okoli 12 evrov. Na nalepki piše: »Hraniti v temnem in hladnem prostoru.« Olje na sončni okenski polici po nekaj tednih zadiši žarko in ga zavržeš. Tik ob njem stoji kuhinjska sol. V njej je klor, zelo reaktiven element, pa se ji v letih ne zgodi nič.
+Na steklenici oljčnega olja piše: »Hraniti v temnem in hladnem prostoru.« Na sončni okenski polici olje po nekaj tednih zadiši žarko. Tik ob njem stoji kuhinjska sol. V njej je klor, zelo reaktiven element, pa se ji v letih ne zgodi nič.
 
 Kaj ima svetloba z oljem in zakaj klor v soli miruje? Odgovor ni v tem, *katera* reakcija poteče, ampak *kako*: kako se vez pretrga in kateri delec nato napade. Ko to razumeš, iz formul snovi napoveš, kaj nastane, in celo, koliko katerega produkta.
 
 ## Razlaga
 
-**1. »Kaj« in »kako«.** V lekciji Organske reakcije si reakcijo metana s klorom ob svetlobi uvrstil med substitucije: iz dveh molekul nastaneta dve, klor zamenja vodik. To pove, *kaj* se zgodi, ne pa *kako*. Reakcija teče v zaporednih korakih, v vsakem se pretrga ali nastane po ena vez. Zaporedju korakov rečemo **reakcijski mehanizem**. Ime mehanizma ima dva dela: prvi pove, kateri delec napade (radikalska, elektrofilna, nukleofilna), drugi, kaj se zgodi (substitucija, adicija).
+**1. »Kaj« in »kako«.** Reakcijo metana s klorom ob svetlobi si v lekciji Organske reakcije uvrstil med substitucije: klor zamenja vodik. To pove, *kaj* se zgodi, ne pa *kako*. Reakcija teče v zaporednih korakih, v vsakem se pretrga ali nastane po ena vez. Zaporedju korakov rečemo **reakcijski mehanizem**. Ime mehanizma ima dva dela: prvi pove, kateri delec napade (radikalska, elektrofilna, nukleofilna), drugi, kaj se zgodi (substitucija, adicija).
 
 **2. Ista vez, dva načina prekinitve.** Kovalentna vez je skupni elektronski par. Ko se pretrga, se elektrona razdelita na dva načina:
 
@@ -96,7 +96,7 @@ Ogljik ima okoli sebe v karbokationu le šest elektronov, v radikalu sedem, v ka
 Pri 2-bromo-2-metilpropanu. Nastane terciarni karbokation $\mathrm{(CH_3)_3C^+}$, ki ga tri metilne skupine stabilizirajo. Iz bromometana bi nastal $\mathrm{CH_3^+}$ brez alkilnih skupin, ki je zelo nestabilen.
 :::
 
-**4. Kdo napade koga.** Delce, ki napadajo substrat, ločimo po tem, kaj počnejo z elektroni.
+**4. Kdo napade koga.** Delce, ki napadajo organsko molekulo, ločimo po tem, kaj počnejo z elektroni.
 
 - **Elektrofil**: naboj $+$ ali atom brez okteta ($\mathrm{H^+}$, $\mathrm{NO_2^+}$, karbokation). Napade dvojno vez ali benzenov obroč.
 - **Nukleofil**: naboj $-$ ali nevezni par ($\mathrm{OH^-}$, $\mathrm{CN^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$). Napade delno pozitivni ogljik.
@@ -126,7 +126,7 @@ $$\mathrm{C_2H_4 \xrightarrow{Cl_2} C_2H_4Cl_2 \xrightarrow[500\,°C]{} C_2H_3Cl
 
 V simulaciji spodaj »Substrat, reagent in pogoji nad puščico« izberi »Substitucija s klorom«, nato »Adicija broma na alken«. Pri vsaki poišči substrat, reagent in pogoje.
 
-**6. Iz substrata in reagenta do mehanizma.** Elektroni privabijo elektrofil, delni pozitivni naboj privabi nukleofil, nepolarne vezi ob svetlobi dajo radikale.
+**6. Iz substrata in reagenta do mehanizma.**
 
 | Substrat | Reagent | Vrsta |
 |---|---|---|
@@ -162,7 +162,7 @@ puščica: 4,2; 2,1 -> 4,2; 1,2 | 2. korak | desno
 napis: 4,2; 0,5 | CH_3–CHBr–CH_3 | sredina
 :::
 
-$\mathrm{H^+}$ se veže na končni ogljik, zato nastane obstojnejši sekundarni karbokation in ne primarni. Od tod Markovnikovo pravilo.
+$\mathrm{H^+}$ se veže na končni ogljik, ker tako nastane obstojnejši sekundarni karbokation in ne primarni. Od tod Markovnikovo pravilo.
 
 Radikalska substitucija pa je **verižna reakcija**: radikal, ki se porabi, ustvari nov radikal.
 
@@ -170,9 +170,9 @@ Radikalska substitucija pa je **verižna reakcija**: radikal, ki se porabi, ustv
 opis: Verižni mehanizem kloriranja metana. Zgoraj začetek: svetloba razcepi Cl₂ na dva radikala Cl·. V sredini krog dveh korakov: Cl· odtrga vodik z metana, odide HCl in nastane radikal ·CH₃; ta odtrga klor molekuli Cl₂, nastane CH₃Cl in spet Cl·. Spodaj konec: dva radikala se združita.
 območje: 0; 0 .. 10; 6
 enota: 30
-napis: 5; 5,5 | začetek: Cl_2 → 2 Cl· (svetloba) | sredina
-napis: 1,3; 3 | Cl· | sredina | debelo
-napis: 8,7; 3 | ·CH_3 | sredina | debelo
+napis: 5; 5,5 | začetek: Cl_2 → 2 Cl• (svetloba) | sredina
+napis: 1,3; 3 | Cl• | sredina | debelo
+napis: 8,7; 3 | •CH_3 | sredina | debelo
 puščica: 2,2; 3,5 -> 7,8; 3,5 | + CH_4, odide HCl | nad
 puščica: 7,8; 2,5 -> 2,2; 2,5 | + Cl_2, nastane CH_3Cl | pod
 napis: 5; 0,4 | konec: dva radikala se združita | sredina
@@ -182,7 +182,7 @@ En razcep $\mathrm{Cl_2}$ sproži na tisoče korakov.
 
 **7. Kateri vodik bo zamenjan.** Propan $\mathrm{CH_3CH_2CH_3}$ ima šest **primarnih** vodikov (na ogljikih, vezanih na en ogljik) in dva **sekundarna** (na ogljiku, vezanem na dva ogljika). **Terciarni** vodik je na ogljiku, vezanem na tri ogljike (2-metilpropan). Po samem štetju bi bilo 1-kloropropana in 2-kloropropana $6 : 2$, torej $75\,\%$ proti $25\,\%$. Izmerijo pa približno $45\,\%$ proti $55\,\%$: iz sekundarnega vodika nastane obstojnejši radikal, zato se zamenja hitreje.
 
-Na en sekundarni vodik pride $55 : 2 = 27{,}5$ odstotne točke, na en primarni $45 : 6 = 7{,}5$. Sekundarni vodik se torej zamenja približno $3{,}7$-krat hitreje. To razmerje je **relativna reaktivnost** $r$ (primarni vodik ima $r = 1$; tabela ima natančnejše vrednosti, za klor pri $25\,°\mathrm{C}$, za brom pri $125\,°\mathrm{C}$):
+Na en sekundarni vodik pride $55 : 2 = 27{,}5$ odstotne točke, na en primarni $45 : 6 = 7{,}5$. Sekundarni vodik se torej zamenja približno $3{,}7$-krat hitreje. To razmerje je **relativna reaktivnost** $r$ (primarni vodik ima $r = 1$; v tabeli so izmerjene vrednosti za klor pri $25\,°\mathrm{C}$ in brom pri $125\,°\mathrm{C}$):
 
 | Vodik | $r$ pri $\mathrm{Cl_2}$ | $r$ pri $\mathrm{Br_2}$ |
 |---|---|---|
@@ -326,11 +326,11 @@ napis: 7,6; -0,4 | 3 primarni | sredina
 Po štetju bi bil 2-halogenopropan le četrtina produkta. Stolpci kažejo, kaj se res zgodi:
 
 :::risba stolpci
-opis: Delež 2-halogenopropana med monohalogeniranimi produkti propana: po samem štetju vodikov 25 odstotkov, pri kloriranju 56 odstotkov, pri bromiranju 97 odstotkov.
+opis: Delež 2-halogenopropana med monohalogeniranimi produkti propana: po samem štetju vodikov 25 odstotkov, pri kloriranju 55 odstotkov, pri bromiranju 97 odstotkov.
 os: delež 2-halogenopropana v %
 korak: 25
 stolpec: štetje | 25
-stolpec: klor | 56
+stolpec: klor | 55
 stolpec: brom | 97
 :::
 
@@ -338,9 +338,9 @@ Bolj ko je radikal izbirčen, bolj se produkt odmakne od štetja.
 
 ## Drugače: Iz vsakdanjega življenja
 
-Žarkost olja je radikalska verižna reakcija, po vzorcu kot kloriranje metana. Svetloba in toplota pomagata nastati prvim radikalom. Radikal odtrga vodik molekuli maščobe, nastali radikal veže kisik iz zraka, ta pa odtrga vodik naslednji molekuli. Iz razpadlih molekul nastanejo snovi z neprijetnim vonjem.
+Žarkost olja je radikalska verižna reakcija, podobna kloriranju metana. Svetloba in toplota pomagata nastati prvim radikalom. Radikal odtrga vodik molekuli maščobe, nastali radikal veže kisik iz zraka, ta pa odtrga vodik naslednji molekuli. Iz razpadlih molekul nastanejo snovi z neprijetnim vonjem.
 
-Najlažje se odtrga vodik ob dvojnih vezeh. Zato se laneno olje z več dvojnimi vezmi pokvari hitreje kot oljčno. Vitamin E verigo prekine: radikalu da atom vodika, sam pa postane tako obstojen radikal, da verige ne nadaljuje. Ion $\mathrm{Cl^-}$ v soli ni radikal, zato verige ne sproži.
+Najlažje se odtrga vodik ob dvojnih vezeh. Zato se laneno olje z več dvojnimi vezmi pokvari hitreje kot oljčno. Vitamin E verigo prekine: radikalu da atom vodika, sam pa postane tako obstojen radikal, da verige ne nadaljuje.
 
 ## Preveri se
 
@@ -408,7 +408,7 @@ napis: 7,3; 1 | Br | sredina
 ~ 56 | Štel si le dva sekundarna vodika kot pri propanu. Butan ima dva ogljika $\mathrm{CH_2}$, torej štiri sekundarne vodike.
 > $N_\mathrm{p} = 6$, $N_\mathrm{s} = 4$: $x_\mathrm{s} = \dfrac{4 \cdot 3{,}8}{6 + 4 \cdot 3{,}8} = \dfrac{15{,}2}{21{,}2} = 0{,}717$, torej približno $72\,\%$.
 
-? Zakaj da propan z bromom ob svetlobi okoli $97\,\%$ 2-bromopropana, s klorom pa le okoli $56\,\%$ 2-kloropropana?
+? Zakaj da propan z bromom ob svetlobi okoli $97\,\%$ 2-bromopropana, s klorom pa le okoli $55\,\%$ 2-kloropropana?
 - Bromov radikal je bolj reaktiven, zato hitreje najde sekundarni vodik.
 ~ Obratno: bromov radikal je manj reaktiven, zato ne vzame vsakega vodika, ki ga zadene.
 + Bromov radikal je manj reaktiven in odtrga predvsem vodik, iz katerega nastane obstojnejši sekundarni radikal.
