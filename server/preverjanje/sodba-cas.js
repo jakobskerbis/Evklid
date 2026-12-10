@@ -616,7 +616,7 @@ const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|
 // (sedemnajsti pregled)
 function dvoumenOdgovor(t) {
   // izgovorjene operacije (»minus 1«, »dva krat tri«): beseda se ob branju izgubi (štiriindvajseti pregled)
-  return dvoumenZapis(t) || /(?<!\p{L})(?:minus|plus|krat|deljeno|ost|ostan(?:ek|ka|kom)|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
+  return dvoumenZapis(t) || /[<>≤≥]=?\s*[a-zA-Z]\s*[<>≤≥]/.test(t) || /(?<!\p{L})(?:minus|plus|krat|deljeno|ost|ostan(?:ek|ka|kom)|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
 }
 function neznanZnak(t) {
   const z = String(t || "");
@@ -1469,7 +1469,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], zg
     const vs = v && v.sodba !== null ? v : null;
     // »napačno« iz stepVerdict velja, razen ko SymPy potrdi celoto (nasprotje: brez sodbe)
     // oštevilčena naloga (»4. x^2 = 16«) ali decimalna vejica/seznam (»x = 1,5«): »napačno« iz stepVerdict le s SymPy (26. pregled)
-    if (sv?.wrong) return izid(vs && !vs.wrong && !vs.partial ? null : !vs?.wrong && (/^\s*\d+\s*[.)]\s/.test(text) || /\d,\d/.test(r.odgovor)) ? null : sv, v);
+    if (sv?.wrong) return izid(vs && !vs.wrong && !vs.partial ? null : !vs?.wrong && (/^\s*\d+\s*[.)]\s/.test(text) || /\d,\d|[\w)]\s*±/.test(r.odgovor)) ? null : sv, v);
     // pravilen rezultat z napačnim vmesnim korakom: napaka SymPy ima prednost pred »rezultat je pravilen« iz stepVerdict,
     // a le simbolna (lastnik kalkulatorja 6. 12.); številčna ob sv »pravilno«: brez sodbe
     if (vs?.wrong) return sv && vs.how !== "symbolic" ? izid(null, v) : izid(vs, v);

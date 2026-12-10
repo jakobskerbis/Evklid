@@ -513,6 +513,17 @@ pravilnih (pričakovano 0), 330 pravilnih potrjenih (večje je boljše). Pregled
 Razvojni nabori brez spremembe: matura 36/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 50/300;
 povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Enaintrideseti neodvisni pregled (Opus): 4.275 primerov, prvi čist
+
+Prvi pregled brez resnične lažne potrditve: 0 od 2.802 napačnih (pričakovano 0; manjše je boljše). 11 oznak »napačno«
+je matematično pravilnih: 8 umetno sestavljenih enačb besedilnih nalog (odgovor reši zapisano enačbo), »x = 3 ali
+x = -3?«, »x = 6 (rešitev)« in »x = 2, x = 3 ??«. Dve vrsti lažnih zavrnitev sta zdaj varna odpoved: unija z dvojno
+neenačbo (»-1 < x < 0 ali x > 1« je bila »nepopolno«, ker se je prebral le zadnji del) in »x = 5/2 ± 1/2« (»napačno«).
+Po popravku: 0 lažnih zavrnitev od 1.473 pravilnih (pričakovano 0), 486 pravilnih potrjenih (večje je boljše);
+»x = ±3« pri x³ = −27 ostane ujeta napaka. Regresijski seznam pregledov 7–30: spremenile so se le sodbe v odpoved.
+Razvojni nabori brez spremembe (0 spremenjenih sodb od 2.907): matura 36/121, koraki 14/28, v2-isto 10/55,
+generirano 2.320/2.400, slepi 50/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

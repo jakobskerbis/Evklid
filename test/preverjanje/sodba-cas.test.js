@@ -868,3 +868,13 @@ test("trideseti pregled: pogoj z besedami v starejšem sporočilu inštruktorja,
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await zZgodovino(["Živjo! Kako ti lahko pomagam?"], "Reši enačbo 3x - 7 = 11.", "x = 6")), "pravilno");
 });
+
+test("enaintrideseti pregled: dvojna neenačba v uniji in »a ± b« nista lažno zavrnjena", { skip }, async () => {
+  const neNapacno = [prvo("Reši neenačbo x^3 > x. Dobil sem -1 < x < 0 ali x > 1."), kasneje("Reši neenačbo x^3 > x", "-1 < x < 0 ali x > 1"), prvo("Reši x^2 - 5x + 6 = 0\nx = 5/2 ± 1/2")];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) {
+    assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+    assert.notEqual(k?.verdict?.partial, true, `ne delno ${i}`);
+  }
+  // »x = ±3« ostane ujeta napaka (stepVerdict)
+  assert.equal(vrsta(await prvo("Reši enačbo x^3 = -27. Dobil sem x = ±3")), "napacno");
+});
