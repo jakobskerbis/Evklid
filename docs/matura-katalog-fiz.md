@@ -176,7 +176,7 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3,
 | 8.2.1 | Kvalitativno: linearna temperaturna razteznost | | `FIZ-SS-2/temperatura-in-raztezanje` | da |
 | 8.2.2 | Kvantitativno: linearna temperaturna razteznost | * | `FIZ-SS-2/temperatura-in-raztezanje` | da |
 | 8.2.3 | Prostorninska temperaturna razteznost | * | `FIZ-SS-2/temperatura-in-raztezanje` | da |
-| 8.3.1 | Splošna plinska enačba | | `FIZ-SS-2/plinska-enacba` | da – v molih, priloga v kmol (glej 9.2) |
+| 8.3.1 | Splošna plinska enačba | | `FIZ-SS-2/plinska-enacba` | da – v molih in v kilomolih kot priloga (glej 9.2) |
 | 8.3.2 | Spremembe pri stalni temperaturi | | `FIZ-SS-2/plinska-enacba` | da |
 | 8.3.3 | Spremembe pri stalnem tlaku | | `FIZ-SS-2/plinska-enacba` | da |
 | 8.3.4 | Spremembe pri stalni prostornini | | `FIZ-SS-2/plinska-enacba` | da |
@@ -188,7 +188,7 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3,
 |---|---|---|---|---|
 | 9.1.1 | Toplota kot način izmenjave energije | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.2 | Notranja energija – kvalitativni opisi pojavov | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
-| 9.1.3 | Energijski zakon | | `FIZ-SS-2/termodinamika` | da – zapis ΔW_n = Q − A ima nasprotni predznak dela kot priloga (A + Q = ΔW) |
+| 9.1.3 | Energijski zakon | | `FIZ-SS-2/termodinamika` | da – zapis s priloge A + Q = ΔW_n, A = −pΔV (glej 9.2) |
 | 9.1.4 | Specifična toplota | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.5 | Delo tlaka | * | `FIZ-SS-2/termodinamika` | da |
 | 9.1.6 | Energijski zakon in termodinamične spremembe idealnega plina | * | `FIZ-SS-2/termodinamika` | delno – izobarna in izohorna sprememba da, hitro stiskanje le kvalitativno; izotermna sprememba (ΔW = 0) in zveza ΔW = m c_v ΔT manjkata |
@@ -475,9 +475,9 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 
 | Enačba v prilogi | Lekcija | Kaj je drugače ali manjka |
 |---|---|---|
-| A + Q = ΔW | `FIZ-SS-2/termodinamika` | Lekcija: ΔW_n = Q − A, kjer je A delo, ki ga plin opravi; v prilogi je A delo, ki ga plin prejme. Lekcija na razliko opozori, a računa z obratnim predznakom. |
-| A = −pΔV | `FIZ-SS-2/termodinamika` | Lekcija: A = pΔV (delo plina). |
-| N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Lekcija računa v molih (6,02·10²³ mol⁻¹, 8,31 J/(mol K)); preračun s kilomoli ni pokazan. |
+| A + Q = ΔW | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): lekcija računa z A + Q = ΔW_n, A je delo, ki ga plin prejme (točka 2, Primera 1 in 2, Povzetek, vprašanja); zapis ΔW_n = Q − A′ z delom plina A′ = −A ostane le kot opomba v »Drugače«. Enako miselni vzorec, generator `dod-fiz-ss-prvi-zakon`, rešitev naloge 17 v `MATURA-FIZ-2025-spomladanski` in izpis simulacije »Plin v valju: p–V diagram«. |
+| A = −pΔV | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): A = −pΔV v točki 1 (pri razpenjanju A < 0), Primer 2, vprašanje s p–V in novo vprašanje o predznaku A. |
+| N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Urejeno (10. 12. 2026): blok »Kilomoli, kot na prilogi« (n = m/M = N/N_A, isti nRT v mol in kmol), korak 4 v Primeru 3 in vprašanje z jeklenko kisika s konstantami s priloge; primeri v molih ostanejo. |
 | n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba` | n = m/M da; N/N_A le v preglednici in »Drugače«. |
 | W_k = 3kT/2 | – | Nobena lekcija; `FIZ-SS-2/plinska-enacba` ima le pV = Nk_BT v »Drugače« (9.4.1\*). |
 | Q = qm | `FIZ-SS-2/notranja-energija-in-toplota` | Urejeno (10. 12. 2026): sežigna toplota Q = qm (točka 8, Primer 5); talilno in izparilno toploto lekcija piše z q_t in q_i. |
@@ -594,6 +594,6 @@ Skupaj 4 nove lekcije, 19 točk.
 - Če so izvedene še štiri nove lekcije (F4, F5, F7, F16; 19 točk), se »da« dvigne z 216 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
 - Samo dopolnitve: 216 (91,9 %), cilj ≥ 90 % je dosežen.
 - Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026.
-- Odvisnosti: F5 je smiseln šele po odločitvi o zapisu prvega zakona termodinamike (lekcije ΔW_n = Q − A, priloga A + Q = ΔW) in o molih ali kilomolih (razdelek »Priloga s formulami«).
+- Odvisnosti: odvisnost F5 od odločitve o zapisu prvega zakona termodinamike in o molih ali kilomolih je razrešena (j, 10. 12. 2026: lekcije uporabljajo zapis s priloge). `FIZ-SS-2/termodinamika` računa z A + Q = ΔW_n (A delo, ki ga plin prejme, A = −pΔV), `FIZ-SS-2/plinska-enacba` pokaže kilomole s priloge; F5 naj sledi istemu zapisu.
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.
