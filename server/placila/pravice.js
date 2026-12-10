@@ -24,7 +24,7 @@ const envNum = (k, d) => {
     : d;
 };
 // 0 = brez omejitve. Spodnja meja: s proračunom AI meja plačljivih virov zraste (server/poraba/usage.js dailyLimit,
-// accounts/index.js dailyLimitFor).
+// accounts/meje-racuna.js dailyLimitFor).
 export const schoolDailyQuestions = () =>
   envNum("EVKLID_SOLA_DAILY_QUESTIONS", 15);
 // Osebno: 60 vprašanj na dan (OŠ, SŠ), faks 100 (j 2026-11-01).

@@ -15,7 +15,7 @@ const MIN_AGE = {
 };
 export const DEFAULT_MIN_AGE = 16;
 export const ADULT_AGE = 18;
-// Prvi stavek soglasja »Zame« (profil je imetnikov, server/accounts/index.js SELF_CONSENT_TEXT): po njem prepoznamo
+// Prvi stavek soglasja »Zame« (profil je imetnikov, server/accounts/skupno.js SELF_CONSENT_TEXT): po njem prepoznamo
 // lasten profil imetnika (tudi pri starih soglasjih po preimenovanju aplikacije v nadaljevanju besedila).
 export const SELF_CONSENT_PREFIX = "Profil je moj.";
 // Najnižja starost imetnika računa: mlajši datum je zatipkan (npr. 2025 namesto 1985), ne pravi.
