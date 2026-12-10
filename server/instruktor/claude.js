@@ -3,9 +3,9 @@ import "../env.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { systemBlocks } from "./prompt.js";
 import { isHiddenNote } from "./skrite-opombe.js";
-import { mockToolCall, mockToolText } from "./chat-settings.js";
-// Zgornja meja vhoda ob prekinitvi pred message_start (krožni uvoz: meje-ai.js uporablja claude.js le v funkcijah).
-import { systemTokens, messageTokens } from "../poraba/meje-ai.js";
+import { mockToolCall, mockToolText } from "./chat-settings-mock.js";
+// Zgornja meja vhoda ob prekinitvi pred message_start (ocene žetonov v zetoni.js, brez kroga z meje-ai.js).
+import { systemTokens, messageTokens } from "../poraba/zetoni.js";
 import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);

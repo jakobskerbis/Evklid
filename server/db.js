@@ -9,6 +9,7 @@ import { privzetiCilj } from "../public/goal-data.js";
 import { Flashcards } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
+import { transakcija } from "./jedro/transakcija.js";
 
 // Šibke točke: kako dolgo hranimo dnevne vsote (skill_results) in oznake »že šteto« (skill_seen).
 export const SKILL_KEEP_DAYS = 365;
@@ -353,8 +354,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Starejše baze: events.conversation_id je bil NOT NULL, vaje (brez pogovora) pa zapisujejo NULL.
   const convIdCol = db.prepare("PRAGMA table_info(events)").all().find((c) => c.name === "conversation_id");
   if (convIdCol?.notnull) {
-    db.exec(`
-      BEGIN;
+    // V transakciji z ROLLBACK ob napaki: pri golem BEGIN … COMMIT v enem exec bi napaka sredi pustila transakcijo odprto.
+    transakcija(db, () => db.exec(`
       CREATE TABLE events_new (
         id INTEGER PRIMARY KEY,
         student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
@@ -372,8 +373,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       DROP TABLE events;
       ALTER TABLE events_new RENAME TO events;
       CREATE INDEX IF NOT EXISTS idx_events_student ON events(student_id, created_at);
-      COMMIT;
-    `);
+    `), { takoj: false });
   }
   // Tema učne poti pri dogodku (šibke točke iz vseh virov pod istim ključem, server/napredek/weaknesses.js).
   const eventCols = db.prepare("PRAGMA table_info(events)").all().map((c) => c.name);
@@ -386,8 +386,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
     const brez = db.prepare("SELECT id FROM events WHERE pregled IS NULL AND flag IS NOT NULL AND flag <> 'none'").all();
     if (brez.length) {
       const upd = db.prepare("UPDATE events SET pregled = ? WHERE id = ?");
-      db.exec("BEGIN");
-      try { for (const r of brez) upd.run(sealPregled({}), r.id); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; }
+      transakcija(db, () => { for (const r of brez) upd.run(sealPregled({}), r.id); }, { takoj: false });
     }
   }
   // Rok hrambe dnevnih vsot za šibke točke.
@@ -550,14 +549,19 @@ export class Store {
   }
 
   // --- sporočila ---
+  // Sporočilo in čas pogovora skupaj (DATA-003): ob padcu med njima ne ostane sporočilo v pogovoru s starim časom.
   addMessage(conversationId, role, apiContent, displayText, hasImage = false) {
-    const r = this.db
-      .prepare(
-        "INSERT INTO messages (conversation_id, role, api_content, display_text, has_image) VALUES (?, ?, ?, ?, ?)",
-      )
-      .run(conversationId, role, sealJson(apiContent), seal(displayText), hasImage ? 1 : 0);
-    this.touchConversation(conversationId);
-    return Number(r.lastInsertRowid);
+    const api = sealJson(apiContent);
+    const besedilo = seal(displayText);
+    return transakcija(this.db, () => {
+      const r = this.db
+        .prepare(
+          "INSERT INTO messages (conversation_id, role, api_content, display_text, has_image) VALUES (?, ?, ?, ?, ?)",
+        )
+        .run(conversationId, role, api, besedilo, hasImage ? 1 : 0);
+      this.touchConversation(conversationId);
+      return Number(r.lastInsertRowid);
+    });
   }
   // Ali ima pogovor kakšno sporočilo (D3: brez nalaganja in odšifriranja vseh sporočil, tudi fotografij).
   hasMessages(conversationId) {
