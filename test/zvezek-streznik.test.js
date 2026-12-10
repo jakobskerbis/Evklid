@@ -138,7 +138,7 @@ test("matematični papirji (funkcija 8): strežnik sprejme vse papirje, neznan p
     const pot = `/api/students/${sid}/zvezek`;
     const z = (await c(pot, { method: "POST", body: { naslov: "Papirji", predloga: "crte" } })).body.zvezek;
     // matematični papirji (funkcija 8): nova stran z vsakim papirjem; neznan papir dobi papir zvezka
-    for (const pr of ["sirok", "mm", "tocke", "koord", "stolpca"]) assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: pr } })).body.stran.predloga, pr);
+    for (const pr of ["sirok", "mm", "tocke", "koord", "stolpca", "cornell", "plan", "lab"]) assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: pr } })).body.stran.predloga, pr);
     assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: "logaritemski" } })).body.stran.predloga, "crte");
     assert.equal((await c(pot, { method: "POST", body: { naslov: "Graf", predloga: "koord" } })).body.zvezek.predloga, "koord");
     assert.equal((await c(pot, { method: "POST", body: { naslov: "Graf", predloga: "x" } })).body.zvezek.predloga, "karo");
