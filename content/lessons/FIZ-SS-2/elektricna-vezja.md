@@ -184,6 +184,13 @@ podnapis: Polna črta: vzporedno. Črtkana črta: zaporedno. Upor enega grelnika
 
 **6. Načrt reševanja.** Poišči dele, ki so čisto zaporedni ali čisto vzporedni, in jih nadomesti z enim uporom. Iz nadomestnega upora izračunaj skupni tok, nato pa po korakih napetosti in tokove na posameznih delih.
 
+Vezja z viri v več vejah ne moreš poenostaviti na en upor. Takrat računaš neposredno s Kirchhoffovima zakonoma:
+
+1. Vsaki veji pripiši neznani tok in zanj izberi smer (puščico).
+2. Za vozlišče zapiši prvi zakon.
+3. Za toliko zank, kolikor enačb še manjka, zapiši drugi zakon. Pri dveh vozliščih in treh vejah sta to dve zanki; tretja zanka okoli vsega ne da nove enačbe.
+4. Reši sistem enačb. Če pride tok negativen, teče v nasprotni smeri od izbrane puščice.
+
 ## Rešeni primeri
 
 ### Primer 1 (lažji): zaporedna vezava
@@ -311,6 +318,62 @@ Kolikšna je energija?
 $P = U \cdot I = 5\,\text{V} \cdot 3\,\text{A} = 15\,\text{W}$, nato $A = P \cdot t = 15\,\text{W} \cdot 3600\,\text{s} = 54\,000\,\text{J}$. Postaja v eni uri da $54\,000\,\text{J}$ energije.
 :::
 
+### Primer 5 (težji): vezje z dvema viroma
+
+Med vozliščema A in B so tri veje. V levi sta vir z napetostjo $U_{\text{v1}} = 12\,\text{V}$ in upornik $R_1 = 3\,\Omega$, v srednji je upornik $R_3 = 6\,\Omega$, v desni sta vir z napetostjo $U_{\text{v2}} = 10\,\text{V}$ in upornik $R_2 = 2\,\Omega$. Pozitivna pola obeh virov sta obrnjena proti vozlišču A. Izračunaj tok v vsaki veji.
+
+:::risba skica
+opis: Vezje s tremi vejami med vozliščema A (zgoraj na sredini) in B (spodaj na sredini). Leva veja: spodaj vir 12 V s pozitivnim polom zgoraj, nad njim upornik R₁ = 3 Ω; tok I₁ teče po zgornji žici proti A. Srednja veja: upornik R₃ = 6 Ω, tok I₃ teče navzdol od A proti B. Desna veja: spodaj vir 10 V s pozitivnim polom zgoraj, nad njim upornik R₂ = 2 Ω; tok I₂ teče po zgornji žici proti A.
+območje: -8; -1,5 .. 34; 11,5
+črta: 2; 10 -> 26; 10
+črta: 2; 0 -> 26; 0
+črta: 2; 10 -> 2; 8,5
+pravokotnik: 1,4; 6,5 .. 2,6; 8,5 | ozadje
+črta: 2; 6,5 -> 2; 4,5
+črta: 1; 4,5 -> 3; 4,5 | debelo
+črta: 1,5; 3,5 -> 2,5; 3,5 | debelo
+črta: 2; 3,5 -> 2; 0
+napis: 2,8; 7,5 | R_1 = 3 Ω | desno
+napis: 0,8; 4 | 12 V | levo
+napis: 3,1; 4,9 | + | desno
+črta: 14; 10 -> 14; 6
+pravokotnik: 13,4; 4 .. 14,6; 6 | ozadje
+črta: 14; 4 -> 14; 0
+napis: 14,8; 5 | R_3 = 6 Ω | desno
+puščica: 14; 9,5 -> 14; 7 | I_3 | desno
+črta: 26; 10 -> 26; 8,5
+pravokotnik: 25,4; 6,5 .. 26,6; 8,5 | ozadje
+črta: 26; 6,5 -> 26; 4,5
+črta: 25; 4,5 -> 27; 4,5 | debelo
+črta: 25,5; 3,5 -> 26,5; 3,5 | debelo
+črta: 26; 3,5 -> 26; 0
+napis: 25,2; 7,5 | R_2 = 2 Ω | levo
+napis: 27,2; 4 | 10 V | desno
+napis: 24,9; 4,9 | + | levo
+puščica: 5; 10 -> 9; 10 | I_1 | nad
+puščica: 23; 10 -> 19; 10 | I_2 | nad
+točka: 14; 10 | A | nad
+točka: 14; 0 | B | pod
+:::
+
+**Podatki:** $U_{\text{v1}} = 12\,\text{V}$, $R_1 = 3\,\Omega$ (leva veja), $R_3 = 6\,\Omega$ (srednja veja), $U_{\text{v2}} = 10\,\text{V}$, $R_2 = 2\,\Omega$ (desna veja), pozitivna pola virov proti A
+**Iščemo:** tokove $I_1$, $I_2$ in $I_3$
+
+:::formula
+Prvi zakon za vozlišče A: $I_1 + I_2 = I_3$. Drugi zakon za vsako zanko: vsota dvigov na virih je enaka vsoti padcev $IR$ na upornikih.
+:::
+
+**Rešitev:**
+
+1. Smeri tokov izberemo kot na sliki: $I_1$ in $I_2$ tečeta skozi vira od − do + proti A, $I_3$ od A navzdol proti B. Tri neznanke potrebujejo tri enačbe.
+2. Vozlišče A, enačba: $I_1 + I_2 = I_3$.
+3. Leva zanka ($U_{\text{v1}}$, $R_1$, $R_3$), obhod navzgor po levi veji in navzdol po srednji; na viru napetost prištejemo, na upornikih v smeri toka odštejemo. Enačba: $12\,\text{V} - 3\,\Omega \cdot I_1 - 6\,\Omega \cdot I_3 = 0$.
+4. Desna zanka ($U_{\text{v2}}$, $R_2$, $R_3$), obhod navzgor po desni veji in navzdol po srednji. Enačba: $10\,\text{V} - 2\,\Omega \cdot I_2 - 6\,\Omega \cdot I_3 = 0$.
+5. Iz enačb zank izrazimo (tokovi v amperih): $I_1 = 4 - 2\,I_3$ in $I_2 = 5 - 3\,I_3$. Vstavimo v enačbo vozlišča in dobimo enačbo $4 - 2\,I_3 + 5 - 3\,I_3 = I_3$, torej $6\,I_3 = 9$ in $I_3 = 1{,}5\,\text{A}$.
+6. Nazaj: $I_1 = 4\,\text{A} - 2 \cdot 1{,}5\,\text{A} = 1\,\text{A}$ in $I_2 = 5\,\text{A} - 3 \cdot 1{,}5\,\text{A} = 0{,}5\,\text{A}$. Vsi tokovi so pozitivni, zato tečejo v izbranih smereh.
+7. Preizkus z napetostjo med A in B: po srednji veji $U_{AB} = 1{,}5\,\text{A} \cdot 6\,\Omega = 9\,\text{V}$; po levi $12\,\text{V} - 1\,\text{A} \cdot 3\,\Omega = 9\,\text{V}$; po desni $10\,\text{V} - 0{,}5\,\text{A} \cdot 2\,\Omega = 9\,\text{V}$. ✓
+8. Odgovor: $I_1 = 1\,\text{A}$, $I_2 = 0{,}5\,\text{A}$, skozi $R_3$ teče $I_3 = 1{,}5\,\text{A}$. Oba vira oddajata energijo, močnejši več.
+
 ## Pogoste napake
 
 - **»Več porabnikov, večji upor.«** Majina misel: vsak porabnik doda upor, zato se upori seštejejo. To velja le zaporedno. Vzporedno vsak porabnik doda novo pot, zato je skupni upor manjši od najmanjšega. Preveri: če pri vzporedni vezavi dobiš rezultat, večji od najmanjšega upora, si se zmotil.
@@ -327,6 +390,7 @@ $P = U \cdot I = 5\,\text{V} \cdot 3\,\text{A} = 15\,\text{W}$, nato $A = P \cdo
 - Vzporedno: enaka napetost, $I = I_1 + I_2$, $\dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$; vsaka nova veja zmanjša skupni upor.
 - Moč: $P = UI = I^2 R = \dfrac{U^2}{R}$, delo $A = Pt$.
 - Mešana vezava: najprej poenostavi na nadomestni upor, nato računaj nazaj proti posameznim delom.
+- Vezje z več viri: izberi smeri tokov, zapiši prvi zakon za vozlišče in drugi zakon za dovolj zank; negativen tok teče v nasprotni smeri.
 
 ## Drugače: Z analogijo
 
@@ -441,6 +505,12 @@ točka: 22; 5 | B | desno
 ~ 0,55 | Vse tri upornike si seštel kot zaporedne. Upornika $6\,\Omega$ in $12\,\Omega$ sta med istima vozliščema, torej vzporedno.
 > Vzporedni del: $\dfrac{6 \cdot 12}{18} = 4\,\Omega$, skupaj $8\,\Omega$. Skupni tok $\dfrac{12}{8} = 1{,}5\,\text{A}$, $U_{AB} = 1{,}5 \cdot 4 = 6\,\text{V}$, tok skozi $12\,\Omega$ je $\dfrac{6}{12} = 0{,}5\,\text{A}$.
 
+? Vezje je narisano kot v Primeru 5, le z drugimi vrednostmi: v levi veji sta vir $9\,\text{V}$ in upornik $1\,\Omega$, v srednji upornik $3\,\Omega$, v desni vir $4\,\text{V}$ in upornik $2\,\Omega$. Pozitivna pola obeh virov sta obrnjena proti vozlišču A. Kolikšen tok v amperih teče skozi upornik $3\,\Omega$?
+= 2 A | 0,05
+~ 2,25 | Upošteval si le levo zanko, kot da desne veje ni: $\dfrac{9}{1 + 3}$. Tudi desni vir in upornik $2\,\Omega$ vplivata na tok; zapiši enačbe za vozlišče in obe zanki.
+~ 1,67 | To je tok okoli zunanje zanke, kot da srednje veje ni: $\dfrac{9 - 4}{1 + 2}$. Srednja veja odpre še eno pot, zato potrebuješ tri enačbe.
+> Enačbe: vozlišče A $I_1 + I_2 = I_3$, leva zanka $9 - 1 \cdot I_1 - 3\,I_3 = 0$, desna zanka $4 - 2\,I_2 - 3\,I_3 = 0$. Od tod $I_1 = 9 - 3\,I_3$, $I_2 = 2 - 1{,}5\,I_3$ in enačba $5{,}5\,I_3 = 11$, torej $I_3 = 2\,\text{A}$. Tedaj je $I_1 = 3\,\text{A}$ in $I_2 = -1\,\text{A}$: skozi vir $4\,\text{V}$ teče tok v nasprotni smeri od puščice, zato ta vir energijo prejema (polni se).
+
 :::simboli
 I_{\text{vtekajoči}} | tok, ki vteka v vozlišče | | A | vsota vtekajočih je enaka vsoti iztekajočih
 I_{\text{iztekajoči}} | tok, ki izteka iz vozlišča | | A
@@ -466,6 +536,8 @@ U_{23} | napetost na vzporednem delu | | V
 P_1, P_2 | moč posamezne naprave ali upornika | | W
 A | opravljeno delo (porabljena energija) | A = P \cdot t | J | $1\,\text{J} = 1\,\text{W}\cdot\text{s}$
 t | čas | | s
+U_{\text{v1}}, U_{\text{v2}} | napetosti virov v vezju z dvema viroma | | V | Primer 5
+U_{AB} | napetost med vozliščema A in B | U_{AB} = I_3 R_3 | V
 :::
 
 <<RACUN
@@ -501,4 +573,16 @@ vrednost: 6*12/18 | 4
 vrednost: 12/8 | 1.5
 vrednost: 1.5*4/12 | 0.5
 vrednost: 12/22 | 0.55
+resi: (12-6*x)/3+(10-6*x)/2=x | x | 1.5
+vrednost: 4-2*1.5 | 1
+vrednost: 5-3*1.5 | 0.5
+vrednost: 12-3*1-6*1.5 | 0
+vrednost: 10-2*0.5-6*1.5 | 0
+vrednost: 1.5*6 | 9
+resi: 9-3*x+2-1.5*x=x | x | 2
+vrednost: 9-3*2 | 3
+vrednost: 2-1.5*2 | -1
+vrednost: 4-2*(-1)-3*2 | 0
+vrednost: 9/(1+3) | 2.25
+vrednost: (9-4)/(1+2) | 1.67
 >>
