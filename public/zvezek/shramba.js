@@ -1,6 +1,7 @@
 // Zvezek: shramba (strežnik server/zvezek.js, samodejno shranjevanje z zamikom, vrsta brez povezave v IndexedDB).
 // Neshranjena stran čaka v IndexedDB »evklid-zvezek« (ključ profil:zvezek:stran), dokler je strežnik ne sprejme;
-// public/offline.js clearPrivate bazo izbriše ob odjavi. Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
+// public/offline.js clearPrivate bazo izbriše ob odjavi; pred tem jo odjava pošlje na strežnik (posljiPredOdjavo).
+// Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
 import { cistJezicek } from "./kazalo.js";
 import { vZapis, MAX_POTEZ, STRAN_B } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
@@ -71,6 +72,28 @@ async function vrstaVse(predpona) {
     }
   });
 }
+
+// Pred odjavo (public/account.js, AUDIT-179): odprte shrambe takoj pošljejo spremembe, ki čakajo na zamik, nato gre na
+// strežnik vsaka stran, ki je še na napravi (vseh profilov, ključ »profil:zvezek:stran«). Vrne število strani, ki jih
+// strežnik ni sprejel (brez povezave, polna stran, spor): odjava bi jih z napravo izbrisala. Največ »rok« ms.
+const odprte = new Set(); // izprazni() vsake odprte shrambe
+export async function posljiPredOdjavo(rok = 8000) {
+  const konec = Date.now() + rok;
+  const ostane = () => Math.max(1, konec - Date.now());
+  const doRoka = (p) => Promise.race([p, new Promise((ok) => setTimeout(ok, ostane()))]);
+  await doRoka(Promise.all([...odprte].map((f) => f().catch(() => {}))));
+  for (const v of await vrstaVse("")) {
+    if (Date.now() >= konec) break;
+    const [profil, zid, sid] = String(v.kljuc).split(":");
+    try {
+      const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ostane()) : undefined;
+      const res = await fetch(`/api/students/${profil}/zvezek/${zid}/strani/${sid}`, { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vsebina: v.vsebina, razlicica: v.razlicica }), signal });
+      if (res.ok) await vrstaBrisi(v.kljuc);
+    } catch {}
+  }
+  return (await vrstaVse("")).length;
+}
+globalThis.evklidZvezekPredOdjavo = posljiPredOdjavo;
 
 // Napaka API z oznako (code) iz strežnika; mreza = ni povezave.
 class NapakaZvezka extends Error {
@@ -236,6 +259,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   };
   addEventListener("online", poskusi);
   ponovno = setInterval(poskusi, 15000);
+  odprte.add(izprazni);
 
   return {
     seznam: () => klic(""),
@@ -318,6 +342,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     zapri() {
       removeEventListener("online", poskusi);
       clearInterval(ponovno);
+      odprte.delete(izprazni);
     },
   };
 }

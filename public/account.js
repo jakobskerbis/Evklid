@@ -1442,6 +1442,23 @@ async function sendQueued() {
   await Promise.race([send, new Promise((r) => setTimeout(r, 6000))]);
 }
 
+// Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179). Vrne
+// število strani, ki jih strežnik ni sprejel (odjava bi jih izbrisala z napravo). Zvezek, ki ni bil odprt: shramba se
+// naloži le, če baza na napravi obstaja.
+async function zvezekPredOdjavo() {
+  try {
+    let poslji = globalThis.evklidZvezekPredOdjavo;
+    if (!poslji) {
+      const baze = await globalThis.indexedDB?.databases?.().catch(() => null);
+      if (!globalThis.indexedDB || (baze && !baze.some((b) => b.name === "evklid-zvezek"))) return 0;
+      poslji = (await import("./zvezek/shramba.js")).posljiPredOdjavo;
+    }
+    return await poslji();
+  } catch {
+    return 0;
+  }
+}
+
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
 async function finishLogout() {
   await clearPrivate(); // predpomnilnik API, paketi vaj, seznam profilov, zgodovina skenerja …
@@ -1459,6 +1476,12 @@ export async function logout() {
   odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
   await sendQueued();
+  // Strani zvezka, ki jih strežnik ni sprejel (brez povezave …): brez potrditve odjava ne izbriše ničesar.
+  const zvezek = await zvezekPredOdjavo();
+  if (zvezek > 0 && !confirm(t("logout.zvezekUnsaved", { n: zvezek }))) {
+    odjavaTece = false;
+    return;
+  }
   // Zahteve dela v prostem času, ki so že na poti (liga vnaprej), naj pridejo na strežnik pred odjavo (največ 3 s).
   await Promise.race([Promise.all([...predOdjavo].map((f) => f())), new Promise((r) => setTimeout(r, 3000))]);
   try {
