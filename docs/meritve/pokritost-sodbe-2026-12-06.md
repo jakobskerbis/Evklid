@@ -480,6 +480,24 @@ potrjeni (večje je boljše). Pregledi 7–27 brez nove lažne potrditve. Razvoj
 boljše; »Kaj pomeni absolutna vrednost? Kaj narediš?« je zdaj varna odpoved), koraki 14/28, v2-isto 10/55, generirano
 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Devetindvajseti neodvisni pregled (Opus): 2.379 primerov, z oznako realnosti
+
+Pregledovalec je vsak primer označil kot pogost, verjeten ali umetno sestavljen. 153 resničnih lažnih potrditev (62
+pogostih) je imelo dva vzroka: (1) pretvorba enot je potrdila verigo z napačnim vmesnim korakom, ko je bil zadnji del
+pravilen (»72 km/h · 3,6 = 20 m/s«, »5 x 100 = 5000 m«, »3 m : 100 = 300 cm«; »do« iz »Prišla sem do« je ostal v
+trditvi); (2) vprašanje z izbiro (»Katera rešitev torej?«, »Katere torej?«) in »Koliko je a?« sta veljala za splošno
+vprašanje. 12 primerov je bilo meja zasnove: besedilno nalogo je inštruktor zastavil v starejšem sporočilu, ki ga modul
+ni videl. Popravek: vsak del verige pred rezultatom mora biti količina, enaka nalogi, ali račun brez enote z vrednostjo
+rezultata (»72 : 3,6 = 20 m/s« ostane potrjen); »do« je kratka beseda; »katera/kateri/katere« in »a« niso več splošne
+besede; modul dobi zgodovino pogovora in nima sodbe, ko je inštruktor pred nalogo napisal sporočilo s števili ali
+računom; »Kaj dobiš, ko …?« je vprašanje po drugem koraku. Po popravku na njegovih primerih: 0 resničnih lažnih
+potrditev od 1.620 napačnih (pričakovano 0; manjše je boljše; 8 preostalih označb je meja zasnove, ki je pomožni skript
+ne more izraziti, popravek pokriva test), 5 lažnih zavrnitev od 759 pravilnih (prej 14; manjše je boljše; pričakovano 0:
+»Koliko je $(2a − 3)^2$?«, ko učenec računa naprej, »dve na tri«, »odvod x«, »x = 75 %«), 216 pravilnih potrjenih (večje
+je boljše). Pregledi 7–28 brez nove lažne potrditve. Razvojni nabori: matura 36/121, koraki 14/28, v2-isto 10/55,
+generirano 2.320/2.400, slepi 50/300 (prej 51; večje je boljše; »Katere so?« je zdaj varna odpoved); povsod 0 lažnih
+potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

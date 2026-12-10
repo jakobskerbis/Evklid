@@ -402,11 +402,13 @@ export function arctanSkok(p, x) {
 }
 
 // Besede inštruktorja, ki ne spremenijo vprašanja (»Odlično, kar izračunaj.«); iz sodba-cas.js (varovalo velikosti).
+// Brez »katera/kateri/katere« in »a« (»Katera rešitev torej?«, »Katere torej?«, »Koliko je a?«: izbira ali druga
+// količina; devetindvajseti pregled).
 export const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva kako bi nadaljeval nadaljevala nadaljuješ nadaljuj " +
   "nadaljujva začel začela začneš začni pokaži pokažeš odlično dobro super lepo prav tako točno je to kar izračunaj izračunaš " +
-  "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši a ali si da " +
+  "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši ali si da " +
   "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
-  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so razstavi razstaviti razstaviš izračunati rešiti " +
+  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo so razstavi razstaviti razstaviš izračunati rešiti " +
   "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
 // »Na dve decimalki natančno, koliko je $…$?«: besedilo pred »koliko je« v isti povedi mora biti iz zaprtega seznama
 // (osemindvajseti pregled)

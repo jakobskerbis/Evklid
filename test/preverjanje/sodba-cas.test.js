@@ -405,8 +405,8 @@ test("sedmi pregled: množice števil v nalogi, napačen pogoj, inštruktor spra
     prvo("Pretvori 1 km v m. Dobil sem 1.000 m"),
   ];
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `primer ${i}`);
-  // »Katere so?« je splošno vprašanje: sodba ostane
-  assert.equal(vrsta(await kasneje("Določi ničle funkcije f(x) = x³ − 4x.", "x(x² − 4) = 0\nx(x−2)(x+2) = 0\nx = 0, x = 2, x = −2", "Katere so?")), "pravilno");
+  // »Katere so?«: od devetindvajsetega pregleda brez potrditve (»Katere torej?« je lahko izbira), nikoli »napačno«
+  assert.notEqual(vrsta(await kasneje("Določi ničle funkcije f(x) = x³ − 4x.", "x(x² − 4) = 0\nx(x−2)(x+2) = 0\nx = 0, x = 2, x = −2", "Katere so?")), "napacno");
 });
 
 test("osmi pregled: zaprto branje naloge, končna oblika odvoda, integrala, temena in pretvorbe", { skip }, async () => {
@@ -840,4 +840,17 @@ test("osemindvajseti pregled: pogoj v inštruktorjevi povedi pred namigom o meto
   const neNapacno = [kasneje("Reši enačbo x^2 - 9 = 0.", "x = 3", "Iščemo nenegativne rešitve. Kaj dobiš?"), kasneje("Reši enačbo 2x + 3 = 8.", "x = 250", "Rešitev potrebujemo v centimetrih, x je podan v metrih. Kako rešiš enačbo?")];
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.equal(vrsta(k), null, `pravilen ${i}`);
   assert.equal(vrsta(await kasneje("Odvajaj f(x) = (3x^2 - 1)^4", "f'(x) = 24x(3x^2 - 1)^3", "Uporabi pravilo za odvod sestavljene funkcije. Kaj dobiš?")), "pravilno");
+});
+
+test("devetindvajseti pregled: pretvorba z napačnim vmesnim korakom, izbira rešitve, naloga inštruktorja prej", { skip }, async () => {
+  const nePravilno = [
+    kasneje("Pretvori 72 km/h v m/s.", "72 km/h · 3,6 = 20 m/s"), prvo("Pretvori 5 km v m.\n5 x 100 = 5000 m"), prvo("Pretvori 72 km/h v m/s. Prišla sem do 72 · 3,6 = 20 m/s."),
+    kasneje("Reši enačbo x^2 - 9 = 0.", "x = 3, x = -3", "Katera rešitev torej?"), kasneje("Reši enačbo x^2 - 5x + 6 = 0.", "x = 2, x = 3", "Koliko je a?"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const zgodovina = [{ role: "assistant", content: "Ploščina pravokotnika je 10, ena stranica je za 3 daljša. Zapiši enačbo." }, { role: "user", content: "Reši x^2 + 3x - 10 = 0" }, { role: "assistant", content: "Kaj dobiš?" }, { role: "user", content: "x1 = 2, x2 = -5" }];
+  const earlier = ["Reši x^2 + 3x - 10 = 0"];
+  assert.equal(vrsta(await sodbaKlepeta({ text: "x1 = 2, x2 = -5", isFirst: false, claimAsked: true, earlier, zgodovina, textOf: (m) => m.content, taskMsg: earlier[0], firstPre: presolve(earlier[0], { first: true, narrow: false }), prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask })), null);
+  assert.equal(vrsta(await kasneje("Pretvori 72 km/h v m/s.", "72 : 3,6 = 20 m/s")), "pravilno");
+  assert.notEqual(vrsta(await kasneje("Izračunaj (2/3 + 1/4) · 12.", "11/12", "Kaj dobiš, ko sešteješ ulomka?")), "napacno");
 });

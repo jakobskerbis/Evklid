@@ -230,7 +230,7 @@ export function deliTrditev(text) {
 const BESEDA = /^\p{L}{2,}$/u;
 const ENOTA = /^(?:[kcmdµun]?(?:m|g|s|l|L|N|J|W|V|A|Pa|Hz|mol)|h|min|t|ha|°C|K|€|eur\p{L}*|evr\p{L}*|%|cm\^?[23]|m\^?[23]|dm\^?[23]|mm\^?[23]|km\/h|m\/s|lit\p{L}*)$/u;
 // Kratke slovenske besede (2–4 črke), ki jih jeBeseda sicer ne odreže, ker so lahko zmnožek spremenljivk (»xy«, »abc«).
-const KRATKE = /^(?:sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej|ni|je|bo|bi)$/i;
+const KRATKE = /^(?:do|sem|si|smo|ste|so|sta|imam|ima|imaš|imamo|zdaj|zato|tako|tak|kot|ker|pri|mi|ti|ga|jo|to|tu|tam|že|pa|da|še|res|kar|ali|mam|dobi|vem|ok|okej|oke|aha|ja|ne|tudi|samo|nato|nam|vas|moj|moja|moje|moji|dva|dve|tri|ta|ki|te|tej|ni|je|bo|bi)$/i;
 function izlusci(p) {
   // alineja (»- x = 3«, »• …«) se odreže; predznak (»-x - 3y = 14«, »- 3«, »-(x+1)«) ostane
   let s = p.trim().replace(/^[\s\-–•*>]+(?=\S)/, (m) => (/^\s*-(?:\s*\d|[\p{L}(√|])/u.test(p) ? m : "")).trim();
@@ -342,6 +342,12 @@ export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([
 // brez neenakosti in besed ali pozdrav iz zaprtega seznama (sedemindvajseti pregled).
 const POGOJ_BESEDE = /(?<!\p{L})(?:naravn|cel[aeiou]?h?(?!\p{L})|celoštevil|pozitiv|negativ|kompleks|realn|pogoj|interval|decimal|zaokro|ulom|stopinj|radian|oblik|vedno|vse|množic|natančn|rezultat|rešitev|rešitve|zapiši|piši|uporab|potrebuj|točk|delamo|rešuj|rešujemo|mora|odstot|enot)|(?<!\p{L})(?:samo|le|brez|kot|v\s+[NZQRC])(?!\p{L})|[ℕℤℚℝℂ]/iu;
 const POZDRAV = /^(?:živjo|zdravo|pozdravljen\p{L}*|hej|hvala|ok|okej|oke|ja|da|aha|razumem|super|prav|lepo|dobro|odlično|naprej|imam|eno|vprašanje|pomagaj|pomoč|mi|prosim|lahko|in|še|naloga|nalogo|imam|test|jutri|danes|kontrolno|kontrolna|maturo|matura|vadim|učim|zdaj|spet|tole|rabim|pri|za|iz|matematik\p{L}*|zbirk\p{L}*|učbenik\p{L}*|stran|strani)$/iu;
+// Inštruktorjeva sporočila pred nalogo (zadnje učenčevo sporočilo pred odgovorom): naloga iz besedilnega problema ali
+// pogoj, ki ga je postavil inštruktor (»Stranica je pozitivna …«), modul sicer ne vidi (devetindvajseti pregled).
+export function tutorPredNalogo(history, textOf) {
+  const u = history.map((m, i) => (m.role === "user" ? i : -1)).filter((i) => i >= 0);
+  return u.length >= 2 ? history.slice(0, u.at(-2)).filter((m) => m.role === "assistant").map(textOf) : [];
+}
 export function predNalogoCisto(m, looksLikeTask) {
   const t = izTeX(String(m || ""));
   if (/[<>≤≥≠∈]/.test(t) || POGOJ_BESEDE.test(t)) return false;
