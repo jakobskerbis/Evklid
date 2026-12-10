@@ -58,7 +58,7 @@ Vklop (naredi j, v tem vrstnem redu, sicer Straža pade z »stanje brez podrobno
 3. Render → evklid → Environment → `EVKLID_STANJE_TOKEN` = isti žeton (velja ob naslednji objavi).
 4. Actions → Straža → Run workflow: zagon mora biti zelen.
 
-Straža žeton pošlje samo na `/healthz/*` lastne domene ali `evklid*.onrender.com` po https, nikoli na naslov iz ročnega zagona.
+Straža žeton pošlje samo na `/healthz/*` lastne domene ali `evklid*.onrender.com` po https; ročni zagon z drugim naslovom ga ne dobi.
 Menjava žetona: najprej GitHub, nato Render (vmes ena Straža lahko pade).
 
 ## Ko dobiš e-pošto GitHuba »Run failed«

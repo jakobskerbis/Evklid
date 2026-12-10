@@ -36,7 +36,9 @@ test("z žetonom: javni klic dobi samo nujna polja (odjemalci delajo naprej), po
     const { status, telo, cc } = await dobi("/healthz/stanje", RENDER);
     assert.equal(status, 200);
     assert.equal(cc, "no-store");
-    assert.deepEqual(Object.keys(telo).sort(), [...JAVNA_POLJA, "podrobno"].sort());
+    // Seznam je zapisan tukaj (ne uvožen iz modula): nov javni podatek mora skozi pregled tega testa.
+    assert.deepEqual(Object.keys(telo).sort(), ["aktivni", "datoteke", "gorMs", "id", "mirujeMs", "podrobno", "razlicica"]);
+    assert.deepEqual([...JAVNA_POLJA, "podrobno"].sort(), Object.keys(telo).sort());
     assert.equal(telo.podrobno, false);
     for (const k of ["razlicica", "datoteke", "id"]) assert.equal(typeof telo[k], "string", k);
     for (const k of ["aktivni", "gorMs"]) assert.equal(typeof telo[k], "number", k);
