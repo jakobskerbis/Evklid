@@ -9,9 +9,16 @@ import { encryptionStats } from "./crypto-polje.js";
 export const TABLES = ["parents", "students", "conversations", "messages", "events", "tasks"];
 const MIN = 60 * 1000;
 
-/** Preizkus obnove: kopija je cela, pogovori berljivi s sedanjim ključem, števila vrstic v primerjavi z bazo. */
+// Kršitve tujih ključev (PRAGMA foreign_key_check) kot množica »tabela:vrstica:starš«.
+const krsitveFk = (db) => new Set(db.prepare("PRAGMA foreign_key_check").all().map((r) => `${r.table}:${r.rowid}:${r.parent}`));
+
+/**
+ * Preizkus obnove: kopija je cela, tuji ključi držijo, pogovori berljivi s sedanjim ključem, števila vrstic v
+ * primerjavi z bazo. Kršitev tujega ključa v kopiji je napaka samo, če iste kršitve ni tudi v bazi (stari zapisi
+ * iz časa pred PRAGMA foreign_keys niso napaka kopije); število vseh je v fk.
+ */
 export function verifyBackup(dbFile, backupFile) {
-  const out = { file: backupFile, ok: true, notes: [], counts: {}, unreadable: 0 };
+  const out = { file: backupFile, ok: true, notes: [], counts: {}, unreadable: 0, fk: { kopija: 0, novih: 0 } };
   const integrity = checkFile(backupFile);
   if (integrity !== "ok") return { ...out, ok: false, notes: [`kopija ni cela: ${integrity}`] };
   const live = new DatabaseSync(dbFile, { readOnly: true });
@@ -26,6 +33,18 @@ export function verifyBackup(dbFile, backupFile) {
     for (const t of TABLES.filter((x) => liveTables.has(x) && copyTables.has(x))) {
       const n = (db) => db.prepare(`SELECT COUNT(*) AS n FROM "${t}"`).get().n;
       out.counts[t] = { kopija: n(copy), baza: n(live) };
+    }
+    const fkKopija = krsitveFk(copy);
+    out.fk.kopija = fkKopija.size;
+    if (fkKopija.size) {
+      const vBazi = krsitveFk(live);
+      const nove = [...fkKopija].filter((x) => !vBazi.has(x));
+      out.fk.novih = nove.length;
+      if (nove.length) {
+        out.ok = false;
+        const tabele = [...new Set(nove.map((x) => x.split(":")[0]))].join(", ");
+        out.notes.push(`${nove.length} vrstic v kopiji kaže na manjkajoče vrstice (tuji ključi; tabele: ${tabele})`);
+      }
     }
     if (!Object.keys(out.counts).length) {
       out.ok = false;

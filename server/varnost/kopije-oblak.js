@@ -151,9 +151,9 @@ export function signRequest({ method, url, body = "", payloadHash: hash = null, 
 export function makeClient(cfg, { fetchFn = globalThis.fetch, now = () => new Date() } = {}) {
   const objUrl = (key) => `${cfg.url}/${enc(cfg.bucket)}/${key.split("/").map(enc).join("/")}`;
   // tok: { stream(), bytes, sha256 } namesto body (encryptBackupFile): pošlje se po kosih z znano dolžino.
-  const call = async (method, url, body, tok = null) => {
+  const call = async (method, url, body, tok = null, rokMs = null) => {
     const headers = signRequest({ method, url, body: body ?? "", payloadHash: tok?.sha256, keyId: cfg.keyId, secret: cfg.secret, region: cfg.region, now: now() });
-    const init = { method, headers, body: body ?? undefined, signal: AbortSignal.timeout(tok ? 600_000 : 120_000) };
+    const init = { method, headers, body: body ?? undefined, signal: AbortSignal.timeout(rokMs ?? (tok ? 600_000 : 120_000)) };
     if (tok) Object.assign(init, { body: tok.stream(), duplex: "half", headers: { ...headers, "content-length": String(tok.bytes) } });
     const res = await fetchFn(url, init);
     if (!res.ok) {
@@ -169,6 +169,8 @@ export function makeClient(cfg, { fetchFn = globalThis.fetch, now = () => new Da
     put: (key, body) => call("PUT", objUrl(key), body),
     putStream: (key, tok) => call("PUT", objUrl(key), null, tok),
     get: async (key) => Buffer.from(await (await call("GET", objUrl(key))).arrayBuffer()),
+    // Telo odgovora kot tok (prenos velike kopije brez cele datoteke v pomnilniku; I-03). Za velike kopije 10 min.
+    getStream: async (key) => (await call("GET", objUrl(key), null, null, 600_000)).body,
     del: (key) => call("DELETE", objUrl(key)),
     // Do 1000 ključev (hranimo največ ~30 dnevnih kopij).
     list: async (prefix) => {
@@ -210,17 +212,67 @@ export async function uploadBackup(cfg, dbFile, backupFile, date, { fetchFn, now
 }
 
 /**
+ * Prenese kopijo `date` iz shrambe in jo po kosih odšifrira v datoteko `cilj` (v pomnilniku je naenkrat en kos, ne cela
+ * kopija: pri 60 MB bazi bi sicer prenos in odšifriranje zasedla ~120 MB od 512 MB na Renderju). Oznaka GCM je v glavi
+ * pred telom, zato se pristnost preveri ob koncu (final); če ne drži ali prenos pade, se `cilj` pobriše in napaka vrže.
+ * Vrne { bytes } (velikost odšifrirane kopije).
+ */
+export async function prenesiOdsifrirano(cfg, dbFile, date, cilj, { fetchFn } = {}) {
+  const body = await makeClient(cfg, { fetchFn }).getStream(objectKey(dbFile, date));
+  const out = fs.openSync(cilj, "wx"); // ne prepiše obstoječe datoteke
+  let glava = Buffer.alloc(0);
+  let d = null;
+  let bytes = 0;
+  const pisi = (b) => {
+    if (b.length) fs.writeSync(out, b);
+    bytes += b.length;
+  };
+  try {
+    for await (const kos of body ?? []) {
+      let b = Buffer.from(kos);
+      if (!d) {
+        glava = Buffer.concat([glava, b]);
+        if (glava.length < 40) continue;
+        if (!glava.subarray(0, 4).equals(MAGIC)) throw new Error("datoteka ni šifrirana kopija Evklida");
+        const id = glava.subarray(4, 12).toString("ascii");
+        const k = backupKey(id);
+        if (!k) throw new Error(`kopija je šifrirana s ključem ${id}, ki ga ni v EVKLID_DATA_KEY ali EVKLID_DATA_KEYS_OLD`);
+        d = crypto.createDecipheriv("aes-256-gcm", k.key, glava.subarray(12, 24));
+        d.setAAD(glava.subarray(0, 12));
+        d.setAuthTag(glava.subarray(24, 40));
+        b = glava.subarray(40);
+      }
+      pisi(d.update(b));
+    }
+    if (!d) throw new Error("datoteka ni šifrirana kopija Evklida");
+    try {
+      pisi(d.final());
+    } catch {
+      throw new Error("kopije ni mogoče odšifrirati (napačen ključ ali poškodovana datoteka)");
+    }
+    fs.fsyncSync(out);
+    fs.closeSync(out);
+    return { bytes };
+  } catch (e) {
+    try {
+      fs.closeSync(out);
+    } catch {} // že zaprta (napaka po zaprtju)
+    fs.rmSync(cilj, { force: true });
+    throw e;
+  }
+}
+
+/**
  * Prenese kopijo `date` iz shrambe, jo odšifrira in preveri ter jo shrani med lokalne kopije kot ročno kopijo
  * <ime>-<datum>-0000.db, da jo scripts/obnovi-kopijo.js obnovi po običajni poti (argument <datum>-0000).
  */
 export async function downloadBackup(cfg, dbFile, date, { fetchFn } = {}) {
-  const buf = decryptBackup(await makeClient(cfg, { fetchFn }).get(objectKey(dbFile, date)));
   const dir = backupDir(dbFile);
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${stemOf(dbFile)}-${date}-0000.db`);
   if (fs.existsSync(file)) throw new Error(`lokalna kopija ${path.basename(file)} že obstaja`);
   const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, buf);
+  await prenesiOdsifrirano(cfg, dbFile, date, tmp, { fetchFn });
   const ok = checkFile(tmp);
   if (ok !== "ok") {
     fs.rmSync(tmp, { force: true });

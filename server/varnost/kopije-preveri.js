@@ -10,7 +10,10 @@
 import { BRAND } from "../brand.js";
 import { listBackups } from "./kopije.js";
 import { verifyBackup, verifyInWorker } from "./kopije-preizkus.js";
-import { cloudConfig, listCloud } from "./kopije-oblak.js";
+import { cloudConfig, listCloud, prenesiOdsifrirano } from "./kopije-oblak.js";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { Mailer, layout, esc } from "../accounts/email.js";
 import { emailList } from "../accounts/pilot-meja.js";
 
@@ -20,6 +23,9 @@ const MIN = 60 * 1000;
 const START = 4 * 60 + 30; // 4.30 po ljubljanskem času
 const END = 8 * 60; // po 8.00 se ne začne več (podnevi je strežnik zaseden); zamujeno ponovi naslednja noč
 const MAX_TRIES = 4; // poskusov na dan, ko e-mail o napaki ne gre skozi
+// Mesečna poskusna obnova kopije zunaj strežnika (I-03): na 28 dni, da ena neuspela noč še pusti čas do meje 31 dni.
+export const OBNOVA_OBLAK_DNI = 28;
+const DAY = 24 * 60 * MIN;
 const LJ = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const ljParts = (d) => Object.fromEntries(LJ.formatToParts(d).map((p) => [p.type, p.value]));
 const ljDate = (d) => {
@@ -36,7 +42,7 @@ const ljMinutes = (d) => {
  * in (če je nastavljena) kopija istega dne je tudi zunaj strežnika. Vrne { ok, kopija, napake, prehodna };
  * prehodna: edina napaka je nedosegljiva shramba zunaj strežnika (omrežje), ki jo je vredno poskusiti še enkrat.
  */
-export async function checkBackups(dbFile, { now = new Date(), env = process.env, fetchFn, worker = true, timeoutMs } = {}) {
+export async function checkBackups(dbFile, { now = new Date(), env = process.env, fetchFn, worker = true, timeoutMs, obnoviIzOblaka = false, tmpDir = os.tmpdir(), statfs = (p) => fs.statfsSync(p) } = {}) {
   const napake = [];
   const latest = listBackups(dbFile).find((b) => !b.manual);
   const today = now.toISOString().slice(0, 10);
@@ -48,16 +54,52 @@ export async function checkBackups(dbFile, { now = new Date(), env = process.env
   }
   const cfg = cloudConfig(env);
   let prehodna = false;
+  let oblak = null;
   if (cfg && latest) {
+    let remote = null;
     try {
-      const remote = await listCloud(cfg, dbFile, { fetchFn });
+      remote = await listCloud(cfg, dbFile, { fetchFn });
       if (!remote.some((r) => r.date === latest.date)) napake.push(`kopije z dne ${latest.date} zunaj strežnika ni (najnovejša tam: ${remote[0]?.date ?? "nobena"})`);
     } catch (e) {
       prehodna = !napake.length;
       napake.push(`seznama kopij zunaj strežnika ni bilo mogoče dobiti: ${e.message}`);
     }
+    if (obnoviIzOblaka && remote) {
+      oblak = await obnovaIzOblaka(cfg, dbFile, remote[0]?.date, latest.file, { fetchFn, worker, timeoutMs, tmpDir, statfs });
+      if (!oblak.ok) napake.push(...oblak.napake.map((n) => `poskusna obnova kopije zunaj strežnika: ${n}`));
+    }
   }
-  return { ok: !napake.length, kopija: latest?.date ?? null, napake, prehodna };
+  return { ok: !napake.length, kopija: latest?.date ?? null, napake, prehodna: prehodna && !oblak, oblak };
+}
+
+/**
+ * Poskusna obnova kopije zunaj strežnika (I-03): najnovejšo kopijo iz shrambe prenese in odšifrira v začasno mapo
+ * (ne med kopije), jo preveri kot dnevno (integrity_check, tuji ključi, glavne tabele, berljivost s sedanjim ključem)
+ * in jo pobriše. Prej preveri prostor: potrebna je velikost lokalne kopije in rezerva 64 MB.
+ * Vrne { ok, datum, napake }.
+ */
+async function obnovaIzOblaka(cfg, dbFile, datum, lokalna, { fetchFn, worker, timeoutMs, tmpDir, statfs }) {
+  if (!datum) return { ok: false, datum: null, napake: ["v shrambi ni nobene kopije"] };
+  let potrebno = 64 * 1024 * 1024;
+  try {
+    potrebno += fs.statSync(lokalna).size;
+    const st = statfs(tmpDir);
+    const prosto = Number(st.bavail) * Number(st.bsize);
+    if (prosto < potrebno) return { ok: false, datum, napake: [`premalo prostora v ${tmpDir} (prosto ${Math.round(prosto / 2 ** 20)} MB, potrebno ${Math.round(potrebno / 2 ** 20)} MB)`] };
+  } catch (e) {
+    return { ok: false, datum, napake: [`prostora ni bilo mogoče preveriti: ${e.message}`] };
+  }
+  const dir = fs.mkdtempSync(path.join(tmpDir, "evklid-preizkus-oblak-"));
+  const file = path.join(dir, "kopija.db");
+  try {
+    await prenesiOdsifrirano(cfg, dbFile, datum, file, { fetchFn });
+    const v = worker ? await verifyInWorker(dbFile, file, timeoutMs ? { timeoutMs } : {}) : verifyBackup(dbFile, file);
+    return { ok: v.ok, datum, napake: v.ok ? [] : v.notes };
+  } catch (e) {
+    return { ok: false, datum, napake: [e.message] };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 function failureEmail(date, napake) {
@@ -73,7 +115,7 @@ function failureEmail(date, napake) {
  * run({ force: true }) ga požene vseeno. isBusy(): zahteve v teku → počakaj (do 6 × 10 min).
  * Vrne { status, run, tick }; status() je za javni /healthz/stanje (samo datum in ok).
  */
-export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, log = console, now = () => new Date(), env = process.env, mailer = null, fetchFn, isBusy = () => false, worker = true, timeoutMs } = {}) {
+export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, log = console, now = () => new Date(), env = process.env, mailer = null, fetchFn, isBusy = () => false, worker = true, timeoutMs, tmpDir, statfs } = {}) {
   const off = !dbFile || dbFile === ":memory:" || env.EVKLID_BACKUPS === "0" || env.EVKLID_KOPIJE_PREVERI === "0";
   const kvGet = () => {
     try {
@@ -118,13 +160,18 @@ export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, 
     // Vse v try: run teče iz setInterval, zavrnjena obljuba bi ustavila strežnik.
     try {
       const tries = (prev?.datum === date ? prev.poskusov || 0 : 0) + 1;
+      // Poskusna obnova kopije zunaj strežnika: ko od zadnje uspešne mine OBNOVA_OBLAK_DNI (ali je še ni bilo);
+      // neuspela se ponovi naslednjo noč (datum uspešne ostane star).
+      const obnovaOblak = prev?.obnovaOblak ?? null;
+      const obnoviIzOblaka = !obnovaOblak || t.getTime() - Date.parse(`${obnovaOblak}T12:00:00Z`) >= OBNOVA_OBLAK_DNI * DAY - DAY / 2;
       let r;
       try {
-        r = await checkBackups(dbFile, { now: t, env, fetchFn, worker, timeoutMs });
+        r = await checkBackups(dbFile, { now: t, env, fetchFn, worker, timeoutMs, obnoviIzOblaka, ...(tmpDir ? { tmpDir } : {}), ...(statfs ? { statfs } : {}) });
       } catch (e) {
         r = { ok: false, kopija: null, napake: [`preizkus ni uspel: ${e.message}`] };
       }
-      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true };
+      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true, obnovaOblak: r.oblak?.ok ? date : obnovaOblak };
+      if (r.oblak?.ok) log.info?.(`[evklid] poskusna obnova kopije zunaj strežnika ${r.oblak.datum}: uspela`);
       if (r.ok) log.info?.(`[evklid] preizkus varnostne kopije ${r.kopija}: obnova bi uspela`);
       else if (r.prehodna && tries < 2) {
         // Shramba zunaj strežnika morda le trenutno ni dosegljiva: še en poskus ob naslednjem pregledu, brez alarma.
@@ -164,7 +211,8 @@ export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, 
     const s = db.isOpen === false ? null : kvGet();
     // ob: čas preizkusa (Straža opozori enkrat); prehodna: shramba zunaj trenutno nedosegljiva, tihi ponovni poskus čez
     // 10 min (Straža ne pade). Neuspel e-mail o pravi napaki ni prehoden (Straža pade).
-    return s ? { datum: s.datum, ok: s.ok, ob: s.ob ?? null, prehodna: s.koncano === false && !!s.prehodna } : null;
+    // obnovaOblak: datum zadnje uspešne poskusne obnove kopije zunaj strežnika (I-03; alarm po 31 dneh, zdravje.js).
+    return s ? { datum: s.datum, ok: s.ok, ob: s.ob ?? null, prehodna: s.koncano === false && !!s.prehodna, obnovaOblak: s.obnovaOblak ?? null } : null;
   };
   return { status, run, tick };
 }
