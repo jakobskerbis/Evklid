@@ -4,7 +4,7 @@
 import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
-import { PAPIRJI } from "./oblike.js";
+import { PAPIRJI, PREDLOGE_STRANI } from "./oblike.js";
 import { zvezekNaVrsti } from "../kartice-sklopi.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
@@ -45,10 +45,11 @@ export function okence(html, { t, esc, potrdi, nevarno = false, preklici = null,
 }
 
 // Izbira papirja (ob novem zvezku in novi strani; funkcija 8): sličica in ime vsakega papirja.
-export const izbiraPapirja = (predloga, { t, esc }) =>
-  `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${PAPIRJI.map(
-    (p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`,
-  ).join("")}</fieldset>`;
+// Papirji, nato predloge strani (funkcija 25: Cornell, tedenski plan, poročilo) s svojim naslovom.
+export const izbiraPapirja = (predloga, { t, esc }) => {
+  const izbira = (p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`;
+  return `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${PAPIRJI.filter((p) => !PREDLOGE_STRANI.includes(p)).map(izbira).join("")}</fieldset><fieldset class="zv-predloge"><legend>${esc(t("zv.templates"))}</legend>${PREDLOGE_STRANI.map(izbira).join("")}</fieldset>`;
+};
 
 export async function prikaziKnjiznico(ctx) {
   const { box, t, esc, icon, shramba, samoBranje, nazaj, odpri, napaka, kartice, ponovi } = ctx;

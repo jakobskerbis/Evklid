@@ -21,7 +21,7 @@ import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
 import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
-import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja, nastaviNapisePredlog, naslednjiPapir } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
 import { izrisiPovezavo, imePovezave, MAX_W_POVEZAVE, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
@@ -375,6 +375,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     document.body.classList.toggle("zv-epapir", !!da);
   };
   uporabiEpapir(zacetniEpapir());
+  // napisi predlog strani (funkcija 25: Cornell, tedenski plan, laboratorijsko poročilo) v jeziku vmesnika
+  nastaviNapisePredlog((k) => t(`zv.tplL.${k}`));
   let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
   let lekcija = null; // lekcija ob zvezku (funkcija 18), preklopiLekcijo
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
@@ -2076,7 +2078,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
-  async function novaStranZa(i, poteze = [], predmeti = [], predloga = strani[i]?.predloga) {
+  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga)) {
     const za = strani[i];
     const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga });
     const st = { ...stranIzStreznika(stran), poteze, predmeti };
@@ -2200,7 +2202,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
-      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina));
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina), strani[i]?.predloga); // isti papir kot zapis
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));

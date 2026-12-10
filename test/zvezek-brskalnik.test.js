@@ -1959,7 +1959,7 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
   });
 });
 
-test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova stran z izbiro papirja, vseh 8 papirjev", opts, async () => {
+test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova stran z izbiro papirja, vsi papirji", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);
     const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -1967,8 +1967,8 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
       await naJaz(p);
       await p.locator("#me-zvezek").click();
       await p.locator("[data-zv-nov]").click();
-      assert.equal(await p.locator(".zv-okence input[name=predloga]").count(), 8);
-      // ozek telefon: osem sličic v dveh vrsticah, brez vodoravnega drsenja
+      assert.equal(await p.locator(".zv-okence input[name=predloga]").count(), 11, "8 papirjev in 3 predloge strani (funkcija 25)");
+      // ozek telefon: sličice v vrsticah, brez vodoravnega drsenja
       assert.ok(await p.locator(".zv-okence").evaluate((d) => d.scrollWidth <= d.clientWidth));
       await p.locator(".zv-okence input[name=naslov]").fill("Funkcije");
       await p.locator('.zv-okence label:has(input[value="koord"])').click();
@@ -2011,13 +2011,14 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
       const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
       const s = await streznik(p, a.sid, zid);
       assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm", "mm"]);
-      // vseh 8 papirjev (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
+      // vsi papirji in predloge strani (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
       const svg = await p.evaluate(async () => {
         const { svgStrani } = await import("/zvezek/tisk.js");
         const { PAPIRJI } = await import("/zvezek/oblike.js");
         return PAPIRJI.map((pr) => [pr, svgStrani({ predloga: pr, poteze: [] })]);
       });
-      assert.equal(new Set(svg.map(([, x]) => x)).size, 8, "vsak papir je drugačen");
+      assert.equal(new Set(svg.map(([, x]) => x)).size, 11, "vsak papir je drugačen");
+      assert.match(svg.find(([pr]) => pr === "cornell")[1], /Povzetek/, "napisi predlog v jeziku vmesnika");
       if (process.env.ZVEZEK_POSNETKI) {
         const q = await ctx.newPage();
         await q.setViewportSize({ width: 1240, height: 980 });
