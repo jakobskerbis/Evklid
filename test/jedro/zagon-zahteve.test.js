@@ -8,6 +8,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const read = (f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
 const REMOTE = { "x-forwarded-for": "203.0.113.7" }; // kot prek gostovanja: ne računalnik s strežnikom
@@ -62,7 +63,7 @@ test("odjemalec zahteva porabo samo kot skrbnik in združi enake zahteve v teku"
   const meter = read("racun/usage-meter.js");
   const refresh = meter.slice(meter.indexOf("export async function refreshUsageMeter"));
   assert.ok(refresh.indexOf("D.allowed && !D.allowed()") > 0 && refresh.indexOf("D.allowed && !D.allowed()") < refresh.indexOf('fetch("/api/usage")'), "števec: dovoljenje pred zahtevo");
-  const app = read("app.js");
+  const app = appIzvor();
   const load = app.slice(app.indexOf("async function loadUsage"));
   assert.ok(load.indexOf("if (!usageAdmin)") < load.indexOf('fetch("/api/usage")'), "nastavitve: dovoljenje pred zahtevo");
   assert.match(app, /initUsageMeter\(\{ escapeHtml, showView, toast, allowed: \(\) => usageAdmin \}\)/);
@@ -71,9 +72,9 @@ test("odjemalec zahteva porabo samo kot skrbnik in združi enake zahteve v teku"
   assert.match(app, /if \(!get\) apiInFlight\.clear\(\);/, "sprememba pozabi GET v teku");
   assert.match(app, /await start\(\{ cfgFresh: true \}\)/, "prvi zagon prijavljenega: /api/config enkrat");
   // Pregledovalnik pole: ni del zagona, a se predpomni v mirovanju; neuspel uvoz se pozabi in poskusi z ?r= (kot igre).
-  assert.doesNotMatch(app, /^import [^\n]*"\.\/pole\/paper-viewer\.js"/m);
+  assert.doesNotMatch(app, /^import [^\n]*"\.\.?\/pole\/paper-viewer\.js"/m);
   assert.match(read("kalkulator-zaslon.js"), /\(\) => loadPaperViewer\(\), \/\/ pregledovalnik prenesene pole/); // prefetchNext
-  assert.match(app, /paperViewerTries\+\+ \? import\(`\.\/pole\/paper-viewer\.js\?r=\$\{paperViewerTries\}`\) : import\("\.\/pole\/paper-viewer\.js"\)/);
+  assert.match(app, /paperViewerTries\+\+ \? import\(`\.\.?\/pole\/paper-viewer\.js\?r=\$\{paperViewerTries\}`\) : import\("\.\.?\/pole\/paper-viewer\.js"\)/);
   assert.match(app, /\.catch\(\(err\) => \{\n\s*paperViewerP = null;/);
 });
 

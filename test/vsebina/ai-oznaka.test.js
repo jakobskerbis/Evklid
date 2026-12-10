@@ -16,6 +16,7 @@ import SL from "../../public/ai-oznaka/sl.js";
 import MAIN from "../../public/i18n/sl.js";
 import { mlad } from "../../public/ai-oznaka/mlad.js";
 import { UI_LANGUAGES } from "../../public/i18n/languages.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const require = createRequire(import.meta.url);
 const ROOT = path.join(import.meta.dirname, "..", "..");
@@ -55,8 +56,8 @@ test("starost: OŠ 1.–5. razred preprosteje, starejši in tuji sistem po letu 
 test("prvo odprtje: oznaka se naloži šele ob uporabi (klepet, skener z import())", () => {
   const first = startupFiles(PUB, "index.html");
   assert.ok(!first.some((u) => u.startsWith("/ai-oznaka/")), first.filter((u) => u.startsWith("/ai-oznaka/")).join());
-  const app = fs.readFileSync(path.join(PUB, "app.js"), "utf8");
-  assert.match(app, /import\("\.\/ai-oznaka\/ai-oznaka\.js"\)/);
+  const app = appIzvor(); // ./ iz app.js, ../ iz aplikacija/*.js
+  assert.match(app, /import\("\.\.?\/ai-oznaka\/ai-oznaka\.js"\)/);
   assert.match(app, /el\.dataset\.aiGenerated = "true"/);
   const scan = fs.readFileSync(path.join(PUB, "scan", "scan.js"), "utf8");
   assert.match(scan, /import\("\.\.\/ai-oznaka\/ai-oznaka\.js"\)/);

@@ -10,6 +10,7 @@ import { createApp } from "../../server/app.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import SL from "../../public/priprava/sl.js";
 import { besediloZFormulami, oznaciNegotovo, negotovihPoViru, naslednjaEnota, dniMed, esc, danesLokalno, fokusTeme } from "../../public/priprava/izris.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 
@@ -149,7 +150,7 @@ test("obseg: odstranjena tema ni v obsegu, pokritosti, načrtu in kvizu; vrne se
 });
 
 test("vmesnik: priprava je len modul (ni v prvem nalaganju), stari obrazec testa je odstranjen", () => {
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.ok(app.includes('lenModul("./priprava/priprava.js")'));
   assert.ok(!app.includes('id="tp-form"'));
   const css = fs.readFileSync(new URL("../../public/priprava/priprava.css", import.meta.url), "utf8");

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import katex from "katex";
 import { splitFormulas, toTex, hasFormula, varnaMesta, brisiNazaj, brisiNaprej, delisKazalcem, OZNAKA } from "../../public/vnos-formul.js";
 import { TUTOR_CHIPS, applyTemplate } from "../../public/tipkovnica-data.js";
+import { appIzvor, appDel } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // Ulomki, integrali, zaporedja in vsote v klepetu z inštruktorjem (j, 4. 11.): zapis s tipk se izriše kot formula.
 const tex = (s) => splitFormulas(s).filter((p) => "tex" in p).map((p) => p.tex);
@@ -61,7 +62,7 @@ test("tutor input: keys for fractions, powers, sequences, integrals and sums; dr
   const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
   assert.match(html, /<textarea id="input"[^>]*data-izris-v-polju/, "ulomek se izriše v polju klepeta (public/predogled-vnosa.js)");
   assert.doesNotMatch(html, /id="formula-preview"/, "ne še enkrat nad poljem");
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /splitFormulas\(p\)\.map/, "sporočilo učenca izriše zapis s tipk");
   assert.match(app, /dataset\.izrisVisina/, "polje klepeta zraste po izrisu");
 });
@@ -80,18 +81,18 @@ test("»Razloži« in a lesson sends the original TeX, not the clickable-symbol 
   assert.equal(plainTex("\\htmlData{fx=a}{\\varphi}x"), "\\varphi x");
   const tb = readFileSync(new URL("../../public/ucenje/textbook.js", import.meta.url), "utf8");
   assert.match(tb, /\$\$\{plainTex\(tex\)\.trim\(\)\}\$/);
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /renderMath\(fxMod\.now\(\)\.plainTex\(p\.slice\(1, -1\)\), false, false\)/, "tudi starejša sporočila (formula-info.js je naložen, preden se izriše)");
 });
 
 test("tutor: a dropped connection shows a clear message, not the browser's »network error«", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /err instanceof TypeError && \/\^\(network \?error\|failed to fetch\|load failed\|networkerror\)\/i/);
   assert.match(app, /dropped \? t\("off\.serverBusy"\) : err\.message/);
 });
 
 test("tutor: a reply cut off mid-stream keeps what arrived and loses the typing dot", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appDel("  } catch (err) {\n    // Odgovor, prekinjen sredi izpisa");
   const c = app.slice(app.indexOf("  } catch (err) {\n    // Odgovor, prekinjen sredi izpisa"));
   assert.ok(c.length > 0 && c.indexOf('bubble.classList.remove("typing")') < c.indexOf("err.chatOff"));
   assert.match(c, /pacer\.finish\(\);\s*pacer\.skip\(\);/);

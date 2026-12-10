@@ -107,7 +107,7 @@ test("wiring: the chat route adds the note only without a paper note, and it ski
   assert.match(app, /!paperNote && !kontekstNote && text\) lesson = lessonForQuestion/);
   assert.match(app, /!help && !paperNote && !kontekstNote && !hasPersonalPrompt/);
   // Odjemalec: posnetek gre samo z vpisanim sporočilom in le enkrat.
-  const client = read("public/app.js");
+  const client = appIzvor();
   assert.match(client, /const kontekst = fromInput && !paperCtx && ucniKontekstOk\(\) \? state\.ucniKontekst : null;/);
   // Samo v pogovor, kjer je bilo vprašanje (pregled 2, #975); »nov« dobi id ob prvem sporočilu.
   assert.match(client, /const ucniKontekstOk = \(\) => !!ucniKontekstVal && ucniKontekstConv === \(state\.conversationId \?\? "nov"\);/);
@@ -122,6 +122,7 @@ test("wiring: the chat route adds the note only without a paper note, and it ski
 // Pot klepeta (kot test/jedro/app.test.js): opomba je v zgodovini za API, ne v prikazanem besedilu; ob poli velja le pola.
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 async function withServer(fn) {
   const store = openDb(":memory:");
@@ -179,7 +180,7 @@ test("povezave C1: opomba poskusa dovoli ODPRI z »nastavi« za isti poskus, nap
   assert.match(note, /first ask only for the prediction, with no ODPRI in that reply/);
   assert.match(note, /Only in a later reply, after the student has given the prediction/);
   const odpri = fs.readFileSync(new URL("../../public/klepet/odpri.js", import.meta.url), "utf8");
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(odpri, /x\.kind === "sim" && x\.set && !x\.locked && D\.odprtiPoskus\?\.\(labKljuc\(x\)\) === true/);
   assert.match(odpri, /requestAnimationFrame\(\(\) => applySet\(mount, x\.set\)\)/);
   assert.match(app, /r\.view !== "lab" \|\| r\.poskus !== key \|\| !returnConvOk\(r\)/);

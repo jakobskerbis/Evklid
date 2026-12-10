@@ -8,13 +8,14 @@ import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
 import { maturaDatum } from "../../public/napredek/goal-data.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const src = (f) => fs.readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
 
 test("oznaka odprte pole ima v app.js in vadnica.js isti ključ", () => {
   const vad = src("vaja/vadnica.js").match(/const SIM_OPEN = "([^"]+)"/)?.[1];
   assert.ok(vad?.startsWith("evklid."));
-  assert.ok(src("app.js").includes(`sessionStorage.getItem("${vad}")`));
+  assert.ok(appIzvor().includes(`sessionStorage.getItem("${vad}")`));
 });
 
 const require = createRequire(import.meta.url);

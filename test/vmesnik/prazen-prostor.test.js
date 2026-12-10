@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
+import { appIzvor, appDel } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const pub = (f) => readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8");
 
@@ -55,9 +56,9 @@ test("Napredek in Jaz pokažeta koledar; Jaz ima Nadaljuj in teste", () => {
   assert.match(html, /class="card prog-akt"[\s\S]{0,120}id="prog-heatmap"/);
   assert.match(html, /id="prog-weeks"/);
   assert.match(html, /id="me-overview"/);
-  const app = pub("app.js");
+  const app = appIzvor();
   assert.match(app, /\$\("#prog-heatmap"\)\.innerHTML = heatmapHtml\(p\.xpDays\)/);
-  assert.match(app, /async function loadMeOverview\(\)[\s\S]{0,2000}heatmapHtml\(p\?\.xpDays \|\| \[\]\)/);
+  assert.match(appDel("async function loadMeOverview()"), /async function loadMeOverview\(\)[\s\S]{0,2000}heatmapHtml\(p\?\.xpDays \|\| \[\]\)/);
   assert.match(app, /b\.dataset\.me === "daily"\) startSession\("daily"/);
   assert.match(pub("ui.css"), /#view-progress > :is\(h1, \.prog-akt\) \{ flex-basis: 100%/);
 });

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // Okno inštruktorja: »Pokaži celoten postopek« po treh zaporednih korakih vodenja (način A).
 const reply = (mode, done = 0) => `Kaj je naslednji korak?\n<<META subject=MAT topic="enačbe" error=0 mode=${mode} flag=none done=${done}>>`;
@@ -54,7 +55,7 @@ test("full solution offer: after three guided replies in a row, reset by a mode 
 });
 
 test("full solution button: web and app show it and send a one-time request", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /if \(doneData\?\.full_offer && bubble\.isConnected && !bubble\.nextElementSibling\) addFullButton\(bubble\)/);
   assert.match(app, /send\(t\("chat\.fullMsg"\)\)/);
   const mob = readFileSync(new URL("../../mobile/src/app/chat/[id].tsx", import.meta.url), "utf8");
@@ -110,7 +111,7 @@ test("choice buttons: parsed from <<IZBIRE [...]>>, hidden from the student, kep
 });
 
 test("choice buttons: web and app show them under the last answer, a tap sends, typed text is kept", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /if \(doneData\?\.choices && bubble\.isConnected && !bubble\.nextElementSibling\) \{[^}]*addChoices\(bubble, doneData\.choices\);/, "le, če učenec še ni poslal novega sporočila");
   assert.match(app, /if \(text && info\?\.choices\) addChoices\(el, info\.choices\);/);
   assert.match(app, /querySelectorAll\("\.full-btn, \.choice-row"\)\.forEach\(\(x\) => x\.remove\(\)\)/, "gumbi izginejo ob pošiljanju");

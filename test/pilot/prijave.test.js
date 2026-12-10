@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { inMagnet, shouldClose, velocity, addSample, MAGNET_R } from "../../public/magnet.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // Prijave napak (server/pilot/reports.js, public/pilot/prijave.js): »Prijavi napako« v lekciji, skrbnikova prijava
 // iz klepeta, seznam za skrbnika. Brez računov je skrbnik računalnik, kjer teče strežnik (127.0.0.1);
@@ -189,7 +190,7 @@ test("tutor bubble: X attracts it, a flick toward X closes it, other drags do no
 });
 
 test("tutor window: a suggested reply is sent at once, the X check runs before the X hides", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /if \(!\$\("#input"\)\.value\.trim\(\) && !state\.image\) return send\(b\.dataset\.idea\);/);
   const okna = readFileSync(new URL("../../public/okna.js", import.meta.url), "utf8");
   const up = okna.slice(okna.indexOf("const up = (ev, cancel)"));

@@ -12,6 +12,7 @@ import { paperContext } from "../../server/instruktor/paper-context.js";
 import { lessonNote } from "../../server/instruktor/lekcija-za-vprasanje.js";
 import { isHiddenNote } from "../../server/instruktor/skrite-opombe.js";
 import { transcript } from "../../server/instruktor/povzetek.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const hidden = (msg) => msg.content.filter((b) => b.type === "text").map((b) => b.text);
 
@@ -107,7 +108,7 @@ test("klepet: po zamenjavi načina gre naslednjemu sporočilu opomba z novim na�
 });
 
 test("glava Inštruktorja: izbira načina kaže nastavitev, ne načina zadnjega odgovora", () => {
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const fn = app.slice(app.indexOf("function renderState("), app.indexOf("async function wireStatePicks("));
   assert.match(fn, /const mode = s\.solving_mode/);
   assert.doesNotMatch(fn, /convState\?\.mode/);

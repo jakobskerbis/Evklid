@@ -15,6 +15,7 @@ import { Progress } from "../../server/napredek/progress.js";
 import { generateTask, publicTask, topicsWithGenerators } from "../../server/practice/index.js";
 import { checkAnswer, fmt } from "../../server/practice/check.js";
 import SL from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const require = createRequire(import.meta.url);
 let playwright = null;
@@ -52,7 +53,7 @@ test("namig v polju ne izda enote (vsi jeziki), app.js in aplikacija ne podata e
     assert.doesNotMatch(j["task.phUnit"], /\{unit\}|12/, f);
   }
   for (const f of ["public/app.js", "public/pilot/pilot-naloge.js", "mobile/src/app/practice.tsx"])
-    assert.doesNotMatch(fs.readFileSync(f, "utf8"), /phUnit", \{ unit/, f);
+    assert.doesNotMatch(f === "public/app.js" ? appIzvor() : fs.readFileSync(f, "utf8"), /phUnit", \{ unit/, f);
   // Aplikacija ne doda samo prave enote kot tipke.
   assert.doesNotMatch(fs.readFileSync("mobile/src/app/practice.tsx", "utf8"), /\.\.\.\(task\.unit \? \[task\.unit\]/);
 });
@@ -379,7 +380,7 @@ test("pregled 786-2, C: odjemalec pred odgovorom ne dobi prave enote", () => {
   assert.equal(pub.unit, undefined);
   assert.equal(pub.hasUnit, !!t.answer.unit);
   for (const f of ["public/app.js", "public/vaja/pad.js", "public/pilot/pilot-naloge.js", "mobile/src/app/practice.tsx"])
-    assert.doesNotMatch(fs.readFileSync(f, "utf8"), /\b(?:task|tk|opts\.task)\.unit\b/, f);
+    assert.doesNotMatch(f === "public/app.js" ? appIzvor() : fs.readFileSync(f, "utf8"), /\b(?:task|tk|opts\.task)\.unit\b/, f);
 });
 
 test("pregled 786-2, D: sporočilo ob napačni enoti v ti-obliki, v 33 jezikih", () => {

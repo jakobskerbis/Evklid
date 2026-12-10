@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fetchThroughRestart, BUSY_WAIT } from "../../public/vmesnik/restart-retry.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const page = (status) => ({ status, headers: new Map([["content-type", "text/html"]]) });
 const busy = (r) => [502, 503, 504].includes(r.status);
@@ -30,7 +31,7 @@ test("gives up after the wait list and returns the last host page; failed fetch 
 });
 
 test("web and app both wait through a restart and show the updating notice", () => {
-  const app = fs.readFileSync("public/app.js", "utf8");
+  const app = appIzvor();
   assert.match(app, /fetchThroughRestart\(url,/);
   assert.match(app, /fetchThroughRestart\(`\/api\/conversations\//);
   assert.match(app, /t\("off\.updating"\)/);

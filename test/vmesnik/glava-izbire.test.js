@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // i18n.js ob nalaganju prevede statične napise v strani: v Node je stran prazna.
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
@@ -23,7 +24,7 @@ test("tutor header: year choices keep the school type and mark the current year"
 });
 
 test("tutor header: subject, mode and year are dropdowns, the programme stays text", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const fn = app.slice(app.indexOf("function renderState("), app.indexOf("// Formule v odgovorih inštruktorja"));
   for (const k of ["subject", "mode", "level"]) assert.match(fn, new RegExp(`pick\\("${k}"`), k);
   assert.match(fn, /program && `<span class="chip">/);
@@ -44,7 +45,7 @@ test("tutor header: SŠ year and math level (OR/VR/not sure) share one dropdown 
   assert.ok(y.every((x) => / VR$/.test(x.label)), "raven je v napisu letnika");
   assert.deepEqual(ravenChoices({ educational_track: "SREDNJA_SOLA", curriculum_level: "2. letnik gimnazija" }), []);
   assert.deepEqual(ravenChoices({ educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred" }), []);
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const fn = app.slice(app.indexOf("function renderState("), app.indexOf("// Formule v odgovorih inštruktorja"));
   assert.doesNotMatch(fn, /pick\("raven"/, "brez četrtega izbirnega seznama");
   assert.match(fn, /<optgroup label=/);

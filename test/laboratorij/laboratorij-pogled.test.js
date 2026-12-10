@@ -11,6 +11,7 @@ import { getTopic } from "../../server/vsebina/curriculum.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
+import { appIzvor, appDel } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 test("every lab- sim in the catalogue is in the lab list once, with an engine, info and its topics", () => {
   const list = labExperiments();
@@ -75,11 +76,11 @@ test("lab view: tab in »Uči se«, i18n and the tutor's open-window command", (
 
 test("»Preveri se« po poskusu (povezave C4): vaja iste teme, ← in Nazaj vrneta v poskus", () => {
   const lab = fs.readFileSync(new URL("../../public/ucenje/laboratorij.js", import.meta.url), "utf8");
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(lab, /x\.locked \|\| !D\.practice \|\| !vajaTeme\(x\)\.length \? ""/, "zaklenjen poskus gumba nima");
   assert.match(lab, /data-lab-practice="\$\{esc\(tp\.id\)\}"/);
   assert.match(lab, /teme\.some\(\(tp\) => tp\.path === data\.myPath\) \? data\.myPath/, "najprej učenčeva pot");
-  assert.match(app, /practice: async \(id\) => \{[\s\S]*?setBack\("uci"\);[\s\S]*?nextPractice\(\);/);
+  assert.match(appDel("practice: async (id) => {"), /practice: async \(id\) => \{[\s\S]*?setBack\("uci"\);[\s\S]*?nextPractice\(\);/);
   assert.match(app, /\["competition", "exams", "uci"\]\.includes\(state\.backTo\)/, "tipka Nazaj iz teme vrne v Uči se");
   assert.match(app, /name === "uci" && state\.backTo === "uci"\) setBack\("path"\)/, "vrnitev v poskus porabi »← Laboratorij«");
   for (const k of ["lab.check", "lab.checkText"]) assert.ok(SL[k], k);

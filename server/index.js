@@ -86,6 +86,14 @@ const server = app.listen(port, (err) => {
   // Besedila zaslonov (/i18n/zasloni-sl.js): sestavljena takoj po zagonu, ne ob prvi zahtevi (prebere vse datoteke JS,
   // ~75 ms zasedene niti, ki bi sicer zadržala prvi klik po vsakem ponovnem zagonu).
   setImmediate(() => app.locals.pripraviZasloniSl?.().catch((e) => console.warn(`[evklid] besedila zaslonov: ${e?.message || e}`)));
+  // Sestavljen vstopni modul /app.js (server/jedro/sestava-app.js, ~0,1 s sestava in preverjanje, brotli v niti zlib) takoj po
+  // zagonu, da ga prvo odprtje strani ne čaka.
+  setImmediate(() => {
+    const t2 = Date.now();
+    app.locals.pripraviSestavo?.()
+      .then(() => console.log(`[evklid] /app.js sestavljen v ${Date.now() - t2} ms`))
+      .catch((e) => console.warn(`[evklid] sestava /app.js: ${e?.message || e}`));
+  });
   // Seznam odvisnosti lenih modulov (/lene-odvisnosti.js) prav tako takoj po zagonu, ne ob prvi zahtevi.
   setImmediate(() => app.locals.pripraviOdvisnosti?.().catch((e) => console.warn(`[evklid] odvisnosti modulov: ${e?.message || e}`)));
   // Varnostni zaznavalnik (public/nujno.js) sestavi vzorce šele ob prvi uporabi: tu jih v ozadju pripravi po kosih

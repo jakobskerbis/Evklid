@@ -90,6 +90,10 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
 - Skrčene datoteke JS (N-08c, j 26. 11. 2026): `server/jedro/skrci.js` (esbuild `minifyWhitespace` + `minifySyntax`, imena
   ostanejo) pred stiskanjem v `server/jedro/compress.js`, samo `public/` (ne vendor, ne `sw.js`). Vklop na produkciji in v
   `scripts/preveri-aplikacijo.cjs`, izklop `EVKLID_SKRCI=0`. Prenos prvega odprtja ~27 % manjši. Test `test/jedro/skrci.test.js`.
+- Sestavljen `/app.js` (j 10. 12. 2026, »Razdeli, strežnik jo sestavi«): izvorna koda je v `public/app.js` in delih
+  `public/aplikacija/*.js`, strežnik pa pošlje en modul (`server/jedro/sestava-app.js`, enkrat ob zagonu in znova le ob
+  spremembi dela; skrčen in stisnjen kot druge datoteke). Brez delov v `modulepreload` in lenih odvisnostih. Ob napaki
+  sestave gredo deli posebej kot prej (opozorilo v dnevniku); izklop `EVKLID_SESTAVA=0`. Test `test/jedro/app-sestava.test.js`.
 - Ponovni obisk prijavljenega (N-08, 25. 11. 2026): service worker postreže shranjeno vstopno stran (brez začetnih
   podatkov, ker je osebna stran `no-store`), zato `zacetek.js` (`vnaprejPaket`, samo ko stran nadzira service worker,
   podatkov v strani ni in je bila naprava že prijavljena, `evklid.racun`; brez računov ni klica) iste podatke zahteva v enem klicu `GET /api/zacetni-podatki` (`zacetniPodatkiKlic`: isti

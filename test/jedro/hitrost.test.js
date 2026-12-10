@@ -8,6 +8,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { compressedStatic } from "../../server/jedro/compress.js";
 import { startupFiles } from "../../server/jedro/startup-files.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const PUBLIC = path.resolve("public");
 
@@ -41,11 +42,11 @@ test("startupFiles: index.html, its styles and the static module graph, games on
 });
 
 test("app.js loads the games code lazily (import(), not a static import)", () => {
-  const src = fs.readFileSync(path.join(PUBLIC, "app.js"), "utf8");
-  assert.ok(!/^import[^;]*from\s+["']\.\/games\/index\.js["']/m.test(src));
-  assert.match(src, /import\("\.\/games\/index\.js"\)/);
+  const src = appIzvor();
+  assert.ok(!/^import[^;]*from\s+["']\.\.?\/games\/index\.js["']/m.test(src));
+  assert.match(src, /import\("\.\.?\/games\/index\.js"\)/);
   // Neuspel modul si brskalnik zapomni: nov poskus (npr. po izpadu povezave) mora uporabiti drug naslov.
-  assert.match(src, /import\(`\.\/games\/index\.js\?r=/);
+  assert.match(src, /import\(`\.\.?\/games\/index\.js\?r=/);
 });
 
 test("compressedStatic: warm() prepares files, parallel requests compress once, edits are picked up", async () => {

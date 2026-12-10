@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import sl from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // j, 6. 11.: »Razloži« pusti besedilo v polju, »Razloži« na obvestilu »Lekcija še nastaja«, »naj starš« polnoletnemu.
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
@@ -10,7 +11,7 @@ const langs = readdirSync(UI).filter((f) => f.endsWith(".json"));
 const KEYS = ["tbk.pending", "tbk.pendingDemoPractice", "tbk.pendingDemo", "tbk.pendingPractice", "tbk.pendingAsk", "tbk.askTopic", "block.hintAdult"];
 
 test("send: on a usage limit the input stays empty, on any other failure text and photo come back", () => {
-  const app = read("public/app.js") + read("public/vaja/vadnica.js"); // paperTask je v vadnica.js (naloga hitrost)
+  const app = appIzvor() + read("public/vaja/vadnica.js"); // paperTask je v vadnica.js (naloga hitrost)
   const send = app.slice(app.indexOf("async function send(text"), app.indexOf("function checkReplyFits"));
   // Strežnik ob meji vrne 429 z limit: true (server/app.js); odjemalec to označi na napaki.
   assert.match(send, /limit: res\.status === 429 && err\.limit === true/);
@@ -47,7 +48,7 @@ test("send: on a usage limit the input stays empty, on any other failure text an
 });
 
 test("prepared questions (calculator, scanner, 3D, corner, suggestion) never overwrite a typed draft", () => {
-  const app = read("public/app.js") + read("public/kalkulator-zaslon.js") + read("public/vaja/vadnica.js"); // kalkulator in pole: kalkulator-zaslon.js, vadnica.js
+  const app = appIzvor() + read("public/kalkulator-zaslon.js") + read("public/vaja/vadnica.js"); // kalkulator in pole: kalkulator-zaslon.js, vadnica.js
   const fill = app.slice(app.indexOf("function fillInput("), app.indexOf("function restoreDraft("));
   assert.match(fill, /box\.value = typed \? `\$\{typed\}\\n\\n\$\{text\}` : text;/);
   // Vse poti askTutor in predlogi uporabijo fillInput.

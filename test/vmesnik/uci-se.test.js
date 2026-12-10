@@ -9,6 +9,7 @@ import SL from "../../public/i18n/sl.js";
 import { SIM_TOPICS, simsForTopic, labExperiments } from "../../public/sim/katalog.js";
 import { lessonLinks, lessonView } from "../../server/vsebina/textbook.js";
 import { openWindowIntent, WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
+import { appIzvor, appDel, appFunkcija } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const html = read("public/index.html");
@@ -109,7 +110,7 @@ test("last tab: textbook by default, every choice is saved on the device; frozen
 });
 
 test("old routes land on the right tab: showView, ?pogled=, the tutor's open_window and the guide", () => {
-  const app = read("public/app.js");
+  const app = appIzvor();
   // showView("textbook" | "lab" | "3d") izbere zavihek in pokaže »Uči se«.
   assert.match(app, /if \(UCI_TABS\.includes\(name\)\) \{\s*setUciTab\(name\);\s*name = "uci";/);
   // »Uči se« kot celota iz drugega pogleda (gumb zgoraj ali spodaj, vrstica v Vodiču po aplikaciji, zavihek, povlečen
@@ -212,8 +213,8 @@ test("lesson → 3D link reads its id (data-tb-3d is not dataset.tb3d), Back clo
   const tb = read("public/ucenje/textbook.js");
   assert.doesNotMatch(tb, /dataset\.tb3d/);
   assert.match(tb, /getAttribute\("data-tb-3d"\)/);
-  const app = read("public/app.js");
-  const pop = app.slice(app.indexOf("function backStep("), app.indexOf('window.addEventListener("popstate"'));
+  const app = appIzvor();
+  const pop = appFunkcija("function backStep(");
   assert.ok(pop.indexOf("if (isOpen3d())") > 0 && pop.indexOf("if (isOpen3d())") < pop.indexOf('if (wasOverlay && currentView === "path") return true;'), "3D se mora zapreti, preden se Nazaj na Učni poti ustavi");
   assert.match(app, /openLabExperiment\(key\);\s*showView\("lab"\);\s*labFromLesson\(\);/);
 });
@@ -293,9 +294,10 @@ test("Back: a lesson opened from an experiment's topic returns to the experiment
 });
 
 test("Ask the tutor from an experiment or a 3D model: the chat opens with the question typed in and leads back to the same place", () => {
-  const app = read("public/app.js");
+  const app = appIzvor();
   // En pomočnik za vse: vrnitev (← , tipka Nazaj, gumb »Nazaj na: …«) prek state.chatReturn, vprašanje samo vpisano.
-  const fn = app.slice(app.indexOf("function askTutorFrom("), app.indexOf("function askTutorFrom(") + 1100);
+  const del = appDel("function askTutorFrom(");
+  const fn = del.slice(del.indexOf("function askTutorFrom("), del.indexOf("function askTutorFrom(") + 1100);
   assert.match(fn, /state\.chatReturn = /);
   assert.match(fn, /showView\("chat"\);\s*ucniKontekstConv = [^;]*;\s*state\.ucniKontekst = [^;]*;\s*if \(!\$\("#input"\)\.value\.includes\(text\)\) fillInput\(text\);/);
   assert.match(app, /Object\.defineProperty\(state, "chatReturn"/);

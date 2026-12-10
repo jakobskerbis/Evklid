@@ -8,6 +8,7 @@ import { Usage } from "../../server/poraba/usage.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import SL from "../../public/i18n/sl.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 // [besedilo, pričakovana vrsta ali null]
 const PRIMERI = [
@@ -632,7 +633,7 @@ test("varnostni pregled: privzeto Haiku, kratek rok brez ponovitev", () => {
   assert.match(src, /timeout: ms, maxRetries: 0/);
   assert.match(src, /out = await create\(body, rokMs\);/);
   assert.match(src, /out = await create\(body, ostane\);/);
-  assert.match(readFileSync(new URL("../../public/app.js", import.meta.url), "utf8"), /if \(!\$\("#chat-off"\)\.hidden\) \{\n\s+const n = lokalnoNujno\(text\);/);
+  assert.match(appIzvor(), /if \(!\$\("#chat-off"\)\.hidden\) \{\n\s+const n = lokalnoNujno\(text\);/);
 });
 
 test("številke po državi: preverjene linije, imena samo v svoji državi, država naprave (j, 6. 11.)", () => {
@@ -680,8 +681,7 @@ test("mobilna aplikacija: varnostni odgovor iz dogodka, pri zavrnitvi, ob napaki
 
 test("številke se v pisavah od desne proti levi ne obrnejo (»116 111« ostane »116 111«)", () => {
   assert.deepEqual(izoliraj({ otroci: "116 111", ime: "TOM", ure: null }), { otroci: "⁦116 111⁩", ime: "TOM", ure: null });
-  for (const f of ["../../public/app.js", "../../mobile/src/components/NujnoCard.tsx"]) {
-    const src = readFileSync(new URL(f, import.meta.url), "utf8");
+  for (const [f, src] of [["public/app.js", appIzvor()], ["mobile/src/components/NujnoCard.tsx", readFileSync(new URL("../../mobile/src/components/NujnoCard.tsx", import.meta.url), "utf8")]]) {
     assert.match(src, /Object\.entries\(izoliraj\(p\)/, f);
     assert.match(src, /t\("nujno\.klic", izoliraj\(\{ n: c \}\)\)/, f);
   }
@@ -1276,7 +1276,7 @@ test("zaznavalnik: zgrešeni primeri pregleda A po #561 in lažni alarmi pregled
 });
 
 test("vmesnik: ob koncu odgovora brez okna strežnika pokaže lokalno okno (tudi blažje)", () => {
-  const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   const done = app.slice(app.indexOf("      done: (d) => {"), app.indexOf("      error: (d) => {"));
   assert.match(done, /if \(!nujnoEl && takoj\) showNujno\(takoj, \{ before: bubble \}\);/);
 });

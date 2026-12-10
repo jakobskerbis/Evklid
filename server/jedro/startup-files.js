@@ -4,6 +4,7 @@
 // da prvi obiski po posodobitvi niso počasni. Vrne poti URL (npr. "/app.js", "/vendor/katex/katex.min.css").
 import fs from "node:fs";
 import path from "node:path";
+import { delSestave } from "./sestava-app.js";
 
 const LOCAL = /\b(?:src|href)="(?!https?:|\/\/|data:|#)([^"?#]+)(?:[?#][^"]*)?"/g; // ?v=… odrežemo (ikone)
 const IMPORT = /(?:^|[;\n}])\s*(?:import\s+(?:[\w*{}\s,$]+?\s+from\s+)?|export\s+(?:\*(?:\s+as\s+\w+)?|\{[^}]*\})\s+from\s+)["']([^"']+)["']/g;
@@ -54,7 +55,12 @@ export function startupFiles(publicDir, entry = "index.html", later = []) {
   return [...urls];
 }
 
-// Leni modul in vse njegove statične odvisnosti (poti URL, npr. "/graph/sci.js"), za vzporedno nalaganje v brskalniku
+// Datoteke, ki jih brskalnik res prenese: brez delov app.js iz public/aplikacija/, ki so v sestavljenem /app.js
+// (server/jedro/sestava-app.js). startupFiles jih vrne (izvorne datoteke prvega odprtja, npr. za ključe besedil);
+// seznam za <link rel="modulepreload"> in vnaprejšnje stiskanje gre skozi ta filter.
+export const zaBrskalnik = (publicDir, urls) => urls.filter((u) => !delSestave(publicDir, path.join(publicDir, u)));
+
+// Leni modul in vse njegove statične odvisnosti (poti URL, npr. "/graph/sci.js"; brez delov sestavljenega /app.js), za vzporedno nalaganje v brskalniku
 // (public/kliki.js vzporedno: <link rel="modulepreload"> za vse naenkrat namesto ravni za ravnijo uvozov).
 // beri: skupen predpomnilnik vsebine (abs → besedilo ali null) za več vstopnih modulov hkrati (vsaka datoteka enkrat).
 export function moduleDeps(publicDir, entry, beri = new Map()) {
@@ -72,7 +78,7 @@ export function moduleDeps(publicDir, entry, beri = new Map()) {
     }
     const src = beri.get(abs);
     if (src == null) return;
-    out.push("/" + path.relative(publicDir, abs).split(path.sep).join("/"));
+    if (!delSestave(publicDir, abs)) out.push("/" + path.relative(publicDir, abs).split(path.sep).join("/")); // deli: v /app.js
     for (const m of src.matchAll(IMPORT)) {
       const spec = m[1];
       if (spec.startsWith("/")) visit(path.join(publicDir, spec));

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { paperContext } from "../../server/instruktor/paper-context.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 test("paperContext: stalna predloga, iz odjemalca le ime pole, naloga in stran", () => {
   const a = paperContext({ paper: "Splošna matura – Matematika (Osnovna raven), 2026", task: "A1", fromPdf: true });
@@ -81,6 +82,6 @@ test("odjemalec: v vidnem sporočilu ni navodila in ne opombe o formulah (splet 
     assert.ok(!("pp.taskText" in j), f);
     for (const k of ["pp.taskMsg", "pp.boxMsg", "pp.tutorMsg"]) assert.ok(j[k].length < 90, `${f} ${k} je kratek`);
   }
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /paper: paperCtx \|\| undefined/);
 });

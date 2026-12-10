@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { recordSkill } from "../../server/napredek/weaknesses.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";
 
@@ -41,8 +42,8 @@ test("vrzeli: Napredek začne s karto »Kaj še ne znam«, app.js samo kliče mo
   const html = fs.readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
   const prog = html.slice(html.indexOf('id="view-progress"'));
   assert.ok(prog.indexOf('class="card vrzeli-card"') < prog.indexOf('id="prog-goal"'), "karta je na vrhu Napredka");
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
-  const vrstica = app.split("\n").find((l) => l.includes('import("./napredek/vrzeli.js")')) || "";
+  const app = appIzvor();
+  const vrstica = app.split("\n").find((l) => /import\("\.\.?\/napredek\/vrzeli\.js"\)/.test(l)) || "";
   for (const del of ["m.narisiVrzeli(state.student.id", 'setBack("path")', "openTopic(id)", "nextPractice()"]) assert.ok(vrstica.includes(del), del);
   assert.doesNotMatch(app, /p\.weak\.map/);
   const keys = ["vr.napake", "vr.kje", "vr.in", "vr.vadi", "vr.lekcija", "vr.prazno", ...["chat", "practice", "game", "lesson", "paper", "cards", "kviz", "scan", "lab", "atlas"].map((v) => `vr.vir.${v}`)];

@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { appFunkcija } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 globalThis.document ??= { documentElement: { dataset: {} }, querySelectorAll: () => [] };
 const { mountPapers } = await import("../../public/exam-papers.js");
@@ -34,8 +35,7 @@ test("NPZ in matura: past papers follow the chips at the top, the full picker on
 });
 
 test("Jaz: overview does not repeat the bottom bar or the list above it", () => {
-  const app = pub("app.js");
-  const fn = app.slice(app.indexOf("async function loadMeOverview()"), app.indexOf('$("#me-overview")?.addEventListener'));
+  const fn = appFunkcija("async function loadMeOverview()");
   assert.ok(fn.length > 200);
   for (const go of ["path", "chat", "progress"]) assert.ok(!fn.includes(`"${go}"`) && !fn.includes(`data-me="${go}"`), go);
   assert.ok(!/me-ov-head"><h2>\$\{t\("sch\.upcoming"\)\}<\/h2><button/.test(fn), "gumb Urnik ob naslovu");

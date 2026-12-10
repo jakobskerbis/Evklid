@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { skrciJs, skrciVklopljeno, skrciVrsta } from "../../server/jedro/skrci.js";
 import { compressedStatic } from "../../server/jedro/compress.js";
+import { sestaviApp } from "../../server/jedro/sestava-app.js";
 
 const require = createRequire(import.meta.url);
 
@@ -25,8 +26,8 @@ test("vklop: produkcija ali EVKLID_SKRCI=1; EVKLID_SKRCI=0 izklopi; razvoj in te
 });
 
 test("skrciJs: brez komentarjev, imena ostanejo, koda se razčleni; sw.js in ne-JS se ne krčita", async () => {
-  const src = fs.readFileSync(new URL("../../public/app.js", import.meta.url));
-  const out = await skrciJs(src, "public/app.js");
+  const src = fs.readFileSync(new URL("../../public/aplikacija/nastavitve.js", import.meta.url)); // del app.js (reloadIfNewer)
+  const out = await skrciJs(src, "public/aplikacija/nastavitve.js");
   assert.ok(out.length < src.length * 0.8, `manjša datoteka (${out.length} / ${src.length})`);
   const code = out.toString("utf8");
   assert.doesNotThrow(() => acorn.parse(code, { ecmaVersion: "latest", sourceType: "module" }));
@@ -111,7 +112,8 @@ test("strežnik z vklopom: /app.js skrčen (brotli), oznaka ETag -s; /sw.js in v
       else process.env.EVKLID_SKRCI = prej;
     }
   };
-  const src = fs.readFileSync(new URL("../../public/app.js", import.meta.url));
+  // /app.js je sestavljen iz public/app.js in delov v public/aplikacija/ (server/jedro/sestava-app.js).
+  const src = Buffer.from(sestaviApp(fileURLToPath(new URL("../../public", import.meta.url))).koda);
   const slog = fs.readFileSync(new URL("../../public/style.css", import.meta.url));
   const z = await zagon(true);
   let zApp;
@@ -133,7 +135,7 @@ test("strežnik z vklopom: /app.js skrčen (brotli), oznaka ETag -s; /sw.js in v
   const n = await zagon(false);
   try {
     const a = await get(n.base, "/app.js");
-    assert.equal(a.buf.length, src.length, "brez vklopa izvirnik");
+    assert.ok(a.buf.equals(src), "brez vklopa izvirnik (nesestavljen ni skrčen)");
     assert.ok((await get(n.base, "/style.css")).buf.equals(slog), "brez vklopa izvirni style.css");
     // Vklop/izklop brez nove gradnje (iste datoteke, isti commit): nova različica datotek, sicer service worker
     // (public/sw.js appFile, kopija iste različice brez omrežja) še naprej streže skrčene kopije.

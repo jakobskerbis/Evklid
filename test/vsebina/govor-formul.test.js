@@ -8,6 +8,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { texGovor, slovarGovora, JEZIKI_GOVORA } from "../../public/mat/govor.js";
 import { LIVE_UI_LANGUAGES, uiChain } from "../../public/i18n/languages.js";
+import { appIzvor } from "../pomocniki/app-izvor.js"; // public/app.js z deli v public/aplikacija/
 
 test("texGovor: izbire odgovorov iz Vadbe za izpit (intervali in množice)", () => {
   assert.equal(texGovor("[0,\\pi]-\\left\\{\\frac{\\pi}{2}\\right\\}"), "oglati oklepaj 0, pi oglati zaklepaj minus zaviti oklepaj pi skozi 2 zaviti zaklepaj");
@@ -148,7 +149,7 @@ test("vsak živi jezik ima izgovor z vsemi besedami; drugi jeziki vzamejo prvega
 });
 
 test("aplikacija naloži izgovor po prvem izrisu (ne v prvem odprtju)", () => {
-  const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
+  const app = appIzvor();
   assert.match(app, /import\("\.\/mat\/govor\.js"\)\.then\(\(m\) => m\.initIzgovor\(currentLang, uiChain\)\)/);
   assert.doesNotMatch(app, /^import .*mat\/govor\.js/m);
 });
