@@ -25,6 +25,12 @@ Snov gradimo po delih. Za vsakim delom je kratko vprašanje, s katerim preveriš
 
 **Preveri:** Kaj se zgodi s temperaturo vode, v kateri poteka endotermna reakcija? *Odgovor: zniža se, ker voda odda toploto sistemu.*
 
+Najpomembnejša endotermna reakcija na Zemlji je **fotosinteza**. Rastline iz ogljikovega dioksida in vode naredijo glukozo in kisik:
+
+$$\begin{aligned} &\mathrm{6\,CO_2(g) + 6\,H_2O(l)} \\ &\rightarrow \mathrm{C_6H_{12}O_6(s) + 6\,O_2(g)} \end{aligned}$$
+
+Energijo, ki jo reakcija potrebuje, dobi iz sončne svetlobe, ki jo vpija klorofil. Produkti imajo več shranjene energije kot reaktanti: v glukozi je shranjena energija Sonca. Pri celičnem dihanju v tvojih celicah poteče obratna, eksotermna reakcija in ta energija se sprosti. Koliko energije je to, izračunaš na koncu v »Preveri se«.
+
 :::premisli
 Gorenje vžigalice je eksotermno. Zakaj jo moraš vseeno podrgniti ob škatlico, preden zagori?
 ---
@@ -82,6 +88,26 @@ $\Delta H = +572\,\mathrm{kJ}$. Obratna reakcija ima enako velik $\Delta H$ z na
 **Preveri:** Ali se pri trganju vezi energija sprošča? *Odgovor: ne, porabi se. Sprošča se pri nastajanju vezi.*
 
 V simulaciji spodaj, »Reakcijska entalpija in aktivacijska energija«, izberi najprej gorenje metana, nato razkroj apnenca. Opazuj, v katero smer kaže puščica $\Delta H$ in kakšen predznak ima. Nato vklopi katalizator (snov, ki reakcijo pospeši): »hrib« aktivacijske energije (energije za zagon, kot pri vžigalici) se zniža, $\Delta H$ pa ostane enak.
+
+**7. Standardna tvorbena entalpija.** $\Delta H$ je nekoliko odvisen od tlaka in temperature, zato tabele navajajo vrednosti pri **standardnih pogojih**: $100\,\mathrm{kPa}$ in navadno $25\,^\circ\mathrm{C}$. Znak $^\circ$ ob $\Delta H$ pomeni »standardno«. **Standardno stanje** snovi je njena čista, najstabilnejša oblika pri teh pogojih: kisik kot $\mathrm{O_2(g)}$, ogljik kot grafit $\mathrm{C(s)}$, brom kot $\mathrm{Br_2(l)}$, voda kot $\mathrm{H_2O(l)}$.
+
+**Standardna tvorbena entalpija** $\Delta H_\mathrm{tv}^\circ$ je reakcijska entalpija nastanka **$1\,\mathrm{mol}$ spojine iz elementov** v standardnem stanju (v tujih virih $\Delta H_\mathrm{f}^\circ$). Enota je $\mathrm{kJ/mol}$, na mol nastale spojine. Termokemijska enačba nastanka vode je:
+
+$$\mathrm{H_2(g) + \tfrac{1}{2}\,O_2(g) \rightarrow H_2O(l)}$$
+
+pri čemer je $\Delta H_\mathrm{tv}^\circ(\mathrm{H_2O, l}) = -285{,}8\,\mathrm{kJ/mol}$. Polovični koeficient je tu pravilen: produkt mora biti natanko $1\,\mathrm{mol}$, reaktanti pa samo elementi v standardnem stanju.
+
+Za **element v standardnem stanju** je $\Delta H_\mathrm{tv}^\circ = 0$: iz $\mathrm{O_2(g)}$ nastane $\mathrm{O_2(g)}$, nič se ne spremeni. Druge oblike istega elementa imajo vrednost, različno od nič, na primer ozon $\mathrm{O_3(g)}$ ali diamant.
+
+**Preveri:** Koliko je $\Delta H_\mathrm{tv}^\circ$ za $\mathrm{N_2(g)}$? *Odgovor: $0$, ker je dušik element v standardnem stanju.*
+
+**Standardna reakcijska entalpija** $\Delta H_\mathrm{r}^\circ$ velja za katerokoli reakcijo pri standardnih pogojih, tako kot je zapisana, z vsemi koeficienti. Tvorbena entalpija je njen poseben primer: en sam produkt, $1\,\mathrm{mol}$, iz elementov. Enačba $\mathrm{2\,H_2(g) + O_2(g) \rightarrow 2\,H_2O(l)}$ zato ni tvorbena, ker nastaneta $2\,\mathrm{mol}$ vode. Njena reakcijska entalpija je dvakratnik tvorbene: $2 \cdot (-285{,}8) = -571{,}6$, torej $-571{,}6\,\mathrm{kJ}$, zaokroženo $-572\,\mathrm{kJ}$ kot zgoraj. Tudi gorenje metana ni tvorbena reakcija, ker je metan med reaktanti, ti pa smejo biti le elementi.
+
+Tvorbene entalpije vseh snovi so merjene od istega izhodišča, od elementov z vrednostjo $0$. Zato iz tabele izračunaš reakcijsko entalpijo katerekoli reakcije: vsoto za produkte minus vsoto za reaktante, vsako vrednost pomnoženo s koeficientom $\nu$ iz enačbe.
+
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{produkti}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reaktanti}) \end{aligned}$$
+
+To je ista misel kot formula za $\Delta H$ iz točke 4: tvorbena entalpija je »višina« snovi na energijskem diagramu, merjena od elementov. Koeficient beri kot množino v molih, zato je rezultat v $\mathrm{kJ}$.
 
 ## Rešeni primeri
 
@@ -167,6 +193,26 @@ Koliko je $n(\mathrm{H_2})$ in koliko $m(\mathrm{H_2})$?
 $n = \dfrac{2 \cdot 55}{484}\,\mathrm{mol} \approx 0{,}227\,\mathrm{mol}$ in $m = 0{,}227\,\mathrm{mol} \cdot 2{,}0\,\mathrm{g/mol} \approx 0{,}45\,\mathrm{g}$. Manj kot pol grama vodika sprosti toliko energije kot polna baterija telefona.
 :::
 
+### Primer 5: gorenje metana iz tabele
+
+Iz standardnih tvorbenih entalpij izračunaj standardno reakcijsko entalpijo gorenja metana, pri katerem nastane tekoča voda:
+
+$$\begin{aligned} &\mathrm{CH_4(g) + 2\,O_2(g)} \\ &\rightarrow \mathrm{CO_2(g) + 2\,H_2O(l)} \end{aligned}$$
+
+**Podatki:** $\Delta H_\mathrm{tv}^\circ(\mathrm{CH_4, g}) = -74{,}8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{CO_2, g}) = -393{,}5\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{H_2O, l}) = -285{,}8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{O_2, g}) = 0$ (element v standardnem stanju)
+**Iščemo:** standardno reakcijsko entalpijo $\Delta H_\mathrm{r}^\circ$
+
+:::formula
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{produkti}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reaktanti}) \end{aligned}$$
+:::
+
+**Rešitev:**
+
+1. Produkti, vsak s svojim koeficientom. Voda: $2 \cdot (-285{,}8) = -571{,}6$. Skupaj s $\mathrm{CO_2}$: $-393{,}5 - 571{,}6 = -965{,}1$, torej $-965{,}1\,\mathrm{kJ}$.
+2. Reaktanti: $1 \cdot (-74{,}8) + 2 \cdot 0 = -74{,}8$, torej $-74{,}8\,\mathrm{kJ}$. Kisik je element, zato prispeva nič.
+3. Razlika: $-965{,}1 - (-74{,}8) = -890{,}3$, torej $\Delta H_\mathrm{r}^\circ = -890{,}3\,\mathrm{kJ}$. Pazi na dvojni minus: odšteti negativno število pomeni prišteti.
+4. Odgovor: $\Delta H_\mathrm{r}^\circ = -890{,}3\,\mathrm{kJ}$. Reakcija je eksotermna; pri gorenju $1\,\mathrm{mol}$ metana se sprosti okoli $890\,\mathrm{kJ}$. Metan je glavna sestavina zemeljskega plina.
+
 ## Pogoste napake
 
 - **»Toplota se sprosti, torej je $\Delta H$ pozitiven.«** Predznak opisuje sistem, ne okolice. Sistem je energijo izgubil, zato je pri eksotermni reakciji $\Delta H < 0$. Minus pomeni »odšlo iz sistema«.
@@ -184,6 +230,8 @@ $n = \dfrac{2 \cdot 55}{484}\,\mathrm{mol} \approx 0{,}227\,\mathrm{mol}$ in $m 
 - Obratna reakcija ima nasprotni predznak $\Delta H$.
 - Trganje vezi energijo porabi, nastanek vezi jo sprosti; od razlike je odvisen predznak $\Delta H$.
 - Aktivacijska energija je potrebna za začetek reakcije in ni isto kot $\Delta H$.
+- **Standardna tvorbena entalpija** $\Delta H_\mathrm{tv}^\circ$ velja za nastanek $1\,\mathrm{mol}$ spojine iz elementov v standardnem stanju; za element v standardnem stanju je $0$. Iz tabele:
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{produkti}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reaktanti}) \end{aligned}$$
 
 ## Drugače: Na sliki
 
@@ -210,7 +258,7 @@ Agregatno stanje šteje. Za nastanek **tekoče** vode je $\Delta H = -572\,\math
 
 Iz povprečnih energij vezi ($\mathrm{H{-}H}$ $436\,\mathrm{kJ/mol}$, $\mathrm{O{=}O}$ $498\,\mathrm{kJ/mol}$, $\mathrm{O{-}H}$ $463\,\mathrm{kJ/mol}$) oceniš $\Delta H \approx 1370\,\mathrm{kJ} - 1852\,\mathrm{kJ} = -482\,\mathrm{kJ}$, kar se lepo ujema z izmerjeno vrednostjo za paro. Ocena je le približna, ker so energije vezi povprečja iz različnih molekul.
 
-V tabelah je reakcijska entalpija pogosto podana v $\mathrm{kJ/mol}$, kar pomeni »na mol reakcije«, torej za množine iz enačbe. Pogosto je označena tudi s $\Delta H^\circ$ (standardna reakcijska entalpija), ko velja pri standardnih pogojih.
+V tabelah je reakcijska entalpija pogosto podana v $\mathrm{kJ/mol}$, kar pomeni »na mol reakcije«, torej za množine iz enačbe. Pogosto je označena tudi s $\Delta H^\circ$ ali $\Delta H_\mathrm{r}^\circ$ (standardna reakcijska entalpija, točka 7), ko velja pri standardnih pogojih.
 
 ## Preveri se
 
@@ -272,6 +320,23 @@ V tabelah je reakcijska entalpija pogosto podana v $\mathrm{kJ/mol}$, kar pomeni
 ~ -18,4 | Pri razpadu toploto dovajamo; obratna reakcija ima $\Delta H = +92\,\mathrm{kJ}$, zato je dovedena toplota pozitivna.
 > Razpad je obratna reakcija z $\Delta H = +92\,\mathrm{kJ}$ za $2\,\mathrm{mol}$ $\mathrm{NH_3}$. $n = \dfrac{6{,}8\,\mathrm{g}}{17\,\mathrm{g/mol}} = 0{,}40\,\mathrm{mol}$, $Q = \dfrac{0{,}40}{2} \cdot 92\,\mathrm{kJ} = 18{,}4\,\mathrm{kJ}$.
 
+? Katera termokemijska enačba ponazarja standardno tvorbeno entalpijo etanola $\mathrm{C_2H_5OH(l)}$?
+- $\mathrm{4\,C(s) + 6\,H_2(g) + O_2(g) \rightarrow 2\,C_2H_5OH(l)}$
+~ Nastaneta $2\,\mathrm{mol}$ etanola. Tvorbena entalpija velja za natanko $1\,\mathrm{mol}$ produkta.
+- $\mathrm{2\,C(s) + 6\,H(g) + O(g) \rightarrow C_2H_5OH(l)}$
+~ Prosti atomi H in O niso standardno stanje. Vodik in kisik sta pri $25\,^\circ\mathrm{C}$ dvoatomna plina $\mathrm{H_2(g)}$ in $\mathrm{O_2(g)}$.
++ $\mathrm{2\,C(s) + 3\,H_2(g) + \tfrac{1}{2}\,O_2(g) \rightarrow C_2H_5OH(l)}$
+- $\mathrm{C_2H_5OH(l) + 3\,O_2(g) \rightarrow 2\,CO_2(g) + 3\,H_2O(l)}$
+~ To je gorenje etanola. Pri tvorbeni reakciji je etanol produkt, reaktanti pa so samo elementi.
+> Tvorbena reakcija: $1\,\mathrm{mol}$ spojine nastane iz elementov v standardnem stanju, ogljika kot grafita $\mathrm{C(s)}$, vodika $\mathrm{H_2(g)}$ in kisika $\mathrm{O_2(g)}$. Polovični koeficient je zato dovoljen.
+
+? Izračunaj standardno reakcijsko entalpijo fotosinteze $\mathrm{6\,CO_2(g) + 6\,H_2O(l) \rightarrow C_6H_{12}O_6(s) + 6\,O_2(g)}$. Standardne tvorbene entalpije: $\mathrm{CO_2(g)}$ $-393{,}5\,\mathrm{kJ/mol}$, $\mathrm{H_2O(l)}$ $-285{,}8\,\mathrm{kJ/mol}$, $\mathrm{C_6H_{12}O_6(s)}$ $-1273{,}3\,\mathrm{kJ/mol}$. Rezultat vpiši v kJ.
+= 2802,5 kJ | 2
+~ -2802,5 | Odštel si v napačnem vrstnem redu. Velja »produkti minus reaktanti«; fotosinteza je endotermna, zato je $\Delta H_\mathrm{r}^\circ$ pozitiven.
+~ -594 | Pozabil si koeficiente. Ogljikov dioksid in voda imata v enačbi koeficient $6$.
+~ -5349,1 | Vsoti reaktantov nisi odštel, ampak si jo prištel.
+> Reaktanti: $6 \cdot (-393{,}5) + 6 \cdot (-285{,}8) = -4075{,}8$, torej $-4075{,}8\,\mathrm{kJ}$. Produkti: $-1273{,}3\,\mathrm{kJ}$, kisik prispeva $0$. $\Delta H_\mathrm{r}^\circ = -1273{,}3 - (-4075{,}8) = 2802{,}5$, torej $+2802{,}5\,\mathrm{kJ}$. Fotosinteza je endotermna, energijo ji da sončna svetloba.
+
 :::simboli
 \Delta H | reakcijska entalpija | \Delta H = H(\text{produkti}) - H(\text{reaktanti}) | kJ | velja za množine iz enačbe; $< 0$ eksotermna
 H | entalpija (energija, shranjena v snovi) | | kJ
@@ -280,4 +345,6 @@ n | množina snovi | n = \frac{m}{M} | mol
 \nu | koeficient snovi v enačbi | | – | npr. $2$ pri $\mathrm{2\,H_2}$
 m | masa | m = n \cdot M | g
 M | molska masa | M = \frac{m}{n} | g/mol
+\Delta H_\mathrm{tv} | standardna tvorbena entalpija $\Delta H_\mathrm{tv}^\circ$ | | kJ/mol | nastanek $1\,\mathrm{mol}$ spojine iz elementov; za element v standardnem stanju $0$
+\Delta H_\mathrm{r} | standardna reakcijska entalpija $\Delta H_\mathrm{r}^\circ$ | \Delta H_\mathrm{r}^\circ = \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{produkti}) - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reaktanti}) | kJ | za enačbo, kot je zapisana
 :::

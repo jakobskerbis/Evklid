@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 152 (62,3 %), delno: 67 (27,5 %), manjka: 23 (9,4 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 158 (64,8 %), delno: 64 (26,2 %), manjka: 20 (8,2 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K5, K6, K10 in K12, pred K11 in K13: da 152 (62,3 %), delno 67 (27,5 %), manjka 23 (9,4 %), OŠ 2 (0,8 %).
 Po dopolnitvah K2, K3, K8 in K9, pred K5, K6, K10 in K12: da 143 (58,6 %), delno 74 (30,3 %), manjka 23 (9,4 %), OŠ 4 (1,6 %).
 Po ponovni oceni 10. 12. 2026, pred dopolnitvami K2, K3, K8 in K9: da 138 (56,6 %), delno 78 (32,0 %), manjka 24 (9,8 %), OŠ 4 (1,6 %).
 Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %), manjka 39 (16,0 %), OŠ 4 (1,6 %).
@@ -60,9 +61,9 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.2 Delci (gradniki) snovi | 14 | 14 | 0 | 0 | 0 |
 | 4.3 Povezovanje delcev (gradnikov) | 22 | 9 | 11 | 2 | 0 |
 | 4.4 Množina snovi | 7 | 7 | 0 | 0 | 0 |
-| 4.5 Kemijska reakcija | 18 | 13 | 2 | 3 | 0 |
+| 4.5 Kemijska reakcija | 18 | 18 | 0 | 0 | 0 |
 | 4.6 Raztopine | 11 | 11 | 0 | 0 | 0 |
-| 4.7 Hitrost kemijskih reakcij | 9 | 8 | 1 | 0 | 0 |
+| 4.7 Hitrost kemijskih reakcij | 9 | 9 | 0 | 0 | 0 |
 | 4.8 Kemijsko ravnotežje | 14 | 11 | 3 | 0 | 0 |
 | 4.9 Ravnotežja v vodnih raztopinah | 24 | 21 | 3 | 0 | 0 |
 | 4.10 Reakcije oksidacije in redukcije | 8 | 5 | 2 | 1 | 0 |
@@ -76,11 +77,11 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.18 Organske kisikove spojine | 35 | 14 | 15 | 6 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **152** | **67** | **23** | **2** |
+| **Skupaj** | **244** | **158** | **64** | **20** | **2** |
 
-Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 109, delno 32, manjka 9, OŠ 2 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
-ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 pa sklop 4.6 povsem. Najšibkejši so
+Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 115, delno 29, manjka 6, OŠ 2 (ob prvi oceni da 72, delno 51,
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
+ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 pa sklop 4.7 povsem. Najšibkejši so
 zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
@@ -94,9 +95,6 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 - **4.1** razlikovanje konstante in spremenljivke ter eksperimentalni pogoji (4.1.1); parametri izpostavljenosti
   nevarnim snovem (odmerek, trajanje, pogostost, način vstopa) (4.1.5); pomen LD50 (4.1.6).
 - **4.3** alotropija, diamant in grafit (4.3.19); strukturi NaCl in CsCl (4.3.22).
-- **4.5** standardna tvorbena entalpija elementov in standardno stanje (4.5.13); razlika med standardno tvorbeno in
-  standardno reakcijsko entalpijo (4.5.15); izračun standardne reakcijske entalpije iz tvorbenih entalpij (4.5.16).
-  (Izračun je le v tekmovalnem KEM-TEK-SS/termokemija.)
 - **4.10** Faradayev zakon in izračuni pri elektrolizi (4.10.8).
 - **4.14** hibridizacija ogljikovih atomov (4.14.2) (le v tekmovalnem KEM-TEK-SS/kemijska-vez-in-geometrija-molekul).
 - **4.15** pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji (4.15.4).
@@ -111,7 +109,7 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
   kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi) in 4.2.12 (dopolnitev K3).
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3) ter 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«).
 
 
 ## Po sklopih
@@ -201,12 +199,12 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.5.10 razlikuje eksotermne in endotermne reakcije | `KEM-SS-1/energija-pri-reakcijah` | da |
 | 4.5.11 predznak spremembe entalpije | `KEM-SS-1/energija-pri-reakcijah` | da |
 | 4.5.12 energijske spremembe pri prekinitvi in nastanku vezi | `KEM-SS-1/energija-pri-reakcijah` | da |
-| 4.5.13 standardna tvorbena entalpija elementov, pomen standardnega stanja | – | manjka |
-| 4.5.14 zapiše termokemijsko enačbo za tvorbeno oz. reakcijsko entalpijo | `KEM-SS-1/energija-pri-reakcijah` | delno – termokemijska enačba za reakcijsko entalpijo da; zapis tvorbene reakcije (1 mol produkta iz elementov v standardnem stanju) manjka |
-| 4.5.15 razlika med standardno tvorbeno in standardno reakcijsko entalpijo | – | manjka |
-| 4.5.16 izračuna standardno reakcijsko entalpijo iz standardnih tvorbenih entalpij | – | manjka (le KEM-TEK-SS/termokemija) |
+| 4.5.13 standardna tvorbena entalpija elementov, pomen standardnega stanja | `KEM-SS-1/energija-pri-reakcijah` | da – standardni pogoji in stanje (O₂(g), grafit, Br₂(l)), ΔH_tv° = 0 za elemente, vprašanje o N₂ (dopolnitev K11) |
+| 4.5.14 zapiše termokemijsko enačbo za tvorbeno oz. reakcijsko entalpijo | `KEM-SS-1/energija-pri-reakcijah` | da – H₂ + ½O₂ → H₂O(l), vprašanje o tvorbeni enačbi etanola (dopolnitev K11) |
+| 4.5.15 razlika med standardno tvorbeno in standardno reakcijsko entalpijo | `KEM-SS-1/energija-pri-reakcijah` | da – 2 H₂ + O₂ → 2 H₂O(l) ni tvorbena (−571,6 = 2 · (−285,8)), gorenje kot odgovor, ki ni tvorbena enačba (dopolnitev K11) |
+| 4.5.16 izračuna standardno reakcijsko entalpijo iz standardnih tvorbenih entalpij | `KEM-SS-1/energija-pri-reakcijah`, `KEM-TEK-SS/termokemija` | da – ΔH_r° = Σν·ΔH_tv°(produkti) − Σν·ΔH_tv°(reaktanti), Primer 5 (gorenje metana, −890,3 kJ), vprašanje fotosinteza +2802,5 kJ (dopolnitev K11) |
 | 4.5.17 energijski diagram, odčita aktivacijsko energijo in ΔH | `KEM-SS-1/energija-pri-reakcijah`, `KEM-SS-2/hitrost-reakcij` | da |
-| 4.5.18 gorenje (eksotermno), fotosinteza (endotermna), življenjski primeri | `KEM-SS-1/energija-pri-reakcijah` | delno – gorenje in hladilna obloga da; fotosinteza manjka |
+| 4.5.18 gorenje (eksotermno), fotosinteza (endotermna), življenjski primeri | `KEM-SS-1/energija-pri-reakcijah` | da – gorenje, hladilna obloga, fotosinteza in celično dihanje, vprašanje ΔH fotosinteze (dopolnitev K11) |
 
 ### 4.6 Raztopine
 
@@ -233,7 +231,7 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.7.3 izračuna povprečno hitrost v časovnem intervalu | `KEM-SS-2/hitrost-reakcij` | da |
 | *Vplivi na hitrost* – 4.7.4 vpliv koncentracije, temperature, površine | `KEM-SS-2/hitrost-reakcij` | da |
 | 4.7.5 vpliv katalizatorja na potek reakcije | `KEM-SS-2/hitrost-reakcij` | da – pojma homogena in heterogena kataliza (vsebina) nista poimenovana |
-| 4.7.6 encimi kot biokatalizatorji | `KEM-SS-2/hitrost-reakcij` | delno – dve povedi (katalaza, amilaza) brez primera ali vprašanja; pomen encimov pri biokemijskih reakcijah ni razložen |
+| 4.7.6 encimi kot biokatalizatorji | `KEM-SS-2/hitrost-reakcij` | da – beljakovine, specifičnost, aktivno mesto (ključ in ključavnica), temperaturni in pH optimum, denaturacija, vprašanje o kuhani amilazi (dopolnitev K13) |
 | 4.7.7 avtomobilski katalizator in procesi v njem | `KEM-SS-2/hitrost-reakcij`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – Pt, Pd, Rh, enačbi za CO in NO, vprašanje |
 | *Teorija trkov* – 4.7.8 reakcija kot posledica trkov, aktivacijska energija | `KEM-SS-2/hitrost-reakcij` | da – aktivirani kompleks da; stopnje in mehanizem reakcije (vsebina) le omenjeni |
 | 4.7.9 povezava aktivacijske energije in hitrosti | `KEM-SS-2/hitrost-reakcij` | da |
@@ -667,9 +665,9 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K8 – opravljeno 10. 12. 2026 | `KEM-SS-1/mnozina-snovi` | 4.4.1 | Mr proti M (brez enote, g/mol) iz »Bolj natančno« v razlago, z vprašanjem. | 1 delno | 1 |
 | K9 – opravljeno 10. 12. 2026 | `KEM-SS-1/plini` | 4.4.5 | Odstavek o stisljivosti, difuziji in zapolnitvi prostora, vprašanje v »Preveri se«. | 1 delno | 1 |
 | K10 – opravljeno 10. 12. 2026 | `KEM-SS-1/urejanje-enacb` | 4.5.1, 4.5.2, 4.5.4, 4.5.6 | Snovna sprememba in znaki reakcije, naloga z delčnim prikazom, seznam večatomnih elementov (H₂ … S₈). | 2 delno, 2 OŠ | 4 |
-| K11 | `KEM-SS-1/energija-pri-reakcijah` | 4.5.13, 4.5.14, 4.5.15, 4.5.16, 4.5.18 | Blok o standardni tvorbeni entalpiji, rešeni primer ΔH iz tvorbenih entalpij, fotosinteza; ozadje vaje 7. | 2 delno, 3 manjka | 5 |
+| K11 – opravljeno 10. 12. 2026 | `KEM-SS-1/energija-pri-reakcijah` | 4.5.13, 4.5.14, 4.5.15, 4.5.16, 4.5.18 | Blok o standardni tvorbeni entalpiji, rešeni primer ΔH iz tvorbenih entalpij, fotosinteza; ozadje vaje 7 (kalorimetrični račun Q = m·c·ΔT ni dodan, vaja 7 ostaja »delno«). | 2 delno, 3 manjka | 5 |
 | K12 – opravljeno 10. 12. 2026 | `KEM-SS-1/topnost-in-sestava-raztopin` | 4.6.4, 4.6.11 | Vprašanje o hidrataciji (NaOH se segreje, NH₄NO₃ ohladi) in naloga z delčnim prikazom raztopine. | 2 delno | 2 |
-| K13 | `KEM-SS-2/hitrost-reakcij` | 4.7.6 | Odstavek o encimih (specifičnost, temperatura, pH) z vprašanjem v »Preveri se«. | 1 delno | 1 |
+| K13 – opravljeno 10. 12. 2026 | `KEM-SS-2/hitrost-reakcij` | 4.7.6 | Odstavek o encimih (specifičnost, temperatura, pH) z vprašanjem v »Preveri se«. | 1 delno | 1 |
 | K14 | `KEM-SS-2/kemijsko-ravnotezje` | 4.8.5, 4.8.10, 4.8.11 | Poimenovati homogeno in heterogeno ravnotežje, naloga z delčnim prikazom, primeri iz okolja in organizmov. | 3 delno | 3 |
 | K15 | `KEM-SS-2/elektroliti-in-ionske-reakcije` | 4.9.3, 4.9.22 | Vprašanje z imeni oksokislin, hidrogensoli in hidratov; naloga z delčnim prikazom obarjanja. | 2 delno | 2 |
 | K16 | `KEM-SS-2/sibke-kisline-in-baze` | 4.9.7 | Naloga z delčnim prikazom močne in šibke kisline v »Preveri se«. | 1 delno | 1 |
@@ -683,7 +681,7 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
 | K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10 in K12 (14 postavk), odprtih 14 dopolnitev s 43 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12 in K13 (20 postavk), odprtih 12 dopolnitev s 37 postavkami.
 
 ### b) Nova lekcija
 
@@ -702,13 +700,14 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 152 (stanje po K2, K3, K5, K6, K8, K9, K10, K12) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 152 + 43 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 158 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve: 158 + 37 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
-- Prednost: najprej računski cilji za polo 2 (K11 standardne entalpije, K17 Faradayev zakon), nato kratke dopolnitve,
+- Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon; K11 standardne entalpije opravljeno), nato kratke dopolnitve,
   ki rabijo le vprašanje (K15, K16, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
 - K11: če lekcija `KEM-SS-1/energija-pri-reakcijah` z dopolnitvijo postane predolga, se blok izloči v novo lekcijo
-  `KEM-SS-1/standardne-entalpije` (iste postavke).
+  `KEM-SS-1/standardne-entalpije` (iste postavke). Po dopolnitvi ima lekcija 2806 besed (cilj 1300–2300,
+  `check-lesson.js` opozori); blok je ostal v lekciji.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
