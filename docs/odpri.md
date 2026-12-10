@@ -37,7 +37,7 @@ sredi pogovora pokaže Evklidova orodja.
   preveri koda (`progress.answer`), rezultat gre v napredek in šibke točke. Kdaj inštruktor blok napiše, je v pozivu
   (profil B): ko je učenec razlago razumel ali računsko nalogo rešil (po rešeni nalogi najraje `vaja`), ne v načinu A
   pred rešitvijo trenutne naloge, ne med nalogo s pole, pri isti temi največ enkrat. Gumb je še vedno samo s stikalom
-  `EVKLID_VAJA_PO_RAZLAGI=1` (privzeto izklopljeno; vklop odloči j), brez njega blok ne da gumba. »Nazaj« iz teme
+  `EVKLID_VAJA_PO_RAZLAGI=1` (v kodi privzeto izklopljeno; v produkciji vklopljeno v `render.yaml` od 10. 12. 2026, j-jeva kartica po meritvi `docs/meritve/vaja-po-razlagi-2026-12-10.md`), brez njega blok ne da gumba. »Nazaj« iz teme
   vodi na Učno pot (kot iz laboratorija), ne nazaj v pogovor; pogovor ostane v zgodovini.
 - **Lekcija za prvo vprašanje** (P1-9, del B; j 25. 11. 2026): ko `lessonForQuestion` (server/instruktor/lekcija-za-vprasanje.js)
   najde lekcijo za prvo vprašanje prostega pogovora, dobi inštruktor skrito opombo in aplikacija pod prvim odgovorom
