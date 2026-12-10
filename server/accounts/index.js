@@ -7,7 +7,8 @@ import express from "express";
 import { migrateAccounts } from "./schema.js";
 import { verifyPassword, randomToken, sha256, Sessions, Throttle } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
-import { auditSecret } from "../varnost/crypto-polje.js";
+import { auditSecret, jeProdukcija } from "../varnost/crypto-polje.js";
+import { BRAND } from "../brand.js";
 import { migratePredprijava } from "./predprijava.js";
 import { emailList, privilegedEmail } from "./pilot-meja.js";
 import { createPaidPeriods } from "../placila/placano.js";
@@ -162,7 +163,12 @@ export function mountAccounts(app, store, opts = {}) {
   // Število profilov pri aktivacijski kodi je lastnost kode, ki jo je račun porabil.
   const accessOf = (p) => accessFor(p, Date.now(), p.promo_until ? promo.termsOf(p.id).seats : promoCfg.seats);
 
-  const baseUrl = (req) => (env.EVKLID_BASE_URL || (req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)).replace(/\/$/, "");
+  // Naslov v povezavah e-pošte in plačil. V produkciji brez EVKLID_BASE_URL nikoli iz glave Host (SRV-001: kdor pošlje
+  // tujo glavo Host, bi dobil povezavo za novo geslo na svoj strežnik) in ne localhost (opravila v ozadju), ampak domena.
+  const baseUrl = (req) =>
+    (env.EVKLID_BASE_URL ||
+      (jeProdukcija(env) ? `https://${BRAND.domain}` : req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)
+    ).replace(/\/$/, "");
 
   // --- podatki ---
   // Vroče poizvedbe (pravice in meje se na eno sporočilo inštruktorju izračunajo večkrat: ~340 branj staršev) imajo
