@@ -129,3 +129,19 @@ test("1. pregled: ponovljen pol, drug glagol, robovi in osamljene ničle odvoda,
     ["Določi definicijsko območje funkcije f(x) = log_1(x)", "x > 0", null],
   ]);
 });
+
+test("2. pregled: vrsta sodbe iz razlik na intervalih, skrito definicijsko območje, konstanta z luknjo", () => {
+  preveri([
+    ["Na katerem intervalu narašča f(x) = x^3?", "x ≥ 0", "manjka"],
+    ["Na katerem intervalu narašča f(x) = x^3 - 3x?", "x ≤ -1 ali x > 2", "manjka"],
+    ["Na katerem intervalu narašča f(x) = 3x^4 - 8x^3 + 6x^2?", "-1 < x < 1/2 ali x > 1/2", "odvec"],
+    // vRf krajša »x/(1/x)« in »x^0«: zapis bi skril, da 0 ni v definicijskem območju
+    ["Na katerem intervalu narašča f(x) = x/(1/x)?", "[0, ∞)", null],
+    ["Na katerem intervalu narašča f(x) = x^2·x^0?", "[0, ∞)", null],
+    ["f(x) = 1/(1/x), g(x) = x - 2. Izračunaj (f ∘ g)(2).", "0", null],
+    ["Poišči inverzno funkcijo k f(x) = 3x - 6", "f^{-1}(x) = (x^2 + 6x)/(3x)", null],
+    ["Poišči inverzno funkcijo k f(x) = (2x + 1)/(x - 3)", "y = ((3x + 1)(x + 1))/((x - 2)(x + 1))", null],
+    ["Določi vodoravno asimptoto funkcije f(x) = (-2x + 4)/(-x + 2).", "y = 2", null],
+    ["Določi vodoravno asimptoto funkcije f(x) = (x^2 - 4)/(x^2 + 4).", "y = 1", "enako"],
+  ]);
+});

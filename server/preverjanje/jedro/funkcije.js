@@ -25,7 +25,27 @@ export const LEAN_FUNKCIJE = Object.freeze({
 const F = String.raw`([a-z])\s*\(\s*x\s*\)\s*=\s*`; // »f(x) = «
 const KONEC = String.raw`\s*[.?]?$`;
 const izrazX = (s) => razcleni(zetoni(s), ["x"]);
-const rfX = (s) => vRf(izrazX(s), "x");
+// racionalna funkcija v x; zapis, ki bi pri pretvorbi izgubil definicijsko območje (»x/(1/x)«, »x^0«, »x^-1«),
+// je brez sodbe: vRf krajša in tako skrije luknje
+const imaX = (n) => n.t === "var" || ["a", "b"].some((k) => n[k] && imaX(n[k])) || (n.args || []).some(imaX);
+function brezLukenj(n) {
+  if (n.t === "op" && n.op === "pow" && imaX(n.a) && !(n.b.t === "num" && n.b.q[1] === 1n && n.b.q[0] > 0n)) return false;
+  if (n.t === "op" && n.op === "div" && imaX(n.b) && imaDeljenjeZX(n.b)) return false;
+  return ["a", "b"].every((k) => !n[k] || brezLukenj(n[k])) && (n.args || []).every(brezLukenj);
+}
+const imaDeljenjeZX = (n) => (n.t === "op" && n.op === "div" && imaX(n.b)) || ["a", "b"].some((k) => n[k] && imaDeljenjeZX(n[k])) || (n.args || []).some(imaDeljenjeZX);
+const rfX = (s) => {
+  const n = izrazX(s);
+  if (!brezLukenj(n)) throw Error("zapis skrije definicijsko območje");
+  return vRf(n, "x");
+};
+// imenovalci z x v zapisu (stopnja vsakega imenovalca); za inverzno funkcijo
+const imenovalciX = (n, out = []) => {
+  if (n.t === "op" && n.op === "div" && imaX(n.b)) out.push(stopnja(vRf(n.b, "x").n));
+  for (const k of ["a", "b"]) if (n[k]) imenovalciX(n[k], out);
+  for (const a of n.args || []) imenovalciX(a, out);
+  return out;
+};
 // izraz brez vejic in podpičij (vejica je seznam ali decimalna vejica: brez sodbe)
 const cist = (s) => !/[,;]/.test(s) && s.trim().length > 0;
 
@@ -103,6 +123,8 @@ const PREDLOGE = [
       if (!cist(m[3])) return null;
       const f = rfX(m[3]);
       if (stopnja(f.d) < 1) return null;
+      // konstantna funkcija z luknjo (»(-2x + 4)/(-x + 2)«): asimptota in pol nista enoznačna
+      if (stopnja(f.n) === stopnja(f.d) && f.n.every((c, i) => qzero(qsub(qmul(c, f.d.at(-1)), qmul(f.d[i], f.n.at(-1)))))) return null;
       const polI = /pol/i.test(m[1]), asI = /asimptot/i.test(m[1]);
       let poli = null, asimptota = null;
       if (polI) {
@@ -278,14 +300,21 @@ export function primerjajFunkcijo(naloga, odgovor) {
       // sicer sodba le, ko se množici razlikujeta na intervalu, ne le v posameznih točkah
       const r = primerjajMnozico(f.naloga, iv, "x");
       const celica = (c) => c.levo === null || c.desno === null || JSON.stringify(c.levo) !== JSON.stringify(c.desno);
-      if (r.izid !== "enako" && [...r.manjka, ...r.dodatne].some(celica)) return { izid: r.izid, lean };
+      // vrsta sodbe samo iz razlik na intervalih (posamezna točka ne naredi »oboje«)
+      const M = r.manjka.some(celica), O = r.dodatne.some(celica);
+      if (M || O) return { izid: M && O ? "oboje" : M ? "manjka" : "odvec", lean };
       throw Error("razlika le v točkah");
     }
     case "inverzna": {
       const m = /^\s*(?:f\s*\^\s*\{?\s*-\s*1\s*\}?|f⁻¹|f\s*\^\s*\(\s*-\s*1\s*\))\s*\(\s*x\s*\)\s*=\s*(.+)$|^\s*y\s*=\s*(.+)$/.exec(o);
       // brez oznake le izraz v x (»(x + 6)/3«); »x = (y + 6)/3« ni zapis inverzne funkcije
       if (!m && /[=<>≤≥]/.test(o)) throw Error("oznaka inverzne funkcije");
-      const e = rfX(m ? m[1] ?? m[2] : o);
+      const zapis = m ? m[1] ?? m[2] : o;
+      const e = rfX(zapis);
+      // brez skrite luknje: pri linearni f inverzna nima imenovalca z x, pri lomljeni linearni največ enega linearnega
+      const im = imenovalciX(izrazX(zapis));
+      const lomljena = stopnja(f.f.d) === 1;
+      if (lomljena ? im.length > 1 || im.some((d) => d !== 1) : im.length > 0) throw Error("imenovalec");
       // f(E(x)) = x kot racionalni funkciji
       const fe = rfdiv(rfadd(rfmul(rf(konst(f.f.n[1] || NIC)), e), rf(konst(f.f.n[0] || NIC))), rfadd(rfmul(rf(konst(f.f.d[1] || NIC)), e), rf(konst(f.f.d[0] || NIC))));
       const razlika = rfsub(fe, rf(X));
