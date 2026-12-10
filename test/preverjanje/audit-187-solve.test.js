@@ -22,6 +22,10 @@ test("AUDIT-187: zelo majhno število ni »= 0«, zaokrožitveni ostanek vsote a
   assert.equal(odgovor("e^(-60)"), "\\approx 8{,}757 \\cdot 10^{-27}");
   assert.equal(odgovor("exp(-60)"), "\\approx 8{,}757 \\cdot 10^{-27}"); // napaka zaokroževanja je le pri kotnih funkcijah
   for (const t of ["sin(150°)+cos(120°)", "cos(90°)", "2-sin(30°)*4", "ln(1)"]) assert.equal(odgovor(t), "0", t);
+  // seštevanec, ki ga double ob večjem izgubi, ni »= 1« (prej »1/20! + 1 = 1«, status številsko)
+  for (const [t, a] of [["1/20!+1", "\\approx 1"], ["2 - 1/20!", "\\approx 2"], ["1 + e^(-60)", "\\approx 1"], ["sin(30°)+1/20!", "\\approx 0{,}5"]]) assert.equal(odgovor(t), a, t);
+  assert.equal(odgovor("ln(1+10^(-200))"), null); // prej »0«
+  for (const [t, a] of [["1+cos(90°)", "1"], ["5 + sin(150°)+cos(120°)", "5"], ["3!+1", "7"], ["e^(-60) - e^(-60)", "0"]]) assert.equal(odgovor(t), a, t);
 });
 
 test("AUDIT-187: nedvoumni sosedi ostanejo, kot so bili", () => {
