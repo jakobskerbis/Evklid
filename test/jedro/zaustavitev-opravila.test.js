@@ -1,0 +1,307 @@
+// REV-SRV-001: povezava HTTP in opravilo nimata istega življenjskega cikla (prekinjena povezava, opravilo teče naprej,
+// zapis v bazo, sočasen SIGTERM). REV-SRV-002: poslušalke »close« se na povezavi keep-alive ne kopičijo.
+// server/jedro/zaustavitev.js, server/proces/opravila.js.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import net from "node:net";
+import http from "node:http";
+import v8 from "node:v8";
+import vm from "node:vm";
+import { DatabaseSync } from "node:sqlite";
+import { ustvariZaustavitev, sledenjeZahtevam } from "../../server/jedro/zaustavitev.js";
+import { ustvariOpravila, kotOpravilo, opravila as procesnaOpravila, ZaustavitevVTeku } from "../../server/proces/opravila.js";
+
+const cakaj = (ms) => new Promise((r) => setTimeout(r, ms));
+const tih = { log() {}, error() {}, warn() {} };
+
+function lazenZdravje() {
+  const z = { cista: 0, sesutja: [] };
+  return Object.assign(z, { cistaZaustavitev: () => z.cista++, sesutje: (err, origin) => z.sesutja.push(`${origin}: ${err.message}`) });
+}
+
+async function poslusaj(server) {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return server.address().port;
+}
+
+async function povezi(port) {
+  const sock = net.connect(port, "127.0.0.1");
+  await new Promise((r) => sock.once("connect", r));
+  let prejeto = "";
+  sock.on("data", (d) => (prejeto += d));
+  sock.on("error", () => {});
+  return { sock, prejeto: () => prejeto };
+}
+
+test("REV-SRV-001: prekinjena povezava, opravilo še teče, SIGTERM: zapis v bazo se izvede pred zaprtjem baze, izhod 0", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-opr-"));
+  const db = new DatabaseSync(path.join(dir, "t.db"));
+  db.exec("PRAGMA journal_mode=WAL; CREATE TABLE zapis (x TEXT)");
+  const reg = ustvariOpravila();
+  let zacel;
+  const zacetek = new Promise((r) => (zacel = r));
+  let sprosti;
+  const zunanji = new Promise((r) => (sprosti = r)); // kot klic Stripa, ki traja
+  const napake = [];
+  const server = http.createServer(
+    kotOpravilo(
+      "plačilo",
+      async (_req, res) => {
+        zacel();
+        await zunanji;
+        try {
+          db.prepare("INSERT INTO zapis VALUES ('po klicu')").run();
+        } catch (e) {
+          napake.push(e.message);
+        }
+        res.end("ok");
+      },
+      reg,
+    ),
+  );
+  const port = await poslusaj(server);
+  const zdravje = lazenZdravje();
+  let koda = null;
+  const konec = new Promise((r) => {
+    const z = ustvariZaustavitev({ server, app: { locals: {} }, store: { db }, zdravje, rokMs: 3000, cakajMs: 500, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: reg });
+    globalThis.__z = z;
+  });
+  try {
+    const { sock } = await povezi(port);
+    sock.write("POST /placilo HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n");
+    await zacetek;
+    sock.destroy(); // odjemalec prekine (izguba signala, rok Stripa)
+    await cakaj(30);
+    globalThis.__z.zaustavi("SIGTERM");
+    globalThis.__z.zaustavi("SIGTERM"); // sočasen drugi signal nič ne spremeni
+    await cakaj(150);
+    assert.equal(koda, null, "zaustavitev ne konča, dokler opravilo teče");
+    assert.equal(db.isOpen, true, "baza ostane odprta, dokler opravilo teče");
+    assert.equal(reg.stevilo(), 1);
+    sprosti();
+    await konec;
+    assert.equal(koda, 0);
+    assert.deepEqual(napake, [], "zapis po klicu uspe (baza še odprta)");
+    assert.equal(db.isOpen, false, "baza zaprta po koncu opravila");
+    assert.equal(zdravje.cista, 1);
+    assert.equal(fs.existsSync(path.join(dir, "t.db-wal")), false, "WAL zapisan v bazo");
+    const r = new DatabaseSync(path.join(dir, "t.db"), { readOnly: true });
+    assert.equal(r.prepare("SELECT COUNT(*) AS n FROM zapis").get().n, 1);
+    r.close();
+  } finally {
+    delete globalThis.__z;
+    server.close();
+    if (db.isOpen) db.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("REV-SRV-001: med zaustavitvijo nova zahteva na odprti povezavi keep-alive ne začne opravila (503, Connection: close)", async () => {
+  const reg = ustvariOpravila();
+  let izvedeno = 0;
+  let sprosti;
+  const prvo = new Promise((r) => (sprosti = r));
+  const server = http.createServer(
+    kotOpravilo(
+      "izbris računa",
+      async (req, res) => {
+        izvedeno++;
+        if (req.url === "/prvo") await prvo;
+        res.end("ok");
+      },
+      reg,
+    ),
+  );
+  const port = await poslusaj(server);
+  let koda = null;
+  const konec = new Promise((r) => {
+    globalThis.__z = ustvariZaustavitev({ server, app: { locals: {} }, rokMs: 3000, cakajMs: 500, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: reg });
+  });
+  try {
+    const a = await povezi(port); // povezava z zahtevkom v teku
+    a.sock.write("POST /prvo HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n");
+    const b = await povezi(port); // druga povezava keep-alive, trenutno brez zahtevka
+    b.sock.write("GET /ogrevanje HTTP/1.1\r\nHost: x\r\n\r\n");
+    while (!/ok$/.test(b.prejeto())) await cakaj(5);
+    globalThis.__z.zaustavi("SIGTERM");
+    // Nova zahteva na prvi povezavi (pipelining) med zaustavljanjem.
+    a.sock.write("POST /novo HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n");
+    await cakaj(50);
+    sprosti();
+    await konec;
+    while (!a.sock.destroyed && !/\r\n\r\n.*\r\n\r\n/s.test(a.prejeto())) await cakaj(5);
+    const odg = a.prejeto();
+    assert.match(odg, /^HTTP\/1\.1 200[\s\S]*connection: close/i, "prvi odgovor zapre povezavo");
+    assert.match(odg, /HTTP\/1\.1 503[\s\S]*Retry-After: 60/i, "nova zahteva: 503 z Retry-After");
+    assert.equal(izvedeno, 2, "obdelava nove zahteve se ni začela (ogrevanje + prvo)");
+    assert.equal(koda, 0);
+    a.sock.destroy();
+    b.sock.destroy();
+  } finally {
+    delete globalThis.__z;
+    server.close();
+  }
+});
+
+test("REV-SRV-001: opravilo, ki ob roku ne konča: izhod 1, oznaka teka ostane z razlogom (ni čista zaustavitev)", async () => {
+  const reg = ustvariOpravila();
+  const server = http.createServer();
+  await poslusaj(server);
+  const db = new DatabaseSync(":memory:");
+  const zdravje = lazenZdravje();
+  const dnevnik = [];
+  reg.zacni("kopija v shrambo"); // nikoli ne konča in ne posluša signala
+  let koda = null;
+  await new Promise((r) => {
+    ustvariZaustavitev({ server, app: { locals: {} }, store: { db }, zdravje, rokMs: 60, cakajMs: 60, korakMs: 10, log: { log: (m) => dnevnik.push(m), error: (m) => dnevnik.push(m) }, izhod: (c) => r((koda = c)), opravila: reg }).zaustavi("SIGTERM");
+  });
+  assert.equal(koda, 1);
+  assert.equal(zdravje.cista, 0, "oznaka teka ni pobrisana");
+  assert.equal(zdravje.sesutja.length, 1);
+  assert.match(zdravje.sesutja[0], /^zaustavitev_nepopolna: nedokončana opravila: kopija v shrambo/);
+  assert.equal(db.isOpen, false, "baza je vseeno zaprta (WAL zapisan)");
+  assert.ok(dnevnik.some((m) => /prekinjam klice opravil v teku \(kopija v shrambo/.test(m)), dnevnik.join("\n"));
+  assert.equal(reg.signal.aborted, true, "signal opravil sprožen ob roku");
+});
+
+test("REV-SRV-001: opravilo, ki ob roku posluša signal, konča z obdelavo napake: zaustavitev je čista", async () => {
+  const reg = ustvariOpravila();
+  const server = http.createServer();
+  await poslusaj(server);
+  const zdravje = lazenZdravje();
+  let obdelanaNapaka = false;
+  const delo = reg.sledi("Stripe POST", () => new Promise((_res, rej) => reg.signal.addEventListener("abort", () => rej(reg.signal.reason)))).catch((e) => {
+    obdelanaNapaka = e instanceof ZaustavitevVTeku;
+  });
+  let koda = null;
+  await new Promise((r) => {
+    ustvariZaustavitev({ server, app: { locals: {} }, zdravje, rokMs: 40, cakajMs: 500, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: reg }).zaustavi("SIGTERM");
+  });
+  await delo;
+  assert.equal(obdelanaNapaka, true);
+  assert.equal(koda, 0);
+  assert.equal(zdravje.cista, 1);
+});
+
+test("REV-SRV-001: neuspešno zapiranje baze ni čista zaustavitev (izhod 1, oznaka ostane)", async () => {
+  const server = http.createServer();
+  await poslusaj(server);
+  const zdravje = lazenZdravje();
+  const db = {
+    isOpen: true,
+    close() {
+      throw new Error("database is locked");
+    },
+  };
+  let koda = null;
+  await new Promise((r) => {
+    ustvariZaustavitev({ server, app: { locals: {} }, store: { db }, zdravje, rokMs: 100, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: ustvariOpravila() }).zaustavi("SIGTERM");
+  });
+  assert.equal(koda, 1);
+  assert.equal(zdravje.cista, 0);
+  assert.match(zdravje.sesutja[0], /baza ni zaprta/);
+});
+
+test("REV-SRV-001: rok + čakanje morata biti krajša od SIGKILL na Renderju (30 s)", () => {
+  const server = http.createServer();
+  assert.throws(() => ustvariZaustavitev({ server, app: { locals: {} }, rokMs: 28_000, cakajMs: 2000, opravila: ustvariOpravila() }), /Render SIGKILL/);
+  assert.doesNotThrow(() => ustvariZaustavitev({ server, app: { locals: {} }, rokMs: 25_000, cakajMs: 2000, opravila: ustvariOpravila() }));
+});
+
+test("opravila: med zaustavitvijo se novo opravilo ne začne, nadaljevanje (klic znotraj začetega dela) se; konec je idempotenten", async () => {
+  const reg = ustvariOpravila();
+  const k1 = reg.zacni("a");
+  const k2 = reg.zacni("b");
+  k1();
+  k1(); // drugi konec istega opravila ne pobriše opravila b
+  assert.equal(reg.stevilo(), 1);
+  reg.zapri();
+  assert.throws(() => reg.zacni("c"), ZaustavitevVTeku);
+  await assert.rejects(reg.sledi("c", async () => 1), ZaustavitevVTeku);
+  assert.equal(await reg.sledi("e-pošta", async () => 7, { nadaljevanje: true }), 7);
+  assert.equal(reg.stevilo(), 1);
+  k2();
+  assert.equal(reg.stevilo(), 0);
+  // Zavrnjeno opravilo se tudi odšteje.
+  await assert.rejects(reg.sledi("d", () => Promise.reject(new Error("x")), { nadaljevanje: true }), /x/);
+  assert.equal(reg.stevilo(), 0);
+});
+
+test("procesni register: klic Stripa in pošte šteje kot opravilo (nadaljevanje) in posluša signal zaustavitve", async () => {
+  const { Stripe } = await import("../../server/accounts/stripe.js");
+  const { Mailer } = await import("../../server/accounts/email.js");
+  let med = -1;
+  let signal = null;
+  const fetchFn = async (_url, init) => {
+    med = procesnaOpravila.stevilo();
+    signal = init.signal;
+    return { ok: true, status: 200, json: async () => ({ id: "x" }) };
+  };
+  await new Stripe({ secretKey: "sk_test_x", fetchFn }).request("GET", "/customers/x");
+  assert.equal(med, 1);
+  assert.equal(procesnaOpravila.stevilo(), 0);
+  assert.equal(signal.aborted, false);
+  med = -1;
+  await new Mailer({ apiKey: "re_x", fetchFn, log() {} }).send({ to: "a@b.si", subject: "s", text: "t" });
+  assert.equal(med, 1);
+  assert.equal(procesnaOpravila.stevilo(), 0);
+});
+
+test("REV-SRV-002: 2.000 zahtev na eni povezavi keep-alive: ena poslušalka »close«, odgovori se sprostijo", async () => {
+  const server = http.createServer((_req, res) => res.end("ok"));
+  const sledenje = sledenjeZahtevam(server);
+  let vticnica = null;
+  server.on("connection", (s) => (vticnica = s));
+  const port = await poslusaj(server);
+  const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+  const zahteva = () =>
+    new Promise((r, j) => {
+      http.get({ port, host: "127.0.0.1", agent, path: "/" }, (res) => {
+        res.resume();
+        res.on("end", r);
+      }).on("error", j);
+    });
+  const N = 2000;
+  // Šibke reference na odgovore: ko so končani, jih sledenje ne sme več držati (spomin).
+  const refs = [];
+  server.on("request", (_req, res) => refs.length < 200 && refs.push(new WeakRef(res)));
+  for (let i = 0; i < N; i++) await zahteva();
+  try {
+    assert.ok(vticnica, "ena sama povezava");
+    assert.equal(sledenje.odprtih(), 0);
+    const n = vticnica.listenerCount("close");
+    assert.ok(n <= 3, `poslušalk »close« na povezavi: ${n} (prej ena na zahtevek)`);
+    v8.setFlagsFromString("--expose-gc");
+    const gc = vm.runInNewContext("gc");
+    for (let i = 0; i < 3; i++) {
+      gc();
+      await cakaj(10);
+    }
+    const zivih = refs.filter((r) => r.deref()).length;
+    assert.ok(zivih <= 2, `končanih odgovorov še v pomnilniku: ${zivih} od ${refs.length}`);
+  } finally {
+    agent.destroy();
+    server.close();
+  }
+});
+
+test("REV-SRV-002: pipelining in prekinjena povezava: zahtevki v vrsti se odštejejo, ko se povezava zapre", async () => {
+  let drzi;
+  const server = http.createServer((req, res) => {
+    if (req.url === "/1") drzi = res; // prvi ne odgovori
+    else res.end("ok");
+  });
+  const sledenje = sledenjeZahtevam(server);
+  const port = await poslusaj(server);
+  const { sock } = await povezi(port);
+  sock.write("GET /1 HTTP/1.1\r\nHost: x\r\n\r\nGET /2 HTTP/1.1\r\nHost: x\r\n\r\nGET /3 HTTP/1.1\r\nHost: x\r\n\r\n");
+  while (!drzi) await cakaj(5);
+  assert.ok(sledenje.odprtih() >= 1);
+  sock.destroy();
+  for (let i = 0; i < 100 && sledenje.odprtih(); i++) await cakaj(5);
+  assert.equal(sledenje.odprtih(), 0);
+  server.close();
+});

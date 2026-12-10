@@ -5,6 +5,7 @@ import { buildWeeklyReport, weekKey } from "./weekly.js";
 import { buildGoalReminder, reminderDays, ljNow, vadilDanes } from "./goal-reminder.js";
 import { eraseAccount } from "./izbris.js";
 import { runInactive, neaktivniVklopljeni } from "./neaktivni.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 export function namestiPorocila(app, ctx) {
   const {
@@ -29,13 +30,13 @@ export function namestiPorocila(app, ctx) {
 
   app.get("/api/account/weekly-report/preview", (req, res) => res.type("html").send(reportFor(req.parent, req).html));
 
-  app.post("/api/account/weekly-report/send", async (req, res) => {
+  app.post("/api/account/weekly-report/send", kotOpravilo("poročilo", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
     const ok = await sendMail(p.email, reportMail(p, req));
     res.status(ok ? 200 : 502).json(ok ? { ok: true, dev: !mailer.enabled } : { error: "Pošiljanje ni uspelo." });
-  });
+  }));
 
   async function sendWeeklyAll(now = new Date()) {
     const period = weekKey(now);

@@ -1,5 +1,6 @@
 // Pošiljanje e-pošte prek Resend. Brez ključa se sporočilo izpiše v dnevnik (razvoj).
 import { BRAND } from "../brand.js";
+import { opravila, rokKlica } from "../proces/opravila.js";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -26,12 +27,12 @@ export class Mailer {
     }
     let res;
     try {
-      res = await this.fetch("https://api.resend.com/emails", {
+      res = await opravila.sledi("e-pošta", () => this.fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: this.from, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
-        signal: AbortSignal.timeout(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7)
-      });
+        signal: rokKlica(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7); rok zaustavitve
+      }), { nadaljevanje: true }); // REV-SRV-001: tudi pošta po odgovoru (npr. potrdilo nakupa) se pošlje pred zaustavitvijo
     } catch (err) {
       this.failed(`omrežje: ${err.message}`);
       throw err;
