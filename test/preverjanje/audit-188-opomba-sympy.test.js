@@ -20,8 +20,15 @@ test("AUDIT-188: sodba SymPy brez naloge za reševalnik dobi opombo, ko jo inšt
   assert.equal(verdictNoteSafe("Ne, to ni prav. Preveri še enkrat.", napaka, { prevTutor, taskMsg, pre: null }), false);
 });
 
+test("AUDIT-188: hipotetično vprašanje inštruktorja ostane brez opombe (pregled)", () => {
+  const taskMsg = "Razstavi x^2 - 6x + 8";
+  for (const prevTutor of ["Kaj bi dobil, če bi bilo zadnje število devet?", "Kaj bi dobil, če bi bil pred šest iks plus?", "Kaj bi dobil, če bi bila na mestu dvojke trojka?", "What would you get if the last number were nine?", "Recimo, da je zadnje število devet. Kaj dobiš?", "Zamenjaj šest z devet. Kaj dobiš?", "Kaj dobiš za devet?"]) {
+    assert.equal(verdictNoteSafe("Da, pravilno! Kaj narediš naprej?", napaka, { prevTutor, taskMsg, pre: null }), false, prevTutor);
+  }
+});
+
 test("AUDIT-188: brez opombe, ko sporočilo z nalogo nalogo spreminja ali naloge ni", () => {
-  for (const taskMsg of ["", "Oprosti, mislil sem (2a - 5)^2 - (a + 1)(a - 1)", "Kaj pa (2a - 3)^2?", "V knjigi piše (3a - 2)^2, ne (2a - 3)^2", "Namesto 3 vzemi 5."]) {
+  for (const taskMsg of ["", "Oprosti, mislil sem (2a - 5)^2 - (a + 1)(a - 1)", "Kaj pa (2a - 3)^2?", "V knjigi piše (3a - 2)^2, ne (2a - 3)^2", "Namesto 3 vzemi 5.", "Ups, narobe sem napisal. Razstavi x^2 - 6x + 9"]) {
     assert.equal(verdictNoteSafe("Da, pravilno!", napaka, { prevTutor: "Kaj dobiš?", taskMsg, pre: null }), false, taskMsg);
   }
 });

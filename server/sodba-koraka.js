@@ -857,7 +857,8 @@ const firstSentence = (s) => (/^[\s\S]{0,240}?(?:[.!?](?=\s|$)|\n|$)/.exec(Strin
  * pravilna zavrnitev in opomba bi le razkrila rešitev (pregled A, 7f565d941). Vprašanje-predlog in zavrnjen pravilen
  * korak že zahtevata izrecen začetek.
  */
-const NALOGA_SPREMENJENA = /(?<!\p{L})(?:kaj pa|kaj če|če bi|namesto|vzemi|vzemimo|zamenj\p{L}*|spremen\p{L}*|recimo|denimo|potem pa|nato pa|pa še|oprosti|pardon|popravek|popravi\p{L}*|mislil\p{L}*|pomotoma|prepisal\p{L}*|v knjigi|what if|instead|suppose|sorry|actually)(?!\p{L})/iu;
+const TUTOR_HIPOTEZA = /(?<!\p{L})(?:če bi|ko bi|bi (?:dobil|dobila|dobili|bil|bila|bilo|bili|bile)|kaj pa|kaj če|recimo|denimo|namesto|vzemi\p{L}*|predpostav\p{L}*|naj bo|zamenja\p{L}*|spremen\p{L}*|nadomest\p{L}*|would|were|if|suppose|what if|instead|let)(?!\p{L})/iu;
+const NALOGA_SPREMENJENA = /(?<!\p{L})(?:kaj pa|kaj če|če bi|namesto|vzemi|vzemimo|zamenj\p{L}*|spremen\p{L}*|recimo|denimo|potem pa|nato pa|pa še|oprosti|pardon|popravek|popravi\p{L}*|mislil\p{L}*|pomotoma|prepisal\p{L}*|v knjigi|ups|narobe sem|pravzaprav|zmotil\p{L}*|tipkarsk\p{L}*|what if|instead|suppose|sorry|actually)(?!\p{L})/iu;
 export function verdictNoteSafe(answer, verdict, { prevTutor = "", taskMsg, pre } = {}) {
   if (!verdict || verdict.quiet || !verdictIgnored(answer, verdict)) return false;
   // Opomba le, ko je prejšnji inštruktorjev odgovor navadno vprašanje (»Kaj dobiš za x?«, »Koliko je x?«): brez
@@ -882,8 +883,11 @@ export function verdictNoteSafe(answer, verdict, { prevTutor = "", taskMsg, pre 
     if (taskMsg !== undefined && (verdict.vir === "sympy" && !pre ? !String(taskMsg).trim() || NALOGA_SPREMENJENA.test(taskMsg) : taskModified(taskMsg, pre))) return false;
     if (verdict.turns != null && verdict.turns > 2) return false;
     if (verdict.bareClaim === false) return false;
-    // Sodba SymPy sama presodi inštruktorjevo vprašanje (sodba-cas.js: vprasanjeInstruktorja, neutralnaPredpona, del naloge)
-    // in brez razumljenega vprašanja ne sodi; to pravilo velja za sodbe proti nalogi in zadnji enačbi (AUDIT-188).
+    // Sodba SymPy sama presodi inštruktorjevo vprašanje (sodba-cas.js: vprasanjeInstruktorja, neutralnaPredpona, del naloge),
+    // zapisa, števk in dolžine zato tu ne štejemo; hipotetičnega vprašanja z besedo (»Kaj bi dobil, če bi bilo zadnje število
+    // devet?«) pa ne prepozna vedno, zato tisto ostane brez opombe (AUDIT-188, pregled).
+    // Vrstilni števniki (»prvo koordinato«, »drugo osnovo«, »dvojni kot«) niso vrednost v vprašanju.
+    if (prev && verdict.vir === "sympy" && (TUTOR_HIPOTEZA.test(prev) || NUMBER_WORD.test(prev.replace(/(?<!\p{L})(?:prv|drug|tretj|četrt|dvojn|first|second|third|fourth|double)\p{L}*/giu, " ")))) return false;
     if (prev && verdict.vir !== "sympy" && (/\d|\$/.test(prev) || NUMBER_WORD.test(prev) || TUTOR_MOVE.test(prev) || /[.!?;]\s+\S/.test(prev) || prev.split(/\s+/).length > 6)) return false;
   }
   if (verdict.asked || !verdict.wrong) return true;
