@@ -186,7 +186,8 @@ export function verigaOdgovora(odgovor) {
 const STEVILO = String.raw`(?<![\w.,√^/])\d+(?:[.,]\d+)?(?:\/\d+)?`;
 const NEPORACUNANO = [
   /\(\s*-?\d+(?:[.,]\d+)?(?:\s*[/+\-·*:^]\s*-?\d+(?:[.,]\d+)?)+\s*\)/, // »4/(1/2)«: oklepaj s samim računom
-  new RegExp(String.raw`${STEVILO}\s*[+\-·*:]\s*\(?\s*-?\d+(?:[.,]\d+)?(?![\w.,√π(^\d])`), // »3 + 6«, »3·7«, »(3 - 1)«
+  // drugi člen brez oklepaja: »10*(5x + 2)^1« ni račun s samimi števili (oklepaj s samim računom ujame vrstica zgoraj)
+  new RegExp(String.raw`${STEVILO}\s*[+\-·*:]\s*-?\d+(?:[.,]\d+)?(?![\w.,√π(^\d])`), // »3 + 6«, »3·7«, »(3 - 1)«
   /(?<![\w^])\d+(?:[.,]\d+)?\s*\^\s*\(?\s*-?\d/, // »3^2« (potenca števila)
   /\d\s*[·*]\s*(?:π|√|sqrt)|(?:π|\))\s*[·*]\s*\(?\d/, // »4·π«, »π·3«, »(…)·2«
 ];

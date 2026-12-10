@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { sodbaBesedila } from "../../server/preverjanje/jedro/razvrsti.js";
-import { preoblikuj, besedilna, verigaOdgovora } from "../../server/preverjanje/jedro/predloge.js";
+import { preoblikuj, besedilna, verigaOdgovora, neporacunano } from "../../server/preverjanje/jedro/predloge.js";
 
 const izid = (n, o) => sodbaBesedila(n, o)?.izid ?? null;
 
@@ -185,4 +185,13 @@ test("pregled 3: neporačunan račun s pravo vrednostjo (brez verige) ni »pravi
     ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "(x - 1)^2 + (y + 2)^2 = 3^2"],
   ];
   for (const [n, o] of ENAKO) assert.equal(izid(n, o), "enako", `${n} | ${o}`);
+});
+
+test("neporačunano: zmnožek števila z oklepajem, v katerem je spremenljivka, ni račun s samimi števili (skener odvod2)", () => {
+  assert.equal(neporacunano("10*(5*x+2)^1"), false);
+  assert.equal(neporacunano("16*(4*x+2)^3"), false);
+  assert.equal(neporacunano("3·(x - 1)"), false);
+  assert.equal(neporacunano("k = (3 - 1)/(4 - 2)"), true);
+  assert.equal(neporacunano("S = 3 + 6"), true);
+  assert.equal(sodbaBesedila("Odvajaj f(x) = (5*x+2)^2.", "10*(5*x+2)^1")?.izid, "enako");
 });
