@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { checkArithmetic } from "../../server/lesson-math.js";
 import { codeFindings, presolve, solverValues } from "../../server/live-check.js";
+import { valueTex } from "../../server/preverjanje/besedilo-trditev.js";
 
 test("AUDIT-186: račun s piko za tisočice in decimalno vejico", () => {
   for (const a of ["Izračunajmo: $1.234{,}5 \\cdot 3 = 3500$.", "Izračunajmo: $1.234,5 \\cdot 3 = 3500$."]) {
@@ -22,6 +23,12 @@ test("AUDIT-186: vrednost neznanke s piko za tisočice", () => {
   assert.deepEqual(solverValues("x = 1.234{,}5"), [{ v: "x", x: 1234.5 }]);
   const q = "Reši enačbo 2x = 2469.";
   const pre = presolve(q, { first: true });
-  assert.match(codeFindings("Rešitev je $x = 1.240{,}5$.", pre, q).issue || "", /correct solution/);
+  const f = codeFindings("Rešitev je $x = 1.240{,}5$.", pre, q);
+  assert.match(f.issue || "", /correct solution/);
+  // opomba ne kaže »1,240,5« (pregled)
+  assert.doesNotMatch(JSON.stringify(f.fact || {}), /1\{,\}240/);
+  assert.equal(valueTex("1.240{,}5"), "1.240{,}5");
+  assert.equal(valueTex("1.240,5"), "1.240{,}5");
+  assert.equal(valueTex("2.5"), "2{,}5");
   assert.equal(codeFindings("Rešitev je $x = 1.234{,}5$.", pre, q).issue, null);
 });
