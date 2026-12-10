@@ -169,6 +169,7 @@ export function mountAccounts(app, store, opts = {}) {
     (env.EVKLID_BASE_URL ||
       (jeProdukcija(env) ? `https://${BRAND.domain}` : req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)
     ).replace(/\/$/, "");
+  if (jeProdukcija(env) && !env.EVKLID_BASE_URL) log.warn?.(`[evklid] EVKLID_BASE_URL ni nastavljen: povezave v e-pošti in plačilih kažejo na https://${BRAND.domain}`);
 
   // --- podatki ---
   // Vroče poizvedbe (pravice in meje se na eno sporočilo inštruktorju izračunajo večkrat: ~340 branj staršev) imajo

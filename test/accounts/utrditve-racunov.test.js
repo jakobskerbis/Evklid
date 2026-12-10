@@ -25,14 +25,16 @@ const surova = (base, pot, { host, body, cookie = "" }) =>
 const zadnjaPosta = (calls) => calls.filter((c) => c.host === "api.resend.com").at(-1)?.body;
 
 test("SRV-001: v produkciji brez EVKLID_BASE_URL povezava za novo geslo ne vzame tuje glave Host", async () => {
+  const opozorila = [];
   await withAccounts({ RENDER: "true", EVKLID_BASE_URL: "" }, async ({ base, calls }) => {
+    assert.ok(opozorila.some((m) => /EVKLID_BASE_URL ni nastavljen/.test(m)), "ob zagonu opozori");
     const pred = calls.length;
     assert.equal(await surova(base, "/api/auth/forgot", { host: "zlobni.example", body: { email: "meja@x.si" } }), 200);
     assert.ok(calls.length > pred, "pošta za novo geslo je poslana");
     const posta = JSON.stringify(zadnjaPosta(calls));
     assert.doesNotMatch(posta, /zlobni\.example/);
     assert.match(posta, /https:\/\/evklid\.app\/\?reset=/);
-  });
+  }, { log: { error() {}, warn: (m) => opozorila.push(m) } });
 });
 
 test("SRV-001: z EVKLID_BASE_URL velja ta naslov; razvoj brez njega ostane na naslovu zahteve", async () => {

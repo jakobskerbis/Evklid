@@ -32,12 +32,12 @@ export function namestiPorocila(app, ctx) {
 
   // Ročno pošiljanje poročila: vsak klic je e-pošta, zato meja na račun (SRV-002: brez nje je en račun lahko porabil
   // kvoto pošiljanja za vse, tudi za potrditve in nova gesla).
-  const rocnoPorocilo = new Throttle(3, 24 * 3600000, { maxKeys: 5000 });
+  const rocnoPorocilo = new Throttle(3, 24 * 3600000);
   app.post("/api/account/weekly-report/send", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
-    if (rocnoPorocilo.blocked(p.id)) return res.status(429).json({ error: "Poročilo si danes že poslal trikrat. Poskusi jutri." });
+    if (rocnoPorocilo.blocked(p.id)) return res.status(429).json({ error: "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." });
     rocnoPorocilo.fail(p.id);
     const ok = await sendMail(p.email, reportMail(p, req));
     res.status(ok ? 200 : 502).json(ok ? { ok: true, dev: !mailer.enabled } : { error: "Pošiljanje ni uspelo." });
