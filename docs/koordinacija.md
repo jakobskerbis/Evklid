@@ -46,6 +46,8 @@ Profil je račun Claude, nit je seja. »potrdi« pomeni, da zapis ni preverjen i
 | A | Dokončaj modularizacijo in varnost strežnika | strežnik, kopije, prijave, transakcije |
 | A | Kritično oceni prenovo v Evklid 2.0 | model znanja, faza 2 (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) |
 | A | Dvigni celoten Evklid na 9,5 | načrt 77 izboljšav, register 150 meril (`docs/kakovost/`), register revizije (`docs/revizija/register.md`) in živi del te plošče |
+| A | Preveri pripravljenost za zaprt pilot | `docs/pilot-pripravljenost.md`, generalna vaja, začetek pilota |
+
 Nova nit se vpiše sem s PR. Končana nit ostane v tabeli do naslednjega čiščenja plošče.
 
 ## 3. Lastništvo datotek
@@ -61,7 +63,7 @@ Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v živem
 | `server/racun.js` (blok RACUN) | Dvigni kakovost AI-inštruktorja na 8,8 (profil A) | register AUDIT-118; prevzem 2. 12. (j) |
 | `public/scan/*`, `server/scan.js` | Naredi skener zanesljiv (profil A) | register AUDIT-127–129, 182, 183 |
 | `server/cas.js` | profil A (preverjanje); potrdi | iz najav v #539, ne iz odločitve |
-| `docs/revizija/register.md` | nit »Dvigni celoten Evklid na 9,5« zapira vrstice (P1 šele po potrditvi ChatGPT); vsak sme dodati vrstico | `docs/pilot-pripravljenost.md` §2; prevzem 2. 12. (j) |
+| `docs/revizija/register.md` | nit »Dvigni celoten Evklid na 9,5« vodi vrstice; vsak sme dodati vrstico | `docs/pilot-pripravljenost.md` §2; prevzem 2. 12. (j) |
 | `docs/pilot-pripravljenost.md` | nit »Preveri pripravljenost za zaprt pilot« (profil A) | #1258; prevzem 2. 12. (j) |
 | `docs/kakovost/*`, `scripts/meritve/merila-150.mjs` | nit »Dvigni celoten Evklid na 9,5«; vsaka nit sme popraviti »Status« in »Povezano« svojih meril | #1452 |
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih | CLAUDE.md |
