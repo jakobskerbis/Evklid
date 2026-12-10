@@ -1,3 +1,5 @@
+// Prvi uvoz: prestar Node ustavi zagon z jasnim sporočilom (REV-SRV-004, server/proces/razlicica-node.js).
+import "./proces/preveri-node.js";
 import "./env.js";
 import path from "node:path";
 import { openDb } from "./db.js";
