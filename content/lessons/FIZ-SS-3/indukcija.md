@@ -333,7 +333,7 @@ V drugem intervalu je polje največje, napetosti pa ni. Tudi tu šteje le spreme
 B | gostota magnetnega polja | | T
 S | ploščina zanke (ovoja) | S = \pi r^2 | m^2 | za krožno zanko
 r | polmer zanke | | m
-U_i | inducirana napetost | U_i = N \frac{\Delta \Phi}{\Delta t} | V | priloga: U_i = −ΔΦ/Δt; palica: U_i = lvB
+U_i | inducirana napetost | U_i = N \frac{\Delta \Phi}{\Delta t} | V | na prilogi z minusom (Lenzovo pravilo); za palico na tirnicah $U_i = lvB$
 N | število ovojev | | –
 \Delta \Phi | sprememba pretoka skozi en ovoj | \Delta \Phi = S\,\Delta B | V\,s
 \Delta B | sprememba gostote polja | | T
