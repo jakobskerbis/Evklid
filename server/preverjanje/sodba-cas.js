@@ -16,7 +16,7 @@ import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
-import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis } from "./naloga.js";
+import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto } from "./naloga.js";
 import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
@@ -1503,7 +1503,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
       if (looksLikeTask(earlier[i])) return null;
     }
   }
-  if (!n?.vrsta) return null;
+  if (!n?.vrsta || earlier.slice(0, -1).some((m) => !predNalogoCisto(m, looksLikeTask))) return null;
   const v = await sodbaCas(text, { n, prevTutor: prevTutorText, pre: firstPre, cas });
   return { verdict: v && v.sodba !== null ? oznaciVprasanje(v, text) : null, meritev: v, prvo: false, taskMsg: naloga, pre: firstPre };
 }

@@ -337,6 +337,17 @@ const NALOGA_DVOUMNA = /[→⇒⟹]|=>|\/\s*[-+−·:*×/]|\/\s*\(\s*[-+−]\s*\
 export const presledekMedStevili = (t) => /\d[ \t]+\d/.test(String(t).replace(/(?<![\d.,])\d{1,3}(?:[ \t]\d{3})+(?:,\d+)?(?![\d.,])/g, "N").replace(/(?<!\p{L})od\s+\S+\s+do\s+[-+]?[\d.,]+|_\s*\{?[\d.,]+\}?/giu, "M"));
 // zapis z dvema branjema (»2^3^2«, »e^x^2«, »log_2 8^2«, »6 ÷ 2(1 + 2)«, »12x^2 : 4x«, »sin x^2«, »ln e^2«): brez sodbe (petindvajseti pregled)
 export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([^()]*\))\s*\^|(?<!\p{L})(?:sin|cos|tg|tan|ctg|cot|ln|log|lg)\s*(?:_\s*(?:\{[^{}]*\}|[\d.,]+|[a-z]))?\s*[a-z\d]+\s*\^|\^[a-z][-+]\d|(?:÷|(?:[\d)²³]|(?<!\p{L})[a-z])\s*:)\s*\d+(?:[.,]\d+)?\s*[a-zA-Z(√π]/u.test(String(t));
+// Učenčevo sporočilo PRED nalogo (sodimo le, ko je naloga zadnje sporočilo): pogoj ali navodilo (»Rešujemo v N.«,
+// »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun
+// brez neenakosti in besed ali pozdrav iz zaprtega seznama (sedemindvajseti pregled).
+const POGOJ_BESEDE = /(?<!\p{L})(?:naravn|cel[aeiou]?h?(?!\p{L})|celoštevil|pozitiv|negativ|kompleks|realn|pogoj|interval|decimal|zaokro|ulom|stopinj|radian|oblik|vedno|vse|množic|natančn|rezultat|rešitev|rešitve|zapiši|piši|uporab|potrebuj|točk|delamo|rešuj|rešujemo|mora|odstot|enot)|(?<!\p{L})(?:samo|le|brez|kot|v\s+[NZQRC])(?!\p{L})|[ℕℤℚℝℂ]/iu;
+const POZDRAV = /^(?:živjo|zdravo|pozdravljen\p{L}*|hej|hvala|ok|okej|oke|ja|da|aha|razumem|super|prav|lepo|dobro|odlično|naprej|imam|eno|vprašanje|pomagaj|pomoč|mi|prosim|lahko|in|še|naloga|nalogo|imam|test|jutri|danes|kontrolno|kontrolna|maturo|matura|vadim|učim|zdaj|spet|tole)$/iu;
+export function predNalogoCisto(m, looksLikeTask) {
+  const t = izTeX(String(m || ""));
+  if (/[<>≤≥≠∈]/.test(t) || POGOJ_BESEDE.test(t)) return false;
+  if (prepoznajNalogo(t)?.vrsta || looksLikeTask(m)) return true;
+  return (t.match(/\p{L}{2,}/gu) || []).every((w) => POZDRAV.test(w) || /^(?:sin|cos|tg|tan|ln|log|lg|sqrt|pi)$/i.test(w));
+}
 export function prepoznajNalogo(text) {
   if (ARG_DVOUMEN.test(izTeX(String(text || ""))) || NALOGA_DVOUMNA.test(izTeX(String(text || "")))) return null;
   // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
@@ -344,6 +355,8 @@ export function prepoznajNalogo(text) {
   // številki s presledkom (»2x = 1 0«, »3 4 + 1«): produkt ali tipkarska napaka (petindvajseti pregled)
   if (/∫\s*_/.test(izTeX(String(text || ""))) || dvoumenZapis(izTeX(String(text || "")))) return null;
   const out = prepoznajNalogoZapis(text);
+  // neznanka z ali w (v šoli kompleksno število) ali n, k (naravno ali celo število): worker rešuje v realnih (sedemindvajseti pregled)
+  if (out && /enacba|sistem/.test(out.vrsta || "") && [out.x, ...(out.vars || [])].some((v) => ["n", "k", ...(out.vrsta === "sistem" ? [] : ["z", "w"])].includes(v))) return null;
   if (out && ["izraz", "vrednost", "razstavi"].includes(out.vrsta) && ENOTA_V_RACUNU.test(izTeX(String(text || "")))) return null;
   return out;
 }

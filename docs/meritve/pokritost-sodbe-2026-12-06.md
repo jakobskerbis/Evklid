@@ -451,6 +451,21 @@ računa (»$2^$3«), nima sodbe; »povprečna vrednost« je druga količina. Po 
 7–25 brez nove lažne potrditve. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano
 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Sedemindvajseti neodvisni pregled (Opus): 4.216 primerov
+
+Prejšnji popravki zdržijo; 0 lažnih zavrnitev od 989 pravilnih (pričakovano 0). 89 lažnih potrditev je imelo dva vzroka:
+(1) pogoj ali navodilo v učenčevem sporočilu PRED nalogo (»Enačbe rešujemo v množici naravnih števil.«, »Pogoj: x > 0«,
+»Rezultat mora biti v obliki ulomka.«, »Rešitev zapiši v stopinjah.«) se je prezrlo; (2) neznanka z ali w (v šoli
+kompleksno število) se je reševala v realnih številih (»z^3 = 1« → »z = 1« pravilno). Popravek: v poznejšem sporočilu
+morajo biti vsa učenčeva sporočila pred nalogo druga naloga brez pogoja, račun brez neenakosti in besed ali pozdrav iz
+zaprtega seznama, drugače brez sodbe; enačba z neznanko z, w (kompleksno) ali n, k (naravno ali celo število) nima sodbe.
+Po popravku na njegovih primerih: 12 potrditev od 3.231 napačnih, vse po oceni pregledovalca pravilne vrednosti
+(»x = 2, x = 2« pri linearni enačbi, »x = 3, mislim«, »6.«; pričakovano 0 resničnih; manjše je boljše), 0 lažnih
+zavrnitev od 990 pravilnih, 495 pravilnih potrjenih (večje je boljše). Pregledi 7–26 brez nove lažne potrditve.
+Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 51/300;
+povsod 0 lažnih potrditev in 0 lažnih zavrnitev. Ostaja: pogoj, ki ga je inštruktor povedal v starejšem sporočilu,
+koda ne vidi (vidi le zadnje inštruktorjevo sporočilo).
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

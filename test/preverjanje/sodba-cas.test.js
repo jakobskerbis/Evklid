@@ -817,3 +817,14 @@ test("šestindvajseti pregled: logaritem z osnovo in potenco, deljenje pred prod
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Pretvori 6,75 m v mm.\nRešitev: 6,75 m = 6750 mm ok?")), "pravilno");
 });
+
+test("sedemindvajseti pregled: pogoj v učenčevem sporočilu pred nalogo, neznanka z, w, n, k", { skip }, async () => {
+  const nePravilno = [
+    pogovor(["Enačbe rešujemo v množici naravnih števil.", "Reši x^2 - x - 6 = 0."], "x = 3, x = -2"), pogovor(["Pogoj: x > 0", "Reši enačbo x^2 = 4."], "x = 2, x = -2"),
+    pogovor(["Rezultat mora biti v obliki ulomka.", "Izračunaj 0,25 + 0,5."], "0,75"), pogovor(["Rešitev zapiši v stopinjah.", "Reši enačbo sin x = 1/2."], "π/6"),
+    prvo("Reši enačbo z^3 = 1. Dobila sem z = 1."), kasneje("Reši enačbo z^4 = 16.", "z = 2, z = -2"), kasneje("Reši enačbo n^2 - n - 6 = 0.", "n = 3, n = -2"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  assert.equal(vrsta(await pogovor(["Živjo", "Imam test jutri", "Reši enačbo 3x - 7 = 11."], "x = 6")), "pravilno");
+  assert.equal(vrsta(await pogovor(["Reši enačbo 2x = 4.", "x = 2", "Reši enačbo 3x - 7 = 11."], "x = 6")), "pravilno");
+});
