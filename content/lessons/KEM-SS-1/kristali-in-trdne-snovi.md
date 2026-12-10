@@ -17,7 +17,7 @@ Hitro ohlajena talina sladkorja da trd, prozoren bonbon. Molekule so obtičale v
 
 V kristalu so vsi delci vezani na enak način in popustijo pri isti temperaturi: kristal ima **ostro tališče**. V amorfni snovi so vezi različno močne, zato se snov **mehča postopoma**. Kristal soli se kolje po ravnih ploskvah, steklo poči v ukrivljene črepinje.
 
-**2. Osnovna celica in koordinacijsko število.** Namesto celega kristala narišemo **osnovno celico**: najmanjši del mreže, ki s ponavljanjem v treh smereh zgradi ves kristal. To je **submikroskopska raven**, raven delcev, ki jih ne vidimo niti z mikroskopom; iz nje izhajajo merljive lastnosti.
+**2. Osnovna celica in koordinacijsko število.** Namesto celega kristala narišemo **osnovno celico**: najmanjši del mreže, ki s ponavljanjem v treh smereh zgradi ves kristal. Celica kaže kristal na **submikroskopski ravni**: na ravni delcev, ki jih ne vidimo niti z mikroskopom. Iz zgradbe na tej ravni razložimo lastnosti, ki jih merimo.
 
 Število najbližjih sosedov delca je **koordinacijsko število** (KŠ). V ionskem kristalu štejemo najbližje ione z nasprotnim nabojem.
 
@@ -47,7 +47,7 @@ Izjeme si zapomni: ogljik (diamant, grafit), silicij, kremen $\mathrm{SiO_2}$ in
 | kovalentni | zelo visoko | ne |
 | kovinski | različno | da |
 
-Ionski kristal je trd in krhek, molekulski mehak, kovalentni zelo trd, kovina pa kovna. Ionska snov prevaja kot talina ali raztopina, kovina že kot trdna snov.
+Ionski kristal je trd in krhek, molekulski mehak, kovalentni zelo trd, kovina pa kovna. Ionska snov prevaja kot talina ali raztopina, kovina že kot trdna snov. Izjema med kovalentnimi je grafit, ki prevaja (razdelek 6).
 
 Ionske in kovalentne kristale drži močna vez skozi ves kristal (sol $801\,°\mathrm{C}$, kremen okoli $1700\,°\mathrm{C}$). Pri molekulskem premagamo le medmolekulske sile (led $0\,°\mathrm{C}$, jod $114\,°\mathrm{C}$). Tališča kovin segajo od $-39\,°\mathrm{C}$ (živo srebro) do $3422\,°\mathrm{C}$ (volfram). V vodi se topijo mnogi ionski in polarni molekulski kristali, kovalentni in kovinski ne.
 
@@ -226,7 +226,7 @@ puščica: 0,33; 3,2 -> 0,33; 0,46 | | | siva
 napis: 0,5; 2,3 | 335 pm | desno
 :::
 
-Četrti valenčni elektron se giblje vzdolž plasti, zato grafit prevaja tok. Plasti so $335\,\mathrm{pm}$ narazen (vez v plasti meri $142\,\mathrm{pm}$), med njimi so le šibke sile, zato plasti drsijo: grafit je mehak in spolzek, svinčnik pušča sled. Uporaba: svinčniki, elektrode, mazivo. V simulaciji spodaj »3D: Diamant in grafit« preštej sosede atoma v obeh mrežah.
+Ogljik ima štiri valenčne elektrone. V grafitu tri porabi za vezi, četrti se giblje vzdolž plasti, zato grafit prevaja tok. Plasti so $335\,\mathrm{pm}$ narazen (vez v plasti meri $142\,\mathrm{pm}$), med njimi so le šibke sile, zato plasti drsijo: grafit je mehak in spolzek, svinčnik pušča sled. Uporaba: svinčniki, elektrode, mazivo. V simulaciji spodaj »3D: Diamant in grafit« preštej sosede atoma v obeh mrežah.
 
 **7. Koordinacijsko število v ionskih in kovinskih kristalih.** Poglej osnovno celico natrijevega klorida:
 
@@ -410,7 +410,7 @@ napis: 4,4; 0,65 | Cl^- | desno
 
 Ion $\mathrm{Cs^+}$ sedi v središču kocke iz osmih $\mathrm{Cl^-}$ in vsak $\mathrm{Cl^-}$ v središču kocke iz osmih $\mathrm{Cs^+}$. KŠ je $8$.
 
-V kovini so vsi kationi enaki in se zložijo čim tesneje, kot pomaranče na stojnici. V **tesnem skladu** ima atom $12$ sosedov (baker, aluminij). Železo in natrij sta zložena manj tesno, kot $\mathrm{CsCl}$ iz samih enakih atomov: KŠ $8$. Simulacija spodaj »3D: Kovinska kristalna mreža« pokaže sosede atoma bakra.
+V kovini so vsi kationi enaki in se zložijo čim tesneje, kot pomaranče na stojnici. V **tesnem skladu** ima atom $12$ sosedov (baker, aluminij). Železo in natrij sta zložena manj tesno: atom sedi v središču kocke iz osmih enakih atomov, kot $\mathrm{Cs^+}$ v $\mathrm{CsCl}$, zato je KŠ $8$. Simulacija spodaj »3D: Kovinska kristalna mreža« pokaže sosede atoma bakra.
 
 **8. Zakaj NaCl in CsCl nimata enake mreže.** Odloča velikost kationa: $\mathrm{Na^+}$ meri $102\,\mathrm{pm}$, $\mathrm{Cs^+}$ $167\,\mathrm{pm}$, $\mathrm{Cl^-}$ $181\,\mathrm{pm}$. Okoli večjega kationa se zvrsti več anionov, ki se ga še dotikajo. Mera za to je **razmerje polmerov**:
 
@@ -447,7 +447,7 @@ Same kovine: kovinski kristal. Kovina in nekovina: ionski. Same nekovine: moleku
 
 ### Primer 2: razmerje polmerov v NaCl in CsCl
 
-Polmer $\mathrm{Na^+}$ je $102\,\mathrm{pm}$, polmer $\mathrm{Cs^+}$ $167\,\mathrm{pm}$ in polmer $\mathrm{Cl^-}$ $181\,\mathrm{pm}$. Izračunaj razmerje polmerov za oba klorida in napovej koordinacijsko število kationa.
+Iz polmerov ionov izračunaj razmerje polmerov za oba klorida in napovej KŠ kationa.
 
 **Podatki:** $r(\mathrm{Na^+}) = 102\,\mathrm{pm}$, $r(\mathrm{Cs^+}) = 167\,\mathrm{pm}$, $r(\mathrm{Cl^-}) = 181\,\mathrm{pm}$
 **Iščemo:** razmerji $r_+/r_-$ in KŠ kationa v $\mathrm{NaCl}$ in v $\mathrm{CsCl}$
@@ -496,7 +496,7 @@ Prevaja trden: kovinski. Prevaja le raztopina ali talina: ionski. Ne prevaja: pr
 
 ### Primer 4 – zdaj ti: magnezijev oksid
 
-Magnezijev oksid $\mathrm{MgO}$ se tali pri $2852\,°\mathrm{C}$ in se uporablja za obloge peči. Polmer $\mathrm{Mg^{2+}}$ je $72\,\mathrm{pm}$, polmer $\mathrm{O^{2-}}$ $140\,\mathrm{pm}$. Ima $\mathrm{MgO}$ mrežo kot $\mathrm{NaCl}$ ali kot $\mathrm{CsCl}$?
+Magnezijev oksid $\mathrm{MgO}$ se tali pri $2852\,°\mathrm{C}$ in se uporablja za obloge peči. Ima $\mathrm{MgO}$ mrežo kot $\mathrm{NaCl}$ ali kot $\mathrm{CsCl}$?
 
 **Podatki:** $r(\mathrm{Mg^{2+}}) = 72\,\mathrm{pm}$, $r(\mathrm{O^{2-}}) = 140\,\mathrm{pm}$
 **Iščemo:** razmerje $r_+/r_-$, KŠ in tip mreže
@@ -684,7 +684,7 @@ Levo se isti šestkotnik ponavlja brez napake: kdor pozna košček, pozna ves kr
 
 ## Drugače: Bolj natančno
 
-**Od kod meji?** Pri KŠ $6$ leži kation v središču kvadrata iz štirih od šestih anionov. Ko se anioni dotikajo med seboj in kationa, je diagonala kvadrata $2(r_+ + r_-)$, stranica $2r_-$. Sledi $r_+/r_- = \sqrt{2} - 1 = 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale: $\sqrt{3} - 1 = 0{,}732$. Pod $0{,}414$ ima kation štiri sosede (cink v $\mathrm{ZnS}$).
+**Od kod meji?** Pri KŠ $6$ leži kation v središču kvadrata iz štirih od šestih anionov. Ko se anioni dotikajo med seboj in kationa, je stranica kvadrata $2r_-$, diagonala pa $2(r_+ + r_-)$. Diagonala je $\sqrt{2}$-krat daljša od stranice, zato je $r_+ + r_- = \sqrt{2}\,r_-$ in $r_+/r_- = \sqrt{2} - 1 = 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale, ki je $\sqrt{3}$-krat daljša od roba: $r_+/r_- = \sqrt{3} - 1 = 0{,}732$. Pod $0{,}414$ ima kation štiri sosede (cink v $\mathrm{ZnS}$).
 
 **Pravilo je groba ocena.** Ioni niso trde kroglice. Kalijev klorid ima razmerje $138\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}762$, pa vendar mrežo kot $\mathrm{NaCl}$. Pravilo pove le, katera mreža je verjetnejša.
 
@@ -883,10 +883,10 @@ krog: 5,4; 5,4 | 0,25 | ozadje
 krog: 5,4; 5,4 | 0,25 | modra
 :::
 = 6
-~ 4 | Šteješ le sosede v ravnini. En $\mathrm{Cl^-}$ je še nad ionom, eden pod njim.
+~ 4 | Šteješ le sosede v ravnini. En $\mathrm{Cl^-}$ je še pred ravnino, eden za njo.
 ~ 8 | Osem sosedov ima $\mathrm{Cs^+}$ v cezijevem kloridu, ne $\mathrm{Na^+}$.
 ~ 1 | Formula pove razmerje ionov $1 : 1$, ne števila sosedov.
-> Štirje sosedi v ravnini ter po eden nad in pod ionom: KŠ je $6$.
+> Štirje sosedi v ravnini ter po eden pred njo in za njo: KŠ je $6$.
 
 ? Cezijev bromid: $r(\mathrm{Cs^+}) = 167\,\mathrm{pm}$, $r(\mathrm{Br^-}) = 196\,\mathrm{pm}$. Izračunaj razmerje polmerov $r_+/r_-$ na dve decimalki.
 = 0,85 | 0,01
