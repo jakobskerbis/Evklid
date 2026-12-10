@@ -52,7 +52,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -95,7 +95,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           ${gumb("data-radirka-del", DEL_IKONA, t("zv.eraser.part"))}<span class="zv-locilo" aria-hidden="true"></span>
           ${RADIRKA_R.map((r, v) => gumb(`data-radirka-v="${v}"`, velikostIkona(r), t(`zv.eraser.size${v}`))).join("")}
         </div>
-        ${nastavitve || epapir ? `<div class="zv-skupina" role="group">${nastavitve ? gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings")) : ""}${epapir ? gumb("data-epapir", EPAPIR_IKONA, t("zv.eink")) : ""}</div>` : ""}
+        ${nastavitve || epapir || papir ? `<div class="zv-skupina" role="group">${nastavitve ? gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings")) : ""}${epapir ? gumb("data-epapir", EPAPIR_IKONA, t("zv.eink")) : ""}${papir ? gumb('data-papir aria-haspopup="dialog"', icon("sun-moon"), t("zv.paper")) : ""}</div>` : ""}
       </div>`;
   elZ.innerHTML = samoBranje
     ? ""
@@ -243,7 +243,12 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     }
     else if (b.hasAttribute("data-povecava")) (povecava?.nastavi(!povecava.je()), zapriPrip(b));
     else if (b.hasAttribute("data-lekcija")) (lekcija?.nastavi(!lekcija.je()), zapriPrip(b));
-    else if (b.hasAttribute("data-epapir")) {
+    else if (b.hasAttribute("data-papir")) {
+      // barva papirja (funkcija 26): okence; »Slog« se zapre, fokus se po okencu vrne na gumb »Slog«
+      odpriSlog(false);
+      el.querySelector("[data-slog]")?.focus();
+      papir?.odpri();
+    } else if (b.hasAttribute("data-epapir")) {
       epapir?.nastavi(!epapir.je());
       // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«
       const odprto = el.classList.contains("zv-slog-odprt");

@@ -85,7 +85,7 @@ export function ustvariLekcijo(ovoj, { rich, esc, t, icon, zacetna = null, obZap
       vsebina.innerHTML = ni
         ? `<p class="zv-lk-prazno">${esc(t("zv.lesson.pick"))}</p>`
         : `<p class="zv-lk-prazno">${esc(t("zv.lesson.fail"))}</p><button type="button" class="ghost" data-lk-znova="${esc(id)}">${esc(t("zv.retry"))}</button>`;
-      return;
+      return ni ? "ni" : "napaka";
     }
     ls.set(id);
     el.dataset.lkTema = id;

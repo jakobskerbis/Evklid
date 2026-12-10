@@ -74,6 +74,29 @@ body.zvezek-odprt { overflow: hidden; }
   background-size: 100% 100%, 6px 6px, 6px 6px;
 }
 body.zv-epapir .zv-p-stolpca { background-image: linear-gradient(90deg, transparent calc(50% - 0.5px), #000 calc(50% - 0.5px), #000 calc(50% + 0.5px), transparent calc(50% + 0.5px)), linear-gradient(var(--zv-karo) 1px, transparent 1px), linear-gradient(90deg, var(--zv-karo) 1px, transparent 1px); }
+/* predloge strani (funkcija 25): Cornell (stolpec vprašanj, povzetek spodaj), tedenski plan (tabela dni), laboratorijsko
+   poročilo (razdelki s črtami) */
+.zv-ovitek { --zv-okvir-predloge: color-mix(in srgb, #4a6286 75%, transparent); }
+body.zv-epapir .zv-ovitek { --zv-okvir-predloge: #000; }
+.zv-p-cornell {
+  background-image: linear-gradient(90deg, transparent calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% - 0.5px), var(--zv-okvir-predloge) calc(30% + 0.5px), transparent calc(30% + 0.5px)),
+    linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px), linear-gradient(var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 72%, 100% 1px, 100% 5px;
+  background-position: 0 8%, 0 80%, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.zv-p-plan {
+  background-image: linear-gradient(90deg, transparent calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% - 0.5px), var(--zv-okvir-predloge) calc(28% + 0.5px), transparent calc(28% + 0.5px), transparent calc(72% - 0.5px), var(--zv-okvir-predloge) calc(72% - 0.5px), var(--zv-okvir-predloge) calc(72% + 0.5px), transparent calc(72% + 0.5px)),
+    linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px);
+  background-size: 100% 84%, 100% 7px;
+  background-position: 0 100%, 0 8px;
+  background-repeat: no-repeat, repeat-y;
+}
+.zv-p-lab {
+  background-image: linear-gradient(var(--zv-okvir-predloge) 1px, transparent 1px), linear-gradient(var(--zv-karo) 1px, transparent 1px);
+  background-size: 100% 13px, 100% 4px;
+  background-position: 0 6px, 0 0;
+}
 
 /* --- okence --- */
 .zv-okence { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 20px; width: min(420px, calc(100vw - 32px)); }
@@ -667,8 +690,81 @@ body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-z
 /* e-papir: okvirji »Premisli«, rešitve in podrobnosti v lekciji brez sivih in barvnih ozadij */
 body.zv-epapir .zv-lekcija .tb-think, body.zv-epapir .zv-lekcija .tb-solution, body.zv-epapir .zv-lekcija details, body.zv-epapir .zv-lekcija summary { background: #fff; color: #000; border-color: #000; }
 body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
-/* Kopiraj zapis (funkcija 22): na telefonu le ikona, da okence laso ne dobi nove vrste (ime ostane za bralnik in namig) */
+/* Kopiraj zapis (funkcija 22) in Označi (funkcija 23): na telefonu le ikona, da okence laso ne dobi nove vrste (ime
+   ostane za bralnik in namig) */
 @media (max-width: 419px) {
-  .zv-izbor-gumb[data-namen="latex"] { padding: 0 10px; }
-  .zv-izbor-gumb[data-namen="latex"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zv-izbor-gumb { padding: 0 8px; }
+  .zv-izbor-gumb[data-namen="latex"], .zv-izbor-gumb[data-oznaci] { padding: 0 10px; }
+  .zv-izbor-gumb[data-namen="latex"] span, .zv-izbor-gumb[data-oznaci] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* najožji telefoni (320 px): »Zapri« kot okrogel gumb na zgornjem desnem robu okenca (ne vzame mesta v vrsti; okence
+   ni višje kot pred funkcijama 22 in 23) */
+@media (max-width: 359px) {
+  .zv-izbor-gumb { padding: 0 7px; }
+  .zv-izbor-okence > [data-namen=""] {
+    position: absolute; top: -14px; right: -6px; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 1px solid var(--border);
+    border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+}
+/* Oznake zapisov (funkcija 23): značka na strani (v točkah strani, pogon jo poveča s stranjo), izbira v okencu lasa in
+   seznam »Označeno« v kazalu z izrezom označenega dela strani */
+.zv-predmet[data-vrsta="oznaka"] {
+  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; padding: 0 8px; border: 1.5px solid var(--zv-oznaka);
+  border-radius: 999px; background: color-mix(in srgb, var(--zv-oznaka) 12%, #fff); color: var(--zv-oznaka);
+  font: 700 12px/1 system-ui, sans-serif; white-space: nowrap;
+}
+.zv-predmet[data-vrsta="oznaka"] svg.i { width: 12px; height: 12px; flex: none; }
+.zv-izbor-oznake { display: none; }
+.zv-izbor-okence.zv-izbor-izbiram > :not(.zv-izbor-oznake) { display: none; }
+.zv-izbor-okence.zv-izbor-izbiram > .zv-izbor-oznake { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.zv-izbor-oznake [data-oznaka] { color: var(--zv-oznaka); }
+.dark .zv-izbor-oznake [data-oznaka] { color: color-mix(in srgb, var(--zv-oznaka) 55%, #fff); }
+.zv-oznake h3 { margin: 16px 0 4px; font-size: 1rem; }
+.zv-oznake-skupina h4 { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; font-size: 0.95rem; color: var(--zv-oznaka); }
+.dark .zv-oznake-skupina h4 { color: color-mix(in srgb, var(--zv-oznaka) 55%, #fff); }
+.zv-oznake-skupina h4 svg.i { width: 16px; height: 16px; }
+.zv-oznake-skupina h4 .muted { font-weight: 400; }
+.zv-oznaka-vnos { justify-content: space-between; border-inline-start: 4px solid var(--zv-oznaka); }
+body.zv-epapir .zv-izbor-oznake [data-oznaka], body.zv-epapir .zv-oznake-skupina h4 { color: #000; }
+body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
+.zv-oznaka-izrez { flex: 0 1 auto; max-width: calc(100% - 5.5em); height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fffefb; }
+/* Povezave (funkcija 24): modra značka kot oznaka, a je gumb (dotik sledi povezavi); okence »Poveži zapis« s stranmi
+   zvezka in iskanjem lekcij */
+.zv-predmet[data-vrsta="povezava"] { display: inline-flex; z-index: 1; } /* nad plastjo svežih potez, da dotik doseže gumb */
+.zv-povezava {
+  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 100%; max-width: 220px; margin: 0; padding: 0 8px;
+  border: 1.5px solid var(--zv-oznaka); border-radius: 999px; background: color-mix(in srgb, var(--zv-oznaka) 12%, #fff);
+  color: var(--zv-oznaka); font: 700 12px/1 system-ui, sans-serif; white-space: nowrap; cursor: pointer; pointer-events: auto;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.zv-povezava, .zv-povezava:hover { position: relative; min-height: 0; min-width: 0; border-color: var(--zv-oznaka); }
+/* večja površina za dotik (značka je visoka le 20 točk strani; pisalo gre skozi, glej zvezek.js) */
+.zv-povezava::before { content: ""; position: absolute; inset: -12px -6px; }
+.zv-povezava span { overflow: hidden; text-overflow: ellipsis; }
+.zv-povezava svg.i { width: 12px; height: 12px; flex: none; }
+.zv-povezava:focus-visible { outline: 2px solid var(--zv-oznaka); outline-offset: 2px; }
+.zv-pov-del h3 { margin: 12px 0 6px; font-size: 1rem; }
+.zv-pov-lekcije { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.zv-pov-lekcije .zv-kazalo-ime { white-space: normal; }
+/* Barva papirja (funkcija 26): izbira na napravi (stran.js BARVE_PAPIRJA riše list); na temnem papirju svetlejši
+   Evklidov zapis, sveže poteze brez množenja (svetlo črnilo bi na temnem izginilo), naloge, grafi in tabele na
+   svetli kartici. Tisk in PDF ostaneta bela. */
+.zv-papir-temen .zv-sveze { mix-blend-mode: normal; }
+.zv-papir-temen .zv-predmeti { --zv-evklid: #7fdcaa; }
+.zv-papir-temen .zv-predmet[data-vrsta="korak"]:is([data-sodba="izgubljene"], [data-sodba="narobe"]) { color: #ff8a80; }
+.zv-papir-temen .zv-predmet[data-vrsta="korak"][data-sodba=""] { color: #b8c2d4; }
+.zv-papir-temen .zv-predmet:is([data-vrsta="graf"], [data-vrsta="tabela"], [data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) {
+  --zv-evklid: #1E7F4F; background: #fffefb; border-radius: 4px;
+}
+.zv-papirji-barve { border: 0; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.zv-papir-barva { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; text-align: center; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
+.zv-papir-barva input { position: absolute; opacity: 0; pointer-events: none; }
+.zv-papir-barva:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.zv-papir-barva:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zv-papir-vzorec { width: 44px; height: 58px; border-radius: 3px; border: 1px solid var(--border); background-image: linear-gradient(rgba(70, 110, 170, 0.35) 1px, transparent 1px); background-size: 100% 8px; }
+.zv-pv-kremen { background-color: #fffefb; }
+.zv-pv-bel { background-color: #fff; }
+.zv-pv-rumen { background-color: #fbf3d5; }
+.zv-pv-temen { background-color: #1d2330; background-image: linear-gradient(rgba(150, 180, 230, 0.45) 1px, transparent 1px); }
+.dark .zv-papir-vzorec { border-color: #6b7a90; }
+.zv-pv-auto { background: linear-gradient(135deg, #fffefb 50%, #1d2330 50%); }

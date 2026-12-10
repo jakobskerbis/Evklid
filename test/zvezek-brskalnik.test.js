@@ -477,7 +477,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 8, "tri barve, dve debelini, paleta, samo pisalo, e-papir");
+      assert.equal(okno.length, 9, "tri barve, dve debelini, paleta, samo pisalo, e-papir, barva papirja");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -489,7 +489,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       assert.equal(await p.locator("[data-slog] .zv-slog-radirka svg").count(), 1);
       await p.locator("[data-slog]").click();
       const radOkno = await vZaslonu(".zv-slog button");
-      assert.equal(radOkno.length, 6, "le del, tri velikosti, samo pisalo, e-papir");
+      assert.equal(radOkno.length, 7, "le del, tri velikosti, samo pisalo, e-papir, barva papirja");
       for (const x of radOkno) assert.ok(x.ok, `okence radirke: ${x.sel}`);
       await p.locator('[data-radirka-v="0"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -851,7 +851,12 @@ test("naloga na strani (ideja 12): izbira pole in naloge, nova stran z nalogo, t
       await p.locator(".zv-okence select[name=naloga]").selectOption("2-B6");
       await p.locator(".zv-okence button[type=submit]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-predmet[data-vrsta=naloga] .zv-n-naslov").length === 2, null, { timeout: 15000 });
-      const s2 = await streznik(p, a.sid, zid);
+      // nova stran z nalogo: »shranjeno« lahko velja še za prejšnji zapis, zato počakaj, da je naloga res na strežniku
+      let s2 = await streznik(p, a.sid, zid);
+      for (let i = 0; i < 50 && !s2.strani[2]?.vsebina?.predmeti?.length; i++) {
+        await p.waitForTimeout(200);
+        s2 = await streznik(p, a.sid, zid);
+      }
       const velika = s2.strani[2].vsebina.predmeti[0];
       assert.ok(velika.m >= 30 && velika.m < 100 && velika.h <= 1080, JSON.stringify({ m: velika.m, h: velika.h }));
       const mera = await p.evaluate(() => {
@@ -1456,10 +1461,14 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
         return { l: r.left, d: r.right, h: r.height, g: gumbi.map((b) => b.width), desno: Math.max(...gumbi.map((b) => b.right)), lx: { w: lx.width, d: lx.right } };
       });
       console.log("# okence laso 360 px: višina", Math.round(o.h));
+      assert.ok(o.h <= 251, `okence laso ni višje kot pred funkcijama 22 in 23 (manjše je boljše): ${o.h}`);
       assert.ok(o.l >= 0 && o.d <= 360 && o.desno <= o.d, JSON.stringify(o));
       // Kopiraj kot LaTeX (funkcija 22): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
       assert.ok(o.lx.w <= 48 && o.lx.d <= o.d, JSON.stringify(o));
       assert.equal(await p.getByRole("button", { name: "Kopiraj kot LaTeX" }).count(), 1);
+      // Označi (funkcija 23): prav tako le ikona
+      assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
+      assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);
       // tri barve, polnilo (funkcija 21), kopiraj, izreži, izbriši
       assert.ok(o.g.length === 7 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
@@ -1950,7 +1959,7 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
   });
 });
 
-test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova stran z izbiro papirja, vseh 8 papirjev", opts, async () => {
+test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova stran z izbiro papirja, vsi papirji", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);
     const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -1958,8 +1967,8 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
       await naJaz(p);
       await p.locator("#me-zvezek").click();
       await p.locator("[data-zv-nov]").click();
-      assert.equal(await p.locator(".zv-okence input[name=predloga]").count(), 8);
-      // ozek telefon: osem sličic v dveh vrsticah, brez vodoravnega drsenja
+      assert.equal(await p.locator(".zv-okence input[name=predloga]").count(), 11, "8 papirjev in 3 predloge strani (funkcija 25)");
+      // ozek telefon: sličice v vrsticah, brez vodoravnega drsenja
       assert.ok(await p.locator(".zv-okence").evaluate((d) => d.scrollWidth <= d.clientWidth));
       await p.locator(".zv-okence input[name=naslov]").fill("Funkcije");
       await p.locator('.zv-okence label:has(input[value="koord"])').click();
@@ -2002,13 +2011,14 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
       const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
       const s = await streznik(p, a.sid, zid);
       assert.deepEqual(s.strani.map((x) => x.predloga), ["koord", "mm", "mm"]);
-      // vseh 8 papirjev (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
+      // vsi papirji in predloge strani (tisk.js, kot na papirju): pregled za posnetek in vsak ima svojo sliko
       const svg = await p.evaluate(async () => {
         const { svgStrani } = await import("/zvezek/tisk.js");
         const { PAPIRJI } = await import("/zvezek/oblike.js");
         return PAPIRJI.map((pr) => [pr, svgStrani({ predloga: pr, poteze: [] })]);
       });
-      assert.equal(new Set(svg.map(([, x]) => x)).size, 8, "vsak papir je drugačen");
+      assert.equal(new Set(svg.map(([, x]) => x)).size, 11, "vsak papir je drugačen");
+      assert.match(svg.find(([pr]) => pr === "cornell")[1], /Povzetek/, "napisi predlog v jeziku vmesnika");
       if (process.env.ZVEZEK_POSNETKI) {
         const q = await ctx.newPage();
         await q.setViewportSize({ width: 1240, height: 980 });

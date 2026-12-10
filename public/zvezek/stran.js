@@ -11,8 +11,9 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
+import { vIzboru, premakniOznako } from "./oznake.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -83,7 +84,33 @@ let epapir = false;
 export const nastaviEpapir = (da) => (epapir = !!da);
 export const jeEpapir = () => epapir;
 const EP_BARVE = { grafit: "#4a4a4a" };
-const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : barvaHex(b));
+// Barva papirja (funkcija 26): izbira na tej napravi, le na zaslonu (tisk, PDF in prepis rokopisa ostanejo na belem).
+// Na temnem papirju se temno črnilo pokaže svetlo (isti odtenek, obrnjena svetlost), shranjene barve ostanejo.
+export const BARVE_PAPIRJA = Object.freeze({ kremen: "#fffefb", bel: "#ffffff", rumen: "#fbf3d5", temen: "#1d2330" });
+let papir = "kremen";
+export const nastaviPapir = (p) => (papir = Object.hasOwn(BARVE_PAPIRJA, p) ? p : "kremen");
+export const jePapirTemen = () => papir === "temen" && !epapir;
+export const papirZdaj = () => papir;
+const svetlo = new Map();
+// temno črnilo svetlo za temen papir: svetlost L → max(L, 0,92 − 0,6 L) v prostoru HSL (črno → skoraj belo)
+export function crniloNaTemnem(hex) {
+  if (svetlo.has(hex)) return svetlo.get(hex);
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const L = Math.max(l, 0.92 - 0.6 * l);
+  const c = (1 - Math.abs(2 * L - 1)) * s, x = c * (1 - Math.abs(((h % 2) + 2) % 2 - 1)), o = L - c / 2;
+  const [r1, g1, b1] = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+  const izhod = `#${[r1, g1, b1].map((v) => Math.round((v + o) * 255).toString(16).padStart(2, "0")).join("")}`;
+  svetlo.set(hex, izhod);
+  return izhod;
+}
+const barvaCrnila = (b) => (epapir ? EP_BARVE[b] || "#000" : jePapirTemen() ? crniloNaTemnem(barvaHex(b)) : barvaHex(b));
 // Svinčnik (funkcija 20): zrnata sled (vzorec 64 × 64 z naključno prosojnostjo, isti za vsako barvo), nekoliko
 // prosojna; vzorec je na kontekst (platno, sličica, okno za povečavo) in barvo.
 const zrnje = new WeakMap();
@@ -161,7 +188,7 @@ export function risiPotezo(c, s) {
     c.restore();
   } else if (s.o === "oznacevalec") {
     c.save();
-    c.globalAlpha = epapir ? 0.2 : 0.38;
+    c.globalAlpha = epapir ? 0.2 : jePapirTemen() ? 0.5 : 0.38;
     c.strokeStyle = epapir ? "#000" : OZN_BARVA;
     c.lineWidth = polmer(s) * 2;
     c.lineCap = s.r ? "butt" : "round";
@@ -194,13 +221,14 @@ export function risiPotezo(c, s) {
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
 export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }) {
-  c.fillStyle = epapir ? "#fff" : "#fffefb";
+  const temen = jePapirTemen();
+  c.fillStyle = epapir ? "#fff" : BARVE_PAPIRJA[papir];
   c.fillRect(0, 0, W, H);
   const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
-  const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : `rgba(70, 110, 170, ${a})`);
+  const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : temen ? `rgba(150, 180, 230, ${Math.min(0.7, a * 0.85)})` : `rgba(70, 110, 170, ${a})`);
   // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
   const mreza = (k, a) => {
     if (k / lw < 3) return;
@@ -223,17 +251,18 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
       for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
   if (predloga === "crte") {
-    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "koord") risiOsi(c, lw);
+  if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw, temen });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
   const xd = predloga === "stolpca" ? SREDINA_X : imaDelitev(predloga) ? DELITEV_X : null;
   if (xd != null && xd >= x0 && xd <= x1) {
-    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : "rgba(210, 55, 55, 0.38)";
+    c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : temen ? "rgba(240, 110, 110, 0.55)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
     c.beginPath();
     c.moveTo(px(xd), y0);
@@ -241,12 +270,51 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
     c.stroke();
   }
 }
+// Predloga strani (funkcija 25, oblike.js delePredloge): karo, vrstice, okvir in napisi v jeziku vmesnika.
+function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza, temen }) {
+  const d = delePredloge(predloga);
+  c.save();
+  for (const m of d.mreze) {
+    if (KARO / lw < 3) break;
+    const a = Math.max(x0, m.x0), b = Math.min(x1, m.x1), g = Math.max(y0, m.y0), h = Math.min(y1, m.y1);
+    if (a > b || g > h) continue;
+    c.strokeStyle = modra(0.28);
+    c.lineWidth = lwMreza;
+    c.beginPath();
+    for (let x = Math.ceil(a / KARO) * KARO; x <= b; x += KARO) (c.moveTo(px(x), g), c.lineTo(px(x), h));
+    for (let y = Math.ceil(g / KARO) * KARO; y <= h; y += KARO) (c.moveTo(a, py(y)), c.lineTo(b, py(y)));
+    c.stroke();
+  }
+  c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
+  c.lineWidth = lwMreza;
+  c.beginPath();
+  for (const [a, b, y] of d.vrstice) if (y >= y0 && y <= y1 && b >= x0 && a <= x1) (c.moveTo(Math.max(a, x0), py(y)), c.lineTo(Math.min(b, x1), py(y)));
+  c.stroke();
+  c.strokeStyle = modra(0.62);
+  c.lineWidth = Math.max(lw, 1.2);
+  c.beginPath();
+  for (const [a, g, b, h] of d.crte) {
+    if (Math.max(a, b) < x0 || Math.min(a, b) > x1 || Math.max(g, h) < y0 || Math.min(g, h) > y1) continue;
+    if (a === b) (c.moveTo(px(a), Math.max(g, y0)), c.lineTo(px(a), Math.min(h, y1)));
+    else (c.moveTo(Math.max(a, x0), py(g)), c.lineTo(Math.min(b, x1), py(g)));
+  }
+  c.stroke();
+  c.fillStyle = epapir ? "#000" : temen ? "#a9b9d6" : "#4a6286";
+  c.textBaseline = "alphabetic";
+  for (const n of d.napisi) {
+    const besedilo = napisPredloge(n.k);
+    if (!besedilo || n.v / lw < 4 || n.y < y0 || n.y - n.v > y1) continue;
+    c.font = `${n.b ? "700 " : ""}${n.v}px system-ui, sans-serif`;
+    c.fillText(besedilo, n.x, n.y, n.w); // predolg napis se stisne v svoj stolpec
+  }
+  c.restore();
+}
 // Koordinatni sistem (papir koord): osi skozi IZHODISCE s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
 function risiOsi(c, lw) {
   const [ox, oy] = IZHODISCE;
   const puscica = 8;
   c.save();
-  c.strokeStyle = c.fillStyle = epapir ? "#000" : "#2b4a75";
+  c.strokeStyle = c.fillStyle = epapir ? "#000" : jePapirTemen() ? "#a9c1e6" : "#2b4a75";
   c.lineWidth = Math.max(lw, 1.4);
   c.lineCap = "round";
   c.beginPath();
@@ -293,6 +361,20 @@ export function narisiSlicico(platno, stran) {
   const c = platno.getContext("2d");
   c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
   risiStran(c, stran, 1 / (k * dpr));
+}
+
+// Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.
+export function narisiIzrez(platno, stran, ob, { sirina = 220, visina = 72 } = {}) {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const rob = 6;
+  const x0 = ob[0] - rob, y0 = ob[1] - rob, rw = ob[2] - ob[0] + 2 * rob, rh = ob[3] - ob[1] + 2 * rob;
+  const k = Math.min(sirina / rw, visina / rh, 1);
+  platno.style.width = `${Math.round(rw * k)}px`;
+  platno.width = Math.max(1, Math.round(rw * k * dpr));
+  platno.height = Math.max(1, Math.round(rh * k * dpr));
+  const c = platno.getContext("2d");
+  c.setTransform(k * dpr, 0, 0, k * dpr, -x0 * k * dpr, -y0 * k * dpr);
+  risiStran(c, stran, 1 / (k * dpr), { x0, y0, x1: x0 + rw, y1: y0 + rh });
 }
 
 // oder: element, ki ga pogon napolni s platni. strani: [{ id, predloga, razlicica, poteze, predmeti }] (poteze s pts).
@@ -452,8 +534,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       transformacija(cs, aktivna.i);
       cs.save();
       cs.lineWidth = 1.2 / kam.s;
-      cs.strokeStyle = "rgba(15, 23, 42, 0.55)";
-      cs.fillStyle = "rgba(255, 255, 255, 0.35)";
+      cs.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.7)" : "rgba(15, 23, 42, 0.55)";
+      cs.fillStyle = jePapirTemen() ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.35)";
       cs.beginPath();
       cs.arc(x, y, (aktivna.rZaslon ?? RADIRKA_PX[1]) / kam.s, 0, 2 * Math.PI);
       cs.fill();
@@ -576,7 +658,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" || p.vrsta === "povezava" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -1015,10 +1097,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (izbor) obIzbor(izbor);
       return;
     }
-    zamenjajIzbor(st, premakni(izbor.poteze, v));
+    zamenjajIzbor(st, premakni(izbor.poteze, v), { oznake: true });
   }
   // Poteze izbora zamenja z novimi (premik, barva): en korak zgodovine, izbor gre na nove.
-  function zamenjajIzbor(st, nove) {
+  // oznake: oznake zapisov v izboru (funkcija 23) gredo s premikom in povečavo v istem koraku zgodovine
+  function zamenjajIzbor(st, nove, { oznake = false } = {}) {
     const zamenjane = [];
     izbor.poteze.forEach((s, k) => {
       const j = st.poteze.indexOf(s);
@@ -1027,8 +1110,19 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       zamenjane.push([s, nove[k]]);
     });
     if (!zamenjane.length) return;
-    zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
     const poteze = zamenjane.map(([, n]) => n);
+    const pOdstranjeni = [], pDodani = [];
+    if (oznake) {
+      const nov = okvirIzbora(poteze);
+      (st.predmeti || []).forEach((p, k) => {
+        if (!vIzboru(p, izbor.okvir)) return;
+        const q = premakniOznako(p, izbor.okvir, nov);
+        st.predmeti[k] = q;
+        pOdstranjeni.push([k, p]);
+        pDodani.push(q);
+      });
+    }
+    zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane, ...(pDodani.length ? { pOdstranjeni, pDodani } : {}) });
     izbor = { i: izbor.i, poteze, okvir: okvirIzbora(poteze) };
     narisi();
     obSpremembi(st);
@@ -1368,8 +1462,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
     naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
-    pojdiNaStran(i) {
-      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s;
+    // y: mesto na strani (oznaka zapisa, funkcija 23), ki naj bo v zgornji tretjini zaslona
+    pojdiNaStran(i, y = null) {
+      kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - vh / 3 / kam.s) : 0);
       omeji();
       narisi();
     },
@@ -1433,7 +1528,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
-      if (skrito) obPokaziPredmete();
+      if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();
@@ -1541,7 +1636,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const odstranjene = izbor.poteze.map((s) => [st.poteze.indexOf(s), s]).filter(([k]) => k >= 0).sort((p, q) => p[0] - q[0]);
       if (!odstranjene.length) return void pocistiIzbor();
       for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
-      zapisi({ stran: st, dodane: [], odstranjene });
+      // oznake zapisov v izboru (funkcija 23) gredo z izbrisanim zapisom (Razveljavi vrne oboje)
+      const pOdstranjeni = (st.predmeti || []).map((p, k) => [k, p]).filter(([, p]) => vIzboru(p, izbor.okvir));
+      for (const [k] of [...pOdstranjeni].reverse()) st.predmeti.splice(k, 1);
+      zapisi({ stran: st, dodane: [], odstranjene, ...(pOdstranjeni.length ? { pOdstranjeni, pDodani: [] } : {}) });
       pocistiIzbor();
       narisi();
       obSpremembi(st);

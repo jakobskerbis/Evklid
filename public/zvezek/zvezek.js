@@ -12,18 +12,20 @@ import { naloziKnjiznice, createRenderer } from "../rich.js";
 import { paperLabel } from "../exam-papers.js";
 import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
-import { zavrzi } from "../odgovor.js";
+import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
 import { izZapisa, STRAN_W, STRAN_H, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir } from "./stran.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja } from "./knjiznica.js";
 import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
-import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja, nastaviNapisePredlog, naslednjiPapir } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
 import { cistJezicek, kazalo, htmlKazala, BARVE_JEZICKOV } from "./kazalo.js";
+import { izrisiPovezavo, imePovezave, MAX_W_POVEZAVE, htmlPovezovanja, htmlLekcijZaPovezavo, vrstaCilja, idCilja, jeCilj } from "./povezave.js";
+import { izrisiOznako, mestoOznake, sirinaZnacke, htmlSeznamaOznak, seznamOznak, jeOznaka, imeOznake, OZNAKE } from "./oznake.js";
 import { natisni, htmlIzvoza, pospraviTisk } from "./tisk.js";
 import { isci, htmlZadetkov, kazaloIskanja, MIN_POTEZ, potezPeresa } from "./iskanje.js";
 import { ustvariPredvajalnik, htmlPosnetka, privzetaHitrost, casovnica } from "./posnetek.js";
@@ -117,9 +119,11 @@ export async function showZvezek(deps) {
   }
   await knjiznica();
 }
-// E-papir velja le v odprtem zvezku; tudi če se urejevalnik ni odprl do konca (napaka med odpiranjem), ga ob odhodu ni.
+// E-papir in barva papirja veljata le v odprtem zvezku (sličice v knjižnici so vedno na kremnem papirju);
+// tudi če se urejevalnik ni odprl do konca (napaka med odpiranjem), ju ob odhodu ni.
 const brezEpapirja = () => {
   nastaviEpapir(false);
+  nastaviPapir("kremen");
   document.body.classList.remove("zv-epapir");
 };
 export async function leaveZvezek() {
@@ -279,6 +283,18 @@ async function izberiPolo() {
 }
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
+// Barva papirja (funkcija 26): na tej napravi; »samodejno« sledi temi aplikacije (temen v temni temi). Brez izbire
+// velja samodejno (j 10. 12. 2026: »Združi, privzeto po temi«): v svetli temi kremen papir kot doslej.
+const PAPIR_KEY = "evklid.zvezek.papir";
+const IZBIRE_PAPIRJA = ["kremen", "bel", "rumen", "temen", "auto"];
+function izbraniPapir() {
+  try {
+    const v = localStorage.getItem(PAPIR_KEY);
+    if (IZBIRE_PAPIRJA.includes(v)) return v;
+  } catch {}
+  return "auto";
+}
+const dejanskiPapir = (v) => (v === "auto" ? (document.documentElement.classList.contains("dark") ? "temen" : "kremen") : v);
 const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
 const PRSTI_NAMIG_KEY = "evklid.zvezek.prstiNamig";
 function zacetniEpapir() {
@@ -373,6 +389,39 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     document.body.classList.toggle("zv-epapir", !!da);
   };
   uporabiEpapir(zacetniEpapir());
+  // barva papirja (funkcija 26): razred za Evklidove zapise in ozadje sličic; »samodejno« sledi temi aplikacije
+  let izbranPapir = izbraniPapir();
+  const uporabiPapir = () => {
+    const p = dejanskiPapir(izbranPapir);
+    nastaviPapir(p);
+    koren.classList.toggle("zv-papir-temen", jePapirTemen());
+    koren.style.setProperty("--zv-papir", jeEpapir() ? "#fff" : BARVE_PAPIRJA[p]);
+  };
+  uporabiPapir();
+  const temaOpazovalec = new MutationObserver(() => {
+    if (!koren.isConnected) return temaOpazovalec.disconnect();
+    if (izbranPapir !== "auto") return;
+    const prej = jePapirTemen();
+    uporabiPapir();
+    if (prej !== jePapirTemen()) (pogon?.narisi(), izrisiSlicice());
+  });
+  temaOpazovalec.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  async function izberiPapir() {
+    const html = `<h2>${esc(t("zv.paper.title"))}</h2><p class="muted">${esc(t("zv.paper.note"))}</p><fieldset class="zv-papirji-barve"><legend class="sr-only">${esc(t("zv.paper.title"))}</legend>${IZBIRE_PAPIRJA.map(
+      (v) => `<label class="zv-papir-barva"><input type="radio" name="papir" value="${v}"${v === izbranPapir ? " checked" : ""}><span class="zv-papir-vzorec zv-pv-${v}" aria-hidden="true"></span><span>${esc(t(`zv.paper.${v}`))}</span></label>`,
+    ).join("")}</fieldset>`;
+    const r = await okence(html, { t, esc, potrdi: t("zv.save"), razred: "zv-okence-papir" });
+    if (!r || !IZBIRE_PAPIRJA.includes(r.papir) || r.papir === izbranPapir) return;
+    izbranPapir = r.papir;
+    try {
+      localStorage.setItem(PAPIR_KEY, izbranPapir);
+    } catch {}
+    uporabiPapir();
+    pogon?.narisi();
+    izrisiSlicice();
+  }
+  // napisi predlog strani (funkcija 25: Cornell, tedenski plan, laboratorijsko poročilo) v jeziku vmesnika
+  nastaviNapisePredlog((k) => t(`zv.tplL.${k}`));
   let povecava = null; // okno za povečavo (funkcija 17), preklopiPovecavo
   let lekcija = null; // lekcija ob zvezku (funkcija 18), preklopiLekcijo
   const orodja = ustvariOrodja(koren.querySelector(".zv-orodja"), koren.querySelector(".zv-zgodovina"), {
@@ -421,6 +470,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       je: jeEpapir,
       nastavi: (da) => {
         uporabiEpapir(da);
+        uporabiPapir(); // e-papir je vedno bel
         try {
           localStorage.setItem(EPAPIR_KEY, da ? "1" : "0");
         } catch {}
@@ -433,6 +483,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
     // (miška na računalniku tega ne potrebuje).
     nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
+    papir: { odpri: () => izberiPapir().catch((err) => c.napaka(err)) },
   });
   async function nastavitveZvezka() {
     if (!pogon) return;
@@ -461,6 +512,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       .join("");
     slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, strani[i]));
     izrisiJezicke();
+    // povezave na strani (funkcija 24): zaporedna številka ali jeziček strani se je morda spremenil
+    for (const b of koren.querySelectorAll("[data-zv-povezava]")) {
+      const ime = imePovezave({ cilj: b.dataset.cilj, vnos: b.dataset.vnos }, strani, { t });
+      const sp = b.querySelector("span");
+      if (sp && sp.textContent !== ime) (sp.textContent = ime), b.setAttribute("aria-label", t("zv.link.label", { ime }));
+    }
     oznaciTekoco(pogon?.tekoca ?? 0);
   };
   // Jezički ob desnem robu zvezka (kot v pravem zvezku): dotik skoči na stran.
@@ -633,6 +690,40 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     } else if (p.vrsta === "namig") {
       const predloga = strani.find((st) => st.predmeti?.includes(p))?.predloga;
       izrisiNamig(el, p, { vrstica: vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0 });
+    } else if (p.vrsta === "oznaka") {
+      izrisiOznako(el, p, { t, icon });
+    } else if (p.vrsta === "povezava") {
+      // povezava (funkcija 24): dotik skoči na stran ali odpre lekcijo ob zvezku
+      izrisiPovezavo(el, p, { t, esc, icon, strani });
+      if (!za.tisk) {
+        // radirka (tudi zadnji del pisala) in pisalo s peresom ali označevalcem gredo skozi na stran: pika ob znački
+        // ostane zapisana, radirka značko zbriše; povezavi sledijo laso, prst in miška
+        let skozi = false;
+        let dol = null; // mesto pritiska: vlek čez značko ni dotik
+        for (const d of ["pointerdown", "touchstart"])
+          el.addEventListener(
+            d,
+            (e) => {
+              if (!e.target.closest?.("button")) return;
+              if (d === "pointerdown") {
+                dol = [e.clientX, e.clientY];
+                const o = orodja?.nastavitve().orodje;
+                skozi = o === "radirka" || (e.buttons & 32) !== 0 || (e.pointerType === "pen" && o !== "laso");
+              }
+              if (skozi) return;
+              if ((e.type === "touchstart" || e.pointerType === "touch") && pogon.peroNedavno()) return e.preventDefault();
+              e.stopPropagation();
+            },
+            { passive: false },
+          );
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-zv-povezava]");
+          const vlek = e.detail > 0 && dol && Math.hypot(e.clientX - dol[0], e.clientY - dol[1]) > 12;
+          if (b && !(skozi && e.detail > 0) && !vlek) sledi(p);
+          skozi = false;
+          dol = null;
+        });
+      }
     } else if (p.vrsta === "naloga") {
       el.style.width = `${p.w}px`;
       el.setAttribute("role", "group");
@@ -882,13 +973,17 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     cv.width = STRAN_W;
     cv.height = STRAN_H;
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
+    // in na svetlem papirju (temni papir je le prikaz na tej napravi, prepis bere svetlo stran)
     const ep = jeEpapir();
+    const pp = papirZdaj();
     nastaviEpapir(false);
+    nastaviPapir("bel");
     try {
       // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
       risiStran(cv.getContext("2d"), { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
+      nastaviPapir(pp);
     }
     const url = cv.toDataURL("image/jpeg", 0.85);
     cv.width = cv.height = 0;
@@ -933,11 +1028,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
   }
   const pregledPrepisov = samoBranje ? 0 : setInterval(() => (koren.isConnected ? prepisiVrsto() : clearInterval(pregledPrepisov)), 30_000);
+  const imenaOznak = Object.fromEntries(OZNAKE.map((v) => [v, imeOznake(v, t)])); // iskanje najde »ponovi« (funkcija 23)
   async function odpriKazalo() {
     const i = pogon.tekoca;
     const st = strani[i];
     let skok = null; // dotik strani v seznamu: najprej shrani urejeni jeziček, nato skoči
-    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje, brezRokopisa: !prepisDovoljen }), {
+    let skokY = null; // oznaka zapisa (funkcija 23): mesto na strani
+    const oznake = seznamOznak(strani).length ? htmlSeznamaOznak(strani, { esc, t, icon }) : "";
+    const v = await okence(htmlKazala(strani, i, { esc, t, samoBranje, brezRokopisa: !prepisDovoljen, oznake }), {
       t,
       esc,
       potrdi: t(samoBranje ? "zv.close" : "zv.save"),
@@ -948,21 +1046,29 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
           const b = e.target.closest("[data-zv-na-stran]");
           if (!b) return;
           skok = Number(b.dataset.zvNaStran);
+          skokY = b.dataset.zvY != null ? Number(b.dataset.zvY) : null;
           d.querySelector("form").requestSubmit();
         });
         // iskanje (ideja 15): zadetki sproti (strani se normalizirajo enkrat, iskanje 120 ms po zadnji črki); Enter skoči
         // na prvi zadetek (ne shrani in ne zapre brez zadetka). Naloge na straneh se najdejo tudi po besedilu, ko se
         // njihove pole naložijo (pole, ki jih je stran že izrisala, so v pomnilniku).
+        // izrezi označenih delov strani (kar je označeno, ne le številka strani)
+        for (const cv of d.querySelectorAll("canvas[data-zv-izrez]")) {
+          const [si, id] = cv.dataset.zvIzrez.split(":");
+          const st = strani[Number(si)];
+          const p = st?.predmeti.find((x) => x.id === id);
+          if (p?.ob) narisiIzrez(cv, st, p.ob);
+        }
         const q = d.querySelector("input[name=q]");
         const zadetki = d.querySelector(".zv-iskanje-zadetki");
         const stevilo = d.querySelector("[data-zv-stevilo]");
         const telo = d.querySelector(".zv-kazalo-telo");
         const naloge = new Map();
-        let kaz = kazaloIskanja(strani, naloge, prepisi);
+        let kaz = kazaloIskanja(strani, naloge, prepisi, imenaOznak);
         // rokopis: spremenjene strani se prepišejo v ozadju, zadetki se ob vsakem novem prepisu osvežijo
         poPrepisu = () => {
           if (!d.isConnected) return;
-          kaz = kazaloIskanja(strani, naloge, prepisi);
+          kaz = kazaloIskanja(strani, naloge, prepisi, imenaOznak);
           if (q.value.trim()) poisci();
         };
         naloziPrepise();
@@ -1010,7 +1116,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
         izrisiSlicice();
       }
     }
-    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok);
+    if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok, skokY);
   }
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
   async function odpriPosnetek() {
@@ -1515,7 +1621,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     }
     return !!povecava;
   }
-  if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor });
+  if (!samoBranje) okenceIzbora = ustvariOkenceIzbora(platno, { t, esc, icon, obIzberi: (namen) => izberi(namen), obUredi: urediIzbor, obOznaci: oznaci, obPovezi: povezi });
   // izklop (funkcija 5): brez »Izračunaj« ob izboru (branje bi bilo zaman); graf, tabela, skica ostanejo
   if (nacinRezultata === "izklop") platno.querySelectorAll('.zv-izbor-okence [data-namen="racun"]').forEach((b) => (b.hidden = true));
 
@@ -1549,6 +1655,123 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       pogon.izborIzbrisi();
       // okence se skrije: fokus na laso (tipkovnica ne izgubi mesta)
       if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
+    }
+  }
+  // Oznaka zapisa (funkcija 23): značka nad izborom; ista oznaka na istem mestu se ne podvoji.
+  let merilo = null; // širina besedila značke (700 12px, kot v zvezek.css)
+  const sirinaBesedila = (ime) => {
+    merilo ||= document.createElement("canvas").getContext("2d");
+    merilo.font = "700 12px system-ui, sans-serif";
+    return sirinaZnacke(ime, (s) => merilo.measureText(s).width);
+  };
+  const sirinaOznake = (v) => sirinaBesedila(imeOznake(v, t));
+  // Ovire za značko: poteze in Evklidovi zapisi na strani (račun in korak ocenjeno po dolžini zapisa)
+  function ovireNaStrani(stran) {
+    const out = [];
+    for (const s of stran.poteze) {
+      const b = s.okvir;
+      if (b) out.push({ x0: b.x0 - 2, y0: b.y0 - 2, x1: b.x1 + 2, y1: b.y1 + 2 });
+    }
+    for (const p of stran.predmeti || []) {
+      if (p.vrsta === "oznaka") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + sirinaOznake(p.vnos), y1: p.y + p.v / 2 });
+      else if (p.vrsta === "povezava") out.push({ x0: p.x, y0: p.y - p.v / 2, x1: p.x + Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), y1: p.y + p.v / 2 });
+      else if (Number.isFinite(p.w) && Number.isFinite(p.h)) out.push({ x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.h });
+      else if (Number.isFinite(p.v)) out.push({ x0: p.x, y0: p.y - p.v, x1: p.x + Math.max(60, String(p.vnos).length * p.v * 0.6), y1: p.y + p.v });
+    }
+    return out;
+  }
+  function oznaci(oz) {
+    const iz = pogon.izbor;
+    if (samoBranje || !iz || !jeOznaka(oz)) return;
+    const stran = strani[iz.i];
+    if (!stran) return;
+    const vOkencu = platno.querySelector(".zv-izbor-okence")?.contains(document.activeElement);
+    pogon.pocistiIzbor();
+    if (vOkencu) koren.querySelector('[data-orodje="laso"]')?.focus();
+    const ob = [iz.okvir.x0, iz.okvir.y0, iz.okvir.x1, iz.okvir.y1].map((n) => Math.round(n * 10) / 10);
+    if (stran.predmeti.some((p) => p.vrsta === "oznaka" && p.vnos === oz && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    // značka na prosto mesto ob izboru (ne čez zapis nad njim ali čez druge značke)
+    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran) });
+    pogon.dodajPredmet(iz.i, { vrsta: "oznaka", id: noviId(), vnos: oz, c: comma ? 1 : 0, ...mesto });
+    D.toast(t("zv.tag.done", { ime: imeOznake(oz, t) }));
+  }
+  // Povezava (funkcija 24): izbor dobi značko, ki skoči na izbrano stran zvezka ali odpre lekcijo
+  async function povezi() {
+    const iz = pogon.izbor;
+    if (samoBranje || !iz) return;
+    const stran = strani[iz.i];
+    if (!stran) return;
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    // izbor ostane, dokler učenec ne izbere cilja (Zapri ga pusti za drugo dejanje)
+    let izbran = null;
+    let cakam = 0;
+    await okence(htmlPovezovanja(strani, iz.i, { esc, t, icon }), {
+      t,
+      esc,
+      potrdi: t("zv.close"),
+      brezPreklica: true,
+      razred: "zv-okence-povezava",
+      ob: (d) => {
+        const vnos = d.querySelector("input[name=lq]");
+        const zadetki = d.querySelector(".zv-pov-lekcije");
+        let st = 0;
+        const isci = async () => {
+          clearTimeout(cakam);
+          const q = vnos.value.trim();
+          const moj = ++st;
+          if (q.length < 2) return void (zadetki.innerHTML = "");
+          let r = null;
+          try {
+            const res = await fetch(`/api/textbook/search?q=${encodeURIComponent(q)}`);
+            r = await jsonAliNic(res, null);
+          } catch {}
+          if (moj === st && d.isConnected) zadetki.innerHTML = htmlLekcijZaPovezavo(r, { esc, t, icon });
+        };
+        vnos.addEventListener("input", () => {
+          clearTimeout(cakam);
+          cakam = setTimeout(isci, 250);
+        });
+        vnos.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.isComposing) (e.preventDefault(), isci());
+        });
+        d.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-zv-cilj]");
+          if (!b || !jeCilj(b.dataset.zvCilj)) return;
+          izbran = { cilj: b.dataset.zvCilj, ime: b.dataset.zvIme || "" };
+          d.close();
+        });
+      },
+    });
+    clearTimeout(cakam);
+    const i = strani.indexOf(stran);
+    if (!izbran || i < 0) return;
+    if (pogon.izbor === iz) {
+      pogon.pocistiIzbor();
+      koren.querySelector('[data-orodje="laso"]')?.focus();
+    }
+    const ob = [iz.okvir.x0, iz.okvir.y0, iz.okvir.x1, iz.okvir.y1].map((n) => Math.round(n * 10) / 10);
+    if (stran.predmeti.some((p) => p.vrsta === "povezava" && p.cilj === izbran.cilj && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.link.already"));
+    if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
+    const p = { vrsta: "povezava", id: noviId(), vnos: izbran.ime.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, MAX_VNOS) || "→", c: comma ? 1 : 0, cilj: izbran.cilj };
+    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran) });
+    pogon.dodajPredmet(i, { ...p, ...mesto });
+    D.toast(t("zv.link.done"));
+  }
+  function sledi(p) {
+    const v = vrstaCilja(p.cilj);
+    if (v === "stran") {
+      const i = strani.findIndex((st) => String(st.id) === idCilja(p.cilj));
+      if (i < 0) return D.toast(t("zv.link.goneToast"));
+      const sTipkovnico = !document.activeElement || document.activeElement === document.body || document.activeElement.closest?.("[data-zv-povezava]");
+      pogon.pojdiNaStran(i);
+      // tipkovnica: fokus na sličico ciljne strani (značka z izvorne strani lahko izgine iz pogleda)
+      if (sTipkovnico) koren.querySelector(`.zv-slicica[data-i="${i}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (v === "lekcija") {
+      preklopiLekcijo(true);
+      lekcija?.odpri(idCilja(p.cilj)).then((r) => r === "ni" && D.toast(t("zv.link.lessonGone")));
     }
   }
   // Fokus ostane v okencu izbora (po barvi ali lepljenju se okence postavi znova).
@@ -1851,6 +2074,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       if (zivoEl) zivoEl.textContent = t("zv.result.shown");
       return pogon.zamenjajPredmet(p, pokazan);
     }
+    if (p.vrsta === "oznaka") return D.toast(t("zv.tag.remove")); // oznaka zapisa (funkcija 23): zbriše jo radirka
+    if (p.vrsta === "povezava") return; // povezava (funkcija 24): dotik gumba ji sledi, zbriše jo radirka
     if (!plosca || p.vrsta === "namig" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja") return; // namig se zbriše z radirko (Razveljavi ga vrne)
     if (p.vrsta === "korak") {
       const { dejanje, vrstice: [prej, potem] = [], rad } = await plosca.odpriKorak({ vrstice: [p.pred, p.vnos], obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
@@ -1904,7 +2129,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   }
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
-  async function novaStranZa(i, poteze = [], predmeti = [], predloga = strani[i]?.predloga) {
+  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga)) {
     const za = strani[i];
     const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga });
     const st = { ...stranIzStreznika(stran), poteze, predmeti };
@@ -2028,7 +2253,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
-      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina));
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina), strani[i]?.predloga); // isti papir kot zapis
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
@@ -2050,6 +2275,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
       }
     },
     async zapri() {
+      temaOpazovalec.disconnect();
       lekcija?.unici();
       lekcija = null;
       povecava?.unici();

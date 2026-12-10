@@ -2,7 +2,7 @@
 // kot slika na branje (public/zvezek/evklid.js preberi → POST /api/students/:id/calc/read), iz prepisa nastane živ
 // predmet Evklida (račun ali graf) ob izboru.
 import { okvir, polmer, zadene } from "./poteza.js";
-import { KARO, CRTE, ROB_X, DELITEV_X, SREDINA_X, vrstaPapirja, imaDelitev } from "./oblike.js";
+import { KARO, CRTE, ROB_X, DELITEV_X, SREDINA_X, CORNELL_X, CORNELL_Y, PLAN_X, PLAN_Y, PLAN_KONEC, vrstaPapirja, imaDelitev } from "./oblike.js";
 
 // Poteza je izbrana, ko je vsaj ta delež njenih točk v lasu (pol čez rob ne šteje, cela v lasu vedno).
 export const DELEZ = 0.6;
@@ -154,6 +154,19 @@ export function mestoRezultata(ok, sirina, { W = 800, H = 1120, rob = 12, x0 = 0
 // Stolpec strani, v katerem je izbor (sredina okvirja): levo do delitve ali desno od nje; prazna stran je en stolpec.
 export function stolpec(ok, predloga, { W = 800 } = {}) {
   if (predloga === "stolpca") return (ok.x0 + ok.x1) / 2 < SREDINA_X ? { x0: ROB_X, x1: SREDINA_X } : { x0: SREDINA_X, x1: W };
+  // predloge strani (funkcija 25): Cornell levo stolpec vprašanj, desno zapiski (glava in povzetek čez vso širino);
+  // tedenski plan po stolpcih tabele (naslov in opombe čez vso širino)
+  const sy = (ok.y0 + ok.y1) / 2;
+  if (predloga === "cornell") {
+    if (sy < 3 * CRTE || sy > CORNELL_Y) return { x0: 0, x1: W };
+    return (ok.x0 + ok.x1) / 2 < CORNELL_X ? { x0: ROB_X, x1: CORNELL_X } : { x0: CORNELL_X, x1: W };
+  }
+  if (predloga === "plan") {
+    if (sy < PLAN_Y || sy > PLAN_KONEC) return { x0: 0, x1: W };
+    // dan | snov in cilj | čas in opravljeno skupaj (ozka stolpca nista dovolj za graf), robova k zunanjima stolpcema
+    const sx = (ok.x0 + ok.x1) / 2;
+    return sx < PLAN_X[1] ? { x0: 0, x1: PLAN_X[1] } : sx < PLAN_X[2] ? { x0: PLAN_X[1], x1: PLAN_X[2] } : { x0: PLAN_X[2], x1: W };
+  }
   if (!imaDelitev(predloga)) return { x0: 0, x1: W };
   return (ok.x0 + ok.x1) / 2 < DELITEV_X ? { x0: ROB_X, x1: DELITEV_X } : { x0: DELITEV_X, x1: W };
 }
