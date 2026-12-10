@@ -59,7 +59,7 @@ test("Throttle: pomnilnik strogo omejen tudi ob naključnih ključih znotraj okn
   t = 10; // napad: 50.000 naključnih e-naslovov v isti sekundi
   for (let i = 0; i < 50_000; i++) th.fail(`r${i}@x.si`);
   assert.ok(th.size <= 1000, `${th.size} zapisov`);
-  // Žrtev je bila najstarejša in je izrinjena šele, ko je tabela polna; z manj kot maxKeys ključi ostane zaklenjena.
+  // Z manj kot maxKeys ključi žrtev ostane zaklenjena (z več tudi: test spodaj).
   const th2 = new Throttle(5, 60_000, { maxKeys: 1000, now: () => t });
   for (let i = 0; i < 5; i++) th2.fail("zrtev@primer.si");
   for (let i = 0; i < 998; i++) th2.fail(`r${i}@x.si`);
@@ -110,4 +110,13 @@ test("Throttle: dolg ključ (npr. 100 kB e-naslov) se hrani zgoščen, zaklep ve
   assert.equal(th.hits.get(42).count, 1, "številčni ključ (poti-prijava.js bere hits.get) ostane enak");
   th.fail("kratek@primer.si");
   assert.ok(th.hits.has("kratek@primer.si"));
+});
+
+test("Throttle: polna tabela izrine najprej nezaklenjene zapise, zaklep žrtve ostane", () => {
+  let t = 0;
+  const th = new Throttle(5, 60_000, { maxKeys: 100, now: () => t });
+  for (let i = 0; i < 5; i++) th.fail("zrtev@primer.si");
+  for (let i = 0; i < 10_000; i++) th.fail(`r${i}@x.si`);
+  assert.equal(th.size, 100);
+  assert.equal(th.blocked("zrtev@primer.si"), true);
 });

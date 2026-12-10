@@ -149,9 +149,10 @@ export function clearSessionCookie(req, res) {
 // Preprosta omejitev poskusov (v pomnilniku), na ključ (e-naslov, IP, račun …) v drsnem oknu windowMs.
 // SEC-002: pomnilnik je strogo omejen. Potekli zapisi se pobrišejo ob branju in z občasnim pometanjem (največ enkrat na
 // desetino okna, sicer bi vsak neuspeh pri polni tabeli pregledal vse zapise). Ko je tabela polna (maxKeys) in ni
-// poteklih, se umakne najstarejši zapis: Map hrani vrstni red vstavljanja in zapis, ki se po poteku začne znova, gre na
-// konec, zato je prvi zapis tisti, ki bi najprej potekel. Napadalec z množico ključev tako lahko izrine kvečjemu zapise,
-// ki so tik pred potekom, in to samo z vsaj maxKeys neuspehi znotraj okna (ki jih omejujejo tudi omejitve po IP).
+// poteklih, se izrine najstarejši zapis, ki še ni zaklep (Map hrani vrstni red vstavljanja; zapis, ki se po poteku
+// začne znova, gre na konec). Množica novih ključev tako ne odklene žrtve: zaklep izgine šele, če je med 64 najstarejšimi
+// zapisi samo zaklepov (napadalec bi moral sam zakleniti na tisoče ključev, vsak s polnim številom neuspehov).
+const IZRINI_PREGLED = 64;
 export class Throttle {
   constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = Date.now } = {}) {
     this.max = max;
@@ -176,6 +177,18 @@ export class Throttle {
     }
     this.pometeno = t;
   }
+  // Izrine najstarejši zapis, ki še ni zaklep (napadalčevi enkratni neuspehi gredo prvi); zaklenjene šele, ko med prvimi
+  // IZRINI_PREGLED ni nobenega drugega. Tako množica novih ključev ne odklene žrtve.
+  #izrini() {
+    let prvi;
+    let n = 0;
+    for (const [k, v] of this.hits) {
+      prvi ??= k;
+      if (v.count < this.max) return this.hits.delete(k);
+      if (++n >= IZRINI_PREGLED) break;
+    }
+    this.hits.delete(prvi);
+  }
   blocked(key) {
     key = Throttle.kljuc(key);
     const h = this.hits.get(key);
@@ -198,7 +211,7 @@ export class Throttle {
     if (h) this.hits.delete(key); // novo okno: na konec vrstnega reda
     if (this.hits.size >= this.maxKeys) {
       this.#pometi(t);
-      while (this.hits.size >= this.maxKeys) this.hits.delete(this.hits.keys().next().value);
+      while (this.hits.size >= this.maxKeys) this.#izrini();
     }
     this.hits.set(key, { start: t, count: 1 });
   }
