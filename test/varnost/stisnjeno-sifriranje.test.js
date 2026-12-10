@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import zlib from "node:zlib";
 import { seal, sealStisnjeno, jeStisnjeno, unseal, isEncrypted, newKey, NAJVEC_RAZSIRJENO, UNREADABLE, PREFIX } from "../../server/varnost/crypto-polje.js";
-import { migrateEncryption, encryptionStats } from "../../server/varnost/zasebnost.js";
+import { migrateEncryption, encryptionSteps, encryptionStats } from "../../server/varnost/zasebnost.js";
 import { openDb } from "../../server/db.js";
 
 function zKljucem(kljuc, fn, stari = "") {
@@ -143,4 +143,22 @@ test("I-02: besedilo nad mejo razširitve se zapiše navadno (seal), da ga je ve
     assert.equal(jeStisnjeno(sealStisnjeno(vecbajtni)), false);
     assert.equal(unseal(sealStisnjeno(vecbajtni)), vecbajtni);
   });
+});
+
+test("I-02: menjava ključa šteje razširjeno dolžino stisnjenih zapisov k meji paketa (~8 MB), da ne zadrži strežnika", () => {
+  const db = openDb(":memory:").db;
+  db.exec("CREATE TABLE IF NOT EXISTS zvezek_elementi (id INTEGER PRIMARY KEY, student_id INTEGER, ime TEXT NOT NULL, vsebina TEXT NOT NULL, velikost INTEGER NOT NULL DEFAULT 0)");
+  const k1 = newKey();
+  const k2 = newKey();
+  // 12 strani po ~1,5 MB besedila; stisnjene so vsaka majhna, skupaj ~18 MB besedila → vsaj 2 paketa.
+  const json = JSON.stringify({ v: 1, poteze: Array.from({ length: 12000 }, (_, i) => ({ o: "pero", t: [i % 97, 3, 50, 1, 1, 0] })), predmeti: [] }).padEnd(1_500_000, " ");
+  zKljucem(k1, () => {
+    const ins = db.prepare("INSERT INTO zvezek_elementi (student_id, ime, vsebina, velikost) VALUES (1, ?, ?, ?)");
+    for (let i = 0; i < 12; i++) ins.run(seal("Ime"), sealStisnjeno(json), json.length);
+    assert.ok(db.prepare("SELECT SUM(length(vsebina)) AS n FROM zvezek_elementi").get().n < 8 * 1024 * 1024, "shranjeno je pod mejo paketa");
+  });
+  const paketi = zKljucem(k2, () => [...encryptionSteps(db)].filter((s) => s.table === "zvezek_elementi"), `k1:${k1}`);
+  assert.ok(paketi.length >= 2, `paketov: ${paketi.length}`);
+  assert.equal(paketi.at(-1).changed, 12);
+  zKljucem(k2, () => assert.equal(unseal(db.prepare("SELECT vsebina FROM zvezek_elementi").get().vsebina, null), json));
 });

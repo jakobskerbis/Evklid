@@ -114,6 +114,8 @@ function* sealSteps(db, batch) {
           for (const c of cols) bytes += r[c]?.length || 0;
           const plain = cols.map((c) => (r[c] === null ? null : unseal(r[c], null)));
           if (plain.some((v, i) => v === null && r[cols[i]] !== null)) continue; // neberljivo: pusti
+          // Stisnjen zapis se razširi in znova stisne: k meji paketa šteje dolžina besedila, ne shranjenega zapisa (I-02).
+          for (let i = 0; i < cols.length; i++) if (typeof plain[i] === "string" && jeStisnjeno(r[cols[i]])) bytes += plain[i].length;
           // Stisnjen zapis ostane stisnjen (sealStisnjeno, I-02); polja z dopolnjeno dolžino nikoli (dolžina bi razkrila vrsto).
           const vals = plain.map((v, i) => (v === null ? null : (!t.pad && jeStisnjeno(r[cols[i]]) ? sealStisnjeno : seal)(t.pad ? String(v).padEnd(t.pad) : v)));
           if (t.clearIf && plain.some((v) => typeof v === "string" && v.trim() === t.clearIf.value)) {
