@@ -1010,6 +1010,12 @@ test("Zvezek: Barva papirja (funkcija 26): temen papir s svetlim črnilom, samod
       await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
       await napisiRacun(p, 100, 200);
       assert.ok((await svetlost(410, 710, 1)).min > 230, "privzeto svetel papir");
+      // brez izbire papir sledi temi aplikacije (j 10. 12. 2026)
+      await p.evaluate(() => document.documentElement.classList.add("dark"));
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
+      assert.ok((await svetlost(410, 710, 1)).max < 60, "privzeto v temni temi: temen papir");
+      await p.evaluate(() => document.documentElement.classList.remove("dark"));
+      await p.waitForFunction(() => !document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
       await izberi("temen");
       assert.equal(await p.locator(".zv-urejevalnik.zv-papir-temen").count(), 1);
       assert.ok((await svetlost(410, 710, 1)).max < 60, "temen papir");

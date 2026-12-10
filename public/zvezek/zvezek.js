@@ -284,7 +284,7 @@ async function izberiPolo() {
 
 const EPAPIR_KEY = "evklid.zvezek.epapir";
 // Barva papirja (funkcija 26): na tej napravi; »samodejno« sledi temi aplikacije (temen v temni temi). Brez izbire
-// ostane kremen papir kot doslej.
+// velja samodejno (j 10. 12. 2026: »Združi, privzeto po temi«): v svetli temi kremen papir kot doslej.
 const PAPIR_KEY = "evklid.zvezek.papir";
 const IZBIRE_PAPIRJA = ["kremen", "bel", "rumen", "temen", "auto"];
 function izbraniPapir() {
@@ -292,7 +292,7 @@ function izbraniPapir() {
     const v = localStorage.getItem(PAPIR_KEY);
     if (IZBIRE_PAPIRJA.includes(v)) return v;
   } catch {}
-  return "kremen";
+  return "auto";
 }
 const dejanskiPapir = (v) => (v === "auto" ? (document.documentElement.classList.contains("dark") ? "temen" : "kremen") : v);
 const TRAK_NAMIG_KEY = "evklid.zvezek.trakNamig";
