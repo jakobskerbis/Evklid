@@ -12,7 +12,7 @@
 import { parse, compile, diff, simplify, toTex as mathTex, normalize, joinThousands, joinDotThousands, digitGap, twoDots } from "../graph/math.js";
 import { Q, P, AlgebraError, polyOf, tryPoly, constQ, termsTex, termTex, isqrt, lcmInt, gcdInt, approxTex, monoKey, Surd, polyEquationProof, inequalityProof, squareFree, evalCs } from "./algebra.js";
 import { statusOf, statusShows } from "./status.js";
-import { dvoumenZapis, meraZaokrozitve, numValue } from "./solve-varovala.js";
+import { dvoumenZapis, zaokrozitev, numValue } from "./solve-varovala.js";
 
 export { Q, P };
 
@@ -1690,7 +1690,7 @@ function solveNumeric(ast) {
   const top = unwrap(ast);
   const angleOut = top.k === "call" && INV_TRIG.has(top.f);
   const line = (node, deg) => {
-    const v = numValue(compile(ast, { deg })({}), meraZaokrozitve(ast, (n) => compile(n, { deg })({})));
+    const v = numValue(compile(ast, { deg })({}), zaokrozitev(ast, (n) => compile(n, { deg })({})));
     if (!v) return null;
     const unit = angleOut ? (deg ? "^{\\circ}" : "\\,\\text{rad}") : "";
     return { tex: `${tex(node)} ${v[0]} ${v[1]}${unit}`, value: `${v[0]} ${v[1]}${unit}` };
