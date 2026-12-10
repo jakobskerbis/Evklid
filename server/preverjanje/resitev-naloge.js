@@ -39,7 +39,8 @@ const FUN = /(?:sqrt|ln|exp|log)/g;
 
 // izraz (vrednost ali leva/desna stran) v zapis za SymPy; null, če ga ne znamo prebrati enoumno
 function sympy(s, x) {
-  let z = s.trim().replace(/(\d),(\d)/g, "$1.$2").replace(/[·×]/g, "*").replace(/π/g, "pi").replace(/≤/g, "<=").replace(/≥/g, ">=");
+  // tisočice s presledkom (»1 000«, »2 500«): SymPy bi bral produkt
+  let z = s.trim().replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d),(\d)/g, "$1.$2").replace(/[·×]/g, "*").replace(/π/g, "pi").replace(/≤/g, "<=").replace(/≥/g, ">=");
   if (/\d,\s*\d|[;:∓!]|\d[.,]\(/.test(z) || dvoumenZapis(z) || dvoumnoDeljenje(z) || /\s\/\s*[-+*]?\s*\d+(?:[.,]\d+)?\s*$/.test(z)) return null;
   // |a| → Abs(a): le en par
   const bars = (z.match(/\|/g) || []).length;
@@ -137,7 +138,7 @@ function resena(seg, x) {
 const METODA = new Set(("rešitev rešitve rešitvi katere enačbe neenačbe enačbo neenačbo sam sama potem postopek kar zapiši " +
   "zapišeš obe strani stranema kot potenci potenco istega števila števil osnove osnovo logaritmiraj logaritmiramo z s " +
   "obema prenesi na desno levo narediš naredil najprej odpravi oklepaj oklepaje korenim koreni koreniš izpostavi skupni faktor " +
-  "mora veljati za izraz pod korenom pomeni absolutna vrednost absolutne vrednosti kako brez parabola osjo kje " +
+  "pomeni absolutna vrednost absolutne vrednosti kako brez " +
   "uporabi pravilo pravila vsoto logaritmov pokaži mi delimo deli pomnoži pomnožiš obe uredi razstavi preoblikuj " +
   "dobiš zdaj sedaj naprej prav dobro odlično super tako je to x").split(/\s+/));
 function tutorDopusca(tutor, x) {
@@ -198,6 +199,7 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   const nal = relacijaNaloge(naloga);
   if (!nal || !tutorDopusca(tutor, nal.x)) return null;
   // »x = ln7/2 ≈ 0,973«: približek za točnim zapisom odpade
+  const priblizek = /[≈≐]/.test(String(text));
   const t = navaden(text).replace(/([^\s≈≐])\s*(?:≈|≐)\s*-?\d+(?:[.,]\d+)?(?=\s*(?:$|\n|;|,\s))/g, "$1");
   // »x = 6!« (fakulteta ali poudarek?): brez sodbe
   if (!t.trim() || t.length > 1200 || DVOM.test(t) || NALOGA_V_KORAKU.test(t) || /\d\s*!/.test(t)) return null;
@@ -226,6 +228,8 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   }
   if (!kon.length) return null;
   const enacbe = kon.every((r) => r.vrsta === "=");
+  // pri neenačbi so enačbe na koncu ničle (»x1 = 2, x2 = 3«), ne odgovor (32. pregled)
+  if (enacbe && /[<>]/.test(nal.z)) return null;
   if (!enacbe) {
     // neenačbe: ena sama ali dve, povezani z »ali« (unija)
     if (kon.some((r) => r.vrsta === "=") || kon.length > 2 || (kon.length === 2 && !/^(?:ali|or)$/i.test(kon[1].loc))) return null;
@@ -243,7 +247,8 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   if (!r || typeof r.ok !== "boolean" || r.how !== "symbolic") return null;
   const zapis = kon.map((u) => u.v.startsWith(nal.x) || u.vrsta === "<" ? u.v : `${nal.x} = ${u.v}`).join(", ");
   if (r.vrsta === "ekvivalenca") {
-    if (!koncnaOblika(kon, nal.x)) return null;
+    // približek za točnim zapisom je odstranjen; potrditev bi potrdila tudi napačen približek (»x = ln 7 ≈ 7,39«)
+    if (!koncnaOblika(kon, nal.x) || priblizek) return null;
     if (kon.some((u) => (u.vrsta === "=" && neizracunano(u.v)) || (u.vrsta === "<" && !new RegExp(`^${nal.x}\\s*[<>≤≥]|^[^<>≤≥]+[<>≤≥]\\s*${nal.x}\\s*[<>≤≥]`).test(u.v))) || !(await prejCisto(prej, nal, cas, rok))) return null;
     const finding = `the student's final answer »${zapis}« is exactly the solution set of the task »${nal.s}«`;
     return { verdict: { wrong: false, finding, fact: null, how: "symbolic", status: "pravilno", vir: "sympy", izvor: "resitev",

@@ -42,7 +42,8 @@ function funkcije(naloga) {
   const out = {};
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
-    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
+    // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
+    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;
   }
   return out;
@@ -52,6 +53,8 @@ function funkcije(naloga) {
 function kvadratna(naloga) {
   const enacbe = [...naloga.matchAll(/([^=\n:.]*x\^2[^=\n.]*)=\s*([^\n,;.?]+)/g)];
   if (enacbe.length !== 1) return null;
+  // decimalni koeficient (»0.5x^2«, »1,5x^2«): branje bi izgubilo del števila (32. pregled)
+  if (/\d[.,]\d/.test(enacbe[0][0]) || /\d[.,]\d+\s*\*?\s*x/.test(naloga)) return null;
   const [l, d] = [enacbe[0][1], enacbe[0][2]].map((s) => s.replace(/^.*?(?=[-\d(x])/, "").trim());
   if (/[a-wyzA-Z]/.test(`${l} ${d}`.replace(/x/g, "")) || dvoumenZapis(l) || dvoumenZapis(d)) return null;
   const p = (t) => {
@@ -121,7 +124,15 @@ function resnica(ime, ctx) {
     if (m[3]) return m[2] ? null : { izraz: vstavi(f, "-x"), x: "x" };
     return { izraz: f, x: "x", odvod: m[2].length };
   }
-  if (ime === "D") return ctx.kv ? { st: ctx.kv.b ** 2 - 4 * ctx.kv.a * ctx.kv.c } : null;
+  if (ime === "D") {
+    // enačbo s skupnim faktorjem ali necelimi koeficienti učenec pogosto prej deli ali pomnoži (»Reši 2x² − 10x + 12 = 0«
+    // → »x² − 5x + 6 = 0, D = 1«): D take enačbe ni enolična, brez sodbe (32. pregled)
+    if (!ctx.kv) return null;
+    const { a, b, c } = ctx.kv;
+    const g = (u, v) => (v ? g(v, u % v) : Math.abs(u));
+    if (![a, b, c].every(Number.isInteger) || g(g(a, b), c) > 1 || a < 0 || ctx.preoblikuje) return null;
+    return { st: b ** 2 - 4 * a * c };
+  }
   if ((m = /^([asS])_?\{?(\d+)\}?$/.exec(ime))) {
     if (!ctx.zap) return null;
     const n = Number(m[2]);
@@ -156,7 +167,7 @@ function kljuc(ime) {
   const i = ime.replace(/\s+/g, "");
   let m;
   if ((m = /^([fgh])''\(x\)$/.exec(i))) return { re: /drug\p{L}* odvod|''/iu };
-  if ((m = /^([fgh])'\(x\)$/.exec(i))) return { re: /odvod|odvajaj/iu, ne: /drug\p{L}* odvod|''|'\(\s*-?[\d.,/]+\s*\)/iu };
+  if ((m = /^([fgh])'\(x\)$/.exec(i))) return { re: /odvod|odvajaj/iu, ne: /drug\p{L}* odvod|''|'\(\s*-?[\d.,/]+\s*\)|v\s+točki|pri\s+x\s*=|naklon|tangent/iu };
   if (/^[fgh]\(-x\)$/.test(i)) return { re: /\(-x\)|sod|lih/iu };
   if (/^[fgh]'{0,2}\(-?[\d.,/]+\)$/.test(i)) return { tocno: true };
   if (i === "D") return { re: /diskriminant|(?<![a-zA-Z])D(?![a-zA-Z])/u };
@@ -213,11 +224,14 @@ function primerjajStevilo(del, st, priblizno) {
   const gol = /^-?\d+(?:[.,](\d+))?$/.exec(r.s.replace(/\s+/g, ""));
   const dec = gol?.[1]?.length ?? 0;
   let tol = 1e-9 * Math.max(1, Math.abs(st));
+  // potrditev: pravilna zaokrožitev (»1,4« za √2, ne »1,5«); napaka: dlje od enote zadnjega mesta (32. pregled)
+  let tolP = tol;
+  if (gol && dec) tolP = Math.max(tol, 0.5 * 10 ** -dec * (1 + 1e-9) + 1e-12);
   if (gol && dec) tol = Math.max(tol, 1.01 * 10 ** -dec);
   else if (gol && Math.abs(st - Math.round(st)) > 1e-6) tol = Math.max(tol, 0.51);
   if (r.dec) tol = Math.max(tol, 0.005 * Math.abs(st));
   if (priblizno) tol = Math.max(tol, 1e-5 * Math.max(1, Math.abs(st)));
-  const enak = r.vrednosti.some((v) => Math.abs(v - st) <= tol);
+  const enak = r.vrednosti.some((v) => Math.abs(v - st) <= Math.max(tolP, !gol && r.dec ? 0.005 * Math.abs(st) : 0, priblizno ? 1e-5 * Math.max(1, Math.abs(st)) : 0));
   const razlicen = r.vrednosti.every((v) => Math.abs(v - st) > Math.max(tol, priblizno ? 1e-3 * Math.max(1, Math.abs(st)) : 0));
   return enak ? true : razlicen ? false : null;
 }
@@ -229,7 +243,9 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
   const t = navaden(text).replace(/(\d)\.(?=\s)/g, "$1;");
   const n = navaden(naloga);
   if (!t.trim() || !n.trim() || t.length > 1000 || DVOM.test(t)) return null;
-  const ctx = { naloga: n, fun: funkcije(n), kv: kvadratna(n), zap: zaporedje(n), vek: vektorji(n) };
+  // učenec ali inštruktor preoblikuje enačbo (deli, pomnoži, druga enačba v koraku): D se nanaša na novo enačbo
+  const preoblikuje = /(?<!\p{L})(?:del\p{L}*|pomnož\p{L}*|množ\p{L}*|okrajš\p{L}*|krajš\p{L}*)(?!\p{L})/iu.test(`${t} ${navaden(tutor)}`) || /x\^?2[^=\n]*=\s*-?\d/.test(t.replace(/D\s*=.*$/s, ""));
+  const ctx = { naloga: n, fun: funkcije(n), kv: kvadratna(n), zap: zaporedje(n), vek: vektorji(n), preoblikuje };
   const odseki = t.split(/\n|;|,\s+|\s+(?:in|torej|zato|nato|oziroma)\s+/u).map((s) => s.trim()).filter(Boolean);
   let preverjenih = 0;
   let vseCisto = true;

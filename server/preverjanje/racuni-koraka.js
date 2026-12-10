@@ -136,7 +136,7 @@ function napakaVerige(deli) {
     const glava = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(b.s);
     if (glava && a.vrednosti.some((v) => Math.abs(v - value(glava[1])) <= 1e-9 * Math.max(1, Math.abs(v)))) continue;
     if (a.u && b.u) {
-      if (a.u[0] !== b.u[0] || !razlicna(a, b, a.u[1], b.u[1])) continue;
+      if (a.u[0] !== b.u[0] || merilo(a, b) || !razlicna(a, b, a.u[1], b.u[1])) continue;
       return { a, b };
     }
     // enota le na levi (»72 km/h = 72 · 3,6«): začetek pretvorbe, cilj ni znan
@@ -150,13 +150,22 @@ function napakaVerige(deli) {
   const z = r.filter((x) => x?.u);
   for (let i = 0; i < z.length; i++)
     for (let j = i + 1; j < z.length; j++)
-      if (z[i].u[0] === z[j].u[0] && z[i].u[0] !== "€" && razlicna(z[i], z[j], z[i].u[1], z[j].u[1])) return { a: z[i], b: z[j] };
+      if (z[i].u[0] === z[j].u[0] && z[i].u[0] !== "€" && !merilo(z[i], z[j]) && razlicna(z[i], z[j], z[i].u[1], z[j].u[1])) return { a: z[i], b: z[j] };
   return null;
 }
 
 /**
  * Napačen račun ali pretvorba v učenčevem koraku: sodba { wrong: true, … } ali null (brez sodbe).
  */
+// merilo zemljevida (»1 cm = 250 m«, »4 cm = 1 km«): različni enoti, vrednosti tisočkrat ali več narazen (32. pregled)
+function merilo(a, b) {
+  if (a.ut === b.ut) return false;
+  const x = a.vrednosti[0] * a.u[1], y = b.vrednosti[0] * b.u[1];
+  return x > 0 && y > 0 && Math.max(x / y, y / x) >= 1000;
+}
+// ura (»10:15 − 8:30 = 1:45«, »10.15 − 8.30«) ni račun z ulomki ali decimalkami (32. pregled)
+const URA = /(?<![\d.,])\d{1,2}:[0-5]\d(?![\d.,])|(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,]).*(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,])|(?<!\p{L})(?:ura|ure|uri|ob)(?!\p{L})/u;
+
 export function racuniKoraka(text) {
   const t = navaden(text);
   if (!t.trim() || t.length > 1500 || NEGACIJA.test(t)) return null;
@@ -166,7 +175,7 @@ export function racuniKoraka(text) {
     // dvom velja tudi za odsek za njim (»ne vem, ali je …«, »ni res, da je …«)
     const prej = dvom;
     dvom = DVOM.test(odsek);
-    if (dvom || prej || /==/.test(odsek)) continue;
+    if (dvom || prej || /==/.test(odsek) || URA.test(odsek)) continue;
     const deli = odsek.split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u);
     if (deli.length < 2 || deli.length > 7) continue;
     const n = napakaVerige(deli);

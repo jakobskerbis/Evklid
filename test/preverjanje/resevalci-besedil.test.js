@@ -36,9 +36,9 @@ test("napačen rezultat: napačno; pravilen po pravi verigi: pravilno", { skip }
     ["c = 5 + 12 = 17 cm", "Kateti pravokotnega trikotnika merita 5 cm in 12 cm. Koliko meri hipotenuza?", "Odlično. Vstavi podatke in izračunaj $c$."],
     ["N = 500 * 2 * 6 = 6000", "Na začetku je 500 bakterij, vsako uro se njihovo število podvoji. Koliko jih je po 6 urah?", ""],
     ["jih uredim: 3, 5, 7, 8, 10, 12. Mediana je 7", "Določi mediano podatkov: 3, 8, 5, 12, 7, 10", "Kaj narediš najprej s podatki?"],
-    ["(30 + 60)/2 = 45 km/h", "Pot do šole prevoziš s 30 km/h, nazaj (isto pot) s 60 km/h. Kolikšna je povprečna hitrost?", ""],
+    ["v = (30 + 60)/2 = 45 km/h", "Pot do šole prevoziš s 30 km/h, nazaj (isto pot) s 60 km/h. Kolikšna je povprečna hitrost?", ""],
   ]) assert.equal((await sodi(t, n, p))?.wrong, true, t);
-  assert.equal((await sodi("(2+3+3+4+5+5)/6 = 22/6 = 3,67", "Ocene: 2, 3, 3, 4, 5, 5. Izračunaj povprečno oceno."))?.wrong, false);
+  assert.equal((await sodi("povprečje je (2+3+3+4+5+5)/6 = 22/6 = 3,67", "Ocene: 2, 3, 3, 4, 5, 5. Izračunaj povprečno oceno."))?.wrong, false);
   assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°."))?.wrong, false);
 });
 

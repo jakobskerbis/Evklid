@@ -15,7 +15,9 @@ const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L
 // pogoj ali omejitev v nalogi: izguba rešitve je lahko namerna (»na intervalu«, »x > 0«, »naravna števila«)
 // besedilna naloga: negativna ali druga rešitev je lahko nesmiselna (obrestna mera, dolžina, količnik zaporedja …)
 const BESEDILNA = /€|%|(?<!\p{L})(?:mm|cm|dm|m|km|kg|g|l|s|h|let\p{L}*|leto)(?!\p{L})|obrest|hitrost|cen[aei]|dijak|bakterij|kapital|vlog|dolžin|ploščin|prostornin|stranic|zaporedj|kot(?!\p{L})/iu;
-const POGOJ_NALOGE = /interval|območ|naravn|cel\p{L}* števil|pozitivn|negativn|\[|[<>≤≥]|∈|kvadrant|stopin|°/iu;
+const POGOJ_NALOGE = /interval|območ|naravn|cel\p{L}* števil|pozitivn|negativn|\[|[<>≤≥]|∈|kvadrant|stopin|°|[ℕℤℚℝ]|večj\p{L}*\s+od|manjš\p{L}*\s+od|(?<!\p{L})je\s+(?:čas|število|dolžina|starost|cena|stranica|masa|hitrost|polmer)|otrok|učenc|dijak|sekund|minut|zanima|smiseln/iu;
+// »v N«, »na R+«, »v Z+« (velike črke, brez i)
+const MNOZICA_NALOGE = /(?<![A-Za-z])(?:v|na)\s*[NZQR](?:\+|_?0)?(?![a-zA-Z])/;
 const VEZNIKI = /^(?:torej|zato|potem|nato|sledi|dobim\p{L}*|dobiš|in|ter|oziroma|oz\.?|tako|je|pa|→|⇒|=>)\s+/iu;
 
 function navaden(text) {
@@ -31,7 +33,8 @@ function navaden(text) {
 const FUNKCIJE = /(?:sqrt|sin|cos|tan|tg|ctg|cot|ln|log(?:_\d+)?|exp)/g;
 function relacija(del) {
   // alineja na začetku vrstice (»- x = 2«) ni minus
-  let s = del.replace(/^\s*[-−–•*]\s+(?=\S)/, "").trim();
+  // tisočice s presledkom (»2 500«): SymPy bi bral produkt
+  let s = del.replace(/^\s*[-−–•*]\s+(?=\S)/, "").trim().replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1");
   for (let i = 0; i < 3 && VEZNIKI.test(s); i++) s = s.replace(VEZNIKI, "").trim();
   s = s.replace(/[.!]+$/, "").trim();
   // »log« brez osnove je v šoli desetiški, SymPy pa ga bere kot naravnega: brez sodbe
@@ -92,13 +95,31 @@ export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, 
     const a = rel[i], b = rel[i + 1];
     // iz rešene oblike se ne izpeljuje: za njo se začne nov račun (»x - 1 = 0 → x = 1; x + 2 = 0 → x = -2«)
     if (!a || !b || a.x !== b.x || a.prosta || a.seznam) continue;
+    // neenačba in pripadajoča enačba (»x² − 5x + 6 < 0, x² − 5x + 6 = 0«) nista prehod (32. pregled)
+    if (a.enacba !== b.enacba) continue;
+    // razcep na primere: oboje »… = 0« prve stopnje (»x − 2 = 0, x + 3 = 0«) ali ista leva stran z nasprotno desno
+    // (»x − 5 = 3, x − 5 = −3«)
+    const [la, da] = a.z.split("=").map((u) => u.trim().replace(/\s+/g, ""));
+    const [lb, db] = b.z.split("=").map((u) => u.trim().replace(/\s+/g, ""));
+    const linearna = (u) => !/\^|\)\s*\(|sqrt|log|ln|exp|\//.test(u) && (u.match(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g")) || []).length === 1;
+    if (a.enacba && b.enacba && ((da === "0" && db === "0" && linearna(la) && linearna(lb)) || (la === lb && (da === `-${db}` || db === `-${da}` || da === `-(${db})` || db === `-(${da})`)))) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
+    // b je eden od primerov: skupaj z naslednjimi zapisi (»x² = 1, x² = 4«) ali kot brat prejšnjega primera da isto
+    const naslednji = [];
+    // rešene oblike vmes (»x − 2 = 0 → x = 2; x + 3 = 0 → x = −3«) preskočimo
+    for (let j = i + 2; j < rel.length && naslednji.length < 3 && rel[j] && rel[j].x === a.x && rel[j].enacba === b.enacba; j++) if (!rel[j].prosta && !rel[j].seznam) naslednji.push(rel[j]);
+    const zdruzi = async (prej, deli) => {
+      const q = await cas("korak", [prej.z, deli.map((u) => u.z).join(" ali "), a.x, ""], { rok });
+      return q?.ok === true && ["ekvivalenca", "posledica"].includes(q.vrsta);
+    };
+    if (naslednji.length && (await zdruzi(a, [b, ...naslednji]))) continue;
+    if (i > 0 && rel[i - 1] && rel[i - 1].x === a.x && !rel[i - 1].prosta && !rel[i - 1].seznam && (await zdruzi(rel[i - 1], [a, b]))) continue;
     // prvi zapis je istovetnost (»(x + 1)^2 = x^2 + 2x + 1«), ne enačba: izgubljen »del« realne osi pri enačbah
     if (a.enacba && b.enacba && /manjka del rešitve/.test(r.why || "")) continue;
     // izguba le pri čisti nalogi z isto neznanko (enačba, ničle, stacionarne točke), brez pogoja in brez besedilne naloge
     // tujo rešitev pri logaritmu, korenu, ulomku ali absolutni vrednosti učenec zavrže namerno
-    if (r.vrsta === "izguba" && (POGOJ_NALOGE.test(naloga) || BESEDILNA.test(naloga) || /log|ln|√|sqrt|\/|\|/.test(naloga) || !new RegExp(`(?<![a-zA-Z])${a.x}(?![a-zA-Z])`).test(naloga))) return null;
+    if (r.vrsta === "izguba" && (POGOJ_NALOGE.test(naloga) || MNOZICA_NALOGE.test(naloga) || BESEDILNA.test(naloga) || /log|ln|√|sqrt|\/|\|/.test(naloga) || !new RegExp(`(?<![a-zA-Z])${a.x}(?![a-zA-Z])`).test(naloga))) return null;
     const finding = `from the student's »${a.s}« does not follow »${b.s}«: ${r.why}`;
     if (r.vrsta === "izguba")
       return { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "korak",
