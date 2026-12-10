@@ -1,0 +1,35 @@
+// Prehodi med enačbami v istem koraku (server/preverjanje/korak-enacbe.js, j 10. 12. 2026). Potrebuje SymPy.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { korakEnacbe } from "../../server/preverjanje/korak-enacbe.js";
+import { casAvailable, casStop } from "../../server/cas.js";
+
+const skip = !(await casAvailable()) && "SymPy ni na voljo";
+const rok = () => Date.now() + 20000;
+test.after(() => casStop());
+
+test("napačen prehod: napačno; izgubljena rešitev pri čisti enačbi: nepopolno", { skip }, async () => {
+  for (const t of ["32 = 2^5, torej x + 1 = 5 in x = 6", "k^3 = 162/6 = 27, k = 9", "2^(-x) > 2^3, torej -x > 3 in x > -3", "8 - y = 5, y = -3"])
+    assert.equal((await korakEnacbe(t, { rok: rok() }))?.wrong, true, t);
+  const k = await korakEnacbe("f'(x) = 3x^2 - 6x = 0, x = 2", { naloga: "Poišči stacionarne točke funkcije f(x) = x^3 - 3x^2 + 1.", rok: rok() });
+  assert.equal(k?.partial, true);
+});
+
+test("pravilen prehod, seznam rešitev, oznaka operacije, istovetnost, namerna izguba: brez sodbe", { skip }, async () => {
+  const brez = [
+    ["3^(2x) = 3^3, torej 2x = 3 in x = 3/2", ""],
+    ["(x - 2)(x - 3) = 0, x = 2, x = 3", "Reši x^2 - 5x + 6 = 0"],
+    ["x^2 - 2x - 3x + 6 = 0\nx(x - 2) - 3(x - 2) = 0\n(x - 2)(x - 3) = 0\nx = 2, x = 3", ""],
+    ["x - 1 = 0 → x = 1; x + 2 = 0 → x = -2\nx < -2 ali x > 1", ""],
+    ["x > -2 in x < 2", ""],
+    ["2x + 3 = 9 / -3\n2x = 6\nx = 3", ""],
+    ["(x + 1)^2 = x^2 + 2x + 1, torej x^2 + 2x + 1 = 2x + 5, x^2 = 4, x = 2 ali x = -2", ""],
+    ["x^2 = 9, x = 3", "Reši enačbo log_2(x - 1) + log_2(x + 1) = 3."],
+    ["r² = 1,21, r = 1,1, p = 10 %", "Kapital se v dveh letih poveča s 1000 € na 1210 €. Kolikšna je obrestna mera?"],
+    ["q^2 = 9, q = 3", "V geometrijskem zaporedju je a1 = 2 in a3 = 18. Določi q."],
+    ["- x = 2\n- x = 3", ""],
+    ["log(x + x - 3) = 1, torej 2x - 3 = 10", ""],
+    ["Reši 2x = 6\n3x = 12\nx = 3\nx = 4", ""],
+  ];
+  for (const [t, naloga] of brez) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
+});

@@ -1,0 +1,110 @@
+// Prehodi med enačbami (neenačbami) v istem učenčevem koraku: »x + 1 = 5, torej x = 6«, »k³ = 27, k = 9«,
+// »3x² − 6x = 0, x = 2« (izgubljena rešitev). Vsak zaporedni par v isti neznanki preveri SymPy (op »korak«, PV-06):
+// napaka → »napačno«, izguba → »nepopolno«; ekvivalenca ali posledica → brez sodbe (prvi zapis ni preverjen proti
+// nalogi, zato koda tu nikoli ne potrdi). j 10. 12. 2026: »Mislil sem 100% preverljivih korakov odgovorov«.
+import { casCheck } from "../cas.js";
+import { NOTE_TAG } from "../live-check.js";
+import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
+import { texToText } from "../../public/scan/solvecore.js";
+import { dvoumenZapis } from "./naloga.js";
+
+export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE === "1";
+
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|preizkus\p{L}*|preveri\p{L}*|kandidat\p{L}*|primer\p{L}*|pogoj\p{L}*|odpade|ustreza|velja)(?!\p{L})|≠|!=|\?/iu;
+// pogoj ali omejitev v nalogi: izguba rešitve je lahko namerna (»na intervalu«, »x > 0«, »naravna števila«)
+// besedilna naloga: negativna ali druga rešitev je lahko nesmiselna (obrestna mera, dolžina, količnik zaporedja …)
+const BESEDILNA = /€|%|(?<!\p{L})(?:mm|cm|dm|m|km|kg|g|l|s|h|let\p{L}*|leto)(?!\p{L})|obrest|hitrost|cen[aei]|dijak|bakterij|kapital|vlog|dolžin|ploščin|prostornin|stranic|zaporedj|kot(?!\p{L})/iu;
+const POGOJ_NALOGE = /interval|območ|naravn|cel\p{L}* števil|pozitivn|negativn|\[|[<>≤≥]|∈|kvadrant|stopin|°/iu;
+const VEZNIKI = /^(?:torej|zato|potem|nato|sledi|dobim\p{L}*|dobiš|in|ter|oziroma|oz\.?|tako|je|pa|→|⇒|=>)\s+/iu;
+
+function navaden(text) {
+  if (/\\(?:sqrt|[dt]?frac)(?!\s*[{[])/.test(String(text || ""))) return "";
+  return String(text || "")
+    .replace(/\\([a-zA-Z]+)\s+(?=\{)/g, "\\$1")
+    .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => ` ${texToText(a ?? b)} `)
+    .replace(/(?<=[\w)])[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => SUP[c]).join("")}`)
+    .replace(/[   ]/g, " ");
+}
+
+// Zapis relacije za SymPy ali null: ena neznanka, brez besed (razen imen funkcij), brez dvoumnega zapisa.
+const FUNKCIJE = /(?:sqrt|sin|cos|tan|tg|ctg|cot|ln|log(?:_\d+)?|exp)/g;
+function relacija(del) {
+  // alineja na začetku vrstice (»- x = 2«) ni minus
+  let s = del.replace(/^\s*[-−–•*]\s+(?=\S)/, "").trim();
+  for (let i = 0; i < 3 && VEZNIKI.test(s); i++) s = s.replace(VEZNIKI, "").trim();
+  s = s.replace(/[.!]+$/, "").trim();
+  // »log« brez osnove je v šoli desetiški, SymPy pa ga bere kot naravnega: brez sodbe
+  if (!s || !/[=<>≤≥]/.test(s) || dvoumenZapis(s) || /(?<![a-z])(?:log|lg)(?!_)/.test(s)) return null;
+  // oznaka operacije na desni (»2x + 3 = 9 / -3«, »\qquad / :2«) ni del enačbe
+  if (/\s\/\s*[-+−*:·×]?\s*[\w(]*\s*$|\|\s*[-+−*:·×]/.test(s)) return null;
+  // veriga »f'(x) = 3x² − 6x = 0« ali »D = b² − 4ac = 1«: ime na začetku odpade, ostane zadnji par
+  const deli = s.split(/=/);
+  if (deli.length > 2) {
+    if (/[<>≤≥]/.test(s)) return null;
+    const ostali = /^\s*[A-Za-z]\w*'*\s*(?:\(\s*[a-z]\s*\))?\s*$/.test(deli[0]) ? deli.slice(1) : deli;
+    if (ostali.length < 2) return null;
+    s = `${ostali[0].trim()} = ${ostali.at(-1).trim()}`;
+  }
+  const brez = s.replace(FUNKCIJE, "");
+  if (!/^[\da-zA-Z\s+\-−–*/^().,·×√π<>≤≥=]+$/.test(brez)) return null;
+  // samo ena črka (neznanka), ki ni predlog; »f(x)«, »x1«, »f'« in imena z več črkami niso del koraka
+  const crke = new Set(brez.match(/[a-zA-Z]/g) || []);
+  if (crke.size !== 1 || /[a-zA-Z]\s*\(|[a-zA-Z]\d|'/.test(brez)) return null;
+  const x = [...crke][0];
+  // decimalna vejica → pika; vejica med števili brez presledka je decimalna, z presledkom je seznam (brez sodbe)
+  if (/\d,\s+\d/.test(s)) return null;
+  const z = s.replace(/(\d),(\d)/g, "$1.$2").replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/√\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, "sqrt($1)").replace(/π/g, "pi");
+  if (/√/.test(z)) return null;
+  // preprosta oblika »x = 3«, »x > -2«, »3 < x«: neznanka na eni strani, število na drugi (seznam ali rešitev)
+  const [l, op, d] = z.split(/(<=|>=|=|<|>)/).map((u) => u?.trim());
+  const sama = (u) => u === x;
+  const stevilo = (u) => !!u && !new RegExp(`(?<![a-z])${x}(?![a-z])`).test(u);
+  const prosta = z.split(/<=|>=|=|<|>/).length === 2 && ((sama(l) && stevilo(d)) || (sama(d) && stevilo(l)));
+  return { s: s.trim(), z, x, prosta, enacba: op === "=" };
+}
+
+/**
+ * Napačen prehod med zapisoma v istem koraku: sodba ali null. naloga: besedilo naloge (pogoj prepreči »izgubo«).
+ */
+export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
+  const t = navaden(text).replace(/(\d)\.(?=\s)/g, "$1;");
+  // sporočilo z nalogo (»Reši 2x = 6 in 3x = 12«): zapisi so lahko ločene naloge, ne izpeljava
+  if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
+  const rel = [];
+  for (const odsek of t.split(/\n|;|,\s+|\s+(?:in|ter|torej|zato|nato|potem|oziroma|sledi)\s+|\.\s+(?=\p{L})|→|⇒|=>/u)) {
+    if (DVOM.test(odsek) || /\s(?:ali|or)\s/i.test(odsek)) {
+      rel.push(null);
+      continue;
+    }
+    rel.push(relacija(odsek));
+  }
+  // zaporedne preproste enačbe v isti neznanki so seznam rešitev (»x = 2, x = 3« → »x = 2 ali x = 3«); zaporedne
+  // preproste neenačbe so presek ali unija (»x > -2 in x < 2«)? brez sodbe
+  for (let i = 0; i < rel.length; i++) {
+    let j = i;
+    while (rel[j + 1]?.prosta && rel[i]?.prosta && rel[j + 1].x === rel[i].x) j++;
+    if (j === i) continue;
+    const skupina = rel.slice(i, j + 1);
+    rel.splice(i, j - i + 1, skupina.every((r) => r.enacba) ? { ...skupina[0], s: skupina.map((r) => r.s).join(", "), z: skupina.map((r) => r.z).join(" ali "), seznam: true } : null);
+  }
+  for (let i = 0; i + 1 < rel.length; i++) {
+    const a = rel[i], b = rel[i + 1];
+    // iz rešene oblike se ne izpeljuje: za njo se začne nov račun (»x - 1 = 0 → x = 1; x + 2 = 0 → x = -2«)
+    if (!a || !b || a.x !== b.x || a.prosta || a.seznam) continue;
+    const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
+    if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
+    // prvi zapis je istovetnost (»(x + 1)^2 = x^2 + 2x + 1«), ne enačba: izgubljen »del« realne osi pri enačbah
+    if (a.enacba && b.enacba && /manjka del rešitve/.test(r.why || "")) continue;
+    // izguba le pri čisti nalogi z isto neznanko (enačba, ničle, stacionarne točke), brez pogoja in brez besedilne naloge
+    // tujo rešitev pri logaritmu, korenu, ulomku ali absolutni vrednosti učenec zavrže namerno
+    if (r.vrsta === "izguba" && (POGOJ_NALOGE.test(naloga) || BESEDILNA.test(naloga) || /log|ln|√|sqrt|\/|\|/.test(naloga) || !new RegExp(`(?<![a-zA-Z])${a.x}(?![a-zA-Z])`).test(naloga))) return null;
+    const finding = `from the student's »${a.s}« does not follow »${b.s}«: ${r.why}`;
+    if (r.vrsta === "izguba")
+      return { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "korak",
+        note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared two steps in the student's last message: ${finding}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
+    return { wrong: true, finding, fact: null, how: "symbolic", status: "napaka", vir: "sympy", izvor: "korak",
+      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
+  }
+  return null;
+}

@@ -3,12 +3,14 @@
 // ne potrdi neodvisni pregled.
 import { sodbaKlepeta as sodbaCas } from "./sodba-cas.js";
 import { racuniKoraka, racuniKorakaOn } from "./racuni-koraka.js";
+import { korakEnacbe, korakEnacbeOn } from "./korak-enacbe.js";
 
 export { sodbaCasOn, zabeleziSodbo } from "./sodba-cas.js";
 
 export async function sodbaKlepeta(args) {
   const k = await sodbaCas(args);
   if (k?.verdict || !args.claimAsked) return k;
-  const v = racuniKorakaOn() ? racuniKoraka(args.text) : null;
+  const naloga = args.taskMsg || args.earlier?.at(-1) || "";
+  const v = (racuniKorakaOn() ? racuniKoraka(args.text) : null) || (korakEnacbeOn() ? await korakEnacbe(args.text, { naloga, ...(args.cas ? { cas: args.cas } : {}) }) : null);
   return v ? { ...(k || {}), verdict: v } : k;
 }
