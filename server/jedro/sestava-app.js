@@ -25,8 +25,8 @@ export const delSestave = (publicDir, abs) => sestavaVklopljena() && abs.startsW
 
 // Statični uvoz na začetku vrstice (slog kode: en uvoz na stavek); del pred »from« brez narekovajev in podpičij.
 const UVOZ = /^import\s*(?:([^"';]*?)\s*from\s*)?(["'])([^"'\n]+)\2[^\S\n]*;?/gm;
-const IZVOZ = /^export\s*\{([^}]*)\}[^\S\n]*;?/gm;
-const ZACETEK_UVOZA = /^import\s*[\w$*{"']/gm; // vsak statični uvoz (ne import( in ne import.meta)
+const IZVOZ = /^export\s*\{([^}]*)\}(?!\s*from\b)[^\S\n]*;?/gm; // ne export { … } from
+const ZACETEK_UVOZA = /^import(?:\s+[\w$*{]|\s*["'{*])/gm; // vsak statični uvoz (ne import(, import.meta ali importX)
 const DINAMICNI = /\bimport\s*\(\s*(["'`])(\.\.\/)?/g;
 
 const napaka = (f, msg) => {

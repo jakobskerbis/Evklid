@@ -135,6 +135,8 @@ test("sestava: česar ne zna natančno, je napaka (strežnik takrat streže nese
   primer({ "app.js": `import { a as b } from "./aplikacija/a.js";\n`, "aplikacija/a.js": "function a() {}\nexport { a };\n" }, /pod drugim imenom/);
   primer({ "app.js": app, "aplikacija/a.js": "function b() {}\nexport { b as a };\n" }, /preimenovan izvoz/);
   primer({ "app.js": app, "aplikacija/a.js": "export function a() {}\n" }, /samo export \{/);
+  primer({ "app.js": app, "aplikacija/a.js": 'export { x as a } from "../zunaj.js";\n' }, /samo export \{/);
+  primer({ "app.js": `export * from "./zunaj.js";\n${app}`, "aplikacija/a.js": "function a() {}\nexport { a };\n" }, /export … from v app\.js/);
   primer({ "app.js": app, "aplikacija/a.js": 'function a() { return import("./b.js"); }\nexport { a };\n' }, /brez poti \.\.\//);
   primer({ "app.js": app, "aplikacija/a.js": "const u = import.meta.url;\nfunction a() {}\nexport { a };\n" }, /import\.meta/);
   primer({ "app.js": `import { b } from "./aplikacija/b.js";\n${app}`, "aplikacija/b.js": "function a() {}\nconst b = 1;\nexport { b };\n", "aplikacija/a.js": "function a() {}\nexport { a };\n" }, /na vrhu že/);
