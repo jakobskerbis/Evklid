@@ -118,7 +118,12 @@ export function valueTex(tex) {
   if (!t || t.length > 60 || AMBIGUOUS_NUM.test(t) || NOTE_AMBIGUOUS_NUM.test(t) || TEX_SHORT.test(t)) return null;
   if (!/^[-−+\d\s{}(),.^_/]+$/.test(t.replace(/\\(?:[dt]?frac|sqrt|pi|cdot|left|right)(?![a-zA-Z])/g, ""))) return null;
   if (!/\d/.test(t)) return null;
-  return t.replace(/−/g, "-").replace(/(\d)[.,](?=\d)/g, "$1{,}");
+  // AUDIT-186: pika za tisočice pred decimalno vejico (»1.240{,}5«) ostane pika, sicer bi opomba kazala »1,240,5«
+  return t
+    .replace(/−/g, "-")
+    .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=(?:\{,\}|,)\d)/g, (m) => m.replace(/\./g, "\u0000"))
+    .replace(/(\d)[.,](?=\d)/g, "$1{,}")
+    .replace(/\u0000/g, ".");
 }
 
 // vsak del posebej: stik »… = 20« in »\frac« iz drugega dela ni mešano število
