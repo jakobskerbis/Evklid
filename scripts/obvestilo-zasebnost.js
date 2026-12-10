@@ -10,6 +10,7 @@ import "../server/env.js";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../server/brand.js";
 import { Mailer, privacyChangeEmail, privacyDateText } from "../server/accounts/email.js";
+import { createPostaKvota } from "../server/accounts/posta-kvota.js";
 import { PRIVACY_VERSION } from "../server/accounts/plans.js";
 
 export function recipients(db, version = PRIVACY_VERSION) {
@@ -67,7 +68,7 @@ const main = async () => {
     process.exitCode = 1;
     return;
   }
-  const mailer = new Mailer();
+  const mailer = new Mailer({ kvota: createPostaKvota(db) }); // skupna kvota strežnika (SRV-002): obvestilo je nujna pošta
   if (!mailer.enabled) {
     console.log("E-pošta (RESEND_API_KEY) ni nastavljena; nič ni poslano.");
     process.exitCode = 1;

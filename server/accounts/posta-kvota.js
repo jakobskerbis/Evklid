@@ -37,7 +37,7 @@ export function migratePostaKvota(db) {
  * db: node:sqlite baza (števci preživijo ponovni zagon). env: EVKLID_POSTA_DNEVNO / _MESECNO.
  * Vrne { dovoli(nujno) → { ok, razlog? }, poskus(), uspeh(), napaka(status, ime), stanje() }.
  */
-export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno, mesecno } = {}) {
+export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno, mesecno, log = console } = {}) {
   migratePostaKvota(db);
   const meja = {
     dnevno: dnevno ?? celo(env.EVKLID_POSTA_DNEVNO, 100),
@@ -52,6 +52,20 @@ export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno
     izcrpaj: db.prepare(`INSERT INTO posta_kvota (dan, izcrpano) VALUES (?, ?)
       ON CONFLICT(dan) DO UPDATE SET izcrpano = CASE WHEN izcrpano = 'mesec' THEN 'mesec' ELSE excluded.izcrpano END`),
     pometi: db.prepare("DELETE FROM posta_kvota WHERE dan < ?"),
+  };
+  // Napaka baze (zaprta ob zaustavitvi, poln disk) ne sme ustaviti pošte ali /healthz/stanje: kvota takrat
+  // ne omejuje (premor in Resend 429 še veljata), v dnevnik največ enkrat na 10 minut.
+  let zadnjiDnevnik = 0;
+  const varno = (fn, nadomestek) => {
+    try {
+      return fn();
+    } catch (err) {
+      if (now() - zadnjiDnevnik > 10 * 60000) {
+        zadnjiDnevnik = now();
+        log.error?.("[evklid] števci kvote e-pošte niso dosegljivi:", err.message);
+      }
+      return nadomestek;
+    }
   };
   let zapored = 0; // zaporedne napake (v pomnilniku: premor je kratek)
   let premorDo = 0;
@@ -77,7 +91,9 @@ export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno
   };
 
   function dovoli(nujno = true) {
-    const { d, mesec, mesecIzcrpan } = preberi();
+    const st = varno(preberi, null);
+    if (!st) return !nujno && now() < premorDo ? { ok: false, razlog: "pošiljanje nenujne e-pošte po zaporednih napakah počaka" } : { ok: true };
+    const { d, mesec, mesecIzcrpan } = st;
     if (mesecIzcrpan) return { ok: false, razlog: "mesečna kvota e-pošte je porabljena (Resend)" };
     if (d.izcrpano) return { ok: false, razlog: "dnevna kvota e-pošte je porabljena (Resend)" };
     if (d.poskusov >= meja.dnevno * 3) return { ok: false, razlog: "preveč poskusov pošiljanja danes" };
@@ -89,19 +105,21 @@ export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno
     return { ok: true };
   }
   function poskus() {
-    q.dodaj.run(danUtc(), 0, 1, 0);
+    varno(() => q.dodaj.run(danUtc(), 0, 1, 0));
   }
   function uspeh() {
-    q.dodaj.run(danUtc(), 1, 0, 0);
+    varno(() => q.dodaj.run(danUtc(), 1, 0, 0));
     zapored = 0;
     premorDo = 0;
   }
   // status: HTTP status Resend (ali null ob napaki omrežja); ime: body.name iz odgovora Resend.
   function napaka(status = null, ime = "") {
     const dan = danUtc();
-    q.dodaj.run(dan, 0, 0, 1);
-    if (status === 429 && /monthly_quota/i.test(ime)) q.izcrpaj.run(dan, "mesec");
-    else if (status === 429 && /daily_quota/i.test(ime)) q.izcrpaj.run(dan, "dan");
+    varno(() => {
+      q.dodaj.run(dan, 0, 0, 1);
+      if (status === 429 && /monthly_quota/i.test(ime)) q.izcrpaj.run(dan, "mesec");
+      else if (status === 429 && /daily_quota/i.test(ime)) q.izcrpaj.run(dan, "dan");
+    });
     // Napačen naslov (422) ni okvara pošiljanja: ne sproži premora.
     if (status === null || status === 429 || status >= 500 || status === 401 || status === 403) {
       zapored++;
@@ -110,7 +128,9 @@ export function createPostaKvota(db, { env = process.env, now = Date.now, dnevno
   }
   // Za /healthz/stanje in Stražo: samo števila, brez naslovov in vsebine.
   function stanje() {
-    const { d, mesec, mesecIzcrpan } = preberi();
+    const st = varno(preberi, null);
+    if (!st) return { napaka: true, meja: { ...meja }, rezerva: { ...rezerva }, izcrpana: null, premor: now() < premorDo };
+    const { d, mesec, mesecIzcrpan } = st;
     const izcrpana = mesecIzcrpan ? "mesec" : d.izcrpano || (d.poslanih >= meja.dnevno ? "dan" : mesec >= meja.mesecno ? "mesec" : null);
     return { danes: { poslanih: d.poslanih, poskusov: d.poskusov, napak: d.napak }, mesec, meja: { ...meja }, rezerva: { ...rezerva }, izcrpana, premor: now() < premorDo };
   }

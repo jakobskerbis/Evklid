@@ -44,6 +44,8 @@ export function namestiPorocila(app, ctx) {
       return res.status(429).json({ error: poslanih >= 3 ? "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." : "Pošiljanje poročila že poteka. Počakaj trenutek." });
     }
     if (rocnoPoskusi.blocked(p.id)) return res.status(429).json({ error: "Danes je bilo preveč poskusov pošiljanja. Poskusi jutri." });
+    // Skupna kvota e-pošte (SRV-002) dosežena: ne porabi uporabnikovega poskusa.
+    if (mailer.kvota && !mailer.kvota.dovoli(false).ok) return res.status(503).json({ error: "Pošiljanje poročil je danes začasno ustavljeno. Poskusi jutri." });
     rocnoPoskusi.fail(p.id);
     const koncaj = rocnoPorocilo.zacni(p.id);
     let ok = false;
@@ -58,7 +60,11 @@ export function namestiPorocila(app, ctx) {
 
   async function sendWeeklyAll(now = new Date()) {
     const period = weekKey(now);
-    const parents = db.prepare("SELECT * FROM parents WHERE weekly_email = 1 AND email_verified_at IS NOT NULL").all();
+    // Najprej tisti, ki so poročilo dobili najdlje nazaj (ali nikoli): če skupna kvota e-pošte (SRV-002) ustavi
+    // pošiljanje, naslednji teden ne izpadejo isti starši.
+    const parents = db.prepare(`SELECT p.* FROM parents p WHERE p.weekly_email = 1 AND p.email_verified_at IS NOT NULL
+      ORDER BY (SELECT MAX(e.period) FROM email_log e WHERE e.parent_id = p.id AND e.kind = 'weekly' AND e.ok IS NOT 0) IS NOT NULL,
+        (SELECT MAX(e.period) FROM email_log e WHERE e.parent_id = p.id AND e.kind = 'weekly' AND e.ok IS NOT 0), p.id`).all();
     let sent = 0;
     for (const p of parents) {
       if (!childIds(p.id).length) continue;

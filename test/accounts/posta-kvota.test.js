@@ -178,3 +178,87 @@ test("SRV-002 na strežniku: tedenska poročila ne porabijo rezerve, novo geslo 
     else process.env.EVKLID_POSTA_DNEVNO = prej;
   }
 });
+
+test("zaprta ali pokvarjena baza: pošta gre ven, stanje ne pade (kvota takrat ne omejuje)", async () => {
+  const db = new DatabaseSync(":memory:");
+  const vrstice = [];
+  const kvota = createPostaKvota(db, { dnevno: 10, log: { error: (...a) => vrstice.push(a.join(" ")) } });
+  const r = resend();
+  const m = new Mailer({ apiKey: "re_x", fetchFn: r.fetchFn, kvota });
+  await m.send(sporocilo);
+  db.close();
+  await m.send(sporocilo); // poskus() in uspeh() ne smeta vreči po uspešnem klicu Resend
+  await m.send({ ...sporocilo, nujno: false });
+  assert.equal(r.klici.length, 3);
+  assert.equal(m.status().kvota.napaka, true);
+  assert.equal(m.status().poslanih, 3);
+  assert.equal(vrstice.length, 1, "v dnevnik največ enkrat na 10 minut");
+});
+
+test("tedenska poročila: kdor je ostal brez poročila, je naslednji teden prvi", async () => {
+  const { mountAccounts } = await import("../../server/accounts/index.js");
+  const express = (await import("express")).default;
+  const store = openDb(":memory:");
+  const db = store.db;
+  const prej = process.env.EVKLID_POSTA_DNEVNO;
+  process.env.EVKLID_POSTA_DNEVNO = "5"; // nenujno do 4
+  const r = resend();
+  try {
+    const api = mountAccounts(express(), store, { accounts: true, scheduler: false, resendKey: "re_x", fetchFn: r.fetchFn, log: { error() {} } });
+    for (let i = 0; i < 6; i++) {
+      db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at, weekly_email) VALUES (?, 'x', 'v', ?, ?, '2026-01-01', 1)").run(`r${i}@x.si`, `t${i}`, `C${i}`);
+      const st = store.createStudent(`Otrok${i}`);
+      db.prepare("UPDATE students SET parent_id = ? WHERE id = ?").run(i + 1, st.id);
+      db.prepare("INSERT INTO xp_events (student_id, amount, reason) VALUES (?, 10, 'test')").run(st.id);
+    }
+    const teden1 = new Date();
+    assert.equal(await api.sendWeeklyAll(teden1), 4);
+    const prvi = r.klici.map((k) => k.to[0]);
+    // Naslednji teden (nov dan UTC, nova kvota): r4 in r5 najprej.
+    db.prepare("DELETE FROM posta_kvota").run();
+    assert.equal(await api.sendWeeklyAll(new Date(teden1.getTime() + 7 * DAN)), 4);
+    const drugi = r.klici.slice(4).map((k) => k.to[0]);
+    assert.deepEqual(prvi, ["r0@x.si", "r1@x.si", "r2@x.si", "r3@x.si"]);
+    assert.deepEqual(drugi.slice(0, 2), ["r4@x.si", "r5@x.si"]);
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_POSTA_DNEVNO;
+    else process.env.EVKLID_POSTA_DNEVNO = prej;
+  }
+});
+
+test("ročno poročilo pri porabljeni skupni kvoti: 503 brez klica Resend in brez porabe uporabnikovih poskusov", async () => {
+  const store = openDb(":memory:");
+  const prej = process.env.EVKLID_POSTA_DNEVNO;
+  process.env.EVKLID_POSTA_DNEVNO = "10";
+  const r = resend();
+  const app = createApp(store, { accounts: true, scheduler: false, resendKey: "re_x", fetchFn: r.fetchFn, log: { error() {} } });
+  const server = app.listen(0);
+  await new Promise((ok) => server.once("listening", ok));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const jar = {};
+  const klic = async (pot, opts = {}) => {
+    const cookie = Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ");
+    const res = await fetch(base + pot, { method: opts.method || "GET", redirect: "manual", headers: { "Content-Type": "application/json", cookie }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    for (const c of res.headers.getSetCookie()) {
+      const [kv] = c.split(";");
+      jar[kv.slice(0, kv.indexOf("="))] = kv.slice(kv.indexOf("=") + 1);
+    }
+    await res.arrayBuffer();
+    return res.status;
+  };
+  try {
+    assert.equal(await klic("/api/auth/register", { method: "POST", body: { email: "rocno@x.si", password: "geslo1234", accept_privacy: true, birth_date: "1985-04-12" } }), 201);
+    await klic(/\/api\/auth\/verify\?token=[\w-]+/.exec(r.klici.at(-1).text)[0]);
+    assert.equal(await klic("/api/students", { method: "POST", body: { name: "Lan", birth_year: new Date().getFullYear() - 13, consent: true } }), 201);
+    const dan = new Date().toISOString().slice(0, 10);
+    store.db.prepare("UPDATE posta_kvota SET poslanih = 8 WHERE dan = ?").run(dan);
+    const pred = r.klici.length;
+    assert.equal(await klic("/api/account/weekly-report/send", { method: "POST" }), 503);
+    assert.equal(r.klici.length, pred);
+    assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM omejitve WHERE razred = 'porocilo-poskusi'").get().n, 0);
+  } finally {
+    server.close();
+    if (prej === undefined) delete process.env.EVKLID_POSTA_DNEVNO;
+    else process.env.EVKLID_POSTA_DNEVNO = prej;
+  }
+});
