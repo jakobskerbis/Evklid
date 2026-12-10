@@ -739,6 +739,7 @@ export const PATHS = {
         "Karboksilne kisline in derivati | estri, amidi",
         "Dušikove organske spojine | amini, amidi, aminokisline, bazičnost aminov",
         "Organske reakcije | adicija, substitucija, eliminacija",
+        "Mehanizmi organskih reakcij | elektrofili, nukleofili in radikali, homolitska in heterolitska prekinitev vezi, karbokation, karboanion, substrat, reagent, intermediat, produkt, reakcijski pogoji, reakcijska shema, radikalska substitucija, elektrofilna adicija, elektrofilna aromatska substitucija, nukleofilna substitucija in adicija, selektivnost radikalskega halogeniranja",
       ]],
       ["Biološko pomembne spojine", [
         "Ogljikovi hidrati, lipidi, beljakovine | zgradba in lastnosti",

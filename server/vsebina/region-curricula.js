@@ -397,6 +397,7 @@ export const EN = {
   "KEM-SS-3/karbonilne-spojine": "Carbonyl compounds | aldehydes and ketones",
   "KEM-SS-3/karboksilne-kisline-in-derivati": "Carboxylic acids and derivatives | esters, amides",
   "KEM-SS-3/organske-reakcije": "Organic reactions | addition, substitution, elimination",
+  "KEM-SS-3/mehanizmi-organskih-reakcij": "Mechanisms of organic reactions | electrophiles, nucleophiles and radicals, homolytic and heterolytic bond cleavage, carbocation, carbanion, substrate, reagent, intermediate, product, reaction conditions, reaction schemes, radical substitution, electrophilic addition, electrophilic aromatic substitution, nucleophilic substitution and addition, selectivity of radical halogenation",
   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine": "Carbohydrates, lipids, proteins | structure and properties",
   "KEM-SS-3/polimeri": "Polymers | addition and condensation polymerisation",
   // KEM-SS-4

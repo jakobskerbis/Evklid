@@ -21,8 +21,9 @@ veljajo za vse kandidate.
 sklopa po vrstnem redu v katalogu) in služi le za sklicevanje v razdelkih »Vrzeli za 4. letnik« in »Načrt
 dopolnitev (10. 12. 2026)«.
 
-**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (39 lekcij;
-ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus).
+**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (40 lekcij;
+ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus;
+40. je nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` iz paketa K21, `stanje: osnutek`).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -49,7 +50,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 204 (83,6 %), delno: 23 (9,4 %), manjka: 15 (6,1 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 210 (86,1 %), delno: 18 (7,4 %), manjka: 14 (5,7 %), snov OŠ: 2 (0,8 %).
+Po novi lekciji K7, pred novo lekcijo K21: da 204 (83,6 %), delno 23 (9,4 %), manjka 15 (6,1 %), OŠ 2 (0,8 %).
 Po vseh 22 dopolnitvah, pred novo lekcijo K7: da 195 (79,9 %), delno 30 (12,3 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
 Po dopolnitvah K22, K24 in K25, pred K26, K27 in K30: da 187 (76,6 %), delno 38 (15,6 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
 Po dopolnitvah K18 in K19, pred K22, K24 in K25: da 176 (72,1 %), delno 47 (19,3 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
@@ -76,18 +78,18 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.12 Alkalijske kovine in halogeni | 8 | 8 | 0 | 0 | 0 |
 | 4.13 Elementi in spojine v bioloških sistemih in sodobnih tehnologijah | 8 | 8 | 0 | 0 | 0 |
 | 4.14 Zgradba in poimenovanje organskih spojin | 12 | 7 | 4 | 1 | 0 |
-| 4.15 Osnove organskih reakcij | 6 | 1 | 4 | 1 | 0 |
-| 4.16 Ogljikovodiki | 11 | 9 | 1 | 1 | 0 |
+| 4.15 Osnove organskih reakcij | 6 | 6 | 0 | 0 | 0 |
+| 4.16 Ogljikovodiki | 11 | 10 | 0 | 1 | 0 |
 | 4.17 Halogenirani ogljikovodiki | 5 | 5 | 0 | 0 | 0 |
 | 4.18 Organske kisikove spojine | 35 | 26 | 4 | 5 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 5 | 0 | 0 | 0 |
-| **Skupaj** | **244** | **204** | **23** | **15** | **2** |
+| **Skupaj** | **244** | **210** | **18** | **14** | **2** |
 
 Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 142, delno 5, manjka 3, OŠ 2 (pred novo lekcijo K7 da 133, delno 12, manjka 5, OŠ 2; ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 62, delno 18, manjka 12 (pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
-manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20; nova lekcija K7 je v sklopu 4.3 zaprla kristale (4.3: da 18 od 22, prej 9). Najšibkejši so
-zdaj sklopi 4.1 (da 0 od 6) in 4.15 (1 od 6), v sklopu 4.3 ostaja oblika molekul (K4); v organskem delu še
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 68, delno 13, manjka 11 (pred novo lekcijo K21 da 62, delno 18, manjka 12; pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
+manjka 14; nova lekcija organskega dela K21 je zaprla sklop 4.15 in postavko 4.16.4). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20; nova lekcija K7 je v sklopu 4.3 zaprla kristale (4.3: da 18 od 22, prej 9). Najšibkejši je
+zdaj sklop 4.1 (da 0 od 6), v sklopu 4.3 ostaja oblika molekul (K4); v organskem delu še hibridizacija in formule (4.14),
 aromatske substitucije in biomolekule (4.18, 4.19).
 
 Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 23, delno 13, manjka 0, samo OŠ 1 (podrobno spodaj; pred K7
@@ -100,7 +102,6 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 - **4.1** razlikovanje konstante in spremenljivke ter eksperimentalni pogoji (4.1.1); parametri izpostavljenosti
   nevarnim snovem (odmerek, trajanje, pogostost, način vstopa) (4.1.5); pomen LD50 (4.1.6).
 - **4.14** hibridizacija ogljikovih atomov (4.14.2) (le v tekmovalnem KEM-TEK-SS/kemijska-vez-in-geometrija-molekul).
-- **4.15** pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji (4.15.4).
 - **4.16** elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje) in
   imena produktov (4.16.9).
 - **4.18** razlika med alkoholi in fenoli (4.18.3); umiljivi in neumiljivi lipidi (4.18.28); žarkost maščob (4.18.32); tetraciklični skelet steroidov (4.18.33); delovanje površinsko aktivnih
@@ -109,7 +110,7 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
   kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«, ter 4.3.19 (diamant in grafit) in 4.3.22 (NaCl in CsCl), obe z novo lekcijo K7 zdaj »da«.
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«, ter 4.3.19 (diamant in grafit) in 4.3.22 (NaCl in CsCl), obe z novo lekcijo K7 zdaj »da«, ter 4.15.4 (substrat, reagent, intermediat), z novo lekcijo K21 zdaj »da«.
 
 
 ## Po sklopih
@@ -356,11 +357,11 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 
 | Vsebina ali cilj (kataloga) | Lekcija | Pokritost |
 |---|---|---|
-| *Prekinitev vezi in vrste delcev* – 4.15.1 iz zapisa prepozna elektrofile, nukleofile, radikale | `KEM-SS-3/organske-reakcije` | delno – pojmi le v razdelku »Bolj natančno«, brez nalog prepoznavanja |
-| 4.15.2 heterolitska in homolitska prekinitev vezi C–Y, karbokation, karboanion, radikal | `KEM-SS-3/organske-reakcije` | delno – le razcep Cl₂ na radikala in alkilni radikal v »Bolj natančno«; pojma homolitska in heterolitska prekinitev, karbokation in karboanion manjkajo |
-| *Reakcijska shema* – 4.15.3 napiše reakcijsko shemo | `KEM-SS-3/organske-reakcije` | delno – enačbe s pogoji da; zapis sheme (reagent in pogoji nad puščico, večstopenjske sheme) ni razložen |
-| 4.15.4 pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji | – | manjka |
-| *Razdelitev organskih reakcij* – 4.15.5 vrsta in mehanizem iz narave substrata in reagenta | `KEM-SS-3/organske-reakcije` | delno – vrste da; mehanizmi (radikalska, elektrofilna, nukleofilna) le v »Bolj natančno«; oksidacija in redukcija kot vrsti organskih reakcij nista vključeni v razdelitev |
+| *Prekinitev vezi in vrste delcev* – 4.15.1 iz zapisa prepozna elektrofile, nukleofile, radikale | `KEM-SS-3/mehanizmi-organskih-reakcij`, `KEM-SS-3/organske-reakcije` | da – nova lekcija K21: elektrofil, nukleofil, radikal po naboju, neveznem paru in piki; Primer 1 (razvrščanje sedmih delcev), vprašanje v »Preveri se« |
+| 4.15.2 heterolitska in homolitska prekinitev vezi C–Y, karbokation, karboanion, radikal | `KEM-SS-3/mehanizmi-organskih-reakcij` | da – nova lekcija K21: obe prekinitvi z risbo (Cl₂, (CH₃)₃C–Br), karbokation, karboanion, radikal z risbo in obstojnostjo; vprašanje z risbo v »Preveri se« |
+| *Reakcijska shema* – 4.15.3 napiše reakcijsko shemo | `KEM-SS-3/mehanizmi-organskih-reakcij`, `KEM-SS-3/organske-reakcije` | da – nova lekcija K21: reagent nad puščico, pogoji pod njo, večstopenjska shema (PVC, Primer 2 do propan-2-ola); vprašanje »razvrsti« s tristopenjsko shemo do propanona |
+| 4.15.4 pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji | `KEM-SS-3/mehanizmi-organskih-reakcij` | da – nova lekcija K21: vsi pojmi, intermediat proti vmesnemu produktu; Primer 2, vprašanje v »Preveri se« |
+| *Razdelitev organskih reakcij* – 4.15.5 vrsta in mehanizem iz narave substrata in reagenta | `KEM-SS-3/mehanizmi-organskih-reakcij`, `KEM-SS-3/organske-reakcije` | da – nova lekcija K21: preglednica petih mehanizmov (radikalska substitucija, elektrofilna adicija in aromatska substitucija, nukleofilna substitucija in adicija) s pravilom iz substrata in reagenta, potek elektrofilne adicije in verižne radikalske substitucije z risbama, oksidacija in redukcija kot vrsti; Primer 2, vprašanje (nitriranje benzena) |
 | 4.15.6 splošen zapis adicije, substitucije, eliminacije in tipi spojin | `KEM-SS-3/organske-reakcije` | da |
 
 ### 4.16 Ogljikovodiki
@@ -370,8 +371,8 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | *Alkani in cikloalkani* – 4.16.1 vrelišča z dolžino verige, kateri alkani so plini | `KEM-SS-3/ogljikovodiki`, `KEM-SS-4/organska-kemija` | da |
 | 4.16.2 vpliv razvejenosti na vrelišče | `KEM-SS-3/izomerija`, `KEM-SS-4/organska-kemija` | da |
 | 4.16.3 nereaktivnost alkanov s kislinami, bazami, oksidanti, reducenti | `KEM-SS-3/ogljikovodiki` | da – nepolarne, močne vezi C–H in C–C, vprašanje s heksanom (dopolnitev K22) |
-| 4.16.4 radikalsko halogeniranje in vpliv zgradbe substrata na produkte | `KEM-SS-3/organske-reakcije` | delno – potek v »Bolj natančno«; vpliv zgradbe (primarni, sekundarni, terciarni H, zmes izomerov) manjka |
-| *Alkeni, cikloalkeni, alkini* – 4.16.5 elektrofilne adicije HX, vode, Br₂, Cl₂ | `KEM-SS-3/organske-reakcije`, `KEM-SS-3/ogljikovodiki`, `KEM-SS-3/karbonilne-spojine` | da – eten in propen (Markovnikovo pravilo); adicija v dveh stopnjah na alkine in adicije na cikloheksen z vprašanjem (dopolnitev K22); hidratacija alkinov (K25) |
+| 4.16.4 radikalsko halogeniranje in vpliv zgradbe substrata na produkte | `KEM-SS-3/mehanizmi-organskih-reakcij`, `KEM-SS-3/organske-reakcije` | da – nova lekcija K21: primarni, sekundarni, terciarni H, statistično proti dejanskemu razmerju, relativna reaktivnost, selektivnost Br₂ proti Cl₂; Primer 3 (2-metilpropan), računsko vprašanje (butan) in vprašanje »zakaj« |
+| *Alkeni, cikloalkeni, alkini* – 4.16.5 elektrofilne adicije HX, vode, Br₂, Cl₂ | `KEM-SS-3/organske-reakcije`, `KEM-SS-3/ogljikovodiki`, `KEM-SS-3/karbonilne-spojine`, `KEM-SS-3/mehanizmi-organskih-reakcij` | da – eten in propen (Markovnikovo pravilo); adicija v dveh stopnjah na alkine in adicije na cikloheksen z vprašanjem (dopolnitev K22); hidratacija alkinov (K25) |
 | 4.16.6 katalitsko hidrogeniranje | `KEM-SS-3/organske-reakcije`, `KEM-SS-4/organska-kemija` | da – Primer 1 (propen + H₂, nikljev katalizator), utrjevanje olj; hidrogeniranje trojne vezi le v splošni definiciji adicije |
 | *Aromatske spojine* – 4.16.7 struktura benzena, prepozna formulo arena | `KEM-SS-3/ogljikovodiki` | da |
 | 4.16.8 razlika v reaktivnosti arenov in alkenov | `KEM-SS-3/ogljikovodiki` | da |
@@ -691,17 +692,17 @@ Skupaj 22 dopolnitev, 57 postavk; opravljene vse (K2, K3, K5, K6, K8, K9, K10, K
 | K4 | `KEM-SS-1/oblika-molekul` | *Oblika molekul in energija vezi* | 4.3.3, 4.3.4, 4.3.5, 4.3.6 | Odboj elektronskih parov (BeCl₂, BF₃, CH₄, NH₃, H₂O), koti, modeli, dolžina in energija vezi. | 4 delno | 4 |
 | K7 – opravljeno 10. 12. 2026 | `KEM-SS-1/kristali-in-trdne-snovi` | *Kristali in trdne snovi* | 4.3.13, 4.3.14, 4.3.15, 4.3.16, 4.3.17, 4.3.19, 4.3.20, 4.3.21, 4.3.22 | Štiri vrste kristalov, amorfne snovi, diamant in grafit, koordinacijsko število, NaCl proti CsCl; vaja 9. | 7 delno, 2 manjka | 9 |
 | K20 | `KEM-SS-3/zgradba-organskih-molekul` | *Hibridizacija, formule in imena organskih spojin* | 4.14.2, 4.14.3, 4.14.4, 4.14.6, 4.14.7 | sp³, sp², sp; delitev skeletov; skeletne in empirične formule; etri, nitrili, nitro in ciano skupina. | 4 delno, 1 manjka | 5 |
-| K21 | `KEM-SS-3/mehanizmi-organskih-reakcij` | *Mehanizmi organskih reakcij* | 4.15.1, 4.15.2, 4.15.3, 4.15.4, 4.15.5, 4.16.4 | Elektrofil, nukleofil, radikal; homolitska in heterolitska prekinitev; substrat, reagent, shema; selektivnost halogeniranja. | 5 delno, 1 manjka | 6 |
+| K21 – opravljeno 10. 12. 2026 | `KEM-SS-3/mehanizmi-organskih-reakcij` | *Mehanizmi organskih reakcij* | 4.15.1, 4.15.2, 4.15.3, 4.15.4, 4.15.5, 4.16.4 | Elektrofil, nukleofil, radikal; homolitska in heterolitska prekinitev; substrat, reagent, shema; selektivnost halogeniranja. | 5 delno, 1 manjka | 6 |
 | K23 | `KEM-SS-3/areni-in-fenoli` | *Areni in fenoli* | 4.16.9, 4.18.3, 4.18.4 | Pet elektrofilnih substitucij na benzenu z imeni produktov; fenol proti alkoholu, fenolati, dokaz s FeCl₃. | 1 delno, 2 manjka | 3 |
 | K28 | `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` | *Lipidi, mila in detergenti* | 4.18.28, 4.18.29, 4.18.31, 4.18.32, 4.18.33, 4.18.34, 4.18.35 | Umiljivi in neumiljivi lipidi, voski, steroidi, žarkost, micele, mila proti detergentom; ozadje vaje 32. | 3 delno, 4 manjka | 7 |
 | K29 | `KEM-SS-3/aminokisline-in-beljakovine` | *Aminokisline in beljakovine* | 4.19.5, 4.19.9, 4.19.10, 4.19.11, 4.19.12, 4.19.13, 4.19.14, 4.19.16, 4.19.18 | Delitev, izoelektrična točka, ninhidrin, kromatografija, D/L, shema peptida, konjugirani proteini; vaji 33, 34. | 5 delno, 4 manjka | 9 |
 
-Skupaj 8 novih lekcij, 49 postavk; opravljena K7 (9 postavk).
+Skupaj 8 novih lekcij, 49 postavk; opravljeni K7 (9 postavk) in K21 (6 postavk).
 
 ### Učinek in vrstni red
 
 - Če so izvedeni vsi paketi, se »da« dvigne s 195 (stanje po vseh 22 dopolnitvah) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Po novi lekciji K7: 204 (83,6 %); do cilja 220 manjka še 16 postavk (na primer K21, K28 in K29: 204 + 22 = 226).
+- Po novi lekciji K7: 204 (83,6 %). Po novi lekciji K21: 210 (86,1 %); do cilja 220 manjka še 10 postavk (na primer K28 in K29: 210 + 16 = 226).
 - Samo dopolnitve (vse opravljene): 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
@@ -726,6 +727,14 @@ Skupaj 8 novih lekcij, 49 postavk; opravljena K7 (9 postavk).
   meja opozorila je 2800). Pregled 2 je odstranil vrstice »Hitro preveri« in podvojene stavke, dodal pa potek vaje 9 v primer 3 in razlago KŠ 8 pri železu in natriju. Devet postavk (štiri vrste kristalov, amorfne snovi, diamant in grafit, KŠ, NaCl proti CsCl)
   ima vsaka razlago in vprašanje v »Preveri se« (8 vprašanj); povezave na `KEM-SS-1/kemijske-vezi` in
   `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: preverjeno` (pisec, pregled 2 in bralec 3, vsi Opus, 10. 12. 2026); generator nalog `dod-kem-ss-1-kristali-trdne-snovi`.
+- K21: nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` (za `KEM-SS-3/organske-reakcije`) ima 2590 besed (cilj 1300–2300;
+  `check-lesson.js` ne opozori, meja opozorila je 2800). Šest postavk (elektrofil, nukleofil, radikal; homolitska in
+  heterolitska prekinitev, karbokation, karboanion; shema; substrat, reagent, intermediat; vrsta mehanizma iz substrata in
+  reagenta; selektivnost radikalskega halogeniranja) ima vsaka razlago in vprašanje v »Preveri se« (7 vprašanj); strukture
+  in potek mehanizmov so risbe `:::risba skica`, brez ukrivljenih puščic (katalog jih ne zahteva). Na vrste reakcij,
+  halogenoalkane in nukleofilno adicijo na karbonil se sklicuje, ne ponavlja jih. Lekcija je `stanje: osnutek` (pisec Opus,
+  10. 12. 2026); pregleda 2 in 3 ter generator nalog sta naslednja koraka. Postavka 4.16.9 ostaja »manjka« (paket K23),
+  čeprav lekcija omeni bromiranje in nitriranje benzena kot primera elektrofilne substitucije.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

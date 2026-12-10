@@ -1687,6 +1687,19 @@
    "o": "I",
    "r": "X in Y sta iz naloge v lekciji"
   },
+  "KEM-SS-3/mehanizmi-organskih-reakcij#p0": {
+   "h": "a9023d9e3c12",
+   "o": "D"
+  },
+  "KEM-SS-3/mehanizmi-organskih-reakcij#p1": {
+   "h": "92b5e3348045",
+   "o": "D",
+   "r": "sklic na lekcijo ni vprašan",
+   "k": [
+    "$\\mathrm{CN^-}$ je nukleofil, zato napade delno pozitivni ogljik ($\\delta^+$)",
+    "$\\mathrm{H^+}$ je elektrofil in se veže na delno negativni kisik ($\\delta^-$)"
+   ]
+  },
   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine#p1": {
    "h": "39f64338c10a",
    "o": "D"
