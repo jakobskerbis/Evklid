@@ -59,6 +59,20 @@ test("REV-SRV-007: trajni omejevalnik: zaklep in delno štetje preživita ponovn
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM omejitve WHERE razred = 'prijava'").get().n, 0, "potekli zapisi pobrisani ob zagonu");
 });
 
+test("REV-SRV-007: ob zagonu se pri polni tabeli naložijo najprej zaklepi", () => {
+  const db = openDb(":memory:").db;
+  let t = 1_000_000;
+  const a = new Throttle(2, URA, { maxKeys: 10, trajno: { db, ime: "x" }, now: () => t });
+  for (let i = 0; i < 2; i++) a.fail("zrtev");
+  for (let i = 0; i < 9; i++) {
+    t += 1000;
+    a.fail(`n${i}`); // novejši enkratni neuspehi
+  }
+  const b = new Throttle(2, URA, { maxKeys: 3, trajno: { db, ime: "x" }, now: () => t });
+  assert.equal(b.size, 3);
+  assert.equal(b.blocked("zrtev"), true, "zaklep ostane, čeprav je najstarejši");
+});
+
 test("REV-SRV-007: trajni omejevalnik: izrinjen zapis gre tudi iz baze (baza ostane omejena); zaprta baza ne ustavi omejevanja", () => {
   const store = openDb(":memory:");
   const db = store.db;
@@ -167,12 +181,18 @@ test("REV-SRV-007: števci omejitev ne gredo v varnostno kopijo", async () => {
   const store = openDb(file);
   const th = new Throttle(3, URA, { trajno: { db: store.db, ime: "prijava" } });
   for (let i = 0; i < 3; i++) th.fail("ana@primer.si|10.0.0.1");
-  assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM omejitve").get().n, 1);
+  for (let i = 0; i < 2000; i++) th.fail(`10.0.${i >> 8}.${i & 255}`);
+  const kljuci = store.db.prepare("SELECT kljuc FROM omejitve").all().map((r) => r.kljuc);
+  assert.equal(kljuci.length, 2001);
   assert.equal(makeBackup(store.db, file).made, true);
-  const kopija = new DatabaseSync(listBackups(file)[0].file, { readOnly: true });
+  const datoteka = listBackups(file)[0].file;
+  const kopija = new DatabaseSync(datoteka, { readOnly: true });
   assert.equal(kopija.prepare("SELECT COUNT(*) AS n FROM omejitve").get().n, 0);
   kopija.close();
-  assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM omejitve").get().n, 1, "baza ostane");
+  // Tudi v prostih straneh kopije ni nobenega ključa (izbris brez prepisa bi jih pustil berljive).
+  const bajti = fs.readFileSync(datoteka).toString("latin1");
+  assert.equal(kljuci.filter((k) => bajti.includes(k)).length, 0);
+  assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM omejitve").get().n, 2001, "baza ostane");
   store.db.close();
   fs.rmSync(dir, { recursive: true, force: true });
 });
