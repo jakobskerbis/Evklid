@@ -17,21 +17,21 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 190 (80,9 %), delno: 36 (15,3 %), manjka: 3 (1,3 %), snov OŠ: 6 (2,6 %). Od tega z zvezdico: 77 točk (da 53, delno 21, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 137, delno 15, manjka 0, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 196 (83,4 %), delno: 31 (13,2 %), manjka: 3 (1,3 %), snov OŠ: 5 (2,1 %). Od tega z zvezdico: 77 točk (da 55, delno 19, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 141, delno 12, manjka 0, OŠ 5). Stanje po dopolnitvah F1, F2, F3, F6, F8 in F9 (10. 12. 2026; pred njimi da 190, delno 36, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
 | 4.1 Fizikalne količine in enote | 9 | 9 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.2 Premo in krivo gibanje | 18 | 18 | 0 | 0 | 0 | 6 (6 / 0 / 0) |
-| 4.3 Sila in navor | 15 | 13 | 2 | 0 | 0 | 3 (3 / 0 / 0) |
-| 4.4 Newtonovi zakoni in gravitacija | 8 | 7 | 0 | 0 | 1 | 2 (2 / 0 / 0) |
+| 4.3 Sila in navor | 15 | 15 | 0 | 0 | 0 | 3 (3 / 0 / 0) |
+| 4.4 Newtonovi zakoni in gravitacija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.5 Izrek o gibalni količini | 6 | 3 | 2 | 1 | 0 | 2 (0 / 1 / 1) |
 | 4.6 Delo in energija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.7 Tekočine | 3 | 3 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.8 Temperatura | 9 | 9 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| 4.9 Notranja energija in toplota | 19 | 14 | 4 | 1 | 0 | 8 (3 / 4 / 1) |
+| 4.9 Notranja energija in toplota | 19 | 15 | 3 | 1 | 0 | 8 (4 / 3 / 1) |
 | 4.10 Električni naboj in polje | 19 | 13 | 3 | 0 | 3 | 6 (3 / 3 / 0) |
-| 4.11 Električni tok | 15 | 13 | 2 | 0 | 0 | 4 (3 / 1 / 0) |
+| 4.11 Električni tok | 15 | 15 | 0 | 0 | 0 | 4 (4 / 0 / 0) |
 | 4.12 Magnetno polje | 14 | 8 | 4 | 0 | 2 | 7 (3 / 4 / 0) |
 | 4.13 Indukcija | 12 | 8 | 4 | 0 | 0 | 7 (4 / 3 / 0) |
 | 4.14 Nihanje | 15 | 11 | 4 | 0 | 0 | 5 (2 / 3 / 0) |
@@ -40,9 +40,9 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 190 (80,9 %), de
 | 4.17 Atom | 11 | 8 | 3 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.18 Atomsko jedro | 16 | 14 | 2 | 0 | 0 | 7 (6 / 1 / 0) |
 | 4.19 Astronomija | 6 | 4 | 2 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **190** | **36** | **3** | **6** | **77 (53 / 21 / 3)** |
+| **Skupaj** | **235** | **196** | **31** | **3** | **5** | **77 (55 / 19 / 3)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18. Najšibkejši so zdaj sklopi 4.12 Magnetno polje (da 8 od 14), 4.13 Indukcija (8 od 12), 4.5 Izrek o gibalni količini (3 od 6) in 4.16 Svetloba in optika (9 od 13). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11. Najšibkejši so zdaj sklopi 4.12 Magnetno polje (da 8 od 14), 4.13 Indukcija (8 od 12), 4.5 Izrek o gibalni količini (3 od 6) in 4.16 Svetloba in optika (9 od 13). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
@@ -56,11 +56,11 @@ Z zvezdico (samo izpitna pola 2):
 
 ### Samo snov OŠ
 
-4.2.2 Masa in gostota (`FIZ-OS-8/gostota`); 10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`); 12.1.1 Sile med magneti, 12.1.2 Polje paličastega in podkvastega magneta ter Zemlje (`FIZ-OS-9/magneti-in-magnetno-polje`).
+10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`); 12.1.1 Sile med magneti, 12.1.2 Polje paličastega in podkvastega magneta ter Zemlje (`FIZ-OS-9/magneti-in-magnetno-polje`).
 
 ### Delno (po številkah)
 
-Brez zvezdice: 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17.2.2, 18.1.2, 19.1.1, 19.2.1. Z zvezdico: 5.2.3, 9.1.6, 9.1.9, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 11.1.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3, 18.3.3. Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17.2.2, 18.1.2, 19.1.1, 19.2.1. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3, 18.3.3. Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -111,10 +111,10 @@ Brez zvezdice: 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4
 | 3.1.3 | Razstavljanje sil na komponente v pravokotnem koordinatnem sistemu | * | `FIZ-SS-1/sile`, `FIZ-SS-1/trenje` | da |
 | 3.2.1 | Izrek o ravnovesju sil | | `FIZ-SS-1/sile` | da |
 | 3.2.2 | Sile na klancu | * | `FIZ-SS-1/trenje` | da |
-| 3.3.1 | Zunanje in notranje sile | | `FIZ-SS-1/gibalna-kolicina` | delno – le omemba »vsota zunanjih sil« pri ohranitvi gibalne količine; sistem, okolica in notranje sile (npr. vrv med povezanima telesoma) niso razloženi |
+| 3.3.1 | Zunanje in notranje sile | | `FIZ-SS-1/newtonovi-zakoni`, `FIZ-SS-1/gibalna-kolicina` | da – sistem, okolica, notranje in zunanje sile (točka 6), Primer 5 (vozička z vrvjo), vprašanje (10. 12. 2026) |
 | 3.4.1 | Prožnostne lastnosti vzmeti (Hookov zakon) | | `FIZ-SS-1/proznost` | da |
 | 3.4.2 | Vzmet kot merilnik sil | | `FIZ-SS-1/proznost`, `FIZ-SS-1/sile` | da – dinamometer, Primer 1 |
-| 3.5.1 | Kvalitativno: trenje, lepenje in sila upora sredstva | | `FIZ-SS-1/trenje` | delno – trenje in lepenje da; sila upora sredstva (odvisnost od hitrosti, oblike in sredstva, končna hitrost) le omenjena v `FIZ-SS-1/energija` |
+| 3.5.1 | Kvalitativno: trenje, lepenje in sila upora sredstva | | `FIZ-SS-1/trenje` | da – sila upora sredstva (hitrost, oblika, sredstvo) in končna hitrost padalca, vprašanje (10. 12. 2026) |
 | 3.5.2 | Trenje in koeficient trenja | | `FIZ-SS-1/trenje` | da |
 | 3.5.3 | Lepenje in koeficient lepenja | * | `FIZ-SS-1/trenje` | da |
 | 3.6.1 | Površinsko porazdeljene sile in tlak | | `FIZ-SS-1/tlak-in-vzgon` | da |
@@ -130,7 +130,7 @@ Brez zvezdice: 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4
 | 4.1.2 | Zakon o vzajemnem učinku (3. Newtonov zakon) | | `FIZ-SS-1/newtonovi-zakoni` | da |
 | 4.1.3 | Newtonovi zakoni in kroženje | | `FIZ-SS-2/enakomerno-krozenje`, `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.2.1 | Teža in masa | | `FIZ-SS-1/sile`, `FIZ-SS-1/newtonovi-zakoni` | da |
-| 4.2.2 | Masa in gostota | | (`FIZ-OS-8/gostota`) | OŠ – v SS le privzeto (ρ = m/V) in uporabljeno pri vzgonu v `FIZ-SS-1/tlak-in-vzgon` |
+| 4.2.2 | Masa in gostota | | `FIZ-SS-1/tlak-in-vzgon` | da – blok o masi in gostoti s preglednico, Primer 5 (akvarij), vprašanje (10. 12. 2026) |
 | 4.3.1 | Gravitacijski zakon | | `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.3.2 | Odvisnost težnega pospeška od razdalje do središča Zemlje | * | `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.3.3 | Gibanje planetov in satelitov | * | `FIZ-SS-2/gravitacijski-zakon`, `FIZ-SS-4/osoncje-in-gibanje-planetov` | da |
@@ -193,7 +193,7 @@ Brez zvezdice: 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4
 | 9.1.6 | Energijski zakon in termodinamične spremembe idealnega plina | * | `FIZ-SS-2/termodinamika` | delno – izobarna in izohorna sprememba da, hitro stiskanje le kvalitativno; izotermna sprememba (ΔW = 0) in zveza ΔW = m c_v ΔT manjkata |
 | 9.1.7 | Specifična toplota pri stalnem tlaku in stalni prostornini | * | – | manjka |
 | 9.1.8 | Agregatna stanja in fazni prehodi | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
-| 9.1.9 | Latentna toplota (talilna, izparilna, sežigna) | * | `FIZ-SS-2/notranja-energija-in-toplota` | delno – talilna in izparilna da; sežigna toplota (Q = qm) manjka |
+| 9.1.9 | Latentna toplota (talilna, izparilna, sežigna) | * | `FIZ-SS-2/notranja-energija-in-toplota` | da – sežigna toplota Q = qm (točka 8, preglednica goriv), Primer 5 (butan), vprašanje (10. 12. 2026) |
 | 9.2.1 | Toplotni tok | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 | 9.2.2 | Koeficient toplotne prevodnosti | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 | 9.2.3 | Toplotni tok v stacionarnih razmerah | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
@@ -236,10 +236,10 @@ Brez zvezdice: 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4
 | 11.1.1 | Naboj in jakost električnega toka | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.1.2 | Napetost vira in napetost na porabniku | | `FIZ-SS-2/elektricna-vezja` | da |
 | 11.1.3 | Kirchhoffova izreka v preprostih vezjih | | `FIZ-SS-2/elektricna-vezja` | da |
-| 11.1.4 | Kirchhoffova izreka v sestavljenih vezjih | * | `FIZ-SS-2/elektricna-vezja` | delno – rešena le mešana vezava z enim virom; vezja z več viri ali več zankami ni (le v tekmovalni `FIZ-TEK-SS/tokokrogi-s-kirchhoffovimi-pravili`) |
+| 11.1.4 | Kirchhoffova izreka v sestavljenih vezjih | * | `FIZ-SS-2/elektricna-vezja` | da – postopek za vezja z več viri, Primer 5 (dva vira, dve zanki), vprašanje z negativnim tokom (10. 12. 2026) |
 | 11.2.1 | Napetost in tok pri idealnih upornikih | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.2.2 | Upor upornika | | `FIZ-SS-2/elektricni-tok` | da |
-| 11.2.3 | Specifični upor snovi | | `FIZ-SS-2/elektricni-tok` | delno – R = ρl/S le v »Drugače: Bolj natančno«, brez primera; priloga piše ζ |
+| 11.2.3 | Specifični upor snovi | | `FIZ-SS-2/elektricni-tok` | da – R = ζl/S v razlagi (točka 7, oznaka kot priloga), Primer 5 (grelna žica), vprašanje (10. 12. 2026) |
 | 11.2.4 | Nadomestni upor pri zaporedni in vzporedni vezavi | | `FIZ-SS-2/elektricna-vezja` | da |
 | 11.2.5 | Merjenje električnega toka | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.2.6 | Merjenje električne napetosti | | `FIZ-SS-2/elektricni-tok` | da |
@@ -479,10 +479,10 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 | N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Lekcija računa v molih (6,02·10²³ mol⁻¹, 8,31 J/(mol K)); preračun s kilomoli ni pokazan. |
 | n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba` | n = m/M da; N/N_A le v preglednici in »Drugače«. |
 | W_k = 3kT/2 | – | Nobena lekcija; `FIZ-SS-2/plinska-enacba` ima le pV = Nk_BT v »Drugače« (9.4.1\*). |
-| Q = qm | – | Nobena lekcija (sežigna toplota, 9.1.9\*). |
+| Q = qm | `FIZ-SS-2/notranja-energija-in-toplota` | Urejeno (10. 12. 2026): sežigna toplota Q = qm (točka 8, Primer 5); talilno in izparilno toploto lekcija piše z q_t in q_i. |
 | G = mv, FΔt = ΔG | `FIZ-SS-1/gibalna-kolicina` | Lekcija piše p; oznako G le omeni. |
 | F = k_t F_n | `FIZ-SS-1/trenje` | Lekcija: F_tr = k_tr F_p. |
-| R = ζl/S | `FIZ-SS-2/elektricni-tok` | Lekcija: ρ, le v »Drugače«. |
+| R = ζl/S | `FIZ-SS-2/elektricni-tok` | Urejeno (10. 12. 2026): lekcija piše ζ kot priloga (točka 7, Primer 5, »Drugače«). |
 | P = λSΔT/Δl | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | Lekcija označi debelino plasti z d namesto Δl; enakovredno. |
 | E = e/(2ε₀S) | `FIZ-SS-2/elektricno-polje` | Lekcija ima le E = e/(ε₀S) med ploščama kondenzatorja; polja ene plošče ni (10.3.4\*). |
 | M = NISB sin α | – | Nobena lekcija (12.6.1\*); `FIZ-SS-3/magnetna-sila` ima le silo na odseke žice v motorju. |
@@ -557,12 +557,12 @@ Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka
 
 | Paket | Lekcija | Postavke | Kaj dodati | Zdaj | V »da« |
 |---|---|---|---|---|---|
-| F1 | `FIZ-SS-1/newtonovi-zakoni` | 3.3.1 | Sistem, okolica, zunanje in notranje sile; rešeni primer z vrvjo med vozičkoma. | 1 delno | 1 |
-| F2 | `FIZ-SS-1/trenje` | 3.5.1 | Odstavek o sili upora sredstva in končni hitrosti, vprašanje s padalcem. | 1 delno | 1 |
-| F3 | `FIZ-SS-1/tlak-in-vzgon` | 4.2.2 | Kratek blok o gostoti z rešenim računom mase iz gostote in prostornine. | 1 OŠ | 1 |
-| F6 | `FIZ-SS-2/notranja-energija-in-toplota` | 9.1.9\* | Sežigna toplota Q = qm z rešenim primerom (gorivo za ogrevanje vode). | 1 delno | 1 (z \* 1) |
-| F8 | `FIZ-SS-2/elektricna-vezja` | 11.1.4\* | Rešeni primer vezja z dvema viroma in dvema zankama po Kirchhoffovih izrekih. | 1 delno | 1 (z \* 1) |
-| F9 | `FIZ-SS-2/elektricni-tok` | 11.2.3 | R = ζl/S iz »Drugače« v razlago, rešeni primer, oznaka ζ kot na prilogi. | 1 delno | 1 |
+| F1 | `FIZ-SS-1/newtonovi-zakoni` | 3.3.1 | Sistem, okolica, zunanje in notranje sile; rešeni primer z vrvjo med vozičkoma. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F2 | `FIZ-SS-1/trenje` | 3.5.1 | Odstavek o sili upora sredstva in končni hitrosti, vprašanje s padalcem. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F3 | `FIZ-SS-1/tlak-in-vzgon` | 4.2.2 | Kratek blok o gostoti z rešenim računom mase iz gostote in prostornine. Opravljeno 10. 12. 2026. | 1 OŠ | 1 |
+| F6 | `FIZ-SS-2/notranja-energija-in-toplota` | 9.1.9\* | Sežigna toplota Q = qm z rešenim primerom (gorivo za ogrevanje vode). Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
+| F8 | `FIZ-SS-2/elektricna-vezja` | 11.1.4\* | Rešeni primer vezja z dvema viroma in dvema zankama po Kirchhoffovih izrekih. Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
+| F9 | `FIZ-SS-2/elektricni-tok` | 11.2.3 | R = ζl/S iz »Drugače« v razlago, rešeni primer, oznaka ζ kot na prilogi. Opravljeno 10. 12. 2026. | 1 delno | 1 |
 | F10 | `FIZ-SS-3/magnetno-polje` | 12.1.1, 12.1.2, 12.2.3\* | Sile med magneti, silnice paličastega in podkvastega magneta, polje Zemlje, elektromagnet (rele) z vprašanji. | 1 delno, 2 OŠ | 3 (z \* 1) |
 | F11 | `FIZ-SS-3/magnetna-sila` | 12.5.3\*, 12.6.1\* | Parabola v električnem polju, masni spektrometer, navor M = NISB sin α z rešenim primerom. | 2 delno | 2 (z \* 2) |
 | F12 | `FIZ-SS-3/indukcija` | 12.7.1\*, 13.1.1 | Φ = BS cos α; palica na tirnicah, U_i = lvB z rešenim primerom. | 2 delno | 2 (z \* 1) |
@@ -574,7 +574,7 @@ Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka
 | F19 | `FIZ-SS-4/osoncje-in-gibanje-planetov` | 19.1.1 | Meteoroid, meteor in meteorit, z vprašanjem v »Preveri se«. | 1 delno | 1 |
 | F20 | `FIZ-SS-4/zvezde-in-vesolje` | 19.2.1 | Zvezdne kopice in jate galaksij, z vprašanjem v »Preveri se«. | 1 delno | 1 |
 
-Skupaj 16 dopolnitev, 26 točk.
+Skupaj 16 dopolnitev, 26 točk; opravljenih 6 (F1, F2, F3, F6, F8, F9: 6 točk, od tega 2 z zvezdico), odprtih 10 (20 točk).
 
 ### b) Nova lekcija
 
@@ -589,9 +589,10 @@ Skupaj 4 nove lekcije, 19 točk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 190 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
-- Samo dopolnitve: 190 + 26 = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
-- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitve F1, F2, F3, F9, F10, F12, F14, F17, F18, F19, F20 in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F6, F8, F11, F13, F15) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
+- Po opravljenih F1, F2, F3, F6, F8 in F9 (10. 12. 2026) je »da« 196 od 235 (83,4 %; z zvezdico 55 od 77, brez zvezdice 141 od 158).
+- Če so izvedeni vsi paketi, se »da« dvigne s 196 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Samo dopolnitve: 196 + 20 odprtih = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitve F10, F12, F14, F17, F18, F19, F20 in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F11, F13, F15) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
 - Odvisnosti: F5 je smiseln šele po odločitvi o zapisu prvega zakona termodinamike (lekcije ΔW_n = Q − A, priloga A + Q = ΔW) in o molih ali kilomolih (razdelek »Priloga s formulami«); F13 naj sledi F14 ali gre hkrati (generator rabi sinusni zapis).
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.
