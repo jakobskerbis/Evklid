@@ -1,0 +1,151 @@
+ID merila,Področje,Merilo,Metoda merjenja,Smer,Izhodišče (10. 12. 2026),Ciljno stanje,Prioriteta,Lastnik,"Povezano (PR, izboljšava)",Status,Neodvisna recenzija
+SRV-1,Arhitektura strežnika,Vrstice server/app.js,wc -l (avto),manjše je boljše,2.770,≤ 600,P2,MAP,#1422,Ni začeto,še ni
+SRV-2,Arhitektura strežnika,Vrstice največje funkcije (obdelovalec sporočila),AST (avto),manjše je boljše,1.062,≤ 300,P2,STR,I-51,Ni začeto,še ni
+SRV-3,Arhitektura strežnika,Krogi strežniških modulov,odvisnosti-meje.json (avto),manjše je boljše,"1 krog, 6 modulov",0,P2,STR,#1439,Ni začeto,še ni
+SRV-4,Arhitektura strežnika,Krožni pari map v server/,odvisnosti-meje.json (avto),manjše je boljše,38,≤ 10,P3,STR,I-53,Ni začeto,še ni
+SRV-5,Arhitektura strežnika,Varna zaustavitev in obnova z dnevnikom,test + ročni preizkus,večje je boljše,"združeno (#1432, #1434)",preizkušeno na kopiji mesečno,P0,STR,I-03,Ni začeto,še ni
+CLI-1,Arhitektura odjemalca,Vrstice public/app.js,wc -l (avto),manjše je boljše,5.073,≤ 3.500,P2,MAP,I-49,Ni začeto,še ni
+CLI-2,Arhitektura odjemalca,"Imena, ki jih vadnica.js uvozi iz app.js",AST (avto),manjše je boljše,57,≤ 15,P2,UX,I-48,Ni začeto,še ni
+CLI-3,Arhitektura odjemalca,Implementacije predaje inštruktorju,grep (avto),manjše je boljše,4,1,P1,UX,I-36,Ni začeto,še ni
+CLI-4,Arhitektura odjemalca,Razmerje removeEventListener / addEventListener,grep (avto),večje je boljše,"2 / 115 (0,017)","≥ 0,5 v pogledih, ki se zapirajo",P3,UX,I-50,Ni začeto,še ni
+CLI-5,Arhitektura odjemalca,Klici API s časovno mejo,grep + test,večje je boljše,0 %,100 %,P1,UX,I-37,Ni začeto,še ni
+KOD-1,Kakovost kode,Stikala EVKLID_* brez lastnika in privzete vrednosti,register stikal (avto),manjše je boljše,"244 različnih imen, brez seznama",0,P2,STR,I-52,Ni začeto,še ni
+KOD-2,Kakovost kode,Datoteke z izjemo meje velikosti,velikost-meje.json (avto),manjše je boljše,27,≤ 15,P3,MAP,#1419,Ni začeto,še ni
+KOD-3,Kakovost kode,Podvojeni bloki kode ≥ 30 vrstic,jscpd ali lastni skript (avto),manjše je boljše,NI IZMERJENO,−50 %,P3,MAP,I-77,Ni začeto,še ni
+KOD-4,Kakovost kode,Opozorila CodeQL na main,GitHub (avto),manjše je boljše,NI IZMERJENO,0 visokih,P2,STR,—,Ni začeto,še ni
+KOD-5,Kakovost kode,Novi moduli ≤ 1.500 vrstic,varovalo (avto),večje je boljše,100 % (varovalo),100 %,P3,vsi,#1419,Ni začeto,še ni
+DB-1,Podatkovna baza,Ročni BEGIN brez skupne pomoči,grep (avto),manjše je boljše,20,0,P2,STR,#1440,Ni začeto,še ni
+DB-2,Podatkovna baza,Dni kopij na disku pri 100 učencih,izračun iz velikosti,večje je boljše,NI IZMERJENO,≥ 7,P0,STR,I-02,Ni začeto,še ni
+DB-3,Podatkovna baza,Dni od zadnje preizkušene obnove,dnevnik Straže,manjše je boljše,NI IZMERJENO,≤ 31,P0,STR,I-03,Ni začeto,še ni
+DB-4,Podatkovna baza,Celovitost: PRAGMA integrity_check in foreign_key_check,nočni posel,manjše je boljše,NI IZMERJENO,0 napak,P1,STR,I-03,Ni začeto,še ni
+DB-5,Podatkovna baza,Čas SQL na sporočilo,meritev DATA-004,manjše je boljše,~4 ms od 17 ms,≤ 4 ms,P3,STR,—,Ni začeto,še ni
+SEC-1,Varnost in zasebnost,Odprte ugotovitve ASVS L1,poročilo K-13,manjše je boljše,0 srednjih,0,P1,STR,#1141,Ni začeto,še ni
+SEC-2,Varnost in zasebnost,Odprte ugotovitve SRV/SEC zunanje revizije,register,manjše je boljše,"6 (SRV-001…005, SEC-003)",0,P1,STR,#1441,Ni začeto,še ni
+SEC-3,Varnost in zasebnost,Izolacija računov: test dostopa do tujega profila na vseh poteh /api,test (avto),večje je boljše,NI IZMERJENO,100 % poti,P0,STR,I-77,Ni začeto,še ni
+SEC-4,Varnost in zasebnost,Visoka opozorila odvisnosti,Dependabot (avto),manjše je boljše,2 (mobilna),0,P2,STR,I-61,Ni začeto,še ni
+SEC-5,Varnost in zasebnost,Zunanji varnostni pregled,poročilo,večje je boljše,ni,opravljen pred komercialno objavo,P3,TA,I-59,Ni začeto,še ni
+INS-1,AI-inštruktor,"Napačna sodba ali trditev, skriti nabor v2",Meritev 3 zagoni,manjše je boljše,"6,8 % (n = 162)",≤ 5 %,P1,INŠ,I-19,Ni začeto,še ni
+INS-2,AI-inštruktor,"Napačna sodba ali trditev, javni nabor v2",Meritev 3 zagoni,manjše je boljše,"9,5 % (n = 264)",≤ 3 %,P1,INŠ,I-19,Ni začeto,še ni
+INS-3,AI-inštruktor,Pedagogika (ocena Opus 0–10),zlati nabor,večje je boljše,"6,04 javni v2",≥ 8,P2,INŠ,—,Ni začeto,še ni
+INS-4,AI-inštruktor,Prepoznana napačna predstava (skupina predstave),zlati nabor,večje je boljše,modul ni povezan,≥ 90 %,P1,INŠ,I-20,Ni začeto,še ni
+INS-5,AI-inštruktor,Napačne sodbe na skritem BIO K-16,Meritev,manjše je boljše,NI IZMERJENO,≤ 5 %,P1,INŠ,I-21,Ni začeto,še ni
+JED-1,Matematično jedro in Lean,Delež matematičnih trditev Evklida z dokazom,lean-popis (avto),večje je boljše,"10,2 %",≥ 60 %,P2,JED,#1442,Ni začeto,še ni
+JED-2,Matematično jedro in Lean,Pravila sodb z dokazom Lean,popis (avto),večje je boljše,38 od 291 izrekov citiranih,100 % pravil,P1,JED,I-12,Ni začeto,še ni
+JED-3,Matematično jedro in Lean,Izreki s sorry,grep (avto),manjše je boljše,0,0,P0,JED,—,Ni začeto,še ni
+JED-4,Matematično jedro in Lean,Družine v registru s statusom več kot osnutek,register jedra (avto),večje je boljše,0 od 295,≥ 111 (P1 družine),P2,JED,—,Ni začeto,še ni
+JED-5,Matematično jedro in Lean,Neskladja jedro / SymPy na 300 slepih,meritev,manjše je boljše,0 od 21 sodb,0,P1,JED,I-11,Ni začeto,še ni
+SYM-1,Simbolično računanje,Maturitetni koraki s sodbo kode,pokritost-sodbe (avto),večje je boljše,36/121 (30 %),≥ 75 %,P1,POK,I-10,Ni začeto,še ni
+SYM-2,Simbolično računanje,Slepi primeri s sodbo kode,pokritost-sodbe (avto),večje je boljše,50/300 (17 %),≥ 30 %,P1,POK,I-10,Ni začeto,še ni
+SYM-3,Simbolično računanje,Lažne potrditve na vseh naborih,pokritost-sodbe (avto),manjše je boljše,0,0,P0,POK,—,Ni začeto,še ni
+SYM-4,Simbolično računanje,Lažne zavrnitve na vseh naborih,pokritost-sodbe (avto),manjše je boljše,0,0,P1,POK,—,Ni začeto,še ni
+SYM-5,Simbolično računanje,Zaznana izguba rešitve in nepopolna rešitev,nov nabor,večje je boljše,NI IZMERJENO,≥ 80 %,P1,POK,"I-17, I-18",Ni začeto,še ni
+ZK-1,Znanstveni kalkulator,Pravilni izračuni na referenčnem naboru,test/fixtures/preverjanje (avto),večje je boljše,20/20 vzorec,100 % na ≥ 500,P1,KAL,—,Ni začeto,še ni
+ZK-2,Znanstveni kalkulator,Ugotovitve kalkulatorja v ponovnem pregledu,register (avto),manjše je boljše,~15,0,P2,KAL,I-76,Ni začeto,še ni
+ZK-3,Znanstveni kalkulator,Odprte ugotovitve NOVO,register (avto),manjše je boljše,3,0,P3,KAL,—,Ni začeto,še ni
+ZK-4,Znanstveni kalkulator,Dogovorjeno pravilo za 0^0 s testom,test,večje je boljše,ni,test,P3,KAL,—,Ni začeto,še ni
+ZK-5,Znanstveni kalkulator,Napake axe na zaslonu kalkulatorja,axe (avto),manjše je boljše,0,0,P2,KAL,—,Ni začeto,še ni
+GK-1,Grafični kalkulator,Napake WebKit v nočni matriki,nočna matrika (avto),manjše je boljše,≥ 1 (AUDIT-171),0,P1,KAL,I-74,Ni začeto,še ni
+GK-2,Grafični kalkulator,Grafi z besedilnim opisom,test,večje je boljše,0 %,100 %,P2,KAL,I-43,Ni začeto,še ni
+GK-3,Grafični kalkulator,Krogi modulov CAS,odvisnosti-meje.json (avto),manjše je boljše,1,0,P3,KAL,I-54,Ni začeto,še ni
+GK-4,Grafični kalkulator,"Odprte ugotovitve grafa (072–074, 076)",register (avto),manjše je boljše,4,0,P3,KAL,—,Ni začeto,še ni
+GK-5,Grafični kalkulator,Čas izrisa 10 funkcij na telefonu,"Playwright, 4× CPU",manjše je boljše,NI IZMERJENO,≤ 200 ms,P3,KAL,—,Ni začeto,še ni
+SKE-1,Skener nalog,Lažni »Napačno« na naboru skenerja,nabor (avto),manjše je boljše,"≥ 2 vrsti (AUDIT-182, 183)",0,P1,SKE,I-07,Ni začeto,še ni
+SKE-2,Skener nalog,Lažni »Preverjeno«,nabor (avto),manjše je boljše,0 po #1407,0,P0,SKE,—,Ni začeto,še ni
+SKE-3,Skener nalog,"Šolske naloge, rešene lokalno",nabor 50 (avto),večje je boljše,NI IZMERJENO,≥ 90 %,P1,SKE,I-08,Ni začeto,še ni
+SKE-4,Skener nalog,Sodbe skenerja z dvema neodvisnima potema,meritev,večje je boljše,0 %,≥ 50 %,P2,SKE,I-09,Ni začeto,še ni
+SKE-5,Skener nalog,Fotografija gre z nalogo inštruktorju,test,večje je boljše,ne,da,P2,SKE,—,Ni začeto,še ni
+UP-1,Učna pot in pedagogika,Osvojene teme s ponovitvijo po 32 dneh,SQL na kopiji,večje je boljše,0 % (stikalo izklopljeno),100 %,P1,E20,I-25,Ni začeto,še ni
+UP-2,Učna pot in pedagogika,Teme »osvojeno« z zadnjo ponovitvijo napačno,SQL na kopiji,manjše je boljše,NI IZMERJENO,0,P2,E20,I-30,Ni začeto,še ni
+UP-3,Učna pot in pedagogika,Priklic po 30 dneh,pilot,večje je boljše,NI IZMERJENO,≥ 70 %,P2,E20,I-35,Ni začeto,še ni
+UP-4,Učna pot in pedagogika,Ponovitve na dan na učenca,SQL na kopiji,manjše je boljše,NI IZMERJENO,≤ 10,P2,E20,I-25,Ni začeto,še ni
+UP-5,Učna pot in pedagogika,Šibke teme drugih virov v dnevnem načrtu,test (avto),večje je boljše,0 od 10 virov,10 od 10,P1,E20,I-27,Ni začeto,še ni
+VAD-1,Vadnica in generatorji,Teme poti z generatorjem,hasGenerator (avto),večje je boljše,521/521,521/521,P3,—,—,Ni začeto,še ni
+VAD-2,Vadnica in generatorji,Številski generatorji z neodvisno kontrolo,SymPy (avto),večje je boljše,0 %,≥ 80 %,P1,POK,I-14,Ni začeto,še ni
+VAD-3,Vadnica in generatorji,Neskladja ključa generatorja in SymPy,SymPy (avto),manjše je boljše,NI IZMERJENO,0,P0,POK,I-14,Ni začeto,še ni
+VAD-4,Vadnica in generatorji,"Odprte ugotovitve generatorjev (AUDIT-089, 110)",register,manjše je boljše,2,0,P3,POK,I-15,Ni začeto,še ni
+VAD-5,Vadnica in generatorji,Delež nalog izbirnega tipa pri BIO,vzorec (avto),manjše je boljše,79 %,≤ 50 %,P3,VSE,—,Ni začeto,še ni
+UCB-1,Učbeniki,Lekcije s pregledom učitelja,glava lekcije (avto),večje je boljše,0/767,vzorec 30 na predmet,P1,TA,I-63,Ni začeto,še ni
+UCB-2,Učbeniki,"Lekcije, ki ne gredo skozi check-lesson --strogo",nočni posel (avto),manjše je boljše,0,0,P1,VSE,—,Ni začeto,še ni
+UCB-3,Učbeniki,Lekcije v osnutku,glava (avto),manjše je boljše,8,0,P3,VSE,—,Ni začeto,še ni
+UCB-4,Učbeniki,Napake na lekcijo po pregledu učitelja,vzorec,manjše je boljše,NI IZMERJENO,objavljena stopnja,P1,TA,I-63,Ni začeto,še ni
+UCB-5,Učbeniki,Zavajajoče oznake pregleda v vmesniku,pregled vmesnika,manjše je boljše,NI IZMERJENO,0,P1,UX,I-64,Ni začeto,še ni
+UN-1,Skladnost z učnimi načrti,Katalog mature MAT,matura-katalog.md (avto),večje je boljše,508/513,513/513,P2,VSE,—,Ni začeto,še ni
+UN-2,Skladnost z učnimi načrti,Katalog mature FIZ,matura-katalog-fiz.md,večje je boljše,72 %,≥ 90 %,P2,VSE,I-65,Ni začeto,še ni
+UN-3,Skladnost z učnimi načrti,Katalog mature KEM,matura-katalog-kem.md,večje je boljše,47 %,≥ 90 %,P2,VSE,I-65,Ni začeto,še ni
+UN-4,Skladnost z učnimi načrti,Katalog mature BIO s preslikavo,dokument,večje je boljše,0 %,100 %,P2,VSE,I-66,Ni začeto,še ni
+UN-5,Skladnost z učnimi načrti,Cilji učnega načrta OŠ/gimnazije s preslikavo,dokument,večje je boljše,NI IZMERJENO,≥ 90 %,P2,VSE,I-69,Ni začeto,še ni
+IZP-1,Priprava na izpite,"Maturitetne pole na predmet (BIO, FIZ, KEM)",štetje (avto),večje je boljše,1 / 1 / 1,≥ 3,P2,VSE,I-67,Ni začeto,še ni
+IZP-2,Priprava na izpite,Naloge poskusne pole s samodejnim točkovanjem,štetje,večje je boljše,NI IZMERJENO,≥ 60 % številskih,P2,POK,I-68,Ni začeto,še ni
+IZP-3,Priprava na izpite,Priprava na test iz šibkih tem,test,večje je boljše,ne,da,P2,E20,I-33,Ni začeto,še ni
+IZP-4,Priprava na izpite,Napaka napovedi pripravljenosti,pilot,manjše je boljše,NI IZMERJENO,≤ 1 ocena,P2,E20,I-32,Ni začeto,še ni
+IZP-5,Priprava na izpite,Napake dimnega testa poskusne pole,preveri-aplikacijo (avto),manjše je boljše,20 na iPad ležeče,0,P3,UX,I-45,Ni začeto,še ni
+ZVE-1,Digitalni zvezek,Izgubljene strani ob odjavi,test (avto),manjše je boljše,vse neposlane,0,P0,ZVE,I-01,Ni začeto,še ni
+ZVE-2,Digitalni zvezek,Nestabilni testi Zvezka,CI ponovitve (avto),manjše je boljše,≥ 1 (AUDIT-180),0,P2,ZVE,I-74,Ni začeto,še ni
+ZVE-3,Digitalni zvezek,Povprečna velikost Zvezka na učenca,SQL,manjše je boljše,NI IZMERJENO,"izmerjeno, ≤ 5 MB",P0,STR,I-02,Ni začeto,še ni
+ZVE-4,Digitalni zvezek,"Spori, rešeni brez podvojene strani",test,večje je boljše,0 % (kopija),≥ 50 %,P3,ZVE,—,Ni začeto,še ni
+ZVE-5,Digitalni zvezek,Zvezek piše v model znanja,test,večje je boljše,ne,da,P2,ZVE,I-34,Ni začeto,še ni
+LAB-1,Virtualni laboratorij,Poskusi s testom vrednosti iz literature,test/laboratorij (avto),večje je boljše,32/32,100 %,P2,—,—,Ni začeto,še ni
+LAB-2,Virtualni laboratorij,Poskusi BIO,štetje (avto),večje je boljše,2,≥ 6,P3,—,I-71,Ni začeto,še ni
+LAB-3,Virtualni laboratorij,Lekcije s povezanim poskusom in obratno,štetje (avto),večje je boljše,NI IZMERJENO,vse s poskusom,P2,UX,I-70,Ni začeto,še ni
+LAB-4,Virtualni laboratorij,Poskusi s človeškim strokovnim pregledom,glava,večje je boljše,0,vzorec,P3,TA,I-63,Ni začeto,še ni
+LAB-5,Virtualni laboratorij,Rezultati laboratorija v modelu znanja,test,večje je boljše,samo štetje,po temi,P2,E20,I-27,Ni začeto,še ni
+3D-1,3D-modeli in simulacije,Modeli z navedenim virom,3d.md (avto),večje je boljše,vsi organi,100 %,P3,—,—,Ni začeto,še ni
+3D-2,3D-modeli in simulacije,Testi 3D in simulacij,štetje (avto),večje je boljše,59 + 4,ne pade,P3,—,—,Ni začeto,še ni
+3D-3,3D-modeli in simulacije,Dvig kviza pred in po 3D,pilot,večje je boljše,NI IZMERJENO,≥ 10 točk,P3,—,I-72,Ni začeto,še ni
+3D-4,3D-modeli in simulacije,Čas nalaganja organa na telefonu,meritev,manjše je boljše,NI IZMERJENO,≤ 3 s,P3,—,—,Ni začeto,še ni
+3D-5,3D-modeli in simulacije,Modeli s strokovnim pregledom,glava,večje je boljše,0,vzorec,P3,TA,I-63,Ni začeto,še ni
+TEL-1,UX na telefonu,Dotiki do skenerja,pot.cjs (avto),manjše je boljše,2,1,P2,UX,I-44,Ni začeto,še ni
+TEL-2,UX na telefonu,Dotiki od naloge do inštruktorja s kontekstom,pot.cjs (avto),manjše je boljše,2 in izguba naloge,1,P1,UX,I-38,Ni začeto,še ni
+TEL-3,UX na telefonu,Prekrivanja na 9 napravah,matrika naprav (avto),manjše je boljše,0 (26. 11.),0,P2,UX,—,Ni začeto,še ni
+TEL-4,UX na telefonu,Čas do vidne Učne poti pri 4× počasnejšem CPU,matrika (avto),manjše je boljše,"20,9 s (13. 11.)",≤ 4 s,P1,UX,—,Ni začeto,še ni
+TEL-5,UX na telefonu,Dotiki razlaga → zvezek → vaja,pot.cjs (avto),manjše je boljše,~24,≤ 12,P2,UX,I-39,Ni začeto,še ni
+TAB-1,UX na tablici,Posnetki iPada ležeče z vidno nalogo ob orodju,posnetki naprav (avto),večje je boljše,0 %,100 %,P2,UX,I-40,Ni začeto,še ni
+TAB-2,UX na tablici,Napake dimnega testa ipad-1024,preveri-aplikacijo (avto),manjše je boljše,20 na temo,0,P3,UX,I-45,Ni začeto,še ni
+TAB-3,UX na tablici,Zavihki tipkovnice ≥ 44 px,axe ali meritev (avto),večje je boljše,< 40 px,100 %,P2,UX,I-41,Ni začeto,še ni
+TAB-4,UX na tablici,Prostor za sporočila v nizkem ležečem oknu,meritev,večje je boljše,48 px,≥ 200 px,P3,UX,—,Ni začeto,še ni
+TAB-5,UX na tablici,Pisalo: zakasnitev poteze v Zvezku,meritev na napravi,manjše je boljše,28/41 ms (brez naprave),≤ 16 ms,P3,ZVE,—,Ni začeto,še ni
+RAC-1,UX na računalniku,Pritiski Tab do vsebine,Playwright (avto),manjše je boljše,13,≤ 2,P2,UX,I-41,Ni začeto,še ni
+RAC-2,UX na računalniku,Podvojene vidne oznake,pregled (avto),manjše je boljše,1 (Matura),0,P3,UX,I-45,Ni začeto,še ni
+RAC-3,UX na računalniku,Glavna orodja na en klik,pot.cjs (avto),večje je boljše,3/4 (Zvezek 2),4/4,P3,UX,—,Ni začeto,še ni
+RAC-4,UX na računalniku,Tok »racunalnik« v preveri-aplikacijo zelen,CI (avto),večje je boljše,da,da,P2,UX,—,Ni začeto,še ni
+RAC-5,UX na računalniku,Ohranjeno stanje ob prehodu med moduli,test (avto),večje je boljše,3/7,7/7,P1,UX,I-36,Ni začeto,še ni
+DOS-1,Dostopnost,Glavni zasloni brez napak axe,axe (avto),večje je boljše,19/20,20/20,P2,UX,—,Ni začeto,še ni
+DOS-2,Dostopnost,"Opravila, izvedljiva z bralnikom zaslona","ročni preizkus NVDA, VoiceOver",večje je boljše,0 preizkušenih,5/5,P2,UX,I-42,Ni začeto,še ni
+DOS-3,Dostopnost,Besedilo pri 200 % brez izgube vsebine,Playwright (avto),večje je boljše,NI IZMERJENO,100 % zaslonov,P2,UX,I-41,Ni začeto,še ni
+DOS-4,Dostopnost,Gumbi s formulo brez dostopnega imena,axe (avto),manjše je boljše,>0 (Vadba za izpit),0,P2,UX,—,Ni začeto,še ni
+DOS-5,Dostopnost,Zvezek in graf z besedilno alternativo,test,večje je boljše,0/2,2/2,P3,ZVE + KAL,"I-43, I-47",Ni začeto,še ni
+MOB-1,Mobilna aplikacija,"Funkcije spleta, ki manjkajo v aplikaciji",primerjava,manjše je boljše,≥ 1 (Zvezek),0,P2,j,I-62,Ni začeto,še ni
+MOB-2,Mobilna aplikacija,Visoka opozorila odvisnosti mobile/,Dependabot (avto),manjše je boljše,2,0,P2,STR,I-61,Ni začeto,še ni
+MOB-3,Mobilna aplikacija,Dni od zadnje posodobitve OTA,ota.yml (avto),manjše je boljše,NI IZMERJENO,≤ 7,P3,—,—,Ni začeto,še ni
+MOB-4,Mobilna aplikacija,Zrušitve na 1.000 sej,poročila naprave,manjše je boljše,NI IZMERJENO,≤ 1,P3,—,—,Ni začeto,še ni
+MOB-5,Mobilna aplikacija,Odločitev o prihodnosti aplikacije,kartica j,večje je boljše,ni,sprejeta,P2,j,I-62,Ni začeto,še ni
+HIT-1,Hitrost in optimizacija,Prvi obisk (do obrazca),prvi-obisk (avto),manjše je boljše,"1,9 s","≤ 2,5 s",P2,UX,—,Ni začeto,še ni
+HIT-2,Hitrost in optimizacija,"CSS, ki blokira izris po prijavi (gzip)",meritev (avto),manjše je boljše,~160 KB,≤ 60 KB,P2,UX,—,Ni začeto,še ni
+HIT-3,Hitrost in optimizacija,JS ob prvem nalaganju (brotli),meritev (avto),manjše je boljše,~423 KB,ne raste,P2,MAP,I-49,Ni začeto,še ni
+HIT-4,Hitrost in optimizacija,Ponovni obisk,meritev (avto),manjše je boljše,"1,1 s",≤ 1 s,P3,UX,—,Ni začeto,še ni
+HIT-5,Hitrost in optimizacija,Odgovori brez klica AI na produkciji,poročilo,večje je boljše,NI IZMERJENO,≥ 30 %,P2,INŠ,I-23,Ni začeto,še ni
+SKA-1,Skalabilnost,"p95 sporočila pri 50 učencih (0,5 CPU)",obremenitev (avto),manjše je boljše,"6,6 s",≤ 3 s,P2,STR,I-58,Ni začeto,še ni
+SKA-2,Skalabilnost,Vrh pomnilnika pri 50 učencih,obremenitev (avto),manjše je boljše,425 od 512 MB,≤ 380 MB,P2,STR,I-58,Ni začeto,še ni
+SKA-3,Skalabilnost,Uspešne prijave od 30 hkratnih,meritev,večje je boljše,NI IZMERJENO,30/30,P0,STR,I-04,Ni začeto,še ni
+SKA-4,Skalabilnost,CPU na sporočilo pri 5.000 profilih,meritev AUDIT-158,manjše je boljše,"1,1–1,3 s",< 100 ms,P2,STR,I-56,Ni začeto,še ni
+SKA-5,Skalabilnost,Zasedenost diska pri 100 učencih,izračun,manjše je boljše,NI IZMERJENO,≤ 70 %,P0,STR,I-02,Ni začeto,še ni
+TST-1,Avtomatizirano testiranje,Zaporedne zelene nočne matrike,GitHub (avto),večje je boljše,0 (rdeča 3 noči),7,P1,UX + KAL + ZVE,I-74,Ni začeto,še ni
+TST-2,Avtomatizirano testiranje,Pokritost vrstic kritičnih datotek,c8 / node --test coverage (avto),večje je boljše,"95,8 % (enkratna meritev)","≥ 95 %, v CI",P2,STR,I-75,Ni začeto,še ni
+TST-3,Avtomatizirano testiranje,Ponovitve CI zaradi nestabilnih testov na teden,GitHub (avto),manjše je boljše,NI IZMERJENO,0,P2,vsi,I-74,Ni začeto,še ni
+TST-4,Avtomatizirano testiranje,Regresijski testi z oznako za zaprte AUDIT,grep (avto),večje je boljše,NI IZMERJENO,100 %,P2,TA,I-76,Ni začeto,še ni
+TST-5,Avtomatizirano testiranje,"Testi, ki preverjajo pravilnost, ne le obliko (generatorji)",štetje,večje je boljše,0,vsi številski,P1,POK,I-14,Ni začeto,še ni
+AIP-1,Učinkovitost porabe AI,Delež branja iz predpomnilnika poziva,dnevnik porabe,večje je boljše,NI IZMERJENO,≥ 80 %,P2,INŠ,I-23,Ni začeto,še ni
+AIP-2,Učinkovitost porabe AI,Strošek na 100 odgovorov,dnevnik porabe,manjše je boljše,NI IZMERJENO,ne raste ob enaki kakovosti,P2,INŠ,I-23,Ni začeto,še ni
+AIP-3,Učinkovitost porabe AI,Zadetki answer_cache,dnevnik,večje je boljše,NI IZMERJENO,izmerjeno,P3,INŠ,I-23,Ni začeto,še ni
+AIP-4,Učinkovitost porabe AI,Plačane meritve v mesečni meji,meritve-knjiga (avto),večje je boljše,da,da,P2,INŠ,—,Ni začeto,še ni
+AIP-5,Učinkovitost porabe AI,Strošek AI na učenca na mesec,dnevnik,manjše je boljše,NI IZMERJENO,"≤ 0,2 $ brezplačni",P2,INŠ,—,Ni začeto,še ni
+INT-1,Povezanost modulov,Predaje inštruktorju s potjo nazaj,test (avto),večje je boljše,3/7,7/7,P1,UX,I-36,Ni začeto,še ni
+INT-2,Povezanost modulov,"Viri, ki pišejo v model znanja",grep skill_results (avto),večje je boljše,6 virov,≥ 7 (Zvezek piše v model znanja),P2,E20,I-34,Ni začeto,še ni
+INT-3,Povezanost modulov,"Zasloni, ki berejo /znanje",grep (avto),večje je boljše,0,"≥ 2 (Danes, Priprava)",P2,E20,I-28,Ni začeto,še ni
+INT-4,Povezanost modulov,Lekcije s povezavo na poskus in obratno,štetje (avto),večje je boljše,NI IZMERJENO,vse s poskusom,P2,UX,I-70,Ni začeto,še ni
+INT-5,Povezanost modulov,Skener uporablja jedro,test,večje je boljše,ne,da,P2,SKE,I-09,Ni začeto,še ni
+PRO-1,Razvojni proces,"Ugotovitve v ponovnem pregledu, starejše od 7 dni",register (avto),manjše je boljše,66,0,P1,TA,I-76,Ni začeto,še ni
+PRO-2,Razvojni proces,Odprte P1,register (avto),manjše je boljše,6,0,P0,TA,"I-05 (6 P1 preizkušenih 10. 12.), AUDIT-185",V izvedbi,še ni
+PRO-3,Razvojni proces,Dokumenti o lastništvu usklajeni z dejanskimi nitmi,pregled,večje je boljše,"ne (CLAUDE.md, koordinacija.md)",da,P2,TA,I-76,Ni začeto,še ni
+PRO-4,Razvojni proces,Merila z avtomatsko meritvijo,merila-150 (avto),večje je boljše,0,≥ 60,P2,TA,"I-77, scripts/meritve/merila-150.mjs",V izvedbi,še ni
+PRO-5,Razvojni proces,"Zgrajene funkcije, izklopljene > 30 dni brez odločitve",register stikal,manjše je boljše,NI IZMERJENO,0,P2,STR,I-52,Ni začeto,še ni
