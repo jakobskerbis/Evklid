@@ -231,6 +231,7 @@ $$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv
 - Trganje vezi energijo porabi, nastanek vezi jo sprosti; od razlike je odvisen predznak $\Delta H$.
 - Aktivacijska energija je potrebna za začetek reakcije in ni isto kot $\Delta H$.
 - **Standardna tvorbena entalpija** $\Delta H_\mathrm{tv}^\circ$ velja za nastanek $1\,\mathrm{mol}$ spojine iz elementov v standardnem stanju; za element v standardnem stanju je $0$. Iz tabele:
+
 $$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{produkti}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reaktanti}) \end{aligned}$$
 
 ## Drugače: Na sliki
