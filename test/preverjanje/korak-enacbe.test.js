@@ -96,3 +96,10 @@ test("40. pregled: unija ali presek z dvojno neenačbo, »x^1/2«, decimalna osn
     assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
   assert.equal((await korakEnacbe("x^2 < 4\n-4 < x < 4", { rok: rok() }))?.wrong, true);
 });
+
+test("41. pregled: druga rešitev z besedami ni izgubljena; »4^x/2«, »√x/2«: brez sodbe", { skip }, async () => {
+  for (const [t, n] of [["x^2 = 4, torej x = 2 in tudi x = -2.", "Reši enačbo x^2 = 4."], ["x² = 4 → x = 2, druga rešitev je x = −2", "Reši enačbo x^2 = 4."],
+    ["(x - 2)(x - 3) = 0 → x = 2, še x = 3", "Reši enačbo x^2 - 5x + 6 = 0."], ["√x/2 = 3, x/2 = 9, x = 18", ""]])
+    assert.equal(await korakEnacbe(t, { naloga: n, rok: rok() }), null, t);
+  assert.equal((await korakEnacbe("x^2 = 3x, x = 3", { naloga: "Reši enačbo x^2 = 3x.", rok: rok() }))?.partial, true);
+});

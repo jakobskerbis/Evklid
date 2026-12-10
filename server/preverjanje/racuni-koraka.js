@@ -140,14 +140,24 @@ function razlicna(a, b, fa = 1, fb = 1, priblizno = false) {
 }
 const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 
+// število u je zapis vrednosti v: točno ali pravilno zaokroženo na svoje decimalke (»√2 = 1,41 · 3«; 41. pregled)
+const zapisVrednosti = (u, v) => {
+  const k = /[.,](\d+)$/.exec(u)?.[1]?.length ?? 0;
+  return Math.abs(v - value(u)) <= Math.max(1e-9 * Math.max(1, Math.abs(v)), k ? 0.5 * 10 ** -k * 1.0001 : 0);
+};
 function napakaVerige(deli, priblizno = false) {
   const r = deli.map(racun);
   for (let i = 0; i + 1 < r.length; i++) {
     const a = r[i], b = r[i + 1];
     if (!a || !b) continue;
-    // tekoča veriga (»5 + 3 = 8 - 2 = 6«): desna stran se začne z vrednostjo leve
+    // tekoča veriga (»5 + 3 = 8 - 2 = 6«): desna stran se začne z vrednostjo leve; zaokrožena glava (»√2 = 1,41 · 3 = 4,23«):
+    // naslednji člen sme računati s točno ali z zaokroženo vrednostjo (41. pregled)
     const glava = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(b.s);
-    if (glava && a.vrednosti.some((v) => Math.abs(v - value(glava[1])) <= 1e-9 * Math.max(1, Math.abs(v)))) continue;
+    if (glava && a.vrednosti.some((v) => zapisVrednosti(glava[1], v))) {
+      const tocna = value(`(${a.s})${b.s.slice(glava[0].length - 1)}`);
+      if (tocna !== null && Number.isFinite(tocna) && !b.vrednosti.includes(tocna)) b.vrednosti = [...b.vrednosti, tocna];
+      continue;
+    }
     if (a.u && b.u) {
       if (a.u[0] !== b.u[0] || merilo(a, b) || !razlicna(a, b, a.u[1], b.u[1], priblizno)) continue;
       return { a, b };
@@ -161,9 +171,13 @@ function napakaVerige(deli, priblizno = false) {
     // zaokroženimi vrednostmi leve, napake zaokrožitve ne znamo omejiti (37. pregled)
     const transc = /sin|cos|tan|tg|ctg|cot|ln|log|sqrt|√|∛|π|\//;
     if (!b.gol && transc.test(a.s) && (b.dec || !transc.test(b.s)) &&
-      a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - w) <= 0.05 * Math.max(Math.abs(v), Math.abs(w))))) continue;
+      a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - w) <= 0.05 * Math.max(Math.abs(v), Math.abs(w))))) {
+      // naslednji člen sme nadaljevati s točno vrednostjo (»1/3 · 300 = 0,33 · 300 = 100«; 41. pregled)
+      b.vrednosti = [...new Set([...b.vrednosti, ...a.vrednosti])];
+      continue;
+    }
     // površna tekoča veriga (»9 + 16 = √25 = 5«, »1/2 + 1/3 = 5/6 · 6 = 5«): desna stran računa z vrednostjo leve (36. pregled)
-    if (!a.gol && (b.s.match(/\d+(?:[.,]\d+)?/g) || []).some((u) => a.vrednosti.some((v) => Math.abs(v - value(u)) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
+    if (!a.gol && (b.s.match(/\d+(?:[.,]\d+)?/g) || []).some((u) => a.vrednosti.some((v) => zapisVrednosti(u, v)))) continue;
     if (!a.gol && a.vrednosti.some((v) => { const f = /^\s*(\d+)\s*\/\s*(\d+)/.exec(b.s); return f && Math.abs(v - Number(f[1]) / Number(f[2])) <= 1e-9; })) continue;
     // »12/48 · 100 = 25 %«, »1/3 · 100 = 33,3 %«: šolski zapis odstotka (× 100 brez znaka %, zaokroženo; 35., 38. pregled)
     if (/%/.test(b.s) && !/%/.test(a.s)) {

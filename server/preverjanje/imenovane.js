@@ -8,7 +8,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, RIGHT_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { racun } from "./racuni-koraka.js";
-import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno, dvoumenKoren } from "./naloga.js";
 import { TUTOR_NEVTRALNE, oblikaIzraza } from "./sodba-oblika.js";
 
 export const imenovaneOn = () => process.env.EVKLID_IMENOVANE === "1";
@@ -51,7 +51,7 @@ function funkcije(naloga) {
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
-    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || deljenjeDvoumno(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
+    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || deljenjeDvoumno(izraz) || dvoumenKoren(izraz) || dvoumnaPotenca(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
       // »1/2x« (½·x ali 1/(2x)) in kotne funkcije (stopinje ali radiani) sta dvoumna (33. pregled)
       /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /\^\s*\d+\s*\//.test(izraz) || /x\s*\^\s*\(?[^)\s]*x/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /(?:√|sqrt)\s*[a-z0-9]+\s*[+\-−]/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;

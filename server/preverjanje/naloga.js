@@ -341,7 +341,8 @@ export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([
 // »360/2π«, »1/2√2«, »6/2(1 + 2)«, »x/2π«: deljenje s številom ali s celim produktom? (36. pregled)
 export const deljenjeDvoumno = (t) => /\/\s*(?:\d+(?:[.,]\d+)?|[a-zA-Z])\s*[a-zA-Z(√π]/.test(String(t));
 // »x^1/2« (koren ali x/2?), »√x+1«, »1/x+1« (manjka oklepaj?), »log_0,5« (decimalna osnova je v SymPy približek; 40. pregled)
-export const dvoumenKoren = (t) => /\^\s*\d+\s*\/\s*\d|√\s*[a-z0-9]+(?:[.,]\d+)?\s*[+\-−]|\/\s*[a-z]\s*[+\-−]|log_\s*\{?\s*\(?\s*\d+[.,]\d/.test(String(t));
+// »4^x/2«, »1/x^2+1«, »√x/2«, »2^-x+1«, »ln x+1«, »x+1/2« (41. pregled)
+export const dvoumenKoren = (t) => /\^\s*-?\s*[a-z]\s*\/|\/\s*[a-z]\s*\^\s*\d+\s*[+\-−]|√\s*[a-z0-9]+\s*\/|\^\s*[-−]\s*[a-z]\s*[+\-−]|(?<![a-z])(?:ln|log(?:_\S+)?)\s*[a-z]\s*[+\-−]|[a-z]\s*[+\-−]\s*\d+\s*\/\s*\d|\^\s*\d+\s*\/\s*\d|√\s*[a-z0-9]+(?:[.,]\d+)?\s*[+\-−]|\/\s*[a-z]\s*[+\-−]|log_\s*\{?\s*\(?\s*\d+[.,]\d/.test(String(t));
 export const dvoumnaPotenca = (t) => /\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?\s*[a-zA-Z]/.test(String(t));
 // Učenčevo sporočilo PRED nalogo (sodimo le, ko je naloga zadnje sporočilo): pogoj ali navodilo (»Rešujemo v N.«,
 // »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun

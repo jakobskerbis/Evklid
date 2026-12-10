@@ -73,6 +73,8 @@ function sympy(s, x) {
 
 // relacija naloge: { z, x } ali null
 export function relacijaNaloge(naloga) {
+  // »Reši enačbo 2x + 3 = 7 (2)«: točke ali faktor? brez sodbe (41. pregled)
+  if (/\s\(\s*\d+\s*(?:t\.?|točk\p{L}*)?\s*\)\s*[.!]?\s*$/u.test(String(naloga || ""))) return null;
   const n = navaden(naloga).trim().replace(/[.!]+$/, "").replace(/\s+/g, " ");
   if (!n || n.length > 200 || /(?<![a-z])(?:sin|cos|tan|tg|ctg|cot)(?![a-z])/.test(n)) return null;
   let rel = null;

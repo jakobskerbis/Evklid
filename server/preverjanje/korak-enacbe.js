@@ -190,6 +190,9 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     // izguba le pri nalogi »Reši …« brez pogoja, brez možne tuje rešitve (ulomek, koren, logaritem, absolutna vrednost) in ob
     // splošnem inštruktorjevem vprašanju (»Poišči največjo rešitev«, »x ≠ 0«, »\frac«, »Najprej poišči pozitivno«; 34. pregled)
     const nalR = relacijaNaloge(naloga);
+    // »x = 2 in tudi x = -2«, »druga rešitev je x = −2«: zapis, ki ga relacija ne prebere, ima še eno vrednost (41. pregled)
+    const reX = new RegExp(`(?<![a-zA-Z])${a.x}(?:_?\\{?\\d\\}?)?\\s*=`, "g");
+    if (r.vrsta === "izguba" && (t.match(reX) || []).length > rel.reduce((s, q) => s + ((q?.s || "").match(reX) || []).length, 0)) return null;
     if (r.vrsta === "izguba" && (!nalR || /log|sqrt|Abs|\//.test(nalR.z) || /≠|\\|\)\s*:\s*\(|[\dx)]\s*:\s*[\dx(]|(?<!\p{L})(?:eno|ena|eni|koren\p{L}*|največ\p{L}*|najmanj\p{L}*|večj\p{L}*|manjš\p{L}*|celošt\p{L}*|sod\p{L}*|lih\p{L}*|različ\p{L}*|pozitiv\p{L}*|negativ\p{L}*|nenegativ\p{L}*)(?!\p{L})/iu.test(naloga) ||
       !(String(tutor).match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase())) || /\$/.test(tutor))) return null;
     if (r.vrsta === "izguba" && (POGOJ_NALOGE.test(naloga) || MNOZICA_NALOGE.test(naloga) || BESEDILNA.test(naloga) || /log|ln|√|sqrt|\/|\|/.test(naloga) || !new RegExp(`(?<![a-zA-Z])${a.x}(?![a-zA-Z])`).test(naloga))) return null;

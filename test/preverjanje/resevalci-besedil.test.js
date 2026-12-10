@@ -100,3 +100,12 @@ test("40. pregled: inštruktorjevo »kaj pa, če …« spremeni nalogo: brez sod
   const n = "Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Koliko meri hipotenuza?";
   assert.equal(await sodi("c = 20 cm", n, "Kaj pa, če bi bili kateti dvakrat daljši?"), null);
 });
+
+test("41. pregled: inštruktor opisno spremeni podatke, količina z besedo v nalogi o odstotkih: brez sodbe", { skip }, async () => {
+  const h = "Avto pelje do kraja s hitrostjo 60 km/h, nazaj pa s hitrostjo 40 km/h. Kolikšna je povprečna hitrost?";
+  assert.equal(await sodi("v = 68,57 km/h", h, "Naj bo hitrost nazaj dvakrat večja. Kolikšna je povprečna hitrost?"), null);
+  assert.equal(await sodi("v = 48 km/h", h, "Zdaj pa naj se vrne z dvakrat večjo hitrostjo. Kaj dobiš?"), null);
+  assert.equal(await sodi("cena = 4,5 €", "Pol kilograma sira stane 6 €. Cena se zniža za 25 %. Koliko stane kilogram zdaj?"), null);
+  assert.equal(await sodi("30 €", "Paket petih zvezkov stane 40 €. Cena se zniža za 25 %. Koliko stane zvezek zdaj?"), null);
+  assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°.", "Kateri obrazec za ploščino uporabiš, ko poznaš dve stranici in vmesni kot?"))?.status, "pravilno");
+});

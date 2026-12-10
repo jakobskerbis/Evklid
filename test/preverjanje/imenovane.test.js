@@ -125,3 +125,9 @@ test("40. pregled: inštruktor opisno spremeni podatek ali funkcijo: brez zavrni
   assert.equal((await sodi("a10 = 39", n, "Koliko je $a_{10}$?"))?.wrong, true);
   assert.notEqual((await sodi("f'(x) = 3x^2 - sqrt(4)", "Odvajaj f(x) = x^3 - 2x."))?.status, "pravilno");
 });
+
+test("41. pregled: »f(x) = 1/x+1«, »4/x-1«, »log_2 x+1« v nalogi: brez sodbe", { skip }, async () => {
+  for (const [t, n] of [["f(1) = 1/2", "Dana je funkcija f(x) = 1/x+1. Izračunaj f(1)."], ["f(1) = 2", "Dana je funkcija f(x) = 1/x+1. Izračunaj f(1)."],
+    ["f(3) = 2", "Dana je funkcija f(x) = 4/x-1. Izračunaj f(3)."]])
+    assert.equal(await sodi(t, n), null, t);
+});

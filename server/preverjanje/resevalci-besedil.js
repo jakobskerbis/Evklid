@@ -10,6 +10,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { racun, enota } from "./racuni-koraka.js";
+import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
 
 const N = String.raw`(\d+(?:[.,]\d+)?)`;
 const num = (s) => Number(String(s).replace(",", "."));
@@ -226,9 +227,12 @@ const DRUZINA = { "Pitagorov izrek": "trikotnik", "kosinusni izrek": "trikotnik"
   "povprečna hitrost (enaki poti)": "hitrost", "povprečna hitrost (enaka časa)": "hitrost" };
 // odstotki: predmeti so poljubni, zato seznam besed, ki dodajo spremembo (druga znižanja, ponovitve)
 const DODATNO = /(?<!\p{L})(?:drug\p{L}*|dodatn\p{L}*|še|ponovno|vnovič|potem|zatem|kasneje|pozneje|vsak\p{L}*|krat|dvakrat|trikrat|povrh|letno|mesečn\p{L}*|brez(?!\s+DDV)|vključ\p{L}*|prišteje\p{L}*|odšteje\p{L}*|skupaj|vse|vseh|vsi|razlik\p{L}*|prihran\p{L}*|popust\p{L}*|plača\p{L}*|kupi\p{L}*|kupil\p{L}*|dva|dve|tri|štiri|kosov|kos)(?!\p{L})/iu;
+const KOLICINA = /(?<!\p{L})(?:en[aeo]?|eden|dv[aeo]|dveh|tri|treh|štir\p{L}*|pet\p{L}*|šest\p{L}*|sedem\p{L}*|sedm\p{L}*|osem\p{L}*|osm\p{L}*|devet\p{L}*|deset\p{L}*|dvajset\p{L}*|sto|tisoč\p{L}*|pol|polovic\p{L}*|četrt\p{L}*|tretjin\p{L}*|ducat\p{L}*|paket\p{L}*|škatl\p{L}*|zavoj\p{L}*|komad\p{L}*|vreč\p{L}*|steklenic\p{L}*|kilogram\p{L}*|gram\p{L}*|dekagram\p{L}*|liter\p{L}*|litr\p{L}*|meter\p{L}*|metr\p{L}*|kg|dag|g|l|m|par|para|ur[aoe]?|uro)(?!\p{L})/iu;
 function besednjakOk(n, r) {
   if (/^(?:skupna sprememba|relativna sprememba|delež|osnovna cena|cena brez DDV|cena z DDV|nova cena)$/.test(r.opis))
-    return !DODATNO.test(n) && (r.opis === "skupna sprememba" || !/(?<!\p{L})(?:nato|najprej)(?!\p{L})/iu.test(n));
+    // količina z besedo ali enoto (»pol kilograma«, »paket petih zvezkov«) in tretje število: brez sodbe (41. pregled)
+    return !DODATNO.test(n) && !KOLICINA.test(n) && (n.match(/\d+(?:[.,]\d+)?/g) || []).length <= 2 &&
+      (r.opis === "skupna sprememba" || !/(?<!\p{L})(?:nato|najprej)(?!\p{L})/iu.test(n));
   const d = DRUZINA[r.opis];
   if (!d) return false;
   const re = new RegExp(`^(?:${SKUPNE}|${BESEDNJAK[d]})$`, "iu");
@@ -271,9 +275,13 @@ const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L
 // izrek.«). Brez sodbe, ko vprašanje vsebuje števila ali izraze (»Koliko je 15 % od $102$?«), sprašuje po drugi količini
 // (»Kolikšna je razlika?«) ali po delu (»vsota«, »prvo leto«).
 const DELNA = /(?<!\p{L})(?:vsot\p{L}*|razlik\p{L}*|vmesn\p{L}*(?! kot)|prv\p{L}*|drug\p{L}*|del|dela|delu|polovic\p{L}*|kvadrat\p{L}*|kateremu|katera|katero|obresti|odstot\p{L}*|faktor\p{L}*|koeficient\p{L}*|osnov\p{L}*|višin\p{L}*|polmer\p{L}*|stranic\p{L}* [abc]|popust\p{L}*|ddv|davek|davk\p{L}*|kolikokrat|najprej\s+(?:izračunaj|določi|poišči|preračunaj)|čim|pomnož\p{L}*|množ\p{L}*|deli\p{L}*|delit\p{L}*|znižanj\p{L}*|podražit\p{L}*|zvišanj\p{L}*|sprememb\p{L}*|faktor|eksponent\p{L}*|potenc\p{L}*|(?:zapiši|izpiši|naštej)\s+(?:vse\s+)?(?:podatk\p{L}*|znan\p{L}*|dan\p{L}*)|kaj\s+(?:poznaš|poznamo|veš|vemo|je\s+(?:dano|znano))|podatk\p{L}*\s+(?:zapiši|izpiši)|če|bi|vzemi|namesto|brez|izpust\p{L}*|predpostav\p{L}*|denimo|recimo|kaj\s+pa)(?!\p{L})/iu;
+// zaprt besednjak inštruktorjevega vprašanja: nevtralne besede, metoda in ime vprašane količine; opisno spremenjena naloga
+// (»Naj bo hitrost nazaj dvakrat večja«, »Odstranimo najslabšo oceno«) ni ujeta z besedami (41. pregled)
+const TUTOR_METODA = /^(?:uporabi|uporabiš|obrazec|obrazca|formul[aoi]|izrek|izreka|pravil[oa]|kateri|katero|katerega|sinusn\p{L}*|kosinusn\p{L}*|pitagor\p{L}*|vstavi|vstaviš|podatke|zaokroži|decimalk\p{L}*|natančno|na|dve|eno|mesti|mesta|kolikšn\p{L}*|meri|hipotenuz\p{L}*|katet\p{L}*|ploščin\p{L}*|trikotnik\p{L}*|sredin\p{L}*|aritmetičn\p{L}*|povprečj\p{L}*|povprečn\p{L}*|median\p{L}*|modus|razpon|odklon|standardn\p{L}*|varianc\p{L}*|hitrost\p{L}*|cen[aoe]|končn\p{L}*|vrednost|stranic\p{L}*|narediš|naredi|najprej|s|z|podatki|podatkov|uredi|urediš|uredimo|ko|poznaš|poznamo|vmesni|kot|kota|stranici|za|iz|po|pri|v|od|x)$/iu;
 function tutorDopusca(t, r) {
   const s = String(t || "").trim();
   if (!s) return true;
+  if (!(s.replace(/\$[^$]*\$/g, " x ").match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || TUTOR_METODA.test(w) || (r.ime && r.ime.test(w)))) return false;
   // $…$ le posamezna črka (»izračunaj $c$«, »po $t$ urah«), in to vprašana količina (»Izračunaj $r$« ni; 34. pregled)
   if ([...s.matchAll(/\$([^$]*)\$/g)].some((m) => !/^\s*\\?[a-zA-Zαβγ]+\s*$/.test(m[1]) || m[1].trim().length > 6 || !(r.ime && r.ime.test(m[1].trim())))) return false;
   const brez = s.replace(/\$[^$]*\$/g, " x ");
@@ -309,6 +317,7 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   let ime = deli.length > 1 && !/\d/.test(deli[0]) ? deli[0].replace(/^(?:torej|zato|skupaj|rezultat|odgovor)\s+/iu, "").trim() : "";
   let s = null, k = 0, odstotek = false, smer = 0;
   const konec = deli.at(-1);
+  if (/^\s*\+|(?<![\d.,])0\d/.test(konec)) return null;
   if (r.sprememba) {
     // »zmanjšal se je za 25 %«, »-4 %«, »za 4 % nižja«
     const m = /(?:za\s+)?([-+]?\d+(?:[.,]\d+)?)\s*%/.exec(zadnji);

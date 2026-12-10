@@ -99,3 +99,9 @@ test("40. pregled: »sqrt(9)«, »3·(-2)«, »e^(ln 5)«, »(sqrt(3))^2« niso 
     ["x = e^(ln 5)", "Reši enačbo x - 5 = 0."], ["x = (sqrt(3))^2", "Reši enačbo x - 3 = 0."]])
     assert.notEqual((await sodi(t, n))?.status, "pravilno", t);
 });
+
+test("41. pregled: točke »(2)« na koncu naloge, »e^x/2«, »6/x^2-1«, »x+1/2«: brez sodbe", { skip }, async () => {
+  for (const [t, n] of [["x = 2", "Reši enačbo 2x + 3 = 7 (2)"], ["x = 17/3", "Reši enačbo 3x - 7 = 5 (2)."], ["x = 0", "Reši enačbo e^x/2 = 1."],
+    ["x = 2 ali x = -2", "Reši enačbo 6/x^2-1 = 2."], ["x = 5", "Reši enačbo x+1/2 = 3."]])
+    assert.equal(await sodi(t, n), null, t);
+});

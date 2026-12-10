@@ -102,3 +102,9 @@ test("40. pregled: merilo brez besede »merilo« (razmerje ni potenca 10, ista e
   for (const t of ["1 cm = 5 m", "3 cm = 6 m", "1 cm = 50 cm"]) assert.equal(racuniKoraka(t), null, t);
   for (const t of ["2,5 m = 25 cm", "72 km/h = 72 * 3,6 = 259,2 m/s"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
 });
+
+test("41. pregled: tekoča veriga z zaokroženo glavo ali vmesnim členom: brez sodbe; napačen konec ostane napaka", () => {
+  for (const t of ["√2 = 1,41 · 3 = 4,23", "1,05^10 = 1,63 · 1000 = 1630", "sin 25° = 0,42 · 12 = 5,04", "22 : 7 = 3,14 · 2 = 6,28", "1/3 · 300 = 0,33 · 300 = 100"])
+    assert.equal(racuniKoraka(t), null, t);
+  for (const t of ["√2 = 1,41 · 3 = 5", "√2 = 1,51 · 3 = 4,53", "1/3 · 300 = 0,33 · 300 = 120"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
+});
