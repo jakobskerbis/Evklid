@@ -72,7 +72,14 @@ async function enKrog() {
       const a = process.hrtime.bigint();
       store.addMessage(c, "user", [{ type: "text", text: besedilo }], besedilo);
       store.addMessage(c, "assistant", [{ type: "text", text: besedilo }], besedilo);
-      store.addEvent({ student_id: s, conversation_id: c, subject: "MAT", topic: "enacbe", error: "none", mode: "chat" });
+      store.addEvent({
+        student_id: s,
+        conversation_id: c,
+        subject: "MAT",
+        topic: "enacbe",
+        error: "none",
+        mode: "chat",
+      });
       pisanja.push(Number(process.hrtime.bigint() - a));
       await spi(Math.random() * 20);
     }
@@ -81,30 +88,52 @@ async function enKrog() {
     await spi(TRAJANJE / 2);
     zankaKopija.enable();
     const a = performance.now();
-    makeBackup(store.db, file, { now: new Date() });
-    kopija = Math.round(performance.now() - a);
+    const izidKopije = makeBackup(store.db, file, { now: new Date() });
+    // Preskočena kopija (malo prostora, današnja že obstaja) ni meritev: brez časa, z razlogom.
+    kopija = izidKopije?.made === false ? { preskocena: izidKopije.reason || "neznano" } : Math.round(performance.now() - a);
     await spi(200);
     zankaKopija.disable();
   })();
-  await Promise.all([...pogovori.map(ucenec), kopijaSredi]);
-  const wall = performance.now() - t0;
-  const cpu = process.cpuUsage(cpu0);
-  zanka.disable();
-  clearInterval(vzorec);
-  clearInterval(pomnilnik);
+  let wall;
+  let cpu;
   let walKonec = 0;
   try {
-    walKonec = fs.statSync(walDatoteka).size;
-  } catch {}
-  store.db.close();
-  fs.rmSync(dir, { recursive: true, force: true });
+    await Promise.all([...pogovori.map(ucenec), kopijaSredi]);
+    wall = performance.now() - t0;
+    cpu = process.cpuUsage(cpu0);
+    try {
+      walKonec = fs.statSync(walDatoteka).size;
+    } catch {}
+  } finally {
+    zanka.disable();
+    zankaKopija.disable();
+    clearInterval(vzorec);
+    clearInterval(pomnilnik);
+    try {
+      store.db.close();
+    } catch {}
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
   return {
     pisanj: pisanja.length,
     pisanjNaSekundo: Math.round((pisanja.length / wall) * 1000),
-    pisanjeMs: { p50: ms(kvantil(pisanja, 0.5)), p95: ms(kvantil(pisanja, 0.95)), p99: ms(kvantil(pisanja, 0.99)), najvec: ms(Math.max(...pisanja)) },
-    zamikZankeMs: { p50: ms(zanka.percentile(50)), p99: ms(zanka.percentile(99)), najvec: ms(zanka.max) },
-    zamikMedKopijoMs: { p99: ms(zankaKopija.percentile(99)), najvec: ms(zankaKopija.max) },
-    kopijaMs: kopija,
+    pisanjeMs: {
+      p50: ms(kvantil(pisanja, 0.5)),
+      p95: ms(kvantil(pisanja, 0.95)),
+      p99: ms(kvantil(pisanja, 0.99)),
+      najvec: ms(Math.max(...pisanja)),
+    },
+    zamikZankeMs: {
+      p50: ms(zanka.percentile(50)),
+      p99: ms(zanka.percentile(99)),
+      najvec: ms(zanka.max),
+    },
+    zamikMedKopijoMs: {
+      p99: ms(zankaKopija.percentile(99)),
+      najvec: ms(zankaKopija.max),
+    },
+    kopijaMs: typeof kopija === "number" ? kopija : null,
+    kopijaPreskocena: typeof kopija === "number" ? null : (kopija?.preskocena ?? "ni izvedena"),
     cpuOdstotekJedra: Math.round(((cpu.user + cpu.system) / 1000 / wall) * 100),
     rssMbNajvec: Math.round(rss / 1048576),
     kopicaMbNajvec: Math.round(kopica / 1048576),
@@ -115,6 +144,13 @@ async function enKrog() {
 
 const krogi = [];
 for (let i = 0; i < PONOVITVE; i++) krogi.push(await enKrog());
-const izid = { koren: KOREN, node: process.version, uporabniki: U, trajanjeS: TRAJANJE / 1000, ponovitve: PONOVITVE, krogi };
+const izid = {
+  koren: KOREN,
+  node: process.version,
+  uporabniki: U,
+  trajanjeS: TRAJANJE / 1000,
+  ponovitve: PONOVITVE,
+  krogi,
+};
 console.log(JSON.stringify(izid, null, 1));
 if (JSON_IZID) fs.writeFileSync(JSON_IZID, JSON.stringify(izid, null, 1));
