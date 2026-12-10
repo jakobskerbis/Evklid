@@ -435,6 +435,22 @@ ali vprašanje s pravilno vrednostjo (pričakovano 0 resničnih; manjše je bolj
 pri »ln e^3 = 3« in podobnih (zdaj varna odpoved). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28,
 v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Šestindvajseti neodvisni pregled (Opus): 2.328 primerov
+
+Popravki 24. in 25. pregleda zdržijo. 57 lažnih potrditev je imelo tri vzroke, vse dvoumen zapis, ki ga je koda v
+sorodni obliki že zavračala: (1) logaritem z osnovo in potenco v argumentu (»log_2 8^2« = 6 ali 9?); (2) deljenje z ÷ ali
+»:« pred produktom brez znaka (»6 ÷ 2(1 + 2)«, »1 ÷ 2π«, »12 : 2√3«); (3) dvojna potenca s črko (»e^x^2«). 12 lažnih
+zavrnitev: »12x^2 : 4x« se je bralo kot (12x^2/4)·x; oštevilčena naloga na prvem sporočilu (»4. x^2 = 16«) se je pri
+stepVerdict brala kot 4x^2; »x = 1,5« pri kvadratni enačbi z rešitvama 1 in 5. Popravek: vsi trije zapisi in
+»2^x-1« brez presledkov nimajo sodbe; »napačno« iz stepVerdict na prvem sporočilu pri oštevilčeni nalogi ali decimalni
+vejici velja le, ko ga potrdi SymPy; »napačno« pri »1,5« v nelinearni enačbi ali sistemu nima sodbe; TeX, odrezan sredi
+računa (»$2^$3«), nima sodbe; »povprečna vrednost« je druga količina. Po popravku na njegovih primerih: 14 potrditev od
+1.576 napačnih, vse običajno branje, ki ga je pregledovalec sam označil kot znano (»6 ÷ 2·3 = 9«, »2 ÷ 1/2 = 4«,
+»10^-2·5«, »2.33« pri dveh decimalkah; pričakovano 0 resničnih; manjše je boljše), 1 lažna zavrnitev od 769 pravilnih
+(zaokrožitev na cela števila »1629« pri obrestih; pričakovano 0), 247 pravilnih potrjenih (večje je boljše). Pregledi
+7–25 brez nove lažne potrditve. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano
+2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

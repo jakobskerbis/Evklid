@@ -805,3 +805,15 @@ test("petindvajseti pregled: namig »Kako …?« o drugi količini, nezračunan 
   assert.equal(vrsta(await kasneje("Izračunaj 1000,5 + 1000.", "2 000,5")), "pravilno");
   assert.equal(vrsta(await prvo("Izračunaj ∫ od 1 do 3 2x dx. Dobil sem 8.")), "pravilno");
 });
+
+test("šestindvajseti pregled: logaritem z osnovo in potenco, deljenje pred produktom brez znaka, dvojna potenca s črko, oštevilčena naloga", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj log_2 8^2. Dobil sem 6."), kasneje("Izračunaj log_3 27^2.", "6"), prvo("Reši enačbo log_2 x^2 = 4. Dobil sem x = 4, x = -4."),
+    prvo("Izračunaj 6 ÷ 2(1 + 2). Dobil sem 9."), prvo("Izračunaj 1 ÷ 2π. Dobil sem π/2."), kasneje("Izračunaj 12 : 2√3.", "6√3"),
+    prvo("Odvajaj f(x) = e^x^2. Dobil sem 2x e^(x^2)."), kasneje("Izračunaj ∫ 2x e^x^2 dx.", "e^(x^2) + C"), prvo("Reši enačbo 2^x-1 = 7. Dobil sem x = 3."),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [kasneje("Poenostavi 12x^2 : 4x.", "3x"), prvo("4. x^2 = 16\nx = ±4"), prvo("2. 2x = 8\nx = 4"), prvo("Reši enačbo x^2 - 6x + 5 = 0. Dobil sem x = 1,5.")];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Pretvori 6,75 m v mm.\nRešitev: 6,75 m = 6750 mm ok?")), "pravilno");
+});
