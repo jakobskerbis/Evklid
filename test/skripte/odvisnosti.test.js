@@ -1,0 +1,118 @@
+// Varovalo odvisnosti iz sintaktičnega drevesa (MOVE-001, ARCH-002; scripts/preverjanje/graf-uvozov.mjs).
+// Dopolni test/skripte/struktura-uvozi.test.js (regularni izrazi, vse vrste datotek): tu za vse module ES v server/,
+// public/, scripts/ in test/ še uvožena imena, krožni uvozi in smeri med mapami. Obstoječa odstopanja so v
+// test/skripte/odvisnosti-meje.json in se smejo samo krčiti.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { razcleni, zgradiGraf, nerazreseni, manjkajocaImena, napakeRazclembe, cikliModulov, povezavePodrocij, krozneMape, komponente, podrocje } from "../../scripts/preverjanje/graf-uvozov.mjs";
+
+const MEJE = JSON.parse(fs.readFileSync(new URL("./odvisnosti-meje.json", import.meta.url), "utf8"));
+const g = zgradiGraf();
+const pov = povezavePodrocij(g);
+const uvoziIz = (pred, cilj) => [...g.moduli].flatMap(([f, m]) => (pred(f) ? m.uvozi.filter((u) => u.cilj && cilj(u.cilj)).map((u) => `${f}:${u.vrstica} → ${u.spec}`) : []));
+
+test("vsak modul ES se razčleni (tudi tisti, ki ga noben test ne naloži)", () => {
+  assert.ok(g.moduli.size > 1000, `modulov ${g.moduli.size}`);
+  assert.deepEqual(napakeRazclembe(g), []);
+});
+
+test("vsak relativni uvoz (statični, ponovni izvoz, dinamični z nizom) kaže na datoteko", () => {
+  assert.deepEqual(nerazreseni(g), []);
+});
+
+test("vsako uvoženo ime (tudi prek export * in export … from) ciljni modul res izvaža", () => {
+  assert.deepEqual(manjkajocaImena(g), []);
+});
+
+test("krožni statični uvozi: brez novih (odvisnosti-meje.json cikliModulov se sme samo krčiti)", () => {
+  const zdaj = cikliModulov(g);
+  const dovoljeni = MEJE.cikliModulov.map((c) => new Set(c));
+  const novi = zdaj.filter((c) => !dovoljeni.some((d) => c.every((f) => d.has(f))));
+  assert.deepEqual(novi, [], "nov krožni uvoz: razbij ga (skupna koda v manjši modul brez povratnega uvoza)");
+  const stari = MEJE.cikliModulov.filter((d) => !zdaj.some((c) => c.length === d.length && c.every((f) => d.includes(f))));
+  assert.deepEqual(stari, [], "krog je manjši ali ga ni več: posodobi cikliModulov v test/skripte/odvisnosti-meje.json");
+});
+
+test("krožne odvisnosti map v server/: brez novih (krozneMape se sme samo krčiti)", () => {
+  const zdaj = krozneMape(pov).filter((x) => x.startsWith("server/"));
+  const novi = zdaj.filter((x) => !MEJE.krozneMape.includes(x));
+  assert.deepEqual(novi.map((x) => [x, ...x.split(" ↔ ").flatMap((a, i, arr) => pov.get(`${a} → ${arr[1 - i]}`).slice(0, 2))]), [], "nova dvosmerna odvisnost med mapami");
+  assert.deepEqual(MEJE.krozneMape.filter((x) => !zdaj.includes(x)), [], "dvosmerne odvisnosti ni več: odstrani jo iz krozneMape");
+});
+
+test("smeri: public/ ne uvaža iz server/, scripts/ ali test/; server/ ne iz test/; server/ iz scripts/ samo znano", () => {
+  assert.deepEqual(uvoziIz((f) => f.startsWith("public/"), (c) => /^(server|scripts|test)\//.test(c)), [], "odjemalec ne more naložiti strežniške kode");
+  assert.deepEqual(uvoziIz((f) => f.startsWith("server/"), (c) => c.startsWith("test/")), []);
+  const izSkript = [...new Set(uvoziIz((f) => f.startsWith("server/"), (c) => c.startsWith("scripts/")).map((x) => x.replace(/:\d+ → .*$/, "")))].sort();
+  assert.deepEqual(izSkript.filter((x) => !MEJE.streznikIzSkript.includes(x)), [], "strežnik ne sme uvažati iz scripts/: skupno kodo daj v server/");
+  assert.deepEqual(MEJE.streznikIzSkript.filter((x) => !izSkript.includes(x)), [], "odstrani iz streznikIzSkript");
+});
+
+test("server/app.js (sestava aplikacije) uvaža v server/ samo server/index.js", () => {
+  assert.deepEqual(uvoziIz((f) => f.startsWith("server/") && f !== "server/index.js", (c) => c === "server/app.js"), []);
+});
+
+// --- orodje samo ---
+test("razcleni: statični, privzeti, imenski, ponovni in dinamični uvozi ter izvozi", () => {
+  // Poti so sestavljene (${D}), da jih test/skripte/struktura-uvozi.test.js ne bere kot prave uvoze te datoteke.
+  const D = "./";
+  const m = razcleni(`import a, { b, c as d } from "${D}x.js";
+export { e } from "${D}y.js";
+export * from "${D}z.js";
+export * as ns from "${D}w.js";
+export const [f, { g: h }] = [1, { g: 2 }];
+export function i() { return import("${D}lena.js"); }
+export default class {}
+const t = import(\`${D}tmpl.js\`); const dyn = import(ime);`);
+  assert.equal(m.napaka, null);
+  assert.deepEqual(m.uvozi.map((u) => [u.spec, u.dinamicen, u.imena.join(","), u.privzeto]), [
+    ["./x.js", false, "b,c", true],
+    ["./y.js", false, "e", false],
+    ["./z.js", false, "", false],
+    ["./w.js", false, "", false],
+    ["./lena.js", true, "", false],
+    ["./tmpl.js", true, "", false],
+  ]);
+  assert.deepEqual([...m.izvozi].sort(), ["default", "e", "f", "h", "i", "ns"]);
+  assert.deepEqual(m.zvezde, ["./z.js"]);
+  assert.match(razcleni("import {").napaka, /Unexpected/);
+});
+
+test("komponente: najde krog, samozanko in ne prijavi drevesa", () => {
+  const graf = new Map([
+    ["a", ["b"]],
+    ["b", ["c"]],
+    ["c", ["a", "d"]],
+    ["d", []],
+    ["e", ["e"]],
+  ]);
+  assert.deepEqual(komponente(graf), [["a", "b", "c"], ["e"]]);
+  assert.equal(podrocje("server/accounts/auth.js"), "server/accounts");
+  assert.equal(podrocje("server/db.js"), "server/(vrh)");
+  assert.equal(podrocje("test/skripte/x.test.js"), "test");
+});
+
+test("manjkajocaImena: romb in krog export *, modul brez izvozov", async () => {
+  const fs2 = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { execFileSync } = await import("node:child_process");
+  const dir = fs2.mkdtempSync(path.join(os.tmpdir(), "evklid-graf-"));
+  const D = "./";
+  const pisi = (f, s) => fs2.writeFileSync(path.join(dir, "server", f), s);
+  fs2.mkdirSync(path.join(dir, "server"));
+  pisi("d3.js", "export const ok = 1;");
+  pisi("d1.js", `export * from "${D}d3.js";`);
+  pisi("d2.js", `export * from "${D}d3.js";`);
+  pisi("dd.js", `export * from "${D}d1.js"; export * from "${D}d2.js";`);
+  pisi("k1.js", `export * from "${D}k2.js"; export const k = 1;`);
+  pisi("k2.js", `export * from "${D}k1.js";`);
+  pisi("prazen.js", "const x = 1;");
+  pisi("a.js", `import { ok, bogus } from "${D}dd.js"; import { k, zzz } from "${D}k2.js"; import { nic } from "${D}prazen.js";`);
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  execFileSync("git", ["add", "."], { cwd: dir });
+  const g2 = zgradiGraf(dir, { koreni: ["server"] });
+  assert.deepEqual(manjkajocaImena(g2).sort(), ["server/a.js:1 {bogus} ← ./dd.js", "server/a.js:1 {nic} ← ./prazen.js", "server/a.js:1 {zzz} ← ./k2.js"]);
+  fs2.rmSync(dir, { recursive: true, force: true });
+});
