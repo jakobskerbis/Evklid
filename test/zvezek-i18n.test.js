@@ -41,3 +41,12 @@ test("Zvezek: noben ključ ni zapisan dvakrat (kasnejši bi tiho prepisal prejš
     assert.deepEqual(dvojni, [], f.pathname);
   }
 });
+
+test("Zvezek: hitri zapisek (funkcija 27) pozna ime svojega zvezka v vseh živih jezikih", () => {
+  const src = fs.readFileSync(new URL("../public/zvezek/zvezek.js", import.meta.url), "utf8");
+  const imena = JSON.parse(/HITRI_IMENA = (\[[^\]]*\])/.exec(src)[1]);
+  const prevodi = [SL["zv.quick.book"], ...LIVE_UI_LANGUAGES.filter((c) => c !== "sl").map((c) => JSON.parse(fs.readFileSync(new URL(`${c}.json`, DIR), "utf8"))["zv.quick.book"])];
+  assert.deepEqual([...imena].sort(), [...new Set(prevodi)].sort());
+  // gumb za nazaj v hitrem zapisku uporabi skupni »Nazaj«
+  assert.ok(SL0["nav.back"]);
+});
