@@ -91,10 +91,17 @@ export const fakeVerify = () => verifyPassword("x", `scrypt2$${COST().N}$8$1$AAA
 export const randomToken = (bytes = 32) => crypto.randomBytes(bytes).toString("base64url");
 export const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
 
+// SEC-001: neveljavno kodiran piškotek (npr. »%E0%A4%A«) je neveljavna seja, ne napaka 500 na vsaki poti.
 export function readCookie(req, name = COOKIE) {
   for (const part of (req.headers.cookie || "").split(";")) {
     const i = part.indexOf("=");
-    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0 && part.slice(0, i).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(i + 1).trim());
+      } catch {
+        return null;
+      }
+    }
   }
   return null;
 }
@@ -139,26 +146,59 @@ export function clearSessionCookie(req, res) {
   res.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
 }
 
-// Preprosta omejitev poskusov prijave (v pomnilniku).
+// Preprosta omejitev poskusov (v pomnilniku), na ključ (e-naslov, IP, račun …) v drsnem oknu windowMs.
+// SEC-002: pomnilnik je strogo omejen. Potekli zapisi se pobrišejo ob branju in z občasnim pometanjem (največ enkrat na
+// desetino okna, sicer bi vsak neuspeh pri polni tabeli pregledal vse zapise). Ko je tabela polna (maxKeys) in ni
+// poteklih, se umakne najstarejši zapis: Map hrani vrstni red vstavljanja in zapis, ki se po poteku začne znova, gre na
+// konec, zato je prvi zapis tisti, ki bi najprej potekel. Napadalec z množico ključev tako lahko izrine kvečjemu zapise,
+// ki so tik pred potekom, in to samo z vsaj maxKeys neuspehi znotraj okna (ki jih omejujejo tudi omejitve po IP).
 export class Throttle {
-  constructor(max = 10, windowMs = 15 * 60000) {
+  constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = Date.now } = {}) {
     this.max = max;
     this.windowMs = windowMs;
+    this.maxKeys = maxKeys;
+    this.now = now;
     this.hits = new Map();
+    this.pometeno = 0;
+  }
+  #potekel(h, t) {
+    return t - h.start > this.windowMs;
+  }
+  #pometi(t) {
+    for (const [k, v] of this.hits) {
+      if (!this.#potekel(v, t)) break; // vrstni red vstavljanja = vrstni red začetka okna
+      this.hits.delete(k);
+    }
+    this.pometeno = t;
   }
   blocked(key) {
     const h = this.hits.get(key);
-    if (!h || Date.now() - h.start > this.windowMs) return false;
+    if (!h) return false;
+    if (this.#potekel(h, this.now())) {
+      this.hits.delete(key);
+      return false;
+    }
     return h.count >= this.max;
   }
   fail(key) {
-    // Pomnilnik ne sme rasti brez meje (naključni e-naslovi): potekle zapise občasno počistimo.
-    if (this.hits.size > 20000) for (const [k, v] of this.hits) if (Date.now() - v.start > this.windowMs) this.hits.delete(k);
+    const t = this.now();
+    if (t - this.pometeno > this.windowMs / 10) this.#pometi(t);
     const h = this.hits.get(key);
-    if (!h || Date.now() - h.start > this.windowMs) this.hits.set(key, { start: Date.now(), count: 1 });
-    else h.count++;
+    if (h && !this.#potekel(h, t)) {
+      h.count++;
+      return;
+    }
+    if (h) this.hits.delete(key); // novo okno: na konec vrstnega reda
+    if (this.hits.size >= this.maxKeys) {
+      this.#pometi(t);
+      while (this.hits.size >= this.maxKeys) this.hits.delete(this.hits.keys().next().value);
+    }
+    this.hits.set(key, { start: t, count: 1 });
   }
   reset(key) {
     this.hits.delete(key);
+  }
+  get size() {
+    return this.hits.size;
   }
 }
