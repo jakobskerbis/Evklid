@@ -78,3 +78,19 @@ test("SRV-004: zaklenjen račun ne dovoli prijave na garancijo ali zahtevka (kot
     }
   });
 });
+
+test("SRV-005: na Renderju (brez NODE_ENV, brez https EVKLID_BASE_URL) e-pošta brez Resend ne izpiše povezave v dnevnik", async () => {
+  const { Mailer } = await import("../../server/accounts/email.js");
+  const prej = { RENDER: process.env.RENDER, NODE_ENV: process.env.NODE_ENV, EVKLID_BASE_URL: process.env.EVKLID_BASE_URL };
+  const vrstice = [];
+  try {
+    process.env.RENDER = "true";
+    delete process.env.NODE_ENV;
+    process.env.EVKLID_BASE_URL = "http://notranji.test";
+    await new Mailer({ apiKey: "", log: (m) => vrstice.push(m) }).send({ to: "a@x.si", subject: "Novo geslo", text: "https://evklid.app/?reset=SKRIVNO" });
+  } finally {
+    for (const [k, v] of Object.entries(prej)) v === undefined ? delete process.env[k] : (process.env[k] = v);
+  }
+  assert.equal(vrstice.length, 1);
+  assert.doesNotMatch(vrstice[0], /SKRIVNO|a@x\.si/);
+});
