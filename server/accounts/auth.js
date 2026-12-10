@@ -154,7 +154,7 @@ export function clearSessionCookie(req, res) {
 // zapisi samo zaklepov (napadalec bi moral sam zakleniti na tisoče ključev, vsak s polnim številom neuspehov).
 const IZRINI_PREGLED = 64;
 export class Throttle {
-  constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = Date.now } = {}) {
+  constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = () => Date.now() } = {}) {
     this.max = max;
     this.windowMs = windowMs;
     this.maxKeys = maxKeys;
