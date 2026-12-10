@@ -75,6 +75,23 @@ test("brez napačnih lokalnih odgovorov: besede, nedoločeni integral, ki ni pol
   assert.equal(solve("koliko je 2 + 2").ok, false);
 });
 
+test("neodvisna pregleda 10. 12.: dvoumni ali nejasni zapisi gredo AI, ne dobijo napačnega odgovora", () => {
+  for (const t of [
+    "√(12 34)", "|x - 12 34| = 5", "1.2.3 + sqrt(4)", "sqrt(100000000000000000001)", "2^x = 9007199254740993", "∫_0^1 9007199254740993 x dx",
+    "log3(x)=2", "log5(x)=2", "log(x+0,5)=0", "log(2x+1,5)=0", // log₃ ali log(3x); decimalna vejica ali osnova (AUDIT-127)
+    "a(n) = a(n-1) + 3", "f(x) = f(x-1) + 2", "f(x) = 2f(x)", // rekurzija ni zmnožek
+    "∫_0^12x dx", "√72/16", "log(1/3,3) / 1 / 7", "V(9,8)/21!", "Odgovor: 3 1/3", "Izračunaj ∫ od 0 do 2 x^2 dx", "a_{10} = 21",
+  ]) assert.equal(solve(t).ok, false, `${t}: ${solve(t).answer?.tex}`);
+  // dvojni indeks iz korakov osnovnega reševalnika (x_{1,2}) se ne pokvari v V_{1}_{1,2}
+  const r = solve("V_1^2 - 5V_1 + 6 = 0");
+  assert.equal(r.answer.tex, "V_{1} = 2,\\quad V_{1} = 3");
+  assert.ok(!JSON.stringify(r.methods).includes("}_{"), "dvojni indeks");
+  // predpis s funkcijo: naloga se ne ponovi (»f(x) = f(x) = …«)
+  assert.equal(solve("f(x) = sin(3x)").problemTex.match(/f\(x\)/g).length, 1);
+  assert.equal(ans("(x+1)/(x^2-1)"), "\\frac{1}{x - 1},\\quad x \\ne -1,\\ x \\ne 1");
+  assert.equal(ans("nCr(5,2)/2/5"), "1");
+});
+
 test("kjer osnovni reševalnik zna, je izid enak", () => {
   const ser = (r) => JSON.stringify(r, (k, v) => (typeof v === "bigint" ? String(v) : v));
   for (const t of ["2x + 3 = 11", "x^2 - 5x + 6 = 0", "x^2 - 4 < 0", "x + y = 5; x - y = 1", "(x + 3)^2", "d/dx (x^3 - 2x)", "3/4 + 2/5", "x^3 - x = 0", "sin(30°)"]) {

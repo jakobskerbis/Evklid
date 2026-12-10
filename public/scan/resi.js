@@ -10,7 +10,7 @@
 // kombinatorika/logaritmi/koreni v računu, delno korenjenje, f(x) = …, korenska in absolutna enačba, eksponentna enačba
 // z isto osnovo, logaritemska enačba, določeni integral polinoma, krajšanje racionalnega izraza.
 
-import { solve as osnova, analyze, prep, parse, tex, parseTask, mesanaStevila, kombinatorika } from "./solvecore.js";
+import { solve as osnova, analyze, prep, parse, tex, parseTask, mesanaStevila, kombinatorika, unclearNumber, bigLiteral } from "./solvecore.js";
 import { compile } from "../graph/math.js";
 import { Q, Surd, tryPoly, polyOf, surdOf, exactRoots, evalCs, approxTex, squareFree, polyGcd, P } from "./algebra.js";
 import { statusOf, statusShows } from "./status.js";
@@ -33,11 +33,11 @@ const nicNe = (text, type = "other") => ({ ok: false, reason: "unsupported", goa
 // Priprava zapisa
 
 // Imena funkcij in oznake, ki niso besede (»sin x«, »x^2 dx«).
-const NE_BESEDE = new Set(["sin", "cos", "tan", "tg", "cot", "ctg", "ln", "log", "lg", "exp", "sqrt", "abs", "pi", "oo", "lim", "arcsin", "arccos", "arctan", "arcctg", "arccot", "sinh", "cosh", "tanh"]);
+const NE_BESEDE = new Set(["sin", "cos", "tan", "tg", "cot", "ctg", "ln", "log", "lg", "exp", "sqrt", "abs", "pi", "oo", "lim", "arcsin", "arccos", "arctan", "arcctg", "arccot", "arctg", "sinh", "cosh", "tanh", "sec", "csc", "cosec", "sgn", "sign"]);
 // Beseda med presledki (»od«, »je«, »koliko«): naloge z besedami osnovni reševalnik bere kot zmnožek neznank
 // (»15 % od 240« → »36do«, meritev 10. 12.), zato jih lokalno ne rešujemo.
 function imaBesedo(t) {
-  for (const m of t.matchAll(/(?<=^|\s)([A-Za-zčšžćđČŠŽĆĐ]{2,})(?=\s|$)/g)) {
+  for (const m of t.matchAll(/(?<=^|\s)([A-Za-zčšžćđČŠŽĆĐ]{2,})(?=[\s:.,;!?]|$)/g)) {
     const w = m[1].toLowerCase();
     if (!NE_BESEDE.has(w)) return true;
   }
@@ -69,6 +69,25 @@ export function pripravi(text) {
 const INTEGRAL = /^\s*(?:∫|\\int(?![a-z]))/;
 const LIMITA = /^\s*\\?lim(?![a-z])/;
 
+// Zapisi, ki jih razčlenjevalnik bere drugače, kot jih učenec najverjetneje misli (neodvisni pregled 10. 12.): dodatne poti
+// jih ne rešujejo, ostanejo osnovnemu reševalniku ali AI.
+//   log3(x)       log₃ x ali log(3x)
+//   log(x+0,5)    decimalna vejica ali ločilo osnove (AUDIT-127)
+//   a/1/7         razčlenjevalnik bere a / (1/7)
+//   √72/16        razčlenjevalnik bere √(72/16)
+//   ∫_0^12x dx    v TeX je zgornja meja 1, ne 12
+function dvoumno(t) {
+  const s = String(t);
+  if (/(?<![A-Za-z])(?:log|lg|ln)\d/.test(s)) return true;
+  if (/(?<![A-Za-z])log\s*\([^()]*\d,\d/.test(s)) return true;
+  if (/√\s*\d+(?:[.,]\d+)?\s*\//.test(s)) return true;
+  if (/[_^]\d{2,}[A-Za-z(]/.test(s)) return true;
+  try {
+    if (/\/\s*\(\d+\/\d+\)/.test(prep(s))) return true;
+  } catch {}
+  return false;
+}
+
 export function solve(text, opts = {}) {
   const t0 = String(text ?? "")
     .trim()
@@ -76,16 +95,19 @@ export function solve(text, opts = {}) {
   if (INTEGRAL.test(t0) || LIMITA.test(t0)) {
     let x = null;
     try {
-      x = INTEGRAL.test(t0) ? potIntegral(t0) : null;
+      // besede v integralu (»∫ od 0 do 2 x^2 dx«): meje so v besedilu, ne v zapisu
+      x = INTEGRAL.test(t0) && !dvoumno(t0) && !imaBesedo(t0.replace(/d[a-z]\s*$/, "")) ? potIntegral(t0) : null;
     } catch {
       x = null;
     }
+    if (unclearNumber(t0) || bigLiteral(t0)) return nicNe(t0, "error");
     return x?.ok && x.verified ? x : nicNe(t0, INTEGRAL.test(t0) ? "integral" : "limit");
   }
   const t = pripravi(t0);
   if (t === null) return nicNe(text, "words");
   const r = osnova(t, opts);
-  if (r.ok) return r;
+  // Varovala osnovnega reševalnika (nejasno ali predolgo število) veljajo tudi za dodatne poti (neodvisni pregled 10. 12.).
+  if (r.ok || unclearNumber(t) || bigLiteral(t) || dvoumno(t)) return r;
   for (const pot of POTI) {
     let x = null;
     try {
@@ -93,7 +115,10 @@ export function solve(text, opts = {}) {
     } catch {
       x = null; // dodatna pot nikoli ne pokvari osnovnega izida
     }
-    if (x?.ok && x.verified) return { ...x, goals: x.goals ?? (r.goals?.length ? r.goals : ["solve"]), goal: x.goal ?? r.goal ?? "solve", type: x.type ?? r.type };
+    if (x?.ok && x.verified) {
+      const cilj = x.goal ?? (x.kind === "arith" ? "evaluate" : x.kind === "simplify" ? "simplify" : r.goal ?? "solve");
+      return { ...x, goals: x.goals ?? (r.goals?.length ? r.goals : [cilj]), goal: cilj, type: x.type ?? r.type };
+    }
   }
   return r;
 }
@@ -195,6 +220,8 @@ const koraki = (r) => (r?.ok ? r.methods[0].steps : []);
 function potIndeks(t, opts) {
   const info = analyze(t);
   if (info.type !== "equation" || !/_/.test(info.v || "")) return null;
+  // »a_{10} = 21«, »x_1 = 1,5«: zapis je že podatek, ne enačba za reševanje
+  if (/^[^=]*=[^=]*$/.test(t) && !imaNeznanko(info.ast.terms[0], info.v) !== !imaNeznanko(info.ast.terms[1], info.v) && [info.ast.terms[0], info.ast.terms[1]].some((x) => (x.k === "var" && x.name === info.v))) return null;
   const p = preimenujIndeks(info.v, [t]);
   if (!p) return null;
   const a = analyze(p.besedila[0]);
@@ -203,7 +230,7 @@ function potIndeks(t, opts) {
   if (!r.ok) return null;
   const [o, i] = info.v.split("_");
   const ime = `${o}_{${i}}`;
-  const re = new RegExp(`(?<![\\\\A-Za-z])${p.crka}(?:_\\{\\d+\\})?(?![A-Za-z])`, "g");
+  const re = new RegExp(`(?<![\\\\A-Za-z])${p.crka}(?:_\\{\\d+(?:,\\d+)*\\})?(?![A-Za-z])`, "g");
   const nazaj = (x, kljuc) => {
     if (typeof x === "string") return kljuc === "k" ? x : x.replace(re, ime);
     if (Array.isArray(x)) return x.map((y) => nazaj(y, kljuc));
@@ -278,9 +305,9 @@ function potRacun(t, opts) {
   const s2 = vBesedilo(novo);
   if (!blizu(compile(ast)({}), compile(parse(s2))({}))) return null;
   const r = osnova(s2, opts);
-  if (!r.ok || r.type !== "arith") return null;
+  if (!r.ok || r.type !== "arith" || r.status !== "verified") return null;
   const zgolj = /^\d+$/.test(s2.trim());
-  return izid({ ...r, problemTex: tex(parseTask(t)), methods: [{ id: "order", steps: [...st, ...(zgolj ? [] : koraki(r))] }], evidence: r.evidence });
+  return izid({ ...r, problemTex: tex(parseTask(s)), methods: [{ id: "order", steps: [...st, ...(zgolj ? [] : koraki(r))] }], evidence: r.evidence });
 }
 
 // ---------------------------------------------------------------------------
@@ -316,12 +343,15 @@ function potKoren(t) {
 function potFunkcija(t, opts) {
   const m = /^\s*([a-zA-Z])\s*\(\s*([a-z])\s*\)\s*=\s*([^=<>≤≥]+)$/.exec(t);
   if (!m || !new RegExp(`(?<![A-Za-z])${m[2]}(?![A-Za-z])`).test(m[3])) return null;
+  // rekurzija (»f(x) = f(x − 1) + 2«, »a(n) = a(n−1) + 3«): ime funkcije na desni ni zmnožek
+  if (new RegExp(`(?<![A-Za-z])${m[1]}(?![A-Za-z])`).test(m[3])) return null;
   const info = analyze(m[3]);
   if (info.v && info.v !== m[2]) return null;
   const r = solve(m[3], opts);
   if (!r.ok) return null;
   const ime = (s) => (typeof s === "string" && m[1] !== "f" ? s.replace(/(?<![A-Za-z])f'\(/g, `${m[1]}'(`) : s);
-  return { ...r, problemTex: `${m[1]}(${m[2]}) = ${r.problemTex}`, answer: { ...r.answer, tex: ime(r.answer.tex) } };
+  const pt = /^\s*[a-zA-Z]\([a-z]\)\s*=/.test(r.problemTex) ? r.problemTex.replace(/^\s*[a-zA-Z]\(/, `${m[1]}(`) : `${m[1]}(${m[2]}) = ${r.problemTex}`;
+  return { ...r, problemTex: pt, answer: { ...r.answer, tex: ime(r.answer.tex) } };
 }
 
 // ---------------------------------------------------------------------------
@@ -393,7 +423,9 @@ function potKorenAbs(t, opts) {
     const d = fD({ [v]: x.num() });
     if (dobra !== blizu(l, d)) return null; // točna in numerična presoja se ne ujemata: ne sodimo
     const xt = surdTex(x);
-    st.push(dobra ? step(T("scan.s.rootTry", { v, r: xt }), `${v} = ${xt}:\\quad ${stevTex(l)} = ${stevTex(d)} \\;\\checkmark`, { why: T("scan.w.rootTry") }) : step(T("scan.s.extraneous", { v, r: xt }), `${v} = ${xt}:\\quad ${stevTex(l)} \\ne ${stevTex(d)}`, { why: T(koren ? "scan.w.extraneous" : "scan.w.absExtraneous") }));
+    // točno: pri kandidatu je √A = |R| (oz. |A| = |R|), zato sta strani enaki natanko, ko je R ≥ 0
+    const rv = surdTex(evalCs(Rcs, x));
+    st.push(dobra ? step(T("scan.s.rootTry", { v, r: xt }), `${v} = ${xt}:\\quad ${koren ? `\\sqrt{${At}}` : `\\left|${At}\\right|`} = ${Rt === rv ? "" : `${Rt} = `}${rv} \\;\\checkmark`, { why: T("scan.w.rootTry") }) : step(T("scan.s.extraneous", { v, r: xt }), `${v} = ${xt}:\\quad ${Rt} = ${rv} < 0`, { why: T(koren ? "scan.w.extraneous" : "scan.w.absExtraneous") }));
     if (dobra) ostanejo.push(x);
   }
   const ans = resitveTex(v, ostanejo);
@@ -600,11 +632,22 @@ function potKrajsanje(t, opts) {
     if (a.some((c) => !c.zero)) return null;
     return new P(q.map((c, k) => ({ m: k ? { [v]: k } : {}, c })));
   };
-  const S2 = deli(S);
-  const I2 = deli(I);
+  let S2 = deli(S);
+  let I2 = deli(I);
   if (!S2 || !I2) return null;
   const pogoj = exactRoots(I.coeffs(v));
   if (!pogoj) return null;
+  // ulomek brez skupnega številskega faktorja in s pozitivnim vodilnim koeficientom imenovalca
+  if (!I2.isConst()) {
+    const den = new Q(S2.denLcm() * I2.denLcm());
+    let [s3, i3] = [S2.scale(den), I2.scale(den)];
+    const ng = (p) => p.numGcd();
+    const g0 = new Q(gcdBig(ng(s3), ng(i3)) || 1n);
+    [s3, i3] = [s3.scale(g0.inv()), i3.scale(g0.inv())];
+    const vod = i3.coeffs(v).at(-1);
+    if (vod.sign < 0) [s3, i3] = [s3.scale(Q.of(-1)), i3.scale(Q.of(-1))];
+    [S2, I2] = [s3, i3];
+  }
   const rez = I2.isConst() ? S2.scale(I2.constValue().inv()) : null;
   const rezTex = rez ? rez.tex() : `\\frac{${S2.tex()}}{${I2.tex()}}`;
   const pogTex = pogoj.length ? `,\\quad ${pogoj.map((x) => `${v} \\ne ${surdTex(x)}`).join(",\\ ")}` : "";
@@ -620,6 +663,12 @@ function potKrajsanje(t, opts) {
     methods: [{ id: "simplify", steps: st }],
     evidence: { holds: true, how: "exact", complete: "na" },
   });
+}
+
+function gcdBig(a, b) {
+  [a, b] = [a < 0n ? -a : a, b < 0n ? -b : b];
+  while (b) [a, b] = [b, a % b];
+  return a;
 }
 
 const POTI = [potIndeks, potRacun, potKoren, potFunkcija, potKorenAbs, potEksponentna, potLogaritemska, potIntegral, potKrajsanje];
