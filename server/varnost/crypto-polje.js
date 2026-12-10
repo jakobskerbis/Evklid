@@ -4,6 +4,7 @@
 // (id je lahko tudi poljuben, ključ se prepozna po svojem keyId). Brez ključa ostane besedilo nešifrirano
 // (razvoj, testi, preizkusni način). Neberljiv zapis vrne nadomestno besedilo, strežnik se ne ustavi.
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 
 export const PREFIX = "enc1:";
 export const UNREADABLE = "[Tega besedila ni mogoče prebrati (manjka ključ za šifriranje).]";
@@ -62,18 +63,43 @@ export function seal(text) {
   return `${PREFIX}${k.id}:${Buffer.concat([iv, c.getAuthTag(), body]).toString("base64")}`;
 }
 
-// Odšifrira; nešifrirano besedilo vrne, kot je. Ob napaki vrne `fallback` (privzeto UNREADABLE).
+// Stisnjen zapis (I-02, načrt 9,5): enc1:<keyId>:!<base64(iv | tag | šifrirano(deflateRaw(besedilo)))>. Šifrirano se ne
+// da stisniti, zato stisnemo pred šifriranjem: poteze zvezka (JSON s celimi števili) se stisnejo ~3-krat (meritev niti
+// Zvezka na sintetičnem rokopisu, 150–1.500 potez: 3,0–3,4×). »!« ni znak base64, zato se ne zamenja s starim zapisom.
+// Isti prefiks enc1: velja za šifrirano (isEncrypted, statistika, menjava ključa). Starejša različica strežnika
+// stisnjenega zapisa ne prebere (vrne nadomestno besedilo): pisanje stisnjenih zapisov naj se vklopi šele, ko je ta
+// različica na produkciji in se nanjo ne bo vračalo.
+const STISNJENO = "!";
+export const NAJVEC_RAZSIRJENO = 2 * 1024 * 1024; // zaščita pred »bombo«: pokvarjen ali podtaknjen zapis ne razširi čez 2 MB
+
+export const jeStisnjeno = (v) => isEncrypted(v) && v[PREFIX.length + 9] === STISNJENO;
+
+/** Kot seal(), a besedilo pred šifriranjem stisne (deflateRaw). Brez ključa vrne besedilo nespremenjeno (kot seal). */
+export function sealStisnjeno(text) {
+  if (text === null || text === undefined) return text;
+  const k = keys();
+  const s = String(text);
+  if (!k || isEncrypted(s)) return s;
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", k.key, iv);
+  const body = Buffer.concat([c.update(zlib.deflateRawSync(Buffer.from(s, "utf8"))), c.final()]);
+  return `${PREFIX}${k.id}:${STISNJENO}${Buffer.concat([iv, c.getAuthTag(), body]).toString("base64")}`;
+}
+
+// Odšifrira (navaden ali stisnjen zapis); nešifrirano besedilo vrne, kot je. Ob napaki vrne `fallback` (privzeto UNREADABLE).
 export function unseal(value, fallback = UNREADABLE) {
   if (!isEncrypted(value)) return value;
   try {
     const id = value.slice(PREFIX.length, PREFIX.length + 8);
     const key = keys()?.all.get(id);
     if (!key || value[PREFIX.length + 8] !== ":") return fallback;
-    const raw = Buffer.from(value.slice(PREFIX.length + 9), "base64");
+    const stisnjeno = value[PREFIX.length + 9] === STISNJENO;
+    const raw = Buffer.from(value.slice(PREFIX.length + 9 + (stisnjeno ? 1 : 0)), "base64");
     if (raw.length < 28) return fallback;
     const d = crypto.createDecipheriv("aes-256-gcm", key, raw.subarray(0, 12));
     d.setAuthTag(raw.subarray(12, 28));
-    return Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8");
+    const odprto = Buffer.concat([d.update(raw.subarray(28)), d.final()]);
+    return (stisnjeno ? zlib.inflateRawSync(odprto, { maxOutputLength: NAJVEC_RAZSIRJENO }) : odprto).toString("utf8");
   } catch {
     return fallback;
   }

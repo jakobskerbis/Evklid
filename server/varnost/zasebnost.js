@@ -1,6 +1,6 @@
 // Varstvo podatkov učencev (docs/varnost-podatkov.md): šifriranje obstoječih vrstic ob zagonu,
 // roki hrambe in dnevno čiščenje. Šifriranje polj: server/varnost/crypto-polje.js.
-import { seal, unseal, isEncrypted, currentKeyId, encryptionOn, blindIndex, warnIfNoKey, SEALED, encryptionStats, openFlag } from "./crypto-polje.js";
+import { seal, sealStisnjeno, jeStisnjeno, unseal, isEncrypted, currentKeyId, encryptionOn, blindIndex, warnIfNoKey, SEALED, encryptionStats, openFlag } from "./crypto-polje.js";
 import { normCard } from "../instruktor/flashcards.js";
 import { audit, ensureAuditTable } from "./dnevnik-dostopov.js";
 import { PHOTO_MAX_DAYS, dropFormerPhotos } from "../pilot/pilot-naloge.js";
@@ -114,7 +114,8 @@ function* sealSteps(db, batch) {
           for (const c of cols) bytes += r[c]?.length || 0;
           const plain = cols.map((c) => (r[c] === null ? null : unseal(r[c], null)));
           if (plain.some((v, i) => v === null && r[cols[i]] !== null)) continue; // neberljivo: pusti
-          const vals = plain.map((v) => (v === null ? null : seal(t.pad ? String(v).padEnd(t.pad) : v)));
+          // Stisnjen zapis ostane stisnjen (sealStisnjeno, I-02).
+          const vals = plain.map((v, i) => (v === null ? null : (jeStisnjeno(r[cols[i]]) ? sealStisnjeno : seal)(t.pad ? String(v).padEnd(t.pad) : v)));
           if (t.clearIf && plain.some((v) => typeof v === "string" && v.trim() === t.clearIf.value)) {
             const have = t.clearIf.cols.filter((c) => hasCol(db, t.table, c));
             if (have.length) db.prepare(`UPDATE ${t.table} SET ${have.map((c) => `${c} = NULL`).join(", ")} WHERE rowid = ?`).run(r.rid);
