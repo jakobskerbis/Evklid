@@ -96,3 +96,18 @@ test("Throttle: novo okno istega ključa gre na konec vrstnega reda (pometanje n
   assert.equal(th.blocked("b"), false);
   assert.deepEqual([...th.hits.keys()], ["a", "c", "d"]);
 });
+
+test("Throttle: dolg ključ (npr. 100 kB e-naslov) se hrani zgoščen, zaklep velja enako; kratki in številčni ključi nespremenjeni", () => {
+  const th = new Throttle(2, 60_000);
+  const dolg = `${"a".repeat(100_000)}@x.si`;
+  th.fail(dolg);
+  th.fail(dolg);
+  assert.equal(th.blocked(dolg), true);
+  assert.ok([...th.hits.keys()].every((k) => String(k).length <= 65));
+  th.reset(dolg);
+  assert.equal(th.blocked(dolg), false);
+  th.fail(42);
+  assert.equal(th.hits.get(42).count, 1, "številčni ključ (poti-prijava.js bere hits.get) ostane enak");
+  th.fail("kratek@primer.si");
+  assert.ok(th.hits.has("kratek@primer.si"));
+});

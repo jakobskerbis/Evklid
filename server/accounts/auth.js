@@ -161,6 +161,11 @@ export class Throttle {
     this.hits = new Map();
     this.pometeno = 0;
   }
+  // Ključ je pogosto napadalčev niz (e-naslov iz telesa zahtevka, do 100 kB): dolg ključ hranimo kot SHA-256, da meja
+  // zapisov omeji tudi bajte (~150 B na zapis, 20.000 zapisov ≈ 3 MB).
+  static kljuc(key) {
+    return typeof key === "string" && key.length > 256 ? `#${sha256(key)}` : key;
+  }
   #potekel(h, t) {
     return t - h.start > this.windowMs;
   }
@@ -172,6 +177,7 @@ export class Throttle {
     this.pometeno = t;
   }
   blocked(key) {
+    key = Throttle.kljuc(key);
     const h = this.hits.get(key);
     if (!h) return false;
     if (this.#potekel(h, this.now())) {
@@ -181,6 +187,7 @@ export class Throttle {
     return h.count >= this.max;
   }
   fail(key) {
+    key = Throttle.kljuc(key);
     const t = this.now();
     if (t - this.pometeno > this.windowMs / 10) this.#pometi(t);
     const h = this.hits.get(key);
@@ -196,7 +203,7 @@ export class Throttle {
     this.hits.set(key, { start: t, count: 1 });
   }
   reset(key) {
-    this.hits.delete(key);
+    this.hits.delete(Throttle.kljuc(key));
   }
   get size() {
     return this.hits.size;
