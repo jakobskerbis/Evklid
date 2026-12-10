@@ -80,7 +80,7 @@ Katalizator deluje šele, ko se segreje.
 
 **Silicij, steklo, cement, nano.** Kremen je čisti $\mathrm{SiO_2}$, steklo je večinoma iz njega. Kremen je kristal z urejeno mrežo. Steklo je **amorfno**: mreža je neurejena, zato se pri segrevanju postopno mehča in nima ostrega tališča. Okensko steklo naredijo iz peska, sode in apnenca. Steklena posoda za pečico vsebuje še borov oksid, zato bolje prenese hitre spremembe temperature.
 
-Iz peska z ogljikom dobijo tudi **silicij**. Je **polprevodnik**: tok prevaja slabše od kovin, z višjo temperaturo ali dodatkom drugih elementov pa bolje. Za čipe in sončne celice ga še prečistijo.
+Iz peska z ogljikom dobijo tudi **silicij**. Je **polprevodnik**: tok prevaja slabše od kovin, z višjo temperaturo ali dodatkom drugih elementov pa bolje. Pri kovinah je obratno: ob segrevanju ioni v mreži bolj nihajo in ovirajo elektrone, zato prevajajo slabše. Za čipe in sončne celice ga še prečistijo.
 
 **Cement** nastane z žganjem apnenca in gline. Razpad $\mathrm{CaCO_3}$ v $\mathrm{CaO}$ sprosti $\mathrm{CO_2}$, zato cementarne prispevajo okoli $8\,\%$ svetovnih izpustov $\mathrm{CO_2}$. V **klinkerju** (grudicah, ki nastanejo pri žganju) nastanejo **kalcijevi silikati**, ki se z vodo strdijo v kamen.
 
@@ -287,6 +287,66 @@ korak: 5
 + Sprošča se strupen klor, zato je mešanje nevarno.
 > V kislem reagirata $\mathrm{ClO^-}$ in $\mathrm{Cl^-}$ iz varikine: $\mathrm{ClO^-} + \mathrm{Cl^-} + 2\,\mathrm{H^+} \to \mathrm{Cl_2} + \mathrm{H_2O}$. Klor draži dihala.
 
+? Na kocko sladkorja kaneš koncentrirano žveplovo kislino. Sladkor počrni, nabrekne in se segreje. Katera lastnost kisline se pri tem kaže?
+- Je močna kislina, zato sladkor nevtralizira.
+~ Sladkor ni baza, zato ne gre za nevtralizacijo. Črna snov je ogljik, ki ostane, ko kislina sladkorju odvzame vodo.
++ Sladkorju odvzame vodo, ostane ogljik.
+- Je hlapna, njeni hlapi sladkor obarvajo črno.
+~ Žveplova kislina ni hlapna. Črna barva je ogljik iz sladkorja, ne barva kisline.
+- Je razredčena, zato sladkor v njej le raztopi.
+~ Razredčena kislina bi sladkor res le raztopila. Koncentrirana je higroskopna in vodo veže tako močno, da jo odvzame tudi iz molekul sladkorja.
+> Koncentrirana $\mathrm{H_2SO_4}$ je higroskopna in odvzema vodo: $\mathrm{C_{12}H_{22}O_{11} \to 12\,C + 11\,H_2O}$. Ker veže vlago, z njo sušijo tudi pline.
+
+? Košček bakra daš v razredčeno klorovodikovo kislino, drugega v koncentrirano dušikovo kislino. Kaj opaziš?
+- V obeh kislinah se razvija vodik.
+~ Baker je manj reaktiven od vodika, zato ga iz kislin ne izpodrine. Dušikova kislina ga raztopi, ker je oksidant; plin je $\mathrm{NO_2}$, ne vodik.
+- V klorovodikovi kislini se baker raztopi, v dušikovi ne.
+~ Ravno obratno: klorovodikova kislina bakra ne raztopi, dušikova ga.
++ V klorovodikovi kislini se nič ne zgodi, v dušikovi se baker raztaplja in nastaja rjav plin.
+- V dušikovi kislini nastaja rumenozelen klor.
+~ V dušikovi kislini ni klora. Rjav plin je dušikov dioksid $\mathrm{NO_2}$.
+> $\mathrm{HNO_3}$ je močan oksidant: $\mathrm{Cu} + 4\,\mathrm{HNO_3} \to \mathrm{Cu(NO_3)_2} + 2\,\mathrm{NO_2} + 2\,\mathrm{H_2O}$. Klorovodikova kislina ni oksidant, bakra ne raztopi.
+
+? Kateri par formule in imena soli je pravilen?
+- $\mathrm{NaClO_3}$ natrijev perklorat
+~ $\mathrm{NaClO_3}$ je natrijev klorat (Cl +5). Perklorat ima štiri kisikove atome: $\mathrm{NaClO_4}$.
++ $\mathrm{KClO_2}$ kalijev klorit
+- $\mathrm{NaClO}$ natrijev klorit
+~ Ion $\mathrm{ClO^-}$ je hipoklorit, v varikini. Klorit je $\mathrm{ClO_2^-}$.
+- $\mathrm{KCl}$ kalijev klorat
+~ $\mathrm{KCl}$ nima kisika, je kalijev klorid. Kalijev klorat je $\mathrm{KClO_3}$.
+> Z več kisika raste oksidacijsko število klora: klorid $\mathrm{Cl^-}$ (−1), hipoklorit $\mathrm{ClO^-}$ (+1), klorit $\mathrm{ClO_2^-}$ (+3), klorat $\mathrm{ClO_3^-}$ (+5), perklorat $\mathrm{ClO_4^-}$ (+7).
+
+? Silicij in baker segrejemo. Kako se spremeni njuna električna prevodnost?
+- Obema se prevodnost poveča.
+~ Kovini se pri segrevanju prevodnost zmanjša: ioni v mreži bolj nihajo in ovirajo elektrone.
++ Siliciju se prevodnost poveča, bakru zmanjša.
+- Siliciju se prevodnost zmanjša, bakru poveča.
+~ Ravno obratno: silicij je polprevodnik, ki z višjo temperaturo prevaja bolje.
+- Silicij toka sploh ne prevaja, ker je nekovina kot steklo.
+~ Silicij ni izolator, je polprevodnik: prevaja slabše od kovin, a prevaja, z dodatki drugih elementov pa še bolje.
+> Silicij je polprevodnik: pri višji temperaturi ali z dodatkom drugih elementov prevaja bolje. Zato ga uporabljajo v čipih in sončnih celicah.
+
+? Katera trditev o steklu in cementu drži?
+- Steklo je kristal kot kremen, zato ima ostro tališče.
+~ Kremen je kristal, steklo pa je amorfno: mreža je neurejena, zato se pri segrevanju postopno mehča.
+- Okensko steklo je čisti $\mathrm{SiO_2}$.
+~ Okensko steklo naredijo iz peska, sode in apnenca, zato poleg $\mathrm{SiO_2}$ vsebuje še natrijeve in kalcijeve spojine.
++ Steklo je amorfno, pri žganju cementa pa iz apnenca nastaja $\mathrm{CO_2}$.
+- Cement se strdi, ker iz njega izhlapi voda.
+~ Cement se ne strdi s sušenjem: kalcijevi silikati iz klinkerja z vodo reagirajo in nastane kamen.
+> Steklo nima urejene mreže, zato nima ostrega tališča. Pri žganju cementa razpada apnenec: $\mathrm{CaCO_3 \to CaO + CO_2}$; zato cementarne prispevajo okoli $8\,\%$ svetovnih izpustov $\mathrm{CO_2}$.
+
+? Krema za sončenje vsebuje delce $\mathrm{TiO_2}$ s premerom $50\,\mathrm{nm}$. Katera trditev drži?
+- Delci s premerom $50\,\mathrm{nm}$ so preveliki za nanodelce.
+~ Nanodelci merijo od $1$ do $100\,\mathrm{nm}$, zato je delec s $50\,\mathrm{nm}$ nanodelec.
++ To so nanodelci; delež atomov na njihovi površini je velik, zato so bolj reaktivni kot večji kosi iste snovi.
+- Nanodelci $\mathrm{TiO_2}$ imajo enake lastnosti kot prah $\mathrm{TiO_2}$, le manjši so.
+~ Manjši kot je delec, večji delež atomov je na površini. Zato se nanodelci obnašajo drugače kot večji kosi iste snovi.
+- Vpliv nanodelcev na zdravje je dokončno raziskan: so popolnoma neškodljivi.
+~ Vpliv nanodelcev na zdravje in okolje še raziskujejo.
+> Nanotehnologija dela z delci od $1$ do $100\,\mathrm{nm}$. Ker je velik delež atomov na površini, so nanodelci reaktivnejši; $\mathrm{TiO_2}$ in $\mathrm{ZnO}$ v nano obliki ščitita kožo pred UV.
+
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol
 m | masa | m = n \cdot M | g
@@ -309,6 +369,8 @@ kemija: ClO- + Cl- + 2 H+ -> Cl2 + H2O
 kemija: Cu + 4 HNO3 -> Cu(NO3)2 + 2 NO2 + 2 H2O
 kemija: 2 CO + O2 -> 2 CO2
 kemija: 2 NO + 2 CO -> N2 + 2 CO2
+kemija: C12H22O11 -> 12 C + 11 H2O
+kemija: CaCO3 -> CaO + CO2
 molska: NaCl | 58.44
 molska: H2SO4 | 98.07
 molska: P2O5 | 141.94

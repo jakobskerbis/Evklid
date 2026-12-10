@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 167 (68,4 %), delno: 56 (23,0 %), manjka: 19 (7,8 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 176 (72,1 %), delno: 47 (19,3 %), manjka: 19 (7,8 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K14, K15, K16 in K17, pred K18 in K19: da 167 (68,4 %), delno 56 (23,0 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K11 in K13, pred K14, K15, K16 in K17: da 158 (64,8 %), delno 64 (26,2 %), manjka 20 (8,2 %), OŠ 2 (0,8 %).
 Po dopolnitvah K5, K6, K10 in K12, pred K11 in K13: da 152 (62,3 %), delno 67 (27,5 %), manjka 23 (9,4 %), OŠ 2 (0,8 %).
 Po dopolnitvah K2, K3, K8 in K9, pred K5, K6, K10 in K12: da 143 (58,6 %), delno 74 (30,3 %), manjka 23 (9,4 %), OŠ 4 (1,6 %).
@@ -69,8 +70,8 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.9 Ravnotežja v vodnih raztopinah | 24 | 24 | 0 | 0 | 0 |
 | 4.10 Reakcije oksidacije in redukcije | 8 | 8 | 0 | 0 | 0 |
 | 4.11 Elementi v periodnem sistemu | 3 | 3 | 0 | 0 | 0 |
-| 4.12 Alkalijske kovine in halogeni | 8 | 4 | 4 | 0 | 0 |
-| 4.13 Elementi in spojine v bioloških sistemih in sodobnih tehnologijah | 8 | 3 | 5 | 0 | 0 |
+| 4.12 Alkalijske kovine in halogeni | 8 | 8 | 0 | 0 | 0 |
+| 4.13 Elementi in spojine v bioloških sistemih in sodobnih tehnologijah | 8 | 8 | 0 | 0 | 0 |
 | 4.14 Zgradba in poimenovanje organskih spojin | 12 | 7 | 4 | 1 | 0 |
 | 4.15 Osnove organskih reakcij | 6 | 1 | 4 | 1 | 0 |
 | 4.16 Ogljikovodiki | 11 | 6 | 4 | 1 | 0 |
@@ -78,11 +79,11 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.18 Organske kisikove spojine | 35 | 14 | 15 | 6 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **167** | **56** | **19** | **2** |
+| **Skupaj** | **244** | **176** | **47** | **19** | **2** |
 
-Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 124, delno 21, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
-ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9 ter K17 sklop 4.10 povsem. Najšibkejši so
+Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 133, delno 12, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
+ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem. Najšibkejši so
 zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
@@ -311,29 +312,29 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 |---|---|---|
 | *Alkalijske kovine* – 4.12.1 reakcije s kisikom in z vodo | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
 | 4.12.2 reakcije alkalijskih oksidov z vodo | `KEM-SS-2/alkalijske-kovine-in-halogeni`, `KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu` | da – enačbe za peroksid in superoksid z vodo manjkajo |
-| 4.12.3 fizikalne lastnosti v primerjavi z drugimi kovinami | `KEM-SS-2/alkalijske-kovine-in-halogeni` | delno – mehke in lahke da; nizka tališča in gostote ob primerjavi z npr. Fe, Cu manjkajo |
-| 4.12.4 barvi plamena natrija in kalija | `KEM-SS-2/alkalijske-kovine-in-halogeni` | delno – barve v preglednici, povzetku in laboratorijski simulaciji; ni rešenega primera ne vprašanja v »Preveri se« |
-| *Halogeni* – 4.12.5 viri halogenov v naravi, pridobivanje klora z elektrolizo | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – kloralkalna elektroliza slanice (vprašanje talina proti slanici) da; viri halogenov v naravi (morska voda, kamena sol, fluorit) manjkajo |
+| 4.12.3 fizikalne lastnosti v primerjavi z drugimi kovinami | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da – preglednica tališč in gostot Li, Na, K proti Fe, Cu, šibka kovinska vez, vprašanje (K18) |
+| 4.12.4 barvi plamena natrija in kalija | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da – barve v preglednici, povzetku in laboratorijski simulaciji; vprašanje o barvi plamena (KCl) (K18) |
+| *Halogeni* – 4.12.5 viri halogenov v naravi, pridobivanje klora z elektrolizo | `KEM-SS-2/alkalijske-kovine-in-halogeni`, `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – viri halogenov (morska voda, kamena sol, fluorit, kriolit, alge, jodati) in brom iz morske vode s klorom, vprašanje (K18); kloralkalna elektroliza slanice z vprašanjem |
 | 4.12.6 fizikalne in kemijske lastnosti F, Cl, Br, I | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
 | 4.12.7 relativna reaktivnost halogenov kot oksidantov | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
-| 4.12.8 reakcije halogenov z vodikom, lastnosti vodnih raztopin vodikovih halogenidov | `KEM-SS-2/kemijsko-ravnotezje`, `KEM-SS-2/sibke-kisline-in-baze` | delno – H₂ + I₂ ⇌ 2 HI le kot primer ravnotežja, HF kot šibka kislina le v vprašanju; reakcije drugih halogenov z vodikom in primerjava kislosti HF, HCl, HBr, HI manjkajo |
+| 4.12.8 reakcije halogenov z vodikom, lastnosti vodnih raztopin vodikovih halogenidov | `KEM-SS-2/alkalijske-kovine-in-halogeni`, `KEM-SS-2/kemijsko-ravnotezje`, `KEM-SS-2/sibke-kisline-in-baze` | da – H₂ + X₂ → 2 HX po reaktivnosti F > Cl > Br > I, HCl, HBr, HI močne, HF šibka (jedka za steklo), vprašanje (K18) |
 
 ### 4.13 Lastnosti izbranih elementov in spojin v bioloških sistemih in sodobnih tehnologijah
 
 Opomba: lekcija `KEM-SS-2/elementi-v-bioloskih-sistemih` obravnava biogene elemente (C, H, O, N, P, S, Ca, Fe), ciljev tega
-sklopa pa skoraj ne pokrije. Večino sklopa od 10. 12. 2026 razloži `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`;
-pri petih postavkah manjka le rešeni primer ali vprašanje.
+sklopa pa skoraj ne pokrije. Sklop od 10. 12. 2026 razloži `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`;
+vprašanja za pet postavk so dodana z dopolnitvijo K19.
 
 | Vsebina ali cilj (kataloga) | Lekcija | Pokritost |
 |---|---|---|
 | *Pridobivanje kovin iz rud* – 4.13.1 vir aluminija, pridobivanje iz boksita | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – Bayerjev postopek, elektroliza taline v kriolitu, vprašanje z računom |
-| *Anorganske spojine v življenju* – 4.13.2 lastnosti H₂SO₄, H₃PO₄, HNO₃ (in NH₃) | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/ph` | delno – higroskopnost in oksidativnost H₂SO₄, oksidativnost HNO₃, H₃PO₄ in NH₃ razloženi v `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`; rešenega primera ali vprašanja o lastnostih ni |
-| 4.13.3 klorove oksokisline, formule in imena njihovih soli | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/oksidacijska-stevila` | delno – preglednica HClO do HClO₄ z imeni soli; vprašanje le o varikini (ClO⁻), naloge s formulami in imeni ni |
+| *Anorganske spojine v življenju* – 4.13.2 lastnosti H₂SO₄, H₃PO₄, HNO₃ (in NH₃) | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/ph` | da – higroskopnost in oksidativnost H₂SO₄, oksidativnost HNO₃, H₃PO₄ in NH₃ razloženi v `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`; vprašanji o sladkorju s H₂SO₄ in bakru v HNO₃ proti HCl (K19) |
+| 4.13.3 klorove oksokisline, formule in imena njihovih soli | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/oksidacijska-stevila` | da – preglednica HClO do HClO₄ z imeni soli; vprašanje o varikini in vprašanje s formulami in imeni soli (K19) |
 | 4.13.4 sestava umetnih gnojil, priprava dušikovih in fosforjevih spojin | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/elementi-v-bioloskih-sistemih`, `KEM-SS-2/kemijsko-ravnotezje` | da – Haber–Bosch, Ostwald, H₃PO₄, NPK (Primer 4, vprašanje) |
 | 4.13.5 onesnaževanje zaradi gnojil in dušikovih oksidov | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-4/splosna-in-anorganska-kemija` | da – evtrofikacija, nitrati v podtalnici, NOₓ in smog, vprašanje o katalizatorju |
-| *Elementi v modernih tehnologijah* – 4.13.6 silicij kot polprevodnik | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu` | delno – kratek odstavek (polprevodnik, čipi, sončne celice); rešenega primera ali vprašanja ni |
-| 4.13.7 silicijeve spojine za steklo in cement | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – steklo (pesek, soda, apnenec) in cement (klinker, kalcijevi silikati) opisno; rešenega primera ali vprašanja ni |
-| 4.13.8 pojem nanotehnologija | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – odstavek (1–100 nm, površina, TiO₂, Ag); vprašanja ni |
+| *Elementi v modernih tehnologijah* – 4.13.6 silicij kot polprevodnik | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu` | da – odstavek (polprevodnik, prevodnost pri segrevanju proti kovini, čipi, sončne celice), vprašanje Si proti Cu (K19) |
+| 4.13.7 silicijeve spojine za steklo in cement | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – steklo (amorfno; pesek, soda, apnenec) in cement (klinker, kalcijevi silikati, CO₂ iz apnenca), vprašanje (K19) |
+| 4.13.8 pojem nanotehnologija | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – odstavek (1–100 nm, površina, TiO₂, Ag), vprašanje o nanodelcih TiO₂ (K19) |
 
 ### 4.14 Zgradba molekul organskih spojin in njihovo poimenovanje
 
@@ -672,8 +673,8 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K15 – opravljeno 10. 12. 2026 | `KEM-SS-2/elektroliti-in-ionske-reakcije` | 4.9.3, 4.9.22 | Vprašanje z imeni oksokislin, hidrogensoli in hidratov; naloga z delčnim prikazom obarjanja. | 2 delno | 2 |
 | K16 – opravljeno 10. 12. 2026 | `KEM-SS-2/sibke-kisline-in-baze` | 4.9.7 | Naloga z delčnim prikazom močne in šibke kisline v »Preveri se«. | 1 delno | 1 |
 | K17 – opravljeno 10. 12. 2026 | `KEM-SS-2/galvanski-cleni-in-elektroliza` | 4.10.5, 4.10.7, 4.10.8 | Faradayev zakon z rešenim primerom in vprašanjem; polreakcije pri elektrolizi taline NaCl in raztopine KI (redukcija vode) z vprašanjem; baterija, svinčev akumulator, gorivna celica; vaji 5, 21. | 2 delno, 1 manjka | 3 |
-| K18 | `KEM-SS-2/alkalijske-kovine-in-halogeni` | 4.12.3, 4.12.4, 4.12.5, 4.12.8 | Tališča in gostote proti Fe, Cu; vprašanje o plamenu; viri halogenov; H₂ + X₂, kislost HX. | 4 delno | 4 |
-| K19 | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | 4.13.2, 4.13.3, 4.13.6, 4.13.7, 4.13.8 | Vprašanja o lastnostih H₂SO₄ in HNO₃, imenih klorovih soli, siliciju, steklu, cementu, nanodelcih. | 5 delno | 5 |
+| K18 – opravljeno 10. 12. 2026 | `KEM-SS-2/alkalijske-kovine-in-halogeni` | 4.12.3, 4.12.4, 4.12.5, 4.12.8 | Tališča in gostote proti Fe, Cu; vprašanje o plamenu; viri halogenov; H₂ + X₂, kislost HX. | 4 delno | 4 |
+| K19 – opravljeno 10. 12. 2026 | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | 4.13.2, 4.13.3, 4.13.6, 4.13.7, 4.13.8 | Vprašanja o lastnostih H₂SO₄ in HNO₃, imenih klorovih soli, siliciju, steklu, cementu, nanodelcih. | 5 delno | 5 |
 | K22 | `KEM-SS-3/ogljikovodiki` | 4.16.3, 4.16.5, 4.16.10 | Zakaj so alkani nereaktivni; adicije na alkine in cikloalkene; nafta, frakcionirna destilacija, topla greda. | 3 delno | 3 |
 | K24 | `KEM-SS-3/halogenoalkani-in-alkoholi` | 4.17.1, 4.17.3, 4.18.6, 4.18.8, 4.18.10, 4.18.12 | Reakcija z NH₃, reaktivnost C–F do C–I, fermentacija, etri, alkohol + HX, metanol in glicerol. | 5 delno, 1 manjka | 6 |
 | K25 | `KEM-SS-3/karbonilne-spojine` | 4.18.13, 4.18.14 | Karbonili iz alkinov in kislin; adicije HCN, NaHSO₃, hidrazinov in 2,4-DNFH z rešenim primerom. | 1 delno, 1 manjka | 2 |
@@ -681,7 +682,7 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
 | K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16 in K17 (29 postavk), odprtih 8 dopolnitev s 28 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18 in K19 (38 postavk), odprtih 6 dopolnitev z 19 postavkami.
 
 ### b) Nova lekcija
 
@@ -700,17 +701,19 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 167 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 167 + 28 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 176 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve: 176 + 19 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
-  ki rabijo le vprašanje (K15 in K16 opravljeno, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
+  ki rabijo le vprašanje (K15, K16 in K19 opravljeno), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
 - K11: če lekcija `KEM-SS-1/energija-pri-reakcijah` z dopolnitvijo postane predolga, se blok izloči v novo lekcijo
   `KEM-SS-1/standardne-entalpije` (iste postavke). Po dopolnitvi ima lekcija 2806 besed (cilj 1300–2300,
   `check-lesson.js` opozori); blok je ostal v lekciji.
 - K14 in K17: po dopolnitvi imata `KEM-SS-2/kemijsko-ravnotezje` 3375 in `KEM-SS-2/galvanski-cleni-in-elektroliza`
   3125 besed (cilj 1300–2300, `check-lesson.js` opozori). Vsa dodana snov je v besedilu postavk (4.10.5 izrecno našteje
   baterije, akumulatorje in gorivne celice), zato je ostala v lekcijah; razdelitev lekcij odloči j.
+- K18: po dopolnitvi ima `KEM-SS-2/alkalijske-kovine-in-halogeni` 3130 besed (cilj 1300–2300, `check-lesson.js`
+  opozori). Dodana snov sledi postavkam 4.12.3, 4.12.5 in 4.12.8, zato je ostala v lekciji; razdelitev odloči j.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
