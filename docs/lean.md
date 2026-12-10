@@ -63,6 +63,15 @@ Brez Leana na stroju preverjanje teče samo v GitHubu (`lean.yml`, ob spremembi 
 in pole). elan je zaklenjen na v4.4.0 s preverjenim sha256.
 Ne zadrži objave na evklid.app.
 
+## Obrazci generatorjev (L4, j 10. 12. 2026)
+
+j: »Naj pokriva vse matematične trditve mogoče in smiselno«. Splošni obrazci, ki jih generatorji Vadnice pokažejo
+pod »Pokaži formulo« (polje `formula`), so dokazani v `lean/Evklid/Generatorji/*.lean`. Docstring izreka navede
+obrazec dobesedno: `obrazec: »<niz iz polja formula>«`; kadar obrazec izhaja iz definicije ali naravnega zakona
+(n = m/M, U = R·I …), ta stoji kot `iz: »…«` in se v popisu ne šteje za trditev. Enote niso del izreka (model ℝ).
+`node scripts/lean-popis.mjs` šteje različne splošne obrazce in dokazane; `test/skripte/lean-popis.test.js` zavrne
+citat, ki ni obrazec nobenega generatorja. Pravila zgoraj (primer izpolnljivosti, `--wfail`, aksiomi) veljajo.
+
 ## Lekcije (L2)
 
 Ena datoteka na lekcijo: `lean/Evklid/Lekcije/<PODROCJE>/<ImeVCamelCase>.lean` (npr. `MAT-SS-4/binomski-izrek.md`

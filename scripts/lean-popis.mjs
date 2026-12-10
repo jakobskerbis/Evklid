@@ -7,11 +7,15 @@
 //   in vsaka besedna trditev, ki je že dokazana (njen citat je v lean/trditve.json);
 //   brez glave (frontmatter), vrstic »Podatki«/»Iščemo« (to so dani podatki, ne trditve) in »≈« brez druge
 //   relacije (zaokrožena vrednost, ne točna trditev);
-// - generatorji nalog: vsak generator je ena trditev (obrazec, po katerem izračuna pravilni odgovor);
+// - generatorji nalog: vsak različen splošen obrazec, ki ga generator pokaže pod »Pokaži formulo« (polje `formula`
+//   pri ravneh 1–3 in semenih 1–40; splošen = ima relacijo zunaj \text{…} in nobenega večmestnega ali decimalnega
+//   števila, torej ni le izračun z danimi podatki); obrazec, ki je v Leanu naveden kot »iz:« (definicija ali naravni
+//   zakon), ni trditev in se šteje posebej;
 // - pravila jedra: vsak izrek Lean, ki ga navaja sodba jedra (server/preverjanje/jedro*).
 // Dokazana: vrstica lekcije vsebuje citat (»besedilo«, vsaj 15 znakov brez presledkov) izreka iz lean/trditve.json;
 // pravilo jedra ima izrek v
-// lean/Evklid/Jedro/MaturaVR.lean; generator ima povezavo na izrek (danes je ni nobene).
+// lean/Evklid/Jedro/MaturaVR.lean; obrazec generatorja je dobesedno (brez presledkov) naveden kot »obrazec: »…««
+// v docstringu izreka v lean/Evklid/Generatorji/*.lean.
 // Uporaba: node scripts/lean-popis.mjs [--json]
 import fs from "node:fs";
 import path from "node:path";
@@ -67,6 +71,57 @@ const PODROCJE = (vir) => {
   return ["MAT", "FIZ", "KEM", "UNI"].includes(p) ? p : "drugo";
 };
 
+const DANA_STEVILA = /\d{2,}|\d(?:[.,]|\{,\})\d/;
+const RELACIJA_OBRAZCA = /(?<![\\a-zA-Z])(?:=|<|>|≤|≥|≠|⇒|⇔|≡|→)|\\(?:le|ge|leq|geq|neq|ne|lt|gt|Rightarrow|Leftrightarrow|iff|equiv|implies|mapsto|to)(?![a-zA-Z])/;
+/** Ali je obrazec splošen (trditev z relacijo, ne izračun z danimi števili). */
+export function splosenObrazec(f) {
+  return typeof f === "string" && RELACIJA_OBRAZCA.test(f.replace(/\\text\{[^}]*\}/g, "")) && !DANA_STEVILA.test(f);
+}
+
+/** Različni splošni obrazci vseh generatorjev: Map obrazec (brez presledkov) → predmet (MAT/FIZ/KEM/UNI/drugo) prvega generatorja. */
+export async function obrazciGeneratorjev() {
+  const { GENERATORS, generateTask } = await import(path.join(ROOT, "server", "practice", "index.js"));
+  const out = new Map();
+  for (const g of GENERATORS) {
+    const tema = String((g.topics || [])[0] || "?");
+    const p = tema.split("-")[0];
+    const predmet = ["MAT", "FIZ", "KEM", "UNI"].includes(p) ? p : "drugo";
+    for (let raven = 1; raven <= 3; raven++) {
+      for (let seme = 1; seme <= 40; seme++) {
+        let t;
+        try {
+          t = generateTask(tema, raven, seme, "sl", null, g.id);
+        } catch {
+          continue;
+        }
+        for (const f of [].concat(t?.formula || [])) {
+          // isti obrazec z drugačnimi presledki je ena trditev
+          if (splosenObrazec(f) && !out.has(normaliziraj(f))) out.set(normaliziraj(f), predmet);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz docstringov v besedilu Leana. */
+export function citatiIzLeana(src) {
+  const dokazani = new Set(), definicije = new Set();
+  for (const m of src.matchAll(/^(?:\/--)?\s*(obrazec|iz):\s*»(.+)«/gm)) (m[1] === "obrazec" ? dokazani : definicije).add(normaliziraj(m[2]));
+  return { dokazani, definicije };
+}
+
+function citatiObrazcev() {
+  const dir = path.join(ROOT, "lean", "Evklid", "Generatorji");
+  const dokazani = new Set(), definicije = new Set();
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".lean")) : []) {
+    const c = citatiIzLeana(fs.readFileSync(path.join(dir, f), "utf8"));
+    c.dokazani.forEach((x) => dokazani.add(x));
+    c.definicije.forEach((x) => definicije.add(x));
+  }
+  return { dokazani, definicije };
+}
+
 export async function popis() {
   const kazalo = JSON.parse(fs.readFileSync(path.join(ROOT, "lean", "trditve.json"), "utf8"));
   const citatiPoViru = new Map();
@@ -91,15 +146,17 @@ export async function popis() {
     if (!tr.length) continue;
     dodaj(PODROCJE(vir), tr.length, tr.filter((v) => dokazana(v, citati)).length, true);
   }
-  // generatorji: en obrazec na generator; povezave na izreke še ni
-  const { GENERATORS } = await import(path.join(ROOT, "server", "practice", "index.js"));
-  const poPredmetu = {};
-  for (const g of GENERATORS) {
-    const p = String((g.topics || [])[0] || "?").split("-")[0];
-    const k = `generatorji ${["MAT", "FIZ", "KEM", "UNI"].includes(p) ? p : "drugo"}`;
-    poPredmetu[k] = (poPredmetu[k] || 0) + 1;
+  // generatorji: različni splošni obrazci; dokazan = naveden kot »obrazec:« v lean/Evklid/Generatorji/*.lean
+  const { dokazani, definicije } = citatiObrazcev();
+  const obrazci = await obrazciGeneratorjev();
+  podrocja.definicijGeneratorjev = 0;
+  for (const [f, predmet] of obrazci) {
+    if (definicije.has(normaliziraj(f))) {
+      podrocja.definicijGeneratorjev++;
+      continue;
+    }
+    dodaj(`obrazci generatorjev ${predmet}`, 1, dokazani.has(normaliziraj(f)) ? 1 : 0, false);
   }
-  for (const [k, n] of Object.entries(poPredmetu)) dodaj(k, n, 0, false);
   // pravila jedra: izreki, ki jih navajajo sodbe jedra (server/preverjanje/jedro*.js in jedro/*.js), in ali obstajajo
   const lean = fs.readFileSync(path.join(ROOT, "lean", "Evklid", "Jedro", "MaturaVR.lean"), "utf8");
   const vsiIzreki = new Set([...lean.matchAll(/^(?:theorem|lemma)\s+([a-z]{3}_\d{3})\b/gm)].map((m) => m[1]));
@@ -129,6 +186,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`${k}\t${v.trditev}\t${v.dokazanih}\t${((100 * v.dokazanih) / v.trditev).toFixed(1)} %\t${l}`);
     }
     console.log(`skupaj\t${vs}\t${ds}\t${((100 * ds) / vs).toFixed(1)} %`);
+    console.log(`(obrazcev generatorjev, ki so definicija ali naravni zakon (»iz:«) in niso trditev: ${p.definicijGeneratorjev})`);
     console.log(`(izrekov v lean/Evklid/Jedro/MaturaVR.lean: ${p.izrekovJedra}; sodba jih navaja ${p["pravila jedra (navedena v sodbi)"].trditev}; pregled zvestobe šolski matematiki je še odprt)`);
   }
 }

@@ -1,7 +1,9 @@
 // Popis matematičnih trditev za Lean (scripts/lean-popis.mjs): kaj šteje kot trditev in kdaj je dokazana.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { trditveLekcije, dokazana, popis } from "../../scripts/lean-popis.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev } from "../../scripts/lean-popis.mjs";
 
 test("trditve lekcije: vrstice z matematično relacijo, brez glave, podatkov in zgolj približkov", () => {
   const md = [
@@ -37,4 +39,35 @@ test("popis: vsa področja imajo števec, dokazanih ni več kot trditev", async 
   for (const [k, v] of Object.entries(p)) if (typeof v === "object") assert.ok(v.dokazanih <= v.trditev, k);
   assert.ok(p.izrekovJedra >= p["pravila jedra (navedena v sodbi)"].trditev);
   assert.ok(p.MAT.dokazanih > 0);
+  assert.ok(p["obrazci generatorjev MAT"]?.dokazanih > 0);
+});
+
+test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil", () => {
+  assert.equal(splosenObrazec("(a + b)^2 = a^2 + 2ab + b^2"), true);
+  assert.equal(splosenObrazec("m = n \\cdot M"), true);
+  assert.equal(splosenObrazec("x = \\dfrac{12}{4} = 3"), false);
+  assert.equal(splosenObrazec("v = 2{,}5 \\cdot 4"), false);
+  assert.equal(splosenObrazec("\\text{ploščina = dolžina krat širina}"), false);
+  assert.equal(splosenObrazec(["a = b"]), false);
+});
+
+test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki niso pomembni", () => {
+  const src = ["/-- obrazec: »a + b = b + a« -/", "/-- Opis.", "obrazec: »m = n \\cdot M«", "iz: »n = \\dfrac{m}{M}« -/", "  * obrazec: »<vzorec>«"].join("\n");
+  const { dokazani, definicije } = citatiIzLeana(src);
+  assert.deepEqual([...dokazani], ["a+b=b+a", "m=n\\cdotM"]);
+  assert.deepEqual([...definicije], ["n=\\dfrac{m}{M}"]);
+});
+
+test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno obrazec generatorja", async () => {
+  const dir = path.join(import.meta.dirname, "..", "..", "lean", "Evklid", "Generatorji");
+  const obrazci = await obrazciGeneratorjev();
+  let n = 0;
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".lean"))) {
+    const { dokazani, definicije } = citatiIzLeana(fs.readFileSync(path.join(dir, f), "utf8"));
+    for (const c of [...dokazani, ...definicije]) {
+      n++;
+      assert.ok(obrazci.has(c), `${f}: »${c}« ni obrazec nobenega generatorja (tipkarska napaka?)`);
+    }
+  }
+  assert.ok(n > 0);
 });
