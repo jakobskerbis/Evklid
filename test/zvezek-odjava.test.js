@@ -114,18 +114,35 @@ test("odjava: stran, ki čaka na strežnik, gre pred odjavo nanj; brez povezave 
       await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "offline", null, { timeout: 15000 });
       assert.deepEqual(await naNapravi(p), [2]);
 
-      // Odjava, ko strani ni mogoče poslati: vprašanje; »Prekliči« pusti stran na napravi in učenca prijavljenega.
+      // Odjava brez povezave: obvestilo, brez vprašanja; učenec ostane prijavljen, stran ostane na napravi.
       await p.evaluate(() => document.querySelector('#view-me [data-go="account"]').click());
       await p.waitForSelector("#view-account:not([hidden]) #logout-btn", { timeout: 30000 });
       await p.click("#logout-btn");
-      for (let i = 0; i < 100 && !dialogi.length; i++) await p.waitForTimeout(100);
+      await p.waitForFunction((b) => document.querySelector("#toast:not([hidden])")?.textContent === b, SL["lock.offline"], { timeout: 20000 });
+      assert.deepEqual(dialogi, [], "brez povezave ni vprašanja");
+      assert.deepEqual(await naNapravi(p), [2], "stran ostane na napravi");
+
+      // Strežnik stran zavrne (ne povezava): vprašanje; »Prekliči« pusti stran na napravi in učenca prijavljenega.
+      await p.unroute("**/zvezek/*/strani/*");
+      await p.route("**/zvezek/*/strani/*", (r) => r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "x", code: "zvezek_neveljavno" }) }));
+      const dialog = p.waitForEvent("dialog", { timeout: 20000 });
+      await p.evaluate(() => document.querySelector("#logout-btn").click()); // obvestilo lahko prekriva gumb
+      await dialog;
       assert.deepEqual(dialogi, [SL["logout.zvezekUnsaved"].one.replace("{n}", "1")]);
+      await p.waitForTimeout(500);
       assert.equal(p.url().includes("odjava=1"), false, "brez potrditve ni odjave");
       assert.deepEqual(await naNapravi(p), [2], "stran ostane na napravi");
 
-      // Povezava je spet tu: odjava najprej pošlje stran, nato odjavi (brez vprašanja).
+      // Povezava je spet tu, aplikacija na novo naložena (zvezek ni odprt, shramba se naloži šele ob odjavi): odjava
+      // najprej pošlje stran, nato odjavi (brez vprašanja).
       await p.unroute("**/zvezek/*/strani/*");
-      await Promise.all([p.waitForURL(/odjava=1/, { timeout: 30000 }), p.click("#logout-btn")]);
+      await p.goto(base + "/");
+      await p.waitForFunction(() => !document.documentElement.hasAttribute("data-zacetek") && !!document.querySelector("#view-path:not([hidden]), #view-me"), null, { timeout: 60000 });
+      assert.equal(await p.evaluate(() => typeof globalThis.evklidZvezekPredOdjavo), "undefined", "shramba zvezka ni naložena");
+      await p.evaluate(() => (document.querySelector('#tabbar [data-view="me"]:not([hidden])') || document.querySelector('[data-view="me"]'))?.click());
+      await p.evaluate(() => document.querySelector('#view-me [data-go="account"]').click());
+      await p.waitForSelector("#view-account:not([hidden]) #logout-btn", { timeout: 30000 });
+      await Promise.all([p.waitForURL(/odjava=1/, { timeout: 30000 }), p.evaluate(() => document.querySelector("#logout-btn").click())]);
       assert.equal(dialogi.length, 1, "brez vprašanja");
       assert.deepEqual(napake, []);
     } finally {

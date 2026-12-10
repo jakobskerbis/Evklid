@@ -6,7 +6,7 @@ import { currentLang, currentRegion, deviceRegion, locale, t } from "./i18n-osno
 import { dateText } from "./datum.js";
 import { openProfileMenu } from "./profile-menu.js";
 import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay-ui.js";
-import { clearPrivate, checkOwner, endedSession, syncOffline } from "./offline.js";
+import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
 // Starševski račun: prijava, potrditev e-naslova, otroci s soglasjem, naročnina, priporočila.
@@ -316,6 +316,7 @@ export function openProfileLock(student, students = []) {
     const out = $(".lock-logout", box);
     submit(out, async () => {
       await sendQueued();
+      if (!(await zvezekPredOdjavo())) return;
       await logoutRequest();
       await finishLogout();
     });
@@ -1442,21 +1443,13 @@ async function sendQueued() {
   await Promise.race([send, new Promise((r) => setTimeout(r, 6000))]);
 }
 
-// Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179). Vrne
-// število strani, ki jih strežnik ni sprejel (odjava bi jih izbrisala z napravo). Zvezek, ki ni bil odprt: shramba se
-// naloži le, če baza na napravi obstaja.
+// Zvezek: strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179, public/offline.js). true = odjava sme
+// naprej; brez povezave obvestilo in ne; strani, ki jih strežnik ni sprejel, izgubi le s potrditvijo.
 async function zvezekPredOdjavo() {
-  try {
-    let poslji = globalThis.evklidZvezekPredOdjavo;
-    if (!poslji) {
-      const baze = await globalThis.indexedDB?.databases?.().catch(() => null);
-      if (!globalThis.indexedDB || (baze && !baze.some((b) => b.name === "evklid-zvezek"))) return 0;
-      poslji = (await import("./zvezek/shramba.js")).posljiPredOdjavo;
-    }
-    return await poslji();
-  } catch {
-    return 0;
-  }
+  const r = await zvezekPoslji();
+  if (!r.ostale) return true;
+  if (r.mreza) return (toast(t("lock.offline")), false);
+  return confirm(t("logout.zvezekUnsaved", { n: r.ostale }));
 }
 
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
@@ -1476,9 +1469,8 @@ export async function logout() {
   odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
   await sendQueued();
-  // Strani zvezka, ki jih strežnik ni sprejel (brez povezave …): brez potrditve odjava ne izbriše ničesar.
-  const zvezek = await zvezekPredOdjavo();
-  if (zvezek > 0 && !confirm(t("logout.zvezekUnsaved", { n: zvezek }))) {
+  // Strani zvezka, ki jih strežnik ni sprejel: brez potrditve odjava ne izbriše ničesar.
+  if (!(await zvezekPredOdjavo())) {
     odjavaTece = false;
     return;
   }

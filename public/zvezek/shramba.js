@@ -73,25 +73,36 @@ async function vrstaVse(predpona) {
   });
 }
 
-// Pred odjavo (public/account.js, AUDIT-179): odprte shrambe takoj pošljejo spremembe, ki čakajo na zamik, nato gre na
-// strežnik vsaka stran, ki je še na napravi (vseh profilov, ključ »profil:zvezek:stran«). Vrne število strani, ki jih
-// strežnik ni sprejel (brez povezave, polna stran, spor): odjava bi jih z napravo izbrisala. Največ »rok« ms.
-const odprte = new Set(); // izprazni() vsake odprte shrambe
+// Pred odjavo (public/account.js, AUDIT-179): odprte shrambe pošljejo svoje strani po svoji vrsti (zamik, čakajoče,
+// zavrnjene; spor različic shrani vsebino kot novo stran kot doslej), nato gre na strežnik vsaka druga stran, ki je še
+// na napravi (vseh profilov, ključ »profil:zvezek:stran«). Vrne { ostale: strani, ki jih strežnik ni sprejel (odjava
+// bi jih z napravo izbrisala), mreza: vse neuspele zaradi povezave }. Največ »rok« ms, polovica za odprte strani.
+const odprte = new Set(); // { predOdjavo, kljuci, mreza(kljuc) } vsake odprte shrambe
 export async function posljiPredOdjavo(rok = 8000) {
   const konec = Date.now() + rok;
   const ostane = () => Math.max(1, konec - Date.now());
-  const doRoka = (p) => Promise.race([p, new Promise((ok) => setTimeout(ok, ostane()))]);
-  await doRoka(Promise.all([...odprte].map((f) => f().catch(() => {}))));
-  for (const v of await vrstaVse("")) {
-    if (Date.now() >= konec) break;
+  const pocakaj = (p, ms) => Promise.race([p, new Promise((ok) => setTimeout(ok, ms))]);
+  const shrambe = [...odprte];
+  await pocakaj(Promise.all(shrambe.map((o) => o.predOdjavo().catch(() => {}))), rok / 2);
+  const odprtiKljuci = new Set(shrambe.flatMap((o) => o.kljuci()));
+  const mreza = new Set(); // ključi, ki niso šli zaradi povezave
+  const poslani = new Set(); // ključi, ki jih je poslala ta zanka (njen izid velja, ne stanje shrambe)
+  for (const v of (await pocakaj(vrstaVse(""), ostane())) || []) {
+    if (odprtiKljuci.has(v.kljuc) || Date.now() >= konec) continue;
     const [profil, zid, sid] = String(v.kljuc).split(":");
+    poslani.add(v.kljuc);
     try {
       const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ostane()) : undefined;
       const res = await fetch(`/api/students/${profil}/zvezek/${zid}/strani/${sid}`, { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vsebina: v.vsebina, razlicica: v.razlicica }), signal });
       if (res.ok) await vrstaBrisi(v.kljuc);
-    } catch {}
+      else if (res.status === 503 && res.headers?.get?.("X-Offline")) mreza.add(v.kljuc);
+    } catch {
+      mreza.add(v.kljuc);
+    }
   }
-  return (await vrstaVse("")).length;
+  const ostale = (await pocakaj(vrstaVse(""), 2000)) || [];
+  const zaradiMreze = (k) => (poslani.has(k) ? mreza.has(k) : shrambe.some((o) => o.mreza(k)));
+  return { ostale: ostale.length, mreza: ostale.length > 0 && ostale.every((v) => zaradiMreze(v.kljuc)) };
 }
 globalThis.evklidZvezekPredOdjavo = posljiPredOdjavo;
 
@@ -259,7 +270,19 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   };
   addEventListener("online", poskusi);
   ponovno = setInterval(poskusi, 15000);
-  odprte.add(izprazni);
+  // Pred odjavo: zamik takoj, čakajoče in zavrnjene odprte strani znova (po vrsti, z njihovo različico).
+  const zaOdjavo = {
+    async predOdjavo() {
+      for (const sid of [...caka.keys(), ...zavrnjene.keys()]) {
+        const z = zive.get(sid);
+        if (z && !cakajo.has(sid)) shraniZdaj(z.zid, z.stran);
+      }
+      await izprazni();
+    },
+    kljuci: () => [...zive.values()].map((z) => kljuc(z.zid, z.stran.id)),
+    mreza: (k) => [...caka].some(([sid, zid]) => kljuc(zid, sid) === k),
+  };
+  odprte.add(zaOdjavo);
 
   return {
     seznam: () => klic(""),
@@ -342,7 +365,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     zapri() {
       removeEventListener("online", poskusi);
       clearInterval(ponovno);
-      odprte.delete(izprazni);
+      odprte.delete(zaOdjavo);
     },
   };
 }
