@@ -67,10 +67,15 @@ export function seal(text) {
 // da stisniti, zato stisnemo pred šifriranjem: poteze zvezka (JSON s celimi števili) se stisnejo ~3-krat (meritev niti
 // Zvezka na sintetičnem rokopisu, 150–1.500 potez: 3,0–3,4×). »!« ni znak base64, zato se ne zamenja s starim zapisom.
 // Isti prefiks enc1: velja za šifrirano (isEncrypted, statistika, menjava ključa). Starejša različica strežnika
-// stisnjenega zapisa ne prebere (vrne nadomestno besedilo): pisanje stisnjenih zapisov naj se vklopi šele, ko je ta
-// različica na produkciji in se nanjo ne bo vračalo.
+// stisnjenega zapisa ne prebere (vrne nadomestno besedilo, glej AAD_STISNJENO): pisanje stisnjenih zapisov naj se vklopi
+// šele, ko je ta različica na produkciji in se nanjo ne bo vračalo. Ne za polja z dopolnjeno dolžino (sealFlag, t.pad):
+// stiskanje bi dolžino spet razkrilo. Samo za zapise, v katere tretji ne more ponavljajoče vrivati besedila (dolžina
+// stisnjenega zapisa je odvisna od vsebine).
 const STISNJENO = "!";
 export const NAJVEC_RAZSIRJENO = 2 * 1024 * 1024; // zaščita pred »bombo«: pokvarjen ali podtaknjen zapis ne razširi čez 2 MB
+// Oblika je vezana v GCM (dodatni overjeni podatki): starejši strežnik (ki »!« pri base64 preskoči) ali zapis z odstranjenim
+// »!« pade na preverjanju in vrne nadomestno besedilo, namesto da bi stisnjene bajte vrnil kot besedilo (pregled 1).
+const AAD_STISNJENO = Buffer.from("enc1!deflate-raw");
 
 export const jeStisnjeno = (v) => isEncrypted(v) && v[PREFIX.length + 9] === STISNJENO;
 
@@ -80,8 +85,11 @@ export function sealStisnjeno(text) {
   const k = keys();
   const s = String(text);
   if (!k || isEncrypted(s)) return s;
+  // Česar unseal ne bi znal razširiti (nad mejo), ostane navaden zapis: nikoli zapisa, ki ga ni mogoče prebrati.
+  if (Buffer.byteLength(s, "utf8") > NAJVEC_RAZSIRJENO) return seal(s);
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv("aes-256-gcm", k.key, iv);
+  c.setAAD(AAD_STISNJENO);
   const body = Buffer.concat([c.update(zlib.deflateRawSync(Buffer.from(s, "utf8"))), c.final()]);
   return `${PREFIX}${k.id}:${STISNJENO}${Buffer.concat([iv, c.getAuthTag(), body]).toString("base64")}`;
 }
@@ -97,6 +105,7 @@ export function unseal(value, fallback = UNREADABLE) {
     const raw = Buffer.from(value.slice(PREFIX.length + 9 + (stisnjeno ? 1 : 0)), "base64");
     if (raw.length < 28) return fallback;
     const d = crypto.createDecipheriv("aes-256-gcm", key, raw.subarray(0, 12));
+    if (stisnjeno) d.setAAD(AAD_STISNJENO);
     d.setAuthTag(raw.subarray(12, 28));
     const odprto = Buffer.concat([d.update(raw.subarray(28)), d.final()]);
     return (stisnjeno ? zlib.inflateRawSync(odprto, { maxOutputLength: NAJVEC_RAZSIRJENO }) : odprto).toString("utf8");

@@ -70,8 +70,14 @@ test("I-02: brez ključa ostane besedilo nespremenjeno (kot seal); stari zapisi 
 
 test("I-02: pokvarjen ali »bomba« zapis ne razširi čez mejo in ne sesuje strežnika (nadomestno besedilo)", () => {
   zKljucem(newKey(), () => {
-    const velik = "a".repeat(NAJVEC_RAZSIRJENO + 1);
-    const z = sealStisnjeno(velik);
+    // »Bomba«: veljavno šifriran in overjen zapis (s ključem), ki bi se razširil čez mejo.
+    const key = Buffer.from(process.env.EVKLID_DATA_KEY, "base64");
+    const kid = crypto.createHash("sha256").update(key).digest("hex").slice(0, 8);
+    const iv0 = crypto.randomBytes(12);
+    const c0 = crypto.createCipheriv("aes-256-gcm", key, iv0);
+    c0.setAAD(Buffer.from("enc1!deflate-raw"));
+    const b0 = Buffer.concat([c0.update(zlib.deflateRawSync(Buffer.alloc(NAJVEC_RAZSIRJENO + 1, 97))), c0.final()]);
+    const z = `${PREFIX}${kid}:!${Buffer.concat([iv0, c0.getAuthTag(), b0]).toString("base64")}`;
     assert.ok(z.length < 20_000, "stisnjeno je majhno");
     assert.equal(unseal(z), UNREADABLE);
     assert.equal(unseal(z, null), null);
@@ -81,14 +87,12 @@ test("I-02: pokvarjen ali »bomba« zapis ne razširi čez mejo in ne sesuje str
     const ok = sealStisnjeno("zvezek");
     const pokvarjen = ok.slice(0, -4) + (ok.at(-4) === "A" ? "B" : "A") + ok.slice(-3);
     assert.equal(unseal(pokvarjen, null), null);
-    // Šifrirano, a ne stisnjeno, z oznako »!«: razširitev pade, ne sesuje.
-    const k = process.env.EVKLID_DATA_KEY;
-    const key = Buffer.from(k, "base64");
-    const id = crypto.createHash("sha256").update(key).digest("hex").slice(0, 8);
+    // Overjeno šifrirano z oznako »!«, a vsebina ni deflate: razširitev pade, ne sesuje.
     const iv = crypto.randomBytes(12);
     const c = crypto.createCipheriv("aes-256-gcm", key, iv);
+    c.setAAD(Buffer.from("enc1!deflate-raw"));
     const body = Buffer.concat([c.update(Buffer.from("ni deflate")), c.final()]);
-    assert.equal(unseal(`${PREFIX}${id}:!${Buffer.concat([iv, c.getAuthTag(), body]).toString("base64")}`, null), null);
+    assert.equal(unseal(`${PREFIX}${kid}:!${Buffer.concat([iv, c.getAuthTag(), body]).toString("base64")}`, null), null);
     assert.ok(zlib.deflateRawSync(Buffer.from("x")).length > 0);
   });
 });
@@ -110,5 +114,33 @@ test("I-02: menjava ključa ohrani stisnjen zapis stisnjen in berljiv brez stare
     assert.ok(!jeStisnjeno(r.ime), "navaden ostane navaden");
     const st = encryptionStats(db).find((x) => x.table === "zvezek_elementi");
     assert.equal(st.oldKey + st.unreadable + st.plain, 0, JSON.stringify(st));
+  });
+});
+
+test("I-02: oblika je overjena: dešifriranje brez oznake (starejši strežnik, odstranjen »!«) vrne nadomestno besedilo, ne stisnjenih bajtov", () => {
+  zKljucem(newKey(), () => {
+    const json = stran(200, 3);
+    const z = sealStisnjeno(json);
+    // Odstranjen »!«: unseal ga obravnava kot navaden zapis.
+    const brez = z.slice(0, PREFIX.length + 9) + z.slice(PREFIX.length + 10);
+    assert.equal(unseal(brez, null), null);
+    // Starejši unseal (brez AAD in brez razširitve), kot na origin/main: base64 preskoči »!«, GCM mora pasti.
+    const key = Buffer.from(process.env.EVKLID_DATA_KEY, "base64");
+    const raw = Buffer.from(z.slice(PREFIX.length + 9), "base64");
+    const d = crypto.createDecipheriv("aes-256-gcm", key, raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    assert.throws(() => Buffer.concat([d.update(raw.subarray(28)), d.final()]), /authenticate/);
+  });
+});
+
+test("I-02: besedilo nad mejo razširitve se zapiše navadno (seal), da ga je vedno mogoče prebrati", () => {
+  zKljucem(newKey(), () => {
+    const velik = "c".repeat(NAJVEC_RAZSIRJENO + 10);
+    const z = sealStisnjeno(velik);
+    assert.equal(jeStisnjeno(z), false);
+    assert.equal(unseal(z), velik);
+    const vecbajtni = "č".repeat(NAJVEC_RAZSIRJENO / 2 + 1); // pod mejo v znakih, nad mejo v bajtih UTF-8
+    assert.equal(jeStisnjeno(sealStisnjeno(vecbajtni)), false);
+    assert.equal(unseal(sealStisnjeno(vecbajtni)), vecbajtni);
   });
 });
