@@ -8,8 +8,8 @@
   - Koda sodbo pozna pri približno petini korakov iz naborov.
   - Ko jo pozna in jo model prezre, zahteva ponovni odgovor (30 od 372 klicev).
   - Če model sodbo prezre tudi v ponovnem odgovoru, učenec skoraj nikoli ne vidi opombe. Opombo ustavi varovalo `verdictNoteSafe` (`server/sodba-koraka.js`, datoteka seje kalkulatorja). Razlogi v 26 takih primerih (razčlenitev z instrumentirano kopijo pri neodvisnem pregledu):
-    - 17: naloga ni prepoznana vnaprej (`taskModified` ob `pre = null`), kar velja za vsako sodbo SymPy v pogovoru;
-    - 6: prejšnje vprašanje inštruktorja je navodilo ali vprašanje, daljše od 6 besed;
+    - 18: naloga ni prepoznana vnaprej (`taskModified` ob `pre = null`), kar velja za vsako sodbo SymPy v pogovoru;
+    - 5: prejšnje vprašanje inštruktorja je navodilo ali vprašanje, daljše od 6 besed;
     - 2: korak ni gola trditev;
     - 1: pogovor je predolg.
   - Zaščita je zato v praksi odvisna od tega, ali pravi model upošteva skrito opombo.
