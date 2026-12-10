@@ -106,10 +106,13 @@ export function pocistiStare(dbFile, now = new Date()) {
     }
   const dir = path.dirname(path.resolve(dbFile));
   const leftover = (x) => x.startsWith(`${path.basename(dbFile)}.pred-obnovo-`) || /^obnovi\.db\.(potekla|pokvarjena)$/.test(x);
+  // -wal in -shm shranjene baze gresta skupaj z njo (po roku baze), nikoli prej ali pozneje: sama -wal brez baze bi bila
+  // videti kot prekinjena obnova (popraviStaroPrekinitev). Brez baze ju pobriše njun lastni rok.
+  const delBaze = (x) => /-(wal|shm)$/.test(x) && fs.existsSync(path.join(dir, x.slice(0, -4)));
   if (fs.existsSync(dir))
     for (const x of fs.readdirSync(dir))
-      if (leftover(x) && now - fs.statSync(path.join(dir, x)).mtimeMs > SAVED_DAYS * 24 * HOUR) {
-        fs.rmSync(path.join(dir, x), { force: true });
+      if (leftover(x) && fs.existsSync(path.join(dir, x)) && !delBaze(x) && now - fs.statSync(path.join(dir, x)).mtimeMs > SAVED_DAYS * 24 * HOUR) {
+        for (const ext of ["-wal", "-shm", ""]) fs.rmSync(path.join(dir, x + ext), { force: true }); // -wal pred bazo: nikoli sama -wal
         n++;
       }
   // Seznam izbrisov: zapisi, starejši od IZBRISI_DNI, se pobrišejo tudi brez novih izbrisov in brez R2. Pokvarjene
@@ -200,44 +203,211 @@ export function startBackups(db, dbFile, { scheduler = true, log = console, now 
   return { status, run };
 }
 
-// Baza z -wal in -shm se premakne skupaj; najprej -wal/-shm, da stara WAL nikoli ne ostane ob novi bazi.
-function moveDb(from, to) {
-  for (const ext of ["-wal", "-shm"]) if (fs.existsSync(from + ext)) fs.renameSync(from + ext, to + ext);
-  if (fs.existsSync(from)) fs.renameSync(from, to);
+// --- obnova ob zagonu (DATA-001): dnevnik korakov, da se prekinjena obnova varno nadaljuje ---
+// Obnova zamenja tri datoteke (baza, -wal, -shm) z eno (obnovi.db). Preimenovanje posamezne datoteke je atomarno, zaporedje
+// ni. Zato pred prvim premikom zapišemo dnevnik <baza>.obnova.json (tmp + fsync + rename + fsync mape) s fazo in imenom
+// shranjene baze. Če se proces ustavi med koraki (SIGKILL, izpad), naslednji zagon prebere dnevnik in obnovo dokonča, ne
+// glede na rok obnovi.db (sicer bi potekla obnova pustila bazo brez -wal ali brez baze in strežnik bi ustvaril prazno).
+// Faze: »shranjujem« (stara baza z -wal in -shm gre v .pred-obnovo-*) → »postavljam« (obnovi.db na mesto baze) →
+// »koncano« (shranjena baza brez fotografij pilota, dnevnik se pobriše). Noben korak ne prepiše ali pobriše obstoječe baze.
+const DELI = ["", "-wal", "-shm"];
+export const dnevnikObnove = (dbFile) => `${path.resolve(dbFile)}.obnova.json`;
+
+// fsync mape: preimenovanje je trajno šele, ko je zapisan vnos mape (Windows tega ne podpira; tam ne naredi nič).
+function fsyncMapo(dir) {
+  let fd;
+  try {
+    fd = fs.openSync(dir, "r");
+    fs.fsyncSync(fd);
+  } catch {
+    // ni podprto
+  } finally {
+    if (fd != null) fs.closeSync(fd);
+  }
+}
+
+function pisiDnevnik(dbFile, zapis) {
+  const f = dnevnikObnove(dbFile);
+  const fd = fs.openSync(`${f}.tmp`, "w");
+  try {
+    fs.writeSync(fd, JSON.stringify(zapis));
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
+  fs.renameSync(`${f}.tmp`, f);
+  fsyncMapo(path.dirname(f));
+}
+
+function beriDnevnik(dbFile) {
+  const f = dnevnikObnove(dbFile);
+  if (!fs.existsSync(f)) return null;
+  const z = JSON.parse(fs.readFileSync(f, "utf8")); // pokvarjen dnevnik ustavi zagon: ugibanje bi lahko izgubilo podatke
+  if (!z || typeof z.saved !== "string" || !["shranjujem", "postavljam", "vracam", "koncano"].includes(z.faza)) throw new Error(`${path.basename(f)} ni veljaven dnevnik obnove`);
+  if (path.dirname(path.resolve(z.saved)) !== path.dirname(path.resolve(dbFile))) throw new Error(`${path.basename(f)}: shranjena baza ni v mapi baze`);
+  return z;
+}
+
+// Premakne datoteko le, če cilj še ne obstaja (nikoli ne prepiše podatkov).
+function premakni(from, to) {
+  if (!fs.existsSync(from)) return false;
+  if (fs.existsSync(to)) throw new Error(`obnova: ${path.basename(to)} že obstaja, ${path.basename(from)} ostane na mestu`);
+  fs.renameSync(from, to);
+  return true;
+}
+
+// Ostanek -wal ali -shm na mestu baze, preden pride nova baza: nova baza s tujo WAL bi bila pokvarjena. Ne pobrišemo ga,
+// ampak umaknemo z imenom, ki ga pocistiStare po roku pobriše (.pred-obnovo-…-sirota-wal).
+function umakniSirote(dbFile, saved, log) {
+  for (const ext of ["-wal", "-shm"])
+    if (fs.existsSync(dbFile + ext)) {
+      const kam = `${saved}-sirota${ext}-${Date.now()}`;
+      fs.renameSync(dbFile + ext, kam);
+      const t = new Date();
+      fs.utimesSync(kam, t, t); // rok hrambe (pocistiStare) teče od umika, ne od zadnjega pisanja
+      log.error?.(`[evklid] obnova: ${path.basename(dbFile + ext)} brez baze umaknjena v ${path.basename(kam)}`);
+    }
+}
+
+// Stara različica (brez dnevnika) je najprej premaknila -wal in -shm, nato bazo. Prekinitev vmes je pustila bazo na mestu,
+// njeno -wal (s potrjenimi zapisi) pa ob najnovejši .pred-obnovo-* brez baze. Vrnemo ju k bazi, ki ji pripadata.
+function popraviStaroPrekinitev(dbFile, log) {
+  const dir = path.dirname(path.resolve(dbFile));
+  const re = new RegExp(`^${reEsc(path.basename(dbFile))}\\.pred-obnovo-[\\dT-]+Z-wal$`);
+  const sirote = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => re.test(n)).sort() : [];
+  const zadnja = sirote.at(-1) && path.join(dir, sirote.at(-1).slice(0, -4));
+  if (!zadnja || fs.existsSync(zadnja) || !fs.existsSync(dbFile) || fs.existsSync(`${dbFile}-wal`)) return;
+  // Samo, če ta obnova res ni dokončana: obnovi.db je še tu in je bila pripravljena pred začetkom obnove (čas v imenu).
+  // Sicer je -wal tuja (baza je od takrat že tekla ali je bila shranjena baza pobrisana pred svojo -wal) in bi bazo prepisala.
+  const src = restoreFile(dbFile);
+  const cas = Date.parse(sirote.at(-1).slice(`${path.basename(dbFile)}.pred-obnovo-`.length, -4).replace(/T(\d\d)-(\d\d)-(\d\d)-(\d+)Z$/, "T$1:$2:$3.$4Z"));
+  if (!fs.existsSync(src) || !(fs.statSync(src).mtimeMs <= cas)) return;
+  for (const ext of ["-wal", "-shm"]) if (fs.existsSync(zadnja + ext) && !fs.existsSync(dbFile + ext)) fs.renameSync(zadnja + ext, dbFile + ext);
+  fsyncMapo(dir);
+  log.error?.(`[evklid] prekinjena obnova stare različice: ${path.basename(zadnja)}-wal vrnjena k bazi`);
+}
+
+// Korak obnove; testi z njim simulirajo prekinitev procesa na vsaki stopnji (test/varnost/obnova-prekinitev.test.js).
+const KORAKI = new Set(["dnevnik", "shranjeno-", "shranjeno-wal", "shranjeno-shm", "faza-postavljam", "sirote", "postavljeno", "faza-vracam", "vrnjeno-", "vrnjeno-wal", "vrnjeno-shm", "faza-koncano", "brez-fotografij"]);
+
+function izvedi(dbFile, z, src, log, korak) {
+  const dir = path.dirname(path.resolve(dbFile));
+  if (z.faza === "shranjujem") {
+    for (const ext of DELI) if (premakni(dbFile + ext, z.saved + ext)) korak(`shranjeno${ext || "-"}`);
+    fsyncMapo(dir);
+    z = { ...z, faza: "postavljam" };
+    pisiDnevnik(dbFile, z);
+    korak("faza-postavljam");
+  }
+  if (z.faza === "postavljam") {
+    if (fs.existsSync(src)) {
+      umakniSirote(dbFile, z.saved, log);
+      korak("sirote");
+      premakni(src, dbFile);
+      fsyncMapo(dir);
+      korak("postavljeno");
+    } else if (!fs.existsSync(dbFile)) {
+      // obnovi.db je izginila pred postavitvijo: vrnemo shranjeno bazo, da ne nastane prazna. Lastna faza v dnevniku, da
+      // druga prekinitev med vračanjem ne pusti baze brez njene -wal.
+      umakniSirote(dbFile, z.saved, log);
+      z = { ...z, faza: "vracam" };
+      pisiDnevnik(dbFile, z);
+      korak("faza-vracam");
+    }
+    if (z.faza === "postavljam") {
+      z = { ...z, faza: "koncano" };
+      pisiDnevnik(dbFile, z);
+      korak("faza-koncano");
+    }
+  }
+  if (z.faza === "vracam") {
+    for (const ext of DELI) if (premakni(z.saved + ext, dbFile + ext)) korak(`vrnjeno${ext || "-"}`);
+    fsyncMapo(dir);
+    fs.rmSync(dnevnikObnove(dbFile), { force: true });
+    fsyncMapo(dir);
+    log.error?.("[evklid] obnova preklicana: obnovi.db je izginila; prejšnja baza je spet na mestu");
+    return { restored: false, reason: "kopija izginila" };
+  }
+  // Shranjena baza (za razveljavitev obnove) brez fotografij pilota: »ne gredo v naše varnostne kopije« (B4 P2-3).
+  // Ponovljivo: ob prekinitvi se ponovi.
+  if (fs.existsSync(z.saved))
+    try {
+      withoutPilotPhotos(z.saved);
+      korak("brez-fotografij");
+    } catch (err) {
+      if (err?.prekinitev) throw err;
+      log.error?.(`[evklid] fotografij pilota iz shranjene baze ni bilo mogoče odstraniti: ${err.message}`);
+    }
+  fs.rmSync(dnevnikObnove(dbFile), { force: true });
+  fsyncMapo(dir);
+  return { restored: true, saved: fs.existsSync(z.saved) ? z.saved : null };
 }
 
 /**
  * Ob zagonu strežnika, pred odprtjem baze: če čaka obnovi.db (scripts/obnovi-kopijo.js) in ni starejša od 1 ure,
  * jo postavi na mesto baze. Trenutna baza (z -wal in -shm) se preimenuje v <baza>.pred-obnovo-<čas>.
  * Starejša ali pokvarjena obnovi.db se ne uporabi (preimenuje se v .potekla oz. .pokvarjena).
+ * Prekinjeno obnovo (dnevnik <baza>.obnova.json) najprej dokonča. Vrže napako, kadar bi zagon odprl napačno ali prazno
+ * bazo (pokvarjen dnevnik, baze ni, ostala pa je shranjena baza prekinjene obnove brez dnevnika): strežnik se takrat ne
+ * zažene, podatki ostanejo nedotaknjeni (navodila v docs/obnova.md »Prekinjena obnova«).
  */
-export function applyPendingRestore(dbFile, { log = console, now = new Date() } = {}) {
+export function applyPendingRestore(dbFile, { log = console, now = new Date(), _korak } = {}) {
   if (!dbFile || dbFile === ":memory:") return null;
-  pocistiStare(dbFile, now);
+  const korak = (ime) => {
+    if (!KORAKI.has(ime)) throw new Error(`neznan korak obnove ${ime}`);
+    _korak?.(ime);
+  };
   const src = restoreFile(dbFile);
-  if (!fs.existsSync(src)) return null;
+  const z = beriDnevnik(dbFile);
+  if (z) {
+    log.error?.(`[evklid] prekinjena obnova (faza ${z.faza}) se nadaljuje`);
+    const r = izvedi(dbFile, z, src, log, korak);
+    if (r.restored) log.info?.(`[evklid] prekinjena obnova dokončana; prejšnja baza je v ${path.basename(z.saved)}`);
+    return { ...r, nadaljevana: true };
+  }
+  pocistiStare(dbFile, now);
+  popraviStaroPrekinitev(dbFile, log);
+  // Baze ni, shranjena baza prejšnje obnove pa je: obnova stare različice (brez dnevnika) je bila prekinjena med
+  // premikom stare baze in postavitvijo nove. Prazne baze ne ustvarimo; veljavna obnovi.db jo lahko še dokonča.
+  const brezBaze = !fs.existsSync(dbFile) && savedBeforeRestore(dbFile).length > 0;
+  const ustavi = () => {
+    throw new Error(
+      `[evklid] baze ${path.basename(dbFile)} ni, ostala pa je ${path.basename(savedBeforeRestore(dbFile)[0])} (prekinjena obnova?): strežnik se ne zažene, da ne ustvari prazne baze. Preimenuj jo (z -wal in -shm) nazaj v ${path.basename(dbFile)}: docs/obnova.md »Prekinjena obnova«.`,
+    );
+  };
+  if (!fs.existsSync(src)) {
+    if (brezBaze) ustavi();
+    return null;
+  }
   if (now - fs.statSync(src).mtimeMs > RESTORE_TTL_MS) {
+    if (brezBaze) ustavi();
     fs.renameSync(src, `${src}.potekla`);
     log.error?.("[evklid] obnova ni uporabljena: pripravljena je bila pred več kot 1 uro (obnovi.db.potekla)");
     return { restored: false, reason: "potekla" };
   }
   const ok = checkFile(src);
   if (ok !== "ok") {
+    if (brezBaze) ustavi();
     fs.renameSync(src, `${src}.pokvarjena`);
     log.error?.(`[evklid] obnova preklicana, kopija ni cela (${ok}); premaknjena v obnovi.db.pokvarjena`);
     return { restored: false, reason: ok };
   }
-  const saved = `${dbFile}.pred-obnovo-${now.toISOString().replace(/[:.]/g, "-")}`;
-  moveDb(dbFile, saved);
-  // Shranjena baza (za razveljavitev obnove) brez fotografij pilota: »ne gredo v naše varnostne kopije« (B4 P2-3).
-  try {
-    withoutPilotPhotos(saved);
-  } catch (err) {
-    log.error?.(`[evklid] fotografij pilota iz shranjene baze ni bilo mogoče odstraniti: ${err.message}`);
+  // obnovi.db je ena datoteka (VACUUM INTO); če ima vseeno -wal, ga najprej zapišemo vanjo, da gre na mesto cela.
+  if (fs.existsSync(`${src}-wal`)) {
+    const d = new DatabaseSync(src);
+    try {
+      d.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+    } finally {
+      d.close();
+    }
   }
-  fs.renameSync(src, dbFile);
-  log.info?.(`[evklid] baza obnovljena iz kopije; prejšnja je v ${path.basename(saved)}`);
-  return { restored: true, saved };
+  const saved = `${dbFile}.pred-obnovo-${now.toISOString().replace(/[:.]/g, "-")}`;
+  const zapis = { v: 1, faza: "shranjujem", saved: path.resolve(saved), at: now.toISOString() };
+  pisiDnevnik(dbFile, zapis);
+  korak("dnevnik");
+  const r = izvedi(dbFile, zapis, src, log, korak);
+  if (r.restored) log.info?.(`[evklid] baza obnovljena iz kopije; prejšnja je v ${path.basename(saved)}`);
+  return r.restored ? { restored: true, saved } : r;
 }
 
 // --- seznam izbrisov (docs/izbris-izvoz.md »Varnostne kopije«) ---
