@@ -8,7 +8,7 @@ import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca, dvoumenKoren } from "./naloga.js";
 import { TUTOR_NEVTRALNE, neizracunano, dvoumnoDeljenje } from "./sodba-oblika.js";
 
 export const resitevNalogeOn = () => process.env.EVKLID_RESITEV_NALOGE === "1";
@@ -157,7 +157,11 @@ function tutorDopusca(tutor, x) {
 // različne in po vrsti, več rešitev v ločenih vrsticah le z oznakami (»x = 2\nx = 3« je lahko popravek)
 function koncnaOblika(kon, x) {
   const vrednosti0 = kon.flatMap((u) => u.vrsta === "=" ? [u.v] : u.v.split(/[<>≤≥]/).map((d) => d.trim()).filter((d) => d && d !== x));
-  const vrednosti = vrednosti0;
+  // »\sqrt{9}«, »sqrt(9)« kot »√(9)«; »\pm«, »\cdot« (40. pregled)
+  const vrednosti = vrednosti0.map((v) => v.replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)").replace(/sqrt\s*\(/g, "√(").replace(/\\pm/g, "±").replace(/\\cdot/g, "·"));
+  // produkt z oklepajem (»3·(-2)«), potenca z negativnim ali e (»2^(-1)«, »e^(ln 5)«, »exp(0)«), logaritem korena, oklepaj okoli
+  // celote (»(5)«, »-(3)«): ni končna oblika (40. pregled)
+  if (vrednosti.some((v) => /[·*×]\s*\(|\)\s*[·*×(]|\^\s*\(?\s*[-−]|(?<![a-z])e\s*\^|exp\s*\(|(?:ln|log|lg)\s*\(?\s*(?:√|e(?![a-z]))|^\s*[-−+]?\s*\(.*\)\s*$|\)\s*\^/.test(v.trim()))) return false;
   if (vrednosti.some((v) => /\(\s*-?\d+(?:[.,]\d+)?\s*[-+*/·]\s*\d/.test(v))) return false;
   if (vrednosti.some((v) => neizracunano(v) || /[.,]\d*0$|^\+/.test(v.trim()) || /\(.*\)\s*\/|\/\s*1(?!\d)|\d\s*\/\s*\d+\s*$/.test(v) && neizracunano(v))) return false;
   if (vrednosti.some((v) => /√\s*\d+/.test(v) && [...v.matchAll(/√\s*\(?\s*(\d+)/g)].some((m) => Number.isInteger(Math.sqrt(+m[1]))))) return false;
@@ -213,7 +217,7 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   const nal = relacijaNaloge(naloga);
   if (!nal || !tutorDopusca(tutor, nal.x)) return null;
   // »2^2x = 16« (2^(2x) ali 4x?), tisočice s piko: brez sodbe (35. pregled)
-  if (dvoumnaPotenca(naloga) || dvoumnaPotenca(text) || /\d\.\d{3}(?!\d)/.test(`${naloga} ${text}`)) return null;
+  if (dvoumnaPotenca(naloga) || dvoumnaPotenca(text) || dvoumenKoren(naloga) || dvoumenKoren(text) || /\d\.\d{3}(?!\d)/.test(`${naloga} ${text}`)) return null;
   // »x = ln7/2 ≈ 0,973«: približek za točnim zapisom odpade
   const priblizek = /[≈≐]/.test(String(text));
   const t = navaden(text).replace(/([^\s≈≐])\s*(?:≈|≐)\s*-?\d+(?:[.,]\d+)?(?=\s*(?:$|\n|;|,\s))/g, "$1");

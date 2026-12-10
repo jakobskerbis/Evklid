@@ -117,3 +117,11 @@ test("39. pregled: inštruktorjeva enačba ali podatek brez »$«: drug izraz, b
   assert.equal(await sodi("a5 = 15", "V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a5.", "Kaj pa, ko je d = 3? Koliko je a5?"), null);
   assert.equal(await sodi("f(3) = 2", "Dana je funkcija f(x) = √x + 1. Izračunaj f(3)."), null);
 });
+
+test("40. pregled: inštruktor opisno spremeni podatek ali funkcijo: brez zavrnitve; nedokončana oblika ni potrjena", { skip }, async () => {
+  const n = "V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a10.";
+  for (const p of ["Kaj pa, če bi bila razlika 4? Koliko bi bil potem a10?", "Kaj pa, če je $d = 3$?", "Naj bo razlika za dve večja. Koliko je a10?"])
+    assert.equal(await sodi("a10 = 39", n, p), null, p);
+  assert.equal((await sodi("a10 = 39", n, "Koliko je $a_{10}$?"))?.wrong, true);
+  assert.notEqual((await sodi("f'(x) = 3x^2 - sqrt(4)", "Odvajaj f(x) = x^3 - 2x."))?.status, "pravilno");
+});

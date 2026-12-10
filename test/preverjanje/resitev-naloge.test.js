@@ -93,3 +93,9 @@ test("39. pregled: neizračunan logaritem in deljenje z negativnim nista končna
     ["x = -6/-3", "Reši -3x = -6"], ["x = -6/(-3)", "Reši -3x = -6"], ["x < 6/-2", "Reši -2x > 6"]])
     assert.notEqual((await sodi(t, n))?.status, "pravilno", t);
 });
+
+test("40. pregled: »sqrt(9)«, »3·(-2)«, »e^(ln 5)«, »(sqrt(3))^2« niso končna rešitev", { skip }, async () => {
+  for (const [t, n] of [["x = sqrt(9)", "Reši enačbo x - 3 = 0."], ["$x = \\sqrt{9}$", "Reši enačbo x - 3 = 0."], ["x = 3·(-2)", "Reši enačbo x + 6 = 0."],
+    ["x = e^(ln 5)", "Reši enačbo x - 5 = 0."], ["x = (sqrt(3))^2", "Reši enačbo x - 3 = 0."]])
+    assert.notEqual((await sodi(t, n))?.status, "pravilno", t);
+});

@@ -6,7 +6,7 @@ import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno, dvoumenKoren } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
 import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
 
@@ -71,10 +71,13 @@ function relacija(del) {
   const [l, op, d] = z.split(/(<=|>=|=|<|>)/).map((u) => u?.trim());
   const sama = (u) => u === x;
   const stevilo = (u) => !!u && !new RegExp(`(?<![a-z])${x}(?![a-z])`).test(u);
-  const prosta = z.split(/<=|>=|=|<|>/).length === 2 && ((sama(l) && stevilo(d)) || (sama(d) && stevilo(l)));
+  // dvojna neenačba s števili (»-1 < x < 0«) je tudi rešena oblika (40. pregled)
+  const tri = z.split(/(<=|>=|<|>)/).map((u) => u?.trim());
+  const dvojna = tri.length === 5 && !/=(?!<|>)/.test(z.replace(/<=|>=/g, "")) && stevilo(tri[0]) && sama(tri[2]) && stevilo(tri[4]);
+  const prosta = dvojna || (z.split(/<=|>=|=|<|>/).length === 2 && ((sama(l) && stevilo(d)) || (sama(d) && stevilo(l))));
   // zapis operacije kot nedokončan račun na desni (»2x + 3 = 7 − 3«): brez sodbe (37. pregled)
   if (!prosta && /^[-−]?[\d.,]+\s+[-−+]\s*[\d.,]+$/.test(String(d))) return null;
-  return { s: s.trim(), z, x, prosta, enacba: op === "=", ime };
+  return { s: s.trim(), z, x, prosta, dvojna, enacba: op === "=", ime };
 }
 
 /**
@@ -85,7 +88,7 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
   // sporočilo z nalogo (»Reši 2x = 6 in 3x = 12«): zapisi so lahko ločene naloge, ne izpeljava
   // »x = 2, 3«, »x = 3 in -3« (več vrednosti za enim »=«), »x = 2 x = 3«, »x = 2 / x = 3«, tisočice s piko (»1.200«),
   // »2^2x«: brez sodbe (35. pregled)
-  if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−]?\d+(?:[.,]\d+)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma)\s+)[-−]?\d|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga)) return null;
+  if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−]?\d+(?:[.,]\d+)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma)\s+)[-−]?\d|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga) || dvoumenKoren(t) || dvoumenKoren(naloga)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
   // ločilo pred zapisom (»,«, »in«, »\n«, »torej« …) ostane v loc
@@ -136,6 +139,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     if (!a.enacba && !b.enacba && /^(?:,|in|ter|;)$/.test(b.loc || "") && (!b.prosta || !linearna(pa))) continue;
     // pogoj v novi vrstici (»x − 1 > 0\nx ≤ 4«): linearna prva s pozitivnim koeficientom in rešena oblika v drugi smeri ni
     // prehod (napačen obrat znaka pri negativnem koeficientu ostane napaka; 38. pregled)
+    // linearna neenačba se reši v eno mejo; dvojna za njo je presek z drugim pogojem (40. pregled)
+    if (!a.enacba && b.dvojna && linearna(pa)) continue;
     if (!a.enacba && !b.enacba && b.prosta && linearna(pa)) {
       const ux = (u, t) => value(u.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`));
       const k = ux(pa, 1) - ux(pa, 0) - (ux(qa, 1) - ux(qa, 0));

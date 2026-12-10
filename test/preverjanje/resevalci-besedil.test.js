@@ -95,3 +95,8 @@ test("39. pregled: obe smeri spremembe v stavku: brez sodbe", { skip }, async ()
   assert.equal(await sodi("Po znižanju in zvišanju se je cena povečala za 4 %.", n), null);
   assert.equal(await sodi("Kljub znižanju se je cena na koncu povečala za 4 %.", n), null);
 });
+
+test("40. pregled: inštruktorjevo »kaj pa, če …« spremeni nalogo: brez sodbe", { skip }, async () => {
+  const n = "Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Koliko meri hipotenuza?";
+  assert.equal(await sodi("c = 20 cm", n, "Kaj pa, če bi bili kateti dvakrat daljši?"), null);
+});

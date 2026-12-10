@@ -89,3 +89,10 @@ test("39. pregled: drug pogoj z drugo mejo ni prehod; obrat znaka ostane napaka"
     assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
   assert.equal((await korakEnacbe("-2x > 4, x > -2", { rok: rok() }))?.wrong, true);
 });
+
+test("40. pregled: unija ali presek z dvojno neenačbo, »x^1/2«, decimalna osnova logaritma: brez sodbe", { skip }, async () => {
+  for (const t of ["(x + 1)x(x - 1) > 0\n-1 < x < 0\nx > 1", "x^2 - 9 < 0\n-3 < x < 3\nx - 1 > 0\n1 < x < 3", "4 - x^2 > 0\n-2 < x < 2\nx > 0\n0 < x < 2",
+    "x^1/2 = 3, x = 9", "log_0,5(x) > 1\n0 < x < 0,5", "√x+1 = 3, x+1 = 9"])
+    assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+  assert.equal((await korakEnacbe("x^2 < 4\n-4 < x < 4", { rok: rok() }))?.wrong, true);
+});

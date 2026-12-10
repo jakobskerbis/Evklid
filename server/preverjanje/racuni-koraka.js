@@ -188,11 +188,15 @@ function napakaVerige(deli, priblizno = false) {
  */
 // merilo zemljevida (»1 cm = 250 m«, »4 cm = 1 km«): različni enoti, vrednosti tisočkrat ali več narazen (32. pregled)
 function merilo(a, b) {
-  if (a.ut === b.ut) return false;
+  // gola števila v isti enoti (»1 cm = 50 cm«): zapis merila (40. pregled)
+  if (a.ut === b.ut) return a.u[0] === "L1" && a.gol && b.gol && a.vrednosti[0] !== b.vrednosti[0];
   // isto število v drugi enoti (»4 cm = 4 m«): zapis merila, ne pretvorba
   if (a.vrednosti[0] === b.vrednosti[0]) return true;
   const x = a.vrednosti[0] * a.u[1], y = b.vrednosti[0] * b.u[1];
-  return x > 0 && y > 0 && Math.max(x / y, y / x) >= 1000;
+  if (!(x > 0 && y > 0)) return false;
+  const q = Math.log10(Math.max(x / y, y / x));
+  // »3 cm = 6 m«, »1 cm = 5 m«: razmerje ni potenca števila 10, torej merilo, ne napačna pretvorba (40. pregled)
+  return q >= 3 || (a.u[0] === "L1" && a.gol && b.gol && Math.abs(q - Math.round(q)) > 1e-9);
 }
 // ura (»10:15 − 8:30 = 1:45«, »10.15 − 8.30«) ni račun z ulomki ali decimalkami (32. pregled)
 const URA = /(?<![\d.,])\d{1,2}:[0-5]\d(?![\d.,])|(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,]).*(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,])|(?<!\p{L})(?:ura|ure|uri|ob)(?!\p{L})/u;

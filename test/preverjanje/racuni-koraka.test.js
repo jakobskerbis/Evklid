@@ -97,3 +97,8 @@ test("39. pregled: ostanek, razmerje treh členov, pika na koncu, klicaj, pika k
     assert.equal(racuniKoraka(t), null, t);
   for (const t of ["12/48 · 100 = 30 %", "2.5 + 3 = 9", "3 + 4 = 8."]) assert.equal(racuniKoraka(t)?.wrong, true, t);
 });
+
+test("40. pregled: merilo brez besede »merilo« (razmerje ni potenca 10, ista enota): brez sodbe; napačna pretvorba ostane", () => {
+  for (const t of ["1 cm = 5 m", "3 cm = 6 m", "1 cm = 50 cm"]) assert.equal(racuniKoraka(t), null, t);
+  for (const t of ["2,5 m = 25 cm", "72 km/h = 72 * 3,6 = 259,2 m/s"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
+});

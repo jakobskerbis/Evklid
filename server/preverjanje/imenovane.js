@@ -214,7 +214,7 @@ const splosno = (t) => !/[$\d=<>+*/^√∫\\]/.test(t) &&
 // vse druge (»prvega člena«, »dvakrat«, »v točki«, »za četrto potenco«) pomenijo vprašanje po nečem drugem
 const POIMENSKE = /^(?:§|odvod\p{L}*|funkcij\p{L}*|diskriminant\p{L}*|člen\p{L}*|vsot\p{L}*|zaporedj\p{L}*|dolžin\p{L}*|razdalj\p{L}*|vektor\p{L}*|skalarn\p{L}*|produkt\p{L}*|vrednost\p{L}*|drug\p{L}*|določi|zapiši|kolikšn\p{L}*|med|točkama|enačbe|uporabi|uporabiš|pravil[oa]|formul[oa]|obrazec|obrazca|za|iz|po|komponent\p{L}*|sestavljen\p{L}*|kvocienta|se|glasi|splošn\p{L}*|izračunamo|izračunaš|vstavi|podatke|aritmetičn\p{L}*|geometrijsk\p{L}*)$/iu;
 // besede, ob katerih učenčeva trditev ni nujno o celotni količini iz naloge (delni rezultat, druga funkcija, točka)
-const DELNO = /(?<!\p{L})(?:prv\p{L}*|posamezn\p{L}*|notranj\p{L}*|zunanj\p{L}*|potenc\p{L}*|dvakrat|v\s+točk\p{L}*|rezultat\p{L}*|tvoj\p{L}*|ničl\p{L}*|stacionar\p{L}*|tangent\p{L}*|ekstrem\p{L}*|naklon\p{L}*|del|dela|delu|faktoriz\p{L}*|primer\p{L}*|denimo|recimo|nov\p{L}*|drug\p{L}* funkcij\p{L}*)(?!\p{L})/iu;
+const DELNO = /(?<!\p{L})(?:prv\p{L}*|posamezn\p{L}*|notranj\p{L}*|zunanj\p{L}*|potenc\p{L}*|dvakrat|v\s+točk\p{L}*|rezultat\p{L}*|tvoj\p{L}*|ničl\p{L}*|stacionar\p{L}*|tangent\p{L}*|ekstrem\p{L}*|naklon\p{L}*|del|dela|delu|faktoriz\p{L}*|primer\p{L}*|denimo|recimo|nov\p{L}*|drug\p{L}* funkcij\p{L}*|če|bi|vzemi|namesto|brez|predpostav\p{L}*|kaj\s+pa)(?!\p{L})/iu;
 // več vprašanj v nalogi (»Odvajaj … Koliko je f'(2)?«): ključna beseda ne zadošča
 const VPRASALNE = /(?<!\p{L})(?:izračunaj|določi|zapiši|reši|odvajaj|poišči|koliko)(?!\p{L})/giu;
 // Vprašanje po natanko tej količini (33. pregled): »Izračunaj f(1) in f(2)«, »2·f(1) + 3«, »f(g(1))«, »vsoto členov od a5
@@ -270,7 +270,12 @@ export function ustreza(ime, tutor0, naloga) {
     .map((u) => u.trim().replace(/[.,]+$/, "")).some((u) => /=|\^|\dx|[²³]/.test(u) && !plosko(naloga).includes(plosko(u))) ||
     // drug podatek (»Kaj pa, ko je d = 3?«)
     [...String(tutor).replace(/\$[^$]*\$/g, " ").matchAll(/(?<![\p{L}\d])[a-zA-Z]\w?\s*=\s*[-−]?\d+(?:[.,]\d+)?/gu)].some((m) => !plosko(naloga).includes(plosko(m[0])));
-  if (zunajDrug) tutor = `${tutor} $§=x§$`;
+  // podatek v TeX (»$d = 3$«, »$a_1 = 5$«) ali število, ki ga ni v nalogi niti v imenu (»razlika 4«, »(5, 12)«; 40. pregled)
+  const plosko2 = (u) => plosko(u).replace(/[_{}\\]/g, "");
+  const stevilaN = new Set([...`${naloga} ${ime}`.matchAll(/\d+(?:[.,]\d+)?/g)].map((m) => m[0].replace(",", ".")));
+  const drugPodatek = [...String(tutor).replace(/\$/g, " ").matchAll(/(?<![\p{L}\d])[a-zA-Z](?:_?\{?\w{0,2}\}?)?\s*=\s*[-−]?\d+(?:[.,]\d+)?/gu)].some((m) => !/^x\s*=/.test(m[0]) && !plosko2(naloga).includes(plosko2(m[0]))) ||
+    [...String(tutor).matchAll(/\d+(?:[.,]\d+)?/g)].some((m) => !stevilaN.has(m[0].replace(",", ".")));
+  if (zunajDrug || drugPodatek) tutor = `${tutor} $§=x§$`;
   const k = kljuc(ime);
   if (!k) return { zavrni: false, potrdi: false };
   const imeN = norm(ime);
@@ -283,7 +288,11 @@ export function ustreza(ime, tutor0, naloga) {
   const druga = [...String(tutor || "").matchAll(/\$([^$]+)\$/g)].some((m) => !norm(`$${m[1]}$`).includes(imeN) &&
     (!/=/.test(m[1]) || (/(?<![a-zA-Z\\])x(?![a-zA-Z])/.test(m[1]) && !/^\s*x\s*=[^x]*$/.test(m[1]) && !nalN.includes(norm(`$${m[1]}$`)))) &&
     !/^\\?[a-zA-Z]+(?:_\{?[a-z0-9]+\}?)?$/.test(m[1].trim()));
-  const zavrni = !druga && !DELNO.test(String(tutor || "").replace(/\$[^$]*\$/g, " "));
+  // zavrnitev le ob praznem ali zaprtem vprašanju (»Koliko je $a_6$?«, »Izračunaj diskriminanto.«): opisno spremenjena naloga
+  // (»Naj bo razlika za dve večja«, »Poskusiva s preprostejšo funkcijo: x na tretjo«) ni ujeta z besedami (40. pregled)
+  const tutorZ = String(tutor || "").replace(/\$[^$]*\$/g, " § ").replace(/[a-zA-Z]_?\{?\d+\}?|[fgh]'*\s*\([^)]*\)|\|[^|]*\||(?<![\p{L}])[A-Z](?![\p{L}])|(?<![\p{L}])[a-z](?![\p{L}(])/gu, " § ");
+  const zaprt = !/[\d=<>+*/^√∫\\]/.test(tutorZ) && besede(tutorZ).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || POIMENSKE.test(w) || METODA.test(w.toLowerCase()));
+  const zavrni = !druga && (!String(tutor || "").trim() || zaprt) && !DELNO.test(String(tutor || "").replace(/\$[^$]*\$/g, " "));
   if (tutor && !splosno(tutor)) {
     // inštruktor sprašuje po nečem drugem (»Odvajaj $x^2$«): le, če imenuje prav to količino, nič drugega in brez drugih besed
     const ostanek = String(tutor).replace(/\$[^$]*\$/g, " § ").replace(/[.!?,:;()]/g, " ");
@@ -393,7 +402,10 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
       if (!(r?.ok === true && r.how === "symbolic")) vsiPravilni = false;
     }
     // potrditev le v končni obliki (»2x + 5 - 5«, »3/(3x)« sta pravilna, a nedokončana)
-    if (u.potrdi && vsiPravilni && oblikaIzraza(simb.at(-1).replace(/(\d),(\d)/g, "$1.$2"))) {
+    // »sqrt(4)«, »\sqrt{4}«, »+ (-2)«, »3(x^2)«, »(3x^2 - 2)«, »4,0«, »04«: ni končna oblika (40. pregled)
+    const konec = simb.at(-1);
+    const nedokoncano = /sqrt|\\|\$|[+\-−·*×]\s*\(\s*[-−]|\d\s*\(\s*[a-z]\s*\^|^\s*\(.*\)\s*$|[.,]\d*0(?!\d)|(?<![\d.,])0\d/.test(konec);
+    if (u.potrdi && vsiPravilni && !nedokoncano && oblikaIzraza(konec.replace(/(\d),(\d)/g, "$1.$2"))) {
       preverjenih++;
       potrjeno.push(`${m[1].trim()} = ${simb.at(-1)}`);
     } else vseCisto = false;
