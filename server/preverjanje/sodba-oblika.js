@@ -373,3 +373,28 @@ export function razstavljeno(sym) {
   }
   return /[()]/.test(s);
 }
+
+const ubeziX = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Argument arkus tangensa (ali kotangensa) z neznanko v imenovalcu ali s tangensom v njem: primitivna funkcija ima
+// lahko skok (enaindvajseti pregled); tangens v argumentu (»arctan(tan(x/2)/√3)«) prav tako.
+export function arctanSkok(p, x) {
+  const t = String(p).replace(/\s+/g, "");
+  const xr = new RegExp(`(?<![a-zA-Z])${ubeziX(x)}(?![a-zA-Z])`);
+  for (const m of t.matchAll(/(?:arctan|arctg|atan|arccot|arcctg|acot)/g)) {
+    let i = m.index + m[0].length;
+    let arg = "";
+    if (t[i] === "(") {
+      let g = 0;
+      for (; i < t.length; i++) {
+        if (t[i] === "(") g++;
+        if (t[i] === ")") g--;
+        arg += t[i];
+        if (g === 0) break;
+      }
+    } else arg = (/^[^+\-*/]+/.exec(t.slice(i)) || [""])[0];
+    if (/(?<![a-z])(?:tan|tg|cot|ctg)/.test(arg)) return true;
+    const deli = arg.split("/");
+    if (deli.slice(1).some((d) => xr.test(d))) return true;
+  }
+  return false;
+}

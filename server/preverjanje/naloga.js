@@ -138,7 +138,8 @@ export function vSympy(src, opts = {}) {
   if (/°\s*[\d(a-zA-Z]/.test(s)) return null;
   s = s.replace(/°/g, "*pi/180");
   // »log x« brez osnove: v slovenski šoli desetiški logaritem
-  s = s.replace(/\blog\(/g, "lg(");
+  // »log (x)« s presledkom je tudi desetiški (dvaindvajseti pregled)
+  s = s.replace(/\blog\s*\(/g, "lg(");
   // več črk zapored, ki niso ime funkcije: produkt enočrkovnih neznank (»3xy« = 3·x·y, »ab« = a·b)
   s = s.replace(/[a-zA-Z]{2,}/g, (w) => {
     if (new RegExp(`^(?:${FN_RE})$`).test(w) || /^lg$|^log_?$/.test(w)) return w;
@@ -322,7 +323,7 @@ function zapisZa(t, re) {
 const ENOTA_V_RACUNU = /\d\s*(?:[kcdmµun]?(?:m|g|s|l|L|N|J|W|V|A)|min|h|t|ha)(?:\s*\^?\s*[23²³])?(?![\p{L}(])/u;
 // Argument funkcije brez oklepaja, ki mu sledi potenca ali deljenje (»ln e^x«, »log_3 9^x«, »log_2 1/8«, »sin 3π/2«,
 // »sin x/2«; s presledkom »log 20 / log 3« je deljenje; »ln e^2«, »sin x^2« z golim številom beremo), in »√x^2«: kje se argument konča, ni zanesljivo; ne sodimo (osemnajsti pregled)
-const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|[\/:]\s*\d+(?:[.,]\d+)?\s*π|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*[({]*\s*\d+(?:[.,]\d+)?\s*[)}]*\s*[/:]|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*\d+[.,]\d|(?:√|(?<![a-zA-Z])sqrt)\s*(?:[({]\s*-\s*\d+(?:[.,]\d+)?\s*[)}]|-\s*\d)|(?<![a-zA-Z])arc\s*(?:cot|ctg)|(?<![a-zA-Z])acot|°\s*\^|(?<![a-zA-Z])(?:sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s*π|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
+const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot|arcsin|arccos|arctan)\s*(?![\s(^])[^\s()^/=<>,;]+(?:\/|\^(?!\d+(?![\d.,]*[a-zA-Z(√π])))|(?:√|(?<![a-zA-Z])sqrt)\s*[a-zA-Z\d]+\s*\^|(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXYπ](?![a-zA-Z])|\^\s*(?!(?:sin|cos|tan|ln|log|lg|pi|sqrt|exp)(?![a-zA-Z]))[a-zA-Z]{2,}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|\+\s*-\s*\d|-\s*\+\s*\d|[\/:]\s*\d+(?:[.,]\d+)?\s*π|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*[({]*\s*\d+(?:[.,]\d+)?\s*[)}]*\s*[/:]|\(\s*-[^()]*\)\s*\^\s*[({]*\s*-?\s*\d+[.,]\d|(?:√|(?<![a-zA-Z])sqrt)\s*(?:[({]\s*-\s*\d+(?:[.,]\d+)?\s*[)}]|-\s*\d)|(?<![a-zA-Z])arc\s*(?:cot|ctg)|(?<![a-zA-Z])acot|°\s*\^|\^\s*\(?\s*[-+]?\s*∞|(?<![a-zA-Z])(?:sin|cos|tan|tg|ctg|cot)\s*\d+(?:[.,]\d+)?\s*π|π(?:\^\d+)?[a-zA-Z]|(?<![a-zA-Z])e\d|\^\s+\d+\s+[bcdefghjlmnpqrtuwxyABCDEFGHJLMNPQRTUWXY](?![a-zA-Z])/;
 // »√x²«, »sin x²«: Unicode potenco beremo kot »^2« šele v vSympy, zato jo za preverjanje dvoumnosti prevedemo prej
 // (devetnajsti pregled: »√x²«, »2³²«, »sin 2 x«, »2^ab«, »x = +-3«, »|2|-3|-5|«, »2πr«, »e3«, »e^ 2 x«)
 // »|2|-3|-5|«: navpičnica, ki lahko zapre ali odpre absolutno vrednost (pred njo operand, za njo operand)

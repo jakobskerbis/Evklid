@@ -17,7 +17,7 @@ import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN } from "./naloga.js";
-import { steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno } from "./sodba-oblika.js";
+import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -810,30 +810,6 @@ async function integral({ n, deli, cas, dodaj, drugaNaloga, delZapis, prevTutor,
   return koncni;
 }
 
-// Argument arkus tangensa (ali kotangensa) z neznanko v imenovalcu ali s tangensom v njem: primitivna funkcija ima
-// lahko skok (enaindvajseti pregled); tangens v argumentu (»arctan(tan(x/2)/√3)«) prav tako.
-function arctanSkok(p, x) {
-  const t = String(p).replace(/\s+/g, "");
-  const xr = new RegExp(`(?<![a-zA-Z])${ubezi(x)}(?![a-zA-Z])`);
-  for (const m of t.matchAll(/(?:arctan|arctg|atan|arccot|arcctg|acot)/g)) {
-    let i = m.index + m[0].length;
-    let arg = "";
-    if (t[i] === "(") {
-      let g = 0;
-      for (; i < t.length; i++) {
-        if (t[i] === "(") g++;
-        if (t[i] === ")") g--;
-        arg += t[i];
-        if (g === 0) break;
-      }
-    } else arg = (/^[^+\-*/]+/.exec(t.slice(i)) || [""])[0];
-    if (/(?<![a-z])(?:tan|tg|cot|ctg)/.test(arg)) return true;
-    const deli = arg.split("/");
-    if (deli.slice(1).some((d) => xr.test(d))) return true;
-  }
-  return false;
-}
-
 // Poenostavi, razstavi, izračunaj: verige proti nalogi; zaporedni deli verige morajo biti enaki.
 async function izraz({ n, deli, cas, dodaj, prevTutor, drugaNaloga, delNaloge, prvo, st, beri }) {
   const ref = n.izraz;
@@ -1456,6 +1432,10 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // zavrnitev, popravek, tuj vir ali še ena naloga v odgovoru (»Reši še x^2 = 9.«; štirinajsti pregled): brez sodbe,
     // tudi brez stepVerdict
     const odg = izTeX(r.odgovor);
+    // »Izračunaj 2 · 3! Dobil sem 6« (fakulteta ali ločilo?) in »3/4 : 3/8 = 2« (deljenje ali ločilo pred odgovorom?):
+    // razdelitev na nalogo in odgovor ni zanesljiva (dvaindvajseti pregled)
+    const predOdg = text.includes(r.odgovor) ? text.slice(0, text.lastIndexOf(r.odgovor)) : "";
+    if (/\d\s*!\s*(?:\n|\s+\p{Lu})/u.test(text) || /[\d)]\s*:\s*$/.test(predOdg)) return null;
     if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || ARG_DVOUMEN.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)

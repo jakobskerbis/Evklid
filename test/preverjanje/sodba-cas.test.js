@@ -731,3 +731,19 @@ test("enaindvajseti pregled: kotna funkcija golega števila pred besedo, primiti
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Izračunaj √((-3)^2). Dobil sem 3")), "pravilno");
 });
+
+test("dvaindvajseti pregled: »log (x)« s presledkom je desetiški, fakulteta na koncu naloge, deljenje » : « pred odgovorom", { skip }, async () => {
+  const nePravilno = [
+    prvo("Izračunaj ∫ 2/x dx. Dobil sem 2 log (|x|) + C"), prvo("Odvajaj f(x) = x ln x. Dobil sem f'(x) = log (x) + 1"),
+    prvo("Izračunaj 2 · 3! Dobil sem 6"), prvo("Izračunaj 5!/3! Dobil sem 40"), prvo("Izračunaj 4 + 4 : 4 + 4 = 8"),
+    prvo("Izračunaj e^(-∞). Dobil sem 0"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Reši enačbo log (x + 1) = 1. Dobil sem x = 9"), prvo("Izračunaj log (100). Dobil sem 2"), prvo("Izračunaj 3/4 : 3/8 = 2"),
+    prvo("Izračunaj 2 · 3! Dobil sem 12"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Izračunaj 5!/3!. Dobil sem 20")), "pravilno");
+  assert.equal(vrsta(await prvo("Izračunaj 3/4 : 3/8. Dobil sem 2")), "pravilno");
+});

@@ -363,6 +363,22 @@ je boljše), 0 lažnih zavrnitev od 521 pravilnih (prej 22), potrjenih 205 (enak
 7–20 brez spremembe. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, generirano
 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Dvaindvajseti neodvisni pregled (Opus): 1.483 primerov
+
+Pregled je preizkusil realne napake maturantov po vseh sklopih (enačbe vseh vrst, neenačbe, sistemi, kompleksna števila,
+potence in koreni, zaokroževanje, logaritmi in kotne funkcije, razcep, odvodi, integrali, teme, ekstremi, ničle,
+pretvorbe, kombinatorika, statistika, geometrija) in tipična sporočila inštruktorja. 28 lažnih potrditev je imelo tri
+ozke vzroke: (1) »log (x)« s presledkom pred oklepajem se je bral kot naravni logaritem; (2) fakulteta na koncu naloge
+pred odgovorom (»Izračunaj 2 · 3! Dobil sem 6«) se je brala kot ločilo; (3) deljenje » : « pred odgovorom brez uvoda
+(»Izračunaj 4 + 4 : 4 + 4 = 8«) je razcepilo sporočilo na nalogo in odgovor. Popravek: »log (« je desetiški kot »log(«;
+na prvem sporočilu »3!« pred presledkom in veliko začetnico ali novo vrstico ter razcep pri dvopičju za številom nimata
+sodbe; »e^(-∞)« nima sodbe. sodba-cas.js je zaradi varovala velikosti (#1419) razdeljen: pomožne funkcije končne
+oblike so v `server/preverjanje/sodba-oblika.js` (sodbe na vseh naborih enake kot pred premikom). Po popravku na
+njegovih primerih: 0 pravih lažnih potrditev od 861 napačnih (pričakovano 0; manjše je boljše), 0 pravih lažnih
+zavrnitev od 622 pravilnih (prej 34; ostaneta dve napačni oznaki pregledovalca pri sistemu), potrjenih 306 (prej 292,
+večje je boljše). Pregledi 7–21 brez spremembe. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto
+10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
