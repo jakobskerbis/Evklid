@@ -167,6 +167,25 @@ test("AUDIT-060: »Da, pravilno!« ob učenčevem napačnem x = 5 → ponovni od
   none(free);
 });
 
+// AUDIT-185: tudi ponovni odgovor (z ugotovitvijo kode v skriti opombi) sodbo prezre → učenec ne vidi golega »Da, pravilno.«,
+// ampak ponovni odgovor in konkretno opombo kode (brez dodatnega klica modela).
+test("AUDIT-185: ponovni odgovor spet potrdi napačen korak → opomba kode", async () => {
+  for (const [naloga, korak, note] of [
+    ["Reši 2x + 3 = 11", "x = 5", R`*(Opomba: $x = 5$ ni rešitev enačbe $2x + 3 = 11$ (rešitev: $x = 4$). Preveri še sam.)*`],
+    ["Reši x^6 = -64", "x = 2", null],
+  ]) {
+    const r = await run({ answers: ["Kaj narediš najprej?", "Da, pravilno!", "Da, pravilno."], n: null, msgs: [naloga, korak] });
+    const chats = r.calls.filter((c) => c === "chat").length;
+    if (note === null && chats === 2) continue; // koda tega koraka ne sodi: brez ponovnega odgovora in brez opombe (kot main)
+    assert.equal(chats, 3, `${korak}: en ponovni odgovor, ne več`);
+    assert.match(r.display, /^Da, pravilno\./, "učenec vidi ponovni odgovor");
+    assert.match(r.display, /Preveri (ga )?še sam\./, `${korak}: opomba kode`);
+    if (note) has(r, note);
+    assert.match(r.skips, /prezrta-sodba/);
+    assert.doesNotMatch(r.skips, /meja-sodba/, "ni meja porabe");
+  }
+});
+
 test("AUDIT-060: odgovor, ki sledi sodbi kode, in pravilen korak ostaneta brez opombe", async () => {
   const msgs = ["Reši 2x + 3 = 11", "x = 5"];
   const followed = await run({ answers: ["Kaj narediš najprej?", "Skoraj. Vstavi $x = 5$: dobiš $13$, ne $11$."], n: 2, msgs });
