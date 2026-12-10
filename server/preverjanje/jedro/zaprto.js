@@ -22,8 +22,8 @@ const veliko = (w) => `[${w[0]}${w[0].toLowerCase()}]${w.slice(1)}`; // prva čr
 const re = (s) => new RegExp(`^${s}\\.?$`, "u");
 
 const TELESA = (() => {
-  const kol = "(?:prostornino|površino|ploščino|obseg)";
-  const telo = "(?:krogle|kroga|kvadrata|pravokotnika|kocke|kvadra|valja|stožca)";
+  const kol = "(?:prostornino|površino|ploščino|obseg|telesno diagonalo)";
+  const telo = "(?:krogle|kroga|kvadrata|pravokotnika|kocke|kvadra|valja|stožca|trapeza)";
   const d = [
     `(?:polmerom )?r = ${N}${U}`,
     `(?:premerom )?d = ${N}${U}`,
@@ -31,6 +31,7 @@ const TELESA = (() => {
     `(?:stranico|robom) a = ${N}${U}`,
     `(?:stranicama|robovoma) a = ${N}${U} in b = ${N}${U}`,
     `(?:robovi|robovima) a = ${N}${U}, b = ${N}${U} in c = ${N}${U}`,
+    `osnovnicama a = ${N}${U} in c = ${N}${U}`,
   ].join("|");
   return [re(`${veliko("Izračunaj")} ${kol} ${telo} (?:s|z) (?:${d})(?:(?:,| in) (?:z )?(?:${d}))?`)];
 })();
@@ -103,6 +104,7 @@ export function razumeNalogo(del, naloga) {
     return m ? m.groups.jedro.replace(/[\s.,]+$/, "") : null;
   }
   if (del === "vrednost") return s; // razvrsti že zahteva samo števke, operatorje in znane funkcije
+  if (del === "besedilna") return s; // predloge.js prepozna samo cele stavke z vlogo vsakega podatka
   if (del === "geometrija") {
     for (const [r, ime] of GEOMETRIJA) {
       const m = r.exec(s);
