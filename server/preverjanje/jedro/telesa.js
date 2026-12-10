@@ -61,7 +61,7 @@ function podatki(naloga) {
   return out;
 }
 
-export function primerjajTelo(naloga, odgovor) {
+export function primerjajTelo(naloga, odgovor, { veriga = false } = {}) {
   const s = String(naloga);
   // del telesa, sestavljena telesa, pretvorbe enot in zaokroževanje: formula iz tabele ne velja ali odgovor ni točen
   // telesna diagonala kocke ali kvadra je v tabeli; ploskovna diagonala ni
@@ -82,6 +82,22 @@ export function primerjajTelo(naloga, odgovor) {
   if (dani.some((k) => !(k === "d" ? potrebni.includes("r") : potrebni.includes(k)))) throw Error("odvečen podatek");
   const izraz = f.replace(/\b([rvabc])\b/g, (k) => `(${p[k]})`);
   const prava = vrednost(izraz);
+  // veriga v odgovoru (»P = 4/3·π·3^3 = 36π«): če kak drug obrazec iz tabele s temi podatki da isto vrednost,
+  // iz verige ne vemo, ali je učenec uporabil pravi obrazec, zato brez sodbe (pravo število po napačnem obrazcu)
+  if (veriga) {
+    for (const [kljuc, g] of Object.entries(FORMULE)) {
+      if (g === f) continue;
+      const sprem = [...new Set(g.match(/\b[rvabc]\b/g))];
+      if (!sprem.every((k) => k in p)) continue;
+      let druga;
+      try {
+        druga = vrednost(g.replace(/\b([rvabc])\b/g, (k) => `(${p[k]})`));
+      } catch {
+        continue;
+      }
+      if (enakaVrednost(druga, prava)) throw Error(`veriga: isto vrednost da tudi ${kljuc}`);
+    }
+  }
   // enota na koncu odgovora (cm², m³, dm …) in »V = «
   const eo = /(mm|cm|dm|km|m)(\^?[23]|²|³)?\s*$/i.exec(String(odgovor).trim().replace(/[.!]+$/, ""));
   if (eo && enote.size === 1 && !enote.has(eo[1].toLowerCase())) throw Error("druga enota v odgovoru");

@@ -103,3 +103,33 @@ test("veriga v odgovoru: pravo število po napačnem obrazcu ni »pravilno«", (
   assert.equal(verigaOdgovora("x1 = 2, x2 = 3"), "x1 = 2, x2 = 3");
   assert.equal(verigaOdgovora("y = 3x - 5"), "y = 3x - 5");
 });
+
+test("pregled 1: enota in oznaka pri podobnosti, napačen obrazec s števili, enote v verigi, seznami s »ter«", () => {
+  const pod = "Trikotnika sta podobna s koeficientom podobnosti 3. Manjši ima ploščino 12 cm^2. Kolikšna je ploščina večjega?";
+  for (const o of ["108 m^2", "108 dm²", "o = 108 cm^2", "V = 108 cm^2", "r = 108 cm^2"]) assert.equal(sodbaBesedila(pod, o), null, o);
+  assert.equal(izid(pod, "P = 108 cm^2"), "enako");
+  const obseg = "Trikotnika sta podobna s koeficientom podobnosti 3. Manjši ima obseg 12 cm. Kolikšen je obseg večjega?";
+  assert.equal(izid(obseg, "36 cm"), "enako");
+  assert.equal(sodbaBesedila(obseg, "36 m"), null);
+  // pravo število po napačnem obrazcu, zapisanem s števili: drug obrazec iz tabele da isto vrednost
+  const BREZ = [
+    ["Izračunaj površino krogle s polmerom 3 cm.", "P = 4/3·π·3^3 = 36π cm^2"],
+    ["Izračunaj površino kocke z robom 6 cm.", "P = 6^3 = 216 cm^2"],
+    ["Izračunaj ploščino kroga s polmerom 2 cm.", "S = 2·π·2 = 4π cm^2"],
+    ["Izračunaj obseg kroga s polmerom 2 cm.", "o = π·2^2 = 4π cm"],
+    ["Izračunaj obseg kvadrata s stranico 4 cm.", "o = 4^2 = 16 cm"],
+    // vmesni člen z drugo enoto
+    ["Izračunaj prostornino krogle s polmerom 3 cm.", "V = 36π dm³ = 36π cm³"],
+    ["Kvader ima robove 3 cm, 4 cm in 12 cm. Izračunaj telesno diagonalo.", "D = 13 m = 13 cm"],
+    // dogodek, ki vsebuje drugega
+    ["Verjetnost, da pada dež, je 0,3, da pada dež in piha veter 0,2, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali pada dež in piha veter?", "0,4"],
+  ];
+  for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, `${n} | ${o}`);
+  // brez trka obrazcev ostane veriga sodljiva
+  assert.equal(izid("Izračunaj obseg kroga s polmerom 3 cm.", "o = 2·π·3 = 6π cm"), "enako");
+  // »ter« in »oz.« ločita rešitve, ne verige
+  assert.equal(izid("2x + y = 5; x - y = 1", "x = 2 ter y = 1"), "enako");
+  assert.equal(verigaOdgovora("x = 1 oz. x = -1"), "x = 1 oz. x = -1");
+  // verjetnost sme imeti oznako P(…)
+  assert.equal(izid("Verjetnost, da pada dež, je 0,3, da piha veter 0,4, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali piha veter?", "P(A ∪ B) = 0,3 + 0,4 - 0,1 = 0,6"), "enako");
+});

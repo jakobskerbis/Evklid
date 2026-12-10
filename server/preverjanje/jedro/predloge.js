@@ -90,14 +90,18 @@ const BESEDILNE = [
   // unija dveh dogodkov z dano verjetnostjo preseka
   [new RegExp(`^Verjetnost, da (\\p{Ll}[\\p{Ll} ]{2,40}), je (${N}), da (\\p{Ll}[\\p{Ll} ]{2,40}),? (?:pa )?(${N}), da se zgodi(?:ta)? (?:oboje|oba) pa (${N})\\. Kolikšna je verjetnost, da \\1 ali \\3\\?$`, "u"), (m) => {
     const [p, q, r] = [m[2], m[4], m[5]].map((x) => Number(ST(x)));
-    if (m[1] === m[3] || !(p <= 1 && q <= 1 && r <= Math.min(p, q) && p + q - r <= 1)) return null;
+    // isti dogodek ali eden vsebuje drugega (»pada dež« in »pada dež in piha veter«): podatki si lahko nasprotujejo
+    if (m[1].includes(m[3]) || m[3].includes(m[1]) || !(p <= 1 && q <= 1 && r <= Math.min(p, q) && p + q - r <= 1)) return null;
     return { izraz: `${ST(m[2])} + ${ST(m[4])} - ${ST(m[5])}`, podrocje: "verjetnost" };
   }],
   // podobna trikotnika: ploščina ali obseg večjega
-  [new RegExp(`^Trikotnika sta podobna s koeficientom podobnosti (\\d+)\\. Manjši ima (ploščino|obseg) (${N})(?: ?(?:mm|cm|dm|km|m)(?:\\^?2|²)?)?\\. Kolikšn(?:a|i) je (ploščina|obseg) večjega\\?$`, "u"), (m) => {
+  [new RegExp(`^Trikotnika sta podobna s koeficientom podobnosti (\\d+)\\. Manjši ima (ploščino|obseg) (${N})(?: ?(mm|cm|dm|km|m)(\\^?2|²)?)?\\. Kolikš(?:na|en) je (ploščina|obseg) večjega\\?$`, "u"), (m) => {
     const k = Number(m[1]);
-    if (k < 2 || (m[2] === "ploščino") !== (m[4] === "ploščina")) return null;
-    return { izraz: m[2] === "ploščino" ? `${ST(m[3])}*${k}^2` : `${ST(m[3])}*${k}`, podrocje: "splosno", potenca: m[2] === "ploščino" ? 2 : 1 };
+    const ploscina = m[2] === "ploščino";
+    if (k < 2 || ploscina !== (m[6] === "ploščina")) return null;
+    // enota v nalogi: potenca mora ustrezati količini (cm² za ploščino, cm za obseg)
+    if (m[4] && ploscina !== Boolean(m[5])) return null;
+    return { izraz: ploscina ? `${ST(m[3])}*${k}^2` : `${ST(m[3])}*${k}`, podrocje: "splosno", potenca: ploscina ? 2 : 1, enota: m[4] || null, oznake: ploscina ? ["P", "S", "p"] : ["o", "O"] };
   }],
 ];
 
@@ -118,12 +122,19 @@ export function primerjajBesedilno(naloga, odgovor) {
   const b = besedilna(naloga);
   if (!b) throw Error("ni predloge");
   let o = String(odgovor).trim().replace(/[.!]+$/, "");
-  const eo = /\s*(?:mm|cm|dm|km|m)(\^?[23]|²|³)?$/.exec(o);
+  const eo = /\s*(mm|cm|dm|km|m)(\^?[23]|²|³)?$/.exec(o);
   if (eo) {
     if (!b.potenca) throw Error("enota pri neimenovani količini");
-    const p = eo[1] ? (/[3³]/.test(eo[1]) ? 3 : 2) : 1;
+    const p = eo[2] ? (/[3³]/.test(eo[2]) ? 3 : 2) : 1;
     if (p !== b.potenca) throw Error("enota ne ustreza količini");
+    if (b.enota && eo[1] !== b.enota) throw Error("druga enota v odgovoru");
     o = o.slice(0, eo.index);
+  }
+  // oznaka mora ustrezati količini (»o = 108« ni ploščina); pri verjetnosti sme biti »P(A ∪ B) =«
+  const oz = /^\s*([A-Za-z]\w*)\s*(\([^()=]*\))?\s*=\s*/.exec(o);
+  if (oz) {
+    if (b.oznake ? !b.oznake.includes(oz[1]) || oz[2] : b.podrocje === "verjetnost" ? oz[1] !== "P" : oz[2]) throw Error("oznaka ne ustreza količini");
+    o = o.slice(oz[0].length);
   }
   // verjetnost v odstotkih (»37,5 %«) je drug zapis: brez sodbe
   if (/%/.test(o)) throw Error("odstotek");
@@ -142,7 +153,7 @@ export function verigaOdgovora(odgovor) {
   const deli = o.split(/(?<![<>≤≥!=])=(?!=)/);
   if (deli.length <= 2) return o;
   // seznam rešitev (»x = 2 ali x = 3«, »x1 = 2, x2 = 3«, »S(1, 2) in r = 3«) ni veriga: odgovor ostane, kot je
-  if (deli.slice(1, -1).some((d) => /,(?!\d)|;| ali | in |∨/.test(d))) return o;
+  if (deli.slice(1, -1).some((d) => /,(?!\d)|;| ali | in | ter | oz\. |∨/.test(d))) return o;
   const zadnji = deli[deli.length - 1];
   const imaOznako = OZNAKA.test(deli[0]);
   const racuni = imaOznako ? deli.slice(1, -1) : deli.slice(0, -1);
@@ -152,6 +163,9 @@ export function verigaOdgovora(odgovor) {
   } catch {
     return null;
   }
+  // enota vmesnega člena mora biti enota zadnjega (»V = 36π dm³ = 36π cm³« ni dosledno)
+  const enota = (d) => (/\s*((?:mm|cm|dm|km|m)(?:\^?[23]|²|³)?)\s*$/.exec(d)?.[1] || "").replace(/\^?2|²/, "2").replace(/\^?3|³/, "3");
+  if (racuni.some((d) => enota(d) && enota(d) !== enota(zadnji))) return null;
   for (const d of racuni) {
     // črka (r, v, a, x …) v vmesnem členu je obrazec ali spremenljivka, ne račun: brez sodbe
     if (/\p{L}/u.test(d.replace(/sqrt|π|√/g, "").replace(ENOTA, ""))) return null;

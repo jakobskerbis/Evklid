@@ -74,7 +74,7 @@ export function drugoBranje(s) {
   return mnozenjeZaUlomkom(d) ? null : d;
 }
 
-function ena(n, o) {
+function ena(n, o, veriga = false) {
   const kandidati = DELI.filter(([, , prepozna]) => prepozna(n, o));
   // več delov hkrati: naloga ni enoznačna, raje brez sodbe
   if (kandidati.length !== 1) return null;
@@ -83,7 +83,8 @@ function ena(n, o) {
   const besedilo = razumeNalogo(del, n);
   if (besedilo === null) return null;
   try {
-    const r = primerjaj(besedilo, o);
+    // samo telesa bere tretji argument (drugi deli imajo na tem mestu svoje parametre)
+    const r = del === "telesa" ? primerjajTelo(besedilo, o, { veriga }) : primerjaj(besedilo, o);
     // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
     if (r.izid !== "enako" && /\d[.,]\d/.test(o)) return null;
     return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
@@ -107,6 +108,7 @@ export function sodbaBesedila(naloga, odgovor) {
   // naraven zapis naloge → kanonični zapis delov jedra; veriga »P = 4/3 π r^3 = 36π«: samo čist račun (predloge.js)
   const n = enotno(preoblikuj(enotno(naloga)));
   const o = verigaOdgovora(enotno(odgovor));
+  const veriga = o !== null && o !== enotno(odgovor);
   // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
   // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
   // besedilna predloga (predloge.js) je cel stavek z enim vprašanjem: »ali« v »dež ali veter« ni drugo vprašanje
@@ -116,10 +118,10 @@ export function sodbaBesedila(naloga, odgovor) {
   }
   // obe branji »a/b·c« (naloga in odgovor neodvisno); ob neskladju ali nerazumljenem zapisu brez sodbe
   const n2 = drugoBranje(n), o2 = drugoBranje(o);
-  let r = n2 === null || o2 === null ? null : ena(n, o);
+  let r = n2 === null || o2 === null ? null : ena(n, o, veriga);
   for (const [a, b] of [[n2, o], [n, o2], [n2, o2]]) {
     if (!r || (a === n && b === o)) continue;
-    const r2 = ena(a, b);
+    const r2 = ena(a, b, veriga);
     if (!r2 || r2.izid !== r.izid) r = null;
   }
   if (!r) {
