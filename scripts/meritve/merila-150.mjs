@@ -36,12 +36,13 @@ export function beriCsv(besedilo) {
   }
   if (polje || vrsta.length) vrsta.push(polje), vrstice.push(vrsta);
   const [glava, ...ostalo] = vrstice;
+  if (glava?.[0]) glava[0] = glava[0].replace(/^\uFEFF/, "");
   return ostalo.map((r) => Object.fromEntries(glava.map((g, i) => [g, r[i] ?? ""])));
 }
 
 export const register = () => beriCsv(beri("docs/kakovost/register-150.csv"));
 
-function datoteke(mapa, konec = ".js") {
+function datoteke(mapa, konec = /\.(?:c|m)?js$/) {
   const out = [];
   const hodi = (d) => {
     if (!existsSync(d)) return;
@@ -49,7 +50,7 @@ function datoteke(mapa, konec = ".js") {
       if (ime === "node_modules" || ime.startsWith(".")) continue;
       const p = join(d, ime);
       if (statSync(p).isDirectory()) hodi(p);
-      else if (ime.endsWith(konec)) out.push(p);
+      else if (typeof konec === "string" ? ime.endsWith(konec) : konec.test(ime)) out.push(p);
     }
   };
   hodi(pot(mapa));
@@ -59,6 +60,16 @@ const vrstic = (p) => beri(p).split("\n").length - (beri(p).endsWith("\n") ? 1 :
 const steviloVzorca = (p, re) => (beri(p).match(re) || []).length;
 const vDatotekah = (mapa, re, konec) => datoteke(mapa, konec).reduce((s, f) => s + (readFileSync(f, "utf8").match(re) || []).length, 0);
 const datotekZ = (mapa, re, konec) => datoteke(mapa, konec).filter((f) => re.test(readFileSync(f, "utf8"))).length;
+const lekcijZ = (re) => datoteke("content/lessons", ".md").filter((f) => !f.endsWith("README.md") && re.test(readFileSync(f, "utf8"))).length;
+// Različni viri (source: "…"), ki v kodi strežnika pišejo v model znanja (recordSkill, recordToolResult).
+function viriZnanja() {
+  const viri = new Set();
+  for (const f of datoteke("server")) for (const m of readFileSync(f, "utf8").matchAll(/record(?:Skill|ToolResult)\(([\s\S]{0,400}?)\}\s*\)/g)) {
+    const k = m[1].match(/source:\s*["'`]([\w-]+)/);
+    if (k) viri.add(k[1]);
+  }
+  return viri.size;
+}
 
 let registerRevizije;
 function vrsticeRevizije() {
@@ -89,18 +100,18 @@ export const MERILA = {
   "SRV-4": { prej: 38, meri: () => JSON.parse(beri("test/skripte/odvisnosti-meje.json")).krozneMape.filter((p) => p.startsWith("server/")).length },
   "CLI-1": { prej: 5073, meri: () => vrstic("public/app.js") },
   "CLI-4": { prej: 2 / 115, meri: () => steviloVzorca("public/app.js", /removeEventListener/g) / Math.max(1, steviloVzorca("public/app.js", /addEventListener/g)), oblika: (x) => x.toFixed(3) },
-  "KOD-1": { prej: 236, meri: () => new Set(["server", "scripts", "public"].flatMap((m) => datoteke(m).flatMap((f) => readFileSync(f, "utf8").match(/EVKLID_[A-Z0-9_]+/g) || []))).size, opomba: "vsa različna imena EVKLID_*; registra stikal še ni" },
+  "KOD-1": { prej: 244, meri: () => new Set(["server", "scripts", "public"].flatMap((m) => datoteke(m).flatMap((f) => readFileSync(f, "utf8").match(/EVKLID_[A-Z0-9_]+/g) || []))).size, opomba: "vsa različna imena EVKLID_*; registra stikal še ni" },
   "KOD-2": { prej: 27, meri: () => Object.keys(JSON.parse(beri("test/skripte/velikost-meje.json"))).filter((k) => !k.startsWith("_")).length },
   "KOD-5": { prej: 1, meri: () => (existsSync(pot("test/skripte/velikost-datotek.test.js")) ? 1 : 0), oblika: (x) => (x ? "varovalo je" : "varovala ni") },
-  "DB-1": { prej: 18, meri: () => vDatotekah("server", /["'`]BEGIN(?: IMMEDIATE| EXCLUSIVE)?;?["'`]/g) },
+  "DB-1": { prej: 20, meri: () => vDatotekah("server", /["'`]\s*BEGIN(?: IMMEDIATE| EXCLUSIVE| DEFERRED)?\b/g) },
   "JED-3": { prej: 0, meri: () => vDatotekah("lean", /\bsorry\b/g, ".lean") },
   "GK-3": { prej: 1, meri: () => JSON.parse(beri("test/skripte/odvisnosti-meje.json")).cikliModulov.filter((c) => c.some((f) => f.startsWith("public/graph/"))).length },
-  "UCB-1": { prej: 0, meri: () => datotekZ("content/lessons", /^pregledal:/m, ".md") - (existsSync(pot("content/lessons/README.md")) && /^pregledal:/m.test(beri("content/lessons/README.md")) ? 1 : 0), opomba: "lekcije z glavo »pregledal:« (brez README)" },
-  "UCB-3": { prej: 9, meri: () => datotekZ("content/lessons", /^stanje:\s*osnutek/m, ".md") },
-  "INT-2": { prej: 5, meri: () => datotekZ("server", /skill_results/), opomba: "datoteke v server/, ki omenjajo skill_results" },
-  "INT-3": { prej: 0, meri: () => datotekZ("public", /["'`]\/(?:api\/)?znanje\b/) },
+  "UCB-1": { prej: 0, meri: () => lekcijZ(/^pregledal:/m), opomba: "lekcije z glavo »pregledal:«" },
+  "UCB-3": { prej: 8, meri: () => lekcijZ(/^stanje:\s*osnutek/m) },
+  "INT-2": { prej: 6, meri: viriZnanja, opomba: "različni viri v klicih recordSkill/recordToolResult" },
+  "INT-3": { prej: 0, meri: () => datotekZ("public", /\/api\/students\/[^"'\s]*\/znanje\b|["'`]\/(?:api\/)?znanje\b/) },
   "ZK-3": { prej: 3, meri: () => vrsticeRevizije()?.filter((r) => r.status === "NOVO" && /alkulator/.test(r.podrocje)).length ?? null },
-  "PRO-1": { prej: 65, meri: () => vrsticeRevizije()?.filter((r) => r.status === "PRIPRAVLJENO ZA PONOVNI PREGLED").length ?? null, opomba: "vse v ponovnem pregledu (starosti register ne hrani)" },
+  "PRO-1": { prej: 66, meri: () => vrsticeRevizije()?.filter((r) => r.status.startsWith("PRIPRAVLJENO")).length ?? null, opomba: "vse s statusom PRIPRAVLJENO (starosti register ne hrani)" },
   "PRO-2": { prej: 6, meri: () => vrsticeRevizije()?.filter((r) => r.prioriteta === "P1" && odprto(r.status)).length ?? null },
 };
 MERILA["PRO-4"] = { prej: 0, meri: () => Object.keys(MERILA).length };
