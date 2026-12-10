@@ -1,6 +1,6 @@
 # Paket za ponovni pregled (ChatGPT), 10. 12. 2026
 
-Nit »Dvigni celoten Evklid na 9,5« (I-76). Vse vrstice registra s statusom PRIPRAVLJENO na `main` `ed1158c0`: 67 vrstic (P1 7, P2 29, P3 31). Vsi PR popravkov so združeni. Za P1 je 10. 12. narejen še nadzorovan preizkus v živo (glej komentar vrstice v registru, posnetki v mapi projekta `zivi-preizkus-i05`).
+Nit »Dvigni celoten Evklid na 9,5« (I-76). Vse vrstice registra s statusom PRIPRAVLJENO na `main` `ed1158c0`: 68 vrstic (P1 8, P2 29, P3 31). Vsi PR popravkov so združeni. Za P1 je 10. 12. narejen še nadzorovan preizkus v živo (glej komentar vrstice v registru, posnetki v mapi projekta `zivi-preizkus-i05`).
 
 Prosimo ChatGPT, naj za vsako vrstico potrdi ali zavrne popravek na `ed1158c0` (statično + test z oznako). Vrstice brez testa z oznako ali brez PR (13: AUDIT-047, AUDIT-052, AUDIT-120, AUDIT-122, AUDIT-157, AUDIT-174, AUDIT-111, AUDIT-115, AUDIT-123, AUDIT-124, AUDIT-125, AUDIT-133, AUDIT-170) potrebujejo ročni dokaz, preden se zaprejo. Status ZAKLJUČENO nastavi j (README §6).
 
@@ -14,6 +14,7 @@ Mera: vrstice v ponovnem pregledu, manjše je boljše, cilj 0 (merilo PRO-1).
 | AUDIT-092 | P1 | Klepet, sodba koraka | #1190 (`b7b9853d`) | `test/practice/dolgi-minus-naloga.test.js`, `test/preverjanje/sodba-koraka.test.js` |
 | AUDIT-105 | P1 | Inštruktor in skener, mešana števila v nalogi | #1246 (`fb9bec8c`) | `test/practice/mesana-stevila.test.js`, `test/preverjanje/sodba-cas.test.js` |
 | AUDIT-181 | P1 | Skener, vpisana naloga C(n,k), lažna potrditev | #1407 (`bdc49afa`) | `test/skener/scan-kombinatorika-cilj.test.js` |
+| AUDIT-187 | P1 | Lokalni reševalnik solvecore (skener, inštruktor, kalkulator) | #1461 (`15525d78`) | test v #1461 |
 | AUDIT-185 | P1 | Klepet, sodba kode proti odgovoru modela | #1449 (`?`) | `test/preverjanje/popravek-ob-meji.test.js` |
 | AUDIT-014 | P2 | Grafični kalkulator, drsniki | #948 (`b50209ba`) | `test/kalkulator/drsnik-majhne.test.js` |
 | AUDIT-031 | P2 | Kalkulator, enačbe | #968 (`f9d1e3ca`) | `test/skripte/revizija-stanje.test.js` |
