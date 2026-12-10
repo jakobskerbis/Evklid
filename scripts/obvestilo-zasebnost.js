@@ -34,7 +34,7 @@ export async function sendAll(db, mailer, { version = PRIVACY_VERSION, baseUrl =
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'privacy', ?)").run(r.id, version);
     if (!claim.changes) continue;
     try {
-      await mailer.send({ to: r.email, ...msg });
+      await mailer.send({ to: r.email, ...msg, nujno: false }); // rezerva kvote ostane strežniku; neposlani gredo ob naslednjem zagonu
       sent++;
       if (pause) await new Promise((ok) => setTimeout(ok, pause)); // Resend: približno 2 sporočili na sekundo
     } catch {
@@ -68,7 +68,7 @@ const main = async () => {
     process.exitCode = 1;
     return;
   }
-  const mailer = new Mailer({ kvota: createPostaKvota(db) }); // skupna kvota strežnika (SRV-002): obvestilo je nujna pošta
+  const mailer = new Mailer({ kvota: createPostaKvota(db) }); // skupna kvota strežnika (SRV-002): množično obvestilo je nenujno, da ne porabi rezerve za novo geslo
   if (!mailer.enabled) {
     console.log("E-pošta (RESEND_API_KEY) ni nastavljena; nič ni poslano.");
     process.exitCode = 1;

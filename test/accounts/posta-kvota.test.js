@@ -262,3 +262,46 @@ test("ročno poročilo pri porabljeni skupni kvoti: 503 brez klica Resend in bre
     else process.env.EVKLID_POSTA_DNEVNO = prej;
   }
 });
+
+test("obvestila o neaktivnih računih so nenujna: ne porabijo rezerve; neposlana se ponovijo naslednji dan", async () => {
+  const { mountAccounts } = await import("../../server/accounts/index.js");
+  const express = (await import("express")).default;
+  const store = openDb(":memory:");
+  const db = store.db;
+  const prej = { d: process.env.EVKLID_POSTA_DNEVNO, n: process.env.EVKLID_NEAKTIVNI };
+  process.env.EVKLID_POSTA_DNEVNO = "5"; // nenujno do 4
+  process.env.EVKLID_NEAKTIVNI = "1";
+  const r = resend();
+  try {
+    const app = express();
+    const api = mountAccounts(app, store, { accounts: true, scheduler: false, resendKey: "re_x", fetchFn: r.fetchFn, log: { error() {}, info() {}, warn() {} } });
+    for (let i = 0; i < 6; i++) {
+      db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at, birth_date) VALUES (?, 'x', 'v', ?, ?, datetime('now'), '1985-04-12')").run(`n${i}@x.si`, `u${i}`, `R${i}`);
+    }
+    const izid = await api.inactiveDaily(new Date(Date.now() + 366 * DAN), { force: true });
+    assert.equal(r.klici.length, 4, "rezerva 1 ostane nujni pošti");
+    assert.equal(izid.napakePosiljanja, 2);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM email_log WHERE kind = 'neaktivni'").get().n, 4, "neposlani niso zasedeni");
+    assert.equal(mailerKvota(api).dovoli(true).ok, true);
+  } finally {
+    for (const [k, v] of [["EVKLID_POSTA_DNEVNO", prej.d], ["EVKLID_NEAKTIVNI", prej.n]]) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+});
+const mailerKvota = (api) => api.mailer.kvota;
+
+test("premor po okvarah velja tudi, ko baza ni dosegljiva", async () => {
+  const db = new DatabaseSync(":memory:");
+  let t = T0;
+  const kvota = createPostaKvota(db, { now: () => t, log: { error() {} } });
+  db.close();
+  kvota.napaka(503);
+  kvota.napaka(503);
+  kvota.napaka(null);
+  assert.match(kvota.dovoli(false).razlog, /počaka/);
+  assert.equal(kvota.dovoli(true).ok, true);
+  t += 31000;
+  assert.equal(kvota.dovoli(false).ok, true);
+});

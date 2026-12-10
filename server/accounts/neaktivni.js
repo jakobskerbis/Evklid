@@ -118,7 +118,8 @@ export async function runInactive(ctx, { now = Date.now(), dryRun = false } = {}
     const delAt = Math.max(lastMs + NEAKTIVNI.izbrisDni * DAY, now + NEAKTIVNI.poObvestiluDni * DAY);
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'neaktivni', ?)").run(p.id, period);
     if (!claim.changes) continue; // drug tek je pravkar poslal
-    const ok = await ctx.sendMail(p.email, ctx.email({ appUrl: ctx.appUrl, accountUrl: `${ctx.appUrl}?pogled=racun`, dateText: fmtDate(delAt), minor }));
+    // Nenujno za skupno kvoto (SRV-002): neposlano obvestilo se ponovi naslednji dan, izbris čaka nanj; rezerva ostane potrditvam in novemu geslu.
+    const ok = await ctx.sendMail(p.email, { ...ctx.email({ appUrl: ctx.appUrl, accountUrl: `${ctx.appUrl}?pogled=racun`, dateText: fmtDate(delAt), minor }), nujno: false });
     if (!ok) {
       // Ni poslano: zapis se umakne, naslednji dan nov poskus (izbris čaka na poslano obvestilo).
       db.prepare("DELETE FROM email_log WHERE parent_id = ? AND kind = 'neaktivni' AND period = ?").run(p.id, period);

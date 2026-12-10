@@ -45,7 +45,8 @@ export function namestiPorocila(app, ctx) {
     }
     if (rocnoPoskusi.blocked(p.id)) return res.status(429).json({ error: "Danes je bilo preveč poskusov pošiljanja. Poskusi jutri." });
     // Skupna kvota e-pošte (SRV-002) dosežena: ne porabi uporabnikovega poskusa.
-    if (mailer.kvota && !mailer.kvota.dovoli(false).ok) return res.status(503).json({ error: "Pošiljanje poročil je danes začasno ustavljeno. Poskusi jutri." });
+    const kvota = mailer.kvota?.dovoli(false);
+    if (kvota && !kvota.ok) return res.status(503).json({ error: /počaka/.test(kvota.razlog) ? "Pošiljanje e-pošte trenutno ne deluje. Poskusi čez nekaj minut." : "Pošiljanje poročil je danes začasno ustavljeno. Poskusi jutri." });
     rocnoPoskusi.fail(p.id);
     const koncaj = rocnoPorocilo.zacni(p.id);
     let ok = false;
