@@ -17,6 +17,7 @@ const OWNER_ONLY = [
   // gumb za odstop mora biti dosegljiv brez ovir, potrdilo gre na e-naslov imetnika.
   [/^\/billing\/(checkout|portal)\/?$/i, null],
   [/^\/billing\/(upgrade|pass|credit|gift|podari)\/?$/i, "POST"], // GET /billing/credit (osvežitev po plačilu) ostane prost
+  [/^\/guarantee\/(enroll|claim)\/?$/i, "POST"], // garancija vračila denarja (SRV-004): enkratna za družino, samo imetnik
   [/^\/admin(\/|$)/i, null],
   [/^\/kozmetika\/prijave\/(izvoz|[^/]+\/[^/]+\/stanje)\/?$/i, null], // izvoz prijav s skrbnikovo sejo (server/pilot/reports.js)
   [/^\/students\/?$/i, "POST"], // nov profil
