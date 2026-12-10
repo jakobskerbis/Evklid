@@ -10,8 +10,10 @@
 import { approxTex } from "./algebra.js";
 
 const INTEGRAL = /∫|\\int(?![a-z])/;
-const STEVILKA_NALOGE = /^\s*\d+[.)]\s+\S/;
-const KOREN_ULOMEK = /√\s*\d+(?:[.,]\d+)?\s*\/\s*\d/;
+// »2. «, »2) «, »(2) «; pri 1 sta branji (oznaka ali faktor 1) enaki, zato »1. 2x+3=7« in »(1) x = 4« ostaneta
+const STEVILKA_NALOGE = /^\s*(?:(?!1[.)])\d+[.)]|\((?!1\))\d+\)(?!\s*[-+*/:·÷=^]))\s+\S/;
+const KOREN_ULOMEK = /(?:[√∛∜]|\\?sqrt)\s*\d+(?:[.,]\d+)?\s*[\/÷]\s*\d/; // tudi √2÷2, sqrt 2/2, ∛8/2
+// prep »x / 1/7« da »x / (1/7)«, zapisani oklepaji »x/(1/7)« pa »x/((1/7))« (ostane: 7x)
 const DELJENJE_ULOMKA = /(?<!\(\d+\/\d+\)\s*)\/\s*\(\d+\/\d+\)/;
 const ODSTOTEK_BESEDA = /%\s*\p{L}/u;
 // Imena funkcij in oznake, ki niso besede (»sin x«, »nCr(10, 3)«).
@@ -21,7 +23,7 @@ const KRATKE = new Set(["od", "do", "je", "in", "na", "za", "ki", "po", "iz", "s
 
 const FUNKCIJA = new RegExp(`(?:${[...NE_BESEDE].sort((a, b) => b.length - a.length).join("|")})`, "gi");
 function imaBesedo(s) {
-  for (const m of s.matchAll(/(?<=^|\s)([A-Za-zčšžćđČŠŽĆĐ]{2,})(?=[\s:.,;!?]|$)/g)) {
+  for (const m of s.matchAll(/(?<=^|\s)([A-Za-zčšžćđČŠŽĆĐ]{2,})(?=[\s:.,;!?\d]|$)/g)) {
     // »x\\ln 2« da »xln 2«: x · ln 2, ne beseda
     const w = m[1].toLowerCase().replace(FUNKCIJA, "");
     // »x^2 dx« brez ∫ je tudi zapis integrala
@@ -37,7 +39,8 @@ export function dvoumenZapis(text, prepped) {
   return INTEGRAL.test(t) || STEVILKA_NALOGE.test(t) || KOREN_ULOMEK.test(t) || KOREN_ULOMEK.test(p) || DELJENJE_ULOMKA.test(p) || ODSTOTEK_BESEDA.test(p) || imaBesedo(p);
 }
 
-// Največja absolutna vrednost seštevanca (pri + in −) ali argumenta funkcije: merilo zaokrožitvene napake izida.
+const TRIG = /^(?:sin|cos|tan|tg|cot|ctg|sec|csc|cosec)$/;
+// Največja absolutna vrednost seštevanca (pri + in −) ali argumenta kotne funkcije: merilo zaokrožitvene napake izida.
 export function meraZaokrozitve(ast, vrednost) {
   let m = 0;
   const vzemi = (n) => {
@@ -51,7 +54,7 @@ export function meraZaokrozitve(ast, vrednost) {
     if (!n || typeof n !== "object") return;
     if (Array.isArray(n)) return n.forEach(pojdi);
     if (n.k === "+" || n.k === "-") [n.a, n.b].filter(Boolean).forEach(vzemi);
-    if (n.k === "call") (n.args || []).forEach(vzemi);
+    if (n.k === "call" && TRIG.test(n.f)) (n.args || []).forEach(vzemi); // exp(−60), ln: napake ni, vrednost je majhna
     for (const c of Object.values(n)) if (c && typeof c === "object") pojdi(c);
   };
   pojdi(ast);

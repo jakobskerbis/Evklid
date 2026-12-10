@@ -1948,7 +1948,7 @@ export function texToText(s) {
   let out = String(s)
     .replace(/\\left|\\right/g, "")
     .replace(/\\big|\\Big/g, "")
-    .replace(/\\cdot/g, "*")
+    .replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "÷") // AUDIT-187: sicer ju spodnji \\[a-zA-Z]+ izbriše
     .replace(/\\pi/g, "π")
     .replace(/\{,\}/g, ".")
     .replace(/\\[,;:! ]|\\quad|~/g, " ")
@@ -1959,7 +1959,7 @@ export function texToText(s) {
     out = out
       .replace(/\^\{([^{}]*)\}/g, "^($1)")
       .replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)")
-      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))")
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\binom\{([^{}]*)\}\{([^{}]*)\}/g, "nCr($1, $2)")
       .replace(/_\{([^{}]*)\}/g, "_$1");
     if (out === before) break;
   }

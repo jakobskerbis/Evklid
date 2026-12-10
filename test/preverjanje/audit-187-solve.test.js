@@ -12,7 +12,7 @@ const odgovor = (t) => {
 
 test("AUDIT-187: napačni »preverjeni« izidi niso več izidi", () => {
   // prej: f'(x) = x², 1, 7a, x = 1, 36do
-  for (const t of ["∫x^2dx", "∫ 2*x dx", "x^2 dx", "√2/2", "2√2/2", "√9/4", "-√3/3", "a / 1 / 7", "(x+1) / 2 / 3", "2. 2x+3=7", "2. x = 3", "1. 12.", "15 % od 240", "15 % of 240", "3/4 od 12", "60 in 70", "7 · 8 je 56"]) {
+  for (const t of ["∫x^2dx", "∫ 2*x dx", "x^2 dx", "√2/2", "2√2/2", "√9/4", "-√3/3", "a / 1 / 7", "(x+1) / 2 / 3", "√2÷2", "sqrt 2/2", "∛8/2", "2. 2x+3=7", "(2) 2x+3=7", "2. x = 3", "12. 11. 2026", "15 % od 240", "15 % of 240", "3/4 od 12", "3/4 od12", "60 in 70", "7 · 8 je 56"]) {
     assert.equal(odgovor(t), null, t);
   }
 });
@@ -20,6 +20,7 @@ test("AUDIT-187: napačni »preverjeni« izidi niso več izidi", () => {
 test("AUDIT-187: zelo majhno število ni »= 0«, zaokrožitveni ostanek vsote ali funkcije pa je", () => {
   assert.equal(odgovor("1/20!"), "\\approx 4{,}110 \\cdot 10^{-19}"); // prej »0«
   assert.equal(odgovor("e^(-60)"), "\\approx 8{,}757 \\cdot 10^{-27}");
+  assert.equal(odgovor("exp(-60)"), "\\approx 8{,}757 \\cdot 10^{-27}"); // napaka zaokroževanja je le pri kotnih funkcijah
   for (const t of ["sin(150°)+cos(120°)", "cos(90°)", "2-sin(30°)*4", "ln(1)"]) assert.equal(odgovor(t), "0", t);
 });
 
@@ -30,6 +31,8 @@ test("AUDIT-187: nedvoumni sosedi ostanejo, kot so bili", () => {
   assert.equal(odgovor("12 / 2 / 3"), "2");
   assert.equal(odgovor("15% * 240"), "36");
   assert.equal(odgovor("2.2x+3=7"), "x = \\frac{20}{11}");
+  assert.equal(odgovor("1. 2x+3=7"), "x = 2"); // oznaka 1 in faktor 1 dasta isto
+  assert.equal(odgovor("(5) : (4)"), "\\frac{5}{4}");
   assert.equal(odgovor("√(9/4)"), "\\frac{3}{2}");
   assert.equal(odgovor("x\\ln 2"), "f'(x) = \\ln\\left(2\\right)"); // »xln«: x · ln, ne beseda
   assert.equal(odgovor("sin x + cos x"), "f'(x) = \\cos\\left(x\\right) - \\sin\\left(x\\right)");
@@ -39,6 +42,11 @@ test("AUDIT-187: nedvoumni sosedi ostanejo, kot so bili", () => {
 test("AUDIT-187: Inštruktor ne dobi napačnega »točnega rezultata«", () => {
   assert.equal(presolve("Izračunaj √2/2 + 1"), null); // prej »2«
   assert.equal(presolve("Reši: 2. 2x+3=7"), null); // prej »x = 1«
+  assert.equal(presolve("Izračunaj √2÷2 + 1"), null);
+  // texToText je \\div in \\binom izbrisal (»x = 2/3«, »104«)
+  assert.deepEqual(presolve("Reši $2x \\div 3 = 4$")?.problems.map((p) => p.answer), ["x = 6"]);
+  assert.deepEqual(presolve("Reši $x \\div \\frac{1}{2} = 4$")?.problems.map((p) => p.answer), ["x = 2"]);
+  assert.equal(presolve("Izračunaj $\\binom{5}{2} \\cdot 2$"), null);
   assert.deepEqual(presolve("Reši 2x+3=7")?.problems.map((p) => p.answer), ["x = 2"]);
   assert.deepEqual(presolve("Koliko je 15 % od 240?")?.problems.map((p) => p.answer), ["36"]); // AUDIT-069 ostane
 });
