@@ -56,6 +56,19 @@ V Render → evklid → **Shell**:
 6. Če je obnova slabša od prej: `node scripts/obnovi-kopijo.js --razveljavi` in še en Restart service (mogoče
    14 dni po obnovi).
 
+### Prekinjena obnova
+
+Če se strežnik ustavi sredi obnove (izpad, SIGKILL), ob baze leži dnevnik `<baza>.obnova.json`. Naslednji zagon ga
+prebere in obnovo dokonča, tudi če je od priprave minila več kot ura (Logs: »prekinjena obnova (faza …) se nadaljuje«
+in »prekinjena obnova dokončana«). Nič ni treba narediti ročno. Prejšnja baza je vedno cela v `<baza>.pred-obnovo-*`
+(z morebitnima `-wal` in `-shm`), nova pa pride na mesto šele, ko stare ni več tam; tuja `-wal` ob novi bazi se umakne
+v `…-sirota-wal-*`.
+
+Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustvari prazne baze«), če baze ni, ob njej pa
+je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), ali če je dnevnik
+pokvarjen. Takrat v Shell preimenuj najnovejšo `<baza>.pred-obnovo-<čas>` (in njeni `-wal`, `-shm`) nazaj v `<baza>`
+ali pripravi obnovo po koraku 3 in znova zaženi.
+
 Izgubi se vse, kar se je zgodilo po izbrani kopiji. Računi in profili, izbrisani po kopiji, se ob zagonu izbrišejo
 znova (seznam izbrisov, `docs/izbris-izvoz.md`; Logs: »po obnovi znova izbrisano«); nič ni treba narediti ročno.
 
