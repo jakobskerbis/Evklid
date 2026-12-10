@@ -12,41 +12,50 @@ const COST = () => (process.env.NODE_TEST_CONTEXT ? { N: 2 ** 14, r: 8, p: 1 } :
 const KEY_LEN = 64;
 const maxmem = ({ N, r }) => 128 * N * r + 32 * 1024 * 1024;
 
-// Vrsta (I-04): naenkrat en izračun, ostali čakajo. Sprejmemo zahtevek, dokler je ocenjeno čakanje (število v vrsti ×
-// izmerjen čas enega izračuna) krajše od SCRYPT_CAKANJE_MS, in nikoli več kot SCRYPT_QUEUE_MAX hkrati (ob navalu, npr.
-// 1000 hkratnih prijav, bi čakanje sicer raslo brez meje). Polna vrsta vrne napako SCRYPT_BUSY, ki jo app.js pretvori v
-// 503. Izračun, ki bi se začel po roku (odjemalec je verjetno že odnehal), se ne začne: zahtevek dobi SCRYPT_BUSY.
+// Vrsta (I-04): naenkrat en izračun, ostali čakajo. Sprejmemo zahtevek, dokler je ocenjeno čakanje (cena izračunov v
+// vrsti, N·r·p, × izmerjen čas na enoto cene) krajše od SCRYPT_CAKANJE_MS, in nikoli več kot SCRYPT_QUEUE_MAX hkrati (ob
+// navalu, npr. 1000 hkratnih prijav, bi čakanje sicer raslo brez meje). Polna vrsta vrne napako SCRYPT_BUSY, ki jo
+// app.js pretvori v 503. Izračun, ki bi se začel po roku (odjemalec je verjetno že odnehal), se ne začne: SCRYPT_BUSY.
+// Neobvezen izračun (samoProsto: zamenjava starega zapisa gesla ob prijavi) se začne samo, ko je vrsta prazna.
 // Meritev: 30 hkratnih prijav na pol jedra (Render) je z vrsto 8 uspelo 8-krat (22 × 503); en izračun ~0,36 s na
 // celem jedru, ~1,3 s na pol jedra.
 export const SCRYPT_QUEUE_MAX = 64;
 export const SCRYPT_CAKANJE_MS = 60_000;
 let running = Promise.resolve();
 let waiting = 0;
-let racunMs = 0; // drseče povprečje trajanja izračuna (0 = še ni meritve)
+let enotVVrsti = 0; // vsota cene (N·r·p) izračunov v vrsti
+let msNaEnoto = 0; // drseče povprečje trajanja na enoto cene (0 = še ni meritve)
+const cena = ({ N, r, p = 1 }) => N * r * p;
 const zaseden = () => Object.assign(new Error("Evklid je trenutno preobremenjen. Poskusi čez nekaj sekund."), { code: "SCRYPT_BUSY", status: 503 });
-function scrypt(password, salt, len, opts, { ura = () => performance.now(), cakanjeMs = SCRYPT_CAKANJE_MS } = {}) {
-  if (waiting >= SCRYPT_QUEUE_MAX || (racunMs && waiting * racunMs > cakanjeMs)) return Promise.reject(zaseden());
+function scrypt(password, salt, len, opts, { ura = () => performance.now(), cakanjeMs = SCRYPT_CAKANJE_MS, samoProsto = false } = {}) {
+  if (waiting >= SCRYPT_QUEUE_MAX || (samoProsto && waiting > 0) || (msNaEnoto && enotVVrsti * msNaEnoto > cakanjeMs)) return Promise.reject(zaseden());
+  const enot = cena(opts);
   waiting++;
+  enotVVrsti += enot;
   const vVrsti = ura();
-  // Števec se zmanjša ob koncu izračuna (sinhrono z rezultatom), tudi ob napaki ali zavrnitvi po roku.
+  // Števca se zmanjšata ob koncu izračuna (sinhrono z rezultatom), tudi ob napaki ali zavrnitvi po roku.
+  const konec = () => {
+    waiting--;
+    enotVVrsti -= enot;
+  };
   const job = running.then(
     () =>
       new Promise((resolve, reject) => {
         if (ura() - vVrsti > cakanjeMs) {
-          waiting--;
+          konec();
           return reject(zaseden());
         }
         const t0 = ura();
         try {
           crypto.scrypt(String(password), salt, len, { ...opts, maxmem: maxmem(opts) }, (err, key) => {
-            waiting--;
-            const ms = ura() - t0;
-            racunMs = racunMs ? racunMs * 0.8 + ms * 0.2 : ms;
+            konec();
+            const m = (ura() - t0) / enot;
+            msNaEnoto = msNaEnoto ? msNaEnoto * 0.8 + m * 0.2 : m;
             if (err) reject(err);
             else resolve(key);
           });
         } catch (e) {
-          waiting--;
+          konec();
           reject(e);
         }
       }),
@@ -55,15 +64,19 @@ function scrypt(password, salt, len, opts, { ura = () => performance.now(), caka
   return job;
 }
 
-// Za teste: ponastavi meritev trajanja (vsak test začne brez ocene).
-export const _ponastaviVrsto = () => (racunMs = 0);
+// Za teste: ponastavi meritev trajanja (vsak test začne brez ocene) in vrsta z drugim rokom.
+export const _ponastaviVrsto = () => (msNaEnoto = 0);
 export const _vrsta = (cakanjeMs) => (password, salt, len, opts) => scrypt(password, salt, len, opts, { cakanjeMs });
 
-export async function hashPassword(password, cost = COST()) {
+export async function hashPassword(password, cost = COST(), { samoProsto = false } = {}) {
   const salt = crypto.randomBytes(16);
-  const key = await scrypt(password, salt, KEY_LEN, cost);
+  const key = await scrypt(password, salt, KEY_LEN, cost, { samoProsto });
   return `scrypt2$${cost.N}$${cost.r}$${cost.p}$${salt.toString("base64")}$${key.toString("base64")}`;
 }
+
+// Zamenjava starega zapisa po uspešni prijavi: samo, ko nihče ne čaka (sicer vrne null in zamenjamo naslednjič), da
+// prijava ob navalu ne čaka še na neobvezen izračun na koncu vrste.
+export const rehashPassword = (password) => hashPassword(password, COST(), { samoProsto: true }).catch(() => null);
 
 function parseHash(stored) {
   const parts = String(stored || "").split("$");

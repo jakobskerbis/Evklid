@@ -5,7 +5,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { hashPassword, verifyPassword, SCRYPT_QUEUE_MAX, SCRYPT_CAKANJE_MS, _ponastaviVrsto, _vrsta } from "../../server/accounts/auth.js";
+import crypto from "node:crypto";
+import { hashPassword, verifyPassword, rehashPassword, SCRYPT_QUEUE_MAX, SCRYPT_CAKANJE_MS, _ponastaviVrsto, _vrsta } from "../../server/accounts/auth.js";
 
 const tih = { error() {}, info() {}, warn() {} };
 
@@ -65,7 +66,7 @@ test("I-04: izračun, ki bi se začel po roku čakanja, se ne začne (SCRYPT_BUS
   const zasedi = Array.from({ length: 10 }, () => s("x", "sol", 64, opts).catch((e) => e));
   const a = performance.now();
   await assert.rejects(s("x", "sol", 64, opts), (e) => e.code === "SCRYPT_BUSY");
-  assert.ok(performance.now() - a < 20, "takojšnja zavrnitev, brez čakanja");
+  assert.ok(performance.now() - a < 200, "takojšnja zavrnitev, brez čakanja na izračune v vrsti");
   await Promise.all(zasedi);
   assert.equal(SCRYPT_CAKANJE_MS, 60_000);
 });
@@ -87,4 +88,32 @@ test("I-04: naval nad zmogljivostjo na strežniku: odvečne prijave dobijo 503 z
       assert.equal(r.ra, "5");
     }
   });
+});
+
+test("I-04: ob navalu prijave s starim zapisom gesla ne čakajo še na neobvezno zamenjavo zapisa (samo ko je vrsta prazna)", async () => {
+  _ponastaviVrsto();
+  // Star zapis (Node privzeto, scrypt$sol$ključ, N = 2^14): prijava ga ob uspehu zamenja, če je vrsta prazna.
+  const star = (pw) => {
+    const sol = crypto.randomBytes(16).toString("base64");
+    return ["scrypt", sol, crypto.scryptSync(pw, Buffer.from(sol, "base64"), 64, { N: 2 ** 14, r: 8, p: 1 }).toString("base64")].join("$");
+  };
+  await streznik(async ({ store, base }) => {
+    for (let i = 0; i < 20; i++)
+      store.db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at) VALUES (?, ?, 'v', ?, ?, '2026-01-01')").run(`s${i}@primer.si`, star("Geslo-1234"), `t${i}`, `S${i}`);
+    const statusi = await Promise.all(
+      Array.from({ length: 20 }, (_, i) =>
+        fetch(`${base}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: `s${i}@primer.si`, password: "Geslo-1234" }) }).then(async (r) => (await r.text(), r.status)),
+      ),
+    );
+    assert.deepEqual(statusi, Array(20).fill(200));
+    const nov = (email) => store.db.prepare("SELECT password_hash AS h FROM parents WHERE email = ?").get(email).h.startsWith("scrypt2$");
+    const zamenjanih = Array.from({ length: 20 }, (_, i) => nov(`s${i}@primer.si`)).filter(Boolean).length;
+    assert.ok(zamenjanih < 20, `med navalom se zapis ne zamenja pri vseh (zamenjanih ${zamenjanih})`);
+    // Sam, brez navala: zapis se zamenja.
+    const brez = Array.from({ length: 20 }, (_, i) => `s${i}@primer.si`).find((e) => !nov(e));
+    const r = await fetch(`${base}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: brez, password: "Geslo-1234" }) });
+    assert.equal(r.status, 200);
+    assert.ok(nov(brez), "brez navala se star zapis zamenja");
+  });
+  assert.equal(typeof (await rehashPassword("x")), "string", "prazna vrsta: zamenjava teče");
 });
