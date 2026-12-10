@@ -214,6 +214,33 @@ async function newPage(browser, phone, label, base) {
   p.base = base;
   p.allow = []; // pričakovani odgovori ≥ 400 (npr. napačno geslo)
   p.on("pageerror", (e) => problem(`${label} ${p.where}`, `napaka strani: ${String(e.message).split("\n")[0].slice(0, 160)}`));
+  // DIAG AUDIT-171 (samo veja za diagnozo, ne združi): kateri opazovalci velikosti so tekli tik pred napako zanke
+  await p.addInitScript(() => {
+    const RO = window.ResizeObserver;
+    if (!RO) return;
+    const log = [];
+    window.ResizeObserver = class extends RO {
+      constructor(cb) {
+        const where = String(new Error().stack || "").split("\n").slice(0, 5).map((x) => x.replace(/https?:\/\/[^/]+/, "")).join(" < ");
+        super((entries, obs) => {
+          const t = performance.now();
+          const sizes = entries.map((e) => `${e.target.tagName}${e.target.id ? "#" + e.target.id : ""}.${String(e.target.className || "").split(" ")[0]}:${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`).join(",");
+          log.push({ t: Math.round(t * 10) / 10, where, sizes, frame: window.__roFrame || 0 });
+          if (log.length > 600) log.splice(0, 300);
+          return cb(entries, obs);
+        });
+      }
+    };
+    let f = 0;
+    const tick = () => ((window.__roFrame = ++f), requestAnimationFrame(tick));
+    requestAnimationFrame(tick);
+    window.addEventListener("error", (e) => {
+      if (!String(e.message).includes("ResizeObserver")) return;
+      const now = performance.now();
+      console.log("ROLOOP " + JSON.stringify(log.filter((x) => now - x.t < 200)));
+    }, true);
+  });
+  p.on("console", (m) => m.text().startsWith("ROLOOP") && console.log(`${label} ${p.where} ${m.text().slice(0, 6000)}`));
   p.on("console", (m) => {
     if (m.type() !== "error") return;
     const txt = m.text();
