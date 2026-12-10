@@ -18,11 +18,14 @@ export function padd(a, b) {
 }
 export const pneg = (a) => a.map(qneg);
 export const psub = (a, b) => padd(a, pneg(b));
+const VELIKO = 1n << 4096n;
 export function pmul(a, b) {
   if (!a.length || !b.length) return [];
   if (a.length + b.length - 2 > MAX_STOPNJA) throw Error("previsoka stopnja");
   const r = Array.from({ length: a.length + b.length - 1 }, () => NIC);
   for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) r[i + j] = qadd(r[i + j], qmul(a[i], b[j]));
+  // koeficienti največ 4096 bitov: zaščita pred eksplozijo velikosti (brez sodbe namesto zastoja strežnika)
+  for (const c of r) if (c[0] > VELIKO || -c[0] > VELIKO || c[1] > VELIKO) throw Error("prevelika števila");
   return pocisti(r);
 }
 export function ppow(a, k) {
@@ -54,8 +57,9 @@ function delitelji(n) {
   for (let d = 1n; d * d <= n; d++) if (n % d === 0n) out.push(d, n / d);
   return [...new Set(out)];
 }
-// Vse realne ničle (brez ponovitev), razvrščene. Napaka, ko ostanek brez racionalnih ničel ni stopnje <= 2.
-export function nicle(p) {
+// Racionalne ničle (izrek o racionalnih ničlah) in ostanek stopnje <= 2; napaka, ko ostanek višje stopnje nima
+// racionalnih ničel (z ohrani: true ostanek vrne). Vrne { racionalne: [števila], ostanek: polinom s celimi koeficienti }.
+export function racionalniRazcep(p, { ohrani = false } = {}) {
   p = pocisti(p);
   if (!p.length) throw Error("ničelni polinom");
   const out = [];
@@ -76,7 +80,8 @@ export function nicle(p) {
     let najden = null;
     const du = delitelji(a0);
     const dv = delitelji(an);
-    if (du.length * dv.length > 5000) throw Error("preveč kandidatov za racionalne ničle");
+    // kandidati × stopnja največ 3000: pri višjih stopnjah vsak preizkus stane, klic mora ostati pod ~50 ms
+    if (du.length * dv.length * p.length > 3000) throw Error("preveč kandidatov za racionalne ničle");
     outer: for (const u of du)
       for (const v of dv)
         for (const s of [1n, -1n]) {
@@ -86,10 +91,18 @@ export function nicle(p) {
             break outer;
           }
         }
-    if (!najden) throw Error("ostanek brez racionalnih ničel");
+    if (!najden) {
+      if (ohrani) break;
+      throw Error("ostanek brez racionalnih ničel");
+    }
     out.push(R(najden));
     p = deli(p, najden);
   }
+  return { racionalne: out, ostanek: p };
+}
+// Vse realne ničle (brez ponovitev), razvrščene. Napaka, ko ostanek brez racionalnih ničel ni stopnje <= 2.
+export function nicle(p0) {
+  const { racionalne: out, ostanek: p } = racionalniRazcep(p0);
   if (p.length === 3) {
     const [c, b, a] = p;
     const D = qsub(qmul(b, b), qmul(Q(4n), qmul(a, c)));
