@@ -17,7 +17,7 @@ import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto } from "./naloga.js";
-import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno } from "./sodba-oblika.js";
+import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -173,12 +173,6 @@ function vprasanjeInstruktorja(prevTutor, n) {
 // Potrditev na poznejšem sporočilu le na splošno vprašanje (zaprt seznam besed: »Kaj dobiš?«, »Kako bi nadaljeval?«,
 // »Odlično, kar izračunaj.«, »Izračunaj še $y$.«): pri »Katera rešitev je liha?«, »Zdaj razstavi levo stran.« učenčev
 // odgovor na nalogo ni odgovor na vprašanje (sedmi pregled). Napake in nepopolnost sodi vprasanjeInstruktorja zgoraj.
-const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva kako bi nadaljeval nadaljevala nadaljuješ nadaljuj " +
-  "nadaljujva začel začela začneš začni pokaži pokažeš odlično dobro super lepo prav tako točno je to kar izračunaj izračunaš " +
-  "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši a ali si da " +
-  "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
-  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so razstavi razstaviti razstaviš izračunati rešiti " +
-  "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
 const METODA = /^(?:\p{L}+[.!,]\s+){0,2}(?:kako\s+(?:bi\s+)?(?:zdaj\s+)?(?:izračunaš|pretvoriš|rešiš|odvajaš|integriraš|poenostaviš|razstaviš|nadaljuješ|začneš)|uporabi\s|katero pravilo|kateri obrazec|razširi ulomek)/iu;
 const METODA_BESEDE = /^(?:pravil[aoi]?m?|za|odvod[a]?|kvocienta|produkta|verižn\p{L}*|obraz\p{L}*|formul\p{L}*|vietov\p{L}*|substitucij\p{L}*|per|partes|po|delih|skupn\p{L}*|imenoval\p{L}*|ulom\p{L}*|enačb[oe]|kvadratn\p{L}*|potenc\p{L}*|lastnost\p{L}*|metod\p{L}*|poznaš|v|s|z|tega|ta|to|ki|si|ga|jo)$/iu;
 // ostanek povedi z namigom o metodi: le zaprt seznam, področne besede naloge in besedne zveze za funkcijo iz naloge
@@ -187,6 +181,7 @@ function metodaOstanek(stavek, n) {
   let r = stavek.replace(METODA, " ").replace(/\$[^$]*\$/g, " ").replace(n.vrsta === "teme" ? /(?:prv|drug)\p{L}*\s+(?=koordinat)/giu : /$^/, " ");
   if (PODROCNE[n.vrsta]) r = r.replace(PODROCNE[n.vrsta], " ");
   if (/(?<!\p{L})i(?!\p{L})/u.test(t)) r = r.replace(/(?:absolutn|konjugiran)\p{L}*\s+vrednost\p{L}*(?:\s+kompleksn\p{L}*\s+števil\p{L}*)?/giu, " ");
+  if (n.vrsta === "odvod" && /\)\s*\^|\^\s*\(|(?:sin|cos|tg|tan|ln|log)\s*\(?\s*\d+\s*x|√\s*\(/.test(t)) r = r.replace(/sestavljen\p{L}*\s+funkcij\p{L}*/giu, " ");
   if (/(?:sin|cos|tg|tan)\s*2/.test(t)) r = r.replace(/dvojn\p{L}*\s+kot\p{L}*/giu, " ");
   if (/log|ln|lg/.test(t)) r = r.replace(/prehod\p{L}*\s+na\s+drugo\s+osnovo|desetišk\p{L}*\s+logarit\p{L}*|na\s+primer/giu, " ");
   return (r.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase()) || METODA_BESEDE.test(w));
@@ -455,6 +450,10 @@ export async function sodbaCas(text, opts = {}) {
   // drugo vprašanje, brez sodbe; petindvajseti pregled)
   const zadnja = String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).at(-1) || "";
   if (!opts.prvo && METODA.test(zadnja) && !metodaOstanek(zadnja, n)) return null;
+  // povedi pred vprašanjem iz zaprtega seznama tudi ob namigu o metodi; neznan pogoj pred vprašanjem (»Iščemo nenegativne
+  // rešitve.«, »Rezultat podaj v procentih.«): brez sodbe, tudi brez napake (osemindvajseti pregled)
+  const predOk = splosnoVprasanje(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).slice(0, -1).filter((x) => !/^začni\s+s\s+kvadratom\s+binoma\.$/iu.test(x)).concat("Kaj dobiš?").join(" "), n);
+  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS))) return null;
   const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");

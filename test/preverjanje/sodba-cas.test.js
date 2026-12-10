@@ -132,7 +132,8 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   const izid = povzemiCas(await izmeriCas(nabori({ isto: true })));
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
-  assert.ok(izid.matura.sodba >= 37, `matura ${izid.matura.sodba}/121`);
+  // 36: »Kaj pomeni absolutna vrednost? Kaj narediš?« (pogoj ali drugo vprašanje pred vprašanjem) je od osemindvajsetega pregleda brez sodbe
+  assert.ok(izid.matura.sodba >= 36, `matura ${izid.matura.sodba}/121`);
   // 11 → 10 v štirinajstem pregledu: »tuja rešitev« v odgovoru je zdaj varna odpoved
   assert.ok(izid["v2-isto"].sodba >= 10, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
@@ -827,4 +828,16 @@ test("sedemindvajseti pregled: pogoj v učenčevem sporočilu pred nalogo, nezna
   for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
   assert.equal(vrsta(await pogovor(["Živjo", "Imam test jutri", "Reši enačbo 3x - 7 = 11."], "x = 6")), "pravilno");
   assert.equal(vrsta(await pogovor(["Reši enačbo 2x = 4.", "x = 2", "Reši enačbo 3x - 7 = 11."], "x = 6")), "pravilno");
+});
+
+test("osemindvajseti pregled: pogoj v inštruktorjevi povedi pred namigom o metodi ali pred »koliko je $…$?«", { skip }, async () => {
+  const nePravilno = [
+    kasneje("Reši enačbo x^2 - 9 = 0.", "x = 3, x = -3", "Iščemo nenegativne rešitve. Kako rešiš enačbo?"), kasneje("Izračunaj 3/4 + 1/2.", "5/4", "Rezultat podaj v procentih. Kako izračunaš?"),
+    kasneje("Reši enačbo x^2 - 9 = 0.", "x = 3, x = -3", "Naloga zahteva rešitev v prvem kvadrantu. Kako rešiš enačbo?"),
+    kasneje("Izračunaj 7/3.", "7/3", "Na dve decimalki natančno, koliko je $\\frac{7}{3}$?"), kasneje("Izračunaj √50.", "5√2", "Zaokroženo na desetinke, koliko je $\\sqrt{50}$?"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [kasneje("Reši enačbo x^2 - 9 = 0.", "x = 3", "Iščemo nenegativne rešitve. Kaj dobiš?"), kasneje("Reši enačbo 2x + 3 = 8.", "x = 250", "Rešitev potrebujemo v centimetrih, x je podan v metrih. Kako rešiš enačbo?")];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.equal(vrsta(k), null, `pravilen ${i}`);
+  assert.equal(vrsta(await kasneje("Odvajaj f(x) = (3x^2 - 1)^4", "f'(x) = 24x(3x^2 - 1)^3", "Uporabi pravilo za odvod sestavljene funkcije. Kaj dobiš?")), "pravilno");
 });

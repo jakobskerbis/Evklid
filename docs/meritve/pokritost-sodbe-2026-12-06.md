@@ -466,6 +466,20 @@ Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto 10/55, gene
 povsod 0 lažnih potrditev in 0 lažnih zavrnitev. Ostaja: pogoj, ki ga je inštruktor povedal v starejšem sporočilu,
 koda ne vidi (vidi le zadnje inštruktorjevo sporočilo).
 
+### Osemindvajseti neodvisni pregled (Opus): 3.808 primerov
+
+Prvo sporočilo brez napake; prejšnji popravki zdržijo. 115 lažnih potrditev je imelo dva vzroka v inštruktorjevem
+zadnjem sporočilu: (1) pogoj ali zahtevana oblika v povedi pred namigom o metodi (»Iščemo nenegativne rešitve. Kako rešiš
+enačbo?«, »Rezultat podaj v procentih. Kako izračunaš?«) se je prezrl, ker je namig o metodi zaobšel zaprti seznam za
+prejšnje povedi; (2) pogoj v isti povedi pred »koliko je $…$?« (»Na dve decimalki natančno, koliko je $\frac{7}{3}$?«).
+26 lažnih zavrnitev (23 »nepopolno«, 3 »napačno«) je imelo vzrok (1). Popravek: vse povedi pred zadnjo morajo biti iz
+zaprtega seznama tudi ob namigu o metodi, besedilo pred »koliko je« v isti povedi prav tako; drugače ni ne potrditve ne
+napake. Po popravku na njegovih primerih: 2 potrditvi od 2.707 napačnih (»2 < x«, pregledovalec sam: pravilno;
+pričakovano 0 resničnih; manjše je boljše), 0 lažnih zavrnitev od 1.113 pravilnih (pričakovano 0), 102 pravilni
+potrjeni (večje je boljše). Pregledi 7–27 brez nove lažne potrditve. Razvojni nabori: matura 36/121 (prej 37; večje je
+boljše; »Kaj pomeni absolutna vrednost? Kaj narediš?« je zdaj varna odpoved), koraki 14/28, v2-isto 10/55, generirano
+2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

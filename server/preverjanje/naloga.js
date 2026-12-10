@@ -341,7 +341,7 @@ export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([
 // »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun
 // brez neenakosti in besed ali pozdrav iz zaprtega seznama (sedemindvajseti pregled).
 const POGOJ_BESEDE = /(?<!\p{L})(?:naravn|cel[aeiou]?h?(?!\p{L})|celoštevil|pozitiv|negativ|kompleks|realn|pogoj|interval|decimal|zaokro|ulom|stopinj|radian|oblik|vedno|vse|množic|natančn|rezultat|rešitev|rešitve|zapiši|piši|uporab|potrebuj|točk|delamo|rešuj|rešujemo|mora|odstot|enot)|(?<!\p{L})(?:samo|le|brez|kot|v\s+[NZQRC])(?!\p{L})|[ℕℤℚℝℂ]/iu;
-const POZDRAV = /^(?:živjo|zdravo|pozdravljen\p{L}*|hej|hvala|ok|okej|oke|ja|da|aha|razumem|super|prav|lepo|dobro|odlično|naprej|imam|eno|vprašanje|pomagaj|pomoč|mi|prosim|lahko|in|še|naloga|nalogo|imam|test|jutri|danes|kontrolno|kontrolna|maturo|matura|vadim|učim|zdaj|spet|tole)$/iu;
+const POZDRAV = /^(?:živjo|zdravo|pozdravljen\p{L}*|hej|hvala|ok|okej|oke|ja|da|aha|razumem|super|prav|lepo|dobro|odlično|naprej|imam|eno|vprašanje|pomagaj|pomoč|mi|prosim|lahko|in|še|naloga|nalogo|imam|test|jutri|danes|kontrolno|kontrolna|maturo|matura|vadim|učim|zdaj|spet|tole|rabim|pri|za|iz|matematik\p{L}*|zbirk\p{L}*|učbenik\p{L}*|stran|strani)$/iu;
 export function predNalogoCisto(m, looksLikeTask) {
   const t = izTeX(String(m || ""));
   if (/[<>≤≥≠∈]/.test(t) || POGOJ_BESEDE.test(t)) return false;

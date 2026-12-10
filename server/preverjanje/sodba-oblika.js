@@ -400,3 +400,20 @@ export function arctanSkok(p, x) {
   }
   return false;
 }
+
+// Besede inštruktorja, ki ne spremenijo vprašanja (»Odlično, kar izračunaj.«); iz sodba-cas.js (varovalo velikosti).
+export const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva kako bi nadaljeval nadaljevala nadaljuješ nadaljuj " +
+  "nadaljujva začel začela začneš začni pokaži pokažeš odlično dobro super lepo prav tako točno je to kar izračunaj izračunaš " +
+  "reši rešiš rezultat končni končno odgovor poskusi poskusiš zdaj naprej lahko mi poveš povej napiši a ali si da " +
+  "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
+  "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so razstavi razstaviti razstaviš izračunati rešiti " +
+  "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
+// »Na dve decimalki natančno, koliko je $…$?«: besedilo pred »koliko je« v isti povedi mora biti iz zaprtega seznama
+// (osemindvajseti pregled)
+export function neutralnaPredpona(prevTutor, re) {
+  const tail = String(prevTutor || "").trim().slice(-300);
+  const m = re.exec(tail);
+  if (!m) return true;
+  const pred = tail.slice(0, m.index).split(/(?<=[.!?])\s+/).at(-1) || "";
+  return !/[$\d=<>+*/^√∫]/.test(pred) && (pred.match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()));
+}
