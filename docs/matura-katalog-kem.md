@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 176 (72,1 %), delno: 47 (19,3 %), manjka: 19 (7,8 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 187 (76,6 %), delno: 38 (15,6 %), manjka: 17 (7,0 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K18 in K19, pred K22, K24 in K25: da 176 (72,1 %), delno 47 (19,3 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K14, K15, K16 in K17, pred K18 in K19: da 167 (68,4 %), delno 56 (23,0 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K11 in K13, pred K14, K15, K16 in K17: da 158 (64,8 %), delno 64 (26,2 %), manjka 20 (8,2 %), OŠ 2 (0,8 %).
 Po dopolnitvah K5, K6, K10 in K12, pred K11 in K13: da 152 (62,3 %), delno 67 (27,5 %), manjka 23 (9,4 %), OŠ 2 (0,8 %).
@@ -74,16 +75,16 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.13 Elementi in spojine v bioloških sistemih in sodobnih tehnologijah | 8 | 8 | 0 | 0 | 0 |
 | 4.14 Zgradba in poimenovanje organskih spojin | 12 | 7 | 4 | 1 | 0 |
 | 4.15 Osnove organskih reakcij | 6 | 1 | 4 | 1 | 0 |
-| 4.16 Ogljikovodiki | 11 | 6 | 4 | 1 | 0 |
-| 4.17 Halogenirani ogljikovodiki | 5 | 3 | 1 | 1 | 0 |
-| 4.18 Organske kisikove spojine | 35 | 14 | 15 | 6 | 0 |
+| 4.16 Ogljikovodiki | 11 | 9 | 1 | 1 | 0 |
+| 4.17 Halogenirani ogljikovodiki | 5 | 5 | 0 | 0 | 0 |
+| 4.18 Organske kisikove spojine | 35 | 20 | 10 | 5 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **176** | **47** | **19** | **2** |
+| **Skupaj** | **244** | **187** | **38** | **17** | **2** |
 
 Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 133, delno 12, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
-ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem. Najšibkejši so
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 54, delno 26, manjka 12 (pred dopolnitvami K22, K24 in K25 da 43, delno 35,
+manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 pa sklop 4.17. Najšibkejši so
 zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
@@ -101,16 +102,13 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 - **4.15** pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji (4.15.4).
 - **4.16** elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje) in
   imena produktov (4.16.9).
-- **4.17** reaktivnost halogeniranih ogljikovodikov glede na vrsto halogena (4.17.3).
-- **4.18** razlika med alkoholi in fenoli (4.18.3); nukleofilne adicije na karbonilno skupino (HCN oz. NaCN/H⁺,
-  NaHSO₃) in adicije z eliminacijo (amini, hidrazini, 2,4-dinitrofenilhidrazin) (4.18.14); umiljivi in neumiljivi
-  lipidi (4.18.28); žarkost maščob (4.18.32); tetraciklični skelet steroidov (4.18.33); delovanje površinsko aktivnih
+- **4.18** razlika med alkoholi in fenoli (4.18.3); umiljivi in neumiljivi lipidi (4.18.28); žarkost maščob (4.18.32); tetraciklični skelet steroidov (4.18.33); delovanje površinsko aktivnih
   snovi (4.18.34).
 - **4.19** delitev aminokislin (nevtralne, kisle, bazične, alifatske, aromatske, heterociklične) (4.19.5);
   kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«).
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«.
 
 
 ## Po sklopih
@@ -370,23 +368,23 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 |---|---|---|
 | *Alkani in cikloalkani* – 4.16.1 vrelišča z dolžino verige, kateri alkani so plini | `KEM-SS-3/ogljikovodiki`, `KEM-SS-4/organska-kemija` | da |
 | 4.16.2 vpliv razvejenosti na vrelišče | `KEM-SS-3/izomerija`, `KEM-SS-4/organska-kemija` | da |
-| 4.16.3 nereaktivnost alkanov s kislinami, bazami, oksidanti, reducenti | `KEM-SS-3/ogljikovodiki` | delno – omenjena, ne razložena (nepolarne vezi C–H, C–C) |
+| 4.16.3 nereaktivnost alkanov s kislinami, bazami, oksidanti, reducenti | `KEM-SS-3/ogljikovodiki` | da – nepolarne, močne vezi C–H in C–C, vprašanje s heksanom (dopolnitev K22) |
 | 4.16.4 radikalsko halogeniranje in vpliv zgradbe substrata na produkte | `KEM-SS-3/organske-reakcije` | delno – potek v »Bolj natančno«; vpliv zgradbe (primarni, sekundarni, terciarni H, zmes izomerov) manjka |
-| *Alkeni, cikloalkeni, alkini* – 4.16.5 elektrofilne adicije HX, vode, Br₂, Cl₂ | `KEM-SS-3/organske-reakcije` | delno – na eten in propen (Markovnikovo pravilo) da; adicije na alkine in cikloalkene manjkajo |
+| *Alkeni, cikloalkeni, alkini* – 4.16.5 elektrofilne adicije HX, vode, Br₂, Cl₂ | `KEM-SS-3/organske-reakcije`, `KEM-SS-3/ogljikovodiki`, `KEM-SS-3/karbonilne-spojine` | da – eten in propen (Markovnikovo pravilo); adicija v dveh stopnjah na alkine in adicije na cikloheksen z vprašanjem (dopolnitev K22); hidratacija alkinov (K25) |
 | 4.16.6 katalitsko hidrogeniranje | `KEM-SS-3/organske-reakcije`, `KEM-SS-4/organska-kemija` | da – Primer 1 (propen + H₂, nikljev katalizator), utrjevanje olj; hidrogeniranje trojne vezi le v splošni definiciji adicije |
 | *Aromatske spojine* – 4.16.7 struktura benzena, prepozna formulo arena | `KEM-SS-3/ogljikovodiki` | da |
 | 4.16.8 razlika v reaktivnosti arenov in alkenov | `KEM-SS-3/ogljikovodiki` | da |
 | 4.16.9 elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje), imena produktov | – | manjka |
-| *Ogljikovodiki kot gorivo* – 4.16.10 naravni viri, energija, surovina za industrijo, vpliv na okolje | `KEM-SS-3/ogljikovodiki` | delno – zemeljski plin in jeklenka da; nafta, frakcionirna destilacija, surovina za petrokemijo, učinek tople grede manjkajo |
+| *Ogljikovodiki kot gorivo* – 4.16.10 naravni viri, energija, surovina za industrijo, vpliv na okolje | `KEM-SS-3/ogljikovodiki` | da – nafta, frakcionirna destilacija (preglednica frakcij), kreking, petrokemija, učinek tople grede; dve vprašanji (dopolnitev K22) |
 | 4.16.11 enačba popolne oksidacije in računanje | `KEM-SS-1/urejanje-enacb`, `KEM-SS-4/organska-kemija`, `KEM-SS-1/plini` | da |
 
 ### 4.17 Halogenirani ogljikovodiki
 
 | Vsebina ali cilj (kataloga) | Lekcija | Pokritost |
 |---|---|---|
-| *Reakcije* – 4.17.1 nukleofilna substitucija (bazična hidroliza, reakcija z amoniakom) | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/organske-reakcije` | delno – bazična hidroliza da; reakcija z amoniakom (nastanek amina) manjka |
+| *Reakcije* – 4.17.1 nukleofilna substitucija (bazična hidroliza, reakcija z amoniakom) | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/organske-reakcije` | da – bazična hidroliza; reakcija z amoniakom do amina z vprašanjem (dopolnitev K24) |
 | 4.17.2 eliminacije vodikovih halogenidov | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/organske-reakcije` | da |
-| *Lastnosti in uporaba* – 4.17.3 reaktivnost glede na vrsto halogena | – | manjka (jakost vezi C–F do C–I) |
+| *Lastnosti in uporaba* – 4.17.3 reaktivnost glede na vrsto halogena | `KEM-SS-3/halogenoalkani-in-alkoholi` | da – energije vezi C–F do C–I, vrsta reaktivnosti, vprašanje z razvrščanjem (dopolnitev K24) |
 | 4.17.4 lastnosti (vrelišče, topnost v vodi) | `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
 | 4.17.5 vpliv na okolje (freoni, ozonska luknja) | `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
 
@@ -399,15 +397,15 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | *Alkoholi in fenoli* – 4.18.3 razlika med alkoholi in fenoli | – | manjka |
 | 4.18.4 nastanek alkoholatov in fenolatov (Na, NaOH) | `KEM-SS-3/halogenoalkani-in-alkoholi` | delno – alkoholat z natrijem da; fenolat in razlika pri NaOH manjkata |
 | 4.18.5 razvrsti alkohole na primarne, sekundarne, terciarne | `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
-| 4.18.6 nastanek etanola s fermentacijo | `KEM-SS-3/karbonilne-spojine` | delno – le omemba v uvodu (etanol in etanal nastajata pri vrenju sladkorjev v sadju); enačba alkoholnega vrenja in vloga kvasovk manjkata |
+| 4.18.6 nastanek etanola s fermentacijo | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/karbonilne-spojine` | da – enačba alkoholnega vrenja, kvasovke, računsko vprašanje (dopolnitev K24) |
 | 4.18.7 sinteze alkoholov iz kisikovih spojin in alkenov | `KEM-SS-3/organske-reakcije`, `KEM-SS-3/karbonilne-spojine`, `KEM-SS-3/halogenoalkani-in-alkoholi` | da – hidratacija alkena, redukcija karbonila, hidroliza halogenoalkana |
-| 4.18.8 dehidriranje alkoholov do etrov oz. alkenov | `KEM-SS-3/halogenoalkani-in-alkoholi` | delno – do alkena da; do etra (presežek alkohola, nižja temperatura) manjka |
+| 4.18.8 dehidriranje alkoholov do etrov oz. alkenov | `KEM-SS-3/halogenoalkani-in-alkoholi` | da – do alkena pri 170 °C, do etra pri 140 °C s presežkom alkohola, vprašanje (dopolnitev K24) |
 | 4.18.9 oksidacija do karbonilnih spojin in karboksilnih kislin | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/karbonilne-spojine` | da |
-| 4.18.10 substitucija alkoholov do alkil halogenidov | `KEM-SS-3/halogenoalkani-in-alkoholi` | delno – le vrstica v preglednici reakcij (alkohol + HBr → bromoalkan) in povzetek; enačba, primer in vprašanje manjkajo |
+| 4.18.10 substitucija alkoholov do alkil halogenidov | `KEM-SS-3/halogenoalkani-in-alkoholi` | da – enačba alkohol + HBr in vprašanje s propan-2-olom (dopolnitev K24) |
 | 4.18.11 nastanek estrov | `KEM-SS-3/karboksilne-kisline-in-derivati` | da |
-| 4.18.12 pomen in razširjenost metanola, etanola, glicerola | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – glicerol le kot del maščob; strupenost metanola in uporaba niso obravnavane |
-| *Aldehidi in ketoni* – 4.18.13 nastanek iz alkoholov, karboksilnih kislin in alkinov | `KEM-SS-3/karbonilne-spojine` | delno – iz alkoholov da; iz karboksilnih kislin in iz alkinov (hidratacija) manjka |
-| 4.18.14 adicije (NaCN/H⁺, NaHSO₃) in adicije z eliminacijo (amini, hidrazini, 2,4-dinitrofenilhidrazin) | – | manjka |
+| 4.18.12 pomen in razširjenost metanola, etanola, glicerola | `KEM-SS-3/halogenoalkani-in-alkoholi`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – uporaba etanola, strupenost in uporaba metanola, lastnosti in uporaba glicerola, vprašanje (dopolnitev K24) |
+| *Aldehidi in ketoni* – 4.18.13 nastanek iz alkoholov, karboksilnih kislin in alkinov | `KEM-SS-3/karbonilne-spojine` | da – oksidacija alkoholov; hidratacija alkinov prek enola z vprašanjem; keton s segrevanjem kalcijeve soli kisline (dopolnitev K25) |
+| 4.18.14 adicije (NaCN/H⁺, NaHSO₃) in adicije z eliminacijo (amini, hidrazini, 2,4-dinitrofenilhidrazin) | `KEM-SS-3/karbonilne-spojine` | da – nukleofilna adicija HCN in NaHSO₃, adicija z eliminacijo (imin, hidrazon), dokaz z 2,4-DNFH; rešeni primer in dve vprašanji (dopolnitev K25) |
 | 4.18.15 produkti oksidacije in redukcije karbonilne skupine | `KEM-SS-3/karbonilne-spojine` | da |
 | 4.18.16 oksidacija aldehidov in ketonov, Tollensov in Fehlingov reagent | `KEM-SS-3/karbonilne-spojine` | da |
 | *Karboksilne kisline in derivati* – 4.18.17 nastanek iz primarnih alkoholov in aldehidov | `KEM-SS-3/karbonilne-spojine`, `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
@@ -675,14 +673,14 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K17 – opravljeno 10. 12. 2026 | `KEM-SS-2/galvanski-cleni-in-elektroliza` | 4.10.5, 4.10.7, 4.10.8 | Faradayev zakon z rešenim primerom in vprašanjem; polreakcije pri elektrolizi taline NaCl in raztopine KI (redukcija vode) z vprašanjem; baterija, svinčev akumulator, gorivna celica; vaji 5, 21. | 2 delno, 1 manjka | 3 |
 | K18 – opravljeno 10. 12. 2026 | `KEM-SS-2/alkalijske-kovine-in-halogeni` | 4.12.3, 4.12.4, 4.12.5, 4.12.8 | Tališča in gostote proti Fe, Cu; vprašanje o plamenu; viri halogenov; H₂ + X₂, kislost HX. | 4 delno | 4 |
 | K19 – opravljeno 10. 12. 2026 | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | 4.13.2, 4.13.3, 4.13.6, 4.13.7, 4.13.8 | Vprašanja o lastnostih H₂SO₄ in HNO₃, imenih klorovih soli, siliciju, steklu, cementu, nanodelcih. | 5 delno | 5 |
-| K22 | `KEM-SS-3/ogljikovodiki` | 4.16.3, 4.16.5, 4.16.10 | Zakaj so alkani nereaktivni; adicije na alkine in cikloalkene; nafta, frakcionirna destilacija, topla greda. | 3 delno | 3 |
-| K24 | `KEM-SS-3/halogenoalkani-in-alkoholi` | 4.17.1, 4.17.3, 4.18.6, 4.18.8, 4.18.10, 4.18.12 | Reakcija z NH₃, reaktivnost C–F do C–I, fermentacija, etri, alkohol + HX, metanol in glicerol. | 5 delno, 1 manjka | 6 |
-| K25 | `KEM-SS-3/karbonilne-spojine` | 4.18.13, 4.18.14 | Karbonili iz alkinov in kislin; adicije HCN, NaHSO₃, hidrazinov in 2,4-DNFH z rešenim primerom. | 1 delno, 1 manjka | 2 |
+| K22 – opravljeno 10. 12. 2026 | `KEM-SS-3/ogljikovodiki` | 4.16.3, 4.16.5, 4.16.10 | Zakaj so alkani nereaktivni; adicije na alkine in cikloalkene; nafta, frakcionirna destilacija, topla greda. | 3 delno | 3 |
+| K24 – opravljeno 10. 12. 2026 | `KEM-SS-3/halogenoalkani-in-alkoholi` | 4.17.1, 4.17.3, 4.18.6, 4.18.8, 4.18.10, 4.18.12 | Reakcija z NH₃, reaktivnost C–F do C–I, fermentacija, etri, alkohol + HX, metanol in glicerol. | 5 delno, 1 manjka | 6 |
+| K25 – opravljeno 10. 12. 2026 | `KEM-SS-3/karbonilne-spojine` | 4.18.13, 4.18.14 | Karbonili iz alkinov in kislin (kalcijeve soli); adicije HCN, NaHSO₃, hidrazinov in 2,4-DNFH z rešenim primerom. | 1 delno, 1 manjka | 2 |
 | K26 | `KEM-SS-3/karboksilne-kisline-in-derivati` | 4.18.18 | Kislinski kloridi, anhidridi, nitrili in shema medsebojnih pretvorb z vprašanjem. | 1 delno | 1 |
 | K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
 | K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18 in K19 (38 postavk), odprtih 6 dopolnitev z 19 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K22, K24 in K25 (49 postavk), odprte 3 dopolnitve z 8 postavkami.
 
 ### b) Nova lekcija
 
@@ -701,8 +699,8 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 176 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 176 + 19 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 187 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K22, K24, K25) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve: 187 + 8 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
   ki rabijo le vprašanje (K15, K16 in K19 opravljeno), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
@@ -714,6 +712,10 @@ Skupaj 8 novih lekcij, 49 postavk.
   baterije, akumulatorje in gorivne celice), zato je ostala v lekcijah; razdelitev lekcij odloči j.
 - K18: po dopolnitvi ima `KEM-SS-2/alkalijske-kovine-in-halogeni` 3130 besed (cilj 1300–2300, `check-lesson.js`
   opozori). Dodana snov sledi postavkam 4.12.3, 4.12.5 in 4.12.8, zato je ostala v lekciji; razdelitev odloči j.
+- K22, K24 in K25: po dopolnitvi imajo `KEM-SS-3/ogljikovodiki` 3274, `KEM-SS-3/halogenoalkani-in-alkoholi` 3318 in
+  `KEM-SS-3/karbonilne-spojine` 2920 besed (cilj 1300–2300, `check-lesson.js` opozori). Pregled je skrajšal dodano besedilo,
+  ki je presegalo postavke (hidrogeniranje alkinov, imena etrov, pot prek kislinskega klorida, ki ga dijak tedaj še ne pozna);
+  ostalo je v besedilu postavk. Razdelitev lekcij odloči j.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
