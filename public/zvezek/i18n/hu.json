@@ -474,5 +474,16 @@
   "zv.typeset.noTex": "Ezt nem tudom átalakítani. Javítsd ki.",
   "zv.typeset.done": "A kézírás nyomtatott alakra alakítva. A Visszavonás visszahozza.",
   "zv.search.src.tisk": "Átalakítva",
-  "zv.typeset.changed": "A kézírás közben megváltozott. Jelöld ki újra."
+  "zv.typeset.changed": "A kézírás közben megváltozott. Jelöld ki újra.",
+  "zv.pageMenu.versions": "Korábbi változatok",
+  "zv.versions.title": "A(z) {i}. oldal korábbi változatai",
+  "zv.versions.about": "Az Evklid menet közben elmenti az oldal korábbi állapotait: írás közben {min} percenként és törlés előtt. {dni} napig maradnak meg.",
+  "zv.versions.none": "Ennek az oldalnak még nincs korábbi változata. Írás közben mentődnek.",
+  "zv.versions.restore": "Visszaállítás",
+  "zv.versions.restored": "Az oldal visszaállt a korábbi változatra ({cas}). A visszaállítás előtti állapot a változatok között van.",
+  "zv.versions.preview": "A kiválasztott változat előnézete",
+  "zv.err.zvezek_razlicica": "Az oldalt közben egy másik eszközön módosították. Zárd be a füzetet, és nyisd meg újra.",
+  "zv.err.zvezek_razlicica_ni": "Ez a változat már nem létezik.",
+  "zv.versions.objects": "Objektumok (eredmények, grafikonok, képek): {n}",
+  "zv.versions.changed": "Az oldalt közben egy másik eszközön módosították. A legújabb betöltődött; most újra választhatsz változatot."
 }
