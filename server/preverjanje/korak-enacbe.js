@@ -4,7 +4,7 @@
 // nalogi, zato koda tu nikoli ne potrdi). j 10. 12. 2026: »Mislil sem 100% preverljivih korakov odgovorov«.
 import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
-import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
+import { WRONG_RULES, PARTIAL_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
@@ -48,9 +48,12 @@ function relacija(del) {
   if (/\(\s*[-+−:·*×/]\s*[\d.,]+\s*\)\s*$|[*·×:]\s*\(\s*[-+−]?[\d.,]+\s*\)\s*$|=\s*[-−]?[\d.,]+\s+[·*×:]\s*[\d.,]+\s*$|\s\(\s*[-+−]\s*\d/.test(s) || deljenjeDvoumno(s)) return null;
   // veriga »f'(x) = 3x² − 6x = 0« ali »D = b² − 4ac = 1«: ime na začetku odpade, ostane zadnji par
   const deli = s.split(/=/);
+  let ime = "";
   if (deli.length > 2) {
     if (/[<>≤≥]/.test(s)) return null;
-    const ostali = /^\s*[A-Za-z]\w*'*\s*(?:\(\s*[a-z]\s*\))?\s*$/.test(deli[0]) ? deli.slice(1) : deli;
+    const imenovan = /^\s*[A-Za-z]\w*'*\s*(?:\(\s*[a-z]\s*\))?\s*$/.test(deli[0]);
+    if (imenovan) ime = deli[0].replace(/\s+/g, "");
+    const ostali = imenovan ? deli.slice(1) : deli;
     if (ostali.length < 2) return null;
     s = `${ostali[0].trim()} = ${ostali.at(-1).trim()}`;
   }
@@ -69,7 +72,9 @@ function relacija(del) {
   const sama = (u) => u === x;
   const stevilo = (u) => !!u && !new RegExp(`(?<![a-z])${x}(?![a-z])`).test(u);
   const prosta = z.split(/<=|>=|=|<|>/).length === 2 && ((sama(l) && stevilo(d)) || (sama(d) && stevilo(l)));
-  return { s: s.trim(), z, x, prosta, enacba: op === "=" };
+  // zapis operacije kot nedokončan račun na desni (»2x + 3 = 7 − 3«): brez sodbe (37. pregled)
+  if (!prosta && /^[-−]?[\d.,]+\s+[-−+]\s*[\d.,]+$/.test(String(d))) return null;
+  return { s: s.trim(), z, x, prosta, enacba: op === "=", ime };
 }
 
 /**
@@ -119,6 +124,19 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     // analiza predznaka: faktor produkta proti ničli (»(x − 1)(x − 3) < 0, x − 1 > 0«, »x − 1 > 0, x − 3 < 0«)
     const faktor = (u) => `${a.z}|${String(naloga).replace(/[−–]/g, "-")}`.replace(/\s+/g, "").includes(`(${u})`);
     if (!a.enacba && qb === "0" && (faktor(pb) || (qa === "0" && linearna(pa) && linearna(pb)))) continue;
+    // različni imenovani funkciji (»f(x) = … = 0«, »f'(x) = … = 0«) sta dve enačbi, ne izpeljava (37. pregled)
+    if ((a.ime || b.ime) && a.ime !== b.ime) continue;
+    // pogoji (definicijsko območje »x² − 4 > 0, x + 1 > 0«): dve neenačbi proti ničli nista prehod
+    if (!a.enacba && !b.enacba && qa === "0" && qb === "0") continue;
+    // dve enačbi »… = 0«, druga nižje stopnje in ne rešena oblika (»x² − 5x + 6 = 0 in 2x − 5 = 0«): drugi izraz, ne prehod
+    const stopnja = (u) => Math.max(new RegExp(`(?<![a-z])${a.x}(?![a-z])`).test(u) ? 1 : 0, ...[...u.matchAll(/\^\(?(\d+)/g)].map((m) => Number(m[1])));
+    if (a.enacba && b.enacba && qa === "0" && qb === "0" && !b.prosta && stopnja(pb) < stopnja(pa)) continue;
+    // drugi primer |L| z obrnjenim predznakom (»x − 1 = 3, 1 − x = 3«): leva stran je nasprotna (preverjeno numerično)
+    const nasprotni = [0.37, 1.91, -2.3, 4.7].every((t) => {
+      const u = value(pa.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`)), w = value(pb.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`));
+      return u !== null && w !== null && Number.isFinite(u) && Math.abs(u + w) <= 1e-9 * Math.max(1, Math.abs(u));
+    });
+    if (qa === qb && nasprotni) continue;
     if ((pa === pb && prost(qa) && prost(qb)) || (qa === qb && (pb === `-(${pa})` || pa === `-(${pb})` || pb === `-${pa}` || pa === `-${pb}`))) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;

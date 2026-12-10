@@ -75,3 +75,8 @@ test("35. pregled: »2^2x«, »e^2x«: brez sodbe", { skip }, async () => {
   assert.equal(await sodi("x = 4", "Reši enačbo 2^2x = 16."), null);
   assert.equal(await sodi("x = 2", "Reši enačbo e^2x = e^4."), null);
 });
+
+test("37. pregled: kandidati pred preizkusom pri logaritmu ali korenu niso napaka", { skip }, async () => {
+  assert.equal(await sodi("x = 2 ali x = -4", "Reši enačbo log_2(x) + log_2(x + 2) = 3.", "Reši jo."), null);
+  assert.equal(await sodi("x = 3 ali x = -2", "Reši enačbo √(x + 6) = x.", "Kaj dobiš?"), null);
+});

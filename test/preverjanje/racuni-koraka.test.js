@@ -79,3 +79,9 @@ test("36. pregled: alineja ali minus, deljenje s »2π«, površna tekoča verig
     assert.equal(racuniKoraka(t), null, t);
   assert.equal(racuniKoraka("• 7 · 2 = 15")?.wrong, true);
 });
+
+test("37. pregled: zaokrožen vmesni člen, »sin π/6«, koren nad produktom: brez sodbe; velika napaka ostane", () => {
+  for (const t of ["10 · sin 20° = 10 · 0,34 = 3,4", "√2 · 3 ≈ 1,4 · 3 ≈ 4,2", "4 · cos 5° = 4 · 1 = 4", "1/3 · 9 = 0,33 · 9 = 2,97", "sin π/6 = 1/2", "sin 2·30° = sin 60° = 0,87", "√16·4 = 8", "∛8·27 = 6"])
+    assert.equal(racuniKoraka(t), null, t);
+  assert.equal(racuniKoraka("c^2 = 49 + 25 - 2*7*5*cos120 = 74 - 35 = 39")?.wrong, true);
+});

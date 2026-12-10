@@ -278,6 +278,8 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
     return { verdict: { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "resitev",
       note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's final answer with the task: ${finding}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` } };
   }
+  // kandidati pred preizkusom (»x = 2 ali x = −4« pri logaritmu ali korenu): tuja rešitev še ni zavržena (37. pregled)
+  if ((r.vrsta === "posledica" || /ni rešitev prvotne|tuj/i.test(r.why || "")) && /log|sqrt|Abs|\//.test(nal.z)) return null;
   if (r.vrsta === "napaka" || r.vrsta === "posledica") {
     const finding = `the student's final answer »${zapis}« is not the solution set of the task »${nal.s}«: ${r.why}`;
     return { verdict: { wrong: true, finding, fact: null, how: "symbolic", status: "napaka", vir: "sympy", izvor: "resitev",

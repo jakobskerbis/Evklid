@@ -75,8 +75,10 @@ export function racun(del) {
   if (/\d:\s|\s:\d/.test(s)) return null;
   // odstotek le kot samostojno število (»75 %«), nikoli v računu (»102 + 15 %« je okrajšava, ne 102,15)
   if (/%/.test(s) && !/^[-−]?\d+(?:[.,]\d+)?\s*%$/.test(s)) return null;
-  // »16^1/2« (koren ali polovica?), »√9 + 16« (izgubljena črta korena?): brez sodbe (35. pregled)
-  if (/\^\s*\d+\s*\/\s*\d/.test(s) || /√\s*\d+(?:[.,]\d+)?\s*[+\-−]/.test(s)) return null;
+  // »16^1/2« (koren ali polovica?), »√9 + 16« (izgubljena črta korena?): brez sodbe (35. pregled); »√16·4«, »∛8·27«,
+  // »sin π/6«, »sin 2·30°« (koren ali kotna funkcija na produktu ali kvocientu?; 37. pregled)
+  if (/\^\s*\d+\s*\/\s*\d/.test(s) || /[√∛]\s*\d+(?:[.,]\d+)?\s*[+\-−·*×\/]/.test(s) ||
+    /(?:sin|cos|tan|tg|ctg|cot)\s*(?!\()[\dπ.,°\s]*[\/·*×]/.test(s)) return null;
   // presledek med števili (razen tisočic »50 000«): »1 1/2«, »7 8« sta nejasna
   if (/\d\s+\d/.test(s.replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"))) return null;
   if (/^[*/^·×÷:)]|[+\-−–*/^·×÷:(]$/.test(s.replace(/\s+/g, ""))) return null;
@@ -153,6 +155,11 @@ function napakaVerige(deli, priblizno = false) {
     // golo število za golim (»x + 3 = 7 = 4«): površen zapis naslednjega koraka, ne račun
     if (a.gol && b.gol && !(a.u && b.u)) continue;
     if (a.gol && i > 0 && r[i - 1] === null) continue;
+    // zaokrožen vmesni člen (»10 · sin 20° = 10 · 0,34«, »√2 · 3 ≈ 1,4 · 3«, »1/3 · 9 = 0,33 · 9«): desna stran računa z
+    // zaokroženimi vrednostmi leve, napake zaokrožitve ne znamo omejiti (37. pregled)
+    const transc = /sin|cos|tan|tg|ctg|cot|ln|log|sqrt|√|∛|π|\//;
+    if (!b.gol && transc.test(a.s) && (b.dec || !transc.test(b.s)) &&
+      a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - w) <= 0.05 * Math.max(Math.abs(v), Math.abs(w))))) continue;
     // površna tekoča veriga (»9 + 16 = √25 = 5«, »1/2 + 1/3 = 5/6 · 6 = 5«): desna stran računa z vrednostjo leve (36. pregled)
     if (!a.gol && (b.s.match(/\d+(?:[.,]\d+)?/g) || []).some((u) => a.vrednosti.some((v) => Math.abs(v - value(u)) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
     if (!a.gol && a.vrednosti.some((v) => { const f = /^\s*(\d+)\s*\/\s*(\d+)/.exec(b.s); return f && Math.abs(v - Number(f[1]) / Number(f[2])) <= 1e-9; })) continue;
