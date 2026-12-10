@@ -246,7 +246,7 @@ test("tutor flashcards: saved from a reply, shown as an event, reviewed with spa
 });
 
 test("adaptive difficulty: practice results raise the suggested level for a path topic", async () => {
-  const { studentResults } = await import("../../server/results.js");
+  const { studentResults } = await import("../../server/instruktor/results.js");
   const store = openDb(":memory:");
   const s = store.createStudent("Ana");
   assert.equal(studentResults(store, s.id, "T1").tier, "osnovna");

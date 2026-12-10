@@ -1,9 +1,9 @@
-// P1-5: prepoznava napačnih predstav s kodo (server/napacne-predstave.js). Vsak vzorec iz načrta (predznak, obratna
+// P1-5: prepoznava napačnih predstav s kodo (server/instruktor/napacne-predstave.js). Vsak vzorec iz načrta (predznak, obratna
 // vrednost, faktor 2, red velikosti, enota) in napaka generatorja; pravilen rezultat (tudi v drugi enoti) in vse, česar
 // koda ne prepozna, vrne null; opomba nikoli ne vsebuje pravilnega rezultata.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { napacnaPredstava, KODE } from "../../server/napacne-predstave.js";
+import { napacnaPredstava, KODE } from "../../server/instruktor/napacne-predstave.js";
 
 const np = (pravilno, ucenec) => napacnaPredstava({ pravilno, ucenec });
 

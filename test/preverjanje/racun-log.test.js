@@ -1,7 +1,7 @@
 // AUDIT-118: »log(x)« brez osnove v bloku RACUN inštruktorja in kartic je desetiški kot v kalkulatorju
 // (public/graph/math.js: log = log10) in skenerju (server/scan.js casText). SymPy ga bere kot ln, zato je bil pravilen
 // pH »vrednost: -log(0.01) | 2« ovržen in je sprožil popravek pri pravilnem odgovoru. ln, lg, log10, log2, log_b(x) in
-// log(x, b) ostanejo; lekcije (scripts/check-lesson.js → checkClaims) berejo log(x) še kot SymPy (njihovi bloki ga
+// log(x, b) ostanejo; lekcije (scripts/vsebina/check-lesson.js → checkClaims) berejo log(x) še kot SymPy (njihovi bloki ga
 // pišejo kot ln). Prva dva testa tečeta brez Pythona (lažni worker vrne, kar je prejel), ostali s SymPy.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";

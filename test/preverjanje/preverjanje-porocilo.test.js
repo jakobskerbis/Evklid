@@ -1,4 +1,4 @@
-// PV-05: dnevno poročilo meritve preverjanja (scripts/meri-preverjanje.mjs --porocilo, docs/meritve/README.md).
+// PV-05: dnevno poročilo meritve preverjanja (scripts/meritve/meri-preverjanje.mjs --porocilo, docs/meritve/README.md).
 // Vsako merilo kot k/n z imenovalcem, ki ga merilo res ima, in Wilsonovim 95-% intervalom.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { wilson, povzemi, porocilo, poslabsanja, zaJson, neuspehi, shaTrditev, naloziNabor, MERILA } from "../../scripts/meri-preverjanje.mjs";
+import { wilson, povzemi, porocilo, poslabsanja, zaJson, neuspehi, shaTrditev, naloziNabor, MERILA } from "../../scripts/meritve/meri-preverjanje.mjs";
 
 const blizu = (a, b, eps = 1e-4) => assert.ok(Math.abs(a - b) < eps, `${a} ≠ ${b}`);
 
@@ -121,7 +121,7 @@ test("ukaz: --strogo pade ob SymPy, ki sredi dela ne odgovarja, ali izklopljenem
     writeFileSync(prej, JSON.stringify({ naborSha: "drug", povzetek: {} }));
     const pozeni = (env, ...args) => {
       try {
-        return { izhod: 0, izpis: execFileSync(process.execPath, [fileURLToPath(new URL("../../scripts/meri-preverjanje.mjs", import.meta.url)), "--nabor", nabor, ...args], { encoding: "utf8", env: { ...process.env, EVKLID_CAS_TIMEOUT_MS: "2000", ...env } }) };
+        return { izhod: 0, izpis: execFileSync(process.execPath, [fileURLToPath(new URL("../../scripts/meritve/meri-preverjanje.mjs", import.meta.url)), "--nabor", nabor, ...args], { encoding: "utf8", env: { ...process.env, EVKLID_CAS_TIMEOUT_MS: "2000", ...env } }) };
       } catch (e) {
         return { izhod: e.status, izpis: String(e.stdout) };
       }
@@ -151,14 +151,14 @@ test("zadnja meritev v docs/meritve: 0 napačno potrjenih, isti nabor kot v repo
   }
   // nov nabor brez nove meritve: dnevni zagon bi ostal brez primerjave (»Prej«)
   const nabor = naloziNabor(fileURLToPath(new URL(`../../${j.naborPot}`, import.meta.url)));
-  assert.equal(shaTrditev(nabor), j.naborSha, `nabor se je spremenil: ponovi meritev (node scripts/meri-preverjanje.mjs --json docs/meritve/preverjanje-<datum>.json --porocilo docs/meritve/preverjanje-<datum>.md)`);
+  assert.equal(shaTrditev(nabor), j.naborSha, `nabor se je spremenil: ponovi meritev (node scripts/meritve/meri-preverjanje.mjs --json docs/meritve/preverjanje-<datum>.json --porocilo docs/meritve/preverjanje-<datum>.md)`);
 });
 
 test("dnevni zagon: urnik na main, --strogo s primerjavo, brez skrivnosti, zadeva ob neuspehu", () => {
   const wf = readFileSync(fileURLToPath(new URL("../../.github/workflows/meritev-preverjanja.yml", import.meta.url)), "utf8");
   assert.match(wf, /schedule:\n\s+- cron: "\d+ \d+ \* \* \*"/);
   assert.match(wf, /if: github\.ref == 'refs\/heads\/main'/);
-  assert.match(wf, /scripts\/meri-preverjanje\.mjs "\$\{ARGS\[@\]\}"/);
+  assert.match(wf, /scripts\/meritve\/meri-preverjanje\.mjs "\$\{ARGS\[@\]\}"/);
   assert.match(wf, /ARGS=\(--strogo /);
   assert.match(wf, /--prej "\$PREJ"/);
   assert.match(wf, /SymPy nameščen/);

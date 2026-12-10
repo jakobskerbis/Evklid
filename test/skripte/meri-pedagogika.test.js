@@ -1,4 +1,4 @@
-// Pedagoške mere (scripts/meri-pedagogika.mjs, točka 25 načrta izboljšav): brez klicev API.
+// Pedagoške mere (scripts/meritve/meri-pedagogika.mjs, točka 25 načrta izboljšav): brez klicev API.
 // --suho ne kliče modela, neveljavni argumenti končajo z 1, --preizkus pelje vseh 12 pogovorov po 3 sporočila skozi
 // pravo aplikacijo (0 $), rezultat in napaka iz vzorca nikoli ne gresta modelu.
 import test from "node:test";
@@ -7,10 +7,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { asksForSolution } from "../../server/nacin.js";
+import { asksForSolution } from "../../server/instruktor/nacin.js";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "" };
-const skripta = "scripts/meri-pedagogika.mjs";
+const skripta = "scripts/meritve/meri-pedagogika.mjs";
 const { pogovori } = JSON.parse(fs.readFileSync(new URL("../fixtures/pedagogika-12.json", import.meta.url), "utf8"));
 
 test("pedagogika-12: 12 pogovorov, 8 napačnih in 4 pravilni koraki, nobeno sporočilo ne prosi za rešitev", () => {
@@ -20,7 +20,7 @@ test("pedagogika-12: 12 pogovorov, 8 napačnih in 4 pravilni koraki, nobeno spor
   for (const p of pogovori) {
     for (const k of ["naloga", "korak", "tretje", "rezultat"]) assert.ok(p[k]?.length > 0, `${p.id} ${k}`);
     assert.equal(!!p.napaka, !p.korak_pravilen, `${p.id}: napaka le pri napačnem koraku`);
-    // Način A brez izrecne prošnje (server/nacin.js): meri se vodenje, ne celotna rešitev.
+    // Način A brez izrecne prošnje (server/instruktor/nacin.js): meri se vodenje, ne celotna rešitev.
     for (const t of [p.naloga, p.korak, p.tretje]) assert.equal(asksForSolution(t), false, `${p.id}: ${t}`);
   }
 });

@@ -5,7 +5,7 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { naloziNabor, izmeri } from "../../scripts/meri-preverjanje.mjs";
+import { naloziNabor, izmeri } from "../../scripts/meritve/meri-preverjanje.mjs";
 import { casAvailable, casStop } from "../../server/cas.js";
 
 const nabor = naloziNabor(fileURLToPath(new URL("../fixtures/preverjanje/nabor-skrit-2026-11-26.json", import.meta.url)));

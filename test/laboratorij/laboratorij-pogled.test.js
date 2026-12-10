@@ -10,7 +10,7 @@ import { labList } from "../../server/orodja/laboratorij.js";
 import { getTopic } from "../../server/vsebina/curriculum.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { openWindowIntent, WINDOW_VIEWS } from "../../server/chat-settings.js";
+import { openWindowIntent, WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
 
 test("every lab- sim in the catalogue is in the lab list once, with an engine, info and its topics", () => {
   const list = labExperiments();

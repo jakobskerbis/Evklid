@@ -13,7 +13,7 @@ import "../env.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { getClient, isMockMode, MODEL, MODEL_MID } from "../claude.js";
+import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import { speakMarkdown } from "../vsebina/govor.js";
@@ -241,7 +241,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
 // pregledal Opus (merilo: smiselno samostojno na glas, brez sklica na zgodbo, sliko, poskus ali prejšnji korak lekcije;
 // pojmi zahtevajo le vprašano). server/orodja/ustno-pregled.json: { "<id>": { h, o: "D" | "I", r?: razlog, k?: [pojmi, ki ostanejo] } }.
 // Vprašanje brez vnosa ali s staro zgoščeno vrednostjo (lekcija spremenjena) ni ponujeno do novega pregleda
-// (node scripts/ustno-pregled.js).
+// (node scripts/vsebina/ustno-pregled.js).
 export const textHash = (besedilo, vzorec) => crypto.createHash("sha256").update(`${besedilo}\n---\n${vzorec}`).digest("hex").slice(0, 12);
 let REVIEW = null;
 export function reviewFile() {

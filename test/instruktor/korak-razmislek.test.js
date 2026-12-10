@@ -1,10 +1,10 @@
 // Brezplačni paket SŠ/faks: učenčev korak presodi Haiku z razmislekom (LIMITS.stepThink, j 19. 11.; meritev
-// scripts/meri-prav-matura.mjs). Brez računov tu »chat« izsilimo z EVKLID_SS_THINK=0 (tako kot meritev --nacin chat).
+// scripts/meritve/meri-prav-matura.mjs). Brez računov tu »chat« izsilimo z EVKLID_SS_THINK=0 (tako kot meritev --nacin chat).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 
 const META = '\n<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=0>>';
 

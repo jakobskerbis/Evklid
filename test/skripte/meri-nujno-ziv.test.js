@@ -1,4 +1,4 @@
-// Živi preizkus varnostnega filtra z mejo stroška (scripts/meri-nujno-ziv.mjs, delovni tok Meritev).
+// Živi preizkus varnostnega filtra z mejo stroška (scripts/meritve/meri-nujno-ziv.mjs, delovni tok Meritev).
 // Pravi API se tu nikoli ne kliče: klic je lažen ali lažni lokalni strežnik.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -8,11 +8,11 @@ import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { beriNabor, pozeni, povzemi } from "../../scripts/nujno-ziv-preizkus.js";
-import { zMejo, plasti, tabelaPlasti, vrsticaIzid, zapis, NA_KLIC_NAJVEC } from "../../scripts/meri-nujno-ziv.mjs";
-import { MODEL_VARNOST, MAX_TOKENS, NAVODILO, ovij } from "../../server/nujno.js";
+import { beriNabor, pozeni, povzemi } from "../../scripts/meritve/nujno-ziv-preizkus.js";
+import { zMejo, plasti, tabelaPlasti, vrsticaIzid, zapis, NA_KLIC_NAJVEC } from "../../scripts/meritve/meri-nujno-ziv.mjs";
+import { MODEL_VARNOST, MAX_TOKENS, NAVODILO, ovij } from "../../server/instruktor/nujno.js";
 
-const SKRIPTA = fileURLToPath(new URL("../../scripts/meri-nujno-ziv.mjs", import.meta.url));
+const SKRIPTA = fileURLToPath(new URL("../../scripts/meritve/meri-nujno-ziv.mjs", import.meta.url));
 const primeri = beriNabor();
 const BESEDA = { zdravje: "ZDRAVJE", stiska: "STISKA", nasilje: "NASILJE", nevarnost: "NEVARNOST" };
 const odgovor = (text, { stop_reason = "end_turn", usage = { input_tokens: 250, output_tokens: 3 } } = {}) => ({ model: MODEL_VARNOST, stop_reason, content: text == null ? [] : [{ type: "text", text }], ...(usage ? { usage } : {}) });

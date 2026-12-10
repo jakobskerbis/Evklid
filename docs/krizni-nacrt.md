@@ -7,7 +7,7 @@ Dogodek javi v projektni niti »Pripravi krizni načrt za neljube dogodke«. Jav
 ## Orodja v aplikaciji
 
 - **Trojno preverjanje shranjenih odgovorov** (j, 2026-10-30: »lahko se shranjuje, ampak naj bo dovoljkrat
-  pregledano za popolno točnost«, `server/verify.js`). Odgovor, ki bi ga dobili drugi učenci (`answer_cache`),
+  pregledano za popolno točnost«, `server/instruktor/verify.js`). Odgovor, ki bi ga dobili drugi učenci (`answer_cache`),
   in kartice za ponavljanje so vidni šele, ko jih preverijo (1) koda, ki znova izračuna vsak račun v `$…$`,
   ter (2) in (3) dva neodvisna AI pregleda z različnima modeloma (privzeto Sonnet in Opus, `EVKLID_VERIFY_MODELS`).
   Če kateri od treh pregledov najde napako ali dvomi, se odgovor ne shrani. Strošek je omejen z `EVKLID_VERIFY_DAILY_USD`
@@ -70,10 +70,10 @@ Zunanji pregled (Gemini, 18. 11.) je opozoril na Akt o UI čl. 5(1)(f) (prepoved
 na delovnem mestu in v izobraževalnih ustanovah) in na GDPR čl. 9 (podatki o zdravju). Stanje v kodi:
 
 **Kaj Evklid počne in česa ne.**
-- Oznaka `distress` (`server/meta.js`) ima en sam namen: varnost učenca. Postavi jo samo inštruktor (META), ko učenec
+- Oznaka `distress` (`server/instruktor/meta.js`) ima en sam namen: varnost učenca. Postavi jo samo inštruktor (META), ko učenec
   sam v besedilu omeni samopoškodovanje, samomor, nasilje, nevarnost ali hudo stisko (`prompts/system_prompt.md`,
   Meje). Učenec takoj dobi potrjeno okno s pomočjo (112, odrasla oseba), skrbnik pa e-mail brez vsebine
-  (`server/stiska-obvestilo.js`). Lokalni zaznavalnik in varnostni pregled (`server/nujno.js`: ZDRAVJE, STISKA,
+  (`server/instruktor/stiska-obvestilo.js`). Lokalni zaznavalnik in varnostni pregled (`server/instruktor/nujno.js`: ZDRAVJE, STISKA,
   NASILJE, NEVARNOST) učencu pokažeta enako okno, oznake pa ne shranita in skrbnik zanju ne dobi e-maila.
 - Oznaka ne vpliva na ocene, učno pot, ravni, lige, poročila staršem ali karkoli drugega. Ni »zaznave frustracije«
   kot ločenega sistema: poziv inštruktorju le naroči, naj se odzove na to, kar učenec napiše (»nikoli mi ne bo šlo«),

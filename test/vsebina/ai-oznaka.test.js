@@ -1,5 +1,5 @@
 // AI Act čl. 50 (j 18. 11. 2026): učenec ve, da govori z AI (50(1), public/ai-oznaka/); podporni metapodatki
-// (server/ai-oznaka.js): odgovori API, DOM, strani za tisk in PDF-ji učbenika.
+// (server/instruktor/ai-oznaka.js): odgovori API, DOM, strani za tisk in PDF-ji učbenika.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -11,7 +11,7 @@ import { openDb } from "../../server/db.js";
 import { startupFiles } from "../../server/jedro/startup-files.js";
 import { shell } from "../../server/vsebina/textbook-print.js";
 import { pdfTemplateHash, PDF_MERGE_VERSION, PDF_AI_MARK_VERSION } from "../../server/vsebina/ucbenik-pdf.js";
-import { AI_HEAD, IPTC_AI, PDF_AI_INFO, PDF_AI_XMP } from "../../server/ai-oznaka.js";
+import { AI_HEAD, IPTC_AI, PDF_AI_INFO, PDF_AI_XMP } from "../../server/instruktor/ai-oznaka.js";
 import SL from "../../public/ai-oznaka/sl.js";
 import MAIN from "../../public/i18n/sl.js";
 import { mlad } from "../../public/ai-oznaka/mlad.js";
@@ -128,7 +128,7 @@ test("tisk: strani z lekcijami in gradivi imajo meta oznako AI, pdfTemplateHash 
 
 const pypdf = spawnSync("python3", ["-I", "-c", "import pypdf"]).status === 0;
 test("PDF učbenika: oznaka AI v Info in XMP ostane po qpdf in pri sestavljenem PDF-ju", { skip: pypdf ? false : "pypdf ni nameščen" }, async () => {
-  const { markAiPdf, hasAiMeta, optimizePdf, mergePdfs } = require("../../scripts/ucbenik-pdf.cjs");
+  const { markAiPdf, hasAiMeta, optimizePdf, mergePdfs } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
   const dir = fs.mkdtempSync(path.join(ROOT, ".tmp-ai-oznaka-"));
   try {
     const src = path.join(dir, "a.pdf");

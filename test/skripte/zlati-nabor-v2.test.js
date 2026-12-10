@@ -1,12 +1,12 @@
 // Zlati nabor v2 (j 3. 12. 2026, načrt »Dvig AI-inštruktorja na 8,8«, faza 0): sestava javnega dela, skriti del samo
-// šifriran, nova merila in skupine, števec pokritosti sodbe s kodo (scripts/pokritost-sodbe.mjs). Brez klicev API.
+// šifriran, nova merila in skupine, števec pokritosti sodbe s kodo (scripts/meritve/pokritost-sodbe.mjs). Brez klicev API.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { MERILA, SKUPINE, SKUPINE_V2, ZAUPNE, JAVNE, sestaviPrimere, vprasanjeOcenjevalcu } from "../../scripts/zlati-nabor-ocena.mjs";
-import { jeSifrirano } from "../../scripts/preizkus3-sifra.mjs";
-import { izmeri, povzemi } from "../../scripts/pokritost-sodbe.mjs";
+import { MERILA, SKUPINE, SKUPINE_V2, ZAUPNE, JAVNE, sestaviPrimere, vprasanjeOcenjevalcu } from "../../scripts/meritve/zlati-nabor-ocena.mjs";
+import { jeSifrirano } from "../../scripts/meritve/preizkus3-sifra.mjs";
+import { izmeri, povzemi } from "../../scripts/meritve/pokritost-sodbe.mjs";
 
 const beri = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 const v2 = beri("../fixtures/zlati-nabor/v2.json").primeri;

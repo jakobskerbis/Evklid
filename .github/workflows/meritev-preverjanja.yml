@@ -49,7 +49,7 @@ jobs:
           ARGS=(--strogo --json meritev-preverjanja.json --porocilo meritev-preverjanja.md)
           [[ -n "$PREJ" ]] && ARGS+=(--prej "$PREJ")
           # timeout 12 min < 15 min koraka: tudi ob zatikanju se spodnji povzetek zapiše
-          timeout 12m node --disable-warning=ExperimentalWarning scripts/meri-preverjanje.mjs "${ARGS[@]}" 2>&1 | tee meritev.log
+          timeout 12m node --disable-warning=ExperimentalWarning scripts/meritve/meri-preverjanje.mjs "${ARGS[@]}" 2>&1 | tee meritev.log
           STATUS=$?
           grep '^POSLABŠANJE ' meritev.log | sed 's/^POSLABŠANJE /::warning::Slabše kot v zadnji meritvi: /' || true
           {
@@ -93,6 +93,6 @@ jobs:
             [ -n "$st" ] && gh issue close "$st" --comment "Dnevna meritev preverjanja je spet zelena: $ZAGON"
             exit 0
           fi
-          besedilo="Dnevna meritev preverjanja (scripts/meri-preverjanje.mjs --strogo) ni uspela: $IZID. Možni vzroki: napačno potrjena trditev, status nad upravičenim, izjema preverjevalnika, motor ni tekel ali SymPy sredi meritve ni odgovoril. Poročilo je v povzetku zagona in v Artifacts: $ZAGON"
+          besedilo="Dnevna meritev preverjanja (scripts/meritve/meri-preverjanje.mjs --strogo) ni uspela: $IZID. Možni vzroki: napačno potrjena trditev, status nad upravičenim, izjema preverjevalnika, motor ni tekel ali SymPy sredi meritve ni odgovoril. Poročilo je v povzetku zagona in v Artifacts: $ZAGON"
           if [ -n "$st" ]; then gh issue comment "$st" --body "$besedilo"; else gh issue create --title "$NASLOV" --body "$besedilo"; fi
           exit 1

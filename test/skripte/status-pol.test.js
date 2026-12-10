@@ -1,7 +1,7 @@
 // PV-11 (docs/preverjanje.md, »Status nalog na polah«): rešitve nalog na polah mature in NPZ v trditve.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { resitveDela, korakiPoti, mutiraj, trditveDela, popisPol, povzemi, porocilo, pokritostOdgovora } from "../../scripts/status-pol.mjs";
+import { resitveDela, korakiPoti, mutiraj, trditveDela, popisPol, povzemi, porocilo, pokritostOdgovora } from "../../scripts/vsebina/status-pol.mjs";
 import * as cas from "../../server/cas.js";
 
 const HAVE = await cas.casAvailable();

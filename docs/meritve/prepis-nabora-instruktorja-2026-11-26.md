@@ -24,8 +24,8 @@
 - Skriti kontrolni del: vzorec je iz vseh prepisov, ne glede na razdelitev.
 
 ## Metoda
-- Ukaz: `node scripts/nabor-vzorec.mjs --vzorec <mapa s prepisi>` (izbira) in
-  `node scripts/nabor-vzorec.mjs --prestej <mapa s prepisi> <izidi preverjanja *.json>` (štetje in intervali). Ponovna
+- Ukaz: `node scripts/meritve/nabor-vzorec.mjs --vzorec <mapa s prepisi>` (izbira) in
+  `node scripts/meritve/nabor-vzorec.mjs --prestej <mapa s prepisi> <izidi preverjanja *.json>` (štetje in intervali). Ponovna
   izbira na današnjih prepisih da 82 enakih postavk: ena se zamenja, ker je bila `N261-401-2-1/7.a` po preverjanju
   izločena.
 - Prepis: Claude Opus, ena pola na zagon, po pravilih `k06-nabor/OBLIKA-PREPISA.md` (odgovor samo iz navodil, negotovi

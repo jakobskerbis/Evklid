@@ -4,7 +4,7 @@ import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { casCheck, casAvailable, casStop } from "../../server/cas.js";
-import { izmeriKorake, povzemiKorake, neuspehiKorakov, NABOR_KORAKI } from "../../scripts/meri-korake.mjs";
+import { izmeriKorake, povzemiKorake, neuspehiKorakov, NABOR_KORAKI } from "../../scripts/meritve/meri-korake.mjs";
 
 const HAVE = await casAvailable();
 after(() => casStop());

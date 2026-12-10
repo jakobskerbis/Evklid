@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
 
@@ -230,6 +230,7 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
     c.stroke();
   }
   if (predloga === "koord") risiOsi(c, lw);
+  if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
   const xd = predloga === "stolpca" ? SREDINA_X : imaDelitev(predloga) ? DELITEV_X : null;
@@ -241,6 +242,45 @@ export function risiPapir(c, predloga, lw, okno = { x0: 0, y0: 0, x1: W, y1: H }
     c.lineTo(px(xd), y1);
     c.stroke();
   }
+}
+// Predloga strani (funkcija 25, oblike.js delePredloge): karo, vrstice, okvir in napisi v jeziku vmesnika.
+function risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza }) {
+  const d = delePredloge(predloga);
+  c.save();
+  for (const m of d.mreze) {
+    if (KARO / lw < 3) break;
+    const a = Math.max(x0, m.x0), b = Math.min(x1, m.x1), g = Math.max(y0, m.y0), h = Math.min(y1, m.y1);
+    if (a > b || g > h) continue;
+    c.strokeStyle = modra(0.28);
+    c.lineWidth = lwMreza;
+    c.beginPath();
+    for (let x = Math.ceil(a / KARO) * KARO; x <= b; x += KARO) (c.moveTo(px(x), g), c.lineTo(px(x), h));
+    for (let y = Math.ceil(g / KARO) * KARO; y <= h; y += KARO) (c.moveTo(a, py(y)), c.lineTo(b, py(y)));
+    c.stroke();
+  }
+  c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : "rgba(70, 110, 170, 0.38)";
+  c.lineWidth = lwMreza;
+  c.beginPath();
+  for (const [a, b, y] of d.vrstice) if (y >= y0 && y <= y1 && b >= x0 && a <= x1) (c.moveTo(Math.max(a, x0), py(y)), c.lineTo(Math.min(b, x1), py(y)));
+  c.stroke();
+  c.strokeStyle = modra(0.62);
+  c.lineWidth = Math.max(lw, 1.2);
+  c.beginPath();
+  for (const [a, g, b, h] of d.crte) {
+    if (Math.max(a, b) < x0 || Math.min(a, b) > x1 || Math.max(g, h) < y0 || Math.min(g, h) > y1) continue;
+    if (a === b) (c.moveTo(px(a), Math.max(g, y0)), c.lineTo(px(a), Math.min(h, y1)));
+    else (c.moveTo(Math.max(a, x0), py(g)), c.lineTo(Math.min(b, x1), py(g)));
+  }
+  c.stroke();
+  c.fillStyle = epapir ? "#000" : "#4a6286";
+  c.textBaseline = "alphabetic";
+  for (const n of d.napisi) {
+    const besedilo = napisPredloge(n.k);
+    if (!besedilo || n.v / lw < 4 || n.y < y0 || n.y - n.v > y1) continue;
+    c.font = `${n.b ? "700 " : ""}${n.v}px system-ui, sans-serif`;
+    c.fillText(besedilo, n.x, n.y, n.w); // predolg napis se stisne v svoj stolpec
+  }
+  c.restore();
 }
 // Koordinatni sistem (papir koord): osi skozi IZHODISCE s puščicama ter oznakami x, y in 0 (enoto izbere učenec).
 function risiOsi(c, lw) {
@@ -591,7 +631,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" || p.vrsta === "povezava" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -1461,7 +1501,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
-      if (skrito && p.vrsta !== "oznaka") obPokaziPredmete(); // oznaka ne razkrije skritih Evklidovih zapisov
+      if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();

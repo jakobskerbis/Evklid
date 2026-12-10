@@ -947,7 +947,7 @@ export function mountAccounts(app, store, opts = {}) {
   }
 
   // Poraba AI brezplačnih učencev v tem mesecu (učenci brez naročnine, preizkusa, bonusa ali kode).
-  // Varnostni pregledi (server/nujno.js) plača aplikacija, zato ne jemljejo brezplačnega bazena.
+  // Varnostni pregledi (server/instruktor/nujno.js) plača aplikacija, zato ne jemljejo brezplačnega bazena.
   const monthUsdByStudent = () =>
     // INDEXED BY (D1): sicer bi planer zaradi GROUP BY šel prek idx_usage_student skozi vso zgodovino porabe.
     db.prepare("SELECT student_id AS id, COALESCE(SUM(cost_usd),0) AS usd FROM usage INDEXED BY idx_usage WHERE created_at >= date('now','start of month') AND kind != 'varnost' GROUP BY student_id").all();
@@ -1072,7 +1072,7 @@ export function mountAccounts(app, store, opts = {}) {
   // Vprašanja inštruktorju na dan: brezplačni paket (10); plačljivi paketi in šolska licenca vsaj vsota
   // šolske licence (15) in Osebno (60), s proračunom AI več (dailyLimitFor). Vrne telo odgovora 429 ali null.
   // Kliče ga server/app.js v obdelavi sporočila, sinhrono z rezervacijo in štetjem vprašanja (točka A1); n = koliko
-  // vprašanj bo zahteva porabila (ustno spraševanje USTNO_QUESTIONS, server/ustno-api.js).
+  // vprašanj bo zahteva porabila (ustno spraševanje USTNO_QUESTIONS, server/orodja/ustno-api.js).
   function dailyBlock(studentId, n = 1) {
     const r = rightsFor(studentId);
     if (!r.personal && (!r.school || r.schoolAiOut)) {
@@ -1227,7 +1227,7 @@ export function mountAccounts(app, store, opts = {}) {
     }
 
     // Sporočilo inštruktorju: zavrnitev zaradi meje (dnevna meja vprašanj, mesečna meja brezplačnega paketa) pošlje
-    // obdelava sporočila (server/app.js), ki pred tem prebere besedilo in doda varnostni odgovor (server/nujno.js,
+    // obdelava sporočila (server/app.js), ki pred tem prebere besedilo in doda varnostni odgovor (server/instruktor/nujno.js,
     // j 18. 11. 2026: prej je bilo sporočilo čez mejo zavrnjeno, še preden ga je strežnik prebral). Telo zavrnitve
     // ostane isto; do klica AI ali štetja vprašanja ne pride.
     const sporocilo = !!c && req.method === "POST" && /^\/conversations\/\d+\/messages$/i.test(req.path);
@@ -1238,10 +1238,10 @@ export function mountAccounts(app, store, opts = {}) {
       const dnevna = dailyBlock(studentId);
       if (dnevna) return zavrni(dnevna);
     }
-    // Ustno spraševanje (server/ustno-api.js) šteje kot USTNO_QUESTIONS vprašanj (j 10. 11.: 3 od 10 v brezplačnem paketu);
+    // Ustno spraševanje (server/orodja/ustno-api.js) šteje kot USTNO_QUESTIONS vprašanj (j 10. 11.: 3 od 10 v brezplačnem paketu);
     // začne se le, če jih je danes še toliko na voljo. Samoocena (brez AI, /ustno/samoocena) ne šteje.
     if (s && req.method === "POST" && /^\/students\/\d+\/ustno\/zacni\/?$/i.test(req.path)) {
-      const dnevna = dailyBlock(studentId, USTNO_QUESTIONS); // isto preverjanje še enkrat ob štetju (server/ustno-api.js)
+      const dnevna = dailyBlock(studentId, USTNO_QUESTIONS); // isto preverjanje še enkrat ob štetju (server/orodja/ustno-api.js)
       if (dnevna) return res.status(429).json(dnevna);
     }
     // Mesečna meja porabe brezplačnega paketa velja za vse klice AI (inštruktor, branje zapisa, fotografija urnika).
@@ -2278,7 +2278,7 @@ export function mountAccounts(app, store, opts = {}) {
             const { display_text, ...rest } = openMessage(m);
             return { role: rest.role, text: display_text, has_image: rest.has_image, created_at: rest.created_at };
           }),
-          // Sprotni povzetek starejšega dela pogovora (server/povzetek.js), ki ga vidi le inštruktor.
+          // Sprotni povzetek starejšega dela pogovora (server/instruktor/povzetek.js), ki ga vidi le inštruktor.
           summary: store.getSummary(conv.id)?.text || null,
         })),
         // Oznaka (stiska, nevarna vsebina …) je šifrirana (crypto-polje.js sealFlag): v izvoz gre odšifrirana.

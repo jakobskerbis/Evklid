@@ -19,8 +19,8 @@ commands below and the checklist of their lens.
 - **Green CI on the PR** (j, 2026-11-06). `.github/workflows/testi.yml` runs on every PR and push to main:
   `testi` (`npm test`, Chromium + WebKit, in 8 parallel parts `testi (N/8)` split by measured file duration: `scripts/razdeli-teste.mjs`, `test/trajanja.json`; j 2026-11-21, 2026-12-01), `preveri`
   (`node scripts/preveri-aplikacijo.cjs`, in 4 parallel parts `preveri (racunalnik-1|racunalnik-2|telefon|racuni)`; `--samo racunalnik` still runs the whole desktop flow),
-  `hrosci` (`node scripts/najdi-hrosce.mjs`: duplicate keys in code and translations, no AI) and `tipi`
-  (mobile TypeScript) and `lekcije` (`node scripts/check-lesson.js -q --strogo` over all lessons with SymPy: always
+  `hrosci` (`node scripts/preverjanje/najdi-hrosce.mjs`: duplicate keys in code and translations, no AI) and `tipi`
+  (mobile TypeScript) and `lekcije` (`node scripts/vsebina/check-lesson.js -q --strogo` over all lessons with SymPy: always
   on push to main; on a PR only when lessons, the checker or its imports changed, otherwise only checkout and diff, ~15 s;
   also nightly in `matrika-nocna.yml`; `--strogo`/`CI=true` = exit 2 when SymPy is missing or stops mid-run), in test mode with no secrets. `testi` and `preveri` are summary jobs: green only when all
   their parts are. Read the result with
@@ -42,13 +42,13 @@ commands below and the checklist of their lens.
   (`node --test test/x.test.js`) and screenshots; CI covers the full `npm test` and
   `preveri-aplikacijo.cjs` (it clicks through every tab and main flow on desktop and phone in test mode;
   fails on page errors, console errors, HTTP ≥ 400, horizontal scroll, raw i18n keys).
-- when touched: `node scripts/preveri-generatorje.js` (0 errors), `node scripts/kakovost-nalog.js <prefix>`,
-  `node scripts/preveri-simulacije.cjs`, `node scripts/gumbi-na-dotik.cjs [ids]` (sims: no clickable element
-  redrawn every frame, or taps on iPad/iPhone do nothing; `gumbi-na-dotik-aplikacija.cjs` for app-wide screens), `node scripts/check-lesson.js -q <files>`,
-  `node scripts/preveri-formule.cjs` (sims, `public/sirina.js` or KaTeX output: no formula may scroll at 360 px),
+- when touched: `node scripts/vsebina/preveri-generatorje.js` (0 errors), `node scripts/vsebina/kakovost-nalog.js <prefix>`,
+  `node scripts/preverjanje/preveri-simulacije.cjs`, `node scripts/preverjanje/gumbi-na-dotik.cjs [ids]` (sims: no clickable element
+  redrawn every frame, or taps on iPad/iPhone do nothing; `gumbi-na-dotik-aplikacija.cjs` for app-wide screens), `node scripts/vsebina/check-lesson.js -q <files>`,
+  `node scripts/vsebina/preveri-formule.cjs` (sims, `public/sirina.js` or KaTeX output: no formula may scroll at 360 px),
   `node --test test/skripte/mat-zapis.test.js` (lessons, formula sheets, gradiva, exam papers, generators, `public/i18n/sl.js`
   or the KaTeX pipeline: no unrendered maths; known content hits in `test/fixtures/fiksno/mat-zapis-izhodisce.json` may only
-  shrink, `node scripts/popis-formul.js --odstrani-popravljene`; never add a key, fix the text)
+  shrink, `node scripts/vsebina/popis-formul.js --odstrani-popravljene`; never add a key, fix the text)
 
 **Code scope rule (j, 2026-11-19, external review point 42):** a PR that adds a new module (a new `.js` file in
 `server/` or a new client module in `public/`) says in its body which existing module it replaces or merges into,
@@ -87,12 +87,12 @@ reviews keep catching money and cost bugs there). When unsure, treat it as big.
 
 ## 2. Lessons (`content/lessons/**`)
 
-1. automatic: `node scripts/check-lesson.js -q` (format, LaTeX, every pure-number step recomputed);
+1. automatic: `node scripts/vsebina/check-lesson.js -q` (format, LaTeX, every pure-number step recomputed);
 2. second Opus reviewer: numbers, quiz keys and `~` lines, level, terminology (`lesson-brief.js --review`);
 3. third Opus reader (student's eyes, not numbers): reads the lesson as a student of that level would
    and checks that it is clear, not monotone and not the same shape as its neighbours on the path
    (`docs/kakovost.md` §1b), and that every `:::premisli` and the faded example make the student
-   think. Brief: `node scripts/lesson-brief.js --read <ids>` (3 lessons per reader, effort default,
+   think. Brief: `node scripts/vsebina/lesson-brief.js --read <ids>` (3 lessons per reader, effort default,
    small `Edit`s only, never numbers or quiz keys); stage described in `docs/token-rules.md` §3b,
    which the optimizer thread owns.
 
@@ -124,9 +124,9 @@ public step (teacher pilot, open beta).
   `security-extended`, ob PR v main, ob združitvi v main in ob ponedeljkih. Izidi: GitHub > Security > Code scanning
   (če ga repozitorij še nima vklopljenega: Settings > Advanced Security). Velikih ustvarjenih podatkov (npr.
   `server/vsebina/university-extra.js`, generatorji nalog, `public/i18n`) ne pregleduje.
-- **Iskalnik hroščev** (`scripts/najdi-hrosce.mjs`, posel `hrosci` v `.github/workflows/testi.yml`, j 2026-11-15): ob
+- **Iskalnik hroščev** (`scripts/preverjanje/najdi-hrosce.mjs`, posel `hrosci` v `.github/workflows/testi.yml`, j 2026-11-15): ob
   vsakem PR in združitvi v main poišče podvojene ključe v predmetih v `server/`, `public/`, `scripts/`, `sim/`
-  in v prevodih (`public/i18n/sl.js`, `public/i18n/ui/*.json`). Ročno: `node scripts/najdi-hrosce.mjs`.
+  in v prevodih (`public/i18n/sl.js`, `public/i18n/ui/*.json`). Ročno: `node scripts/preverjanje/najdi-hrosce.mjs`.
 - **Straža** (`.github/workflows/straza.yml`, `scripts/straza.mjs`): po urniku (GitHub ga zažene na ~5–10 ur; izpad javi UptimeRobot, docs/spremljanje.md) in po delovnem toku »Render«
   preveri živo spletišče (domena iz `brand.json`): `/healthz`, `/healthz/stanje`, domačo stran, `app.js`, JSON
   3D atlasa in `/api/config`. Samo GET, brez prijave, računov, AI in pisanja. 20 s na preizkus, ob napaki en

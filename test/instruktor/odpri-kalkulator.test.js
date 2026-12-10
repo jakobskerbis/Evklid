@@ -1,10 +1,10 @@
-// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/odpri.js findCalc, public/odpri.js, docs/odpri.md).
+// Kalkulator kot cilj gumba v pogovoru (P1-9, del A; server/instruktor/odpri.js findCalc, public/odpri.js, docs/odpri.md).
 // Način iz besed poizvedbe; neznana ali dvoumna poizvedba → ni gumba (nikoli napačen način).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { findCalc, resolveOpen, parseOpenBlocks } from "../../server/odpri.js";
-import { stripMeta } from "../../server/meta.js";
+import { findCalc, resolveOpen, parseOpenBlocks } from "../../server/instruktor/odpri.js";
+import { stripMeta } from "../../server/instruktor/meta.js";
 
 test("kalkulator: način iz besed, kot jih piše model", () => {
   const nacin = (q) => findCalc(q)?.mode;

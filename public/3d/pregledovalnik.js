@@ -150,7 +150,7 @@ export function odpriModel(el, mod, opts = {}) {
   }
 
   const btnPonastavi = mk("button", "k3-krog");
-  btnPonastavi.dataset.reset = ""; // scripts/preveri-simulacije.cjs ga prepozna kot »Ponastavi«
+  btnPonastavi.dataset.reset = ""; // scripts/preverjanje/preveri-simulacije.cjs ga prepozna kot »Ponastavi«
   btnPonastavi.type = "button";
   btnPonastavi.innerHTML = icon("rotate-ccw");
   btnPonastavi.setAttribute("aria-label", t("a3.reset"));
@@ -1247,7 +1247,7 @@ export function odpriModel(el, mod, opts = {}) {
       return model;
     },
     izberi,
-    // kader modela [središče, polmer] (scripts/preveri-3d-okna.cjs preveri, da je cel v kadru)
+    // kader modela [središče, polmer] (scripts/preverjanje/preveri-3d-okna.cjs preveri, da je cel v kadru)
     kader: () => kadrModela(),
     unici() {
       for (const f of pocisti) f();
@@ -1262,7 +1262,7 @@ export function odpriModel(el, mod, opts = {}) {
       el.replaceChildren();
     },
   };
-  el.k3Pregled = api; // scripts/preveri-3d-okna.cjs bere kamero in model (kader, prekrivanje)
+  el.k3Pregled = api; // scripts/preverjanje/preveri-3d-okna.cjs bere kamero in model (kader, prekrivanje)
   return api;
 }
 

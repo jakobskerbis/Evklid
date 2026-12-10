@@ -1,12 +1,12 @@
-// Prvo besedilo inštruktorja prej (j, 17. 11. 2026): časi odgovora (server/casi-odgovora.js), dogodek »Razmišljam …«
-// (onPhase v server/claude.js) in poskus brez razmišljanja za lahek prvi korak (server/hitri-korak.js, privzeto izklopljen).
+// Prvo besedilo inštruktorja prej (j, 17. 11. 2026): časi odgovora (server/instruktor/casi-odgovora.js), dogodek »Razmišljam …«
+// (onPhase v server/instruktor/claude.js) in poskus brez razmišljanja za lahek prvi korak (server/instruktor/hitri-korak.js, privzeto izklopljen).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { hitriKorak } from "../../server/hitri-korak.js";
-import { logCasi, casiPovzetek, pocistiCasi, pozabiPovzetek } from "../../server/casi-odgovora.js";
+import { hitriKorak } from "../../server/instruktor/hitri-korak.js";
+import { logCasi, casiPovzetek, pocistiCasi, pozabiPovzetek } from "../../server/instruktor/casi-odgovora.js";
 import { presolve } from "../../server/live-check.js";
 
 const OS = { educational_track: "OSNOVNA_SOLA", curriculum_level: "8. razred", subject: "MAT" };
@@ -157,7 +157,7 @@ test("odjemalec: »Razmišljam …« samo dokler ni besedila; ključi v vseh jez
 });
 
 test("streamReply: onPhase ob prvem razmišljanju, časi v rezultatu, noThinking izklopi razmišljanje samo pri Haikuju", async () => {
-  const { streamReply, setClient } = await import("../../server/claude.js");
+  const { streamReply, setClient } = await import("../../server/instruktor/claude.js");
   const env = { key: process.env.ANTHROPIC_API_KEY, mock: process.env.EVKLID_MOCK };
   process.env.ANTHROPIC_API_KEY = "test";
   delete process.env.EVKLID_MOCK;
@@ -215,7 +215,7 @@ test("streamReply: onPhase ob prvem razmišljanju, časi v rezultatu, noThinking
 });
 
 test("meritev hitrega koraka: vseh 60 nalog reši reševalnik; ocena »izda rezultat«", async () => {
-  const { LAHKE, TEZJE, izda } = await import("../../scripts/meri-hitri-korak.mjs");
+  const { LAHKE, TEZJE, izda } = await import("../../scripts/meritve/meri-hitri-korak.mjs");
   assert.equal(LAHKE.length, 40);
   assert.equal(TEZJE.length, 20);
   for (const t of [...LAHKE, ...TEZJE]) assert.ok(presolve(t, { first: true }), t);

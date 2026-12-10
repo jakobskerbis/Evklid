@@ -1,6 +1,6 @@
 # Status generatorjev nalog (PV-10), 2026-11-26
 
-- Commit: `e35abe54b8685e7f19fedd4221ca4313fac26c31`; ukaz: `node scripts/status-generatorjev.mjs --semena 5 --strogo --json docs/meritve/generatorji-2026-11-26.json --porocilo docs/meritve/generatorji-2026-11-26.md --dodatek docs/meritve/generatorji-2026-11-26-pregled.md`; brez modela AI; SymPy prek server/cas.js (ukaz korak, PV-06)
+- Commit: `e35abe54b8685e7f19fedd4221ca4313fac26c31`; ukaz: `node scripts/vsebina/status-generatorjev.mjs --semena 5 --strogo --json docs/meritve/generatorji-2026-11-26.json --porocilo docs/meritve/generatorji-2026-11-26.md --dodatek docs/meritve/generatorji-2026-11-26-pregled.md`; brez modela AI; SymPy prek server/cas.js (ukaz korak, PV-06)
 - Vzorec: vsak generator, ravni 1–3, semena 1–5 (prva tema generatorja). Imenovalec deležev so generatorji (704).
 - Status generatorja je najšibkejši člen trditev »račun« in »korak« v vzorcu (statusOdgovora); »odgovor« v status
   ne šteje (skladnost prikaza). Rešitev pokaže odgovor pri vseh številskih nalogah: 332/704 (47,2 %; 95-% interval 43,5 %–50,9 %) generatorjev.

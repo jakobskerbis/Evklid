@@ -489,7 +489,7 @@ export default {
   "chat.ctxLab": "Inštruktor bo videl nastavitve poskusa (v tabeli še ni meritev).",
   "chat.ctxLabRows": "Inštruktor bo videl nastavitve poskusa in meritve iz tabele (vrstic: {n}).",
   "chat.ctx3d": "Inštruktor bo videl izbrani del v 3D svetu.",
-  // Odgovor inštruktorja, odrezan na meji izhoda, ki ga strežnik ni mogel dokončati (P1-2, server/odrezan-odgovor.js).
+  // Odgovor inštruktorja, odrezan na meji izhoda, ki ga strežnik ni mogel dokončati (P1-2, server/instruktor/odrezan-odgovor.js).
   "chat.cutNote": "Odgovor je bil predolg, zato je bil odrezan. Napiši »nadaljuj«, da ga dokončam.",
   "chat.checkNote": "Ta odgovor morda vsebuje napako v računu. Preveri ga še sam.",
   "chat.checkNoteVerdict": "Ta ocena tvojega koraka morda ni pravilna. Preveri ga še sam.",

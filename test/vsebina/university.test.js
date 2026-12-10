@@ -7,7 +7,7 @@ import { getPath, getTopic, listPaths, listPrograms, listProgramPaths, pathKeyFo
 import { PROGRAMS, UNI_PATHS } from "../../server/vsebina/university-data.js";
 import { COURSE_EXTENSIONS } from "../../server/vsebina/university-razsiritve.js";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { buildSystemPrompt } from "../../server/prompt.js";
+import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { GENERATORS, generateTask, hasGenerator } from "../../server/practice/index.js";
 import { checkAnswer, roundHalfUp, fmt } from "../../server/practice/check.js";
 import { ALL_SUBJECTS } from "../../server/vsebina/subjects.js";

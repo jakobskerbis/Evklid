@@ -95,7 +95,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
   const opts = { x, y };
   // Gumbi legende nimajo svojih poslušalcev (klik posluša stalna legenda) in se narišejo znova le, ko se spremenijo:
   // graf se med poskusom riše vsako sličico, nov gumb na zaslonu ob dotiku pa Safari na iPadu in iPhonu vzame kot
-  // meni ob lebdenju in klika ne pošlje, tudi ne drugim gumbom na strani (scripts/gumbi-na-dotik.cjs).
+  // meni ob lebdenju in klika ne pošlje, tudi ne drugim gumbom na strani (scripts/preverjanje/gumbi-na-dotik.cjs).
   legend.addEventListener("click", (ev) => {
     const key = ev.target.closest?.("button[data-layer]")?.dataset.layer;
     if (key == null) return;
@@ -783,7 +783,7 @@ export const en = (u) => `\\,\\mathrm{${enTex(u)}}`;
 // Število, ki ga ni (fmt da »–«), je v formuli \text{–}; µ v enoti ne gre (KaTeX ga piše ležeče): enoto z µ napiši za formulo.
 export const rez = (x, u) => `\\mathbf{${String(x).replace("–", "\\text{–}")}${u ? `\\,${enTex(u)}` : ""}}`;
 
-// Posnetek stanja odprtega poskusa za »Vprašaj inštruktorja« (server/ucni-kontekst.js, j 24. 11. 2026): iz DOM, zato
+// Posnetek stanja odprtega poskusa za »Vprašaj inštruktorja« (server/instruktor/ucni-kontekst.js, j 24. 11. 2026): iz DOM, zato
 // velja za vse poskuse brez kode v vsakem posebej. Kontrole: oznaka `.demo-slider-label` (kit.js slider, select, vrstice
 // `row` v lab-*.js) in vrednost v drsniku (izpis), izbranem gumbu, seznamu ali polju; skupine gumbov in polja z lastnim
 // `aria-label`; stikala `.demo-check`. Seznam, ki še kaže »izberi …«, ni nastavitev. Isto ime dvakrat (levi in desni

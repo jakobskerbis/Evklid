@@ -1,7 +1,7 @@
 # Ciljna meritev natančnosti po vsaki spremembi lekcij ali prompta v main (prej 5 min po objavi na strežniku).
 # Od 16. 11. 2026 teče tu, ne na Renderju: strežnik (~250–350 MB) in meritev skupaj sta presegla mejo 512 MB
 # in Render je strežnik med pilotom ponovno zagnal (j 16. 11.: »Meritev v GitHub«).
-# Koda in varovalke stroška: scripts/meritev-po-objavi.mjs, server/pilot/meritev-po-objavi.js (največ 1 $ na zagon,
+# Koda in varovalke stroška: scripts/meritve/meritev-po-objavi.mjs, server/pilot/meritev-po-objavi.js (največ 1 $ na zagon,
 # 15 $ na teden, en zagon na commit; brez spremenjenih merljivih lekcij ali prompta ni zagona in ni stroška).
 # Stanje (zadnji odtisi lekcij, tedenska knjiga stroška) je v predpomnilniku Actions (mapa .meritev).
 # Potrebuje skrivnost ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions); brez nje ne naredi nič.
@@ -14,11 +14,11 @@ on:
     paths:
       - "content/lessons/**"
       - "prompts/system_prompt.md"
-      - "server/prompt.js"
+      - "server/instruktor/prompt.js"
       - "server/live-check.js"
       # Združitev te spremembe shrani izhodišče, da je izmerjena že prva naslednja sprememba lekcij.
       - ".github/workflows/meritev-po-objavi.yml"
-      - "scripts/meritev-po-objavi.mjs"
+      - "scripts/meritve/meritev-po-objavi.mjs"
   # Enkrat na teden (0 $: commit je že obdelan ali brez sprememb): predpomnilnik ostane živ (GitHub ga po 7 dneh izbriše).
   schedule:
     - cron: "17 3 * * 1"
@@ -63,7 +63,7 @@ jobs:
           EVKLID_MERITEV_PO_OBJAVI: "1"
           EVKLID_DB: ${{ github.workspace }}/.meritev/evklid.db
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node --disable-warning=ExperimentalWarning scripts/meritev-po-objavi.mjs
+        run: node --disable-warning=ExperimentalWarning scripts/meritve/meritev-po-objavi.mjs
       # always(): tudi ob napaki ali preklicu ostane zapisana rezervacija in poraba tedna.
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: always()

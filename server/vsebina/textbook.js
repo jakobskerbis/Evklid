@@ -402,7 +402,7 @@ function readLesson(file) {
     cache.delete(file);
     return null;
   }
-  // Blok <<RACUN …>> je za preverjanje s kodo (scripts/check-lesson.js), učenec ga ne vidi.
+  // Blok <<RACUN …>> je za preverjanje s kodo (scripts/vsebina/check-lesson.js), učenec ga ne vidi.
   // Kopija prek JSON: odseki razčlenjene lekcije so rezine izvirnega besedila in vmesnih nizov, zato bi lekcija v
   // predpomnilniku zadržala tudi te. Kopija ima iste podatke (test/vsebina/textbook.test.js) in pol manj kopice
   // (3. 12. 2026, vseh 766 lekcij: 68 → 34 MB; iskanje in učbenik za tisk naložita vse lekcije učbenika).

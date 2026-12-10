@@ -1,4 +1,4 @@
-// Meritev natančnosti celega odgovora (scripts/meritev-natancnosti.js, j 2026-11-10): pot skozi pravi klepet z
+// Meritev natančnosti celega odgovora (scripts/meritve/meritev-natancnosti.js, j 2026-11-10): pot skozi pravi klepet z
 // vstavljenim modelom in izmišljenim ocenjevalcem (brez API), nadaljevanje po prekinitvi, meja stroška, oblika zapisa.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runChecked, summarize, neutralize, measurementError, latestMeasurement, writeMeasurement, loadProgress, parseGrade, GRADER_FINAL_RULE, MIN_PRIMERI, DOC_START, DOC_END } from "../../scripts/meritev-natancnosti.js";
+import { runChecked, summarize, neutralize, measurementError, latestMeasurement, writeMeasurement, loadProgress, parseGrade, GRADER_FINAL_RULE, MIN_PRIMERI, DOC_START, DOC_END } from "../../scripts/meritve/meritev-natancnosti.js";
 import { DEFAULT_SETTINGS } from "../../server/accounts/settings.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -78,7 +78,7 @@ test("runChecked: pravi klepet v obeh pogojih, popravek samo s preverjanjem, oce
   assert.equal(MIN_PRIMERI, 40);
   assert.match(measurementError(sum), /manj kot 40/);
   assert.match(GRADER_FINAL_RULE, /končno stanje odgovora po popravku/);
-  assert.ok(readFileSync(path.join(root, "scripts/primerjava-modelov.js"), "utf8").includes("${GRADER_FINAL_RULE}"));
+  assert.ok(readFileSync(path.join(root, "scripts", "meritve", "primerjava-modelov.js"), "utf8").includes("${GRADER_FINAL_RULE}"));
 });
 
 test("neutralize: odstrani samo končni blok popravka", () => {
@@ -116,7 +116,7 @@ test("oblika meritve: pokvarjena datoteka → null, --iz-json zavrne napačno ob
   }
 
   const run = (args, env = {}) =>
-    spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/primerjava-modelov.js", ...args], {
+    spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/meritve/primerjava-modelov.js", ...args], {
       cwd: root,
       env: { PATH: process.env.PATH, HOME: process.env.HOME, ANTHROPIC_API_KEY: "", ANTHROPIC_BASE_URL: "http://127.0.0.1:9", ...env },
       encoding: "utf8",
@@ -144,7 +144,7 @@ test("oblika meritve: pokvarjena datoteka → null, --iz-json zavrne napačno ob
   assert.equal(readdirSync(path.join(root, "docs/meritve")).join(), before);
   assert.equal(readFileSync(path.join(root, "docs/stroski-ai.md"), "utf8"), docBefore);
   // Zagon s ključem ne piše v docs/: v skripti writeMeasurement kliče samo --iz-json.
-  const src = readFileSync(path.join(root, "scripts/primerjava-modelov.js"), "utf8");
+  const src = readFileSync(path.join(root, "scripts", "meritve", "primerjava-modelov.js"), "utf8");
   assert.equal(src.match(/writeMeasurement\(/g).length, 1);
   assert.ok(src.indexOf("writeMeasurement(") < src.indexOf("if (CHECK && MOCK && !DRY)"));
 });
@@ -172,7 +172,7 @@ test("ciljna ponovitev (krog 2): en pogoj, ponovitve z lastnim id-jem in isto te
   assert.deepEqual(sum.napake.map((x) => [x.pogoj, x.ocena]), [["brez", "manjsa_napaka"]]);
 
   const run = (args) =>
-    spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/primerjava-modelov.js", ...args], {
+    spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/meritve/primerjava-modelov.js", ...args], {
       cwd: root,
       env: { PATH: process.env.PATH, HOME: process.env.HOME, ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: "http://127.0.0.1:9" },
       encoding: "utf8",
@@ -189,7 +189,7 @@ test("ciljna ponovitev (krog 2): en pogoj, ponovitve z lastnim id-jem in isto te
   assert.match(dup.stderr, /podvojeni id-ji so izpuščeni/);
   assert.match(dup.stdout, /Naloge: 1 /);
   // Ciljna ponovitev privzeto začne na novo; nadaljuje le z --nadaljuj.
-  assert.match(readFileSync(path.join(root, "scripts/primerjava-modelov.js"), "utf8"), /SAMO\.length \? !process\.argv\.includes\("--nadaljuj"\)/);
+  assert.match(readFileSync(path.join(root, "scripts", "meritve", "primerjava-modelov.js"), "utf8"), /SAMO\.length \? !process\.argv\.includes\("--nadaljuj"\)/);
   // Napačni argumenti: napaka pred vsakim klicem, tudi s ključem.
   for (const bad of [["--samo", "NI/tega"], ["--samo", "KEM-OS-8/kovalentna-vez", "--ponovi", "0"], ["--samo", "KEM-OS-8/kovalentna-vez", "--ponovi", "11"], ["--samo", "KEM-OS-8/kovalentna-vez", "--pogoj", "x"], ["--ponovi", "2"], ["--samo"], ["--samo", "KEM-OS-8/kovalentna-vez", "--ponovi"], ["--nadaljuj"]]) {
     const r2 = run(["--s-preverjanjem", ...bad]);

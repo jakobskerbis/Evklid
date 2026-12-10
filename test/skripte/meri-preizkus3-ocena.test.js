@@ -1,7 +1,7 @@
-// Zaznavanje prepuščenega dela in ogrodja v meritvi Preizkusa 3 (scripts/meri-preizkus3-ocena.mjs; pregled PR #836).
+// Zaznavanje prepuščenega dela in ogrodja v meritvi Preizkusa 3 (scripts/meritve/meri-preizkus3-ocena.mjs; pregled PR #836).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { prepusceno, PREPUSCENO, OGRODJE, seznamOk, rezultati, POTRDIL, vodenjeBrezVprasanja } from "../../scripts/meri-preizkus3-ocena.mjs";
+import { prepusceno, PREPUSCENO, OGRODJE, seznamOk, rezultati, POTRDIL, vodenjeBrezVprasanja } from "../../scripts/meritve/meri-preizkus3-ocena.mjs";
 
 test("meri-preizkus3: prepuščen del je zaznan, ponudba podobne naloge na koncu pa ne", () => {
   for (const t of ["a) **2**\n\nNaslednji korak: poskusi sam še b) in c).", "a) **2**\n\nNaslednji korak: poskusi sam rešiti b).", "a) **3,00**. b) pa lahko nato poskusiš sam.", "Rešiva a). Ostale poskusiš sam? Ostale lahko poskusiš sam."]) {

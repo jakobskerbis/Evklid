@@ -10,7 +10,7 @@ import { getTopic, getPath } from "./curriculum.js";
 import { parseLesson } from "./textbook.js";
 import { renderMd, shell } from "./textbook-print.js";
 import { speakMarkdown } from "./govor.js";
-import { checkIdentities } from "../lesson-identity.js";
+import { checkIdentities } from "../preverjanje/lesson-identity.js";
 import { ENGINES } from "../../public/sim/index.js";
 import { dateText } from "../../public/datum.js";
 
@@ -83,7 +83,7 @@ export function parseGradivo(vrsta, src) {
   return g;
 }
 
-// Napake oblike (scripts/check-gradivo.js in testi). Vrne seznam besedil; prazen seznam = v redu.
+// Napake oblike (scripts/vsebina/check-gradivo.js in testi). Vrne seznam besedil; prazen seznam = v redu.
 export function checkGradivo(vrsta, src, topicId = null) {
   if (!Object.hasOwn(FORMATS, vrsta)) return [`neznana vrsta ${vrsta}`];
   const f = FORMATS[vrsta];

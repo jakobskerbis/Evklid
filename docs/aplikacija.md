@@ -144,7 +144,7 @@ morda še enkrat prijaviti (to piše tudi v navodilih).
   `evklidZacetek.obrazec` in z `account.js obrazecVnaprej` izriše obrazec kot na `/#registracija` (isti izris do piksla,
   `app.js` ga prevzame brez ponovnega izrisa). Slogi za druge zaslone se na pristajalni strani ne vklopijo takoj po prvem izrisu,
   ampak ko so moduli obrazca tu (`zagon.js` po uvozu `account.js` pokliče `evklidZacetek.slogi`; varovalo 3 s, sicer v
-  `konec`): prej so jim na počasni povezavi vzeli ~0,7 s. Meritev `scripts/hitrost-prvi-obisk.cjs` (z računi, kot v
+  `konec`): prej so jim na počasni povezavi vzeli ~0,7 s. Meritev `scripts/meritve/hitrost-prvi-obisk.cjs` (z računi, kot v
   produkciji; `docs/meritve/prvi-obisk-2026-11-27.md`); test `test/accounts/registracija-takoj.test.js`. Dotik sidra, ko `app.js` že teče,
   a `renderLanding` še čaka cene (do 1,5 s): `renderLanding` izriše obrazec sidra (prej prazen zaslon, napaka že na `main`).
 - Opis aplikacije (`/manifest.webmanifest`) je v jeziku vmesnika (`server/jedro/webapp.js`).

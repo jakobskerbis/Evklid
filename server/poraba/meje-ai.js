@@ -12,8 +12,8 @@
 // prompt, orodja) štejemo kot bajti / 2 (slovensko in angleško besedilo ima ~3–4 bajte na žeton); slika največ
 // IMAGE_TOKENS; vsak vhodni žeton po najvišji ceni (zapis v predpomnilnik za 1 h = 2× vhod); izhod = max_tokens.
 import "../env.js";
-import { PRICES, modeParams, MODEL, MODEL_MID, supportsFallback } from "../claude.js";
-import { SPLIT_MARKER } from "../prompt.js";
+import { PRICES, modeParams, MODEL, MODEL_MID, supportsFallback } from "../instruktor/claude.js";
+import { SPLIT_MARKER } from "../instruktor/prompt.js";
 import {
   PLANS, LEGACY_PLANS, SCHOOL_PLANS, REGIONAL_PRICES, plansFor, planGuarantee, planEurMonth, PASSES, FAKS_PASSES, passCapUsd,
   giftFor, giftGuarantee, LEGACY_GIFT_CENTS, COST, freeStudentMonthlyUsd, freeMonthlyPoolUsd, TRIAL_DAYS, REFERRAL_DAYS, netOfVat, VAT_RATE, VAT_MAX, marketVat,
@@ -86,7 +86,7 @@ export function callMaxUsd(model, inputTokens, outputTokens) {
   if (p.long && inputTokens > p.long.over) p = p.long; // Haiku nad 100k žetonov: 5× (pregled #462 A1)
   return ((Math.max(0, inputTokens) * inMax(p)) + Math.max(0, outputTokens) * p.out) / 1e6;
 }
-// Rezerva klica inštruktorja (server/claude.js streamReply) za način mode; extraTokens: skrite opombe in povzetek.
+// Rezerva klica inštruktorja (server/instruktor/claude.js streamReply) za način mode; extraTokens: skrite opombe in povzetek.
 export function replyReserveUsd({ mode = "chat", system = "", messages = [], tools = null, extraTokens = 0, quickMax = null, fallback = true } = {}) {
   const { model, max_tokens } = modeParams(mode);
   const out = quickMax ? Math.min(max_tokens, quickMax) : max_tokens;
@@ -109,10 +109,10 @@ export function fitLongPrompt({ mode = "chat", system = "", messages = [], tools
   }
   return out;
 }
-// Rezerva za pregled s Sonnetom ali preverjevalca (server/verify.js askModel: max_tokens 8000, kratka navodila).
+// Rezerva za pregled s Sonnetom ali preverjevalca (server/instruktor/verify.js askModel: max_tokens 8000, kratka navodila).
 export const CHECK_MAX_TOKENS = 8000;
 export const checkReserveUsd = (model = MODEL_MID, userText = "") => callMaxUsd(model, 1500 + bytes(userText) + MSG_OVERHEAD * 2, CHECK_MAX_TOKENS);
-// Rezerva za kratek povzetek pogovora (server/povzetek.js: hitri model, največ 400 izhodnih žetonov).
+// Rezerva za kratek povzetek pogovora (server/instruktor/povzetek.js: hitri model, največ 400 izhodnih žetonov).
 export const summaryReserveUsd = (messages) => callMaxUsd(MODEL, 1000 + messageTokens(messages), 400);
 // Rezerva za klic z eno sliko in kratkim navodilom (skener, branje zapisa, urnik): model, max_tokens.
 export const imageCallReserveUsd = (model, maxTokens, images = 1, promptTokens = 4000) => callMaxUsd(model, promptTokens + images * IMAGE_TOKENS, maxTokens);

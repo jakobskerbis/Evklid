@@ -1,11 +1,11 @@
 // Tematski zemljevid priprave (docs/priprava.md, PR 4): izseki → Evklidove teme, obseg testa, pokritost in predznanje.
-// Brez AI: tema izseka je iskanje po kazalu tem (server/lekcija-za-vprasanje.js, IDF po naslovih, ciljih in lekcijah),
+// Brez AI: tema izseka je iskanje po kazalu tem (server/instruktor/lekcija-za-vprasanje.js, IDF po naslovih, ciljih in lekcijah),
 // isto kot pri »Mojih zapiskih« in šibkih točkah. Izsek, ki se z nobeno temo ne ujema dovolj jasno, ostane »samo v
 // zapiskih« (ne ugibamo). Obseg testa je iz načrta testa (pot in sklopi); brez načrta obsega ni, so samo teme zapiskov.
 // Predznanje: teme iste poti pred prvim sklopom testa (učni načrt gre od lažjega k težjemu); brez trditev o znanju.
 import { getPath, getTopic, listPaths } from "../vsebina/curriculum.js";
 import { ravenKeeps, ravenProfila } from "../izpiti/exams.js";
-import { rankLessons, searchOn, levelOf, terms } from "../lekcija-za-vprasanje.js";
+import { rankLessons, searchOn, levelOf, terms } from "../instruktor/lekcija-za-vprasanje.js";
 
 const MIN_SCORE = 4.5; // kot lessonForQuestion / topicForName
 const MIN_LEAD = 1.2;

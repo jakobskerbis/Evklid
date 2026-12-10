@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
-import { modeParams } from "../../server/claude.js";
+import { modeParams } from "../../server/instruktor/claude.js";
 import { presolve, codeFindings, looksLikeTask, needsReview, fixBlock, insertFix, withNote, claimNote, hasClaims, claimReviewFor, LIVE_REVIEW_SYSTEM, LIVE_REVIEW_SS_DAILY_USD, LIVE_REVIEW_PER_PUPIL, reviewBlock, reviewKindFor, reviewAnswer, SKIP_KV, valenceIssue, groupIssue, periodIssue, pairsIssue, lewisIssue, subscriptIssue, ionRatioIssue, celsiusIssue, derivativeIssue } from "../../server/live-check.js";
 
 const META = '\n<<META subject=MAT topic="enačbe" error=0 mode=A flag=none done=0>>';
@@ -894,7 +894,7 @@ test("live check (meritev SŠ 18. 11. po #835): all errors in one line, impossib
 
 test("live check (pregled #840): all NAPAKA lines are collected; a 4-sentence fix for two errors is shown", async () => {
   const { reviewReason, reviewVerdict } = await import("../../server/live-check.js");
-  const { parseVerdict } = await import("../../server/verify.js");
+  const { parseVerdict } = await import("../../server/instruktor/verify.js");
   const r = (text) => ({ text, verdict: parseVerdict(text) });
   assert.equal(reviewReason(r("OK")), null);
   assert.equal(reviewReason(r("Mula je pravilna.\nNAPAKA: x")), null, "NAPAKA ne na začetku ni sodba za popravek");
@@ -979,7 +979,7 @@ test("live check (meritev SŠ po #844, pregled #848): SŠ answers with an exerci
 test("live check (pregled #848): two review calls reserve twice in the school pool and in the pupil's limit", async () => {
   const { Usage } = await import("../../server/poraba/usage.js");
   const { checkReserveUsd } = await import("../../server/poraba/meje-ai.js");
-  const { MODEL_MID } = await import("../../server/claude.js");
+  const { MODEL_MID } = await import("../../server/instruktor/claude.js");
   const vaja = "Rešitev je pH = 12, ker je koncentracija 0,01 mol/L hidroksidnih ionov v raztopini.\n\n**Vaja:** V 0,50 L vode raztopimo 0,40 g CaO. Kolikšen je pH?";
   const box = "**Podatki:** $c = 0{,}01$ mol/L\n**Iščemo:** pH\n\nRešitev je pH = 12, ker je koncentracija 0,01 mol/L.\n\n> 📌 **Zapomni si:** pH + pOH = 14 pri 25 °C.";
   class Spy extends Usage {

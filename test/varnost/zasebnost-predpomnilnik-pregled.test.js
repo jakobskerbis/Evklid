@@ -112,7 +112,7 @@ test("rezultati prvega otroka (število nalog v Vadnici) ne gredo drugemu", asyn
 });
 
 test("studentResults.personal: nova tema brez vaj ni osebna, stopnja 2/3 ali začetni test je", async () => {
-  const { studentResults } = await import("../../server/results.js");
+  const { studentResults } = await import("../../server/instruktor/results.js");
   const store = openDb(":memory:");
   const s = store.createStudent("Zala");
   const topic = "MAT-OS-6/deljivost";

@@ -1,6 +1,6 @@
 // Kalkulator se odpre in menja razdelke takoj (j 6. 11. 2026, naloga hitrost +8, +9): razdelki ostanejo
 // v pomnilniku (skrij/pokaži, brez ponovne gradnje), ostali se pripravijo ob nedejavnosti, velik list formul
-// brskalnik izriše samo blizu zaslona. Meritev v brskalniku: node scripts/meri-hitrost.cjs.
+// brskalnik izriše samo blizu zaslona. Meritev v brskalniku: node scripts/meritve/meri-hitrost.cjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

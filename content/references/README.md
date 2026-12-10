@@ -44,7 +44,7 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 
 1. Samo zakoniti, prosto dostopni viri na uradnih straneh založnikov, univerz, fakultet ali avtorjev.
    Nikoli piratske knjižnice, naloženi tuji PDF-ji (Scribd, Studocu …) ali vsebine za plačilo/prijavo.
-2. Vsaka povezava mora delovati: `node scripts/preveri-reference.js` (curl, HTTP 200). Pred objavo in občasno
+2. Vsaka povezava mora delovati: `node scripts/vsebina/preveri-reference.js` (curl, HTTP 200). Pred objavo in občasno
    (povezave se sčasoma spremenijo).
 3. Nobenega vira ne dodaj iz spomina: naslov, avtor in licenca morajo biti prepisani s strani vira.
 4. Slovenski viri imajo prednost (Založba UL, Univerzitetna založba UM, Repozitorij UL, DKUM, dLib, fakultete).

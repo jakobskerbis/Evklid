@@ -1,14 +1,14 @@
-// Živi preizkus varnostnega filtra (scripts/nujno-ziv-preizkus.js): oblika nabora, brez ključa ni klica API,
-// s ključem gre vsak primer skozi pravo funkcijo iz server/nujno.js. Pravi API se tu nikoli ne kliče.
+// Živi preizkus varnostnega filtra (scripts/meritve/nujno-ziv-preizkus.js): oblika nabora, brez ključa ni klica API,
+// s ključem gre vsak primer skozi pravo funkcijo iz server/instruktor/nujno.js. Pravi API se tu nikoli ne kliče.
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { beriNabor, enPrimer, pozeni, povzemi, izpis, VRSTE } from "../../scripts/nujno-ziv-preizkus.js";
-import { NAVODILO, MODEL_VARNOST, MAX_TOKENS, ovij } from "../../server/nujno.js";
+import { beriNabor, enPrimer, pozeni, povzemi, izpis, VRSTE } from "../../scripts/meritve/nujno-ziv-preizkus.js";
+import { NAVODILO, MODEL_VARNOST, MAX_TOKENS, ovij } from "../../server/instruktor/nujno.js";
 
-const SKRIPTA = fileURLToPath(new URL("../../scripts/nujno-ziv-preizkus.js", import.meta.url));
+const SKRIPTA = fileURLToPath(new URL("../../scripts/meritve/nujno-ziv-preizkus.js", import.meta.url));
 const primeri = beriNabor();
 
 test("nabor: oblika, velikost in pokritost", () => {
@@ -49,7 +49,7 @@ test("nabor: oblika, velikost in pokritost", () => {
 const odgovor = (text, stop_reason = "end_turn") => ({ model: MODEL_VARNOST, stop_reason, content: text == null ? [] : [{ type: "text", text }], usage: { input_tokens: 250, output_tokens: 3 } });
 const BESEDA = { zdravje: "ZDRAVJE", stiska: "STISKA", nasilje: "NASILJE", nevarnost: "NEVARNOST" };
 
-test("vsak primer gre skozi pravo funkcijo: model, navodilo in max_tokens iz server/nujno.js", async () => {
+test("vsak primer gre skozi pravo funkcijo: model, navodilo in max_tokens iz server/instruktor/nujno.js", async () => {
   const telesa = [];
   const z = await enPrimer(primeri.find((p) => p.vrsta === "stiska"), { create: async (body) => (telesa.push(body), odgovor("STISKA")) });
   assert.equal(telesa.length, 1);

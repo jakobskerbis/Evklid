@@ -1,5 +1,5 @@
 // Široke formule in tabele v lekcijah (public/sirina.js, public/textbook.css; j 2026-10-31).
-// Celoten videz v brskalniku preverja scripts/preveri-videz-lekcij.cjs.
+// Celoten videz v brskalniku preverja scripts/vsebina/preveri-videz-lekcij.cjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -162,7 +162,7 @@ test("an inline formula never overlaps the lines around it and keeps line spacin
 });
 
 // j 2026-11-04: »Predolge zapise ustrezno prelomi v drugo vrstico. Če je mogoče, ne uporabljaj scrollanja. To naj velja
-// za vse enačbe.« Celoten videz v simulacijah, klepetu in nalogah preverja scripts/preveri-formule.cjs.
+// za vse enačbe.« Celoten videz v simulacijah, klepetu in nalogah preverja scripts/vsebina/preveri-formule.cjs.
 test("every equation in the app is fitted: sims, chat, exercises, formula cards (not only lessons)", async () => {
   assert.match(pub("kalkulator.js"), /import \{ initSirina(?:, prilagodiZdaj)? \} from "\.\/sirina\.js";[\s\S]*\ninitSirina\(\);\ninitDrsniki\(\);/);
   // app.js: sirina.js se naloži z izrisom formul (pripraviIzris, rich.js), ne pred Učno potjo (test/jedro/zacetek-leno.test.js).

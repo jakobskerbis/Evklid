@@ -1,8 +1,8 @@
 // Samodejna ciljna meritev natančnosti po vsaki spremembi lekcij ali prompta v main (j 2026-11-12).
-// Od 16. 11. 2026 teče v GitHubu (.github/workflows/meritev-po-objavi.yml, scripts/meritev-po-objavi.mjs), ne več na
+// Od 16. 11. 2026 teče v GitHubu (.github/workflows/meritev-po-objavi.yml, scripts/meritve/meritev-po-objavi.mjs), ne več na
 // strežniku: na Render starter (512 MB) sta strežnik in meritev skupaj presegla mejo in Render je strežnik med pilotom
 // ponovno zagnal (j 16. 11.: »Meritev v GitHub«). Isto, kar je prej j ročno zagnal v Render Shell:
-//   node scripts/primerjava-modelov.js --s-preverjanjem --samo <id> --ponovi 4 --pogoj s --max-usd 1
+//   node scripts/meritve/primerjava-modelov.js --s-preverjanjem --samo <id> --ponovi 4 --pogoj s --max-usd 1
 // samo za lekcije, ki jih je ta objava spremenila (in za primere zadnjega kroga natančnosti, če se je spremenil
 // prompt ali sprotno preverjanje). Izid je v povzetku zagona v GitHubu (Actions > Meritev po objavi); stara zgodovina
 // z Renderja ostane na GET /api/admin/meritev-po-objavi.
@@ -42,7 +42,7 @@ const DNEVNIKI = 20; // zadnjih dnevnikov na disku
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Datoteke, katerih sprememba vpliva na vse odgovore: meri se zadnji krog natančnosti (docs/spremembe-prompta.md).
-export const PROMPT_DATOTEKE = ["prompts/system_prompt.md", "server/prompt.js", "server/live-check.js"];
+export const PROMPT_DATOTEKE = ["prompts/system_prompt.md", "server/instruktor/prompt.js", "server/live-check.js"];
 
 export const dataDir = (env = process.env) => path.dirname(path.resolve(ROOT, env.EVKLID_DB || `data/${BRAND.slug}.db`));
 export const stateFile = (env = process.env) => path.join(dataDir(env), "meritev-po-objavi.json");
@@ -168,8 +168,8 @@ function zapisiStanje(file, s) {
 }
 
 // Privzeti zagon skripte: ločen proces z najnižjo prednostjo (nice 19), izpis v dnevnik na disku.
-// skripta: samo za test (test/pilot/meritev-po-objavi.test.js), sicer scripts/primerjava-modelov.js.
-export function zaženiSkripto({ idji, maxUsd, izidFile, logFile, root, skripta = "scripts/primerjava-modelov.js" }) {
+// skripta: samo za test (test/pilot/meritev-po-objavi.test.js), sicer scripts/meritve/primerjava-modelov.js.
+export function zaženiSkripto({ idji, maxUsd, izidFile, logFile, root, skripta = "scripts/meritve/primerjava-modelov.js" }) {
   return new Promise((resolve) => {
     const fd = fs.openSync(logFile, "a");
     // Meja kopice: varovalka pred uhajanjem pomnilnika (stroj GitHub ima dovolj pomnilnika; meritev ni več ob strežniku).
@@ -287,7 +287,7 @@ function pocistiDnevnike(mapa) {
 // sicer bi skripta ob neznanem id-ju končala brez meritve.
 async function privzetoMerljiv(root) {
   const { getTopic } = await import("../vsebina/curriculum.js");
-  const { examplesOf } = await import("../../scripts/meritev-natancnosti.js");
+  const { examplesOf } = await import("../../scripts/meritve/meritev-natancnosti.js");
   return (id) => {
     const f = path.join(root, "content/lessons", `${id}.md`);
     try {

@@ -187,7 +187,7 @@ function renderPop() {
     <details class="um-speed"${speedOpen ? " open" : ""}><summary>${t("meter.speed")}</summary><div class="um-speed-body" aria-live="polite">${speedHtml}</div></details>
     <button type="button" class="text-btn" data-act="more">${t("meter.more")} ${icon("chevron-right")}</button>`;
   pop.querySelector(".um-close").addEventListener("click", () => (pop.hidden = true));
-  // Časi odgovorov inštruktorja (server/casi-odgovora.js): naložijo se šele ob odprtju razdelka.
+  // Časi odgovorov inštruktorja (server/instruktor/casi-odgovora.js): naložijo se šele ob odprtju razdelka.
   const speed = pop.querySelector(".um-speed");
   // Odprt razdelek in njegova vsebina ostaneta ob osvežitvi števca (vsako minuto).
   speed.addEventListener("toggle", () => {

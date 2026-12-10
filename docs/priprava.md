@@ -39,7 +39,7 @@ kratek povzetek za agente. Pregledano stanje: `main` 91d88f7 (#977).
 | `nacrt.js` | dnevni načrt, prednostni red, prilagajanje, različice |
 | `postavke.js` | kartice, vprašanja, naloge, razlage z izvorom in preverjanjem |
 | `ocena.js` | kratki odgovori, ustna in pisna simulacija (točkovnik, točke sešteje koda) |
-| `povezave.js` | lekcija, poskus, 3D, graf po temi (iskanje iz `server/odpri.js`) |
+| `povezave.js` | lekcija, poskus, 3D, graf po temi (iskanje iz `server/instruktor/odpri.js`) |
 | `deljenje.js` | zasebno deljenje, preklic |
 
 Tabele: `priprave`, `priprava_viri`, `priprava_izseki`, `priprava_teme`, `priprava_nacrti`, `priprava_postavke`,
@@ -146,7 +146,7 @@ zamenja dobrega prepisa. Izseki iz prepisa imajo stolpec `ai` in v odgovoru ozna
 ### PR 4 (tematski zemljevid, 25. 11. 2026)
 
 `server/priprava/teme.js`, pot `GET …/priprave/:pid/teme`. Brez AI: tema izseka je iskanje po kazalu tem
-(`server/lekcija-za-vprasanje.js` `rankLessons`, ista pravila kot `topicForName`: beseda iz naslova teme, najmanjša
+(`server/instruktor/lekcija-za-vprasanje.js` `rankLessons`, ista pravila kot `topicForName`: beseda iz naslova teme, najmanjša
 ocena, prednost pred drugo temo). Najprej začetek besedila izseka, nato naslov razdelka; naslov, ki imenuje več tem
 (»Kemijske reakcije in množina snovi«), ne da teme. Formula da eno besedo po prednosti (`\int` z mejama → določeni
 integral, `\lim` → limita, `\det` → determinanta …; `\sqrt` nič). Izsek brez jasne teme ostane `samoVZapiskih` (ne
@@ -283,7 +283,7 @@ Postavitev: telefon en stolpec; od 820 px dva stolpca (desni: teme, zapiski); od
 Barve samo iz žetonov teme (izjema `#fff` na modri kartici); svetla in temna tema. Prevodi: `public/priprava/sl.js` in
 `public/priprava/i18n/{en,de,hr,it,hu}.json` (samo živi jeziki; drugi padejo na `uiChain`).
 
-Merila in kako se merijo (`node scripts/preveri-pripravo.cjs [--posnetki mapa] [--tema temna] [--naprave …]`, 8 naprav:
+Merila in kako se merijo (`node scripts/preverjanje/preveri-pripravo.cjs [--posnetki mapa] [--tema temna] [--naprave …]`, 8 naprav:
 telefon 360, 390, 430; iPad 820 in 1366×1024 ležeče; računalnik 1280, 1440, 1920; preizkusni strežnik z `EVKLID_MOCK`):
 - od zapiskov do prvega kviza ≤ 3 min: izmerjeno ~1 s sistemskega časa in 4 dejanja (prilepi, dodaj, naprej, začni kviz);
 - 0 uganjenih znakov: vsak izsek, ki ga vrne strežnik, je brez oznak `[?]` enak delu prilepljenega besedila, nobena
@@ -312,5 +312,5 @@ negotovo, kje je neskladje, česa ne sme izvesti). Binarne vire (PDF, Word, Powe
 besedil, da v repozitoriju ni binarnih datotek; fotografije zvezkov priskrbi j (30 strani, kot pri zapiskih): brez imen in drugih osebnih podatkov, ne gredo v
 repozitorij, hranijo se samo lokalno ali šifrirano.
 `test/priprava/priprava-gradiva.test.js` preveri, da je nabor popoln in da se vse formule izrišejo s KaTeX.
-Primerjava z Astro (`astra-rubrika.json`) gre po vzorcu `scripts/meri-astra.mjs`: j vnese isto gradivo v Astro
+Primerjava z Astro (`astra-rubrika.json`) gre po vzorcu `scripts/meritve/meri-astra.mjs`: j vnese isto gradivo v Astro
 in prepiše rezultate; trditev »boljše od Astre« šele z izmerjenimi rezultati.

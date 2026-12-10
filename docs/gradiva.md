@@ -54,10 +54,10 @@ indented bullets. With an authored map the summary page also shows the lesson su
 
 ## Written materials (content files)
 
-Check every file with `node scripts/check-gradivo.js -q <files>` (format, KaTeX, simulation id, scene times).
+Check every file with `node scripts/vsebina/check-gradivo.js -q <files>` (format, KaTeX, simulation id, scene times).
 Front matter always has `naslov`, `avtor: AI`, `stanje: osnutek|pregledano`. Examples: `test/fixtures/gradiva/`.
 Write as the lessons do: Slovenian, addressing the student with »ti« (»Nariši …«, »Opazuj …«), the terms and
-level of the topic (`node scripts/lesson-topic.js <id>`), maths in `$…$`, decimal comma, units with `\,`.
+level of the topic (`node scripts/vsebina/lesson-topic.js <id>`), maths in `$…$`, decimal comma, units with `\,`.
 Every number and every claim in `Kaj opaziš`/`Zakaj` must match what really happens with those items.
 
 **Home experiment** (`poskus`): only experiments that are safe at home with household items; anything with

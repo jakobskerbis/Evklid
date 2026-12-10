@@ -1,4 +1,4 @@
-// Zlati nabor inštruktorja (P1-10; scripts/meri-zlati-nabor.mjs, scripts/zlati-nabor-ocena.mjs): brez klicev API.
+// Zlati nabor inštruktorja (P1-10; scripts/meritve/meri-zlati-nabor.mjs, scripts/meritve/zlati-nabor-ocena.mjs): brez klicev API.
 // Preveri nabor (reference s številkami preračuna koda, ne model), branje in združevanje ocen, primerjavo pred/po, meje
 // stroška in šifriranje izida Preizkusa 3.
 import test from "node:test";
@@ -9,12 +9,12 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { asksForSolution } from "../../server/nacin.js";
-import { MERILA, SKUPINE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, ujemanje, povzetek, primerjaj } from "../../scripts/zlati-nabor-ocena.mjs";
-import { odsifriraj, kljucIz } from "../../scripts/preizkus3-sifra.mjs";
+import { asksForSolution } from "../../server/instruktor/nacin.js";
+import { MERILA, SKUPINE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, ujemanje, povzetek, primerjaj } from "../../scripts/meritve/zlati-nabor-ocena.mjs";
+import { odsifriraj, kljucIz } from "../../scripts/meritve/preizkus3-sifra.mjs";
 
 const env = { ...process.env, ANTHROPIC_API_KEY: "", EVKLID_DATA_KEY: "", PREIZKUS3_KLJUC: "", GITHUB_ACTIONS: "" };
-const skripta = "scripts/meri-zlati-nabor.mjs";
+const skripta = "scripts/meritve/meri-zlati-nabor.mjs";
 const beri = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 const novi = beri("../fixtures/zlati-nabor/novi.json").primeri;
 const zacasne = [];
@@ -175,7 +175,7 @@ test("primerjava pred/po: slabše ob več NE ali »brez večine« ali nižji ped
     fs.writeFileSync(f, JSON.stringify(v));
     return f;
   };
-  const cli = (a, b) => spawnSync(process.execPath, ["scripts/zlati-nabor-ocena.mjs", "--primerjaj", pot(a), pot(b)], { encoding: "utf8" });
+  const cli = (a, b) => spawnSync(process.execPath, ["scripts/meritve/zlati-nabor-ocena.mjs", "--primerjaj", pot(a), pot(b)], { encoding: "utf8" });
   const ok = cli(prej, enako);
   assert.equal(ok.status, 0, ok.stderr);
   assert.match(ok.stdout, /IZID: ni slabše v nobenem merilu/);

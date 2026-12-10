@@ -2,7 +2,7 @@
  "vseh": 1020,
  "datum": "2026-11-26",
  "commit": "a7daf65a215f268bbe42223f867f5303efde8310",
- "ukaz": "node scripts/meri-preverjanje.mjs --strogo --json docs/meritve/preverjanje-2026-11-26.json --porocilo docs/meritve/preverjanje-2026-11-26.md",
+ "ukaz": "node scripts/meritve/meri-preverjanje.mjs --strogo --json docs/meritve/preverjanje-2026-11-26.json --porocilo docs/meritve/preverjanje-2026-11-26.md",
  "okolje": "Node v22.23.5, linux; Python 3.13.18, SymPy 1.14.0",
  "naborPot": "test/fixtures/preverjanje/nabor-v2.json",
  "naborSha": "a2a3f6a4267e236000e6f6a5062024360aa37e0c127224fc05cbac59d4816d4e",

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import katex from "katex";
 import { normalizeSettings } from "../../server/accounts/settings.js";
-import { buildSystemPrompt } from "../../server/prompt.js";
+import { buildSystemPrompt } from "../../server/instruktor/prompt.js";
 import { openDb } from "../../server/db.js";
 import { goalsFor, daysUntil, goalPrompt, OPOMNIK_URA } from "../../public/goal-data.js";
 import { annotateTex, lookupSymbol, lookupUnit, SYMBOLS, UNITS } from "../../public/formula-data.js";

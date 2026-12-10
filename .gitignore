@@ -7,7 +7,7 @@ __pycache__/
 .ikone-drevo/
 .meritev/
 
-# Preizkus 3: naloge v čistem besedilu nikoli v repozitorij (šifrirane so v scripts/preizkus3-naloge.enc)
+# Preizkus 3: naloge v čistem besedilu nikoli v repozitorij (šifrirane so v scripts/meritve/preizkus3-naloge.enc)
 preizkus3-naloge*.json
 glas/model/
 /posnetki-naprave/

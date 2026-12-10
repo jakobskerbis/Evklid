@@ -2,7 +2,7 @@
 // se ob kliku odpre takoj«). Chrome vse, kar v slogih stoji za kakšnim :has(), združi v en nabor; ob vsaki spremembi
 // strani (meni profila, okno, zamenjava profila) z njim znova preračuna slog vseh ujemajočih se elementov pod body. Ko sta
 // bila v naboru span in razred i (vse ikone), je bilo to ~270 elementov in ~40 ms na telefonu na dotik (sled
-// scripts/meritev-zmogljivosti.mjs --sled). Zato: za :has() naj stoji redek razred ali id; velikost ikone pravilo
+// scripts/meritve/meritev-zmogljivosti.mjs --sled). Zato: za :has() naj stoji redek razred ali id; velikost ikone pravilo
 // s :has() nastavi na staršu s spremenljivko (npr. --ta-ic v style.css, --dz-ic v games.css).
 import test from "node:test";
 import assert from "node:assert/strict";

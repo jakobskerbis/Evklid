@@ -3,7 +3,7 @@
  "datum": "2026-11-27",
  "seme_ab": 20261127,
  "evklid_izvor": {
-  "meritev": "Meritev #73 (Actions), scripts/meri-k10-priprava.mjs",
+  "meritev": "Meritev #73 (Actions), scripts/meritve/meri-k10-priprava.mjs",
   "commit_main": "39a11db2e641487994504d83125b25e02cd44d71",
   "model_razlag": "claude-sonnet-5-5",
   "usd": 0.098866

@@ -14,13 +14,13 @@ import { sestaviNacrt, ocenaTeme, OPRAVLJENO_NALOG } from "./nacrt.js";
 import { STANJE_OCENE, LIST } from "../napredek/progress.js";
 import { rateLimiter } from "../napredek/vaja-iz-lista.js";
 import { razloziTemo, preveriRazlago, izberiIzseke, rezervaRazlage, odtisIzsekov, sporociloRazlage } from "./postavke.js";
-import { lokalnaVrsta } from "../nujno.js";
+import { lokalnaVrsta } from "../instruktor/nujno.js";
 import { getTopic } from "../vsebina/curriculum.js";
 import { hasGenerator } from "../practice/index.js";
 import { nowParts } from "../orodja/schedule.js";
 import { readNotePhoto, readReserveUsd, pageLimit, pagesUsed, takePage, givePage, nextMonth } from "../orodja/zapiski.js";
-import { nujnoZa } from "../nujno.js";
-import { AI_JSON } from "../ai-oznaka.js";
+import { nujnoZa } from "../instruktor/nujno.js";
+import { AI_JSON } from "../instruktor/ai-oznaka.js";
 import {
   preveriDatoteko, shraniIzvirnik, preberiIzvirnik, lahkoShranim, zVarnimBrisanjem,
   MEJE, MIME, NAJVEC_BAJTOV, NAJVEC_VIROV, NAJVEC_PRIPRAV, NAJVEC_SKUPAJ, NAJVEC_HKRATI, zasedeno, prostorVsi,

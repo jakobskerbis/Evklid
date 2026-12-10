@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { WINDOW_VIEWS } from "../../server/chat-settings.js";
+import { WINDOW_VIEWS } from "../../server/instruktor/chat-settings.js";
 
 const html = fs.readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
 const nav = html.match(/<nav class="tabs"[\s\S]*?<\/nav>/)[0];
@@ -24,7 +24,7 @@ test("every top tab has its own view (so it can open as a window)", () => {
 test("the tutor can open every top tab as a window, except the listed ones", () => {
   for (const v of tabs) {
     if (NO_COMMAND[v]) continue;
-    assert.ok(WINDOW_VIEWS.includes(v), `nov zavihek »${v}«: dodaj ga v WINDOW_VIEWS (server/chat-settings.js), da ga inštruktor odpre kot okno`);
+    assert.ok(WINDOW_VIEWS.includes(v), `nov zavihek »${v}«: dodaj ga v WINDOW_VIEWS (server/instruktor/chat-settings.js), da ga inštruktor odpre kot okno`);
   }
   for (const v of WINDOW_VIEWS) assert.ok(tabs.includes(v) || uciTabs.includes(v), `WINDOW_VIEWS ima »${v}«, ki ni zavihek zgoraj ne zavihek v »Uči se«`);
 });

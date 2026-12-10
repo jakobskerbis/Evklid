@@ -1,5 +1,5 @@
 // Prikaz na grafu (public/sim/prikaz.js): skupine elementov, ki jih učenec vklopi in izklopi, in imena iz legende.
-// Postavitev in poravnavo drsnikov z osjo preverja scripts/preveri-simulacije.cjs v brskalniku.
+// Postavitev in poravnavo drsnikov z osjo preverja scripts/preverjanje/preveri-simulacije.cjs v brskalniku.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

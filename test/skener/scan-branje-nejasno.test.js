@@ -6,7 +6,7 @@ import fs from "node:fs";
 import SL from "../../public/i18n/sl.js";
 import { NEJASNO, unclearCount, hasUnclear, cleanUnclear, fillUnclear, firstUnclear, markUnclear, normalizeUnclear, keepOptions } from "../../public/scan/nejasno.js";
 import { cleanProblems, READ_PROMPT } from "../../server/scan.js";
-import { oceniRacun } from "../../scripts/sken-ocena.mjs";
+import { oceniRacun } from "../../scripts/meritve/sken-ocena.mjs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 

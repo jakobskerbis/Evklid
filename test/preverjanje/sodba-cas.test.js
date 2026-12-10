@@ -7,8 +7,8 @@ import { presolve, looksLikeTask } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
 import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../../server/preverjanje/naloga.js";
 import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../../server/preverjanje/sodba-cas.js";
-import { generiraj } from "../../scripts/generiraj-sodbe.mjs";
-import { nabori, izmeriCas, povzemiCas } from "../../scripts/pokritost-sodbe.mjs";
+import { generiraj } from "../../scripts/meritve/generiraj-sodbe.mjs";
+import { nabori, izmeriCas, povzemiCas } from "../../scripts/meritve/pokritost-sodbe.mjs";
 
 const HAVE = await casAvailable();
 after(() => casStop());
@@ -144,7 +144,7 @@ test("prepoznajNalogo: ime količine ni izraz", () => {
 async function klepet(sporocila, { stikalo }) {
   const { openDb } = await import("../../server/db.js");
   const { createApp } = await import("../../server/app.js");
-  const { modeParams } = await import("../../server/claude.js");
+  const { modeParams } = await import("../../server/instruktor/claude.js");
   const prej = process.env.EVKLID_SODBA_CAS;
   if (stikalo) process.env.EVKLID_SODBA_CAS = "1";
   else delete process.env.EVKLID_SODBA_CAS;

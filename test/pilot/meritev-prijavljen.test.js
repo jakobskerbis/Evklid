@@ -1,4 +1,4 @@
-// Del »prijavljen« meritve zmogljivosti (scripts/meritev-zmogljivosti.mjs, pomožni deli v scripts/meritev-prijavljen.mjs):
+// Del »prijavljen« meritve zmogljivosti (scripts/meritve/meritev-zmogljivosti.mjs, pomožni deli v scripts/meritve/meritev-prijavljen.mjs):
 // realistično napolnjen učenec je ponovljiv in ima nekaj tednov napredka ter dolg zadnji pogovor, povzetek zahtev
 // loči omrežje od predpomnilnika service workerja, posrednik HTTP/2 prenese zahteve nespremenjene, skripta pozna del
 // »prijavljen« in ga ne zažene privzeto.
@@ -10,7 +10,7 @@ import http2 from "node:http2";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { DOLGI_POGOVOR, nacrtUcenca, povzemiZahteve, nakljucno, MERILNIK_PRIJAVLJEN, zazeniHttp2Posrednik } from "../../scripts/meritev-prijavljen.mjs";
+import { DOLGI_POGOVOR, nacrtUcenca, povzemiZahteve, nakljucno, MERILNIK_PRIJAVLJEN, zazeniHttp2Posrednik } from "../../scripts/meritve/meritev-prijavljen.mjs";
 
 test("prijavljen: načrt učenca je ponovljiv, z nekaj tedni napredka in dolgim zadnjim pogovorom", () => {
   const a = nacrtUcenca();
@@ -63,10 +63,10 @@ test("prijavljen: naključna števila so v [0, 1) in ponovljiva; merilnik v stra
 });
 
 test("prijavljen: skripta pozna del »prijavljen«, privzeto ga ne zažene", () => {
-  const r = spawnSync(process.execPath, ["scripts/meritev-zmogljivosti.mjs", "--samo", "neobstojec", "--brez-taskset"], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, ["scripts/meritve/meritev-zmogljivosti.mjs", "--samo", "neobstojec", "--brez-taskset"], { encoding: "utf8" });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /možni: [^)]*prijavljen/);
-  const src = fs.readFileSync("scripts/meritev-zmogljivosti.mjs", "utf8");
+  const src = fs.readFileSync("scripts/meritve/meritev-zmogljivosti.mjs", "utf8");
   assert.match(src, /DELI\.filter\(\(d\) => d !== "obremenitev" && d !== "prijavljen" && d !== "kliki"\)/, "privzeti deli brez »prijavljen« (potrebuje koren)");
   const glava = src.split("\n").slice(0, 40).join("\n");
   assert.match(glava, /prijavljen +[A-Z0-9]/, "del je opisan v glavi skripte");

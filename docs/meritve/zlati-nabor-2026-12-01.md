@@ -11,7 +11,7 @@ Odobril j na kartici (1. 12. 2026). Izhodišče pred spremembo prompta za polnol
 - Ne pomeni: da je inštruktor pedagoško dober za vse učence. Nabor je majhen (78), ocenjuje model in ne človek, skritega kontrolnega dela ni, ocene pa so slepe le do različice.
 
 ## Nabor in metoda
-- `scripts/meri-zlati-nabor.mjs --del 1-4 … 4-4`, GitHub Actions »Meritev«, `main` 73f5244, 1. 12. 2026 ob 09.38–09.49 UTC (zagoni 46618576418, 46618999588, 46619387535, 46619786497).
+- `scripts/meritve/meri-zlati-nabor.mjs --del 1-4 … 4-4`, GitHub Actions »Meritev«, `main` 73f5244, 1. 12. 2026 ob 09.38–09.49 UTC (zagoni 46618576418, 46618999588, 46619387535, 46619786497).
 - Inštruktor: `claude-haiku-5-5`, način think (plačljivi paket), sprotni pregled kot v produkciji. Ocenjevalca: `claude-opus-5-5`, ob razhajanju še tretji.
 - Skupine: bio, kem, predstave, astra, pedagogika, matura (78 primerov). Preizkus 3 ni vključen (samo izrecno).
 

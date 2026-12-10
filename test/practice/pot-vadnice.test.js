@@ -1,4 +1,4 @@
-// AUDIT-094. Nabor sprejemnega preizkusa poti Vadnica → inštruktor (test/fixtures/pot-vadnice/poti.json, scripts/meri-pot-vadnice.mjs):
+// AUDIT-094. Nabor sprejemnega preizkusa poti Vadnica → inštruktor (test/fixtures/pot-vadnice/poti.json, scripts/meritve/meri-pot-vadnice.mjs):
 // naloge so še iste (odtis besedila), napačni odgovori ustrezajo tipični napaki naloge, pravilni so pravilni. Brez klicev API.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -6,8 +6,8 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { generateTask } from "../../server/practice/index.js";
 import { checkAnswer } from "../../server/practice/check.js";
-import { diagnoza } from "../../server/vaja-opomba.js";
-import { nalogaPoti, pravilenOdgovor } from "../../scripts/meri-pot-vadnice.mjs";
+import { diagnoza } from "../../server/instruktor/vaja-opomba.js";
+import { nalogaPoti, pravilenOdgovor } from "../../scripts/meritve/meri-pot-vadnice.mjs";
 
 const N = JSON.parse(fs.readFileSync(new URL("../fixtures/pot-vadnice/poti.json", import.meta.url), "utf8"));
 

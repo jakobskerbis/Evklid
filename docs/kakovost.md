@@ -15,7 +15,7 @@ Each item is a check. Every change is reviewed three times against this bar (`do
 
 ## 1. Lessons (`content/lessons/**`, format in `content/lessons/README.md`)
 
-Writers and reviewers: Opus (or Fable), never Sonnet. Checker: `node scripts/check-lesson.js -q`.
+Writers and reviewers: Opus (or Fable), never Sonnet. Checker: `node scripts/vsebina/check-lesson.js -q`.
 
 1. **MUST: correct.** Every number in worked examples recomputed (`node -e`), every quiz key checked, units and significant figures right, Slovenian terms of the school level (OŠ/SŠ/faks).
 2. **MUST: right level.** Uses only what the path taught before (`previousSummaries`); goals from the curriculum are all covered.
@@ -35,7 +35,7 @@ Writers and reviewers: Opus (or Fable), never Sonnet. Checker: `node scripts/che
 
 The sections stay (the app and `check-lesson.js` need them); what varies is how a lesson is built inside them.
 
-- **Form plan.** `node scripts/lesson-brief.js` gives every topic a stable `form` plan picked from its id: the Zakaj opening (story, puzzle, paradox, home experiment, history, a classmate's wrong claim, two situations with one idea, numbers from the student's life), the Razlaga path (discovery, worked case first, contrast with an old idea, misconception first, small blocks with check questions, picture first), a main context (sport, kitchen, travel, nature, music, phones, money, crafts, body, space), a quiz mix (beyond plain multiple choice: spot the mistake, ordering, estimate, odd one out, which table fits, reverse question) and two `## Drugače: …` titles (also »Kot zgodba«, »Z analogijo«). Two lessons written together never get the same plan.
+- **Form plan.** `node scripts/vsebina/lesson-brief.js` gives every topic a stable `form` plan picked from its id: the Zakaj opening (story, puzzle, paradox, home experiment, history, a classmate's wrong claim, two situations with one idea, numbers from the student's life), the Razlaga path (discovery, worked case first, contrast with an old idea, misconception first, small blocks with check questions, picture first), a main context (sport, kitchen, travel, nature, music, phones, money, crafts, body, space), a quiz mix (beyond plain multiple choice: spot the mistake, ordering, estimate, odd one out, which table fits, reverse question) and two `## Drugače: …` titles (also »Kot zgodba«, »Z analogijo«). Two lessons written together never get the same plan.
 - **Exemplar = format only.** Never copy its structure, openings or phrasing.
 - **Language.** Vary sentence openings and paragraph length; no stock phrases (»V tej lekciji se bomo naučili«, »Poglejmo si«, »Kot vidimo«); no two sections opening the same way.
 - **Review.** The second pass checks that the plan was followed and removes the worst repetition with a small edit.
@@ -50,12 +50,12 @@ A comparison with 20 public 1st-year Matematika exams (UL FKKT, UM FKKT) showed 
 4. »Drugače: Uporaba v stroki« replaces »Iz vsakdanjega življenja«.
 5. 1800–3000 words.
 
-`node scripts/check-lesson.js` warns when a university lesson lacks this structure, and `node scripts/lesson-brief.js` gives the rules to writers and reviewers.
+`node scripts/vsebina/check-lesson.js` warns when a university lesson lacks this structure, and `node scripts/vsebina/lesson-brief.js` gives the rules to writers and reviewers.
 
 ## 2. Tasks (code generators, `server/practice/generators/*.js`)
 
 Generators are code (no API cost); they are written and reviewed by Opus too. Audit:
-`node scripts/kakovost-nalog.js [prefix]`; correctness: `node scripts/preveri-generatorje.js [prefix]` must report 0 errors.
+`node scripts/vsebina/kakovost-nalog.js [prefix]`; correctness: `node scripts/vsebina/preveri-generatorje.js [prefix]` must report 0 errors.
 
 1. **MUST: coverage.** Every OŠ/SŠ/TEK topic has at least one generator, ideally two task types (e.g. compute + reverse, or compute + concept choice).
 2. **MUST: correct answer** computed in code from the same rounded numbers shown in the text; `preveri-generatorje` passes for 40 seeds × 3 levels.
@@ -71,7 +71,7 @@ Generators are code (no API cost); they are written and reviewed by Opus too. Au
 
 1. **MUST: every OŠ/SŠ/TEK topic has a sim** (test in `test/vsebina/textbook.test.js`).
 2. **MUST: fidelity** (PR #35): fixed scales from slider maximums, one force scale, real-time or labelled time scale, clipped arrows dashed and labelled. Every slider changes something visible.
-   - **Slider ↔ graph** (j, 2026-10-30): a slider that is a position or interval on the graph is marked on the axis with its symbol and value (»x₀ = 1«, »h = 0,5«) in the slider's colour (`kit.axisMark`, `kit.spanMark`; the slider label gets the same swatch via `slider({ cls })`). Slider and mark move together and proportionally: dragging the mark (mouse, touch, arrow keys) moves the slider, snapped to its step and clamped to its range; an interval's bracket is its length in axis units; no axis rescaling while dragging. An x-position slider sits under the graph with its track spanning exactly the axis interval (`kit.axisSlider`), so the thumb is under the mark at every value (checked ≤ 2 px at min, middle, max, 360 and 1280 px by `scripts/preveri-simulacije.cjs`).
+   - **Slider ↔ graph** (j, 2026-10-30): a slider that is a position or interval on the graph is marked on the axis with its symbol and value (»x₀ = 1«, »h = 0,5«) in the slider's colour (`kit.axisMark`, `kit.spanMark`; the slider label gets the same swatch via `slider({ cls })`). Slider and mark move together and proportionally: dragging the mark (mouse, touch, arrow keys) moves the slider, snapped to its step and clamped to its range; an interval's bracket is its length in axis units; no axis rescaling while dragging. An x-position slider sits under the graph with its track spanning exactly the axis interval (`kit.axisSlider`), so the thumb is under the mark at every value (checked ≤ 2 px at min, middle, max, 360 and 1280 px by `scripts/preverjanje/preveri-simulacije.cjs`).
    - **Everything on a graph can be switched off** (j, 2026-10-30): every curve, line, point group, slider mark and the grid has an on/off chip under the graph (automatic for all sims, `public/sim/prikaz.js`; lab graphs: the legend). Give a curve a name with `data-name` when the legend text does not name it.
 3. **Purpose:** each sim has a `tryText` with a concrete question to answer by exploring (predict → try → explain), not "move the slider". Label (j, 2026-11-12; never »Poskusi:«, which reads as the noun): a plain string is a task in the sim/model → »Preizkusi:«; `{ razmisli: "…" }` (field `razmisli` in `nar-data.js`/`bio-data.js` sets) is a question for thinking only → »Razmisli:«. Rule and helper: `public/sim/napis-poskusa.js`.
 4. **Multiple representations** linked live: the picture, the numbers (readout) and, where it fits, a graph or an equation update together.
@@ -83,4 +83,4 @@ Generators are code (no API cost); they are written and reviewed by Opus too. Au
 
 ## 4. Odgovori inštruktorja v klepetu (sprotno preverjanje, j 2026-10-30)
 
-Prvi rezultat, ki ga učenec vidi, mora biti pravilen. Kadar naš preverjeni reševalnik nalogo iz učenčevega sporočila reši (enačba, sistem, odvod, račun z vsaj dvema operacijama), model dobi pravilen rezultat v skriti opombi in z njim preveri svoj račun; pri vodenju (način A) ga ne izda prezgodaj. Vsak odgovor koda nato preveri: vsak številski račun in končne vrednosti neznank. Ob neujemanju se odgovoru pripne en kratek »Popravek:« (največ enkrat na odgovor). Kjer koda nima česa preveriti, tveganje pa je večje (tekmovanja, fakulteta, »Razloži podrobneje«), Haikujev odgovor pregleda še Sonnet z navodili preverjevalca iz `server/verify.js`. Koda: `server/live-check.js`, preizkusi: `test/preverjanje/live-check.test.js`, stroški: `docs/stroski-ai.md`.
+Prvi rezultat, ki ga učenec vidi, mora biti pravilen. Kadar naš preverjeni reševalnik nalogo iz učenčevega sporočila reši (enačba, sistem, odvod, račun z vsaj dvema operacijama), model dobi pravilen rezultat v skriti opombi in z njim preveri svoj račun; pri vodenju (način A) ga ne izda prezgodaj. Vsak odgovor koda nato preveri: vsak številski račun in končne vrednosti neznank. Ob neujemanju se odgovoru pripne en kratek »Popravek:« (največ enkrat na odgovor). Kjer koda nima česa preveriti, tveganje pa je večje (tekmovanja, fakulteta, »Razloži podrobneje«), Haikujev odgovor pregleda še Sonnet z navodili preverjevalca iz `server/instruktor/verify.js`. Koda: `server/live-check.js`, preizkusi: `test/preverjanje/live-check.test.js`, stroški: `docs/stroski-ai.md`.

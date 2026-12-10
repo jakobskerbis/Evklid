@@ -1,5 +1,5 @@
 // Ime učenca ne gre k ponudniku AI (j, 18. 11. 2026, po osnutku ocene učinka DPIA).
-// Model v sistemskem promptu dobi oznako IME_OZNAKA namesto imena (server/prompt.js) in jo napiše v nagovor;
+// Model v sistemskem promptu dobi oznako IME_OZNAKA namesto imena (server/instruktor/prompt.js) in jo napiše v nagovor;
 // strežnik jo zamenja s pravim imenom šele v besedilu za učenca (tok, končno besedilo, gumbi z izbirami).
 // Zgodovina za API (messages.api_content) in skupni predpomnilnik odgovorov (answer_cache) hranita oznako.
 // Kar učenec sam napiše (npr. »Ime mi je Ana«), ostane, kot je: to je njegovo sporočilo (docs/varnost-podatkov.md).
@@ -68,7 +68,7 @@ export const NEPRIMERNO_IME = "Tega imena ne moremo uporabiti. Izberi drugo ime 
 
 
 // Oznaka, tudi v skoraj pravi obliki (»{{ IME }}«, »{{Ime}}«), z morebitno končnico, ki jo je model prilepil
-// nanjo (»{{IME}}u«, »{{IME}}-ju«). Model naj je ne sklanja (server/prompt.js); če jo, glej withName.
+// nanjo (»{{IME}}u«, »{{IME}}-ju«). Model naj je ne sklanja (server/instruktor/prompt.js); če jo, glej withName.
 const OZNAKA = "\\{\\{\\s*IME\\s*\\}\\}";
 // Končnica so samo latinične črke: v kitajščini, japonščini, tajščini ipd. besedilo za oznako ni končnica (pregled #845).
 const OZNAKA_RE = new RegExp(`${OZNAKA}(?:[-:’']?[\\p{Script=Latin}\\p{M}]+)?`, "giu");

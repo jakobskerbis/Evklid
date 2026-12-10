@@ -7,7 +7,7 @@
 - Ne pomeni: da je tako na pravih napravah. To so pogoni brskalnikov v Playwrightu (Chromium, WebKit, Firefox) na strežniku v oblaku, ne pravi telefoni, Safari ali iPad. Prvi obisk (prazen predpomnilnik) ostaja okoli 5,0–5,5 s do obrazca za nov profil, kar je nad ciljem 2,5 s na nadzorni plošči.
 
 ## Nabor
-- **Kombinacije** (izbor najpogostejših naprav učencev; isti seznam je v `scripts/matrika-naprav.cjs`):
+- **Kombinacije** (izbor najpogostejših naprav učencev; isti seznam je v `scripts/meritve/matrika-naprav.cjs`):
 
 | Oznaka | Naprava | Pogon | Zaslon | Dotik | Postavitev |
 |---|---|---|---|---|---|
@@ -26,10 +26,10 @@
 - **Kdo je določil pričakovani izid:** pravila dimnega testa (prekrivanje mehurčka in obvestila, mali drsnik, vodoravno drsenje) so v repozitoriju od prej (UX PR 1 #1127, `docs/oblikovanje.md`). Za to meritev se niso spremenila. Skriti kontrolni del: ne.
 
 ## Metoda
-- **Ukaz:** `PLAYWRIGHT_BROWSERS_PATH=<mapa> node scripts/matrika-naprav.cjs --mapa <izhod> --prej <mapa različice prej>`. Ponovni zagon za Mac: `… --samo mac-1440 --brez-hitrosti`. Playwright 1.63.0 ni odvisnost repozitorija; brskalnike WebKit in Firefox namestimo z `npx playwright install webkit firefox` (in `install-deps webkit`). Za vsako kombinacijo najprej teče dimni test, nato hitrost (`scripts/hitrost-naprav.cjs`) za »potem« in »prej«. Naenkrat teče ena kombinacija.
+- **Ukaz:** `PLAYWRIGHT_BROWSERS_PATH=<mapa> node scripts/meritve/matrika-naprav.cjs --mapa <izhod> --prej <mapa različice prej>`. Ponovni zagon za Mac: `… --samo mac-1440 --brez-hitrosti`. Playwright 1.63.0 ni odvisnost repozitorija; brskalnike WebKit in Firefox namestimo z `npx playwright install webkit firefox` (in `install-deps webkit`). Za vsako kombinacijo najprej teče dimni test, nato hitrost (`scripts/meritve/hitrost-naprav.cjs`) za »potem« in »prej«. Naenkrat teče ena kombinacija.
 - **Commit:** »potem« je `main` 613278d73e1fc9e94e00af64167ddfcd063ad2e8 z vejo K-12 (spremembe samo v `scripts/`): glavni zagon s skriptami iz 9960e80a, ponovni zagon za Mac s popravkom `answerTask` iz ed283244. »Prej« je `main` dc49e90721dec820c59fbcb15e6554bdb1c4f8ca (N-07 #1118), torej pred N-08 #1124, N-08b #1131 in N-08c #1137.
 - **Stroj:** oblak, 4 jedra Intel Xeon 2,1 GHz, Node 22, strežnik v preizkusnem načinu (`EVKLID_MOCK=1`, `EVKLID_SKRCI=1` kot v produkciji). Procesor ni upočasnjen, ker WebKit in Firefox v Playwrightu tega ne podpirata. Zato so časi primerljivi samo med »prej« in »potem« na istem stroju, ne s pravim telefonom.
-- **Omrežje:** posrednik med brskalnikom in strežnikom vsakemu odgovoru doda 150 ms zakasnitve, ki se prišteje času strežnika. Vse odgovore pošilja po kosih do 16 kB skozi eno linijo s hitrostjo 1,6 Mbit/s × 0,9, kar je profil »Slow 4G« iz Lighthouse. Za vse tri pogone je enak (`posrednik()` v `scripts/hitrost-naprav.cjs`, preverja ga `test/skripte/matrika-naprav.test.js`).
+- **Omrežje:** posrednik med brskalnikom in strežnikom vsakemu odgovoru doda 150 ms zakasnitve, ki se prišteje času strežnika. Vse odgovore pošilja po kosih do 16 kB skozi eno linijo s hitrostjo 1,6 Mbit/s × 0,9, kar je profil »Slow 4G« iz Lighthouse. Za vse tri pogone je enak (`posrednik()` v `scripts/meritve/hitrost-naprav.cjs`, preverja ga `test/skripte/matrika-naprav.test.js`).
 - **Hitrost:**
   - Prvi obisk: od začetka nalaganja do vidnega obrazca za nov profil, s praznim predpomnilnikom. To je ena meritev na kombinacijo.
   - Nato nov profil (OŠ, 8. razred). Med vsemi meritvami posrednik počaka 3,5 s in nato, da 0,5 s ni nobene zahteve v teku. Tako se preverjanje service workerja v ozadju (3 s po odprtju, `public/sw.js`, samo »potem«) ne prekrije z naslednjo meritvijo.

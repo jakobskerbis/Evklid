@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { windowHistory } from "../../server/poraba/usage.js";
-import { summarizedHistory, transcript, withSummary, SUMMARY_HEAD } from "../../server/povzetek.js";
+import { summarizedHistory, transcript, withSummary, SUMMARY_HEAD } from "../../server/instruktor/povzetek.js";
 
 const conv = (n) =>
   Array.from({ length: n * 2 }, (_, i) =>
@@ -128,7 +128,7 @@ test("transcript and withSummary helpers", () => {
 });
 
 test("streamReply quick: no thinking, capped output, no cache write", async () => {
-  const { streamReply, getClient } = await import("../../server/claude.js");
+  const { streamReply, getClient } = await import("../../server/instruktor/claude.js");
   const keep = { key: process.env.ANTHROPIC_API_KEY, mock: process.env.EVKLID_MOCK };
   process.env.ANTHROPIC_API_KEY = "sk-ant-test";
   delete process.env.EVKLID_MOCK;

@@ -1,5 +1,5 @@
-// scripts/meri-preizkus3-vse.mjs: vseh 150 nalog Preizkusa 3 skozi pravo pot klepeta; naloge šifrirane
-// (scripts/preizkus3-naloge.enc, scripts/preizkus3-sifra.mjs). Brez klicev API (--suho) in brez pravega ključa.
+// scripts/meritve/meri-preizkus3-vse.mjs: vseh 150 nalog Preizkusa 3 skozi pravo pot klepeta; naloge šifrirane
+// (scripts/meritve/preizkus3-naloge.enc, scripts/meritve/preizkus3-sifra.mjs). Brez klicev API (--suho) in brez pravega ključa.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,12 +8,12 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { sifriraj, odsifriraj, kljucIz, jeSifrirano, OBLIKA } from "../../scripts/preizkus3-sifra.mjs";
+import { sifriraj, odsifriraj, kljucIz, jeSifrirano, OBLIKA } from "../../scripts/meritve/preizkus3-sifra.mjs";
 import { normalizeSettings } from "../../server/accounts/settings.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const skripta = path.join(root, "scripts/meri-preizkus3-vse.mjs");
-const enc = fs.readFileSync(path.join(root, "scripts/preizkus3-naloge.enc"), "utf8");
+const skripta = path.join(root, "scripts", "meritve", "meri-preizkus3-vse.mjs");
+const enc = fs.readFileSync(path.join(root, "scripts", "meritve", "preizkus3-naloge.enc"), "utf8");
 
 // Izmišljene naloge v obliki prave datoteke (pravih besedil v repozitoriju ni).
 const NALOGE = {
@@ -70,7 +70,7 @@ test("šifra: AES-256-GCM z naključnim IV, glava z različico; napačen ključ,
 test("preizkus3-sifra.mjs --sifriraj in --odsifriraj: krog prek ukazne vrstice; napačen ali manjkajoč ključ konča z 1", () => {
   const dir = tmp();
   const k = crypto.randomBytes(32).toString("base64");
-  const cli = (a, kljuc = k) => spawnSync(process.execPath, [path.join(root, "scripts/preizkus3-sifra.mjs"), ...a], { encoding: "utf8", env: { ...process.env, PREIZKUS3_KLJUC: kljuc } });
+  const cli = (a, kljuc = k) => spawnSync(process.execPath, [path.join(root, "scripts", "meritve", "preizkus3-sifra.mjs"), ...a], { encoding: "utf8", env: { ...process.env, PREIZKUS3_KLJUC: kljuc } });
   fs.writeFileSync(path.join(dir, "a.json"), '{"naloge":{"1":{"out":[{"txt":"čšž"}]}}}');
   assert.equal(cli(["--sifriraj", path.join(dir, "a.json"), path.join(dir, "a.enc")]).status, 0);
   assert.ok(jeSifrirano(fs.readFileSync(path.join(dir, "a.enc"), "utf8")));
@@ -147,7 +147,7 @@ test("s ključem je izid šifriran (ime .json ostane); v GitHub Actions brez klj
   const k = crypto.randomBytes(32).toString("base64");
   const r = zagon(["--suho", "--naloge-datoteka", datoteka], { PREIZKUS3_KLJUC: k });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /\(šifrirano, scripts\/preizkus3-sifra\.mjs --odsifriraj\)/);
+  assert.match(r.stdout, /\(šifrirano, scripts\/meritve\/preizkus3-sifra\.mjs --odsifriraj\)/);
   const surovo = fs.readFileSync(path.join(r.cwd, "data/meri-preizkus3-vse.json"), "utf8");
   assert.ok(jeSifrirano(surovo), "izid šifriran");
   assert.doesNotMatch(surovo, /Preizkusni način|"naloge"/);
@@ -200,12 +200,12 @@ test("okolje kot plačljivi paket: brez predpomnilnika, kartic, pregleda OŠ in 
   assert.match(src, /\+ pregled \+ NUJNO;/);
   assert.match(src, /const KLJUC = NABOR\.kljuc \? process\.env\[NABOR\.kljuc\] : null;\nfor \(const n of Object\.values\(NABORI\)\) if \(n\.kljuc\) delete process\.env\[n\.kljuc\];/);
   // Okolje se nastavi pred uvozom strežnika.
-  assert.ok(src.indexOf('EVKLID_VERIFY_DAILY_USD = "0"') < src.indexOf('await import("../server/app.js")'));
+  assert.ok(src.indexOf('EVKLID_VERIFY_DAILY_USD = "0"') < src.indexOf('await import("../../server/app.js")'));
   for (const a of ["--del 1-2 --hkrati 4", "--del 2-2 --s-pregledom"]) assert.match(a, /^[a-z0-9 ,=.-]*$/); // polje »argumenti«
 });
 
 // Nabor slepe ocene inštruktorja (j 19. 11. 2026): 64 maturitetnih nalog MAT, javne (j izbral brez skrivnosti).
-const slepa = JSON.parse(fs.readFileSync(path.join(root, "scripts/slepa-ocena-naloge.json"), "utf8"));
+const slepa = JSON.parse(fs.readFileSync(path.join(root, "scripts", "meritve", "slepa-ocena-naloge.json"), "utf8"));
 
 test("slepa-ocena-naloge.json: 64 nalog, eno sporočilo, brez uradnih rešitev, nastavitve SŠ MAT matura veljavne", () => {
   assert.deepEqual(slepa.naloge.map((n) => n.id), Array.from({ length: 64 }, (_, i) => i + 1));
